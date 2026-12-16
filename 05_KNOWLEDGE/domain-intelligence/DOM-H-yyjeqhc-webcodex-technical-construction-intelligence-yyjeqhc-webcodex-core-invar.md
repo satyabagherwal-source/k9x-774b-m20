@@ -4,24 +4,24 @@
 {
   "source_repository": "yyjeqhc/webcodex",
   "source_url": "https://github.com/yyjeqhc/webcodex",
-  "source_version": "fbf9bd93",
+  "source_version": "27701781",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-02T11:45:37.843Z",
+  "timestamp": "2026-12-16T03:21:02.678Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-yyjeqhc-webcodex",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [yyjeqhc/webcodex](https://github.com/yyjeqhc/webcodex) (Revision: `fbf9bd93`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-02T11:45:37.843Z`  
+> **Provenance**: Harvested from [yyjeqhc/webcodex](https://github.com/yyjeqhc/webcodex) (Revision: `27701781`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-16T03:21:02.678Z`  
 > **Learning ID**: `learn-github-yyjeqhc-webcodex`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), L (Deployment & Operations Intelligence), M (Feedback & Evolution Intelligence)
-- **Confidence Rating**: 56%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 53%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from yyjeqhc/webcodex:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/yyjeqhc-webcodex-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/yyjeqhc/webcodex](https://github.com/yyjeqhc/webcodex))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T11:45:35.738Z  
+> **Harvest Timestamp**: 2026-12-16T03:21:00.433Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Give cloud AI agents a real development environment on your own machines.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 2550 stars
+- **Stars / Engagement**: 2636 stars
 
 ---
 
@@ -813,7 +813,6 @@ const DESKTOP_SERVER_ENV_MAX_BYTES: u64 = 256 * 1024;
 const DESKTOP_MCP_HOST_PROFILE: &str = "host_code_mode";
 const DESKTOP_MCP_HOST_BUDGET_SECS: &str = "55";
 const DESKTOP_MCP_COMPACT_SCHEMAS: &str = "true";
-const DESKTOP_MCP_TRUST_LOOPBACK_API_TOKEN_FILE_IMPORT: &str = "true";
 static NEXT_STATE_TEMP_ID: AtomicU64 = AtomicU64::new(1);
 
 type SharedSupervisor = Arc<Mutex<ProcessSupervisor>>;
@@ -2213,828 +2212,931 @@ impl DesktopCore {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `fbf9bd93` (2026-12-02)
-**Commit Message**: fix(browser): confirm owned Chromium target closure before success (#1479)
+### Incident Patch 1: `27701781` (2026-12-15)
+**Commit Message**: feat(cloudflare): allow Named tunnels to select HTTP/2 or QUIC (#1503)
 
-**File**: `crates/webcodex-browser/src/bridge/tests.rs` (modified, +5/-10)
+Co-authored-by: yyjeqhc <[REDACTED_EMAIL]>
+
+**File**: `apps/desktop/src/features/connection/CloudflareConnections.test.tsx` (modified, +16/-2)
 ```diff
-@@ -249,16 +249,11 @@ fn bridge_loss_invalidates_old_attachment_and_does_not_replay_a_sent_effect() {
-     let lease = server
-         .attach(&id, Instant::now() + Duration::from_secs(2))
-         .unwrap();
--    let result = lease.browser_call(
--        "Target.closeTarget",
--        json!({"targetId":"tab_123"}),
--        true,
--        Instant::now() + Duration::from_secs(2),
--    );
--    assert_eq!(
--        result.unwrap_err().execution_state,
--        crate::ExecutionState::OutcomeUnknown
--    );
-+    // Exercise the same backend close path as Supervisor, not just the lease.
-+    let mut backend = crate::cdp::attach_external(lease.clone());
-+    let error = backend.close_page("tab_123").unwrap_err();
-+    assert_eq!(error.execution_state, crate::ExecutionState::OutcomeUnknown);
-+    assert_eq!(error.recovery_action, Some("browsers"));
-     worker.join().unwrap();
-     assert!(lease.live_process_id().is_err());
-     assert!(server
+@@ -20,7 +20,11 @@ describe("Cloudflare connection configuration",()=>{
+     let saved:TunnelProfileRequest|undefined;
+     api.saveTunnelProfile.mockImplementation(async request=>{saved=structuredClone(request);return {};});
+     render(wrap(<ConnectionEditor profile={null} persistentLocal onState={vi.fn()} onClose={vi.fn()} />));
++    expect(screen.queryByRole("combobox", { name: "Tunnel protocol" })).toBeNull();
+     selectOption(screen.getByRole("combobox", { name: "Connection provider" }), "cloudflare_named");
++    const protocol = screen.getByRole("combobox", { name: "Tunnel protocol" });
++    expect(protocol).toHaveValue("Automatic");
++    selectOption(protocol, "http2");
+     expect(screen.getByText(/Save the planned HTTPS hostname/)).toBeVisible();
+     expect(screen.getByText("Save the connection to prepare the local address.")).toBeVisible();
+     expect(screen.queryByRole("button", {name:"Copy Service URL"})).toBeNull();
+@@ -29,7 +33,7 @@ describe("Cloudflare connection configuration",()=>{
+     fireEvent.change(screen.getByLabelText("Fixed HTTPS origin"),{target:{value:"https://mcp.example/"}});
+     fireEvent.change(screen.getByLabelText("Tunnel token"),{target:{value:"private-named-token"}});
+     fireEvent.click(screen.getByRole("button",{name:"Save"}));
+-    await waitFor(()=>expect(saved?.provider).toEqual({kind:"cloudflare_named",public_origin:"https://mcp.example",tunnel_id:"named-id"}));
++    await waitFor(()=>expect(saved?.provider).toEqual({kind:"cloudflare_named",public_origin:"https://mcp.example",tunnel_id:"named-id",protocol:"http2"}));
+     expect(saved).toMatchObject({cloudflare_token:"private-named-token",api_key:null,host_mode:"embedded",expected_revision:null});
+     expect(screen.getByLabelText("Tunnel token")).toHaveValue("");
+     expect(api.saveTunnelProfile.mock.calls[0][0].cloudflare_token).toBeNull();
+@@ -39,6 +43,7 @@ describe("Cloudflare connection configuration",()=>{
+     api.saveTunnelProfile.mockImplementation(async request=>{saved=structuredClone(request);return {};});
+     render(wrap(<ConnectionEditor profile={null} persistentLocal onState={vi.fn()} onClose={vi.fn()} />));
+     selectOption(screen.getByRole("combobox", { name: "Connection provider" }), "cloudflare_quick");
++    expect(screen.queryByRole("combobox", { name: "Tunnel protocol" })).toBeNull();
+     expect(screen.queryByLabelText("API key")).toBeNull();expect(screen.queryByLabelText("Tunnel ID")).toBeNull();expect(screen.queryByLabelText("Tunnel token")).toBeNull();
+     expect(screen.getByText(/addresses change on reconnect/)).toBeInTheDocument();
+     fireEvent.change(screen.getByLabelText("Name"),{target:{value:"Quick"}});
+@@ -61,7 +66,16 @@ describe("Cloudflare connection configuration",()=>{
+     render(wrap(<ConnectionEditor profile={profile} persistentLocal onState={vi.fn()} onClose={vi.fn()} />));
+     expect(screen.getByLabelText("Tunnel token")).toHaveValue("");expect(screen.getByRole("combobox", { name: "Connection provider" })).toBeDisabled();expect(screen.getByLabelText("Tunnel ID")).toBeDisabled();
+     fireEvent.click(screen.getByRole("button",{name:"Save"}));
+-    await waitFor(()=>expect(saved).toMatchObject({id:"cf",expected_revision:4,cloudflare_token:null}));
++    await waitFor(()=>expect(saved).toMatchObject({id:"cf",expected_revision:4,cloudflare_token:null,provider:{protocol:"auto"}}));
++  });
++  it("loads a saved QUIC preference and allows an explicit return to automatic", async () => {
++    const profile = connectionFixture({ id: "cf", revision: 5, provider: { kind: "cloudflare_named", public_origin: "https://current.example", tunnel_id: "named", protocol: "quic" }, tunnel_id: "named", source: "environment", host_mode: "embedded" });
++    render(wrap(<ConnectionEditor profile={profile} persistentLocal onState={vi.fn()} onClose={vi.fn()} />));
++    const protocol = screen.getByRole("combobox", { name: "Tunnel protocol" });
++    expect(protocol).toHaveValue("QUIC");
++    selectOption(protocol, "auto");
++    fireEvent.click(screen.getByRole("button", { name: "Save" }));
++    await waitFor(() => expect(api.saveTunnelProfile.mock.calls[0][0]).toMatchObject({ expected_revision: 5, cloudflare_token: null, provider: { protocol: "auto" } }));
+   });
+   it("omits an untouched DCR policy on edit and explains explicit revocation", async () => {
+     const profile = connectionFixture({ provider: {kind:"cloudflare_quick"}, oauth_dynamic_registration_enabled: true });
 ```
 
-**File**: `crates/webcodex-browser/src/cdp.rs` (modified, +103/-11)
+**File**: `apps/desktop/src/features/connection/ConnectionEditor.tsx` (modified, +17/-2)
 ```diff
-@@ -1775,18 +1775,60 @@ impl BrowserBackend for CdpBackend {
+@@ -3,7 +3,7 @@ import { Alert, Button, Checkbox, Select, PasswordInput, TextInput } from "@mant
+ import { desktopApi } from "../../lib/desktop-api";
+ import type { DesktopError, DesktopState } from "../../models/topology";
+ import { DesktopErrorAlert } from "../../components/DesktopErrorAlert";
+-import type { TunnelConnection, TunnelHostMode, TunnelProfileRequest, TunnelProvider } from "../../models/connections-tools";
++import type { CloudflareProtocol, TunnelConnection, TunnelHostMode, TunnelProfileRequest, TunnelProvider } from "../../models/connections-tools";
+ import { normalizeDesktopError } from "../../i18n/presentation";
+ import { useProduct } from "../../i18n/product";
+ import { useLocale } from "../../i18n/locale";
+@@ -31,6 +31,9 @@ export function ConnectionEditor({ ingressPort, profile, geminiNamed = false, ch
+   const [apiKey, setApiKey] = useState("");
+   const [providerKind, setProviderKind] = useState<TunnelProvider["kind"]>(profile?.provider?.kind ?? (geminiNamed ? "cloudflare_named" : "openai"));
+   const [publicOrigin, setPublicOrigin] = useState(profile?.provider?.kind === "cloudflare_named" ? profile.provider.public_origin : "");
++  const [protocol, setProtocol] = useState<CloudflareProtocol>(
++    profile?.provider?.kind === "cloudflare_named" ? profile.provider.protocol ?? "auto" : "auto",
++  );
+   const [cloudflareToken, setCloudflareToken] = useState("");
+   const cloudflare = providerKind !== "openai";
+   const named = providerKind === "cloudflare_named";
+@@ -64,7 +67,7 @@ export function ConnectionEditor({ ingressPort, profile, geminiNamed = false, ch
+     if (cloudflare) {
+       if (environmentId) request.expected_target = {environment_id: environmentId, configuration_id: profile?.configuration_id ?? null};
+       if (!profile || dcr !== savedDcr) request.oauth_dynamic_registration_enabled = dcr;
+-      request.provider = named ? {kind:"cloudflare_named",public_origin:publicOrigin.trim().replace(/\/$/, ""),tunnel_id:tunnelId.trim()} : {kind:"cloudflare_quick"};
++      request.provider = named ? {kind:"cloudflare_named",public_origin:publicOrigin.trim().replace(/\/$/, ""),tunnel_id:tunnelId.trim(),protocol} : {kind:"cloudflare_quick"};
+       request.cloudflare_token = named ? cloudflareToken || null : null;
+       request.api_key = null;
+     }
+@@ -107,6 +110,18 @@ export function ConnectionEditor({ ingressPort, profile, geminiNamed = false, ch
+       {(!cloudflare || named) && <TextInput className="field-group" id="connection-profile-tunnel-id" label="Tunnel ID" aria-label="Tunnel ID" name="tunnel_id" value={tunnelId} onChange={event => setTunnelId(event.currentTarget.value)} required maxLength={256} pattern="(?:[A-Za-z0-9_]|-)+" spellCheck={false} autoCapitalize="none" autoFocus={simpleChatgpt} disabled={busy || identityLocked} description={identityLocked ? c("tunnelIdentityLocked") : undefined} />}
+       {!cloudflare && <PasswordInput className="field-group" id="connection-profile-api-key" label="API key" aria-label="API key" name="api_key" value={apiKey} onChange={event => setApiKey(event.currentTarget.value)} required={!profile?.credential_present} maxLength={8192} autoComplete="new-password" spellCheck={false} disabled={busy} description={profile?.credential_present ? p("savedKey") : undefined} />}
+       {named && <><TextInput label={c("publicOrigin")} aria-label={c("publicOrigin")} type="url" maxLength={2048} required value={publicOrigin} onChange={event => setPublicOrigin(event.currentTarget.value)} placeholder="https://mcp.example.com" disabled={busy} /><PasswordInput label={c("cloudflareToken")} aria-label={c("cloudflareToken")} value={cloudflareToken} onChange={event => setCloudflareToken(event.currentTarget.value)} required={!profile?.credential_present} maxLength={8192} autoComplete="new-password" disabled={busy} description={profile?.credential_present ? p("savedKey") : undefined} /></>}
++      {named && persistentLocal && <Select
++        label={c("tunnelProtocol")}
++        aria-label={c("tunnelProtocol")}
++        description={c("tunnelProtocolHelp")}
++        value={protocol}
++        allowDeselect={false}
++        disabled={busy}
++        data={[{ value: "auto", label: c("protocolAuto") }, { value: "http2", label: "HTTP/2" }, { value: "quic", label: "QUIC" }]}
++        onChange={value => {
++          if (value === "auto" || value === "http2" || value === "quic") setProtocol(value);
++        }}
++      />}
+       {cloudflare && <Checkbox label={c("dcrLabel")} description={savedDcr && !dcr ? c("dcrDisable") : c("dcrHelp")} checked={dcr} onChange={event => setDcr(event.currentTarget.checked)} disabled={busy} />}
+       {providerKind === "cloudflare_quick" && <p className="workspace-notice">{c("quickReauthorize")}</p>}
+       {!simpleChatgpt && (cloudflare || !persistentLocal || hostMode === "embedded") && <Checkbox className="profile-checkbox" id="connection-profile-autostart" label={hostMode === "embedded" ? c("serverAutostart") : c("autostart")} checked={autos
+```
+
+**File**: `apps/desktop/src/i18n/connections-tools.ts` (modified, +11/-0)
+```diff
+@@ -69,6 +69,17 @@ export const CONNECTIONS_TOOLS_MESSAGES = {
+   cloudflareSelectService: ["Enable Start automatically in Edit to select this standalone Cloudflare service before starting it.", "请在编辑中启用自动启动，以选择此独立 Cloudflare 服务后再启动。", "Vor dem Start unter Bearbeiten den automatischen Start aktivieren, um diesen eigenständigen Cloudflare-Dienst auszuwählen.", "Activez le démarrage automatique dans Modifier pour sélectionner ce service Cloudflare indépendant avant de le démarrer.", "起動前に編集で自動起動を有効にし、この個別の Cloudflare サービスを選択してください。", "시작하기 전에 편집에서 자동 시작을 켜 이 독립 Cloudflare 서비스를 선택하세요.", "請在編輯中啟用自動啟動，以選取此獨立 Cloudflare 服務後再啟動。"],
+   copyCredentials: ["Copy credentials", "复制凭据", "Zugangsdaten kopieren", "Copier les identifiants", "認証情報をコピー", "자격 증명 복사", "複製憑據"],
+   provider: ["Connection provider", "连接提供方", "Verbindungsanbieter", "Fournisseur de connexion", "接続プロバイダー", "연결 공급자", "連線提供方"],
++  tunnelProtocol: ["Tunnel protocol", "隧道传输协议", "Tunnelprotokoll", "Protocole du tunnel", "トンネルのプロトコル", "터널 프로토콜", "隧道傳輸協定"],
++  protocolAuto: ["Automatic", "自动", "Automatisch", "Automatique", "自動", "자동", "自動"],
++  tunnelProtocolHelp: [
++    "If UDP is unreliable, try HTTP/2. Changes take effect on the next tunnel start.",
++    "若 UDP 连接不稳定，可尝试 HTTP/2。更改将在下次启动隧道时生效。",
++    "Bei instabilem UDP hilft möglicherweise HTTP/2. Änderungen gelten ab dem nächsten Tunnelstart.",
++    "Si la connexion UDP est instable, essayez HTTP/2. La modification prendra effet au prochain démarrage du tunnel.",
++    "UDP が不安定な場合は HTTP/2 をお試しください。変更は次回のトンネル起動時に反映されます。",
++    "UDP 연결이 불안정하면 HTTP/2를 사용해 보세요. 변경 사항은 다음 터널 시작 시 적용됩니다.",
++    "若 UDP 連線不穩定，可嘗試 HTTP/2。變更會在下次啟動隧道時生效。",
++  ],
+   cloudflareNamed: ["Cloudflare Named Tunnel", "Cloudflare 固定隧道", "Cloudflare Named Tunnel", "Tunnel Cloudflare fixe", "Cloudflare 固定 Tunnel", "Cloudflare 고정 Tunnel", "Cloudflare 固定 Tunnel"],
+   cloudflareQuick: ["Cloudflare Quick Tunnel", "Cloudflare 临时隧道", "Cloudflare Quick Tunnel", "Tunnel Cloudflare temporaire", "Cloudflare 一時 Tunnel", "Cloudflare 임시 Tunnel", "Cloudflare 臨時 Tunnel"],
+   cloudflareHelp: ["Cloudflare exposes this Server through OAuth. Enter the Tunnel token only when saving or replacing it.", "Cloudflare 通过 OAuth 公开此 Server。仅保存或替换时输入 Tunnel 令牌。", "Cloudflare stellt diesen Server über OAuth bereit. Tunnel-Token nur beim Speichern oder Ersetzen eingeben.", "Cloudflare expose ce Server via OAuth. Saisissez le jeton uniquement pour l’enregistrer ou le remplacer.", "Cloudflare は OAuth でこの Server を公開します。保存または置換時にのみ Tunnel トークンを入力してください。", "Cloudflare는 OAuth로 이 Server를 공개합니다. 저장 또는 교체할 때만 Tunnel 토큰을 입력하세요.", "Cloudflare 透過 OAuth 公開此 Server。僅儲存或替換時輸入 Tunnel 令牌。"],
+```
+
+**File**: `apps/desktop/src/models/connections-tools.ts` (modified, +2/-1)
+```diff
+@@ -1,4 +1,5 @@
+-export type TunnelProvider = { kind: "openai" } | { kind: "cloudflare_named"; public_origin: string; tunnel_id: string } | { kind: "cloudflare_quick" };
++export type CloudflareProtocol = "auto" | "http2" | "quic";
++export type TunnelProvider = { kind: "openai" } | { kind: "cloudflare_named"; public_origin: string; tunnel_id: string; protocol?: CloudflareProtocol } | { kind: "cloudflare_quick" };
+ export interface CloudflareConnectionStatus {
+   profile_id: string; configuration_id: string; server_instance_id: string; process_generation: number;
+   lifecycle: "stopped" | "starting" | "running" | "disconnected" | "error";
+```
+
+**File**: `crates/webcodex-cli/src/environment.rs` (modified, +10/-1)
+```diff
+@@ -7,7 +7,7 @@ mod cloudflare;
+ mod commands;
+ mod update;
  
-     fn close_page(&mut self, target_id: &str) -> BrowserResult<()> {
-         let deadline = Instant::now() + REQUEST_TIMEOUT;
--        let result = self
--            .browser_call_until(
--                "Target.closeTarget",
--                json!({ "targetId": target_id }),
--                true,
--                deadline,
--            )
--            .map(|_| ());
--        if result.is_ok() {
--            self.collectors.remove(target_id);
-+        self.browser_call_until(
-+            "Target.closeTarget",
-+            json!({ "targetId": target_id }),
-+            true,
-+            deadline,
-+        )
-+        .map_err(|mut error| {
-+            // External leases can become stale after dispatch; retain their
-+            // bridge-specific recovery instead of observing a revoked lease.
-+            if matches!(&self.owner, CdpOwner::Owned { .. })
-+                && error.execution_state == crate::types::ExecutionState::OutcomeUnknown
-+            {
-+                error.recovery_action = Some("pages");
-+            }
-+            error
-+        })?;
-+
-+        // Chromium can acknowledge Target.closeTarget before the exact target
-+        // disappears from /json/list. Returning success early lets Supervisor
-+        // discard the page identity and then mint a new one for the same tab.
-+        // The external bridge already awaits chrome.tabs.remove; preserve that path.
-+        if let CdpOwner::Owned {
-+            child, endpoint, ..
-+        } = &mut self.owner
-+        {
-+            let port = endpoint.port().unwrap_or_default();
-+            confirm_closed_target(deadline, |deadline| {
-+                let exited = |child: &mut ManagedChild| {
-+                    child
-+                        .try_wait()
-+                        .map(|status| status.is_some())
-+                        .map_err(|error| {
-+                            BrowserError::observed(
-+                                "cdp_process_check_failed",
-+                                format!(
-+                                    "Could not verify the exact owned Browser process: {error}"
-+                                ),
-+                                None,
-+                            )
-+                        })
-+                };
-+                // Closing the last tab can end the exact owned process.
-+                if exited(child)? {
-+                    return Ok(true);
-+                }
-+                let observed = fetch_page_descriptors(port, deadline);
-+                if exited(child)? {
-+                    return Ok(true);
-+                }
-+                target_absent(&observed?, target_id)
-+            })?;
+-const USAGE: &str = "webcodex environment <COMMAND>\n\nconfigure [--create | --join URL] [--runner] [--runner-name NAME] [--project PATH | --no-project]\n          [--scope user|system]\n          [--code-stdin | --token-file PATH] [--new-pairing-code]\nresume    [--code-stdin] [--new-pairing-code] [--token-file PATH]\ninvite\nadd-project PATH [--code-stdin] [--new-pairing-code]\nremove-project PROJECT_ID\nstatus|doctor\npaths|backup-manifest (read-only metadata; no files or restore)\nstart|stop|restart <server|runner|tunnel> [--profile PROFILE]\nrepair-credential runner\nrepair-user-credential [--token-file PATH]\nuninstall-service <server|runner|tunnel> [--profile PROFILE]\nconfigure-tunnel [PROFILE] [--provider openai|cloudflare_named|cloudflare_quick]\n                 [--host embedded|standalone] [--name NAME] [--autostart true|false]\n                 [--expected-revision N] [--credentials-file PATH | --token-file PATH]\n                 [--public-origin HTTPS_ORIGIN --tunnel-id ID] [--ingress-port PORT] [--oauth-dcr true|false]\nprepare-cloudflared --json (prepare and verify the component for the current user)\ncloudflare-status|cloudflare-start|cloudflare-stop PROFILE\ncloudflare-oauth PROFILE --redirect-uri URL [--scopes JSON_ARRAY] [--replace]\ntunnel-status [PROFILE]\ntunnel-diagnose PROFILE --environment-dir PATH (read-only, including catalog-only configurations)\nrecover-tunnel PROFILE --environment-dir PATH [--apply --accept-uncertain-effects\n               --expected-environment-id ID --expected-revision N --expected-run-id ID]\ntunnel-host PROFILE --host embedded|standalone\nremove-tunnel [PROFILE] [--expected-revision N]\nupdate status|check|download|apply|resume|rollback (use update --help)\nupgrade-preflight|upgrade-prepare --candidate-dir PATH [--development-build]\nupgrade-finish|upgrade-rollback\ninstaller-authorize --upgrade-receipt PATH --candidate-dir PATH\ninstaller-apply --upgrade-receipt PATH --candidate-dir PATH --installer-file PATH --installer-target TARGET (OS authorization required)\ninstaller-verify --candidate-dir PATH [--installer-target TARGET]\ninstaller-verify-same --candidate-dir PATH --expected-runtime-dir PATH [--installer-target TARGET]\ninstaller-classify --expected-runtime-dir PATH (Windows)\npackage-upgrade-preflight|package-upgrade-prepare|package-upgrade-verify --candidate-dir PATH --expected-runtime-dir PATH (Windows)\npackage-upgrade-finish|package-upgrade-rollback --expected-runtime-dir PATH (Windows)\ninstaller-finish|installer-cancel\n\nPublic environment commands accept --json and --environment-dir PATH.\nInstaller finalization uses only the fixed owner authorization.\nAdvanced: --bin-dir PATH (configure only).\n--runner enables local work without requiring an initial project.\nNew environments default to user services; saved environments retain their manager.\nUser scope: Linux systemd user manager (linger-dependent), macOS login LaunchAgent, Windows signed-in user task.\nSystem scope: boot services with explicit OS authorization; no automatic fallback.\nSame-machine creation issues separate local credentials automatically, without pairing input.\nViewer-only uses a user credential; pairing codes are only for Runner machines.\nOpenAI credentials use hidden input or protected JSON with tunnel_id and api_key.\nNamed Cloudflare uses protected JSON with tunnel_id, public_origin and token, or --token-file plus identity/origin options. Quick Tunnel takes no credentials or saved origin.\nNew Cloudflare profiles default to embedded Server ownership; OpenAI retains its standalone default.\nExisting Cloudflare edits require --expected-revision. Separate Cloudflare services must be selected for startup before installation; stop and uninstall before deselecting them.\nCloudflare OAuth configuration returns a newly issued client secret once; repeat configuration retains the existing secret. Use --replace explicitly to recover a lost secret or change the callback; replacement revokes the previous client authorization.\nRuntime Join: configure --join URL --runner --no-project (hidden terminal pairing input, or --code-stdin).\nJoining starts only this machine’s Runner; it never creates or starts the central Server.\n";
++const USAGE: &str = "webcodex environment <COMMAND>\n\nconfigure [--create | --join URL] [--runner] [--runner-name NAME] [--project PATH | --no-project]\n          [--scope user|system]\n          [--code-stdin | --token-file PATH] [--new-pairing-code]\nresume    [--code-stdin] [--new-pairing-code] [--token-file PATH]\ninvite\nadd-project PATH [--code-stdin] [--new-pairing-code]\nremove-project PROJECT_ID\nstatus|doctor\npaths|backup-manifest (read-only metadata; no files or restore)\nstart|stop|restart <server|runner|tunnel> [--profile PROFILE]\nrepair-credential runner\nrepair-user-credential [--token-file PATH]\nuninstall-service <server|runner|tunnel> [--profile PROFILE]\nconfigure-tunn
+```
+
+**File**: `crates/webcodex-cli/src/environment/cloudflare.rs` (modified, +25/-7)
+```diff
+@@ -8,7 +8,15 @@ const CONTROL_ACTION_REJECTED: &str = "The owning Server rejected the Cloudflare
+ const INGRESS_RESTART_REQUIRED: &str = "The owning Server has not applied its Cloudflare ingress configuration; restart that Server, then refresh its profile status and retry";
+ 
+ pub(super) fn validate_input(input: &Input) -> Result<(), String> {
++    if input.protocol.is_some()
++        && input
++            .tunnel_provider
++            .is_some_and(|kind| kind != ServerTunnelProvider::CloudflareNamed)
++    {
++        return Err("--protocol requires a Cloudflare Named Tunnel".into());
++    }
+     if (input.tunnel_provider.is_some()
++        || input.protocol.is_some()
+         || input.public_origin.is_some()
+         || input.tunnel_id.is_some()
+         || input.name.is_some()
+@@ -99,6 +107,9 @@ pub(super) fn selected_provider(
+             _ => ServerTunnelProvider::Openai,
          }
--        result
-+        self.collectors.remove(target_id);
-+        Ok(())
-     }
- 
-     fn shutdown(&mut self, timeout: Duration) -> BrowserResult<()> {
-@@ -1821,6 +1863,56 @@ impl BrowserBackend for CdpBackend {
-     }
- }
- 
-+// Use the full bounded descriptor list, not the truncated page projection:
-+// only an exact, valid target inventory can prove a target is absent.
-+fn target_absent(descriptors: &[Value], target_id: &str) -> BrowserResult<bool> {
-+    let mut present = false;
-+    for descriptor in descriptors {
-+        let id = descriptor
-+            .get("id")
-+            .and_then(Value::as_str)
-+            .filter(|id| !id.is_empty())
-+            .ok_or_else(|| {
-+                BrowserError::observed(
-+                    "cdp_list_invalid",
-+                    "CDP target inventory contained an invalid target identity",
-+                    None,
-+                )
-+            })?;
-+        present |= id == target_id;
+     });
++    if input.protocol.is_some() && provider != ServerTunnelProvider::CloudflareNamed {
++        return Err("--protocol requires a Cloudflare Named Tunnel".into());
 +    }
-+    Ok(!present)
-+}
-+
-+fn confirm_closed_target(
-+    deadline: Instant,
-+    mut observe_absence: impl FnMut(Instant) -> BrowserResult<bool>,
-+) -> BrowserResult<()> {
-+    while Instant::now() < deadline {
-+        let absent = observe_absence(deadline).map_err(|error| {
-+            BrowserError::uncertain(
-+                "page_close_unconfirmed",
-+                format!(
-+                    "Close was dispatched but target absence could not be confirmed: {}",
-+                    error.message
-+                ),
-+                "pages",
-+            )
-+        })?;
-+        if absent && Instant::now() < deadline {
-+            return Ok(());
-+        }
-+        std::thread::sleep(
-+            Duration::from_millis(10).min(deadline.saturating_duration_since(Instant::now())),
-+        );
-+    }
-+    Err(BrowserError::uncertain(
-+        "page_close_unconfirmed",
-+        "Close was dispatched but target absence was not confirmed within the shared CDP deadline",
-+        "pages",
-+    ))
-+}
-+
- fn pre_dispatch_error(mut error: BrowserError) -> BrowserError {
-     error.execution_state = crate::types::ExecutionState::NotStarted;
-     error.recovery_action = None;
+     if provider == ServerTunnelProvider::Openai
+         && (input.token_file.is_some()
+             || input.public_origin.is_some()
+@@ -155,15 +166,22 @@ pub(super) async fn configure(
+         .map(|path| read_named_credentials(&absolute(path)?))
+         .transpose()?;
+     let kind = selected_provider(store, input)?;
+-    let (saved_origin, saved_identity) = match saved.map(|profile| &profile.provider) {
+-        Some(TunnelProvider::CloudflareNamed {
+-            public_origin,
+-            tunnel_id,
+-        }) => (Some(public_origin.as_str()), Some(tunnel_id.as_str())),
+-        _ => (None, None),
+-    };
++    let (saved_origin, saved_identity, saved_protocol) =
++        match saved.map(|profile| &profile.provider) {
++            Some(TunnelProvider::CloudflareNamed {
++                public_origin,
++                tunnel_id,
++                protocol,
++            }) => (
++                Some(public_origin.as_str()),
++                Some(tunnel_id.as_str()),
++                *protocol,
++            ),
++            _ => (None, None, CloudflareProtocol::Auto),
++        };
+     let provider = match kind {
+         ServerTunnelProvider::CloudflareNamed => TunnelProvider::CloudflareNamed {
++            protocol: input.protocol.unwrap_or(saved_protocol),
+             public_origin: one_value(
+                 input.public_origin.as_deref(),
+                 credentials
 ```
 
-**File**: `crates/webcodex-browser/src/cdp/tests/launch.rs` (modified, +58/-0)
+**File**: `crates/webcodex-cli/src/environment/cloudflare/tests.rs` (modified, +43/-0)
 ```diff
-@@ -25,3 +25,61 @@ fn windows_owned_chromium_launch_reaches_real_cdp() {
-     assert!(!managed.pages().unwrap().is_empty());
-     drop(managed);
+@@ -29,6 +29,49 @@ fn profile() -> CloudflareTunnelRuntimeProfile {
+     }
  }
-+
+ 
 +#[test]
-+#[ignore = "requires explicit WEBCODEX_BROWSER_EXECUTABLE for real Windows CDP"]
-+fn windows_owned_chromium_close_target_observation_stress_live() {
-+    use std::collections::BTreeSet;
-+    let executable = PathBuf::from(
-+        std::env::var_os("WEBCODEX_BROWSER_EXECUTABLE")
-+            .expect("set WEBCODEX_BROWSER_EXECUTABLE to an absolute Chromium executable"),
-+    );
-+    assert!(executable.is_absolute() && executable.is_file());
-+    let mut backend = CdpBackend::launch(&executable).unwrap();
-+    let ids = |backend: &CdpBackend, deadline| -> BTreeSet<String> {
-+        backend
-+            .page_list_until(deadline)
-+            .unwrap()
-+            .into_iter()
-+            .map(|page| page.target_id)
-+            .collect()
-+    };
-+    let initial_deadline = Instant::now() + REQUEST_TIMEOUT;
-+    let baseline = loop {
-+        let observed = ids(&backend, initial_deadline);
-+        if !observed.is_empty() {
-+            break observed;
-+        }
-+        assert!(
-+            Instant::now() < initial_deadline,
-+            "initial page was not observed"
-+        );
-+        std::thread::sleep(Duration::from_millis(10));
-+    };
-+    let mut max_close_ms = 0;
-+    for round in 1..=100 {
-+        let target = backend.new_page().unwrap();
-+        let mut expected = baseline.clone();
-+        assert!(expected.insert(target.clone()));
-+        let deadline = Instant::now() + Duration::from_secs(2);
-+        loop {
-+            let observed = ids(&backend, deadline);
-+            assert!(observed.is_subset(&expected), "unexpected page on create");
-+            if observed == expected {
-+                break;
-+            }
-+            assert!(Instant::now() < deadline, "create target not observed");
-+            std::thread::sleep(Duration::from_millis(5));
-+        }
-+        let started = Instant::now();
-+        backend.close_page(&target).unwrap();
-+        max_close_ms = max_close_ms.max(started.elapsed().as_millis());
++fn cloudflare_protocol_is_closed_and_named_only() {
++    for (arg, expected) in [
++        ("auto", CloudflareProtocol::Auto),
++        ("http2", CloudflareProtocol::Http2),
++        ("quic", CloudflareProtocol::Quic),
++    ] {
 +        assert_eq!(
-+            ids(&backend, Instant::now() + REQUEST_TIMEOUT),
-+            baseline,
-+            "successful close exposed an obsolete target in round {round}"
++            input(&[
++                "configure-tunnel",
++                "named",
++                "--protocol",
++                arg,
++                "--expected-revision",
++                "4"
++            ])
++            .unwrap()
++            .protocol,
++            Some(expected)
 +        );
 +    }
-+    eprintln!("CLOSE_STRESS rounds=100 verified=100 max_close_ms={max_close_ms}");
-+    drop(backend);
-+}
-```
-
-**File**: `crates/webcodex-browser/src/cdp/tests/transport.rs` (modified, +57/-0)
-```diff
-@@ -8,6 +8,63 @@ use std::sync::{
- };
- use std::thread;
- 
-+#[test]
-+fn close_confirmation_uses_exact_complete_target_inventory() {
-+    assert!(!target_absent(
-+        &[json!({"id":"exact-target"}), json!({"id":"other"})],
-+        "exact-target"
-+    )
-+    .unwrap());
-+    assert!(target_absent(&[json!({"id":"exact-target-other"})], "exact-target").unwrap());
-+    assert!(target_absent(&[], "exact-target").unwrap());
-+    for malformed in [json!({}), json!({"id":null}), json!({"id":""})] {
-+        assert!(target_absent(&[malformed], "exact-target").is_err());
++    for provider in ["cloudflare_quick", "openai"] {
++        assert!(input(&[
++            "configure-tunnel",
++            "--provider",
++            provider,
++            "--protocol",
++            "http2"
++        ])
++        .is_err());
 +    }
++    assert!(input(&["cloudflare-start", "named", "--protocol", "quic"]).is_err());
++    assert!(input(&["configure-tunnel", "--protocol", "http3"]).is_err());
++    assert!(input(&[
++        "configure-tunnel",
++        "--protocol",
++        "auto",
++        "--protocol",
++        "quic"
++    ])
++    .is_err());
 +}
 +
-+#[test]
-+fn close_confirmation_observes_until_exact_target_disappears() {
-+    let deadline = Instant::now() + Duration::from_secs(1);
-+    let mut observations = 0;
-+    confirm_closed_target(deadline, |same_deadline| {
-+        assert_eq!(same_deadline, deadline);
-+        observations += 1;
-+        Ok(observations == 3)
-+    })
-+    .unwrap();
-+    assert_eq!(observations, 3);
-+}
-+
-+#[test]
-+fn close_confirmation_never_reports_success_on_failed_or_expired_observation() {
-+    let mut observations = 0;
-+    let error = confirm_closed_target(Instant::now() + Duration::from_secs(1), |_| {
-+        observations += 1;
-+        Err(BrowserError::not_started(
-+            "fixture_observation_failed",
-+            "fixture read failed",
-+        ))
-+    })
-+    .unwrap_err();
-+    assert_eq!(observations, 1);
-+    assert_eq!(error.execution_state, ExecutionState::OutcomeUnknown);
-+    assert_eq!(error.kind, "page_close_unconfirmed");
-+    assert_eq!(error.recovery_action, Some("pages"));
-+
-+    let error = confirm_closed_target(Instant::now(), |_| {
-+        panic!("expired deadline dispatched a read")
-+    })
-+    .unwrap_err();
-+    assert_eq!(error.execution_state, ExecutionState::OutcomeUnknown);
-+    assert_eq!(error.recovery_action, Some("pages"));
-+
-+    let error = confirm_closed_target(Instant::now() + Duration::from_millis(25), |_| Ok(false))
-+        .unwrap_err();
-+    assert_eq!(error.kind, "page_close_unconfirmed");
-+    assert_eq!(error.execution_state, ExecutionState::OutcomeUnknown);
-+    assert_eq!(error.recovery_action, Some("pages"));
-+}
-+
- fn accept_until(listener: &TcpListener, deadline: Instant) -> TcpStream {
-     listener.set_nonblocking(true).unwrap();
-     loop {
-```
-
-**File**: `crates/webcodex-runner/src/webcodex_runner/browser/tests/user_handoff.rs` (modified, +11/-2)
-```diff
-@@ -209,11 +209,20 @@ fn managed_browser_minimized_surface_round_trip_live() {
-     }
- 
-     // CDP remains independent of the native visibility state.
--    let count = supervisor.pages(&owned.id, 32).unwrap().len();
-+    let baseline = supervisor.pages(&owned.id, 32).unwrap();
-+    let count = baseline.len();
-     let added = supervisor.new_page(&owned.id).unwrap();
-     assert_eq!(supervisor.pages(&owned.id, 32).unwrap().len(), count + 1);
-     supervisor.close_page(&owned.id, &added.page_id).unwrap();
--    assert_eq!(supervisor.pages(&owned.id, 32).unwrap().len(), count);
-+    let baseline_ids: std::collections::BTreeSet<_> =
-+        baseline.iter().map(|page| page.page_id.clone()).collect();
-+    let current_ids: std::collections::BTreeSet<_> = supervisor
-+        .pages(&owned.id, 32)
-+        .unwrap()
-+        .into_iter()
-+        .map(|page| page.page_id)
-+        .collect();
-+    assert_eq!(current_ids, baseline_ids);
- 
-     // Chromium may raise its native window while creating a foreground tab.
-     // Test recovery from a genuinely minimized state independently of CDP.
-```
-
----
-
-### Incident Patch 2: `3e89e4bb` (2026-12-02)
-**Commit Message**: fix(desktop): clarify Gemini custom app availability (#1476)
-
-**File**: `apps/desktop/src/i18n/connections-tools.ts` (modified, +1/-1)
-```diff
-@@ -45,7 +45,7 @@ export const CONNECTIONS_TOOLS_MESSAGES = {
-   openGemini: ["Open Gemini", "打开 Gemini", "Gemini öffnen", "Ouvrir Gemini", "Gemini を開く", "Gemini 열기", "開啟 Gemini"],
-   geminiSteps: ["Connection steps", "查看连接步骤", "Verbindungsschritte", "Étapes de connexion", "接続手順", "연결 단계", "查看連線步驟"],
-   geminiInstructions: ["In Gemini settings, open Connected Apps → Custom apps, paste the MCP address and continue. Sign in on the WebCodex page and approve access. To retry a canceled sign-in, open the app in Gemini again.", "在 Gemini 设置中打开 Connected Apps → Custom apps，粘贴 MCP 地址并继续。在 WebCodex 页面登录并授权。若取消了登录，可在 Gemini 中重新打开该应用。", "Öffne in Gemini unter Einstellungen „Connected Apps → Custom apps“, füge die MCP-Adresse ein und fahre fort. Melde dich bei WebCodex an und erlaube den Zugriff. Öffne die App nach einem Abbruch erneut.", "Dans les paramètres Gemini, ouvrez Connected Apps → Custom apps, collez l’adresse MCP et continuez. Connectez-vous sur WebCodex et autorisez l’accès. Après une annulation, rouvrez l’appli dans Gemini.", "Gemini の設定で Connected Apps → Custom apps を開き、MCP アドレスを貼り付けて続行します。WebCodex でログインして許可してください。キャンセルした場合は Gemini でアプリを開き直します。", "Gemini 설정의 Connected Apps → Custom apps에서 MCP 주소를 붙여넣고 계속하세요. WebCodex에서 로그인하고 접근을 승인하세요. 취소했다면 Gemini에서 앱을 다시 여세요.", "在 Gemini 設定中開啟 Connected Apps → Custom apps，貼上 MCP 位址後繼續。在 WebCodex 頁面登入並授權。若取消登入，可在 Gemini 中重新開啟該應用程式。"],
--  geminiEligibility: ["Google currently requires a US personal account, age 18 or older, English and Gemini History on.", "Google 目前要求使用美国地区的个人账号，年满 18 岁，使用英语并开启 Gemini 历史记录。", "Google verlangt derzeit ein privates Konto in den USA, ein Mindestalter von 18 Jahren, Englisch und aktivierten Gemini-Verlauf.", "Google exige actuellement un compte personnel aux États-Unis, 18 ans minimum, l’anglais et l’historique Gemini activé.", "現在 Google は、米国内の 18 歳以上の個人アカウント、英語、Gemini の履歴の有効化を必要としています。", "현재 Google은 미국 내 만 18세 이상 개인 계정, 영어 사용 및 Gemini 기록 활성화를 요구합니다.", "Google 目前要求使用美國地區的個人帳戶，年滿 18 歲，使用英語並開啟 Gemini 歷史記錄。"],
-+  geminiEligibility: ["Google lists region and language restrictions, but availability can vary. If you see Custom apps in Gemini, try connecting WebCodex.", "Google 官方文档列出了地区和语言限制，但实际可用情况可能有所不同。如果你在 Gemini 中看到 Custom apps，可以尝试连接 WebCodex。", "Google nennt Einschränkungen für Region und Sprache. Die Verfügbarkeit kann variieren. Wenn du in Gemini „Custom apps“ siehst, kannst du versuchen, WebCodex zu verbinden.", "Google indique des restrictions de région et de langue, mais la disponibilité peut varier. Si « Custom apps » apparaît dans Gemini, vous pouvez essayer de connecter WebCodex.", "Google の公式ヘルプには地域と言語の制限が記載されていますが、実際の提供状況は異なる場合があります。Gemini に「Custom apps」が表示されている場合は、WebCodex への接続をお試しください。", "Google 공식 문서에는 지역 및 언어 제한이 명시되어 있지만 실제 이용 가능 여부는 다를 수 있습니다. Gemini에 Custom apps가 표시되면 WebCodex 연결을 시도해 보세요.", "Google 官方文件列出地區和語言限制，但實際開放情況可能有所不同。如果你在 Gemini 中看到 Custom apps，可以嘗試連接 WebCodex。"],
-   profileOptions: ["Other Cloudflare connections", "其他 Cloudflare 连接", "Weitere Cloudflare-Verbindungen", "Autres connexions Cloudflare", "他の Cloudflare 接続", "다른 Cloudflare 연결", "其他 Cloudflare 連線"],
-   profileDetails: ["Advanced connection settings", "高级连接设置", "Erweiterte Verbindungseinstellungen", "Paramètres de connexion avancés", "接続の詳細設定", "고급 연결 설정", "進階連線設定"],
-   discoveryRetry: ["Gemini’s sign-in information is temporarily unavailable. WebCodex will check again automatically.", "暂时无法读取 Gemini 登录所需的信息，WebCodex 会自动重试。", "Die Anmeldeinformationen für Gemini sind vorübergehend nicht abrufbar. WebCodex prüft automatisch erneut.", "Les informations de connexion à Gemini sont temporairement indisponibles. WebCodex réessaiera automatiquement.", "Gemini のログイン情報を一時的に取得できません。WebCodex が自動的に再確認します。", "Gemini 로그인 정보를 일시적으로 확인할 수 없습니다. WebCodex가 자동으로 다시 확인합니다.", "暫時無法讀取 Gemini 登入所需的資訊，WebCodex 會自動重試。"],
-```
-
-**File**: `docs/desktop-guide.md` (modified, +1/-1)
-```diff
-@@ -131,7 +131,7 @@ For a **long-term connection**, open **Other Cloudflare connections → Use a fi
- | Owner or Runner unavailable | Open Runtime settings and check the local Server and its owner’s Runner. If `cloudflared` is missing, click **Connect Gemini** to download a verified binary automatically, or install version 2025.4.0 or later manually and start the connection again. |
- | Sign-in information temporarily unavailable | Leave the connection running. WebCodex automatically checks the public sign-in metadata again. |
- | Address pending or fixed address unreachable | Wait for startup and public verification. For Named, check the Cloudflare hostname route against the displayed local forwarding target, then reconnect. If copying fails, select and copy the address shown. |
--| Custom apps missing | Google currently requires a personal account, age 18 or older in the US, English and Gemini History enabled. Work and school accounts are currently ineligible for this entry point. Check the current Google help and the options available to your account. |
-+| Custom apps missing | [Google’s guide](https://support.google.com/gemini/answer/17209137) says you must be in the US, be at least 18, use a personal Google Account, and have Gemini History enabled. It lists English as the supported language. Users have reported that custom apps also work in other regions and with non-English interfaces. Check whether Custom apps appears in your Gemini account. |
- | Sign-in canceled or authorization pending | Reopen the app in Gemini, finish authorization and request Runtime status. For debugging, inspect the Event Log in Developer Mode. [Google’s debugging guide](https://developers.google.com/connected-apps/mcp/dev-mode/usage) |
- | Window closed or tunnel restarted | Persistent services run independently. Reopening Desktop reads the current status. After stopping and rebuilding Quick, copy the new address, add it in Gemini and authorize again. Named retains valid grants for the same configuration, owner and fixed origin. |
- 
-```
-
-**File**: `docs/desktop-guide.zh-CN.md` (modified, +1/-1)
-```diff
-@@ -99,7 +99,7 @@ ChatGPT 在不同工作目录之间切换时，不需要先停止 Runtime 或 Op
- | 所有者或 Runner 不可用 | 打开 Runtime 设置，检查本机 Server 和同一用户的 Runner。若提示缺少 `cloudflared`，点击**连接 Gemini**可自动下载校验版本，离线环境也可手动安装 2025.4.0 或更高版本后再启动连接。 |
- | 暂时无法读取 Gemini 登录所需的信息 | 保持连接运行，WebCodex 会自动重新检查公网登录元数据。 |
- | 地址尚未出现或固定地址无法连接 | 等待启动及公网验证完成。Named 请核对 Cloudflare 主机名路由和本机转发目标，修正后重新连接。复制失败时，可手动选中卡片中的地址复制。 |
--| 看不到 Custom apps | Google 目前要求用户位于美国、年满 18 岁、使用个人账号、选择英语并开启 Gemini 历史记录。工作或学校账号暂不支持此入口。可用性以当前账号和 Google 帮助为准。 |
-+| 看不到 Custom apps | 根据 [Google 官方文档](https://support.google.com/gemini/answer/17209137)，Gemini 自定义应用目前要求用户位于美国、年满 18 岁、使用个人 Google 账号及英语，并开启 Gemini 历史记录。有用户反馈，在其他地区、使用非英语界面也能使用此功能。实际可用性请以当前账号显示的功能为准。 |
- | 首次登录被取消，或尚未观察到授权 | 在 Gemini 重新打开应用完成授权，再查询一次 Runtime 状态。调试时可使用 Developer Mode 的 Event Log。[Google 调试指南](https://developers.google.com/connected-apps/mcp/dev-mode/usage) |
- | 关闭窗口或重新启动 | 持久化服务独立运行。重新打开 Desktop 会读取当前连接状态。Quick 停止重建后请复制新地址，在 Gemini 重新添加并授权。Named 保持同一配置、所有者及固定地址时会保留有效授权。 |
- 
-```
-
----
-
-### Incident Patch 3: `d04b5f04` (2026-12-01)
-**Commit Message**: fix(computer): map and restore minimized Windows surfaces (#1474)
-
-**File**: `crates/webcodex-computer/src/browser_handoff_tests.rs` (modified, +12/-0)
-```diff
-@@ -12,6 +12,7 @@ fn window(pid: u32, native_id: u32, title: &str) -> PlatformWindow {
-         height: 600,
-         focused: Some(false),
-         active: Some(false),
-+        minimized: false,
-     }
- }
  #[test]
-@@ -56,6 +57,17 @@ fn multiple_windows_and_truncated_inventory_are_not_guessed() {
-     assert!(exact_process_window(vec![window(0, 1, "tab")], 0).is_err());
- }
- 
-+#[test]
-+fn minimized_windows_are_resolved_by_exact_process_without_guessing() {
-+    let mut minimized = window(22, 2, "minimized");
-+    minimized.minimized = true;
-+    let found =
-+        exact_process_window(vec![window(11, 1, "minimized"), minimized.clone()], 22).unwrap();
-+    assert!(found.minimized);
-+    assert_eq!(found.native_id, 2);
-+    assert!(exact_process_window(vec![window(22, 3, "visible"), minimized], 22).is_err());
-+}
-+
- fn runtime() -> ComputerRuntime {
-     let runtime = ComputerRuntime::new(ComputerConfig {
-         max_encoded_image_bytes: 1024,
+ fn cloudflare_configuration_is_explicit_and_credential_inputs_are_files() {
+     let named = input(&[
 ```
 
-**File**: `crates/webcodex-computer/src/lib.rs` (modified, +42/-2)
+**File**: `crates/webcodex-environment/src/cloudflare_tunnel.rs` (modified, +19/-0)
 ```diff
-@@ -687,6 +687,8 @@ struct SurfaceOutput<'a> {
-     height: u32,
-     focused: Option<bool>,
-     active: Option<bool>,
-+    #[serde(skip_serializing_if = "Option::is_none")]
-+    minimized: Option<bool>,
+@@ -7,6 +7,22 @@ use crate::*;
+ use serde::{Deserialize, Serialize};
+ use std::path::{Path, PathBuf};
+ 
++/// Desired cloudflared edge transport. The connector negotiates Auto.
++#[derive(Debug, Clone, Copy, Default, Serialize, Deserialize, PartialEq, Eq)]
++#[serde(rename_all = "lowercase")]
++pub enum CloudflareProtocol {
++    #[default]
++    Auto,
++    Http2,
++    Quic,
++}
++
++impl CloudflareProtocol {
++    fn is_auto(&self) -> bool {
++        *self == Self::Auto
++    }
++}
++
+ #[derive(Debug, Clone, Default, Serialize, Deserialize, PartialEq, Eq)]
+ #[serde(tag = "kind", rename_all = "snake_case")]
+ pub enum TunnelProvider {
+@@ -15,6 +31,8 @@ pub enum TunnelProvider {
+     CloudflareNamed {
+         public_origin: String,
+         tunnel_id: String,
++        #[serde(default, skip_serializing_if = "CloudflareProtocol::is_auto")]
++        protocol: CloudflareProtocol,
+     },
+     CloudflareQuick,
  }
- 
- #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
-@@ -1096,7 +1098,21 @@ impl ComputerRuntime {
-         pid: u32,
-         bounds: Option<(i32, i32, u32, u32)>,
-     ) -> Result<Value, String> {
--        let candidates = platform::list_windows(MAX_WINDOWS + 1)?;
-+        self.surface_for_process_window_with_minimized(pid, bounds, false)
-+    }
-+
-+    pub fn surface_for_process_window_with_minimized(
-+        &self,
-+        pid: u32,
-+        bounds: Option<(i32, i32, u32, u32)>,
-+        include_minimized: bool,
-+    ) -> Result<Value, String> {
-+        let include_minimized = include_minimized && cfg!(windows);
-+        let candidates = if include_minimized {
-+            platform::list_windows_with_minimized(MAX_WINDOWS + 1, true)?
-+        } else {
-+            platform::list_windows(MAX_WINDOWS + 1)?
-+        };
-         let candidate = exact_process_window_with_bounds(candidates, pid, bounds)?;
-         let mut surfaces = self
-             .surfaces
-@@ -1137,14 +1153,28 @@ impl ComputerRuntime {
-             height: record.height,
-             focused: candidate.focused,
-             active: candidate.active,
-+            minimized: include_minimized.then_some(candidate.minimized),
-         }))
-     }
- 
-     pub fn list_windows(&self, limit: usize) -> Result<Value, String> {
-+        self.list_windows_with_minimized(limit, false)
-+    }
-+
-+    pub fn list_windows_with_minimized(
-+        &self,
-+        limit: usize,
-+        include_minimized: bool,
-+    ) -> Result<Value, String> {
-+        let include_minimized = include_minimized && cfg!(windows);
-         if !(1..=MAX_WINDOWS).contains(&limit) {
-             return Err("invalid_request: window discovery limit is invalid".to_string());
-         }
--        let candidates = platform::list_windows(MAX_WINDOWS + 1)?;
-+        let candidates = if include_minimized {
-+            platform::list_windows_with_minimized(MAX_WINDOWS + 1, true)?
-+        } else {
-+            platform::list_windows(MAX_WINDOWS + 1)?
-+        };
-         let truncated = candidates.len() > limit;
-         let mut surface_registry = self
-             .surfaces
-@@ -1173,6 +1203,7 @@ impl ComputerRuntime {
-                 height: record.height,
-                 focused: candidate.focused,
-                 active: candidate.active,
-+                minimized: include_minimized.then_some(candidate.minimized),
-             }));
-             surfaces.insert(surface_id, record);
-         }
-@@ -1855,6 +1886,7 @@ impl ComputerRuntime {
-                 height: record.height,
-                 focused: None,
-                 active: None,
-+                minimized: None,
-             },
-             "source_width": record.width,
-             "source_height": record.height,
-@@ -3420,6 +3452,7 @@ struct PlatformWindow {
-     height: u32,
-     focused: Option<bool>,
-     active: Option<bool>,
-+    minimized: bool,
- }
- 
- #[cfg(not(any(target_os = "macos", windows)))]
-@@ -3491,6 +3524,13 @@ mod platform {
-         )
-     }
- 
-+    pub(super) fn list_windows_with_minimized(
-+        limit: usize,
-+        _include_minimized: bool,
-+    ) -> Result<Vec<PlatformWindow>, String> {
-+        list_windows(limit)
-+    }
-+
-     pub(super) fn list_windows(_limit: usize) -> Result<Vec<PlatformWindow>, String> {
-         Err(
-             "unsupported_platform: computer observation is unavailable on this platform"
+@@ -349,6 +367,7 @@ pub(crate) fn validate_provider(provider: &TunnelProvider) -> SetupResultValue<(
+     if let TunnelProvider::CloudflareNamed {
+         public_origin,
+         tunnel_id,
++        ..
+     } = provider
+     {
+         let parsed = url::Url::parse(public_origin)
 ```
 
-**File**: `crates/webcodex-computer/src/platform/mod.rs` (modified, +39/-18)
+---
+
+### Incident Patch 2: `2a393753` (2026-12-15)
+**Commit Message**: fix(hygiene): keep Git status independent of tracked inventory capture (#1502)
+
+Co-authored-by: yyjeqhc <[REDACTED_EMAIL]>
+
+**File**: `crates/webcodex-tool-contracts/src/registry/output_schemas/hygiene.rs` (modified, +2/-2)
 ```diff
-@@ -23,23 +23,38 @@ fn map_error(error: impl std::fmt::Display) -> String {
- 
- #[cfg(any(target_os = "macos", windows))]
- fn resolve_surface_window(surface: &SurfaceRecord) -> Result<Window, String> {
-+    resolve_surface_window_with_minimized(surface, false)
-+}
-+
-+// Only explicit Windows activation may resolve an observed minimized surface.
-+#[cfg(any(target_os = "macos", windows))]
-+fn resolve_surface_window_with_minimized(
-+    surface: &SurfaceRecord,
-+    allow_minimized: bool,
-+) -> Result<Window, String> {
-     let window = Window::all()
-         .map_err(map_error)?
-         .into_iter()
-         .find(|window| window.id().ok() == Some(surface.native_id))
-         .ok_or_else(|| "stale_surface: window no longer exists".to_string())?;
-+    let minimized = window.is_minimized().map_err(map_error)?;
-     let width = window.width().map_err(map_error)?;
-     let height = window.height().map_err(map_error)?;
-     let application = window.app_name().map_err(map_error)?;
-     let title = window.title().map_err(map_error)?;
-     let pid = window.pid().map_err(map_error)?;
--    let current_identity = identity_hash(&window, &application, &title, width, height)?;
-+    let current_identity = identity_hash(&window, &application, &title, width, height, minimized)?;
-     if pid != surface.pid || current_identity != surface.identity_hash {
--        return Err("stale_surface: window identity changed since enumeration".to_string());
-+        return Err(
-+            "stale_surface: window identity or visibility changed since enumeration".to_string(),
-+        );
-     }
-     if bounded_text(&application) != surface.application || bounded_text(&title) != surface.title {
-         return Err("stale_surface: window metadata changed since enumeration".to_string());
-     }
-+    if minimized && !allow_minimized {
-+        return Err("control_failed: window is minimized; explicitly activate it and observe a fresh surface before screenshot or UIA input".to_string());
-+    }
-     Ok(window)
- }
- 
-@@ -49,6 +64,7 @@ fn identity_hash(
-     title: &str,
-     width: u32,
-     height: u32,
-+    minimized: bool,
- ) -> Result<[u8; 32], String> {
-     let pid = window.pid().map_err(map_error)?;
-     let mut hash = Sha256::new();
-@@ -59,17 +75,27 @@ fn identity_hash(
-     hash.update(title.as_bytes());
-     hash.update(width.to_le_bytes());
-     hash.update(height.to_le_bytes());
-+    hash.update([u8::from(minimized)]);
-     Ok(hash.finalize().into())
- }
- 
- pub(super) fn list_windows(limit: usize) -> Result<Vec<PlatformWindow>, String> {
-+    list_windows_with_minimized(limit, false)
-+}
-+
-+pub(super) fn list_windows_with_minimized(
-+    limit: usize,
-+    include_minimized: bool,
-+) -> Result<Vec<PlatformWindow>, String> {
-     ensure_capture_permission()?;
-     let mut output = Vec::new();
-     for window in Window::all().map_err(map_error)? {
-         if output.len() >= limit {
-             break;
-         }
--        if window.is_minimized().unwrap_or(false) {
-+        let minimized = window.is_minimized().map_err(map_error)?;
-+        // macOS retains its existing visible-window-only contract.
-+        if minimized && !(cfg!(windows) && include_minimized) {
-             continue;
-         }
-         let width = window.width().map_err(map_error)?;
-@@ -81,8 +107,12 @@ pub(super) fn list_windows(limit: usize) -> Result<Vec<PlatformWindow>, String>
-         }
-         let application = window.app_name().map_err(map_error)?;
-         let title = window.title().map_err(map_error)?;
--        let identity_hash = identity_hash(&window, &application, &title, width, height)?;
--        let (focused, active) = focus_state(&window);
-+        let identity_hash = identity_hash(&window, &application, &title, width, height, minimized)?;
-+        let (focused, active) = if minimized {
-+            (Some(false), Some(false))
-+        } else {
-+            focus_state(&window)
-+        };
-         output.push(PlatformWindow {
-             native_id: window.id().map_err(map_error)?,
-             pid: window.pid().map_err(map_error)?,
-@@ -95,28 +125,19 @@ pub(super) fn list_windows(limit: usize) -> Result<Vec<PlatformWindow>, String>
-             height,
-             focused,
-             active,
-+            minimized,
-         });
-     }
-     Ok(output)
- }
- 
- pub(super) fn capture_window(surface: &SurfaceRecord) -> Result<image::RgbaImage, String> {
-     ensure_capture_permission()?;
--    let window = Window::all()
--        .map_err(map_error)?
--        .into_iter()
--        .find(|window| window.id().ok() == Some(surface.native_id))
--        .ok_or_else(|| "stale_surface: window no longer exists".to_string())?;
-+    let window = resolve_surface_window(surface)?;
-     let width = window.width().map_err(map_error)?;
-     let height = window.height().map_err(map_error)?;
--    let application = window.app_name().map_err(map_error)?;
--    let title = window.title().map_err(map_error)?;
--    let current_identity = identity_hash(&window, &application, &title, wi
+@@ -20,7 +20,7 @@ pub(super) fn output_schema_for_tool(name: &str) -> Option<Value> {
+                 "clean",
+                 nullable_schema(
+                     "boolean",
+-                    "True when Git is available and no findings were reported; null when Git hygiene is not applicable.",
++                    "True after a complete Git inspection without findings. False for observed findings. Null for non-Git projects or incomplete inspection without findings.",
+                 ),
+             ),
+             (
+@@ -36,7 +36,7 @@ pub(super) fn output_schema_for_tool(name: &str) -> Option<Value> {
+             ),
+             (
+                 "truncated",
+-                schema_type("boolean", "Present as true when findings were truncated to max_findings; omitted otherwise."),
++                schema_type("boolean", "True when inspection was incomplete or max_findings limited the result. See verdict.warning_reasons for inspection_incomplete or truncated_by_limit. Omitted otherwise."),
+             ),
+             (
+                 "warnings",
 ```
 
-**File**: `crates/webcodex-computer/src/platform/windows/accessibility.rs` (modified, +25/-3)
+**File**: `crates/webcodex-tool-contracts/src/tool_definition/hygiene.rs` (modified, +1/-1)
 ```diff
-@@ -582,7 +582,20 @@ pub(super) fn exact_uia_window(
-     context: &UiaContext,
-     surface: &SurfaceRecord,
- ) -> Result<IUIAutomationElement, String> {
--    let _window = resolve_surface_window(surface)?;
-+    exact_uia_window_with_minimized(context, surface, false)
-+}
-+
-+#[cfg(windows)]
-+fn exact_uia_window_with_minimized(
-+    context: &UiaContext,
-+    surface: &SurfaceRecord,
-+    allow_minimized: bool,
-+) -> Result<IUIAutomationElement, String> {
-+    let _window = if allow_minimized {
-+        resolve_surface_window_with_minimized(surface, true)?
-+    } else {
-+        resolve_surface_window(surface)?
-+    };
-     let hwnd = win_hwnd(surface.native_id)?;
-     context.deadline.ensure_remaining()?;
-     let root = unsafe { context.automation.ElementFromHandle(hwnd) }
-@@ -1019,7 +1032,7 @@ pub(crate) fn activate_window(
- ) -> Result<Value, String> {
-     // Resolve the exact xcap identity immediately before the first native
-     // effect. This never falls back to an application name, PID, or title.
--    let _window = resolve_surface_window(surface)?;
-+    let _window = resolve_surface_window_with_minimized(surface, true)?;
-     let hwnd = win_hwnd(surface.native_id)?;
-     let already_foreground = unsafe { GetForegroundWindow() == hwnd };
-     let minimized = unsafe { IsIconic(hwnd).as_bool() };
-@@ -1034,7 +1047,7 @@ pub(crate) fn activate_window(
-     // Obtain the exact UIA root before the first effect. This revalidates
-     // the same HWND/PID lineage used by read-only Windows observation.
-     let context = UiaContext::new()?;
--    let root = exact_uia_window(&context, surface)?;
-+    let root = exact_uia_window_with_minimized(&context, surface, true)?;
-     context.deadline.ensure_remaining()?;
-     let control_type = unsafe { root.CurrentControlType() }
-         .map_err(|error| uia_error("IUIAutomationElement::CurrentControlType", &error))?;
-@@ -1076,6 +1089,15 @@ pub(crate) fn activate_window(
-         return Err(error);
+@@ -28,7 +28,7 @@ pub(super) const DEFINITIONS: &[ToolDefinition] = &[model_spec(
+             shell_like: false,
+             session_evidence: super::ToolSessionEvidencePolicy::NONE.review(super::ToolReviewEvidence::HygieneReview),
+         }.define(),
+-        "Default pre-final workspace hygiene review; read-only. Detects dirty worktree, untracked temp/smoke files, cache dirs, secret-like names, and large untracked files before validation or handoff. Never reads file contents.",
++        "Default pre-final workspace hygiene review; read-only. Detects dirty worktree, untracked temp/smoke files, cache dirs, secret-like names, and large untracked files before validation or handoff. Never reads file contents. include_tracked adds a bounded tracked-name scan. inspection_incomplete means coverage is partial even when no findings are shown. Review remaining paths separately. Increasing max_findings only helps truncated_by_limit.",
+ )];
+ 
+ pub(super) const CLEANUP_DEFINITIONS: &[ToolDefinition] = &[
+```
+
+**File**: `src/tool_runtime/closeout_facts.rs` (modified, +9/-0)
+```diff
+@@ -81,6 +81,15 @@ impl CloseoutFacts {
+     pub(crate) fn workspace_conflicts(&self) -> Option<u64> {
+         self.workspace.observed().and_then(|facts| facts.conflicts)
      }
-     let focus_result = if prior_effect {
-+        // Restore may change the native geometry. Check the exact HWND/PID
-+        // again before focusing the already resolved UIA root.
-+        let mut pid = 0;
-+        unsafe { GetWindowThreadProcessId(hwnd, Some(&mut pid)) };
-+        if pid != surface.pid || unsafe { IsIconic(hwnd).as_bool() } {
-+            return Err(windows_window_activation_attempt_error(
-+                "window identity or visibility changed during restore",
-+            ));
++    // Compact closeout uses a boolean. Preserve the existing default for
++    // inapplicable checks, but never treat incomplete coverage as clean.
++    pub(crate) fn hygiene_clean(&self) -> bool {
++        match self.hygiene.as_ref() {
++            Some(Observation::Failed) => false,
++            Some(Observation::Observed(h)) => h.clean.unwrap_or(!h.truncated),
++            None | Some(Observation::NotChecked) => true,
 +        }
-         unsafe { root.SetFocus() }
-     } else {
-         control.commit(|| unsafe { root.SetFocus() })?
++    }
+     pub(crate) fn hygiene_observed(&self) -> Option<&HygieneFacts> {
+         self.hygiene.as_ref().and_then(Observation::observed)
+     }
 ```
 
-**File**: `crates/webcodex-computer/src/platform/windows/mod.rs` (modified, +1/-1)
+**File**: `src/tool_runtime/closeout_facts/tests.rs` (modified, +15/-0)
 ```diff
-@@ -1,4 +1,4 @@
--use super::{map_error, resolve_surface_window};
-+use super::{map_error, resolve_surface_window, resolve_surface_window_with_minimized};
- use crate::{
-     bounded_text, ensure_raw_capture_bound, prepare_clipboard_write_text, validate_input_text,
-     AccessibilityTreeResult, ApplicationRecord, ClipboardWriteEffectState, ComputerAction,
+@@ -82,6 +82,7 @@ fn omitted_hygiene_is_not_a_failed_or_unrequested_assessment() {
+         .advisories
+         .contains(&"hygiene_not_checked"));
+     facts.hygiene = Some(Observation::Failed);
++    assert!(!facts.hygiene_clean());
+     let failed = evaluate_closeout(&facts, &[]);
+     assert!(failed.advisories.contains(&"hygiene_observation_failed"));
+     assert_eq!(failed.task_status, TaskStatus::Warn);
+@@ -230,3 +231,17 @@ fn guidance_deduplicates_against_captured_initial_actions() {
+     let result = evaluate_closeout(&facts, &initial);
+     assert_eq!(result.actions, initial);
+ }
++
++#[test]
++fn incomplete_hygiene_without_findings_is_not_a_clean_closeout() {
++    let mut facts = clean_facts();
++    facts.hygiene = Some(Observation::Observed(HygieneFacts {
++        clean: None,
++        secret_like_paths: 0,
++        truncated: true,
++    }));
++    assert!(!facts.hygiene_clean());
++    assert!(evaluate_closeout(&facts, &[])
++        .advisories
++        .contains(&"workspace_hygiene_truncated"));
++}
 ```
 
-**File**: `crates/webcodex-computer/src/windows_uia_tests.rs` (modified, +71/-0)
+**File**: `src/tool_runtime/closeout_projection.rs` (modified, +1/-1)
 ```diff
-@@ -984,6 +984,77 @@ fn computer_windows_window_activation_live_smoke() {
-     panic!("no alternate exact UIA-backed Windows surface was available; failures={failures:?}");
+@@ -74,7 +74,7 @@ pub(crate) fn project_closeout_decision(
+             "workspace_state": {
+                 "checked": facts.workspace.was_checked(), "clean": facts.workspace_clean(), "conflicts": facts.workspace_conflicts().unwrap_or(0),
+                 "hygiene_checked": facts.hygiene.as_ref().map(Observation::was_checked),
+-                "hygiene_clean": facts.hygiene_observed().and_then(|h| h.clean).unwrap_or(true),
++                "hygiene_clean": facts.hygiene_clean(),
+             },
+             "active_jobs": display.get("jobs").cloned().unwrap_or_else(|| json!({})),
+             "evidence_integrity": integrity,
+```
+
+**File**: `src/tool_runtime/coding_task/closeout.rs` (modified, +1/-1)
+```diff
+@@ -573,7 +573,7 @@ pub(super) fn finish_decision_output(
+     let mut decision = json!({
+         "workspace_clean": facts.workspace_clean(),
+         "workspace_conflicts": facts.workspace_conflicts().unwrap_or(0),
+-        "hygiene_clean": hygiene.and_then(|h| h.clean).unwrap_or(true),
++        "hygiene_clean": facts.hygiene_clean(),
+         "hygiene_secret_like_paths": hygiene.map(|h| h.secret_like_paths).unwrap_or(0),
+         "hygiene_truncated": hygiene.is_some_and(|h| h.truncated),
+         "jobs": compact_jobs(presentation.get("jobs").unwrap_or(&Value::Null)),
+```
+
+**File**: `src/tool_runtime/hygiene.rs` (modified, +198/-193)
+```diff
+@@ -12,15 +12,16 @@ use serde_json::{json, Value};
+ use std::collections::{HashMap, HashSet};
+ 
+ use super::helpers::{shell_escape_simple, validate_project_relative_path};
++use super::shell::ProjectCommandOutput;
+ use super::tool_result::ToolResult;
+ use super::ToolRuntime;
++use crate::runner_protocol::ShellCommandExecutionState;
+ 
+ const DEFAULT_MAX_FINDINGS: usize = 50;
+ const MAX_MAX_FINDINGS: usize = 200;
+ const LARGE_UNTRACKED_BYTES: u64 = 5 * 1024 * 1024; // 5 MiB
+ const HYGIENE_SCRIPT_TIMEOUT_SECS: u64 = 30;
+ const HYGIENE_MAX_SCRIPT_ENTRIES: usize = 500;
+-const HYGIENE_DIAGNOSTIC_SENTINEL: &str = "@@WEBCODEX_HYGIENE_STATUS@@";
+ const HYGIENE_MAX_SIZE_PROBE_COMMAND_LEN: usize = 7_000;
+ 
+ /// Kind of hygiene risk identified for a path or the worktree.
+@@ -372,14 +373,19 @@ fn suggested_hygiene_actions(findings: &[HygieneFinding]) -> Vec<Value> {
+     actions
  }
  
-+#[test]
-+#[ignore = "requires an interactive Windows desktop; minimizes and restores only an owned fixture"]
-+fn computer_windows_minimized_surface_restore_fixture_live() {
-+    use windows::Win32::UI::WindowsAndMessaging::{IsIconic, ShowWindowAsync, SW_MINIMIZE};
-+
-+    let mut fixture = WindowsControlFixture::start();
-+    let candidate =
-+        fixture.wait_for_window(WINDOWS_CONTROL_FIXTURE_TITLE, "minimized surface fixture");
-+    assert_eq!(candidate.pid, fixture.child.id());
-+    let hwnd = platform::win_hwnd(candidate.native_id).unwrap();
-+    let runtime = ComputerRuntime::new(ComputerConfig {
-+        max_encoded_image_bytes: 4 * 1024 * 1024,
-+    });
-+    let legacy = runtime
-+        .surface_for_process(candidate.pid)
-+        .expect("legacy visible fixture");
-+    assert!(legacy.get("minimized").is_none());
-+    let visible = runtime
-+        .surface_for_process_window_with_minimized(candidate.pid, None, true)
-+        .expect("map visible fixture");
-+    assert_eq!(visible["minimized"], false);
-+    let visible_id = visible["surface_id"].as_str().unwrap();
-+
-+    assert!(unsafe { ShowWindowAsync(hwnd, SW_MINIMIZE).as_bool() });
-+    let deadline = Instant::now() + Duration::from_secs(3);
-+    while !unsafe { IsIconic(hwnd).as_bool() } {
-+        assert!(Instant::now() < deadline, "fixture did not minimize");
-+        thread::sleep(Duration::from_millis(20));
-+    }
-+
-+    assert!(runtime.surface_for_process(candidate.pid).is_err());
-+    let legacy_list = runtime.list_windows(MAX_WINDOWS).unwrap();
-+    assert!(legacy_list["windows"]
-+        .as_array()
-+        .unwrap()
-+        .iter()
-+        .all(|window| window.get("minimized").is_none()));
-+    let minimized = runtime
-+        .surface_for_process_window_with_minimized(candidate.pid, None, true)
-+        .expect("map minimized fixture");
-+    assert_eq!(minimized["minimized"], true);
-+    assert_eq!(minimized["focused"], false);
-+    assert_eq!(minimized["active"], false);
-+    let minimized_id = minimized["surface_id"].as_str().unwrap();
-+    assert_ne!(visible_id, minimized_id);
-+    assert!(runtime.snapshot(visible_id, None, None, None).is_err());
-+    assert!(runtime.snapshot(minimized_id, None, None, None).is_err());
-+
-+    let result = runtime
-+        .activate_window(minimized_id)
-+        .expect("restore exact minimized fixture");
-+    assert_eq!(result["success"], true);
-+    assert!(!unsafe { IsIconic(hwnd).as_bool() });
-+    assert_eq!(unsafe { GetForegroundWindow() }, hwnd);
-+    let restored = runtime
-+        .surface_for_process_window_with_minimized(candidate.pid, None, true)
-+        .expect("map restored fixture");
-+    assert_eq!(restored["minimized"], false);
-+    assert_eq!(restored["focused"], true);
-+    assert_ne!(restored["surface_id"], minimized_id);
-+    assert!(runtime.snapshot(minimized_id, None, None, None).is_err());
-+    assert!(runtime
-+        .snapshot(
-+            restored["surface_id"].as_str().unwrap(),
-+            None,
-+            Some(640),
-+            Some(480)
-+        )
-+        .is_ok());
+-/// Build the structured hygiene summary JSON from the resolved inputs.
+-pub(crate) fn build_hygiene_summary(
++#[derive(Clone, Copy, PartialEq, Eq)]
++enum Coverage {
++    NonGit,
++    Complete,
++    Incomplete,
 +}
 +
- #[test]
- #[ignore = "interactive Windows desktop; owned WinForms fixture verifies the final native pause boundary"]
- fn computer_windows_paused_preflight_fixture_live_smoke() {
-```
-
-**File**: `crates/webcodex-core/src/runner_protocol.rs` (modified, +7/-0)
-```diff
-@@ -1160,6 +1160,12 @@ runner_capabilities! {
-         #[serde(default, skip_serializing_if = "is_false")]
-         pub computer_window_activate: bool = false;
++fn build_hygiene_summary(
+     project: &str,
+     resolved_project: Option<&str>,
+-    git_available: bool,
++    coverage: Coverage,
+     findings: &[HygieneFinding],
+     truncated: bool,
+-    warnings: &[String],
+ ) -> Value {
+     let mut critical = 0u64;
+     let mut high = 0u64;
+@@ -412,7 +418,11 @@ pub(crate) fn build_hygiene_summary(
+         }
      }
-+    /// Opt-in Windows minimized-window inventory and surface metadata.
-+    ComputerMinimizedWindows => RUNNER_CAPABILITY_COMPUTER_MINIMIZED_WINDOWS("computer_minimized_windows"),
-+    v2_baseline = false {
-+        #[serde(default, skip_serializing_if = "is_false")]
-+        pub computer_minimized_windows: bool = false;
+ 
+-    let clean = git_available.then_some(findings.is_empty());
++    let clean = match coverage {
++        Coverage::NonGit => None,
++        Coverage::Incomplete if findings.is_empty() => None,
++        _ => Some(findings.is_empty()),
++    };
+ 
+     let findings_json: Vec<Value> = findings
+         .iter()
+@@ -429,7 +439,7 @@ pub(crate) fn build_hygiene_summary(
+         .collect();
+ 
+     let suggested_next_actions = suggested_hygiene_actions(findings);
+-    let verdict = hygiene_verdict(git_available, findings, truncated, &suggested_next_actions);
++    let verdict = hygiene_verdict(coverage, findings, truncated, &suggested_next_actions);
+     let counts = [
+         ("findings", findings.len() as u64),
+         ("critical", critical),
+@@ -453,7 +463,7 @@ pub(crate) fn build_hygiene_summary(
+     let mut summary = json!({
+         "project": project,
+         "resolved_project": resolved_project,
+-        "git_available": git_available,
++        "git_available": coverage != Coverage::NonGit,
+         "clean": clean,
+         "verdict": verdict,
+     });
+@@ -463,17 +473,17 @@ pub(crate) fn build_hygiene_summary(
+     if !findings_json.is_empty() {
+         summary["findings"] = Value::Array(findings_json);
+     }
+-    if truncated {
++    if truncated || coverage == Coverage::Incomplete {
+         summary["truncated"] = Value::Bool(true);
+     }
+-    if !warnings.is_empty() {
+-        summary["warnings"] = json!(warnings);
++    if coverage == Coverage::NonGit {
++        summary["warnings"] = json!(["non_git_project"]);
+     }
+     summary
+ }
+ 
+ fn hygiene_verdict(
+-    git_available: bool,
++    coverage: Coverage,
+     findings: &[HygieneFinding],
+     truncated: bool,
+     suggested_next_actions: &[Value],
+@@ -486,7 +496,14 @@ fn hygiene_verdict(
+         .map(ToString::to_string)
+         .collect::<Vec<_>>();
+ 
+-    if !git_available {
++    if coverage == Coverage::Incomplete {
++        push_unique_reason(&mut warning_reasons, "inspection_incomplete");
++        push_unique_action(
++            &mut actions,
++            "review remaining Git status and tracked paths before closeout",
++        );
 +    }
-     /// Native bounded Accessibility text input. Missing on older Runners is false
-     /// and is never inferred from accessibility observation or computer control.
-     ComputerTextInput => RUNNER_CAPABILITY_COMPUTER_TEXT_INPUT("computer_text_input"),
-@@ -3095,6 +3101,7 @@ mod envelope_tests {
-                 computer_letter_shortcuts: false,
-                 computer_key_chords: false,
-                 computer_window_activate: false,
-+                computer_minimized_windows: false,
-                 computer_text_input: false,
-                 job_state_reconciliation: false,
-                 coding_agent_runs: false,
++    if coverage == Coverage::NonGit {
+         push_unique_reason(&mut warning_reasons, "git_unavailable");
+         push_unique_action(
+             &mut actions,
+@@ -549,15 +566,13 @@ fn push_unique_action(actions: &mut Vec<String>, action: &str) {
+ // Fixed read-only diagnostic commands
+ // =========================================================================
+ 
+-pub(crate) fn hygiene_diagnostic_command() -> String {
+-    format!(
+-        "git status --porcelain=v1 2>/dev/null; \
+-         status=$?; \
+-         printf '\\n{sentinel}%s\\n' \"$status\"; \
+-         if [ \"$status\" -eq 0 ]; then git ls-files 2>/dev/null; fi; \
+-         exit 0",
+-        sentinel = HYGIENE_DIAGNOSTIC_SENTINEL,
+-    )
++// Keep status and inventory on separate bounded captures. File names cannot
++// displace or impersonate the Runner's structured exit status.
++pub(crate) const HYGIENE_STATUS: &str = "LC_ALL=C git status --porcelain=v1";
++const HYGIENE_TRACKED: &str = "git ls-files";
++
++fn completed(output: &ProjectCommandOutput) -> bool {
++    output.execution_state == ShellCommandExecutionState::Completed && output.error.is_none()
+ }
+ 
+ fn decode_hygiene_porcelain_path(path: &str) -> String {
+@@ -579,72 +594,79 @@ fn hygiene_path_is_metadata_safe(path: &str) -> bool {
+         && !trimmed.split('/').any(|part| part.is_empty())
+ }
+ 
+-fn parse_hygiene_diagnostic_stdout(stdout: &str) -
 ```
 
-**File**: `crates/webcodex-runner-config/src/lib.rs` (modified, +1/-0)
+**File**: `src/tool_runtime/tests/hygiene.rs` (modified, +176/-3)
 ```diff
-@@ -403,6 +403,7 @@ pub fn generated_runner_config_toml(opts: &RunnerInitOptions) -> Result<String,
-             // Exact window activation is independently advertised only by the
-             // running binary after the native handler is installed.
-             computer_window_activate: false,
-+            computer_minimized_windows: false,
-             // Text input is another runtime/platform capability and must never
-             // be inferred from computer_control in generated static config.
-             computer_text_input: false,
+@@ -3,7 +3,7 @@
+ use super::super::*;
+ use super::support::*;
+ use crate::tool_runtime::tool_audit::ToolCallAuditProjection;
+-use serde_json::json;
++use serde_json::{json, Value};
+ use std::fs;
+ use tempfile::TempDir;
+ 
+@@ -66,7 +66,24 @@ async fn dispatch_hygiene_with_agent(
+                 "hygiene diagnostics must not enqueue a Python helper: {}",
+                 payload.script
+             );
+-            complete_agent_request_by_running_locally(runtime, client_id, req).await;
++            if !include_tracked.unwrap_or(false) {
++                assert!(!payload.script.contains("git ls-files"));
++            }
++            // Reproduce the Runner's retained tail even with a local test shell.
++            let (exit, stdout, stderr) = run_runner_shell_request_locally(&req);
++            let start = stdout.len().saturating_sub(16 * 1024);
++            let tail = String::from_utf8_lossy(&stdout.as_bytes()[start..]);
++            complete_patch_agent_request_with_truncation(
++                runtime,
++                client_id,
++                &req.request_id,
++                exit,
++                &tail,
++                &stderr,
++                start > 0,
++                false,
++            )
++            .await;
+         } else {
+             tokio::time::sleep(std::time::Duration::from_millis(5)).await;
+         }
+@@ -151,9 +168,165 @@ fn workspace_hygiene_check_stays_long_tail() {
+ }
+ 
+ // =========================================================================
+-// 2. Clean git repo
++// 2. Git status and inspection coverage
+ // =========================================================================
+ 
++#[tokio::test]
++async fn workspace_hygiene_large_inventory_cannot_displace_status() {
++    let runtime = test_runtime();
++    let client = "hyc-inventory";
++    let (tmp, project) = setup_clean_git_repo(&runtime, client, "demo").await;
++    for n in 0..350 {
++        fs::write(
++            tmp.path().join(format!(
++                "fixture-{n:05}-abcdefghijklmnopqrstuvwxyz0123456789.txt"
++            )),
++            "",
++        )
++        .unwrap();
++    }
++    let (code, _, _, _) = crate::tool_runtime::helpers::run_command_sync(
++        "git add . && git commit -qm inventory",
++        tmp.path(),
++        30,
++    );
++    assert_eq!(code, 0);
++
++    for dirty in [false, true] {
++        if dirty {
++            fs::write(tmp.path().join("untracked.txt"), "ordinary").unwrap();
++        }
++        for tracked in [false, true] {
++            let result = dispatch_hygiene_with_agent(
++                &runtime,
++                client,
++                project.clone(),
++                None,
++                Some(tracked),
++                None,
++            )
++            .await;
++            assert!(result.success, "{:?}", result.error);
++            let out = &result.output;
++            assert_eq!(out["git_available"], true);
++            assert_eq!(
++                out["clean"],
++                match (dirty, tracked) {
++                    (true, _) => json!(false),
++                    (false, true) => Value::Null,
++                    (false, false) => json!(true),
++                }
++            );
++            if dirty {
++                assert_eq!(out["findings"][0]["kind"], "dirty_worktree");
++            }
++            if tracked {
++                assert_eq!(out["truncated"], true);
++                assert_eq!(out["verdict"]["status"], "warn");
++                assert_reason_list_contains(
++                    &out["verdict"],
++                    "warning_reasons",
++                    "inspection_incomplete",
++                );
++            } else {
++                assert!(out.get("truncated").is_none());
++            }
++        }
++    }
++}
++
++#[tokio::test]
++async fn workspace_hygiene_partial_status_and_entry_limits_preserve_evidence() {
++    let runtime = test_runtime();
++    let client = "hyc-tail";
++    let (_tmp, project) = setup_clean_git_repo(&runtime, client, "demo").await;
++    for (stdout, truncated, expected) in [
++        ("?? .env\n".to_string(), true, Value::Null),
++        ("切断\n M README.md\n".to_string(), true, json!(false)),
++        (
++            (0..501).map(|n| format!(" M path-{n}\n")).collect(),
++            false,
++            json!(false),
++        ),
++    ] {
++        let check = runtime.workspace_hygiene_check(project.clone(), None, None, None);
++        let respond = async {
++            let request = wait_for_patch_agent_request(&runtime, client).await;
++            assert_internal_posix_script_contains(&request, "git status --porcelain=v1");
++            complete_patch_agent_request_with_truncation(
++                &runtime,
++                client,
++                &request.request_id,
++                0,
++                &stdout,
++                "",
++                truncated,
++                false,
++            )
++            .await;
++        };
++        let (result, ()) = tokio::join!(check, respond);
++        assert!(result.success);
++     
+```
+
+---
+
+### Incident Patch 3: `0e1ad14e` (2026-12-15)
+**Commit Message**: Improve Desktop navigation and status feedback, guide Cloudflare Named setup (#1495)
+
+Co-authored-by: yyjeqhc <[REDACTED_EMAIL]>
+
+**File**: `apps/desktop/src-tauri/src/connections.rs` (modified, +2/-0)
+```diff
+@@ -117,6 +117,8 @@ pub struct TunnelConnectionSnapshot {
+ }
+ #[derive(Debug, Clone, Default, Serialize, Deserialize, PartialEq, Eq)]
+ pub struct ConnectionsSnapshot {
++    #[serde(default, skip_serializing_if = "Option::is_none")]
++    pub cloudflare_ingress_port: Option<u16>,
+     pub profiles: Vec<TunnelConnectionSnapshot>,
+     pub running: usize,
+     pub needs_attention: usize,
+```
+
+**File**: `apps/desktop/src-tauri/src/state/app_state.rs` (modified, +1/-0)
+```diff
+@@ -285,6 +285,7 @@ impl AppState {
+                 core.snapshot.connections = connections::observed_connections(
+                     &core.tunnel_config,
+                     profiles.map_err(environment::desktop_error),
++                    connections::configured_ingress(&store, Some(&environment_id)),
+                 );
+                 operation_completion::reconcile_runtime_errors_after_observation(
+                     &mut core.snapshot,
+```
+
+**File**: `apps/desktop/src-tauri/src/state/connections.rs` (modified, +34/-5)
+```diff
+@@ -501,11 +501,20 @@ impl DesktopCore {
+     }
+ 
+     fn project_persistent_connections(&mut self) {
+-        let profiles = super::environment::store().and_then(|store| {
+-            webcodex_environment::tunnel_profile_observations(&store)
+-                .map_err(super::environment::desktop_error)
+-        });
+-        self.snapshot.connections = observed_connections(&self.tunnel_config, profiles);
++        let Ok(store) = super::environment::store() else {
++            self.snapshot.connections = ConnectionsSnapshot {
++                config_error: true,
++                ..Default::default()
++            };
++            return;
++        };
++        let profiles = webcodex_environment::tunnel_profile_observations(&store)
++            .map_err(super::environment::desktop_error);
++        self.snapshot.connections = observed_connections(
++            &self.tunnel_config,
++            profiles,
++            configured_ingress(&store, self.config.persistent_environment.as_deref()),
++        );
+     }
+ 
+     pub(super) async fn start_connection_process(
+@@ -752,9 +761,28 @@ impl DesktopCore {
+     }
+ }
+ 
++pub(super) fn configured_ingress(
++    store: &webcodex_environment::EnvironmentStore,
++    expected: Option<&str>,
++) -> Option<u16> {
++    let record = store.load_environment().ok()??;
++    if record.environment_id != expected?
++        || !matches!(
++            record.request.mode,
++            webcodex_environment::EnvironmentMode::Create { .. }
++        )
++    {
++        return None;
++    }
++    webcodex_environment::cloudflare_ingress_port(store)
++        .ok()
++        .flatten()
++}
++
+ pub(super) fn observed_connections(
+     config: &TunnelConfig,
+     profiles: DesktopResult<webcodex_environment::ObservedTunnelProfiles>,
++    cloudflare_ingress_port: Option<u16>,
+ ) -> ConnectionsSnapshot {
+     let profiles = profiles.and_then(|profiles| {
+         config.ensure_observed_catalog_compatible(profiles.iter().map(|(profile, _)| profile))?;
+@@ -767,6 +795,7 @@ pub(super) fn observed_connections(
+         };
+     };
+     let mut snapshot = ConnectionsSnapshot {
++        cloudflare_ingress_port,
+         profiles: profiles
+             .into_iter()
+             .map(|(profile, observation)| persistent_connection_projection(profile, observation))
+```
+
+**File**: `apps/desktop/src-tauri/src/state/connections/tests.rs` (modified, +2/-0)
+```diff
+@@ -256,7 +256,9 @@ fn persistent_display_preserves_completed_connections_and_clears_only_the_recove
+                 (first.clone(), Ok(ready(&first))),
+                 (last.clone(), outcome),
+             ]),
++            Some(39415),
+         );
++        assert_eq!(view.cloudflare_ingress_port, Some(39415));
+         assert!(!view.config_error);
+         assert!(view.profiles[0].runtime.ready);
+         assert_eq!(view.profiles[1].runtime.ready, !stalled);
+```
+
+**File**: `apps/desktop/src/App.test.tsx` (modified, +16/-0)
+```diff
+@@ -314,6 +314,22 @@ beforeEach(() => {
+     expect(api.resumeSavedConnections).not.toHaveBeenCalled();
+   });
+ 
++  it("opens the relevant activity tab from home and projects without changing normal navigation", async () => {
++    api.getState.mockResolvedValue(readyState);
++    renderApp();
++    fireEvent.click(await screen.findByRole("button", {name: /服务事件/}));
++    expect(screen.getByRole("tab", {name: "服务事件", selected: true})).toBeVisible();
++    fireEvent.click(screen.getByRole("button", {name: "项目"}));
++    fireEvent.click(await screen.findByRole("button", {name: "repo · 工作会话"}));
++    expect(screen.getByRole("button", {name: /项目.*repo/})).toBeVisible();
++    fireEvent.click(screen.getByRole("button", {name: "项目"}));
++    fireEvent.click(screen.getByRole("button", {name: "工作会话"}));
++    expect(screen.getByRole("tab", {name: "工作会话", selected: true})).toBeVisible();
++    fireEvent.click(screen.getByRole("button", {name: "首页"}));
++    fireEvent.click(screen.getByRole("button", {name: "活动"}));
++    expect(screen.getByRole("tab", {name: "工具调用", selected: true})).toBeVisible();
++  });
++
+   it("does not enable lightweight until one-time Runtime autostart settles", async () => {
+     const resumed = deferred<DesktopState>();
+     api.getState.mockResolvedValue({ ...readyState, runtime_autostart: true });
+```
+
+**File**: `apps/desktop/src/App.tsx` (modified, +3/-3)
+```diff
+@@ -33,7 +33,7 @@ function DesktopApp() {
+   const [connectionFocus, setConnectionFocus] = useState<"chatgpt" | "gemini">();
+   const [extensionTab, setExtensionTab] = useState<ExtensionTab>();
+   const [settingsSection, setSettingsSection] = useState<"diagnostics" | "runtime" | "network" | "access" | undefined>();
+-  const { state, activity, chatgptActivityQueryStatus, navigation, previousPage, setNavigation, refreshing, preserveWorkspacePollDeadline, error, setError, cancelSubmittingId, showSetup, setupOrigin, closeSetup, setStartupAttempt, mainRef, commitState, openSetup, refresh, resumeRuntime, cancelCurrentOperation, runStateOperation } = useDesktopWorkspace();
++  const { state, activity, chatgptActivityQueryStatus, navigation, previousPage, activityTarget, setNavigation, refreshing, preserveWorkspacePollDeadline, error, setError, cancelSubmittingId, showSetup, setupOrigin, closeSetup, setStartupAttempt, mainRef, commitState, openSetup, refresh, resumeRuntime, cancelCurrentOperation, runStateOperation } = useDesktopWorkspace();
+   const coreFailure = state?.runtime_error?.code === "desktop_core_unavailable" ? state.runtime_error : null;
+   const updates = useRuntimeUpdates(Boolean(state && !state.current_operation && !state.configuration_issue && !coreFailure));
+   const openSettings = (section: "diagnostics" | "runtime" | "network" | "access") => { setSettingsSection(section); setNavigation("settings"); };
+@@ -171,10 +171,10 @@ function DesktopApp() {
+           />
+         ))}
+         {navigation === "projects" && (
+-          <ProjectsPanel onComputerSettings={() => openSettings("access")} onState={commitState} />
++          <ProjectsPanel onSessions={target => setNavigation("activity", target ?? "sessions")} onComputerSettings={() => openSettings("access")} onState={commitState} />
+         )}
+         {navigation === "connection" && <ConnectionPanel initialClient={connectionFocus} key={state.persistent_environment} state={state} chatgptActivityQueryStatus={chatgptActivityQueryStatus} onState={commitState} onSettings={openSettings} />}
+-        {navigation === "activity" && <ActivityPanel activity={activity} />}
++        {navigation === "activity" && <ActivityPanel target={activityTarget} activity={activity} />}
+         {navigation === "extensions" && <ExtensionsPanel state={state} onState={commitState} initialTab={extensionTab} />}
+         {navigation === "console" && <RuntimeConsolePanel state={state} onSettings={() => openSettings("runtime")} />}
+         {navigation === "settings" && <SettingsPanel state={state} onState={commitState} onChangeSetup={() => { setSettingsSection("runtime"); openSetup(); }} onStopRuntime={() => void runStateOperation(desktopApi.stopLocalRuntime)} initialSection={settingsSection} onActivity={() => setNavigation("activity")} onConnection={() => setNavigation("connection")} updates={updates} />}
+```
+
+**File**: `apps/desktop/src/components/Sidebar.tsx` (modified, +2/-2)
+```diff
+@@ -14,8 +14,8 @@ import { Languages } from "lucide-react";
+ export type Navigation = "home" | "projects" | "connection" | "extensions" | "activity" | "settings" | "console";
+ export const NAVIGATION: Navigation[] = ["home", "projects", "activity", "connection", "extensions", "settings", "console"];
+ const NAVIGATION_GROUPS: Array<{ label: "nav.work" | "nav.configure"; items: Navigation[] }> = [
+-  { label: "nav.work", items: ["home", "projects", "activity", "console"] },
+-  { label: "nav.configure", items: ["connection", "extensions", "settings"] },
++  { label: "nav.work", items: ["home", "projects", "activity"] },
++  { label: "nav.configure", items: ["connection", "extensions", "settings", "console"] },
+ ];
+ export function Sidebar({ state, navigation, setNavigation }: { state: DesktopState; navigation: Navigation; setNavigation: (page: Navigation) => void }) {
+   const selectionRef = useRef<HTMLElement | null>(null);
+```
+
+**File**: `apps/desktop/src/features/ConnectionsTools.test.tsx` (modified, +4/-1)
+```diff
+@@ -99,6 +99,7 @@ describe("Connections + Tools control surfaces", () => {
+     expect(api.diagnostics).not.toHaveBeenCalled();
+     api.diagnostics.mockResolvedValue({resources: ["runtime_console"], can_copy_console_credential: true, credential_copy_fence: "gemini-owner-fence"});
+     api.copyRuntimeConsoleCredential.mockResolvedValue(undefined);
++    fireEvent.click(screen.getByText("Connection steps"));
+     fireEvent.click(screen.getByRole("button", {name: "Copy WebCodex sign-in credential"}));
+     const confirmCopy = await screen.findByRole("button", {name: "Copy sensitive credential"});
+     await waitFor(() => expect(confirmCopy).toBeEnabled());
+@@ -145,8 +146,10 @@ describe("Connections + Tools control surfaces", () => {
+   });
+ 
+   it("opens the existing Named editor with app registration and Server ownership selected", () => {
+-    render(<Harness mode="connections" initial={{ ...state(), persistent_environment:"local", connections:connectionSnapshot() }} />);
++    render(<Harness mode="connections" initial={{ ...state(), persistent_environment:"local", connections:{...connectionSnapshot(), cloudflare_ingress_port: 37168} }} />);
+     fireEvent.click(screen.getByRole("button", {name:"Use a fixed address"}));
++    expect(screen.getByText("http://127.0.0.1:37168")).toBeVisible();
++    expect(screen.queryByRole("button", {name: "Copy MCP address"})).toBeNull();
+     expect(screen.getByLabelText("Fixed HTTPS origin")).toBeInTheDocument();
+     expect(screen.getByRole("checkbox", {name:"Allow automatic OAuth client registration"})).toBeChecked();
+     expect(screen.getByDisplayValue("embedded")).toBeChecked();
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #1479** (2026-12-02): fix(browser): confirm owned Chromium target closure before success (@mo-lin-yuan)
-- **PR #1476** (2026-12-02): fix(desktop): clarify Gemini custom app availability (@Corden404)
-- **PR #1474** (2026-12-01): fix(computer): map and restore minimized Windows surfaces (@mo-lin-yuan)
-- **PR #1473** (2026-12-01): fix(windows): 隔离服务控制并保留已完成的原生观察结果 (@yyjeqhc)
-- **PR #1471** (2026-12-01): Verify ChatGPT Runner checks on the default local Tunnel and account connections (@yyjeqhc)
-- **PR #1470** (2026-12-01): Inject saved MCP provider values into Windows Runner user tasks (@yyjeqhc)
+- **PR #1503** (2026-12-15): feat(cloudflare): allow Named tunnels to select HTTP/2 or QUIC (@swjnxyf)
+- **PR #1502** (2026-12-15): fix(hygiene): keep Git status independent of tracked inventory capture (@swjnxyf)
+- **PR #1501** (2026-12-15): feat(audit): clean up historical runtime status snapshots offline (@swjnxyf)
+- **PR #1500** (2026-12-15): fix(audit): bound get_runtime_status receipts to runner counts (@swjnxyf)
+- **PR #1498** (2026-12-15): feat(tunnel): retain the last failed startup poll in runtime diagnostics (@ccj-bot)
+- **PR #1495** (2026-12-15): Improve Desktop navigation and status feedback, guide Cloudflare Named setup (@swjnxyf)
 
 ---
 
@@ -3054,44 +3156,44 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. browser): confirm owned Chromium target closure before success
+## X. cloudflare): allow Named tunnels to select HTTP/2 or QUIC
 
 **RULE**:
-When implementing operations in `crates/webcodex-browser/src/bridge/tests.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in yyjeqhc/webcodex. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `apps/desktop/src/features/connection/CloudflareConnections.test.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in yyjeqhc/webcodex. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `fbf9bd93`: browser): confirm owned Chromium target closure before success. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `27701781`: cloudflare): allow Named tunnels to select HTTP/2 or QUIC. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/webcodex-browser/src/bridge/tests.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `apps/desktop/src/features/connection/CloudflareConnections.test.tsx`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    // Exercise the same backend close path as Supervisor, not just the lease.
-    let mut backend = crate::cdp::attach_external(lease.clone());
-    let error = backend.close_page("tab_123").unwrap_err();
-    assert_eq!(error.execution_state, crate::ExecutionState::OutcomeUnknown);
-    assert_eq!(error.recovery_action, Some("browsers"));
+    expect(screen.queryByRole("combobox", { name: "Tunnel protocol" })).toBeNull();
+    const protocol = screen.getByRole("combobox", { name: "Tunnel protocol" });
+    expect(protocol).toHaveValue("Automatic");
+    selectOption(protocol, "http2");
+    await waitFor(()=>expect(saved?.provider).toEqual({kind:"cloudflare_named",public_origin:"https://mcp.example",tunnel_id:"named-id",protocol:"http2"}));
+    expect(screen.queryByRole("combobox", { name: "Tunnel protocol" })).toBeNull();
+    await waitFor(()=>expect(saved).toMatchObject({id:"cf",expected_revision:4,cloudflare_token:null,provider:{protocol:"auto"}}));
+  });
+  it("loads a saved QUIC preference and allows an explicit return to automatic", async () => {
+    const profile = connectionFixture({ id: "cf", revision: 5, provider: { kind: "cloudflare_named", public_origin: "https://current.example", tunnel_id: "named", protocol: "quic" }, tunnel_id: "named", source: "environment", host_mode: "embedded" });
+    render(wrap(<ConnectionEditor profile={profile} persistentLocal onState={vi.fn()} onClose={vi.fn()} />));
+    const protocol = screen.getByRole("combobox", { name: "Tunnel protocol" });
+    expect(protocol).toHaveValue("QU
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-    let result = lease.browser_call(
-        "Target.closeTarget",
-        json!({"targetId":"tab_123"}),
-        true,
-        Instant::now() + Duration::from_secs(2),
-    );
-    assert_eq!(
-        result.unwrap_err().execution_state,
-        crate::ExecutionState::OutcomeUnknown
-    );
+    await waitFor(()=>expect(saved?.provider).toEqual({kind:"cloudflare_named",public_origin:"https://mcp.example",tunnel_id:"named-id"}));
+    await waitFor(()=>expect(saved).toMatchObject({id:"cf",expected_revision:4,cloudflare_token:null}));
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `fbf9bd93` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `27701781` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

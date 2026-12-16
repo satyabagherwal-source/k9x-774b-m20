@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261213-NIZX",
-    "timestamp": "2026-12-13T22:46:15.021Z",
-    "repository": "react/metro",
-    "learningId": "learn-github-react-metro",
-    "contentHash": "9aa9d34991f4ec6c8420a321dceed07c11abb6a0c431779fab00dc770658555b",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261213-NLTB",
-    "timestamp": "2026-12-13T22:46:18.671Z",
-    "repository": "aws/aws-cdk",
-    "learningId": "learn-github-aws-aws-cdk",
-    "contentHash": "458767fea7ddfed003d611df4a80e3ab4a812afd470139ade0985ada969b4e7c",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261213-1QQJ",
     "timestamp": "2026-12-13T22:57:18.235Z",
     "repository": "mistralai/Mixtral-8x7B-Instruct-v0.1",
@@ -7492,6 +7462,36 @@
     "contentHash": "61284135f63352f71b15320e3e9e70f2afd5ada96dabb6df2e45b36543328053",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261216-CLZK",
+    "timestamp": "2026-12-16T03:21:02.288Z",
+    "repository": "yyjeqhc/webcodex",
+    "learningId": "learn-github-yyjeqhc-webcodex",
+    "contentHash": "f42884bdb79a97d6a3c9537b3e3fcbd7062f21780be765b13da776e3023a63a7",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261216-CRQD",
+    "timestamp": "2026-12-16T03:21:09.733Z",
+    "repository": "encoredev/encore",
+    "learningId": "learn-github-encoredev-encore",
+    "contentHash": "d74a67fbbc9b08a656b4b1979a26c3250524cf0549555872a94dc68d490a0fef",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-16T03:09:41.733Z",
+  "last_updated": "2026-12-16T03:21:19.234Z",
   "total_records": 4160,
   "domains": {
     "A": {
@@ -10038,8 +10038,8 @@
       "title": "Technical Construction Intelligence: encoredev/encore Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-encoredev-encore-technical-construction-intelligence-encoredev-encore-core-invar.md",
       "repository": "encoredev/encore",
-      "content_hash": "26b130f7e3d396bb90ac0689a00f11c1408989015b3e04c8584766ddefeaa1f5",
-      "created_at": "2026-12-15T01:02:14.147Z"
+      "content_hash": "4ad8415bf495a125a55d970296bdb83cbb45ca1984ef1eb94e2e728b523ed5a1",
+      "created_at": "2026-12-16T03:21:10.409Z"
     },
     "domain_intelligence-architecture-intelligence-tailscale-tailscale-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-tailscale-tailscale-core-invariants",
@@ -10125,8 +10125,8 @@
       "title": "Technical Construction Intelligence: encoredev-encore-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-encoredev-encore-learnings-technical-construction-intelligence-encoredev-encore-.md",
       "repository": "encoredev-encore-learnings",
-      "content_hash": "4b40c595c7340792b4f2828b5b95e1b121136e95fb61c2184d89585a2eae754f",
-      "created_at": "2026-12-15T01:02:18.883Z"
+      "content_hash": "a7f2c8f7662d7f5c62752535bdb0c90da9bda0cbdbe80cee6a973b4bce2a2c94",
+      "created_at": "2026-12-16T03:21:16.695Z"
     },
     "domain_intelligence-research-knowledge-intelligence-apple-lensvlm-9b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-apple-lensvlm-9b-core-invariants",
@@ -19810,8 +19810,8 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zleap-ai-sag-learnings-technical-construction-intelligence-zleap-ai-sag-learning.md",
       "repository": "zleap-ai-sag-learnings",
-      "content_hash": "8b2d3cfff36d0778e8bebce964459526fd93112a0b723e374d515d3fa8f21d0b",
-      "created_at": "2026-12-16T02:42:54.563Z"
+      "content_hash": "fd582bb9ef843f27be5e8a210270460d2bffb2db7563a52d7731d8cbdb161507",
+      "created_at": "2026-12-16T03:21:19.234Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co",
@@ -25814,8 +25814,8 @@
       "title": "Technical Construction Intelligence: yyjeqhc/webcodex Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-yyjeqhc-webcodex-technical-construction-intelligence-yyjeqhc-webcodex-core-invar.md",
       "repository": "yyjeqhc/webcodex",
-      "content_hash": "76d2efbe0f0669d1563d4c4b46d8e8592895e97f4c836f3c17af69a9b1934d0b",
-      "created_at": "2026-12-02T11:45:38.173Z"
+      "content_hash": "0774ffdead9087ddb6f07e93404cb6413cd00f1fc43a7002186ef5f5a733a02d",
+      "created_at": "2026-12-16T03:21:03.011Z"
     },
     "domain_intelligence-technical-construction-intelligence-yyjeqhc-webcodex-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-yyjeqhc-webcodex-learnings-core-invariants",
@@ -25823,8 +25823,8 @@
       "title": "Technical Construction Intelligence: yyjeqhc-webcodex-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-yyjeqhc-webcodex-learnings-technical-construction-intelligence-yyjeqhc-webcodex-.md",
       "repository": "yyjeqhc-webcodex-learnings",
-      "content_hash": "f36d544b992919302c5781a49e8796364036a1958750e62cd77993ace1638b23",
-      "created_at": "2026-12-02T11:45:47.814Z"
+      "content_hash": "e481fd6c9bb8475e43225743bb44a62442363e191f1491093382c62a9ba49eb3",
+      "created_at": "2026-12-16T03:21:15.253Z"
     },
     "domain_intelligence-technical-construction-intelligence-tursodatabase-limbo-learnings-core-invariant": {
       "record_id": "domain_intelligence-technical-construction-intelligence-tursodatabase-limbo-learnings-core-invariant",

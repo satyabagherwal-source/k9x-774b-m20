@@ -19286,3 +19286,5 @@
 | `CYCLE-20261216-EK3M` | `2026-12-16T02:54:33.538Z` | `aws/aws-cdk` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14293` | Yes (`90286397...`) |
 | `CYCLE-2026-12-16-PROJ-EVOLVE` | `2026-12-16T02:55:10.769Z` | `vercel-labs-agent-desktop` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-L-91B822D3` [Domain L] | Yes (`9037c548...`) |
 | `CYCLE-20261216-XPRR` | `2026-12-16T03:09:27.351Z` | `fastapi/fastapi` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/tiangolo-fastapi-learnings.md` | Yes (`61284135...`) |
+| `CYCLE-20261216-CLZK` | `2026-12-16T03:21:02.288Z` | `yyjeqhc/webcodex` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14294` | Yes (`f42884bd...`) |
+| `CYCLE-20261216-CRQD` | `2026-12-16T03:21:09.733Z` | `encoredev/encore` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14295` | Yes (`d74a67fb...`) |

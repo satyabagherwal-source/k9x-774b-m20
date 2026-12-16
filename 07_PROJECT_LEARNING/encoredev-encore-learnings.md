@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/encoredev-encore-learnings.md`  
 > **Source**: github ([https://github.com/encoredev/encore](https://github.com/encoredev/encore))  
-> **Source Version**: `1d889fea`  
+> **Source Version**: `526e6275`  
 > **License**: MPL-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-15T01:02:11.280Z  
+> **Timestamp**: 2026-12-16T03:21:08.119Z  
 > **Learning ID**: `learn-github-encoredev-encore`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/encoredev-encore-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/encoredev/encore](https://github.com/encoredev/encore))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-15T01:02:11.146Z  
+> **Harvest Timestamp**: 2026-12-16T03:21:08.113Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Encore lets AI agents ship to production safely, at scale, in your own cloud.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, go.mod, README.md
-- **Stars / Engagement**: 12846 stars
+- **Stars / Engagement**: 12851 stars
 
 ---
 
@@ -1706,764 +1706,479 @@ impl Variant {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `fbc6b98e` (2026-12-14)
-**Commit Message**: fix(cli): make the MCP apps readable on a phone (#2731)
+### Incident Patch 1: `8aab7f27` (2026-12-15)
+**Commit Message**: parser: skip rebuilding the watch set for unchanged events
 
-The CLI's MCP apps were broken on a phone:
-- **Trace and metrics lists, validation test list:** a column got
-squeezed to a few pixels, so requests, metric names and test names broke
-every few letters.
-- **Secrets:** the Set/Change buttons sat off-screen.
-- **Shared header:** the title shrank to nothing once a back button and
-a summary sat beside it.
-- **Metrics chart:** the chart is scaled down from a fixed 560px
-drawing, so its labels shrank to about 5px.
+Use the database revision for source and embed paths. Compare the full watch sets only when session-managed paths change without a revision change, since those paths can overlap source directories.
 
-Below 520px, each app now fits its width:
-
-- **Tables:** they drop the columns that an opened view repeats (trace
-list, metrics list). The secrets table stacks each secret with its
-button beside it. In the validation list, the recording goes under the
-test name.
-- **Header (`common.css`):** anything after the title wraps onto its own
-line instead of squeezing the title. In `ask`, the title (the config key
-and file, or the variable) wraps instead of being cut off.
-- **Trace waterfall:** the time axis shows only its two ends.
-- **Metrics charts:** they are drawn at the frame's width, as the
-platform's metrics app already does, so the labels keep their size. They
-are redrawn 
-
-**File**: `crates/encore_cli/src/daemon/mcp/apps/ask.html` (modified, +3/-0)
+**File**: `crates/encore_parser/src/session.rs` (modified, +49/-35)
 ```diff
-@@ -6,6 +6,9 @@
- <title>Value</title>
- <!-- encore:shared -->
- <style>
-+  /* The title names what is asked for (a config key and its file, a
-+     variable): it wraps rather than losing its end. */
-+  header h1 { white-space: normal; overflow-wrap: anywhere; }
-   .reason {
-     margin: 0 0 12px; padding: 10px 12px;
-     border: 1px solid var(--border-default); border-radius: var(--radius-lg);
-```
-
-**File**: `crates/encore_cli/src/daemon/mcp/apps/metrics.html` (modified, +40/-3)
-```diff
-@@ -11,6 +11,18 @@
-   /* Six columns in a narrow frame: tighter cells, and the services wrap. */
-   #metrics th, #metrics td, #exemplar th, #exemplar td { padding-left: 8px; padding-right: 8px; }
-   td.name, td.services { white-space: normal; overflow-wrap: anywhere; }
-+  /* Wrapped, not squeezed to a letter a line by the columns that can't. */
-+  #metrics td.name { min-width: 160px; }
-+  #metrics td.services { min-width: 90px; }
-+  /* A phone keeps the name (with its kind after it), the window and the
-+     trend; an opened metric's series show the services and attributes. */
-+  #metrics .kind { display: none; }
-+  @media (max-width: 520px) {
-+    #metrics tr > :nth-child(2), #metrics tr > :nth-child(3), #metrics tr > :nth-child(4), #metrics .attrs { display: none; }
-+    #metrics td.name { min-width: 0; }
-+    #metrics td.num { white-space: normal; }
-+    #metrics .kind { display: inline; }
-+  }
-   td.name .muted { font-size: var(--text-xs); }
-   .attrs { font-family: var(--font-mono); font-size: var(--text-xs); }
+@@ -131,12 +131,11 @@ struct WalkResult {
+ }
  
-@@ -141,11 +153,17 @@ <h1 id="title">Metrics</h1>
-     return `<svg width="80" height="18" viewBox="0 0 80 18"><path class="line" d="${line(points)}"/></svg>`;
-   }
+ /// See [`ParseSession::state`].
+-#[derive(PartialEq)]
+ struct SessionState {
+     revision: salsa::Revision,
+     warnings: Vec<String>,
+     dep_warnings: Vec<String>,
+-    watch_set: WatchSet,
++    extra_paths: WatchSet,
+ }
  
-+  // How wide a chart is drawn: as wide as the frame, so that its labels are
-+  // drawn at their own size rather than scaled down with it on a phone.
-+  function chartWidth() {
-+    return Math.max(200, document.querySelector("main").clientWidth - 2 * 14 - 2 * 13);
-+  }
-+
-   // A series' trend as a line chart: time from `start` in steps of
-   // `stepMs` across, its value in `yUnit` up.
-   function chart(trend, start, stepMs, yUnit) {
-     if (!trend.some((v) => v !== null)) return '<p class="muted">No points in the window.</p>';
--    const [w, h, left, bottom] = [560, 110, 46, 16];
-+    const [w, h, left, bottom] = [chartWidth(), 110, 46, 16];
-     const base = h - bottom;
-     const { points, lo, hi } = scaled(trend, w - left, base);
-     const at = points.map((p) => p && [p[0] + left, p[1]]);
-@@ -155,7 +173,7 @@ <h1 id="title">Metrics</h1>
-       ? `<circle class="dot" r="2" cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}"><title>${esc(time(t0 + i * stepMs))} · ${esc(num(trend[i]))} ${esc(yUnit)}</title></circle>`
-       : "").join("");
-     return `
--      <svg width="100%" viewBox="0 0 ${w} ${h}">
-+      <svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">
-         <line class="grid" x1="${left}" y1="0" x2="${w}" y2="0"/>
-         <line class="grid" x1="${left}" y1="${base}" x2="${w}" y2="${base}"/>
-         <text x="${left - 4}" y="8" text-anchor="end">${esc(num(hi))}</text>
-@@ -204,7 +222,7 @@ <h1 id="title">Metrics</h1>
+ /// A long-lived incremental parse session over one app root.
+@@ -765,41 +764,41 @@ impl ParseSession {
+         .with_spec_dirs(self.spec_dirs.iter().cloned().collect())
      }
-     const rows = data.metrics.map((m, i) => `
-       <tr data-i="${i}" tabindex="0" title="${esc(m.description || "")}">
--        <td class="name">${esc(m.name).replace(/\./g, ".<wbr>")}${m.built_in ? ' <span class="muted">built-in</span>' : ""}${attributes(m.attributes)}</td>
-+        <td class="name">${esc(m.name).replace(/\./g, ".<wbr>")}${m.built_in ? ' <span class="muted">built-in</span>' : ""}<span class="kind muted"> · ${esc(m.kind)}</span>${attributes(m.attributes)}</td>
-         <td class="muted services">${esc((m.services || []).join(", "))}</td>
-         <td class="muted">${esc(m.kind)}</td>
-         <td class="muted">${esc(unit(m.unit))}</td>
-@@ -242,6 +260,7 @@ <h1 id="title">Metrics</h1>
-   }
  
-   function renderMetric(data) {
-+    shownMetric = data;
-     $("title").textContent = picked || args.name || "Metric";
-     $("total").textContent = `${data.series.length} series · since ${time(Date.parse(data.start))}`;
-     $("back").classList.toggle("hidden", !list);
-@@ -331,6 +350,24 @@ <h2>Trace ${esc(trace.trace_id)} · ${esc(num(trace.duration_ms))} ms</h2>
-     say(args.name ? `Loading ${args.name}…` : "Loading the metrics…");
-   });
-   app.on("ui/notifications/tool-result", render);
-+
-+  // The charts drawn again when the frame's width changes (the host changes
-+  // its height to fit them, which is no reason to).
-+  let shownMetric = null;
-+  let resized = null;
-+  let drawnWidth = window.innerWidth;
-+  window.addEventListener("resize", () => {
-+    clearTimeout(resized);
-+    resized = setTimeout(() => {
-+      if (window.innerWidth === drawnWidth) return;
-+      drawnWidth = window.innerWidth;
-+      if (!shownMetric || $("metric").classList.contains("hidden")) return;
-+      // Drawing the series again hides an exemplar's trace opened under them.
-+      const exemplar = !$("exemplar").classList.contains("hidden");
-+      renderMetric(shownMetric);
-+      if (exemplar) $("exemplar").classList.remove("hidden");
-+    }, 150);
-+  });
-   app.on("ui/notifications/tool-cancelled", ({ reason }) => say(`Cancelled${reason ? `: ${reason}` : "."}`));
- 
-   app.start("encore-metrics").then(() => {
-```
-
-**File**: `crates/encore_cli/src/daemon/mcp/apps/secrets.html` (modified, +13/-0)
-```diff
-@@ -11,6 +11,19 @@
-   td.name { font-family: var(--font-mono); font-size: var(--text-xs); white-space: nowrap; }
-   td.scope { white-space: nowrap; }
-   td.action { text-align: right; white-space: nowrap; padding-top: 1px; padding-bottom: 1px; }
-+  /* On a phone a secret is a row of lines, with its button beside them. */
-+  @media (max-width: 520px) {
-+    #list thead { display: none; }
-+    #list tbody tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 8px; border-top: 1px solid var(--border-default); }
-+    #list tbody tr:first-child { border-top: none; }
-+    #list td { border-top: none; height: auto; padding: 2px 12px; grid-column: 1; }
-+    #list td.name { padding-top: 8px; white-space: normal; overflow-wrap: anywhere; }
-+    #list td.scope { white-space: normal; }
-+    #list td:nth-child(3) { padding-bottom: 8px; }
-+    #list td.action { grid-column: 2; grid-row: 1 / span 3; }
-+    #list td.action:empty { display: none; }
-+    #list td[colspan] { grid-column: 1 / -1; padding: 8px 12px; }
-+  }
-   .status { display: inline-flex; align-items: center; gap: 6px; }
-   tr.editing td { background: color-mix(in srgb, var(--bg-neutral) 40%, transparent); }
-   /* Not a <form>: hosts sandbox a view without allow-forms, and a form's
-```
-
-**File**: `crates/encore_cli/src/daemon/mcp/apps/trace.html` (modified, +13/-1)
-```diff
-@@ -67,7 +67,19 @@
-   .detail dt { color: var(--text-subdued); font-size: var(--text-xs); }
-   .detail dd { margin: 0; white-space: pre-wrap; word-break: break-word; font-family: var(--font-mono); font-size: var(--text-xs); max-height: 220px; overflow: auto; }
- 
--  td.root { white-space: normal; word-break: break-word; }
-+  td.root { white-space: normal; word-break: break-word; min-width: 140px; }
-+  #traces td:nth-child(2) { white-space: normal; }
-+  /* On a phone: no span count or start time (the list is newest first), a
-+     narrower waterfall name column, and the time axis's ends only, which is
-+     all its lane has room for. */
-+  @media (max-width: 520px) {
-+    #traces tr > :nth-child(4), #traces tr > :nth-child(5) { display: none; }
-+    #traces th, #traces td { padding-left: 8px; padding-right: 8px; }
-+    #traces td.root { min-width: 120px; }
-+    .row { grid-template-columns: minmax(110px, 38%) 1fr 64px; }
-+    .row .took { white-space: nowrap; }
-+    .axis .lane span:not(:first-child):not(:last-child) { display: none; }
-+  }
-   .row:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
- </style>
- </head>
-```
-
-**File**: `crates/encore_cli/src/daemon/mcp/apps/validation.html` (modified, +7/-0)
-```diff
-@@ -32,6 +32,13 @@
-   .test .rec { font-size: var(--text-xs); white-space: nowrap; color: var(--text-subdued); }
-   .test .why { grid-column: 2 / -1; color: color-mix(in srgb, var(--negative) 85%, var(--text-default)); font-size: var(--text-xs); white-space: pre-wrap; }
-   .test .num { color: var(--text-subdued); }
-+  .test .why { overflow-wrap: anywhere; }
-+  /* On a phone the recording goes under the test's name, which wraps. */
-+  @media (max-width: 520px) {
-+    .test { grid-template-columns: 8px minmax(0, 1fr) auto; row-gap: 2px; }
-+    .test .name { white-space: normal; overflow-wrap: anywhere; }
-+    .test .rec { grid-row: 2; grid-column: 2 / -1; }
-+  }
- 
-   #player { margin-top: 10px; }
-   #player iframe {
-```
-
-**File**: `pkg/mcpapps/README.md` (modified, +7/-0)
-```diff
-@@ -22,3 +22,10 @@ platform's tests fail on a copy edited there instead.
- 
- The views themselves are not shared: each server's data is its own, so each
- server has its own views, written with the same classes and bridge.
-+
-+A view fits a phone, where a client draws it about 320–380px wide. The
-+shared header wraps what follows the title onto a line of its own. A view
-+with tables has a `@media (max-width: 520px)` block in which they drop the
-+columns an opened row repeats, or stack each row, so no column is left too
-+narrow for a word. Its charts are drawn at the frame's width rather than scaled to
-+it.
-```
-
-**File**: `pkg/mcpapps/common.css` (modified, +5/-1)
-```diff
-@@ -67,8 +67,11 @@ html, body {
- 
- main { padding: 12px 14px; }
- 
-+/* On a narrow frame what follows the title goes to a line of its own
-+   rather than leaving the title no room. */
- header {
-   display: flex;
-+  flex-wrap: wrap;
-   align-items: center;
-   gap: 8px;
-   margin-bottom: 10px;
-@@ -78,12 +81,13 @@ header h1 {
-   font-size: 14px;
-   font-weight: 600;
-   margin: 0;
--  flex: 1;
-+  flex: 1 1 10em;
-   min-width: 0;
-   overflow: hidden;
-   text-overflow: ellipsis;
-   white-space: nowrap;
- }
-+header > span { white-space: nowrap; }
- 
- /* Buttons: outlined; .primary is filled in the text colour. */
- button {
-```
-
----
-
-### Incident Patch 2: `0da732ae` (2026-12-11)
-**Commit Message**: fix(cli): fail deploy check on empty env filter or unknown env type
-
-**File**: `crates/encore_cli/src/deploy/check.rs` (modified, +105/-8)
-```diff
-@@ -414,19 +414,28 @@ fn evaluate(
-                     None,
-                 );
+-    /// The watch set from the salsa graph, widened with the spec references
+-    /// only the session knows about: referenced-but-missing spec files (so
+-    /// creating one triggers a reload) and the referenced spec directories (so
+-    /// a `.proto` appearing in one does too). Files already in the workspace
+-    /// are covered by [`watched_paths`] itself.
+-    fn widened_watch_set(&self) -> WatchSet {
+-        let mut ws = watched_paths(&self.db, self.ws, self.rules, self.embeds);
+-        let mut files: std::collections::BTreeSet<String> = ws.files.drain(..).collect();
+-        let mut dirs: std::collections::BTreeSet<String> = ws.dirs.drain(..).collect();
+-        for path in &self.spec_files {
+-            let s = path.to_string_lossy().into_owned();
++    /// Paths watched in addition to those derived from the database. Keep
++    /// these separate so checking a batch for changes doesn't have to copy
++    /// the paths of every source file.
++    fn extra_watch_paths(&self) -> WatchSet {
++        let mut extra = WatchSet::default();
++        // Referenced specs may not exist yet. The local module manifests
++        // (e.g. go.work) likewise matter even before they are created.
++        for path in self.spec_files.iter().chain(&self.local.manifests) {
+             if let Some(parent) = path.parent() {
+-                dirs.insert(parent.to_string_lossy().into_owned());
++                extra.dirs.push(parent.to_string_lossy().into_owned());
              }
--            if let (Some(et), _) = map_platform_env_kind(&env.kind) {
--                config_targets.push(ConfigTarget {
-+            match map_platform_env_kind(&env.kind).0 {
-+                Some(et) => config_targets.push(ConfigTarget {
-                     label: env.name.clone(),
-                     env_type: et,
-                     env_name: env.name.clone(),
--                });
-+                }),
-+                None => report.error(
-+                    "platform",
-+                    format!(
-+                        "environment {:?} has unknown type {:?}; cannot validate app config",
-+                        env.name, env.kind
-+                    ),
-+                    None,
-+                    None,
-+                ),
-             }
-             env_labels.push(env.name.clone());
-         }
- 
-         if selected.is_empty() {
-             let type_list: Vec<&str> = requested_types.iter().map(|t| t.as_str()).collect();
--            report.warn(
-+            report.error(
-                 "platform",
-                 format!(
-                     "none of the requested environments matched --env-type {}",
-@@ -502,12 +511,21 @@ fn evaluate(
-                     None,
-                 );
-             }
--            if let (Some(et), _) = map_platform_env_kind(&env.kind) {
--                config_targets.push(ConfigTarget {
-+            match map_platform_env_kind(&env.kind).0 {
-+                Some(et) => config_targets.push(ConfigTarget {
-                     label: env.name.clone(),
-                     env_type: et,
-                     env_name: env.name.clone(),
--                });
-+                }),
-+                None => report.error(
-+                    "platform",
-+                    format!(
-+                        "environment {:?} has unknown type {:?}; cannot validate app config",
-+                        env.name, env.kind
-+                    ),
-+                    None,
-+                    None,
-+                ),
-             }
-             env_labels.push(env.name.clone());
-         }
-@@ -527,7 +545,7 @@ fn evaluate(
- 
-         if persistent.is_empty() && !check_new_preview {
-             let type_list: Vec<&str> = requested_types.iter().map(|t| t.as_str()).collect();
--            report.warn(
-+            report.error(
-                 "platform",
-                 format!(
-                     "no non-deleted environments matched --env-type {}",
-@@ -1512,5 +1530,84 @@ var SharedKey = secrets.New[string]("SharedKey", secrets.Config{Scope: secrets.S
-         assert!(!report.valid);
-         assert_eq!(report.errors, 1, "findings: {:?}", report.findings);
-         assert!(report.findings[0].message.contains("\"staging\""));
-+
-+        // 5. `--env production --env-type development` matches nothing and must fail.
-+        let (targets, report) = evaluate(
-+            dir.path(),
-+            Some("shop-1234"),
-+            "shop-1234",
-+            &Check {
-+                app: None,
-+                envs: vec!["production".to_string()],
-+                env_types: vec!["development".to_string()],
-+                skip_tests: false,
-+                json: false,
-+                format: None,
-+            },
-+            &make_platform(),
-+            false,
-+        )
-+        .unwrap();
-+        assert_eq!(targets, CheckedTargets::All { envs: Vec::new() });
-+        assert!(!report.valid);
-+        assert!(
-+            report.findings.iter().any(|f| {
-+                f.severity == Severity::Error
-+                    && f.category == "platform"
-+                    && f.message.contains("matched --env-type")
-+            }),
-+            "findings: {:?}",
-+            report.findings
-+        );
-+
-+        // 6. Multi-env check with an incomplete/unknown env `kind` fails instead of
-+        //    silently skipping config validation.
-+        let unknown_kind_env = CloudEnv {
-+            id: "env_custom".to_string(),
-+            name: "custom".to_string(),
-+            kind: String::new(),
-+            cloud: "gcp".to_string(),
-+            state: "ready".to_string(),
-+            route: String::new(),
-+            static_frontends: Vec::new(),
-+            gateway_urls: BTreeMap::new(),
-+        };
-+        let platform_with_unknown = FakePlatform {
-+            app: Some(App {
-+                slug: "shop-1234".to_string(),
-+                app_root_relpath: ".".to_string(),
-+                ..Default::default()
-+            }),
-+            env: std::cell::RefCell::new(None),
-+            listed_envs: vec![prod_env(), unknown_kind_env],
-+            env_names: vec!["production".to_string(), "custom".to_string()],
-+            secrets: secrets.clone(),
-+        };
-+        let (_, report) = evaluate(
-+            dir.path(),
-+            Some("shop-1234"),
-+            "shop-1234",
-+            &Check {
-+                app: None,
-+                envs: v
-```
-
----
-
-### Incident Patch 3: `10feea15` (2026-12-14)
-**Commit Message**: fix(cli): respect optional secret requirements in deploy checks
-
-**File**: `crates/encore_cli/src/daemon/build/check.rs` (modified, +30/-42)
-```diff
-@@ -27,6 +27,7 @@ use crate::daemon::config;
- use crate::daemon::js_install;
- use crate::daemon::parser;
- use crate::daemon::python::PythonTool;
-+use crate::secret::{Declared, Key, Requirement};
- 
- /// CLI arguments for `encore build check`.
- #[derive(Debug, Clone, Default, Args)]
-@@ -332,8 +333,7 @@ pub struct ParsedSummary {
-     /// Whether the parse had zero errors (secrets list is complete).
-     pub parse_complete: bool,
-     /// Secrets declared in code or referenced by `.env` / app configs.
--    /// Each entry is `(service, name)` (`service = None` for app-wide).
--    pub required_secrets: BTreeSet<(Option<String>, String)>,
-+    pub(crate) required_secrets: BTreeMap<Key, Requirement>,
- }
- 
- /// Output of [`evaluate`].
-@@ -861,53 +861,41 @@ pub fn evaluate(params: &CheckParams) -> CheckOutcome {
- fn collect_required_secrets(
-     meta: &metapb::Data,
-     decls: &[encore_parser::secrets::SecretDecl],
--) -> BTreeSet<(Option<String>, String)> {
--    let mut required = BTreeSet::new();
--    let mut service_own: HashSet<(String, String)> = HashSet::new();
--
-+) -> BTreeMap<Key, Requirement> {
-+    let mut required = BTreeMap::new();
-     for decl in decls {
--        let svc = match decl.scope {
--            SecretScope::Service => decl.service.clone(),
--            SecretScope::Shared | SecretScope::Global => None,
--        };
--        if let Some(s) = &svc {
--            service_own.insert((s.clone(), decl.name.clone()));
+-            files.insert(s);
 -        }
--        required.insert((svc, decl.name.clone()));
-+        required
-+            .entry(Declared::key_of(decl))
-+            .or_insert_with(|| Requirement::Optional(Vec::new()))
-+            .add(decl.optional, decl.required_in.as_deref());
-     }
- 
-     if let Some(resources) = &meta.resources {
--        for secret in resources.secrets.values() {
--            let svc = match &secret.scope {
--                Some(metapb::secret::Scope::Local(local)) => {
--                    service_own.insert((local.service.clone(), secret.name.clone()));
--                    Some(local.service.clone())
--                }
--                _ => None,
--            };
--            required.insert((svc, secret.name.clone()));
--        }
--
--        // App-root `.env` `${secret:<name>}` references are app-wide unless a
--        // service declares its own secret of that name.
--        for var in &resources.dotenv {
--            let value = encore_lib::dotenv::Value::of_meta(var);
--            for name in value.secrets() {
--                required.insert((None, name.to_string()));
--            }
-+        // Metadata also includes the declarations above, once per key.
-+        for (key, secret) in &resources.secrets {
-+            required.entry(Key::of_cloud(key)).or_insert_with(|| {
-+                let mut requirement = Requirement::Optional(Vec::new());
-+                requirement.add(
-+                    secret.optional,
-+                    secret.required_in.as_ref().map(|set| set.source.as_str()),
-+                );
-+                requirement
-+            });
+-        for dir in &self.spec_dirs {
+-            dirs.insert(dir.to_string_lossy().into_owned());
++            extra.files.push(path.to_string_lossy().into_owned());
          }
- 
--        // Per-service `.env` `${secret:<name>}` references resolve to the
--        // service's own secret when declared, else app-wide.
--        for (svc_name, svc) in &resources.services {
--            if let Some(def) = &svc.def {
--                for var in &def.dotenv {
--                    let value = encore_lib::dotenv::Value::of_meta(var);
--                    for name in value.secrets() {
--                        let own = service_own.contains(&(svc_name.clone(), name.to_string()));
--                        required.insert((own.then(|| svc_name.clone()), name.to_string()));
--                    }
-+        // A template needs a value even for an optional secret. Resolve root
-+        // variables after service overrides, in the scope of each reader.
-+        for service in resources.services.keys() {
-+            let vars = crate::daemon::meta_dotenv(Some(meta), Some(service));
-+            for name in vars.values().flat_map(|value| value.secrets()) {
-+                let mut key = Key {
-+                    service: Some(service.clone()),
-+                    name: name.to_string(),
-+                };
-+                if !required.contains_key(&key) {
-+                    key.service = None;
-                 }
-+                required.insert(key, Requirement::Always);
-             }
-         }
-     }
-```
-
-**File**: `crates/encore_cli/src/deploy/check.rs` (modified, +105/-4)
-```diff
-@@ -635,12 +635,15 @@ fn check_secrets_coverage(
- 
-     let by_key: HashMap<&str, &SecretKey> = cloud.iter().map(|s| (s.key.as_str(), s)).collect();
- 
--    for (service, name) in &parsed.required_secrets {
--        let key = cloud_secrets::key(service.as_deref(), name);
-+    for (secret, requirement) in &parsed.required_secrets {
-+        let key = secret.cloud_key();
-         let found = by_key.get(key.as_str()).copied();
- 
-         for env in target_envs {
-             let (_, env_type) = map_platform_env_kind(&env.kind);
-+            if !requirement.required_in_env(&env.name, env_type) {
-+                continue;
-+            }
-             let covered_for_env = found.is_some_and(|sk| covers_env(sk, env, env_type));
-             if !covered_for_env {
-                 let hint = match env_type {
-@@ -666,12 +669,13 @@ fn check_secrets_coverage(
-             }
-         }
- 
-+        let covered_names = found.map(SecretKey::specific_envs).unwrap_or_default();
-         for &et in hypothetical_types {
-             let Some(secret_type) = secret_env_type(et) else {
-                 continue;
-             };
-             let covered = found.is_some_and(|sk| sk.covers(secret_type));
--            if !covered {
-+            if !covered && requirement.may_match_type(secret_type, &covered_names) {
-                 report.error(
-                     "secrets",
-                     format!(
-@@ -687,7 +691,7 @@ fn check_secrets_coverage(
-             }
-         }
- 
--        if !skip_tests {
-+        if !skip_tests && requirement.required_for_tests() {
-             let covered_for_local = found.is_some_and(|sk| sk.covers(SecretEnvType::Local));
-             if !covered_for_local {
-                 report.warn(
-@@ -914,6 +918,103 @@ var SharedKey = secrets.New[string]("SharedKey", secrets.Config{Scope: secrets.S
-         assert_eq!(json["env_type"], "production");
-     }
- 
-+    #[test]
-+    fn optional_secrets_are_checked_only_where_required() {
-+        let dir = tempfile::tempdir().unwrap();
-+        make_go_app_with_secret(dir.path(), "shop-1234");
-+        std::fs::write(
-+            dir.path().join("billing/secrets.go"),
-+            r#"package billing
-+
-+import "sdk.encore.dev/v2/secrets"
-+
-+var Analytics = secrets.NewOptional[string]("Analytics")
-+var Webhook = secrets.NewOptional[string]("Webhook", secrets.OptionalConfig{Scope: secrets.Shared})
-+var Payments = secrets.NewOptional[string]("Payments", secrets.OptionalConfig{RequiredIn: "production ~ name(canary)"})
-+var LocalOnly = secrets.NewOptional[string]("LocalOnly", secrets.OptionalConfig{RequiredIn: "local"})
-+var TestsOnly = secrets.NewOptional[string]("TestsOnly", secrets.OptionalConfig{RequiredIn: "test"})
-+"#,
-+        )
-+        .unwrap();
-+        let outcome = build_check::evaluate(&CheckParams::from_args(
-+            dir.path().to_path_buf(),
-+            &Default::default(),
-+            false,
-+        ));
-+        assert!(outcome.report.valid, "{:?}", outcome.report.findings);
-+        let canary = CloudEnv {
-+            name: "canary".into(),
-+            ..prod_env()
-+        };
-+
-+        let mut report = Report::new();
-+        check_secrets_coverage(
-+            &outcome.parsed,
-+            &[],
-+            &[canary],
-+            &[EnvType::Preview],
-+            true,
-+            &mut report,
-+        );
-+        assert!(report.findings.is_empty(), "{:?}", report.findings);
-+
-+        check_secrets_coverage(
-+            &outcome.parsed,
-+            &[],
-+            &[prod_env()],
-+            &[EnvType::Production, EnvType::Development],
-+            false,
-+            &mut report,
-+        );
-+        assert_eq!(
-+            (report.errors, report.warnings),
-+            (2, 2),
-+            "{:?}",
-+            report.findings
-+        );
-+        let has = |secret: &str, target: &str| {
-+            report
-+                .findings
-+                .iter()
-+                .any(|f| f.message.contains(secret) && f.message.contains(target))
-+        };
-+        assert!(has("billing.Payments", "environment \"production\""));
-+        assert!(has("billing.Payments", "new production"));
-+        assert!(has("billing.LocalOnly", "`local`"));
-+        assert!(has("billing.TestsOnly", "`local`"));
-+    }
-+
-+    #[test]
-+    fn dotenv_still_needs_a_value_for_an_optional_secret() {
-+        let dir = tempfile::tempdir().unwrap();
-+        make_go_app_with_secret(dir.path(), "shop-1234");
-+        std::fs::write(
-+            dir.path().join("billing/secrets.go"),
-+            r#"package billing
-+import "sdk.encore.dev/v2/secrets"
-+var Token = secrets.NewOptional[string]("Token")
-+var Unused = secrets.NewOptional[string]("Unused")
-+"#,
-+        )
-+        .unwrap();
-+        std::fs::write(
-+            dir.path().join(".env"),
-+            "TOKEN=${secret:Token}\nOVERRIDE=${secret:Unused}\n",
-+        )
-+        .unwrap();
-+        std::fs::write(dir.path().join("billing/.env"), "OVERRIDE=public\n").unwrap();
-+        let outcome = bui
-```
-
-**File**: `crates/encore_cli/src/secret/mod.rs` (modified, +78/-14)
-```diff
-@@ -572,6 +572,76 @@ impl std::fmt::Display for Key {
-     }
- }
- 
-+/// A key is required wherever any of its declarations requires it.
-+#[derive(Debug, Clone)]
-+pub(crate) enum Requirement {
-+    Always,
-+    Optional(Vec<encore_envset::EnvSet>),
-+}
-+
-+impl Requirement {
-+    pub(crate) fn add(&mut self, optional: bool, required_in: Option<&str>) {
-+        if !optional {
-+            *self = Self::Always;
-+        } else if let Self::Optional(sets) = self
-+            && let Some(expr) = required_in
-+        {
-+            match encore_envset::EnvSet::parse(expr) {
-+                Ok(set) => sets.push(set),
-+                // A malformed condition must not hide a missing value.
-+                Err(_) => *self = Self::Always,
-+            }
-+        }
-+    }
-+
-+    fn matches(&self, name: &str, env_type: encore_envset::EnvType) -> bool {
-+        let env = encore_envset::EnvInfo { name, env_type };
-+        match self {
-+            Self::Always => true,
-+            Self::Optional(sets) => sets.iter().any(|set| set.matches(&env)),
-+        }
-+    }
-+
-+    pub(crate) fn required_in_env(&self, name: &str, ty: Option<cloud_secrets::EnvType>) -> bool {
-+        match ty {
-+            Some(ty) => self.matches(name, envset_type(ty)),
-+            // For an unfamiliar platform kind, keep the known name and
-+            // conservatively consider every deployed type.
-+            None => encore_envset::EnvType::DEPLOYED
-+                .into_iter()
-+                .any(|ty| self.matches(name, ty)),
-+        }
-+    }
-+
-+    /// Platform tests receive the same secret values as local runs.
-+    pub(crate) fn required_for_tests(&self) -> bool {
-+        self.matches("local", encore_envset::EnvType::Local)
-+            || self.matches("test", encore_envset::EnvType::Test)
-+    }
-+
-+    pub(crate) fn may_match_type(
-+        &self,
-+        env_type: cloud_secrets::EnvType,
-+        covered_names: &[&str],
-+    ) -> bool {
-+        match self {
-+            Self::Always => true,
-+            Self::Optional(sets) => sets.iter().any(|set| {
-+                set.may_match_type_excluding_names(envset_type(env_type), covered_names)
-+            }),
-+        }
-+    }
-+}
-+
-+fn envset_type(ty: cloud_secrets::EnvType) -> encore_envset::EnvType {
-+    match ty {
-+        cloud_secrets::EnvType::Production => encore_envset::EnvType::Production,
-+        cloud_secrets::EnvType::Development => encore_envset::EnvType::Development,
-+        cloud_secrets::EnvType::Preview => encore_envset::EnvType::Preview,
-+        cloud_secrets::EnvType::Local => encore_envset::EnvType::Local,
-+    }
-+}
-+
- /// The secrets an app declares, as far as it could be read.
- pub(crate) struct Declared {
-     root: PathBuf,
-@@ -582,7 +652,7 @@ pub(crate) struct Declared {
- 
- impl Declared {
-     /// The key a declaration is read through.
--    fn key_of(decl: &SecretDecl) -> Key {
-+    pub(crate) fn key_of(decl: &SecretDecl) -> Key {
-         Key {
-             service: match decl.scope {
-                 SecretScope::Service => decl.service.clone(),
-@@ -660,21 +730,15 @@ impl Declared {
-         if !self.is_optional(key) {
-             return true;
-         }
--        let ty = match env_type {
--            encore_platform::secrets::EnvType::Production => encore_envset::EnvType::Production,
--            encore_platform::secrets::EnvType::Development => encore_envset::EnvType::Development,
--            encore_platform::secrets::EnvType::Preview => encore_envset::EnvType::Preview,
--            encore_platform::secrets::EnvType::Local => encore_envset::EnvType::Local,
--        };
--        self.declarations
-+        let mut requirement = Requirement::Optional(Vec::new());
-+        for decl in self
-+            .declarations
+         for dir in self
+-            .embed_dirs
++            .spec_dirs
              .iter()
-             .filter(|decl| Self::key_of(decl) == *key)
--            .filter_map(|decl| decl.required_in.as_deref())
--            .any(|expr| {
--                encore_envset::EnvSet::parse(expr)
--                    .map(|set| set.may_match_type_excluding_names(ty, covered_names))
--                    .unwrap_or(true)
--            })
-+        {
-+            requirement.add(decl.optional, decl.required_in.as_deref());
-+        }
-+        requirement.may_match_type(env_type, covered_names)
++            .chain(&self.embed_dirs)
+             .chain(&self.migration_dirs)
+             .chain(&self.config_dirs)
+         {
+-            dirs.insert(dir.to_string_lossy().into_owned());
+-        }
+-        // The files deciding the local modules (a `go.work`), whether or not
+-        // they exist yet.
+-        for path in &self.local.manifests {
+-            if let Some(parent) = path.parent() {
+-                dirs.insert(parent.to_string_lossy().into_owned());
+-            }
+-            files.insert(path.to_string_lossy().into_owned());
++            extra.dirs.push(dir.to_string_lossy().into_owned());
+         }
++        extra
++    }
++
++    fn widened_watch_set(&self) -> WatchSet {
++        self.watch_set_with(self.extra_watch_paths())
++    }
++
++    fn watch_set_with(&self, extra: WatchSet) -> WatchSet {
++        let ws = watched_paths(&self.db, self.ws, self.rules, self.embeds);
++        let mut files: BTreeSet<String> = ws.files.into_iter().collect();
++        let mut dirs: BTreeSet<String> = ws.dirs.into_iter().collect();
++        files.extend(extra.files);
++        dirs.extend(extra.dirs);
+         // go.sum next to each go.mod: not a workspace file, but a change to it
+         // changes what `go list` resolves (see `refresh_go_deps`).
+         for (path, sf) in &self.files {
+@@ -815,17 +814,32 @@ impl ParseSession {
+         }
      }
  
-     fn place(&self, decl: &SecretDecl) -> String {
+-    /// What the session's output and watch set are made of, to tell whether
+-    /// a batch changed any of it: the database, by its revision, which every
+-    /// input set anew moves on (each is set only when its value changed), and
+-    /// what is kept beside it.
++    /// The revision covers all database inputs, including the files that
++    /// determine [`watched_paths`] and the `go.sum` paths. Record only what the
++    /// session keeps outside the database alongside it.
+     fn state(&self) -> SessionState {
+         SessionState {
+             revision: salsa::plumbing::current_revision(&self.db),
+             warnings: self.warnings.clone(),
+             dep_warnings: self.dep_warnings.clone(),
+-            watch_set: self.widened_watch_set(),
++            extra_paths: self.extra_watch_paths(),
++        }
++    }
++
++    fn changed_since(&self, before: SessionState) -> bool {
++        if salsa::plumbing::current_revision(&self.db) != before.revision
++            || self.warnings != before.warnings
++            || self.dep_warnings != before.dep_warnings
++        {
++            return true;
+         }
++
++        // With the same revision, both sets have the same database paths.
++        // An extra path may already be watched, so compare the full sets
++        // only if the extra paths differ.
++        let extra = self.extra_watch_
+```
+
+**File**: `crates/encore_parser/tests/live_reload.rs` (modified, +32/-0)
+```diff
+@@ -1250,6 +1250,38 @@ fn a_new_file_under_an_embedded_directory_joins_what_is_embedded() {
+     assert_ne!(before["web"], after["web"]);
+ }
+ 
++/// A literal embed pattern starts watching the directory itself when it
++/// appears, even if it is empty and no database input changed. A wildcard
++/// pattern may already be watching that same directory.
++#[test]
++fn an_empty_embed_directory_only_changes_the_watch_set_when_new() {
++    for (patterns, changed) in [("static", true), ("static static/*", false)] {
++        let dir = tempfile::tempdir().unwrap();
++        let root = dir.path();
++        write(
++            root,
++            "web/web.go",
++            &format!("package web\nimport \"embed\"\n//go:embed {patterns}\nvar assets embed.FS\n"),
++        );
++        let mut session = ParseSession::seed(root.to_path_buf());
++        let before = session.output().watch_set;
++        let assets = root.join("web/static");
++        fs::create_dir(&assets).unwrap();
++        assert_eq!(
++            session.apply_changes(std::slice::from_ref(&assets)),
++            changed
++        );
++        let after = session.output().watch_set;
++        assert_eq!(before.files, after.files);
++        assert!(after.dirs.iter().any(|d| Path::new(d) == assets));
++        assert_eq!(before.dirs != after.dirs, changed);
++
++        fs::remove_dir(&assets).unwrap();
++        assert_eq!(session.rescan(), changed);
++        assert_eq!(session.output().watch_set, before);
++    }
++}
++
+ #[test]
+ fn dropping_a_directive_stops_tracking_its_files() {
+     let dir = embed_app();
+```
+
+---
+
+### Incident Patch 2: `5b195b7e` (2026-12-15)
+**Commit Message**: daemon: reuse resolved request spans when listing traces
+
+Save the root, distinct handler and call span IDs when refreshing a summary. Read those spans directly when listing requests and keep the original lookup for existing summaries.
+
+**File**: `crates/encore_cli/src/daemon/trace/migrations/15_request_spans.down.sql` (added, +3/-0)
+```diff
+@@ -0,0 +1,3 @@
++ALTER TABLE trace_summaries DROP COLUMN call_span_id;
++ALTER TABLE trace_summaries DROP COLUMN handler_span_id;
++ALTER TABLE trace_summaries DROP COLUMN root_span_id;
+```
+
+**File**: `crates/encore_cli/src/daemon/trace/migrations/15_request_spans.up.sql` (added, +5/-0)
+```diff
+@@ -0,0 +1,5 @@
++-- The spans used to display a request. A NULL root marks a summary written
++-- before these IDs were stored. A NULL handler uses the root itself.
++ALTER TABLE trace_summaries ADD COLUMN root_span_id BLOB;
++ALTER TABLE trace_summaries ADD COLUMN handler_span_id BLOB;
++ALTER TABLE trace_summaries ADD COLUMN call_span_id BLOB;
+```
+
+**File**: `crates/encore_cli/src/daemon/trace/mod.rs` (modified, +132/-21)
+```diff
+@@ -1201,25 +1201,37 @@ fn refresh_summary(tx: &Transaction<'_>, trace_id: &TraceId) -> Result<(), Trace
+         workspace,
+         service,
+         handler,
+-        ..
++        call,
+     } = spans;
+     let mut route = span_route(tx, id, &handler)?;
+     if route.is_empty() && handler != root {
+         route = span_route(tx, id, &root)?;
+     }
+     let status_code = span_status_code(tx, id, &root)?;
+     let is_error = failed(tx, id)?;
+-    tx.execute(
++    tx.prepare_cached(
+         "INSERT INTO trace_summaries
+              (trace_id, service_name, root_name, started_at_unix_nanos, duration_nanos,
+-              is_error, span_count, workspace, route, status_code)
++              is_error, span_count, workspace, route, status_code,
++              root_span_id, handler_span_id, call_span_id)
+          SELECT ?1, ?3, ?4, MIN(s.start_unix_nanos),
+                 MAX(s.end_unix_nanos) - MIN(s.start_unix_nanos),
+-                ?2, COUNT(*), ?5, ?6, ?7
++                ?2, COUNT(*), ?5, ?6, ?7, ?8, NULLIF(?9, ?8), ?10
+          FROM spans s
+          WHERE s.trace_id = ?1",
+-        params![id, is_error, service, name, workspace, route, status_code],
+-    )?;
++    )?
++    .execute(params![
++        id,
++        is_error,
++        service,
++        name,
++        workspace,
++        route,
++        status_code,
++        root,
++        handler,
++        call,
++    ])?;
+     Ok(())
+ }
+ 
+@@ -1250,7 +1262,7 @@ fn trace_spans(conn: &Connection, id: &[u8]) -> Result<Option<TraceSpans>, Trace
+         ))
+     };
+     let root = conn
+-        .query_row(
++        .prepare_cached(
+             "SELECT s.span, s.workspace, r.scope, r.service_name
+              FROM spans s JOIN resources r ON r.id = s.resource_id
+              WHERE s.trace_id = ?1
+@@ -1260,9 +1272,8 @@ fn trace_spans(conn: &Connection, id: &[u8]) -> Result<Option<TraceSpans>, Trace
+                       ),
+                       s.start_unix_nanos, s.span_id
+              LIMIT 1",
+-            params![id],
+-            columns,
+-        )
++        )?
++        .query_row(params![id], columns)
+         .optional()?;
+     let Some((span, mut workspace, scope, service)) = root else {
+         return Ok(None);
+@@ -1310,18 +1321,46 @@ fn trace_spans(conn: &Connection, id: &[u8]) -> Result<Option<TraceSpans>, Trace
+ /// spans' attributes say (see [`RequestOf`]): read when listed, not stored.
+ fn read_request(conn: &Connection, row: &mut TraceSummaryRow) -> Result<(), TraceStoreError> {
+     let id = row.trace_id.0.as_slice();
+-    let Some(spans) = trace_spans(conn, id)? else {
+-        return Ok(());
+-    };
+-    let root = span_attributes(conn, id, &spans.root)?;
+-    let handler = if spans.handler == spans.root {
+-        Vec::new()
++    // The summary already resolved the request through any gateway hops.
++    let mut stmt = conn.prepare_cached(
++        "SELECT r.span, h.span, c.span
++         FROM trace_summaries t
++         JOIN spans r ON r.trace_id = t.trace_id AND r.span_id = t.root_span_id
++         LEFT JOIN spans h ON h.trace_id = t.trace_id AND h.span_id = t.handler_span_id
++         LEFT JOIN spans c ON c.trace_id = t.trace_id AND c.span_id = t.call_span_id
++         WHERE t.trace_id = ?1",
++    )?;
++    let mut rows = stmt.query([id])?;
++    let (root, handler, call) = if let Some(spans) = rows.next()? {
++        let optional = |index| -> Result<_, TraceStoreError> {
++            let bytes = spans
++                .get_ref(index)?
++                .as_blob_or_null()
++                .map_err(rusqlite::Error::from)?;
++            Ok(bytes.map(Span::decode).transpose()?.map(|s| s.attributes))
++        };
++        let root = spans.get_ref(0)?.as_blob().map_err(rusqlite::Error::from)?;
++        (
++            Span::decode(root)?.attributes,
++            optional(1)?.unwrap_or_default(),
++            optional(2)?,
++        )
+     } else {
+-        span_attributes(conn, id, &spans.handler)?
+-    };
+-    let call = match &spans.call {
+-        Some(call) => Some(span_attributes(conn, id, call)?),
+-        None => None,
++        // Summaries written before migration 15 lack the span IDs.
++        let Some(spans) = trace_spans(conn, id)? else {
++            return Ok(());
++        };
++        let root = span_attributes(conn, id, &spans.root)?;
++        let handler = if spans.handler == spans.root {
++            Vec::new()
++        } else {
++            span_attributes(conn, id, &spans.handler)?
++        };
++        let call = match &spans.call {
++            Some(call) => Some(span_attributes(conn, id, call)?),
++            None => None,
++        };
++        (root, handler, call)
+     };
+     let request = RequestOf::new(&handler, &root);
+     row.kind = request.kind();
+@@ -1741,6 +1780,12 @@ async fn migrate(conn: Arc<Mutex<Connection>>) -> Result<(), MigrateError> {
+             up: include_str!("migrations/14_trace_status_codes.up.sql").to_string(),
+             down: Some(include_str!("migrations/14_trace_status_codes.down.sql").to_strin
+```
+
+---
+
+### Incident Patch 3: `aaf78fd7` (2026-12-15)
+**Commit Message**: appconfig: reject union branches missing required fields before descent
+
+Avoid repeatedly validating the same subtree when recursive alternatives share children. Check required fields early only when the caller discards branch diagnostics. Preserve partial layers and the order of reported errors.
+
+**File**: `crates/encore_appconfig/src/validate.rs` (modified, +76/-8)
+```diff
+@@ -78,6 +78,7 @@ impl PatternCache {
+             patterns: self,
+             enums: HashMap::new(),
+             depth: 0,
++            match_only: false,
+         };
+         v.check(schema, value, "", mode == Mode::Layer);
+         v.errors
+@@ -107,6 +108,8 @@ struct Validator<'a> {
+     // The schema is borrowed and immutable for this validation only.
+     enums: HashMap<*const Value, EnumLookup<'a>>,
+     depth: u32,
++    // A union branch whose errors will be discarded can fail early.
++    match_only: bool,
+ }
+ 
+ #[derive(Default)]
+@@ -143,16 +146,20 @@ impl<'a> Validator<'a> {
+         });
+     }
+ 
+-    /// The errors `check` would report, without reporting them.
++    /// Collect a branch's errors separately. When only a match matters,
++    /// the first error is enough to rule the branch out.
+     fn trial(
+         &mut self,
+         schema: &'a Value,
+         value: &Value,
+         at: &str,
+         partial: bool,
++        match_only: bool,
+     ) -> Vec<ValidationError> {
++        let previous = std::mem::replace(&mut self.match_only, match_only);
+         let saved = std::mem::take(&mut self.errors);
+         self.check(schema, value, at, partial);
++        self.match_only = previous;
+         std::mem::replace(&mut self.errors, saved)
+     }
+ 
+@@ -267,7 +274,7 @@ impl<'a> Validator<'a> {
+             {
+                 continue;
+             }
+-            let errors = self.trial(branch, value, at, partial);
++            let errors = self.trial(branch, value, at, partial, explain.is_none());
+             if errors.is_empty() {
+                 return;
+             }
+@@ -350,7 +357,7 @@ impl<'a> Validator<'a> {
+         let mut passing = 0;
+         let mut failures = Vec::new();
+         for branch in branches {
+-            let errors = self.trial(branch, value, at, partial);
++            let errors = self.trial(branch, value, at, partial, false);
+             if errors.is_empty() {
+                 passing += 1;
+             } else {
+@@ -537,6 +544,23 @@ impl<'a> Validator<'a> {
+         at: &str,
+         partial: bool,
+     ) {
++        // A recursive union can share children across several branches.
++        // Rule out a branch missing a required field before descending into
++        // those children, but preserve error order when reporting details.
++        let mut missing = schema
++            .get("required")
++            .and_then(Value::as_array)
++            .into_iter()
++            .flatten()
++            .filter_map(Value::as_str)
++            .filter(|name| !members.contains_key(*name));
++        if !partial
++            && self.match_only
++            && let Some(name) = missing.next()
++        {
++            self.error(&pointer::push(at, name), "is required");
++            return;
++        }
+         let properties = schema.get("properties").and_then(Value::as_object);
+         let additional = schema.get("additionalProperties");
+         for (key, member) in members {
+@@ -556,11 +580,9 @@ impl<'a> Validator<'a> {
+                 _ => {}
+             }
+         }
+-        if !partial && let Some(Value::Array(required)) = schema.get("required") {
+-            for name in required.iter().filter_map(Value::as_str) {
+-                if !members.contains_key(name) {
+-                    self.error(&pointer::push(at, name), "is required");
+-                }
++        if !partial {
++            for name in missing {
++                self.error(&pointer::push(at, name), "is required");
+             }
+         }
+     }
+@@ -932,6 +954,52 @@ mod tests {
+         );
+     }
+ 
++    #[test]
++    fn any_of_skips_children_when_a_required_field_is_missing() {
++        let schema = json!({
++            "anyOf": [{"$ref": "#/$defs/link"}, {
++                "properties": {"label": {"pattern": "^B"}}, "required": ["title"]
++            }],
++            "$defs": {"link": {
++                "properties": {"label": {"pattern": "^A"}}, "required": ["url"]
++            }}
++        });
++        let mut patterns = PatternCache::default();
++        let value = json!({"title": "section", "label": "Books"});
++        assert!(patterns.validate(&schema, &value, Mode::Full).is_empty());
++        // The rejected branch should never visit label.
++        let compiled = patterns.compiled.get_mut().unwrap();
++        assert!(!compiled.contains_key("^A"));
++        assert!(compiled.contains_key("^B"));
++
++        // A layer can supply the missing field later.
++        let layer = json!({"label": "Articles"});
++        assert!(validate(&schema, &layer, Mode::Layer).is_empty());
++        assert_eq!(
++            messages(&validate(&schema, &layer, Mode::Full)),
++            ["does not match any allowed type"]
++        );
++    }
++
++    #[test]
++    fn any_of_restores_full_diagnostics_after_a_trial() {
++        let schema = json!({
++            "properties": {
++                "choice": {"anyOf": [{"type": "boolean"}, {"type": "string"}]},
++                "details": {"properties": {"active": {"const": true}},
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #2760** (2026-12-14): sdk/py: complete buffered object upload writes inline (@eandre)
-- **PR #2759** (2026-12-14): appconfig: index repeated lookups in large enums (@eandre)
-- **PR #2758** (2026-12-14): sdk/go: cache resolved secret values across reads (@eandre)
-- **PR #2757** (2026-12-14): gateway: reuse path segments and avoid per-glob matching tables (@eandre)
-- **PR #2756** (2026-12-14): pubsub: publish independent ordered batches concurrently (@eandre)
-- **PR #2755** (2026-12-14): appconfig: avoid quadratic duplicate checks for large sets (@eandre)
+- **PR #2803** (2026-12-15): parser: walk small app trees on the calling thread (@eandre)
+- **PR #2802** (2026-12-15): sdk/go: reuse service connections across HTTP/1.1 bursts (@eandre)
+- **PR #2800** (2026-12-15): sdk/go: resolve HTTP server span redaction in one native call (@eandre)
+- **PR #2799** (2026-12-15): sdk/py: skip metric attributes and span lookup without an exporter (@eandre)
+- **PR #2798** (2026-12-15): parser: expand each Go package once per service dependency walk (@eandre)
+- **PR #2797** (2026-12-15): sdk/go: encode ClickHouse struct batches directly (@eandre)
 
 ---
 
@@ -2483,30 +2198,74 @@ are redrawn
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. cli): make the MCP apps readable on a phone
+## X. parser: skip rebuilding the watch set for unchanged events
 
 **RULE**:
-When implementing operations in `crates/encore_cli/src/daemon/mcp/apps/ask.html`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in encoredev/encore. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/encore_parser/src/session.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in encoredev/encore. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `fbc6b98e`: cli): make the MCP apps readable on a phone. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `8aab7f27`: parser: skip rebuilding the watch set for unchanged events. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/encore_cli/src/daemon/mcp/apps/ask.html`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/encore_parser/src/session.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-  /* The title names what is asked for (a config key and its file, a
-     variable): it wraps rather than losing its end. */
-  header h1 { white-space: normal; overflow-wrap: anywhere; }
+    extra_paths: WatchSet,
+    /// Paths watched in addition to those derived from the database. Keep
+    /// these separate so checking a batch for changes doesn't have to copy
+    /// the paths of every source file.
+    fn extra_watch_paths(&self) -> WatchSet {
+        let mut extra = WatchSet::default();
+        // Referenced specs may not exist yet. The local module manifests
+        // (e.g. go.work) likewise matter even before they are created.
+        for path in self.spec_files.iter().chain(&self.local.manifests) {
+                extra.dirs.push(parent.to_string_lossy().into_owned());
+            extra.files.push(path.to_string_lossy().into_owned());
+            .spec_dirs
+            .chain(&self.embed_dirs)
+            extra.dirs.push(dir.to_string_lossy().into_owned());
+        extra
+    }
+
+    fn widened_watch_set(&self) -> WatchSet {
+        self.watch_set_with(self.extra_watch_paths())
+    }
+
+    fn watch_set_with(&self, extra: WatchSet) -> WatchSet {
+        let ws = watched_paths(&self.db, self.ws, self.rules, self.embeds);
+        let mut files: BTreeSet<String> = ws.files.into_iter().collect();
+        let mut dirs: BTreeSet<String> = ws.dirs.into_iter().collect(
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+#[derive(PartialEq)]
+    watch_set: WatchSet,
+    /// The watch set from the salsa graph, widened with the spec references
+    /// only the session knows about: referenced-but-missing spec files (so
+    /// creating one triggers a reload) and the referenced spec directories (so
+    /// a `.proto` appearing in one does too). Files already in the workspace
+    /// are covered by [`watched_paths`] itself.
+    fn widened_watch_set(&self) -> WatchSet {
+        let mut ws = watched_paths(&self.db, self.ws, self.rules, self.embeds);
+        let mut files: std::collections::BTreeSet<String> = ws.files.drain(..).collect();
+        let mut dirs: std::collections::BTreeSet<String> = ws.dirs.drain(..).collect();
+        for path in &self.spec_files {
+            let s = path.to_string_lossy().into_owned();
+                dirs.insert(parent.to_string_lossy().into_owned());
+            files.insert(s);
+        }
+        for dir in &self.spec_dirs {
+            dirs.insert(dir.to_string_lossy().into_owned());
+            .embed_dirs
+            dirs.insert(dir.to_string_lossy().into_owned());
+        }
+        // The files deciding the local modules (a `go.work`), whether or not
+        // they 
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `fbc6b98e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `8aab7f27` are properly handled with clean fallback behavior.

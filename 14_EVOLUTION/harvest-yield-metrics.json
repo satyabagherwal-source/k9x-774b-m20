@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-16T03:09:27.479Z",
-  "total_cycles_completed": 18156,
-  "total_learnings_persisted": 18156,
-  "total_rules_promoted": 15474,
+  "last_updated": "2026-12-16T03:21:09.745Z",
+  "total_cycles_completed": 18158,
+  "total_learnings_persisted": 18158,
+  "total_rules_promoted": 15476,
   "history": [
-    {
-      "timestamp": "2026-12-15T06:36:06.888Z",
-      "repository": "opentofu/opentofu",
-      "learningId": "learn-github-opentofu-opentofu",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-15T06:36:09.737Z",
-      "repository": "gravitl/netmaker",
-      "learningId": "learn-github-gravitl-netmaker",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-15T06:47:58.769Z",
       "repository": "kamgurgul/cpu-info",
@@ -1403,6 +1389,20 @@
       "repository": "fastapi/fastapi",
       "learningId": "learn-github-fastapi-fastapi",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-16T03:21:02.301Z",
+      "repository": "yyjeqhc/webcodex",
+      "learningId": "learn-github-yyjeqhc-webcodex",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-16T03:21:09.745Z",
+      "repository": "encoredev/encore",
+      "learningId": "learn-github-encoredev-encore",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

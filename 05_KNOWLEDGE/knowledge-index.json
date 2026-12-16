@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-16T03:09:42.385Z",
+  "last_updated": "2026-12-16T03:21:19.234Z",
   "total_verified_learnings": 9329,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 36344,
+  "total_items": 36350,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112370,10 +112370,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-encoredev-encore-technical-construction-intelligence-encoredev-encore-core-invar.md",
       "title": "Technical Construction Intelligence: encoredev/encore Core Invariants",
       "repository": "encoredev/encore",
-      "source_version": "1d889fea",
-      "content_hash": "26b130f7e3d396bb90ac0689a00f11c1408989015b3e04c8584766ddefeaa1f5",
+      "source_version": "526e6275",
+      "content_hash": "4ad8415bf495a125a55d970296bdb83cbb45ca1984ef1eb94e2e728b523ed5a1",
       "domain_letter": "H",
-      "persisted_at": "2026-12-15T01:02:14.147Z"
+      "persisted_at": "2026-12-16T03:21:10.409Z"
     },
     "agent_contract-agent-contract-encoredev-encore-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-encoredev-encore-autonomous-specialist-persona",
@@ -112394,10 +112394,10 @@
       "relative_path": "08_VERIFICATION/encoredev-encore-verification-protocol-empirical-defect-shield-for-encoredev-enc.md",
       "title": "Verification Protocol: Empirical Defect Shield for encoredev/encore",
       "repository": "encoredev/encore",
-      "source_version": "1d889fea",
-      "content_hash": "15fbf45dab1007fd48c1063fcc76b2efa379cc1f165c6738b2fe3ccdbbb7f427",
+      "source_version": "526e6275",
+      "content_hash": "ee98cb547d559a27c19d6ef7fb79e027e15ea13bed311649b4210b59c18dd0d5",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T01:02:14.597Z"
+      "persisted_at": "2026-12-16T03:21:10.745Z"
     },
     "candidate_directive-ipn-ipnlocal-don-t-write-a-netmap-cache-without-cachenetworkmaps-22335": {
       "item_id": "candidate_directive-ipn-ipnlocal-don-t-write-a-netmap-cache-without-cachenetworkmaps-22335",
@@ -112515,9 +112515,9 @@
       "title": "Technical Construction Intelligence: encoredev-encore-learnings Core Invariants",
       "repository": "encoredev-encore-learnings",
       "source_version": "HEAD",
-      "content_hash": "4b40c595c7340792b4f2828b5b95e1b121136e95fb61c2184d89585a2eae754f",
+      "content_hash": "a7f2c8f7662d7f5c62752535bdb0c90da9bda0cbdbe80cee6a973b4bce2a2c94",
       "domain_letter": "H",
-      "persisted_at": "2026-12-15T01:02:18.883Z"
+      "persisted_at": "2026-12-16T03:21:16.695Z"
     },
     "agent_contract-agent-contract-encoredev-encore-learnings-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-encoredev-encore-learnings-autonomous-specialist-persona",
@@ -112539,9 +112539,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for encoredev-encore-learnings",
       "repository": "encoredev-encore-learnings",
       "source_version": "HEAD",
-      "content_hash": "28e9359df2ebbf5c68947cab7f27cae1bdb5a6a0fc462f8e83792efdcec9bf0b",
+      "content_hash": "6449171473aeaab5425a3e9d640aefd94bff49893b9a8b208b49779ac43bb0e5",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T01:02:19.252Z"
+      "persisted_at": "2026-12-16T03:21:16.986Z"
     },
     "domain_intelligence-research-knowledge-intelligence-apple-lensvlm-9b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-apple-lensvlm-9b-core-invariants",
@@ -248149,9 +248149,9 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "repository": "zleap-ai-sag-learnings",
       "source_version": "HEAD",
-      "content_hash": "8b2d3cfff36d0778e8bebce964459526fd93112a0b723e374d515d3fa8f21d0b",
+      "content_hash": "fd582bb9ef843f27be5e8a210270460d2bffb2db7563a52d7731d8cbdb161507",
       "domain_letter": "H",
-      "persisted_at": "2026-12-16T02:42:54.563Z"
+      "persisted_at": "2026-12-16T03:21:19.234Z"
     },
     "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b": {
       "learning_id": "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b",
@@ -272623,8 +272623,8 @@
       "slug": "yyjeqhc-webcodex",
       "platform": "github",
       "source_url": "https://github.com/yyjeqhc/webcodex",
-      "source_version": "0474f790",
-      "content_hash": "ce738fd19df87cd09b0c65d0598b8b8735bd247c2f4f22b101d818f6b80fc618",
+      "source_version": "27701781",
+      "content_hash": "f42884bdb79a97d6a3c9537b3e3fcbd7062f21780be765b13da776e3023a63a7",
       "dossier_path": "07_PROJECT_LEARNING/yyjeqhc-webcodex-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/yyjeqhc-webcodex-learnings.md",
       "promoted_rules": [
@@ -272682,6 +272682,11 @@
           "number": 13740,
           "title": "bound suspended Windows launches and track unconfirmed cleanup",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14294,
+          "title": "allow Named tunnels to select HTTP/2 or QUIC",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -272689,7 +272694,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-12T18:52:20.338Z",
+      "verified_at": "2026-12-16T03:21:01.928Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -272731,10 +272736,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-yyjeqhc-webcodex-technical-construction-intelligence-yyjeqhc-webcodex-core-invar.md",
       "title": "Technical Construction Intelligence: yyjeqhc/webcodex Core Invariants",
       "repository": "yyjeqhc/webcodex",
-      "source_version": "fbf9bd93",
-      "content_hash": "76d2efbe0f0669d1563d4c4b46d8e8592895e97f4c836f3c17af69a9b1934d0b",
+      "source_version": "27701781",
+      "content_hash": "0774ffdead9087ddb6f07e93404cb6413cd00f1fc43a7002186ef5f5a733a02d",
       "domain_letter": "H",
-      "persisted_at": "2026-12-02T11:45:38.173Z"
+      "persisted_at": "2026-12-16T03:21:03.011Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-yyjeqhc-webcodex": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-yyjeqhc-webcodex",
@@ -272743,10 +272748,10 @@
       "relative_path": "08_VERIFICATION/yyjeqhc-webcodex-verification-protocol-empirical-defect-shield-for-yyjeqhc-webco.md",
       "title": "Verification Protocol: Empirical Defect Shield for yyjeqhc/webcodex",
       "repository": "yyjeqhc/webcodex",
-      "source_version": "0474f790",
-      "content_hash": "83da85767f365b12cb7fc2f6291c25dcdf0554fadc4975f5eb8bd4c07fc8075e",
+      "source_version": "27701781",
+      "content_hash": "6337da651ec622f2590b8a0b4bc9303b90400752feccda3f8991c643a3f4b0ce",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T18:52:21.780Z"
+      "persisted_at": "2026-12-16T03:21:03.382Z"
     },
     "rule-8722": {
       "learning_id": "rule-8722",
@@ -272782,9 +272787,9 @@
       "title": "Technical Construction Intelligence: yyjeqhc-webcodex-learnings Core Invariants",
       "repository": "yyjeqhc-webcodex-learnings",
       "source_version": "HEAD",
-      "content_hash": "f36d544b992919302c5781a49e8796364036a1958750e62cd77993ace1638b23",
+      "content_hash": "e481fd6c9bb8475e43225743bb44a62442363e191f1491093382c62a9ba49eb3",
       "domain_letter": "H",
-      "persisted_at": "2026-12-02T11:45:47.814Z"
+      "persisted_at": "2026-12-16T03:21:15.253Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-yyjeqhc-webcodex-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-yyjeqhc-webcodex-learnings",
@@ -272794,9 +272799,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for yyjeqhc-webcodex-learnings",
       "repository": "yyjeqhc-webcodex-learnings",
       "source_version": "HEAD",
-      "content_hash": "c80f87fac237d9c7c332442d66355552b73d9366f70093526f3d1ef4a5fa1d27",
+      "content_hash": "474cb9cb5eb3b3243a3a657387d723b0cde13817901254a4bdaef2b3eef39b9b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T18:52:39.633Z"
+      "persisted_at": "2026-12-16T03:21:15.539Z"
     },
     "rule-8723": {
       "learning_id": "rule-8723",
@@ -353169,8 +353174,8 @@
       "slug": "encoredev-encore",
       "platform": "github",
       "source_url": "https://github.com/encoredev/encore",
-      "source_version": "1d889fea",
-      "content_hash": "1dc58666ce8fa06f32283281e998b41f952d2a5bfdb30adde99498f9260c1600",
+      "source_version": "526e6275",
+      "content_hash": "d74a67fbbc9b08a656b4b1979a26c3250524cf0549555872a94dc68d490a0fef",
       "dossier_path": "07_PROJECT_LEARNING/encoredev-encore-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/encoredev-encore-learnings.md",
       "promoted_rules": [
@@ -353238,6 +353243,11 @@
           "number": 14082,
           "title": "make the MCP apps readable on a phone",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14295,
+          "title": "skip rebuilding the watch set for unchanged events",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -353245,7 +353255,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-15T01:02:12.851Z",
+      "verified_at": "2026-12-16T03:21:09.386Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -508764,6 +508774,82 @@
       "content_hash": "7a18b19181cdcf08ae4099a740d31879ea28ffaba6a6c327add87ad1efafef04",
       "domain_letter": "I",
       "persisted_at": "2026-12-16T03:09:36.911Z"
+    },
+    "rule-14294": {
+      "learning_id": "rule-14294",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14294,
+      "title": "allow Named tunnels to select HTTP/2 or QUIC",
+      "source_url": "https://github.com/yyjeqhc/webcodex",
+      "source_version": "27701781",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-16T03:21:01.928Z"
+    },
+    "candidate_directive-allow-named-tunnels-to-select-http-2-or-quic": {
+      "item_id": "candidate_directive-allow-named-tunnels-to-select-http-2-or-quic",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-CMAD-allow-named-tunnels-to-select-http-2-or-quic.md",
+      "title": "allow Named tunnels to select HTTP/2 or QUIC",
+      "repository": "yyjeqhc/webcodex",
+      "source_version": "27701781",
+      "content_hash": "9da1d9a4e0cfccb7377de901b700df4fc4334e5cbc62b9b7733b81b681576fbf",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-16T03:21:02.679Z"
+    },
+    "rule-14295": {
+      "learning_id": "rule-14295",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14295,
+      "title": "skip rebuilding the watch set for unchanged events",
+      "source_url": "https://github.com/encoredev/encore",
+      "source_version": "526e6275",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-16T03:21:09.386Z"
+    },
+    "candidate_directive-skip-rebuilding-the-watch-set-for-unchanged-events": {
+      "item_id": "candidate_directive-skip-rebuilding-the-watch-set-for-unchanged-events",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-CS0T-skip-rebuilding-the-watch-set-for-unchanged-events.md",
+      "title": "skip rebuilding the watch set for unchanged events",
+      "repository": "encoredev/encore",
+      "source_version": "526e6275",
+      "content_hash": "6cfaf7fbd5c1719946f0ceb717db771b2d2950e05879c6b70277c34fd4a9cdad",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-16T03:21:10.110Z"
+    },
+    "candidate_directive-cloudflare-allow-named-tunnels-to-select-http-2-or-quic": {
+      "item_id": "candidate_directive-cloudflare-allow-named-tunnels-to-select-http-2-or-quic",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-CVR4-cloudflare-allow-named-tunnels-to-select-http-2-or-quic.md",
+      "title": "cloudflare): allow Named tunnels to select HTTP/2 or QUIC",
+      "repository": "yyjeqhc-webcodex-learnings",
+      "source_version": "HEAD",
+      "content_hash": "f8210eb626acf67ea5d73b5e0c50d92d1b5508e85773471fe0078686739d6ccd",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-16T03:21:14.946Z"
+    },
+    "candidate_directive-parser-skip-rebuilding-the-watch-set-for-unchanged-events": {
+      "item_id": "candidate_directive-parser-skip-rebuilding-the-watch-set-for-unchanged-events",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-CWU6-parser-skip-rebuilding-the-watch-set-for-unchanged-events.md",
+      "title": "parser: skip rebuilding the watch set for unchanged events",
+      "repository": "encoredev-encore-learnings",
+      "source_version": "HEAD",
+      "content_hash": "478d452ad723a472c33f8a8a70b99cd289af3e2971956c496c8e75863eb35562",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-16T03:21:16.351Z"
     }
   },
   "ai-builder-brain": {
