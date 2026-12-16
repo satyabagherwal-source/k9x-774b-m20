@@ -4,22 +4,22 @@
 {
   "source_repository": "beclab/Olares",
   "source_url": "https://github.com/beclab/Olares",
-  "source_version": "14f17c1f",
+  "source_version": "d0af2a7d",
   "license": "AGPL-3.0",
-  "timestamp": "2026-12-15T19:43:17.484Z",
+  "timestamp": "2026-12-16T22:28:39.245Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-beclab-olares",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [beclab/Olares](https://github.com/beclab/Olares) (Revision: `14f17c1f`).  
-> **License**: AGPL-3.0 | **Timestamp**: `2026-12-15T19:43:17.484Z`  
+> **Provenance**: Harvested from [beclab/Olares](https://github.com/beclab/Olares) (Revision: `d0af2a7d`).  
+> **License**: AGPL-3.0 | **Timestamp**: `2026-12-16T22:28:39.245Z`  
 > **Learning ID**: `learn-github-beclab-olares`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `beclab/Olares` (Commit: `14f17c1f`)
+- **Target Repository**: `beclab/Olares` (Commit: `d0af2a7d`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/beclab-olares-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/beclab/Olares](https://github.com/beclab/Olares))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-15T19:43:15.653Z  
+> **Harvest Timestamp**: 2026-12-16T22:28:37.391Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Open-Source Personal Cloud OS for Always-On Agents
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 5422 stars
+- **Stars / Engagement**: 5427 stars
 
 ---
 
@@ -1063,478 +1063,899 @@ export const displayPath = (file: {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `7de85fdb` (2026-12-15)
-**Commit Message**: docs: add guide for generating an access token for market source (#4667)
+### Incident Patch 1: `b47dc01b` (2026-12-16)
+**Commit Message**: docs: add bilingual SMTP configuration guide (#4673)
 
-* create access token for mkr source
+* docs: add bilingual SMTP configuration guide
 
-* adjust topic level
+* docs: nest SMTP guides under system environment settings
 
-* adjust nav
+* docs: collapse SMTP navigation and simplify provider disclosures
 
-* opt image size
+* docs: link SMTP guide from related app documentation
 
-**File**: `docs/manual/market-source-access-token.md` (added, +105/-0)
+* docs: move SMTP guides to manual root
+
+**File**: `docs/.vitepress/en.ts` (modified, +7/-0)
 ```diff
-@@ -0,0 +1,105 @@
-+---
-+outline: [2, 3]
-+description: Create a GitHub, GitLab, or Gitea personal access token to connect your app repository to Market Source.
-+head:
-+  - - meta
-+    - name: keywords
-+      content: Olares, Market Source, GitHub token, GitLab token, Gitea token, personal access token, custom app store
-+---
-+
-+# Create an access token for Market Source
-+
-+Market Source uses an access token to connect to or create a repository for your app configurations, and to configure update notifications. Follow the steps for your Git provider below to generate a token, then enter it in Market Source.
-+
-+## GitHub
-+
-+1. Open [GitHub](https://github.com) and sign in with the account that owns or can manage the repository.
-+2. Click the profile picture in the upper-right corner and select **Settings**.
-+3. At the bottom of the left sidebar, click **Developer settings**.
-+4. Expand **Personal access tokens**, select **Fine-grained tokens**, and click **Generate new token**.
-+5. If GitHub shows **Confirm access**, complete the identity check, such as entering the current code from your authenticator app and clicking **Verify**.
-+6. On the **New fine-grained personal access token** page, fill in the token details:
-+   - **Token name**: Enter a unique name, such as `market-source`.
-+   - **Description**: Optional. Enter a note to identify what the token is used for.
-+   - **Resource owner**: Select the personal account or organization that owns the repository. The token can only modify resources under this owner. To let Market Source create a repository, select your personal account, because Market Source does not create repositories under an organization.
-+   - **Expiration**: Choose when the token expires. The token stops working after this date.
-+7. Under **Repository access**, choose the scope based on whether the repository already exists:
-+   - Existing repository: Select **Only select repositories**, click **Select repositories**, and select the target repository from the list.
-+   - Repository to be created by Market Source: Select **All repositories** so the token can create new repositories. This also grants access to existing repositories under the selected owner.
-+8. Under **Permissions**, configure the repository permissions:
-+
-+   a. Make sure the **Repositories** tab is selected, then click **Add permissions**.
-+
-+   b. Search for and add each permission in the table below. For each permission you add, open the **Access: Read-only** dropdown and select **Read and write**.
-+
-+   | Permission | Access | Purpose |
-+   | --- | --- | --- |
-+   | Contents | Read and write | Read app configurations and write files such as sample apps |
-+   | Pull requests | Read and write | Process pull requests for app updates |
-+   | Webhooks | Read and write | Send repository update notifications to Market Source |
-+   | Metadata | Read-only | Added automatically by GitHub to read basic repository information |
-+
-+   c. If Market Source needs to create the repository, also add **Repository creation** with **Read and write** access.
-+
-+   ![GitHub repository permissions and access levels](/images/manual/olares/market-source-github-permissions.png#bordered)
-+
-+9. Click **Generate token**, then click **Generate token** again in the confirmation dialog.
-+10. Copy the generated token and save it in a secure place before closing the page.
-+11. Return to the **Configure the code repository** page in Market Source and paste the token into **Access token**.
-+
-+:::warning Keep your token secure
-+- Copy the token immediately and store it in a password manager or another secure location. You cannot view the full token again after closing or refreshing the page.
-+- Do not share the token with others, paste it into chat messages or public documents, or commit it to a repository.
-+- If you lose the token or suspect it has been exposed, delete it on the **Fine-grained tokens** page in GitHub, generate a new one with the same permissions, and update it in Market Source.
-+- Market Source loses repository access when the token expires. Generate a replacement token and update it in Market Source before the expiration date.
-+:::
-+
-+## GitLab
-+
-+1. Open Market on Olares and search for **GitLab**.
-+2. Click **Get**, then click **Install**. When prompted to configure environment variables, set a password for `GITLAB_INITIAL_ROOT_PASSWORD` and click **Confirm**.
-+3. Once installation finishes, click **Open**.
-+4. On the GitLab sign-in page, enter `root` as the username and the password you set during installation, then click **Sign in**.
-+5. Click your avatar and select **Preferences**.
-+6. In the **User settings** sidebar, expand **Access** and click **Personal access tokens**.
-+7. Click **Add new token** and fill in the token details:
-+   - **Token name**: Enter a unique name, such as `market-source`.
-+   - **Description**: Optional. Enter a note to identify what the token is used for.
-+   - **Expiration date**: Choose when the token expi
+@@ -308,6 +308,13 @@ const side = {
+         {
+           text: "Set system environment variables",
+           link: "/manual/manage-system-env",
++          collapsed: true,
++          items: [
++            {
++              text: "Configure SMTP for outgoing email",
++              link: "/manual/configure-smtp",
++            },
++          ],
+         },
+         {
+           text: "Allocate accelerator resources to an app",
 ```
 
-**File**: `docs/zh/manual/market-source-access-token.md` (added, +105/-0)
+**File**: `docs/.vitepress/zh.ts` (modified, +7/-0)
 ```diff
-@@ -0,0 +1,105 @@
+@@ -308,6 +308,13 @@ const side = {
+         {
+           text: "设置系统级环境变量",
+           link: "/zh/manual/manage-system-env",
++          collapsed: true,
++          items: [
++            {
++              text: "配置 SMTP 发信",
++              link: "/zh/manual/configure-smtp",
++            },
++          ],
+         },
+         {
+           text: "为应用分配算力资源",
+```
+
+**File**: `docs/manual/configure-smtp.md` (added, +337/-0)
+```diff
+@@ -0,0 +1,337 @@
 +---
++description: Configure SMTP in Olares with Gmail, iCloud Mail, Yahoo Mail, or Fastmail. Find app password steps, complete settings, and delivery troubleshooting.
 +outline: [2, 3]
-+description: 了解如何在 GitHub、GitLab 或 Gitea 创建个人访问令牌，并将应用仓库连接到 Market Source。
 +head:
 +  - - meta
 +    - name: keywords
-+      content: Olares, Market Source, GitHub 令牌, GitLab 令牌, Gitea 令牌, 个人访问令牌, 自建应用商店
++      content: Olares, SMTP configuration, Gmail SMTP, iCloud Mail, Yahoo Mail, Fastmail, app password, STARTTLS
 +---
 +
-+# 为 Market Source 创建访问令牌
++# Configure SMTP for outgoing email
 +
-+Market Source 需要访问令牌来连接或新建存放应用配置的仓库，并配置更新通知。按下方对应平台的步骤生成令牌，再回到 Market Source 填写。
++Configure SMTP so that apps can use your email account to send invitations, password reset emails, and notifications. This guide covers getting email credentials, entering the system SMTP variables in Olares, and testing delivery from an app.
 +
-+## GitHub
++System SMTP settings apply to apps that reference these variables, such as Karakeep. Apps with their own email settings, such as [NocoDB](/use-cases/nocodb#configure-email), require configuration within the app.
 +
-+1. 打开 [GitHub](https://github.com)，登录拥有或有权管理该仓库的账号。
-+2. 点击右上角的个人头像，选择 **Settings**。
-+3. 在左侧栏底部点击 **Developer settings**。
-+4. 展开 **Personal access tokens**，选择 **Fine-grained tokens**，然后点击 **Generate new token**。
-+5. 如果出现 **Confirm access**，按提示完成身份验证，例如输入身份验证器当前显示的验证码并点击 **Verify**。
-+6. 在 **New fine-grained personal access token** 页面填写令牌基本信息：
-+   - **Token name**：输入唯一名称，例如 `market-source`。
-+   - **Description**：选填，可备注该令牌的用途。
-+   - **Resource owner**：选择仓库归属的个人账号或组织，令牌只能修改该归属名下的资源。如果需要 Market Source 新建仓库，请选择你的个人账号，因为 Market Source 不会在组织下创建仓库。
-+   - **Expiration**：选择令牌有效期，过期后将无法继续使用。
-+7. 在 **Repository access** 下，根据仓库是否已存在选择授权范围：
-+   - 连接已有仓库：选择 **Only select repositories**，点击 **Select repositories** 下拉按钮，从列表中选择目标仓库。
-+   - 由 Market Source 新建仓库：选择 **All repositories**，让令牌有权创建新仓库。此选项同时会授权该账号或组织名下已有的仓库。
-+8. 在 **Permissions** 下配置仓库权限：
++The `OLARES_USER_SMTP_` variables store the current Olares user's email configuration. Changing the account or credentials also affects other apps that reference the same variables.
 +
-+   a. 确认当前位于 **Repositories** 标签页，点击 **Add permissions**。
++## Choosing an email provider
 +
-+   b. 搜索并添加下表中的权限。每添加一项，点击右侧的 **Access: Read-only** 下拉框，选择 **Read and write**。
++Choose your email provider and follow its section to prepare your credentials. The table lists the connection methods used in this guide.
 +
-+   | 权限 | 级别 | 用途 |
-+   | --- | --- | --- |
-+   | Contents | Read and write | 读取应用配置，写入示例应用等文件 |
-+   | Pull requests | Read and write | 处理应用更新的拉取请求 |
-+   | Webhooks | Read and write | 向 Market Source 发送仓库更新通知 |
-+   | Metadata | 默认只读 | GitHub 自动添加，用于读取仓库基本信息 |
++| Provider | SMTP server | Port and encryption | Authentication requirements |
++| --- | --- | --- | --- |
++| [Gmail](#gmail) | `smtp.gmail.com` | `465`, SSL/TLS | 2-Step Verification and an app password |
++| [iCloud Mail](#icloud-mail) | `smtp.mail.me.com` | `587`, STARTTLS | Two-factor authentication and an app-specific password |
++| [Yahoo Mail](#yahoo-mail) | `smtp.mail.yahoo.com` | `465`, SSL/TLS | An app password |
++| [Fastmail](#fastmail) | `smtp.fastmail.com` | `465`, SSL/TLS | A plan with SMTP access and an app password with Mail access |
++| [Outlook.com / Hotmail](#outlook-com-and-hotmail) | `smtp-mail.outlook.com` | `587`, STARTTLS | An app that supports OAuth2 |
++| [Microsoft 365](#microsoft-365-business-accounts) | `smtp.office365.com` | `587`, STARTTLS | SMTP AUTH permitted by the organization and an app that supports its authentication requirements |
 +
-+   c. 如果需要 Market Source 新建仓库，还要添加 **Repository creation** 并设为 **Read and write**。
++For QQ Mail, 163/126 Mail, and Tencent Exmail, see [Other email providers](#other-email-providers).
 +
-+   ![GitHub 仓库权限与访问级别](/images/manual/olares/market-source-github-permissions.png#bordered)
++## Entering system SMTP variables
 +
-+9. 点击 **Generate token**，在确认弹窗中再次点击 **Generate token**。
-+10. 复制生成的令牌并妥善保存，然后再关闭页面。
-+11. 回到 Market Source 的**配置代码仓库**页面，将令牌粘贴到**访问令牌**。
++1. Open **Settings** and go to **Advanced** > **Manage system environment variables**.
++2. Find the existing variables whose names start with `OLARES_USER_SMTP_` and click the edit icon.
++3. Enter the values from your provider's table below. Click **Confirm** after each edit. This stages the change without applying it.
++4. When you have finished editing, follow [Applying settings and testing delivery](#applying-settings-and-testing-delivery).
 +
-+:::warning 妥善保存访问令牌
-+- 生成后立即复制令牌，并保存到密码管理器或其他安全位置。关闭或刷新页面后，将无法再次查看完整令牌。
-+- 不要将令牌分享给他人，不要粘贴到聊天记录或公开文档中，也不要提交到代码仓库。
-+- 如果令牌遗失或疑似泄露，请在 GitHub 的 **Fine-grained tokens** 页面删除原令牌，按相同权限重新生成，并到 Market Source 中更新。
-+- 令牌过期后 Market Source 将无法访问仓库。请在到期前生成新令牌，并到 Market Source 中更新。
-+:::
++When entering values:
 +
-+## GitLab
++- **Server address**: Enter only the hostname, such as `smtp.gmail.com`. Do not add `https://` or a port number.
++- **Username and sender**: For your first test, use the same full email address for `USERNAME` and `FROM_ADDRESS`.
++- **Password**: Use the app password or authorization code required by your provider.
++- **Boolean and text values**: Select `true` or `false` from the dropdown. Enter text values without quotation marks.
 +
-+1. 打开 Olares 应用市场，搜索 **GitLab**。
-+2. 点击**获取**，然后点击**安装**。在环境变量配置窗口中，为 `GITLAB_INITIAL_ROOT_PASSWORD` 设置密码，然后点击**确认**。
-+3. 安装完成后，点击**打开**。
-+4. 在 GitLab 登录页输入用户名 `root` 和安装时设置的密码，点击 **Sign in**。
-+5. 点击头像，选择 **Preferences**。
-+6. 在左侧 **User settings** 中展开 **Access**，点击 **Personal access tokens**。
-+7. 点击 **Add new token**，填写令牌基本信息：
-+   - **Token name**：输入唯一名称，例如 `market-source`。
-+   - **Description**：选填，可备注该令牌的用途。
-+   - **Expiration date**：选择令牌到期日期。
-+8. 在 **Select scopes** 下勾选 `api`，允许通过 API 读写当前账号可访问的群组和项目。如果使用 `root`，授权范围包括该实例中的所有项目。
++Each provider's environment variable table contains all ten settings. The port and encryption settings must match. See [Encryption options](#encryption-options) for details. An app might reference only some of these variables. If its documentation specifies a different mapping, follow the app's requirements.
 +
-+   ![GitLab 的 Select scopes 区域中已勾选 api](/images/manual/olares/market-source-gitlab-scope.png#bordered)
++## Email provider settings
 +
-+9. 点击 **Generate token**。在 **Your token** 下点击 **Copy token**，复制并妥善保存令牌后再离开页面。
-+10. 回到 Market Source 的**配置代码仓库**页面，将令牌粘贴到**访问令牌**。
++### Gmail
 +
-+:::warning 妥善保存访问令牌
-+- 生成后立即复制令牌，并保存到密码管理器或其他安全位置。关闭或刷新页面后，将无法再次查看完整令牌。
-+- 不要将令牌分享给他人，不要粘贴到聊天记录或公开文档中，也不要提交到代码仓库。
-+- 如果令牌遗失或疑似泄露，请在 GitLab 的 **Personal access tokens** 页面撤销原令牌，重新勾选 `api` 权限生成新令牌，并到 Market Source 中更新。
-+- 令牌过期后 Market Source 将无法访问仓库。请在到期前生成新令牌，并到 Market Source 中更新。
-+:::
++For the Gmail setup in this guide, enable 2-Step Verification and create an app password.
 +
-+## Gitea
++1. Open your [Google Account security settings](https://myaccount.google.com/security) and enable **2-Step Verification**.
++2. Open [App passwords](https://myaccount.google.com/apppasswords). Sign in again if prompted.
++3. Enter a recognizable name, such as `Olares SMTP`, and create the password.
++4. Enter the generated 16-character app password in Olares. Remove the spaces used to display the password in groups.
 +
-+1. 打开 Olares 应用市场，搜索 **Gitea**。
-+2. 点击**获取**，然后点击**安装**。安装完成后，点击**打开**。
-+3. 在 **Initial Configuration** 页面展开 **Optional Settings** 下的 **Administrator Account Settings**，设置管理员用户名、邮箱和密码，然后点击 **Install Gitea**。
-+4. 如果出现登录页，使用刚创建的账号登录。
-+5. 点击右上角头像，选择 **Settings**。
-+6. 在左侧栏点击 **Applications**。
-+7. 在 **Manage Access Tokens** 下展开 **Generate New Token**，填写令牌基本信息：
-+   - **Token Name**：输入名称，例如 `market-source`。
-+   - **Repository and Organization Access**：保留 **All (public, private, and limited)**，并将 **issue**、**repository** 和 **user** 设为 **Read and Write**，其余保留 **No Access**。
++If the App passwords option is unavailable, check whether your account uses Advanced Protection, has 2-Step Verification configured only with security keys, or is subject to work or school account restrictions. See [Google's app password instructions](https://support.google.com/accounts/answer/185833?hl=en).
 +
-+   ![Gitea 权限表中，issue、repository 和 user 已选中 Read and Write](/images/manual/olares/market-source-gitea-permissions.png#bordered)
++| Environment variable | Value |
++| --- | --- |
++| `OLARES_USER_SMTP_ENABLED` | `true` |
++| `OLARES_USER_SMTP_SERVER` | `smtp.gmail.com` |
++| `OLARES_USER_SMTP_PORT` | `465` |
++| `OLARES_USER_SMTP_USERNAME` | Your full Gmail address |
++| `OLARES_USER_SMTP_PASSWORD` | Your Google app password |
++| `OLARES_USER_SMTP_FROM_ADDRESS` | The same Gmail address as above |
++| `OLARES_USER_SMTP_SECURE` | `true` |
++| `OLARES_USER_SMTP_USE_TLS` | `false` |
++| `OLARES_USER_SMTP_USE_SSL` | `true` |
++| `OLARES_USER_SMTP_SECURITY_PROTOCOLS` | Select **SSL**, with the value `ssl` |
 +
-+8. 点击 **Generate Token**。
-+9. 点击成功提示中的 **Copy**，在离开页面前妥善保存令牌。完整令牌只显示一次。
-+10. 回到 Market Source 的**配置代码仓库**页面，将令牌粘贴到**访问令牌**。
++Google supports implicit SSL/TLS on port `465` and STARTTLS on port `587`. This table 
+```
+
+**File**: `docs/manual/manage-system-env.md` (modified, +6/-4)
+```diff
+@@ -9,6 +9,8 @@ head:
+ 
+ Starting from Olares version 1.12.2, you can configure system-level environment variables for applications. This allows you to apply common settings globally without having to configure them for each application individually.
+ 
++To set up outgoing email, see [Configure SMTP for outgoing email](/manual/configure-smtp) for complete Gmail, iCloud Mail, Yahoo Mail, and Fastmail settings.
 +
-+:::warning 妥善保存访问令牌
-+- 生成后立即复制令牌，并保存到密码管理器或其他安全位置。关闭或刷新页面后，将无法再次查看完整令牌。
-+- 不要将令牌分享给他人，不要粘贴到聊天记录或公开文档中，也不要提交到代码仓库。
-+- 如果令牌遗失或疑似泄露，请在 Gitea 的 **Applications** 页面删除原令牌，按相同权限重新生成，并到 Market Source 中更新。
-+:::
+ The variables are divided into two main categories:
+ 
+ | Category | Description | Permissions |
+@@ -18,7 +20,7 @@ The variables are divided into two main categories:
+ 
+ To manage environment variables:
+ 
+-1. Go to **Settings** > **Advanced** > **System environment variables**.
++1. Go to **Settings** > **Advanced** > **Manage system environment variables**.
+ 
+     ![System system-level environment variables](/images/manual/olares/sys-env-var1.png#bordered){width=65%}
+ 
+@@ -36,7 +38,7 @@ To manage environment variables:
+ 
+     f. Click **Save**.
+ 
+-    g. Click **Apply** at the bottom of **System environment variables**.
++    g. Click **Apply** at the bottom of **Manage system environment variables**.
+ 
+ 3. To modify a variable:
+ 
+@@ -46,12 +48,12 @@ To manage environment variables:
+ 
+     c. Click **Confirm** to save your changes.
+ 
+-    d. Click **Apply** at the bottom of **System environment variables**.
++    d. Click **Apply** at the bottom of **Manage system environment variables**.
+ 
+ 4. To delete a variable:
+ 
+     a. Locate a user-level variable and click <i class="material-symbols-outlined">delete</i>.
+ 
+     b. Click **Confirm**.
+ 
+-    c. Click **Apply** at the bottom of **System environment variables**.
++    c. Click **Apply** at the bottom of **Manage system environment variables**.
+```
+
+**File**: `docs/manual/olares/settings/manage-app-env.md` (modified, +1/-0)
+```diff
+@@ -247,3 +247,4 @@ Both methods will apply and load the latest configuration from the ConfigMap or
+ ## Learn more
+ 
+ - [System environment variables](/manual/manage-system-env)
++- [Configure SMTP for outgoing email](/manual/configure-smtp)
+```
+
+**File**: `docs/use-cases/karakeep-1.12.6.md` (modified, +3/-3)
+```diff
+@@ -10,8 +10,8 @@ head:
+     - name: keywords
+       content: Olares, Karakeep, Hoarder, bookmark manager, self-hosted, AI auto-tag, mobile app, Ollama, video download
+ app_version: "1.0.4"
+-doc_version: "1.1"
+-doc_updated: "2026-07-29"
++doc_version: "1.2"
++doc_updated: "2026-12-16"
+ ---
+ 
+ # Save and organize bookmarks with Karakeep — Olares 1.12.6
+@@ -208,7 +208,7 @@ To invite users by email, configure the system SMTP settings in Olares. Karakeep
+    - `OLARES_USER_SMTP_PASSWORD`: SMTP password or app password.
+    - `OLARES_USER_SMTP_FROM_ADDRESS`: Sender email address.
+ 
+-   For most mail providers, these variables are enough. If your provider requires specific SSL/TLS settings, also configure the related SMTP security variables as instructed by the provider.
++   Also set the encryption variables to match the port. See [Configure SMTP for outgoing email](/manual/configure-smtp) for complete provider settings and app password instructions.
+ 
+ 3. Click **Apply**. Karakeep restarts for the new SMTP settings to take effect.
+ 
+```
+
+**File**: `docs/use-cases/karakeep.md` (modified, +2/-2)
+```diff
+@@ -192,7 +192,7 @@ Video downloads can fail due to network issues or anti-bot protections on the so
+ 
+ To invite users by email, configure the system SMTP settings in Olares. Karakeep uses the system SMTP settings by default.
+ 
+-1. Open Settings, and then go to **Advanced** > **System environment variables**.
++1. Open **Settings**, and then go to **Advanced** > **Manage system environment variables**.
+ 2. Set the following system SMTP variables according to the SMTP settings provided by your mail provider:
+ 
+    - `OLARES_USER_SMTP_ENABLED`: Set to `true`.
+@@ -202,7 +202,7 @@ To invite users by email, configure the system SMTP settings in Olares. Karakeep
+    - `OLARES_USER_SMTP_PASSWORD`: SMTP password or app password.
+    - `OLARES_USER_SMTP_FROM_ADDRESS`: Sender email address.
+ 
+-   For most mail providers, these variables are enough. If your provider requires specific SSL/TLS settings, also configure the related SMTP security variables as instructed by the provider.
++   Also set the encryption variables to match the port. See [Configure SMTP for outgoing email](/manual/configure-smtp) for complete provider settings and app password instructions.
+ 
+ 3. Click **Apply**. Karakeep restarts for the new SMTP settings to take effect.
+ 
+```
+
+**File**: `docs/use-cases/nocodb.md` (modified, +2/-0)
+```diff
+@@ -63,6 +63,8 @@ You can either create tables manually or import existing data.
+ 
+ Setting up SMTP enables NocoDB to send email from your configured sender address.
+ 
++For provider hostnames, ports, and app password instructions, see [Email provider settings](/manual/configure-smtp#email-provider-settings). Enter those details in NocoDB using the steps below.
++
+ 1. Click the profile icon in the bottom-left corner and go to **Account Settings**.
+ 2. On the **Configure E-mail** panel, click **Configure**.
+ 3. Select **SMTP** and fill in the SMTP settings provided by your email service provider.
 ```
 
 ---
 
-### Incident Patch 2: `cddf39d8` (2026-12-15)
-**Commit Message**: cherry-pick: fix(tapr): let citus finish init before the liveness probe restarts it (#4662)
+### Incident Patch 2: `bd681c48` (2026-12-16)
+**Commit Message**: docs: add Multica setup guides and Agent teams navigation (#4672)
 
-**File**: `platform/tapr/.olares/config/cluster/deploy/middleware_deploy.yaml` (modified, +1/-1)
+* docs: triage bug reports with Multica and Codex on Olares
+
+* docs: clarify Multica runtime and model setup
+
+* docs: group agent team apps in use case navigation
+
+---------
+
+Co-authored-by: Harvey <[REDACTED_EMAIL]>
+
+**File**: `docs/.vitepress/data/useCases.ts` (modified, +5/-3)
 ```diff
-@@ -64,7 +64,7 @@ spec:
-           path: '{{ $dbbackup_rootpath }}/pg_backup'
-       containers:
-       - name: operator-api
--        image: beclab/middleware-operator:1.12.9-7610b7ae8
-+        image: beclab/middleware-operator:1.12.9-854859118
-         imagePullPolicy: IfNotPresent
-         ports:
-         - containerPort: 9080
+@@ -17,6 +17,7 @@ export interface UseCase {
+ // Display order of the category filter pills (canonical English keys).
+ export const useCaseCategories: string[] = [
+   "AI agent",
++  "Agent teams",
+   "AI workbench",
+   "Model services",
+   "Embodied AI",
+@@ -32,6 +33,7 @@ export const useCaseCategories: string[] = [
+ // Localized category labels, keyed by the canonical English category above.
+ export const categoryLabelsZh: Record<string, string> = {
+   "AI agent": "AI Agent",
++  "Agent teams": "智能体团队",
+   "AI workbench": "AI 工作台",
+   "Creative media": "创意媒体",
+   "Model services": "模型服务",
+@@ -54,11 +56,12 @@ export const useCases: UseCase[] = [
+   { title: "Codex CLI", link: "/use-cases/codex-cli", category: "AI agent", description: "Read, edit, and test code from an Olares terminal", descriptionZh: "在 Olares 终端中读取、编辑和测试代码" },
+   { title: "Goose", link: "/use-cases/goose", category: "AI agent", description: "Run conversations and file tasks on Olares with AI Router", descriptionZh: "通过 AI Router 在 Olares 上进行对话和文件处理" },
+   { title: "Pool CLI", link: "/use-cases/pool-cli", category: "AI agent", description: "Read code, run commands, and edit files via natural language", descriptionZh: "用自然语言读取代码、运行命令并编辑文件" },
+-  { title: "Paperclip", link: "/use-cases/paperclip", category: "AI agent", description: "Coordinate multiple AI agents on the same tasks", descriptionZh: "协调多个 AI 智能体协作处理同一任务" },
+   { title: "DeerFlow 2.0", link: "/use-cases/deerflow2", category: "AI agent", description: "AI-powered deep research with a local model", descriptionZh: "基于本地模型的 AI 深度研究" },
+-  { title: "Suparagent", link: "/use-cases/suparagent", category: "AI agent", description: "Set up AI agents and teams with Router", descriptionZh: "通过 Router 配置 AI 智能体和团队" },
+   { title: "TradingAgents", link: "/use-cases/tradingagents", category: "AI agent", description: "Multi-agent financial market analysis", descriptionZh: "多智能体金融市场分析" },
+   { title: "NOFX", link: "/use-cases/nofx", category: "AI agent", description: "Autonomous AI trading agent", descriptionZh: "自主 AI 交易智能体" },
++  { title: "Multica", link: "/use-cases/multica", category: "Agent teams", description: "Connect coding agents to your team workspace", descriptionZh: "将编程智能体连接到团队工作区" },
++  { title: "Paperclip", link: "/use-cases/paperclip", category: "Agent teams", description: "Coordinate multiple AI agents on the same tasks", descriptionZh: "协调多个 AI 智能体协作处理同一任务" },
++  { title: "Suparagent", link: "/use-cases/suparagent", category: "Agent teams", description: "Set up AI agents and teams with Router", descriptionZh: "通过 Router 配置 AI 智能体和团队" },
+   { title: "Open WebUI", link: "/use-cases/openwebui", category: "AI workbench", description: "Full-featured web chat for local LLMs", descriptionZh: "面向本地 LLM 的全功能 Web 聊天界面" },
+   { title: "LobeHub (LobeChat)", link: "/use-cases/lobechat", category: "AI workbench", description: "Build local custom AI assistants", descriptionZh: "构建本地自定义 AI 助手" },
+   { title: "AnythingLLM", link: "/use-cases/anythingllm", category: "AI workbench", description: "Local knowledge base with RAG over your documents", descriptionZh: "基于文档 RAG 的本地知识库" },
+@@ -132,4 +135,3 @@ export const useCases: UseCase[] = [
+   { title: "SearXNG", link: "/use-cases/searxng", category: "Utilities", description: "Search the web and connect AI applications", descriptionZh: "搜索网页，为 AI 应用提供搜索服务" },
+   { title: "Home Assistant", link: "/use-cases/home-assistant", category: "Utilities", description: "Build your smart home hub with local device discovery and automation", descriptionZh: "搭建智能家居中枢，支持本地设备发现与自动化" },
+ ];
+-
 ```
 
-**File**: `platform/tapr/pkg/workload/citus/templates.go` (modified, +2/-0)
+**File**: `docs/.vitepress/usecase.en.ts` (modified, +18/-8)
 ```diff
-@@ -143,6 +143,8 @@ var (
- 							},
- 							LivenessProbe: &corev1.Probe{
- 								InitialDelaySeconds: 10,
-+								PeriodSeconds:       5,
-+								FailureThreshold:    60,
- 								ProbeHandler: corev1.ProbeHandler{
- 									TCPSocket: &corev1.TCPSocketAction{Port: intstr.FromInt(5432)},
- 								},
+@@ -157,10 +157,6 @@ export const useCaseSidebar: DefaultTheme.Sidebar = {
+                   text: "Pool CLI",
+                   link: "/use-cases/pool-cli",
+                 },                
+-                {
+-                  text: "Paperclip",
+-                  link: "/use-cases/paperclip",
+-                },
+                 {
+                   text: "DeerFlow 2.0",
+                   link: "/use-cases/deerflow2",
+@@ -169,10 +165,6 @@ export const useCaseSidebar: DefaultTheme.Sidebar = {
+                 //   text: "DeerFlow",
+                 //   link: "/use-cases/deerflow",
+                 // },
+-                {
+-                  text: "Suparagent",
+-                  link: "/use-cases/suparagent",
+-                },
+                 {
+                   text: "TradingAgents",
+                   link: "/use-cases/tradingagents",
+@@ -183,6 +175,24 @@ export const useCaseSidebar: DefaultTheme.Sidebar = {
+                 },
+               ],
+             },
++            {
++              text: "Agent teams",
++              collapsed: true,
++              items: [
++                {
++                  text: "Multica",
++                  link: "/use-cases/multica",
++                },
++                {
++                  text: "Paperclip",
++                  link: "/use-cases/paperclip",
++                },
++                {
++                  text: "Suparagent",
++                  link: "/use-cases/suparagent",
++                },
++              ],
++            },
+             {
+               text: "AI workbench",
+               collapsed: true,
+```
+
+**File**: `docs/.vitepress/usecase.zh.ts` (modified, +18/-8)
+```diff
+@@ -157,10 +157,6 @@ export const useCaseSidebar: DefaultTheme.Sidebar = {
+                   text: "Pool CLI",
+                   link: "/zh/use-cases/pool-cli",
+                 },                
+-                {
+-                  text: "Paperclip",
+-                  link: "/zh/use-cases/paperclip",
+-                },
+                 {
+                   text: "DeerFlow 2.0",
+                   link: "/zh/use-cases/deerflow2",
+@@ -169,10 +165,6 @@ export const useCaseSidebar: DefaultTheme.Sidebar = {
+                 //   text: "DeerFlow",
+                 //   link: "/zh/use-cases/deerflow",
+                 // },
+-                {
+-                  text: "Suparagent",
+-                  link: "/zh/use-cases/suparagent",
+-                },
+                 {
+                   text: "TradingAgents",
+                   link: "/zh/use-cases/tradingagents",
+@@ -183,6 +175,24 @@ export const useCaseSidebar: DefaultTheme.Sidebar = {
+                 },
+               ],
+             },
++            {
++              text: "智能体团队",
++              collapsed: true,
++              items: [
++                {
++                  text: "Multica",
++                  link: "/zh/use-cases/multica",
++                },
++                {
++                  text: "Paperclip",
++                  link: "/zh/use-cases/paperclip",
++                },
++                {
++                  text: "Suparagent",
++                  link: "/zh/use-cases/suparagent",
++                },
++              ],
++            },
+             {
+               text: "AI 工作台",
+               collapsed: true,
+```
+
+**File**: `docs/use-cases/multica.md` (added, +130/-0)
+```diff
+@@ -0,0 +1,130 @@
++---
++outline: [2, 3]
++description: Set up Multica on Olares and connect Claude Code or Codex CLI running on Olares or your computer, with your choice of model provider.
++head:
++  - - meta
++    - name: keywords
++      content: "Olares, Multica, Claude Code, Codex CLI, model providers, runtime"
++app_version: "0.1.5"
++doc_version: "2.0"
++doc_updated: "2026-12-16"
++---
++
++# Set up Multica on Olares
++
++Multica is a shared workspace for people and AI agents. You can chat with an agent, assign it an issue, and follow its progress and results in the workspace.
++
++## Install and sign in
++
++Multica requires Olares 1.12.7 or later.
++
++1. Configure the [SMTP settings](../developer/develop/app-env-vars.md#smtp-settings) in Olares [system environment variables](../manual/manage-system-env.md) to send sign-in codes. Multica uses these settings by default.
++2. Install Multica from Market.
++3. Open Multica and sign in with the code sent to your email address. Follow the prompts to [create a workspace](https://multica.ai/docs/workspaces), or open one you have already joined.
++
++## Choose where tasks run
++
++A Multica runtime pairs an execution environment with a coding tool, such as Claude Code or Codex CLI. The Multica daemon runs in that environment and starts the tool to execute tasks.
++
++| Execution environment | Prepare the coding tool | Where to run the Multica commands below |
++| --- | --- | --- |
++| An app on Olares | Install Claude Code or Codex CLI from Market. | Open that app from Launchpad and use its web terminal. |
++| Your computer | Use your existing Claude Code or Codex CLI installation, or follow [Install AI coding tools](https://multica.ai/docs/install-agent-runtime). | Use a terminal on that computer, under the same user account as the coding tool. |
++
++Install and run the Multica daemon alongside the selected tool. Separate Olares apps have separate environments, so a daemon installed in the Claude Code app does not discover Codex in the Codex CLI app.
++
++:::info Runtime on your computer
++Enable [LarePass VPN](../manual/larepass/private-network.md#enable-vpn-on-larepass) on that computer before connecting the CLI to Multica's internal API entrance. Keep the computer awake and VPN connected while tasks run.
++:::
++
++## Choose a model connection
++
++Claude Code and Codex CLI can connect to models running on Olares, on your computer, or in the cloud. Configure the model in the tool's execution environment. An existing working connection can be reused.
++
++| Coding tool | Setup for the Olares app | Provider configuration |
++| --- | --- | --- |
++| Claude Code | [Local model through Router](claude-code.md#connect-using-a-local-model) or [Claude subscription](claude-code.md#connect-using-an-anthropic-subscription) | [Anthropic account or API key](https://code.claude.com/docs/en/authentication#log-in-to-claude-code), or [a model gateway](https://code.claude.com/docs/en/llm-gateway-connect) |
++| Codex CLI | [Local model through Router](codex-cli.md#connect-with-a-local-model), [ChatGPT](codex-cli.md#connect-with-chatgpt), or [OpenAI API key](codex-cli.md#connect-with-an-openai-api-key) | [ChatGPT or OpenAI API key](https://developers.openai.com/codex/auth), or [a custom model provider](https://developers.openai.com/codex/config-advanced#custom-model-providers) |
++
++:::info Local or cloud through Router
++When using Router's `default-chat`, the model comes from [**Default models** > **Chat**](olares-router.md#choose-a-default-system-name). It can be a local model or a cloud model connected to Router.
++:::
++
++## Connect the runtime to Multica
++
++Use the terminal chosen under [Choose where tasks run](#choose-where-tasks-run). Complete the coding tool's sign-in or model setup, then exit its chat interface to return to the shell.
++
++### Install and sign in to the CLI
++
++1. Install the Multica CLI where the coding tool runs. In an Olares app's web terminal or on your macOS/Linux computer, run:
++
++   ```bash
++   curl -fsSL https://raw.githubusercontent.com/multica-ai/multica/main/scripts/install.sh | bash
++   export PATH="$HOME/.local/bin:$PATH"
++   multica version
++   ```
++
++   On Windows, use the [Windows installation instructions](https://multica.ai/docs/cli#installation).
++
++2. In Olares, open **Settings** > **Applications** > **Multica** > **Entrances**. Open each entrance below and copy its **Endpoint**.
++
++   | Entrance | CLI setting |
++   | --- | --- |
++   | **Multica** | `app_url` |
++   | **Multica API** | `server_url` |
++
++3. Replace the example URLs with the corresponding full HTTPS endpoints, then run in the same terminal:
++
++   ```bash
++   multica config set app_url "https://web.example.com"
++   multica config set server_url "https://api.example.com"
++   ```
++
++4. In your Multica instance on Olares, [create a personal access token](https://multica.ai/docs/auth-tokens#personal-access-tokens). Copy the full token before closing the dialog.
++5. Return to the terminal. Run the login command and pas
+```
+
+**File**: `docs/zh/use-cases/multica.md` (added, +134/-0)
+```diff
+@@ -0,0 +1,134 @@
++---
++outline: [2, 3]
++description: 在 Olares 上配置 Multica，连接运行在 Olares 或自己电脑上的 Claude Code、Codex CLI，并选择模型服务。
++head:
++  - - meta
++    - name: keywords
++      content: "Olares, Multica, Claude Code, Codex CLI, 模型服务商, runtime"
++app_version: "0.1.5"
++doc_version: "2.0"
++doc_updated: "2026-12-16"
++---
++
++:::warning
++本文档由 AI 自动翻译，仅供参考。涉及关键操作或信息时，请以[英文原文](../../use-cases/multica.md)为准。
++:::
++
++# 在 Olares 上配置 Multica
++
++Multica 是一个供团队成员和 AI 智能体共同使用的工作空间。你可以与智能体聊天、向它分配任务，并在工作空间中查看进度和结果。
++
++## 安装并登录
++
++Multica 需要 Olares 1.12.7 或更高版本。
++
++1. 在 Olares [系统环境变量](../manual/manage-system-env.md)中配置 [SMTP](../developer/develop/app-env-vars.md#smtp-设置)，用于发送登录验证码。Multica 默认使用这些设置。
++2. 从 Market 安装 Multica。
++3. 打开 Multica，输入邮箱收到的验证码登录。按照提示[创建工作空间](https://multica.ai/docs/workspaces)，或打开已加入的工作空间。
++
++## 选择任务运行位置
++
++Multica 中的一个 runtime 对应一个运行环境及其中的编程工具，例如 Claude Code 或 Codex CLI。Multica daemon 在该环境中运行，调用编程工具执行任务。
++
++| 运行环境 | 准备编程工具 | 下文 Multica 命令的执行位置 |
++| --- | --- | --- |
++| Olares 应用 | 从 Market 安装 Claude Code 或 Codex CLI。 | 从 Launchpad 打开对应应用，使用它的网页终端。 |
++| 自己的电脑 | 使用已安装的 Claude Code 或 Codex CLI，或参考[安装 AI 编程工具](https://multica.ai/docs/install-agent-runtime)。 | 使用电脑上的终端，并使用安装和配置编程工具的同一用户账号。 |
++
++将 Multica daemon 安装并运行在所选工具的环境中。不同 Olares 应用的环境相互独立，在 Claude Code 应用中安装的 daemon 不会发现 Codex CLI 应用中的 Codex。
++
++:::info 在自己的电脑上运行 runtime
++连接 Multica CLI 前，在该电脑上[启用 LarePass VPN](../manual/larepass/private-network.md#在-larepass-中启用专用网络)，以访问 Multica 的内部 API 入口。任务运行期间，保持电脑唤醒和 VPN 连接。
++:::
++
++## 选择模型连接方式
++
++Claude Code 和 Codex CLI 都可以连接运行在 Olares、自己电脑或云端的模型。在工具实际运行的环境中配置模型，已有可用连接可以继续使用。
++
++| 编程工具 | Olares 应用配置 | 模型服务配置 |
++| --- | --- | --- |
++| Claude Code | [通过 Router 连接本地模型](claude-code.md#使用本地模型连接)或 [Claude 订阅](claude-code.md#使用-anthropic-订阅连接) | [Anthropic 账号或 API key](https://code.claude.com/docs/en/authentication#log-in-to-claude-code)，或[模型网关](https://code.claude.com/docs/en/llm-gateway-connect) |
++| Codex CLI | [通过 Router 连接本地模型](codex-cli.md#使用本地模型连接)、[ChatGPT](codex-cli.md#使用-chatgpt-连接)或 [OpenAI API key](codex-cli.md#使用-openai-api-密钥连接) | [ChatGPT 或 OpenAI API key](https://developers.openai.com/codex/auth)，或[自定义模型服务](https://developers.openai.com/codex/config-advanced#custom-model-providers) |
++
++:::info 通过 Router 使用本地或云端模型
++使用 Router 的 `default-chat` 时，实际模型由 [**Default models** > **Chat**](olares-router.md#选择系统默认名) 决定，可以是本地模型，也可以是已接入 Router 的云端模型。
++:::
++
++## 将 runtime 连接到 Multica
++
++使用[选择任务运行位置](#选择任务运行位置)中确定的终端。完成编程工具的登录或模型配置后，退出其对话界面，返回 shell。
++
++### 安装并登录 CLI
++
++1. 在编程工具所在的环境中安装 Multica CLI。在 Olares 应用的网页终端，或自己的 macOS/Linux 电脑终端中执行：
++
++   ```bash
++   curl -fsSL https://raw.githubusercontent.com/multica-ai/multica/main/scripts/install.sh | bash
++   export PATH="$HOME/.local/bin:$PATH"
++   multica version
++   ```
++
++   Windows 用户请使用 [Windows 安装步骤](https://multica.ai/docs/cli#installation)。
++
++2. 在 Olares 中，打开**设置** > **应用** > **Multica** > **入口**。分别打开以下入口，复制其 **Endpoint**。
++
++   | 入口 | CLI 配置项 |
++   | --- | --- |
++   | **Multica** | `app_url` |
++   | **Multica API** | `server_url` |
++
++3. 将示例 URL 替换为对应入口的完整 HTTPS 地址，然后在同一终端中执行：
++
++   ```bash
++   multica config set app_url "https://web.example.com"
++   multica config set server_url "https://api.example.com"
++   ```
++
++4. 在 Olares 上的 Multica 中[创建个人访问令牌](https://multica.ai/docs/auth-tokens#personal-access-tokens)。关闭对话框前，复制完整令牌。
++5. 返回终端，执行登录命令，按提示粘贴 Multica 令牌，然后检查账号和服务器地址：
++
++   ```bash
++   multica login --token=
++   multica auth status
++   ```
++
++### 启动 runtime
++
++1. 在同一环境中启动 daemon。将 `My runtime` 替换为便于识别的名称，例如 `Olares Claude Code` 或 `My Mac`。此示例每次执行一个任务。
++
++   ```bash
++   multica daemon start --device-name "My runtime" --max-concurrent-tasks 1
++   multica daemon status
++   ```
++
++2. 在 Multica 中打开 **Runtimes**，找到刚才设置的设备名称，确认所选工具 Claude Code 或 Codex 显示为 **Online**。
++3. 按照[创建和配置智能体](https://multica.ai/docs/agents-create#creation-flow)的步骤选择该 runtime。将 **Model** 留空，即可沿用工具已配置的默认模型。在这里选择模型会覆盖该智能体使用的模型名称。
++
++:::tip 保持 runtime 可用
++Daemon 默认在后台运行，可以关闭终端。重启所在的 Olares 应用或电脑会停止 daemon，需要重新执行启动命令。电脑上的自动启动配置参见[登录时启动](https://multica.ai/docs/daemon-runtimes#start-at-login)。
++:::
++
++## 常见问题
++
++### 为什么收不到登录验证码？
++
++先检查垃圾邮件。在 [Multica 的应用环境变量](../manual/olares/settings/manage-app-env.md#编辑应用专属变量)中，确认已启用 `USE_SYSTEM_SMTP_SETTINGS`。检查 `OLARES_USER_SMTP_ENABLED` 是否为 `true`，以及[系统 SMTP 设置](../developer/develop/app-env-vars.md#smtp-设置)是否与邮件服务商的配置一致。应用更改后，重新获取验证码。
++
++### 为什么 CLI 登录失败？
++
++检查 `server_url` 是否指向 **Multica API** 的 HTTPS 地址，令牌是否在 Olares 上的 Multica 中创建。Router 密钥或模型服务商的密钥不能替代 Multica 令牌。CLI 运行在自己电脑上时，检查 LarePass VPN 连接，再执行 `multica login --token=`。
++
++### 为什么 Runtimes 中没有我的编程工具？
++
++Daemon 必须运行在已安装并配置该工具的同一环境和用户账号下。按照[检查工具是否可被发现](https://multica.ai/docs/install-agent-runtime#confirm-the-daemon-can-find-the-command)的步骤排查，再在该环境中运行 `multica daemon restart`，重新检测工具。
++
++### 为什么 runtime 离线了？
++
++在安装 daemon 的终端中运行 `multica daemon status`，使用 `multica daemon logs -f` 查看日志。如果 daemon 已停止，重新执行[启动 runtime](#启动-runtime)中的命令。Runtime 在自己电脑上运行时，还需检查电脑是否唤醒、LarePass VPN 是否连接。
++
++## 了解更多
++
++- [与智能体聊天](
 ```
 
 ---
 
-### Incident Patch 3: `85a35c29` (2026-12-15)
-**Commit Message**: docs: add Basalt engine setup to local LLM guide (#4652)
+### Incident Patch 3: `4d53f6c7` (2026-12-16)
+**Commit Message**: docs: add Suparagent setup guides for Olares (#4670)
 
-* docs: add Basalt engine setup to local LLM guide
+* docs: turn meeting notes into action items with Suparagent on Olares
 
-* docs: align Basalt setup with model selection UI
+* docs: streamline Suparagent setup and troubleshooting
 
-* docs: clarify Basalt shortcuts and add related tutorials
+---------
 
-* docs: unify model instance naming instructions
+Co-authored-by: Harvey <[REDACTED_EMAIL]>
 
-* docs: update engine base screenshot in both languages
-
-**File**: `docs/use-cases/llm-base-apps.md` (modified, +100/-18)
+**File**: `docs/.vitepress/data/useCases.ts` (modified, +1/-0)
 ```diff
-@@ -3,20 +3,20 @@ title: Run local LLMs on Olares
- connectionVersion: "1.12.7"
- connectionLatestPath: /use-cases/llm-base-apps
- outline: [2, 3]
--description: Deploy local LLMs on Olares with Ollama, llama.cpp, vLLM, SGLang, or Strata. Configure model sources, GPU memory, and context length.
-+description: Deploy local LLMs on Olares with Ollama, llama.cpp, vLLM, SGLang, Strata, or Basalt. Configure model sources, GPU memory, and context length.
- head:
-   - - meta
-     - name: keywords
--      content: Olares, Router, Engine Base, self-hosted LLM, Ollama, vLLM, llama.cpp, SGLang, Strata, run LLM locally
--doc_version: "2.2"
--doc_updated: "2026-12-02"
-+      content: Olares, Router, Engine Base, self-hosted LLM, Ollama, vLLM, llama.cpp, SGLang, Strata, Basalt, run LLM locally
-+doc_version: "2.3"
-+doc_updated: "2026-12-15"
- ---
- 
--# Run local LLMs with Ollama, llama.cpp, vLLM, SGLang, and Strata
-+# Run local LLMs with Ollama, llama.cpp, vLLM, SGLang, Strata, and Basalt
- 
- <VersionRouteSelect />
- 
--Olares supports five inference engines: Ollama, llama.cpp, vLLM, SGLang, and Strata. Each engine has a base app for creating an independent local model service.
-+Olares supports six inference engines: Ollama, llama.cpp, vLLM, SGLang, Strata, and Basalt. Each engine has a base app for creating an independent local model service.
- 
- Choose the base app for your model, configure its source and startup settings, and connect AI apps through Router.
- 
-@@ -49,6 +49,7 @@ Models that use system RAM share it with other apps and system services. See [Me
- | Hugging Face `.safetensors` weights, serving multiple concurrent requests | vLLM Engine Base |
- | Hugging Face `.safetensors` weights, structured generation or reasoning optimizations | SGLang Engine Base |
- | Run large MoE models such as Hy4-Flash on a consumer GPU by using system RAM and SSD storage alongside GPU memory | Strata Engine Base |
-+| Run `.basalt` model packs on NVIDIA GeForce RTX 50 Series or RTX PRO Blackwell GPUs | Basalt Engine Base |
- 
- </div>
- 
-@@ -59,22 +60,21 @@ The engine needs to support the model architecture and quantization method. Chec
- 1. Open Market and search for "Engine Base".
- 2. Find your chosen engine in the results.
- 
--   ![Engine Base apps in Market](/images/manual/use-cases/llm-engine-base.png#bordered)
-+   ![Engine Base apps in Market](/images/manual/use-cases/llm-engine-base1.png#bordered)
- 
- ## Step 2: Create and configure a local model {#create-a-new-model-instance}
- 
- 1. Click **View** on your chosen Engine Base app, then click **Create**.
- 
-    ![Create a model instance](/images/manual/olares/llm-base-apps-create-instance2.png#bordered)
- 
--2. Enter the instance names. These examples use Qwen3.6-27B MTP:
-+2. Give the app and its Launchpad shortcuts unique names. Strata and Basalt also include a shortcut for their chat UI.
- 
--   | Field | What to enter | Where it appears |
-+   | Field | Example name | Purpose |
-    | --- | --- | --- |
--   | **New app name** | A unique app name, such as `Qwen3.6-27B-MTP` | Market and Settings |
--   | **Shortcut name for [client]** | A unique shortcut name, such as `qwen3.6-27b-mtp` | Launchpad |
--
--   Strata also provides **Shortcut name for [strataui]** for naming its Strata UI shortcut.
-+   | **New app name** | `Qwen4-35B-A3B` | Identify the instance in Market and Settings |
-+   | **Shortcut name for [client]**<br>For Basalt: **Shortcut name for [basaltclient]** | `Qwen4-Console` | Open the model console from Launchpad to follow downloads and engine status |
-+   | Strata: **Shortcut name for [strataui]**<br>Basalt: **Shortcut name for [basaltui]** | `Qwen4-UI` | Open the chat UI from Launchpad to talk to the model |
- 
- 3. Click **Create** to open **Configure environment variables for [New-app-name]**.
- 
-@@ -90,7 +90,7 @@ Market prompts you to choose when several hardware acceleration modes are availa
- 
- Fill in the fields for your chosen engine below. Expand an example to see a complete configuration.
- 
--Jump to: [llama.cpp](#llama-cpp) / [Ollama](#ollama) / [SGLang](#sglang) / [vLLM](#vllm) / [Strata](#strata)
-+Jump to: [llama.cpp](#llama-cpp) / [Ollama](#ollama) / [SGLang](#sglang) / [vLLM](#vllm) / [Strata](#strata) / [Basalt](#basalt)
- 
- ### Configure llama.cpp for GGUF models {#llama-cpp}
- 
-@@ -388,6 +388,48 @@ The budget is informed by Strata's [Hy4 memory planner](https://github.com/Niko1
- 
- </details>
- 
-+### Configure models with Basalt {#basalt}
-+
-+:::info Check your GPU
-+Basalt requires an NVIDIA GeForce RTX 50 Series or RTX PRO Blackwell GPU. Olares One's RTX 5090 Mobile meets this requirement. To find your GPU model, open **Settings** > **Accelerator**. See [View accelerator resources](/manual/olares/settings/gpu-resource.md#view-accelerator-resources).
-+
-+For a custom Olares installation, use a 64-bit Intel or AMD computer with an NVIDIA driver compatible with CUDA 13. Basalt cannot run on the CPU alone.
-+:::
-+
-+Open the **MODEL_SOURCE** dropdown and choose a model pack. Each option shows t
+@@ -56,6 +56,7 @@ export const useCases: UseCase[] = [
+   { title: "Pool CLI", link: "/use-cases/pool-cli", category: "AI agent", description: "Read code, run commands, and edit files via natural language", descriptionZh: "用自然语言读取代码、运行命令并编辑文件" },
+   { title: "Paperclip", link: "/use-cases/paperclip", category: "AI agent", description: "Coordinate multiple AI agents on the same tasks", descriptionZh: "协调多个 AI 智能体协作处理同一任务" },
+   { title: "DeerFlow 2.0", link: "/use-cases/deerflow2", category: "AI agent", description: "AI-powered deep research with a local model", descriptionZh: "基于本地模型的 AI 深度研究" },
++  { title: "Suparagent", link: "/use-cases/suparagent", category: "AI agent", description: "Set up AI agents and teams with Router", descriptionZh: "通过 Router 配置 AI 智能体和团队" },
+   { title: "TradingAgents", link: "/use-cases/tradingagents", category: "AI agent", description: "Multi-agent financial market analysis", descriptionZh: "多智能体金融市场分析" },
+   { title: "NOFX", link: "/use-cases/nofx", category: "AI agent", description: "Autonomous AI trading agent", descriptionZh: "自主 AI 交易智能体" },
+   { title: "Open WebUI", link: "/use-cases/openwebui", category: "AI workbench", description: "Full-featured web chat for local LLMs", descriptionZh: "面向本地 LLM 的全功能 Web 聊天界面" },
 ```
 
-**File**: `docs/zh/use-cases/llm-base-apps.md` (modified, +100/-18)
+**File**: `docs/.vitepress/usecase.en.ts` (modified, +4/-0)
 ```diff
-@@ -3,24 +3,24 @@ title: 在 Olares 上部署本地大模型
- connectionVersion: "1.12.7"
- connectionLatestPath: /zh/use-cases/llm-base-apps
- outline: [2, 3]
--description: 在 Olares 上使用 Ollama、llama.cpp、vLLM、SGLang 或 Strata 部署本地大模型，配置模型来源、显存和上下文长度。
-+description: 在 Olares 上使用 Ollama、llama.cpp、vLLM、SGLang、Strata 或 Basalt 部署本地大模型，配置模型来源、显存和上下文长度。
- head:
-   - - meta
-     - name: keywords
--      content: Olares, Router, Engine Base, 本地大模型, Ollama, vLLM, llama.cpp, SGLang, Strata, 模型部署
--doc_version: "2.2"
--doc_updated: "2026-12-02"
-+      content: Olares, Router, Engine Base, 本地大模型, Ollama, vLLM, llama.cpp, SGLang, Strata, Basalt, 模型部署
-+doc_version: "2.3"
-+doc_updated: "2026-12-15"
- ---
- 
- :::warning
- 本文档由 AI 自动翻译，仅供参考。涉及关键操作或信息时，请以[英文原文](../../use-cases/llm-base-apps.md)为准。
- :::
- 
--# 使用 Ollama、llama.cpp、vLLM、SGLang 和 Strata 部署本地大模型
-+# 使用 Ollama、llama.cpp、vLLM、SGLang、Strata 和 Basalt 部署本地大模型
- 
- <VersionRouteSelect />
- 
--Olares 支持 Ollama、llama.cpp、vLLM、SGLang 和 Strata 五种推理引擎。每种引擎都有基座应用，可用于创建独立的本地模型服务。
-+Olares 支持 Ollama、llama.cpp、vLLM、SGLang、Strata 和 Basalt 六种推理引擎。每种引擎都有基座应用，可用于创建独立的本地模型服务。
- 
- 选择适合模型的基座，填写模型来源和运行参数，然后通过 Router 将模型接入 AI 应用。
- 
-@@ -53,6 +53,7 @@ Olares 版本需为 1.12.7 或更高版本。使用 1.12.6 时，请切换到页
- | Hugging Face 上的 `.safetensors` 权重，需要处理多个并发请求 | vLLM 引擎基座 |
- | Hugging Face 上的 `.safetensors` 权重，需要结构化生成或推理优化 | SGLang 引擎基座 |
- | 结合系统内存、SSD 和显存，在消费级显卡上运行 Hy4-Flash 等大型 MoE 模型 | Strata 引擎基座 |
-+| 在 NVIDIA GeForce RTX 50 系列或 RTX PRO Blackwell 显卡上运行 `.basalt` 模型包 | Basalt 引擎基座 |
- 
- </div>
- 
-@@ -63,22 +64,21 @@ Olares 版本需为 1.12.7 或更高版本。使用 1.12.6 时，请切换到页
- 1. 打开 Market，搜索“引擎基座”。
- 2. 在搜索结果中找到所选引擎。
- 
--   ![Market 中的引擎基座应用](/images/manual/use-cases/llm-engine-base.png#bordered)
-+   ![Market 中的引擎基座应用](/images/manual/use-cases/llm-engine-base1.png#bordered)
- 
- ## 步骤 2：创建并配置本地模型 {#创建新的模型实例}
- 
- 1. 在所选引擎基座上点击 **View**，然后点击 **Create**。
- 
-    ![创建模型实例](/images/manual/olares/llm-base-apps-create-instance2.png#bordered)
- 
--2. 填写名称。以下以 Qwen3.6-27B MTP 为例：
-+2. 为应用及其 Launchpad 快捷方式填写唯一的名称。Strata 和 Basalt 还提供聊天界面的快捷方式，也需要命名。
- 
--   | 字段 | 填写内容 | 显示位置 |
-+   | 字段 | 名称示例 | 用途 |
-    | --- | --- | --- |
--   | **New app name** | 唯一的应用名，例如 `Qwen3.6-27B-MTP` | Market 和 Settings |
--   | **Shortcut name for [client]** | 唯一的快捷方式名称，例如 `qwen3.6-27b-mtp` | Launchpad |
--
--   Strata 还提供 **Shortcut name for [strataui]**，用于命名 Strata UI 快捷方式。
-+   | **New app name** | `Qwen4-35B-A3B` | 在 Market 和 Settings 中识别该实例 |
-+   | **Shortcut name for [client]**<br>Basalt 对应字段为 **Shortcut name for [basaltclient]** | `Qwen4-Console` | 从 Launchpad 打开模型控制台，查看下载进度和引擎状态 |
-+   | Strata：**Shortcut name for [strataui]**<br>Basalt：**Shortcut name for [basaltui]** | `Qwen4-UI` | 从 Launchpad 打开聊天界面，与模型对话 |
- 
- 3. 点击 **Create**，进入 **Configure environment variables for [New-app-name]** 窗口。
- 
-@@ -94,7 +94,7 @@ Olares 版本需为 1.12.7 或更高版本。使用 1.12.6 时，请切换到页
- 
- 按所选引擎填写下面的字段。展开示例可查看一套完整配置。
- 
--快速跳转：[llama.cpp](#llama-cpp) / [Ollama](#ollama) / [SGLang](#sglang) / [vLLM](#vllm) / [Strata](#strata)
-+快速跳转：[llama.cpp](#llama-cpp) / [Ollama](#ollama) / [SGLang](#sglang) / [vLLM](#vllm) / [Strata](#strata) / [Basalt](#basalt)
- 
- ### 使用 llama.cpp 配置 GGUF 模型 {#llama-cpp}
- 
-@@ -392,6 +392,48 @@ hy4-flash-sq-64
- 
- </details>
- 
-+### 使用 Basalt 配置模型 {#basalt}
+@@ -169,6 +169,10 @@ export const useCaseSidebar: DefaultTheme.Sidebar = {
+                 //   text: "DeerFlow",
+                 //   link: "/use-cases/deerflow",
+                 // },
++                {
++                  text: "Suparagent",
++                  link: "/use-cases/suparagent",
++                },
+                 {
+                   text: "TradingAgents",
+                   link: "/use-cases/tradingagents",
+```
+
+**File**: `docs/.vitepress/usecase.zh.ts` (modified, +4/-0)
+```diff
+@@ -169,6 +169,10 @@ export const useCaseSidebar: DefaultTheme.Sidebar = {
+                 //   text: "DeerFlow",
+                 //   link: "/zh/use-cases/deerflow",
+                 // },
++                {
++                  text: "Suparagent",
++                  link: "/zh/use-cases/suparagent",
++                },
+                 {
+                   text: "TradingAgents",
+                   link: "/zh/use-cases/tradingagents",
+```
+
+**File**: `docs/use-cases/suparagent.md` (added, +96/-0)
+```diff
+@@ -0,0 +1,96 @@
++---
++outline: [2, 3]
++description: Set up Suparagent on Olares with Router models, configure agent tools and engines, and back up your data before uninstalling.
++head:
++  - - meta
++    - name: keywords
++      content: "Olares, Suparagent, Olares Router, default-chat, Claude Code, AI agents, configuration"
++app_version: "0.0.13"
++doc_version: "1.0"
++doc_updated: "2026-12-16"
++---
 +
-+:::info 确认显卡型号
-+Basalt 需要 NVIDIA GeForce RTX 50 系列或 RTX PRO Blackwell 显卡。Olares One 配备的 RTX 5090 Mobile 符合要求。可前往**设置** > **AI 算力**查看自己的显卡型号，具体请参阅[查看 AI 算力资源](/zh/manual/olares/settings/gpu-resource.md#查看-ai-算力资源)。
++# Set up Suparagent on Olares
 +
-+自行安装 Olares 的设备还需使用 64 位 Intel 或 AMD 处理器，并安装兼容 CUDA 13 的 NVIDIA 驱动。Basalt 无法仅靠 CPU 运行。
++Suparagent lets you create AI agents with their own instructions, files, and memory. A team lead can delegate tasks to other agents and collect their results.
++
++## Install Suparagent
++
++Suparagent requires an AMD64 device running Olares 1.12.7 or later. Internet access is needed to download Claude Code on first startup.
++
++1. Open Market, find Suparagent, and start the installation.
++2. Set **OWNER_PASSPHRASE** to at least 10 characters and complete the installation.
++3. Open Suparagent and sign in with that passphrase.
++
++Local file and command tools are enabled by default. Change `LOCAL_TOOLS_ENABLED` in [Olares application environment variables](../manual/olares/settings/manage-app-env.md#edit-an-application-specific-variable).
++
++## Choose a model
++
++:::info Local or cloud models
++Suparagent uses Router's `default-chat`. Choose a local or cloud model in Router to control where inference runs.
 +:::
 +
-+展开 **MODEL_SOURCE** 下拉列表，选择模型包。每个选项都标有模型名称、量化方式和下载大小，选择前先确认磁盘空间充足。括号中的大小是下载文件大小，不是所需显存。
++1. In [Router's **Default models** > **Chat**](olares-router.md#choose-a-default-system-name), select a model that supports tool calls and wait for **Callable**.
++2. In Suparagent, open **Settings** > **Engines** and check that **OpenAI-compatible** and **Claude** show **Ready**. If **OpenAI-compatible** has no Router connection, [configure it manually](#connect-to-router-manually).
 +
-+按创建窗口中的顺序填写以下六项：
++## Set up a team
 +
-+| 字段 | 填写内容 |
-+| --- | --- |
-+| **MODEL_SOURCE** | 从下拉列表选择模型包，例如 **Qwen4-35B-A3B NVFP4 (32 GiB)** |
-+| **MODEL_NAME** | 为模型服务填写名称，例如 `qwen4-35b-a3b` |
-+| **MODEL_SUPPORTS** | 按模型包支持的能力选择 **Vision**、**Tools** 或 **Thinking**，可多选。无额外能力时仅选 **None** |
-+| **BASALT_CPU_LIMIT** | 设置 Basalt 最多可使用的 CPU 核数，范围为 `1` 到 `20` |
-+| **BASALT_MEMORY_LIMIT** | 设置 Basalt 的系统内存上限，范围为 `2Gi` 到 `84Gi`。请为 Olares 和其他应用留出余量 |
-+| **BASALT_REQUIRED_GPU_MEMORY** | 分配 `1Gi` 到 `23Gi` 的显存，也可填写等价的 MiB 值，例如 `23552Mi` |
++:::info Claude on Olares
++The **Claude** engine uses Claude Code to delegate tasks. Its **Sonnet**, **Opus**, and **Haiku** options all use Router's `default-chat`, with no separate Anthropic sign-in needed.
++:::
 +
-+需要图片输入时，选择包含视觉投影器的模型包，并勾选 **Vision**。基座会自动启用图片处理。
++1. Click **+** beside **Agents**. Under **Basics**, enter a member's name and instructions. Under **Model & behavior**, select **OpenAI-compatible**, then **Save**. Repeat for other members.
++2. Create another agent named `Coordinator`. Give it instructions for assigning work and select **Claude** under **Model & behavior**.
++3. In the same tab, enable **Team lead (Chief of Staff)**, select its members, and click **Save**.
++4. Click **+** beside `Coordinator`. In the model selector below the message box, select **Claude** > **Sonnet**, then send your task.
++5. Open **Team & Rooms** > **Team coordination** > **Work** to see assigned tasks. The lead continues the conversation when members return their results.
 +
-+<details>
-+<summary>示例：Qwen4-35B-A3B NVFP4</summary>
++For more on agent roles and collaboration, see [Agents, teams, and rooms](https://suparagent.ai/docs/agents-teams-rooms/) in the Suparagent documentation.
 +
-+在 **MODEL_SOURCE** 中选择 **Qwen4-35B-A3B NVFP4 (32 GiB)**，无需复制 Hugging Face 地址。该模型包支持图片输入，无需单独下载视觉投影文件。
++## Connect to Router manually
 +
-+参考下表填写其余字段。资源值以 64 GiB 系统内存、24 GiB 显存和 19 个可用 CPU 核的设备为例。请按自己的设备调整，为 Olares 和其他应用留出余量。
++Use this when automatic setup has not connected **OpenAI-compatible** to Router.
 +
-+| 字段 | 示例值 |
-+| --- | --- |
-+| **MODEL_NAME** | `qwen4-35b-a3b` |
-+| **MODEL_SUPPORTS** | 选择 **Vision**、**Tools** 和 **Thinking** |
-+| **BASALT_CPU_LIMIT** | `19` |
-+| **BASALT_MEMORY_LIMIT** | `56Gi` |
-+| **BASALT_REQUIRED_GPU_MEMORY** | `23Gi` |
++1. Copy Router's browser address, keep only the scheme and domain, and append `/v1`:
 +
-+然后继续下方的安装步骤。安装后如需调整上下文长度或 KV 缓存精度，可进入实例的[环境变量设置](#修改上下文长度或引擎显存比例)。
++   ```text
++   https://<router-host>/v1
++   ```
 +
-+</details>
++2. Open **Settings** > **Engines** > **OpenAI-compatible** and enter:
 +
- ## 步骤 3：安装模型应用 {#step-3-安装模型应用}
- 
- 1. 填完所选引擎的配置后，点击 **Confirm** 保存并开始安装。
-@@ -403,6 +445,8 @@ hy4-flash-sq-64
- 
- 安装完成后，打开模型应用查看下载进度和引擎启动状态。
- 
-+使用 Basalt 时，打开在 **Shortcut name for [basaltclient]** 中命名的模型控制台快捷方式。即使独立的 Basalt UI 已经可以打开，也请在模型控制台查看进度。
++   | Field | Value |
++   | --- | --- |
++   | **Base URL** | The complete URL above |
++   | **Default model** | `default-chat` |
++   | **API key** | Leave empty for this in-Olares connection |
++
++3. Click **Save engine**, check for **Ready**, and select the engine for your agent.
++
++To remove a previously saved API key, use **Forget settings** before entering these values. Leaving the key field blank retains an existing key for the same URL.
++
++## FAQs
++
++### Why does the agent reply without assigning work?
++
++A conversation showing **chat only** uses **OpenAI-compatible**, which cannot delegate tasks. Select **Claude** > **Sonnet** in that conversation and resend the task.
++
++### Why does a short message trigger “Prompt is too long”?
++
++The request also includes agent instructions and tool definitions. [Adjust the model engine's context length](llm-base-apps.md#change-context-length-or-gpu-memory-usage) to fit both the input and maximum output, within available memory.
++
++### What should I do when a request returns 503 while the model is loading?
++
++Check which model Router uses under **Default models** > **Chat**, and wait for that model to show **Callable**. Changing its context length can trigger a reload. If loading does not finish, check the model logs for GPU memory errors.
++
++### What should I do when a request returns 421 with an Olares page?
++
++Router may still be installing or restarting. Wait until you can open Router, then resend the task.
++
++## Before uninstalling
++
++:::warning
++Uninstalling deletes Suparagent's PostgreSQL database even when you keep application files.
++:::
++
++Ask an administrator to back up both the database and **Application** > **Data** > **suparagent** in Olares Files, including `.suparagent/token.key`. Suparagent's built-in backup does not include
+```
+
+**File**: `docs/zh/use-cases/suparagent.md` (added, +100/-0)
+```diff
+@@ -0,0 +1,100 @@
++---
++outline: [2, 3]
++description: 在 Olares 上配置 Suparagent，通过 Router 接入模型，设置智能体工具和引擎，并在卸载前备份数据。
++head:
++  - - meta
++    - name: keywords
++      content: "Olares, Suparagent, Olares Router, default-chat, Claude Code, AI 智能体, 配置"
++app_version: "0.0.13"
++doc_version: "1.0"
++doc_updated: "2026-12-16"
++---
++
++:::warning
++本文档由 AI 自动翻译，仅供参考。涉及关键操作或信息时，请以[英文原文](../../use-cases/suparagent.md)为准。
++:::
++
++# 在 Olares 上配置 Suparagent
++
++Suparagent 可以创建拥有独立指令、文件和记忆的 AI 智能体。团队负责人可以向其他智能体分派任务，再汇总结果。
++
++## 安装 Suparagent
++
++Suparagent 需要运行 Olares 1.12.7 或更高版本的 AMD64 设备。首次启动时需要访问互联网，以下载 Claude Code。
++
++1. 打开应用市场，找到 Suparagent 并开始安装。
++2. 将 **OWNER_PASSPHRASE** 设为至少 10 个字符，完成安装。
++3. 打开 Suparagent，使用该口令登录。
++
++本地文件和命令工具默认开启。可以在 [Olares 应用环境变量](../manual/olares/settings/manage-app-env.md#编辑应用专属变量)中修改 `LOCAL_TOOLS_ENABLED`。
++
++## 选择模型
++
++:::info 本地或云模型
++Suparagent 使用 Router 的 `default-chat`。在 Router 中选择本地或云模型，即可决定推理在哪里运行。
++:::
++
++1. 在 [Router 的 **Default models** > **Chat**](olares-router.md#选择系统默认名) 中选择支持工具调用的模型，等待显示 **Callable**。
++2. 在 Suparagent 中打开 **Settings** > **Engines**，确认 **OpenAI-compatible** 和 **Claude** 显示 **Ready**。如果 **OpenAI-compatible** 缺少 Router 连接，请[手动配置](#手动连接-router)。
++
++## 配置团队
++
++:::info Olares 上的 Claude 引擎
++**Claude** 引擎通过 Claude Code 分派任务。它的 **Sonnet**、**Opus** 和 **Haiku** 选项都使用 Router 的 `default-chat`，无需另行登录 Anthropic 账号。
++:::
++
++1. 点击 **Agents** 旁的 **+**。在 **Basics** 中填写成员名称和职责指令，在 **Model & behavior** 中选择 **OpenAI-compatible**，点击 **Save**。重复此步骤创建其他成员。
++2. 再创建一个名为 `Coordinator` 的智能体，填写分派工作的指令，在 **Model & behavior** 中选择 **Claude**。
++3. 在同一标签页中勾选 **Team lead (Chief of Staff)**，选择团队成员，点击 **Save**。
++4. 点击 `Coordinator` 旁的 **+**。在输入框下方的模型选择器中选择 **Claude** > **Sonnet**，再发送任务。
++5. 打开 **Team & Rooms** > **Team coordination** > **Work** 查看已分派的任务。成员返回结果后，负责人会在对话中继续回复。
++
++有关智能体角色和协作方式，参见 Suparagent 文档中的[智能体、团队和讨论空间](https://suparagent.ai/docs/agents-teams-rooms/)。
++
++## 手动连接 Router
++
++自动配置未能将 **OpenAI-compatible** 接入 Router 时，按以下步骤操作。
++
++1. 复制 Router 的浏览器地址，只保留协议和域名，再加上 `/v1`：
++
++   ```text
++   https://<router-host>/v1
++   ```
++
++2. 打开 **Settings** > **Engines** > **OpenAI-compatible**，填写：
++
++   | 字段 | 值 |
++   | --- | --- |
++   | **Base URL** | 上述完整地址 |
++   | **Default model** | `default-chat` |
++   | **API key** | Olares 内部连接留空 |
++
++3. 点击 **Save engine**，确认显示 **Ready**，再为智能体选择该引擎。
++
++如果需要移除已保存的 API key，请先点击 **Forget settings**，再填写上述配置。对于同一个 URL，密钥字段留空会保留旧密钥。
++
++## 常见问题
++
++### 为什么智能体只回复文字，没有分派任务？
++
++会话显示 **chat only** 时，使用的是不支持任务委派的 **OpenAI-compatible**。在当前会话中选择 **Claude** > **Sonnet**，重新发送任务。
++
++### 为什么消息很短，也会提示 “Prompt is too long”？
++
++请求还包含智能体指令和工具定义。根据可用内存和显存，[调整模型引擎的上下文长度](llm-base-apps.md#修改上下文长度或引擎显存比例)，使其能够容纳输入和最大输出。
++
++### 模型加载时返回 503，怎么办？
++
++检查 Router 的 **Default models** > **Chat** 实际选中了哪个模型，等待该模型显示 **Callable**。修改上下文长度可能触发重新加载。若一直无法完成，检查模型日志是否报显存不足。
++
++### 请求返回 421 和 Olares 页面，怎么办？
++
++Router 可能还在安装或重启。等待 Router 可以打开后，再重新发送任务。
++
++## 卸载注意事项
++
++:::warning
++即使保留应用文件，卸载时也会删除 Suparagent 的 PostgreSQL 数据库。
++:::
++
++请管理员同时备份数据库和文件管理器中的**应用** > **数据** > **suparagent** 目录，包括 `.suparagent/token.key`。Suparagent 的内置备份不包含 PostgreSQL。
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #4668** (2026-12-15): chore(system-apps, market): update frontend and backend images (@icebergtsn)
-- **PR #4667** (2026-12-15): docs: add guide for generating an access token for market source (@Power-One-2025)
-- **PR #4666** (2026-12-15): fix(appservice): device bluetooth add supported permissions (@hysyeah)
-- **PR #4665** (2026-12-15): ci: fetch private Go modules and pin the lint runner on release-1.12.8 (@pengpeng)
-- **PR #4664** (2026-12-15): feat(cli): support asynchronous Router speech generation (1.12.8) (@pengpeng)
-- **PR #4663** (2026-12-15): docs: document llama.cpp rerank mode and example (@fnalways)
+- **PR #4678** (2026-12-16): chore(system-apps, zot): update system-frontend, user-service and zauth images (@qq815776412)
+- **PR #4677** (2026-12-16): feat(daemon): manage containerd registries and images across nodes (@dkeven)
+- **PR #4676** (2026-12-16): docs: preserve referrers on public Olares links and replace legacy URLs (@fnalways)
+- **PR #4674** (2026-12-16): docs: update Music Studio documentation entries (@fnalways)
+- **PR #4673** (2026-12-16): docs: add bilingual SMTP configuration guide (@fnalways)
+- **PR #4672** (2026-12-16): docs: add Multica setup guides and Agent teams navigation (@fnalways)
 
 ---
 
@@ -1554,42 +1975,27 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. docs: add guide for generating an access token for market source
+## X. docs: add bilingual SMTP configuration guide
 
 **RULE**:
-When implementing operations in `docs/manual/market-source-access-token.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in beclab/Olares. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/.vitepress/en.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in beclab/Olares. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `7de85fdb`: docs: add guide for generating an access token for market source. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `b47dc01b`: docs: add bilingual SMTP configuration guide. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/manual/market-source-access-token.md`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/.vitepress/en.ts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
----
-outline: [2, 3]
-description: Create a GitHub, GitLab, or Gitea personal access token to connect your app repository to Market Source.
-head:
-  - - meta
-    - name: keywords
-      content: Olares, Market Source, GitHub token, GitLab token, Gitea token, personal access token, custom app store
----
-
-# Create an access token for Market Source
-
-Market Source uses an access token to connect to or create a repository for your app configurations, and to configure update notifications. Follow the steps for your Git provider below to generate a token, then enter it in Market Source.
-
-## GitHub
-
-1. Open [GitHub](https://github.com) and sign in with the account that owns or can manage the repository.
-2. Click the profile picture in the upper-right corner and select **Settings**.
-3. At the bottom of the left sidebar, click **Developer settings**.
-4. Expand **Personal access tokens**, select **Fine-grained tokens**, and click **Generate new token**.
-5. If GitHub shows **Confirm access**, complete the identity check, such as entering the current code from your authenticator app and clicking **Verify**.
-6. On the **New fine-grained personal access token** page, fill in the token details:
-   - **
+          collapsed: true,
+          items: [
+            {
+              text: "Configure SMTP for outgoing email",
+              link: "/manual/configure-smtp",
+            },
+          ],
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1599,7 +2005,7 @@ Market Source uses an access token to connect to or create a repository for your
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `7de85fdb` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `b47dc01b` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

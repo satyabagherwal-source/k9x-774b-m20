@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-16T22:04:24.548Z",
+  "updated_at": "2026-12-16T22:28:54.342Z",
   "stats": {
-    "total_discovered": 19455,
-    "approved_pending_harvest": 18505,
+    "total_discovered": 19474,
+    "approved_pending_harvest": 18523,
     "harvested_count": 0,
-    "rejected_count": 950,
+    "rejected_count": 951,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 18468,
+      "COMMUNITY_AND_EXPERT": 18487,
       "OFFICIAL_DOCUMENTATION": 564,
       "STANDARDS_AND_SPECIFICATIONS": 238,
       "ENGINEERING_BLOGS": 11,
@@ -421390,6 +421390,417 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/wasm-bindgen-wasm-pack-learnings.md",
         "fileName": "wasm-bindgen-wasm-pack-learnings.md"
+      }
+    },
+    "SRC-2A17732473F8": {
+      "id": "SRC-2A17732473F8",
+      "url": "https://myaccount.google.com/security",
+      "title": "https://myaccount.google.com/security",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-16T22:28:49.874Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/beclab-olares-learnings.md",
+        "fileName": "beclab-olares-learnings.md"
+      }
+    },
+    "SRC-C34D601BDA63": {
+      "id": "SRC-C34D601BDA63",
+      "url": "https://support.google.com/accounts/answer/185833?hl=en",
+      "title": "https://support.google.com/accounts/answer/185833?hl=en",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-16T22:28:50.090Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/beclab-olares-learnings.md",
+        "fileName": "beclab-olares-learnings.md"
+      }
+    },
+    "SRC-C3BFB69F53E0": {
+      "id": "SRC-C3BFB69F53E0",
+      "url": "https://multica.ai/docs/workspaces",
+      "title": "https://multica.ai/docs/workspaces",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-16T22:28:50.269Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/beclab-olares-learnings.md",
+        "fileName": "beclab-olares-learnings.md"
+      }
+    },
+    "SRC-017EFBDD7FF2": {
+      "id": "SRC-017EFBDD7FF2",
+      "url": "https://multica.ai/docs/install-agent-runtime",
+      "title": "https://multica.ai/docs/install-agent-runtime",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-16T22:28:50.410Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/beclab-olares-learnings.md",
+        "fileName": "beclab-olares-learnings.md"
+      }
+    },
+    "SRC-2C6ADA83857E": {
+      "id": "SRC-2C6ADA83857E",
+      "url": "https://code.claude.com/docs/en/authentication",
+      "title": "https://code.claude.com/docs/en/authentication",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-16T22:28:50.561Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/beclab-olares-learnings.md",
+        "fileName": "beclab-olares-learnings.md"
+      }
+    },
+    "SRC-5CD061E5095E": {
+      "id": "SRC-5CD061E5095E",
+      "url": "https://code.claude.com/docs/en/llm-gateway-connect",
+      "title": "https://code.claude.com/docs/en/llm-gateway-connect",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-16T22:28:50.707Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/beclab-olares-learnings.md",
+        "fileName": "beclab-olares-learnings.md"
+      }
+    },
+    "SRC-4D15EE05F7FD": {
+      "id": "SRC-4D15EE05F7FD",
+      "url": "https://developers.openai.com/codex/auth",
+      "title": "https://developers.openai.com/codex/auth",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-16T22:28:50.848Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/beclab-olares-learnings.md",
+        "fileName": "beclab-olares-learnings.md"
+      }
+    },
+    "SRC-48ED860467C8": {
+      "id": "SRC-48ED860467C8",
+      "url": "https://developers.openai.com/codex/config-advanced",
+      "title": "https://developers.openai.com/codex/config-advanced",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-16T22:28:51.027Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/beclab-olares-learnings.md",
+        "fileName": "beclab-olares-learnings.md"
+      }
+    },
+    "SRC-EF763C04CF09": {
+      "id": "SRC-EF763C04CF09",
+      "url": "https://raw.githubusercontent.com/multica-ai/multica/main/scripts/install.sh",
+      "title": "https://raw.githubusercontent.com/multica-ai/multica/main/scripts/install.sh",
+      "status": "REJECTED_BINARY_EXECUTABLE_REJECTED",
+      "rejection_reasons": [
+        "BINARY_EXECUTABLE_REJECTED"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-16T22:28:51.162Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/beclab-olares-learnings.md",
+        "fileName": "beclab-olares-learnings.md"
+      }
+    },
+    "SRC-A802F1C61E27": {
+      "id": "SRC-A802F1C61E27",
+      "url": "https://multica.ai/docs/cli",
+      "title": "https://multica.ai/docs/cli",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-16T22:28:51.316Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/beclab-olares-learnings.md",
+        "fileName": "beclab-olares-learnings.md"
+      }
+    },
+    "SRC-ED007EFBEF35": {
+      "id": "SRC-ED007EFBEF35",
+      "url": "https://web.example.com/",
+      "title": "https://web.example.com/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-16T22:28:51.459Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/beclab-olares-learnings.md",
+        "fileName": "beclab-olares-learnings.md"
+      }
+    },
+    "SRC-BA956F5DA7FB": {
+      "id": "SRC-BA956F5DA7FB",
+      "url": "https://multica.ai/docs/auth-tokens",
+      "title": "https://multica.ai/docs/auth-tokens",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-16T22:28:51.676Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/beclab-olares-learnings.md",
+        "fileName": "beclab-olares-learnings.md"
+      }
+    },
+    "SRC-55F2040AD50B": {
+      "id": "SRC-55F2040AD50B",
+      "url": "https://multica.ai/docs/agents-create",
+      "title": "https://multica.ai/docs/agents-create",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-16T22:28:51.829Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/beclab-olares-learnings.md",
+        "fileName": "beclab-olares-learnings.md"
+      }
+    },
+    "SRC-271E47BCF7CE": {
+      "id": "SRC-271E47BCF7CE",
+      "url": "https://multica.ai/docs/daemon-runtimes",
+      "title": "https://multica.ai/docs/daemon-runtimes",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-16T22:28:52.000Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/beclab-olares-learnings.md",
+        "fileName": "beclab-olares-learnings.md"
+      }
+    },
+    "SRC-0927701504B8": {
+      "id": "SRC-0927701504B8",
+      "url": "https://suparagent.ai/docs/agents-teams-rooms",
+      "title": "https://suparagent.ai/docs/agents-teams-rooms",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-16T22:28:52.138Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/beclab-olares-learnings.md",
+        "fileName": "beclab-olares-learnings.md"
+      }
+    },
+    "SRC-84D4ECE8E8CF": {
+      "id": "SRC-84D4ECE8E8CF",
+      "url": "https://github.com/milvus-io/milvus/pull/56279",
+      "title": "https://github.com/milvus-io/milvus/pull/56279",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-16T22:28:53.839Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/milvus-io-milvus-learnings.md",
+        "fileName": "milvus-io-milvus-learnings.md"
+      }
+    },
+    "SRC-0A972749BA5E": {
+      "id": "SRC-0A972749BA5E",
+      "url": "https://github.com/milvus-io/milvus/pull/56372",
+      "title": "https://github.com/milvus-io/milvus/pull/56372",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-16T22:28:54.044Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/milvus-io-milvus-learnings.md",
+        "fileName": "milvus-io-milvus-learnings.md"
+      }
+    },
+    "SRC-6F2CC750B9A4": {
+      "id": "SRC-6F2CC750B9A4",
+      "url": "https://github.com/milvus-io/milvus/pull/56954",
+      "title": "https://github.com/milvus-io/milvus/pull/56954",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-16T22:28:54.180Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/milvus-io-milvus-learnings.md",
+        "fileName": "milvus-io-milvus-learnings.md"
+      }
+    },
+    "SRC-C598000D723C": {
+      "id": "SRC-C598000D723C",
+      "url": "https://github.com/milvus-io/milvus/pull/56969",
+      "title": "https://github.com/milvus-io/milvus/pull/56969",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-16T22:28:54.342Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/milvus-io-milvus-learnings.md",
+        "fileName": "milvus-io-milvus-learnings.md"
       }
     }
   }

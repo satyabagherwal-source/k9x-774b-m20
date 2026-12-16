@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261214-XOFG",
-    "timestamp": "2026-12-14T22:41:49.036Z",
-    "repository": "mitmproxy/mitmproxy",
-    "learningId": "learn-github-mitmproxy-mitmproxy",
-    "contentHash": "0c2a6b06b38b5b80258215eb7559b57187e42fc2ee5120595bb0781fd7b6e4c0",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261214-G0FG",
-    "timestamp": "2026-12-14T22:56:04.396Z",
-    "repository": "clastix/kamaji",
-    "learningId": "learn-github-clastix-kamaji",
-    "contentHash": "a5f876e11b3b8206b064b9a3679bdd7b6128c4bf865711b6fef62aa023aad199",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261214-G2C7",
-    "timestamp": "2026-12-14T22:56:06.871Z",
-    "repository": "aleo-labs-protocol/snarkOS",
-    "learningId": "learn-github-aleo-labs-protocol-snarkos",
-    "contentHash": "9a11ef2e716ec09c0555301d3d49291b676fffdbaee0f8dbf63c1a3cdf6c7ec4",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261214-G71X",
     "timestamp": "2026-12-14T22:56:12.981Z",
     "repository": "NucleoidAI/Nucleoid",
@@ -7492,6 +7447,51 @@
     "contentHash": "24dfe8e4970bed10e885df5ab20177bf26e7d74763c9d94947cdcce6ddc8f9d8",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261216-C8QP",
+    "timestamp": "2026-12-16T22:28:29.377Z",
+    "repository": "divagr1925/Qwen3.5-4B-Qwenputer",
+    "learningId": "learn-huggingface-divagr1925-qwen3-5-4b-qwenputer",
+    "contentHash": "5f588fb90773347b8585f3ceed159549d5d3a99312140f17ab299241ae5cb8c5",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261216-CG2S",
+    "timestamp": "2026-12-16T22:28:38.884Z",
+    "repository": "beclab/Olares",
+    "learningId": "learn-github-beclab-olares",
+    "contentHash": "8ba5be45930b0ea1386edc24c7472e3965f71169d015b69d20b06c055f83c810",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261216-CKLH",
+    "timestamp": "2026-12-16T22:28:44.741Z",
+    "repository": "milvus-io/milvus",
+    "learningId": "learn-github-milvus-io-milvus",
+    "contentHash": "6ca53f1d3f4b24591b4cd91cf0914e5b9d7770487c0a77a4dbbe6f23d160fb70",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

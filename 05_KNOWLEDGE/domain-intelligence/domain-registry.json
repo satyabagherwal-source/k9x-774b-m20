@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-16T22:18:13.322Z",
+  "last_updated": "2026-12-16T22:28:55.068Z",
   "total_records": 4241,
   "domains": {
     "A": {
@@ -11268,8 +11268,8 @@
       "title": "Technical Construction Intelligence: milvus-io/milvus Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-milvus-io-milvus-technical-construction-intelligence-milvus-io-milvus-core-invar.md",
       "repository": "milvus-io/milvus",
-      "content_hash": "ecd535ba032efc01d670d78cb67d1518e2c993a57b261af74aeacb0a9db5dfa4",
-      "created_at": "2026-12-15T16:36:18.716Z"
+      "content_hash": "4fada0adfed5e2166e2e03cf9c286db5398151f403d8559057a159ce1ab92e6e",
+      "created_at": "2026-12-16T22:28:45.429Z"
     },
     "DOM-D-E7346FF5": {
       "record_id": "DOM-D-E7346FF5",
@@ -11328,8 +11328,8 @@
       "title": "Technical Construction Intelligence: milvus-io-milvus-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-milvus-io-milvus-learnings-technical-construction-intelligence-milvus-io-milvus-.md",
       "repository": "milvus-io-milvus-learnings",
-      "content_hash": "74cbc172f8b58e85b8f8fc875f1a655487e4e8934e288df01891bcb169148450",
-      "created_at": "2026-12-12T13:58:00.202Z"
+      "content_hash": "014041c18e942dd6efbf7c58ff00bd962a23fc0a45748983b770a1784a9532cb",
+      "created_at": "2026-12-16T22:28:55.068Z"
     },
     "domain_intelligence-research-knowledge-intelligence-akatz-ai-minimax-h3-character-swap-lora-core-inv": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-akatz-ai-minimax-h3-character-swap-lora-core-inv",
@@ -16625,8 +16625,8 @@
       "title": "Technical Construction Intelligence: beclab/Olares Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-beclab-olares-technical-construction-intelligence-beclab-olares-core-invariants.md",
       "repository": "beclab/Olares",
-      "content_hash": "f770ed7455e0a275dae73169969603495c1f5c289b9562768b25739136cdb214",
-      "created_at": "2026-12-14T16:50:56.155Z"
+      "content_hash": "b1986229c51b242300497948b8c568fe938135f5b2dab707cf9782250b843556",
+      "created_at": "2026-12-16T22:28:39.534Z"
     },
     "DOM-D-01385688": {
       "record_id": "DOM-D-01385688",
@@ -16685,8 +16685,8 @@
       "title": "Technical Construction Intelligence: beclab-olares-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-beclab-olares-learnings-technical-construction-intelligence-beclab-olares-learni.md",
       "repository": "beclab-olares-learnings",
-      "content_hash": "1620e8edc0ee627ec62673cee98573f0b2541a1ed81ad575ee866d76529c45c6",
-      "created_at": "2026-12-11T20:04:29.174Z"
+      "content_hash": "c42173003371e2ff6dd9c09db94f0b16eb476d449d65a1a9e8fe57a73cd051c7",
+      "created_at": "2026-12-16T22:28:52.887Z"
     },
     "domain_intelligence-research-knowledge-intelligence-sentence-transformers-all-mpnet-base-v2-core-inv": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-sentence-transformers-all-mpnet-base-v2-core-inv",
@@ -26580,8 +26580,8 @@
       "title": "Research & Knowledge Intelligence: divagr1925/Qwen3.5-4B-Qwenputer Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-divagr1925-qwen3-5-4b-qwenputer-research-knowledge-intelligence-divagr1925-qw.md",
       "repository": "divagr1925/Qwen3.5-4B-Qwenputer",
-      "content_hash": "afd4ef8ef7efa7381361cc692e5231be4ca2a173c51f384096d610e0eab55e3f",
-      "created_at": "2026-12-08T18:47:12.586Z"
+      "content_hash": "11b587a9e3f1eb32aa192fd4d0a94032cfa2a302ebc39fb787cb048db7cb8f8f",
+      "created_at": "2026-12-16T22:28:29.759Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-divagr1925-qwen3-5-4b-qwenputer-learnings-cor": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-divagr1925-qwen3-5-4b-qwenputer-learnings-cor",
@@ -26589,8 +26589,8 @@
       "title": "Research & Knowledge Intelligence: hf-divagr1925-qwen3.5-4b-qwenputer-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-divagr1925-qwen3-5-4b-qwenputer-learnings-research-knowledge-intelligence-hf-.md",
       "repository": "hf-divagr1925-qwen3.5-4b-qwenputer-learnings",
-      "content_hash": "72f328d0860cee969b18f4798a151e9fd6772e17520456d6fd4432cfb73f41f8",
-      "created_at": "2026-12-08T18:47:31.351Z"
+      "content_hash": "0a5afb2df719ae2e5126da6797353fbeda0353722b86c5521661592142afbf25",
+      "created_at": "2026-12-16T22:28:49.186Z"
     },
     "domain_intelligence-technical-construction-intelligence-fb55-htmlparser2-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-fb55-htmlparser2-core-invariants",

@@ -4,24 +4,24 @@
 {
   "source_repository": "milvus-io/milvus",
   "source_url": "https://github.com/milvus-io/milvus",
-  "source_version": "6fd9b847",
+  "source_version": "e361b9e9",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-15T16:36:18.399Z",
+  "timestamp": "2026-12-16T22:28:45.099Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-milvus-io-milvus",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [milvus-io/milvus](https://github.com/milvus-io/milvus) (Revision: `6fd9b847`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-15T16:36:18.399Z`  
+> **Provenance**: Harvested from [milvus-io/milvus](https://github.com/milvus-io/milvus) (Revision: `e361b9e9`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-16T22:28:45.099Z`  
 > **Learning ID**: `learn-github-milvus-io-milvus`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), J (Search & Distribution Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 70%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), B (Product Intelligence), L (Deployment & Operations Intelligence), F (Design Intelligence)
+- **Confidence Rating**: 60%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from milvus-io/milvus:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/milvus-io-milvus-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/milvus-io/milvus](https://github.com/milvus-io/milvus))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-15T16:36:16.346Z  
+> **Harvest Timestamp**: 2026-12-16T22:28:43.254Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Milvus is a high-performance, cloud-native vector database built for scalable vector ANN search
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 46878 stars
+- **Stars / Engagement**: 46890 stars
 
 ---
 
@@ -1344,17 +1344,14 @@ func IsReplicationRemovedByAlterReplicateConfigMessage(msg message.ImmutableMess
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #56939** (2026-12-15): **enhance: share the S3 CRT queue size across Go FFI and native storage**
-  *Symptoms*: issue: #56883  ## Summary  Follow-up to #56543. Related to #56883. The default changes are tracked separately in #56882.  The filesystem cache key includes `fs.s3.crt_queue_sizes`. When an operator set a non-default value, native storage used it while Go FFI fell back to the storage library default. Otherwise identical requests could open two filesystem instances.  - Register `minio.crt_queue_sizes` once in `InitStorageRuntime` before Milvus starts its components. Changing the value requires a restart. - Pass the startup value to packed I/O and filesystem metrics. External tables inherit it through the existing native mapping. - Preserve explicit C++ overrides and log successful initialization after all storage settings have been applied.  ## Validation  - Ran `make static-check`, `clang-format-15 --dry-run --Werror` on both changed C++ files, and `git diff --check`. - Ran 33 targeted Go tests with the race detector across initcore, storagev2, packed storage and paramtable. The startup test verifies that both Go and C++ retain the configured value of 375 after concurrent initialization and a subsequent configuration change. - Used a temporary MinIO instance to write a stats file, commit a manifest, read index metadata asynchronously and query metrics. With an explicit HTTP endpoint and queue size 250, each test process reported one matching filesystem cache entry.  Local checks ran on macOS with selected native objects rebuilt from source. Full cluster E2E r
-  **Post-Mortem & Fix Analysis**:
-  > @jiaqizho Please associate the related issue to the body of your Pull Request.  (eg. "issue: #<xyz>") 
-  > [ci-v2-notice] Notice: New ci-v2 system is enabled for this PR.  To rerun ci-v2 checks, comment with: - /ci-rerun-code-check  // for ci-v2/code-check - /ci-rerun-code-check-macos  // for Code Checker MacOS (GitHub Actions) - /ci-rerun-build  // for ci-v2/build - /ci-rerun-build-all  // for ci-v2/build-all (multi-arch builds) - /ci-rerun-buildenv  // for ci-v2/build-env (build milvus-env builder images; update .env after the new tag is ready) - /ci-rerun-ut-integration  // for ci-v2/ut-integration, will rerun ci-v2/build - /ci-rerun-ut-go  // for ci-v2/ut-go, will rerun ci-v2/build - /ci-rerun-ut-cpp  // for ci-v2/ut-cpp - /ci-rerun-ut  // for all ci-v2/ut-integration, ci-v2/ut-go, ci-v2/ut-cpp, will rerun ci-v2/build - /ci-rerun-e2e-default  // for ci-v2/e2e-default - /ci-rerun-e2e-pulsar-wp  // for ci-v2/e2e-pulsar-wp (GCP branch-equivalent Pulsar + Woodpecker Python E2E) - /ci-rerun-e2e-amd  // for ci-v2/e2e-amd (e2e pool dispatcher) - /ci-rerun-e2e-dist-wp  // for ci-v2/e2e-dist-wp 
+- **Issue #57001** (2026-12-16): **test: fix datacoord test compile errors after GenericCatalog migration**
+  *Symptoms*: ## Summary  Fix two test compilation errors on `master` introduced when [#56279](https://github.com/milvus-io/milvus/pull/56279) (`GenericCatalog` migration) merged concurrently with [#56372](https://github.com/milvus-io/milvus/pull/56372) and [#56954](https://github.com/milvus-io/milvus/pull/56954):  - `internal/datacoord/meta/dataview_pkready_test.go`: remove the extra third argument from `datacoord.NewCatalog(NewMetaMemoryKV(), "")`. - `internal/datacoord/services_test.go`: replace removed `m.Catalog.ListSegments(ctx, 100)` with `metastore.ListSegments(ctx, m.Catalog, 100, "")`.  ## Validation  - Cloud `milvus-dev-cli go-ut` on `./internal/datacoord/meta` and `./internal/datacoord` passed with these two fixes applied.
 
-- **Issue #56934** (2026-12-15): **fix: [3.0] use point quota lookup in import disk quota checks**
-  *Symptoms*: pr: #56932 issue: #56931  ## Summary  Backport of #56932 to `3.0`, adapted to `3.0`'s `Meta.SegMu` + `Segments` / `Coll2Segments` layout (since `metacache` and `collectionQuotaCache` are not on `3.0`).  `CheckDiskQuota` and `CheckImportV3DiskQuota` previously called `Meta.GetQuotaInfo()` on every import planning pass, allocating per-collection and per-partition maps and resetting/recomputing four Prometheus gauge vectors across all collections just to read `TotalBinlogSize` and a single collection's binlog usage.  ## Changes  - **Short-circuit unlimited quotas & single-collection fast path** (`internal/datacoord/bulkimport/util.go`):   - Consolidate V2/V3 disk quota checks into `checkImportDiskQuota`.   - Short-circuit immediately (returning `requestSize` to preserve `RequestedDiskSize` tracking) when both `DiskQuota` and `DiskQuotaPerCollection` are unlimited (`-1` / `math.MaxFloat64`).   - Use `Meta.GetCollectionDiskQuotaUsage(colID)` when only `DiskQuotaPerCollection` is finite. - **Zero-allocation quota usage readers** (`internal/datacoord/meta/meta.go`):   - Add value struct `DiskQuotaUsage{TotalBytes, CollectionBytes int64}`.   - Add `Meta.GetDiskQuotaUsage(collectionID)` to compute cluster-wide and single-collection quota binlog bytes under `m.SegMu.RLock()` with zero heap allocations and without resetting Prometheus gauges.   - Add `Meta.GetCollectionDiskQuotaUsage(collectionID)` to scan only `m.Segments.SecondaryIndexes.Coll2Segments[collectionID]` with zero heap all
+- **Issue #56970** (2026-12-16): **[automated] Bump milvus version to v3.0.8**
+  *Symptoms*: Bump milvus version to v3.0.8 on 3.0 Signed-off-by: sre-ci-robot <sre-ci-robot@users.noreply.github.com>  Validation: - exactly six release files changed - deployment and standalone embed CPU image tags validated - GPU image tag validated - git diff --check  pr: #56969 Merge the referenced master PR first.
   **Post-Mortem & Fix Analysis**:
   > [ci-v2-notice] Notice: ci-v2 system is enabled for this PR (3.0 branch).  To rerun ci-v2 checks, comment with: - /ci-rerun-code-check-macos  // for Code Checker MacOS (GitHub Actions) - /ci-rerun-build-ut-cov  // for ci-v2/build-ut-cov (build + unit tests) - /ci-rerun-e2e-amd  // for ci-v2/e2e-amd (e2e tests) - /ci-rerun-e2e-dist-wp  // for ci-v2/e2e-dist-wp (Tencent distributed woodpecker-service boundary) - /ci-rerun-gosdk  // for ci-v2/go-sdk (Go SDK E2E tests) - /ci-rerun-gosdk-std  // for ci-v2/go-sdk-std (Go SDK E2E, standalone) - /ci-rerun-gosdk-dist-wp // for ci-v2/go-sdk-dist-wp (distributed + Woodpecker service)  If you have any questions or requests, please contact @zhikunyao. 
-  > [INFO] PR Label Summary by Default [FAILED] PR #56932 not merged - Title: fix: use point quota lookup in import disk quota checks - Status: OPEN - Link: https://github.com/milvus-io/milvus/pull/56932   [WARNING] Milestone not set - PR: #56934 - Title: fix: [3.0] use point quota lookup in import disk quota checks Please set a milestone for better release tracking  You can set milestone by commenting:   /set-milestone <milestone-name> Example:   /set-milestone 2.5.0  Use /refresh-label to update related check and label manually
+  > [INFO] PR Label Summary by Default [FAILED] PR #56969 not merged - Title: [automated] Bump milvus version to v3.0.8 - Status: OPEN - Link: https://github.com/milvus-io/milvus/pull/56969   [WARNING] Milestone not set - PR: #56970 - Title: [automated] Bump milvus version to v3.0.8 Please set a milestone for better release tracking  You can set milestone by commenting:   /set-milestone <milestone-name> Example:   /set-milestone 2.5.0  Use /refresh-label to update related check and label manually
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1371,1822 +1368,655 @@ func IsReplicationRemovedByAlterReplicateConfigMessage(msg message.ImmutableMess
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `1400729b` (2026-12-14)
-**Commit Message**: fix: preserve valid Go Aliyun STS cache with cooldown and classify transient STS/IO errors as retryable (#56873)
+### Incident Patch 1: `925c1c14` (2026-12-16)
+**Commit Message**: fix: Drop stale counts on column replacement (#56954)
 
-issue: #56872
+issue: #56863
 
-## Summary
+## Why
 
-Fixes StreamingNode panics triggered when Aliyun STS throttles
-`AssumeRoleWithOIDC` (`HTTP 400 Throttling.User`) during the pre-expiry
-credential refresh window on the Go object storage path
-(`RemoteChunkManager` -> `BulkPackWriterV3.loadPriorPkStats` ->
-`SyncTask.Run`).
+A Storage V3 delta can replace an all-null vector column without
+supplying `writeStats`. The manifest then points to new files, but
+DataCoord still subtracts the old null count from the segment row count.
+It can finish an index task locally with zero files even when the
+replacement contains enough vectors to build an index.
 
-### Changes
+## What changed
 
-1. **`pkg/objectstorage/aliyun/aliyun.go`** (aligned with
-`pkg/objectstorage/huawei/huawei.go` / PR #48046):
-- Share a process-wide singleton `CredentialProvider` per OIDC config
-tuple (preserving static env AK/SK precedence and non-OIDC
-`credentials-go` fallback).
-- Call Aliyun STS `AssumeRoleWithOIDC` directly with bounded HTTP
-timeouts (10s total / 5s dial, TLS handshake, and response headers),
-parse and validate `Expiration`, refresh within a 3-minute grace period,
-retain still-valid cached credentials on refresh failure, and apply 30s
-(valid cache) / 5s (empty or expired) post-request cooldowns.
-- Make `IsExpired()` zero-I/O (`return true`) so `minio-go`'s
-`Credentials.Get()` delegates to `Retrieve()`'s fast in-memory cache
-path, eliminating 2x STS amplifica
+Add a catalog update operator that clears the old counts for the columns
+selected for replacement after replay checks. Publish the change with
+the manifest pointer only when the writer omitted measurements.
 
-**File**: `internal/flushcommon/syncmgr/pack_writer_v3_helpers_test.go` (modified, +11/-0)
+- Remove the affected `NullCounts` and `ValidElementCounts` entries. A
+missing null count allows the existing worker check for ordinary
+nullable vectors on eligible segments.
+- Preserve counts for replayed and untouched columns. Keep explicit zero
+counts supplied by measured writes.
+
+This change applies to new replacements. It leaves previously published
+segments and unreported byte and file totals unchanged.
+
+## Verification
+
+- Passed focused Go tests in `internal/datacoord`,
+`internal/datacoord/index`, and `internal/datacoord/backfillstats` on
+master.
+- The new 
+
+**File**: `docs/design-docs/design_docs/20260915-backfill-delta-manifest-commit.md` (modified, +6/-0)
 ```diff
-@@ -42,6 +42,17 @@ func TestClassifyStorageV3Err(t *testing.T) {
- 		require.ErrorIs(t, out, merr.ErrIoTooManyRequests)
- 		assert.True(t, retry.IsRecoverable(out))
- 	})
-+	t.Run("wrapped STS throttling and unavailability from MultiRead stay retryable", func(t *testing.T) {
-+		throttled := merr.Wrapf(merr.WrapErrIoTooManyRequests("aliyun-sts", errors.New("Throttling.User")), "failed to read _stats/bloom_filter.100/1")
-+		out := classifyStorageV3Err(throttled)
-+		require.ErrorIs(t, out, merr.ErrIoTooManyRequests)
-+		assert.True(t, retry.IsRecoverable(out))
+@@ -422,6 +422,12 @@ existing shared group. A retry after publication must match the files and
+ statistics already installed. Unversioned results use the legacy commit
+ path. Writers producing V2 or prebuilt V3 results cannot opt into version 1.
+ 
++For a V3 delta without `writeStats`, DataCoord removes the old null and
++valid-element counts for columns actually replaced when it publishes the new
++manifest. Replayed operations keep their counts. An unknown null count lets
++the index worker check ordinary nullable vectors if the segment is large
++enough. This does not recompute the segment's byte or file totals.
 +
-+		unavail := merr.Wrapf(merr.WrapErrServiceUnavailableMsg("aliyun STS temporarily unavailable"), "failed to read _stats/bloom_filter.100/2")
-+		out = classifyStorageV3Err(unavail)
-+		require.ErrorIs(t, out, merr.ErrServiceUnavailable)
-+		assert.True(t, retry.IsRecoverable(out))
-+	})
- 	t.Run("post-commit marker survives classification", func(t *testing.T) {
- 		out := classifyStorageV3Err(retry.Unrecoverable(packed.ErrLoonTransient))
- 		require.ErrorIs(t, out, packed.ErrLoonTransient)
+ A measured result may rebase after L0 deletes, index publication, or another
+ change that leaves its target column groups identical to those in the source
+ revision. DataCoord reads both manifests when needed and checks the complete
 ```
 
-**File**: `internal/util/importutilv2/common/error_class.go` (modified, +1/-1)
+**File**: `internal/datacoord/meta/segment_manifest_commit.go` (modified, +18/-0)
 ```diff
-@@ -67,7 +67,7 @@ func IsTypedIOErr(err error) bool {
- // Re-verify both when either dependency is bumped; TestWrapDecodeErr covers the
- // wrapping semantics but cannot detect a dependency that stops wrapping.
- func WrapDecodeErr(err error, what string) error {
--	if IsTypedIOErr(err) {
-+	if IsTypedIOErr(err) || errors.Is(err, merr.ErrServiceUnavailable) {
- 		return merr.Wrap(err, what)
- 	}
- 	return merr.WrapErrImportFailedMsg("%s, err=%v", what, err)
-```
-
-**File**: `internal/util/importutilv2/common/error_class_test.go` (modified, +10/-0)
-```diff
-@@ -51,6 +51,16 @@ func TestWrapDecodeErr(t *testing.T) {
- 		assert.Equal(t, merr.Code(merr.ErrIoTooManyRequests), merr.Code(got))
- 	})
- 
-+	t.Run("keeps ErrServiceUnavailable for transient 5xx or STS faults", func(t *testing.T) {
-+		cause := errors.Wrap(merr.WrapErrServiceUnavailableMsg("aliyun STS network error: timeout"), "parquet: could not read footer")
-+		got := WrapDecodeErr(cause, "read parquet footer failed")
-+
-+		assert.Equal(t, merr.Code(merr.ErrServiceUnavailable), merr.Code(got))
-+		assert.NotEqual(t, merr.Code(merr.ErrImportFailed), merr.Code(got))
-+		assert.True(t, merr.IsRetryableErr(got))
-+		assert.False(t, IsTerminalImportV3Err(got))
-+	})
-+
- 	t.Run("a real decode failure stays input", func(t *testing.T) {
- 		got := WrapDecodeErr(errors.New("parquet: invalid magic"), "read parquet footer failed")
- 
-```
-
-**File**: `pkg/objectstorage/aliyun/aliyun.go` (modified, +541/-34)
-```diff
-@@ -2,18 +2,95 @@ package aliyun
- 
- import (
- 	"context"
-+	"crypto/rand"
-+	"encoding/hex"
-+	"encoding/json"
-+	"fmt"
-+	"io"
-+	"net"
-+	"net/http"
-+	"net/url"
-+	"os"
-+	"strings"
-+	"sync"
-+	"sync/atomic"
-+	"syscall"
-+	"time"
- 
- 	"github.com/aliyun/credentials-go/credentials" // >= v1.2.6
- 	"github.com/cockroachdb/errors"
- 	"github.com/minio/minio-go/v7"
- 	minioCred "github.com/minio/minio-go/v7/pkg/credentials"
- 
- 	"github.com/milvus-io/milvus/pkg/v3/mlog"
-+	"github.com/milvus-io/milvus/pkg/v3/util/merr"
- )
- 
- const (
- 	OSSAddressFeatureString = "aliyuncs.com"
- 	OSSDefaultAddress       = "oss.aliyuncs.com"
-+
-+	defaultSTSEndpoint     = "https://sts.aliyuncs.com"
-+	defaultRoleSessionName = "defaultSessionName"
-+	maxSTSResponseBytes    = 1 << 20 // 1 MiB
-+
-+	reloadCooldownNormal  = 30 * time.Second // cooldown when valid credentials still exist
-+	reloadCooldownUrgent  = 5 * time.Second  // cooldown when credentials are empty or expired
-+	expirationGracePeriod = 3 * time.Minute  // refresh before expiration, matching C++ and Huawei layers
-+	stsRequestTimeout     = 10 * time.Second
-+	stsConnectTimeout     = 5 * time.Second
-+
-+	envAccessKeyID       = "ALIBABA_CLOUD_ACCESS_KEY_ID"
-+	envAccessKeyIDLegacy = "ALIBABA_CLOUD_ACCESS_KEY_Id"
-+	envAccessKeySecret   = "ALIBABA_CLOUD_ACCESS_KEY_SECRET"
-+	envRoleArn           = "ALIBABA_CLOUD_ROLE_ARN"
-+	envOIDCProviderArn   = "ALIBABA_CLOUD_OIDC_PROVIDER_ARN"
-+	envOIDCTokenFile     = "ALIBABA_CLOUD_OIDC_TOKEN_FILE"
-+	envRoleSessionName   = "ALIBABA_CLOUD_ROLE_SESSION_NAME"
-+	envSTSEndpoint       = "ALIBABA_CLOUD_STS_ENDPOINT"
-+)
-+
-+type oidcConfig struct {
-+	roleArn         string
-+	oidcProviderArn string
-+	oidcTokenFile   string
-+	roleSessionName string
-+	endpoint        string
-+}
-+
-+type stsAPIError struct {
-+	StatusCode int
-+	Code       string
-+	Message    string
-+	RequestID  string
-+}
-+
-+func (e *stsAPIError) Error() string {
-+	if e.Code != "" {
-+		return fmt.Sprintf("aliyun STS error: httpStatus=%d code=%s requestId=%s message=%s",
-+			e.StatusCode, e.Code, e.RequestID, e.Message)
-+	}
-+	return fmt.Sprintf("aliyun STS error: httpStatus=%d message=%s", e.StatusCode, e.Message)
-+}
-+
-+type oidcSTSResponse struct {
-+	Credentials *struct {
-+		AccessKeyID     string `json:"AccessKeyId"`
-+		AccessKeySecret string `json:"AccessKeySecret"`
-+		SecurityToken   string `json:"SecurityToken"`
-+		Expiration      string `json:"Expiration"`
-+	} `json:"Credentials"`
-+}
-+
-+type stsErrorBody struct {
-+	Code      string `json:"Code"`
-+	Message   string `json:"Message"`
-+	RequestID string `json:"RequestId"`
-+}
-+
-+var (
-+	globalOIDCProvidersMu sync.Mutex
-+	globalOIDCProviders   = make(map[oidcConfig]*CredentialProvider)
- )
- 
- // NewMinioClient returns a minio.Client which is compatible for aliyun OSS
-@@ -42,61 +119,491 @@ type Credential interface {
- 	credentials.Credential
+@@ -749,6 +749,24 @@ func droppedColumnFieldIDs(columns []string) []int64 {
+ 	return out
  }
  
--// CredentialProvider implements "github.com/minio/minio-go/v7/pkg/credentials".Provider
--// also implements transport
-+// CredentialProvider implements "github.com/minio/minio-go/v7/pkg/credentials".Provider.
-+// For OIDC RRSA (ALIBABA_CLOUD_ROLE_ARN + ALIBABA_CLOUD_OIDC_PROVIDER_ARN +
-+// ALIBABA_CLOUD_OIDC_TOKEN_FILE), it calls Aliyun STS AssumeRoleWithOIDC directly
-+// with bounded timeouts, process-wide singleton sharing, valid-cache preservation
-+// during the pre-expiry refresh window, failure cooldowns, and typed merr errors.
-+// For other Aliyun credential sources (env AK/SK, profile, ECS RAM role), it
-+// delegates to aliyun/credentials-go without IsExpired() double-hitting STS.
- type CredentialProvider struct {
--	// aliyunCreds doesn't provide a way to get the expire time, so we use the cache to check if it's expired
--	// when aliyunCreds.GetAccessKeyId is different from the cache, we know it's expired
- 	akCache     string
- 	aliyunCreds Credential
-+
-+	oidc *oidcConfig
-+
-+	refreshMu            sync.Mutex
-+	credentials          minioCred.Value
-+	expiration           time.Time
-+	forceRefresh         bool
-+	lastReloadFailed     bool
-+	lastFailedReloadTime time.Time
-+	lastError            error
-+	stsSuccessCount      atomic.Int64
-+	stsFailureCount      atomic.Int64
-+
-+	nowFunc    func() time.Time
-+	httpClient *http.Client
-+}
-+
-+func resolveOIDCConfigFromEnv() (*oidcConfig, bool) {
-+	// Follow aliyun/credentials-go provider chain precedence: static env AK/SK takes priority over OIDC.
-+	ak := os.Getenv(envAccessKeyID)
-+	if ak == "" {
-+		ak = os.Getenv(envAccessKeyIDLegacy)
-+	}
-+	if ak != "" && os.Getenv(envAccessKeySecret) != "" {
-+		return nil, false
-+	}
-+
-+	roleArn, ok1 := os.LookupEnv(envRoleArn)
-+	providerArn, ok2 := os.LookupEnv(envOIDCProviderArn)
-+	tokenFile, ok3 := os.LookupEnv(envOIDCTokenFile)
-+	if !ok1 || !ok2 || !ok3 || strings.TrimSpace(roleArn) == "" || strings.TrimSpace(providerArn) == "" || strings.TrimSpace(tokenFile) == "" {
-+		return nil, false
-+	}
-+
-+	sessionName := strings.TrimSpace(os.Getenv(envRoleSessionName))
-+	if sessionName == "" {
-+		sessionName = defaultRoleSessionName
-+	}
-+
-+	endpoint :=
-```
-
-**File**: `pkg/objectstorage/aliyun/aliyun_test.go` (modified, +640/-24)
-```diff
-@@ -1,18 +1,73 @@
- package aliyun
- 
- import (
-+	"context"
-+	"encoding/json"
-+	"net/http"
-+	"net/http/httptest"
- 	"os"
-+	"path/filepath"
-+	"sync"
-+	"sync/atomic"
- 	"testing"
-+	"time"
- 
- 	"github.com/cockroachdb/errors"
- 	"github.com/minio/minio-go/v7"
- 	"github.com/minio/minio-go/v7/pkg/credentials"
- 	"github.com/stretchr/testify/assert"
-+	"github.com/stretchr/testify/require"
- 
- 	"github.com/milvus-io/milvus/pkg/v3/objectstorage/aliyun/mocks"
-+	"github.com/milvus-io/milvus/pkg/v3/util/merr"
- )
- 
-+func resetGlobalOIDCProviders() {
-+	globalOIDCProvidersMu.Lock()
-+	globalOIDCProviders = make(map[oidcConfig]*CredentialProvider)
-+	globalOIDCProvidersMu.Unlock()
-+}
-+
-+func clearAliyunEnv(t *testing.T) {
-+	t.Helper()
-+	for _, k := range []string{
-+		envAccessKeyID,
-+		envAccessKeyIDLegacy,
-+		envAccessKeySecret,
-+		envRoleArn,
-+		envOIDCProviderArn,
-+		envOIDCTokenFile,
-+		envRoleSessionName,
-+		envSTSEndpoint,
-+	} {
-+		t.Setenv(k, "")
-+		_ = os.Unsetenv(k)
-+	}
-+}
-+
-+func writeTempTokenFile(t *testing.T, content string) string {
-+	t.Helper()
-+	p := filepath.Join(t.TempDir(), "oidc-token")
-+	require.NoError(t, os.WriteFile(p, []byte(content), 0o600))
-+	return p
-+}
-+
-+func makeSTSJSON(ak, sk, token string, exp time.Time) []byte {
-+	b, _ := json.Marshal(map[string]any{
-+		"Credentials": map[string]string{
-+			"AccessKeyId":     ak,
-+			"AccessKeySecret": sk,
-+			"SecurityToken":   token,
-+			"Expiration":      exp.UTC().Format(time.RFC3339),
-+		},
-+	})
-+	return b
-+}
-+
- func TestNewMinioClient(t *testing.T) {
-+	resetGlobalOIDCProviders()
-+	t.Cleanup(resetGlobalOIDCProviders)
-+
- 	t.Run("ak sk ok", func(t *testing.T) {
- 		minioCli, err := NewMinioClient(OSSDefaultAddress+":443", &minio.Options{
- 			Creds:  credentials.NewStaticV2("ak", "sk", ""),
-@@ -24,50 +79,475 @@ func TestNewMinioClient(t *testing.T) {
- 	})
- 
- 	t.Run("iam failed", func(t *testing.T) {
-+		clearAliyunEnv(t)
- 		_, err := NewMinioClient("", nil)
- 		assert.Error(t, err)
- 	})
- 
--	t.Run("iam ok", func(t *testing.T) {
--		os.Setenv("ALIBABA_CLOUD_ROLE_ARN", "roleArn")
--		os.Setenv("ALIBABA_CLOUD_OIDC_PROVIDER_ARN", "oidcProviderArn")
--		os.Setenv("ALIBABA_CLOUD_OIDC_TOKEN_FILE", "oidcTokenFilePath")
-+	t.Run("iam ok and singleton shared", func(t *testing.T) {
-+		clearAliyunEnv(t)
-+		t.Setenv(envRoleArn, "acs:ram::123:role/test")
-+		t.Setenv(envOIDCProviderArn, "acs:ram::123:oidc-provider/ack")
-+		t.Setenv(envOIDCTokenFile, "/var/run/secrets/oidc-token")
-+
-+		p1, err := NewCredentialProvider()
-+		require.NoError(t, err)
-+		p2, err := NewCredentialProvider()
-+		require.NoError(t, err)
-+		assert.Same(t, p1, p2)
-+
- 		minioCli, err := NewMinioClient("", nil)
- 		assert.NoError(t, err)
- 		assert.Equal(t, OSSDefaultAddress, minioCli.EndpointURL().Host)
- 		assert.Equal(t, "https", minioCli.EndpointURL().Scheme)
- 	})
-+
-+	t.Run("env ak sk takes priority over oidc", func(t *testing.T) {
-+		clearAliyunEnv(t)
-+		t.Setenv(envAccessKeyID, "STATIC_AK")
-+		t.Setenv(envAccessKeySecret, "STATIC_SK")
-+		t.Setenv(envRoleArn, "acs:ram::123:role/test")
-+		t.Setenv(envOIDCProviderArn, "acs:ram::123:oidc-provider/ack")
-+		t.Setenv(envOIDCTokenFile, "/var/run/secrets/oidc-token")
-+
-+		p, err := NewCredentialProvider()
-+		require.NoError(t, err)
-+		cp, ok := p.(*CredentialProvider)
-+		require.True(t, ok)
-+		assert.Nil(t, cp.oidc)
-+		assert.NotNil(t, cp.aliyunCreds)
-+	})
- }
- 
--func TestCredentialProvider_Retrieve(t *testing.T) {
--	c := new(CredentialProvider)
--	mockAliyunCreds := mocks.NewCredential(t)
--	c.aliyunCreds = mockAliyunCreds
-+func TestCredentialProvider_OIDC_CachePreservationAndCooldown(t *testing.T) {
-+	baseNow := time.Date(2026, 12, 13, 12, 0, 0, 0, time.UTC)
-+	var currentTime atomic.Int64
-+	currentTime.Store(baseNow.UnixNano())
-+	nowFn := func() time.Time { return time.Unix(0, currentTime.Load()).UTC() }
-+	advance := func(d time.Duration) {
-+		currentTime.Store(nowFn().Add(d).UnixNano())
-+	}
-+
-+	var calls atomic.Int32
-+	var mode atomic.Int32 // 0 = initial ok, 1 = throttle 400, 2 = refreshed ok
-+
-+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-+		calls.Add(1)
-+		assert.Equal(t, http.MethodPost, r.Method)
-+		assert.Equal(t, "AssumeRoleWithOIDC", r.URL.Query().Get("Action"))
-+		r.Body = http.MaxBytesReader(w, r.Body, 1<<20)
-+		require.NoError(t, r.ParseForm())
-+		assert.Equal(t, "test-jwt-token", r.Form.Get("OIDCToken"))
-+
-+		switch mode.Load() {
-+		case 0:
-+			w.WriteHeader(http.StatusOK)
-+			_, _ = w.Write(makeSTSJSON("STS.AK1", "SK1", "TOKEN1", nowFn().Add(time.Hour)))
-+		case 1:
-+			w.WriteHeader(http.StatusBadRequest)
-+			_, _ = w.Write([]byte(`{"Code":"Throttling.User","Message":"Request was denied due to user flow control.","RequestId":"REQ-1"}`))
-+		case 2:
-+			w.WriteHeader(http.StatusOK)
-+			_, _ = w.Write(makeSTSJSON("STS.AK2", "SK2", "TOKEN2", nowFn().Add(time.Hour)))
++// InvalidateReplacedFieldCounts removes counts from the old files when a
++// backfill replaces columns without measurements. A missing null count lets
++// the index worker check ordinary nullable vectors against the new files.
++func InvalidateReplacedFieldCounts(segmentID int64, columns []string) UpdateOperator {
++	ids := droppedColumnFieldIDs(columns)
++	return func(pack *UpdateSegmentPack) bool {
++		segment := pack.Get(segmentID)
++		if segment == nil || segment.Stats == nil {
++			return false
 +		}
-+	}))
-+	defer srv.Close()
-+
-+	tokenFile := writeTempTokenFile(t, "test-jwt-token\n")
-+	p := newOIDCCredentialProvider(oidcConfig{
-+		roleArn:         
-```
-
-**File**: `pkg/objectstorage/huawei/huawei.go` (modified, +46/-4)
-```diff
-@@ -19,16 +19,19 @@ package huawei
- import (
- 	"context"
- 	"fmt"
-+	"net/http"
- 	"os"
- 	"sync"
- 	"sync/atomic"
-+	"syscall"
- 	"time"
- 
- 	"github.com/cockroachdb/errors"
- 	"github.com/huaweicloud/huaweicloud-sdk-go-v3/core/auth"
- 	"github.com/huaweicloud/huaweicloud-sdk-go-v3/core/auth/provider"
- 	"github.com/huaweicloud/huaweicloud-sdk-go-v3/core/config"
- 	"github.com/huaweicloud/huaweicloud-sdk-go-v3/core/region"
-+	"github.com/huaweicloud/huaweicloud-sdk-go-v3/core/sdkerr"
- 	iam "github.com/huaweicloud/huaweicloud-sdk-go-v3/services/iam/v3"
- 	"github.com/huaweicloud/huaweicloud-sdk-go-v3/services/iam/v3/model"
- 	iamRegion "github.com/huaweicloud/huaweicloud-sdk-go-v3/services/iam/v3/region"
-@@ -94,6 +97,7 @@ type HuaweiCredentialProvider struct {
- 	refreshMu            sync.RWMutex // serializes STS refresh calls; RLock for IsExpired, Lock for Retrieve
- 	lastReloadFailed     bool
- 	lastFailedReloadTime time.Time
-+	lastError            error
- 	stsSuccessCount      atomic.Int64
- 	stsFailureCount      atomic.Int64
- }
-@@ -187,7 +191,7 @@ func (p *HuaweiCredentialProvider) Retrieve() (minioCred.Value, error) {
- 			return p.credentials, nil
- 		}
- 		mlog.Warn(context.TODO(), "HuaweiCloud credential provider: in cooldown after failure, no valid cached credentials available")
--		return minioCred.Value{}, merr.WrapErrServiceInternalMsg("STS refresh in cooldown, no valid cached credentials available")
-+		return minioCred.Value{}, p.cooldownError()
- 	}
- 
- 	durationSeconds := int32(2 * 60 * 60) // 2 hours, matching C++ layer's duration
-@@ -206,9 +210,11 @@ func (p *HuaweiCredentialProvider) Retrieve() (minioCred.Value, error) {
- 
- 	response, err := p.iamClient.CreateTemporaryAccessKeyByToken(request)
- 	if err != nil {
-+		classified := classifyHuaweiIAMError(err)
- 		p.stsFailureCount.Add(1)
- 		p.lastReloadFailed = true
- 		p.lastFailedReloadTime = time.Now()
-+		p.lastError = classified
- 		if p.hasValidCachedCredentials() {
- 			mlog.Warn(context.TODO(), "HuaweiCloud credential provider: STS refresh failed, falling back to cached credentials",
- 				mlog.Time("cached_expiration", p.expiration),
-@@ -221,14 +227,16 @@ func (p *HuaweiCredentialProvider) Retrieve() (minioCred.Value, error) {
- 			mlog.Int64("sts_success", p.stsSuccessCount.Load()),
- 			mlog.Int64("sts_failure", p.stsFailureCount.Load()),
- 			mlog.Err(err))
--		return minioCred.Value{}, errors.Wrap(err, "failed to create temporary access key")
-+		return minioCred.Value{}, classified
- 	}
- 
- 	if response.Credential == nil ||
- 		response.Credential.Access == "" || response.Credential.Secret == "" || response.Credential.Securitytoken == "" {
-+		incompleteErr := merr.WrapErrServiceInternalMsg("incomplete credential returned from Huawei Cloud (missing ak/sk/token)")
- 		p.stsFailureCount.Add(1)
- 		p.lastReloadFailed = true
- 		p.lastFailedReloadTime = time.Now()
-+		p.lastError = incompleteErr
- 		if p.hasValidCachedCredentials() {
- 			mlog.Warn(context.TODO(), "HuaweiCloud credential provider: STS returned incomplete credentials, falling back to cached credentials",
- 				mlog.Time("cached_expiration", p.expiration),
-@@ -239,11 +247,12 @@ func (p *HuaweiCredentialProvider) Retrieve() (minioCred.Value, error) {
- 		mlog.Warn(context.TODO(), "HuaweiCloud credential provider: STS returned nil or incomplete credentials",
- 			mlog.Int64("sts_success", p.stsSuccessCount.Load()),
- 			mlog.Int64("sts_failure", p.stsFailureCount.Load()))
--		return minioCred.Value{}, merr.WrapErrServiceInternalMsg("incomplete credential returned from Huawei Cloud (missing ak/sk/token)")
-+		return minioCred.Value{}, incompleteErr
- 	}
- 
- 	expiration, err := time.Parse(time.RFC3339, response.Credential.ExpiresAt)
- 	if err != nil {
-+		parseErr := errors.Wrap(err, "failed to parse expiration time")
- 		p.stsFailureCount.Add(1)
- 		mlog.Warn(context.TODO(), "HuaweiCloud credential provider: failed to parse expiration time",
- 			mlog.String("expires_at", response.Credential.ExpiresAt),
-@@ -252,10 +261,11 @@ func (p *HuaweiCredentialProvider) Retrieve() (minioCred.Value, error) {
- 			mlog.Err(err))
- 		p.lastReloadFailed = true
- 		p.lastFailedReloadTime = time.Now()
-+		p.lastError = parseErr
- 		if p.hasValidCachedCredentials() {
- 			return p.credentials, nil
- 		}
--		return minioCred.Value{}, errors.Wrap(err, "failed to parse expiration time")
-+		return minioCred.Value{}, parseErr
- 	}
- 
- 	p.stsSuccessCount.Add(1)
-@@ -270,6 +280,7 @@ func (p *HuaweiCredentialProvider) Retrieve() (minioCred.Value, error) {
- 	p.credentials = credentials
- 	p.expiration = expiration
- 	p.lastReloadFailed = false
-+	p.lastError = nil
- 
- 	akPrefix := response.Credential.Access
- 	if len(akPrefix) > 4 {
-@@ -296,3 +307,34 @@ func (p *HuaweiCredentialProvider) Retrieve() (minioCred.Value, error) {
- func (p *HuaweiCredentialProvider) IsExpired() bool {
- 	return true
- }
-+
-+func (p *HuaweiCredentialProvider) cooldownError() error {
-+	if p.lastError != nil {
-+		return merr.Wrap(p.lastError, "huawei STS refresh in cooldown")
++		for _, id := range ids {
++			delete(segment.Stats.NullCounts, id)
++			delete(segment.Stats.ValidElementCounts, id)
++		}
++		return true
 +	}
-+	return merr.WrapEr
++}
++
+ // clearedStatsForDroppedColumns returns text-index and json-key stats removals
+ // (field ID -> nil, the SegmentCatalogMutation retire convention) for every
+ // column the commit drops that currently has a stats entry in the segment.
 ```
 
-**File**: `pkg/objectstorage/huawei/huawei_test.go` (modified, +96/-0)
+**File**: `internal/datacoord/services_commit_backfill.go` (modified, +3/-0)
 ```diff
-@@ -1,16 +1,21 @@
- package huawei
- 
- import (
-+	"context"
-+	"net/http"
- 	"sync"
- 	"testing"
- 	"time"
- 
- 	"github.com/cockroachdb/errors"
-+	"github.com/huaweicloud/huaweicloud-sdk-go-v3/core/sdkerr"
- 	"github.com/huaweicloud/huaweicloud-sdk-go-v3/services/iam/v3/model"
- 	"github.com/minio/minio-go/v7"
- 	"github.com/minio/minio-go/v7/pkg/credentials"
- 	"github.com/stretchr/testify/assert"
- 	"github.com/stretchr/testify/require"
-+
-+	"github.com/milvus-io/milvus/pkg/v3/util/merr"
- )
- 
- // mockIAMClient implements iamTokenCreator for unit tests.
-@@ -270,6 +275,8 @@ func TestHuaweiCredentialProvider_RetrieveCooldown(t *testing.T) {
- 		_, err := c.Retrieve()
- 		assert.Error(t, err)
- 		assert.Contains(t, err.Error(), "cooldown")
-+		assert.ErrorIs(t, err, merr.ErrServiceUnavailable)
-+		assert.True(t, merr.IsRetryableErr(err))
+@@ -683,6 +683,9 @@ func (s *Server) classifyOneBackfillSegment(ctx context.Context, bucket string,
+ 					updates.DropColumns = append(updates.DropColumns, op.Columns...)
+ 				}
+ 			}
++		} else if len(updates.DropColumns) > 0 {
++			unit.commit.CatalogMutation.Operators = append(unit.commit.CatalogMutation.Operators,
++				meta.InvalidateReplacedFieldCounts(segID, updates.DropColumns))
+ 		}
+ 		if omitted || projection != nil {
+ 			unit.commit.InspectedManifest = segInfo.GetManifestPath()
+```
+
+**File**: `internal/datacoord/services_test.go` (modified, +77/-0)
+```diff
+@@ -5163,6 +5163,83 @@ func TestServer_CommitBackfillResult(t *testing.T) {
+ 		require.Contains(t, resp.GetSegmentStatuses()[0].GetReason(), "non-nullable backfill field 105 reports null rows")
  	})
- }
  
-@@ -312,6 +319,8 @@ func TestHuaweiCredentialProvider_Retrieve_STSError_NoCachedCreds(t *testing.T)
- 	_, err := c.Retrieve()
- 	require.Error(t, err)
- 	assert.Contains(t, err.Error(), "failed to create temporary access key")
-+	assert.ErrorIs(t, err, merr.ErrServiceUnavailable)
-+	assert.True(t, merr.IsRetryableErr(err))
- 	assert.True(t, c.lastReloadFailed)
- }
- 
-@@ -429,3 +438,90 @@ func TestHuaweiCredentialProvider_Retrieve_CacheHitAfterSuccess(t *testing.T) {
- 	_, err = c.Retrieve()
- 	require.NoError(t, err)
- }
++	t.Run("v3_replace_without_write_stats_invalidates_only_replaced_counts", func(t *testing.T) {
++		ctx := t.Context()
++		root := t.TempDir()
++		setSegmentChangeTestParam(t, &Params.CommonCfg.StorageType, "local")
++		setSegmentChangeTestParam(t, &Params.LocalStorageCfg.Path, root)
++		base := path.Join(root, "seg805")
++		data := path.Join(base, "_data")
++		seed := &packed.ManifestUpdates{}
++		for _, col := range []string{"103", "104", "105"} {
++			seed.ColumnGroups = append(seed.ColumnGroups, packed.ColumnGroupEntry{
++				Columns: []string{col}, Format: "parquet",
++				Files: []packed.ColumnGroupFileEntry{{Path: path.Join(data, col+".parquet"), EndIndex: 250000}},
++			})
++		}
++		manifest, err := packed.CommitManifestUpdates(packed.MarshalManifestPath(base, packed.ManifestEarliest), meta.CreateStorageConfig(), seed)
++		require.NoError(t, err)
++		m, _, err := index.NewMemoryMetaWithIndex(t)
++		require.NoError(t, err)
++		schema := &schemapb.CollectionSchema{Version: 7, Fields: []*schemapb.FieldSchema{
++			{FieldID: 103, DataType: schemapb.DataType_FloatVector, Nullable: true},
++			{FieldID: 104, DataType: schemapb.DataType_ArrayOfVector, ElementNullable: true},
++			{FieldID: 105, DataType: schemapb.DataType_ArrayOfVector, ElementNullable: true},
++		}}
++		m.AddCollection(&meta.CollectionInfo{ID: 100, Schema: schema})
++		require.NoError(t, m.AddSegment(ctx, &meta.SegmentInfo{SegmentInfo: &datapb.SegmentInfo{
++			ID: 805, CollectionID: 100, State: commonpb.SegmentState_Flushed,
++			StorageVersion: storage.StorageV3, NumOfRows: 250000, ManifestPath: manifest,
++			Stats: &datapb.Statistics{
++				NullCounts:         map[int64]int64{103: 250000, 104: 0, 105: 0},
++				ValidElementCounts: map[int64]int64{104: 0, 105: 1234},
++				InsertBinlogCount:  3, InsertBinlogSize: 6000000,
++				LoadResource: &datapb.LoadResourceStatistics{ColumnGroups: []*datapb.ColumnGroupStatistics{
++					{GroupId: 103, FieldIds: []int64{103}, MemorySize: 1000000},
++					{GroupId: 104, FieldIds: []int64{104}, MemorySize: 2000000},
++					{GroupId: 105, FieldIds: []int64{105}, MemorySize: 3000000},
++				}},
++			},
++		}}))
++		commit := func(result string) *datapb.SegmentInfo {
++			t.Helper()
++			server := newServerForCommit(t, m, nil, []byte(result))
++			resp, err := server.CommitBackfillResult(ctx, &datapb.CommitBackfillResultRequest{ResultPath: "result.json"})
++			require.NoError(t, err)
++			require.EqualValues(t, 1, resp.GetCommittedSegments(), "%v", resp.GetSegmentStatuses())
++			seg := m.GetSegment(ctx, 805)
++			persisted, err := m.Catalog.ListSegments(ctx, 100)
++			require.NoError(t, err)
++			require.Len(t, persisted, 1)
++			require.Equal(t, seg.GetManifestPath(), persisted[0].GetManifestPath())
++			require.Equal(t, seg.EnsureStats().GetNullCounts(), persisted[0].GetStats().GetNullCounts())
++			require.Equal(t, seg.EnsureStats().GetValidElementCounts(), persisted[0].GetStats().GetValidElementCounts())
++			return persisted[0]
++		}
 +
-+func TestHuaweiCredentialProvider_ClassifyIAMError(t *testing.T) {
-+	cases := []struct {
-+		name      string
-+		iamErr    error
-+		wantErr   error
-+		retryable bool
-+	}{
-+		{
-+			name:      "401 unauthorized is permanent invalid credentials",
-+			iamErr:    &sdkerr.ServiceResponseError{StatusCode: http.StatusUnauthorized, ErrorCode: "IAM.0001", ErrorMessage: "unauthorized"},
-+			wantErr:   merr.ErrIoInvalidCredentials,
-+			retryable: false,
-+		},
-+		{
-+			name:      "403 forbidden is permanent permission denied",
-+			iamErr:    &sdkerr.ServiceResponseError{StatusCode: http.StatusForbidden, ErrorCode: "IAM.0002", ErrorMessage: "agency denied"},
-+			wantErr:   merr.ErrIoPermissionDenied,
-+			retryable: false,
-+		},
-+		{
-+			name:      "429 throttled is retryable too many requests",
-+			iamErr:    &sdkerr.ServiceResponseError{StatusCode: http.StatusTooManyRequests, ErrorCode: "IAM.0003", ErrorMessage: "throttled"},
-+			wantErr:   merr.ErrIoTooManyRequests,
-+			retryable: true,
-+		},
-+		{
-+			name:      "400 bad request is permanent invalid credentials",
-+			iamErr:    &sdkerr.ServiceResponseError{StatusCode: http.StatusBadRequest, ErrorCode: "IAM.0005", ErrorMessage: "bad request"},
-+			wantErr:   merr.ErrIoInvalidCredentials,
-+			retryable: false,
-+		},
-+		{
-+			name:      "408 request timeout is retryable service unavailable",
-+			iamErr:    &sdkerr.ServiceResponseError{StatusCode: http.StatusRequestTimeout, ErrorCode: "IAM.0006", ErrorMessage: "request timeout"},
-+			wantErr:   merr.ErrServiceUnavailable,
-+			retryable: true,
-+		},
-+		{
-+			name:      "503 unavailable is retryable service unavailable",
-+			iamErr:    &sdkerr.ServiceResponseError{StatusCode: http.StatusServiceUnavailable, ErrorCode: "IAM.0004", ErrorMessage: "unavailable"},
-+			wantErr:   merr.ErrServiceUnavailable,
-+			retryable: true,
-+		},
-+		{
-+			name:      "status 0 mid-body drop is retryable service unavailable",
-+			iamErr:    &sdkerr.ServiceResponseError{StatusCode: 0, ErrorMessage: "unexpected EOF"},
-+			wantErr:   merr.ErrServiceUnavailable,
-+			retryable: true,
-+		},
-+		{
-+			name:      "200 decode error is retryable service unavailable",
-+			iamErr:    &sdkerr.ServiceResponseError{StatusCode: http.StatusOK, ErrorMessage: "failed to unmarshal response"},
-+			wantErr:   merr.ErrServiceUnavailable,
-+			retryable: true,
-+		},
-+		{
-+			name:      "timeout does not leak context deadline exceeded",
-+			iamErr:    context.DeadlineExceeded,
-+			wantErr:   merr.ErrServiceUnavailable,
-+			retryable: true,
-+		},
-+	}
++		// Field 105 already has the requested file. Its counts must survive this partial replay.
++		before := m.GetSegment(ctx, 805)
++		result := fmt.Sprintf(`{"success":true,"collectionId":100,"schemaVersion":7,"segments":{"805":{"rowCount":250000,"ops":[
++			{"type":"replace","columns":["103"],"format":"parquet","files":[{"path":%q,"endIndex":250000}]},
++			{"type":"replace","columns":["104"],"format":"parquet","files":[{"path":%q,"endIndex":250000}]},
++			{"type":"replace","columns":["105"],"format":"parquet","files":[{"path":%q,"endIndex":250000}]}
++		]}}}`, path.Join(data, "new103.parquet"), path.Join(data, "new104.parquet"), path.Join(data, "105.parquet"))
++		updated := commit(result)
++		require.NotEqual(t, manifest, updated.GetManifestPath())
++		require.EqualValues(t, 250000, before.GetStats().GetNullCounts()[103])
++		require.Equal(t, map[int64]int64{105: 0}, updated.Stats.NullCounts)
++		require.Equal(t, map[int64]int64{105: 1234}, updated.Stats.ValidElementCounts)
++		require.Equal(t, updated.GetManifestPath(), commit(result).GetManifestPath())
 +
-+	for _, tc := range cases {
-+		t.Run(tc.name, func(t *testing.T) {
-+			c := &HuaweiCredentialProvider{
-+				inited:    true,
-+				iamClient: &mockIAMClient{err: tc.iamErr},
-+			}
-+
-+			_, err := c.Retrieve()
-+			require.Error(t, err)
-+			assert.ErrorIs(t, err, tc.wantErr)
-+			assert.Equal(t, tc.retryable, merr.IsRetryableErr(err))
-+			assert.False(t, errors.Is(err, context.DeadlineExceeded))
-+
-+			// Cooldown must preserve the last failure's error classification.
-+			_, err = c.Retrieve()
-+			require.Error(t, err)
-+			assert.Contains(t, err.Error(), "cooldown")
-+			assert.ErrorIs(t, err, tc.wantErr)
-+			assert.Equal(t, tc.retryable, merr.IsRetryableErr(err))
-+			assert.False(t, errors.Is(err, context.DeadlineExceeded))
-+		})
-+	}
-+}
-```
++		// A measured replacement installs its explicit zero instead of invalidating it.
++		_, version, err := packed.UnmarshalManifestPath(updated.GetManifestPath())
++		require.NoError(t, err)
++		measured := fmt.Sprintf(`{"success":true,"collectionId":100,"schemaVersion":7,"statsContractVersion":1,"segments":{"805":{"rowCount":250000,
++			"ops":[{"type":"replace","columns":["103"],"format":"parquet","files":[{"path":%[1]q,"endIndex":250000}]}],
++			"writeStats":{"baseVersion":%[2]d,"groups":[{"fieldIds":[103],"format":"parquet","files":[{"path":%[1]q,"endIndex":250000,"memorySize":32000000,"fields":{"103":{"nullCount":0}}}]}]}}}}`, path.Join(data, "measured.parquet"), version)
++		require.Equal(t, map[int64]int64{103: 0, 105: 0}, commit(measured).GetStats().GetNullCounts())
++	})
 
-**File**: `pkg/objectstorage/io_error.go` (modified, +36/-3)
-```diff
-@@ -20,6 +20,7 @@ import (
- 	"io"
- 	"io/fs"
- 	"net/http"
-+	"strings"
- 	"syscall"
- 
- 	"github.com/Azure/azure-sdk-for-go/sdk/azcore"
-@@ -100,7 +101,7 @@ func ToMilvusIoError(fileName string, err error) error {
- 		case azureRequestBodyTooLg:
- 			return merr.WrapErrIoEntityTooLarge(fileName, err)
- 		default:
--			return merr.WrapErrIoFailed(fileName, err)
-+			return classifyHTTPStatusError(fileName, azErr.StatusCode, err)
- 		}
- 	}
- 
-@@ -124,7 +125,7 @@ func ToMilvusIoError(fileName string, err error) error {
- 		case minioEntityTooLarge, minioMaxMessage:
- 			return merr.WrapErrIoEntityTooLarge(fileName, err)
- 		default:
--			return merr.WrapErrIoFailed(fileName, err)
-+			return classifyHTTPStatusError(fileName, minioErr.StatusCode, err)
- 		}
- 	}
- 
-@@ -156,7 +157,7 @@ func ToMilvusIoError(fileName string, err error) error {
- 		case http.StatusRequestEntityTooLarge:
- 			return merr.WrapErrIoEntityTooLarge(fileName, err)
- 		default:
--			return merr.WrapErrIoFailed(fileName, err)
-+			return classifyHTTPStatusError(fileName, gcsErr.Code, err)
- 		}
- 	}
- 
-@@ -171,5 +172,37 @@ func ToMilvusIoError(fileName string, err error) error {
- 	if errors.Is(err, io.ErrUnexpectedEOF) {
- 		return merr.WrapErrIoUnexpectEOF(fileName, err)
- 	}
-+	if isTransientNetworkError(err) {
-+		return merr.WrapErrServiceUnavailableErr(err, "object storage %s", fileName)
-+	}
-+	if isSTSThrottlingError(err) {
-+		return merr.WrapErrIoTooManyRequests(fileName, err)
-+	}
- 	return merr.WrapErrIoFailed(fileName, err)
- }
-+
-+func classifyHTTPStatusError(fileName string, statusCode int, err error) error {
-+	switch {
-+	case statusCode == http.StatusTooManyRequests:
-+		return merr.WrapErrIoTooManyRequests(fileName, err)
-+	case statusCode >= http.StatusInternalServerError, statusCode == http.StatusRequestTimeout:
-+		return merr.WrapErrServiceUnavailableErr(err, "object storage %s", fileName)
-+	default:
-+		return merr.WrapErrIoFailed(fileName, err)
-+	}
-+}
-+
-+func isTransientNetworkError(err error) bool {
-+	return errors.Is(err, syscall.ECONNREFUSED) || errors.Is(err, syscall.EPIPE) || errors.Is(err, syscall.ETIMEDOUT)
-+}
-+
-+// isSTSThrottlingError matches raw STS rate-limit errors returned by third-party
-+// credential providers (such as aliyun/credentials-go or minio-go AWS IAM) before
-+// an object storage request reaches the bucket endpoint.
-+func isSTSThrottlingError(err error) bool {
-+	msg := err.Error()
-+	return strings.Contains(msg, "Throttling.User") ||
-+		strings.Contains(msg, "Throttling.Api") ||
-+		strings.Contains(msg, "ThrottlingException") ||
-+		strings.Contains(msg, "RequestLimitExceeded")
-+}
 ```
 
 ---
 
-### Incident Patch 2: `134cee7a` (2026-12-15)
-**Commit Message**: fix: retry etcd server deadline timeouts across watch recovery and startup (#56823)
+### Incident Patch 2: `e361b9e9` (2026-12-16)
+**Commit Message**: fix: preserve empty strings in JSON stats (#55978)
 
-issue: #56820
-Fixes #56820
+Related to #54022 (empty-string case only; does not close the whole
+issue).
 
-### Background
+JSON stats previously wrote valid empty strings as Parquet NULLs.
+Preserve empty strings in newly built stats and add an optional metadata
+marker, keeping the Parquet layout and global format version unchanged.
 
-Three etcd linearizable-read timeout paths still bypassed retry and
-could panic or abort service discovery / startup:
+For legacy stats, retain the stats execution path for scalar
+comparisons, IN, LIKE, ranges and positive EXISTS. Existing false
+negatives are accepted until the stats are rebuilt, avoiding broad
+raw-JSON fallback and scalar validity rechecks.
 
-1. **`etcd <= 3.5.9` `codes.Unknown` deadline variant**: `etcd
-v3.5.0`–`v3.5.9` links `google.golang.org/grpc v1.41.0`, which converts
-a raw `context.DeadlineExceeded` returned by `linearizableReadLoop` ->
-`sendReadIndex` -> `togRPCError` into `rpc error: code = Unknown desc =
-context deadline exceeded` instead of `codes.DeadlineExceeded`
-(`grpc-go` added `status.FromContextError` in `v1.45.0`, adopted in
-`etcd v3.5.10`). `clientv3` returns this `*status.Error` as-is, so
-`etcd.IsRequestTimeout` returned `false` and
-`ProxyWatcher.startWatchEtcd` panicked during post-compaction snapshot
-recovery.
-2. **Authenticated watch `Authenticate` read timeouts**: In etcd,
-`EtcdServer.Authenticate` starts with `linearizableReadNotify`. When
-`etcd.auth.enabled=true` and `Authenticate` times out server-side while
-opening/reconnecting a watch stream, etcd returns
-`codes.DeadlineExceeded` (or `codes.Unknown` `"context deadline
-exceeded"` on `etcd <= 3.5.9`
+Only EXISTS under an odd number of NOTs rechecks unresolved rows when
+legacy shredded string columns on the path or its descendants may have
+lost empty strings. This includes nested boolean expressions and
+JSON-path IS NULL. Resolve scalar, array and shared-BSON hits first,
+then read unresolved raw rows in bounded batches, checking request
+cancellation before each raw batch. Double negation restores the
+positive behavior. New stats need no legacy recheck.
 
-**File**: `internal/cdc/controller/controller_test.go` (modified, +1/-0)
+Cache specialization is deferred: remove the additional EXISTS cache
+signature and adapter changes. Negated EXISTS on paths eligible for JSON
+stats tempora
+
+**File**: `internal/core/src/exec/expression/ExistsExpr.cpp` (modified, +62/-0)
 ```diff
-@@ -160,6 +160,7 @@ func TestController_ListRetriesTransientEtcdError(t *testing.T) {
- 	}{
- 		{"leader change", rpctypes.ErrGRPCLeaderChanged},
- 		{"request deadline", status.Error(codes.DeadlineExceeded, "range timed out")},
-+		{"etcd 3.5 unknown deadline", status.Error(codes.Unknown, context.DeadlineExceeded.Error())},
- 	} {
- 		t.Run(tc.name, func(t *testing.T) {
- 			kv := &failingRangeServer{failures: 3, err: tc.err}
-```
-
-**File**: `internal/util/proxyutil/proxy_watcher_recovery_test.go` (modified, +31/-6)
-```diff
-@@ -386,12 +386,14 @@ func TestProxyWatcher_SnapshotTimeoutRecovery(t *testing.T) {
- 	for _, tc := range []struct {
- 		name        string
- 		timeoutCall int32
--		grpcTimeout bool
-+		serverErr   error
- 	}{
- 		{name: "initial", timeoutCall: 1},
- 		{name: "recovery", timeoutCall: 2},
--		{name: "initial_grpc_deadline", timeoutCall: 1, grpcTimeout: true},
--		{name: "recovery_grpc_deadline", timeoutCall: 2, grpcTimeout: true},
-+		{name: "initial_grpc_deadline", timeoutCall: 1, serverErr: status.Error(codes.DeadlineExceeded, "snapshot request timed out")},
-+		{name: "recovery_grpc_deadline", timeoutCall: 2, serverErr: status.Error(codes.DeadlineExceeded, "snapshot request timed out")},
-+		{name: "initial_grpc_unknown_deadline", timeoutCall: 1, serverErr: status.Error(codes.Unknown, context.DeadlineExceeded.Error())},
-+		{name: "recovery_grpc_unknown_deadline", timeoutCall: 2, serverErr: status.Error(codes.Unknown, context.DeadlineExceeded.Error())},
- 	} {
- 		t.Run(tc.name, func(t *testing.T) {
- 			ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
-@@ -400,11 +402,12 @@ func TestProxyWatcher_SnapshotTimeoutRecovery(t *testing.T) {
- 			retryStarted := make(chan time.Time, 1)
- 			cli, service := newProxyRecoveryClient(t, func(ctx context.Context, call int32) (*etcdserverpb.RangeResponse, error) {
- 				if call == tc.timeoutCall {
--					if tc.grpcTimeout {
--						// A server deadline can arrive before the local request
-+					if tc.serverErr != nil {
-+						// A server deadline (including etcd <= 3.5.9's codes.Unknown
-+						// deadline status) can arrive before the local request
- 						// context expires, leaving a raw gRPC status in clientv3.
- 						requestDeadline <- time.Now()
--						return nil, status.Error(codes.DeadlineExceeded, "snapshot request timed out")
-+						return nil, tc.serverErr
- 					}
- 					deadline, _ := ctx.Deadline()
- 					requestDeadline <- deadline
-@@ -554,6 +557,28 @@ func TestProxyWatcher_RecoveryPermissionDenied(t *testing.T) {
- 	require.EqualValues(t, 2, service.rangeCalls.Load(), "permission denial must not be retried")
+@@ -19,6 +19,7 @@
+ #include <set>
+ 
+ #include "bitset/bitset.h"
++#include "common/Consts.h"
+ #include "exec/expression/ExprCacheHelper.h"
+ #include "common/EasyAssert.h"
+ #include "common/Json.h"
+@@ -247,6 +248,62 @@ PhyExistsFilterExpr::EvalJsonExistsForDataSegment(EvalCtx& context) {
+     return res_vec;
  }
  
-+func TestProxyWatcher_RecoveryUnknownNonTimeoutAborts(t *testing.T) {
-+	paramtable.Init()
-+	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
-+	t.Cleanup(cancel)
-+	cli, service := newProxyRecoveryClient(t, func(context.Context, int32) (*etcdserverpb.RangeResponse, error) {
-+		return nil, status.Error(codes.Unknown, "unexpected server error")
-+	})
-+	p := NewProxyWatcher(cli)
-+	t.Cleanup(p.Stop)
-+	err := p.WatchProxy(ctx)
-+	require.NoError(t, ctx.Err())
-+	require.Error(t, err)
-+	require.Equal(t, codes.Unknown, status.Code(err))
-+	require.EqualValues(t, 1, service.rangeCalls.Load(), "unmatched codes.Unknown must return without retry")
-+
-+	events := make(chan clientv3.WatchResponse, 1)
-+	events <- clientv3.WatchResponse{CompactRevision: 1}
-+	require.Panics(t, func() { p.startWatchEtcd(ctx, events) })
-+	require.NoError(t, ctx.Err())
-+	require.EqualValues(t, 2, service.rangeCalls.Load(), "unmatched codes.Unknown must not be retried")
++// Legacy string NULLs may hide empty strings. Stats hits remain conclusive,
++// including hits from other descendants and shared BSON. Only unresolved rows
++// need raw JSON, and EXISTS stays two-valued even for a null JSON field.
++void
++PhyExistsFilterExpr::RecheckLegacyJsonStatsExists(TargetBitmapView result) {
++    if (result.all()) {
++        return;
++    }
++    // Keep a bounded default batch even when batch_size_ is the full segment.
++    constexpr size_t kRecheckBatchSize = DEFAULT_EXEC_EVAL_EXPR_BATCH_SIZE;
++    OffsetVector offsets;
++    offsets.reserve(kRecheckBatchSize);
++    const auto pointer = milvus::Json::pointer(nested_path_);
++    auto evaluate = [&]<FilterType filter_type = FilterType::sequential>(
++        const milvus::Json* data,
++        ValidityView valid,
++        const int32_t* local_offsets,
++        int size,
++        TargetBitmapView res,
++        TargetBitmapView /*valid_res*/) {
++        for (int i = 0; i < size; ++i) {
++            const auto offset = local_offsets ? local_offsets[i] : i;
++            res[i] = data != nullptr && (!valid || valid[offset]) &&
++                     data[offset].exist(pointer);
++        }
++    };
++    auto recheck = [&] {
++        if (op_ctx_ != nullptr &&
++            op_ctx_->cancellation_token.isCancellationRequested()) {
++            throw folly::FutureCancellation();
++        }
++        TargetBitmap res(offsets.size(), false);
++        TargetBitmap valid(offsets.size(), true);
++        ProcessDataByOffsets<milvus::Json>(evaluate,
++                                           nullptr,
++                                           &offsets,
++                                           TargetBitmapView(res),
++                                           TargetBitmapView(valid));
++        for (size_t i = 0; i < offsets.size(); ++i) {
++            result[offsets[i]] = res[i];
++        }
++        offsets.clear();
++    };
++    for (int64_t row = 0; row < active_count_; ++row) {
++        if (!result[row]) {
++            offsets.push_back(static_cast<int32_t>(row));
++            if (offsets.size() == kRecheckBatchSize) {
++                recheck();
++            }
++        }
++    }
++    if (!offsets.empty()) {
++        recheck();
++    }
 +}
 +
- func TestProxyWatcher_CanceledClosedWatch(t *testing.T) {
- 	p := NewProxyWatcher(nil)
- 	t.Cleanup(p.Stop)
+ VectorPtr
+ PhyExistsFilterExpr::EvalJsonExistsForDataSegmentByStats() {
+     auto real_batch_size = GetNextBatchSize();
+@@ -345,6 +402,11 @@ PhyExistsFilterExpr::EvalJsonExistsForDataSegmentByStats() {
+                         });
+                 }
+ 
++                if (filter_negated_ &&
++                    !index->CanUseForPath(pointer,
++                                          /*include_descendants=*/true)) {
++                    RecheckLegacyJsonStatsExists(res_view);
++                }
+                 TargetBitmap valid(active_count_, true);
+                 return {std::move(res), std::move(valid)};
+             },
 ```
 
-**File**: `internal/util/sessionutil/session_transient_recovery_test.go` (modified, +68/-0)
+**File**: `internal/core/src/exec/expression/ExistsExpr.h` (modified, +13/-0)
 ```diff
-@@ -593,3 +593,71 @@ func TestSessionGoingStop_DeadlineAndCancellation(t *testing.T) {
- 		})
- 	}
+@@ -100,6 +100,15 @@ class PhyExistsFilterExpr : public SegmentExpr {
+         return true;
+     }
+ 
++    void
++    SetFilterNegated(bool negated) override {
++        filter_negated_ = negated;
++        // Negated EXISTS may repair legacy stats. Bypass result caching for
++        // stats-capable paths rather than maintaining a separate cache key.
++        SetResultCacheAllowed(expr_->IsResultCacheAllowed() &&
++                              !(negated && CanUseJsonStatsAtInit()));
++    }
++
+     void
+     DetermineExecPath() override;
+ 
+@@ -113,7 +122,11 @@ class PhyExistsFilterExpr : public SegmentExpr {
+     VectorPtr
+     EvalJsonExistsForDataSegmentByStats();
+ 
++    void
++    RecheckLegacyJsonStatsExists(TargetBitmapView result);
++
+  private:
++    bool filter_negated_{false};
+     std::shared_ptr<const milvus::expr::ExistsExpr> expr_;
+     PinWrapper<index::BsonInvertedIndex*> bson_index_{nullptr};
+ };
+```
+
+**File**: `internal/core/src/exec/expression/Expr.cpp` (modified, +6/-0)
+```diff
+@@ -269,6 +269,12 @@ CompileExpressions(const std::vector<expr::TypedExprPtr>& sources,
+         OptimizeCompiledExprs(context, exprs);
+     }
+ 
++    // Apply polarity to the final tree before execution so EXISTS knows
++    // whether legacy stats need an exact recheck.
++    for (const auto& expr : exprs) {
++        expr->SetFilterNegated(false);
++    }
++
+     if (ExprResCacheManager::IsEnabled()) {
+         auto* query_context = context->get_query_context();
+         DecorateRawExprCache(exprs,
+```
+
+**File**: `internal/core/src/exec/expression/Expr.h` (modified, +9/-0)
+```diff
+@@ -465,6 +465,15 @@ class Expr : public std::enable_shared_from_this<Expr> {
+         return signature_;
+     }
+ 
++    // Track boolean polarity before execution. AND/OR preserve polarity;
++    // NOT reverses it. Legacy EXISTS may omit matches only in positive contexts.
++    virtual void
++    SetFilterNegated(bool negated) {
++        for (auto& input : inputs_) {
++            input->SetFilterNegated(negated);
++        }
++    }
++
+     // check if this expression can be executed all at once without batch iteration.
+     virtual bool
+     CanExecuteAllAtOnce() const {
+```
+
+**File**: `internal/core/src/exec/expression/JsonContainsByStatsTest.cpp` (modified, +766/-5)
+```diff
+@@ -23,7 +23,6 @@
+ #include <future>
+ #include <filesystem>
+ #include <thread>
+-#include <folly/ScopeGuard.h>
+ #include <memory>
+ #include <string>
+ #include <utility>
+@@ -905,7 +904,8 @@ EventStringEquals(FieldId field,
  }
-+
-+type serverIDRetryKV struct {
-+	clientv3.KV
-+	getErr   error
-+	getCalls int
+ 
+ void
+-CheckStringPredicatePrefetch(StatsLoadFailure failure) {
++CheckStringPredicatePrefetch(StatsLoadFailure failure,
++                             bool explicit_wait = true) {
+     const auto segment_id = 3404 + static_cast<int>(failure);
+     auto schema = std::make_shared<Schema>();
+     auto field = schema->AddDebugField("json", DataType::JSON);
+@@ -931,7 +931,16 @@ CheckStringPredicatePrefetch(StatsLoadFailure failure) {
+     ASSERT_EQ(counted.translator->LoadCount(), 0);
+     counted.translator->FailLoads(failure != StatsLoadFailure::None);
+     predicate->PrefetchAsync(workers);
+-    ASSERT_NO_THROW(predicate->WaitPrefetch());
++    if (explicit_wait) {
++        ASSERT_NO_THROW(predicate->WaitPrefetch());
++        ASSERT_NO_THROW(predicate->WaitPrefetch());
++    } else {
++        // Finish the speculative read without consuming its future. Eval must
++        // retry a failed stats read even when it joins that future itself.
++        // A live Future keeps its executor alive, so joining the pool here
++        // would wait for the very future Eval still needs to consume.
++        folly::via(workers.get(), [] {}).get();
++    }
+     EXPECT_EQ(counted.translator->LoadCount(), 1);
+     if (failure == StatsLoadFailure::None) {
+         auto stats = sealed->GetJsonStats(nullptr, field);
+@@ -954,6 +963,9 @@ CheckStringPredicatePrefetch(StatsLoadFailure failure) {
+     if (failure == StatsLoadFailure::Persistent) {
+         EXPECT_ANY_THROW(predicate->Eval(context, rows));
+         EXPECT_EQ(counted.translator->LoadCount(), 2);
++        // Cleanup only joins prefetch; it does not retry a failed demand read.
++        EXPECT_NO_THROW(predicate->WaitPrefetch());
++        EXPECT_EQ(counted.translator->LoadCount(), 2);
+         return;
+     }
+     predicate->Eval(context, rows);
+@@ -1128,6 +1140,12 @@ TEST(JsonStatsLazyInitializationTest, DemandRetriesFailedSpeculativeStatsRead) {
+     CheckStringPredicatePrefetch(StatsLoadFailure::Transient);
+ }
+ 
++TEST(JsonStatsLazyInitializationTest,
++     DemandRetriesFailedStatsReadWithoutExplicitWait) {
++    CheckStringPredicatePrefetch(StatsLoadFailure::Transient, false);
++    CheckStringPredicatePrefetch(StatsLoadFailure::Persistent, false);
 +}
 +
-+type serverIDNoopTxn struct {
-+	clientv3.Txn
-+}
-+
-+func (t serverIDNoopTxn) If(...clientv3.Cmp) clientv3.Txn  { return t }
-+func (t serverIDNoopTxn) Then(...clientv3.Op) clientv3.Txn { return t }
-+func (t serverIDNoopTxn) Commit() (*clientv3.TxnResponse, error) {
-+	return &clientv3.TxnResponse{Succeeded: true}, nil
-+}
-+
-+func (k *serverIDRetryKV) Txn(context.Context) clientv3.Txn {
-+	return serverIDNoopTxn{}
-+}
-+
-+func (k *serverIDRetryKV) Get(context.Context, string, ...clientv3.OpOption) (*clientv3.GetResponse, error) {
-+	k.getCalls++
-+	if k.getCalls == 1 {
-+		return nil, k.getErr
-+	}
-+	return &clientv3.GetResponse{
-+		Count: 1,
-+		Kvs:   []*mvccpb.KeyValue{{Value: []byte("7")}},
-+	}, nil
-+}
-+
-+func TestSessionGetServerID_RetriesServerTimeouts(t *testing.T) {
-+	for _, tc := range []struct {
-+		name    string
-+		err     error
-+		retries bool
-+	}{
-+		{"grpc deadline exceeded", status.Error(codes.DeadlineExceeded, context.DeadlineExceeded.Error()), true},
-+		{"etcd 3.5 unknown deadline", status.Error(codes.Unknown, context.DeadlineExceeded.Error()), true},
-+		{"unmapped unknown error", status.Error(codes.Unknown, "other server error"), false},
-+		{"permission denied", rpctypes.ErrPermissionDenied, false},
-+	} {
-+		t.Run(tc.name, func(t *testing.T) {
-+			ctx, cancel := context.WithTimeout(t.Context(), 5*time.Second)
-+			defer cancel()
-+			kv := &serverIDRetryKV{getErr: tc.err}
-+			cli := clientv3.NewCtxClient(ctx)
-+			cli.KV = kv
-+			defer cli.Close()
-+			s := &Session{
-+				ctx:               ctx,
-+				etcdCli:           cli,
-+				metaRoot:          "test",
-+				sessionRetryTimes: 3,
-+			}
-+			id, err := s.getServerID()
-+			if tc.retries {
-+				require.NoError(t, err)
-+				require.Equal(t, int64(7), id)
-+				require.Equal(t, 2, kv.getCalls)
-+			} else {
-+				require.Error(t, err)
-+				require.Equal(t, 1, kv.getCalls)
-+			}
-+		})
-+	}
-+}
+ TEST(JsonStatsLazyInitializationTest, DemandReportsPersistentStatsReadFailure) {
+     CheckStringPredicatePrefetch(StatsLoadFailure::Persistent);
+ }
+@@ -2171,7 +2189,7 @@ TEST(JsonContainsByStatsTest, GroupByScalarReadersSurviveBuildUploadLoad) {
+               -17);
+ }
+ 
+-TEST(JsonContainsByStatsTest, GroupByReaderRetainsEmptyStringRawFallback) {
++TEST(JsonContainsByStatsTest, GroupByReaderPreservesEmptyStrings) {
+     auto schema = std::make_shared<Schema>();
+     auto field = schema->AddDebugField("json", DataType::JSON);
+     const std::vector<std::string> documents{
+@@ -2187,7 +2205,8 @@ TEST(JsonContainsByStatsTest, GroupByReaderRetainsEmptyStringRawFallback) {
+                                           1);
+     auto reader = stats->CreateShreddingReader("/s", JSONType::STRING, 4);
+     ASSERT_NE(reader, nullptr);
+-    EXPECT_FALSE(reader->Get(0).has_value());
++    ASSERT_TRUE(reader->Get(0).has_value());
++    EXPECT_EQ(std::get<std::string>(*reader->Get(0)), "");
+     ASSERT_TRUE(reader->Get(1).has_value());
+     EXPECT_EQ(std::get<std::string>(*reader->Get(1)), "value");
+     EXPECT_FALSE(reader->Get(2).has_value());
+@@ -2896,6 +2915,748 @@ TEST(JsonStatsExistsTest, EmptyContainersMatchRawAfterReload) {
+     }
+ }
+ 
++TEST(JsonStatsEmptyStringTest, LegacyFiltersKeepStatsWithoutFalsePositives) {
++    const std::vector<std::string> pattern = {R"({"k":"","n":1})",
++                                              R"({"k":"x","n":2})",
++                                              R"({"k":"","n":3})",
++                                              R"({"k":null,"n":4})",
++                                              R"({"n":5})",
++                                              R"({"k":7,"n":6})",
++                                              R"({"k":"y","n":7})",
++                                              R"({"k":"","n":8})",
++                                              R"({"k":"z","n":9})",
++                                              R"({"k":"w","n":10})"};
++    // More than one legacy raw-recheck batch, with a partial final batch.
++    constexpr size_t row_count = 2 * DEFAULT_EXEC_EVAL_EXPR_BATCH_SIZE + 10;
++    std::vector<std::string> raw;
++    std::vector<uint8_t> valid((row_count + 7) / 8, 0);
++    for (size_t i = 0; i < row_count; ++i) {
++        raw.push_back(pattern[i % pattern.size()]);
++        if (i % pattern.size() != 7) {
++            valid[i / 8] |= 1 << (i % 8);
++        }
++    }
++    auto schema = std::make_shared<Schema>();
++    auto fid = schema->AddDebugField("json", DataType::
 ```
 
-**File**: `internal/util/sessionutil/session_util.go` (modified, +5/-5)
+**File**: `internal/core/src/exec/expression/LogicalUnaryExpr.h` (modified, +8/-0)
 ```diff
-@@ -440,10 +440,10 @@ func (s *Session) getServerID() (int64, error) {
- 		}
- 	}
- 	var nodeID int64
--	// Embedded etcd may still be electing its leader when session
--	// initialization starts. A transient leader-election error (e.g.
--	// "etcdserver: leader changed") must be retried with backoff rather than
--	// propagated to Init, which would panic and terminate the whole process.
-+	// Embedded or external etcd may still be electing its leader or hitting
-+	// linearizable read timeouts when session initialization starts. Retry
-+	// transient startup errors and server deadlines with backoff rather than
-+	// propagating them to Init, which would panic and terminate the process.
- 	err := retry.Do(s.ctx, func() error {
- 		// Ensure the ID key exists inside the retry loop: if its creation
- 		// txn failed with a transient error, the key stays absent and
-@@ -455,7 +455,7 @@ func (s *Session) getServerID() (int64, error) {
- 		var err error
- 		nodeID, err = s.getServerIDWithKey(DefaultIDKey)
- 		return err
--	}, retry.Attempts(uint(s.sessionRetryTimes)), retry.RetryErr(etcd.IsRetriableEtcdErr))
-+	}, retry.Attempts(uint(s.sessionRetryTimes)), retry.RetryErr(etcd.IsRetriableStartupErr))
- 	if err != nil {
- 		return nodeID, err
- 	}
+@@ -36,6 +36,14 @@ class PhyLogicalUnaryExpr : public Expr {
+         const std::string& name,
+         milvus::OpContext* op_ctx)
+         : Expr(DataType::BOOL, std::move(input), name, op_ctx), expr_(expr) {
++        SetFilterNegated(false);
++    }
++
++    void
++    SetFilterNegated(bool negated) override {
++        const bool is_not = expr_->op_type_ ==
++                            milvus::expr::LogicalUnaryExpr::OpType::LogicalNot;
++        Expr::SetFilterNegated(is_not ? !negated : negated);
+     }
+ 
+     void
 ```
 
-**File**: `internal/util/sessionutil/session_watcher_recovery_test.go` (modified, +8/-4)
+**File**: `internal/core/src/segcore/json_stats/JsonKeyStats.cpp` (modified, +7/-5)
 ```diff
-@@ -61,8 +61,12 @@ func TestSessionWatcher_LeaderChangedRecovery(t *testing.T) {
- 	ctx, cancel := context.WithCancel(context.Background())
- 	defer cancel()
- 	stub := &recoveringSessionEtcd{
--		getErrors: []error{rpctypes.ErrLeaderChanged, status.Error(codes.DeadlineExceeded, "snapshot timed out")},
--		events:    make(chan clientv3.WatchResponse),
-+		getErrors: []error{
-+			rpctypes.ErrLeaderChanged,
-+			status.Error(codes.DeadlineExceeded, "snapshot timed out"),
-+			status.Error(codes.Unknown, context.DeadlineExceeded.Error()),
-+		},
-+		events: make(chan clientv3.WatchResponse),
- 	}
- 	cli := clientv3.NewCtxClient(ctx)
- 	cli.KV, cli.Watcher = stub, stub
-@@ -81,7 +85,7 @@ func TestSessionWatcher_LeaderChangedRecovery(t *testing.T) {
+@@ -1143,9 +1143,9 @@ JsonKeyStats::ParseJsonForBuildStats(
+ 
+ void
+ JsonKeyStats::BuildKeyStatsForNullRow() {
+-    // add empty value for column keys that not hit
++    // Missing values are null; an empty string is a valid string value.
+     for (const auto& key : column_keys_) {
+-        parquet_writer_->AppendValue(key.ToColumnName(), "");
++        parquet_writer_->AppendValue(key.ToColumnName(), "", true);
+     }
+ 
+     // add an empty BSON document to the shared column
+@@ -1190,10 +1190,10 @@ JsonKeyStats::BuildKeyStatsForRow(std::string_view json_str, uint32_t row_id) {
+         }
+         hit_keys.insert(key);
+     }
+-    // add empty value for column keys that not hit
++    // Append null for column keys that were not present in this row.
+     for (const auto& key : column_keys_) {
+         if (hit_keys.find(key) == hit_keys.end()) {
+-            parquet_writer_->AppendValue(key.ToColumnName(), "");
++            parquet_writer_->AppendValue(key.ToColumnName(), "", true);
+         }
+     }
+ 
+@@ -1726,6 +1726,7 @@ JsonKeyStats::GetMetaFilePath() {
+ 
+ void
+ JsonKeyStats::WriteMetaFile() {
++    json_stats_meta_.SetInt64(META_KEY_PRESERVES_EMPTY_STRINGS, 1);
+     json_stats_meta_.SetLayoutTypeMap(key_types_);
+     json_stats_meta_.SetInt64(META_KEY_NUM_ROWS, num_rows_);
+     json_stats_meta_.SetInt64(META_KEY_NUM_SHREDDING_COLUMNS,
+@@ -1781,7 +1782,8 @@ JsonKeyStats::LoadMetaFile(const std::string& remote_path, OpContext* ctx) {
+     }
+     storage::ThrowIfCancelled(ctx->cancellation_token,
+                               "load JSON stats metadata");
+-    key_field_map_ = JsonStatsMeta::DeserializeToKeyFieldMap(content);
++    key_field_map_ = JsonStatsMeta::DeserializeToKeyFieldMap(
++        content, &preserves_empty_strings_);
+ }
+ 
+ BinarySet
+```
+
+**File**: `internal/core/src/segcore/json_stats/JsonKeyStats.h` (modified, +27/-3)
+```diff
+@@ -432,11 +432,34 @@ class JsonKeyStats {
+     }
+ 
+  public:
++    // Legacy typed string columns cannot distinguish empty strings from null.
++    // This reports whether a path is lossless. Filters accept legacy false
++    // negatives, but EXISTS beneath an odd number of NOTs must recheck raw
++    // JSON to avoid false positives. Shared BSON strings are lossless.
++    bool
++    CanUseForPath(const std::string& pointer, bool include_descendants) const {
++        if (preserves_empty_strings_) {
++            return true;
++        }
++        // Scalar comparisons only read the exact path. EXISTS also depends
++        // on descendants, whose lost empty strings can make a parent exist.
++        const auto fields = include_descendants
++                                ? GetShreddingFieldsWithPrefix(pointer)
++                                : GetShreddingFields(pointer);
++        for (const auto& field : fields) {
++            if (shred_field_data_type_map_.at(field) == JSONType::STRING) {
++                return false;
++            }
++        }
++        return true;
++    }
++
+     std::set<std::string>
+-    GetShreddingFields(const std::string& pointer) {
++    GetShreddingFields(const std::string& pointer) const {
+         std::set<std::string> fields;
+-        if (key_field_map_.find(pointer) != key_field_map_.end()) {
+-            for (const auto& field : key_field_map_[pointer]) {
++        const auto it = key_field_map_.find(pointer);
++        if (it != key_field_map_.end()) {
++            for (const auto& field : it->second) {
+                 if (shred_field_data_type_map_.find(field) !=
+                     shred_field_data_type_map_.end()) {
+                     fields.insert(field);
+@@ -812,6 +835,7 @@ class JsonKeyStats {
+ 
+     // Meta file for storing layout type map and other metadata
+     JsonStatsMeta json_stats_meta_;
++    bool preserves_empty_strings_{false};
+     int64_t meta_file_size_{0};
+ 
+     // Friend accessor for unit tests to call private methods safely.
+```
+
+---
+
+### Incident Patch 3: `13e0b984` (2026-12-16)
+**Commit Message**: test: fix datacoord test compile errors after GenericCatalog migration (#57001)
+
+## Summary
+
+Fix two test compilation errors on `master` introduced when
+[#56279](https://github.com/milvus-io/milvus/pull/56279)
+(`GenericCatalog` migration) merged concurrently with
+[#56372](https://github.com/milvus-io/milvus/pull/56372) and
+[#56954](https://github.com/milvus-io/milvus/pull/56954):
+
+- `internal/datacoord/meta/dataview_pkready_test.go`: remove the extra
+third argument from `datacoord.NewCatalog(NewMetaMemoryKV(), "")`.
+- `internal/datacoord/services_test.go`: replace removed
+`m.Catalog.ListSegments(ctx, 100)` with `metastore.ListSegments(ctx,
+m.Catalog, 100, "")`.
+
+## Validation
+
+- Cloud `milvus-dev-cli go-ut` on `./internal/datacoord/meta` and
+`./internal/datacoord` passed with these two fixes applied.
+
+Signed-off-by: Wei Liu <[REDACTED_EMAIL]>
+
+**File**: `internal/datacoord/meta/dataview_pkready_test.go` (modified, +1/-1)
+```diff
+@@ -51,7 +51,7 @@ func TestLoadableProjectionHonorsPKReadyPolicy(t *testing.T) {
  		},
  	}
- 	require.NoError(t, w.handleWatchErr(rpctypes.ErrLeaderChanged))
--	require.Equal(t, 3, stub.getCalls)
-+	require.Equal(t, 4, stub.getCalls)
- 	require.True(t, rewatched)
- 	require.EqualValues(t, 20, stub.revision)
- 	require.Equal(t, clientv3.WatchChan(stub.events), w.rch)
-@@ -92,7 +96,7 @@ func TestSessionWatcher_LeaderChangedRecovery(t *testing.T) {
- 	}
- 
- 	require.ErrorIs(t, w.handleWatchErr(rpctypes.ErrPermissionDenied), rpctypes.ErrPermissionDenied)
--	require.Equal(t, 3, stub.getCalls, "permission denied must not retry")
-+	require.Equal(t, 4, stub.getCalls, "permission denied must not retry")
- 	_, open := <-w.eventCh
- 	require.False(t, open)
- }
+ 	newMeta := func(t *testing.T) *Meta {
+-		catalog := datacoord.NewCatalog(NewMetaMemoryKV(), "", "")
++		catalog := datacoord.NewCatalog(NewMetaMemoryKV(), "")
+ 		metaStore := metacache.NewMetaStore(nil)
+ 		metaStore.PutCollection(&CollectionInfo{ID: 100, Schema: schema})
+ 		segments := NewSegmentsInfo(metaStore)
 ```
 
-**File**: `pkg/util/etcd/etcd_util.go` (modified, +35/-8)
+**File**: `internal/datacoord/services_test.go` (modified, +1/-1)
 ```diff
-@@ -41,10 +41,34 @@ import (
- 	"github.com/milvus-io/milvus/pkg/v3/util/merr"
- )
- 
-+// isGRPCRequestTimeout reports whether err wraps a remote gRPC deadline status,
-+// including etcd <= 3.5.9's codes.Unknown "context deadline exceeded" form.
-+// etcd <= 3.5.9 links grpc-go v1.41.0, which converts a raw
-+// context.DeadlineExceeded returned by linearizableReadLoop / togRPCError into
-+// codes.Unknown. Local context.DeadlineExceeded is deliberately excluded so
-+// callers can distinguish a server timeout from their own expired context.
-+func isGRPCRequestTimeout(err error) bool {
-+	// Unwrap the inner gRPC status directly: status.FromError overwrites
-+	// Message() with err.Error() when matching a wrapped error, which would
-+	// hide the exact description from etcd below.
-+	var gs interface{ GRPCStatus() *status.Status }
-+	if errors.As(err, &gs) {
-+		if st := gs.GRPCStatus(); st != nil {
-+			if st.Code() == codes.DeadlineExceeded {
-+				return true
-+			}
-+			if st.Code() == codes.Unknown && st.Message() == context.DeadlineExceeded.Error() {
-+				return true
-+			}
-+		}
-+	}
-+	return false
-+}
-+
- // IsRequestTimeout reports whether a single etcd request exceeded its deadline.
- // A caller retrying a background read must also honor its own context.
- func IsRequestTimeout(err error) bool {
--	return errors.Is(err, context.DeadlineExceeded) || status.Code(err) == codes.DeadlineExceeded
-+	return errors.Is(err, context.DeadlineExceeded) || isGRPCRequestTimeout(err)
- }
- 
- // IsRetriableWatchErr reports whether an etcd watch error can be recovered by
-@@ -57,10 +81,12 @@ func IsRequestTimeout(err error) bool {
- //     enabled, clientv3 authenticates before opening every watch stream.
- //     Authenticate is a raft request, so it fails with leader changed, no
- //     leader, server stopped, request timed out, ... while a member restarts
--//     or the cluster elects a leader. clientv3 converts the failure to an
--//     EtcdError, which the watch reconnect loop treats as a halt error, so the
--//     watch is canceled with that error instead of being reconnected. The
--//     watch owner must re-establish the watch once etcd recovers.
-+//     or the cluster elects a leader. Authenticate also starts with a
-+//     linearizableReadNotify, so server-side read timeouts surface as gRPC
-+//     DeadlineExceeded (or codes.Unknown "context deadline exceeded" on
-+//     etcd <= 3.5.9). clientv3 treats these non-Unavailable errors as halt
-+//     errors, canceling the watch instead of reconnecting. The watch owner
-+//     must re-establish the watch once etcd recovers.
- //   - auth-token errors (ErrInvalidAuthToken, ErrUserEmpty, ErrAuthOldRevision):
- //     with etcd auth enabled, the auth token held by a client can be
- //     invalidated server-side (the default "simple" token is GC'd after idle
-@@ -80,13 +106,14 @@ func IsRequestTimeout(err error) bool {
- // source of Unauthenticated, so matching the sentinel is both sufficient and
- // narrower than trusting the code.
- func IsRetriableWatchErr(err error) bool {
--	if err == nil {
-+	if err == nil || errors.IsAny(err, context.Canceled, context.DeadlineExceeded) {
- 		return false
- 	}
- 	return errors.Is(err, rpctypes.ErrCompacted) ||
- 		errors.Is(err, rpctypes.ErrInvalidAuthToken) ||
- 		errors.Is(err, rpctypes.ErrUserEmpty) ||
- 		errors.Is(err, rpctypes.ErrAuthOldRevision) ||
-+		isGRPCRequestTimeout(err) ||
- 		IsRetriableEtcdErr(err)
- }
- 
-@@ -131,14 +158,14 @@ type ClientOption func(*clientv3.Config)
- // IsRetriableStartupErr includes RPC deadlines while the component is waiting to serve.
- // The caller's context controls the lifetime of the retry loop.
- func IsRetriableStartupErr(err error) bool {
--	return errors.Is(err, context.DeadlineExceeded) || status.Code(err) == codes.DeadlineExceeded || IsRetriableEtcdErr(err)
-+	return IsRequestTimeout(err) || IsRetriableEtcdErr(err)
- }
- 
- // StartupErrorCategory returns a diagnostic safe to log even when the wrapped
- // error contains credentials, certificate paths or transport details.
- func StartupErrorCategory(err error) string {
- 	switch {
--	case errors.Is(err, context.DeadlineExceeded):
-+	case IsRequestTimeout(err):
- 		return codes.DeadlineExceeded.String()
- 	case errors.Is(err, context.Canceled):
- 		return codes.Canceled.String()
-```
-
-**File**: `pkg/util/etcd/etcd_util_test.go` (modified, +35/-0)
-```diff
-@@ -43,6 +43,7 @@ func TestStartupErrorCategory(t *testing.T) {
- 		{context.DeadlineExceeded, "DeadlineExceeded"},
- 		{context.Canceled, "Canceled"},
- 		{status.Error(codes.DeadlineExceeded, "private endpoint"), "DeadlineExceeded"},
-+		{status.Error(codes.Unknown, context.DeadlineExceeded.Error()), "DeadlineExceeded"},
- 		{rpctypes.ErrAuthFailed, "AuthenticationFailed"},
- 		{rpctypes.ErrPermissionDenied, "PermissionDenied"},
- 		{&os.PathError{Op: "open", Path: "private certificate path", Err: os.ErrNotExist}, "FileNotFound"},
-@@ -62,6 +63,8 @@ func TestRetryAtStartup(t *testing.T) {
- 	}{
- 		{"dial timeout", errors.Wrap(context.DeadlineExceeded, "dial"), true},
- 		{"RPC timeout", status.Error(codes.DeadlineExceeded, "request timeout"), true},
-+		{"etcd 3.5 unknown deadline", status.Error(codes.Unknown, context.DeadlineExceeded.Error()), true},
-+		{"unmapped unknown error", status.Error(codes.Unknown, "other server error"), false},
- 		{"leader election", rpctypes.ErrNoLeader, true},
- 		{"authentication rejected", rpctypes.ErrAuthFailed, false},
- 		{"permission denied", rpctypes.ErrPermissionDenied, false},
-@@ -110,6 +113,33 @@ func TestRetryAtStartup(t *testing.T) {
- 	})
- }
- 
-+func TestIsRequestTimeout(t *testing.T) {
-+	cases := []struct {
-+		name string
-+		err  error
-+		want bool
-+	}{
-+		{"nil", nil, false},
-+		{"context deadline exceeded", context.DeadlineExceeded, true},
-+		{"wrapped context deadline exceeded", errors.Wrap(context.DeadlineExceeded, "get sessions failed"), true},
-+		{"grpc deadline exceeded", status.Error(codes.DeadlineExceeded, "request timeout"), true},
-+		{"merr wrapped grpc deadline exceeded", merr.Wrapf(status.Error(codes.DeadlineExceeded, "request timeout"), "proxy manager failed to watch proxy"), true},
-+		{"etcd 3.5 unknown deadline", status.Error(codes.Unknown, context.DeadlineExceeded.Error()), true},
-+		{"merr wrapped etcd 3.5 unknown deadline", merr.Wrapf(status.Error(codes.Unknown, context.DeadlineExceeded.Error()), "proxy manager failed to watch proxy"), true},
-+		{"grpc unknown other message", status.Error(codes.Unknown, "other server error"), false},
-+		{"grpc unknown prefixed deadline message", status.Error(codes.Unknown, "wrapped: context deadline exceeded"), false},
-+		{"plain non-grpc deadline message", errors.New(context.DeadlineExceeded.Error()), false},
-+		{"merr non-grpc deadline message", merr.WrapErrServiceInternal(context.DeadlineExceeded.Error()), false},
-+		{"context canceled", context.Canceled, false},
-+		{"permission denied", rpctypes.ErrPermissionDenied, false},
-+	}
-+	for _, c := range cases {
-+		t.Run(c.name, func(t *testing.T) {
-+			assert.Equal(t, c.want, IsRequestTimeout(c.err))
-+		})
-+	}
-+}
-+
- func TestIsRetriableWatchErr(t *testing.T) {
- 	cases := []struct {
- 		name string
-@@ -142,6 +172,10 @@ func TestIsRetriableWatchErr(t *testing.T) {
- 		{"corrupt cluster", rpctypes.ErrCorrupt, false},
- 		{"context canceled", context.Canceled, false},
- 		{"context deadline exceeded", context.DeadlineExceeded, false},
-+		{"grpc deadline exceeded", status.Error(codes.DeadlineExceeded, context.DeadlineExceeded.Error()), true},
-+		{"etcd 3.5 unknown deadline", status.Error(codes.Unknown, context.DeadlineExceeded.Error()), true},
-+		{"grpc unknown other message", status.Error(codes.Unknown, "other server error"), false},
-+		{"plain non-grpc deadline message", errors.New(context.DeadlineExceeded.Error()), false},
- 		{"lease not found", rpctypes.ErrLeaseNotFound, false},
- 		{"generic error", errors.New("some other error"), false},
- 	}
-@@ -182,6 +216,7 @@ func TestIsRetriableEtcdErr(t *testing.T) {
- 		{"corrupt cluster", rpctypes.ErrCorrupt, false},
- 		{"context canceled", context.Canceled, false},
- 		{"context deadline exceeded", context.DeadlineExceeded, false},
-+		{"etcd 3.5 unknown deadline", status.Error(codes.Unknown, context.DeadlineExceeded.Error()), false},
- 		{"generic error", errors.New("some other error"), false},
- 	}
- 	for _, c := range cases {
-```
-
-**File**: `pkg/util/etcd/watch_auth_failure_test.go` (modified, +5/-0)
-```diff
-@@ -28,6 +28,8 @@ import (
- 	"go.etcd.io/etcd/api/v3/v3rpc/rpctypes"
- 	clientv3 "go.etcd.io/etcd/client/v3"
- 	"google.golang.org/grpc"
-+	"google.golang.org/grpc/codes"
-+	"google.golang.org/grpc/status"
- 	"google.golang.org/grpc/test/bufconn"
- )
- 
-@@ -66,6 +68,9 @@ func TestIsRetriableWatchErr_WatchCanceledByAuthFailure(t *testing.T) {
- 		{"not capable", rpctypes.ErrGRPCNotCapable, false},
- 		{"unhealthy", rpctypes.ErrGRPCUnhealthy, true},
- 		{"too many requests", rpctypes.ErrGRPCRequestTooManyRequests, true},
-+		{"grpc deadline exceeded", status.Error(codes.DeadlineExceeded, context.DeadlineExceeded.Error()), true},
-+		{"etcd 3.5 unknown deadline", status.Error(codes.Unknown, context.DeadlineExceeded.Error()), true},
-+		{"unmapped unknown error", status.Error(codes.Unknown, "other server error"), false},
- 	}
- 	for _, c := range cases {
- 		t.Run(c.name, func(t *testing.T) {
-```
-
----
-
-### Incident Patch 3: `b575a57d` (2026-12-15)
-**Commit Message**: fix: use point quota lookup in import disk quota checks (#56932)
-
-issue: #56931
-
-## Summary
-
-`CheckDiskQuota` and `CheckImportV3DiskQuota` previously called
-`Meta.GetQuotaInfo()` on every import planning pass, cloning the full
-per-collection and per-partition quota snapshot across all collections
-in the cluster just to read `TotalBinlogSize` and a single collection's
-binlog usage. On million-collection clusters, this O(N) map clone
-saturated the single-goroutine `importCheckerV3` loop.
-
-## Changes
-
-- **Short-circuit unlimited quotas & single-collection fast path**
-(`internal/datacoord/bulkimport/util.go`):
-  - Consolidate V2/V3 disk quota checking into `checkImportDiskQuota`.
-- Short-circuit immediately (returning `requestSize` to preserve
-`RequestedDiskSize` tracking) when both `DiskQuota` and
-`DiskQuotaPerCollection` are unlimited (`-1` / `math.MaxFloat64`).
-- Use `Meta.GetCollectionDiskQuotaUsage(colID)` when only
-`DiskQuotaPerCollection` is finite so cache-disabled scans only touch
-the target collection.
-- **Point lookup & zero-alloc steady state**
-(`internal/datacoord/meta/quota_cache.go`,
-`internal/datacoord/meta/quota_metrics_cache.go`):
-- Add value struct `DiskQuotaUsage{To
-
-**File**: `internal/datacoord/bulkimport/util.go` (modified, +33/-56)
-```diff
-@@ -609,51 +609,14 @@ func CheckDiskQuota(ctx context.Context, job ImportJob, mt *meta.Meta, importMet
- 		return 0, nil
- 	}
- 
--	var (
--		requestedTotal       int64
--		requestedCollections = make(map[int64]int64)
--	)
--	for _, j := range importMeta.GetJobBy(ctx) {
--		requested := j.GetRequestedDiskSize()
--		requestedTotal += requested
--		requestedCollections[j.GetCollectionID()] += requested
--	}
--
--	err := merr.WrapErrServiceQuotaExceeded("disk quota exceeded, please allocate more resources")
--	quotaInfo := mt.GetQuotaInfo()
--	totalUsage, collectionsUsage := quotaInfo.TotalBinlogSize, quotaInfo.CollectionBinlogSize
--
- 	tasks := importMeta.GetTaskByJob(ctx, job.GetJobID(), WithType(PreImportTaskType))
--	files := make([]*datapb.ImportFileStats, 0)
-+	var requestSize int64
- 	for _, task := range tasks {
--		files = append(files, task.GetFileStats()...)
--	}
--	requestSize := lo.SumBy(files, func(file *datapb.ImportFileStats) int64 {
--		return file.GetTotalMemorySize()
--	})
--
--	totalDiskQuota := Params.QuotaConfig.DiskQuota.GetAsFloat()
--	if float64(totalUsage+requestedTotal+requestSize) > totalDiskQuota {
--		mlog.Warn(ctx, "global disk quota exceeded", mlog.FieldJobID(job.GetJobID()),
--			mlog.Bool("enabled", Params.QuotaConfig.DiskProtectionEnabled.GetAsBool()),
--			mlog.Int64("totalUsage", totalUsage),
--			mlog.Int64("requestedTotal", requestedTotal),
--			mlog.Int64("requestSize", requestSize),
--			mlog.Float64("totalDiskQuota", totalDiskQuota))
--		return 0, err
--	}
--	collectionDiskQuota := Params.QuotaConfig.DiskQuotaPerCollection.GetAsFloat()
--	colID := job.GetCollectionID()
--	if float64(collectionsUsage[colID]+requestedCollections[colID]+requestSize) > collectionDiskQuota {
--		mlog.Warn(ctx, "collection disk quota exceeded", mlog.FieldJobID(job.GetJobID()),
--			mlog.Bool("enabled", Params.QuotaConfig.DiskProtectionEnabled.GetAsBool()),
--			mlog.Int64("collectionsUsage", collectionsUsage[colID]),
--			mlog.Int64("requestedCollection", requestedCollections[colID]),
--			mlog.Int64("requestSize", requestSize),
--			mlog.Float64("collectionDiskQuota", collectionDiskQuota))
--		return 0, err
-+		for _, file := range task.GetFileStats() {
-+			requestSize += file.GetTotalMemorySize()
-+		}
- 	}
--	return requestSize, nil
-+	return checkImportDiskQuota(ctx, job, mt, importMeta, requestSize)
- }
- 
- // CheckImportV3DiskQuota is the V3 counterpart of CheckDiskQuota. V3 has no
-@@ -672,39 +635,53 @@ func CheckImportV3DiskQuota(ctx context.Context, job ImportJob, mt *meta.Meta, i
- 		mlog.Info(ctx, "skip disk quota check for import", mlog.FieldJobID(job.GetJobID()))
- 		return 0, nil
- 	}
-+	return checkImportDiskQuota(ctx, job, mt, importMeta, fragmentBytes)
-+}
-+
-+func checkImportDiskQuota(ctx context.Context, job ImportJob, mt *meta.Meta, importMeta ImportMeta, requestSize int64) (int64, error) {
-+	totalDiskQuota := Params.QuotaConfig.DiskQuota.GetAsFloat()
-+	collectionDiskQuota := Params.QuotaConfig.DiskQuotaPerCollection.GetAsFloat()
-+	needTotal := totalDiskQuota < math.MaxFloat64
-+	needCollection := collectionDiskQuota < math.MaxFloat64
-+	if !needTotal && !needCollection {
-+		return requestSize, nil
-+	}
- 
-+	colID := job.GetCollectionID()
- 	var (
--		requestedTotal       int64
--		requestedCollections = make(map[int64]int64)
-+		requestedTotal      int64
-+		requestedCollection int64
- 	)
- 	for _, j := range importMeta.GetJobBy(ctx) {
- 		requested := j.GetRequestedDiskSize()
- 		requestedTotal += requested
--		requestedCollections[j.GetCollectionID()] += requested
-+		if j.GetCollectionID() == colID {
-+			requestedCollection += requested
-+		}
- 	}
- 
- 	err := merr.WrapErrServiceQuotaExceeded("disk quota exceeded, please allocate more resources")
--	quotaInfo := mt.GetQuotaInfo()
--	totalUsage, collectionsUsage := quotaInfo.TotalBinlogSize, quotaInfo.CollectionBinlogSize
--	requestSize := fragmentBytes
-+	var usage meta.DiskQuotaUsage
-+	if needTotal {
-+		usage = mt.GetDiskQuotaUsage(colID)
-+	} else {
-+		usage.CollectionBytes = mt.GetCollectionDiskQuotaUsage(colID)
-+	}
- 
--	totalDiskQuota := Params.QuotaConfig.DiskQuota.GetAsFloat()
--	if float64(totalUsage+requestedTotal+requestSize) > totalDiskQuota {
-+	if needTotal && float64(usage.TotalBytes+requestedTotal+requestSize) > totalDiskQuota {
- 		mlog.Warn(ctx, "global disk quota exceeded", mlog.FieldJobID(job.GetJobID()),
- 			mlog.Bool("enabled", Params.QuotaConfig.DiskProtectionEnabled.GetAsBool()),
--			mlog.Int64("totalUsage", totalUsage),
-+			mlog.Int64("totalUsage", usage.TotalBytes),
- 			mlog.Int64("requestedTotal", requestedTotal),
- 			mlog.Int64("requestSize", requestSize),
- 			mlog.Float64("totalDiskQuota", totalDiskQuota))
- 		return 0, err
- 	}
--	collectionDiskQuota := Params.QuotaConfig.DiskQuotaPerCollection.GetAsFloat()
--	colID := job.GetCollectionID()
--	if float64(collectionsUsage[colID]+requestedCollections[colID]+requestSize) > collectionDiskQuota {
-+	if needCollection && float64(usage.CollectionBytes+requestedCollection+requestSize) > collectionDiskQuota {
- 		mlog.Warn(ctx, "collection di
-```
-
-**File**: `internal/datacoord/bulkimport/util_test.go` (modified, +110/-0)
-```diff
-@@ -714,6 +714,116 @@ func TestImportUtil_CheckDiskQuota(t *testing.T) {
- 	assert.True(t, errors.Is(err, merr.ErrServiceQuotaExceeded))
- }
- 
-+func TestImportUtil_CheckImportV3DiskQuota(t *testing.T) {
-+	ctx := t.Context()
-+	mt, err := meta.NewMemoryMeta(t)
-+	assert.NoError(t, err)
-+
-+	otherJob := &Job{
-+		ImportJob: &datapb.ImportJob{
-+			JobID:             1,
-+			CollectionID:      200,
-+			RequestedDiskSize: 2000 * 1024 * 1024,
-+		},
-+	}
-+	sameColJob := &Job{
-+		ImportJob: &datapb.ImportJob{
-+			JobID:             2,
-+			CollectionID:      100,
-+			RequestedDiskSize: 1000 * 1024 * 1024,
-+		},
-+	}
-+	job := &Job{
-+		ImportJob: &datapb.ImportJob{
-+			JobID:        3,
-+			CollectionID: 100,
-+		},
-+	}
-+
-+	assert.NoError(t, mt.AddSegment(ctx, &meta.SegmentInfo{
-+		SegmentInfo: &datapb.SegmentInfo{
-+			ID: 10, CollectionID: 100, State: commonpb.SegmentState_Flushed,
-+			Stats: &datapb.Statistics{InsertBinlogSize: 2500 * 1024 * 1024},
-+		},
-+	}))
-+	assert.NoError(t, mt.AddSegment(ctx, &meta.SegmentInfo{
-+		SegmentInfo: &datapb.SegmentInfo{
-+			ID: 11, CollectionID: 200, State: commonpb.SegmentState_Flushed,
-+			Stats: &datapb.Statistics{InsertBinlogSize: 1500 * 1024 * 1024},
-+		},
-+	}))
-+
-+	const fragmentBytes = int64(2000 * 1024 * 1024)
-+
-+	defer Params.Reset(Params.QuotaConfig.DiskProtectionEnabled.Key)
-+	defer Params.Reset(Params.QuotaConfig.DiskQuota.Key)
-+	defer Params.Reset(Params.QuotaConfig.DiskQuotaPerCollection.Key)
-+	defer Params.Reset(Params.QuotaConfig.CollectionStatsCacheEnabled.Key)
-+
-+	// Disk protection disabled -> returns 0 without querying importMeta.
-+	Params.Save(Params.QuotaConfig.DiskProtectionEnabled.Key, "false")
-+	reserved, err := CheckImportV3DiskQuota(ctx, job, mt, NewMockImportMeta(t), fragmentBytes)
-+	assert.NoError(t, err)
-+	assert.Zero(t, reserved)
-+
-+	// SkipDiskQuotaCheck option -> returns 0 without querying importMeta.
-+	Params.Save(Params.QuotaConfig.DiskProtectionEnabled.Key, "true")
-+	job.Options = []*commonpb.KeyValuePair{
-+		{Key: importutilv2.BackupFlag, Value: "true"},
-+		{Key: importutilv2.SkipDQC, Value: "true"},
-+	}
-+	reserved, err = CheckImportV3DiskQuota(ctx, job, mt, NewMockImportMeta(t), fragmentBytes)
-+	assert.NoError(t, err)
-+	assert.Zero(t, reserved)
-+
-+	// Unlimited quotas (default -1) -> short-circuits without querying importMeta or meta,
-+	// while still returning fragmentBytes to record RequestedDiskSize.
-+	job.Options = nil
-+	Params.Save(Params.QuotaConfig.DiskQuota.Key, "-1")
-+	Params.Save(Params.QuotaConfig.DiskQuotaPerCollection.Key, "-1")
-+	reserved, err = CheckImportV3DiskQuota(ctx, job, mt, NewMockImportMeta(t), fragmentBytes)
-+	assert.NoError(t, err)
-+	assert.Equal(t, fragmentBytes, reserved)
-+
-+	for _, cacheEnabled := range []string{"false", "true"} {
-+		t.Run("cache="+cacheEnabled, func(t *testing.T) {
-+			Params.Save(Params.QuotaConfig.CollectionStatsCacheEnabled.Key, cacheEnabled)
-+			importMeta := NewMockImportMeta(t)
-+			importMeta.EXPECT().GetJobBy(mock.Anything).Return([]ImportJob{otherJob, sameColJob, job})
-+
-+			// Total usage = 4000MB, total requested = 3000MB, request = 2000MB -> 9000MB.
-+			// Col 100 usage = 2500MB, col 100 requested = 1000MB, request = 2000MB -> 5500MB.
-+			Params.Save(Params.QuotaConfig.DiskQuota.Key, "10000")
-+			Params.Save(Params.QuotaConfig.DiskQuotaPerCollection.Key, "6000")
-+			reserved, err := CheckImportV3DiskQuota(ctx, job, mt, importMeta, fragmentBytes)
-+			assert.NoError(t, err)
-+			assert.Equal(t, fragmentBytes, reserved)
-+
-+			// Global quota exceeded (8500MB < 9000MB).
-+			Params.Save(Params.QuotaConfig.DiskQuota.Key, "8500")
-+			_, err = CheckImportV3DiskQuota(ctx, job, mt, importMeta, fragmentBytes)
-+			assert.True(t, errors.Is(err, merr.ErrServiceQuotaExceeded))
-+
-+			// Global quota sufficient, per-collection quota exceeded (5000MB < 5500MB).
-+			Params.Save(Params.QuotaConfig.DiskQuota.Key, "10000")
-+			Params.Save(Params.QuotaConfig.DiskQuotaPerCollection.Key, "5000")
-+			_, err = CheckImportV3DiskQuota(ctx, job, mt, importMeta, fragmentBytes)
-+			assert.True(t, errors.Is(err, merr.ErrServiceQuotaExceeded))
-+
-+			// Per-collection quota only (global quota unlimited).
-+			Params.Save(Params.QuotaConfig.DiskQuota.Key, "-1")
-+			Params.Save(Params.QuotaConfig.DiskQuotaPerCollection.Key, "6000")
-+			reserved, err = CheckImportV3DiskQuota(ctx, job, mt, importMeta, fragmentBytes)
-+			assert.NoError(t, err)
-+			assert.Equal(t, fragmentBytes, reserved)
-+
-+			Params.Save(Params.QuotaConfig.DiskQuotaPerCollection.Key, "5000")
-+			_, err = CheckImportV3DiskQuota(ctx, job, mt, importMeta, fragmentBytes)
-+			assert.True(t, errors.Is(err, merr.ErrServiceQuotaExceeded))
-+		})
-+	}
-+}
-+
- func TestImportUtil_DropImportTask(t *testing.T) {
- 	cluster := session.NewMockCluster(t)
- 	cluster.EXPECT().DropImport(mock.Anything, mock.Anything).Return(nil)
-```
-
-**File**: `internal/datacoord/meta/quota_cache.go` (modified, +36/-4)
-```diff
-@@ -240,6 +240,31 @@ func (s *SegmentsInfo) ReadQuotaSnapshot(full bool) *metricsinfo.QuotaSnapshot {
- 	return &metricsinfo.QuotaSnapshot{Full: full, BaselineGeneration: s.quota.baseline, Revision: s.quota.revision, TotalBytes: s.quota.total, Collections: changes, ScannedSegments: scanned}
- }
- 
-+// DiskQuotaUsage holds cluster-wide and single-collection quota binlog bytes
-+// (excluding unhealthy and importing segments).
-+type DiskQuotaUsage struct {
-+	TotalBytes      int64
-+	CollectionBytes int64
-+}
-+
-+// readCollectionQuotaUsage refreshes invalidated collections and returns the
-+// cluster-wide total binlog bytes and the target collection's binlog bytes
-+// without copying the full collection snapshot map.
-+func (s *SegmentsInfo) readCollectionQuotaUsage(collectionID int64, keepPending bool) DiskQuotaUsage {
-+	s.quota.watchCollections.Do(s.watchCollectionQuotaChanges)
-+	s.quota.mu.Lock()
-+	defer s.quota.mu.Unlock()
-+	s.refreshQuota()
-+	usage := DiskQuotaUsage{TotalBytes: s.quota.total}
-+	if val := s.quota.values[collectionID]; val != nil && val.HasQuota {
-+		usage.CollectionBytes = val.Bytes
-+	}
-+	if !keepPending {
-+		s.discardQuotaPendingLocked()
-+	}
-+	return usage
-+}
-+
- // AcknowledgeQuotaSnapshot clears only values actually incorporated by the
- // consumer. It cannot clear a newer publication or metadata awaiting refresh.
- func (s *SegmentsInfo) AcknowledgeQuotaSnapshot(snapshot *metricsinfo.QuotaSnapshot) {
-@@ -289,13 +314,20 @@ func (s *SegmentsInfo) resetQuotaCache() {
- 	metrics.DataCoordQuotaCachePending.WithLabelValues("consumer").Set(0)
- }
- 
-+func (s *SegmentsInfo) discardQuotaPendingLocked() {
-+	if len(s.quota.pending) == 0 && s.quota.consumerNeedsFull {
-+		return
-+	}
-+	s.quota.pending = make(map[int64]*metricsinfo.CollectionQuotaSnapshot)
-+	s.quota.baseline++
-+	s.quota.consumerNeedsFull = true
-+	metrics.DataCoordQuotaCachePending.WithLabelValues("consumer").Set(0)
-+}
-+
- func (s *SegmentsInfo) discardQuotaPendingWithoutConsumer() {
- 	s.quota.mu.Lock()
- 	defer s.quota.mu.Unlock()
- 	if !Params.QuotaConfig.LocalQuotaCalculationEnabled.GetAsBool() {
--		s.quota.pending = make(map[int64]*metricsinfo.CollectionQuotaSnapshot)
--		s.quota.baseline++
--		s.quota.consumerNeedsFull = true
--		metrics.DataCoordQuotaCachePending.WithLabelValues("consumer").Set(0)
-+		s.discardQuotaPendingLocked()
- 	}
- }
-```
-
-**File**: `internal/datacoord/meta/quota_cache_test.go` (modified, +85/-1)
-```diff
-@@ -67,7 +67,14 @@ func TestQuotaCacheMatchesFullScan(t *testing.T) {
- 		if step%5 == 0 {
- 			m.Segments.DropSegment(id)
- 		}
--		require.Equal(t, m.getQuotaInfoByScan(), m.GetQuotaInfo(), "step %d", step)
-+		expected := m.getQuotaInfoByScan()
-+		for colID := int64(1); colID <= 6; colID++ {
-+			usage := m.GetDiskQuotaUsage(colID)
-+			require.Equal(t, expected.TotalBinlogSize, usage.TotalBytes, "step %d col %d", step, colID)
-+			require.Equal(t, expected.CollectionBinlogSize[colID], usage.CollectionBytes, "step %d col %d", step, colID)
-+			require.Equal(t, expected.CollectionBinlogSize[colID], m.GetCollectionDiskQuotaUsage(colID), "step %d col %d", step, colID)
-+		}
-+		require.Equal(t, expected, m.GetQuotaInfo(), "step %d", step)
- 		require.Equal(t, m.getAllCollectionNumRowsByScan(), m.GetAllCollectionNumRows(), "step %d", step)
- 	}
- }
-@@ -311,6 +318,83 @@ func TestQuotaCacheRollbackRequiresNewBaseline(t *testing.T) {
- 	require.Empty(t, s.ReadQuotaSnapshot(false).Collections)
- }
- 
-+func TestGetDiskQuotaUsagePointLookup(t *testing.T) {
-+	paramtable.Init()
-+	setQuotaTestParam(t, &Params.QuotaConfig.CollectionStatsCacheEnabled, "true")
-+	setQuotaTestParam(t, &Params.QuotaConfig.LocalQuotaCalculationEnabled, "true")
-+	store := metacache.NewMetaStore(nil)
-+	m := &Meta{MetaStore: store, Segments: NewSegmentsInfo(store)}
-+
-+	for i := int64(1); i <= 10; i++ {
-+		seg := BuildSegment(i, 1, i, "channel")
-+		seg.Stats = &datapb.Statistics{InsertBinlogSize: 100 * i}
-+		m.Segments.SetSegment(i, seg)
-+	}
-+	importingSeg := BuildSegment(3, 1, 99, "channel")
-+	importingSeg.IsImporting = true
-+	importingSeg.Stats = &datapb.Statistics{InsertBinlogSize: 99999}
-+	m.Segments.SetSegment(99, importingSeg)
-+	droppedSeg := BuildSegment(3, 1, 98, "channel")
-+	droppedSeg.State = commonpb.SegmentState_Dropped
-+	droppedSeg.Stats = &datapb.Statistics{InsertBinlogSize: 88888}
-+	m.Segments.SetSegment(98, droppedSeg)
-+
-+	baseline := m.Segments.ReadQuotaSnapshot(true)
-+	m.Segments.AcknowledgeQuotaSnapshot(baseline)
-+
-+	// Point lookup must preserve pending updates for QuotaCenter when a segment mutates.
-+	updated := BuildSegment(3, 1, 100, "channel")
-+	updated.Stats = &datapb.Statistics{InsertBinlogSize: 50}
-+	m.Segments.SetSegment(100, updated)
-+
-+	usage := m.GetDiskQuotaUsage(3)
-+	require.EqualValues(t, 5550, usage.TotalBytes)
-+	require.EqualValues(t, 350, usage.CollectionBytes)
-+	require.EqualValues(t, 350, m.GetCollectionDiskQuotaUsage(3))
-+	require.Zero(t, m.GetDiskQuotaUsage(999).CollectionBytes)
-+	require.Zero(t, m.GetCollectionDiskQuotaUsage(999))
-+
-+	incremental := m.Segments.ReadQuotaSnapshot(false)
-+	require.Contains(t, incremental.Collections, int64(3))
-+	m.Segments.AcknowledgeQuotaSnapshot(incremental)
-+
-+	// Steady-state point lookup must allocate zero heap objects with or without a local consumer.
-+	for _, localEnabled := range []string{"true", "false"} {
-+		setQuotaTestParam(t, &Params.QuotaConfig.LocalQuotaCalculationEnabled, localEnabled)
-+		// Warm once after toggling LocalQuotaCalculationEnabled so consumerNeedsFull settles.
-+		got := m.GetDiskQuotaUsage(3)
-+		require.Equal(t, usage, got)
-+		allocs := testing.AllocsPerRun(100, func() {
-+			u := m.GetDiskQuotaUsage(3)
-+			if u != usage {
-+				t.Fatal("unexpected quota usage")
-+			}
-+		})
-+		require.Zero(t, allocs, "localQuotaCalculationEnabled=%s", localEnabled)
-+	}
-+
-+	// Without a local consumer, dirty updates refreshed by point lookup must not accumulate pending.
-+	extra := BuildSegment(3, 1, 101, "channel")
-+	extra.Stats = &datapb.Statistics{InsertBinlogSize: 25}
-+	m.Segments.SetSegment(101, extra)
-+	usage = m.GetDiskQuotaUsage(3)
-+	require.EqualValues(t, 5575, usage.TotalBytes)
-+	require.EqualValues(t, 375, usage.CollectionBytes)
-+	require.Empty(t, m.Segments.quota.pending)
-+
-+	// Fallback path when CollectionStatsCacheEnabled is disabled must reset cache and match identically.
-+	setQuotaTestParam(t, &Params.QuotaConfig.CollectionStatsCacheEnabled, "false")
-+	usageFallback := m.GetDiskQuotaUsage(3)
-+	require.Equal(t, usage, usageFallback)
-+	require.Equal(t, usage.CollectionBytes, m.GetCollectionDiskQuotaUsage(3))
-+	require.False(t, m.Segments.quota.tracking.Load())
-+	require.Nil(t, m.quotaDisplay)
-+
-+	// Re-enabling cache after reset must rebuild accurately.
-+	setQuotaTestParam(t, &Params.QuotaConfig.CollectionStatsCacheEnabled, "true")
-+	require.Equal(t, usage, m.GetDiskQuotaUsage(3))
-+}
-+
- func BenchmarkQuotaCacheIdle(b *testing.B) {
- 	for _, collections := range []int{1000, 100000} {
- 		b.Run(strconv.Itoa(collections), func(b *testing.B) {
-```
-
-**File**: `internal/datacoord/meta/quota_metrics_cache.go` (modified, +55/-4)
-```diff
-@@ -19,27 +19,78 @@ package meta
- import (
- 	"maps"
- 
-+	"github.com/milvus-io/milvus/pkg/v3/proto/datapb"
- 	"github.com/milvus-io/milvus/pkg/v3/util/metricsinfo"
- )
- 
--// fullQuotaSnapshot reads a full snapshot of the statistics cache for a
--// diagnostic reader. It returns false when the cache is disabled and callers
--// use the full-scan reference.
--func (m *Meta) fullQuotaSnapshot() (*metricsinfo.QuotaSnapshot, bool) {
-+func (m *Meta) disableQuotaCacheIfNeeded() bool {
- 	if !Params.QuotaConfig.CollectionStatsCacheEnabled.GetAsBool() {
- 		m.quotaMetricsMu.Lock()
- 		if !Params.QuotaConfig.CollectionStatsCacheEnabled.GetAsBool() {
- 			m.Segments.resetQuotaCache()
- 			m.quotaDisplay = nil
- 		}
- 		m.quotaMetricsMu.Unlock()
-+		return true
-+	}
-+	return false
-+}
-+
-+// fullQuotaSnapshot reads a full snapshot of the statistics cache for a
-+// diagnostic reader. It returns false when the cache is disabled and callers
-+// use the full-scan reference.
-+func (m *Meta) fullQuotaSnapshot() (*metricsinfo.QuotaSnapshot, bool) {
-+	if m.disableQuotaCacheIfNeeded() {
- 		return nil, false
- 	}
- 	snapshot := m.Segments.ReadQuotaSnapshot(true)
- 	m.Segments.discardQuotaPendingWithoutConsumer()
- 	return snapshot, true
- }
- 
-+// GetDiskQuotaUsage returns cluster-wide and single-collection quota binlog
-+// bytes (excluding unhealthy and importing segments) without cloning the full
-+// collection map.
-+func (m *Meta) GetDiskQuotaUsage(collectionID int64) DiskQuotaUsage {
-+	if m.disableQuotaCacheIfNeeded() {
-+		return m.getDiskQuotaUsageByScan(collectionID)
-+	}
-+	return m.Segments.readCollectionQuotaUsage(collectionID, Params.QuotaConfig.LocalQuotaCalculationEnabled.GetAsBool())
-+}
-+
-+// GetCollectionDiskQuotaUsage returns a single collection's quota binlog bytes
-+// (excluding unhealthy and importing segments). When the stats cache is
-+// disabled it scans only the target collection's segments.
-+func (m *Meta) GetCollectionDiskQuotaUsage(collectionID int64) int64 {
-+	if m.disableQuotaCacheIfNeeded() {
-+		var collectionBytes int64
-+		for _, info := range m.Segments.store.GetSegments(collectionID) {
-+			segment := SegmentInfo{SegmentInfo: info}
-+			if IsSegmentHealthy(&segment) && !segment.GetIsImporting() {
-+				collectionBytes += segment.GetSegmentSize()
-+			}
-+		}
-+		return collectionBytes
-+	}
-+	return m.Segments.readCollectionQuotaUsage(collectionID, Params.QuotaConfig.LocalQuotaCalculationEnabled.GetAsBool()).CollectionBytes
-+}
-+
-+func (m *Meta) getDiskQuotaUsageByScan(collectionID int64) DiskQuotaUsage {
-+	var usage DiskQuotaUsage
-+	m.Segments.store.RangeAllSegments(func(info *datapb.SegmentInfo) bool {
-+		segment := SegmentInfo{SegmentInfo: info}
-+		if IsSegmentHealthy(&segment) && !segment.GetIsImporting() {
-+			size := segment.GetSegmentSize()
-+			usage.TotalBytes += size
-+			if segment.GetCollectionID() == collectionID {
-+				usage.CollectionBytes += size
-+			}
-+		}
-+		return true
-+	})
-+	return usage
-+}
-+
- func (m *Meta) GetQuotaInfo() *metricsinfo.DataCoordQuotaMetrics {
- 	snapshot, ok := m.fullQuotaSnapshot()
- 	if !ok {
-```
-
-**File**: `internal/metacache/segment_table.go` (modified, +27/-2)
-```diff
-@@ -337,12 +337,37 @@ func (t *segmentTable) all() map[int64]*datapb.SegmentInfo {
- 	return result
- }
- 
-+// rangeAll visits every segment with the same per-collection atomicity as
-+// all(), without allocating a cluster-wide segment map. fn must not mutate the
-+// store.
-+func (t *segmentTable) rangeAll(fn func(segment *datapb.SegmentInfo) bool) {
-+	for _, collectionID := range t.shards.Keys() {
-+		shard := t.rlockShard(collectionID)
-+		if shard == nil {
-+			continue
-+		}
-+		stop := false
-+		for id := range shard.ids {
-+			if segment, ok := t.segments.Get(id); ok {
-+				if !fn(segment) {
-+					stop = true
-+					break
-+				}
-+			}
-+		}
-+		shard.mu.RUnlock()
-+		if stop {
-+			return
-+		}
-+	}
-+}
-+
- func (t *segmentTable) len() int {
- 	return t.segments.Len()
- }
- 
--// rangeAll visits every segment without a lock, for metrics.
--func (t *segmentTable) rangeAll(fn func(segment *datapb.SegmentInfo)) {
-+// rangeAllUnlocked visits every segment without shard locks, for metrics.
-+func (t *segmentTable) rangeAllUnlocked(fn func(segment *datapb.SegmentInfo)) {
- 	t.segments.Range(func(_ int64, segment *datapb.SegmentInfo) bool {
- 		fn(segment)
- 		return true
-```
-
-**File**: `internal/metacache/store.go` (modified, +6/-1)
-```diff
-@@ -125,6 +125,7 @@ type MetaView interface {
- 	GetSegment(segmentID int64) (*datapb.SegmentInfo, bool)
- 	GetSegmentsByIDs(segmentIDs []int64) map[int64]*datapb.SegmentInfo
- 	GetAllSegments() map[int64]*datapb.SegmentInfo
-+	RangeAllSegments(fn func(*datapb.SegmentInfo) bool)
- 	GetSegments(collectionID int64) map[int64]*datapb.SegmentInfo
- 	GetSegmentsByChannel(channel string) map[int64]*datapb.SegmentInfo
- 
-@@ -264,6 +265,10 @@ func (s *metaStore) GetAllSegments() map[int64]*datapb.SegmentInfo {
- 	return s.segments.Load().all()
- }
- 
-+func (s *metaStore) RangeAllSegments(fn func(*datapb.SegmentInfo) bool) {
-+	s.segments.Load().rangeAll(fn)
-+}
-+
- func (s *metaStore) GetSegments(collectionID int64) map[int64]*datapb.SegmentInfo {
- 	return s.segments.Load().collection(collectionID)
- }
-@@ -735,7 +740,7 @@ func (s *metaStore) LoadFromCatalog(ctx context.Context, collectionIDs []int64,
- 
- func (s *metaStore) emitSegmentMetrics() {
- 	metrics.DataCoordNumSegments.Reset()
--	s.segments.Load().rangeAll(func(segment *datapb.SegmentInfo) {
-+	s.segments.Load().rangeAllUnlocked(func(segment *datapb.SegmentInfo) {
- 		labels := segMetricLabels(segment)
- 		metrics.DataCoordNumSegments.WithLabelValues(labels[:]...).Inc()
- 
-```
-
-**File**: `internal/metacache/store_test.go` (modified, +21/-0)
-```diff
-@@ -109,6 +109,27 @@ func TestStore_GetAllSegments(t *testing.T) {
- 	assert.Len(t, result, 2)
- }
- 
-+func TestStore_RangeAllSegments(t *testing.T) {
-+	s := NewMetaStore(nil)
-+	s.PutSegment(&datapb.SegmentInfo{ID: 1, CollectionID: 100, InsertChannel: "ch-0", State: commonpb.SegmentState_Flushed})
-+	s.PutSegment(&datapb.SegmentInfo{ID: 2, CollectionID: 100, InsertChannel: "ch-0", State: commonpb.SegmentState_Flushed})
-+	s.PutSegment(&datapb.SegmentInfo{ID: 3, CollectionID: 200, InsertChannel: "ch-1", State: commonpb.SegmentState_Growing})
-+
-+	visited := make(map[int64]bool)
-+	s.RangeAllSegments(func(seg *datapb.SegmentInfo) bool {
-+		visited[seg.GetID()] = true
-+		return true
-+	})
-+	assert.Equal(t, map[int64]bool{1: true, 2: true, 3: true}, visited)
-+
-+	count := 0
-+	s.RangeAllSegments(func(seg *datapb.SegmentInfo) bool {
-+		count++
-+		return false
-+	})
-+	assert.Equal(t, 1, count)
-+}
-+
- func TestStore_LoadSegments(t *testing.T) {
- 	s := NewMetaStore(nil)
- 	segments := []*datapb.SegmentInfo{
+@@ -5206,7 +5206,7 @@ func TestServer_CommitBackfillResult(t *testing.T) {
+ 			require.NoError(t, err)
+ 			require.EqualValues(t, 1, resp.GetCommittedSegments(), "%v", resp.GetSegmentStatuses())
+ 			seg := m.GetSegment(ctx, 805)
+-			persisted, err := m.Catalog.ListSegments(ctx, 100)
++			persisted, err := metastore.ListSegments(ctx, m.Catalog, 100, "")
+ 			require.NoError(t, err)
+ 			require.Len(t, persisted, 1)
+ 			require.Equal(t, seg.GetManifestPath(), persisted[0].GetManifestPath())
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #56939** (2026-12-15): enhance: share the S3 CRT queue size across Go FFI and native storage (@jiaqizho)
-- **PR #56934** (2026-12-15): fix: [3.0] use point quota lookup in import disk quota checks (@xaxys)
-- **PR #56932** (2026-12-15): fix: use point quota lookup in import disk quota checks (@xaxys)
-- **PR #56921** (2026-12-15): fix: [3.0] mark segments offline when applyDeleteBatch fails (@bigsheeper)
-- **PR #56920** (2026-12-15): test: Select L1 StructArray backup imports by segment storage version (@lyyyuna)
-- **PR #56919** (closed): test: Temporarily skip StructArray backup import after storage option removal (@lyyyuna)
+- **PR #57001** (2026-12-16): test: fix datacoord test compile errors after GenericCatalog migration (@weiliu1031)
+- **PR #56970** (2026-12-16): [automated] Bump milvus version to v3.0.8 (@sre-ci-robot)
+- **PR #56969** (2026-12-16): [automated] Bump milvus version to v3.0.8 (@sre-ci-robot)
+- **PR #56957** (2026-12-16): fix: [3.0] align Go SDK struct sub-field and row writes with server (@weiliu1031)
+- **PR #56955** (2026-12-16): fix: [3.0] Drop stale counts on column replacement (@congqixia)
+- **PR #56954** (2026-12-16): fix: Drop stale counts on column replacement (@congqixia)
 
 ---
 
@@ -3206,31 +2036,26 @@ the target collection.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. preserve valid Go Aliyun STS cache with cooldown and classify transient STS/IO e
+## X. Drop stale counts on column replacement
 
 **RULE**:
-When implementing operations in `internal/flushcommon/syncmgr/pack_writer_v3_helpers_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in milvus-io/milvus. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/design-docs/design_docs/20260915-backfill-delta-manifest-commit.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in milvus-io/milvus. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `1400729b`: preserve valid Go Aliyun STS cache with cooldown and classify transient STS/IO errors as retryable. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `925c1c14`: Drop stale counts on column replacement. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `internal/flushcommon/syncmgr/pack_writer_v3_helpers_test.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/design-docs/design_docs/20260915-backfill-delta-manifest-commit.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	t.Run("wrapped STS throttling and unavailability from MultiRead stay retryable", func(t *testing.T) {
-		throttled := merr.Wrapf(merr.WrapErrIoTooManyRequests("aliyun-sts", errors.New("Throttling.User")), "failed to read _stats/bloom_filter.100/1")
-		out := classifyStorageV3Err(throttled)
-		require.ErrorIs(t, out, merr.ErrIoTooManyRequests)
-		assert.True(t, retry.IsRecoverable(out))
+For a V3 delta without `writeStats`, DataCoord removes the old null and
+valid-element counts for columns actually replaced when it publishes the new
+manifest. Replayed operations keep their counts. An unknown null count lets
+the index worker check ordinary nullable vectors if the segment is large
+enough. This does not recompute the segment's byte or file totals.
 
-		unavail := merr.Wrapf(merr.WrapErrServiceUnavailableMsg("aliyun STS temporarily unavailable"), "failed to read _stats/bloom_filter.100/2")
-		out = classifyStorageV3Err(unavail)
-		require.ErrorIs(t, out, merr.ErrServiceUnavailable)
-		assert.True(t, retry.IsRecoverable(out))
-	})
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -3240,7 +2065,7 @@ Subsystems managing Go data structures, boundary deserialization, API parsing, o
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `1400729b` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `925c1c14` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

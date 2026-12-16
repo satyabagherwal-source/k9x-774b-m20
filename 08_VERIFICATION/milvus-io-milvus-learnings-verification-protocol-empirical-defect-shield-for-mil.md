@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-13T07:33:40.141Z",
+  "timestamp": "2026-12-16T22:28:54.631Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-milvus-io-milvus-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [milvus-io-milvus-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-13T07:33:40.141Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-16T22:28:54.631Z`  
 > **Learning ID**: `LEARN-EVO-milvus-io-milvus-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/milvus-io-milvus-learnings.md`  
 > **Source**: github ([https://github.com/milvus-io/milvus](https://github.com/milvus-io/milvus))  
-> **Source Version**: `3857d27e`  
+> **Source Version**: `e361b9e9`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-13T07:33:29.195Z  
+> **Timestamp**: 2026-12-16T22:28:43.259Z  
 > **Learning ID**: `learn-github-milvus-io-milvus`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/milvus-io-milvus-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/milvus-io/milvus](https://github.com/milvus-io/milvus))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-13T07:33:29.189Z  
+> **Harvest Timestamp**: 2026-12-16T22:28:43.254Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Milvus is a high-performance, cloud-native vector database built for scalable vector ANN search
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 46858 stars
+- **Stars / Engagement**: 46890 stars
 
 ---
 
@@ -1355,11 +1355,14 @@ func IsReplicationRemovedByAlterReplicateConfigMessage(msg message.ImmutableMess
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #56833** (2026-12-12): **fix: [3.0] remove stale tsCond field from dead_worker_test.go**
-  *Symptoms*: issue: #56703  ## Why  PR #56742 (`1fa42ece85`) replaced `shardDelegator.tsCond` with the zero-value-ready `WatermarkNotifier` field on `3.0`, before PR #56806 (`dbd09c879a`) merged. Because `internal/querynodev2/delegator/dead_worker_test.go:461` still initialized `tsCond: syncutil.NewContextCond(&sync.Mutex{})`, `internal/querynodev2/delegator` fails `typecheck` / `make static-check` on `3.0`.  ## What changed  - **`internal/querynodev2/delegator/dead_worker_test.go`**:   - Removed the stale `tsCond` field initializer in `TestUpdateSchema_SkipsGoneWorkerOnErrNodeNotFound` (matching the `delegator_test.go` updates in #56742) and the now-unused `syncutil` import.  ## Verification  - Cloud `3.0` Go UT (`milvus-dev-cli go-ut local . -b 3.0 -t ./internal/querynodev2/delegator`, task `go-ut-local-wei-liu-fix-3-0-dea-535b461-997d95fc7f98f4d4-u23866`, candidate `535b461c22`): **PASSED** (`ok github.com/milvus-io/milvus/internal/querynodev2/delegator 27.167s`). - Cloud `3.0` Build + Code Check (`milvus-dev-cli build local . -b 3.0 --code-check`, task `build-local-wei-liu-fix-3-0-dead-wor-535b461-checked-u23866`, candidate `535b461c22`): `Build/install` **PASSED** (352.82s), `check-proto-product` **PASSED** (11.5s), `verifiers` (`make static-check`, `0 issues`) **PASSED** (281.35s).
+- **Issue #57001** (2026-12-16): **test: fix datacoord test compile errors after GenericCatalog migration**
+  *Symptoms*: ## Summary  Fix two test compilation errors on `master` introduced when [#56279](https://github.com/milvus-io/milvus/pull/56279) (`GenericCatalog` migration) merged concurrently with [#56372](https://github.com/milvus-io/milvus/pull/56372) and [#56954](https://github.com/milvus-io/milvus/pull/56954):  - `internal/datacoord/meta/dataview_pkready_test.go`: remove the extra third argument from `datacoord.NewCatalog(NewMetaMemoryKV(), "")`. - `internal/datacoord/services_test.go`: replace removed `m.Catalog.ListSegments(ctx, 100)` with `metastore.ListSegments(ctx, m.Catalog, 100, "")`.  ## Validation  - Cloud `milvus-dev-cli go-ut` on `./internal/datacoord/meta` and `./internal/datacoord` passed with these two fixes applied.
 
-- **Issue #56827** (2026-12-12): **fix: [3.0] defer CopySegment publication until restore finishes**
-  *Symptoms*: issue: #56815  ### Root Cause `SyncCopySegmentTask` cleared `IsImporting` and transitioned copied segments to `Flushed` one segment at a time as DataNode `QueryCopySegment` results arrived (which iterate a Go map in random order). Because a restored collection is not registered in `L0CompactionPolicy.ActiveCollections`, any L0 delete segment published before its sibling L1 segments hit the idle trigger path (`LevelZeroViewIDLE` -> `ForceTrigger`) on the next `L0CompactionTriggerInterval` tick. `L0CompactionTask.targetSegments()` ignored still-`Importing` L1 segments, fast-finished, and dropped the L0 delete segment, causing deleted rows to resurface after restore.  ### Why `master` Is Not Affected (`kind/branch-feature`) This bug is specific to `3.0` and does not reproduce on `master` (checked against `milvus/master` `91244f2df3`), because `master` adopted a different restore publication architecture in PR #52977 (`105fa7a1c7`): 1. On `master`, `SyncCopySegmentTask` (`internal/datacoord/copysegment/task.go`) checks `job.GetCreatesCollection()` and explicitly keeps `IsImporting=true` on every restored segment until job finalization, so `L0CompactionPolicy` never sees copied L0 segments mid-restore. 2. On `master`, `Checker.finishJob` (`internal/datacoord/copysegment/checker.go`, `internal/datacoord/copysegment/restore_compaction.go`) runs dedicated fixed-target `CompactionType_RestoreLevel0DeleteCompaction` (`materializeRestoreDeletes`) after all copy tasks complete while `IsI
+- **Issue #56970** (2026-12-16): **[automated] Bump milvus version to v3.0.8**
+  *Symptoms*: Bump milvus version to v3.0.8 on 3.0 Signed-off-by: sre-ci-robot <sre-ci-robot@users.noreply.github.com>  Validation: - exactly six release files changed - deployment and standalone embed CPU image tags validated - GPU image tag validated - git diff --check  pr: #56969 Merge the referenced master PR first.
+  **Post-Mortem & Fix Analysis**:
+  > [ci-v2-notice] Notice: ci-v2 system is enabled for this PR (3.0 branch).  To rerun ci-v2 checks, comment with: - /ci-rerun-code-check-macos  // for Code Checker MacOS (GitHub Actions) - /ci-rerun-build-ut-cov  // for ci-v2/build-ut-cov (build + unit tests) - /ci-rerun-e2e-amd  // for ci-v2/e2e-amd (e2e tests) - /ci-rerun-e2e-dist-wp  // for ci-v2/e2e-dist-wp (Tencent distributed woodpecker-service boundary) - /ci-rerun-gosdk  // for ci-v2/go-sdk (Go SDK E2E tests) - /ci-rerun-gosdk-std  // for ci-v2/go-sdk-std (Go SDK E2E, standalone) - /ci-rerun-gosdk-dist-wp // for ci-v2/go-sdk-dist-wp (distributed + Woodpecker service)  If you have any questions or requests, please contact @zhikunyao. 
+  > [INFO] PR Label Summary by Default [FAILED] PR #56969 not merged - Title: [automated] Bump milvus version to v3.0.8 - Status: OPEN - Link: https://github.com/milvus-io/milvus/pull/56969   [WARNING] Milestone not set - PR: #56970 - Title: [automated] Bump milvus version to v3.0.8 Please set a milestone for better release tracking  You can set milestone by commenting:   /set-milestone <milestone-name> Example:   /set-milestone 2.5.0  Use /refresh-label to update related check and label manually
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1376,469 +1379,655 @@ func IsReplicationRemovedByAlterReplicateConfigMessage(msg message.ImmutableMess
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `3857d27e` (2026-12-12)
-**Commit Message**: fix: score QueryView preparation for Worker QN departures (#56821)
+### Incident Patch 1: `925c1c14` (2026-12-16)
+**Commit Message**: fix: Drop stale counts on column replacement (#56954)
 
-issue: #55284
+issue: #56863
 
-### Behavior
+## Why
 
-QueryView preparation scores depend on whether the current Up view can
-still serve. Keep live Worker QNs visible to the score after resource
-group removal. Unassigned workers are excluded from new placement, and
-`GetReplicas` omits empty outbound resource group keys.
+A Storage V3 delta can replace an all-null vector column without
+supplying `writeStats`. The manifest then points to new files, but
+DataCoord still subtracts the old null count from the segment row count.
+It can finish an index task locally with zero files even when the
+replacement contains enough vectors to build an index.
 
-Use `PublishNodeDown` when QueryCoord confirms a Worker QN loss. Publish
-the offline state before removing resource group membership. The
-existing resolver supplies discovery and ViewSync liveness, including
-its require-leader watch. A confirmed loss suppresses updates for that
-known session until the resolver removes it.
+## What changed
 
-### Scenarios
+Add a catalog update operator that clears the old counts for the columns
+selected for replacement after replay checks. Publish the change with
+the manifest pointer only when the writer omitted measurements.
 
-| Scenario | Behavior |
-| --- | --- |
-| Graceful shutdown or live resource group departure | The worker can
-continue serving its existing Up view during the handoff. New placements
-use eligible workers. |
-| Worker process dies and its session is deleted | The first offline
-notification from the resolver or QueryCoord makes the old worker
-unavailable to preparation scoring. |
-| Worker process dies and a new ID registers at the same address |
-QueryCoord marks the old worker offline when the 
+- Remove the affected `NullCounts` and `ValidElementCounts` entries. A
+missing null count allows the existing worker check for ordinary
+nullable vectors on eligible segments.
+- Preserve counts for replayed and untouched columns. Keep explicit zero
+counts supplied by measured writes.
 
-**File**: `docs/design-docs/design_docs/qviews/balancer_cache.md` (modified, +7/-0)
+This change applies to new replacements. It leaves previously published
+segments and unreported byte and file totals unchanged.
+
+## Verification
+
+- Passed focused Go tests in `internal/datacoord`,
+`internal/datacoord/index`, and `internal/datacoord/backfillstats` on
+master.
+- The new 
+
+**File**: `docs/design-docs/design_docs/20260915-backfill-delta-manifest-commit.md` (modified, +6/-0)
 ```diff
-@@ -302,7 +302,14 @@ subscribers.
- An asynchronous refresh after an unkeyed notification would retain a stale
- cache window. QueryNode discovery waits for its initial resolver state before
- replaying listeners; registration can fail on context cancellation or shutdown.
-+The resolver publishes session availability for Balancer and ViewSync.
-+QueryCoord invalidates known Worker QN sessions in the Balancer cache before
-+unassigning them on deletion, relist, or replacement at the same address.
-+The invalidation lasts until resolver removal and survives intervening resolver
-+updates and resource-group changes for that session.
- ResourceManager publishes membership at its committed in-memory update point.
-+An alive Worker QN without a group can still serve an existing UpView and is
-+absent from the placement index.
+@@ -422,6 +422,12 @@ existing shared group. A retry after publication must match the files and
+ statistics already installed. Unversioned results use the legacy commit
+ path. Writers producing V2 or prebuilt V3 results cannot opt into version 1.
  
- ### 5.3 DataView ownership and row statistics
- 
++For a V3 delta without `writeStats`, DataCoord removes the old null and
++valid-element counts for columns actually replaced when it publishes the new
++manifest. Replayed operations keep their counts. An unknown null count lets
++the index worker check ordinary nullable vectors if the segment is large
++enough. This does not recompute the segment's byte or file totals.
++
+ A measured result may rebase after L0 deletes, index publication, or another
+ change that leaves its target column groups identical to those in the source
+ revision. DataCoord reads both manifests when needed and checks the complete
 ```
 
-**File**: `internal/querycoordv2/meta/resource_manager.go` (modified, +4/-1)
+**File**: `internal/datacoord/meta/segment_manifest_commit.go` (modified, +18/-0)
 ```diff
-@@ -1175,7 +1175,9 @@ func (rm *ResourceManager) GetResourceGroupsJSON(ctx context.Context) string {
- 	return string(ret)
+@@ -749,6 +749,24 @@ func droppedColumnFieldIDs(columns []string) []int64 {
+ 	return out
  }
  
--func (rm *ResourceManager) CheckNodesInResourceGroup(ctx context.Context) {
-+// CheckNodesInResourceGroup reports offline members before unassigning them.
-+// The callback runs under the resource manager lock.
-+func (rm *ResourceManager) CheckNodesInResourceGroup(ctx context.Context, publishNodeDown func(int64)) {
- 	rm.rwmutex.Lock()
- 	defer rm.rwmutex.Unlock()
- 
-@@ -1188,6 +1190,7 @@ func (rm *ResourceManager) CheckNodesInResourceGroup(ctx context.Context) {
- 			assignedNodes.Insert(node)
- 			info := rm.nodeMgr.Get(node)
- 			if info == nil {
-+				publishNodeDown(node)
- 				rm.handleNodeDown(ctx, node)
- 			} else if info.GetState() == session.NodeStateStopping {
- 				mlog.Warn(context.TODO(), "node is stopping", mlog.Int64("node", node))
-```
-
-**File**: `internal/querycoordv2/meta/resource_manager_test.go` (modified, +7/-3)
-```diff
-@@ -1306,6 +1306,7 @@ func TestResourceManager_CheckNodesInResourceGroup(t *testing.T) {
- 	manager.nodeMgr.Add(nodeInfo1)
- 	manager.nodeMgr.Add(nodeInfo2)
- 	manager.nodeMgr.Add(nodeInfo3)
-+	manager.nodeMgr.Add(session.NewNodeInfo(session.ImmutableNodeInfo{NodeID: 1004, Address: "localhost:1004"}))
- 
- 	// Set node 1002 as stopping
- 	nodeInfo2.SetState(session.NodeStateStopping)
-@@ -1315,9 +1316,12 @@ func TestResourceManager_CheckNodesInResourceGroup(t *testing.T) {
- 	manager.handleNodeUp(ctx, 1001)
- 	manager.handleNodeUp(ctx, 1002)
- 	manager.handleNodeUp(ctx, 1004)
-+	manager.nodeMgr.Remove(1004)
- 
- 	// Act
--	manager.CheckNodesInResourceGroup(ctx)
-+	var offlineNodes []int64
-+	manager.CheckNodesInResourceGroup(ctx, func(id int64) { offlineNodes = append(offlineNodes, id) })
-+	assert.Equal(t, []int64{1004}, offlineNodes)
- 
- 	// Verify final state: offline node (1004) should be removed
- 	finalNodes, err := manager.GetNodes(context.Background(), DefaultResourceGroupName)
-@@ -1359,7 +1363,7 @@ func TestResourceManager_CheckNodesInResourceGroup_AllNodesHealthy(t *testing.T)
- 	manager.handleNodeUp(ctx, 1002)
- 
- 	// Act
--	manager.CheckNodesInResourceGroup(ctx)
-+	manager.CheckNodesInResourceGroup(ctx, func(id int64) { t.Errorf("unexpected offline node %d", id) })
- 
- 	// Verify that healthy nodes remain unchanged
- 	finalNodes, err := manager.GetNodes(ctx, DefaultResourceGroupName)
-@@ -1404,7 +1408,7 @@ func TestResourceManager_CheckNodesInResourceGroup_WithNodeFilter(t *testing.T)
- 		Labels:   map[string]string{"role": "search"},
- 	}))
- 
--	manager.CheckNodesInResourceGroup(ctx)
-+	manager.CheckNodesInResourceGroup(ctx, func(int64) {})
- 
- 	rg := manager.GetResourceGroup(ctx, "rg_filtered")
- 	assert.NotContains(t, rg.GetAllNodes(), int64(1001), "Offline node must be unassigned even when RG uses NodeFilter")
-```
-
-**File**: `internal/querycoordv2/server.go` (modified, +18/-1)
-```diff
-@@ -566,6 +566,7 @@ func (s *Server) handleSessionEvent(event *sessionutil.SessionEvent) {
- 					log.Warn(s.ctx, "ignore stale node add event sharing same address with newer node",
- 						mlog.Int64("existingNodeID", existing.ID()),
- 					)
-+					s.publishQueryNodeDown(nodeID)
- 					return
- 				}
- 				if existing.ID() < nodeID {
-@@ -605,6 +606,7 @@ func (s *Server) handleSessionEvent(event *sessionutil.SessionEvent) {
- 
- 	case sessionutil.SessionDelEvent:
- 		if s.nodeMgr.Get(nodeID) == nil {
-+			s.publishQueryNodeDown(nodeID)
- 			log.Info(s.ctx, "node already removed, skip duplicate SessionDelEvent")
- 			return
- 		}
-@@ -661,6 +663,14 @@ func (s *Server) rewatchNodes(sessions map[string]*sessionutil.Session) error {
- 
- 	sessionMap := s.dedupSessionsByAddress(sessions)
- 
-+	// Discovery can already know about a superseded session on startup even
-+	// though it was never added to NodeManager.
-+	for _, nodeSession := range sessions {
-+		if _, keep := sessionMap[nodeSession.ServerID]; !keep {
-+			s.publishQueryNodeDown(nodeSession.ServerID)
++// InvalidateReplacedFieldCounts removes counts from the old files when a
++// backfill replaces columns without measurements. A missing null count lets
++// the index worker check ordinary nullable vectors against the new files.
++func InvalidateReplacedFieldCounts(segmentID int64, columns []string) UpdateOperator {
++	ids := droppedColumnFieldIDs(columns)
++	return func(pack *UpdateSegmentPack) bool {
++		segment := pack.Get(segmentID)
++		if segment == nil || segment.Stats == nil {
++			return false
 +		}
-+	}
-+
- 	// first remove all offline nodes
- 	for _, node := range s.nodeMgr.GetAll() {
- 		nodeSession, ok := sessionMap[node.ID()]
-@@ -706,7 +716,7 @@ func (s *Server) rewatchNodes(sessions map[string]*sessionutil.Session) error {
- 	// Note: Node manager doesn't persist node list, so after query coord restart, we cannot
- 	// update all node statuses in resource manager based on session and node manager's node list.
- 	// Therefore, manual status checking of all nodes in resource manager is needed.
--	s.meta.CheckNodesInResourceGroup(s.ctx)
-+	s.meta.CheckNodesInResourceGroup(s.ctx, s.publishQueryNodeDown)
- 
- 	return nil
- }
-@@ -723,11 +733,18 @@ func (s *Server) handleNodeUp(node int64) {
- }
- 
- func (s *Server) handleNodeDown(node int64) {
-+	s.publishQueryNodeDown(node)
- 	s.meta.HandleNodeDown(context.Background(), node)
- 	metrics.QueryCoordLastHeartbeatTimeStamp.DeleteLabelValues(fmt.Sprint(node))
- 	s.metricsCacheManager.InvalidateSystemInfoMetrics()
- }
- 
-+func (s *Server) publishQueryNodeDown(node int64) {
-+	if runtime := s.qviewsRuntime; runtime != nil && runtime.nodePublisher != nil {
-+		runtime.nodePublisher.PublishNodeDown(node)
++		for _, id := range ids {
++			delete(segment.Stats.NullCounts, id)
++			delete(segment.Stats.ValidElementCounts, id)
++		}
++		return true
 +	}
 +}
 +
- func (s *Server) handleNodeStopping(node int64) {
- 	// mark node as stopping in node manager
- 	s.nodeMgr.Stopping(node)
+ // clearedStatsForDroppedColumns returns text-index and json-key stats removals
+ // (field ID -> nil, the SegmentCatalogMutation retire convention) for every
+ // column the commit drops that currently has a stats entry in the segment.
 ```
 
-**File**: `internal/querycoordv2/server_test.go` (modified, +115/-0)
+**File**: `internal/datacoord/services_commit_backfill.go` (modified, +3/-0)
 ```diff
-@@ -21,6 +21,7 @@ import (
- 	"fmt"
- 	"math/rand"
- 	"os"
-+	"slices"
- 	"strconv"
- 	"sync"
- 	"testing"
-@@ -46,11 +47,14 @@ import (
- 	"github.com/milvus-io/milvus/internal/querycoordv2/mocks"
- 	"github.com/milvus-io/milvus/internal/querycoordv2/params"
- 	"github.com/milvus-io/milvus/internal/querycoordv2/session"
-+	qnmanager "github.com/milvus-io/milvus/internal/querynodev2/client/manager"
- 	"github.com/milvus-io/milvus/internal/streamingcoord/server/balancer/channel"
- 	"github.com/milvus-io/milvus/internal/streamingcoord/server/broadcaster/broadcast"
- 	"github.com/milvus-io/milvus/internal/streamingcoord/server/broadcaster/registry"
- 	kvfactory "github.com/milvus-io/milvus/internal/util/dependency/kv"
- 	"github.com/milvus-io/milvus/internal/util/sessionutil"
-+	"github.com/milvus-io/milvus/internal/views/coord/balancer/api"
-+	"github.com/milvus-io/milvus/internal/views/coord/nodeview"
- 	"github.com/milvus-io/milvus/pkg/v3/metrics"
- 	"github.com/milvus-io/milvus/pkg/v3/mlog"
- 	"github.com/milvus-io/milvus/pkg/v3/proto/datapb"
-@@ -1224,6 +1228,117 @@ func TestSessionAddEventReplacesNodeInResourceGroup(t *testing.T) {
- 	assert.Equal(t, "rg1", rm.GetResourceGroupByNodeID(20))
- }
- 
-+func TestQueryViewPublishesWorkerDownBeforeResourceGroupRemoval(t *testing.T) {
-+	const address = "10.0.0.1:21123"
-+	oldSession := createTestSession(10, address, false)
-+	newSession := createTestSession(20, address, false)
-+	for _, tc := range []struct {
-+		name      string
-+		coldStart bool
-+		depart    func(*Server) error
-+	}{
-+		{
-+			name: "session deletion",
-+			depart: func(s *Server) error {
-+				s.handleSessionEvent(&sessionutil.SessionEvent{EventType: sessionutil.SessionDelEvent, Session: oldSession})
-+				return nil
-+			},
-+		},
-+		{
-+			name: "relist misses the old session before a buffered add",
-+			depart: func(s *Server) error {
-+				if err := s.rewatchNodes(map[string]*sessionutil.Session{}); err != nil {
-+					return err
-+				}
-+				s.handleSessionEvent(&sessionutil.SessionEvent{EventType: sessionutil.SessionAddEvent, Session: oldSession})
-+				return nil
-+			},
-+		},
-+		{
-+			name: "new session replaces the old address",
-+			depart: func(s *Server) error {
-+				s.handleSessionEvent(&sessionutil.SessionEvent{EventType: sessionutil.SessionAddEvent, Session: newSession})
-+				return nil
-+			},
-+		},
-+		{
-+			name:      "cold relist deduplicates the old address",
-+			coldStart: true,
-+			depart: func(s *Server) error {
-+				return s.rewatchNodes(map[string]*sessionutil.Session{"querynode-10": oldSession, "querynode-20": newSession})
-+			},
-+		},
-+		{
-+			name:      "cold relist only finds the old node in resource group metadata",
-+			coldStart: true,
-+			depart: func(s *Server) error {
-+				return s.rewatchNodes(map[string]*sessionutil.Session{"querynode-20": newSession})
-+			},
-+		},
-+	} {
-+		t.Run(tc.name, func(t *testing.T) {
-+			ctx := t.Context()
-+			catalog := metastoreMocks.NewQueryCoordCatalog(t)
-+			catalog.EXPECT().SaveResourceGroup(mock.Anything, mock.Anything).Return(nil).Maybe()
-+			server := createSimpleTestServer()
-+			server.metricsCacheManager = metricsinfo.NewMetricsCacheManager()
-+			rm := meta.NewResourceManager(catalog, server.nodeMgr)
-+			server.meta = &meta.Meta{ResourceManager: rm}
-+			if tc.coldStart {
-+				catalog.EXPECT().GetResourceGroups(mock.Anything).Return([]*querypb.ResourceGroup{{
-+					Name:   meta.DefaultResourceGroupName,
-+					Nodes:  []int64{10},
-+					Config: rm.GetResourceGroup(ctx, meta.DefaultResourceGroupName).GetConfig(),
-+				}}, nil)
-+				require.NoError(t, rm.Recover(ctx))
-+			}
-+			var onNode func(int64, *qnmanager.NodeInfo)
-+			replay := mockey.Mock((*fakeRuntimeQueryNodeClient).RegisterQueryNodeListener).To(
-+				func(_ *fakeRuntimeQueryNodeClient, _ context.Context, listener func(int64, *qnmanager.NodeInfo)) (func(), error) {
-+					onNode = listener
-+					listener(10, &qnmanager.NodeInfo{ServerID: 10})
-+					return func() {}, nil
-+				},
-+			).Build()
-+			t.Cleanup(func() { replay.UnPatch() })
-+			publisher, err := nodeview.NewQueryNodePublisher(ctx, &fakeRuntimeQueryNodeClient{}, rm)
-+			require.NoError(t, err)
-+			t.Cleanup(publisher.Close)
-+			server.qviewsRuntime = &qviewsRuntime{nodePublisher: publisher}
-+			live := make(map[int64]*api.NodeInfo)
-+			t.Cleanup(publisher.RegisterNodeListener(func(id int64, info *api.NodeInfo) { live[id] = info }))
-+			if !tc.coldStart {
-+				server.handleSessionEvent(&sessionutil.SessionEvent{EventType: sessionutil.SessionAddEvent, Session: oldSession})
-+			}
-+			require.Equal(t, meta.DefaultResourceGroupName, rm.GetResourceGroupByNodeID(10))
-+			require.True(t, live[10].Alive)
-+			var hadOld bool
-+			observedRemoval := false
-+			t.Cleanup(rm.RegisterResourceGroupListener(func(group string, nodes []int64) {
-+				if group != meta.DefaultResourceGroupName {
-+					return
-+				}
-+				containsOld := slices.Contains(nodes, int64(10))
-+				if hadOld && !containsOld {
-+					require.Nil(t, live[10])
-+					observedRemoval = true
-+				}
-+				hadOl
+@@ -683,6 +683,9 @@ func (s *Server) classifyOneBackfillSegment(ctx context.Context, bucket string,
+ 					updates.DropColumns = append(updates.DropColumns, op.Columns...)
+ 				}
+ 			}
++		} else if len(updates.DropColumns) > 0 {
++			unit.commit.CatalogMutation.Operators = append(unit.commit.CatalogMutation.Operators,
++				meta.InvalidateReplacedFieldCounts(segID, updates.DropColumns))
+ 		}
+ 		if omitted || projection != nil {
+ 			unit.commit.InspectedManifest = segInfo.GetManifestPath()
 ```
 
-**File**: `internal/views/coord/balancer/cache/cache.go` (modified, +1/-1)
+**File**: `internal/datacoord/services_test.go` (modified, +77/-0)
 ```diff
-@@ -742,7 +742,7 @@ func (c *Cache) PublishNode(id int64, info *api.NodeInfo) {
- 	oldGroup.nodes = oldGroup.nodes.remove(key[:])
- 	c.storeGroupLocked(old.ResourceGroup, oldGroup)
- 	group := c.groupLocked(next.info.ResourceGroup)
--	if next.info.Alive && !next.info.Stopping {
-+	if next.info.Alive && !next.info.Stopping && next.info.ResourceGroup != "" {
- 		group.nodes = group.nodes.set(key[:], id)
- 	}
- 	c.storeGroupLocked(next.info.ResourceGroup, group)
-```
-
-**File**: `internal/views/coord/balancer/preparation_priority_test.go` (modified, +90/-0)
-```diff
-@@ -1,15 +1,19 @@
- package balancer
- 
- import (
-+	"context"
- 	"testing"
- 	"time"
- 
- 	"github.com/bytedance/mockey"
- 	"github.com/stretchr/testify/require"
- 
- 	"github.com/milvus-io/milvus-proto/go-api/v3/commonpb"
-+	qnmanager "github.com/milvus-io/milvus/internal/querynodev2/client/manager"
-+	"github.com/milvus-io/milvus/internal/util/sessionutil"
- 	"github.com/milvus-io/milvus/internal/views/coord/coordview"
- 	"github.com/milvus-io/milvus/internal/views/coord/loadmgr"
-+	"github.com/milvus-io/milvus/internal/views/coord/nodeview"
- 	"github.com/milvus-io/milvus/internal/views/coord/viewfeedback"
- 	"github.com/milvus-io/milvus/internal/views/qviews"
- )
-@@ -165,6 +169,92 @@ func TestPreparationPriorityUpViewHealthAndAutoLoad(t *testing.T) {
+@@ -5163,6 +5163,83 @@ func TestServer_CommitBackfillResult(t *testing.T) {
+ 		require.Contains(t, resp.GetSegmentStatuses()[0].GetReason(), "non-nullable backfill field 105 reports null rows")
  	})
- }
  
-+type priorityTestNodeSources struct {
-+	onNode  func(int64, *qnmanager.NodeInfo)
-+	onGroup func(string, []int64)
-+}
-+
-+func (s *priorityTestNodeSources) RegisterQueryNodeListener(_ context.Context, listener func(int64, *qnmanager.NodeInfo)) (func(), error) {
-+	s.onNode = listener
-+	return func() {}, nil
-+}
-+
-+func (s *priorityTestNodeSources) RegisterResourceGroupListener(listener func(string, []int64)) func() {
-+	s.onGroup = listener
-+	return func() {}
-+}
-+
-+func TestPreparationPriorityForWorkerDeparture(t *testing.T) {
-+	for _, tc := range []struct {
-+		name     string
-+		depart   func(*priorityTestNodeSources, *nodeview.QueryNodePublisher)
-+		priority int32
-+	}{
-+		{
-+			name: "resource group removal with a live session",
-+			depart: func(s *priorityTestNodeSources, _ *nodeview.QueryNodePublisher) {
-+				s.onGroup("rg1", []int64{2})
++	t.Run("v3_replace_without_write_stats_invalidates_only_replaced_counts", func(t *testing.T) {
++		ctx := t.Context()
++		root := t.TempDir()
++		setSegmentChangeTestParam(t, &Params.CommonCfg.StorageType, "local")
++		setSegmentChangeTestParam(t, &Params.LocalStorageCfg.Path, root)
++		base := path.Join(root, "seg805")
++		data := path.Join(base, "_data")
++		seed := &packed.ManifestUpdates{}
++		for _, col := range []string{"103", "104", "105"} {
++			seed.ColumnGroups = append(seed.ColumnGroups, packed.ColumnGroupEntry{
++				Columns: []string{col}, Format: "parquet",
++				Files: []packed.ColumnGroupFileEntry{{Path: path.Join(data, col+".parquet"), EndIndex: 250000}},
++			})
++		}
++		manifest, err := packed.CommitManifestUpdates(packed.MarshalManifestPath(base, packed.ManifestEarliest), meta.CreateStorageConfig(), seed)
++		require.NoError(t, err)
++		m, _, err := index.NewMemoryMetaWithIndex(t)
++		require.NoError(t, err)
++		schema := &schemapb.CollectionSchema{Version: 7, Fields: []*schemapb.FieldSchema{
++			{FieldID: 103, DataType: schemapb.DataType_FloatVector, Nullable: true},
++			{FieldID: 104, DataType: schemapb.DataType_ArrayOfVector, ElementNullable: true},
++			{FieldID: 105, DataType: schemapb.DataType_ArrayOfVector, ElementNullable: true},
++		}}
++		m.AddCollection(&meta.CollectionInfo{ID: 100, Schema: schema})
++		require.NoError(t, m.AddSegment(ctx, &meta.SegmentInfo{SegmentInfo: &datapb.SegmentInfo{
++			ID: 805, CollectionID: 100, State: commonpb.SegmentState_Flushed,
++			StorageVersion: storage.StorageV3, NumOfRows: 250000, ManifestPath: manifest,
++			Stats: &datapb.Statistics{
++				NullCounts:         map[int64]int64{103: 250000, 104: 0, 105: 0},
++				ValidElementCounts: map[int64]int64{104: 0, 105: 1234},
++				InsertBinlogCount:  3, InsertBinlogSize: 6000000,
++				LoadResource: &datapb.LoadResourceStatistics{ColumnGroups: []*datapb.ColumnGroupStatistics{
++					{GroupId: 103, FieldIds: []int64{103}, MemorySize: 1000000},
++					{GroupId: 104, FieldIds: []int64{104}, MemorySize: 2000000},
++					{GroupId: 105, FieldIds: []int64{105}, MemorySize: 3000000},
++				}},
 +			},
-+			priority: 4,
-+		},
-+		{
-+			name: "graceful shutdown",
-+			depart: func(s *priorityTestNodeSources, _ *nodeview.QueryNodePublisher) {
-+				s.onNode(1, &qnmanager.NodeInfo{ServerID: 1, Stopping: true})
-+				s.onGroup("rg1", []int64{2})
-+			},
-+			priority: 4,
-+		},
-+		{
-+			name: "resolver detects session loss before the group update",
-+			depart: func(s *priorityTestNodeSources, _ *nodeview.QueryNodePublisher) {
-+				s.onNode(1, nil)
-+			},
-+			priority: 20,
-+		},
-+		{
-+			name: "QueryCoord detects session loss before the resolver",
-+			depart: func(s *priorityTestNodeSources, p *nodeview.QueryNodePublisher) {
-+				p.PublishNodeDown(1)
-+				s.onGroup("rg1", []int64{2})
-+				s.onNode(1, &qnmanager.NodeInfo{ServerID: 1, ServerLabels: map[string]string{sessionutil.LabelResourceGroup: "rg1"}})
-+				s.onGroup("rg1", []int64{1, 2})
-+			},
-+			priority: 20,
-+		},
-+	} {
-+		t.Run(tc.name, func(t *testing.T) {
-+			cfg := cfgFor(10, 1, []int64{1}, nil)
-+			cache := newTestCache(cfg)
-+			id := qviews.ShardID{ReplicaID: 1, VChannel: "p_10v0"}
-+			cache.PublishDataView(10, cacheData(10, id.VChannel, 100))
-+			cache.PublishShard(id, cacheStats(10000, 1, 100, coordview.SegmentStateUp, true))
-+			sources := &priorityTestNodeSources{}
-+			publisher, err := nodeview.NewQueryNodePublisher(t.Context(), sources, sources)
++		}}))
++		commit := func(result string) *datapb.SegmentInfo {
++			t.Helper()
++			server := newServerForCommit(t, m, nil, []byte(result))
++			resp, err := server.CommitBackfillResult(ctx, &datapb.CommitBackfillResultRequest{ResultPath: "result.json"})
 +			require.NoError(t, err)
-+			t.Cleanup(publisher.Close)
-+			t.Cleanup(publisher.RegisterNodeListener(cache.PublishNode))
-+			sources.onGroup("rg1", []int64{1, 2})
-+			sources.onNode(1, &qnmanager.NodeInfo{ServerID: 1})
-+			require.Equal(t, []int64{1}, newPlanningContext(cache).CandidateNodes("rg1"))
-+			sources.onNode(2, &qnmanager.NodeInfo{ServerID: 2})
-+			tc.depart(sources, publisher)
-+			require.Nil(t, cache.GetResourceGroup(""))
++			require.EqualValues(t, 1, resp.GetCommittedSegments(), "%v", resp.GetSegmentStatuses())
++			seg := m.GetSegment(ctx, 805)
++			persisted, err := m.Catalog.ListSegments(ctx, 100)
++			require.NoError(t, err)
++			require.Len(t, persisted, 1)
++			require.Equal(t, seg.GetManifestPath(), persisted[0].GetManifestPath())
++			require.Equal(t, seg.EnsureStats().GetNullCounts(), persisted[0].GetStats().GetNullCounts())
++			require.Equal(t, seg.EnsureStats().GetValidElementCounts(), persisted[0].GetStats().GetValidElementCounts())
++			return persisted[0]
++		}
 +
-+			sample := &viewfeedback.Snapshot{LastAccessUnixNanos: time.Now().UnixNano(), RequestRates: viewfeedback.RequestRates{Last6Windows: 100}}
-+			reader := &benchmarkFeedbackReader{snapshot: priorityFeedbackSnapshot(t, []*loadmgr.LoadConfig{cfg}, map[int64]*viewfeedback.Snapshot{1: sample})}
-+			controller := NewDefaultBalancer(cache, nil, NewDefaultBalancePolicy(WithViewFeedbackReader(reader)), nil)
-+			require.Equal(t, tc.priority, controller.scoringContext().preparationPriority(id))
-+			plan := controller.policy.Plan(cache, []qviews.ShardID{id})
-+			require.Contains(t, plan.Prepares, id)
-+			view := plan.Prepares[id].Build()
-+			require.Equal(t, tc.priority, view.GetMeta().GetControl().GetPreparationPriority())
-+			require.Len(t, view.GetQueryNode(), 1)
-+			require.EqualValues(t, 2, view.GetQueryNode()[0].GetNodeId())
-+		})
-+	}
-+}
++		// Field 105 already has the requested file. Its counts must survive this partial replay.
++		before := m.GetSegment(ctx, 805)
++		result := fmt.Sprintf(`{"success":true,"collectionId":100,"schemaVersion":7,"segments":{"805":{"rowCount":250000,"ops":[
++			{"type":"replace","columns":["103"],"format":"parquet","files":[{"path":%q,"endIndex":250000}]},
++			{"type":"replace","columns":["104"],"format":"parquet","files":[{"path":%q,"endIndex":250000}]},
++			{"type":"replace","columns":["105"],"format":"parquet","files":[{"path":%q,"endIndex":250000}]}
++		]}}}`, path.Join(data, "new103.parquet"), path.Join(data, "new104.parquet"), path.Join(data, "105.parquet"))
++		updated := commit(result)
++		require.NotEqual(t, manifest, updated.GetManifestPath())
++		require.EqualValues(t, 250000, before.GetStats().GetNullCounts()[103])
++		require.Equal(t, map[int64]int64{105: 0}, updated.Stats.NullCounts)
++		require.Equal(t, map[int64]int64{105: 1234}, updated.Stats.ValidElementCounts)
++		require.Equal(t, updated.GetManifestPath(), commit(result).GetManifestPath())
 +
- func TestAutoLoadPriorityAfterShardManagerRemoval(t *testing.T) {
- 	cfg := cfgFor(10, 1, nil, nil)
- 	cfg.AutoLoad = true
++		// A measured replacement installs its explicit zero instead of invalidating it.
++		_, version, err := packed.UnmarshalManifestPath(updated.GetManifestPath())
++		require.NoError(t, err)
++		measured := fmt.Sprintf(`{"success":true,"collectionId":100,"schemaVersion":7,"statsContractVersion":1,"segments":{"805":{"rowCount":250000,
++			"ops":[{"type":"replace","columns":["103"],"format":"parquet","files":[{"path":%[1]q,"endIndex":250000}]}],
++			"writeStats":{"baseVersion":%[2]d,"groups":[{"fieldIds":[103],"format":"parquet","files":[{"path":%[1]q,"endIndex":250000,"memorySize":32000000,"fields":{"103":{"nullCount":0}}}]}]}}}}`, path.Join(data, "measured.parquet"), version)
++		require.Equal(t, map[int64]int64{103: 0, 105: 0}, commit(measured).GetStats().GetNullCounts())
++	})
+
 ```
 
-**File**: `internal/views/coord/balancer/providers_test.go` (modified, +2/-2)
+---
+
+### Incident Patch 2: `e361b9e9` (2026-12-16)
+**Commit Message**: fix: preserve empty strings in JSON stats (#55978)
+
+Related to #54022 (empty-string case only; does not close the whole
+issue).
+
+JSON stats previously wrote valid empty strings as Parquet NULLs.
+Preserve empty strings in newly built stats and add an optional metadata
+marker, keeping the Parquet layout and global format version unchanged.
+
+For legacy stats, retain the stats execution path for scalar
+comparisons, IN, LIKE, ranges and positive EXISTS. Existing false
+negatives are accepted until the stats are rebuilt, avoiding broad
+raw-JSON fallback and scalar validity rechecks.
+
+Only EXISTS under an odd number of NOTs rechecks unresolved rows when
+legacy shredded string columns on the path or its descendants may have
+lost empty strings. This includes nested boolean expressions and
+JSON-path IS NULL. Resolve scalar, array and shared-BSON hits first,
+then read unresolved raw rows in bounded batches, checking request
+cancellation before each raw batch. Double negation restores the
+positive behavior. New stats need no legacy recheck.
+
+Cache specialization is deferred: remove the additional EXISTS cache
+signature and adapter changes. Negated EXISTS on paths eligible for JSON
+stats tempora
+
+**File**: `internal/core/src/exec/expression/ExistsExpr.cpp` (modified, +62/-0)
 ```diff
-@@ -58,12 +58,12 @@ func TestBalancerConsumesRealDataViewManager(t *testing.T) {
- 	require.NoError(t, err)
- 	require.NoError(t, store.Put(ctx, &loadmgr.LoadConfig{
- 		CollectionID: 1, PartitionIDs: []int64{100},
--		Replicas: []*loadmgr.ReplicaAssignment{{ReplicaID: 10}},
-+		Replicas: []*loadmgr.ReplicaAssignment{{ReplicaID: 10, ResourceGroup: "rg1"}},
- 	}))
- 	// Use real replaying source hooks; mock only the node source boundary.
- 	nodes := &testNodePublisher{}
- 	nodePatch := mockey.Mock((*testNodePublisher).RegisterNodeListener).To(func(_ *testNodePublisher, listener balancercache.NodeListener) func() {
--		listener(1, &NodeInfo{NodeID: 1, Alive: true})
-+		listener(1, &NodeInfo{NodeID: 1, Alive: true, ResourceGroup: "rg1"})
- 		return func() {}
- 	}).Build()
- 	t.Cleanup(func() { nodePatch.UnPatch() })
+@@ -19,6 +19,7 @@
+ #include <set>
+ 
+ #include "bitset/bitset.h"
++#include "common/Consts.h"
+ #include "exec/expression/ExprCacheHelper.h"
+ #include "common/EasyAssert.h"
+ #include "common/Json.h"
+@@ -247,6 +248,62 @@ PhyExistsFilterExpr::EvalJsonExistsForDataSegment(EvalCtx& context) {
+     return res_vec;
+ }
+ 
++// Legacy string NULLs may hide empty strings. Stats hits remain conclusive,
++// including hits from other descendants and shared BSON. Only unresolved rows
++// need raw JSON, and EXISTS stays two-valued even for a null JSON field.
++void
++PhyExistsFilterExpr::RecheckLegacyJsonStatsExists(TargetBitmapView result) {
++    if (result.all()) {
++        return;
++    }
++    // Keep a bounded default batch even when batch_size_ is the full segment.
++    constexpr size_t kRecheckBatchSize = DEFAULT_EXEC_EVAL_EXPR_BATCH_SIZE;
++    OffsetVector offsets;
++    offsets.reserve(kRecheckBatchSize);
++    const auto pointer = milvus::Json::pointer(nested_path_);
++    auto evaluate = [&]<FilterType filter_type = FilterType::sequential>(
++        const milvus::Json* data,
++        ValidityView valid,
++        const int32_t* local_offsets,
++        int size,
++        TargetBitmapView res,
++        TargetBitmapView /*valid_res*/) {
++        for (int i = 0; i < size; ++i) {
++            const auto offset = local_offsets ? local_offsets[i] : i;
++            res[i] = data != nullptr && (!valid || valid[offset]) &&
++                     data[offset].exist(pointer);
++        }
++    };
++    auto recheck = [&] {
++        if (op_ctx_ != nullptr &&
++            op_ctx_->cancellation_token.isCancellationRequested()) {
++            throw folly::FutureCancellation();
++        }
++        TargetBitmap res(offsets.size(), false);
++        TargetBitmap valid(offsets.size(), true);
++        ProcessDataByOffsets<milvus::Json>(evaluate,
++                                           nullptr,
++                                           &offsets,
++                                           TargetBitmapView(res),
++                                           TargetBitmapView(valid));
++        for (size_t i = 0; i < offsets.size(); ++i) {
++            result[offsets[i]] = res[i];
++        }
++        offsets.clear();
++    };
++    for (int64_t row = 0; row < active_count_; ++row) {
++        if (!result[row]) {
++            offsets.push_back(static_cast<int32_t>(row));
++            if (offsets.size() == kRecheckBatchSize) {
++                recheck();
++            }
++        }
++    }
++    if (!offsets.empty()) {
++        recheck();
++    }
++}
++
+ VectorPtr
+ PhyExistsFilterExpr::EvalJsonExistsForDataSegmentByStats() {
+     auto real_batch_size = GetNextBatchSize();
+@@ -345,6 +402,11 @@ PhyExistsFilterExpr::EvalJsonExistsForDataSegmentByStats() {
+                         });
+                 }
+ 
++                if (filter_negated_ &&
++                    !index->CanUseForPath(pointer,
++                                          /*include_descendants=*/true)) {
++                    RecheckLegacyJsonStatsExists(res_view);
++                }
+                 TargetBitmap valid(active_count_, true);
+                 return {std::move(res), std::move(valid)};
+             },
+```
+
+**File**: `internal/core/src/exec/expression/ExistsExpr.h` (modified, +13/-0)
+```diff
+@@ -100,6 +100,15 @@ class PhyExistsFilterExpr : public SegmentExpr {
+         return true;
+     }
+ 
++    void
++    SetFilterNegated(bool negated) override {
++        filter_negated_ = negated;
++        // Negated EXISTS may repair legacy stats. Bypass result caching for
++        // stats-capable paths rather than maintaining a separate cache key.
++        SetResultCacheAllowed(expr_->IsResultCacheAllowed() &&
++                              !(negated && CanUseJsonStatsAtInit()));
++    }
++
+     void
+     DetermineExecPath() override;
+ 
+@@ -113,7 +122,11 @@ class PhyExistsFilterExpr : public SegmentExpr {
+     VectorPtr
+     EvalJsonExistsForDataSegmentByStats();
+ 
++    void
++    RecheckLegacyJsonStatsExists(TargetBitmapView result);
++
+  private:
++    bool filter_negated_{false};
+     std::shared_ptr<const milvus::expr::ExistsExpr> expr_;
+     PinWrapper<index::BsonInvertedIndex*> bson_index_{nullptr};
+ };
+```
+
+**File**: `internal/core/src/exec/expression/Expr.cpp` (modified, +6/-0)
+```diff
+@@ -269,6 +269,12 @@ CompileExpressions(const std::vector<expr::TypedExprPtr>& sources,
+         OptimizeCompiledExprs(context, exprs);
+     }
+ 
++    // Apply polarity to the final tree before execution so EXISTS knows
++    // whether legacy stats need an exact recheck.
++    for (const auto& expr : exprs) {
++        expr->SetFilterNegated(false);
++    }
++
+     if (ExprResCacheManager::IsEnabled()) {
+         auto* query_context = context->get_query_context();
+         DecorateRawExprCache(exprs,
+```
+
+**File**: `internal/core/src/exec/expression/Expr.h` (modified, +9/-0)
+```diff
+@@ -465,6 +465,15 @@ class Expr : public std::enable_shared_from_this<Expr> {
+         return signature_;
+     }
+ 
++    // Track boolean polarity before execution. AND/OR preserve polarity;
++    // NOT reverses it. Legacy EXISTS may omit matches only in positive contexts.
++    virtual void
++    SetFilterNegated(bool negated) {
++        for (auto& input : inputs_) {
++            input->SetFilterNegated(negated);
++        }
++    }
++
+     // check if this expression can be executed all at once without batch iteration.
+     virtual bool
+     CanExecuteAllAtOnce() const {
+```
+
+**File**: `internal/core/src/exec/expression/JsonContainsByStatsTest.cpp` (modified, +766/-5)
+```diff
+@@ -23,7 +23,6 @@
+ #include <future>
+ #include <filesystem>
+ #include <thread>
+-#include <folly/ScopeGuard.h>
+ #include <memory>
+ #include <string>
+ #include <utility>
+@@ -905,7 +904,8 @@ EventStringEquals(FieldId field,
+ }
+ 
+ void
+-CheckStringPredicatePrefetch(StatsLoadFailure failure) {
++CheckStringPredicatePrefetch(StatsLoadFailure failure,
++                             bool explicit_wait = true) {
+     const auto segment_id = 3404 + static_cast<int>(failure);
+     auto schema = std::make_shared<Schema>();
+     auto field = schema->AddDebugField("json", DataType::JSON);
+@@ -931,7 +931,16 @@ CheckStringPredicatePrefetch(StatsLoadFailure failure) {
+     ASSERT_EQ(counted.translator->LoadCount(), 0);
+     counted.translator->FailLoads(failure != StatsLoadFailure::None);
+     predicate->PrefetchAsync(workers);
+-    ASSERT_NO_THROW(predicate->WaitPrefetch());
++    if (explicit_wait) {
++        ASSERT_NO_THROW(predicate->WaitPrefetch());
++        ASSERT_NO_THROW(predicate->WaitPrefetch());
++    } else {
++        // Finish the speculative read without consuming its future. Eval must
++        // retry a failed stats read even when it joins that future itself.
++        // A live Future keeps its executor alive, so joining the pool here
++        // would wait for the very future Eval still needs to consume.
++        folly::via(workers.get(), [] {}).get();
++    }
+     EXPECT_EQ(counted.translator->LoadCount(), 1);
+     if (failure == StatsLoadFailure::None) {
+         auto stats = sealed->GetJsonStats(nullptr, field);
+@@ -954,6 +963,9 @@ CheckStringPredicatePrefetch(StatsLoadFailure failure) {
+     if (failure == StatsLoadFailure::Persistent) {
+         EXPECT_ANY_THROW(predicate->Eval(context, rows));
+         EXPECT_EQ(counted.translator->LoadCount(), 2);
++        // Cleanup only joins prefetch; it does not retry a failed demand read.
++        EXPECT_NO_THROW(predicate->WaitPrefetch());
++        EXPECT_EQ(counted.translator->LoadCount(), 2);
+         return;
+     }
+     predicate->Eval(context, rows);
+@@ -1128,6 +1140,12 @@ TEST(JsonStatsLazyInitializationTest, DemandRetriesFailedSpeculativeStatsRead) {
+     CheckStringPredicatePrefetch(StatsLoadFailure::Transient);
+ }
+ 
++TEST(JsonStatsLazyInitializationTest,
++     DemandRetriesFailedStatsReadWithoutExplicitWait) {
++    CheckStringPredicatePrefetch(StatsLoadFailure::Transient, false);
++    CheckStringPredicatePrefetch(StatsLoadFailure::Persistent, false);
++}
++
+ TEST(JsonStatsLazyInitializationTest, DemandReportsPersistentStatsReadFailure) {
+     CheckStringPredicatePrefetch(StatsLoadFailure::Persistent);
+ }
+@@ -2171,7 +2189,7 @@ TEST(JsonContainsByStatsTest, GroupByScalarReadersSurviveBuildUploadLoad) {
+               -17);
+ }
+ 
+-TEST(JsonContainsByStatsTest, GroupByReaderRetainsEmptyStringRawFallback) {
++TEST(JsonContainsByStatsTest, GroupByReaderPreservesEmptyStrings) {
+     auto schema = std::make_shared<Schema>();
+     auto field = schema->AddDebugField("json", DataType::JSON);
+     const std::vector<std::string> documents{
+@@ -2187,7 +2205,8 @@ TEST(JsonContainsByStatsTest, GroupByReaderRetainsEmptyStringRawFallback) {
+                                           1);
+     auto reader = stats->CreateShreddingReader("/s", JSONType::STRING, 4);
+     ASSERT_NE(reader, nullptr);
+-    EXPECT_FALSE(reader->Get(0).has_value());
++    ASSERT_TRUE(reader->Get(0).has_value());
++    EXPECT_EQ(std::get<std::string>(*reader->Get(0)), "");
+     ASSERT_TRUE(reader->Get(1).has_value());
+     EXPECT_EQ(std::get<std::string>(*reader->Get(1)), "value");
+     EXPECT_FALSE(reader->Get(2).has_value());
+@@ -2896,6 +2915,748 @@ TEST(JsonStatsExistsTest, EmptyContainersMatchRawAfterReload) {
+     }
+ }
+ 
++TEST(JsonStatsEmptyStringTest, LegacyFiltersKeepStatsWithoutFalsePositives) {
++    const std::vector<std::string> pattern = {R"({"k":"","n":1})",
++                                              R"({"k":"x","n":2})",
++                                              R"({"k":"","n":3})",
++                                              R"({"k":null,"n":4})",
++                                              R"({"n":5})",
++                                              R"({"k":7,"n":6})",
++                                              R"({"k":"y","n":7})",
++                                              R"({"k":"","n":8})",
++                                              R"({"k":"z","n":9})",
++                                              R"({"k":"w","n":10})"};
++    // More than one legacy raw-recheck batch, with a partial final batch.
++    constexpr size_t row_count = 2 * DEFAULT_EXEC_EVAL_EXPR_BATCH_SIZE + 10;
++    std::vector<std::string> raw;
++    std::vector<uint8_t> valid((row_count + 7) / 8, 0);
++    for (size_t i = 0; i < row_count; ++i) {
++        raw.push_back(pattern[i % pattern.size()]);
++        if (i % pattern.size() != 7) {
++            valid[i / 8] |= 1 << (i % 8);
++        }
++    }
++    auto schema = std::make_shared<Schema>();
++    auto fid = schema->AddDebugField("json", DataType::
+```
+
+**File**: `internal/core/src/exec/expression/LogicalUnaryExpr.h` (modified, +8/-0)
+```diff
+@@ -36,6 +36,14 @@ class PhyLogicalUnaryExpr : public Expr {
+         const std::string& name,
+         milvus::OpContext* op_ctx)
+         : Expr(DataType::BOOL, std::move(input), name, op_ctx), expr_(expr) {
++        SetFilterNegated(false);
++    }
++
++    void
++    SetFilterNegated(bool negated) override {
++        const bool is_not = expr_->op_type_ ==
++                            milvus::expr::LogicalUnaryExpr::OpType::LogicalNot;
++        Expr::SetFilterNegated(is_not ? !negated : negated);
+     }
+ 
+     void
+```
+
+**File**: `internal/core/src/segcore/json_stats/JsonKeyStats.cpp` (modified, +7/-5)
+```diff
+@@ -1143,9 +1143,9 @@ JsonKeyStats::ParseJsonForBuildStats(
+ 
+ void
+ JsonKeyStats::BuildKeyStatsForNullRow() {
+-    // add empty value for column keys that not hit
++    // Missing values are null; an empty string is a valid string value.
+     for (const auto& key : column_keys_) {
+-        parquet_writer_->AppendValue(key.ToColumnName(), "");
++        parquet_writer_->AppendValue(key.ToColumnName(), "", true);
+     }
+ 
+     // add an empty BSON document to the shared column
+@@ -1190,10 +1190,10 @@ JsonKeyStats::BuildKeyStatsForRow(std::string_view json_str, uint32_t row_id) {
+         }
+         hit_keys.insert(key);
+     }
+-    // add empty value for column keys that not hit
++    // Append null for column keys that were not present in this row.
+     for (const auto& key : column_keys_) {
+         if (hit_keys.find(key) == hit_keys.end()) {
+-            parquet_writer_->AppendValue(key.ToColumnName(), "");
++            parquet_writer_->AppendValue(key.ToColumnName(), "", true);
+         }
+     }
+ 
+@@ -1726,6 +1726,7 @@ JsonKeyStats::GetMetaFilePath() {
+ 
+ void
+ JsonKeyStats::WriteMetaFile() {
++    json_stats_meta_.SetInt64(META_KEY_PRESERVES_EMPTY_STRINGS, 1);
+     json_stats_meta_.SetLayoutTypeMap(key_types_);
+     json_stats_meta_.SetInt64(META_KEY_NUM_ROWS, num_rows_);
+     json_stats_meta_.SetInt64(META_KEY_NUM_SHREDDING_COLUMNS,
+@@ -1781,7 +1782,8 @@ JsonKeyStats::LoadMetaFile(const std::string& remote_path, OpContext* ctx) {
+     }
+     storage::ThrowIfCancelled(ctx->cancellation_token,
+                               "load JSON stats metadata");
+-    key_field_map_ = JsonStatsMeta::DeserializeToKeyFieldMap(content);
++    key_field_map_ = JsonStatsMeta::DeserializeToKeyFieldMap(
++        content, &preserves_empty_strings_);
+ }
+ 
+ BinarySet
+```
+
+**File**: `internal/core/src/segcore/json_stats/JsonKeyStats.h` (modified, +27/-3)
+```diff
+@@ -432,11 +432,34 @@ class JsonKeyStats {
+     }
+ 
+  public:
++    // Legacy typed string columns cannot distinguish empty strings from null.
++    // This reports whether a path is lossless. Filters accept legacy false
++    // negatives, but EXISTS beneath an odd number of NOTs must recheck raw
++    // JSON to avoid false positives. Shared BSON strings are lossless.
++    bool
++    CanUseForPath(const std::string& pointer, bool include_descendants) const {
++        if (preserves_empty_strings_) {
++            return true;
++        }
++        // Scalar comparisons only read the exact path. EXISTS also depends
++        // on descendants, whose lost empty strings can make a parent exist.
++        const auto fields = include_descendants
++                                ? GetShreddingFieldsWithPrefix(pointer)
++                                : GetShreddingFields(pointer);
++        for (const auto& field : fields) {
++            if (shred_field_data_type_map_.at(field) == JSONType::STRING) {
++                return false;
++            }
++        }
++        return true;
++    }
++
+     std::set<std::string>
+-    GetShreddingFields(const std::string& pointer) {
++    GetShreddingFields(const std::string& pointer) const {
+         std::set<std::string> fields;
+-        if (key_field_map_.find(pointer) != key_field_map_.end()) {
+-            for (const auto& field : key_field_map_[pointer]) {
++        const auto it = key_field_map_.find(pointer);
++        if (it != key_field_map_.end()) {
++            for (const auto& field : it->second) {
+                 if (shred_field_data_type_map_.find(field) !=
+                     shred_field_data_type_map_.end()) {
+                     fields.insert(field);
+@@ -812,6 +835,7 @@ class JsonKeyStats {
+ 
+     // Meta file for storing layout type map and other metadata
+     JsonStatsMeta json_stats_meta_;
++    bool preserves_empty_strings_{false};
+     int64_t meta_file_size_{0};
+ 
+     // Friend accessor for unit tests to call private methods safely.
+```
+
+---
+
+### Incident Patch 3: `13e0b984` (2026-12-16)
+**Commit Message**: test: fix datacoord test compile errors after GenericCatalog migration (#57001)
+
+## Summary
+
+Fix two test compilation errors on `master` introduced when
+[#56279](https://github.com/milvus-io/milvus/pull/56279)
+(`GenericCatalog` migration) merged concurrently with
+[#56372](https://github.com/milvus-io/milvus/pull/56372) and
+[#56954](https://github.com/milvus-io/milvus/pull/56954):
+
+- `internal/datacoord/meta/dataview_pkready_test.go`: remove the extra
+third argument from `datacoord.NewCatalog(NewMetaMemoryKV(), "")`.
+- `internal/datacoord/services_test.go`: replace removed
+`m.Catalog.ListSegments(ctx, 100)` with `metastore.ListSegments(ctx,
+m.Catalog, 100, "")`.
+
+## Validation
+
+- Cloud `milvus-dev-cli go-ut` on `./internal/datacoord/meta` and
+`./internal/datacoord` passed with these two fixes applied.
+
+Signed-off-by: Wei Liu <[REDACTED_EMAIL]>
+
+**File**: `internal/datacoord/meta/dataview_pkready_test.go` (modified, +1/-1)
+```diff
+@@ -51,7 +51,7 @@ func TestLoadableProjectionHonorsPKReadyPolicy(t *testing.T) {
+ 		},
+ 	}
+ 	newMeta := func(t *testing.T) *Meta {
+-		catalog := datacoord.NewCatalog(NewMetaMemoryKV(), "", "")
++		catalog := datacoord.NewCatalog(NewMetaMemoryKV(), "")
+ 		metaStore := metacache.NewMetaStore(nil)
+ 		metaStore.PutCollection(&CollectionInfo{ID: 100, Schema: schema})
+ 		segments := NewSegmentsInfo(metaStore)
+```
+
+**File**: `internal/datacoord/services_test.go` (modified, +1/-1)
+```diff
+@@ -5206,7 +5206,7 @@ func TestServer_CommitBackfillResult(t *testing.T) {
+ 			require.NoError(t, err)
+ 			require.EqualValues(t, 1, resp.GetCommittedSegments(), "%v", resp.GetSegmentStatuses())
+ 			seg := m.GetSegment(ctx, 805)
+-			persisted, err := m.Catalog.ListSegments(ctx, 100)
++			persisted, err := metastore.ListSegments(ctx, m.Catalog, 100, "")
+ 			require.NoError(t, err)
+ 			require.Len(t, persisted, 1)
+ 			require.Equal(t, seg.GetManifestPath(), persisted[0].GetManifestPath())
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #56833** (2026-12-12): fix: [3.0] remove stale tsCond field from dead_worker_test.go (@weiliu1031)
-- **PR #56827** (2026-12-12): fix: [3.0] defer CopySegment publication until restore finishes (@weiliu1031)
-- **PR #56821** (2026-12-12): fix: score QueryView preparation for Worker QN departures (@sijie-ni-0214)
-- **PR #56813** (2026-12-11): fix: Restore ExecuteDQL tests on the QueryView path (@sijie-ni-0214)
-- **PR #56812** (2026-12-11): fix: [3.0] report offline worker node ID in CheckDelegatorDataReady (@bigsheeper)
-- **PR #56810** (closed): fix: check V3 manifest column groups before treating PB binlogs as complete (@weiliu1031)
+- **PR #57001** (2026-12-16): test: fix datacoord test compile errors after GenericCatalog migration (@weiliu1031)
+- **PR #56970** (2026-12-16): [automated] Bump milvus version to v3.0.8 (@sre-ci-robot)
+- **PR #56969** (2026-12-16): [automated] Bump milvus version to v3.0.8 (@sre-ci-robot)
+- **PR #56957** (2026-12-16): fix: [3.0] align Go SDK struct sub-field and row writes with server (@weiliu1031)
+- **PR #56955** (2026-12-16): fix: [3.0] Drop stale counts on column replacement (@congqixia)
+- **PR #56954** (2026-12-16): fix: Drop stale counts on column replacement (@congqixia)
 
 ---
 
@@ -1858,27 +2047,26 @@ QueryCoord marks the old worker offline when the
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. score QueryView preparation for Worker QN departures
+## X. Drop stale counts on column replacement
 
 **RULE**:
-When implementing operations in `docs/design-docs/design_docs/qviews/balancer_cache.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in milvus-io/milvus. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/design-docs/design_docs/20260915-backfill-delta-manifest-commit.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in milvus-io/milvus. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `3857d27e`: score QueryView preparation for Worker QN departures. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `925c1c14`: Drop stale counts on column replacement. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/design-docs/design_docs/qviews/balancer_cache.md`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/design-docs/design_docs/20260915-backfill-delta-manifest-commit.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-The resolver publishes session availability for Balancer and ViewSync.
-QueryCoord invalidates known Worker QN sessions in the Balancer cache before
-unassigning them on deletion, relist, or replacement at the same address.
-The invalidation lasts until resolver removal and survives intervening resolver
-updates and resource-group changes for that session.
-An alive Worker QN without a group can still serve an existing UpView and is
-absent from the placement index.
+For a V3 delta without `writeStats`, DataCoord removes the old null and
+valid-element counts for columns actually replaced when it publishes the new
+manifest. Replayed operations keep their counts. An unknown null count lets
+the index worker check ordinary nullable vectors if the segment is large
+enough. This does not recompute the segment's byte or file totals.
+
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1888,7 +2076,7 @@ absent from the placement index.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `3857d27e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `925c1c14` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

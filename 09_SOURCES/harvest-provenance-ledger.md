@@ -19582,3 +19582,6 @@ Every entry in this ledger must capture:
 | `learn-github-wasm-bindgen-wasm-pack` | `https://github.com/wasm-bindgen/wasm-pack` | `2071114c` | Multi-dimensional audit evidence | 2026-12-16T22:03:38.344Z |
 | `learn-dom-h-a056fc3f` | `project://wasm-bindgen-wasm-pack` | `2071114c` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/wasm-bindgen-wasm-pack-learnings.md` | 2026-12-16T22:04:21.814Z |
 | `learn-huggingface-unsloth-deepseek-v4-1-flash-1017-gguf` | `https://huggingface.co/unsloth/DeepSeek-V4.1-Flash-1017-GGUF` | `hf-unsloth` | Multi-dimensional audit evidence | 2026-12-16T22:17:56.964Z |
+| `learn-huggingface-divagr1925-qwen3-5-4b-qwenputer` | `https://huggingface.co/divagr1925/Qwen3.5-4B-Qwenputer` | `hf-divagr1` | Multi-dimensional audit evidence | 2026-12-16T22:28:29.382Z |
+| `learn-github-beclab-olares` | `https://github.com/beclab/Olares` | `d0af2a7d` | Multi-dimensional audit evidence | 2026-12-16T22:28:38.889Z |
+| `learn-github-milvus-io-milvus` | `https://github.com/milvus-io/milvus` | `e361b9e9` | Multi-dimensional audit evidence | 2026-12-16T22:28:44.746Z |
