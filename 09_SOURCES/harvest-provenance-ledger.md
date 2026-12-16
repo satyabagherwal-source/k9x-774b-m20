@@ -19549,3 +19549,8 @@ Every entry in this ledger must capture:
 | `learn-huggingface-atomicchat-lfm3-1-7b-uncensored-gguf` | `https://huggingface.co/AtomicChat/LFM3-1.7B-Uncensored-GGUF` | `hf-atomicc` | Multi-dimensional audit evidence | 2026-12-16T19:45:39.164Z |
 | `learn-github-chaos-mesh-chaos-mesh` | `https://github.com/chaos-mesh/chaos-mesh` | `bc0ff105` | Multi-dimensional audit evidence | 2026-12-16T19:45:50.037Z |
 | `learn-github-apache-pinot` | `https://github.com/apache/pinot` | `8b7f5081` | Multi-dimensional audit evidence | 2026-12-16T19:45:55.065Z |
+| `learn-huggingface-loyalai-loyal-6gb` | `https://huggingface.co/LoyalAI/loyal-6gb` | `hf-loyalai` | Multi-dimensional audit evidence | 2026-12-16T19:59:26.919Z |
+| `learn-huggingface-edge0-audio8-tts-realistic-0-6b` | `https://huggingface.co/Edge0/Audio8-TTS-Realistic-0.6b` | `hf-edge0-a` | Multi-dimensional audit evidence | 2026-12-16T19:59:30.036Z |
+| `learn-github-invertase-react-native-firebase` | `https://github.com/invertase/react-native-firebase` | `98e434ee` | Multi-dimensional audit evidence | 2026-12-16T19:59:38.182Z |
+| `learn-github-defguard-defguard` | `https://github.com/DefGuard/defguard` | `f1e8f744` | Multi-dimensional audit evidence | 2026-12-16T19:59:42.422Z |
+| `learn-dom-d-a1ea3236` | `project://hf-loyalai-loyal-6gb` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-loyalai-loyal-6gb-learnings.md` | 2026-12-16T20:00:25.847Z |

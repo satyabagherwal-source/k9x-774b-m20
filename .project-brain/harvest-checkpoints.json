@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-16T19:45:55.074Z",
+  "last_updated": "2026-12-16T19:59:42.435Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3801,14 +3801,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-defguard-defguard",
-      "content_hash": "0fb20dd8e08c93c2494cb9e2b96e0597126ca31bfcdc75bf370c8d2897ba56c9",
-      "verified_at": "2026-12-16T11:36:44.617Z",
+      "content_hash": "717f9219c0ed15fd6b8f081993120f417fab1cf7b3315d027d5e6fe684a55290",
+      "verified_at": "2026-12-16T19:59:42.434Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T11:36:44.617Z"
+      "last_updated": "2026-12-16T19:59:42.434Z"
     },
     "tamagui/tamagui": {
       "repository": "tamagui/tamagui",
@@ -5466,14 +5466,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-invertase-react-native-firebase",
-      "content_hash": "24667893c0604ff1d1fec3180d325699b2dd7ae3e3f4e70818c7cb3551917395",
-      "verified_at": "2026-12-11T19:06:55.074Z",
+      "content_hash": "d3bdc8932bc37e0eef970094d431412f690815ea6443e22699c80b5195b57f36",
+      "verified_at": "2026-12-16T19:59:38.194Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-11T19:06:55.074Z"
+      "last_updated": "2026-12-16T19:59:38.194Z"
     },
     "PeerDB-io/peerdb": {
       "repository": "PeerDB-io/peerdb",
@@ -17585,15 +17585,15 @@
       "pipeline_mode": "CLOUD_HARVEST",
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
-      "learning_id": "learn-huggingface-edge0-audio8-tts-realistic-air",
-      "content_hash": "6a75d92940ac2cdb942df0ccced92f01eafe2a8d9f6403ba6440594b0a16c69c",
-      "verified_at": "2026-12-08T16:43:43.273Z",
+      "learning_id": "learn-huggingface-edge0-audio8-tts-realistic-0-6b",
+      "content_hash": "e6ae58f48ebfca0da72fb195cbfaef3e2261769b1ca7e46686fb5cc6027721b9",
+      "verified_at": "2026-12-16T19:59:30.047Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T16:43:43.273Z"
+      "last_updated": "2026-12-16T19:59:30.047Z"
     },
     "OBLITERATUS/DeepSeek-V4.1-Flash-1017-obliterated": {
       "repository": "OBLITERATUS/DeepSeek-V4.1-Flash-1017-obliterated",
@@ -22664,6 +22664,21 @@
       "brain_readback": true,
       "knowledge_index_updated": true,
       "last_updated": "2026-12-16T18:01:06.509Z"
+    },
+    "LoyalAI/loyal-6gb": {
+      "repository": "LoyalAI/loyal-6gb",
+      "pipeline_mode": "CLOUD_HARVEST",
+      "stage": "VERIFIED",
+      "status": "VERIFIED_LEARNING",
+      "learning_id": "learn-huggingface-loyalai-loyal-6gb",
+      "content_hash": "dfec0c0af4808c1641145c6671d245266fe7f7d546aa0ca7b29e1fdfd43dc4b4",
+      "verified_at": "2026-12-16T19:59:26.940Z",
+      "extracted": true,
+      "validated": true,
+      "brain_write": true,
+      "brain_readback": true,
+      "knowledge_index_updated": true,
+      "last_updated": "2026-12-16T19:59:26.940Z"
     }
   },
   "repos": {

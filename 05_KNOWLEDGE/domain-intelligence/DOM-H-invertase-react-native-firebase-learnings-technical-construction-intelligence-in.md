@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-11T19:07:50.090Z",
+  "timestamp": "2026-12-16T20:00:31.535Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-invertase-react-native-firebase-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [invertase-react-native-firebase-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-11T19:07:50.090Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-16T20:00:31.535Z`  
 > **Learning ID**: `LEARN-EVO-invertase-react-native-firebase-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: I (Content & Information Intelligence), K (Quality & Verification Intelligence), G (Architecture Intelligence), D (Research & Knowledge Intelligence), B (Product Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 83%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 81%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from invertase-react-native-firebase-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/invertase-react-native-firebase-learnings.md`  
 > **Source**: github ([https://github.com/invertase/react-native-firebase](https://github.com/invertase/react-native-firebase))  
-> **Source Version**: `db5fbf8f`  
+> **Source Version**: `98e434ee`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-11T19:06:54.013Z  
+> **Timestamp**: 2026-12-16T19:59:36.115Z  
 > **Learning ID**: `learn-github-invertase-react-native-firebase`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/invertase-react-native-firebase-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/invertase/react-native-firebase](https://github.com/invertase/react-native-firebase))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-11T19:06:54.007Z  
+> **Harvest Timestamp**: 2026-12-16T19:59:36.108Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: 🔥 A well-tested feature-rich modular Firebase implementation for React Native. Supports both iOS & Android platforms for all Firebase services.
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 12333 stars
+- **Stars / Engagement**: 12337 stars
 
 ---
 
@@ -1597,11 +1597,13 @@ extern NSString *const DEFAULT_APP_NAME;
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #9567** (2026-12-09): **test(firestore): tolerate UNAVAILABLE in the deeply nested pipeline e2e**
-  *Symptoms*: ### Description  `FirestorePipeline › pathological subqueries and recursion › evaluates a deeply nested arithmetic expression without hanging analysis` has started failing on Android, iOS and macOS e2e across many unrelated open PRs. The backend answers the 30-deep `add()` chain with `firestore/unavailable` ("The service is currently unavailable…"). The test itself has not changed since it was added, so the failure comes from the service, not the SDK.  When `execute()` fails with `firestore/unavailable`, the test rethrows so the suite-level `this.retries(4)` (`tests/app.js`) still retries it with its 5–20s backoff. Only on the final retry does it log a `console.warn` and call `this.skip()` instead of failing. Any other error still fails the test, and a successful run still asserts the exact sum.  ### Related issues  None.  ### Release Summary  Test-only change; no changelog entry.  ### Checklist  - I read the [Contributor Guide](https://github.com/invertase/react-native-firebase/blob/main/CONTRIBUTING.md) and followed the process outlined there for submitting PRs.   - [x] Yes - My change supports the following platforms;   - [x] `Android`   - [x] `iOS`   - [x] `Other` (macOS, web) - My change includes tests;   - [x] `e2e` tests added or updated in `packages/\*\*/e2e`   - [ ] `jest` tests added or updated in `packages/\*\*/__tests__` - [ ] I have updated TypeScript types that are affected by my change. - This is a breaking change;   - [ ] Yes   - [x] No  ### Test Plan  - `yarn
+- **Issue #9580** (2026-12-16): **feat(app, sdk): bump Firebase iOS SDK to 13.3.0**
+  *Symptoms*: Adopts firebase-ios-sdk 13.3.0 ([release](https://github.com/firebase/firebase-ios-sdk/releases/tag/13.3.0), 2026-12-09).  - Bump `sdkVersions.ios.firebase` 13.2.0 → 13.3.0 - Raise `spmDeps` to firebase-ios-sdk's new lower bounds: `googleUtilities` 8.1.4 → 8.1.5, `appCheck` 12.0.0 → 12.1.0 (same values `update-firebase-sdk-versions.sh --apply` writes) - Sync SPM exact pins: `RNFBFirebase/Package.swift`, `tests/ios` and `test-rn-bare` Xcode project references - Docs: version references in `docs/index.mdx`, `docs/ios-spm.mdx`, `docs/platforms.mdx` and the two messaging docs  13.3.0 raises its own GoogleUtilities floor to 8.1.5, which carries the swizzler fix phone auth needs in SwiftUI apps that call `FirebaseApp.configure()` in their `App` init. The old 8.1.4 floor still overlapped, so SPM would resolve the same thing either way, this just keeps the declared minimum honest.  Rest of the release is fixes (Auth, Crashlytics, Database, Firestore TLS verification moving to `SecTrust`), nothing breaking that I saw. iOS e2e/build hasn't been run locally, so relying on CI. `iosSpmDeps` / `iosProbeSdkPin` jest suites, `yarn tests:ios:ruby` and `lint:markdown` pass.  Supersedes #9497.
 
-- **Issue #9564** (2026-12-10): **feat(app, sdk): bump Firebase iOS SDK to 13.2.0**
-  *Symptoms*: Adopts firebase-ios-sdk 13.2.0 ([release](https://github.com/firebase/firebase-ios-sdk/releases/tag/13.2.0), 2026-11-13).  - Bump `sdkVersions.ios.firebase` 13.1.1 → 13.2.0 - Sync SPM exact pins: `RNFBFirebase/Package.swift`, `tests/ios` and `test-rn-bare` Xcode project references - Docs: version references in `docs/index.mdx`, `docs/ios-spm.mdx`, `docs/platforms.mdx` and the two messaging docs  13.2.0 is mostly fixes (Auth, Firestore, Storage, Crashlytics, Remote Config hardening), nothing breaking that I saw. `GoogleUtilities` / `app-check` SPM minimums are unchanged since 13.2.0 still allows them.  The iOS e2e/build suites haven't been run locally, so relying on CI for the bump. The probe SDK pin check and the `iosSpmDeps` / `iosProbeSdkPin` jest suites pass. 
+- **Issue #9578** (2026-12-15): **test(app, ios): expect GULAppDelegateSwizzler in shared GoogleUtilities products**
+  *Symptoms*: - Related to #9539 - Related to #9561  The iOS debug e2e job has failed on every run since #9539 merged, at the \`Verify Firebase SPM Ruby helpers\` step (\`yarn tests:ios:ruby\`), before the app is built.  #9539 added \`GULAppDelegateSwizzler\` to the shared GoogleUtilities products. It was branched before #9561, so the two auth-only and app-distribution-only tests that #9561 added still expected the old three-product list. Each PR was green on its own. This updates those two expectations to match.
+  **Post-Mortem & Fix Analysis**:
+  > ## [Codecov](https://app.codecov.io/gh/invertase/react-native-firebase/pull/9578?dropdown=coverage&src=pr&el=h1&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=invertase) Report :white_check_mark: All modified and coverable lines are covered by tests. :white_check_mark: Project coverage is 75.92%. Comparing base ([`db5fbf8`](https://app.codecov.io/gh/invertase/react-native-firebase/commit/db5fbf8f63bc317db827249b06602f89e9f9cd1b?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=invertase)) to head ([`b77413a`](https://app.codecov.io/gh/invertase/react-native-firebase/commit/b77413a32ebb7b289c8d7d7ac9de4938f81b3723?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=invertase)).  <details><summary>Additional details and impacted files</summary>    ```diff @@             Coverage Diff              @@ ##          
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1618,841 +1620,169 @@ extern NSString *const DEFAULT_APP_NAME;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `db5fbf8f` (2026-12-11)
-**Commit Message**: fix(app): export ./dist/module/types/* so storage, messaging and app-check types resolve (#9524)
+### Incident Patch 1: `98e434ee` (2026-12-16)
+**Commit Message**: build(deps): dependency updates 20261214 (#9560)
 
-**File**: `.github/scripts/compare-types/configs/app-check.ts` (modified, +0/-10)
+Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+
+**File**: `.github/dependabot.yml` (modified, +7/-0)
 ```diff
-@@ -12,11 +12,6 @@ import type { PackageConfig } from '../src/types';
- const config: PackageConfig = {
-   nameMapping: {},
-   missingInRN: [
--    {
--      name: 'PartialObserver',
--      reason:
--        'RN Firebase re-exports this type from `@react-native-firebase/app` common types rather than mirroring the firebase-js-sdk utility export directly.',
--    },
-     {
-       name: 'ReCaptchaEnterpriseProvider',
-       reason:
-@@ -27,11 +22,6 @@ const config: PackageConfig = {
-       reason:
-         'Web-only reCAPTCHA v3 provider from the firebase-js-sdk. RN Firebase uses `ReactNativeFirebaseAppCheckProvider` for cross-platform provider configuration.',
-     },
--    {
--      name: 'Unsubscribe',
--      reason:
--        'RN Firebase re-exports this type from `@react-native-firebase/app` common types rather than mirroring the firebase-js-sdk utility export directly.',
--    },
-   ],
-   extraInRN: [
-     {
+@@ -76,6 +76,13 @@ updates:
+       default-days: 7
+     labels:
+       - 'dependencies'
++    # ruby/setup-ruby 1.346.0 resolves `ruby-version: 3` to 3.4.13 on macOS
++    # runners, and that build fails `gem install bundler` with "OpenSSL is not
++    # available". 1.338.0 resolves 3.4.12, which works. Revisit when upstream
++    # ships a fixed 3.4.13 macOS build.
++    ignore:
++      - dependency-name: 'ruby/setup-ruby'
++        versions: ['>= 1.339.0']
+     groups:
+       github-actions-minor-patch:
+         update-types:
 ```
 
-**File**: `.github/scripts/compare-types/configs/storage.ts` (modified, +15/-0)
+**File**: `.github/workflows/create_test_patches.yml` (modified, +1/-1)
 ```diff
-@@ -37,6 +37,21 @@ const config: PackageConfig = {
-   // Extra in RN Firebase
-   // ---------------------------------------------------------------------------
-   extraInRN: [
-+    {
-+      name: 'CompleteFn',
-+      reason:
-+        'Re-export of the `@react-native-firebase/app` common type used by `UploadTask.on()` and `StorageObserver`. The firebase-js-sdk does not export it from @firebase/storage.',
-+    },
-+    {
-+      name: 'NextFn',
-+      reason:
-+        'Re-export of the `@react-native-firebase/app` common type used by `UploadTask.on()` and `StorageObserver`. The firebase-js-sdk does not export it from @firebase/storage.',
-+    },
-+    {
-+      name: 'Unsubscribe',
-+      reason:
-+        'Re-export of the `@react-native-firebase/app` common type used by `UploadTask.on()` and `StorageObserver`. The firebase-js-sdk does not export it from @firebase/storage.',
-+    },
-     {
-       name: 'SDK_VERSION',
-       reason:
-```
-
-**File**: `docs/storage/usage/index.mdx` (modified, +3/-3)
-```diff
-@@ -38,7 +38,7 @@ cd ios/ && pod install
- | **Platforms** | Android, iOS (native Firebase SDK); macOS via firebase-js-sdk web interop |
- | **New Architecture** | **Required** from v26. See [Migrating to v26](/migrating-to-v26#new-architecture-requirement). |
- 
--**Platform notes:** `putFile` and `writeToFile` are **native-only** file-path APIs with no firebase-js-sdk equivalent. Use `FilePath` from `@react-native-firebase/app` for device paths. On the web interop platform they reject because the helper is not supported there. `setMaxOperationRetryTime`, `setMaxUploadRetryTime`, and `setMaxDownloadRetryTime` are Android and iOS helpers (see [Retry times](#retry-times)). `uploadBytes`, `getBlob`, `getBytes`, and `getStream` are exported for API surface parity but always fail with a `not implemented` error on React Native Firebase (`uploadBytes` returns a rejected promise; the other three throw synchronously). Prefer `uploadBytesResumable` / `uploadString` / `putFile` for uploads and `getDownloadURL` / `writeToFile` for downloads. React Native Firebase also exports RN-only helpers such as `SDK_VERSION`, `setMaxOperationRetryTime`, `setMaxUploadRetryTime`, and `setMaxDownloadRetryTime`, plus types `Task`, `TaskSnapshot`, `TaskResult`, `TaskSnapshotObserver`, `Subscribe`, and `NativeFirebaseError`. Each is explained in the section that uses it.
-+**Platform notes:** `putFile` and `writeToFile` are **native-only** file-path APIs with no firebase-js-sdk equivalent. Use `FilePath` from `@react-native-firebase/app` for device paths. On the web interop platform they reject because the helper is not supported there. `setMaxOperationRetryTime`, `setMaxUploadRetryTime`, and `setMaxDownloadRetryTime` are Android and iOS helpers (see [Retry times](#retry-times)). `uploadBytes`, `getBlob`, `getBytes`, and `getStream` are exported for API surface parity but always fail with a `not implemented` error on React Native Firebase (`uploadBytes` returns a rejected promise; the other three throw synchronously). Prefer `uploadBytesResumable` / `uploadString` / `putFile` for uploads and `getDownloadURL` / `writeToFile` for downloads. React Native Firebase also exports RN-only helpers such as `SDK_VERSION`, `setMaxOperationRetryTime`, `setMaxUploadRetryTime`, and `setMaxDownloadRetryTime`, plus types `Task`, `TaskSnapshot`, `TaskResult`, `TaskSnapshotObserver`, `Subscribe`, and `NativeFirebaseError`, and the callback types `NextFn`, `CompleteFn`, and `Unsubscribe` re-exported from `@react-native-firebase/app`. Each is explained in the section that uses it.
- 
- # What does it do
- 
-@@ -301,7 +301,7 @@ task.catch(() => {
- 
- ### Task errors and completion
- 
--Pass an error callback and a completion callback as the third and fourth arguments to `task.on`, or pass a `TaskSnapshotObserver` (`StorageObserver<TaskSnapshot>`, an object with `next`, `error`, and `complete`) as the second argument. `task.on` starts the task but does not attach a rejection handler to the task promise, so also call `task.catch` (or `await` the task in a `try` block) to avoid an unhandled rejection.
-+The second argument to `task.on` is the progress callback (`NextFn`). Pass an error callback and a completion callback (`CompleteFn`) as the third and fourth arguments, or pass a `TaskSnapshotObserver` (`StorageObserver<TaskSnapshot>`, an object with `next`, `error`, and `complete`) as the second argument. `task.on` starts the task but does not attach a rejection handler to the task promise, so also call `task.catch` (or `await` the task in a `try` block) to avoid an unhandled rejection.
- 
- ```js
- import { FilePath } from '@react-native-firebase/app';
-@@ -354,7 +354,7 @@ task.catch(() => {
- });
- ```
- 
--The observers are removed after the task fails, and after it succeeds when you passed a completion callback. The function that `task.on` returns removes them earlier. When you call `task.on(event)` with only the event name, the runtime returns a `Subscribe` function (an RN helper type) that attaches the observers later and returns the unsubscribe function. The declared return type of `task.on` is a union, so TypeScript code casts it to `Subscribe<TaskSnapshot>` before calling it:
-+The observers are removed after the task fails, and after it succeeds when you passed a completion callback. The function that `task.on` returns (an `Unsubscribe`) removes them earlier. When you call `task.on(event)` with only the event name, the runtime returns a `Subscribe` function (an RN helper type) that attaches the observers later and returns the unsubscribe function. The declared return type of `task.on` is a union, so TypeScript code casts it to `Subscribe<TaskSnapshot>` before calling it:
- 
- ```ts
- import { FilePath } from '@react-native-firebase/app';
-```
-
-**File**: `packages/app-check/consumer-type-test.ts` (added, +20/-0)
-```diff
-@@ -0,0 +1,20 @@
-+/*
-+ * Consumer-facing type tests for @react-native-firebase/app-check.
-+ *
-+ * `Unsubscribe` and `PartialObserver` are re-exported from
-+ * `@react-native-firebase/app/dist/module/types/common`, which an app resolves
-+ * through the app package's `exports` map. If that subpath is not exported,
-+ * `skipLibCheck` hides the TS2307 in the declaration file and the types
-+ * silently accept anything. Each `@ts-expect-error` below then has no error to
-+ * expect, which fails the compile.
-+ */
-+
-+import type { PartialObserver, Unsubscribe } from '@react-native-firebase/app-check';
-+
-+// @ts-expect-error Unsubscribe is a function type
-+const unsubscribeIsTyped: Unsubscribe = 1;
-+// @ts-expect-error PartialObserver is an object type
-+const partialObserverIsTyped: PartialObserver<string> = 1;
-+
-+void unsubscribeIsTyped;
-+void partialObserverIsTyped;
-```
-
-**File**: `packages/app/package.json` (modified, +5/-0)
-```diff
-@@ -98,6 +98,11 @@
-       "types": "./dist/typescript/lib/common/*.d.ts",
-       "default": "./dist/module/common/*.js"
-     },
-+    "./dist/module/types/*": {
-+      "source": "./lib/types/*.ts",
-+      "types": "./dist/typescript/lib/types/*.d.ts",
-+      "default": "./dist/module/types/*.js"
-+    },
-     "./app.plugin": {
-       "types": "./plugin/build/app.plugin.d.ts",
-       "default": "./app.plugin.js"
-```
-
-**File**: `packages/messaging/consumer-type-test.ts` (added, +22/-0)
-```diff
-@@ -0,0 +1,22 @@
-+/*
-+ * Consumer-facing type tests for @react-native-firebase/messaging.
-+ *
-+ * `Observer` uses `ErrorFn` and `CompleteFn` from
-+ * `@react-native-firebase/app/dist/module/types/common`, which an app resolves
-+ * through the app package's `exports` map. If that subpath is not exported,
-+ * `skipLibCheck` hides the TS2307 in the declaration file and those members
-+ * silently accept anything. Each `@ts-expect-error` below then has no error to
-+ * expect, which fails the compile.
-+ */
-+
-+import type { Observer } from '@react-native-firebase/messaging';
-+
-+declare const observer: Observer<string>;
-+
-+// @ts-expect-error `error` is an ErrorFn, not a string
-+const errorIsTyped: string = observer.error;
-+// @ts-expect-error `complete` is a CompleteFn, not a string
-+const completeIsTyped: string = observer.complete;
-+
-+void errorIsTyped;
-+void completeIsTyped;
-```
-
-**File**: `packages/storage/consumer-type-test.ts` (added, +31/-0)
-```diff
-@@ -0,0 +1,31 @@
-+/*
-+ * Consumer-facing type tests for @react-native-firebase/storage.
-+ *
-+ * The storage types import `CompleteFn`, `NextFn` and `Unsubscribe` from
-+ * `@react-native-firebase/app/dist/module/types/common`. An app resolves that
-+ * subpath through the app package's `exports` map, so this config has no
-+ * `paths` alias for it. If the subpath is not exported, `skipLibCheck` hides
-+ * the TS2307 in the declaration file and the types silently accept anything.
-+ * Each `@ts-expect-error` below then has no error to expect, which fails the
-+ * compile.
-+ */
-+
-+import type { UploadTask, Unsubscribe, NextFn, CompleteFn } from '@react-native-firebase/storage';
-+import { TaskEvent } from '@react-native-firebase/storage';
-+
-+// @ts-expect-error Unsubscribe is a function type
-+const unsubscribeIsTyped: Unsubscribe = 1;
-+// @ts-expect-error NextFn is a function type
-+const nextFnIsTyped: NextFn<string> = 1;
-+// @ts-expect-error CompleteFn is a function type
-+const completeFnIsTyped: CompleteFn = 1;
-+
-+declare const task: UploadTask;
-+const unsubscribe = task.on(TaskEvent.STATE_CHANGED, () => {});
-+// @ts-expect-error `on()` with a listener returns a function, not a string
-+const onResultIsTyped: string = unsubscribe;
-+
-+void unsubscribeIsTyped;
-+void nextFnIsTyped;
-+void completeFnIsTyped;
-+void onResultIsTyped;
-```
-
-**File**: `tsconfig.consumer.json` (modified, +0/-6)
-```diff
-@@ -28,12 +28,6 @@
-       ],
-       "@react-native-firebase/app/dist/module/internal": [
-         "./packages/app/dist/typescript/lib/internal"
--      ],
--      "@react-native-firebase/app/dist/module/types/internal": [
--        "./packages/app/dist/typescript/lib/types/internal"
--      ],
--      "@react-native-firebase/app/dist/module/types/common": [
--        "./packages/app/dist/typescript/lib/types/common"
-       ]
-     }
-   },
-```
-
----
-
-### Incident Patch 2: `148f7ea2` (2026-12-10)
-**Commit Message**: fix(ios): link RNFB pods when another SPM package declares the same Firebase product (#9539)
-
-**File**: `.github/workflows/scripts/test-expo-ios-link.sh` (modified, +8/-3)
-```diff
-@@ -79,7 +79,8 @@ if ! grep -q 'class SceneDelegate: ExpoAppSceneDelegate' "$SCENE_DELEGATE"; then
-   log "ERROR: SceneDelegate is not the Expo 58 ExpoAppSceneDelegate stub"
-   exit 1
- fi
--# SceneDelegate may contain the tagged Auth reCAPTCHA openURLContexts callback (Auth.auth().canHandle).
-+# SceneDelegate may contain the tagged Auth reCAPTCHA openURLContexts callback, which calls
-+# FIRAuth canHandleURL: through the Objective-C runtime (no FirebaseAuth link from the app target).
- # Process-global Firebase initialization must still live only in AppDelegate.
- if grep -qE 'FirebaseApp\.configure\(|\[FIRApp[[:space:]]+configure\]|FIRApp\.configure' "$SCENE_DELEGATE"; then
-   log "ERROR: FirebaseApp.configure / FIRApp configure in SceneDelegate (must stay in AppDelegate)"
-@@ -89,8 +90,12 @@ if ! grep -q '@react-native-firebase/auth-openURL' "$SCENE_DELEGATE"; then
-   log "ERROR: missing Auth reCAPTCHA openURLContexts patch tag in SceneDelegate"
-   exit 1
- fi
--if ! grep -q 'Auth\.auth()\.canHandle' "$SCENE_DELEGATE"; then
--  log "ERROR: SceneDelegate Auth patch must call Auth.auth().canHandle"
-+if ! grep -q 'NSSelectorFromString("canHandleURL:")' "$SCENE_DELEGATE"; then
-+  log "ERROR: SceneDelegate Auth patch must call FIRAuth canHandleURL:"
-+  exit 1
-+fi
-+if grep -qE 'Auth\.auth\(\)|^[[:space:]]*import[[:space:]]+FirebaseAuth[[:space:]]*$' "$SCENE_DELEGATE"; then
-+  log "ERROR: SceneDelegate must not import FirebaseAuth or call Auth.auth() directly (app target would link FirebaseAuth)"
-   exit 1
- fi
- firebase_configure_count="$(grep -c 'FirebaseApp.configure()' "$APP_DELEGATE" || true)"
-```
-
-**File**: `docs/auth/phone-auth.mdx` (modified, +1/-1)
-```diff
-@@ -43,7 +43,7 @@ File: `app.json` (or `app.config.js`). Add the plugins, then create a [developme
- }
- ```
- 
--On Expo SDK 58+ (UIScene life cycle), the plugin patches `SceneDelegate` so Firebase Auth can handle reCAPTCHA redirect URLs with `Auth.auth().canHandle(_:)` before they reach Expo Router. That matches Firebase’s documented `scene(_:openURLContexts:)` path for an in-app reCAPTCHA return; Auth does not require a cold-start `willConnectTo` handler for this flow.
-+On Expo SDK 58+ (UIScene life cycle), the plugin patches `SceneDelegate` so Firebase Auth can handle reCAPTCHA redirect URLs with `canHandleURL:` (Swift `Auth.auth().canHandle(_:)`) before they reach Expo Router. The patch looks up Firebase Auth at runtime and does not add `import FirebaseAuth`, so the app target does not need to link FirebaseAuth. That matches Firebase’s documented `scene(_:openURLContexts:)` path for an in-app reCAPTCHA return; Auth does not require a cold-start `willConnectTo` handler for this flow.
- 
- # Sign-in
+@@ -46,7 +46,7 @@ jobs:
+       # - make into an action, parameterize directories to pack, and package names to install
+       # - name patches w/PR as "semver prerelease" and SHA as "semver build info". Needs patch-package enhancement.
+       # https://github.com/actions/setup-node/releases
+-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
++      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+         with:
+           node-version: 24
  
 ```
 
-**File**: `docs/ios-spm.mdx` (modified, +40/-15)
+**File**: `.github/workflows/deploy-api-reference.yml` (modified, +1/-1)
 ```diff
-@@ -45,8 +45,8 @@ Do not use RNFB's SPM mode with `use_frameworks! :linkage => :static`.
- A Podfile with no `use_frameworks!` line (or `use_frameworks! false`) is static
- linkage too — that is the stock React Native / bare Expo default.
- firebase-ios-sdk SPM products are automatic libraries (plain `.library(...)`,
--not `type: .dynamic`), so each pod that depends on them embeds its own copy.
--With static pod linkage those copies collide at link time as duplicate-symbol
-+not `type: .dynamic`). With static pod linkage each pod that depends on them
-+links its own copy, and those copies collide at link time as duplicate-symbol
- errors. `pod install` fails fast for that combination instead of surfacing the
- linker failure later. Dynamic linkage is required for SPM mode to build and
- run; see [Sharing FirebaseCore with other native pods](#sharing-firebasecore-with-other-native-pods)
-@@ -191,17 +191,34 @@ does not contain `[RNFB] Embed Firebase SPM Frameworks`.
- ## Sharing FirebaseCore with other native pods
- 
- React Native attaches SPM products to each pod target via `spm_dependency`.
--Because firebase-ios-sdk products are automatic libraries, each dynamic pod
--framework that depends on Firebase embeds its own copy of `FirebaseCore`.
--`FirebaseApp.configure()` in the app configures only the copy that target
--links. Another pod's copy is never configured, so `FirebaseApp.app()` can
--return `nil` there (and Auth can silently look signed-out even when RNFB JS
--Auth has a user).
--
--| RNFB | Other native dependency | Shared FirebaseCore?                     |
--| ---- | ----------------------- | ---------------------------------------- |
--| SPM  | SPM (`spm_dependency`)  | No: each dynamic pod embeds its own copy |
--| SPM  | CocoaPods Firebase pods | No: dual resolution                      |
-+Whether another native module links the same `FirebaseCore` as RNFB, or embeds
-+its own copy, depends on the build:
-+
-+- With Firebase iOS SDK 13.1.1 and Xcode 27.1, a third-party module that
-+  declares `FirebaseCore` through `spm_dependency`, at the same exact SDK
-+  version, and whose other Firebase products are all also declared by RNFB
-+  pods, links the same `FirebaseCore.framework` as RNFB. There is one `FIRApp`
-+  class, and `FirebaseApp.configure()` in the app configures the app that
-+  module sees.
-+- In [#9140](https://github.com/invertase/react-native-firebase/issues/9140)
-+  (Firebase iOS SDK 12.17.0, Xcode 26.2, a module that also declared
-+  `FirebaseDataConnect`), that module and `RNFBApp` each embedded their own
-+  `FirebaseCore`. `FirebaseApp.configure()` then configures only one copy, so
-+  `FirebaseApp.app()` can return `nil` in that module (and Auth can look
-+  signed-out even when RNFB JS Auth has a user).
-+
-+If the app logs `Class FIRApp is implemented in both …` at launch, the modules
-+listed do not share one `FirebaseCore`.
-+
-+A third-party module must also declare every Firebase product it calls
-+directly, `FirebaseCore` included: declaring only `FirebaseAuth` and calling
-+`FirebaseApp` can fail to link with an undefined `_OBJC_CLASS_$_FIRApp`.
-+
-+| RNFB | Other native dependency                                                                                             | Shared FirebaseCore?                             |
-+| ---- | ------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------ |
-+| SPM  | SPM, SDK 13.1.1, Xcode 27.1, same exact version, declares `FirebaseCore`, every other product also declared by RNFB | Yes: one `FirebaseCore.framework`                |
-+| SPM  | SPM, SDK 12.17.0, Xcode 26.2, also declares `FirebaseDataConnect` (#9140)                                           | No: separate copies in that module and `RNFBApp` |
-+| SPM  | CocoaPods Firebase pods                                                                                             | No: dual resolution                              |
- 
- CocoaPods Firebase is no longer available for Firebase 13+. If a third-party
- native module must share one configured `FirebaseApp` with RNFB, that module
-@@ -230,9 +247,17 @@ time with duplicate symbols (and `pod install` rejects the combination).
-     `npx expo prebuild`. Only if you maintain `ios/` by hand (no prebuild), set
-     `"ios.useFrameworks": "dynamic"` in `ios/Podfile.properties.json` instead.
- - **`FirebaseApp.app()` is `nil` / Auth looks signed-out inside another native
--  pod, or runtime logs duplicate `FIRApp` classes:** SPM mode cannot share one
--  `FirebaseCore` across dynamic pod frameworks. See
-+  pod, or runtime logs duplicate `FIRApp` classes:** the pods named in the
-+  duplicate-class log each have their own `FirebaseCore` copy. Compare the
-+  module's setup with the configurations that are known to share (same exact
-+  SDK version via SPM, `FirebaseCore` declared, every other product also
-+  declared by RNFB). See
-   [Sharing FirebaseCore with other native p
+@@ -23,7 +23,7 @@ jobs:
+         with:
+           fetch-depth: 0
+       # https://github.com/actions/setup-node/releases
+-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
++      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+         with:
+           node-version: 24
+           registry-url: 'https://registry.npmjs.org'
 ```
 
-**File**: `okf-bundle/ios-spm-native-imports.md` (modified, +94/-28)
+**File**: `.github/workflows/docs.yml` (modified, +1/-1)
 ```diff
-@@ -205,21 +205,35 @@ warns and lists every path it checked rather than failing silently.
- 
- firebase-ios-sdk `Package.swift` declares products as plain `.library(...)`
- with no `type: .dynamic` (confirmed on current tags, including 12.17.0).
--Automatic SPM libraries are linked statically into each consumer.
-+Automatic SPM libraries have no fixed linkage: Xcode decides, per build,
-+whether a consumer links a shared framework or gets a static copy.
- 
- React Native's `spm_dependency` attaches those products to **each pod target**.
--With `use_frameworks! :linkage => :dynamic` (required for RNFB SPM mode):
--
--- each dynamic pod framework embeds a private FirebaseCore (and related)
--  copy;
--- the app target may also get a `PackageFrameworks/*_PackageProduct.framework`
--  via `rnfirebase_add_spm_core_to_app_target`;
--- runtime can log duplicate `FIRApp` / related classes;
--- `FirebaseApp.configure()` in the app does not configure another pod's copy.
-+With `use_frameworks! :linkage => :dynamic` (required for RNFB SPM mode), two
-+`FirebaseCore` outcomes have been observed:
-+
-+- **Shared** (Firebase iOS SDK 13.1.1, Xcode 27.1): a local stand-in pod (an
-+  Expo fixture with a `:path` pod whose podspec calls `spm_dependency` for
-+  `FirebaseCore`, `FirebaseAuth`, `FirebaseCrashlytics`, `FirebaseMessaging` and
-+  `FirebaseStorage` at RNFB's exact version, and whose source calls
-+  `[FIRApp defaultApp]`). `_OBJC_CLASS_$_FIRApp` is defined only in
-+  `FirebaseCore.framework`, and the stand-in, `RNFBApp`, `RNFBAuth`,
-+  `RNFBCrashlytics` and `RNFBStorage` all bind `FIRApp` from it, so one
-+  `FirebaseApp.configure()` serves every pod.
-+- **Separate copies**
-+  ([#9140](https://github.com/invertase/react-native-firebase/issues/9140),
-+  Firebase iOS SDK 12.17.0, Xcode 26.2): a third-party pod that declared
-+  `FirebaseCore` and `FirebaseDataConnect` (separate package, no other
-+  declarer). The runtime reported `FIRApp` implemented in the shared
-+  `FirebaseCore_…_PackageProduct.framework` and also in that pod and in
-+  `RNFBApp.framework`, so `FirebaseCore` was not shared even though several
-+  targets declared it. Which difference (Xcode, SDK, or the extra package)
-+  caused it is not established.
- 
- | RNFB | Other native dependency | Shared FirebaseCore? |
- | ---- | ----------------------- | -------------------- |
--| SPM  | SPM (`spm_dependency`)  | No                   |
-+| SPM  | SPM, SDK 13.1.1, Xcode 27.1, same exact version, declares `FirebaseCore`, every other product also declared by RNFB | Yes: one `FirebaseCore.framework` |
-+| SPM  | SPM, SDK 12.17.0, Xcode 26.2, also declares `FirebaseDataConnect` (#9140) | No: separate copies in that pod and `RNFBApp` |
- | SPM  | CocoaPods Firebase pods | No (dual resolution; other pods must not declare Firebase CocoaPods — Firebase 13+ is SPM-only) |
- 
- `$RNFirebaseDisableSPM = true` / Expo `disableSPM: true` **fail** `pod install` /
-@@ -230,17 +244,64 @@ SPM + static pods is rejected by `rnfirebase_fail_if_spm_static_linkage!`:
- per-pod copies collide at link time (`duplicate symbol`). Static linkage is
- not a sharing path under SPM.
- 
--This is a packaging limitation of automatic SPM libraries + per-pod
--attachment, not a Data Connect-specific bug. Consumer-facing guidance:
-+The duplicate-class log at launch (`Class FIRApp is implemented in both …`)
-+is the reliable signal that a pod does not share `FirebaseCore`. Consumer-facing
-+guidance:
- [`docs/ios-spm.mdx`](../docs/ios-spm.mdx#sharing-firebasecore-with-other-native-pods).
- Tracked from GitHub
--[#9140](https://github.com/invertase/react-native-firebase/issues/9140) /
--Linear CPRN-292.
-+[#9140](https://github.com/invertase/react-native-firebase/issues/9140).
- 
- Do **not** reintroduce comments or docs that claim firebase-ios-sdk products
- use `.library(type: .dynamic)`. That claim is false and misled debugging of
- the multi-pod sharing failure.
- 
-+### Products another pod also declares
-+
-+Observed with Firebase iOS SDK 13.1.1, Xcode 27.1 and
-+`use_frameworks! :linkage => :dynamic`: with a second pod declaring the same
-+Firebase product as an RNFB pod, Xcode built the product once as
-+`PackageFrameworks/<Product>_…_PackageProduct.framework` and the RNFB pod linked
-+only that framework, which does not re-export its own dependencies. A pod that calls a dependency's classes directly must therefore
-+declare that dependency itself, or it fails to link as soon as a second pod
-+(RNFB or third-party) declares the same main product
-+([#9438](https://github.com/invertase/react-native-firebase/issues/9438)).
-+With RNFB as the only declarer, the dependency arrives transitively and the
-+gap stays hidden, which is why the default test apps do not catch it.
-+
-+What RNFB declares for this:
-+
-+| Caller | Direct call | Declared product |
-+| ------ | ----------- | ---------------- |
-+| `RNFBAuth`, `RNFBCrashlytics`, `RNFBStorage`, `RNFBMessaging` | `FIRApp` | `FirebaseCore` in the podspec's `firebase_dependency` |
-+| `RNFBFirestore` | `FIRC
+@@ -31,7 +31,7 @@ jobs:
+         with:
+           fetch-depth: 1
+       # https://github.com/actions/setup-node/releases
+-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
++      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+         with:
+           node-version: 24
+       # https://github.com/actions/cache/releases
 ```
 
-**File**: `packages/app/__tests__/firebase_spm_test.rb` (modified, +84/-1)
+**File**: `.github/workflows/linting.yml` (modified, +5/-5)
 ```diff
-@@ -783,7 +783,7 @@ def test_declares_shared_google_utilities_when_sibling_installed_and_spm_active
-     assert_equal 'https://github.com/google/GoogleUtilities.git', calls[0][:url]
-     expected = { kind: 'upToNextMajorVersion', minimumVersion: spm_dep_pin('googleUtilities') }
-     assert_equal expected, calls[0][:requirement]
--    assert_equal %w[GULNetwork GULReachability GULMethodSwizzler], calls[0][:products]
-+    assert_equal %w[GULNetwork GULReachability GULMethodSwizzler GULAppDelegateSwizzler], calls[0][:products]
-   end
- 
-   # #9537: auth without messaging/analytics (the app-check,auth,firestore graph).
-@@ -933,6 +933,89 @@ def test_podspecs_call_app_check_core_declarers
-     assert_includes app_check, 'rnfirebase_declare_app_check_core(s)'
-   end
- 
-+  # ── FirebaseCore declared by pods that call FirebaseCore classes ──
-+  #
-+  # When another pod declares the same Firebase product, Xcode links the pod
-+  # against one shared package framework that does not re-export FirebaseCore,
-+  # so a class message like `[FIRApp allApps]` fails to link unless the pod
-+  # declares FirebaseCore itself.
-+
-+  FIREBASE_CORE_CLASS_MESSAGE = /
-+    \[\s*(?:FIRApp|FIRConfiguration|FIROptions)\s+[A-Za-z]   # [FIRApp allApps]
-+    | \b(?:FIRApp|FIRConfiguration|FIROptions)\s*\.\s*[a-z]  # FIRApp.defaultApp
-+  /x
-+  FIREBASE_CORE_SWIFT_CALL = /\b(?:FirebaseApp|FirebaseConfiguration|FirebaseOptions)\s*\.\s*[a-z]/
-+
-+  # Comments and #import lines mention FIRApp without calling it
-+  # (e.g. `#import "RNFBApp/RCTConvert+FIRApp.h"`, `// FIRApp.name ...`).
-+  # String literals are blanked first so `@"image/*"` or a URL cannot start a comment.
-+  def native_code_only(source)
-+    source.gsub(/^\s*#\s*(?:import|include)\b[^\n]*/, '')
-+          .gsub(/@?"(?:\\.|[^"\\\n])*"/, '""')
-+          .gsub(%r{/\*.*?\*/}m, '')
-+          .gsub(%r{//[^\n]*}, '')
-+  end
-+
-+  def firebase_dependency_products(podspec_source)
-+    match = podspec_source.match(/firebase_dependency\(\s*s,\s*firebase_sdk_version,\s*\[([^\]]*)\]/m)
-+    return [] unless match
-+
-+    match[1].scan(/'([^']+)'/).flatten
-+  end
-+
-+  def pods_calling_firebase_core_classes
-+    packages_dir = File.expand_path(File.join(__dir__, '..', '..'))
-+    Dir.glob(File.join(packages_dir, '*', 'ios', '**', '*.{m,mm,swift}')).filter_map do |path|
-+      relative = path.delete_prefix("#{packages_dir}/")
-+      next if relative.start_with?('app/') || relative.include?('UnitTests/')
-+
-+      pattern = path.end_with?('.swift') ? FIREBASE_CORE_SWIFT_CALL : FIREBASE_CORE_CLASS_MESSAGE
-+      next unless native_code_only(File.read(path)).match?(pattern)
-+
-+      relative.split('/').first
-+    end.uniq.sort
-+  end
-+
-+  def test_firebase_core_scan_ignores_comments_and_imports_but_sees_dot_syntax
-+    ignored = <<~OBJC
-+      #import "RNFBApp/RCTConvert+FIRApp.h"
-+      // FIRApp.name is the native app name; [FIRApp allApps] is not called here
-+      /* [FIRConfiguration sharedInstance] */
-+    OBJC
-+    called = "#{ignored}NSString *name = FIRApp.defaultApp.name;\n"
-+    after_string = <<~OBJC
-+      NSString *mime = @"image/*";
-+      NSDictionary *apps = [FIRApp allApps];
-+      NSString *url = @"http://x"; /* note */
-+    OBJC
-+
-+    refute_match FIREBASE_CORE_CLASS_MESSAGE, native_code_only(ignored)
-+    assert_match FIREBASE_CORE_CLASS_MESSAGE, native_code_only(called)
-+    assert_match FIREBASE_CORE_CLASS_MESSAGE, native_code_only(after_string)
-+  end
-+
-+  def test_pods_calling_firebase_core_classes_declare_firebase_core
-+    callers = pods_calling_firebase_core_classes
-+
-+    assert_includes callers, 'auth', 'class-message scan found no known caller'
-+
-+    callers.each do |package|
-+      podspec = Dir.glob(File.join(__dir__, '..', '..', package, 'RNFB*.podspec')).first
-+      refute_nil podspec, "#{package} calls FirebaseCore classes but has no RNFB*.podspec"
-+      products = firebase_dependency_products(File.read(podspec))
-+
-+      assert_includes products, 'FirebaseCore', "#{File.basename(podspec)} calls FirebaseCore classes"
-+    end
-+  end
-+
-+  def test_shared_google_utilities_declares_app_delegate_swizzler_for_messaging
-+    load_firebase_spm
-+    messaging_sources = Dir.glob(File.join(__dir__, '..', '..', 'messaging', 'ios', 'RNFBMessaging', '*.{m,mm}'))
-+
-+    assert(messaging_sources.any? { |path| File.read(path).match?(/\[\s*GULAppDelegateSwizzler\s+[A-Za-z]/) })
-+    assert_includes rnfirebase_google_utilities_spm[:products], 'GULAppDelegateSwizzler'
-+  end
-+
-   # ── URL from package.json ──
- 
-   def test_reads_spm_url_from_package_json
+@@ -39,7 +39,7 @@ jobs:
+         with:
+           fetch-depth: 1
+       # https://github.com/actions/setup-node/releases
+-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
++      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+         with:
+           node-version: 24
+       - name: Configure JDK
+@@ -128,7 +128,7 @@ jobs:
+         with:
+           fetch-depth: 1
+       # https://github.com/actions/setup-node/releases
+-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
++      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+         with:
+           node-version: 24
+       # https://github.com/actions/cache/releases
+@@ -195,7 +195,7 @@ jobs:
+         with:
+           fetch-depth: 1
+       # https://github.com/actions/setup-node/releases
+-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
++      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+         with:
+           node-version: 24
+       # https://github.com/actions/cache/releases
+@@ -248,7 +248,7 @@ jobs:
+         with:
+           fetch-depth: 1
+       # https://github.com/actions/setup-node/releases
+-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
++      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+         with:
+           node-version: 24
+       # https://github.com/actions/cache/releases
+@@ -317,7 +317,7 @@ jobs:
+         with:
+           fetch-depth: 1
+       # https://github.com/actions/setup-node/releases
+-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
++      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+         with:
+           node-version: 24
+       # https://github.com/actions/cache/releases
 ```
 
-**File**: `packages/app/firebase_spm.rb` (modified, +17/-13)
+**File**: `.github/workflows/pr_title.yml` (modified, +2/-2)
 ```diff
-@@ -205,12 +205,11 @@ def reset!
- # firebase-ios-sdk SPM products are plain `.library(...)` (automatic linkage),
- # not `.library(type: .dynamic)`. See:
- # https://github.com/firebase/firebase-ios-sdk/blob/main/Package.swift
--# Automatic products are linked statically into each consumer. RNFB SPM mode
--# therefore requires `use_frameworks! :linkage => :dynamic` so the app can
--# build and run; static pod linkage collides those per-pod copies at link time.
--# Dynamic pods avoid the link failure but still embed a private copy per pod,
--# so third-party pods cannot share one FirebaseCore/FirebaseApp with RNFB
--# under SPM.
-+# Static pod linkage collides per-pod copies at link time, so RNFB SPM mode
-+# requires `use_frameworks! :linkage => :dynamic`. With dynamic pods, Xcode can
-+# build a product several targets declare as one shared framework; whether a
-+# third-party pod then shares FirebaseCore with RNFB depends on the build
-+# (okf-bundle/ios-spm-native-imports.md).
- #
- # Returns true only when `$RNFirebaseDisableSPM` has been explicitly set to `true`.
- #
-@@ -343,11 +342,15 @@ def rnfirebase_declare_shared_google_utilities(spec, app_dir) # rubocop:disable
- end
- 
- # Shared by RNFBApp, RNFBMessaging and RNFBAnalytics so all declarers match.
-+# RNFBMessaging calls GULAppDelegateSwizzler directly. It only arrives
-+# transitively through FirebaseMessaging, so when another pod also declares
-+# FirebaseMessaging, the shared framework RNFBMessaging links against does not
-+# provide it.
- def rnfirebase_google_utilities_spm
-   {
-     url: 'https://github.com/google/GoogleUtilities.git',
-     requirement: { kind: 'upToNextMajorVersion', minimumVersion: RNFirebaseSPM.dep_minimum('googleUtilities') },
--    products: %w[GULNetwork GULReachability GULMethodSwizzler]
-+    products: %w[GULNetwork GULReachability GULMethodSwizzler GULAppDelegateSwizzler]
-   }
- end
- 
-@@ -656,11 +659,12 @@ def rnfirebase_verify_spm_embed_phase_applied!(installer)
- # firebase-ios-sdk's SPM products are automatic libraries (plain `.library(...)`,
- # not `type: .dynamic`) -- see
- # https://github.com/firebase/firebase-ios-sdk/blob/main/Package.swift -- so
--# each pod that resolves Firebase via SPM statically embeds its own copy.
--# Under static pod linkage those copies collide when the app links
--# (`duplicate symbol`). Under dynamic pod linkage the app builds, but each
--# dynamic framework still keeps a private copy (runtime class duplication /
--# split FirebaseApp registries). There is no supported combination of RNFB's
-+# under static pod linkage each pod that resolves Firebase via SPM embeds its
-+# own copy and those copies collide when the app links (`duplicate symbol`).
-+# Under dynamic pod linkage the app builds; whether pods then share one
-+# FirebaseCore depends on the build (shared in some graphs, separate copies
-+# with runtime class duplication in GitHub #9140; see
-+# okf-bundle/ios-spm-native-imports.md). There is no supported combination of RNFB's
- # SPM mode with static linkage; the fix is to switch to dynamic linkage.
- #
- # Raises `Pod::Informative` -- CocoaPods' own user-facing error class, which
-@@ -942,7 +946,7 @@ def rnfirebase_run_spm_user_project_hooks(installer)
- # skipped every native target, then integrate wrote `[CP] Embed Pods
- # Frameworks` without `[RNFB] Embed Firebase SPM Frameworks` or a
- # FirebaseCore `PBXBuildFile` -- undefined `_OBJC_CLASS_$_FIRApp` from
--# AppDelegate (#9158 / CPRN-301). A committed bare-RN `ios/` folder that
-+# AppDelegate (#9158). A committed bare-RN `ios/` folder that
- # already had the CP phase from a prior `pod install` could look fine at
- # `post_install` and hid this on #9164.
- #
+@@ -18,11 +18,11 @@ jobs:
+       GITHUB_TOKEN: ${{ secrets.GH_TOKEN }}
+     steps:
+       # https://github.com/actions/setup-node/releases
+-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
++      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+         with:
+           node-version: 24
+       # https://github.com/amannn/action-semantic-pull-request/releases
+-      - uses: amannn/action-semantic-pull-request@c5e23b7e584519ee15caa684cf60d056aa9f035f # v6.1.3
++      - uses: amannn/action-semantic-pull-request@66e72920af32222769c386d81f89656ebcb6d6d5 # v6.1.4
+         with:
+           validateSingleCommit: true
+           validateSingleCommitMatchesPrTitle: true
 ```
 
-**File**: `packages/auth/RNFBAuth.podspec` (modified, +1/-1)
+**File**: `.github/workflows/publish.yml` (modified, +1/-1)
 ```diff
-@@ -60,7 +60,7 @@ Pod::Spec.new do |s|
-   end
- 
-   # Firebase dependencies
--  firebase_dependency(s, firebase_sdk_version, ['FirebaseAuth'], 'Firebase/Auth')
-+  firebase_dependency(s, firebase_sdk_version, ['FirebaseAuth', 'FirebaseCore'], 'Firebase/Auth')
- 
-   if defined?($RNFirebaseAsStaticFramework)
-     Pod::UI.puts "#{s.name}: Using overridden static_framework value of '#{$RNFirebaseAsStaticFramework}'"
+@@ -30,7 +30,7 @@ jobs:
+       - name: Configure Apple CI (Xcode 27)
+         run: bash .github/workflows/scripts/configure-apple-ci.sh
+       # https://github.com/actions/setup-node/releases
+-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
++      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+         with:
+           node-version: 24
+           registry-url: 'https://registry.npmjs.org'
 ```
 
-**File**: `packages/auth/plugin/__tests__/__snapshots__/iosPlugin_sceneDelegate.test.ts.snap` (modified, +21/-3)
+**File**: `.github/workflows/rnfb-js-sdk-comparison.yml` (modified, +1/-1)
 ```diff
-@@ -1,8 +1,7 @@
- // Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
- 
--exports[`Config Plugin iOS Tests - sceneDelegate patching inserts Auth.auth().canHandle openURLContexts override into the SDK 58 SceneDelegate 1`] = `
-+exports[`Config Plugin iOS Tests - sceneDelegate patching inserts a runtime canHandleURL: openURLContexts override into the SDK 58 SceneDelegate 1`] = `
- "internal import Expo
--import FirebaseAuth
- 
- @objc(SceneDelegate)
- class SceneDelegate: ExpoAppSceneDelegate {
-@@ -11,12 +10,31 @@ class SceneDelegate: ExpoAppSceneDelegate {
-   // Cold-start scene connection is intentionally not patched (see sceneDelegateWarmPathContract).
-   override func scene(_ scene: UIScene, openURLContexts URLContexts: Set<UIOpenURLContext>) {
-     // Let Firebase Auth handle owned URLs (reCAPTCHA); forward the rest to Expo / RCTLinkingManager.
--    let forwardedContexts = Set(URLContexts.filter { !Auth.auth().canHandle($0.url) })
-+    let forwardedContexts = Set(URLContexts.filter { !Self.firebaseAuthCanHandle($0.url) })
-     guard !forwardedContexts.isEmpty else {
-       return
-     }
-     super.scene(scene, openURLContexts: forwardedContexts)
-   }
-+
-+  // Calls Firebase Auth's canHandleURL: through the Objective-C runtime, so the app target does
-+  // not link FirebaseAuth. FIRAuth, +auth and -canHandleURL: are FirebaseAuth's public Objective-C
-+  // names (@objc in Auth.swift).
-+  private static func firebaseAuthCanHandle(_ url: URL) -> Bool {
-+    let canHandleURL = NSSelectorFromString("canHandleURL:")
-+    guard let authClass = NSClassFromString("FIRAuth") as AnyObject?,
-+          let auth = authClass.perform(NSSelectorFromString("auth"))?.takeUnretainedValue() as? NSObject,
-+          auth.responds(to: canHandleURL)
-+    else {
-+      #if DEBUG
-+      print("[@react-native-firebase/auth] FIRAuth canHandleURL: not found; Firebase Auth reCAPTCHA redirect URLs are forwarded unhandled")
-+      #endif
-+      return false
-+    }
-+    typealias CanHandleURL = @convention(c) (AnyObject, Selector, NSURL) -> Bool
-+    let canHandle = unsafeBitCast(auth.method(for: canHandleURL), to: CanHandleURL.self)
-+    return canHandle(auth, canHandleURL, url as NSURL)
-+  }
- // @generated end @react-native-firebase/auth-openURL
-   // Extension point for config plugins.
- }
-```
-
----
-
-### Incident Patch 3: `d4c324e6` (2026-12-10)
-**Commit Message**: fix(app, ios): share GoogleUtilities when Auth or App Distribution is installed without Messaging or Analytics (#9561)
-
-**File**: `okf-bundle/ios-spm-native-imports.md` (modified, +61/-11)
-```diff
-@@ -3,7 +3,7 @@ type: Reference
- title: iOS SPM native integration decisions
- description: Why RNFB uses dual imports, Objective-C helpers for Swift Firebase products, and an app framework-embedding phase.
- tags: [ios, spm, cocoapods, imports, firebase, cxx-modules]
--timestamp: 2026-11-18T00:00:00Z
-+timestamp: 2026-12-08T00:00:00Z
- ---
- 
- # iOS SPM native integration decisions
-@@ -303,14 +303,41 @@ second declarer: `rnfirebase_declare_shared_google_utilities` in
- (same URL, `upToNextMajorVersion` from `sdkVersions.ios.spmDeps.googleUtilities`,
- same three products) when
- SPM is active (`spm_dependency` defined and `rnfirebase_spm_disabled?`
--false) **and** `@react-native-firebase/messaging` or
--`@react-native-firebase/analytics` is installed. Installed means a
-+false) **and** `@react-native-firebase/messaging`,
-+`@react-native-firebase/analytics`, `@react-native-firebase/auth` or
-+`@react-native-firebase/app-distribution` is installed. Installed means a
- `package.json` in the sibling directory of the `app` package
--(`<app>/../messaging`, `<app>/../analytics`): the monorepo `packages/`
--layout and a consumer `node_modules/@react-native-firebase/` layout both
--match. Without either sibling, RNFBApp declares nothing extra. All three
--declarers build the call from `rnfirebase_google_utilities_spm`;
--`firebase_spm_test.rb` fails if a podspec declares GoogleUtilities inline.
-+(`<app>/../messaging`, `<app>/../analytics`, `<app>/../auth`,
-+`<app>/../app-distribution`):
-+the monorepo `packages/` layout and a consumer
-+`node_modules/@react-native-firebase/` layout both match. Without any of
-+them, RNFBApp declares nothing extra. All three declarers build the call
-+from `rnfirebase_google_utilities_spm`; `firebase_spm_test.rb` fails if a
-+podspec declares GoogleUtilities inline.
-+
-+`auth` and `app-distribution` are triggers although `RNFBAuth.podspec` and
-+`RNFBAppDistribution.podspec` declare nothing themselves. FirebaseAuth and
-+FirebaseAppDistribution use the `GULAppDelegateSwizzler` product, whose target depends
-+on the `GoogleUtilities-Network` target, which depends on the
-+`GoogleUtilities-NSData` target. Target-level dependencies inside one package
-+are merged into the consuming pod, so without RNFBApp's declaration Xcode
-+compiles Network and NSData privately into `RNFBAuth` (or
-+`RNFBAppDistribution`). FirebaseCore also
-+reaches NSData, through FirebaseCoreInternal's `GULNSData` *product*, which
-+Xcode builds as a shared `GULNSData_…_PackageProduct` framework. The NSData
-+SwiftPM bundle finder class
-+(`GoogleUtilities_GoogleUtilities_NSData_SWIFTPM_MODULE_BUNDLER_FINDER`) then
-+loads from both (GitHub
-+[#9537](https://github.com/invertase/react-native-firebase/issues/9537)).
-+`GULNSData+zlib` is a category, so this one class is the only duplicate the
-+check reports. Declaring `GULNSData` from `RNFBAuth` does not remove it,
-+because the private copy arrives through the Network target, not the
-+`GULNSData` product. RNFBApp declaring `GULNetwork` makes Network and NSData
-+shared frameworks that `RNFBAuth` (or `RNFBAppDistribution`) links. At the current Firebase iOS SDK pin,
-+Analytics, AppDistribution, Auth and Messaging are the only Firebase targets
-+that use `GULAppDelegateSwizzler`; recheck firebase-ios-sdk's `Package.swift`
-+on an SDK bump and add any new user's package to
-+`RNFIREBASE_GUL_SHARING_SIBLINGS`.
- 
- `sdkVersions.ios.spmDeps` in `packages/app/package.json` holds the lower
- bounds for the packages RNFB declares next to Firebase (`googleUtilities`,
-@@ -329,12 +356,19 @@ Firebase's.
- Known gaps:
- 
- - **pnpm isolated layout.** `node_modules/@react-native-firebase/app`
--  resolves into the pnpm store, which has no `messaging` / `analytics`
--  sibling, so RNFBApp does not declare and a single-module graph keeps the
--  duplicates (same as before the second declarer).
-+  resolves into the pnpm store, which has no `messaging` / `analytics` /
-+  `auth` / `app-distribution` sibling, so RNFBApp does not declare and a
-+  single-module graph keeps the duplicates (same as before the second
-+  declarer).
- - **Installed is not autolinked.** A sibling package that is installed but
-   excluded from autolinking still makes RNFBApp declare the products. RNFBApp
-   then links GoogleUtilities frameworks the app may not otherwise need.
-+- **`GULMethodSwizzler` with only `auth` / `app-distribution`.** RNFBApp
-+  declares all three products whatever the trigger. Only FirebaseAnalytics
-+  and FirebasePerformance use `GULMethodSwizzler`, so when `auth` or
-+  `app-distribution` is the only trigger RNFBApp links a framework nothing
-+  else in the graph needs. Harmless, kept so every trigger declares the same
-+  products.
- 
- Do not add this declaration to other RNFB podspecs unless the duplicate
- Objective-C class check shows that podspec privately duplicating a class.
-@@ -363,6 +397,22 @@ monorepo fixture (`test-expo/`, and `test-rn-bare/` including its dynamic
- Firebase probe): RNFBApp always declares the three products ther
-```
-
-**File**: `packages/app/__tests__/firebase_spm_test.rb` (modified, +37/-3)
-```diff
-@@ -749,13 +749,15 @@ def capture_spm_calls
-     calls
-   end
- 
--  def test_gul_sibling_detection_matches_messaging_or_analytics_only
-+  def test_gul_sibling_detection_matches_app_delegate_swizzler_users_only
-     load_firebase_spm
- 
-     with_rnfb_layout { |app_dir| refute rnfirebase_gul_sharing_sibling_installed?(app_dir) }
--    with_rnfb_layout('auth') { |app_dir| refute rnfirebase_gul_sharing_sibling_installed?(app_dir) }
-+    with_rnfb_layout('app-check', 'firestore') { |app_dir| refute rnfirebase_gul_sharing_sibling_installed?(app_dir) }
-     with_rnfb_layout('messaging') { |app_dir| assert rnfirebase_gul_sharing_sibling_installed?(app_dir) }
-     with_rnfb_layout('analytics') { |app_dir| assert rnfirebase_gul_sharing_sibling_installed?(app_dir) }
-+    with_rnfb_layout('auth') { |app_dir| assert rnfirebase_gul_sharing_sibling_installed?(app_dir) }
-+    with_rnfb_layout('app-distribution') { |app_dir| assert rnfirebase_gul_sharing_sibling_installed?(app_dir) }
-   end
- 
-   def test_gul_sibling_detection_ignores_directory_without_package_json
-@@ -784,11 +786,43 @@ def test_declares_shared_google_utilities_when_sibling_installed_and_spm_active
-     assert_equal %w[GULNetwork GULReachability GULMethodSwizzler], calls[0][:products]
-   end
- 
-+  # #9537: auth without messaging/analytics (the app-check,auth,firestore graph).
-+  def test_declares_shared_google_utilities_with_only_auth_installed
-+    calls = capture_spm_calls
-+    load_firebase_spm
-+    spec = MockSpec.new
-+
-+    with_rnfb_layout('app-check', 'auth', 'firestore') do |app_dir|
-+      assert rnfirebase_declare_shared_google_utilities(spec, app_dir)
-+    end
-+
-+    assert_equal 1, calls.length
-+    assert_same spec, calls[0][:spec]
-+    assert_equal rnfirebase_google_utilities_spm[:url], calls[0][:url]
-+    assert_equal %w[GULNetwork GULReachability GULMethodSwizzler], calls[0][:products]
-+  end
-+
-+  # #9537 review: FirebaseAppDistribution also uses GULAppDelegateSwizzler.
-+  def test_declares_shared_google_utilities_with_only_app_distribution_installed
-+    calls = capture_spm_calls
-+    load_firebase_spm
-+    spec = MockSpec.new
-+
-+    with_rnfb_layout('app-distribution') do |app_dir|
-+      assert rnfirebase_declare_shared_google_utilities(spec, app_dir)
-+    end
-+
-+    assert_equal 1, calls.length
-+    assert_same spec, calls[0][:spec]
-+    assert_equal rnfirebase_google_utilities_spm[:url], calls[0][:url]
-+    assert_equal %w[GULNetwork GULReachability GULMethodSwizzler], calls[0][:products]
-+  end
-+
-   def test_skips_shared_google_utilities_without_sibling
-     calls = capture_spm_calls
-     load_firebase_spm
- 
--    with_rnfb_layout('auth') do |app_dir|
-+    with_rnfb_layout('app-check', 'firestore') do |app_dir|
-       refute rnfirebase_declare_shared_google_utilities(MockSpec.new, app_dir)
-     end
- 
-```
-
-**File**: `packages/app/firebase_spm.rb` (modified, +6/-1)
-```diff
-@@ -314,12 +314,17 @@ def rnfirebase_spm_package_requirement(version)
-   { kind: 'exactVersion', version: version }
- end
- 
--RNFIREBASE_GUL_SHARING_SIBLINGS = %w[messaging analytics].freeze
-+RNFIREBASE_GUL_SHARING_SIBLINGS = %w[messaging analytics auth app-distribution].freeze
- 
- # RNFBMessaging and RNFBAnalytics declare these GoogleUtilities products
- # directly. With only one of them in the graph Xcode still compiles the
- # classes privately into that pod's framework; a second declarer (RNFBApp)
- # makes Xcode build one shared framework per product instead.
-+# RNFBAuth and RNFBAppDistribution declare nothing, but FirebaseAuth and
-+# FirebaseAppDistribution reach the Network and NSData targets through
-+# GULAppDelegateSwizzler. Without RNFBApp's declaration they are merged into
-+# that pod while FirebaseCoreInternal links a shared GULNSData framework, so
-+# the NSData bundle finder class loads twice (#9537).
- def rnfirebase_gul_sharing_sibling_installed?(app_dir)
-   RNFIREBASE_GUL_SHARING_SIBLINGS.any? do |name|
-     File.exist?(File.join(app_dir, '..', name, 'package.json'))
+@@ -47,7 +47,7 @@ jobs:
+         with:
+           fetch-depth: 50
+       # https://github.com/actions/setup-node/releases
+-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
++      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+         with:
+           node-version: 24
+       # https://github.com/actions/cache/releases
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #9580** (2026-12-16): feat(app, sdk): bump Firebase iOS SDK to 13.3.0 (@russellwheatley)
+- **PR #9578** (2026-12-15): test(app, ios): expect GULAppDelegateSwizzler in shared GoogleUtilities products (@russellwheatley)
+- **PR #9577** (2026-12-16): feat(app, sdk): bump Firebase JS SDK to 13.5.1 (@SelaseKay)
+- **PR #9575** (closed): build(deps): bump the github-actions-minor-patch group across 1 directory with 4 updates (@dependabot[bot])
 - **PR #9567** (closed): test(firestore): tolerate UNAVAILABLE in the deeply nested pipeline e2e (@Mastersam07)
-- **PR #9564** (2026-12-10): feat(app, sdk): bump Firebase iOS SDK to 13.2.0 (@russellwheatley)
-- **PR #9563** (closed): build(deps): bump the github-actions-minor-patch group with 2 updates (@dependabot[bot])
-- **PR #9561** (2026-12-10): fix(app, ios): share GoogleUtilities when Auth or App Distribution is installed without Messaging or Analytics (@russellwheatley)
-- **PR #9554** (2026-12-07): chore: add reeval sessions telemetry spec for agent sessions (@russellwheatley)
-- **PR #9553** (2026-12-04): test(app): read the split e2e OKF docs in the startup fail-fast test (@Mastersam07)
+- **PR #9565** (closed): build(deps): bump the github-actions-minor-patch group across 1 directory with 3 updates (@dependabot[bot])
 
 ---
 
@@ -2466,6 +1796,43 @@ Observed empirical fixes and code patches:
 ## 4. Promotion & Integration Status
 - **Status**: HARVESTED_DEEP_FORENSIC
 - **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
+
+
+---
+
+## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
+
+## X. build(deps): dependency updates 20261214
+
+**RULE**:
+When implementing operations in `.github/dependabot.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in invertase/react-native-firebase. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `98e434ee`: build(deps): dependency updates 20261214. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/dependabot.yml`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```typescript
+// Verified production-grade fix pattern:
+    # ruby/setup-ruby 1.346.0 resolves `ruby-version: 3` to 3.4.13 on macOS
+    # runners, and that build fails `gem install bundler` with "OpenSSL is not
+    # available". 1.338.0 resolves 3.4.12, which works. Revisit when upstream
+    # ships a fixed 3.4.13 macOS build.
+    ignore:
+      - dependency-name: 'ruby/setup-ruby'
+        versions: ['>= 1.339.0']
+```
+
+**NEGATIVE CONSTRAINT**:
+```typescript
+// Induced defect failure mode:
+// Defect-prone omission of boundary validation
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `98e434ee` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

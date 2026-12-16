@@ -2443,10 +2443,10 @@
     "repository": "DefGuard/defguard",
     "platform": "github",
     "sourceUrl": "https://github.com/DefGuard/defguard",
-    "sourceVersion": "bbea5838",
+    "sourceVersion": "f1e8f744",
     "license": "NOASSERTION",
-    "contentHash": "0fb20dd8e08c93c2494cb9e2b96e0597126ca31bfcdc75bf370c8d2897ba56c9",
-    "lastHarvestedAt": "2026-12-16T11:36:44.602Z",
+    "contentHash": "717f9219c0ed15fd6b8f081993120f417fab1cf7b3315d027d5e6fe684a55290",
+    "lastHarvestedAt": "2026-12-16T19:59:42.422Z",
     "learningId": "learn-github-defguard-defguard"
   },
   "tamagui-tamagui": {
@@ -3563,10 +3563,10 @@
     "repository": "invertase/react-native-firebase",
     "platform": "github",
     "sourceUrl": "https://github.com/invertase/react-native-firebase",
-    "sourceVersion": "db5fbf8f",
+    "sourceVersion": "98e434ee",
     "license": "NOASSERTION",
-    "contentHash": "24667893c0604ff1d1fec3180d325699b2dd7ae3e3f4e70818c7cb3551917395",
-    "lastHarvestedAt": "2026-12-11T19:06:55.062Z",
+    "contentHash": "d3bdc8932bc37e0eef970094d431412f690815ea6443e22699c80b5195b57f36",
+    "lastHarvestedAt": "2026-12-16T19:59:38.182Z",
     "learningId": "learn-github-invertase-react-native-firebase"
   },
   "peerdb-io-peerdb": {
@@ -11665,8 +11665,8 @@
     "sourceUrl": "https://huggingface.co/Edge0/Audio8-TTS-Realistic-0.6b",
     "sourceVersion": "hf-edge0-audio8-tts-realistic-0.6b",
     "license": "Open-Source",
-    "contentHash": "66df2dbb451596d46a87a102429e97ed428f8dce742961b9d5a320b693da6fae",
-    "lastHarvestedAt": "2026-12-08T16:02:51.655Z",
+    "contentHash": "e6ae58f48ebfca0da72fb195cbfaef3e2261769b1ca7e46686fb5cc6027721b9",
+    "lastHarvestedAt": "2026-12-16T19:59:30.036Z",
     "learningId": "learn-huggingface-edge0-audio8-tts-realistic-0-6b"
   },
   "dagoste-squadra": {
@@ -14968,5 +14968,15 @@
     "contentHash": "671b1ea3d7fd977a5d065d72da188dcec873f7ce4cfe3d8f8d1ccae31b1f5fc8",
     "lastHarvestedAt": "2026-12-16T18:01:06.492Z",
     "learningId": "learn-huggingface-banyohavlusu23-qwen4-35b-a3b-fable-5-coding-distilled-gguf"
+  },
+  "hf-loyalai-loyal-6gb": {
+    "repository": "LoyalAI/loyal-6gb",
+    "platform": "huggingface",
+    "sourceUrl": "https://huggingface.co/LoyalAI/loyal-6gb",
+    "sourceVersion": "hf-loyalai-loyal-6gb",
+    "license": "Open-Source",
+    "contentHash": "dfec0c0af4808c1641145c6671d245266fe7f7d546aa0ca7b29e1fdfd43dc4b4",
+    "lastHarvestedAt": "2026-12-16T19:59:26.919Z",
+    "learningId": "learn-huggingface-loyalai-loyal-6gb"
   }
 }

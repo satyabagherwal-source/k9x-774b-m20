@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-16T19:46:04.070Z",
+  "last_updated": "2026-12-16T20:00:32.943Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-16T19:21:01.019Z",
@@ -2278,9 +2278,9 @@
       "staged_for_review": 0
     },
     "invertase-react-native-firebase-learnings.md": {
-      "processed_at": "2026-12-11T19:07:46.587Z",
-      "promoted_canonical": 1,
-      "staged_for_review": 0
+      "processed_at": "2026-12-16T20:00:29.573Z",
+      "promoted_canonical": 0,
+      "staged_for_review": 1
     },
     "hf-black-forest-labs-flux.1-schnell-learnings.md": {
       "processed_at": "2026-12-13T20:32:35.442Z",
@@ -3683,7 +3683,7 @@
       "staged_for_review": 0
     },
     "hf-edge0-audio8-tts-realistic-0.6b-learnings.md": {
-      "processed_at": "2026-12-08T16:03:10.783Z",
+      "processed_at": "2026-12-16T20:00:27.058Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -4951,9 +4951,14 @@
       "processed_at": "2026-12-16T18:01:32.958Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
+    },
+    "hf-loyalai-loyal-6gb-learnings.md": {
+      "processed_at": "2026-12-16T20:00:25.847Z",
+      "promoted_canonical": 1,
+      "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 11376,
-  "total_canonical_promoted": 1019,
-  "total_staged_for_review": 8479
+  "total_dossiers_evaluated": 11379,
+  "total_canonical_promoted": 1020,
+  "total_staged_for_review": 8480
 }

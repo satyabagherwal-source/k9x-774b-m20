@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-16T19:46:03.578Z",
-  "total_records": 4233,
+  "last_updated": "2026-12-16T20:00:32.183Z",
+  "total_records": 4236,
   "domains": {
     "A": {
       "total": 46,
@@ -120,7 +120,7 @@
       ]
     },
     "D": {
-      "total": 1391,
+      "total": 1394,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1512,7 +1512,10 @@
         "domain_intelligence-research-knowledge-intelligence-hf-atomicchat-deepseek-v4-1-flash-1214-uncensore",
         "DOM-D-F801AF96",
         "domain_intelligence-research-knowledge-intelligence-banyohavlusu23-qwen4-35b-a3b-fable-5-coding-dist",
-        "domain_intelligence-research-knowledge-intelligence-hf-banyohavlusu23-qwen4-35b-a3b-fable-5-coding-d"
+        "domain_intelligence-research-knowledge-intelligence-hf-banyohavlusu23-qwen4-35b-a3b-fable-5-coding-d",
+        "domain_intelligence-research-knowledge-intelligence-loyalai-loyal-6gb-core-invariants",
+        "DOM-D-A1EA3236",
+        "domain_intelligence-research-knowledge-intelligence-hf-loyalai-loyal-6gb-learnings-core-invariants"
       ]
     },
     "E": {
@@ -14022,8 +14025,8 @@
       "title": "Technical Construction Intelligence: invertase/react-native-firebase Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-invertase-react-native-firebase-technical-construction-intelligence-invertase-re.md",
       "repository": "invertase/react-native-firebase",
-      "content_hash": "ec90f4b57b68655d97fd409a256c6f17972cd646e78a1eca4d98ef1c28bccb23",
-      "created_at": "2026-12-11T19:06:55.516Z"
+      "content_hash": "8c03c192049f8dd7199c02c57aefba62deedfdffc300f236d988c4313a0d19c3",
+      "created_at": "2026-12-16T19:59:39.065Z"
     },
     "domain_intelligence-architecture-intelligence-yvgude-lean-ctx-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-yvgude-lean-ctx-learnings-core-invariants",
@@ -14125,8 +14128,8 @@
       "title": "Technical Construction Intelligence: invertase-react-native-firebase-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-invertase-react-native-firebase-learnings-technical-construction-intelligence-in.md",
       "repository": "invertase-react-native-firebase-learnings",
-      "content_hash": "26bfeaa23f42afe6de6e50aa687bb5918241497ae240094e0647f7e61e8ed620",
-      "created_at": "2026-12-11T19:07:50.336Z"
+      "content_hash": "7e6a10e3867350a0345546534f20850a68b93a6a4cb1fc91b3154dea3007fcb5",
+      "created_at": "2026-12-16T20:00:32.183Z"
     },
     "domain_intelligence-research-knowledge-intelligence-black-forest-labs-flux-1-schnell-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-black-forest-labs-flux-1-schnell-core-invariants",
@@ -22471,10 +22474,10 @@
       "record_id": "domain_intelligence-research-knowledge-intelligence-edge0-audio8-tts-realistic-air-core-invariants",
       "domain_letter": "D",
       "title": "Research & Knowledge Intelligence: Edge0/Audio8-TTS-Realistic-Air Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-edge0-audio8-tts-realistic-air-research-knowledge-intelligence-edge0-audio8-t.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-edge0-audio8-tts-realistic-0-6b-research-knowledge-intelligence-edge0-audio8-.md",
       "repository": "Edge0/Audio8-TTS-Realistic-Air",
-      "content_hash": "ed1767ea49e252f313efdc43202cb609f01e252358ce45b470db01ae635e47ab",
-      "created_at": "2026-12-08T16:43:43.635Z"
+      "content_hash": "d9ce28a8b83414deb51ad081d0254af60175a74a799fd04d61b6e94877ab1546",
+      "created_at": "2026-12-16T19:59:30.525Z"
     },
     "domain_intelligence-architecture-intelligence-mrkai77-loop-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-mrkai77-loop-core-invariants",
@@ -26776,8 +26779,8 @@
       "title": "Human & Need Intelligence: DefGuard/defguard Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-A-defguard-defguard-human-need-intelligence-defguard-defguard-core-invariants.md",
       "repository": "DefGuard/defguard",
-      "content_hash": "021936b6e2bcb0f95ea56c9988699dc79cdc43b07c16503e96108b746f31c064",
-      "created_at": "2026-12-16T11:36:44.949Z"
+      "content_hash": "7ef790ec3abcba9e41251d1dbae4571a268512f43453496b91b6de6cfada99de",
+      "created_at": "2026-12-16T19:59:43.312Z"
     },
     "domain_intelligence-design-intelligence-sharkdp-bat-learnings-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-sharkdp-bat-learnings-core-invariants",
@@ -40500,8 +40503,8 @@
       "title": "Research & Knowledge Intelligence: hf-edge0-audio8-tts-realistic-0.6b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-edge0-audio8-tts-realistic-0-6b-learnings-research-knowledge-intelligence-hf-.md",
       "repository": "hf-edge0-audio8-tts-realistic-0.6b-learnings",
-      "content_hash": "c93f9e79129ea86e38963ebb25f0d5e5583c34dbc44f8dbe1e4187da736ac2b7",
-      "created_at": "2026-12-08T16:03:11.233Z"
+      "content_hash": "475f2299931b22cbd68d79775806c282619ae35861a3882f3736029cdc412b61",
+      "created_at": "2026-12-16T20:00:27.696Z"
     },
     "domain_intelligence-quality-verification-intelligence-clockworklabs-spacetimedb-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-clockworklabs-spacetimedb-core-invariants",
@@ -75569,6 +75572,66 @@
       "confidence": 0.79,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-16T18:42:35.730Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-loyalai-loyal-6gb-core-invariants": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-loyalai-loyal-6gb-core-invariants",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: LoyalAI/loyal-6gb Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-loyalai-loyal-6gb-research-knowledge-intelligence-loyalai-loyal-6gb-core-inva.md",
+      "repository": "LoyalAI/loyal-6gb",
+      "content_hash": "d278d1a505b63847553a6543951ed0fef33c1553f51d5d685c65e3a9365d95e0",
+      "created_at": "2026-12-16T19:59:27.426Z"
+    },
+    "DOM-D-A1EA3236": {
+      "record_id": "DOM-D-A1EA3236",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "M",
+          "id": "feedback_evolution",
+          "name": "Feedback & Evolution Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): LoyalAI/loyal-6gb",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-loyalai-loyal-6gb-learnings.md`  \n> **Source**: huggingface ([https://huggingface.co/LoyalAI/loyal-6gb](https://huggingface.co/LoyalAI/loyal-6gb))  \n> **Source Version**: `hf-loyalai-l`  \n> **License**: Open-Source  \n> **Synthesized By**: ze",
+      "content_hash": "f08f7890650d26b84dd6b4f52ca2c5e735b7033f31deee468b8f764723985975",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-loyalai-loyal-6gb-learnings.md`  \n> **Source**: huggingface ([https://huggingface -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-loyalai-loyal-6gb-learnings.md`  \n> **Source**: huggingface ([https://huggingface",
+      "provenance": {
+        "source_uri": "project://hf-loyalai-loyal-6gb/hf-loyalai-loyal-6gb-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-16T19:59:46.884Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-loyalai-loyal-6gb)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of hf-loyalai-loyal-6gb"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "M"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.75,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-16T20:00:25.774Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-hf-loyalai-loyal-6gb-learnings-core-invariants": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-hf-loyalai-loyal-6gb-learnings-core-invariants",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: hf-loyalai-loyal-6gb-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-loyalai-loyal-6gb-learnings-research-knowledge-intelligence-hf-loyalai-loyal-.md",
+      "repository": "hf-loyalai-loyal-6gb-learnings",
+      "content_hash": "5c83240a2306e5035d1c38e0392400c9155292a70b5d70e29a70850882524d90",
+      "created_at": "2026-12-16T20:00:26.623Z"
     }
   }
 }

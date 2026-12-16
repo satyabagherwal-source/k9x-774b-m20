@@ -2,12 +2,12 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-16T18:42:35.795Z",
+  "updated_at": "2026-12-16T20:00:25.841Z",
   "statistics": {
-    "total_nodes": 1032,
-    "total_edges": 367,
+    "total_nodes": 1033,
+    "total_edges": 368,
     "domain_distribution": {
-      "D": 511,
+      "D": 512,
       "M": 1,
       "H": 271,
       "J": 31,
@@ -22,7 +22,7 @@
       "A": 1
     },
     "relation_distribution": {
-      "CONSTRAINED_BY_ARCHITECTURE": 355,
+      "CONSTRAINED_BY_ARCHITECTURE": 356,
       "VERIFIED_BY_TEST": 8,
       "STYLED_BY_DESIGN": 4
     }
@@ -22999,6 +22999,29 @@
       ],
       "created_at": "2026-12-16T18:42:35.794Z",
       "updated_at": "2026-12-16T18:42:35.794Z"
+    },
+    "DOM-D-A1EA3236": {
+      "id": "DOM-D-A1EA3236",
+      "domain": "D",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Forensic Learning Record (Deep Inspection): LoyalAI/loyal-6gb",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-loyalai-loyal-6gb-learnings.md`  \n> **Source**: huggingface ([https://huggingface -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-loyalai-loyal-6gb-learnings.md`  \n> **Source**: huggingface ([https://huggingface",
+      "confidence": 0.75,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://hf-loyalai-loyal-6gb/hf-loyalai-loyal-6gb-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-16T19:59:46.884Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-loyalai-loyal-6gb)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "D",
+        "Research & Knowledge Intelligence",
+        "M"
+      ],
+      "created_at": "2026-12-16T20:00:25.840Z",
+      "updated_at": "2026-12-16T20:00:25.840Z"
     }
   },
   "edges": [
@@ -26671,6 +26694,16 @@
       "evidenceProvenance": null,
       "rationale": "Cross-domain classification links DOM-K-354850F2 [K] with Domain G",
       "created_at": "2026-12-16T18:42:35.795Z"
+    },
+    {
+      "id": "EDGE-A06216EC73E3",
+      "sourceId": "DOM-D-A1EA3236",
+      "targetId": "NODE-M-domain-bridge-m",
+      "relationType": "CONSTRAINED_BY_ARCHITECTURE",
+      "weight": 0.9,
+      "evidenceProvenance": null,
+      "rationale": "Cross-domain classification links DOM-D-A1EA3236 [D] with Domain M",
+      "created_at": "2026-12-16T20:00:25.840Z"
     }
   ]
 }

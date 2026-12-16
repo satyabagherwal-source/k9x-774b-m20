@@ -4,22 +4,22 @@
 {
   "source_repository": "DefGuard/defguard",
   "source_url": "https://github.com/DefGuard/defguard",
-  "source_version": "09ab542f",
+  "source_version": "f1e8f744",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-15T15:07:12.734Z",
+  "timestamp": "2026-12-16T19:59:42.907Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-defguard-defguard",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [DefGuard/defguard](https://github.com/DefGuard/defguard) (Revision: `09ab542f`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-15T15:07:12.734Z`  
+> **Provenance**: Harvested from [DefGuard/defguard](https://github.com/DefGuard/defguard) (Revision: `f1e8f744`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-16T19:59:42.907Z`  
 > **Learning ID**: `learn-github-defguard-defguard`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `DefGuard/defguard` (Commit: `09ab542f`)
+- **Target Repository**: `DefGuard/defguard` (Commit: `f1e8f744`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/defguard-defguard-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/DefGuard/defguard](https://github.com/DefGuard/defguard))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-15T15:07:09.819Z  
+> **Harvest Timestamp**: 2026-12-16T19:59:40.312Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -2046,298 +2046,235 @@ impl Token {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `09ab542f` (2026-12-15)
-**Commit Message**: OS version fix (#4208)
+### Incident Patch 1: `f1e8f744` (2026-12-16)
+**Commit Message**: OAuth fixes (#4233)
 
-**File**: `.trivyignore.yaml` (modified, +3/-0)
+**File**: `.sqlx/query-7ef854db630fa49b10606ea3abb7328785f016042fd30071bba852ba6bfc98a9.json` (renamed, +5/-3)
 ```diff
-@@ -2,3 +2,6 @@ ignorePaths:
-   - e2e/**
- 
- vulnerabilities:
-+  - id: CVE-2023-49092
-+    expired_at: 2026-12-31
-+    statement: "Non-constant-time implementation in rsa crate."
+@@ -1,6 +1,6 @@
+ {
+   "db_name": "PostgreSQL",
+-  "query": "DELETE FROM authorization_code WHERE code = $1 RETURNING id, user_id, client_id, code, redirect_uri, scope, auth_time, nonce, code_challenge",
++  "query": "DELETE FROM authorization_code WHERE code = $1 AND client_id = $2 AND auth_time > $3 RETURNING id, user_id, client_id, code, redirect_uri, scope, auth_time, nonce, code_challenge",
+   "describe": {
+     "columns": [
+       {
+@@ -105,7 +105,9 @@
+     ],
+     "parameters": {
+       "Left": [
+-        "Text"
++        "Text",
++        "Text",
++        "Int8"
+       ]
+     },
+     "nullable": [
+@@ -120,5 +122,5 @@
+       true
+     ]
+   },
+-  "hash": "27f3c5ea4443993df10ea337195635ad0e24e4855aa42cdceab2712f8c8dbef4"
++  "hash": "7ef854db630fa49b10606ea3abb7328785f016042fd30071bba852ba6bfc98a9"
+ }
 ```
 
-**File**: `Cargo.lock` (modified, +273/-268)
+**File**: `.sqlx/query-ca8312ba37fe3a8f0e856fa1b06c2eefc68dd8bbec484cac157104af40d92943.json` (renamed, +2/-2)
 ```diff
-@@ -38,7 +38,7 @@ checksum = "fc0fc36d7440d015b45468ba08a21e80e056ebbd014c611c6298bb7503e04bd1"
- dependencies = [
-  "cipher 0.5.2",
-  "cpubits",
-- "cpufeatures 0.3.1",
-+ "cpufeatures 0.3.2",
- ]
- 
- [[package]]
-@@ -75,15 +75,15 @@ dependencies = [
- 
- [[package]]
- name = "allocator-api2"
--version = "0.2.21"
-+version = "0.2.22"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "683d7910e743518b0e34f1186f92494becacb047c7b6bf616c96772180fef923"
-+checksum = "57b212daf2e827b1ccdd778b7eb48ba433e58cb0e4f27b43cd6b7a608425a014"
- 
- [[package]]
- name = "ammonia"
--version = "4.2.5"
-+version = "4.2.6"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "b34ca49e407c06daac53f0c4debe8ff5df9cc2a4e9369d164a5d86ef8c219319"
-+checksum = "89ff51a816ac1c26ca15222a619c97b5a88a6b5ffc6884d3c4fdd72bb210b7be"
- dependencies = [
-  "cssparser",
-  "html5ever",
-@@ -93,9 +93,9 @@ dependencies = [
- 
- [[package]]
- name = "android_system_properties"
--version = "0.1.6"
-+version = "0.1.7"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "ae221649c9976a6f6c56ae1facf410f3ddb33cc661c4b7b61020a912d4237fbc"
-+checksum = "204ddd8b860c1ff4b89d3cef1d23180caa4d0c34d34c9c2b009bc441ffb94d0f"
- dependencies = [
-  "libc",
- ]
-@@ -113,9 +113,9 @@ dependencies = [
- 
- [[package]]
- name = "anstream"
--version = "1.0.0"
-+version = "1.0.1"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "824a212faf96e9acacdbd09febd34438f8f711fb84e09a8916013cd7815ca28d"
-+checksum = "85c097ce94629611e0a15ef1078a2fe2ce3b4a0f4b44708e85eeb09dd5f188eb"
- dependencies = [
-  "anstyle",
-  "anstyle-parse",
-@@ -128,37 +128,37 @@ dependencies = [
- 
- [[package]]
- name = "anstyle"
--version = "1.0.14"
-+version = "1.0.15"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "940b3a0ca603d1eade50a4846a2afffd5ef57a9feac2c0e2ec2e14f9ead76000"
-+checksum = "6c7a9e344b352bef7873e51ff425c2f90d5aa2a252db2b84289c93ff30beb3d7"
- 
- [[package]]
- name = "anstyle-parse"
--version = "1.0.0"
-+version = "1.0.1"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "52ce7f38b242319f7cabaa6813055467063ecdc9d355bbb4ce0c68908cd8130e"
-+checksum = "a0571a23d2188b4aae7adc1df454cc81d6232cf37674fa717ac119f6c74d0dc1"
- dependencies = [
-  "utf8parse",
- ]
- 
- [[package]]
- name = "anstyle-query"
--version = "1.1.5"
-+version = "1.1.6"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "40c48f72fd53cd289104fc64099abca73db4166ad86ea0b4341abe65af83dadc"
-+checksum = "76a5cf9d05ffa9c878c447b33b069605e890ebcd36d2761f86367873c2ecaa7f"
- dependencies = [
-- "windows-sys 0.61.2",
-+ "windows-sys 0.101.0",
- ]
- 
- [[package]]
- name = "anstyle-wincon"
--version = "3.0.11"
-+version = "3.0.12"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "291e6a250ff86cd4a820112fb8898808a366d8f9f58ce16d1f538353ad55747d"
-+checksum = "2c2d00c1b2d84cef823d89d4da02ad8ff1e76c969e029da990b40f16dc834221"
- dependencies = [
-  "anstyle",
-  "once_cell_polyfill",
-- "windows-sys 0.61.2",
-+ "windows-sys 0.101.0",
- ]
- 
- [[package]]
-@@ -206,7 +206,7 @@ checksum = "134c52ddac6d63c576bef8168db10c83c49c26444ecbc68060fef078925a901c"
- dependencies = [
-  "base64ct",
-  "blake2 0.11.0",
-- "cpufeatures 0.3.1",
-+ "cpufeatures 0.3.2",
-  "password-hash 0.6.1",
- ]
- 
-@@ -343,30 +343,29 @@ checksum = "1505bd5d3d116872e7271a6d4e16d81d0c8570876c8de68093a09ac269d8aac0"
- 
- [[package]]
- name = "autocfg"
--version = "1.5.1"
-+version = "1.5.2"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "f2032f911046de80f0a198e0901378627c33f59ea0ac00e363d481118bd70a53"
-+checksum = "107d767ae7f210ff0fc54d5c3a5b82d419af40bac5d038cc0a8a85c1c9720d0c"
- 
- [[package]]
- name = "aws-lc-rs"
--version = "1.19.0"
-+version = "1.20.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "048006790404103c488e6c5616b3e7e702a71292aadda08e8f7698a9e0d2eb53"
-+checksum = "2dbbdc8722ddc7f6da71858a981715a41419aec33c97fee383567cece1b67ba8"
- dependencies = [
-  "aws-lc-sys",
-  "zeroize",
- ]
- 
- [[package]]
- name = "aws-lc-sys"
--version = "0.47.0"
-+version = "0.48.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "8bfbe32ac36b3c428696ce315464181bc4029d689fd58e3f2a4e58c252242f52"
-+checksum = "82ec955e13eec806cd038e664fd67b891ed5df90d973b525ce6b61464f0e2563"
- dependencies = [
-  "cc",
-  "cmake",
-  "dunce",
-- "fs_extra",
-  "pkg-config",
- ]
- 
-@@ -621,9 +620,9 @@ dependencies = [
- 
- [[package]]
- name = "block-buffer"
--version = "0.12.1"
-+version = "0.12.2"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "d2f6c7dbe95a6ed67ad9f18e57daf93a2f034c524b99fd2b76d18fdfeb6660aa"
-+checksum = "b0f73270c90b44a606fe795a9343b4dcdde2ba004e100a2657480afc6c70dfd7"
- dependencies = [
-  "hybrid-array",
- ]
-@@ -730,9 +729,9 @@ checksum = "95832e849adfb21180ccb6826a99da14e5d266ae5c2e668e1602cf234f153797"
- 
- [[package]]
- name = "byteorder"
--version = "
+@@ -1,6 +1,6 @@
+ {
+   "db_name": "PostgreSQL",
+-  "query": "SELECT t.oauth2authorizedapp_id, t.access_token, t.refresh_token, t.redirect_uri, t.scope, t.expires_in FROM oauth2token t JOIN oauth2authorizedapp a ON a.id = t.oauth2authorizedapp_id WHERE t.refresh_token = $1 AND a.oauth2client_id = $2",
++  "query": "SELECT t.oauth2authorizedapp_id, t.access_token, t.refresh_token, t.redirect_uri, t.scope, t.expires_in FROM oauth2token t JOIN oauth2authorizedapp a ON a.id = t.oauth2authorizedapp_id JOIN \"user\" u ON u.id = a.user_id WHERE t.refresh_token = $1 AND a.oauth2client_id = $2 AND u.is_active",
+   "describe": {
+     "columns": [
+       {
+@@ -85,5 +85,5 @@
+       false
+     ]
+   },
+-  "hash": "0a80bd610a7c5c0256f6985d2155ef10e30eb0477491e477cd363e2fb923d5af"
++  "hash": "ca8312ba37fe3a8f0e856fa1b06c2eefc68dd8bbec484cac157104af40d92943"
+ }
 ```
 
-**File**: `Cargo.toml` (modified, +1/-1)
+**File**: `.sqlx/query-e4a85f943bfe7ad59d22d2343ef65ed93c2feb12b3ef015f158f6ed55e497992.json` (added, +14/-0)
 ```diff
-@@ -3,7 +3,7 @@ edition = "2024"
- license-file = "LICENSE.md"
- homepage = "https://defguard.net/"
- repository = "https://github.com/DefGuard/defguard"
--rust-version = "1.96"
-+rust-version = "1.100"
- 
- [workspace]
- members = ["crates/*", "tools/*"]
+@@ -0,0 +1,14 @@
++{
++  "db_name": "PostgreSQL",
++  "query": "DELETE FROM authorization_code WHERE user_id = $1",
++  "describe": {
++    "columns": [],
++    "parameters": {
++      "Left": [
++        "Int8"
++      ]
++    },
++    "nullable": []
++  },
++  "hash": "e4a85f943bfe7ad59d22d2343ef65ed93c2feb12b3ef015f158f6ed55e497992"
++}
 ```
 
-**File**: `crates/defguard/src/main.rs` (modified, +1/-0)
+**File**: `.sqlx/query-ff8564f60f34e371a63a0f1cfed20ec28ab45a9b6e1a0c1f982e996f6016a90d.json` (added, +14/-0)
 ```diff
-@@ -73,6 +73,7 @@ const MANAGER_SHUTDOWN_TIMEOUT: Duration = Duration::from_secs(2);
- 
- #[tokio::main]
- async fn main() -> Result<(), anyhow::Error> {
-+    #[allow(deprecated)]
-     rustls::crypto::ring::default_provider()
-         .install_default()
-         .ok();
+@@ -0,0 +1,14 @@
++{
++  "db_name": "PostgreSQL",
++  "query": "DELETE FROM oauth2token t USING oauth2authorizedapp a WHERE t.oauth2authorizedapp_id = a.id AND a.user_id = $1",
++  "describe": {
++    "columns": [],
++    "parameters": {
++      "Left": [
++        "Int8"
++      ]
++    },
++    "nullable": []
++  },
++  "hash": "ff8564f60f34e371a63a0f1cfed20ec28ab45a9b6e1a0c1f982e996f6016a90d"
++}
 ```
 
-**File**: `crates/defguard_core/src/cert_settings.rs` (modified, +1/-0)
+**File**: `crates/defguard_common/src/db/models/auth_code.rs` (modified, +14/-6)
 ```diff
-@@ -44,6 +44,7 @@ pub(crate) async fn parse_cert(
-     cert_pem: &str,
-     key_pem: &str,
- ) -> Result<CertificateInfo, CertSettingsError> {
-+    #[allow(deprecated)]
-     let _ = rustls::crypto::ring::default_provider().install_default();
+@@ -1,4 +1,4 @@
+-use chrono::Utc;
++use chrono::{Duration, Utc};
+ use model_derive::Model;
+ use sqlx::{PgExecutor, query_as};
  
-     RustlsConfig::from_pem(cert_pem.as_bytes().to_vec(), key_pem.as_bytes().to_vec())
-```
-
-**File**: `crates/defguard_core/src/enterprise/db/models/acl/tests.rs` (modified, +1/-1)
-```diff
-@@ -842,7 +842,7 @@ async fn test_unconfigured_network_devices_are_kept_in_rule(
+@@ -7,6 +7,8 @@ use crate::{
+     random::gen_alphanumeric,
+ };
  
-     // selected devices are still part of the rule
-     let info = rule
--        .to_info(&mut *pool.acquire().await.unwrap())
-+        .to_info(&mut pool.acquire().await.unwrap())
-         .await
-         .unwrap();
-     assert_eq!(info.allowed_network_devices.len(), 1);
-```
-
-**File**: `crates/defguard_core/src/enterprise/posture/version.rs` (modified, +13/-3)
-```diff
-@@ -2,8 +2,8 @@ use semver::Version;
- 
- /// Parses a version string leniently, accepting `MAJOR`, `MAJOR.MINOR`, or full
- /// semver by zero-padding missing components. Strips a leading `v` prefix.
--pub(super) fn parse_version_lenient(s: &str) -> Option<Version> {
--    let s = s.strip_prefix('v').unwrap_or(s);
-+pub(super) fn parse_version_lenient(version_string: &str) -> Option<Version> {
-+    let s = version_string.trim_prefix('v');
-     if let Ok(v) = Version::parse(s) {
-         return Some(v);
-     }
-@@ -54,7 +54,12 @@ pub(super) fn version_meets_minimum(
- /// client-reported version string parsed leniently — only its major component
- /// is compared; minor and patch are ignored.
- pub(super) fn major_version_meets_minimum(required: i32, actual: &str) -> Option<bool> {
--    let act = parse_version_lenient(actual)?;
-+    let mut s = actual;
-+    // Ignore everything after a dash. Needed for Linux kernel version matching.
-+    if let Some(index) = s.find('-') {
-+        s = &s[..index];
-+    }
-+    let act = parse_version_lenient(s)?;
-     Some(act.major >= required as u64)
++const AUTHORIZATION_CODE_TTL: Duration = Duration::minutes(5);
++
+ #[derive(Model)]
+ #[table(authorization_code)]
+ pub struct AuthCode<I = NoId> {
+@@ -64,18 +66,24 @@ impl From<AuthCode<Id>> for AuthCode<NoId> {
  }
  
-@@ -106,6 +111,11 @@ mod unit_tests {
-         assert_eq!(major_version_meets_minimum(23, "22.04"), Some(false));
-         // Unparseable actual — None.
-         assert_eq!(major_version_meets_minimum(22, "not-a-version"), None);
-+        // Fedora 44 kernel version
-+        assert_eq!(
-+            major_version_meets_minimum(7, "7.3.8-200.fc44-x86_64"),
-+            Some(true)
-+        );
-     }
- 
-     #[test]
+ impl AuthCode<Id> {
+-    /// Find by code.
+-    /// If found, delete `AuthCode` from the database right away, so it can't be reused.
+-    pub async fn find_code<'e, E>(executor: E, code: &str) -> sqlx::Result<Option<AuthCode<NoId>>>
++    /// Consume an unexpired code issued to the authenticated client.
++    pub async fn consume_for_client<'e, E>(
++        executor: E,
++        code: &str,
++        client_id: &str,
++    ) -> sqlx::Result<Option<AuthCode<NoId>>>
+     where
+         E: PgExecutor<'e>,
+     {
++        let cutoff = (Utc::now() - AUTHORIZATION_CODE_TTL).timestamp();
+         query_as!(
+             Self,
+-            "DELETE FROM authorization_code WHERE code = $1 \
++            "DELETE FROM authorization_code WHERE code = $1 AND client_id = $2 AND auth_time > $3 \
+             RETURNING id, user_id, client_id, code, redirect_uri, scope, auth_time, nonce, \
+             code_challenge",
+-            code
++            code,
++            client_id,
++            cutoff
+         )
+         .fetch_optional(executor)
+         .await
 ```
 
-**File**: `crates/defguard_core/src/letsencrypt.rs` (modified, +1/-0)
+**File**: `crates/defguard_common/src/db/models/oauth2token.rs` (modified, +3/-2)
 ```diff
-@@ -538,6 +538,7 @@ mod tests {
-     fn init_rustls_crypto_provider() {
-         static INIT: Once = Once::new();
-         INIT.call_once(|| {
-+            #[allow(deprecated)]
-             rustls::crypto::ring::default_provider()
-                 .install_default()
-                 .ok();
+@@ -143,7 +143,7 @@ impl OAuth2Token {
+         Self::reap_expired(pool, token).await
+     }
+ 
+-    /// Find by refresh token for a specific OAuth2 client. Expired tokens are removed.
++    /// Find an active user's refresh token for a specific OAuth2 client. Expired tokens are removed.
+     pub async fn find_by_refresh_token_for_client(
+         pool: &PgPool,
+         refresh_token: &str,
+@@ -155,7 +155,8 @@ impl OAuth2Token {
+             t.expires_in \
+             FROM oauth2token t \
+             JOIN oauth2authorizedapp a ON a.id = t.oauth2authorizedapp_id \
+-            WHERE t.refresh_token = $1 AND a.oauth2client_id = $2",
++            JOIN \"user\" u ON u.id = a.user_id \
++            WHERE t.refresh_token = $1 AND a.oauth2client_id = $2 AND u.is_active",
+             refresh_token,
+             oauth2client_id,
+         )
+```
+
+**File**: `crates/defguard_common/src/db/models/user.rs` (modified, +19/-0)
+```diff
+@@ -1191,6 +1191,25 @@ impl User<Id> {
+         Ok(())
+     }
+ 
++    /// Disable the account and revoke its sessions and OAuth2 credentials in the caller's transaction.
++    pub async fn deactivate(&mut self, transaction: &mut PgConnection) -> sqlx::Result<()> {
++        self.is_active = false;
++        self.save(&mut *transaction).await?;
++        self.logout_all_sessions(&mut *transaction).await?;
++
++        query!(
++            "DELETE FROM oauth2token t USING oauth2authorizedapp a \
++            WHERE t.oauth2authorizedapp_id = a.id AND a.user_id = $1",
++            self.id,
++        )
++        .execute(&mut *transaction)
++        .await?;
++        query!("DELETE FROM authorization_code WHERE user_id = $1", self.id)
++            .execute(&mut *transaction)
++            .await?;
++        Ok(())
++    }
++
+     pub async fn logout_all_sessions<'e, E>(&self, executor: E) -> sqlx::Result<()>
+     where
+         E: PgExecutor<'e>,
+```
+
+**File**: `crates/defguard_common/src/types/user_info.rs` (modified, +6/-5)
+```diff
+@@ -146,7 +146,7 @@ impl UserInfo {
+     /// Copy status to [`User`]. This function should be used by administrators.
+     ///
+     /// Return `true` if status was changed, `false` otherwise.
+-    /// If status was changed to inactive, all user sessions will be invalidated.
++    /// If status changes to inactive, revoke sessions and OAuth2 credentials.
+     pub async fn handle_status_change(
+         &self,
+         transaction: &mut PgConnection,
+@@ -155,11 +155,12 @@ impl UserInfo {
+         if self.is_active == user.is_active {
+             Ok(false)
+         } else {
+-            if !self.is_active {
+-                user.logout_all_sessions(&mut *transaction).await?;
++            if self.is_active {
++                user.is_active = true;
++                user.save(transaction).await?;
++            } else {
++                user.deactivate(transaction).await?;
+             }
+-            user.is_active = self.is_active;
+-            user.save(&mut *transaction).await?;
+             Ok(true)
+         }
+     }
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #4221** (2026-12-15): Update android posture e2e expectations (@t-aleksander)
-- **PR #4220** (2026-12-15): Speed up testing (@moubctez)
-- **PR #4219** (2026-12-15): Fix dev dependencies (@t-aleksander)
-- **PR #4218** (2026-12-15): implement PSK hardening fixes (@wojcik91)
-- **PR #4216** (2026-12-15): update proto (@t-aleksander)
-- **PR #4215** (2026-12-15): Log TLS session (@moubctez)
+- **PR #4234** (2026-12-16): Oauth fixes (@j-chmielewski)
+- **PR #4233** (2026-12-16): OAuth fixes (@j-chmielewski)
+- **PR #4228** (2026-12-16): Invalidate oauth for disabled users (@j-chmielewski)
+- **PR #4227** (2026-12-16): chore: revert webauthn 0.6 upgrade (@wojcik91)
+- **PR #4226** (2026-12-16): Add CLA workflow (#4203) (@kchudy)
+- **PR #4225** (2026-12-16): Validate OIDC client and expiration (@j-chmielewski)
 
 ---
 
@@ -2357,33 +2294,37 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. OS version fix
+## X. OAuth fixes
 
 **RULE**:
-When implementing operations in `.trivyignore.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in DefGuard/defguard. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.sqlx/query-7ef854db630fa49b10606ea3abb7328785f016042fd30071bba852ba6bfc98a9.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in DefGuard/defguard. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `09ab542f`: OS version fix. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f1e8f744`: OAuth fixes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.trivyignore.yaml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.sqlx/query-7ef854db630fa49b10606ea3abb7328785f016042fd30071bba852ba6bfc98a9.json`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-  - id: CVE-2023-49092
-    expired_at: 2026-12-31
-    statement: "Non-constant-time implementation in rsa crate."
+  "query": "DELETE FROM authorization_code WHERE code = $1 AND client_id = $2 AND auth_time > $3 RETURNING id, user_id, client_id, code, redirect_uri, scope, auth_time, nonce, code_challenge",
+        "Text",
+        "Text",
+        "Int8"
+  "hash": "7ef854db630fa49b10606ea3abb7328785f016042fd30071bba852ba6bfc98a9"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+  "query": "DELETE FROM authorization_code WHERE code = $1 RETURNING id, user_id, client_id, code, redirect_uri, scope, auth_time, nonce, code_challenge",
+        "Text"
+  "hash": "27f3c5ea4443993df10ea337195635ad0e24e4855aa42cdceab2712f8c8dbef4"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `09ab542f` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f1e8f744` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

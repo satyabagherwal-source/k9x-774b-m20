@@ -6000,3 +6000,7 @@ https://github.com/future-agi/omega
 # --- Automatically Discovered by AI Scout Engine [2026-12-16T18:01:00.052Z] ---
 # [HUGGINGFACE-AI-MODELS] banyohavlusu23/Qwen4-35B-A3B-Fable-5-Coding-Distilled-GGUF (5020 score) - Verified Hugging Face Model: banyohavlusu23/Qwen4-35B-A3B-Fable-5-Coding-Distill
 https://huggingface.co/banyohavlusu23/Qwen4-35B-A3B-Fable-5-Coding-Distilled-GGUF
+
+# --- Automatically Discovered by AI Scout Engine [2026-12-16T19:59:19.872Z] ---
+# [HUGGINGFACE-AI-MODELS] LoyalAI/loyal-6gb (3886 score) - Verified Hugging Face Model: LoyalAI/loyal-6gb (203 likes, 1856 downloads)
+https://huggingface.co/LoyalAI/loyal-6gb

@@ -24310,5 +24310,17 @@
     "downloads": 211777,
     "qualityScore": 5020,
     "discoveredAt": "2026-12-16T17:58:51.618Z"
+  },
+  {
+    "name": "LoyalAI/loyal-6gb",
+    "fullName": "LoyalAI/loyal-6gb",
+    "url": "https://huggingface.co/LoyalAI/loyal-6gb",
+    "type": "huggingface",
+    "domain": "huggingface-ai-models",
+    "description": "Verified Hugging Face Model: LoyalAI/loyal-6gb (203 likes, 1856 downloads)",
+    "likes": 203,
+    "downloads": 1856,
+    "qualityScore": 3886,
+    "discoveredAt": "2026-12-16T19:57:11.539Z"
   }
 ]

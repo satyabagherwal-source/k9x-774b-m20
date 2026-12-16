@@ -19516,3 +19516,8 @@
 | `CYCLE-20261216-ITZQ` | `2026-12-16T19:45:39.158Z` | `AtomicChat/LFM3-1.7B-Uncensored-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-atomicchat-lfm3-1.7b-uncensored-gguf-learnings.md` | Yes (`e3c02b56...`) |
 | `CYCLE-20261216-J2DS` | `2026-12-16T19:45:50.032Z` | `chaos-mesh/chaos-mesh` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14473` | Yes (`cc194faa...`) |
 | `CYCLE-20261216-J69G` | `2026-12-16T19:45:55.060Z` | `apache/pinot` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14474` | Yes (`9ec95a5d...`) |
+| `CYCLE-20261216-0KOX` | `2026-12-16T19:59:26.913Z` | `LoyalAI/loyal-6gb` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-loyalai-loyal-6gb-learnings.md` | Yes (`dfec0c0a...`) |
+| `CYCLE-20261216-0N3H` | `2026-12-16T19:59:30.029Z` | `Edge0/Audio8-TTS-Realistic-Air` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-edge0-audio8-tts-realistic-0.6b-learnings.md` | Yes (`e6ae58f4...`) |
+| `CYCLE-20261216-0TDS` | `2026-12-16T19:59:38.176Z` | `invertase/react-native-firebase` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14475` | Yes (`d3bdc893...`) |
+| `CYCLE-20261216-0WNK` | `2026-12-16T19:59:42.416Z` | `DefGuard/defguard` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14476` | Yes (`717f9219...`) |
+| `CYCLE-2026-12-16-PROJ-EVOLVE` | `2026-12-16T20:00:25.847Z` | `hf-loyalai-loyal-6gb` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-A1EA3236` [Domain D] | Yes (`f08f7890...`) |
