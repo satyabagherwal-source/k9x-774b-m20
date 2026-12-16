@@ -19406,3 +19406,5 @@ Every entry in this ledger must capture:
 | `learn-github-kubeshark-kubeshark` | `https://github.com/kubeshark/kubeshark` | `2e465f81` | Multi-dimensional audit evidence | 2026-12-16T09:09:42.644Z |
 | `learn-github-etcd-io-etcd` | `https://github.com/etcd-io/etcd` | `4f5dfc55` | Multi-dimensional audit evidence | 2026-12-16T09:09:47.895Z |
 | `learn-huggingface-unsloth-flint-gguf` | `https://huggingface.co/unsloth/flint-GGUF` | `hf-unsloth` | Multi-dimensional audit evidence | 2026-12-16T09:13:51.081Z |
+| `learn-github-googleworkspace-cli` | `https://github.com/googleworkspace/cli` | `a03c82b8` | Multi-dimensional audit evidence | 2026-12-16T09:34:39.067Z |
+| `learn-huggingface-minimaxai-minimax-m3-1-flash` | `https://huggingface.co/MiniMaxAI/MiniMax-M3.1-Flash` | `hf-minimax` | Multi-dimensional audit evidence | 2026-12-16T09:34:56.765Z |

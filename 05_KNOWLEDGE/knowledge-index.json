@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-16T09:14:00.384Z",
+  "last_updated": "2026-12-16T09:35:06.926Z",
   "total_verified_learnings": 9332,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 36597,
+  "total_items": 36601,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -222269,9 +222269,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "6070937b2cb7ec6046cd04d1207984d04afe308e97f3ce20d73790286d8c70d9",
+      "content_hash": "bcbca9813811eecae4ee3a1ce1697c52f89f0dd7fd0a8735a5d6c7798de54902",
       "domain_letter": "H",
-      "persisted_at": "2026-12-16T05:18:03.341Z"
+      "persisted_at": "2026-12-16T09:35:06.558Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio",
@@ -222281,9 +222281,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-permissions-learnings",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "53c71a3eef045bc7c5d5063fca53059e35f12e87c78b17bd28db33e43e559ebe",
+      "content_hash": "7cf571cedb5a8da86ee48b8cfe89c323723fba9566f2ab6007173ae6acada8ea",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T05:18:03.634Z"
+      "persisted_at": "2026-12-16T09:35:06.926Z"
     },
     "learn-huggingface-hexgrad-kokoro-82m": {
       "learning_id": "learn-huggingface-hexgrad-kokoro-82m",
@@ -296686,7 +296686,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/MiniMaxAI/MiniMax-M3.1-Flash",
       "source_version": "hf-minimaxai-minimax-m3.1-flash",
-      "content_hash": "0605beaf5a74a60ab7a13617ed805e186ee9258ace6d58e0ff6b16bddefd2b0d",
+      "content_hash": "a781d5dd717b46efaee863957fa7052b039ef69fb138de06b4ad7fce13e7d887",
       "dossier_path": "07_PROJECT_LEARNING/hf-minimaxai-minimax-m3.1-flash-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-minimaxai-minimax-m3.1-flash-learnings.md",
       "promoted_rules": [],
@@ -296695,7 +296695,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-08T06:08:11.511Z",
+      "verified_at": "2026-12-16T09:34:56.258Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -296712,9 +296712,9 @@
       "title": "Research & Knowledge Intelligence: MiniMaxAI/MiniMax-M3.1-Flash Core Invariants",
       "repository": "MiniMaxAI/MiniMax-M3.1-Flash",
       "source_version": "hf-minimaxai-minimax-m3.1-flash",
-      "content_hash": "a0d4534a234e6390b6d744c8b03de12292896ad64db7d0925f73bd2895049768",
+      "content_hash": "a0f4a8f4a10d701aa70c881407bd6b0f4f93b112ce863e247a494a4ed1ffc0cc",
       "domain_letter": "D",
-      "persisted_at": "2026-12-08T06:08:12.157Z"
+      "persisted_at": "2026-12-16T09:34:57.257Z"
     },
     "rule-9017": {
       "learning_id": "rule-9017",
@@ -296840,9 +296840,9 @@
       "title": "Research & Knowledge Intelligence: hf-minimaxai-minimax-m3.1-flash-learnings Core Invariants",
       "repository": "hf-minimaxai-minimax-m3.1-flash-learnings",
       "source_version": "HEAD",
-      "content_hash": "462067d0627f328b8a7e3ee96d2563a14562b42b515f532275faebd669b60182",
+      "content_hash": "d9afa721fd0654648e74c01aa7edf87cf7e2dd2073faffae5436f34db9a1d205",
       "domain_letter": "D",
-      "persisted_at": "2026-12-08T06:08:25.414Z"
+      "persisted_at": "2026-12-16T09:35:04.894Z"
     },
     "candidate_directive-libkb-stubbed-chain-links-can-no-longer-overwrite-full-links-or-crash-the-servi": {
       "item_id": "candidate_directive-libkb-stubbed-chain-links-can-no-longer-overwrite-full-links-or-crash-the-servi",
@@ -364089,14 +364089,19 @@
       "slug": "googleworkspace-cli",
       "platform": "github",
       "source_url": "https://github.com/googleworkspace/cli",
-      "source_version": "8e945eed",
-      "content_hash": "6167160e3612c9bd21fea39bed86108dff846fd0d538b56e2a571264b25e28f9",
+      "source_version": "a03c82b8",
+      "content_hash": "dc13031bfaf34e7ba9b14d0e781dab880d12715e6347abd982410ccf5f037489",
       "dossier_path": "07_PROJECT_LEARNING/googleworkspace-cli-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/googleworkspace-cli-learnings.md",
       "promoted_rules": [
         {
           "number": 10475,
           "title": "Revise README with official CLI details",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14380,
+          "title": "improve official CLI details",
           "status": "PROMOTED_AND_VERIFIED"
         }
       ],
@@ -364105,7 +364110,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-25T07:04:30.464Z",
+      "verified_at": "2026-12-16T09:34:38.546Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -364159,10 +364164,10 @@
       "relative_path": "08_VERIFICATION/googleworkspace-cli-verification-protocol-empirical-defect-shield-for-googlework.md",
       "title": "Verification Protocol: Empirical Defect Shield for googleworkspace/cli",
       "repository": "googleworkspace/cli",
-      "source_version": "8e945eed",
-      "content_hash": "32996a7708bef5b4ca38009d3ba519b3056b092a52fe208428d874b9bc4dcb1c",
+      "source_version": "a03c82b8",
+      "content_hash": "771fc047db7bba3a438de73ed62b3d71c85331a3d770b357a62b647528c49215",
       "domain_letter": "K",
-      "persisted_at": "2026-11-25T07:04:31.259Z"
+      "persisted_at": "2026-12-16T09:34:40.385Z"
     },
     "rule-10476": {
       "learning_id": "rule-10476",
@@ -364248,9 +364253,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for googleworkspace-cli-learnings",
       "repository": "googleworkspace-cli-learnings",
       "source_version": "HEAD",
-      "content_hash": "6a2c04d1ba24e05a93a820318a962be6919ee023e67b3f9eb4df6cd0cb840ec4",
+      "content_hash": "8d036dfb3f0e78f1beeb3e3c5839a078fe515444e49b0f09fe65507aa46cf3eb",
       "domain_letter": "K",
-      "persisted_at": "2026-11-25T07:04:47.346Z"
+      "persisted_at": "2026-12-16T09:35:04.025Z"
     },
     "rule-10478": {
       "learning_id": "rule-10478",
@@ -478610,13 +478615,13 @@
       "item_id": "candidate_directive-docs-fix-typos-in-readme",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-J38A-docs-fix-typos-in-readme.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-PNSE-docs-fix-typos-in-readme.md",
       "title": "docs: fix typos in README",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "96b8553b4ebf20e64e45f5dae7aac33e9fad22b9ded2b94c40756a182e2ac892",
+      "content_hash": "6087c21e7304980ea388209e0b39c6fef1623454256529791bd3f002dffe1306",
       "domain_letter": "I",
-      "persisted_at": "2026-12-16T05:18:03.035Z"
+      "persisted_at": "2026-12-16T09:35:06.158Z"
     },
     "candidate_directive-deps-bump-github-codeql-action-upload-sarif-from-4-39-4-to-4-39-5": {
       "item_id": "candidate_directive-deps-bump-github-codeql-action-upload-sarif-from-4-39-4-to-4-39-5",
@@ -512432,6 +512437,56 @@
       "content_hash": "5085753f5ec63d0e502971299ca9687a939fdf7cb7c0df6fe6e95275592dba6f",
       "domain_letter": "K",
       "persisted_at": "2026-12-16T09:13:58.581Z"
+    },
+    "rule-14380": {
+      "learning_id": "rule-14380",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14380,
+      "title": "improve official CLI details",
+      "source_url": "https://github.com/googleworkspace/cli",
+      "source_version": "a03c82b8",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-16T09:34:38.546Z"
+    },
+    "candidate_directive-improve-official-cli-details": {
+      "item_id": "candidate_directive-improve-official-cli-details",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-PLK5-improve-official-cli-details.md",
+      "title": "improve official CLI details",
+      "repository": "googleworkspace-cli-learnings",
+      "source_version": "HEAD",
+      "content_hash": "bae0fc4ba7a7b0dc6dea09be4bb6e2249e0b0cda3c97478f4444ba04a1b6cc74",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-16T09:35:03.270Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-googleworkspace-cli-core-invariants": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-googleworkspace-cli-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-googleworkspace-cli-technical-construction-intelligence-googleworkspace-cli-core.md",
+      "title": "Technical Construction Intelligence: googleworkspace/cli Core Invariants",
+      "repository": "googleworkspace/cli",
+      "source_version": "a03c82b8",
+      "content_hash": "f254d2e2e4cff372d09c2875f705cc68c31e71235a3a891ee522aa297127016b",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-16T09:34:39.986Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-googleworkspace-cli-learnings-core-invariant": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-googleworkspace-cli-learnings-core-invariant",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-googleworkspace-cli-learnings-technical-construction-intelligence-googleworkspac.md",
+      "title": "Technical Construction Intelligence: googleworkspace-cli-learnings Core Invariants",
+      "repository": "googleworkspace-cli-learnings",
+      "source_version": "HEAD",
+      "content_hash": "43bcbc50ad4ef6f7c90fc6e62fa6fab40ab94841d976b1ddd057c146abb751b4",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-16T09:35:03.658Z"
     }
   },
   "ai-builder-brain": {

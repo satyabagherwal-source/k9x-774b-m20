@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-16T09:13:55.330Z",
-    "lastVerified": "2026-12-16T09:13:55.330Z",
+    "lastChecked": "2026-12-16T09:35:00.188Z",
+    "lastVerified": "2026-12-16T09:35:00.188Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -144,8 +144,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-16T08:15:13.966Z",
-    "lastVerified": "2026-12-16T08:15:13.966Z",
+    "lastChecked": "2026-12-16T09:34:47.991Z",
+    "lastVerified": "2026-12-16T09:34:47.991Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -208,9 +208,9 @@
   "microsoft-security-101": {
     "name": "Security-101",
     "officialUrl": "https://github.com/microsoft/Security-101",
-    "lastChecked": "2026-12-16T02:54:27.756Z",
+    "lastChecked": "2026-12-16T09:34:43.128Z",
     "revisionIdentifier": "b0a31ff7",
-    "lastVerified": "2026-12-16T02:54:27.756Z"
+    "lastVerified": "2026-12-16T09:34:43.128Z"
   },
   "meilisearch-meilisearch": {
     "name": "meilisearch/meilisearch",
@@ -1317,11 +1317,21 @@
     "lastVerified": "2026-12-15T19:43:13.387Z"
   },
   "googleworkspace-cli": {
-    "name": "cli",
+    "name": "googleworkspace/cli",
     "officialUrl": "https://github.com/googleworkspace/cli",
-    "lastChecked": "2026-12-14T21:25:25.015Z",
-    "revisionIdentifier": "8e945eed",
-    "lastVerified": "2026-12-14T21:25:25.015Z"
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-16T09:34:36.820Z",
+    "lastVerified": "2026-12-16T09:34:36.820Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-googleworkspace-cli",
+    "contentHash": "dc13031bfaf34e7ba9b14d0e781dab880d12715e6347abd982410ccf5f037489",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "hf-nvidia-nemotron-3-diarization": {
     "name": "nvidia/Nemotron-3-Diarization",
@@ -5168,9 +5178,9 @@
   "cockroachdb-cockroach": {
     "name": "cockroach",
     "officialUrl": "https://github.com/cockroachdb/cockroach",
-    "lastChecked": "2026-12-15T04:04:23.253Z",
+    "lastChecked": "2026-12-16T09:34:45.730Z",
     "revisionIdentifier": "11147ab5",
-    "lastVerified": "2026-12-15T04:04:23.253Z"
+    "lastVerified": "2026-12-16T09:34:45.730Z"
   },
   "xudong-huang-may": {
     "name": "Xudong-Huang/may",
@@ -6465,9 +6475,9 @@
   "linkerd-linkerd2": {
     "name": "linkerd2",
     "officialUrl": "https://github.com/linkerd/linkerd2",
-    "lastChecked": "2026-12-15T06:24:20.397Z",
+    "lastChecked": "2026-12-16T09:34:40.924Z",
     "revisionIdentifier": "106cccd0",
-    "lastVerified": "2026-12-15T06:24:20.397Z"
+    "lastVerified": "2026-12-16T09:34:40.924Z"
   },
   "genkit-ai-genkit": {
     "name": "genkit-ai/genkit",
@@ -12311,5 +12321,29 @@
     "lastChecked": "2026-12-16T09:09:35.257Z",
     "revisionIdentifier": "2e85c532",
     "lastVerified": "2026-12-16T09:09:35.257Z"
+  },
+  "hf-minimaxai-minimax-m3.1-flash": {
+    "name": "MiniMaxAI/MiniMax-M3.1-Flash",
+    "officialUrl": "https://huggingface.co/MiniMaxAI/MiniMax-M3.1-Flash",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-16T09:34:35.561Z",
+    "lastVerified": "2026-12-16T09:34:35.561Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-minimaxai-minimax-m3-1-flash",
+    "contentHash": "a781d5dd717b46efaee863957fa7052b039ef69fb138de06b4ad7fce13e7d887",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "mengangs-ipadn": {
+    "name": "ipadn",
+    "officialUrl": "https://github.com/mengangs/ipadn",
+    "lastChecked": "2026-12-16T09:34:37.974Z",
+    "revisionIdentifier": "40aa8ddc",
+    "lastVerified": "2026-12-16T09:34:37.974Z"
   }
 }

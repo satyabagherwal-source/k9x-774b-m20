@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-16T09:13:51.090Z",
+  "last_updated": "2026-12-16T09:34:56.777Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -4221,14 +4221,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-googleworkspace-cli",
-      "content_hash": "6167160e3612c9bd21fea39bed86108dff846fd0d538b56e2a571264b25e28f9",
-      "verified_at": "2026-11-25T07:04:30.689Z",
+      "content_hash": "dc13031bfaf34e7ba9b14d0e781dab880d12715e6347abd982410ccf5f037489",
+      "verified_at": "2026-12-16T09:34:39.079Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-25T07:04:30.689Z"
+      "last_updated": "2026-12-16T09:34:39.079Z"
     },
     "react-navigation/react-navigation": {
       "repository": "react-navigation/react-navigation",
@@ -15891,14 +15891,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-minimaxai-minimax-m3-1-flash",
-      "content_hash": "0605beaf5a74a60ab7a13617ed805e186ee9258ace6d58e0ff6b16bddefd2b0d",
-      "verified_at": "2026-12-08T06:08:11.867Z",
+      "content_hash": "a781d5dd717b46efaee863957fa7052b039ef69fb138de06b4ad7fce13e7d887",
+      "verified_at": "2026-12-16T09:34:56.776Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T06:08:11.867Z"
+      "last_updated": "2026-12-16T09:34:56.776Z"
     },
     "NomaDamas/CozyClay": {
       "repository": "NomaDamas/CozyClay",

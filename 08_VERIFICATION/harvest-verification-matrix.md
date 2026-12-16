@@ -19373,3 +19373,5 @@
 | `CYCLE-20261216-T08E` | `2026-12-16T09:09:42.638Z` | `kubeshark/kubeshark` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14376` | Yes (`2ce96619...`) |
 | `CYCLE-20261216-T4AA` | `2026-12-16T09:09:47.890Z` | `etcd-io/etcd` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14377` | Yes (`e5d32d42...`) |
 | `CYCLE-20261216-YBXF` | `2026-12-16T09:13:51.075Z` | `unsloth/flint-GGUF` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14378, Rule 14379` | Yes (`7aff75ba...`) |
+| `CYCLE-20261216-P2VO` | `2026-12-16T09:34:39.060Z` | `googleworkspace/cli` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14380` | Yes (`dc13031b...`) |
+| `CYCLE-20261216-PGJB` | `2026-12-16T09:34:56.759Z` | `MiniMaxAI/MiniMax-M3.1-Flash` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-minimaxai-minimax-m3.1-flash-learnings.md` | Yes (`a781d5dd...`) |

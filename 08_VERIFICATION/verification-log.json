@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261214-E459",
-    "timestamp": "2026-12-14T06:34:49.341Z",
-    "repository": "volcengine/OpenViking",
-    "learningId": "learn-github-volcengine-openviking",
-    "contentHash": "7023196b7d84d3f331376795e007ba30420182e946bf52dd35107bab712db00c",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261214-S8M3",
-    "timestamp": "2026-12-14T06:45:48.316Z",
-    "repository": "LiquidAI/d1-3B",
-    "learningId": "learn-huggingface-liquidai-d1-3b",
-    "contentHash": "53387733426a30231b39e2d7db93693a8960ddee42040fb31e3550bf2280de6f",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261214-S9VK",
     "timestamp": "2026-12-14T06:45:49.952Z",
     "repository": "zenbu-labs/terminal-browser",
@@ -7492,6 +7462,36 @@
     "contentHash": "7aff75ba316560ccf19938f6e882609e2d346c41d2dc757827ddaa2ed05bff28",
     "status": "VERIFIED",
     "promotedRulesCount": 2,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261216-P2VO",
+    "timestamp": "2026-12-16T09:34:39.060Z",
+    "repository": "googleworkspace/cli",
+    "learningId": "learn-github-googleworkspace-cli",
+    "contentHash": "dc13031bfaf34e7ba9b14d0e781dab880d12715e6347abd982410ccf5f037489",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261216-PGJB",
+    "timestamp": "2026-12-16T09:34:56.759Z",
+    "repository": "MiniMaxAI/MiniMax-M3.1-Flash",
+    "learningId": "learn-huggingface-minimaxai-minimax-m3-1-flash",
+    "contentHash": "a781d5dd717b46efaee863957fa7052b039ef69fb138de06b4ad7fce13e7d887",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

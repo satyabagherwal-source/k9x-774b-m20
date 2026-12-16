@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-16T09:13:51.087Z",
-  "total_cycles_completed": 18236,
-  "total_learnings_persisted": 18236,
-  "total_rules_promoted": 15561,
+  "last_updated": "2026-12-16T09:34:56.772Z",
+  "total_cycles_completed": 18238,
+  "total_learnings_persisted": 18238,
+  "total_rules_promoted": 15562,
   "history": [
-    {
-      "timestamp": "2026-12-15T16:05:29.748Z",
-      "repository": "NucleoidAI/Nucleoid",
-      "learningId": "learn-github-nucleoidai-nucleoid",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-15T16:23:53.484Z",
-      "repository": "StikDebug/StikDebug",
-      "learningId": "learn-github-stikdebug-stikdebug",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-15T16:23:56.536Z",
       "repository": "chaos-mesh/chaos-mesh",
@@ -1403,6 +1389,20 @@
       "repository": "unsloth/flint-GGUF",
       "learningId": "learn-huggingface-unsloth-flint-gguf",
       "promotedRulesCount": 2,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-16T09:34:39.075Z",
+      "repository": "googleworkspace/cli",
+      "learningId": "learn-github-googleworkspace-cli",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-16T09:34:56.772Z",
+      "repository": "MiniMaxAI/MiniMax-M3.1-Flash",
+      "learningId": "learn-huggingface-minimaxai-minimax-m3-1-flash",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]

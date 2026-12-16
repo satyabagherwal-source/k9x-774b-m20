@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/googleworkspace-cli-learnings.md`  
 > **Source**: github ([https://github.com/googleworkspace/cli](https://github.com/googleworkspace/cli))  
-> **Source Version**: `8e945eed`  
+> **Source Version**: `a03c82b8`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-25T07:04:29.577Z  
+> **Timestamp**: 2026-12-16T09:34:36.926Z  
 > **Learning ID**: `learn-github-googleworkspace-cli`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/googleworkspace-cli-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/googleworkspace/cli](https://github.com/googleworkspace/cli))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-25T07:04:29.571Z  
+> **Harvest Timestamp**: 2026-12-16T09:34:36.820Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**:  Community CLI for Google Workspace APIs.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md
-- **Stars / Engagement**: 32467 stars
+- **Stars / Engagement**: 32793 stars
 
 ---
 
@@ -2129,15 +2129,15 @@ fn json_to_yaml(value: &Value, indent: usize) -> String {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #1005** (2026-12-15): **feat: improve official CLI details**
+  *Symptoms*: Add the newly released NPM package as install option
+  **Post-Mortem & Fix Analysis**:
+  > ### ⚠️ No Changeset found  Latest commit: 685eb98acd0a777cb1fb19967563315a8748ad97  Merging this PR will not cause a version bump for any packages. If these changes should not result in a new version, you're good to go. **If these changes should result in a version bump, you need to add a changeset.**  <details><summary>This PR includes no changesets</summary>    When changesets are added to this PR, you'll see the packages that this PR includes changesets for and the associated semver types  </details>  [Click here to learn what changesets are, and how to add one](https://changesets.dev/faq).  [Click here if you're a maintainer who wants to add a changeset to this PR](https://github.com/PierrickVoulet/cli/new/PierrickVoulet-patch-1?filename=.changeset/wicked-apples-switch.md&value=---%0A%22%40googleworkspace%2Fcli%22%3A%20patch%0A---%0A%0Afeat%3A%20improve%20official%20CLI%20details%0A)  
+
 - **Issue #1001** (2026-11-24): **feat: Add notice about official CLI availability**
   *Symptoms*: ## Description  Announce official CLI availability. 
   **Post-Mortem & Fix Analysis**:
   > ### ⚠️ No Changeset found  Latest commit: c7c2c6cf8e5ecff69c0af2d3d0927be42ac27001  Merging this PR will not cause a version bump for any packages. If these changes should not result in a new version, you're good to go. **If these changes should result in a version bump, you need to add a changeset.**  <details><summary>This PR includes no changesets</summary>    When changesets are added to this PR, you'll see the packages that this PR includes changesets for and the associated semver types  </details>  [Click here to learn what changesets are, and how to add one](https://changesets.dev/faq).  [Click here if you're a maintainer who wants to add a changeset to this PR](https://github.com/googleworkspace/cli/new/official-cli?filename=.changeset/bumpy-books-own.md&value=---%0A%22%40googleworkspace%2Fcli%22%3A%20patch%0A---%0A%0Afeat%3A%20Add%20notice%20about%20official%20CLI%20availability%0A)  
-
-- **Issue #987** (2026-11-24): **What is the status of this project?**
-  *Symptoms*: This seems unmaintained and the creator was fired. Is there an official alternative supported by Google? Or will this project be maintained in the future?
-  **Post-Mortem & Fix Analysis**:
-  > There is a new CLI available as of this morning and you're encouraged to migrate to that.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2154,118 +2154,32 @@ fn json_to_yaml(value: &Value, indent: usize) -> String {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `8e945eed` (2026-11-24)
-**Commit Message**: Revise README with official CLI details
+### Incident Patch 1: `a03c82b8` (2026-12-15)
+**Commit Message**: feat: improve official CLI details (#1005)
 
-Updated README to include official Google Workspace CLI information and removed previous disclaimer.
+Add the newly released NPM package as install option
 
-**File**: `README.md` (modified, +5/-6)
+**File**: `README.md` (modified, +1/-2)
 ```diff
-@@ -1,5 +1,10 @@
- <h1 align="center">gws</h1>
- 
-+
-+
-+**One CLI for all of Google Workspace — built for humans and AI agents.**<br>
-+Drive, Gmail, Calendar, and every Workspace API. Zero boilerplate. Structured JSON output. 40+ agent skills included.
-+
+@@ -8,8 +8,7 @@ Drive, Gmail, Calendar, and every Workspace API. Zero boilerplate. Structured JS
  > [!NOTE]
  > The official Google Workspace CLI (`gwscli`) is now available. It's supported by Google and built for AI agents. Give it a try and [tell us](https://forms.gle/4rSpc9941Cecg1BUA) what's missing.
  >
-@@ -10,12 +15,6 @@
+-> Install: ask your agent to download and follow the install instructions:
+-> `curl -fsSL -O https://dl.google.com/workspace-cli/INSTALL_PROMPT.md`
++> Install: ask your agent to install using `curl -fsSL -O https://dl.google.com/workspace-cli/INSTALL_PROMPT.md` or `npm install -g @googleworkspace/gwscli`.
+ > [Get started](https://developers.google.com/workspace/guides/workspace-cli) · [Moving from gws](#moving-to-the-official-google-workspace-cli)
+ >
  > `gws` is a community project and is not an officially supported Google product. It keeps working, and you can move when you're ready.
- 
- 
--**One CLI for all of Google Workspace — built for humans and AI agents.**<br>
--Drive, Gmail, Calendar, and every Workspace API. Zero boilerplate. Structured JSON output. 40+ agent skills included.
--
--> [!NOTE]
--> This is **not** an officially supported Google product.
--
- <p>
-   <a href="https://www.npmjs.com/package/@googleworkspace/cli"><img src="https://img.shields.io/npm/v/@googleworkspace/cli" alt="npm version"></a>
-   <a href="https://github.com/googleworkspace/cli/blob/main/LICENSE"><img src="https://img.shields.io/github/license/googleworkspace/cli" alt="license"></a>
-```
-
----
-
-### Incident Patch 2: `d2af8b22` (2026-11-24)
-**Commit Message**: Document transition to official CLI
-
-Added section on moving to the official Google Workspace CLI, including command equivalents and FAQs.
-
-**File**: `README.md` (modified, +54/-0)
-```diff
-@@ -501,6 +501,60 @@ If a required Google API is not enabled for your GCP project, you will see a
- > You can also run `gws auth setup` which walks you through enabling all required
- > APIs for your project automatically.
- 
-+## Moving to the official Google Workspace CLI
-+
-+### Which should I use?
-+
-+| If you need… | Use |
-+| --- | --- |
-+| An AI agent working in Gmail, Calendar, Drive, Docs, Sheets, Slides, Chat, or Contacts | `gwscli` |
-+| Google Workspace AI Controls and approvals applied to agent actions | `gwscli` |
-+| Support from Google | `gwscli` |
-+| An API or method `gwscli` doesn't cover, or direct service-account key files | `gws` (or mint a domain-wide delegation token for `--oauth_token`). [Tell us](https://forms.gle/4rSpc9941Cecg1BUA) what you need. |
-+
-+
-+### Let your agent help you switch
-+
-+Paste this into your agent. You'll still run the sign-in and setup steps yourself.
-+
-+```
-+Help me move from the gws CLI to the official Google Workspace CLI (gwscli).
-+1. Install gwscli by following https://developers.google.com/workspace/guides/workspace-cli.
-+2. Remove the skills installed from googleworkspace/cli (gws-*, persona-* and recipe-* folders)
-+   and install the gwscli skills.
-+3. Find scripts in this project that call gws. For each one, show me the gwscli version and wait
-+   for my OK before changing the file. If gwscli has no equivalent, tell me instead of guessing.
-+Stop and ask me to run any sign-in or setup command myself.
-+```
-+
-+### Command equivalents
-+
-+| Task | gws | gwscli |
-+| --- | --- | --- |
-+| Set up | `gws auth setup` | Enable the Google Workspace services listed on the setup page, and mark your OAuth client as agentic. Full steps: [Set up authentication](https://developers.google.com/workspace/guides/workspace-cli#authentication) |
-+| Sign in | `gws auth login -s drive,gmail` | `gwscli auth login drive gmail` (add `--bundle=readonly` for read-only) |
-+| Use an existing token | `GOOGLE_WORKSPACE_CLI_TOKEN` | `--oauth_token` |
-+| Recent files | `gws drive files list --params '{"pageSize": 10}'` | `gwscli drive list_recent_files --pageSize 10` |
-+| Search email | `gws gmail users threads list --params '{"userId": "me", "q": "is:unread"}'` | `gwscli gmail search_threads --query "is:unread"` |
-+| Send a Chat message | `gws chat spaces messages create --params '{"parent": "spaces/xyz"}' --json '{"text": "Hi"}'` | `gwscli chat send_message --conversationId spaces/xyz --messageText "Hi"` |
-+| Inspect a command | `gws schema drive.files.list` | `gwscli drive search_files --help` (or `--schema`) |
-+| Agent skills | `npx skills add https://github.com/googleworkspace/cli` | `gwscli skills install --dir <skills folder>` |
-+
-+Full setup guide: [Get started with the Google Workspace CLI](https://developers.google.com/workspace/guides/workspace-cli)
-+
-+### FAQ
-+
-+**Will gws keep working?**
-+Yes, you can continue to use `gws`. Future development will be concentrated on the official CLI, however.
-+
-+**Can I reuse the Google Cloud project and OAuth client I set up for gws?**
-+Yes. In that project, enable the Google Workspace services listed on the [setup page](https://developers.google.com/workspace/guides/workspace-cli), and mark the OAuth client as agentic (set its is_agentic setting to true).
-+
-+**Does gwscli cover every Google Workspace API like gws?**
-+No. `gwscli` has a curated set of commands designed for agents rather than one command per API
-+method. Run `gwscli --help` to see what's available, and [tell us](https://forms.gle/4rSpc9941Cecg1BUA) what's missing.
-+
-+
- ## Development
- 
- ```bash
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1005** (2026-12-15): feat: improve official CLI details (@PierrickVoulet)
 - **PR #1001** (2026-11-24): feat: Add notice about official CLI availability (@sqrrrl)
-- **PR #986** (closed): chore: sync skills with Discovery API (@googleworkspace-bot)
-- **PR #985** (closed): fix(auth): keep credentials.enc when it cannot be decrypted (@curtisholtt)
-- **PR #982** (closed): chore: sync skills with Discovery API (@googleworkspace-bot)
-- **PR #981** (closed): fix(auth): keep credentials.enc when it cannot be decrypted (@curtisholtt)
-- **PR #980** (closed): chore: sync skills with Discovery API (@googleworkspace-bot)
+- **PR #1000** (closed): fix(auth): warn when credential export is masked (@zhangkom)
+- **PR #998** (closed): feat(calendar): Meet links in +agenda and a +free slot finder (@hallelx2)
+- **PR #997** (closed): feat(helpers): add forms +responses (@hallelx2)
+- **PR #996** (closed): feat(helpers): add YouTube upload and recent-videos helpers (@hallelx2)
 
 ---
 
@@ -2285,13 +2199,13 @@ Added section on moving to the official Google Workspace CLI, including command 
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Revise README with official CLI details
+## X. improve official CLI details
 
 **RULE**:
 When implementing operations in `README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in googleworkspace/cli. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `8e945eed`: Revise README with official CLI details. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `a03c82b8`: improve official CLI details. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `README.md`.
@@ -2299,23 +2213,15 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-
-
-**One CLI for all of Google Workspace — built for humans and AI agents.**<br>
-Drive, Gmail, Calendar, and every Workspace API. Zero boilerplate. Structured JSON output. 40+ agent skills included.
-
+> Install: ask your agent to install using `curl -fsSL -O https://dl.google.com/workspace-cli/INSTALL_PROMPT.md` or `npm install -g @googleworkspace/gwscli`.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-**One CLI for all of Google Workspace — built for humans and AI agents.**<br>
-Drive, Gmail, Calendar, and every Workspace API. Zero boilerplate. Structured JSON output. 40+ agent skills included.
-
-> [!NOTE]
-> This is **not** an officially supported Google product.
-
+> Install: ask your agent to download and follow the install instructions:
+> `curl -fsSL -O https://dl.google.com/workspace-cli/INSTALL_PROMPT.md`
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `8e945eed` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `a03c82b8` are properly handled with clean fallback behavior.

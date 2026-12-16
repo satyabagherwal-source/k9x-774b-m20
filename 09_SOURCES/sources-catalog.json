@@ -2723,10 +2723,10 @@
     "repository": "googleworkspace/cli",
     "platform": "github",
     "sourceUrl": "https://github.com/googleworkspace/cli",
-    "sourceVersion": "8e945eed",
+    "sourceVersion": "a03c82b8",
     "license": "Apache-2.0",
-    "contentHash": "6167160e3612c9bd21fea39bed86108dff846fd0d538b56e2a571264b25e28f9",
-    "lastHarvestedAt": "2026-11-25T07:04:30.673Z",
+    "contentHash": "dc13031bfaf34e7ba9b14d0e781dab880d12715e6347abd982410ccf5f037489",
+    "lastHarvestedAt": "2026-12-16T09:34:39.067Z",
     "learningId": "learn-github-googleworkspace-cli"
   },
   "react-navigation-react-navigation": {
@@ -10575,8 +10575,8 @@
     "sourceUrl": "https://huggingface.co/MiniMaxAI/MiniMax-M3.1-Flash",
     "sourceVersion": "hf-minimaxai-minimax-m3.1-flash",
     "license": "Open-Source",
-    "contentHash": "0605beaf5a74a60ab7a13617ed805e186ee9258ace6d58e0ff6b16bddefd2b0d",
-    "lastHarvestedAt": "2026-12-08T06:08:11.858Z",
+    "contentHash": "a781d5dd717b46efaee863957fa7052b039ef69fb138de06b4ad7fce13e7d887",
+    "lastHarvestedAt": "2026-12-16T09:34:56.765Z",
     "learningId": "learn-huggingface-minimaxai-minimax-m3-1-flash"
   },
   "nomadamas-cozyclay": {

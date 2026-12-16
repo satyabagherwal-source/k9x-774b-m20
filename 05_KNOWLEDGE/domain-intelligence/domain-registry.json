@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-16T09:14:00.106Z",
-  "total_records": 4195,
+  "last_updated": "2026-12-16T09:35:06.558Z",
+  "total_records": 4197,
   "domains": {
     "A": {
       "total": 45,
@@ -2375,7 +2375,7 @@
       ]
     },
     "H": {
-      "total": 1117,
+      "total": 1119,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -3493,7 +3493,9 @@
         "domain_intelligence-technical-construction-intelligence-hf-comfy-org-z-image-turbo-learnings-core-in",
         "DOM-H-1475D0FD",
         "domain_intelligence-technical-construction-intelligence-unsloth-flint-gguf-core-invariants",
-        "domain_intelligence-technical-construction-intelligence-hf-unsloth-flint-gguf-learnings-core-invaria"
+        "domain_intelligence-technical-construction-intelligence-hf-unsloth-flint-gguf-learnings-core-invaria",
+        "domain_intelligence-technical-construction-intelligence-googleworkspace-cli-core-invariants",
+        "domain_intelligence-technical-construction-intelligence-googleworkspace-cli-learnings-core-invariant"
       ]
     },
     "I": {
@@ -13586,8 +13588,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-permissions-learnings-technical-construction-intelligence-z.md",
       "repository": "zoontek-react-native-permissions-learnings",
-      "content_hash": "6070937b2cb7ec6046cd04d1207984d04afe308e97f3ce20d73790286d8c70d9",
-      "created_at": "2026-12-16T05:18:03.341Z"
+      "content_hash": "bcbca9813811eecae4ee3a1ce1697c52f89f0dd7fd0a8735a5d6c7798de54902",
+      "created_at": "2026-12-16T09:35:06.558Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants",
@@ -30379,8 +30381,8 @@
       "title": "Research & Knowledge Intelligence: MiniMaxAI/MiniMax-M3.1-Flash Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-minimaxai-minimax-m3-1-flash-research-knowledge-intelligence-minimaxai-minima.md",
       "repository": "MiniMaxAI/MiniMax-M3.1-Flash",
-      "content_hash": "a0d4534a234e6390b6d744c8b03de12292896ad64db7d0925f73bd2895049768",
-      "created_at": "2026-12-08T06:08:12.157Z"
+      "content_hash": "a0f4a8f4a10d701aa70c881407bd6b0f4f93b112ce863e247a494a4ed1ffc0cc",
+      "created_at": "2026-12-16T09:34:57.257Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-minimaxai-minimax-m3-1-flash-learnings-core-i": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-minimaxai-minimax-m3-1-flash-learnings-core-i",
@@ -30388,8 +30390,8 @@
       "title": "Research & Knowledge Intelligence: hf-minimaxai-minimax-m3.1-flash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-minimaxai-minimax-m3-1-flash-learnings-research-knowledge-intelligence-hf-min.md",
       "repository": "hf-minimaxai-minimax-m3.1-flash-learnings",
-      "content_hash": "462067d0627f328b8a7e3ee96d2563a14562b42b515f532275faebd669b60182",
-      "created_at": "2026-12-08T06:08:25.414Z"
+      "content_hash": "d9afa721fd0654648e74c01aa7edf87cf7e2dd2073faffae5436f34db9a1d205",
+      "created_at": "2026-12-16T09:35:04.894Z"
     },
     "domain_intelligence-research-knowledge-intelligence-ista-daslab-deepseek-v4-1-flash-1017-gsq-rco-ggu": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-ista-daslab-deepseek-v4-1-flash-1017-gsq-rco-ggu",
@@ -74724,6 +74726,24 @@
       "repository": "kubeshark-kubeshark-learnings",
       "content_hash": "8535b19968abfa9a941fa538242641d56fb97f2e20ca081488bc06d1bfaeddd4",
       "created_at": "2026-12-16T09:13:58.301Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-googleworkspace-cli-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-googleworkspace-cli-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: googleworkspace/cli Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-googleworkspace-cli-technical-construction-intelligence-googleworkspace-cli-core.md",
+      "repository": "googleworkspace/cli",
+      "content_hash": "f254d2e2e4cff372d09c2875f705cc68c31e71235a3a891ee522aa297127016b",
+      "created_at": "2026-12-16T09:34:39.986Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-googleworkspace-cli-learnings-core-invariant": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-googleworkspace-cli-learnings-core-invariant",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: googleworkspace-cli-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-googleworkspace-cli-learnings-technical-construction-intelligence-googleworkspac.md",
+      "repository": "googleworkspace-cli-learnings",
+      "content_hash": "43bcbc50ad4ef6f7c90fc6e62fa6fab40ab94841d976b1ddd057c146abb751b4",
+      "created_at": "2026-12-16T09:35:03.658Z"
     }
   }
 }
