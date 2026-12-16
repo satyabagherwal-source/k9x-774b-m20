@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-16T01:03:11.332Z",
+  "last_updated": "2026-12-16T01:14:55.090Z",
   "total_records": 4151,
   "domains": {
     "A": {
@@ -14409,8 +14409,8 @@
       "title": "Technical Construction Intelligence: lioensky/VCPToolBox Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-lioensky-vcptoolbox-technical-construction-intelligence-lioensky-vcptoolbox-core.md",
       "repository": "lioensky/VCPToolBox",
-      "content_hash": "1a1020411a0523d86c0f64cba1fdd462e304a973e2d7556ec9987c20b1e2d6a4",
-      "created_at": "2026-12-12T21:43:36.958Z"
+      "content_hash": "139c3ab4777be38f720d8af3d4461b4a0124896ec01fbd53f674ad1d5b0c9eea",
+      "created_at": "2026-12-16T01:14:46.658Z"
     },
     "domain_intelligence-deployment-operations-intelligence-graphprotocol-graph-node-learnings-core-invar": {
       "record_id": "domain_intelligence-deployment-operations-intelligence-graphprotocol-graph-node-learnings-core-invar",
@@ -18928,8 +18928,8 @@
       "title": "Architecture Intelligence: astral-sh/uv Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-astral-sh-uv-architecture-intelligence-astral-sh-uv-core-invariants.md",
       "repository": "astral-sh/uv",
-      "content_hash": "33b4f199beea33c4878431b8acb112578bcd96175cbd7685eecc09e3e824ac49",
-      "created_at": "2026-12-14T11:20:45.394Z"
+      "content_hash": "6d54a25be10da6670a04b861da9986eae05c752f2698332ed9092c639b4ad753",
+      "created_at": "2026-12-16T01:14:33.433Z"
     },
     "domain_intelligence-technical-construction-intelligence-callstack-agent-device-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-callstack-agent-device-core-invariants",
@@ -18955,8 +18955,8 @@
       "title": "Architecture Intelligence: astral-sh-uv-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-astral-sh-uv-learnings-architecture-intelligence-astral-sh-uv-learnings-core-inv.md",
       "repository": "astral-sh-uv-learnings",
-      "content_hash": "d41669b1f22cf3a0ae515d36197636ad47b4f8e77a6a39e109e46baaf0b4a527",
-      "created_at": "2026-12-14T11:21:02.488Z"
+      "content_hash": "dd301743dccaecba15975b66c3f248b5a1b98ac3ffd5eef4fa1637a941bef174",
+      "created_at": "2026-12-16T01:14:51.661Z"
     },
     "DOM-D-CCF89F8A": {
       "record_id": "DOM-D-CCF89F8A",
@@ -25073,8 +25073,8 @@
       "title": "Architecture Intelligence: clastix/kamaji Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-clastix-kamaji-architecture-intelligence-clastix-kamaji-core-invariants.md",
       "repository": "clastix/kamaji",
-      "content_hash": "83f130292a6268e139adea4adc7e13bd9277eb821cf873dca29a7c083848940b",
-      "created_at": "2026-12-14T22:56:05.482Z"
+      "content_hash": "b5f3a6f5d0b2929fc7ed4a490a198a36e2c86d19690c499da15a6ef23c6246d1",
+      "created_at": "2026-12-16T01:14:41.441Z"
     },
     "domain_intelligence-architecture-intelligence-clastix-kamaji-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-clastix-kamaji-learnings-core-invariants",
@@ -26937,8 +26937,8 @@
       "title": "Content & Information Intelligence: sigstore/cosign Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-sigstore-cosign-content-information-intelligence-sigstore-cosign-core-invariants.md",
       "repository": "sigstore/cosign",
-      "content_hash": "f470e4cc1d6c7803cbfbf7a0db09c3c8cc9c4400aba88753dbd5745fa00ea75f",
-      "created_at": "2026-12-15T18:57:58.040Z"
+      "content_hash": "665f9a7e3c37ab76bc9320df10198653402611203a7da89acac71eaeeb162d2f",
+      "created_at": "2026-12-16T01:14:42.745Z"
     },
     "domain_intelligence-technical-construction-intelligence-urllib3-urllib3-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-urllib3-urllib3-learnings-core-invariants",
@@ -27776,8 +27776,8 @@
       "title": "Technical Construction Intelligence: software-mansion/react-native-screens Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-software-mansion-react-native-screens-technical-construction-intelligence-softwa.md",
       "repository": "software-mansion/react-native-screens",
-      "content_hash": "cb2eb5d7d2824f60a6f0d4abfc4992fba574c490d9229a7547fa02de2daa66a6",
-      "created_at": "2026-11-28T17:25:29.432Z"
+      "content_hash": "57c01baebf5c69d4d2228ea1413254febcb71b974367025067048203c456a15c",
+      "created_at": "2026-12-16T01:14:40.415Z"
     },
     "domain_intelligence-technical-construction-intelligence-koderover-zadig-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-koderover-zadig-core-invariants",
@@ -27803,8 +27803,8 @@
       "title": "Technical Construction Intelligence: software-mansion-react-native-screens-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-software-mansion-react-native-screens-learnings-technical-construction-intellige.md",
       "repository": "software-mansion-react-native-screens-learnings",
-      "content_hash": "d06266b726529ff5ba5d8cdcacb1d8013fdccff75a72308d1f1eff89ebe610ca",
-      "created_at": "2026-11-28T17:25:37.836Z"
+      "content_hash": "6676335a2ab9cc51a8532b6c0781dd4dcc3978c1f25b96210229ed25958f2ca3",
+      "created_at": "2026-12-16T01:14:55.090Z"
     },
     "domain_intelligence-technical-construction-intelligence-koderover-zadig-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-koderover-zadig-learnings-core-invariants",
@@ -45443,8 +45443,8 @@
       "title": "Architecture Intelligence: mochajs/mocha Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-mochajs-mocha-architecture-intelligence-mochajs-mocha-core-invariants.md",
       "repository": "mochajs/mocha",
-      "content_hash": "23bf9c96ed8e7254ede1aa8f14b6ce72cb20cfdc4f1bafad36bea2d0c70c17c8",
-      "created_at": "2026-12-07T19:03:33.092Z"
+      "content_hash": "9a52d348231ac5f43b5f85ca8dc58444e051e429be1e60a14114d25026a5ce54",
+      "created_at": "2026-12-16T01:14:35.956Z"
     },
     "domain_intelligence-architecture-intelligence-mochajs-mocha-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-mochajs-mocha-learnings-core-invariants",
@@ -45452,8 +45452,8 @@
       "title": "Architecture Intelligence: mochajs-mocha-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-mochajs-mocha-learnings-architecture-intelligence-mochajs-mocha-learnings-core-i.md",
       "repository": "mochajs-mocha-learnings",
-      "content_hash": "2caac26b9cdccae0338def81c205eeb899efdb9c04664c5e6309d866ceaad933",
-      "created_at": "2026-12-07T19:04:15.892Z"
+      "content_hash": "453f3c02f7a27e83cc8db028085346d8c7c39105554870bf358e19693d4e8055",
+      "created_at": "2026-12-16T01:14:53.475Z"
     },
     "domain_intelligence-quality-verification-intelligence-crosspaste-crosspaste-desktop-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-crosspaste-crosspaste-desktop-core-invariants",

@@ -19249,3 +19249,9 @@
 | `CYCLE-20261216-ZAFI` | `2026-12-16T00:50:42.702Z` | `zarf-dev/zarf` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13026` | Yes (`6f69978b...`) |
 | `CYCLE-20261216-ZGII` | `2026-12-16T00:50:50.586Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14264` | Yes (`83097395...`) |
 | `CYCLE-20261216-F1QW` | `2026-12-16T01:02:57.944Z` | `oven-sh/bun` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14265` | Yes (`61a9fb5b...`) |
+| `CYCLE-20261216-TXVA` | `2026-12-16T01:14:32.758Z` | `astral-sh/uv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14262` | Yes (`991208a9...`) |
+| `CYCLE-20261216-TZTR` | `2026-12-16T01:14:35.295Z` | `mochajs/mocha` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14266` | Yes (`20d5ef39...`) |
+| `CYCLE-20261216-U376` | `2026-12-16T01:14:39.666Z` | `software-mansion/react-native-screens` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14267` | Yes (`0fc6cf65...`) |
+| `CYCLE-20261216-U422` | `2026-12-16T01:14:40.778Z` | `clastix/kamaji` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14268` | Yes (`210d17e3...`) |
+| `CYCLE-20261216-U5A2` | `2026-12-16T01:14:42.362Z` | `sigstore/cosign` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/sigstore-cosign-learnings.md` | Yes (`811b41c1...`) |
+| `CYCLE-20261216-U82X` | `2026-12-16T01:14:45.993Z` | `lioensky/VCPToolBox` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14269` | Yes (`7be84b7f...`) |

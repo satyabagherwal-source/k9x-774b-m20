@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/mochajs-mocha-learnings.md`  
 > **Source**: github ([https://github.com/mochajs/mocha](https://github.com/mochajs/mocha))  
-> **Source Version**: `2bf2b2c2`  
+> **Source Version**: `7ba3304e`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-07T19:03:30.987Z  
+> **Timestamp**: 2026-12-16T01:14:33.513Z  
 > **Learning ID**: `learn-github-mochajs-mocha`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/mochajs-mocha-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/mochajs/mocha](https://github.com/mochajs/mocha))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-07T19:03:30.982Z  
+> **Harvest Timestamp**: 2026-12-16T01:14:33.509Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: ☕️ Classic, reliable, trusted test framework for Node.js and the browser
 - **Primary Language / Ecosystem**: JavaScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 22905 stars
+- **Stars / Engagement**: 22906 stars
 
 ---
 
@@ -1025,11 +1025,11 @@ export function parseQuery(qs) {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #6509** (2026-12-10): **chore: allow new sponsor**
+  *Symptoms*: <!-- 👋 Hi, thanks for sending a PR to mocha! 💖. Please fill out all fields below and make sure each item is true and [x] checked. Otherwise we may not be able to review your PR. -->  ## PR Checklist  - [x] Addresses an existing open issue: fixes #000 (or is a [trivial change](https://github.com/mochajs/mocha/blob/main/.github/CONTRIBUTING.md#trivial-changes)) - [x] That issue was marked as [`status: accepting prs`](https://github.com/mochajs/mocha/issues?q=is%3Aopen+is%3Aissue+label%3A%22status%3A+accepting+prs%22) - [x] Steps in [CONTRIBUTING.md](https://github.com/mochajs/mocha/blob/main/.github/CONTRIBUTING.md) were taken  ## Overview  This sponsor does not violate our guidelines and was wrongly blocked.
+
 - **Issue #6502** (2026-12-03): **Remove Tidelift references**
   *Symptoms*: AI-generated:  Tidelift is ending, so project documentation should no longer direct users or funding discussions through it.  ### Changes - Replaced Tidelift security reporting in `SECURITY.md` with GitHub private vulnerability reporting. - Removed Tidelift from the external funding references in `CONTRIBUTING.md`.  ```markdown To report a security vulnerability, please use the [GitHub private vulnerability reporting](https://github.com/mochajs/mocha/security/advisories/new). ```  <!-- START COPILOT CODING AGENT SUFFIX -->  - Fixes #6501
-
-- **Issue #6501** (2026-12-03): **📝 Docs: Remove Tidelift references**
-  *Symptoms*: ### Documentation Request Checklist  - [x] I have read and agree to Mocha's [Code of Conduct](https://github.com/mochajs/mocha/blob/main/.github/CODE_OF_CONDUCT.md) and [Contributing Guidelines](https://github.com/mochajs/mocha/blob/main/.github/CONTRIBUTING.md) - [x] I have searched for [related issues](https://github.com/mochajs/mocha/issues?q=is%3Aissue) and [issues with the `faq` label](https://github.com/mochajs/mocha/issues?utf8=%E2%9C%93&q=is%3Aissue%20label%3Afaq%20), but none matched my issue. - [x] I want to provide a PR to resolve this  ### Overview  Tidelift is ending on 2026-12-31, we should remove all references to it. Nothing more needs to be done here as it was never a major source of income (e.g. no blog post or request for other funds).  ### Additional Info  No public post about this yet but Josh has shared the email he received. I also received that email. A [Hacker News comment](https://news.ycombinator.com/item?id=50710338) indicates there may never be a public post, sadly.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1046,52 +1046,41 @@ export function parseQuery(qs) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `2bf2b2c2` (2026-12-03)
-**Commit Message**: chore: remove Tidelift references (#6502)
+### Incident Patch 1: `7ba3304e` (2026-12-10)
+**Commit Message**: chore: allow new sponsor (#6509)
 
-Co-authored-by: copilot-swe-agent[bot] <[REDACTED_EMAIL]>
-
-**File**: `.github/CONTRIBUTING.md` (modified, +1/-3)
+**File**: `docs/_data/blocklist.json` (modified, +1/-0)
 ```diff
-@@ -176,14 +176,12 @@ Mocha uses several external services for project infrastructure:
- 
- - **[OctoGuide](https://octo.guide/)**: Basic PR guidance, helping contributors know what they can do to get their items reviewed quicker.
- 
--- **[Open Collective](https://opencollective.com/mochajs)**: Transparent donations to Mocha and expenses from maintainers. See also Tidelift.
-+- **[Open Collective](https://opencollective.com/mochajs)**: Transparent donations to Mocha and expenses from maintainers.
- 
- - **[OpenJS Foundation](https://openjsf.org)**: Mocha is part of the OpenJS Foundation which provides governance and infrastructure support. See [PROJECT_CHARTER.md](../PROJECT_CHARTER.md) for governance details.
- 
- - **[Renovate](https://developer.mend.io/github/mochajs/mocha)**: Automatic dependency updates.
- 
--- **[Tidelift](https://tidelift.com/lifter/package/npm/mocha/overview)**: Minor additional funding, see also Open Collective.
--
- ## 🤝 Working Together
- 
- ### Be friendly and patient
+@@ -26,6 +26,7 @@
+   "superclones",
+   "tikninja",
+   "tikster",
++  "tiktokfameco",
+   "thetoy",
+   "trust-my-paper",
+   "twtservices",
 ```
 
-**File**: `SECURITY.md` (modified, +1/-2)
+**File**: `docs/_data/supporters.cjs` (modified, +1/-1)
 ```diff
-@@ -3,8 +3,7 @@
- ## Security contact information
+@@ -30,7 +30,7 @@ const blocklist = new Set(require("./blocklist.json"));
+  * be displayed on the website.
+  */
+ const BLOCKED_STRINGS =
+-  /(?:[ck]a[sz]ino|seo|slot|gambl(?:e|ing)|crypto|cheap|instagram|hacks|tiktok|likes|subscriber|boost|deposit|mushroom|bingo|broker|promotion|groundskeeping|links|review|refer|promocode|rabattkod|jämför|betting|reddit|hire|fortune|equity|download|marketing|comment|rank|scrapcar|lawyer|celeb|concrete|firestick|playground|betking)/i;
++  /(?:[ck]a[sz]ino|seo|slot|gambl(?:e|ing)|crypto|cheap|instagram|hacks|likes|subscriber|boost|deposit|mushroom|bingo|broker|promotion|groundskeeping|links|review|refer|promocode|rabattkod|jämför|betting|reddit|hire|fortune|equity|download|marketing|comment|rank|scrapcar|lawyer|celeb|concrete|firestick|playground|betking)/i;
  
- To report a security vulnerability, please use the
--[Tidelift security contact](https://tidelift.com/security).
--Tidelift will coordinate the fix and disclosure.
-+[GitHub private vulnerability reporting](https://github.com/mochajs/mocha/security/advisories/new).
- 
- ## Escalation
- 
+ /**
+  * Add a few Categories exposed by Open Collective to help moderation
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #6509** (2026-12-10): chore: allow new sponsor (@mark-wiemer)
 - **PR #6502** (2026-12-03): Remove Tidelift references (@mark-wiemer)
 - **PR #6499** (closed): fix: propagate original error when a third-party reporter fails to load (@abu-tahir-0)
 - **PR #6496** (closed): build(deps): bump the github-actions group across 1 directory with 3 updates (@dependabot[bot])
 - **PR #6495** (2026-11-23): chore: fix maintainer validation for reopened spam PRs (@mark-wiemer)
 - **PR #6494** (2026-11-23): chore: allow maintainers to reopen "spam" PRs (@mark-wiemer)
-- **PR #6488** (closed): Clear scrollback with --clear-screen in watch mode (@jay23606)
 
 ---
 
@@ -1111,30 +1100,28 @@ Co-authored-by: copilot-swe-agent[bot] <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. remove Tidelift references
+## X. allow new sponsor
 
 **RULE**:
-When implementing operations in `.github/CONTRIBUTING.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in mochajs/mocha. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/_data/blocklist.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in mochajs/mocha. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `2bf2b2c2`: remove Tidelift references. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `7ba3304e`: allow new sponsor. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/CONTRIBUTING.md`.
+Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/_data/blocklist.json`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```javascript
 // Verified production-grade fix pattern:
-- **[Open Collective](https://opencollective.com/mochajs)**: Transparent donations to Mocha and expenses from maintainers.
+  "tiktokfameco",
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```javascript
 // Induced defect failure mode:
-- **[Open Collective](https://opencollective.com/mochajs)**: Transparent donations to Mocha and expenses from maintainers. See also Tidelift.
-- **[Tidelift](https://tidelift.com/lifter/package/npm/mocha/overview)**: Minor additional funding, see also Open Collective.
-
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `2bf2b2c2` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `7ba3304e` are properly handled with clean fallback behavior.

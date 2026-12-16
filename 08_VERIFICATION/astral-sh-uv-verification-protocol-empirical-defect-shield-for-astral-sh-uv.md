@@ -4,22 +4,22 @@
 {
   "source_repository": "astral-sh/uv",
   "source_url": "https://github.com/astral-sh/uv",
-  "source_version": "1650d94a",
+  "source_version": "c9e586f8",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-14T11:20:45.087Z",
+  "timestamp": "2026-12-16T01:14:33.125Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-astral-sh-uv",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [astral-sh/uv](https://github.com/astral-sh/uv) (Revision: `1650d94a`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-14T11:20:45.087Z`  
+> **Provenance**: Harvested from [astral-sh/uv](https://github.com/astral-sh/uv) (Revision: `c9e586f8`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-16T01:14:33.125Z`  
 > **Learning ID**: `learn-github-astral-sh-uv`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `astral-sh/uv` (Commit: `1650d94a`)
+- **Target Repository**: `astral-sh/uv` (Commit: `c9e586f8`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/astral-sh-uv-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/astral-sh/uv](https://github.com/astral-sh/uv))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-14T11:20:43.060Z  
+> **Harvest Timestamp**: 2026-12-16T01:14:31.367Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: An extremely fast Python package and project manager, written in Rust.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: pyproject.toml, Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 93291 stars
+- **Stars / Engagement**: 93279 stars
 
 ---
 
@@ -1506,11 +1506,13 @@ mod types;
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #23745** (2026-12-13): **Use resolver markers when collecting build dependency hashes**
-  *Symptoms*: ## Summary  On Python 3.15.0rc2, we resolve a build dependency guarded by `python_full_version >= '3.15'` because the resolver compares against 3.15.0. But when we collect hashes from `build-system.requires`, we evaluate the same marker against 3.15.0rc2 and skip the requirement. That lets us install a wheel even when it doesn't match the hash in its URL.  We now use the resolver's marker environment for both steps. The regression test checks that we reject a local wheel with the wrong SHA-256 before running the build backend.
+- **Issue #23776** (2026-12-15): **uv mishandles invalid requirement with two `@` tokens, produces confusing "Distribution not found" instead of parsing error**
+  *Symptoms*: ### Summary  ### Summary When parsing an invalid PEP 508 requirement containing two `@` symbols like:  ``` demo-pkg[full] @ file:///tmp/pkg @ invalid ```  - `pip` correctly reports it as an **invalid requirement parse error**: `Expected end or semicolon (after URL and whitespace)` - `uv` instead treats the trailing `@ invalid` as part of the file URL path, URL-encodes the space and `@`, then fails with `Distribution not found at: file:///.../tmp/pkg%20@%20invalid`.  This is inconsistent behavior: the requirement is syntactically invalid, so uv should emit a parsing error similar to pip rather than trying to resolve a malformed file URL.  ### Reproduction Command:  ```bash uv pip install --dry-run "demo-pkg[full] @ file:///tmp/pkg @ invalid" ```  uv output:  ``` Using Python 3.13.9 environment error: Distribution not found at: file:///W:/projects/research/working/PackDiff/poetrytest/tmp/pkg%20@%20invalid ```  pip reference output:  ``` ERROR: Invalid requirement: 'demo-pkg[full] @ file:///tmp/pkg @ invalid': Expected end or semicolon (after URL and whitespace)     demo-pkg[full] @ file:///tmp/pkg @ invalid                      ~~~~~~~~~~~~~~~~^ ```  ### Expected behavior uv should detect that the requirement string has invalid syntax after the direct URL and raise an invalid-requirement parse error, matching pip’s diagnostic direction, rather than percent-encoding the extra `@ invalid` into the URL and looking for a non-existent distribution.   ### Environment - OS: Windows - 
+  **Post-Mortem & Fix Analysis**:
+  > The difference here is in how uv handles the whitespace, not the second `@`. As you mention, uv treats `file:///tmp/pkg @ invalid` as the path of a package. As far as I can tell this is more permissive than PEP 508, but I don't think we should match pip behavior here. Consider that pip allows: - `file:///tmp/pkg @ invalid` - `./pkg @ invalid` - `demo-pkg @ file:///tmp/pkg%20@%20invalid`  as requirements. It only rejects the spaces in the `demo-pkg @ file:///tmp/pkg @ invalid` case.  I think uv's behavior is intentional, and better here.
 
-- **Issue #23742** (2026-12-13): **Isolate universal tool resolution from build requirements**
-  *Symptoms*: ## Summary  With `tool-install-locks` enabled, `uv tool install` and `uv tool upgrade` resolve a universal lock before installing the tool. We share the in-memory index from that resolution with the resolver for build requirements. The index caches wheel compatibility, so a package that appears in both resolutions can end up in the build environment with a wheel for a different platform.  For example, on Linux x86_64 with Python 3.15, we build `numexpr` from source. It depends on NumPy both at runtime and at build time.  ```sh uv tool install --no-cache --python 3.15 --with numexpr==2.14.2 pycowsay \     --preview-features tool-install-locks -v ```  The universal resolver can pick a macOS wheel to read NumPy's metadata. The problem is that we then reuse that choice when installing NumPy into the isolated Linux build environment. Importing NumPy fails because the wheel contains `_multiarray_umath.cpython-315-darwin.so`.  (We've hit this in both directions before. In #11051, the build resolver ruled out wheels that were valid for the universal project lock, so we split `UniversalState` and `PlatformState`. In #21651, we gave `uv pip compile --universal` a separate index for the same reason. Each command chooses which index to pass to the resolver. When #18937 added universal resolution to `resolve_environment` for tool locks, it kept using the same `PlatformState` for the lock and the build.)  Closes https://github.com/astral-sh/uv/issues/23593.
+- **Issue #23775** (2026-12-14): **Accept a trailing comma in `uv-pep440` version specifiers**
+  *Symptoms*: `uv-pep508` accepts `numpy>=1.19,<2.0,`, as the [dependency specifier grammar](https://packaging.python.org/en/latest/specifications/dependency-specifiers/#grammar) [now allows a trailing comma](https://github.com/python/packaging.python.org/pull/1550).  Allow a single trailing comma in `VersionSpecifiers`, including when followed by whitespace. This lets us parse `Requires-Python: >=3.8,` directly.  #417 added a fixup for trailing commas in inputs like `>=3.8,` and `pyzmq (>=3.6,)`. Keeping the fixup would let `Requires-Python: >=3.8,,` through because the fixup strips one comma and `VersionSpecifiers` accepts the other.  Drop this fixup here. Since it applied to the entire requirement, uv now also rejects a trailing comma after a bare package name (`pyzmq,`) or an environment marker (`pyzmq>=3.6; sys_platform == 'linux',`). #23678 removes the remaining fixups.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1527,622 +1529,413 @@ mod types;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `dac2f1c7` (2026-12-13)
-**Commit Message**: Isolate universal tool resolution from build requirements (#23742)
+### Incident Patch 1: `94b789e0` (2026-12-15)
+**Commit Message**: Use GitHub OIDC for PR security reviews (#23874)
 
-## Summary
+Switch PR security reviews to [github-actions
+2026.12.15.2](https://github.com/astral-sh/github-actions/releases/tag/2026.12.15.2).
+The reviewer authenticates to OpenAI with GitHub OIDC in
+`security-automations`, removing its dependency on `OPENAI_API_KEY`.
 
-With `tool-install-locks` enabled, `uv tool install` and `uv tool
-upgrade` resolve a universal lock before installing the tool. We share
-the in-memory index from that resolution with the resolver for build
-requirements. The index caches wheel compatibility, so a package that
-appears in both resolutions can end up in the build environment with a
-wheel for a different platform.
+CI now passes three named secrets. The shared workflow forwards only the
+two OpenAI IDs to the nested reviewer. The separate publisher uses
+`STS_API_URL` in `automations` to request permission to post findings,
+as authorized in #23873.
 
-For example, on Linux x86_64 with Python 3.15, we build `numexpr` from
-source. It depends on NumPy both at runtime and at build time.
+The reviewer still runs on Depot for same-repository PRs. The
+`uv-sync-dev` setup installs locked development tools from the default
+branch before checking out the PR head. It uses uv’s managed Python
+download metadata and keeps the tools outside the checkout.
 
-```sh
-uv tool install --no-cache --python 3.15 --with numexpr==2.14.2 pycowsay \
-    --preview-features tool-install-locks -v
-```
-
-The universal resolver can pick a macOS wheel to read NumPy's metadata.
-The problem is that we then reuse that choice when installing NumPy into
-the isolated Linux build environment. Importing NumPy fails because the
-wheel contains `_multiarray_umath.cpython-315-darwin.so`.
-
-(We've hit this in both directions before. In #11051, the build resolver
-ruled out wheels that were valid for the universal project lock, so we
-split `UniversalState` and `PlatformState`. In #21651,
-
-**File**: `crates/uv-environment-operations/src/lib.rs` (modified, +8/-1)
+**File**: `.github/workflows/ci.yml` (modified, +7/-11)
 ```diff
-@@ -1709,6 +1709,13 @@ pub async fn resolve_environment(
-         preview,
-     );
- 
-+    // The index caches wheel compatibility. Universal resolution ignores platform tags,
-+    // so keep its index separate from the one used to resolve build requirements.
-+    let resolution_state: &SharedState = match resolution_scope {
-+        EnvironmentResolution::Specific => state,
-+        EnvironmentResolution::Universal => &state.fork(),
-+    };
-+
-     // Resolve the requirements.
-     Ok(uv_resolve_operations::resolve(
-         requirements,
-@@ -1733,7 +1740,7 @@ pub async fn resolve_environment(
-         Conflicts::empty(),
-         &client,
-         &flat_index,
--        state.index(),
-+        resolution_state.index(),
-         &resolve_dispatch,
-         concurrency,
-         options,
-```
-
-**File**: `crates/uv/tests/tool/tool_install.rs` (modified, +37/-0)
-```diff
-@@ -5949,6 +5949,43 @@ fn tool_install_lock_repeated_requirements() {
-     ");
- }
- 
-+/// Packse sdists use Hatchling to build. The universal lock includes the stub Hatchling
-+/// wheel for Python 3.13, but the build on Python 3.12 needs the vendored backend.
-+#[test]
-+fn tool_install_lock_build_requirements_use_host_tags() -> Result<()> {
-+    let index = PackseServer::from_inline_toml(indoc! {r#"
-+        [packages.demo.versions."1.0.0"]
-+        wheel = false
-+        entry_points = ["demo"]
-+        requires = ["hatchling; python_version == '3.13'"]
-+
-+        [packages.hatchling.versions."2.0.0"]
-+        sdist = false
-+        wheel_tags = ["cp313-cp313-any"]
-+    "#})?;
-+    let context = uv_test::test_context!("3.12")
-+        .with_filtered_exe_suffix()
-+        .with_tool_dirs();
-+    let bin_dir = context.temp_dir.child("bin");
-+
-+    uv_snapshot!(context.filters(), context.tool_install()
-+        .arg("demo")
-+        .arg("--index-url")
-+        .arg(index.index_url())
-+        .env(EnvVars::UV_PREVIEW_FEATURES, "tool-install-locks")
-+        .env(EnvVars::PATH, bin_dir.as_os_str()), @"
-+    exit_code: 0 (success)
-+    ----- stderr -----
-+    Resolved 2 packages in [TIME]
-+    Prepared 1 package in [TIME]
-+    Installed 1 package in [TIME]
-+     + demo==1.0.0
-+    Installed 1 executable: demo
-+    ");
-+
-+    Ok(())
-+}
-+
- /// Script overrides must be checked both when creating a tool lock and when reusing it.
- #[test]
- fn tool_install_lock_dynamic_version_scope() -> Result<()> {
+@@ -46,18 +46,14 @@ jobs:
+     if: ${{ github.event_name == 'pull_request' && github.repository == 'astral-sh/uv' && github.event.pull_request.head.repo.full_name == github.repository && needs.plan.outputs.review-security == 'true' }}
+     # N.B. despite setting this, Depot jobs allow cache writes directly through the API
+     cache-mode: read
+-    uses: astral-sh/github-actions/.github/workflows/pull-request-security-review.yml@114670ce49a10b432d3fc6282dd9fcc5cfec6643 # 2026.12.14.0
++    uses: astral-sh/github-actions/.github/workflows/pull-request-security-review.yml@d99aa1437edabb387bac29fdcafc20f53f97d9c4 # 2026.12.15.2
++    secrets:
++      OPENAI_IDENTITY_PROVIDER_ID: ${{ secrets.OPENAI_IDENTITY_PROVIDER_ID }}
++      OPENAI_SERVICE_ACCOUNT_ID: ${{ secrets.OPENAI_SERVICE_ACCOUNT_ID }}
++      STS_API_URL: ${{ secrets.STS_API_URL }}
+     with:
+-      runner: depot-ubuntu-24.04
+-      helper-runner: github-ubuntu-24.04-x86_64-4
+-      # Install Rust tools such as cargo-nextest so the reviewer can test PR code.
+-      # Keep the environment outside the checkout when switching to the PR head.
+-      setup-command: |
+-        export UV_PROJECT_ENVIRONMENT="$RUNNER_TEMP/pull-request-review-tools"
+-        export UV_PYTHON_DOWNLOADS_JSON_URL="$GITHUB_WORKSPACE/crates/uv-python-managed/download-metadata.json"
+-        uv sync --locked --only-dev
+-        echo "$UV_PROJECT_ENVIRONMENT/bin" >> "$GITHUB_PATH"
+-    secrets: inherit
++      setup: uv-sync-dev
++      use-depot: true
+     permissions:
+       contents: read
+       id-token: write
 ```
 
 ---
 
-### Incident Patch 2: `ef693858` (2026-12-13)
-**Commit Message**: Use resolver markers when collecting build dependency hashes (#23745)
+### Incident Patch 2: `ab0d3d14` (2026-12-15)
+**Commit Message**: Update the STS pin for the security review publisher to 2026.12.15.1 (#23872)
 
-## Summary
+[github-actions
+2026.12.15.1](https://github.com/astral-sh/github-actions/releases/tag/2026.12.15.1)
+fixes the [checkout
+failure](https://github.com/astral-sh/github-actions/pull/90) that
+prevented the OIDC security reviewer from starting. Replace the
+`2026.12.15.0` publisher SHA authorized in #23870 before switching CI to
+the new reviewer.
 
-On Python 3.15.0rc2, we resolve a build dependency guarded by
-`python_full_version >= '3.15'` because the resolver compares against
-3.15.0. But when we collect hashes from `build-system.requires`, we
-evaluate the same marker against 3.15.0rc2 and skip the requirement.
-That lets us install a wheel even when it doesn't match the hash in its
-URL.
+The current `2026.12.14.0` publisher stays authorized. The caller, PR
+merge ref, environment and `pull_requests: write` scope are unchanged.
 
-We now use the resolver's marker environment for both steps. The
-regression test checks that we reject a local wheel with the wrong
-SHA-256 before running the build backend.
+Verified with signed STS fixtures that the current and replacement
+publishers are authorized, while the superseded SHA and nested Codex
+workflow are denied.
 
-Co-authored-by: Charlie Marsh <[REDACTED_EMAIL]>
-
-**File**: `crates/uv-dispatch/src/lib.rs` (modified, +3/-1)
+**File**: `.github/secure-token-service.json` (modified, +1/-1)
 ```diff
-@@ -375,8 +375,10 @@ impl BuildContext for BuildDispatch<'_> {
-         let resolver_env = ResolverEnvironment::specific(marker_env);
-         let tags = self.interpreter.tags()?;
- 
-+        // The resolver strips prerelease suffixes from Python version markers. Use the same
-+        // environment here so we collect hashes for the requirements the resolver selects.
-         let active_requirements = requirements.iter().filter(|requirement| {
--            requirement.evaluate_markers(Some(self.interpreter.markers()), &[])
-+            requirement.evaluate_markers(resolver_env.marker_environment(), &[])
-         });
-         let previous_hasher = hash_override;
-         let hasher = match previous_hasher {
-```
-
-**File**: `crates/uv/tests/build/build.rs` (modified, +50/-0)
-```diff
-@@ -2169,6 +2169,56 @@ fn build_sha() -> Result<()> {
-     Ok(())
- }
- 
-+/// The resolver treats a Python prerelease as its final release when evaluating markers.
-+/// A build requirement selected this way must still have its URL hash checked.
-+#[test]
-+fn build_requirement_hash_on_prerelease_python() -> Result<()> {
-+    let context = uv_test::test_context!("3.12");
-+    fs_err::write(
-+        context.site_packages().join("sitecustomize.py"),
-+        indoc! {r#"
-+            import platform
-+            platform.python_version = lambda: "3.12.99rc1"
-+        "#},
-+    )?;
-+
-+    let wheel = context
-+        .workspace_root
-+        .join("test/links/ok-2.0.0-py3-none-any.whl");
-+    let wheel_url = SafeUrl::from_file_path(&wheel).map_err(|()| anyhow!("invalid wheel path"))?;
-+    context.temp_dir.child("pyproject.toml").write_str(&formatdoc! {r#"
-+        [project]
-+        name = "project"
-+        version = "0.1.0"
-+
-+        [build-system]
-+        requires = ["ok @ {wheel_url}#sha256=0000000000000000000000000000000000000000000000000000000000000000 ; python_full_version == '3.12.99'"]
-+        build-backend = "backend"
-+    "#})?;
-+
-+    uv_snapshot!(context.filters(), context.build()
-+        .arg("--wheel")
-+        .arg("--offline")
-+        .arg("--no-cache")
-+        .arg("--python")
-+        .arg(context.interpreter()), @"
-+    exit_code: 1 (failure)
-+    ----- stderr -----
-+    Building wheel...
-+    error: Failed to build `[TEMP_DIR]/`
-+      cause: Failed to install requirements from `build-system.requires`
-+      cause: Failed to read `ok @ file://[WORKSPACE]/test/links/ok-2.0.0-py3-none-any.whl#sha256=0000000000000000000000000000000000000000000000000000000000000000`
-+      cause: Hash mismatch for `ok @ file://[WORKSPACE]/test/links/ok-2.0.0-py3-none-any.whl#sha256=0000000000000000000000000000000000000000000000000000000000000000`
-+
-+             Expected:
-+               sha256:0000000000000000000000000000000000000000000000000000000000000000
-+
-+             Computed:
-+               sha256:8163cd4f0477f8e93b856ac6a517fe5fa0f29339291fe2807d5376df685f6697
-+    ");
-+    Ok(())
-+}
-+
- #[tokio::test]
- async fn build_transitive_url_build_requirement_hashes() -> Result<()> {
-     let context = uv_test::test_context!("3.12").with_filter((r"\\\.", ""));
+@@ -167,7 +167,7 @@
+       "environment": "automations",
+       "caller_ref": "refs/pull/*/merge",
+       "caller_workflow": "ci.yml",
+-      "reusable_workflow": "astral-sh/github-actions/.github/workflows/pull-request-security-review.yml@7ebf27fe92753f468bde4f8631d1f79e69b3f8fc",
++      "reusable_workflow": "astral-sh/github-actions/.github/workflows/pull-request-security-review.yml@b04dd644a85613e279989db1082e00860ec2598c",
+       "on": ["pull_request"],
+       "permissions": { "pull_requests": "write" },
+       "target": "uv"
 ```
 
 ---
 
-### Incident Patch 3: `1650d94a` (2026-12-14)
-**Commit Message**: Fix reversed `~=` comparisons in version markers (#23741)
+### Incident Patch 3: `3f1a6f1f` (2026-12-15)
+**Commit Message**: Authenticate the bug-fix job with OpenAI OIDC (#23857)
 
 ## Summary
 
-We currently rewrite `'3.12.99' ~= python_full_version` as
-`python_full_version ~= '3.12.99'`. On Python 3.12.15, that causes us to
-skip `six` here, even though `3.12.99` satisfies `~=3.12.15`.
+Migrate the Codex job in `fix-bug.yml` to OpenAI OIDC, following #23851.
 
-```sh
-uv pip install --dry-run "six ; '3.12.99' ~= python_full_version"
+Codex needs `id-token: write` to authenticate to OpenAI. Granting it
+inline would let the job request the [STS permissions used to publish
+stacked fixes and update issue context in
+uv-dev](https://github.com/astral-sh/uv/blob/65961fac5eda273b5e1bebf2ab1c6b74c5334e7c/.github/secure-token-service.json#L114-L122).
+STS checks both the caller and the workflow defining the job. Keeping
+`publish` and `context` in `fix-bug.yml` preserves their grants while
+giving Codex a separate workflow identity.
+
+1. Extract `fix` into `codex-fix-bug.yml` with API key authentication
+intact. Pass the required secrets explicitly through both calls.
+2. Enable OIDC for the extracted job. Clear runner credentials before
+processing changes, reject embedded repositories in a fresh Git index as
+in #23856, and check the README outside the writable directory before
+upload.
+
+The STS policy, publishing jobs, session resume arguments, model, effort
+and permission profile are unchanged.
+
+## Test Plan
+
+- Checked both commits against the original workflow, including all
+eight inpu
+
+**File**: `.github/workflows/codex-fix-bug.yml` (added, +482/-0)
+```diff
+@@ -0,0 +1,482 @@
++# Keep Codex in a separate workflow so it cannot get write access to uv-dev through STS.
++on:
++  workflow_call:
++    secrets:
++      OPENAI_IDENTITY_PROVIDER_ID:
++        required: true
++      OPENAI_SERVICE_ACCOUNT_ID:
++        required: true
++    inputs:
++      issue:
++        type: string
++        required: true
++      issue-number:
++        type: string
++        required: true
++      reproduction-result:
++        type: string
++        required: true
++      reproduction-thread-artifact-id:
++        type: string
++        required: true
++      parent-pull-request:
++        type: string
++        required: true
++      parent-head-ref:
++        type: string
++        required: true
++      parent-head-sha:
++        type: string
++        required: true
++      runner:
++        type: string
++        required: true
++    outputs:
++      bundle-artifact-id:
++        value: ${{ jobs.fix.outputs.bundle-artifact-id }}
++      context-artifact-id:
++        value: ${{ jobs.fix.outputs.context-artifact-id }}
++      context-sha:
++        value: ${{ jobs.fix.outputs.context-sha }}
++      created:
++        value: ${{ jobs.fix.outputs.created }}
++      existing-head:
++        value: ${{ jobs.fix.outputs.existing-head }}
++      parent-head-sha:
++        value: ${{ jobs.fix.outputs.parent-head-sha }}
++      publish:
++        value: ${{ jobs.fix.outputs.publish }}
++      pull-request-title:
++        value: ${{ jobs.fix.outputs.pull-request-title }}
++      result:
++        value: ${{ jobs.fix.outputs.result }}
++
++permissions: {}
++
++env:
++  UV_LOCKED: 1
++
++jobs:
++  fix:
++    runs-on: ${{ inputs.runner }}
++    environment:
++      name: automations
++      deployment: false
++    timeout-minutes: 60
++    permissions:
++      actions: read
++      contents: read
++      id-token: write # Authenticate Codex to OpenAI via OIDC.
++      issues: read
++    outputs:
++      bundle-artifact-id: ${{ steps.upload-fix.outputs.artifact-id }}
++      context-artifact-id: ${{ steps.upload-context.outputs.artifact-id }}
++      context-sha: ${{ steps.issue-context.outputs.head-sha }}
++      created: ${{ steps.commit-fix.outputs.created }}
++      existing-head: ${{ steps.prepare.outputs.existing-head }}
++      parent-head-sha: ${{ steps.prepare.outputs.parent-head-sha }}
++      publish: ${{ steps.commit-fix.outputs.publish }}
++      pull-request-title: ${{ steps.commit-fix.outputs.pull-request-title }}
++      result: ${{ steps.commit-fix.outputs.result }}
++    steps:
++      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
++        with:
++          fetch-depth: 0
++          persist-credentials: false
++
++      - uses: $/.github/actions/setup-uv-toolchain
++        with:
++          group: jaq
++
++      - name: "Load issue context"
++        id: issue-context
++        uses: $/.github/actions/load-issue-context
++        with:
++          issue-number: ${{ inputs.issue-number }}
++          path: ${{ runner.temp }}/fix-bug/issue-context
++
++      - name: "Load reproduction Codex thread"
++        id: reproduction-thread
++        uses: $/.github/actions/load-codex-thread
++        with:
++          repository: ${{ github.repository }}
++          run-id: ${{ github.run_id }}
++          artifact-id: ${{ inputs.reproduction-thread-artifact-id }}
++          github-token: ${{ github.token }}
++          path: ${{ runner.temp }}/codex-home/sessions
++
++      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
++        with:
++          save-if: false
++
++      - name: "Install required Python versions"
++        env:
++          UV_PYTHON_DOWNLOADS_JSON_URL: crates/uv-python-managed/download-metadata.json
++        run: uv python install
++
++      - name: "Prepare trusted bug-fix context"
++        id: prepare
++        env:
++          GH_TOKEN: ${{ github.token }}
++          ISSUE: ${{ inputs.issue }}
++          ISSUE_NUMBER: ${{ inputs.issue-number }}
++          PARENT_HEAD_REF: ${{ inputs.parent-head-ref }}
++          PARENT_HEAD_SHA: ${{ inputs.parent-head-sha }}
++          PARENT_PULL_REQUEST: ${{ inputs.parent-pull-request }}
++          REPRODUCTION_RESULT: ${{ inputs.reproduction-result }}
++        run: |
++          mkdir -p "$RUNNER_TEMP/codex-home"
++          cp agents/codex/config.toml "$RUNNER_TEMP/codex-home/config.toml"
++          cp agents/prompts/fix-reproduced-bug.md "$RUNNER_TEMP/fix-reproduced-bug.md"
++          cp agents/schemas/fix-reproduced-bug.json "$RUNNER_TEMP/fix-reproduced-bug.json"
++
++          gh issue view "$ISSUE" \
++            --repo "$GITHUB_REPOSITORY" \
++            --json number,title,body,author \
++            > "$RUNNER_TEMP/issue-triage-event.json"
++          printf '%s\n' "$REPRODUCTION_RESULT" > "$RUNNER_TEMP/bug-reproduction-result.json"
++
++          issue_number="$(jaq --raw-output '.number' "$RUNNER_TEMP/issue-triage-event.json")"
++          if ! [[ "$ISSUE_NUMBER" =~ ^[1-9][0-9]*$ ]] ||
++            [ "$issue_number" != "$ISSUE_NUMBER" ] ||
++            [ "$PARENT_HEAD_REF" !
 ```
 
-We now expand the reversed comparison into `python_full_version >=
-'3.12' and python_full_version <= '3.12.99'` during parsing. The
-interpreter supplies the specifier, so all but its last release segment
-must match. For `python_version`, only the major version has to match.
-
-We use the same release-only bounds as other version markers. For
-example, `'3.14.0rc2' ~= python_full_version` has the same bounds as
-`'3.14.0' ~= python_full_version`. This can differ from pip when
-prerelease or post-release ordering matters.
-
-Closes https://github.com/astral-sh/uv/issues/23603.
-
----------
-
-Co-authored-by: Charlie Marsh <[REDACTED_EMAIL]>
-
-**File**: `crates/uv-pep508/src/marker/algebra.rs` (modified, +21/-18)
+**File**: `.github/workflows/fix-bug.yml` (modified, +21/-394)
 ```diff
-@@ -1938,12 +1938,15 @@ mod tests {
-     use uv_pep440::{Version, VersionSpecifier};
+@@ -3,6 +3,13 @@ name: "fix-bug"
  
-     use super::{INTERNER, Interner, NodeId};
--    use crate::{MarkerExpression, MarkerValueVersion};
-+    use crate::{
-+        ExtraOperator, MarkerExpression, MarkerTree, MarkerValueExtra, MarkerValueVersion,
-+    };
- 
-     fn expr(s: &str) -> NodeId {
--        INTERNER
--            .lock()
--            .expression(MarkerExpression::from_str(s).unwrap().unwrap())
-+        MarkerTree::parse_single(s)
-+            .expect("valid marker")
-+            .expect("marker was ignored")
-+            .0
-     }
- 
-     #[test]
-@@ -1979,16 +1982,14 @@ mod tests {
-     fn conjunction_cache_is_commutative() {
-         let interner = Interner::default();
-         let mut guard = interner.lock();
--        let left = guard.expression(
--            MarkerExpression::from_str("python_version >= '3.10'")
--                .expect("valid marker expression")
--                .expect("valid marker expression"),
--        );
--        let right = guard.expression(
--            MarkerExpression::from_str("extra == 'test'")
--                .expect("valid marker expression")
--                .expect("valid marker expression"),
--        );
-+        let left = guard.expression(MarkerExpression::Version {
-+            key: MarkerValueVersion::PythonVersion,
-+            specifier: VersionSpecifier::greater_than_equal_version(Version::new([3, 10])),
-+        });
-+        let right = guard.expression(MarkerExpression::Extra {
-+            name: MarkerValueExtra::Extra("test".parse().expect("valid extra name")),
-+            operator: ExtraOperator::Equal,
-+        });
-         let result = guard.and(left, right);
-         let entries = guard.state.cache.len();
-         assert_eq!(guard.and(right, left).0, result.0);
-@@ -2078,18 +2079,20 @@ mod tests {
-     fn python_version_marker_u64_max() {
-         // The parse error is converted to a warning and the condition is ignored.
-         assert_eq!(
--            MarkerExpression::from_str("python_version > '3.18446744073709551615'").unwrap(),
-+            MarkerTree::parse_single("python_version > '3.18446744073709551615'")
-+                .expect("valid marker"),
-             None,
-         );
-         assert_eq!(
--            MarkerExpression::from_str("python_version <= '3.18446744073709551615'").unwrap(),
-+            MarkerTree::parse_single("python_version <= '3.18446744073709551615'")
-+                .expect("valid marker"),
-             None,
-         );
- 
-         // `u64::MAX - 1` accepted
-         assert!(
--            MarkerExpression::from_str("python_version > '3.18446744073709551614'")
--                .unwrap()
-+            MarkerTree::parse_single("python_version > '3.18446744073709551614'")
-+                .expect("valid marker")
-                 .is_some()
-         );
-     }
+ on:
+   workflow_call:
++    secrets:
++      OPENAI_IDENTITY_PROVIDER_ID:
++        required: true
++      OPENAI_SERVICE_ACCOUNT_ID:
++        required: true
++      STS_API_URL:
++        required: true
+     inputs:
+       issue:
+         description: "An issue URL or number"
+@@ -53,404 +60,24 @@ env:
+ jobs:
+   fix:
+     if: github.repository == 'astral-sh/uv'
+-    runs-on: ${{ inputs.runner }}
+-    environment:
+-      name: automations
+-      deployment: false
+-    timeout-minutes: 60
+     permissions:
+       actions: read
+       contents: read
++      id-token: write # Authenticate Codex to OpenAI via OIDC.
+       issues: read
+-    outputs:
+-      bundle-artifact-id: ${{ steps.upload-fix.outputs.artifact-id }}
+-      context-artifact-id: ${{ steps.upload-context.outputs.artifact-id }}
+-      context-sha: ${{ steps.issue-context.outputs.head-sha }}
+-      created: ${{ steps.commit-fix.outputs.created }}
+-      existing-head: ${{ steps.prepare.outputs.existing-head }}
+-      parent-head-sha: ${{ steps.prepare.outputs.parent-head-sha }}
+-      publish: ${{ steps.commit-fix.outputs.publish }}
+-      pull-request-title: ${{ steps.commit-fix.outputs.pull-request-title }}
+-      result: ${{ steps.commit-fix.outputs.result }}
+-    steps:
+-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+-        with:
+-          fetch-depth: 0
+-          persist-credentials: false
+-
+-      - uses: $/.github/actions/setup-uv-toolchain
+-        with:
+-          group: jaq
+-
+-      - name: "Load issue context"
+-        id: issue-context
+-        uses: $/.github/actions/load-issue-context
+-        with:
+-          issue-number: ${{ inputs.issue-number }}
+-          path: ${{ runner.temp }}/fix-bug/issue-context
+-
+-      - name: "Load reproduction Codex thread"
+-        id: reproduction-thread
+-        uses: $/.github/actions/load-codex-thread
+-        with:
+-          repository: ${{ github.repository }}
+-          run-id: ${{ github.run_id }}
+-          artifact-id: ${{ inputs.reproduction-thread-artifact-id }}
+-          github-token: ${{ github.token }}
+-          path: ${{ runner.temp }}/codex-home/sessions
+-
+-      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+-        with:
+-          save-if: false
+-
+-      - name: "Install required Python versions"
+-        env:
+-          UV_PYTHON_DOWNLOADS_JSON_URL: crates/uv-python-managed/download-metadata.json
+-        run: uv python install
+-
+-      - name: "Prepare trusted bug-fix context"
+-        id: prepare
+-        env:
+-          GH_TOKEN: ${{ github.token }}
+-          ISSUE: ${{ inputs.issue }}
+-          ISSUE_NUMBER: ${{ inputs.issue-number }}
+-          PARENT_HEAD_REF: ${{ inputs.parent-head-ref }}
+-          PARENT_HEAD_SHA: ${{ inputs.parent-head-sha }}
+-          PARENT_PULL_REQUEST: ${{ inputs.parent-pull-request }}
+-          REPRODUCTION_RESULT: ${{ inputs.reproduction-result }}
+-        run: |
+-          mkdir -p "$RUNNER_TEMP/codex-home"
+-          cp agents/codex/config.toml "$RUNNER_TEMP/codex-home/config.toml"
+-          cp agents/prompts/fix-reproduced-bug.md "$RUNNER_TEMP/fix-reproduced-bug.md"
+-          cp agents/schemas/fix-reproduced-bug.json "$RUNNER_TEMP/fix-reproduced-bug.json"
+-
+-          gh issue view "$ISSUE" \
+-            --repo "$GITHUB_REPOSITORY" \
+-            --json number,title,body,author \
+-            > "$RUNNER_TEMP/issue-triage-event.json"
+-          printf '%s\n' "$REPRODUCTION_RESULT" > "$RUNNER_TEMP/bug-reproduction-result.json"
+-
+-          issue_number="$(jaq --raw-output '.number' "$RUNNER_TEMP/issue-triage-event.json")"
+-          if ! [[ "$ISSUE_NUMBER" =~ ^[1-9][0-9]*$ ]] ||
+-            [ "$issue_number" != "$ISSUE_NUMBER" ] ||
+-            [ "$PARENT_HEAD_REF" != "automations/reproduce-bug/$issue_number" ] ||
+-            ! [[ "$PARENT_HEAD_SHA" =~ ^[0-9a-f]{40}$ ]] ||
+-            ! [[ "$PARENT_PULL_REQUEST" =~ ^https://github\.com/astral-sh/uv-dev/pull/[1-9][0-9]*$ ]]; then
+-            echo "The regression-test pull request context is invalid." >&2
+-            exit 1
+-          fi
+-
+-          pull_request_number="${PARENT_PULL_REQUEST##*/}"
+-          gh api "repos/astral-sh/uv-dev/pulls/$pull_request_number" \
+-            > "$RUNNER_TEMP/bug-regression-pull-request.json"
+-          if ! jaq --exit-status \
+-            --arg head_ref "$PARENT_HEAD_REF" '
+-              (.state == "open" or .state == "closed")
+-              and .base.ref == "main"
+-              and .base.repo.full_name == "astral-sh/uv-dev"
+-              and .head.repo.full_name == "astral-sh/uv-dev"
+-              and .head.ref == $head_ref
+-              and (.head.sha | test("^[0-9a-f]{40}$"))
+-            ' "$RUNNER_TEMP/bug-regression-pull-request.json" > /dev/null; then
+-            echo "The regression-test pull request no longer matches its verified branch." >&2
+-            exit 1
+-          fi
+-          expected_parent_head_sha="$PARENT_HEAD_SHA"
+-
 ```
 
-**File**: `crates/uv-pep508/src/marker/parse.rs` (modified, +46/-19)
+**File**: `.github/workflows/issue-triage.yml` (modified, +4/-1)
 ```diff
-@@ -196,11 +196,11 @@ fn parse_marker_value<T: Pep508Url>(
- /// ```text
- /// marker_var:l marker_op:o marker_var:r
- /// ```
--pub(crate) fn parse_marker_key_op_value<T: Pep508Url>(
-+pub(super) fn parse_marker_key_op_value<T: Pep508Url>(
-     cursor: &mut Cursor,
-     context: MarkerContext,
-     reporter: &mut impl Reporter,
--) -> Result<Option<MarkerExpression>, Pep508Error<T>> {
-+) -> Result<Option<MarkerTree>, Pep508Error<T>> {
-     cursor.eat_whitespace();
-     let start = cursor.pos();
-     let l_value = parse_marker_value(cursor, context, reporter)?;
-@@ -262,13 +262,8 @@ pub(crate) fn parse_marker_key_op_value<T: Pep508Url>(
-                 return Ok(None);
-             };
- 
--            // Check for `in` and `not in` expressions
--            if let Some(expr) = parse_version_in_expr(key, operator, &value, reporter) {
--                return Ok(Some(expr));
--            }
--
--            // Otherwise, it's a normal version expression
--            parse_version_expr(key, operator, &value, reporter)
-+            parse_version_in_expr(key, operator, &value, reporter)
-+                .or_else(|| parse_version_expr(key, operator, &value, reporter))
-         }
-         // The only sound choice for this is `<env key> <op> <string>`
-         MarkerValue::MarkerEnvString(key) => {
-@@ -341,7 +336,9 @@ pub(crate) fn parse_marker_key_op_value<T: Pep508Url>(
-             match r_value {
-                 // The only sound choice for this is `<quoted PEP 440 version> <version op>` <version key>
-                 MarkerValue::MarkerEnvVersion(key) => {
--                    parse_inverted_version_expr(&l_string, operator, key, reporter)
-+                    return Ok(parse_inverted_version_expr(
-+                        &l_string, operator, key, reporter,
-+                    ));
-                 }
-                 // '...' == <env key>
-                 MarkerValue::MarkerEnvString(key) => {
-@@ -477,7 +474,7 @@ pub(crate) fn parse_marker_key_op_value<T: Pep508Url>(
-         }
-     };
- 
--    Ok(expr)
-+    Ok(expr.map(MarkerTree::expression))
- }
- 
- /// Creates an instance of [`MarkerExpression::VersionIn`] with the given values.
-@@ -596,19 +593,16 @@ fn parse_version_expr(
-     Some(MarkerExpression::Version { key, specifier })
- }
- 
--/// Creates an instance of [`MarkerExpression::Version`] from an inverted expression.
-+/// Parses a version comparison with the version key on the right.
- ///
- /// Reports a warning on failure, and returns `None`.
- fn parse_inverted_version_expr(
-     value: &str,
-     marker_operator: MarkerOperator,
-     key: MarkerValueVersion,
-     reporter: &mut impl Reporter,
--) -> Option<MarkerExpression> {
--    // Invert the operator to normalize the expression order.
--    let marker_operator = marker_operator.invert();
--
--    // Not star allowed here, `'3.*' == python_version` is not a valid PEP 440 comparison.
-+) -> Option<MarkerTree> {
-+    // The left operand is a version, so it cannot contain a wildcard.
-     let version = match value.parse::<Version>() {
-         Ok(version) => version,
-         Err(err) => {
-@@ -624,6 +618,36 @@ fn parse_inverted_version_expr(
-         }
-     };
- 
-+    // In `'3.12.99' ~= python_full_version`, the interpreter supplies the specifier.
-+    // All but its last release segment must match the candidate. The number of
-+    // segments in `implementation_version` depends on the interpreter.
-+    let prefix_len = match key {
-+        MarkerValueVersion::PythonVersion => Some(1),
-+        MarkerValueVersion::PythonFullVersion => Some(2),
-+        MarkerValueVersion::ImplementationVersion => None,
-+    };
-+    if marker_operator == MarkerOperator::TildeEqual
-+        && let Some(prefix_len) = prefix_len
-+    {
-+        // Python versions have no epoch, and compatible releases must share an epoch.
-+        if version.epoch() != 0 {
-+            return Some(MarkerTree::FALSE);
-+        }
-+
-+        // For example, 3.12 <= python_full_version <= 3.12.99.
-+        let prefix = Version::new(version.release().iter().take(prefix_len));
-+        let lower = MarkerTree::expression(MarkerExpression::Version {
-+            key,
-+            specifier: VersionSpecifier::greater_than_equal_version(prefix),
-+        });
-+        let upper = MarkerTree::expression(MarkerExpression::Version {
-+            key,
-+            specifier: VersionSpecifier::less_than_equal_version(version.only_release()),
-+        });
-+        return Some(lower.and(upper));
-+    }
-+
-+    let marker_operator = marker_operator.invert();
-     let Some(operator) = marker_operator.to_pep440_operator() else {
-         reporter.report(
-             MarkerWarningKind::Pep440Error,
-@@ -647,7 +671,10 @@ fn parse_inverted_version_expr(
-         }
-     };
- 
--    Some(MarkerExpression::Version { key, specifier })
-+    Some(MarkerTree::expression(MarkerExpression::Version {
-+        key,
-+        specifier,
-+    }))
- }
- 
- /// Creates an instance of [`MarkerExpression::Extra`] with the given values, falling back to
-@@ -696
-```
-
-**File**: `crates/uv-pep508/src/marker/tree.rs` (modified, +47/-43)
-```diff
-@@ -619,40 +619,6 @@ impl Display for ContainerOperator {
- }
- 
- impl MarkerExpression {
--    /// Parse a [`MarkerExpression`] from a string with the given reporter.
--    #[cfg(test)]
--    fn parse_reporter(s: &str, reporter: &mut impl Reporter) -> Result<Option<Self>, Pep508Error> {
--        let mut chars = Cursor::new(s);
--        let expression = parse::parse_marker_key_op_value(
--            &mut chars,
--            parse::MarkerContext::Dependency,
--            reporter,
--        )?;
--        chars.eat_whitespace();
--        if let Some((pos, unexpected)) = chars.next() {
--            let input = chars.to_string();
--            return Err(Pep508Error {
--                message: Pep508ErrorSource::String(format!(
--                    "Unexpected character '{unexpected}', expected end of input"
--                )),
--                start: pos,
--                len: input.len() - pos,
--                input,
--            });
--        }
--
--        Ok(expression)
--    }
--
--    /// Parse a [`MarkerExpression`] from a string.
--    ///
--    /// Returns `None` if the expression consists entirely of meaningless expressions
--    /// that are ignored, such as `os_name ~= 'foo'`.
--    #[cfg(test)]
--    pub(crate) fn from_str(s: &str) -> Result<Option<Self>, Pep508Error> {
--        Self::parse_reporter(s, &mut TracingReporter)
--    }
--
-     /// Return the kind of this marker expression.
-     pub(crate) fn kind(&self) -> MarkerExpressionKind {
-         match self {
-@@ -787,6 +753,31 @@ impl FromStr for MarkerTree {
- }
- 
- impl MarkerTree {
-+    /// Parse a single comparison, returning `None` if it was ignored.
-+    #[cfg(test)]
-+    pub(super) fn parse_single(s: &str) -> Result<Option<Self>, Pep508Error> {
-+        let mut chars = Cursor::new(s);
-+        let marker = parse::parse_marker_key_op_value(
-+            &mut chars,
-+            parse::MarkerContext::Dependency,
-+            &mut TracingReporter,
-+        )?;
-+        chars.eat_whitespace();
-+        if let Some((pos, unexpected)) = chars.next() {
-+            let input = chars.to_string();
-+            return Err(Pep508Error {
-+                message: Pep508ErrorSource::String(format!(
-+                    "Unexpected character '{unexpected}', expected end of input"
-+                )),
-+                start: pos,
-+                len: input.len() - pos,
-+                input,
-+            });
-+        }
-+
-+        Ok(marker)
-+    }
-+
-     /// Finish a diagram operation by choosing a single representation on valid platforms.
-     fn from_operation(operation: impl FnOnce(&mut InternerGuard<'_>) -> NodeId) -> Self {
-         let mut interner = INTERNER.lock();
-@@ -3171,14 +3162,12 @@ mod test {
-     #[test]
-     fn test_marker_expression() {
-         assert_eq!(
--            MarkerExpression::from_str(r#"os_name == "nt""#)
--                .unwrap()
--                .unwrap(),
--            MarkerExpression::String {
-+            MarkerTree::parse_single(r#"os_name == "nt""#).expect("valid marker"),
-+            Some(MarkerTree::expression(MarkerExpression::String {
-                 key: MarkerValueString::OsName,
-                 operator: MarkerOperator::Equal,
--                value: arcstr::literal!("nt")
--            }
-+                value: arcstr::literal!("nt"),
-+            }))
-         );
-     }
- 
-@@ -3198,7 +3187,7 @@ mod test {
- 
-     #[test]
-     fn test_marker_expression_to_long() {
--        let err = MarkerExpression::from_str(r#"os_name == "nt" and python_version >= "3.8""#)
-+        let err = MarkerTree::parse_single(r#"os_name == "nt" and python_version >= "3.8""#)
-             .unwrap_err()
-             .to_string();
-         assert_snapshot!(
-@@ -3213,7 +3202,7 @@ mod test {
- 
-     #[test]
-     fn test_marker_expression_non_ascii_trailing() {
--        let err = MarkerExpression::from_str(r#"os_name == "nt" αx"#)
-+        let err = MarkerTree::parse_single(r#"os_name == "nt" αx"#)
-             .unwrap_err()
-             .to_string();
-         assert_snapshot!(
-@@ -3702,6 +3691,21 @@ mod test {
-         );
-     }
- 
-+    #[test]
-+    fn test_inverted_tilde_equal_normalization() {
-+        // A single release segment is valid on the candidate side of `~=`.
-+        assert_eq!(m("'3' ~= python_version"), m("python_version == '3.0'"));
-+        assert_eq!(
-+            m("'3.12.99' ~= python_full_version"),
-+            m("python_full_version >= '3.12' and python_full_version <= '3.12.99'")
-+        );
-+        assert_eq!(
-+            m("'3.9' ~= python_version"),
-+            m("python_full_version >= '3' and python_full_version < '3.10'")
-+        );
-+        assert!(m("'1!3.12.99' ~= python_full_version").is_false());
-+    }
-+
-     /// This tests marker implication.
-     ///
-     /// Specifically, these test cases come from a [bug] where `foo` and `bar`
-@@ -3785,7 +3789,7 @@ mod test {
-         );
-         assert_eq!(
-             m("'3.6' ~= python_version").negate(),
--            m("python_version < '3.6' or python_version != '3.*'")
-+  
-```
-
-**File**: `crates/uv/tests/pip_install/pip_install.rs` (modified, +23/-0)
-```diff
-@@ -7141,6 +7141,29 @@ fn path_changes_with_same_name() -> Result<()> {
-     Ok(())
- }
- 
-+/// In a reversed compatible release comparison, Python 3.12.15 supplies
-+/// `~=3.12.15` for the full version and `~=3.12` for the short version.
-+#[test]
-+fn reversed_compatible_release_markers() {
-+    let context = uv_test::test_context!("3.12");
-+
-+    uv_snapshot!(context.filters(), context.pip_install()
-+        .arg("--python-version=3.12.15")
-+        .arg("--no-index")
-+        .arg("--find-links")
-+        .arg(context.workspace_root.join("test/links"))
-+        .arg("ok==1.0.0 ; '3.9' ~= python_full_version")
-+        .arg("ok==1.0.0 ; '3.9' ~= python_version")
-+        .arg("ok==2.0.0 ; '3.12.99' ~= python_full_version"), @"
-+    exit_code: 0 (success)
-+    ----- stderr -----
-+    Resolved 1 package in [TIME]
-+    Prepared 1 package in [TIME]
-+    Installed 1 package in [TIME]
-+     + ok==2.0.0
-+    ");
-+}
-+
- /// Ignore a URL dependency with a non-matching marker.
- #[test]
- fn editable_url_with_marker() -> Result<()> {
+@@ -240,4 +240,7 @@ jobs:
+       parent-head-ref: ${{ needs.reproduce-bug.outputs.head-ref }}
+       parent-head-sha: ${{ needs.reproduce-bug.outputs.head-sha }}
+       runner: ${{ github.repository_owner == 'astral-sh' && 'github-ubuntu-24.04-x86_64-4' || 'ubuntu-latest' }}
+-    secrets: inherit
++    secrets:
++      OPENAI_IDENTITY_PROVIDER_ID: ${{ secrets.OPENAI_IDENTITY_PROVIDER_ID }}
++      OPENAI_SERVICE_ACCOUNT_ID: ${{ secrets.OPENAI_SERVICE_ACCOUNT_ID }}
++      STS_API_URL: ${{ secrets.STS_API_URL }}
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #23745** (2026-12-13): Use resolver markers when collecting build dependency hashes (@charliermarsh)
-- **PR #23744** (closed): Fork when a conditional dependency forces a pre-release (@charliermarsh)
-- **PR #23743** (closed): Restrict yanked files to the resolver forks that pin them (@charliermarsh)
-- **PR #23742** (2026-12-13): Isolate universal tool resolution from build requirements (@charliermarsh)
-- **PR #23741** (2026-12-14): Fix reversed `~=` comparisons in version markers (@charliermarsh)
-- **PR #23740** (closed): Defer building the HTTP client for pinned Ruff versions in `uv format` (@charliermarsh)
+- **PR #23891** (2026-12-16): Clarify when `uv add` and `uv remove` reparse edited metadata (@astral-automations-bot[bot])
+- **PR #23890** (2026-12-16): Correct the references to post-releases in `parse_dev` (@astral-automations-bot[bot])
+- **PR #23889** (2026-12-16): Explain why Windows discovery defers patch matching (@astral-automations-bot[bot])
+- **PR #23887** (2026-12-16): Normalize Windows timestamps in settings snapshots (@astral-automations-bot[bot])
+- **PR #23883** (2026-12-15): Sync latest Python releases, CPython 3.16.0a3 (@astral-automations-bot[bot])
+- **PR #23882** (2026-12-15): Use Daybreak Blue for PR security reviews (@ewdurbin)
 
 ---
 
@@ -2162,38 +1955,47 @@ Co-authored-by: Charlie Marsh <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Isolate universal tool resolution from build requirements
+## X. Use GitHub OIDC for PR security reviews
 
 **RULE**:
-When implementing operations in `crates/uv-environment-operations/src/lib.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in astral-sh/uv. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/ci.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in astral-sh/uv. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `dac2f1c7`: Isolate universal tool resolution from build requirements. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `94b789e0`: Use GitHub OIDC for PR security reviews. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/uv-environment-operations/src/lib.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/ci.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    // The index caches wheel compatibility. Universal resolution ignores platform tags,
-    // so keep its index separate from the one used to resolve build requirements.
-    let resolution_state: &SharedState = match resolution_scope {
-        EnvironmentResolution::Specific => state,
-        EnvironmentResolution::Universal => &state.fork(),
-    };
-
-        resolution_state.index(),
+    uses: astral-sh/github-actions/.github/workflows/pull-request-security-review.yml@d99aa1437edabb387bac29fdcafc20f53f97d9c4 # 2026.12.15.2
+    secrets:
+      OPENAI_IDENTITY_PROVIDER_ID: ${{ secrets.OPENAI_IDENTITY_PROVIDER_ID }}
+      OPENAI_SERVICE_ACCOUNT_ID: ${{ secrets.OPENAI_SERVICE_ACCOUNT_ID }}
+      STS_API_URL: ${{ secrets.STS_API_URL }}
+      setup: uv-sync-dev
+      use-depot: true
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-        state.index(),
+    uses: astral-sh/github-actions/.github/workflows/pull-request-security-review.yml@114670ce49a10b432d3fc6282dd9fcc5cfec6643 # 2026.12.14.0
+      runner: depot-ubuntu-24.04
+      helper-runner: github-ubuntu-24.04-x86_64-4
+      # Install Rust tools such as cargo-nextest so the reviewer can test PR code.
+      # Keep the environment outside the checkout when switching to the PR head.
+      setup-command: |
+        export UV_PROJECT_ENVIRONMENT="$RUNNER_TEMP/pull-request-review-tools"
+        export UV_PYTHON_DOWNLOADS_JSON_URL="$GITHUB_WORKSPACE/crates/uv-python-managed/download-metadata.json"
+        uv sync --locked --only-dev
+        echo "$UV_PROJECT_ENVIRONMENT/bin" >> "$GITHUB_PATH"
+    secrets: inherit
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `dac2f1c7` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `94b789e0` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

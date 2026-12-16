@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-16T01:03:11.614Z",
+  "last_updated": "2026-12-16T01:14:55.366Z",
   "total_verified_learnings": 9329,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 36272,
+  "total_items": 36280,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -225865,13 +225865,13 @@
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-software-mansion-react-native-",
       "artifact_type": "verification_contract",
       "target_folder": "08_VERIFICATION",
-      "relative_path": "08_VERIFICATION/software-mansion-react-native-reanimated-learnings-verification-protocol-empiric.md",
-      "title": "Verification Protocol: Empirical Defect Shield for software-mansion-react-native-reanimated-learnings",
-      "repository": "software-mansion-react-native-reanimated-learnings",
+      "relative_path": "08_VERIFICATION/software-mansion-react-native-screens-learnings-verification-protocol-empirical-.md",
+      "title": "Verification Protocol: Empirical Defect Shield for software-mansion-react-native-screens-learnings",
+      "repository": "software-mansion-react-native-screens-learnings",
       "source_version": "HEAD",
-      "content_hash": "fcd0e59488e3cfd4acb84dccff90bd2c73beb22b8ed3347495668db0ccb98a44",
+      "content_hash": "4647936c73fbce811eea708b9e88761364ab939c712207c4a6f343ecb1770a98",
       "domain_letter": "K",
-      "persisted_at": "2026-12-13T15:21:27.613Z"
+      "persisted_at": "2026-12-16T01:14:55.366Z"
     },
     "learn-github-zeromicro-go-zero": {
       "learning_id": "learn-github-zeromicro-go-zero",
@@ -226366,8 +226366,8 @@
       "slug": "lioensky-vcptoolbox",
       "platform": "github",
       "source_url": "https://github.com/lioensky/VCPToolBox",
-      "source_version": "70ac9cfc",
-      "content_hash": "b47e83a8d0a9c625ef685b97952242ddfbf2107f1835b169d229488f90fcd955",
+      "source_version": "148b6dfb",
+      "content_hash": "7be84b7fc1c1669fac977f44c699b5db699b2246bcf1e45ad36a7fb6453dcd82",
       "dossier_path": "07_PROJECT_LEARNING/lioensky-vcptoolbox-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/lioensky-vcptoolbox-learnings.md",
       "promoted_rules": [
@@ -226495,6 +226495,11 @@
           "number": 14041,
           "title": "Empirical Invariant Guard in ShadowDistributedRouter.js",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14269,
+          "title": "支持对上游 MALFORMED_RESPONSE 伴随思考的畸形空回做单次内存纠偏恢复",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -226502,7 +226507,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-14T20:21:14.791Z",
+      "verified_at": "2026-12-16T01:14:45.638Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -226544,10 +226549,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-lioensky-vcptoolbox-technical-construction-intelligence-lioensky-vcptoolbox-core.md",
       "title": "Technical Construction Intelligence: lioensky/VCPToolBox Core Invariants",
       "repository": "lioensky/VCPToolBox",
-      "source_version": "6190ea2d",
-      "content_hash": "1a1020411a0523d86c0f64cba1fdd462e304a973e2d7556ec9987c20b1e2d6a4",
+      "source_version": "148b6dfb",
+      "content_hash": "139c3ab4777be38f720d8af3d4461b4a0124896ec01fbd53f674ad1d5b0c9eea",
       "domain_letter": "H",
-      "persisted_at": "2026-12-12T21:43:36.958Z"
+      "persisted_at": "2026-12-16T01:14:46.658Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-lioensky-vcptoolbox": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-lioensky-vcptoolbox",
@@ -226556,10 +226561,10 @@
       "relative_path": "08_VERIFICATION/lioensky-vcptoolbox-verification-protocol-empirical-defect-shield-for-lioensky-v.md",
       "title": "Verification Protocol: Empirical Defect Shield for lioensky/VCPToolBox",
       "repository": "lioensky/VCPToolBox",
-      "source_version": "70ac9cfc",
-      "content_hash": "6981970aca2f5296bfae40ec06088617b0c8c5201bc4839c4276288bcaec8b86",
+      "source_version": "148b6dfb",
+      "content_hash": "94e362d235217d29e284392150fc533516a56557a2847ec6cc47296cab3eae07",
       "domain_letter": "K",
-      "persisted_at": "2026-12-14T20:21:16.454Z"
+      "persisted_at": "2026-12-16T01:14:46.997Z"
     },
     "candidate_directive-gnd-don-t-unset-nullable-primitive-fields-set-to-0-or-false": {
       "item_id": "candidate_directive-gnd-don-t-unset-nullable-primitive-fields-set-to-0-or-false",
@@ -243779,8 +243784,8 @@
       "slug": "astral-sh-uv",
       "platform": "github",
       "source_url": "https://github.com/astral-sh/uv",
-      "source_version": "1650d94a",
-      "content_hash": "d0c12c29949dc9673c213163c0e1d734cd8ace5fb7cb2256531ad959da566178",
+      "source_version": "c9e586f8",
+      "content_hash": "991208a9d1cd9c76ee7dc3d7548e36996ede66e196c93d5ec28f099b2b555a56",
       "dossier_path": "07_PROJECT_LEARNING/astral-sh-uv-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/astral-sh-uv-learnings.md",
       "promoted_rules": [
@@ -243868,6 +243873,11 @@
           "number": 13978,
           "title": "Isolate universal tool resolution from build requirements",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14262,
+          "title": "Use GitHub OIDC for PR security reviews",
+          "status": "ALREADY_PRESENT_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -243875,7 +243885,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-14T11:20:44.380Z",
+      "verified_at": "2026-12-16T01:14:32.370Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -243917,10 +243927,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-astral-sh-uv-architecture-intelligence-astral-sh-uv-core-invariants.md",
       "title": "Architecture Intelligence: astral-sh/uv Core Invariants",
       "repository": "astral-sh/uv",
-      "source_version": "1650d94a",
-      "content_hash": "33b4f199beea33c4878431b8acb112578bcd96175cbd7685eecc09e3e824ac49",
+      "source_version": "c9e586f8",
+      "content_hash": "6d54a25be10da6670a04b861da9986eae05c752f2698332ed9092c639b4ad753",
       "domain_letter": "G",
-      "persisted_at": "2026-12-14T11:20:45.394Z"
+      "persisted_at": "2026-12-16T01:14:33.433Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-astral-sh-uv": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-astral-sh-uv",
@@ -243929,10 +243939,10 @@
       "relative_path": "08_VERIFICATION/astral-sh-uv-verification-protocol-empirical-defect-shield-for-astral-sh-uv.md",
       "title": "Verification Protocol: Empirical Defect Shield for astral-sh/uv",
       "repository": "astral-sh/uv",
-      "source_version": "1650d94a",
-      "content_hash": "97612a5c791d4984337b0df0c50ef825cd19f316ec146e46551e0e99d2fe1fb6",
+      "source_version": "c9e586f8",
+      "content_hash": "f80303d7d6ab8ad01a17b10519d4aa0de6f60564d8a6e1a9ab993c2502cba7b7",
       "domain_letter": "K",
-      "persisted_at": "2026-12-14T11:20:45.729Z"
+      "persisted_at": "2026-12-16T01:14:33.732Z"
     },
     "learn-github-callstack-agent-device": {
       "learning_id": "learn-github-callstack-agent-device",
@@ -244295,9 +244305,9 @@
       "title": "Architecture Intelligence: astral-sh-uv-learnings Core Invariants",
       "repository": "astral-sh-uv-learnings",
       "source_version": "HEAD",
-      "content_hash": "d41669b1f22cf3a0ae515d36197636ad47b4f8e77a6a39e109e46baaf0b4a527",
+      "content_hash": "dd301743dccaecba15975b66c3f248b5a1b98ac3ffd5eef4fa1637a941bef174",
       "domain_letter": "G",
-      "persisted_at": "2026-12-14T11:21:02.488Z"
+      "persisted_at": "2026-12-16T01:14:51.661Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-astral-sh-uv-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-astral-sh-uv-learnings",
@@ -244307,9 +244317,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for astral-sh-uv-learnings",
       "repository": "astral-sh-uv-learnings",
       "source_version": "HEAD",
-      "content_hash": "9e8bfa3fcc566f51655b6ede34300ba313f0d17fe40edf1da052a35a99960dee",
+      "content_hash": "0b715eb9a868dd8f6de99a1cfd84dff2eb942a735838a56a4df2521edcfbe83d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-14T11:21:02.762Z"
+      "persisted_at": "2026-12-16T01:14:51.942Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-google-embeddinggemma-2-learnings-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-google-embeddinggemma-2-learnings-core-invari",
@@ -268722,10 +268732,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-clastix-kamaji-architecture-intelligence-clastix-kamaji-core-invariants.md",
       "title": "Architecture Intelligence: clastix/kamaji Core Invariants",
       "repository": "clastix/kamaji",
-      "source_version": "43caf862",
-      "content_hash": "83f130292a6268e139adea4adc7e13bd9277eb821cf873dca29a7c083848940b",
+      "source_version": "0df35f25",
+      "content_hash": "b5f3a6f5d0b2929fc7ed4a490a198a36e2c86d19690c499da15a6ef23c6246d1",
       "domain_letter": "G",
-      "persisted_at": "2026-12-14T22:56:05.482Z"
+      "persisted_at": "2026-12-16T01:14:41.441Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-clastix-kamaji": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-clastix-kamaji",
@@ -280086,8 +280096,8 @@
       "slug": "sigstore-cosign",
       "platform": "github",
       "source_url": "https://github.com/sigstore/cosign",
-      "source_version": "ee6e3c1f",
-      "content_hash": "05965ddf67c730f3109076d11f2ac29be990c15acb2d7242ec43342759867fc5",
+      "source_version": "f2d5b2a4",
+      "content_hash": "811b41c18d072eee045e9a6024fb456d86b29d2531166a9a4be46939ea1c1a12",
       "dossier_path": "07_PROJECT_LEARNING/sigstore-cosign-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/sigstore-cosign-learnings.md",
       "promoted_rules": [
@@ -280217,7 +280227,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-15T18:57:57.063Z",
+      "verified_at": "2026-12-16T01:14:42.014Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -280259,10 +280269,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-sigstore-cosign-content-information-intelligence-sigstore-cosign-core-invariants.md",
       "title": "Content & Information Intelligence: sigstore/cosign Core Invariants",
       "repository": "sigstore/cosign",
-      "source_version": "ee6e3c1f",
-      "content_hash": "f470e4cc1d6c7803cbfbf7a0db09c3c8cc9c4400aba88753dbd5745fa00ea75f",
+      "source_version": "f2d5b2a4",
+      "content_hash": "665f9a7e3c37ab76bc9320df10198653402611203a7da89acac71eaeeb162d2f",
       "domain_letter": "I",
-      "persisted_at": "2026-12-15T18:57:58.040Z"
+      "persisted_at": "2026-12-16T01:14:42.745Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-sigstore-cosign": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-sigstore-cosign",
@@ -284587,8 +284597,8 @@
       "slug": "software-mansion-react-native-screens",
       "platform": "github",
       "source_url": "https://github.com/software-mansion/react-native-screens",
-      "source_version": "037604d0",
-      "content_hash": "522fd1a791418dbf10c20eb8a98f025d76126459795748b56bc0b16cf860b195",
+      "source_version": "901ad8e2",
+      "content_hash": "0fc6cf65de3f5aa5088e25553ba842e1a5078d8c7da367c84a19cacd86d07252",
       "dossier_path": "07_PROJECT_LEARNING/software-mansion-react-native-screens-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/software-mansion-react-native-screens-learnings.md",
       "promoted_rules": [
@@ -284631,6 +284641,11 @@
           "number": 13031,
           "title": "build ContainedModalProvider on a core RNSContainedModalPresentationContex",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14267,
+          "title": "check required tags, tag order and `@platform` in doc comments",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -284638,7 +284653,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T02:44:43.047Z",
+      "verified_at": "2026-12-16T01:14:39.306Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -284680,10 +284695,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-software-mansion-react-native-screens-technical-construction-intelligence-softwa.md",
       "title": "Technical Construction Intelligence: software-mansion/react-native-screens Core Invariants",
       "repository": "software-mansion/react-native-screens",
-      "source_version": "d9ffcbf8",
-      "content_hash": "cb2eb5d7d2824f60a6f0d4abfc4992fba574c490d9229a7547fa02de2daa66a6",
+      "source_version": "901ad8e2",
+      "content_hash": "57c01baebf5c69d4d2228ea1413254febcb71b974367025067048203c456a15c",
       "domain_letter": "H",
-      "persisted_at": "2026-11-28T17:25:29.432Z"
+      "persisted_at": "2026-12-16T01:14:40.415Z"
     },
     "rule-8863": {
       "learning_id": "rule-8863",
@@ -284767,9 +284782,9 @@
       "title": "Technical Construction Intelligence: software-mansion-react-native-screens-learnings Core Invariants",
       "repository": "software-mansion-react-native-screens-learnings",
       "source_version": "HEAD",
-      "content_hash": "d06266b726529ff5ba5d8cdcacb1d8013fdccff75a72308d1f1eff89ebe610ca",
+      "content_hash": "6676335a2ab9cc51a8532b6c0781dd4dcc3978c1f25b96210229ed25958f2ca3",
       "domain_letter": "H",
-      "persisted_at": "2026-11-28T17:25:37.836Z"
+      "persisted_at": "2026-12-16T01:14:55.090Z"
     },
     "candidate_directive-helm-prevent-concurrent-chart-download-directory-conflicts": {
       "item_id": "candidate_directive-helm-prevent-concurrent-chart-download-directory-conflicts",
@@ -361474,8 +361489,8 @@
       "slug": "mochajs-mocha",
       "platform": "github",
       "source_url": "https://github.com/mochajs/mocha",
-      "source_version": "2bf2b2c2",
-      "content_hash": "596b081c0c6326e2ca5952f2d38aa1d23858900b8fe5ea08ea20a93ef54bb289",
+      "source_version": "7ba3304e",
+      "content_hash": "20d5ef39716d012a0dccf3f61a06aa710da4aa296050c15396dab950a92b4c79",
       "dossier_path": "07_PROJECT_LEARNING/mochajs-mocha-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/mochajs-mocha-learnings.md",
       "promoted_rules": [
@@ -361488,6 +361503,11 @@
           "number": 12823,
           "title": "remove Tidelift references",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14266,
+          "title": "allow new sponsor",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -361495,7 +361515,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-07T19:03:32.213Z",
+      "verified_at": "2026-12-16T01:14:34.922Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -361537,10 +361557,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-mochajs-mocha-architecture-intelligence-mochajs-mocha-core-invariants.md",
       "title": "Architecture Intelligence: mochajs/mocha Core Invariants",
       "repository": "mochajs/mocha",
-      "source_version": "2bf2b2c2",
-      "content_hash": "23bf9c96ed8e7254ede1aa8f14b6ce72cb20cfdc4f1bafad36bea2d0c70c17c8",
+      "source_version": "7ba3304e",
+      "content_hash": "9a52d348231ac5f43b5f85ca8dc58444e051e429be1e60a14114d25026a5ce54",
       "domain_letter": "G",
-      "persisted_at": "2026-12-07T19:03:33.092Z"
+      "persisted_at": "2026-12-16T01:14:35.956Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-mochajs-mocha": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-mochajs-mocha",
@@ -361549,10 +361569,10 @@
       "relative_path": "08_VERIFICATION/mochajs-mocha-verification-protocol-empirical-defect-shield-for-mochajs-mocha.md",
       "title": "Verification Protocol: Empirical Defect Shield for mochajs/mocha",
       "repository": "mochajs/mocha",
-      "source_version": "2bf2b2c2",
-      "content_hash": "132bdeb54ffd8d2bac5d7a8063cd81176ed1a9b38640e6cd721cda7708db1646",
+      "source_version": "7ba3304e",
+      "content_hash": "d0d75d37fa448c43fbfc22794842ac915ed8158de5791b08beddc732c0eae89a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T19:03:33.346Z"
+      "persisted_at": "2026-12-16T01:14:36.293Z"
     },
     "rule-10423": {
       "learning_id": "rule-10423",
@@ -361588,9 +361608,9 @@
       "title": "Architecture Intelligence: mochajs-mocha-learnings Core Invariants",
       "repository": "mochajs-mocha-learnings",
       "source_version": "HEAD",
-      "content_hash": "2caac26b9cdccae0338def81c205eeb899efdb9c04664c5e6309d866ceaad933",
+      "content_hash": "453f3c02f7a27e83cc8db028085346d8c7c39105554870bf358e19693d4e8055",
       "domain_letter": "G",
-      "persisted_at": "2026-12-07T19:04:15.892Z"
+      "persisted_at": "2026-12-16T01:14:53.475Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-mochajs-mocha-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-mochajs-mocha-learnings",
@@ -361600,9 +361620,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for mochajs-mocha-learnings",
       "repository": "mochajs-mocha-learnings",
       "source_version": "HEAD",
-      "content_hash": "1cabdf7eec9c11742e28cb724b949c8a479cf0c1f674c22fcc376337463d9696",
+      "content_hash": "5455aa78a67ced791f14ee3c1623f2d4c359f003a41eb495afbb2bc185828e80",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T19:04:16.174Z"
+      "persisted_at": "2026-12-16T01:14:53.744Z"
     },
     "rule-10424": {
       "learning_id": "rule-10424",
@@ -507505,26 +507525,26 @@
       "category": "ENGINEERING_PATTERN",
       "rule_number": 14262,
       "title": "Use GitHub OIDC for PR security reviews",
-      "source_url": "https://github.com/astral-sh/ruff",
-      "source_version": "b3347b3b",
+      "source_url": "https://github.com/astral-sh/uv",
+      "source_version": "c9e586f8",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-12-16T00:38:49.237Z"
+      "verified_at": "2026-12-16T01:14:32.370Z"
     },
     "candidate_directive-use-github-oidc-for-pr-security-reviews": {
       "item_id": "candidate_directive-use-github-oidc-for-pr-security-reviews",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-K7PY-use-github-oidc-for-pr-security-reviews.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-UC7K-use-github-oidc-for-pr-security-reviews.md",
       "title": "Use GitHub OIDC for PR security reviews",
-      "repository": "astral-sh-ruff-learnings",
+      "repository": "astral-sh-uv-learnings",
       "source_version": "HEAD",
-      "content_hash": "f504d8a3bb84f0fd65b824d77a5d0b67117139c409633594803077355908d870",
-      "domain_letter": "H",
-      "persisted_at": "2026-12-16T00:38:59.352Z"
+      "content_hash": "a9fc23ec315a3c985ad99855b2102c93d83f687ae162e5605cd42cb65c5855df",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-16T01:14:51.345Z"
     },
     "learn-github-jestjs-jest": {
       "learning_id": "learn-github-jestjs-jest",
@@ -507708,6 +507728,108 @@
       "content_hash": "4bc81b4f1c45ebacfdf5dc29484ce1d45ee735fff6d1dcfb42fa737ca37fc9e5",
       "domain_letter": "H",
       "persisted_at": "2026-12-16T01:03:06.907Z"
+    },
+    "rule-14266": {
+      "learning_id": "rule-14266",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14266,
+      "title": "allow new sponsor",
+      "source_url": "https://github.com/mochajs/mocha",
+      "source_version": "7ba3304e",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-16T01:14:34.922Z"
+    },
+    "candidate_directive-allow-new-sponsor": {
+      "item_id": "candidate_directive-allow-new-sponsor",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-UDMS-allow-new-sponsor.md",
+      "title": "allow new sponsor",
+      "repository": "mochajs-mocha-learnings",
+      "source_version": "HEAD",
+      "content_hash": "1cbc95ac50c1a5dcf8af1fc32238bba1ee035ae2256306d6ad243a23ed008616",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-16T01:14:53.188Z"
+    },
+    "rule-14267": {
+      "learning_id": "rule-14267",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14267,
+      "title": "check required tags, tag order and `@platform` in doc comments",
+      "source_url": "https://github.com/software-mansion/react-native-screens",
+      "source_version": "901ad8e2",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-16T01:14:39.306Z"
+    },
+    "candidate_directive-check-required-tags-tag-order-and-platform-in-doc-comments": {
+      "item_id": "candidate_directive-check-required-tags-tag-order-and-platform-in-doc-comments",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-U3IO-check-required-tags-tag-order-and-platform-in-doc-comments.md",
+      "title": "check required tags, tag order and `@platform` in doc comments",
+      "repository": "software-mansion/react-native-screens",
+      "source_version": "901ad8e2",
+      "content_hash": "983d6753fdd0aea96b26c4b2e0d8348ca6531e1ef5e66ff129be5653230e5cb5",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-16T01:14:40.081Z"
+    },
+    "candidate_directive-bump-the-k8s-group-with-2-updates": {
+      "item_id": "candidate_directive-bump-the-k8s-group-with-2-updates",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-U4C5-bump-the-k8s-group-with-2-updates.md",
+      "title": "bump the k8s group with 2 updates",
+      "repository": "clastix/kamaji",
+      "source_version": "0df35f25",
+      "content_hash": "5dd9b80cfcf906e116e2e7bb7cd2c8308c25cc1720bbc9455129cb220a7dc567",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-16T01:14:41.142Z"
+    },
+    "rule-14269": {
+      "learning_id": "rule-14269",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14269,
+      "title": "支持对上游 MALFORMED_RESPONSE 伴随思考的畸形空回做单次内存纠偏恢复",
+      "source_url": "https://github.com/lioensky/VCPToolBox",
+      "source_version": "148b6dfb",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-16T01:14:45.638Z"
+    },
+    "candidate_directive-malformed_response": {
+      "item_id": "candidate_directive-malformed_response",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-U8CV-malformed_response.md",
+      "title": "支持对上游 MALFORMED_RESPONSE 伴随思考的畸形空回做单次内存纠偏恢复",
+      "repository": "lioensky/VCPToolBox",
+      "source_version": "148b6dfb",
+      "content_hash": "c83dc2ecb11c4dd231749b38254d551e8ac56e52467de9544a8a9f7c7e56d20e",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-16T01:14:46.352Z"
+    },
+    "candidate_directive-lint-check-required-tags-tag-order-and-platform-in-doc-comments": {
+      "item_id": "candidate_directive-lint-check-required-tags-tag-order-and-platform-in-doc-comments",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-UEU2-lint-check-required-tags-tag-order-and-platform-in-doc-comments.md",
+      "title": "lint): check required tags, tag order and `@platform` in doc comments",
+      "repository": "software-mansion-react-native-screens-learnings",
+      "source_version": "HEAD",
+      "content_hash": "b9997b3b8289a9c7932f6301c278c2dc2b9b86ccbc1acb428e58b7342fcaa5d8",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-16T01:14:54.747Z"
     }
   },
   "ai-builder-brain": {

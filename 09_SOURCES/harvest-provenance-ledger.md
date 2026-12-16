@@ -19282,3 +19282,9 @@ Every entry in this ledger must capture:
 | `learn-github-zarf-dev-zarf` | `https://github.com/zarf-dev/zarf` | `6fdd650f` | Multi-dimensional audit evidence | 2026-12-16T00:50:42.708Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `9f47d857` | Multi-dimensional audit evidence | 2026-12-16T00:50:50.591Z |
 | `learn-github-oven-sh-bun` | `https://github.com/oven-sh/bun` | `07641907` | Multi-dimensional audit evidence | 2026-12-16T01:02:57.950Z |
+| `learn-github-astral-sh-uv` | `https://github.com/astral-sh/uv` | `c9e586f8` | Multi-dimensional audit evidence | 2026-12-16T01:14:32.764Z |
+| `learn-github-mochajs-mocha` | `https://github.com/mochajs/mocha` | `7ba3304e` | Multi-dimensional audit evidence | 2026-12-16T01:14:35.302Z |
+| `learn-github-software-mansion-react-native-screens` | `https://github.com/software-mansion/react-native-screens` | `901ad8e2` | Multi-dimensional audit evidence | 2026-12-16T01:14:39.672Z |
+| `learn-github-clastix-kamaji` | `https://github.com/clastix/kamaji` | `0df35f25` | Multi-dimensional audit evidence | 2026-12-16T01:14:40.783Z |
+| `learn-github-sigstore-cosign` | `https://github.com/sigstore/cosign` | `f2d5b2a4` | Multi-dimensional audit evidence | 2026-12-16T01:14:42.368Z |
+| `learn-github-lioensky-vcptoolbox` | `https://github.com/lioensky/VCPToolBox` | `148b6dfb` | Multi-dimensional audit evidence | 2026-12-16T01:14:46.000Z |

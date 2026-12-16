@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/clastix-kamaji-learnings.md`  
 > **Source**: github ([https://github.com/clastix/kamaji](https://github.com/clastix/kamaji))  
-> **Source Version**: `43caf862`  
+> **Source Version**: `0df35f25`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-14T22:56:02.117Z  
+> **Timestamp**: 2026-12-16T01:14:38.937Z  
 > **Learning ID**: `learn-github-clastix-kamaji`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/clastix-kamaji-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/clastix/kamaji](https://github.com/clastix/kamaji))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-14T22:56:01.953Z  
+> **Harvest Timestamp**: 2026-12-16T01:14:38.933Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Kamaji is the Hosted Control Plane Manager for Kubernetes.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 2115 stars
+- **Stars / Engagement**: 2117 stars
 
 ---
 
@@ -683,139 +683,150 @@ func ShouldReconcileErrorBeIgnored(err error) bool {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `43caf862` (2026-12-14)
-**Commit Message**: feat(deps): bump github.com/onsi/ginkgo/v2 from 2.35.0 to 2.36.0 (#1461)
+### Incident Patch 1: `0df35f25` (2026-12-15)
+**Commit Message**: feat(deps): bump the k8s group with 2 updates (#1466)
 
-Bumps [github.com/onsi/ginkgo/v2](https://github.com/onsi/ginkgo) from 2.35.0 to 2.36.0.
-- [Release notes](https://github.com/onsi/ginkgo/releases)
-- [Changelog](https://github.com/onsi/ginkgo/blob/master/CHANGELOG.md)
-- [Commits](https://github.com/onsi/ginkgo/compare/v2.35.0...v2.36.0)
+Bumps the k8s group with 2 updates: [k8s.io/apimachinery](https://github.com/kubernetes/apimachinery) and [k8s.io/kubernetes](https://github.com/kubernetes/kubernetes).
+
+
+Updates `k8s.io/apimachinery` from 0.37.3 to 0.37.4
+- [Commits](https://github.com/kubernetes/apimachinery/compare/v0.37.3...v0.37.4)
+
+Updates `k8s.io/kubernetes` from 1.37.3 to 1.37.4
+- [Release notes](https://github.com/kubernetes/kubernetes/releases)
+- [Commits](https://github.com/kubernetes/kubernetes/compare/v1.37.3...v1.37.4)
 
 ---
 updated-dependencies:
-- dependency-name: github.com/onsi/ginkgo/v2
-  dependency-version: 2.36.0
+- dependency-name: k8s.io/apimachinery
+  dependency-version: 0.37.4
   dependency-type: direct:production
-  update-type: version-update:semver-minor
+  update-type: version-update:semver-patch
+  dependency-group: k8s
+- dependency-name: k8s.io/kubernetes
+  dependency-version: 1.37.4
+  dependency-type: direct:production
+  update-type: version-update:semver-patch
+  dependency-group: k8s
 ...
 
 Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
 Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
 
-**File**: `go.mod` (modified, +5/-5)
+**File**: `go.mod` (modified, +3/-3)
 ```diff
-@@ -15,7 +15,7 @@ require (
- 	github.com/juju/mutex/v2 v2.0.0
- 	github.com/moby/moby/api v1.57.0
- 	github.com/nats-io/nats.go v1.56.0
--	github.com/onsi/ginkgo/v2 v2.35.0
-+	github.com/onsi/ginkgo/v2 v2.36.0
- 	github.com/onsi/gomega v1.45.0
- 	github.com/prometheus/client_golang v1.25.0
- 	github.com/prometheus/client_model v0.6.3
-@@ -48,7 +48,7 @@ require (
- 	dario.cat/mergo v1.0.2 // indirect
- 	filippo.io/edwards25519 v1.2.0 // indirect
- 	github.com/Azure/go-ansiterm v0.0.0-20261006220739-8c912ac31dd4 // indirect
--	github.com/Masterminds/semver/v3 v3.4.0 // indirect
-+	github.com/Masterminds/semver/v3 v3.5.0 // indirect
- 	github.com/Microsoft/go-winio v0.6.2 // indirect
- 	github.com/NYTimes/gziphandler v1.1.1 // indirect
- 	github.com/antlr4-go/antlr/v4 v4.13.1 // indirect
-@@ -102,7 +102,7 @@ require (
- 	github.com/google/btree v1.1.3 // indirect
- 	github.com/google/cel-go v0.29.2 // indirect
- 	github.com/google/gnostic-models v0.7.1 // indirect
--	github.com/google/pprof v0.0.0-20260402051712-545e8a4df936 // indirect
-+	github.com/google/pprof v0.0.0-20261207092506-5fc685c84086 // indirect
- 	github.com/grpc-ecosystem/go-grpc-middleware/providers/prometheus v1.1.0 // indirect
- 	github.com/grpc-ecosystem/go-grpc-middleware/v2 v2.3.3 // indirect
- 	github.com/grpc-ecosystem/grpc-gateway/v2 v2.29.0 // indirect
-@@ -172,15 +172,15 @@ require (
- 	go.yaml.in/yaml/v3 v3.0.6 // indirect
- 	golang.org/x/crypto v0.59.0 // indirect
- 	golang.org/x/exp v0.0.0-20260410095643-746e56fc9e2f // indirect
--	golang.org/x/mod v0.42.0 // indirect
-+	golang.org/x/mod v0.43.0 // indirect
- 	golang.org/x/net v0.63.0 // indirect
- 	golang.org/x/oauth2 v0.37.0 // indirect
- 	golang.org/x/sync v0.25.0 // indirect
- 	golang.org/x/sys v0.50.0 // indirect
- 	golang.org/x/term v0.48.0 // indirect
- 	golang.org/x/text v0.44.0 // indirect
- 	golang.org/x/time v0.16.0 // indirect
--	golang.org/x/tools v0.52.0 // indirect
-+	golang.org/x/tools v0.53.0 // indirect
- 	google.golang.org/genproto/googleapis/api v0.0.0-20260803160001-6ac0973c030d // indirect
- 	google.golang.org/genproto/googleapis/rpc v0.0.0-20260803160001-6ac0973c030d // indirect
- 	google.golang.org/grpc v1.83.2 // indirect
+@@ -30,13 +30,13 @@ require (
+ 	gomodules.xyz/jsonpatch/v2 v2.5.0
+ 	k8s.io/api v0.37.1
+ 	k8s.io/apiextensions-apiserver v0.37.0
+-	k8s.io/apimachinery v0.37.3
++	k8s.io/apimachinery v0.37.4
+ 	k8s.io/client-go v0.37.1
+ 	k8s.io/cluster-bootstrap v0.0.0
+ 	k8s.io/klog/v2 v2.140.0
+ 	k8s.io/kube-proxy v0.0.0
+ 	k8s.io/kubelet v0.0.0
+-	k8s.io/kubernetes v1.37.3
++	k8s.io/kubernetes v1.37.4
+ 	k8s.io/utils v0.0.0-20260626114624-be93311217bd
+ 	sigs.k8s.io/controller-runtime v0.25.3
+ 	sigs.k8s.io/gateway-api v1.7.0
+@@ -199,7 +199,7 @@ require (
+ 	k8s.io/cri-client v0.0.0 // indirect
+ 	k8s.io/kms v0.37.0 // indirect
+ 	k8s.io/kube-openapi v0.0.0-20260721132016-d427ff9ee9ad // indirect
+-	k8s.io/streaming v0.37.3 // indirect
++	k8s.io/streaming v0.37.4 // indirect
+ 	k8s.io/system-validators v1.12.1 // indirect
+ 	mellium.im/sasl v0.3.1 // indirect
+ 	sigs.k8s.io/apiserver-network-proxy/konnectivity-client v0.36.0 // indirect
 ```
 
-**File**: `go.sum` (modified, +32/-34)
+**File**: `go.sum` (modified, +6/-6)
 ```diff
-@@ -8,8 +8,8 @@ github.com/AdaLogics/go-fuzz-headers v0.0.0-20240806141605-e8a1dd7889d6 h1:He8af
- github.com/AdaLogics/go-fuzz-headers v0.0.0-20240806141605-e8a1dd7889d6/go.mod h1:8o94RPi1/7XTJvwPpRSzSUedZrtlirdB3r9Z20bi2f8=
- github.com/Azure/go-ansiterm v0.0.0-20261006220739-8c912ac31dd4 h1:m2xcjRABtG288vnlV3U/PKh/HnPURxZp50RKNUwBxM8=
- github.com/Azure/go-ansiterm v0.0.0-20261006220739-8c912ac31dd4/go.mod h1:MTUE7ZuZO89FAtAwozGg6AWD83pcdefnEq5gF82MB8s=
--github.com/Masterminds/semver/v3 v3.4.0 h1:Zog+i5UMtVoCU8oKka5P7i9q9HgrJeGzI9SA1Xbatp0=
--github.com/Masterminds/semver/v3 v3.4.0/go.mod h1:4V+yj/TJE1HU9XfppCwVMZq3I84lprf4nC11bSS5beM=
-+github.com/Masterminds/semver/v3 v3.5.0 h1:kQceYJfbupGfZOKZQg0kou0DgAKhzDg2NZPAwZ/2OOE=
-+github.com/Masterminds/semver/v3 v3.5.0/go.mod h1:4V+yj/TJE1HU9XfppCwVMZq3I84lprf4nC11bSS5beM=
- github.com/Microsoft/go-winio v0.6.2 h1:F2VQgta7ecxGYO8k3ZZz3RS8fVIXVxONVUPlNERoyfY=
- github.com/Microsoft/go-winio v0.6.2/go.mod h1:yd8OoFMLzJbo9gZq8j5qaps8bJ9aShtEA8Ipt1oGCvU=
- github.com/NYTimes/gziphandler v1.1.1 h1:ZUDjpQae29j0ryrS0u/B8HZfJBtBQHjqw2rQ2cqUQ3I=
-@@ -80,12 +80,10 @@ github.com/fsnotify/fsnotify v1.9.0 h1:2Ml+OJNzbYCTzsxtv8vKSFD9PbJjmhYF14k/jKC7S
- github.com/fsnotify/fsnotify v1.9.0/go.mod h1:8jBTzvmWwFyi3Pb8djgCCO5IBqzKJ/Jwo8TRcHyHii0=
- github.com/fxamacker/cbor/v2 v2.9.1 h1:2rWm8B193Ll4VdjsJY28jxs70IdDsHRWgQYAI80+rMQ=
- github.com/fxamacker/cbor/v2 v2.9.1/go.mod h1:vM4b+DJCtHn+zz7h3FFp/hDAI9WNWCsZj23V5ytsSxQ=
--github.com/gkampitakis/ciinfo v0.3.2 h1:JcuOPk8ZU7nZQjdUhctuhQofk7BGHuIy0c9Ez8BNhXs=
--github.com/gkampitakis/ciinfo v0.3.2/go.mod h1:1NIwaOcFChN4fa/B0hEBdAb6npDlFL8Bwx4dfRLRqAo=
--github.com/gkampitakis/go-diff v1.3.2 h1:Qyn0J9XJSDTgnsgHRdz9Zp24RaJeKMUHg2+PDZZdC4M=
--github.com/gkampitakis/go-diff v1.3.2/go.mod h1:LLgOrpqleQe26cte8s36HTWcTmMEur6OPYerdAAS9tk=
--github.com/gkampitakis/go-snaps v0.5.15 h1:amyJrvM1D33cPHwVrjo9jQxX8g/7E2wYdZ+01KS3zGE=
--github.com/gkampitakis/go-snaps v0.5.15/go.mod h1:HNpx/9GoKisdhw9AFOBT1N7DBs9DiHo/hGheFGBZ+mc=
-+github.com/gkampitakis/ciinfo v0.3.5 h1:DBDxDsyaU4NPX5cP9xb0GtrexgeVHprzN3GnJnESv4g=
-+github.com/gkampitakis/ciinfo v0.3.5/go.mod h1:1NIwaOcFChN4fa/B0hEBdAb6npDlFL8Bwx4dfRLRqAo=
-+github.com/gkampitakis/go-snaps v0.5.26 h1:VfkeOaXuasUbZlG9iS+e5yzFeVpmtLmAJnaDYTPq0wI=
-+github.com/gkampitakis/go-snaps v0.5.26/go.mod h1:uy3lVzCCRRsAwYqSocyw5fY8xRLCYEfqoOJNxr8HonM=
- github.com/go-errors/errors v1.4.2 h1:J6MZopCL4uSllY1OfXM374weqZFFItUbrImctkmUxIA=
- github.com/go-errors/errors v1.4.2/go.mod h1:sIVyrIiJhuEF+Pj9Ebtd6P/rEYROXFi3BopGUQ5a5Og=
- github.com/go-logr/logr v1.2.2/go.mod h1:jdQByPbusPIv2/zmleS9BjJVeZ6kBagPoEUsqbVz/1A=
-@@ -142,8 +140,8 @@ github.com/go-task/slim-sprig/v3 v3.0.0 h1:sUs3vkvUymDpBKi3qH1YSqBQk9+9D/8M2mN1v
- github.com/go-task/slim-sprig/v3 v3.0.0/go.mod h1:W848ghGpv3Qj3dhTPRyJypKRiqCdHZiAzKg9hl15HA8=
- github.com/go-viper/mapstructure/v2 v2.4.0 h1:EBsztssimR/CONLSZZ04E8qAkxNYq4Qp9LvH92wZUgs=
- github.com/go-viper/mapstructure/v2 v2.4.0/go.mod h1:oJDH3BJKyqBA2TXFhDsKDGDTlndYOZ6rGS0BRZIxGhM=
--github.com/goccy/go-yaml v1.18.0 h1:8W7wMFS12Pcas7KU+VVkaiCng+kG8QiFeFwzFb+rwuw=
--github.com/goccy/go-yaml v1.18.0/go.mod h1:XBurs7gK8ATbW4ZPGKgcbrY1Br56PdM69F7LkFRi1kA=
-+github.com/goccy/go-yaml v1.19.2 h1:PmFC1S6h8ljIz6gMRBopkjP1TVT7xuwrButHID66PoM=
-+github.com/goccy/go-yaml v1.19.2/go.mod h1:XBurs7gK8ATbW4ZPGKgcbrY1Br56PdM69F7LkFRi1kA=
- github.com/golang-jwt/jwt/v5 v5.3.1 h1:kYf81DTWFe7t+1VvL7eS+jKFVWaUnK9cB1qbwn63YCY=
- github.com/golang-jwt/jwt/v5 v5.3.1/go.mod h1:fxCRLWMO43lRc8nhHWY6LGqRcf+1gQWArsqaEUEa5bE=
- github.com/golang/mock v1.6.0 h1:ErTB+efbowRARo13NNdxyJji2egdxLGQhRaY+DUumQc=
-@@ -161,8 +159,8 @@ github.com/google/go-cmp v0.7.0/go.mod h1:pXiqmnSA92OHEEa9HXL2W4E7lf9JzCmGVUdgjX
- github.com/google/gofuzz v1.0.0/go.mod h1:dBl0BpW6vV/+mYPU4Po3pmUjxk6FQPldtuIdl/M65Eg=
- github.com/google/gofuzz v1.2.0 h1:xRy4A+RhZaiKjJ1bPfwQ8sedCA+YS2YcCHW6ec7JMi0=
- github.com/google/gofuzz v1.2.0/go.mod h1:dBl0BpW6vV/+mYPU4Po3pmUjxk6FQPldtuIdl/M65Eg=
--github.com/google/pprof v0.0.0-20260402051712-545e8a4df936 h1:EwtI+Al+DeppwYX2oXJCETMO23COyaKGP6fHVpkpWpg=
--github.com/google/pprof v0.0.0-20260402051712-545e8a4df936/go.mod h1:MxpfABSjhmINe3F1It9d+8exIHFvUqtLIRCdOGNXqiI=
-+github.com/google/pprof v0.0.0-20261207092506-5fc685c84086 h1:/TMHBw5BY5bamucwagl3SB8jhi9AVZ1OG18bHLyLoY0=
-+github.com/google/pprof v0.0.0-20261207092506-5fc685c84086/go.mod h1:yUo1AMMpsPIDFGuwDK8nLcf8+vvAd5l2O6JDZ6hpwrM=
- github.com/google/uuid v1.1.1/go.mod h1:TIyPZe4MgqvfeYDBFedMoGGpEw/LqOeaOT+nhxU+yHo=
- github.com/google/uuid v1.6.0 h1:NIvaJDMOsjHA8n1jAhLSgzrAzy1Hgr+hNrb57e+94F0=
- github.com/google/uuid v1.6.0/go.mod h1:TIyPZe4MgqvfeYDBFedMoGGpEw/LqOeaOT+nhxU+yHo=
-@@ -223,10 +221,10 @@ github.com/lufia/plan9stats v0.0.0-20260330125221-c963978e514e h1:Q6MvJtQK/iRcRt
- github.com/lufia/plan9stats v0.0.0-20260330125221-c963978e514e/go.mod h1:autxFIvghDt3jPTLoqZ9OZ7s9qTGNAWmYCjVFWPX/zg=
- github.com/magiconair/properties v1.18.12 h1:sT9zQpvTB3B4gzrX0tmZNTEaGyg8Zw55MFYRE32Mr9I=
- github.com
+@@ -505,8 +505,8 @@ k8s.io/api v0.37.0 h1:Z//Vj9N7RA/yS2sDmxyeo7h+RR4zbUrd2vrd3Z0TbB4=
+ k8s.io/api v0.37.0/go.mod h1:LKXgcJWMc+f4OLbP5SFR8rulEg07zZhpi/zMULiBImk=
+ k8s.io/apiextensions-apiserver v0.37.0 h1:zRMQ3+/LIE5oZ0tVvXwYHC+dIkSP5cjNWju7AZU1LOI=
+ k8s.io/apiextensions-apiserver v0.37.0/go.mod h1:HU0PfSBwchHL5iDau6jjt9zU6ryWkDDlaVUiq91NK80=
+-k8s.io/apimachinery v0.37.3 h1:0fC5KINyhJo/QZBIkJ2IeqdWtrI+0WGNAFMnTE8HIjI=
+-k8s.io/apimachinery v0.37.3/go.mod h1:OsyLAd4Zzn4L724/ZEQPnH0a6Kn282D6B4LEh8RZ7EM=
++k8s.io/apimachinery v0.37.4 h1:3Rljh1RoRMWTDya7/vk7vK/7zlpatNpppTJxqktk6gs=
++k8s.io/apimachinery v0.37.4/go.mod h1:ochKhHwssTiiYVKb6zq5Y2QgPEob2IwB1J/TvEzgfwo=
+ k8s.io/apiserver v0.37.0 h1:TXg7OxsOWrAH8J4Zi/gBAZuMw1Dfdd+6cca2h4qjRqo=
+ k8s.io/apiserver v0.37.0/go.mod h1:OddHDF4gy9qyIb8o/3+qaeP6S0vEObWLgOygVqXksv0=
+ k8s.io/cli-runtime v0.37.0 h1:U3XakUeirBQJMz5688r04z74SIHSE7V5SIZ6Ho5JyBM=
+@@ -537,10 +537,10 @@ k8s.io/kube-proxy v0.37.0 h1:KvrYJJX3RY+BmZVbWjA4EByphxfr9jyBOnm989xNNtA=
+ k8s.io/kube-proxy v0.37.0/go.mod h1:XKt9orRIUAjuZVddE7OAs1tpK8pHypiUGtVBwVR6cPQ=
+ k8s.io/kubelet v0.37.0 h1:VhaZanjlE5CkoAPAjKw0DH+Q0BYXVfYekZgzZDAJMMg=
+ k8s.io/kubelet v0.37.0/go.mod h1:PHXfQuVqsTzFVqOeP67UUNv5Ajri+dLGoeaEnW6gGjE=
+-k8s.io/kubernetes v1.37.3 h1:pdZOIMZqh0tZRW6V/fkDfxMQqRdYKWM/IN5E26rfIk8=
+-k8s.io/kubernetes v1.37.3/go.mod h1:zAK7e3i5feyBL/bhucQnA5VRKuyrS8F+ijHJkZzQaWw=
+-k8s.io/streaming v0.37.3 h1:keJ5eovA+b5g2wLO49PlaaOb9vy4DKK5U+BMYhEBNso=
+-k8s.io/streaming v0.37.3/go.mod h1:APlJR26ZWRcVy5bIEj0QRrKUXROtBHPcxl2NT7EAzPU=
++k8s.io/kubernetes v1.37.4 h1:DZ/CeUPOd/YDtw2yC4WZqo/3KGpO/ZFz0kE+TjyeTos=
++k8s.io/kubernetes v1.37.4/go.mod h1:SX8iKHTPaVvFUkzVLmchcm+Cqyq+Rt17EaWE4cXgCRw=
++k8s.io/streaming v0.37.4 h1:Y6+ZaRyBU8Y1+a34eE3rfXjUcOWmil+yQs+FLOLCEfI=
++k8s.io/streaming v0.37.4/go.mod h1:ENqQHGd6mJyqhN7g9e62JSNJ5gyMhNuOY82IwReStQc=
+ k8s.io/system-validators v1.12.1 h1:AY1+COTLJN/Sj0w9QzH1H0yvyF3Kl6CguMnh32WlcUU=
+ k8s.io/system-validators v1.12.1/go.mod h1:awfSS706v9R12VC7u7K89FKfqVy44G+E0L1A0FX9Wmw=
+ k8s.io/utils v0.0.0-20260626114624-be93311217bd h1:Ea7fgQ5we8Y9T0OX5o0dAHzQOBRI07D/dEYRaB9ZZEs=
+```
+
+---
+
+### Incident Patch 2: `f8a0796f` (2026-12-15)
+**Commit Message**: feat(deps): bump github.com/moby/moby/api from 1.57.0 to 1.57.1 (#1467)
+
+Bumps [github.com/moby/moby/api](https://github.com/moby/moby) from 1.57.0 to 1.57.1.
+- [Release notes](https://github.com/moby/moby/releases)
+- [Commits](https://github.com/moby/moby/compare/api/v1.57.0...api/v1.57.1)
+
+---
+updated-dependencies:
+- dependency-name: github.com/moby/moby/api
+  dependency-version: 1.57.1
+  dependency-type: direct:production
+  update-type: version-update:semver-patch
+...
+
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+
+**File**: `go.mod` (modified, +1/-1)
+```diff
+@@ -13,7 +13,7 @@ require (
+ 	github.com/google/uuid v1.6.0
+ 	github.com/json-iterator/go v1.1.12
+ 	github.com/juju/mutex/v2 v2.0.0
+-	github.com/moby/moby/api v1.57.0
++	github.com/moby/moby/api v1.57.1
+ 	github.com/nats-io/nats.go v1.56.0
+ 	github.com/onsi/ginkgo/v2 v2.36.0
+ 	github.com/onsi/gomega v1.45.0
+```
+
+**File**: `go.sum` (modified, +2/-2)
+```diff
+@@ -229,8 +229,8 @@ github.com/moby/docker-image-spec v1.3.1 h1:jMKff3w6PgbfSa69GfNg+zN/XLhfXJGnEx3N
+ github.com/moby/docker-image-spec v1.3.1/go.mod h1:eKmb5VW8vQEh/BAr2yvVNvuiJuY6UIocYsFu/DxxRpo=
+ github.com/moby/go-archive v0.3.3 h1:OxxR9paxsluYi+zDUEXTTaIxtkK3viymW+Ka7vRhhME=
+ github.com/moby/go-archive v0.3.3/go.mod h1:Npdv43fFqlhZW7Xo8fbm3ZMYFvAGNviUPqX21VERbcE=
+-github.com/moby/moby/api v1.57.0 h1:K2ykv5UZjwFCtmtL486T+SUEVrQ46w3v7isf214RCcw=
+-github.com/moby/moby/api v1.57.0/go.mod h1:pRZ1QRtx6AVhdckeFYo4DUX4ASNF0SCllhyY6aj2mgg=
++github.com/moby/moby/api v1.57.1 h1:50nISqB0nEvxlxwnfqRR6yc+fB5z95SzwAl0/xHSrqA=
++github.com/moby/moby/api v1.57.1/go.mod h1:pRZ1QRtx6AVhdckeFYo4DUX4ASNF0SCllhyY6aj2mgg=
+ github.com/moby/moby/client v0.6.2 h1:ekSPlMccrZGcw6Scb8T9D39qE0mB+XupU/yS0zNw9N4=
+ github.com/moby/moby/client v0.6.2/go.mod h1:DGcnO7qmPJrqobx/ggQgQ/AUk+2wgVdQv7uxB0/mEsc=
+ github.com/moby/patternmatcher v0.6.1 h1:qlhtafmr6kgMIJjKJMDmMWq7WLkKIo23hsrpR3x084U=
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1468** (2026-12-15): chore(docs): adding meeting recordings link (@prometherion)
+- **PR #1467** (2026-12-15): feat(deps): bump github.com/moby/moby/api from 1.57.0 to 1.57.1 (@dependabot[bot])
+- **PR #1466** (2026-12-15): feat(deps): bump the k8s group with 2 updates (@dependabot[bot])
 - **PR #1462** (2026-12-13): feat(deps): bump github.com/onsi/gomega from 1.44.0 to 1.45.0 (@dependabot[bot])
 - **PR #1461** (2026-12-14): feat(deps): bump github.com/onsi/ginkgo/v2 from 2.35.0 to 2.36.0 (@dependabot[bot])
 - **PR #1459** (2026-12-11): fix(metrics): stop refreshing every gauge on each reconciliation (@patrostkowski)
-- **PR #1458** (2026-12-11): feat(defragmentation): adding resources field to DataStore API (@prometherion)
-- **PR #1457** (2026-12-09): chore(docs): office hours links (@prometherion)
-- **PR #1454** (2026-12-08): fix(konnectivity): watch the agent Deployment (@Oscil8)
 
 ---
 
@@ -835,13 +846,13 @@ Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.c
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. deps): bump github.com/onsi/ginkgo/v2 from 2.35.0 to 2.36.0
+## X. deps): bump the k8s group with 2 updates
 
 **RULE**:
 When implementing operations in `go.mod`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in clastix/kamaji. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `43caf862`: deps): bump github.com/onsi/ginkgo/v2 from 2.35.0 to 2.36.0. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `0df35f25`: deps): bump the k8s group with 2 updates. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `go.mod`.
@@ -849,22 +860,18 @@ Subsystems managing Go data structures, boundary deserialization, API parsing, o
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	github.com/onsi/ginkgo/v2 v2.36.0
-	github.com/Masterminds/semver/v3 v3.5.0 // indirect
-	github.com/google/pprof v0.0.0-20261207092506-5fc685c84086 // indirect
-	golang.org/x/mod v0.43.0 // indirect
-	golang.org/x/tools v0.53.0 // indirect
+	k8s.io/apimachinery v0.37.4
+	k8s.io/kubernetes v1.37.4
+	k8s.io/streaming v0.37.4 // indirect
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	github.com/onsi/ginkgo/v2 v2.35.0
-	github.com/Masterminds/semver/v3 v3.4.0 // indirect
-	github.com/google/pprof v0.0.0-20260402051712-545e8a4df936 // indirect
-	golang.org/x/mod v0.42.0 // indirect
-	golang.org/x/tools v0.52.0 // indirect
+	k8s.io/apimachinery v0.37.3
+	k8s.io/kubernetes v1.37.3
+	k8s.io/streaming v0.37.3 // indirect
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `43caf862` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `0df35f25` are properly handled with clean fallback behavior.

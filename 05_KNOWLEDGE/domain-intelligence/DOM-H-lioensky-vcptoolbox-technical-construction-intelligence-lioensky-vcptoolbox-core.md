@@ -4,24 +4,24 @@
 {
   "source_repository": "lioensky/VCPToolBox",
   "source_url": "https://github.com/lioensky/VCPToolBox",
-  "source_version": "6190ea2d",
+  "source_version": "148b6dfb",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-12T21:43:36.582Z",
+  "timestamp": "2026-12-16T01:14:46.351Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-lioensky-vcptoolbox",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [lioensky/VCPToolBox](https://github.com/lioensky/VCPToolBox) (Revision: `6190ea2d`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-12T21:43:36.582Z`  
+> **Provenance**: Harvested from [lioensky/VCPToolBox](https://github.com/lioensky/VCPToolBox) (Revision: `148b6dfb`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-16T01:14:46.351Z`  
 > **Learning ID**: `learn-github-lioensky-vcptoolbox`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 58%
+- **Secondary Corroborating Domains**: I (Content & Information Intelligence), G (Architecture Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 55%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from lioensky/VCPToolBox:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/lioensky-vcptoolbox-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/lioensky/VCPToolBox](https://github.com/lioensky/VCPToolBox))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-12T21:43:34.243Z  
+> **Harvest Timestamp**: 2026-12-16T01:14:44.273Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: VCP 部署在 AI 模型 API 与前端应用之间，是面向AGI OS开发和探索的工业级基建示范项目。通过统一指令协议、多层级持久化记忆、分布式插件引擎及多 Agent 协作框架，将原本“无状态、无记忆、无工具调用能力”的大语言模型，彻底改造成拥有永久自我意识、物理世界操作权及群体协作智能的完整智能体系统。
 - **Primary Language / Ecosystem**: JavaScript
 - **Discovered Manifests / Configurations**: package.json, pyproject.toml, README.md, Dockerfile
-- **Stars / Engagement**: 2484 stars
+- **Stars / Engagement**: 2488 stars
 
 ---
 
@@ -1799,11 +1799,11 @@ export function useDashboardLayoutV2(
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #715** (2026-12-11): **feat(DailyNoteSearcher): 重构检索结果返回体系，支持三模式去重切片、跨目录分面统计、Token预算护栏与双车道QoS并发隔离**
-  *Symptoms*: ## 动机与背景  1. **返回结果体积失控与双份 JSON 冗余**：原版 `DailyNoteSearcher` 在面向 AI 工具调用时，不仅直接返回所有匹配日记的全文，还在返回 JSON 中同时挂载 `result.content`（汇总全文）与 `result.notes`（每篇再次包含完整 `content` 与逐行 `matches`），导致单次调用产生 250% 以上的上下文冗余；当检索命中高频词或长篇 Markdown 文档时，单次回执可达数 MB 至数十 MB，极易撑爆模型上下文窗口或触发超时。 2. **底层遍历与忽略规则缺陷**：    - 原版 `search_in_directory` 在多线程 `WalkParallel` 收集结果后，**先对随机到达的数组执行了 `truncate(max_results)`，随后才回到外层按 `last_modified` 倒序排序**，导致命中数超过上限时最新日记被随机丢弃；    - 原版误用 `WalkBuilder::add_ignore(folder_name)`（该 API 用于加载外部 gitignore 规则文件而非忽略目录名），导致 `IGNORED_FOLDERS` 配置长期静默失效；    - 原版 `DailyNoteSearcher.js` 未将 `config.env` 中的业务配置项注入请求链路。 3. **指定目录检索时的全局盲区与高并发排队饥饿**：当指定单个或多个 `folder` 检索时，缺少对其他目录命中分布的感知；且内部高频调用（如 `RAGDiaryPlugin` 的关键词预筛）与 AI 重查询共享同一执行路径时，高并发重查询会阻塞 RAG 预筛热路径。 4. **运行期目录忽略补齐**：`.gitignore` 补充忽略 `image/tool-call-records/` 目录，防止多模态工具调用记录快照误入版本控制。  ## 架构与解决方案  1. **引擎层（Rust）与呈现层（Node.js 桥）正交解耦**：    - **纯函数引擎层（`src/src/main.rs`）**：仅消费请求参数与基础环境变量，默认保持 `include_notes = true`、`folder_stats = false`（单目录检索时 `WalkBuilder` 仅遍历目标子树），确保直连 HTTP 38765 的 `RAGDiaryPlugin` 预筛/`::BM25` 与直连 stdin 的 `routes/dailyNotesRoutes.js` 管理面板 100% 零感兼容且零额外开销。    - **AI 呈现层桥接（`DailyNoteSearcher.js`）**：按 `config.env` 的 `mtimeMs` 支持免重启热加载，显式注入 `caller: "ai_tool"` 并无条件强制 `include_notes = false`，彻底剥离面向 AI 的双份 `notes` JSON 冗余。 2. **扩展 `config.env(.example)` 与多维结果返回控制**：    - `MAX_RESULTS`（默认 `50`，设为 `0` 表示无篇数上限）：严格**先按修改时间倒序排列，再执行篇数截断**，并在顶层标明总匹配篇数与当前返回篇数；    - `RETURN_MODE`（默认 `full`）：支持 `full`（全文）、`window`（关键词前后 `±WINDOW_CHARS` 字切片，基
+- **Issue #734** (2026-12-15): **fix(stream): 支持上游 MALFORMED_RESPONSE 伴随思考空回的单次内存纠偏恢复**
+  *Symptoms*: ## 背景与问题 当上游流式返回带有思考内容（`reasoning_content`）但正文为空，且以 `finish_reason: "stop"` + `native_finish_reason: "MALFORMED_RESPONSE"` 结束时： 1. `observePayload` 当前仅识别 `malformed_function_call`，未识别 `malformed_response`，导致带有 `finish_reason: "stop"` 的畸形终帧被提前透传给前端，且未走入单次内存纠偏恢复。 2. `processAIResponseStreamHelper` 此前要求 `!data.message.reasoning_content`，导致带有思考片段但正文为空的 `MALFORMED_RESPONSE` 无法触发 ToolLoop 内第 `1/1` 次纠偏补发，最终只能吐出 `[上游空回]`。  ## 改动内容 - **`modules/handlers/streamHandler.js`**：   - `observePayload` 同时识别 `malformed_function_call` 与 `malformed_response`，并记录真实 `malformedReason`（`MALFORMED_FUNCTION_CALL` / `MALFORMED_RESPONSE`），在终帧即拦截假 `finish_reason: "stop"`。   - `Hydrogen` 空 `content_filter` 规则保持原有 `!message.reasoning_content` 保守约束不变，显式标记为 `MALFORMED_FUNCTION_CALL`。   - `processAIResponseStreamHelper` 保持 `!data.content.trim()` 与单次（`1/1`）重试上限不变，仅对显式 `MALFORMED_RESPONSE`（且无 `hasPayloadError`、无可见正文）放开 `reasoning_content` 限制，注入中性纠偏提示；若二次仍失败，直接输出 `[ERROR] 上游生成失败：MALFORMED_RESPONSE...` 透传错误并结束流。 - **`tests/malformedFunctionRecovery.test.js`**：   - 补充 3 条回归单测，覆盖 `MALFORMED_RESPONSE` 带思考单次恢复、连续二次失败透传错误、以及 `Hydrogen content_filter` 带思考不误触发。  ## 验证情况 - 在基于 `upstream/main` (`661e4000`) 的干净 worktree 中执行：   - `node --check modules/handlers/streamHandler.js`、`node --check tests/malformedFunctionRecovery.test.js` 通过   - `node --test tests/malformedFunctionRecovery.test.js` **31/31 全部通过（0 fail）**
 
-- **Issue #714** (2026-12-11): **feat(ChromeBridge): 支持多 Profile 精准路由 (profile/clientId) 并修复并发 pageInfoUpdate 串台**
-  *Symptoms*: ## 动机与背景  当同一台宿主或分布式环境同时运行多个 Chrome Profile 隔离实例（例如 `profile_10`、`profile_22` 等多账号分身）并接入 `ChromeBridge` 时，原有实现存在两项痛点： 1. **缺少按实例精准选路能力**：原 `selectChromeClient` 仅支持按 `browserTarget`（`managed` / `user` / `distributed`）采取 FIFO 顺序取第一个连接，无法在工具调用中指定特定的 `profile` 或 `clientId`； 2. **多实例并发 `pageInfoUpdate` 串台缺陷**：原 `executeSingleCommand` 在 `pendingCommands` 注册等待 `waitForPageInfo` 时未绑定目标 `clientId`，导致任意其他在线 Chrome 实例发送 `pageInfoUpdate` 时都会误触发当前等待命令提前 `resolve`，造成跨实例页面快照张冠李戴。  ## 核心改动（纯 LF 净增 +191 / -10 行）  1. **多 Profile (`profile` / `profileId`) 与 `clientId` 精准路由（`Plugin/ChromeBridge/ChromeBridge.js`）**：    - 新增 `normalizeProfileId`：自动将 `15`、`"15"`、`"profile_15"`、`"PROFILE-15"` 统一归一化为标准 `"profile_15"`；    - `buildCommandFromParams` 与 `processToolCall` 支持单指令及批处理指令链（`profile1`、`clientId2` 等）按 `clientId` 或 `profile` 精准选路；    - 未传 `profile` / `clientId` 时 100% 保持原有 FIFO 与 `browserTarget` 默认选路；显式指定但未在线时拒绝误触发 `allowAutoCreate`，并直接返回当前在线的 `profileId(clientId)` 诊断列表。 2. **修复并发 `pageInfoUpdate` 跨客户端串台（`Plugin/ChromeBridge/ChromeBridge.js`）**：    - 在 `pendingCommands.set(bridgeRequestId, ...)` 中记录目标 `clientId: entry.clientId`；    - 在 `handleClientMessage` 处理 `pageInfoUpdate` 时严格校验 `(!pendingCmd.clientId || pendingCmd.clientId === clientId)`，确保仅目标客户端的页面更新能完成该命令。 3. **扩展端 Storage 热监听与握手同步（`Plugin/ChromeBridge/VCPChrome/background.js`）**：    - `clientHello` 握手载荷新增上报 `profileId`；    - 新增 `chrome.storage.onChanged` 监听器，支持外部脚本或控制台向 `chrome.storage.local` 动态写入 `profileId`、`manualManagedSelection`、`ser
+- **Issue #733** (2026-12-15): **feat(loop): 流式响应提供每轮输入来源和存档生效通知**
+  *Symptoms*: - 每轮模型调用随用量返回输入来源摘要，区分系统提示、消息、工具结果、图片和存档。分项用量为估算，不包含正文或图片地址。 - 断点存档实际替换旧历史时，通知客户端压缩前后的估算用量、触发线和等待线。跨回复复用同一存档时不重复通知。
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1820,349 +1820,828 @@ export function useDashboardLayoutV2(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `6190ea2d` (2026-12-12)
-**Commit Message**: 统一请求体字段体积网关
+### Incident Patch 1: `148b6dfb` (2026-12-15)
+**Commit Message**: fix(stream): 支持对上游 MALFORMED_RESPONSE 伴随思考的畸形空回做单次内存纠偏恢复 (#734)
 
-**File**: `Plugin.js` (modified, +2/-0)
+**File**: `modules/handlers/streamHandler.js` (modified, +21/-9)
 ```diff
-@@ -15,6 +15,7 @@ const jevToolReview = require('./modules/jevToolReview');
- const { hasFoldMarkers, buildDynamicFoldObject } = require('./modules/foldProtocol');
- const { sanitizeToolResult } = require('./modules/toolResultPrivacyGuard');
- const toolCallRecordStore = require('./modules/toolCallRecordStore');
-+const { assertToolArgsWithinLimit } = require('./modules/payloadLimits');
+@@ -241,6 +241,7 @@ class StreamHandler {
+         let finishReason = null;
+         let nativeFinishReason = null;
+         let malformedFunctionCall = false;
++        let malformedReason = null;
+         let sawDone = false;
+         let invalidPayload = false;
+         let hasPayloadError = false;
+@@ -269,7 +270,7 @@ class StreamHandler {
+           }
+           const hasNativeToolCompletion = nativeToolCallCommitted || ownedNativeTurn !== null;
+           return {
+-            content: collectedContentThisTurn, message, malformedFunctionCall,
++            content: collectedContentThisTurn, message, malformedFunctionCall, malformedReason,
+             streamAborted, hasPayloadError, sawNativeToolCall: nativeToolCallCommitted,
+             ownedNativeTurn, invalidOwnedNativeTurn, nativeRejection,
+             finishReason, nativeFinishReason,
+@@ -292,9 +293,11 @@ class StreamHandler {
+             hasPayloadError = true;
+           }
+           const choice = parsedData?.choices?.[0];
+-          if ([choice?.native_finish_reason, choice?.finish_reason]
+-            .some(reason => typeof reason === 'string' && reason.toLowerCase() === 'malformed_function_call')) {
++          const matchedMalformedReason = [choice?.native_finish_reason, choice?.finish_reason]
++            .find(reason => typeof reason === 'string' && ['malformed_function_call', 'malformed_response'].includes(reason.toLowerCase()));
++          if (matchedMalformedReason) {
+             malformedFunctionCall = true;
++            malformedReason = matchedMalformedReason.toUpperCase();
+             invalidPayload = true;
+           }
+           const delta = choice?.delta;
+@@ -390,6 +393,7 @@ class StreamHandler {
+               /hydrogen/i.test(aiResponse?.vcpAttemptModel || originalBody?.model || '')) {
+             console.warn(`[VCP Stream Recovery] requestId=${id || 'unknown'} Hydrogen 空 content_filter，按上游 MALFORMED_FUNCTION_CALL 映射处理。`);
+             malformedFunctionCall = true;
++            malformedReason = 'MALFORMED_FUNCTION_CALL';
+             invalidPayload = true;
+             return;
+           }
+@@ -797,7 +801,7 @@ class StreamHandler {
+           vcpToolUseForbidden || abortController?.signal.aborted || res.writableEnded || res.destroyed) return null;
+       const calls = ToolCallParser.parse(data.content);
+       if (calls.length === 0) return null;
+-      console.warn(`[VCP Stream Recovery] requestId=${id || 'unknown'} MALFORMED_FUNCTION_CALL，但正文含 ${calls.length} 个可解析 VCP 工具请求；保留正文交由 ToolLoop 执行，不重生成、不执行原生 FC。`);
++      console.warn(`[VCP Stream Recovery] requestId=${id || 'unknown'} ${data.malformedReason || 'MALFORMED_FUNCTION_CALL'}，但正文含 ${calls.length} 个可解析 VCP 工具请求；保留正文交由 ToolLoop 执行，不重生成、不执行原生 FC。`);
+       return { ...data, completed: true };
+     };
+ 
+@@ -881,12 +885,19 @@ class StreamHandler {
+       const accepted = acceptMalformedToolTurn(data);
+       if (accepted) return accepted;
+ 
+-      // Never replay visible body; only complete parsed body tools can survive malformed FC.
+-      if (!data.content.trim() && !data.message.reasoning_content) {
++      // Never replay visible body; only complete parsed body tools can survive malformed FC/response.
++      const isExplicitMalformedResponse = data.malformedReason === 'MALFORMED_RESPONSE';
++      if (!data.content.trim() && (
++        (isExplicitMalformedResponse && !data.hasPayloadError) ||
++        !data.message.reasoning_content
++      )) {
++        const reasonLabel = data.malformedReason || 'MALFORMED_FUNCTION_CALL';
+         // Internal ToolLoop continuation only: reuse processed messages; never re-enter handle/preprocessors.
+         currentMessagesForLoop.push({
+           role: 'user',
+-          content: '[系统提示]你的上一个回复在思维链里输出了call导致报错，不要在思维链里输出call啦，正常回复用户的回复吧！'
++          content: isExplicitMalformedResponse
++            ? '[系统提示]你的上一个回复触发了上游格式异常导致未能输出正文，请重新整理思路，直接给出回复或规范调用工具。'
++            : '[系统提示]你的上一个回复在思维链里输出了call导致报错，不要在思维链里输出call啦，正常回复用户的回复吧！'
+         });
+         const heartbeat = setInterval(() => {
+           if (!res.writableEnded && !res.destroyed) {
+@@ -896,7 +907,7 @@ class StreamHandler {
+         heartbeat.unref?.();
+         let response;
+         try {
+-          console.warn(`[VCP Stream Recovery] requestId=${id || 'unknown'} 上游 HTTP ${aiResponse.status} 返回 MALFORMED_FUNCTION_CALL；正在 ToolLoop 内追加 user 纠偏消息并直接补发上游（第 1/1 次，不经过预消息处理管线，不结束前端 SSE）。`);
++          console.warn(`[VCP Stream Recovery] requestId=${id || 'unknown'} 上游 HTTP ${aiResponse.status} 返回 ${reasonLabel}；正在 ToolLoop 内追加 user 纠偏消息并直接补发上游（第 1/1 次，不经过预消息处理管线，不结束前端 SSE）。`);
+           response = await fetchWithRetry(`${apiUrl}/v1/chat/completions`, {
+             method: 'POST',
+             headers: {
+@@ -930,10 +941,11 @@ class StreamHandler {
+       }
+ 
+       if (!abortController.signal.aborted && !res.writableEnded && !res.destroyed) {
++        const failedReasonLabel = data.malformedReason || 'MALFORMED_FUNCTION_CALL';
+         res.write(`data: ${JSON.stringify({
+        
+```
+
+**File**: `tests/malformedFunctionRecovery.test.js` (modified, +62/-1)
+```diff
+@@ -320,4 +320,65 @@ test('explicit user abort after complete tool tail never executes tools', async
+   assert.equal(s.stats.executed, 0);
+   assert.equal(s.stats.fetched, 0);
+   assert.equal(result.completed, false);
+-});
+\ No newline at end of file
++});
++
++const malformedResponseWithReasoning =
++  frame({ reasoning_content: '正在分析上下文并准备组织回复' }) +
++  frame({}, 'stop', 'MALFORMED_RESPONSE') +
++  'data: [DONE]\n\n';
++
++test('MALFORMED_RESPONSE with reasoning recovers once on same live connection', async () => {
++  let count = 0;
++  const s = setup(async (_url, options) => {
++    count++;
++    assert.equal(s.res.writableEnded, false);
++    assert.doesNotMatch(s.res.output, /MALFORMED_RESPONSE|\[DONE\]|"finish_reason":"stop"/);
++    const body = JSON.parse(options.body);
++    assert.equal(body.messages.at(-1).role, 'user');
++    assert.match(body.messages.at(-1).content, /你的上一个回复.*格式异常/);
++    return response(success('已从格式异常恢复'));
++  }, {
++    reasoningToContentEnabled: true,
++    reasoningToContentTag: 'think',
++    reasoningToContentModels: ['hydrogen']
++  });
++  const result = await s.handler.handle({}, s.res, response(malformedResponseWithReasoning));
++  assert.equal(count, 1);
++  assert.equal(result.completed, true);
++  assert.equal(result.aiText, '已从格式异常恢复');
++  assert.match(s.res.output, /<\/think>\\n/);
++  assert.match(s.res.output, /已从格式异常恢复/);
++  assert.doesNotMatch(s.res.output, /\[上游空回/);
++  assert.equal((s.res.output.match(/data: \[DONE\]/g) || []).length, 1);
++});
++
++test('second consecutive MALFORMED_RESPONSE reports explicit error and does not retry twice', async () => {
++  let count = 0;
++  const s = setup(async () => {
++    count++;
++    return response(malformedResponseWithReasoning);
++  });
++  const result = await s.handler.handle({}, s.res, response(malformedResponseWithReasoning));
++  assert.equal(count, 1);
++  assert.equal(result.completed, false);
++  assert.equal(result.aiText, '');
++  assert.match(s.res.output, /\[ERROR\] 上游生成失败：MALFORMED_RESPONSE/);
++  assert.doesNotMatch(s.res.output, /\[上游空回/);
++  assert.equal((s.res.output.match(/data: \[DONE\]/g) || []).length, 1);
++});
++
++test('hydrogen content_filter with reasoning still does not trigger semantic recovery', async () => {
++  let count = 0;
++  const s = setup(async () => {
++    count++;
++    return response(success('should not retry'));
++  });
++  const cfWithReasoning =
++    frame({ reasoning_content: '思考了若干字' }) +
++    frame({}, 'content_filter') +
++    'data: [DONE]\n\n';
++  const result = await s.handler.handle({}, s.res, response(cfWithReasoning));
++  assert.equal(count, 0);
++  assert.equal(result.completed, false);
++  assert.doesNotMatch(s.res.output, /\[ERROR\] 上游生成失败/);
++});
+```
+
+---
+
+### Incident Patch 2: `661e4000` (2026-12-15)
+**Commit Message**: fix1
+
+**File**: `Plugin.js` (modified, +1/-1)
+```diff
+@@ -19,7 +19,7 @@ const { assertToolArgsWithinLimit } = require('./modules/payloadLimits');
  const { referencesVault } = require('./modules/protectedToolArgs');
  const trust = require('./modules/trustRuntime');
  const { issueCallbackToken } = require('./modules/pluginCallbackCredential');
-@@ -1420,6 +1421,7 @@ class PluginManager extends EventEmitter {
+-const CORE_API_CONFIG_CONSUMERS = new Set(['AgentAssistant', 'AgentDream', 'CapturePreprocessor', 'OneRing', 'VCPBridgeServer', 'VCPTimeLine']);
++const CORE_API_CONFIG_CONSUMERS = new Set(['AgentAssistant', 'AgentDream', 'OneRing', 'VCPBridgeServer', 'VCPTimeLine']);
+ 
+ function addTrustedStdioUpstream(plugin, env) {
+     if (plugin.pluginType !== 'synchronous' || plugin.communication?.protocol !== 'stdio') return;
+```
+
+**File**: `Plugin/CapturePreprocessor/CapturePreprocessor.js` (modified, +36/-106)
+```diff
+@@ -1,13 +1,5 @@
+-const http = require('http');
+-const path = require('path');
+-const fs = require('fs').promises;
+ const { spawn } = require('child_process');
+ 
+-let vcpConfig = {};
+-let vcpProjectBasePath = '';
+-let serverPort = '8080';
+-let serverKey = '';
+-
+ const VCP_RAG_BLOCK_REGEX = /<!--\s*VCP_RAG_BLOCK_START\b[\s\S]*?<!--\s*VCP_RAG_BLOCK_END\s*-->/gi;
+ 
+ function stripVcpRagBlocks(text) {
+@@ -53,89 +45,6 @@ function replaceOutsideVcpRagBlocks(text, regex, replacement) {
+     return result + text.slice(lastIndex);
+ }
+ 
+-/**
+- * 通过 /v1/human/tool 端点调用分布式 ScreenPilot
+- * @param {Object} params ScreenPilot 的参数；command 默认为 ScreenCapture
+- * @returns {Promise<Object>} ScreenPilot 返回的数据对象
+- */
+-function callScreenPilot(params = {}) {
+-    return new Promise((resolve, reject) => {
+-        if (!serverKey) {
+-            return reject(new Error('VCP Server API Key is missing.'));
+-        }
+-
+-        const timeoutMs = parseInt(vcpConfig.MONITOR_TIMEOUT_MS || '30000', 10);
+-        const command = params.command || 'ScreenCapture';
+-
+-        let toolRequestBody = `<<<[TOOL_REQUEST]>>>
+-tool_name:「始」ScreenPilot「末」,
+-command:「始」${command}「末」`;
+-
+-        if (command === 'ScreenCapture') {
+-            toolRequestBody += `,\nocr:「始」false「末」`;
+-        }
+-
+-        if (params.hwnd) {
+-            toolRequestBody += `,\nhwnd:「始」${params.hwnd}「末」`;
+-        } else if (params.windowTitle) {
+-            toolRequestBody += `,\nwindowTitle:「始」${params.windowTitle}「末」`;
+-        }
+-
+-        toolRequestBody += `\n<<<[END_TOOL_REQUEST]>>>`;
+-
+-        const options = {
+-            hostname: '127.0.0.1',
+-            port: serverPort,
+-            path: '/v1/human/tool',
+-            method: 'POST',
+-            timeout: timeoutMs,
+-            headers: {
+-                'Content-Type': 'text/plain;charset=UTF-8',
+-                'Authorization': `Bearer ${serverKey}`,
+-                'Content-Length': Buffer.byteLength(toolRequestBody)
+-            }
+-        };
+-
+-        const req = http.request(options, (res) => {
+-            let data = '';
+-            res.setEncoding('utf8');
+-            res.on('data', (chunk) => {
+-                data += chunk;
+-            });
+-
+-            res.on('end', () => {
+-                if (res.statusCode >= 200 && res.statusCode < 300) {
+-                    try {
+-                        const parsed = JSON.parse(data);
+-                        resolve(parsed);
+-                    } catch (e) {
+-                        reject(new Error(`Failed to parse response: ${e.message}. Raw: ${data.substring(0, 100)}`));
+-                    }
+-                } else {
+-                    let errorMessage = `HTTP Error ${res.statusCode}`;
+-                    try {
+-                        const parsed = JSON.parse(data);
+-                        errorMessage = parsed.error || parsed.plugin_error || parsed.plugin_execution_error || errorMessage;
+-                    } catch (e) { }
+-                    reject(new Error(errorMessage));
+-                }
+-            });
+-        });
+-
+-        req.on('error', (e) => {
+-            reject(new Error(`Request failed: ${e.message}`));
+-        });
+-
+-        req.on('timeout', () => {
+-            req.destroy();
+-            reject(new Error(`ScreenPilot request timed out after ${timeoutMs}ms.`));
+-        });
+-
+-        req.write(toolRequestBody);
+-        req.end();
+-    });
+-}
+-
+ /**
+  * 使用 ffmpeg 将图片分辨率降低一半
+  * @param {string} base64WithPrefix 带有 MIME 前缀的 base64 字符串
+@@ -267,8 +176,34 @@ class CapturePreprocessor {
+         return content;
      }
  
-     async processToolCall(toolName, toolArgs, requestIp = null, sourceNode = null, executionOptions = {}) {
-+        assertToolArgsWithinLimit(toolArgs);
-         if (referencesVault(toolArgs) || trust.shellInputReferencesVaultDirectory(toolName, toolArgs)) {
-             throw new Error('Tool arguments reference a protected resource.');
-         }
-```
-
-**File**: `adminServer.js` (modified, +4/-3)
-```diff
-@@ -4,6 +4,7 @@
- const trust = require('./modules/trustRuntime');
- trust.bootstrapTrust(__dirname);
- const express = require('express');
-+const { PAYLOAD_LIMIT_BYTES } = require('./modules/payloadLimits');
- 
- const path = require("path");
- const { promises: fs, existsSync } = require("fs");
-@@ -139,9 +140,9 @@ const NO_CREDENTIAL_BLOCK_DURATION = 15 * 60 * 1000; // 无凭据DDoS触发封
- const app = express();
- app.set("trust proxy", true);
- app.use(cors({ origin: "*" }));
--app.use(express.json({ limit: "300mb" }));
--app.use(express.urlencoded({ limit: "300mb", extended: true }));
--app.use(express.text({ limit: "300mb", type: "text/plain" }));
-+app.use(express.json({ limit: PAYLOAD_LIMIT_BYTES }));
-+app.use(express.urlencoded({ limit: PAYLOAD_LIMIT_BYTES, extended: true }));
-+app.use(express.text({ limit: PAYLOAD_LIMIT_BYTES, type: "text/plain" }));
- 
- // ============================================================
- // Admin Authentication Middleware (从 server.js 复制并精简)
-```
-
-**File**: `config.env.example` (modified, +3/-0)
-```diff
-@@ -15,6 +15,9 @@
- # Image_Key: 访问VCP图片服务时需要提供的密码，同样用于安全保护。
- # File_Key: 访问VCP插件生成文档服务时需要提供的密码，同样用于安全保护。
- 
-+# 主服务和独立管理面板的 HTTP 请求体、单次工具调用的 JSON 参数共用此上限（MiB）。
-+# 仅接受正整数；未设置或无效时使用 300。修改后需重启相关服务。
-+# VCP_PAYLOAD_LIMIT_MB=300
- PORT=6005
- Image_Key=YOUR_IMAGE_KEY_SUCH_AS_Images_aBcDeFgHiJk
- File_Key=YOUR_FILE_KEY_SUCH_AS_123456
-```
-
-**File**: `modules/payloadLimits.js` (added, +82/-0)
-```diff
-@@ -0,0 +1,82 @@
-+'use strict';
+-    async processMessages(messages, requestConfig = {}) {
+-        const currentConfig = { ...vcpConfig, ...requestConfig };
++    async _callScreenPilot(params = {}) {
++        if (!this.dispatchCapture) throw new Error('ScreenPilot dispatcher is unavailable.');
 +
-+const MIB = 1024 * 1024;
-+const DEFAULT_PAYLOAD_LIMIT_MIB = 300;
-+const configuredMiB = Number(process.env.VCP_PAYLOAD_LIMIT_MB);
-+const PAYLOAD_LIMIT_BYTES = Number.isSafeInteger(configuredMiB * MIB)
-+  && Number.isSafeInteger(configuredMiB) && configuredMiB > 0
-+  ? configuredMiB * MIB
-+  : DEFAULT_PAYLOAD_LIMIT_MIB * MIB;
-+
-+function assertToolArgsWithinLimit(args, limitBytes = PAYLOAD_LIMIT_BYTES) {
-+  let bytes = 0;
-+  const ancestors = new Set();
-+
-+  function add(size) {
-+    bytes += size;
-+    if (bytes > limitBytes) {
-+      const error = new Error(`Tool arguments exceed the ${limitBytes}-byte payload limit.`);
-+      error.code = 'TOOL_ARGS_TOO_LARGE';
-+      throw error;
-+    }
-+  }
-+
-+  function addString(value) {
-+    add(2); // Quotes.
-+    // Encode in bounded chunks so validating a large string doesn't allocate a second full copy.
-+    for (let start = 0; start < value.length;) {
-+      let end = Math.min(start + 8192, value.length);
-+      const last = value.charCodeAt(end - 1);
-+      const next = value.charCodeAt(end);
-+      if (last >= 0xd800 && last <= 0xdbff && next >= 0xdc00 && next <= 0xdfff) end++;
-+      add(Buffer.byteLength(JSON.stringify(value.slice(start, end))) - 2);
-+      start = end;
-+    }
-+  }
-+
-+  function visit(value, key, beforeValue) {
-+    if (value != null && typeof value.toJSON === 'function') value = value.toJSON(key);
-+    // Object properties of these types are omitted; array callers count them as null.
-+    if (value === undefined || typeof value === 'function' || typeof value === 'symbol') return false;
-+    beforeValue?.();
-+
-+    if (typeof value === 'string') {
-+      addString(value);
-+    } else if (value === null || typeof value !== 'object' || value instanceof Number
-+      || value instanceof String || value instanceof Boolean) {
-+      add(Buffer.byteLength(JSON.stringify(value)));
-+    } else {
-+      if (ancestors.has(value)) throw new TypeError('Tool arguments must be JSON-serializable.');
-+      ancestors.add(value);
-+      add(2); // Brackets or braces.
-+      if (Array.isArray(value)) {
-+        const length = value.length;
-+        for (let i = 0; i < length; i++) {
-+          if (i > 0) add(1);
-+          if (!visit(value[i], String(i))) add(4);
++        const command = params.command || 'ScreenCapture';
++        const args = { command };
++        if (command === 'ScreenCapture') {
++            args.ocr = 'false';
++            if (params.hwnd) args.hwnd = params.hwnd;
++            else if (params.windowTitle) args.windowTitle = params.windowTitle;
 +        }
-+      } else {
-+        let first = true;
-+        for (const key of Object.keys(value)) {
-+          visit(value[key], key, () => {
-+            if (!first) add(1);
-+            first = false;
-+            addString(key);
-+            add(1); // Colon.
-+          });
-+        }
-+      }
-+      ancestors.delete(value);
-+    }
-+    return true;
-+  }
 +
-+  try {
-+    visit(args ?? {}, '');
-+  } catch (error) {
-+    if (error.code === 'TOOL_ARGS_TOO_LARGE') throw error;
-+    throw new TypeError('Tool arguments must be JSON-serializable.');
-+  }
++        let timer;
++        try {
++            // Bound preprocessing latency; the dispatcher owns in-flight tool execution.
++            const deadline = new Promise((_, reject) => {
++                timer = setTimeout(() => reject(new Error(`ScreenPilot request timed out after ${this.timeoutMs}ms.`)), this.timeoutMs);
++            });
++            return await Promise.race([deadline, this.dispatchCapture(args)]);
++        } catch (error) {
++            let detail;
++            try { detail = JSON.parse(error.message); } catch { /* plain dispatcher error */ }
++            throw new Error(detail?.plugin_error || detail?.plugin_execution_error || detail?.error || error.message);
++        } finally {
++            clearTimeout(timer);
++        }
++    }
++
++    async processMessages(messages) {
+         let systemPrompt
+```
+
+**File**: `Plugin/CapturePreprocessor/plugin-manifest.json` (modified, +1/-1)
+```diff
+@@ -3,7 +3,7 @@
+   "name": "CapturePreprocessor",
+   "version": "1.1.0",
+   "displayName": "捕获预处理器",
+-  "description": "预消息处理器: 检测 {{VCPScreenShot}}, {{VCPScreenShotMini}}, {{VCPScreenShot:窗口标题}}, {{VCPScreenShotMini:窗口标题}}, {{VCPScreenShot:28182346}}, {{VCPScreenShot:[很长的标题带空格和标点]}}, {{VCPWindowList}}, {{VCPProcessList}} 和 {{VCPCameraCapture(N)}} 占位符。通过 /v1/human/tool 透明调用分布式 ScreenPilot，将截图或当前窗口状态注入为即时上下文；VCPWindowList 与 VCPProcessList 均调用 QueryWindows，同轮自动去重，返回可枚举窗口及其关联进程、HWND和标题（不包含无窗口后台进程）。冒号后的纯数字截图目标会按 hwnd 精确定位，方括号目标用于兼容带空格、冒号、逗号等标点的长窗口标题。",
++  "description": "预消息处理器：检测 {{VCPScreenShot}}、{{VCPScreenShotMini}}、{{VCPScreenShot:窗口标题}}、{{VCPScreenShotMini:窗口标题}}、{{VCPScreenShot:28182346}}、{{VCPScreenShot:[很长的标题带空格和标点]}}、{{VCPWindowList}} 和 {{VCPProcessList}}。通过后端内部调度调用分布式 ScreenPilot，将截图或窗口状态注入上下文。VCPWindowList 与 VCPProcessList 均调用 QueryWindows，同轮去重，仅返回可枚举窗口及关联进程、HWND 和标题。纯数字目标按 HWND 定位，方括号目标兼容带标点的长窗口标题。",
+   "author": "VCPToolBox",
+   "pluginType": "messagePreprocessor",
+   "entryPoint": {
+```
+
+**File**: `tests/capturePreprocessorDispatch.test.js` (added, +41/-0)
+```diff
+@@ -0,0 +1,41 @@
++const assert = require('node:assert/strict');
++const { test } = require('node:test');
++const capture = require('../Plugin/CapturePreprocessor/CapturePreprocessor');
++
++function messages(system) {
++    return [{ role: 'system', content: system }, { role: 'user', content: 'check' }];
 +}
 +
-+module.exports = { PAYLOAD_LIMIT_BYTES, assertToolArgsWithinLimit };
++function init(processToolCall, config = {}) {
++    capture.initialize(config, { pluginManager: { processToolCall } });
++}
++
++test('dispatches screenshot and deduplicates window aliases without API credentials', async () => {
++    const calls = [];
++    const image = { type: 'image_url', image_url: { url: 'data:image/png;base64,AA==' } };
++    const windows = { type: 'text', text: 'Window list' };
++    init(async (...args) => {
++        calls.push(args);
++        return { content: [args[1].command === 'ScreenCapture' ? image : windows] };
++    });
++    const input = messages('Monitor {{VCPScreenShot:QQ}} {{VCPWindowList}} {{VCPProcessList}}');
++    await capture.processMessages(input);
++    assert.deepEqual(calls, [
++        ['ScreenPilot', { command: 'ScreenCapture', ocr: 'false', windowTitle: 'QQ' }, null, 'CapturePreprocessor'],
++        ['ScreenPilot', { command: 'QueryWindows' }, null, 'CapturePreprocessor']
++    ]);
++    assert.equal(input[0].content, 'Monitor');
++    assert.deepEqual(input[1].content, [{ type: 'text', text: 'check' }, image, windows]);
++});
++
++test('surfaces dispatcher failures and does not wait indefinitely for a node', async () => {
++    init(async () => { throw new Error(JSON.stringify({ plugin_error: 'ScreenPilot offline' })); });
++    const offline = messages('{{VCPScreenShot:QQ}}');
++    await capture.processMessages(offline);
++    assert.match(offline[1].content[0].text, /ScreenShot\(QQ\): ScreenPilot offline/);
++
++    init(() => new Promise(() => {}), { MONITOR_TIMEOUT_MS: '10' });
++    const timeout = messages('{{VCPWindowList}}');
++    await capture.processMessages(timeout);
++    assert.match(timeout[1].content[0].text, /WindowList: ScreenPilot request timed out after 10ms/);
++});
+```
+
+---
+
+### Incident Patch 3: `dc8c548a` (2026-12-15)
+**Commit Message**: feat(loop): 流式响应提供每轮输入来源和存档生效通知
+
+按实际派发请求生成限量统计，仅随首个用量帧返回。存档拼接后给出分项估算，跨回复复用时只去重通知，保留请求重建。补充来源、原生图片、工具轮次和接续回归测试。
+
+**File**: `docs/LOOP_CONTEXT_COMPACTION.md` (modified, +10/-1)
+```diff
+@@ -78,4 +78,13 @@
+ - 看存档事件的结果、耗时与缓存命中，再看等待、拼接、接续及跳过原因，区分“未达到压缩线”“存档失败”“历史不匹配”和“拼接没有收益”。
+ - 观测模式不写存档正文；主动模式会把存档正文写入磁盘，接续记录也保存存档内容，可能包含对话、工具结果和工作区信息。请限制目录访问，并按部署要求管理日志和归档。七天清理随相关写入执行，不是独立定时清理；每日 JSONL 不参与该清理。
+ 
+-目录解析见 [`logDir()`](../modules/vcpLoop/breakpointCompaction.js:257)。
+\ No newline at end of file
++目录解析见 [`logDir()`](../modules/vcpLoop/breakpointCompaction.js:257)。
++
++## 流式响应中的上下文统计
++
++以下字段均在 SSE 的 JSON 顶层，客户端可忽略。非流式响应不变。
++
++- `vcp_input_audit: { items, truncated? }`：每次主模型派发在首个含 `usage` 对象的转发帧上附带一次，没有用量帧则不附带。统计对象为本次投影后的请求，不是历次请求的累计量。最多 200 项、16 KiB，省略时 `truncated: true`。
++- `items` 按 `kind` 区分。`system`、`message`、`archive` 和其他可计量文本 `other` 汇总 `count`、`chars`、`tokensEstimate`。工具结果 `tool` 分段提供 `chars`、`tokensEstimate` 和可用的 `name`，图片 `image` 在可识别时提供 `width`、`height`。明细用 `source` 标注消息序号，有本次工具循环来源时附 `round`（从 1 开始）。未识别的内容块只记 `other` 和 `source`。不返回原文、图片地址或数据。
++- `vcp_checkpoint: { tokensBefore, tokensAfter, triggerTokens, waitTokens, tokenParts }`：存档拼接实际生效后，在读取对应上游响应时发送空 `delta` 通知。前两项为拼接前后的消息估算，后两项为当前压缩线和等待线。`tokenParts` 将拼接后消息分为系统前缀 `system`、存档 `archive`、保留的原文及提示 `retained`、切点后消息 `tail`。这些估算不替代上游 `usage`。
++- 同一进程记住最近 4096 个已写出通知的存档，复用时仍重建请求，不重复通知。重启或记录淘汰后可能再次通知。仅生成、未拼接的存档不会产生通知。
 \ No newline at end of file
 ```
 
-**File**: `modules/vcpLoop/toolExecutor.js` (modified, +14/-0)
+**File**: `modules/chatCompletionHandler.js` (modified, +1/-0)
 ```diff
-@@ -6,6 +6,7 @@ const { pathToFileURL } = require('url');
- const { cosineSimilarity } = require('../../EmbeddingUtils');
- const { findLastRealUserMessage } = require('../messageProcessor');
- const toolCallRecordStore = require('../toolCallRecordStore');
-+const { assertToolArgsWithinLimit } = require('../payloadLimits');
- const { referencesVault } = require('../protectedToolArgs');
- const jevRiverReranker = require('../jevRiverReranker'); // river semantic:N 的级联第二阶段
- const jevToolCallExp = require('../jevToolCallExp');
-@@ -217,6 +218,11 @@ class ToolExecutor {
-    */
-   async execute(toolCall, clientIp, contextMessages = [], executionMeta = {}) {
-     const { name, args, river, vref, archeryNoReply } = toolCall;
-+    try {
-+      assertToolArgsWithinLimit(args);
-+    } catch (error) {
-+      return this._createErrorResult(name, error.message);
-+    }
-     if (referencesVault(args)) return this._createErrorResult(name, 'Tool arguments reference a protected resource.');
-     if (toolCall[JEV_PLANNING_ERROR]) {
-       return this._createErrorResult(name, toolCall[JEV_PLANNING_ERROR]);
-@@ -373,6 +379,14 @@ class ToolExecutor {
-       }
-     }
+@@ -1570,6 +1570,7 @@ class ChatCompletionHandler {
+         ...this.config,
+         handoffGate,
+         loopCompaction,
++        initialRequestBody: finalUpstreamBody,
+         touchRequestActivity,
+         pluginManager: toolScope || pluginManager,
+         toolExecutor: toolScope ? Object.assign(Object.create(this.toolExecutor), { pluginManager: toolScope }) : this.toolExecutor,
+```
+
+**File**: `modules/handlers/streamHandler.js` (modified, +46/-9)
+```diff
+@@ -5,6 +5,7 @@ const contextBudget = require('../contextBudget.js');
+ const finalContextStore = require('../finalContextStore.js');
+ const roleDivider = require('../roleDivider.js');
+ const { formatToolResultBatch, projectToolBatchForUpstream, buildToolPayloadMessage } = require('../toolResultBatch.js');
++const { buildInputAudit } = require('../inputAudit');
+ const { NATIVE_CALL_ID, collectStreamToolCalls, admitNativeCalls, rejectionNotice, buildNativeToolMessages } = require('../nativeToolLoop');
+ const protocolCorrection = require('../vcpLoop/protocolCorrection');
+ const { gateBusyAt } = require('../vcpLoop/breakpointCompaction');
+@@ -130,6 +131,16 @@ class StreamHandler {
  
-+    // Context injection can enlarge otherwise valid arguments before recording or scheduling.
-+    if (river || vref) {
-+      try {
-+        assertToolArgsWithinLimit(args);
-+      } catch (error) {
-+        return this._createErrorResult(name, error.message);
+     let currentMessagesForLoop = originalBody.messages ? JSON.parse(JSON.stringify(originalBody.messages)) : [];
+     let recursionDepth = 0;
++    // 来源只跟随消息对象，不写入历史或模型请求。
++    const receipts = new WeakMap();
++    let sentBody = this.context.initialRequestBody ?? projectToolBatchForUpstream(originalBody);
++    const appendReceipts = (messages, groups) => {
++      for (const message of messages) {
++        const matched = message.role === 'tool' ? groups.filter(g => g.callId === message.tool_call_id) : groups;
++        receipts.set(message, { round: recursionDepth + 1, groups: matched.map(g => ({ name: g.name })) });
 +      }
-+    }
-     const recordHandle = toolCallRecordStore.beginRecord({
-       toolName: name,
-       args,
-```
-
-**File**: `server.js` (modified, +4/-3)
-```diff
-@@ -5,6 +5,7 @@ const { createLocalHumanTool } = require('./modules/localHumanTool');
- const { once } = require('node:events');
- trust.bootstrapTrust(__dirname);
- const express = require('express');
-+const { PAYLOAD_LIMIT_BYTES } = require('./modules/payloadLimits');
- const schedule = require('node-schedule');
- const lunarCalendar = require('chinese-lunar-calendar');
- const dayjs = require('dayjs');
-@@ -620,9 +621,9 @@ app.set('trust proxy', true); // 新增：信任代理，以便正确解析 X-Fo
- app.use(cors({ origin: '*' })); // 启用 CORS，允许所有来源的跨域请求，方便本地文件调试
- 
- // 在路由决策之前解析请求体，以便 req.body 可用
--app.use(express.json({ limit: '300mb' }));
--app.use(express.urlencoded({ limit: '300mb', extended: true }));
--app.use(express.text({ limit: '300mb', type: 'text/plain' })); // 新增：用于处理纯文本请求体
-+app.use(express.json({ limit: PAYLOAD_LIMIT_BYTES }));
-+app.use(express.urlencoded({ limit: PAYLOAD_LIMIT_BYTES, extended: true }));
-+app.use(express.text({ limit: PAYLOAD_LIMIT_BYTES, type: 'text/plain' }));
- 
- // 新增：IP追踪中间件
- app.use((req, res, next) => {
-```
-
-**File**: `tests/approvalFeedbackPassthrough.test.js` (modified, +43/-1)
-```diff
-@@ -10,6 +10,7 @@ const fs = require('node:fs');
- const path = require('node:path');
- const vm = require('node:vm');
- const acorn = require('acorn');
-+const { assertToolArgsWithinLimit } = require('../modules/payloadLimits');
- 
- const PLUGIN_SOURCE = fs.readFileSync(
-     path.join(__dirname, '..', 'Plugin.js'),
-@@ -376,6 +377,39 @@ test('允许后执行失败：错误文本仍包含允许留言', () => {
- 
- const PROCESS_TOOL_BODY = extractMethodBody(PLUGIN_AST, PLUGIN_SOURCE, 'processToolCall');
- 
-+test('oversized tool args are rejected before recording, scheduling or dispatch', async () => {
-+    const args = { timely_contact: '2030-01-01', content: '中'.repeat(100) };
-+    const checkLimit = value => assertToolArgsWithinLimit(value, 64);
-+    const sandbox = {
-+        assertToolArgsWithinLimit: checkLimit,
-+        referencesVault: () => false,
-+        JEV_PLANNING_ERROR: Symbol('planning error'),
-+        jevToolCallExp: { isVirtualToolName: () => false },
-+        toolCallRecordStore: { beginRecord: () => assert.fail('must not record oversized args') }
++      currentMessagesForLoop.push(...messages);
 +    };
-+    const runPlugin = vm.runInNewContext(
-+        `(async function (toolName, toolArgs, requestIp, sourceNode, executionOptions = {}) {${PROCESS_TOOL_BODY}})`,
-+        sandbox
-+    );
-+    await assert.rejects(runPlugin('DemoTool', args), { code: 'TOOL_ARGS_TOO_LARGE' });
-+
-+    const executeBody = extractMethodBody(EXECUTOR_AST, EXECUTOR_SOURCE, 'execute');
-+    const execute = vm.runInNewContext(
-+        `(async function (toolCall, clientIp, contextMessages, executionMeta) {${executeBody}})`,
-+        sandbox
-+    );
-+    const executor = {
-+        _createErrorResult: (_name, message) => ({ success: false, error: message }),
-+        _scheduleTimedToolCall: () => assert.fail('must not schedule oversized args'),
-+        _resolveVRefFiles: async () => ['file:///' + 'x'.repeat(100)]
-+    };
-+    const expected = { success: false, error: 'Tool arguments exceed the 64-byte payload limit.' };
-+    assert.deepEqual(await execute.call(executor, { name: 'DemoTool', args }), expected);
-+    assert.deepEqual(await execute.call(executor, {
-+        name: 'DemoTool', args: { timely_contact: '2030-01-01' }, vref: 'lookup'
-+    }), expected);
-+});
-+
- test('真实工具审核链：普通、富内容、裸数组、短路、异常均携带允许留言且不污染参数', async () => {
-     const image = { type: 'image_url', image_url: { url: 'data:image/png;base64,AAAA' } };
-     const cases = [
-@@ -392,6 +426,14 @@ test('真实工具审核链：普通、富内容、裸数组、短路、异常
-             `(async function processToolCall(toolName, toolArgs, requestIp = null, sourceNode = null, executionOptions = {}) {${PROCESS_TOOL_BODY}})`,
-             {
-                 console, setTimeout, clearTimeout,
-+                process: { platform: process.platform },
-+                assertToolArgsWithinLimit,
-+                referencesVault: () => false,
-+                trust: {
-+                    shellInputReferencesVaultDirectory: () => false,
-+                    containsVaultMarker: () => false
-+                },
-+                jevToolReview: { review: async () => null },
-                 resolveArgsFileUrls: async () => {},
-                 buildToolChangePreview: () => null,
-                 getFormattedLocalTimestamp: () => 'test-time',
-@@ -426,7 +468,7 @@ test('真实工具审核链：普通、富内容、裸数组、短路、异常
-             result = await run.call(ctx, 'DemoTool', { command: 'read' });
-             assert.equal(output.error, undefined);
-         } catch (error) {
--            assert.equal(output.error, true);
-+            if (!output.error) throw error;
-             result = JSON.parse(error.message);
-         }
-         assert.equal(result.__vcpApprovalFeedback, '审核留言');
+     const maxRecursion = maxVCPLoopStream || 5;
+     const maxCorrectionRetries = protocolCorrection.getMaxCorrectionRetries(this.context.maxProtocolCorrectionRetries);
+     let correctionRetries = 0;
+@@ -193,6 +204,15 @@ class StreamHandler {
+ 
+     // 辅助函数：处理 AI 响应流 (优化版：直通转发 + 后台解析 + chunk 空闲超时保护)
+     const readAIResponseStream = async (aiResponse, isInitialCall) => {
++      let auditSent = false;
++      if (!res.writableEnded && !res.destroyed) {
++        try {
++          this.context.loopCompaction?.sendNoticeOnce?.(vcp_checkpoint => {
++            res.write(`data: ${JSON.stringify({ object: 'chat.completion.chunk', model: originalBody.model,
++              choices: [{ index: 0, delta: {}, finish_reason: null }], vcp_checkpoint })}\n\n`);
++          });
++        } catch { /* 通知失败不影响正文，接续时可重试 */ }
++      }
+       return new Promise((resolve, reject) => {
+         const decoder = new StringDecoder('utf8');
+         let collectedContentThisTurn = '';
+@@ -373,7 +393,20 @@ class StreamHandler {
+             invalidPayload = true;
+             return;
+           }
+-          const transformed = transformParsedDataForClient(parsedData);
++          let transformed = transformParsedDataForClient(parsedData);
++          if (transformed && typeof transformed === 'object' && !Array.isArray(transformed)) {
++            if ('vcp_checkpoint' in transformed || 'vcp_input_audit' in transformed) {
++              transformed = { ...transformed };
++              delete transformed.vcp_checkpoint;
++              delete transformed.vcp_input_audit;
++            }
++            if (!auditSent && transformed.usage && typeof transformed.usage === 'object') {
++              auditSent = true;
++              try {
++                transformed = { ...transformed, vcp_input_audit: buildInputAudit(sentBody, receipts) };
++              } catch { /* 保留原始用量和正文 */ }
++            }
++          }
+           if (!Array.isArray(transformed?.choices) || !sawNativeToolCall) {
+             res.write(`data: ${JSON.stringify(transformed)}\n`);
+             return;
+@@ -416,7 +449,7 @@ class StreamHandler {
+           }
+ 
+           if (pending.length && !nativeToolOverflow) {
+-            const frame = `data: ${JSON.stringify({ ...transformed, usage: undefined, choices: pending })}\n\n`;
++            const frame = `data: ${JSON.stringify({ ...transformed, usage: undefined, vcp_input_audit: undefined, choices: pending })}\n\n`;
+             nativeToolBytes += Buffer.byteLength(frame);
+             if (nativeToolBytes > MAX_NATIVE_TOOL_BYTES) {
+               nativeToolOverflow = true;
+@@ -769,6 +802,7 @@ class StreamHandler {
+     };
+ 
+     const noteLoopRequest = (body) => {
++      sentBody = body;
+       budgetGuard?.noteRequest(body);
+       return body;
+     };
+@@ -793,9 +827,12 @@ class StreamHandler {
+     });
+ 
+     const prepareLoopRequest = (roundStartIndex) => {
+-      const build = () => projectToolBatchForUpstream({ ...originalBody, messages: currentMessagesForLoop, stream: true });
++      const build = () => projectToolBatchForUpstream({ ...originalBody, messages: currentMessagesForLoop, stream: true }, receipts);
+       let body = build();
+-      if (!budgetGuard?.active) return body;
++      if (!budgetGuard?.active) {
++        sentBody = body;
++        return body;
++      }
+       let check = budgetGuard.check(body, 'tool_loop', { silent: budgetGuard.enforcing });
+       if (check.over && budgetGuard.enforcing) {
+         const slimmed = contextBudget.slimToFit(currentMessagesForLoop, roundStartIndex, () => budgetGuard.check(build(), 'tool_loop', { silent: true }).over);
+@@ -869,7 
 ```
 
-**File**: `tests/payloadLimits.test.js` (added, +40/-0)
+**File**: `modules/inputAudit.js` (added, +132/-0)
 ```diff
-@@ -0,0 +1,40 @@
+@@ -0,0 +1,132 @@
 +'use strict';
 +
-+const test = require('node:test');
-+const assert = require('node:assert/strict');
-+const { readFileSync } = require('node:fs');
-+const vm = require('node:vm');
-+const { assertToolArgsWithinLimit } = require('../modules/payloadLimits');
++const { estimateTextTokens, isToolResultMessage } = require('./contextBudget');
++const MAX_ITEMS = 200;
++const MAX_BYTES = 16 * 1024;
 +
-+test('shared payload limit defaults to 300 MiB and accepts a positive integer override', () => {
-+  const source = readFileSync(require.resolve('../modules/payloadLimits'), 'utf8');
-+  for (const [configured, expected] of [
-+    [undefined, 300], ['0', 300], ['-1', 300], ['0.5', 300], ['invalid', 300], ['12', 12]
-+  ]) {
-+    const module = { exports: {} };
-+    vm.runInNewContext(source, { module, process: { env: { VCP_PAYLOAD_LIMIT_MB: configured } } });
-+    assert.equal(module.exports.PAYLOAD_LIMIT_BYTES, expected * 1024 * 1024);
-+  }
-+});
++// 仅读取内嵌图片的有限头部，不访问链接，不解码像素。
++function dimensions(part) {
++    const url = part.image_url?.url ?? part.image_url;
++    if (typeof url !== 'string') return {};
++    const prefix = /^data:image\/(?:png|gif|jpe?g|webp);base64,/i.exec(url.slice(0, 48));
++    if (!prefix) return {};
++    const b = Buffer.from(url.slice(prefix[0].length, prefix[0].length + 8192), 'base64');
++    const size = (width, height) => width && height ? { width, height } : {};
++    if (b.length >= 24 && b.readUInt32BE(0) === 0x89504e47 && b.toString('latin1', 12, 16) === 'IHDR')
++        return size(b.readUInt32BE(16), b.readUInt32BE(20));
++    if (b.length >= 10 && /^GIF8[79]a/.test(b.toString('latin1', 0, 6)))
++        return size(b.readUInt16LE(6), b.readUInt16LE(8));
++    if (b.length >= 30 && b.toString('latin1', 8, 16) === 'WEBPVP8X')
++        return size(1 + b.readUIntLE(24, 3), 1 + b.readUIntLE(27, 3));
++    if (b[0] === 255 && b[1] === 216) {
++        for (let p = 2; p + 9 <= b.length && b[p] === 255;) {
++            if ([192, 193, 194].includes(b[p + 1])) return size(b.readUInt16BE(p + 7), b.readUInt16BE(p + 5));
++            if (b[p + 1] === 218) break;
++            p += 2 + b.readUInt16BE(p + 2);
++        }
++    }
++    return {};
++}
 +
-+test('tool argument limit counts compact JSON in UTF-8, including keys, escapes and emoji', () => {
-+  const shared = { '键': '中\n"\\' };
-+  for (const args of [
-+    {},
-+    { shared, list: [shared, undefined, null, true, NaN, 17], ignored: undefined },
-+    { url: 'file:///large.bin', timestamp: new Date(0) },
-+    { text: 'a'.repeat(8191) + '😀' + '\ud800' + '\ud800' + '\udc00' },
-+    { text: 'a'.repeat(8191) + '\ud800' + 'x' + '😀' }
-+  ]) {
-+    const bytes = Buffer.byteLength(JSON.stringify(args));
-+    assert.doesNotThrow(() => assertToolArgsWithinLimit(args, bytes));
-+    assert.throws(() => assertToolArgsWithinLimit(args, bytes - 1), { code: 'TOOL_ARGS_TOO_LARGE' });
-+  }
-+});
++function toolFields(group) {
++    const name = group?.name;
++    return typeof name === 'string' && /^[a-zA-Z_][a-zA-Z0-9_-]{0,63}$/.test(name) ? { name } : {};
++}
 +
-+test('overlimit errors do not echo tool argument content', () => {
-+  assert.throws(
-+    () => assertToolArgsWithinLimit({ secret: 'should-not-appear'.repeat(10000) }, 32),
-+    { code: 'TOOL_ARGS_TOO_LARGE', message: 'Tool arguments exceed the 32-byte payload limit.' }
-+  );
-+});
-\ No newline at end of file
++// 历史标签只用于分段。多模态块之间补的换行用于匹配标签，不计入字符数。
++function* toolSections(texts, groups) {
++    const text = texts.join('\n');
++    const offsets = new Set();
++    let offset = 0;
++    for (const part of texts) {
++        offset += part.length;
++        offsets.add(offset++);
++    }
++    const runtime = text.startsWith('<!-- VCP_TOOL_PAYLOAD -->');
++    const pattern = runtime ? /^\[(\d+)\] [^\r\n]+$/gm : /\[\[VCP调用结果信息汇总[：:]\r?\n- 工具名称:/g;
++    let index = 0;
++    let start = 0;
++    const section = end => ({
++        text: text.slice(start, end).replace(/\n/g, (ch, pos) => offsets.has(start + pos) ? '' : ch),
++        ...toolFields(groups?.[Math.max(0, index - 1)]),
++    });
++    for (const match of text.matchAll(pattern)) {
++        if (runtime && Number(match[1]) !== index + 1) continue;
++        if (runtime && groups) {
++            if (index >= groups.length || groups.length === 1) continue;
++            if (match[0] !== `[${index + 1}] ${String(groups[index].name || '工具').replace(/[\r\n]+/g, ' ')}`) continue;
++        }
++        if (index > 0) {
++            yield section(match.index);
++            start = match.index;
++        }
++        index++;
++    }
++    yield section(text.length);
++}
++
++function buildInputAudit(body, receipts = new WeakMap()) {
++    const items = [];
++    const totals = new Map();
++    let truncated = false;
++    const add = item => {
++        if (items.length >= MAX_ITEMS) truncated = true;
++        else items.push(item);
++    };
++    const sum = (kind, text) => {
++        const total = totals.get(kind) || { kind, count: 0, chars: 0, tokensEstimate: 0 };
++        total.count++;
++        total.chars += text.length;
++        total.tokensEstimate += estimateTextTokens(text);
++        totals.set(kind, total);
++    };
++    for (const [i, message] of (body.messages || []).entries()) {
++        if (!message) continue;
++        const source = `消息 ${i + 1}`;
++        const receipt = receipts.get(message);
++        const origin = receipt ? { source, round: receipt.round } : { source };
++        const parts = Array.isArray(message.content) ? message.content : [message.content];
++        const texts = [];
++        for (const part of parts) {
++            if (['image_url', 'image', 'input_image'].includes(part?.type)) {
++                if (!truncated) add({ kind: 'image', ...origin, ...dimensions(part) });
++            } else if (typeof part === 'string') texts.push(part);
++            else if (typeof part?.text === 'string') texts.push(part.text);
++            else if (part) add({ kind: 'other', source });
++        }
++        const text = texts.join('');
++        if (receipt?.groups.length === 0) {
++            sum('other', text);
++        } else if (receipt || isToolResultMessage(message) || text.trimStart().startsWith('【工具返回批次开始｜')) {
++            const native = ['tool', 'function'].includes(message.role);
++            const sections = native ? [{ text, ...toolFields(receipt?.groups[0] ?? message) }]
++                : toolSections(texts, receipt?.groups);
++            for (const { text: section, ...fields } of sections) {
++                if (truncated) break;
++                add({ kind: 'tool', ...origin, ...fields, chars: section.length, tokensEstimate: estimateTextTokens(section) });
++            }
++        } else if (text) {
++            const system = ['system', 'developer'].includes(message.role);
++            sum(system ? 'system' : text.start
+```
+
+**File**: `modules/nativeToolResultMedia.js` (modified, +10/-3)
+```diff
+@@ -14,7 +14,7 @@ function normalizeToolImage(url, detail) {
+  * Chat's tool role carries text only. Lift images after the entire contiguous
+  * assistant/tool exchange, never between results or into the conversation history.
+  */
+-function projectNativeToolResultMedia(body) {
++function projectNativeToolResultMedia(body, receipts) {
+     const messages = body?.messages;
+     if (!Array.isArray(messages)) return body;
+     const projected = [];
+@@ -62,10 +62,17 @@ function projectNativeToolResultMedia(body) {
+             const notice = images.length
+                 ? `[${label}: ${images.length} image(s) attached after the tool batch.]`
+                 : `[${label}: no supported image payload.]`;
+-            projected.push({ ...result, content: [...text.map(part => part.text), notice].join('\n') });
++            const copy = { ...result, content: [...text.map(part => part.text), notice].join('\n') };
++            if (receipts?.has(result)) receipts.set(copy, receipts.get(result));
++            projected.push(copy);
+             if (images.length) media.push({ type: 'text', text: `${label} — image attachment(s):` }, ...images);
+         }
+-        if (media.length) projected.push({ role: 'user', content: media });
++        if (media.length) {
++            const attachment = { role: 'user', content: media };
++            const receipt = receipts?.get(results[0]);
++            if (receipt) receipts.set(attachment, { round: receipt.round, groups: [] });
++            projected.push(attachment);
++        }
+         index = end - 1;
+     }
+ 
+```
+
+**File**: `modules/toolResultBatch.js` (modified, +6/-2)
+```diff
+@@ -107,7 +107,7 @@ function projectBatchWrapperText(text, role) {
+ const DISPLAY_NAME_ROLES = new Set(['system', 'developer', 'user', 'assistant']);
+ 
+ /** Request-only projection. Preserve native tool/function names and internal history. */
+-function projectToolBatchForUpstream(body) {
++function projectToolBatchForUpstream(body, receipts) {
+     if (!body || !Array.isArray(body.messages)) return body;
+     const projected = guardMarkdownDataImagesForUpstream(projectBatchWrappersForUpstream(body));
+     let changed = false;
+@@ -120,7 +120,11 @@ function projectToolBatchForUpstream(body) {
+         changed = true;
+         return outboundMessage;
+     });
+-    return projectNativeToolResultMedia(changed ? { ...projected, messages } : projected);
++    if (receipts) messages.forEach((message, i) => {
++        const original = body.messages[i];
++        if (message && message !== original && receipts.has(original)) receipts.set(message, receipts.get(original));
++    });
++    return projectNativeToolResultMedia(changed ? { ...projected, messages } : projected, receipts);
+ }
+ 
+ function projectBatchWrappersForUpstream(body) {
+```
+
+**File**: `modules/vcpLoop/breakpointCompaction.js` (modified, +35/-7)
+```diff
+@@ -24,6 +24,9 @@ const CARRY_SCAN_LIMIT = 64; // 每句最多往前看这么多个批次
+ const BATCH_END_PATTERN = /<<<\[VCP_TOOL_BATCH_END:([^\]\r\n]+)\]>>>/g;
+ // 还在路上的存档，按契约点记下，下一句进来可以接着等；只在内存里，后台重启就丢（下一句重新压缩）。
+ const carryJobs = new Map();
++// 同一份存档可能通过批次和原生调用两种契约接续。只去重通知，不跳过拼接。
++const notified = new Set();
++const MAX_NOTICES = 4096;
+ 
+ function carryKey(anchor) {
+     return createHash('sha256').update(String(anchor)).digest('hex').slice(0, 32);
+@@ -502,6 +505,7 @@ function createLoopCompaction({ env = process.env, model = null, requestId, chat
+     // 跨回复接着用
+     let incoming = null; // Chat 发来的非 system 消息指纹
+     let incomingMessages = null; // 同上，消息本身：找契约点在 Chat 历史里的位置
++    let pendingNotice = null;
+     let carryMatch = null; // 对得上的契约点：这一句可以接着用
+     let lastBatch = null; // 这条回复最近一次发给 Chat 的工具批次 { anchor, k }
+     let blocks = new Set(); // 这一句的伪系统块指纹（isRequestBlock）
+@@ -544,14 +548,14 @@ function createLoopCompaction({ env = process.env, model = null, requestId, chat
+                 console.warn('[BreakpointCompaction] 写入存档或清理过期文件失败:', error.message);
+             }
+             if (splices && headFingerprints && Number.isInteger(sent.loopCount)) {
+-                ready = { k, B: job.B, sentB: B, content, headFingerprints };
++                ready = { noticeId: job.noticeId, k, B: job.B, sentB: B, content, headFingerprints };
+             }
+             if (job) {
+-                job.result = { k, sentB: B, content }; // 回复结束后才回来的存档，由下一句接着用
++                job.result = { noticeId: job.noticeId, k, sentB: B, content }; // 回复结束后才回来的存档，由下一句接着用
+                 for (const { anchor, prefix, prefixLen } of job.contracts ?? []) {
+                     try {
+                         carryWrite(env, carryKey(anchor), {
+-                            anchor, prefix, prefixLen, k, content, time: now(), requestId: id,
++                            anchor, prefix, prefixLen, k, content, noticeId: job.noticeId, time: now(), requestId: id,
+                         }, now());
+                     } catch (error) {
+                         console.warn('[BreakpointCompaction] 写入接续记录失败:', error.message);
+@@ -643,7 +647,7 @@ function createLoopCompaction({ env = process.env, model = null, requestId, chat
+     }
+ 
+     function launch(k, B, sent, jobB, contracts = []) {
+-        const job = { B: jobB, contracts };
++        const job = { B: jobB, contracts, noticeId: randomUUID() };
+         inflight = job;
+         for (const { anchor } of contracts) carryJobs.set(anchor, job);
+         pending = startCheckpoint({ k, B, sent, upstream, observedModel: model, headFingerprints: headAtStart, job })
+@@ -696,10 +700,34 @@ function createLoopCompaction({ env = process.env, model = null, requestId, chat
+         const summary = { round: k, replaced: countBefore - kept, kept, tokensBefore, tokensAfter };
+         emit('splice', { k, checkpointK: checkpoint.k, B: checkpoint.B, sentB: checkpoint.sentB, countBefore,
+             countAfter: messages.length, usedBefore: used, tokensBefore, tokensAfter, quoteKept: result.quoteKept });
++        const n = checkpoint.headFingerprints.length;
++        const estimate = messages => estimateBodyTokens({ messages });
++        pendingNotice = {
++            key: checkpoint.noticeId ?? createHash('sha256').update(checkpoint.content).digest('hex'),
++            payload: {
++                tokensBefore, tokensAfter, triggerTokens: config.H, waitTokens: config.W,
++                tokenParts: {
++                    system: estimate(result.prefix.slice(0, n)),
++                    archive: estimate(result.prefix.slice(n, n + 1)),
++                    retained: estimate(result.prefix.slice(n + 1)),
++                    tail: tokensAfter - estimate(result.prefix),
++                },
++            },
++        };
+         return summary;
+     }
+ 
+     return {
++        sendNoticeOnce(writeNotice) {
++            if (!pendingNotice) return;
++            const { key, payload } = pendingNotice;
++            if (!notified.has(key)) {
++                writeNotice(payload);
++                notified.add(key);
++                if (notified.size > MAX_NOTICES) notified.delete(notified.values().next().value);
++            }
++            pendingNotice = null;
++        },
+         bindUpstream(target) {
+             if (requestsCheckpoints) upstream = target;
+         },
+@@ -759,9 +787,9 @@ function createLoopCompaction({ env = process.env, model = null, requestId, chat
+             const headFingerprints = leadingSystems(messages).map(fingerprint);
+             const countBefore = messages.length;
+             const tokensBefore = estimateBodyTokens({ messages });
+-            const done = record ?? (waiting?.result ? { k: waiting.result.k, content: waiting.result.content } : null);
++            const done = record ?? waiting?.result;
+             if (done) {
+-                ready = { k: done.k ?? 0, anchor, sentB: null, content: done.content, headFingerprints };
++                ready = { noticeId: done.noticeId, k: done.k ?? 0, an
+```
+
+**File**: `tests/breakpointCompactionCarry.test.js` (modified, +11/-0)
+```diff
+@@ -119,6 +119,17 @@ test('存档按工具批次记下；下一句把契约点及之前换成存档
+     const carry = t.rows.find(row => row.type === 'carry');
+     assert.equal(carry.anchor, 'A1');
+     assert.ok(carry.tokensAfter < carry.tokensBefore);
++    const notices = [];
++    assert.throws(() => loop.sendNoticeOnce(() => { throw new Error('closed'); }), /closed/);
++    loop.sendNoticeOnce(payload => notices.push(payload));
++    const next = t.make();
++    next.noteRequestIn(raw2);
++    const rebuilt = structuredClone(raw2);
++    assert.equal(next.carryInto(rebuilt), true);
++    assert.deepEqual(rebuilt, messages);
++    next.sendNoticeOnce(payload => notices.push(payload));
++    assert.equal(notices.length, 1);
++    assert.equal(notices[0].tokensAfter, carry.tokensAfter);
+ });
+ 
+ test('不只紧接的下一句：中间又聊了几句、上一条回复之后改过或重新生成过，契约点还在就接得上', async () => {
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #715** (2026-12-11): feat(DailyNoteSearcher): 重构检索结果返回体系，支持三模式去重切片、跨目录分面统计、Token预算护栏与双车道QoS并发隔离 (@infinite-vector)
-- **PR #714** (2026-12-11): feat(ChromeBridge): 支持多 Profile 精准路由 (profile/clientId) 并修复并发 pageInfoUpdate 串台 (@Tallyclone)
-- **PR #712** (2026-12-10): fix: 工具递归轮数耗尽时使用 tool-limit 而非 length (@Hananna5)
-- **PR #709** (2026-12-08): fix(retry): 402 余额耗尽在存在候选时进入重试 (@934842025)
-- **PR #708** (closed): fix(vision): 带图请求走视觉白名单，并让 400 拒图进入候选重试 (@934842025)
-- **PR #707** (2026-12-08): feat(stream): 内容静默超时向客户端提示，避免用户无反馈地等待 (@934842025)
+- **PR #734** (2026-12-15): fix(stream): 支持上游 MALFORMED_RESPONSE 伴随思考空回的单次内存纠偏恢复 (@InSciTech)
+- **PR #733** (2026-12-15): feat(loop): 流式响应提供每轮输入来源和存档生效通知 (@CI-IISATO)
+- **PR #731** (2026-12-15): chore(git): 忽略首启自动生成的运行时配置 sarprompt.json (@infinite-vector)
+- **PR #730** (2026-12-14): fix(distributed): 修复路由模块重载后同名工具实例丢失及离线设备误判 (@Tallyclone)
+- **PR #729** (2026-12-14): 插件商店：防止从商店降级覆盖；显示「已废弃 / 被替代 / 需配置后启用」 (@sunusun-me)
+- **PR #727** (2026-12-13): feat(VCPToolBridge): 在工具清单中提供插件类型和执行超时 (@miaotouy)
 
 ---
 
@@ -2182,32 +2661,54 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. 统一请求体字段体积网关
+## X. stream): 支持对上游 MALFORMED_RESPONSE 伴随思考的畸形空回做单次内存纠偏恢复
 
 **RULE**:
-When implementing operations in `Plugin.js`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in lioensky/VCPToolBox. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `modules/handlers/streamHandler.js`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in lioensky/VCPToolBox. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `6190ea2d`: 统一请求体字段体积网关. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `148b6dfb`: stream): 支持对上游 MALFORMED_RESPONSE 伴随思考的畸形空回做单次内存纠偏恢复. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `Plugin.js`.
+Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `modules/handlers/streamHandler.js`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```javascript
 // Verified production-grade fix pattern:
-const { assertToolArgsWithinLimit } = require('./modules/payloadLimits');
-        assertToolArgsWithinLimit(toolArgs);
+        let malformedReason = null;
+            content: collectedContentThisTurn, message, malformedFunctionCall, malformedReason,
+          const matchedMalformedReason = [choice?.native_finish_reason, choice?.finish_reason]
+            .find(reason => typeof reason === 'string' && ['malformed_function_call', 'malformed_response'].includes(reason.toLowerCase()));
+          if (matchedMalformedReason) {
+            malformedReason = matchedMalformedReason.toUpperCase();
+            malformedReason = 'MALFORMED_FUNCTION_CALL';
+      console.warn(`[VCP Stream Recovery] requestId=${id || 'unknown'} ${data.malformedReason || 'MALFORMED_FUNCTION_CALL'}，但正文含 ${calls.length} 个可解析 VCP 工具请求；保留正文交由 ToolLoop 执行，不重生成、不执行原生 FC。`);
+      // Never replay visible body; only complete parsed body tools can survive malformed FC/response.
+      const isExplicitMalformedResponse = data.malformedReason === 'MALFORMED_RESPONSE';
+      if (!data.content.trim() && (
+        (isExplicitMalformedResponse && !data.hasPayloadError) ||
+        !data.message.reasoning_content
+      )) {
+        const reasonLabel = data.malformedReason || 'MALFORMED_FUNCTION_CALL';
+          content: isExplicitMalformedResponse
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```javascript
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+            content: collectedContentThisTurn, message, malformedFunctionCall,
+          if ([choice?.native_finish_reason, choice?.finish_reason]
+            .some(reason => typeof reason === 'string' && reason.toLowerCase() === 'malformed_function_call')) {
+      console.warn(`[VCP Stream Recovery] requestId=${id || 'unknown'} MALFORMED_FUNCTION_CALL，但正文含 ${calls.length} 个可解析 VCP 工具请求；保留正文交由 ToolLoop 执行，不重生成、不执行原生 FC。`);
+      // Never replay visible body; only complete parsed body tools can survive malformed FC.
+      if (!data.content.trim() && !data.message.reasoning_content) {
+          content: '[系统提示]你的上一个回复在思维链里输出了call导致报错，不要在思维链里输出call啦，正常回复用户的回复吧！'
+          console.warn(`[VCP Stream Recovery] requestId=${id || 'unknown'} 上游 HTTP ${aiResponse.status} 返回 MALFORMED_FUNCTION_CALL；正在 ToolLoop 内追加 user 纠偏消息并直接补发上游（第 1/1 次，不经过预消息处理管线，不结束前端 SSE）。`);
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `6190ea2d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `148b6dfb` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

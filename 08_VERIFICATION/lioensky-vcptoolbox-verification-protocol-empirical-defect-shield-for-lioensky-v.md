@@ -4,22 +4,22 @@
 {
   "source_repository": "lioensky/VCPToolBox",
   "source_url": "https://github.com/lioensky/VCPToolBox",
-  "source_version": "70ac9cfc",
+  "source_version": "148b6dfb",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-14T20:21:15.733Z",
+  "timestamp": "2026-12-16T01:14:46.351Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-lioensky-vcptoolbox",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [lioensky/VCPToolBox](https://github.com/lioensky/VCPToolBox) (Revision: `70ac9cfc`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-14T20:21:15.733Z`  
+> **Provenance**: Harvested from [lioensky/VCPToolBox](https://github.com/lioensky/VCPToolBox) (Revision: `148b6dfb`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-16T01:14:46.351Z`  
 > **Learning ID**: `learn-github-lioensky-vcptoolbox`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `lioensky/VCPToolBox` (Commit: `70ac9cfc`)
+- **Target Repository**: `lioensky/VCPToolBox` (Commit: `148b6dfb`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/lioensky-vcptoolbox-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/lioensky/VCPToolBox](https://github.com/lioensky/VCPToolBox))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-14T20:21:13.436Z  
+> **Harvest Timestamp**: 2026-12-16T01:14:44.273Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: VCP 部署在 AI 模型 API 与前端应用之间，是面向AGI OS开发和探索的工业级基建示范项目。通过统一指令协议、多层级持久化记忆、分布式插件引擎及多 Agent 协作框架，将原本“无状态、无记忆、无工具调用能力”的大语言模型，彻底改造成拥有永久自我意识、物理世界操作权及群体协作智能的完整智能体系统。
 - **Primary Language / Ecosystem**: JavaScript
 - **Discovered Manifests / Configurations**: package.json, pyproject.toml, README.md, Dockerfile
-- **Stars / Engagement**: 2487 stars
+- **Stars / Engagement**: 2488 stars
 
 ---
 
@@ -1796,11 +1796,11 @@ export function useDashboardLayoutV2(
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #730** (2026-12-14): **fix(distributed): 修复路由模块重载后同名工具实例丢失及离线设备误判**
-  *Symptoms*: ## 问题描述  当多台 VCPChat 分布式节点注册同名工具后，保持 WebSocket 连接并重新加载 ShadowDistributedRouter 模块，可能出现设备明明在线，却无法通过 #设备别名 调用插件的情况。  例如两台设备 A、B 同时注册 PowerShellExecutor，路由模块重新初始化后，实例池只剩下 B，指定 A 调用时仍然会在错误提示的在线设备列表中看到 A。  ## 根因  - WebSocketServer 的连接快照中 tools 保存的是工具名称数组，而旧恢复逻辑按完整 manifest 对象解析。 - PluginManager 主表按工具名存储，无法单独恢复多台设备上的全部同名实例。 - 历史设备注册记录可能被重新加入在线列表，造成断线设备仍显示在线。  ## 修复方案  1. 兼容工具名称数组与 manifest 对象数组，分离设备能力声明和可执行实例。 2. 按 WebSocket 服务对象及连接身份保存已接受的 manifest，支持同一进程内路由模块重新加载后恢复多设备实例。 3. 以实时连接快照判断在线状态，连接身份变化或注销时清理旧实例。 4. 显式指定设备时，拒绝歧义、缺失实例和未声明的工具，避免错误回落到本地或另一台设备。 5. 保留上游 5b5bc1a6 新增的 resolveConnectedAlias 逻辑。  ## 修改范围  仅修改 Plugin/ShadowDistributedRouter/ShadowDistributedRouter.js（+180 / -30）。  不修改 Plugin.js、WebSocketServer.js、客户端、通信协议或设备配置，不引入额外依赖及 Monkey Patch。  缓存仅在进程内有效。首次加载缺少完整实例时仍需节点重新注册，不使用其他设备的 manifest 冒充目标实例。  ## 验证结果  - [x] 原版隔离测试复现热重载后丢失同名实例及离线状态误判。 - [x] 双节点同名工具注册及模块重新加载后独立实例恢复。 - [x] 断线清理、重连身份隔离、空快照及别名歧义测试。 - [x] 本地与远端同名插件冲突测试。 - [x] 本地真实双机定向调用、默认路由及 ProjectForge 工作区查询验证。 - [x] 基于 upstream/main 32664366 的 node --check 及 node --test tests/shadowDistributedRouterPlugin.test.js 通过。 - [x] Git Patch ID 与本地已验收补丁一致，上游新增代码完整保留。  新增隔离测试为临时验证用例，未包含在本次单文件提交中。  请 @lioensky 审核，感谢。
+- **Issue #734** (2026-12-15): **fix(stream): 支持上游 MALFORMED_RESPONSE 伴随思考空回的单次内存纠偏恢复**
+  *Symptoms*: ## 背景与问题 当上游流式返回带有思考内容（`reasoning_content`）但正文为空，且以 `finish_reason: "stop"` + `native_finish_reason: "MALFORMED_RESPONSE"` 结束时： 1. `observePayload` 当前仅识别 `malformed_function_call`，未识别 `malformed_response`，导致带有 `finish_reason: "stop"` 的畸形终帧被提前透传给前端，且未走入单次内存纠偏恢复。 2. `processAIResponseStreamHelper` 此前要求 `!data.message.reasoning_content`，导致带有思考片段但正文为空的 `MALFORMED_RESPONSE` 无法触发 ToolLoop 内第 `1/1` 次纠偏补发，最终只能吐出 `[上游空回]`。  ## 改动内容 - **`modules/handlers/streamHandler.js`**：   - `observePayload` 同时识别 `malformed_function_call` 与 `malformed_response`，并记录真实 `malformedReason`（`MALFORMED_FUNCTION_CALL` / `MALFORMED_RESPONSE`），在终帧即拦截假 `finish_reason: "stop"`。   - `Hydrogen` 空 `content_filter` 规则保持原有 `!message.reasoning_content` 保守约束不变，显式标记为 `MALFORMED_FUNCTION_CALL`。   - `processAIResponseStreamHelper` 保持 `!data.content.trim()` 与单次（`1/1`）重试上限不变，仅对显式 `MALFORMED_RESPONSE`（且无 `hasPayloadError`、无可见正文）放开 `reasoning_content` 限制，注入中性纠偏提示；若二次仍失败，直接输出 `[ERROR] 上游生成失败：MALFORMED_RESPONSE...` 透传错误并结束流。 - **`tests/malformedFunctionRecovery.test.js`**：   - 补充 3 条回归单测，覆盖 `MALFORMED_RESPONSE` 带思考单次恢复、连续二次失败透传错误、以及 `Hydrogen content_filter` 带思考不误触发。  ## 验证情况 - 在基于 `upstream/main` (`661e4000`) 的干净 worktree 中执行：   - `node --check modules/handlers/streamHandler.js`、`node --check tests/malformedFunctionRecovery.test.js` 通过   - `node --test tests/malformedFunctionRecovery.test.js` **31/31 全部通过（0 fail）**
 
-- **Issue #729** (2026-12-14): **插件商店：防止从商店降级覆盖；显示「已废弃 / 被替代 / 需配置后启用」**
-  *Symptoms*:  关联 #673 的第 3、4、5、7 条。配合 VCPDistributedServer 的索引字段使用；索引里没有这些字段时，行为和现在完全一样。  **改动**  1. **防降级**（`routes/admin/pluginStore.js`）：安装时，要装的版本比本机已装版本旧（例如商店 SciCalculator 1.1.1 < 内置 1.1.4），默认拒绝并说明原因，安装任务以 error 结束、本机文件不动。传 `allowDowngrade: true` 才执行（旧目录照常备份到 `Plugin/.backup/`）。同版本重装不受影响。读取本机版本时也会看 `plugin-manifest.json.block`。 2. **列表标记**：商店版本低于本机时，条目带 `downgrade: true`。界面显示"商店版本较旧"，点"重装"时弹出降级确认，确认后才带 `allowDowngrade`。 3. **生命周期字段**：registry 条目和 GitHub 源的 manifest 里，`deprecated`（只认布尔 true）、`deprecatedReason`、`replacedBy`（只接受安全的插件名）、`disabledByDefault`、`updatedAt` 会原样透传。卡片显示"已废弃，改用 X"（悬停显示原因）、"需配置后启用"。  **已验证**： - 真实启动服务，连真实的官方 registry：SciCalculator 被标为 `downgrade`，KeenableSearch（同版本）没有被标记； - 直接调用 install 接口：不带 `allowDowngrade` → 拒绝、本机仍是 1.1.4；带上 → 安装成功；同版本重装 → 成功； - `vue-tsc --noEmit`、eslint（改动的两个文件）、`vite build` 都通过；`lint:typography` 改动前后都是 114 条，全是已有问题，没有新增；`tests/routeFilePathSecurity.test.js` 9/9 通过。  
+- **Issue #733** (2026-12-15): **feat(loop): 流式响应提供每轮输入来源和存档生效通知**
+  *Symptoms*: - 每轮模型调用随用量返回输入来源摘要，区分系统提示、消息、工具结果、图片和存档。分项用量为估算，不包含正文或图片地址。 - 断点存档实际替换旧历史时，通知客户端压缩前后的估算用量、触发线和等待线。跨回复复用同一存档时不重复通知。
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1817,279 +1817,828 @@ export function useDashboardLayoutV2(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `70ac9cfc` (2026-12-14)
-**Commit Message**: Merge pull request #730 from Tallyclone/fix/shadow-router-instance-recovery
+### Incident Patch 1: `148b6dfb` (2026-12-15)
+**Commit Message**: fix(stream): 支持对上游 MALFORMED_RESPONSE 伴随思考的畸形空回做单次内存纠偏恢复 (#734)
 
-fix(distributed): 修复路由模块重载后同名工具实例丢失及离线设备误判
-
-**File**: `Plugin/ShadowDistributedRouter/ShadowDistributedRouter.js` (modified, +180/-30)
+**File**: `modules/handlers/streamHandler.js` (modified, +21/-9)
 ```diff
-@@ -84,13 +84,19 @@ function extractIpsFromPayload(ipData) {
-     return ips;
- }
+@@ -241,6 +241,7 @@ class StreamHandler {
+         let finishReason = null;
+         let nativeFinishReason = null;
+         let malformedFunctionCall = false;
++        let malformedReason = null;
+         let sawDone = false;
+         let invalidPayload = false;
+         let hasPayloadError = false;
+@@ -269,7 +270,7 @@ class StreamHandler {
+           }
+           const hasNativeToolCompletion = nativeToolCallCommitted || ownedNativeTurn !== null;
+           return {
+-            content: collectedContentThisTurn, message, malformedFunctionCall,
++            content: collectedContentThisTurn, message, malformedFunctionCall, malformedReason,
+             streamAborted, hasPayloadError, sawNativeToolCall: nativeToolCallCommitted,
+             ownedNativeTurn, invalidOwnedNativeTurn, nativeRejection,
+             finishReason, nativeFinishReason,
+@@ -292,9 +293,11 @@ class StreamHandler {
+             hasPayloadError = true;
+           }
+           const choice = parsedData?.choices?.[0];
+-          if ([choice?.native_finish_reason, choice?.finish_reason]
+-            .some(reason => typeof reason === 'string' && reason.toLowerCase() === 'malformed_function_call')) {
++          const matchedMalformedReason = [choice?.native_finish_reason, choice?.finish_reason]
++            .find(reason => typeof reason === 'string' && ['malformed_function_call', 'malformed_response'].includes(reason.toLowerCase()));
++          if (matchedMalformedReason) {
+             malformedFunctionCall = true;
++            malformedReason = matchedMalformedReason.toUpperCase();
+             invalidPayload = true;
+           }
+           const delta = choice?.delta;
+@@ -390,6 +393,7 @@ class StreamHandler {
+               /hydrogen/i.test(aiResponse?.vcpAttemptModel || originalBody?.model || '')) {
+             console.warn(`[VCP Stream Recovery] requestId=${id || 'unknown'} Hydrogen 空 content_filter，按上游 MALFORMED_FUNCTION_CALL 映射处理。`);
+             malformedFunctionCall = true;
++            malformedReason = 'MALFORMED_FUNCTION_CALL';
+             invalidPayload = true;
+             return;
+           }
+@@ -797,7 +801,7 @@ class StreamHandler {
+           vcpToolUseForbidden || abortController?.signal.aborted || res.writableEnded || res.destroyed) return null;
+       const calls = ToolCallParser.parse(data.content);
+       if (calls.length === 0) return null;
+-      console.warn(`[VCP Stream Recovery] requestId=${id || 'unknown'} MALFORMED_FUNCTION_CALL，但正文含 ${calls.length} 个可解析 VCP 工具请求；保留正文交由 ToolLoop 执行，不重生成、不执行原生 FC。`);
++      console.warn(`[VCP Stream Recovery] requestId=${id || 'unknown'} ${data.malformedReason || 'MALFORMED_FUNCTION_CALL'}，但正文含 ${calls.length} 个可解析 VCP 工具请求；保留正文交由 ToolLoop 执行，不重生成、不执行原生 FC。`);
+       return { ...data, completed: true };
+     };
  
-+// Keep accepted manifests across module reloads, scoped to the live WSS object.
-+const CACHE_KEY = Symbol.for('VCP.ShadowDistributedRouter.accepted.v1');
-+const connectionCaches = globalThis[CACHE_KEY] ??= new WeakMap();
-+
- class ShadowDistributedRouter {
-     constructor(options = {}) {
-         this.aliasesPath = options.aliasesPath || path.join(__dirname, 'device-aliases.json');
-         this.pluginManager = null;
-         this.webSocketServer = null;
+@@ -881,12 +885,19 @@ class StreamHandler {
+       const accepted = acceptMalformedToolTurn(data);
+       if (accepted) return accepted;
  
-         this.toolInstances = new Map();
-+        this.serverToolNames = new Map();
-+        this.connectionKeys = new Map();
-         this.serverInfoRegistry = new Map();
-         this.devices = [];
-         this._aliasesMtimeMs = 0;
-@@ -214,9 +220,95 @@ class ShadowDistributedRouter {
-         }
-     }
+-      // Never replay visible body; only complete parsed body tools can survive malformed FC.
+-      if (!data.content.trim() && !data.message.reasoning_content) {
++      // Never replay visible body; only complete parsed body tools can survive malformed FC/response.
++      const isExplicitMalformedResponse = data.malformedReason === 'MALFORMED_RESPONSE';
++      if (!data.content.trim() && (
++        (isExplicitMalformedResponse && !data.hasPayloadError) ||
++        !data.message.reasoning_content
++      )) {
++        const reasonLabel = data.malformedReason || 'MALFORMED_FUNCTION_CALL';
+         // Internal ToolLoop continuation only: reuse processed messages; never re-enter handle/preprocessors.
+         currentMessagesForLoop.push({
+           role: 'user',
+-          content: '[系统提示]你的上一个回复在思维链里输出了call导致报错，不要在思维链里输出call啦，正常回复用户的回复吧！'
++          content: isExplicitMalformedResponse
++            ? '[系统提示]你的上一个回复触发了上游格式异常导致未能输出正文，请重新整理思路，直接给出回复或规范调用工具。'
++            : '[系统提示]你的上一个回复在思维链里输出了call导致报错，不要在思维链里输出call啦，正常回复用户的回复吧！'
+         });
+         const heartbeat = setInterval(() => {
+           if (!res.writableEnded && !res.destroyed) {
+@@ -896,7 +907,7 @@ class StreamHandler {
+         heartbeat.unref?.();
+         let response;
+         try {
+-          console.warn(`[VCP Stream Recovery] requestId=${id || 'unknown'} 上游 HTTP ${aiResponse.status} 返回 MALFORMED_FUNCTION_CALL；正在 ToolLoop 内追加 user 纠偏消息并直接补发上游（第 1/1 次，不经过预消息处理管线，不结束前端 SSE）。`);
++          console.warn(`[VCP Stream Recovery] requestId=${id || 'unknown'} 上游 HTTP ${aiResponse.status} 返回 ${reasonLabel}；正在 ToolLoop 内追加 user 纠偏消息并直接补发上游（第 1/1 次，不经过预消息处理管线，不结束前端 SSE）。`);
+           response = await fetchWithRetry(`${apiUrl}/v1/chat/completions`, {
+             method: 'POST',
+             headers: {
+@@ -930,10 +941,11 @@ class StreamHandler {
+       }
  
-+    _connectionCache() {
-+        const wss = this.webSocketServer || this.pluginManager?.webSocketServer;
-+        if (!wss || !['object', 'function'].includes(typeof wss)) return null;
-+        if (!connectionCaches.has(wss)) connectionCaches.set(wss, new Map());
-+        return connectionCaches.get(wss);
-+    }
+       if (!abortController.signal.aborted && !res.writableEnded && !res.destroyed) {
++        const failedReasonLabel = data.malformedReason || 'MALFORMED_FUNCTION_CALL';
+         res.write(`data: ${JSON.stringify({
+        
+```
+
+**File**: `tests/malformedFunctionRecovery.test.js` (modified, +62/-1)
+```diff
+@@ -320,4 +320,65 @@ test('explicit user abort after complete tool tail never executes tools', async
+   assert.equal(s.stats.executed, 0);
+   assert.equal(s.stats.fetched, 0);
+   assert.equal(result.completed, false);
+-});
+\ No newline at end of file
++});
 +
-+    _connectionKey(entry) {
-+        if (!entry?.serverId || !entry.clientId) return null;
-+        return JSON.stringify([entry.serverId, entry.clientId, entry.connectedAt || null]);
-+    }
++const malformedResponseWithReasoning =
++  frame({ reasoning_content: '正在分析上下文并准备组织回复' }) +
++  frame({}, 'stop', 'MALFORMED_RESPONSE') +
++  'data: [DONE]\n\n';
 +
-+    _normalizeToolNames(tools) {
-+        const names = new Set();
-+        for (const item of Array.isArray(tools) ? tools : []) {
-+            const name = typeof item === 'string' ? item : item?.name;
-+            if (typeof name === 'string' && name.trim()) names.add(name.trim());
-+        }
-+        return names;
-+    }
++test('MALFORMED_RESPONSE with reasoning recovers once on same live connection', async () => {
++  let count = 0;
++  const s = setup(async (_url, options) => {
++    count++;
++    assert.equal(s.res.writableEnded, false);
++    assert.doesNotMatch(s.res.output, /MALFORMED_RESPONSE|\[DONE\]|"finish_reason":"stop"/);
++    const body = JSON.parse(options.body);
++    assert.equal(body.messages.at(-1).role, 'user');
++    assert.match(body.messages.at(-1).content, /你的上一个回复.*格式异常/);
++    return response(success('已从格式异常恢复'));
++  }, {
++    reasoningToContentEnabled: true,
++    reasoningToContentTag: 'think',
++    reasoningToContentModels: ['hydrogen']
++  });
++  const result = await s.handler.handle({}, s.res, response(malformedResponseWithReasoning));
++  assert.equal(count, 1);
++  assert.equal(result.completed, true);
++  assert.equal(result.aiText, '已从格式异常恢复');
++  assert.match(s.res.output, /<\/think>\\n/);
++  assert.match(s.res.output, /已从格式异常恢复/);
++  assert.doesNotMatch(s.res.output, /\[上游空回/);
++  assert.equal((s.res.output.match(/data: \[DONE\]/g) || []).length, 1);
++});
 +
-+    _dropConnection(serverId) {
-+        this._connectionCache()?.delete(serverId);
-+        this.connectionKeys.delete(serverId);
-+        this.serverToolNames.delete(serverId);
-+        this.serverInfoRegistry.delete(serverId);
-+        for (const [name, pool] of this.toolInstances) {
-+            pool.delete(serverId);
-+            if (!pool.size) this.toolInstances.delete(name);
-+        }
-+    }
++test('second consecutive MALFORMED_RESPONSE reports explicit error and does not retry twice', async () => {
++  let count = 0;
++  const s = setup(async () => {
++    count++;
++    return response(malformedResponseWithReasoning);
++  });
++  const result = await s.handler.handle({}, s.res, response(malformedResponseWithReasoning));
++  assert.equal(count, 1);
++  assert.equal(result.completed, false);
++  assert.equal(result.aiText, '');
++  assert.match(s.res.output, /\[ERROR\] 上游生成失败：MALFORMED_RESPONSE/);
++  assert.doesNotMatch(s.res.output, /\[上游空回/);
++  assert.equal((s.res.output.match(/data: \[DONE\]/g) || []).length, 1);
++});
 +
-     _syncFromWebSocketServer(persist = true) {
-         this._reloadAliasesIfChanged();
-         const wss = this.webSocketServer || this.pluginManager?.webSocketServer;
-+        if (typeof wss?.getDistributedServerSnapshot === 'function') {
-+            let rows;
-+            try { rows = wss.getDistributedServerSnapshot(); }
-+            catch { return; }
-+            if (!Array.isArray(rows)) return;
-+            const live = new Map();
-+            for (const entry of rows) {
-+                if (!entry?.serverId || entry.connected !== true) continue;
-+                live.set(entry.serverId, entry);
-+            }
-+            const cache = this._connectionCache();
-+            const known = new Set([
-+                ...this.serverInfoRegistry.keys(),
-+                ...this.connectionKeys.keys(),
-+                ...cache.keys()
-+            ]);
-+            for (const sid of known) {
-+                if (!live.has(sid)) this._dropConnection(sid);
-+            }
-+            for (const [sid, entry] of live) {
-+                const key = this._connectionKey(entry);
-+                const previous = this.connectionKeys.get(sid);
-+                const saved = cache.get(sid);
-+                if ((previous && previous !== key) || (saved && saved.key !== key)) {
-+                    this._dropConnection(sid);
-+                }
-+                if (key) this.connectionKeys.set(sid, key);
-+                const serverName = String(entry.serverName || '').trim() || null;
-+                const ips = extractIpsFromPayload(entry);
-+                this._upsertServerInfo(sid, {serverName, ips, persist});
-+                const names = this._normalizeToolNames(entry.tools);
-+                this.serverToolNames.set(sid, names);
-+                const accepted = cache.get(sid);
-+                if (key && accepted?.key === key) {
-+                    const restore = [];
-+                    for (const [name, manifest] of accepted.manifests) {
-+                        if (names.has(name)) restore.push(manifest);
-+                    }
-+                    this._ingestServerToolManifests(sid, restore, serverName);
-+                }
-+            }
-+            if (this.pluginManager?.plugins instanceof Map) {
-+                for (const manifest of this.pluginManager.plugins.values()) {
-+                    if (!manifest?.isDistributed || !manifest.serverId || !manifest.name) continue;
-+                    const sid = manifest.serverId;
-+                    if (!live.has(sid)) continue;
-+                    if (!this.serverToolNames.get(sid)?.has(manifest.name)) continue;
-+                    if (!manifest.pluginType || !manifest.entryPoint) continue;
-+                    if (cache.has(sid) && !cache.get(sid).manifests.has(manifest.name)) continue;
-+                    this._ingestServerToolManifests(sid, [manifest], live.get(sid).serverName);
-+  
++test('hydrogen content_filter with reasoning still does not trigger semantic recovery', async () => {
++  let count = 0;
++  const s = setup(async () => {
++    count++;
++    return response(success('should not retry'));
++  });
++  const cfWithReasoning =
++    frame({ reasoning_content: '思考了若干字' }) +
++    frame({}, 'content_filter') +
++    'data: [DONE]\n\n';
++  const result = await s.handler.handle({}, s.res, response(cfWithReasoning));
++  assert.equal(count, 0);
++  assert.equal(result.completed, false);
++  assert.doesNotMatch(s.res.output, /\[ERROR\] 上游生成失败/);
++});
 ```
 
 ---
 
-### Incident Patch 2: `f15bfe1b` (2026-12-14)
-**Commit Message**: fix(distributed): restore per-connection tool instances across router reloads
+### Incident Patch 2: `661e4000` (2026-12-15)
+**Commit Message**: fix1
 
-**File**: `Plugin/ShadowDistributedRouter/ShadowDistributedRouter.js` (modified, +180/-30)
+**File**: `Plugin.js` (modified, +1/-1)
 ```diff
-@@ -84,13 +84,19 @@ function extractIpsFromPayload(ipData) {
-     return ips;
+@@ -19,7 +19,7 @@ const { assertToolArgsWithinLimit } = require('./modules/payloadLimits');
+ const { referencesVault } = require('./modules/protectedToolArgs');
+ const trust = require('./modules/trustRuntime');
+ const { issueCallbackToken } = require('./modules/pluginCallbackCredential');
+-const CORE_API_CONFIG_CONSUMERS = new Set(['AgentAssistant', 'AgentDream', 'CapturePreprocessor', 'OneRing', 'VCPBridgeServer', 'VCPTimeLine']);
++const CORE_API_CONFIG_CONSUMERS = new Set(['AgentAssistant', 'AgentDream', 'OneRing', 'VCPBridgeServer', 'VCPTimeLine']);
+ 
+ function addTrustedStdioUpstream(plugin, env) {
+     if (plugin.pluginType !== 'synchronous' || plugin.communication?.protocol !== 'stdio') return;
+```
+
+**File**: `Plugin/CapturePreprocessor/CapturePreprocessor.js` (modified, +36/-106)
+```diff
+@@ -1,13 +1,5 @@
+-const http = require('http');
+-const path = require('path');
+-const fs = require('fs').promises;
+ const { spawn } = require('child_process');
+ 
+-let vcpConfig = {};
+-let vcpProjectBasePath = '';
+-let serverPort = '8080';
+-let serverKey = '';
+-
+ const VCP_RAG_BLOCK_REGEX = /<!--\s*VCP_RAG_BLOCK_START\b[\s\S]*?<!--\s*VCP_RAG_BLOCK_END\s*-->/gi;
+ 
+ function stripVcpRagBlocks(text) {
+@@ -53,89 +45,6 @@ function replaceOutsideVcpRagBlocks(text, regex, replacement) {
+     return result + text.slice(lastIndex);
  }
  
-+// Keep accepted manifests across module reloads, scoped to the live WSS object.
-+const CACHE_KEY = Symbol.for('VCP.ShadowDistributedRouter.accepted.v1');
-+const connectionCaches = globalThis[CACHE_KEY] ??= new WeakMap();
-+
- class ShadowDistributedRouter {
-     constructor(options = {}) {
-         this.aliasesPath = options.aliasesPath || path.join(__dirname, 'device-aliases.json');
-         this.pluginManager = null;
-         this.webSocketServer = null;
- 
-         this.toolInstances = new Map();
-+        this.serverToolNames = new Map();
-+        this.connectionKeys = new Map();
-         this.serverInfoRegistry = new Map();
-         this.devices = [];
-         this._aliasesMtimeMs = 0;
-@@ -214,9 +220,95 @@ class ShadowDistributedRouter {
-         }
+-/**
+- * 通过 /v1/human/tool 端点调用分布式 ScreenPilot
+- * @param {Object} params ScreenPilot 的参数；command 默认为 ScreenCapture
+- * @returns {Promise<Object>} ScreenPilot 返回的数据对象
+- */
+-function callScreenPilot(params = {}) {
+-    return new Promise((resolve, reject) => {
+-        if (!serverKey) {
+-            return reject(new Error('VCP Server API Key is missing.'));
+-        }
+-
+-        const timeoutMs = parseInt(vcpConfig.MONITOR_TIMEOUT_MS || '30000', 10);
+-        const command = params.command || 'ScreenCapture';
+-
+-        let toolRequestBody = `<<<[TOOL_REQUEST]>>>
+-tool_name:「始」ScreenPilot「末」,
+-command:「始」${command}「末」`;
+-
+-        if (command === 'ScreenCapture') {
+-            toolRequestBody += `,\nocr:「始」false「末」`;
+-        }
+-
+-        if (params.hwnd) {
+-            toolRequestBody += `,\nhwnd:「始」${params.hwnd}「末」`;
+-        } else if (params.windowTitle) {
+-            toolRequestBody += `,\nwindowTitle:「始」${params.windowTitle}「末」`;
+-        }
+-
+-        toolRequestBody += `\n<<<[END_TOOL_REQUEST]>>>`;
+-
+-        const options = {
+-            hostname: '127.0.0.1',
+-            port: serverPort,
+-            path: '/v1/human/tool',
+-            method: 'POST',
+-            timeout: timeoutMs,
+-            headers: {
+-                'Content-Type': 'text/plain;charset=UTF-8',
+-                'Authorization': `Bearer ${serverKey}`,
+-                'Content-Length': Buffer.byteLength(toolRequestBody)
+-            }
+-        };
+-
+-        const req = http.request(options, (res) => {
+-            let data = '';
+-            res.setEncoding('utf8');
+-            res.on('data', (chunk) => {
+-                data += chunk;
+-            });
+-
+-            res.on('end', () => {
+-                if (res.statusCode >= 200 && res.statusCode < 300) {
+-                    try {
+-                        const parsed = JSON.parse(data);
+-                        resolve(parsed);
+-                    } catch (e) {
+-                        reject(new Error(`Failed to parse response: ${e.message}. Raw: ${data.substring(0, 100)}`));
+-                    }
+-                } else {
+-                    let errorMessage = `HTTP Error ${res.statusCode}`;
+-                    try {
+-                        const parsed = JSON.parse(data);
+-                        errorMessage = parsed.error || parsed.plugin_error || parsed.plugin_execution_error || errorMessage;
+-                    } catch (e) { }
+-                    reject(new Error(errorMessage));
+-                }
+-            });
+-        });
+-
+-        req.on('error', (e) => {
+-            reject(new Error(`Request failed: ${e.message}`));
+-        });
+-
+-        req.on('timeout', () => {
+-            req.destroy();
+-            reject(new Error(`ScreenPilot request timed out after ${timeoutMs}ms.`));
+-        });
+-
+-        req.write(toolRequestBody);
+-        req.end();
+-    });
+-}
+-
+ /**
+  * 使用 ffmpeg 将图片分辨率降低一半
+  * @param {string} base64WithPrefix 带有 MIME 前缀的 base64 字符串
+@@ -267,8 +176,34 @@ class CapturePreprocessor {
+         return content;
      }
  
-+    _connectionCache() {
-+        const wss = this.webSocketServer || this.pluginManager?.webSocketServer;
-+        if (!wss || !['object', 'function'].includes(typeof wss)) return null;
-+        if (!connectionCaches.has(wss)) connectionCaches.set(wss, new Map());
-+        return connectionCaches.get(wss);
-+    }
+-    async processMessages(messages, requestConfig = {}) {
+-        const currentConfig = { ...vcpConfig, ...requestConfig };
++    async _callScreenPilot(params = {}) {
++        if (!this.dispatchCapture) throw new Error('ScreenPilot dispatcher is unavailable.');
 +
-+    _connectionKey(entry) {
-+        if (!entry?.serverId || !entry.clientId) return null;
-+        return JSON.stringify([entry.serverId, entry.clientId, entry.connectedAt || null]);
-+    }
-+
-+    _normalizeToolNames(tools) {
-+        const names = new Set();
-+        for (const item of Array.isArray(tools) ? tools : []) {
-+            const name = typeof item === 'string' ? item : item?.name;
-+            if (typeof name === 'string' && name.trim()) names.add(name.trim());
++        const command = params.command || 'ScreenCapture';
++        const args = { command };
++        if (command === 'ScreenCapture') {
++            args.ocr = 'false';
++            if (params.hwnd) args.hwnd = params.hwnd;
++            else if (params.windowTitle) args.windowTitle = params.windowTitle;
 +        }
-+        return names;
-+    }
 +
-+    _dropConnection(serverId) {
-+        this._connectionCache()?.delete(serverId);
-+        this.connectionKeys.delete(serverId);
-+        this.serverToolNames.delete(serverId);
-+        this.serverInfoRegistry.delete(serverId);
-+        for (const [name, pool] of this.toolInstances) {
-+            pool.delete(serverId);
-+            if (!pool.size) this.toolInstances.delete(name);
++        let timer;
++        try {
++            // Bound preprocessing latency; the dispatcher owns in-flight tool execution.
++            const deadline = new Promise((_, reject) => {
++                timer = setTimeout(() => reject(new Error(`ScreenPilot request timed out after ${this.timeoutMs}ms.`)), this.timeoutMs);
++            });
++            return await Promise.race([deadline, this.dispatchCapture(args)]);
++        } catch (error) {
++            let detail;
++            try { detail = JSON.parse(error.message); } catch { /* plain dispatcher error */ }
++            throw new Error(detail?.plugin_error || detail?.plugin_execution_error || detail?.error || error.message);
++        } finally {
++            clearTimeout(timer);
 +        }
 +    }
 +
-     _syncFromWebSocketServer(persist = true) {
-         this._reloadAliasesIfChanged();
-         const wss = this.webSocketServer || this.pluginManager?.webSocketServer;
-+        if (typeof wss?.getDistributedServerSnapshot === 'function') {
-+            let rows;
-+            try { rows = wss.getDistributedServerSnapshot(); }
-+            catch { return; }
-+            if (!Array.isArray(rows)) return;
-+            const live = new Map();
-+            for (const entry of rows) {
-+                if (!entry?.serverId || entry.connected !== true) continue;
-+                live.set(entry.serverId, entry);
-+            }
-+            const cache = this._connectionCache();
-+            const known = new Set([
-+                ...this.serverInfoRegistry.keys(),
-+                ...this.connectionKeys.keys(),
-+                ...cache.keys()
-+            ]);
-+            for (const sid of known) {
-+                if (!live.has(sid)) this._dropConnection(sid);
-+            }
-+            for (const [sid, entry] of live) {
-+                const key = this._connectionKey(entry);
-+                const previous = this.connectionKeys.get(sid);
-+                const saved = cache.get(sid);
-+                if ((previous && previous !== key) || (saved && saved.key !== key)) {
-+                    this._dropConnection(sid);
-+                }
-+                if (key) this.connectionKeys.set(sid, key);
-+                const serverName = String(entry.serverName || '').trim() || null;
-+                const ips = extractIpsFromPayload(entry);
-+                this._upsertServerInfo(sid, {serverName, ips, persist});
-+                const names = this._normalizeToolNames(entry.tools);
-+                this.serverToolNames.set(sid, names);
-+                const accepted = cache.get(sid);
-+                if (key && accepted?.key === key) {
-+                    const restore = [];
-+                    for (const [name, manifest] of accepted.manifests) {
-+                        if (names.has(name)) restore.push(manifest);
-+                    }
-+                    this._ingestServerToolManifests(sid, restore, serverName);
-+                }
-+            }
-+            if (this.pluginManager?.plugins instanceof Map) {
-+                for (const manifest of this.pluginManager.plugins.values()) {
-+                    if (!manifest?.isDistributed || !manifest.serverId || !manifest.name) continue;
-+                    const sid = manifest.serverId;
-+                    if (!live.has(sid)) continue;
-+                    if (!this.serverToolNames.get(sid)?.has(manifest.name)) continue;
-+                    if (!manifest.pluginType || !manifest.entryPoint) continue;
-+                    if (cache.has(sid) && !cache.get(sid).manifests.has(manifest.name)) continue;
-+                    this._ingestServerToolManifests(sid, [manifest], live.get(sid).serverName);
-+  
++    async processMessages(messages) {
+         let systemPrompt
+```
+
+**File**: `Plugin/CapturePreprocessor/plugin-manifest.json` (modified, +1/-1)
+```diff
+@@ -3,7 +3,7 @@
+   "name": "CapturePreprocessor",
+   "version": "1.1.0",
+   "displayName": "捕获预处理器",
+-  "description": "预消息处理器: 检测 {{VCPScreenShot}}, {{VCPScreenShotMini}}, {{VCPScreenShot:窗口标题}}, {{VCPScreenShotMini:窗口标题}}, {{VCPScreenShot:28182346}}, {{VCPScreenShot:[很长的标题带空格和标点]}}, {{VCPWindowList}}, {{VCPProcessList}} 和 {{VCPCameraCapture(N)}} 占位符。通过 /v1/human/tool 透明调用分布式 ScreenPilot，将截图或当前窗口状态注入为即时上下文；VCPWindowList 与 VCPProcessList 均调用 QueryWindows，同轮自动去重，返回可枚举窗口及其关联进程、HWND和标题（不包含无窗口后台进程）。冒号后的纯数字截图目标会按 hwnd 精确定位，方括号目标用于兼容带空格、冒号、逗号等标点的长窗口标题。",
++  "description": "预消息处理器：检测 {{VCPScreenShot}}、{{VCPScreenShotMini}}、{{VCPScreenShot:窗口标题}}、{{VCPScreenShotMini:窗口标题}}、{{VCPScreenShot:28182346}}、{{VCPScreenShot:[很长的标题带空格和标点]}}、{{VCPWindowList}} 和 {{VCPProcessList}}。通过后端内部调度调用分布式 ScreenPilot，将截图或窗口状态注入上下文。VCPWindowList 与 VCPProcessList 均调用 QueryWindows，同轮去重，仅返回可枚举窗口及关联进程、HWND 和标题。纯数字目标按 HWND 定位，方括号目标兼容带标点的长窗口标题。",
+   "author": "VCPToolBox",
+   "pluginType": "messagePreprocessor",
+   "entryPoint": {
+```
+
+**File**: `tests/capturePreprocessorDispatch.test.js` (added, +41/-0)
+```diff
+@@ -0,0 +1,41 @@
++const assert = require('node:assert/strict');
++const { test } = require('node:test');
++const capture = require('../Plugin/CapturePreprocessor/CapturePreprocessor');
++
++function messages(system) {
++    return [{ role: 'system', content: system }, { role: 'user', content: 'check' }];
++}
++
++function init(processToolCall, config = {}) {
++    capture.initialize(config, { pluginManager: { processToolCall } });
++}
++
++test('dispatches screenshot and deduplicates window aliases without API credentials', async () => {
++    const calls = [];
++    const image = { type: 'image_url', image_url: { url: 'data:image/png;base64,AA==' } };
++    const windows = { type: 'text', text: 'Window list' };
++    init(async (...args) => {
++        calls.push(args);
++        return { content: [args[1].command === 'ScreenCapture' ? image : windows] };
++    });
++    const input = messages('Monitor {{VCPScreenShot:QQ}} {{VCPWindowList}} {{VCPProcessList}}');
++    await capture.processMessages(input);
++    assert.deepEqual(calls, [
++        ['ScreenPilot', { command: 'ScreenCapture', ocr: 'false', windowTitle: 'QQ' }, null, 'CapturePreprocessor'],
++        ['ScreenPilot', { command: 'QueryWindows' }, null, 'CapturePreprocessor']
++    ]);
++    assert.equal(input[0].content, 'Monitor');
++    assert.deepEqual(input[1].content, [{ type: 'text', text: 'check' }, image, windows]);
++});
++
++test('surfaces dispatcher failures and does not wait indefinitely for a node', async () => {
++    init(async () => { throw new Error(JSON.stringify({ plugin_error: 'ScreenPilot offline' })); });
++    const offline = messages('{{VCPScreenShot:QQ}}');
++    await capture.processMessages(offline);
++    assert.match(offline[1].content[0].text, /ScreenShot\(QQ\): ScreenPilot offline/);
++
++    init(() => new Promise(() => {}), { MONITOR_TIMEOUT_MS: '10' });
++    const timeout = messages('{{VCPWindowList}}');
++    await capture.processMessages(timeout);
++    assert.match(timeout[1].content[0].text, /WindowList: ScreenPilot request timed out after 10ms/);
++});
 ```
 
 ---
 
-### Incident Patch 3: `478f2c58` (2026-12-14)
-**Commit Message**: fix(rag): 避免冷知识库占位符零命中时将组合查询回显入Prompt并在门控空结果时静默跳过
+### Incident Patch 3: `dc8c548a` (2026-12-15)
+**Commit Message**: feat(loop): 流式响应提供每轮输入来源和存档生效通知
 
-**File**: `Plugin/RAGDiaryPlugin/TDBPlaceholderProcessor.js` (modified, +4/-1)
+按实际派发请求生成限量统计，仅随首个用量帧返回。存档拼接后给出分项估算，跨回复复用时只去重通知，保留请求重建。补充来源、原生图片、工具轮次和接续回归测试。
+
+**File**: `docs/LOOP_CONTEXT_COMPACTION.md` (modified, +10/-1)
 ```diff
-@@ -438,7 +438,7 @@ class TDBPlaceholderProcessor {
-     _format(libraryNames, queryForDisplay, hits) {
-         const scope = libraryNames.join(', ');
-         if (!hits || hits.length === 0) {
--            return `\n[--- TDB 冷知识库检索 (${scope}) ---]\n关于"${queryForDisplay}"，未找到相关知识片段。\n[--- 知识库检索结束 ---]\n`;
-+            return `\n[--- TDB 冷知识库检索 (${scope}) ---]\n没有找到直接相关的知识片段。\n[--- 知识库检索结束 ---]\n`;
-         }
+@@ -78,4 +78,13 @@
+ - 看存档事件的结果、耗时与缓存命中，再看等待、拼接、接续及跳过原因，区分“未达到压缩线”“存档失败”“历史不匹配”和“拼接没有收益”。
+ - 观测模式不写存档正文；主动模式会把存档正文写入磁盘，接续记录也保存存档内容，可能包含对话、工具结果和工作区信息。请限制目录访问，并按部署要求管理日志和归档。七天清理随相关写入执行，不是独立定时清理；每日 JSONL 不参与该清理。
  
-         let out = `\n[--- TDB 冷知识库检索 ---]\n`;
-@@ -529,6 +529,9 @@ class TDBPlaceholderProcessor {
+-目录解析见 [`logDir()`](../modules/vcpLoop/breakpointCompaction.js:257)。
+\ No newline at end of file
++目录解析见 [`logDir()`](../modules/vcpLoop/breakpointCompaction.js:257)。
++
++## 流式响应中的上下文统计
++
++以下字段均在 SSE 的 JSON 顶层，客户端可忽略。非流式响应不变。
++
++- `vcp_input_audit: { items, truncated? }`：每次主模型派发在首个含 `usage` 对象的转发帧上附带一次，没有用量帧则不附带。统计对象为本次投影后的请求，不是历次请求的累计量。最多 200 项、16 KiB，省略时 `truncated: true`。
++- `items` 按 `kind` 区分。`system`、`message`、`archive` 和其他可计量文本 `other` 汇总 `count`、`chars`、`tokensEstimate`。工具结果 `tool` 分段提供 `chars`、`tokensEstimate` 和可用的 `name`，图片 `image` 在可识别时提供 `width`、`height`。明细用 `source` 标注消息序号，有本次工具循环来源时附 `round`（从 1 开始）。未识别的内容块只记 `other` 和 `source`。不返回原文、图片地址或数据。
++- `vcp_checkpoint: { tokensBefore, tokensAfter, triggerTokens, waitTokens, tokenParts }`：存档拼接实际生效后，在读取对应上游响应时发送空 `delta` 通知。前两项为拼接前后的消息估算，后两项为当前压缩线和等待线。`tokenParts` 将拼接后消息分为系统前缀 `system`、存档 `archive`、保留的原文及提示 `retained`、切点后消息 `tail`。这些估算不替代上游 `usage`。
++- 同一进程记住最近 4096 个已写出通知的存档，复用时仍重建请求，不重复通知。重启或记录淘汰后可能再次通知。仅生成、未拼接的存档不会产生通知。
+\ No newline at end of file
+```
+
+**File**: `modules/chatCompletionHandler.js` (modified, +1/-0)
+```diff
+@@ -1570,6 +1570,7 @@ class ChatCompletionHandler {
+         ...this.config,
+         handoffGate,
+         loopCompaction,
++        initialRequestBody: finalUpstreamBody,
+         touchRequestActivity,
+         pluginManager: toolScope || pluginManager,
+         toolExecutor: toolScope ? Object.assign(Object.create(this.toolExecutor), { pluginManager: toolScope }) : this.toolExecutor,
+```
+
+**File**: `modules/handlers/streamHandler.js` (modified, +46/-9)
+```diff
+@@ -5,6 +5,7 @@ const contextBudget = require('../contextBudget.js');
+ const finalContextStore = require('../finalContextStore.js');
+ const roleDivider = require('../roleDivider.js');
+ const { formatToolResultBatch, projectToolBatchForUpstream, buildToolPayloadMessage } = require('../toolResultBatch.js');
++const { buildInputAudit } = require('../inputAudit');
+ const { NATIVE_CALL_ID, collectStreamToolCalls, admitNativeCalls, rejectionNotice, buildNativeToolMessages } = require('../nativeToolLoop');
+ const protocolCorrection = require('../vcpLoop/protocolCorrection');
+ const { gateBusyAt } = require('../vcpLoop/breakpointCompaction');
+@@ -130,6 +131,16 @@ class StreamHandler {
  
-             const hits = await this._retrieve(queryVector, queryForDisplay, libraryNames, opts);
-             this._broadcast(libraryNames, queryForDisplay, opts, hits);
-+            if (!hits || hits.length === 0) {
-+                return '';
+     let currentMessagesForLoop = originalBody.messages ? JSON.parse(JSON.stringify(originalBody.messages)) : [];
+     let recursionDepth = 0;
++    // 来源只跟随消息对象，不写入历史或模型请求。
++    const receipts = new WeakMap();
++    let sentBody = this.context.initialRequestBody ?? projectToolBatchForUpstream(originalBody);
++    const appendReceipts = (messages, groups) => {
++      for (const message of messages) {
++        const matched = message.role === 'tool' ? groups.filter(g => g.callId === message.tool_call_id) : groups;
++        receipts.set(message, { round: recursionDepth + 1, groups: matched.map(g => ({ name: g.name })) });
++      }
++      currentMessagesForLoop.push(...messages);
++    };
+     const maxRecursion = maxVCPLoopStream || 5;
+     const maxCorrectionRetries = protocolCorrection.getMaxCorrectionRetries(this.context.maxProtocolCorrectionRetries);
+     let correctionRetries = 0;
+@@ -193,6 +204,15 @@ class StreamHandler {
+ 
+     // 辅助函数：处理 AI 响应流 (优化版：直通转发 + 后台解析 + chunk 空闲超时保护)
+     const readAIResponseStream = async (aiResponse, isInitialCall) => {
++      let auditSent = false;
++      if (!res.writableEnded && !res.destroyed) {
++        try {
++          this.context.loopCompaction?.sendNoticeOnce?.(vcp_checkpoint => {
++            res.write(`data: ${JSON.stringify({ object: 'chat.completion.chunk', model: originalBody.model,
++              choices: [{ index: 0, delta: {}, finish_reason: null }], vcp_checkpoint })}\n\n`);
++          });
++        } catch { /* 通知失败不影响正文，接续时可重试 */ }
++      }
+       return new Promise((resolve, reject) => {
+         const decoder = new StringDecoder('utf8');
+         let collectedContentThisTurn = '';
+@@ -373,7 +393,20 @@ class StreamHandler {
+             invalidPayload = true;
+             return;
+           }
+-          const transformed = transformParsedDataForClient(parsedData);
++          let transformed = transformParsedDataForClient(parsedData);
++          if (transformed && typeof transformed === 'object' && !Array.isArray(transformed)) {
++            if ('vcp_checkpoint' in transformed || 'vcp_input_audit' in transformed) {
++              transformed = { ...transformed };
++              delete transformed.vcp_checkpoint;
++              delete transformed.vcp_input_audit;
 +            }
-             return this._format(libraryNames, queryForDisplay, hits);
-         } catch (e) {
-             console.error(`[TDBPlaceholder] 《《${rawName}知识库》》 检索失败:`, e.message);
++            if (!auditSent && transformed.usage && typeof transformed.usage === 'object') {
++              auditSent = true;
++              try {
++                transformed = { ...transformed, vcp_input_audit: buildInputAudit(sentBody, receipts) };
++              } catch { /* 保留原始用量和正文 */ }
++            }
++          }
+           if (!Array.isArray(transformed?.choices) || !sawNativeToolCall) {
+             res.write(`data: ${JSON.stringify(transformed)}\n`);
+             return;
+@@ -416,7 +449,7 @@ class StreamHandler {
+           }
+ 
+           if (pending.length && !nativeToolOverflow) {
+-            const frame = `data: ${JSON.stringify({ ...transformed, usage: undefined, choices: pending })}\n\n`;
++            const frame = `data: ${JSON.stringify({ ...transformed, usage: undefined, vcp_input_audit: undefined, choices: pending })}\n\n`;
+             nativeToolBytes += Buffer.byteLength(frame);
+             if (nativeToolBytes > MAX_NATIVE_TOOL_BYTES) {
+               nativeToolOverflow = true;
+@@ -769,6 +802,7 @@ class StreamHandler {
+     };
+ 
+     const noteLoopRequest = (body) => {
++      sentBody = body;
+       budgetGuard?.noteRequest(body);
+       return body;
+     };
+@@ -793,9 +827,12 @@ class StreamHandler {
+     });
+ 
+     const prepareLoopRequest = (roundStartIndex) => {
+-      const build = () => projectToolBatchForUpstream({ ...originalBody, messages: currentMessagesForLoop, stream: true });
++      const build = () => projectToolBatchForUpstream({ ...originalBody, messages: currentMessagesForLoop, stream: true }, receipts);
+       let body = build();
+-      if (!budgetGuard?.active) return body;
++      if (!budgetGuard?.active) {
++        sentBody = body;
++        return body;
++      }
+       let check = budgetGuard.check(body, 'tool_loop', { silent: budgetGuard.enforcing });
+       if (check.over && budgetGuard.enforcing) {
+         const slimmed = contextBudget.slimToFit(currentMessagesForLoop, roundStartIndex, () => budgetGuard.check(build(), 'tool_loop', { silent: true }).over);
+@@ -869,7 
+```
+
+**File**: `modules/inputAudit.js` (added, +132/-0)
+```diff
+@@ -0,0 +1,132 @@
++'use strict';
++
++const { estimateTextTokens, isToolResultMessage } = require('./contextBudget');
++const MAX_ITEMS = 200;
++const MAX_BYTES = 16 * 1024;
++
++// 仅读取内嵌图片的有限头部，不访问链接，不解码像素。
++function dimensions(part) {
++    const url = part.image_url?.url ?? part.image_url;
++    if (typeof url !== 'string') return {};
++    const prefix = /^data:image\/(?:png|gif|jpe?g|webp);base64,/i.exec(url.slice(0, 48));
++    if (!prefix) return {};
++    const b = Buffer.from(url.slice(prefix[0].length, prefix[0].length + 8192), 'base64');
++    const size = (width, height) => width && height ? { width, height } : {};
++    if (b.length >= 24 && b.readUInt32BE(0) === 0x89504e47 && b.toString('latin1', 12, 16) === 'IHDR')
++        return size(b.readUInt32BE(16), b.readUInt32BE(20));
++    if (b.length >= 10 && /^GIF8[79]a/.test(b.toString('latin1', 0, 6)))
++        return size(b.readUInt16LE(6), b.readUInt16LE(8));
++    if (b.length >= 30 && b.toString('latin1', 8, 16) === 'WEBPVP8X')
++        return size(1 + b.readUIntLE(24, 3), 1 + b.readUIntLE(27, 3));
++    if (b[0] === 255 && b[1] === 216) {
++        for (let p = 2; p + 9 <= b.length && b[p] === 255;) {
++            if ([192, 193, 194].includes(b[p + 1])) return size(b.readUInt16BE(p + 7), b.readUInt16BE(p + 5));
++            if (b[p + 1] === 218) break;
++            p += 2 + b.readUInt16BE(p + 2);
++        }
++    }
++    return {};
++}
++
++function toolFields(group) {
++    const name = group?.name;
++    return typeof name === 'string' && /^[a-zA-Z_][a-zA-Z0-9_-]{0,63}$/.test(name) ? { name } : {};
++}
++
++// 历史标签只用于分段。多模态块之间补的换行用于匹配标签，不计入字符数。
++function* toolSections(texts, groups) {
++    const text = texts.join('\n');
++    const offsets = new Set();
++    let offset = 0;
++    for (const part of texts) {
++        offset += part.length;
++        offsets.add(offset++);
++    }
++    const runtime = text.startsWith('<!-- VCP_TOOL_PAYLOAD -->');
++    const pattern = runtime ? /^\[(\d+)\] [^\r\n]+$/gm : /\[\[VCP调用结果信息汇总[：:]\r?\n- 工具名称:/g;
++    let index = 0;
++    let start = 0;
++    const section = end => ({
++        text: text.slice(start, end).replace(/\n/g, (ch, pos) => offsets.has(start + pos) ? '' : ch),
++        ...toolFields(groups?.[Math.max(0, index - 1)]),
++    });
++    for (const match of text.matchAll(pattern)) {
++        if (runtime && Number(match[1]) !== index + 1) continue;
++        if (runtime && groups) {
++            if (index >= groups.length || groups.length === 1) continue;
++            if (match[0] !== `[${index + 1}] ${String(groups[index].name || '工具').replace(/[\r\n]+/g, ' ')}`) continue;
++        }
++        if (index > 0) {
++            yield section(match.index);
++            start = match.index;
++        }
++        index++;
++    }
++    yield section(text.length);
++}
++
++function buildInputAudit(body, receipts = new WeakMap()) {
++    const items = [];
++    const totals = new Map();
++    let truncated = false;
++    const add = item => {
++        if (items.length >= MAX_ITEMS) truncated = true;
++        else items.push(item);
++    };
++    const sum = (kind, text) => {
++        const total = totals.get(kind) || { kind, count: 0, chars: 0, tokensEstimate: 0 };
++        total.count++;
++        total.chars += text.length;
++        total.tokensEstimate += estimateTextTokens(text);
++        totals.set(kind, total);
++    };
++    for (const [i, message] of (body.messages || []).entries()) {
++        if (!message) continue;
++        const source = `消息 ${i + 1}`;
++        const receipt = receipts.get(message);
++        const origin = receipt ? { source, round: receipt.round } : { source };
++        const parts = Array.isArray(message.content) ? message.content : [message.content];
++        const texts = [];
++        for (const part of parts) {
++            if (['image_url', 'image', 'input_image'].includes(part?.type)) {
++                if (!truncated) add({ kind: 'image', ...origin, ...dimensions(part) });
++            } else if (typeof part === 'string') texts.push(part);
++            else if (typeof part?.text === 'string') texts.push(part.text);
++            else if (part) add({ kind: 'other', source });
++        }
++        const text = texts.join('');
++        if (receipt?.groups.length === 0) {
++            sum('other', text);
++        } else if (receipt || isToolResultMessage(message) || text.trimStart().startsWith('【工具返回批次开始｜')) {
++            const native = ['tool', 'function'].includes(message.role);
++            const sections = native ? [{ text, ...toolFields(receipt?.groups[0] ?? message) }]
++                : toolSections(texts, receipt?.groups);
++            for (const { text: section, ...fields } of sections) {
++                if (truncated) break;
++                add({ kind: 'tool', ...origin, ...fields, chars: section.length, tokensEstimate: estimateTextTokens(section) });
++            }
++        } else if (text) {
++            const system = ['system', 'developer'].includes(message.role);
++            sum(system ? 'system' : text.start
+```
+
+**File**: `modules/nativeToolResultMedia.js` (modified, +10/-3)
+```diff
+@@ -14,7 +14,7 @@ function normalizeToolImage(url, detail) {
+  * Chat's tool role carries text only. Lift images after the entire contiguous
+  * assistant/tool exchange, never between results or into the conversation history.
+  */
+-function projectNativeToolResultMedia(body) {
++function projectNativeToolResultMedia(body, receipts) {
+     const messages = body?.messages;
+     if (!Array.isArray(messages)) return body;
+     const projected = [];
+@@ -62,10 +62,17 @@ function projectNativeToolResultMedia(body) {
+             const notice = images.length
+                 ? `[${label}: ${images.length} image(s) attached after the tool batch.]`
+                 : `[${label}: no supported image payload.]`;
+-            projected.push({ ...result, content: [...text.map(part => part.text), notice].join('\n') });
++            const copy = { ...result, content: [...text.map(part => part.text), notice].join('\n') };
++            if (receipts?.has(result)) receipts.set(copy, receipts.get(result));
++            projected.push(copy);
+             if (images.length) media.push({ type: 'text', text: `${label} — image attachment(s):` }, ...images);
+         }
+-        if (media.length) projected.push({ role: 'user', content: media });
++        if (media.length) {
++            const attachment = { role: 'user', content: media };
++            const receipt = receipts?.get(results[0]);
++            if (receipt) receipts.set(attachment, { round: receipt.round, groups: [] });
++            projected.push(attachment);
++        }
+         index = end - 1;
+     }
+ 
+```
+
+**File**: `modules/toolResultBatch.js` (modified, +6/-2)
+```diff
+@@ -107,7 +107,7 @@ function projectBatchWrapperText(text, role) {
+ const DISPLAY_NAME_ROLES = new Set(['system', 'developer', 'user', 'assistant']);
+ 
+ /** Request-only projection. Preserve native tool/function names and internal history. */
+-function projectToolBatchForUpstream(body) {
++function projectToolBatchForUpstream(body, receipts) {
+     if (!body || !Array.isArray(body.messages)) return body;
+     const projected = guardMarkdownDataImagesForUpstream(projectBatchWrappersForUpstream(body));
+     let changed = false;
+@@ -120,7 +120,11 @@ function projectToolBatchForUpstream(body) {
+         changed = true;
+         return outboundMessage;
+     });
+-    return projectNativeToolResultMedia(changed ? { ...projected, messages } : projected);
++    if (receipts) messages.forEach((message, i) => {
++        const original = body.messages[i];
++        if (message && message !== original && receipts.has(original)) receipts.set(message, receipts.get(original));
++    });
++    return projectNativeToolResultMedia(changed ? { ...projected, messages } : projected, receipts);
+ }
+ 
+ function projectBatchWrappersForUpstream(body) {
+```
+
+**File**: `modules/vcpLoop/breakpointCompaction.js` (modified, +35/-7)
+```diff
+@@ -24,6 +24,9 @@ const CARRY_SCAN_LIMIT = 64; // 每句最多往前看这么多个批次
+ const BATCH_END_PATTERN = /<<<\[VCP_TOOL_BATCH_END:([^\]\r\n]+)\]>>>/g;
+ // 还在路上的存档，按契约点记下，下一句进来可以接着等；只在内存里，后台重启就丢（下一句重新压缩）。
+ const carryJobs = new Map();
++// 同一份存档可能通过批次和原生调用两种契约接续。只去重通知，不跳过拼接。
++const notified = new Set();
++const MAX_NOTICES = 4096;
+ 
+ function carryKey(anchor) {
+     return createHash('sha256').update(String(anchor)).digest('hex').slice(0, 32);
+@@ -502,6 +505,7 @@ function createLoopCompaction({ env = process.env, model = null, requestId, chat
+     // 跨回复接着用
+     let incoming = null; // Chat 发来的非 system 消息指纹
+     let incomingMessages = null; // 同上，消息本身：找契约点在 Chat 历史里的位置
++    let pendingNotice = null;
+     let carryMatch = null; // 对得上的契约点：这一句可以接着用
+     let lastBatch = null; // 这条回复最近一次发给 Chat 的工具批次 { anchor, k }
+     let blocks = new Set(); // 这一句的伪系统块指纹（isRequestBlock）
+@@ -544,14 +548,14 @@ function createLoopCompaction({ env = process.env, model = null, requestId, chat
+                 console.warn('[BreakpointCompaction] 写入存档或清理过期文件失败:', error.message);
+             }
+             if (splices && headFingerprints && Number.isInteger(sent.loopCount)) {
+-                ready = { k, B: job.B, sentB: B, content, headFingerprints };
++                ready = { noticeId: job.noticeId, k, B: job.B, sentB: B, content, headFingerprints };
+             }
+             if (job) {
+-                job.result = { k, sentB: B, content }; // 回复结束后才回来的存档，由下一句接着用
++                job.result = { noticeId: job.noticeId, k, sentB: B, content }; // 回复结束后才回来的存档，由下一句接着用
+                 for (const { anchor, prefix, prefixLen } of job.contracts ?? []) {
+                     try {
+                         carryWrite(env, carryKey(anchor), {
+-                            anchor, prefix, prefixLen, k, content, time: now(), requestId: id,
++                            anchor, prefix, prefixLen, k, content, noticeId: job.noticeId, time: now(), requestId: id,
+                         }, now());
+                     } catch (error) {
+                         console.warn('[BreakpointCompaction] 写入接续记录失败:', error.message);
+@@ -643,7 +647,7 @@ function createLoopCompaction({ env = process.env, model = null, requestId, chat
+     }
+ 
+     function launch(k, B, sent, jobB, contracts = []) {
+-        const job = { B: jobB, contracts };
++        const job = { B: jobB, contracts, noticeId: randomUUID() };
+         inflight = job;
+         for (const { anchor } of contracts) carryJobs.set(anchor, job);
+         pending = startCheckpoint({ k, B, sent, upstream, observedModel: model, headFingerprints: headAtStart, job })
+@@ -696,10 +700,34 @@ function createLoopCompaction({ env = process.env, model = null, requestId, chat
+         const summary = { round: k, replaced: countBefore - kept, kept, tokensBefore, tokensAfter };
+         emit('splice', { k, checkpointK: checkpoint.k, B: checkpoint.B, sentB: checkpoint.sentB, countBefore,
+             countAfter: messages.length, usedBefore: used, tokensBefore, tokensAfter, quoteKept: result.quoteKept });
++        const n = checkpoint.headFingerprints.length;
++        const estimate = messages => estimateBodyTokens({ messages });
++        pendingNotice = {
++            key: checkpoint.noticeId ?? createHash('sha256').update(checkpoint.content).digest('hex'),
++            payload: {
++                tokensBefore, tokensAfter, triggerTokens: config.H, waitTokens: config.W,
++                tokenParts: {
++                    system: estimate(result.prefix.slice(0, n)),
++                    archive: estimate(result.prefix.slice(n, n + 1)),
++                    retained: estimate(result.prefix.slice(n + 1)),
++                    tail: tokensAfter - estimate(result.prefix),
++                },
++            },
++        };
+         return summary;
+     }
+ 
+     return {
++        sendNoticeOnce(writeNotice) {
++            if (!pendingNotice) return;
++            const { key, payload } = pendingNotice;
++            if (!notified.has(key)) {
++                writeNotice(payload);
++                notified.add(key);
++                if (notified.size > MAX_NOTICES) notified.delete(notified.values().next().value);
++            }
++            pendingNotice = null;
++        },
+         bindUpstream(target) {
+             if (requestsCheckpoints) upstream = target;
+         },
+@@ -759,9 +787,9 @@ function createLoopCompaction({ env = process.env, model = null, requestId, chat
+             const headFingerprints = leadingSystems(messages).map(fingerprint);
+             const countBefore = messages.length;
+             const tokensBefore = estimateBodyTokens({ messages });
+-            const done = record ?? (waiting?.result ? { k: waiting.result.k, content: waiting.result.content } : null);
++            const done = record ?? waiting?.result;
+             if (done) {
+-                ready = { k: done.k ?? 0, anchor, sentB: null, content: done.content, headFingerprints };
++                ready = { noticeId: done.noticeId, k: done.k ?? 0, an
+```
+
+**File**: `tests/breakpointCompactionCarry.test.js` (modified, +11/-0)
+```diff
+@@ -119,6 +119,17 @@ test('存档按工具批次记下；下一句把契约点及之前换成存档
+     const carry = t.rows.find(row => row.type === 'carry');
+     assert.equal(carry.anchor, 'A1');
+     assert.ok(carry.tokensAfter < carry.tokensBefore);
++    const notices = [];
++    assert.throws(() => loop.sendNoticeOnce(() => { throw new Error('closed'); }), /closed/);
++    loop.sendNoticeOnce(payload => notices.push(payload));
++    const next = t.make();
++    next.noteRequestIn(raw2);
++    const rebuilt = structuredClone(raw2);
++    assert.equal(next.carryInto(rebuilt), true);
++    assert.deepEqual(rebuilt, messages);
++    next.sendNoticeOnce(payload => notices.push(payload));
++    assert.equal(notices.length, 1);
++    assert.equal(notices[0].tokensAfter, carry.tokensAfter);
+ });
+ 
+ test('不只紧接的下一句：中间又聊了几句、上一条回复之后改过或重新生成过，契约点还在就接得上', async () => {
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #734** (2026-12-15): fix(stream): 支持上游 MALFORMED_RESPONSE 伴随思考空回的单次内存纠偏恢复 (@InSciTech)
+- **PR #733** (2026-12-15): feat(loop): 流式响应提供每轮输入来源和存档生效通知 (@CI-IISATO)
+- **PR #731** (2026-12-15): chore(git): 忽略首启自动生成的运行时配置 sarprompt.json (@infinite-vector)
 - **PR #730** (2026-12-14): fix(distributed): 修复路由模块重载后同名工具实例丢失及离线设备误判 (@Tallyclone)
 - **PR #729** (2026-12-14): 插件商店：防止从商店降级覆盖；显示「已废弃 / 被替代 / 需配置后启用」 (@sunusun-me)
 - **PR #727** (2026-12-13): feat(VCPToolBridge): 在工具清单中提供插件类型和执行超时 (@miaotouy)
-- **PR #726** (2026-12-13): Feat/warped atlas replay (@CI-IISATO)
-- **PR #725** (2026-12-13): fix(ImageProcessor): 修复信任库迁移后实时多模态转写缺少上游配置 (@miaotouy)
-- **PR #724** (2026-12-13): feat(plugin): 增加 VCPContextBridge，向外部客户端提供原生上下文预处理 (@miaotouy)
 
 ---
 
@@ -2109,59 +2658,54 @@ fix(distributed): 修复路由模块重载后同名工具实例丢失及离线�
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in ShadowDistributedRouter.js
+## X. stream): 支持对上游 MALFORMED_RESPONSE 伴随思考的畸形空回做单次内存纠偏恢复
 
 **RULE**:
-When implementing operations in `Plugin/ShadowDistributedRouter/ShadowDistributedRouter.js`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in lioensky/VCPToolBox. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `modules/handlers/streamHandler.js`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in lioensky/VCPToolBox. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `70ac9cfc`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `148b6dfb`: stream): 支持对上游 MALFORMED_RESPONSE 伴随思考的畸形空回做单次内存纠偏恢复. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `Plugin/ShadowDistributedRouter/ShadowDistributedRouter.js`.
+Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `modules/handlers/streamHandler.js`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```javascript
 // Verified production-grade fix pattern:
-// Keep accepted manifests across module reloads, scoped to the live WSS object.
-const CACHE_KEY = Symbol.for('VCP.ShadowDistributedRouter.accepted.v1');
-const connectionCaches = globalThis[CACHE_KEY] ??= new WeakMap();
+        let malformedReason = null;
+            content: collectedContentThisTurn, message, malformedFunctionCall, malformedReason,
+          const matchedMalformedReason = [choice?.native_finish_reason, choice?.finish_reason]
+            .find(reason => typeof reason === 'string' && ['malformed_function_call', 'malformed_response'].includes(reason.toLowerCase()));
+          if (matchedMalformedReason) {
+            malformedReason = matchedMalformedReason.toUpperCase();
+            malformedReason = 'MALFORMED_FUNCTION_CALL';
+      console.warn(`[VCP Stream Recovery] requestId=${id || 'unknown'} ${data.malformedReason || 'MALFORMED_FUNCTION_CALL'}，但正文含 ${calls.length} 个可解析 VCP 工具请求；保留正文交由 ToolLoop 执行，不重生成、不执行原生 FC。`);
+      // Never replay visible body; only complete parsed body tools can survive malformed FC/response.
+      const isExplicitMalformedResponse = data.malformedReason === 'MALFORMED_RESPONSE';
+      if (!data.content.trim() && (
+        (isExplicitMalformedResponse && !data.hasPayloadError) ||
+        !data.message.reasoning_content
+      )) {
+        const reasonLabel = data.malformedReason || 'MALFORMED_FUNCTION_CALL';
+          content: isExplicitMalformedResponse
 
-        this.serverToolNames = new Map();
-        this.connectionKeys = new Map();
-    _connectionCache() {
-        const wss = this.webSocketServer || this.pluginManager?.webSocketServer;
-        if (!wss || !['object', 'function'].includes(typeof wss)) return null;
-        if (!connectionCaches.has(wss)) connectionCaches.set(wss, new Map());
-        return connectionCaches.get(wss);
-    }
-
-    _connectionKey(entry) {
-        if (!entry?.serverId || !entry.clientId) return null;
-        return JSON.stringify([entry.serverId, entry.clientId, entry.connectedAt || null]);
-    }
-
-    _normalizeToolNames(tools) {
-        const names = new Set();
-        for (const item of Array.isArray(tools) ? tools : []) {
-            const name = typeof item === 'string' ? item : item?.name;
-            if (typeof name === 'string' && name.trim()) names.add(name.trim());
-        }
-        return names;
-    }
-
-    _dropConnection(serverId) {
-        this._connectionCache()?.delete(se
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```javascript
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+            content: collectedContentThisTurn, message, malformedFunctionCall,
+          if ([choice?.native_finish_reason, choice?.finish_reason]
+            .some(reason => typeof reason === 'string' && reason.toLowerCase() === 'malformed_function_call')) {
+      console.warn(`[VCP Stream Recovery] requestId=${id || 'unknown'} MALFORMED_FUNCTION_CALL，但正文含 ${calls.length} 个可解析 VCP 工具请求；保留正文交由 ToolLoop 执行，不重生成、不执行原生 FC。`);
+      // Never replay visible body; only complete parsed body tools can survive malformed FC.
+      if (!data.content.trim() && !data.message.reasoning_content) {
+          content: '[系统提示]你的上一个回复在思维链里输出了call导致报错，不要在思维链里输出call啦，正常回复用户的回复吧！'
+          console.warn(`[VCP Stream Recovery] requestId=${id || 'unknown'} 上游 HTTP ${aiResponse.status} 返回 MALFORMED_FUNCTION_CALL；正在 ToolLoop 内追加 user 纠偏消息并直接补发上游（第 1/1 次，不经过预消息处理管线，不结束前端 SSE）。`);
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `70ac9cfc` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `148b6dfb` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

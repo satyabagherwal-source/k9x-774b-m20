@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-16T01:02:57.959Z",
+  "last_updated": "2026-12-16T01:14:46.009Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -4611,14 +4611,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-lioensky-vcptoolbox",
-      "content_hash": "b47e83a8d0a9c625ef685b97952242ddfbf2107f1835b169d229488f90fcd955",
-      "verified_at": "2026-12-14T20:21:15.322Z",
+      "content_hash": "7be84b7fc1c1669fac977f44c699b5db699b2246bcf1e45ad36a7fb6453dcd82",
+      "verified_at": "2026-12-16T01:14:46.009Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-14T20:21:15.322Z"
+      "last_updated": "2026-12-16T01:14:46.009Z"
     },
     "Megabit/Blazorise": {
       "repository": "Megabit/Blazorise",
@@ -5406,14 +5406,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-sigstore-cosign",
-      "content_hash": "05965ddf67c730f3109076d11f2ac29be990c15acb2d7242ec43342759867fc5",
-      "verified_at": "2026-12-15T18:57:57.418Z",
+      "content_hash": "811b41c18d072eee045e9a6024fb456d86b29d2531166a9a4be46939ea1c1a12",
+      "verified_at": "2026-12-16T01:14:42.378Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-15T18:57:57.418Z"
+      "last_updated": "2026-12-16T01:14:42.378Z"
     },
     "LLPhant/LLPhant": {
       "repository": "LLPhant/LLPhant",
@@ -6291,14 +6291,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-clastix-kamaji",
-      "content_hash": "a5f876e11b3b8206b064b9a3679bdd7b6128c4bf865711b6fef62aa023aad199",
-      "verified_at": "2026-12-14T22:56:04.416Z",
+      "content_hash": "210d17e3000fdd843a73cb019e67ae69b7df3e4fa3c5f920209766727b5d2bf8",
+      "verified_at": "2026-12-16T01:14:40.792Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-14T22:56:04.416Z"
+      "last_updated": "2026-12-16T01:14:40.792Z"
     },
     "gluesql/gluesql": {
       "repository": "gluesql/gluesql",
@@ -11766,14 +11766,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-astral-sh-uv",
-      "content_hash": "d0c12c29949dc9673c213163c0e1d734cd8ace5fb7cb2256531ad959da566178",
-      "verified_at": "2026-12-14T11:20:44.749Z",
+      "content_hash": "991208a9d1cd9c76ee7dc3d7548e36996ede66e196c93d5ec28f099b2b555a56",
+      "verified_at": "2026-12-16T01:14:32.773Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-14T11:20:44.749Z"
+      "last_updated": "2026-12-16T01:14:32.773Z"
     },
     "thaw-app/Thaw": {
       "repository": "thaw-app/Thaw",
@@ -12741,14 +12741,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-software-mansion-react-native-screens",
-      "content_hash": "522fd1a791418dbf10c20eb8a98f025d76126459795748b56bc0b16cf860b195",
-      "verified_at": "2026-12-09T02:44:43.448Z",
+      "content_hash": "0fc6cf65de3f5aa5088e25553ba842e1a5078d8c7da367c84a19cacd86d07252",
+      "verified_at": "2026-12-16T01:14:39.681Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T02:44:43.448Z"
+      "last_updated": "2026-12-16T01:14:39.681Z"
     },
     "speedyapply/JobSpy": {
       "repository": "speedyapply/JobSpy",
@@ -15381,14 +15381,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-mochajs-mocha",
-      "content_hash": "596b081c0c6326e2ca5952f2d38aa1d23858900b8fe5ea08ea20a93ef54bb289",
-      "verified_at": "2026-12-07T19:03:32.540Z",
+      "content_hash": "20d5ef39716d012a0dccf3f61a06aa710da4aa296050c15396dab950a92b4c79",
+      "verified_at": "2026-12-16T01:14:35.311Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-07T19:03:32.540Z"
+      "last_updated": "2026-12-16T01:14:35.311Z"
     },
     "justjavac/free-programming-books-zh_CN": {
       "repository": "justjavac/free-programming-books-zh_CN",

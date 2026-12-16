@@ -2993,10 +2993,10 @@
     "repository": "lioensky/VCPToolBox",
     "platform": "github",
     "sourceUrl": "https://github.com/lioensky/VCPToolBox",
-    "sourceVersion": "70ac9cfc",
+    "sourceVersion": "148b6dfb",
     "license": "NOASSERTION",
-    "contentHash": "b47e83a8d0a9c625ef685b97952242ddfbf2107f1835b169d229488f90fcd955",
-    "lastHarvestedAt": "2026-12-14T20:21:15.312Z",
+    "contentHash": "7be84b7fc1c1669fac977f44c699b5db699b2246bcf1e45ad36a7fb6453dcd82",
+    "lastHarvestedAt": "2026-12-16T01:14:46.000Z",
     "learningId": "learn-github-lioensky-vcptoolbox"
   },
   "megabit-blazorise": {
@@ -3523,10 +3523,10 @@
     "repository": "sigstore/cosign",
     "platform": "github",
     "sourceUrl": "https://github.com/sigstore/cosign",
-    "sourceVersion": "ee6e3c1f",
+    "sourceVersion": "f2d5b2a4",
     "license": "Apache-2.0",
-    "contentHash": "05965ddf67c730f3109076d11f2ac29be990c15acb2d7242ec43342759867fc5",
-    "lastHarvestedAt": "2026-12-15T18:57:57.409Z",
+    "contentHash": "811b41c18d072eee045e9a6024fb456d86b29d2531166a9a4be46939ea1c1a12",
+    "lastHarvestedAt": "2026-12-16T01:14:42.368Z",
     "learningId": "learn-github-sigstore-cosign"
   },
   "llphant-llphant": {
@@ -4113,10 +4113,10 @@
     "repository": "clastix/kamaji",
     "platform": "github",
     "sourceUrl": "https://github.com/clastix/kamaji",
-    "sourceVersion": "43caf862",
+    "sourceVersion": "0df35f25",
     "license": "Apache-2.0",
-    "contentHash": "a5f876e11b3b8206b064b9a3679bdd7b6128c4bf865711b6fef62aa023aad199",
-    "lastHarvestedAt": "2026-12-14T22:56:04.403Z",
+    "contentHash": "210d17e3000fdd843a73cb019e67ae69b7df3e4fa3c5f920209766727b5d2bf8",
+    "lastHarvestedAt": "2026-12-16T01:14:40.783Z",
     "learningId": "learn-github-clastix-kamaji"
   },
   "gluesql-gluesql": {
@@ -7823,10 +7823,10 @@
     "repository": "astral-sh/uv",
     "platform": "github",
     "sourceUrl": "https://github.com/astral-sh/uv",
-    "sourceVersion": "1650d94a",
+    "sourceVersion": "c9e586f8",
     "license": "Apache-2.0",
-    "contentHash": "d0c12c29949dc9673c213163c0e1d734cd8ace5fb7cb2256531ad959da566178",
-    "lastHarvestedAt": "2026-12-14T11:20:44.740Z",
+    "contentHash": "991208a9d1cd9c76ee7dc3d7548e36996ede66e196c93d5ec28f099b2b555a56",
+    "lastHarvestedAt": "2026-12-16T01:14:32.764Z",
     "learningId": "learn-github-astral-sh-uv"
   },
   "thaw-app-thaw": {
@@ -8463,10 +8463,10 @@
     "repository": "software-mansion/react-native-screens",
     "platform": "github",
     "sourceUrl": "https://github.com/software-mansion/react-native-screens",
-    "sourceVersion": "037604d0",
+    "sourceVersion": "901ad8e2",
     "license": "MIT",
-    "contentHash": "522fd1a791418dbf10c20eb8a98f025d76126459795748b56bc0b16cf860b195",
-    "lastHarvestedAt": "2026-12-09T02:44:43.437Z",
+    "contentHash": "0fc6cf65de3f5aa5088e25553ba842e1a5078d8c7da367c84a19cacd86d07252",
+    "lastHarvestedAt": "2026-12-16T01:14:39.672Z",
     "learningId": "learn-github-software-mansion-react-native-screens"
   },
   "speedyapply-jobspy": {
@@ -10243,10 +10243,10 @@
     "repository": "mochajs/mocha",
     "platform": "github",
     "sourceUrl": "https://github.com/mochajs/mocha",
-    "sourceVersion": "2bf2b2c2",
+    "sourceVersion": "7ba3304e",
     "license": "MIT",
-    "contentHash": "596b081c0c6326e2ca5952f2d38aa1d23858900b8fe5ea08ea20a93ef54bb289",
-    "lastHarvestedAt": "2026-12-07T19:03:32.531Z",
+    "contentHash": "20d5ef39716d012a0dccf3f61a06aa710da4aa296050c15396dab950a92b4c79",
+    "lastHarvestedAt": "2026-12-16T01:14:35.302Z",
     "learningId": "learn-github-mochajs-mocha"
   },
   "justjavac-free-programming-books-zh_cn": {

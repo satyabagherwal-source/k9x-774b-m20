@@ -4,24 +4,24 @@
 {
   "source_repository": "sigstore/cosign",
   "source_url": "https://github.com/sigstore/cosign",
-  "source_version": "ee6e3c1f",
+  "source_version": "f2d5b2a4",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-15T18:57:57.752Z",
+  "timestamp": "2026-12-16T01:14:42.743Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-sigstore-cosign",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [sigstore/cosign](https://github.com/sigstore/cosign) (Revision: `ee6e3c1f`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-15T18:57:57.752Z`  
+> **Provenance**: Harvested from [sigstore/cosign](https://github.com/sigstore/cosign) (Revision: `f2d5b2a4`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-16T01:14:42.743Z`  
 > **Learning ID**: `learn-github-sigstore-cosign`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain I (Content & Information Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 67%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), G (Architecture Intelligence), D (Research & Knowledge Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 65%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from sigstore/cosign:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/sigstore-cosign-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/sigstore/cosign](https://github.com/sigstore/cosign))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-15T18:57:55.765Z  
+> **Harvest Timestamp**: 2026-12-16T01:14:41.477Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1714,7 +1714,6 @@ func New() *cobra.Command {
 	cmd.AddCommand(Completion())
 	cmd.AddCommand(Copy())
 	cmd.AddCommand(Download())
-	cmd.AddCommand(Generate())
 	cmd.AddCommand(GenerateKeyPair())
 	cmd.AddCommand(ImportKeyPair())
 	cmd.AddCommand(Initialize())
@@ -1853,170 +1852,688 @@ PowerShell:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `ee6e3c1f` (2026-12-14)
-**Commit Message**: chore(deps): bump github.com/google/certificate-transparency-go
+### Incident Patch 1: `f2d5b2a4` (2026-12-11)
+**Commit Message**: remove generate command
 
-Bumps [github.com/google/certificate-transparency-go](https://github.com/google/certificate-transparency-go) from 1.4.0 to 1.5.0.
-- [Release notes](https://github.com/google/certificate-transparency-go/releases)
-- [Changelog](https://github.com/google/certificate-transparency-go/blob/master/CHANGELOG.md)
-- [Commits](https://github.com/google/certificate-transparency-go/compare/v1.4.0...v1.5.0)
+Signed-off-by: Eric Pickard <[REDACTED_EMAIL]>
 
----
-updated-dependencies:
-- dependency-name: github.com/google/certificate-transparency-go
-  dependency-version: 1.5.0
-  dependency-type: direct:production
-  update-type: version-update:semver-minor
-...
-
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
-
-**File**: `go.mod` (modified, +1/-2)
+**File**: `README.md` (modified, +0/-2)
 ```diff
-@@ -13,7 +13,7 @@ require (
- 	github.com/go-jose/go-jose/v4 v4.1.9
- 	github.com/go-openapi/strfmt v0.27.5
- 	github.com/go-piv/piv-go/v2 v2.6.0
--	github.com/google/certificate-transparency-go v1.4.0
-+	github.com/google/certificate-transparency-go v1.5.0
- 	github.com/google/go-cmp v0.7.1-0.20261029223239-5deca1c7dab7
- 	github.com/google/go-containerregistry v0.22.1
- 	github.com/google/go-github/v88 v88.0.0
-@@ -211,7 +211,6 @@ require (
- 	github.com/lestrrat-go/httprc/v3 v3.0.6 // indirect
- 	github.com/lestrrat-go/jwx/v3 v3.4.0 // indirect
- 	github.com/lestrrat-go/option/v2 v2.0.0 // indirect
--	github.com/lib/pq v1.12.0 // indirect
- 	github.com/miekg/dns v1.1.62 // indirect
- 	github.com/mitchellh/go-homedir v1.1.0 // indirect
- 	github.com/mitchellh/mapstructure v1.5.1-0.20231216201459-8508981c8b6c // indirect
+@@ -414,8 +414,6 @@ That looks like:
+ }
+ ```
+ 
+-**Note:** This can be generated for an image reference using `cosign generate $IMAGE_URI_DIGEST`.
+-
+ I'm happy to switch this format to something else if it makes sense.
+ See https://github.com/notaryproject/notation/issues/40 for one option.
+ 
 ```
 
-**File**: `go.sum` (modified, +8/-8)
+**File**: `cmd/cosign/cli/commands.go` (modified, +0/-1)
 ```diff
-@@ -278,8 +278,8 @@ github.com/envoyproxy/go-control-plane/envoy v1.39.1-0.20260819172001-e6e3fd93e4
- github.com/envoyproxy/protoc-gen-validate v0.1.0/go.mod h1:iSmxcyjqTsJpI2R4NaDN7+kN2VEUnK/pcBlmesArF7c=
- github.com/envoyproxy/protoc-gen-validate v1.3.3 h1:MVQghNeW+LZcmXe7SY1V36Z+WFMDjpqGAGacLe2T0ds=
- github.com/envoyproxy/protoc-gen-validate v1.3.3/go.mod h1:TsndJ/ngyIdQRhMcVVGDDHINPLWB7C82oDArY51KfB0=
--github.com/fatih/color v1.18.0 h1:S8gINlzdQ840/4pfAwic/ZE0djQEH3wM94VfqLTZcOM=
--github.com/fatih/color v1.18.0/go.mod h1:4FelSpRwEGDpQ12mAdzqdOukCy4u8WUtOY6lkT/6HfU=
-+github.com/fatih/color v1.19.0 h1:Zp3PiM21/9Ld6FzSKyL5c/BULoe/ONr9KlbYVOfG8+w=
-+github.com/fatih/color v1.19.0/go.mod h1:zNk67I0ZUT1bEGsSGyCZYZNrHuTkJJB+r6Q9VuMi0LE=
- github.com/felixge/httpsnoop v1.1.0 h1:3YtUj32ZZkqZtt3sZZsClsymw/QDuVfpNhoA31zeORc=
- github.com/felixge/httpsnoop v1.1.0/go.mod h1:Zqxgdd+1Rkcz8euOqdr7lqgCRJztwr5hp9vDSi5UZCE=
- github.com/fortytw2/leaktest v1.3.0 h1:u8491cBMTQ8ft8aeV+adlcytMZylmA5nnwwkRZjI8vw=
-@@ -398,8 +398,8 @@ github.com/golang/protobuf v1.5.4/go.mod h1:lnTiLA8Wa4RWRcIUkrtSVa5nRhsEGBg48fD6
- github.com/golang/snappy v0.0.4/go.mod h1:/XxbfmMg8lxefKM7IXC3fBNl/7bRcc72aCRzEWrmP2Q=
- github.com/golang/snappy v1.0.0 h1:Oy607GVXHs7RtbggtPBnr2RmDArIsAefDwvrdWvRhGs=
- github.com/golang/snappy v1.0.0/go.mod h1:/XxbfmMg8lxefKM7IXC3fBNl/7bRcc72aCRzEWrmP2Q=
--github.com/google/certificate-transparency-go v1.4.0 h1:78uNaR2knzCoKKXXDSAGVkz9XPkDg5xXJRP9tP6+rr0=
--github.com/google/certificate-transparency-go v1.4.0/go.mod h1:iR17ZgSaXRzSa5qvjFl8TnVD5h8ky2JMVio+dzoKMgA=
-+github.com/google/certificate-transparency-go v1.5.0 h1:8H51vTwbhS/AasXonyvqH6P6rcw4eeU+7PNSS1N5qTA=
-+github.com/google/certificate-transparency-go v1.5.0/go.mod h1:jG1h/TDzulhAc+T7bPxCdDlx1wgVoVrZEEH1z/ioy+8=
- github.com/google/flatbuffers v25.2.10+incompatible h1:F3vclr7C3HpB1k9mxCGRMXq6FdUalZ6H/pNX4FP1v0Q=
- github.com/google/flatbuffers v25.2.10+incompatible/go.mod h1:1AeVuKshWv4vARoZatz6mlQ0JxURH0Kv5+zNeJKJCa8=
- github.com/google/gnostic-models v0.7.0 h1:qwTtogB15McXDaNqTZdzPJRHvaVJlAl+HVQnLmJEJxo=
-@@ -424,8 +424,8 @@ github.com/google/gofuzz v1.2.0/go.mod h1:dBl0BpW6vV/+mYPU4Po3pmUjxk6FQPldtuIdl/
- github.com/google/pprof v0.0.0-20210407192527-94a9f03dee38/go.mod h1:kpwsk12EmLew5upagYY7GY0pfYCcupk39gWOCRROcvE=
- github.com/google/s2a-go v0.1.11 h1:7v1V1TraNGP63WptsAkNqr2w8jgm4vM6A6qx6Lsw9iM=
- github.com/google/s2a-go v0.1.11/go.mod h1:pz4tyvwXvJLLbyrkh6FW1eS2zPUXMaTmyNhYtyP2tNw=
--github.com/google/trillian v1.8.0 h1:AnbjOFFMQyvqpPAARj97CKEXmoSpCy2hZw0T7Y1Y0BA=
--github.com/google/trillian v1.8.0/go.mod h1:E9eOXWvvyzIMLXLBgYmwklSl2RORBqGX1hDJkEoHdRc=
-+github.com/google/trillian v1.8.1 h1:WLnrNW4V+LMj3WAOsHmCqQrhyk8hpfO3I9i5pv7vXBM=
-+github.com/google/trillian v1.8.1/go.mod h1:814qfqspWOdsUVwoGffMwlhhwHOICDKiMgrjP9V4Jko=
- github.com/google/uuid v1.0.0/go.mod h1:TIyPZe4MgqvfeYDBFedMoGGpEw/LqOeaOT+nhxU+yHo=
- github.com/google/uuid v1.6.0 h1:NIvaJDMOsjHA8n1jAhLSgzrAzy1Hgr+hNrb57e+94F0=
- github.com/google/uuid v1.6.0/go.mod h1:TIyPZe4MgqvfeYDBFedMoGGpEw/LqOeaOT+nhxU+yHo=
-@@ -512,8 +512,8 @@ github.com/lestrrat-go/jwx/v3 v3.4.0 h1:2YSO4sfAj+M90XUuEJZsMibRNpoh1KXP1iL+C/tF
- github.com/lestrrat-go/jwx/v3 v3.4.0/go.mod h1:jrZZIM3dgHB780ZrD/3H+ARR5ou4w3X3wFjWE+JWGMU=
- github.com/lestrrat-go/option/v2 v2.0.0 h1:XxrcaJESE1fokHy3FpaQ/cXW8ZsIdWcdFzzLOcID3Ss=
- github.com/lestrrat-go/option/v2 v2.0.0/go.mod h1:oSySsmzMoR0iRzCDCaUfsCzxQHUEuhOViQObyy7S6Vg=
--github.com/lib/pq v1.12.0 h1:mC1zeiNamwKBecjHarAr26c/+d8V5w/u4J0I/yASbJo=
--github.com/lib/pq v1.12.0/go.mod h1:/p+8NSbOcwzAEI7wiMXFlgydTwcgTr3OSKMsD2BitpA=
-+github.com/lib/pq v1.12.3 h1:tTWxr2YLKwIvK90ZXEw8GP7UFHtcbTtty8zsI+YjrfQ=
-+github.com/lib/pq v1.12.3/go.mod h1:/p+8NSbOcwzAEI7wiMXFlgydTwcgTr3OSKMsD2BitpA=
- github.com/manifoldco/promptui v0.9.0 h1:3V4HzJk1TtXW1MTZMP7mdlwbBpIinw3HztaIlYthEiA=
- github.com/manifoldco/promptui v0.9.0/go.mod h1:ka04sppxSGFAtxX0qhlYQjISsg9mR4GWtQEhdbn6Pgg=
- github.com/mattn/go-colorable v0.1.14 h1:9A9LHSqF/7dyVVX6g0U9cwm9pG3kP9gSzcuIPHPsaIE=
+@@ -100,7 +100,6 @@ func New() *cobra.Command {
+ 	cmd.AddCommand(Completion())
+ 	cmd.AddCommand(Copy())
+ 	cmd.AddCommand(Download())
+-	cmd.AddCommand(Generate())
+ 	cmd.AddCommand(GenerateKeyPair())
+ 	cmd.AddCommand(ImportKeyPair())
+ 	cmd.AddCommand(Initialize())
+```
+
+**File**: `cmd/cosign/cli/generate.go` (removed, +0/-58)
+```diff
+@@ -1,58 +0,0 @@
+-//
+-// Copyright 2021 The Sigstore Authors.
+-//
+-// Licensed under the Apache License, Version 2.0 (the "License");
+-// you may not use this file except in compliance with the License.
+-// You may obtain a copy of the License at
+-//
+-//     http://www.apache.org/licenses/LICENSE-2.0
+-//
+-// Unless required by applicable law or agreed to in writing, software
+-// distributed under the License is distributed on an "AS IS" BASIS,
+-// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+-// See the License for the specific language governing permissions and
+-// limitations under the License.
+-
+-package cli
+-
+-import (
+-	"github.com/sigstore/cosign/v4/cmd/cosign/cli/generate"
+-	"github.com/sigstore/cosign/v4/cmd/cosign/cli/options"
+-	"github.com/spf13/cobra"
+-)
+-
+-func Generate() *cobra.Command {
+-	o := &options.GenerateOptions{}
+-
+-	cmd := &cobra.Command{
+-		Use:   "generate",
+-		Short: "Generates (unsigned) signature payloads from the supplied container image",
+-		Long: `Generates an unsigned payload from the supplied container image and flags.
+-This payload matches the one generated by the "cosign sign" command and can be used if you need
+-to sign payloads with your own tooling or algorithms.`,
+-		Deprecated: "generate will be removed in v4.0.0 (see https://github.com/sigstore/cosign/issues/4696). Instead, please use in-toto tooling",
+-		Example: `  cosign generate [--a key=value] <image uri>
+-
+-  # Generate a simple payload for an image
+-  cosign generate <IMAGE>
+-
+-  # Generate a payload with specific annotations
+-  cosign generate -a foo=bar <IMAGE>
+-
+-  # Use this payload in another tool
+-  gpg --output image.sig --detach-sig <(cosign generate <IMAGE>)`,
+-
+-		Args:             cobra.ExactArgs(1),
+-		PersistentPreRun: options.BindViper,
+-		RunE: func(cmd *cobra.Command, args []string) error {
+-			annotationMap, err := o.AnnotationsMap()
+-			if err != nil {
+-				return err
+-			}
+-			return generate.GenerateCmd(cmd.Context(), o.Registry, args[0], annotationMap.Annotations, cmd.OutOrStdout())
+-		},
+-	}
+-
+-	o.AddFlags(cmd)
+-	return cmd
+-}
+```
+
+**File**: `cmd/cosign/cli/generate/generate.go` (removed, +0/-53)
+```diff
+@@ -1,53 +0,0 @@
+-//
+-// Copyright 2021 The Sigstore Authors.
+-//
+-// Licensed under the Apache License, Version 2.0 (the "License");
+-// you may not use this file except in compliance with the License.
+-// You may obtain a copy of the License at
+-//
+-//     http://www.apache.org/licenses/LICENSE-2.0
+-//
+-// Unless required by applicable law or agreed to in writing, software
+-// distributed under the License is distributed on an "AS IS" BASIS,
+-// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+-// See the License for the specific language governing permissions and
+-// limitations under the License.
+-
+-package generate
+-
+-import (
+-	"context"
+-	"io"
+-
+-	"github.com/google/go-containerregistry/pkg/name"
+-	"github.com/sigstore/cosign/v4/cmd/cosign/cli/options"
+-	ociremote "github.com/sigstore/cosign/v4/pkg/oci/remote"
+-	"github.com/sigstore/sigstore/pkg/signature/payload"
+-)
+-
+-// nolint
+-func GenerateCmd(ctx context.Context, regOpts options.RegistryOptions, imageRef string, annotations map[string]any, w io.Writer) error {
+-	ref, err := name.ParseReference(imageRef, regOpts.NameOptions()...)
+-	if err != nil {
+-		return err
+-	}
+-	ociremoteOpts, err := regOpts.ClientOpts(ctx)
+-	if err != nil {
+-		return err
+-	}
+-	digest, err := ociremote.ResolveDigest(ref, ociremoteOpts...)
+-	if err != nil {
+-		return err
+-	}
+-	// Overwrite "ref" with a digest to avoid a race where we use a tag
+-	// multiple times, and it potentially points to different things at
+-	// each access.
+-	ref = digest
+-
+-	json, err := (&payload.Cosign{Image: digest, Annotations: annotations}).MarshalJSON()
+-	if err != nil {
+-		return err
+-	}
+-	_, err = w.Write(json)
+-	return err
+-}
+```
+
+**File**: `cmd/cosign/cli/options/generate.go` (removed, +0/-34)
+```diff
+@@ -1,34 +0,0 @@
+-//
+-// Copyright 2021 The Sigstore Authors.
+-//
+-// Licensed under the Apache License, Version 2.0 (the "License");
+-// you may not use this file except in compliance with the License.
+-// You may obtain a copy of the License at
+-//
+-//     http://www.apache.org/licenses/LICENSE-2.0
+-//
+-// Unless required by applicable law or agreed to in writing, software
+-// distributed under the License is distributed on an "AS IS" BASIS,
+-// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+-// See the License for the specific language governing permissions and
+-// limitations under the License.
+-
+-package options
+-
+-import (
+-	"github.com/spf13/cobra"
+-)
+-
+-// GenerateOptions is the top level wrapper for the generate command.
+-type GenerateOptions struct {
+-	AnnotationOptions
+-	Registry RegistryOptions
+-}
+-
+-var _ Interface = (*GenerateOptions)(nil)
+-
+-// AddFlags implements Interface
+-func (o *GenerateOptions) AddFlags(cmd *cobra.Command) {
+-	o.AnnotationOptions.AddFlags(cmd)
+-	o.Registry.AddFlags(cmd)
+-}
+```
+
+**File**: `test/e2e_test.go` (modified, +0/-27)
+```diff
+@@ -83,7 +83,6 @@ import (
+ 	"github.com/sigstore/sigstore-go/pkg/root"
+ 	"github.com/sigstore/sigstore/pkg/cryptoutils"
+ 	"github.com/sigstore/sigstore/pkg/signature"
+-	"github.com/sigstore/sigstore/pkg/signature/payload"
+ 	tsaclient "github.com/sigstore/timestamp-authority/v2/pkg/client"
+ 	tsatimestamp "github.com/sigstore/timestamp-authority/v2/pkg/generated/client/timestamp"
+ 	"google.golang.org/protobuf/encoding/protojson"
+@@ -3325,32 +3324,6 @@ func TestSignBlobRFC3161Timestamp(t *testing.T) {
+ 	must(verifyBlobCmd.Exec(ctx, bp), t)
+ }
+ 
+-func TestGenerate(t *testing.T) {
+-	repo, stop := reg(t)
+-	defer stop()
+-
+-	imgName := path.Join(repo, "cosign-e2e")
+-	_, desc, cleanup := mkimage(t, imgName)
+-	defer cleanup()
+-
+-	// Generate the payload for the image, and check the digest.
+-	b := bytes.Buffer{}
+-	must(generate.GenerateCmd(context.Background(), options.RegistryOptions{}, imgName, nil, &b), t)
+-	ss := payload.SimpleContainerImage{}
+-	must(json.Unmarshal(b.Bytes(), &ss), t)
+-
+-	equals(desc.Digest.String(), ss.Critical.Image.DockerManifestDigest, t)
+-
+-	// Now try with some annotations.
+-	b.Reset()
+-	a := map[string]interface{}{"foo": "bar"}
+-	must(generate.GenerateCmd(context.Background(), options.RegistryOptions{}, imgName, a, &b), t)
+-	must(json.Unmarshal(b.Bytes(), &ss), t)
+-
+-	equals(desc.Digest.String(), ss.Critical.Image.DockerManifestDigest, t)
+-	equals(ss.Optional["foo"], "bar", t)
+-}
+-
+ func TestSaveLoad(t *testing.T) {
+ 	tests := []struct {
+ 		description     string
 ```
 
 ---
 
-### Incident Patch 2: `500dd52a` (2026-12-14)
-**Commit Message**: chore(deps): bump github.com/open-policy-agent/opa from 1.22.4 to 1.23.2
+### Incident Patch 2: `29f0f768` (2026-12-16)
+**Commit Message**: Remove legacy trusted root environment variables (#5300)
 
-Bumps [github.com/open-policy-agent/opa](https://github.com/open-policy-agent/opa) from 1.22.4 to 1.23.2.
-- [Release notes](https://github.com/open-policy-agent/opa/releases)
-- [Changelog](https://github.com/open-policy-agent/opa/blob/main/CHANGELOG.md)
-- [Commits](https://github.com/open-policy-agent/opa/compare/v1.22.4...v1.23.2)
+* Remove legacy trusted root environment variables
 
----
-updated-dependencies:
-- dependency-name: github.com/open-policy-agent/opa
-  dependency-version: 1.23.2
-  dependency-type: direct:production
-  update-type: version-update:semver-minor
-...
+Signed-off-by: Aaron Lew <[REDACTED_EMAIL]>
 
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+* Reject removed SIGSTORE_* env vars during verification
 
-**File**: `go.mod` (modified, +2/-2)
+Signed-off-by: Aaron Lew <[REDACTED_EMAIL]>
+
+* Skip removed verification env vars in cosign env
+
+Signed-off-by: Aaron Lew <[REDACTED_EMAIL]>
+
+---------
+
+Signed-off-by: Aaron Lew <[REDACTED_EMAIL]>
+
+**File**: `.golangci.yml` (modified, +1/-1)
 ```diff
-@@ -26,7 +26,7 @@ require (
- 	github.com/moby/term v0.5.2
- 	github.com/mozillazg/docker-credential-acr-helper v0.4.2
- 	github.com/nozzle/throttler v0.0.0-20180817012639-2ea982251481
--	github.com/open-policy-agent/opa v1.22.4
-+	github.com/open-policy-agent/opa v1.23.2
- 	github.com/osscontainertools/docker-credential-acr v1.0.2
- 	github.com/secure-systems-lab/go-securesystemslib v0.11.1
- 	github.com/sigstore/protobuf-specs v0.5.3-0.20261112181914-a84bc5ff572a
-@@ -288,7 +288,7 @@ require (
- 	google.golang.org/grpc v1.85.0 // indirect
- 	gopkg.in/evanphx/json-patch.v4 v4.13.0 // indirect
- 	gopkg.in/inf.v0 v0.9.1 // indirect
--	gopkg.in/ini.v1 v1.67.3 // indirect
-+	gopkg.in/ini.v1 v1.68.0 // indirect
- 	gopkg.in/yaml.v3 v3.0.1 // indirect
- 	k8s.io/klog/v2 v2.140.0 // indirect
- 	k8s.io/kube-openapi v0.0.0-20260721132016-d427ff9ee9ad // indirect
+@@ -86,7 +86,7 @@ linters:
+       - linters:
+           - staticcheck
+         # Newly deprecated packages in github.com/sigstore/sigstore v1.10.9 awaiting migration to sigstore-go
+-        text: "SA1019: github.com/sigstore/sigstore/pkg/(tuf|fulcioroots|cryptoutils/goodkey) is deprecated"
++        text: "SA1019: github.com/sigstore/sigstore/pkg/(tuf|cryptoutils/goodkey) is deprecated"
+       - linters:
+           - revive
+         path: cmd/cosign/errors/
 ```
 
-**File**: `go.sum` (modified, +6/-6)
+**File**: `cmd/cosign/cli/env.go` (modified, +5/-0)
 ```diff
-@@ -570,8 +570,8 @@ github.com/onsi/gomega v1.10.1/go.mod h1:iN09h71vgCQne3DLsj+A5owkum+a2tYe+TOCB1y
- github.com/onsi/gomega v1.17.0/go.mod h1:HnhC7FXeEQY45zxNK3PPoIUhzk/80Xly9PcubAlGdZY=
- github.com/onsi/gomega v1.19.0 h1:4ieX6qQjPP/BfC3mpsAtIGGlxTWPeA3Inl/7DtXw1tw=
- github.com/onsi/gomega v1.19.0/go.mod h1:LY+I3pBVzYsTBU1AnDwOSxaYi9WoWiqgwooUqq9yPro=
--github.com/open-policy-agent/opa v1.22.4 h1:/sKtqt7GVSvXQn1sML2PSzl8tD/mTHF2pzQC3x1CV8k=
--github.com/open-policy-agent/opa v1.22.4/go.mod h1:1V4qD8pI14x77B4wUiAHBfoQLQypj03WcokRdY6zM80=
-+github.com/open-policy-agent/opa v1.23.2 h1:hvCPmbcpWyAt7+Np+UR6gskHx4oVF3D2ldf9ibTPR/w=
-+github.com/open-policy-agent/opa v1.23.2/go.mod h1:lADRORxyzBBUzp1zdt0osf2YT8JUlwzYJY5UZrOUOsQ=
- github.com/opencontainers/go-digest v1.0.1-0.20261015205711-63db54280247 h1:c50vdnxjrjIROnn9BNSSyW0Ip/yb7QTOSB9DCCtfP4s=
- github.com/opencontainers/go-digest v1.0.1-0.20261015205711-63db54280247/go.mod h1:RqnyioA3pIEZMkSbOIcrw32YSgETfn/VrLuEikEdPNU=
- github.com/opencontainers/image-spec v1.1.1 h1:y0fUlFfIZhPF1W537XOLg0/fcx6zcHCJwooC2xJA040=
-@@ -623,8 +623,8 @@ github.com/secure-systems-lab/go-securesystemslib v0.11.1 h1:ayahDPjfSIqKegyt5YV
- github.com/secure-systems-lab/go-securesystemslib v0.11.1/go.mod h1:UyOjhoZLi76ir63u1ptubEevVe6dlNPmNxwgVvKqFFY=
- github.com/segmentio/asm v1.2.1 h1:DTNbBqs57ioxAD4PrArqftgypG4/qNpXoJx8TVXxPR0=
- github.com/segmentio/asm v1.2.1/go.mod h1:BqMnlJP91P8d+4ibuonYZw9mfnzI9HfxselHZr5aAcs=
--github.com/sergi/go-diff v1.4.0 h1:n/SP9D5ad1fORl+llWyN+D6qoUETXNZARKjyY2/KVCw=
--github.com/sergi/go-diff v1.4.0/go.mod h1:A0bzQcvG0E7Rwjx0REVgAGH58e96+X0MeOfepqsbeW4=
-+github.com/sergi/go-diff v1.4.5 h1:3LvhZn2aCAWagLwIhga3BZiEZ82j5+oQ0vKDwkhjHCI=
-+github.com/sergi/go-diff v1.4.5/go.mod h1:A0bzQcvG0E7Rwjx0REVgAGH58e96+X0MeOfepqsbeW4=
- github.com/shibumi/go-pathspec v1.3.0 h1:QUyMZhFo0Md5B8zV8x2tesohbb5kfbpTi9rBnKh5dkI=
- github.com/shibumi/go-pathspec v1.3.0/go.mod h1:Xutfslp817l2I1cZvgcfeMQJG5QnU2lh5tVaaMCl3jE=
- github.com/sigstore/protobuf-specs v0.5.3-0.20261112181914-a84bc5ff572a h1:5XG2LytaPWuYUctAEGtTPchXcqXs5VTa4RbJgVFaq4A=
-@@ -981,8 +981,8 @@ gopkg.in/inf.v0 v0.9.1 h1:73M5CoZyi3ZLMOyDlQh031Cx6N9NDJ2Vvfl76EDAgDc=
- gopkg.in/inf.v0 v0.9.1/go.mod h1:cWUDdTG/fYaXco+Dcufb5Vnc6Gp2YChqWtbxRZE0mXw=
- gopkg.in/ini.v1 v1.56.0/go.mod h1:pNLf8WUiyNEtQjuu5G5vTm06TEv9tsIgeAvK8hOrP4k=
- gopkg.in/ini.v1 v1.67.0/go.mod h1:pNLf8WUiyNEtQjuu5G5vTm06TEv9tsIgeAvK8hOrP4k=
--gopkg.in/ini.v1 v1.67.3 h1:iM9Lhz5MRSGhHVGGwCuzG9KO8PoirCXj/m/qTmOJJQw=
--gopkg.in/ini.v1 v1.67.3/go.mod h1:x/cyOwCgZqOkJoDIJ3c1KNHMo10+nLGAhh+kn3Zizss=
-+gopkg.in/ini.v1 v1.68.0 h1:Ml6Jlmf35dsiLcxJaRSjck7dxkxCOHd9T/E1f6jV9EE=
-+gopkg.in/ini.v1 v1.68.0/go.mod h1:x/cyOwCgZqOkJoDIJ3c1KNHMo10+nLGAhh+kn3Zizss=
- gopkg.in/tomb.v1 v1.0.0-20141024135613-dd632973f1e7 h1:uRGJdciOHaEIrze2W8Q3AKkepLTh2hOroT7a+7czfdQ=
- gopkg.in/tomb.v1 v1.0.0-20141024135613-dd632973f1e7/go.mod h1:dt/ZhP58zS4L8KSrWDmTeBkI65Dw0HsyUHuEVlX15mw=
- gopkg.in/yaml.v2 v2.2.2/go.mod h1:hI93XBmqTisBFMUTm0b8Fm+jr3Dg1NNxqwp+5A1VGuI=
+@@ -117,6 +117,11 @@ func printEnv(envVars map[env.Variable]env.VariableOpts,
+ 					continue
+ 				}
+ 
++				// Skip removed verification environment variables so we don't imply they still work
++				if options.IsRemovedVerifyEnv(key) {
++					continue
++				}
++
+ 				nonRegEnv[key] = val
+ 			}
+ 		}
+```
+
+**File**: `cmd/cosign/cli/env_test.go` (modified, +40/-0)
+```diff
+@@ -105,6 +105,17 @@ COSIGN_TEST3=https://example.com/?a=b
+ 	expectedWithNonRegisteredEnvValueWithEqualsHidden = `COSIGN_TEST1=abcd
+ COSIGN_TEST2=
+ COSIGN_TEST3=******
++`
++
++	expectedWithUnregisteredSigstoreEnv = `# COSIGN_TEST1 is the first test variable
++# Expects: test1 value
++COSIGN_TEST1=abcd
++# COSIGN_TEST2 is the second test variable
++# Expects: test2 value
++COSIGN_TEST2=
++# Environment variables below are not registered with cosign,
++# but might still influence cosign's behavior.
++SIGSTORE_NO_CACHE=1
+ `
+ )
+ 
+@@ -313,6 +324,35 @@ func TestPrintEnv(t *testing.T) {
+ 			showSensitiveValues: false,
+ 			expectedOutput:      expectedWithNonRegisteredEnvValueWithEqualsHidden,
+ 		},
++		{
++			name: "skip removed verification environment variables",
++			environmentVariables: map[string]string{
++				"COSIGN_TEST1":                    "abcd",
++				"COSIGN_TEST2":                    "",
++				"SIGSTORE_CT_LOG_PUBLIC_KEY_FILE": "/path/to/ctfe.pub",
++				"SIGSTORE_ROOT_FILE":              "/path/to/root.pem",
++				"SIGSTORE_REKOR_PUBLIC_KEY":       "/path/to/rekor.pub",
++				"SIGSTORE_TSA_CERTIFICATE_FILE":   "/path/to/tsa.pem",
++				"COSIGN_INSECURE_IGNORE_TLOG":     "true",
++			},
++			registeredVariables: variables,
++			showDescriptions:    true,
++			showSensitiveValues: true,
++			expectedOutput:      expectedWithDescription,
++		},
++		{
++			name: "skip removed variables while printing other unregistered SIGSTORE_ variables",
++			environmentVariables: map[string]string{
++				"COSIGN_TEST1":       "abcd",
++				"COSIGN_TEST2":       "",
++				"SIGSTORE_ROOT_FILE": "/path/to/root.pem",
++				"SIGSTORE_NO_CACHE":  "1",
++			},
++			registeredVariables: variables,
++			showDescriptions:    true,
++			showSensitiveValues: true,
++			expectedOutput:      expectedWithUnregisteredSigstoreEnv,
++		},
+ 	}
+ 
+ 	for _, tt := range tests {
+```
+
+**File**: `cmd/cosign/cli/options/verify.go` (modified, +27/-10)
+```diff
+@@ -85,21 +85,38 @@ func (o *CommonVerifyOptions) ResolveThresholds(flags *pflag.FlagSet) error {
+ 	return nil
+ }
+ 
+-// removedVerifyEnv lists environment variables for verify flags removed in
+-// v4, with the setting that replaces a true value. Viper only binds
+-// variables for registered flags, so without this check a leftover
+-// COSIGN_USE_SIGNED_TIMESTAMPS=true would silently stop requiring signed
+-// timestamps.
+-var removedVerifyEnv = []struct{ name, replacement string }{
+-	{"COSIGN_INSECURE_IGNORE_TLOG", "COSIGN_REKOR_THRESHOLD=0"},
+-	{"COSIGN_PRIVATE_INFRASTRUCTURE", "COSIGN_REKOR_THRESHOLD=0"},
+-	{"COSIGN_USE_SIGNED_TIMESTAMPS", "COSIGN_TIMESTAMP_THRESHOLD=1"},
++const trustedRootMigrationMsg = "use --trusted-root (created with 'cosign trusted-root create') or TUF instead, and unset it"
++
++// removedVerifyEnv lists verification environment variables removed in v4,
++// with migration guidance for each. Without this check, leftover variables
++// would be silently ignored (e.g., COSIGN_USE_SIGNED_TIMESTAMPS=true would
++// stop requiring signed timestamps, and SIGSTORE_* trust-root overrides would
++// silently fall back to the public-good TUF root).
++var removedVerifyEnv = []struct{ name, message string }{
++	{"COSIGN_INSECURE_IGNORE_TLOG", "if it is true, set COSIGN_REKOR_THRESHOLD=0 instead; otherwise unset it"},
++	{"COSIGN_PRIVATE_INFRASTRUCTURE", "if it is true, set COSIGN_REKOR_THRESHOLD=0 instead; otherwise unset it"},
++	{"COSIGN_USE_SIGNED_TIMESTAMPS", "if it is true, set COSIGN_TIMESTAMP_THRESHOLD=1 instead; otherwise unset it"},
++	{"SIGSTORE_CT_LOG_PUBLIC_KEY_FILE", trustedRootMigrationMsg},
++	{"SIGSTORE_ROOT_FILE", trustedRootMigrationMsg},
++	{"SIGSTORE_REKOR_PUBLIC_KEY", trustedRootMigrationMsg},
++	{"SIGSTORE_TSA_CERTIFICATE_FILE", trustedRootMigrationMsg},
++}
++
++// IsRemovedVerifyEnv reports whether name is a verification environment
++// variable that was removed in v4.
++func IsRemovedVerifyEnv(name string) bool {
++	for _, v := range removedVerifyEnv {
++		if v.name == name {
++			return true
++		}
++	}
++	return false
+ }
+ 
+ func checkRemovedVerifyEnv() error {
+ 	for _, v := range removedVerifyEnv {
+ 		if _, ok := os.LookupEnv(v.name); ok { //nolint:forbidigo // removed variables are not registered in pkg/cosign/env
+-			return fmt.Errorf("%s is no longer supported: if it is true, set %s instead; otherwise unset it", v.name, v.replacement)
++			return fmt.Errorf("%s is no longer supported: %s", v.name, v.message)
+ 		}
+ 	}
+ 	return nil
+```
+
+**File**: `cmd/cosign/cli/options/verify_test.go` (modified, +38/-8)
+```diff
+@@ -108,23 +108,53 @@ func TestResolveThresholds(t *testing.T) {
+ }
+ 
+ func TestResolveThresholdsRemovedEnv(t *testing.T) {
+-	for _, name := range []string{
+-		"COSIGN_INSECURE_IGNORE_TLOG",
+-		"COSIGN_PRIVATE_INFRASTRUCTURE",
+-		"COSIGN_USE_SIGNED_TIMESTAMPS",
++	for _, tc := range []struct {
++		name         string
++		value        string
++		wantContains string
++	}{
++		{"COSIGN_INSECURE_IGNORE_TLOG", "true", "COSIGN_REKOR_THRESHOLD=0"},
++		{"COSIGN_PRIVATE_INFRASTRUCTURE", "true", "COSIGN_REKOR_THRESHOLD=0"},
++		{"COSIGN_USE_SIGNED_TIMESTAMPS", "true", "COSIGN_TIMESTAMP_THRESHOLD=1"},
++		{"SIGSTORE_CT_LOG_PUBLIC_KEY_FILE", "/path/to/ctfe.pub", "--trusted-root"},
++		{"SIGSTORE_ROOT_FILE", "/path/to/root.pem", "--trusted-root"},
++		{"SIGSTORE_REKOR_PUBLIC_KEY", "/path/to/rekor.pub", "--trusted-root"},
++		{"SIGSTORE_TSA_CERTIFICATE_FILE", "/path/to/tsa.pem", "--trusted-root"},
+ 	} {
+-		t.Run(name, func(t *testing.T) {
+-			t.Setenv(name, "true")
++		t.Run(tc.name, func(t *testing.T) {
++			t.Setenv(tc.name, tc.value)
+ 			o := &CommonVerifyOptions{}
+ 			cmd := &cobra.Command{}
+ 			o.AddFlags(cmd)
+ 			if err := cmd.ParseFlags(nil); err != nil {
+ 				t.Fatal(err)
+ 			}
+ 			err := o.ResolveThresholds(cmd.Flags())
+-			if err == nil || !strings.Contains(err.Error(), name) {
+-				t.Fatalf("expected error naming %s, got %v", name, err)
++			if err == nil || !strings.Contains(err.Error(), tc.name) || !strings.Contains(err.Error(), tc.wantContains) {
++				t.Fatalf("expected error naming %s and %s, got %v", tc.name, tc.wantContains, err)
+ 			}
+ 		})
+ 	}
+ }
++
++func TestIsRemovedVerifyEnv(t *testing.T) {
++	for _, tc := range []struct {
++		name string
++		want bool
++	}{
++		{"COSIGN_INSECURE_IGNORE_TLOG", true},
++		{"COSIGN_PRIVATE_INFRASTRUCTURE", true},
++		{"COSIGN_USE_SIGNED_TIMESTAMPS", true},
++		{"SIGSTORE_CT_LOG_PUBLIC_KEY_FILE", true},
++		{"SIGSTORE_ROOT_FILE", true},
++		{"SIGSTORE_REKOR_PUBLIC_KEY", true},
++		{"SIGSTORE_TSA_CERTIFICATE_FILE", true},
++		{"SIGSTORE_ID_TOKEN", false},
++		{"SIGSTORE_NO_CACHE", false},
++		{"COSIGN_REPOSITORY", false},
++	} {
++		if got := IsRemovedVerifyEnv(tc.name); got != tc.want {
++			t.Errorf("IsRemovedVerifyEnv(%q) = %v, want %v", tc.name, got, tc.want)
++		}
++	}
++}
+```
+
+**File**: `cmd/cosign/cli/verify/common_test.go` (modified, +0/-4)
+```diff
+@@ -47,10 +47,6 @@ func setBrokenTrustedRootTUFEnv(t *testing.T) {
+ 	t.Setenv(env.VariableTUFRootDir.String(), t.TempDir())
+ 	t.Setenv(env.VariableTUFMirror.String(), "https://example.com/tuf")
+ 	t.Setenv(env.VariableTUFRootJSON.String(), filepath.Join(t.TempDir(), "missing-root.json"))
+-	t.Setenv(env.VariableSigstoreCTLogPublicKeyFile.String(), "")
+-	t.Setenv(env.VariableSigstoreRootFile.String(), "")
+-	t.Setenv(env.VariableSigstoreRekorPublicKey.String(), "")
+-	t.Setenv(env.VariableSigstoreTSACertificateFile.String(), "")
+ }
+ 
+ func TestVerifyOfflineWithKey(t *testing.T) {
+```
+
+**File**: `internal/pkg/cosign/fulcio/fulcioroots/fulcioroots.go` (removed, +0/-104)
+```diff
+@@ -1,104 +0,0 @@
+-//
+-// Copyright 2021 The Sigstore Authors.
+-//
+-// Licensed under the Apache License, Version 2.0 (the "License");
+-// you may not use this file except in compliance with the License.
+-// You may obtain a copy of the License at
+-//
+-//     http://www.apache.org/licenses/LICENSE-2.0
+-//
+-// Unless required by applicable law or agreed to in writing, software
+-// distributed under the License is distributed on an "AS IS" BASIS,
+-// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+-// See the License for the specific language governing permissions and
+-// limitations under the License.
+-
+-package fulcioroots
+-
+-import (
+-	"bytes"
+-	"crypto/x509"
+-	"fmt"
+-	"os"
+-	"sync"
+-
+-	"github.com/sigstore/cosign/v4/pkg/cosign/env"
+-	"github.com/sigstore/sigstore/pkg/cryptoutils"
+-	"github.com/sigstore/sigstore/pkg/fulcioroots"
+-)
+-
+-var (
+-	rootsOnce        sync.Once
+-	roots            *x509.CertPool
+-	intermediates    *x509.CertPool
+-	singletonRootErr error
+-)
+-
+-// Get returns the Fulcio root certificate.
+-//
+-// If the SIGSTORE_ROOT_FILE environment variable is set, the root config found
+-// there will be used instead of the normal Fulcio roots.
+-func Get() (*x509.CertPool, error) {
+-	rootsOnce.Do(func() {
+-		roots, intermediates, singletonRootErr = initRoots()
+-	})
+-	return roots, singletonRootErr
+-}
+-
+-// GetIntermediates returns the Fulcio intermediate certificates.
+-//
+-// If the SIGSTORE_ROOT_FILE environment variable is set, the root config found
+-// there will be used instead of the normal Fulcio intermediates.
+-func GetIntermediates() (*x509.CertPool, error) {
+-	rootsOnce.Do(func() {
+-		roots, intermediates, singletonRootErr = initRoots()
+-	})
+-	return intermediates, singletonRootErr
+-}
+-
+-// ReInit reinitializes the global roots and intermediates, overriding the sync.Once lock.
+-// This is only to be used for tests, where the trust root environment variables may change after the roots are initialized in the module.
+-func ReInit() error {
+-	roots, intermediates, singletonRootErr = initRoots()
+-	return singletonRootErr
+-}
+-
+-func initRoots() (*x509.CertPool, *x509.CertPool, error) {
+-	rootPool := x509.NewCertPool()
+-	// intermediatePool should be nil if no intermediates are found
+-	var intermediatePool *x509.CertPool
+-
+-	rootEnv := env.Getenv(env.VariableSigstoreRootFile)
+-	if rootEnv != "" {
+-		raw, err := os.ReadFile(rootEnv)
+-		if err != nil {
+-			return nil, nil, fmt.Errorf("error reading root PEM file: %w", err)
+-		}
+-		certs, err := cryptoutils.UnmarshalCertificatesFromPEM(raw)
+-		if err != nil {
+-			return nil, nil, fmt.Errorf("error unmarshalling certificates: %w", err)
+-		}
+-		for _, cert := range certs {
+-			// root certificates are self-signed
+-			if bytes.Equal(cert.RawSubject, cert.RawIssuer) {
+-				rootPool.AddCert(cert)
+-			} else {
+-				if intermediatePool == nil {
+-					intermediatePool = x509.NewCertPool()
+-				}
+-				intermediatePool.AddCert(cert)
+-			}
+-		}
+-	} else {
+-		var err error
+-		rootPool, err = fulcioroots.Get()
+-		if err != nil {
+-			return nil, nil, err
+-		}
+-		intermediatePool, err = fulcioroots.GetIntermediates()
+-		if err != nil {
+-			return nil, nil, err
+-		}
+-	}
+-	return rootPool, intermediatePool, nil
+-}
+```
+
+**File**: `internal/pkg/cosign/fulcio/fulcioroots/fulcioroots_test.go` (removed, +0/-93)
+```diff
+@@ -1,93 +0,0 @@
+-// Copyright 2022 The Sigstore Authors.
+-//
+-// Licensed under the Apache License, Version 2.0 (the "License");
+-// you may not use this file except in compliance with the License.
+-// You may obtain a copy of the License at
+-//
+-//     http://www.apache.org/licenses/LICENSE-2.0
+-//
+-// Unless required by applicable law or agreed to in writing, software
+-// distributed under the License is distributed on an "AS IS" BASIS,
+-// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+-// See the License for the specific language governing permissions and
+-// limitations under the License.
+-
+-package fulcioroots
+-
+-import (
+-	"os"
+-	"sync"
+-	"testing"
+-
+-	"github.com/sigstore/cosign/v4/internal/test"
+-	"github.com/sigstore/sigstore/pkg/cryptoutils"
+-)
+-
+-func resetState() {
+-	rootsOnce = sync.Once{}
+-}
+-
+-func TestGetFulcioRoots(t *testing.T) {
+-	t.Cleanup(resetState)
+-	rootCert, rootPriv, _ := test.GenerateRootCa()
+-	rootPemCert, _ := cryptoutils.MarshalCertificateToPEM(rootCert)
+-	subCert, _, _ := test.GenerateSubordinateCa(rootCert, rootPriv)
+-	subPemCert, _ := cryptoutils.MarshalCertificateToPEM(subCert)
+-
+-	chain := make([]byte, 0, len(subPemCert)+len(rootPemCert))
+-	chain = append(chain, subPemCert...)
+-	chain = append(chain, rootPemCert...)
+-
+-	tmpCertFile, err := os.CreateTemp(t.TempDir(), "cosign_fulcio_root_*.cert")
+-	if err != nil {
+-		t.Fatalf("failed to create temp cert file: %v", err)
+-	}
+-	defer tmpCertFile.Close()
+-	if _, err := tmpCertFile.Write(chain); err != nil {
+-		t.Fatalf("failed to write cert file: %v", err)
+-	}
+-	t.Setenv("SIGSTORE_ROOT_FILE", tmpCertFile.Name())
+-
+-	if rootCertPool, err := Get(); err != nil {
+-		t.Fatalf("failed to get roots: %v", err)
+-	} else if len(rootCertPool.Subjects()) != 1 { // nolint:staticcheck
+-		// ignore deprecation error because certificates do not contain from SystemCertPool
+-		t.Errorf("expected 1 root certificate, got 0")
+-	}
+-
+-	if subCertPool, err := GetIntermediates(); err != nil {
+-		t.Fatalf("failed to get intermediates: %v", err)
+-	} else if len(subCertPool.Subjects()) != 1 { // nolint:staticcheck
+-		// ignore deprecation error because certificates do not contain from SystemCertPool
+-		t.Errorf("expected 1 intermediate certificate, got 0")
+-	}
+-}
+-
+-func TestGetFulcioRootsWithoutIntermediate(t *testing.T) {
+-	t.Cleanup(resetState)
+-	rootCert, _, _ := test.GenerateRootCa()
+-	rootPemCert, _ := cryptoutils.MarshalCertificateToPEM(rootCert)
+-
+-	tmpCertFile, err := os.CreateTemp(t.TempDir(), "cosign_fulcio_root_*.cert")
+-	if err != nil {
+-		t.Fatalf("failed to create temp cert file: %v", err)
+-	}
+-	defer tmpCertFile.Close()
+-	if _, err := tmpCertFile.Write(rootPemCert); err != nil {
+-		t.Fatalf("failed to write cert file: %v", err)
+-	}
+-	t.Setenv("SIGSTORE_ROOT_FILE", tmpCertFile.Name())
+-
+-	if rootCertPool, err := Get(); err != nil {
+-		t.Fatalf("failed to get roots: %v", err)
+-	} else if len(rootCertPool.Subjects()) != 1 { // nolint:staticcheck
+-		// ignore deprecation error because certificates do not contain from SystemCertPool
+-		t.Errorf("expected 1 root certificate, got 0")
+-	}
+-
+-	if subCertPool, err := GetIntermediates(); err != nil {
+-		t.Fatalf("failed to get intermediates: %v", err)
+-	} else if subCertPool != nil {
+-		t.Errorf("expected no intermediate cert pool")
+-	}
+-}
 ```
 
 #### Recent Merged Pull Requests:
@@ -2039,38 +2556,6 @@ Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
 ## 4. Promotion & Integration Status
 - **Status**: HARVESTED_DEEP_FORENSIC
 - **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
-
-
----
-
-## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
-
-## X. deps): bump github.com/google/certificate-transparency-go
-
-**RULE**:
-When implementing operations in `go.mod`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in sigstore/cosign. All inputs crossing module boundaries must be explicitly verified before state persistence.
-
-**WHY**:
-Prevents defects observed in production commit `ee6e3c1f`: deps): bump github.com/google/certificate-transparency-go. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
-
-**WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `go.mod`.
-
-**VERIFIED IMPLEMENTATION PATTERN**:
-```go
-// Verified production-grade fix pattern:
-	github.com/google/certificate-transparency-go v1.5.0
-```
-
-**NEGATIVE CONSTRAINT**:
-```go
-// Induced defect failure mode:
-	github.com/google/certificate-transparency-go v1.4.0
-	github.com/lib/pq v1.12.0 // indirect
-```
-
-**VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `ee6e3c1f` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
