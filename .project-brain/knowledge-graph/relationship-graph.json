@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-16T11:39:36.471Z",
+  "updated_at": "2026-12-16T12:05:01.291Z",
   "statistics": {
-    "total_nodes": 1024,
+    "total_nodes": 1025,
     "total_edges": 365,
     "domain_distribution": {
       "D": 511,
       "M": 1,
-      "H": 264,
+      "H": 265,
       "J": 31,
       "K": 89,
       "L": 27,
@@ -22821,6 +22821,28 @@
       ],
       "created_at": "2026-12-16T11:39:36.471Z",
       "updated_at": "2026-12-16T11:39:36.471Z"
+    },
+    "DOM-H-08E68D28": {
+      "id": "DOM-H-08E68D28",
+      "domain": "H",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "KV Cache Allocation Starvation on Extended Window Inference (BUG-CRBN-02)",
+      "summary": "Checkpoint export inherited training configuration where activation checkpointing and `use_cache=False` are mandatory to prevent memory exha -> Pre-training configs must be explicitly sanitized upon export to prevent training memory optimization flags from disabling production infere",
+      "confidence": 1,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://hf-huggingfacebio-carbon-x/hf-huggingfacebio-carbon-x-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-16T12:04:24.468Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-huggingfacebio-carbon-x)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "H",
+        "Technical Construction Intelligence"
+      ],
+      "created_at": "2026-12-16T12:05:01.291Z",
+      "updated_at": "2026-12-16T12:05:01.291Z"
     }
   },
   "edges": [

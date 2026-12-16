@@ -3073,10 +3073,10 @@
     "repository": "unhappychoice/gitlogue",
     "platform": "github",
     "sourceUrl": "https://github.com/unhappychoice/gitlogue",
-    "sourceVersion": "d59f31bb",
+    "sourceVersion": "2f49493f",
     "license": "ISC",
-    "contentHash": "2040242416be11298891864c2e1f479bfc6da040c773c99b0747abcf554fc966",
-    "lastHarvestedAt": "2026-12-11T17:01:07.857Z",
+    "contentHash": "ab81302d722523622c2e1635ab4c16908766f56aeff1f76671db2e4244b40ac5",
+    "lastHarvestedAt": "2026-12-16T12:03:21.618Z",
     "learningId": "learn-github-unhappychoice-gitlogue"
   },
   "faridsafi-react-native-gifted-chat": {
@@ -3703,10 +3703,10 @@
     "repository": "gravitl/netmaker",
     "platform": "github",
     "sourceUrl": "https://github.com/gravitl/netmaker",
-    "sourceVersion": "2912f3f0",
+    "sourceVersion": "ed8627d1",
     "license": "NOASSERTION",
-    "contentHash": "ec733c12f4e6cfd3cf3ca124dff7e0b72ff26617d6d43dbcd4cf1be27671a417",
-    "lastHarvestedAt": "2026-12-15T15:20:51.118Z",
+    "contentHash": "e7a512977b62b8e5291f81a4140f1fb68912503fa41a78632a5bba13a6646284",
+    "lastHarvestedAt": "2026-12-16T12:03:31.269Z",
     "learningId": "learn-github-gravitl-netmaker"
   },
   "pixeltable-pixeltable": {
@@ -10323,10 +10323,10 @@
     "repository": "appwrite/appwrite",
     "platform": "github",
     "sourceUrl": "https://github.com/appwrite/appwrite",
-    "sourceVersion": "3197dd4b",
+    "sourceVersion": "6c675e0d",
     "license": "BSD-3-Clause",
-    "contentHash": "1572d338d9d6d7806f0877cb92d2f1c88ba035bf3916c66eb069056da38c830e",
-    "lastHarvestedAt": "2026-12-13T07:33:23.554Z",
+    "contentHash": "1283f1983ca4c67edb5627f966b2df1cfdcb946d9d95c91476bf418e8e2c39e9",
+    "lastHarvestedAt": "2026-12-16T12:03:27.467Z",
     "learningId": "learn-github-appwrite-appwrite"
   },
   "expo-expo": {
@@ -10665,8 +10665,8 @@
     "sourceUrl": "https://huggingface.co/HuggingFaceBio/Carbon-X",
     "sourceVersion": "hf-huggingfacebio-carbon-x",
     "license": "Open-Source",
-    "contentHash": "8cfe03060aeff15d1780594845699b5f68ff35e2120b7c95888bc38071426bbc",
-    "lastHarvestedAt": "2026-12-08T07:12:29.089Z",
+    "contentHash": "632f562b7a56e7f329243e04db53aff2ec87ad2ef5c57f14cc140f497946b9e3",
+    "lastHarvestedAt": "2026-12-16T12:04:17.350Z",
     "learningId": "learn-huggingface-huggingfacebio-carbon-x"
   },
   "hf-orcarouter-deepseek-v4.1-flash-1017-abliterated-gguf": {

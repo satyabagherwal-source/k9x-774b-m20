@@ -1,38 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-16T11:38:25.600Z",
-  "total_cycles_completed": 18266,
-  "total_learnings_persisted": 18266,
-  "total_rules_promoted": 15593,
+  "last_updated": "2026-12-16T12:04:17.357Z",
+  "total_cycles_completed": 18270,
+  "total_learnings_persisted": 18270,
+  "total_rules_promoted": 15599,
   "history": [
-    {
-      "timestamp": "2026-12-15T19:54:51.481Z",
-      "repository": "restatedev/restate",
-      "learningId": "learn-github-restatedev-restate",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-15T19:54:55.688Z",
-      "repository": "sozercan/kaset",
-      "learningId": "learn-github-sozercan-kaset",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-15T19:55:00.913Z",
-      "repository": "tailscale/tailscale",
-      "learningId": "learn-github-tailscale-tailscale",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-15T19:55:04.542Z",
-      "repository": "t8y2/dbx",
-      "learningId": "learn-github-t8y2-dbx",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-15T20:10:47.122Z",
       "repository": "miso-belica/jusText",
@@ -1402,6 +1374,34 @@
       "timestamp": "2026-12-16T11:38:25.600Z",
       "repository": "metalbear-co/mirrord",
       "learningId": "learn-github-metalbear-co-mirrord",
+      "promotedRulesCount": 3,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-16T12:03:21.625Z",
+      "repository": "unhappychoice/gitlogue",
+      "learningId": "learn-github-unhappychoice-gitlogue",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-16T12:03:27.474Z",
+      "repository": "appwrite/appwrite",
+      "learningId": "learn-github-appwrite-appwrite",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-16T12:03:31.277Z",
+      "repository": "gravitl/netmaker",
+      "learningId": "learn-github-gravitl-netmaker",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-16T12:04:17.357Z",
+      "repository": "HuggingFaceBio/Carbon-X",
+      "learningId": "learn-huggingface-huggingfacebio-carbon-x",
       "promotedRulesCount": 3,
       "status": "PROMOTED"
     }

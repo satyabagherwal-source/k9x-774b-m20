@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-16T11:39:37.680Z",
+  "last_updated": "2026-12-16T12:05:06.357Z",
   "total_verified_learnings": 9333,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 36685,
+  "total_items": 36702,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -114518,10 +114518,10 @@
       "relative_path": "08_VERIFICATION/appwrite-appwrite-verification-protocol-empirical-defect-shield-for-appwrite-app.md",
       "title": "Verification Protocol: Empirical Defect Shield for appwrite/appwrite",
       "repository": "appwrite/appwrite",
-      "source_version": "3197dd4b",
-      "content_hash": "e6338fd5d1c9bedf532566b9ff8f2a099f30fa8b5c5b7a8eadac762c407409a7",
+      "source_version": "6c675e0d",
+      "content_hash": "9b0284e61aedf79f52e6ef7096e557d218fa914abcbf897539d7bfea4bc7eb0b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-13T07:33:24.983Z"
+      "persisted_at": "2026-12-16T12:03:29.138Z"
     },
     "candidate_directive-add-patch-cluster-consensus_state-api-to-fix-consensus-state-11411": {
       "item_id": "candidate_directive-add-patch-cluster-consensus_state-api-to-fix-consensus-state-11411",
@@ -114591,9 +114591,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for appwrite-appwrite-learnings",
       "repository": "appwrite-appwrite-learnings",
       "source_version": "HEAD",
-      "content_hash": "2f72584a842209bb4f8a40d1e3ddd9e594f27e846f563743cdd3b77e1175faff",
+      "content_hash": "b1f621a3c8b2890e056bc03c03d6b87d58a38a45a987f9f7fac91204ebd3fb82",
       "domain_letter": "K",
-      "persisted_at": "2026-12-13T07:33:39.467Z"
+      "persisted_at": "2026-12-16T12:05:06.357Z"
     },
     "domain_intelligence-architecture-intelligence-provablehq-snarkos-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-provablehq-snarkos-learnings-core-invariants",
@@ -218183,26 +218183,26 @@
       "category": "ENGINEERING_PATTERN",
       "rule_number": 8012,
       "title": "Empirical Invariant Guard in Cargo.lock",
-      "source_url": "https://github.com/matthart1983/netwatch",
-      "source_version": "98319b96",
+      "source_url": "https://github.com/unhappychoice/gitlogue",
+      "source_version": "2f49493f",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-12-12T18:25:54.188Z"
+      "verified_at": "2026-12-16T12:03:21.225Z"
     },
     "candidate_directive-empirical-invariant-guard-in-cargo-lock": {
       "item_id": "candidate_directive-empirical-invariant-guard-in-cargo-lock",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-7DV4-empirical-invariant-guard-in-cargo-lock.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-1N8I-empirical-invariant-guard-in-cargo-lock.md",
       "title": "Empirical Invariant Guard in Cargo.lock",
-      "repository": "aleo-labs-protocol/snarkOS",
-      "source_version": "3b2beca9",
-      "content_hash": "2725fbbd8a2f2776bb2b9109d15ca8a9a6ebac9344bfad7fadcce8b6edb2da55",
+      "repository": "unhappychoice-gitlogue-learnings",
+      "source_version": "HEAD",
+      "content_hash": "fc6580f55fb06a8db60d41815784b27670a2120cc9c1efb111041ee199b4f849",
       "domain_letter": "D",
-      "persisted_at": "2026-12-14T15:49:27.666Z"
+      "persisted_at": "2026-12-16T12:04:23.395Z"
     },
     "learn-github-langchain4j-langchain4j": {
       "learning_id": "learn-github-langchain4j-langchain4j",
@@ -259136,8 +259136,8 @@
       "slug": "gravitl-netmaker",
       "platform": "github",
       "source_url": "https://github.com/gravitl/netmaker",
-      "source_version": "2912f3f0",
-      "content_hash": "ec733c12f4e6cfd3cf3ca124dff7e0b72ff26617d6d43dbcd4cf1be27671a417",
+      "source_version": "ed8627d1",
+      "content_hash": "e7a512977b62b8e5291f81a4140f1fb68912503fa41a78632a5bba13a6646284",
       "dossier_path": "07_PROJECT_LEARNING/gravitl-netmaker-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/gravitl-netmaker-learnings.md",
       "promoted_rules": [
@@ -259200,6 +259200,11 @@
           "number": 14118,
           "title": "NM-400 Phase 1: Tag Memberships Flattening",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14409,
+          "title": "upgrade Caddy to 2.11.9 for hybrid post-quantum TLS",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -259207,7 +259212,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-15T15:20:50.657Z",
+      "verified_at": "2026-12-16T12:03:30.741Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -259261,10 +259266,10 @@
       "relative_path": "08_VERIFICATION/gravitl-netmaker-verification-protocol-empirical-defect-shield-for-gravitl-netma.md",
       "title": "Verification Protocol: Empirical Defect Shield for gravitl/netmaker",
       "repository": "gravitl/netmaker",
-      "source_version": "2912f3f0",
-      "content_hash": "dd6e99354a528be5b64ed7fe69d69f574e8ebbc8c710c9ef696aed556faf4f8a",
+      "source_version": "ed8627d1",
+      "content_hash": "26fcc02138254d27960e7af6bb24c619107e3d8f5390f3ef1fe3e9a8db537de6",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T15:20:52.368Z"
+      "persisted_at": "2026-12-16T12:03:32.593Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-edge0-audio8-tts-realistic-air-learnings-core": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-edge0-audio8-tts-realistic-air-learnings-core",
@@ -277214,10 +277219,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-gravitl-netmaker-technical-construction-intelligence-gravitl-netmaker-core-invar.md",
       "title": "Technical Construction Intelligence: gravitl/netmaker Core Invariants",
       "repository": "gravitl/netmaker",
-      "source_version": "36298edd",
-      "content_hash": "13f18ee17aa8581c797ceeaed1b59fa897836578985b3ba0de012371332cdad4",
+      "source_version": "ed8627d1",
+      "content_hash": "c73a5528173cdd1cab483f2a4ca151cf8acbcba8bb6f37478ea5329dbb77c7f8",
       "domain_letter": "H",
-      "persisted_at": "2026-12-14T10:04:41.068Z"
+      "persisted_at": "2026-12-16T12:03:32.120Z"
     },
     "candidate_directive-build-bump-softprops-action-gh-release-gh-547": {
       "item_id": "candidate_directive-build-bump-softprops-action-gh-release-gh-547",
@@ -289069,8 +289074,8 @@
       "slug": "appwrite-appwrite",
       "platform": "github",
       "source_url": "https://github.com/appwrite/appwrite",
-      "source_version": "3197dd4b",
-      "content_hash": "1572d338d9d6d7806f0877cb92d2f1c88ba035bf3916c66eb069056da38c830e",
+      "source_version": "6c675e0d",
+      "content_hash": "1283f1983ca4c67edb5627f966b2df1cfdcb946d9d95c91476bf418e8e2c39e9",
       "dossier_path": "07_PROJECT_LEARNING/appwrite-appwrite-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/appwrite-appwrite-learnings.md",
       "promoted_rules": [
@@ -289133,6 +289138,11 @@
           "number": 13802,
           "title": "rename Cursor to Grok Build across Console and docs",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14408,
+          "title": "recheck enabled flag under lock before inserting decoded payloads",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -289140,7 +289150,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-13T07:33:23.123Z",
+      "verified_at": "2026-12-16T12:03:27.079Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -297686,16 +297696,32 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/HuggingFaceBio/Carbon-X",
       "source_version": "hf-huggingfacebio-carbon-x",
-      "content_hash": "8cfe03060aeff15d1780594845699b5f68ff35e2120b7c95888bc38071426bbc",
+      "content_hash": "632f562b7a56e7f329243e04db53aff2ec87ad2ef5c57f14cc140f497946b9e3",
       "dossier_path": "07_PROJECT_LEARNING/hf-huggingfacebio-carbon-x-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-huggingfacebio-carbon-x-learnings.md",
-      "promoted_rules": [],
+      "promoted_rules": [
+        {
+          "number": 14410,
+          "title": "Fixed-Arity K-mer Vocabulary Slicing with Strict Modulo-Tail Boundary Handlers",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14411,
+          "title": "Mandatory Uncoupling of Token Embeddings from Output Projection in Vocabulary Extension",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14412,
+          "title": "RoPE Base Scaling for Sub-Quadratic Multi-Kilobase Attention Coherence",
+          "status": "PROMOTED_AND_VERIFIED"
+        }
+      ],
       "status": "VERIFIED_LEARNING",
       "verification_status": "VERIFIED_LEARNING",
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-08T07:12:28.725Z",
+      "verified_at": "2026-12-16T12:04:16.886Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -304277,8 +304303,8 @@
       "slug": "unhappychoice-gitlogue",
       "platform": "github",
       "source_url": "https://github.com/unhappychoice/gitlogue",
-      "source_version": "d59f31bb",
-      "content_hash": "2040242416be11298891864c2e1f479bfc6da040c773c99b0747abcf554fc966",
+      "source_version": "2f49493f",
+      "content_hash": "ab81302d722523622c2e1635ab4c16908766f56aeff1f76671db2e4244b40ac5",
       "dossier_path": "07_PROJECT_LEARNING/unhappychoice-gitlogue-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/unhappychoice-gitlogue-learnings.md",
       "promoted_rules": [
@@ -304293,7 +304319,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-11T17:01:07.435Z",
+      "verified_at": "2026-12-16T12:03:21.225Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -304309,10 +304335,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-unhappychoice-gitlogue-design-intelligence-unhappychoice-gitlogue-core-invariant.md",
       "title": "Design Intelligence: unhappychoice/gitlogue Core Invariants",
       "repository": "unhappychoice/gitlogue",
-      "source_version": "d59f31bb",
-      "content_hash": "eec47832f451aed49bbb8ab60378fdff473a481b0144d5a2e799c38cfed91784",
+      "source_version": "2f49493f",
+      "content_hash": "1848bf811e2878063cd7d8e3ac8b05f54f2b75634f41fd02808248bdd649a269",
       "domain_letter": "F",
-      "persisted_at": "2026-12-11T17:01:08.695Z"
+      "persisted_at": "2026-12-16T12:03:22.469Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-unhappychoice-gitlogue": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-unhappychoice-gitlogue",
@@ -304321,10 +304347,10 @@
       "relative_path": "08_VERIFICATION/unhappychoice-gitlogue-verification-protocol-empirical-defect-shield-for-unhappy.md",
       "title": "Verification Protocol: Empirical Defect Shield for unhappychoice/gitlogue",
       "repository": "unhappychoice/gitlogue",
-      "source_version": "d59f31bb",
-      "content_hash": "7f3388200a92548b3f0d4af81b348ac847bcf052deef23a8a66e69ca910a969b",
+      "source_version": "2f49493f",
+      "content_hash": "cae1727a85e6521cfb90b22eb1e6dd2dff3b7e37dcf11836f9df598111d6cd0b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T17:01:09.041Z"
+      "persisted_at": "2026-12-16T12:03:22.877Z"
     },
     "rule-9126": {
       "learning_id": "rule-9126",
@@ -304386,9 +304412,9 @@
       "title": "Design Intelligence: unhappychoice-gitlogue-learnings Core Invariants",
       "repository": "unhappychoice-gitlogue-learnings",
       "source_version": "HEAD",
-      "content_hash": "b605f972fdc50282fab63e11af2422c28b9d7ffe0c65e153ea820bd217775205",
+      "content_hash": "e1c9ee645a99ad5261e7703cf30370b6e47db40e4fad3d0566e8d79cf26f955d",
       "domain_letter": "F",
-      "persisted_at": "2026-12-11T17:01:28.267Z"
+      "persisted_at": "2026-12-16T12:04:23.860Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-unhappychoice-gitlogue-learnin": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-unhappychoice-gitlogue-learnin",
@@ -304398,9 +304424,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for unhappychoice-gitlogue-learnings",
       "repository": "unhappychoice-gitlogue-learnings",
       "source_version": "HEAD",
-      "content_hash": "242c383136a163f0dab3dc8f0a2fe17d343874b6a60668a6c0be713d1298b38b",
+      "content_hash": "6ab566f16856f256942ff2131107058823aac15cf67b1e802108b17e20d745ab",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T17:01:28.609Z"
+      "persisted_at": "2026-12-16T12:04:24.178Z"
     },
     "learn-huggingface-efficient-large-model-open-h3-regenerate-2k": {
       "learning_id": "learn-huggingface-efficient-large-model-open-h3-regenerate-2k",
@@ -334342,10 +334368,10 @@
       "relative_path": "02_AGENT_INTELLIGENCE/appwrite-appwrite-agent-contract-appwrite-appwrite-autonomous-specialist-persona.md",
       "title": "Agent Contract: appwrite/appwrite Autonomous Specialist Persona",
       "repository": "appwrite/appwrite",
-      "source_version": "3197dd4b",
-      "content_hash": "b4be8e794250c64269c7c4c3e8134addbd847b5b4d64ee0196992817f5cd9dcc",
-      "domain_letter": "H",
-      "persisted_at": "2026-12-13T07:33:24.629Z"
+      "source_version": "6c675e0d",
+      "content_hash": "68a53668e02f43e3c8cf508767b456a87b344a802112a6131e621e5805f6f391",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-16T12:03:28.763Z"
     },
     "rule-9768": {
       "learning_id": "rule-9768",
@@ -334431,9 +334457,9 @@
       "title": "Agent Contract: appwrite-appwrite-learnings Autonomous Specialist Persona",
       "repository": "appwrite-appwrite-learnings",
       "source_version": "HEAD",
-      "content_hash": "34a421719db1e3d610db459fbc1611a614e5a34a7bf62468ca299075f4ea906b",
-      "domain_letter": "H",
-      "persisted_at": "2026-12-13T07:33:39.202Z"
+      "content_hash": "6569ca24bba35a78038a7bf5142345a6ba363aeb1776898c65c3e5da68bbec1c",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-16T12:05:06.023Z"
     },
     "rule-9770": {
       "learning_id": "rule-9770",
@@ -513717,6 +513743,220 @@
       "content_hash": "03d563192d2b40e2d630aa19d5e8b6928158642975a0468afc347789ff89ee8b",
       "domain_letter": "K",
       "persisted_at": "2026-12-16T11:39:01.787Z"
+    },
+    "rule-14408": {
+      "learning_id": "rule-14408",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14408,
+      "title": "recheck enabled flag under lock before inserting decoded payloads",
+      "source_url": "https://github.com/appwrite/appwrite",
+      "source_version": "6c675e0d",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-16T12:03:27.079Z"
+    },
+    "candidate_directive-recheck-enabled-flag-under-lock-before-inserting-decoded-payloads": {
+      "item_id": "candidate_directive-recheck-enabled-flag-under-lock-before-inserting-decoded-payloads",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-0GFP-recheck-enabled-flag-under-lock-before-inserting-decoded-payloads.md",
+      "title": "recheck enabled flag under lock before inserting decoded payloads",
+      "repository": "appwrite/appwrite",
+      "source_version": "6c675e0d",
+      "content_hash": "9de882139b5aff7c54e55c787784505cdf7a382385bd7406dcef20a63a60a3b5",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-16T12:03:27.927Z"
+    },
+    "domain_intelligence-content-information-intelligence-appwrite-appwrite-core-invariants": {
+      "item_id": "domain_intelligence-content-information-intelligence-appwrite-appwrite-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-appwrite-appwrite-content-information-intelligence-appwrite-appwrite-core-invari.md",
+      "title": "Content & Information Intelligence: appwrite/appwrite Core Invariants",
+      "repository": "appwrite/appwrite",
+      "source_version": "6c675e0d",
+      "content_hash": "6da7e885952be55018076d32f02ea5741875b47d4dd9b74009d380e74623bbac",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-16T12:03:28.351Z"
+    },
+    "rule-14409": {
+      "learning_id": "rule-14409",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14409,
+      "title": "upgrade Caddy to 2.11.9 for hybrid post-quantum TLS",
+      "source_url": "https://github.com/gravitl/netmaker",
+      "source_version": "ed8627d1",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-16T12:03:30.742Z"
+    },
+    "candidate_directive-upgrade-caddy-to-2-11-9-for-hybrid-post-quantum-tls": {
+      "item_id": "candidate_directive-upgrade-caddy-to-2-11-9-for-hybrid-post-quantum-tls",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-0JEA-upgrade-caddy-to-2-11-9-for-hybrid-post-quantum-tls.md",
+      "title": "upgrade Caddy to 2.11.9 for hybrid post-quantum TLS",
+      "repository": "gravitl/netmaker",
+      "source_version": "ed8627d1",
+      "content_hash": "156d94352640356893b202b07d39b0e108531fda30c56bd0b65e2c331af312b9",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-16T12:03:31.763Z"
+    },
+    "rule-14410": {
+      "learning_id": "rule-14410",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14410,
+      "title": "Fixed-Arity K-mer Vocabulary Slicing with Strict Modulo-Tail Boundary Handlers",
+      "source_url": "https://huggingface.co/HuggingFaceBio/Carbon-X",
+      "source_version": "hf-huggingfacebio-carbon-x",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-16T12:04:16.886Z"
+    },
+    "rule-14411": {
+      "learning_id": "rule-14411",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14411,
+      "title": "Mandatory Uncoupling of Token Embeddings from Output Projection in Vocabulary Extension",
+      "source_url": "https://huggingface.co/HuggingFaceBio/Carbon-X",
+      "source_version": "hf-huggingfacebio-carbon-x",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-16T12:04:16.886Z"
+    },
+    "rule-14412": {
+      "learning_id": "rule-14412",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14412,
+      "title": "RoPE Base Scaling for Sub-Quadratic Multi-Kilobase Attention Coherence",
+      "source_url": "https://huggingface.co/HuggingFaceBio/Carbon-X",
+      "source_version": "hf-huggingfacebio-carbon-x",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-16T12:04:16.886Z"
+    },
+    "domain_intelligence-design-intelligence-huggingfacebio-carbon-x-core-invariants": {
+      "item_id": "domain_intelligence-design-intelligence-huggingfacebio-carbon-x-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-hf-huggingfacebio-carbon-x-design-intelligence-huggingfacebio-carbon-x-core-inva.md",
+      "title": "Design Intelligence: HuggingFaceBio/Carbon-X Core Invariants",
+      "repository": "HuggingFaceBio/Carbon-X",
+      "source_version": "hf-huggingfacebio-carbon-x",
+      "content_hash": "31bc1169389e771bdfac35d00c2bd342df44b5fce96bee665bd5812c25bf6eab",
+      "domain_letter": "F",
+      "persisted_at": "2026-12-16T12:04:18.194Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-huggingfacebio-carbon-x": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-huggingfacebio-carbon-x",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/hf-huggingfacebio-carbon-x-verification-protocol-empirical-defect-shield-for-hug.md",
+      "title": "Verification Protocol: Empirical Defect Shield for HuggingFaceBio/Carbon-X",
+      "repository": "HuggingFaceBio/Carbon-X",
+      "source_version": "hf-huggingfacebio-carbon-x",
+      "content_hash": "af45bb482e18830fabef9ac47f0468cdbf91190978e375010cc0d9d95ed177fa",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-16T12:04:18.657Z"
+    },
+    "candidate_directive-fixed-arity-k-mer-vocabulary-slicing-with-strict-modulo-tail-boundary-handlers": {
+      "item_id": "candidate_directive-fixed-arity-k-mer-vocabulary-slicing-with-strict-modulo-tail-boundary-handlers",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-2GXD-fixed-arity-k-mer-vocabulary-slicing-with-strict-modulo-tail-boundary-handlers.md",
+      "title": "Fixed-Arity K-mer Vocabulary Slicing with Strict Modulo-Tail Boundary Handlers",
+      "repository": "hf-huggingfacebio-carbon-x-learnings",
+      "source_version": "HEAD",
+      "content_hash": "93a3f12d8279caba1da156e57f1aa4cdede7ad1cbc4c12729ed9fff60940f070",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-16T12:05:01.875Z"
+    },
+    "candidate_directive-mandatory-uncoupling-of-token-embeddings-from-output-projection-in-vocabulary-ex": {
+      "item_id": "candidate_directive-mandatory-uncoupling-of-token-embeddings-from-output-projection-in-vocabulary-ex",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-2GXE-mandatory-uncoupling-of-token-embeddings-from-output-projection-in-vocabulary-ex.md",
+      "title": "Mandatory Uncoupling of Token Embeddings from Output Projection in Vocabulary Extension",
+      "repository": "hf-huggingfacebio-carbon-x-learnings",
+      "source_version": "HEAD",
+      "content_hash": "0395b6b33f941ad0257d240860d56bde963f5e96c62f3a8f3a31997b3c7259bb",
+      "domain_letter": "F",
+      "persisted_at": "2026-12-16T12:05:02.391Z"
+    },
+    "candidate_directive-rope-base-scaling-for-sub-quadratic-multi-kilobase-attention-coherence": {
+      "item_id": "candidate_directive-rope-base-scaling-for-sub-quadratic-multi-kilobase-attention-coherence",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-2GXE-rope-base-scaling-for-sub-quadratic-multi-kilobase-attention-coherence.md",
+      "title": "RoPE Base Scaling for Sub-Quadratic Multi-Kilobase Attention Coherence",
+      "repository": "hf-huggingfacebio-carbon-x-learnings",
+      "source_version": "HEAD",
+      "content_hash": "44da15397aa8cb283990e1c86efb97bcaf7520051f2c13b8d534960c2cc88e49",
+      "domain_letter": "F",
+      "persisted_at": "2026-12-16T12:05:02.857Z"
+    },
+    "domain_intelligence-design-intelligence-hf-huggingfacebio-carbon-x-learnings-core-invariants": {
+      "item_id": "domain_intelligence-design-intelligence-hf-huggingfacebio-carbon-x-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-hf-huggingfacebio-carbon-x-learnings-design-intelligence-hf-huggingfacebio-carbo.md",
+      "title": "Design Intelligence: hf-huggingfacebio-carbon-x-learnings Core Invariants",
+      "repository": "hf-huggingfacebio-carbon-x-learnings",
+      "source_version": "HEAD",
+      "content_hash": "a13488f64342d8cda36fb5a0229abcf98502967527e2efd6a445e8035d3d9d16",
+      "domain_letter": "F",
+      "persisted_at": "2026-12-16T12:05:03.250Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-hf-huggingfacebio-carbon-x-lea": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-hf-huggingfacebio-carbon-x-lea",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/hf-huggingfacebio-carbon-x-learnings-verification-protocol-empirical-defect-shie.md",
+      "title": "Verification Protocol: Empirical Defect Shield for hf-huggingfacebio-carbon-x-learnings",
+      "repository": "hf-huggingfacebio-carbon-x-learnings",
+      "source_version": "HEAD",
+      "content_hash": "edf9d948d86b7f1dc4066b287faeb798c3ca2c475cfe9554b56fe7a017475b9b",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-16T12:05:03.622Z"
+    },
+    "candidate_directive-cache-recheck-enabled-flag-under-lock-before-inserting-decoded-payloads": {
+      "item_id": "candidate_directive-cache-recheck-enabled-flag-under-lock-before-inserting-decoded-payloads",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-2JFP-cache-recheck-enabled-flag-under-lock-before-inserting-decoded-payloads.md",
+      "title": "cache): recheck enabled flag under lock before inserting decoded payloads",
+      "repository": "appwrite-appwrite-learnings",
+      "source_version": "HEAD",
+      "content_hash": "54679e83723e863f7b7c78b0ff8d6b5da4cbc6a4750edf41a53aaa928bae3d6a",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-16T12:05:05.129Z"
+    },
+    "domain_intelligence-content-information-intelligence-appwrite-appwrite-learnings-core-invariants": {
+      "item_id": "domain_intelligence-content-information-intelligence-appwrite-appwrite-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-appwrite-appwrite-learnings-content-information-intelligence-appwrite-appwrite-l.md",
+      "title": "Content & Information Intelligence: appwrite-appwrite-learnings Core Invariants",
+      "repository": "appwrite-appwrite-learnings",
+      "source_version": "HEAD",
+      "content_hash": "47cb6724e7732857b9b48442d4700aa5d98d49df1ab9da29ab76d9c5e54f0d7d",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-16T12:05:05.621Z"
     }
   },
   "ai-builder-brain": {

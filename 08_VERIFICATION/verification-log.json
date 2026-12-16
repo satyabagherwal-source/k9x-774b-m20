@@ -1,65 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261214-VSQM",
-    "timestamp": "2026-12-14T10:04:31.678Z",
-    "repository": "zed-industries/zed",
-    "learningId": "learn-github-zed-industries-zed",
-    "contentHash": "e480735bdc1e96a48f611107311ba4c0e76b65c5c3b10883186dc634dd5ba6cc",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261214-VW3P",
-    "timestamp": "2026-12-14T10:04:36.037Z",
-    "repository": "msasikanth/twine",
-    "learningId": "learn-github-msasikanth-twine",
-    "contentHash": "3ccfed2dcef9216ab503e4e77f3fd681590033239ad5a52fed9ec859a5ca13e7",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261214-VYSY",
-    "timestamp": "2026-12-14T10:04:39.538Z",
-    "repository": "zeromicro/go-zero",
-    "learningId": "learn-github-zeromicro-go-zero",
-    "contentHash": "4c3415c63dd4547dc87567347f5858de3b3e5212b94d1498f4e1a3f6bf5f370b",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261214-VZJ8",
-    "timestamp": "2026-12-14T10:04:40.484Z",
-    "repository": "gravitl/netmaker",
-    "learningId": "learn-github-gravitl-netmaker",
-    "contentHash": "27bafe213a6476303f522e07696920449e50d1f29d540048a7c79f42c3677a4e",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261214-W21P",
     "timestamp": "2026-12-14T10:04:43.741Z",
     "repository": "milvus-io/milvus",
@@ -7490,6 +7430,66 @@
     "repository": "metalbear-co/mirrord",
     "learningId": "learn-github-metalbear-co-mirrord",
     "contentHash": "3bc36113ba49200a8a08e9c7d5b3436eff7918c2ab21ba3f18995ba64f4a068a",
+    "status": "VERIFIED",
+    "promotedRulesCount": 3,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261216-0BKC",
+    "timestamp": "2026-12-16T12:03:21.612Z",
+    "repository": "unhappychoice/gitlogue",
+    "learningId": "learn-github-unhappychoice-gitlogue",
+    "contentHash": "ab81302d722523622c2e1635ab4c16908766f56aeff1f76671db2e4244b40ac5",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261216-0G2U",
+    "timestamp": "2026-12-16T12:03:27.462Z",
+    "repository": "appwrite/appwrite",
+    "learningId": "learn-github-appwrite-appwrite",
+    "contentHash": "1283f1983ca4c67edb5627f966b2df1cfdcb946d9d95c91476bf418e8e2c39e9",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261216-0J0G",
+    "timestamp": "2026-12-16T12:03:31.264Z",
+    "repository": "gravitl/netmaker",
+    "learningId": "learn-github-gravitl-netmaker",
+    "contentHash": "e7a512977b62b8e5291f81a4140f1fb68912503fa41a78632a5bba13a6646284",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261216-1IKG",
+    "timestamp": "2026-12-16T12:04:17.344Z",
+    "repository": "HuggingFaceBio/Carbon-X",
+    "learningId": "learn-huggingface-huggingfacebio-carbon-x",
+    "contentHash": "632f562b7a56e7f329243e04db53aff2ec87ad2ef5c57f14cc140f497946b9e3",
     "status": "VERIFIED",
     "promotedRulesCount": 3,
     "barriers": {

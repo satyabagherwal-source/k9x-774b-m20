@@ -4,22 +4,22 @@
 {
   "source_repository": "appwrite/appwrite",
   "source_url": "https://github.com/appwrite/appwrite",
-  "source_version": "3197dd4b",
+  "source_version": "6c675e0d",
   "license": "BSD-3-Clause",
-  "timestamp": "2026-12-13T07:33:23.952Z",
+  "timestamp": "2026-12-16T12:03:27.926Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-appwrite-appwrite",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [appwrite/appwrite](https://github.com/appwrite/appwrite) (Revision: `3197dd4b`).  
-> **License**: BSD-3-Clause | **Timestamp**: `2026-12-13T07:33:23.952Z`  
+> **Provenance**: Harvested from [appwrite/appwrite](https://github.com/appwrite/appwrite) (Revision: `6c675e0d`).  
+> **License**: BSD-3-Clause | **Timestamp**: `2026-12-16T12:03:27.926Z`  
 > **Learning ID**: `learn-github-appwrite-appwrite`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `appwrite/appwrite` (Commit: `3197dd4b`)
+- **Target Repository**: `appwrite/appwrite` (Commit: `6c675e0d`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/appwrite-appwrite-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/appwrite/appwrite](https://github.com/appwrite/appwrite))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-13T07:33:21.836Z  
+> **Harvest Timestamp**: 2026-12-16T12:03:25.679Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: The open-source cloud for agents & devs. Including Auth, Databases, Storage, Functions, Messaging, Hosting, Realtime, WAF and more
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 58885 stars
+- **Stars / Engagement**: 58957 stars
 
 ---
 
@@ -2101,496 +2101,805 @@ export function isSubscriptionFailedInvoiceWithError(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c356dd39` (2026-12-13)
-**Commit Message**: feat(console): rename Cursor to Grok Build across Console and docs
+### Incident Patch 1: `f74373ed` (2026-12-16)
+**Commit Message**: fix(cache): recheck enabled flag under lock before inserting decoded payloads
 
-Cursor became Grok Build on November 30, 2026: the editor is now the
-Grok Build desktop app, and the grok terminal runs the same agent. Show
-one Grok Build entry wherever Cursor was listed as a current agent:
-the project Agents page and MCP setup cards, Fix with an agent, the
-database Open in menus, the Reviews coding agents tab, onboarding, the
-command center, the agent logo row, product copy, /setup.md, llms.txt
-and /for-agents.md. Claude Code, Codex and Grok Build lead the lists.
+**File**: `crates/utopia/cache/src/decoded.rs` (modified, +29/-2)
+```diff
+@@ -86,7 +86,7 @@ fn shard(payload: &[u8]) -> MutexGuard<'static, Shard> {
+ /// between ticks while still reading and writing the underlying cache backend.
+ /// Passing `false` also drops any payloads already kept.
+ pub fn set_enabled(enabled: bool) {
+-    ENABLED.store(enabled, Ordering::Relaxed);
++    ENABLED.store(enabled, Ordering::Release);
+     if !enabled {
+         if let Some(shards) = KEPT.get() {
+             for shard in shards {
+@@ -130,7 +130,7 @@ fn count(outcome: &'static str) {
+ /// `decode` of a copy of them, kept when it succeeds and the payload is at
+ /// most [`LARGE_PAYLOAD`] bytes.
+ pub(crate) fn decoded(payload: &[u8], decode: impl FnOnce(&Bytes) -> Result<Value>) -> Result<Value> {
+-    if !ENABLED.load(Ordering::Relaxed) || payload.len() > LARGE_PAYLOAD {
++    if !ENABLED.load(Ordering::Acquire) || payload.len() > LARGE_PAYLOAD {
+         count("uncached");
+         return decode(&Bytes::copy_from_slice(payload));
+     }
+@@ -166,6 +166,9 @@ fn decoded_large(payload: &[u8], decode: impl FnOnce(&Bytes) -> Result<Value>) -
+     let owned = Bytes::copy_from_slice(payload);
+     let value = decode(&owned)?;
+     let mut kept = large();
++    if !ENABLED.load(Ordering::Acquire) {
++        return Ok(value);
++    }
+     if !kept.iter().any(|(b, _)| b[..] == owned[..]) {
+         kept.push((owned, value.clone()));
+     }
+@@ -176,7 +179,13 @@ fn decoded_large(payload: &[u8], decode: impl FnOnce(&Bytes) -> Result<Value>) -
+ }
+ 
+ fn keep(payload: Bytes, value: Value) {
++    if !ENABLED.load(Ordering::Acquire) {
++        return;
++    }
+     let mut shard = shard(&payload);
++    if !ENABLED.load(Ordering::Acquire) {
++        return;
++    }
+     let size = payload.len();
+     if let Some(previous) = shard.values.put(payload, value) {
+         drop(previous);
+@@ -406,5 +415,23 @@ mod tests {
+             .unwrap();
+         }
+         assert_eq!(reenabled_calls, 1);
++
++        // An in-flight decode that finishes after `set_enabled(false)` must not repopulate the cache.
++        let in_flight_small = encoded(&document("in-flight-small", 3));
++        let in_flight_large = encoded(&document("in-flight-large", PAYLOAD));
++        decoded(&in_flight_small, |b| {
++            set_enabled(false);
++            unserialize(b)
++        })
++        .unwrap();
++        assert_eq!(kept(), (0, 0));
++
++        set_enabled(true);
++        decoded(&in_flight_large, |b| {
++            set_enabled(false);
++            unserialize(b)
++        })
++        .unwrap();
++        assert_eq!(kept_large(), (0, 0));
+     }
+ }
+```
 
-The Grok Build docs page now covers the Appwrite plugin, one-click MCP
-install, ~/.cursor/mcp.json and the grok terminal. The Cursor docs page
-and the MCP with Cursor integration are folded into it, and their URLs
-301 to the Grok Build pages.
+**File**: `crates/utopia/database/src/database/memo.rs` (modified, +2/-2)
+```diff
+@@ -16,12 +16,12 @@ static ENABLED: AtomicBool = AtomicBool::new(true);
+ 
+ /// Whether the process-wide in-memory model memos are enabled.
+ pub(crate) fn is_enabled() -> bool {
+-    ENABLED.load(Ordering::Relaxed)
++    ENABLED.load(Ordering::Acquire)
+ }
+ 
+ /// Enables or disables the process-wide in-memory model memos.
+ pub(crate) fn set_enabled(enabled: bool) {
+-    ENABLED.store(enabled, Ordering::Relaxed);
++    ENABLED.store(enabled, Ordering::Release);
+ }
+ 
+ /// Entries by key, each with when a read last used it.
+```
 
-Grok Build kept Cursor's cursor:// scheme, ~/.cursor/mcp.json and the
-cursor.com Marketplace, so those links stay as they were. OAuth clients
-that still register as Cursor are recognised as Grok Build. Blog posts,
-the changelog and Init tickets keep the name they were written with.
+---
+
+### Incident Patch 2: `5136b948` (2026-12-16)
+**Commit Message**: feat(docs): a hidden debug menu, and crates listed only in it
+
+Typing `pink` anywhere but a text field opens a debug menu, and typing it
+again closes it; the choice is kept in this browser. While it is open,
+the crates named under `debug` in content/categories.json (clickhouse
+and mongo) are listed like the others: in the catalog, categories,
+menus, home page figures and board, map and vs PHP page. Everything only
+the menu shows is purple: the menu itself, those crates' names, their
+squares on the home page, their map arcs and their board blocks.
+
+Their pages still exist; the generator flags them and leaves them out
+of the site-wide figures (lines, PHP classes, pooled benchmarks), so the
+public numbers never count them. Also titles ClickHouse properly, and
+the Data description no longer names the two.
 
 Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-**File**: `apps/console/e2e/console.mocked.onboarding.spec.ts` (modified, +3/-1)
+**File**: `apps/utopia/docs/README.md` (modified, +1/-0)
 ```diff
-@@ -298,7 +298,9 @@ test('a new account goes through onboarding and lands in its first project', asy
-   await expect(page.getByRole('button', { name: 'Skip' })).toHaveCount(0)
-   await expect(page.getByRole('button', { name: 'Continue' })).toBeDisabled()
-   await page
--    .getByRole('radio', { name: 'Coding agent (Claude Code, Cursor, Codex)' })
-+    .getByRole('radio', {
-+      name: 'Coding agent (Claude Code, Codex, Grok Build)',
-+    })
-     .click()
-   await page
-     .getByLabel('Your prompt')
+@@ -32,6 +32,7 @@ The app serves on <http://localhost:3200>. `bun run generate` (`scripts/generate
+ | Content | Source |
+ |---|---|
+ | Libraries | the crates in `crates/utopia/*` (their `Cargo.toml`), `packages/*`, and the `utopia-php/*` packages in `composer.lock`; the ones in `unlisted` in `content/categories.json` are left off |
++| Debug only | `debug` in `content/categories.json`: libraries listed only while the hidden debug menu is open (type `pink` anywhere but a text field; again to close). Their pages exist, their names and cards show in purple, and the site-wide figures never count them |
+ | Category | a crate's `[package.metadata.utopia]` `category` in its `Cargo.toml`, one of the categories `content/categories.json` defines (the build fails otherwise); for a library still only in PHP, the `libraries` map in that file |
+ | Status | the library's `Library` in `crates/extension/src` (stable, or `switchable: true`), and whether its PHP package still declares classes |
+ | PHP classes served from Rust | `crates/extension/tests/libraries.expected`, matched to packages by their PSR-4 namespaces |
 ```
 
-**File**: `apps/console/e2e/console.mocked.reviews.spec.ts` (modified, +2/-2)
+**File**: `apps/utopia/docs/content/categories.json` (modified, +5/-1)
 ```diff
-@@ -962,9 +962,9 @@ test.describe('reviews', () => {
-       page.getByRole('cell', { name: 'appwrite-review-loop', exact: true }),
-     ).toBeVisible()
+@@ -8,7 +8,7 @@
+     {
+       "id": "data",
+       "title": "Data",
+-      "description": "Storing and querying data: databases and their queries, MongoDB and ClickHouse, caches, connection strings, files on disk and in S3, image previews and compression."
++      "description": "Storing and querying data: databases and their queries, caches, connection strings, files on disk and in S3, image previews and compression."
+     },
+     {
+       "id": "messaging",
+@@ -55,5 +55,9 @@
+   "unlisted": [
+     "php-std",
+     "psr7"
++  ],
++  "debug": [
++    "clickhouse",
++    "mongo"
+   ]
+ }
+```
+
+**File**: `apps/utopia/docs/scripts/generate.ts` (modified, +15/-7)
+```diff
+@@ -70,7 +70,7 @@ const git = async (...args: string[]) => (await $`git -C ${root} ${args}`.quiet(
  
--    await page.getByRole('tab', { name: 'Cursor' }).click()
-+    await page.getByRole('tab', { name: 'Grok Build' }).click()
-     await expect(
--      page.getByRole('link', { name: 'Open Cursor Marketplace' }),
-+      page.getByRole('link', { name: 'Open Marketplace' }),
-     ).toHaveAttribute('href', 'https://cursor.com/marketplace/appwrite')
+ /** `user-agent` → `User agent`, `http` → `HTTP`. */
+ function title(slug: string) {
+-  const named: Record<string, string> = { openapi: 'OpenAPI' }
++  const named: Record<string, string> = { clickhouse: 'ClickHouse', openapi: 'OpenAPI' }
+   if (named[slug]) return named[slug]
+   if (['http', 'dns', 'dsn', 'cdn', 'cli', 'smtp', 'mqtt', 'nats', 'vcs', 'di'].includes(slug)) return slug.toUpperCase()
+   const words = slug.split('-').join(' ')
+@@ -591,9 +591,13 @@ const taxonomy = JSON.parse(readFileSync(join(app, 'content/categories.json'), '
+   categories: Omit<Category, 'libraries'>[]
+   libraries: Record<string, string>
+   unlisted: string[]
++  debug: string[]
+ }
+ // Libraries left off the site, crate or PHP package: no page, card, map node, board entry or share of the totals.
+ const unlisted = new Set(taxonomy.unlisted)
++// Libraries listed only while the site's debug menu is open (typing `pink` opens it): their pages exist, but every
++// list leaves them out otherwise, and the site-wide figures never count them.
++const debugOnly = new Set(taxonomy.debug ?? [])
+ 
+ // Published crates only: a crate's page is its docs.rs reference, so one not yet on crates.io waits for its release.
+ const docs = new Map<string, Rustdoc>()
+@@ -770,6 +774,7 @@ for (const c of crates) {
+   const summary: LibrarySummary = {
+     slug: c.slug,
+     title: title(c.slug),
++    ...(debugOnly.has(c.slug) ? { debug: true } : {}),
+     category,
+     description: c.description ?? '',
+     // A crate the extension does not gate has no PHP library behind it: it is Rust and nothing else. A
+@@ -820,6 +825,7 @@ for (const [slug, { composer, dir, version }] of packages) {
+   summaries.push({
+     slug,
+     title: title(slug),
++    ...(debugOnly.has(slug) ? { debug: true } : {}),
+     // Shown only on the vs PHP page, which does not group by category.
+     category: taxonomy.libraries[slug] ?? '',
+     // Composer descriptions are plain text, but some carry Markdown emphasis (`**easy to use**`).
+@@ -835,6 +841,8 @@ for (const [slug, { composer, dir, version }] of packages) {
    })
- })
-```
-
-**File**: `apps/console/public/for-agents.md` (modified, +1/-1)
-```diff
-@@ -76,7 +76,7 @@ MCP server name: appwrite
- - [ChatGPT](https://appwrite.io/docs/tooling/ai/agents/chatgpt.md)
- - [Codex](https://appwrite.io/docs/tooling/ai/agents/codex.md)
- - [Claude Code](https://appwrite.io/docs/tooling/ai/agents/claude-code.md)
--- [Cursor](https://appwrite.io/docs/tooling/ai/agents/cursor.md)
-+- [Grok Build](https://appwrite.io/docs/tooling/ai/agents/grok-build.md)
- - [VS Code](https://appwrite.io/docs/tooling/ai/agents/vscode.md)
- - [OpenCode](https://appwrite.io/docs/tooling/ai/agents/opencode.md)
- 
-```
-
-**File**: `apps/console/public/setup.md` (modified, +9/-17)
-```diff
-@@ -46,13 +46,13 @@ You usually know which product you are running in. Use the matching section in s
- - `CLAUDECODE=1` in your environment, or you are a `claude` CLI session: **Claude Code**.
- - You are inside the Claude desktop app chat, Cowork, or claude.ai, without the `claude` CLI: **Claude apps**.
- - You are a `codex` CLI session, the Codex IDE extension, or Codex in the ChatGPT desktop app: **Codex**.
--- You are Cursor's agent or the `cursor-agent` CLI: **Cursor**. You are GitHub Copilot or another agent inside VS Code: **VS Code**.
-+- You are the Grok Build agent (formerly Cursor), the `grok` terminal, or the `cursor-agent` CLI: **Grok Build**. You are GitHub Copilot or another agent inside VS Code: **VS Code**.
- - You are Cascade or Devin Local in Devin Desktop (formerly Windsurf): **Devin Desktop and Windsurf**.
--- Antigravity, Zed, OpenCode, Grok Build, and Pi have their own sections. Anything else: **Other agents**.
-+- Antigravity, Zed, OpenCode, and Pi have their own sections. Anything else: **Other agents**.
- 
- If you still cannot tell, ask the user one question: which app are they using?
- 
--Assume your shell runs on the user's machine. A local sandbox that limits writes or network (Codex, Cursor, and Claude Code all have one) is still the user's machine. Only treat the shell as remote when you are a cloud agent (for example Codex cloud, Cursor background agents, Claude Code on the web, or the GitHub Copilot coding agent) or the user tells you so. Then follow "If your shell is not on the user's machine" at the end of this page.
-+Assume your shell runs on the user's machine. A local sandbox that limits writes or network (Codex, Grok Build, and Claude Code all have one) is still the user's machine. Only treat the shell as remote when you are a cloud agent (for example Codex cloud, Grok Build cloud agents, Claude Code on the web, or the GitHub Copilot coding agent) or the user tells you so. Then follow "If your shell is not on the user's machine" at the end of this page.
- 
- ## 3. Connect Appwrite MCP
- 
-@@ -115,9 +115,9 @@ codex plugin remove appwrite@appwrite
- codex plugin marketplace remove appwrite
- ```
- 
--### Cursor
-+### Grok Build
- 
--Merge this into `~/.cursor/mcp.json` (create the file if it is missing, and keep other servers). Cursor asks the user to approve edits to this file:
-+Grok Build was called Cursor until November 30, 2026, and still reads Cursor's config. Merge this into `~/.cursor/mcp.json` (create the file if it is missing, and keep other servers). Both the Grok Build app and the `grok` terminal read it, and Grok Build asks the user to approve edits to this file:
- 
- ```json
- {
-@@ -129,9 +129,9 @@ Merge this into `~/.cursor/mcp.json` (create the file if it is missing, and keep
  }
- ```
+ summaries.sort((a, b) => a.slug.localeCompare(b.slug))
++// What the site-wide figures count: every library but the debug-only ones.
++const counted = summaries.filter((l) => !l.debug)
  
--For the user's list: open **Cursor Settings** > **MCP** and click **Needs login** next to appwrite. If you cannot write the file, give the user the one-click install link instead: https://cursor.com/install-mcp?name=appwrite&config=eyJ1cmwiOiJodHRwczovL21jcC5hcHB3cml0ZS5pby8ifQ==
-+For the user's list: open **Customize** in the Grok Build sidebar and sign in to **appwrite**. In the `grok` terminal, run `/mcps`, select **appwrite**, and press `i` instead. If you cannot write the file, give the user the one-click install link: https://cursor.com/install-mcp?name=appwrite&config=eyJ1cmwiOiJodHRwczovL21jcC5hcHB3cml0ZS5pby8ifQ==
- 
--The optional [Appwrite plugin for Cursor](https://cursor.com/marketplace/appwrite) adds commands, but not the MCP server. Keep the config above either way.
-+The optional [Appwrite plugin for Grok Build](https://cursor.com/marketplace/appwrite) adds commands, but not the MCP server. Keep the config above either way.
- 
- ### VS Code
- 
-@@ -208,14 +208,6 @@ Merge this into the global config, `~/.config/opencode/opencode.json`, not the p
- 
- For the user's list: run `opencode mcp auth appwrite` and approve the sign-in in the browser.
- 
--### Grok Build
--
--```sh
--grok mcp add -s user appwrite https://mcp.appwrite.io
--```
--
--For the user's list: start a new Grok session, run `/mcps`, select **appwrite**, and press `i` to sign in.
--
- ### Pi
- 
- Pi connects to MCP servers through the `pi-mcp-adapter` extension. Install it:
-@@ -243,7 +235,7 @@ For the user's list: restart Pi, run `/mcp-auth appwrite`, and approve the sign-
- 
- Add a remote HTTP server named `appwrite` with URL `https://mcp.appwrite.io` to your app's user-level MCP configuration. Clients that only support stdio can run the server through `npx mcp-remote https://mcp.appwrite.io`.
- 
--Per-agent guides for people: https://appwrite.io/docs/tooling/ai/agents/<agent>.md, where `<agent>` is one of `claude-code`, `codex`, `chatgpt`, `cursor`, `vscode`, `windsurf`, `antigravity`, `zed`, `opencode`, `grok-build`, `pi`
-+Per-agent guides for people: https://appwrite.io/docs/tooling/ai/agents/<agent>.md, where `<agent>` is one of `claude-code`, `codex`, `chatgpt`, `grok-build`, `vscode`, `windsurf`, `antigravity`, `zed`, `opencode`, `pi`
- 
-```
-
-**File**: `apps/console/src/components/global/shared/connect-agent-cta/primitives.tsx` (modified, +1/-1)
-```diff
-@@ -2,9 +2,9 @@ import { PUBLIC_ICON_MUTED_CLASSES } from '@/lib/public-icon-classes'
- import { cn } from '@/lib/utils'
- 
- export const AGENT_BRANDS = [
--  { src: '/icons/cursor-ai.svg', label: 'Cursor' },
-   { src: '/icons/claude.svg', label: 'Claude Code' },
-   { src: '/icons/codex.svg', label: 'Codex' },
-+  { src: '/icons/grok-build.svg', label: 'Grok Build' },
-   { src: '/icons/vscode.svg', label: 'VS Code' },
- ] as const
- 
-```
-
-**File**: `apps/console/src/components/pages/docs/DocsPromptBanner.tsx` (modified, +1/-1)
-```diff
-@@ -72,7 +72,7 @@ export function DocsPromptBanner({
-           Quick start agent prompt
-         </h3>
-         <p className="mt-2 text-[13px] text-muted-foreground">
--          Use this pre-built prompt with Cursor, Claude, or another coding agent to set up
-+          Use this pre-built prompt with Claude, Grok Build, or another coding agent to set up
-           Appwrite for this guide. Copy it, preview it below, or open it directly in a
-           supported tool.
-         </p>
-```
-
-**File**: `apps/console/src/components/pages/home/View.tsx` (modified, +1/-1)
-```diff
-@@ -60,7 +60,7 @@ const frameworkTools = [
-   { name: HOME_COPY.frameworkTools.flutter, icon: '/icons/flutter.svg', href: '/docs/quick-starts/flutter' },
-   { name: HOME_COPY.frameworkTools.claude, icon: '/icons/claude.svg', href: '/docs/tooling/ai/agents/claude-code' },
-   { name: HOME_COPY.frameworkTools.chatgpt, icon: '/icons/chatgpt.svg', href: '/docs/tooling/ai/agents/chatgpt' },
--  { name: HOME_COPY.frameworkTools.cursor, icon: '/icons/cursor-ai.svg', href: '/docs/tooling/ai/agents/cursor' },
-+  { name: HOME_COPY.frameworkTools.grokBuild, icon: '/icons/grok-build.svg', href: '/docs/tooling/ai/agents/grok-build' },
-   { name: HOME_COPY.frameworkTools.lovable, icon: '/icons/lovable.svg', href: '/docs/tooling/ai/vibe-coding/lovable' },
-   { name: HOME_COPY.frameworkTools.opencode, icon: '/icons/opencode.svg', href: '/docs/tooling/ai/agents/opencode' },
-   { name: HOME_COPY.frameworkTools.bun, icon: '/icons/bun.svg', href: '/docs/products/functions/runtimes' },
-```
-
-**File**: `apps/console/src/components/pages/onboarding/_components/ConnectStep.tsx` (modified, +1/-1)
-```diff
-@@ -152,7 +152,7 @@ export function ConnectStep({
-             <PathCard
-               icon={Bot}
-               title={t('With an AI agent')}
--              description={t('Claude Code, Codex, Cursor, and more')}
-+              description={t('Claude Code, Codex, Grok Build, and more')}
-               selected={path === 'agent'}
-               onSelect={() => choosePath('agent')}
-             />
-```
-
----
-
-### Incident Patch 2: `07864000` (2026-12-13)
-**Commit Message**: Merge pull request #17031 from appwrite/rust/document-list-timeout-source
-
-feat(databases): attribute document list timeouts by response source
-
-**File**: `crates/appwrite/core/src/platform/layers.rs` (modified, +3/-0)
-```diff
-@@ -416,6 +416,9 @@ where
-                 forwarded: forwarded.as_ref().map(|forwarded| forwarded.0.as_str()),
-             };
-             http.ended(&served);
-+            if served.status == 408 && http.list_timeouts_enabled() {
-+                http.list_timeout(&served, response.extensions_mut().remove::<telemetry::ListTimeoutStage>());
-+            }
-             drop(active);
-             let matched = matched.unwrap_or_default();
-             telemetry::log_if_slow(slow, &served, &matched.project, matched.mode, &matched.user, &pools);
-```
-
-**File**: `crates/appwrite/core/src/platform/lifecycle.rs` (modified, +8/-0)
-```diff
-@@ -260,7 +260,15 @@ async fn serve(platform: &Platform, request: Request, route: Arc<Route>, params:
-         user: context.user.as_ref().map(UserSize::from).unwrap_or_default(),
-         mode: context.mode.name(),
-     };
-+    let stage = if result.is_err() && state.http.list_timeouts_enabled() {
-+        context.extensions.remove::<crate::telemetry::ListTimeoutStage>()
-+    } else {
-+        None
-+    };
-     let mut response = finalize(context, result);
-+    if let Some(stage) = stage {
-+        response.extensions_mut().insert(stage);
-+    }
-     response.extensions_mut().insert(matched);
-     response
+ const index: Index = {
+   categories: taxonomy.categories.map((c) => ({ ...c, libraries: summaries.filter((l) => l.category === c.id).map((l) => l.slug) })).filter((c) => c.libraries.length),
+@@ -843,22 +851,22 @@ const index: Index = {
+   branch: (await git('rev-parse', '--abbrev-ref', 'HEAD')) || null,
+   generated_at: new Date().toISOString(),
+   commit_date: (await git('log', '-1', '--format=%cI')) || null,
+-  size: { rust: sum(summaries.flatMap((l) => (l.size.rust ? [l.size.rust] : []))), php: sum(summaries.flatMap((l) => (l.size.php ? [l.size.php] : []))) },
+-  classes: { rust: summaries.reduce((n, l) => n + l.classes.rust, 0), php: summaries.reduce((n, l) => n + (l.classes.php ?? 0), 0) },
++  size: { rust: sum(counted.flatMap((l) => (l.size.rust ? [l.size.rust] : []))), php: sum(counted.flatMap((l) => (l.size.php ? [l.size.php] : []))) },
++  classes: { rust: counted.reduce((n, l) => n + l.classes.rust, 0), php: counted.reduce((n, l) => n + (l.classes.php ?? 0), 0) },
+   bench: null,
+   repos: await repositories(),
  }
+ // Every gated benchmark of the libraries with a page, pooled, so a library with many benchmarks weighs as many.
+-const pooled = summaries.flatMap((l) => (l.bench ? gated(benchmarks(l.slug)!) : []))
++const pooled = counted.flatMap((l) => (l.bench ? gated(benchmarks(l.slug)!) : []))
+ // Each library's own mean, slowest first, and their median: the typical crate against its PHP package, which
+ // neither one outlying benchmark nor a library with many benchmarks can sway. An even count takes the geometric
+ // mean of the middle two, as ratios average.
+-const means = summaries.flatMap((l) => (l.bench ? [{ slug: l.slug, title: l.title, speedup: l.bench.speedup }] : [])).sort((a, b) => a.speedup - b.speedup)
++const means = counted.flatMap((l) => (l.bench ? [{ slug: l.slug, title: l.title, speedup: l.bench.speedup }] : [])).sort((a, b) => a.speedup - b.speedup)
+ const middle = Math.floor(means.length / 2)
+ const typical = means.length % 2 ? means[middle]?.speedup : Math.sqrt((means[middle - 1]?.speedup ?? 0) * (means[middle]?.speedup ?? 0))
+ if (pooled.length)
+   index.bench = {
+-    libraries: summaries.filter((l) => l.bench).length,
++    libraries: counted.filter((l) => l.bench).length,
+     benchmarks: pooled.length,
+     faster: pooled.filter((x) => x > 1).length,
+     speedup: geomean(pooled),
+@@ -871,7 +879,7 @@ write('index.json', index)
+ const kinds = (composer: Composer, name: string) => [...(composer.require?.[name] ? ['normal' as const] : []), ...(composer['require-dev']?.[name] ? ['dev' as const] : [])]
+ const graph: Graph = {
+   nodes: [
+-    ...summar
 ```
 
-**File**: `crates/appwrite/core/src/platform/state.rs` (modified, +3/-0)
+**File**: `apps/utopia/docs/src/components/Catalog.tsx` (modified, +2/-1)
 ```diff
-@@ -150,6 +150,9 @@ impl State {
-     pub fn with_telemetry(mut self, telemetry: Arc<dyn Telemetry>) -> Self {
-         self.cache.set_telemetry(telemetry.clone());
-         self.http = HttpInstruments::new(&*telemetry);
-+        if !self.is_shadow() && utopia_system::env("_APP_RUST_DOCUMENT_LIST_408").as_deref() == Some("1") {
-+            self.http.list_timeouts = Some(telemetry.counter("document.list.timeouts", Some("{request}"), None));
-+        }
-         self.dry_runs = dry_runs(&*telemetry);
-         self.unported = unported(&*telemetry);
-         self.fallback = fallback(&*telemetry);
-```
-
-**File**: `crates/appwrite/core/src/telemetry.rs` (modified, +42/-0)
-```diff
-@@ -40,6 +40,18 @@ pub fn from_config(config: &Config) -> Arc<dyn Telemetry> {
-     }
- }
- 
-+/// The operation whose timeout was returned to the list caller.
-+#[derive(Clone, Copy)]
-+pub enum ListTimeoutStage {
-+    Parent,
-+    Tenant,
-+    Graph,
-+    Cursor,
-+    Page,
-+    Count,
-+    Refusal,
-+}
-+
- /// utopia-php/http's server instruments.
- #[derive(Clone)]
- pub struct HttpInstruments {
-@@ -50,6 +62,7 @@ pub struct HttpInstruments {
-     active_requests: UpDownCounter,
-     request_body_size: Histogram,
-     response_body_size: Histogram,
-+    pub(crate) list_timeouts: Option<utopia_telemetry::Counter>,
- }
- 
- /// Left in the response's extensions by the lifecycle for the metrics layer.
-@@ -103,6 +116,7 @@ pub struct Served<'a> {
- impl HttpInstruments {
-     pub fn new(telemetry: &dyn Telemetry) -> Self {
-         Self {
-+            list_timeouts: None,
-             request_duration: telemetry.histogram(
-                 "http.server.request.duration",
-                 Some("s"),
-@@ -116,6 +130,34 @@ impl HttpInstruments {
-         }
-     }
- 
-+    pub fn list_timeouts_enabled(&self) -> bool {
-+        self.list_timeouts.is_some()
-+    }
-+
-+    pub(crate) fn list_timeout(&self, served: &Served<'_>, stage: Option<ListTimeoutStage>) {
-+        let Some(counter) = &self.list_timeouts else { return };
-+        if served.method != "GET"
-+            || served.route != Some("/v1/databases/:databaseId/collections/:collectionId/documents")
-+        {
-+            return;
-+        }
-+        let source = if served.forwarded.is_some() {
-+            "forwarded"
-+        } else {
-+            match stage {
-+                Some(ListTimeoutStage::Parent) => "parent",
-+                Some(ListTimeoutStage::Tenant) => "tenant",
-+                Some(ListTimeoutStage::Graph) => "graph",
-+                Some(ListTimeoutStage::Cursor) => "cursor",
-+                Some(ListTimeoutStage::Page) => "page",
-+                Some(ListTimeoutStage::Count) => "count",
-+                Some(ListTimeoutStage::Refusal) => "refusal",
-+                None => "unknown",
-+            }
-+        };
-+        counter.add(1, &[("source", Value::from(source))]);
-+    }
-+
-     /// The request stays active until the guard drops, completed or cancelled.
-     pub fn started(&self, method: &str, scheme: &str) -> Active {
-         self.active_requests.add(1, &active(method, scheme));
-```
-
-**File**: `crates/appwrite/databases/src/http/databases/collections/documents/list.rs` (modified, +37/-11)
-```diff
-@@ -7,6 +7,7 @@ use std::sync::atomic::{AtomicBool, Ordering};
- use std::sync::{Arc, LazyLock, Mutex, PoisonError};
- use std::time::{Duration, Instant};
- 
-+use futures_util::TryFutureExt;
- use serde_json::Value as Json;
- use utopia_database::adapter::{ExtraConnection, Spare};
- use utopia_database::database::Hook;
-@@ -18,6 +19,7 @@ use utopia_validators::object::{Nullable, Range};
- use appwrite_core::database::LIMIT_COUNT;
- use appwrite_core::database::cursor::{cursor_id, set_cursor};
- use appwrite_core::platform::{Context, ListedQuery, Route};
-+use appwrite_core::telemetry::ListTimeoutStage as Stage;
- use appwrite_core::unported::{Reason as _, refuse};
- use appwrite_core::{Error, ErrorType, Result};
- 
-@@ -39,6 +41,15 @@ pub const ROUTE: Route = route!(
-     action: action
- );
- 
-+// Tag only the error selected for the response. The outer layer owns the counter.
-+fn tagged(context: &mut Context, api: Api, stage: Stage, error: Error) -> Error {
-+    if error.kind == ErrorType::DatabaseTimeout && api == Api::Collections && context.state.http.list_timeouts_enabled()
-+    {
-+        context.extensions.insert(stage);
-+    }
-+    error
-+}
-+
- /// The longest `ttl` (`Range(0, 86400)`).
- const TTL_MAX: i64 = 86400;
- 
-@@ -50,7 +61,7 @@ pub async fn action(context: &mut Context) -> Result<Response> {
- /// `Documents\XList::action()`: the documents (rows) of the collection the queries select, and
- /// how many there are up to `APP_LIMIT_COUNT` unless `total` is false.
- pub(crate) async fn list(context: &mut Context, api: Api) -> Result<Response> {
--    let db = context.db()?;
-+    let db = context.db().map_err(|e| tagged(context, api, Stage::Parent, e))?;
-     let uid = api::uid(&db);
-     let database_id = context.required_str("databaseId", &uid)?;
-     let collection_id = context.required_str(api.group_param(), &uid)?;
-@@ -60,11 +71,16 @@ pub(crate) async fn list(context: &mut Context, api: Api) -> Result<Response> {
-     let ttl = context.optional("ttl", Json::from(0), &Range::new(0, TTL_MAX))?;
-     let ttl = Range::value(&ttl).unwrap_or(0);
- 
--    let database = api::database(context, &db, &database_id).await?;
--    let parents = api::collection(context, api, &db, database, &collection_id).await?;
-+    let database =
-+        api::database(context, &db, &database_id).await.map_err(|e| tagged(context, api, Stage::Parent, e))?;
-+    let parents = api::collection(context, api, &db, database, &collection_id)
-+        .await
-+        .map_err(|e| tagged(context, api, Stage::Parent, e))?;
- 
-     let mut queries = Query::parse_queries(&queries, false)?;
--    let Some(databases_db) = context.databases_db(&parents.database).await? else {
-+    let Some(databases_db) =
-+        context.databases_db(&parents.database).await.map_err(|e| tagged(context, api, Stage::Tenant, e))?
-+    else {
-         return Err(refuse(context, Unported::DedicatedDatabase));
-     };
-     if !transaction_id.is_null() {
-@@ -78,7 +94,10 @@ pub(crate) async fn list(context: &mut Context, api: Api) -> Result<Response> {
-         Some(spare) => match LISTS.admit(&context.project.id, &parents.table, spare) {
-             Ok(in_flight) => Some(in_flight),
-             Err(Refusal::Php(reason)) => return Err(refuse(context, reason)),
--            Err(Refusal::TimingOut(reason)) => return Err(timing_out(context, reason)),
-+            Err(Refusal::TimingOut(reason)) => {
-+                let error = timing_out(context, reason);
-+                return Err(tagged(context, api, Stage::Refusal, error));
-+            }
-         },
-         None => None,
-     };
-@@ -96,7 +115,7 @@ pub(crate) async fn list(context: &mut Context, api: Api) -> Result<Response> {
-         if let Some(in_flight) = &in_flight {
-             in_flight.answered(&error);
-         }
--        error
-+        tagged(context, api, Stage::Graph, error)
-     })?;
-     let metadata = Arc::new(Metadata::new(&database_id, api.context_attribute(), graph));
-     databases_db.add_hook(Hook::decorator(metadata.clone()))?;
-@@ -120,13 +139,16 @@ pub(crate) async fn list(context: &mut Context, api: Api) -> Result<Response> {
-         // answers exactly like one that does not exist (`XList.php`).
-         if !api::trusted(context) {
-             let read = databases_db.get_document(&parents.table, &id, Vec::new(), false);
--            let readable = databases_db.skip_relationships(read).await.map_err(&fail)?;
-+            let readable = databases_db
-+                .skip_relationships(read)
-+                .await
-+                .map_err(|e| tagged(context, api, Stage::Cursor, fail(e)))?;
-             if readable.is_empty() {
-                 return Err(not_found());
-             }
-         }
-         let resolved = databases_db.resolve_cursor(&parents.table, &id, direction, queries.clone()).await;
--        let document = resolved.map_err(&fail)?;
-+        let document = resolved.map_err(|e| tagged(context, api, Stage::Cursor, fail(e)))?;
-         if document.is_empty() {
-             return Err(not_foun
-```
-
----
-
-### Incident Patch 3: `6b105ec7` (2026-12-13)
-**Commit Message**: fix(console): ask project usage in batches of 10 metrics in Admin
-
-The usage events API accepts at most 10 metrics a request, and the
-Admin project Usage page asked for 14 at once, so it failed with
-"Invalid `metrics` param". It now splits them the way the Console's own
-usage views do, with the same limit.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `apps/console/src/lib/react-query/hooks/admin.ts` (modified, +10/-2)
-```diff
-@@ -25,6 +25,7 @@ import {
- import { ROWS_DEFAULT_PAGE_SIZE } from './constants'
- import { USAGE_API_MAX_LIMIT } from '@/lib/usage/breakdown-limits'
- import { scaleGaugeList } from '@/lib/usage/gauge-scale'
-+import { USAGE_EVENTS_METRICS_PER_REQUEST } from '@/lib/usage/usage-events-common'
- 
- export const ADMIN_PAGE_SIZE = ROWS_DEFAULT_PAGE_SIZE
- const SEARCH_LIMIT = 6
-@@ -417,15 +418,22 @@ export function adminProjectUsageQueryOptions(args: {
-         limit: USAGE_API_MAX_LIMIT,
-       }
-       const usage = sdk.forProjectAs(projectId, region, actorId!).usage
-+      // The API takes a few metrics per request: ask in batches.
-+      const batches: string[][] = []
-+      for (let index = 0; index < metrics.length; index += USAGE_EVENTS_METRICS_PER_REQUEST) {
-+        batches.push(metrics.slice(index, index + USAGE_EVENTS_METRICS_PER_REQUEST))
-+      }
-       const [events, levels] = await Promise.all([
--        usage.listEvents({ metrics: [...metrics], ...window }),
-+        Promise.all(batches.map((batch) => usage.listEvents({ metrics: batch, ...window }))),
-         usage
-           .listGauges({ metrics: [...gauges], ...window })
-           .then(scaleGaugeList)
-           .catch(() => null),
-       ])
-       return {
--        events: new Map(events.metrics.map((m) => [m.metric, m.points])),
-+        events: new Map(
-+          events.flatMap((list) => list.metrics).map((m) => [m.metric, m.points]),
-+        ),
-         gauges: new Map((levels?.metrics ?? []).map((m) => [m.metric, m.points])),
-         from: window.startAt,
-         to: window.endAt,
-```
-
-**File**: `apps/console/src/lib/usage/usage-events-common.ts` (modified, +1/-1)
-```diff
-@@ -332,7 +332,7 @@ export async function fetchProjectUsageEventBreakdown(
- }
- 
- /** listEvents accepts at most this many metrics in one request. */
--const USAGE_EVENTS_METRICS_PER_REQUEST = 10
-+export const USAGE_EVENTS_METRICS_PER_REQUEST = 10
+@@ -2,6 +2,7 @@ import { Link } from '@tanstack/react-router'
+ import { Search, X } from 'lucide-react'
+ import { LayoutToggle, LibraryList, Section } from './Page'
+ import { crates, type Index, type LibrarySummary } from '@/lib/docs'
++import { useDebug } from '@/lib/prefs'
+ import { epoch } from '@/lib/time'
  
  /**
-  * One total per metric over the window: listEvents with no interval and no
+@@ -58,7 +59,7 @@ function sorted(libs: LibrarySummary[], sort: Sort): LibrarySummary[] {
+ }
+ 
+ export function Catalog({ index, filters, set }: { index: Index; filters: Filters; set: (patch: Filters) => void }) {
+-  const all = crates(index.libraries)
++  const all = crates(index.libraries, useDebug())
+   const bySlug = new Map(all.map((l) => [l.slug, l]))
+   const term = (filters.q ?? '').trim().toLowerCase()
+   const categoryTitle = new Map(index.categories.map((c) => [c.id, c.title]))
+```
+
+**File**: `apps/utopia/docs/src/components/Debug.tsx` (added, +73/-0)
+```diff
+@@ -0,0 +1,73 @@
++import { Link, getRouteApi } from '@tanstack/react-router'
++import { Bug, X } from 'lucide-react'
++import { useEffect } from 'react'
++import { setDebug, toggleDebug, useDebug } from '@/lib/prefs'
++import { Generated } from './Time'
++
++const root = getRouteApi('__root__')
++
++/** The word that opens and closes the menu, typed anywhere but in a field. */
++const WORD = 'pink'
++
++/** Typing `pink` outside a text field toggles the debug menu. */
++function useWord() {
++  useEffect(() => {
++    let typed = ''
++    const onKey = (e: KeyboardEvent) => {
++      const target = e.target as HTMLElement | null
++      if (e.metaKey || e.ctrlKey || e.altKey || target?.closest('input, textarea, select, [contenteditable="true"]')) return
++      if (e.key.length !== 1) return
++      typed = (typed + e.key.toLowerCase()).slice(-WORD.length)
++      if (typed !== WORD) return
++      typed = ''
++      toggleDebug()
++    }
++    window.addEventListener('keydown', onKey)
++    return () => window.removeEventListener('keydown', onKey)
++  }, [])
++}
++
++/**
++ * The hidden debug menu, in purple like everything only it shows: the crates listed only while it is open
++ * (`debug` in content/categories.json), and where the site's data comes from.
++ */
++export function DebugMenu() {
++  useWord()
++  const open = useDebug()
++  const index = root.useLoaderData()
++  if (!open || !index) return null
++  const hidden = index.libraries.filter((l) => l.debug)
++  return (
++    <aside aria-label="Debug" className="fixed right-4 bottom-4 z-50 grid w-[280px] max-w-[calc(100vw-2rem)] gap-3 border border-debug-line bg-background p-4 text-[12.5px] shadow-lg">
++      <div className="flex items-center justify-between gap-2">
++        <span className="label flex items-center gap-2 text-debug">
++          <Bug className="size-3.5" />
++          Debug
++        </span>
++        <button type="button" onClick={() => setDebug(false)} aria-label="Close the debug menu" className="inline-flex size-6 items-center justify-center text-muted-foreground hover:text-debug">
++          <X className="size-3.5" />
++        </button>
++      </div>
++      <div className="grid gap-1.5">
++        <span className="text-muted-foreground">Listed only while this menu is open:</span>
++        <div className="flex flex-wrap gap-1.5">
++          {hidden.map((l) =>
++            l.rust ? (
++              <Link key={l.slug} to="/$lib" params={{ lib: l.slug }} className="bg-debug-soft px-1.5 py-0.5 font-mono text-[11.5px] text-debug hover:underline">
++                {l.rust.name}
++              </Link>
++            ) : (
++              <span key={l.slug} className="bg-debug-soft px-1.5 py-0.5 font-mono text-[11.5px] text-debug">
++                {l.php?.package ?? l.slug}
++              </span>
++            ),
++          )}
++        </div>
++      </div>
++      <div className="border-t border-border pt-2 font-mono text-[11px] text-muted-foreground">
++        <Generated at={index.generated_at} commit={index.commit} commitDate={index.commit_date} />
++      </div>
++      <span className="font-mono text-[10.5px] text-muted-foreground">Type {WORD} to close.</span>
++    </aside>
++  )
++}
+```
+
+**File**: `apps/utopia/docs/src/components/Factory.tsx` (modified, +6/-2)
+```diff
+@@ -414,12 +414,15 @@ function Furniture({ plan }: { plan: Plan }) {
+ /** The drawing itself: the board and the blocks, with the loop writing their positions straight to the DOM. */
+ const Scene = memo(function Scene({
+   plan,
++  debug,
+   onBlock,
+   onLeave,
+   onOpen,
+   label,
+ }: {
+   plan: Plan
++  /** Crates listed only while the debug menu is open, drawn in its purple. */
++  debug: Set<string>
+   onBlock: (b: Block) => void
+   onLeave: () => void
+   onOpen: (slug: string) => void
+@@ -458,7 +461,7 @@ const Scene = memo(function Scene({
+         </g>
+         <g data-blocks>
+           {drawn.map((b) => (
+-            <g key={b.order} data-block={b.order} className={`blk ${b.shape}`} onPointerEnter={() => onBlock(b)} onClick={() => onOpen(b.slug)}>
++            <g key={b.order} data-block={b.order} className={`blk ${b.shape}${debug.has(b.slug) ? ' debug' : ''}`} onPointerEnter={() => onBlock(b)} onClick={() => onOpen(b.slug)}>
+               <g>
+                 <Faces b={b} />
+               </g>
+@@ -653,6 +656,7 @@ export function Factory({ plan, libraries }: { plan: Plan; libraries: LibrarySum
+   const onOpen = useCallback((slug: string) => navigate({ to: '/$lib', params: { lib: slug } }), [navigate])
+ 
+   const bySlug = useMemo(() => new Map(libraries.map((l) => [l.slug, l])), [libraries])
++  const debug = useMemo(() => new Set(libraries.filter((l) => l.debug).map((l) => l.slug)), [libraries])
+   const uses = useMemo(() => new Map(plan.shared), [plan])
+   const focus = hover?.slug ?? readout.focus
+   const lib = focus ? bySlug.get(focus) : undefined
+@@ -671,7 +675,7 @@ export function Factory({ plan, libraries }: { plan: Plan; libraries: LibrarySum
+ 
+   return (
+     <div ref={host} className="factory relative grid gap-4">
+-      <Scene plan={plan} onBlock={onBlock} onLeave={onLeave} onOpen={onOpen} label={label} />
++      <Scene plan={plan} debug={debug} onBlock={onBlock} onLeave={onLeave} onOpen={onOpen} label={label} />
+ 
+       {/* The readout: what the board is doing, the log of placed blocks, and the block in focus. Under the board on phones, in its top corner wider. */}
+       <div className="pointer-events-none grid w-full max-w-[320px] min-w-0 content-start gap-3 font-mono text-[11px] md:absolute md:top-0 md:left-0">
+```
+
+**File**: `apps/utopia/docs/src/components/Header.tsx` (modified, +3/-1)
+```diff
+@@ -2,6 +2,7 @@ import { Link, getRouteApi, useMatch, useRouterState } from '@tanstack/react-rou
+ import { BookMarked, ChevronDown, Menu as MenuIcon } from 'lucide-react'
+ import { useEffect, useRef, useState } from 'react'
+ import { DiscordMark, GitHubMark, Logo } from './Logo'
++import { useDebug } from '@/lib/prefs'
+ import { item, menuCategories } from './Sidebar'
+ 
+ const root = getRouteApi('__root__')
+@@ -14,6 +15,7 @@ const pressed = 'bg-sidebar-accent/60 text-sidebar-strong'
+ /** The categories, from the header: a panel of the same rows as the drawer's, opened on click. */
+ function CategoriesMenu() {
+   const index = root.useLoaderData()
++  const debug = useDebug()
+   const path = useRouterState({ select: (s) => s.location.pathname })
+   const [open, setOpen] = useState(false)
+   const box = useRef<HTMLDivElement>(null)
+@@ -43,7 +45,7 @@ function CategoriesMenu() {
+       </button>
+       {open ? (
+         <nav id="categories-menu" aria-label="Categories" className="absolute top-full left-0 -mt-px grid w-[260px] gap-px border border-border bg-background p-3">
+-          {menuCategories(index).map(({ category: c, count }) => (
++          {menuCategories(index, debug).map(({ category: c, count }) => (
+             <Link key={c.id} to="/categories/$category" params={{ category: c.id }} className={item}>
+               <span className="truncate">{c.title}</span>
+               <span className="ml-auto font-mono text-[10px] text-muted-foreground tabular-nums">{count}</span>
+```
+
+**File**: `apps/utopia/docs/src/components/Hero.tsx` (modified, +9/-4)
+```diff
+@@ -7,6 +7,7 @@ import { Factory, type Plan } from './Factory'
+ import { shortLines } from './Size'
+ import { Time } from './Time'
+ import { crates, formatCount, type Index } from '@/lib/docs'
++import { useDebug } from '@/lib/prefs'
+ import { epoch } from '@/lib/time'
+ 
+ // The user-agent guide's first example, compiled and run in CI.
+@@ -77,7 +78,7 @@ function Ends({ left, right }: { left: ReactNode; right: ReactNode }) {
+  * (the share documented), their examples (one bar per crate) and their source (code against comments).
+  */
+ function Metrics({ index }: { index: Index }) {
+-  const published = crates(index.libraries)
++  const published = crates(index.libraries, useDebug())
+   const categories = new Set(published.map((l) => l.category)).size
+   const items = published.reduce((n, l) => n + l.counts.items, 0) || 1
+   const documented = published.reduce((n, l) => n + l.counts.documented, 0)
+@@ -86,7 +87,11 @@ function Metrics({ index }: { index: Index }) {
+   const perCrate = published.map((l) => ({ slug: l.slug, title: l.title, examples: l.counts.examples })).sort((a, b) => b.examples - a.examples)
+   const most = perCrate[0]?.examples || 1
+   const guides = published.filter((l) => l.counts.guide).length
+-  const lines = index.size.rust
++  // The shown crates' lines, so the figure counts what the squares do (the debug-only crates too while debug is open).
++  const lines = published.reduce(
++    (t, l) => (l.size.rust ? { total: t.total + l.size.rust.total, code: t.code + l.size.rust.code, comments: t.comments + l.size.rust.comments, blank: t.blank + l.size.rust.blank } : t),
++    { total: 0, code: 0, comments: 0, blank: 0 },
++  )
+   return (
+     <div className="relative mx-auto grid w-full max-w-[1100px] border-y border-foreground bg-background sm:grid-cols-2 lg:grid-cols-4 [&>*]:border-border max-sm:[&>*+*]:border-t sm:max-lg:[&>*:nth-child(n+3)]:border-t sm:[&>*:nth-child(even)]:border-l lg:[&>*+*]:border-l">
+       <Metric
+@@ -103,7 +108,7 @@ function Metrics({ index }: { index: Index }) {
+         drawing={
+           <span className="grid max-w-[260px] grid-cols-[repeat(18,minmax(0,1fr))] gap-[3px]" role="img" aria-label={`${published.length} crates`}>
+             {published.map((l) => (
+-              <span key={l.slug} className="aspect-square bg-rust" title={l.rust?.name ?? l.title} />
++              <span key={l.slug} className={`aspect-square ${l.debug ? 'bg-debug' : 'bg-rust'}`} title={l.rust?.name ?? l.title} />
+             ))}
+           </span>
+         }
+@@ -187,7 +192,7 @@ function Metrics({ index }: { index: Index }) {
+ export function Hero({ index, factory }: { index: Index; factory: Plan | null }) {
+   const start = index.libraries.find((l) => l.slug === 'user-agent' && l.rust)
+   const install = `cargo add ${start?.rust?.name ?? 'utopia-user-agent'}`
+-  const latest = crates(index.libraries).sort((a, b) => epoch(b.released) - epoch(a.released))[0]
++  const latest = crates(index.libraries, useDebug()).sort((a, b) => epoch(b.released) - epoch(a.released))[0]
+   return (
+     <section className="grid grid-cols-[minmax(0,1fr)] gap-20 pt-10 pb-4 sm:pt-16">
+       {/* The opening: one centred column (news, claim, pitch, actions, install), the figures, and the board on the same axis below. */}
+```
+
+---
+
+### Incident Patch 3: `4353f144` (2026-12-16)
+**Commit Message**: fix: preserve omitted project settings and derive search and maps under lock
+
+**File**: `src/Appwrite/Platform/Modules/Databases/Http/Databases/Collections/Update.php` (modified, +18/-18)
+```diff
+@@ -88,19 +88,9 @@ public function action(string $databaseId, string $collectionId, ?string $name,
+             throw new Exception(Exception::DATABASE_NOT_FOUND, params: [$databaseId]);
+         }
+ 
+-        $collection = $dbForProject->getDocument('database_' . $database->getSequence(), $collectionId);
+-        if ($collection->isEmpty()) {
+-            throw new Exception($this->getNotFoundException(), params: [$collectionId]);
+-        }
+-
+-        $searchName = $name ?? $collection->getAttribute('name');
+-        $searchDescription = $description ?? $collection->getAttribute('description', '');
+-
+         // Map aggregate permissions into the multiple permissions they represent.
+         $permissions = Permission::aggregate($permissions);
+ 
+-        // Omitted settings stay out of the update, which keeps the ones the row it locks holds. The ones read above could
+-        // undo another update: bring back removed permissions, turn document security off or re-enable the collection.
+         $updates = \array_filter([
+             'name' => $name ?: null,
+             'description' => $description,
+@@ -109,14 +99,24 @@ public function action(string $databaseId, string $collectionId, ?string $name,
+             'enabled' => $enabled,
+         ], static fn (mixed $value): bool => $value !== null);
+ 
+-        $collection = $dbForProject->updateDocument(
+-            'database_' . $database->getSequence(),
+-            $collectionId,
+-            new Document([
+-                ...$updates,
+-                'search' => \implode(' ', [$collectionId, $searchName, $searchDescription]),
+-            ])
+-        );
++        $collection = $dbForProject->withTransaction(function () use ($dbForProject, $database, $collectionId, $name, $description, $updates): Document {
++            $collection = $dbForProject->getDocument('database_' . $database->getSequence(), $collectionId, forUpdate: true);
++            if ($collection->isEmpty()) {
++                throw new Exception($this->getNotFoundException(), params: [$collectionId]);
++            }
++
++            $searchName = $name ?: $collection->getAttribute('name');
++            $searchDescription = $description ?? $collection->getAttribute('description', '');
++
++            return $dbForProject->updateDocument(
++                'database_' . $database->getSequence(),
++                $collectionId,
++                new Document([
++                    ...$updates,
++                    'search' => \implode(' ', [$collectionId, $searchName, $searchDescription]),
++                ])
++            );
++        });
+ 
+         $dbForDatabases = $getDatabasesDB($database, $collection);
+         $dbForDatabases->updateCollection('database_' . $database->getSequence() . '_collection_' . $collection->getSequence(), new CollectionUpdate(permissions: $permissions, documentSecurity: $documentSecurity));
+```
+
+**File**: `src/Appwrite/Platform/Modules/Databases/Http/Databases/Update.php` (modified, +19/-17)
+```diff
+@@ -70,30 +70,32 @@ public function __construct()
+ 
+     public function action(string $databaseId, ?string $name, ?bool $enabled, ?string $description, UtopiaResponse $response, Database $dbForProject, Event $queueForEvents): void
+     {
+-        $database = $dbForProject->getDocument('databases', $databaseId);
++        $database = $dbForProject->withTransaction(function () use ($dbForProject, $databaseId, $name, $description, $enabled): Document {
++            $database = $dbForProject->getDocument('databases', $databaseId, forUpdate: true);
+ 
+-        if ($database->isEmpty() || $this->isDatabaseTypeMismatch($database)) {
+-            throw new Exception(Exception::DATABASE_NOT_FOUND, params: [$databaseId]);
+-        }
++            if ($database->isEmpty() || $this->isDatabaseTypeMismatch($database)) {
++                throw new Exception(Exception::DATABASE_NOT_FOUND, params: [$databaseId]);
++            }
+ 
+-        $updates = new Document();
++            $updates = new Document();
+ 
+-        if ($name) {
+-            $updates->setAttribute('name', $name);
+-        }
++            if ($name) {
++                $updates->setAttribute('name', $name);
++            }
+ 
+-        if (!\is_null($description)) {
+-            $updates->setAttribute('description', $description);
+-        }
++            if (!\is_null($description)) {
++                $updates->setAttribute('description', $description);
++            }
+ 
+-        if (!\is_null($enabled)) {
+-            $updates->setAttribute('enabled', $enabled);
+-        }
++            if (!\is_null($enabled)) {
++                $updates->setAttribute('enabled', $enabled);
++            }
+ 
+-        $searchName = $name ?? $database->getAttribute('name');
++            $searchName = $name ?: $database->getAttribute('name');
+ 
+-        $database = $dbForProject->updateDocument('databases', $databaseId, $updates
+-            ->setAttribute('search', implode(' ', [$databaseId, $searchName, $description ?? $database->getAttribute('description', '')])));
++            return $dbForProject->updateDocument('databases', $databaseId, $updates
++                ->setAttribute('search', implode(' ', [$databaseId, $searchName, $description ?? $database->getAttribute('description', '')])));
++        });
+ 
+         $queueForEvents
+             ->setParam('databaseId', $database->getId())
+```
+
+**File**: `src/Appwrite/Platform/Modules/Databases/Http/VectorsDB/Collections/Update.php` (modified, +20/-20)
+```diff
+@@ -85,16 +85,9 @@ public function action(string $databaseId, string $collectionId, ?string $name,
+             throw new Exception(Exception::DATABASE_NOT_FOUND);
+         }
+ 
+-        $collection = $dbForProject->getDocument('database_' . $database->getSequence(), $collectionId);
+-        if ($collection->isEmpty()) {
+-            throw new Exception($this->getNotFoundException());
+-        }
+-
+         // Map aggregate permissions into the multiple permissions they represent.
+         $permissions = Permission::aggregate($permissions);
+ 
+-        // Omitted settings stay out of the update, which keeps the ones the row it locks holds. The ones read above could
+-        // undo another update: bring back removed permissions, turn document security off or re-enable the collection.
+         $updates = \array_filter([
+             'name' => $name,
+             'dimension' => $dimensions,
+@@ -104,20 +97,27 @@ public function action(string $databaseId, string $collectionId, ?string $name,
+             'enabled' => $enabled,
+         ], static fn (mixed $value): bool => $value !== null);
+ 
+-        $updated = $dbForProject->updateDocument(
+-            'database_' . $database->getSequence(),
+-            $collectionId,
+-            new Document([
+-                ...$updates,
+-                'search' => \implode(' ', [
+-                    $collectionId,
+-                    $name ?? $collection->getAttribute('name'),
+-                    $description ?? $collection->getAttribute('description', ''),
+-                ]),
+-            ])
+-        );
++        $updated = $dbForProject->withTransaction(function () use ($dbForProject, $database, $collectionId, $name, $description, $updates): Document {
++            $collection = $dbForProject->getDocument('database_' . $database->getSequence(), $collectionId, forUpdate: true);
++            if ($collection->isEmpty()) {
++                throw new Exception($this->getNotFoundException());
++            }
++
++            return $dbForProject->updateDocument(
++                'database_' . $database->getSequence(),
++                $collectionId,
++                new Document([
++                    ...$updates,
++                    'search' => \implode(' ', [
++                        $collectionId,
++                        $name ?? $collection->getAttribute('name'),
++                        $description ?? $collection->getAttribute('description', ''),
++                    ]),
++                ])
++            );
++        });
+ 
+-        $dbForDatabases = $getDatabasesDB($database, $collection);
++        $dbForDatabases = $getDatabasesDB($database, $updated);
+         $dbForDatabases->updateCollection('database_' . $database->getSequence() . '_collection_' . $updated->getSequence(), new CollectionUpdate(permissions: $permissions, documentSecurity: $documentSecurity));
+ 
+         $queueForEvents
+```
+
+**File**: `src/Appwrite/Platform/Modules/Projects/Http/Projects/Auth/MockNumbers/Update.php` (modified, +9/-7)
+```diff
+@@ -49,17 +49,19 @@ public function action(string $projectId, array $numbers, Response $response, Da
+             $uniqueNumbers[$number['phone']] = $number['otp'];
+         }
+ 
+-        $project = $dbForPlatform->getDocument('projects', $projectId);
++        $project = $dbForPlatform->withTransaction(function () use ($dbForPlatform, $projectId, $numbers): Document {
++            $project = $dbForPlatform->getDocument('projects', $projectId, forUpdate: true);
+ 
+-        if ($project->isEmpty()) {
+-            throw new Exception(Exception::PROJECT_NOT_FOUND);
+-        }
++            if ($project->isEmpty()) {
++                throw new Exception(Exception::PROJECT_NOT_FOUND);
++            }
+ 
+-        $auths = $project->getAttribute('auths', []);
++            $auths = $project->getAttribute('auths', []);
+ 
+-        $auths['mockNumbers'] = $numbers;
++            $auths['mockNumbers'] = $numbers;
+ 
+-        $project = $dbForPlatform->updateDocument('projects', $project->getId(), new Document(['auths' => $auths]));
++            return $dbForPlatform->updateDocument('projects', $project->getId(), new Document(['auths' => $auths]));
++        });
+ 
+         $response->dynamic($project, Response::MODEL_PROJECT);
+     }
+```
+
+**File**: `src/Appwrite/Platform/Modules/Projects/Http/Projects/Templates/Email/Delete.php` (modified, +9/-7)
+```diff
+@@ -46,15 +46,17 @@ public function action(string $projectId, string $type, string $locale, Response
+     {
+         $locale = $locale ?: System::getEnv('_APP_LOCALE', 'en');
+ 
+-        $project = $dbForPlatform->getDocument('projects', $projectId);
+-        if ($project->isEmpty()) {
+-            throw new Exception(Exception::PROJECT_NOT_FOUND);
+-        }
++        $dbForPlatform->withTransaction(function () use ($dbForPlatform, $projectId, $type, $locale): Document {
++            $project = $dbForPlatform->getDocument('projects', $projectId, forUpdate: true);
++            if ($project->isEmpty()) {
++                throw new Exception(Exception::PROJECT_NOT_FOUND);
++            }
+ 
+-        $templates = $project->getAttribute('templates', []);
+-        unset($templates['email.' . $type . '-' . $locale]);
++            $templates = $project->getAttribute('templates', []);
++            unset($templates['email.' . $type . '-' . $locale]);
+ 
+-        $project = $dbForPlatform->updateDocument('projects', $project->getId(), new Document(['templates' => $templates]));
++            return $dbForPlatform->updateDocument('projects', $project->getId(), new Document(['templates' => $templates]));
++        });
+ 
+         $response->noContent();
+     }
+```
+
+**File**: `src/Appwrite/Platform/Modules/Projects/Http/Projects/Update.php` (modified, +9/-3)
+```diff
+@@ -3,6 +3,7 @@
+ namespace Appwrite\Platform\Modules\Projects\Http\Projects;
+ 
+ use Appwrite\Extend\Exception;
++use Appwrite\Utopia\Request;
+ use Appwrite\Utopia\Response;
+ use Utopia\Database\Database;
+ use Utopia\Database\Document;
+@@ -41,21 +42,21 @@ public function __construct()
+             ->param('legalCity', '', new Text(256), 'Project legal city. Max length: 256 chars.', true)
+             ->param('legalAddress', '', new Text(256), 'Project legal address. Max length: 256 chars.', true)
+             ->param('legalTaxId', '', new Text(256), 'Project legal tax ID. Max length: 256 chars.', true)
++            ->inject('request')
+             ->inject('response')
+             ->inject('dbForPlatform')
+             ->callback($this->action(...));
+     }
+ 
+-    public function action(string $projectId, string $name, string $description, string $logo, string $url, string $legalName, string $legalCountry, string $legalState, string $legalCity, string $legalAddress, string $legalTaxId, Response $response, Database $dbForPlatform)
++    public function action(string $projectId, string $name, string $description, string $logo, string $url, string $legalName, string $legalCountry, string $legalState, string $legalCity, string $legalAddress, string $legalTaxId, Request $request, Response $response, Database $dbForPlatform)
+     {
+         $project = $dbForPlatform->getDocument('projects', $projectId);
+ 
+         if ($project->isEmpty()) {
+             throw new Exception(Exception::PROJECT_NOT_FOUND);
+         }
+ 
+-        $project = $dbForPlatform->updateDocument('projects', $project->getId(), new Document([
+-            'name' => $name,
++        $optional = \array_intersect_key([
+             'description' => $description,
+             'logo' => $logo,
+             'url' => $url,
+@@ -65,6 +66,11 @@ public function action(string $projectId, string $name, string $description, str
+             'legalCity' => $legalCity,
+             'legalAddress' => $legalAddress,
+             'legalTaxId' => $legalTaxId,
++        ], $request->getParams());
++
++        $project = $dbForPlatform->updateDocument('projects', $project->getId(), new Document([
++            ...$optional,
++            'name' => $name,
+             'search' => implode(' ', [$projectId, $name]),
+         ]));
+         $dbForPlatform->purgeCachedDocument('projects', $project->getId());
+```
+
+**File**: `src/Appwrite/Platform/Modules/Storage/Http/Buckets/Update.php` (modified, +13/-13)
+```diff
+@@ -99,17 +99,9 @@ public function action(
+         Database $dbForProject,
+         Event $queueForEvents
+     ) {
+-        $bucket = $dbForProject->getDocument('buckets', $bucketId);
+-
+-        if ($bucket->isEmpty()) {
+-            throw new Exception(Exception::STORAGE_BUCKET_NOT_FOUND);
+-        }
+-
+         // Map aggregate permissions into the multiple permissions they represent.
+         $permissions = Permission::aggregate($permissions);
+ 
+-        // Omitted settings stay out of the update, which keeps the ones the row it locks holds. The ones read above could
+-        // undo another update: bring back removed permissions, turn file security off or re-enable the bucket.
+         $updates = \array_filter([
+             '$permissions' => $permissions,
+             'fileSecurity' => $fileSecurity,
+@@ -124,11 +116,19 @@ public function action(
+             'stripMetadata' => $stripMetadata,
+         ], static fn (mixed $value): bool => $value !== null);
+ 
+-        $bucket = $dbForProject->updateDocument('buckets', $bucket->getId(), new Document([
+-            ...$updates,
+-            'name' => $name,
+-            'search' => implode(' ', [$bucket->getId(), $name, $description ?? $bucket->getAttribute('description', '')]),
+-        ]));
++        $bucket = $dbForProject->withTransaction(function () use ($dbForProject, $bucketId, $name, $description, $updates): Document {
++            $bucket = $dbForProject->getDocument('buckets', $bucketId, forUpdate: true);
++
++            if ($bucket->isEmpty()) {
++                throw new Exception(Exception::STORAGE_BUCKET_NOT_FOUND);
++            }
++
++            return $dbForProject->updateDocument('buckets', $bucket->getId(), new Document([
++                ...$updates,
++                'name' => $name,
++                'search' => implode(' ', [$bucket->getId(), $name, $description ?? $bucket->getAttribute('description', '')]),
++            ]));
++        });
+ 
+         $dbForProject->updateCollection('bucket_' . $bucket->getSequence(), new CollectionUpdate(permissions: $permissions, documentSecurity: $fileSecurity));
+ 
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #17047** (2026-12-13): chore(deps): drop unused and test-only service dependencies (@ChiragAgg5k)
-- **PR #17046** (2026-12-13): chore(storage): retire the rkyv getFile archive pilot (@ChiragAgg5k)
-- **PR #17044** (2026-12-13): feat(databases): serve row GET within a transaction from Rust (@ChiragAgg5k)
-- **PR #17043** (2026-12-13): Keep document cache fields inline during reads (@ChiragAgg5k)
-- **PR #17042** (closed): feat(console): A/B test the homepage hero title (@eldadfux)
-- **PR #17041** (2026-12-12): Avoid a second header lookup on insert (@ChiragAgg5k)
+- **PR #17275** (2026-12-16): feat(rust): allow disabling in-process L1 decoded and model caches (@loks0n)
+- **PR #17273** (2026-12-16): fix(deps): update symfony/http-client and symfony/serializer for new advisories (@ChiragAgg5k)
+- **PR #17266** (2026-12-16): Preserve concurrent changes on partial updates and recheck users on credential writes (@ChiragAgg5k)
+- **PR #17265** (2026-12-16): fix(console): self-hosted role and blocked copy, install tracking on phones (@HarshMN2345)
+- **PR #17264** (2026-12-16): test(domains): drop the always-true Verification type assertion (@HarshMN2345)
+- **PR #17263** (2026-12-16): fix(messaging): report Telnyx's error detail on failed sends (@HarshMN2345)
 
 ---
 
@@ -2610,33 +2919,60 @@ Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. console): rename Cursor to Grok Build across Console and docs
+## X. cache): recheck enabled flag under lock before inserting decoded payloads
 
 **RULE**:
-When implementing operations in `apps/console/e2e/console.mocked.onboarding.spec.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in appwrite/appwrite. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/utopia/cache/src/decoded.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in appwrite/appwrite. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c356dd39`: console): rename Cursor to Grok Build across Console and docs. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f74373ed`: cache): recheck enabled flag under lock before inserting decoded payloads. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `apps/console/e2e/console.mocked.onboarding.spec.ts`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/utopia/cache/src/decoded.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-    .getByRole('radio', {
-      name: 'Coding agent (Claude Code, Codex, Grok Build)',
-    })
+    ENABLED.store(enabled, Ordering::Release);
+    if !ENABLED.load(Ordering::Acquire) || payload.len() > LARGE_PAYLOAD {
+    if !ENABLED.load(Ordering::Acquire) {
+        return Ok(value);
+    }
+    if !ENABLED.load(Ordering::Acquire) {
+        return;
+    }
+    if !ENABLED.load(Ordering::Acquire) {
+        return;
+    }
+
+        // An in-flight decode that finishes after `set_enabled(false)` must not repopulate the cache.
+        let in_flight_small = encoded(&document("in-flight-small", 3));
+        let in_flight_large = encoded(&document("in-flight-large", PAYLOAD));
+        decoded(&in_flight_small, |b| {
+            set_enabled(false);
+            unserialize(b)
+        })
+        .unwrap();
+        assert_eq!(kept(), (0, 0));
+
+        set_enabled(true);
+        decoded(&in_flight_large, |b| {
+            set_enabled(false);
+            unserialize(b)
+        })
+        .unwrap();
+        assert_eq!(kept_large(), (0, 0));
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-    .getByRole('radio', { name: 'Coding agent (Claude Code, Cursor, Codex)' })
+    ENABLED.store(enabled, Ordering::Relaxed);
+    if !ENABLED.load(Ordering::Relaxed) || payload.len() > LARGE_PAYLOAD {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c356dd39` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f74373ed` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

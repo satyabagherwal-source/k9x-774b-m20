@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-16T11:39:37.141Z",
+  "updated_at": "2026-12-16T12:05:04.500Z",
   "stats": {
-    "total_discovered": 19272,
+    "total_discovered": 19273,
     "approved_pending_harvest": 18329,
     "harvested_count": 0,
-    "rejected_count": 943,
+    "rejected_count": 944,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 18289,
+      "COMMUNITY_AND_EXPERT": 18290,
       "OFFICIAL_DOCUMENTATION": 560,
       "STANDARDS_AND_SPECIFICATIONS": 238,
       "ENGINEERING_BLOGS": 11,
@@ -417413,6 +417413,21 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/defguard-defguard-learnings.md",
         "fileName": "defguard-defguard-learnings.md"
+      }
+    },
+    "SRC-DB57017D9C14": {
+      "id": "SRC-DB57017D9C14",
+      "url": "http://localhost:3200/",
+      "title": "http://localhost:3200/",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-16T12:05:04.500Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/appwrite-appwrite-learnings.md",
+        "fileName": "appwrite-appwrite-learnings.md"
       }
     }
   }

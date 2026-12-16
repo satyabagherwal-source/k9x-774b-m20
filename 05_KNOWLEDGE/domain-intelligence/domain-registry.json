@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-16T11:39:37.680Z",
-  "total_records": 4211,
+  "last_updated": "2026-12-16T12:05:05.621Z",
+  "total_records": 4216,
   "domains": {
     "A": {
       "total": 45,
@@ -1522,7 +1522,7 @@
       ]
     },
     "F": {
-      "total": 189,
+      "total": 191,
       "record_ids": [
         "DOM-F-C060CCE1",
         "DOM-F-83D565C2",
@@ -1712,7 +1712,9 @@
         "domain_intelligence-design-intelligence-meshery-meshery-learnings-core-invariants",
         "DOM-F-11F41C79",
         "DOM-F-66DD749B",
-        "DOM-F-6EBD3308"
+        "DOM-F-6EBD3308",
+        "domain_intelligence-design-intelligence-huggingfacebio-carbon-x-core-invariants",
+        "domain_intelligence-design-intelligence-hf-huggingfacebio-carbon-x-learnings-core-invariants"
       ]
     },
     "G": {
@@ -2376,7 +2378,7 @@
       ]
     },
     "H": {
-      "total": 1129,
+      "total": 1130,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -3506,11 +3508,12 @@
         "DOM-H-A096FC65",
         "domain_intelligence-technical-construction-intelligence-orcarouter-deepseek-v4-1-flash-1017-ablitera",
         "DOM-H-D2269B52",
-        "domain_intelligence-technical-construction-intelligence-hf-orcarouter-deepseek-v4-1-flash-1017-ablit"
+        "domain_intelligence-technical-construction-intelligence-hf-orcarouter-deepseek-v4-1-flash-1017-ablit",
+        "DOM-H-08E68D28"
       ]
     },
     "I": {
-      "total": 244,
+      "total": 246,
       "record_ids": [
         "DOM-I-16F011E5",
         "DOM-I-BF0A22A6",
@@ -3755,7 +3758,9 @@
         "domain_intelligence-content-information-intelligence-crazycodeboy-react-native-splash-screen-learnin",
         "domain_intelligence-content-information-intelligence-shayanabbas1-dbdelve-core-invariants",
         "domain_intelligence-content-information-intelligence-shayanabbas1-dbdelve-learnings-core-invariants",
-        "DOM-I-9B1322C6"
+        "DOM-I-9B1322C6",
+        "domain_intelligence-content-information-intelligence-appwrite-appwrite-core-invariants",
+        "domain_intelligence-content-information-intelligence-appwrite-appwrite-learnings-core-invariants"
       ]
     },
     "J": {
@@ -26505,8 +26510,8 @@
       "title": "Technical Construction Intelligence: gravitl/netmaker Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-gravitl-netmaker-technical-construction-intelligence-gravitl-netmaker-core-invar.md",
       "repository": "gravitl/netmaker",
-      "content_hash": "13f18ee17aa8581c797ceeaed1b59fa897836578985b3ba0de012371332cdad4",
-      "created_at": "2026-12-14T10:04:41.068Z"
+      "content_hash": "c73a5528173cdd1cab483f2a4ca151cf8acbcba8bb6f37478ea5329dbb77c7f8",
+      "created_at": "2026-12-16T12:03:32.120Z"
     },
     "domain_intelligence-research-knowledge-intelligence-lxml-lxml-learnings-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-lxml-lxml-learnings-core-invariants",
@@ -31908,8 +31913,8 @@
       "title": "Design Intelligence: unhappychoice/gitlogue Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-unhappychoice-gitlogue-design-intelligence-unhappychoice-gitlogue-core-invariant.md",
       "repository": "unhappychoice/gitlogue",
-      "content_hash": "eec47832f451aed49bbb8ab60378fdff473a481b0144d5a2e799c38cfed91784",
-      "created_at": "2026-12-11T17:01:08.695Z"
+      "content_hash": "1848bf811e2878063cd7d8e3ac8b05f54f2b75634f41fd02808248bdd649a269",
+      "created_at": "2026-12-16T12:03:22.469Z"
     },
     "domain_intelligence-design-intelligence-unhappychoice-gitlogue-learnings-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-unhappychoice-gitlogue-learnings-core-invariants",
@@ -31917,8 +31922,8 @@
       "title": "Design Intelligence: unhappychoice-gitlogue-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-unhappychoice-gitlogue-learnings-design-intelligence-unhappychoice-gitlogue-lear.md",
       "repository": "unhappychoice-gitlogue-learnings",
-      "content_hash": "b605f972fdc50282fab63e11af2422c28b9d7ffe0c65e153ea820bd217775205",
-      "created_at": "2026-12-11T17:01:28.267Z"
+      "content_hash": "e1c9ee645a99ad5261e7703cf30370b6e47db40e4fad3d0566e8d79cf26f955d",
+      "created_at": "2026-12-16T12:04:23.860Z"
     },
     "domain_intelligence-technical-construction-intelligence-spartan-ng-spartan-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-spartan-ng-spartan-core-invariants",
@@ -75103,6 +75108,76 @@
       "confidence": 0.6,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-16T11:39:36.427Z"
+    },
+    "domain_intelligence-content-information-intelligence-appwrite-appwrite-core-invariants": {
+      "record_id": "domain_intelligence-content-information-intelligence-appwrite-appwrite-core-invariants",
+      "domain_letter": "I",
+      "title": "Content & Information Intelligence: appwrite/appwrite Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-appwrite-appwrite-content-information-intelligence-appwrite-appwrite-core-invari.md",
+      "repository": "appwrite/appwrite",
+      "content_hash": "6da7e885952be55018076d32f02ea5741875b47d4dd9b74009d380e74623bbac",
+      "created_at": "2026-12-16T12:03:28.351Z"
+    },
+    "domain_intelligence-design-intelligence-huggingfacebio-carbon-x-core-invariants": {
+      "record_id": "domain_intelligence-design-intelligence-huggingfacebio-carbon-x-core-invariants",
+      "domain_letter": "F",
+      "title": "Design Intelligence: HuggingFaceBio/Carbon-X Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-hf-huggingfacebio-carbon-x-design-intelligence-huggingfacebio-carbon-x-core-inva.md",
+      "repository": "HuggingFaceBio/Carbon-X",
+      "content_hash": "31bc1169389e771bdfac35d00c2bd342df44b5fce96bee665bd5812c25bf6eab",
+      "created_at": "2026-12-16T12:04:18.194Z"
+    },
+    "DOM-H-08E68D28": {
+      "record_id": "DOM-H-08E68D28",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [],
+      "title": "KV Cache Allocation Starvation on Extended Window Inference (BUG-CRBN-02)",
+      "content": "Pre-training configs must be explicitly sanitized upon export to prevent training memory optimization flags from disabling production inference accelerators.",
+      "content_hash": "9ec43477b77e666425c1b652602026967d9991eeec0e8315d9a9f2fb466854d2",
+      "summary": "Checkpoint export inherited training configuration where activation checkpointing and `use_cache=False` are mandatory to prevent memory exha -> Pre-training configs must be explicitly sanitized upon export to prevent training memory optimization flags from disabling production infere",
+      "provenance": {
+        "source_uri": "project://hf-huggingfacebio-carbon-x/hf-huggingfacebio-carbon-x-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-16T12:04:24.468Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-huggingfacebio-carbon-x)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "`config.json` line: `\"use_cache\": false`."
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-16T12:05:01.197Z"
+    },
+    "domain_intelligence-design-intelligence-hf-huggingfacebio-carbon-x-learnings-core-invariants": {
+      "record_id": "domain_intelligence-design-intelligence-hf-huggingfacebio-carbon-x-learnings-core-invariants",
+      "domain_letter": "F",
+      "title": "Design Intelligence: hf-huggingfacebio-carbon-x-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-hf-huggingfacebio-carbon-x-learnings-design-intelligence-hf-huggingfacebio-carbo.md",
+      "repository": "hf-huggingfacebio-carbon-x-learnings",
+      "content_hash": "a13488f64342d8cda36fb5a0229abcf98502967527e2efd6a445e8035d3d9d16",
+      "created_at": "2026-12-16T12:05:03.250Z"
+    },
+    "domain_intelligence-content-information-intelligence-appwrite-appwrite-learnings-core-invariants": {
+      "record_id": "domain_intelligence-content-information-intelligence-appwrite-appwrite-learnings-core-invariants",
+      "domain_letter": "I",
+      "title": "Content & Information Intelligence: appwrite-appwrite-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-appwrite-appwrite-learnings-content-information-intelligence-appwrite-appwrite-l.md",
+      "repository": "appwrite-appwrite-learnings",
+      "content_hash": "47cb6724e7732857b9b48442d4700aa5d98d49df1ab9da29ab76d9c5e54f0d7d",
+      "created_at": "2026-12-16T12:05:05.621Z"
     }
   }
 }

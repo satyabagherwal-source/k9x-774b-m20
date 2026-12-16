@@ -21,8 +21,8 @@
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-16T10:43:27.730Z",
-    "lastVerified": "2026-12-16T10:43:27.730Z",
+    "lastChecked": "2026-12-16T12:03:29.384Z",
+    "lastVerified": "2026-12-16T12:03:29.384Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-16T11:38:29.906Z",
-    "lastVerified": "2026-12-16T11:38:29.906Z",
+    "lastChecked": "2026-12-16T12:04:22.061Z",
+    "lastVerified": "2026-12-16T12:04:22.061Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -105,22 +105,21 @@
     "lastVerified": "2026-12-15T08:17:53.335Z"
   },
   "gravitl-netmaker": {
-    "name": "netmaker",
+    "name": "gravitl/netmaker",
     "officialUrl": "https://github.com/gravitl/netmaker",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-16T04:28:28.779Z",
-    "lastVerified": "2026-12-16T04:28:28.779Z",
+    "lastChecked": "2026-12-16T12:03:29.360Z",
+    "lastVerified": "2026-12-16T12:03:29.360Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-gravitl-netmaker",
-    "contentHash": "ec733c12f4e6cfd3cf3ca124dff7e0b72ff26617d6d43dbcd4cf1be27671a417",
+    "contentHash": "e7a512977b62b8e5291f81a4140f1fb68912503fa41a78632a5bba13a6646284",
     "promotedRulesCount": 1,
-    "recentFixesCount": 1,
+    "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "2912f3f0"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "mintplex-labs-anything-llm": {
     "name": "Mintplex-Labs/anything-llm",
@@ -447,14 +446,14 @@
     "officialUrl": "https://github.com/appwrite/appwrite",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-13T07:33:21.836Z",
-    "lastVerified": "2026-12-13T07:33:21.836Z",
+    "lastChecked": "2026-12-16T12:03:25.679Z",
+    "lastVerified": "2026-12-16T12:03:25.679Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-appwrite-appwrite",
-    "contentHash": "1572d338d9d6d7806f0877cb92d2f1c88ba035bf3916c66eb069056da38c830e",
+    "contentHash": "1283f1983ca4c67edb5627f966b2df1cfdcb946d9d95c91476bf418e8e2c39e9",
     "promotedRulesCount": 1,
-    "recentFixesCount": 10,
+    "recentFixesCount": 17,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -1820,11 +1819,21 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "unhappychoice-gitlogue": {
-    "name": "gitlogue",
+    "name": "unhappychoice/gitlogue",
     "officialUrl": "https://github.com/unhappychoice/gitlogue",
-    "lastChecked": "2026-12-14T22:55:50.165Z",
-    "revisionIdentifier": "d59f31bb",
-    "lastVerified": "2026-12-14T22:55:50.165Z"
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-16T12:03:20.201Z",
+    "lastVerified": "2026-12-16T12:03:20.201Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-unhappychoice-gitlogue",
+    "contentHash": "ab81302d722523622c2e1635ab4c16908766f56aeff1f76671db2e4244b40ac5",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 1,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "hf-apple-lensvlm-9b": {
     "name": "apple/LensVLM-9B",
@@ -5641,12 +5650,12 @@
     "revisionIdentifier": "91e819b7"
   },
   "citusdata-citus": {
-    "name": "citusdata/citus",
+    "name": "citus",
     "officialUrl": "https://github.com/citusdata/citus",
     "sourceType": "github",
     "technology": "C",
-    "lastChecked": "2026-12-15T05:38:10.456Z",
-    "lastVerified": "2026-12-15T05:38:10.456Z",
+    "lastChecked": "2026-12-16T12:03:26.746Z",
+    "lastVerified": "2026-12-16T12:03:26.746Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-citusdata-citus",
@@ -5655,7 +5664,8 @@
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "bc21072c"
   },
   "yvgude-lean-ctx": {
     "name": "yvgude/lean-ctx",
@@ -6978,9 +6988,9 @@
   "aquasecurity-trivy-operator": {
     "name": "trivy-operator",
     "officialUrl": "https://github.com/aquasecurity/trivy-operator",
-    "lastChecked": "2026-12-15T07:49:03.596Z",
+    "lastChecked": "2026-12-16T12:03:21.691Z",
     "revisionIdentifier": "afd392c9",
-    "lastVerified": "2026-12-15T07:49:03.596Z"
+    "lastVerified": "2026-12-16T12:03:21.691Z"
   },
   "open-source-legal-opencontracts": {
     "name": "OpenContracts",
@@ -12504,6 +12514,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-orcarouter-deepseek-v4-1-flash-1017-abliterated-gguf",
     "contentHash": "bc0ce822890ce76478fadd6125462ea2c7a6471ce1f764d939670e919b65f106",
+    "promotedRulesCount": 3,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-huggingfacebio-carbon-x": {
+    "name": "HuggingFaceBio/Carbon-X",
+    "officialUrl": "https://huggingface.co/HuggingFaceBio/Carbon-X",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-16T12:03:17.176Z",
+    "lastVerified": "2026-12-16T12:03:17.176Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-huggingfacebio-carbon-x",
+    "contentHash": "632f562b7a56e7f329243e04db53aff2ec87ad2ef5c57f14cc140f497946b9e3",
     "promotedRulesCount": 3,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

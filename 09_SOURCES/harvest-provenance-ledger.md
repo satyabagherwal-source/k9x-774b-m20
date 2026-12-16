@@ -19443,3 +19443,8 @@ Every entry in this ledger must capture:
 | `learn-github-metalbear-co-mirrord` | `https://github.com/metalbear-co/mirrord` | `03e8ae34` | Multi-dimensional audit evidence | 2026-12-16T11:38:25.595Z |
 | `learn-dom-h-d2269b52` | `project://hf-orcarouter-deepseek-v4.1-flash-1017-abliterated-gguf` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-orcarouter-deepseek-v4.1-flash-1017-abliterated-gguf-learnings.md` | 2026-12-16T11:38:58.754Z |
 | `learn-dom-d-f801af96` | `project://defguard-defguard` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/defguard-defguard-learnings.md` | 2026-12-16T11:39:36.474Z |
+| `learn-github-unhappychoice-gitlogue` | `https://github.com/unhappychoice/gitlogue` | `2f49493f` | Multi-dimensional audit evidence | 2026-12-16T12:03:21.618Z |
+| `learn-github-appwrite-appwrite` | `https://github.com/appwrite/appwrite` | `6c675e0d` | Multi-dimensional audit evidence | 2026-12-16T12:03:27.467Z |
+| `learn-github-gravitl-netmaker` | `https://github.com/gravitl/netmaker` | `ed8627d1` | Multi-dimensional audit evidence | 2026-12-16T12:03:31.269Z |
+| `learn-huggingface-huggingfacebio-carbon-x` | `https://huggingface.co/HuggingFaceBio/Carbon-X` | `hf-hugging` | Multi-dimensional audit evidence | 2026-12-16T12:04:17.350Z |
+| `learn-dom-h-08e68d28` | `project://hf-huggingfacebio-carbon-x` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-huggingfacebio-carbon-x-learnings.md` | 2026-12-16T12:05:01.296Z |

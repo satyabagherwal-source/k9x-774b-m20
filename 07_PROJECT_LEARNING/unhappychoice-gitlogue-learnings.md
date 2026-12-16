@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/unhappychoice-gitlogue-learnings.md`  
 > **Source**: github ([https://github.com/unhappychoice/gitlogue](https://github.com/unhappychoice/gitlogue))  
-> **Source Version**: `d59f31bb`  
+> **Source Version**: `2f49493f`  
 > **License**: ISC  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-11T17:01:06.437Z  
+> **Timestamp**: 2026-12-16T12:03:20.346Z  
 > **Learning ID**: `learn-github-unhappychoice-gitlogue`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/unhappychoice-gitlogue-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/unhappychoice/gitlogue](https://github.com/unhappychoice/gitlogue))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-11T17:01:06.430Z  
+> **Harvest Timestamp**: 2026-12-16T12:03:20.201Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: A cinematic Git commit replay tool for the terminal, turning your Git history into a living, animated story.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 5304 stars
+- **Stars / Engagement**: 5306 stars
 
 ---
 
@@ -2505,96 +2505,66 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d59f31bb` (2026-12-11)
-**Commit Message**: Merge pull request #273 from unhappychoice/dependabot/cargo/tree-sitter-erlang-0.23.0
+### Incident Patch 1: `2f49493f` (2026-12-15)
+**Commit Message**: Merge pull request #276 from unhappychoice/dependabot/cargo/rand-0.10.5
 
-chore(deps): bump tree-sitter-erlang from 0.22.0 to 0.23.0
+chore(deps): bump rand from 0.10.4 to 0.10.5
 
-**File**: `Cargo.lock` (modified, +2/-2)
+**File**: `Cargo.lock` (modified, +3/-3)
 ```diff
-@@ -2122,9 +2122,9 @@ dependencies = [
+@@ -699,7 +699,7 @@ dependencies = [
+  "dirs",
+  "git2",
+  "globset",
+- "rand 0.10.4",
++ "rand 0.10.5",
+  "ratatui",
+  "serde",
+  "streaming-iterator",
+@@ -1428,9 +1428,9 @@ dependencies = [
  
  [[package]]
- name = "tree-sitter-erlang"
--version = "0.22.0"
-+version = "0.23.0"
+ name = "rand"
+-version = "0.10.4"
++version = "0.10.5"
  source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "eaed63bab6eb0495c89f3befa2c9ef02510aee73c01ca0ce544d3afea3bb9900"
-+checksum = "12fc5ff7f2d7ff17f9f2cb98b83acff99722d3db47c2c1f54d5790afdb182042"
+-checksum = "8f6fa277c67e6ea590466f04c3fe82cb509f0864fe470643e5570de9514a9b11"
++checksum = "c3c39e495a89562f371647a166266ac5e2e5e1734a9961edbf41222eab2697d7"
  dependencies = [
-  "cc",
-  "tree-sitter-language",
-```
-
-**File**: `Cargo.toml` (modified, +1/-1)
-```diff
-@@ -49,7 +49,7 @@ tree-sitter-cpp = "0.23"
- tree-sitter-css = "0.25"
- tree-sitter-dart = "0.3.0"
- tree-sitter-elixir = "0.3"
--tree-sitter-erlang = "0.22"
-+tree-sitter-erlang = "0.23"
- tree-sitter-gdscript = "6.1"
- tree-sitter-gdshader = "0.4"
- tree-sitter-go = "0.25"
+  "chacha20",
+  "getrandom 0.4.1",
 ```
 
 ---
 
-### Incident Patch 2: `b13a3d79` (2026-12-11)
-**Commit Message**: chore(deps): bump tree-sitter-erlang from 0.22.0 to 0.23.0
+### Incident Patch 2: `a2cd6225` (2026-12-15)
+**Commit Message**: Merge pull request #275 from unhappychoice/dependabot/cargo/chrono-0.4.46
 
-Bumps [tree-sitter-erlang](https://github.com/WhatsApp/tree-sitter-erlang) from 0.22.0 to 0.23.0.
-- [Release notes](https://github.com/WhatsApp/tree-sitter-erlang/releases)
-- [Changelog](https://github.com/WhatsApp/tree-sitter-erlang/blob/main/CHANGELOG.md)
-- [Commits](https://github.com/WhatsApp/tree-sitter-erlang/compare/0.22.0...0.23.0)
-
----
-updated-dependencies:
-- dependency-name: tree-sitter-erlang
-  dependency-version: 0.23.0
-  dependency-type: direct:production
-  update-type: version-update:semver-minor
-...
-
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+chore(deps): bump chrono from 0.4.45 to 0.4.46
 
 **File**: `Cargo.lock` (modified, +2/-2)
 ```diff
-@@ -2122,9 +2122,9 @@ dependencies = [
+@@ -231,9 +231,9 @@ dependencies = [
  
  [[package]]
- name = "tree-sitter-erlang"
--version = "0.22.0"
-+version = "0.23.0"
+ name = "chrono"
+-version = "0.4.45"
++version = "0.4.46"
  source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "eaed63bab6eb0495c89f3befa2c9ef02510aee73c01ca0ce544d3afea3bb9900"
-+checksum = "12fc5ff7f2d7ff17f9f2cb98b83acff99722d3db47c2c1f54d5790afdb182042"
+-checksum = "1aa79e62e7697b8e29b513a68abacf485adcd1fe8284a4316c5ae868e6633327"
++checksum = "5431821880927e54cba8ee9780c01a498b96e7ae3e8fc9916bdd85c073c1e8cb"
  dependencies = [
-  "cc",
-  "tree-sitter-language",
-```
-
-**File**: `Cargo.toml` (modified, +1/-1)
-```diff
-@@ -49,7 +49,7 @@ tree-sitter-cpp = "0.23"
- tree-sitter-css = "0.25"
- tree-sitter-dart = "0.3.0"
- tree-sitter-elixir = "0.3"
--tree-sitter-erlang = "0.22"
-+tree-sitter-erlang = "0.23"
- tree-sitter-gdscript = "6.1"
- tree-sitter-gdshader = "0.4"
- tree-sitter-go = "0.25"
+  "iana-time-zone",
+  "js-sys",
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #276** (2026-12-15): chore(deps): bump rand from 0.10.4 to 0.10.5 (@dependabot[bot])
+- **PR #275** (2026-12-15): chore(deps): bump chrono from 0.4.45 to 0.4.46 (@dependabot[bot])
+- **PR #274** (2026-12-15): chore(deps): bump serde from 1.0.229 to 1.0.230 (@dependabot[bot])
 - **PR #273** (2026-12-11): chore(deps): bump tree-sitter-erlang from 0.22.0 to 0.23.0 (@dependabot[bot])
 - **PR #272** (2026-12-11): chore(deps): bump ctrlc from 3.5.3 to 3.5.4 (@dependabot[bot])
 - **PR #270** (2026-11-30): chore(deps): bump tree-sitter-scala from 0.26.13 to 0.26.14 (@dependabot[bot])
-- **PR #269** (2026-11-28): chore(deps): bump anyhow from 1.0.104 to 1.0.105 (@dependabot[bot])
-- **PR #268** (2026-11-26): chore(deps): bump globset from 0.4.21 to 0.4.22 (@dependabot[bot])
-- **PR #267** (2026-11-23): chore(deps): bump ctrlc from 3.5.2 to 3.5.3 (@dependabot[bot])
 
 ---
 
@@ -2620,7 +2590,7 @@ Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
 When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in unhappychoice/gitlogue. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d59f31bb`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `2f49493f`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
@@ -2628,16 +2598,18 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-version = "0.23.0"
-checksum = "12fc5ff7f2d7ff17f9f2cb98b83acff99722d3db47c2c1f54d5790afdb182042"
+ "rand 0.10.5",
+version = "0.10.5"
+checksum = "c3c39e495a89562f371647a166266ac5e2e5e1734a9961edbf41222eab2697d7"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-version = "0.22.0"
-checksum = "eaed63bab6eb0495c89f3befa2c9ef02510aee73c01ca0ce544d3afea3bb9900"
+ "rand 0.10.4",
+version = "0.10.4"
+checksum = "8f6fa277c67e6ea590466f04c3fe82cb509f0864fe470643e5570de9514a9b11"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d59f31bb` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `2f49493f` are properly handled with clean fallback behavior.

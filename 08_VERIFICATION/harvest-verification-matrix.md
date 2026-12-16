@@ -19410,3 +19410,8 @@
 | `CYCLE-20261216-4987` | `2026-12-16T11:38:25.591Z` | `metalbear-co/mirrord` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14405, Rule 14406, Rule 14407` | Yes (`3bc36113...`) |
 | `CYCLE-2026-12-16-PROJ-EVOLVE` | `2026-12-16T11:38:58.754Z` | `hf-orcarouter-deepseek-v4.1-flash-1017-abliterated-gguf` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-D2269B52` [Domain H] | Yes (`0cfcb445...`) |
 | `CYCLE-2026-12-16-PROJ-EVOLVE` | `2026-12-16T11:39:36.474Z` | `defguard-defguard` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-F801AF96` [Domain D] | Yes (`3eff6be2...`) |
+| `CYCLE-20261216-0BKC` | `2026-12-16T12:03:21.612Z` | `unhappychoice/gitlogue` | Commit diff / Patch analysis | `VERIFIED` | `Rule 8012` | Yes (`ab81302d...`) |
+| `CYCLE-20261216-0G2U` | `2026-12-16T12:03:27.462Z` | `appwrite/appwrite` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14408` | Yes (`1283f198...`) |
+| `CYCLE-20261216-0J0G` | `2026-12-16T12:03:31.264Z` | `gravitl/netmaker` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14409` | Yes (`e7a51297...`) |
+| `CYCLE-20261216-1IKG` | `2026-12-16T12:04:17.344Z` | `HuggingFaceBio/Carbon-X` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14410, Rule 14411, Rule 14412` | Yes (`632f562b...`) |
+| `CYCLE-2026-12-16-PROJ-EVOLVE` | `2026-12-16T12:05:01.296Z` | `hf-huggingfacebio-carbon-x` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-08E68D28` [Domain H] | Yes (`9ec43477...`) |

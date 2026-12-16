@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-16T11:38:25.603Z",
+  "last_updated": "2026-12-16T12:04:17.361Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -4731,14 +4731,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-unhappychoice-gitlogue",
-      "content_hash": "2040242416be11298891864c2e1f479bfc6da040c773c99b0747abcf554fc966",
-      "verified_at": "2026-12-11T17:01:07.868Z",
+      "content_hash": "ab81302d722523622c2e1635ab4c16908766f56aeff1f76671db2e4244b40ac5",
+      "verified_at": "2026-12-16T12:03:21.628Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-11T17:01:07.868Z"
+      "last_updated": "2026-12-16T12:03:21.628Z"
     },
     "FaridSafi/react-native-gifted-chat": {
       "repository": "FaridSafi/react-native-gifted-chat",
@@ -5676,14 +5676,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-gravitl-netmaker",
-      "content_hash": "ec733c12f4e6cfd3cf3ca124dff7e0b72ff26617d6d43dbcd4cf1be27671a417",
-      "verified_at": "2026-12-15T15:20:51.130Z",
+      "content_hash": "e7a512977b62b8e5291f81a4140f1fb68912503fa41a78632a5bba13a6646284",
+      "verified_at": "2026-12-16T12:03:31.280Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-15T15:20:51.130Z"
+      "last_updated": "2026-12-16T12:03:31.280Z"
     },
     "pixeltable/pixeltable": {
       "repository": "pixeltable/pixeltable",
@@ -15501,14 +15501,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-appwrite-appwrite",
-      "content_hash": "1572d338d9d6d7806f0877cb92d2f1c88ba035bf3916c66eb069056da38c830e",
-      "verified_at": "2026-12-13T07:33:23.564Z",
+      "content_hash": "1283f1983ca4c67edb5627f966b2df1cfdcb946d9d95c91476bf418e8e2c39e9",
+      "verified_at": "2026-12-16T12:03:27.478Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-13T07:33:23.564Z"
+      "last_updated": "2026-12-16T12:03:27.478Z"
     },
     "expo/expo": {
       "repository": "expo/expo",
@@ -16026,14 +16026,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-huggingfacebio-carbon-x",
-      "content_hash": "8cfe03060aeff15d1780594845699b5f68ff35e2120b7c95888bc38071426bbc",
-      "verified_at": "2026-12-08T07:12:29.098Z",
+      "content_hash": "632f562b7a56e7f329243e04db53aff2ec87ad2ef5c57f14cc140f497946b9e3",
+      "verified_at": "2026-12-16T12:04:17.361Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T07:12:29.098Z"
+      "last_updated": "2026-12-16T12:04:17.361Z"
     },
     "orcarouter/DeepSeek-V4.1-Flash-1017-abliterated-GGUF": {
       "repository": "orcarouter/DeepSeek-V4.1-Flash-1017-abliterated-GGUF",

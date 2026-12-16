@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-16T11:39:01.168Z",
+  "last_updated": "2026-12-16T12:05:05.129Z",
   "directives": [
     {
       "id": "CD-001",
@@ -1687,14 +1687,14 @@
       "learning_id": "learn-github-svenstaro-miniserve"
     },
     {
-      "id": "CD-7DV4",
+      "id": "CD-1N8I",
       "directive_title": "Empirical Invariant Guard in Cargo.lock",
-      "source_repo": "aleo-labs-protocol/snarkOS",
-      "source_commit": "3b2beca9",
-      "staged_file": "11_INBOX/candidate-directives/CD-7DV4-empirical-invariant-guard-in-cargo-lock.md",
-      "status": "STAGED_FOR_REVIEW",
-      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
-      "date_staged": "2026-12-14",
+      "source_repo": "unhappychoice-gitlogue-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-1N8I-empirical-invariant-guard-in-cargo-lock.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-16",
       "domain_letter": "D"
     },
     {
@@ -156225,6 +156225,79 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-16",
       "domain_letter": "K"
+    },
+    {
+      "id": "CD-0GFP",
+      "directive_title": "recheck enabled flag under lock before inserting decoded payloads",
+      "source_repo": "appwrite/appwrite",
+      "source_commit": "6c675e0d",
+      "staged_file": "11_INBOX/candidate-directives/CD-0GFP-recheck-enabled-flag-under-lock-before-inserting-decoded-payloads.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-16",
+      "domain_letter": "I"
+    },
+    {
+      "id": "CD-0JEA",
+      "directive_title": "upgrade Caddy to 2.11.9 for hybrid post-quantum TLS",
+      "source_repo": "gravitl/netmaker",
+      "source_commit": "ed8627d1",
+      "staged_file": "11_INBOX/candidate-directives/CD-0JEA-upgrade-caddy-to-2-11-9-for-hybrid-post-quantum-tls.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-16",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-BBDD66",
+      "directive_title": "Empirical Invariant Guard in Cargo.lock",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "unhappychoice-gitlogue",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-BBDD66-empirical-invariant-guard-in-cargo-lock.md",
+      "staged_date": "2026-12-16"
+    },
+    {
+      "id": "CD-REV-20BE7B",
+      "directive_title": "Auto DNA Tagging Injection Desynchronization (BUG-CRBN-01)",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "hf-huggingfacebio-carbon-x",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-20BE7B-auto-dna-tagging-injection-desynchroniza.md",
+      "staged_date": "2026-12-16"
+    },
+    {
+      "id": "CD-2GXD",
+      "directive_title": "Fixed-Arity K-mer Vocabulary Slicing with Strict Modulo-Tail Boundary Handlers",
+      "source_repo": "hf-huggingfacebio-carbon-x-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-2GXD-fixed-arity-k-mer-vocabulary-slicing-with-strict-modulo-tail-boundary-handlers.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-16",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-2GXE",
+      "directive_title": "RoPE Base Scaling for Sub-Quadratic Multi-Kilobase Attention Coherence",
+      "source_repo": "hf-huggingfacebio-carbon-x-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-2GXE-rope-base-scaling-for-sub-quadratic-multi-kilobase-attention-coherence.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-16",
+      "domain_letter": "F"
+    },
+    {
+      "id": "CD-2JFP",
+      "directive_title": "cache): recheck enabled flag under lock before inserting decoded payloads",
+      "source_repo": "appwrite-appwrite-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-2JFP-cache-recheck-enabled-flag-under-lock-before-inserting-decoded-payloads.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-16",
+      "domain_letter": "I"
     }
   ]
 }
