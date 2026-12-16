@@ -19334,3 +19334,6 @@ Every entry in this ledger must capture:
 | `learn-github-h3js-h3` | `https://github.com/unjs/h3` | `98e6de0d` | Multi-dimensional audit evidence | 2026-12-16T04:16:09.799Z |
 | `learn-github-a2ui-project-a2ui` | `https://github.com/a2ui-project/a2ui` | `9b695fb3` | Multi-dimensional audit evidence | 2026-12-16T04:16:11.061Z |
 | `learn-github-xevrion-hatchzip` | `https://github.com/xevrion/hatchzip` | `a4ed382d` | Multi-dimensional audit evidence | 2026-12-16T04:16:14.978Z |
+| `learn-github-apache-maka` | `https://github.com/apache/maka` | `aff1dc55` | Multi-dimensional audit evidence | 2026-12-16T04:28:26.308Z |
+| `learn-github-gocd-gocd` | `https://github.com/gocd/gocd` | `635f7a86` | Multi-dimensional audit evidence | 2026-12-16T04:28:34.027Z |
+| `learn-github-risingwavelabs-risingwave` | `https://github.com/risingwavelabs/risingwave` | `50817c24` | Multi-dimensional audit evidence | 2026-12-16T04:28:39.397Z |

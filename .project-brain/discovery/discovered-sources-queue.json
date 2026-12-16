@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-16T04:16:23.527Z",
+  "updated_at": "2026-12-16T04:28:49.008Z",
   "stats": {
-    "total_discovered": 19083,
-    "approved_pending_harvest": 18153,
+    "total_discovered": 19085,
+    "approved_pending_harvest": 18155,
     "harvested_count": 0,
     "rejected_count": 930,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 18103,
+      "COMMUNITY_AND_EXPERT": 18105,
       "OFFICIAL_DOCUMENTATION": 559,
       "STANDARDS_AND_SPECIFICATIONS": 237,
       "ENGINEERING_BLOGS": 11,
@@ -413346,6 +413346,50 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/a2ui-project-a2ui-learnings.md",
         "fileName": "a2ui-project-a2ui-learnings.md"
+      }
+    },
+    "SRC-055938F9F8B6": {
+      "id": "SRC-055938F9F8B6",
+      "url": "https://mithril.js.org/autoredraw.html",
+      "title": "https://mithril.js.org/autoredraw.html",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-16T04:28:46.786Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/gocd-gocd-learnings.md",
+        "fileName": "gocd-gocd-learnings.md"
+      }
+    },
+    "SRC-9D2C8508A9EA": {
+      "id": "SRC-9D2C8508A9EA",
+      "url": "https://github.com/grpc/grpc-java/issues/11015",
+      "title": "https://github.com/grpc/grpc-java/issues/11015",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-16T04:28:49.008Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/risingwavelabs-risingwave-learnings.md",
+        "fileName": "risingwavelabs-risingwave-learnings.md"
       }
     }
   }

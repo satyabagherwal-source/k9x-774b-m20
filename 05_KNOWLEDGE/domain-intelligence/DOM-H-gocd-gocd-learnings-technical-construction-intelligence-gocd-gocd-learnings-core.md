@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-15T01:59:15.425Z",
+  "timestamp": "2026-12-16T04:28:47.102Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-gocd-gocd-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [gocd-gocd-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-15T01:59:15.425Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-16T04:28:47.102Z`  
 > **Learning ID**: `LEARN-EVO-gocd-gocd-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), C (Market & Business Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 72%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 60%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from gocd-gocd-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/gocd-gocd-learnings.md`  
 > **Source**: github ([https://github.com/gocd/gocd](https://github.com/gocd/gocd))  
-> **Source Version**: `e91ec984`  
+> **Source Version**: `635f7a86`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-15T01:59:07.406Z  
+> **Timestamp**: 2026-12-16T04:28:32.242Z  
 > **Learning ID**: `learn-github-gocd-gocd`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/gocd-gocd-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/gocd/gocd](https://github.com/gocd/gocd))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-15T01:59:07.260Z  
+> **Harvest Timestamp**: 2026-12-16T04:28:32.236Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -908,587 +908,482 @@ export class CommentRenderWidget extends MithrilViewComponent<Attrs> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `4f165e1b` (2026-12-14)
-**Commit Message**: fix(ui): keep the dashboard changes popup on screen, and lay out the narrow site menu consistently (#14807)
+### Incident Patch 1: `c3fe4f55` (2026-12-15)
+**Commit Message**: fix(ui): keep a job in place, and show why, when deleting it fails (#14820)
 
-* fix(ui): keep the dashboard changes popup on screen, and lay out the narrow site menu consistently
+When saving a job deletion failed (e.g. as another pipeline fetches from it), the job was added back at the end of
+the stage, silently changing the order of its jobs, which a later save would keep. The reason for the failure was
+also lost: the page shows it, but the jobs tab then replaced it with an empty message, as it treated the error the
+save rejects with as an error response.
 
-On narrow screens the dashboard's material changes popup was aligned to the
-right of its tile once it overflowed the window, pushing most of it past the
-left edge where it could not be scrolled to. It now shares the stage
-overview's positioning: shift left only as much as needed to fit, never past
-the left edge, overflowing to the right if the window is too narrow.
+Put the job back where it was, and leave the page's message alone, as the stages and tasks tabs do.
 
-The stage overview now measures the position of the stage that opened it,
-rather than estimating it from hard-coded stage, gate and row widths.
+Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-On narrow screens the site menu's admin sub-navigation groups were laid out
-side by side only on legacy Rails pages, by a global list float from their
-stylesheets. Lay them out side by side intentionally, wrapping as width
-allows, so all pages look the same.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-* test(ui): check the stage overview arrow points into its stage without a fixed fixture layout
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-* fix(ui): fit
-
-**File**: `server/src/main/webapp/WEB-INF/rails/spec/webpack/views/dashboard/pipeline_instance_widget_spec.js` (modified, +1/-0)
+**File**: `server/src/main/webapp/WEB-INF/rails/webpack/views/pages/clicky_pipeline_config/spec/tabs/stage/jobs_tab_content_spec.tsx` (modified, +23/-4)
 ```diff
-@@ -153,6 +153,7 @@ describe("Dashboard Pipeline Instance Widget", () => {
-     await helper.delayRedraw();
- 
-     expect(helper.q('.material_changes')).toBeInDOM();
-+    expect(helper.q('.material_changes').style.left).toMatch(/^-?[\d.]+px$/); // placed within the viewport
-     expect(helper.q('.comment')).toHaveHtml('<p>Initial commit <a href="http://example.com/1234" target="story_tracker">#1234</a></p>');
+@@ -20,7 +20,7 @@ import {PipelineConfig} from "models/pipeline_configs/pipeline_config";
+ import {PipelineConfigTestData} from "models/pipeline_configs/spec/test_data";
+ import {Stage} from "models/pipeline_configs/stage";
+ import {TemplateConfig} from "models/pipeline_configs/template_config";
+-import {FlashMessageModelWithTimeout} from "views/components/flash_message";
++import {FlashMessageModelWithTimeout, MessageType} from "views/components/flash_message";
+ import {PipelineConfigRouteParams} from "views/pages/clicky_pipeline_config/tab_handler";
+ import {JobsTabContent} from "views/pages/clicky_pipeline_config/tabs/stage/jobs_tab_content";
+ import {OperationState} from "views/pages/page_operations";
+@@ -109,6 +109,23 @@ describe("Jobs Tab Content", () => {
+     expect(jobs.length).toBe(1);
    });
  
-```
-
-**File**: `server/src/main/webapp/WEB-INF/rails/webpack/helpers/popup_position.ts` (added, +56/-0)
-```diff
-@@ -0,0 +1,56 @@
-+/*
-+ * Copyright Thoughtworks, Inc.
-+ *
-+ * Licensed under the Apache License, Version 2.0 (the "License");
-+ * you may not use this file except in compliance with the License.
-+ * You may obtain a copy of the License at
-+ *
-+ *     http://www.apache.org/licenses/LICENSE-2.0
-+ *
-+ * Unless required by applicable law or agreed to in writing, software
-+ * distributed under the License is distributed on an "AS IS" BASIS,
-+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+ * See the License for the specific language governing permissions and
-+ * limitations under the License.
-+ */
-+
-+const GUTTER = 10;
-+
-+/**
-+ * How far to move a popup left so it fits within the viewport, without ever pushing it past the viewport's left edge
-+ * (which would crop it, since the page cannot scroll left). If the viewport is too narrow for the popup, it instead
-+ * overflows to the right, temporarily widening the page's scrollable area without reflowing the page.
-+ */
-+export function leftShiftToFit(rect: { left: number, right: number }, viewportWidth: number, gutter = GUTTER): number {
-+  const overflowOnRight = rect.right - (viewportWidth - gutter);
-+  const roomOnLeft      = rect.left - gutter;
-+  return Math.max(0, Math.min(overflowOnRight, roomOnLeft));
-+}
-+
-+/**
-+ * Places an absolutely positioned popup at `naturalLeft` within its containing block, then shifts it left only as much
-+ * as needed to fit within the viewport (see {@link leftShiftToFit}).
-+ *
-+ * @param shrinkToFit narrow the popup to the viewport if needed, for popups whose content can wrap. Otherwise, a popup
-+ *                    wider than the viewport overflows to the right.
-+ * @return how far the popup was shifted left of its natural position
-+ */
-+export function placeWithinViewport(popup: HTMLElement, naturalLeft: number, {shrinkToFit = false} = {}): number {
-+  const viewportWidth = document.documentElement.clientWidth; // excludes any vertical scrollbar, unlike 100vw
-+  if (shrinkToFit) {
-+    popup.style.maxWidth = `${viewportWidth - 2 * GUTTER}px`;
-+  }
-+  popup.style.left = `${naturalLeft}px`;
-+  const shift      = leftShiftToFit(popup.getBoundingClientRect(), viewportWidth, GUTTER);
-+  popup.style.left = `${naturalLeft - shift}px`;
-+  return shift;
-+}
-+
-+/**
-+ * The `left` which puts an absolutely positioned element's left edge at the given viewport x coordinate, whatever its
-+ * containing block and margins.
-+ */
-+export function leftForViewportX(el: HTMLElement, x: number): number {
-+  el.style.left = "0px";
-+  return x - el.getBoundingClientRect().left;
-+}
-```
-
-**File**: `server/src/main/webapp/WEB-INF/rails/webpack/helpers/spec/popup_position_spec.ts` (added, +87/-0)
-```diff
-@@ -0,0 +1,87 @@
-+/*
-+ * Copyright Thoughtworks, Inc.
-+ *
-+ * Licensed under the Apache License, Version 2.0 (the "License");
-+ * you may not use this file except in compliance with the License.
-+ * You may obtain a copy of the License at
-+ *
-+ *     http://www.apache.org/licenses/LICENSE-2.0
-+ *
-+ * Unless required by applicable law or agreed to in writing, software
-+ * distributed under the License is distributed on an "AS IS" BASIS,
-+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+ * See the License for the specific language governing permissions and
-+ * limitations under the License.
-+ */
-+
-+import {leftForViewportX, leftShiftToFit, placeWithinViewport} from "../popup_position";
-+
-+describe("Popup positioning", () => {
-+  describe("leftShiftToFit()", () => {
-+    it("should not shift when it fits within the viewport", () => {
-+      expect(leftShiftToFit({left: 100, right: 920}, 1200)).toBe(0);
++  it("should keep a job where it was, along with why, when deleting it fails", async () => {
++    const stage        = Stage.fromJSON(PipelineConfigTestData.stage("Test", "job1", "job2", "job3"));
++    const flashMessage = new FlashMessageModelWithTimeout();
++    const save         = jasmine.createSpy().and.callFake(() => {
++      flashMessage.setMessage(MessageType.alert, "Job job2 is used by another pipeline"); // as the page does
++      return Promise.reject("{}");
 +    });
++    mount(stage, undefined, save, flashMessage);
 +
-+    it("should shift left only as much as needed to fit within the viewport", () => {
-+      expect(leftShiftToFit({left: 300, right: 1120}, 1000)).toBe(130);
-+    });
++    helper.clickByTestId("job2-delete-icon");
++    helper.clickByTestId("primary-action-button", document.body);
++    await new Promise((resolve) => setTimeout(resolve));
 +
-+    it("should never shift past the left edge of the viewport, overflowing to the right instead", () => {
-+      expect(leftShiftToFit({left: 150, right: 970}, 768)).toBe(140);
-+      expect(leftShiftToFit({left: 5, right: 825}, 768)).toBe(0);
-+    });
++    expect(stage.jobs().names()).toEqual(["job1", "job2", "job3"]);
++    expect(flashMessage.message).toEqual("Job job2 is used by another pipeline");
 +  });
 +
-+  describe("on the page", () => {
-+    let container: HTMLElement;
-+
-+    beforeEach(() => {
-+      container = document.createElement("div");
-+      container.setAttribute("style", "position: absolute; top: 0; left: 0; border: 3px solid; width: 100px");
-+      container.innerHTML = `<div style="position: absolute; width: 200px"></div>`;
-+      document.body.appendChild(container);
-+    });
-+
-+    afterEach(() => container.remove());
-+
-+    it("should find the left which puts an element at a viewport position, whatever its containing block and margins", () => {
-+      const popup = container.lastElementChild as HTMLElement;
-+      popup.style.marginLeft = "7px";
-+
-+      popup.style.left = `${leftForViewportX(popup, 100)}px`;
-+
-+      expect(popup.getBoundingClientRect().left).toBe(100);
-+    });
-+
-+    it("should place a popup at its natural position when it fits", () => {
-+      const popup = container.lastElementChild as HTMLElement;
-+
-+      expect(placeWithinViewport(popup, 25)).toBe(0);
-+      expect(popup.style.left).toBe("25px");
-+    });
-+
-+    it("should shift a popup left to fit within the viewport", () => {
-+      const popup       = container.lastElementChild as HTMLElement;
-+      const naturalLeft = document.documentElement.clientWidth - 150;
-+
-+      const shift = placeWithinViewport(popup, naturalLeft);
-+
-+      expect(shift).toBeGreaterThan(0);
-+      expect(popup.style.left).toBe(`${naturalLeft - shift}px`);
-+      expect(popup.getBoundingClientRect().right).toBeLessThanOrEqual(document.documentElement.clientWidth - 10);
-+    });
-+
-+    it("should only narrow a popup to the viewport when asked to", () => {
-+      const popup = container.lastElementChild as HTMLElement;
-+      popup.style.width = `${document.documentElement.clientWidth + 100}px`;
-+
-+      placeWithinViewport(popup, 50);
-+      expect(popup.style.maxWidth).toBe("");
-+
-+      placeWithinViewport(popup, 50, {shrinkToFit: true});
-+      expect(popup.getBoundingClientRect().width).toBe(document.documentElement.clientWidth - 20);
-+      expect(popup.getBoundingClientRect().left).toBeGreaterThanOrEqual(10);
-+      expect(popup.getBoundingClientRect().right).toBeLessThanOrEqual(document.documentElement.clientWidth - 10);
-+    });
-+  });
-+});
-```
-
-**File**: `server/src/main/webapp/WEB-INF/rails/webpack/views/components/site_menu/index.scss` (modified, +7/-0)
-```diff
-@@ -140,6 +140,12 @@
- // subnavigation
+   describe("Read Only", () => {
+     beforeEach(() => {
+       const stage = Stage.fromJSON(PipelineConfigTestData.stage("Test", "job1", "job2"));
+@@ -124,7 +141,9 @@ describe("Jobs Tab Content", () => {
+     });
+   });
  
- .sub-navigation {
-+  // On narrow screens the sub-navigation is listed inline below its item; lay its groups out side by side as width allows
-+  @media (max-width: $screen-md-min) {
-+    display: flex;
-+    flex-wrap: wrap;
-+  }
-+
-   @media (min-width: $screen-md) {
-     background: $sub-navigation-bg;
-     position: absolute;
-@@ -158,6 +164,7 @@
- }
- 
- .site-sub-nav {
-+  float: none; // override the global list float on legacy Rails pages
-   list-style-type: none;
-   margin: 0 20px;
-   padding: 0;
-```
-
-**File**: `server/src/main/webapp/WEB-INF/rails/webpack/views/dashboard/pipeline_instance_widget.js.msx` (modified, +4/-5)
-```diff
-@@ -17,6 +17,7 @@
- // noinspection ES6UnusedImports
- import m from "mithril";
- import _ from "lodash";
-+import {placeWithinViewport} from "helpers/popup_position";
- import {timeFormatter} from "helpers/time_formatter";
- import {StagesInstanceWidget} from "views/dashboard/stages_instance_widget";
- import {MaterialRevisionWidget} from "views/dashboard/trigger_with_options/material_revision_widget";
-@@ -36,11 +37,9 @@ export const PipelineInstanceWidget = {
-     };
-   },
-   onupdate(vnode) {
--    const widthOfWindow           = window.innerWidth;
--    const popup                   = vnode.dom.querySelector('.material_changes');
--    const rightCoordinateOfWidget = popup ? popup.getBoundingClientRect().right : 0;
--    if (rightCoordinateOfWidget > widthOfWindow) {
--      popup.style.right = '0px';
-+    const popup = vnode.dom.querySelector('.material_changes');
-+    if (popup) {
-+      placeWithinViewport(popup, 0, {shrinkToFit: true}); // the changes listed can wrap
-     }
-   },
- 
-```
-
-**File**: `server/src/main/webapp/WEB-INF/rails/webpack/views/dashboard/stage_overview/index.scss` (modified, +5/-2)
-```diff
-@@ -48,6 +48,7 @@ $dark-gray: #2f4f4f;
-   background: $body-background;
-   box-shadow: 3px 3px $header-background;
- 
-+  // the arrow; it moves back by any shift of the overview to fit on screen, so it keeps pointing at the stage
-   &::before {
-     content: "";
-     display: block;
-@@ -56,7 +57,7 @@ $dark-gray: #2f4f4f;
-     position: absolute;
-     border-top: 10px solid transparent;
-     border-bottom: 10px solid transparent;
--    left: var(--stage-overview-arrow-left, 12px);
-+    left: calc(12px + var(--gocd-stage-overview-shift, 0px));
-     top: -13px;
-     transform: rotate(90deg);
+-  function mount(stage: Stage, pipelineOrigin: Origin = new Origin(OriginType.GoCD)) {
++  function mount(stage: Stage, pipelineOrigin: Origin = new Origin(OriginType.GoCD),
++                 save: () => Promise<any>            = jasmine.createSpy().and.returnValue(Promise.resolve()),
++                 flashMessage                        = new FlashMessageModelWithTimeout()) {
+     document.body.setAttribute("data-meta", JSON.stringify({pipelineName: "pipeline1"}));
+     const pipelineConfig = new PipelineConfig();
+     pipelineConfig.origin(pipelineOrigin);
+@@ -135,8 +154,8 @@ describe("Jobs Tab Content", () => {
+                                                     templateConfig,
+                                                     routeParams,
+                                                     Stream<OperationState>(OperationState.UNKNOWN),
+-                                                    new FlashMessageModelWithTimeout(),
+-                                                    jasmine.createSpy().and.returnValue(Promise.resolve()),
++                                                    flashMessage,
++                                                    save,
+                                                     jasmine.createSpy().and.returnValue(Promise.resolve())));
    }
-@@ -487,8 +488,10 @@ $dark-gray: #2f4f4f;
- }
  
- .table-body {
-+  // only show a scrollbar when there are enough jobs to scroll, but always reserve room for it so widths don't change
-   max-height: 243px;
--  overflow: hidden scroll;
-+  overflow: hidden auto;
-+  scrollbar-gutter: stable;
- }
- 
- .cancelled-by-wrapper {
 ```
 
-**File**: `server/src/main/webapp/WEB-INF/rails/webpack/views/dashboard/stage_overview/index.tsx` (modified, +8/-56)
+**File**: `server/src/main/webapp/WEB-INF/rails/webpack/views/pages/clicky_pipeline_config/tabs/stage/jobs_tab_content.tsx` (modified, +10/-9)
 ```diff
-@@ -14,6 +14,7 @@
+@@ -14,7 +14,6 @@
   * limitations under the License.
   */
  
-+import {leftForViewportX, placeWithinViewport} from "helpers/popup_position";
+-import {ErrorResponse} from "helpers/api_request_builder";
+ import * as s from "helpers/string-plus";
+ import {MithrilViewComponent} from "jsx/mithril-component";
  import m from "mithril";
- import Stream from "mithril/stream";
- import {MithrilComponent} from "../../../jsx/mithril-component";
-@@ -50,21 +51,7 @@ export interface Attrs {
-   stageOverviewVM: Stream<StageOverviewViewModel | undefined>;
- }
+@@ -147,7 +146,7 @@ export class JobsWidget extends MithrilViewComponent<Attrs> {
+     const jobs       = Array.from(vnode.attrs.jobs().values());
+     const isEditable = vnode.attrs.isEditable;
  
--// default left offset of the arrow pointing at the stage; must match the stylesheet
--const ARROW_LEFT = 12;
--
- export class StageOverview extends MithrilComponent<Attrs, State> {
--  /**
--   * How far to move the overview left so it fits within the viewport, without ever pushing it past the viewport's left
--   * edge (which would crop it, since the page cannot scroll left). If the viewport is too narrow for the overview's fixed
--   * width, it instead overflows to the right, temporarily widening the page's scrollable area without reflowing it.
--   */
--  static leftShiftToFit(rect: { left: number, right: number }, viewportWidth: number, gutter = 10): number {
--    const overflowOnRight = rect.right - (viewportWidth - gutter);
--    const roomOnLeft      = rect.left - gutter;
--    return Math.max(0, Math.min(overflowOnRight, roomOnLeft));
--  }
--
-   oninit(vnode: m.Vnode<Attrs, State>) {
-     vnode.state.status = Stream(vnode.attrs.stageInstanceFromDashboard.status.toLowerCase());
-     vnode.state.userSelectedStageCounter = Stream<string | number>(vnode.attrs.stageCounter);
-@@ -119,50 +106,15 @@ export class StageOverview extends MithrilComponent<Attrs, State> {
-       return;
+-    return jobs.map((job: Job) => {
++    return jobs.map((job: Job, index: number) => {
+       const runOnAllInstance    = job.runInstanceCount() === "all" ? "Yes" : "No";
+       const runMultipleInstance = (typeof job.runInstanceCount() === "number") ? "Yes" : "No";
+       const cells: m.Child[]    = [
+@@ -165,7 +164,7 @@ export class JobsWidget extends MithrilViewComponent<Attrs> {
+         }
+ 
+         cells.push(<Delete iconOnly={true}
+-                           onclick={this.deleteJob.bind(this, vnode, job)}
++                           onclick={this.deleteJob.bind(this, vnode, job, index)}
+                            disabled={!!deleteDisabledMessage}
+                            title={deleteDisabledMessage}
+                            data-test-id={`${s.slugify(job.name())}-delete-icon`}/>);
+@@ -175,21 +174,23 @@ export class JobsWidget extends MithrilViewComponent<Attrs> {
+     });
+   }
+ 
+-  private deleteJob(vnode: m.Vnode<Attrs>, jobToDelete: Job) {
++  private deleteJob(vnode: m.Vnode<Attrs>, jobToDelete: Job, index: number) {
+     new ConfirmationDialog(
+       "Delete Job",
+       <div>Do you want to delete the job '<em>{jobToDelete.name()}</em>'?</div>,
+-      this.onDelete.bind(this, vnode, jobToDelete)
++      this.onDelete.bind(this, vnode, jobToDelete, index)
+     ).render();
+   }
+ 
+-  private onDelete(vnode: m.Vnode<Attrs>, jobToDelete: Job) {
++  private onDelete(vnode: m.Vnode<Attrs>, jobToDelete: Job, index: number) {
+     vnode.attrs.jobs().delete(jobToDelete);
+     return vnode.attrs.pipelineConfigSave().then(() => {
+       vnode.attrs.flashMessage.setMessage(MessageType.success, `Job '${jobToDelete.name()}' deleted successfully.`);
+-    }).catch((errorResponse: ErrorResponse) => {
+-      vnode.attrs.jobs().add(jobToDelete);
+-      vnode.attrs.flashMessage.consumeErrorResponse(errorResponse);
++    }).catch(() => {
++      // Put the job back where it was. The page has already shown why the save failed.
++      const jobs = Array.from(vnode.attrs.jobs().values());
++      jobs.splice(index, 0, jobToDelete);
++      vnode.attrs.jobs(new NameableSet(jobs));
+     }).finally(m.redraw.sync);
+   }
+ }
+```
+
+---
+
+### Incident Patch 2: `08020480` (2026-12-15)
+**Commit Message**: fix(ui): fix some unbound callbacks on certain errors for pipeline config (#14817)
+
+* fix(ui): bind page error handlers that are passed as callbacks
+
+Page.setErrorState and TabContent.pageLoadFailure were methods, but many pages pass them as callbacks for failed
+requests (e.g. `result.do(onSuccess, this.setErrorState)`). Called unbound, they threw a TypeError on `this` instead
+of showing the page's error state. Make them arrow functions so they work however they're passed, and pass them
+consistently. Also bind the config repo edit modal's handler for failing to fetch the repo.
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+* build(ui): lint for methods losing `this` when passed as callbacks
+
+Enable typescript-eslint's type-aware unbound-method rule, which would have caught the error handlers fixed in the
+previous commit. Static methods are ignored (none of those passed around use `this`), as are specs, which commonly
+pass methods around without calling them (e.g. `expect(obj.method).toHaveBeenCalled()`).
+
+Tidy the places it flags without changing behaviour:
+- declare callback-typed attrs/state as function properties rather than methods
+- mark methods that don't use `this` wit
+
+**File**: `server/src/main/webapp/WEB-INF/rails/eslint-typescript.config.mjs` (modified, +14/-1)
+```diff
+@@ -32,7 +32,11 @@ export const typescriptConfig = {
+   },
+ 
+   languageOptions: {
+-    parserOptions: mithrilJsxParserOptions,
++    parserOptions: {
++      ...mithrilJsxParserOptions,
++      projectService: true, // Type information, for type-aware rules
++      tsconfigRootDir: import.meta.dirname,
++    },
+   },
+ 
+   rules: {
+@@ -47,6 +51,7 @@ export const typescriptConfig = {
+     "@typescript-eslint/prefer-for-of": "error",
+     "@typescript-eslint/prefer-function-type": "error",
+     "@typescript-eslint/unified-signatures": "error",
++    "@typescript-eslint/unbound-method": ["error", {ignoreStatic: true}], // Methods passed as callbacks lose `this`
+     "dot-notation": "error",
+     "eqeqeq": ["error", "always", {null: "ignore"}],
+     "guard-for-in": "error",
+@@ -120,3 +125,11 @@ export const typescriptConfig = {
+     "no-useless-escape": "off",
+   },
+ };
++
++// Specs commonly pass methods around without calling them, e.g. `expect(obj.method).toHaveBeenCalled()`
++export const typescriptSpecConfig = {
++  files: ["**/*_spec.{ts,tsx}"],
++  rules: {
++    "@typescript-eslint/unbound-method": "off",
++  },
++};
+```
+
+**File**: `server/src/main/webapp/WEB-INF/rails/eslint.config.mjs` (modified, +2/-1)
+```diff
+@@ -18,7 +18,7 @@ import {defineConfig, globalIgnores} from "eslint/config";
+ import globals from "globals";
+ import js from "@eslint/js";
+ import {nonWebPackedLegacyConfig} from "./eslint-old.config.mjs";
+-import {typescriptConfig} from "./eslint-typescript.config.mjs";
++import {typescriptConfig, typescriptSpecConfig} from "./eslint-typescript.config.mjs";
+ import {webpackedConfig} from "./eslint-webpacked.config.mjs";
+ 
+ const globalIgnoreConfig = globalIgnores([
+@@ -55,5 +55,6 @@ export default defineConfig([
+   buildScriptingConfig,
+   webpackedConfig,
+   typescriptConfig,
++  typescriptSpecConfig,
+   nonWebPackedLegacyConfig
+ ]);
+```
+
+**File**: `server/src/main/webapp/WEB-INF/rails/webpack/helpers/api_request_builder.ts` (modified, +3/-2)
+```diff
+@@ -229,8 +229,9 @@ export class ApiRequestBuilder {
+                                        method,
+                                        headers,
+                                        body: payload,
+-                                       extract: _.identity,
+-                                       deserialize: _.identity,
++                                       extract: (xhr) => xhr,
++                                       // Never called while `extract` is given, but stops Mithril adding a default Accept header
++                                       deserialize: (data: unknown) => data as XMLHttpRequest,
+                                        config: (xhr) => {
+                                          if (options && options.xhrHandle) {
+                                            options.xhrHandle(xhr);
+```
+
+**File**: `server/src/main/webapp/WEB-INF/rails/webpack/models/mixins/configuration_properties.ts` (modified, +1/-1)
+```diff
+@@ -78,7 +78,7 @@ export class ConfigurationProperties {
+       userProps: basicAccessor<PropertyLike[]>([]),
+       propertyErrors: basicAccessor<ErrorIndex[]>([]),
+       allowUserDef,
+-      configuration: serializing(target.configuration, target),
++      configuration: serializing(target.configuration.bind(target)),
+     });
+   }
+ 
+```
+
+**File**: `server/src/main/webapp/WEB-INF/rails/webpack/views/components/buttons/index.tsx` (modified, +3/-3)
+```diff
+@@ -267,10 +267,10 @@ export abstract class Dropdown<V = {}> extends RestyleComponent<Styles, Dropdown
+     vnode.attrs.show(!vnode.attrs.show());
+   }
+ 
+-  stopPropogation(e: Event) {
++  stopPropagation(this: void, e: Event) {
+     e.stopPropagation();
+ 
+-    // redraw specifically and intentioally set to false here.
++    // redraw specifically and intentionally set to false here.
+     // The reason is that, after any event, mithril's auto-redraw system redraws the component. This resets the changes in any input fields that user might have done on view.
+     // To avoid that, redraw needs to set as false.
+     // refer: https://mithril.js.org/autoredraw.html
+@@ -281,7 +281,7 @@ export abstract class Dropdown<V = {}> extends RestyleComponent<Styles, Dropdown
+   view(vnode: m.Vnode<DropdownAttrs & V>) {
+     return (
+       <div class={classnames(this.classNames(), this.css.btnDropdownContainer)}
+-        onclick={this.stopPropogation}>
++        onclick={this.stopPropagation}>
+         {this.doRenderButton(vnode)}
+         {this.doRenderDropdownContent(vnode)}
+       </div>
+```
+
+**File**: `server/src/main/webapp/WEB-INF/rails/webpack/views/components/collapsible_panel/index.tsx` (modified, +1/-1)
+```diff
+@@ -118,7 +118,7 @@ export class CollapsiblePanel extends RestyleComponent<Styles, Attrs, State> {
      }
  
--    //   // horizontal left alignment
--    //   // 725px is the initial alignment and each stage bar is of 45px in width (including margin)
--    const currentStageIndex = vnode.attrs.stages.findIndex(s => s.name === vnode.attrs.stageName);
--    const toOperate = vnode.attrs.stages.slice(0, currentStageIndex + 1);
--
--    //initial alignment is 10px (margin)
--    let stagesWidth = 10;
--    let stageTriggerWidth = 0;
--
--    toOperate.forEach((stage, index) => {
--      if (index === 0) {
--        return;
--      }
--
--      //the stage width container value changes based on whether the stage is manual or not.
--      // if the stage is manual, width will be stage_width (45px) + manual_gate(18px) + margin(5px).
--      const possibleStageWithManualGateWidth = stage.isManual() ? 68 : 45;
--
--      // the pipeline tile in which stages are rendered in a row is of width is 235 px,
--      // so, when the sum of the stage width reaches the row width, the stage is rendered in the next row
--      if ((stagesWidth + stageTriggerWidth) + possibleStageWithManualGateWidth > 220) {
--        stagesWidth = 10;
--        stageTriggerWidth = stage.isManual() ? 18 : 0;
--        return;
--      }
--
--      // each manual stage icon is of 18px in width
--      if (stage.isManual()) {
--        stageTriggerWidth = stageTriggerWidth + 18;
--      }
--
--      // each manual stage bar is of 44.5px in width
--      stagesWidth = stagesWidth + 44.5;
--    });
--
--    // horizontal alignment: start with the arrow pointing at the stage, then shift left only as much as needed to fit
--    const naturalLeft = stagesWidth + stageTriggerWidth;
-+    // line up the overview's inner edge with the stage that opened it, so its arrow points into the stage, then shift left
-+    // only as much as needed to fit within the viewport. The dashboard renders the overview just after that stage.
-     const dom         = (vnode as m.VnodeDOM<Attrs, State>).dom as HTMLElement;
--    dom.style.left    = `${naturalLeft}px`;
-+    const stage       = dom.previousElementSibling;
-+    const naturalLeft = stage ? leftForViewportX(dom, stage.getBoundingClientRect().left - dom.clientLeft) : 0;
-+    const shift       = placeWithinViewport(dom, naturalLeft);
+     const expandCollapseState = vnode.attrs.nonExpandable || vnode.state.expanded() ? "expanded" : "collapsed";
+-    const toggle              = vnode.attrs.nonExpandable ? _.noop : vnode.state.toggle;
++    const toggle              = vnode.attrs.nonExpandable ? () => undefined : vnode.state.toggle;
+     const header              = vnode.attrs.nonExpandable ? this.css.nonCollapseHeader : this.css.collapseHeader;
  
--    const shift = StageOverview.leftShiftToFit(dom.getBoundingClientRect(), document.documentElement.clientWidth);
--    dom.style.left = `${naturalLeft - shift}px`;
--    // keep the arrow pointing at the stage
--    dom.style.setProperty("--stage-overview-arrow-left", `${ARROW_LEFT + shift}px`);
-+    // the stylesheet moves the arrow back by this much, to keep pointing at the stage
-+    dom.style.setProperty("--gocd-stage-overview-shift", `${shift}px`);
+     return (
+```
+
+**File**: `server/src/main/webapp/WEB-INF/rails/webpack/views/components/encryptable_key_value/editor.tsx` (modified, +1/-1)
+```diff
+@@ -41,7 +41,7 @@ interface CollectionAttrs extends RestyleAttrs<Styles> {
+ 
+ interface Attrs extends RestyleAttrs<Styles> {
+   model: EntryVM;
+-  destroy(): void;
++  destroy: () => void;
+ }
+ 
+ export class KeyValEditor extends RestyleComponent<Styles, CollectionAttrs> {
+```
+
+**File**: `server/src/main/webapp/WEB-INF/rails/webpack/views/components/forms/common_validating_inputs.tsx` (modified, +1/-1)
+```diff
+@@ -24,7 +24,7 @@ const NEG_ID_BODY_RE = /[^-a-zA-Z0-9_.]/;
+ const NEG_ID_HEAD_RE = /[^-a-zA-Z0-9_]/;
+ 
+ interface State {
+-  valid(s: string): string | undefined;
++  valid: (s: string) => string | undefined;
+ }
+ 
+ export class IdentifierInputField extends MithrilComponent<TextFieldAttrs, State> {
+```
+
+---
+
+### Incident Patch 3: `a0a63715` (2026-12-15)
+**Commit Message**: Revert "build(ui): lint for methods losing `this` when passed as callbacks"
+
+Type-aware linting needs ESLint to build its own TypeScript program, which takes ~1.3GB more memory. Inside webpack's
+ESLint plugin this exceeds webpack's 800MB heap limit, so builds run out of memory. Not worth it for this rule.
+
+Keeps the fix for the unbound error handlers from #14817; only reverts the lint rule and related tidying.
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `server/src/main/webapp/WEB-INF/rails/eslint-typescript.config.mjs` (modified, +1/-14)
+```diff
+@@ -32,11 +32,7 @@ export const typescriptConfig = {
+   },
+ 
+   languageOptions: {
+-    parserOptions: {
+-      ...mithrilJsxParserOptions,
+-      projectService: true, // Type information, for type-aware rules
+-      tsconfigRootDir: import.meta.dirname,
+-    },
++    parserOptions: mithrilJsxParserOptions,
+   },
+ 
+   rules: {
+@@ -51,7 +47,6 @@ export const typescriptConfig = {
+     "@typescript-eslint/prefer-for-of": "error",
+     "@typescript-eslint/prefer-function-type": "error",
+     "@typescript-eslint/unified-signatures": "error",
+-    "@typescript-eslint/unbound-method": ["error", {ignoreStatic: true}], // Methods passed as callbacks lose `this`
+     "dot-notation": "error",
+     "eqeqeq": ["error", "always", {null: "ignore"}],
+     "guard-for-in": "error",
+@@ -125,11 +120,3 @@ export const typescriptConfig = {
+     "no-useless-escape": "off",
+   },
+ };
+-
+-// Specs commonly pass methods around without calling them, e.g. `expect(obj.method).toHaveBeenCalled()`
+-export const typescriptSpecConfig = {
+-  files: ["**/*_spec.{ts,tsx}"],
+-  rules: {
+-    "@typescript-eslint/unbound-method": "off",
+-  },
+-};
+```
+
+**File**: `server/src/main/webapp/WEB-INF/rails/eslint.config.mjs` (modified, +1/-2)
+```diff
+@@ -18,7 +18,7 @@ import {defineConfig, globalIgnores} from "eslint/config";
+ import globals from "globals";
+ import js from "@eslint/js";
+ import {nonWebPackedLegacyConfig} from "./eslint-old.config.mjs";
+-import {typescriptConfig, typescriptSpecConfig} from "./eslint-typescript.config.mjs";
++import {typescriptConfig} from "./eslint-typescript.config.mjs";
+ import {webpackedConfig} from "./eslint-webpacked.config.mjs";
+ 
+ const globalIgnoreConfig = globalIgnores([
+@@ -55,6 +55,5 @@ export default defineConfig([
+   buildScriptingConfig,
+   webpackedConfig,
+   typescriptConfig,
+-  typescriptSpecConfig,
+   nonWebPackedLegacyConfig
+ ]);
+```
+
+**File**: `server/src/main/webapp/WEB-INF/rails/webpack/helpers/api_request_builder.ts` (modified, +2/-3)
+```diff
+@@ -229,9 +229,8 @@ export class ApiRequestBuilder {
+                                        method,
+                                        headers,
+                                        body: payload,
+-                                       extract: (xhr) => xhr,
+-                                       // Never called while `extract` is given, but stops Mithril adding a default Accept header
+-                                       deserialize: (data: unknown) => data as XMLHttpRequest,
++                                       extract: _.identity,
++                                       deserialize: _.identity,
+                                        config: (xhr) => {
+                                          if (options && options.xhrHandle) {
+                                            options.xhrHandle(xhr);
+```
+
+**File**: `server/src/main/webapp/WEB-INF/rails/webpack/models/mixins/configuration_properties.ts` (modified, +1/-1)
+```diff
+@@ -78,7 +78,7 @@ export class ConfigurationProperties {
+       userProps: basicAccessor<PropertyLike[]>([]),
+       propertyErrors: basicAccessor<ErrorIndex[]>([]),
+       allowUserDef,
+-      configuration: serializing(target.configuration.bind(target)),
++      configuration: serializing(target.configuration, target),
+     });
    }
  
-   onupdate(vnode: m.VnodeDOM<Attrs, State>): any {
 ```
 
-**File**: `server/src/main/webapp/WEB-INF/rails/webpack/views/dashboard/stage_overview/spec/index_spec.tsx` (modified, +19/-29)
+**File**: `server/src/main/webapp/WEB-INF/rails/webpack/views/components/buttons/index.tsx` (modified, +3/-3)
 ```diff
-@@ -51,15 +51,16 @@ describe("Stage Overview Widget", () => {
-   });
- 
-   describe("horizontal positioning", () => {
--    it("should keep the rendered overview on screen from the left, with the arrow following the shift", () => {
-+    it("should line up with the stage that opened it, recording any shift to fit on screen for its arrow", () => {
-       const stageOverviewViewModel = new StageOverviewViewModel(pipelineName, pipelineCounter, stageName, stageCounter, StageInstance.fromJSON(TestData.stageInstanceJSON()), new Agents());
-       mount(pipelineName, pipelineCounter, stageName, stageCounter, stageOverviewViewModel);
- 
-       const overview = helper.byTestId('stage-overview-container');
--      const shift    = 10 - parseFloat(overview.style.left); // natural left offset is 10px with no preceding stages
-+      const stage    = helper.byTestId('stage-that-opened-overview');
-+      const shift    = parseFloat(overview.style.getPropertyValue("--gocd-stage-overview-shift"));
- 
--      expect(overview.getBoundingClientRect().left).not.toBeLessThan(0);
--      expect(overview.style.getPropertyValue("--stage-overview-arrow-left")).toBe(`${12 + shift}px`);
-+      expect(shift).not.toBeLessThan(0);
-+      expect(overview.getBoundingClientRect().left + overview.clientLeft + shift).toBeCloseTo(stage.getBoundingClientRect().left, 0);
-     });
-   });
- 
-@@ -71,32 +72,21 @@ describe("Stage Overview Widget", () => {
-         status:     'passed'
-       };
- 
--      return <StageOverview pipelineName={pipelineName}
--                            pipelineCounter={pipelineCounter}
--                            canAdminister={false}
--                            stages={[]}
--                            templateName={undefined}
--                            stageName={stageName}
--                            stageCounter={stageCounter}
--                            stageInstanceFromDashboard={stageInstanceFromDashboard}
--                            stageOverviewVM={Stream(stageOverviewViewModel)}
--                            stageStatus={StageState[StageState.Passed]}/>;
-+      // rendered just after the stage that opened it, as on the dashboard
-+      return [
-+        <a data-test-id="stage-that-opened-overview"/>,
-+        <StageOverview pipelineName={pipelineName}
-+                       pipelineCounter={pipelineCounter}
-+                       canAdminister={false}
-+                       stages={[]}
-+                       templateName={undefined}
-+                       stageName={stageName}
-+                       stageCounter={stageCounter}
-+                       stageInstanceFromDashboard={stageInstanceFromDashboard}
-+                       stageOverviewVM={Stream(stageOverviewViewModel)}
-+                       stageStatus={StageState[StageState.Passed]}/>
-+      ];
-     });
+@@ -267,10 +267,10 @@ export abstract class Dropdown<V = {}> extends RestyleComponent<Styles, Dropdown
+     vnode.attrs.show(!vnode.attrs.show());
    }
  
- });
--
--describe("Stage Overview horizontal positioning", () => {
--  it("should not shift when it fits within the viewport", () => {
--    expect(StageOverview.leftShiftToFit({left: 100, right: 920}, 1200)).toBe(0);
--  });
--
--  it("should shift left only as much as needed to fit within the viewport", () => {
--    expect(StageOverview.leftShiftToFit({left: 300, right: 1120}, 1000)).toBe(130);
--  });
--
--  it("should never shift past the left edge of the viewport, overflowing to the right instead", () => {
--    expect(StageOverview.leftShiftToFit({left: 150, right: 970}, 768)).toBe(140);
--    expect(StageOverview.leftShiftToFit({left: 5, right: 825}, 768)).toBe(0);
--  });
--});
+-  stopPropagation(this: void, e: Event) {
++  stopPropogation(e: Event) {
+     e.stopPropagation();
+ 
+-    // redraw specifically and intentionally set to false here.
++    // redraw specifically and intentioally set to false here.
+     // The reason is that, after any event, mithril's auto-redraw system redraws the component. This resets the changes in any input fields that user might have done on view.
+     // To avoid that, redraw needs to set as false.
+     // refer: https://mithril.js.org/autoredraw.html
+@@ -281,7 +281,7 @@ export abstract class Dropdown<V = {}> extends RestyleComponent<Styles, Dropdown
+   view(vnode: m.Vnode<DropdownAttrs & V>) {
+     return (
+       <div class={classnames(this.classNames(), this.css.btnDropdownContainer)}
+-        onclick={this.stopPropagation}>
++        onclick={this.stopPropogation}>
+         {this.doRenderButton(vnode)}
+         {this.doRenderDropdownContent(vnode)}
+       </div>
 ```
 
----
-
-### Incident Patch 2: `c3d75cb4` (2026-12-14)
-**Commit Message**: build(deps-ui-dev): bump eslint-plugin-import-x (#14809)
-
-Bumps the eslint group in /server/src/main/webapp/WEB-INF/rails with 1 update: [eslint-plugin-import-x](https://github.com/un-ts/eslint-plugin-import-x).
-
-
-Updates `eslint-plugin-import-x` from 4.19.0 to 4.19.1
-- [Release notes](https://github.com/un-ts/eslint-plugin-import-x/releases)
-- [Changelog](https://github.com/un-ts/eslint-plugin-import-x/blob/master/CHANGELOG.md)
-- [Commits](https://github.com/un-ts/eslint-plugin-import-x/compare/v4.19.0...v4.19.1)
-
----
-updated-dependencies:
-- dependency-name: eslint-plugin-import-x
-  dependency-version: 4.19.1
-  dependency-type: direct:development
-  update-type: version-update:semver-patch
-  dependency-group: eslint
-...
-
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
-Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
-
-**File**: `server/src/main/webapp/WEB-INF/rails/package.json` (modified, +1/-1)
+**File**: `server/src/main/webapp/WEB-INF/rails/webpack/views/components/collapsible_panel/index.tsx` (modified, +1/-1)
 ```diff
-@@ -79,7 +79,7 @@
-     "cross-env": "^10.1.0",
-     "css-loader": "^7.1.5",
-     "eslint": "^10.16.0",
--    "eslint-plugin-import-x": "^4.19.0",
-+    "eslint-plugin-import-x": "^4.19.1",
-     "eslint-webpack-plugin": "^6.0.0",
-     "file-loader": "^6.2.0",
-     "fork-ts-checker-webpack-plugin": "^9.2.4",
+@@ -118,7 +118,7 @@ export class CollapsiblePanel extends RestyleComponent<Styles, Attrs, State> {
+     }
+ 
+     const expandCollapseState = vnode.attrs.nonExpandable || vnode.state.expanded() ? "expanded" : "collapsed";
+-    const toggle              = vnode.attrs.nonExpandable ? () => undefined : vnode.state.toggle;
++    const toggle              = vnode.attrs.nonExpandable ? _.noop : vnode.state.toggle;
+     const header              = vnode.attrs.nonExpandable ? this.css.nonCollapseHeader : this.css.collapseHeader;
+ 
+     return (
 ```
 
-**File**: `server/src/main/webapp/WEB-INF/rails/yarn.lock` (modified, +16/-6)
+**File**: `server/src/main/webapp/WEB-INF/rails/webpack/views/components/encryptable_key_value/editor.tsx` (modified, +1/-1)
 ```diff
-@@ -3877,9 +3877,9 @@ __metadata:
-   languageName: node
-   linkType: hard
+@@ -41,7 +41,7 @@ interface CollectionAttrs extends RestyleAttrs<Styles> {
  
--"eslint-plugin-import-x@npm:^4.19.0":
--  version: 4.19.0
--  resolution: "eslint-plugin-import-x@npm:4.19.0"
-+"eslint-plugin-import-x@npm:^4.19.1":
-+  version: 4.19.1
-+  resolution: "eslint-plugin-import-x@npm:4.19.1"
-   dependencies:
-     "@typescript-eslint/types": "npm:^8.56.0"
-     cjs-module-lexer: "npm:^2.2.1"
-@@ -3904,7 +3904,7 @@ __metadata:
-       optional: true
-     eslint-import-resolver-node:
-       optional: true
--  checksum: 10c0/04407cbee80427afc80ae50df766ba1f973593abb78da504d27e9c46df36f7b81f05da23b4ad4411c9c9645b8b75ee28d1fa3d4c7b9a34b4a86c9248e28d0e17
-+  checksum: 10c0/1be44f8b0a86862b28b4d324bfc3586f62a13014572d8f498d675ce8bcbd09ae90a3a2696a63893f626257c07729d2e87f13f5722735ac1ac834ce3655459ea0
-   languageName: node
-   linkType: hard
+ interface Attrs extends RestyleAttrs<Styles> {
+   model: EntryVM;
+-  destroy: () => void;
++  destroy(): void;
+ }
  
-@@ -4641,7 +4641,7 @@ __metadata:
-     cross-env: "npm:^10.1.0"
-     css-loader: "npm:^7.1.5"
-     eslint: "npm:^10.16.0"
--    eslint-plugin-import-x: "npm:^4.19.0"
-+    eslint-plugin-import-x: "npm:^4.19.1"
-     eslint-webpack-plugin: "npm:^6.0.0"
-     file-loader: "npm:^6.2.0"
-     filesize: "npm:^11.0.36"
-@@ -5703,7 +5703,7 @@ __metadata:
-   languageName: node
-   linkType: hard
- 
--"minimatch@npm:^11.0.1, minimatch@npm:^11.0.5, minimatch@npm:^9.0.3 || ^10.1.2 || ^11.0.8":
-+"minimatch@npm:^11.0.1, minimatch@npm:^11.0.5":
-   version: 11.0.11
-   resolution: "minimatch@npm:11.0.11"
-   dependencies:
-@@ -5722,6 +5722,16 @@ __metadata:
-   languageName: node
-   linkType: hard
- 
-+"minimatch@npm:^9.0.3 || ^10.1.2 || ^11.0.8":
-+  version: 11.0.12
-+  resolution: "minimatch@npm:11.0.12"
-+  dependencies:
-+    "@isaacs/nonrecursive-glob-match": "npm:^1.1.0"
-+    brace-expansion: "npm:^5.0.12"
-+  checksum: 10c0/b223b4a53e35af58dff361c277abcdda8ad78333c30fb15944337322d8eb383075b90047bdbac42932212a79eec4fc4d214b2f639012e50741c8a5ae4b7a1a39
-+  languageName: node
-+  linkType: hard
-+
- "minimatch@npm:^9.0.9":
-   version: 9.0.9
-   resolution: "minimatch@npm:9.0.9"
+ export class KeyValEditor extends RestyleComponent<Styles, CollectionAttrs> {
 ```
 
----
-
-### Incident Patch 3: `b62963cb` (2026-12-14)
-**Commit Message**: build(deps): bump org.liquibase:liquibase-core from 5.0.4 to 5.0.5 (#14812)
-
-Bumps [org.liquibase:liquibase-core](https://github.com/liquibase/liquibase) from 5.0.4 to 5.0.5.
-- [Release notes](https://github.com/liquibase/liquibase/releases)
-- [Changelog](https://github.com/liquibase/liquibase/blob/main/changelog.txt)
-- [Commits](https://github.com/liquibase/liquibase/compare/v5.0.4...v5.0.5)
-
----
-updated-dependencies:
-- dependency-name: org.liquibase:liquibase-core
-  dependency-version: 5.0.5
-  dependency-type: direct:production
-  update-type: version-update:semver-patch
-...
-
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
-Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
-
-**File**: `build.gradle` (modified, +1/-1)
+**File**: `server/src/main/webapp/WEB-INF/rails/webpack/views/components/forms/common_validating_inputs.tsx` (modified, +1/-1)
 ```diff
-@@ -124,7 +124,7 @@ def libraries = [
-   jolt                : 'com.bazaarvoice.jolt:jolt-core:0.1.8',
-   jruby               : 'org.jruby:jruby:9.4.16.1',
-   jrubyRack           : 'com.github.gocd-contrib:jruby-rack:1.3.0.15',
--  liquibase           : 'org.liquibase:liquibase-core:5.0.4',
-+  liquibase           : 'org.liquibase:liquibase-core:5.0.5',
-   liquibaseSlf4j      : 'com.mattbertolini:liquibase-slf4j:5.1.0',
-   logback             : 'ch.qos.logback:logback-classic:1.6.8',
-   mybatis             : 'org.mybatis:mybatis:3.6.0',
+@@ -24,7 +24,7 @@ const NEG_ID_BODY_RE = /[^-a-zA-Z0-9_.]/;
+ const NEG_ID_HEAD_RE = /[^-a-zA-Z0-9_]/;
+ 
+ interface State {
+-  valid: (s: string) => string | undefined;
++  valid(s: string): string | undefined;
+ }
+ 
+ export class IdentifierInputField extends MithrilComponent<TextFieldAttrs, State> {
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #14814** (2026-12-14): build(deps-ui): bump filesize from 11.0.35 to 11.0.36 in /server/src/main/webapp/WEB-INF/rails (@dependabot[bot])
-- **PR #14813** (2026-12-14): build(deps-ui): bump lru-cache from 11.5.4 to 11.6.0 in /server/src/main/webapp/WEB-INF/rails (@dependabot[bot])
-- **PR #14812** (2026-12-14): build(deps): bump org.liquibase:liquibase-core from 5.0.4 to 5.0.5 (@dependabot[bot])
-- **PR #14811** (2026-12-14): build(deps-ui-dev): bump @types/node from 26.6.11 to 26.6.12 in /server/src/main/webapp/WEB-INF/rails in the types group (@dependabot[bot])
-- **PR #14810** (2026-12-14): build(deps): bump org.glassfish.jaxb:jaxb-bom from 4.0.9 to 4.0.10 (@dependabot[bot])
-- **PR #14809** (2026-12-14): build(deps-ui-dev): bump eslint-plugin-import-x from 4.19.0 to 4.19.1 in /server/src/main/webapp/WEB-INF/rails in the eslint group (@dependabot[bot])
+- **PR #14825** (2026-12-15): build(deps-ui-dev): bump @eslint-react/eslint-plugin from 5.30.8 to 5.30.9 in /server/src/main/webapp/WEB-INF/rails (@dependabot[bot])
+- **PR #14824** (2026-12-15): build(deps): bump org.apache.felix:org.apache.felix.framework from 8.0.0 to 8.1.0 (@dependabot[bot])
+- **PR #14823** (2026-12-15): build(deps-ui-dev): bump the eslint group in /server/src/main/webapp/WEB-INF/rails with 2 updates (@dependabot[bot])
+- **PR #14822** (2026-12-15): build(deps-ui-dev): bump @babel/core from 8.1.5 to 8.1.7 in /server/src/main/webapp/WEB-INF/rails in the babel group (@dependabot[bot])
+- **PR #14821** (2026-12-15): fix(ui): don't allow deleting stages or tasks while reordering them (@chadlwilson)
+- **PR #14820** (2026-12-15): fix(ui): keep a job in place, and show why, when deleting it fails (@chadlwilson)
 
 ---
 
@@ -1508,31 +1403,54 @@ Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.c
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ui): keep the dashboard changes popup on screen, and lay out the narrow site men
+## X. ui): keep a job in place, and show why, when deleting it fails
 
 **RULE**:
-When implementing operations in `server/src/main/webapp/WEB-INF/rails/spec/webpack/views/dashboard/pipeline_instance_widget_spec.js`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in gocd/gocd. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `server/src/main/webapp/WEB-INF/rails/webpack/views/pages/clicky_pipeline_config/spec/tabs/stage/jobs_tab_content_spec.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in gocd/gocd. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `4f165e1b`: ui): keep the dashboard changes popup on screen, and lay out the narrow site menu consistently. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `c3fe4f55`: ui): keep a job in place, and show why, when deleting it fails. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `server/src/main/webapp/WEB-INF/rails/spec/webpack/views/dashboard/pipeline_instance_widget_spec.js`.
+Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `server/src/main/webapp/WEB-INF/rails/webpack/views/pages/clicky_pipeline_config/spec/tabs/stage/jobs_tab_content_spec.tsx`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```java
 // Verified production-grade fix pattern:
-    expect(helper.q('.material_changes').style.left).toMatch(/^-?[\d.]+px$/); // placed within the viewport
+import {FlashMessageModelWithTimeout, MessageType} from "views/components/flash_message";
+  it("should keep a job where it was, along with why, when deleting it fails", async () => {
+    const stage        = Stage.fromJSON(PipelineConfigTestData.stage("Test", "job1", "job2", "job3"));
+    const flashMessage = new FlashMessageModelWithTimeout();
+    const save         = jasmine.createSpy().and.callFake(() => {
+      flashMessage.setMessage(MessageType.alert, "Job job2 is used by another pipeline"); // as the page does
+      return Promise.reject("{}");
+    });
+    mount(stage, undefined, save, flashMessage);
+
+    helper.clickByTestId("job2-delete-icon");
+    helper.clickByTestId("primary-action-button", document.body);
+    await new Promise((resolve) => setTimeout(resolve));
+
+    expect(stage.jobs().names()).toEqual(["job1", "job2", "job3"]);
+    expect(flashMessage.message).toEqual("Job job2 is used by another pipeline");
+  });
+
+  function mount(stage: Stage, pipelineOrigin: Origin = new Origin(OriginType.GoCD),
+                 save: () => Promise<any>            = jasmine.createSpy().and.returnValue(Promise.resolve()),
+                 flashMessage                        = new Fl
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```java
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+import {FlashMessageModelWithTimeout} from "views/components/flash_message";
+  function mount(stage: Stage, pipelineOrigin: Origin = new Origin(OriginType.GoCD)) {
+                                                    new FlashMessageModelWithTimeout(),
+                                                    jasmine.createSpy().and.returnValue(Promise.resolve()),
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `4f165e1b` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `c3fe4f55` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

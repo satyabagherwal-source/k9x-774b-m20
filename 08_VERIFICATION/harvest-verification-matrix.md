@@ -19301,3 +19301,6 @@
 | `CYCLE-20261216-BI2O` | `2026-12-16T04:16:09.792Z` | `h3js/h3` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14306` | Yes (`33f9d35f...`) |
 | `CYCLE-20261216-BJ1S` | `2026-12-16T04:16:11.056Z` | `a2ui-project/a2ui` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14307` | Yes (`096c03a2...`) |
 | `CYCLE-20261216-BM2K` | `2026-12-16T04:16:14.972Z` | `xevrion/hatchzip` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14308` | Yes (`b64f4a22...`) |
+| `CYCLE-20261216-RADA` | `2026-12-16T04:28:26.302Z` | `apache/maka` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14309` | Yes (`55754e9d...`) |
+| `CYCLE-20261216-RGBQ` | `2026-12-16T04:28:34.022Z` | `gocd/gocd` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14310` | Yes (`72e3e191...`) |
+| `CYCLE-20261216-RKGW` | `2026-12-16T04:28:39.392Z` | `risingwavelabs/risingwave` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14311` | Yes (`b39f6815...`) |

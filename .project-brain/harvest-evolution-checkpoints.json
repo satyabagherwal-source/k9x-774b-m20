@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-16T04:16:25.017Z",
+  "last_updated": "2026-12-16T04:28:50.692Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-16T03:09:40.430Z",
@@ -463,9 +463,9 @@
       "staged_for_review": 1
     },
     "risingwavelabs-risingwave-learnings.md": {
-      "processed_at": "2026-12-14T23:44:58.058Z",
-      "promoted_canonical": 1,
-      "staged_for_review": 0
+      "processed_at": "2026-12-16T04:28:48.543Z",
+      "promoted_canonical": 0,
+      "staged_for_review": 1
     },
     "flox-flox-learnings.md": {
       "processed_at": "2026-12-14T23:34:13.318Z",
@@ -1098,7 +1098,7 @@
       "staged_for_review": 1
     },
     "gocd-gocd-learnings.md": {
-      "processed_at": "2026-12-15T01:59:13.449Z",
+      "processed_at": "2026-12-16T04:28:46.161Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -3703,7 +3703,7 @@
       "staged_for_review": 1
     },
     "apache-maka-learnings.md": {
-      "processed_at": "2026-12-14T16:05:41.802Z",
+      "processed_at": "2026-12-16T04:28:43.759Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4928,7 +4928,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 11211,
+  "total_dossiers_evaluated": 11214,
   "total_canonical_promoted": 998,
-  "total_staged_for_review": 8372
+  "total_staged_for_review": 8375
 }

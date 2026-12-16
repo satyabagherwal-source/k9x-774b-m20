@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261213-8LOK",
-    "timestamp": "2026-12-13T23:58:37.508Z",
-    "repository": "ntex-rs/ntex",
-    "learningId": "learn-github-ntex-rs-ntex",
-    "contentHash": "cb095bc9e2770c91b430f884ccfb230e49b5d981ef22fa6f6737a9c4964001a5",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261214-Q0LI",
-    "timestamp": "2026-12-14T00:12:09.990Z",
-    "repository": "Infatoshi/GLM-5.3-UNCENSORED-EXL3-3.0bpw",
-    "learningId": "learn-huggingface-infatoshi-glm-5-3-uncensored-exl3-3-0bpw",
-    "contentHash": "6ebc171a3c1d501e225576301c4dcb2befdcfe75b8d2fc451dbb188628869dfd",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261214-Q8BH",
-    "timestamp": "2026-12-14T00:12:19.997Z",
-    "repository": "gocd/gocd",
-    "learningId": "learn-github-gocd-gocd",
-    "contentHash": "3de346dc19cf5189089dd9f1d659fa69f0337431a9beaad602d0b32eb17f3e0a",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261214-QCYQ",
     "timestamp": "2026-12-14T00:12:26.018Z",
     "repository": "apache/shardingsphere",
@@ -7490,6 +7445,51 @@
     "repository": "xevrion/hatchzip",
     "learningId": "learn-github-xevrion-hatchzip",
     "contentHash": "b64f4a22232403233fd183ae5b29d7a0839701d211e4c6fbb397341bab7e8e85",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261216-RADA",
+    "timestamp": "2026-12-16T04:28:26.302Z",
+    "repository": "apache/maka",
+    "learningId": "learn-github-apache-maka",
+    "contentHash": "55754e9d6c2a2ea8acbad51a0e8444804c3356e94f60cfaebb1d50c462c5b508",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261216-RGBQ",
+    "timestamp": "2026-12-16T04:28:34.022Z",
+    "repository": "gocd/gocd",
+    "learningId": "learn-github-gocd-gocd",
+    "contentHash": "72e3e191af417c3bcd875e5f78b066e4c020d5d17531ca2d5e6d1debdb5cd53a",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261216-RKGW",
+    "timestamp": "2026-12-16T04:28:39.392Z",
+    "repository": "risingwavelabs/risingwave",
+    "learningId": "learn-github-risingwavelabs-risingwave",
+    "contentHash": "b39f6815003ab84870d7d271013850f2b4f532e07cfdbe5c539ebba1053e731a",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

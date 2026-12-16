@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-16T04:16:24.502Z",
+  "last_updated": "2026-12-16T04:28:50.015Z",
   "total_records": 4165,
   "domains": {
     "A": {
@@ -10559,8 +10559,8 @@
       "title": "Technical Construction Intelligence: gocd/gocd Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-gocd-gocd-technical-construction-intelligence-gocd-gocd-core-invariants.md",
       "repository": "gocd/gocd",
-      "content_hash": "cda6210eff0012043ca8a60872dd66b3f26523d42644ea02242c438fc05426f1",
-      "created_at": "2026-12-15T01:59:09.992Z"
+      "content_hash": "404b3b63d87fef7dd42389e5434f4aaf59a1b1c0b93a8c0d589706515cefcc23",
+      "created_at": "2026-12-16T04:28:35.071Z"
     },
     "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-27b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-27b-core-invariants",
@@ -10637,8 +10637,8 @@
       "title": "Technical Construction Intelligence: gocd-gocd-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-gocd-gocd-learnings-technical-construction-intelligence-gocd-gocd-learnings-core.md",
       "repository": "gocd-gocd-learnings",
-      "content_hash": "ab019781ddc32ac416878d545aab3a3e0eb10e6eaf9f8f2a4e9a7d51f56df7ae",
-      "created_at": "2026-12-15T01:59:15.940Z"
+      "content_hash": "32c370f84532498b4e477262dc87382c7b4f2a609ef7936bdc9b01adbb73a82b",
+      "created_at": "2026-12-16T04:28:47.602Z"
     },
     "domain_intelligence-research-knowledge-intelligence-taichuai-zdtaichu5-0-9b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-taichuai-zdtaichu5-0-9b-core-invariants",
@@ -15960,8 +15960,8 @@
       "title": "Technical Construction Intelligence: risingwavelabs/risingwave Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-risingwavelabs-risingwave-technical-construction-intelligence-risingwavelabs-ris.md",
       "repository": "risingwavelabs/risingwave",
-      "content_hash": "19e2fc07cbe76df4dff7e05ab2873c2cb923adcfe1b4997adba197a53e246a7f",
-      "created_at": "2026-12-11T09:12:28.011Z"
+      "content_hash": "d07575c34997e154444f6e11497a6cdbe9bd5e714c17eb6d6a6142a058baceb0",
+      "created_at": "2026-12-16T04:28:40.154Z"
     },
     "DOM-D-683CD8F2": {
       "record_id": "DOM-D-683CD8F2",
@@ -16029,8 +16029,8 @@
       "title": "Technical Construction Intelligence: risingwavelabs-risingwave-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-risingwavelabs-risingwave-learnings-technical-construction-intelligence-risingwa.md",
       "repository": "risingwavelabs-risingwave-learnings",
-      "content_hash": "73a5aaa75b6a3ed330e470db649aa25f7282888e1d42b0b7bc77e2a9ece2671d",
-      "created_at": "2026-12-04T11:53:09.154Z"
+      "content_hash": "d5bdeda58cbef969ba87b99584694c40537b9058a85ea7cfca13a062edb7bf76",
+      "created_at": "2026-12-16T04:28:50.015Z"
     },
     "domain_intelligence-technical-construction-intelligence-zvec-ai-zvec-grep-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-zvec-ai-zvec-grep-core-invariants",
@@ -41206,8 +41206,8 @@
       "title": "Technical Construction Intelligence: apache/maka Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-apache-maka-technical-construction-intelligence-apache-maka-core-invariants.md",
       "repository": "apache/maka",
-      "content_hash": "2412b4a596a44ea1d322824c597905eaa838829c2ec812564f4748ad3fd45407",
-      "created_at": "2026-12-14T16:05:37.871Z"
+      "content_hash": "d621b913ab3d1fed2cab5e2e9d8c8e68dab0c80c4cbec3597df9e59e4210c0d1",
+      "created_at": "2026-12-16T04:28:27.127Z"
     },
     "domain_intelligence-technical-construction-intelligence-apache-maka-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-apache-maka-learnings-core-invariants",
@@ -41215,8 +41215,8 @@
       "title": "Technical Construction Intelligence: apache-maka-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-apache-maka-learnings-technical-construction-intelligence-apache-maka-learnings-.md",
       "repository": "apache-maka-learnings",
-      "content_hash": "40a8cb957edeb6fdc3296f7cac8d598b44984c627b0e119abd811ebb5644decf",
-      "created_at": "2026-12-14T16:05:42.537Z"
+      "content_hash": "c5cf95ac627dc77c94b9e4bfb31f14f751345e2b411629103a588aca2aa11bcc",
+      "created_at": "2026-12-16T04:28:45.318Z"
     },
     "domain_intelligence-content-information-intelligence-meshery-meshery-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-meshery-meshery-core-invariants",

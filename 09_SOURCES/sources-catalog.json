@@ -3773,10 +3773,10 @@
     "repository": "risingwavelabs/risingwave",
     "platform": "github",
     "sourceUrl": "https://github.com/risingwavelabs/risingwave",
-    "sourceVersion": "753962f5",
+    "sourceVersion": "50817c24",
     "license": "Apache-2.0",
-    "contentHash": "5c2fcd997a0aa30c3744c70e37f66f1b7745f778e378805d32a7cd26663e3453",
-    "lastHarvestedAt": "2026-12-14T23:44:26.533Z",
+    "contentHash": "b39f6815003ab84870d7d271013850f2b4f532e07cfdbe5c539ebba1053e731a",
+    "lastHarvestedAt": "2026-12-16T04:28:39.397Z",
     "learningId": "learn-github-risingwavelabs-risingwave"
   },
   "mertjf-tailblocks": {
@@ -5163,10 +5163,10 @@
     "repository": "gocd/gocd",
     "platform": "github",
     "sourceUrl": "https://github.com/gocd/gocd",
-    "sourceVersion": "e91ec984",
+    "sourceVersion": "635f7a86",
     "license": "Apache-2.0",
-    "contentHash": "72a9619932af58ce1154255a93b288486c85845325940602d073a503bc55a077",
-    "lastHarvestedAt": "2026-12-15T01:59:09.203Z",
+    "contentHash": "72e3e191af417c3bcd875e5f78b066e4c020d5d17531ca2d5e6d1debdb5cd53a",
+    "lastHarvestedAt": "2026-12-16T04:28:34.027Z",
     "learningId": "learn-github-gocd-gocd"
   },
   "citusdata-citus": {
@@ -13163,10 +13163,10 @@
     "repository": "apache/maka",
     "platform": "github",
     "sourceUrl": "https://github.com/apache/maka",
-    "sourceVersion": "4285e665",
+    "sourceVersion": "aff1dc55",
     "license": "Apache-2.0",
-    "contentHash": "7f9cb894f62a96d01b1f6c5d445b0873484a7b227437cfbd9ca4fa2ae98316a6",
-    "lastHarvestedAt": "2026-12-14T16:05:37.237Z",
+    "contentHash": "55754e9d6c2a2ea8acbad51a0e8444804c3356e94f60cfaebb1d50c462c5b508",
+    "lastHarvestedAt": "2026-12-16T04:28:26.308Z",
     "learningId": "learn-github-apache-maka"
   },
   "hf-lakonik-pi-h3": {
