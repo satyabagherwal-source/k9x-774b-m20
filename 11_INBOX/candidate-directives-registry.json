@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-16T02:42:52.703Z",
+  "last_updated": "2026-12-16T02:55:16.777Z",
   "directives": [
     {
       "id": "CD-001",
@@ -154251,6 +154251,48 @@
       "source_repo": "zleap-ai-sag",
       "domain_letter": "M",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-C79323-forensic-learning-record-deep-inspection.md",
+      "staged_date": "2026-12-16"
+    },
+    {
+      "id": "CD-EIAI",
+      "directive_title": "远端 Worker 会话消失后结束待回报快轮询",
+      "source_repo": "makecindy/cindy",
+      "source_commit": "3cd7b22a",
+      "staged_file": "11_INBOX/candidate-directives/CD-EIAI-worker.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-16",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-FHGO",
+      "directive_title": "prevent race condition in build",
+      "source_repo": "aws-aws-cdk-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-FHGO-prevent-race-condition-in-build.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-16",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-FFOO",
+      "directive_title": "orca): 远端 Worker 会话消失后结束待回报快轮询",
+      "source_repo": "makecindy-cindy-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-FFOO-orca-worker.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-16",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-705967",
+      "directive_title": "prevent race condition in build",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "aws-aws-cdk",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-705967-prevent-race-condition-in-build.md",
       "staged_date": "2026-12-16"
     }
   ]

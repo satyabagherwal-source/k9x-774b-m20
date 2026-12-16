@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-16T02:42:45.572Z",
+  "last_updated": "2026-12-16T02:54:33.554Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -7326,14 +7326,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-aws-aws-cdk",
-      "content_hash": "10d6bec522f8334f4c69f38d88710fb811ceb3e2b89a148fde88eb67c3db2bbc",
-      "verified_at": "2026-12-15T00:36:44.240Z",
+      "content_hash": "902863973a7e7d06bf62b55a19161f002d610474f792ba74efb8f5972501c56c",
+      "verified_at": "2026-12-16T02:54:33.553Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-15T00:36:44.240Z"
+      "last_updated": "2026-12-16T02:54:33.553Z"
     },
     "cockroachdb/cockroach": {
       "repository": "cockroachdb/cockroach",
@@ -16056,14 +16056,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-makecindy-cindy",
-      "content_hash": "0dd58474ddb165705daf36413d836daf4ba5034bc16a9e84848e9edbd3461e0d",
-      "verified_at": "2026-12-09T04:32:13.344Z",
+      "content_hash": "990b9209c30461ba570d834264795823b74c16890bba9264e7c46d19f6042a8c",
+      "verified_at": "2026-12-16T02:54:30.846Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T04:32:13.344Z"
+      "last_updated": "2026-12-16T02:54:30.846Z"
     },
     "Fei2411/DS-Bot": {
       "repository": "Fei2411/DS-Bot",
@@ -17511,14 +17511,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-vercel-labs-agent-desktop",
-      "content_hash": "fa20016cb5615fc3a969be4690249de94aea588f50b273bb1be6e5c41a41d68c",
-      "verified_at": "2026-12-14T14:06:19.908Z",
+      "content_hash": "70d86e6e461591c935603dc636bb94f4d2e7e81d3eea6ad81e68b0ec1312947d",
+      "verified_at": "2026-12-16T02:54:23.790Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-14T14:06:19.908Z"
+      "last_updated": "2026-12-16T02:54:23.790Z"
     },
     "Efficient-Large-Model/Open-H3-Regenerate-2K": {
       "repository": "Efficient-Large-Model/Open-H3-Regenerate-2K",

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-09T04:32:20.384Z",
+  "timestamp": "2026-12-16T02:55:14.268Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-makecindy-cindy-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [makecindy-cindy-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-09T04:32:20.384Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-16T02:55:14.268Z`  
 > **Learning ID**: `LEARN-EVO-makecindy-cindy-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), F (Design Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), C (Market & Business Intelligence), E (Creative Intelligence)
-- **Confidence Rating**: 64%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), F (Design Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 51%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from makecindy-cindy-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/makecindy-cindy-learnings.md`  
 > **Source**: github ([https://github.com/makecindy/cindy](https://github.com/makecindy/cindy))  
-> **Source Version**: `20b78e2d`  
+> **Source Version**: `3cd7b22a`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-09T04:32:11.791Z  
+> **Timestamp**: 2026-12-16T02:54:29.178Z  
 > **Learning ID**: `learn-github-makecindy-cindy`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/makecindy-cindy-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/makecindy/cindy](https://github.com/makecindy/cindy))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T04:32:11.785Z  
+> **Harvest Timestamp**: 2026-12-16T02:54:29.172Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Consider it done. The open-source AI agent that works out of the box · 想到，就能做到。开源、开箱即用的 AI Agent。
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 11119 stars
+- **Stars / Engagement**: 11242 stars
 
 ---
 
@@ -523,7 +523,6 @@ import { CCAgentSidebarUpper } from '../../../src/renderer/features/cc-agent/CCA
 import { WorktreeProvider } from '../../../src/renderer/contexts/WorktreeContext';
 import { setDataOwnerGeneration } from '../../../src/renderer/contexts/dataOwnerGeneration';
 import { ConversationSearchProvider } from '../../../src/renderer/features/cc-agent/sidebar/conversationSearchContext';
-import { useLocation } from 'react-router-dom';
 
 const owner = { dataOwnerId: 'issue16627-fixture', ownerGeneration: 1 };
 const snapshot = { ...owner, pinnedOrderIsAuthoritative: true, pinnedOrder: [], hiddenProjectKeys: [], hiddenMainViewGhostIds: [] };
@@ -535,7 +534,6 @@ const rows = [
   { ...base, id: 'i16627-worker-child', title: 'WORKER child', workingDir: 'E:/synthetic/project/child', orcaRole: 'worker' },
   { ...base, id: 'i16627-live-worker', title: 'LIVE worker must stay hidden', orcaRole: 'worker', status: 'active' },
 ];
-function Location() { const location = useLocation(); return <div data-testid="current-route">{location.pathname}{location.search}</div>; }
 const noop = () => {};
 const sub = () => noop;
 const empty = async () => [];
@@ -555,7 +553,7 @@ void mountPage({ route: '/cc-agent', host: (ctx) => {
     agentIsland: {onChanged:sub,getState:async()=>({activities:[]})},
     logToMain: noop,
   };
-}, render: () => <WorktreeProvider><ConversationSearchProvider><AppFrame sidebar={<CCAgentSidebarUpper />} sidebarWidth={400}><div>Issue 16627 synthetic fixture</div><Location /></AppFrame></ConversationSearchProvider></WorktreeProvider> });
+}, render: () => <WorktreeProvider><ConversationSearchProvider><AppFrame sidebar={<CCAgentSidebarUpper />} sidebarWidth={400}><div>Issue 16627 synthetic fixture</div></AppFrame></ConversationSearchProvider></WorktreeProvider> });
 
 ```
 
@@ -567,26 +565,22 @@ export default {
   name: 'archived-orca-workers',
   entry: './fixture.tsx',
   viewport: { width: 960, height: 600 },
-  real: 'Full CCAgentSidebarUpper, session store, project grouping, filters, task rows and resolveSessionRoute navigation',
+  real: 'Full CCAgentSidebarUpper, session store, project grouping, filters, and task rows',
   notCovered: 'Authentication, host SQLite, model execution, remote devices and the history content view use synthetic host boundaries; no user profile or team is created',
   stubs: {
     'src/renderer/contexts/AuthContext': 'export const useAuth = () => ({ user: { id: "issue16627-fixture" }, dataOwnerGeneration: 1, deviceId: "fixture-local" }); export const useOptionalAuthUser = () => ({id:"issue16627-fixture"}); export const useOptionalAuthDeviceId = () => "fixture-local"; export const useOptionalDataOwnerGeneration = () => 1;',
   },
   cases: {
-    default: { about: 'Retained archived root and subdirectory Workers stay visible and open without a Lead; active Workers remain in their team' },
+    default: { about: 'Archived and live Workers stay out of the sidebar project tree while ordinary archived tasks remain visible' },
   },
   async check(page, ui) {
     await page.locator('[data-session-id="i16627-normal-child"]').first().waitFor();
-    await page.locator('[data-session-id="i16627-worker-child"]').first().waitFor();
+    assert.equal(await page.locator('[data-session-id="i16627-worker-root"]').count(), 0);
+    assert.equal(await page.locator('[data-session-id="i16627-worker-child"]').count(), 0);
     assert.equal(await page.locator('[data-session-id="i16627-live-worker"]').count(), 0);
-    const workerRow = page.locator('[data-session-id="i16627-worker-child"]').first();
     const normalRow = page.locator('[data-session-id="i16627-normal-child"]').first();
-    assert.equal(await workerRow.getByRole('button', { name: '取消归档', exact: true }).count(), 0);
     assert.equal(await normalRow.getByRole('button', { name: '取消归档', exact: true }).count(), 1);
-    await ui.capture('retained-workers');
-    await page.locator('[data-session-id="i16627-worker-child"]').first().click();
-    await page.getByTestId('current-route').filter({ hasText: '/cc-agent/i16627-worker-child' }).waitFor();
-    await ui.capture('worker-opened');
+    await ui.capture('workers-excluded-from-sidebar');
   },
 };
 
@@ -781,13 +775,16 @@ export const useCodexAuth = () => ({ state: { kind: 'unauthenticated' }, recover
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #16832** (2026-12-08): **[Bug] Removing a local project from sidebar leaves stale selection in New Chat project picker**
-  *Symptoms*: ### Summary After removing a local project from Cindy's sidebar, the New Chat composer still defaults to that removed project directory (along with its old alias icon and Git branch), even though the project no longer appears in the project picker dropdown.  ### Environment - OS: Windows 11 - Cindy Desktop  ### Steps to Reproduce 1. Add a local Git repository as a project in Cindy (e.g., `/path/to/my-project`) and optionally set a project alias. 2. Start a conversation under that project so the New Chat composer remembers it as the last selected working directory. 3. Remove the project from Cindy's sidebar (keep the local folder on disk). 4. Click "New Chat".  ### Actual Behavior - The project picker pill above the New Chat composer still displays the removed project name, its old alias icon, and its Git branch (`main`). - Opening the project picker dropdown does **not** list the removed project (consistent with `list_projects`). - Underneath, `project-directories.json` still retains an empty mapping (`"local:/path/to/my-project": []`) and `project-auto-icons.json` continues refreshing the removed directory. - If the user sends a message without noticing, a new session is created under the removed directory, refreshing its recency again.  ### Expected Behavior - When a project is removed from the sidebar, Cindy should check whether the New Chat composer's remembered default directory matches the removed project; if so, reset it to "No folder" (or another valid registered proj
-
-- **Issue #16755** (2026-12-09): **ACP 会话在 Auto-review 审批工具期间发送轮内插话（steer）触发 session/prompt (-32603) 失败**
-  *Symptoms*: **提交人**: realyuy **客户端版本**: 0.1.166  ---  ### 问题描述  在使用 ACP 插件引擎（`cindy-antigravity-acp` `0.7.21` / `agy`）且权限模式为 `auto`（Auto-review）的任务中，若 Agent 正在发起工具权限审批（特别是包含多个并行 MCP 工具调用时），用户在审批窗口内发送轮内插话（`delivery: "steer"`），会导致整轮回复直接以 `acp-request-failed` 报错中断（「回复未完成」），该条插话也未被写入底层会话。  ### 复现步骤  1. 使用 `cindy-antigravity-acp`（`agy`）引擎开启任务，权限模式保持 `auto`（Cindy Auto-review）。 2. 触发 Agent 在同一轮内发起需要权限审批的 MCP 工具调用（本次场景为同一规划步并发 2 个 MCP 工具调用）。 3. 在后台 Auto-review 正在审批第 1 个工具调用、尚未返回结果时（此时界面无可见确认弹窗），向运行中的任务发送一条轮内插话（`steer`）。  ### 实际结果  - 约 1–2 秒后，Auto-review 检测到用户指令变化并拒绝了第 1 个工具调用：   `Cindy Auto-review denied this tool call: User instructions changed; retry against the latest authorization.` - 紧接着（几毫秒内）底层引擎推进到第 2 个并行工具调用并被取消，同时 Cindy 向 ACP 发送插话 `session/prompt` 收到 JSON-RPC `-32603` 拒绝，任务本轮直接失败：   ```text   ACP session/prompt failed (-32603): Can't add this prompt to session <session-id>: the running prompt is waiting for a permission or question answer; answer it or send session/cancel, then send this prompt again   reason: acp-request-failed   ``` - 该条 `steer` 消息未落入底层 ACP 会话历史；用户后续作为普通新轮重发同一消息后，会话可正常 `resume` 恢复。  ### 预期结果  在 `auto` 权限模式下，后台 Auto-review 权限等待对用户不可见。用户在 ACP 任务中触发轮内插话（`steer`）时，Cindy 的 ACP 适配层应先等待/处理挂起的权限请求，或在必要时先发送 `session/cancel` 再重发该提示，或在收到 `-32603` 时降级为排队等待，而不是直接以 `acp-request-failed` 中断整轮并丢失该条插话。 --- ## 相关日志  提交客户端本机最近 2 小时的运行日志摘录，不代表已定位故障，也不包含 SSH 远端或手机日志。已按来源和字段白名单过滤并脱敏；不读取对话正文或原始请求响应。 ```text - 2026-12-08T09:41:16.612Z [ERROR] [main/serverApiClient] serverApiFetch.redacted_net
+- **Issue #20689** (2026-12-15): **Windows 0.1.184 远程桌面守护进程的计划任务 cindycn-remote-daemon 会弹出终端窗口**
+  *Symptoms*: **提交人**: O2 **客户端版本**: 0.1.184  ---  ## 现象  Windows 端更新到 Cindy 0.1.184 后，远程桌面/远程控制守护进程对应的计划任务 `cindycn-remote-daemon` 会弹出一个终端窗口（可见控制台窗口）。由于该任务带登录触发器，此后每次登录 Windows 都会弹出一次；关闭这个窗口会导致守护进程退出、远程控制/远程桌面断开。  ## 原因（根据 0.1.184 安装包核对）  - Windows 端注册的计划任务动作是直接用控制台子系统的 `node.exe` 启动守护进程 supervisor：`node.exe "<state 目录>\supervisor.mjs" supervise --root "<daemon root>"`。 - 该任务以当前用户 `Interactive` 登录类型注册（远程桌面需要访问当前桌面会话，这一点是必要的），触发器为 AtLogOn，且注册脚本在 `Register-ScheduledTask -Force` 之后立即执行 `Start-ScheduledTask`。 - 交互式任务计划程序启动控制台程序时必然会分配一个控制台窗口。守护进程内部派生的子进程设置了 `windowsHide: true`，但最外层的 supervisor 进程本身没有隐藏启动包装。 - 更新过程中守护进程被重新注册/启动，因此更新后开始出现该窗口。  ## 期望  Windows 端保持交互式会话以支持远程桌面，但守护进程启动时不显示任何终端窗口。例如改用 Windows GUI 子系统（windows-subsystem）的启动器来拉起 supervisor，或通过隐藏窗口的包装方式启动；并确保任务停止时子进程一并退出。 --- ## 提交时的任务环境  仅代表提交时快照,不一定是故障环境。OS 来自提交客户端本机,不含 SSH 远端主机;Harness / 模型来自当前任务。与运行环境无关的反馈可忽略本段。 **版本区域**: CN **OS**: macOS arm64 (26.5.1 · Darwin 25.5.0) **Harness**: Claude Code **Model ID**: ` deepseek/deepseek-v4-flash ` **界面语言**: zh-CN
   **Post-Mortem & Fix Analysis**:
-  > 该问题已有对应修复 PR（#16924）合入主干，先代为关闭。如在最新版本中仍可复现，欢迎携带当前版本号和复现信息提交新的 Issue（可关联本单）。
+  > 感谢你反馈这个问题，也谢谢你提供的详细线索！  本轮在独立 Windows 测试客户端（`d0038a7b51aec24e717990218d831c635a79ecb8`，早于相关修复）通过「允许远程桌面」真实入口复现：计划任务直接执行 `node.exe`，弹出打印 `started` 的终端。测试后已关闭该开关，核对新增任务、子进程和终端均已退出。  对应修复已通过 [#20320](https://github.com/makecindy/cindy/pull/20320) 合并：保留 Interactive 会话，改用 GUI 子系统启动器隐藏启动 supervisor，并用 Job Object 约束子进程；已有任务只迁移动作，不主动中断现有连接。后续 [#20545](https://github.com/makecindy/cindy/pull/20545) 补齐迁移失败的分类及授权内重试。已核对当前主干仍使用该启动器，以及修复 PR 记录的真实 Windows 调度、无窗口和停止回收验证。本轮没有切换到修复后的包，也没有操作正式版守护任务。  `0.1.184` 的版本提交早于上述修复；这里不将合并等同于已发布。修复将随包含这些提交的新版本提供，这个 Issue 先关闭。已经打开的旧窗口会保留到原任务自然结束，新动作在下次任务启动时生效。  更新后如果仍遇到相同问题，欢迎重新打开这个 Issue，或新建 Issue 并关联这里，并附客户端版本、复现步骤和脱敏日志，我们会继续跟进。感谢支持！
+
+- **Issue #20555** (2026-12-15): **iPhone Duo 内屏分屏状态下唤起键盘时输入框未正确抬起**
+  *Symptoms*: **提交人**: Sunbelife **客户端版本**: 0.1.180  ---  ### 问题描述 在 iPhone Duo 展开内屏并处于分屏状态使用 Cindy 时，点击输入框唤起系统键盘后，输入框没有正确随键盘向上抬起，导致输入区域位置异常或被遮挡。  ### 复现步骤 1. 在 iPhone Duo 展开内屏，将 Cindy 以分屏状态打开。 2. 在对话界面点击消息输入框唤起系统键盘。 3. 观察输入框是否随键盘正常抬起。  ### 期望行为 在 iPhone Duo 内屏分屏状态下唤起系统键盘时，消息输入框应正确随键盘高度向上抬起，保证完整可见并可正常输入。  ### 故障环境 - **设备与运行模式**：iPhone Duo（展开内屏、分屏状态） --- ## 提交时的任务环境  仅代表提交时快照,不一定是故障环境。OS 来自提交客户端本机,不含 SSH 远端主机;Harness / 模型来自当前任务。与运行环境无关的反馈可忽略本段。 **OS**: macOS arm64 (27.3.0 · Darwin 27.3.0) **Harness**: ACP **Model ID**: ` gemini-4-neon ` **界面语言**: zh-CN
+  **Post-Mortem & Fix Analysis**:
+  > 感谢你反馈这个问题，也谢谢你提供的线索！  相关修复已通过 [PR #20591](https://github.com/makecindy/cindy/pull/20591) 合并：修正了分屏下键盘屏幕坐标被误判为离屏的问题，让普通输入框与停靠输入框都能使用窗口内的实际键盘遮挡高度，并跟随后续高度变化。定向回归测试和当前修复版本的 CI 已通过。  修复将随包含该改动的新版本发布，这个 Issue 已随 PR 合并自动关闭。更新后如果仍遇到相同问题，欢迎重新打开这个 Issue，或新建 Issue 并关联这里。届时请附上客户端版本、复现步骤及相关日志，我们会继续跟进。感谢支持！
+  > **判断**：iPhone Duo 内屏分屏时输入框不随键盘抬起，这个问题已经有了针对性修复。#20591 已合并并关闭本 Issue，当前 main（`3cd7b22`）中可以看到这处改动。完整修复要靠原生和 JS 两部分改动一起生效，目前还缺带有这两部分的 iOS 构建上的真机验收。#20552 是同一提交人、同一版本、同一复现步骤的重复报告，仍处于打开状态。  **行动**：建议由修复作者 @xuzini-xzn 和移动端 QA 一起，确认测试构建同时带有 #18537（iOS 原生窗口内键盘遮挡测量，会改变原生指纹，需要新原生包）和 #20591（JS 判定修复），再到 iPhone Duo 展开内屏的左右分屏下验收：  - 分别进入普通任务、新建任务页、伙伴/群聊，点输入框唤起键盘：输入区完整可见，可以正常输入； - 切换输入法或表情键盘，让键盘高度变化：输入框跟着窗口内的实际遮挡移动； - 收起键盘：输入框回到原位，不留空白，也不再被抬起。  请在 #20552 记下构建号、分屏位置和结果。全部通过后关闭 #20552，标为重复单，并注明从哪个版本开始包含完整修复。  **仅当完整修复构建上仍能复现时**：由移动端开发确认，或补一个最小诊断点，记录同一次键盘弹出时的窗口尺寸、键盘帧（`screenY`/`height`/`width`）、`keyboardOverlap` 和输入框最终位置，不需要会话正文。`keyboardOverlap` 没有上报或数值不对，就查原生窗口测量；数值正确但输入框没抬起，就查对应页面的避让计算。  **技术依据**  - #18537 通过 `UIKeyboardLayoutGuide` 提供窗口内的实际键盘遮挡 `keyboardOverlap`。#20591 修的是它遗漏的一种情况：分屏时键盘通知里的 `screenY` 可能大于窗口高度，原来的 `isOffscreenOrEmptyKeyboardFrame` 在读取遮挡值之前就把键盘判成离屏、返回 0，`keyboardDidShow` 还会清掉后续更新要用的键盘帧。 - 现在 main 上的 `apps/mobile/src/session/keyboardOverlap.ts` 只在 `windowOverlap === undefined` 时才按屏幕坐标判
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -804,1019 +801,1327 @@ export const useCodexAuth = () => ({ state: { kind: 'unauthenticated' }, recover
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d06c33c9` (2026-12-09)
-**Commit Message**: fix(mobile): 修复 iOS SwiftUI Form 越界滚动与 AVAudioEngine 异常闪退 (#16996)
+### Incident Patch 1: `9bf83f57` (2026-12-16)
+**Commit Message**: fix(orca): 远端 Worker 会话消失后结束待回报快轮询 (#20718)
 
-* fix(mobile): 修复 iOS SwiftUI Form 越界滚动与 AVAudioEngine 异常闪退
-
-结合 TestFlight / Xcode Organizer 全量线上崩溃分析，修复两类剩余未解决的 iOS / watchOS 原生闪退：
-
-1. SwiftUI Form 首次滚动越界闪退（UpdateCoalescingCollectionView / _validateScrollingTargetIndexPath:）：
-   - 更新 dependency-patches/@[REDACTED_EMAIL]，在 FormView.swift 引入 FormInitialScrollCoordinator，在 onDisappear 与目标变更时取消排队滚动，并在执行前校验可见性、非空 children 与当前目标，通过无动画 Transaction 执行 scrollTo。
-   - 在 UnifiedModelPickerView.ios.tsx 中对隐藏、搜索中、查询挂起及筛选重置后的 Form 抑制 initialScrollTargetId，并确保 railPosition 仅绑定当前已渲染的 source ID。
-
-2. AVFAudio / AVAudioEngine Objective-C NSException 闪退（_AVAE_Check / installTapOnBus:）：
-   - 在 XdtAudioCapture.m 中为引擎启动、入队播放、播放进度读取、停止播放、提示音播放及停止路径补齐 @try/@catch (NSException *)，并校验 player/cuePlayer 仍附着于当前引擎且音频标记非空。
-   - 在 cindy-hold-to-talk 新增 CindyHoldToTalkObjCException 桥接类并启用 DEFINES_MODULE，HoldToTalkSpeech.swift 重启前先 stop、installTap 前先 removeTap，并将全部 AVAudioEngine 调用包入 ObjC 异常保护转为 Swift Error。
-   - 在 WatchVoiceAudioEngine.swift 中为排空与停播路径增加 engine.isRunning 与 attachedNodes 守卫，并监听 AVAudioEngineConfigurationChange 进行安全清理。
-
-3. 回归测试与补丁说明：
-   - 补充 mobileNativeBoundaryContracts.test.ts、uni
-
-**File**: `apps/mobile/modules/cindy-hold-to-talk/ios/CindyHoldToTalk.podspec` (modified, +5/-1)
-```diff
-@@ -12,5 +12,9 @@ Pod::Spec.new do |s|
-   s.static_framework = true
-   s.dependency 'ExpoModulesCore'
-   s.frameworks = 'AVFAudio', 'CoreImage', 'Speech'
--  s.source_files = '**/*.swift'
-+  s.pod_target_xcconfig = {
-+    'DEFINES_MODULE' => 'YES',
-+    'SWIFT_COMPILATION_MODE' => 'wholemodule'
-+  }
-+  s.source_files = '**/*.{h,m,swift}'
- end
-```
-
-**File**: `apps/mobile/modules/cindy-hold-to-talk/ios/CindyHoldToTalkObjCException.h` (added, +8/-0)
-```diff
-@@ -0,0 +1,8 @@
-+#import <Foundation/Foundation.h>
-+
-+NS_ASSUME_NONNULL_BEGIN
-+@interface CindyHoldToTalkObjCException : NSObject
-++ (BOOL)tryExecute:(void (NS_NOESCAPE ^)(void))block
-+             error:(NSError * _Nullable * _Nullable)error;
-+@end
-+NS_ASSUME_NONNULL_END
-```
-
-**File**: `apps/mobile/modules/cindy-hold-to-talk/ios/CindyHoldToTalkObjCException.m` (added, +23/-0)
-```diff
-@@ -0,0 +1,23 @@
-+#import "CindyHoldToTalkObjCException.h"
-+
-+@implementation CindyHoldToTalkObjCException
-+
-++ (BOOL)tryExecute:(void (NS_NOESCAPE ^)(void))block
-+             error:(NSError * _Nullable * _Nullable)error {
-+  @try {
-+    block();
-+    return YES;
-+  } @catch (NSException *exception) {
-+    if (error != NULL) {
-+      NSString *reason = exception.reason.length > 0 ? exception.reason : exception.name;
-+      *error = [NSError errorWithDomain:@"CindyHoldToTalkObjCException"
-+                                   code:1
-+                               userInfo:@{
-+                                 NSLocalizedDescriptionKey: reason ?: @"Objective-C exception."
-+                               }];
-+    }
-+    return NO;
-+  }
-+}
-+
-+@end
-```
-
-**File**: `apps/mobile/modules/cindy-hold-to-talk/ios/HoldToTalkSpeech.swift` (modified, +43/-11)
-```diff
-@@ -302,6 +302,7 @@ final class HoldToTalkMicrophone: HoldToTalkAudioSource, @unchecked Sendable {
-       guard await AVAudioApplication.requestRecordPermission() else { throw HoldToTalkFailure.microphoneDenied }
-     default: break
-     }
-+    stop()
-     let session = AVAudioSession.sharedInstance()
-     let saved = (category: session.category, mode: session.mode, options: session.categoryOptions)
-     do {
-@@ -313,22 +314,51 @@ final class HoldToTalkMicrophone: HoldToTalkAudioSource, @unchecked Sendable {
-       throw HoldToTalkFailure.microphoneUnavailable
-     }
-     let engine = AVAudioEngine()
--    let input = engine.inputNode
--    let hardware = input.outputFormat(forBus: 0)
--    guard hardware.sampleRate > 0, hardware.channelCount > 0,
-+    var inputNode: AVAudioInputNode?
-+    var hardwareFormat: AVAudioFormat?
-+    do {
-+      try CindyHoldToTalkObjCException.tryExecute {
-+        let node = engine.inputNode
-+        inputNode = node
-+        hardwareFormat = node.outputFormat(forBus: 0)
-+      }
-+    } catch {
-+      Self.log.error("microphone input unavailable: \(error.localizedDescription, privacy: .public)")
-+      deactivate(saved)
-+      throw HoldToTalkFailure.microphoneUnavailable
-+    }
-+    guard let input = inputNode,
-+          let hardware = hardwareFormat,
-+          hardware.sampleRate > 0, hardware.channelCount > 0,
-           let converter = HoldToTalkAudioConverter(from: hardware, to: format.format) else {
-       deactivate(saved)
-       throw HoldToTalkFailure.microphoneUnavailable
-     }
-     let (stream, continuation) = AsyncStream.makeStream(of: HoldToTalkAudioChunk.self)
--    input.installTap(onBus: 0, bufferSize: Self.tapFrames, format: hardware) { buffer, _ in
--      if let chunk = converter.convert(buffer) { continuation.yield(chunk) }
--    }
--    engine.prepare()
-     do {
--      try engine.start()
-+      try CindyHoldToTalkObjCException.tryExecute {
-+        input.removeTap(onBus: 0)
-+        input.installTap(onBus: 0, bufferSize: Self.tapFrames, format: hardware) { buffer, _ in
-+          if let chunk = converter.convert(buffer) { continuation.yield(chunk) }
-+        }
-+        engine.prepare()
-+      }
-+      var startError: Error?
-+      try CindyHoldToTalkObjCException.tryExecute {
-+        do {
-+          try engine.start()
-+        } catch {
-+          startError = error
-+        }
-+      }
-+      if let startError {
-+        throw startError
-+      }
-     } catch {
--      input.removeTap(onBus: 0)
-+      try? CindyHoldToTalkObjCException.tryExecute {
-+        input.removeTap(onBus: 0)
-+        engine.stop()
-+      }
-       deactivate(saved)
-       Self.log.error("microphone failed to start: \(error.localizedDescription, privacy: .public)")
-       throw HoldToTalkFailure.microphoneUnavailable
-@@ -351,8 +381,10 @@ final class HoldToTalkMicrophone: HoldToTalkAudioSource, @unchecked Sendable {
-       return (self.engine, self.continuation, self.previous)
-     }
-     guard let engine else { return }
--    engine.inputNode.removeTap(onBus: 0)
--    engine.stop()
-+    try? CindyHoldToTalkObjCException.tryExecute {
-+      engine.inputNode.removeTap(onBus: 0)
-+      engine.stop()
-+    }
-     continuation?.finish()
-     if let saved { deactivate(saved) }
-   }
-```
-
-**File**: `apps/mobile/modules/xdt-mobile-realtime-audio/ios/XdtAudioCapture.m` (modified, +168/-116)
-```diff
-@@ -75,6 +75,15 @@ static void MixCueTone(float *out, NSUInteger totalFrames, double sampleRate,
-   }
- }
- 
-+static NSError *AudioCaptureExceptionError(NSException *exception) {
-+  NSString *reason = exception.reason.length > 0 ? exception.reason : exception.name;
-+  return [NSError errorWithDomain:@"XdtAudioCapture"
-+                             code:4
-+                         userInfo:@{
-+                           NSLocalizedDescriptionKey: reason ?: @"AVAudioEngine exception."
-+                         }];
-+}
-+
- @implementation XdtAudioCapture {
-   AudioRing *_ring;
-   AVAudioSinkNode *_sink;
-@@ -176,80 +185,80 @@ - (BOOL)startEngineWithSampleRate:(double)sampleRate
-                playbackSampleRate:(double)playbackSampleRate
-                             error:(NSError **)error {
-   [self stop];
--  // A graph whose input unit survived session deactivation can accept start()
--  // yet deliver no frames after a route/configuration change. Create it only
--  // after the caller has activated the current session.
--  _engine = [AVAudioEngine new];
--  AVAudioInputNode *input = _engine.inputNode;
--  _voiceProcessingActive = NO;
--  if (enableVoiceProcessing) {
--    NSError *vpError = nil;
--    if ([input setVoiceProcessingEnabled:YES error:&vpError]) {
--      _voiceProcessingActive = YES;
-+  @try {
-+    _engine = [AVAudioEngine new];
-+    AVAudioInputNode *input = _engine.inputNode;
-+    _voiceProcessingActive = NO;
-+    if (enableVoiceProcessing) {
-+      NSError *vpError = nil;
-+      if ([input setVoiceProcessingEnabled:YES error:&vpError]) {
-+        _voiceProcessingActive = YES;
-+      }
-     }
--  }
--  AVAudioFormat *format = [input outputFormatForBus:0];
--  if (format.commonFormat != AVAudioPCMFormatFloat32 || format.sampleRate <= 0 || format.channelCount == 0 ||
--      !isfinite(sampleRate) || sampleRate < 8000 || sampleRate > 192000) {
--    if (error) *error = [NSError errorWithDomain:@"XdtAudioCapture" code:1
--      userInfo:@{NSLocalizedDescriptionKey: @"Microphone did not provide a supported PCM format."}];
--    [self stop];
--    return NO;
--  }
--  atomic_store(&_ring->written, 0);
--  atomic_store(&_ring->read, 0);
--  atomic_store(&_ring->overflow, false);
--  _inputSampleRate = format.sampleRate;
--  _targetRate = sampleRate;
--  _playbackRate = (isfinite(playbackSampleRate) && playbackSampleRate >= 8000 && playbackSampleRate <= 48000)
--    ? playbackSampleRate : 24000.0;
--  _sourceFrames = _outputFrames = 0;
--  _chunkIndex = 0;
--  _pending = [NSMutableData new];
--  _hostAnchor = mach_absolute_time();
--  _wallAnchor = NSDate.date.timeIntervalSince1970 * 1000;
--  _captureMuted = NO;
--  _activePlaybackItemId = nil;
--  _activePlaybackStartMs = 0;
--  _activePlaybackQueuedMs = 0;
--  _lastLevelEmitMs = 0;
--  _playbackGeneration++;
-+    AVAudioFormat *format = [input outputFormatForBus:0];
-+    if (format.commonFormat != AVAudioPCMFormatFloat32 || format.sampleRate <= 0 || format.channelCount == 0 ||
-+        !isfinite(sampleRate) || sampleRate < 8000 || sampleRate > 192000) {
-+      if (error) *error = [NSError errorWithDomain:@"XdtAudioCapture" code:1
-+        userInfo:@{NSLocalizedDescriptionKey: @"Microphone did not provide a supported PCM format."}];
-+      [self stop];
-+      return NO;
-+    }
-+    atomic_store(&_ring->written, 0);
-+    atomic_store(&_ring->read, 0);
-+    atomic_store(&_ring->overflow, false);
-+    _inputSampleRate = format.sampleRate;
-+    _targetRate = sampleRate;
-+    _playbackRate = (isfinite(playbackSampleRate) && playbackSampleRate >= 8000 && playbackSampleRate <= 48000)
-+      ? playbackSampleRate : 24000.0;
-+    _sourceFrames = _outputFrames = 0;
-+    _chunkIndex = 0;
-+    _pending = [NSMutableData new];
-+    _hostAnchor = mach_absolute_time();
-+    _wallAnchor = NSDate.date.timeIntervalSince1970 * 1000;
-+    _captureMuted = NO;
-+    _activePlaybackItemId = nil;
-+    _activePlaybackStartMs = 0;
-+    _activePlaybackQueuedMs = 0;
-+    _lastLevelEmitMs = 0;
-+    _playbackGeneration++;
- 
--  AudioRing *ring = _ring;
--  // No ObjC/Swift calls, allocation, dispatch or locks in this receiver.
--  _sink = [[AVAudioSinkNode alloc] initWithReceiverBlock:^OSStatus(
--    const AudioTimeStamp *time, AVAudioFrameCount frames, const AudioBufferList *data) {
--      return Capture(ring, time, frames, data);
--  }];
--  [_engine attachNode:_sink];
--  [_engine connect:input to:_sink format:format];
-+    AudioRing *ring = _ring;
-+    _sink = [[AVAudioSinkNode alloc] initWithReceiverBlock:^OSStatus(
-+      const AudioTimeStamp *time, AVAudioFrameCount frames, const AudioBufferList *data) {
-+        return Capture(ring, time, frames, data);
-+    }];
-+    [_engine attachNode:_sink];
-+    [_engine connect:input to:_sink format:format];
- 
--  if (fullDuplex) {
--    // Attach full-duplex streaming speech & cue players on the SAME AVAudioEngine
--    // so hardware VoiceProcessingIO (when active) receives the exact downlink echo reference.
--    _playbackFormat = [[AVAudioFormat alloc] initWithCommonFormat:AVAud
-```
-
-**File**: `apps/mobile/modules/xdt-mobile-realtime-audio/ios/XdtMobileRealtimeAudioModule.swift` (modified, +8/-2)
-```diff
-@@ -82,7 +82,12 @@ public class XdtMobileRealtimeAudioModule: Module {
-       return self.sessionStateQueue.sync { () -> Bool in
-         guard self.isCapturing else { return false }
-         let pcmData = Data(base64Encoded: base64Pcm16) ?? Data()
--        return self.capture.enqueuePlaybackItemId(itemId, pcm16: pcmData, sampleRate: sampleRate, done: done)
-+        guard self.capture.enqueuePlaybackItemId(itemId, pcm16: pcmData, sampleRate: sampleRate, done: done) else {
-+          self.emitError("Realtime audio playback failed.", playbackFailed: true)
-+          self.stopCaptureLocked(deactivateImmediately: true)
-+          return false
-+        }
-+        return true
-       }
-     }
- 
-@@ -446,8 +451,9 @@ public class XdtMobileRealtimeAudioModule: Module {
-     }
-   }
- 
--  private func emitError(_ message: String, interruptionOutcome: String? = nil) {
-+  private func emitError(_ message: String, interruptionOutcome: String? = nil, playbackFailed: Bool = false) {
-     var fields: [String: Any] = ["message": message, "captureId": captureId]
-+    if playbackFailed { fields["playbackFailed"] = true }
-     if let interruptionOutcome {
-       fields["interruptionOutcome"] = interruptionOutcome
-       fields["interruptionReason"] = interruptionReason
-```
-
-**File**: `apps/mobile/plugins/watch-voice/WatchVoiceAudioEngine.swift` (modified, +28/-3)
-```diff
-@@ -20,6 +20,7 @@ final class WatchVoiceAudioEngine {
-   private var playbackTimer: DispatchSourceTimer?
-   private var interruptionObserver: NSObjectProtocol?
-   private var routeObserver: NSObjectProtocol?
-+  private var configChangeObserver: NSObjectProtocol?
-   private var isRunning = false
-   private var inputTapInstalled = false
-   private var playbackEpoch: UInt64 = 0
-@@ -84,7 +85,10 @@ final class WatchVoiceAudioEngine {
-   private func stopPlaybackLocked(nextGeneration: UInt32) {
-     playbackEpoch &+= 1
-     scheduledBuffers = 0
--    player.stop()
-+    if engine.attachedNodes.contains(player) {
-+      player.stop()
-+      player.reset()
-+    }
-     chunker.setAssistantSpeaking(false)
-     jitterBuffer.reset(generation: nextGeneration)
-   }
-@@ -201,7 +205,12 @@ final class WatchVoiceAudioEngine {
-   }
- 
-   private func drainJitterLocked() {
--    guard isRunning, let format = activePlaybackFormat else { return }
-+    guard isRunning,
-+          engine.isRunning,
-+          engine.attachedNodes.contains(player),
-+          let format = activePlaybackFormat else {
-+      return
-+    }
-     while scheduledBuffers < 2, let ready = jitterBuffer.pullNext(allowEmptyEnd: scheduledBuffers == 0) {
-       let chunk = ready.chunk
-       if !chunk.pcm16.isEmpty {
-@@ -228,7 +237,7 @@ final class WatchVoiceAudioEngine {
-               self.drainJitterLocked()
-             }
-           }
--          if !player.isPlaying { player.play() }
-+          if engine.isRunning && !player.isPlaying { player.play() }
-         }
-       } else {
-         reportPlaybackLocked(chunk: chunk, playedMs: ready.playedMs, level: ready.level, finished: ready.finished)
-@@ -333,6 +342,18 @@ final class WatchVoiceAudioEngine {
-       self.queue.async { self.chunker.setRoute(nextRoute) }
-       self.onRouteChanged?(nextRoute)
-     }
-+    configChangeObserver = center.addObserver(
-+      forName: .AVAudioEngineConfigurationChange,
-+      object: engine,
-+      queue: nil
-+    ) { [weak self] _ in
-+      guard let self else { return }
-+      self.queue.async { [weak self] in
-+        guard let self, self.isRunning, !self.engine.isRunning else { return }
-+        self.stopLocked(preservingInterruption: true)
-+        self.onAudioError?(.microphone)
-+      }
-+    }
-   }
- 
-   private func removeObservers() {
-@@ -345,6 +366,10 @@ final class WatchVoiceAudioEngine {
-       center.removeObserver(obs)
-       routeObserver = nil
-     }
-+    if let obs = configChangeObserver {
-+      center.removeObserver(obs)
-+      configChangeObserver = nil
-+    }
-   }
- }
- #endif
-```
-
-**File**: `apps/mobile/src/__tests__/mobileNativeBoundaryContracts.test.ts` (modified, +49/-0)
-```diff
-@@ -148,6 +148,7 @@ describe('mobile native boundary contracts', () => {
-     expect(iosModule).toContain('.allowBluetoothA2DP');
-     expect(iosModule).toContain('ownedSessionMode');
-     expect(iosModule).toContain('AVAudioEngineConfigurationChange');
-+    expect(iosModule).toMatch(/guard self\.capture\.enqueuePlaybackItemId\([^\n]+\) else \{\s*self\.emitError\("Realtime audio playback failed\.", playbackFailed: true\)\s*self\.stopCaptureLocked\(deactivateImmediately: true\)\s*return false/);
-     expect(iosModule).toContain('AVAudioSession.InterruptionType.ended');
-     expect(iosModule).toContain('.shouldResume');
-     expect(iosModule).toContain('chunkIndexBase');
-@@ -216,6 +217,54 @@ describe('mobile native boundary contracts', () => {
-     const installTapIndex = watchAudio.indexOf('inputNode.installTap(onBus: 0');
-     expect(removeTapIndex).toBeGreaterThan(-1);
-     expect(installTapIndex).toBeGreaterThan(removeTapIndex);
-+    expect(watchAudio).toContain('engine.isRunning,');
-+    expect(watchAudio).toContain('engine.attachedNodes.contains(player)');
-+    expect(watchAudio).toContain('forName: .AVAudioEngineConfigurationChange');
-+
-+    const audioCaptureObjC = readFileSync(
-+      resolve(process.cwd(), 'modules/xdt-mobile-realtime-audio/ios/XdtAudioCapture.m'),
-+      'utf8',
-+    );
-+    expect(audioCaptureObjC).toContain('AudioCaptureExceptionError(NSException *exception)');
-+    expect(audioCaptureObjC).toContain('_player.engine != _engine');
-+    expect(audioCaptureObjC).toContain('_cuePlayer.engine != _engine');
-+    expect(audioCaptureObjC).toContain('if (!marker) return NO;');
-+    expect((audioCaptureObjC.match(/@catch \(NSException \*exception\)/g) ?? []).length).toBeGreaterThanOrEqual(8);
-+
-+    const holdToTalkSpeech = readFileSync(
-+      resolve(process.cwd(), 'modules/cindy-hold-to-talk/ios/HoldToTalkSpeech.swift'),
-+      'utf8',
-+    );
-+    const holdToTalkPodspec = readFileSync(
-+      resolve(process.cwd(), 'modules/cindy-hold-to-talk/ios/CindyHoldToTalk.podspec'),
-+      'utf8',
-+    );
-+    const holdToTalkObjCHeader = readFileSync(
-+      resolve(process.cwd(), 'modules/cindy-hold-to-talk/ios/CindyHoldToTalkObjCException.h'),
-+      'utf8',
-+    );
-+    const holdToTalkObjCImpl = readFileSync(
-+      resolve(process.cwd(), 'modules/cindy-hold-to-talk/ios/CindyHoldToTalkObjCException.m'),
-+      'utf8',
-+    );
-+    expect(holdToTalkPodspec).toContain("s.source_files = '**/*.{h,m,swift}'");
-+    expect(holdToTalkPodspec).toContain("'DEFINES_MODULE' => 'YES'");
-+    expect(holdToTalkObjCHeader).toContain('+ (BOOL)tryExecute:');
-+    expect(holdToTalkObjCImpl).toContain('@catch (NSException *exception)');
-+    const holdRemoveTap = holdToTalkSpeech.indexOf('input.removeTap(onBus: 0)');
-+    const holdInstallTap = holdToTalkSpeech.indexOf('input.installTap(onBus: 0');
-+    expect(holdRemoveTap).toBeGreaterThan(-1);
-+    expect(holdInstallTap).toBeGreaterThan(holdRemoveTap);
-+    expect(holdToTalkSpeech).toContain('CindyHoldToTalkObjCException.tryExecute');
-+
-+    const expoUiPatch = readFileSync(
-+      resolve(process.cwd(), '../../dependency-patches/@expo__ui@58.0.27.patch'),
-+      'utf8',
-+    );
-+    expect(expoUiPatch).toContain('FormInitialScrollCoordinator');
-+    expect(expoUiPatch).toContain('scrollCoordinator.cancel()');
-+    expect(expoUiPatch).toContain('!(props?.children ?? []).isEmpty');
-+    expect(expoUiPatch).toContain('transaction.animation = nil');
- 
-     const incomingShare = readFileSync(
-       resolve(process.cwd(), 'modules/cindy-incoming-share/ios/CindyIncomingShareModule.swift'),
-```
-
----
-
-### Incident Patch 2: `6ddb8843` (2026-12-09)
-**Commit Message**: fix(plugins): 说明社区插件提审失败原因并支持重新检查 (#16595)
-
-fix(plugins): explain community publishing blockers
+Only settle a matching projection failure through the existing terminal report flow. Keep unknown handoffs durable until the Lead receipt can be reconciled.
 
 Assisted-by: Cindy (https://cindy.app)
 
-Signed-off-by: Chris <[REDACTED_EMAIL]>
-Co-authored-by: Chris <[REDACTED_EMAIL]>
+Signed-off-by: DavidShen <[REDACTED_EMAIL]>
 
-**File**: `apps/desktop/src/renderer/features/plugin/MyPluginsPage.tsx` (modified, +6/-4)
+**File**: `apps/desktop/src/main/maker-ipc/__tests__/orcaRemoteWorkerRuntime.test.ts` (modified, +116/-0)
 ```diff
-@@ -31,7 +31,7 @@ import { useAuth } from '@/contexts/AuthContext';
- import { usePluginReviewUpdates } from '@/contexts/PluginReviewUpdatesContext';
- import { useTeamPublishProgress } from '@/contexts/TeamPublishProgressContext';
- import { AttentionDot } from '@/components/sidebar/AttentionDot';
--import { contributionErrorKey, useContributionPreview } from './lib/useContributionPreview';
-+import { contributionBlockerText, contributionErrorKey, useContributionPreview } from './lib/useContributionPreview';
- export { contributionErrorKey } from './lib/useContributionPreview';
- import type {
-   PluginContributionsApi,
-@@ -776,7 +776,9 @@ export function MyPluginsPage({
-   if (updateContext.current.key !== updateKey) updateContext.current = { key: updateKey, token: {} };
-   const currentUpdateDraft = useContributionPreview(updateKey,
-     canPrepareUpdate ? updateInstanceId : undefined, updateVersion, preparePreview, reader.discard);
--  const updateBlocker = currentUpdateDraft?.prepared?.preflight?.blockers[0];
-+  const updatePreflight = currentUpdateDraft?.prepared?.preflight;
-+  const updateBlocker = updatePreflight?.blockers[0];
-+  const updateBlocked = Boolean(updateBlocker) || updatePreflight?.actions.canSubmit === false;
-   const published = publishedContent?.key === publishedKey ? publishedContent : null;
-   const listedDetail = plugin?.market.state === 'available' ? published?.value : null;
-   const listedVersion = plugin?.market.state === 'available' ? plugin.market.version : null;
-@@ -850,8 +852,8 @@ export function MyPluginsPage({
-         preparing: canPrepareUpdate && !currentUpdateDraft?.prepared && !currentUpdateDraft?.error,
-         versionAlreadySubmitted: updateBlocker?.code === 'VERSION_ALREADY_SUBMITTED',
-         error: currentUpdateDraft?.error ?? undefined,
--        blocker: updateBlocker
--          ? t(`${copy}.errors.${updateBlocker.code}`, { defaultValue: t(`${copy}.errors.PRECONDITION_FAILED`) })
-+        blocker: updateBlocked
-+          ? contributionBlockerText(t, updateBlocker?.code)
-           : plugin.publisherKind === 'official' ? undefined : updateUnavailable,
-       }}
-       published={listedDetail ?? null}
-```
-
-**File**: `apps/desktop/src/renderer/features/plugin/PluginPublishDialog.tsx` (modified, +23/-14)
-```diff
-@@ -12,7 +12,7 @@ import type {
- import type { PersonalPluginSummary } from '../../../shared/pluginAuthor';
- import type { GhostPluginListItem } from './lib/ghostPluginViewModel';
- import { teamLocalBlocker } from './team/teamPluginModel';
--import { contributionErrorKey, useContributionPreview } from './lib/useContributionPreview';
-+import { contributionBlockerText, contributionErrorKey, useContributionPreview } from './lib/useContributionPreview';
- import { GhostPluginIcon } from './GhostPluginIcon';
- import { PluginDetailRecordRow } from './PluginDetailRecord';
- 
-@@ -86,7 +86,7 @@ export function PluginPublishDialog({
-     mounted.current = true;
-     return () => { mounted.current = false; };
-   }, []);
--  const pickerReadKey = JSON.stringify([ownerKey, installedRevision, submissionRevision]);
-+  const pickerReadKey = JSON.stringify([ownerKey, installedRevision, submissionRevision, pickerRefresh]);
-   const pickerRead = pickerPlugins?.key === pickerReadKey ? pickerPlugins : null;
-   const pickerReady = !reader.list || Boolean(pickerRead && !pickerRead.failure);
-   const pickerItem = localPlugins.find(item => item.id === pickerSelection);
-@@ -107,15 +107,19 @@ export function PluginPublishDialog({
-   const selectedVersionRead = versionRead?.key === versionReadKey ? versionRead : null;
-   const selectedPickerUnavailable = initialUnavailable ?? (selectedVersionRead?.used ? `${copy}.errors.VERSION_ALREADY_SUBMITTED` : null);
-   const versionReady = !reader.releases || !selectedPlugin || Boolean(selectedVersionRead && !selectedVersionRead.used && !selectedVersionRead.failure);
--  const pickerKey = JSON.stringify([pickerReadKey, location.key, pickerSelection, pickerItem?.version, pickerRefresh]);
-+  const pickerKey = JSON.stringify([pickerReadKey, location.key, pickerSelection, pickerItem?.version]);
-   const pickerContextKey = JSON.stringify([pickerKey, open]);
-   const pickerContext = useRef({ key: pickerContextKey, token: {}, open });
-   if (pickerContext.current.key !== pickerContextKey)
-     pickerContext.current = { key: pickerContextKey, token: {}, open };
-   const currentPickerDraft = useContributionPreview(pickerKey,
-     publicTarget && pickerReady && versionReady && !selectedPickerUnavailable ? pickerItem?.id : undefined,
-     publicTarget ? pickerItem?.version : undefined, onPrepare ?? reader.prepare, reader.discard);
--  const pickerBlocker = currentPickerDraft?.prepared?.preflight?.blockers[0];
-+  const preflight = currentPickerDraft?.prepared?.preflight;
-+  const pickerBlocker = preflight?.blockers[0];
-+  const pickerBlocked = Boolean(pickerBlocker) || preflight?.actions.canSubmit === false;
-+  const pickerFailure = pickerRead?.failure ?? selectedVersionRead?.failure ?? currentPickerDraft?.error;
-+  const publicReady = pickerReady && !selectedPickerUnavailable && !pickerBlocked && preflight?.actions.canSubmit === true;
- 
-   useEffect(() => {
-     let disposed = false;
-@@ -217,7 +221,7 @@ export function PluginPublishDialog({
-   }) => (
-     <button type="button" key={local.id}
-       className="flex w-full min-w-0 items-start gap-3 rounded-lg p-2 text-left transition-colors duration-[var(--motion-fast)] aria-pressed:bg-[var(--surface-chip)] enabled:aria-[pressed=false]:hover:bg-[var(--surface-hover-soft)] enabled:active:bg-[var(--surface-chip)] focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--focus-ring)] disabled:opacity-60"
--      aria-label={`${local.name} · ${local.version} · ${local.id}`}
-+      aria-label={`${local.name} · ${local.version} · ${(publicTarget && local.ghostId) || local.id}`}
-       aria-describedby={options.unavailable ? `${pickerStatusId}-${local.id}` : undefined}
-       aria-pressed={options.selected}
-       disabled={options.disabled}
-@@ -226,7 +230,7 @@ export function PluginPublishDialog({
-       <span className="min-w-0 flex-1 [overflow-wrap:anywhere]">
-         <span className={`block text-14 font-medium leading-[1.4286] ${options.unavailable ? 'text-[var(--confirm-desc)]' : 'text-[var(--confirm-title)]'}`}>{local.name}</span>
-         <span className="mt-1 block text-12 leading-[1.3333] text-[var(--confirm-desc)]">
--          <span className="tabular-nums">{local.version}</span> · <code>{local.id}</code>
-+          <span className="tabular-nums">{local.version}</span> · <code>{(publicTarget && local.ghostId) || local.id}</code>
-         </span>
-         {options.unavailable ? <span id={`${pickerStatusId}-${local.id}`} className="mt-1 block text-13 leading-[1.5385] text-[var(--confirm-desc)]">{t(options.unavailable, options.unavailableValues)}</span> : null}
-       </span>
-@@ -251,11 +255,11 @@ export function PluginPublishDialog({
-             if (!pickerContext.current.open) onClosed();
-           }}
-           onInteractOutside={event => event.preventDefault()}
--          className="modal-panel fixed left-1/2 top-1/2 z-modal flex max-h-[70vh] w-[calc(100vw-32px)] max-w-xl -translate-x-1/2 -translate-y-1/2 flex-col p-6">
-+          className="m
-```
-
-**File**: `apps/desktop/src/renderer/features/plugin/__tests__/MyPluginsPage.test.tsx` (modified, +27/-0)
-```diff
-@@ -858,6 +858,33 @@ describe('My Plugins facts', () => {
-     expect(api.submit).not.toHaveBeenCalled();
+@@ -1135,6 +1135,122 @@ describe('orca remote worker runtime', () => {
+     });
    });
  
-+  it('explains a reserved community plugin ID and checks again without submitting', async () => {
-+    const api = reader();
-+    vi.mocked(api.list).mockResolvedValue({ plugins: [], nextCursor: null, queriedAt: at });
-+    const local = {
-+      id: 'exact-instance',
-+      ghostId: 'cindy-test',
-+      name: 'Local Plugin',
-+      version: '1.0.0',
-+    } as GhostPluginListItem;
-+    const prepared = packagePreview(local.id, local.version);
-+    prepared.preflight!.actions.canSubmit = false;
-+    prepared.preflight!.blockers = [{ code: 'PLUGIN_GHOST_ID_RESERVED', message: 'Reserved' }];
-+    vi.mocked(api.prepare).mockResolvedValue(prepared);
-+    view(api, false, {}, [local]);
-+
-+    fireEvent.click(screen.getByRole('button', { name: `${prefix}.publishPlugin` }));
-+    const picker = screen.getByRole('dialog');
-+    await selectPublishingPlugin('Local Plugin · 1.0.0 · cindy-test');
-+    expect(await within(picker).findByText(`${prefix}.errors.PLUGIN_GHOST_ID_RESERVED`)).toBeTruthy();
-+    expect(within(picker).queryByText(`${prefix}.confirmPublic`)).toBeNull();
-+    expect(within(picker).queryByRole('button', { name: `${prefix}.submitVersion 1.0.0` })).toBeNull();
-+
-+    fireEvent.click(within(picker).getByRole('button', { name: `${prefix}.refreshSummary` }));
-+    await waitFor(() => expect(api.prepare).toHaveBeenCalledTimes(2));
-+    expect(api.submit).not.toHaveBeenCalled();
++  it.each([1, 2])('retires a restored report when projection %i confirms its session is gone', async missingAt => {
++    const { runtime, deps, invoke, state } = setup({
++      receipts: { a: 'accepted' }, assistant: { id: 'reply-a', content: 'Unverified candidate' },
++    });
++    runtime.stop();
++    const original = invoke.getMockImplementation()!;
++    let projections = 0;
++    invoke.mockImplementation(async (device, channel, args) => {
++      if (channel === 'maker:list-active') return { sessions: [] };
++      if (channel === 'maker:input:get-projection' && ++projections === missingAt) {
++        throw new Error('[NOT_FOUND] Session remote-1 not found');
++      }
++      return original(device, channel, args);
++    });
++    const restored = createOrcaRemoteWorkerRuntime(deps);
++    restored.track({ ...ref, pendingReport: { clientIds: ['a'], baselineMessageId: null } });
++    const scheduled = vi.mocked(deps.setTimeout).mock.lastCall!;
++    expect(scheduled[1]).toBe(2_000);
++    scheduled[0]();
++    await new Promise<void>(resolve => setImmediate(resolve));
++    expect(deps.setTimeout).toHaveBeenLastCalledWith(expect.any(Function), 15_000);
++    expect(deps.onTurnEnded).toHaveBeenCalledExactlyOnceWith('proxy-1', {
++      status: 'error', finalText: '', diagnostic: expect.stringContaining('无法确认'),
++    });
++    expect(deps.onTurnReport).toHaveBeenCalledWith({ proxySessionId: 'proxy-1', inputClientIds: ['a'] });
++    expect(deps.saveReport).toHaveBeenCalledExactlyOnceWith('worker-1', null, undefined);
++    expect(restored.hasPendingReport('proxy-1')).toBe(false);
++    expect(restored.isRemote('proxy-1')).toBe(true);
++    await restored.pollNow();
++    restored.stop();
++    const restarted = createOrcaRemoteWorkerRuntime(deps);
++    restarted.track({ ...ref, pendingReport: vi.mocked(deps.saveReport).mock.lastCall![1] });
++    await restarted.pollNow();
++    expect(restarted.hasPendingReport('proxy-1')).toBe(false);
++    expect(projections).toBe(missingAt);
++    expect(deps.onTurnEnded).toHaveBeenCalledOnce();
++    expect(deps.log.warn).not.toHaveBeenCalled();
++    expect(state.enqueued).toHaveLength(0);
++    restarted.stop();
 +  });
 +
-   it('discards a snapshot that arrives after closing and reopening the same selection', async () => {
-     const api = reader();
-     vi.mocked(api.list).mockResolvedValue({ plugins: [], nextCursor: null, queriedAt: at });
++  it('keeps a matching history error retryable while a missing peer on the same device settles', async () => {
++    const { runtime, deps, invoke, state } = setup({ receipts: { a: 'accepted' } });
++    const pendingReport = { clientIds: ['a'], baselineMessageId: null };
++    runtime.untrack('proxy-1');
++    runtime.track({ ...ref, pendingReport });
++    runtime.track({ ...ref, workerId: 'worker-2', proxySessionId: 'proxy-2', remoteSessionId: 'remote-2', pendingReport });
++    const original = invoke.getMockImplementation()!;
++    invoke.mockImplementation(async (device, channel, args) => {
++      if (channel === 'maker:input:get-projection' && args[0] === 'remote-1') {
++        throw new Error('[NOT_FOUND] Session remote-1 not found');
++      }
++      if (channel === 'local-db:history:messages') throw new Error('[NOT_FOUND] Session remote-2 not found');
++      return original(device, channel, args);
++    });
++    await runtime.pollNow();
++    expect(deps.onTurnEnded).toHaveBeenCalledExactlyOnceWith('proxy-1', expect.objectContaining({ status: 'error' }));
++    expect(runtime.hasPendingReport('proxy-2')).toBe(true);
++    expect(runtime.isReachable('proxy-2')).toBe(true);
++    invoke.mockImplementation(original);
++    state.assistant = { id: 'reply', content: 'Recovered' };
++    await runtime.pollNow();
++    expect(deps.onTurnEnded).toHaveBeenLastCalledWith('proxy-2', { status: 'done', finalText: 'Recovered' });
++    expect(runtime.hasPendingReport('proxy-2')).toBe(false);
++  });
++
++  it.each([
++    '[NOT_FOUND] Session other not found',
++    '[NOT_FOUND] Session does not exist',
++    '[NOT_FOUND] Channel maker:input:get-projection not found',
++    '[PERMISSION_DENIED] Session remote-1 not found',
++    '[INTERNAL] Session remote-1 not found',
++    '[DEVICE_OFFLINE] target offline',
++  ])('keeps the pending input and recovers after a projection error: %s', async message => {
++    const { runtime, deps, invoke, state } = setup();
++    await runtime.dispatch({ proxySessionId: 'proxy-1', rawContent: 'A', clientId: 'a' });
++    invoke.mockResolvedValueOnce({ sessions: [] }).mockRejectedValueOnce(new Error(message));
++    await runtime.pollNow();
++    expect(runtime.hasPendingReport('proxy-1')).toBe(true);
++    expect(deps.onTurnEnded).not.toHaveBeenCalled();
++    state.receipts.a = 'accepted';
++    state.assistant = { id: 'reply', content: 'Recovered' };
++    await runtime.pollNow();
++    expect(deps.onTurnEnded).toHaveBeenCalledExactlyOnceWith('proxy-1', { status: 'done', finalText: 'Recovered' });
++    expect(state.enqueued).toHaveLength(1);
++  });
++
++  it.each(['dispatch', 'owner', 'target', 'handoff'])('ignores a late missing session after a change of %s', async change => {
++    const { ru
 ```
 
-**File**: `apps/desktop/src/renderer/features/plugin/lib/useContributionPreview.ts` (modified, +8/-0)
+**File**: `apps/desktop/src/main/maker-ipc/__tests__/orcaRemoteWorkers.test.ts` (modified, +33/-0)
 ```diff
-@@ -1,8 +1,16 @@
- import { useEffect, useRef, useState } from 'react';
- import { extractIpcError } from '@/utils/ipcError';
- import type { PluginContributionsApi, PreparedPluginContribution } from '../../../../shared/pluginContributions';
-+import type { TFunction } from 'i18next';
+@@ -992,6 +992,39 @@ describe('wrapTeamDeps', () => {
+     } finally { restoreRunning(); h.workers.stop(); }
+   });
  
- const copy = 'settings.ghosts.contribution';
++  it.each(['refused', 'retirement failed', 'unknown'] as const)(
++    'reconciles a missing remote session through the Lead queue when delivery is %s', async outcome => {
++      const h = await trackedTeam({ handle: (_device, channel) => {
++        if (channel === 'maker:list-active') return ok({ sessions: [] });
++        if (channel === 'maker:input:get-projection') return fail('IPC_ERROR', '[NOT_FOUND] Session remote-1 not found');
++      } });
++      try {
++        await h.service.sendToWorker({ callerLeadSessionId: 'lead-1', targetSessionId: 'proxy-1', message: 'A' });
++        h.deps.sendAutoBridgeToLead.mockImplementationOnce(async () => {
++          if (outcome === 'retirement failed') {
++            store.saveWorkerRemoteReport.mockRejectedValueOnce(new Error('storage unavailable'));
++            return { accepted: true };
++          }
++          store.readInputDeliveryReceipts.mockResolvedValueOnce([]);
++          return { accepted: false, reportRejected: outcome === 'refused', deliveryUnknown: outcome === 'unknown' };
++        });
++        const { runtime } = h.workers;
++        await runtime.pollNow();
++        expect(h.deps.sendAutoBridgeToLead).toHaveBeenCalledWith('lead-1', expect.stringContaining('无法确认'),
++          'w-1', undefined, expect.any(String));
++        expect(runtime.hasPendingReport('proxy-1')).toBe(true);
++        expect(h.getWorker().status).toBe('error');
++        await runtime.pollNow();
++        await runtime.pollNow();
++        expect(h.deps.sendAutoBridgeToLead).toHaveBeenCalledTimes(outcome === 'refused' ? 2 : 1);
++        expect(store.saveWorkerRemoteReport).toHaveBeenLastCalledWith('w-1', null);
++        expect(runtime.hasPendingReport('proxy-1')).toBe(false);
++        expect(h.getWorker().status).toBe('error');
++        expect(h.remoteInvoke.mock.calls.filter(([, channel]) => channel === 'maker:input:enqueue')).toHaveLength(1);
++      } finally { h.workers.stop(); }
++    },
++  );
 +
-+export function contributionBlockerText(t: TFunction, code?: string): string {
-+  const fallback = t(`${copy}.errors.PRECONDITION_FAILED`);
-+  if (!code || !/^[A-Z][A-Z0-9_]{0,79}$/.test(code)) return fallback;
-+  return t(`${copy}.errors.${code}`, { defaultValue: `${fallback} ${t(`${copy}.technicalDetails`)} · ${code}` });
-+}
-+
- export function contributionErrorKey(error: unknown): string {
-   const code = extractIpcError(error)?.code;
-   if (code === 'OFFICIAL_PLUGIN_GITHUB_REQUIRED') return `${copy}.unavailable.officialGithubRequired`;
+   it.each([true, false])('reconciles an automatic handoff without sending twice after retirement fails (visible input: %s)', async (visibleInput) => {
+     const report = reportService();
+     const h = await trackedTeam({ handle: report.handle });
 ```
 
-**File**: `apps/desktop/src/renderer/i18n/locales/de/common.json` (modified, +5/-2)
+**File**: `apps/desktop/src/main/maker-ipc/orcaRemoteWorkerRuntime.ts` (modified, +30/-9)
 ```diff
-@@ -11035,6 +11035,9 @@
-           "CONTRIBUTION_REVISION_STALE": "Die Zielversion hat sich geändert. Aktualisiere die Ansicht, prüfe die Version und bereite sie dann ausdrücklich erneut vor.",
-           "RELEASE_VERSION_CONFLICT": "Diese Version kann ihren bestehenden Laufzeitinhalt nicht ersetzen. Aktualisiere die Plugin-Version vor dem Einreichen.",
-           "PLUGIN_GHOST_ID_CONFLICT": "Diese Plugin-Kennung wird bereits verwendet. Wähle für ein neues Plugin eine andere Kennung oder melde dich mit dem ursprünglichen Veröffentlichungskonto an, um das bestehende Plugin zu aktualisieren.",
-+          "PLUGIN_GHOST_ID_RESERVED": "Diese Plugin-ID ist reserviert. Verwende in ghost.json eine ID ohne das Präfix cindy- und installiere das aktualisierte Paket erneut.",
-+          "PUBLISH_GHOST_ID_INVALID": "Eine neue Plugin-ID muss mit einem Buchstaben beginnen. Ändere die ID in ghost.json und installiere das aktualisierte Paket erneut.",
-+          "PLUGIN_AUTHOR_UNVERIFIED": "Die Autorenschaft des Plugins wurde noch nicht bestätigt. Wende dich vor dem Einreichen an die Administration.",
-           "CONTRIBUTION_OPERATION_NOT_FOUND": "Dieses Konto kann diese Einreichung nicht anzeigen.",
-           "PRECONDITION_FAILED": "Dieses Plugin kann derzeit nicht zur Prüfung eingereicht werden.",
-           "PERSONAL_CONTEXT_REQUIRED": "Melde dich an, um Plugins zu verwalten, die du beim öffentlichen Marktplatz einreichst.",
-@@ -11079,7 +11082,7 @@
-         "releaseSha": "SHA-256 des Release-Pakets",
-         "uploadedSha": "SHA-256 des hochgeladenen Pakets",
-         "publishPlugin": "Plugin veröffentlichen",
--        "chooseLocal": "Wähle ein lokal installiertes Plugin, das du entwickelt hast, prüfe seine Version und reiche es zur Prüfung ein.",
-+        "chooseLocal": "Wähle ein selbst entwickeltes Plugin auf diesem Gerät, prüfe die Version und reiche es zur Community-Prüfung ein.",
-         "noLocalPlugins": "Noch keine Plugins installiert. Installiere und nutze zuerst ein Plugin, das du entwickelt hast.",
-         "noPublishablePlugins": "Keine installierten Plugins zur Veröffentlichung verfügbar. Installiere und nutze ein Plugin, das du entwickelt hast, und prüfe dann in den Details seine Installationsidentität und die Freigabe der Berechtigungen.",
-         "unavailable": {
-@@ -11112,7 +11115,7 @@
-         "loadMoreVersions": "Weitere Versionen laden",
-         "notSubmitted": "Nicht zur Prüfung eingereicht",
-         "publishingVersion": "Version zur Prüfung · {{version}}",
--        "refreshSummary": "Veröffentlichungsübersicht aktualisieren",
-+        "refreshSummary": "Erneut prüfen",
-         "versionConsumedHint": "Sobald eine Einreichung zur Prüfung angenommen wurde, kann ihre Versionsnummer nicht erneut verwendet werden, auch nicht nach Abbruch oder Ablehnung.",
-         "cancelReview": "Diese Prüfung abbrechen",
-         "cancelReviewTitle": "Prüfung von {{name}} {{version}} abbrechen?",
-```
-
-**File**: `apps/desktop/src/renderer/i18n/locales/en/common.json` (modified, +5/-2)
-```diff
-@@ -11034,6 +11034,9 @@
-           "CONTRIBUTION_REVISION_STALE": "The target version changed. Refresh and review it, then prepare again explicitly.",
-           "RELEASE_VERSION_CONFLICT": "This version cannot replace its existing runtime content. Update the plugin version before submitting.",
-           "PLUGIN_GHOST_ID_CONFLICT": "This plugin identifier is already in use. Choose a different identifier for a new plugin, or sign in with the original publishing account to update the existing plugin.",
-+          "PLUGIN_GHOST_ID_RESERVED": "This plugin ID is reserved. Choose an ID without the cindy- prefix in ghost.json, then reinstall the plugin from your updated package.",
-+          "PUBLISH_GHOST_ID_INVALID": "A new plugin ID must start with a letter. Update the ID in ghost.json and reinstall the plugin from your updated package.",
-+          "PLUGIN_AUTHOR_UNVERIFIED": "The plugin’s author has not been verified. Contact an administrator before submitting.",
-           "CONTRIBUTION_OPERATION_NOT_FOUND": "This account cannot view this submission.",
-           "PRECONDITION_FAILED": "This plugin cannot currently be submitted for review.",
-           "PERSONAL_CONTEXT_REQUIRED": "Sign in to manage plugins you submit to the public marketplace.",
-@@ -11078,7 +11081,7 @@
-         "releaseSha": "Release package SHA-256",
-         "uploadedSha": "Uploaded package SHA-256",
-         "publishPlugin": "Publish Plugin",
--        "chooseLocal": "Choose a local plugin you developed, check its version, and submit it for review.",
-+        "chooseLocal": "Choose a plugin you developed on this device, check its version, then submit it for community review.",
-         "noLocalPlugins": "No installed plugins yet. Install and use a plugin you developed first.",
-         "noPublishablePlugins": "No installed plugins are available to publish. Install and use a plugin you developed, then check its installation identity and permission approval in the details.",
-         "unavailable": {
-@@ -11111,7 +11114,7 @@
-         "loadMoreVersions": "Load more versions",
-         "notSubmitted": "Not submitted for review",
-         "publishingVersion": "Version for Review · {{version}}",
--        "refreshSummary": "Refresh publishing summary",
-+        "refreshSummary": "Check again",
-         "versionConsumedHint": "Once a submission is accepted for review, its version number cannot be reused, even after cancellation or rejection.",
-         "cancelReview": "Cancel this review",
-         "cancelReviewTitle": "Cancel review of {{name}} {{version}}?",
-```
-
-**File**: `apps/desktop/src/renderer/i18n/locales/es/common.json` (modified, +5/-2)
-```diff
-@@ -11137,6 +11137,9 @@
-           "CONTRIBUTION_REVISION_STALE": "La versión de destino cambió. Actualiza y revísala; luego vuelve a prepararla de forma explícita.",
-           "RELEASE_VERSION_CONFLICT": "Esta versión no puede reemplazar su contenido de ejecución existente. Actualiza la versión del complemento antes de enviarlo.",
-           "PLUGIN_GHOST_ID_CONFLICT": "Este identificador de complemento ya está en uso. Elige otro identificador para un complemento nuevo o inicia sesión con la cuenta de publicación original para actualizar el complemento existente.",
-+          "PLUGIN_GHOST_ID_RESERVED": "Este ID está reservado. Usa un ID sin el prefijo cindy- en ghost.json y vuelve a instalar el paquete actualizado.",
-+          "PUBLISH_GHOST_ID_INVALID": "El ID de un plugin nuevo debe empezar por una letra. Cambia el ID en ghost.json y vuelve a instalar el paquete actualizado.",
-+          "PLUGIN_AUTHOR_UNVERIFIED": "La autoría del plugin aún no se ha verificado. Contacta con un administrador antes de enviarlo.",
-           "CONTRIBUTION_OPERATION_NOT_FOUND": "Esta cuenta no puede ver este envío.",
-           "PRECONDITION_FAILED": "Este complemento no se puede enviar a revisión en este momento.",
-           "PERSONAL_CONTEXT_REQUIRED": "Inicia sesión para administrar los complementos que envíes al mercado público.",
-@@ -11181,7 +11184,7 @@
-         "releaseSha": "SHA-256 del paquete de lanzamiento",
-         "uploadedSha": "SHA-256 del paquete cargado",
-         "publishPlugin": "Publicar complemento",
--        "chooseLocal": "Elige un complemento local que hayas desarrollado, revisa su versión y envíalo a revisión.",
-+        "chooseLocal": "Elige un plugin que hayas desarrollado en este dispositivo, revisa la versión y envíalo a revisión de la comunidad.",
-         "noLocalPlugins": "Aún no hay complementos instalados. Primero instala y usa un complemento que hayas desarrollado.",
-         "noPublishablePlugins": "No hay complementos instalados disponibles para publicar. Instala y usa un complemento que hayas desarrollado y luego revisa su identidad de instalación y la aprobación de permisos en los detalles.",
-         "unavailable": {
-@@ -11214,7 +11217,7 @@
-         "loadMoreVersions": "Cargar más versiones",
-         "notSubmitted": "No se envió a revisión",
-         "publishingVersion": "Versión para revisión · {{version}}",
--        "refreshSummary": "Actualizar resumen de publicación",
-+        "refreshSummary": "Volver a comprobar",
-         "versionConsumedHint": "Una vez que se acepta un envío para revisión, su número de versión no se puede reutilizar, incluso después de una cancelación o un rechazo.",
-         "cancelReview": "Cancelar esta revisión",
-         "cancelReviewTitle": "¿Cancelar la revisión de {{name}} {{version}}?",
-```
-
-**File**: `apps/desktop/src/renderer/i18n/locales/fr/common.json` (modified, +5/-2)
-```diff
-@@ -11137,6 +11137,9 @@
-           "CONTRIBUTION_REVISION_STALE": "La version cible a changé. Actualisez et vérifiez-la, puis relancez explicitement la préparation.",
-           "RELEASE_VERSION_CONFLICT": "Cette version ne peut pas remplacer son contenu d'exécution existant. Changez la version du plugin avant de le soumettre.",
-           "PLUGIN_GHOST_ID_CONFLICT": "Cet identifiant de plugin est déjà utilisé. Choisissez un autre identifiant pour un nouveau plugin, ou connectez-vous avec le compte de publication d'origine pour mettre à jour le plugin existant.",
-+          "PLUGIN_GHOST_ID_RESERVED": "Cet identifiant est réservé. Utilisez un identifiant sans le préfixe cindy- dans ghost.json, puis réinstallez le paquet mis à jour.",
-+          "PUBLISH_GHOST_ID_INVALID": "Un nouvel identifiant de plugin doit commencer par une lettre. Modifiez-le dans ghost.json, puis réinstallez le paquet mis à jour.",
-+          "PLUGIN_AUTHOR_UNVERIFIED": "L’auteur du plugin n’a pas encore été vérifié. Contactez un administrateur avant de soumettre le plugin.",
-           "CONTRIBUTION_OPERATION_NOT_FOUND": "Ce compte ne peut pas voir cette soumission.",
-           "PRECONDITION_FAILED": "Ce plugin ne peut pas être soumis pour revue pour le moment.",
-           "PERSONAL_CONTEXT_REQUIRED": "Connectez-vous pour gérer les plugins que vous soumettez au marketplace public.",
-@@ -11181,7 +11184,7 @@
-         "releaseSha": "SHA-256 du paquet de version",
-         "uploadedSha": "SHA-256 du paquet envoyé",
-         "publishPlugin": "Publier un plugin",
--        "chooseLocal": "Choisissez un plugin local que vous avez développé, vérifiez sa version et soumettez-le pour revue.",
-+        "chooseLocal": "Choisissez un plugin développé sur cet appareil, vérifiez sa version et soumettez-le à l’examen de la communauté.",
-         "noLocalPlugins": "Aucun plugin installé pour l'instant. Installez et utilisez d'abord un plugin que vous avez développé.",
-         "noPublishablePlugins": "Aucun plugin installé n'est publiable. Installez et utilisez un plugin que vous avez développé, puis vérifiez son identité d'installation et l'approbation de ses autorisations dans les détails.",
-         "unavailable": {
-@@ -11214,7 +11217,7 @@
-         "loadMoreVersions": "Charger plus de versions",
-         "notSubmitted": "Non soumis pour revue",
-         "publishingVersion": "Version soumise à la revue · {{version}}",
--        "refreshSummary": "Actualiser le récapitulatif de publication",
-+        "refreshSummary": "Vérifier à nouveau",
-         "versionConsumedHint": "Une fois une soumission acceptée pour revue, son numéro de version ne peut plus être réutilisé, même après annulation ou refus.",
-         "cancelReview": "Annuler cette revue",
-         "cancelReviewTitle": "Annuler la revue de {{name}} {{version}} ?",
+@@ -463,12 +463,16 @@ export function createOrcaRemoteWorkerRuntime(deps: OrcaRemoteWorkerRuntimeDeps)
+     senderMessageClientId?: string,
+   ) {
+     if (!current(state) || state.awaiting !== awaiting) return;
++    const { ref } = state;
++    const pendingIds = awaiting.clientIds;
+     state.inTurn = false;
+-    if (!(await awaiting.terminalHandler!(turn, {
+-      proxySessionId: state.ref.proxySessionId, inputClientIds: [...inputClientIds],
++    const settled = await awaiting.terminalHandler!(turn, {
++      proxySessionId: ref.proxySessionId, inputClientIds: [...inputClientIds],
+       ...(messageId ? { messageId } : {}),
+       ...(senderMessageClientId ? { senderMessageClientId } : {}),
+-    })) || !current(state) || state.awaiting !== awaiting) return;
++    });
++    if (!settled || !current(state) || state.ref !== ref || state.awaiting !== awaiting ||
++        awaiting.clientIds !== pendingIds || state.delivery) return;
+     await persist(state, awaiting, messageId ?? undefined);
+     deps.onWorkerStateChanged(state.ref.leadSessionId);
+   }
+@@ -489,8 +493,26 @@ export function createOrcaRemoteWorkerRuntime(deps: OrcaRemoteWorkerRuntimeDeps)
+       }
+       return;
+     }
+-    const delivery = await readDelivery(state.ref, clientIds);
+-    if (!current(state) || state.awaiting !== awaiting || awaiting.clientIds !== pendingIds) return;
++    const { ref } = state;
++    const isCurrent = () => current(state) && state.ref === ref &&
++      state.awaiting === awaiting && awaiting.clientIds === pendingIds;
++    const readDeliveryOrFinishMissingSession = async () => {
++      try {
++        return await readDelivery(ref, clientIds);
++      } catch (error) {
++        if (!(error instanceof Error) || error.message !== `[NOT_FOUND] Session ${ref.remoteSessionId} not found`) throw error;
++        if (isCurrent() && !state.delivery && !state.reporting) {
++          await finishTurn(state, {
++            status: 'error',
++            finalText: '',
++            diagnostic: `${deps.deviceName(ref.deviceId)} 上的 Worker 任务已不存在，无法确认执行结果。消息没有重新发送。`,
++          }, null, awaiting, clientIds);
++        }
++        return null;
++      }
++    };
++    const delivery = await readDeliveryOrFinishMissingSession();
++    if (!delivery || !isCurrent()) return;
+     if (delivery.waitingForTurn) {
+       awaiting.historyScan = null;
+       awaiting.missingReplyPolls = 0;
+@@ -502,7 +524,6 @@ export function createOrcaRemoteWorkerRuntime(deps: OrcaRemoteWorkerRuntimeDeps)
+       state.blockedNotice = notice;
+       const noticeId = `orca-blocked:${blocked}`;
+       const receipt = await deps.readLeadReportReceipt(state.ref.leadSessionId, noticeId);
+-      const isCurrent = () => current(state) && state.awaiting === awaiting && awaiting.clientIds === pendingIds;
+       if (!isCurrent()) return;
+       const message = `运行设备上的订阅账号不可用，派活消息 ${blocked} 仍在 Worker 队首。可在本机打开该 Worker 的任务，重试原消息或撤回它，让后续消息继续。`;
+       if (receipt !== 'unknown' || await deps.notifyBlockedInput(state.ref, noticeId, message, isCurrent)) {
+@@ -536,9 +557,9 @@ export function createOrcaRemoteWorkerRuntime(deps: OrcaRemoteWorkerRuntimeDeps)
+       clientIds.filter((_, index) => states[index] !== 'removed'),
+       scan,
+     );
+-    if (!current(state) || state.awaiting !== awaiting || awaiting.clientIds !== pendingIds) return;
+-    const latest = await readDelivery(state.ref, clientIds);
+-    if (!current(state) || state.awaiting !== awaiting || awaiting.clientIds !== pendingIds) return;
++    if (!isCurrent()) return;
++    const latest = await readDeliveryOrFinishMissingSession();
++    if (!latest || !isCurrent()) return;
+     if (latest.waitingForTurn || latest.states.some((value, index) => value !== states[index])) {
+       awaiting.historyScan = null;
+       awaiting.missingReplyPolls = 0;
 ```
 
 ---
 
-### Incident Patch 3: `044626df` (2026-12-09)
-**Commit Message**: fix: 明确 send_to_session 与 get_task_digest 找不到任务时的提示 (#16964)
+### Incident Patch 2: `3cd7b22a` (2026-12-16)
+**Commit Message**: fix(orca): 修复团队电脑列表刷新时的成员误告警和伙伴名称闪变 (#20776)
 
-* fix: clarify task lookup failures without changing delivery semantics
+* fix(orca): 稳定电脑刷新期间的远端成员告警和伙伴名称
 
-Assisted-by: OpenAI Codex
-Signed-off-by: fmfsaisai <[REDACTED_EMAIL]>
+Assisted-by: Cindy (https://cindy.app)
+Signed-off-by: DavidShen <[REDACTED_EMAIL]>
 
-* fix: separate and clarify task lookup hints
+* fix(orca): 刷新时避免成员设置重复播报伙伴不可用
 
-Assisted-by: OpenAI Codex
-Signed-off-by: fmfsaisai <[REDACTED_EMAIL]>
+Assisted-by: Cindy (https://cindy.app)
+Signed-off-by: DavidShen <[REDACTED_EMAIL]>
 
 ---------
 
-Signed-off-by: fmfsaisai <[REDACTED_EMAIL]>
+Signed-off-by: DavidShen <[REDACTED_EMAIL]>
 
-**File**: `apps/desktop/src/main/mcp-integrations/__tests__/taskDigestHost.test.ts` (modified, +43/-3)
+**File**: `apps/desktop/src/renderer/features/cc-agent/WorkerFormFields.tsx` (modified, +3/-2)
 ```diff
-@@ -1,7 +1,7 @@
- import { beforeEach, describe, expect, it, vi } from 'vitest';
--const state = vi.hoisted(() => ({ rows: [] as unknown[], stored: vi.fn() }));
-+const state = vi.hoisted(() => ({ rows: [] as unknown[], stored: vi.fn(), dbError: null as Error | null }));
- vi.mock('../../localDb/client/current.js', () => ({ getDbClient: () => ({ drizzle: {
--  select: () => ({ from: () => ({ where: () => ({ limit: async () => state.rows }) }) }),
-+  select: () => ({ from: () => ({ where: () => ({ limit: async () => { if (state.dbError) throw state.dbError; return state.rows; } }) }) }),
- } }) }));
- vi.mock('../../localDb/schema.js', () => ({ sessions: {}, botProfileVersions: {}, botSessionLinks: {} }));
- vi.mock('../../maker-host/active-catalog.js', () => ({ getActiveCatalog: () => null }));
-@@ -38,7 +38,47 @@ function setup(phase = 'error', errorStatus: number | null = 502) {
-   const deps = createDesktopTaskDigestDeps(host);
-   return { host, deps, read: createTaskDigestReader(deps) };
+@@ -57,9 +57,10 @@ export interface WorkerMemberFieldProps {
+   selectedCompanionKey: string | null;
+   selectCompanion: (choice: SelectableCompanion | null) => void;
+   wrapCompanionNames?: boolean;
++  companionPending?: boolean;
  }
--beforeEach(() => { state.rows = [{ ...row }]; state.stored.mockReset().mockResolvedValue(null); });
-+beforeEach(() => { state.rows = [{ ...row }]; state.dbError = null; state.stored.mockReset().mockResolvedValue(null); });
-+
-+describe('desktop task digest lookup failures', () => {
-+  it('distinguishes missing and deleted rows without masking read errors or crossing history scope', async () => {
-+    const { deps, host } = setup();
-+    const registry = new XdtHelperToolRegistry();
-+    const unexpectedHistoryRead = async () => { throw new Error('Unexpected history read'); };
-+    registerGetTaskDigestTool(registry, {
-+      history: {
-+        listWorkdirs: unexpectedHistoryRead, listSessions: unexpectedHistoryRead,
-+        getMessages: unexpectedHistoryRead, searchChatHistory: unexpectedHistoryRead,
-+        taskDigest: createTaskDigestReader(deps),
-+        resolveSessionScope: async () => ({ ok: true, sessionIds: ['missing', 'gone', 'fixture-device::missing', 'fixture-device::offline'] }),
-+      },
-+      getSessionContext: () => ({ sessionId: 'fixture-caller', agentKind: 'codex', workingDir: '/synthetic' }),
+ 
+-export function WorkerMemberField({ eligibleCompanions, selectedCompanionKey, selectCompanion, wrapCompanionNames = false }: WorkerMemberFieldProps) {
++export function WorkerMemberField({ eligibleCompanions, selectedCompanionKey, selectCompanion, wrapCompanionNames = false, companionPending }: WorkerMemberFieldProps) {
+   const { t } = useTranslation();
+   const memberLabelId = useId();
+   if (!eligibleCompanions.length && selectedCompanionKey === null) return null;
+@@ -130,7 +131,7 @@ export function WorkerMemberField({ eligibleCompanions, selectedCompanionKey, se
+           return button;
+         })}
+       </div>
+-      {selectedCompanionKey !== null && !selectedCompanion?.supported && (
++      {selectedCompanionKey !== null && !companionPending && !selectedCompanion?.supported && (
+         <p role="status" className="mt-2 text-12 text-[var(--warning-fg)]">{t('orca.teamView.companionUnavailable')}</p>
+       )}
+       {selectedCompanion && (
+```
+
+**File**: `apps/desktop/src/renderer/features/cc-agent/WorkerTeamMemberFields.tsx` (modified, +3/-2)
+```diff
+@@ -14,6 +14,7 @@ export interface WorkerTeamEditorProps {
+   inactive?: boolean;
+   singleDevice?: boolean;
+   companionChoices?: readonly SelectableCompanion[];
++  companionPending?: boolean;
+ }
+ 
+ export type WorkerTeamTaskVoice = Pick<ReturnType<typeof useFieldVoiceInput>, 'getState' | 'stop' | 'cancel'>;
+@@ -30,7 +31,7 @@ interface WorkerTeamMemberFieldsProps extends WorkerTeamEditorProps {
+ }
+ 
+ export function WorkerTeamMemberFields({
+-  member, onChange, voiceRef, settlingVoice, identity, permission, model, moreSettings, feedback, companionLaunchContext, taskPlaceholder, suggestedTask,
++  member, onChange, voiceRef, settlingVoice, identity, companionPending, permission, model, moreSettings, feedback, companionLaunchContext, taskPlaceholder, suggestedTask,
+ }: WorkerTeamMemberFieldsProps) {
+   const { t } = useTranslation();
+   const taskInputRef = useRef<HTMLTextAreaElement>(null);
+@@ -52,7 +53,7 @@ export function WorkerTeamMemberFields({
+ 
+   return (
+     <div className="grid w-full min-w-0 grid-cols-[minmax(0,1fr)] gap-3">
+-      {identity && <WorkerMemberField {...identity} wrapCompanionNames />}
++      {identity && <WorkerMemberField {...identity} companionPending={companionPending} wrapCompanionNames />}
+       <div className="min-w-0">
+         <WorkerTaskField
+           panel
+```
+
+**File**: `apps/desktop/src/renderer/features/cc-agent/WorkerTeamView.tsx` (modified, +47/-31)
+```diff
+@@ -187,17 +187,18 @@ export function WorkerTeamView({
+   const showingProgress = Boolean(progress);
+   const loadingDevices = !devicesReady && !showingProgress;
+   const deviceScope = JSON.stringify([
+-    draftMemoryScope?.key ?? lead.name,
++    draftMemoryScope?.key ?? [getDataOwnerGeneration(), lead.name],
+     existingMemberHostId ?? lead.computer?.isCurrent ?? true,
+   ]);
+-  const loadedDevices = useRef<{ scope: string; devices: readonly WorkerTeamDevice[] } | null>(null);
+-  const previousDevices = loadedDevices.current?.scope === deviceScope ? loadedDevices.current.devices : undefined;
++  const loadedDevices = useRef<{
++    scope: string;
++    devices: readonly WorkerTeamDevice[];
++    members: WeakMap<WorkerMemberDraft, { companion?: { name: string }; warning?: string }>;
++  } | null>(null);
++  const previous = open && loadingDevices && loadedDevices.current?.scope === deviceScope ? loadedDevices.current : undefined;
++  const previousDevices = previous?.devices;
+   const initialDeviceLoading = loadingDevices && previousDevices === undefined;
+-  const displayedDevices = loadingDevices ? previousDevices ?? devices : devices;
+-  useEffect(() => {
+-    if (!open || loadedDevices.current?.scope !== deviceScope) loadedDevices.current = null;
+-    if (open && devicesReady && !showingProgress) loadedDevices.current = { scope: deviceScope, devices };
+-  }, [open, deviceScope, devicesReady, showingProgress, devices]);
++  const displayedDevices = previousDevices ?? devices;
+   const creatingTeam = progress?.running ?? Boolean(activeCreationDeviceIds?.size);
+   const creatingDevices = progress?.activeCreationDeviceIds ?? activeCreationDeviceIds;
+   const leadName = progress?.leadTitle ?? lead.name;
+@@ -218,13 +219,18 @@ export function WorkerTeamView({
+   const roleLabel = (role: string) => BUILTIN_WORKER_ROLES.includes(role) ? builtinRoleName(role) : role;
+   const deviceById = new Map(devices.map((device) => [device.deviceId, device]));
+   const companionByKey = new Map(companions.map((companion) => [companion.key, companion]));
++  const previousMember = (member: WorkerMemberDraft) => {
++    const { executionDeviceId } = member.values;
++    return executionDeviceId && !deviceById.has(executionDeviceId) ? previous?.members.get(member) : undefined;
++  };
+   const memberName = ({ values }: WorkerMemberDraft) => {
+     const selected = values.selectedBotKey ? companionByKey.get(values.selectedBotKey) : undefined;
+     if (values.selectedBotKey) return selected?.name ?? t('orca.teamView.companionUnavailable');
+     return values.selectedRole ? roleLabel(values.selectedRole) : values.customRole;
+   };
+-  const memberIdentities = draft.members.map(({ id, values }) => {
+-    const companion = values.selectedBotKey ? companionByKey.get(values.selectedBotKey) : undefined;
++  const memberIdentities = draft.members.map((member) => {
++    const { id, values } = member;
++    const companion = values.selectedBotKey ? companionByKey.get(values.selectedBotKey) ?? previousMember(member)?.companion : undefined;
+     return {
+       workerId: id,
+       role: resolveWorkerDraftRole(values, companion ?? null, builtinRoleName),
+@@ -270,27 +276,22 @@ export function WorkerTeamView({
+       return { member, companion, ...presentation, ...progress?.memberDisplay?.get(member.id), favoriteIssues: [], valid: true };
+     }
+     const device = values.executionDeviceId ? deviceById.get(values.executionDeviceId) : undefined;
+-    const displayedDevice = device ?? (loadingDevices && previousDevices
+-      ? displayedDevices.find(({ deviceId }) => deviceId === values.executionDeviceId) : undefined);
+-    const canUseDevice = (option: WorkerTeamDevice | undefined) => {
+-      const available = values.executionDeviceId === null || !!(option?.online && option.supported);
+-      const companionAvailable = !values.selectedBotKey || (
+-        companion?.supported === true && companion.deviceId === values.executionDeviceId
+-        && (companion.kind === 'local' || option?.supportsCompanionWorker === true)
+-      );
+-      return available && companionAvailable;
+-    };
++    const deviceAvailable = values.executionDeviceId === null || !!(device?.online && device.supported);
++    const companionAvailable = !values.selectedBotKey || (
++      companion?.supported === true && companion.deviceId === values.executionDeviceId
++      && (companion.kind === 'local' || device?.supportsCompanionWorker === true)
++    );
+     const missingRole = !values.selectedBotKey && !memberIdentities[index].role.trim();
+     const validDraft = !missingRole && validateMember(values, member.id);
+-    const favoriteIssuesFor = (options: readonly WorkerTeamDevice[]) => {
+-      const issues = favorites.getIssues(member);
+-      if (favorites.available) issues.push(...unavailableFavoriteMemberFields(values, options, companions));
+-      if ((favorites.changed || favorites.matched) && !missingRole && !validDraft && !issues.length) issues.push('model');
+-      return issues;
+-
+```
+
+**File**: `apps/desktop/src/renderer/features/cc-agent/__tests__/CreateWorkerPopover.test.tsx` (modified, +70/-0)
+```diff
+@@ -2440,6 +2440,76 @@ describe('CreateWorkerPopover', () => {
+     },
+   );
+ 
++  it('keeps remote member cards stable while the execution directory refreshes and rechecks them on return', async () => {
++    const draftKey = 'refresh-team-devices';
++    setUpNewTaskFavorites(draftKey);
++    const remote = { deviceId: 'mini', name: 'Mini', platform: 'darwin', supported: true, supportsCompanionWorker: true };
++    const linked = { ...remote, online: true, remoteControlEnabled: true, controlEnabled: true };
++    mocks.linkedDevices = [linked];
++    setRemoteBotsSnapshot([{
++      deviceId: remote.deviceId, deviceName: remote.name, id: 'tutor', name: 'Tutor', online: true,
++      avatar: '🎓', avatarColor: '', description: '', preview: '', activityAt: 1, sessionId: 's', followingSessionIds: [],
++    }]);
++    onTestFinished(() => {
++      mocks.linkedDevices = [];
++      setRemoteBotsSnapshot([]);
 +    });
-+    const call = async (session_id: string) => {
-+      const response = await registry.call('get_task_digest', { session_id });
-+      expect(response.isError).toBe(true);
-+      const block = response.content[0];
-+      if (block.type !== 'text') throw new Error('Expected digest JSON');
-+      return JSON.parse(block.text);
++    const online = { devices: [remote] };
++    const pending = Promise.withResolvers<typeof online>();
++    const listExecutionDevices = vi.fn().mockResolvedValueOnce(online).mockReturnValueOnce(pending.promise).mockResolvedValue(online);
++    Object.assign(window.electronAPI.localDb.orcaWorkflows, { listExecutionDevices });
++    const values = { ...createWorkerDraft(false), executionDeviceId: remote.deviceId, model: 'codex/gpt-5.5' };
++    const editDraft = {
++      members: [
++        { id: 'dev', values: { ...values, selectedRole: 'developer' } },
++        { id: 'bot', values: { ...values, selectedBotKey: 'mini:tutor' } },
++      ],
++      pinnedDevices: [], customRoles: [],
 +    };
-+    state.rows = [];
-+    expect(await call('missing')).toEqual({ ok: false, errorCode: 'NOT_FOUND', data: { hint: '没有找到这件任务，请先核对任务 ID。' } });
-+    state.rows = [{ ...row, status: 'deleted' }];
-+    expect(await call('gone')).toEqual({ ok: false, errorCode: 'NOT_FOUND', data: { hint: '这件任务已删除。' } });
-+    state.dbError = new Error('database not ready');
-+    await expect(registry.call('get_task_digest', { session_id: 'missing' })).rejects.toBe(state.dbError);
-+    expect(await call('denied')).toEqual({ ok: false, errorCode: 'HISTORY_SCOPE_DENIED', data: {
-+      hint: '这件任务不在你可读取的范围内。', denied_session_ids: ['denied'],
-+    } });
-+    vi.mocked(host.invokeRemote).mockResolvedValueOnce({ ok: true, result: null });
-+    expect(await call('fixture-device::missing')).toEqual({ ok: false, errorCode: 'NOT_FOUND', data: { hint: '那台电脑上没有这件任务' } });
-+    vi.mocked(host.invokeRemote).mockRejectedValueOnce(new Error('DEVICE_OFFLINE'));
-+    expect(await call('fixture-device::offline')).toEqual({ ok: false, errorCode: 'REMOTE_UNAVAILABLE', data: {
-+      hint: '读不到那台电脑上的任务(可能离线或未允许远程控制):DEVICE_OFFLINE',
-+    } });
-+    expect(host.getSessionRuntime).not.toHaveBeenCalled();
-+  });
-+});
- 
- describe('desktop task digest route identity', () => {
-   it.each([
-```
-
-**File**: `apps/desktop/src/main/mcp-integrations/taskDigest.ts` (modified, +2/-1)
-```diff
-@@ -247,7 +247,8 @@ export function createTaskDigestReader(deps: TaskDigestDeps) {
-     }
- 
-     const facts = await deps.local.readSession(key);
--    if (!facts || facts.status === 'deleted') return { ok: false, errorCode: 'NOT_FOUND', message: '找不到这件任务,它可能已被删除' };
-+    if (!facts) return { ok: false, errorCode: 'NOT_FOUND', message: '没有找到这件任务，请先核对任务 ID。' };
-+    if (facts.status === 'deleted') return { ok: false, errorCode: 'NOT_FOUND', message: '这件任务已删除。' };
-     const [activity, exchange, prStatus, queuedCount] = await Promise.all([
-       settle(() => deps.local.readActivity(key), null),
-       settle(() => deps.local.readLastExchange(key), { lastUserAsk: null, lastAssistantLine: null }),
-```
-
-**File**: `apps/host/src/agent/companion-queue-block.integration.test.mjs` (modified, +9/-1)
-```diff
-@@ -19,6 +19,7 @@ async function until(check, message) {
- test('two public deliveries to a Codex companion retain their IDs through a pre-admission refusal', t =>
-   exerciseHostCompanion(t, async ({ canonical, botId, assembly, maker, input, client }) => {
-     const caller = 'fixture-sender';
-+    const missing = '11111111-1111-4111-8111-111111111111';
-     const row = await client.queryOne('SELECT title, model, agent_kind AS agentKind FROM sessions WHERE id = ?', [canonical]);
-     assert.equal(row.agentKind, 'codex');
-     const profile = { agentKind: row.agentKind, model: row.model, providerId: null, effort: null, fastMode: false };
-@@ -39,7 +40,7 @@ test('two public deliveries to a Codex companion retain their IDs through a pre-
-     });
-     const sendToSession = createHostGroupTaskTool({
-       activeInput: () => undefined, provenance: () => undefined, handoff: () => handoff,
--      isTaskCardOpener: (sender, target) => sender === caller && target === canonical,
-+      isTaskCardOpener: (sender, target) => sender === caller && (target === canonical || target === missing),
-       deviceId: () => 'fixture-host', readSource: async () => ({ title: 'Fixture sender' }),
-     });
-     const taskDigest = createTaskDigestReader({
-@@ -61,6 +62,13 @@ test('two public deliveries to a Codex companion retain their IDs through a pre-
-       assert.equal(result.ok, true, JSON.stringify(result));
-       return result;
-     };
-+    const absent = await server.hostTools.call('send_to_session', { target_session_id: missing, message: 'Check missing task' });
-+    assert.equal(absent.isError, true);
-+    assert.deepEqual(JSON.parse(absent.content[0].text), {
-+      ok: false, errorCode: 'NOT_FOUND', data: {
-+        hint: 'Session does not exist\nBare task IDs and local:: IDs are resolved by the Cindy host handling this call. The message was not sent.',
-+      },
-+    });
-     const coordinator = input.orcaCoordinator();
-     const ids = [];
-     coordinator.setExecutionPaused(canonical, true);
-```
-
-**File**: `packages/lizi-mcps/src/__tests__/sendToSessionTool.test.ts` (modified, +74/-13)
-```diff
-@@ -81,6 +81,10 @@ describe('send_to_session tool', () => {
-     expect(parse(await registry.call('send_to_session', { target_session_id: receipt.task_link, device: 'owner', message: 'x' }))).toMatchObject({ errorCode: 'INVALID_ARGS' });
-     sendToSharedTask.mockResolvedValueOnce({ ok: false, errorCode: 'DELIVERY_UNKNOWN', message: 'Reconcile first', task_link: receipt.task_link, delivery_id: 'delivery' });
-     expect(parse(await registry.call('send_to_session', { target_session_id: receipt.task_link, message: 'x' }))).toMatchObject({ errorCode: 'DELIVERY_UNKNOWN', data: { target_session_id: receipt.task_link, delivery_id: 'delivery' } });
-+    sendToSharedTask.mockResolvedValueOnce({ ok: false, errorCode: 'NOT_FOUND', message: 'Not permitted', task_link: receipt.task_link });
-+    const denied = await registry.call('send_to_session', { target_session_id: receipt.task_link, message: 'x' });
-+    expect(denied.isError).toBe(true);
-+    expect(parse(denied)).toEqual({ ok: false, errorCode: 'NOT_FOUND', data: { hint: 'Not permitted', task_link: receipt.task_link, target_session_id: receipt.task_link } });
-   });
- 
-   it('tells the agent when replies cannot come back and when a send to an older computer did not go out', async () => {
-@@ -726,17 +730,49 @@ describe('send_to_session tool', () => {
-     expect(parse(res)).toMatchObject({ ok: false, errorCode: 'LEAD_NOT_SUPPORTED' });
-   });
- 
--  it('host 错误码透传 (NOT_FOUND / ARCHIVED / BUSY), isError=true', async () => {
--    for (const errorCode of ['NOT_FOUND', 'ARCHIVED', 'BUSY'] as const) {
--      const { registry } = setup({
--        result: { ok: false, errorCode, message: `msg:${errorCode}` },
--      });
--      const res = await registry.call('send_to_session', {
--        target_session_id: UUID,
--        message: 'x',
--      });
--      expect(res.isError).toBe(true);
--      expect(parse(res)).toMatchObject({ ok: false, errorCode });
-+  it('only adds the host clarification to a definite local jump NOT_FOUND', async () => {
-+    const hint = 'Session does not exist';
-+    const s = setup({ result: { ok: false, errorCode: 'NOT_FOUND', message: hint } });
-+    for (const target_session_id of [UUID, `local::${UUID}`]) {
-+      const response = await s.registry.call('send_to_session', { target_session_id, message: 'x' });
-+      expect(response.isError).toBe(true);
-+      expect(parse(response)).toEqual({ ok: false, errorCode: 'NOT_FOUND', data: {
-+        hint: hint + '\nBare task IDs and local:: IDs are resolved by the Cindy host handling this call. The message was not sent.',
-+      } });
-+      expect(s.sendToSession).toHaveBeenLastCalledWith(expect.objectContaining({ targetSessionId: UUID }));
-+    }
-+    for (const args of [{}, { device: 'remote' }]) {
-+      const response = await s.registry.call('send_to_session', { ...args, message: 'x' });
-+      expect(response.isError).toBe(true);
-+      expect(parse(response)).toEqual({ ok: false, errorCode: 'NOT_FOUND', data: { hint } });
-+      expect(s.sendToSession).toHaveBeenLastCalledWith(expect.objectContaining({ targetSessionId: undefined }));
-+    }
-+    for (const errorCode of ['ARCHIVED', 'BUSY', 'DELETED', 'DELIVERY_UNKNOWN', 'CREATED_NOT_DELIVERED', 'TASK_MOVED'] as const) {
-+      const { registry } = setup({ result: { ok: false, errorCode, message: hint } });
-+      const response = await registry.call('send_to_session', { target_session_id: UUID, message: 'x' });
-+      expect(response.isError).toBe(true);
-+      expect(parse(response)).toEqual({ ok: false, errorCode, data: { hint } });
-+    }
-+    const recovered = setup({ result: { ok: false, errorCode: 'NOT_FOUND', message: hint, recoverySessionId: 'recovery' } });
-+    const response = await recovered.registry.call('send_to_session', { target_session_id: UUID, message: 'x' });
-+    expect(response.isError).toBe(true);
-+    expect(parse(response)).toEqual({ ok: false, errorCode: 'NOT_FOUND', data: { hint, target_session_id: 'recovery' } });
++    const teamEnable = { leadName: 'Lead', newTask: { draftKey }, editDraft, onSubmit: vi.fn() };
++    const planner = () => <CreateWorkerPopover open executionDevicesEnabled projectSelectionEnabled={false}
++      onClose={vi.fn()} onCreate={vi.fn()} teamEnable={teamEnable} />;
++    const view = render(planner());
++    const submit = await screen.findByRole<HTMLButtonElement>('button', { name: 'orca.newTaskTeam.writeToLead' });
++    const canvas = within(screen.getByTestId('worker-team-canvas'));
++    const checkCards = (offline: boolean) => {
++      for (const [id, name] of [
++        ['dev', 'orca.createWorker.templates.developer.name'],
++        ['bot', offline ? 'orca.teamView.companionUnavailable' : 'Tutor'],
++      ]) {
++        const card = canvas.getByRole('button', { name });
++        expect(card.querySelector('.lucide-triangle-alert') !== null).toBe(offline);
++        expect(card.getAttribute('aria-describedby')?.split(' ')).toEqual(
++          offline ? [`${id}-error`, `${id}-permission`] : [`${id}-permission`],
++        );
++        const warning = document.getElementById(`${id}-error`);
++        if (offline) expect(warning?.textContent).toContain('orca.teamView.favorites.fix.executionDevice');
++        else expect(warning).toBeNull();
++      }
++      expect(submit.closest('footer')?.textContent?.includes('orca.teamView.invalidMember')).toBe(offline);
++    };
++    await waitFor(() => expect(submit.disabled).toBe(false));
++    checkCards(false);
++    fireEvent.click(canvas.getByRole('button', { name: 'Tutor' }));
++    const settings = within(screen.getByRole('complementary', { name: 'orca.teamView.memberSettings' }));
++    mocks.linkedDevices = [];
++    view.rerender(planner());
++    await waitFor(() => expect(listExecutionDevices).toHaveBeenCalledTimes(2));
++    expect(submit.disabled).toBe(true);
++    expect(canvas.getByRole('region', { name: remote.name }).textContent).toContain('orca.createWorker.deviceOnline');
++    checkCards(false);
++    expect(settings.getByText('bots.cloud.loadingDevices')).toBeTruthy();
++    expect(settings.queryByText('orca.teamView.companionUnavailable')).toBeNull();
++    await act(async () => pending.resolve({ devices: [] }));
++    checkCards(true);
++    expect(settings.getAllByText('orca.teamView.companionUnavailable').length).toBeGreaterThan(0);
++    expect(submit.disabled).toBe(true);
++    mocks.linkedDevices = [linked];
++    view.rerender(planner());
++    await waitFor(() => expect(submit.disabled).toBe(false));
++    checkCards(false);
 +  });
 +
-+  it('preserves a moved address on NOT_FOUND from either jump route', async () => {
-+    const failure = { ok: false as const, errorCode: 'NOT_FOUND' as const, message: 'Last hop missing',
-+      movedTo: { targetSessionId: 'studio::continued' } };
-+    const registry = new XdtHelperToolRegistry();
-+    registerSendToSessionTool(registry, {
-+      getSessionContext: () => ({ sessionId: 'source', workingDir: '/fixture', agentKind: 'codex' }),
-+      sendToSession: async () => failure, sendToRemoteSession: async () => failure,
-+    });
-+    for (const target_session_id of [UUID, `spare::${UUID}`]) {
-+      const response = await registry.call('send_to_session', { target_session_id, message: 'hi' });
-+      expect(response.isError).toBe(true);
-+      expect(parse(response)).toEqual({ ok: false, errorCode: 'NOT_FOUND', data: {
-+        hint: failure.message, moved_to: 'studio::continued', moved_note: expect.stringContaining('这条消息没有送达'),
-+      } });
-     }
-   });
- 
-@@ -863,11 +899,15 @@ describe('send_to_
+   it('keeps an unavailable previous-host companion visible until the member is reconfigured', async () => {
+     vi.stubEnv('DEV', true);
+     vi.stubEnv('VITE_CINDY_ORCA_TEAM_MODE', '1');
 ```
 
-**File**: `packages/lizi-mcps/src/xdt-helper/send_to_session.ts` (modified, +8/-4)
+**File**: `apps/desktop/src/renderer/features/cc-agent/__tests__/WorkerTeamView.test.tsx` (modified, +23/-0)
 ```diff
-@@ -189,7 +189,7 @@ const describeSendToSession = (supportsRemote: boolean, supportsShared: boolean)
-   '⚠️【不要用于"开协同 / 多 worker"或内部临时子步骤】本工具 create 模式会创建用户侧边栏可见的普通独立任务（不会隐藏，也不进入 Orca 协同分组或 Lead 右侧 worker 栏）。只服务于当前任务的临时代码检查、独立复核、调研或拆分子步骤，优先用当前引擎原生 subagent；用户明确需要多 worker 协同 team 时才使用 cindy_orca。只有在确实需要独立的、用户可见的业务任务（如跟进 issue / jira / pr 或长期独立工作流）时才用本工具新建任务。',
-   "",
-   "把一条控制层 handoff 消息投递到一个 session。两种模式:",
--  "- 传 target_session_id → jump:投递到该既有 session(已关闭会自动 resume),wake_kind 返 resumed / already-active;wake_kind=queued 仅确认已入队，消费和处理结果待核实，请勿重复投递。",
-+  "- 传 target_session_id → jump:投递到该既有 session(已关闭会自动 resume),wake_kind 返 resumed / already-active;wake_kind=queued 仅确认已入队，消费和处理结果待核实，请勿重复投递。裸 ID 或 local::ID 由处理这次调用的 Cindy 宿主查找；远程操作界面所在的电脑不决定目标。",
-   ...(supportsRemote ? [
-     "- 目标在另一台电脑:target_session_id 传 deviceId::sessionId(history 类目 list_sessions 用 device 参数查到的 id 就是这个形式),消息经远程控制通道发给那台电脑上的既有任务,对方显示来自本任务。要求对方电脑在线并已开启远程控制。",
-   ] : []),
-@@ -216,7 +216,7 @@ const describeSendToSession = (supportsRemote: boolean, supportsShared: boolean)
-   `【create 边界】create 依赖当前 session 上下文标明来源，本机还继承配置;未绑定具体 ${BRAND_NAME} session 的 MCP 调用会返 LEAD_NOT_SUPPORTED,skill 应静默回退普通流程。注意:传了 id 但目标不存在会返 NOT_FOUND(绝不自动新建)——只有完全不传 id 才走 create。`,
-   "",
-   "【失败码语义】",
--  "- NOT_FOUND: 目标 session 不存在。skill 应清掉自己的绑定并回退到新建/普通流程。",
-+  "- NOT_FOUND: 未找到目标时，先核对任务 ID 和目标电脑；不要仅凭相近 ID 或标题换目标重发。已保存的绑定不要只因一次 NOT_FOUND 清除；另行确认原任务已不存在后再清除，只有用户或原流程允许时才新建，否则回到普通流程。",
-   "- ARCHIVED: 目标 session 已归档。已有恢复授权时，可先用 control/unarchive_sessions（支持 deviceId::sessionId）恢复，再发送新消息；不能自行推翻用户归档意图。",
-   "- DELETED: 目标 session 已删除。skill 应清绑定并回退。",
-   "- BUSY: 仅 create 模式的罕见兜底(新建 session 意外已有 turn 在跑)。jump 模式撞忙不再返 BUSY,而是入队并成功返回 wake_kind=queued。",
-@@ -531,7 +531,9 @@ export function registerSendToSessionTool(
-           dispatcherSessionId: ctx.sessionId,
-           ...(silent === true ? { silent: true } : {}),
-         });
--        if (!remote.ok) return errorPayload(remote.errorCode, remote.message, {
-+        if (!remote.ok) return errorPayload(remote.errorCode, remote.errorCode === "NOT_FOUND" && !remote.movedTo
-+          ? `${remote.message}\nThis request targeted computer ${qualified.deviceId}. The message was not sent.`
-+          : remote.message, {
-           ...movedFields(remote.movedTo, failedDelivery(remote.errorCode)),
-           ...failedReplyAccessFields(remote, qualified.deviceId),
-         });
-@@ -580,7 +582,9 @@ export function registerSendToSessionTool(
-             `${BRAND_NAME} 主进程会话服务尚未就绪。请告知用户稍等几秒后重试。`,
-           );
+@@ -651,6 +651,29 @@ describe('team planner device layout', () => {
+     expect(dialog.queryByRole('button', { name: archiveName })).toBeNull();
+   });
+ 
++  it('keeps real warnings and never reuses a valid card for a different draft during refresh', () => {
++    const remote = { deviceId: 'remote', name: 'Mini', platform: 'darwin', supported: true, online: true } as const;
++    const valid = { id: 'dev', values: { ...createWorkerDraft(false), selectedRole: 'developer', executionDeviceId: remote.deviceId } };
++    const invalid = { id: 'qa', values: { ...valid.values, selectedRole: 'tester', model: 'missing' } };
++    const planner = (ready: boolean, developer = valid) => (
++      <Tooltip.Provider>
++        <WorkerTeamView open onClose={vi.fn()} lead={{ name: 'Lead' }}
++          draft={{ members: [developer, invalid], pinnedDevices: [], customRoles: [] }} onDraftChange={vi.fn()}
++          devicesReady={ready} devices={ready ? [remote] : []} roles={['developer', 'tester']} companions={[]}
++          limits={limitsWithRoom} Editor={Editor} restoreMember={() => createWorkerDraft(false)} changeRole={(values) => values}
++          validateMember={values => ready && values.model !== 'missing'} modelLabel={() => 'Model'} onSubmit={vi.fn()} />
++      </Tooltip.Provider>
++    );
++    const view = render(planner(true));
++    expect(document.getElementById('dev-error')).toBeNull();
++    expect(document.getElementById('qa-error')?.textContent).toBe('orca.teamView.invalidMember');
++    view.rerender(planner(false));
++    expect(document.getElementById('dev-error')).toBeNull();
++    expect(document.getElementById('qa-error')?.textContent).toBe('orca.teamView.invalidMember');
++    view.rerender(planner(false, { ...valid, values: { ...valid.values, model: 'missing' } }));
++    expect(document.getElementById('dev-error')?.textContent).toBe('orca.teamView.invalidMember');
++  });
++
+   it('reuses a single-computer layout on remount only for the same team', () => {
+     setDataOwnerGeneration(ownerId);
+     const open = (team: string, ready: boolean) => {
+```
+
+---
+
+### Incident Patch 3: `743a66a3` (2026-12-16)
+**Commit Message**: fix(desktop): 让附着客户端的隐私选择写回已核验的业务目录 (#20723)
+
+* fix(desktop): 让附着客户端的隐私选择写回已核验的业务目录
+
+核对撤回时的账号和数据库，重新读取条款、崩溃上传设置与渠道选择。
+手动上传同意在写入及替换前复核固定目录身份，拒绝目录双换。
+
+Signed-off-by: Dash <[REDACTED_EMAIL]>
+Assisted-by: Cindy (https://cindy.app)
+
+* test(desktop): Windows 上跳过依赖 POSIX 目录调换钩子的 4 条隐私同意用例
+
+这 4 条用例通过 renameSync、writeFile 钩子在发布点调换业务目录，只对
+macOS 和 Linux 的 fd 锚定固定目录路径成立。Windows 走原生目录固定分支，
+钩子要么不触发，要么被系统挡住重命名，导致 Windows 单测分片失败。
+其余 attached 隐私用例在 Windows 上照常运行。Windows 的调换目录防护
+仍需在 Windows 原生环境单独验证。
+
+Assisted-by: Cindy (https://cindy.app)
+Signed-off-by: Dash <[REDACTED_EMAIL]>
+
+---------
+
+Signed-off-by: Dash <[REDACTED_EMAIL]>
+
+**File**: `apps/desktop/src/main/__tests__/attachedPrivacyConsentPersistence.test.ts` (added, +1133/-0)
+```diff
+@@ -0,0 +1,1133 @@
++import { randomUUID } from 'node:crypto';
++import fs from 'node:fs';
++import os from 'node:os';
++import path from 'node:path';
++import Database from 'better-sqlite3';
++import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
++import { AdmissionError } from '@cindy/maker-core/handover-gate';
++import type { DbClient } from '../localDb/client/DbClient.js';
++import { LEGAL_TERMS_VERSION } from '../../shared/legalTermsVersion.js';
++
++const harness = vi.hoisted(() => ({
++  paths: {
++    userData: '',
++    sessionData: '',
++    crashDumps: '',
++  } as Record<string, string>,
++  isPackaged: true,
++  appVersion: '1.4.0',
++  userId: 'user-privacy-1' as string | null,
++  localMode: false,
++  handlers: new Map<string, (event: object, ...args: unknown[]) => unknown>(),
++  broadcasts: [] as Array<{ channel: string; payload: unknown }>,
++  quitHooks: [] as Array<{ name: string; fn: () => unknown; phase?: string }>,
++  authListeners: new Set<() => void>(),
++  logUploadTarget: { project: 'p', logstore: 'l', endpointHost: 'cn-shanghai.log.aliyuncs.com' } as {
++    project: string;
++    logstore: string;
++    endpointHost: string;
++  } | null,
++  sendLogs: vi.fn(),
++  collectLogs: vi.fn(),
++  netFetch: vi.fn(),
++}));
++
++vi.mock('electron', () => ({
++  app: {
++    getPath: (name: string) => harness.paths[name] ?? harness.paths.userData,
++    setPath: (name: string, value: string) => {
++      harness.paths[name] = value;
++      if (name === 'userData') harness.paths.sessionData = value;
++    },
++    get isPackaged() {
++      return harness.isPackaged;
++    },
++    getVersion: () => harness.appVersion,
++    getLocale: () => 'zh-CN',
++  },
++  BrowserWindow: {
++    getAllWindows: () => [
++      {
++        isDestroyed: () => false,
++        webContents: {
++          send: (channel: string, payload: unknown) => {
++            harness.broadcasts.push({ channel, payload });
++          },
++        },
++      },
++    ],
++  },
++  ipcMain: {
++    handle: (channel: string, fn: (event: object, ...args: unknown[]) => unknown) => {
++      harness.handlers.set(channel, fn);
++    },
++  },
++  net: {
++    fetch: (...args: unknown[]) => harness.netFetch(...args),
++    isOnline: () => false,
++  },
++}));
++
++vi.mock('../logger', () => ({
++  createLogger: () => ({ info: vi.fn(), warn: vi.fn(), error: vi.fn(), debug: vi.fn() }),
++  getLogDir: () => path.join(harness.paths.userData, 'logs'),
++}));
++
++vi.mock('../maker-host/logger-adapter.js', () => ({
++  desktopMakerLogger: { child: () => ({ info: vi.fn(), warn: vi.fn(), error: vi.fn(), debug: vi.fn() }) },
++}));
++
++vi.mock('../lifecycle', () => ({
++  isFatalShutdownReason: () => false,
++  onFatalShutdown: vi.fn(),
++  onQuit: (name: string, fn: () => unknown, phase?: string) => {
++    harness.quitHooks.push({ name, fn, phase });
++  },
++}));
++
++vi.mock('../security/trustedAppRenderer.js', () => ({
++  assertTrustedAppRendererEvent: vi.fn(),
++}));
++
++vi.mock('../authManager', () => ({
++  getAccessToken: () => null,
++  getActiveAuthRealm: () => 'cn',
++  getCurrentUserId: () => harness.userId,
++  getDeviceId: () => 'device-privacy-test',
++  getAuthState: () =>
++    harness.userId
++      ? { isAuthenticated: true, user: { id: harness.userId } }
++      : { isAuthenticated: false, user: null },
++  isLocalMode: () => harness.localMode,
++  hasNoPersistedAuthCredentials: () => true,
++  onAuthStateChange: (listener: () => void) => {
++    harness.authListeners.add(listener);
++    return () => {
++      harness.authListeners.delete(listener);
++    };
++  },
++}));
++
++vi.mock('../maker-host/active-catalog.js', () => ({
++  getBaseOfficialCatalog: () => undefined,
++  getMagpieDiscoveredProviderIds: () => new Map(),
++}));
++
++vi.mock('../clientEndpointsService', () => ({
++  getClientEndpointForRealm: () => 'https://fixture.invalid',
++}));
++
++vi.mock('../i18n.desktop.js', () => ({
++  getResolvedMainLocale: () => 'zh-CN',
++}));
++
++vi.mock('../startup-diagnostics', () => ({
++  getPreviousRunReports: () => [],
++}));
++
++vi.mock('../maker-host/outbound-fetch.desktop', () => ({
++  outboundFetch: vi.fn(async () => {
++    throw new Error('unexpected real outbound fetch');
++  }),
++}));
++
++vi.mock('../appSessionState', () => ({
++  activeOwnerScopeKey: () => harness.userId ?? 'anonymous',
++}));
++
++vi.mock('../performance-trace/upload', () => ({
++  submitPerformanceReport: vi.fn(),
++}));
++
++vi.mock('../log-upload/logUploadTarget', () => ({
++  resolveLogUploadTarget: () => harness.logUploadTarget,
++}));
++
++vi.mock('../log-upload/collectRuntime', () => ({
++  collectLogsFromDisk: (...args: unknown[]) => harness.collectLogs(...args),
++}));
++
++vi.mock('../log-upload/logSink', () => ({
++  sendLogs: (...args: unknown[]) => harness.sendLogs(...args),
++}));
++
++vi.mock('../log-upload/structuredDiagnosticsRuntime', () => ({
++  getDesktopStructuredDiagnostics: () => null,
++  initDesktopStructuredDiagnostics: vi.fn(),
++  noteStructuredDiagnosticsAuthSettled: vi.fn(),
++}));
++
++function setElectronPaths(dir: string):
+```
+
+**File**: `apps/desktop/src/main/analyticsSettingsService.ts` (modified, +1/-0)
+```diff
+@@ -93,6 +93,7 @@ function isLegalTermsUpdateRequired(privacyConsentAccepted: boolean): boolean {
+   try {
+     return readLegalTermsConsentStatus() === 'outdated';
+   } catch (err) {
++    if (err instanceof Error && err.name === 'AdmissionError') throw err;
+     log.warn('read legal terms consent failed (non-fatal)', err);
+     return false;
+   }
+```
+
+**File**: `apps/desktop/src/main/canaryFlagStore.ts` (modified, +20/-13)
+```diff
+@@ -2,35 +2,35 @@ import { app } from 'electron';
+ import path from 'node:path';
+ import fs from 'node:fs';
+ 
++import { resolveAttachedServiceProfile } from './attachedClientDataCore.js';
++import { recoveryFailure } from './handoverFailureCore.js';
+ import { createLogger } from './logger';
++import { atomicWriteFileSync } from './utils/atomicWriteFile.js';
++import { readBoundedFileNoFollowSync } from './utils/readBoundedFile.js';
+ 
+ const log = createLogger('canaryFlagStore');
+ 
+ const FLAG_FILE = 'canary-flag.json';
++const MAX_FLAG_BYTES = 4096;
+ 
+ function getFlagPath(): string {
+-  return path.join(app.getPath('userData'), FLAG_FILE);
++  return path.join(resolveAttachedServiceProfile(app.getPath('userData')), FLAG_FILE);
+ }
+ 
+ export function read(): boolean {
+-  try {
+-    const raw = fs.readFileSync(getFlagPath(), 'utf-8');
+-    const parsed = JSON.parse(raw) as { canary?: unknown };
+-    return parsed.canary === true;
+-  } catch {
+-    return false;
+-  }
++  return readState() === true;
+ }
+ 
+ export function readState(): boolean | null {
+-  let raw: string;
++  let bytes: Buffer | null;
+   try {
+-    raw = fs.readFileSync(getFlagPath(), 'utf-8');
++    bytes = readBoundedFileNoFollowSync(getFlagPath(), MAX_FLAG_BYTES);
+   } catch (err) {
+     return (err as NodeJS.ErrnoException | null)?.code === 'ENOENT' ? false : null;
+   }
++  if (bytes === null) return null;
+   try {
+-    const parsed = JSON.parse(raw) as { canary?: unknown } | null;
++    const parsed = JSON.parse(bytes.toString('utf8')) as { canary?: unknown } | null;
+     if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed) || typeof parsed.canary !== 'boolean') return null;
+     return parsed.canary === true;
+   } catch {
+@@ -40,15 +40,22 @@ export function readState(): boolean | null {
+ 
+ export function write(): void {
+   try {
+-    fs.writeFileSync(getFlagPath(), JSON.stringify({ canary: true }));
++    const file = getFlagPath();
++    atomicWriteFileSync(file, JSON.stringify({ canary: true }), {
++      beforeWrite: () => {
++        if (getFlagPath() !== file) throw recoveryFailure('DIRECTORY');
++      },
++    });
+   } catch (err) {
+     log.error('write failed:', err);
+   }
+ }
+ 
+ export function clear(): void {
+   try {
+-    fs.unlinkSync(getFlagPath());
++    const file = getFlagPath();
++    if (getFlagPath() !== file) throw recoveryFailure('DIRECTORY');
++    fs.unlinkSync(file);
+   } catch {
+     return;
+   }
+```
+
+**File**: `apps/desktop/src/main/legal-terms-store.ts` (modified, +26/-8)
+```diff
+@@ -1,7 +1,8 @@
+ import { acceptLegalTerms } from './stage5LocalPreferencesCore.js';
+ import { app } from 'electron';
+ import path from 'node:path';
+-import { resolveBusinessUserDataDir } from './attachedClientDataCore.js';
++import { resolveAttachedServiceProfile } from './attachedClientDataCore.js';
++import { recoveryFailure } from './handoverFailureCore.js';
+ 
+ import { LEGAL_TERMS_VERSION } from '../shared/legalTermsVersion';
+ import { desktopMakerLogger } from './maker-host/logger-adapter.js';
+@@ -15,8 +16,12 @@ export interface LegalTermsConsent {
+ 
+ const DEFAULTS: LegalTermsConsent = { acceptedVersion: null };
+ 
++function settingsFilePath(): string {
++  return path.join(resolveAttachedServiceProfile(app.getPath('userData')), 'legal-terms-consent.json');
++}
++
+ const store = createOverrideSettingsFile<LegalTermsConsent>({
+-  filePath: () => path.join(resolveBusinessUserDataDir(app.getPath('userData')), 'legal-terms-consent.json'),
++  filePath: settingsFilePath,
+   defaults: DEFAULTS,
+   normalize: (raw) => {
+     if (!raw || typeof raw !== 'object') return { ...DEFAULTS };
+@@ -34,22 +39,35 @@ const store = createOverrideSettingsFile<LegalTermsConsent>({
+ let acceptedThisSession: string | null = null;
+ 
+ export function readLegalTermsConsentStatus(): 'current' | 'outdated' | 'unknown' {
++  settingsFilePath();
+   if (acceptedThisSession === LEGAL_TERMS_VERSION) return 'current';
++  store.invalidateIfChanged();
+   const { acceptedVersion } = store.read();
+   if (store.isUnreadable()) return 'unknown';
+   return acceptedVersion === LEGAL_TERMS_VERSION ? 'current' : 'outdated';
+ }
+ 
+ export function acceptCurrentLegalTerms(check = () => {}): void {
++  const target = settingsFilePath();
++  const verifyTarget = () => {
++    check();
++    if (settingsFilePath() !== target) throw recoveryFailure('DIRECTORY');
++  };
+   acceptLegalTerms(LEGAL_TERMS_VERSION, {
+     acceptSession: version => { acceptedThisSession = version; },
+-    alreadySaved: () => !store.isUnreadable() && store.read().acceptedVersion === LEGAL_TERMS_VERSION,
+-    save: acceptedVersion => store.writePatch({ acceptedVersion }),
++    alreadySaved: () => {
++      store.invalidateIfChanged();
++      return !store.isUnreadable() && store.read().acceptedVersion === LEGAL_TERMS_VERSION;
++    },
++    save: acceptedVersion => store.writePatch({ acceptedVersion }, undefined, verifyTarget),
+     saved: () => log.info('legal terms accepted', { version: LEGAL_TERMS_VERSION }),
+-    persistFailed: error => log.warn('persist legal terms consent failed; treating as accepted for this session', {
+-      error: error instanceof Error ? error.message : String(error),
+-    }),
+-  }, check);
++    persistFailed: error => {
++      if (error instanceof Error && error.name === 'AdmissionError') throw error;
++      log.warn('persist legal terms consent failed; treating as accepted for this session', {
++        error: error instanceof Error ? error.message : String(error),
++      });
++    },
++  }, verifyTarget);
+ }
+ 
+ export const __testing = {
+```
+
+**File**: `apps/desktop/src/main/log-upload/index.ts` (modified, +85/-3)
+```diff
+@@ -25,8 +25,12 @@ import { isFatalShutdownReason, onFatalShutdown, onQuit } from '../lifecycle';
+ import { createLogger, getLogDir } from '../logger';
+ import { outboundFetch } from '../maker-host/outbound-fetch.desktop';
+ import { getPreviousRunReports } from '../startup-diagnostics';
++import { getActiveAttachedClientData, resolveAttachedServiceProfile } from '../attachedClientDataCore.js';
++import { recoveryFailure } from '../handoverFailureCore.js';
+ import { assertTrustedAppRendererEvent } from '../security/trustedAppRenderer.js';
+ import { throwIpcError } from '../utils/ipcValidate.js';
++import { pinDirectory, replacePinnedSibling } from '../utils/pinnedDirectory.js';
++import { readBoundedFileNoFollowSync } from '../utils/readBoundedFile.js';
+ import { collectLogsFromDisk } from './collectRuntime';
+ import {
+   crashAtFromMarker,
+@@ -108,7 +112,7 @@ const markerFs: MarkerFs = {
+   writeFileSync: (file, data) => fs.writeFileSync(file, data),
+   renameSync: (from, to) => fs.renameSync(from, to),
+   unlinkSync: (file) => fs.unlinkSync(file),
+-  statMtimeMs: (file) => fs.statSync(file).mtimeMs,
++  statMtimeMs: (file) => Number(fs.statSync(file, { bigint: true }).mtimeMs),
+ };
+ 
+ function ensureMarkerStore(): PendingMarkerStore {
+@@ -151,8 +155,11 @@ const gateDeps: ConsentGateDeps = {
+   },
+ };
+ 
++const MANUAL_CONSENT_FILE = 'manual-log-upload-consent.json';
++const MAX_MANUAL_CONSENT_BYTES = 4096;
++
+ function manualConsentPath(): string {
+-  return path.join(app.getPath('userData'), 'manual-log-upload-consent.json');
++  return path.join(resolveAttachedServiceProfile(app.getPath('userData')), MANUAL_CONSENT_FILE);
+ }
+ 
+ function parseManualConsent(content: string): boolean {
+@@ -163,7 +170,9 @@ function parseManualConsent(content: string): boolean {
+ 
+ async function readManualConsent(): Promise<boolean | null> {
+   try {
+-    return parseManualConsent(await fs.promises.readFile(manualConsentPath(), 'utf8'));
++    const bytes = readBoundedFileNoFollowSync(manualConsentPath(), MAX_MANUAL_CONSENT_BYTES);
++    if (bytes === null) return null;
++    return parseManualConsent(bytes.toString('utf8'));
+   } catch (err) {
+     return (err as NodeJS.ErrnoException).code === 'ENOENT' ? false : null;
+   }
+@@ -177,11 +186,82 @@ async function evaluateManualConsent(): Promise<GateVerdict> {
+   return consent ? { kind: 'allowed' } : { kind: 'denied', reason: 'no-consent' };
+ }
+ 
++function directoryScopeDigest(dir: string, stat: fs.BigIntStats): string {
++  return crypto
++    .createHash('sha256')
++    .update(JSON.stringify([dir, String(stat.dev), String(stat.ino), String(stat.birthtimeNs)]))
++    .digest('hex');
++}
++
+ async function persistManualConsent(version: string): Promise<void> {
+   const file = manualConsentPath();
++  const verifyTarget = () => {
++    if (manualConsentPath() !== file) throw recoveryFailure('DIRECTORY');
++  };
++  const layout = getActiveAttachedClientData();
++  if (layout) {
++    const dir = path.dirname(file);
++    const expected = fs.lstatSync(dir, { bigint: true });
++    if (
++      !expected.isDirectory()
++      || expected.isSymbolicLink()
++      || expected.ino === 0n
++      || directoryScopeDigest(dir, expected) !== layout.scope
++    ) {
++      throw recoveryFailure('DIRECTORY');
++    }
++    const pinned = pinDirectory(dir, dir);
++    const destination = path.join(pinned.path, MANUAL_CONSENT_FILE);
++    const temp = `${destination}.${crypto.randomUUID()}.tmp`;
++    const verifyPinnedTarget = () => {
++      verifyTarget();
++      if (
++        !pinned.stat.isDirectory()
++        || pinned.stat.ino === 0n
++        || pinned.stat.dev !== expected.dev
++        || pinned.stat.ino !== expected.ino
++        || directoryScopeDigest(dir, pinned.stat) !== layout.scope
++      ) {
++        throw recoveryFailure('DIRECTORY');
++      }
++      const current = fs.lstatSync(dir, { bigint: true });
++      if (
++        !current.isDirectory()
++        || current.isSymbolicLink()
++        || current.ino === 0n
++        || current.dev !== pinned.stat.dev
++        || current.ino !== pinned.stat.ino
++      ) {
++        throw recoveryFailure('DIRECTORY');
++      }
++    };
++    let tempCreated = false;
++    try {
++      verifyPinnedTarget();
++      await fs.promises.writeFile(temp, JSON.stringify(version), { flag: 'wx', mode: 0o600 });
++      tempCreated = true;
++      const stat = fs.lstatSync(temp, { bigint: true });
++      if (!stat.isFile() || stat.isSymbolicLink() || stat.nlink !== 1n || !stat.ino) {
++        throw recoveryFailure('DIRECTORY');
++      }
++      verifyPinnedTarget();
++      await replacePinnedSibling(temp, destination, stat.ino, false);
++      tempCreated = false;
++    } catch (err) {
++      if (tempCreated) {
++        await fs.promises.rm(temp, { force: true }).catch(() => undefined);
++      }
++      throw err;
++    } finally {
++      pinned.close();
++    }
++    return;
++  }
+   const temp = `${file}.${crypto.randomUUID()}.tmp`;
+   try {
++    verifyTarget();
+     await fs.promises.writeFile(tem
+```
+
+**File**: `apps/desktop/src/main/log-upload/logUploadSettingsStore.ts` (modified, +15/-9)
+```diff
+@@ -1,20 +1,22 @@
+ import { validateAdditionalSettingsOverrides } from '../../shared/settingsEditableCatalog.js';
+ 
+ import { app } from 'electron';
+-import fs from 'node:fs';
+ import path from 'node:path';
++import { resolveAttachedServiceProfile } from '../attachedClientDataCore.js';
+ 
+ import { desktopMakerLogger } from '../maker-host/logger-adapter.js';
+ import { createOverrideSettingsFile } from '../maker-host/override-settings-file.js';
+ 
+ import { inspectSettingsFile } from '../maker-host/settings-inspection.js';
++import { readBoundedFileNoFollowSync } from '../utils/readBoundedFile.js';
+ import {
+   readAutoDiagnosticsDefault,
+   resolveEffectiveAutoDiagnostics,
+   type AutoDiagnosticsDefault,
+ } from './autoDiagnosticsDefault';
+ 
+ const log = desktopMakerLogger.child('log-upload-settings');
++const MAX_SETTINGS_BYTES = 64 * 1024;
+ 
+ export function inspectLogUploadSettings() {
+   const result = inspectSettingsFile({ filePath: settingsFilePath, defaults: DEFAULTS, normalize,
+@@ -47,7 +49,7 @@ const DEFAULTS: LogUploadSettings = {
+ };
+ 
+ function settingsFilePath(): string {
+-  return path.join(app.getPath('userData'), 'log-upload-settings.json');
++  return path.join(resolveAttachedServiceProfile(app.getPath('userData')), 'log-upload-settings.json');
+ }
+ 
+ function normalize(raw: unknown): LogUploadSettings {
+@@ -62,6 +64,8 @@ function normalize(raw: unknown): LogUploadSettings {
+ }
+ 
+ const store = createOverrideSettingsFile<LogUploadSettings>({
++  preserveUnreadableFile: 'until-write',
++  maxBytes: MAX_SETTINGS_BYTES,
+   validateOverrides: raw => validateAdditionalSettingsOverrides('diagnostics', raw),
+   filePath: settingsFilePath,
+   defaults: DEFAULTS,
+@@ -92,11 +96,10 @@ function classifyProbe(fileContent: string | null): RecordProbe {
+ 
+ function probeSettingsFile(): RecordProbe {
+   try {
+-    const file = settingsFilePath();
+-    if (!fs.existsSync(file)) return 'none';
+-    return classifyProbe(fs.readFileSync(file, 'utf-8'));
+-  } catch {
+-    return 'invalid';
++    const bytes = readBoundedFileNoFollowSync(settingsFilePath(), MAX_SETTINGS_BYTES);
++    return bytes === null ? 'invalid' : classifyProbe(bytes.toString('utf8'));
++  } catch (error) {
++    return (error as NodeJS.ErrnoException).code === 'ENOENT' ? 'none' : 'invalid';
+   }
+ }
+ 
+@@ -121,13 +124,15 @@ export function isLogUploadSettingsReadable(): boolean {
+ 
+ export function readLogUploadSettings(): LogUploadSettings {
+   probeRecordOnce();
++  store.invalidateIfChanged();
+   return store.read();
+ }
+ 
+ export function isCrashAutoUploadEnabled(
+   channelDefault: AutoDiagnosticsDefault | (() => AutoDiagnosticsDefault) = readAutoDiagnosticsDefault,
+ ): boolean {
+   probeRecordOnce();
++  store.invalidateIfChanged();
+   const state = store.readState();
+   const customized = state.customizedKeys.includes('crashAutoUploadEnabled');
+   if (customized) return state.value.crashAutoUploadEnabled;
+@@ -140,20 +145,21 @@ export function isCrashAutoUploadEnabled(
+ 
+ export function isCrashAutoUploadCustomized(): boolean {
+   probeRecordOnce();
++  store.invalidateIfChanged();
+   return store.readState().customizedKeys.includes('crashAutoUploadEnabled');
+ }
+ 
+ export function setCrashAutoUploadEnabled(enabled: boolean): LogUploadSettings {
+   probeRecordOnce();
+   store.writePatch({ crashAutoUploadEnabled: enabled }, { preserveDefaults: true });
+-  recordProbe = 'valid';
++  recordProbe = store.readState().isCustomized ? 'valid' : 'none';
+   return store.read();
+ }
+ 
+ export function clearCrashAutoUploadOverride(): LogUploadSettings {
+   probeRecordOnce();
+   store.writePatch({ crashAutoUploadEnabled: DEFAULTS.crashAutoUploadEnabled });
+-  recordProbe = 'valid';
++  recordProbe = store.readState().isCustomized ? 'valid' : 'none';
+   return store.read();
+ }
+ 
+```
+
+**File**: `apps/desktop/src/main/maker-host/override-settings-file.ts` (modified, +28/-11)
+```diff
+@@ -55,7 +55,7 @@ export interface OverrideSettingsFile<T> {
+     options?: OverrideSettingsCommitOptions,
+   ): Promise<OverrideSettingsSnapshot<T> & { status: 'ready' }>;
+   onChanged(listener: () => void): () => void;
+-  writePatch(patch: Partial<T>, options?: OverrideSettingsPatchOptions): void;
++  writePatch(patch: Partial<T>, options?: OverrideSettingsPatchOptions, beforePublish?: () => void): void;
+   writePatchAtomic(patch: Partial<T>, options?: { preserveDefaults?: boolean; assertWritable?: () => void }): Promise<void>;
+   updateAtomic(
+     updater: (current: OverrideSettingsState<T>) => Partial<T> | null,
+@@ -303,7 +303,7 @@ export function createOverrideSettingsFile<T>(options: {
+         if (commitOptions.beforePublish) await commitOptions.beforePublish();
+         checkWritable();
+         commitOptions.assertCurrent?.();
+-        writeOverrides(overrides, prepared, maxBytes, commitOptions.compactIfOversized);
++        writeOverrides(overrides, prepared, maxBytes, commitOptions.compactIfOversized, checkWritable);
+         return receipt;
+       },
+     );
+@@ -364,6 +364,8 @@ export function createOverrideSettingsFile<T>(options: {
+       !(Object.keys(nextOverrides).length === 0 && cached?.readStatus === 'readable') &&
+       isEqual(nextOverrides, currentOverrides)
+     ) {
++      options.assertWritable?.();
++      beforePublish?.();
+       return;
+     }
+     writeOverrides(nextOverrides, undefined, undefined, false, beforePublish);
+@@ -395,7 +397,7 @@ export function createOverrideSettingsFile<T>(options: {
          }
--        return errorPayload(result.errorCode, result.message, {
-+        return errorPayload(result.errorCode, target_session_id && result.errorCode === "NOT_FOUND" && !result.movedTo && !result.recoverySessionId
-+          ? `${result.message}\nBare task IDs and local:: IDs are resolved by the Cindy host handling this call. The message was not sent.`
-+          : result.message, {
-           ...(result.recoverySessionId ? {
-             target_session_id: result.recoverySessionId,
-             ...buildTargetSessionUrl(deps.sessionUrl, result.recoverySessionId),
+         checkWritable();
+         refreshLockedState();
+-        writePatch(patch, writeOptions, writeOptions?.assertWritable ? checkWritable : undefined);
++        writePatch(patch, writeOptions, checkWritable);
+       },
+     );
+   }
+@@ -431,7 +433,7 @@ export function createOverrideSettingsFile<T>(options: {
+         const patch = updater(current);
+         if (patch === null) return current.value;
+         checkWritable();
+-        writePatch(patch, writeOptions, writeOptions?.assertWritable ? checkWritable : undefined);
++        writePatch(patch, writeOptions, checkWritable);
+         return readState().value;
+       },
+     );
+@@ -456,11 +458,17 @@ export function createOverrideSettingsFile<T>(options: {
+     beforePublish?: () => void,
+   ): void {
+     if (Object.keys(overrides).length === 0) {
+-      beforePublish?.();
+-      reset();
++      reset(beforePublish);
+       return;
+     }
+     const file = options.filePath();
++    const checkPublish = () => {
++      options.assertWritable?.();
++      beforePublish?.();
++      if (options.filePath() !== file) {
++        throw new Error(`${options.label} settings target path changed before publish`);
++      }
++    };
+     const tmp = `${file}.${process.pid}.${randomBytes(8).toString('hex')}.tmp`;
+     let serialized = JSON.stringify(overrides, null, 2);
+     if (maxBytes !== undefined && Buffer.byteLength(serialized, 'utf-8') > maxBytes) {
+@@ -470,19 +478,19 @@ export function createOverrideSettingsFile<T>(options: {
+       }
+     }
+     fs.mkdirSync(pathDirname(file), { recursive: true });
+-    beforePublish?.();
++    checkPublish();
+     const fd = fs.openSync(tmp, fs.constants.O_WRONLY | fs.constants.O_CREAT | fs.constants.O_EXCL
+       | (fs.constants.O_NOFOLLOW ?? 0), 0o600);
+     let replaced = false;
+     let identity: fs.BigIntStats | undefined;
+     try {
+       try {
+         identity = fs.fstatSync(fd, { bigint: true });
+-        beforePublish?.();
++        checkPublish();
+         fs.writeFileSync(fd, serialized, 'utf-8');
+         fs.fsyncSync(fd);
+       } finally { fs.closeSync(fd); }
+-      renameSyncWithRetry(tmp, file, true, beforePublish);
++      renameSyncWithRetry(tmp, file, true, checkPublish);
+       replaced = true;
+     } finally {
+       if (!replaced && identity) {
+@@ -500,13 +508,22 @@ export function createOverrideSettingsFile<T>(options: {
+     notifyChanged();
+   }
+ 
+-  function reset(): T {
++  function reset(beforePublish?: () => void): T {
+     const file = options.filePath();
++    const checkPublish = () => {
++      options.assertWritable?.();
++      beforePublish?.();
++      if (options.filePath() !== file) {
++        throw new Error(`${options.label} settings target path changed before publish`);
++      }
++    };
++    checkPublish();
+     cachedResolvedPath = file;
+     cachedScopeKey = options.scopeKey?.();
+     lastIdentityCheckAt = Date.now();
+     try {
+       if (fs.existsSync(file)) {
++        checkPublish();
+         fs.unlinkSync(file);
+       }
+     } catch (err) {
+@@ -553,7 +570,7 @@ export function createOverrideSettingsFile<T>(options: {
+         }
+         checkWritable();
+         invalidate();
+-        return reset();
++        return reset(checkWritable);
+       },
+     );
+   }
+```
+
+**File**: `apps/desktop/src/main/product-token-usage/reporting.ts` (modified, +77/-17)
+```diff
+@@ -1,9 +1,16 @@
+ import { createReportingTasks, sendReportingBatch, type ProductReporter } from './reporterHandoverCore.js';
+ import { app, net } from 'electron';
+ import { enrollTokenReporting, reportingWindowId, type TokenEnrollment } from './enrollmentCore.js';
+-import { clearTokenGrants, deleteTokenReportingWindow, TOKEN_GRANTS_FILE } from './revocationCore.js';
++import {
++  captureProfileDirectory,
++  clearPinnedTokenGrants,
++  clearTokenGrants,
++  deleteTokenReportingWindow,
++  TOKEN_GRANTS_FILE,
++} from './revocationCore.js';
+ import { createHash } from 'node:crypto';
+ import path from 'node:path';
++import { getActiveAttachedClientData, resolveAttachedServiceProfile } from '../attachedClientDataCore.js';
+ import { getActiveAuthRealm, getCurrentUserId, isLocalMode } from '../authManager.js';
+ import { isAnalyticsAllowed } from '../analytics-settings-store.js';
+ import { getClientEndpointForRealm } from '../clientEndpointsService.js';
+@@ -30,7 +37,8 @@ import {
+ 
+ const log = createLogger('product-token-usage');
+ const day = (time: number) => new Date(time).toISOString().slice(0, 10);
+-const file = () => path.join(app.getPath('userData'), TOKEN_GRANTS_FILE);
++const profileDir = () => resolveAttachedServiceProfile(app.getPath('userData'));
++const file = () => path.join(profileDir(), TOKEN_GRANTS_FILE);
+ interface AccountGrant extends Grant {
+   startsAt: number;
+   choices: Record<string, string[]>;
+@@ -65,15 +73,38 @@ export function interruptTokenReporting() {
+ export function revokeAllTokenReporting() {
+   if (tasks.closed()) throw new Error('Statistics writer retired');
+   interruptTokenReporting();
+-  const pending = requireRevocation();
++  const dir = profileDir();
+   const snapshot = getCurrentDbClientSnapshot();
+   if (snapshot && snapshot.userId !== getCurrentUserId()) throw new Error('Statistics account changed');
+-  clearTokenGrants(file());
++  const hadCleanup = cleanupRequired !== undefined;
++  const pending = requireRevocation();
++  const verifyScope = () => {
++    if (profileDir() !== dir) throw new Error('Statistics profile changed');
++    if (snapshot !== getCurrentDbClientSnapshot() || identity() !== pending.account) {
++      throw new Error('Statistics account changed');
++    }
++  };
++  const verifyWritable = () => {
++    if (tasks.closed()) throw new Error('Statistics writer retired');
++    verifyScope();
++  };
++  try {
++    if (getActiveAttachedClientData()) {
++      clearPinnedTokenGrants(captureProfileDirectory(dir), verifyWritable);
++    } else {
++      clearTokenGrants(path.join(dir, TOKEN_GRANTS_FILE), verifyWritable);
++    }
++    verifyWritable();
++    if (Object.keys(load(false)).length !== 0) throw new Error('Token reporting grants were not cleared');
++  } catch (error) {
++    if (!hadCleanup && cleanupRequired === pending) cleanupRequired = undefined;
++    throw error;
++  }
+   if (!snapshot) { cleanupRequired = undefined; return; }
+-  void tasks.run(() => deleteTokenReportingWindow(snapshot.client, () => {
+-    if (snapshot !== getCurrentDbClientSnapshot() || identity() !== pending.account) throw new Error('Statistics account changed');
+-  })).then(() => { if (pending === cleanupRequired) cleanupRequired = undefined; },
+-    () => log.warn('Local first-day window cleanup deferred'));
++  void tasks.run(() => deleteTokenReportingWindow(snapshot.client, verifyScope)).then(
++    () => { if (pending === cleanupRequired) cleanupRequired = undefined; },
++    () => log.warn('Local first-day window cleanup deferred'),
++  );
+ }
+ let enrollment:
+   | {
+@@ -88,6 +119,7 @@ async function ensureBaseline() {
+   const snapshot = getCurrentDbClientSnapshot();
+   if (cleanupRequired || !owner || !isAnalyticsAllowed() || !snapshot || snapshot.userId !== getCurrentUserId())
+     return;
++  const dir = profileDir();
+   if (load()[owner]?.account?.startsAt) return;
+   if (
+     enrollment?.owner === owner &&
+@@ -97,7 +129,13 @@ async function ensureBaseline() {
+     return enrollment.promise;
+   const version = revision;
+   const check = () => {
+-    if (version !== revision || owner !== identity() || snapshot !== getCurrentDbClientSnapshot() || !isAnalyticsAllowed())
++    if (
++      version !== revision ||
++      owner !== identity() ||
++      snapshot !== getCurrentDbClientSnapshot() ||
++      !isAnalyticsAllowed() ||
++      profileDir() !== dir
++    )
+       throw new Error('Token reporting permission changed');
+   };
+   const promise = enrollTokenReporting(snapshot.client, check).then(value => {
+@@ -113,10 +151,17 @@ async function ensureBaseline() {
+ }
+ 
+ function storeEnrollment(owner: string, value: TokenEnrollment, beforeWrite?: () => void) {
++  const dir = profileDir();
++  const target = path.join(dir, TOKEN_GRANTS_FILE);
++  const verify = () => {
++    beforeWrite?.();
++    if (profileDir() !== dir) throw new Error('Statistics profile changed');
++  };
++  verify();
+   const grants = load(false);
+   grants[owner] ??= value.legacy;
+   grants[owner].account = value.account;
+-  atomicWrite
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #17032** (2026-12-09): test(desktop): 处理 Webhook 测试夹具拒绝握手后的 TCP 重置 (@maosiwen119)
-- **PR #17026** (2026-12-09): fix(host): Host 上插话排队消息时转发插话选项，排队行会移出队列 (@xdanger)
-- **PR #17024** (2026-12-09): fix(voice): 远程语音通话不再截掉声纹确认后放出的语音开头 (@xdanger)
-- **PR #17019** (2026-12-09): fix(group-chat): 按模型来源回显群覆盖并识别伙伴主力机 (@AndrewYuan-XD)
-- **PR #17012** (2026-12-09): fix(desktop): 新 PR 关联排在手动排序分组最前面 (@fmfsaisai)
-- **PR #17009** (2026-12-09): feat(host): 启动续跑派发器按 Desktop 同一套规则判定与派发（未接线） (@dashhuang)
+- **PR #20776** (2026-12-16): fix(orca): 修复团队电脑列表刷新时的成员误告警和伙伴名称闪变 (@DavidShenXD)
+- **PR #20764** (2026-12-16): feat(mobile): 在 Apple Watch 上派活、查看结论和安全回复 (@FicoHub)
+- **PR #20760** (2026-12-16): perf(mobile): 复用已结束的表格与目录格式化器并减少输入重复处理 (@elfcv)
+- **PR #20754** (2026-12-16): perf(mobile): 释放离页视频并恢复插件和群聊的可见性处理 (@elfcv)
+- **PR #20749** (2026-12-16): fix(mobile): 回收迟到的图片处理结果并减少无效发件箱扫描 (@elfcv)
+- **PR #20738** (2026-12-16): fix(desktop): 归档确认显示任务标题 (@fmfsaisai)
 
 ---
 
@@ -1836,35 +2141,52 @@ Signed-off-by: fmfsaisai <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. mobile): 修复 iOS SwiftUI Form 越界滚动与 AVAudioEngine 异常闪退
+## X. orca): 远端 Worker 会话消失后结束待回报快轮询
 
 **RULE**:
-When implementing operations in `apps/mobile/modules/cindy-hold-to-talk/ios/CindyHoldToTalk.podspec`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in makecindy/cindy. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `apps/desktop/src/main/maker-ipc/__tests__/orcaRemoteWorkerRuntime.test.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in makecindy/cindy. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d06c33c9`: mobile): 修复 iOS SwiftUI Form 越界滚动与 AVAudioEngine 异常闪退. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `9bf83f57`: orca): 远端 Worker 会话消失后结束待回报快轮询. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `apps/mobile/modules/cindy-hold-to-talk/ios/CindyHoldToTalk.podspec`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `apps/desktop/src/main/maker-ipc/__tests__/orcaRemoteWorkerRuntime.test.ts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-  s.pod_target_xcconfig = {
-    'DEFINES_MODULE' => 'YES',
-    'SWIFT_COMPILATION_MODE' => 'wholemodule'
-  }
-  s.source_files = '**/*.{h,m,swift}'
+  it.each([1, 2])('retires a restored report when projection %i confirms its session is gone', async missingAt => {
+    const { runtime, deps, invoke, state } = setup({
+      receipts: { a: 'accepted' }, assistant: { id: 'reply-a', content: 'Unverified candidate' },
+    });
+    runtime.stop();
+    const original = invoke.getMockImplementation()!;
+    let projections = 0;
+    invoke.mockImplementation(async (device, channel, args) => {
+      if (channel === 'maker:list-active') return { sessions: [] };
+      if (channel === 'maker:input:get-projection' && ++projections === missingAt) {
+        throw new Error('[NOT_FOUND] Session remote-1 not found');
+      }
+      return original(device, channel, args);
+    });
+    const restored = createOrcaRemoteWorkerRuntime(deps);
+    restored.track({ ...ref, pendingReport: { clientIds: ['a'], baselineMessageId: null } });
+    const scheduled = vi.mocked(deps.setTimeout).mock.lastCall!;
+    expect(scheduled[1]).toBe(2_000);
+    scheduled[0]();
+    await new Promise<void>(resolve => setImmediate(resolve));
+    expect(deps.setTimeout).toHaveBeenLastCalledWith(expect.any(Function), 15_000);
+    expect(deps.onTurnEnded).toHaveBeenCalledExactlyOnceW
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-  s.source_files = '**/*.swift'
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d06c33c9` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `9bf83f57` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

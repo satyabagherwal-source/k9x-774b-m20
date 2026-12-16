@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-16T02:42:54.563Z",
+  "last_updated": "2026-12-16T02:55:17.447Z",
   "total_verified_learnings": 9329,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 36338,
+  "total_items": 36343,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113510,10 +113510,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-makecindy-cindy-technical-construction-intelligence-makecindy-cindy-core-invaria.md",
       "title": "Technical Construction Intelligence: makecindy/cindy Core Invariants",
       "repository": "makecindy/cindy",
-      "source_version": "20b78e2d",
-      "content_hash": "852cace0338eb396f472c9137a286b6d041a7db3900737bf8e572b4c0909ea08",
+      "source_version": "3cd7b22a",
+      "content_hash": "5ee3dafa6907cb06f9c9b7f0ce11150f702a3b38fdce0d076383c80941b6b17a",
       "domain_letter": "H",
-      "persisted_at": "2026-12-09T04:32:13.951Z"
+      "persisted_at": "2026-12-16T02:54:31.505Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-makecindy-cindy": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-makecindy-cindy",
@@ -113522,10 +113522,10 @@
       "relative_path": "08_VERIFICATION/makecindy-cindy-verification-protocol-empirical-defect-shield-for-makecindy-cind.md",
       "title": "Verification Protocol: Empirical Defect Shield for makecindy/cindy",
       "repository": "makecindy/cindy",
-      "source_version": "20b78e2d",
-      "content_hash": "b270c16bc901de07eaea92d0a61a1a5cdb52f5c1b174626dc2e6dd89fd95e4a8",
+      "source_version": "3cd7b22a",
+      "content_hash": "47b343f2cde8bf0a926929bbd4c84dd1279cce9cd62f5ad85380b8a724c48609",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T04:32:14.211Z"
+      "persisted_at": "2026-12-16T02:54:31.847Z"
     },
     "candidate_directive-react-align-the-file-browser-search-dialog-with-the-console-design-7570": {
       "item_id": "candidate_directive-react-align-the-file-browser-search-dialog-with-the-console-design-7570",
@@ -113583,9 +113583,9 @@
       "title": "Technical Construction Intelligence: makecindy-cindy-learnings Core Invariants",
       "repository": "makecindy-cindy-learnings",
       "source_version": "HEAD",
-      "content_hash": "f79068386b0c2dc66937f2ec0527e8dbe9c51584aa04c4591936fc4863e2603e",
+      "content_hash": "d87f10cd5fb61abae0856da41ab1a4b0cd3aab1f826649adc3f6ed7b42dbfd49",
       "domain_letter": "H",
-      "persisted_at": "2026-12-09T04:32:20.808Z"
+      "persisted_at": "2026-12-16T02:55:14.832Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-makecindy-cindy-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-makecindy-cindy-learnings",
@@ -113595,9 +113595,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for makecindy-cindy-learnings",
       "repository": "makecindy-cindy-learnings",
       "source_version": "HEAD",
-      "content_hash": "929c830bd9bac575ffa5dd7dbe8093598bd9411f3ad37589d20860ba370de80b",
+      "content_hash": "126b0c14f12a80bc59a039fed288588c7b3fb3b08f567508cb46b548a6118ef0",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T04:32:21.066Z"
+      "persisted_at": "2026-12-16T02:55:15.164Z"
     },
     "domain_intelligence-technical-construction-intelligence-volcengine-openviking-learnings-core-invaria": {
       "item_id": "domain_intelligence-technical-construction-intelligence-volcengine-openviking-learnings-core-invaria",
@@ -221147,8 +221147,8 @@
       "slug": "vercel-labs-agent-desktop",
       "platform": "github",
       "source_url": "https://github.com/vercel-labs/agent-desktop",
-      "source_version": "e0f9adf2",
-      "content_hash": "fa20016cb5615fc3a969be4690249de94aea588f50b273bb1be6e5c41a41d68c",
+      "source_version": "6c6c965c",
+      "content_hash": "70d86e6e461591c935603dc636bb94f4d2e7e81d3eea6ad81e68b0ec1312947d",
       "dossier_path": "07_PROJECT_LEARNING/vercel-labs-agent-desktop-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/vercel-labs-agent-desktop-learnings.md",
       "promoted_rules": [
@@ -221233,7 +221233,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-14T14:06:19.512Z",
+      "verified_at": "2026-12-16T02:54:23.363Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -221287,10 +221287,10 @@
       "relative_path": "08_VERIFICATION/vercel-labs-agent-desktop-verification-protocol-empirical-defect-shield-for-verc.md",
       "title": "Verification Protocol: Empirical Defect Shield for vercel-labs/agent-desktop",
       "repository": "vercel-labs/agent-desktop",
-      "source_version": "e0f9adf2",
-      "content_hash": "f5299018076aeb300c9d45446022e9d8200c6e4ba5cb89e4de12086de745df77",
+      "source_version": "6c6c965c",
+      "content_hash": "2e35b08674a9aaa1b8310d077ec751fd8ec76a7de2682a001fbfe462088fa5ee",
       "domain_letter": "K",
-      "persisted_at": "2026-12-14T14:06:20.897Z"
+      "persisted_at": "2026-12-16T02:54:24.422Z"
     },
     "learn-github-nginx-kubernetes-ingress": {
       "learning_id": "learn-github-nginx-kubernetes-ingress",
@@ -221480,9 +221480,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for vercel-labs-agent-desktop-learnings",
       "repository": "vercel-labs-agent-desktop-learnings",
       "source_version": "HEAD",
-      "content_hash": "155feefe1ed70823116de0467b1d835bbaa3f3aa57628bd300ae9e4ca481991b",
+      "content_hash": "74c8840ea33c2bb437e2119d3eabb3b4de655d3f06a16d52bd829085f71001a6",
       "domain_letter": "K",
-      "persisted_at": "2026-12-14T14:06:32.448Z"
+      "persisted_at": "2026-12-16T02:55:11.627Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-comfy-org-minimax-h3-learnings-core-invariant": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-comfy-org-minimax-h3-learnings-core-invariant",
@@ -247798,8 +247798,8 @@
       "slug": "aws-aws-cdk",
       "platform": "github",
       "source_url": "https://github.com/aws/aws-cdk",
-      "source_version": "22949046",
-      "content_hash": "10d6bec522f8334f4c69f38d88710fb811ceb3e2b89a148fde88eb67c3db2bbc",
+      "source_version": "bb580add",
+      "content_hash": "902863973a7e7d06bf62b55a19161f002d610474f792ba74efb8f5972501c56c",
       "dossier_path": "07_PROJECT_LEARNING/aws-aws-cdk-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/aws-aws-cdk-learnings.md",
       "promoted_rules": [
@@ -247932,6 +247932,11 @@
           "number": 14077,
           "title": "bump step-security/changed-files from 47.0.5 to 47.0.6",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14293,
+          "title": "prevent race condition in build",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -247939,7 +247944,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-15T00:36:43.756Z",
+      "verified_at": "2026-12-16T02:54:33.179Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -247981,10 +247986,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-aws-aws-cdk-technical-construction-intelligence-aws-aws-cdk-core-invariants.md",
       "title": "Technical Construction Intelligence: aws/aws-cdk Core Invariants",
       "repository": "aws/aws-cdk",
-      "source_version": "22949046",
-      "content_hash": "c29ff3a9787c60307fd3f6faf1e4e20c3fbbc00c6db2c5e769830d464a749f45",
+      "source_version": "bb580add",
+      "content_hash": "d094a5145719a493b3161ef0af5827b5dc8eba6db6faab26cf99520e89963dbf",
       "domain_letter": "H",
-      "persisted_at": "2026-12-15T00:36:45.128Z"
+      "persisted_at": "2026-12-16T02:54:34.198Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-aws-aws-cdk": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-aws-aws-cdk",
@@ -247993,10 +247998,10 @@
       "relative_path": "08_VERIFICATION/aws-aws-cdk-verification-protocol-empirical-defect-shield-for-aws-aws-cdk.md",
       "title": "Verification Protocol: Empirical Defect Shield for aws/aws-cdk",
       "repository": "aws/aws-cdk",
-      "source_version": "22949046",
-      "content_hash": "ef20e5985831a907ac9535d6631006743f5a5c8e275eec3350e1dac9d2595dae",
+      "source_version": "bb580add",
+      "content_hash": "7e97a4d026e41d13e497af59cc9f460e9564f44c92114e17c61a72bc05179925",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T00:36:45.600Z"
+      "persisted_at": "2026-12-16T02:54:34.543Z"
     },
     "learn-huggingface-qwen-qwen3-4b": {
       "learning_id": "learn-huggingface-qwen-qwen3-4b",
@@ -248069,9 +248074,9 @@
       "title": "Technical Construction Intelligence: aws-aws-cdk-learnings Core Invariants",
       "repository": "aws-aws-cdk-learnings",
       "source_version": "HEAD",
-      "content_hash": "8f289619f2390641607d4b3780bcbc9729f2433084d3edab2d265ba8219e6e30",
+      "content_hash": "c4472c5c9481ae3e5880b219ab157fa26604128450c7cc082406e9c0dee10e6a",
       "domain_letter": "H",
-      "persisted_at": "2026-12-15T00:37:06.220Z"
+      "persisted_at": "2026-12-16T02:55:17.121Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-aws-aws-cdk-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-aws-aws-cdk-learnings",
@@ -248081,9 +248086,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for aws-aws-cdk-learnings",
       "repository": "aws-aws-cdk-learnings",
       "source_version": "HEAD",
-      "content_hash": "d0bd729b88b475a36bf3ac90273a947c3c2fb54d9dbe6b3f53399f78a7662cab",
+      "content_hash": "831f9a85b86603bc085b0a8c92dd52199896be94c03baf177ce69e2bfc9ebd42",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T00:37:06.601Z"
+      "persisted_at": "2026-12-16T02:55:17.447Z"
     },
     "learn-huggingface-conwayresearch-underdog-saluki-27b-1-0": {
       "learning_id": "learn-huggingface-conwayresearch-underdog-saluki-27b-1-0",
@@ -286514,8 +286519,8 @@
       "slug": "makecindy-cindy",
       "platform": "github",
       "source_url": "https://github.com/makecindy/cindy",
-      "source_version": "20b78e2d",
-      "content_hash": "0dd58474ddb165705daf36413d836daf4ba5034bc16a9e84848e9edbd3461e0d",
+      "source_version": "3cd7b22a",
+      "content_hash": "990b9209c30461ba570d834264795823b74c16890bba9264e7c46d19f6042a8c",
       "dossier_path": "07_PROJECT_LEARNING/makecindy-cindy-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/makecindy-cindy-learnings.md",
       "promoted_rules": [
@@ -286558,6 +286563,11 @@
           "number": 13049,
           "title": "修复 iOS SwiftUI Form 越界滚动与 AVAudioEngine 异常闪退",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14292,
+          "title": "远端 Worker 会话消失后结束待回报快轮询",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -286565,7 +286575,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T04:32:13.001Z",
+      "verified_at": "2026-12-16T02:54:30.479Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -461188,10 +461198,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-vercel-labs-agent-desktop-quality-verification-intelligence-vercel-labs-agent-de.md",
       "title": "Quality & Verification Intelligence: vercel-labs/agent-desktop Core Invariants",
       "repository": "vercel-labs/agent-desktop",
-      "source_version": "2edc6b74",
-      "content_hash": "9c4245c5a62888c737b3c948f55eee57386c7007fa83362eec40fd7f281d09b6",
+      "source_version": "6c6c965c",
+      "content_hash": "9a354ab02d0411b0d454d9f97bbf1831c0ed34a58c0c8728125ad0f7a43699cd",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T17:57:36.061Z"
+      "persisted_at": "2026-12-16T02:54:24.139Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-vercel-labs-agent-desktop": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-vercel-labs-agent-desktop",
@@ -461225,9 +461235,9 @@
       "title": "Quality & Verification Intelligence: vercel-labs-agent-desktop-learnings Core Invariants",
       "repository": "vercel-labs-agent-desktop-learnings",
       "source_version": "HEAD",
-      "content_hash": "fb2fe2f1f64a9cea115d1496e084220e4c1b255db9f5b75d679c81d9b15b9097",
+      "content_hash": "4116c862521064192b78c09a716404078e68e022df80e01447889f98a714ce74",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T17:57:43.597Z"
+      "persisted_at": "2026-12-16T02:55:11.304Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-vercel-labs-agent-desktop-learnings": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-vercel-labs-agent-desktop-learnings",
@@ -508678,6 +508688,70 @@
       "content_hash": "b92f01e0fb999612ce8b3e719728d74aac9add477130d91126ccbddfca963cb5",
       "domain_letter": "J",
       "persisted_at": "2026-12-16T02:42:51.597Z"
+    },
+    "rule-14292": {
+      "learning_id": "rule-14292",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14292,
+      "title": "远端 Worker 会话消失后结束待回报快轮询",
+      "source_url": "https://github.com/makecindy/cindy",
+      "source_version": "3cd7b22a",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-16T02:54:30.479Z"
+    },
+    "candidate_directive-worker": {
+      "item_id": "candidate_directive-worker",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-EIAI-worker.md",
+      "title": "远端 Worker 会话消失后结束待回报快轮询",
+      "repository": "makecindy/cindy",
+      "source_version": "3cd7b22a",
+      "content_hash": "a2e112338df5dbd56a6d095f728a33cacb62afa42dc2d09e2f62f92dc6230cf5",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-16T02:54:31.195Z"
+    },
+    "rule-14293": {
+      "learning_id": "rule-14293",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14293,
+      "title": "prevent race condition in build",
+      "source_url": "https://github.com/aws/aws-cdk",
+      "source_version": "bb580add",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-16T02:54:33.179Z"
+    },
+    "candidate_directive-prevent-race-condition-in-build": {
+      "item_id": "candidate_directive-prevent-race-condition-in-build",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-FHGO-prevent-race-condition-in-build.md",
+      "title": "prevent race condition in build",
+      "repository": "aws-aws-cdk-learnings",
+      "source_version": "HEAD",
+      "content_hash": "6aa09a2d9572316bfbefd01b6a77bdf4755176979607e357172d229d89bbf1cc",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-16T02:55:16.777Z"
+    },
+    "candidate_directive-orca-worker": {
+      "item_id": "candidate_directive-orca-worker",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-FFOO-orca-worker.md",
+      "title": "orca): 远端 Worker 会话消失后结束待回报快轮询",
+      "repository": "makecindy-cindy-learnings",
+      "source_version": "HEAD",
+      "content_hash": "59a68088fbde36dab7ff09799f8e2c66c4bf3b1eab2c0995c8b1f5ad555701c3",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-16T02:55:14.472Z"
     }
   },
   "ai-builder-brain": {

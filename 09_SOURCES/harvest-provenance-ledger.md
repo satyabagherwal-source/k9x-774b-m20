@@ -19314,3 +19314,7 @@ Every entry in this ledger must capture:
 | `learn-dom-h-39c427b7` | `project://pulumi-pulumi` | `55377e80` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/pulumi-pulumi-learnings.md` | 2026-12-16T02:30:56.596Z |
 | `learn-github-shiguangschedule-shiguangschedule` | `https://github.com/ShiGuangSchedule/shiguangschedule` | `babfb6ce` | Multi-dimensional audit evidence | 2026-12-16T02:42:39.014Z |
 | `learn-github-doobidoo-mcp-memory-service` | `https://github.com/doobidoo/mcp-memory-service` | `1b167bf7` | Multi-dimensional audit evidence | 2026-12-16T02:42:45.562Z |
+| `learn-github-vercel-labs-agent-desktop` | `https://github.com/vercel-labs/agent-desktop` | `6c6c965c` | Multi-dimensional audit evidence | 2026-12-16T02:54:23.781Z |
+| `learn-github-makecindy-cindy` | `https://github.com/makecindy/cindy` | `3cd7b22a` | Multi-dimensional audit evidence | 2026-12-16T02:54:30.837Z |
+| `learn-github-aws-aws-cdk` | `https://github.com/aws/aws-cdk` | `bb580add` | Multi-dimensional audit evidence | 2026-12-16T02:54:33.544Z |
+| `learn-dom-l-91b822d3` | `project://vercel-labs-agent-desktop` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/vercel-labs-agent-desktop-learnings.md` | 2026-12-16T02:55:10.769Z |

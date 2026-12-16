@@ -19281,3 +19281,7 @@
 | `CYCLE-2026-12-16-PROJ-EVOLVE` | `2026-12-16T02:30:56.596Z` | `pulumi-pulumi` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-39C427B7` [Domain H] | Yes (`5419afc5...`) |
 | `CYCLE-20261216-Z8RL` | `2026-12-16T02:42:39.009Z` | `ShiGuangSchedule/shiguangschedule` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14290` | Yes (`e70f2755...`) |
 | `CYCLE-20261216-ZDTG` | `2026-12-16T02:42:45.556Z` | `doobidoo/mcp-memory-service` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14291` | Yes (`12593a10...`) |
+| `CYCLE-20261216-ECKE` | `2026-12-16T02:54:23.774Z` | `vercel-labs/agent-desktop` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/vercel-labs-agent-desktop-learnings.md` | Yes (`70d86e6e...`) |
+| `CYCLE-20261216-EI0F` | `2026-12-16T02:54:30.831Z` | `makecindy/cindy` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14292` | Yes (`990b9209...`) |
+| `CYCLE-20261216-EK3M` | `2026-12-16T02:54:33.538Z` | `aws/aws-cdk` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14293` | Yes (`90286397...`) |
+| `CYCLE-2026-12-16-PROJ-EVOLVE` | `2026-12-16T02:55:10.769Z` | `vercel-labs-agent-desktop` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-L-91B822D3` [Domain L] | Yes (`9037c548...`) |

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-14T14:06:31.673Z",
+  "timestamp": "2026-12-16T02:55:11.096Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-vercel-labs-agent-desktop-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [vercel-labs-agent-desktop-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-14T14:06:31.673Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-16T02:55:11.096Z`  
 > **Learning ID**: `LEARN-EVO-vercel-labs-agent-desktop-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/vercel-labs-agent-desktop-learnings.md`  
 > **Source**: github ([https://github.com/vercel-labs/agent-desktop](https://github.com/vercel-labs/agent-desktop))  
-> **Source Version**: `e0f9adf2`  
+> **Source Version**: `6c6c965c`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-14T14:06:18.155Z  
+> **Timestamp**: 2026-12-16T02:54:22.899Z  
 > **Learning ID**: `learn-github-vercel-labs-agent-desktop`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/vercel-labs-agent-desktop-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/vercel-labs/agent-desktop](https://github.com/vercel-labs/agent-desktop))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-14T14:06:18.150Z  
+> **Harvest Timestamp**: 2026-12-16T02:54:22.715Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Computer use CLI for AI agents
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 28991 stars
+- **Stars / Engagement**: 29089 stars
 
 ---
 
@@ -1221,190 +1221,1192 @@ pub(super) fn occluded(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `e0f9adf2` (2026-12-13)
-**Commit Message**: fix(macos): verify installed bundle before named document forwarding (#930)
+### Incident Patch 1: `6c6c965c` (2026-12-16)
+**Commit Message**: build: enable opt-level=3 on windows/linux crates and drop unused deps (#977)
 
-* fix(macos): verify installed bundle before named document forwarding
+The release profile already enabled opt-level=3 for core and macOS but
+left Windows and Linux platform crates at opt-level=z. Platform manifests
+also carried four unused dependencies (thiserror, base64, libc) and
+tcp_listener carried an unused crate-level allow(dead_code).
 
-Co-authored-by: Lahfir <[REDACTED_EMAIL]>
+Add opt-level=3 overrides for agent-desktop-windows and agent-desktop-linux,
+remove the four unused dependencies, and drop the stale allow attribute.
 
-* Merge branch 'main' of /opt/omniagent/github/vercel-labs/agent-desktop/full/0d6e4079e367 into fix/macos-named-document-recipient
-
-Co-authored-by: Lahfir <[REDACTED_EMAIL]>
-
----------
-
-Co-authored-by: vercel[bot] <35613825+vercel[bot]@users.noreply.github.com>
-
-**File**: `crates/macos/src/system/launch_bridge.m` (modified, +15/-0)
+**File**: `Cargo.lock` (modified, +0/-5)
 ```diff
-@@ -304,6 +304,21 @@ bool agent_desktop_open_application(
-             if (url == nil) {
-                 return true;
-             }
-+            if (documents.count > 0 && ![request[@"bundle_id"] boolValue]) {
-+                NSString *path = [workspace fullPathForApplication:identifier]
-+                    ?: applicationPathForDisplayName(identifier);
-+                NSURL *installed = path == nil ? nil :
-+                    [[NSURL fileURLWithPath:path] URLByResolvingSymlinksInPath];
-+                if (installed == nil || ![installed isEqual:url]) {
-+                    completeError(
-+                        holder,
-+                        @"The addressed application is not the installed application named by the request",
-+                        9,
-+                        0
-+                    );
-+                    return true;
-+                }
-+            }
-         } else {
-             if ([request[@"bundle_id"] boolValue]) {
-                 url = [workspace URLForApplicationWithBundleIdentifier:identifier];
+@@ -58,7 +58,6 @@ dependencies = [
+  "agent-desktop-linux",
+  "agent-desktop-macos",
+  "agent-desktop-windows",
+- "libc",
+  "serde_json",
+  "smallvec",
+  "tracing",
+@@ -79,7 +78,6 @@ dependencies = [
+  "reis",
+  "rustix",
+  "serde_json",
+- "thiserror",
+  "wayland-client",
+  "wayland-protocols",
+  "wayland-protocols-misc",
+@@ -94,7 +92,6 @@ version = "1.4.1"
+ dependencies = [
+  "accessibility-sys",
+  "agent-desktop-core",
+- "base64",
+  "core-foundation",
+  "core-foundation-sys",
+  "core-graphics",
+@@ -104,7 +101,6 @@ dependencies = [
+  "serde",
+  "serde_json",
+  "smallvec",
+- "thiserror",
+  "tracing",
+ ]
+ 
+@@ -115,7 +111,6 @@ dependencies = [
+  "agent-desktop-core",
+  "png",
+  "serde_json",
+- "thiserror",
+  "tracing",
+  "uiautomation",
+  "windows",
 ```
 
-**File**: `tests/native/launch_display_name_test.m` (modified, +193/-1)
+**File**: `Cargo.toml` (modified, +6/-0)
 ```diff
-@@ -1,4 +1,5 @@
- #import "../../crates/macos/src/system/launch_bridge.m"
-+#import <objc/runtime.h>
+@@ -55,6 +55,12 @@ opt-level = 3
+ [profile.release.package.agent-desktop-macos]
+ opt-level = 3
  
- static void require(bool condition, const char *message) {
-     if (!condition) {
-@@ -7,7 +8,7 @@ static void require(bool condition, const char *message) {
++[profile.release.package.agent-desktop-windows]
++opt-level = 3
++
++[profile.release.package.agent-desktop-linux]
++opt-level = 3
++
+ [profile.ci]
+ inherits      = "release"
+ opt-level     = 1
+```
+
+**File**: `crates/ffi/Cargo.toml` (modified, +0/-1)
+```diff
+@@ -21,7 +21,6 @@ agent-desktop-core.workspace = true
+ 
+ [target.'cfg(target_os = "macos")'.dependencies]
+ agent-desktop-macos = { path = "../macos" }
+-libc                = "0.2"
+ 
+ [target.'cfg(target_os = "windows")'.dependencies]
+ agent-desktop-windows = { path = "../windows" }
+```
+
+**File**: `crates/linux/Cargo.toml` (modified, +0/-1)
+```diff
+@@ -8,7 +8,6 @@ publish = false
+ [dependencies]
+ agent-desktop-core.workspace = true
+ serde_json.workspace         = true
+-thiserror.workspace          = true
+ libc.workspace               = true
+ async-io                     = "=2.6.0"
+ futures-lite                 = "=2.6.1"
+```
+
+**File**: `crates/macos/Cargo.toml` (modified, +0/-4)
+```diff
+@@ -8,11 +8,9 @@ publish = false
+ [dependencies]
+ smallvec.workspace = true
+ agent-desktop-core.workspace = true
+-thiserror.workspace          = true
+ serde.workspace              = true
+ serde_json.workspace         = true
+ tracing.workspace            = true
+-base64.workspace             = true
+ rustc-hash.workspace         = true
+ libc.workspace               = true
+ 
+@@ -35,7 +33,5 @@ path = "src/bin/agent-desktop-macos-helper.rs"
+ name = "ax_probe"
+ required-features = ["dev-tools"]
+ 
+-[build-dependencies]
+-
+ [lints]
+ workspace = true
+```
+
+**File**: `crates/macos/src/system/tcp_listener/mod.rs` (modified, +0/-2)
+```diff
+@@ -1,5 +1,3 @@
+-#![allow(dead_code)]
+-
+ use agent_desktop_core::{AdapterError, Deadline, ProcessIdentity};
+ use std::mem::size_of;
+ 
+```
+
+**File**: `crates/windows/Cargo.toml` (modified, +0/-1)
+```diff
+@@ -9,7 +9,6 @@ publish = false
+ agent-desktop-core.workspace = true
+ png                          = { version = "=0.18.1", default-features = false }
+ serde_json.workspace         = true
+-thiserror.workspace          = true
+ tracing.workspace            = true
+ 
+ [target.'cfg(target_os = "windows")'.dependencies]
+```
+
+---
+
+### Incident Patch 2: `0b78fa8c` (2026-12-16)
+**Commit Message**: test(core): add deterministic property tests for rect, trace_sanitize, and post_action (#976)
+
+Rect geometry helpers, trace payload sanitization, and post-action
+verification classification had example-based unit tests only.
+
+Add zero-dependency deterministic property test suites covering geometric
+invariants, redaction completeness, and post-action classification rules.
+
+**File**: `crates/core/src/actions/post_action.rs` (modified, +6/-4)
+```diff
+@@ -386,13 +386,15 @@ fn verification_error(
+ 
+ #[path = "post_action_replaced.rs"]
+ mod replaced;
+-#[path = "post_action_typing.rs"]
+-mod typing;
+-
+ #[cfg(test)]
+ #[path = "post_action_tests.rs"]
+ mod tests;
+-
+ #[cfg(test)]
+ #[path = "post_action_toggle_tests.rs"]
+ mod toggle_tests;
++#[path = "post_action_typing.rs"]
++mod typing;
++
++#[cfg(test)]
++#[path = "post_action_property_tests.rs"]
++mod post_action_property_tests;
+```
+
+**File**: `crates/core/src/actions/post_action_property_tests.rs` (added, +323/-0)
+```diff
+@@ -0,0 +1,323 @@
++//! Disposition properties of action delivery over every combination of action
++//! kind, execution outcome, pre-witness and post-witness.
++
++use super::*;
++use crate::{ActionOps, Deadline, InputOps, ObservationOps, SystemOps};
++use std::sync::atomic::{AtomicUsize, Ordering};
++
++#[derive(Clone, Copy, Debug, PartialEq)]
++enum Kind {
++    SetValue,
++    Clear,
++    Expand,
++    Collapse,
++    TypeText,
++}
++
++#[derive(Clone, Copy, Debug, PartialEq)]
++enum Outcome {
++    Accepted,
++    Refused,
++    Uncertain,
++    ReportedUnsent,
++}
++
++#[derive(Clone, Copy, Debug, PartialEq)]
++enum Witness {
++    Matching,
++    Mismatching,
++    StaleRef,
++    Unreadable,
++}
++
++#[derive(Clone, Copy, Debug, PartialEq)]
++enum Pre {
++    Readable,
++    Unreadable,
++}
++
++const KINDS: [Kind; 5] = [
++    Kind::SetValue,
++    Kind::Clear,
++    Kind::Expand,
++    Kind::Collapse,
++    Kind::TypeText,
++];
++const OUTCOMES: [Outcome; 4] = [
++    Outcome::Accepted,
++    Outcome::Refused,
++    Outcome::Uncertain,
++    Outcome::ReportedUnsent,
++];
++const WITNESSES: [Witness; 4] = [
++    Witness::Matching,
++    Witness::Mismatching,
++    Witness::StaleRef,
++    Witness::Unreadable,
++];
++const PRES: [Pre; 2] = [Pre::Readable, Pre::Unreadable];
++
++struct Recorder {
++    kind: Kind,
++    outcome: Outcome,
++    pre: Pre,
++    post: Witness,
++    reads: AtomicUsize,
++    sends: AtomicUsize,
++}
++
++impl Recorder {
++    fn new(kind: Kind, outcome: Outcome, pre: Pre, post: Witness) -> Self {
++        Self {
++            kind,
++            outcome,
++            pre,
++            post,
++            reads: AtomicUsize::new(0),
++            sends: AtomicUsize::new(0),
++        }
++    }
++}
++
++impl ObservationOps for Recorder {
++    fn get_live_element(&self, _: &NativeHandle, _: Deadline) -> Result<LiveElement, AdapterError> {
++        self.reads.fetch_add(1, Ordering::SeqCst);
++        if self.sends.load(Ordering::SeqCst) == 0 {
++            return match self.pre {
++                Pre::Readable => Ok(element(Some(""), &[])),
++                Pre::Unreadable => Err(AdapterError::timeout("pre-read")),
++            };
++        }
++        match self.post {
++            Witness::Matching | Witness::Mismatching => Ok(self.post_element()),
++            Witness::StaleRef => Err(AdapterError::stale_ref("@e1")),
++            Witness::Unreadable => Err(AdapterError::timeout("post-read")),
++        }
++    }
++
++    fn get_text_selection(
++        &self,
++        _: &NativeHandle,
++        _: Deadline,
++    ) -> Result<Option<std::ops::Range<usize>>, AdapterError> {
++        Ok(None)
++    }
++}
++
++impl ActionOps for Recorder {
++    fn execute_action(
++        &self,
++        _: &NativeHandle,
++        _: ActionRequest,
++        _: &InteractionLease,
++    ) -> Result<ActionResult, AdapterError> {
++        self.sends.fetch_add(1, Ordering::SeqCst);
++        match self.outcome {
++            Outcome::Accepted => Ok(ActionResult::delivered_unverified("fake")),
++            Outcome::Refused => Err(AdapterError::new(
++                ErrorCode::ActionNotSupported,
++                "this element has no such affordance",
++            )),
++            Outcome::Uncertain => Err(AdapterError::timeout("native delivery")
++                .with_disposition(DeliverySemantics::uncertain())),
++            Outcome::ReportedUnsent => Err(AdapterError::timeout("refused before writing")
++                .with_disposition(DeliverySemantics::not_delivered())),
++        }
++    }
++}
++
++impl InputOps for Recorder {}
++impl SystemOps for Recorder {}
++
++impl Outcome {
++    fn wrote(self) -> bool {
++        matches!(self, Self::Accepted | Self::Uncertain)
++    }
++}
++
++fn element(value: Option<&str>, states: &[&str]) -> LiveElement {
++    LiveElement {
++        identity: crate::adapter::live_identity("field"),
++        state: crate::ElementState {
++            role: "textfield".into(),
++            states: states.iter().map(|state| state.to_string()).collect(),
++            value: value.map(str::to_string),
++            enabled: Some(true),
++            hidden: Some(false),
++            offscreen: Some(false),
++        },
++        states_complete: true,
++        bounds: None,
++        available_actions: vec![],
++    }
++}
++
++fn action(kind: Kind) -> Action {
++    match kind {
++        Kind::SetValue => Action::SetValue("alpha".into()),
++        Kind::Clear => Action::Clear,
++        Kind::Expand => Action::Expand,
++        Kind::Collapse => Action::Collapse,
++        Kind::TypeText => Action::TypeText("typed".into()),
++    }
++}
++
++fn verdict(result: &Result<ActionResult, AdapterError>) -> DeliverySemantics {
++    match result {
++        Ok(result) => result.disposition(),
++        Err(error) => error.disposition,
++    }
++}
++
++impl Recorder {
++    fn post_element(&self) -> LiveElement {
++        let matching = self.post == Witness::Matching;
++        let expanded: &[&str] = &["expanded"];
++        let none: &[&str] = &[];
++        match self.kind {
++            Kind::SetValue => ele
+```
+
+**File**: `crates/core/src/trace/trace_sanitize.rs` (modified, +4/-0)
+```diff
+@@ -129,3 +129,7 @@ fn redacted_value(value: Value) -> Value {
+ #[cfg(test)]
+ #[path = "trace_sanitize_tests.rs"]
+ mod tests;
++
++#[cfg(test)]
++#[path = "trace_sanitize_property_tests.rs"]
++mod trace_sanitize_property_tests;
+```
+
+**File**: `crates/core/src/trace/trace_sanitize_property_tests.rs` (added, +333/-0)
+```diff
+@@ -0,0 +1,333 @@
++//! Properties of trace redaction over generated nested values: idempotence, no
++//! sensitive canary left anywhere, and untouched leaves kept at their path.
++
++use super::sanitize_trace_value;
++use serde_json::{Value, json};
++
++const TREES: usize = 400;
++
++/// Keys that name a secret in snake_case, camelCase, PascalCase and acronym runs.
++const SENSITIVE_KEYS: &[&str] = &[
++    "api_key",
++    "APIKey",
++    "apiKey",
++    "API_TOKEN",
++    "AuthSecret",
++    "passwordHash",
++    "PasswordHash",
++    "bearerToken",
++    "cookie",
++    "cookieHeader",
++    "authorization",
++    "Authorization",
++    "X-Api-Key",
++    "privateKey",
++    "credentials",
++    "jwt",
++    "passwd",
++    "secret",
++    "accessToken",
++    "Token",
++];
++
++/// Keys no redaction rule may touch.
++const SAFE_KEYS: &[&str] = &[
++    "alpha",
++    "beta",
++    "gamma",
++    "count",
++    "enabled",
++    "flags",
++    "nodes",
++    "region",
++    "index",
++    "kind",
++    "mode",
++    "level",
++    "phase",
++    "zoom",
++    "depth",
++    "width",
++    "height",
++    "color",
++    "shape",
++    "score",
++    "speed",
++    "rank",
++    "cursor",
++    "alpha_node",
++    "BetaGamma",
++];
++
++struct Rng(u64);
++
++impl Rng {
++    fn new(seed: u64) -> Self {
++        Self(seed | 1)
++    }
++
++    fn next_u64(&mut self) -> u64 {
++        let mut state = self.0;
++        state ^= state << 13;
++        state ^= state >> 7;
++        state ^= state << 17;
++        self.0 = state;
++        state
++    }
++
++    fn below(&mut self, bound: usize) -> usize {
++        (self.next_u64() % bound as u64) as usize
++    }
++
++    fn pick<'a>(&mut self, items: &'a [&'a str]) -> &'a str {
++        items[self.below(items.len())]
++    }
++}
++
++#[derive(Clone, PartialEq)]
++enum Segment {
++    Key(String),
++    Index(usize),
++}
++
++impl std::fmt::Debug for Segment {
++    fn fmt(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
++        match self {
++            Self::Key(key) => write!(formatter, ".{key}"),
++            Self::Index(index) => write!(formatter, "[{index}]"),
++        }
++    }
++}
++
++struct Sample {
++    value: Value,
++    canaries: Vec<String>,
++    probes: Vec<(Vec<Segment>, String)>,
++    nulls: Vec<Vec<Segment>>,
++}
++
++struct Builder<'a> {
++    rng: &'a mut Rng,
++    sequence: usize,
++    canaries: Vec<String>,
++    probes: Vec<(Vec<Segment>, String)>,
++    nulls: Vec<Vec<Segment>>,
++}
++
++impl Builder<'_> {
++    fn canary(&mut self) -> String {
++        self.sequence += 1;
++        let canary = format!("CANARY{:04}{:016x}", self.sequence, self.rng.next_u64());
++        self.canaries.push(canary.clone());
++        canary
++    }
++
++    fn probe(&mut self, path: &[Segment]) -> Value {
++        self.sequence += 1;
++        let probe = format!("PROBE{:04}{:016x}", self.sequence, self.rng.next_u64());
++        self.probes.push((path.to_vec(), probe.clone()));
++        Value::String(probe)
++    }
++
++    fn sensitive(&mut self) -> Value {
++        let canary = self.canary();
++        match self.rng.below(4) {
++            0 => Value::String(canary),
++            1 => json!({ "leak": canary, "n": 1 }),
++            2 => json!([canary.clone(), { "deeper": canary }]),
++            _ => Value::Null,
++        }
++    }
++
++    fn value(&mut self, depth: usize, path: &mut Vec<Segment>) -> Value {
++        let choice = self.rng.below(if depth == 0 { 4 } else { 8 });
++        match choice {
++            0 | 6 => self.probe(path),
++            1 => Value::from(self.rng.below(10_000) as i64),
++            2 => Value::Bool(self.rng.below(2) == 0),
++            3 => Value::Null,
++            4 | 5 => self.object(depth, path),
++            _ => self.array(depth, path),
++        }
++    }
++
++    fn object(&mut self, depth: usize, path: &mut Vec<Segment>) -> Value {
++        let entries = 2 + self.rng.below(3);
++        let mut map = serde_json::Map::new();
++        for _ in 0..entries {
++            if self.rng.below(2) == 0 {
++                let key = self.rng.pick(SENSITIVE_KEYS).to_string();
++                if map.contains_key(&key) {
++                    continue;
++                }
++                let value = self.sensitive();
++                if value.is_null() {
++                    path.push(Segment::Key(key.clone()));
++                    self.nulls.push(path.clone());
++                    path.pop();
++                }
++                map.insert(key, value);
++                continue;
++            }
++            let key = self.rng.pick(SAFE_KEYS).to_string();
++            if map.contains_key(&key) {
++                continue;
++            }
++            path.push(Segment::Key(key.clone()));
++            let value = self.value(depth - 1, path);
++            path.pop();
++            map.insert(key, value);
++        }
++        Value::Object(map)
++    }
++
++    fn array(&mut self, depth: usize, path: &mut Vec<Segment>) -> Value {
++        let items = self.rng.below(4);
++        let mut values = Vec::with_capacity(items);
++        fo
+```
+
+**File**: `crates/core/src/tree/rect.rs` (modified, +4/-0)
+```diff
+@@ -62,3 +62,7 @@ impl Rect {
+ #[cfg(test)]
+ #[path = "rect_tests.rs"]
+ mod tests;
++
++#[cfg(test)]
++#[path = "rect_property_tests.rs"]
++mod rect_property_tests;
+```
+
+**File**: `crates/core/src/tree/rect_property_tests.rs` (added, +348/-0)
+```diff
+@@ -0,0 +1,348 @@
++//! Properties of geometry validation, hashing, serde and point containment over
++//! generated and adversarial rectangles.
++
++use super::{MAX_GEOMETRY_MAGNITUDE, Rect};
++use crate::Point;
++
++const TRIPLES: usize = 640;
++const ADVERSARIAL: &[f64] = &[
++    f64::NAN,
++    f64::INFINITY,
++    f64::NEG_INFINITY,
++    -0.0,
++    0.0,
++    f64::MAX,
++    f64::MIN,
++    f64::MIN_POSITIVE,
++    f64::EPSILON,
++    5e-324,
++];
++
++struct Rng(u64);
++
++impl Rng {
++    fn new(seed: u64) -> Self {
++        Self(seed | 1)
++    }
++
++    fn next_u64(&mut self) -> u64 {
++        let mut state = self.0;
++        state ^= state << 13;
++        state ^= state >> 7;
++        state ^= state << 17;
++        self.0 = state;
++        state
++    }
++
++    fn below(&mut self, bound: usize) -> usize {
++        (self.next_u64() % bound as u64) as usize
++    }
++
++    fn unit(&mut self) -> f64 {
++        (self.next_u64() >> 11) as f64 / (1_u64 << 53) as f64
++    }
++
++    fn rect(&mut self) -> Rect {
++        let mut rect = Rect {
++            x: 1.0,
++            y: 2.0,
++            width: 3.0,
++            height: 4.0,
++        };
++        for field in [&mut rect.x, &mut rect.y, &mut rect.width, &mut rect.height] {
++            *field = match self.below(6) {
++                0 => 0.0,
++                1 => -(self.unit() * 2_000.0),
++                2 => (self.unit() * 2.0 - 1.0) * 4_000.0,
++                3 => {
++                    if self.below(2) == 0 {
++                        1.0e6
++                    } else {
++                        -1.0e6
++                    }
++                }
++                4 => (self.unit() * 8_000.0).round() * 0.125,
++                _ => (self.unit() * 3_000.0).round() * 0.01,
++            };
++        }
++        rect
++    }
++
++    fn safe_rect(&mut self) -> Rect {
++        let rect = self.rect();
++        if law_safe(&rect) {
++            return rect;
++        }
++        let (x, y) = (self.unit() * 2.0e6 - 1.0e6, self.unit() * 2.0e6 - 1.0e6);
++        Rect {
++            x,
++            y,
++            width: self.unit() * 1_000.0,
++            height: self.unit() * 1_000.0,
++        }
++    }
++}
++
++fn law_safe(rect: &Rect) -> bool {
++    [rect.x, rect.y, rect.width, rect.height]
++        .iter()
++        .all(|v| v.is_finite())
++        && rect.x.abs() <= 1.0e6
++        && rect.y.abs() <= 1.0e6
++        && (0.0..=2_500.0).contains(&rect.width)
++        && (0.0..=2_500.0).contains(&rect.height)
++}
++
++fn intersect(left: &Rect, right: &Rect) -> Rect {
++    let x = left.x.max(right.x);
++    let y = left.y.max(right.y);
++    Rect {
++        x,
++        y,
++        width: (left.x + left.width).min(right.x + right.width) - x,
++        height: (left.y + left.height).min(right.y + right.height) - y,
++    }
++}
++
++fn points(left: &Rect, right: &Rect) -> Vec<Point> {
++    let xs = [
++        left.x,
++        right.x,
++        left.x + left.width,
++        right.x + right.width,
++        (left.x + right.x) / 2.0,
++        left.x - 1.0,
++        -0.0,
++    ];
++    let ys = [
++        left.y,
++        right.y,
++        left.y + left.height,
++        right.y + right.height,
++        left.y + left.height - 0.5,
++        -0.0,
++    ];
++    xs.iter()
++        .flat_map(|x| ys.iter().map(|y| Point { x: *x, y: *y }))
++        .collect()
++}
++
++#[test]
++fn intersection_laws_hold_for_every_generated_triple() {
++    let mut rng = Rng::new(0x5eed_1234);
++    let mut checked = 0_usize;
++    for index in 0..TRIPLES {
++        let (a, b, c) = (rng.safe_rect(), rng.safe_rect(), rng.safe_rect());
++        if !(law_safe(&a) && law_safe(&b) && law_safe(&c)) {
++            continue;
++        }
++        checked += 1;
++        let meet = intersect(&a, &b);
++        let swapped = intersect(&b, &a);
++        let again = intersect(&a, &a);
++        let left = intersect(&meet, &c);
++        let right = intersect(&a, &intersect(&b, &c));
++        let nothing = Rect {
++            x: 0.0,
++            y: 0.0,
++            width: 0.0,
++            height: 0.0,
++        };
++        let mut flat = a;
++        flat.height = 0.0;
++        for point in points(&a, &b) {
++            let both = a.contains(&point) && b.contains(&point);
++            let all = both && c.contains(&point);
++            let inside = [
++                meet.contains(&point),
++                swapped.contains(&point),
++                again.contains(&point),
++                left.contains(&point),
++                right.contains(&point),
++            ];
++            let expected = [both, both, a.contains(&point), all, all];
++            assert_eq!(inside, expected, "triple {index} at {point:?}");
++            assert!(both || !meet.contains(&point), "monotone {index}");
++            assert!(!intersect(&a, &nothing).contains(&point), "empty absorbs");
++            assert!(!intersect(&a, &flat).contains(&point), "flat absorbs");
++        }
++        let edges = [
++            Point {
++                x: a.x + a.width,
++                y: a.y,
++            },
++
+```
+
+---
+
+### Incident Patch 3: `2746c8d7` (2026-12-16)
+**Commit Message**: perf(macos): poll renderer readiness instead of fixed 2s sleep (#971)
+
+* perf(macos): poll renderer readiness instead of sleeping 2s on cold activation
+
+Enabling AXEnhancedUserInterface on a cold web-backed app previously slept
+for up to two seconds even when the app published its web surface within
+tens of milliseconds.
+
+Poll the window's web surface with a short backoff and return as soon as
+it stabilizes (two matching child counts) or when the settle budget expires.
+
+* fix(macos): require two equal child counts before settling renderer readiness
+
+SettleState previously returned Ready after two confirmations even when
+child counts were still strictly increasing (e.g. 2 -> 5 -> 9), risking a
+partially populated snapshot. Require two consecutive equal non-zero counts
+while keeping ENHANCED_SETTLE_CAP as the outer time bound.
+
+* fix(macos): apply renderer activation min budget only to enhanced attribute
+
+AXManualAccessibility does not run the readiness settle poll, so it only needs an unexpired deadline instead of the 50 ms minimum reserved for AXEnhancedUserInterface.
+
+**File**: `crates/macos/src/system/renderer_activation.rs` (modified, +51/-9)
+```diff
+@@ -2,7 +2,14 @@ use crate::tree::renderer_probe;
+ use agent_desktop_core::{AdapterError, Deadline, DeliverySemantics, ErrorCode, ProcessIdentity};
+ use std::time::Duration;
+ 
+-const ENHANCED_ACTIVATION_DELAY: Duration = Duration::from_secs(2);
++#[path = "renderer_readiness.rs"]
++mod renderer_readiness;
++
++#[path = "renderer_web_surface.rs"]
++mod renderer_web_surface;
++
++const ENHANCED_SETTLE_CAP: Duration = Duration::from_secs(2);
++const ENHANCED_MIN_BUDGET: Duration = Duration::from_millis(50);
+ 
+ pub(crate) fn activate(process: ProcessIdentity, deadline: Deadline) -> Result<(), AdapterError> {
+     let identity =
+@@ -37,12 +44,7 @@ fn enable_attribute(
+ ) -> Result<(), AdapterError> {
+     use core_foundation::{base::TCFType, boolean::CFBoolean, string::CFString};
+ 
+-    let settle_delay = if attribute_name == renderer_probe::ENHANCED {
+-        ENHANCED_ACTIVATION_DELAY
+-    } else {
+-        Duration::ZERO
+-    };
+-    if deadline.remaining() <= settle_delay {
++    if deadline.remaining() <= minimum_budget(attribute_name) {
+         return Err(not_delivered(deadline.timeout_error()));
      }
+     let attribute = CFString::new(attribute_name);
+@@ -66,7 +68,9 @@ fn enable_attribute(
+         )
+         .with_disposition(DeliverySemantics::not_delivered()));
+     }
+-    std::thread::sleep(deadline.remaining().min(settle_delay));
++    if attribute_name == renderer_probe::ENHANCED {
++        renderer_readiness::wait_for_enhanced_readiness(application, deadline);
++    }
+     if deadline.is_expired() {
+         return Err(deadline
+             .timeout_error()
+@@ -75,6 +79,17 @@ fn enable_attribute(
+     Ok(())
  }
  
--int main(void) {
-+static void testDisplayNames(void) {
-     @autoreleasepool {
-         NSString *spanish = applicationPathForDisplayName(@"calculadora");
-         require([spanish isEqualToString:@"/System/Applications/Calculator.app"],
-@@ -18,5 +19,196 @@ int main(void) {
-         require(english == nil || [english hasSuffix:@"/Calculator.app"],
-                 "the English name never resolves to another bundle");
++/// The budget a write must have left before it is attempted. Only the enhanced
++/// attribute settles afterwards, so only it reserves a minimum; every other
++/// attribute needs only an unexpired deadline.
++fn minimum_budget(attribute_name: &str) -> Duration {
++    if attribute_name == renderer_probe::ENHANCED {
++        ENHANCED_MIN_BUDGET
++    } else {
++        Duration::ZERO
++    }
++}
++
+ fn activation_delivered(
+     application: &crate::tree::AXElement,
+     attribute: &str,
+@@ -138,12 +153,39 @@ mod tests {
+     #[test]
+     fn enhanced_activation_with_insufficient_budget_never_touches_native_handle() {
+         let application = crate::tree::AXElement(std::ptr::null_mut());
+-        let deadline = Deadline::after(1_000).unwrap();
++        let deadline = Deadline::after(20).unwrap();
+         let error = enable_attribute(&application, renderer_probe::ENHANCED, deadline).unwrap_err();
+         assert_eq!(error.code, ErrorCode::Timeout);
+         assert_eq!(error.disposition, DeliverySemantics::not_delivered());
      }
+ 
++    #[test]
++    fn manual_activation_with_expired_deadline_never_touches_native_handle() {
++        let application = crate::tree::AXElement(std::ptr::null_mut());
++        let deadline = Deadline::after(0).unwrap();
++        let error = enable_attribute(&application, renderer_probe::MANUAL, deadline).unwrap_err();
++        assert_eq!(error.code, ErrorCode::Timeout);
++        assert_eq!(error.disposition, DeliverySemantics::not_delivered());
++    }
++
++    #[test]
++    fn only_enhanced_activation_reserves_a_minimum_budget() {
++        assert_eq!(
++            minimum_budget(renderer_probe::ENHANCED),
++            ENHANCED_MIN_BUDGET
++        );
++        assert_eq!(minimum_budget(renderer_probe::MANUAL), Duration::ZERO);
++        let twenty_ms = Duration::from_millis(20);
++        assert!(
++            twenty_ms > minimum_budget(renderer_probe::MANUAL),
++            "a manual write needs time left, not the enhanced minimum"
++        );
++        assert!(
++            twenty_ms <= minimum_budget(renderer_probe::ENHANCED),
++            "an enhanced write needs the budget its settle follows it with"
++        );
++    }
++
+     #[test]
+     fn reported_success_with_disabled_readback_is_not_activation_success() {
+         let application = crate::tree::AXElement(std::ptr::null_mut());
+```
+
+**File**: `crates/macos/src/system/renderer_readiness.rs` (added, +84/-0)
+```diff
+@@ -0,0 +1,84 @@
++//! The settle that follows renderer accessibility activation.
++//!
++//! The activation attribute reads back as enabled long before the renderer has
++//! page content, so the settle watches the web surface itself: it probes with a
++//! short backoff, then confirms a populated surface with a matching observation
++//! before letting the caller read the tree.
++
++use crate::tree::AXElement;
++use agent_desktop_core::Deadline;
++use std::time::Duration;
++
++const BACKOFF: [Duration; 5] = [
++    Duration::from_millis(15),
++    Duration::from_millis(25),
++    Duration::from_millis(40),
++    Duration::from_millis(60),
++    Duration::from_millis(100),
++];
++const STABILIZE_BEAT: Duration = Duration::from_millis(20);
++
++/// What the settle asks of the caller after one observation.
++#[derive(Debug, Clone, Copy, PartialEq, Eq)]
++pub(crate) enum SettleStep {
++    /// Pause this long before observing the web surface again.
++    ProbeAfter(Duration),
++    /// The published surface is populated and stable.
++    Ready,
 +}
 +
-+@interface DocumentTestApplication : NSRunningApplication
-+@property(nonatomic, copy) NSURL *testURL;
-+@property(nonatomic, copy) NSString *testBundleID;
-+@end
-+
-+@implementation DocumentTestApplication
-+- (NSURL *)bundleURL { return self.testURL; }
-+- (NSString *)bundleIdentifier { return self.testBundleID; }
-+- (pid_t)processIdentifier { return 42; }
-+- (BOOL)isTerminated { return NO; }
-+- (NSDate *)launchDate { return [NSDate dateWithTimeIntervalSince1970:100]; }
-+@end
-+
-+static DocumentTestApplication *selected;
-+static NSString *installedPath;
-+static NSUInteger resolutions;
-+static NSUInteger sends;
-+static NSURL *recipient;
-+static NSUInteger proofs;
-+static NSUInteger replies;
-+static NSUInteger releases;
-+static uint8_t errorKind;
-+static uint8_t deliveryStarted;
-+
-+@interface NSRunningApplication (DocumentTargetTest)
-++ (NSRunningApplication *)documentTestApplicationWithPID:(pid_t)pid;
-+@end
-+
-+@implementation NSRunningApplication (DocumentTargetTest)
-++ (NSRunningApplication *)documentTestApplicationWithPID:(pid_t)pid {
-+    require(pid == 42, "the inventory-selected process is addressed");
-+    return selected;
-+}
-+@end
-+
-+@interface NSWorkspace (DocumentTargetTest)
-+- (NSString *)documentTestPathForApplication:(NSString *)name;
-+- (void)documentTestOpenURLs:(NSArray<NSURL *> *)urls
-+      withApplicationAtURL:(NSURL *)url
-+             configuration:(NSWorkspaceOpenConfiguration *)configuration
-+         completionHandler:(void (^)(NSRunningApplication *, NSError *))completion;
-+- (void)documentTestOpenApplicationAtURL:(NSURL *)url
-+                        configuration:(NSWorkspaceOpenConfiguration *)configuration
-+                    completionHandler:(void (^)(NSRunningApplication *, NSError *))completion;
-+@end
-+
-+@implementation NSWorkspace (DocumentTargetTest)
-+- (NSString *)documentTestPathForApplication:(NSString *)name {
-+    require(name.length > 0, "the caller's name is resolved independently");
-+    resolutions++;
-+    return installedPath;
-+}
-+- (void)documentTestOpenURLs:(NSArray<NSURL *> *)urls
-+      withApplicationAtURL:(NSURL *)url
-+             configuration:(NSWorkspaceOpenConfiguration *)configuration
-+         completionHandler:(void (^)(NSRunningApplication *, NSError *))completion {
-+    require(urls.count == 1, "one document reaches Launch Services");
-+    require(!configuration.allowsRunningApplicationSubstitution, "substitution stays disabled");
-+    sends++;
-+    recipient = url;
-+    completion(selected, nil);
-+}
-+- (void)documentTestOpenApplicationAtURL:(NSURL *)url
-+                        configuration:(NSWorkspaceOpenConfiguration *)configuration
-+                    completionHandler:(void (^)(NSRunningApplication *, NSError *))completion {
-+    (void)configuration;
-+    sends++;
-+    recipient = url;
-+    completion(selected, nil);
-+}
-+@end
-+
-+static uint8_t verify(void *context, int32_t pid, const char *path, const char *bundleID) {
-+    (void)context;
-+    require(pid == 42, "the selected PID is proved");
-+    require(strcmp(path, selected.bundleURL.URLByResolvingSymlinksInPath.path.fileSystemRepresentation) == 0,
-+            "the selected bundle path is proved");
-+    require(strcmp(bundleID, selected.bundleIdentifier.UTF8String) == 0,
-+            "even the impostor can prove its own bundle identifier");
-+    proofs++;
-+    return 0;
++/// Decides how long to wait between observations of the web surface and when a
++/// populated surface has stopped changing. Pure: it never sleeps itself.
++pub(crate) struct SettleState {
++    slow_probes: usize,
++    populated: Option<usize>,
 +}
 +
-+static void capture(void *context, const AgentDesktopLaunchResult *result) {
-+    (void)context;
-+    replies++;
-+    errorKind = result->errorKind;
-+    deliveryStarted = result->deliveryStarted;
++impl SettleState {
++    pub(crate) fn new() -> Self {
++        Self {
++            slow_probes: 0,
++            populated: None,
++        }
++    }
++
++    /// Folds one observation into the settle: an unpopulated surface climbs the
++    /// backoff, and a populated surface settles once two consecutive
++    /// observations report the same non-zero child count.
++    pub(crate) fn observe(&mut self, probe: Option<usize>) -> SettleStep {
++        let Some(count) = probe.filter(|count| *count > 0) else {
++            self.populated = None;
++            return SettleStep::ProbeAfter(self.next_backoff());
++        };
++        if self.populated == Some(count) {
++            SettleStep::Ready
++        } else {
++            self.populated = Some(count);
++            SettleStep::ProbeAfter(STABILIZE_BEAT)
++        }
++    }
++
++    fn next_backoff(&mut self) -> Duration {
++        let delay = BACKOFF[self.slow_probes.min(BACKOFF.len() - 1)];
++        self.slow_probes = self.slow_probes.saturating_add(1);
++        delay
++    }
 +}
 +
-+static void release(void *context) {
-+    (void)context;
-+    releases++;
++/// Holds the caller until the renderer publishes a populated, stable web
++/// surface or the settle cap passes, whichever comes first.
++pub(crate) fn wait_for_enhanced_readiness(application: &AXElement, deadline: Deadline) {
++    let settle = deadline.capped(super::ENHANCED_SETTLE_CAP);
++    let mut state = SettleState::new();
++    while !settle.is_expired() {
++        let probe = super::renderer_web_surface::web_surface_child_count(application, settle);
++        match state.observe(probe) {
++            SettleStep::Ready => return,
++            SettleStep::ProbeAfter(pause) => std::thread::sleep(pause.min(settle.remaining())),
++        }
++    }
 +}
 +
-+static void launch(NSString *identifier, BOOL bundleID, BOOL documents, BOOL addressed) {
-+    resolutions = sends = proofs = replies = releases = 0;
-+    recipient = nil;
-+    errorKind = deliveryStarted = 255;
-+    @autoreleasepool {
-+        NSMutableDictionary *request = [@{
-+            @"identifier": identifier,
-+            @"bundle_id": @(bundleID),
-+            @"documents": documents ? @[@"/tmp/private-document"] : @[],
-+            @"arguments": @[],
-+            @"environment": @{},
-+            @"activates": @YES,
-+            @"substitution": @NO,
-+        } mutableCopy];
-+        if (addressed) {
-+            request[@"target"] = @{@"p
++#[cfg(test)]
++#[path = "renderer_readiness_tests.rs"]
++mod tests;
+```
+
+**File**: `crates/macos/src/system/renderer_readiness_tests.rs` (added, +65/-0)
+```diff
+@@ -0,0 +1,65 @@
++use super::{SettleState, SettleStep};
++use std::time::Duration;
++
++fn beat(state: &mut SettleState, probe: Option<usize>) -> Duration {
++    match state.observe(probe) {
++        SettleStep::ProbeAfter(delay) => delay,
++        SettleStep::Ready => panic!("an unsettled surface must not settle: {probe:?}"),
++    }
++}
++
++#[test]
++fn an_unpopulated_surface_climbs_the_backoff_and_never_settles() {
++    let mut state = SettleState::new();
++    let expected = [15_u64, 25, 40, 60, 100, 100, 100];
++
++    for milliseconds in expected {
++        assert_eq!(beat(&mut state, None), Duration::from_millis(milliseconds));
++    }
++}
++
++#[test]
++fn a_populated_surface_settles_after_one_confirmation_at_the_same_count() {
++    let mut state = SettleState::new();
++
++    assert_eq!(beat(&mut state, Some(3)), Duration::from_millis(20));
++    assert_eq!(state.observe(Some(3)), SettleStep::Ready);
++}
++
++#[test]
++fn a_surface_still_growing_waits_until_its_count_stabilizes() {
++    let mut state = SettleState::new();
++
++    assert_eq!(beat(&mut state, Some(2)), Duration::from_millis(20));
++    assert_eq!(beat(&mut state, Some(5)), Duration::from_millis(20));
++    assert_eq!(beat(&mut state, Some(9)), Duration::from_millis(20));
++    assert_eq!(state.observe(Some(9)), SettleStep::Ready);
++}
++
++#[test]
++fn a_surface_that_shrinks_is_not_settled_by_its_previous_count() {
++    let mut state = SettleState::new();
++
++    assert_eq!(beat(&mut state, Some(5)), Duration::from_millis(20));
++    assert_eq!(beat(&mut state, Some(3)), Duration::from_millis(20));
++    assert_eq!(state.observe(Some(3)), SettleStep::Ready);
++}
++
++#[test]
++fn a_probe_that_loses_the_surface_returns_to_the_backoff() {
++    let mut state = SettleState::new();
++
++    assert_eq!(beat(&mut state, Some(4)), Duration::from_millis(20));
++    assert_eq!(beat(&mut state, None), Duration::from_millis(15));
++    assert_eq!(beat(&mut state, None), Duration::from_millis(25));
++    assert_eq!(beat(&mut state, Some(4)), Duration::from_millis(20));
++    assert_eq!(state.observe(Some(4)), SettleStep::Ready);
++}
++
++#[test]
++fn a_zero_child_counts_as_unpopulated() {
++    let mut state = SettleState::new();
++
++    assert_eq!(beat(&mut state, Some(0)), Duration::from_millis(15));
++    assert_eq!(beat(&mut state, Some(0)), Duration::from_millis(25));
++}
+```
+
+**File**: `crates/macos/src/system/renderer_web_surface.rs` (added, +131/-0)
+```diff
+@@ -0,0 +1,131 @@
++//! Reads how much of a web surface an application has published.
++//!
++//! `AXEnhancedUserInterface` reads back as enabled before the renderer fills its
++//! tree, so the only proof that hydrating finished is an `AXWebArea` that
++//! reports children. The probe is a small bounded walk from the application's
++//! window, and its cost never depends on the size of the web content.
++
++use crate::tree::AXElement;
++use accessibility_sys::{kAXChildrenAttribute, kAXFocusedWindowAttribute, kAXRoleAttribute};
++use agent_desktop_core::Deadline;
++use core_foundation::{base::TCFType, string::CFString};
++use std::collections::VecDeque;
++use std::time::Duration;
++
++/// How long one observation of the published surface may take.
++const PROBE_BUDGET: Duration = Duration::from_millis(200);
++const MAX_DEPTH: usize = 14;
++const MAX_VISITED: usize = 400;
++
++/// Children below the first `AXWebArea` that has any, or `None` while the
++/// application has published no populated web surface. Never spends more than
++/// `PROBE_BUDGET` of `deadline`, whatever the tree under the window holds.
++pub(crate) fn web_surface_child_count(
++    application: &AXElement,
++    deadline: Deadline,
++) -> Option<usize> {
++    let probe = deadline.capped(PROBE_BUDGET);
++    let mut pending: VecDeque<(AXElement, usize)> = roots(application, probe)
++        .into_iter()
++        .map(|window| (window, 0_usize))
++        .collect();
++    let mut visited = 0_usize;
++    while let Some((element, depth)) = pending.pop_front() {
++        if probe.is_expired() || visited >= MAX_VISITED {
++            return None;
++        }
++        visited += 1;
++        let role = crate::tree::surface_read::string(&element, kAXRoleAttribute, probe)
++            .ok()
++            .flatten();
++        if role.as_deref() == Some("AXWebArea") {
++            if let Some(count) = web_area_child_count(&element, probe) {
++                return Some(count);
++            }
++            continue;
++        }
++        if depth < MAX_DEPTH && can_contain_web_surface(role.as_deref()) {
++            pending.extend(
++                children(&element, probe)
++                    .into_iter()
++                    .map(|child| (child, depth + 1)),
++            );
++        }
++    }
++    None
++}
++
++/// Only container roles can host an `AXWebArea`. Skipping toolbars, menus, and
++/// leaf controls lets the probe pass dense window chrome without hitting the
++/// visit budget before reaching the web view.
++fn can_contain_web_surface(role: Option<&str>) -> bool {
++    !matches!(
++        role,
++        Some(
++            "AXToolbar"
++                | "AXMenuBar"
++                | "AXMenu"
++                | "AXMenuItem"
++                | "AXMenuBarItem"
++                | "AXButton"
++                | "AXMenuButton"
++                | "AXStaticText"
++                | "AXImage"
++                | "AXTextField"
++                | "AXSecureTextField"
++                | "AXTextArea"
++                | "AXSearchField"
++                | "AXCheckBox"
++                | "AXRadioButton"
++                | "AXSwitch"
++                | "AXToggle"
++                | "AXSlider"
++                | "AXScrollBar"
++                | "AXSplitter"
++                | "AXHandle"
++                | "AXValueIndicator"
++                | "AXLink"
++                | "AXHeading"
++                | "AXProgressIndicator"
++                | "AXBusyIndicator"
++                | "AXComboBox"
++                | "AXPopUpButton"
++                | "AXDisclosureTriangle"
++        )
++    )
++}
++
++/// The focused window, or the first window the application lists when it
++/// publishes no focused one.
++fn roots(application: &AXElement, deadline: Deadline) -> Vec<AXElement> {
++    match crate::tree::surface_read::element(application, kAXFocusedWindowAttribute, deadline) {
++        Ok(Some(window)) => vec![window],
++        _ => crate::tree::application_windows::read(application, deadline)
++            .map(|windows| windows.into_iter().take(1).collect())
++            .unwrap_or_default(),
++    }
++}
++
++/// `element`'s child count when this web area has published children. The
++/// count is read without copying them, because a hydrated page can hold
++/// thousands.
++fn web_area_child_count(element: &AXElement, deadline: Deadline) -> Option<usize> {
++    let children = CFString::new(kAXChildrenAttribute);
++    let count = crate::tree::properties::ax_ipc::attribute_value_count(
++        element,
++        children.as_concrete_TypeRef(),
++        deadline,
++    )
++    .ok()?;
++    (count > 0).then_some(count)
++}
++
++fn children(element: &AXElement, deadline: Deadline) -> Vec<AXElement> {
++    crate::tree::query::child_read::read_attribute_children(
++        element,
++        kAXChildrenAttribute,
++        MAX_VISITED,
++        deadline,
++    )
++    .elements
++}
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #977** (2026-12-16): build: enable opt-level=3 for windows/linux crates and drop unused deps (@lahfir)
+- **PR #976** (2026-12-16): test(core): add deterministic property tests for rect, trace_sanitize, and post_action (@lahfir)
+- **PR #975** (2026-12-16): refactor(core): collapse 10 locator stats micro-files into locator_stats.rs (@lahfir)
+- **PR #971** (2026-12-16): perf(macos): poll renderer readiness instead of fixed 2s sleep (@lahfir)
 - **PR #943** (2026-12-12): feat(snapshot): add --since to return only what changed (@lahfir)
 - **PR #942** (2026-12-12): feat(core): save a compact baseline beside each snapshot (@lahfir)
-- **PR #941** (2026-12-12): feat(core): add an opt-in age limit for saved snapshots (@lahfir)
-- **PR #939** (2026-12-12): feat(macos): show menu item keyboard shortcuts in snapshots (@lahfir)
-- **PR #938** (2026-12-12): refactor(macos): read menu item shortcuts in one batched call (@lahfir)
-- **PR #937** (2026-12-12): feat(macos): read a link's URL with get --property url (@lahfir)
 
 ---
 
@@ -1418,51 +2420,6 @@ Co-authored-by: vercel[bot] <35613825+vercel[bot]@users.noreply.github.com>
 ## 4. Promotion & Integration Status
 - **Status**: HARVESTED_DEEP_FORENSIC
 - **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
-
-
----
-
-## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
-
-## X. macos): verify installed bundle before named document forwarding
-
-**RULE**:
-When implementing operations in `crates/macos/src/system/launch_bridge.m`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in vercel-labs/agent-desktop. All inputs crossing module boundaries must be explicitly verified before state persistence.
-
-**WHY**:
-Prevents defects observed in production commit `e0f9adf2`: macos): verify installed bundle before named document forwarding. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
-
-**WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/macos/src/system/launch_bridge.m`.
-
-**VERIFIED IMPLEMENTATION PATTERN**:
-```rust
-// Verified production-grade fix pattern:
-            if (documents.count > 0 && ![request[@"bundle_id"] boolValue]) {
-                NSString *path = [workspace fullPathForApplication:identifier]
-                    ?: applicationPathForDisplayName(identifier);
-                NSURL *installed = path == nil ? nil :
-                    [[NSURL fileURLWithPath:path] URLByResolvingSymlinksInPath];
-                if (installed == nil || ![installed isEqual:url]) {
-                    completeError(
-                        holder,
-                        @"The addressed application is not the installed application named by the request",
-                        9,
-                        0
-                    );
-                    return true;
-                }
-            }
-```
-
-**NEGATIVE CONSTRAINT**:
-```rust
-// Induced defect failure mode:
-// Defect-prone omission of boundary validation
-```
-
-**VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `e0f9adf2` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

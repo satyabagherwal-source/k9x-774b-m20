@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-16T02:42:54.563Z",
-  "total_records": 4159,
+  "last_updated": "2026-12-16T02:55:17.121Z",
+  "total_records": 4160,
   "domains": {
     "A": {
       "total": 45,
@@ -4150,7 +4150,7 @@
       ]
     },
     "L": {
-      "total": 68,
+      "total": 69,
       "record_ids": [
         "DOM-L-1B851132",
         "DOM-L-80D1F65C",
@@ -4219,7 +4219,8 @@
         "DOM-L-9622BE35",
         "DOM-L-B126C6F4",
         "DOM-L-4CAFE6E5",
-        "domain_intelligence-deployment-operations-intelligence-nitrictech-nitric-core-invariants"
+        "domain_intelligence-deployment-operations-intelligence-nitrictech-nitric-core-invariants",
+        "DOM-L-91B822D3"
       ]
     },
     "M": {
@@ -10727,8 +10728,8 @@
       "title": "Technical Construction Intelligence: makecindy/cindy Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-makecindy-cindy-technical-construction-intelligence-makecindy-cindy-core-invaria.md",
       "repository": "makecindy/cindy",
-      "content_hash": "852cace0338eb396f472c9137a286b6d041a7db3900737bf8e572b4c0909ea08",
-      "created_at": "2026-12-09T04:32:13.951Z"
+      "content_hash": "5ee3dafa6907cb06f9c9b7f0ce11150f702a3b38fdce0d076383c80941b6b17a",
+      "created_at": "2026-12-16T02:54:31.505Z"
     },
     "domain_intelligence-technical-construction-intelligence-volcengine-openviking-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-volcengine-openviking-core-invariants",
@@ -10796,8 +10797,8 @@
       "title": "Technical Construction Intelligence: makecindy-cindy-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-makecindy-cindy-learnings-technical-construction-intelligence-makecindy-cindy-le.md",
       "repository": "makecindy-cindy-learnings",
-      "content_hash": "f79068386b0c2dc66937f2ec0527e8dbe9c51584aa04c4591936fc4863e2603e",
-      "created_at": "2026-12-09T04:32:20.808Z"
+      "content_hash": "d87f10cd5fb61abae0856da41ab1a4b0cd3aab1f826649adc3f6ed7b42dbfd49",
+      "created_at": "2026-12-16T02:55:14.832Z"
     },
     "domain_intelligence-technical-construction-intelligence-volcengine-openviking-learnings-core-invaria": {
       "record_id": "domain_intelligence-technical-construction-intelligence-volcengine-openviking-learnings-core-invaria",
@@ -19671,8 +19672,8 @@
       "title": "Technical Construction Intelligence: aws/aws-cdk Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-aws-aws-cdk-technical-construction-intelligence-aws-aws-cdk-core-invariants.md",
       "repository": "aws/aws-cdk",
-      "content_hash": "c29ff3a9787c60307fd3f6faf1e4e20c3fbbc00c6db2c5e769830d464a749f45",
-      "created_at": "2026-12-15T00:36:45.128Z"
+      "content_hash": "d094a5145719a493b3161ef0af5827b5dc8eba6db6faab26cf99520e89963dbf",
+      "created_at": "2026-12-16T02:54:34.198Z"
     },
     "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-4b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-4b-core-invariants",
@@ -19740,8 +19741,8 @@
       "title": "Technical Construction Intelligence: aws-aws-cdk-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-aws-aws-cdk-learnings-technical-construction-intelligence-aws-aws-cdk-learnings-.md",
       "repository": "aws-aws-cdk-learnings",
-      "content_hash": "8f289619f2390641607d4b3780bcbc9729f2433084d3edab2d265ba8219e6e30",
-      "created_at": "2026-12-15T00:37:06.220Z"
+      "content_hash": "c4472c5c9481ae3e5880b219ab157fa26604128450c7cc082406e9c0dee10e6a",
+      "created_at": "2026-12-16T02:55:17.121Z"
     },
     "domain_intelligence-research-knowledge-intelligence-conwayresearch-underdog-saluki-27b-1-0-core-inva": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-conwayresearch-underdog-saluki-27b-1-0-core-inva",
@@ -64360,8 +64361,8 @@
       "title": "Quality & Verification Intelligence: vercel-labs/agent-desktop Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-vercel-labs-agent-desktop-quality-verification-intelligence-vercel-labs-agent-de.md",
       "repository": "vercel-labs/agent-desktop",
-      "content_hash": "9c4245c5a62888c737b3c948f55eee57386c7007fa83362eec40fd7f281d09b6",
-      "created_at": "2026-12-12T17:57:36.061Z"
+      "content_hash": "9a354ab02d0411b0d454d9f97bbf1831c0ed34a58c0c8728125ad0f7a43699cd",
+      "created_at": "2026-12-16T02:54:24.139Z"
     },
     "domain_intelligence-quality-verification-intelligence-vercel-labs-agent-desktop-learnings-core-invar": {
       "record_id": "domain_intelligence-quality-verification-intelligence-vercel-labs-agent-desktop-learnings-core-invar",
@@ -64369,8 +64370,8 @@
       "title": "Quality & Verification Intelligence: vercel-labs-agent-desktop-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-vercel-labs-agent-desktop-learnings-quality-verification-intelligence-vercel-lab.md",
       "repository": "vercel-labs-agent-desktop-learnings",
-      "content_hash": "fb2fe2f1f64a9cea115d1496e084220e4c1b255db9f5b75d679c81d9b15b9097",
-      "created_at": "2026-12-12T17:57:43.597Z"
+      "content_hash": "4116c862521064192b78c09a716404078e68e022df80e01447889f98a714ce74",
+      "created_at": "2026-12-16T02:55:11.304Z"
     },
     "domain_intelligence-human-need-intelligence-tuist-tuist-core-invariants": {
       "record_id": "domain_intelligence-human-need-intelligence-tuist-tuist-core-invariants",
@@ -74134,6 +74135,54 @@
       "confidence": 0.75,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-16T02:30:56.520Z"
+    },
+    "DOM-L-91B822D3": {
+      "record_id": "DOM-L-91B822D3",
+      "domain_letter": "L",
+      "domain_id": "deployment_operations",
+      "domain_name": "Deployment & Operations Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "M",
+          "id": "feedback_evolution",
+          "name": "Feedback & Evolution Intelligence"
+        },
+        {
+          "letter": "D",
+          "id": "research_knowledge",
+          "name": "Research & Knowledge Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): vercel-labs/agent-desktop",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/vercel-labs-agent-desktop-learnings.md`  \n> **Source**: github ([https://github.com/vercel-labs/agent-desktop](https://github.com/vercel-labs/agent-desktop))  \n> **Source Version**: `6c6c965c`  \n> **License**: Apache-2.0  \n> **Synthesized By**:",
+      "content_hash": "9037c5482a4770b2e7ca191ff3323527061ea5d6bad3fdf00ed240f466b39d95",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/vercel-labs-agent-desktop-learnings.md`  \n> **Source**: github ([https://github.com/ -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/vercel-labs-agent-desktop-learnings.md`  \n> **Source**: github ([https://github.com/",
+      "provenance": {
+        "source_uri": "project://vercel-labs-agent-desktop/vercel-labs-agent-desktop-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-16T02:54:37.506Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (vercel-labs-agent-desktop)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of vercel-labs-agent-desktop"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "M",
+          "D"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.71,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-16T02:55:10.697Z"
     }
   }
 }
