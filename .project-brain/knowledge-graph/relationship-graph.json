@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-16T10:22:44.587Z",
+  "updated_at": "2026-12-16T10:44:03.768Z",
   "statistics": {
-    "total_nodes": 1019,
-    "total_edges": 362,
+    "total_nodes": 1020,
+    "total_edges": 363,
     "domain_distribution": {
       "D": 510,
       "M": 1,
-      "H": 262,
+      "H": 263,
       "J": 31,
       "K": 87,
       "L": 27,
@@ -23,7 +23,7 @@
     },
     "relation_distribution": {
       "CONSTRAINED_BY_ARCHITECTURE": 351,
-      "VERIFIED_BY_TEST": 7,
+      "VERIFIED_BY_TEST": 8,
       "STYLED_BY_DESIGN": 4
     }
   },
@@ -22708,6 +22708,29 @@
       ],
       "created_at": "2026-12-16T10:22:44.587Z",
       "updated_at": "2026-12-16T10:22:44.587Z"
+    },
+    "DOM-H-A096FC65": {
+      "id": "DOM-H-A096FC65",
+      "domain": "H",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Move Fantom test cleanup into suite hooks",
+      "summary": "Prevents defects observed in production commit `cfafcca7`: Move Fantom test cleanup into suite hooks. Unvalidated execution paths cause runt -> When implementing operations in `packages/react-native/Libraries/Animated/__tests__/AnimatedBackend-itest.js`, engineers MUST enforce rigoro",
+      "confidence": 0.66,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://react-react-native/react-react-native-learnings.md",
+        "source_version": "cfafcca7",
+        "observed_at": "2026-12-16T10:43:21.443Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (react-react-native)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "H",
+        "Technical Construction Intelligence",
+        "K"
+      ],
+      "created_at": "2026-12-16T10:44:03.767Z",
+      "updated_at": "2026-12-16T10:44:03.767Z"
     }
   },
   "edges": [
@@ -26330,6 +26353,16 @@
       "evidenceProvenance": null,
       "rationale": "Cross-domain classification links DOM-L-A5DBB6B6 [L] with Domain G",
       "created_at": "2026-12-16T05:18:00.965Z"
+    },
+    {
+      "id": "EDGE-C4E48D52A6A0",
+      "sourceId": "DOM-H-A096FC65",
+      "targetId": "NODE-K-domain-bridge-k",
+      "relationType": "VERIFIED_BY_TEST",
+      "weight": 0.9,
+      "evidenceProvenance": null,
+      "rationale": "Cross-domain classification links DOM-H-A096FC65 [H] with Domain K",
+      "created_at": "2026-12-16T10:44:03.768Z"
     }
   ]
 }

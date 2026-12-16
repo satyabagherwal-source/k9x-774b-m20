@@ -19420,3 +19420,8 @@ Every entry in this ledger must capture:
 | `learn-github-cachix-devenv` | `https://github.com/cachix/devenv` | `e3f2634a` | Multi-dimensional audit evidence | 2026-12-16T10:14:58.589Z |
 | `learn-github-pierridotite-mobile-agent-testers` | `https://github.com/pierridotite/mobile-agent-testers` | `9c921cbf` | Multi-dimensional audit evidence | 2026-12-16T10:21:57.121Z |
 | `learn-dom-h-69dffd81` | `project://pierridotite-mobile-agent-testers` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/pierridotite-mobile-agent-testers-learnings.md` | 2026-12-16T10:22:44.593Z |
+| `learn-github-watchexec-watchexec` | `https://github.com/watchexec/watchexec` | `779c9f69` | Multi-dimensional audit evidence | 2026-12-16T10:43:17.902Z |
+| `learn-github-react-react-native` | `https://github.com/react/react-native` | `cfafcca7` | Multi-dimensional audit evidence | 2026-12-16T10:43:23.019Z |
+| `learn-github-envoyproxy-envoy` | `https://github.com/envoyproxy/envoy` | `f647fd79` | Multi-dimensional audit evidence | 2026-12-16T10:43:26.102Z |
+| `learn-github-apple-foundationdb` | `https://github.com/apple/foundationdb` | `9de7bf5c` | Multi-dimensional audit evidence | 2026-12-16T10:43:30.407Z |
+| `learn-dom-h-a096fc65` | `project://react-react-native` | `cfafcca7` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/react-react-native-learnings.md` | 2026-12-16T10:44:03.773Z |

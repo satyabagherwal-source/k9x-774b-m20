@@ -4,24 +4,24 @@
 {
   "source_repository": "apple/foundationdb",
   "source_url": "https://github.com/apple/foundationdb",
-  "source_version": "444d9e00",
+  "source_version": "9de7bf5c",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-15T04:41:59.295Z",
+  "timestamp": "2026-12-16T10:43:30.746Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-apple-foundationdb",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [apple/foundationdb](https://github.com/apple/foundationdb) (Revision: `444d9e00`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-15T04:41:59.295Z`  
+> **Provenance**: Harvested from [apple/foundationdb](https://github.com/apple/foundationdb) (Revision: `9de7bf5c`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-16T10:43:30.746Z`  
 > **Learning ID**: `learn-github-apple-foundationdb`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain K (Quality & Verification Intelligence)
-- **Secondary Corroborating Domains**: I (Content & Information Intelligence), D (Research & Knowledge Intelligence), G (Architecture Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 71%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 76%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from apple/foundationdb:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/apple-foundationdb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/apple/foundationdb](https://github.com/apple/foundationdb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-15T04:41:57.240Z  
+> **Harvest Timestamp**: 2026-12-16T10:43:28.831Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: FoundationDB - the open source, distributed, transactional key-value store
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 16931 stars
+- **Stars / Engagement**: 16934 stars
 
 ---
 
@@ -1964,322 +1964,400 @@ constexpr std::string_view to_string(WaitState st) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `444d9e00` (2026-12-14)
-**Commit Message**: bindings/java: Protect Transaction.close in Database.runAsync from cancellation (#13754)
+### Incident Patch 1: `edeeeb8e` (2026-12-15)
+**Commit Message**: Fix external workload database lifetime (#14811)
 
-FDBDatabase#runAsync returns a future on a complicated chain
-of retry and cleanup logic to create a transaction, run the
-user-supplied closure, commit the transaction, and close it.
-The final future actually returned was the result of
-CompletableFuture#whenComplete(/* close the open transaction */).
+ * Keep the ThreadSafeDatabase alive until the external workload promise settles, even if its setup, start, or check stage is cancelled.
+ * Use an Uncancellable lifetime keeper to preserve the pre-coroutine-migration behavior.
+ * Add a C API external workload regression test that accesses the database after a delay in all three stages.
 
-Unfortunately, this means that if the returned future is cancelled,
-the whenComplete callback is also not called, resulting in the
-last-opened transaction not being closed, and in turn
-Transaction not closed warnings appearing on stderr.
-
-This change fixes that problem by swapping the order of
-CompletableFuture method calls, moving the whenComplete above
-a CompletableFuture#thenApply call that fixes up the return value
-to what runAsync's future is expected to supply. Cancelling that future
-is not a problem, since the fixed-up return value would be clobbered
-by the resulting CancellationException anyway, and CompletableFuture
-cancellation does not propagate to parent futures' tasks.
-
-**File**: `bindings/java/src/junit/com/apple/foundationdb/AsyncTransactionCloseTest.java` (added, +86/-0)
+**File**: `bindings/c/test/workloads/CWorkload.c` (modified, +49/-3)
 ```diff
-@@ -0,0 +1,86 @@
-+/*
-+ * AsyncTransactionCloseTest.java
-+ *
-+ * This source file is part of the FoundationDB open source project
-+ *
-+ * Copyright 2013-2026 Apple Inc. and the FoundationDB project authors
-+ *
-+ * Licensed under the Apache License, Version 2.0 (the "License");
-+ * you may not use this file except in compliance with the License.
-+ * You may obtain a copy of the License at
-+ *
-+ *     http://www.apache.org/licenses/LICENSE-2.0
-+ *
-+ * Unless required by applicable law or agreed to in writing, software
-+ * distributed under the License is distributed on an "AS IS" BASIS,
-+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+ * See the License for the specific language governing permissions and
-+ * limitations under the License.
-+ */
-+package com.apple.foundationdb;
+@@ -25,10 +25,13 @@
+ #include <string.h>
+ #include "foundationdb/CWorkload.h"
+ 
+-// #include "foundationdb/fdb_c.h"
+ typedef int fdb_error_t;
+-typedef void (*FDBCallback)(FDBFuture* f, void* callback_parameter);
+-fdb_error_t fdb_future_set_callback(FDBFuture* f, FDBCallback callback, void* callback_parameter);
++typedef void (*FDBCallback)(FDBFuture* future, void* callback_parameter);
++typedef struct FDB_transaction FDBTransaction;
++fdb_error_t fdb_future_set_callback(FDBFuture* future, FDBCallback callback, void* callback_parameter);
++void fdb_future_destroy(FDBFuture* future);
++fdb_error_t fdb_database_create_transaction(FDBDatabase* database, FDBTransaction** out_transaction);
++void fdb_transaction_destroy(FDBTransaction* transaction);
+ 
+ typedef struct CWorkload {
+ 	char* name;
+@@ -43,6 +46,11 @@ typedef struct DelayParameter {
+ 	FDBPromise done;
+ } DelayParameter;
+ 
++typedef struct DatabaseLifetimeParameter {
++	FDBDatabase* database;
++	FDBPromise done;
++} DatabaseLifetimeParameter;
 +
-+import static org.junit.jupiter.api.Assertions.assertTrue;
-+
-+import java.util.List;
-+import java.util.concurrent.CompletableFuture;
-+import java.util.concurrent.Executor;
-+import java.util.concurrent.atomic.AtomicBoolean;
-+import java.util.concurrent.atomic.AtomicReference;
-+
-+import org.junit.jupiter.api.Test;
-+
-+/**
-+ * Tests that transactions opened by `Database#runAsync` are always closed.
-+ *
-+ * These tests do _not_ require a running FDB server to function. Instead, we
-+ * are operating on a good-faith "The underlying native library is correct"
-+ * functionality. For end-to-end tests which require a running server, see the
-+ * src/tests source folder.
-+ */
-+class AsyncTransactionCloseTest {
-+	private static Executor EXECUTOR = new Executor() {
-+			@Override
-+			public void execute(Runnable command) {
-+				command.run();
-+			}
-+		};
-+
-+	private static Database makeFakeDatabase(final AtomicBoolean transactionClosed) {
-+		final AtomicReference<Database> db = new AtomicReference<>();
-+
-+		db.set(new FDBDatabase(0, EXECUTOR) {
-+			@Override
-+			public Transaction createTransaction(final Executor e) {
-+				return new FakeFDBTransaction(List.<KeyValue>of(), 0, db.get(), e) {
-+					@Override
-+					public void close() {
-+						transactionClosed.set(true);
-+					}
-+				};
-+			}
-+
-+			@Override
-+			public void setOption(int code, byte[] value) {
-+			}
-+
-+			@Override
-+			public void closeInternal(long ignored) {
-+			}
-+		});
-+
-+		return db.get();
+ #define BIND(W) CWorkload* this = (CWorkload*)W
+ #define WITH(C, M, ...) (C).vt->M((C).inner, ##__VA_ARGS__)
+ #define EXPORT extern __attribute__((visibility("default")))
+@@ -59,8 +67,38 @@ static void delay_callback(void* f, DelayParameter* param) {
+ 	free(param);
+ }
+ 
++static void delayed_database_access(FDBFuture* future, void* raw_param) {
++	DatabaseLifetimeParameter* param = (DatabaseLifetimeParameter*)raw_param;
++	FDBTransaction* transaction = NULL;
++	fdb_error_t error = fdb_database_create_transaction(param->database, &transaction);
++	if (error == 0) {
++		fdb_transaction_destroy(transaction);
 +	}
++	WITH(param->done, send, error == 0);
++	WITH(param->done, free);
++	fdb_future_destroy(future);
++	free(param);
++}
 +
-+	@Test
-+	public void asyncTransactionClose() {
-+		final AtomicBoolean transactionClosed = new AtomicBoolean(false);
-+
-+		final Database db = makeFakeDatabase(transactionClosed);
-+		final CompletableFuture<Void> someLongOperation = new CompletableFuture<>();
-+		final CompletableFuture<Void> runFuture = db.runAsync(t -> someLongOperation);
-+		runFuture.cancel(true);
-+		someLongOperation.complete(null);
-+
-+		assertTrue(transactionClosed.get());
++static void schedule_database_access(CWorkload* workload, FDBDatabase* database, FDBPromise done) {
++	DatabaseLifetimeParameter* param = malloc(sizeof(DatabaseLifetimeParameter));
++	param->database = database;
++	param->done = done;
++	FDBFuture* future = WITH(workload->context, delay, 1.0);
++	if (fdb_future_set_callback(future, delayed_database_access, param) != 0) {
++		fdb_future_destroy(future);
++		WITH(done, send, false);
++		WITH(done, free);
++		free(param);
 +	}
 +}
++
+ static void workload_setup(OpaqueWorkload* raw_workload, FDBDatabase* db, FDBPromise done) {
+ 	BIND(raw_workload);
++	if (strcmp(this->name, "DatabaseLifetime") == 0) {
++		schedule_database_access(this, db, done);
++		return;
++	}
+ 	printf("c_setup(%s_%d)\n", this->name, this->client_id);
+ 	FDBStringPair details[2] = {
+ 		{ .key = "Layer", .val = "C" },
+@@ -72,6 +110,10 @@ static void workload_setup(OpaqueWorkload* raw_workload, FDBDatabase* db, FDBPro
+ }
+ static void workload_start(OpaqueWorkload* raw_workload, FDBDatabase* db, FDBPromise done) {
+ 	BIND(raw_workload);
++	if (strcmp(this->name, "DatabaseLifetime") == 0) {
++		schedule_database_access(this, db, done);
++		return;
++	}
+ 	printf("c_start(%s_%d)\n", this->name, this->client_id);
+ 	FDBStringPair details[2] = {
+ 		{ .key = "Layer", .val = "C" },
+@@ -90,6 +132,10 @@ static void workload_start(OpaqueWorkload* raw_workload, FDBDatabase* db, FDBPro
+ }
+ static void workload_check(OpaqueWorkload* raw_workload, FDBDatabase* db, FDBPromise done) {
+ 	BIND(raw_workload);
++	if (strcmp(this->name, "DatabaseLifetime") == 0) {
++		schedule_database_access(this, db, done);
++		return;
++	}
+ 	printf("c_check(%s_%d)\n", this->name, this->client_id);
+ 	FDBStringPair details[2] = {
+ 		{ .key = "Layer", .val = "C" },
 ```
 
-**File**: `bindings/java/src/main/com/apple/foundationdb/FDBDatabase.java` (modified, +2/-2)
+**File**: `fdbserver/workloads/ExternalWorkload.cpp` (modified, +3/-1)
 ```diff
-@@ -102,8 +102,8 @@ public <T> CompletableFuture<T> runAsync(final Function<? super Transaction, ? e
- 					});
- 				}, e);
- 		}, e)
--		.thenApply(o -> returnValue.get())
--		.whenComplete((v, t) -> trRef.get().close());
-+		.whenComplete((v, t) -> trRef.get().close())
-+		.thenApply(o -> returnValue.get());
+@@ -20,6 +20,7 @@
+ 
+ #include "flow/ThreadHelper.h"
+ #include "flow/Platform.h"
++#include "flow/Coroutines.h"
+ #include "fdbclient/ThreadSafeTransaction.h"
+ #include "foundationdb/CppWorkload.h"
+ #include "fdbserver/tester/workloads.h"
+@@ -44,8 +45,9 @@ struct FDBPromiseImpl : FDBPromise {
  	}
+ };
  
- 	@Override
++// Keep the database alive until the external workload promise settles, even if its stage is cancelled.
+ template <class F, class T>
+-Future<Void> keepAlive(F until, T db) {
++Future<Void> keepAlive(F until, T db, Uncancellable = {}) {
+ 	try {
+ 		co_await until;
+ 	} catch (...) {
 ```
 
-**File**: `bindings/java/src/main/com/apple/foundationdb/FDBTransaction.java` (modified, +2/-2)
+**File**: `tests/CMakeLists.txt` (modified, +2/-0)
 ```diff
-@@ -738,11 +738,11 @@ public CompletableFuture<Transaction> onError(Throwable e) {
- 			CompletableFuture<Void> f = new FutureVoid(Transaction_onError(getPtr(), ((FDBException) e).getCode()),
- 					executor);
- 			final Transaction tr = transfer();
--			return f.thenApply(v -> tr).whenComplete((v, t) -> {
-+			return f.whenComplete((v, t) -> {
- 				if (t != null) {
- 					tr.close();
- 				}
--			});
-+			}).thenApply(v -> tr);
- 		} finally {
- 			pointerReadLock.unlock();
- 			if(!transactionOwner) {
+@@ -147,8 +147,10 @@ if(WITH_PYTHON)
+ 
+   if(NOT USE_UBSAN) # TODO re-enable in UBSAN after https://github.com/apple/foundationdb/issues/2410 is resolved
+     add_fdb_test(TEST_FILES SimpleExternalTest.txt)
++    add_fdb_test(TEST_FILES ExternalWorkloadDatabaseLifetime.txt)
+   else()
+     add_fdb_test(TEST_FILES SimpleExternalTest.txt IGNORE)
++    add_fdb_test(TEST_FILES ExternalWorkloadDatabaseLifetime.txt IGNORE)
+   endif()
+ 
+   add_fdb_test(TEST_FILES noSim/SlowTask.txt IGNORE)
 ```
 
-**File**: `bindings/java/src/main/com/apple/foundationdb/MappedRangeQuery.java` (modified, +3/-1)
+**File**: `tests/ExternalWorkloadDatabaseLifetime.txt` (added, +5/-0)
 ```diff
-@@ -89,7 +89,9 @@ public CompletableFuture<List<MappedKeyValue>> asList() {
- 			FutureMappedResults range =
- 			    tr.getMappedRange_internal(this.begin, this.end, this.mapper, this.rowLimit, 0,
- 			                               StreamingMode.EXACT.code(), 1, this.snapshot, this.reverse);
--			return range.thenApply(result -> result.get().values).whenComplete((result, e) -> range.close());
-+			CompletableFuture<List<MappedKeyValue>> future = range.thenApply(result -> result.get().values);
-+			future.whenComplete((result, e) -> range.close());
-+			return future;
- 		}
- 
- 		// If the streaming mode is not EXACT, simply collect the results of an
-```
-
-**File**: `bindings/java/src/main/com/apple/foundationdb/RangeQuery.java` (modified, +3/-2)
-```diff
-@@ -86,8 +86,9 @@ public CompletableFuture<List<KeyValue>> asList() {
- 
- 			FutureResults range = tr.getRange_internal(this.begin, this.end, this.rowLimit, 0,
- 			                                           StreamingMode.EXACT.code(), 1, this.snapshot, this.reverse);
--			return range.thenApply(result -> result.get().values)
--					.whenComplete((result, e) -> range.close());
-+			CompletableFuture<List<KeyValue>> future = range.thenApply(result -> result.get().values);
-+			future.whenComplete((result, e) -> range.close());
-+			return future;
- 		}
- 
- 		// If the streaming mode is not EXACT, simply collect the results of an
-```
-
-**File**: `bindings/java/src/tests.cmake` (modified, +1/-0)
-```diff
-@@ -34,6 +34,7 @@ set(JAVA_JUNIT_TESTS
-   src/junit/com/apple/foundationdb/tuple/TupleSerializationTest.java
-   src/junit/com/apple/foundationdb/RangeQueryTest.java
-   src/junit/com/apple/foundationdb/EventKeeperTest.java
-+  src/junit/com/apple/foundationdb/AsyncTransactionCloseTest.java
-   )
- 
- # Resources that are used in unit testing, but are not explicitly test files (JUnit rules, utility
+@@ -0,0 +1,5 @@
++testTitle=ExternalWorkloadDatabaseLifetime
++    testName=External
++    libraryName=c_workloads
++    workloadName=DatabaseLifetime
++    useCAPI=true
 ```
 
 ---
 
-### Incident Patch 2: `9dbb94c9` (2026-12-14)
-**Commit Message**: bindings/go: return an error when MoveTo leaves a partition for a shorter path (#14806)
+### Incident Patch 2: `cc79c5f3` (2026-12-15)
+**Commit Message**: Merge pull request #14709 from tclinkenbeard-oai/dev/tclinkenbeard/backup-log-continuity
 
-moveTo sliced newAbsolutePath to the length of the partition path without
-checking that the new path was at least that long. Moving a directory that
-lives inside a partition to a shorter absolute path, such as the root,
-panicked with "slice bounds out of range" instead of returning the
-"cannot move between partitions" error. If the caller's slice had spare
-capacity, the check compared elements past its length and then panicked
-when slicing the remainder.
+Share the continuous log scan for snapshot coverage
 
-Check the length before slicing, as the Java binding already does, and add
-a unit test for directorySubspace.MoveTo and directoryPartition.MoveTo.
-Build and run the directory package tests from CMake like the tuple tests.
-
-Co-authored-by: akhandagrwl-29 <[REDACTED_EMAIL]>
-
-**File**: `bindings/go/CMakeLists.txt` (modified, +2/-1)
+**File**: `fdbclient/BackupContainerFileSystem.cpp` (modified, +26/-69)
 ```diff
-@@ -6,6 +6,7 @@ set(SRCS
-   src/fdb/subspace/subspace.go
-   src/_stacktester/stacktester.go
-   src/fdb/directory/directory.go
-+  src/fdb/directory/directory_test.go
-   src/fdb/doc.go
-   src/fdb/transaction.go
-   src/fdb/directory/directory_layer.go
-@@ -145,7 +146,7 @@ add_dependencies(tuple_go fdb_go)
- build_go_package(LIBRARY NAME subspace_go PATH fdb/subspace)
- add_dependencies(subspace_go tuple_go)
- 
--build_go_package(LIBRARY NAME directory_go PATH fdb/directory)
-+build_go_package(LIBRARY NAME directory_go PATH fdb/directory INCLUDE_TEST)
- add_dependencies(directory_go tuple_go)
- 
- build_go_package(EXECUTABLE NAME fdb_go_tester PATH _stacktester)
-```
-
-**File**: `bindings/go/src/fdb/directory/directory.go` (modified, +1/-1)
-```diff
-@@ -168,7 +168,7 @@ func stringsEqual(a, b []string) bool {
- func moveTo(t fdb.Transactor, dl directoryLayer, path, newAbsolutePath []string) (DirectorySubspace, error) {
- 	partition_len := len(dl.path)
- 
--	if !stringsEqual(newAbsolutePath[:partition_len], dl.path) {
-+	if len(newAbsolutePath) < partition_len || !stringsEqual(newAbsolutePath[:partition_len], dl.path) {
- 		return nil, errors.New("cannot move between partitions")
+@@ -624,79 +624,30 @@ class BackupContainerFileSystemImpl {
+ 		}
  	}
  
+-	// Checks if list of sorted logfiles have the logs from snapshotBeginVersion to snapshotEndversion.
+-	// Which means the sorted log files(have beginVersion and endVersion) should cover
+-	// all the versions between snapshotBegingVersion and snapshotEndversion.
+-	// Note: logs should be pre-sorted according to version order.
+-	static bool hasContinuousLogsForSnapshot(const std::vector<LogFile>& logs,
+-	                                         Version snapshotBeginVersion,
+-	                                         Version snapshotEndVersion) {
+-		auto it = logs.begin();
+-
+-		// find the first mutation log file that covers snapshotBeginVersion
+-		while (it != logs.end()) {
+-			if (it->beginVersion <= snapshotBeginVersion && it->endVersion > snapshotBeginVersion)
+-				break;
+-			++it;
++	// Starting at the first file covering beginVersion, follow exactly adjacent unpartitioned logs.
++	// The input is sorted by version. Stop early once the exclusive end covers throughVersion.
++	static Version findContinuousLogEnd(const std::vector<LogFile>& logs,
++	                                    Version beginVersion,
++	                                    Version throughVersion = std::numeric_limits<Version>::max()) {
++		auto it = std::find_if(logs.begin(), logs.end(), [beginVersion](const LogFile& log) {
++			return log.beginVersion <= beginVersion && beginVersion < log.endVersion;
++		});
++		if (it == logs.end()) {
++			return invalidVersion;
+ 		}
+ 
+-		// no log find found covering snaphostBeginVersion, return false
+-		if (it == logs.end())
+-			return false;
+-
+-		// If current log entry(it), covers the entire snapshot, return true
+-		if (it->endVersion > snapshotEndVersion)
+-			return true;
+-
+-		// Iterate over the next logs, check if they are continuous and if
+-		// the log file is covering the snapshot.
+-		Version prevEnd = it->endVersion;
+-		++it;
+-
+-		while (it != logs.end()) {
+-			if (it->beginVersion == prevEnd &&
+-			    it->endVersion > snapshotEndVersion) // continuous logs until snapshot is covered
+-				return true;
+-			else if (it->beginVersion != prevEnd) // not continuous logs
+-				return false;
+-
+-			prevEnd = it->endVersion;
+-			++it;
+-		} // comes out if the logs are not found until snapshotEndVersion.
+-
+-		return prevEnd > snapshotEndVersion;
+-	}
+-
+-	// Find the continuous log end version starting from beginVersion in the
+-	// given list of sorted logfiles.
+-	// Note: logs should be pre-sorted according to version order.
+-	static Version findContinuousLogEnd(const std::vector<LogFile>& logs, Version beginVersion) {
+-		auto it = logs.begin();
+-
+-		// find the first mutation log file that covers beginVersion
+-		while (it != logs.end()) {
+-			if (it->beginVersion <= beginVersion && it->endVersion > beginVersion)
+-				break;
+-			++it;
++		Version end = it->endVersion;
++		for (++it; end <= throughVersion && it != logs.end() && it->beginVersion == end; ++it) {
++			end = it->endVersion;
+ 		}
++		return end;
++	}
+ 
+-		// no log find found covering beginVersion, return invalidVersion
+-		if (it == logs.end())
+-			return invalidVersion;
+-
+-		// Iterate over the next logs, check if they are continuous
+-		Version prevEnd = it->endVersion;
+-		++it;
+-
+-		while (it != logs.end()) {
+-			if (it->beginVersion != prevEnd) // not continuous logs
+-				return prevEnd;
+-
+-			prevEnd = it->endVersion;
+-			++it;
+-		} // out of logs.
+-
+-		return prevEnd;
++	static bool hasContinuousLogsForSnapshot(const std::vector<LogFile>& logs,
++	                                         Version snapshotBeginVersion,
++	                                         Version snapshotEndVersion) {
++		Version end = findContinuousLogEnd(logs, snapshotBeginVersion, snapshotEndVersion);
++		return end != invalidVersion && end > snapshotEndVersion;
+ 	}
+ 
+ 	// Read encryption metadata from JSON file
+@@ -2954,6 +2905,12 @@ TEST_CASE("/backup/logs_continuous") {
+ 	ASSERT(BackupContainerFileSystemImpl::findContinuousLogEnd(files, 401) == invalidVersion);
+ 	ASSERT(BackupContainerFileSystemImpl::findContinuousLogEnd(files, 450) == invalidVersion);
+ 
++	// [10, 100), [90, 130), [100, 200): the overlap breaks the chain starting at version 10.
++	files.insert(files.begin() + 1, { 90, 130, 10, "overlap", 100 });
++	ASSERT(BackupContainerFileSystemImpl::findContinuousLogEnd(files, 10) == 100);
++	ASSERT(BackupContainerFileSystemImpl::hasContinuousLogsForSnapshot(files, 10, 99));
++	ASSERT(!BackupContainerFileSystemImpl::hasContinuousLogsForSnapshot(files, 10, 100));
++
+ 	return Void();
+ }
+ 
 ```
 
-**File**: `bindings/go/src/fdb/directory/directory_test.go` (added, +62/-0)
+---
+
+### Incident Patch 3: `85746bc1` (2026-12-14)
+**Commit Message**: Remove the nested commit error test and restore the TLog fixture
+
+**File**: `fdbserver/tlog/TLogServer.cpp` (modified, +5/-74)
 ```diff
-@@ -0,0 +1,62 @@
-+/*
-+ * directory_test.go
-+ *
-+ * This source file is part of the FoundationDB open source project
-+ *
-+ * Copyright 2013-2026 Apple Inc. and the FoundationDB project authors
-+ *
-+ * Licensed under the Apache License, Version 2.0 (the "License");
-+ * you may not use this file except in compliance with the License.
-+ * You may obtain a copy of the License at
-+ *
-+ *     http://www.apache.org/licenses/LICENSE-2.0
-+ *
-+ * Unless required by applicable law or agreed to in writing, software
-+ * distributed under the License is distributed on an "AS IS" BASIS,
-+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+ * See the License for the specific language governing permissions and
-+ * limitations under the License.
-+ */
-+
-+// FoundationDB Go Directory Layer
-+
-+package directory
-+
-+import (
-+	"testing"
-+)
-+
-+// The partition check in moveTo happens before any database access, so these
-+// cases need no transactor.
-+func TestMoveToShorterPathThanPartition(t *testing.T) {
-+	// A slice with spare capacity whose hidden elements match the partition path.
-+	stale := []string{"org", "tenant"}[:1]
-+
-+	cases := []struct {
-+		name            string
-+		partitionPath   []string
-+		newAbsolutePath []string
-+	}{
-+		{"root", []string{"p"}, nil},
-+		{"empty", []string{"p"}, []string{}},
-+		{"shorter", []string{"org", "tenant"}, []string{"users"}},
-+		{"spare capacity", []string{"org", "tenant"}, stale},
-+	}
-+
-+	for _, c := range cases {
-+		dirPath := append(append([]string{}, c.partitionPath...), "child")
-+
-+		dirSubspace := directorySubspace{dl: directoryLayer{path: c.partitionPath}, path: dirPath}
-+		if _, err := dirSubspace.MoveTo(nil, c.newAbsolutePath); err == nil || err.Error() != "cannot move between partitions" {
-+			t.Errorf("%s: directorySubspace.MoveTo(%q) returned error %v, expected \"cannot move between partitions\"", c.name, c.newAbsolutePath, err)
-+		}
-+
-+		partition := directoryPartition{
-+			directoryLayer:       directoryLayer{path: dirPath},
-+			parentDirectoryLayer: directoryLayer{path: c.partitionPath},
-+		}
-+		if _, err := partition.MoveTo(nil, c.newAbsolutePath); err == nil || err.Error() != "cannot move between partitions" {
-+			t.Errorf("%s: directoryPartition.MoveTo(%q) returned error %v, expected \"cannot move between partitions\"", c.name, c.newAbsolutePath, err)
-+		}
-+	}
-+}
+@@ -4603,44 +4603,13 @@ class CommittedPeekTestKnobs : NonCopyable {
+ 	const double batchingInterval;
+ };
+ 
+-class FailingCommitDiskQueue final : public IDiskQueue {
+-public:
+-	Future<Void> commit() override {
+-		if (firstCommit.isSet()) {
+-			return io_error();
+-		}
+-		return firstCommit.getFuture();
+-	}
+-
+-	void finishFirstCommit() { firstCommit.send(Void()); }
+-
+-	Future<bool> initializeRecovery(location) override { UNREACHABLE(); }
+-	Future<Standalone<StringRef>> readNext(int) override { UNREACHABLE(); }
+-	location getNextReadLocation() const override { UNREACHABLE(); }
+-	location getNextPushLocation() const override { UNREACHABLE(); }
+-	Future<Standalone<StringRef>> read(location, location, CheckHashes) override { UNREACHABLE(); }
+-	location push(StringRef) override { UNREACHABLE(); }
+-	void pop(location) override { UNREACHABLE(); }
+-	int getCommitOverhead() const override { UNREACHABLE(); }
+-	StorageBytes getStorageBytes() const override { UNREACHABLE(); }
+-	Future<Void> getError() const override { UNREACHABLE(); }
+-	Future<Void> onClosed() const override { UNREACHABLE(); }
+-	void dispose() override { UNREACHABLE(); }
+-	void close() override { UNREACHABLE(); }
+-
+-private:
+-	Promise<Void> firstCommit;
+-};
+-
+ class CommittedPeekTestFixture : NonCopyable {
+ public:
+-	explicit CommittedPeekTestFixture(bool batchEmpty = true,
+-	                                  Version initialCommitted = 99,
+-	                                  IDiskQueue* diskQueue = nullptr)
++	explicit CommittedPeekTestFixture(bool batchEmpty = true, Version initialCommitted = 99)
+ 	  : knobs(batchEmpty), shared(deterministicRandom()->randomUniqueID(),
+ 	                              deterministicRandom()->randomUniqueID(),
+ 	                              nullptr,
+-	                              diskQueue,
++	                              nullptr,
+ 	                              makeReference<AsyncVar<ServerDBInfo>>(ServerDBInfo()),
+ 	                              makeReference<AsyncVar<bool>>(false),
+ 	                              makeReference<AsyncVar<bool>>(false),
+@@ -4670,41 +4639,9 @@ class CommittedPeekTestFixture : NonCopyable {
+ 	}
+ 
+ 	~CommittedPeekTestFixture() {
+-		// Prevent LogData's persistent-state removal from dereferencing the absent key-value store.
+-		if (shared.terminated.canBeSet()) {
+-			shared.terminated.send(Void());
+-		}
+-	}
+-
+-	Future<Void> testCommitQueueTermination(FailingCommitDiskQueue& diskQueue) {
+-		shared.id_data[logData->logId] = logData;
+-		Future<Void> actors = actorCollection(shared.sharedActors.getFuture());
+-		// Signal termination inline as tLog does, but keep the owner alive to observe both coroutines safely.
+-		Future<Void> shutdown = trigger([this] { shared.terminated.send(Void()); }, ready(actors));
+-
+-		logData->version.set(101);
+-		Future<Void> first = doQueueCommit(&shared, logData, {});
+-		shared.sharedActors.send(first);
+-		logData->version.set(102);
+-		Future<Void> commits = commitQueue(&shared);
+-		shared.sharedActors.send(commits);
+-
+-		// A buggified delay can defer the second commit's wait for the first one.
+-		while (shared.queueCommitEnd.numWaiting() == 0) {
+-			co_await delay(0.01);
+-		}
+-		diskQueue.finishFirstCommit();
+-		co_await shutdown;
+-		co_await ready(first);
+-		co_await ready(commits);
+-
+-		ASSERT(actors.isError());
+-		ASSERT_EQ(actors.getError().code(), error_code_io_error);
+-		ASSERT(first.isError());
+-		ASSERT_EQ(first.getError().code(), error_code_actor_cancelled);
+-		ASSERT(commits.isError());
+-		ASSERT_EQ(commits.getError().code(), error_code_actor_cancelled);
+-		ASSERT_EQ(logData->version.numWaiting(), 0);
++		// This fixture only exercises in-memory peeks and duplicate commits. Termination prevents
++		// LogData's normal persistent-state removal from dereferencing the absent disk stores.
++		shared.terminated.send(Void());
+ 	}
+ 
+ 	static Tag cdcTag() { return Tag(tagLocalityCDC, 0); }
+@@ -4764,12 +4701,6 @@ class CommittedPeekTestFixture : NonCopyable {
+ 	Reference<LogData> logData;
+ };
+ 
+-TEST_CASE("/fdbserver/tlogserver/CommitQueueStopsOnNestedCommitError") {
+-	FailingCommitDiskQueue diskQueue;
+-	CommittedPeekTestFixture fixture(true, 99, &diskQueue);
+-	co_await timeoutError(fixture.testCommitQueueTermination(diskQueue), 15.0);
+-}
+-
+ Future<Void> testCommittedPeekProgress(bool speculative) {
+ 	CommittedPeekTestFixture fixture;
+ 	if (speculative) {
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #14806** (2026-12-14): bindings/go: return an error when MoveTo leaves a partition for a shorter path (@akhandagrwl-29)
-- **PR #14788** (2026-12-11): fdb-k8s-monitor: fix races in tests of restore and monitor (@ploxiln)
-- **PR #14779** (2026-12-11): Redwood waits for in-flight operations  (@jmslocum16)
-- **PR #14775** (2026-12-11): [release-7.4] Point README build badge at foundationdb-nightly-cluster-tests CodeBuild project (#14769) (@shreechaturvedi)
-- **PR #14774** (2026-12-10): [release-8.0] Point README build badge at foundationdb-nightly-cluster-tests CodeBuild project (#14769) (@shreechaturvedi)
-- **PR #14770** (2026-12-09): [release-8.0] Rename fdbctl to fdbgrpc (@brownleej)
+- **PR #14847** (2026-12-16): [release-7.4] Notify FDB storage reviewers on storage-related PRs (@spraza)
+- **PR #14846** (2026-12-16): [release-8.0] Notify FDB storage reviewers on storage-related PRs (@spraza)
+- **PR #14845** (closed): [TEMP_WILL_BE_CLOSED][DO_NOT_MERGE] Test Storage PR 7 (@spraza)
+- **PR #14844** (closed): [TEMP_WILL_BE_CLOSED][DO_NOT_MERGE] Test Storage PR 6 (@spraza)
+- **PR #14843** (closed): [TEMP_WILL_BE_CLOSED][DO_NOT_MERGE] Test Storage PR 5 (@spraza)
+- **PR #14842** (closed): [TEMP_WILL_BE_CLOSED][DO_NOT_MERGE] Test Storage PR 4 (@spraza)
 
 ---
 
@@ -2299,65 +2377,60 @@ Co-authored-by: akhandagrwl-29 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. bindings/java: Protect Transaction.close in Database.runAsync from cancellation
+## X. external workload database lifetime
 
 **RULE**:
-When implementing operations in `bindings/java/src/junit/com/apple/foundationdb/AsyncTransactionCloseTest.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in apple/foundationdb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `bindings/c/test/workloads/CWorkload.c`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in apple/foundationdb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `444d9e00`: bindings/java: Protect Transaction.close in Database.runAsync from cancellation. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `edeeeb8e`: external workload database lifetime. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `bindings/java/src/junit/com/apple/foundationdb/AsyncTransactionCloseTest.java`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `bindings/c/test/workloads/CWorkload.c`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-/*
- * AsyncTransactionCloseTest.java
- *
- * This source file is part of the FoundationDB open source project
- *
- * Copyright 2013-2026 Apple Inc. and the FoundationDB project authors
- *
- * Licensed under the Apache License, Version 2.0 (the "License");
- * you may not use this file except in compliance with the License.
- * You may obtain a copy of the License at
- *
- *     http://www.apache.org/licenses/LICENSE-2.0
- *
- * Unless required by applicable law or agreed to in writing, software
- * distributed under the License is distributed on an "AS IS" BASIS,
- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language governing permissions and
- * limitations under the License.
- */
-package com.apple.foundationdb;
+typedef void (*FDBCallback)(FDBFuture* future, void* callback_parameter);
+typedef struct FDB_transaction FDBTransaction;
+fdb_error_t fdb_future_set_callback(FDBFuture* future, FDBCallback callback, void* callback_parameter);
+void fdb_future_destroy(FDBFuture* future);
+fdb_error_t fdb_database_create_transaction(FDBDatabase* database, FDBTransaction** out_transaction);
+void fdb_transaction_destroy(FDBTransaction* transaction);
+typedef struct DatabaseLifetimeParameter {
+	FDBDatabase* database;
+	FDBPromise done;
+} DatabaseLifetimeParameter;
 
-import static org.junit.jupiter.api.Assertions.assertTrue;
+static void delayed_database_access(FDBFuture* future, void* raw_param) {
+	DatabaseLifetimeParameter* param = (DatabaseLifetimeParameter*)raw_param;
+	FDBTransaction* transaction = NULL;
+	fdb_error_t error = fdb_database_create_transaction(param->database, &transaction);
+	if (error == 0) {
+		fdb_transaction_destroy(transaction);
+	}
+	WITH(param->done, send, error == 0);
+	WITH(param->done, free);
+	fdb_future_destroy(future);
+	free(param);
+}
 
-import java.util.List;
-import java.util.concurrent.CompletableFuture;
-import java.util.concurrent.Executor;
-import java.util.concurrent.atomic.AtomicBoolean;
-import java.util.concurrent.atomic.AtomicReference;
-
-import org.junit.jupiter.api.Test;
-
-/**
- * Tests that transactions opened by `Database#runAsync` are always closed.
- *
- * These tests do _not_ require a
+static void schedule_database_access(CWorkload* workload, FDBDatabase* database, FDBPromise done) {
+	DatabaseLifetimeParameter* param = malloc(sizeof(DatabaseLifetimeParameter));
+	param->database = database;
+	par
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+// #include "foundationdb/fdb_c.h"
+typedef void (*FDBCallback)(FDBFuture* f, void* callback_parameter);
+fdb_error_t fdb_future_set_callback(FDBFuture* f, FDBCallback callback, void* callback_parameter);
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `444d9e00` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `edeeeb8e` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

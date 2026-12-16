@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-16T10:21:57.244Z",
+  "last_updated": "2026-12-16T10:43:30.416Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -4371,14 +4371,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-watchexec-watchexec",
-      "content_hash": "d900da339c705babae2a1665732cbd1255514b6a812a354c1ee9e48bca56f76f",
-      "verified_at": "2026-12-13T10:48:33.850Z",
+      "content_hash": "e33883f7d1b2b08312a15d6ce95732d81c192aa1acc002ad91e7ba4b27ba59d9",
+      "verified_at": "2026-12-16T10:43:17.911Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-13T10:48:33.850Z"
+      "last_updated": "2026-12-16T10:43:17.911Z"
     },
     "streetwriters/notesnook": {
       "repository": "streetwriters/notesnook",
@@ -7581,14 +7581,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-apple-foundationdb",
-      "content_hash": "d287c24f1067eb6cc80082281e2aaf0b96081d14ae7d46c96ad2bb584f9fc55d",
-      "verified_at": "2026-12-15T04:41:58.944Z",
+      "content_hash": "c299a260be44a8105eb55ae3e35d5ba02cce63ee416b207deab45706aeda82b1",
+      "verified_at": "2026-12-16T10:43:30.415Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-15T04:41:58.944Z"
+      "last_updated": "2026-12-16T10:43:30.415Z"
     },
     "kucherenko/jscpd": {
       "repository": "kucherenko/jscpd",
@@ -9501,14 +9501,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-envoyproxy-envoy",
-      "content_hash": "d648fdcaf87b4bae882214cc4072e9a3ed731b6187f779c45f4e0d4a7830c0a2",
-      "verified_at": "2026-12-15T06:59:50.739Z",
+      "content_hash": "6bd342b4632463497c5a54c9babd1ea6bbc6858b79dae55efd97f09ee7080401",
+      "verified_at": "2026-12-16T10:43:26.111Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-15T06:59:50.739Z"
+      "last_updated": "2026-12-16T10:43:26.111Z"
     },
     "tursodatabase/turso": {
       "repository": "tursodatabase/turso",
@@ -15426,14 +15426,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-react-react-native",
-      "content_hash": "5b51bd9ad7742a23c11a52538f9dec2f0cd7de99f95610ac54cbf10159dead78",
-      "verified_at": "2026-12-13T06:46:47.635Z",
+      "content_hash": "29bc4b5a073ea7c9303b8dd4a9936312f363ddf7eb4c8df722e3318b5b96fc4e",
+      "verified_at": "2026-12-16T10:43:23.028Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-13T06:46:47.635Z"
+      "last_updated": "2026-12-16T10:43:23.028Z"
     },
     "faker-js/faker": {
       "repository": "faker-js/faker",

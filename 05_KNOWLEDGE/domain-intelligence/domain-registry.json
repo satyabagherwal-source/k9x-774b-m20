@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-16T10:22:46.558Z",
-  "total_records": 4204,
+  "last_updated": "2026-12-16T10:44:11.008Z",
+  "total_records": 4205,
   "domains": {
     "A": {
       "total": 45,
@@ -2375,7 +2375,7 @@
       ]
     },
     "H": {
-      "total": 1125,
+      "total": 1126,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -3501,7 +3501,8 @@
         "DOM-H-58865099",
         "domain_intelligence-technical-construction-intelligence-hf-fishaudio-realtime1-mini-thinker-learning",
         "domain_intelligence-technical-construction-intelligence-hf-ista-daslab-deepseek-v4-1-flash-1017-gsq-",
-        "DOM-H-69DFFD81"
+        "DOM-H-69DFFD81",
+        "DOM-H-A096FC65"
       ]
     },
     "I": {
@@ -11153,8 +11154,8 @@
       "title": "Technical Construction Intelligence: react/react-native Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-react-react-native-technical-construction-intelligence-react-react-native-core-i.md",
       "repository": "react/react-native",
-      "content_hash": "56d269a47b30eb5b207e6dc4a50da566a95c69c075ca9e52ce7067d9a76fa90b",
-      "created_at": "2026-12-13T06:46:48.232Z"
+      "content_hash": "41cacf4667d8a8719058bcd4bd4b5d23219e39a46f8408c27df635429eec2a99",
+      "created_at": "2026-12-16T10:43:23.646Z"
     },
     "domain_intelligence-architecture-intelligence-mixelpixx-kicad-mcp-server-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-mixelpixx-kicad-mcp-server-learnings-core-invariants",
@@ -12656,8 +12657,8 @@
       "title": "Technical Construction Intelligence: envoyproxy/envoy Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-envoyproxy-envoy-technical-construction-intelligence-envoyproxy-envoy-core-invar.md",
       "repository": "envoyproxy/envoy",
-      "content_hash": "87ca02b42af2ed705e7506beeec15aff067bc8fa6881ebcb279abb37cb2355d9",
-      "created_at": "2026-12-15T06:59:51.468Z"
+      "content_hash": "e2cbc682414deb5e57fc01c93cb8d9fd9355897b72cedd465254f7f2cd08ac70",
+      "created_at": "2026-12-16T10:43:26.717Z"
     },
     "domain_intelligence-technical-construction-intelligence-langchain4j-langchain4j-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-langchain4j-langchain4j-core-invariants",
@@ -12776,8 +12777,8 @@
       "title": "Technical Construction Intelligence: envoyproxy-envoy-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-envoyproxy-envoy-learnings-technical-construction-intelligence-envoyproxy-envoy-.md",
       "repository": "envoyproxy-envoy-learnings",
-      "content_hash": "08ea727292e7ef12d2a3e25185677110b5754d71f6b5319e5dcb0ac46a90d751",
-      "created_at": "2026-12-15T07:00:01.128Z"
+      "content_hash": "4e1a8b4da29e4a94db19c3477d0d3a33bf23dfcdad91fce38fe76d8ad3ff432e",
+      "created_at": "2026-12-16T10:44:11.008Z"
     },
     "domain_intelligence-research-knowledge-intelligence-google-bert-bert-base-uncased-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-google-bert-bert-base-uncased-core-invariants",
@@ -18228,8 +18229,8 @@
       "title": "Quality & Verification Intelligence: apple/foundationdb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-apple-foundationdb-quality-verification-intelligence-apple-foundationdb-core-inv.md",
       "repository": "apple/foundationdb",
-      "content_hash": "1f99a32905d81f3a52bcbb16e5f69f882b64cd32c85b8ee38fc41bdf3b1b6bf0",
-      "created_at": "2026-12-15T04:41:59.605Z"
+      "content_hash": "ef58208af4d2cfd7f147863136acfb32a4983d75aa0fc9f827db8c4e8bf1d6ea",
+      "created_at": "2026-12-16T10:43:31.031Z"
     },
     "DOM-F-0C4992D6": {
       "record_id": "DOM-F-0C4992D6",
@@ -28280,8 +28281,8 @@
       "title": "Technical Construction Intelligence: react-react-native-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-react-react-native-learnings-technical-construction-intelligence-react-react-nat.md",
       "repository": "react-react-native-learnings",
-      "content_hash": "4c6dcc2894f907eec6cddf17e43f61275814ecb65b265d83c5fcac5ccf5c2584",
-      "created_at": "2026-12-13T06:47:21.726Z"
+      "content_hash": "a4a3606ca45b04c1790132d3e45807b89565913852e3111507657d7bff5b2e09",
+      "created_at": "2026-12-16T10:44:08.406Z"
     },
     "domain_intelligence-quality-verification-intelligence-mswjs-msw-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-mswjs-msw-core-invariants",
@@ -39727,8 +39728,8 @@
       "title": "Architecture Intelligence: watchexec/watchexec Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-watchexec-watchexec-architecture-intelligence-watchexec-watchexec-core-invariant.md",
       "repository": "watchexec/watchexec",
-      "content_hash": "4bb7dcea7d6f10dd5aee9f92170b2c12a63215b70a956029a605dadf627692ca",
-      "created_at": "2026-12-13T10:48:34.588Z"
+      "content_hash": "97418a8dda035882fda1f9d6ce6f9e97821515a8d0402601721832d7af9ac99b",
+      "created_at": "2026-12-16T10:43:18.524Z"
     },
     "domain_intelligence-architecture-intelligence-watchexec-watchexec-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-watchexec-watchexec-learnings-core-invariants",
@@ -39736,8 +39737,8 @@
       "title": "Architecture Intelligence: watchexec-watchexec-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-watchexec-watchexec-learnings-architecture-intelligence-watchexec-watchexec-lear.md",
       "repository": "watchexec-watchexec-learnings",
-      "content_hash": "2e3f0c1e0a5315ed4a32064a6f4757aaf00766ff4f5a633afca99f704074e2e2",
-      "created_at": "2026-12-13T10:48:46.694Z"
+      "content_hash": "831aba6509a0dff82468061336545f72d780f07aaedd5b5c356fd1b7940f4e9d",
+      "created_at": "2026-12-16T10:43:35.261Z"
     },
     "domain_intelligence-content-information-intelligence-fabio-rovai-open-ontologies-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-fabio-rovai-open-ontologies-core-invariants",
@@ -74864,6 +74865,54 @@
       "confidence": 0.75,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-16T10:22:44.515Z"
+    },
+    "DOM-H-A096FC65": {
+      "record_id": "DOM-H-A096FC65",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "H",
+          "id": "technical_construction",
+          "name": "Technical Construction Intelligence"
+        },
+        {
+          "letter": "K",
+          "id": "quality_verification",
+          "name": "Quality & Verification Intelligence"
+        }
+      ],
+      "title": "Move Fantom test cleanup into suite hooks",
+      "content": "When implementing operations in `packages/react-native/Libraries/Animated/__tests__/AnimatedBackend-itest.js`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in react/react-native. All inputs crossing module boundaries must be explicitly verified before state persistence.",
+      "content_hash": "29487153485c87b6b91c5115aebc1da939bf093a38feaed384b4503ac1d4a1d4",
+      "summary": "Prevents defects observed in production commit `cfafcca7`: Move Fantom test cleanup into suite hooks. Unvalidated execution paths cause runt -> When implementing operations in `packages/react-native/Libraries/Animated/__tests__/AnimatedBackend-itest.js`, engineers MUST enforce rigoro",
+      "provenance": {
+        "source_uri": "project://react-react-native/react-react-native-learnings.md",
+        "source_version": "cfafcca7",
+        "observed_at": "2026-12-16T10:43:21.443Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (react-react-native)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of react-react-native"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "H",
+          "K"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.66,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-16T10:44:03.713Z"
     }
   }
 }

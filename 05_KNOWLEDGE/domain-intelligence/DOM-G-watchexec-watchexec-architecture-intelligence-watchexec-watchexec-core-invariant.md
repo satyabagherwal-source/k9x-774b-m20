@@ -4,24 +4,24 @@
 {
   "source_repository": "watchexec/watchexec",
   "source_url": "https://github.com/watchexec/watchexec",
-  "source_version": "00120467",
+  "source_version": "779c9f69",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-13T10:48:34.215Z",
+  "timestamp": "2026-12-16T10:43:18.242Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-watchexec-watchexec",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [watchexec/watchexec](https://github.com/watchexec/watchexec) (Revision: `00120467`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-13T10:48:34.215Z`  
+> **Provenance**: Harvested from [watchexec/watchexec](https://github.com/watchexec/watchexec) (Revision: `779c9f69`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-16T10:43:18.242Z`  
 > **Learning ID**: `learn-github-watchexec-watchexec`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 69%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 61%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from watchexec/watchexec:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/watchexec-watchexec-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/watchexec/watchexec](https://github.com/watchexec/watchexec))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-13T10:48:32.674Z  
+> **Harvest Timestamp**: 2026-12-16T10:43:16.154Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Executes commands in response to file modifications
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 7480 stars
+- **Stars / Engagement**: 7415 stars
 
 ---
 
@@ -1175,206 +1175,259 @@ impl GitInfo {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `00120467` (2026-12-13)
-**Commit Message**: release (#1215)
+### Incident Patch 1: `779c9f69` (2026-12-15)
+**Commit Message**: fix(events): convert stopped and continued Unix statuses (#1219)
 
-**File**: `CITATION.cff` (modified, +1/-1)
+**File**: `crates/events/CHANGELOG.md` (modified, +1/-0)
 ```diff
-@@ -4,7 +4,7 @@ message: |
- title: "Watchexec: a tool to react to filesystem changes, and a crate ecosystem to power it"
+@@ -1,6 +1,7 @@
+ # Changelog
  
- version: "2.9.1"
--date-released: 2026-12-10
-+date-released: 2026-12-12
- 
- repository-code: https://github.com/watchexec/watchexec
- license: Apache-2.0
+ ## Next (YYYY-MM-DD)
++- Fix Unix process-status conversion for stopped and continued processes.
+ ## v6.1.4 (2026-12-09)
+ ## v6.1.3 (2026-10-02)
+ ## v6.1.2 (2026-08-24)
 ```
 
-**File**: `Cargo.lock` (modified, +41/-32)
+**File**: `crates/events/src/process.rs` (modified, +46/-2)
 ```diff
-@@ -340,9 +340,9 @@ dependencies = [
- 
- [[package]]
- name = "cc"
--version = "1.13.0"
-+version = "1.14.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "53b4e5299ae8fd0d9e848f3efafd5b4feed729b8c731df9d62375cb1efdc3f4e"
-+checksum = "e2c83b047f9bcb5587644e37662f4d130495e397921920a78a9f7508bb9f9fc9"
- dependencies = [
-  "find-msvc-tools",
-  "shlex",
-@@ -373,9 +373,9 @@ dependencies = [
- 
- [[package]]
- name = "chrono"
--version = "0.4.45"
-+version = "0.4.46"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "1aa79e62e7697b8e29b513a68abacf485adcd1fe8284a4316c5ae868e6633327"
-+checksum = "5431821880927e54cba8ee9780c01a498b96e7ae3e8fc9916bdd85c073c1e8cb"
- dependencies = [
-  "iana-time-zone",
-  "js-sys",
-@@ -809,9 +809,9 @@ checksum = "da7c62ceae207dd37ea5b845da6a0696c799f85e97da1ab5b7910be3c1c80223"
- 
- [[package]]
- name = "find-msvc-tools"
--version = "0.1.17"
-+version = "0.1.18"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "f35b0b9b788e7109a8eb0607f5c8a13495edee3ef8e246f60f0664a7cd25b277"
-+checksum = "4bdf85a5bc8b49a7a104626cda0d7687a65acf630529b5486b88f92a0d1160c1"
- 
- [[package]]
- name = "flate2"
-@@ -972,9 +972,9 @@ dependencies = [
- 
- [[package]]
- name = "gimli"
--version = "0.34.0"
-+version = "0.34.1"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "1033caf0b349c518623b5396bfb2cf0bddf44f0306d543a250e5743297aafd10"
-+checksum = "2b83c778dfa203a4d6e56e6669997027f9ff599f84068cb77b1384f4f2a6628b"
- 
- [[package]]
- name = "gix-actor"
-@@ -1565,9 +1565,9 @@ dependencies = [
- 
- [[package]]
- name = "indexmap"
--version = "2.14.2"
-+version = "2.15.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "cc4e190f5d26ca7051642629da2c52fc03bde85a03197c99408dcd291734c855"
-+checksum = "79f7d9f3c5adb32b20c91a75e49ba642d67cf8a0c3df7432e685f2bfefa14b78"
- dependencies = [
-  "equivalent",
-  "hashbrown 0.17.2",
-@@ -2016,9 +2016,9 @@ dependencies = [
- 
- [[package]]
- name = "mio"
--version = "1.2.5"
-+version = "1.2.6"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "20521a903f02b0a573cd6840e9d0a5a0cc043d361fe924092cd70f8556cc9c4a"
-+checksum = "2cdc282e00476816b4c0672d24e3cbf09caf9fef4916d8910fd9ffcefaebdc0b"
- dependencies = [
-  "libc",
-  "log",
-@@ -2980,9 +2980,9 @@ dependencies = [
- 
- [[package]]
- name = "siphasher"
--version = "1.0.4"
-+version = "1.0.5"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "33f4fe9184a62d842c9ef383018f3306d8ba224fd9d836f56d7288308847c256"
-+checksum = "54b968a05db2b6e4775083dace666558c5ebb5fce602385006c48dfe8d68454e"
- 
- [[package]]
- name = "slab"
-@@ -3020,9 +3020,9 @@ dependencies = [
- 
- [[package]]
- name = "socket2"
--version = "0.6.5"
-+version = "0.6.7"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "c3d1e2c7f27f8d4cb10542a02c49005dbd6e93095799d6f3be745fae9f8fedd4"
-+checksum = "6c82ecb6d3ec0fdcb95f7888314ae961077031c05fb6977ed0f27dab5433f17b"
- dependencies = [
-  "libc",
-  "windows-sys 0.61.2",
-@@ -3256,9 +3256,9 @@ checksum = "fd3ca314f692efd6c868f8408f53fe444634a845f96c028b97d35f6a1f79f0ee"
- 
- [[package]]
- name = "tokio"
--version = "1.54.1"
-+version = "1.54.2"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "b52fd3255258d26fac7264ab5a76b53c13367136dc011d3d6ad4f8ed070396a3"
-+checksum = "f7702d3d4e86c25d85d951165f46c3ca888d603a63ed730268bec62f60d67312"
- dependencies = [
-  "bytes",
-  "libc",
-@@ -3348,9 +3348,9 @@ checksum = "009dbb7700f11c55ef83aebbe4c0e9cf1f1ac0844bd8d6f00dc38f302026e13a"
- 
- [[package]]
- name = "tonic"
--version = "0.14.9"
-+version = "0.14.10"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "e2cdfc673aabd30fe8fee92e65837b644c37c5d47f0f97ae6d5e0f1237d15e1b"
-+checksum = "4afa42e3e9b8699a6306ba7dc44fb6f276300b0e1ea1a53f6e7a1571575c7673"
- dependencies = [
-  "async-trait",
-  "axum",
-@@ -3378,9 +3378,9 @@ dependencies = [
- 
- [[package]]
- name = "tonic-prost"
--version = "0.14.9"
-+version = "0.14.10"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "eba464054e2226f182a34489b8b079bf4c6e3e7ab5fd7fc30e024f24aa92a484"
-+checksum = "661635665bad9a3fe07d971e82b445144a7821a2e30658a8ba42ac16a7018179"
- dependencies = [
-  "bytes",
-  "prost",
-@@ -3445,22 +3445,21 @@ dependencies = [
- 
- [[package]]
- name = "tracing-attributes"
--version = "0.1.31"
-+version = "0.1.32"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "7490cfa5ec963746568740651ac6781f701c9c5ea257c58e057f3ba8cf69e8da"
-+checksum = "a1bf18edb3c3149ac77584ae2b04ad490ff938f9acf35a61296cf105509fef64"
- dependencies = [
-  "proc-macro2",
-  "quote",
-- "syn 2.0.119",
-+ "syn 3.0.10",
- ]
- 
- [[package]]
- name = "tracing-core"
--version = "0.1.36"
-+version = "0.1.37"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "db97caf9d906fbde555dd62fa95ddba9eecfd14cb388e4f491a66d74cd5fb79a"
-+checksum = "3
+@@ -60,11 +60,11 @@ impl From<ExitStatus> for ProcessEnd {
+ 			(Some(code), None, _) => {
+ 				NonZeroI64::try_from(i64::from(code)).map_or(Self::Success, Self::ExitError)
+ 			}
+-			(None, Some(_), Some(stopsig)) => {
++			(None, _, Some(stopsig)) => {
+ 				NonZeroI32::try_from(stopsig).map_or(Self::Success, Self::ExitStop)
+ 			}
+ 			#[cfg(not(target_os = "vxworks"))]
+-			(None, Some(_), _) if es.continued() => Self::Continued,
++			(None, _, _) if es.continued() => Self::Continued,
+ 			(None, Some(signal), _) => Self::ExitSignal(signal.into()),
+ 			(None, None, _) => Self::Success,
+ 		}
+@@ -135,3 +135,47 @@ impl ProcessEnd {
+ 		unimplemented!()
+ 	}
+ }
++
++#[cfg(all(test, target_os = "linux"))]
++mod tests {
++	use super::*;
++	use std::os::unix::process::ExitStatusExt;
++
++	#[test]
++	fn converts_stopped_status() {
++		let status = ExitStatus::from_raw((19 << 8) | 0x7f);
++		assert_eq!(status.code(), None);
++		assert_eq!(status.signal(), None);
++		assert_eq!(status.stopped_signal(), Some(19));
++		assert_eq!(
++			ProcessEnd::from(status),
++			ProcessEnd::ExitStop(NonZeroI32::new(19).unwrap())
++		);
++	}
++
++	#[test]
++	fn converts_continued_status() {
++		let status = ExitStatus::from_raw(0xffff);
++		assert_eq!(status.code(), None);
++		assert_eq!(status.signal(), None);
++		assert_eq!(status.stopped_signal(), None);
++		assert!(status.continued());
++		assert_eq!(ProcessEnd::from(status), ProcessEnd::Continued);
++	}
++
++	#[test]
++	fn converts_terminated_status() {
++		assert_eq!(
++			ProcessEnd::from(ExitStatus::from_raw(0)),
++			ProcessEnd::Success
++		);
++		assert_eq!(
++			ProcessEnd::from(ExitStatus::from_raw(7 << 8)),
++			ProcessEnd::ExitError(NonZeroI64::new(7).unwrap())
++		);
++		assert_eq!(
++			ProcessEnd::from(ExitStatus::from_raw(15)),
++			ProcessEnd::ExitSignal(15.into())
++		);
++	}
++}
 ```
 
 ---
 
-### Incident Patch 2: `d028f8e9` (2026-12-12)
-**Commit Message**: release: update CLI metadata
+### Incident Patch 2: `f739af0a` (2026-12-15)
+**Commit Message**: fix(lib): ignore kindless path events in environment summaries (#1220)
 
-**File**: `CITATION.cff` (modified, +1/-1)
+**File**: `crates/lib/CHANGELOG.md` (modified, +1/-0)
 ```diff
-@@ -4,7 +4,7 @@ message: |
- title: "Watchexec: a tool to react to filesystem changes, and a crate ecosystem to power it"
+@@ -1,6 +1,7 @@
+ # Changelog
  
- version: "2.9.1"
--date-released: 2026-12-10
-+date-released: 2026-12-12
+ ## Next (YYYY-MM-DD)
++- Fix: ignore path events without a file event kind when reporting environment variables.
+ ## v8.5.0 (2026-12-09)
+ - Add `Config::on_initial_paths` to collect existing paths once, before the first filesystem readiness notification, using the watcher setup traversal.
+ - Fix: keep stdin in raw mode until the keyboard reader leaves `read`, so shutdown does not hang on macOS ([#1152](https://github.com/watchexec/watchexec/issues/1152))
+```
+
+**File**: `crates/lib/src/paths.rs` (modified, +6/-1)
+```diff
+@@ -93,7 +93,12 @@ pub fn summarise_events_to_env<'events>(
+ 			.unzip();
+ 		tracing::trace!(?paths, ?trunks, "event paths");
  
- repository-code: https://github.com/watchexec/watchexec
- license: Apache-2.0
+-		if paths.is_empty() {
++		if paths.is_empty()
++			|| !event
++				.tags
++				.iter()
++				.any(|t| matches!(t, Tag::FileEventKind(_)))
++		{
+ 			continue;
+ 		}
+ 
+```
+
+**File**: `crates/lib/tests/env_reporting.rs` (modified, +30/-0)
+```diff
+@@ -299,6 +299,36 @@ fn mixed_non_paths_events() {
+ 	);
+ }
+ 
++fn kindless_event(path: &str) -> Event {
++	Event {
++		tags: vec![Tag::Path {
++			path: ospath(path).into(),
++			file_type: None,
++		}],
++		metadata: Default::default(),
++	}
++}
++
++#[test]
++fn kindless_paths_only() {
++	let events = vec![kindless_event("other/b.txt")];
++	assert_eq!(summarise_events_to_env(&events), HashMap::new());
++}
++
++#[test]
++fn kindless_paths_mixed_with_created() {
++	let events = vec![
++		event("work/a.txt", FileEventKind::Create(CreateKind::File)),
++		kindless_event("other/b.txt"),
++	];
++	let expected = HashMap::from([
++		("CREATED", OsString::from("a.txt")),
++		("COMMON", ospath("work")),
++	]);
++	assert_eq!(summarise_events_to_env(&events[..1]), expected);
++	assert_eq!(summarise_events_to_env(&events), expected);
++}
++
+ #[test]
+ fn only_non_paths_events() {
+ 	let events = vec![
+```
+
+---
+
+### Incident Patch 3: `156e4e82` (2026-12-14)
+**Commit Message**: fix(events): convert stopped and continued Unix statuses
+
+ExitStatusExt::signal() only reports a terminating signal, so the
+ExitStop and Continued arms, which required it, never matched and both
+statuses were converted to Success.
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `crates/events/CHANGELOG.md` (modified, +1/-0)
+```diff
+@@ -1,6 +1,7 @@
+ # Changelog
+ 
+ ## Next (YYYY-MM-DD)
++- Fix Unix process-status conversion for stopped and continued processes.
+ ## v6.1.4 (2026-12-09)
+ ## v6.1.3 (2026-10-02)
+ ## v6.1.2 (2026-08-24)
+```
+
+**File**: `crates/events/src/process.rs` (modified, +46/-2)
+```diff
+@@ -60,11 +60,11 @@ impl From<ExitStatus> for ProcessEnd {
+ 			(Some(code), None, _) => {
+ 				NonZeroI64::try_from(i64::from(code)).map_or(Self::Success, Self::ExitError)
+ 			}
+-			(None, Some(_), Some(stopsig)) => {
++			(None, _, Some(stopsig)) => {
+ 				NonZeroI32::try_from(stopsig).map_or(Self::Success, Self::ExitStop)
+ 			}
+ 			#[cfg(not(target_os = "vxworks"))]
+-			(None, Some(_), _) if es.continued() => Self::Continued,
++			(None, _, _) if es.continued() => Self::Continued,
+ 			(None, Some(signal), _) => Self::ExitSignal(signal.into()),
+ 			(None, None, _) => Self::Success,
+ 		}
+@@ -135,3 +135,47 @@ impl ProcessEnd {
+ 		unimplemented!()
+ 	}
+ }
++
++#[cfg(all(test, target_os = "linux"))]
++mod tests {
++	use super::*;
++	use std::os::unix::process::ExitStatusExt;
++
++	#[test]
++	fn converts_stopped_status() {
++		let status = ExitStatus::from_raw((19 << 8) | 0x7f);
++		assert_eq!(status.code(), None);
++		assert_eq!(status.signal(), None);
++		assert_eq!(status.stopped_signal(), Some(19));
++		assert_eq!(
++			ProcessEnd::from(status),
++			ProcessEnd::ExitStop(NonZeroI32::new(19).unwrap())
++		);
++	}
++
++	#[test]
++	fn converts_continued_status() {
++		let status = ExitStatus::from_raw(0xffff);
++		assert_eq!(status.code(), None);
++		assert_eq!(status.signal(), None);
++		assert_eq!(status.stopped_signal(), None);
++		assert!(status.continued());
++		assert_eq!(ProcessEnd::from(status), ProcessEnd::Continued);
++	}
++
++	#[test]
++	fn converts_terminated_status() {
++		assert_eq!(
++			ProcessEnd::from(ExitStatus::from_raw(0)),
++			ProcessEnd::Success
++		);
++		assert_eq!(
++			ProcessEnd::from(ExitStatus::from_raw(7 << 8)),
++			ProcessEnd::ExitError(NonZeroI64::new(7).unwrap())
++		);
++		assert_eq!(
++			ProcessEnd::from(ExitStatus::from_raw(15)),
++			ProcessEnd::ExitSignal(15.into())
++		);
++	}
++}
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1220** (2026-12-15): fix(lib): ignore kindless path events in environment summaries (@lkjsxc)
+- **PR #1219** (2026-12-15): fix(events): convert stopped and continued Unix statuses (@lkjsxc)
 - **PR #1215** (2026-12-13): release (@passcod)
 - **PR #1211** (2026-12-10): test(filterer/globset): enable env-filter feature for tracing-subscriber (@Mohith-Kumar28)
 - **PR #1210** (2026-12-10): ci: build mac-x86-64 release on macos-15 (macos-14 runners retired) (@passcod)
 - **PR #1207** (2026-12-12): release (@passcod)
-- **PR #1206** (2026-12-09): chore(deps): update process-wrap to 11.1.0 and clearscreen to 5.0.1 (@passcod)
-- **PR #1204** (2026-12-09): chore(deps): update process-wrap to 11.0.0 (@passcod)
 
 ---
 
@@ -1394,31 +1447,31 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in CITATION.cff
+## X. events): convert stopped and continued Unix statuses
 
 **RULE**:
-When implementing operations in `CITATION.cff`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in watchexec/watchexec. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/events/CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in watchexec/watchexec. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `00120467`: release. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `779c9f69`: events): convert stopped and continued Unix statuses. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CITATION.cff`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/events/CHANGELOG.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-date-released: 2026-12-12
+- Fix Unix process-status conversion for stopped and continued processes.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-date-released: 2026-12-10
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `00120467` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `779c9f69` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-16T10:22:46.121Z",
+  "last_updated": "2026-12-16T10:44:09.593Z",
   "directives": [
     {
       "id": "CD-001",
@@ -155994,6 +155994,72 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-16",
       "domain_letter": "K"
+    },
+    {
+      "id": "CD-5D9E",
+      "directive_title": "convert stopped and continued Unix statuses",
+      "source_repo": "watchexec/watchexec",
+      "source_commit": "779c9f69",
+      "staged_file": "11_INBOX/candidate-directives/CD-5D9E-convert-stopped-and-continued-unix-statuses.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-16",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-6FQ8",
+      "directive_title": "Move Fantom test cleanup into suite hooks",
+      "source_repo": "react-react-native-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-6FQ8-move-fantom-test-cleanup-into-suite-hooks.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-16",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-5JL2",
+      "directive_title": "add graceful_host_removal option for single-priority active health check wa",
+      "source_repo": "envoyproxy/envoy",
+      "source_commit": "f647fd79",
+      "staged_file": "11_INBOX/candidate-directives/CD-5JL2-add-graceful_host_removal-option-for-single-priority-active-health-check-wa.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-16",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-5MWP",
+      "directive_title": "external workload database lifetime",
+      "source_repo": "apple/foundationdb",
+      "source_commit": "9de7bf5c",
+      "staged_file": "11_INBOX/candidate-directives/CD-5MWP-external-workload-database-lifetime.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-16",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-5Q6N",
+      "directive_title": "events): convert stopped and continued Unix statuses",
+      "source_repo": "watchexec-watchexec-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-5Q6N-events-convert-stopped-and-continued-unix-statuses.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-16",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-6GVS",
+      "directive_title": "eds: add graceful_host_removal option for single-priority active health check wa",
+      "source_repo": "envoyproxy-envoy-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-6GVS-eds-add-graceful_host_removal-option-for-single-priority-active-health-check-wa.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-16",
+      "domain_letter": "H"
     }
   ]
 }

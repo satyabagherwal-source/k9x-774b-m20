@@ -1,65 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261214-V8QQ",
-    "timestamp": "2026-12-14T07:44:07.682Z",
-    "repository": "pamburus/hl",
-    "learningId": "learn-github-pamburus-hl",
-    "contentHash": "bf5ebe37a8b4a067e338f8a705ff94aa4ddd654adb8270ac433dc2f9a62c6b45",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261214-VCSR",
-    "timestamp": "2026-12-14T07:44:12.939Z",
-    "repository": "NativeScript/NativeScript",
-    "learningId": "learn-github-nativescript-nativescript",
-    "contentHash": "d192bb65d1d2cce50d2e41c7db6454860ef2f5dfdb44c6b57cd722c77039376e",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261214-VIZ6",
-    "timestamp": "2026-12-14T07:44:20.946Z",
-    "repository": "rerun-io/rerun",
-    "learningId": "learn-github-rerun-io-rerun",
-    "contentHash": "7ec073f4bddb8c292ea350cebf207778f14f9d3869bdfce05e63fcef00a5b2a6",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261214-CBRF",
-    "timestamp": "2026-12-14T07:57:24.747Z",
-    "repository": "LoyalAI/Underdog-Saluki-27B-1.0",
-    "learningId": "learn-huggingface-conwayresearch-underdog-saluki-27b-1-0",
-    "contentHash": "b6a8776505ed9740f96b36c9db89f2c536baf4ffa4dce436b441e8fec8994e61",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261214-CJZW",
     "timestamp": "2026-12-14T07:57:35.420Z",
     "repository": "gardener/gardener",
@@ -7492,6 +7432,66 @@
     "contentHash": "cd9253964105dd3ba2e4c95d38ac16e6f22c4342cda67bc89a6f58538ba72a23",
     "status": "VERIFIED",
     "promotedRulesCount": 3,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261216-5CZT",
+    "timestamp": "2026-12-16T10:43:17.897Z",
+    "repository": "watchexec/watchexec",
+    "learningId": "learn-github-watchexec-watchexec",
+    "contentHash": "e33883f7d1b2b08312a15d6ce95732d81c192aa1acc002ad91e7ba4b27ba59d9",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261216-5GXX",
+    "timestamp": "2026-12-16T10:43:23.013Z",
+    "repository": "react/react-native",
+    "learningId": "learn-github-react-react-native",
+    "contentHash": "29bc4b5a073ea7c9303b8dd4a9936312f363ddf7eb4c8df722e3318b5b96fc4e",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261216-5JBK",
+    "timestamp": "2026-12-16T10:43:26.096Z",
+    "repository": "envoyproxy/envoy",
+    "learningId": "learn-github-envoyproxy-envoy",
+    "contentHash": "6bd342b4632463497c5a54c9babd1ea6bbc6858b79dae55efd97f09ee7080401",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261216-5MN5",
+    "timestamp": "2026-12-16T10:43:30.401Z",
+    "repository": "apple/foundationdb",
+    "learningId": "learn-github-apple-foundationdb",
+    "contentHash": "c299a260be44a8105eb55ae3e35d5ba02cce63ee416b207deab45706aeda82b1",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

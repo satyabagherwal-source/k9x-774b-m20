@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-15T07:00:00.576Z",
+  "timestamp": "2026-12-16T10:44:09.395Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-envoyproxy-envoy-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [envoyproxy-envoy-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-15T07:00:00.576Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-16T10:44:09.395Z`  
 > **Learning ID**: `LEARN-EVO-envoyproxy-envoy-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/envoyproxy-envoy-learnings.md`  
 > **Source**: github ([https://github.com/envoyproxy/envoy](https://github.com/envoyproxy/envoy))  
-> **Source Version**: `58b1c791`  
+> **Source Version**: `f647fd79`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-15T06:59:49.016Z  
+> **Timestamp**: 2026-12-16T10:43:24.516Z  
 > **Learning ID**: `learn-github-envoyproxy-envoy`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/envoyproxy-envoy-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/envoyproxy/envoy](https://github.com/envoyproxy/envoy))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-15T06:59:49.011Z  
+> **Harvest Timestamp**: 2026-12-16T10:43:24.511Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Cloud-native high-performance edge/middle/service proxy
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: Cargo.toml, go.mod, README.md
-- **Stars / Engagement**: 29377 stars
+- **Stars / Engagement**: 29390 stars
 
 ---
 
@@ -1053,8 +1053,11 @@ public:
 - **Issue #49979** (2026-12-11): **Assertion failure in CustomInlineHeaderRegistry::registerInlineHeader during server_fuzz_test fuzzing**
   *Symptoms*: [crash_inline_headers.zip](https://github.com/user-attachments/files/36063551/crash_inline_headers.zip)  Originally reported by @evdakim1234  ----------  ### Summary  During fuzz testing of Envoy v1.34.4 with ClusterFuzzLite and UndefinedBehaviorSanitizer (UBSan), an assertion failure was observed in the server_fuzz_test target.  The failure occurs in CustomInlineHeaderRegistry::registerInlineHeader() when the code attempts to register an inline HTTP header after the corresponding registry has already been finalized.  The observed behavior causes the fuzz target to abort. It is currently unclear whether this issue is limited to the fuzzing environment or can also occur during normal Envoy operation.  ### Details  Description  During fuzz testing of Envoy v1.34.4 using ClusterFuzzLite with UBSan, the server_fuzz_test target encountered an assertion failure in the custom inline HTTP header registration mechanism.  The failure occurs in CustomInlineHeaderRegistry::registerInlineHeader():  Source: envoy/http/header_map.h  Assertion:  ASSERT(!mutableFinalized<type>());  This assertion ensures that no additional inline headers are registered after the registry has been finalized.  Observed behavior  The fuzz target aborts when an attempt is made to register an inline header while the corresponding registry is already in the finalized state.  Possible cause  One possible explanation is related to repeated initialization of Envoy server instances within the same fuzzing process.  The
 
-- **Issue #49767** (2026-12-13): **custom_response: LocalResponsePolicy with preserve_response_code_details reads freed memory (corrupted %RESPONSE_CODE_DETAILS%)**
-  *Symptoms*: First reported privately (GHSA-cc79-j73r-87xq). The maintainers confirmed the bug and the suggested fix, and asked for a public issue because the `custom_response` filter and the `LocalResponsePolicy` extension are `wip` and outside the security process. ---  *Description*:  When the `envoy.filters.http.custom_response` filter replaces a local reply using a `LocalResponsePolicy` with `preserve_response_code_details: true`, the access-log value of `%RESPONSE_CODE_DETAILS%` is corrupted: the first 8 bytes of the original details are replaced by what looks like a heap address, and the rest of the original string follows.  - Expected: `rbac_access_denied_matched_policy[DENY]` - Actual: `À[µ?Wp\u0000\u0000ess_denied_matched_policy[DENY]`  In a minimal reproduction (below) it happens on **150 of 150** requests denied by RBAC on a route whose 403 is rewritten by the custom response. On a larger deployment we also saw it on upstream resets: `upstream_reset_before_response_started{connection_termination}` logged as `<8 bytes>_reset_before_response_started{connection_termination}`.  **Analysis.** `source/extensions/http/custom_response/local_response_policy/local_response_policy.cc`, `LocalResponsePolicy::encodeHeaders()` (added by #46600), identical on `main` as of 2026-12-02:  ```cpp   // Resolve details before sendLocalReply, which overwrites response_code_details.   absl::string_view details;   if (response_code_details_.has_value()) {     details = *response_code_details_;   } els
+- **Issue #49940** (2026-12-15): **admin: /logging rejects warn, which --log-level accepts**
+  *Symptoms*: *Title*: *admin: `/logging` rejects warn, which `--log-level` accepts*  *Description*: Since #9560 was addressed, the command line accepts `warn` as an alias for `warning` (`--log-level warn`, `--component-log-level upstream:warn`). The admin `/logging` endpoint does not: `level=warn`, `paths=upstream:warn` and `upstream=warn` return `400 error: unknown logger level`. So a level that works at startup cannot be set again at runtime.  *Expected*: `/logging` accepts `warn` too.  *Repro steps*: Envoy 1.40.2:  ```sh envoy -c admin.yaml --log-level warn   # admin only, 127.0.0.1:19901 curl -X POST '127.0.0.1:19901/logging?level=warn'            # 400 curl -X POST '127.0.0.1:19901/logging?level=warning'         # 200 curl -X POST '127.0.0.1:19901/logging?paths=upstream:warn'   # 400 ```  The CLI handles the alias in OptionsImplBase::parseAndValidateLogLevel, while admin uses LogsHandler::parseLogLevel, which only knows the spdlog names. 
+  **Post-Mortem & Fix Analysis**:
+  > Confirmed on `main`: the command line maps `warn` in `OptionsImplBase::parseAndValidateLogLevel`, and the admin `/logging` handler uses its own `LogsHandler::parseLogLevel` without that alias.  @paaaaay5 has a draft fix in #49953.  cc @yanavlasov  (bot assisted)
+  > Thanks for confirming! #49953 is now ready for review. 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1071,375 +1074,704 @@ public:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `617875db` (2026-12-15)
-**Commit Message**: dynamic_modules: keep the last pressure when a rust synchronous resource monitor panics (#50105)
+### Incident Patch 1: `28d93d80` (2026-12-15)
+**Commit Message**: eds: add graceful_host_removal option for single-priority active health check warmup (#48980)
 
-## Description
+When active health checking is configured on an EDS cluster and Envoy
+receives an EDS update that removes endpoints, older healthy endpoints
+are currently either retained indefinitely until an active health check
+fails (when `ignore_health_on_host_removal` is false) or dropped
+immediately before newly added replacement hosts have warmed up (when
+`ignore_health_on_host_removal` is true). Dropping removed hosts
+immediately during an endpoint rotation can reduce healthy capacity
+below `healthy_panic_threshold` or leave the cluster with zero usable
+hosts while replacement endpoints complete their initial active health
+check.
 
-A Rust synchronous feedback resource monitor that panics reports a
-pressure of 0, which Envoy reads as no pressure, so load shed points
-stop shedding on that trigger. A failed refresh of a polled monitor
-keeps the last pressure instead.
+Add `graceful_host_removal` to
+`envoy.config.cluster.v3.Cluster.EdsClusterConfig` (implying
+`ignore_health_on_host_removal` and, when active health checking is
+configured, `ignore_new_hosts_until_first_hc`). When enabled, Envoy
+retains strictly healthy actively health-checked removed hosts
+(`PENDING_DYNAMIC_REMOVAL`) in a priority while replacement endpoints in
+that priority are warming up until at least
+`common_lb_config.healthy_panic_threshold`% (default 50%, overridab
 
-This PR makes the Rust SDK report, on a panic, the pressure that the
-monitor last returned on the main thread, which Envoy asks at every
-overload manager refresh. Only the main thread records it, so workers
-checking load shed points never write shared state. Synchronous feedback
-has not shipped in a release yet, so the release note joins its existing
-entry. A monitor that panics before it has returned anything still
-reports 0, and the SDK doc says so.
+**File**: `api/envoy/config/cluster/v3/BUILD` (modified, +1/-0)
+```diff
+@@ -14,6 +14,7 @@ api_proto_package(
+         "//envoy/type/metadata/v3:pkg",
+         "//envoy/type/v3:pkg",
+         "@xds//udpa/annotations:pkg",
++        "@xds//xds/annotations/v3:pkg",
+         "@xds//xds/core/v3:pkg",
+         "@xds//xds/type/matcher/v3:pkg",
+     ],
+```
 
-This PR was written with AI assistance.
+**File**: `api/envoy/config/cluster/v3/cluster.proto` (modified, +75/-0)
+```diff
+@@ -23,6 +23,7 @@ import "google/protobuf/duration.proto";
+ import "google/protobuf/struct.proto";
+ import "google/protobuf/wrappers.proto";
+ 
++import "xds/annotations/v3/status.proto";
+ import "xds/core/v3/collection_entry.proto";
+ import "xds/type/matcher/v3/matcher.proto";
+ 
+@@ -209,6 +210,80 @@ message Cluster {
+     // have the same restrictions as cluster name, i.e. it may be arbitrary
+     // length. This may be a xdstp:// URL.
+     string service_name = 2;
++
++    // [#not-implemented-hide:]
++    // If set to ``true``, when active health checking is configured, Envoy will retain healthy
++    // hosts removed by service discovery while newly added endpoints await their initial active
++    // health check and fewer than :ref:`healthy_panic_threshold
++    // <envoy_v3_api_field_config.cluster.v3.Cluster.CommonLbConfig.healthy_panic_threshold>`
++    // percent (defaulting to 50%, or runtime key ``upstream.healthy_panic_threshold``; at least one
++    // endpoint when set to 0%) of the priority's eligible advertised endpoints are healthy.
++    // Retained hosts are marked ``PENDING_DYNAMIC_REMOVAL`` and dropped once the priority reaches
++    // ``healthy_panic_threshold`` or all warming endpoints complete their initial active health
++    // check.
++    //
++    // Setting this option implies :ref:`ignore_health_on_host_removal
++    // <envoy_v3_api_field_config.cluster.v3.Cluster.ignore_health_on_host_removal>` and, when
++    // active health checking is configured, :ref:`ignore_new_hosts_until_first_hc
++    // <envoy_v3_api_field_config.cluster.v3.Cluster.CommonLbConfig.ignore_new_hosts_until_first_hc>`,
++    // so that newly added or recreated hosts (across all updates, not only replacements) are
++    // :ref:`excluded <arch_overview_load_balancing_excluded>` from load balancing weights,
++    // priority and locality availability, and load balancer :ref:`panic mode
++    // <arch_overview_load_balancing_panic_threshold>` calculations until their initial active
++    // health check completes. Warming hosts are, however, included in the eligible endpoint total
++    // when evaluating ``healthy_panic_threshold`` to retain or drop ``PENDING_DYNAMIC_REMOVAL``
++    // hosts (whereas endpoints marked ``DRAINING`` by EDS or excluded via immediate health check
++    // failure are not), so that the threshold is measured against the full set of incoming and
++    // existing endpoints rather than only those that have already completed their initial active
++    // health check.
++    //
++    // .. attention::
++    //
++    //   This option does not apply to endpoints whose :ref:`locality
++    //   <envoy_v3_api_field_config.endpoint.v3.LocalityLbEndpoints.locality>`, :ref:`hostname
++    //   <envoy_v3_api_field_config.endpoint.v3.Endpoint.hostname>` or :ref:`health check
++    //   configuration <envoy_v3_api_field_config.endpoint.v3.Endpoint.health_check_config>`
++    //   changes, since Envoy replaces the host of such an
++    //   endpoint with a new host at the same address. As with
++    //   :ref:`ignore_health_on_host_removal
++    //   <envoy_v3_api_field_config.cluster.v3.Cluster.ignore_health_on_host_removal>`, the previous
++    //   host is removed immediately, even if it is healthy and the new host is awaiting its initial
++    //   active health check. The new host keeps the active health check status of the previous host
++    //   unless the health check address or ``disable_active_health_check`` changed, in which case
++    //   it awaits its initial active health check like a newly added host (so that other removed
++    //   hosts may be retained while it warms up).
++    //
++    // .. note::
++    //
++    //   * Retention and removal are evaluated per priority (rather than per locality or
++    //     :ref:`lb_subset_config <envoy_v3_api_field_config.cluster.v3.Cluster.lb_subset_config>`
++    //     subset): a priority retains removed hosts while it has warming endpoints and has not yet
++    //     reached ``healthy_panic_threshold``.
++    //   * Removed hosts are only retained if they are actively health checked and healthy (neither
++    //     unhealthy nor degraded—i.e., not failing or degraded by active health checking or
++    //     outlier detection, not marked unhealthy, degraded, or draining by EDS, and not excluded
++    //     via immediate health check failure). Any retained host that subsequently fails active
++    //     health checking, becomes degraded, or is ejected by outlier detection is removed without
++    //     waiting for warming to complete.
++    //   * Only healthy (not degraded) advertised endpoints count toward reaching
++    //     ``healthy_panic_threshold``. Actively health checked advertised endpoints that are not
++    //     marked unhealthy or draining by EDS, ejected by outlier detection, or excluded via
++    //     immediate health check failure (including ``DEGRADED`` endpoints) are treated as warming
++    //     up while awaiting their initial active health check (``PENDING_ACTIV
+```
+
+**File**: `envoy/upstream/upstream.h` (modified, +6/-0)
+```diff
+@@ -1579,6 +1579,12 @@ class ClusterInfo : public Http::FilterChainFactory {
+    */
+   virtual bool drainConnectionsOnHostRemoval() const PURE;
+ 
++  /**
++   * @return whether to retain healthy removed hosts while newly added hosts await their initial
++   *         active health check, and remove them once warming completes.
++   */
++  virtual bool gracefulHostRemoval() const PURE;
++
+   /**
+    *  @return whether to create a new connection pool for each downstream connection routed to
+    *          the cluster
+```
+
+**File**: `source/common/upstream/upstream_impl.cc` (modified, +15/-2)
+```diff
+@@ -1545,11 +1545,18 @@ ClusterInfoImpl::ClusterInfoImpl(
+             return runtime_val;
+           }())),
+       type_(config.type()),
+-      drain_connections_on_host_removal_(config.ignore_health_on_host_removal()),
++      drain_connections_on_host_removal_(config.ignore_health_on_host_removal() ||
++                                         config.eds_cluster_config().graceful_host_removal()),
++      graceful_host_removal_(config.eds_cluster_config().graceful_host_removal()),
+       connection_pool_per_downstream_connection_(
+           config.connection_pool_per_downstream_connection()),
++      // With graceful host removal, when active health checking is configured, newly added hosts
++      // are excluded until their first active health check completes, so that hosts awaiting their
++      // first active health check do not count towards the panic threshold, priority and locality
++      // availability while the removed hosts they replace are retained.
+       warm_hosts_(!config.health_checks().empty() &&
+-                  common_lb_config_->ignore_new_hosts_until_first_hc()),
++                  (common_lb_config_->ignore_new_hosts_until_first_hc() ||
++                   config.eds_cluster_config().graceful_host_removal())),
+       wait_for_warm_on_init_(PROTOBUF_GET_WRAPPED_OR_DEFAULT(config, wait_for_warm_on_init, true)),
+       set_local_interface_name_on_upstream_connections_(
+           config.upstream_connection_options().set_local_interface_name_on_upstream_connections()),
+@@ -1565,6 +1572,12 @@ ClusterInfoImpl::ClusterInfoImpl(
+   }
+ #endif
+ 
++  if (graceful_host_removal_ && common_lb_config_->close_connections_on_host_set_change()) {
++    creation_status = absl::InvalidArgumentError(
++        "graceful_host_removal cannot be combined with close_connections_on_host_set_change");
++    return;
++  }
++
+   // Both LoadStatsReporter interface implementations and per_endpoint_stats need to `latch()` the
+   // counters, so if both are
+   // configured they will interfere with each other and both get incorrect values.
+```
+
+**File**: `source/common/upstream/upstream_impl.h` (modified, +2/-0)
+```diff
+@@ -1109,6 +1109,7 @@ class ClusterInfoImpl : public ClusterInfo,
+   }
+ 
+   bool drainConnectionsOnHostRemoval() const override { return drain_connections_on_host_removal_; }
++  bool gracefulHostRemoval() const override { return graceful_host_removal_; }
+   bool connectionPoolPerDownstreamConnection() const override {
+     return connection_pool_per_downstream_connection_;
+   }
+@@ -1281,6 +1282,7 @@ class ClusterInfoImpl : public ClusterInfo,
+   const std::optional<uint16_t> max_response_headers_kb_;
+   const envoy::config::cluster::v3::Cluster::DiscoveryType type_;
+   const bool drain_connections_on_host_removal_ : 1;
++  const bool graceful_host_removal_ : 1;
+   const bool connection_pool_per_downstream_connection_ : 1;
+   const bool warm_hosts_ : 1;
+   const bool wait_for_warm_on_init_ : 1;
+```
+
+**File**: `source/extensions/clusters/eds/eds.cc` (modified, +551/-0)
+```diff
+@@ -1,5 +1,16 @@
+ #include "source/extensions/clusters/eds/eds.h"
+ 
++#include <algorithm>
++#include <cmath>
++#include <cstddef>
++#include <cstdint>
++#include <limits>
++#include <memory>
++#include <optional>
++#include <string>
++#include <utility>
++#include <vector>
++
+ #include "envoy/common/exception.h"
+ #include "envoy/config/cluster/v3/cluster.pb.h"
+ #include "envoy/config/core/v3/config_source.pb.h"
+@@ -10,11 +21,117 @@
+ #include "source/common/config/api_version.h"
+ #include "source/common/config/decoded_resource_impl.h"
+ #include "source/common/grpc/common.h"
++#include "source/common/protobuf/utility.h"
+ #include "source/common/runtime/runtime_features.h"
+ 
+ namespace Envoy {
+ namespace Upstream {
+ 
++namespace {
++
++// With graceful host removal, returns whether a host removed by service discovery can be retained
++// with PENDING_DYNAMIC_REMOVAL, i.e. whether it is actively health checked and strictly healthy.
++bool canRetainHost(const Host& host) {
++  return !host.disableActiveHealthCheck() && !HostSetImpl::excludedByHealthFlags(host) &&
++         host.coarseHealth() == Host::Health::Healthy;
++}
++
++// Scales locality weights proportionally into <= UINT32_MAX when combining retained and configured
++// locality weights pushes their sum above the per-priority UINT32_MAX bound enforced by
++// validateEndpoints() for hash-based load balancers. Returns true if scaling was applied.
++bool scaleLocalityWeightsIfNeeded(LocalityWeightsMap& locality_weights_map) {
++  constexpr uint64_t max_weight = std::numeric_limits<uint32_t>::max();
++  uint64_t total_weight = 0;
++  uint64_t positive_count = 0;
++  for (const auto& [_, weight] : locality_weights_map) {
++    if (weight != 0) {
++      total_weight += weight;
++      ++positive_count;
++    }
++  }
++  if (total_weight <= max_weight) {
++    return false;
++  }
++  if (positive_count >= max_weight) {
++    // Even assigning the minimum positive weight (1) to every positively weighted locality cannot
++    // fit within UINT32_MAX, so clamp each positive weight to 1.
++    for (auto& [_, weight] : locality_weights_map) {
++      if (weight != 0) {
++        weight = 1;
++      }
++    }
++    return true;
++  }
++  // Reserve weight 1 for each positively weighted locality so no non-zero locality rounds down to
++  // 0 and loses traffic, then distribute the remaining (max_weight - positive_count) budget
++  // proportionally to each locality's excess weight (weight - 1) out of
++  // (total_weight - positive_count). Since both factors are < 2^32, the uint64_t product cannot
++  // overflow and the floor-rounded sum is guaranteed <= UINT32_MAX.
++  for (auto& [_, weight] : locality_weights_map) {
++    if (weight != 0) {
++      weight = 1 + static_cast<uint32_t>(
++                       (static_cast<uint64_t>(weight - 1) * (max_weight - positive_count)) /
++                       (total_weight - positive_count));
++    }
++  }
++  return true;
++}
++
++struct PriorityWarmupState {
++  bool has_warming_host{};
++  bool meets_panic_threshold{};
++  size_t max_retained_hosts{};
++};
++
++// Evaluates whether a priority has warming hosts, whether its healthy non-retained hosts meet the
++// cluster's healthy panic threshold, and how many healthy removed hosts may be retained. Including
++// warming (PENDING_ACTIVE_HC) hosts in eligible_hosts ensures that dropping retained hosts never
++// leaves the priority below the load balancer's healthy panic threshold even if all remaining
++// warming hosts fail their initial active health check. Capping retained hosts to
++// eligible_hosts - healthy_hosts bounds retained state during rapid EDS churn while keeping healthy
++// capacity up to 100% of the priority's eligible advertised size.
++PriorityWarmupState evaluatePriorityWarmupState(const HostVector& hosts,
++                                                uint64_t panic_threshold_percent) {
++  PriorityWarmupState state;
++  size_t eligible_hosts = 0;
++  size_t healthy_hosts = 0;
++  for (const HostSharedPtr& host : hosts) {
++    if (host->healthFlagGet(Host::HealthFlag::PENDING_DYNAMIC_REMOVAL)) {
++      continue;
++    }
++    if (HostSetImpl::excludedByHealthFlags(*host)) {
++      // Hosts excluded by immediate HC failure or EDS draining (or any other non-warming
++      // exclusion) are omitted from panic threshold and warm-up calculations, whereas
++      // PENDING_ACTIVE_HC hosts are warming up and remain in eligible_hosts.
++      if (!host->healthFlagGet(Host::HealthFlag::PENDING_ACTIVE_HC) ||
++          host->healthFlagGet(Host::HealthFlag::EXCLUDED_VIA_IMMEDIATE_HC_FAIL) ||
++          host->healthFlagGet(Host::HealthFlag::EDS_STATUS_DRAINING)) {
++        continue;
++      }
++      if (!host->disableActiveHealthCheck() &&
++          !host->healthFlagGet(Host::HealthFlag::FAILED_OUTLIER_CHECK) &&
++          !host->healthFlagGet(Host::HealthFlag::FAILED_EDS_HEALTH)) {
++        state.has_warming_host = true;
++      }
++      ++eligible_hosts;
++      continue;
++    }
++    ++eligible_hosts;
++    if (host->coarseHealth() =
+```
+
+**File**: `source/extensions/clusters/eds/eds.h` (modified, +31/-0)
+```diff
+@@ -1,5 +1,6 @@
+ #pragma once
+ 
++#include <cstdint>
+ #include <memory>
+ 
+ #include "envoy/config/cluster/v3/cluster.pb.h"
+@@ -73,6 +74,12 @@ class EdsClusterImpl : public BaseDynamicClusterImpl,
+                               PriorityStateManager& priority_state_manager,
+                               const HostLookupMap& all_hosts,
+                               const absl::flat_hash_set<std::string>& all_new_hosts);
++  // Updates the priorities when graceful_host_removal is enabled. Returns whether any priority was
++  // rebuilt.
++  bool updatePrioritiesWithGracefulHostRemoval(
++      bool weighted_priority_health, uint32_t overprovisioning_factor,
++      PriorityStateManager& priority_state_manager, const HostLookupMap& all_hosts,
++      const absl::flat_hash_set<std::string>& all_new_hosts);
+   bool validateUpdateSize(int num_resources);
+   const std::string& edsServiceName() const {
+     const std::string& name = info_->edsServiceName();
+@@ -89,6 +96,18 @@ class EdsClusterImpl : public BaseDynamicClusterImpl,
+   void reloadHealthyHostsHelper(const HostSharedPtr& host) override;
+   void startPreInit() override;
+   void onAssignmentTimeout();
++  // Reloads the healthy hosts when graceful_host_removal is enabled. The hosts retained with
++  // PENDING_DYNAMIC_REMOVAL that are not needed anymore are only removed if remove_hosts is true,
++  // and otherwise on a later event loop iteration (see scheduleGracefulHostRemoval()). If
++  // changed_host is not null, the healthy hosts are reloaded because its health changed.
++  void reloadHealthyHostsWithGracefulHostRemoval(bool remove_hosts,
++                                                 const HostSharedPtr& changed_host = nullptr);
++  // Schedules a reload of the healthy hosts that removes the hosts retained with
++  // PENDING_DYNAMIC_REMOVAL that are not needed anymore on a later event loop iteration.
++  void scheduleGracefulHostRemoval();
++  // Returns the effective healthy panic threshold percentage in [0, 100], honoring runtime
++  // overrides of upstream.healthy_panic_threshold.
++  uint64_t healthyPanicThresholdPercent() const;
+ 
+   // Returns true iff all the LEDS based localities were updated.
+   bool validateAllLedsUpdated() const;
+@@ -119,7 +138,19 @@ class EdsClusterImpl : public BaseDynamicClusterImpl,
+   Config::SubscriptionPtr subscription_;
+   const LocalInfo::LocalInfo& local_info_;
+   std::vector<LocalityWeightsMap> locality_weights_map_;
++  // Tracks whether each priority's HostSet currently holds proportionally scaled locality weights
++  // (while locality_weights_map_ keeps the unscaled weights to restore once retained hosts drop).
++  std::vector<bool> locality_weights_scaled_;
+   Event::TimerPtr assignment_timeout_;
++  Event::Dispatcher& main_thread_dispatcher_;
++  // Created on first use by scheduleGracefulHostRemoval().
++  Event::TimerPtr graceful_host_removal_timer_;
++  // Whether a reload of the healthy hosts was deferred to graceful_host_removal_timer_ because it
++  // was requested during a batch update.
++  bool graceful_host_removal_reload_pending_{};
++  // Whether any priority currently holds hosts retained with PENDING_DYNAMIC_REMOVAL.
++  bool has_retained_hosts_{};
++  uint32_t default_healthy_panic_percent_{50};
+   InitializePhase initialize_phase_;
+   using LedsConfigSet = absl::flat_hash_set<envoy::config::endpoint::v3::LedsClusterLocalityConfig,
+                                             MessageUtil, MessageUtil>;
+```
+
+**File**: `test/common/upstream/upstream_impl_test.cc` (modified, +15/-0)
+```diff
+@@ -5957,6 +5957,21 @@ TEST_P(ParametrizedClusterInfoImplTest, EdsServiceNamePopulation) {
+   )EOF";
+   EXPECT_THROW_WITH_MESSAGE(makeCluster(unexpected_eds_config_yaml), EnvoyException,
+                             "eds_cluster_config set in a non-EDS cluster");
++
++  const std::string conflicting_graceful_removal_yaml = R"EOF(
++    name: name
++    connect_timeout: 0.25s
++    type: EDS
++    lb_policy: ROUND_ROBIN
++    eds_cluster_config:
++      service_name: service_foo
++      graceful_host_removal: true
++    common_lb_config:
++      close_connections_on_host_set_change: true
++  )EOF";
++  EXPECT_THROW_WITH_MESSAGE(
++      makeCluster(conflicting_graceful_removal_yaml), EnvoyException,
++      "graceful_host_removal cannot be combined with close_connections_on_host_set_change");
+ }
+ 
+ // Typed metadata loading throws exception.
+```
 
 ---
 
-**Commit Message:** dynamic_modules: keep the last pressure when a rust
-synchronous resource monitor panics
-**Risk Level:** Low
-**Testing:** Added Tests
-**Docs Changes:** N/A
-**Release Notes:** Added
+### Incident Patch 2: `15ab90b2` (2026-12-15)
+**Commit Message**: router: inline prefix and exact path matchers on route entries (#50057)
 
----------
+`PrefixRouteEntryImpl`, `PathRouteEntryImpl`, and
+`PathSeparatedPrefixRouteEntryImpl` previously wrapped their match
+string in a heap-allocated `Matchers::PathMatcher` held via
+`std::shared_ptr` (64 B `PathMatcher` + 24 B `shared_ptr` control block
+= 96 B per non-trivial route), and constructed a temporary
+`envoy::type::matcher::v3::StringMatcher` proto during route creation.
 
-Signed-off-by: Rohit Agrawal <[REDACTED_EMAIL]>
+Since `RouteEntryImplBase` already stores `case_sensitive()` and each
+subclass knows its fixed match type, this change replaces
+`Matchers::PathMatcherConstSharedPtr` on these three subclasses with an
+inline `const std::string` and matches directly with
+`absl::StartsWith[IgnoreCase]` / `==` / `absl::EqualsIgnoreCase`.
 
-**File**: `changelogs/current/new_features/dynamic_modules__add-resource-monitor-support.rst` (modified, +3/-1)
+Memory & CPU savings:
+- Eliminates a 96 B heap allocation per
+prefix/exact/path-separated-prefix route (at a cost of +8 B inline
+replacing the 16 B `shared_ptr` with a 24 B `std::string`, saving ~1.7
+MiB on a 22k-route benchmark).
+- Avoids constructing a temporary `StringMatcher` proto on RDS load and
+eliminates pointer indirection and `absl::variant` dispatch on every
+route evaluation.
+
+Per the generative AI policy: this c
+
+**File**: `source/common/router/config_impl.cc` (modified, +18/-20)
 ```diff
-@@ -15,4 +15,6 @@ load shed points with a trigger on the resource ask it for the pressure each tim
- whether to shed load, and tell it about the load they accept. The Rust SDK exposes this through the
- ``synchronous_feedback_resource_monitor:`` arm of ``declare_all_init_functions!``,
- ``SynchronousFeedbackResourceMonitor::resource_usage`` and
--``SynchronousFeedbackResourceMonitor::on_load_accepted``.
-+``SynchronousFeedbackResourceMonitor::on_load_accepted``. When ``resource_usage`` panics, the Rust
-+SDK reports the pressure that the most recent call on the main thread returned, or 0 before one
-+returns.
-```
-
-**File**: `source/extensions/dynamic_modules/sdk/rust/src/lib_test.rs` (modified, +59/-10)
-```diff
-@@ -17466,24 +17466,73 @@ fn test_resource_monitor_refresh_factory_is_optional() {
- fn new_synchronous_feedback_config_ptr(
-   monitor: Box<dyn resource_monitor::SynchronousFeedbackResourceMonitor>,
- ) -> *const std::ffi::c_void {
--  wrap_into_c_void_ptr!(resource_monitor::ModuleResourceMonitor::SynchronousFeedback(monitor))
-+  wrap_into_c_void_ptr!(resource_monitor::ModuleResourceMonitor::new_synchronous_feedback(monitor))
+@@ -1620,11 +1620,7 @@ PrefixRouteEntryImpl::PrefixRouteEntryImpl(
+     ProtobufMessage::ValidationVisitor& validator, Init::Manager& init_manager,
+     absl::Status& creation_status)
+     : RouteEntryImplBase(vhost, route, factory_context, validator, init_manager, creation_status),
+-      path_matcher_(Matchers::PathMatcher::createPrefix(route.match().prefix(), !case_sensitive(),
+-                                                        factory_context)) {
+-  // The createPrefix function never returns nullptr.
+-  ASSERT(path_matcher_ != nullptr);
+-}
++      prefix_(route.match().prefix()) {}
+ 
+ void PrefixRouteEntryImpl::rewritePathHeader(Http::RequestHeaderMap& headers,
+                                              bool insert_envoy_original_path) const {
+@@ -1642,7 +1638,10 @@ bool PrefixRouteEntryImpl::matches(const RouteMatchContext& route_match_context,
+                                    const StreamInfo::StreamInfo& stream_info,
+                                    uint64_t random_value) const {
+   // Compare the path first, since it is cheaper than the other matchers and every check must pass.
+-  return path_matcher_->matchPathWithoutQuery(route_match_context.sanitizedPathWithoutQuery()) &&
++  const absl::string_view sanitized_path = route_match_context.sanitizedPathWithoutQuery();
++  const bool path_matched = case_sensitive() ? absl::StartsWith(sanitized_path, prefix_)
++                                             : absl::StartsWithIgnoreCase(sanitized_path, prefix_);
++  return path_matched &&
+          RouteEntryImplBase::matchRoute(route_match_context, stream_info, random_value);
  }
  
- #[test]
--fn test_resource_monitor_get_resource_usage_recovers_from_panic() {
--  struct PanicMonitor;
--  impl resource_monitor::SynchronousFeedbackResourceMonitor for PanicMonitor {
-+fn test_resource_monitor_get_resource_usage_keeps_last_pressure_on_panic() {
-+  // Each call takes the next outcome, where `None` panics.
-+  struct ScriptedMonitor(std::sync::Mutex<std::collections::VecDeque<Option<f64>>>);
-+  impl resource_monitor::SynchronousFeedbackResourceMonitor for ScriptedMonitor {
-     fn resource_usage(&self) -> f64 {
--      panic!("intentional panic in resource_usage");
-+      let outcome = self.0.lock().unwrap().pop_front().unwrap();
-+      outcome.expect("intentional panic in resource_usage")
-     }
-   }
+@@ -1652,11 +1651,7 @@ PathRouteEntryImpl::PathRouteEntryImpl(const CommonVirtualHostSharedPtr& vhost,
+                                        ProtobufMessage::ValidationVisitor& validator,
+                                        Init::Manager& init_manager, absl::Status& creation_status)
+     : RouteEntryImplBase(vhost, route, factory_context, validator, init_manager, creation_status),
+-      path_matcher_(Matchers::PathMatcher::createExact(route.match().path(), !case_sensitive(),
+-                                                       factory_context)) {
+-  // The createExact function never returns nullptr.
+-  ASSERT(path_matcher_ != nullptr);
+-}
++      path_(route.match().path()) {}
  
--  let config_ptr = new_synchronous_feedback_config_ptr(Box::new(PanicMonitor));
-+  // A panic before any call returned reports 0, a later panic reports the last returned pressure,
-+  // and every returned pressure replaces the one a panic reports.
-+  let steps = [
-+    (None, 0.0),
-+    (Some(0.6), 0.6),
-+    (None, 0.6),
-+    (None, 0.6),
-+    (Some(0.3), 0.3),
-+    (None, 0.3),
-+  ];
-+  let config_ptr = new_synchronous_feedback_config_ptr(Box::new(ScriptedMonitor(
-+    std::sync::Mutex::new(steps.iter().map(|(outcome, _)| *outcome).collect()),
-+  )));
-+  for (index, (outcome, expected_pressure)) in steps.iter().enumerate() {
-+    let pressure = unsafe {
-+      resource_monitor::envoy_dynamic_module_on_resource_monitor_get_resource_usage(config_ptr)
-+    };
-+    assert_eq!(pressure, *expected_pressure, "step {index}: {outcome:?}");
-+  }
-+  unsafe {
-+    resource_monitor::envoy_dynamic_module_on_resource_monitor_config_destroy(config_ptr);
-+  }
-+}
-+
-+#[test]
-+fn test_resource_monitor_get_resource_usage_keeps_main_thread_pressure_on_panic() {
-+  // Each call takes the next outcome, where `None` panics.
-+  struct ScriptedMonitor(std::sync::Mutex<std::collections::VecDeque<Option<f64>>>);
-+  impl resource_monitor::SynchronousFeedbackResourceMonitor for ScriptedMonitor {
-+    fn resource_usage(&self) -> f64 {
-+      let outcome = self.0.lock().unwrap().pop_front().unwrap();
-+      outcome.expect("intentional panic in resource_usage")
-+    }
-+  }
-+
-+  // The test thread creates the monitor, so it stands for Envoy's main thread.
-+  let config_ptr = new_synchronous_feedback_config_ptr(Box::new(ScriptedMonitor(
-+    std::sync::Mutex::new([Some(0.6), Some(0.9), None].into_iter().collect()),
-+  )));
-+  let get_resource_usage = |config_ptr: usize| unsafe {
-+    resource_monitor::envoy_dynamic_module_on_resource_monitor_get_resource_usage(
-+      config_ptr as *const std::ffi::c_void,
-+    )
-+  };
-+  assert_eq!(get_resource_usage(config_ptr as usize), 0.6);
-+  let worker_config_ptr = config_ptr as usize;
-+  let worker_pressure = std::thread::spawn(move || get_resource_usage(worker_config_ptr))
-+    .join()
-+    .unwrap();
-+  assert_eq!(worker_pressure, 0.9);
-+  // A pressure returned on another thread does not replace the one a panic reports.
-+  assert_eq!(get_resource_usage(config_ptr as usize), 0.6);
-   unsafe {
--    assert_eq!(
--      resource_monitor::envoy_dynamic_module_on_resource_monitor_get_resource_usage(config_ptr),
--      0.0
--    );
-     resource_monitor::envoy_dynamic_module_on_resource_monitor_config_destroy(config_ptr);
-   }
+ void PathRouteEntryImpl::rewritePathHeader(Http::RequestHeaderMap& headers,
+                                            bool insert_envoy_original_path) const {
+@@ -1674,7 +1669,10 @@ bool PathRouteEntryImpl::matches(const RouteMatchContext& route_match_context,
+                                  const StreamInfo::StreamInfo& stream_info,
+                                  uint64_t random_value) const {
+   // Compare the path first, since it is cheaper than the other matchers and every check must pass.
+-  return path_matcher_->matchPathWithoutQuery(route_match_context.sanitizedPathWithoutQuery()) &&
++  const absl::string_view sanitized_path = route_match_context.sanitizedPathWithoutQuery();
++  const bool path_matched =
++      case_sensitive() ? sanitized_path == path_ : absl::EqualsIgnoreCase(sanitized_path, path_);
++  return path_matched &&
+          RouteEntryImplBase::matchRoute(route_match_context, stream_info, random_value);
  }
+ 
+@@ -1759,11 +1757,7 @@ PathSeparatedPrefixRouteEntryImpl::PathSeparatedPrefixRouteEntryImpl(
+     ProtobufMessage::ValidationVisitor& validator, Init::Manager& init_manager,
+     absl::Status& creation_status)
+     : RouteEntryImplBase(vhost, route, factory_context, validator, init_manager, creation_status),
+-      path_matcher_(Matchers::PathMatcher::createPrefix(route.match().path_separated_prefix(),
+-                                                        !case_sensitive(), factory_context)) {
+-  // The createPrefix function never returns nullptr.
+-  ASSERT(path_matcher_ != nullptr);
+-}
++      path_separated_prefix_(route.match().path_separated_prefix()) {}
+ 
+ void PathSeparatedPrefixRouteEntryImpl::rewritePathHeader(Http::RequestHeaderMap& headers,
+                                                           bool insert_envoy_original_path) const {
+@@ -1782,9 +1776,13 @@ bool PathSeparatedPrefixRouteEntryImpl::matches(const RouteMatchContext& route_m
+   // Compare the path first, since it is cheaper than the other matchers and every check must pass.
+   const absl::string_view sanitized_path = route_match_context.sanitizedPathWithoutQuery();
+   const size_t sanitized_size = sanitized_path.size();
+-  const size_t matcher_size = matcher().size();
+-  return sanitized_size >= matcher_size && path_matcher_->matchPathWithoutQuery(sanitized_path) &&
+-         (sanitized_size == matcher_size || sanitized_path[matcher_size] == '/') &&
++  const size_t matcher_size = path_separated_prefix_.size();
++  const bool path_matched =
++      sanitized_size >= matcher_size &&
++      (case_sensitive() ? absl::StartsWith(sanitized_path, path_separated_prefix_)
++                        : absl::StartsWithIgnoreCase(sanitized_pat
 ```
 
-**File**: `source/extensions/dynamic_modules/sdk/rust/src/resource_monitor.rs` (modified, +54/-5)
+**File**: `source/common/router/config_impl.h` (modified, +6/-6)
 ```diff
-@@ -15,8 +15,16 @@ use crate::{
+@@ -1191,7 +1191,7 @@ class UriTemplateMatcherRouteEntryImpl : public RouteEntryImplBase {
+ class PrefixRouteEntryImpl : public RouteEntryImplBase {
+ public:
+   // Router::PathMatchCriterion
+-  const std::string& matcher() const override { return path_matcher_->stringRepresentation(); }
++  const std::string& matcher() const override { return prefix_; }
+   PathMatchType matchType() const override { return PathMatchType::Prefix; }
+ 
+   // Router::Matchable
+@@ -1216,7 +1216,7 @@ class PrefixRouteEntryImpl : public RouteEntryImplBase {
+                        absl::Status& creation_status);
+ 
+ private:
+-  const Matchers::PathMatcherConstSharedPtr path_matcher_;
++  const std::string prefix_;
  };
- #[cfg(any(test, feature = "mock"))]
- use mockall::*;
-+use std::cell::Cell;
- use std::ffi::c_void;
- use std::ptr;
-+use std::sync::atomic::{AtomicU64, Ordering};
-+
-+thread_local! {
-+  // Set on the thread that creates the monitors, which is Envoy's main thread. Has no destructor,
-+  // so that reading it never registers one.
-+  static ON_MONITOR_CONFIG_THREAD: Cell<bool> = const { Cell::new(false) };
-+}
  
- /// The outcome of [`ResourceMonitor::update_resource_usage`].
- #[derive(Debug, Clone, Copy, PartialEq)]
-@@ -65,6 +73,10 @@ pub trait ResourceMonitor: Send + Sync {
- pub trait SynchronousFeedbackResourceMonitor: Send + Sync {
-   /// Returns the pressure of the resource, which is the ratio of its usage to its limit. Envoy
-   /// treats a negative or NaN pressure as 0, and a pressure above 1 as 1.
-+  ///
-+  /// When this method panics, Envoy gets the pressure that the most recent call on Envoy's main
-+  /// thread returned, which Envoy makes at each refresh of the overload manager, or 0 before such
-+  /// a call returns. That pressure stays in effect until a call returns again.
-   fn resource_usage(&self) -> f64;
+ /**
+@@ -1225,7 +1225,7 @@ class PrefixRouteEntryImpl : public RouteEntryImplBase {
+ class PathRouteEntryImpl : public RouteEntryImplBase {
+ public:
+   // Router::PathMatchCriterion
+-  const std::string& matcher() const override { return path_matcher_->stringRepresentation(); }
++  const std::string& matcher() const override { return path_; }
+   PathMatchType matchType() const override { return PathMatchType::Exact; }
  
-   /// Called when a load shed point with a trigger on the resource decides not to shed load, with
-@@ -75,7 +87,24 @@ pub trait SynchronousFeedbackResourceMonitor: Send + Sync {
- /// The resource monitor that a module configuration holds.
- pub(crate) enum ModuleResourceMonitor {
-   Refresh(Box<dyn ResourceMonitor>),
--  SynchronousFeedback(Box<dyn SynchronousFeedbackResourceMonitor>),
-+  SynchronousFeedback {
-+    monitor: Box<dyn SynchronousFeedbackResourceMonitor>,
-+    /// The bits of the `f64` pressure that `monitor` last returned on the main thread, which a
-+    /// panic reports again.
-+    last_resource_pressure_bits: AtomicU64,
-+  },
-+}
-+
-+impl ModuleResourceMonitor {
-+  pub(crate) fn new_synchronous_feedback(
-+    monitor: Box<dyn SynchronousFeedbackResourceMonitor>,
-+  ) -> Self {
-+    ON_MONITOR_CONFIG_THREAD.with(|on_config_thread| on_config_thread.set(true));
-+    Self::SynchronousFeedback {
-+      monitor,
-+      last_resource_pressure_bits: AtomicU64::new(0.0f64.to_bits()),
-+    }
-+  }
- }
+   // Router::Matchable
+@@ -1250,7 +1250,7 @@ class PathRouteEntryImpl : public RouteEntryImplBase {
+                      absl::Status& creation_status);
  
- /// The Envoy-side resource monitor configuration handle backed by an opaque Envoy pointer.
-@@ -238,7 +267,7 @@ pub fn envoy_dynamic_module_on_resource_monitor_config_new_impl(
-     if !envoy_config.enable_synchronous_feedback() {
-       return ptr::null();
-     }
--    return crate::wrap_into_c_void_ptr!(ModuleResourceMonitor::SynchronousFeedback(monitor));
-+    return crate::wrap_into_c_void_ptr!(ModuleResourceMonitor::new_synchronous_feedback(monitor));
-   }
-   match new_fn.and_then(|factory| factory(name, config, envoy_config)) {
-     Some(monitor) => crate::wrap_into_c_void_ptr!(ModuleResourceMonitor::Refresh(monitor)),
-@@ -299,11 +328,31 @@ ffi_export! {
-   ) -> f64 {
-     // Envoy only calls this hook for a monitor with synchronous feedback.
-     match &*(config_ptr as *const ModuleResourceMonitor) {
--      ModuleResourceMonitor::SynchronousFeedback(monitor) => monitor.resource_usage(),
-+      ModuleResourceMonitor::SynchronousFeedback {
-+        monitor,
-+        last_resource_pressure_bits,
-+      } => {
-+        let resource_pressure = monitor.resource_usage();
-+        // Every worker calls this on each load shed decision, so only the main thread, which calls
-+        // it at each refresh, writes the shared value.
-+        if ON_MONITOR_CONFIG_THREAD.with(Cell::get) {
-+          last_resource_pressure_bits.store(resource_pressure.to_bits(), Ordering::Relaxed);
+ private:
+-  const Matchers::PathMatcherConstSharedPtr path_matcher_;
++  const std::string path_;
+ };
+ 
+ /**
+@@ -1325,7 +1325,7 @@ class ConnectRouteEntryImpl : public RouteEntryImplBase {
+ class PathSeparatedPrefixRouteEntryImpl : public RouteEntryImplBase {
+ public:
+   // Router::PathMatchCriterion
+-  const std::string& matcher() const override { return path_matcher_->stringRepresentation(); }
++  const std::string& matcher() const override { return path_separated_prefix_; }
+   PathMatchType matchType() const override { return PathMatchType::PathSeparatedPrefix; }
+ 
+   // Router::Matchable
+@@ -1350,7 +1350,7 @@ class PathSeparatedPrefixRouteEntryImpl : public RouteEntryImplBase {
+                                     Init::Manager& init_manager, absl::Status& creation_status);
+ 
+ private:
+-  const Matchers::PathMatcherConstSharedPtr path_matcher_;
++  const std::string path_separated_prefix_;
+ };
+ 
+ // Contextual information used to construct the route actions for a match tree.
+```
+
+---
+
+### Incident Patch 3: `6370292c` (2026-12-15)
+**Commit Message**: http: fix stale lazy map key after HeaderMap::removeIf() (#49847)
+
+With 3 or more headers, lookups build `lazy_map_`, keyed by a
+`string_view` into the first entry with each name. If `removeIf()`
+removes that entry but keeps a later duplicate, the map key points into
+freed memory and the next `get()`, `remove()` or insert for that name
+reads it. A maintainer asked for this fix in public after private
+triage. No in-tree caller hits it, since `removePrefix()` and header
+mutation rules match on the name and remove every duplicate. It needs a
+predicate that keeps some duplicates, for example one that matches on
+the value.
+
+The fix notes when a removed entry owned the key of a surviving map
+entry and then clears `lazy_map_`, so `maybeMakeMap()` rebuilds it from
+live entries on the next lookup. That reuses existing code instead of
+re-keying the map in place.
+
+Risk Level: Low
+
+Testing: Added `HeaderMapImplTest.RemoveIfFirstDuplicateWithOwnedKey`
+and ran `bazel test --config=asan
+//test/common/http:header_map_impl_test` on Linux x86_64. Without the
+fix ASan reports `heap-use-after-free ... READ of size 42` in
+`HeaderMapImpl::getExisting()`, freed by `HeaderList::removeIf()`. With
+it, all 3
+
+**File**: `changelogs/current/bug_fixes/http__header-map-remove-if-stale-key.rst` (added, +3/-0)
+```diff
+@@ -0,0 +1,3 @@
++Fixed a stale lookup key in the HTTP header map after ``removeIf()`` removed the first of several
++headers with the same name while keeping others. Later lookups of that name could read freed
++memory. No built-in caller removes headers this way.
+```
+
+**File**: `source/common/http/header_map_impl.h` (modified, +10/-0)
+```diff
+@@ -242,13 +242,18 @@ class HeaderMapImpl : NonCopyable {
+       if (!lazy_map_.empty()) {
+         // Lazy map is used, iterate over its elements and remove those that satisfy the predicate
+         // from the map and from the list.
++        // Each map key is a view into the key of the first entry inserted for it. If that entry is
++        // removed while other entries with the same key remain, the map key would dangle.
++        bool removed_map_key_owner = false;
+         for (auto map_it = lazy_map_.begin(); map_it != lazy_map_.end();) {
+           auto& values_vec = map_it->second;
+           ASSERT(!values_vec.empty());
+           // The following call to absl::erase_if removes the elements that satisfy the
+           // UnaryPredicate and resizes the vector.
++          bool removed_key_owner = false;
+           absl::erase_if(values_vec, [&](HeaderNode it) {
+             if (p(*(it->entry_))) {
++              removed_key_owner |= map_it->first.data() == it->key().getStringView().data();
+               // Remove the element from the list.
+               if (pseudo_headers_end_ == it->entry_) {
+                 pseudo_headers_end_++;
+@@ -263,9 +268,14 @@ class HeaderMapImpl : NonCopyable {
+           if (values_vec.empty()) {
+             lazy_map_.erase(map_it++);
+           } else {
++            removed_map_key_owner |= removed_key_owner;
+             map_it++;
+           }
+         }
++        // Drop the map so that the next lookup rebuilds it with keys that point into live entries.
++        if (removed_map_key_owner) {
++          lazy_map_.clear();
 +        }
-+        resource_pressure
-+      },
-       ModuleResourceMonitor::Refresh(_) => 0.0,
-     }
+       } else {
+         // The lazy map isn't used, iterate over the list elements and remove elements that satisfy
+         // the predicate.
+```
+
+**File**: `test/common/http/header_map_impl_test.cc` (modified, +42/-0)
+```diff
+@@ -290,6 +290,48 @@ TEST(HeaderMapImplTest, RemoveIf) {
    }
--  on_panic = 0.0
-+  // Envoy reads 0 as no pressure, which would release every trigger and overload action on the
-+  // resource, so a panic keeps the last pressure, as a failed refresh does, though Envoy cannot
-+  // count it as a failed update.
-+  on_panic = match &*(config_ptr as *const ModuleResourceMonitor) {
-+    ModuleResourceMonitor::SynchronousFeedback {
-+      last_resource_pressure_bits,
-+      ..
-+    } => f64::from_bits(last_resource_pressure_bits.load(Ordering::Relaxed)),
-+    ModuleResourceMonitor::Refresh(_) => 0.0,
-+  }
  }
  
- ffi_export! {
-@@ -316,7 +365,7 @@ ffi_export! {
-     load_shed_point_name: abi::envoy_dynamic_module_type_envoy_buffer,
-   ) {
-     // Envoy only calls this hook for a monitor with synchronous feedback.
--    if let ModuleResourceMonitor::SynchronousFeedback(monitor) =
-+    if let ModuleResourceMonitor::SynchronousFeedback { monitor, .. } =
-       &*(config_ptr as *const ModuleResourceMonitor)
-     {
-       monitor.on_load_accepted(EnvoyBuffer::new_from_raw(
-```
-
----
-
-### Incident Patch 2: `7d84c186` (2026-12-14)
-**Commit Message**: test: deflake ExtProcSidestreamPushbackDeadlockTest.FullDuplexWithPassThroughServerFc3On (#50107)
-
-Commit Message: test: deflake
-ExtProcSidestreamPushbackDeadlockTest.FullDuplexWithPassThroughServerFc3On
-Additional Description:
-
-This has failed twice on main: on 11 December in `cto.jemalloc` at
-13d94534, and on 14 December in
-[`cto.noadmin`](https://github.com/envoyproxy/envoy/actions/runs/49249868661)
-at 7ea89e9a.
-
-```
-ext_proc_sidestream_pushback_deadlock_integration_test.cc:195: Failure
-Expected equality of these values:
-  1
-  counterValue(kPushbackSkipped)
-    Which is: 0
-```
-
-The test waits for the upstream to be paused, and then reads the counter
-of skipped push-backs once. The filter increments that one a little
-later, after it has handled the response body that paused the upstream,
-so it could still be 0. Wait for it instead.
-
-- [Reproduced at
-13d94534](https://github.com/envoyproxy/envoy/actions/runs/49252009454):
-the failing case alone, 9 failures in 1000 runs.
-- [With this
-change](https://github.com/envoyproxy/envoy/actions/runs/49258320566):
-the whole test target, no failures in 1000 runs.
-
-Both with the options of the `cto.jemalloc` job.
-
-Risk Level: low, test only
-Tes
-
-**File**: `test/extensions/filters/http/ext_proc/ext_proc_sidestream_pushback_deadlock_integration_test.cc` (modified, +2/-1)
-```diff
-@@ -192,7 +192,8 @@ class ExtProcSidestreamPushbackDeadlockTest : public ExtProcIntegrationTest {
-         });
-     verifyUpstreamAndSidestreamFlowControlPaused(/*expect_sidestream_paused=*/false);
-     if (flow_control_3_enabled) {
--      EXPECT_EQ(1, counterValue(kPushbackSkipped));
-+      // Recorded just after the upstream is paused, once the response body is handled.
-+      test_server_->waitForCounter(std::string(kPushbackSkipped), testing::Eq(1));
-     } else {
-       EXPECT_EQ(0, counterValue(kPushbackSkipped));
-     }
-```
-
----
-
-### Incident Patch 3: `1a12b5a9` (2026-12-14)
-**Commit Message**: test: Fix and speed up the gzip compressor_fuzz_test (#50110)
-
-Commit Message: test: Fix and speed up the gzip compressor_fuzz_test
-Additional Description:
-
-This timed out on main on 12 December, in
-[`asan`](https://github.com/envoyproxy/envoy/actions/runs/49029834135)
-at 78f23b94, where one corpus file, `testcase-6170333611884544`, took
-294.8 of the 300 seconds. It turned out that the test also wasn't
-checking the output for inputs with many chunks.
-
-**Not checking:** the decompressor limits the length of the output
-buffer to a multiple of the current input, to stop compression bombs.
-The test gave it the same buffer for every chunk, so with many chunks
-nearly all of them went over the limit, or failed to decompress as
-earlier ones had been cut short. These are counted as data errors, and
-the test skipped comparing the output with the input if there were any.
-For that corpus file it was about 98% of 173,859 chunks.
-
-**Slow:** the output buffer grew to 223MB for that file, where the input
-is 228KB. In debug builds `OwnedImpl::length()` adds up all of the
-slices, and the decompressor calls it at each step.
-
-This gives the decompressor an empty buffer for each chunk, as the
-decompres
-
-**File**: `test/extensions/compression/gzip/compressor_fuzz_test.cc` (modified, +12/-6)
-```diff
-@@ -32,7 +32,10 @@ DEFINE_PROTO_FUZZER(
- 
-   ZlibCompressorImpl compressor;
-   Stats::IsolatedStoreImpl stats_store;
--  Decompressor::ZlibDecompressorImpl decompressor{*stats_store.rootScope(), "test", 4096, 100};
-+  // Deflate can't reach this ratio, so that no valid output is taken for a compression bomb.
-+  constexpr uint64_t max_inflate_ratio = 2000;
-+  Decompressor::ZlibDecompressorImpl decompressor{*stats_store.rootScope(), "test", 4096,
-+                                                  max_inflate_ratio};
- 
-   ZlibCompressorImpl::CompressionLevel target_compression_level;
-   switch (input.compression_level()) {
-@@ -84,12 +87,15 @@ DEFINE_PROTO_FUZZER(
-     const bool last_chunk = i == input.data_chunks_size() - 1;
-     compressor.compress(buffer, last_chunk ? Envoy::Compression::Compressor::State::Finish
-                                            : Envoy::Compression::Compressor::State::Flush);
--    decompressor.decompress(buffer, full_output);
--  }
--  if (stats_store.counterFromString("test.zlib_data_error").value() == 0) {
--    RELEASE_ASSERT(full_input.toString() == full_output.toString(), "");
--    RELEASE_ASSERT(compressor.checksum() == decompressor.checksum(), "");
-+    // The decompressor limits the size of the output buffer relative to this input, so it needs to
-+    // be given an empty one each time.
-+    Buffer::OwnedImpl output;
-+    decompressor.decompress(buffer, output);
-+    full_output.move(output);
-   }
-+  RELEASE_ASSERT(stats_store.counterFromString("test.zlib_data_error").value() == 0, "");
-+  RELEASE_ASSERT(full_input.toString() == full_output.toString(), "");
-+  RELEASE_ASSERT(compressor.checksum() == decompressor.checksum(), "");
- }
- 
- } // namespace Fuzz
++// Regression test for removeIf() removing the first of several entries with the same key when the
++// keys are owned by the entries. The lazy map key is a view into the first entry's key, so it must
++// not be left pointing into the removed entry.
++TEST(HeaderMapImplTest, RemoveIfFirstDuplicateWithOwnedKey) {
++  TestRequestHeaderMapImpl headers;
++  const std::string duplicate_name = "x-duplicate-header-name-with-owned-storage";
++  const LowerCaseString duplicate_key(duplicate_name);
++
++  const auto add_owned = [&headers](absl::string_view key, absl::string_view value) {
++    HeaderString key_string;
++    key_string.setCopy(key);
++    HeaderString value_string;
++    value_string.setCopy(value);
++    headers.addViaMove(std::move(key_string), std::move(value_string));
++  };
++  add_owned(duplicate_name, "drop");
++  add_owned(duplicate_name, "keep");
++  add_owned("x-third-header-name-with-owned-storage", "third");
++
++  // This lookup builds the lazy map.
++  ASSERT_EQ(2, headers.get(duplicate_key).size());
++  EXPECT_EQ(1, headers.removeIf([&duplicate_name](const HeaderEntry& entry) {
++    return entry.key().getStringView() == duplicate_name && entry.value().getStringView() == "drop";
++  }));
++
++  // Add a header whose key has the same length as the removed one. Without sanitizers this tends
++  // to reuse the freed key storage, which changes what a dangling map key reads as. Under ASan the
++  // lookup below reports a heap-use-after-free.
++  std::string other_name = duplicate_name;
++  other_name[0] = 'y';
++  add_owned(other_name, "other");
++
++  const auto surviving = headers.get(duplicate_key);
++  ASSERT_EQ(1, surviving.size());
++  EXPECT_EQ("keep", surviving[0]->value().getStringView());
++
++  // Entries added after the removal are still found under the same key.
++  add_owned(duplicate_name, "added");
++  EXPECT_EQ(2, headers.get(duplicate_key).size());
++  EXPECT_EQ(1, headers.get(LowerCaseString(other_name)).size());
++}
++
+ TEST(HeaderMapImplTest, RemovePrefix) {
+   // These will match.
+   LowerCaseString key1 = LowerCaseString("X-prefix-foo");
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #50166** (2026-12-15): health_check: report exclusion changes from the multi health checker (@botengyao)
+- **PR #50143** (2026-12-15): ai_protocol_manager: gate request parsing on holdable JSON, simplify RequestMode, and skip request-only response filtering (@botengyao)
 - **PR #50135** (2026-12-14): zstd: bump to 1.6.0 (@sschepens)
 - **PR #50131** (2026-12-15): Revert "apm: rename BufferManager to IngestionBufferManager" (@tyxia)
-- **PR #50127** (2026-12-15): dynamic_modules: skip an empty append to a buffered body (@agrawroh)
-- **PR #50124** (2026-12-15): dynamic_modules: keep a stopped HTTP stream resumable after metadata (@agrawroh)
-- **PR #50123** (2026-12-15): dns_resolver: apply the lookup family fallback in the hickory resolver (@agrawroh)
-- **PR #50120** (2026-12-14): docs: Add a diagram of the overload manager (@phlax)
+- **PR #50130** (2026-12-16): dynamic_modules: cache labeled metric children per thread in the HTTP filter (@agrawroh)
+- **PR #50129** (2026-12-15): http: reserve the filter chain vectors from the factory count (@agrawroh)
 
 ---
 
@@ -1459,33 +1791,31 @@ decompres
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. dynamic_modules: keep the last pressure when a rust synchronous resource monitor
+## X. eds: add graceful_host_removal option for single-priority active health check wa
 
 **RULE**:
-When implementing operations in `changelogs/current/new_features/dynamic_modules__add-resource-monitor-support.rst`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in envoyproxy/envoy. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `api/envoy/config/cluster/v3/BUILD`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in envoyproxy/envoy. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `617875db`: dynamic_modules: keep the last pressure when a rust synchronous resource monitor panics. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `28d93d80`: eds: add graceful_host_removal option for single-priority active health check warmup. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `changelogs/current/new_features/dynamic_modules__add-resource-monitor-support.rst`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `api/envoy/config/cluster/v3/BUILD`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-``SynchronousFeedbackResourceMonitor::on_load_accepted``. When ``resource_usage`` panics, the Rust
-SDK reports the pressure that the most recent call on the main thread returned, or 0 before one
-returns.
+        "@xds//xds/annotations/v3:pkg",
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-``SynchronousFeedbackResourceMonitor::on_load_accepted``.
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `617875db` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `28d93d80` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-13T06:47:21.276Z",
+  "timestamp": "2026-12-16T10:44:07.926Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-react-react-native-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [react-react-native-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-13T06:47:21.276Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-16T10:44:07.926Z`  
 > **Learning ID**: `LEARN-EVO-react-react-native-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), G (Architecture Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), F (Design Intelligence)
-- **Confidence Rating**: 75%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), B (Product Intelligence), F (Design Intelligence)
+- **Confidence Rating**: 90%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from react-react-native-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/react-react-native-learnings.md`  
 > **Source**: github ([https://github.com/react/react-native](https://github.com/react/react-native))  
-> **Source Version**: `843ba988`  
+> **Source Version**: `cfafcca7`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-13T06:46:46.159Z  
+> **Timestamp**: 2026-12-16T10:43:21.443Z  
 > **Learning ID**: `learn-github-react-react-native`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/react-react-native-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/react/react-native](https://github.com/react/react-native))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-13T06:46:46.154Z  
+> **Harvest Timestamp**: 2026-12-16T10:43:21.438Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A framework for building native applications using React
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 127109 stars
+- **Stars / Engagement**: 127138 stars
 
 ---
 
@@ -651,476 +651,1225 @@ export {prepareDebuggerShellFromDotSlashFile};
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `49b677da` (2026-12-12)
-**Commit Message**: Fix `overflow: 'visible'` on `ScrollView` with a `refreshControl` on Android (#59789)
-
-On Android, a ScrollView with a refreshControl is wrapped in a
-ReactSwipeRefreshLayout. It kept ViewGroup's default clipChildren = true,
-which clips each child to its own bounds, so the ScrollView's content was
-cut at the ScrollView's edges even with overflow: 'visible'.
-
-Turn off child clipping, as ReactViewGroup and ReactScrollView already do.
-ReactScrollView still clips itself in onDraw unless its overflow is
-visible, so a ScrollView with the default overflow keeps clipping its
-content. The spinner is drawn inside its own bounds, so it is unaffected.
-
-**File**: `packages/react-native/ReactAndroid/src/main/java/com/facebook/react/views/swiperefresh/ReactSwipeRefreshLayout.kt` (modified, +4/-0)
-```diff
-@@ -31,6 +31,10 @@ public open class ReactSwipeRefreshLayout(reactContext: ReactContext) :
- 
-   override var hasChildPressedStateDelay: Boolean? = null
- 
-+  init {
-+    clipChildren = false
-+  }
-+
-   public override fun setRefreshing(refreshing: Boolean) {
-     this.refreshing = refreshing
- 
-```
-
----
-
-### Incident Patch 2: `843ba988` (2026-12-13)
-**Commit Message**: Fix Android ScrollView never sending onMomentumScrollEnd when a touch outside its content stops a fling (#60822)
-
-* Fix Android ScrollView never sending onMomentumScrollEnd when a touch outside its content stops a fling
-
-A touch outside the content view isn't intercepted, so it never starts a
-drag. Its ACTION_DOWN still cancels the post-touch runnable that would have
-emitted momentum end, and no new begin/end pair follows. JS ScrollView then
-thinks it is still animating and captures every touch until the next drag.
-
-Track whether a momentum begin is waiting for its end, and emit the end
-when the post-touch runnable is cancelled.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-Signed-off-by: Samuel Newman <[REDACTED_EMAIL]>
-
-* Trim comments
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-Signed-off-by: Samuel Newman <[REDACTED_EMAIL]>
-
-* Don't end momentum mid-drag, and finish post-touch cleanup
-
-A touch that catches a fling inside the content is intercepted, so
-onScrollBeginDrag fires before onTouchEvent cancels the post-touch
-runnable. The drag sends its own begin/end pair, so only end the
-cancelled fling when the touch isn't a drag, and also run the scroll
-ended and FPS l
-
-**File**: `packages/react-native/ReactAndroid/src/main/java/com/facebook/react/views/scroll/ReactHorizontalScrollView.kt` (modified, +13/-1)
-```diff
-@@ -162,6 +162,7 @@ constructor(context: Context, private val fpsListener: FpsListener? = null) :
-   private var dragging = false
-   private var pagingEnabled = false
-   private var postTouchRunnable: Runnable? = null
-+  private var momentumEndPending = false
-   private var sendMomentumEvents = false
-   private var scrollPerfTag: String? = null
-   private var endBackground: Drawable? = null
-@@ -267,6 +268,7 @@ constructor(context: Context, private val fpsListener: FpsListener? = null) :
-     dragging = false
-     pagingEnabled = false
-     postTouchRunnable = null
-+    momentumEndPending = false
-     _removeClippedSubviews = false
-     scrollEnabled = true
-     sendMomentumEvents = false
-@@ -1107,6 +1109,7 @@ constructor(context: Context, private val fpsListener: FpsListener? = null) :
- 
-     if (sendMomentumEvents) {
-       ReactScrollViewHelper.emitScrollMomentumBeginEvent(this, velocityX, velocityY)
-+      momentumEndPending = true
-     }
- 
-     activelyScrolling = false
-@@ -1139,7 +1142,8 @@ constructor(context: Context, private val fpsListener: FpsListener? = null) :
- 
-               if (stableFrames >= 3) {
-                 postTouchRunnable = null
--                if (sendMomentumEvents) {
-+                if (momentumEndPending) {
-+                  momentumEndPending = false
-                   ReactScrollViewHelper.emitScrollMomentumEndEvent(this@ReactHorizontalScrollView)
-                 }
-                 // Kotlin name is notifyUserDrivenScrollEnded; the _internal suffix is
-@@ -1171,6 +1175,14 @@ constructor(context: Context, private val fpsListener: FpsListener? = null) :
-       postTouchRunnable = null
-       getFlingAnimator().cancel()
-     }
-+    if (momentumEndPending) {
-+      momentumEndPending = false
-+      if (!dragging) {
-+        ReactScrollViewHelper.emitScrollMomentumEndEvent(this)
-+        ReactScrollViewHelper.notifyUserDrivenScrollEnded(this)
-+        disableFpsListener()
-+      }
-+    }
-   }
- 
-   private fun predictFinalScrollPosition(velocityX: Int): Int {
-```
-
-**File**: `packages/react-native/ReactAndroid/src/main/java/com/facebook/react/views/scroll/ReactNestedScrollView.kt` (modified, +15/-2)
-```diff
-@@ -4,7 +4,7 @@
-  * This source code is licensed under the MIT license found in the
-  * LICENSE file in the root directory of this source tree.
-  *
-- * @generated SignedSource<<1d384b60412db920a363fd903634e6d4>>
-+ * @generated SignedSource<<02801cd0d1f273d8e09e59eda92f4a5e>>
-  */
- 
- /**
-@@ -195,6 +195,7 @@ constructor(context: Context, private val fpsListener: FpsListener? = null) :
-   private var dragging = false
-   private var pagingEnabled = false
-   private var postTouchRunnable: Runnable? = null
-+  private var momentumEndPending = false
-   private var sendMomentumEvents = false
-   private var scrollPerfTag: String? = null
-   private var endBackground: Drawable? = null
-@@ -242,6 +243,7 @@ constructor(context: Context, private val fpsListener: FpsListener? = null) :
-     dragging = false
-     pagingEnabled = false
-     postTouchRunnable = null
-+    momentumEndPending = false
-     _removeClippedSubviews = false
-     scrollEnabled = true
-     sendMomentumEvents = false
-@@ -839,6 +841,7 @@ constructor(context: Context, private val fpsListener: FpsListener? = null) :
-     if (sendMomentumEvents) {
-       enableFpsListener()
-       ReactScrollViewHelper.emitScrollMomentumBeginEvent(this, velocityX, velocityY)
-+      momentumEndPending = true
-     }
- 
-     activelyScrolling = false
-@@ -861,7 +864,8 @@ constructor(context: Context, private val fpsListener: FpsListener? = null) :
- 
-               if (stableFrames >= 3) {
-                 postTouchRunnable = null
--                if (sendMomentumEvents) {
-+                if (momentumEndPending) {
-+                  momentumEndPending = false
-                   ReactScrollViewHelper.emitScrollMomentumEndEvent(this@ReactNestedScrollView)
-                 }
-                 // Kotlin name is notifyUserDrivenScrollEnded; the _internal suffix is
-@@ -890,6 +894,15 @@ constructor(context: Context, private val fpsListener: FpsListener? = null) :
-       postTouchRunnable = null
-       getFlingAnimator().cancel()
-     }
-+    if (momentumEndPending) {
-+      momentumEndPending = false
-+      // A drag emits its own begin/end pair. Any other touch won't, so finish this fling now.
-+      if (!dragging) {
-+        ReactScrollViewHelper.emitScrollMomentumEndEvent(this)
-+        ReactScrollViewHelper.notifyUserDrivenScrollEnded(this)
-+        disableFpsListener()
-+      }
-+    }
-   }
- 
-   // Predict where a fling would end up so we can scroll to the nearest snap offset.
-```
-
-**File**: `packages/react-native/ReactAndroid/src/main/java/com/facebook/react/views/scroll/ReactScrollView.kt` (modified, +14/-1)
-```diff
-@@ -187,6 +187,7 @@ constructor(context: Context, private val fpsListener: FpsListener? = null) :
-   private var dragging = false
-   private var pagingEnabled = false
-   private var postTouchRunnable: Runnable? = null
-+  private var momentumEndPending = false
-   private var sendMomentumEvents = false
-   private var scrollPerfTag: String? = null
-   private var endBackground: Drawable? = null
-@@ -234,6 +235,7 @@ constructor(context: Context, private val fpsListener: FpsListener? = null) :
-     dragging = false
-     pagingEnabled = false
-     postTouchRunnable = null
-+    momentumEndPending = false
-     _removeClippedSubviews = false
-     scrollEnabled = true
-     sendMomentumEvents = false
-@@ -831,6 +833,7 @@ constructor(context: Context, private val fpsListener: FpsListener? = null) :
-     if (sendMomentumEvents) {
-       enableFpsListener()
-       ReactScrollViewHelper.emitScrollMomentumBeginEvent(this, velocityX, velocityY)
-+      momentumEndPending = true
-     }
- 
-     activelyScrolling = false
-@@ -853,7 +856,8 @@ constructor(context: Context, private val fpsListener: FpsListener? = null) :
- 
-               if (stableFrames >= 3) {
-                 postTouchRunnable = null
--                if (sendMomentumEvents) {
-+                if (momentumEndPending) {
-+                  momentumEndPending = false
-                   ReactScrollViewHelper.emitScrollMomentumEndEvent(this@ReactScrollView)
-                 }
-                 // Kotlin name is notifyUserDrivenScrollEnded; the _internal suffix is
-@@ -882,6 +886,15 @@ constructor(context: Context, private val fpsListener: FpsListener? = null) :
-       postTouchRunnable = null
-       getFlingAnimator().cancel()
-     }
-+    if (momentumEndPending) {
-+      momentumEndPending = false
-+      // A drag emits its own begin/end pair. Any other touch won't, so finish this fling now.
-+      if (!dragging) {
-+        ReactScrollViewHelper.emitScrollMomentumEndEvent(this)
-+        ReactScrollViewHelper.notifyUserDrivenScrollEnded(this)
-+        disableFpsListener()
-+      }
-+    }
-   }
- 
-   // Predict where a fling would end up so we can scroll to the nearest snap offset.
-```
-
-**File**: `packages/react-native/ReactAndroid/src/test/java/com/facebook/react/views/scroll/ReactScrollViewTouchCancelTest.kt` (modified, +76/-0)
-```diff
-@@ -59,6 +59,7 @@ class ReactScrollViewTouchCancelTest(private val kind: String) {
-   private lateinit var activityController: ActivityController<Activity>
-   private lateinit var view: ViewGroup
-   private lateinit var beginDrag: (MotionEvent) -> Unit
-+  private lateinit var setSendMomentumEvents: (Boolean) -> Unit
-   private val fpsListener: FpsListener = mock()
-   private val scrollEndedListener: ScrollEndedListener = mock()
-   private val events = mutableListOf<ScrollEventType?>()
-@@ -98,6 +99,7 @@ class ReactScrollViewTouchCancelTest(private val kind: String) {
-                   .also {
-                     it.setScrollPerfTag(PERF_TAG)
-                     beginDrag = it::startDrag
-+                    setSendMomentumEvents = it::setSendMomentumEvents
-                   }
-           "horizontal" ->
-               object : ReactHorizontalScrollView(themedContext, fpsListener) {
-@@ -106,6 +108,7 @@ class ReactScrollViewTouchCancelTest(private val kind: String) {
-                   .also {
-                     it.setScrollPerfTag(PERF_TAG)
-                     beginDrag = it::startDrag
-+                    setSendMomentumEvents = it::setSendMomentumEvents
-                   }
-           else ->
-               object : ReactNestedScrollView(themedContext, fpsListener) {
-@@ -114,6 +117,7 @@ class ReactScrollViewTouchCancelTest(private val kind: String) {
-                   .also {
-                     it.setScrollPerfTag(PERF_TAG)
-                     beginDrag = it::startDrag
-+                    setSendMomentumEvents = it::setSendMomentumEvents
-                   }
-         }
-     view.addView(View(themedContext).apply { layout(0, 0, 1000, 1000) })
-@@ -182,6 +186,78 @@ class ReactScrollViewTouchCancelTest(private val kind: String) {
-     verify(scrollEndedListener).onScrollEnded(view)
-   }
- 
-+  @Test
-+  fun downAfterFlingEmitsMomentumEnd() {
-+    setSendMomentumEvents(true)
-+    startDragging()
-+    touch(MotionEvent.ACTION_UP)
-+    assertThat(events.count { it == ScrollEventType.MOMENTUM_BEGIN }).isEqualTo(1)
-+
-+    touch(MotionEvent.ACTION_DOWN)
-+    touch(MotionEvent.ACTION_UP)
-+
-+    assertThat(events.count { it == ScrollEventType.MOMENTUM_END }).isEqualTo(1)
-+    verify(fpsListener).disable(PERF_TAG)
-+    verify(scrollEndedListener).onScrollEnded(view)
-+    shadowOf(Looper.getMainLooper()).idleFor(Duration.ofSeconds(1))
-+    assertThat(events.count { it == ScrollEventType.MOMENTUM_BEGIN }).isEqualTo(1)
-+    assertThat(events.count { it == ScrollEventType.MOMENTUM_END }).isEqualTo(1)
-+  }
-+
-+  @Test
-+  fun dragThatCatchesFlingDoesNotEmitMomentumEndMidDrag() {
-+    setSendMomentumEvents(true)
-+    startDragging()
-+    touch(MotionEvent.ACTION_UP)
-+    events.clear()
-+
-+    val down = MotionEvent.obtain(0L, 48L, MotionEvent.ACTION_DOWN, 50f, 20f, 0)
-+    try {
-+      beginDrag(down)
-+      view.onTouchEvent(down)
-+    } finally {
-+      down.recycle()
-+    }
-+    assertThat(events).containsExactly(ScrollEventType.BEGIN_DRAG)
-+
-+    touch(MotionEvent.ACTION_UP)
-+    shadowOf(Looper.getMainLooper()).idleFor(Duration.ofSeconds(1))
-+
-+    assertThat(events)
-+        .containsExactly(
-+            ScrollEventType.BEGIN_DRAG,
-+            ScrollEventType.END_DRAG,
-+            ScrollEventType.MOMENTUM_BEGIN,
-+            ScrollEventType.MOMENTUM_END,
-+        )
-+  }
-+
-+  @Test
-+  fun downAfterMomentumEndDoesNotEmitAnotherMomentumEnd() {
-+    setSendMomentumEvents(true)
-+    startDragging()
-+    touch(MotionEvent.ACTION_UP)
-+    shadowOf(Looper.getMainLooper()).idleFor(Duration.ofSeconds(1))
-+    assertThat(events.count { it == ScrollEventType.MOMENTUM_END }).isEqualTo(1)
-+
-+    touch(MotionEvent.ACTION_DOWN)
-+    touch(MotionEvent.ACTION_UP)
-+
-+    assertThat(events.count { it == ScrollEventType.MOMENTUM_END }).isEqualTo(1)
-+  }
-+
-+  @Test
-+  fun momentumEndStillEmittedIfMomentumEventsAreDisabledMidFling() {
-+    setSendMomentumEvents(true)
-+    startDragging()
-+    touch(MotionEvent.ACTION_UP)
-+    setSendMomentumEvents(false)
-+
-+    touch(MotionEvent.ACTION_DOWN)
-+
-+    assertThat(events.count { it == ScrollEventType.MOMENTUM_END }).isEqualTo(1)
-+  }
-+
-   private fun startDragging() {
-     touch(MotionEvent.ACTION_DOWN)
-     val event = MotionEvent.obtain(0L, 16L, MotionEvent.ACTION_MOVE, 50f, 20f, 0)
-```
-
----
-
-### Incident Patch 3: `0fddad93` (2026-12-11)
-**Commit Message**: Cache text ViewManager callback and AssetManager in FabricUIManager
+### Incident Patch 1: `cfafcca7` (2026-12-16)
+**Commit Message**: Move Fantom test cleanup into suite hooks (#60920)
 
 Summary:
-Lazily caches `ReactTextViewManagerCallback` and `AssetManager` in `volatile` fields on `FabricUIManager` so `measureText` and `prepareTextLayout` stop acquiring `Synchronized ViewManagerRegistry.get("RCTText")` and traversing `ContextWrapper.getAssets()` on every text measurement or preparation call.
 
-Under `simpleperf` (6T parallel Android text measurement on API 35 arm64), `ViewManagerRegistry.get` dropped from `0.13%` to `0.00%`.
+## Context
+Inline `try`/`finally` blocks repeat test resource cleanup alongside assertions. A narrowly scoped `afterEach` also runs after failed setup or assertions without making unrelated tests restore state they never changed.
 
-Changelog:
-[Android][Changed] - Cache text ViewManager callback and AssetManager in FabricUIManager to avoid synchronized ViewManagerRegistry lookups during text layout
+## Changes
+- Replace 33 inline cleanup blocks across 11 Fantom suites with scoped hooks. Put tests that share setup or teardown in nested `describe` blocks.
+- Keep the mid-test decorator reset in the test because it is part of the behavior being asserted. No production code changes.
 
-Signed-off-by: Peter Abbondanzo <[REDACTED_EMAIL]>
+Changelog: [Internal]
 
-Reviewed By: christophpurrer
+Reviewed By: javache
 
-Differential Revision: D137724236
+Differential Revision: D138862420
 
-Pull Request resolved: https://github.com/react/react-native/pull/60762
+Pull Request resolved: https://github.com/react/react-native/pull/60920
 
-**File**: `packages/react-native/ReactAndroid/src/main/java/com/facebook/react/fabric/FabricUIManager.java` (modified, +30/-13)
+**File**: `packages/react-native/Libraries/Animated/__tests__/AnimatedBackend-itest.js` (modified, +61/-50)
 ```diff
-@@ -20,6 +20,7 @@
+@@ -913,48 +913,65 @@ test('animate width with memo and rerender (js sync test)', () => {
+   );
+ });
  
- import android.annotation.SuppressLint;
- import android.content.Context;
-+import android.content.res.AssetManager;
- import android.graphics.Point;
- import android.os.SystemClock;
- import android.view.View;
-@@ -188,6 +189,9 @@ public class FabricUIManager
-   private final ViewManagerRegistry mViewManagerRegistry;
+-// A native scroll event pushes its values outside the frame loop. It must not
+-// step running time-based animations: frames step them with the frame time, so
+-// stepping them at the push's own time as well would move them whenever the
+-// two times differ.
+-test('native scroll event does not step a running timing animation', () => {
+-  const scrollViewRef = createRef<HostInstance>();
+-  const viewRef = createRef<HostInstance>();
+-  const scrollFollowerRef = createRef<HostInstance>();
+-  let _translateX;
++describe('native scroll events', () => {
++  let mockClock: Fantom.HighResTimeStampMock | null = null;
++  let animation: ReturnType<typeof Animated.timing> | null = null;
++
++  afterEach(() => {
++    const runningAnimation = animation;
++    const clock = mockClock;
++    animation = null;
++    mockClock = null;
++
++    if (runningAnimation != null) {
++      Fantom.runTask(() => runningAnimation.stop());
++      // Flush the work queued by stopping the animation.
++      Fantom.runWorkLoop();
++    }
++    clock?.uninstall();
++  });
  
-   private final TextEffectRegistry mTextEffectRegistry = new TextEffectRegistry();
-+  private volatile @Nullable ReactTextViewManagerCallback mReactTextViewManagerCallback = null;
-+  private volatile boolean mReactTextViewManagerCallbackResolved = false;
-+  private volatile @Nullable AssetManager mCachedAssets = null;
+-  component MyApp() {
+-    const scrollY = useAnimatedValue(0);
+-    const translateX = useAnimatedValue(0);
+-    _translateX = translateX;
+-    return (
+-      <View style={{flex: 1}}>
+-        <Animated.View
+-          ref={viewRef}
+-          style={{width: 10, height: 10, transform: [{translateX}]}}
+-        />
+-        <Animated.View
+-          ref={scrollFollowerRef}
+-          style={{width: 10, height: 10, transform: [{translateY: scrollY}]}}
+-        />
+-        <Animated.ScrollView
+-          ref={scrollViewRef}
+-          onScroll={Animated.event(
+-            [{nativeEvent: {contentOffset: {y: scrollY}}}],
+-            {useNativeDriver: true},
+-          )}>
+-          <View style={{height: 1000, width: 100}} />
+-        </Animated.ScrollView>
+-      </View>
+-    );
+-  }
++  // A native scroll event pushes its values outside the frame loop. It must not
++  // step running time-based animations: frames step them with the frame time, so
++  // stepping them at the push's own time as well would move them whenever the
++  // two times differ.
++  test('native scroll event does not step a running timing animation', () => {
++    const scrollViewRef = createRef<HostInstance>();
++    const viewRef = createRef<HostInstance>();
++    const scrollFollowerRef = createRef<HostInstance>();
++    let _translateX;
++
++    component MyApp() {
++      const scrollY = useAnimatedValue(0);
++      const translateX = useAnimatedValue(0);
++      _translateX = translateX;
++      return (
++        <View style={{flex: 1}}>
++          <Animated.View
++            ref={viewRef}
++            style={{width: 10, height: 10, transform: [{translateX}]}}
++          />
++          <Animated.View
++            ref={scrollFollowerRef}
++            style={{width: 10, height: 10, transform: [{translateY: scrollY}]}}
++          />
++          <Animated.ScrollView
++            ref={scrollViewRef}
++            onScroll={Animated.event(
++              [{nativeEvent: {contentOffset: {y: scrollY}}}],
++              {useNativeDriver: true},
++            )}>
++            <View style={{height: 1000, width: 100}} />
++          </Animated.ScrollView>
++        </View>
++      );
++    }
  
-   private final BatchEventDispatchedListener mBatchEventDispatchedListener;
+-  // Stamp pushes far later than the frame clock, as on device, where a push
+-  // between frames runs later than the next frame's vsync time.
+-  const mockClock = Fantom.installHighResTimeStampMock();
+-  mockClock.setTime(1e12);
+-  let animation;
+-  try {
++    // Stamp pushes far later than the frame clock, as on device, where a push
++    // between frames runs later than the next frame's vsync time.
++    const clock = Fantom.installHighResTimeStampMock();
++    mockClock = clock;
++    clock.setTime(1e12);
+     const root = Fantom.createRoot();
+     Fantom.runTask(() => {
+       root.render(<MyApp />);
+@@ -980,13 +997,14 @@ test('native scroll event does not step a running timing animation', () => {
+       getTransformValue(viewElement, 'translateX');
  
-@@ -663,6 +667,28 @@ public long measure(
-         null);
+     Fantom.runTask(() => {
+-      animation = Animated.timing(nullthrows(_translateX), {
++      const timing = Animated.timing(nullthrows(_translateX), {
+         toValue: 100,
+         duration: 1000,
+         easing: Easing.linear,
+         useNativeDriver: true,
+       });
+-      animation.start();
++      animation = timing;
++      timing.start();
+     });
+     Fantom.unstable_produceFramesForDuration(500);
+ 
+@@ -1003,12 +1021,5 @@ test('native scroll event does not step a running timing animation', () => {
+     Fantom.unstable_produceFramesForDuration(100);
+     expect(getTranslateX()).toBeGreaterThan(beforeScroll);
+     expect(getTranslateX()).toBeLessThan(100);
+-  } finally {
+-    Fantom.runTask(() => {
+-      animation?.stop();
+-    });
+-    // Flush the work queued by stopping the animation.
+-    Fantom.runWorkLoop();
+-    mockClock.uninstall();
+-  }
++  });
+ });
+```
+
+**File**: `packages/react-native/Libraries/Components/Touchable/__tests__/TouchableHighlight-itest.js` (modified, +14/-13)
+```diff
+@@ -475,17 +475,21 @@ describe('<TouchableHighlight>', () => {
+         );
+       });
+ 
+-      // Regression test for #54933: a `React.Fragment` cannot accept the
+-      // underlay style applied via `cloneElement`, so the highlight effect
+-      // is silently broken. Render the Fragment unchanged and surface an
+-      // actionable dev warning pointing the user at wrapping in <View>.
+-      it('logs a dev warning when given a React.Fragment as a child', () => {
++      describe('unsupported Fragment children', () => {
+         const originalConsoleWarn = console.warn;
+-        const mockConsoleWarn = jest.fn();
+-        // $FlowExpectedError[cannot-write]
+-        console.warn = mockConsoleWarn;
+ 
+-        try {
++        afterEach(() => {
++          Object.defineProperty(console, 'warn', {value: originalConsoleWarn});
++        });
++
++        // Regression test for #54933: a `React.Fragment` cannot accept the
++        // underlay style applied via `cloneElement`, so the highlight effect
++        // is silently broken. Render the Fragment unchanged and surface an
++        // actionable dev warning pointing the user at wrapping in <View>.
++        it('logs a dev warning when given a React.Fragment as a child', () => {
++          const mockConsoleWarn = jest.fn();
++          Object.defineProperty(console, 'warn', {value: mockConsoleWarn});
++
+           const root = Fantom.createRoot();
+ 
+           Fantom.runTask(() => {
+@@ -511,10 +515,7 @@ describe('<TouchableHighlight>', () => {
+           expect(mockConsoleWarn.mock.calls[0][0]).toContain(
+             'TouchableHighlight does not support React.Fragment as a child',
+           );
+-        } finally {
+-          // $FlowExpectedError[cannot-write]
+-          console.warn = originalConsoleWarn;
+-        }
++        });
+       });
+     });
+   });
+```
+
+**File**: `packages/react-native/Libraries/Lists/__tests__/FlatList-itest.js` (modified, +19/-11)
+```diff
+@@ -635,15 +635,25 @@ describe('<FlatList>', () => {
+       expect(lastCall.viewableItems.length).toBeGreaterThan(0);
+     });
+ 
+-    it('respects minimumViewTime before reporting items', () => {
+-      const root = Fantom.createRoot({
+-        viewportWidth: 400,
+-        viewportHeight: 200,
++    describe('minimumViewTime', () => {
++      let timerMock: Fantom.TimerMock | null = null;
++
++      afterEach(() => {
++        const timers = timerMock;
++        timerMock = null;
++        timers?.uninstall();
+       });
+-      const onViewableItemsChanged = jest.fn();
+-      const flatListRef = createRef<FlatList<{key: string}>>();
+-      const timers = Fantom.installTimerMock();
+-      try {
++
++      it('respects minimumViewTime before reporting items', () => {
++        const root = Fantom.createRoot({
++          viewportWidth: 400,
++          viewportHeight: 200,
++        });
++        const onViewableItemsChanged = jest.fn();
++        const flatListRef = createRef<FlatList<{key: string}>>();
++        const timers = Fantom.installTimerMock();
++        timerMock = timers;
++
+         Fantom.runTask(() => {
+           root.render(
+             <FlatList
+@@ -689,9 +699,7 @@ describe('<FlatList>', () => {
+         timers.advanceTimersByTime(200);
+ 
+         expect(onViewableItemsChanged).toHaveBeenCalled();
+-      } finally {
+-        timers.uninstall();
+-      }
++      });
+     });
+ 
+     it('waits for interaction before reporting items when waitForInteraction is set', () => {
+```
+
+**File**: `packages/react-native/Libraries/ReactNative/__tests__/AppRegistry-itest.js` (modified, +381/-367)
+```diff
+@@ -31,425 +31,439 @@ class ErrorBoundary extends React.Component<
+   }
+ }
+ 
+-it('renders a registered component with the initial props passed to runApplication', () => {
+-  component App(testID: string) {
+-    return <View testID={testID} />;
+-  }
++describe('AppRegistry', () => {
++  it('exposes registered sections through the public registry queries', () => {
++    component Empty() {
++      return null;
++    }
+ 
+-  const appKey = 'AppWithInitialProps';
+-  AppRegistry.registerComponent(appKey, () => App);
+-  const root = Fantom.createRoot();
+-  try {
+-    Fantom.runTask(() => {
+-      AppRegistry.runApplication(appKey, {
+-        initialProps: {testID: 'registered-app'},
+-        rootTag: root.getRootTag(),
+-      });
+-    });
++    const sectionKey = 'PublicSection';
++    const appKey = 'RegularApp';
++    AppRegistry.registerSection(sectionKey, () => Empty);
++    AppRegistry.registerComponent(appKey, () => Empty);
++
++    expect(AppRegistry.getAppKeys()).toContain(sectionKey);
++    expect(AppRegistry.getAppKeys()).toContain(appKey);
++    expect(AppRegistry.getSectionKeys()).toContain(sectionKey);
++    expect(AppRegistry.getSectionKeys()).not.toContain(appKey);
++
++    const runnable = AppRegistry.getRunnable(sectionKey);
++    expect(typeof runnable).toBe('function');
++    expect(AppRegistry.getSections()[sectionKey]).toBe(runnable);
++    expect(AppRegistry.getSections()[appKey]).toBeUndefined();
++    const registry = AppRegistry.getRegistry();
++    expect(registry.sections).toContain(sectionKey);
++    expect(registry.runnables[sectionKey]).toBe(runnable);
++    expect(registry.runnables[appKey]).toBe(AppRegistry.getRunnable(appKey));
++  });
+ 
+-    expect(root.getRenderedOutput({props: ['^testID$']}).toJSX())
+-      .toMatchInlineSnapshot(`
+-        <rn-view
+-          testID="registered-app"
+-        />
+-      `);
+-  } finally {
+-    root.destroy();
+-  }
+-});
++  describe('deprecated section argument', () => {
++    const originalConsoleWarn = console.warn;
+ 
+-// The OSS Fabric renderer is synced separately from the internal build.
+-if (!Fantom.getConstants().isOSS) {
+-  it('prefixes IDs generated by useId for a configured root', () => {
+-    const onRender = jest.fn();
+-    component App() {
+-      const id = useId();
+-      useLayoutEffect(() => {
+-        onRender(id);
+-      }, [id]);
+-      return null;
+-    }
++    afterEach(() => {
++      Object.defineProperty(console, 'warn', {value: originalConsoleWarn});
++    });
+ 
+-    const appKey = 'AppWithIdentifierPrefix';
+-    const identifierPrefix = 'app-registry-test-';
+-    AppRegistry.registerComponent(appKey, () => App, {identifierPrefix});
+-    const root = Fantom.createRoot();
+-    try {
+-      Fantom.runTask(() => {
+-        AppRegistry.runApplication(appKey, {
+-          initialProps: {},
+-          rootTag: root.getRootTag(),
+-        });
+-      });
++    it('warns about the deprecated boolean without changing how sections are registered', () => {
++      component Empty() {
++        return null;
++      }
+ 
+-      expect(onRender).toHaveBeenCalledTimes(1);
+-      expect(onRender.mock.calls[0][0]).toContain(identifierPrefix);
+-    } finally {
+-      root.destroy();
+-    }
++      const mockWarn = jest.fn();
++      Object.defineProperty(console, 'warn', {value: mockWarn});
++      AppRegistry.registerSection('ExplicitSection', () => Empty);
++      AppRegistry.registerConfig([
++        {appKey: 'ConfiguredSection', component: () => Empty, section: true},
++      ]);
++      expect(mockWarn).not.toHaveBeenCalled();
++
++      expect(
++        AppRegistry.registerComponent('LegacySection', () => Empty, true),
++      ).toBe('LegacySection');
++      expect(
++        AppRegistry.registerComponent('LegacyComponent', () => Empty, false),
++      ).toBe('LegacyComponent');
++      expect(mockWarn).toHaveBeenCalledTimes(2);
++      for (const [message] of mockWarn.mock.calls) {
++        expect(message).toContain('Use AppRegistry.registerSection');
++      }
++
++      const sectionKeys = AppRegistry.getSectionKeys();
++      expect(sectionKeys).toContain('ExplicitSection');
++      expect(sectionKeys).toContain('ConfiguredSection');
++      expect(sectionKeys).toContain('LegacySection');
++      expect(sectionKeys).not.toContain('LegacyComponent');
++      expect(AppRegistry.getAppKeys()).toContain('LegacyComponent');
++    });
+   });
+-}
+ 
+-it('registers and runs both components and custom runnables', () => {
+-  component ConfiguredApp() {
+-    return <View testID="configured-app" />;
+-  }
++  it('passes start data to registered headless tasks and cancels a cancellable task', () => {
++    const run = jest.fn((_data: unknown) => Promise.resolve());
++    const runCancellable = jest.fn((_data: unknown) => Promise.resolve());
++    const cancel = jest.fn();
++    AppRegistry.registerHeadlessTask('PublicHeadlessTask', () => run);
++    AppRegistry.registerCancellableHeadlessTask(
++      'PublicCancellableTask',
++      () => runCancellable,
++      () => cancel,
++    );
+ 
+-  const configuredRun 
+```
+
+**File**: `packages/react-native/Libraries/ReactNative/__tests__/flushSync-itest.js` (modified, +12/-14)
+```diff
+@@ -46,10 +46,6 @@ function renderCounter(props?: CounterProps): Fantom.Root {
+   return root;
+ }
+ 
+-beforeEach(() => {
+-  log = [];
+-});
+-
+ (ReactNativeFeatureFlags.enableFlushSync() ? it.skip : it)(
+   'is not exported when enableFlushSync is disabled',
+   () => {
+@@ -61,8 +57,8 @@ beforeEach(() => {
+   'flushSync',
+   () => {
+     let flushSync: NonNullable<typeof maybeFlushSync>;
+-
+     beforeEach(() => {
++      log = [];
+       flushSync = nullthrows(maybeFlushSync);
+     });
+ 
+@@ -145,12 +141,17 @@ beforeEach(() => {
+       expect(log).toEqual(['render:1', 'layout:1', 'after']);
+     });
+ 
+-    it('warns and defers the update when called during commit', () => {
++    describe('during commit', () => {
+       const originalConsoleError = console.error;
+-      const consoleErrorSpy = jest.fn();
+-      // $FlowFixMe[cannot-write]
+-      console.error = consoleErrorSpy;
+-      try {
++
++      afterEach(() => {
++        Object.defineProperty(console, 'error', {value: originalConsoleError});
++      });
++
++      it('warns and defers the update when called during commit', () => {
++        const consoleErrorSpy = jest.fn();
++        Object.defineProperty(console, 'error', {value: consoleErrorSpy});
++
+         let didFlush = false;
+         function App(): React.Node {
+           useLayoutEffect(() => {
+@@ -185,10 +186,7 @@ beforeEach(() => {
+         } else {
+           expect(consoleErrorSpy).not.toHaveBeenCalled();
+         }
+-      } finally {
+-        // $FlowFixMe[cannot-write]
+-        console.error = originalConsoleError;
+-      }
++      });
+     });
+   },
+ );
+```
+
+**File**: `packages/react-native/src/private/errorreporting/__tests__/ErrorReportingDev-itest.js` (modified, +41/-27)
+```diff
+@@ -52,12 +52,17 @@ it('does not report an ordinary console error to native with default handling',
+   expect(reports).toEqual([]);
+ });
+ 
+-it('continues the microtask checkpoint after an uncaught task error with default handling', () => {
+-  const error = new Error('uncaught task error');
+-  const microtask = jest.fn();
+-  const previousHandler = ErrorUtils.getGlobalHandler();
+-  ErrorUtils.setGlobalHandler(rnErrorHandler);
+-  try {
++describe('uncaught task errors', () => {
++  const originalErrorHandler = ErrorUtils.getGlobalHandler();
++
++  afterEach(() => {
++    ErrorUtils.setGlobalHandler(originalErrorHandler);
++  });
++
++  it('continues the microtask checkpoint after an uncaught task error with default handling', () => {
++    const error = new Error('uncaught task error');
++    const microtask = jest.fn();
++    ErrorUtils.setGlobalHandler(rnErrorHandler);
+     const reports = Fantom.captureNativeErrors(() => {
+       try {
+         Fantom.runTask(() => {
+@@ -72,34 +77,43 @@ it('continues the microtask checkpoint after an uncaught task error with default
+ 
+     expect(reports).toEqual([]);
+     expect(microtask).toHaveBeenCalledTimes(1);
+-  } finally {
+-    ErrorUtils.setGlobalHandler(previousHandler);
+-  }
++  });
+ });
+ 
+-it('forwards console output without reporting to native when the app opts out', () => {
+-  const error = new Error('console output only');
++describe('console reporting opt-out', () => {
+   const originalConsoleError = console.error;
+-  const forward: (...args: Array<unknown>) => void =
+-    console.error.bind(console);
+-  const print = jest.fn((...args: Array<unknown>) => forward(...args));
+-  // $FlowExpectedError[cannot-write] - Install an app console wrapper.
+-  console.error = print;
+-  // $FlowExpectedError[prop-missing] - React Native adds this console option.
+-  const previous = console.reportErrorsAsExceptions;
+-  // $FlowExpectedError[prop-missing] - Opt out of native exception reporting.
+-  console.reportErrorsAsExceptions = false;
+-  try {
++  const testConsole: interface {reportErrorsAsExceptions?: boolean} = console;
++  const originalReportErrorsAsExceptions = Object.getOwnPropertyDescriptor(
++    testConsole,
++    'reportErrorsAsExceptions',
++  );
++
++  afterEach(() => {
++    Object.defineProperty(console, 'error', {value: originalConsoleError});
++    if (originalReportErrorsAsExceptions == null) {
++      delete testConsole.reportErrorsAsExceptions;
++    } else {
++      Object.defineProperty(
++        testConsole,
++        'reportErrorsAsExceptions',
++        originalReportErrorsAsExceptions,
++      );
++    }
++  });
++
++  it('forwards console output without reporting to native when the app opts out', () => {
++    const error = new Error('console output only');
++    const forward: (...args: Array<unknown>) => void =
++      console.error.bind(console);
++    const print = jest.fn((...args: Array<unknown>) => forward(...args));
++    Object.defineProperty(console, 'error', {value: print});
++    testConsole.reportErrorsAsExceptions = false;
++
+     const reports = Fantom.captureNativeErrors(() => {
+       Fantom.runTask(() => console.error(error));
+     });
+ 
+     expect(print.mock.calls).toEqual([[error]]);
+     expect(reports).toEqual([]);
+-  } finally {
+-    // $FlowExpectedError[cannot-write] - Restore the console method.
+-    console.error = originalConsoleError;
+-    // $FlowExpectedError[prop-missing] - Restore the console option.
+-    console.reportErrorsAsExceptions = previous;
+-  }
++  });
+ });
+```
+
+**File**: `packages/react-native/src/private/errorreporting/__tests__/ErrorReportingProd-itest.js` (modified, +187/-175)
+```diff
+@@ -17,29 +17,19 @@ import ExceptionsManager from '../../../../Libraries/Core/ExceptionsManager';
+ import * as Fantom from '@react-native/fantom';
+ import * as React from 'react';
+ 
+-it('still reports an uncaught warning-type error as fatal if the decorator fails', () => {
+-  const error = new Error('uncaught warning-type error');
+-  Object.defineProperty(error, 'type', {value: 'warn'});
+-  const decorate = jest.fn(() => {
+-    throw new Error('decorator failed');
+-  });
+-  function BrokenComponent(): null {
+-    throw error;
+-  }
+-  ExceptionsManager.unstable_setExceptionDecorator(decorate);
+-  try {
+-    const root = Fantom.createRoot();
+-    const reports = Fantom.captureNativeErrors(() => {
+-      Fantom.runTask(() => root.render(<BrokenComponent />));
+-    });
+-    expect(decorate).toHaveBeenCalledTimes(1);
+-    expect(reports).toHaveLength(1);
+-    expect(reports[0].message).toContain(error.message);
+-    expect(reports[0].isFatal).toBe(true);
+-  } finally {
+-    ExceptionsManager.unstable_setExceptionDecorator(null);
+-  }
+-});
++const originalConsoleError = console.error;
++
++function restoreConsoleError(): void {
++  Object.defineProperty(console, 'error', {value: originalConsoleError});
++}
++
++function mockConsoleError(): JestMockFn<Array<unknown>, void> {
++  const forward: (...args: Array<unknown>) => void =
++    console.error.bind(console);
++  const print = jest.fn((...args: Array<unknown>) => forward(...args));
++  Object.defineProperty(console, 'error', {value: print});
++  return print;
++}
+ 
+ it('reports an ordinary console error as nonfatal with default handling', () => {
+   const reports = Fantom.captureNativeErrors(() => {
+@@ -51,49 +41,66 @@ it('reports an ordinary console error as nonfatal with default handling', () =>
+   ]);
+ });
+ 
+-it('forwards console output without reporting to native when the app opts out', () => {
+-  const error = new Error('console output only');
+-  const originalConsoleError = console.error;
+-  const forward: (...args: Array<unknown>) => void =
+-    console.error.bind(console);
+-  const print = jest.fn((...args: Array<unknown>) => forward(...args));
+-  // $FlowExpectedError[cannot-write] - Install an app console wrapper.
+-  console.error = print;
+-  // $FlowExpectedError[prop-missing] - React Native adds this console option.
+-  const previous = console.reportErrorsAsExceptions;
+-  // $FlowExpectedError[prop-missing] - Opt out of native exception reporting.
+-  console.reportErrorsAsExceptions = false;
+-  try {
+-    const reports = Fantom.captureNativeErrors(() => {
+-      Fantom.runTask(() => console.error(error));
++it('does not drop frames from a console error with framesToPop metadata', () => {
++  const reports = Fantom.captureNativeErrors(() => {
++    Fantom.runTask(() => {
++      for (const framesToPop of [0, 1]) {
++        const error = new Error('console diagnostic');
++        Object.defineProperty(error, 'framesToPop', {value: framesToPop});
++        console.error(error);
++      }
+     });
+-
+-    expect(print.mock.calls).toEqual([[error]]);
+-    expect(reports).toEqual([]);
+-  } finally {
+-    // $FlowExpectedError[cannot-write] - Restore the console method.
+-    console.error = originalConsoleError;
+-    // $FlowExpectedError[prop-missing] - Restore the console option.
+-    console.reportErrorsAsExceptions = previous;
+-  }
++  });
++  expect(reports).toHaveLength(2);
++  expect(reports[0].stackFrameCount).toBeGreaterThan(0);
++  expect(reports[1].stackFrameCount).toBe(reports[0].stackFrameCount);
+ });
+ 
+-function captureConsoleError(callback: () => void): Array<Array<unknown>> {
+-  const original = console.error;
+-  const forward = console.error.bind(console);
+-  const print = jest.fn((...args: Array<unknown>) => forward(...args));
+-  Object.defineProperty(console, 'error', {value: print});
+-  try {
+-    callback();
+-    return print.mock.calls;
+-  } finally {
+-    Object.defineProperty(console, 'error', {value: original});
+-  }
+-}
++describe('console output', () => {
++  afterEach(restoreConsoleError);
++
++  describe('reporting opt-out', () => {
++    const testConsole: interface {reportErrorsAsExceptions?: boolean} = console;
++    const originalReportErrorsAsExceptions = Object.getOwnPropertyDescriptor(
++      testConsole,
++      'reportErrorsAsExceptions',
++    );
++
++    afterEach(() => {
++      if (originalReportErrorsAsExceptions == null) {
++        delete testConsole.reportErrorsAsExceptions;
++      } else {
++        Object.defineProperty(
++          testConsole,
++          'reportErrorsAsExceptions',
++          originalReportErrorsAsExceptions,
++        );
++      }
++    });
++
++    it('forwards console output without reporting to native when the app opts out', () => {
++      const error = new Error('console output only');
++      const print = mockConsoleError();
++      testConsole.reportErrorsAsExceptions = false;
++
++      const reports = Fantom.captureNativeErrors(() => {
++        Fantom.runTask(() => console.error(error));
++      });
++
++      expect(print.mock.ca
+```
+
+**File**: `packages/react-native/src/private/renderer/core/__tests__/EventTargetDispatching-itest.js` (modified, +58/-48)
+```diff
+@@ -1065,54 +1065,67 @@ describe('EventTarget-based Event Dispatching', () => {
+       expect(documentHandler).toHaveBeenCalledTimes(1);
+     });
+ 
+-    it('dispatches through Window and document in capture and bubble order', () => {
+-      const root = Fantom.createRoot();
+-      const childRef = React.createRef<React.ElementRef<typeof View>>();
+-      const order: Array<string> = [];
++    describe('Window listeners', () => {
++      let removeWindowListeners: (() => void) | null = null;
+ 
+-      Fantom.runTask(() => {
+-        root.render(
+-          <View
+-            ref={childRef}
+-            onPointerUpCapture={() => {
+-              order.push('child-capture');
+-            }}
+-            onPointerUp={() => {
+-              order.push('child-bubble');
+-            }}
+-          />,
+-        );
++      afterEach(() => {
++        const remove = removeWindowListeners;
++        removeWindowListeners = null;
++        remove?.();
+       });
+ 
+-      asEventTarget(root.document).addEventListener(
+-        'pointerup',
+-        () => {
+-          order.push('document-capture');
+-        },
+-        {capture: true},
+-      );
+-      asEventTarget(root.document.documentElement).addEventListener(
+-        'pointerup',
+-        () => {
+-          order.push('documentElement-capture');
+-        },
+-        {capture: true},
+-      );
+-      asEventTarget(root.document.documentElement).addEventListener(
+-        'pointerup',
+-        () => {
+-          order.push('documentElement-bubble');
+-        },
+-      );
+-      asEventTarget(root.document).addEventListener('pointerup', () => {
+-        order.push('document-bubble');
+-      });
++      it('dispatches through Window and document in capture and bubble order', () => {
++        const root = Fantom.createRoot();
++        const childRef = React.createRef<React.ElementRef<typeof View>>();
++        const order: Array<string> = [];
++
++        Fantom.runTask(() => {
++          root.render(
++            <View
++              ref={childRef}
++              onPointerUpCapture={() => {
++                order.push('child-capture');
++              }}
++              onPointerUp={() => {
++                order.push('child-bubble');
++              }}
++            />,
++          );
++        });
++
++        asEventTarget(root.document).addEventListener(
++          'pointerup',
++          () => {
++            order.push('document-capture');
++          },
++          {capture: true},
++        );
++        asEventTarget(root.document.documentElement).addEventListener(
++          'pointerup',
++          () => {
++            order.push('documentElement-capture');
++          },
++          {capture: true},
++        );
++        asEventTarget(root.document.documentElement).addEventListener(
++          'pointerup',
++          () => {
++            order.push('documentElement-bubble');
++          },
++        );
++        asEventTarget(root.document).addEventListener('pointerup', () => {
++          order.push('document-bubble');
++        });
++
++        const windowCapture = () => order.push('window-capture');
++        const windowBubble = () => order.push('window-bubble');
++        removeWindowListeners = () => {
++          window.removeEventListener('pointerup', windowCapture, true);
++          window.removeEventListener('pointerup', windowBubble);
++        };
++        window.addEventListener('pointerup', windowCapture, {capture: true});
++        window.addEventListener('pointerup', windowBubble);
+ 
+-      const windowCapture = () => order.push('window-capture');
+-      const windowBubble = () => order.push('window-bubble');
+-      window.addEventListener('pointerup', windowCapture, {capture: true});
+-      window.addEventListener('pointerup', windowBubble);
+-      try {
+         Fantom.dispatchNativeEvent(
+           childRef,
+           'onPointerUp',
+@@ -1132,10 +1145,7 @@ describe('EventTarget-based Event Dispatching', () => {
+           'document-bubble',
+           'window-bubble',
+         ]);
+-      } finally {
+-        window.removeEventListener('pointerup', windowCapture, true);
+-        window.removeEventListener('pointerup', windowBubble);
+-      }
++      });
+     });
+ 
+     it('event.target points to the original child and event.currentTarget transitions through document element and document', () => {
+```
+
+---
+
+### Incident Patch 2: `40fa555a` (2026-12-15)
+**Commit Message**: Build the core module infos without reflection at startup
+
+## Summary:
+
+Startup performance. In OSS the annotation processor does not run, so on every app start `MainReactPackage` and `CoreReactPackage` load 33 module classes and read `@ReactModule` from each one by reflection, only to build their module info maps.
+
+This PR writes the same module infos by hand. `ReactModuleInfoProviderTest` checks them against the `@ReactModule` annotations, so they cannot drift.
+
+Low-end Android device (Unisoc SC9863A, 8x Cortex-A55), release build, median of 10 cold-start Perfetto traces each:
+
+| | Before | After | Change |
+|---|---|---|---|
+| `ReactInstance.initialize#initTurboModules` (wall) | 10.9 ms | 5.9 ms | **-5.0 ms** |
+| `ReactInstance.initialize#initTurboModules` (CPU) | 10.2 ms | 4.9 ms | **-5.3 ms** |
+| `ReactInstance.initialize` (wall) | 52.1 ms | 44.1 ms | -8.0 ms |
+
+## Changelog:
+
+[ANDROID] [CHANGED] - Build the core module infos without reflection at startup
+
+## Test Plan:
+
+```
+./gradlew :packages:react-native:ReactAndroid:testDebugUnitTest --tests com.facebook.react.ReactModuleInfoProviderTest
+```
+
+Passes. Removing `needsEagerInit = true` from the `FrescoModule` entry makes it fa
+
+**File**: `packages/react-native/ReactAndroid/src/main/java/com/facebook/react/runtime/CoreReactPackage.kt` (modified, +64/-30)
+```diff
+@@ -7,13 +7,22 @@
+ 
+ package com.facebook.react.runtime
+ 
++import com.facebook.fbreact.specs.NativeDevMenuSpec
++import com.facebook.fbreact.specs.NativeDevSettingsSpec
++import com.facebook.fbreact.specs.NativeDeviceEventManagerSpec
++import com.facebook.fbreact.specs.NativeDeviceInfoSpec
++import com.facebook.fbreact.specs.NativeExceptionsManagerSpec
++import com.facebook.fbreact.specs.NativeHeadlessJsTaskSupportSpec
++import com.facebook.fbreact.specs.NativeLogBoxSpec
++import com.facebook.fbreact.specs.NativePlatformConstantsAndroidSpec
++import com.facebook.fbreact.specs.NativeSourceCodeSpec
+ import com.facebook.react.BaseReactPackage
+ import com.facebook.react.bridge.NativeModule
+ import com.facebook.react.bridge.ReactApplicationContext
+ import com.facebook.react.common.ClassFinder
++import com.facebook.react.common.annotations.VisibleForTesting
+ import com.facebook.react.devsupport.LogBoxModule
+ import com.facebook.react.devsupport.interfaces.DevSupportManager
+-import com.facebook.react.module.annotations.ReactModule
+ import com.facebook.react.module.annotations.ReactModuleList
+ import com.facebook.react.module.model.ReactModuleInfo
+ import com.facebook.react.module.model.ReactModuleInfoProvider
+@@ -26,7 +35,6 @@ import com.facebook.react.modules.debug.DevSettingsModule
+ import com.facebook.react.modules.debug.SourceCodeModule
+ import com.facebook.react.modules.deviceinfo.DeviceInfoModule
+ import com.facebook.react.modules.systeminfo.AndroidInfoModule
+-import java.util.HashMap
+ 
+ @ReactModuleList(
+     nativeModules =
+@@ -87,35 +95,61 @@ internal class CoreReactPackage(
+     }
    }
  
-+  private @Nullable ReactTextViewManagerCallback getReactTextViewManagerCallback() {
-+    if (!mReactTextViewManagerCallbackResolved) {
-+      ViewManager<?, ?> textViewManager =
-+          mViewManagerRegistry.get(ReactTextViewManager.REACT_CLASS);
-+      mReactTextViewManagerCallback =
-+          textViewManager instanceof ReactTextViewManagerCallback
-+              ? (ReactTextViewManagerCallback) textViewManager
-+              : null;
-+      mReactTextViewManagerCallbackResolved = true;
-+    }
-+    return mReactTextViewManagerCallback;
-+  }
-+
-+  private AssetManager getCachedAssets() {
-+    AssetManager assets = mCachedAssets;
-+    if (assets == null) {
-+      assets = mReactApplicationContext.getAssets();
-+      mCachedAssets = assets;
-+    }
-+    return assets;
-+  }
-+
-   @AnyThread
-   @ThreadConfined(ANY)
-   @UnstableReactNativeAPI
-@@ -674,21 +700,16 @@ public long measureText(
-       float minHeight,
-       float maxHeight,
-       @Nullable float[] attachmentsPositions) {
--
--    ViewManager<?, ?> textViewManager = mViewManagerRegistry.get(ReactTextViewManager.REACT_CLASS);
--
-     return TextLayoutManager.measureText(
--        mReactApplicationContext.getAssets(),
-+        getCachedAssets(),
-         ReactTypefaceUtils.getFontWeightAdjustment(mReactApplicationContext),
-         attributedString,
-         paragraphAttributes,
-         getYogaSize(minWidth, maxWidth),
-         getYogaMeasureMode(minWidth, maxWidth),
-         getYogaSize(minHeight, maxHeight),
-         getYogaMeasureMode(minHeight, maxHeight),
--        textViewManager instanceof ReactTextViewManagerCallback
--            ? (ReactTextViewManagerCallback) textViewManager
--            : null,
-+        getReactTextViewManagerCallback(),
-         attachmentsPositions,
-         mTextEffectRegistry,
-         mReactApplicationContext);
-@@ -704,20 +725,16 @@ public PreparedLayout prepareTextLayout(
-       float maxWidth,
-       float minHeight,
-       float maxHeight) {
--    ViewManager<?, ?> textViewManager = mViewManagerRegistry.get(ReactTextViewManager.REACT_CLASS);
--
-     return TextLayoutManager.createPreparedLayout(
--        mReactApplicationContext.getAssets(),
-+        getCachedAssets(),
-         ReactTypefaceUtils.getFontWeightAdjustment(mReactApplicationContext),
-         attributedString,
-         paragraphAttributes,
-         getYogaSize(minWidth, maxWidth),
-         getYogaMeasureMode(minWidth, maxWidth),
-         getYogaSize(minHeight, maxHeight),
-         getYogaMeasureMode(minHeight, maxHeight),
--        textViewManager instanceof ReactTextViewManagerCallback
--            ? (ReactTextViewManagerCallback) textViewManager
--            : null,
-+        getReactTextViewManagerCallback(),
-         mTextEffectRegistry);
+-  private fun fallbackForMissingClass(): ReactModuleInfoProvider {
+-    // In OSS case, the annotation processor does not run. We fall back on creating this byhand
+-    val moduleList: Array<Class<out NativeModule>> =
+-        arrayOf<Class<out NativeModule>>(
+-            AndroidInfoModule::class.java,
+-            DeviceInfoModule::class.java,
+-            SourceCodeModule::class.java,
+-            DevMenuModule::class.java,
+-            DevSettingsModule::class.java,
+-            DeviceEventManagerModule::class.java,
+-            LogBoxModule::class.java,
+-            ExceptionsManagerModule::class.java,
+-            HeadlessJsTaskSupportModule::class.java,
+-        )
+-    val reactModuleInfoMap: MutableMap<String, ReactModuleInfo> = HashMap()
+-    for (moduleClass in moduleList) {
+-      val reactModule = moduleClass.getAnnotation(ReactModule::class.java)
+-      if (reactModule != null) {
+-        reactModuleInfoMap[reactModule.name] =
+-            ReactModuleInfo(
+-                reactModule.name,
+-                moduleClass.name,
+-                reactModule.canOverrideExistingModule,
+-                reactModule.needsEagerInit,
+-                reactModule.isCxxModule,
+-                ReactModuleInfo.classIsTurboModule(moduleClass),
++  @VisibleForTesting
++  internal fun fallbackForMissingClass(): ReactModuleInfoProvider {
++    // In the OSS case, the annotation processor does not run. The module infos are written by hand
++    // so that startup does not load each module class and read its annotation by reflection.
++    // ReactModuleInfoProviderTest checks them against the @ReactModule annotations.
++    val reactModuleInfoMap =
++        listOf(
++                turboModuleInfo(
++                    NativePlatformConstantsAndroidSpec.NAME,
++                    "com.facebook.react.modules.systeminfo.AndroidInfoModule",
++                ),
++                turboModuleInfo(
++                    NativeDeviceInfoSpec.NAME,
++                    "com.facebook.react.modules.deviceinfo.DeviceInfoModule",
++                ),
++                turboModuleInfo(
++                    NativeSourceCodeSpec.NAME,
++                    "com.facebook.react.modules.debug.SourceCodeModule",
++                ),
++                turboModuleInfo(
++                    NativeDevMenuSpec.NAME,
++                    "com.facebook.react.modules.debug.DevMenuModule",
++                ),
++                turboModuleInfo(
++                    NativeDevSettingsSpec.NAME,
++                    "com.facebook.react.modules.debug.DevSettingsModule",
++                ),
++                turboModuleInfo(
++                    NativeDeviceEventManagerSpec.NAME,
++                    "com.facebook.react.modules.core.DeviceEventManagerModule",
++                ),
++                turboModuleInfo(
++                    NativeLogBoxSpec.NAME,
++                    "com.facebook.react.devsupport.LogBoxModule",
++                ),
++                turboModuleInfo(
++                    NativeExceptionsManagerSpec.NAME,
++                    "com.facebook.react.modules.core.ExceptionsManagerModule",
++                ),
++                turboModuleInfo(
++                    NativeHeadlessJsTaskSupportSpec.NAME,
++                    "com.facebook.react.modules.core.HeadlessJsTaskSupportModule",
++                ),
+             )
+-      }
+-    }
++            .associateBy { it.na
+```
+
+**File**: `packages/react-native/ReactAndroid/src/main/java/com/facebook/react/shell/MainReactPackage.kt` (modified, +143/-49)
+```diff
+@@ -8,6 +8,28 @@
+ package com.facebook.react.shell
+ 
+ import android.annotation.SuppressLint
++import com.facebook.fbreact.specs.NativeAccessibilityInfoSpec
++import com.facebook.fbreact.specs.NativeAnimatedModuleSpec
++import com.facebook.fbreact.specs.NativeAppStateSpec
++import com.facebook.fbreact.specs.NativeAppearanceSpec
++import com.facebook.fbreact.specs.NativeBlobModuleSpec
++import com.facebook.fbreact.specs.NativeClipboardSpec
++import com.facebook.fbreact.specs.NativeDevLoadingViewSpec
++import com.facebook.fbreact.specs.NativeDialogManagerAndroidSpec
++import com.facebook.fbreact.specs.NativeFileReaderModuleSpec
++import com.facebook.fbreact.specs.NativeI18nManagerSpec
++import com.facebook.fbreact.specs.NativeImageLoaderAndroidSpec
++import com.facebook.fbreact.specs.NativeImageStoreAndroidSpec
++import com.facebook.fbreact.specs.NativeIntentAndroidSpec
++import com.facebook.fbreact.specs.NativeNetworkingAndroidSpec
++import com.facebook.fbreact.specs.NativePermissionsAndroidSpec
++import com.facebook.fbreact.specs.NativeReactDevToolsRuntimeSettingsModuleSpec
++import com.facebook.fbreact.specs.NativeReactDevToolsSettingsManagerSpec
++import com.facebook.fbreact.specs.NativeShareModuleSpec
++import com.facebook.fbreact.specs.NativeSoundManagerSpec
++import com.facebook.fbreact.specs.NativeStatusBarManagerAndroidSpec
++import com.facebook.fbreact.specs.NativeToastAndroidSpec
++import com.facebook.fbreact.specs.NativeVibrationSpec
+ import com.facebook.react.BaseReactPackage
+ import com.facebook.react.ViewManagerOnDemandReactPackage
+ import com.facebook.react.animated.NativeAnimatedModule
+@@ -16,11 +38,10 @@ import com.facebook.react.bridge.NativeModule
+ import com.facebook.react.bridge.ReactApplicationContext
+ import com.facebook.react.common.ClassFinder
+ import com.facebook.react.common.annotations.UnstableReactNativeAPI
++import com.facebook.react.common.annotations.VisibleForTesting
+ import com.facebook.react.internal.featureflags.ReactNativeFeatureFlags
+-import com.facebook.react.module.annotations.ReactModule
+ import com.facebook.react.module.annotations.ReactModuleList
+ import com.facebook.react.module.model.ReactModuleInfo
+-import com.facebook.react.module.model.ReactModuleInfo.Companion.classIsTurboModule
+ import com.facebook.react.module.model.ReactModuleInfoProvider
+ import com.facebook.react.modules.accessibilityinfo.AccessibilityInfoModule
+ import com.facebook.react.modules.appearance.AppearanceModule
+@@ -250,55 +271,128 @@ constructor(private val config: MainPackageConfig? = null) :
+     }
    }
  
+-  private fun fallbackForMissingClass(): ReactModuleInfoProvider {
+-    // In the OSS case, the annotation processor does not run.
+-    // We fall back to creating this by hand
+-    val moduleList: Array<Class<*>> =
+-        arrayOf(
+-                AccessibilityInfoModule::class.java,
+-                AppearanceModule::class.java,
+-                AppStateModule::class.java,
+-                BlobModule::class.java,
+-                DevLoadingModule::class.java,
+-                FileReaderModule::class.java,
+-                ClipboardModule::class.java,
+-                DialogModule::class.java,
+-                FrescoModule::class.java,
+-                I18nManagerModule::class.java,
+-                ImageLoaderModule::class.java,
+-                ImageStoreManager::class.java,
+-                IntentModule::class.java,
++  @VisibleForTesting
++  internal fun fallbackForMissingClass(): ReactModuleInfoProvider {
++    // In the OSS case, the annotation processor does not run. The module infos are written by hand
++    // so that startup does not load each module class and read its annotation by reflection.
++    // ReactModuleInfoProviderTest checks them against the @ReactModule annotations.
++    val moduleMap =
++        listOfNotNull(
++                turboModuleInfo(
++                    NativeAccessibilityInfoSpec.NAME,
++                    "com.facebook.react.modules.accessibilityinfo.AccessibilityInfoModule",
++                ),
++                turboModuleInfo(
++                    NativeAppearanceSpec.NAME,
++                    "com.facebook.react.modules.appearance.AppearanceModule",
++                ),
++                turboModuleInfo(
++                    NativeAppStateSpec.NAME,
++                    "com.facebook.react.modules.appstate.AppStateModule",
++                ),
++                turboModuleInfo(
++                    NativeBlobModuleSpec.NAME,
++                    "com.facebook.react.modules.blob.BlobModule",
++                ),
++                turboModuleInfo(
++                    NativeDevLoadingViewSpec.NAME,
++                    "com.facebook.react.modules.devloading.DevLoadingModule",
++                ),
++                turboModuleInfo(
++                    NativeFileReaderModuleSpec.NAME,
++                    "com.facebook.react.modules.blob.FileReaderModule",
++                ),
++                turboModuleInfo(
++                    NativeClipboardSpec.NAME,
++                    "com.fa
+```
+
+**File**: `packages/react-native/ReactAndroid/src/test/java/com/facebook/react/ReactModuleInfoProviderTest.kt` (added, +149/-0)
+```diff
+@@ -0,0 +1,149 @@
++/*
++ * Copyright (c) Meta Platforms, Inc. and affiliates.
++ *
++ * This source code is licensed under the MIT license found in the
++ * LICENSE file in the root directory of this source tree.
++ */
++
++package com.facebook.react
++
++import com.facebook.react.animated.NativeAnimatedModule
++import com.facebook.react.devsupport.LogBoxModule
++import com.facebook.react.devsupport.interfaces.DevSupportManager
++import com.facebook.react.internal.featureflags.ReactNativeFeatureFlags
++import com.facebook.react.internal.featureflags.ReactNativeFeatureFlagsForTests
++import com.facebook.react.module.annotations.ReactModule
++import com.facebook.react.module.model.ReactModuleInfo
++import com.facebook.react.module.model.ReactModuleInfoProvider
++import com.facebook.react.modules.accessibilityinfo.AccessibilityInfoModule
++import com.facebook.react.modules.appearance.AppearanceModule
++import com.facebook.react.modules.appstate.AppStateModule
++import com.facebook.react.modules.blob.BlobModule
++import com.facebook.react.modules.blob.FileReaderModule
++import com.facebook.react.modules.camera.ImageStoreManager
++import com.facebook.react.modules.clipboard.ClipboardModule
++import com.facebook.react.modules.core.DeviceEventManagerModule
++import com.facebook.react.modules.core.ExceptionsManagerModule
++import com.facebook.react.modules.core.HeadlessJsTaskSupportModule
++import com.facebook.react.modules.debug.DevMenuModule
++import com.facebook.react.modules.debug.DevSettingsModule
++import com.facebook.react.modules.debug.SourceCodeModule
++import com.facebook.react.modules.deviceinfo.DeviceInfoModule
++import com.facebook.react.modules.devloading.DevLoadingModule
++import com.facebook.react.modules.devtoolsruntimesettings.ReactDevToolsRuntimeSettingsModule
++import com.facebook.react.modules.dialog.DialogModule
++import com.facebook.react.modules.fresco.FrescoModule
++import com.facebook.react.modules.i18nmanager.I18nManagerModule
++import com.facebook.react.modules.image.ImageLoaderModule
++import com.facebook.react.modules.intent.IntentModule
++import com.facebook.react.modules.network.NetworkingModule
++import com.facebook.react.modules.permissions.PermissionsModule
++import com.facebook.react.modules.reactdevtoolssettings.ReactDevToolsSettingsManagerModule
++import com.facebook.react.modules.share.ShareModule
++import com.facebook.react.modules.sound.SoundManagerModule
++import com.facebook.react.modules.statusbar.StatusBarModule
++import com.facebook.react.modules.systeminfo.AndroidInfoModule
++import com.facebook.react.modules.toast.ToastModule
++import com.facebook.react.modules.vibration.VibrationModule
++import com.facebook.react.modules.websocket.WebSocketModule
++import com.facebook.react.runtime.CoreReactPackage
++import com.facebook.react.shell.MainReactPackage
++import org.assertj.core.api.Assertions.assertThat
++import org.junit.Before
++import org.junit.Test
++import org.junit.runner.RunWith
++import org.mockito.kotlin.mock
++import org.robolectric.RobolectricTestRunner
++
++/**
++ * The OSS packages list their module infos by hand instead of reading @ReactModule by reflection at
++ * startup. This test reads the annotations and checks that the lists match them. It calls
++ * `fallbackForMissingClass()` directly, because internal builds load a generated provider instead.
++ */
++@RunWith(RobolectricTestRunner::class)
++class ReactModuleInfoProviderTest {
++
++  @Before
++  fun setUp() {
++    ReactNativeFeatureFlagsForTests.setUp()
++  }
++
++  @Test
++  fun mainReactPackage_moduleInfosMatchAnnotations() {
++    val modules =
++        listOf(
++                AccessibilityInfoModule::class.java,
++                AppearanceModule::class.java,
++                AppStateModule::class.java,
++                BlobModule::class.java,
++                DevLoadingModule::class.java,
++                FileReaderModule::class.java,
++                ClipboardModule::class.java,
++                DialogModule::class.java,
++                FrescoModule::class.java,
++                I18nManagerModule::class.java,
++                ImageLoaderModule::class.java,
++                ImageStoreManager::class.java,
++                IntentModule::class.java,
++                NativeAnimatedModule::class.java,
++                NetworkingModule::class.java,
++                PermissionsModule::class.java,
++                ReactDevToolsSettingsManagerModule::class.java,
++                ReactDevToolsRuntimeSettingsModule::class.java,
++                ShareModule::class.java,
++                StatusBarModule::class.java,
++                SoundManagerModule::class.java,
++                ToastModule::class.java,
++                VibrationModule::class.java,
++                WebSocketModule::class.java,
++            )
++            .filterNot {
++              it == NativeAnimatedModule::class.java &&
++                  ReactNativeFeatureFlags.cxxNativeAnimatedEnabled()
++            }
++    assertMatchesAnnotations(MainReactPackage().fallbackForMissingClass(), modules)
++  }
++
++  @Test
++
+```
+
+---
+
+### Incident Patch 3: `ea57a6c9` (2026-12-15)
+**Commit Message**: [RN][Changelog] Prefix the unprefixed v0.89.1 entries (#60915)
+
+Adds a scope to the 8 v0.89.1 entries that went out without one and re-sorts their subsections by scope, as in earlier sections.
+
+**File**: `CHANGELOG.md` (modified, +8/-8)
+```diff
+@@ -15,22 +15,22 @@
+ - **React Native DevTools**: Upgrade `react-devtools-core` to 8.0.0 ([48001cdb82](https://github.com/react/react-native/commit/48001cdb8272436d55159e9ae234be372e932d27) by [@huntie](https://github.com/huntie))
+ 
+ #### iOS specific
++- **Prebuild**: Strip local symbols from the Release prebuilt React and ReactNativeDependencies frameworks ([60170266bb](https://github.com/react/react-native/commit/60170266bb3e2461f8ab3c208d7f911248a1fd7f) by [@chrfalch](https://github.com/chrfalch))
+ - **ScrollView**: Apply safe area content padding in the first frame a scroll view draws, not one frame later ([37f43d75e2](https://github.com/react/react-native/commit/37f43d75e2080750ed9bc00e4c031f75b3496aed) by [@huntie](https://github.com/huntie))
+-- Strip local symbols from the Release prebuilt React and ReactNativeDependencies frameworks ([60170266bb](https://github.com/react/react-native/commit/60170266bb3e2461f8ab3c208d7f911248a1fd7f) by [@chrfalch](https://github.com/chrfalch))
+ 
+ ### Fixed
+-- Fix Fast Refresh losing hook signatures and non-exported components with Metro 0.83.2 and later ([b591ab4a5e](https://github.com/react/react-native/commit/b591ab4a5ebadb89a6c63f5b737f3cf5b7e4b632) by [@robhogan](https://github.com/robhogan))
++- **Fast Refresh**: Fix hook signatures and non-exported components being lost with Metro 0.83.2 and later ([b591ab4a5e](https://github.com/react/react-native/commit/b591ab4a5ebadb89a6c63f5b737f3cf5b7e4b632) by [@robhogan](https://github.com/robhogan))
+ - **VirtualizedList**: `VirtualizedList` (and `FlatList`/`SectionList`) no longer calls `onLayout` with the layout of `ListEmptyComponent` ([df5c1a1233](https://github.com/react/react-native/commit/df5c1a123325e53ca2e4fb4a11b27b958803b234) by [@kagantemizkan](https://github.com/kagantemizkan))
+ 
+ #### Android specific
+-- Close stale packager connections when the dev server changes ([1df562ccad](https://github.com/react/react-native/commit/1df562ccadd26f5f23dec8755659f7ea054b879c) by [@vonovak](https://github.com/vonovak))
+-- Fix a crash loading cookies in apps that depend on OkHttp 5 ([b0c9abbe12](https://github.com/react/react-native/commit/b0c9abbe12cbfff5ef778e04472a1bf2434f4c24) by [@ide](https://github.com/ide))
+-- Fix the debugger staying connected through the previous Metro server after switching to another one ([bee5288ea8](https://github.com/react/react-native/commit/bee5288ea8070ed48341ba5ac53dc5782fcc5332) by [@vonovak](https://github.com/vonovak))
++- **Dev Server**: Close stale packager connections when the dev server changes ([1df562ccad](https://github.com/react/react-native/commit/1df562ccadd26f5f23dec8755659f7ea054b879c) by [@vonovak](https://github.com/vonovak))
++- **Dev Server**: Fix the debugger staying connected through the previous Metro server after switching to another one ([bee5288ea8](https://github.com/react/react-native/commit/bee5288ea8070ed48341ba5ac53dc5782fcc5332) by [@vonovak](https://github.com/vonovak))
++- **Networking**: Fix a crash loading cookies in apps that depend on OkHttp 5 ([b0c9abbe12](https://github.com/react/react-native/commit/b0c9abbe12cbfff5ef778e04472a1bf2434f4c24) by [@ide](https://github.com/ide))
+ 
+ #### iOS specific
+-- Preserve Mac Catalyst framework symlinks in the published prebuilt frameworks ([74830437ae](https://github.com/react/react-native/commit/74830437aeb1d0060cd216a87819c92f8f6ca04d) by [@theeket](https://github.com/theeket))
+-- Link `React-FabricImage` in `install_modules_dependencies`, so libraries that ship generated component code link with dynamic frameworks ([f98910d35c](https://github.com/react/react-native/commit/f98910d35cbfa2121868356458e109766a85acf0) by [@gabrieldonadel](https://github.com/gabrieldonadel))
+-- Prebuilt headers package: keep the `animated/` and `mounting/stubs/` subfolders so their includes resolve, drop the private observer module headers and the Android-only textinput headers, and fix 6 headers that did not compile alone ([0b3634296a](https://github.com/react/react-native/commit/0b3634296a59b12b67227a260aca096ab30d4d18) by [@chrfalch](https://github.com/chrfalch))
++- **CocoaPods**: Link `React-FabricImage` in `install_modules_dependencies`, so libraries that ship generated component code link with dynamic frameworks ([f98910d35c](https://github.com/react/react-native/commit/f98910d35cbfa2121868356458e109766a85acf0) by [@gabrieldonadel](https://github.com/gabrieldonadel))
++- **Prebuild**: Preserve Mac Catalyst framework symlinks in the published prebuilt frameworks ([74830437ae](https://github.com/react/react-native/commit/74830437aeb1d0060cd216a87819c92f8f6ca04d) by [@theeket](https://github.com/theeket))
++- **Prebuild**: In the headers package, keep the `animated/` and `mounting/stubs/` subfolders so their includes resolve, drop the private observer module headers and the Android-only textinput headers, and fix 6 headers that did not compile alone ([0b3634296a](https://github.com/react/react-native/commit/0b3634296a59b12b67227a260ac
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #60822** (2026-12-13): Fix Android ScrollView never sending onMomentumScrollEnd when a touch outside its content stops a fling (@mozzius)
-- **PR #60803** (2026-12-11): Name unnamed object indexers and function type parameters in Flow annotations (@SamChou19815)
-- **PR #60802** (2026-12-11): Keep Flow comment `as` cast on same line in dotslash-utils (@SamChou19815)
-- **PR #60793** (2026-12-11): Add `removeClippedSubviewsMargin` to keep subviews near the visible area attached (#60793) (@foghina)
-- **PR #60792** (2026-12-12): [iOS] Make solid boxShadow rings follow borderCurve: 'continuous' (@enzomanuelmangano)
-- **PR #60790** (2026-12-11): Upgrade flow-remove-types to 2.346.0 (@SamChou19815)
+- **PR #60943** (2026-12-16): Skip the max-content measure of inflexible items in content-sized rows (#2159) (#60943) (@christophpurrer)
+- **PR #60941** (2026-12-16): [0.87] Use the PR base branch to pick the template in template app workflows (@robhogan)
+- **PR #60939** (2026-12-16): [0.87] Make Hermes source archive extraction repository-agnostic (@robhogan)
+- **PR #60935** (2026-12-15): Bump Flow tooling to 0.347.0 (@SamChou19815)
+- **PR #60932** (2026-12-15): Drop the redundant fmt 12.2.0 modifier from xplat/js/react-native-github/PACKAGE (@r-barnes)
+- **PR #60926** (2026-12-15): Gate the AppRegistry identifierPrefix test on the internal renderer (@rubennorte)
 
 ---
 
@@ -1140,34 +1889,92 @@ Pull Request resolved: https://github.com/react/react-native/pull/60762
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. `overflow: 'visible'` on `ScrollView` with a `refreshControl` on Android
+## X. Move Fantom test cleanup into suite hooks
 
 **RULE**:
-When implementing operations in `packages/react-native/ReactAndroid/src/main/java/com/facebook/react/views/swiperefresh/ReactSwipeRefreshLayout.kt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in react/react-native. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `packages/react-native/Libraries/Animated/__tests__/AnimatedBackend-itest.js`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in react/react-native. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `49b677da`: `overflow: 'visible'` on `ScrollView` with a `refreshControl` on Android. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `cfafcca7`: Move Fantom test cleanup into suite hooks. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/react-native/ReactAndroid/src/main/java/com/facebook/react/views/swiperefresh/ReactSwipeRefreshLayout.kt`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/react-native/Libraries/Animated/__tests__/AnimatedBackend-itest.js`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-  init {
-    clipChildren = false
-  }
+describe('native scroll events', () => {
+  let mockClock: Fantom.HighResTimeStampMock | null = null;
+  let animation: ReturnType<typeof Animated.timing> | null = null;
 
+  afterEach(() => {
+    const runningAnimation = animation;
+    const clock = mockClock;
+    animation = null;
+    mockClock = null;
+
+    if (runningAnimation != null) {
+      Fantom.runTask(() => runningAnimation.stop());
+      // Flush the work queued by stopping the animation.
+      Fantom.runWorkLoop();
+    }
+    clock?.uninstall();
+  });
+  // A native scroll event pushes its values outside the frame loop. It must not
+  // step running time-based animations: frames step them with the frame time, so
+  // stepping them at the push's own time as well would move them whenever the
+  // two times differ.
+  test('native scroll event does not step a running timing animation', () => {
+    const scrollViewRef = createRef<HostInstance>();
+    const viewRef = createRef<HostInstance>();
+    const scrollFollowerRef = createRef<HostInstance>();
+    let _translateX;
+
+    component MyApp() {
+      const scrollY = useAnimatedValue(0);
+      const translateX = useAnimatedValue(0);
+      _translateX = translateX;
+      return (
+   
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+// A native scroll event pushes its values outside the frame loop. It must not
+// step running time-based animations: frames step them with the frame time, so
+// stepping them at the push's own time as well would move them whenever the
+// two times differ.
+test('native scroll event does not step a running timing animation', () => {
+  const scrollViewRef = createRef<HostInstance>();
+  const viewRef = createRef<HostInstance>();
+  const scrollFollowerRef = createRef<HostInstance>();
+  let _translateX;
+  component MyApp() {
+    const scrollY = useAnimatedValue(0);
+    const translateX = useAnimatedValue(0);
+    _translateX = translateX;
+    return (
+      <View style={{flex: 1}}>
+        <Animated.View
+          ref={viewRef}
+          style={{width: 10, height: 10, transform: [{translateX}]}}
+        />
+        <Animated.View
+          ref={scrollFollowerRef}
+          style={{width: 10, height: 10, transform: [{translateY: scrollY}]}}
+        />
+        <Animated.ScrollView
+          ref={scrollViewRef}
+          onScroll={Animated.event(
+            [{nativeEvent: {contentOffset: {y: scrollY}}}],
+            {useNativeDriver: true},
+          )}>
+          <View style={{height: 1000
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `49b677da` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `cfafcca7` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

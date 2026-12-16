@@ -19387,3 +19387,8 @@
 | `CYCLE-20261216-4XSM` | `2026-12-16T10:14:58.583Z` | `cachix/devenv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14389` | Yes (`e1a29270...`) |
 | `CYCLE-20261216-DWQK` | `2026-12-16T10:21:57.116Z` | `pierridotite/mobile-agent-testers` | Commit diff / Patch analysis | `VERIFIED` | `Rule null, Rule null, Rule 14390` | Yes (`cd925396...`) |
 | `CYCLE-2026-12-16-PROJ-EVOLVE` | `2026-12-16T10:22:44.593Z` | `pierridotite-mobile-agent-testers` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-69DFFD81` [Domain H] | Yes (`7a726d9f...`) |
+| `CYCLE-20261216-5CZT` | `2026-12-16T10:43:17.897Z` | `watchexec/watchexec` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14391` | Yes (`e33883f7...`) |
+| `CYCLE-20261216-5GXX` | `2026-12-16T10:43:23.013Z` | `react/react-native` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14392` | Yes (`29bc4b5a...`) |
+| `CYCLE-20261216-5JBK` | `2026-12-16T10:43:26.096Z` | `envoyproxy/envoy` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14393` | Yes (`6bd342b4...`) |
+| `CYCLE-20261216-5MN5` | `2026-12-16T10:43:30.401Z` | `apple/foundationdb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14394` | Yes (`c299a260...`) |
+| `CYCLE-2026-12-16-PROJ-EVOLVE` | `2026-12-16T10:44:03.773Z` | `react-react-native` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-A096FC65` [Domain H] | Yes (`29487153...`) |
