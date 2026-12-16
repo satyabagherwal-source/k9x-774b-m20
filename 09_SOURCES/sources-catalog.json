@@ -3453,10 +3453,10 @@
     "repository": "projectdiscovery/nuclei",
     "platform": "github",
     "sourceUrl": "https://github.com/projectdiscovery/nuclei",
-    "sourceVersion": "e0667a05",
+    "sourceVersion": "7d6d688e",
     "license": "MIT",
-    "contentHash": "bb9ccfd6358beab1db7c007457b454e4a3d35db7a1eb3580b1cca3c7dfca0c17",
-    "lastHarvestedAt": "2026-12-14T14:45:56.482Z",
+    "contentHash": "c34dfd6f6e00228bbf9aeb289eb9ba7fea495b0535d499f676b3e9bbbd11a10f",
+    "lastHarvestedAt": "2026-12-16T23:29:28.103Z",
     "learningId": "learn-github-projectdiscovery-nuclei"
   },
   "okteto-okteto": {
@@ -11885,8 +11885,8 @@
     "sourceUrl": "https://huggingface.co/nvidia/DeepSeek-V4.1-Flash-1017-NVFP4",
     "sourceVersion": "hf-nvidia-deepseek-v4.1-flash-1017-nvfp4",
     "license": "Open-Source",
-    "contentHash": "b8b9e1ff74912a21a75aa05535a3e320e3444dc2200d15806de3cccbda1f2ad9",
-    "lastHarvestedAt": "2026-12-08T20:01:48.536Z",
+    "contentHash": "7adc731f5809186e24522a553bcd11ee757536f50fee319ed0aff2092d3f2e45",
+    "lastHarvestedAt": "2026-12-16T23:29:16.399Z",
     "learningId": "learn-huggingface-nvidia-deepseek-v4-1-flash-1017-nvfp4"
   },
   "hf-moonshotai-kimi-k3.1-pro": {

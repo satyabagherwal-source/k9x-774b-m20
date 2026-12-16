@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-16T22:04:21.810Z",
+  "updated_at": "2026-12-16T23:30:05.100Z",
   "statistics": {
-    "total_nodes": 1036,
-    "total_edges": 368,
+    "total_nodes": 1037,
+    "total_edges": 369,
     "domain_distribution": {
       "D": 513,
       "M": 1,
-      "H": 272,
+      "H": 273,
       "J": 31,
       "K": 91,
       "L": 27,
@@ -22,7 +22,7 @@
       "A": 1
     },
     "relation_distribution": {
-      "CONSTRAINED_BY_ARCHITECTURE": 356,
+      "CONSTRAINED_BY_ARCHITECTURE": 357,
       "VERIFIED_BY_TEST": 8,
       "STYLED_BY_DESIGN": 4
     }
@@ -23088,6 +23088,29 @@
       ],
       "created_at": "2026-12-16T22:04:21.810Z",
       "updated_at": "2026-12-16T22:04:21.810Z"
+    },
+    "DOM-H-1489B840": {
+      "id": "DOM-H-1489B840",
+      "domain": "H",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "offlinehttp,code): extract json and xpath from a saved body, and report a missin",
+      "summary": "Prevents defects observed in production commit `129626a8`: offlinehttp,code): extract json and xpath from a saved body, and report a missing -> When implementing operations in `pkg/protocols/code/code.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, a",
+      "confidence": 0.81,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://projectdiscovery-nuclei/projectdiscovery-nuclei-learnings.md",
+        "source_version": "7d6d688e",
+        "observed_at": "2026-12-16T23:29:26.530Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (projectdiscovery-nuclei)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "H",
+        "Technical Construction Intelligence",
+        "G"
+      ],
+      "created_at": "2026-12-16T23:30:05.099Z",
+      "updated_at": "2026-12-16T23:30:05.099Z"
     }
   },
   "edges": [
@@ -26770,6 +26793,16 @@
       "evidenceProvenance": null,
       "rationale": "Cross-domain classification links DOM-D-A1EA3236 [D] with Domain M",
       "created_at": "2026-12-16T20:00:25.840Z"
+    },
+    {
+      "id": "EDGE-7060CD7D67F8",
+      "sourceId": "DOM-H-1489B840",
+      "targetId": "NODE-G-domain-bridge-g",
+      "relationType": "CONSTRAINED_BY_ARCHITECTURE",
+      "weight": 0.9,
+      "evidenceProvenance": null,
+      "rationale": "Cross-domain classification links DOM-H-1489B840 [H] with Domain G",
+      "created_at": "2026-12-16T23:30:05.100Z"
     }
   ]
 }

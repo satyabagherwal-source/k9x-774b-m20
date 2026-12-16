@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-14T14:48:53.998Z",
+  "timestamp": "2026-12-16T23:30:05.489Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-projectdiscovery-nuclei-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [projectdiscovery-nuclei-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-14T14:48:53.998Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-16T23:30:05.489Z`  
 > **Learning ID**: `LEARN-EVO-projectdiscovery-nuclei-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), A (Human & Need Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 83%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), B (Product Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 75%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from projectdiscovery-nuclei-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/projectdiscovery-nuclei-learnings.md`  
 > **Source**: github ([https://github.com/projectdiscovery/nuclei](https://github.com/projectdiscovery/nuclei))  
-> **Source Version**: `e0667a05`  
+> **Source Version**: `7d6d688e`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-14T14:45:54.673Z  
+> **Timestamp**: 2026-12-16T23:29:26.530Z  
 > **Learning ID**: `learn-github-projectdiscovery-nuclei`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/projectdiscovery-nuclei-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/projectdiscovery/nuclei](https://github.com/projectdiscovery/nuclei))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-14T14:45:54.540Z  
+> **Harvest Timestamp**: 2026-12-16T23:29:26.525Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Nuclei is a fast, customizable vulnerability scanner powered by the global security community and built on a simple YAML-based DSL, enabling collaboration to tackle trending vulnerabilities on the internet. It helps you find vulnerabilities in your applications, APIs, networks, DNS, and cloud configurations.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 33774 stars
+- **Stars / Engagement**: 33835 stars
 
 ---
 
@@ -674,6 +674,8 @@ func (e *Engine) executeHostSpray(ctx context.Context, templatesList []*template
 	// resumed scan skips the targets before the lowest one in flight at the
 	// interrupt, as the template-spray loop does for each template.
 	currentInfo, resumeFromInfo := e.hostSprayResumeInfo()
+	// the window indexes this run's target list here too
+	resumeFromInfo = e.resumeWindowOrNone("host-spray", target.Count(), resumeFromInfo)
 
 	var index uint32
 
@@ -770,13 +772,7 @@ func (e *Engine) expectedWork(templatesList, targetBound []*templates.Template, 
 
 // getSelectedCount returns the number of templates selection selects; a nil
 // selection selects every template.
-func getSelectedCount(templates []*templates.Template, selection protocols.TemplateSelection) int {
-	if selection == nil {
-		return len(templates)
-	}
-	count := 0
-	for _, template := range templates {
-		if template.SelectedBy(selecti
+func getSelectedCount(templates []*templates.Template, selection protocols.TemplateSelection
 ```
 
 ### Core Architecture Module: `pkg/core/executors.go`
@@ -890,6 +886,14 @@ func (e *Engine) executeTemplateWithTargets(ctx context.Context, template *templ
 
 	currentInfo, resumeFromInfo := e.resumeInfo(template.ID)
 
+	// A checkpoint's positions are indexes into the input list it was written for,
+	// so a window that starts past this run's last input describes another list.
+	resumeFromInfo = e.resumeWindowOrNone(template.ID, target.Count(), resumeFromInfo)
+
+	resumeCompleted := resumeFromInfo.IsCompleted()
+	resumeSkipUnder := resumeFromInfo.GetSkipUnder()
+	resumeDoAbove := resumeFromInfo.GetDoAbove()
+
 	// track progression
 	cleanupInFlight := func(index uint32) {
 		currentInfo.Lock()
@@ -948,17 +952,17 @@ func (e *Engine) executeTemplateWithTargets(ctx context.Context, template *templ
 		// Best effort to track the host progression
 		// skips indexes lower than the minimum in-flight at interruption time
 		var skip bool
-		if resumeFromInfo.IsCompleted() { // the template was completed
+		if resumeCompleted { // the template was completed
 			e.options.Logger.Debug().Msgf("[%s] Skipping \"%s\": Resume - Template already completed", template.ID, scannedValue.Input)
 			skip = true
-		} else if index < resumeFromInfo.GetSkipUnder() { // index lower than the sliding window (bulk-size)
+		} else if index < resumeSkipUnder { // index lower than the sliding window (bulk-size)
 			e.options.Logger.Debug().Msgf("[%s] Skipping \"%s\": Resume - Target already processed", template.ID, scannedValue.Input)
 			skip = true
 		} else if resumeFromInfo.IsInFlight(index) { // the target wasn't completed successfully
 			e.options.Logger.Debug().Msgf("[%s] Repeating \"%s\": Resume - Target wasn't completed", template.ID, scannedValue.Input)
 			// skip is already false, but leaving it here for clarity
 			skip = false
-		} else if index > resumeFromInfo.GetDoAbove() { // index above the sliding window (bulk-size)
+		} else if index > resumeDoAbove { // index above the sliding window (bulk-size)
 			// skip is already false - but leaving it here for clarity
 			skip = false
 		}
@@ -1033,6 +1037,21 @@ func (e *Engine) executeTemplateWithTargets(ctx context.Context, template *templ
 	currentInfo.Unlock()
 }
 
+// resumeWindowOrNone drops a saved resume window that starts past the last
+// input of this run: the list has shrunk since the checkpoint was written, so
+// every position points at another target, or at none, and the skip to the
+// window would drop this run's whole input list without a single request.
+// Running every input again only repeats work, so an empty window, which means
+// no progress, describes this run better.
+func (e *Engine) resumeWindowOrNone(label string, inputs int64, resumeFromInfo *generalTypes.ResumeInfo) *generalTypes.ResumeInfo {
+	if resumeFromInfo.IsCompleted() || inputs <= 0 || int64(resumeFromInfo.GetSkipUnder()) < inputs {
+		return resumeFromInfo
+	}
+
+	e.options.Logger.Warning().Msgf("[%s] Ignoring the saved resume position: it starts at target %d, past the %d targets of this run", label, resumeFromInfo.GetSkipUnder()+1, inputs)
+	return new(generalTypes.ResumeInfo)
+}
+
 // resumeInfo returns the progress under key in this scan and in the scan it
 // resumes from, and creates the ones that don't exist yet.
 func (e *Engine) resumeInfo(key string) (*generalTypes.ResumeInfo, *generalTypes.ResumeInfo) {
@@ -1053,35 +1072,7 @@ func resumeInfoLocked(cfg *generalTypes.ResumeCfg, key string) (*generalTypes.Re
 
 	current.InitInFlight()
 
-	resumeFrom, exists := cfg.ResumeFrom[key]
-	if !exists {
-		resumeFrom = new(generalTypes.ResumeInfo)
-		cfg.ResumeFrom[key] = resumeFrom
-	}
-
-	return current, resumeFrom
-}
-
-// hostSprayResumeInfo returns the progress of a host-spray run in this scan and
-// in the scan it resumes from.
-//
-// The resume file has one entry for host-spray, but an engine runs host-spray
-// once per ExecuteScanWithOpts call, as -auto-tech does, and the engines of -as
-// share one resume config. The progress of one run can't stand for the others,
-// and a finished run would mark the entry as completed for a run still going.
-// Only the first run tracks. A later run gets progress that no one saves and
-// resets the entry to an empty one in both maps, so a resumed scan starts from
-// the first target, as it did before host-spray saved progress. The entry in
-// Current stays, because a missing one would let a third run track again. The
-// one in ResumeFrom is reset too, because a scan that saves what it loaded for
-// the entries it left idle would otherwise save a stale loaded one, such as a
-// completed one, in every file it writes.
-func (e *Engine) hostSprayResumeInfo() (*generalTypes.ResumeInfo, *generalTypes.ResumeInfo) {
-	cfg := e.executerOpts.ResumeCfg
-	cfg.Lock()
-	defer cfg.Unlock()
-
-	if _, take
+	resumeFrom, exists := cfg.ResumeFr
 ```
 
 ### Core Architecture Module: `pkg/core/ordering.go`
@@ -1978,166 +1969,405 @@ func (w *WorkPool) Refresh(ctx context.Context) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `e0667a05` (2026-12-14)
-**Commit Message**: chore(deps): bump the modules group with 13 updates (#8917)
+### Incident Patch 1: `129626a8` (2026-12-16)
+**Commit Message**: fix(offlinehttp,code): extract json and xpath from a saved body, and report a missing engine instead of panicking (#8798)
 
-Bumps the modules group with 13 updates:
+Fixes #8939
 
-| Package | From | To |
-| --- | --- | --- |
-| [github.com/projectdiscovery/clistats](https://github.com/projectdiscovery/clistats) | `0.1.11` | `0.1.12` |
-| [github.com/projectdiscovery/dsl](https://github.com/projectdiscovery/dsl) | `0.9.6` | `0.9.7` |
-| [github.com/projectdiscovery/fastdialer](https://github.com/projectdiscovery/fastdialer) | `0.6.6` | `0.6.7` |
-| [github.com/projectdiscovery/goflags](https://github.com/projectdiscovery/goflags) | `0.2.4` | `0.2.5` |
-| [github.com/projectdiscovery/gologger](https://github.com/projectdiscovery/gologger) | `1.1.78` | `1.1.79` |
-| [github.com/projectdiscovery/httpx](https://github.com/projectdiscovery/httpx) | `1.13.0` | `1.13.1` |
-| [github.com/projectdiscovery/networkpolicy](https://github.com/projectdiscovery/networkpolicy) | `0.1.61` | `0.1.62` |
-| [github.com/projectdiscovery/ratelimit](https://github.com/projectdiscovery/ratelimit) | `0.1.2` | `0.1.3` |
-| [github.com/projectdiscovery/rawhttp](https://github.com/projectdiscovery/rawhttp) | `0.3.5-0.20261209033004-9c266127abc8` | `0.3.5` |
-| [github.com/projectdiscovery/retryab
-
-**File**: `go.mod` (modified, +15/-16)
+**File**: `pkg/protocols/code/code.go` (modified, +9/-0)
 ```diff
-@@ -75,38 +75,38 @@ require (
- 	github.com/ory/dockertest/v3 v3.12.0
- 	github.com/pkg/errors v0.9.1
- 	github.com/praetorian-inc/fingerprintx v1.1.15
--	github.com/projectdiscovery/clistats v0.1.11
--	github.com/projectdiscovery/dsl v0.9.6
--	github.com/projectdiscovery/fastdialer v0.6.6
-+	github.com/projectdiscovery/clistats v0.1.12
-+	github.com/projectdiscovery/dsl v0.9.7
-+	github.com/projectdiscovery/fastdialer v0.6.7
- 	github.com/projectdiscovery/gcache v0.0.0-20241015120333-12546c6e3f4c
- 	github.com/projectdiscovery/go-rsync v0.0.0-20261209213721-efaf0bfaaaef
--	github.com/projectdiscovery/goflags v0.2.4
-+	github.com/projectdiscovery/goflags v0.2.5
- 	github.com/projectdiscovery/goimpacket v0.1.1-0.20261104085503-b980638a906e
- 	github.com/projectdiscovery/goja v0.0.0-20261209214201-1bd432ee394c
- 	github.com/projectdiscovery/goja_nodejs v0.0.0-20261209214636-40b9af86834e
- 	github.com/projectdiscovery/goleak v0.0.0-20261209214748-9c67456d68da
--	github.com/projectdiscovery/gologger v1.1.78
-+	github.com/projectdiscovery/gologger v1.1.79
- 	github.com/projectdiscovery/gostruct v0.0.2
- 	github.com/projectdiscovery/govaluate v0.0.0-20261208164851-3660bd5ec956
- 	github.com/projectdiscovery/gozero v0.1.1
- 	github.com/projectdiscovery/hmap v0.0.108
--	github.com/projectdiscovery/httpx v1.13.0
-+	github.com/projectdiscovery/httpx v1.13.1
- 	github.com/projectdiscovery/interactsh v1.4.2-0.20261211162655-52d9b9af7b41
- 	github.com/projectdiscovery/jarm-go v0.0.0-20261024230946-287503242a0b
- 	github.com/projectdiscovery/mapcidr v1.1.97
--	github.com/projectdiscovery/networkpolicy v0.1.61
--	github.com/projectdiscovery/ratelimit v0.1.2
--	github.com/projectdiscovery/rawhttp v0.3.5-0.20261209033004-9c266127abc8
--	github.com/projectdiscovery/retryabledns v1.0.122
--	github.com/projectdiscovery/retryablehttp-go v1.3.38
-+	github.com/projectdiscovery/networkpolicy v0.1.62
-+	github.com/projectdiscovery/ratelimit v0.1.3
-+	github.com/projectdiscovery/rawhttp v0.3.5
-+	github.com/projectdiscovery/retryabledns v1.1.0
-+	github.com/projectdiscovery/retryablehttp-go v1.3.39
- 	github.com/projectdiscovery/rod v0.117.0
- 	github.com/projectdiscovery/sarif v0.1.0
- 	github.com/projectdiscovery/tlsx v1.5.2
- 	github.com/projectdiscovery/uncover v1.2.1
- 	github.com/projectdiscovery/useragent v0.0.110
--	github.com/projectdiscovery/utils v0.12.0
-+	github.com/projectdiscovery/utils v0.12.1
- 	github.com/projectdiscovery/wappalyzergo v0.3.13
--	github.com/projectdiscovery/yamldoc-go v1.0.9
-+	github.com/projectdiscovery/yamldoc-go v1.0.10
- 	github.com/redis/go-redis/v9 v9.19.0
- 	github.com/remeh/sizedwaitgroup v1.0.0
- 	github.com/rs/xid v1.6.0
-@@ -135,7 +135,7 @@ require (
- 	golang.org/x/term v0.48.0
- 	golang.org/x/text v0.44.0
- 	golang.org/x/time v0.15.0
--	golang.org/x/tools v0.52.0
-+	golang.org/x/tools v0.53.0
- 	google.golang.org/grpc v1.83.2
- 	google.golang.org/protobuf v1.36.11
- 	gopkg.in/yaml.v3 v3.0.1
-@@ -166,7 +166,6 @@ require (
- 	github.com/GoogleCloudPlatform/opentelemetry-operations-go/exporter/metric v0.53.0 // indirect
- 	github.com/GoogleCloudPlatform/opentelemetry-operations-go/internal/resourcemapping v0.53.0 // indirect
- 	github.com/Microsoft/go-winio v0.6.2 // indirect
--	github.com/Mzack9999/gcache v0.0.0-20230410081825-519e28eab057 // indirect
- 	github.com/Nvveen/Gotty v0.0.0-20120604004816-cd527374f1e5 // indirect
- 	github.com/ProtonMail/go-crypto v1.1.6 // indirect
- 	github.com/PuerkitoBio/goquery v1.14.0 // indirect
-@@ -449,7 +448,7 @@ require (
- 	go4.org v0.0.0-20230225012048-214862532bf5 // indirect
- 	golang.org/x/arch v0.3.0 // indirect
- 	golang.org/x/crypto v0.59.0 // indirect
--	golang.org/x/mod v0.42.0 // indirect
-+	golang.org/x/mod v0.43.0 // indirect
- 	google.golang.org/api v0.264.0 // indirect
- 	google.golang.org/genproto v0.0.0-20260128011058-8636f8732409 // indirect
- 	google.golang.org/genproto/googleapis/api v0.0.0-20260526163538-3dc84a4a5aaa // indirect
+@@ -212,6 +212,15 @@ func (request *Request) ExecuteWithResults(input *contextargs.Context, dynamicVa
+ 		return errkit.New("refusing to execute unverified code template; sign it (-sign) or run a verified template")
+ 	}
+ 
++	// validate mode deliberately compiles a request without its engine, so a
++	// template can be validated on a host that does not have every engine
++	// installed. Such a request has no runner, and running it has to report the
++	// missing engine: the call below would dereference nil inside the execution
++	// goroutine and take the whole process down instead of failing the request.
++	if request.gozero == nil {
++		return errkit.Newf("[%s] engines '%s' not available on host", request.options.TemplateID, strings.Join(request.Engine, ","))
++	}
++
+ 	metaSrc, err := gozero.NewSourceWithString(input.MetaInput.Input, "", request.options.TemporaryDirectory)
+ 	if err != nil {
+ 		return err
 ```
 
-**File**: `go.sum` (modified, +30/-32)
+**File**: `pkg/protocols/code/engine_unavailable_test.go` (added, +64/-0)
 ```diff
-@@ -118,8 +118,6 @@ github.com/Masterminds/semver/v3 v3.5.0/go.mod h1:4V+yj/TJE1HU9XfppCwVMZq3I84lpr
- github.com/Microsoft/go-winio v0.5.2/go.mod h1:WpS1mjBmmwHBEWmogvA2mj8546UReBk4v8QkMxJ6pZY=
- github.com/Microsoft/go-winio v0.6.2 h1:F2VQgta7ecxGYO8k3ZZz3RS8fVIXVxONVUPlNERoyfY=
- github.com/Microsoft/go-winio v0.6.2/go.mod h1:yd8OoFMLzJbo9gZq8j5qaps8bJ9aShtEA8Ipt1oGCvU=
--github.com/Mzack9999/gcache v0.0.0-20230410081825-519e28eab057 h1:KFac3SiGbId8ub47e7kd2PLZeACxc1LkiiNoDOFRClE=
--github.com/Mzack9999/gcache v0.0.0-20230410081825-519e28eab057/go.mod h1:iLB2pivrPICvLOuROKmlqURtFIEsoJZaMidQfCG1+D4=
- github.com/Nvveen/Gotty v0.0.0-20120604004816-cd527374f1e5 h1:TngWCqHvy9oXAN6lEVMRuU21PR1EtLVZJmdB18Gu3Rw=
- github.com/Nvveen/Gotty v0.0.0-20120604004816-cd527374f1e5/go.mod h1:lmUJ/7eu/Q8D7ML55dXQrVaamCz2vxCfdQBasLZfHKk=
- github.com/OneOfOne/xxhash v1.2.2 h1:KMrpdQIwFcEqXDklaen+P1axHaj9BSKzvpUUfnHldSE=
-@@ -917,20 +915,20 @@ github.com/projectdiscovery/blackrock v0.0.4 h1:xFqk3gqbLDfJuqfpTer+rtwz3q7JLnz/
- github.com/projectdiscovery/blackrock v0.0.4/go.mod h1:ANUtjDfaVrqB453bzToU+YB4cUbvBRpLvEwoWIwlTss=
- github.com/projectdiscovery/cdncheck v1.4.0 h1:FP+ALhMtm+HyE8WgeWp3lUvNp3WaE7LCsC7LpB9QsWw=
- github.com/projectdiscovery/cdncheck v1.4.0/go.mod h1:27FjISwBKtdQXsC31q16xspX5xAu0gbYfF0rs3yGNxs=
--github.com/projectdiscovery/clistats v0.1.11 h1:aN6n5X14zaEhPQQAKJJV+MJ2L6MqRDHMBxK3/o9pZBE=
--github.com/projectdiscovery/clistats v0.1.11/go.mod h1:Vmc35/CFTB6ARe4xOiCCYJQtMnrAadbve5Ah9ZSKXGQ=
--github.com/projectdiscovery/dsl v0.9.6 h1:wagMMas3cAwAy3lyNNtQqTjB+ozAXySpUPbAlEqvaIo=
--github.com/projectdiscovery/dsl v0.9.6/go.mod h1:zAX4znp9S7RmYO9/GH/tqsABPCrNJjuzxhOD7wV1nQw=
--github.com/projectdiscovery/fastdialer v0.6.6 h1:o/vd70eCUuL2vi/cBnO5mgag3t8purJRmdOl0nqhdtc=
--github.com/projectdiscovery/fastdialer v0.6.6/go.mod h1:PNtJ406jGVLmhSlK0M2TBIhPqYt1YbGAbHLnfK+gq1U=
-+github.com/projectdiscovery/clistats v0.1.12 h1:THxNHZBFDO6AetLQ2JQsgkwcKlbchc8oDJMuKWDEN+g=
-+github.com/projectdiscovery/clistats v0.1.12/go.mod h1:zYT8mLP1hciQttFsdIi7WdIhi1g9H8ODd8tP3D/6jMY=
-+github.com/projectdiscovery/dsl v0.9.7 h1:uIIAi+zDtJFTa6OBhPARUkK7IPbieuU+Nh/z/J5NIUk=
-+github.com/projectdiscovery/dsl v0.9.7/go.mod h1:TfTh3FSEvaKcuXjSfqAvmdIfCFwsmW456krjFpu0Cws=
-+github.com/projectdiscovery/fastdialer v0.6.7 h1:qaFBatrctj9IWmN2LXeKv/Ivag7O4PzfE1vtD5YyQog=
-+github.com/projectdiscovery/fastdialer v0.6.7/go.mod h1:V/+7cR9tx3Khk7tn+fqiAD1s9i9PfR99FHs8E3QKRVw=
- github.com/projectdiscovery/freeport v0.0.8 h1:7EE+m7DY7Yc2afpB/F45V+zH2DL+M0skCSUc3gb5KUs=
- github.com/projectdiscovery/freeport v0.0.8/go.mod h1:dtIhwfdXOiA0gyr2PWno1X8RTqtzHbQDNfJGpSvptD4=
- github.com/projectdiscovery/gcache v0.0.0-20241015120333-12546c6e3f4c h1:s+lLAlrOrgwlPZQ9DFqNw+kia2nteKnJZ2Ek313yoUc=
- github.com/projectdiscovery/gcache v0.0.0-20241015120333-12546c6e3f4c/go.mod h1:rN35/D3lVx2YDeENFFz06uj8j3XIqK1Ym9XcISF5fzg=
- github.com/projectdiscovery/go-rsync v0.0.0-20261209213721-efaf0bfaaaef h1:WysXwMYaATOmfOHHd9EqVj+td6y9js9nectdlJzBbuU=
- github.com/projectdiscovery/go-rsync v0.0.0-20261209213721-efaf0bfaaaef/go.mod h1:9r5SKrbk3sri8y5ASFHgO55StKqS5NyIlLoeg/G5r+g=
--github.com/projectdiscovery/goflags v0.2.4 h1:IUQIdbjAa6zVHnhLrhC6NLhGKF0g+bSRPrP3FKUhNGY=
--github.com/projectdiscovery/goflags v0.2.4/go.mod h1:2S18AoVEC/hhXQvX6UPCj1fzM/pgI1rRuspH6PIsf+A=
-+github.com/projectdiscovery/goflags v0.2.5 h1:w9Y3PQS1e0A7+GqdnJ+D/BalFfTvHTZzxwadLy4vSRk=
-+github.com/projectdiscovery/goflags v0.2.5/go.mod h1:2S18AoVEC/hhXQvX6UPCj1fzM/pgI1rRuspH6PIsf+A=
- github.com/projectdiscovery/goimpacket v0.1.1-0.20261104085503-b980638a906e h1:/15Y01zo+3UmXUtJ/GDrZLoFmDqSlclOxn+Dq4J0z4c=
- github.com/projectdiscovery/goimpacket v0.1.1-0.20261104085503-b980638a906e/go.mod h1:bfgULaYf+6pjjcLCekpXIYElnLJbmhvTttxMAbQJvhY=
- github.com/projectdiscovery/goja v0.0.0-20261209214201-1bd432ee394c h1:fjKJ1h0BYL6TP6o54tI70k93Kn2IZRaGZZXF1YXt5Fs=
-@@ -939,8 +937,8 @@ github.com/projectdiscovery/goja_nodejs v0.0.0-20261209214636-40b9af86834e h1:OV
- github.com/projectdiscovery/goja_nodejs v0.0.0-20261209214636-40b9af86834e/go.mod h1:kZm5OJ3pC4F2FQTWQOljh0Ma5jP+s6lEqkTSHC/xixE=
- github.com/projectdiscovery/goleak v0.0.0-20261209214748-9c67456d68da h1:HMt5rT2A/FTiS6ODT/ZlkqQ1ru2tAKsTJFq5qLn0zlI=
- github.com/projectdiscovery/goleak v0.0.0-20261209214748-9c67456d68da/go.mod h1:MGXTCXmAphSoG0jZ983z0cpfvgw2BVwUrT+TRMy84oY=
--github.com/projectdiscovery/gologger v1.1.78 h1:cAd2YFb6D9ldj4IjNY66QeNi61HyOZoa6SaDXrDV7mE=
--github.com/projectdiscovery/gologger v1.1.78/go.mod h1:8HP9RTUOciVhkR3GdevFuzuk0teGrAYEPr31HxFS27U=
-+github.com/projectdiscovery/gologger v1.1.79 h1:Mz80ewJZ9amj8wCT7z3iU++hhJn+0HOSbcZCjplkPU4=
-+github.com/projectdiscovery/gologger v1.1.79/go.mod h1:sSBLyMr4fyMvmqMZQoYY1OB66+imjAfH79yC8Iqn524=
- github.com/projectdiscovery/gostruct v0.0.2 h1:s8gP8ApugGM4go1pA+sVlPDXaWqNP5BBDDSv7VEdG1M=
- github.com/projectdiscovery/gostruct v0.0.2/go.mod h1:H86peL4HKwMXcQQtEa6lmC8FuD9XFt6gkNR0B/Mu5PE=
- github.com/projectdiscovery/govaluate v
+@@ -0,0 +1,64 @@
++//go:build linux || darwin
++
++package code
++
++import (
++	"testing"
++
++	"github.com/projectdiscovery/gologger"
++	"github.com/stretchr/testify/require"
++
++	"github.com/projectdiscovery/nuclei/v3/internal/tests/testutils"
++	"github.com/projectdiscovery/nuclei/v3/pkg/output"
++	"github.com/projectdiscovery/nuclei/v3/pkg/protocols/common/contextargs"
++)
++
++// TestCodeProtocolUnavailableEngineReportsError covers a request that -validate
++// compiled without its engine: validation skips the engine availability check on
++// purpose, so the request has no runner. Executing it must report the missing
++// engine. It dereferenced the nil runner inside the execution goroutine instead,
++// so the panic could not be recovered by the caller and took the process down.
++func TestCodeProtocolUnavailableEngineReportsError(t *testing.T) {
++	options := testutils.DefaultOptions.Copy()
++	options.EnableCodeTemplates = true
++	options.Validate = true
++	testutils.Init(options)
++	t.Cleanup(func() { testutils.Cleanup(options) })
++
++	request, info := newTestRequest(t, []string{"nuclei-no-such-engine"}, "echo hi")
++	executerOpts := testutils.NewMockExecuterOptions(options, info)
++	executerOpts.Logger = gologger.DefaultLogger
++	executerOpts.Verified = true
++	require.NoError(t, request.Compile(executerOpts), "validate mode must not fail to compile without the engine")
++
++	var execErr error
++	require.NotPanics(t, func() {
++		execErr = request.ExecuteWithResults(contextargs.NewWithInput(t.Context(), "input"), nil, nil, func(*output.InternalWrappedEvent) {})
++	})
++	require.Error(t, execErr, "executing a request with no engine must report the missing engine")
++	require.Contains(t, execErr.Error(), "nuclei-no-such-engine", "the error does not name the engine that is missing")
++}
++
++// TestCodeProtocolValidateModeStillRunsWithEngine is the control: -validate only
++// changes how a missing engine is treated at compile time. A request whose
++// engine is installed still executes and produces its event, so the guard above
++// does not turn validation into a reason to skip the request.
++func TestCodeProtocolValidateModeStillRunsWithEngine(t *testing.T) {
++	options := testutils.DefaultOptions.Copy()
++	options.EnableCodeTemplates = true
++	options.Validate = true
++	testutils.Init(options)
++	t.Cleanup(func() { testutils.Cleanup(options) })
++
++	request, info := newTestRequest(t, []string{"sh"}, "echo validate-mode")
++	executerOpts := testutils.NewMockExecuterOptions(options, info)
++	executerOpts.Logger = gologger.DefaultLogger
++	executerOpts.Verified = true
++	require.NoError(t, request.Compile(executerOpts))
++
++	var got output.InternalEvent
++	require.NoError(t, request.ExecuteWithResults(contextargs.NewWithInput(t.Context(), "input"), nil, nil, func(event *output.InternalWrappedEvent) {
++		got = event.InternalEvent
++	}))
++	require.Equal(t, "validate-mode", got["response"], "a request with an installed engine did not run under -validate")
++}
+```
+
+**File**: `pkg/protocols/offlinehttp/extract_body_test.go` (added, +127/-0)
+```diff
+@@ -0,0 +1,127 @@
++package offlinehttp //nolint:testpackage // it builds the unexported Request
++
++import (
++	"fmt"
++	"os"
++	"path/filepath"
++	"testing"
++
++	"github.com/stretchr/testify/require"
++
++	"github.com/projectdiscovery/nuclei/v3/internal/tests/testutils"
++	"github.com/projectdiscovery/nuclei/v3/pkg/model"
++	"github.com/projectdiscovery/nuclei/v3/pkg/model/types/severity"
++	"github.com/projectdiscovery/nuclei/v3/pkg/operators"
++	"github.com/projectdiscovery/nuclei/v3/pkg/operators/extractors"
++	"github.com/projectdiscovery/nuclei/v3/pkg/operators/matchers"
++	"github.com/projectdiscovery/nuclei/v3/pkg/output"
++	"github.com/projectdiscovery/nuclei/v3/pkg/protocols/common/contextargs"
++)
++
++// TestOfflineHTTPBodyExtractors covers a response template that extracts from a
++// saved response. Every extractor type the file protocol handles has to work
++// here too: the same template extracts on a live http response, so a saved
++// response has to produce the same value instead of a finding with no extracted
++// result. json and xpath fell through to a nil map and contributed nothing.
++func TestOfflineHTTPBodyExtractors(t *testing.T) {
++	tests := []struct {
++		name      string
++		header    string
++		body      string
++		match     string
++		extractor *extractors.Extractor
++		want      string
++	}{
++		{
++			name:  "regex",
++			body:  "id=42",
++			match: "id=",
++			want:  "42",
++			extractor: &extractors.Extractor{
++				Part:  "body",
++				Type:  extractors.ExtractorTypeHolder{ExtractorType: extractors.RegexExtractor},
++				Regex: []string{`[0-9]+`},
++			},
++		},
++		{
++			name:   "kval",
++			header: "Content-Type: application/json\r\n",
++			body:   `{"user":{"name":"admin"}}`,
++			match:  "admin",
++			want:   "application/json",
++			extractor: &extractors.Extractor{
++				Part: "header",
++				Type: extractors.ExtractorTypeHolder{ExtractorType: extractors.KValExtractor},
++				KVal: []string{"content_type"},
++			},
++		},
++		{
++			name:  "json",
++			body:  `{"user":{"name":"admin"}}`,
++			match: "admin",
++			want:  "admin",
++			extractor: &extractors.Extractor{
++				Part: "body",
++				Type: extractors.ExtractorTypeHolder{ExtractorType: extractors.JSONExtractor},
++				JSON: []string{".user.name"},
++			},
++		},
++		{
++			name:  "xpath",
++			body:  `<html><body><h1>admin panel</h1></body></html>`,
++			match: "admin",
++			want:  "admin panel",
++			extractor: &extractors.Extractor{
++				Part:  "body",
++				Type:  extractors.ExtractorTypeHolder{ExtractorType: extractors.XPathExtractor},
++				XPath: []string{"/html/body/h1"},
++			},
++		},
++		{
++			name:  "dsl",
++			body:  "admin",
++			match: "admin",
++			want:  "ADMIN",
++			extractor: &extractors.Extractor{
++				Type: extractors.ExtractorTypeHolder{ExtractorType: extractors.DSLExtractor},
++				DSL:  []string{`to_upper('admin')`},
++			},
++		},
++	}
++
++	for _, tt := range tests {
++		t.Run(tt.name, func(t *testing.T) {
++			options := testutils.DefaultOptions.Copy()
++			testutils.Init(options)
++			t.Cleanup(func() { testutils.Cleanup(options) })
++
++			request := &Request{}
++			executerOpts := testutils.NewMockExecuterOptions(options, &testutils.TemplateInfo{
++				ID:   "offline-body-extract-" + tt.name,
++				Info: model.Info{SeverityHolder: severity.Holder{Severity: severity.Info}, Name: "test"},
++			})
++			ops := &operators.Operators{
++				Matchers: []*matchers.Matcher{{
++					Part:  "body",
++					Type:  matchers.MatcherTypeHolder{MatcherType: matchers.WordsMatcher},
++					Words: []string{tt.match},
++				}},
++				Extractors: []*extractors.Extractor{tt.extractor},
++			}
++			require.NoError(t, ops.Compile())
++			executerOpts.Operators = []*operators.Operators{ops}
++			require.NoError(t, request.Compile(executerOpts))
++
++			path := filepath.Join(t.TempDir(), "response.txt")
++			raw := fmt.Sprintf("HTTP/1.1 200 OK\r\n%sContent-Length: %d\r\n\r\n%s", tt.header, len(tt.body), tt.body)
++			require.NoError(t, os.WriteFile(path, []byte(raw), 0o600))
++
++			var results []*output.ResultEvent
++			require.NoError(t, request.ExecuteWithResults(contextargs.NewWithInput(t.Context(), path), nil, nil, func(event *output.InternalWrappedEvent) {
++				results = append(results, event.Results...)
++			}))
++			require.Len(t, results, 1, "the response did not produce one result")
++			require.Equal(t, []string{tt.want}, results[0].ExtractedResults, "the %s extractor did not extract from the saved response", tt.name)
++		})
++	}
++}
+```
+
+**File**: `pkg/protocols/offlinehttp/operators.go` (modified, +4/-0)
+```diff
+@@ -73,6 +73,10 @@ func (request *Request) Extract(data map[string]interface{}, extractor *extracto
+ 		return extractor.ExtractRegex(item)
+ 	case extractors.KValExtractor:
+ 		return extractor.ExtractKval(data)
++	case extractors.JSONExtractor:
++		return extractor.ExtractJSON(item)
++	case extractors.XPathExtractor:
++		return extractor.ExtractXPath(item)
+ 	case extractors.DSLExtractor:
+ 		return extractor.ExtractDSLWithOptions(data, request.options.GetOptions())
+ 	case extractors.LLMExtractor:
+```
+
+---
+
+### Incident Patch 2: `4ddeed4d` (2026-12-16)
+**Commit Message**: Add ValidateDialAddress regression tests for empty/zero ports (#8829)
+
+**File**: `pkg/protocols/common/protocolstate/dial_address_test.go` (added, +40/-0)
+```diff
+@@ -0,0 +1,40 @@
++package protocolstate
++
++import (
++	"testing"
++
++	"github.com/stretchr/testify/require"
++)
++
++func TestValidateDialAddress(t *testing.T) {
++	t.Parallel()
++
++	tests := []struct {
++		name    string
++		address string
++		wantErr bool
++		wantMsg string
++	}{
++		{name: "valid ipv4", address: "127.0.0.1:80", wantErr: false},
++		{name: "valid hostname", address: "example.com:443", wantErr: false},
++		{name: "ipv6 with port", address: "[::1]:8080", wantErr: false},
++		{name: "empty port after colon", address: "example.com:", wantErr: true, wantMsg: "empty port"},
++		{name: "explicit port zero", address: "example.com:0", wantErr: true, wantMsg: "port 0"},
++		{name: "ipv6 empty port", address: "[::1]:", wantErr: true, wantMsg: "empty port"},
++		{name: "ipv6 port zero", address: "[::1]:0", wantErr: true, wantMsg: "port 0"},
++		// SplitHostPort failure (no colon) is left to the dialer; not rejected here.
++		{name: "no port separator", address: "example.com", wantErr: false},
++	}
++
++	for _, tt := range tests {
++		t.Run(tt.name, func(t *testing.T) {
++			t.Parallel()
++			err := ValidateDialAddress(tt.address)
++			if tt.wantErr {
++				require.ErrorContains(t, err, tt.wantMsg)
++				return
++			}
++			require.NoError(t, err)
++		})
++	}
++}
+```
+
+---
+
+### Incident Patch 3: `d5834978` (2026-12-16)
+**Commit Message**: fix(code): refuse a sandbox without an image or working directory (#8785)
+
+**File**: `pkg/protocols/code/code.go` (modified, +17/-1)
+```diff
+@@ -92,6 +92,19 @@ type Request struct {
+ func (request *Request) Compile(options *protocols.ExecutorOptions) error {
+ 	request.options = options
+ 
++	// A declared sandbox is the isolation the template asked for, so a partial
++	// one is refused rather than dropped: gozero's docker sandbox needs both an
++	// image and a working directory, and a request with either one missing
++	// would otherwise run its source directly on the host.
++	if request.Sandbox != nil {
++		if request.Sandbox.Image == "" {
++			return errkit.New("code request sandbox.image is required: a sandbox without an image would run on the host")
++		}
++		if request.Sandbox.WorkingDir == "" {
++			return errkit.New("code request sandbox.working-dir is required: a sandbox without a working directory would run on the host")
++		}
++	}
++
+ 	gozeroOptions := &gozero.Options{
+ 		Engines:                  request.Engine,
+ 		Args:                     request.Args,
+@@ -562,8 +575,11 @@ func (r *Request) UpdateOptions(opts *protocols.ExecutorOptions) {
+ 	r.options.ApplyNewEngineOptions(opts)
+ }
+ 
++// useSandbox reports whether the request runs its source in a sandbox. Compile
++// refuses a sandbox without an image or a working directory, so a declared
++// sandbox is always a complete one here.
+ func (r *Request) useSandbox() bool {
+-	return r.Sandbox != nil && r.Sandbox.Image != ""
++	return r.Sandbox != nil
+ }
+ 
+ // proxyEnvNames are the variables common HTTP clients (curl, python, go,
+```
+
+**File**: `pkg/protocols/code/code_sandbox_test.go` (added, +54/-0)
+```diff
+@@ -0,0 +1,54 @@
++package code
++
++import (
++	"testing"
++
++	"github.com/stretchr/testify/require"
++
++	"github.com/projectdiscovery/nuclei/v3/internal/tests/testutils"
++)
++
++// TestSandboxRequiresImageAndWorkingDir pins the validation of a declared
++// sandbox.
++//
++// gozero's docker sandbox needs both an image and a working directory, but
++// useSandbox() only asks for the image, so a request that declares a sandbox
++// without one compiled fine and then ran its source directly on the host: the
++// isolation the template asked for was silently dropped instead of refused.
++func TestSandboxRequiresImageAndWorkingDir(t *testing.T) {
++	tests := []struct {
++		name    string
++		sandbox *Sandbox
++		wantErr string
++	}{
++		{name: "no sandbox", sandbox: nil},
++		{name: "complete sandbox", sandbox: &Sandbox{WorkingDir: "/tmp", Image: "python:3"}},
++		{name: "no image", sandbox: &Sandbox{WorkingDir: "/tmp"}, wantErr: "sandbox.image is required"},
++		{name: "no working directory", sandbox: &Sandbox{Image: "python:3"}, wantErr: "sandbox.working-dir is required"},
++	}
++	for _, tt := range tests {
++		t.Run(tt.name, func(t *testing.T) {
++			options := testutils.DefaultOptions.Copy()
++			options.EnableCodeTemplates = true
++			testutils.Init(options)
++			t.Cleanup(func() {
++				testutils.Cleanup(options)
++			})
++
++			executerOpts := testutils.NewMockExecuterOptions(options, &testutils.TemplateInfo{ID: "code-sandbox"})
++			executerOpts.Verified = true
++
++			request := &Request{
++				Engine:  []string{"sh"},
++				Source:  "echo hi",
++				Sandbox: tt.sandbox,
++			}
++			err := request.Compile(executerOpts)
++			if tt.wantErr != "" {
++				require.ErrorContains(t, err, tt.wantErr)
++				return
++			}
++			require.NoError(t, err)
++		})
++	}
++}
 ```
 
 #### Recent Merged Pull Requests:
 - **PR #8917** (2026-12-14): chore(deps): bump the modules group with 13 updates (@dependabot[bot])
 - **PR #8906** (closed): fix(fuzz): keep the equals sign of an empty parameter value (@hakarrr)
+- **PR #8876** (2026-12-16): perf(input): replace numeric segment regexp with byte-wise digit check (@zzzZLRzzz)
 - **PR #8875** (closed): fix(file): report a failed cleanup of the decompressed copy instead of panicking (@hakarrr)
 - **PR #8874** (closed): fix(file): stop the decompressed copy at max-size instead of writing it all out (@hakarrr)
 - **PR #8870** (closed): test(http): pin that a cancelled scan leaves nothing running behind it (@hakarrr)
-- **PR #8867** (closed): fix(websocket): let a cancel end the read instead of waiting out the deadline (@hakarrr)
 
 ---
 
@@ -2157,60 +2387,39 @@ Bumps the modules group with 13 updates:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. deps): bump the modules group with 13 updates
+## X. offlinehttp,code): extract json and xpath from a saved body, and report a missin
 
 **RULE**:
-When implementing operations in `go.mod`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in projectdiscovery/nuclei. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pkg/protocols/code/code.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in projectdiscovery/nuclei. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `e0667a05`: deps): bump the modules group with 13 updates. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `129626a8`: offlinehttp,code): extract json and xpath from a saved body, and report a missing engine instead of panicking. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `go.mod`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/protocols/code/code.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	github.com/projectdiscovery/clistats v0.1.12
-	github.com/projectdiscovery/dsl v0.9.7
-	github.com/projectdiscovery/fastdialer v0.6.7
-	github.com/projectdiscovery/goflags v0.2.5
-	github.com/projectdiscovery/gologger v1.1.79
-	github.com/projectdiscovery/httpx v1.13.1
-	github.com/projectdiscovery/networkpolicy v0.1.62
-	github.com/projectdiscovery/ratelimit v0.1.3
-	github.com/projectdiscovery/rawhttp v0.3.5
-	github.com/projectdiscovery/retryabledns v1.1.0
-	github.com/projectdiscovery/retryablehttp-go v1.3.39
-	github.com/projectdiscovery/utils v0.12.1
-	github.com/projectdiscovery/yamldoc-go v1.0.10
-	golang.org/x/tools v0.53.0
-	golang.org/x/mod v0.43.0 // indirect
+	// validate mode deliberately compiles a request without its engine, so a
+	// template can be validated on a host that does not have every engine
+	// installed. Such a request has no runner, and running it has to report the
+	// missing engine: the call below would dereference nil inside the execution
+	// goroutine and take the whole process down instead of failing the request.
+	if request.gozero == nil {
+		return errkit.Newf("[%s] engines '%s' not available on host", request.options.TemplateID, strings.Join(request.Engine, ","))
+	}
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	github.com/projectdiscovery/clistats v0.1.11
-	github.com/projectdiscovery/dsl v0.9.6
-	github.com/projectdiscovery/fastdialer v0.6.6
-	github.com/projectdiscovery/goflags v0.2.4
-	github.com/projectdiscovery/gologger v1.1.78
-	github.com/projectdiscovery/httpx v1.13.0
-	github.com/projectdiscovery/networkpolicy v0.1.61
-	github.com/projectdiscovery/ratelimit v0.1.2
-	github.com/projectdiscovery/rawhttp v0.3.5-0.20261209033004-9c266127abc8
-	github.com/projectdiscovery/retryabledns v1.0.122
-	github.com/projectdiscovery/retryablehttp-go v1.3.38
-	github.com/projectdiscovery/utils v0.12.0
-	github.com/projectdiscovery/yamldoc-go v1.0.9
-	golang.org/x/tools v0.52.0
-	github.com/Mzack9999/gcache v0.0.0-20230410081825-519e28eab057 // indirect
-	golang.org/x/mod v0.42.0 // indirect
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `e0667a05` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `129626a8` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-16T23:18:29.636Z",
-  "total_cycles_completed": 18408,
-  "total_learnings_persisted": 18408,
-  "total_rules_promoted": 15688,
+  "last_updated": "2026-12-16T23:29:28.109Z",
+  "total_cycles_completed": 18410,
+  "total_learnings_persisted": 18410,
+  "total_rules_promoted": 15689,
   "history": [
-    {
-      "timestamp": "2026-12-16T07:13:50.498Z",
-      "repository": "oshai/kotlin-logging",
-      "learningId": "learn-github-oshai-kotlin-logging",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-16T07:13:58.350Z",
-      "repository": "slatedb/slatedb",
-      "learningId": "learn-github-slatedb-slatedb",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-16T07:25:53.950Z",
       "repository": "orcarouter/OrcaCyber-Nano-1.0",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-16T23:18:29.636Z",
       "repository": "topoteretes/cognee",
       "learningId": "learn-github-topoteretes-cognee",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-16T23:29:16.406Z",
+      "repository": "nvidia/DeepSeek-V4.1-Flash-1017-NVFP4",
+      "learningId": "learn-huggingface-nvidia-deepseek-v4-1-flash-1017-nvfp4",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-16T23:29:28.109Z",
+      "repository": "projectdiscovery/nuclei",
+      "learningId": "learn-github-projectdiscovery-nuclei",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

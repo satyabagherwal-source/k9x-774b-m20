@@ -19597,3 +19597,6 @@ Every entry in this ledger must capture:
 | `learn-github-keybase-client` | `https://github.com/keybase/client` | `c0489b55` | Multi-dimensional audit evidence | 2026-12-16T23:18:22.455Z |
 | `learn-github-cilium-cilium` | `https://github.com/cilium/cilium` | `d8c524b5` | Multi-dimensional audit evidence | 2026-12-16T23:18:27.180Z |
 | `learn-github-topoteretes-cognee` | `https://github.com/topoteretes/cognee` | `8754cb17` | Multi-dimensional audit evidence | 2026-12-16T23:18:29.630Z |
+| `learn-huggingface-nvidia-deepseek-v4-1-flash-1017-nvfp4` | `https://huggingface.co/nvidia/DeepSeek-V4.1-Flash-1017-NVFP4` | `hf-nvidia-` | Multi-dimensional audit evidence | 2026-12-16T23:29:16.399Z |
+| `learn-github-projectdiscovery-nuclei` | `https://github.com/projectdiscovery/nuclei` | `7d6d688e` | Multi-dimensional audit evidence | 2026-12-16T23:29:28.103Z |
+| `learn-dom-h-1489b840` | `project://projectdiscovery-nuclei` | `7d6d688e` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/projectdiscovery-nuclei-learnings.md` | 2026-12-16T23:30:05.104Z |

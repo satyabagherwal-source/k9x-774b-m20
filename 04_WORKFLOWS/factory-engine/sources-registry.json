@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-16T23:18:33.415Z",
-    "lastVerified": "2026-12-16T23:18:33.415Z",
+    "lastChecked": "2026-12-16T23:29:31.910Z",
+    "lastVerified": "2026-12-16T23:29:31.910Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -319,12 +319,12 @@
     "lastVerified": "2026-12-16T22:03:44.727Z"
   },
   "nucleoidai-nucleoid": {
-    "name": "NucleoidAI/Nucleoid",
+    "name": "Nucleoid",
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-16T22:41:00.239Z",
-    "lastVerified": "2026-12-16T22:41:00.239Z",
+    "lastChecked": "2026-12-16T23:29:27.550Z",
+    "lastVerified": "2026-12-16T23:29:27.550Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
@@ -333,7 +333,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "28be0267"
   },
   "lapce-lapce": {
     "name": "lapce/lapce",
@@ -857,9 +858,9 @@
   "nirdiamant-rag_techniques": {
     "name": "RAG_Techniques",
     "officialUrl": "https://github.com/NirDiamant/RAG_Techniques",
-    "lastChecked": "2026-12-15T18:12:04.585Z",
+    "lastChecked": "2026-12-16T23:29:25.013Z",
     "revisionIdentifier": "2fd7bd0f",
-    "lastVerified": "2026-12-15T18:12:04.585Z"
+    "lastVerified": "2026-12-16T23:29:25.013Z"
   },
   "ducaale-xh": {
     "name": "xh",
@@ -1992,22 +1993,21 @@
     "lastVerified": "2026-12-16T19:20:51.003Z"
   },
   "projectdiscovery-nuclei": {
-    "name": "nuclei",
+    "name": "projectdiscovery/nuclei",
     "officialUrl": "https://github.com/projectdiscovery/nuclei",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-16T17:10:14.265Z",
-    "lastVerified": "2026-12-16T17:10:14.265Z",
+    "lastChecked": "2026-12-16T23:29:26.525Z",
+    "lastVerified": "2026-12-16T23:29:26.525Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-projectdiscovery-nuclei",
-    "contentHash": "bb9ccfd6358beab1db7c007457b454e4a3d35db7a1eb3580b1cca3c7dfca0c17",
+    "contentHash": "c34dfd6f6e00228bbf9aeb289eb9ba7fea495b0535d499f676b3e9bbbd11a10f",
     "promotedRulesCount": 1,
-    "recentFixesCount": 0,
+    "recentFixesCount": 13,
     "closedIssuesCount": 1,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "e0667a05"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "lancedb-lancedb": {
     "name": "lancedb/lancedb",
@@ -3224,12 +3224,12 @@
     "revisionIdentifier": "f26f752a"
   },
   "kumahq-kuma": {
-    "name": "kumahq/kuma",
+    "name": "kuma",
     "officialUrl": "https://github.com/kumahq/kuma",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-15T20:51:43.431Z",
-    "lastVerified": "2026-12-15T20:51:43.431Z",
+    "lastChecked": "2026-12-16T23:29:20.148Z",
+    "lastVerified": "2026-12-16T23:29:20.148Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-kumahq-kuma",
@@ -3238,7 +3238,8 @@
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "b6cf016a"
   },
   "vasu-devs-justhireme": {
     "name": "JustHireMe",
@@ -3610,9 +3611,9 @@
   "ritz078-transform": {
     "name": "transform",
     "officialUrl": "https://github.com/ritz078/transform",
-    "lastChecked": "2026-12-13T18:11:36.509Z",
+    "lastChecked": "2026-12-16T23:29:17.702Z",
     "revisionIdentifier": "ff755793",
-    "lastVerified": "2026-12-13T18:11:36.509Z"
+    "lastVerified": "2026-12-16T23:29:17.702Z"
   },
   "dosco-graphjin": {
     "name": "graphjin",
@@ -4349,9 +4350,9 @@
   "transact-rs-sqlx": {
     "name": "sqlx",
     "officialUrl": "https://github.com/transact-rs/sqlx",
-    "lastChecked": "2026-12-15T07:26:33.591Z",
+    "lastChecked": "2026-12-16T23:29:12.607Z",
     "revisionIdentifier": "8d44fea7",
-    "lastVerified": "2026-12-15T07:26:33.591Z"
+    "lastVerified": "2026-12-16T23:29:12.607Z"
   },
   "hf-qwen-qwen3.8-flash-next": {
     "name": "Qwen/Qwen3.8-Flash-Next",
@@ -13417,6 +13418,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-moonshotai-kimi-k3-1-pro",
     "contentHash": "98eec948a8a433bcd82d7798e4076334d403468d3f2b9885590f7aad0f5e348b",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-nvidia-deepseek-v4.1-flash-1017-nvfp4": {
+    "name": "nvidia/DeepSeek-V4.1-Flash-1017-NVFP4",
+    "officialUrl": "https://huggingface.co/nvidia/DeepSeek-V4.1-Flash-1017-NVFP4",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-16T23:29:15.420Z",
+    "lastVerified": "2026-12-16T23:29:15.420Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-nvidia-deepseek-v4-1-flash-1017-nvfp4",
+    "contentHash": "7adc731f5809186e24522a553bcd11ee757536f50fee319ed0aff2092d3f2e45",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

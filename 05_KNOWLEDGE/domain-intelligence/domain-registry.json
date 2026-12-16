@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-16T23:18:36.593Z",
-  "total_records": 4241,
+  "last_updated": "2026-12-16T23:30:07.688Z",
+  "total_records": 4242,
   "domains": {
     "A": {
       "total": 46,
@@ -2385,7 +2385,7 @@
       ]
     },
     "H": {
-      "total": 1142,
+      "total": 1143,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -3528,7 +3528,8 @@
         "DOM-H-9B4D2006",
         "domain_intelligence-technical-construction-intelligence-wasm-bindgen-wasm-pack-core-invariants",
         "DOM-H-A056FC3F",
-        "domain_intelligence-technical-construction-intelligence-wasm-bindgen-wasm-pack-learnings-core-invari"
+        "domain_intelligence-technical-construction-intelligence-wasm-bindgen-wasm-pack-learnings-core-invari",
+        "DOM-H-1489B840"
       ]
     },
     "I": {
@@ -17590,8 +17591,8 @@
       "title": "Architecture Intelligence: projectdiscovery/nuclei Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-projectdiscovery-nuclei-architecture-intelligence-projectdiscovery-nuclei-core-i.md",
       "repository": "projectdiscovery/nuclei",
-      "content_hash": "e183e661b83c342462a906f2a1d0393aae5319acefb4e20dc9d2cf2c66568af0",
-      "created_at": "2026-12-14T14:45:57.238Z"
+      "content_hash": "d2fdd7d0e51701bca53e33d686e9138d06de850ab679c1de63b7862f04e12591",
+      "created_at": "2026-12-16T23:29:28.761Z"
     },
     "domain_intelligence-architecture-intelligence-agent-of-empires-agent-of-empires-learnings-core-invar": {
       "record_id": "domain_intelligence-architecture-intelligence-agent-of-empires-agent-of-empires-learnings-core-invar",
@@ -22139,8 +22140,8 @@
       "title": "Architecture Intelligence: projectdiscovery-nuclei-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-projectdiscovery-nuclei-learnings-architecture-intelligence-projectdiscovery-nuc.md",
       "repository": "projectdiscovery-nuclei-learnings",
-      "content_hash": "3eb3e2197b85c4b4d90d912c7e2ca3d11bdb7edcd48233193a4ba3335222be4f",
-      "created_at": "2026-12-14T14:48:54.588Z"
+      "content_hash": "5654ee294b8a85cda8ef505aafb07b14e8658e2c016751cd5dc679492e9b72a2",
+      "created_at": "2026-12-16T23:30:06.037Z"
     },
     "domain_intelligence-research-knowledge-intelligence-liquidai-lfm3-omni-2b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-liquidai-lfm3-omni-2b-core-invariants",
@@ -29987,8 +29988,8 @@
       "title": "Research & Knowledge Intelligence: nvidia/DeepSeek-V4.1-Flash-1017-NVFP4 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-nvidia-deepseek-v4-1-flash-1017-nvfp4-research-knowledge-intelligence-nvidia-.md",
       "repository": "nvidia/DeepSeek-V4.1-Flash-1017-NVFP4",
-      "content_hash": "353d779e37c911a392636b872ebc59deb1815b4f0be2cfb830549ca029319347",
-      "created_at": "2026-12-08T20:01:48.826Z"
+      "content_hash": "3c9ce38e63e7d000b259c1e6afcc3d5b8b76dfeabcf1428fe53266dcecb3d85a",
+      "created_at": "2026-12-16T23:29:16.766Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-nvidia-deepseek-v4-1-flash-1017-nvfp4-learnin": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-nvidia-deepseek-v4-1-flash-1017-nvfp4-learnin",
@@ -29996,8 +29997,8 @@
       "title": "Research & Knowledge Intelligence: hf-nvidia-deepseek-v4.1-flash-1017-nvfp4-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-nvidia-deepseek-v4-1-flash-1017-nvfp4-learnings-research-knowledge-intelligen.md",
       "repository": "hf-nvidia-deepseek-v4.1-flash-1017-nvfp4-learnings",
-      "content_hash": "0a3cc9a2ae2f933a49a5828c4de7cba23a23a4d2700f8bce13ce00ad6e474dc6",
-      "created_at": "2026-12-08T20:02:06.021Z"
+      "content_hash": "ef961231e1d43416919334a574d9f981c83a7e7c18d0c3f3d06c770cab583db8",
+      "created_at": "2026-12-16T23:29:32.524Z"
     },
     "domain_intelligence-research-knowledge-intelligence-meta-models-muse-spark-open-816b-a42b-nvfp4-core": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-meta-models-muse-spark-open-816b-a42b-nvfp4-core",
@@ -33337,8 +33338,8 @@
       "title": "Technical Construction Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zulip-zulip-learnings-technical-construction-intelligence-zulip-zulip-learnings-.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "65b634434437f013b30cbaf82bded991a7f6fbf1e429405382c094d7981cbc5c",
-      "created_at": "2026-12-16T22:41:10.690Z"
+      "content_hash": "c809d7466cacd94b12b8015c32fc199f2fd99d365c6dffce7fa16f09f54a1134",
+      "created_at": "2026-12-16T23:30:07.688Z"
     },
     "domain_intelligence-product-intelligence-software-mansion-argent-core-invariants": {
       "record_id": "domain_intelligence-product-intelligence-software-mansion-argent-core-invariants",
@@ -75781,6 +75782,48 @@
       "repository": "wasm-bindgen-wasm-pack-learnings",
       "content_hash": "11cf99cceb32b1f4901c79cadece921468b33b0eae174b729d2aac3c38b502fa",
       "created_at": "2026-12-16T22:04:25.646Z"
+    },
+    "DOM-H-1489B840": {
+      "record_id": "DOM-H-1489B840",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "G",
+          "id": "architecture",
+          "name": "Architecture Intelligence"
+        }
+      ],
+      "title": "offlinehttp,code): extract json and xpath from a saved body, and report a missin",
+      "content": "When implementing operations in `pkg/protocols/code/code.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in projectdiscovery/nuclei. All inputs crossing module boundaries must be explicitly verified before state persistence.",
+      "content_hash": "295da94bf7ee2ed9c3d6fd2425d8422897b9c9a7afe46c8282fd4d7b0790f87d",
+      "summary": "Prevents defects observed in production commit `129626a8`: offlinehttp,code): extract json and xpath from a saved body, and report a missing -> When implementing operations in `pkg/protocols/code/code.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, a",
+      "provenance": {
+        "source_uri": "project://projectdiscovery-nuclei/projectdiscovery-nuclei-learnings.md",
+        "source_version": "7d6d688e",
+        "observed_at": "2026-12-16T23:29:26.530Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (projectdiscovery-nuclei)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of projectdiscovery-nuclei"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "G"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.81,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-16T23:30:05.033Z"
     }
   }
 }

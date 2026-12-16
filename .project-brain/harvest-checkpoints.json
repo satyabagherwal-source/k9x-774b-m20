@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-16T23:18:29.640Z",
+  "last_updated": "2026-12-16T23:29:28.112Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -5301,14 +5301,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-projectdiscovery-nuclei",
-      "content_hash": "bb9ccfd6358beab1db7c007457b454e4a3d35db7a1eb3580b1cca3c7dfca0c17",
-      "verified_at": "2026-12-14T14:45:56.492Z",
+      "content_hash": "c34dfd6f6e00228bbf9aeb289eb9ba7fea495b0535d499f676b3e9bbbd11a10f",
+      "verified_at": "2026-12-16T23:29:28.112Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-14T14:45:56.492Z"
+      "last_updated": "2026-12-16T23:29:28.112Z"
     },
     "okteto/okteto": {
       "repository": "okteto/okteto",
@@ -17886,14 +17886,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-nvidia-deepseek-v4-1-flash-1017-nvfp4",
-      "content_hash": "b8b9e1ff74912a21a75aa05535a3e320e3444dc2200d15806de3cccbda1f2ad9",
-      "verified_at": "2026-12-08T20:01:48.545Z",
+      "content_hash": "7adc731f5809186e24522a553bcd11ee757536f50fee319ed0aff2092d3f2e45",
+      "verified_at": "2026-12-16T23:29:16.416Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T20:01:48.545Z"
+      "last_updated": "2026-12-16T23:29:16.416Z"
     },
     "moonshotai/Kimi-K3.1-Pro": {
       "repository": "moonshotai/Kimi-K3.1-Pro",

@@ -19564,3 +19564,6 @@
 | `CYCLE-20261216-4E7L` | `2026-12-16T23:18:22.449Z` | `keybase/client` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14495` | Yes (`5ba36fe9...`) |
 | `CYCLE-20261216-4HUU` | `2026-12-16T23:18:27.174Z` | `cilium/cilium` | Commit diff / Patch analysis | `VERIFIED` | `Rule 9012` | Yes (`6d9295bb...`) |
 | `CYCLE-20261216-4JQW` | `2026-12-16T23:18:29.624Z` | `topoteretes/cognee` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14496` | Yes (`d45757a5...`) |
+| `CYCLE-20261216-IESQ` | `2026-12-16T23:29:16.394Z` | `nvidia/DeepSeek-V4.1-Flash-1017-NVFP4` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-nvidia-deepseek-v4.1-flash-1017-nvfp4-learnings.md` | Yes (`7adc731f...`) |
+| `CYCLE-20261216-INTU` | `2026-12-16T23:29:28.098Z` | `projectdiscovery/nuclei` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14497` | Yes (`c34dfd6f...`) |
+| `CYCLE-2026-12-16-PROJ-EVOLVE` | `2026-12-16T23:30:05.104Z` | `projectdiscovery-nuclei` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-1489B840` [Domain H] | Yes (`295da94b...`) |
