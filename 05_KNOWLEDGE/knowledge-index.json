@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-16T09:51:43.554Z",
+  "last_updated": "2026-12-16T10:22:47.700Z",
   "total_verified_learnings": 9333,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 36627,
+  "total_items": 36642,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -217105,8 +217105,8 @@
       "slug": "temporalio-temporal",
       "platform": "github",
       "source_url": "https://github.com/temporalio/temporal",
-      "source_version": "8375b914",
-      "content_hash": "0cfaff506db5570de82f5e8d23fb7cff36d7f9136cc40b5926fcc655a56ebf2e",
+      "source_version": "6ceffa18",
+      "content_hash": "e0ed9b5b6bc12908710c8b0406ce77ae895024bcbb3e1b548ef0b059f03022b5",
       "dossier_path": "07_PROJECT_LEARNING/temporalio-temporal-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/temporalio-temporal-learnings.md",
       "promoted_rules": [
@@ -217234,6 +217234,11 @@
           "number": 14120,
           "title": "Preventing writes after graceful failover for non-buffered events",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14388,
+          "title": "flag bare channel operations in suite tests",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -217241,7 +217246,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-15T06:48:01.298Z",
+      "verified_at": "2026-12-16T10:12:45.465Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -217295,10 +217300,10 @@
       "relative_path": "08_VERIFICATION/temporalio-temporal-verification-protocol-empirical-defect-shield-for-temporalio.md",
       "title": "Verification Protocol: Empirical Defect Shield for temporalio/temporal",
       "repository": "temporalio/temporal",
-      "source_version": "8375b914",
-      "content_hash": "bd95241947ef9186175319b287a81f29775d0791b7fe71cfd45d436391f12c59",
+      "source_version": "6ceffa18",
+      "content_hash": "6511a38c92c1149da45cb557c180bb3b53f85b18bb635c97813d874c788a7655",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T06:48:02.862Z"
+      "persisted_at": "2026-12-16T10:12:47.356Z"
     },
     "learn-github-alibaba-zvec": {
       "learning_id": "learn-github-alibaba-zvec",
@@ -240478,11 +240483,16 @@
       "slug": "rqlite-rqlite",
       "platform": "github",
       "source_url": "https://github.com/rqlite/rqlite",
-      "source_version": "a44fdaa9",
-      "content_hash": "78694f082703e3fbad88531221f242d015afdf242727ca22a545e0f04b055ac2",
+      "source_version": "c41f4817",
+      "content_hash": "6157992e66c79b91083b49f51da67480b7930687d94c8ab629843bedb29a0579",
       "dossier_path": "07_PROJECT_LEARNING/rqlite-rqlite-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/rqlite-rqlite-learnings.md",
       "promoted_rules": [
+        {
+          "number": null,
+          "title": "Empirical Invariant Guard in index.html",
+          "status": "WITHHELD_REJECT"
+        },
         {
           "number": 2926,
           "title": "Update README.md",
@@ -240569,7 +240579,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-15T04:29:30.601Z",
+      "verified_at": "2026-12-16T10:12:48.941Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -240611,10 +240621,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-rqlite-rqlite-architecture-intelligence-rqlite-rqlite-core-invariants.md",
       "title": "Architecture Intelligence: rqlite/rqlite Core Invariants",
       "repository": "rqlite/rqlite",
-      "source_version": "a44fdaa9",
-      "content_hash": "ef0f056c6e5e1e20220b9d23e1b21f05fcb772c226ee94452e4c146bce715709",
+      "source_version": "c41f4817",
+      "content_hash": "33fe336acd6666a64c56f40ebdc4399f5f5655cd6e4ec6be15a39d7987fc0067",
       "domain_letter": "G",
-      "persisted_at": "2026-12-15T04:29:32.029Z"
+      "persisted_at": "2026-12-16T10:12:50.408Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-rqlite-rqlite": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-rqlite-rqlite",
@@ -240623,10 +240633,10 @@
       "relative_path": "08_VERIFICATION/rqlite-rqlite-verification-protocol-empirical-defect-shield-for-rqlite-rqlite.md",
       "title": "Verification Protocol: Empirical Defect Shield for rqlite/rqlite",
       "repository": "rqlite/rqlite",
-      "source_version": "a44fdaa9",
-      "content_hash": "466997060d3db62a8e79319a15c8f9651f3eb2329b6ff70c9e322dcab98b17d3",
+      "source_version": "c41f4817",
+      "content_hash": "02d9217bd1e6917ac5bae832ebb2974b25c4f8c7e00e25aee03f2fe59c02cbc8",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T04:29:32.548Z"
+      "persisted_at": "2026-12-16T10:12:50.788Z"
     },
     "rule-8495": {
       "learning_id": "rule-8495",
@@ -253003,8 +253013,8 @@
       "slug": "cachix-devenv",
       "platform": "github",
       "source_url": "https://github.com/cachix/devenv",
-      "source_version": "228d4224",
-      "content_hash": "911aeba454c55595339f7d86ba11bee145be6d6c522e157f4b1150a3186b1bf5",
+      "source_version": "e3f2634a",
+      "content_hash": "e1a29270c81420987b2735014fc4126fc022f4f05a03b8c5c61579eb01e3b8f7",
       "dossier_path": "07_PROJECT_LEARNING/cachix-devenv-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/cachix-devenv-learnings.md",
       "promoted_rules": [
@@ -253082,6 +253092,11 @@
           "number": 13518,
           "title": "Empirical Invariant Guard in devenv.lock",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14389,
+          "title": "honor pg_isready in the readiness probe",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -253089,7 +253104,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-11T16:00:27.370Z",
+      "verified_at": "2026-12-16T10:14:58.077Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -253131,10 +253146,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-cachix-devenv-architecture-intelligence-cachix-devenv-core-invariants.md",
       "title": "Architecture Intelligence: cachix/devenv Core Invariants",
       "repository": "cachix/devenv",
-      "source_version": "228d4224",
-      "content_hash": "3ffaa0ccec19080f24533f91fd106d1c94215d9fe4a5c0329b639e4c4f7579e5",
+      "source_version": "e3f2634a",
+      "content_hash": "a7e5740a151851c92923ad328211d82fbc9893b6589038cb5b87c1260634e82f",
       "domain_letter": "G",
-      "persisted_at": "2026-12-11T16:00:28.294Z"
+      "persisted_at": "2026-12-16T10:14:59.468Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-cachix-devenv": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-cachix-devenv",
@@ -253143,10 +253158,10 @@
       "relative_path": "08_VERIFICATION/cachix-devenv-verification-protocol-empirical-defect-shield-for-cachix-devenv.md",
       "title": "Verification Protocol: Empirical Defect Shield for cachix/devenv",
       "repository": "cachix/devenv",
-      "source_version": "228d4224",
-      "content_hash": "0c48f21fc6474d2b433ffadf6dbcf9cd45127639edd6b32794fdb7bdc56bbc29",
+      "source_version": "e3f2634a",
+      "content_hash": "e32867835849c5672be447dceb1503361bed77d791cd30720348a61682d85b44",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T16:00:28.558Z"
+      "persisted_at": "2026-12-16T10:14:59.848Z"
     },
     "learn-github-necolas-react-native-web": {
       "learning_id": "learn-github-necolas-react-native-web",
@@ -253467,9 +253482,9 @@
       "title": "Architecture Intelligence: cachix-devenv-learnings Core Invariants",
       "repository": "cachix-devenv-learnings",
       "source_version": "HEAD",
-      "content_hash": "14fd0e53f5cf8fc790e2af69545aaf91caf7b4eb78d5b9d58a3967bd823a4ee9",
+      "content_hash": "211c3aba5ba94193a8e22b2c9ea238bb46aafb5a5a127b18b7d2ad874a12cd6a",
       "domain_letter": "G",
-      "persisted_at": "2026-12-11T16:00:37.412Z"
+      "persisted_at": "2026-12-16T10:22:04.857Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-cachix-devenv-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-cachix-devenv-learnings",
@@ -253479,9 +253494,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for cachix-devenv-learnings",
       "repository": "cachix-devenv-learnings",
       "source_version": "HEAD",
-      "content_hash": "080214380570efd337b4664e8ad7a964977af343451a888d876846a2d87ee703",
+      "content_hash": "676007e6b42462959c1184ac7f8f90a507a1644c6ff4ecc15fc6f00d939ac8e3",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T16:00:37.652Z"
+      "persisted_at": "2026-12-16T10:22:05.224Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-openbmb-minicpm-v-4-7-1b-learnings-core-invar": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-openbmb-minicpm-v-4-7-1b-learnings-core-invar",
@@ -296987,7 +297002,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Comfy-Org/Fibo-2.0",
       "source_version": "hf-comfy-org-fibo-2.0",
-      "content_hash": "16a126220ba3fb63ef3997595825c66b885142728d0a557294ea6a6cdbe42fe4",
+      "content_hash": "992c7b852e62846b7b2f8370da24521a245b00645eb0e9edb72dc2bde02fb928",
       "dossier_path": "07_PROJECT_LEARNING/hf-comfy-org-fibo-2.0-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-comfy-org-fibo-2.0-learnings.md",
       "promoted_rules": [],
@@ -296996,7 +297011,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-08T06:30:41.958Z",
+      "verified_at": "2026-12-16T10:12:40.874Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -297013,9 +297028,9 @@
       "title": "Research & Knowledge Intelligence: Comfy-Org/Fibo-2.0 Core Invariants",
       "repository": "Comfy-Org/Fibo-2.0",
       "source_version": "hf-comfy-org-fibo-2.0",
-      "content_hash": "6a0c76d1a1ac056df8a13f9f75c90f746c225e8ed8665753fedc2f06ade15506",
+      "content_hash": "4afe562f17ba1b1db74357ae2d2632c5126303f163a69b718be0a9376cb99e84",
       "domain_letter": "D",
-      "persisted_at": "2026-12-08T06:30:42.789Z"
+      "persisted_at": "2026-12-16T10:12:41.906Z"
     },
     "rule-9022": {
       "learning_id": "rule-9022",
@@ -297051,9 +297066,9 @@
       "title": "Research & Knowledge Intelligence: hf-comfy-org-fibo-2.0-learnings Core Invariants",
       "repository": "hf-comfy-org-fibo-2.0-learnings",
       "source_version": "HEAD",
-      "content_hash": "1abffa4fe37ae9a4e26616748e1d05d139cebd4139e1181887701c8b8d8da183",
+      "content_hash": "e42d7c0d6d70bb51a47538d9c47a1a37506cc6f5ccb806ee8a0f8a0fa0287c92",
       "domain_letter": "D",
-      "persisted_at": "2026-12-08T06:31:04.397Z"
+      "persisted_at": "2026-12-16T10:22:06.096Z"
     },
     "learn-huggingface-krafton-raon-1-mini-preview": {
       "learning_id": "learn-huggingface-krafton-raon-1-mini-preview",
@@ -483867,14 +483882,29 @@
       "slug": "pierridotite-mobile-agent-testers",
       "platform": "github",
       "source_url": "https://github.com/pierridotite/mobile-agent-testers",
-      "source_version": "c402b903",
-      "content_hash": "52b9b8266e76eaeb62a9539a357d0d5936d04af00e5bbbe2620015d44ffc44c3",
+      "source_version": "9c921cbf",
+      "content_hash": "cd9253964105dd3ba2e4c95d38ac16e6f22c4342cda67bc89a6f58538ba72a23",
       "dossier_path": "07_PROJECT_LEARNING/pierridotite-mobile-agent-testers-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/pierridotite-mobile-agent-testers-learnings.md",
       "promoted_rules": [
         {
+          "number": null,
+          "title": "External System XML Parsing Neutralization",
+          "status": "WITHHELD_REJECT"
+        },
+        {
+          "number": null,
+          "title": "Untrusted SVG Media Containment",
+          "status": "WITHHELD_REJECT"
+        },
+        {
           "number": 13622,
           "title": "Empirical Invariant Guard in args.sh",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14390,
+          "title": "Asymmetric Text Deletion Normalization",
           "status": "PROMOTED_AND_VERIFIED"
         }
       ],
@@ -483883,7 +483913,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-12T06:43:57.134Z",
+      "verified_at": "2026-12-16T10:21:56.675Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -483925,10 +483955,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-pierridotite-mobile-agent-testers-technical-construction-intelligence-pierridoti.md",
       "title": "Technical Construction Intelligence: pierridotite/mobile-agent-testers Core Invariants",
       "repository": "pierridotite/mobile-agent-testers",
-      "source_version": "c402b903",
-      "content_hash": "83cf25fa0ed815d637b9ad8521274c519ce429bf48a17a7e02d783a8ed92c5e6",
+      "source_version": "9c921cbf",
+      "content_hash": "de7e8285a88eca85b0c5daf28c3d21bf7918d4f87d6997b94a5f9f87ff19540f",
       "domain_letter": "H",
-      "persisted_at": "2026-12-12T06:43:58.467Z"
+      "persisted_at": "2026-12-16T10:21:58.933Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-pierridotite-mobile-agent-test": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-pierridotite-mobile-agent-test",
@@ -483938,9 +483968,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for pierridotite-mobile-agent-testers-learnings",
       "repository": "pierridotite-mobile-agent-testers-learnings",
       "source_version": "HEAD",
-      "content_hash": "529a97ad4cc109f975454e9882b62f6f60407b03545b27615a93d639a9f17d28",
+      "content_hash": "7c4095085b8bf310a66ea91c414acc5e9074a85be291e0e92db9d90258521c8b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T06:44:10.370Z"
+      "persisted_at": "2026-12-16T10:22:47.700Z"
     },
     "learn-github-someengineering-fixinventory": {
       "learning_id": "learn-github-someengineering-fixinventory",
@@ -484001,9 +484031,9 @@
       "title": "Technical Construction Intelligence: pierridotite-mobile-agent-testers-learnings Core Invariants",
       "repository": "pierridotite-mobile-agent-testers-learnings",
       "source_version": "HEAD",
-      "content_hash": "d54dbefcf0a2a84600488d973e5976b80822e668839a6802f935bb52e01aaa8c",
+      "content_hash": "be6ee9cbda78d451fd3cd47bcf182b937eed837510e91438b1a994252d8aa546",
       "domain_letter": "H",
-      "persisted_at": "2026-12-12T06:44:09.989Z"
+      "persisted_at": "2026-12-16T10:22:46.558Z"
     },
     "domain_intelligence-technical-construction-intelligence-someengineering-fixinventory-learnings-core-": {
       "item_id": "domain_intelligence-technical-construction-intelligence-someengineering-fixinventory-learnings-core-",
@@ -512865,6 +512895,192 @@
       "content_hash": "76078d961850c024af1500892d2f0e403718f1df17145ee424847ff9ce230aa7",
       "domain_letter": "G",
       "persisted_at": "2026-12-16T09:51:42.861Z"
+    },
+    "rule-14388": {
+      "learning_id": "rule-14388",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14388,
+      "title": "flag bare channel operations in suite tests",
+      "source_url": "https://github.com/temporalio/temporal",
+      "source_version": "6ceffa18",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-16T10:12:45.465Z"
+    },
+    "candidate_directive-flag-bare-channel-operations-in-suite-tests": {
+      "item_id": "candidate_directive-flag-bare-channel-operations-in-suite-tests",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-23SU-flag-bare-channel-operations-in-suite-tests.md",
+      "title": "flag bare channel operations in suite tests",
+      "repository": "temporalio/temporal",
+      "source_version": "6ceffa18",
+      "content_hash": "5aee8f1716b9704569f0cb2f7c00b50932cfe65eee5aec67ac655fbbeff379ab",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-16T10:12:46.400Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-temporalio-temporal-core-invariants": {
+      "item_id": "domain_intelligence-quality-verification-intelligence-temporalio-temporal-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-temporalio-temporal-quality-verification-intelligence-temporalio-temporal-core-i.md",
+      "title": "Quality & Verification Intelligence: temporalio/temporal Core Invariants",
+      "repository": "temporalio/temporal",
+      "source_version": "6ceffa18",
+      "content_hash": "2d1c3066089b62db29c11a6e4e0f47312910ae56ede114c7ffbb89bb0a7e1cf8",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-16T10:12:46.833Z"
+    },
+    "candidate_directive-empirical-invariant-guard-in-index-html": {
+      "item_id": "candidate_directive-empirical-invariant-guard-in-index-html",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-26KE-empirical-invariant-guard-in-index-html.md",
+      "title": "Empirical Invariant Guard in index.html",
+      "repository": "rqlite/rqlite",
+      "source_version": "c41f4817",
+      "content_hash": "0bc734648a0e97df9c106af50ff36b8685c77fc37f1eba5cfd5faab9a603cf31",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-16T10:12:49.984Z"
+    },
+    "rule-14389": {
+      "learning_id": "rule-14389",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14389,
+      "title": "honor pg_isready in the readiness probe",
+      "source_url": "https://github.com/cachix/devenv",
+      "source_version": "e3f2634a",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-16T10:14:58.077Z"
+    },
+    "candidate_directive-honor-pg_isready-in-the-readiness-probe": {
+      "item_id": "candidate_directive-honor-pg_isready-in-the-readiness-probe",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-4Y67-honor-pg_isready-in-the-readiness-probe.md",
+      "title": "honor pg_isready in the readiness probe",
+      "repository": "cachix/devenv",
+      "source_version": "e3f2634a",
+      "content_hash": "0ce478fa6f7b478d0a94afeb5e76a16da900afc29d7c27fc9dedf68e21f3c4a6",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-16T10:14:59.072Z"
+    },
+    "rule-14390": {
+      "learning_id": "rule-14390",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14390,
+      "title": "Asymmetric Text Deletion Normalization",
+      "source_url": "https://github.com/pierridotite/mobile-agent-testers",
+      "source_version": "9c921cbf",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-16T10:21:56.675Z"
+    },
+    "candidate_directive-external-system-xml-parsing-neutralization": {
+      "item_id": "candidate_directive-external-system-xml-parsing-neutralization",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-EXV3-external-system-xml-parsing-neutralization.md",
+      "title": "External System XML Parsing Neutralization",
+      "repository": "pierridotite-mobile-agent-testers-learnings",
+      "source_version": "HEAD",
+      "content_hash": "25b54e870dbfd823e76d4b38bf9ddf58140f025e9791d09574d4a8d3b9791253",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-16T10:22:45.232Z"
+    },
+    "candidate_directive-untrusted-svg-media-containment": {
+      "item_id": "candidate_directive-untrusted-svg-media-containment",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-EXV3-untrusted-svg-media-containment.md",
+      "title": "Untrusted SVG Media Containment",
+      "repository": "pierridotite-mobile-agent-testers-learnings",
+      "source_version": "HEAD",
+      "content_hash": "841535a7282abf6d07e6f5d321435f1fa4ea9c20b0c5828ba76b30c63972b700",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-16T10:22:45.692Z"
+    },
+    "candidate_directive-asymmetric-text-deletion-normalization": {
+      "item_id": "candidate_directive-asymmetric-text-deletion-normalization",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-EXV4-asymmetric-text-deletion-normalization.md",
+      "title": "Asymmetric Text Deletion Normalization",
+      "repository": "pierridotite-mobile-agent-testers-learnings",
+      "source_version": "HEAD",
+      "content_hash": "9156a5c803b84c7d36bd188f6e9b5c12fd3e9247043a4bfc9ac464748bdfdf2d",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-16T10:22:46.121Z"
+    },
+    "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-pierridotite-mobile-agent-testers": {
+      "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-pierridotite-mobile-agent-testers",
+      "artifact_type": "architecture_decision",
+      "target_folder": "12_DECISIONS",
+      "relative_path": "12_DECISIONS/ADR-pierridotite-mobile-agent-testers-adr-subsystem-boundary-modular-decoupling-in-p.md",
+      "title": "ADR: Subsystem Boundary & Modular Decoupling in pierridotite/mobile-agent-testers",
+      "repository": "pierridotite/mobile-agent-testers",
+      "source_version": "9c921cbf",
+      "content_hash": "ce35f7c6d438f2343c4b7e284d0cde66ad7501be0aa2c9013e79acaa6195f365",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-16T10:21:59.313Z"
+    },
+    "agent_contract-agent-contract-pierridotite-mobile-agent-testers-autonomous-specialist-persona": {
+      "item_id": "agent_contract-agent-contract-pierridotite-mobile-agent-testers-autonomous-specialist-persona",
+      "artifact_type": "agent_contract",
+      "target_folder": "02_AGENT_INTELLIGENCE",
+      "relative_path": "02_AGENT_INTELLIGENCE/pierridotite-mobile-agent-testers-agent-contract-pierridotite-mobile-agent-teste.md",
+      "title": "Agent Contract: pierridotite/mobile-agent-testers Autonomous Specialist Persona",
+      "repository": "pierridotite/mobile-agent-testers",
+      "source_version": "9c921cbf",
+      "content_hash": "f35080b103e9222731de46f57e438c4d0702fb676068f001533129f14c9329ff",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-16T10:21:59.650Z"
+    },
+    "candidate_directive-postgres-honor-pg_isready-in-the-readiness-probe": {
+      "item_id": "candidate_directive-postgres-honor-pg_isready-in-the-readiness-probe",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-E2EO-postgres-honor-pg_isready-in-the-readiness-probe.md",
+      "title": "postgres): honor pg_isready in the readiness probe",
+      "repository": "cachix-devenv-learnings",
+      "source_version": "HEAD",
+      "content_hash": "545f1392dc13cc0f6babfcc9a6d13ba3ccb7fc7a18e64ac319f81ad003b8966c",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-16T10:22:04.465Z"
+    },
+    "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-pierridotite-mobile-agent-testers-l": {
+      "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-pierridotite-mobile-agent-testers-l",
+      "artifact_type": "architecture_decision",
+      "target_folder": "12_DECISIONS",
+      "relative_path": "12_DECISIONS/ADR-pierridotite-mobile-agent-testers-learnings-adr-subsystem-boundary-modular-decou.md",
+      "title": "ADR: Subsystem Boundary & Modular Decoupling in pierridotite-mobile-agent-testers-learnings",
+      "repository": "pierridotite-mobile-agent-testers-learnings",
+      "source_version": "HEAD",
+      "content_hash": "4847adc6c11b9daf664757a4184b052b04d6c1315f2e1327cbd6896d30b0f455",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-16T10:22:46.964Z"
+    },
+    "agent_contract-agent-contract-pierridotite-mobile-agent-testers-learnings-autonomous-specialist": {
+      "item_id": "agent_contract-agent-contract-pierridotite-mobile-agent-testers-learnings-autonomous-specialist",
+      "artifact_type": "agent_contract",
+      "target_folder": "02_AGENT_INTELLIGENCE",
+      "relative_path": "02_AGENT_INTELLIGENCE/pierridotite-mobile-agent-testers-learnings-agent-contract-pierridotite-mobile-a.md",
+      "title": "Agent Contract: pierridotite-mobile-agent-testers-learnings Autonomous Specialist Persona",
+      "repository": "pierridotite-mobile-agent-testers-learnings",
+      "source_version": "HEAD",
+      "content_hash": "2fe6d0c9f7662e42960df153a81cb00ab19a32f907b2016147a8b0ab77b4d1b5",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-16T10:22:47.334Z"
     }
   },
   "ai-builder-brain": {

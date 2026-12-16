@@ -4,22 +4,22 @@
 {
   "source_repository": "temporalio/temporal",
   "source_url": "https://github.com/temporalio/temporal",
-  "source_version": "8375b914",
+  "source_version": "6ceffa18",
   "license": "MIT",
-  "timestamp": "2026-12-15T06:48:02.110Z",
+  "timestamp": "2026-12-16T10:12:46.399Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-temporalio-temporal",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [temporalio/temporal](https://github.com/temporalio/temporal) (Revision: `8375b914`).  
-> **License**: MIT | **Timestamp**: `2026-12-15T06:48:02.110Z`  
+> **Provenance**: Harvested from [temporalio/temporal](https://github.com/temporalio/temporal) (Revision: `6ceffa18`).  
+> **License**: MIT | **Timestamp**: `2026-12-16T10:12:46.399Z`  
 > **Learning ID**: `learn-github-temporalio-temporal`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `temporalio/temporal` (Commit: `8375b914`)
+- **Target Repository**: `temporalio/temporal` (Commit: `6ceffa18`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/temporalio-temporal-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/temporalio/temporal](https://github.com/temporalio/temporal))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-15T06:47:59.875Z  
+> **Harvest Timestamp**: 2026-12-16T10:12:43.795Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Temporal service
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 25072 stars
+- **Stars / Engagement**: 25102 stars
 
 ---
 
@@ -2112,559 +2112,1326 @@ func (x *WorkflowMutableStateMutation) ProtoReflect() protoreflect.Message {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `94484641` (2026-12-14)
-**Commit Message**: Preventing writes after graceful failover for non-buffered events (#13708)
+### Incident Patch 1: `b2f02768` (2026-12-15)
+**Commit Message**: parallelsuitelint: flag bare channel operations in suite tests (#13868)
 
 ## What changed?
-Check if a triggering write after graceful failover is a buffered event
-or not.
+`parallelsuitelint` reports bare channel operations in `_test.go` files
+that have a parallelsuite test, including in helpers, closures and
+goroutines:
+- `<-ch`: use `s.Rcv(ch)` (or `await.Rcv(t, ch)` outside a suite).
+- `ch <- v`: use `s.Snd(ch, v)` (or `await.Snd(t, ch, v)` outside a
+suite).
+
+The analyzer suggests the fix when a suite named `s` is in scope outside
+a plain goroutine, so `-fix` can apply it.
+
+Not reported: `select` cases, the comma-ok receive (`v, ok := <-ch`),
+receives from `ctx.Done()` and `time.Time` channels, and `for range ch`.
 
 ## Why?
-It's possible for a write on the standby to be made using the
-lastWriteVersion when LoadMutableState is called. This creates a losing
-branch that shouldn't impact the winning workflow history but is still
-conflict resolution occurring on a graceful failover.
+A bare send or receive blocks forever when the other side fails, so the
+test hangs until the global timeout. `s.Rcv` and `s.Snd` fail the test
+when the test context ends or a goroutine fails fatally.
 
 ## How did you test it?
-- [x] built
-- [ ] run locally and tested manually
-- [ ] covered by existing tests
-- [x] added new unit test(s)
-- [x] added new functional test(s)
+New `suitechannels` fixtures with a golden file for the fix, and the
+existing analyzer and plugin tests. Existing violations are fixed in the
+next PR of this stack.
 
-**File**: `service/history/workflow/mutable_state_impl.go` (modified, +7/-1)
+---------
+
+Co-authored-by: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
+
+**File**: `common/testx/parallelsuitelint/analyzer.go` (modified, +3/-2)
 ```diff
-@@ -9655,7 +9655,7 @@ func (ms *MutableStateImpl) startTransactionHandleWorkflowTaskFailover() (bool,
- 	// NOTE: namespace cache version change may occur after seeing events with higher version
- 	//  meaning that the flush buffer logic in NDC branch manager should be kept.
- 	//
--	// 1. active -> passive => fail workflow task & flush buffer using last write version
-+	// 1. active -> passive => fail workflow task & flush buffer using last write version, only if there are buffered events
- 	// 2. active -> active => fail workflow task & flush buffer using last write version
- 	// 3. passive -> active => fail workflow task using current version, no buffered events
- 	// 4. passive -> passive => no buffered events, since always passive, nothing to be done
-@@ -9669,6 +9669,12 @@ func (ms *MutableStateImpl) startTransactionHandleWorkflowTaskFailover() (bool,
- 		return false, nil
+@@ -3,21 +3,22 @@ package parallelsuitelint
+ import "golang.org/x/tools/go/analysis"
+ 
+ // Analyzer reports assertions that use a sealed parallelsuite receiver.
+-// It also checks suite naming, direct assertions and suite-based test entrypoints.
++// It also checks suite naming, direct assertions, blocking channel operations and suite-based test entrypoints.
+ var Analyzer = New()
+ 
+ // New returns an analyzer with independent flag settings.
+ func New() *analysis.Analyzer {
+ 	var allowedPackages string
+ 	analyzer := &analysis.Analyzer{
+ 		Name:      "parallelsuitelint",
+-		Doc:       "check parallelsuite ownership, naming, assertions and test entrypoints",
++		Doc:       "check parallelsuite ownership, naming, assertions, blocking channel operations and test entrypoints",
+ 		FactTypes: []analysis.Fact{new(suiteRunnerFact)},
+ 		Run: func(pass *analysis.Pass) (any, error) {
+ 			checkSuiteScope(pass)
+ 			checkSuiteConventions(pass)
+ 			checkSuiteSequential(pass)
+ 			checkRequiredSuites(pass, allowedPackages)
++			checkSuiteChannels(pass)
+ 			return nil, nil //nolint:nilnil // Analysis reports diagnostics and has no result value.
+ 		},
  	}
- 
-+	// handle case 1 without buffered events: nothing to flush, so don't write as active after losing active.
-+	// The write would land on a branch that loses to the new active, which fails the task itself (case 3).
-+	if lastWriteCluster == currentCluster && currentVersionCluster != currentCluster && !ms.HasBufferedEvents() {
-+		return false, nil
-+	}
-+
- 	// handle case 1 & 2
- 	flushBufferVersion := lastWriteVersion
- 
 ```
 
-**File**: `service/history/workflow/mutable_state_impl_test.go` (modified, +56/-0)
+**File**: `common/testx/parallelsuitelint/check_suite_channels.go` (added, +335/-0)
 ```diff
-@@ -2886,6 +2886,62 @@ func (s *mutableStateSuite) TestTransientWorkflowTaskStart_CurrentVersionChanged
- 	s.Equal("tq", attrs.TaskQueue.Name)
- }
- 
-+// After losing active, the old active must only write to flush buffered events; otherwise its write
-+// lands on a branch that loses to the new active.
-+func (s *mutableStateSuite) TestStartTransactionHandleWorkflowTaskFailover_ActiveToPassive() {
-+	version := int64(2000)
-+	newVersion := version + 1
-+	s.mockShard.Resource.ClusterMetadata.EXPECT().ClusterNameForFailoverVersion(gomock.Any(), gomock.Any()).DoAndReturn(
-+		func(_ bool, v int64) string {
-+			if v == newVersion {
-+				return cluster.TestAlternativeClusterName
-+			}
-+			return cluster.TestCurrentClusterName
-+		}).AnyTimes()
+@@ -0,0 +1,335 @@
++package parallelsuitelint
 +
-+	for _, tc := range []struct {
-+		name     string
-+		buffered bool
-+	}{
-+		{name: "NoBufferedEvents"},
-+		{name: "BufferedEvents", buffered: true},
-+	} {
-+		s.Run(tc.name, func() {
-+			workflowID, runID := "wf-"+uuid.NewString(), uuid.NewString()
-+			s.mutableState = TestGlobalMutableState(s.mockShard, s.mockEventsCache, s.logger, version, workflowID, runID)
-+			_, _ = s.prepareTransientWorkflowTaskCompletionFirstBatchApplied(version, workflowID, runID)
-+			versionHistory, err := versionhistory.GetCurrentVersionHistory(s.mutableState.GetExecutionInfo().GetVersionHistories())
-+			s.NoError(err)
-+			s.NoError(versionhistory.AddOrUpdateVersionHistoryItem(versionHistory, &historyspb.VersionHistoryItem{
-+				EventId: s.mutableState.GetNextEventID() - 1,
-+				Version: version,
-+			}))
-+			if tc.buffered {
-+				s.NoError(s.mutableState.UpdateCurrentVersion(version, true))
-+				_, err = s.mutableState.AddWorkflowExecutionSignaled("signal", &commonpb.Payloads{}, "identity", &commonpb.Header{}, "", nil)
-+				s.NoError(err)
-+				// Persist the buffer, as a load after failover reads buffered events from the DB.
-+				_, _, err = s.mutableState.CloseTransactionAsMutation(s.T().Context(), historyi.TransactionPolicyActive)
-+				s.NoError(err)
-+				s.True(s.mutableState.HasBufferedEvents())
-+			}
-+			startedTask := s.mutableState.GetStartedWorkflowTask()
-+			s.NotNil(startedTask)
++import (
++	"go/ast"
++	"go/token"
++	"go/types"
++	"slices"
++	"strings"
++	"unicode"
 +
-+			// The namespace failed over to the other cluster.
-+			s.NoError(s.mutableState.UpdateCurrentVersion(newVersion, true))
-+			flushBeforeReady, err := s.mutableState.startTransactionHandleWorkflowTaskFailover()
-+			s.NoError(err)
++	"golang.org/x/tools/go/analysis"
++)
 +
-+			s.Equal(tc.buffered, flushBeforeReady)
-+			if !tc.buffered {
-+				s.Equal(startedTask.ScheduledEventID, s.mutableState.GetStartedWorkflowTask().ScheduledEventID)
-+				s.Equal(newVersion, s.mutableState.GetCurrentVersion())
++// checkSuiteChannels reports bare channel operations in suite-owned scopes in files
++// with a suite test. A suite receiver or parameter establishes the scope. Each
++// enclosing literal must be a direct suite callback or be invoked immediately
++// or by defer.
++//
++//	value := <-ch            // reported
++//	value := s.Rcv(ch)       // expected
++//	ch <- value              // reported
++//	s.Snd(ch, value)         // expected
++//
++// Select communications, comma-ok receives, and receives from Done methods or
++// time.Time channels can use the bare operators.
++func checkSuiteChannels(pass *analysis.Pass) {
++	for _, file := range pass.Files {
++		if !suiteTestFile(pass, file) {
++			continue
++		}
++		reporter := suiteChannelReporter{
++			pass:       pass,
++			file:       file,
++			sourceFile: pass.Fset.File(file.FileStart),
++		}
++		ast.PreorderStack(file, nil, func(node ast.Node, stack []ast.Node) bool {
++			operation, ok := classifySuiteChannelOperation(pass, node)
++			if !ok || selectCommunication(node, stack) {
++				return true
 +			}
++			binding, owned := suiteChannelScope(pass, stack)
++			if !owned {
++				return true
++			}
++
++			reporter.report(operation, binding)
++			return true
 +		})
 +	}
 +}
 +
- func (s *mutableStateSuite) TestNewMutableStateInChain() {
- 	executionTimerTaskStatuses := []int32{
- 		TimerTaskStatusNone,
++// suiteChannelOperation describes a bare channel operation and its suite method replacement.
++type suiteChannelOperation struct {
++	node    ast.Node
++	channel ast.Expr
++	value   ast.Expr
++	arrow   token.Pos
++	method  string
++	message string
++}
++
++// classifySuiteChannelOperation identifies sends and non-exempt receives.
++func classifySuiteChannelOperation(pass *analysis.Pass, node ast.Node) (suiteChannelOperation, bool) {
++	switch node := node.(type) {
++	case *ast.UnaryExpr:
++		if node.Op != token.ARROW || exemptReceive(pass, node) {
++			return suiteChannelOperation{}, false
++		}
++		return suiteChannelOperation{
++			node:    node,
++			channel: node.X,
++			arrow:   node.OpPos,
++			method:  "Rcv",
++			message: "use s.Rcv(ch) instead of a bare channel receive",
++		}, true
++	case *ast.SendStmt:
++		return suiteChannelOperation{
++			node:    node,
++			channel: node.Chan,
++			value:   node.Value,
++			arrow:   node.Arrow,
++			method:  "Snd",
++			message: "use s.Snd(ch, v) instead of a bare channel send",
++		}, true
++	default:
++		return suiteChannelOperation{}, false
++	}
++}
++
++// suiteChannelReporter reports operations in one file and loads its source on demand.
++type suiteChannelReporter struct {
++	pass       *analysis.Pass
++	file       *ast.File
++	sourceFile *token.File
++	source     []byte
++}
++
++// report emits the diagnostic and attaches a suggested fix when the suite call compiles and source is available.
++func (r *suiteChannelReporter) report(operation suiteChannelOperation, binding types.Object) {
++	node := operation.node
++	diagnostic := analysis.Diagnostic{Pos: node.Pos(), End: node.End(), Message: operation.message}
++	scope := channelFixScope(r.pass, r.file, binding, node.Pos())
++	fixable := r.pass.ReadFile != nil && scope != nil &&
++		suiteChannelCallCompiles(r.pass, scope, node.Pos(), operation.method, operation.channel, operation.value)
++	if fixable && r.source == nil {
++		// Diagnostics remain available if the driver cannot provide source.
++		r.source, _ = r.pass.ReadFile(r.sourceFile.Name())
++	}
++	if fixable && len(r.source) == r.sourceFile.Size() {
++		diagnostic.SuggestedFixes = []analysis.SuggestedFix{operation.suggestedFix(r.sourceFile, r.source)}
++	}
++	r.pass.Report(diagnostic)
++}
++
++// suggestedFix builds the replacement from the original operand text around the arrow.
++func (op suiteChannelOperation) suggestedFix(file *token.File, source []byte) analysis.SuggestedFix {
++	start, end := file.Offset(op.node.Pos()), file.Offset(op.node.End())
++	operator := file.Offset(op.arrow)
++	right := strings.TrimLeftFunc(string(source[operator+2:end]), unicode.IsSpace)
++	replacement := "s.Rcv(" + right + ")"
++	if op.value != nil {
++		left := strings.TrimRightFunc(string(source[start:operator]), unicode.IsSpace)
++		replacement = "s.Snd(" + left + ", " + right + ")"
++	}
++	return analysis.SuggestedFix{
++		Message: "Use s." + op.method,
++		TextEdits: []analysis.TextEdit{{
++			Pos: op.node.Pos(), End: op.node.End(), NewText: []byte(replacement),
++		}},
++	}
++}
++
++// suiteTestFile identifies suite test files by their receivers, types, or runner calls.
++func suiteTestFile(pass *analysis.Pass, file *ast.File) bool {
++	if !strings.HasSuffix(pass.Fset.File(file.FileStart).Name(), "_test.go") {
++		return false
++	}
++	for node := range ast.Preorder(file) {
++		switch node := node.(type) {
++		case *ast.FuncDecl:
++			if node.Recv != nil && suiteExpression(pass, node.Recv.List[0].Type) {
++				return true
++			}
++		case *ast.TypeSpec:
++			declared := pass.TypesInfo.Defs[node.Name].Type()
++			if structure, ok := declared.Underlying().(*types.Struct); ok &&
++				embedsSuite
 ```
 
-**File**: `tests/xdc/handover_stray_workflow_task_test.go` (added, +211/-0)
+**File**: `common/testx/parallelsuitelint/check_suite_channels_test.go` (added, +10/-0)
 ```diff
-@@ -0,0 +1,211 @@
-+package xdc
+@@ -0,0 +1,10 @@
++package parallelsuitelint_test
++
++import (
++	"go.temporal.io/testx/parallelsuitelint"
++	"golang.org/x/tools/go/analysis/analysistest"
++)
++
++func (s *analyzerSuite) TestSuiteChannels() {
++	analysistest.RunWithSuggestedFixes(s.T(), analysistest.TestData(), parallelsuitelint.Analyzer, "suitechannels")
++}
+```
+
+**File**: `common/testx/parallelsuitelint/doc.go` (modified, +10/-3)
+```diff
+@@ -1,7 +1,6 @@
+-// Package parallelsuitelint checks parallelsuite ownership, style and test entrypoints.
++// Package parallelsuitelint checks parallelsuite ownership, style, channel operations and test entrypoints.
+ //
+-// The analyzer reports three kinds of problems. Each check lives in its own file,
+-// and its doc comment shows the offending code and the expected code.
++// Each check lives in its own file and documents the offending and expected code.
+ //
+ // Suite scope (check_suite_scope.go): after a suite starts a subtest, the parent
+ // receiver is sealed. Use the child callback's suite.
+@@ -23,6 +22,14 @@
+ //
+ //	func TestThing(t *testing.T) { parallelsuite.Run(t, &thingSuite{}) }
+ //
++// The channel check (check_suite_channels.go) applies in files with a suite test.
++// Use the suite's context-aware channel helpers in functions with a suite receiver
++// or parameter. This includes direct suite callbacks and immediately invoked or
++// deferred literals within those functions. A Go callback uses its own suite parameter.
++//
++//	value := <-ch    // reported: use s.Rcv(ch)
++//	ch <- value      // reported: use s.Snd(ch, value)
++//
+ // The testdata/src directory holds one package per check; its // want comments
+ // are the executable form of these examples.
+ package parallelsuitelint
+```
+
+**File**: `common/testx/parallelsuitelint/testdata/src/go.temporal.io/testx/parallelsuite/suite.go` (modified, +2/-0)
+```diff
+@@ -18,6 +18,8 @@ func RunLegacySequential[T any](*testing.T, T, ...any) {}
+ 
+ func (*Suite[T]) Run(string, func(T)) bool               { return true }
+ func (*Suite[T]) RunSequential(string, func(T)) bool     { return true }
++func (*Suite[T]) Synctest(func(T))                       {}
++func (*Suite[T]) Go(func(T))                             {}
+ func (*Suite[T]) T() *testing.T                          { return nil }
+ func (*Suite[T]) TB() testing.TB                         { return nil }
+ func (*Suite[T]) Context() context.Context               { return nil }
+```
+
+**File**: `common/testx/parallelsuitelint/testdata/src/suitechannels/channels_test.go` (added, +145/-0)
+```diff
+@@ -0,0 +1,145 @@
++package suitechannels
 +
 +import (
 +	"context"
-+	"fmt"
-+	"strings"
++	"testing"
 +	"time"
++)
 +
-+	"github.com/google/uuid"
-+	"github.com/stretchr/testify/require"
++type numbers chan int
++
++func (s *channelSuite) TestBlocking() {
++	ch := make(numbers, 1)
++	<-ch                    // want "use s.Rcv.*instead of a bare channel receive$"
++	n := 1 + <-(ch)         // want "use s.Rcv.*instead of a bare channel receive$"
++	(ch) <- (n /* x */ + 1) // want "use s.Snd.*instead of a bare channel send$"
++	s.Go(func(s *channelSuite) {
++		<-ch // want "use s.Rcv.*instead of a bare channel receive$"
++	})
++	s.Synctest(func(s *channelSuite) {
++		ch <- n // want "use s.Snd.*instead of a bare channel send$"
++	})
++	s.Await(func(s *channelSuite) {
++		<-ch // want "use s.Rcv.*instead of a bare channel receive$"
++	})
++	s.AwaitTrue(func() bool {
++		return <-ch == n // want "use s.Rcv.*instead of a bare channel receive$"
++	})
++	s.Run("child", func(s *channelSuite) {
++		<-ch // want "use s.Rcv.*instead of a bare channel receive$"
++		func() {
++			<-ch // want "use s.Rcv.*instead of a bare channel receive$"
++		}()
++	})
++	s.RunSequential("sequential child", func(s *channelSuite) {
++		defer (func() {
++			ch <- n // want "use s.Snd.*instead of a bare channel send$"
++		})()
++	})
++}
++
++func (s *channelSuite) TestForeignCallbacks() {
++	ch := make(chan int, 1)
++	register(func(ctx context.Context) {
++		ch <- 1
++		s.Go(func(s *channelSuite) {
++			<-ch
++		})
++	})
++	callback := func(ctx context.Context) {
++		ch <- 1
++	}
++	register(callback)
++	startWorker(s.TB(), func(*workerTask) {
++		<-ch
++	})
++	go func() {
++		ch <- 1
++	}()
++}
++
++func register(func(context.Context)) {}
++
++type workerTask struct{}
++
++func startWorker(testing.TB, func(*workerTask)) {}
++
++func receiveWithoutSuite(ch <-chan int) int {
++	return <-ch
++}
++
++func sendFromHelper(s *channelSuite, ch chan<- int) {
++	ch <- 1 // want "use s.Snd.*instead of a bare channel send$"
++}
++
++func sendWithoutNamedSuite(suite *channelSuite, ch chan<- int) {
++	ch <- 1 // want "use s.Snd.*instead of a bare channel send$"
++}
++
++const delay = time.Second
++
++func sendComputedValue(s *channelSuite, ch chan<- int) {
++	ch <- func() int { return int(delay / time.Second) }() // want "use s.Snd.*instead of a bare channel send$"
++	delay := "local"
++	_ = delay
++}
++
++func receiveFromConstraint[C ~chan int](s *channelSuite, ch C) int {
++	return <-ch // want "use s.Rcv.*instead of a bare channel receive$"
++}
++
++func (s *customSuite) receive(ch <-chan int) int {
++	return <-ch // want "use s.Rcv.*instead of a bare channel receive$"
++}
++
++func plainGoroutine(s *channelSuite, ch chan int) {
++	go (func(s *channelSuite) {
++		<-ch
++		ch <- 1
++	})(s)
++	go func(int) {}(<-ch) // want "use s.Rcv.*instead of a bare channel receive$"
++	go s.AwaitTrue(func() bool {
++		return <-ch == 1
++	})
++}
++
++func goCallbackWithoutNamedSuite(s *channelSuite, ch <-chan int) {
++	s.Go(func(worker *channelSuite) {
++		<-ch // want "use s.Rcv.*instead of a bare channel receive$"
++	})
++}
++
++func shadowedBinding(s *channelSuite, ch <-chan int) {
++	{
++		s := 0
++		_ = s
++		<-ch // want "use s.Rcv.*instead of a bare channel receive$"
++	}
++}
++
++func exemptOperations(s *channelSuite, ctx context.Context, ch chan int, ticks chan time.Time) {
++	<-(ctx.Done())
++	<-time.After(time.Second)
++	<-ticks
++	n, ok := (<-ch)
++	n, ok = <-ch
++	_, _ = n, ok
++	select {
++	case <-ch:
++		<-ch    // want "use s.Rcv.*instead of a bare channel receive$"
++		ch <- 1 // want "use s.Snd.*instead of a bare channel send$"
++	case _, ok = <-ch:
++	case ch <- 1:
++	}
++	for range ch {
++	}
++	close(ch)
++	_, _ = len(ch), cap(ch)
++}
++
++func nestedSelectSend(s *channelSuite, ch chan int, values <-chan int) {
++	select {
++	case ch <- <-values: // want "use s.Rcv.*instead of a bare channel receive$"
++	default:
++	}
++}
+```
+
+**File**: `common/testx/parallelsuitelint/testdata/src/suitechannels/channels_test.go.golden` (added, +145/-0)
+```diff
+@@ -0,0 +1,145 @@
++package suitechannels
++
++import (
++	"context"
++	"testing"
++	"time"
++)
++
++type numbers chan int
++
++func (s *channelSuite) TestBlocking() {
++	ch := make(numbers, 1)
++	s.Rcv(ch)                    // want "use s.Rcv.*instead of a bare channel receive$"
++	n := 1 + s.Rcv((ch))         // want "use s.Rcv.*instead of a bare channel receive$"
++	s.Snd((ch), (n /* x */ + 1)) // want "use s.Snd.*instead of a bare channel send$"
++	s.Go(func(s *channelSuite) {
++		s.Rcv(ch) // want "use s.Rcv.*instead of a bare channel receive$"
++	})
++	s.Synctest(func(s *channelSuite) {
++		s.Snd(ch, n) // want "use s.Snd.*instead of a bare channel send$"
++	})
++	s.Await(func(s *channelSuite) {
++		s.Rcv(ch) // want "use s.Rcv.*instead of a bare channel receive$"
++	})
++	s.AwaitTrue(func() bool {
++		return s.Rcv(ch) == n // want "use s.Rcv.*instead of a bare channel receive$"
++	})
++	s.Run("child", func(s *channelSuite) {
++		s.Rcv(ch) // want "use s.Rcv.*instead of a bare channel receive$"
++		func() {
++			s.Rcv(ch) // want "use s.Rcv.*instead of a bare channel receive$"
++		}()
++	})
++	s.RunSequential("sequential child", func(s *channelSuite) {
++		defer (func() {
++			s.Snd(ch, n) // want "use s.Snd.*instead of a bare channel send$"
++		})()
++	})
++}
++
++func (s *channelSuite) TestForeignCallbacks() {
++	ch := make(chan int, 1)
++	register(func(ctx context.Context) {
++		ch <- 1
++		s.Go(func(s *channelSuite) {
++			<-ch
++		})
++	})
++	callback := func(ctx context.Context) {
++		ch <- 1
++	}
++	register(callback)
++	startWorker(s.TB(), func(*workerTask) {
++		<-ch
++	})
++	go func() {
++		ch <- 1
++	}()
++}
++
++func register(func(context.Context)) {}
++
++type workerTask struct{}
++
++func startWorker(testing.TB, func(*workerTask)) {}
++
++func receiveWithoutSuite(ch <-chan int) int {
++	return <-ch
++}
++
++func sendFromHelper(s *channelSuite, ch chan<- int) {
++	s.Snd(ch, 1) // want "use s.Snd.*instead of a bare channel send$"
++}
++
++func sendWithoutNamedSuite(suite *channelSuite, ch chan<- int) {
++	ch <- 1 // want "use s.Snd.*instead of a bare channel send$"
++}
++
++const delay = time.Second
++
++func sendComputedValue(s *channelSuite, ch chan<- int) {
++	s.Snd(ch, func() int { return int(delay / time.Second) }()) // want "use s.Snd.*instead of a bare channel send$"
++	delay := "local"
++	_ = delay
++}
++
++func receiveFromConstraint[C ~chan int](s *channelSuite, ch C) int {
++	return s.Rcv(ch) // want "use s.Rcv.*instead of a bare channel receive$"
++}
++
++func (s *customSuite) receive(ch <-chan int) int {
++	return <-ch // want "use s.Rcv.*instead of a bare channel receive$"
++}
++
++func plainGoroutine(s *channelSuite, ch chan int) {
++	go (func(s *channelSuite) {
++		<-ch
++		ch <- 1
++	})(s)
++	go func(int) {}(s.Rcv(ch)) // want "use s.Rcv.*instead of a bare channel receive$"
++	go s.AwaitTrue(func() bool {
++		return <-ch == 1
++	})
++}
++
++func goCallbackWithoutNamedSuite(s *channelSuite, ch <-chan int) {
++	s.Go(func(worker *channelSuite) {
++		<-ch // want "use s.Rcv.*instead of a bare channel receive$"
++	})
++}
++
++func shadowedBinding(s *channelSuite, ch <-chan int) {
++	{
++		s := 0
++		_ = s
++		<-ch // want "use s.Rcv.*instead of a bare channel receive$"
++	}
++}
++
++func exemptOperations(s *channelSuite, ctx context.Context, ch chan int, ticks chan time.Time) {
++	<-(ctx.Done())
++	<-time.After(time.Second)
++	<-ticks
++	n, ok := (<-ch)
++	n, ok = <-ch
++	_, _ = n, ok
++	select {
++	case <-ch:
++		s.Rcv(ch)    // want "use s.Rcv.*instead of a bare channel receive$"
++		s.Snd(ch, 1) // want "use s.Snd.*instead of a bare channel send$"
++	case _, ok = <-ch:
++	case ch <- 1:
++	}
++	for range ch {
++	}
++	close(ch)
++	_, _ = len(ch), cap(ch)
++}
++
++func nestedSelectSend(s *channelSuite, ch chan int, values <-chan int) {
++	select {
++	case ch <- s.Rcv(values): // want "use s.Rcv.*instead of a bare channel receive$"
++	default:
++	}
++}
+```
+
+**File**: `common/testx/parallelsuitelint/testdata/src/suitechannels/doc.go` (added, +24/-0)
+```diff
+@@ -0,0 +1,24 @@
++package suitechannels
++
++import (
++	"testing"
++
++	"go.temporal.io/testx/parallelsuite"
++)
++
++type channelSuite struct {
++	parallelsuite.Suite[*channelSuite]
++}
++
++func runChannelSuite(t *testing.T, s *channelSuite) { // want runChannelSuite:"&{}"
++	parallelsuite.Run(t, s)
++}
++
++type customSuite struct{ channelSuite }
++
++func (s *customSuite) Rcv() {}
++
++func outsideTestFile(ch chan int) {
++	ch <- 1
++	<-ch
++}
+```
+
+---
+
+### Incident Patch 2: `6ceffa18` (2026-12-16)
+**Commit Message**: fix(batch): store execution count, not the list, in the batch memo (#13794)
+
+## What changed?
+- `StartBatchOperation` no longer copies the explicit target list
+(`Executions` / `TargetExecutions`) into the batch workflow's memo. The
+memo now records only the count (`batch_operation_execution_count`). The
+list stays in the workflow input, and the batch worker already reads it.
+- New global flag `frontend.omitBatchOperationExecutionsInMemo` (default
+`false`). While it is off, the list is also written to the legacy memo
+key for older frontends, but only if it fits within
+`limit.memoSize.error`; otherwise it is skipped with a warning. Enable
+it once no older frontend remains.
+- `DescribeBatchOperation` reads the list from the input of the batch
+job's `WorkflowExecutionStarted` event when the count key is present.
+For batches started by older frontends it still decodes the legacy
+`batch_operation_executions` memo key. Query-based batches are unchanged
+and do not read history.
+- Restores the `frontend.MaxExecutionCountBatchOperationPerNamespace`
+check (default 1000, already documented), counting both `Executions` and
+`TargetExecutions`. The check was dropped in #8081 (v1.29.0).
+- The mixe
+
+**File**: `common/dynamicconfig/constants.go` (modified, +6/-0)
+```diff
+@@ -1302,6 +1302,12 @@ Links embedded in completion callbacks are not included; they count toward callb
+ 		1000,
+ 		`FrontendMaxExecutionCountBatchOperationPerNamespace is the max execution count batch operation supports per namespace`,
+ 	)
++	FrontendOmitBatchOperationExecutionsInMemo = NewGlobalBoolSetting(
++		"frontend.omitBatchOperationExecutionsInMemo",
++		false,
++		`FrontendOmitBatchOperationExecutionsInMemo stops copying a batch's explicit execution list into its memo.
++Keep it off while older frontends, which read the list from the memo, may serve DescribeBatchOperation.`,
++	)
+ 	FrontendEnableBatcher = NewNamespaceBoolSetting(
+ 		"frontend.enableBatcher",
+ 		true,
+```
+
+**File**: `service/frontend/service.go` (modified, +4/-2)
+```diff
+@@ -219,8 +219,9 @@ type Config struct {
+ 	// Enable batcher RPCs
+ 	EnableBatcher dynamicconfig.BoolPropertyFnWithNamespaceFilter
+ 	// Batch operation dynamic configs
+-	MaxConcurrentBatchOperation     dynamicconfig.IntPropertyFnWithNamespaceFilter
+-	MaxExecutionCountBatchOperation dynamicconfig.IntPropertyFnWithNamespaceFilter
++	MaxConcurrentBatchOperation        dynamicconfig.IntPropertyFnWithNamespaceFilter
++	MaxExecutionCountBatchOperation    dynamicconfig.IntPropertyFnWithNamespaceFilter
++	OmitBatchOperationExecutionsInMemo dynamicconfig.BoolPropertyFn
+ 	// Admin batch operations only run in the temporal-system namespace, so this limit is global.
+ 	MaxConcurrentAdminBatchOperation                  dynamicconfig.IntPropertyFn
+ 	EnableBatchOperationsForStandaloneActivities      dynamicconfig.BoolPropertyFnWithNamespaceFilter
+@@ -438,6 +439,7 @@ func NewConfig(
+ 		EnableBatcher:                                     dynamicconfig.FrontendEnableBatcher.Get(dc),
+ 		MaxConcurrentBatchOperation:                       dynamicconfig.FrontendMaxConcurrentBatchOperationPerNamespace.Get(dc),
+ 		MaxExecutionCountBatchOperation:                   dynamicconfig.FrontendMaxExecutionCountBatchOperationPerNamespace.Get(dc),
++		OmitBatchOperationExecutionsInMemo:                dynamicconfig.FrontendOmitBatchOperationExecutionsInMemo.Get(dc),
+ 		MaxConcurrentAdminBatchOperation:                  dynamicconfig.FrontendMaxConcurrentAdminBatchOperation.Get(dc),
+ 		EnableBatchOperationsForStandaloneActivities:      dynamicconfig.FrontendEnableBatchOperationsForStandaloneActivities.Get(dc),
+ 		EnableBatchOperationsForStandaloneNexusOperations: dynamicconfig.FrontendEnableBatchOperationsForStandaloneNexusOperations.Get(dc),
+```
+
+**File**: `service/frontend/workflow_handler.go` (modified, +104/-5)
+```diff
+@@ -5969,6 +5969,14 @@ func (wh *WorkflowHandler) StartBatchOperation(
+ 		return nil, err
+ 	}
+ 
++	//nolint:staticcheck // SA1019: Executions is deprecated but still counts toward the limit
++	executionCount := len(request.GetExecutions()) + len(request.GetTargetExecutions())
++	if maxExecutionCount := wh.config.MaxExecutionCountBatchOperation(request.GetNamespace()); executionCount > maxExecutionCount {
++		return nil, serviceerror.NewInvalidArgumentf(
++			"batch operation lists %d executions, exceeding the limit of %d; use a visibility query for larger batches",
++			executionCount, maxExecutionCount)
++	}
++
+ 	// Validate visibility query syntax before starting the batch workflow.
+ 	// Malformed queries (e.g. "()") would otherwise cause the batch activity
+ 	// to retry indefinitely since the error is not marked non-retryable.
+@@ -6098,12 +6106,18 @@ func (wh *WorkflowHandler) StartBatchOperation(
+ 	if len(visibilityQuery) > 0 {
+ 		memo.Fields[batcher.BatchOperationVisibilityQueryMemo] = payload.EncodeString(visibilityQuery)
+ 	}
+-	if executions := batchOperationExecutionsFromRequest(request); len(executions) > 0 {
+-		executionsPayload, err := payload.Encode(executions)
++	// Memo has only count, because list can exceed the memo size limit. Describe reads workflow input.
++	if executionCount > 0 {
++		countPayload, err := payload.Encode(executionCount)
+ 		if err != nil {
+ 			return nil, err
+ 		}
+-		memo.Fields[batcher.BatchOperationExecutionsMemo] = executionsPayload
++		memo.Fields[batcher.BatchOperationExecutionCountMemo] = countPayload
++		if !wh.config.OmitBatchOperationExecutionsInMemo() {
++			if err := wh.addBatchOperationExecutionsMemo(memo, request); err != nil {
++				return nil, err
++			}
++		}
+ 	}
+ 
+ 	// Add predefined search attributes
+@@ -6223,6 +6237,37 @@ func snakeCaseBatchType(batchType enumspb.BatchOperationType) string {
+ 	}
+ }
+ 
++// batchMemoStatsHeadroom is the memo space left for the stats the batch workflow
++// upserts on completion; history terminates the workflow if that upsert exceeds
++// the memo size limit. The stats entry is at most about 120 bytes.
++const batchMemoStatsHeadroom = 256
++
++// addBatchOperationExecutionsMemo copies the explicit target list into the memo
++// for frontends that read it only from there. The list is skipped, not truncated,
++// when it doesn't fit, so those frontends never return a partial list.
++func (wh *WorkflowHandler) addBatchOperationExecutionsMemo(
++	memo *commonpb.Memo,
++	request *workflowservice.StartBatchOperationRequest,
++) error {
++	executionsPayload, err := payload.Encode(batchOperationExecutionsFromRequest(request))
++	if err != nil {
++		return err
++	}
++	memo.Fields[batcher.BatchOperationExecutionsMemo] = executionsPayload
++	memoSize := memo.Size()
++	if memoSizeLimit := wh.config.MemoSizeLimitError(request.GetNamespace()); memoSizeLimit > 0 && memoSize+batchMemoStatsHeadroom > memoSizeLimit {
++		delete(memo.Fields, batcher.BatchOperationExecutionsMemo)
++		wh.logger.Warn("Batch operation execution list is too large for memo; older frontends will describe it with no executions.",
++			tag.WorkflowNamespace(request.GetNamespace()),
++			tag.WorkflowID(request.GetJobId()),
++			tag.NewInt("execution-count", len(batchOperationExecutionsFromRequest(request))),
++			tag.NewInt("memo-size", memoSize),
++			tag.NewInt("memo-size-limit", memoSizeLimit),
++		)
++	}
++	return nil
++}
++
+ // batchOperationExecutionsFromRequest normalizes the explicit target executions
+ // on a batch request (if any) into the unified Execution representation used by
+ // DescribeBatchOperation. It prefers TargetExecutions and falls back to the
+@@ -6248,6 +6293,54 @@ func batchOperationExecutionsFromRequest(request *workflowservice.StartBatchOper
+ 	return result
+ }
+ 
++// batchOperationExecutionsFromInput reads the explicit target executions of a batch
++// operation from the input in its WorkflowExecutionStarted event.
++func (wh *WorkflowHandler) batchOperationExecutionsFromInput(
++	ctx context.Context,
++	nsName string,
++	execution *commonpb.WorkflowExecution,
++) ([]*commonpb.Execution, error) {
++	namespaceID, err := wh.namespaceRegistry.GetNamespaceID(namespace.Name(nsName))
++	if err != nil {
++		return nil, err
++	}
++	resp, err := wh.historyClient.GetWorkflowExecutionHistory(ctx, &historyservice.GetWorkflowExecutionHistoryRequest{
++		NamespaceId: namespaceID.String(),
++		Request: &workflowservice.GetWorkflowExecutionHistoryRequest{
++			Namespace:       nsName,
++			Execution:       execution,
++			MaximumPageSize: 1,
++		},
++	})
++	if err != nil {
++		return nil, err
++	}
++	// With history.sendRawHistoryBetweenInternalServices, events arrive in the outer History;
++	// with frontend.sendRawWorkflowHistory, as serialized blobs in RawHistory.
++	events := resp.GetHistory().GetEvents()
++	if len(events) == 0 {
++		events = resp.GetResponse().GetHistory().GetEvents()
++	}
++	if rawHistory := resp.GetResponse().GetRawHistory(); len(events) == 0 && len(rawHistory) > 0 {
++		events, err = wh.payloadSerializer.Deseri
+```
+
+**File**: `service/frontend/workflow_handler_test.go` (modified, +199/-7)
+```diff
+@@ -60,6 +60,7 @@ import (
+ 	"go.temporal.io/server/common/payload"
+ 	"go.temporal.io/server/common/payloads"
+ 	"go.temporal.io/server/common/persistence"
++	"go.temporal.io/server/common/persistence/serialization"
+ 	"go.temporal.io/server/common/persistence/visibility"
+ 	"go.temporal.io/server/common/persistence/visibility/manager"
+ 	"go.temporal.io/server/common/persistence/visibility/store/elasticsearch/esconfig"
+@@ -3322,7 +3323,24 @@ func (s *WorkflowHandlerSuite) TestStartBatchOperation_NexusOperations() {
+ 	}
+ }
+ 
++// The TestStartBatchOperation_WorkflowExecutions_Signal* tests verify the memo of
++// a batch started with an explicit list: it always records the count, and
++// records the list itself only while frontend.omitBatchOperationExecutionsInMemo
++// is off and the whole list fits in the memo size limit.
+ func (s *WorkflowHandlerSuite) TestStartBatchOperation_WorkflowExecutions_Signal() {
++	s.testStartBatchOperationWorkflowExecutionsSignal(false, 2*1024*1024, true)
++}
++
++func (s *WorkflowHandlerSuite) TestStartBatchOperation_WorkflowExecutions_Signal_ListTooLargeForMemo() {
++	// Small enough that the list doesn't fit, but the rest of the memo does.
++	s.testStartBatchOperationWorkflowExecutionsSignal(false, 300, false)
++}
++
++func (s *WorkflowHandlerSuite) TestStartBatchOperation_WorkflowExecutions_Signal_OmitInMemo() {
++	s.testStartBatchOperationWorkflowExecutionsSignal(true, 2*1024*1024, false)
++}
++
++func (s *WorkflowHandlerSuite) testStartBatchOperationWorkflowExecutionsSignal(omitInMemo bool, memoSizeLimit int, wantListMemo bool) {
+ 	testNamespace := namespace.Name("test-namespace")
+ 	namespaceID := namespace.ID(uuid.NewString())
+ 	executions := []*commonpb.WorkflowExecution{
+@@ -3336,6 +3354,8 @@ func (s *WorkflowHandlerSuite) TestStartBatchOperation_WorkflowExecutions_Signal
+ 	signalName := "signal name"
+ 	jobId := uuid.NewString()
+ 	config := s.newConfig()
++	config.OmitBatchOperationExecutionsInMemo = dc.GetBoolPropertyFn(omitInMemo)
++	config.MemoSizeLimitError = dc.GetIntPropertyFnFilteredByNamespace(memoSizeLimit)
+ 	wh := s.getWorkflowHandler(config)
+ 	signalPayloads := payloads.EncodeString(signalName)
+ 	request := &workflowservice.StartBatchOperationRequest{
+@@ -3374,13 +3394,22 @@ func (s *WorkflowHandlerSuite) TestStartBatchOperation_WorkflowExecutions_Signal
+ 			s.ProtoEqual(payload.EncodeString(batcher.BatchTypeSignalWorkflows), request.StartRequest.Memo.Fields[batcher.BatchOperationTypeMemo])
+ 			s.ProtoEqual(payload.EncodeString(reason), request.StartRequest.Memo.Fields[batcher.BatchReasonMemo])
+ 			// Started via Executions (no VisibilityQuery), so the query memo must be
+-			// absent and the executions memo must carry the target executions.
++			// absent. The memo always records the execution count; the list itself
++			// stays in the workflow input, and is copied to the memo only if allowed.
+ 			s.NotContains(request.StartRequest.Memo.Fields, batcher.BatchOperationVisibilityQueryMemo)
+-			var gotExecutions []*commonpb.Execution
+-			s.NoError(payload.Decode(request.StartRequest.Memo.Fields[batcher.BatchOperationExecutionsMemo], &gotExecutions))
+-			s.Equal([]*commonpb.Execution{
+-				{Type: enumspb.EXECUTION_TYPE_WORKFLOW, BusinessId: executions[0].WorkflowId, RunId: executions[0].RunId},
+-			}, gotExecutions)
++			if wantListMemo {
++				var gotExecutions []*commonpb.Execution
++				s.NoError(payload.Decode(request.StartRequest.Memo.Fields[batcher.BatchOperationExecutionsMemo], &gotExecutions))
++				s.Len(gotExecutions, len(executions))
++				s.Equal(executions[0].GetWorkflowId(), gotExecutions[0].GetBusinessId())
++				s.Equal(executions[0].GetRunId(), gotExecutions[0].GetRunId())
++			} else {
++				s.NotContains(request.StartRequest.Memo.Fields, batcher.BatchOperationExecutionsMemo)
++			}
++			s.LessOrEqual(request.StartRequest.Memo.Size(), memoSizeLimit)
++			var gotCount int
++			s.NoError(payload.Decode(request.StartRequest.Memo.Fields[batcher.BatchOperationExecutionCountMemo], &gotCount))
++			s.Equal(len(executions), gotCount)
+ 			s.ProtoEqual(
+ 				sadefs.MustEncodeValue(identity, enumspb.INDEXED_VALUE_TYPE_KEYWORD),
+ 				request.StartRequest.SearchAttributes.IndexedFields[sadefs.BatcherUser],
+@@ -3395,6 +3424,60 @@ func (s *WorkflowHandlerSuite) TestStartBatchOperation_WorkflowExecutions_Signal
+ 	s.NoError(err)
+ }
+ 
++// TestStartBatchOperation_ExecutionCountLimit verifies that an explicit execution
++// list longer than frontend.MaxExecutionCountBatchOperationPerNamespace is rejected
++// before any batch workflow is started, counting both Executions and TargetExecutions.
++func (s *WorkflowHandlerSuite) TestStartBatchOperation_ExecutionCountLimit() {
++	const limit = 2
++	config := s.newConfig()
++	config.MaxExecutionCountBatchOperation = dc.GetIntPropertyFnFilteredByNamespace(limit)
++	wh := s.getWorkflowHandler(config)
++
++	terminate := &workflowservice.StartBatchOperationRequest_TerminationOperation{
++		TerminationOperation: &batchpb.BatchOperationTermination{Identity: "identity"},
+
+```
+
+**File**: `service/worker/batcher/workflow.go` (modified, +7/-2)
+```diff
+@@ -36,9 +36,14 @@ const (
+ 	// BatchOperationVisibilityQueryMemo stores the batch operation's visibility query in memo
+ 	BatchOperationVisibilityQueryMemo = "batch_operation_visibility_query"
+ 	// BatchOperationExecutionsMemo stores the batch operation's explicit target
+-	// executions (as opposed to a visibility query) in memo, encoded as a
+-	// []*commonpb.Execution.
++	// executions in memo, encoded as a []*commonpb.Execution, for frontends that
++	// read the list only from the memo. It is written only while
++	// frontend.omitBatchOperationExecutionsInMemo is off, and only when the whole
++	// list fits in the memo size limit.
+ 	BatchOperationExecutionsMemo = "batch_operation_executions"
++	// BatchOperationExecutionCountMemo stores the number of explicit target
++	// executions in memo; the executions themselves are in the workflow input.
++	BatchOperationExecutionCountMemo = "batch_operation_execution_count"
+ 	// Workflow batch operation memo type strings retain their legacy persisted
+ 	// values so pre-upgrade frontends can read jobs started during a rollout.
+ 
+```
+
+**File**: `tests/mixedbrain/mixed_brain_test.go` (modified, +130/-0)
+```diff
+@@ -14,11 +14,18 @@ import (
+ 	"testing"
+ 	"time"
+ 
++	"github.com/stretchr/testify/assert"
+ 	"github.com/stretchr/testify/require"
+ 	"github.com/temporalio/omes/devserver"
++	batchpb "go.temporal.io/api/batch/v1"
 +	commonpb "go.temporal.io/api/common/v1"
 +	enumspb "go.temporal.io/api/enums/v1"
 +	taskqueuepb "go.temporal.io/api/taskqueue/v1"
 +	"go.temporal.io/api/workflowservice/v1"
-+	sdkclient "go.temporal.io/sdk/client"
-+	"go.temporal.io/server/api/adminservice/v1"
-+	historyspb "go.temporal.io/server/api/history/v1"
-+	"go.temporal.io/server/chasm"
-+	"go.temporal.io/server/common/primitives"
-+	"go.temporal.io/server/common/testing/await"
-+	"go.temporal.io/server/service/worker/migration"
-+	"google.golang.org/protobuf/types/known/durationpb"
-+)
-+
-+// TestGracefulHandover_NoWriteOnOldActive checks that a workflow task started on the old active cluster
-+// before a graceful handover does not make the old active write after the handover. Today the first
-+// mutable state load on the old active runs startTransactionHandleWorkflowTaskFailover case 1
-+// ("active -> passive"), which fails the started task, schedules a new one at the old failover version,
-+// and persists it as active. The new active resolves the conflict, leaving the write on a losing branch.
-+func (s *FunctionalClustersTestSuite) TestGracefulHandover_NoWriteOnOldActive() {
-+	for _, tc := range []struct {
-+		name      string
-+		transient bool
-+	}{
-+		{name: "StartedWorkflowTask"},
-+		{name: "TransientWorkflowTask", transient: true},
-+	} {
-+		s.Run(tc.name, func() { s.gracefulHandoverNoWriteOnOldActive(tc.transient) })
-+	}
-+}
-+
-+func (s *FunctionalClustersTestSuite) gracefulHandoverNoWriteOnOldActive(transient bool) {
-+	const wftTimeout = 5 * time.Second
-+	ctx, cancel := context.WithTimeout(s.T().Context(), 3*time.Minute)
-+	defer cancel()
-+
-+	ns := s.createGlobalNamespace()
-+	oldActive, newActive := s.clusters[0], s.clusters[1]
-+	oldVersion := s.namespaceFailoverVersion(ctx, 0, ns)
-+
-+	queue := &taskqueuepb.TaskQueue{Name: "handover-stray-" + uuid.NewString(), Kind: enumspb.TASK_QUEUE_KIND_NORMAL}
-+	start, err := oldActive.FrontendClient().StartWorkflowExecution(ctx, &workflowservice.StartWorkflowExecutionRequest{
-+		RequestId:           uuid.NewString(),
-+		Namespace:           ns,
-+		WorkflowId:          queue.Name,
-+		WorkflowType:        &commonpb.WorkflowType{Name: "handover-stray-type"},
-+		TaskQueue:           queue,
-+		WorkflowRunTimeout:  durationpb.New(5 * time.Minute),
-+		WorkflowTaskTimeout: durationpb.New(wftTimeout),
-+		Identity:            "worker",
-+	})
-+	s.NoError(err)
-+	execution := &commonpb.WorkflowExecution{WorkflowId: queue.Name, RunId: start.RunId}
-+
-+	poll := func() *workflowservice.PollWorkflowTaskQueueResponse {
-+		resp, err := oldActive.FrontendClient().PollWorkflowTaskQueue(ctx, &workflowservice.PollWorkflowTaskQueueRequest{
-+			Namespace: ns, TaskQueue: queue, Identity: "worker",
-+		})
-+		s.NoError(err)
-+		s.NotEmpty(resp.GetTaskToken())
-+		return resp
-+	}
-+	task := poll()
-+	if transient {
-+		// Fail once so the next attempt is a transient task, like a continuously failing workflow.
-+		_, err = oldActive.FrontendClient().RespondWorkflowTaskFailed(ctx, &workflowservice.RespondWorkflowTaskFailedRequest{
-+			Namespace: ns, TaskToken: task.TaskToken, Identity: "worker",
-+			Cause: enumspb.WORKFLOW_TASK_FAILED_CAUSE_WORKFLOW_WORKER_UNHANDLED_FAILURE,
-+		})
-+		s.NoError(err)
-+		task = poll()
-+		s.Equal(int32(2), task.GetAttempt())
-+	}
-+	// Hold the task: it stays started on the old active across the handover, as when a worker is
-+	// mid-task or a failing attempt is waiting out its timeout.
-+	preHandoverLastEventID := s.lastEventID(ctx, 0, ns, execution)
-+
-+	s.gracefulHandover(ctx, ns, newActive.ClusterName())
-+
-+	// Do not touch the old active. The worker moves to the new active, which writes at its own version;
-+	// replicating that write is what loads the workflow on the old active (a timer firing would too).
-+	// The new active reschedules the held task once it loads the workflow, at the latest when the task times out.
-+	await.Require(ctx, s.T(), func(t *await.T) {
-+		newTask, err := newActive.FrontendClient().PollWorkflowTaskQueue(t.Context(), &workflowservice.PollWorkflowTaskQueueRequest{
-+			Namespace: ns, TaskQueue: queue, Identity: "worker",
-+		})
-+		require.NoError(t, err)
-+		require.NotEmpty(t, newTask.GetTaskToken())
-+	}, await.Timeout(time.Minute))
-+	newVersion := s.namespaceFailoverVersion(ctx, 1, ns)
-+	await.Require(ctx, s.T(), func(t *await.T) {
-+		resp, err := newActive.FrontendClient().GetWorkflowExecutionHistory(t.Context(), &workflowservice.GetWorkflowExecutionHistoryRequest{
-+			Namespace: ns, Execution: execution,
-+		})
-+		require.NoError(t, err)
-+		events := resp.GetHistory().GetEvents()
-+		last := events[len(events)-1]
-+		require.Greater(t, last.GetEventId(), preHandoverLastEventID)
-+		require.Equal(t, newVersion, last.GetVersion())
-+	}, replicationAwait)
-+
-+	// Let the clusters converge before inspecting both sides.
-+	s.waitForClusterSynced()
-+	for i := range 
-```
-
----
-
-### Incident Patch 2: `6098eee7` (2026-12-14)
-**Commit Message**: Fix Elasticsearch 9 rejecting List pages after the first (#13818)
-
-## What changed?
-`buildPaginationQuery` now filters on the previous page's last sort
-values with the store's `rangeQuery`, which writes `gt` and `lt`,
-instead of `elastic.NewRangeQuery`.
-
-## Why?
-olivere's `elastic.RangeQuery` always writes `from`, `to`,
-`include_lower` and `include_upper`, and Elasticsearch 9 rejects those
-keys. On ES9, every List page after the first fails with:
-
-```
-elastic: Error 400 (Bad Request): [bool] failed to parse field [should] ... root causes: [range] query does not support [from]
-```
-
-This is the error reported in #9959. The query converter already sends
-`rangeQuery` for user queries, so pagination now uses the same form.
-
-## How did you test it?
-- [x] built
-- [x] run locally and tested manually
-- [x] covered by existing tests
-- [x] added new unit test(s)
-- [ ] added new functional test(s)
-
-The existing pagination tests now expect `gt`/`lt` bounds. I also ran
-272 List, Count and Get queries over the same 436 workflows against
-Elasticsearch 8.19.25, 9.5.5 and 9.6.0. With this change all three
-return identical results. Without it, the only differences are the List
-pages ES9 rejects. The 
-
-**File**: `common/persistence/visibility/store/elasticsearch/admin_visibility_store_test.go` (modified, +8/-4)
-```diff
-@@ -133,16 +133,20 @@ func (s *ESVisibilitySuite) TestListExecutions_OrQueryPagination() {
- 					Filter(orQuery).
- 					Should(
- 						elastic.NewBoolQuery().Filter(
--							elastic.NewRangeQuery(sadefs.CloseTime).
--								Lt(closeTime.Format(paginationDatetimeFormat)),
-+							&rangeQuery{
-+								field: sadefs.CloseTime,
-+								upper: &rangeQueryBound{value: closeTime.Format(paginationDatetimeFormat)},
-+							},
- 						),
- 						elastic.NewBoolQuery().Filter(
- 							elastic.NewTermQuery(
- 								sadefs.CloseTime,
- 								closeTime.Format(paginationDatetimeFormat),
- 							),
--							elastic.NewRangeQuery(sadefs.StartTime).
--								Lt(startTime.Format(paginationDatetimeFormat)),
-+							&rangeQuery{
-+								field: sadefs.StartTime,
-+								upper: &rangeQueryBound{value: startTime.Format(paginationDatetimeFormat)},
-+							},
- 						),
- 					),
- 				p.Query,
-```
-
-**File**: `common/persistence/visibility/store/elasticsearch/visibility_store.go` (modified, +3/-2)
-```diff
-@@ -1414,9 +1414,10 @@ func buildPaginationQuery(
- 				if value == nil {
- 					bq.Filter(elastic.NewExistsQuery(field.name))
- 				} else if field.desc {
--					bq.Filter(elastic.NewRangeQuery(field.name).Lt(value))
-+					// rangeQuery, not elastic.RangeQuery: olivere writes from/to, which Elasticsearch 9 rejects.
-+					bq.Filter(&rangeQuery{field: field.name, upper: &rangeQueryBound{value: value}})
- 				} else {
--					bq.Filter(elastic.NewRangeQuery(field.name).Gt(value))
-+					bq.Filter(&rangeQuery{field: field.name, lower: &rangeQueryBound{value: value}})
- 				}
- 			} else {
- 				if value == nil {
-```
-
-**File**: `common/persistence/visibility/store/elasticsearch/visibility_store_read_test.go` (modified, +28/-9)
-```diff
-@@ -1492,11 +1492,11 @@ func (s *ESVisibilitySuite) TestProcessPageToken() {
- 	// Pagination clauses appended for a page token at closeTime/startTime.
- 	paginationClauses := []elastic.Query{
- 		elastic.NewBoolQuery().Filter(
--			elastic.NewRangeQuery(sadefs.CloseTime).Lt(closeTime.Format(paginationDatetimeFormat)),
-+			&rangeQuery{field: sadefs.CloseTime, upper: &rangeQueryBound{value: closeTime.Format(paginationDatetimeFormat)}},
- 		),
- 		elastic.NewBoolQuery().Filter(
- 			elastic.NewTermQuery(sadefs.CloseTime, closeTime.Format(paginationDatetimeFormat)),
--			elastic.NewRangeQuery(sadefs.StartTime).Lt(startTime.Format(paginationDatetimeFormat)),
-+			&rangeQuery{field: sadefs.StartTime, upper: &rangeQueryBound{value: startTime.Format(paginationDatetimeFormat)}},
- 		),
- 	}
- 	// A query whose top level is a disjunction, e.g. `WorkflowId = "a" OR WorkflowId = "b"`,
-@@ -1705,7 +1705,7 @@ func (s *ESVisibilitySuite) Test_buildPaginationQuery() {
- 			searchAfter:  []any{json.Number(fmt.Sprintf("%d", startTime.UnixNano()))},
- 			res: []elastic.Query{
- 				elastic.NewBoolQuery().Filter(
--					elastic.NewRangeQuery(sadefs.StartTime).Lt(startTime.Format(paginationDatetimeFormat)),
-+					&rangeQuery{field: sadefs.StartTime, upper: &rangeQueryBound{value: startTime.Format(paginationDatetimeFormat)}},
- 				),
- 			},
- 			err: nil,
-@@ -1725,7 +1725,7 @@ func (s *ESVisibilitySuite) Test_buildPaginationQuery() {
- 				elastic.NewBoolQuery().
- 					MustNot(elastic.NewExistsQuery(sadefs.CloseTime)).
- 					Filter(
--						elastic.NewRangeQuery(sadefs.StartTime).Lt(startTime.Format(paginationDatetimeFormat)),
-+						&rangeQuery{field: sadefs.StartTime, upper: &rangeQueryBound{value: startTime.Format(paginationDatetimeFormat)}},
- 					),
- 			},
- 			err: nil,
-@@ -1742,12 +1742,12 @@ func (s *ESVisibilitySuite) Test_buildPaginationQuery() {
- 			},
- 			res: []elastic.Query{
- 				elastic.NewBoolQuery().Filter(
--					elastic.NewRangeQuery(sadefs.CloseTime).Lt(closeTime.Format(paginationDatetimeFormat)),
-+					&rangeQuery{field: sadefs.CloseTime, upper: &rangeQueryBound{value: closeTime.Format(paginationDatetimeFormat)}},
- 				),
- 				elastic.NewBoolQuery().
- 					Filter(
- 						elastic.NewTermQuery(sadefs.CloseTime, closeTime.Format(paginationDatetimeFormat)),
--						elastic.NewRangeQuery(sadefs.StartTime).Lt(startTime.Format(paginationDatetimeFormat)),
-+						&rangeQuery{field: sadefs.StartTime, upper: &rangeQueryBound{value: startTime.Format(paginationDatetimeFormat)}},
- 					),
- 			},
- 			err: nil,
-@@ -1766,18 +1766,18 @@ func (s *ESVisibilitySuite) Test_buildPaginationQuery() {
- 			},
- 			res: []elastic.Query{
- 				elastic.NewBoolQuery().Filter(
--					elastic.NewRangeQuery(sadefs.CloseTime).Lt(closeTime.Format(paginationDatetimeFormat)),
-+					&rangeQuery{field: sadefs.CloseTime, upper: &rangeQueryBound{value: closeTime.Format(paginationDatetimeFormat)}},
- 				),
- 				elastic.NewBoolQuery().
- 					Filter(
- 						elastic.NewTermQuery(sadefs.CloseTime, closeTime.Format(paginationDatetimeFormat)),
--						elastic.NewRangeQuery(sadefs.StartTime).Lt(startTime.Format(paginationDatetimeFormat)),
-+						&rangeQuery{field: sadefs.StartTime, upper: &rangeQueryBound{value: startTime.Format(paginationDatetimeFormat)}},
- 					),
- 				elastic.NewBoolQuery().
- 					Filter(
- 						elastic.NewTermQuery(sadefs.CloseTime, closeTime.Format(paginationDatetimeFormat)),
- 						elastic.NewTermQuery(sadefs.StartTime, startTime.Format(paginationDatetimeFormat)),
--						elastic.NewRangeQuery(sadefs.RunID).Gt("random-run-id"),
-+						&rangeQuery{field: sadefs.RunID, lower: &rangeQueryBound{value: "random-run-id"}},
- 					),
- 			},
- 			err: nil,
-@@ -2309,3 +2309,22 @@ func TestPaginationDatetimeFormat(t *testing.T) {
- 		})
- 	}
- }
-+
-+func TestBuildPaginationQueryOmitsFromTo(t *testing.T) {
-+	startTime := time.Now().UTC()
-+	queries, err := buildPaginationQuery(
-+		[]fieldSort{{sadefs.StartTime, true, true}, {sadefs.RunID, false, false}},
-+		[]any{json.Number(fmt.Sprintf("%d", startTime.UnixNano())), "run-id"},
-+		searchattribute.TestEsNameTypeMap(),
-+	)
-+	require.NoError(t, err)
-+	src, err := elastic.NewBoolQuery().Should(queries...).Source()
-+	require.NoError(t, err)
-+	body, err := json.Marshal(src)
-+	require.NoError(t, err)
-+	for _, key := range []string{`"from"`, `"to"`, `"include_lower"`, `"include_upper"`} {
-+		require.NotContains(t, string(body), key)
-+	}
-+	require.Contains(t, string(body), `"lt"`)
-+	require.Contains(t, string(body), `"gt"`)
-+}
-```
-
----
-
-### Incident Patch 3: `3d00c14e` (2026-12-14)
-**Commit Message**: Check all prerequisites for Workflow Update callback capability (#13913)
-
-## What changed?
-`DescribeNamespace` advertises `WorkflowUpdateCallbacks` only when
-`history.enableChasm`, `history.enableCHASMCallbacks`, and
-`history.enableUpdateCallbacks` are all enabled for the namespace.
-
-## Why?
-The capability currently checks only `history.enableUpdateCallbacks`, so
-it can advertise support when History cannot register Update callbacks.
-Checking all three flags aligns capability reporting with the
-registration prerequisites.
-
-## How did you test it?
-- [x] built
-- [ ] run locally and tested manually
-- [x] covered by existing tests
-- [x] added new unit test(s)
-- [ ] added new functional test(s)
-
-**File**: `service/frontend/namespace_handler.go` (modified, +4/-1)
-```diff
-@@ -1302,6 +1302,9 @@ func (d *namespaceHandler) createResponse(
- 	replicationConfig *persistencespb.NamespaceReplicationConfig,
- ) (*namespacepb.NamespaceInfo, *namespacepb.NamespaceConfig, *replicationpb.NamespaceReplicationConfig, []*replicationpb.FailoverStatus) {
- 	numConsecutiveWorkflowTaskProblemsToTriggerSearchAttribute := d.config.NumConsecutiveWorkflowTaskProblemsToTriggerSearchAttribute(info.Name)
-+	updateCallbacksEnabled := d.config.EnableChasm(info.Name) &&
-+		d.config.EnableCHASMCallbacks(info.Name) &&
-+		d.config.EnableWorkflowUpdateCallbacks(info.Name)
+ 	"go.temporal.io/server/common/headers"
+ 	"google.golang.org/grpc"
+ 	"google.golang.org/grpc/credentials/insecure"
++	"google.golang.org/protobuf/proto"
+ )
  
- 	// Config settings for standalone Nexus operations.
- 	sanoEnabled := d.config.EnableChasm(info.Name) && d.config.StandaloneNexusOperationsEnabled(info.Name)
-@@ -1332,7 +1335,7 @@ func (d *namespaceHandler) createResponse(
- 			StandaloneNexusOperationNexusHandlerCallbacks: sanoEnabled && slices.Contains(sanoCallbackKinds, callbacks.KindNexusHandler),
- 			WorkerPollCompleteOnShutdown:                  d.config.EnableCancelWorkerPollsOnShutdown(info.Name),
- 			WorkerCommands:                                d.config.WorkerCommandsEnabled(info.Name),
--			WorkflowUpdateCallbacks:                       d.config.EnableWorkflowUpdateCallbacks(info.Name),
-+			WorkflowUpdateCallbacks:                       updateCallbacksEnabled,
- 			PollerAutoscaling:                             true,
- 			PollerAutoscalingAutoEnroll:                   d.config.PollerAutoscalingAutoEnroll(info.Name),
- 			WorkflowTaskCompletionPagination:              d.config.EnableWorkflowTaskCompletionPagination(info.Name),
-```
-
-**File**: `service/frontend/namespace_handler_test.go` (modified, +53/-0)
-```diff
-@@ -37,6 +37,7 @@ import (
- 	"go.temporal.io/server/common/primitives"
- 	"go.temporal.io/server/common/testing/protoassert"
- 	"go.temporal.io/server/common/testing/protorequire"
-+	"go.temporal.io/server/common/testing/testvars"
- 	"go.temporal.io/server/common/wideevents"
- 	"go.uber.org/mock/gomock"
- 	"google.golang.org/protobuf/types/known/durationpb"
-@@ -820,6 +821,58 @@ func (s *namespaceHandlerCommonSuite) TestCapabilitiesAndLimits() {
- 	s.False(resp.NamespaceInfo.Capabilities.StandaloneNexusOperationBatchOperations)
- }
+ func testDuration() time.Duration {
+@@ -163,6 +170,9 @@ func TestMixedBrain(t *testing.T) {
+ 		for _, s := range scenarios {
+ 			registerNamespace(st, conn, s.namespace)
+ 		}
++		for _, d := range batchDirections {
++			registerNamespace(st, conn, d.namespace)
++		}
+ 	})
+ 	if t.Failed() {
+ 		return
+@@ -197,6 +207,22 @@ func TestMixedBrain(t *testing.T) {
+ 		return
+ 	}
  
-+func TestDescribeNamespaceWorkflowUpdateCallbacks(t *testing.T) {
-+	t.Parallel()
-+
-+	for _, tc := range []struct {
-+		name                   string
-+		chasmEnabled           bool
-+		chasmCallbacksEnabled  bool
-+		updateCallbacksEnabled bool
-+		expected               bool
-+	}{
-+		{name: "all disabled"},
-+		{name: "only CHASM enabled", chasmEnabled: true},
-+		{name: "only CHASM callbacks enabled", chasmCallbacksEnabled: true},
-+		{name: "only Update callbacks enabled", updateCallbacksEnabled: true},
-+		{name: "CHASM disabled", chasmCallbacksEnabled: true, updateCallbacksEnabled: true},
-+		{name: "CHASM callbacks disabled", chasmEnabled: true, updateCallbacksEnabled: true},
-+		{name: "Update callbacks disabled", chasmEnabled: true, chasmCallbacksEnabled: true},
-+		{name: "all enabled", chasmEnabled: true, chasmCallbacksEnabled: true, updateCallbacksEnabled: true, expected: true},
-+	} {
-+		t.Run(tc.name, func(t *testing.T) {
-+			t.Parallel()
-+
-+			tv := testvars.New(t)
-+			collection := dc.NewCollection(dc.StaticClient{
-+				dc.EnableChasm.Key():                   tc.chasmEnabled,
-+				dc.EnableCHASMCallbacks.Key():          tc.chasmCallbacksEnabled,
-+				dc.EnableWorkflowUpdateCallbacks.Key(): tc.updateCallbacksEnabled,
-+			}, log.NewNoopLogger())
-+			metadataMgr := persistence.NewMockMetadataManager(gomock.NewController(t))
-+			metadataMgr.EXPECT().GetNamespace(gomock.Any(), &persistence.GetNamespaceRequest{
-+				Name: tv.NamespaceName().String(),
-+			}).Return(&persistence.GetNamespaceResponse{
-+				Namespace: &persistencespb.NamespaceDetail{
-+					Info:              &persistencespb.NamespaceInfo{Name: tv.NamespaceName().String()},
-+					Config:            &persistencespb.NamespaceConfig{},
-+					ReplicationConfig: &persistencespb.NamespaceReplicationConfig{},
-+				},
-+			}, nil)
-+			handler := &namespaceHandler{
-+				metadataMgr: metadataMgr,
-+				config:      NewConfig(collection, 1024),
-+			}
-+
-+			resp, err := handler.DescribeNamespace(t.Context(), &workflowservice.DescribeNamespaceRequest{
-+				Namespace: tv.NamespaceName().String(),
++	t.Run("batch operations across versions", func(st *testing.T) {
++		frontends := map[string]string{
++			"current": currentSrv.FrontendHostPort(),
++			"release": releaseSrv.FrontendHostPort(),
++		}
++		for _, d := range batchDirections {
++			st.Run(d.namespace, func(sst *testing.T) {
++				sst.Parallel()
++				verifyBatchAcrossVersions(sst, d, frontends[d.starter], frontends[d.describer])
 +			})
-+			require.NoError(t, err)
-+			require.Equal(t, tc.expected, resp.GetNamespaceInfo().GetCapabilities().GetWorkflowUpdateCallbacks())
++		}
++	})
++	if t.Failed() {
++		return
++	}
++
+ 	t.Run("run omes", func(st *testing.T) {
+ 		// The scenario's run ID determines its task queue (omes-<run ID>).
+ 		// throughput_stress owns the Nexus endpoint, so target its task queue.
+@@ -295,3 +321,107 @@ func runOmes(t *testing.T, binary, serverAddr, logPath string, duration time.Dur
+ 		return
+ 	}
+ }
++
++// batchDirection names which server version starts a batch operation and which
++// one describes it. Each direction gets its own namespace, since the default
++// limit is one open batch operation per namespace.
++type batchDirection struct {
++	namespace string
++	starter   string
++	describer string
++}
++
++var batchDirections = []batchDirection{
++	{namespace: "batch-release-to-current", starter: "release", describer: "current"},
++	{namespace: "batch-current-to-release", starter: "current", describer: "release"},
++}
++
++// verifyBatchAcrossVersions starts a terminate batch operation with an explicit
++// execution list through one server's frontend and describes it through the
++// other's. Older servers keep that list in the batch workflow's memo; newer
++// servers keep only a count there and read the list from the workflow input.
++// Either way, the batch must run to completion on whichever server's batch
++// worker picks it up, and every target must be terminated.
++func verifyBatchAcrossVersions(t *testing.T, d batchDirection, starterAddr, describerAddr string) {
++	t.Helper()
++	ctx := t.Context()
++
++	dial := func(addr string) workflowservice.WorkflowServiceClient {
++		conn, err := grpc.NewClient(addr, grpc.WithTransportCredentials(insecure.NewCredentials()))
++		require.NoError(t, err)
++		t.Cleanup(func() { _ = conn.Close() })
++		return workflowservice.NewWorkflowServiceClient(conn)
++	}
++	starter := dial(starterAddr)
++	describer := dial(describerAddr)
++
++	// Targets are real open workflows with no worker, so terminating them succeeds.
++	const targetCount = 5
++	targets := make([]*commonpb.Execution, 0, targetCount)
++	for i := range targetCount {
++		workflowID := fmt.Sprintf("%s-target-%d", d.namespace, i)
++		resp, err := starter.StartWorkflowExecution(ctx, &workflowservice.StartWorkflowExecutionRequest{
++			Namespace:    d.namespace,
++			WorkflowId:   workflowID,
++			WorkflowType: &commonpb.WorkflowType{Name: "mixed-brain-batch-target"},
++			TaskQueue:    &taskqueuepb.TaskQueue{Name: "mixed-brain-batch-target"},
++			RequestId:    workflowID,
++		})
++		require.NoError(t, err)
++		targets = append(targets, &commonpb.Execution{
++			Type:       enumspb.EXECUTION_TYPE_WORKFLOW,
++			BusinessId: workflowID,
++			RunId:      resp.GetRunId(),
++		})
++	}
++
++	jobID := d.namespace + "-job"
++	_, err := starter.StartBatchOperation(ctx, &workflowservice.StartBatchOperationRequest{
++		Namespace: d.namespace,
++		JobId:     jobID,
++		Reason:    "mixed brain",
++		Operation: &workflowservice.StartBatchOperationRequest_TerminationOperation{
++			TerminationOperation: &batchpb.BatchOperationTermination{Identity: "mixed-brain"},
++		},
++		TargetExecutions: targets,
++	})
++	require.NoError(t, err, "start batch on %s server", d.starter)
++
++	var desc *workflowservice.DescribeBatchOperationResponse
++	require.EventuallyWithT(t, func(c *assert.CollectT) {
++		var err error
++		desc, err = describer.DescribeBatchOperation(ctx, &workflowservice.DescribeBatchOperationRequest{
++			Namespace: d.namespace,
++			JobId:     jobID,
++		})
++		require.NoError(c, err)
++		require.Equal(c, enumspb.BATCH_OPERATION_STATE_COMPLETED, desc.GetState())
++	}, 2*time.Minute, time.Second, "batch started on %s server did not complete as seen by %s server", d.starter, d.describer)
++
++	require.Equal(t, enumspb.BATCH_OPERATION_TYPE_TERMINATE_WORKFL
+```
+
+**File**: `tests/workflow_api_batch_terminate_test.go` (modified, +47/-0)
+```diff
+@@ -277,3 +277,50 @@ func (s *WorkflowAPIBatchTerminateClientTestSuite) TestWorkflowBatchTerminate_Ta
+ 	s.Error(err)
+ 	s.Contains(err.Error(), "target_executions[0]")
+ }
++
++// TestWorkflowBatchTerminate_ExecutionListLargerThanMemoLimit verifies that an
++// explicit execution list whose encoding exceeds limit.memoSize.error can still
++// start a batch, and that DescribeBatchOperation still reports every execution.
++// The list used to be copied into the batch workflow's memo, which failed the
++// start once it outgrew the memo size limit. Describe reads the list from the
++// batch job's history, so it also runs with frontend.sendRawWorkflowHistory,
++// where history returns events as serialized blobs.
++func (s *WorkflowAPIBatchTerminateClientTestSuite) TestWorkflowBatchTerminate_ExecutionListLargerThanMemoLimit() {
++	for _, rawHistory := range []bool{false, true} {
++		s.Run(fmt.Sprintf("SendRawWorkflowHistory=%t", rawHistory), func(s *WorkflowAPIBatchTerminateClientTestSuite) {
++			const memoSizeLimit = 2 * 1024
++			env := testcore.NewEnv(
++				s.T(),
++				testcore.WithWorkerService("batch operations"),
++				testcore.WithDynamicConfig(dynamicconfig.MemoSizeLimitError, memoSizeLimit),
++				testcore.WithDynamicConfig(dynamicconfig.SendRawWorkflowHistory, rawHistory),
++			)
++			ctx := s.Context()
++
++			// The targets need not exist: the test is about starting and describing
++			// the batch, not about what the batch does to each target.
++			executions := make([]*commonpb.WorkflowExecution, 100)
++			for i := range executions {
++				executions[i] = &commonpb.WorkflowExecution{WorkflowId: uuid.NewString(), RunId: uuid.NewString()}
++			}
++			targetExecutions := toTargetExecutions(executions)
++			encoded, err := payloads.Encode(targetExecutions)
++			s.NoError(err)
++			s.Greater(encoded.Size(), memoSizeLimit, "the execution list must not fit in the memo")
++
++			jobID := uuid.NewString()
++			_, err = env.FrontendClient().StartBatchOperation(ctx, &workflowservice.StartBatchOperationRequest{
++				Namespace: env.Namespace().String(),
++				Operation: &workflowservice.StartBatchOperationRequest_TerminationOperation{
++					TerminationOperation: &batchpb.BatchOperationTermination{Identity: "batch-terminator"},
++				},
++				JobId:            jobID,
++				Reason:           "test",
++				TargetExecutions: targetExecutions,
++			})
++			s.NoError(err)
++
++			assertWorkflowBatchOperationType(ctx, s.T(), env, jobID, enumspb.BATCH_OPERATION_TYPE_TERMINATE_WORKFLOW, "", targetExecutions)
 +		})
 +	}
 +}
-+
- func (s *namespaceHandlerCommonSuite) TestRegisterNamespace_WithOneCluster() {
- 	const namespace = "namespace-to-register"
- 	clusterName := "cluster1"
 ```
 
-**File**: `service/frontend/service.go` (modified, +2/-0)
+---
+
+### Incident Patch 3: `f00aae4e` (2026-12-15)
+**Commit Message**: Use s.Rcv and s.Snd in suite tests (#13869)
+
+## What changed?
+Fixes every report of the bare-channel check from the previous PR in
+this stack: 147 sends and receives in 27 test files. Most were applied
+with the analyzer's own fix (`-fix`):
+- `<-ch` becomes `s.Rcv(ch)`.
+- `ch <- v` becomes `s.Snd(ch, v)`.
+
+Two sends whose value type differs from the channel's element type
+(`*nexus.HandlerError` on a `chan error`) needed an explicit
+`s.Snd[error](…)`.
+
+## Why?
+A bare send or receive waits forever when the other side fails, so the
+test hangs until the global timeout. `s.Rcv` and `s.Snd` fail the test
+when the test context ends or a goroutine fails fatally.
+
+Co-authored-by: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
+
+**File**: `common/goro/adaptive_pool_test.go` (modified, +5/-5)
 ```diff
-@@ -228,6 +228,7 @@ type Config struct {
+@@ -80,7 +80,7 @@ func (s *AdaptivePoolSuite) TestGrows() {
+ 	s.Equal(workersBeforeDelay, p.NumWorkers()) // still 5 here
  
- 	EnableUpdateWorkflowExecution                              dynamicconfig.BoolPropertyFnWithNamespaceFilter
- 	EnableUpdateWorkflowExecutionAsyncAccepted                 dynamicconfig.BoolPropertyFnWithNamespaceFilter
-+	EnableCHASMCallbacks                                       dynamicconfig.BoolPropertyFnWithNamespaceFilter
- 	EnableWorkflowUpdateCallbacks                              dynamicconfig.BoolPropertyFnWithNamespaceFilter
- 	NumConsecutiveWorkflowTaskProblemsToTriggerSearchAttribute dynamicconfig.IntPropertyFnWithNamespaceFilter
+ 	ts.Advance(15 * time.Millisecond)
+-	<-doneCh
++	s.Rcv(doneCh)
  
-@@ -443,6 +444,7 @@ func NewConfig(
+ 	s.Equal(workersAfterGrowth, p.NumWorkers()) // now 6 here
+ }
+@@ -123,9 +123,9 @@ func (s *AdaptivePoolSuite) TestDoesntGrowPastMax() {
+ 	}
  
- 		EnableUpdateWorkflowExecution:                              dynamicconfig.FrontendEnableUpdateWorkflowExecution.Get(dc),
- 		EnableUpdateWorkflowExecutionAsyncAccepted:                 dynamicconfig.FrontendEnableUpdateWorkflowExecutionAsyncAccepted.Get(dc),
-+		EnableCHASMCallbacks:                                       dynamicconfig.EnableCHASMCallbacks.Get(dc),
- 		EnableWorkflowUpdateCallbacks:                              dynamicconfig.EnableWorkflowUpdateCallbacks.Get(dc),
- 		NumConsecutiveWorkflowTaskProblemsToTriggerSearchAttribute: dynamicconfig.NumConsecutiveWorkflowTaskProblemsToTriggerSearchAttribute.Get(dc),
+ 	// Unblock the fifth worker, which will allow the sixth call to run immediately.
+-	<-interruptCh
++	s.Rcv(interruptCh)
+ 	// Wait for the sixth call.
+-	<-doneCh
++	s.Rcv(doneCh)
  
+ 	s.Equal(maxWorkers, p.NumWorkers()) // still 5
+ }
+@@ -151,12 +151,12 @@ func (s *AdaptivePoolSuite) TestShrinksAgain() {
+ 	// Wait for the goroutine to block in Do.
+ 	s.AwaitTrue(func() bool { return ts.NumTimers() == 1 }, await.Timeout(time.Second), await.PollFixed(time.Millisecond))
+ 	ts.Advance(10 * time.Millisecond) // allow it to start another
+-	<-syncCh                          // wait for it to call the function
++	s.Rcv(syncCh)                     // wait for it to call the function
+ 
+ 	go p.Do(func() { syncCh <- struct{}{} })
+ 	s.AwaitTrue(func() bool { return ts.NumTimers() == 1 }, await.Timeout(time.Second), await.PollFixed(time.Millisecond))
+ 	ts.Advance(10 * time.Millisecond) // allow it to start another
+-	<-syncCh                          // wait for it to call the function
++	s.Rcv(syncCh)                     // wait for it to call the function
+ 
+ 	s.Equal(workersAfterGrowth, p.NumWorkers())
+ 
+```
+
+**File**: `common/testx/await/blocking_test.go` (modified, +2/-2)
+```diff
+@@ -22,7 +22,7 @@ func TestBlockingSuite(t *testing.T) {
+ func (s *BlockingSuite) TestRcv() {
+ 	s.Run("receives value", func(s *BlockingSuite) {
+ 		ch := make(chan string, 1)
+-		ch <- "value"
++		s.Snd(ch, "value")
+ 
+ 		value := await.Rcv(s.T(), ch) //nolint:parallelsuitelint // exercise the standalone helper directly
+ 		s.Equal("value", value)
+@@ -54,7 +54,7 @@ func (s *BlockingSuite) TestSnd() {
+ 		ch := make(chan string, 1)
+ 		await.Snd(s.T(), ch, "value") //nolint:parallelsuitelint // exercise the standalone helper directly
+ 
+-		s.Equal("value", <-ch)
++		s.Equal("value", s.Rcv(ch))
+ 	})
+ 
+ 	s.Run("fails instead of panicking when channel closes", func(s *BlockingSuite) {
+```
+
+**File**: `common/testx/failpoint/failpointtest/inject_test.go` (modified, +1/-1)
+```diff
+@@ -145,7 +145,7 @@ func (s *injectSuite) TestInject() {
+ 			defer close(done)
+ 			failpointtest.Inject(rec, nil, otherKey)
+ 		}()
+-		<-done
++		s.Rcv(done)
+ 		s.True(rec.failed)
+ 	})
+ 
+```
+
+**File**: `common/testx/failpoint/rule_test.go` (modified, +1/-1)
+```diff
+@@ -1501,7 +1501,7 @@ func (s *rulesSuite) TestConcurrentExecutions() {
+ 		}
+ 	})
+ 	s.Join(&wg)
+-	s.NoError(<-setErr)
++	s.NoError(s.Rcv(setErr))
+ 	s.EqualValues(want, fired.Load())
+ }
+ 
+```
+
+**File**: `common/testx/parallelsuite/suite_test.go` (modified, +2/-2)
+```diff
+@@ -45,11 +45,11 @@ func TestSynctest(t *testing.T) {
+ type isolatedSuite struct{ Suite[*isolatedSuite] }
+ 
+ func (s *isolatedSuite) TestFirst(instances chan<- *isolatedSuite) {
+-	instances <- s
++	s.Snd(instances, s)
+ }
+ 
+ func (s *isolatedSuite) TestSecond(instances chan<- *isolatedSuite) {
+-	instances <- s
++	s.Snd(instances, s)
+ }
+ 
+ func TestRunIsolatesMethods(t *testing.T) {
+```
+
+**File**: `tests/acquire_shard_test.go` (modified, +1/-1)
+```diff
+@@ -231,7 +231,7 @@ func (s *AcquireShardSuite) TestBlockedUpdateShard_AcquiresAfterRelease() {
+ 	// Check the logs written so far, ensuring we cannot yet acquire the shard
+ 	// while UpdateShard has not returned.
+ 	for range len(logs) {
+-		record := <-logs
++		record := s.Rcv(logs)
+ 		s.NotContains(strings.ToLower(record.msg), "acquired shard",
+ 			"shard was acquired while UpdateShard was blocked")
+ 	}
+```
+
+**File**: `tests/activity_api_pause_test.go` (modified, +5/-5)
+```diff
+@@ -213,7 +213,7 @@ func (s *ActivityAPIPauseSuite) TestClient() {
+ 				}, await.Timeout(5*time.Second), await.PollBackoff(500*time.Millisecond))
+ 
+ 				// unblock the activity
+-				activityPausedCn <- struct{}{}
++				s.Snd(activityPausedCn, struct{}{})
+ 				// make sure activity is paused on server and completed on the worker
+ 				s.Await(func(s *ActivityAPIPauseSuite) {
+ 					description, err := env.SdkClient().DescribeWorkflowExecution(ctx, workflowRun.GetID(), workflowRun.GetRunID())
+@@ -343,7 +343,7 @@ func (s *ActivityAPIPauseSuite) TestClient() {
+ 				}, await.Timeout(5*time.Second), await.PollBackoff(500*time.Millisecond))
+ 
+ 				// End the activity
+-				activityPausedCn <- struct{}{}
++				s.Snd(activityPausedCn, struct{}{})
+ 
+ 				s.Await(func(s *ActivityAPIPauseSuite) {
+ 					description, err := env.SdkClient().DescribeWorkflowExecution(ctx, workflowRun.GetID(), workflowRun.GetRunID())
+@@ -651,7 +651,7 @@ func (s *ActivityAPIPauseSuite) TestClient() {
+ 				}, await.Timeout(5*time.Second))
+ 
+ 				// let activity finish
+-				activityCompleteCn <- struct{}{}
++				s.Snd(activityCompleteCn, struct{}{})
+ 
+ 				// wait for workflow to finish
+ 				var out string
+@@ -744,7 +744,7 @@ func (s *ActivityAPIPauseSuite) TestClient() {
+ 				s.ErrorAs(err, &failedPreconditionErr)
+ 
+ 				// unblock the activity
+-				activityPausedCn <- struct{}{}
++				s.Snd(activityPausedCn, struct{}{})
+ 				// make sure activity is paused on server and completed on the worker
+ 				s.Await(func(s *ActivityAPIPauseSuite) {
+ 					description, err := env.SdkClient().DescribeWorkflowExecution(ctx, workflowRun.GetID(), workflowRun.GetRunID())
+@@ -969,7 +969,7 @@ func (s *ActivityAPIPauseSuite) TestClient() {
+ 					s.Equal(int32(1), desc.PendingActivities[0].Attempt)
+ 				}, await.Timeout(5*time.Second))
+ 
+-				activityCompleteCh <- struct{}{}
++				s.Snd(activityCompleteCh, struct{}{})
+ 
+ 				var out string
+ 				err = workflowRun.Get(ctx, &out)
+```
+
+**File**: `tests/activity_api_rules_test.go` (modified, +4/-4)
+```diff
+@@ -288,7 +288,7 @@ func (s *ActivityApiRulesClientTestSuite) TestActivityRulesApi_RetryActivity() {
+ 	err = util.InterruptibleSleep(s.Context(), 4*time.Second)
+ 	s.NoError(err)
+ 
+-	testWorkflow.activityFailedCn <- struct{}{}
++	s.Snd(testWorkflow.activityFailedCn, struct{}{})
+ 
+ 	// check that activity was paused by the rule
+ 	s.EventuallyWithT(func(t *assert.CollectT) {
+@@ -357,7 +357,7 @@ func (s *ActivityApiRulesClientTestSuite) TestActivityRulesApi_RetryActivity() {
+ 	}, 5*time.Second, 200*time.Millisecond)
+ 
+ 	// let activity complete
+-	testWorkflow.activityCompleteCn <- struct{}{}
++	s.Snd(testWorkflow.activityCompleteCn, struct{}{})
+ 
+ 	// wait for workflow to finish
+ 	var out string
+@@ -491,7 +491,7 @@ func (s *ActivityApiRulesClientTestSuite) TestActivityRulesApi_RetryTask() {
+ 	}, 5*time.Second, 200*time.Millisecond)
+ 
+ 	// let activity complete
+-	testRetryTaskWorkflow.activityCompleteCn <- struct{}{}
++	s.Snd(testRetryTaskWorkflow.activityCompleteCn, struct{}{})
+ 	// wait for workflow to finish
+ 	var out string
+ 	err = workflowRun.Get(s.Context(), &out)
+@@ -613,7 +613,7 @@ func (s *ActivityApiRulesClientTestSuite) TestActivityRulesApi_PrePause() {
+ 	}, 5*time.Second, 200*time.Millisecond)
+ 
+ 	// 11. Let activity complete
+-	testRetryTaskWorkflow.activityCompleteCn <- struct{}{}
++	s.Snd(testRetryTaskWorkflow.activityCompleteCn, struct{}{})
+ 
+ 	// 12. Wait for workflow to finish
+ 	var out string
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #13926** (2026-12-14): [v1.33.x] Revert "Enable CHASM (V2) schedule creation by default" (#13923) (@davidporter-id-au)
-- **PR #13924** (closed): fix: reset backfill backoff after a batch makes progress (@jialunwa)
-- **PR #13923** (2026-12-14): [v1.33.x] Enable CHASM (V2) schedule creation by default (#13253, #13886) (@davidporter-id-au)
-- **PR #13921** (2026-12-14): [v1.33.x] Change default value of system.visibilityAllowList to false (#13914) (@chanric)
-- **PR #13920** (2026-12-14): 1.34.0: Prepare release branch (@temporal-cicd[bot])
-- **PR #13915** (closed): visibility: Break List ties on RunId in the default ES sort (@lmarburger)
+- **PR #13969** (closed): Add a Panic action and the declared-key catalog to failpoints (@stephanos)
+- **PR #13965** (closed): Add gates and a Panic action to failpoints (@stephanos)
+- **PR #13956** (2026-12-15): [cloud 3.169] Start V1's pending due action immediately after migration to CHASM (#13425) (@davidporter-id-au)
+- **PR #13940** (2026-12-15): 1.34.0: Prepare release branch (@temporal-cicd[bot])
+- **PR #13936** (2026-12-15): Update test shard salt (@temporal-cicd[bot])
+- **PR #13933** (closed): Address the review findings of the failpoint stack (@stephanos)
 
 ---
 
@@ -2684,37 +3451,34 @@ registration prerequisites.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Preventing writes after graceful failover for non-buffered events
+## X. parallelsuitelint: flag bare channel operations in suite tests
 
 **RULE**:
-When implementing operations in `service/history/workflow/mutable_state_impl.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in temporalio/temporal. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `common/testx/parallelsuitelint/analyzer.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in temporalio/temporal. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `94484641`: Preventing writes after graceful failover for non-buffered events. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `b2f02768`: parallelsuitelint: flag bare channel operations in suite tests. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `service/history/workflow/mutable_state_impl.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `common/testx/parallelsuitelint/analyzer.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	// 1. active -> passive => fail workflow task & flush buffer using last write version, only if there are buffered events
-	// handle case 1 without buffered events: nothing to flush, so don't write as active after losing active.
-	// The write would land on a branch that loses to the new active, which fails the task itself (case 3).
-	if lastWriteCluster == currentCluster && currentVersionCluster != currentCluster && !ms.HasBufferedEvents() {
-		return false, nil
-	}
-
+// It also checks suite naming, direct assertions, blocking channel operations and suite-based test entrypoints.
+		Doc:       "check parallelsuite ownership, naming, assertions, blocking channel operations and test entrypoints",
+			checkSuiteChannels(pass)
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	// 1. active -> passive => fail workflow task & flush buffer using last write version
+// It also checks suite naming, direct assertions and suite-based test entrypoints.
+		Doc:       "check parallelsuite ownership, naming, assertions and test entrypoints",
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `94484641` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `b2f02768` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

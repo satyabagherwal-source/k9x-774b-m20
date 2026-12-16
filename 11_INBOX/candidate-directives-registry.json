@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-16T09:51:42.861Z",
+  "last_updated": "2026-12-16T10:22:46.121Z",
   "directives": [
     {
       "id": "CD-001",
@@ -155917,6 +155917,83 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-16",
       "domain_letter": "G"
+    },
+    {
+      "id": "CD-23SU",
+      "directive_title": "flag bare channel operations in suite tests",
+      "source_repo": "temporalio/temporal",
+      "source_commit": "6ceffa18",
+      "staged_file": "11_INBOX/candidate-directives/CD-23SU-flag-bare-channel-operations-in-suite-tests.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-16",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-26KE",
+      "directive_title": "Empirical Invariant Guard in index.html",
+      "source_repo": "rqlite/rqlite",
+      "source_commit": "c41f4817",
+      "staged_file": "11_INBOX/candidate-directives/CD-26KE-empirical-invariant-guard-in-index-html.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: PROMPT_INJECTION_DETECTED: Adversarial prompt injection pattern detected: \"<script src=\"/console/static/js/core.js\">\"",
+      "date_staged": "2026-12-16",
+      "domain_letter": "D"
+    },
+    {
+      "id": "CD-4Y67",
+      "directive_title": "honor pg_isready in the readiness probe",
+      "source_repo": "cachix/devenv",
+      "source_commit": "e3f2634a",
+      "staged_file": "11_INBOX/candidate-directives/CD-4Y67-honor-pg_isready-in-the-readiness-probe.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-16",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-EXV3",
+      "directive_title": "Untrusted SVG Media Containment",
+      "source_repo": "pierridotite-mobile-agent-testers-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-EXV3-untrusted-svg-media-containment.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records; PROMPT_INJECTION_DETECTED: Adversarial prompt injection pattern detected: \"<iframe>\"",
+      "date_staged": "2026-12-16",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-DX72",
+      "directive_title": "Untrusted SVG Media Containment",
+      "source_repo": "pierridotite/mobile-agent-testers",
+      "source_commit": "9c921cbf",
+      "staged_file": "11_INBOX/candidate-directives/CD-DX72-untrusted-svg-media-containment.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: PROMPT_INJECTION_DETECTED: Adversarial prompt injection pattern detected: \"<iframe>\"",
+      "date_staged": "2026-12-16",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-EXV4",
+      "directive_title": "Asymmetric Text Deletion Normalization",
+      "source_repo": "pierridotite-mobile-agent-testers-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-EXV4-asymmetric-text-deletion-normalization.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-16",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-E2EO",
+      "directive_title": "postgres): honor pg_isready in the readiness probe",
+      "source_repo": "cachix-devenv-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-E2EO-postgres-honor-pg_isready-in-the-readiness-probe.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-16",
+      "domain_letter": "K"
     }
   ]
 }

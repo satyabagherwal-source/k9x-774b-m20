@@ -19414,3 +19414,9 @@ Every entry in this ledger must capture:
 | `learn-huggingface-ista-daslab-deepseek-v4-1-flash-1017-gsq-rco-gguf` | `https://huggingface.co/ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-GGUF` | `hf-ista-da` | Multi-dimensional audit evidence | 2026-12-16T09:50:18.552Z |
 | `learn-huggingface-fishaudio-realtime1-mini-thinker` | `https://huggingface.co/fishaudio/realtime1-mini-thinker` | `hf-fishaud` | Multi-dimensional audit evidence | 2026-12-16T09:51:02.302Z |
 | `learn-dom-h-58865099` | `project://hf-fishaudio-realtime1-mini-thinker` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-fishaudio-realtime1-mini-thinker-learnings.md` | 2026-12-16T09:51:37.780Z |
+| `learn-huggingface-comfy-org-fibo-2-0` | `https://huggingface.co/Comfy-Org/Fibo-2.0` | `hf-comfy-o` | Multi-dimensional audit evidence | 2026-12-16T10:12:41.382Z |
+| `learn-github-temporalio-temporal` | `https://github.com/temporalio/temporal` | `6ceffa18` | Multi-dimensional audit evidence | 2026-12-16T10:12:45.917Z |
+| `learn-github-rqlite-rqlite` | `https://github.com/rqlite/rqlite` | `c41f4817` | Multi-dimensional audit evidence | 2026-12-16T10:12:49.390Z |
+| `learn-github-cachix-devenv` | `https://github.com/cachix/devenv` | `e3f2634a` | Multi-dimensional audit evidence | 2026-12-16T10:14:58.589Z |
+| `learn-github-pierridotite-mobile-agent-testers` | `https://github.com/pierridotite/mobile-agent-testers` | `9c921cbf` | Multi-dimensional audit evidence | 2026-12-16T10:21:57.121Z |
+| `learn-dom-h-69dffd81` | `project://pierridotite-mobile-agent-testers` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/pierridotite-mobile-agent-testers-learnings.md` | 2026-12-16T10:22:44.593Z |

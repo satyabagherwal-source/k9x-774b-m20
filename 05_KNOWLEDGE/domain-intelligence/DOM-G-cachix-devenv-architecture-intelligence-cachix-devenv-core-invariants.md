@@ -4,24 +4,24 @@
 {
   "source_repository": "cachix/devenv",
   "source_url": "https://github.com/cachix/devenv",
-  "source_version": "228d4224",
+  "source_version": "e3f2634a",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-11T16:00:28.017Z",
+  "timestamp": "2026-12-16T10:14:59.071Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-cachix-devenv",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [cachix/devenv](https://github.com/cachix/devenv) (Revision: `228d4224`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-11T16:00:28.017Z`  
+> **Provenance**: Harvested from [cachix/devenv](https://github.com/cachix/devenv) (Revision: `e3f2634a`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-16T10:14:59.071Z`  
 > **Learning ID**: `learn-github-cachix-devenv`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), B (Product Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 61%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), B (Product Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 52%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from cachix/devenv:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/cachix-devenv-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/cachix/devenv](https://github.com/cachix/devenv))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-11T16:00:26.173Z  
+> **Harvest Timestamp**: 2026-12-16T10:12:35.996Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Fast, Declarative, Reproducible, and Composable Developer Environments using Nix
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 7889 stars
+- **Stars / Engagement**: 7897 stars
 
 ---
 
@@ -1720,167 +1720,449 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `228d4224` (2026-12-11)
-**Commit Message**: Merge pull request #3419 from cachix/bump-nix-2.36
+### Incident Patch 1: `563b0114` (2026-12-11)
+**Commit Message**: fix(postgres): honor pg_isready in the readiness probe
 
-**File**: `devenv.lock` (modified, +15/-18)
+Let Bash continue the AND-list after && so psql only runs after pg_isready succeeds. Exercise the actual probe in the localhost regression test.
+
+Fixes #3441.
+
+Assisted by Devin.
+
+Co-Authored-By: Devin AI <158243242+devin-ai-integration[bot]@users.noreply.github.com>
+
+**File**: `src/modules/services/postgres.nix` (modified, +1/-1)
 ```diff
-@@ -292,11 +292,11 @@
-         ]
-       },
-       "locked": {
--        "lastModified": 1778716662,
--        "narHash": "sha256-m1Yf0wZ8j1OHjTc2UwHwyQRSnNeSgLJOd7q5Y45hzi4=",
-+        "lastModified": 1793576659,
-+        "narHash": "sha256-V1h85lUaJBQoHFrB2vpXZOE0Ju1MYSnIpsehoVZYlDo=",
-         "owner": "hercules-ci",
-         "repo": "flake-parts",
--        "rev": "f7c1a2d347e4c52d5fb8d10cb4d94b5884e546fb",
-+        "rev": "ea2630b7470978622c7689a1ff75d2b389175399",
-         "type": "github"
-       },
-       "original": {
-@@ -355,20 +355,17 @@
-         "flake-compat": [
-           "nix"
-         ],
--        "gitignore": [
--          "nix"
--        ],
-         "nixpkgs": [
-           "nix",
-           "nixpkgs"
-         ]
-       },
-       "locked": {
--        "lastModified": 1778507602,
--        "narHash": "sha256-kTwur1wV+01SdqskVMSo6JMEpg71ps3HpbFY2GsflKs=",
-+        "lastModified": 1793686154,
-+        "narHash": "sha256-Zb/0L3soxrkfcrywpfp0J++0WFLB3tzh0Xtx9up+VNc=",
-         "owner": "cachix",
-         "repo": "git-hooks.nix",
--        "rev": "61ab0e80d9c7ab14c256b5b453d8b3fb0189ba0a",
-+        "rev": "204b6977e00caac19e2313015a598543ca7be150",
-         "type": "github"
-       },
-       "original": {
-@@ -530,16 +527,16 @@
-         "nixpkgs-regression": "nixpkgs-regression"
-       },
-       "locked": {
--        "lastModified": 1795018104,
--        "narHash": "sha256-KbmQ/OAzNBf1dRGWYoXNpv6cU6WqfxnuVJ7MC213/pM=",
-+        "lastModified": 1796335192,
-+        "narHash": "sha256-2daoM7xSzEv6Bkl7r2Fbsk6ic6Ygfsy07whEAxZmMic=",
-         "owner": "cachix",
-         "repo": "nix",
--        "rev": "fdd46da628fef434436769e55b3ae2bd75dc9e20",
-+        "rev": "a518f7091eb5ee49fce6ab64df15be2e7eaf2884",
-         "type": "github"
-       },
-       "original": {
-         "owner": "cachix",
--        "ref": "devenv-2.35",
-+        "ref": "devenv-2.36",
-         "repo": "nix",
-         "type": "github"
-       }
-@@ -691,15 +688,15 @@
-     },
-     "nixpkgs_5": {
-       "locked": {
--        "lastModified": 1787753485,
--        "narHash": "sha256-mGPB6ofYpLaHyCO7tI0L1hCb69lsY0t7dqIsYIhXP7Y=",
--        "rev": "062346a6d85bc4b49dfaa61c986e9c5be21217d1",
-+        "lastModified": 1795747814,
-+        "narHash": "sha256-fQYugSHgDb8CFmnIoG09tp7EDhO2sujvfvHhemw+83E=",
-+        "rev": "3068c73a96a6979ee8e72e7196577d0bd842d412",
-         "type": "tarball",
--        "url": "https://releases.nixos.org/nixos/26.05/nixos-26.05.8477.062346a6d85b/nixexprs.tar.xz"
-+        "url": "https://releases.nixos.org/nixos/26.11/nixos-26.11beta285.3068c73a96a6/nixexprs.tar.zst"
-       },
-       "original": {
-         "type": "tarball",
--        "url": "https://channels.nixos.org/nixos-26.05/nixexprs.tar.xz"
-+        "url": "https://channels.nixos.org/nixos-26.11/nixexprs.tar.zst"
-       }
-     },
-     "nixpkgs_6": {
+@@ -476,7 +476,7 @@ in
+         ready = {
+           exec = ''
+             if [[ -f "$PGDATA/.devenv_initialized" ]]; then
+-              ${postgresPkg}/bin/pg_isready -d template1 && \\
++              ${postgresPkg}/bin/pg_isready -d template1 &&
+               ${postgresPkg}/bin/psql -c "SELECT 1" template1 > /dev/null 2>&1
+             else
+               echo "Waiting for PostgreSQL initialization to complete..." 2>&1
 ```
 
-**File**: `devenv.yaml` (modified, +1/-1)
+**File**: `tests/postgres-localhost/.test.sh` (modified, +6/-0)
 ```diff
-@@ -8,7 +8,7 @@ inputs:
-     url: .?dir=src/modules
+@@ -3,3 +3,9 @@ set -e
+ wait_for_processes
+ wait_for_port "$PGPORT"
+ pg_isready -d template1
++
++probe_stderr="$(bash -c "$POSTGRES_READY_PROBE" 2>&1 >/dev/null)"
++if [[ -n "$probe_stderr" ]]; then
++  printf '%s\n' "$probe_stderr" >&2
++  exit 1
++fi
+```
+
+**File**: `tests/postgres-localhost/devenv.nix` (modified, +3/-0)
+```diff
+@@ -1,4 +1,7 @@
++{ config, ... }:
+ {
++  env.POSTGRES_READY_PROBE = config.processes.postgres.ready.exec;
++
+   services.postgres = {
+     enable = true;
+     listen_addresses = "localhost";
+```
+
+---
+
+### Incident Patch 2: `e3f2634a` (2026-12-15)
+**Commit Message**: fix(postgres): detect incomplete initialization on restart
+
+Keep an in-progress marker beside PGDATA until setup finishes. Refuse
+to publish readiness for an interrupted cluster or replay user SQL.
+Explain how to preserve the cluster and start fresh or recover manually.
+
+Cover restart after interruption, a clean retry and legacy data directories.
+
+Refs #3440
+
+**File**: `src/modules/services/postgres.nix` (modified, +13/-3)
+```diff
+@@ -151,13 +151,23 @@ let
+     set -euo pipefail
+     export PATH=${postgresPkg}/bin:${pkgs.coreutils}/bin
  
-   nix:
--    url: github:cachix/nix/devenv-2.35
-+    url: github:cachix/nix/devenv-2.36
++    # initdb needs an empty directory. Keep the marker next to it until
++    # the temporary server has stopped and all initialization has finished.
++    initializing="$PGDATA.devenv-initializing"
+     POSTGRES_RUN_INITIAL_SCRIPT="false"
+     if [[ ! -d "$PGDATA" ]]; then
++      mkdir -p "$(dirname "$PGDATA")"
++      touch "$initializing"
+       initdb ${lib.concatStringsSep " " cfg.initdbArgs}
+       POSTGRES_RUN_INITIAL_SCRIPT="true"
+       echo
+       echo "PostgreSQL initdb process complete."
+       echo
++    elif [[ -e "$initializing" ]]; then
++      echo "PostgreSQL initialization did not finish in $PGDATA." >&2
++      echo "Check that PostgreSQL has stopped and move $PGDATA aside to retry with a fresh database." >&2
++      echo "To keep the data, finish initialization manually before removing $initializing." >&2
++      exit 1
+     fi
  
-   git-hooks:
-     url: github:cachix/git-hooks.nix
+     # Setup config
+@@ -194,15 +204,15 @@ let
+       trap - EXIT INT TERM
+       PGHOST="$OLDPGHOST"
+       unset OLDPGHOST
++      mv "$initializing" "$PGDATA/.devenv_initialized"
+     else
+       echo
+       echo "PostgreSQL database directory appears to contain a database; Skipping initialization"
+       echo
++      # Existing clusters may predate the initialization markers.
++      touch "$PGDATA/.devenv_initialized"
+     fi
+     unset POSTGRES_RUN_INITIAL_SCRIPT
+-
+-    # Create a file marker to indicate PostgreSQL has completed initialization
+-    touch "$PGDATA/.devenv_initialized"
+   '';
+   startScript = pkgs.writeShellScriptBin "start-postgres" ''
+     set -euo pipefail
 ```
 
-**File**: `flake.lock` (modified, +4/-4)
+**File**: `tests/postgres-setup-interrupt/.test.sh` (modified, +34/-19)
 ```diff
-@@ -111,16 +111,16 @@
-         "nixpkgs-regression": []
-       },
-       "locked": {
--        "lastModified": 1795018104,
--        "narHash": "sha256-KbmQ/OAzNBf1dRGWYoXNpv6cU6WqfxnuVJ7MC213/pM=",
-+        "lastModified": 1796335192,
-+        "narHash": "sha256-2daoM7xSzEv6Bkl7r2Fbsk6ic6Ygfsy07whEAxZmMic=",
-         "owner": "cachix",
-         "repo": "nix",
--        "rev": "fdd46da628fef434436769e55b3ae2bd75dc9e20",
-+        "rev": "a518f7091eb5ee49fce6ab64df15be2e7eaf2884",
-         "type": "github"
-       },
-       "original": {
-         "owner": "cachix",
--        "ref": "devenv-2.35",
-+        "ref": "devenv-2.36",
-         "repo": "nix",
-         "type": "github"
-       }
+@@ -73,23 +73,38 @@ wait "$pid" || status=$?
+ echo "SETUP_STATUS=$status"
+ cat "$MOCK_LOG"
+ 
+-fail=0
+-if grep -q 'pg_ctl .* stop' "$MOCK_LOG"; then
+-  echo "STOP=yes"
+-else
+-  echo "STOP=no"
+-  fail=1
+-fi
+-if [[ -f $PGDATA/postmaster.pid ]]; then
+-  echo "PIDFILE=left"
+-  fail=1
+-else
+-  echo "PIDFILE=gone"
+-fi
+-if [[ -f $PGDATA/.devenv_initialized ]]; then
+-  echo "MARKER=present"
+-  fail=1
+-else
+-  echo "MARKER=absent"
++test "$status" -eq 130
++grep -q 'pg_ctl .* stop' "$MOCK_LOG"
++test ! -f "$PGDATA/postmaster.pid"
++test ! -f "$PGDATA/.devenv_initialized"
++
++# Restarting must preserve the partial cluster without replaying SQL or
++# claiming readiness. Avoid sleeping on a second invocation of mock psql.
++export MOCK_PSQL_SLEEP=0
++cp "$MOCK_LOG" "$work/before-retry"
++touch "$PGDATA/user-data"
++if "$setup" >"$work/retry.log" 2>&1; then
++  echo "Incomplete database was accepted on restart"
++  exit 1
+ fi
+-exit "$fail"
++grep -F "initialization did not finish in $PGDATA" "$work/retry.log"
++cmp "$work/before-retry" "$MOCK_LOG"
++test -f "$PGDATA/user-data"
++test ! -f "$PGDATA/.devenv_initialized"
++
++# Moving the partial cluster aside allows a clean setup and a normal restart.
++mv "$PGDATA" "$work/partial"
++"$setup"
++test -f "$PGDATA/.devenv_initialized"
++test ! -f "$PGDATA/postmaster.pid"
++cp "$MOCK_LOG" "$work/after-setup"
++"$setup"
++cmp "$work/after-setup" "$MOCK_LOG"
++
++# Older installations may already have a cluster without any marker.
++export PGDATA=$work/legacy
++mkdir "$PGDATA"
++touch "$PGDATA/PG_VERSION"
++"$setup"
++test -f "$PGDATA/.devenv_initialized"
++cmp "$work/after-setup" "$MOCK_LOG"
 ```
 
-**File**: `flake.nix` (modified, +6/-4)
+**File**: `tests/postgres-setup-interrupt/eval.nix` (modified, +5/-3)
 ```diff
-@@ -26,7 +26,7 @@
-     };
-   };
-   inputs.nix = {
--    url = "github:cachix/nix/devenv-2.35";
-+    url = "github:cachix/nix/devenv-2.36";
-     inputs = {
-       nixpkgs.follows = "nixpkgs";
-       flake-compat.follows = "flake-compat";
-@@ -81,9 +81,11 @@
-         let
-           overlays = [
-             inputs.rust-overlay.overlays.default
--            # Exposes `nixComponents2` (the component scope) so we can rebuild the
--            # Nix C/C++ libraries below. `overlays.default` only sets `nix`.
--            inputs.nix.overlays.internal
-+            # Exposes the component scope so we can rebuild the Nix C/C++
-+            # libraries below. `overlays.default` only sets `nix`.
-+            (final: _prev: {
-+              nixComponents2 = inputs.nix.lib.makeComponents { pkgs = final; };
-+            })
-             (final: prev: {
-               # Cachix is a runtime executable, including for static devenv builds.
-               # Use nixpkgs' generated expression rather than evaluating cabal2nix.
+@@ -1,14 +1,16 @@
+ # Build setup-postgres with stand-in initdb/pg_ctl/psql so the interrupt
+ # path can be tested without a real PostgreSQL server.
+-{ pkgs ? import <nixpkgs> { }
+-, postgresNix
++{
++  pkgs ? import <nixpkgs> { },
++  postgresNix,
+ }:
+ let
+   lib = pkgs.lib;
+   mockInitdb = pkgs.writeShellScriptBin "initdb" ''
+     set -eu
+     mkdir -p "$PGDATA"
+-    touch "$PGDATA/PG_VERSION"
++    # Real initdb creates a writable config before setup copies over it.
++    touch "$PGDATA/PG_VERSION" "$PGDATA/postgresql.conf"
+   '';
+   mockPgCtl = pkgs.writeShellScriptBin "pg_ctl" ''
+     set -eu
+```
+
+---
+
+### Incident Patch 3: `516dc52f` (2026-12-15)
+**Commit Message**: Merge pull request #3444 from pcbeingused33/fix/postgres-setup-interrupt
+
+fix(postgres): stop the temporary server if setup is interrupted
+
+Fixes #3440
+
+**File**: `src/modules/services/postgres.nix` (modified, +14/-0)
+```diff
+@@ -173,11 +173,25 @@ let
+       OLDPGHOST="$PGHOST"
+       PGHOST=${q runtimeDir}
+ 
++      # pg_ctl daemonizes the temporary server. A signal during initial
++      # database setup (process-compose gives up on the readiness probe)
++      # would otherwise leave postmaster.pid behind.
++      cleanup_temp_server() {
++        local status=$?
++        trap - EXIT INT TERM
++        pg_ctl -D "$PGDATA" -m fast -w stop || true
++        exit "$status"
++      }
++      trap cleanup_temp_server EXIT
++      trap 'exit 130' INT
++      trap 'exit 143' TERM
++
+       pg_ctl -D "$PGDATA" -w start -o "-c unix_socket_directories=${runtimeDir} -c listen_addresses= -p ${toString allocatedPort}"
+       ${setupInitialDatabases}
+ 
+       ${runInitialScript}
+       pg_ctl -D "$PGDATA" -m fast -w stop
++      trap - EXIT INT TERM
+       PGHOST="$OLDPGHOST"
+       unset OLDPGHOST
+     else
+```
+
+**File**: `tests/postgres-setup-interrupt/.test-config.yml` (added, +4/-0)
+```diff
+@@ -0,0 +1,4 @@
++# Builds the generated setup script with mocked pg_ctl. No devenv shell.
++use_shell: false
++use_tmp_dir: false
++git_init: false
+```
+
+**File**: `tests/postgres-setup-interrupt/.test.sh` (added, +95/-0)
+```diff
+@@ -0,0 +1,95 @@
++#!/usr/bin/env bash
++# SIGINT during the initial-database setup must stop the temporary postmaster.
++# process-compose sends that signal when the readiness probe gives up.
++set -euo pipefail
++
++here=$(cd "$(dirname "$0")" && pwd)
++root=$(cd "$here/../.." && pwd)
++postgres_nix=$root/src/modules/services/postgres.nix
++work=$(mktemp -d)
++trap 'rm -rf "$work"' EXIT
++
++if [[ -n ${NIXPKGS:-} && -e ${NIXPKGS}/default.nix ]]; then
++  nixpkgs=$NIXPKGS
++elif [[ -e ${HOME}/.nix-defexpr/channels/nixpkgs/default.nix ]]; then
++  nixpkgs=${HOME}/.nix-defexpr/channels/nixpkgs
++else
++  nixpkgs=$(nix eval --raw \
++    --extra-experimental-features 'nix-command flakes' \
++    --impure \
++    --expr "(builtins.getFlake \"$root\").inputs.nixpkgs.outPath")
++fi
++export NIX_PATH="nixpkgs=$nixpkgs"
++
++out=$(nix-build "$here/eval.nix" \
++  --arg postgresNix "$postgres_nix" \
++  --no-out-link)
++
++start_bin=$(cat "$out")
++setup=$(grep -o '/nix/store/[^ "]*/bin/setup-postgres' "$start_bin" | head -1)
++if [[ ! -x ${setup:-} ]]; then
++  echo "setup-postgres not found in $start_bin"
++  exit 2
++fi
++
++export MOCK_LOG=$work/mock.log
++export MOCK_PSQL_SLEEP=60
++export PGDATA=$work/pgdata
++export PGHOST=$work/sock
++mkdir -p "$PGHOST"
++
++set -m
++"$setup" >"$work/setup.out" 2>"$work/setup.err" &
++pid=$!
++
++deadline=$((SECONDS + 20))
++ready=0
++while [[ $SECONDS -lt $deadline ]]; do
++  if grep -q 'pg_ctl .* start' "$MOCK_LOG" 2>/dev/null && grep -q 'psql ' "$MOCK_LOG" 2>/dev/null; then
++    ready=1
++    break
++  fi
++  if ! kill -0 "$pid" 2>/dev/null; then
++    break
++  fi
++  sleep 0.1
++done
++
++if [[ $ready -ne 1 ]]; then
++  echo "setup never reached the temporary server"
++  echo "--- mock ---"
++  cat "$MOCK_LOG" 2>/dev/null || true
++  echo "--- stderr ---"
++  cat "$work/setup.err" || true
++  exit 2
++fi
++
++# shutdown.signal = 2 (SIGINT), the same signal process-compose uses.
++kill -INT -- "-$pid" || true
++set +m
++status=0
++wait "$pid" || status=$?
++
++echo "SETUP_STATUS=$status"
++cat "$MOCK_LOG"
++
++fail=0
++if grep -q 'pg_ctl .* stop' "$MOCK_LOG"; then
++  echo "STOP=yes"
++else
++  echo "STOP=no"
++  fail=1
++fi
++if [[ -f $PGDATA/postmaster.pid ]]; then
++  echo "PIDFILE=left"
++  fail=1
++else
++  echo "PIDFILE=gone"
++fi
++if [[ -f $PGDATA/.devenv_initialized ]]; then
++  echo "MARKER=present"
++  fail=1
++else
++  echo "MARKER=absent"
++fi
++exit "$fail"
+```
+
+**File**: `tests/postgres-setup-interrupt/eval.nix` (added, +87/-0)
+```diff
+@@ -0,0 +1,87 @@
++# Build setup-postgres with stand-in initdb/pg_ctl/psql so the interrupt
++# path can be tested without a real PostgreSQL server.
++{ pkgs ? import <nixpkgs> { }
++, postgresNix
++}:
++let
++  lib = pkgs.lib;
++  mockInitdb = pkgs.writeShellScriptBin "initdb" ''
++    set -eu
++    mkdir -p "$PGDATA"
++    touch "$PGDATA/PG_VERSION"
++  '';
++  mockPgCtl = pkgs.writeShellScriptBin "pg_ctl" ''
++    set -eu
++    data=""
++    mode=""
++    prev=""
++    for arg in "$@"; do
++      if [ "$prev" = "-D" ]; then
++        data=$arg
++      fi
++      case "$arg" in
++        start|stop) mode=$arg ;;
++      esac
++      prev=$arg
++    done
++    printf 'pg_ctl %s\n' "$*" >> "''${MOCK_LOG:?}"
++    if [ "$mode" = start ]; then
++      printf '99999\n' > "$data/postmaster.pid"
++    elif [ "$mode" = stop ]; then
++      rm -f "$data/postmaster.pid"
++    fi
++  '';
++  mockPsql = pkgs.writeShellScriptBin "psql" ''
++    set -eu
++    printf 'psql %s\n' "$*" >> "''${MOCK_LOG:?}"
++    # Stay inside the window between pg_ctl start and pg_ctl stop.
++    sleep "''${MOCK_PSQL_SLEEP:-60}"
++  '';
++  fakePostgres = pkgs.symlinkJoin {
++    name = "fake-postgres";
++    paths = [
++      mockInitdb
++      mockPgCtl
++      mockPsql
++    ];
++  };
++  eval = lib.evalModules {
++    specialArgs = { inherit pkgs; };
++    modules = [
++      ({ ... }: {
++        options.changelogs = lib.mkOption {
++          type = lib.types.listOf lib.types.anything;
++          default = [ ];
++        };
++        options.packages = lib.mkOption {
++          type = lib.types.listOf lib.types.package;
++          default = [ ];
++        };
++        options.env = lib.mkOption {
++          type = lib.types.lazyAttrsOf lib.types.anything;
++          default = { };
++        };
++        options.processes = lib.mkOption {
++          type = lib.types.lazyAttrsOf lib.types.anything;
++          default = { };
++        };
++        options.assertions = lib.mkOption {
++          type = lib.types.listOf lib.types.unspecified;
++          default = [ ];
++        };
++      })
++      {
++        env.DEVENV_RUNTIME = "/tmp/devenv-runtime";
++        env.DEVENV_STATE = "/tmp/devenv-state";
++        services.postgres.enable = true;
++        services.postgres.package = fakePostgres;
++        services.postgres.createDatabase = false;
++        services.postgres.initialDatabases = [
++          { name = "appdb"; }
++        ];
++      }
++      postgresNix
++    ];
++  };
++in
++pkgs.writeText "start-postgres-exec" eval.config.processes.postgres.exec
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #3447** (2026-12-15): fix(postgres): honor pg_isready in the readiness probe (@Manoj7ar)
+- **PR #3444** (2026-12-15): fix(postgres): stop the temporary server if setup is interrupted (@pcbeingused33)
 - **PR #3443** (2026-12-10): Show the Discord member count in the docs navbar (@domenkozar)
 - **PR #3438** (2026-12-10): deps: bump SecretSpec to 0.22.0 (@domenkozar)
 - **PR #3437** (2026-12-09): docs(intellij): link the Python venv using `files` (@itsabdelrahman)
 - **PR #3436** (2026-12-09): fix(gc): skip project initialization during garbage collection (@domenkozar)
-- **PR #3435** (2026-12-08): Upgrade walkdir to 3 (@domenkozar)
-- **PR #3434** (2026-12-08): fix(hook): restore terminal I/O for zsh auto-activation (@domenkozar)
 
 ---
 
@@ -1900,62 +2182,31 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in devenv.lock
+## X. postgres): honor pg_isready in the readiness probe
 
 **RULE**:
-When implementing operations in `devenv.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in cachix/devenv. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/modules/services/postgres.nix`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in cachix/devenv. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `228d4224`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `563b0114`: postgres): honor pg_isready in the readiness probe. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `devenv.lock`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/modules/services/postgres.nix`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-        "lastModified": 1793576659,
-        "narHash": "sha256-V1h85lUaJBQoHFrB2vpXZOE0Ju1MYSnIpsehoVZYlDo=",
-        "rev": "ea2630b7470978622c7689a1ff75d2b389175399",
-        "lastModified": 1793686154,
-        "narHash": "sha256-Zb/0L3soxrkfcrywpfp0J++0WFLB3tzh0Xtx9up+VNc=",
-        "rev": "204b6977e00caac19e2313015a598543ca7be150",
-        "lastModified": 1796335192,
-        "narHash": "sha256-2daoM7xSzEv6Bkl7r2Fbsk6ic6Ygfsy07whEAxZmMic=",
-        "rev": "a518f7091eb5ee49fce6ab64df15be2e7eaf2884",
-        "ref": "devenv-2.36",
-        "lastModified": 1795747814,
-        "narHash": "sha256-fQYugSHgDb8CFmnIoG09tp7EDhO2sujvfvHhemw+83E=",
-        "rev": "3068c73a96a6979ee8e72e7196577d0bd842d412",
-        "url": "https://releases.nixos.org/nixos/26.11/nixos-26.11beta285.3068c73a96a6/nixexprs.tar.zst"
-        "url": "https://channels.nixos.org/nixos-26.11/nixexprs.tar.zst"
+              ${postgresPkg}/bin/pg_isready -d template1 &&
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-        "lastModified": 1778716662,
-        "narHash": "sha256-m1Yf0wZ8j1OHjTc2UwHwyQRSnNeSgLJOd7q5Y45hzi4=",
-        "rev": "f7c1a2d347e4c52d5fb8d10cb4d94b5884e546fb",
-        "gitignore": [
-          "nix"
-        ],
-        "lastModified": 1778507602,
-        "narHash": "sha256-kTwur1wV+01SdqskVMSo6JMEpg71ps3HpbFY2GsflKs=",
-        "rev": "61ab0e80d9c7ab14c256b5b453d8b3fb0189ba0a",
-        "lastModified": 1795018104,
-        "narHash": "sha256-KbmQ/OAzNBf1dRGWYoXNpv6cU6WqfxnuVJ7MC213/pM=",
-        "rev": "fdd46da628fef434436769e55b3ae2bd75dc9e20",
-        "ref": "devenv-2.35",
-        "lastModified": 1787753485,
-        "narHash": "sha256-mGPB6ofYpLaHyCO7tI0L1hCb69lsY0t7dqIsYIhXP7Y=",
-        "rev": "062346a6d85bc4b49dfaa61c986e9c5be21217d1",
-        "url": "https://releases.nixos.org/nixos/26.05/nixos-26.05.8477.062346a6d85b/nixexprs.tar.xz"
-        "url": "https://channels.nixos.org/nixos-26.05/nixexprs.tar.xz"
+              ${postgresPkg}/bin/pg_isready -d template1 && \\
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `228d4224` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `563b0114` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

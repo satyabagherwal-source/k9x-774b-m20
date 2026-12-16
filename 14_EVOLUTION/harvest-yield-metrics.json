@@ -1,45 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-16T09:51:02.309Z",
-  "total_cycles_completed": 18243,
-  "total_learnings_persisted": 18243,
-  "total_rules_promoted": 15569,
+  "last_updated": "2026-12-16T10:21:57.239Z",
+  "total_cycles_completed": 18248,
+  "total_learnings_persisted": 18248,
+  "total_rules_promoted": 15575,
   "history": [
-    {
-      "timestamp": "2026-12-15T16:36:14.274Z",
-      "repository": "aleo-labs-protocol/snarkOS",
-      "learningId": "learn-github-aleo-labs-protocol-snarkos",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-15T16:36:18.044Z",
-      "repository": "milvus-io/milvus",
-      "learningId": "learn-github-milvus-io-milvus",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-15T16:53:55.283Z",
-      "repository": "alexellis/k3sup",
-      "learningId": "learn-github-alexellis-k3sup",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-15T17:14:53.980Z",
-      "repository": "authzed/spicedb",
-      "learningId": "learn-github-authzed-spicedb",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-15T17:14:57.967Z",
-      "repository": "VectifyAI/PageIndex",
-      "learningId": "learn-github-vectifyai-pageindex",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-15T17:19:06.735Z",
       "repository": "aio-libs/aiohttp",
@@ -1403,6 +1368,41 @@
       "repository": "fishaudio/realtime1-mini-thinker",
       "learningId": "learn-huggingface-fishaudio-realtime1-mini-thinker",
       "promotedRulesCount": 2,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-16T10:12:41.390Z",
+      "repository": "Comfy-Org/Fibo-2.0",
+      "learningId": "learn-huggingface-comfy-org-fibo-2-0",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-16T10:12:45.926Z",
+      "repository": "temporalio/temporal",
+      "learningId": "learn-github-temporalio-temporal",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-16T10:12:49.510Z",
+      "repository": "rqlite/rqlite",
+      "learningId": "learn-github-rqlite-rqlite",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-16T10:14:58.596Z",
+      "repository": "cachix/devenv",
+      "learningId": "learn-github-cachix-devenv",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-16T10:21:57.239Z",
+      "repository": "pierridotite/mobile-agent-testers",
+      "learningId": "learn-github-pierridotite-mobile-agent-testers",
+      "promotedRulesCount": 3,
       "status": "PROMOTED"
     }
   ]

@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-16T09:51:37.774Z",
+  "updated_at": "2026-12-16T10:22:44.587Z",
   "statistics": {
-    "total_nodes": 1018,
+    "total_nodes": 1019,
     "total_edges": 362,
     "domain_distribution": {
       "D": 510,
       "M": 1,
-      "H": 261,
+      "H": 262,
       "J": 31,
       "K": 87,
       "L": 27,
@@ -22686,6 +22686,28 @@
       ],
       "created_at": "2026-12-16T09:51:37.774Z",
       "updated_at": "2026-12-16T09:51:37.774Z"
+    },
+    "DOM-H-69DFFD81": {
+      "id": "DOM-H-69DFFD81",
+      "domain": "H",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Billion Laughs XML Entity Expansion DoS (BUG-SEC-01)",
+      "summary": "Reliance on standard Python library `xml.etree.ElementTree.fromstring()` on unverified local cache files (`NN.xml`) without verifying or str -> Standard XML libraries across dynamic runtimes are unsafe by default against DTD attacks. Strip declarations at the binary barrier before ha",
+      "confidence": 0.75,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://pierridotite-mobile-agent-testers/pierridotite-mobile-agent-testers-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-16T10:22:06.526Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (pierridotite-mobile-agent-testers)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "H",
+        "Technical Construction Intelligence"
+      ],
+      "created_at": "2026-12-16T10:22:44.587Z",
+      "updated_at": "2026-12-16T10:22:44.587Z"
     }
   },
   "edges": [

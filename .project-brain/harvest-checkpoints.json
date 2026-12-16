@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-16T09:51:02.313Z",
+  "last_updated": "2026-12-16T10:21:57.244Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -4311,14 +4311,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-cachix-devenv",
-      "content_hash": "911aeba454c55595339f7d86ba11bee145be6d6c522e157f4b1150a3186b1bf5",
-      "verified_at": "2026-12-11T16:00:27.697Z",
+      "content_hash": "e1a29270c81420987b2735014fc4126fc022f4f05a03b8c5c61579eb01e3b8f7",
+      "verified_at": "2026-12-16T10:14:58.601Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-11T16:00:27.697Z"
+      "last_updated": "2026-12-16T10:14:58.601Z"
     },
     "pubkey/rxdb": {
       "repository": "pubkey/rxdb",
@@ -7491,14 +7491,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-rqlite-rqlite",
-      "content_hash": "78694f082703e3fbad88531221f242d015afdf242727ca22a545e0f04b055ac2",
-      "verified_at": "2026-12-15T04:29:31.137Z",
+      "content_hash": "6157992e66c79b91083b49f51da67480b7930687d94c8ab629843bedb29a0579",
+      "verified_at": "2026-12-16T10:12:49.514Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-15T04:29:31.137Z"
+      "last_updated": "2026-12-16T10:12:49.514Z"
     },
     "arco-design/arco-design": {
       "repository": "arco-design/arco-design",
@@ -9786,14 +9786,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-temporalio-temporal",
-      "content_hash": "0cfaff506db5570de82f5e8d23fb7cff36d7f9136cc40b5926fcc655a56ebf2e",
-      "verified_at": "2026-12-15T06:48:01.709Z",
+      "content_hash": "e0ed9b5b6bc12908710c8b0406ce77ae895024bcbb3e1b548ef0b059f03022b5",
+      "verified_at": "2026-12-16T10:12:45.930Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-15T06:48:01.709Z"
+      "last_updated": "2026-12-16T10:12:45.930Z"
     },
     "Mintplex-Labs/anything-llm": {
       "repository": "Mintplex-Labs/anything-llm",
@@ -15951,14 +15951,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-comfy-org-fibo-2-0",
-      "content_hash": "16a126220ba3fb63ef3997595825c66b885142728d0a557294ea6a6cdbe42fe4",
-      "verified_at": "2026-12-08T06:30:42.390Z",
+      "content_hash": "992c7b852e62846b7b2f8370da24521a245b00645eb0e9edb72dc2bde02fb928",
+      "verified_at": "2026-12-16T10:12:41.394Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T06:30:42.390Z"
+      "last_updated": "2026-12-16T10:12:41.394Z"
     },
     "ornith-ai/Ornith-1.5-122B": {
       "repository": "ornith-ai/Ornith-1.5-122B",
@@ -22296,14 +22296,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-pierridotite-mobile-agent-testers",
-      "content_hash": "52b9b8266e76eaeb62a9539a357d0d5936d04af00e5bbbe2620015d44ffc44c3",
-      "verified_at": "2026-12-12T06:43:57.609Z",
+      "content_hash": "cd9253964105dd3ba2e4c95d38ac16e6f22c4342cda67bc89a6f58538ba72a23",
+      "verified_at": "2026-12-16T10:21:57.243Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-12T06:43:57.609Z"
+      "last_updated": "2026-12-16T10:21:57.243Z"
     },
     "kuratlielia/uiarc": {
       "repository": "kuratlielia/uiarc",

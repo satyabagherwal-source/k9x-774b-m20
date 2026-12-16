@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-16T09:51:43.219Z",
-  "total_records": 4202,
+  "last_updated": "2026-12-16T10:22:46.558Z",
+  "total_records": 4204,
   "domains": {
     "A": {
       "total": 45,
@@ -2375,7 +2375,7 @@
       ]
     },
     "H": {
-      "total": 1124,
+      "total": 1125,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -3500,7 +3500,8 @@
         "domain_intelligence-technical-construction-intelligence-fishaudio-realtime1-mini-thinker-core-invari",
         "DOM-H-58865099",
         "domain_intelligence-technical-construction-intelligence-hf-fishaudio-realtime1-mini-thinker-learning",
-        "domain_intelligence-technical-construction-intelligence-hf-ista-daslab-deepseek-v4-1-flash-1017-gsq-"
+        "domain_intelligence-technical-construction-intelligence-hf-ista-daslab-deepseek-v4-1-flash-1017-gsq-",
+        "DOM-H-69DFFD81"
       ]
     },
     "I": {
@@ -3848,7 +3849,7 @@
       ]
     },
     "K": {
-      "total": 338,
+      "total": 339,
       "record_ids": [
         "DOM-K-353B93D6",
         "DOM-K-76C43650",
@@ -4187,7 +4188,8 @@
         "domain_intelligence-quality-verification-intelligence-aquasecurity-trivy-learnings-core-invariants",
         "domain_intelligence-quality-verification-intelligence-tuist-tuist-core-invariants",
         "domain_intelligence-quality-verification-intelligence-tuist-tuist-learnings-core-invariants",
-        "domain_intelligence-quality-verification-intelligence-checkmarx-kics-core-invariants"
+        "domain_intelligence-quality-verification-intelligence-checkmarx-kics-core-invariants",
+        "domain_intelligence-quality-verification-intelligence-temporalio-temporal-core-invariants"
       ]
     },
     "L": {
@@ -18079,8 +18081,8 @@
       "title": "Architecture Intelligence: rqlite/rqlite Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-rqlite-rqlite-architecture-intelligence-rqlite-rqlite-core-invariants.md",
       "repository": "rqlite/rqlite",
-      "content_hash": "ef0f056c6e5e1e20220b9d23e1b21f05fcb772c226ee94452e4c146bce715709",
-      "created_at": "2026-12-15T04:29:32.029Z"
+      "content_hash": "33fe336acd6666a64c56f40ebdc4399f5f5655cd6e4ec6be15a39d7987fc0067",
+      "created_at": "2026-12-16T10:12:50.408Z"
     },
     "domain_intelligence-research-knowledge-intelligence-higurashi-ai-haru-4b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-higurashi-ai-haru-4b-core-invariants",
@@ -20852,8 +20854,8 @@
       "title": "Architecture Intelligence: cachix/devenv Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-cachix-devenv-architecture-intelligence-cachix-devenv-core-invariants.md",
       "repository": "cachix/devenv",
-      "content_hash": "3ffaa0ccec19080f24533f91fd106d1c94215d9fe4a5c0329b639e4c4f7579e5",
-      "created_at": "2026-12-11T16:00:28.294Z"
+      "content_hash": "a7e5740a151851c92923ad328211d82fbc9893b6589038cb5b87c1260634e82f",
+      "created_at": "2026-12-16T10:14:59.468Z"
     },
     "domain_intelligence-technical-construction-intelligence-necolas-react-native-web-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-necolas-react-native-web-core-invariants",
@@ -20870,8 +20872,8 @@
       "title": "Architecture Intelligence: cachix-devenv-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-cachix-devenv-learnings-architecture-intelligence-cachix-devenv-learnings-core-i.md",
       "repository": "cachix-devenv-learnings",
-      "content_hash": "14fd0e53f5cf8fc790e2af69545aaf91caf7b4eb78d5b9d58a3967bd823a4ee9",
-      "created_at": "2026-12-11T16:00:37.412Z"
+      "content_hash": "211c3aba5ba94193a8e22b2c9ea238bb46aafb5a5a127b18b7d2ad874a12cd6a",
+      "created_at": "2026-12-16T10:22:04.857Z"
     },
     "DOM-D-B43360BC": {
       "record_id": "DOM-D-B43360BC",
@@ -30431,8 +30433,8 @@
       "title": "Research & Knowledge Intelligence: Comfy-Org/Fibo-2.0 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-comfy-org-fibo-2-0-research-knowledge-intelligence-comfy-org-fibo-2-0-core-in.md",
       "repository": "Comfy-Org/Fibo-2.0",
-      "content_hash": "6a0c76d1a1ac056df8a13f9f75c90f746c225e8ed8665753fedc2f06ade15506",
-      "created_at": "2026-12-08T06:30:42.789Z"
+      "content_hash": "4afe562f17ba1b1db74357ae2d2632c5126303f163a69b718be0a9376cb99e84",
+      "created_at": "2026-12-16T10:12:41.906Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-comfy-org-fibo-2-0-learnings-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-comfy-org-fibo-2-0-learnings-core-invariants",
@@ -30440,8 +30442,8 @@
       "title": "Research & Knowledge Intelligence: hf-comfy-org-fibo-2.0-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-comfy-org-fibo-2-0-learnings-research-knowledge-intelligence-hf-comfy-org-fib.md",
       "repository": "hf-comfy-org-fibo-2.0-learnings",
-      "content_hash": "1abffa4fe37ae9a4e26616748e1d05d139cebd4139e1181887701c8b8d8da183",
-      "created_at": "2026-12-08T06:31:04.397Z"
+      "content_hash": "e42d7c0d6d70bb51a47538d9c47a1a37506cc6f5ccb806ee8a0f8a0fa0287c92",
+      "created_at": "2026-12-16T10:22:06.096Z"
     },
     "domain_intelligence-research-knowledge-intelligence-krafton-raon-1-mini-preview-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-krafton-raon-1-mini-preview-core-invariants",
@@ -68669,8 +68671,8 @@
       "title": "Technical Construction Intelligence: pierridotite/mobile-agent-testers Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-pierridotite-mobile-agent-testers-technical-construction-intelligence-pierridoti.md",
       "repository": "pierridotite/mobile-agent-testers",
-      "content_hash": "83cf25fa0ed815d637b9ad8521274c519ce429bf48a17a7e02d783a8ed92c5e6",
-      "created_at": "2026-12-12T06:43:58.467Z"
+      "content_hash": "de7e8285a88eca85b0c5daf28c3d21bf7918d4f87d6997b94a5f9f87ff19540f",
+      "created_at": "2026-12-16T10:21:58.933Z"
     },
     "domain_intelligence-technical-construction-intelligence-someengineering-fixinventory-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-someengineering-fixinventory-core-invariants",
@@ -68687,8 +68689,8 @@
       "title": "Technical Construction Intelligence: pierridotite-mobile-agent-testers-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-pierridotite-mobile-agent-testers-learnings-technical-construction-intelligence-.md",
       "repository": "pierridotite-mobile-agent-testers-learnings",
-      "content_hash": "d54dbefcf0a2a84600488d973e5976b80822e668839a6802f935bb52e01aaa8c",
-      "created_at": "2026-12-12T06:44:09.989Z"
+      "content_hash": "be6ee9cbda78d451fd3cd47bcf182b937eed837510e91438b1a994252d8aa546",
+      "created_at": "2026-12-16T10:22:46.558Z"
     },
     "DOM-D-DA30AD9E": {
       "record_id": "DOM-D-DA30AD9E",
@@ -74819,6 +74821,49 @@
       "repository": "hf-ista-daslab-deepseek-v4.1-flash-1017-gsq-rco-gguf-learnings",
       "content_hash": "f60cb857065c9df5f8c418de0206a3bab9fd386814789c7e50a6a05951224652",
       "created_at": "2026-12-16T09:51:40.932Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-temporalio-temporal-core-invariants": {
+      "record_id": "domain_intelligence-quality-verification-intelligence-temporalio-temporal-core-invariants",
+      "domain_letter": "K",
+      "title": "Quality & Verification Intelligence: temporalio/temporal Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-temporalio-temporal-quality-verification-intelligence-temporalio-temporal-core-i.md",
+      "repository": "temporalio/temporal",
+      "content_hash": "2d1c3066089b62db29c11a6e4e0f47312910ae56ede114c7ffbb89bb0a7e1cf8",
+      "created_at": "2026-12-16T10:12:46.833Z"
+    },
+    "DOM-H-69DFFD81": {
+      "record_id": "DOM-H-69DFFD81",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [],
+      "title": "Billion Laughs XML Entity Expansion DoS (BUG-SEC-01)",
+      "content": "Standard XML libraries across dynamic runtimes are unsafe by default against DTD attacks. Strip declarations at the binary barrier before handing off to the parser.",
+      "content_hash": "7a726d9f20eb4d58b57f4946b58bca46f3d7933d0c9231638723482775cbca4f",
+      "summary": "Reliance on standard Python library `xml.etree.ElementTree.fromstring()` on unverified local cache files (`NN.xml`) without verifying or str -> Standard XML libraries across dynamic runtimes are unsafe by default against DTD attacks. Strip declarations at the binary barrier before ha",
+      "provenance": {
+        "source_uri": "project://pierridotite-mobile-agent-testers/pierridotite-mobile-agent-testers-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-16T10:22:06.526Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (pierridotite-mobile-agent-testers)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Closed Issue #59 (`[Bug] XML entity expansion (Low)`), resolved on 2026-12-09."
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.75,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-16T10:22:44.515Z"
     }
   }
 }

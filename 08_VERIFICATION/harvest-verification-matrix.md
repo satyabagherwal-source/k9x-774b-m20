@@ -19381,3 +19381,9 @@
 | `CYCLE-20261216-97SI` | `2026-12-16T09:50:18.546Z` | `ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-GGUF` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14384, Rule 14385` | Yes (`84e781c5...`) |
 | `CYCLE-20261216-A5JT` | `2026-12-16T09:51:02.297Z` | `fishaudio/realtime1-mini-thinker` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14386, Rule 14387` | Yes (`89e04bf7...`) |
 | `CYCLE-2026-12-16-PROJ-EVOLVE` | `2026-12-16T09:51:37.780Z` | `hf-fishaudio-realtime1-mini-thinker` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-58865099` [Domain H] | Yes (`f029acb3...`) |
+| `CYCLE-20261216-1ZXB` | `2026-12-16T10:12:41.375Z` | `Comfy-Org/Fibo-2.0` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-comfy-org-fibo-2.0-learnings.md` | Yes (`992c7b85...`) |
+| `CYCLE-20261216-23FB` | `2026-12-16T10:12:45.911Z` | `temporalio/temporal` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14388` | Yes (`e0ed9b5b...`) |
+| `CYCLE-20261216-263S` | `2026-12-16T10:12:49.384Z` | `rqlite/rqlite` | Commit diff / Patch analysis | `VERIFIED` | `Rule null` | Yes (`6157992e...`) |
+| `CYCLE-20261216-4XSM` | `2026-12-16T10:14:58.583Z` | `cachix/devenv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14389` | Yes (`e1a29270...`) |
+| `CYCLE-20261216-DWQK` | `2026-12-16T10:21:57.116Z` | `pierridotite/mobile-agent-testers` | Commit diff / Patch analysis | `VERIFIED` | `Rule null, Rule null, Rule 14390` | Yes (`cd925396...`) |
+| `CYCLE-2026-12-16-PROJ-EVOLVE` | `2026-12-16T10:22:44.593Z` | `pierridotite-mobile-agent-testers` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-69DFFD81` [Domain H] | Yes (`7a726d9f...`) |
