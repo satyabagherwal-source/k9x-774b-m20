@@ -11625,8 +11625,8 @@
     "sourceUrl": "https://huggingface.co/Comfy-Org/Wan-2.2",
     "sourceVersion": "hf-comfy-org-wan-2.2",
     "license": "Open-Source",
-    "contentHash": "dbca4238d6ab758e41a9f69de2ecc1bd0ed65426ca38171cd93c5b44eba26d95",
-    "lastHarvestedAt": "2026-12-08T15:19:18.239Z",
+    "contentHash": "6c5aed04dcef40aca818ad439c34ba6fb19a1112fdaf8c7db672e4d935962876",
+    "lastHarvestedAt": "2026-12-16T19:20:46.831Z",
     "learningId": "learn-huggingface-comfy-org-wan-2-2"
   },
   "vercel-labs-agent-desktop": {

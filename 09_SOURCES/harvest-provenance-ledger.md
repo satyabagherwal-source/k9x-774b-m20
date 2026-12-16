@@ -19542,3 +19542,4 @@ Every entry in this ledger must capture:
 | `learn-huggingface-speridlabs-idol` | `https://huggingface.co/speridlabs/idol` | `hf-speridl` | Multi-dimensional audit evidence | 2026-12-16T19:09:25.952Z |
 | `learn-github-moby-buildkit` | `https://github.com/moby/buildkit` | `6dd4487d` | Multi-dimensional audit evidence | 2026-12-16T19:09:36.535Z |
 | `learn-github-tickernelz-opencode-mem` | `https://github.com/tickernelz/opencode-mem` | `f97c5f3a` | Multi-dimensional audit evidence | 2026-12-16T19:09:41.159Z |
+| `learn-huggingface-comfy-org-wan-2-2` | `https://huggingface.co/Comfy-Org/Wan-2.2` | `hf-comfy-o` | Multi-dimensional audit evidence | 2026-12-16T19:20:46.831Z |

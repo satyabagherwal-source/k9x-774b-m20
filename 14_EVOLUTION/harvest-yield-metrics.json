@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-16T19:09:41.163Z",
-  "total_cycles_completed": 18357,
-  "total_learnings_persisted": 18357,
+  "last_updated": "2026-12-16T19:20:46.836Z",
+  "total_cycles_completed": 18358,
+  "total_learnings_persisted": 18358,
   "total_rules_promoted": 15660,
   "history": [
-    {
-      "timestamp": "2026-12-16T03:21:09.745Z",
-      "repository": "encoredev/encore",
-      "learningId": "learn-github-encoredev-encore",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-16T03:37:59.542Z",
       "repository": "fastify/fastify",
@@ -1403,6 +1396,13 @@
       "repository": "tickernelz/opencode-mem",
       "learningId": "learn-github-tickernelz-opencode-mem",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-16T19:20:46.836Z",
+      "repository": "Comfy-Org/Wan-2.2",
+      "learningId": "learn-huggingface-comfy-org-wan-2-2",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]

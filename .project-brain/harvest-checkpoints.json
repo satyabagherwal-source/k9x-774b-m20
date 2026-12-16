@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-16T19:09:41.166Z",
+  "last_updated": "2026-12-16T19:20:46.847Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -17496,14 +17496,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-comfy-org-wan-2-2",
-      "content_hash": "dbca4238d6ab758e41a9f69de2ecc1bd0ed65426ca38171cd93c5b44eba26d95",
-      "verified_at": "2026-12-08T15:19:18.248Z",
+      "content_hash": "6c5aed04dcef40aca818ad439c34ba6fb19a1112fdaf8c7db672e4d935962876",
+      "verified_at": "2026-12-16T19:20:46.846Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T15:19:18.248Z"
+      "last_updated": "2026-12-16T19:20:46.846Z"
     },
     "vercel-labs/agent-desktop": {
       "repository": "vercel-labs/agent-desktop",

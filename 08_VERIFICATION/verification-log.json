@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261214-O0OX",
-    "timestamp": "2026-12-14T18:50:21.441Z",
-    "repository": "okteto/okteto",
-    "learningId": "learn-github-okteto-okteto",
-    "contentHash": "b79834d3c6277698d96e8a9a62ee88f1045706b60851d5973326845579a19657",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261214-JOFG",
     "timestamp": "2026-12-14T19:14:58.540Z",
     "repository": "iii-hq/iii",
@@ -7492,6 +7477,21 @@
     "contentHash": "a0bea4877b3bea1087859adfabafc851365bf3f9d0028a78b1cb9313b88ef53c",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261216-MUI2",
+    "timestamp": "2026-12-16T19:20:46.826Z",
+    "repository": "Comfy-Org/Wan-2.2",
+    "learningId": "learn-huggingface-comfy-org-wan-2-2",
+    "contentHash": "6c5aed04dcef40aca818ad439c34ba6fb19a1112fdaf8c7db672e4d935962876",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

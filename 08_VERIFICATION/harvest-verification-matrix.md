@@ -19509,3 +19509,4 @@
 | `CYCLE-20261216-894S` | `2026-12-16T19:09:25.948Z` | `speridlabs/idol` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-speridlabs-idol-learnings.md` | Yes (`9ab58473...`) |
 | `CYCLE-20261216-8HAS` | `2026-12-16T19:09:36.532Z` | `moby/buildkit` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14470` | Yes (`b5eb226c...`) |
 | `CYCLE-20261216-8KV6` | `2026-12-16T19:09:41.154Z` | `tickernelz/opencode-mem` | Commit diff / Patch analysis | `VERIFIED` | `Rule 9092` | Yes (`a0bea487...`) |
+| `CYCLE-20261216-MUI2` | `2026-12-16T19:20:46.826Z` | `Comfy-Org/Wan-2.2` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-comfy-org-wan-2.2-learnings.md` | Yes (`6c5aed04...`) |

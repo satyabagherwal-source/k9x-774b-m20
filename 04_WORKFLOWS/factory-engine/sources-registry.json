@@ -17,12 +17,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "bitterbot-ai-bitterbot-desktop": {
-    "name": "Bitterbot-AI/bitterbot-desktop",
+    "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-16T18:29:07.956Z",
-    "lastVerified": "2026-12-16T18:29:07.956Z",
+    "lastChecked": "2026-12-16T19:20:58.460Z",
+    "lastVerified": "2026-12-16T19:20:58.460Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
@@ -31,15 +31,16 @@
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "e3046054"
   },
   "ai-builder-brain": {
     "name": "AI-Builder-Brain",
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-16T19:09:44.960Z",
-    "lastVerified": "2026-12-16T19:09:44.960Z",
+    "lastChecked": "2026-12-16T19:20:58.469Z",
+    "lastVerified": "2026-12-16T19:20:58.469Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -479,8 +480,8 @@
     "officialUrl": "https://github.com/smallstep/cli",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-16T10:43:22.457Z",
-    "lastVerified": "2026-12-16T10:43:22.457Z",
+    "lastChecked": "2026-12-16T19:20:53.493Z",
+    "lastVerified": "2026-12-16T19:20:53.493Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-smallstep-cli",
@@ -1982,9 +1983,9 @@
   "higress-group-higress": {
     "name": "higress",
     "officialUrl": "https://github.com/higress-group/higress",
-    "lastChecked": "2026-12-15T15:52:38.902Z",
+    "lastChecked": "2026-12-16T19:20:51.003Z",
     "revisionIdentifier": "6bfed3cc",
-    "lastVerified": "2026-12-15T15:52:38.902Z"
+    "lastVerified": "2026-12-16T19:20:51.003Z"
   },
   "projectdiscovery-nuclei": {
     "name": "nuclei",
@@ -2431,9 +2432,9 @@
   "alibaba-formily": {
     "name": "formily",
     "officialUrl": "https://github.com/alibaba/formily",
-    "lastChecked": "2026-12-13T13:32:57.265Z",
+    "lastChecked": "2026-12-16T19:20:48.677Z",
     "revisionIdentifier": "d9a46442",
-    "lastVerified": "2026-12-13T13:32:57.265Z"
+    "lastVerified": "2026-12-16T19:20:48.677Z"
   },
   "nats-io-nats.go": {
     "name": "nats-io/nats.go",
@@ -3298,9 +3299,9 @@
   "nasiko-labs-nasiko": {
     "name": "nasiko",
     "officialUrl": "https://github.com/Nasiko-Labs/nasiko",
-    "lastChecked": "2026-12-15T03:36:12.648Z",
+    "lastChecked": "2026-12-16T19:20:43.508Z",
     "revisionIdentifier": "380e7a82",
-    "lastVerified": "2026-12-15T03:36:12.648Z"
+    "lastVerified": "2026-12-16T19:20:43.508Z"
   },
   "hf-cloudflare-clef": {
     "name": "Cloudflare/clef",
@@ -7151,9 +7152,9 @@
   "pathwaycom-serviette": {
     "name": "serviette",
     "officialUrl": "https://github.com/pathwaycom/serviette",
-    "lastChecked": "2026-12-15T12:24:38.225Z",
+    "lastChecked": "2026-12-16T19:20:55.986Z",
     "revisionIdentifier": "53c6382b",
-    "lastVerified": "2026-12-15T12:24:38.225Z"
+    "lastVerified": "2026-12-16T19:20:55.986Z"
   },
   "railwayapp-nixpacks": {
     "name": "nixpacks",
@@ -13008,6 +13009,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-speridlabs-idol",
     "contentHash": "9ab58473632f7b7ac6ce5f42f1f2698fadf4cfe000a6b8b380322daa767849a4",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-comfy-org-wan-2.2": {
+    "name": "Comfy-Org/Wan-2.2",
+    "officialUrl": "https://huggingface.co/Comfy-Org/Wan-2.2",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-16T19:20:46.015Z",
+    "lastVerified": "2026-12-16T19:20:46.015Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-comfy-org-wan-2-2",
+    "contentHash": "6c5aed04dcef40aca818ad439c34ba6fb19a1112fdaf8c7db672e4d935962876",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

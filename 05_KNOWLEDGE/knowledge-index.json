@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-16T19:09:49.105Z",
+  "last_updated": "2026-12-16T19:21:02.126Z",
   "total_verified_learnings": 9335,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
@@ -112215,9 +112215,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "cbc55c243335a3654cc4ea00763d8ff1a22a9e9ddf498dc99e7d7fd000dce966",
+      "content_hash": "171208c9c07078efb173b70a036394623d21cc6cde5eadc7467c6a9964b17334",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T16:08:57.112Z"
+      "persisted_at": "2026-12-16T19:21:02.126Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -112311,9 +112311,9 @@
       "title": "Research & Knowledge Intelligence: Comfy-Org/Wan-2.2 Core Invariants",
       "repository": "Comfy-Org/Wan-2.2",
       "source_version": "hf-comfy-org-wan-2.2",
-      "content_hash": "fe36a6000686ff73464ab3783100a799087f0e3d224fe870724ee604ad583294",
+      "content_hash": "34d4c7c2a82c020a34dde21d5779d2ea25793f2aec56df7c4418173d1a29cd52",
       "domain_letter": "D",
-      "persisted_at": "2026-12-08T15:19:18.524Z"
+      "persisted_at": "2026-12-16T19:20:47.169Z"
     },
     "candidate_directive-flush-cookie-stores-to-disk-before-quitting-55745": {
       "item_id": "candidate_directive-flush-cookie-stores-to-disk-before-quitting-55745",
@@ -112479,9 +112479,9 @@
       "title": "Research & Knowledge Intelligence: hf-comfy-org-wan-2.2-learnings Core Invariants",
       "repository": "hf-comfy-org-wan-2.2-learnings",
       "source_version": "HEAD",
-      "content_hash": "9849461caa840d6fbdc90ded15fea8c24546308c0090f8b2497b755c51d33506",
+      "content_hash": "9e93ac801b2ece968645c5ced72a7e743c9588ef93e4c430a10976f2ca459b7c",
       "domain_letter": "D",
-      "persisted_at": "2026-12-08T15:19:36.851Z"
+      "persisted_at": "2026-12-16T19:20:59.033Z"
     },
     "domain_intelligence-architecture-intelligence-electron-electron-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-electron-electron-learnings-core-invariants",
@@ -113727,9 +113727,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "d1b3213ddd23f1a2035581d9ae31bb053ae474b0080d32d4ddad3de8a784ed9f",
+      "content_hash": "78b32e63bc3b557e6d12c0bef660318aad4b9ccc417e6b9c9161a6c785b3cb4c",
       "domain_letter": "H",
-      "persisted_at": "2026-12-16T04:42:17.587Z"
+      "persisted_at": "2026-12-16T19:21:00.444Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "32649f50fd37e8cba8600ef720919fff67e56e532cf70fd6713e5d8a9c04268d",
+      "content_hash": "2d8373debf5530155b51a8de5698366d1a819769c80a5eabe2b3373ae689e9ff",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T04:42:17.957Z"
+      "persisted_at": "2026-12-16T19:21:00.756Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -303277,7 +303277,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Comfy-Org/Wan-2.2",
       "source_version": "hf-comfy-org-wan-2.2",
-      "content_hash": "dbca4238d6ab758e41a9f69de2ecc1bd0ed65426ca38171cd93c5b44eba26d95",
+      "content_hash": "6c5aed04dcef40aca818ad439c34ba6fb19a1112fdaf8c7db672e4d935962876",
       "dossier_path": "07_PROJECT_LEARNING/hf-comfy-org-wan-2.2-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-comfy-org-wan-2.2-learnings.md",
       "promoted_rules": [],
@@ -303286,7 +303286,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-08T15:19:17.924Z",
+      "verified_at": "2026-12-16T19:20:46.531Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -309456,9 +309456,9 @@
       "title": "Technical Construction Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "42f83bb042bb633acb3a14ba6b05bb2caa4271208b9d6d2bf1e6011b20bf8f42",
+      "content_hash": "14eb0cddf13293da1d455ce809b4ead56c0a71b16873efc2902c7e60097014dc",
       "domain_letter": "H",
-      "persisted_at": "2026-12-16T16:08:56.816Z"
+      "persisted_at": "2026-12-16T19:21:01.869Z"
     },
     "learn-github-software-mansion-argent": {
       "learning_id": "learn-github-software-mansion-argent",
@@ -494972,13 +494972,13 @@
       "item_id": "candidate_directive-deps-pin-vendor-jian-8430e18-for-large-document-render-fixes",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-93H1-deps-pin-vendor-jian-8430e18-for-large-document-render-fixes.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-N4QJ-deps-pin-vendor-jian-8430e18-for-large-document-render-fixes.md",
       "title": "deps): pin vendor/jian@8430e18 for large-document render fixes",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "77bdf8e8601a5ca53db1ca27e1921d79e71f7cc3d5bbc567f84599455abfa28d",
+      "content_hash": "d043fb5d07c7bf52dfabd48a098bbf2715e35117807f2874f58c58abccb826e6",
       "domain_letter": "H",
-      "persisted_at": "2026-12-16T04:42:17.174Z"
+      "persisted_at": "2026-12-16T19:21:00.092Z"
     },
     "candidate_directive-multiplex-peer-connections-over-a-single-udp-socket-udpmux": {
       "item_id": "candidate_directive-multiplex-peer-connections-over-a-single-udp-socket-udpmux",
@@ -515138,13 +515138,13 @@
       "item_id": "candidate_directive-email_mirror-fix-the-text-of-attached-emails-being-dropped",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-S52A-email_mirror-fix-the-text-of-attached-emails-being-dropped.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-N5VE-email_mirror-fix-the-text-of-attached-emails-being-dropped.md",
       "title": "email_mirror: Fix the text of attached emails being dropped.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "a4dd099699389821a317d04bfebbfe41738fb3d9996d5fc38ad866c99a466197",
+      "content_hash": "6c0f9f8bc0099a3da5f815fdd0ba98e42fa9662e00b7ae234d88d59e99ee9740",
       "domain_letter": "H",
-      "persisted_at": "2026-12-16T16:08:56.483Z"
+      "persisted_at": "2026-12-16T19:21:01.563Z"
     },
     "rule-14442": {
       "learning_id": "rule-14442",
