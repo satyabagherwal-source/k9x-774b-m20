@@ -2,16 +2,16 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-16T20:32:30.056Z",
+  "updated_at": "2026-12-16T21:51:21.554Z",
   "statistics": {
-    "total_nodes": 1034,
+    "total_nodes": 1035,
     "total_edges": 368,
     "domain_distribution": {
       "D": 513,
       "M": 1,
       "H": 271,
       "J": 31,
-      "K": 90,
+      "K": 91,
       "L": 27,
       "G": 1,
       "F": 63,
@@ -23044,6 +23044,28 @@
       ],
       "created_at": "2026-12-16T20:32:30.056Z",
       "updated_at": "2026-12-16T20:32:30.056Z"
+    },
+    "DOM-K-8DCD5E09": {
+      "id": "DOM-K-8DCD5E09",
+      "domain": "K",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "test(envutils): add unit tests for environment variable helpers",
+      "summary": "Prevents defects observed in production commit `8d8301cf`: test(envutils): add unit tests for environment variable helpers. Unvalidated exec -> When implementing operations in `pkg/utils/envutils/env_test.go`, engineers MUST enforce rigorous boundary validation, safe state transition",
+      "confidence": 0.64,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://kgateway-dev-kgateway/kgateway-dev-kgateway-learnings.md",
+        "source_version": "8d8301cf",
+        "observed_at": "2026-12-16T21:50:30.417Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (kgateway-dev-kgateway)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "K",
+        "Quality & Verification Intelligence"
+      ],
+      "created_at": "2026-12-16T21:51:21.553Z",
+      "updated_at": "2026-12-16T21:51:21.553Z"
     }
   },
   "edges": [

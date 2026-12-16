@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261214-HTX8",
-    "timestamp": "2026-12-14T22:29:29.660Z",
-    "repository": "infinitary-labs/infinitary-apps",
-    "learningId": "learn-github-infinitary-labs-infinitary-apps",
-    "contentHash": "e26ead79452e0b38cc73b9f2520be68114a4211e72af1bd468f79ecffcc5d151",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261214-I1QS",
-    "timestamp": "2026-12-14T22:29:39.796Z",
-    "repository": "maziyarpanahi/openmed",
-    "learningId": "learn-github-maziyarpanahi-openmed",
-    "contentHash": "83f2d322b81fa2560c3f6c123b463a637bf54a9b80b7398323626a08f194ed80",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261214-I3O4",
-    "timestamp": "2026-12-14T22:29:42.292Z",
-    "repository": "zarf-dev/zarf",
-    "learningId": "learn-github-zarf-dev-zarf",
-    "contentHash": "afb99bb2eae14aecf86f3948e7acfae55665bd7d0a13905568a4b44843a548d0",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261214-I4T1",
     "timestamp": "2026-12-14T22:29:43.765Z",
     "repository": "tailscale/tailscale",
@@ -7490,6 +7445,51 @@
     "repository": "Mintplex-Labs/anything-llm",
     "learningId": "learn-github-mintplex-labs-anything-llm",
     "contentHash": "8bb2410de46826e14f174ff5a4a9076a56643abd3ef746c74155817400fd4e83",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261216-Z7VG",
+    "timestamp": "2026-12-16T21:50:22.108Z",
+    "repository": "pyannote/speaker-diarization-3.1",
+    "learningId": "learn-huggingface-pyannote-speaker-diarization-3-1",
+    "contentHash": "ae44fc7a9e8c15ae52ce5f014dc37a5314293952b876798c922cde28b013f981",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261216-ZFUV",
+    "timestamp": "2026-12-16T21:50:32.455Z",
+    "repository": "kgateway-dev/kgateway",
+    "learningId": "learn-github-kgateway-dev-kgateway",
+    "contentHash": "97386bf560e96e0f41315c2312fbbaaf0245d9d90465dd76d70564d42c000ff3",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261216-ZJC0",
+    "timestamp": "2026-12-16T21:50:36.960Z",
+    "repository": "meilisearch/meilisearch",
+    "learningId": "learn-github-meilisearch-meilisearch",
+    "contentHash": "fb04b1a8be43dfcce92a7b2ed122f879d04c90f3f1de55727712b20fa993f5f0",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

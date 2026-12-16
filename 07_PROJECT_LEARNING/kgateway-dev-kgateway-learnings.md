@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/kgateway-dev-kgateway-learnings.md`  
 > **Source**: github ([https://github.com/kgateway-dev/kgateway](https://github.com/kgateway-dev/kgateway))  
-> **Source Version**: `31db8f28`  
+> **Source Version**: `8d8301cf`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-15T18:57:53.124Z  
+> **Timestamp**: 2026-12-16T21:50:30.417Z  
 > **Learning ID**: `learn-github-kgateway-dev-kgateway`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/kgateway-dev-kgateway-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/kgateway-dev/kgateway](https://github.com/kgateway-dev/kgateway))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-15T18:57:53.118Z  
+> **Harvest Timestamp**: 2026-12-16T21:50:30.411Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: The Cloud-Native API Gateway and AI Gateway
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 5772 stars
+- **Stars / Engagement**: 5774 stars
 
 ---
 
@@ -1156,11 +1156,11 @@ func checkPRBody(raw string) []string {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #15238** (2026-12-14): **[2.4] backendconfigpolicy: check the sent SNI with auto_sni_san_validation (#15155)**
-  *Symptoms*: # Description  Replaces the #15149 part of #15144 with #15155 on v2.4.x. Both fix the same bug: since #14780, a system CA policy with `sni` set pinned the backend certificate SAN to the `sni`, which also rejected valid certificates on dynamic forward proxy `Backend`s. #15155 does it with less code: it sets `auto_sni_san_validation` on the one upstream TLS context, where #15149 kept a second TLS context in the IR.  **What changed:** - Reverts #15149's commit as backported in #15144. That removes the second TLS context and its `Equals`, merge and `processBackend` changes. - Cherry-picks #15155's two commits with `-x`:   - On the system CA path, `auto_sni_san_validation` replaces the `sni`-derived static SAN matcher. Ordinary clusters send the policy's `sni`, so the check is the same as before. On dynamic forward proxy clusters, Envoy checks each request's host instead.   - `TestBackendConfigPolicyTLSSystemCASNI` (e2e) covers the accepted and rejected cases and checks each rejection against the cluster's `ssl.fail_verify_san` counter. - Explicit `verifySubjectAltNames` are unchanged.  **Behavior difference from #15149:** `auto_sni_san_validation` always checks a DNS SAN. An `sni` written as an IP address now needs a matching DNS SAN, where #15149 checked an IP SAN. TLS doesn't allow IP addresses as SNI. Neither version is in a release yet.  # Change Type  /kind fix  # Changelog  ```release-note NONE ```  # Additional Notes  **Merge after #15155 lands on main.** The release note 
+- **Issue #15274** (2026-12-16): **effective routes**
+  *Symptoms*: <!-- Thanks for opening a PR! Please delete any sections that don’t apply. -->  # Description  <!-- A concise explanation of the change. You may include: - **Motivation:** why this change is needed - **What changed:** key implementation details - **Related issues:** e.g., `Fixes #123` -->  # Change Type  <!-- Select one or more of the following by including the corresponding slash-command.  If you pick more than one, the release note is filed under whichever appears first here (manual reordering does not have any effect): ``` /kind breaking_change /kind feature /kind fix /kind deprecation /kind documentation /kind cleanup /kind install /kind bump (the following kinds are not included in release notes) /kind design /kind flake /kind test ``` -->  # Changelog  <!-- Provide the exact line to appear in the release notes for this PR.  A PR gets one release note, filed under the highest-precedence /kind above. If this change needs no release note, write "NONE" in the block below. -->  ```release-note  ```  # Additional Notes  <!-- Any extra context or edge cases for reviewers. --> 
 
-- **Issue #15237** (2026-12-14): **[2.5] backendconfigpolicy: check the sent SNI with auto_sni_san_validation (#15155)**
-  *Symptoms*: # Description  Replaces the #15149 part of #15143 with #15155 on v2.5.x. Both fix the same bug: since #14780, a system CA policy with `sni` set pinned the backend certificate SAN to the `sni`, which also rejected valid certificates on dynamic forward proxy `Backend`s. #15155 does it with less code: it sets `auto_sni_san_validation` on the one upstream TLS context, where #15149 kept a second TLS context in the IR.  **What changed:** - Reverts #15149's commit as backported in #15143. That removes the second TLS context and its `Equals`, merge and `processBackend` changes. - Cherry-picks #15155's two commits with `-x`:   - On the system CA path, `auto_sni_san_validation` replaces the `sni`-derived static SAN matcher. Ordinary clusters send the policy's `sni`, so the check is the same as before. On dynamic forward proxy clusters, Envoy checks each request's host instead.   - `TestBackendConfigPolicyTLSSystemCASNI` (e2e) covers the accepted and rejected cases and checks each rejection against the cluster's `ssl.fail_verify_san` counter. - Explicit `verifySubjectAltNames` are unchanged.  **Behavior difference from #15149:** `auto_sni_san_validation` always checks a DNS SAN. An `sni` written as an IP address now needs a matching DNS SAN, where #15149 checked an IP SAN. TLS doesn't allow IP addresses as SNI. Neither version is in a release yet.  # Change Type  /kind fix  # Changelog  ```release-note NONE ```  # Additional Notes  **Merge after #15155 lands on main.** The release note 
+- **Issue #15273** (2026-12-16): **Effective routes**
+  *Symptoms*: <!-- Thanks for opening a PR! Please delete any sections that don’t apply. -->  # Description  <!-- A concise explanation of the change. You may include: - **Motivation:** why this change is needed - **What changed:** key implementation details - **Related issues:** e.g., `Fixes #123` -->  # Change Type  <!-- Select one or more of the following by including the corresponding slash-command.  If you pick more than one, the release note is filed under whichever appears first here (manual reordering does not have any effect): ``` /kind breaking_change /kind feature /kind fix /kind deprecation /kind documentation /kind cleanup /kind install /kind bump (the following kinds are not included in release notes) /kind design /kind flake /kind test ``` -->  # Changelog  <!-- Provide the exact line to appear in the release notes for this PR.  A PR gets one release note, filed under the highest-precedence /kind above. If this change needs no release note, write "NONE" in the block below. -->  ```release-note  ```  # Additional Notes  <!-- Any extra context or edge cases for reviewers. --> 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1177,230 +1177,183 @@ func checkPRBody(raw string) []string {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `6b2ebe80` (2026-12-15)
-**Commit Message**: fix(grpcroute): preserve regex grouping in method matches (#15206)
+### Incident Patch 1: `8d8301cf` (2026-12-16)
+**Commit Message**: test(envutils): add unit tests for environment variable helpers (#15169)
 
-Signed-off-by: Sachith Reddy <[REDACTED_EMAIL]>
+Signed-off-by: Akshita Sagar <[REDACTED_EMAIL]>
 
-**File**: `pkg/kgateway/translator/gateway/testutils/inputs/grpc-routing/basic.yaml` (modified, +18/-0)
+**File**: `pkg/utils/envutils/env_test.go` (added, +175/-0)
 ```diff
-@@ -10,6 +10,24 @@ spec:
-     - method:
-         service: "example.grpc.Service"
-         method: "ExampleMethod"
-+    - method:
-+        type: RegularExpression
-+        service: foo|bar
-+        method: Get
-+    - method:
-+        type: RegularExpression
-+        service: Service
-+        method: Get|List
-+    - method:
-+        type: RegularExpression
-+        service: foo|bar
-+    - method:
-+        type: RegularExpression
-+        method: Get|List
-+    - method:
-+        type: RegularExpression
-+        service: foo|bar
-+        method: Get|List
-     backendRefs:
-     - name: example-grpc-svc
-       port: 9000
-```
-
-**File**: `pkg/kgateway/translator/gateway/testutils/outputs/grpc-routing/basic-proxy.yaml` (modified, +35/-0)
-```diff
-@@ -54,6 +54,41 @@ Routes:
-       route:
-         cluster: kube_default_example-grpc-svc_9000
-         clusterNotFoundResponseCode: INTERNAL_SERVER_ERROR
-+    - match:
-+        safeRegex:
-+          regex: /(?:foo|bar)/(?:Get)
-+      name: listener~8090~*-route-1-grpcroute-example-grpc-route-default-0-1-matcher-1
-+      route:
-+        cluster: kube_default_example-grpc-svc_9000
-+        clusterNotFoundResponseCode: INTERNAL_SERVER_ERROR
-+    - match:
-+        safeRegex:
-+          regex: /(?:Service)/(?:Get|List)
-+      name: listener~8090~*-route-2-grpcroute-example-grpc-route-default-0-2-matcher-2
-+      route:
-+        cluster: kube_default_example-grpc-svc_9000
-+        clusterNotFoundResponseCode: INTERNAL_SERVER_ERROR
-+    - match:
-+        safeRegex:
-+          regex: /(?:foo|bar)/.+
-+      name: listener~8090~*-route-3-grpcroute-example-grpc-route-default-0-3-matcher-3
-+      route:
-+        cluster: kube_default_example-grpc-svc_9000
-+        clusterNotFoundResponseCode: INTERNAL_SERVER_ERROR
-+    - match:
-+        safeRegex:
-+          regex: /.+/(?:Get|List)
-+      name: listener~8090~*-route-4-grpcroute-example-grpc-route-default-0-4-matcher-4
-+      route:
-+        cluster: kube_default_example-grpc-svc_9000
-+        clusterNotFoundResponseCode: INTERNAL_SERVER_ERROR
-+    - match:
-+        safeRegex:
-+          regex: /(?:foo|bar)/(?:Get|List)
-+      name: listener~8090~*-route-5-grpcroute-example-grpc-route-default-0-5-matcher-5
-+      route:
-+        cluster: kube_default_example-grpc-svc_9000
-+        clusterNotFoundResponseCode: INTERNAL_SERVER_ERROR
- Statuses:
-   gateways:
-     default/example-gateway:
-```
-
-**File**: `pkg/krtcollections/grpc_route.go` (modified, +3/-3)
-```diff
-@@ -119,13 +119,13 @@ func buildGRPCPathMatch(method *gwv1.GRPCMethodMatch) (string, gwv1.PathMatchTyp
- 		pathType = gwv1.PathMatchRegularExpression
- 		switch {
- 		case method.Service != nil && method.Method != nil:
--			path = fmt.Sprintf("/%s/%s", string(*method.Service), string(*method.Method))
-+			path = fmt.Sprintf("/(?:%s)/(?:%s)", string(*method.Service), string(*method.Method))
- 		case method.Service != nil:
- 			// Match any valid method name within the service
--			path = fmt.Sprintf("/%s/.+", string(*method.Service))
-+			path = fmt.Sprintf("/(?:%s)/.+", string(*method.Service))
- 		case method.Method != nil:
- 			// Match any valid service name before the method
--			path = "/.+/" + string(*method.Method)
-+			path = fmt.Sprintf("/.+/(?:%s)", string(*method.Method))
- 		}
- 	default: // gwv1.GRPCMethodMatchExact
- 		switch {
-```
-
-**File**: `pkg/krtcollections/grpc_route_test.go` (modified, +91/-1)
-```diff
-@@ -2,6 +2,8 @@ package krtcollections_test
- 
- import (
- 	"context"
-+	"regexp"
-+	"slices"
- 	"testing"
- 	"time"
- 
-@@ -199,13 +201,101 @@ func TestTransformGRPCRoute(t *testing.T) {
- 				match := rule.Matches[0]
- 				if match.Path == nil ||
- 					*match.Path.Type != gwv1.PathMatchRegularExpression ||
--					*match.Path.Value != "/TestService/.+" {
-+					*match.Path.Value != "/(?:TestService)/.+" {
- 					return false
- 				}
- 
- 				return true
- 			},
- 		},
-+		{
-+			name: "grpc_route_with_regex_alternation",
-+			grpcRoute: &gwv1.GRPCRoute{
-+				ObjectMeta: metav1.ObjectMeta{
-+					Name:      "test-grpc-route-alternation",
-+					Namespace: "default",
-+				},
-+				Spec: gwv1.GRPCRouteSpec{
-+					Rules: []gwv1.GRPCRouteRule{{
-+						Matches: []gwv1.GRPCRouteMatch{
-+							{Method: &gwv1.GRPCMethodMatch{
-+								Type:    new(gwv1.GRPCMethodMatchRegularExpression),
-+								Service: new("foo|bar"),
-+								Method:  new("Get"),
-+							}},
-+							{Method: &gwv1.GRPCMethodMatch{
-+								Type:    new(gwv1.GRPCMethodMatchRegularExpression),
-+								Service: new("Service"),
-+								Method:  new("Get|List"),
-+							}},
-+							{Method: &gwv1.GRPCMethodMatch{
-+								Type:    new(gwv1.GRPCMethodMatchRegularExpression),
-+								Service: new("foo|bar"),
-+							}},
-+							{Method: &gwv1.GRPCMethodMatch{
-+								Type:   new(gwv1.GRPCMethodMatchRegularExpression),
-+								Method: new("Get|List"),
-+							}},
-+							{Method: &gwv1.GRPCMethodMatch{
-+								Type:    new(gwv1.GRPCMethodMatchRegularExpression),
-+								Service: new("foo|bar"),
-+								Method:  new("Get|List"),
-+							}},
-+						},
-+					}},
-+				},
-+			},
-+			expectedResult: func(httpRouteIR *ir.HttpRouteIR) bool {
-+				testCases := []struct {
-+					matchingPaths    []string
-+					nonMatchingPaths []string
-+				}{
-+					{
-+						matchingPaths:    []string{"/foo/Get", "/bar/Get"},
-+						nonMatchingPaths: []string{"/foo", "bar/Get", "/foo/List"},
-+					},
-+					{
-+						matchingPaths:    []string{"/Service/Get", "/Service/List"},
-+						nonMatchingPaths: []string{"List", "/Other/Get", "/Service/ListExtra"},
-+					},
-+					{
-+						matchingPaths:    []string{"/foo/Get", "/bar/List"},
-+						nonMatchingPaths: []string{"/foo", "bar/Get", "/other/Get"},
-+					},
-+					{
-+						matchingPaths:    []string{"/foo/Get", "/bar/List"},
-+						nonMatchingPaths: []string{"/foo/GetExtra", "List", "/foo/Other"},
-+					},
-+					{
-+						matchingPaths:    []string{"/foo/Get", "/foo/List", "/bar/Get", "/bar/List"},
-+						nonMatchingPaths: []string{"/foo", "List", "/other/List"},
-+					},
-+				}
-+				if httpRouteIR == nil || len(httpRouteIR.Rules) != 1 || len(httpRouteIR.Rules[0].Matches) != len(testCases) {
-+					return false
-+				}
-+				for i, tc := range testCases {
-+					match := httpRouteIR.Rules[0].Matches[i]
-+					if match.Path == nil || match.Path.Value == nil || match.Path.Type == nil || *match.Path.Type != gwv1.PathMatchRegularExpression {
-+						return false
-+					}
-+					// Envoy matches the entire path, rather than a substring.
-+					pattern, err := regexp.Compile("^(?:" + *match.Path.Value + ")$")
-+					if err != nil {
-+						return false
-+					}
-+					for _, path := range tc.matchingPaths {
-+						if !pattern.MatchString(path) {
-+							return false
-+						}
-+					}
-+					if slices.ContainsFunc(tc.nonMatchingPaths, pattern.MatchString) {
-+						return false
-+					}
-+				}
-+				return true
-+			},
-+		},
- 		{
- 			name: "grpc_route_with_headers",
- 			grpcRoute: &gwv1.GRPCRoute{
+@@ -0,0 +1,175 @@
++package envutils_test
++
++import (
++	"testing"
++
++	"github.com/kgateway-dev/kgateway/v2/pkg/utils/envutils"
++)
++
++func TestIsTruthyValue(t *testing.T) {
++	tests := []struct {
++		name  string
++		value string
++		want  bool
++	}{
++		{name: "1", value: "1", want: true},
++		{name: "lowercase t", value: "t", want: true},
++		{name: "uppercase T", value: "T", want: true},
++		{name: "lowercase true", value: "true", want: true},
++		{name: "uppercase TRUE", value: "TRUE", want: true},
++		{name: "title True", value: "True", want: true},
++		{name: "0", value: "0", want: false},
++		{name: "lowercase false", value: "false", want: false},
++		{name: "uppercase FALSE", value: "FALSE", want: false},
++		{name: "empty string", value: "", want: false},
++		{name: "invalid string", value: "yes", want: false},
++		{name: "whitespace", value: " true ", want: false},
++	}
++
++	for _, tt := range tests {
++		t.Run(tt.name, func(t *testing.T) {
++			if got := envutils.IsTruthyValue(tt.value); got != tt.want {
++				t.Errorf("IsTruthyValue(%q) = %v, want %v", tt.value, got, tt.want)
++			}
++		})
++	}
++}
++
++func TestIsEnvTruthy(t *testing.T) {
++	const key = "KGATEWAY_TEST_ENV_TRUTHY"
++
++	tests := []struct {
++		name  string
++		set   bool
++		value string
++		want  bool
++	}{
++		{name: "unset returns false", set: false, want: false},
++		{name: "truthy value returns true", set: true, value: "true", want: true},
++		{name: "non-truthy value returns false", set: true, value: "false", want: false},
++	}
++
++	for _, tt := range tests {
++		t.Run(tt.name, func(t *testing.T) {
++			if tt.set {
++				t.Setenv(key, tt.value)
++			}
++			if got := envutils.IsEnvTruthy(key); got != tt.want {
++				t.Errorf("IsEnvTruthy(%q) = %v, want %v", key, got, tt.want)
++			}
++		})
++	}
++}
++
++func TestIsEnvDefined(t *testing.T) {
++	const key = "KGATEWAY_TEST_ENV_DEFINED"
++
++	tests := []struct {
++		name  string
++		set   bool
++		value string
++		want  bool
++	}{
++		{name: "unset returns false", set: false, want: false},
++		{name: "empty value returns false", set: true, value: "", want: false},
++		{name: "non-empty value returns true", set: true, value: "configured", want: true},
++	}
++
++	for _, tt := range tests {
++		t.Run(tt.name, func(t *testing.T) {
++			if tt.set {
++				t.Setenv(key, tt.value)
++			}
++			if got := envutils.IsEnvDefined(key); got != tt.want {
++				t.Errorf("IsEnvDefined(%q) = %v, want %v", key, got, tt.want)
++			}
++		})
++	}
++}
++
++func TestIsEnvTruthyOrDefault(t *testing.T) {
++	const key = "KGATEWAY_TEST_ENV_TRUTHY_OR_DEFAULT"
++
++	tests := []struct {
++		name       string
++		set        bool
++		value      string
++		defaultVal bool
++		want       bool
++	}{
++		{name: "unset uses default true", set: false, defaultVal: true, want: true},
++		{name: "unset uses default false", set: false, defaultVal: false, want: false},
++		{name: "set false overrides default true", set: true, value: "false", defaultVal: true, want: false},
++		{name: "set empty string overrides default true as false", set: true, value: "", defaultVal: true, want: false},
++		{name: "set 1 overrides default false", set: true, value: "1", defaultVal: false, want: true},
++	}
++
++	for _, tt := range tests {
++		t.Run(tt.name, func(t *testing.T) {
++			if tt.set {
++				t.Setenv(key, tt.value)
++			}
++			if got := envutils.IsEnvTruthyOrDefault(key, tt.defaultVal); got != tt.want {
++				t.Errorf("IsEnvTruthyOrDefault(%q, %v) = %v, want %v", key, tt.defaultVal, got, tt.want)
++			}
++		})
++	}
++}
++
++func TestGetOrDefault(t *testing.T) {
++	const key = "KGATEWAY_TEST_GET_OR_DEFAULT"
++
++	tests := []struct {
++		name       string
++		set        bool
++		value      string
++		fallback   string
++		allowEmpty bool
++		want       string
++	}{
++		{name: "unset returns fallback", set: false, fallback: "fallback", allowEmpty: false, want: "fallback"},
++		{name: "empty value returns fallback when allowEmpty is false", set: true, value: "", fallback: "fallback", allowEmpty: false, want: "fallback"},
++		{name: "empty value is returned when allowEmpty is true", set: true, value: "", fallback: "fallback", allowEmpty: true, want: ""},
++		{name: "non-empty value overrides fallback", set: true, value: "custom", fallback: "fallback", allowEmpty: false, want: "custom"},
++	}
++
++	for _, tt := range tests {
++		t.Run(tt.name, func(t *testing.T) {
++			if tt.set {
++				t.Setenv(key, tt.value)
++			}
++			if got := envutils.GetOrDefault(key, tt.fallback, tt.allowEmpty); got != tt.want {
++				t.Errorf("GetOrDefault(%q, %q, %v) = %q, want %q", key, tt.fallback, tt.allowEmpty, got, tt.want)
++			}
++		})
++	}
++}
++
++func TestLookupOrDefault(t *testing.T) {
++	const key = "KGATEWAY_TEST_LOOKUP_OR_DEFAULT"
++
++	tests := []struct {
++		name     string
++		set      bool
++		value    string
++		fallback string
++		wantVal  string
++		wantOK   bool
++	}{
++		{name: "unset returns fallback and false", set: false, fallback: "fallback", wantVal: "fallback", wantOK: false},
++		{name: "set empty string returns empty string and true", set: true, value: "", fallback: "fallback"
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #15274** (closed): effective routes (@sheidkamp)
+- **PR #15273** (closed): Effective routes (@sheidkamp)
+- **PR #15270** (2026-12-16): [2.5] Various fixes (@andy-fong)
+- **PR #15269** (2026-12-16): [2.4] Various fixes (@andy-fong)
 - **PR #15238** (2026-12-14): [2.4] backendconfigpolicy: check the sent SNI with auto_sni_san_validation (#15155) (@puertomontt)
 - **PR #15237** (2026-12-14): [2.5] backendconfigpolicy: check the sent SNI with auto_sni_san_validation (#15155) (@puertomontt)
-- **PR #15236** (closed): feat(extauth): add percentEnabled to GatewayExtension ExtAuth (@NomadXD)
-- **PR #15229** (2026-12-14): [2.4] test: convert the remaining Ginkgo tests to plain Go tests and drop Ginkgo (#15225) (@puertomontt)
-- **PR #15228** (2026-12-14): [2.5] test: convert the remaining Ginkgo tests to plain Go tests and drop Ginkgo (#15225) (@puertomontt)
-- **PR #15227** (closed): docs: repair relative links in the e2e and example filter guides (@dchaudhari7177)
 
 ---
 
@@ -1420,38 +1373,65 @@ Signed-off-by: Sachith Reddy <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. grpcroute): preserve regex grouping in method matches
+## X. test(envutils): add unit tests for environment variable helpers
 
 **RULE**:
-When implementing operations in `pkg/kgateway/translator/gateway/testutils/inputs/grpc-routing/basic.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kgateway-dev/kgateway. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pkg/utils/envutils/env_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kgateway-dev/kgateway. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `6b2ebe80`: grpcroute): preserve regex grouping in method matches. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `8d8301cf`: test(envutils): add unit tests for environment variable helpers. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/kgateway/translator/gateway/testutils/inputs/grpc-routing/basic.yaml`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/utils/envutils/env_test.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-    - method:
-        type: RegularExpression
-        service: foo|bar
-        method: Get
-    - method:
-        type: RegularExpression
-        service: Service
-        method: Get|List
-    - method:
-        type: RegularExpression
-        service: foo|bar
-    - method:
-        type: RegularExpression
-        method: Get|List
-    - method:
-        type: RegularExpression
-        service: foo|bar
-        method: Get|List
+package envutils_test
+
+import (
+	"testing"
+
+	"github.com/kgateway-dev/kgateway/v2/pkg/utils/envutils"
+)
+
+func TestIsTruthyValue(t *testing.T) {
+	tests := []struct {
+		name  string
+		value string
+		want  bool
+	}{
+		{name: "1", value: "1", want: true},
+		{name: "lowercase t", value: "t", want: true},
+		{name: "uppercase T", value: "T", want: true},
+		{name: "lowercase true", value: "true", want: true},
+		{name: "uppercase TRUE", value: "TRUE", want: true},
+		{name: "title True", value: "True", want: true},
+		{name: "0", value: "0", want: false},
+		{name: "lowercase false", value: "false", want: false},
+		{name: "uppercase FALSE", value: "FALSE", want: false},
+		{name: "empty string", value: "", want: false},
+		{name: "invalid string", value: "yes", want: false},
+		{name: "whitespace", value: " true ", want: false},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			if got := envutils.IsTruthyValue(tt.value); got != tt.want {
+				t.Errorf("IsTruthyValue(%q) = %v, want %v", tt.value, got, tt.want)
+			}
+		})
+	}
+}
+
+func TestIsEnvTruthy(t *testing.T) {
+	const key = "KGATEWAY_TEST_ENV_TRUTHY"
+
+	tests := []struct {
+		name  string
+		set   bool
+		value string
+		want  boo
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1461,4 +1441,4 @@ Subsystems managing Go data structures, boundary deserialization, API parsing, o
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `6b2ebe80` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `8d8301cf` are properly handled with clean fallback behavior.

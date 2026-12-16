@@ -19541,3 +19541,7 @@
 | `CYCLE-20261216-ZCFM` | `2026-12-16T21:22:28.402Z` | `StarRocks/starrocks` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14485` | Yes (`af749fc6...`) |
 | `CYCLE-20261216-EUB7` | `2026-12-16T21:34:31.411Z` | `sensenova/SenseNova-Loop-9B-Preview` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-sensenova-sensenova-loop-9b-preview-learnings.md` | Yes (`ab41a718...`) |
 | `CYCLE-20261216-F5QD` | `2026-12-16T21:34:46.213Z` | `Mintplex-Labs/anything-llm` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14486` | Yes (`8bb2410d...`) |
+| `CYCLE-20261216-Z7VG` | `2026-12-16T21:50:22.108Z` | `pyannote/speaker-diarization-3.1` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-pyannote-speaker-diarization-3.1-learnings.md` | Yes (`ae44fc7a...`) |
+| `CYCLE-20261216-ZFUV` | `2026-12-16T21:50:32.455Z` | `kgateway-dev/kgateway` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14487` | Yes (`97386bf5...`) |
+| `CYCLE-20261216-ZJC0` | `2026-12-16T21:50:36.960Z` | `meilisearch/meilisearch` | Commit diff / Patch analysis | `VERIFIED` | `Rule 8012` | Yes (`fb04b1a8...`) |
+| `CYCLE-2026-12-16-PROJ-EVOLVE` | `2026-12-16T21:51:21.559Z` | `kgateway-dev-kgateway` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-K-8DCD5E09` [Domain K] | Yes (`056573fc...`) |

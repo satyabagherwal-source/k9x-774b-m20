@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-16T21:34:54.287Z",
+  "last_updated": "2026-12-16T21:51:26.461Z",
   "directives": [
     {
       "id": "CD-001",
@@ -1687,11 +1687,11 @@
       "learning_id": "learn-github-svenstaro-miniserve"
     },
     {
-      "id": "CD-1N8I",
+      "id": "CD-0LJ0",
       "directive_title": "Empirical Invariant Guard in Cargo.lock",
-      "source_repo": "unhappychoice-gitlogue-learnings",
+      "source_repo": "meilisearch-meilisearch-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-1N8I-empirical-invariant-guard-in-cargo-lock.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-0LJ0-empirical-invariant-guard-in-cargo-lock.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-16",
@@ -157812,6 +157812,26 @@
       "source_repo": "zulip-zulip",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-F86952-email-mirror-fix-the-text-of-attached-em.md",
+      "staged_date": "2026-12-16"
+    },
+    {
+      "id": "CD-0IDH",
+      "directive_title": "test(envutils): add unit tests for environment variable helpers",
+      "source_repo": "kgateway-dev-kgateway-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-0IDH-test-envutils-add-unit-tests-for-environment-variable-helpers.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-16",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-REV-F686DD",
+      "directive_title": "Empirical Invariant Guard in Cargo.lock",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "meilisearch-meilisearch",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-F686DD-empirical-invariant-guard-in-cargo-lock.md",
       "staged_date": "2026-12-16"
     }
   ]

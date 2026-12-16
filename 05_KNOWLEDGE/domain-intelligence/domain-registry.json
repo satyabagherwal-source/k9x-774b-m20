@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-16T21:34:54.750Z",
-  "total_records": 4237,
+  "last_updated": "2026-12-16T21:51:26.898Z",
+  "total_records": 4238,
   "domains": {
     "A": {
       "total": 46,
@@ -3875,7 +3875,7 @@
       ]
     },
     "K": {
-      "total": 346,
+      "total": 347,
       "record_ids": [
         "DOM-K-353B93D6",
         "DOM-K-76C43650",
@@ -4222,7 +4222,8 @@
         "domain_intelligence-quality-verification-intelligence-hf-nanbeige-nanbeige4-3-33b-learnings-core-inv",
         "domain_intelligence-quality-verification-intelligence-future-agi-omega-core-invariants",
         "domain_intelligence-quality-verification-intelligence-future-agi-omega-learnings-core-invariants",
-        "DOM-K-354850F2"
+        "DOM-K-354850F2",
+        "DOM-K-8DCD5E09"
       ]
     },
     "L": {
@@ -10997,8 +10998,8 @@
       "title": "Technical Construction Intelligence: meilisearch/meilisearch Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-meilisearch-meilisearch-technical-construction-intelligence-meilisearch-meilisea.md",
       "repository": "meilisearch/meilisearch",
-      "content_hash": "eeea6f98dc095bd10f64ff895b15b4baf69174b4523b1be23ea6ff7188a2c627",
-      "created_at": "2026-12-15T15:52:50.561Z"
+      "content_hash": "85bec24e30ee793fe4c98db93a88d2f79113676bdc1e8bff7c93facfbd65d445",
+      "created_at": "2026-12-16T21:50:37.854Z"
     },
     "DOM-D-F5004225": {
       "record_id": "DOM-D-F5004225",
@@ -11066,8 +11067,8 @@
       "title": "Technical Construction Intelligence: meilisearch-meilisearch-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-meilisearch-meilisearch-learnings-technical-construction-intelligence-meilisearc.md",
       "repository": "meilisearch-meilisearch-learnings",
-      "content_hash": "8fdef373f4d5af171f46a2e2f16db44aae499687dc55ebea6cf76a4d1b81ac37",
-      "created_at": "2026-12-15T15:53:05.153Z"
+      "content_hash": "51df8c27a3dbf1034dcf03983d7e0b40d9e70454519f2a66f4312c85c89cdd4e",
+      "created_at": "2026-12-16T21:51:26.898Z"
     },
     "domain_intelligence-research-knowledge-intelligence-inclusionai-ming-image-0-1-design-core-invariant": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-inclusionai-ming-image-0-1-design-core-invariant",
@@ -24086,8 +24087,8 @@
       "title": "Research & Knowledge Intelligence: pyannote/speaker-diarization-3.1 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-pyannote-speaker-diarization-3-1-research-knowledge-intelligence-pyannote-spe.md",
       "repository": "pyannote/speaker-diarization-3.1",
-      "content_hash": "d113e8486e1c2575de4b28cc6666d1e74cdb543eba8a6f897ec7331c5d9fc282",
-      "created_at": "2026-12-08T17:54:10.884Z"
+      "content_hash": "62ab0c6591676be1b81fa63658818450b9c280761cc2eab3e98b428797aea882",
+      "created_at": "2026-12-16T21:50:22.566Z"
     },
     "DOM-D-6A7F4F3B": {
       "record_id": "DOM-D-6A7F4F3B",
@@ -24137,8 +24138,8 @@
       "title": "Research & Knowledge Intelligence: hf-pyannote-speaker-diarization-3.1-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-pyannote-speaker-diarization-3-1-learnings-research-knowledge-intelligence-hf.md",
       "repository": "hf-pyannote-speaker-diarization-3.1-learnings",
-      "content_hash": "c69cfad2860cfada8d628ffabc7ed86d9915bee8316a9dc4e0d46b8e4b88e073",
-      "created_at": "2026-12-08T17:54:34.020Z"
+      "content_hash": "2bd87990826c2acc91bfcda1f98084a2e8a1f8bf2377ffc2da34ca98ee2052b7",
+      "created_at": "2026-12-16T21:50:41.846Z"
     },
     "domain_intelligence-content-information-intelligence-pixeltable-pixeltable-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-pixeltable-pixeltable-core-invariants",
@@ -44739,8 +44740,8 @@
       "title": "Architecture Intelligence: kgateway-dev/kgateway Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-kgateway-dev-kgateway-architecture-intelligence-kgateway-dev-kgateway-core-invar.md",
       "repository": "kgateway-dev/kgateway",
-      "content_hash": "e5314e6e6fe1811cb1c876fde00e4bf606b8034c442833c59233278e8a2a14b6",
-      "created_at": "2026-12-15T18:57:55.509Z"
+      "content_hash": "d5565e0c19e8b5d40b94729807509d0f3fab8e035b71478af08e1a28f5cc9cb0",
+      "created_at": "2026-12-16T21:50:33.297Z"
     },
     "domain_intelligence-architecture-intelligence-kgateway-dev-kgateway-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-kgateway-dev-kgateway-learnings-core-invariants",
@@ -44748,8 +44749,8 @@
       "title": "Architecture Intelligence: kgateway-dev-kgateway-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-kgateway-dev-kgateway-learnings-architecture-intelligence-kgateway-dev-kgateway-.md",
       "repository": "kgateway-dev-kgateway-learnings",
-      "content_hash": "08887d194da083166357cea6a9162e42f2b9a58c1a3b1f4b03b19c49d1df0df6",
-      "created_at": "2026-12-15T18:58:08.650Z"
+      "content_hash": "0a24421d3807ae7e694e44d7a2b0cf8fae2503241a57fcc67b14beb28825f262",
+      "created_at": "2026-12-16T21:51:22.939Z"
     },
     "DOM-C-AF8B1B7F": {
       "record_id": "DOM-C-AF8B1B7F",
@@ -75675,6 +75676,48 @@
       "confidence": 0.6,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-16T20:32:29.989Z"
+    },
+    "DOM-K-8DCD5E09": {
+      "record_id": "DOM-K-8DCD5E09",
+      "domain_letter": "K",
+      "domain_id": "quality_verification",
+      "domain_name": "Quality & Verification Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "K",
+          "id": "quality_verification",
+          "name": "Quality & Verification Intelligence"
+        }
+      ],
+      "title": "test(envutils): add unit tests for environment variable helpers",
+      "content": "When implementing operations in `pkg/utils/envutils/env_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kgateway-dev/kgateway. All inputs crossing module boundaries must be explicitly verified before state persistence.",
+      "content_hash": "056573fc88274a333d2f0b6ab1f55d9f6e639efde9521508e7d75574d8f695df",
+      "summary": "Prevents defects observed in production commit `8d8301cf`: test(envutils): add unit tests for environment variable helpers. Unvalidated exec -> When implementing operations in `pkg/utils/envutils/env_test.go`, engineers MUST enforce rigorous boundary validation, safe state transition",
+      "provenance": {
+        "source_uri": "project://kgateway-dev-kgateway/kgateway-dev-kgateway-learnings.md",
+        "source_version": "8d8301cf",
+        "observed_at": "2026-12-16T21:50:30.417Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (kgateway-dev-kgateway)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of kgateway-dev-kgateway"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "K"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.64,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-16T21:51:21.454Z"
     }
   }
 }

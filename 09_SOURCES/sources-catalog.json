@@ -2843,10 +2843,10 @@
     "repository": "kgateway-dev/kgateway",
     "platform": "github",
     "sourceUrl": "https://github.com/kgateway-dev/kgateway",
-    "sourceVersion": "31db8f28",
+    "sourceVersion": "8d8301cf",
     "license": "Apache-2.0",
-    "contentHash": "362c9de507d4f5387c7918d6449e8bfd986440e92a82ce16d0244aa2012968d5",
-    "lastHarvestedAt": "2026-12-15T18:57:54.865Z",
+    "contentHash": "97386bf560e96e0f41315c2312fbbaaf0245d9d90465dd76d70564d42c000ff3",
+    "lastHarvestedAt": "2026-12-16T21:50:32.461Z",
     "learningId": "learn-github-kgateway-dev-kgateway"
   },
   "freenet-freenet-core": {
@@ -6423,10 +6423,10 @@
     "repository": "meilisearch/meilisearch",
     "platform": "github",
     "sourceUrl": "https://github.com/meilisearch/meilisearch",
-    "sourceVersion": "2044d3f2",
+    "sourceVersion": "aec2b6e4",
     "license": "NOASSERTION",
-    "contentHash": "e3ded1fcea7e2c312861745aa1982c0521ccf31ec3ca18291ed6e8df2485187a",
-    "lastHarvestedAt": "2026-12-15T15:52:49.669Z",
+    "contentHash": "fb04b1a8be43dfcce92a7b2ed122f879d04c90f3f1de55727712b20fa993f5f0",
+    "lastHarvestedAt": "2026-12-16T21:50:36.967Z",
     "learningId": "learn-github-meilisearch-meilisearch"
   },
   "pacocoursey-cmdk": {
@@ -11755,8 +11755,8 @@
     "sourceUrl": "https://huggingface.co/pyannote/speaker-diarization-3.1",
     "sourceVersion": "hf-pyannote-speaker-diarization-3.1",
     "license": "Open-Source",
-    "contentHash": "8bb5679eec6a60a254c18968e23f852d55189a4071c1239f9ad25256a68cb683",
-    "lastHarvestedAt": "2026-12-08T17:54:10.450Z",
+    "contentHash": "ae44fc7a9e8c15ae52ce5f014dc37a5314293952b876798c922cde28b013f981",
+    "lastHarvestedAt": "2026-12-16T21:50:22.115Z",
     "learningId": "learn-huggingface-pyannote-speaker-diarization-3-1"
   },
   "hf-atomicchat-deepseek-v4.1-flash-1017-uncensored-gsq-rco-gguf": {

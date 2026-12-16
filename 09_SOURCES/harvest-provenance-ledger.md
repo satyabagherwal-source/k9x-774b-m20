@@ -19574,3 +19574,7 @@ Every entry in this ledger must capture:
 | `learn-github-starrocks-starrocks` | `https://github.com/StarRocks/starrocks` | `39cf8de7` | Multi-dimensional audit evidence | 2026-12-16T21:22:28.406Z |
 | `learn-huggingface-sensenova-sensenova-loop-9b-preview` | `https://huggingface.co/sensenova/SenseNova-Loop-9B-Preview` | `hf-senseno` | Multi-dimensional audit evidence | 2026-12-16T21:34:31.416Z |
 | `learn-github-mintplex-labs-anything-llm` | `https://github.com/Mintplex-Labs/anything-llm` | `fe7f7d8f` | Multi-dimensional audit evidence | 2026-12-16T21:34:46.218Z |
+| `learn-huggingface-pyannote-speaker-diarization-3-1` | `https://huggingface.co/pyannote/speaker-diarization-3.1` | `hf-pyannot` | Multi-dimensional audit evidence | 2026-12-16T21:50:22.115Z |
+| `learn-github-kgateway-dev-kgateway` | `https://github.com/kgateway-dev/kgateway` | `8d8301cf` | Multi-dimensional audit evidence | 2026-12-16T21:50:32.461Z |
+| `learn-github-meilisearch-meilisearch` | `https://github.com/meilisearch/meilisearch` | `aec2b6e4` | Multi-dimensional audit evidence | 2026-12-16T21:50:36.967Z |
+| `learn-dom-k-8dcd5e09` | `project://kgateway-dev-kgateway` | `8d8301cf` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kgateway-dev-kgateway-learnings.md` | 2026-12-16T21:51:21.559Z |
