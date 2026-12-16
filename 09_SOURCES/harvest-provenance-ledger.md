@@ -19393,3 +19393,7 @@ Every entry in this ledger must capture:
 | `learn-github-sharkdp-bat` | `https://github.com/sharkdp/bat` | `b6818f5a` | Multi-dimensional audit evidence | 2026-12-16T08:16:34.676Z |
 | `learn-dom-h-a5458b95` | `project://hf-internscience-sage-a1.5` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-internscience-sage-a1.5-learnings.md` | 2026-12-16T08:17:13.396Z |
 | `learn-dom-h-76ec3d21` | `project://uzairansaruzi-hermex` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/uzairansaruzi-hermex-learnings.md` | 2026-12-16T08:17:51.361Z |
+| `learn-github-anymorph-ai-morph-code` | `https://github.com/anymorph-ai/morph-code` | `d7fefc57` | Multi-dimensional audit evidence | 2026-12-16T08:34:15.039Z |
+| `learn-github-sfu-db-connector-x` | `https://github.com/sfu-db/connector-x` | `5ffb9831` | Multi-dimensional audit evidence | 2026-12-16T08:34:17.410Z |
+| `learn-huggingface-qwen-qwen3-14b` | `https://huggingface.co/Qwen/Qwen3-14B` | `hf-qwen-qw` | Multi-dimensional audit evidence | 2026-12-16T08:35:06.196Z |
+| `learn-dom-h-32bb2961` | `project://anymorph-ai-morph-code` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/anymorph-ai-morph-code-learnings.md` | 2026-12-16T08:35:44.261Z |

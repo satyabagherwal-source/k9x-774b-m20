@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-16T08:16:34.686Z",
+  "last_updated": "2026-12-16T08:35:06.206Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -7131,14 +7131,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-sfu-db-connector-x",
-      "content_hash": "2402c5c42f20f797665115226593ace345b26bd6b94951171508974f831d546a",
-      "verified_at": "2026-12-13T04:17:36.342Z",
+      "content_hash": "f076660079ba5d9265243b96ca9bbf287390a386eed087112655158f102eb720",
+      "verified_at": "2026-12-16T08:34:17.419Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-13T04:17:36.342Z"
+      "last_updated": "2026-12-16T08:34:17.419Z"
     },
     "stenciljs/core": {
       "repository": "stenciljs/core",
@@ -15816,14 +15816,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-qwen-qwen3-14b",
-      "content_hash": "1edc919936bc07688654bacb4cc057a27acee48a53ae765a62604166bb846f4d",
-      "verified_at": "2026-12-08T05:33:17.049Z",
+      "content_hash": "2edbae2481c57f0bb60b6da286e75bb745288b8913f7b04ab28391837128ff4d",
+      "verified_at": "2026-12-16T08:35:06.205Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T05:33:17.049Z"
+      "last_updated": "2026-12-16T08:35:06.205Z"
     },
     "SolaceProducts/solace-agent-mesh": {
       "repository": "SolaceProducts/solace-agent-mesh",
@@ -21636,14 +21636,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-anymorph-ai-morph-code",
-      "content_hash": "2e527b47963ec104190abd8cddf1799c7e19463522f49bff609c89d1b11d4cd5",
-      "verified_at": "2026-12-09T14:09:41.507Z",
+      "content_hash": "4f1eca4ad1bff1ff33010c659accfaf84bb95d6160a34a8b9a95858f9a0efa3c",
+      "verified_at": "2026-12-16T08:34:15.048Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T14:09:41.507Z"
+      "last_updated": "2026-12-16T08:34:15.048Z"
     },
     "SC117/Qwen4-35B-A3B-abliterated-UD-GGUF": {
       "repository": "SC117/Qwen4-35B-A3B-abliterated-UD-GGUF",

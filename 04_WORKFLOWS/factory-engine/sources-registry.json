@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-16T08:16:39.462Z",
-    "lastVerified": "2026-12-16T08:16:39.462Z",
+    "lastChecked": "2026-12-16T08:35:10.721Z",
+    "lastVerified": "2026-12-16T08:35:10.721Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -232,9 +232,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-16T07:26:05.494Z",
+    "lastChecked": "2026-12-16T08:32:36.907Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-16T07:26:05.494Z"
+    "lastVerified": "2026-12-16T08:32:36.907Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -1082,8 +1082,8 @@
     "officialUrl": "https://github.com/sharkdp/fd",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-14T20:38:13.733Z",
-    "lastVerified": "2026-12-14T20:38:13.733Z",
+    "lastChecked": "2026-12-16T08:32:21.928Z",
+    "lastVerified": "2026-12-16T08:32:21.928Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-sharkdp-fd",
@@ -2150,12 +2150,12 @@
     "lastVerified": "2026-12-15T16:36:05.794Z"
   },
   "mitmproxy-mitmproxy": {
-    "name": "mitmproxy/mitmproxy",
+    "name": "mitmproxy",
     "officialUrl": "https://github.com/mitmproxy/mitmproxy",
     "sourceType": "github",
     "technology": "Python",
-    "lastChecked": "2026-12-16T02:18:00.094Z",
-    "lastVerified": "2026-12-16T02:18:00.094Z",
+    "lastChecked": "2026-12-16T08:32:32.007Z",
+    "lastVerified": "2026-12-16T08:32:32.007Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-mitmproxy-mitmproxy",
@@ -2164,7 +2164,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "b2d225a7"
   },
   "databendlabs-databend": {
     "name": "databendlabs/databend",
@@ -4968,11 +4969,21 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "sfu-db-connector-x": {
-    "name": "connector-x",
+    "name": "sfu-db/connector-x",
     "officialUrl": "https://github.com/sfu-db/connector-x",
-    "lastChecked": "2026-12-15T03:24:36.799Z",
-    "revisionIdentifier": "52d85db6",
-    "lastVerified": "2026-12-15T03:24:36.799Z"
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-16T08:32:39.961Z",
+    "lastVerified": "2026-12-16T08:32:39.961Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-sfu-db-connector-x",
+    "contentHash": "f076660079ba5d9265243b96ca9bbf287390a386eed087112655158f102eb720",
+    "promotedRulesCount": 3,
+    "recentFixesCount": 2,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "mlua-rs-mlua": {
     "name": "mlua",
@@ -6257,9 +6268,9 @@
   "databricks-click": {
     "name": "click",
     "officialUrl": "https://github.com/databricks/click",
-    "lastChecked": "2026-12-15T05:49:39.159Z",
+    "lastChecked": "2026-12-16T08:32:29.381Z",
     "revisionIdentifier": "47ff7d1b",
-    "lastVerified": "2026-12-15T05:49:39.159Z"
+    "lastVerified": "2026-12-16T08:32:29.381Z"
   },
   "mariadb-server": {
     "name": "MariaDB/server",
@@ -12204,6 +12215,40 @@
     "contentHash": "c6c1979e7d8c1662eb8a7d822dc777d402b9da49867106f4d6eae89d1e9e0c86",
     "promotedRulesCount": 3,
     "recentFixesCount": 8,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-qwen-qwen3-14b": {
+    "name": "Qwen/Qwen3-14B",
+    "officialUrl": "https://huggingface.co/Qwen/Qwen3-14B",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-16T08:32:24.564Z",
+    "lastVerified": "2026-12-16T08:32:24.564Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-qwen-qwen3-14b",
+    "contentHash": "2edbae2481c57f0bb60b6da286e75bb745288b8913f7b04ab28391837128ff4d",
+    "promotedRulesCount": 3,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "anymorph-ai-morph-code": {
+    "name": "anymorph-ai/morph-code",
+    "officialUrl": "https://github.com/anymorph-ai/morph-code",
+    "sourceType": "github",
+    "technology": "Swift",
+    "lastChecked": "2026-12-16T08:32:33.480Z",
+    "lastVerified": "2026-12-16T08:32:33.480Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-anymorph-ai-morph-code",
+    "contentHash": "4f1eca4ad1bff1ff33010c659accfaf84bb95d6160a34a8b9a95858f9a0efa3c",
+    "promotedRulesCount": 3,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"

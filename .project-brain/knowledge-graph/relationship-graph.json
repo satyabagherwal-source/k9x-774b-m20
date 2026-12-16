@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-16T08:17:51.356Z",
+  "updated_at": "2026-12-16T08:35:44.257Z",
   "statistics": {
-    "total_nodes": 1014,
+    "total_nodes": 1015,
     "total_edges": 362,
     "domain_distribution": {
       "D": 510,
       "M": 1,
-      "H": 257,
+      "H": 258,
       "J": 31,
       "K": 87,
       "L": 27,
@@ -22598,6 +22598,28 @@
       ],
       "created_at": "2026-12-16T08:17:51.356Z",
       "updated_at": "2026-12-16T08:17:51.356Z"
+    },
+    "DOM-H-32BB2961": {
+      "id": "DOM-H-32BB2961",
+      "domain": "H",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "In-Memory Race Conditions During Concurrent Session Forking (BUG-FORK-02)",
+      "summary": "The provider fork strategies were not differentiated by storage engine. While Codex supports ephemeral API forks (`thread/fork`) and Claude  -> Forking active agent execution state must either be supported natively via immutable turn branches or read strictly from persistent disk che",
+      "confidence": 1,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://anymorph-ai-morph-code/anymorph-ai-morph-code-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-16T08:35:13.094Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (anymorph-ai-morph-code)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "H",
+        "Technical Construction Intelligence"
+      ],
+      "created_at": "2026-12-16T08:35:44.257Z",
+      "updated_at": "2026-12-16T08:35:44.257Z"
     }
   },
   "edges": [

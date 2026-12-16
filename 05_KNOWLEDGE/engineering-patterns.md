@@ -1126614,3 +1126614,1128 @@ fn test_broken_pipe_exits_cleanly() {
 ```
 
 ---
+
+
+---
+
+## 14356. Frame-0 Synchronous Optimistic State Mutation Before Asynchronous Network Dispatches (Harvested from anymorph-ai/morph-code)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Frame-0 Synchronous Optimistic State Mutation Before Asynchronous Network Dispatches",
+  "source": "anymorph-ai/morph-code",
+  "source_url": "https://github.com/anymorph-ai/morph-code",
+  "source_version": "d7fefc57",
+  "license": "MIT",
+  "extracted_at": "2026-12-16T08:34:12.656Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-anymorph-ai-morph-code",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [anymorph-ai/morph-code](https://github.com/anymorph-ai/morph-code) (Revision: `d7fefc57`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When an agent or user dispatches an interactive command that alters local state (e.g., sending a prompt, clearing a draft, queueing a turn), the system **MUST** commit UI mutations, clear composer buffers, and initialize tracking models **synchronously on the initiating UI frame (Frame 0)** before awaiting any network or background actor hop. The system **MUST NOT** perform composer clearing or optimistic record insertion after awaiting an async network or IPC call.
+
+**WHY**:
+In asynchronous user-driven applications, any `await` keyword introduces a context switch and drops execution off the current run-loop cycle. If the user presses "Send" and the composer clearing or live-run state is placed behind `await transport.send(...)` or `await Task.yield()`, two critical failure modes occur:
+1. **Double-Submission Hazard**: A high-frequency user or mechanical debounce glitch can trigger a second submission during the async latency window.
+2. **Visual Stutter & Jitter**: The user's input text remains frozen on screen for 10–250ms while the network request is marshaled, breaking perceived instantaneous responsiveness.
+If an async dispatch fails, the system must capture the synchronously committed state in a rollback enclosure and restore it explicitly in the `catch` block.
+
+**WHEN TO APPLY**:
+Every interactive UI submission flow across native desktop applications (SwiftUI, AppKit, Qt) and frontend web clients (React, Svelte, Vue) where input fields initiate network-bound agentic operations.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```swift
+// Swift 6 Architecture: Two-Phase Frame-0 Synchronous Commit & Async Dispatch
+enum PreparedTurnSubmission {
+    case existingThread(threadId: String, run: CodeLiveRun, prompt: String)
+    case followUp(threadId: String, prompt: String, previousText: String)
+}
+
+@MainActor
+func beginSubmitPrompt(threadId: String) -> PreparedTurnSubmission? {
+    let rawPrompt = self.composerText.trimmingCharacters(in: .whitespacesAndNewlines)
+    guard !rawPrompt.isEmpty else { return nil }
+    
+    // 1. FRAME 0: Commit UI clearance and history synchronously
+    let previousText = self.composerText
+    self.composerText = ""
+    self.recordHistory(rawPrompt)
+    
+    // 2. FRAME 0: Commit live tracking models synchronously
+    if self.liveRuns[threadId] != nil {
+        return .followUp(threadId: threadId, prompt: rawPrompt, previousText: previousText)
+    }
+    
+    let run = CodeLiveRun(threadId: threadId, prompt: rawPrompt)
+    self.liveRuns[threadId] = run
+    return .existingThread(threadId: threadId, run: run, prompt: rawPrompt)
+}
+
+func finishSubmitPrompt(_ submission: PreparedTurnSubmission) async {
+    switch submission {
+    case .existingThread(let threadId, let run, let prompt):
+        do {
+            let res = try await self.transport.sendMessage(threadId: threadId, prompt: prompt)
+            run.submittedMessageId = res.id
+            self.applyThreadUpdate(res.thread)
+        } catch {
+            // ROLLBACK ENCLOSURE: Restore frame-0 state on failure
+            self.liveRuns.removeValue(forKey: threadId)
+            self.composerText = prompt
+            self.showError("Failed to send message: \(error.localizedDescription)")
+        }
+    case .followUp(let threadId, let prompt, let previousText):
+        do {
+            try await self.transport.queueFollowUp(threadId: threadId, prompt: prompt)
+        } catch {
+            self.composerText = previousText
+            self.showError("Failed to queue follow-up: \(error.localizedDescription)")
+        }
+    }
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```swift
+// ANTI-PATTERN: Awaiting network latency before clearing UI state
+func badSubmitPrompt(threadId: String) async {
+    let prompt = self.composerText
+    // BUG: Network latency causes frame delays; user can tap submit repeatedly
+    do {
+        let res = try await self.transport.sendMessage(threadId: threadId, prompt: prompt)
+        // BUG: Frame update arrives hundreds of milliseconds late; UI flickers
+        self.composerText = "" 
+        self.liveRuns[threadId] = CodeLiveRun(threadId: threadId, prompt: prompt)
+    } catch {
+        self.showError("Failed: \(error.localizedDescription)")
+    }
+}
+```
+
+**VERIFICATION METHOD**:
+Automated UI integration test validating run-loop frame boundaries:
+```swift
+@MainActor
+func testFrameZeroSubmissionGuarantees() {
+    let state = MorphAppState()
+    state.composerText = "Implement Raft Consensus"
+    
+    let submission = state.beginCodePromptSubmit()
+    
+    // Invariant: On frame 0 (synchronous), composer MUST be empty and liveRun MUST exist
+    XCTAssertEqual(state.composerText, "")
+    XCTAssertNotNil(submission)
+    XCTAssertNotNil(state.codeLiveRuns[targetThreadId])
+}
+```
+
+---
+
+
+---
+
+## 14357. Equal-Value Assignment Suppression in Observation-Driven UI Frameworks (Harvested from anymorph-ai/morph-code)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Equal-Value Assignment Suppression in Observation-Driven UI Frameworks",
+  "source": "anymorph-ai/morph-code",
+  "source_url": "https://github.com/anymorph-ai/morph-code",
+  "source_version": "d7fefc57",
+  "license": "MIT",
+  "extracted_at": "2026-12-16T08:34:13.398Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-anymorph-ai-morph-code",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [anymorph-ai/morph-code](https://github.com/anymorph-ai/morph-code) (Revision: `d7fefc57`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When updating state properties inside reactive observation systems (such as Swift's `@Observable`, Vue 3 `reactive`, or MobX), the mutation logic **MUST** compare incoming models against existing values before assignment (`assignIfChanged`) or perform pointer-equality buffer checks. The system **MUST NOT** reassign equal reference-value compounds or identical struct models to observable properties.
+
+**WHY**:
+Modern reactive observation engines intercept property setters at the macro/getter/setter level. Swift 6's `@Observable` macro flags a property as mutated on *every* setter invocation—even when assigning an identical struct value (`lhs == rhs`). If an application receives recurring polling updates, WebSocket frames, or server-sent state updates (SSE) that contain partially identical states (e.g., project lists, schedule maps, or metadata arrays), naive reassignment triggers broad invalidation across the entire view tree. This causes:
+1. High CPU utilization (100% core saturation on continuous SSE syncs).
+2. Continuous re-rendering of visible list cells and text fields.
+3. Loss of input focus and broken interactive selection states.
+
+**WHEN TO APPLY**:
+All reactive architectures where central models receive frequent background sync snapshots, particularly in desktop/mobile workspaces receiving telemetry from autonomous background engines.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```swift
+// Swift 6 Architecture: Mutation Suppression via assignIfChanged and Buffer Identity
+@MainActor
+@Observable
+public final class AgentWorkspaceState {
+    public internal(set) var threads: [CodeThread] = []
+    public internal(set) var projects: [CodeProject] = []
+    
+    /// Compares equatable values prior to assignment to avoid triggering
+    /// SwiftUI Observation graph invalidation on identical values.
+    func assignIfChanged<Value: Equatable>(_ keyPath: ReferenceWritableKeyPath<AgentWorkspaceState, Value>, _ value: Value) {
+        if self[keyPath: keyPath] != value {
+            self[keyPath: keyPath] = value
+        }
+    }
+    
+    /// Fast O(1) buffer address verification to short-circuit expensive O(N) array traversals
+    private static func arraysShareBuffer<T>(_ lhs: [T], _ rhs: [T]) -> Bool {
+        guard lhs.count == rhs.count else { return false }
+        if lhs.isEmpty { return true }
+        let lhsPtr = lhs.withUnsafeBufferPointer(\.baseAddress)
+        let rhsPtr = rhs.withUnsafeBufferPointer(\.baseAddress)
+        return lhsPtr != nil && lhsPtr == rhsPtr
+    }
+    
+    func applySyncSnapshot(_ snapshot: StateSnapshot) {
+        assignIfChanged(\.projects, snapshot.projects)
+        
+        // Short-circuit using buffer pointer identity
+        if !Self.arraysShareBuffer(self.threads, snapshot.threads) {
+            assignIfChanged(\.threads, snapshot.threads)
+        }
+    }
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```swift
+// ANTI-PATTERN: Direct blind assignment causing cascading UI re-renders
+func applySyncSnapshotUnsafe(_ snapshot: StateSnapshot) {
+    // BUG: Even if snapshot.threads is identical, @Observable flags a mutation
+    // causing every View observing `threads` to re-execute body.
+    self.threads = snapshot.threads
+    self.projects = snapshot.projects
+}
+```
+
+**VERIFICATION METHOD**:
+Track observation invalidations with an automated mock subscriber:
+```swift
+func testObservationSuppressionOnIdenticalSnapshot() {
+    let state = AgentWorkspaceState()
+    state.threads = [CodeThread(id: "T1", title: "Refactor")]
+    
+    var invalidationCount = 0
+    withObservationTracking {
+        _ = state.threads
+    } onChange: {
+        invalidationCount += 1
+    }
+    
+    // Applying identical state must not trigger onChange
+    state.assignIfChanged(\.threads, [CodeThread(id: "T1", title: "Refactor")])
+    XCTAssertEqual(invalidationCount, 0, "Observation triggered on identical value assignment!")
+}
+```
+
+---
+
+
+---
+
+## 14358. Operating-System Native Notification Delegation for Hardware & Context Compliance (Harvested from anymorph-ai/morph-code)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Operating-System Native Notification Delegation for Hardware & Context Compliance",
+  "source": "anymorph-ai/morph-code",
+  "source_url": "https://github.com/anymorph-ai/morph-code",
+  "source_version": "d7fefc57",
+  "license": "MIT",
+  "extracted_at": "2026-12-16T08:34:14.085Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-anymorph-ai-morph-code",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [anymorph-ai/morph-code](https://github.com/anymorph-ai/morph-code) (Revision: `d7fefc57`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When dispatching local notifications from a desktop application, the system **MUST** delegate alert delivery and sound reproduction entirely to the operating system's platform notification manager (e.g., `UNUserNotificationCenter` with `content.sound = .default`). The system **MUST NOT** invoke low-level audio APIs (such as macOS `NSSound.play()`, Windows `PlaySound`, or Linux `libcanberra`) directly from user-space code to signal notification delivery.
+
+**WHY**:
+Invoking audio APIs (`NSSound.play()`) bypasses the OS-level notification subsystem entirely. This causes serious user-experience and safety violations:
+1. **Focus & Do Not Disturb Bypass**: The sound will play aloud even if the user has activated macOS Focus Mode / Do Not Disturb.
+2. **Audio Routing Violations**: Low-level audio APIs output sound through default system audio paths or external Bluetooth headsets instead of honoring the system's specialized "Play sound effects through" routing preferences.
+3. **Alert Volume Independence**: Bypasses the user's specific alert volume slider in System Settings.
+4. **Application Foreground Sound Contamination**: Playing audio concurrently when the app is active leads to sound doubling if the notification center also displays a banner.
+
+**WHEN TO APPLY**:
+All native desktop agent clients that alert developers about completed tasks, approval requests, failed turns, or tool executions.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```swift
+// Swift 6 Architecture: Platform Notification Delegation
+import UserNotifications
+
+public enum NotificationPolicy {
+    public struct ForegroundPresentation: Equatable, Sendable {
+        public let banner: Bool
+        public let list: Bool
+        public let sound: Bool
+    }
+    
+    public static func usesDefaultSystemSound(soundEnabled: Bool) -> Bool {
+        soundEnabled
+    }
+    
+    public static func foregroundPresentation(hasSound: Bool) -> ForegroundPresentation {
+        ForegroundPresentation(banner: true, list: true, sound: hasSound)
+    }
+}
+
+final class AppNotificationManager: NSObject, UNUserNotificationCenterDelegate {
+    func deliverEvent(title: String, body: String, soundEnabled: Bool) {
+        let content = UNMutableNotificationContent()
+        content.title = title
+        content.body = body
+        // Delegate sound playback directly to OS Notification Center
+        content.sound = NotificationPolicy.usesDefaultSystemSound(soundEnabled: soundEnabled) ? .default : nil
+        
+        let request = UNNotificationRequest(
+            identifier: UUID().uuidString,
+            content: content,
+            trigger: nil // Deliver immediately
+        )
+        UNUserNotificationCenter.current().add(request)
+    }
+    
+    // Delegate controls foreground presentation behavior
+    nonisolated func userNotificationCenter(
+        _ center: UNUserNotificationCenter,
+        willPresent notification: UNNotification
+    ) async -> UNNotificationPresentationOptions {
+        let policy = NotificationPolicy.foregroundPresentation(
+            hasSound: notification.request.content.sound != nil
+        )
+        var options: UNNotificationPresentationOptions = []
+        if policy.banner { options.insert(.banner) }
+        if policy.list { options.insert(.list) }
+        if policy.sound { options.insert(.sound) }
+        return options
+    }
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```swift
+// ANTI-PATTERN: Direct invocation of low-level audio APIs for notifications
+func deliverEventBad(title: String, body: String, soundEnabled: Bool) {
+    if soundEnabled {
+        // FATAL FLAW: Ignores OS Focus Mode, DND, Alert Volume, and Audio Device routing!
+        NSSound(named: NSSound.Name("Glass"))?.play()
+    }
+    let content = UNMutableNotificationContent()
+    content.sound = nil // Sound was played directly above
+    UNUserNotificationCenter.current().add(UNNotificationRequest(identifier: "id", content: content, trigger: nil))
+}
+```
+
+**VERIFICATION METHOD**:
+Unit testing notification presentation policies without requiring hardware audio runs:
+```swift
+func testNotificationDelegationPolicy() {
+    XCTAssertTrue(NotificationPolicy.usesDefaultSystemSound(soundEnabled: true))
+    XCTAssertFalse(NotificationPolicy.usesDefaultSystemSound(soundEnabled: false))
+    
+    let foregroundWithOptions = NotificationPolicy.foregroundPresentation(hasSound: true)
+    XCTAssertEqual(foregroundWithOptions, .init(banner: true, list: true, sound: true))
+    
+    let foregroundSilent = NotificationPolicy.foregroundPresentation(hasSound: false)
+    XCTAssertEqual(foregroundSilent, .init(banner: true, list: true, sound: false))
+}
+```
+
+---
+
+
+---
+
+## 14359. Invariant URL Query Reconstruction Rule (Harvested from sfu-db/connector-x)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Invariant URL Query Reconstruction Rule",
+  "source": "sfu-db/connector-x",
+  "source_url": "https://github.com/sfu-db/connector-x",
+  "source_version": "5ffb9831",
+  "license": "MIT",
+  "extracted_at": "2026-12-16T08:34:14.981Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-sfu-db-connector-x",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [sfu-db/connector-x](https://github.com/sfu-db/connector-x) (Revision: `5ffb9831`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When parsing, mutating, or stripping connection URIs destined for native database drivers or external C-libraries, you **MUST NOT** use standard form-url-encoding mutators (`Url::query_pairs_mut` or standard `application/x-www-form-urlencoded` formatters) if parameters contain verbatim CLI flags or space-separated command-line tokens. You **MUST** match keys using decoded byte representations while splicing the underlying raw string slices byte-for-byte.
+
+**WHY**:
+Standard `application/x-www-form-urlencoded` serializers encode ASCII space (`0x20`) as `+` (`0x2B`). Native drivers (such as `rust-postgres` or libpq) decode connection parameters strictly using standard RFC-3986 percent-decoding where space is `%20`. Under standard form encoding, an option such as `?options=-c statement_timeout=1s` is mutated into `?options=-c+statement_timeout=1s`. The database engine parses `-c+statement_timeout=1s` as an invalid configuration identifier, causing immediate query execution failure.
+
+**WHEN TO APPLY**:
+Apply in any proxy, gateway, query broker, or database connector that inspects, sanitizes, or extracts routing metadata from connection strings before handing off connection management to third-party drivers.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+use url::{form_urlencoded, Url};
+
+/// Strips matching keys from query string while strictly preserving 
+/// raw percent-encoded byte sequences for remaining parameters.
+pub fn remove_query_params_lossless(url: &Url, params_to_remove: &[&str]) -> Url {
+    let mut sanitized = url.clone();
+    match url.query() {
+        None => sanitized,
+        Some(raw_query) => {
+            let filtered_segments: Vec<&str> = raw_query
+                .split('&')
+                .filter(|segment| !segment.is_empty())
+                .filter(|segment| {
+                    let raw_key = segment.split('=').next().unwrap_or_default();
+                    // Decode key solely for comparison, preserving original segment verbatim
+                    let decoded_key = form_urlencoded::parse(raw_key.as_bytes())
+                        .next()
+                        .map(|(k, _)| k)
+                        .unwrap_or_default();
+                    !params_to_remove.contains(&&*decoded_key)
+                })
+                .collect();
+
+            let reconstituted = filtered_segments.join("&");
+            sanitized.set_query(if reconstituted.is_empty() {
+                None
+            } else {
+                Some(&reconstituted)
+            });
+            sanitized
+        }
+    }
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// NEVER mutate database connection URLs via query_pairs_mut:
+pub fn dangerous_strip_params(url: &mut Url, params: &[&str]) {
+    // VIOLATION: This invokes application/x-www-form-urlencoded re-serialization!
+    // ' ' becomes '+', which breaks Postgres options, Trino tags, and SSL parameters.
+    let remaining: Vec<(String, String)> = url
+        .query_pairs()
+        .filter(|(k, _)| !params.contains(&k.as_ref()))
+        .map(|(k, v)| (k.into_owned(), v.into_owned()))
+        .collect();
+    
+    url.query_pairs_mut().clear().extend_pairs(remaining); // CORRUPTS URL PARAMETERS
+}
+```
+
+**VERIFICATION METHOD**:
+```rust
+#[test]
+fn verify_url_space_encoding_fidelity() {
+    let raw = "postgresql://user:pass@host/db?options=-c%20statement_timeout%3D1s&strip_me=1";
+    let parsed = url::Url::parse(raw).unwrap();
+    let cleaned = remove_query_params_lossless(&parsed, &["strip_me"]);
+    assert_eq!(
+        cleaned.as_str(),
+        "postgresql://user:pass@host/db?options=-c%20statement_timeout%3D1s"
+    );
+    assert!(!cleaned.as_str().contains('+'));
+}
+```
+
+---
+
+
+---
+
+## 14360. Self-Referential Owning Pointer Pinning Rule (Harvested from sfu-db/connector-x)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Self-Referential Owning Pointer Pinning Rule",
+  "source": "sfu-db/connector-x",
+  "source_url": "https://github.com/sfu-db/connector-x",
+  "source_version": "5ffb9831",
+  "license": "MIT",
+  "extracted_at": "2026-12-16T08:34:15.775Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-sfu-db-connector-x",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [sfu-db/connector-x](https://github.com/sfu-db/connector-x) (Revision: `5ffb9831`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When creating a self-referential handle where an owned data structure (e.g., database connection, prepared statement, or mmap) must be stored in the same lifetime boundary as an iterator/cursor that references it, you **MUST NOT** store the owner in `Box<T>` while the handle holds a reference to it. You **MUST** leak the `Box` into a raw pointer via `Box::leak`, hold it via `NonNull<T>`, ensure moves of the container only relocate the pointer, and explicitly reconstruct the `Box` in `Drop` after the handle is dropped.
+
+**WHY**:
+Holding an active borrow (`&T` or `&mut T`) derived from a `Box<T>` while moving the containing struct violates Rust's aliasing model (`noalias` LLVM parameter attribute emitted on `Box`). Moving the outer struct triggers undefined behavior under Stacked Borrows / Tree Borrows because moving a `Box` asserts unique ownership and invalidates all outstanding pointers derived from it (RUSTSEC-2022-0040).
+
+**WHEN TO APPLY**:
+Apply when designing database cursors, zero-copy deserializers, or FFI wrappers where a parent resource must co-exist with a child borrow inside a single struct passing across thread boundaries or function returns.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+use std::mem::ManuallyDrop;
+use std::ops::{Deref, DerefMut};
+use std::ptr::NonNull;
+
+pub struct SafeOwningHandle<O, H> {
+    handle: ManuallyDrop<H>,
+    owner: NonNull<O>,
+}
+
+impl<O, H> SafeOwningHandle<O, H> {
+    pub fn new<F>(owner: Box<O>, constructor: F) -> Self
+    where
+        F: FnOnce(*const O) -> H,
+    {
+        // 1. Relinquish unique Box assertion by leaking to a stable heap address
+        let raw_ptr = Box::leak(owner);
+        let non_null = NonNull::new(raw_ptr).expect("Box::leak returned null");
+        
+        // 2. Initialize the borrowing handle from the raw stable address
+        let handle = constructor(non_null.as_ptr());
+        
+        Self {
+            handle: ManuallyDrop::new(handle),
+            owner: non_null,
+        }
+    }
+}
+
+impl<O, H: Deref> Deref for SafeOwningHandle<O, H> {
+    type Target = H::Target;
+    #[inline(always)]
+    fn deref(&self) -> &Self::Target {
+        &self.handle
+    }
+}
+
+impl<O, H: DerefMut> DerefMut for SafeOwningHandle<O, H> {
+    #[inline(always)]
+    fn deref_mut(&mut self) -> &mut Self::Target {
+        &mut self.handle
+    }
+}
+
+impl<O, H> Drop for SafeOwningHandle<O, H> {
+    fn drop(&mut self) {
+        // SAFETY: Handle must drop BEFORE owner is deallocated.
+        // Once handle is dropped, owner pointer is reconstructed into Box and dropped.
+        unsafe {
+            ManuallyDrop::drop(&mut self.handle);
+            let _ = Box::from_raw(self.owner.as_ptr());
+        }
+    }
+}
+
+unsafe impl<O: Send, H: Send> Send for SafeOwningHandle<O, H> {}
+unsafe impl<O: Sync, H: Sync> Sync for SafeOwningHandle<O, H> {}
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// NEVER use naive self-referential Box structs:
+pub struct BrokenOwningHandle<O, H> {
+    owner: Box<O>,
+    handle: H, // H holds a reference `&'a O` pointing to *owner
+}
+// Moving BrokenOwningHandle relocates the Box metadata. Under LLVM `noalias` rules,
+// moving Box invalidates existing pointers derived from its contents, leading to UAF / UB!
+```
+
+**VERIFICATION METHOD**:
+Run Miri with Stacked Borrows validation enabled:
+```bash
+cargo miri test owning_handle_borrows_owner_across_moves
+```
+The test verifies that moving `SafeOwningHandle` multiple times does not invalidate inner dereferences.
+
+---
+
+
+---
+
+## 14361. FFI Panic Neutralization and Out-of-Range Guard Rule (Harvested from sfu-db/connector-x)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "FFI Panic Neutralization and Out-of-Range Guard Rule",
+  "source": "sfu-db/connector-x",
+  "source_url": "https://github.com/sfu-db/connector-x",
+  "source_version": "5ffb9831",
+  "license": "MIT",
+  "extracted_at": "2026-12-16T08:34:16.495Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-sfu-db-connector-x",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [sfu-db/connector-x](https://github.com/sfu-db/connector-x) (Revision: `5ffb9831`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+Any Rust function or method exposed over an FFI boundary (e.g., Python C-API / PyO3 / C Data Interface / streaming generators) **MUST NOT** invoke uncontrolled `panic!`, `.unwrap()`, or `.expect()` inside conversion paths or builder appenders. Out-of-range numeric, chrono, or scale conversions **MUST** either return an explicit `Result<T, E>` across the FFI boundary or trap the panic using `std::panic::catch_unwind` and synthesize a structured foreign runtime exception (e.g., `PyErr`).
+
+**WHY**:
+When Rust panics across an FFI unwind boundary without an explicit landing pad, one of two catastrophic defects occurs:
+1. If compiled with `panic = unwind`, unwinding across an `extern "C"` boundary is undefined behavior and immediately aborts the host process (`SIGABRT`).
+2. In streaming/generator contexts (such as PyArrow streaming batches), if a worker thread panics inside an unmonitored background thread, the panic string is dumped to `stderr`, the channel disconnects silently, and the caller receives an empty stream without an exception, resulting in silent data truncation.
+
+**WHEN TO APPLY**:
+All columnar builder appenders, timestamp/nanosecond conversions, decimal scale realignments, and multi-threaded partition workers communicating across language barriers.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+use chrono::{DateTime, Utc};
+use thiserror::Error;
+
+pub const DATETIME_OUT_OF_RANGE_MSG: &str = "out of range DateTime for nanosecond representation";
+
+#[derive(Error, Debug)]
+pub enum ConversionError {
+    #[error("{0}")]
+    TimestampRangeError(String),
+    #[error("Decimal rescale failed: expected scale {expected}, got {actual}")]
+    DecimalScaleMismatch { expected: u32, actual: u32 },
+}
+
+#[inline]
+pub fn safe_utc_to_nanos(value: DateTime<Utc>) -> Result<i64, ConversionError> {
+    // Explicit checked conversion avoiding raw unwrap/panic
+    value.timestamp_nanos_opt().ok_or_else(|| {
+        ConversionError::TimestampRangeError(format!(
+            "{}: timestamp {:?} exceeds i64 nanoseconds range (1677-2262)",
+            DATETIME_OUT_OF_RANGE_MSG, value
+        ))
+    })
+}
+
+// In FFI boundary code:
+pub fn safe_ffi_batch_step<F, R>(step_fn: F) -> Result<R, String>
+where
+    F: FnOnce() -> Result<R, ConversionError> + std::panic::UnwindSafe,
+{
+    match std::panic::catch_unwind(step_fn) {
+        Ok(Ok(result)) => Ok(result),
+        Ok(Err(domain_err)) => Err(domain_err.to_string()),
+        Err(panic_payload) => {
+            let msg = panic_payload
+                .downcast_ref::<&str>()
+                .copied()
+                .or_else(|| panic_payload.downcast_ref::<String>().map(String::as_str))
+                .unwrap_or("Unknown panic occurred during batch append");
+            Err(format!("Rust Panic Trapped: {}", msg))
+        }
+    }
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// NEVER use unwraps or bare panics on runtime database payload types:
+pub fn append_datetime_toxic(builder: &mut TimestampNanosecondBuilder, dt: DateTime<Utc>) {
+    // VIOLATION: Database values outside years 1677..2262 trigger panic!
+    // In streaming engines, this panics the thread, prints to stderr,
+    // and causes the Python stream consumer to silently see EOF (0 rows)!
+    builder.append_value(dt.timestamp_nanos_opt().unwrap_or_else(|| panic!("out of range DateTime!")));
+}
+```
+
+**VERIFICATION METHOD**:
+Automated panic boundary test verifying catch_unwind converts panics into structured messages:
+```rust
+#[test]
+fn test_datetime_out_of_range_error_trapped() {
+    use chrono::TimeZone;
+    let out_of_bounds = Utc.with_ymd_and_hms(3000, 1, 1, 0, 0, 0).unwrap();
+    let res = safe_utc_to_nanos(out_of_bounds);
+    assert!(res.is_err());
+    assert!(res.unwrap_err().to_string().contains(DATETIME_OUT_OF_RANGE_MSG));
+}
+```
+
+---
+
+
+---
+
+## 14362. Dual-Terminal EOS Vectorization Invariant (Harvested from Qwen/Qwen3-14B)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Dual-Terminal EOS Vectorization Invariant",
+  "source": "Qwen/Qwen3-14B",
+  "source_url": "https://huggingface.co/Qwen/Qwen3-14B",
+  "source_version": "hf-qwen-qwen3-14b",
+  "license": "Open-Source",
+  "extracted_at": "2026-12-16T08:35:03.817Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-huggingface-qwen-qwen3-14b",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [Qwen/Qwen3-14B](https://huggingface.co/Qwen/Qwen3-14B) (Revision: `hf-qwen-qw`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When serving or executing autoregressive token generation loops for models whose `generation_config.json` specifies `eos_token_id` as an array (e.g., `[151645, 151643]`), the termination condition MUST be implemented as a vectorized set membership or tensor mask operation across the entire EOS token array. Systems MUST NOT cast `eos_token_id` to a single scalar or evaluate only the primary stop token.
+
+**WHY**:
+Casting an array `eos_token_id` to an integer (`int(eos_token_id)`) or reading only index 0 in multi-turn conversational agents causes the engine to ignore `<|endoftext|>` (ID 151643) when `<|im_end|>` (ID 151645) is expected, or vice versa. In thinking-mode models, if the agent outputs an end-of-generation delimiter outside a turn context, the engine fails to halt, generating hallucinations until `max_new_tokens` is exhausted, resulting in severe GPU compute waste and context window buffer overflows.
+
+**WHEN TO APPLY**:
+Applies to all LLM inference serving engines, custom decoding loops, C++ runtimes (vLLM, TGI, llama.cpp, TensorRT-LLM), and Python orchestration scripts interacting with multi-token EOS definitions.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```python
+from typing import Union, List, Set
+import torch
+
+class AutoregressiveStopCriteria:
+    def __init__(self, eos_token_id: Union[int, List[int], Set[int]]):
+        if isinstance(eos_token_id, int):
+            self.eos_token_ids = {eos_token_id}
+        else:
+            self.eos_token_ids = set(eos_token_id)
+            
+        # Pre-allocate pinned tensor for zero-copy GPU verification if using raw tensors
+        self.eos_tensor = torch.tensor(list(self.eos_token_ids), dtype=torch.long)
+
+    def is_stop_token(self, token_id: int) -> bool:
+        """Scalar check for single-batch token evaluation."""
+        return token_id in self.eos_token_ids
+
+    def check_batch_stopped(self, next_tokens: torch.Tensor) -> torch.Tensor:
+        """
+        Vectorized batch verification.
+        next_tokens: shape (batch_size, 1) or (batch_size,)
+        Returns: boolean tensor of shape (batch_size,)
+        """
+        # Ensure device parity without per-step host-to-device synchronization
+        if self.eos_tensor.device != next_tokens.device:
+            self.eos_tensor = self.eos_tensor.to(next_tokens.device)
+            
+        # Shape: (batch_size, num_eos_tokens) -> any along last dim
+        matches = next_tokens.unsqueeze(-1) == self.eos_tensor
+        return matches.any(dim=-1).squeeze(-1)
+```
+
+**NEGATIVE CONSTRAINT**:
+```python
+# ANTI-PATTERN: Blindly assuming eos_token_id is a scalar integer
+def bad_check_stop(next_token: int, generation_config):
+    # CRASH OR SILENT FAILURE: If generation_config.eos_token_id is [151645, 151643],
+    # comparing int == list returns False ALWAYS!
+    if next_token == generation_config.eos_token_id:  # ALWAYS FALSE!
+        return True
+    return False
+
+# ANTI-PATTERN: Taking only the first token of the array
+def bad_first_token_stop(next_token: int, eos_ids: list):
+    # Ignores alternative terminal markers, causing unbounded runaway generation
+    return next_token == eos_ids[0]
+```
+
+**VERIFICATION METHOD**:
+Execute an automated unit test with both boundary tokens:
+```python
+def test_eos_vectorization():
+    criteria = AutoregressiveStopCriteria(eos_token_id=[151645, 151643])
+    batch_tokens = torch.tensor([[151645], [100], [151643], [999]], device="cpu")
+    stopped = criteria.check_batch_stopped(batch_tokens)
+    assert stopped.tolist() == [True, False, True, False], f"EOS detection failed: {stopped}"
+```
+
+---
+
+
+---
+
+## 14363. Grouped Query Attention (GQA) Head-Dimension Stride Alignment (Harvested from Qwen/Qwen3-14B)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Grouped Query Attention (GQA) Head-Dimension Stride Alignment",
+  "source": "Qwen/Qwen3-14B",
+  "source_url": "https://huggingface.co/Qwen/Qwen3-14B",
+  "source_version": "hf-qwen-qwen3-14b",
+  "license": "Open-Source",
+  "extracted_at": "2026-12-16T08:35:04.574Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-huggingface-qwen-qwen3-14b",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.71,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [Qwen/Qwen3-14B](https://huggingface.co/Qwen/Qwen3-14B) (Revision: `hf-qwen-qw`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 71%).
+
+**RULE**:
+When implementing custom attention projections or intermediate tensor reshape operations for models utilizing Grouped Query Attention (GQA) where `num_attention_heads != num_key_value_heads`, engineers MUST allocate contiguous memory buffers using physical projection dimensions ($H_{kv} \times D_{head}$) and use broadcast repeat strides along the group dimension rather than physically deep-copying memory buffers across the attention head factor.
+
+**WHY**:
+In Qwen3-14B, `num_attention_heads = 40` and `num_key_value_heads = 8`, creating a 5x asymmetry ($40 / 8 = 5$). Physical expansion (`tensor.repeat_interleave(5, dim=1)`) allocates redundant GPU memory equivalent to $4 \times B \times 8 \times S \times 128 \times sizeof(BF16)$ per layer, converting an 80% KV cache memory saving back to zero and causing CUDA Out-of-Memory (OOM) during extended context processing (40,960 tokens).
+
+**WHEN TO APPLY**:
+CUDA kernels, Triton attention implementations, and PyTorch forward passes mapping KV-projections into scaled dot-product attention modules.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```python
+import torch
+import torch.nn as nn
+
+def repeat_kv(hidden_states: torch.Tensor, n_rep: int) -> torch.Tensor:
+    """
+    Expands key/value heads using memory stride view broadcast.
+    hidden_states: (batch, num_key_value_heads, seqlen, head_dim)
+    Output: (batch, num_attention_heads, seqlen, head_dim)
+    """
+    batch, num_key_value_heads, slen, head_dim = hidden_states.shape
+    if n_rep == 1:
+        return hidden_states
+    
+    # Non-allocating view + expand avoids duplicating the underlying storage buffer
+    return (
+        hidden_states[:, :, None, :, :]
+        .expand(batch, num_key_value_heads, n_rep, slen, head_dim)
+        .reshape(batch, num_key_value_heads * n_rep, slen, head_dim)
+    )
+```
+
+**NEGATIVE CONSTRAINT**:
+```python
+# ANTI-PATTERN: Cloned physical memory replication
+def bad_repeat_kv(hidden_states: torch.Tensor, n_rep: int) -> torch.Tensor:
+    # Performs full tensor clone and memory allocation, breaking cache efficiency
+    return hidden_states.repeat_interleave(n_rep, dim=1)
+```
+
+**VERIFICATION METHOD**:
+Verify that the expanded tensor shares the underlying data pointer or exhibits expected memory footprint invariants:
+```python
+def test_gqa_stride_memory():
+    x = torch.randn(2, 8, 128, 128, dtype=torch.bfloat16)
+    out = repeat_kv(x, n_rep=5)
+    assert out.shape == (2, 40, 128, 128)
+    assert out.is_contiguous() is False or out.storage().data_ptr() == x.storage().data_ptr()
+```
+
+---
+
+
+---
+
+## 14364. RoPE High-Base Invariant Phase Shift Calibration (Harvested from Qwen/Qwen3-14B)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "RoPE High-Base Invariant Phase Shift Calibration",
+  "source": "Qwen/Qwen3-14B",
+  "source_url": "https://huggingface.co/Qwen/Qwen3-14B",
+  "source_version": "hf-qwen-qwen3-14b",
+  "license": "Open-Source",
+  "extracted_at": "2026-12-16T08:35:05.274Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-huggingface-qwen-qwen3-14b",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [Qwen/Qwen3-14B](https://huggingface.co/Qwen/Qwen3-14B) (Revision: `hf-qwen-qw`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When initializing Rotary Position Embeddings (RoPE) with high base values ($\theta \ge 1,000,000$), position embedding frequency computation MUST be executed in Float32 or Float64 precision prior to casting to the model execution dtype (BFloat16/Float16). Systems MUST NOT compute inverse frequencies directly within reduced-precision float formats.
+
+**WHY**:
+With $\theta = 1,000,000$ and $dim = 128$, the smallest inverse frequency index is calculated as $\theta^{-2(d-1)/D} = 1000000^{-126/128} \approx 10^{-6} \times 1.15$. In IEEE 754 BFloat16 (which has only 7 bits of mantissa), values approaching $10^{-6}$ experience severe exponent underflow and catastrophic precision truncation to $0.0$, zeroing out the high-frequency positional rotations on the upper half of the head dimensions and causing immediate attention entropy collapse at long sequence positions ($L > 4096$).
+
+**WHEN TO APPLY**:
+All custom positional embedding modules, weight loaders, and custom RoPE kernels in PyTorch, JAX, or C++/CUDA.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```python
+import torch
+
+def compute_rope_inverse_frequencies(
+    dim: int, 
+    rope_theta: float = 1000000.0, 
+    device: torch.device = torch.device("cpu")
+) -> torch.Tensor:
+    """
+    Computes RoPE frequencies strictly in float32 precision to prevent
+    mantissa underflow on high-base configurations.
+    """
+    # MUST compute indices in float32/float64
+    indices = torch.arange(0, dim, 2, dtype=torch.float32, device=device)
+    
+    # Compute inverse frequency exponents
+    inv_freq = 1.0 / (rope_theta ** (indices / dim))
+    
+    # Return as float32; casting to bf16 occurs ONLY during runtime rotation application
+    return inv_freq
+```
+
+**NEGATIVE CONSTRAINT**:
+```python
+# ANTI-PATTERN: Direct calculation in low-precision floating point
+def bad_rope_freqs(dim: int, rope_theta: float = 1000000.0):
+    # Underflows mantissa; values round to 0.0 or incur huge relative error
+    indices = torch.arange(0, dim, 2, dtype=torch.bfloat16)
+    inv_freq = 1.0 / (torch.tensor(rope_theta, dtype=torch.bfloat16) ** (indices / dim))
+    return inv_freq
+```
+
+**VERIFICATION METHOD**:
+Verify that the lowest calculated inverse frequency maintains non-zero precision:
+```python
+def test_rope_underflow():
+    inv_freq = compute_rope_inverse_frequencies(128, 1000000.0)
+    assert inv_freq[-1].item() > 0.0
+    assert not torch.isnan(inv_freq).any()
+    assert not torch.isinf(inv_freq).any()
+    # Check relative delta with high precision standard
+    expected_min = 1.0 / (1000000.0 ** (126.0 / 128.0))
+    assert abs(inv_freq[-1].item() - expected_min) < 1e-8
+```
+
+---

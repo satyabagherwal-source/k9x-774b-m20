@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-16T08:16:34.682Z",
-  "total_cycles_completed": 18226,
-  "total_learnings_persisted": 18226,
-  "total_rules_promoted": 15537,
+  "last_updated": "2026-12-16T08:35:06.203Z",
+  "total_cycles_completed": 18229,
+  "total_learnings_persisted": 18229,
+  "total_rules_promoted": 15546,
   "history": [
-    {
-      "timestamp": "2026-12-15T15:20:51.126Z",
-      "repository": "gravitl/netmaker",
-      "learningId": "learn-github-gravitl-netmaker",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-15T15:20:54.813Z",
-      "repository": "StarRocks/starrocks",
-      "learningId": "learn-github-starrocks-starrocks",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-15T15:37:56.662Z",
-      "repository": "sindresorhus/got",
-      "learningId": "learn-github-sindresorhus-got",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-15T15:38:01.880Z",
       "repository": "moby/buildkit",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-16T08:16:34.682Z",
       "repository": "sharkdp/bat",
       "learningId": "learn-github-sharkdp-bat",
+      "promotedRulesCount": 3,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-16T08:34:15.045Z",
+      "repository": "anymorph-ai/morph-code",
+      "learningId": "learn-github-anymorph-ai-morph-code",
+      "promotedRulesCount": 3,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-16T08:34:17.416Z",
+      "repository": "sfu-db/connector-x",
+      "learningId": "learn-github-sfu-db-connector-x",
+      "promotedRulesCount": 3,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-16T08:35:06.203Z",
+      "repository": "Qwen/Qwen3-14B",
+      "learningId": "learn-huggingface-qwen-qwen3-14b",
       "promotedRulesCount": 3,
       "status": "PROMOTED"
     }

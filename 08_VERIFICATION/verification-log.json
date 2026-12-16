@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261214-GFCK",
-    "timestamp": "2026-12-14T05:40:37.940Z",
-    "repository": "fabio-rovai/open-ontologies",
-    "learningId": "learn-github-fabio-rovai-open-ontologies",
-    "contentHash": "153cf7a29e64d4357a3cb397cd0368bef4ef72e6dc464b12c05d649b1f3ef1f7",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261214-GKF4",
-    "timestamp": "2026-12-14T05:40:44.512Z",
-    "repository": "tursodatabase/turso",
-    "learningId": "learn-github-tursodatabase-turso",
-    "contentHash": "c311e0ccb367708238b152dab1727202896e72ea7b4caa425356d691461b92c7",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261214-YYDT",
-    "timestamp": "2026-12-14T05:55:02.417Z",
-    "repository": "google/embeddinggemma-2",
-    "learningId": "learn-huggingface-google-embeddinggemma-2",
-    "contentHash": "e35ea6b52ad0a30d72772a2519085d5ad4a475a48a8c24be397479054ddd7888",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261214-FR4H",
     "timestamp": "2026-12-14T06:08:06.161Z",
     "repository": "canberkkkkkk/ema-lightning",
@@ -7490,6 +7445,51 @@
     "repository": "sharkdp/bat",
     "learningId": "learn-github-sharkdp-bat",
     "contentHash": "0354612f22cf8172e6b5cf77c12feeffee26aed9f62f7964e54c98fc71f5f824",
+    "status": "VERIFIED",
+    "promotedRulesCount": 3,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261216-JEKA",
+    "timestamp": "2026-12-16T08:34:15.034Z",
+    "repository": "anymorph-ai/morph-code",
+    "learningId": "learn-github-anymorph-ai-morph-code",
+    "contentHash": "4f1eca4ad1bff1ff33010c659accfaf84bb95d6160a34a8b9a95858f9a0efa3c",
+    "status": "VERIFIED",
+    "promotedRulesCount": 3,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261216-JGE6",
+    "timestamp": "2026-12-16T08:34:17.406Z",
+    "repository": "sfu-db/connector-x",
+    "learningId": "learn-github-sfu-db-connector-x",
+    "contentHash": "f076660079ba5d9265243b96ca9bbf287390a386eed087112655158f102eb720",
+    "status": "VERIFIED",
+    "promotedRulesCount": 3,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261216-KI1C",
+    "timestamp": "2026-12-16T08:35:06.192Z",
+    "repository": "Qwen/Qwen3-14B",
+    "learningId": "learn-huggingface-qwen-qwen3-14b",
+    "contentHash": "2edbae2481c57f0bb60b6da286e75bb745288b8913f7b04ab28391837128ff4d",
     "status": "VERIFIED",
     "promotedRulesCount": 3,
     "barriers": {

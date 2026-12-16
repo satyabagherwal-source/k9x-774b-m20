@@ -19360,3 +19360,7 @@
 | `CYCLE-20261216-WODQ` | `2026-12-16T08:16:34.670Z` | `sharkdp/bat` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14353, Rule 14354, Rule 14355` | Yes (`0354612f...`) |
 | `CYCLE-2026-12-16-PROJ-EVOLVE` | `2026-12-16T08:17:13.396Z` | `hf-internscience-sage-a1.5` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-A5458B95` [Domain H] | Yes (`c1bb77a3...`) |
 | `CYCLE-2026-12-16-PROJ-EVOLVE` | `2026-12-16T08:17:51.361Z` | `uzairansaruzi-hermex` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-76EC3D21` [Domain H] | Yes (`5fa55d70...`) |
+| `CYCLE-20261216-JEKA` | `2026-12-16T08:34:15.034Z` | `anymorph-ai/morph-code` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14356, Rule 14357, Rule 14358` | Yes (`4f1eca4a...`) |
+| `CYCLE-20261216-JGE6` | `2026-12-16T08:34:17.406Z` | `sfu-db/connector-x` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14359, Rule 14360, Rule 14361` | Yes (`f0766600...`) |
+| `CYCLE-20261216-KI1C` | `2026-12-16T08:35:06.192Z` | `Qwen/Qwen3-14B` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14362, Rule 14363, Rule 14364` | Yes (`2edbae24...`) |
+| `CYCLE-2026-12-16-PROJ-EVOLVE` | `2026-12-16T08:35:44.261Z` | `anymorph-ai-morph-code` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-32BB2961` [Domain H] | Yes (`88ac8575...`) |

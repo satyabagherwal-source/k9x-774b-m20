@@ -4673,10 +4673,10 @@
     "repository": "sfu-db/connector-x",
     "platform": "github",
     "sourceUrl": "https://github.com/sfu-db/connector-x",
-    "sourceVersion": "52d85db6",
+    "sourceVersion": "5ffb9831",
     "license": "MIT",
-    "contentHash": "2402c5c42f20f797665115226593ace345b26bd6b94951171508974f831d546a",
-    "lastHarvestedAt": "2026-12-13T04:17:36.330Z",
+    "contentHash": "f076660079ba5d9265243b96ca9bbf287390a386eed087112655158f102eb720",
+    "lastHarvestedAt": "2026-12-16T08:34:17.410Z",
     "learningId": "learn-github-sfu-db-connector-x"
   },
   "stenciljs-core": {
@@ -10525,8 +10525,8 @@
     "sourceUrl": "https://huggingface.co/Qwen/Qwen3-14B",
     "sourceVersion": "hf-qwen-qwen3-14b",
     "license": "Open-Source",
-    "contentHash": "1edc919936bc07688654bacb4cc057a27acee48a53ae765a62604166bb846f4d",
-    "lastHarvestedAt": "2026-12-08T05:33:17.039Z",
+    "contentHash": "2edbae2481c57f0bb60b6da286e75bb745288b8913f7b04ab28391837128ff4d",
+    "lastHarvestedAt": "2026-12-16T08:35:06.196Z",
     "learningId": "learn-huggingface-qwen-qwen3-14b"
   },
   "solaceproducts-solace-agent-mesh": {
@@ -14293,10 +14293,10 @@
     "repository": "anymorph-ai/morph-code",
     "platform": "github",
     "sourceUrl": "https://github.com/anymorph-ai/morph-code",
-    "sourceVersion": "744c3756",
+    "sourceVersion": "d7fefc57",
     "license": "MIT",
-    "contentHash": "2e527b47963ec104190abd8cddf1799c7e19463522f49bff609c89d1b11d4cd5",
-    "lastHarvestedAt": "2026-12-09T14:09:41.500Z",
+    "contentHash": "4f1eca4ad1bff1ff33010c659accfaf84bb95d6160a34a8b9a95858f9a0efa3c",
+    "lastHarvestedAt": "2026-12-16T08:34:15.039Z",
     "learningId": "learn-github-anymorph-ai-morph-code"
   },
   "hf-sc117-qwen4-35b-a3b-abliterated-ud-gguf": {

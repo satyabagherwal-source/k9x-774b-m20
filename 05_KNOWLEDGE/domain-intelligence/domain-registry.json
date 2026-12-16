@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-16T08:17:53.021Z",
-  "total_records": 4183,
+  "last_updated": "2026-12-16T08:35:49.550Z",
+  "total_records": 4186,
   "domains": {
     "A": {
       "total": 45,
@@ -2373,7 +2373,7 @@
       ]
     },
     "H": {
-      "total": 1107,
+      "total": 1110,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -3481,7 +3481,10 @@
         "domain_intelligence-technical-construction-intelligence-sharkdp-bat-learnings-core-invariants",
         "DOM-H-A5458B95",
         "DOM-H-76EC3D21",
-        "domain_intelligence-technical-construction-intelligence-uzairansaruzi-hermex-learnings-core-invarian"
+        "domain_intelligence-technical-construction-intelligence-uzairansaruzi-hermex-learnings-core-invarian",
+        "domain_intelligence-technical-construction-intelligence-qwen-qwen3-14b-core-invariants",
+        "domain_intelligence-technical-construction-intelligence-hf-qwen-qwen3-14b-learnings-core-invariants",
+        "DOM-H-32BB2961"
       ]
     },
     "I": {
@@ -41410,8 +41413,8 @@
       "title": "Architecture Intelligence: sfu-db/connector-x Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-sfu-db-connector-x-architecture-intelligence-sfu-db-connector-x-core-invariants.md",
       "repository": "sfu-db/connector-x",
-      "content_hash": "85c52b4b144eaa844e10aecabe8a67a367cb04eeb1c21e90bd557107413304cd",
-      "created_at": "2026-12-13T04:17:37.184Z"
+      "content_hash": "4b3cb4229a6e7d1fe384d531d15d3c7aa26f9a87c3a7268b6970b06720937f3a",
+      "created_at": "2026-12-16T08:34:18.712Z"
     },
     "domain_intelligence-research-knowledge-intelligence-sfu-db-connector-x-learnings-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-sfu-db-connector-x-learnings-core-invariants",
@@ -47470,8 +47473,8 @@
       "title": "Architecture Intelligence: sfu-db-connector-x-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-sfu-db-connector-x-learnings-architecture-intelligence-sfu-db-connector-x-learni.md",
       "repository": "sfu-db-connector-x-learnings",
-      "content_hash": "e075872e0b1b12884b04776ba20573052da16dda05d09880e2295ba25c1d00d6",
-      "created_at": "2026-12-13T04:17:43.198Z"
+      "content_hash": "65ca3382ff50d6b6e32b49c471c2f3ec0de7ebb040581e361d960d7e4cb746cd",
+      "created_at": "2026-12-16T08:35:49.550Z"
     },
     "domain_intelligence-research-knowledge-intelligence-sand-ai-magi-2-preview-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-sand-ai-magi-2-preview-core-invariants",
@@ -65580,8 +65583,8 @@
       "title": "Architecture Intelligence: anymorph-ai/morph-code Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-anymorph-ai-morph-code-architecture-intelligence-anymorph-ai-morph-code-core-inv.md",
       "repository": "anymorph-ai/morph-code",
-      "content_hash": "232ca9aa8ff62ac87f5d4d730e879c9e229b0351610fb625ff42c10af871c21d",
-      "created_at": "2026-12-09T14:09:42.055Z"
+      "content_hash": "86b494cd429c7b7cc3a080e864c62b264fc321ee1ec0d454aa23f1611fb479b7",
+      "created_at": "2026-12-16T08:34:16.334Z"
     },
     "domain_intelligence-architecture-intelligence-anymorph-ai-morph-code-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-anymorph-ai-morph-code-learnings-core-invariants",
@@ -65589,8 +65592,8 @@
       "title": "Architecture Intelligence: anymorph-ai-morph-code-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-anymorph-ai-morph-code-learnings-architecture-intelligence-anymorph-ai-morph-cod.md",
       "repository": "anymorph-ai-morph-code-learnings",
-      "content_hash": "bbca1555d3f1277d8bb712d7e79bbaa766ee2dacc9cd105319416a89d28af659",
-      "created_at": "2026-12-09T14:09:55.306Z"
+      "content_hash": "5d9c960c44794aeb14facaad5e8adf931a0ab8ed803c8208925fa842f132d32a",
+      "created_at": "2026-12-16T08:35:47.195Z"
     },
     "domain_intelligence-research-knowledge-intelligence-llamaindex-ocria-nano-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-llamaindex-ocria-nano-core-invariants",
@@ -74529,6 +74532,58 @@
       "repository": "uzairansaruzi-hermex-learnings",
       "content_hash": "3a2c9303fed2a36306f8ebbeb6ca65dd4b6b9444ede9ee91bd3b106c90bd1169",
       "created_at": "2026-12-16T08:17:53.021Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-qwen-qwen3-14b-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-qwen-qwen3-14b-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: Qwen/Qwen3-14B Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-qwen-qwen3-14b-technical-construction-intelligence-qwen-qwen3-14b-core-invari.md",
+      "repository": "Qwen/Qwen3-14B",
+      "content_hash": "114e86d1d2e7feca44d9fce4893617c64d99b0f06c3a9f2863aca2ba484d53a2",
+      "created_at": "2026-12-16T08:35:06.920Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-hf-qwen-qwen3-14b-learnings-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-hf-qwen-qwen3-14b-learnings-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: hf-qwen-qwen3-14b-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-qwen-qwen3-14b-learnings-technical-construction-intelligence-hf-qwen-qwen3-14.md",
+      "repository": "hf-qwen-qwen3-14b-learnings",
+      "content_hash": "c8370659940d27104c03399d21d58430e2ba6b2379a24fd21e6bef6aa552a979",
+      "created_at": "2026-12-16T08:35:12.299Z"
+    },
+    "DOM-H-32BB2961": {
+      "record_id": "DOM-H-32BB2961",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [],
+      "title": "In-Memory Race Conditions During Concurrent Session Forking (BUG-FORK-02)",
+      "content": "Forking active agent execution state must either be supported natively via immutable turn branches or read strictly from persistent disk checkpoints (WAL snapshots) rather than sharing live memory pointers.",
+      "content_hash": "88ac8575d741fe9c3c26f69e4040dd95b42e7929829f6d66ba34228fb45158b6",
+      "summary": "The provider fork strategies were not differentiated by storage engine. While Codex supports ephemeral API forks (`thread/fork`) and Claude  -> Forking active agent execution state must either be supported natively via immutable turn branches or read strictly from persistent disk che",
+      "provenance": {
+        "source_uri": "project://anymorph-ai-morph-code/anymorph-ai-morph-code-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-16T08:35:13.094Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (anymorph-ai-morph-code)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "PR `#108`, Linear Issue `ENG-7542`."
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-16T08:35:44.205Z"
     }
   }
 }

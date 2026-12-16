@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-16T08:17:53.358Z",
+  "last_updated": "2026-12-16T08:35:49.848Z",
   "total_verified_learnings": 9331,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 36524,
+  "total_items": 36549,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -267275,8 +267275,8 @@
       "slug": "sfu-db-connector-x",
       "platform": "github",
       "source_url": "https://github.com/sfu-db/connector-x",
-      "source_version": "52d85db6",
-      "content_hash": "2402c5c42f20f797665115226593ace345b26bd6b94951171508974f831d546a",
+      "source_version": "5ffb9831",
+      "content_hash": "f076660079ba5d9265243b96ca9bbf287390a386eed087112655158f102eb720",
       "dossier_path": "07_PROJECT_LEARNING/sfu-db-connector-x-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/sfu-db-connector-x-learnings.md",
       "promoted_rules": [
@@ -267334,6 +267334,21 @@
           "number": 13789,
           "title": "build(rust): bump cookie from 0.18.2 to 0.18.4 in /connectorx-python",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14359,
+          "title": "Invariant URL Query Reconstruction Rule",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14360,
+          "title": "Self-Referential Owning Pointer Pinning Rule",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14361,
+          "title": "FFI Panic Neutralization and Out-of-Range Guard Rule",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -267341,7 +267356,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-13T04:17:35.909Z",
+      "verified_at": "2026-12-16T08:34:17.002Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -267445,10 +267460,10 @@
       "relative_path": "08_VERIFICATION/sfu-db-connector-x-verification-protocol-empirical-defect-shield-for-sfu-db-conn.md",
       "title": "Verification Protocol: Empirical Defect Shield for sfu-db/connector-x",
       "repository": "sfu-db/connector-x",
-      "source_version": "52d85db6",
-      "content_hash": "b109f62e84bc2e991858e1d77e7d9cf58f9c00523ccdbd25e748705b649addfe",
+      "source_version": "5ffb9831",
+      "content_hash": "cc064b58e3bd5471bd6274df374ecad4fd607743e1db5454c62c2a138e25122e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-13T04:17:37.530Z"
+      "persisted_at": "2026-12-16T08:34:19.028Z"
     },
     "domain_intelligence-technical-construction-intelligence-sfu-db-connector-x-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-sfu-db-connector-x-learnings-core-invariants",
@@ -267494,9 +267509,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for sfu-db-connector-x-learnings",
       "repository": "sfu-db-connector-x-learnings",
       "source_version": "HEAD",
-      "content_hash": "e7313d1a082118ff5a06a2a9a07c7c48c8ab149f9b4b9bd177c9cdf4e71e08c5",
+      "content_hash": "b08cd81f170509bc630188b05307fcde6c11060170da70d58151914a43863509",
       "domain_letter": "K",
-      "persisted_at": "2026-12-13T04:17:43.543Z"
+      "persisted_at": "2026-12-16T08:35:49.848Z"
     },
     "learn-huggingface-webai-official-twil-8b": {
       "learning_id": "learn-huggingface-webai-official-twil-8b",
@@ -296107,16 +296122,32 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Qwen/Qwen3-14B",
       "source_version": "hf-qwen-qwen3-14b",
-      "content_hash": "1edc919936bc07688654bacb4cc057a27acee48a53ae765a62604166bb846f4d",
+      "content_hash": "2edbae2481c57f0bb60b6da286e75bb745288b8913f7b04ab28391837128ff4d",
       "dossier_path": "07_PROJECT_LEARNING/hf-qwen-qwen3-14b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-qwen-qwen3-14b-learnings.md",
-      "promoted_rules": [],
+      "promoted_rules": [
+        {
+          "number": 14362,
+          "title": "Dual-Terminal EOS Vectorization Invariant",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14363,
+          "title": "Grouped Query Attention (GQA) Head-Dimension Stride Alignment",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14364,
+          "title": "RoPE High-Base Invariant Phase Shift Calibration",
+          "status": "PROMOTED_AND_VERIFIED"
+        }
+      ],
       "status": "VERIFIED_LEARNING",
       "verification_status": "VERIFIED_LEARNING",
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-08T05:33:16.619Z",
+      "verified_at": "2026-12-16T08:35:05.768Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -341113,10 +341144,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-sfu-db-connector-x-architecture-intelligence-sfu-db-connector-x-core-invariants.md",
       "title": "Architecture Intelligence: sfu-db/connector-x Core Invariants",
       "repository": "sfu-db/connector-x",
-      "source_version": "52d85db6",
-      "content_hash": "85c52b4b144eaa844e10aecabe8a67a367cb04eeb1c21e90bd557107413304cd",
+      "source_version": "5ffb9831",
+      "content_hash": "4b3cb4229a6e7d1fe384d531d15d3c7aa26f9a87c3a7268b6970b06720937f3a",
       "domain_letter": "G",
-      "persisted_at": "2026-12-13T04:17:37.184Z"
+      "persisted_at": "2026-12-16T08:34:18.712Z"
     },
     "domain_intelligence-research-knowledge-intelligence-sfu-db-connector-x-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-sfu-db-connector-x-learnings-core-invariants",
@@ -370365,9 +370396,9 @@
       "title": "Architecture Intelligence: sfu-db-connector-x-learnings Core Invariants",
       "repository": "sfu-db-connector-x-learnings",
       "source_version": "HEAD",
-      "content_hash": "e075872e0b1b12884b04776ba20573052da16dda05d09880e2295ba25c1d00d6",
+      "content_hash": "65ca3382ff50d6b6e32b49c471c2f3ec0de7ebb040581e361d960d7e4cb746cd",
       "domain_letter": "G",
-      "persisted_at": "2026-12-13T04:17:43.198Z"
+      "persisted_at": "2026-12-16T08:35:49.550Z"
     },
     "rule-10632": {
       "learning_id": "rule-10632",
@@ -445920,8 +445951,8 @@
       "slug": "anymorph-ai-morph-code",
       "platform": "github",
       "source_url": "https://github.com/anymorph-ai/morph-code",
-      "source_version": "744c3756",
-      "content_hash": "2e527b47963ec104190abd8cddf1799c7e19463522f49bff609c89d1b11d4cd5",
+      "source_version": "d7fefc57",
+      "content_hash": "4f1eca4ad1bff1ff33010c659accfaf84bb95d6160a34a8b9a95858f9a0efa3c",
       "dossier_path": "07_PROJECT_LEARNING/anymorph-ai-morph-code-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/anymorph-ai-morph-code-learnings.md",
       "promoted_rules": [
@@ -445934,6 +445965,21 @@
           "number": 13165,
           "title": "run hooks and approvals for subagent tool calls",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14356,
+          "title": "Frame-0 Synchronous Optimistic State Mutation Before Asynchronous Network Dispatches",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14357,
+          "title": "Equal-Value Assignment Suppression in Observation-Driven UI Frameworks",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14358,
+          "title": "Operating-System Native Notification Delegation for Hardware & Context Compliance",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -445941,7 +445987,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T14:09:41.219Z",
+      "verified_at": "2026-12-16T08:34:14.615Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -446108,9 +446154,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for anymorph-ai-morph-code-learnings",
       "repository": "anymorph-ai-morph-code-learnings",
       "source_version": "HEAD",
-      "content_hash": "0cf812f38dd490d471e975a459870c0065a128f1d973c2d7cb2cd12a3d319ed6",
+      "content_hash": "212c0d810983db203fea2919a5e7c32f293e11758c743f55e4f5daf73f22f519",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T14:09:55.751Z"
+      "persisted_at": "2026-12-16T08:35:47.769Z"
     },
     "learn-huggingface-sc117-qwen4-35b-a3b-abliterated-ud-gguf": {
       "learning_id": "learn-huggingface-sc117-qwen4-35b-a3b-abliterated-ud-gguf",
@@ -466440,10 +466486,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-anymorph-ai-morph-code-architecture-intelligence-anymorph-ai-morph-code-core-inv.md",
       "title": "Architecture Intelligence: anymorph-ai/morph-code Core Invariants",
       "repository": "anymorph-ai/morph-code",
-      "source_version": "744c3756",
-      "content_hash": "232ca9aa8ff62ac87f5d4d730e879c9e229b0351610fb625ff42c10af871c21d",
+      "source_version": "d7fefc57",
+      "content_hash": "86b494cd429c7b7cc3a080e864c62b264fc321ee1ec0d454aa23f1611fb479b7",
       "domain_letter": "G",
-      "persisted_at": "2026-12-09T14:09:42.055Z"
+      "persisted_at": "2026-12-16T08:34:16.334Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-anymorph-ai-morph-code": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-anymorph-ai-morph-code",
@@ -466529,9 +466575,9 @@
       "title": "Architecture Intelligence: anymorph-ai-morph-code-learnings Core Invariants",
       "repository": "anymorph-ai-morph-code-learnings",
       "source_version": "HEAD",
-      "content_hash": "bbca1555d3f1277d8bb712d7e79bbaa766ee2dacc9cd105319416a89d28af659",
+      "content_hash": "5d9c960c44794aeb14facaad5e8adf931a0ab8ed803c8208925fa842f132d32a",
       "domain_letter": "G",
-      "persisted_at": "2026-12-09T14:09:55.306Z"
+      "persisted_at": "2026-12-16T08:35:47.195Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-anymorph-ai-morph-code-learnings": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-anymorph-ai-morph-code-learnings",
@@ -511369,6 +511415,324 @@
       "content_hash": "3a2c9303fed2a36306f8ebbeb6ca65dd4b6b9444ede9ee91bd3b106c90bd1169",
       "domain_letter": "H",
       "persisted_at": "2026-12-16T08:17:53.021Z"
+    },
+    "rule-14356": {
+      "learning_id": "rule-14356",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14356,
+      "title": "Frame-0 Synchronous Optimistic State Mutation Before Asynchronous Network Dispatches",
+      "source_url": "https://github.com/anymorph-ai/morph-code",
+      "source_version": "d7fefc57",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-16T08:34:14.615Z"
+    },
+    "rule-14357": {
+      "learning_id": "rule-14357",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14357,
+      "title": "Equal-Value Assignment Suppression in Observation-Driven UI Frameworks",
+      "source_url": "https://github.com/anymorph-ai/morph-code",
+      "source_version": "d7fefc57",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-16T08:34:14.615Z"
+    },
+    "rule-14358": {
+      "learning_id": "rule-14358",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14358,
+      "title": "Operating-System Native Notification Delegation for Hardware & Context Compliance",
+      "source_url": "https://github.com/anymorph-ai/morph-code",
+      "source_version": "d7fefc57",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-16T08:34:14.615Z"
+    },
+    "candidate_directive-frame-0-synchronous-optimistic-state-mutation-before-asynchronous-network-dispat": {
+      "item_id": "candidate_directive-frame-0-synchronous-optimistic-state-mutation-before-asynchronous-network-dispat",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-LBSQ-frame-0-synchronous-optimistic-state-mutation-before-asynchronous-network-dispat.md",
+      "title": "Frame-0 Synchronous Optimistic State Mutation Before Asynchronous Network Dispatches",
+      "repository": "anymorph-ai-morph-code-learnings",
+      "source_version": "HEAD",
+      "content_hash": "0c504ac6090266de148b23877a96dc66b230387bbe9d253bb81d0085953816da",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-16T08:35:44.764Z"
+    },
+    "candidate_directive-equal-value-assignment-suppression-in-observation-driven-ui-frameworks": {
+      "item_id": "candidate_directive-equal-value-assignment-suppression-in-observation-driven-ui-frameworks",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-LBSR-equal-value-assignment-suppression-in-observation-driven-ui-frameworks.md",
+      "title": "Equal-Value Assignment Suppression in Observation-Driven UI Frameworks",
+      "repository": "anymorph-ai-morph-code-learnings",
+      "source_version": "HEAD",
+      "content_hash": "70aeafd938b751f944c4bc7f6fb68f931fc984dd590cd63c9ba05f78f528deaa",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-16T08:35:45.183Z"
+    },
+    "candidate_directive-operating-system-native-notification-delegation-for-hardware-context-compliance": {
+      "item_id": "candidate_directive-operating-system-native-notification-delegation-for-hardware-context-compliance",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-LBSR-operating-system-native-notification-delegation-for-hardware-context-compliance.md",
+      "title": "Operating-System Native Notification Delegation for Hardware & Context Compliance",
+      "repository": "anymorph-ai-morph-code-learnings",
+      "source_version": "HEAD",
+      "content_hash": "24d93ecc53cafd7ccbe11f4bec9c5a8b5014b201c3f7ae285fafdca0170b926f",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-16T08:35:46.875Z"
+    },
+    "rule-14359": {
+      "learning_id": "rule-14359",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14359,
+      "title": "Invariant URL Query Reconstruction Rule",
+      "source_url": "https://github.com/sfu-db/connector-x",
+      "source_version": "5ffb9831",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-16T08:34:17.002Z"
+    },
+    "rule-14360": {
+      "learning_id": "rule-14360",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14360,
+      "title": "Self-Referential Owning Pointer Pinning Rule",
+      "source_url": "https://github.com/sfu-db/connector-x",
+      "source_version": "5ffb9831",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-16T08:34:17.002Z"
+    },
+    "rule-14361": {
+      "learning_id": "rule-14361",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14361,
+      "title": "FFI Panic Neutralization and Out-of-Range Guard Rule",
+      "source_url": "https://github.com/sfu-db/connector-x",
+      "source_version": "5ffb9831",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-16T08:34:17.002Z"
+    },
+    "candidate_directive-invariant-url-query-reconstruction-rule": {
+      "item_id": "candidate_directive-invariant-url-query-reconstruction-rule",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-LEPZ-invariant-url-query-reconstruction-rule.md",
+      "title": "Invariant URL Query Reconstruction Rule",
+      "repository": "sfu-db-connector-x-learnings",
+      "source_version": "HEAD",
+      "content_hash": "02ab0340153577acbd42c7ca61cd351f5d3d7530a727f86b7af7a53fcf39f6b9",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-16T08:35:48.552Z"
+    },
+    "candidate_directive-self-referential-owning-pointer-pinning-rule": {
+      "item_id": "candidate_directive-self-referential-owning-pointer-pinning-rule",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-LEPZ-self-referential-owning-pointer-pinning-rule.md",
+      "title": "Self-Referential Owning Pointer Pinning Rule",
+      "repository": "sfu-db-connector-x-learnings",
+      "source_version": "HEAD",
+      "content_hash": "1c956a100a4cbff02f41ecc708f1f36beea8ebb45ef3e5ce7a3c4e1d2080ebd8",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-16T08:35:48.924Z"
+    },
+    "candidate_directive-ffi-panic-neutralization-and-out-of-range-guard-rule": {
+      "item_id": "candidate_directive-ffi-panic-neutralization-and-out-of-range-guard-rule",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-LEQ0-ffi-panic-neutralization-and-out-of-range-guard-rule.md",
+      "title": "FFI Panic Neutralization and Out-of-Range Guard Rule",
+      "repository": "sfu-db-connector-x-learnings",
+      "source_version": "HEAD",
+      "content_hash": "59707737a99da709059165830c16c55cf90bf546f5eda536e2654a369fb1a7e7",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-16T08:35:49.237Z"
+    },
+    "rule-14362": {
+      "learning_id": "rule-14362",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14362,
+      "title": "Dual-Terminal EOS Vectorization Invariant",
+      "source_url": "https://huggingface.co/Qwen/Qwen3-14B",
+      "source_version": "hf-qwen-qwen3-14b",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-16T08:35:05.768Z"
+    },
+    "rule-14363": {
+      "learning_id": "rule-14363",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14363,
+      "title": "Grouped Query Attention (GQA) Head-Dimension Stride Alignment",
+      "source_url": "https://huggingface.co/Qwen/Qwen3-14B",
+      "source_version": "hf-qwen-qwen3-14b",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-16T08:35:05.768Z"
+    },
+    "rule-14364": {
+      "learning_id": "rule-14364",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14364,
+      "title": "RoPE High-Base Invariant Phase Shift Calibration",
+      "source_url": "https://huggingface.co/Qwen/Qwen3-14B",
+      "source_version": "hf-qwen-qwen3-14b",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-16T08:35:05.768Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-qwen-qwen3-14b-core-invariants": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-qwen-qwen3-14b-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-qwen-qwen3-14b-technical-construction-intelligence-qwen-qwen3-14b-core-invari.md",
+      "title": "Technical Construction Intelligence: Qwen/Qwen3-14B Core Invariants",
+      "repository": "Qwen/Qwen3-14B",
+      "source_version": "hf-qwen-qwen3-14b",
+      "content_hash": "114e86d1d2e7feca44d9fce4893617c64d99b0f06c3a9f2863aca2ba484d53a2",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-16T08:35:06.920Z"
+    },
+    "agent_contract-agent-contract-qwen-qwen3-14b-autonomous-specialist-persona": {
+      "item_id": "agent_contract-agent-contract-qwen-qwen3-14b-autonomous-specialist-persona",
+      "artifact_type": "agent_contract",
+      "target_folder": "02_AGENT_INTELLIGENCE",
+      "relative_path": "02_AGENT_INTELLIGENCE/hf-qwen-qwen3-14b-agent-contract-qwen-qwen3-14b-autonomous-specialist-persona.md",
+      "title": "Agent Contract: Qwen/Qwen3-14B Autonomous Specialist Persona",
+      "repository": "Qwen/Qwen3-14B",
+      "source_version": "hf-qwen-qwen3-14b",
+      "content_hash": "1a7ebe7fb585aad4981a708d0a3db96c8ffa13ca1b5ecc0522582c42e3875a63",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-16T08:35:07.292Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-qwen-qwen3-14b": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-qwen-qwen3-14b",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/hf-qwen-qwen3-14b-verification-protocol-empirical-defect-shield-for-qwen-qwen3-1.md",
+      "title": "Verification Protocol: Empirical Defect Shield for Qwen/Qwen3-14B",
+      "repository": "Qwen/Qwen3-14B",
+      "source_version": "hf-qwen-qwen3-14b",
+      "content_hash": "1ceff6c04d9ed602abc058097c8c7c1ea8c1efb414383da2043fabb689d47afb",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-16T08:35:07.526Z"
+    },
+    "candidate_directive-dual-terminal-eos-vectorization-invariant": {
+      "item_id": "candidate_directive-dual-terminal-eos-vectorization-invariant",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-KM2D-dual-terminal-eos-vectorization-invariant.md",
+      "title": "Dual-Terminal EOS Vectorization Invariant",
+      "repository": "hf-qwen-qwen3-14b-learnings",
+      "source_version": "HEAD",
+      "content_hash": "e8c6bbe3fb6377191aa15f477a849158fecb4bda09a24a7426cd87275202d608",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-16T08:35:11.415Z"
+    },
+    "candidate_directive-grouped-query-attention-gqa-head-dimension-stride-alignment": {
+      "item_id": "candidate_directive-grouped-query-attention-gqa-head-dimension-stride-alignment",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-KM2E-grouped-query-attention-gqa-head-dimension-stride-alignment.md",
+      "title": "Grouped Query Attention (GQA) Head-Dimension Stride Alignment",
+      "repository": "hf-qwen-qwen3-14b-learnings",
+      "source_version": "HEAD",
+      "content_hash": "b98d06a65cfe2b0250da317f01d7cbe1e34a224a04b4b2ea8400bd9daddad955",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-16T08:35:11.712Z"
+    },
+    "candidate_directive-rope-high-base-invariant-phase-shift-calibration": {
+      "item_id": "candidate_directive-rope-high-base-invariant-phase-shift-calibration",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-KM2E-rope-high-base-invariant-phase-shift-calibration.md",
+      "title": "RoPE High-Base Invariant Phase Shift Calibration",
+      "repository": "hf-qwen-qwen3-14b-learnings",
+      "source_version": "HEAD",
+      "content_hash": "a45a1c774531c938e337c6ea63330831631706e23694e00ae27611c8d0bc64be",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-16T08:35:12.025Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-hf-qwen-qwen3-14b-learnings-core-invariants": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-hf-qwen-qwen3-14b-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-qwen-qwen3-14b-learnings-technical-construction-intelligence-hf-qwen-qwen3-14.md",
+      "title": "Technical Construction Intelligence: hf-qwen-qwen3-14b-learnings Core Invariants",
+      "repository": "hf-qwen-qwen3-14b-learnings",
+      "source_version": "HEAD",
+      "content_hash": "c8370659940d27104c03399d21d58430e2ba6b2379a24fd21e6bef6aa552a979",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-16T08:35:12.299Z"
+    },
+    "agent_contract-agent-contract-hf-qwen-qwen3-14b-learnings-autonomous-specialist-persona": {
+      "item_id": "agent_contract-agent-contract-hf-qwen-qwen3-14b-learnings-autonomous-specialist-persona",
+      "artifact_type": "agent_contract",
+      "target_folder": "02_AGENT_INTELLIGENCE",
+      "relative_path": "02_AGENT_INTELLIGENCE/hf-qwen-qwen3-14b-learnings-agent-contract-hf-qwen-qwen3-14b-learnings-autonomou.md",
+      "title": "Agent Contract: hf-qwen-qwen3-14b-learnings Autonomous Specialist Persona",
+      "repository": "hf-qwen-qwen3-14b-learnings",
+      "source_version": "HEAD",
+      "content_hash": "d8d703104b5ef3f8b83939d963cced27e074a89dc0fb1f335b523c125feb04a8",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-16T08:35:12.625Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-hf-qwen-qwen3-14b-learnings": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-hf-qwen-qwen3-14b-learnings",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/hf-qwen-qwen3-14b-learnings-verification-protocol-empirical-defect-shield-for-hf.md",
+      "title": "Verification Protocol: Empirical Defect Shield for hf-qwen-qwen3-14b-learnings",
+      "repository": "hf-qwen-qwen3-14b-learnings",
+      "source_version": "HEAD",
+      "content_hash": "7773f53e7af5181aafc5b657ad5a8c68332b2225718226e2cf6471db34084bef",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-16T08:35:12.859Z"
+    },
+    "agent_contract-agent-contract-anymorph-ai-morph-code-learnings-autonomous-specialist-persona": {
+      "item_id": "agent_contract-agent-contract-anymorph-ai-morph-code-learnings-autonomous-specialist-persona",
+      "artifact_type": "agent_contract",
+      "target_folder": "02_AGENT_INTELLIGENCE",
+      "relative_path": "02_AGENT_INTELLIGENCE/anymorph-ai-morph-code-learnings-agent-contract-anymorph-ai-morph-code-learnings.md",
+      "title": "Agent Contract: anymorph-ai-morph-code-learnings Autonomous Specialist Persona",
+      "repository": "anymorph-ai-morph-code-learnings",
+      "source_version": "HEAD",
+      "content_hash": "04b4e742785ea6517358f4487a93bd30e62bce48bc96127aa8f9970dbffc939c",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-16T08:35:47.496Z"
     }
   },
   "ai-builder-brain": {
