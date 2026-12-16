@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-16T12:26:23.023Z",
+  "updated_at": "2026-12-16T13:36:07.349Z",
   "statistics": {
-    "total_nodes": 1026,
+    "total_nodes": 1027,
     "total_edges": 365,
     "domain_distribution": {
       "D": 511,
       "M": 1,
-      "H": 266,
+      "H": 267,
       "J": 31,
       "K": 89,
       "L": 27,
@@ -22865,6 +22865,28 @@
       ],
       "created_at": "2026-12-16T12:26:23.023Z",
       "updated_at": "2026-12-16T12:26:23.023Z"
+    },
+    "DOM-H-A5D7CEA9": {
+      "id": "DOM-H-A5D7CEA9",
+      "domain": "H",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "🐞 fix(setValues): preserve row IDs when validating an unchanged field array",
+      "summary": "Prevents defects observed in production commit `d27da762`: 🐞 fix(setValues): preserve row IDs when validating an unchanged field array. Unv -> When implementing operations in `src/__tests__/useForm/setValues.test.tsx`, engineers MUST enforce rigorous boundary validation, safe state ",
+      "confidence": 0.69,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://react-hook-form-react-hook-form/react-hook-form-react-hook-form-learnings.md",
+        "source_version": "d27da762",
+        "observed_at": "2026-12-16T13:35:18.091Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (react-hook-form-react-hook-form)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "H",
+        "Technical Construction Intelligence"
+      ],
+      "created_at": "2026-12-16T13:36:07.349Z",
+      "updated_at": "2026-12-16T13:36:07.349Z"
     }
   },
   "edges": [

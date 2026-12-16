@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-16T13:19:55.349Z",
+  "last_updated": "2026-12-16T13:36:12.464Z",
   "total_verified_learnings": 9333,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 36730,
+  "total_items": 36737,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -115094,10 +115094,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-react-hook-form-react-hook-form-technical-construction-intelligence-react-hook-f.md",
       "title": "Technical Construction Intelligence: react-hook-form/react-hook-form Core Invariants",
       "repository": "react-hook-form/react-hook-form",
-      "source_version": "59443a89",
-      "content_hash": "13b3e0c74b8af657686fbc0a726720a2f0fee635bd6284e472f91ce31a7164fe",
+      "source_version": "d27da762",
+      "content_hash": "120500f35f4fed8cb463dbb465efe7a8c848a49c640bfc2b4fe9f03a35989b91",
       "domain_letter": "H",
-      "persisted_at": "2026-12-13T08:26:12.721Z"
+      "persisted_at": "2026-12-16T13:35:20.583Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-react-hook-form-react-hook-for": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-react-hook-form-react-hook-for",
@@ -115107,9 +115107,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for react-hook-form-react-hook-form-learnings",
       "repository": "react-hook-form-react-hook-form-learnings",
       "source_version": "HEAD",
-      "content_hash": "f1c4efbd0c1288149b24bc60b3d2bcecbb8d996ce422992655ad2624acb63c55",
+      "content_hash": "8e924cfa1024938382fa71f0a9454b22c458051cbb51b66a58979c372bf3a946",
       "domain_letter": "K",
-      "persisted_at": "2026-12-13T08:28:49.518Z"
+      "persisted_at": "2026-12-16T13:36:08.757Z"
     },
     "RULE-2": {
       "learning_id": "RULE-2",
@@ -245923,8 +245923,8 @@
       "slug": "ydb-platform-ydb",
       "platform": "github",
       "source_url": "https://github.com/ydb-platform/ydb",
-      "source_version": "9e6bb81b",
-      "content_hash": "5fb48d4d29afa65e026f6382dd195b6020d7c7767badcc152a4cc431d19f6c05",
+      "source_version": "33597e7b",
+      "content_hash": "91859ab26ce9b1e8f3231820d93d17bdbd412d3929ac22f7677891d772bdd028",
       "dossier_path": "07_PROJECT_LEARNING/ydb-platform-ydb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/ydb-platform-ydb-learnings.md",
       "promoted_rules": [
@@ -246047,6 +246047,11 @@
           "number": 14114,
           "title": "BlobDepot Range and CheckIntegrity crashes after S3 settings removal",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14425,
+          "title": "schemeshard : reject column default changes on legacy replicated tables",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -246054,7 +246059,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-15T06:24:33.175Z",
+      "verified_at": "2026-12-16T13:35:28.223Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -246096,10 +246101,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-ydb-platform-ydb-technical-construction-intelligence-ydb-platform-ydb-core-invar.md",
       "title": "Technical Construction Intelligence: ydb-platform/ydb Core Invariants",
       "repository": "ydb-platform/ydb",
-      "source_version": "9e6bb81b",
-      "content_hash": "01a1307c98897b3de5d92ca3ad5e1fe8eb417604b7414888828d375798955abf",
+      "source_version": "33597e7b",
+      "content_hash": "460f4f84352f0a284436dc60b458969df2c653a64b5127e1688a2c2f1c2f8852",
       "domain_letter": "H",
-      "persisted_at": "2026-12-15T06:24:34.463Z"
+      "persisted_at": "2026-12-16T13:35:29.280Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-ydb-platform-ydb": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-ydb-platform-ydb",
@@ -246108,10 +246113,10 @@
       "relative_path": "08_VERIFICATION/ydb-platform-ydb-verification-protocol-empirical-defect-shield-for-ydb-platform-.md",
       "title": "Verification Protocol: Empirical Defect Shield for ydb-platform/ydb",
       "repository": "ydb-platform/ydb",
-      "source_version": "9e6bb81b",
-      "content_hash": "719722c7b3b32218bc63104363f1d5bbfe1a34173f79ec9fc83b00cca2a1d049",
+      "source_version": "33597e7b",
+      "content_hash": "302f270aaed8050d25a8140a9b0c0e434a83b018e38c93add73678469307ea34",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T06:24:34.873Z"
+      "persisted_at": "2026-12-16T13:35:29.630Z"
     },
     "domain_intelligence-architecture-intelligence-facebook-folly-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-facebook-folly-learnings-core-invariants",
@@ -290348,8 +290353,8 @@
       "slug": "react-hook-form-react-hook-form",
       "platform": "github",
       "source_url": "https://github.com/react-hook-form/react-hook-form",
-      "source_version": "59443a89",
-      "content_hash": "3869e0086baa6a548e7274d25f88d1a1d6b92832e35bdd426e10f76849f18fee",
+      "source_version": "d27da762",
+      "content_hash": "c940f46435170f466f8d4957a95d19ff2dc62a5d3ab196343dca5d6f75be6095",
       "dossier_path": "07_PROJECT_LEARNING/react-hook-form-react-hook-form-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/react-hook-form-react-hook-form-learnings.md",
       "promoted_rules": [
@@ -290422,6 +290427,11 @@
           "number": 13817,
           "title": "Collection Mutation Resolver Error Suppression Invariant",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14423,
+          "title": "🐞 fix(setValues): preserve row IDs when validating an unchanged field array",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -290429,7 +290439,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-13T08:26:11.145Z",
+      "verified_at": "2026-12-16T13:35:19.439Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -290678,9 +290688,9 @@
       "title": "Technical Construction Intelligence: react-hook-form-react-hook-form-learnings Core Invariants",
       "repository": "react-hook-form-react-hook-form-learnings",
       "source_version": "HEAD",
-      "content_hash": "364b1a95cbec9c8d6c2073d601fd07844a63dbfcb249d840e8bf1f8cec83a2dd",
+      "content_hash": "6f2c39bd321180d522571925b44f2c4d67abe84b1597ddea2348be5392763e58",
       "domain_letter": "H",
-      "persisted_at": "2026-12-13T08:28:49.086Z"
+      "persisted_at": "2026-12-16T13:36:08.420Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-react-hook-form-react-hook-form-lea": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-react-hook-form-react-hook-form-lea",
@@ -298397,7 +298407,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB",
       "source_version": "hf-nvidia-nvidia-nemotron-3.5-bolt-e4b-4gb",
-      "content_hash": "1c88da222ce80fea7e03c76c98ee7e8712bbb468c909c73f20508fbc7c84aa05",
+      "content_hash": "c984f72e84b0a6eabbf66894e660f2b43bd1695c4256b8aec94297f2c9bcdbb7",
       "dossier_path": "07_PROJECT_LEARNING/hf-nvidia-nvidia-nemotron-3.5-bolt-e4b-4gb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-nvidia-nvidia-nemotron-3.5-bolt-e4b-4gb-learnings.md",
       "promoted_rules": [],
@@ -298406,7 +298416,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-08T08:33:07.559Z",
+      "verified_at": "2026-12-16T13:35:11.893Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -298423,9 +298433,9 @@
       "title": "Research & Knowledge Intelligence: nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB Core Invariants",
       "repository": "nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB",
       "source_version": "hf-nvidia-nvidia-nemotron-3.5-bolt-e4b-4gb",
-      "content_hash": "80134a20a849bb982cdaa385616419c704b614265ca550fa70fdfd92a6486ce2",
+      "content_hash": "8f05d273c2411ee5ede3bb95fcd5033632fb352b03e7da34104f481ba74e8be3",
       "domain_letter": "D",
-      "persisted_at": "2026-12-08T08:33:08.172Z"
+      "persisted_at": "2026-12-16T13:35:12.633Z"
     },
     "rule-9036": {
       "learning_id": "rule-9036",
@@ -298461,9 +298471,9 @@
       "title": "Research & Knowledge Intelligence: hf-nvidia-nvidia-nemotron-3.5-bolt-e4b-4gb-learnings Core Invariants",
       "repository": "hf-nvidia-nvidia-nemotron-3.5-bolt-e4b-4gb-learnings",
       "source_version": "HEAD",
-      "content_hash": "eefe41f8d50ab64e610eb856f2a4f49e5a021c59dbcb4882fc96e1947892350b",
+      "content_hash": "89c79ca7a11c93ffd05d0003e94a363a1829cced947e0b01653e82bf399dcbf3",
       "domain_letter": "D",
-      "persisted_at": "2026-12-08T08:42:53.343Z"
+      "persisted_at": "2026-12-16T13:35:33.061Z"
     },
     "domain_intelligence-technical-construction-intelligence-langchain4j-langchain4j-learnings-core-invar": {
       "item_id": "domain_intelligence-technical-construction-intelligence-langchain4j-langchain4j-learnings-core-invar",
@@ -325520,8 +325530,8 @@
       "slug": "actions-actions-runner-controller",
       "platform": "github",
       "source_url": "https://github.com/actions/actions-runner-controller",
-      "source_version": "7010989b",
-      "content_hash": "ba1fe35dc0e41ad21e1204ae056fb1a6af858a651f936ed15611b656080c17e9",
+      "source_version": "7102a4f4",
+      "content_hash": "cf06818eae4d800f160ae0b354dd0c55c348d58f617ad1f95940293ec4aeb52d",
       "dossier_path": "07_PROJECT_LEARNING/actions-actions-runner-controller-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/actions-actions-runner-controller-learnings.md",
       "promoted_rules": [
@@ -325539,6 +325549,11 @@
           "number": 14143,
           "title": "container-hooks to v0.9.0",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14424,
+          "title": "runner to v2.339.0 container-hooks to v0.9.0",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -325546,7 +325561,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-15T09:11:27.968Z",
+      "verified_at": "2026-12-16T13:35:21.355Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -325588,10 +325603,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-actions-actions-runner-controller-architecture-intelligence-actions-actions-runn.md",
       "title": "Architecture Intelligence: actions/actions-runner-controller Core Invariants",
       "repository": "actions/actions-runner-controller",
-      "source_version": "7010989b",
-      "content_hash": "392ff6cfb2987371c3756e5102244a7f20ce1d9039d8e2b2be22a7902bb58270",
+      "source_version": "7102a4f4",
+      "content_hash": "3f9699943a397d531e2742b26d17130c3c4e9942137656bc324e1aa3bfc6ae19",
       "domain_letter": "G",
-      "persisted_at": "2026-12-15T09:11:29.322Z"
+      "persisted_at": "2026-12-16T13:35:22.424Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-actions-actions-runner-control": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-actions-actions-runner-control",
@@ -325601,9 +325616,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for actions-actions-runner-controller-learnings",
       "repository": "actions-actions-runner-controller-learnings",
       "source_version": "HEAD",
-      "content_hash": "f00c4da64878eb0786ff54008e84d6e643b97a347c9fdf6768555a3c6103d406",
+      "content_hash": "a7bcae449c9a1f0d64f4417df91871e74d2222dd780a4705853f1fbb91998464",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T09:11:35.146Z"
+      "persisted_at": "2026-12-16T13:36:12.464Z"
     },
     "rule-9572": {
       "learning_id": "rule-9572",
@@ -325691,9 +325706,9 @@
       "title": "Architecture Intelligence: actions-actions-runner-controller-learnings Core Invariants",
       "repository": "actions-actions-runner-controller-learnings",
       "source_version": "HEAD",
-      "content_hash": "f0b865ac3430fea4200347948f08a086540df9c994680f89a7a404bddeb23870",
+      "content_hash": "b97e3cc7503710664fe5b99a5a9281e8046cfba8034519a485c6dc38b31d68fb",
       "domain_letter": "G",
-      "persisted_at": "2026-12-15T09:11:34.799Z"
+      "persisted_at": "2026-12-16T13:36:12.129Z"
     },
     "learn-github-itsdecodingai-llm-twin-course": {
       "learning_id": "learn-github-itsdecodingai-llm-twin-course",
@@ -514363,6 +514378,96 @@
       "content_hash": "76b7f7d2bc460d871e78b46d4aaf8a0ec3d9deeeafa084a1eb92b77f33c9922c",
       "domain_letter": "G",
       "persisted_at": "2026-12-16T13:19:50.173Z"
+    },
+    "rule-14423": {
+      "learning_id": "rule-14423",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14423,
+      "title": "🐞 fix(setValues): preserve row IDs when validating an unchanged field array",
+      "source_url": "https://github.com/react-hook-form/react-hook-form",
+      "source_version": "d27da762",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-16T13:35:19.439Z"
+    },
+    "candidate_directive-fix-setvalues-preserve-row-ids-when-validating-an-unchanged-field-array": {
+      "item_id": "candidate_directive-fix-setvalues-preserve-row-ids-when-validating-an-unchanged-field-array",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-BMNW-fix-setvalues-preserve-row-ids-when-validating-an-unchanged-field-array.md",
+      "title": "🐞 fix(setValues): preserve row IDs when validating an unchanged field array",
+      "repository": "react-hook-form-react-hook-form-learnings",
+      "source_version": "HEAD",
+      "content_hash": "c9f3641f01798005e3855a9564b9418e9e3053227f4e5502f6fc239e2b8d9999",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-16T13:36:08.060Z"
+    },
+    "rule-14424": {
+      "learning_id": "rule-14424",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14424,
+      "title": "runner to v2.339.0 container-hooks to v0.9.0",
+      "source_url": "https://github.com/actions/actions-runner-controller",
+      "source_version": "7102a4f4",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-16T13:35:21.355Z"
+    },
+    "candidate_directive-runner-to-v2-339-0-container-hooks-to-v0-9-0": {
+      "item_id": "candidate_directive-runner-to-v2-339-0-container-hooks-to-v0-9-0",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-AN7J-runner-to-v2-339-0-container-hooks-to-v0-9-0.md",
+      "title": "runner to v2.339.0 container-hooks to v0.9.0",
+      "repository": "actions/actions-runner-controller",
+      "source_version": "7102a4f4",
+      "content_hash": "513ddf64203ff7990425dfddba69032aaa1ab4d33a00a57896006e33bce76d50",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-16T13:35:22.112Z"
+    },
+    "rule-14425": {
+      "learning_id": "rule-14425",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14425,
+      "title": "schemeshard : reject column default changes on legacy replicated tables",
+      "source_url": "https://github.com/ydb-platform/ydb",
+      "source_version": "33597e7b",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-16T13:35:28.223Z"
+    },
+    "candidate_directive-schemeshard-reject-column-default-changes-on-legacy-replicated-tables": {
+      "item_id": "candidate_directive-schemeshard-reject-column-default-changes-on-legacy-replicated-tables",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-ASHZ-schemeshard-reject-column-default-changes-on-legacy-replicated-tables.md",
+      "title": "schemeshard : reject column default changes on legacy replicated tables",
+      "repository": "ydb-platform/ydb",
+      "source_version": "33597e7b",
+      "content_hash": "8382c48d68127177e594156e28d6f5282c369b3d19fd8d199abf7d8aa3fc42d1",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-16T13:35:28.968Z"
+    },
+    "candidate_directive-updates-runner-to-v2-339-0-container-hooks-to-v0-9-0": {
+      "item_id": "candidate_directive-updates-runner-to-v2-339-0-container-hooks-to-v0-9-0",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-BPIS-updates-runner-to-v2-339-0-container-hooks-to-v0-9-0.md",
+      "title": "Updates: runner to v2.339.0 container-hooks to v0.9.0",
+      "repository": "actions-actions-runner-controller-learnings",
+      "source_version": "HEAD",
+      "content_hash": "58249931535d1a4c1c6236936eeeab207d1376cefc7d1e0151ec7bf6c311aefe",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-16T13:36:11.765Z"
     }
   },
   "ai-builder-brain": {

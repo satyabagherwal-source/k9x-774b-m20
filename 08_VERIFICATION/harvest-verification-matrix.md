@@ -19429,3 +19429,8 @@
 | `CYCLE-20261216-QAUC` | `2026-12-16T13:19:32.964Z` | `dkhamsing/open-source-ios-apps` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14421` | Yes (`2eca4fc7...`) |
 | `CYCLE-20261216-QJY2` | `2026-12-16T13:19:44.762Z` | `GreptimeTeam/greptimedb` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/greptimeteam-greptimedb-learnings.md` | Yes (`166c39de...`) |
 | `CYCLE-20261216-QJYF` | `2026-12-16T13:19:44.775Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14422` | Yes (`a9b724fc...`) |
+| `CYCLE-20261216-AFM6` | `2026-12-16T13:35:12.270Z` | `nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-nvidia-nvidia-nemotron-3.5-bolt-e4b-4gb-learnings.md` | Yes (`c984f72e...`) |
+| `CYCLE-20261216-ALH4` | `2026-12-16T13:35:19.864Z` | `react-hook-form/react-hook-form` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14423` | Yes (`c940f464...`) |
+| `CYCLE-20261216-AMWY` | `2026-12-16T13:35:21.730Z` | `actions/actions-runner-controller` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14424` | Yes (`cf06818e...`) |
+| `CYCLE-20261216-AS7M` | `2026-12-16T13:35:28.594Z` | `ydb-platform/ydb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14425` | Yes (`91859ab2...`) |
+| `CYCLE-2026-12-16-PROJ-EVOLVE` | `2026-12-16T13:36:07.355Z` | `react-hook-form-react-hook-form` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-A5D7CEA9` [Domain H] | Yes (`1763b354...`) |

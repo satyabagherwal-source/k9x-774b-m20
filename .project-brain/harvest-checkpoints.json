@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-16T13:19:44.796Z",
+  "last_updated": "2026-12-16T13:35:28.610Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3426,14 +3426,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-react-hook-form-react-hook-form",
-      "content_hash": "3869e0086baa6a548e7274d25f88d1a1d6b92832e35bdd426e10f76849f18fee",
-      "verified_at": "2026-12-13T08:26:11.614Z",
+      "content_hash": "c940f46435170f466f8d4957a95d19ff2dc62a5d3ab196343dca5d6f75be6095",
+      "verified_at": "2026-12-16T13:35:19.879Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-13T08:26:11.614Z"
+      "last_updated": "2026-12-16T13:35:19.879Z"
     },
     "higress-group/higress": {
       "repository": "higress-group/higress",
@@ -8256,14 +8256,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-ydb-platform-ydb",
-      "content_hash": "5fb48d4d29afa65e026f6382dd195b6020d7c7767badcc152a4cc431d19f6c05",
-      "verified_at": "2026-12-15T06:24:33.658Z",
+      "content_hash": "91859ab26ce9b1e8f3231820d93d17bdbd412d3929ac22f7677891d772bdd028",
+      "verified_at": "2026-12-16T13:35:28.610Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-15T06:24:33.658Z"
+      "last_updated": "2026-12-16T13:35:28.610Z"
     },
     "arco-design/arco-design-vue": {
       "repository": "arco-design/arco-design-vue",
@@ -9981,14 +9981,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-actions-actions-runner-controller",
-      "content_hash": "ba1fe35dc0e41ad21e1204ae056fb1a6af858a651f936ed15611b656080c17e9",
-      "verified_at": "2026-12-15T09:11:28.516Z",
+      "content_hash": "cf06818eae4d800f160ae0b354dd0c55c348d58f617ad1f95940293ec4aeb52d",
+      "verified_at": "2026-12-16T13:35:21.748Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-15T09:11:28.516Z"
+      "last_updated": "2026-12-16T13:35:21.748Z"
     },
     "VectifyAI/PageIndex": {
       "repository": "VectifyAI/PageIndex",
@@ -16266,14 +16266,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-nvidia-nvidia-nemotron-3-5-bolt-e4b-4gb",
-      "content_hash": "1c88da222ce80fea7e03c76c98ee7e8712bbb468c909c73f20508fbc7c84aa05",
-      "verified_at": "2026-12-08T08:33:07.879Z",
+      "content_hash": "c984f72e84b0a6eabbf66894e660f2b43bd1695c4256b8aec94297f2c9bcdbb7",
+      "verified_at": "2026-12-16T13:35:12.293Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T08:33:07.879Z"
+      "last_updated": "2026-12-16T13:35:12.293Z"
     },
     "Gaurav-Gosain/tuios": {
       "repository": "Gaurav-Gosain/tuios",

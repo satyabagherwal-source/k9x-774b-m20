@@ -19462,3 +19462,8 @@ Every entry in this ledger must capture:
 | `learn-github-dkhamsing-open-source-ios-apps` | `https://github.com/dkhamsing/open-source-ios-apps` | `072bda25` | Multi-dimensional audit evidence | 2026-12-16T13:19:32.970Z |
 | `learn-github-greptimeteam-greptimedb` | `https://github.com/GreptimeTeam/greptimedb` | `503451c4` | Multi-dimensional audit evidence | 2026-12-16T13:19:44.769Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `192c2006` | Multi-dimensional audit evidence | 2026-12-16T13:19:44.782Z |
+| `learn-huggingface-nvidia-nvidia-nemotron-3-5-bolt-e4b-4gb` | `https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB` | `hf-nvidia-` | Multi-dimensional audit evidence | 2026-12-16T13:35:12.276Z |
+| `learn-github-react-hook-form-react-hook-form` | `https://github.com/react-hook-form/react-hook-form` | `d27da762` | Multi-dimensional audit evidence | 2026-12-16T13:35:19.870Z |
+| `learn-github-actions-actions-runner-controller` | `https://github.com/actions/actions-runner-controller` | `7102a4f4` | Multi-dimensional audit evidence | 2026-12-16T13:35:21.737Z |
+| `learn-github-ydb-platform-ydb` | `https://github.com/ydb-platform/ydb` | `33597e7b` | Multi-dimensional audit evidence | 2026-12-16T13:35:28.600Z |
+| `learn-dom-h-a5d7cea9` | `project://react-hook-form-react-hook-form` | `d27da762` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/react-hook-form-react-hook-form-learnings.md` | 2026-12-16T13:36:07.355Z |

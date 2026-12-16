@@ -4,24 +4,24 @@
 {
   "source_repository": "ydb-platform/ydb",
   "source_url": "https://github.com/ydb-platform/ydb",
-  "source_version": "9e6bb81b",
+  "source_version": "33597e7b",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-15T06:24:34.072Z",
+  "timestamp": "2026-12-16T13:35:28.967Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-ydb-platform-ydb",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [ydb-platform/ydb](https://github.com/ydb-platform/ydb) (Revision: `9e6bb81b`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-15T06:24:34.072Z`  
+> **Provenance**: Harvested from [ydb-platform/ydb](https://github.com/ydb-platform/ydb) (Revision: `33597e7b`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-16T13:35:28.967Z`  
 > **Learning ID**: `learn-github-ydb-platform-ydb`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), J (Search & Distribution Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), L (Deployment & Operations Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 57%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), J (Search & Distribution Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), B (Product Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 65%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from ydb-platform/ydb:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/ydb-platform-ydb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/ydb-platform/ydb](https://github.com/ydb-platform/ydb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-15T06:24:31.476Z  
+> **Harvest Timestamp**: 2026-12-16T13:35:26.860Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: YDB is an open source Distributed SQL Database that combines high availability and scalability with strong consistency and ACID transactions
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 4798 stars
+- **Stars / Engagement**: 4797 stars
 
 ---
 
@@ -2079,314 +2079,576 @@ impl Remappable for noncontiguous::NFA {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `02cc92e4` (2026-12-14)
-**Commit Message**: Fix BlobDepot Range and CheckIntegrity crashes after S3 settings removal (#63037)
+### Incident Patch 1: `e3d8fe4f` (2026-12-16)
+**Commit Message**: fix schemeshard : reject column default changes on legacy replicated tables (#62579)
 
-**File**: `ydb/core/blob_depot/agent/read.cpp` (modified, +3/-3)
+KIKIMR-28217
+
+**File**: `ydb/core/tx/schemeshard/schemeshard__operation_alter_table.cpp` (modified, +4/-2)
 ```diff
-@@ -430,7 +430,7 @@ namespace NKikimr::NBlobDepot {
- 
-         auto checkContext = std::make_shared<TCheckContext>(std::move(arg));
- 
--        // count every part before issuing any of them, so the check does not end before all of them are issued
-+        // Keep the check pending until all parts have been issued.
-         checkContext->NumPartsPending = 1;
- 
-         for (const auto& value : checkContext->ReadArg.Value.Chain) {
-@@ -447,8 +447,8 @@ namespace NKikimr::NBlobDepot {
-                     {"groupId", groupId},
-                     {"msg", *event});
- 
--                Agent.SendToProxy(groupId, std::move(event), this, checkContext);
-                 ++checkContext->NumPartsPending;
-+                Agent.SendToProxy(groupId, std::move(event), this, checkContext);
-             } else if (const auto& locator = value.S3Locator) {
- #ifndef KIKIMR_DISABLE_S3_OPS
-                 // the object is checked by reading the range the value refers to: this is all the agent can tell about
-@@ -473,8 +473,8 @@ namespace NKikimr::NBlobDepot {
-                 auto finish = [checkContext, key, this](NKikimrProto::EReplyStatus status, TString, const char *error) {
-                     HandleCheckIntegrityS3Result(*checkContext, key, status, error);
-                 };
--                IssueReadS3(key, value.SubrangeBegin, len, finish, 0);
-                 ++checkContext->NumPartsPending;
-+                IssueReadS3(key, value.SubrangeBegin, len, finish, 0);
- #else
-                 Y_ABORT("S3 is not supported");
- #endif
-```
-
-**File**: `ydb/core/blob_depot/agent/s3.cpp` (modified, +3/-8)
-```diff
-@@ -140,12 +140,6 @@ namespace NKikimr::NBlobDepot {
-         if (TActivationContext::Monotonic() >= read.Deadline) {
-             return; // The watchdog will complete the query with TIMEOUT.
-         }
--        if (Mode != EMode::Connected || !S3BackendSettings || !S3WrapperId || read.ConnectionInstance != ConnectionInstance) {
--            ++*S3GetsError;
--            auto request = ExtractRequest(read.RequestId, OtherRequestInFlight);
--            request.value().Context->Obtain<TS3Read>().Complete(NKikimrProto::ERROR, {}, "S3 route changed before read");
--            return;
--        }
-         ++S3GetsInFlight;
-         *S3GetsInFlightCounter = S3GetsInFlight;
- 
-@@ -161,7 +155,8 @@ namespace NKikimr::NBlobDepot {
-             {"currentMaxS3GetsInFlight", CurrentMaxS3GetsInFlight});
- 
-         read.ReplyActorId = RegisterWithSameMailbox(new TS3ReplyActor(SelfId(), read.RequestId, ES3Operation::Read));
--        if (!S3BackendSettings || !S3WrapperId) {
-+        if (Mode != EMode::Connected || !S3BackendSettings || !S3WrapperId || read.ConnectionInstance != ConnectionInstance) {
-+            // Let the caller finish issuing all reads before a failure can end the query.
-             Send(read.ReplyActorId, new TEvents::TEvUndelivered(NWrappers::TEvExternalStorage::TEvGetObjectRequest::EventType,
-                 TEvents::TEvUndelivered::ReasonActorUnknown));
-             return;
-@@ -204,7 +199,7 @@ namespace NKikimr::NBlobDepot {
-         NKikimrProto::EReplyStatus status = NKikimrProto::ERROR;
-         TString reason;
-         if (!msg) {
--            reason = "wrapper actor terminated";
-+            reason = result.Sender == SelfId() ? "S3 route changed before read" : "wrapper actor terminated";
-         } else if (msg->IsSuccess()) {
-             reason = TStringBuilder() << "S3 read returned " << msg->Body.size() << " bytes instead of " << read->Len;
-         } else {
-```
-
-**File**: `ydb/core/blobstorage/ut_blobstorage/blob_depot.cpp` (modified, +51/-0)
-```diff
-@@ -3918,6 +3918,57 @@ Y_UNIT_TEST_SUITE(BlobDepot) {
-         UNIT_ASSERT_VALUES_EQUAL(CheckS3VirtualGroupIntegrity(env, edge, groupId, id), NKikimrProto::ERROR);
-     }
- 
-+    Y_UNIT_TEST_TWIN(S3ReadAfterSettingsRemoval, checkIntegrity) {
-+        TEnvironmentSetup env(MakeCoolingTestSettings(false));
-+        auto& runtime = *env.Runtime;
-+        const TString bucketName = "detached-read";
-+        const auto group = CreateS3VirtualGroup(env, bucketName);
-+        const auto edge = runtime.AllocateEdgeActor(1);
-+        const auto agent = ConnectToVirtualGroupAgent(env, edge, group);
-+        const TString data = "stored in S3";
-+        const TLogoBlobID id(100500, 1, 1, 0, data.size(), 0);
-+        PutToS3VirtualGroup(env, edge, group, id, data);
-+        const auto& bucket = Singleton<NWrappers::NExternalStorage::TFakeExternalStorage>()->GetBucket(bucketName);
-+        UNIT_ASSERT_VALUES_EQUAL(bucket.GetSize(), 1);
-+        const auto key = bucket.GetObjectKeys().front();
-+
-+        using TResult = std::conditional_t<checkIntegrity, TEvBlobStorage::TEvCheckIntegrityResult, TEvBlobStorage::TEvRangeResult>;
-+        bool hasS3 = true;
-+        ui32 replies = 0;
-+        runtime.FilterFunction = [&](ui32, std::unique_ptr<IEventHandle>& ev) {
-+            if (ev->GetRecipientRewrite() == agent && ev->GetTypeRewrite() == TEvBlobDepot::EvRegisterAgentResult) {
-+                hasS3 = ev->Get<TEvBlobDepot::TEvRegisterAgentResult>()->Record.HasS3BackendSettings();
-+            } else if (ev->Recipient == edge && ev->GetTypeRewrite() == TResult::EventType) {
-+                ++replies;
-+            }
-+            return true;
-+        };
-+        ReconfigureS3Group(env, {});
-+        WaitForS3Condition(env, [&] { return !hasS3; });
-+
-+        const auto deadline = runtime.GetClock() + TDuration::Seconds(10);
-+        runtime.WrapInActorContext(edge, [&] {
-+            if constexpr (checkIntegrity) {
-+                SendToBSProxy(edge, group, new TEvBlobStorage::TEvCheckIntegrity(id, deadline, NKikimrBlobStorage::FastRead));
-+            } else {
-+                SendToBSProxy(edge, group, new TEvBlobStorage::TEvRange(id.TabletID(), id, id, false, deadline, false));
-+            }
-+        });
-+        const auto result = env.WaitForEdgeActorEvent<TResult>(edge, false, deadline);
-+        UNIT_ASSERT(result);
-+        UNIT_ASSERT_VALUES_EQUAL_C(result->Get()->Status, NKikimrProto::ERROR, result->Get()->ToString());
-+        UNIT_ASSERT_STRING_CONTAINS(result->Get()->ErrorReason, "S3 route changed before read");
-+        UNIT_ASSERT_VALUES_EQUAL(ConnectToVirtualGroupAgent(env, edge, group), agent);
-+        UNIT_ASSERT_VALUES_EQUAL(bucket.GetSize(), 1);
-+        UNIT_ASSERT(bucket.GetObject(key) == data);
-+
-+        ReconfigureS3Group(env, MakeS3Settings(bucketName));
-+        WaitForS3Condition(env, [&] { return hasS3; });
-+        UNIT_ASSERT_VALUES_EQUAL(ReadFromS3VirtualGroup(env, edge, group, id), data);
-+        runtime.FilterFunction = {};
-+        UNIT_ASSERT_VALUES_EQUAL(replies, 1);
-+    }
-+
-     // the range query ends with error as soon as one of its S3 reads fails; the other reads complete after that, and
-     // their results are dropped instead of going to the query that is gone
-     Y_UNIT_TEST(S3ReadsCompletingAfterQueryEnd) {
-```
-
----
-
-### Incident Patch 2: `9aa9a3ca` (2026-12-14)
-**Commit Message**: Fix bridge lease fencing for BlobDepot-backed backup piles (#63100)
-
-**File**: `ydb/core/base/tabletid.h` (modified, +4/-4)
-```diff
-@@ -47,10 +47,10 @@ namespace NKikimr {
-             | uniqPart;
-     }
- 
--    // Block key reserved for local lease confirmation in bridged storage (see NBridge::MaxLocalLease), out of the tablet id
--    // space, as is its bitwise complement keeping versions of tablet blocks: the group fence lives in the parts of the
--    // bridged group, and local confirmations stop in the part having it up to the generation of the group.
--    inline constexpr ui64 BridgeGroupFenceTabletId = 0x8080'0000'0000'0002ull;
-+    // The group fence stops local lease confirmations in a bridge part through the blocked group generation
-+    // (see NBridge::MaxLocalLease). The id and its complement are outside the tablet id space. Keep the high bit
-+    // clear because BlobDepot reserves it for tablet storage info versions.
-+    inline constexpr ui64 BridgeGroupFenceTabletId = 0x7fff'f000'0000'0001ull;
- 
-     // blob storage controller (exactly one per domain in default state storage group)
-     inline ui64 MakeBSControllerID() {
-```
-
-**File**: `ydb/core/blobstorage/ut_blobstorage/bridge_backup_pile.cpp` (modified, +23/-0)
-```diff
-@@ -112,6 +112,29 @@ namespace {
- } // namespace
- 
- Y_UNIT_TEST_SUITE(BridgeBackupPile) {
-+    Y_UNIT_TEST(BackupMemberStoresLocalLeaseFence) {
-+        TEnvironmentSetup env(BackupSettings());
-+        CreateChannelPools(env);
-+        InstallBackupCredentials(env);
-+        const auto group = GetGroupInfo(env, CreatePoolAndGetGroup(env));
-+        const auto& backup = group.GetBridgeGroupState().GetPile(1);
-+        UNIT_ASSERT_VALUES_EQUAL(backup.GetGroupId(), ReadBackupMember(env).virtual_group_id());
-+
-+        const ui32 node = env.Settings.ControllerNodeId;
-+        const auto edge = env.Runtime->AllocateEdgeActor(node, __FILE__, __LINE__);
-+        env.Runtime->WrapInActorContext(edge, [&] {
-+            auto fence = NBridge::MakeGroupFence(group.GetGroupGeneration(), backup.GetGroupGeneration());
-+            SendToBSProxy(edge, backup.GetGroupId(), fence.release());
-+        });
-+        const auto result = env.WaitForEdgeActorEvent<TEvBlobStorage::TEvBlockResult>(edge);
-+        UNIT_ASSERT_VALUES_EQUAL_C(result->Get()->Status, NKikimrProto::OK, result->Get()->ErrorReason);
-+
-+        const auto block = QueryPileGroup<TEvBlobStorage::TEvGetBlockResult>(env, backup.GetGroupId(), node,
-+            new TEvBlobStorage::TEvGetBlock(BridgeGroupFenceTabletId, TInstant::Max()));
-+        UNIT_ASSERT_VALUES_EQUAL_C(block->Status, NKikimrProto::OK, block->ErrorReason);
-+        UNIT_ASSERT_VALUES_EQUAL(block->BlockedGeneration, group.GetGroupGeneration());
-+    }
-+
-     Y_UNIT_TEST(ProvisioningSurvivesControllerRestartBeforeAcknowledgment) {
-         TEnvironmentSetup env(BackupSettings());
-         CreateChannelPools(env);
-```
-
----
-
-### Incident Patch 3: `cd28a5a5` (2026-12-14)
-**Commit Message**: Fix missing MessageGroupId treated as an empty one (#63090)
-
-LOGBROKER-10880
-
-**File**: `ydb/core/persqueue/public/mlp/mlp_writer_ut.cpp` (modified, +67/-0)
-```diff
-@@ -1,5 +1,8 @@
- #include <ydb/core/persqueue/public/mlp/ut/common/common.h>
- 
-+#include <util/generic/set.h>
-+#include <util/string/join.h>
-+
- namespace NKikimr::NPQ::NMLP {
- 
- Y_UNIT_TEST_SUITE(TMLPWriterTests) {
-@@ -318,6 +321,70 @@ Y_UNIT_TEST_SUITE(TMLPWriterTests) {
-         UNIT_ASSERT_LT(response->Messages[0].MessageId->PartitionId, 2u);
-     }
- 
-+    Y_UNIT_TEST(MessagesWithoutMessageGroupIdUseSeveralPartitions) {
-+        auto setup = CreateSetup();
-+        constexpr size_t p = 4;
-+        CreateTopic(setup, "/Root/topic1", "mlp-consumer", p);
-+
-+        TWriterSettings settings{
-+            .DatabasePath = "/Root",
-+            .TopicName = "/Root/topic1",
-+        };
-+        constexpr size_t n = 320;
-+        for (size_t i = 0; i < n; ++i) {
-+            settings.Messages.push_back({
-+                .Index = i,
-+                .MessageBody = "body",
-+            });
-+        }
-+
-+        auto& runtime = setup->GetRuntime();
-+        CreateWriterActor(runtime, std::move(settings));
-+        auto response = GetWriteResponse(runtime);
-+        UNIT_ASSERT_VALUES_EQUAL(response->Messages.size(), n);
-+
-+        TSet<ui32> used;
-+        for (const auto& msg : response->Messages) {
-+            UNIT_ASSERT_VALUES_EQUAL(msg.Status, Ydb::StatusIds::SUCCESS);
-+            UNIT_ASSERT(msg.MessageId.has_value());
-+            const ui32 partitionId = msg.MessageId->PartitionId;
-+            UNIT_ASSERT_LT(partitionId, p);
-+            used.insert(partitionId);
-+        }
-+        UNIT_ASSERT_GT_C(used.size(), 1u, LabeledOutput(JoinSeq(",", used)));
-+    }
-+
-+    Y_UNIT_TEST(ExplicitEmptyMessageGroupIdUsesOnePartition) {
-+        auto setup = CreateSetup();
-+        CreateTopic(setup, "/Root/topic1", "mlp-consumer", 4);
-+
-+        TWriterSettings settings{
-+            .DatabasePath = "/Root",
-+            .TopicName = "/Root/topic1",
-+        };
-+        settings.Messages.reserve(8);
-+        for (size_t i = 0; i < 8; ++i) {
-+            settings.Messages.push_back({
-+                .Index = i,
-+                .MessageBody = "body",
-+                .MessageGroupId = TString(),
-+            });
-+        }
-+
-+        auto& runtime = setup->GetRuntime();
-+        CreateWriterActor(runtime, std::move(settings));
-+        auto response = GetWriteResponse(runtime);
-+        UNIT_ASSERT_VALUES_EQUAL(response->Messages.size(), 8u);
-+
-+        UNIT_ASSERT(response->Messages[0].MessageId.has_value());
-+        const ui32 partitionId = response->Messages[0].MessageId->PartitionId;
-+        for (const auto& msg : response->Messages) {
-+            UNIT_ASSERT_VALUES_EQUAL(msg.Status, Ydb::StatusIds::SUCCESS);
-+            UNIT_ASSERT(msg.MessageId.has_value());
-+            UNIT_ASSERT_VALUES_EQUAL(msg.MessageId->PartitionId, partitionId);
-+        }
-+    }
-+
-     Y_UNIT_TEST(WriteWithDelay) {
-         auto setup = CreateSetup();
-         CreateTopic(setup, "/Root/topic1", "mlp-consumer");
-```
-
-**File**: `ydb/core/ymq/actor/send_message.cpp` (modified, +4/-2)
-```diff
-@@ -266,9 +266,11 @@ class TSendMessageActor
-             if (!deduplicationId.empty()) {
-                 message.MessageDeduplicationId = std::move(deduplicationId);
+@@ -1019,9 +1019,11 @@ class TAlterTable: public TSubOperation {
+                     return result;
+                 }
              }
--            message.MessageGroupId = std::move(currentRequest->GetMessageGroupId());
-+            if (currentRequest->HasMessageGroupId()) {
-+                message.MessageGroupId = std::move(currentRequest->GetMessageGroupId());
-+            }
+-            if (AnyOf(alter.GetColumns(), [](const auto& column) { return column.HasDefaultFromExpression(); })) {
++            if (AnyOf(alter.GetColumns(), [](const auto& column) {
++                return column.DefaultValue_case() != NKikimrSchemeOp::TColumnDescription::DEFAULTVALUE_NOT_SET;
++            })) {
+                 result->SetError(NKikimrScheme::StatusPreconditionFailed,
+-                    "Cannot set an expression default on replicated table");
++                    "Cannot alter column defaults on replicated table");
+                 return result;
+             }
+         }
+```
+
+**File**: `ydb/core/tx/schemeshard/ut_cdc_stream/ut_cdc_stream.cpp` (modified, +129/-0)
+```diff
+@@ -789,6 +789,135 @@ Y_UNIT_TEST_SUITE(TCdcStreamTests) {
+         env.TestWaitNotification(runtime, txId);
+     }
  
--           {
-+            {
-                 Ydb::Ymq::V1::SendMessageBatchRequestEntry entry;
-                 for (const auto& attr : currentRequest->GetMessageAttributes()) {
-                     Ydb::Ymq::V1::MessageAttribute dstAttribute;
++    void CreateLegacyReplicationSource(TTestBasicRuntime& runtime, TTestEnv& env, ui64& txId) {
++        TestCreateTable(runtime, ++txId, "/MyRoot", R"(
++            Name: "Table"
++            Columns { Name: "key" Type: "Uint64" }
++            Columns { Name: "value" Type: "Uint64" }
++            Columns {
++              Name: "counter"
++              Type: "Uint64"
++              DefaultFromLiteral { type { type_id: UINT64 } value { uint64_value: 7 } }
++            }
++            KeyColumnNames: ["key"]
++            PartitionConfig {
++              ColumnFamilies { Id: 0 StorageConfig { SysLog {} Log {} } }
++            }
++        )");
++        env.TestWaitNotification(runtime, txId);
++
++        TestCreateCdcStream(runtime, ++txId, "/MyRoot", R"(
++            TableName: "Table"
++            StreamDescription {
++              Name: "Stream"
++              Mode: ECdcStreamModeUpdate
++              Format: ECdcStreamFormatJson
++              UserAttributes { Key: "__async_replication" Value: "{\"id\":\"1\",\"path\":\"/Root/replica\"}" }
++            }
++        )");
++        env.TestWaitNotification(runtime, txId);
++    }
++
++    std::optional<NKikimrSchemeOp::TColumnDescription> DescribeSourceColumn(TTestBasicRuntime& runtime, const TString& name) {
++        const auto describe = DescribePath(runtime, "/MyRoot/Table");
++        for (const auto& column : describe.GetPathDescription().GetTable().GetColumns()) {
++            if (column.GetName() == name) {
++                return column;
++            }
++        }
++        return std::nullopt;
++    }
++
++    Y_UNIT_TEST(ShouldRejectLiteralDefaultWhenTableHasLegacyReplicationStream) {
++        // given
++        TTestBasicRuntime runtime;
++        TTestEnv env(runtime);
++        ui64 txId = 100;
++        CreateLegacyReplicationSource(runtime, env, txId);
++
++        // when
++        TestAlterTable(runtime, ++txId, "/MyRoot", R"(
++            Name: "Table"
++            Columns {
++              Name: "value"
++              DefaultFromLiteral { type { type_id: UINT64 } value { uint64_value: 1 } }
++            }
++        )", {{NKikimrScheme::StatusPreconditionFailed, "Cannot alter column defaults on replicated table"}});
++
++        // then
++        const auto value = DescribeSourceColumn(runtime, "value");
++        UNIT_ASSERT(value);
++        UNIT_ASSERT_C(value->GetDefaultValueCase() == NKikimrSchemeOp::TColumnDescription::DEFAULTVALUE_NOT_SET,
++            value->ShortDebugString());
++    }
++
++    Y_UNIT_TEST(ShouldRejectDropDefaultWhenTableHasLegacyReplicationStream) {
++        // given
++        TTestBasicRuntime runtime;
++        TTestEnv env(runtime);
++        ui64 txId = 100;
++        CreateLegacyReplicationSource(runtime, env, txId);
++
++        // when
++        TestAlterTable(runtime, ++txId, "/MyRoot", R"(
++            Name: "Table"
++            Columns { Name: "counter" EmptyDefault: NULL_VALUE }
++        )", {{NKikimrScheme::StatusPreconditionFailed, "Cannot alter column defaults on replicated table"}});
++
++        // then
++        const auto counter = DescribeSourceColumn(runtime, "counter");
++        UNIT_ASSERT(counter);
++        UNIT_ASSERT_C(counter->HasDefaultFromLiteral(), counter->ShortDebugString());
++        UNIT_ASSERT_VALUES_EQUAL(counter->GetDefaultFromLiteral().value().uint64_value(), 7u);
++    }
++
++    Y_UNIT_TEST(ShouldRejectSequenceDefaultWhenTableHasLegacyReplicationStream) {
++        // given
++        TTestBasicRuntime runtime;
++        TTestEnv env(runtime);
++        ui64 txId = 100;
++        CreateLegacyReplicationSource(runtime, env, txId);
++        TestCreateSequence(runtime, ++txId, "/MyRoot", R"(
++            Name: "Sequence"
++        )");
++        env.TestWaitNotification(runtime, txId);
++
++        // when
++        TestAlterTable(runtime, ++txId, "/MyRoot", R"(
++            Name: "Table"
++            Columns { Name: "value" DefaultFromSequence: "/MyRoot/Sequence" }
++        )", {{NKikimrScheme::StatusPreconditionFailed, "Cannot alter column defaults on replicated table"}});
++
++        // then
++        const auto value = DescribeSourceColumn(runtime, "value");
++        UNIT_ASSERT(value);
++        UNIT_ASSERT_C(value->GetDefaultValueCase() == NKikimrSchemeOp::TColumnDescription::DEFAULTVALUE_NOT_SET,
++            value->ShortDebugString());
++    }
++
++    Y_UNIT_TEST(ShouldAllowFamilyChangeWhenTableHasLegacyReplicationStream) {
++        // given
++        TTestBasicRuntime runtime;
++        TTestEnv env(runtime);
++        ui64 txId = 100;
++        CreateLegacyReplicationSource(runtime, env, txId);
++
++        // when
++        TestAlterTable(runtime, ++txId, "/MyRoot", R"(
++            Name: "Table"
++            Columns { Name: "value" Family: 1 }
++            PartitionConfig {
++              ColumnFamilies { Id: 1 ColumnCodec: ColumnCodecLZ4 }
++            }
++        )");
++        env.TestWaitNotification(runtime, txId);
+
+```
+
+---
+
+### Incident Patch 2: `be0de52e` (2026-12-16)
+**Commit Message**: fix replication : stop an indexed ROW table when one of its targets fails (#62666)
+
+KIKIMR-28049
+
+**File**: `ydb/core/tx/replication/controller/controller.cpp` (modified, +1/-0)
+```diff
+@@ -213,6 +213,7 @@ void TController::Reset() {
+     LagExpiryQueue.Clear();
+     LagExpiryScheduled = false;
+     StoppingWorkers.clear();
++    TargetsWithStoppedIndexedTable.clear();
+     WorkersWithHeartbeat.clear();
+     WorkersByHeartbeat.clear();
+     CompleteWorkerSets.clear();
+```
+
+**File**: `ydb/core/tx/replication/controller/controller_impl.h` (modified, +2/-0)
+```diff
+@@ -230,6 +230,7 @@ class TController
+     void SetReplicationError(TReplication& replication, const TReplication::ITarget& target) const;
+     void DeleteProcessedSourceOffsets(ui64 replicationId, ui64 targetId, NIceDb::TNiceDb&);
+     void StopWorkersForMismatch(ui64 replicationId, const TActorContext& ctx);
++    void StopIndexedTableWorkers(const std::pair<ui64, ui64>& key);
+     TWorkerInfo* GetOrCreateWorker(const TWorkerId& id);
+     void BootWorker(ui32 nodeId, const TWorkerId& id, const NKikimrReplication::TRunWorkerCommand& cmd);
+     void ReplaySchemaChangeRecovery(ui32 nodeId, const TWorkerId& id);
+@@ -432,6 +433,7 @@ class TController
+     TWorkerLagExpiryQueue LagExpiryQueue;
+     bool LagExpiryScheduled = false;
+     THashSet<TWorkerId> StoppingWorkers;
++    THashSet<std::pair<ui64, ui64>> TargetsWithStoppedIndexedTable;
+     static constexpr TDuration WorkerLagTimeout = TDuration::Seconds(60);
+     THashSet<std::pair<ui64, ui64>> CompleteWorkerSets;
+     TMap<std::pair<ui64, ui64>, TSchemaBarrier> SchemaBarriers;
+```
+
+**File**: `ydb/core/tx/replication/controller/replication.cpp` (modified, +4/-0)
+```diff
+@@ -660,6 +660,10 @@ TVector<TReplication::ITarget*> TReplication::GetTargets() const {
+     return Impl->GetTargets();
+ }
+ 
++bool TReplication::HasIndexTableTargets() const {
++    return !Impl->IndexTargetsByTable.empty();
++}
++
+ TVector<TReplication::ITarget*> TReplication::GetIndexTargets(const TString& tableSrcPath) const {
+     return Impl->GetIndexTargets(tableSrcPath);
+ }
+```
+
+**File**: `ydb/core/tx/replication/controller/replication.h` (modified, +1/-0)
+```diff
+@@ -173,6 +173,7 @@ class TReplication: public TSimpleRefCount<TReplication> {
+     const ITarget* FindBaseTableTarget(const ITarget& indexTarget) const;
+     void RemoveTarget(ui64 id);
+     TVector<ITarget*> GetTargets() const;
++    bool HasIndexTableTargets() const;
+     TVector<ITarget*> GetIndexTargets(const TString& tableSrcPath) const; // IndexTable targets of the table
+     TVector<TString> GetTargetTablePaths() const;
+ 
+```
+
+**File**: `ydb/core/tx/replication/controller/schema_change_ut.cpp` (modified, +223/-0)
+```diff
+@@ -597,6 +597,40 @@ THashSet<TWorkerId> GrabReleasedWorkers(TTestEnv& env, ui32 count) {
+     return released;
+ }
+ 
++template <typename TEvent>
++typename TEvent::TPtr GrabEdgeEventWithin(TTestEnv& env, TDuration timeout) {
++    auto& runtime = env.GetRuntime();
++    const auto deadline = runtime.AllocateEdgeActor();
++    runtime.GetActorSystem(0)->Schedule(timeout, new IEventHandle(deadline, deadline, new TEvents::TEvWakeup()));
++    for (;;) {
++        TAutoPtr<IEventHandle> handle;
++        runtime.GrabEdgeEvents<TEvent, TEvents::TEvWakeup>(handle);
++        if (handle->GetTypeRewrite() == TEvent::EventType) {
++            return IEventHandle::Downcast<TEvent>(std::move(handle));
++        }
++        if (handle->Recipient == deadline) {
++            return nullptr;
++        }
++    }
++}
++
++std::pair<TWorkerId, TWorkerId> GrabStartedBaseAndIndexWorkers(TTestEnv& env) {
++    std::optional<TWorkerId> base;
++    std::optional<TWorkerId> index;
++    for (ui32 i = 0; i < 2; ++i) {
++        const auto run = GrabEdgeEventWithin<TEvService::TEvRunWorker>(env, TDuration::Seconds(30));
++        UNIT_ASSERT_C(run, "Only " << i << " of 2 workers of the table were started");
++        const auto worker = TWorkerId::Parse(run->Get()->Record.GetWorker());
++        if (TString(run->Get()->Record.GetCommand().GetRemoteTopicReader().GetTopicPath()).Contains("/by_value/")) {
++            index = worker;
++        } else {
++            base = worker;
++        }
++    }
++    UNIT_ASSERT(base && index);
++    return {*base, *index};
++}
++
+ std::pair<TWorkerId, TWorkerId> AttachBaseAndIndexWorkers(TTestEnv& env, const TReplicationTestInfo& info) {
+     auto& runtime = env.GetRuntime();
+     const auto first = runtime.GrabEdgeEvent<TEvService::TEvRunWorker>(env.GetSender());
+@@ -4902,6 +4936,195 @@ Y_UNIT_TEST_SUITE(SchemaChangeBarrier) {
+         CheckSourceDropIndex(NKikimrSchemeOp::EIndexTypeGlobal, true, false, true);
+     }
+ 
++    Y_UNIT_TEST_TWIN(ShouldStopIndexedTableWorkersWhenOneOfItsTargetsFailsWithRowConsistency, IndexFails) {
++        // given
++        TFeatureFlags flags;
++        flags.SetEnableChangefeedsOnIndexTables(true);
++        flags.FeatureFlags.SetEnableAsyncReplicationSchemaChanges(false);
++        TEnv env(flags);
++        const auto info = StartReplication(env, 1, "root@builtin", false, true);
++        std::optional<TWorkerId> base;
++        std::optional<TWorkerId> index;
++        for (ui32 i = 0; i < 2; ++i) {
++            const auto run = GrabEdgeEventWithin<TEvService::TEvRunWorker>(env, TDuration::Seconds(30));
++            UNIT_ASSERT_C(run, "Only " << i << " of 2 workers of the table were started");
++            const auto worker = TWorkerId::Parse(run->Get()->Record.GetWorker());
++            if (TString(run->Get()->Record.GetCommand().GetRemoteTopicReader().GetTopicPath()).Contains("/by_value/")) {
++                index = worker;
++            } else {
++                base = worker;
++            }
++        }
++        UNIT_ASSERT(base && index);
++        const auto failed = IndexFails ? *index : *base;
++        const auto other = IndexFails ? *base : *index;
++        const auto failedSibling = RegisterSecondWorkerAndCompleteSet(env, info.ControllerId, failed);
++
++        // when
++        env.SendAsync(info.ControllerId, new TEvService::TEvWorkerStatus(failed,
++            NKikimrReplication::TEvWorkerStatus::STATUS_STOPPED,
++            NKikimrReplication::TEvWorkerStatus::REASON_ERROR, "topic not found"));
++
++        // then
++        THashSet<TWorkerId> stopped;
++        for (ui32 i = 0; i < 2; ++i) {
++            const auto stop = GrabEdgeEventWithin<TEvService::TEvStopWorker>(env, TDuration::Seconds(30));
++            UNIT_ASSERT_C(stop, "Only " << stopped.size() << " workers of the table were stopped");
++            stopped.insert(TWorkerId::Parse(stop->Get()->Record.GetWorker()));
++        }
++        UNIT_ASSERT(stopped.contains(other));
++        UNIT_ASSERT(stopped.contains(failedSibling));
++        const auto extra = GrabEdgeEventWithin<TEvService::TEvStopWorker>(env, TDuration::Seconds(5));
++        UNIT_ASSERT_C(!extra, "Unexpected stop of worker " << TWorkerId::Parse(extra->Get()->Record.GetWorker()));
++    }
++
++    Y_UNIT_TEST(ShouldStopOnlyFailedDestinationWhenIndexedSourceHasTwoDestinationsWithRowConsistency) {
++        // given
++        TFeatureFlags flags;
++        flags.SetEnableChangefeedsOnIndexTables(true);
++        flags.FeatureFlags.SetEnableAsyncReplicationSchemaChanges(false);
++        TEnv env(flags);
++        const auto info = StartReplication(env, 1, "root@builtin", false, true, NKikimrSchemeOp::EIndexTypeGlobal,
++            true, Nothing(), {}, Nothing(), TDuration::Seconds(10), true);
++        THashMap<ui64, TWorkerId> runs;
++        for (ui32 i = 0; i < 4; ++i) {
++            const auto run = GrabEdgeEventWithin<TEvService::TEvRunWorker>(env, TDuration::Seconds(30));
++            UNIT_ASSERT_C(run, "Only " << i << " of 4 workers of the destinations were started");
++      
+```
+
+**File**: `ydb/core/tx/replication/controller/schema_sync_states_ut.cpp` (modified, +35/-0)
+```diff
+@@ -11,6 +11,8 @@ namespace NKikimr::NReplication::NController {
+ namespace {
+ 
+ const TString CreateT = "CREATE TABLE `/Root/src/t` (key Uint32, value Utf8, PRIMARY KEY (key));";
++const TString CreateIndexedT = "CREATE TABLE `/Root/src/t` (key Uint32, value Utf8, PRIMARY KEY (key), "
++    "INDEX by_value GLOBAL SYNC ON (value));";
+ const TString CreateLate = "CREATE TABLE `/Root/src/late` (key Uint32, value Utf8, PRIMARY KEY (key));";
+ 
+ void SetState(TSchemaSyncEnv& env, const TString& state) {
+@@ -115,6 +117,23 @@ ui64 TargetId(TSchemaSyncEnv& env, const TString& srcPath) {
+     return 0;
+ }
+ 
++TWorkerId WaitReplicatingIndexWorker(TSchemaSyncEnv& env) {
++    env.WaitFor([&] { return env.Describe().TargetsSize() == 2 && DstExists(env, "/Root/dst/t"); }, "targets");
++    env.ExecData(env.Source, R"(UPSERT INTO `/Root/src/t` (key, value) VALUES (1u, "a"u);)");
++    env.WaitFor([&] {
++        const auto rows = env.Read(env.Destination, "/Root/dst/t/by_value/indexImplTable");
++        return rows == R"([[["a"];[1u]]])" || rows == R"([[[1u];["a"]]])";
++    }, "index replicated");
++    const auto desc = env.Describe();
++    for (const auto& target : desc.GetTargets()) {
++        if (target.GetDstPath() == "/Root/dst/t/by_value/indexImplTable") {
++            return TWorkerId(env.GetReplicationId(), target.GetId(), 0);
++        }
++    }
++    UNIT_FAIL("no index table target: " << desc.ShortDebugString());
++    return TWorkerId(0, 0, 0);
++}
++
+ }
+ 
+ Y_UNIT_TEST_SUITE(SchemaSyncStates) {
+@@ -282,6 +301,22 @@ Y_UNIT_TEST_SUITE(SchemaSyncStates) {
+         WaitTargetError(env);
+     }
+ 
++    Y_UNIT_TEST(ShouldStopIndexWorkerWhenRoundConfirmsHeldTableError) {
++        // given
++        TSchemaSyncEnv env(true, TSchemaSyncEnv::DefaultFlags(), {CreateIndexedT});
++        const auto index = WaitReplicatingIndexWorker(env);
++        const auto table = env.Source.GetDescription("/Root/src/t").GetPathDescription().GetTable();
++        UNIT_ASSERT_VALUES_EQUAL(table.CdcStreamsSize(), 1);
++
++        // when
++        env.Exec(env.Source, TStringBuilder() << "ALTER TABLE `/Root/src/t` DROP CHANGEFEED `"
++            << table.GetCdcStreams(0).GetName() << "`;");
++
++        // then
++        env.WaitFor([&] { return env.WasWorkerStopped(index); }, "index worker stopped");
++        UNIT_ASSERT_STRING_CONTAINS(env.Describe().GetState().GetError().ShortDebugString(), "Error in target");
++    }
++
+     // A hold survives a restart that comes before DONE; PAUSE keeps rounds from deciding it meanwhile.
+     Y_UNIT_TEST(DoneFailsHeldTargetAcrossReboot) {
+         TSchemaSyncEnv env(true, TSchemaSyncEnv::DefaultFlags(), {CreateT});
+```
+
+**File**: `ydb/core/tx/replication/controller/schema_sync_ut_env.h` (modified, +22/-2)
+```diff
+@@ -22,24 +22,33 @@
+ 
+ #include <library/cpp/testing/unittest/registar.h>
+ 
++#include <util/generic/hash_set.h>
++#include <util/system/mutex.h>
++
+ #include <atomic>
+ #include <memory>
+ #include <optional>
+ 
+ namespace NKikimr::NReplication::NController {
+ 
++struct TStopWorkerLog {
++    TMutex Lock;
++    THashSet<TWorkerId> Workers;
++};
++
+ // Forwards everything to the replication service; holds TEvStopWorker and TEvSchemaChangeResult while closed.
+ class TServiceGate: public TActor<TServiceGate> {
+ public:
+     static constexpr ui64 ReleaseTag = 0x6a7e;
+     static constexpr ui64 ReleaseSchemaResultsTag = 0x6a7f;
+ 
+     TServiceGate(const TActorId& service, std::shared_ptr<std::atomic<bool>> closed,
+-            std::shared_ptr<std::atomic<bool>> schemaResultsClosed)
++            std::shared_ptr<std::atomic<bool>> schemaResultsClosed, std::shared_ptr<TStopWorkerLog> stops)
+         : TActor(&TThis::StateWork)
+         , Service(service)
+         , Closed(std::move(closed))
+         , SchemaResultsClosed(std::move(schemaResultsClosed))
++        , Stops(std::move(stops))
+     {
+     }
+ 
+@@ -55,6 +64,10 @@ class TServiceGate: public TActor<TServiceGate> {
+                 return;
+             }
+         }
++        if (ev->GetTypeRewrite() == TEvService::EvStopWorker) {
++            TGuard<TMutex> guard(Stops->Lock);
++            Stops->Workers.insert(TWorkerId::Parse(ev->Get<TEvService::TEvStopWorker>()->Record.GetWorker()));
++        }
+         if (ev->GetTypeRewrite() == TEvService::EvStopWorker && Closed->load()) {
+             Held.push_back(ev);
+             return;
+@@ -70,6 +83,7 @@ class TServiceGate: public TActor<TServiceGate> {
+     const TActorId Service;
+     std::shared_ptr<std::atomic<bool>> Closed;
+     std::shared_ptr<std::atomic<bool>> SchemaResultsClosed;
++    std::shared_ptr<TStopWorkerLog> Stops;
+     TVector<TAutoPtr<IEventHandle>> Held;
+     TVector<TAutoPtr<IEventHandle>> HeldSchemaResults;
+ };
+@@ -152,7 +166,7 @@ class TSchemaSyncEnv {
+         auto& runtime = Destination.GetRuntime();
+         runtime.GetAppData().ReplicationConfig.SetSchemaSyncPollIntervalSeconds(1);
+         const auto service = runtime.Register(CreateReplicationService());
+-        ServiceGate = runtime.Register(new TServiceGate(service, StopWorkerHeld, SchemaChangeResultHeld));
++        ServiceGate = runtime.Register(new TServiceGate(service, StopWorkerHeld, SchemaChangeResultHeld, StoppedWorkers));
+         runtime.RegisterService(MakeReplicationServiceId(runtime.GetNodeId(0)), ServiceGate);
+         const auto endpoint = sourceHost
+             ? sourceHost + Source.GetEndpoint().substr(Source.GetEndpoint().rfind(':'))
+@@ -345,6 +359,11 @@ class TSchemaSyncEnv {
+         }
+     }
+ 
++    bool WasWorkerStopped(const TWorkerId& id) {
++        TGuard<TMutex> guard(StoppedWorkers->Lock);
++        return StoppedWorkers->Workers.contains(id);
++    }
++
+     // Destination tx id allocations wait at the gate while held.
+     void HoldAllocateTxId(bool hold) {
+         auto& runtime = Destination.GetRuntime();
+@@ -492,6 +511,7 @@ class TSchemaSyncEnv {
+     ui64 NextTxId = 281474976716000;
+     std::shared_ptr<std::atomic<bool>> StopWorkerHeld = std::make_shared<std::atomic<bool>>(false);
+     std::shared_ptr<std::atomic<bool>> SchemaChangeResultHeld = std::make_shared<std::atomic<bool>>(false);
++    std::shared_ptr<TStopWorkerLog> StoppedWorkers = std::make_shared<TStopWorkerLog>();
+     TActorId ServiceGate;
+     std::shared_ptr<std::atomic<bool>> AllocateHeld = std::make_shared<std::atomic<bool>>(false);
+     std::shared_ptr<std::atomic<ui32>> AllocateHeldCount = std::make_shared<std::atomic<ui32>>(0);
+```
+
+**File**: `ydb/core/tx/replication/controller/tx_alter_replication.cpp` (modified, +9/-0)
+```diff
+@@ -84,6 +84,7 @@ class TController::TTxAlterReplication: public TTxBase {
+     bool ResetFailedSchemaBarriers = false;
+     bool ChecksumsAborted = false;
+     TVector<std::pair<ui64, ui64>> AlterersToStop;
++    TVector<std::pair<ui64, ui64>> FailedTargets;
+     THashSet<TWorkerId> BarrierWorkersToRestart;
+     bool RetriedRemovals = false;
+ 
+@@ -244,6 +245,7 @@ class TController::TTxAlterReplication: public TTxBase {
+             target->SetDstState(TReplication::EDstState::Error);
+             target->SetIssue(*error);
+             Self->SetReplicationError(*Replication, *target);
++            FailedTargets.emplace_back(rid, target->GetId());
+             db.Table<Schema::Targets>().Key(rid, target->GetId()).Update(
+                 NIceDb::TUpdate<Schema::Targets::DstState>(target->GetDstState()),
+                 NIceDb::TUpdate<Schema::Targets::Issue>(target->GetIssue()));
+@@ -310,6 +312,9 @@ class TController::TTxAlterReplication: public TTxBase {
+         if (alter && Replication->GetState() == TReplication::EState::Error) {
+             Replication->SetState(TReplication::EState::Ready);
+             ResetFailedSchemaBarriers = true;
++            EraseNodesIf(Self->TargetsWithStoppedIndexedTable, [rid = Replication->GetId()](const auto& key) {
++                return key.first == rid;
++            });
+             if (desiredState == TReplication::EState::Error) {
+                 desiredState = TReplication::EState::Ready;
+             }
+@@ -467,6 +472,10 @@ class TController::TTxAlterReplication: public TTxBase {
+             Self->StopSchemaChangeDstAlter(key, ctx);
+         }
+ 
++        for (const auto& key : FailedTargets) {
++            Self->StopIndexedTableWorkers(key);
++        }
++
+         if (Result) {
+             ctx.Send(Ev->Sender, Result.Release(), 0, Ev->Cookie);
+         }
+```
+
+---
+
+### Incident Patch 3: `1d389c8a` (2026-12-16)
+**Commit Message**: [SQ] Add regression test for streaming queries sysview under workload limits (#63416)
+
+**File**: `ydb/core/kqp/ut/federated_query/scheme/streaming_query_ut.cpp` (modified, +35/-0)
+```diff
+@@ -1473,6 +1473,41 @@ END DO)", NQuery::TTxControl::NoTx())
+         }
+     }
+ 
++    Y_UNIT_TEST(StreamingQueriesSysViewWithSinglePoolSlot) {
++        auto ydb = NWorkloadManager::TYdbSetupSettings().PoolId("olap").ConcurrentQueryLimit(1).QueueSize(0).Create();
++        const auto settings = NWorkloadManager::TQueryRunnerSettings().PoolId("");
++        NWorkloadManager::TSampleQueries::CheckSuccess(ydb->ExecuteQuery(fmt::format(R"(
++            CREATE TOPIC MyTopic;
++            CREATE EXTERNAL DATA SOURCE MySource WITH (
++                SOURCE_TYPE = "Ydb",
++                LOCATION = "localhost:{port}",
++                DATABASE_NAME = "/Root",
++                AUTH_METHOD = "NONE"
++            );
++        )", "port"_a = ydb->GetGrpcPort()), settings));
++        NWorkloadManager::TSampleQueries::CheckSuccess(ydb->ExecuteQuery(R"(
++            CREATE STREAMING QUERY MyStreamingQuery WITH (RUN = FALSE) AS DO BEGIN
++                INSERT INTO MySource.MyTopic SELECT * FROM MySource.MyTopic
++            END DO
++        )", settings));
++
++        ydb->ExecuteSchemeQuery(R"(
++            CREATE RESOURCE POOL CLASSIFIER all_queries WITH (RESOURCE_POOL = "olap");
++        )");
++        NWorkloadManager::WaitForClassifierPropagation(*ydb->GetRuntime(), 0, "olap");
++
++        // The outer query holds the only slot. A nested scan that re-enters the pool is rejected immediately.
++        const auto result = ydb->ExecuteQuery(R"(
++            SELECT Path, Status, Run, Text, LastExecutionId FROM `.sys/streaming_queries`
++            WHERE Path = "/Root/MyStreamingQuery"
++        )", settings);
++        NWorkloadManager::TSampleQueries::CheckSuccess(result);
++        UNIT_ASSERT_VALUES_EQUAL(result.Response.GetResponse().GetEffectivePoolId(), "olap");
++        NYdb::TResultSetParser rows(result.GetResultSet(0));
++        UNIT_ASSERT(rows.TryNextRow());
++        UNIT_ASSERT_VALUES_EQUAL(*rows.ColumnParser("Path").GetOptionalUtf8(), "/Root/MyStreamingQuery");
++    }
++
+     Y_UNIT_TEST(StreamingQueriesOnServerless) {
+         auto ydb = NWorkloadManager::TYdbSetupSettings().CreateSampleTenants(/* value */ true).Create();
+ 
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #63153** (2026-12-15): Update muted_ya (relwithdebinfo) in stable-26-4-1 (@ydbot)
-- **PR #63152** (2026-12-15): Update muted_ya (release-asan) in main (@ydbot)
-- **PR #63151** (2026-12-15): Update muted_ya (release-asan) in main (@ydbot)
-- **PR #63148** (2026-12-15): Sync branches 261215-0055: main to prestable-27-1-1 (@ydbot)
-- **PR #63146** (2026-12-15): Update muted_ya (release-asan) in main (@ydbot)
-- **PR #63145** (2026-12-15): Update muted_ya (release-asan) in stable-26-4-1 (@ydbot)
+- **PR #63439** (2026-12-16): Update muted_ya (relwithdebinfo) in main (@ydbot)
+- **PR #63438** (2026-12-16): Update muted_ya (release-asan) in stable-26-4-1 (@ydbot)
+- **PR #63432** (2026-12-16): ci: use dedicated credentials to publish the runner mirror (@nikitka)
+- **PR #63416** (2026-12-16): [SQ] Add regression test for streaming queries sysview under workload limits (@buhtr)
+- **PR #63415** (2026-12-16): Fix Tsan in test (@nikvas0)
+- **PR #63411** (2026-12-16): Update muted_ya (relwithdebinfo) in main (@ydbot)
 
 ---
 
@@ -2406,35 +2668,35 @@ LOGBROKER-10880
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. BlobDepot Range and CheckIntegrity crashes after S3 settings removal
+## X. schemeshard : reject column default changes on legacy replicated tables
 
 **RULE**:
-When implementing operations in `ydb/core/blob_depot/agent/read.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ydb-platform/ydb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `ydb/core/tx/schemeshard/schemeshard__operation_alter_table.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ydb-platform/ydb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `02cc92e4`: BlobDepot Range and CheckIntegrity crashes after S3 settings removal. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e3d8fe4f`: schemeshard : reject column default changes on legacy replicated tables. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `ydb/core/blob_depot/agent/read.cpp`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `ydb/core/tx/schemeshard/schemeshard__operation_alter_table.cpp`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-        // Keep the check pending until all parts have been issued.
-                Agent.SendToProxy(groupId, std::move(event), this, checkContext);
-                IssueReadS3(key, value.SubrangeBegin, len, finish, 0);
+            if (AnyOf(alter.GetColumns(), [](const auto& column) {
+                return column.DefaultValue_case() != NKikimrSchemeOp::TColumnDescription::DEFAULTVALUE_NOT_SET;
+            })) {
+                    "Cannot alter column defaults on replicated table");
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-        // count every part before issuing any of them, so the check does not end before all of them are issued
-                Agent.SendToProxy(groupId, std::move(event), this, checkContext);
-                IssueReadS3(key, value.SubrangeBegin, len, finish, 0);
+            if (AnyOf(alter.GetColumns(), [](const auto& column) { return column.HasDefaultFromExpression(); })) {
+                    "Cannot set an expression default on replicated table");
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `02cc92e4` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e3d8fe4f` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

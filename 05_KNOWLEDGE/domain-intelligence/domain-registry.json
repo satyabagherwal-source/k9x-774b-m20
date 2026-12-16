@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-16T13:19:54.948Z",
-  "total_records": 4219,
+  "last_updated": "2026-12-16T13:36:12.129Z",
+  "total_records": 4220,
   "domains": {
     "A": {
       "total": 45,
@@ -2378,7 +2378,7 @@
       ]
     },
     "H": {
-      "total": 1131,
+      "total": 1132,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -3510,7 +3510,8 @@
         "DOM-H-D2269B52",
         "domain_intelligence-technical-construction-intelligence-hf-orcarouter-deepseek-v4-1-flash-1017-ablit",
         "DOM-H-08E68D28",
-        "DOM-H-58B76FB0"
+        "DOM-H-58B76FB0",
+        "DOM-H-A5D7CEA9"
       ]
     },
     "I": {
@@ -11822,8 +11823,8 @@
       "title": "Technical Construction Intelligence: react-hook-form/react-hook-form Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-react-hook-form-react-hook-form-technical-construction-intelligence-react-hook-f.md",
       "repository": "react-hook-form/react-hook-form",
-      "content_hash": "13b3e0c74b8af657686fbc0a726720a2f0fee635bd6284e472f91ce31a7164fe",
-      "created_at": "2026-12-13T08:26:12.721Z"
+      "content_hash": "120500f35f4fed8cb463dbb465efe7a8c848a49c640bfc2b4fe9f03a35989b91",
+      "created_at": "2026-12-16T13:35:20.583Z"
     },
     "DOM-D-D194A6F7": {
       "record_id": "DOM-D-D194A6F7",
@@ -19311,8 +19312,8 @@
       "title": "Technical Construction Intelligence: ydb-platform/ydb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-ydb-platform-ydb-technical-construction-intelligence-ydb-platform-ydb-core-invar.md",
       "repository": "ydb-platform/ydb",
-      "content_hash": "01a1307c98897b3de5d92ca3ad5e1fe8eb417604b7414888828d375798955abf",
-      "created_at": "2026-12-15T06:24:34.463Z"
+      "content_hash": "460f4f84352f0a284436dc60b458969df2c653a64b5127e1688a2c2f1c2f8852",
+      "created_at": "2026-12-16T13:35:29.280Z"
     },
     "domain_intelligence-architecture-intelligence-facebook-folly-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-facebook-folly-learnings-core-invariants",
@@ -28823,8 +28824,8 @@
       "title": "Technical Construction Intelligence: react-hook-form-react-hook-form-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-react-hook-form-react-hook-form-learnings-technical-construction-intelligence-re.md",
       "repository": "react-hook-form-react-hook-form-learnings",
-      "content_hash": "364b1a95cbec9c8d6c2073d601fd07844a63dbfcb249d840e8bf1f8cec83a2dd",
-      "created_at": "2026-12-13T08:28:49.086Z"
+      "content_hash": "6f2c39bd321180d522571925b44f2c4d67abe84b1597ddea2348be5392763e58",
+      "created_at": "2026-12-16T13:36:08.420Z"
     },
     "domain_intelligence-technical-construction-intelligence-dubzzz-fast-check-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-dubzzz-fast-check-core-invariants",
@@ -30743,8 +30744,8 @@
       "title": "Research & Knowledge Intelligence: nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-nvidia-nvidia-nemotron-3-5-bolt-e4b-4gb-research-knowledge-intelligence-nvidi.md",
       "repository": "nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB",
-      "content_hash": "80134a20a849bb982cdaa385616419c704b614265ca550fa70fdfd92a6486ce2",
-      "created_at": "2026-12-08T08:33:08.172Z"
+      "content_hash": "8f05d273c2411ee5ede3bb95fcd5033632fb352b03e7da34104f481ba74e8be3",
+      "created_at": "2026-12-16T13:35:12.633Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-nvidia-nvidia-nemotron-3-5-bolt-e4b-4gb-learn": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-nvidia-nvidia-nemotron-3-5-bolt-e4b-4gb-learn",
@@ -30752,8 +30753,8 @@
       "title": "Research & Knowledge Intelligence: hf-nvidia-nvidia-nemotron-3.5-bolt-e4b-4gb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-nvidia-nvidia-nemotron-3-5-bolt-e4b-4gb-learnings-research-knowledge-intellig.md",
       "repository": "hf-nvidia-nvidia-nemotron-3.5-bolt-e4b-4gb-learnings",
-      "content_hash": "eefe41f8d50ab64e610eb856f2a4f49e5a021c59dbcb4882fc96e1947892350b",
-      "created_at": "2026-12-08T08:42:53.343Z"
+      "content_hash": "89c79ca7a11c93ffd05d0003e94a363a1829cced947e0b01653e82bf399dcbf3",
+      "created_at": "2026-12-16T13:35:33.061Z"
     },
     "domain_intelligence-technical-construction-intelligence-langchain4j-langchain4j-learnings-core-invar": {
       "record_id": "domain_intelligence-technical-construction-intelligence-langchain4j-langchain4j-learnings-core-invar",
@@ -37964,8 +37965,8 @@
       "title": "Architecture Intelligence: actions/actions-runner-controller Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-actions-actions-runner-controller-architecture-intelligence-actions-actions-runn.md",
       "repository": "actions/actions-runner-controller",
-      "content_hash": "392ff6cfb2987371c3756e5102244a7f20ce1d9039d8e2b2be22a7902bb58270",
-      "created_at": "2026-12-15T09:11:29.322Z"
+      "content_hash": "3f9699943a397d531e2742b26d17130c3c4e9942137656bc324e1aa3bfc6ae19",
+      "created_at": "2026-12-16T13:35:22.424Z"
     },
     "domain_intelligence-architecture-intelligence-actions-actions-runner-controller-learnings-core-invar": {
       "record_id": "domain_intelligence-architecture-intelligence-actions-actions-runner-controller-learnings-core-invar",
@@ -37973,8 +37974,8 @@
       "title": "Architecture Intelligence: actions-actions-runner-controller-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-actions-actions-runner-controller-learnings-architecture-intelligence-actions-ac.md",
       "repository": "actions-actions-runner-controller-learnings",
-      "content_hash": "f0b865ac3430fea4200347948f08a086540df9c994680f89a7a404bddeb23870",
-      "created_at": "2026-12-15T09:11:34.799Z"
+      "content_hash": "b97e3cc7503710664fe5b99a5a9281e8046cfba8034519a485c6dc38b31d68fb",
+      "created_at": "2026-12-16T13:36:12.129Z"
     },
     "domain_intelligence-content-information-intelligence-itsdecodingai-llm-twin-course-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-itsdecodingai-llm-twin-course-core-invariants",
@@ -75233,6 +75234,48 @@
       "repository": "hf-nanbeige-nanbeige4.3-33b-learnings",
       "content_hash": "0a4561e6fda3c14d752e178b9d557ea0aae4b9c12067acde1472b292f3b75e88",
       "created_at": "2026-12-16T12:26:24.502Z"
+    },
+    "DOM-H-A5D7CEA9": {
+      "record_id": "DOM-H-A5D7CEA9",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "H",
+          "id": "technical_construction",
+          "name": "Technical Construction Intelligence"
+        }
+      ],
+      "title": "🐞 fix(setValues): preserve row IDs when validating an unchanged field array",
+      "content": "When implementing operations in `src/__tests__/useForm/setValues.test.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in react-hook-form/react-hook-form. All inputs crossing module boundaries must be explicitly verified before state persistence.",
+      "content_hash": "1763b35489b09dcdb0d2517268df6cc203b52e0540ee7fd95324554a3ae6ef40",
+      "summary": "Prevents defects observed in production commit `d27da762`: 🐞 fix(setValues): preserve row IDs when validating an unchanged field array. Unv -> When implementing operations in `src/__tests__/useForm/setValues.test.tsx`, engineers MUST enforce rigorous boundary validation, safe state ",
+      "provenance": {
+        "source_uri": "project://react-hook-form-react-hook-form/react-hook-form-react-hook-form-learnings.md",
+        "source_version": "d27da762",
+        "observed_at": "2026-12-16T13:35:18.091Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (react-hook-form-react-hook-form)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of react-hook-form-react-hook-form"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "H"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.69,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-16T13:36:07.286Z"
     }
   }
 }

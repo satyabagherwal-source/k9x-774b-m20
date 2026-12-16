@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-16T13:19:53.995Z",
+  "updated_at": "2026-12-16T13:36:07.523Z",
   "stats": {
-    "total_discovered": 19300,
-    "approved_pending_harvest": 18356,
+    "total_discovered": 19301,
+    "approved_pending_harvest": 18357,
     "harvested_count": 0,
     "rejected_count": 944,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 18317,
+      "COMMUNITY_AND_EXPERT": 18318,
       "OFFICIAL_DOCUMENTATION": 560,
       "STANDARDS_AND_SPECIFICATIONS": 238,
       "ENGINEERING_BLOGS": 11,
@@ -418022,6 +418022,28 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/dkhamsing-open-source-ios-apps-learnings.md",
         "fileName": "dkhamsing-open-source-ios-apps-learnings.md"
+      }
+    },
+    "SRC-FAE72FC86213": {
+      "id": "SRC-FAE72FC86213",
+      "url": "https://github.com/react-hook-form/react-hook-form/compare/master...soroush5:react-hook-form:fix/reset-keepdirtyvalues-shouldunregister",
+      "title": "https://github.com/react-hook-form/react-hook-form/compare/master...soroush5:react-hook-form:fix/reset-keepdirtyvalues-shouldunregister",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-16T13:36:07.523Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/react-hook-form-react-hook-form-learnings.md",
+        "fileName": "react-hook-form-react-hook-form-learnings.md"
       }
     }
   }
