@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-16T06:38:04.808Z",
-  "total_records": 4169,
+  "last_updated": "2026-12-16T06:50:06.097Z",
+  "total_records": 4171,
   "domains": {
     "A": {
       "total": 45,
@@ -2367,7 +2367,7 @@
       ]
     },
     "H": {
-      "total": 1099,
+      "total": 1101,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -3467,7 +3467,9 @@
         "domain_intelligence-technical-construction-intelligence-h3js-h3-core-invariants",
         "domain_intelligence-technical-construction-intelligence-unjs-h3-learnings-core-invariants",
         "domain_intelligence-technical-construction-intelligence-sceneview-sceneview-core-invariants",
-        "domain_intelligence-technical-construction-intelligence-sceneview-sceneview-learnings-core-invariant"
+        "domain_intelligence-technical-construction-intelligence-sceneview-sceneview-learnings-core-invariant",
+        "domain_intelligence-technical-construction-intelligence-iii-hq-iii-core-invariants",
+        "domain_intelligence-technical-construction-intelligence-iii-hq-iii-learnings-core-invariants"
       ]
     },
     "I": {
@@ -30041,8 +30043,8 @@
       "title": "Research & Knowledge Intelligence: dealignai/DeepSeek-V4.1-Flash-1017-UNCENSORED-FP8 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-dealignai-deepseek-v4-1-flash-1017-uncensored-fp8-research-knowledge-intellig.md",
       "repository": "dealignai/DeepSeek-V4.1-Flash-1017-UNCENSORED-FP8",
-      "content_hash": "eac1a25720e431440d694c5d47ffbb531b409bf6a5ca58b7d2fbc812b4c351df",
-      "created_at": "2026-12-08T04:18:09.727Z"
+      "content_hash": "e5f15969b4e84ef14ca09ae77dd298f410a7f5c38295df00c54f93248ff0a7ce",
+      "created_at": "2026-12-16T06:49:50.931Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-dealignai-deepseek-v4-1-flash-1017-uncensored": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-dealignai-deepseek-v4-1-flash-1017-uncensored",
@@ -30050,8 +30052,8 @@
       "title": "Research & Knowledge Intelligence: hf-dealignai-deepseek-v4.1-flash-1017-uncensored-fp8-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-dealignai-deepseek-v4-1-flash-1017-uncensored-fp8-learnings-research-knowledg.md",
       "repository": "hf-dealignai-deepseek-v4.1-flash-1017-uncensored-fp8-learnings",
-      "content_hash": "bb9da17ccb6bbbdbd23b2fcbfe321beb0a5e53862fa121450e94a7215efa95c3",
-      "created_at": "2026-12-08T04:18:29.940Z"
+      "content_hash": "2f996ed36931f478aecb7572c5d4f32a855bbc8e3e953317d9c20cfb4636061a",
+      "created_at": "2026-12-16T06:50:04.797Z"
     },
     "domain_intelligence-architecture-intelligence-bitterbot-ai-bitterbot-desktop-learnings-core-invarian": {
       "record_id": "domain_intelligence-architecture-intelligence-bitterbot-ai-bitterbot-desktop-learnings-core-invarian",
@@ -44194,8 +44196,8 @@
       "title": "Architecture Intelligence: NihilDigit/piko Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nihildigit-piko-architecture-intelligence-nihildigit-piko-core-invariants.md",
       "repository": "NihilDigit/piko",
-      "content_hash": "2bb50f3f76ca0419391a368162a63626e71a78340bbe91c9138f5a704628d33f",
-      "created_at": "2026-12-09T07:56:38.524Z"
+      "content_hash": "84d06989020da9a3e9becf44b5fde5ec471b224640276561e6761278c563c223",
+      "created_at": "2026-12-16T06:49:58.546Z"
     },
     "domain_intelligence-architecture-intelligence-nihildigit-piko-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-nihildigit-piko-learnings-core-invariants",
@@ -44203,8 +44205,8 @@
       "title": "Architecture Intelligence: nihildigit-piko-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nihildigit-piko-learnings-architecture-intelligence-nihildigit-piko-learnings-co.md",
       "repository": "nihildigit-piko-learnings",
-      "content_hash": "b79fe7da0c4098e388fd9f35b5dc72ebfdfe363c38bc5d050fca407fa5f85502",
-      "created_at": "2026-12-09T07:56:44.217Z"
+      "content_hash": "ffe2d9a70ffb37ffb6342ad357f60ca3e8db7a39da2652aeb212cedf4b8edb19",
+      "created_at": "2026-12-16T06:50:06.097Z"
     },
     "domain_intelligence-technical-construction-intelligence-citusdata-citus-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-citusdata-citus-core-invariants",
@@ -74339,6 +74341,24 @@
       "repository": "Checkmarx/kics",
       "content_hash": "0684aac24b978b67f71d5c97035d2e44db80d66189bcc2af9f2342a1ca1917d3",
       "created_at": "2026-12-16T05:56:55.334Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-iii-hq-iii-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-iii-hq-iii-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: iii-hq/iii Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-iii-hq-iii-technical-construction-intelligence-iii-hq-iii-core-invariants.md",
+      "repository": "iii-hq/iii",
+      "content_hash": "116a619190c337efc64ab678faded081b23006e52c0737cddc9586211b28c36b",
+      "created_at": "2026-12-16T06:49:53.570Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-iii-hq-iii-learnings-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-iii-hq-iii-learnings-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: iii-hq-iii-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-iii-hq-iii-learnings-technical-construction-intelligence-iii-hq-iii-learnings-co.md",
+      "repository": "iii-hq-iii-learnings",
+      "content_hash": "54318d400e465a52cd1e6897a692b9b7de1904a84b7f1d8e07983078b40189be",
+      "created_at": "2026-12-16T06:50:03.420Z"
     }
   }
 }

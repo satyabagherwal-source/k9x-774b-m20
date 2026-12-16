@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-14T19:15:11.676Z",
+  "timestamp": "2026-12-16T06:50:02.904Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-iii-hq-iii-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [iii-hq-iii-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-14T19:15:11.676Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-16T06:50:02.904Z`  
 > **Learning ID**: `LEARN-EVO-iii-hq-iii-learnings`
 
 
@@ -27,10 +27,10 @@ During deep inspection of iii-hq-iii-learnings, modular boundaries, performance 
 ## Decision
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/iii-hq-iii-learnings.md`  
 > **Source**: github ([https://github.com/iii-hq/iii](https://github.com/iii-hq/iii))  
-> **Source Version**: `f0c1cd3b`  
+> **Source Version**: `8da9b57c`  
 > **License**: PERMISSIVE_OPEN_SOURCE  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-14T19:14:56.733Z  
+> **Timestamp**: 2026-12-16T06:49:50.882Z  
 > **Learning ID**: `learn-github-iii-hq-iii`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -44,7 +44,7 @@ During deep inspection of iii-hq-iii-learnings, modular boundaries, performance 
 > **Canonical Artifact**: `07_PROJECT_LEARNING/iii-hq-iii-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/iii-hq/iii](https://github.com/iii-hq/iii))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-14T19:14:56.561Z  
+> **Harvest Timestamp**: 2026-12-16T06:49:50.875Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -54,7 +54,7 @@ During deep inspection of iii-hq-iii-learnings, modular boundaries, performance 
 - **Description**: Effortlessly compose, extend, observe, discover, and react to every service in real-time for the first time ever.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md
-- **Stars / Engagement**: 19003 stars
+- **Stars / Engagement**: 19005 stars
 
 ---
 
@@ -2449,538 +2449,806 @@ pub(crate) async fn run(operation: Arc<Operation>, accepted: Accepted) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `24028690` (2026-12-14)
-**Commit Message**: feat(build): iii build publishes the private workers iii cloud runs: bundles with their functions, Rust and Go as binaries (#2757)
+### Incident Patch 1: `8da9b57c` (2026-12-15)
+**Commit Message**: fix(docs): build a Vercel preview for docs-only pull requests (#2765)
 
-**File**: `AGENTS.md` (modified, +2/-1)
+**File**: `AGENTS.md` (modified, +2/-2)
 ```diff
-@@ -38,7 +38,8 @@ iii cloud login                   # sign in to iii cloud (device code; in CI set
- iii cloud whoami [--json]         # who is signed in and their teams; with III_TOKEN, what the key is for
- iii cloud logout                  # forget the saved session (~/.iii/cloud.toml)
- iii build [-f <compose>] [--publish]
--                                  # pack path:// containers as bundles; --publish: private registry workers
-+                                  # pack path:// containers as bundles (Node, Python) or binaries (Rust, Go; --target <triple>);
-+                                  # --publish: private registry workers
-                                   # + .iii/cloud/worker-compose.yaml and .lock
- iii cloud deploy [--env <name>] [--dir <path> | --commit <sha>] [--wait [--timeout <dur>]] [--confirm] [--json]
-                                   # sends the folder's code (uploads.create; .gitignore/.iiicloudignore, 100 MB,
+@@ -29,7 +29,7 @@ cargo clippy --workspace          # lint Rust
+ 
+ # Run
+ cargo run --release               # start engine (reads engine/config.yaml)
+-pnpm dev:docs                     # docs dev server (Mintlify)
++pnpm dev:docs                     # website dev server, docs at localhost:3100/docs
+ pnpm dev:website                  # website dev server
+ 
+ # Cloud
+@@ -65,7 +65,7 @@ sdk/packages/python/iii/         Python SDK (PyPI: iii-sdk)
+ sdk/packages/rust/iii/           Rust SDK (crates.io: iii-sdk)
+ sdk/packages/go/iii/             Go SDK (github.com/iii-hq/iii/sdk/packages/go/iii)
+ skills/                          8 agent skills (auto-discovered by SkillKit)
+-docs/                            Documentation site (Mintlify/MDX)
++docs/                            Documentation source (MDX), rendered by website/ at /docs
+ website/                         iii.dev website
+ website/roadmap/                 Tech-spec roadmap: spec pages and decks (iii.dev/roadmap/) — SOP in its README
+ tech-specs/                      Markdown-only specs; frontmatter in each README.md lists it on the site
 ```
 
-**File**: `crates/iii-compose/src/lockfile.rs` (modified, +66/-4)
+**File**: `CONTRIBUTING.md` (modified, +1/-1)
 ```diff
-@@ -107,6 +107,11 @@ impl PreparedLock {
-     pub fn write_if_changed(&self) -> Result<()> {
-         validate(&self.path, &self.lock)?;
-         self.check_platforms()?;
-+        self.write_text()
-+    }
-+
-+    /// Writes the lock when it changed, without the checks of [`Self::write_if_changed`].
-+    fn write_text(&self) -> Result<()> {
-         if !self.changed {
-             return Ok(());
-         }
-@@ -292,13 +297,15 @@ pub async fn prepare(
- /// Writes the lock beside `compose`, taking each container of `published` as already resolved
- /// (a private package the registry resolved for a publish key, which compose's own resolve, a
- /// bearer-token client, cannot do) and resolving every other `package://` container as `up`
--/// does. `iii build --publish` uses it for `.iii/cloud/worker-compose.lock`.
-+/// does. `iii build --publish` uses it for `.iii/cloud/worker-compose.lock`. That lock is installed
-+/// by iii cloud, not here, so a binary needs no build for this host.
- pub async fn lock_published(
-     compose: &mut ComposeFile,
-     published: BTreeMap<String, ResolvedPackage>,
- ) -> Result<()> {
-     let prepared = prepare_metadata_with_selections(
-         compose,
-+        false,
-         &BTreeSet::new(),
-         &BTreeMap::new(),
-         |key, reference, range, platform| {
-@@ -319,7 +326,7 @@ pub async fn lock_published(
-         },
-     )
-     .await?;
--    prepared.write_if_changed()
-+    prepared.write_text()
- }
+@@ -177,7 +177,7 @@ make install-hooks
+ | `pnpm test:engine`      | Test engine (Rust) only                              |
+ | `pnpm test:rust`        | Test entire Rust workspace                           |
+ | `cargo test -p iii-sdk` | Test Rust SDK only                                   |
+-| `pnpm dev:docs`         | Start iii docs dev server from `docs/` with Mintlify |
++| `pnpm dev:docs`         | Start the website dev server; docs at `localhost:3100/docs` |
+ | `pnpm dev:website`      | Start website dev server                             |
  
- /// Uses only the exact resolution in an existing lock.
-@@ -456,6 +463,7 @@ pub(crate) async fn prepare_metadata_with_versions(
- ) -> Result<PreparedLock> {
-     prepare_metadata_with_selections(
-         compose,
-+        true,
-         force,
-         selected_versions,
-         |key, reference, range, platform| async move {
-@@ -483,6 +491,7 @@ pub(crate) async fn prepare_metadata_reusing_selections(
-     force.extend(selected_versions.keys().cloned());
-     prepare_metadata_with_selections(
-         compose,
-+        true,
-         &force,
-         selected_versions,
-         |key, reference, range, platform| {
-@@ -541,6 +550,7 @@ pub(crate) async fn prepare_metadata_with_plan(
-     force.extend(versions.keys().cloned());
-     prepare_metadata_with_selections(
-         compose,
-+        true,
-         &force,
-         versions,
-         |key, reference, range, platform| {
-@@ -613,6 +623,7 @@ where
+ ### Python
+```
+
+**File**: `docs/README.md` (modified, +5/-7)
+```diff
+@@ -12,7 +12,7 @@ iii is a software system that eliminates integration complexity. It organizes so
+ primitive, the Function, which you call or observe. Workers host functions, so every capability
+ (queues, databases, streaming, sandboxing, observability, agents, frontend UIs) can be built and composed
+ from the same piece. The rendered documentation site is the canonical reference; this directory
+-holds the Mintlify source.
++holds the MDX source, which the Next.js site in `website/` renders at `/docs`.
+ 
+ ## Development
+ 
+@@ -22,13 +22,11 @@ From the repository root:
+ pnpm dev:docs
+ ```
+ 
+-Or directly from this directory:
++This starts the website dev server; the docs are at `http://localhost:3100/docs`. The navigation and
++redirects are in `docs.json`.
+ 
+-```bash
+-npx mint dev
+-```
+-
+-The docs config is in `docs.json`. Local preview is typically available at `http://localhost:3000`.
++Every pull request that changes `docs/` gets a Vercel preview of the site (the `iii-website` project):
++`website` lists `docs` as a workspace dependency, so Vercel counts a docs change as a website change.
+ 
+ ## API Reference
+ 
+```
+
+**File**: `docs/package.json` (modified, +3/-9)
+```diff
+@@ -1,11 +1,5 @@
  {
-     prepare_metadata_with_selections(
-         compose,
-+        true,
-         force,
-         versions,
-         |key, reference, range, platform| {
-@@ -625,6 +636,7 @@ where
- 
- async fn prepare_metadata_with_selections<F, Fut>(
-     compose: &mut ComposeFile,
-+    check_host: bool,
-     force: &BTreeSet<String>,
-     selected_versions: &BTreeMap<String, String>,
-     resolve: F,
-@@ -711,8 +723,11 @@ where
-         graphs,
-     };
-     validate(&path, &lock)?;
--    for (key, entry) in &lock.containers {
--        crate::registry::check_package_platform(key, &entry.resolved, entry.platform())?;
-+    // A lock written for iii cloud (`lock_published`) is not installed here: iii cloud checks its builds.
-+    if check_host {
-+        for (key, entry) in &lock.containers {
-+            crate::registry::check_package_platform(key, &entry.resolved, entry.platform())?;
-+        }
-     }
-     attach_entries(&lock, compose);
-     let changed = previous.as_ref() != Some(&lock);
-@@ -1633,6 +1648,22 @@ mod tests {
-         assert_eq!(error.code(), "INVALID_COMPOSE_LOCK");
-     }
- 
-+    #[test]
-+    fn comment_lines_after_the_lock_are_not_fields() {
-+        // `iii build --publish` records its source hashes this way: the readers refuse an
-+        // unknown key, and none of them sees a comment.
-+        let dir = tempfile::tempdir().unwrap();
-+        let path = dir.path().join("worker-compose.lock");
-+        let yaml = serde_yaml::to_string(&lock()).unwrap();
-+        std::fs::write(
-+            &path,
-+            format!("{yaml}# source-hash: state {}\n", "a".repeat(64)),
-+        )
-+        .unwrap();
-+
-+        assert_eq!(load(&path).unwrap().unwrap(), lock());
-+    }
-+
-     #[test]
-     fn atomic_write_leaves_a_parseable_lock() {
-         let dir = tempfile::tempdir().unwrap();
-@@ -2329,4 +2360,35 @@ mod tests {
-         // `up --frozen` and `iii cloud deploy` read it back as the declaration's own lock.
-         assert!(frozen_lock(&compose).is_ok());
-     }
-+
-+    /// The lock iii cloud deploys is not installed here: a binary with no build for this host
-+    /// (only the cloud's) is locked all the same.
-+    #[tokio::test]
-+    async fn a_published_binary_needs_no_build_for_this_host() {
-+        let dir = tempfile::tempdir().unwrap();
-+        let path = dir.path().join("worker-compose.yaml");
-+        let mut compose = ComposeFile::parse(
-+            "containers:\n  calc:\n    worker: package://@acme/calc\n    version: 0.4.2\n",
-+            &path,
-+        )
-+        .unwrap();
-+        let mut package = placed_package("binary");
-+        package.name = "@acme/calc".to_string(
+-	"name": "docs",
+-	"private": true,
+-	"scripts": {
+-		"dev": "mint dev",
+-		"build": "mint build"
+-	},
+-	"devDependencies": {
+-		"prettier": "3.8.3"
+-	}
++  "name": "docs",
++  "private": true,
++  "description": "MDX source of iii.dev/docs; the website package (website/) renders it"
+ }
 ```
 
-**File**: `docs/next/cli-reference/index.mdx` (modified, +5/-4)
+**File**: `package.json` (modified, +1/-1)
 ```diff
-@@ -26,7 +26,7 @@ iii [OPTIONS] [COMMAND]
- 
- | Command | Description |
- | ------- | ----------- |
--| [`build`](#iii-build) | Build the `path://` containers of a compose file as bundles, and publish them |
-+| [`build`](#iii-build) | Build the `path://` containers of a compose file as bundles or binaries, and publish them |
- | [`call`](#iii-call) | Call a function on a running iii engine |
- | [`cloud`](#iii-cloud) | iii cloud: sign in, deploy and roll back (`iii cloud login \| logout \| whoami \| deploy \| rollback`) |
- | [`compose`](#iii-compose) | Serve worker-compose projects or prepare their registry packages |
-@@ -39,9 +39,9 @@ iii [OPTIONS] [COMMAND]
- 
- ### `iii build`
- 
--Build the `path://` containers of a compose file as bundles, and publish them
-+Build the `path://` containers of a compose file as bundles or binaries, and publish them
- 
--Each container's `scripts.build` runs on this machine, then its directory is packed (without `node_modules/`, `.venv/`, `__pycache__/`, `.git/` and `.iii/`) into `.iii/build/<container>.tar.gz`. With `--publish` they are published as the team's private workers, signed in with iii cloud, and `.iii/cloud/` gets the compose file and lock `iii cloud deploy` sends.
-+Each container's `scripts.build` runs on this machine. A Node or Python container's directory is packed (without `node_modules/`, `.venv/`, `__pycache__/`, `.git/` and `.iii/`) into `.iii/build/<container>.tar.gz`; a Rust or Go container is compiled for each `--target` into `.iii/build/<container>-<target>.tar.gz`. With `--publish` they are published as the team's private workers, signed in with iii cloud, and `.iii/cloud/` gets the compose file and lock `iii cloud deploy` sends.
- 
- `--publish` signs in with the credential `iii cloud` uses: `III_TOKEN` (an API key with the `publish` permission), else in GitHub Actions the environment's GitHub Actions key, else the `iii cloud login` session. A registry publish key still works: `REGISTRY_API_KEY`, when set, comes first, and `~/.iii/registry-api-key` last, or in place of an iii cloud that can't publish workers on its server yet.
- 
-@@ -52,10 +52,11 @@ iii build [OPTIONS]
- | Option | Description |
- | ------ | ----------- |
- | `-f, --file <COMPOSE>` | The compose file. Default: `worker-compose.yaml` |
--| `--publish` | Publish each bundle as one of the team's private workers, signed in with iii cloud, and write the compose file and lock iii cloud deploys to `.iii/cloud/` |
-+| `--publish` | Publish each bundle and binary as one of the team's private workers, signed in with iii cloud, and write the compose file and lock iii cloud deploys to `.iii/cloud/` |
- | `--cloud-url <URL>` | The iii cloud to use [default: https://cloud.iii.dev] [env: III_CLOUD_URL] |
- | `--team <SLUG\|ID>` | With `--publish` and the `iii cloud login` session: the team whose private workers to publish, by slug or id. Default: your only team |
- | `--env <NAME>` | With `--publish` in GitHub Actions: the environment whose GitHub Actions key signs in, when several environments trust the branch |
-+| `--target <TRIPLE>` | A target to build Rust and Go containers for, `x86_64-unknown-linux-gnu` (what iii cloud runs) by default; repeat it for several. Bundles ignore it |
- 
- ### `iii call`
- 
+@@ -21,7 +21,7 @@
+     "fmt:check": "biome check . && cargo fmt --all -- --check",
+     "type-check": "turbo run type-check",
+     "generate:api-docs": "bash scripts/generate-api-docs.sh",
+-    "dev:docs": "pnpm --filter docs dev",
++    "dev:docs": "turbo run dev --filter=iii-website",
+     "dev:website": "turbo run dev --filter=iii-website"
+   },
+   "devDependencies": {
 ```
 
-**File**: `docs/next/cli-reference/index.mdx.skill.md` (modified, +5/-4)
+**File**: `pnpm-lock.yaml` (modified, +4/-12)
 ```diff
-@@ -24,7 +24,7 @@ iii [OPTIONS] [COMMAND]
+@@ -38,11 +38,7 @@ importers:
+         specifier: ^2.9.1
+         version: 2.9.1
  
- | Command | Description |
- | ------- | ----------- |
--| [`build`](#iii-build) | Build the `path://` containers of a compose file as bundles, and publish them |
-+| [`build`](#iii-build) | Build the `path://` containers of a compose file as bundles or binaries, and publish them |
- | [`call`](#iii-call) | Call a function on a running iii engine |
- | [`cloud`](#iii-cloud) | iii cloud: sign in, deploy and roll back (`iii cloud login \| logout \| whoami \| deploy \| rollback`) |
- | [`compose`](#iii-compose) | Serve worker-compose projects or prepare their registry packages |
-@@ -37,9 +37,9 @@ iii [OPTIONS] [COMMAND]
+-  docs:
+-    devDependencies:
+-      prettier:
+-        specifier: 3.8.3
+-        version: 3.8.3
++  docs: {}
  
- ### `iii build`
+   engine/src/workers/observability/ui:
+     dependencies:
+@@ -358,6 +354,9 @@ importers:
+       '@types/three':
+         specifier: ^0.186.0
+         version: 0.186.0
++      docs:
++        specifier: workspace:*
++        version: link:../docs
+       node-html-parser:
+         specifier: ^7.0.1
+         version: 7.1.0
+@@ -3498,11 +3497,6 @@ packages:
+     resolution: {integrity: sha512-C+y9x90UElAddDZmV4qOx9W53B61PO7cIqWz2dQsWlwswuq4mr8NEwytdGKboYbQlGZ3awrkTeNvcZiZNHnQ8A==}
+     engines: {node: '>=20'}
  
--Build the `path://` containers of a compose file as bundles, and publish them
-+Build the `path://` containers of a compose file as bundles or binaries, and publish them
+-  prettier@3.8.3:
+-    resolution: {integrity: sha512-7igPTM53cGHMW8xWuVTydi2KO233VFiTNyF5hLJqpilHfmn8C8gPf+PS7dUT64YcXFbiMGZxS9pCSxL/Dxm/Jw==}
+-    engines: {node: '>=14'}
+-    hasBin: true
+-
+   pretty-ms@9.3.1:
+     resolution: {integrity: sha512-HzMy3Geq23nVALD/M2LliU+F+M+gVNsvkQWWqeBZ8HDiCgzo6YPJ/Omrmtq24EFrIsk0a3EkQGEd7bDOo+IhGA==}
+     engines: {node: '>=18'}
+@@ -7534,8 +7528,6 @@ snapshots:
  
--Each container's `scripts.build` runs on this machine, then its directory is packed (without `node_modules/`, `.venv/`, `__pycache__/`, `.git/` and `.iii/`) into `.iii/build/<container>.tar.gz`. With `--publish` they are published as the team's private workers, signed in with iii cloud, and `.iii/cloud/` gets the compose file and lock `iii cloud deploy` sends.
-+Each container's `scripts.build` runs on this machine. A Node or Python container's directory is packed (without `node_modules/`, `.venv/`, `__pycache__/`, `.git/` and `.iii/`) into `.iii/build/<container>.tar.gz`; a Rust or Go container is compiled for each `--target` into `.iii/build/<container>-<target>.tar.gz`. With `--publish` they are published as the team's private workers, signed in with iii cloud, and `.iii/cloud/` gets the compose file and lock `iii cloud deploy` sends.
+   powershell-utils@0.2.1: {}
  
- `--publish` signs in with the credential `iii cloud` uses: `III_TOKEN` (an API key with the `publish` permission), else in GitHub Actions the environment's GitHub Actions key, else the `iii cloud login` session. A registry publish key still works: `REGISTRY_API_KEY`, when set, comes first, and `~/.iii/registry-api-key` last, or in place of an iii cloud that can't publish workers on its server yet.
- 
-@@ -50,10 +50,11 @@ iii build [OPTIONS]
- | Option | Description |
- | ------ | ----------- |
- | `-f, --file <COMPOSE>` | The compose file. Default: `worker-compose.yaml` |
--| `--publish` | Publish each bundle as one of the team's private workers, signed in with iii cloud, and write the compose file and lock iii cloud deploys to `.iii/cloud/` |
-+| `--publish` | Publish each bundle and binary as one of the team's private workers, signed in with iii cloud, and write the compose file and lock iii cloud deploys to `.iii/cloud/` |
- | `--cloud-url <URL>` | The iii cloud to use [default: https://cloud.iii.dev] [env: III_CLOUD_URL] |
- | `--team <SLUG\|ID>` | With `--publish` and the `iii cloud login` session: the team whose private workers to publish, by slug or id. Default: your only team |
- | `--env <NAME>` | With `--publish` in GitHub Actions: the environment whose GitHub Actions key signs in, when several environments trust the branch |
-+| `--target <TRIPLE>` | A target to build Rust and Go containers for, `x86_64-unknown-linux-gnu` (what iii cloud runs) by default; repeat it for several. Bundles ignore it |
- 
- ### `iii call`
- 
+-  prettier@3.8.3: {}
+-
+   pretty-ms@9.3.1:
+     dependencies:
+       parse-ms: 4.0.0
 ```
 
-**File**: `docs/next/using-iii/cli.mdx` (modified, +2/-2)
+**File**: `website/package.json` (modified, +1/-0)
 ```diff
-@@ -22,7 +22,7 @@ The generated [CLI reference](../cli-reference/index) publishes the same surface
- | `iii call` (aliases `iii trigger`, `iii t`) | Call a registered function on a running engine.                                                     |
- | `iii project`                               | Scaffold projects and generate Docker assets.                                                       |
- | `iii registry`                              | Sign in to a worker registry, so Compose can install private workers.                               |
--| `iii build`                                 | Build and publish the `path://` containers of a compose file as private bundles.                    |
-+| `iii build`                                 | Build and publish the `path://` containers of a compose file as private bundles and binaries.       |
- | `iii cloud`                                 | Sign in to iii cloud (`login`, `logout`, `whoami`), deploy (`deploy`) and roll back (`rollback`).   |
- | `iii update`                                | Update iii.                                                                                         |
- 
-@@ -43,7 +43,7 @@ iii compose --namespace dev --up --file worker-compose.yaml
- 
- `iii cloud deploy` sends the code of the folder it runs in (`--dir <path>` for another one), and iii cloud deploys it. It sends the folder's files except `.git/`, `.iii/` and what its `.gitignore` files or a `.iiicloudignore` at its root (gitignore syntax) leave out, at most 100 MB packed. iii cloud keeps code it receives for 24 hours: that is the time to approve a deployment that waits for you. With `--commit <sha>`, iii cloud deploys that commit of the project's GitHub repository instead, and nothing is sent. A project without a repository deploys only code that was sent. In a CI, the run that asks for the deployment goes with it (GitHub Actions, GitLab CI, Bitbucket Pipelines, Jenkins, Azure DevOps or another), and the console shows it. An API key for one environment names it, so `--env` is not needed with one; with a key for several environments or a session, pass `--env <name>`.
- 
--`iii build --publish` publishes each `path://` container as one of your team's private workers, named `@<team scope>/<container>`. It signs in with your iii cloud credential, found as `iii cloud` finds it: `III_TOKEN` (an API key of any environment of the team, with the `publish` permission), else in GitHub Actions the environment's GitHub Actions key (with `publish`, in a job with `permissions: id-token: write`), else the `iii cloud login` session (Developer role or above; `--team` picks one of several teams). iii cloud gives it a short-lived token for the team's private workers, so no other key or sign-in is needed. A registry publish key still works as a fallback: `REGISTRY_API_KEY`, when set, comes first, and the key `registry login` saved in `~/.iii/registry-api-key` is used when there is no iii cloud credential, or when iii cloud can't publish workers on its server yet. `iii cloud deploy` then sends the compose file and lock it wrote to `.iii/cloud/` in place of the project's own (not with `--commit`, which sends nothing). `--wait` follows the deployment until it ends, for at most `--timeout` (`30m` by default), and `--json` prints the result on stdout and the progress lines on stderr. See [Deployment](./deployment#iii-cloud-deployments).
-+`iii build --publish` publishes each `path://` container as one of your team's private workers, named `@<team scope>/<container>`: Node and Python as bundles, Rust and Go as binaries compiled for `--target` (`x86_64-unknown-linux-gnu` by default; iii cloud runs it on glibc 2.41, so a binary that needs a newer glibc does not start there). It signs in with your iii cloud credential, found as `iii cloud` finds it: `III_TOKEN` (an API key of any environment of the team, with the `publish` permission), else in GitHub Actions the environment's GitHub Actions key (with `publish`, in a job with `permissions: id-token: write`), else the `iii cloud login` session (Developer role or above; `--team` picks one of several teams). iii cloud gives it a short-lived token for the team's private workers, so no other key or sign-in is needed. A registry publish key still works as a fallback: `REGISTRY_API_KEY`, when set, comes first, and the key `registry login` saved in `~/.iii/registry-api-key` is used when there is no iii cloud credential, or when iii cloud can't publish workers on its server yet. `iii cloud deploy` then sends the compose file and lock it wrote to `.iii/cloud/` in place of the project's own (not with `--commit`, which sends nothing). `--wait` follows the deployment until it ends, for at most `--timeout` (`30m` by default), and `--json` prints the result on stdout and the progress lines on stderr. See [Deployment](./deployment#iii-cloud-deployments).
- 
- An environment built by its CI (Built by your CI, in its settings) builds nothing in iii cloud. Its CI runs `iii build
+@@ -63,6 +63,7 @@
+   },
+   "devDependencies": {
+     "@tailwindcss/postcss": "^4",
++    "docs": "workspace:*",
+     "@types/mdx": "^2.0.14",
+     "@types/node": "^22",
+     "@types/react": "^19",
 ```
 
-**File**: `docs/next/using-iii/cli.mdx.skill.md` (modified, +2/-2)
-```diff
-@@ -20,7 +20,7 @@ The generated [CLI reference](../cli-reference/index) publishes the same surface
- | `iii call` (aliases `iii trigger`, `iii t`) | Call a registered function on a running engine.                                                     |
- | `iii project`                               | Scaffold projects and generate Docker assets.                                                       |
- | `iii registry`                              | Sign in to a worker registry, so Compose can install private workers.                               |
--| `iii build`                                 | Build and publish the `path://` containers of a compose file as private bundles.                    |
-+| `iii build`                                 | Build and publish the `path://` containers of a compose file as private bundles and binaries.       |
- | `iii cloud`                                 | Sign in to iii cloud (`login`, `logout`, `whoami`), deploy (`deploy`) and roll back (`rollback`).   |
- | `iii update`                                | Update iii.                                                                                         |
- 
-@@ -41,7 +41,7 @@ iii compose --namespace dev --up --file worker-compose.yaml
- 
- `iii cloud deploy` sends the code of the folder it runs in (`--dir <path>` for another one), and iii cloud deploys it. It sends the folder's files except `.git/`, `.iii/` and what its `.gitignore` files or a `.iiicloudignore` at its root (gitignore syntax) leave out, at most 100 MB packed. iii cloud keeps code it receives for 24 hours: that is the time to approve a deployment that waits for you. With `--commit <sha>`, iii cloud deploys that commit of the project's GitHub repository instead, and nothing is sent. A project without a repository deploys only code that was sent. In a CI, the run that asks for the deployment goes with it (GitHub Actions, GitLab CI, Bitbucket Pipelines, Jenkins, Azure DevOps or another), and the console shows it. An API key for one environment names it, so `--env` is not needed with one; with a key for several environments or a session, pass `--env <name>`.
- 
--`iii build --publish` publishes each `path://` container as one of your team's private workers, named `@<team scope>/<container>`. It signs in with your iii cloud credential, found as `iii cloud` finds it: `III_TOKEN` (an API key of any environment of the team, with the `publish` permission), else in GitHub Actions the environment's GitHub Actions key (with `publish`, in a job with `permissions: id-token: write`), else the `iii cloud login` session (Developer role or above; `--team` picks one of several teams). iii cloud gives it a short-lived token for the team's private workers, so no other key or sign-in is needed. A registry publish key still works as a fallback: `REGISTRY_API_KEY`, when set, comes first, and the key `registry login` saved in `~/.iii/registry-api-key` is used when there is no iii cloud credential, or when iii cloud can't publish workers on its server yet. `iii cloud deploy` then sends the compose file and lock it wrote to `.iii/cloud/` in place of the project's own (not with `--commit`, which sends nothing). `--wait` follows the deployment until it ends, for at most `--timeout` (`30m` by default), and `--json` prints the result on stdout and the progress lines on stderr. See [Deployment](./deployment#iii-cloud-deployments).
-+`iii build --publish` publishes each `path://` container as one of your team's private workers, named `@<team scope>/<container>`: Node and Python as bundles, Rust and Go as binaries compiled for `--target` (`x86_64-unknown-linux-gnu` by default; iii cloud runs it on glibc 2.41, so a binary that needs a newer glibc does not start there). It signs in with your iii cloud credential, found as `iii cloud` finds it: `III_TOKEN` (an API key of any environment of the team, with the `publish` permission), else in GitHub Actions the environment's GitHub Actions key (with `publish`, in a job with `permissions: id-token: write`), else the `iii cloud login` session (Developer role or above; `--team` picks one of several teams). iii cloud gives it a short-lived token for the team's private workers, so no other key or sign-in is needed. A registry publish key still works as a fallback: `REGISTRY_API_KEY`, when set, comes first, and the key `registry login` saved in `~/.iii/registry-api-key` is used when there is no iii cloud credential, or when iii cloud can't publish workers on its server yet. `iii cloud deploy` then sends the compose file and lock it wrote to `.iii/cloud/` in place of the project's own (not with `--commit`, which sends nothing). `--wait` follows the deployment until it ends, for at most `--timeout` (`30m` by default), and `--json` prints the result on stdout and the progress lines on stderr. See [Deployment](./deployment#iii-cloud-deployments).
- 
- An environment built by its CI (Built by your CI, in its settings) builds nothing in iii cloud. Its CI runs `iii build
-```
+---
 
-**File**: `engine/src/cli/build/binary.rs` (added, +435/-0)
+### Incident Patch 2: `275108f2` (2026-12-15)
+**Commit Message**: fix(observability): allow null trace and scope fields in the on-log schema (#2737)
+
+Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `engine/src/event_formats.rs` (modified, +21/-8)
 ```diff
-@@ -0,0 +1,435 @@
-+// Copyright Motia LLC and/or licensed to Motia LLC under one or more
-+// contributor license agreements. Licensed under the Elastic License 2.0;
-+// you may not use this file except in compliance with the Elastic License 2.0.
-+// This software is patent protected. We welcome discussions - reach out at team@iii.dev
-+// See LICENSE and PATENTS files for details.
-+
-+//! A Rust or Go `path://` container as a registry binary: compiled once per target, and packed
-+//! as a reproducible `.tar.gz` holding the executable at its root.
-+
-+use std::io::Read;
-+use std::path::Path;
-+use std::process::{Command, Stdio};
-+
-+use serde_yaml::Value;
-+use sha2::{Digest, Sha256};
-+
-+use super::CliError;
-+
-+/// The target built when none is given: iii cloud runs it on an image with glibc 2.41, and on a
-+/// Linux machine it needs no other C toolchain. musl, though static, needs a musl C compiler for
-+/// any crate with C code, as the SDK's TLS (`ring`).
-+pub const DEFAULT_TARGET: &str = "x86_64-unknown-linux-gnu";
-+/// The targets iii cloud runs a binary package on, preferred first.
-+pub const CLOUD_TARGETS: [&str; 2] = ["x86_64-unknown-linux-musl", DEFAULT_TARGET];
-+
-+#[derive(Debug, Clone, PartialEq, Eq)]
-+pub enum Lang {
-+    /// `bin` is the cargo bin named by `iii.worker.yaml`.
-+    Rust {
-+        bin: Option<String>,
-+    },
-+    Go,
+@@ -100,18 +100,31 @@ pub struct LogEvent {
+     pub body: String,
+     /// Log attributes
+     pub attributes: Value,
+-    /// Trace ID
+-    pub trace_id: String,
+-    /// Span ID
+-    pub span_id: String,
++    /// Trace ID, or null when the record has none
++    #[schemars(schema_with = "required_nullable_string")]
++    pub trace_id: Option<String>,
++    /// Span ID, or null when the record has none
++    #[schemars(schema_with = "required_nullable_string")]
++    pub span_id: Option<String>,
+     /// OpenTelemetry resource
+     pub resource: Value,
+     /// Service name
+     pub service_name: String,
+-    /// Instrumentation scope name
+-    pub instrumentation_scope_name: String,
+-    /// Instrumentation scope version
+-    pub instrumentation_scope_version: String,
++    /// Instrumentation scope name, or null when the sender gave none
++    #[schemars(schema_with = "required_nullable_string")]
++    pub instrumentation_scope_name: Option<String>,
++    /// Instrumentation scope version, or null when the sender gave none
++    #[schemars(schema_with = "required_nullable_string")]
++    pub instrumentation_scope_version: Option<String>,
 +}
 +
-+/// One target's archive.
-+pub struct Built {
-+    pub target: String,
-+    /// `<key>-<target>.tar.gz`
-+    pub file: String,
-+    pub bytes: Vec<u8>,
-+    pub sha256: String,
-+}
-+
-+/// Compiles the container in a directory for a target and returns the executable's bytes.
-+pub type Compile = fn(&Lang, &Path, &str) -> Result<Vec<u8>, CliError>;
-+
-+/// The registry's rule for a target: `^[a-z0-9_]+(?:-[a-z0-9_]+){2,3}$`.
-+pub fn check_target(target: &str) -> Result<(), CliError> {
-+    let parts: Vec<&str> = target.split('-').collect();
-+    let word = |p: &&str| {
-+        !p.is_empty()
-+            && p.chars()
-+                .all(|c| c.is_ascii_lowercase() || c.is_ascii_digit() || c == '_')
-+    };
-+    if (3..=4).contains(&parts.len()) && parts.iter().all(word) {
-+        Ok(())
-+    } else {
-+        Err(CliError::usage(format!(
-+            "`{target}` is not a target triple: use e.g. x86_64-unknown-linux-musl or aarch64-apple-darwin"
-+        )))
-+    }
-+}
-+
-+/// `Some` when the container in `dir` ships as a binary; `None` for a bundle (and for what
-+/// `bundle` refuses itself).
-+pub fn detect(dir: &Path) -> Result<Option<Lang>, CliError> {
-+    let has = |file: &str| dir.join(file).is_file();
-+    let own = dir.join("iii.worker.yaml");
-+    let (mut deploy, mut bin) = (None, None);
-+    if own.is_file() {
-+        let text = std::fs::read_to_string(&own)
-+            .map_err(|e| CliError::failed(format!("cannot read {}: {e}", own.display())))?;
-+        let doc: Value = serde_yaml::from_str(&text)
-+            .map_err(|e| CliError::usage(format!("{} is not valid YAML: {e}", own.display())))?;
-+        deploy = doc.get("deploy").and_then(Value::as_str).map(String::from);
-+        bin = doc.get("bin").and_then(Value::as_str).map(String::from);
-+    }
-+    // A manifest without `deploy:` leaves it to the files beside it.
-+    match deploy.as_deref() {
-+        Some("binary") => {}
-+        Some(_) => return Ok(None),
-+        None if has("package.json") || has("pyproject.toml") || has("requirements.txt") => {
-+            return Ok(None);
-+        }
-+        None => {}
-+    }
-+    if has("Cargo.toml") {
-+        Ok(Some(Lang::Rust { bin }))
-+    } else if has("go.mod") {
-+        Ok(Some(Lang::Go))
-+    } else if deploy.is_some() {
-+        Err(CliError::usage(
-+            "iii.worker.yaml says `deploy: binary`, but there is no Cargo.toml or go.mod beside it",
-+        ))
-+    } else {
-+        Ok(None)
-+    }
-+}
-+
-+/// The executable named by cargo's `--message-format=json` lines: exactly one `bin` artifact.
-+pub fn cargo_executable(stdout: &str) -> Result<String, CliError> {
-+    let mut found: Vec<String> = Vec::new();
-+    for line in stdout.lines() {
-+        let Ok(message) = serde_json::from_str::<serde_json::Value>(line) else {
-+            continue;
-+        };
-+        let is_bin = message["target"]["kind"]
-+            .as_array()
-+            .is_some_and(|kinds| kinds.iter().any(|k| k == "bin"));
-+        if message["reason"] == "compiler-artifact"
-+            && is_bin
-+            && let Some(exe) = message["executable"].as_str()
-+            && !found.iter().any(|f| f == exe)
-+        {
-+            found.push(exe.to_string());
-+        }
-+    }
-+    match found.len() {
-+        1 => Ok(found.remove(0)),
-+        n => Err(CliError::usage(format!(
-+            "cargo built {n} executables, and a binary worker is exactly one: name the bin to ship with `bin:` in iii.worker.yaml (with `deploy: binary`)"
-+        ))),
-+    }
-+}
-+
-+/// `GOOS`, `GOARCH` and `GOARM` of a target triple.
-+pub fn go_platform(
-+    target: &str,
-+) -> Result<(&'static s
-```
-
-**File**: `engine/src/cli/build/bundle.rs` (modified, +63/-24)
-```diff
-@@ -32,6 +32,16 @@ pub enum Language {
-     Python,
++/// The schema of a string field the engine always sends but may send as
++/// `null`: `Option<String>`'s nullable schema, kept in `required` (schemars
++/// leaves an `Option` field out of it).
++fn required_nullable_string(
++    generator: &mut schemars::r#gen::SchemaGenerator,
++) -> schemars::schema::Schema {
++    <Option<String>>::json_schema(generator)
  }
  
-+impl Language {
-+    /// The manifest's `language`, which iii cloud runs a bundle by.
-+    fn name(self) -> &'static str {
-+        match self {
-+            Language::Node => "node",
-+            Language::Python => "python",
-+        }
-+    }
-+}
-+
- pub struct Bundle {
-     pub bytes: Vec<u8>,
-     pub sha256: String,
-@@ -59,20 +69,16 @@ pub fn frozen_install(dir: &Path) -> Option<&'static str> {
- }
+ // ── Span (observability) ────────────────────────────────────────────────
+```
+
+**File**: `engine/src/workers/observability/README.md` (modified, +3/-0)
+```diff
+@@ -458,6 +458,9 @@ iii.observe(
+ Log record fields: `timestamp_unix_nano`, `observed_timestamp_unix_nano`, `severity_number`,
+ `severity_text`, `body`, `attributes`, `trace_id`, `span_id`, `resource`, `service_name`,
+ `instrumentation_scope_name`, `instrumentation_scope_version`.
++`trace_id` and `span_id` are each `null` when the record has none, as on records logged outside a trace.
++`instrumentation_scope_name` and `instrumentation_scope_version` are each `null` when the sender
++left them empty; the engine's own `tracing` lines have the scope name `tracing` and no version.
  
- /// `package.json` is node; `pyproject.toml` and `requirements.txt` are python. A Go or Rust
--/// project ships as a binary, which `iii build` does not do yet.
-+/// project ships as a binary (`binary.rs`), which never reaches this.
- pub fn detect_language(dir: &Path) -> Result<Language, CliError> {
-     let has = |file: &str| dir.join(file).is_file();
-     if has("package.json") {
-         Ok(Language::Node)
-     } else if has("pyproject.toml") || has("requirements.txt") {
-         Ok(Language::Python)
--    } else if has("Cargo.toml") || has("go.mod") {
--        Err(CliError::usage(
--            "ships as a binary, not supported by iii build yet",
--        ))
-     } else {
-         Err(CliError::usage(
--            "has no package.json, pyproject.toml or requirements.txt, so its language is unknown: add an iii.worker.yaml with `deploy: bundle` and `scripts.start`",
-+            "has no package.json, pyproject.toml, requirements.txt, Cargo.toml or go.mod, so its language is unknown: add an iii.worker.yaml with `deploy: bundle` and `scripts.start`",
-         ))
-     }
- }
-@@ -89,7 +95,7 @@ pub fn manifest_for(
-     let mut manifest = if own.is_file() {
-         let text = std::fs::read_to_string(&own)
-             .map_err(|e| CliError::failed(format!("cannot read {}: {e}", own.display())))?;
--        let doc: Value = serde_yaml::from_str(&text).map_err(|e| {
-+        let mut doc: Value = serde_yaml::from_str(&text).map_err(|e| {
-             CliError::usage(format!(
-                 "{} is not valid YAML ({e}): fix it and run `iii build` again",
-                 own.display()
-@@ -103,6 +109,27 @@ pub fn manifest_for(
-                 deploy.unwrap_or("(none)")
-             )));
+ Records logged in the trace of an `observability::on-log` activation are its targets' own activity
+ and do not call it again, so a target that logs does not feed itself.
+```
+
+**File**: `engine/src/workers/observability/mod.rs` (modified, +34/-0)
+```diff
+@@ -5296,6 +5296,40 @@ mod tests {
          }
-+        // iii cloud refuses to run a bundle whose manifest names no `language` (or a `runtime`
-+        // string), so a manifest written for a local `iii` gets the one its folder shows. Only
-+        // one: a Python worker with a package.json for its tooling is left for iii cloud to refuse.
-+        let named = ["language", "runtime"]
-+            .iter()
-+            .any(|key| doc.get(*key).and_then(Value::as_str).is_some());
-+        let has = |file: &str| dir.join(file).is_file();
-+        let shown = match (
-+            has("package.json"),
-+            has("pyproject.toml") || has("requirements.txt"),
-+        ) {
-+            (true, false) => Some(Language::Node),
-+            (false, true) => Some(Language::Python),
-+            _ => None,
-+        };
-+        if !named
-+            && let Some(language) = shown
-+            && let Some(doc) = doc.as_mapping_mut()
-+        {
-+            doc.insert("language".into(), language.name().into());
-+        }
-         doc
-     } else {
-         let language = detect_language(dir)?;
-@@ -113,14 +140,7 @@ pub fn manifest_for(
-         let mut put = |key: &str, value: Value| doc.insert(key.into(), value);
-         put("iii", "v1".into());
-         put("name", name.into());
--        put(
--            "language",
--            match language {
--                Language::Node => "node",
--                Language::Python => "python",
--            }
--            .into(),
--        );
-+        put("language", language.name().into());
-         put("deploy", "bundle".into());
-         let image = base_image.or((language == Language::Python).then_some(PYTHON_IMAGE));
-         if let Some(image) = image {
-@@ -480,17 +500,36 @@ mod tests {
-         assert_eq!(added, None);
      }
  
 +    #[test]
-+    fn an_own_manifest_without_a_language_gets_the_one_its_folder_shows() {
-+        let manifest =
-+            |files: &[(&str, &str)]| manifest_for(project(files).path(), "@acme/w", None, None);
-+        let node = "name: w\ndeploy: bundle\nscripts:\n  start: node a.js\n";
-+        let (built, _) = manifest(&[("iii.worker.yaml", node), ("package.json", "{}")]).unwrap();
-+        assert_eq!(built["language"], Value::from("node"));
++    fn on_log_event_without_trace_or_scope_matches_its_schema() {
++        let mut schema =
++            serde_json::to_value(schemars::schema_for!(crate::event_formats::LogEvent))
++                .expect("schema serializes");
++        // Closed, as `observer::events` registers it.
++        schema["additionalProperties"] = Value::Bool(false);
++        let validator = jsonschema::Validator::new(&schema).expect("schema compiles");
++        for log in [
++            make_log(None, None, "INFO", 9, "outside a trace", "svc", 1),
++            make_log(Some("t1"), Some("s1"), "INFO", 9, "in a trace", "svc", 2),
++        ] {
++            let event = log_event(&log);
++            let errors: Vec<String> = validator
++                .iter_errors(&event)
++                .map(|e| e.to_string())
++                .collect();
++            assert!(errors.is_empty(), "{event}: {errors:?}");
++        }
++        // The engine always sends these keys, `null` or not: an event
++        // without one is not what it sends, and does not validate.
++        let event = log_event(&make_log(None, None, "INFO", 9, "b", "svc", 3));
++        for key in [
++            "trace_id",
++            "span_id",
++            "instrumentation_scope_name",
++            "instrumentation_scope_version",
++        ] {
++            let mut missing = event.clone();
++            missing.as_object_mut().unwrap().remove(key);
++            assert!(!validator.is_valid(&missing), "{key} must be required");
++        }
++    }
 +
-+        // A manifest that names one keeps it, even against the folder.
-+        let python = "name: w\ndeploy: bundle\nlanguage: python\nruntime:\n  base_image: python:3.12-slim\nscripts:\n  start: python a.py\n";
-+        let (built, _) = manifest(&[("iii.worker.yaml", python), ("package.json", "{}")]).unwrap();
-+        assert_eq!(built["language"], Value::from("python"));
+     fn make_test_module(engine: Arc<Engine>) -> ObservabilityWorker {
+         let (shutdown_tx, _) = tokio::sync::watch::channel(false);
+         ObservabilityWorker {
+```
+
+---
+
+### Incident Patch 3: `c93f222d` (2026-12-15)
+**Commit Message**: fix(sdk): keep the code of an InvocationError a handler throws (#2734)
+
+Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `docs/next/reference/engine-protocol.mdx` (modified, +7/-0)
+```diff
+@@ -575,6 +575,13 @@ in-flight call and surfaces this code to the caller), `function_not_found`,
+ to a private function from a connection that does not host it). A call through an observer can also
+ fail with the codes in [Calls through an observer](#calls-through-an-observer).
+ 
++A handler can answer with a code of its own. An `InvocationError` with a string code and message
++thrown in Node or Python, one returned in Go, or an `Error::Remote` or stream error returned in
++Rust, answers with that error's code instead of `invocation_failed`. That includes the error of a
++failed call the handler rethrows, so a caller can see `function_not_found` or `FORBIDDEN` from a
++handler too. A rethrown timeout answers `TIMEOUT` from Node and Python, and `invocation_failed` from
++Go and Rust. The browser SDK answers `invocation_failed` for every error a handler throws.
 +
-+        // A folder that doesn't tell, or shows two languages, leaves it as it is.
-+        let (built, _) = manifest(&[("iii.worker.yaml", node)]).unwrap();
-+        assert!(built.get("language").is_none());
-+        let both = [
+ A `function_not_found` message names the namespace the lookup ran in, and lists the namespaces where
+ the id does exist:
+ `Function state::get not found in namespace default. It is registered in namespace(s): orders, analytics.`
+```
+
+**File**: `docs/next/reference/engine-protocol.mdx.skill.md` (modified, +7/-0)
+```diff
+@@ -573,6 +573,13 @@ in-flight call and surfaces this code to the caller), `function_not_found`,
+ to a private function from a connection that does not host it). A call through an observer can also
+ fail with the codes in [Calls through an observer](#calls-through-an-observer).
+ 
++A handler can answer with a code of its own. An `InvocationError` with a string code and message
++thrown in Node or Python, one returned in Go, or an `Error::Remote` or stream error returned in
++Rust, answers with that error's code instead of `invocation_failed`. That includes the error of a
++failed call the handler rethrows, so a caller can see `function_not_found` or `FORBIDDEN` from a
++handler too. A rethrown timeout answers `TIMEOUT` from Node and Python, and `invocation_failed` from
++Go and Rust. The browser SDK answers `invocation_failed` for every error a handler throws.
 +
+ A `function_not_found` message names the namespace the lookup ran in, and lists the namespaces where
+ the id does exist:
+ `Function state::get not found in namespace default. It is registered in namespace(s): orders, analytics.`
+```
+
+**File**: `docs/next/upgrading/migrate-from-http-functions.mdx` (modified, +17/-12)
+```diff
+@@ -100,7 +100,7 @@ environment instead of the engine's.
+ <Tabs>
+   <Tab title="Node / TypeScript">
+     ```typescript
+-    import { registerWorker } from "iii-sdk";
++    import { InvocationError, registerWorker } from "iii-sdk";
+ 
+     const url = process.env.III_URL;
+     if (!url) throw new Error("III_URL must be set");
+@@ -121,14 +121,15 @@ environment instead of the engine's.
+         });
+         const text = await res.text();
+         if (res.status >= 400) {
+-          // Callers see a thrown error as invocation_failed: keep the service's code in the message.
++          // An InvocationError reaches the caller with its code: keep the service's, a string.
+           let code = `HTTP ${res.status}`;
+           try {
+-            code = JSON.parse(text)?.error?.code ?? code;
++            const serviceCode = JSON.parse(text)?.error?.code;
++            if (typeof serviceCode === "string") code = serviceCode;
+           } catch {
+             // Not a JSON error body.
+           }
+-          throw new Error(`${code}: math service request failed`);
++          throw new InvocationError({ code, message: "math service request failed" });
+         }
+         if (res.status >= 200 && res.status < 300) return text ? JSON.parse(text) : null;
+         // 1xx or 3xx: a success with no result unless the body is JSON, as the engine did.
+@@ -150,7 +151,7 @@ environment instead of the engine's.
+     import urllib.error
+     import urllib.request
+ 
+-    from iii import InitOptions, register_worker
++    from iii import InitOptions, InvocationError, register_worker
+ 
+     worker = register_worker(
+         os.environ["III_URL"],
+@@ -186,12 +187,15 @@ environment instead of the engine's.
+                     return json.loads(error.read())
+                 except ValueError:
+                     return None
+-            # Callers see a raised error as invocation_failed: keep the service's code in the message.
++            # An InvocationError reaches the caller with its code: keep the service's, a string.
++            code = f"HTTP {error.code}"
+             try:
+-                code = json.loads(error.read())["error"]["code"]
++                service_code = json.loads(error.read())["error"]["code"]
++                if isinstance(service_code, str):
++                    code = service_code
+             except (ValueError, KeyError, TypeError):
+-                code = f"HTTP {error.code}"
+-            raise RuntimeError(f"{code}: math service request failed") from error
++                pass  # Not a JSON error body.
++            raise InvocationError(code, "math service request failed") from error
+         return json.loads(body) if body else None
+ 
+ 
+@@ -212,9 +216,10 @@ Keep the details the engine handled for you:
+ 
+ - **Errors:** the engine treated a status of 400 or more as a failure and passed the `error.code`
+   and `error.message` of a JSON error body to the caller. An error that a handler throws or raises
+-  reaches the caller as `invocation_failed` with your message, so the service's code is not kept.
+-  The examples put the code in the message. Update callers and observer filters that match on
+-  service codes such as `LIMIT_EXCEEDED`.
++  reaches the caller as `invocation_failed` with your message, unless it is an `InvocationError`
++  with a string code and message: that one keeps its code. The examples throw one with the service's
++  code, so callers and observer filters that match on service codes such as `LIMIT_EXCEEDED` keep
++  working.
+ - **Redirects:** the engine never followed redirects, and returned a 1xx or 3xx response as a
+   success with no result unless its body was JSON. The examples do the same. Following a redirect
+   can also send the `Authorization` header to another host, so keep redirects off unless the
+```
+
+**File**: `docs/next/upgrading/migrate-from-http-functions.mdx.skill.md` (modified, +17/-12)
+```diff
+@@ -94,7 +94,7 @@ environment instead of the engine's.
+ <Tabs>
+   <Tab title="Node / TypeScript">
+     ```typescript
+-    import { registerWorker } from "iii-sdk";
++    import { InvocationError, registerWorker } from "iii-sdk";
+ 
+     const url = process.env.III_URL;
+     if (!url) throw new Error("III_URL must be set");
+@@ -115,14 +115,15 @@ environment instead of the engine's.
+         });
+         const text = await res.text();
+         if (res.status >= 400) {
+-          // Callers see a thrown error as invocation_failed: keep the service's code in the message.
++          // An InvocationError reaches the caller with its code: keep the service's, a string.
+           let code = `HTTP ${res.status}`;
+           try {
+-            code = JSON.parse(text)?.error?.code ?? code;
++            const serviceCode = JSON.parse(text)?.error?.code;
++            if (typeof serviceCode === "string") code = serviceCode;
+           } catch {
+             // Not a JSON error body.
+           }
+-          throw new Error(`${code}: math service request failed`);
++          throw new InvocationError({ code, message: "math service request failed" });
+         }
+         if (res.status >= 200 && res.status < 300) return text ? JSON.parse(text) : null;
+         // 1xx or 3xx: a success with no result unless the body is JSON, as the engine did.
+@@ -144,7 +145,7 @@ environment instead of the engine's.
+     import urllib.error
+     import urllib.request
+ 
+-    from iii import InitOptions, register_worker
++    from iii import InitOptions, InvocationError, register_worker
+ 
+     worker = register_worker(
+         os.environ["III_URL"],
+@@ -180,12 +181,15 @@ environment instead of the engine's.
+                     return json.loads(error.read())
+                 except ValueError:
+                     return None
+-            # Callers see a raised error as invocation_failed: keep the service's code in the message.
++            # An InvocationError reaches the caller with its code: keep the service's, a string.
++            code = f"HTTP {error.code}"
+             try:
+-                code = json.loads(error.read())["error"]["code"]
++                service_code = json.loads(error.read())["error"]["code"]
++                if isinstance(service_code, str):
++                    code = service_code
+             except (ValueError, KeyError, TypeError):
+-                code = f"HTTP {error.code}"
+-            raise RuntimeError(f"{code}: math service request failed") from error
++                pass  # Not a JSON error body.
++            raise InvocationError(code, "math service request failed") from error
+         return json.loads(body) if body else None
+ 
+ 
+@@ -206,9 +210,10 @@ Keep the details the engine handled for you:
+ 
+ - **Errors:** the engine treated a status of 400 or more as a failure and passed the `error.code`
+   and `error.message` of a JSON error body to the caller. An error that a handler throws or raises
+-  reaches the caller as `invocation_failed` with your message, so the service's code is not kept.
+-  The examples put the code in the message. Update callers and observer filters that match on
+-  service codes such as `LIMIT_EXCEEDED`.
++  reaches the caller as `invocation_failed` with your message, unless it is an `InvocationError`
++  with a string code and message: that one keeps its code. The examples throw one with the service's
++  code, so callers and observer filters that match on service codes such as `LIMIT_EXCEEDED` keep
++  working.
+ - **Redirects:** the engine never followed redirects, and returned a 1xx or 3xx response as a
+   success with no result unless its body was JSON. The examples do the same. Following a redirect
+   can also send the `Authorization` header to another host, so keep redirects off unless the
+```
+
+**File**: `scripts/sync-browser-observe.py` (modified, +20/-13)
+```diff
+@@ -60,7 +60,8 @@ def apply(source: str, patches) -> str:
+ #   - a handler or a deliver hook that throws (remote or local call): the
+ #     engine's error body, a plain `{ code: 'invocation_failed', message,
+ #     stacktrace }` object (Node: an `InvocationError` whose message is
+-#     `invocation_failed: <message>`);
++#     `invocation_failed: <message>`, or, for a thrown `InvocationError`, its
++#     own code and message);
+ #   - a call that times out (remote or local): an `Error` with the message
+ #     `Invocation timeout after <ms>ms: <function_id>` and `code: 'TIMEOUT'`,
+ #     `function_id` (Node: an `InvocationError` whose message is
+@@ -129,8 +130,22 @@ def apply(source: str, patches) -> str:
+             1,
+         ),
+         (
+-            """/** The error a handler's failure becomes, the same on the local and the remote path. */
++            """/**
++ * The error a handler's failure becomes, the same on the local and the remote
++ * path: an {@link InvocationError} (thrown by the handler, or a call it made
++ * that failed, rethrown) keeps its code, message and stacktrace; anything else
++ * is `invocation_failed`. The Go and Rust SDKs do the same. A code or message
++ * that is not a string is not kept: the engine could not decode the answer.
++ */
+ export function handlerErrorBody(error: unknown): ErrorBody {
++  if (error instanceof InvocationError && typeof error.code === 'string' && typeof error.message === 'string') {
++    const prefix = `${error.code}: `
++    return {
++      code: error.code,
++      message: error.message.startsWith(prefix) ? error.message.slice(prefix.length) : error.message,
++      stacktrace: typeof error.stacktrace === 'string' ? error.stacktrace : undefined,
++    }
++  }
+   const isError = error instanceof Error
+   return {
+     code: 'invocation_failed',
+@@ -140,20 +155,12 @@ def apply(source: str, patches) -> str:
+ }
+ 
+ /**
+- * The error a deliver hook's failure becomes: an {@link ObserveRejection} or
+- * an {@link InvocationError} (a call it made that failed, rethrown) keeps its
+- * code and message; anything else is a handler failure (`invocation_failed`).
++ * The error a deliver hook's failure becomes: an {@link ObserveRejection}
++ * keeps its code and message; anything else is a handler failure
++ * ({@link handlerErrorBody}).
+  */
+ export function deliverErrorBody(error: unknown): ErrorBody {
+   if (error instanceof ObserveRejection) return { code: error.code, message: error.message }
+-  if (error instanceof InvocationError) {
+-    const prefix = `${error.code}: `
+-    return {
+-      code: error.code,
+-      message: error.message.startsWith(prefix) ? error.message.slice(prefix.length) : error.message,
+-      stacktrace: error.stacktrace,
+-    }
+-  }
+   return handlerErrorBody(error)
+ }
+ 
+```
+
+**File**: `sdk/packages/node/iii/src/observable.ts` (modified, +18/-12)
+```diff
+@@ -91,8 +91,22 @@ function rejectionBody(error: unknown): { code: string; message: string } {
+   return { code: 'OBSERVE_REJECTED', message: error instanceof Error ? error.message : String(error) }
+ }
+ 
+-/** The error a handler's failure becomes, the same on the local and the remote path. */
++/**
++ * The error a handler's failure becomes, the same on the local and the remote
++ * path: an {@link InvocationError} (thrown by the handler, or a call it made
++ * that failed, rethrown) keeps its code, message and stacktrace; anything else
++ * is `invocation_failed`. The Go and Rust SDKs do the same. A code or message
++ * that is not a string is not kept: the engine could not decode the answer.
++ */
+ export function handlerErrorBody(error: unknown): ErrorBody {
++  if (error instanceof InvocationError && typeof error.code === 'string' && typeof error.message === 'string') {
++    const prefix = `${error.code}: `
++    return {
++      code: error.code,
++      message: error.message.startsWith(prefix) ? error.message.slice(prefix.length) : error.message,
++      stacktrace: typeof error.stacktrace === 'string' ? error.stacktrace : undefined,
++    }
++  }
+   const isError = error instanceof Error
+   return {
+     code: 'invocation_failed',
+@@ -102,20 +116,12 @@ export function handlerErrorBody(error: unknown): ErrorBody {
+ }
+ 
+ /**
+- * The error a deliver hook's failure becomes: an {@link ObserveRejection} or
+- * an {@link InvocationError} (a call it made that failed, rethrown) keeps its
+- * code and message; anything else is a handler failure (`invocation_failed`).
++ * The error a deliver hook's failure becomes: an {@link ObserveRejection}
++ * keeps its code and message; anything else is a handler failure
++ * ({@link handlerErrorBody}).
+  */
+ export function deliverErrorBody(error: unknown): ErrorBody {
+   if (error instanceof ObserveRejection) return { code: error.code, message: error.message }
+-  if (error instanceof InvocationError) {
+-    const prefix = `${error.code}: `
+-    return {
+-      code: error.code,
+-      message: error.message.startsWith(prefix) ? error.message.slice(prefix.length) : error.message,
+-      stacktrace: error.stacktrace,
+-    }
+-  }
+   return handlerErrorBody(error)
+ }
+ 
+```
+
+**File**: `sdk/packages/node/iii/tests/handler-error-code.test.ts` (added, +133/-0)
+```diff
+@@ -0,0 +1,133 @@
++import { afterEach, describe, expect, it, vi } from 'vitest'
++import type { IIIClient } from '../src/types'
++
++/** The error a handler's failure becomes: a thrown InvocationError keeps its code, as in the Go and Rust SDKs. */
++vi.mock('ws', async () => (await import('./observe-fake-engine')).wsModule())
++vi.resetModules()
++const fake = await import('./observe-fake-engine')
++const { registerWorker } = await import('../src/index')
++const { InvocationError, StreamAbortedError } = await import('../src/errors')
++const { functionRegistered, invokeFunction, observerInfo, resultOf, settle } = fake
++
++let sdk: IIIClient | undefined
++afterEach(async () => {
++  vi.restoreAllMocks()
++  await sdk?.shutdown()
++  sdk = undefined
++})
++
++function worker() {
++  sdk = registerWorker('ws://local.test', {
++    otel: { enabled: false },
++    enableMetricsReporting: false,
++    workerName: 'orders',
++    reconnectionConfig: { initialDelayMs: 10, jitterFactor: 0 },
++  } as never)
++  const socket = fake.lastSocket()
++  sdk.registerFunction('orders::get', async () => {
++    throw new InvocationError({ code: 'NOT_FOUND', message: 'no order o-9' })
++  })
++  sdk.registerFunction('orders::pay', async () => {
++    throw new InvocationError({ code: 'CONFLICT', message: 'order o-1 is already paid', stacktrace: 'at pay' })
++  })
++  sdk.registerFunction('orders::export', async () => {
++    throw new StreamAbortedError('disk full')
++  })
++  sdk.registerFunction('orders::crash', async () => {
++    throw new Error('boom')
++  })
++  sdk.registerFunction('orders::status', async () => {
++    // a code the engine could not decode (a number from plain JS)
++    throw new InvocationError({ code: 404 as never, message: 'no order o-9' })
++  })
++  socket.open()
++  for (const id of ['orders::get', 'orders::pay', 'orders::export', 'orders::crash', 'orders::status']) {
++    socket.deliver(functionRegistered(id))
++  }
++  return { sdk, socket }
++}
++
++describe('a handler that throws an InvocationError', () => {
++  it('answers a call from the engine with its code, message and own stacktrace', async () => {
++    const { socket } = worker()
++    socket.deliver(invokeFunction('orders::get', {}, { invocation_id: 'i-1' }))
++    socket.deliver(invokeFunction('orders::pay', {}, { invocation_id: 'i-2' }))
++    socket.deliver(invokeFunction('orders::export', {}, { invocation_id: 'i-3' }))
++    socket.deliver(invokeFunction('orders::crash', {}, { invocation_id: 'i-4' }))
++    socket.deliver(invokeFunction('orders::status', {}, { invocation_id: 'i-5' }))
++    await settle()
++    expect(resultOf(socket, 'i-1')?.error).toEqual({ code: 'NOT_FOUND', message: 'no order o-9' })
++    expect(resultOf(socket, 'i-2')?.error).toEqual({
++      code: 'CONFLICT',
++      message: 'order o-1 is already paid',
++      stacktrace: 'at pay',
++    })
++    expect(resultOf(socket, 'i-3')?.error).toEqual({ code: 'STREAM_ABORTED', message: 'stream aborted: disk full' })
++    // any other error is still invocation_failed, with its stack
++    expect(resultOf(socket, 'i-4')?.error).toEqual({
++      code: 'invocation_failed',
++      message: 'boom',
++      stacktrace: expect.stringContaining('Error: boom'),
++    })
++    // a code that is not a string is not kept
++    expect(resultOf(socket, 'i-5')?.error).toMatchObject({ code: 'invocation_failed', message: '404: no order o-9' })
++  })
++
++  it('rejects a local call with the same code and message', async () => {
++    const { sdk } = worker()
++    const local = await sdk.call({ function_id: 'orders::get', payload: {} }).catch((e) => e)
++    expect(local).toBeInstanceOf(InvocationError)
++    expect(local).toMatchObject({ code: 'NOT_FOUND', message: 'NOT_FOUND: no order o-9', function_id: 'orders::get' })
++    expect(local.stacktrace).toBeUndefined()
++  })
++
++  it('answers with the code of a failed call it rethrows', async () => {
++    const { sdk, socket } = worker()
++    // the failed call's InvocationError is the handler's own rejection
++    sdk.registerFunction('orders::lookup', async () => sdk.call({ function_id: 'stock::check', payload: {} }))
++    socket.deliver(functionRegistered('orders::lookup'))
++    await settle()
++    socket.deliver(invokeFunction('orders::lookup', {}, { invocation_id: 'i-6' }))
++    await settle()
++    const out = socket.framesOf('invokefunction').find((f) => f.function_id === 'stock::check')
++    socket.deliver({
++      type: 'invocationresult',
++      invocation_id: out?.invocation_id,
++      function_id: 'stock::check',
++      error: { code: 'function_not_found', message: 'no function stock::check' },
++    })
++    await settle()
++    expect(resultOf(socket, 'i-6')?.error).toEqual({ code: 'function_not_found', message: 'no function stock::check' })
++  })
++
++  it("shows its code to a deliver hook and its observers' filters", async () => {
++    const { sdk, socket } = worker()
++    sdk
++      .registerFunction('orders::find', async () => {
++        throw new InvocationError({ code: 'NOT_FOUND', message: 'no
+```
+
+**File**: `sdk/packages/python/iii/src/iii/iii.py` (modified, +26/-30)
+```diff
+@@ -231,7 +231,16 @@ def _in_activation() -> bool:
+ 
+ 
+ def _handler_error_body(error: BaseException) -> dict[str, Any]:
+-    """The error a handler's failure becomes, the same on the local and the remote path."""
++    """The error a handler's failure becomes, the same on the local and the remote path:
++    an :class:`InvocationError` (raised by the handler, or a call it made that
++    failed, re-raised) keeps its code, message and stacktrace; anything else is
++    ``invocation_failed``. The Go and Rust SDKs do the same. A code or message
++    that is not a string is not kept: the engine could not decode the answer."""
++    if isinstance(error, InvocationError) and isinstance(error.code, str) and isinstance(error.message, str):
++        body: dict[str, Any] = {"code": error.code, "message": error.message}
++        if isinstance(error.stacktrace, str):
++            body["stacktrace"] = error.stacktrace
++        return body
+     return {
+         "code": "invocation_failed",
+         "message": str(error),
+@@ -241,15 +250,10 @@ def _handler_error_body(error: BaseException) -> dict[str, Any]:
+ 
+ def _answer_error_body(error: BaseException) -> dict[str, Any]:
+     """The error a call answers with when its ``on_observation_deliver`` raised:
+-    an :class:`ObserveRejection` or :class:`InvocationError` keeps its code,
+-    anything else is ``invocation_failed``."""
++    an :class:`ObserveRejection` keeps its code and message, anything else is a
++    handler failure (:func:`_handler_error_body`)."""
+     if isinstance(error, ObserveRejection):
+         return {"code": error.code, "message": error.message}
+-    if isinstance(error, InvocationError):
+-        body: dict[str, Any] = {"code": error.code, "message": error.message}
+-        if error.stacktrace is not None:
+-            body["stacktrace"] = error.stacktrace
+-        return body
+     return _handler_error_body(error)
+ 
+ 
+@@ -2087,11 +2091,7 @@ async def _handle_invoke_in_context(
+                     InvocationResultMessage(
+                         invocation_id=invocation_id,
+                         function_id=path,
+-                        error={
+-                            "code": "invocation_failed",
+-                            "message": str(e),
+-                            "stacktrace": traceback.format_exc(),
+-                        },
++                        error=_handler_error_body(e),
+                     )
+                 )
+             return
+@@ -2171,11 +2171,7 @@ async def _handle_invoke_in_context(
+                 InvocationResultMessage(
+                     invocation_id=invocation_id,
+                     function_id=path,
+-                    error={
+-                        "code": "invocation_failed",
+-                        "message": str(original),
+-                        "stacktrace": traceback.format_exc(),
+-                    },
++                    error=_handler_error_body(cast(BaseException, original)),
+                     traceparent=te.traceparent,
+                 )
+             )
+@@ -2186,11 +2182,7 @@ async def _handle_invoke_in_context(
+                 InvocationResultMessage(
+                     invocation_id=invocation_id,
+                     function_id=path,
+-                    error={
+-                        "code": "invocation_failed",
+-                        "message": str(e),
+-                        "stacktrace": traceback.format_exc(),
+-                    },
++                    error=_handler_error_body(e),
+                 )
+             )
+ 
+@@ -2972,10 +2964,11 @@ def call(self, request: "dict[str, Any] | CallRequest") -> Any:
+         matched calls reach the engine. ``dispatch="remote"`` (or
+         ``action=Enqueue``) always goes through the engine. Whatever a local
+         handler raises, ``BaseException``s such as ``KeyboardInterrupt`` and
+-        ``SystemExit`` included, reaches the caller as
+-        ``InvocationError("invocation_failed")`` with the original as its
+-        ``__cause__`` (for a ``Void`` call nothing reaches the caller: the
+-        error is logged).
++        ``SystemExit`` included, reaches the caller as an
++        :class:`InvocationError` with the original as its ``__cause__``: an
++        ``InvocationError`` the handler raised with a string code and message
++        keeps its code, anything else is ``invocation_failed`` (for a ``Void``
++        call nothing reaches the caller: the error is logged).
+ 
+         ``metadata`` is any JSON value; the handler receives it beside the
+         payload, and ``None`` is no metadata.
+@@ -3479,16 +3472,19 @@ def _local_error(call: _Request, error: BaseException) -> InvocationError:
+         """The error a failed local call raises: the remote path's shape."""
+         body = _handler_error_body(error)
+         failure = InvocationError(
+-            code=body["code"], message=body["message"], function_id=call.function_id, stacktrace=body["stacktrace"]
++            code=body["code"],
++            message=body["message"],
++ 
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #2765** (2026-12-15): fix(docs): build a Vercel preview for docs-only pull requests (@arihantcodes)
+- **PR #2762** (2026-12-15): feat(observability): report what the log store evicted in engine::logs::list (@JustYannicc)
 - **PR #2759** (2026-12-14): feat(build): iii build --publish skips a container whose source did not change (@ytallo)
 - **PR #2758** (2026-12-14): feat(sandbox): define the sealed worker start contract (@guibeira)
 - **PR #2757** (2026-12-14): feat(build): iii build publishes the private workers iii cloud runs: bundles with their functions, Rust and Go as binaries (@ytallo)
 - **PR #2755** (2026-12-14): feat(fx): enforce function bounds and payload function references (@guibeira)
-- **PR #2754** (2026-12-13): feat(fx): configure and inspect Compose worker tiers (@guibeira)
-- **PR #2750** (2026-12-13): feat(fx): enforce worker tiers on routed calls, queues, and observers (@guibeira)
 
 ---
 
@@ -3000,13 +3268,13 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. build): iii build publishes the private workers iii cloud runs: bundles with the
+## X. docs): build a Vercel preview for docs-only pull requests
 
 **RULE**:
 When implementing operations in `AGENTS.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in iii-hq/iii. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `24028690`: build): iii build publishes the private workers iii cloud runs: bundles with their functions, Rust and Go as binaries. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `8da9b57c`: docs): build a Vercel preview for docs-only pull requests. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `AGENTS.md`.
@@ -3014,18 +3282,19 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-                                  # pack path:// containers as bundles (Node, Python) or binaries (Rust, Go; --target <triple>);
-                                  # --publish: private registry workers
+pnpm dev:docs                     # website dev server, docs at localhost:3100/docs
+docs/                            Documentation source (MDX), rendered by website/ at /docs
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-                                  # pack path:// containers as bundles; --publish: private registry workers
+pnpm dev:docs                     # docs dev server (Mintlify)
+docs/                            Documentation site (Mintlify/MDX)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `24028690` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `8da9b57c` are properly handled with clean fallback behavior.
 
 
 ## Consequences

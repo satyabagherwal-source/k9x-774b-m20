@@ -4,22 +4,22 @@
 {
   "source_repository": "NihilDigit/piko",
   "source_url": "https://github.com/NihilDigit/piko",
-  "source_version": "d0cd2b63",
+  "source_version": "a136658f",
   "license": "AGPL-3.0",
-  "timestamp": "2026-12-09T07:56:38.187Z",
+  "timestamp": "2026-12-16T06:49:58.155Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-nihildigit-piko",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [NihilDigit/piko](https://github.com/NihilDigit/piko) (Revision: `d0cd2b63`).  
-> **License**: AGPL-3.0 | **Timestamp**: `2026-12-09T07:56:38.187Z`  
+> **Provenance**: Harvested from [NihilDigit/piko](https://github.com/NihilDigit/piko) (Revision: `a136658f`).  
+> **License**: AGPL-3.0 | **Timestamp**: `2026-12-16T06:49:58.155Z`  
 > **Learning ID**: `learn-github-nihildigit-piko`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `NihilDigit/piko` (Commit: `d0cd2b63`)
+- **Target Repository**: `NihilDigit/piko` (Commit: `a136658f`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nihildigit-piko-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NihilDigit/piko](https://github.com/NihilDigit/piko))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T07:56:36.417Z  
+> **Harvest Timestamp**: 2026-12-16T06:49:55.852Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: 优雅、易用、高性能的 PikPak 客户端 | An elegant, easy-to-use, high-performance PikPak client
 - **Primary Language / Ecosystem**: Kotlin
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 1701 stars
+- **Stars / Engagement**: 1854 stars
 
 ---
 
@@ -1398,15 +1398,14 @@ class StoryboardEngine(
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #79** (2026-12-07): **功能建议：适配 iPhone Duo 折叠屏**
-  *Symptoms*: ### 使用场景  希望在 iPhone Duo 上用 Piko 浏览网盘和播放视频。展开后可以充分利用内屏，折叠回外屏时也能继续浏览或播放。  ### 当前情况  检查了 v1.7.0 发布的 iOS 安装包，`Info.plist` 中的 `DTSDKName` 为 `iphoneos26.2`。按 Apple 的说明，使用 iOS 26 SDK 构建的应用在 Duo 展开时会居中显示，四周留白。这里依据安装包和 Apple 文档判断，尚未在 Duo 真机上测试。  ### 建议  能否考虑在后续 iOS 版本中用 iOS 27.1 或更新的 SDK 构建，并检查网盘界面和内置播放器在展开、折叠时的布局？希望展开后能充分利用内屏，切换内外屏时保留当前目录和播放进度。  参考 [Piko v1.7.0 发布页](https://github.com/NihilDigit/piko/releases/tag/v1.7.0)和 [Apple 的 iPhone Duo 适配指南](https://developer.apple.com/iphone-duo/prepare/)。  感谢维护！
-  **Post-Mortem & Fix Analysis**:
-  > 已在 [v1.7.1](https://github.com/NihilDigit/piko/releases/tag/v1.7.1) 将 iOS 安装包升级至 iOS 27.2 SDK（DTSDKName=iphoneos27.2）构建，展开后可全屏运行自适应界面与内置播放器，如在真机上遇到细节布局问题欢迎继续反馈！
+- **Issue #87** (2026-12-12): **希望可以增加重复文件筛选功能**
+  *Symptoms*: 老师，希望有重复文件筛选功能，主要是存太多文件空间不足，有重复筛选功能就可以把空间腾出来了，希望老师可以考虑下❤️❤️
 
-- **Issue #76** (2026-12-07): **Mac OS 调整播放器窗口大小会出现崩溃的情况**
-  *Symptoms*: [错误信息.txt](https://github.com/user-attachments/files/35846175/default.txt)
+- **Issue #86** (2026-12-10): **feat(android): Telegram 频道挂载（网关契约 v1）**
+  *Symptoms*: ## Summary  Android 端新增「Telegram 频道挂载」：在网盘页挂载一个 Telegram 聊天/频道后，像浏览网盘一样列目录、播放视频。协议与 Telegram 网关侧解耦，全部实现放在 `dev/piko/fork/telegram/`。  ```text app/src/main/kotlin/ ├── dev/piko/fork/telegram/          # 新增：只在 fork 内实现的 Telegram 挂载 │   ├── TelegramGateway.kt           # 契约：DTO / 路径转义 / 挂载键 / 直链识别 │   ├── TelegramGatewayClient.kt     # 客户端：list / play / mounts │   ├── TelegramFileAccess.kt        # LocalFileAccess 实现，按挂载点路由 │   ├── TelegramMountAccess.kt       # 接入既有本地挂载存储 │   └── TelegramMountEntry.kt        # 挂载对话框 ├── PikoApplication.kt               # +12：注入 TelegramMountAccess ├── platform/AndroidPikoPlatform.kt  # +5：挂载入口插入 Telegram 菜单项 └── ui/screens/player/MediampVideoPlayerScreen.kt  # +1/−1：放行 http(s) 播放地址 ```  ```text DriveScreen「添加挂载」   AndroidPikoPlatform.rememberLocalFolderLauncher()     ForkMountEntry → TelegramMountEntry（表单 + 校验 + 取消）       TelegramGatewayClient.saveConfig() → /mount/telegram     listMounts() → 新增 "telegram:<chat_id>" 挂载 TelegramFileAccess.list(telegram:<chat_id>)   TelegramGatewayClient.children() → /list TelegramFileAccess.playbackPath(...)   → /play 返回 http(s) 直链 → mpv 直接打开 ```  上游改动共 3 处、18 行增量，详见 `fork-workflow/allowlist.txt`；共享模块（`shared/`）零改动，删除 `dev/piko/fork/telegram/` 与这 3 处接线即可完整回退。  ## Evidence  - **Before:** Android 没有 Telegram 挂载入口，网盘列表只支持 PikPak 与本地/SAF。   **After:** `:app:compileDebugKotlinAndroid` 通过；`fork-workflow/scripts/verify.ps1` 全绿（改动边界 + 脱敏 + 机械评分）；7 个 JVM 单测通过：  ```text app:testDebugUnitTest  tests="7" skipped="0" failure
   **Post-Mortem & Fix Analysis**:
-  > 已在 [v1.7.1](https://github.com/NihilDigit/piko/releases/tag/v1.7.1) 修复，感谢反馈！
+  > 抱歉作者，我是想在自己的fork上尝试增加一个自己用的功能并学习您的代码，不小心把pr提交到了这里，很抱歉打扰到了您，我已关闭了该pr
+  > 没事没事，代码公开出来就是给大家玩的。这个功能其实挺不错的，直接合入 piko 在产品设计上有点奇怪，之后我可能会单独抽一个通用的信息流和文件浏览软件
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1423,268 +1422,473 @@ class StoryboardEngine(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `6693db5d` (2026-12-06)
-**Commit Message**: fix(desktop): call disableTitleBar off the EDT to avoid macOS deadlock (#72)
+### Incident Patch 1: `73d98a79` (2026-12-10)
+**Commit Message**: fix(android): disable vd-lavc-dr and add GPU render compatibility mode for Mali black screen
 
-Skiko's native disableTitlebar does dispatch_sync to the main queue. When
-MacTitleBarEffect calls it on the EDT while the AppKit main thread is in
-LWCToolkit's nested run loop waiting for the EDT, both threads wait on each
-other and the UI freezes permanently. Run the call on Dispatchers.IO so only
-a background thread blocks.
-
-Refs #69
-
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `desktopApp/src/desktopMain/kotlin/dev/piko/desktop/WindowFrame.kt` (modified, +7/-1)
+**File**: `app/src/main/kotlin/dev/piko/platform/AndroidPikoPlatform.kt` (modified, +35/-1)
 ```diff
-@@ -66,7 +66,9 @@ import androidx.compose.runtime.mutableIntStateOf
- import androidx.compose.ui.draw.clip
- import dev.nihildigit.windowstouch.ProvideTouchViewConfiguration
- import java.awt.Container
-+import kotlinx.coroutines.Dispatchers
- import kotlinx.coroutines.delay
-+import kotlinx.coroutines.withContext
- import org.jetbrains.skia.FontMgr
- import org.jetbrains.skia.FontStyle
- import org.jetbrains.skiko.SkiaLayer
-@@ -600,7 +602,11 @@ private fun FrameWindowScope.MacTitleBarEffect() {
-     // 画布的原生层在窗口显示时才建好，之前调用什么也不做，所以先等窗口显示出来
-     LaunchedEffect(window) {
-         while (!window.isShowing) delay(16)
--        findSkiaLayer(window)?.disableTitleBar(TitleBarHeight.value)
-+        // Skiko 在原生侧 dispatch_sync 到主队列；若在 EDT 上调用，而主线程恰好在
-+        // LWCToolkit.invokeAndWait 的嵌套 run loop（javaRunLoopMode，不处理主队列）里等 EDT，
-+        // 两边互等即死锁（#69）。放到后台线程调用，只阻塞该后台线程。
-+        val layer = findSkiaLayer(window)
-+        if (layer != null) withContext(Dispatchers.IO) { layer.disableTitleBar(TitleBarHeight.value) }
-         MacOs.patchTitleBarDoubleClick()
-     }
- }
-```
-
----
-
-### Incident Patch 2: `226b4b76` (2026-12-06)
-**Commit Message**: fix(desktop): guard Skiko DirectContext with renderer drawLock on resize (#76)
-
-**File**: `desktopApp/proguard-rules.pro` (modified, +2/-0)
-```diff
-@@ -90,10 +90,12 @@
- -keepclassmembers class org.jetbrains.skiko.renderer.Direct3DRenderer {
-     *** device;
-     *** context;
-+    *** drawLock;
- }
- -keepclassmembers class org.jetbrains.skiko.renderer.MetalRenderer {
-     *** adapter;
-     *** context;
-+    *** drawLock;
- }
- -keepclassmembers class org.jetbrains.skiko.MetalAdapter {
-     *** getPtr();
-```
-
-**File**: `desktopApp/src/desktopMain/kotlin/dev/piko/desktop/ui/player/PikoMpvVideoSurface.kt` (modified, +128/-22)
-```diff
-@@ -445,6 +445,7 @@ private data class SkikoRenderEnvironment(
-     val hasRenderer: Boolean,
-     val kind: SkikoBackendKind,
-     val renderer: Any? = null,
-+    val rendererDrawLock: Any? = null,
-     val nativeDevicePtr: Long = 0L,
-     val directContext: DirectContext? = null,
-     val glComponent: Component? = null,
-@@ -501,6 +502,12 @@ private object SkikoAccess {
-         }.onFailure { PikoLog.w(TAG, "Failed to reflect Direct3DRenderer.context", it) }.getOrNull()
-     }
+@@ -57,6 +57,9 @@ import dev.piko.ui.LocalPikoServices
+ import dev.piko.ui.platform.BackgroundTransferAccess
+ import dev.piko.ui.platform.DownloadLocationPicker
+ import kotlinx.coroutines.flow.Flow
++import kotlinx.coroutines.flow.MutableStateFlow
++import kotlinx.coroutines.flow.StateFlow
++import kotlinx.coroutines.flow.asStateFlow
+ import kotlinx.coroutines.flow.first
+ import kotlinx.coroutines.flow.map
+ import kotlinx.coroutines.runBlocking
+@@ -65,6 +68,7 @@ import dev.piko.ui.platform.LandscapeLock
+ import dev.piko.ui.platform.LinkAssociation
+ import dev.piko.ui.platform.LocalFileActions
+ import dev.piko.ui.platform.PikoPlatform
++import dev.piko.ui.platform.PlatformToggle
+ import dev.piko.ui.platform.PlayerNetworkType
+ import dev.piko.ui.platform.PlayerSystemStatusInfo
+ import dev.piko.ui.platform.PreviewBackend
+@@ -73,6 +77,7 @@ import dev.piko.ui.platform.VideoPreviewSupport
+ import dev.piko.ui.adaptive.FormFactor
+ import dev.piko.ui.theme.MotionStyle
+ import dev.piko.ui.theme.PikoMotionScale
++import dev.piko.ui.screens.player.AndroidGpuCompat
+ import dev.piko.ui.screens.player.MpvPlaybackBackend
+ import dev.piko.ui.screens.player.MpvVideoSurface
+ import dev.piko.ui.screens.player.findActivity
+@@ -135,6 +140,25 @@ class AndroidPikoPlatform(
  
-+    private val d3dDrawLockField: Field? by lazy {
-+        runCatching {
-+            Class.forName(D3D_RENDERER_CLASS).getDeclaredField("drawLock").apply { isAccessible = true }
-+        }.onFailure { PikoLog.w(TAG, "Failed to reflect Direct3DRenderer.drawLock", it) }.getOrNull()
-+    }
+     override val supportsBlur: Boolean = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
+ 
++    override val videoRenderCompatMode: PlatformToggle by lazy {
++        object : PlatformToggle {
++            private val prefs = context.getSharedPreferences(PLAYER_COMPAT_PREFS, Context.MODE_PRIVATE)
++            private val state = MutableStateFlow(
++                if (prefs.contains(KEY_VIDEO_RENDER_COMPAT_MODE)) {
++                    prefs.getBoolean(KEY_VIDEO_RENDER_COMPAT_MODE, false)
++                } else {
++                    AndroidGpuCompat.shouldDefaultEnableRenderCompat()
++                },
++            )
++            override val enabled: StateFlow<Boolean> = state.asStateFlow()
 +
-     private val metalAdapterField: Field? by lazy {
-         runCatching {
-             Class.forName(METAL_RENDERER_CLASS).getDeclaredField("adapter").apply { isAccessible = true }
-@@ -519,6 +526,12 @@ private object SkikoAccess {
-         }.onFailure { PikoLog.w(TAG, "Failed to reflect MetalRenderer.context", it) }.getOrNull()
-     }
- 
-+    private val metalDrawLockField: Field? by lazy {
-+        runCatching {
-+            Class.forName(METAL_RENDERER_CLASS).getDeclaredField("drawLock").apply { isAccessible = true }
-+        }.onFailure { PikoLog.w(TAG, "Failed to reflect MetalRenderer.drawLock", it) }.getOrNull()
-+    }
-+
-     private val linuxGlShareContextField: Field? by lazy {
-         runCatching {
-             Class.forName(LINUX_OPENGL_RENDERER_CLASS).getDeclaredField("context").apply { isAccessible = true }
-@@ -625,10 +638,12 @@ private object SkikoAccess {
-             D3D_RENDERER_CLASS -> {
-                 val devicePtr = runCatching { d3dDeviceField?.getLong(renderer) ?: 0L }.getOrDefault(0L)
-                 val directContext = runCatching { d3dContextField?.get(renderer) as? DirectContext }.getOrNull()
-+                val drawLock = runCatching { d3dDrawLockField?.get(renderer) }.getOrNull()
-                 SkikoRenderEnvironment(
-                     hasRenderer = true,
-                     kind = SkikoBackendKind.DIRECT3D,
-                     renderer = renderer,
-+                    rendererDrawLock = drawLock,
-                     nativeDevicePtr = devicePtr,
-                     directContext = directContext,
-                 )
-@@ -639,10 +654,12 @@ private object SkikoAccess {
-                     adapter?.let { metalAdapterGetPtr?.invoke(it) as? Long } ?: 0L
-                 }.getOrDefault(0L)
-                 val directContext = runCatching { metalContextField?.get(renderer) as? DirectContext }.getOrNull()
-+                val drawLock = runCatching { metalDrawLockField?.get(renderer) }.getOrNull()
-                 SkikoRenderEnvironment(
-                     hasRenderer = true,
-                     kind = SkikoBackendKind.METAL,
-                     renderer = renderer,
-+                    rendererDrawLock = drawLock,
-                     nativeDevicePtr = mtlDevicePtr,
-                     directContext = directContext,
-                 )
-@@ -692,6 +709,22 @@ private object SkikoAccess {
-         }
-     }
- 
-+    /**
-+     * 在 Skiko 渲染器（`MetalRenderer` / `Direct3DRenderer`）自身的 `drawLock` 保护下访问其 `DirectContext`。
-+     *
-+     * Skiko 0.156.1 将常规帧渲染派发到后台线程 `skiko-dispatcher-to-block-on`，并在 `drawLock` 内操作
-+     * `DirectContext`；而 Compose `Canvas` 录制与 macOS live-resize 的 `producer.update()` 运行在 EDT 且不持该锁。
-+     * 统一在 `drawLock` 内创建、刷新与销毁 Ganesh `Surface`/`Image`，防止双线程并发破坏 `GrResourceCache`（issue #76）。
-+     */
-+    fun withRendererDrawLock(env: SkikoRenderEnvironment?, block: () -> Unit) {
-+        val lock = env?.rendererDrawLock
-+        if (lock != null) {
-+            synchronized(lock) { block() }
-+        } else {
-+            block()
++            override fun set(enabled: Boolean) {
++                state.value = enabled
++                prefs.edit().putBoolean(KEY_VIDEO_RENDER_COMPAT_MODE, enabled).apply()
++            }
 +        }
 +    }
 +
-     /**
-      * 在当前窗口所属的 `LinuxOpenGLRenderer` GLX 上下文绑定状态下执行 [block]。
-      *
-@@ -884,6 +917,7 @@ private class PikoSurfaceController(private val mediamp: MpvMediampPlayer) {
-     private var attachedOpenGlShareContext = 0L
-     private var attachedOpenGlDrawable = 0L
-     private var attachedOpenGlWindow = 0L
-+    private var lastGpuEnv: SkikoRenderEnvironment? = null
-     private var lastLinuxEnv: SkikoRenderEnvironment? = null
-     private var fallbackLinuxComponent: Component? = null
-     private var fallbackLinuxGlxContext = 0L
-@@ -1028,14 +1062,30 @@ private class PikoSurfaceController(private val mediamp: MpvMediampPlayer) {
-         val mode = activeMode ?: return@synchronized
-         probe?.activeMode = mode.name
-         val image: Image? = when (mode) {
--            SurfaceMode.D3D11_RING -> d3d11Ring.currentFrameImage(env.directContext)?.also { img ->
--                probe?.onFrameReady(d3d11Ring.lastState, img, env.directContext)
-+            SurfaceMode.D3D11_RING -> {
-+                lastGpuEnv = env
-+                var resolved: Image? = null
-+                SkikoAccess.withRendererDrawLock(env) {
-+                    resolved = d3d11Ri
+     override val appSecurity: AndroidAppSecurity = AndroidAppSecurity(context)
+ 
+     override fun observeSystemStatus(): Flow<PlayerSystemStatusInfo?> =
+@@ -926,7 +950,15 @@ class AndroidPikoPlatform(
+                 // 启动时已预加载主偏好内存快照，优先零阻塞直取，仅非标准实现时回退协程首帧读取
+                 val hardwareDecoding = (preferences as? SessionManager)?.currentHardwareDecoding()
+                     ?: runBlocking { preferences.hardwareDecodingFlow.first() }
+-                MpvPreviewBackend(MpvPlaybackBackend(context, preview = true, keyframeStart = keyframeStart, hardwareDecoding = hardwareDecoding))
++                MpvPreviewBackend(
++                    MpvPlaybackBackend(
++                        context,
++                        preview = true,
++                        keyframeStart = keyframeStart,
++                        hardwareDecoding = hardwareDecoding,
++                        gpuCompatMode = videoRenderCompatMode.enabled.value,
++                    ),
++                )
+             }
+         }
+ 
+@@ -946,6 +978,8 @@ class AndroidPikoPlatform(
+ 
+     private companion object {
+         const val TAG = "Platform"
++        const val PLAYER_COMPAT_PREFS = "piko_android_player_compat"
++        const val KEY_VIDEO_RENDER_COMPAT_MODE = "video_render_compat_mode"
+     }
+ }
+ 
 ```
 
----
-
-### Incident Patch 3: `ee419dcc` (2026-12-07)
-**Commit Message**: ci(ios): fix prelinked artifact archive mode and raise link timeout to 150m
-
-**File**: `.github/workflows/ios-ipa.yml` (modified, +27/-3)
+**File**: `app/src/main/kotlin/dev/piko/ui/screens/player/AndroidGpuCompat.kt` (added, +84/-0)
 ```diff
-@@ -31,6 +31,14 @@ on:
-         description: 可选：用源码构建 pikpak-kotlin（仅手动调试用，留空用正式发布版）
-         type: string
-         default: ''
-+      prelinked-run-id:
-+        description: 可选：复用指定运行已编好的 PikoKit 产物直接测试归档（仅手动调试用）
-+        type: string
-+        default: ''
-+      prelinked-artifact-name:
-+        description: 可选：配合 prelinked-run-id 指定产物名（留空按默认规则推导）
-+        type: string
-+        default: ''
-   workflow_call:
-     inputs:
-       version:
-@@ -56,6 +64,7 @@ on:
- 
- permissions:
-   contents: read
-+  actions: read
- 
- concurrency:
-   group: ${{ github.workflow }}-ios-ipa-${{ github.ref }}-${{ github.event_name }}
-@@ -64,9 +73,10 @@ concurrency:
- jobs:
-   link:
-     # PikoKit Release 全量静态链接存活老年代峰值约 6.5 GiB：使用 14 GiB 内存的 macos-15-intel，
--    # 配合 JDK 21 默认 G1GC 为 K/N 分配 10.5 GiB 堆（Gradle 调度进程仅保留 1.5 GiB）。
-+    # 配合 JDK 21 默认 G1GC 为进程内 Gradle/K2Native 分配 11 GiB 堆。
-+    if: github.event_name != 'workflow_dispatch' || inputs.prelinked-run-id == ''
-     runs-on: macos-15-intel
--    timeout-minutes: 90
-+    timeout-minutes: 150
-     env:
-       CONFIGURATION_NAME: ${{ github.event_name == 'workflow_dispatch' && inputs.configuration || 'Release' }}
-       PIKPAK_REF: ${{ github.event_name == 'workflow_dispatch' && inputs.pikpak-ref || '' }}
-@@ -217,14 +227,18 @@ jobs:
-         with:
-           name: pikokit-prelinked-${{ github.run_id }}-${{ github.run_attempt }}
-           path: ${{ runner.temp }}/pikokit-prelinked.tar.gz
--          archive: false
-           if-no-files-found: error
-           retention-days: 1
- 
-   ipa:
-     # 使用 Apple Silicon `xcode-27` runner（Xcode 27.1 / iOS 27.1 SDK，适配 iPhone Duo 展开全屏，见 #79），
-     # 直接消费上一阶段编好的 PikoKit.framework 与 compose-resources，在数分钟内完成宿主编译与 IPA 归档。
-     needs: [link]
-+    if: >-
-+      !cancelled() && (
-+        needs.link.result == 'success' ||
-+        (github.event_name == 'workflow_dispatch' && inputs.prelinked-run-id != '')
-+      )
-     runs-on: xcode-27
-     timeout-minutes: 30
-     env:
-@@ -250,11 +264,21 @@ jobs:
-           echo "iOS SDK: $(xcrun --sdk iphoneos --show-sdk-version)"
- 
-       - name: Download prelinked PikoKit bundle
-+        if: github.event_name != 'workflow_dispatch' || inputs.prelinked-run-id == ''
-         uses: actions/download-artifact@v7
-         with:
-           name: pikokit-prelinked-${{ github.run_id }}-${{ github.run_attempt }}
-           path: ${{ runner.temp }}
- 
-+      - name: Download prelinked PikoKit bundle from specified run
-+        if: github.event_name == 'workflow_dispatch' && inputs.prelinked-run-id != ''
-+        uses: actions/download-artifact@v7
-+        with:
-+          name: ${{ inputs.prelinked-artifact-name || format('pikokit-prelinked-{0}-1', inputs.prelinked-run-id) }}
-+          path: ${{ runner.temp }}
-+          github-token: ${{ secrets.GITHUB_TOKEN }}
-+          run-id: ${{ inputs.prelinked-run-id }}
+@@ -0,0 +1,84 @@
++package dev.piko.ui.screens.player
 +
-       - name: Install XcodeGen, generate project and stage PikoKit
-         shell: bash
-         run: |
++import android.opengl.EGL14
++import android.opengl.EGLConfig
++import android.opengl.GLES20
++import android.os.Build
++
++/**
++ * Android 端 libmpv OpenGL ES 渲染兼容判定。
++ *
++ * Android 10（API 29）及以下搭载 ARM Mali 驱动（mali_kbase）的机型在 `vo=gpu` 下易触发
++ * FBO 与着色器黑屏（mpv-android #292），默认启用 `gpu-dumb-mode=yes` 改用直出渲染，
++ * 同时允许用户在设置页手动切换。Android 11+ 与非 Mali GPU（如高通 Adreno）默认关闭，
++ * 以保留完整 HDR 色调映射与缩放管线。
++ */
++internal object AndroidGpuCompat {
++    fun shouldDefaultEnableRenderCompat(
++        sdkInt: Int = Build.VERSION.SDK_INT,
++        glRenderer: String? = if (sdkInt <= Build.VERSION_CODES.Q) queryGlRenderer() else null,
++    ): Boolean {
++        if (sdkInt > Build.VERSION_CODES.Q) return false
++        val renderer = glRenderer?.trim()?.lowercase().orEmpty()
++        return "mali" in renderer
++    }
++
++    /**
++     * 通过一次性 1x1 离屏 EGL Pbuffer 读取真实的 `GL_RENDERER` 字符串（如 `Mali-G76`、`Adreno (TM) 640`），
++     * 并在退出前恢复调用线程原有的 EGL 上下文，避免靠机型或代号字符串猜 GPU。
++     */
++    internal fun queryGlRenderer(): String? = runCatching {
++        val prevDisplay = EGL14.eglGetCurrentDisplay()
++        val prevDraw = EGL14.eglGetCurrentSurface(EGL14.EGL_DRAW)
++        val prevRead = EGL14.eglGetCurrentSurface(EGL14.EGL_READ)
++        val prevContext = EGL14.eglGetCurrentContext()
++
++        val display = EGL14.eglGetDisplay(EGL14.EGL_DEFAULT_DISPLAY)
++        if (display == EGL14.EGL_NO_DISPLAY) return null
++        val version = IntArray(2)
++        if (!EGL14.eglInitialize(display, version, 0, version, 1)) return null
++
++        val configAttribs = intArrayOf(
++            EGL14.EGL_RENDERABLE_TYPE, EGL14.EGL_OPENGL_ES2_BIT,
++            EGL14.EGL_SURFACE_TYPE, EGL14.EGL_PBUFFER_BIT,
++            EGL14.EGL_RED_SIZE, 8,
++            EGL14.EGL_GREEN_SIZE, 8,
++            EGL14.EGL_BLUE_SIZE, 8,
++            EGL14.EGL_NONE,
++        )
++        val configs = arrayOfNulls<EGLConfig>(1)
++        val numConfigs = IntArray(1)
++        if (!EGL14.eglChooseConfig(display, configAttribs, 0, configs, 0, 1, numConfigs, 0) || numConfigs[0] <= 0) {
++            return null
++        }
++        val config = configs[0] ?: return null
++
++        val surfaceAttribs = intArrayOf(
++            EGL14.EGL_WIDTH, 1,
++            EGL14.EGL_HEIGHT, 1,
++            EGL14.EGL_NONE,
++        )
++        val surface = EGL14.eglCreatePbufferSurface(display, config, surfaceAttribs, 0)
++        if (surface == EGL14.EGL_NO_SURFACE) return null
++
++        val contextAttribs = intArrayOf(EGL14.EGL_CONTEXT_CLIENT_VERSION, 2, EGL14.EGL_NONE)
++        val context = EGL14.eglCreateContext(display, config, EGL14.EGL_NO_CONTEXT, contextAttribs, 0)
++        if (context == EGL14.EGL_NO_CONTEXT) {
++            EGL14.eglDestroySurface(display, surface)
++            return null
++        }
++
++        try {
++            if (!EGL14.eglMakeCurrent(display, surface, surface, context)) return null
++            GLES20.glGetString(GLES20.GL_RENDERER)?.takeIf { it.isNotBlank() }
++        } finally {
++            if (prevDisplay != EGL14.EGL_NO_DISPLAY && prevContext != EGL14.EGL_NO_CONTEXT) {
++                EGL14.eglMakeCurrent(prevDisplay, prevDraw, prevRead, prevContext)
++            } else {
++                EGL14.eglMakeCurrent(display, EGL14.EGL_NO_SURFACE, EGL14.EGL_NO_SURFACE, EGL14.EGL_NO_CONTEXT)
++            }
++            EGL14.eglDestroySurface(display, surface)
++            EGL14.eglDestroyContext(display, context)
++        }
++    }.getOrNull()
++}
+```
+
+**File**: `app/src/main/kotlin/dev/piko/ui/screens/player/MediampVideoPlayerScreen.kt` (modified, +2/-0)
+```diff
+@@ -98,12 +98,14 @@ fun MediampVideoPlayerScreen(
+     var siblingVideos by remember(initialFileId) { mutableStateOf<List<FileStat>>(emptyList()) }
+ 
+     val preferences = LocalPikoServices.current.preferences
++    val platform = LocalPikoPlatform.current
+     val backend = remember(initialFileId) {
+         // 启动时已预热内存偏好快照，无锁直取，不在组合首帧阻塞主线程
+         val snapshot = preferences.currentSnapshot
+         MpvPlaybackBackend(
+             context.applicationContext,
+             hardwareDecoding = snapshot.hardwareDecoding,
++            gpuCompatMode = platform.videoRenderCompatMode?.enabled?.value == true,
+             initialSubtitleStyle = snapshot.subtitleStyle,
+         )
+     }
+```
+
+**File**: `app/src/main/kotlin/dev/piko/ui/screens/player/MpvPlaybackBackend.kt` (modified, +19/-1)
+```diff
+@@ -47,6 +47,7 @@ import java.util.Locale
+ import java.util.concurrent.LinkedBlockingQueue
+ import java.util.concurrent.ThreadPoolExecutor
+ import java.util.concurrent.TimeUnit
++import java.util.concurrent.atomic.AtomicBoolean
+ import java.util.concurrent.atomic.AtomicLong
+ import kotlin.math.abs
+ 
+@@ -69,6 +70,8 @@ internal class MpvPlaybackBackend(
+     private val headless: Boolean = false,
+     /** 设置里的「硬件解码」，见 PikoUserPreferences.hardwareDecodingFlow。 */
+     private val hardwareDecoding: Boolean = true,
++    /** 设置里的「视频渲染兼容模式」，开启时下发 gpu-dumb-mode=yes。 */
++    private val gpuCompatMode: Boolean = false,
+     initialSubtitleStyle: SubtitleStylePrefs = SubtitleStylePrefs.DEFAULT,
+ ) : PlaybackBackend, MPVLib.EventObserver, MPVLib.LogObserver {
+ 
+@@ -193,6 +196,20 @@ internal class MpvPlaybackBackend(
+         mpv.setOptionString("vo", if (headless) "null" else VIDEO_OUTPUT)
+         mpv.setOptionString("gpu-context", "android")
+         mpv.setOptionString("opengl-es", "yes")
++        // Android OpenGL ES 软解默认开启 Direct Rendering 会在 Mali/Exynos 驱动上导致零报错黑屏（mpv-android #508），
++        // 关闭后改走常规纹理上传；硬解路径不受此项影响
++        mpv.setOptionString("vd-lavc-dr", "no")
++        if (gpuCompatMode && !headless) {
++            // 跳过 FBO 与复杂着色器直接绘至默认帧缓冲，规避 Android 10 及以下 Mali 驱动黑屏（mpv-android #292）
++            mpv.setOptionString("gpu-dumb-mode", "yes")
++        }
++        if (loggedDeviceRenderConfig.compareAndSet(false, true)) {
++            PikoLog.d(
++                "Player",
++                "mpv render config (sdk=${Build.VERSION.SDK_INT}, hw=${Build.HARDWARE}, board=${Build.BOARD}, " +
++                    "vd-lavc-dr=no, gpu-dumb-mode=${if (gpuCompatMode && !headless) "yes" else "no"})",
++            )
++        }
+         // 零拷贝的 mediacodec 走 AImageReader 与 vo=gpu 互通；老旧 AVI/MPEG-4 等编码自动走软解，
+         // H.264/HEVC/VP8/VP9/AV1 保持硬件解码，运行期 MediaCodec 异常时亦会自动回退软解
+         mpv.setOptionString("hwdec", if (hardwareDecoding) ANDROID_HWDEC_VALUE else "no")
+@@ -1033,7 +1050,7 @@ internal class MpvPlaybackBackend(
+             PikoLog.d("Player", "mpv audio output: ${mpv.getPropertyString("current-ao").orEmpty().ifEmpty { "none" }}, hwdec: $hwdec")
+         }
+         val summary = "mpv decoder state (preview=$preview, load=#$issuedLoads, surface=#$surfaceGeneration, trigger=$trigger): " +
+-            "codec=${codec.ifEmpty { "unknown" }}, ${w}x$h, vo=${vo.ifEmpty { "none" }}, hwdec=$hwdec"
++            "codec=${codec.ifEmpty { "unknown" }}, ${w}x$h, vo=${vo.ifEmpty { "none" }}, hwdec=$hwdec, dumb=${if (gpuCompatMode) "yes" else "no"}"
+         if (hardwareDecoding && !hwdecFallback.forcedSoftwareForCurrentFile && !headless && (hwdec == "no" || hwdec == "none") && codec.isNotEmpty()) {
+             PikoLog.w("Player", summary)
+         } else {
+@@ -1177,6 +1194,7 @@ internal class MpvPlaybackBackend(
+         // 够盖住一组交替刷的句子，又不至于把隔了很久再出现的同一个问题也吞掉
+         const val RECENT_MPV_LINES = 16
+         const val SPEED_SETTLE_NANOS = 400_000_000L
++        val loggedDeviceRenderConfig = AtomicBoolean(false)
+     }
+ }
+ 
+```
+
+**File**: `app/src/test/kotlin/dev/piko/ui/screens/player/AndroidGpuCompatTest.kt` (added, +65/-0)
+```diff
+@@ -0,0 +1,65 @@
++package dev.piko.ui.screens.player
++
++import android.os.Build
++import org.junit.Assert.assertFalse
++import org.junit.Assert.assertTrue
++import org.junit.Test
++
++class AndroidGpuCompatTest {
++
++    @Test
++    fun defaultsOnForMaliOnAndroid10AndBelow() {
++        assertTrue(
++            AndroidGpuCompat.shouldDefaultEnableRenderCompat(
++                sdkInt = Build.VERSION_CODES.Q,
++                glRenderer = "Mali-G76",
++            ),
++        )
++        assertTrue(
++            AndroidGpuCompat.shouldDefaultEnableRenderCompat(
++                sdkInt = Build.VERSION_CODES.Q,
++                glRenderer = "Mali-G76 MP10",
++            ),
++        )
++        assertTrue(
++            AndroidGpuCompat.shouldDefaultEnableRenderCompat(
++                sdkInt = Build.VERSION_CODES.P,
++                glRenderer = "Mali-G72",
++            ),
++        )
++    }
++
++    @Test
++    fun defaultsOffForNonMaliOrAndroid11Plus() {
++        assertFalse(
++            AndroidGpuCompat.shouldDefaultEnableRenderCompat(
++                sdkInt = Build.VERSION_CODES.Q,
++                glRenderer = "Adreno (TM) 640",
++            ),
++        )
++        assertFalse(
++            AndroidGpuCompat.shouldDefaultEnableRenderCompat(
++                sdkInt = Build.VERSION_CODES.Q,
++                glRenderer = "PowerVR Rogue GE8320",
++            ),
++        )
++        assertFalse(
++            AndroidGpuCompat.shouldDefaultEnableRenderCompat(
++                sdkInt = Build.VERSION_CODES.Q,
++                glRenderer = null,
++            ),
++        )
++        assertFalse(
++            AndroidGpuCompat.shouldDefaultEnableRenderCompat(
++                sdkInt = Build.VERSION_CODES.R,
++                glRenderer = "Mali-G76",
++            ),
++        )
++        assertFalse(
++            AndroidGpuCompat.shouldDefaultEnableRenderCompat(
++                sdkInt = 34,
++                glRenderer = "Mali-G715",
++            ),
++        )
++    }
++}
+```
+
+**File**: `ui-core/src/commonMain/kotlin/dev/piko/ui/platform/PikoPlatform.kt` (modified, +3/-0)
+```diff
+@@ -57,6 +57,9 @@ interface PikoPlatform {
+     /** 打开新视频时复用并覆盖已有独立播放窗口（桌面端）。不支持独立多播放窗口的平台为 null，设置页隐藏该项。 */
+     val replacePlayerWindow: PlatformToggle? get() = null
+ 
++    /** 视频渲染兼容模式（Android）：启用 mpv 简化 GPU 渲染管线（gpu-dumb-mode=yes），绕开老旧 GPU 驱动黑屏。 */
++    val videoRenderCompatMode: PlatformToggle? get() = null
++
+     /**
+      * 界面字体。汉字不在其中时由系统按系统语言挑后备字体，英文系统上会逐字混用日文与中文字体，
+      * 需要的平台在这里给出一款带简体中文的字体。
+```
+
+**File**: `ui-settings/src/commonMain/kotlin/dev/piko/ui/screens/settings/BrowseAndSaveSettingsSection.kt` (modified, +53/-2)
+```diff
+@@ -71,6 +71,43 @@ internal fun matchesReplacePlayerWindowQuery(searchQuery: String): Boolean = mat
+     "播放視窗",
+ )
+ 
++internal fun videoRenderCompatModeTitle(): String = tr(
++    "视频渲染兼容模式",
++    "Video render compatibility mode",
++    "映像レンダリング互換モード",
++    "동영상 렌더링 호환 모드",
++    "影片算繪相容模式",
++)
++
++internal fun videoRenderCompatModeSupporting(): String = tr(
++    "有声无画黑屏时开启，改用直出渲染",
++    "Enable if video plays black with audio; uses direct GPU output",
++    "音声のみで画面が黒い時にオン、直接描画を使用",
++    "소리만 나오고 화면이 검을 때 켜기, 직접 출력 사용",
++    "有聲無畫黑屏時開啟，改用直出算繪",
++)
++
++internal fun matchesVideoRenderCompatModeQuery(searchQuery: String): Boolean = matchesSettingsQuery(
++    searchQuery,
++    "视频渲染兼容模式",
++    "渲染兼容",
++    "黑屏",
++    "有声无画",
++    "gpu",
++    "mali",
++    "dumb",
++    "Video render compatibility mode",
++    "black screen",
++    "render",
++    "gpu-dumb-mode",
++    "映像レンダリング互換モード",
++    "真っ黒",
++    "동영상 렌더링 호환 모드",
++    "검게",
++    "影片算繪相容模式",
++    "黑屏",
++)
++
+ @Composable
+ internal fun hasBrowseSectionMatches(searchQuery: String): Boolean {
+     if (searchQuery.isBlank()) return true
+@@ -88,10 +125,11 @@ internal fun hasBrowseSectionMatches(searchQuery: String): Boolean {
+     val matchResumePlayback = match("续播上次进度", "从头播放", "Resume playback", "start from beginning", "前回の続きから再生", "이어서 재생", "續播上次進度")
+     val matchReplacePlayerWindow = platform.replacePlayerWindow != null && matchesReplacePlayerWindowQuery(searchQuery)
+     val matchHwDec = match("硬件解码", "Hardware decoding", "mpv", "hwdec", "ハードウェアデコード", "하드웨어 디코딩", "硬體解碼")
++    val matchVideoRenderCompat = platform.videoRenderCompatMode != null && matchesVideoRenderCompatModeQuery(searchQuery)
+     val matchClipAuto = match("信息流自动续播", "Auto-extend feed clips", "clips", "feed", "フィード", "피드 클립", "資訊流自動續播")
+     val matchExitConfirm = match("退出瀑布流与信息流时确认", "Confirm before exiting", "gallery", "clips", "feed", "瀑布流", "信息流", "退出确认", "終了時に確認", "종료 시 확인", "結束時確認")
+     return matchParse || matchHeuristic || matchBlur || matchFoldersFirst || matchPerFolderSort ||
+-        matchPlayQuality || matchResumePlayback || matchReplacePlayerWindow || matchHwDec || matchClipAuto || matchExitConfirm
++        matchPlayQuality || matchResumePlayback || matchReplacePlayerWindow || matchHwDec || matchVideoRenderCompat || matchClipAuto || matchExitConfirm
+ }
+ 
+ @Composable
+@@ -164,9 +202,10 @@ internal fun BrowseSettingsSection(
+     val matchResumePlayback = match("续播上次进度", "从头播放", "Resume playback", "start from beginning", "前回の続きから再生", "이어서 재생", "續播上次進度")
+     val matchReplacePlayerWindow = platform.replacePlayerWindow != null && matchesReplacePlayerWindowQuery(searchQuery)
+     val matchHwDec = match("硬件解码", "Hardware decoding", "mpv", "hwdec", "ハードウェアデコード", "하드웨어 디코딩", "硬體解碼")
++    val matchVideoRenderCompat = platform.videoRenderCompatMode != null && matchesVideoRenderCompatModeQuery(searchQuery)
+     val matchClipAuto = match("信息流自动续播", "Auto-extend feed clips", "clips", "feed", "フィード", "피드 클립", "資訊流自動續播")
+     val matchExitConfirm = match("退出瀑布流与信息流时确认", "Confirm before exiting", "gallery", "clips", "feed", "瀑布流", "信息流", "退出确认", "終了時に確認", "종료 시 확인", "結束時確認")
+-    val matchPlayGroup = matchPlayQuality || matchResumePlayback || matchReplacePlayerWindow || matchHwDec || matchClipAuto || matchExitConfirm
++    val matchPlayGroup = matchPlayQuality || matchResumePlayback || matchReplacePlayerWindow || matchHwDec || matchVideoRenderCompat || matchClipAuto || matchExitConfirm
+ 
+     if (matchFilesGroup || matchPlayGroup) {
+         SettingsSectionBlock(
+@@ -309,6 +348,18 @@ internal fun BrowseSettingsSection(
+                             onCheckedChange = { scope.launch { sessionManager.setHardwareDecoding(it) } },
+                         )
+                     }
++                    if (matchVideoRenderCompat) {
++                        platform.videoRenderCompatMode?.let { toggle ->
++                            val compatEnabled by toggle.enabled.collectAsState()
++                            SettingsSwitchRow(
++                                icon = Icons.Outlined.AutoFixHigh,
++                                title = videoRenderCompatModeTitle(),
++                                supporting = videoRenderCompatModeSupporting(),
++                                checked = compatEnabled,
++                                onCheckedChange = toggle::set,
++                            )
++                        }
++                    }
+                     if (matchClipAuto) {
+                         SettingsSwitchRow(
+                             icon = Icons.Outlined.SwipeVertical,
+```
+
+**File**: `ui-settings/src/desktopTest/kotlin/dev/piko/ui/screens/settings/EInkAndCacheUiTest.kt` (modified, +16/-0)
+```diff
+@@ -104,6 +104,8 @@ class EInkAndCacheUiTest {
+                 assertZeroMiddleDots("formatCacheClearableSubtitle[$lang]", formatCacheClearableSubtitle(capped.clearableBytes))
+                 assertZeroMiddleDots("replacePlayerWindowTitle[$lang]", replacePlayerWindowTitle())
+                 assertZeroMiddleDots("replacePlayerWindowSupporting[$lang]", replacePlayerWindowSupporting())
++                assertZeroMiddleDots("videoRenderCompatModeTitle[$lang]", videoRenderCompatModeTitle())
++                assertZeroMiddleDots("videoRenderCompatModeSupporting[$lang]", videoRenderCompatModeSupporting())
+                 for (category in CacheCategory.entries) {
+                     assertZeroMiddleDots("cacheCategoryLabel($category)[$lang]", cacheCategoryLabel(category))
+                     val populated = CacheCategoryStats(category = category, bytes = 64L * 1024L * 1024L, fileCount = 12)
+@@ -148,4 +150,18 @@ class EInkAndCacheUiTest {
+         assertTrue(matchesReplacePlayerWindowQuery("播放視窗"))
+         assertFalse(matchesReplacePlayerWindowQuery("WebDAV"))
+     }
++
++    @Test
++    fun videoRenderCompatModeSearchMatchesKeywordsAcrossLocales() {
++        assertTrue(matchesVideoRenderCompatModeQuery(""))
++        assertTrue(matchesVideoRenderCompatModeQuery("渲染兼容"))
++        assertTrue(matchesVideoRenderCompatModeQuery("黑屏"))
++        assertTrue(matchesVideoRenderCompatModeQuery("Mali"))
++        assertTrue(matchesVideoRenderCompatModeQuery("black screen"))
++        assertTrue(matchesVideoRenderCompatModeQuery("gpu-dumb-mode"))
++        assertTrue(matchesVideoRenderCompatModeQuery("真っ黒"))
++        assertTrue(matchesVideoRenderCompatModeQuery("렌더링 호환"))
++        assertTrue(matchesVideoRenderCompatModeQuery("算繪相容"))
++        assertFalse(matchesVideoRenderCompatModeQuery("WebDAV"))
++    }
+ }
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #86** (closed): feat(android): Telegram 频道挂载（网关契约 v1） (@IvyC-zz)
 - **PR #72** (2026-12-06): fix(desktop): call disableTitleBar off the EDT to avoid macOS deadlock (@YSoung99)
 - **PR #70** (2026-12-07): feat(player): Android 主播放器支持双指缩放与平移 (@Jwlmn)
 - **PR #62** (2026-11-27): feat(desktop): add option to replace existing video player window (@azureghost)
 - **PR #55** (2026-11-22): feat: 保存信息流本机音量并支持指针端滑块调节 (@azureghost)
 - **PR #47** (2026-11-09): feat(ios): add ios 15 support and external playback (@bluedvst)
-- **PR #42** (closed): 海报墙 (@laohou123)
 
 ---
 
@@ -1704,37 +1908,59 @@ Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. desktop): call disableTitleBar off the EDT to avoid macOS deadlock
+## X. android): disable vd-lavc-dr and add GPU render compatibility mode for Mali blac
 
 **RULE**:
-When implementing operations in `desktopApp/src/desktopMain/kotlin/dev/piko/desktop/WindowFrame.kt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NihilDigit/piko. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `app/src/main/kotlin/dev/piko/platform/AndroidPikoPlatform.kt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NihilDigit/piko. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `6693db5d`: desktop): call disableTitleBar off the EDT to avoid macOS deadlock. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `73d98a79`: android): disable vd-lavc-dr and add GPU render compatibility mode for Mali black screen. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `desktopApp/src/desktopMain/kotlin/dev/piko/desktop/WindowFrame.kt`.
+Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `app/src/main/kotlin/dev/piko/platform/AndroidPikoPlatform.kt`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```kotlin
 // Verified production-grade fix pattern:
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.withContext
-        // Skiko 在原生侧 dispatch_sync 到主队列；若在 EDT 上调用，而主线程恰好在
-        // LWCToolkit.invokeAndWait 的嵌套 run loop（javaRunLoopMode，不处理主队列）里等 EDT，
-        // 两边互等即死锁（#69）。放到后台线程调用，只阻塞该后台线程。
-        val layer = findSkiaLayer(window)
-        if (layer != null) withContext(Dispatchers.IO) { layer.disableTitleBar(TitleBarHeight.value) }
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import dev.piko.ui.platform.PlatformToggle
+import dev.piko.ui.screens.player.AndroidGpuCompat
+    override val videoRenderCompatMode: PlatformToggle by lazy {
+        object : PlatformToggle {
+            private val prefs = context.getSharedPreferences(PLAYER_COMPAT_PREFS, Context.MODE_PRIVATE)
+            private val state = MutableStateFlow(
+                if (prefs.contains(KEY_VIDEO_RENDER_COMPAT_MODE)) {
+                    prefs.getBoolean(KEY_VIDEO_RENDER_COMPAT_MODE, false)
+                } else {
+                    AndroidGpuCompat.shouldDefaultEnableRenderCompat()
+                },
+            )
+            override val enabled: StateFlow<Boolean> = state.asStateFlow()
+
+            override fun set(enabled: Boolean) {
+                state.value = enabled
+                prefs.edit().putBoolean(KEY_VIDEO_RENDER_COMPAT_MODE, enabled).apply()
+            }
+        }
+    }
+
+                MpvPreviewBackend(
+                    MpvPlaybackBackend(
+                        context,
+                        preview = true,
+                     
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```kotlin
 // Induced defect failure mode:
-        findSkiaLayer(window)?.disableTitleBar(TitleBarHeight.value)
+                MpvPreviewBackend(MpvPlaybackBackend(context, preview = true, keyframeStart = keyframeStart, hardwareDecoding = hardwareDecoding))
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `6693db5d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `73d98a79` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

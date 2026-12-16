@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-16T06:38:00.616Z",
-    "lastVerified": "2026-12-16T06:38:00.616Z",
+    "lastChecked": "2026-12-16T06:50:01.912Z",
+    "lastVerified": "2026-12-16T06:50:01.912Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -324,8 +324,8 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-16T05:56:53.627Z",
-    "lastVerified": "2026-12-16T05:56:53.627Z",
+    "lastChecked": "2026-12-16T06:50:01.902Z",
+    "lastVerified": "2026-12-16T06:50:01.902Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
@@ -599,14 +599,14 @@
     "officialUrl": "https://github.com/iii-hq/iii",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-14T19:14:56.561Z",
-    "lastVerified": "2026-12-14T19:14:56.561Z",
+    "lastChecked": "2026-12-16T06:49:50.875Z",
+    "lastVerified": "2026-12-16T06:49:50.875Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-iii-hq-iii",
-    "contentHash": "2ec8df4ef37a0a5d7cac435c5c049e4520101d3f9e3bb1bd92a97ee6126d658e",
+    "contentHash": "cfc1f32aa73eeae03994ad0920304abb316bd85a0cb801d32a0c302bef9bb9a8",
     "promotedRulesCount": 1,
-    "recentFixesCount": 1,
+    "recentFixesCount": 3,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -1605,9 +1605,9 @@
   "nexus-xyz-nexus-zkvm": {
     "name": "nexus-zkvm",
     "officialUrl": "https://github.com/nexus-xyz/nexus-zkvm",
-    "lastChecked": "2026-12-16T00:50:38.919Z",
+    "lastChecked": "2026-12-16T06:49:57.034Z",
     "revisionIdentifier": "f2ad1265",
-    "lastVerified": "2026-12-16T00:50:38.919Z"
+    "lastVerified": "2026-12-16T06:49:57.034Z"
   },
   "memvid-memvid": {
     "name": "memvid",
@@ -4554,9 +4554,9 @@
   "vlcn-io-cr-sqlite": {
     "name": "cr-sqlite",
     "officialUrl": "https://github.com/vlcn-io/cr-sqlite",
-    "lastChecked": "2026-12-15T01:59:05.753Z",
+    "lastChecked": "2026-12-16T06:49:59.678Z",
     "revisionIdentifier": "43ab94ca",
-    "lastVerified": "2026-12-15T01:59:05.753Z"
+    "lastVerified": "2026-12-16T06:49:59.678Z"
   },
   "smol-rs-smol": {
     "name": "smol",
@@ -5881,9 +5881,9 @@
   "kcl-lang-kcl": {
     "name": "kcl",
     "officialUrl": "https://github.com/kcl-lang/kcl",
-    "lastChecked": "2026-12-15T04:14:22.724Z",
+    "lastChecked": "2026-12-16T06:49:54.690Z",
     "revisionIdentifier": "ebd6893b",
-    "lastVerified": "2026-12-15T04:14:22.724Z"
+    "lastVerified": "2026-12-16T06:49:54.690Z"
   },
   "netflix-dynomite": {
     "name": "dynomite",
@@ -11941,5 +11941,39 @@
     "lastChecked": "2026-12-16T06:37:50.750Z",
     "revisionIdentifier": "22dc792e",
     "lastVerified": "2026-12-16T06:37:50.750Z"
+  },
+  "hf-dealignai-deepseek-v4.1-flash-1017-uncensored-fp8": {
+    "name": "dealignai/DeepSeek-V4.1-Flash-1017-UNCENSORED-FP8",
+    "officialUrl": "https://huggingface.co/dealignai/DeepSeek-V4.1-Flash-1017-UNCENSORED-FP8",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-16T06:49:49.406Z",
+    "lastVerified": "2026-12-16T06:49:49.406Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-dealignai-deepseek-v4-1-flash-1017-uncensored-fp8",
+    "contentHash": "89c721eab32c26f24eb3b1c833050898d28108fa326ae82843ea5ce0e28b8dbe",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "nihildigit-piko": {
+    "name": "NihilDigit/piko",
+    "officialUrl": "https://github.com/NihilDigit/piko",
+    "sourceType": "github",
+    "technology": "Kotlin",
+    "lastChecked": "2026-12-16T06:49:55.852Z",
+    "lastVerified": "2026-12-16T06:49:55.852Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-nihildigit-piko",
+    "contentHash": "45df087cf1a30dc71f230867b041111ba9613cf721a7020d41ecdbce3ee66a76",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 1,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   }
 }

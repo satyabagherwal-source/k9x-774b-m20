@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261214-575E",
-    "timestamp": "2026-12-14T03:11:56.018Z",
-    "repository": "Qwen/Qwen3-8B",
-    "learningId": "learn-huggingface-qwen-qwen3-8b",
-    "contentHash": "69c8d981f651cf44215f37d0c580db739afbbc61b81f91f6d9744b536bb735f3",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261214-5F7O",
-    "timestamp": "2026-12-14T03:12:06.468Z",
-    "repository": "argoproj/argo-workflows",
-    "learningId": "learn-github-argoproj-argo-workflows",
-    "contentHash": "8e2c3c0f92422c541c490c5c143899dc0876c431a176c86b6996979b3302e05d",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261214-LZ6A",
-    "timestamp": "2026-12-14T03:24:58.834Z",
-    "repository": "google/vit-base-patch16-224",
-    "learningId": "learn-huggingface-google-vit-base-patch16-224",
-    "contentHash": "506724726d91149e2d88b6a481088af521a9f959c81c31377ae9d63de8f5ea85",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261214-0J82",
     "timestamp": "2026-12-14T03:36:18.002Z",
     "repository": "BAAI/bge-base-en-v1.5",
@@ -7492,6 +7447,51 @@
     "contentHash": "6cddb397a59132dbe4c69b473949082a841dc315c727000010cb4d9c45609799",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261216-T4TH",
+    "timestamp": "2026-12-16T06:49:50.501Z",
+    "repository": "dealignai/DeepSeek-V4.1-Flash-1017-UNCENSORED-FP8",
+    "learningId": "learn-huggingface-dealignai-deepseek-v4-1-flash-1017-uncensored-fp8",
+    "contentHash": "89c721eab32c26f24eb3b1c833050898d28108fa326ae82843ea5ce0e28b8dbe",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261216-T6IT",
+    "timestamp": "2026-12-16T06:49:52.709Z",
+    "repository": "iii-hq/iii",
+    "learningId": "learn-github-iii-hq-iii",
+    "contentHash": "cfc1f32aa73eeae03994ad0920304abb316bd85a0cb801d32a0c302bef9bb9a8",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261216-TAE8",
+    "timestamp": "2026-12-16T06:49:57.728Z",
+    "repository": "NihilDigit/piko",
+    "learningId": "learn-github-nihildigit-piko",
+    "contentHash": "45df087cf1a30dc71f230867b041111ba9613cf721a7020d41ecdbce3ee66a76",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

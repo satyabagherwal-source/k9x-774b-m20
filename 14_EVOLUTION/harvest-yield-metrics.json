@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-16T06:37:49.392Z",
-  "total_cycles_completed": 18200,
-  "total_learnings_persisted": 18200,
-  "total_rules_promoted": 15510,
+  "last_updated": "2026-12-16T06:49:57.741Z",
+  "total_cycles_completed": 18203,
+  "total_learnings_persisted": 18203,
+  "total_rules_promoted": 15512,
   "history": [
-    {
-      "timestamp": "2026-12-15T12:24:33.660Z",
-      "repository": "Xudong-Huang/may",
-      "learningId": "learn-github-xudong-huang-may",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-15T12:24:34.494Z",
-      "repository": "fb55/htmlparser2",
-      "learningId": "learn-github-fb55-htmlparser2",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-15T12:42:05.733Z",
-      "repository": "inikulin/parse5",
-      "learningId": "learn-github-inikulin-parse5",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-15T12:42:15.697Z",
       "repository": "volcengine/OpenViking",
@@ -1403,6 +1382,27 @@
       "repository": "lodestones/MOSS-Image-SFT-8-steps-dmd",
       "learningId": "learn-huggingface-lodestones-moss-image-sft-8-steps-dmd",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-16T06:49:50.514Z",
+      "repository": "dealignai/DeepSeek-V4.1-Flash-1017-UNCENSORED-FP8",
+      "learningId": "learn-huggingface-dealignai-deepseek-v4-1-flash-1017-uncensored-fp8",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-16T06:49:52.722Z",
+      "repository": "iii-hq/iii",
+      "learningId": "learn-github-iii-hq-iii",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-16T06:49:57.741Z",
+      "repository": "NihilDigit/piko",
+      "learningId": "learn-github-nihildigit-piko",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

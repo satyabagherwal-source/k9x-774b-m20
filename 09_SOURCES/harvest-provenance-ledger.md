@@ -19365,3 +19365,6 @@ Every entry in this ledger must capture:
 | `learn-github-lapce-lapce` | `https://github.com/lapce/lapce` | `0a4078d3` | Multi-dimensional audit evidence | 2026-12-16T06:26:04.277Z |
 | `learn-github-abue-ammar-tinycast` | `https://github.com/abue-ammar/tinycast` | `ec1dd17d` | Multi-dimensional audit evidence | 2026-12-16T06:26:09.550Z |
 | `learn-huggingface-lodestones-moss-image-sft-8-steps-dmd` | `https://huggingface.co/lodestones/MOSS-Image-SFT-8-steps-dmd` | `hf-lodesto` | Multi-dimensional audit evidence | 2026-12-16T06:37:49.386Z |
+| `learn-huggingface-dealignai-deepseek-v4-1-flash-1017-uncensored-fp8` | `https://huggingface.co/dealignai/DeepSeek-V4.1-Flash-1017-UNCENSORED-FP8` | `hf-dealign` | Multi-dimensional audit evidence | 2026-12-16T06:49:50.507Z |
+| `learn-github-iii-hq-iii` | `https://github.com/iii-hq/iii` | `8da9b57c` | Multi-dimensional audit evidence | 2026-12-16T06:49:52.715Z |
+| `learn-github-nihildigit-piko` | `https://github.com/NihilDigit/piko` | `a136658f` | Multi-dimensional audit evidence | 2026-12-16T06:49:57.733Z |

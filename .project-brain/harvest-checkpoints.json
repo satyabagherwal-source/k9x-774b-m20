@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-16T06:37:49.395Z",
+  "last_updated": "2026-12-16T06:49:57.746Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3396,14 +3396,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-iii-hq-iii",
-      "content_hash": "2ec8df4ef37a0a5d7cac435c5c049e4520101d3f9e3bb1bd92a97ee6126d658e",
-      "verified_at": "2026-12-14T19:14:58.555Z",
+      "content_hash": "cfc1f32aa73eeae03994ad0920304abb316bd85a0cb801d32a0c302bef9bb9a8",
+      "verified_at": "2026-12-16T06:49:52.726Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-14T19:14:58.555Z"
+      "last_updated": "2026-12-16T06:49:52.726Z"
     },
     "crawlseo/crawlseo": {
       "repository": "crawlseo/crawlseo",
@@ -15576,14 +15576,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-dealignai-deepseek-v4-1-flash-1017-uncensored-fp8",
-      "content_hash": "47e2872fcd1200ac0e716711ae8be36ac4be3c8845e928e253919e019f565ee0",
-      "verified_at": "2026-12-08T04:18:09.448Z",
+      "content_hash": "89c721eab32c26f24eb3b1c833050898d28108fa326ae82843ea5ce0e28b8dbe",
+      "verified_at": "2026-12-16T06:49:50.517Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T04:18:09.448Z"
+      "last_updated": "2026-12-16T06:49:50.517Z"
     },
     "lodestones/MOSS-Image-SFT-8-steps-dmd": {
       "repository": "lodestones/MOSS-Image-SFT-8-steps-dmd",
@@ -20136,14 +20136,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nihildigit-piko",
-      "content_hash": "85b1a9c466302fd8392ab5408a417c311021399a8f165efeef1a32668acab149",
-      "verified_at": "2026-12-09T07:56:37.888Z",
+      "content_hash": "45df087cf1a30dc71f230867b041111ba9613cf721a7020d41ecdbce3ee66a76",
+      "verified_at": "2026-12-16T06:49:57.745Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T07:56:37.888Z"
+      "last_updated": "2026-12-16T06:49:57.745Z"
     },
     "indexable-inc/blaze": {
       "repository": "indexable-inc/blaze",

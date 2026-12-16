@@ -2173,10 +2173,10 @@
     "repository": "iii-hq/iii",
     "platform": "github",
     "sourceUrl": "https://github.com/iii-hq/iii",
-    "sourceVersion": "f0c1cd3b",
+    "sourceVersion": "8da9b57c",
     "license": "PERMISSIVE_OPEN_SOURCE",
-    "contentHash": "2ec8df4ef37a0a5d7cac435c5c049e4520101d3f9e3bb1bd92a97ee6126d658e",
-    "lastHarvestedAt": "2026-12-14T19:14:58.545Z",
+    "contentHash": "cfc1f32aa73eeae03994ad0920304abb316bd85a0cb801d32a0c302bef9bb9a8",
+    "lastHarvestedAt": "2026-12-16T06:49:52.715Z",
     "learningId": "learn-github-iii-hq-iii"
   },
   "crawlseo-crawlseo": {
@@ -10375,8 +10375,8 @@
     "sourceUrl": "https://huggingface.co/dealignai/DeepSeek-V4.1-Flash-1017-UNCENSORED-FP8",
     "sourceVersion": "hf-dealignai-deepseek-v4.1-flash-1017-uncensored-fp8",
     "license": "Open-Source",
-    "contentHash": "47e2872fcd1200ac0e716711ae8be36ac4be3c8845e928e253919e019f565ee0",
-    "lastHarvestedAt": "2026-12-08T04:18:09.439Z",
+    "contentHash": "89c721eab32c26f24eb3b1c833050898d28108fa326ae82843ea5ce0e28b8dbe",
+    "lastHarvestedAt": "2026-12-16T06:49:50.507Z",
     "learningId": "learn-huggingface-dealignai-deepseek-v4-1-flash-1017-uncensored-fp8"
   },
   "hf-lodestones-moss-image-sft-8-steps-dmd": {
@@ -13343,10 +13343,10 @@
     "repository": "NihilDigit/piko",
     "platform": "github",
     "sourceUrl": "https://github.com/NihilDigit/piko",
-    "sourceVersion": "d0cd2b63",
+    "sourceVersion": "a136658f",
     "license": "AGPL-3.0",
-    "contentHash": "85b1a9c466302fd8392ab5408a417c311021399a8f165efeef1a32668acab149",
-    "lastHarvestedAt": "2026-12-09T07:56:37.879Z",
+    "contentHash": "45df087cf1a30dc71f230867b041111ba9613cf721a7020d41ecdbce3ee66a76",
+    "lastHarvestedAt": "2026-12-16T06:49:57.733Z",
     "learningId": "learn-github-nihildigit-piko"
   },
   "indexable-inc-blaze": {

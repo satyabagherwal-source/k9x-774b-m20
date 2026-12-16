@@ -19332,3 +19332,6 @@
 | `CYCLE-20261216-YKBY` | `2026-12-16T06:26:04.270Z` | `lapce/lapce` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14327` | Yes (`2ad307cd...`) |
 | `CYCLE-20261216-YOEG` | `2026-12-16T06:26:09.544Z` | `abue-ammar/tinycast` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14328` | Yes (`3a900479...`) |
 | `CYCLE-20261216-DOEB` | `2026-12-16T06:37:49.379Z` | `lodestones/MOSS-Image-SFT-8-steps-dmd` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-lodestones-moss-image-sft-8-steps-dmd-learnings.md` | Yes (`6cddb397...`) |
+| `CYCLE-20261216-T4TH` | `2026-12-16T06:49:50.501Z` | `dealignai/DeepSeek-V4.1-Flash-1017-UNCENSORED-FP8` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-dealignai-deepseek-v4.1-flash-1017-uncensored-fp8-learnings.md` | Yes (`89c721ea...`) |
+| `CYCLE-20261216-T6IT` | `2026-12-16T06:49:52.709Z` | `iii-hq/iii` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14329` | Yes (`cfc1f32a...`) |
+| `CYCLE-20261216-TAE8` | `2026-12-16T06:49:57.728Z` | `NihilDigit/piko` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14330` | Yes (`45df087c...`) |
