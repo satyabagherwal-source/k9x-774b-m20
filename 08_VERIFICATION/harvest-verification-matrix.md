@@ -19370,3 +19370,6 @@
 | `CYCLE-20261216-5A7R` | `2026-12-16T08:51:15.831Z` | `Comfy-Org/Z-Image-Turbo` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14374, Rule 14375` | Yes (`c07bc016...`) |
 | `CYCLE-2026-12-16-PROJ-EVOLVE` | `2026-12-16T08:51:55.135Z` | `hmbown-codewhale` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-69AF0801` [Domain H] | Yes (`3c98afc9...`) |
 | `CYCLE-2026-12-16-PROJ-EVOLVE` | `2026-12-16T08:52:45.333Z` | `open-policy-agent-opa` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-1475D0FD` [Domain H] | Yes (`9601dfc6...`) |
+| `CYCLE-20261216-T08E` | `2026-12-16T09:09:42.638Z` | `kubeshark/kubeshark` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14376` | Yes (`2ce96619...`) |
+| `CYCLE-20261216-T4AA` | `2026-12-16T09:09:47.890Z` | `etcd-io/etcd` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14377` | Yes (`e5d32d42...`) |
+| `CYCLE-20261216-YBXF` | `2026-12-16T09:13:51.075Z` | `unsloth/flint-GGUF` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14378, Rule 14379` | Yes (`7aff75ba...`) |

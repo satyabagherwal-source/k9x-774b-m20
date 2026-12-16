@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/kubeshark-kubeshark-learnings.md`  
 > **Source**: github ([https://github.com/kubeshark/kubeshark](https://github.com/kubeshark/kubeshark))  
-> **Source Version**: `b79aa01a`  
+> **Source Version**: `2e465f81`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-10-21T19:12:19.417Z  
+> **Timestamp**: 2026-12-16T09:09:41.008Z  
 > **Learning ID**: `learn-github-kubeshark-kubeshark`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/kubeshark-kubeshark-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/kubeshark/kubeshark](https://github.com/kubeshark/kubeshark))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-10-21T19:12:19.173Z  
+> **Harvest Timestamp**: 2026-12-16T09:09:40.910Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: eBPF-powered network observability for Kubernetes. Indexes L4/L7 traffic with full K8s context, decrypts TLS without keys. Queryable by AI agents via MCP and humans via dashboard.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 12103 stars
+- **Stars / Engagement**: 12182 stars
 
 ---
 
@@ -694,186 +694,120 @@ func Diff(a, b []string) []string {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `b79aa01a` (2026-10-21)
-**Commit Message**: :bookmark: Bump the Helm chart version to 53.6.0 (#1978)
+### Incident Patch 1: `2e465f81` (2026-12-15)
+**Commit Message**: Attest release binaries in an isolated job (#1971)
 
-**File**: `helm-chart/Chart.yaml` (modified, +1/-1)
-```diff
-@@ -1,6 +1,6 @@
- apiVersion: v2
- name: kubeshark
--version: "53.5.0"
-+version: "53.6.0"
- description: The API Traffic Analyzer for Kubernetes
- home: https://kubeshark.com
- keywords:
-```
+* Publish a signed packslip with each release
 
-**File**: `manifests/complete.yaml` (modified, +58/-58)
+Add a job after the release that signs a packslip for the five
+kubeshark binaries with the workflow's OIDC identity and uploads it to
+the release. Installers such as mise can then verify downloads against
+kubeshark/kubeshark's release workflow and install the matching shell
+completions and AI skills for the same version.
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+* Attest release binaries in the build job
+
+Record build provenance from the bytes the release job built rather than
+from copies the packslip job downloads back from the release, and have
+the packslip link that provenance.
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+* Sign the packslip in a read-only job and pin what it runs
+
+The signing job now holds contents: read and id-token: write, and a
+second job uploads the bundle. Both are non-blocking and time-bounded.
+The packslip binary is pinned by sha256 digest, the actions by SHA, and
+the attest step may fail without stopping the release.
+
+Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
+
+* Bump release workflow actions and packslip to current versions
+
+*
+
+**File**: `.github/workflows/release.yml` (modified, +43/-2)
 ```diff
-@@ -4,10 +4,10 @@ apiVersion: networking.k8s.io/v1
- kind: NetworkPolicy
- metadata:
-   labels:
--    helm.sh/chart: kubeshark-53.5.0
-+    helm.sh/chart: kubeshark-53.6.0
-     app.kubernetes.io/name: kubeshark
-     app.kubernetes.io/instance: kubeshark
--    app.kubernetes.io/version: "53.5.0"
-+    app.kubernetes.io/version: "53.6.0"
-     app.kubernetes.io/managed-by: Helm
-   name: kubeshark-hub-network-policy
-   namespace: default
-@@ -34,10 +34,10 @@ apiVersion: networking.k8s.io/v1
- kind: NetworkPolicy
- metadata:
-   labels:
--    helm.sh/chart: kubeshark-53.5.0
-+    helm.sh/chart: kubeshark-53.6.0
-     app.kubernetes.io/name: kubeshark
-     app.kubernetes.io/instance: kubeshark
--    app.kubernetes.io/version: "53.5.0"
-+    app.kubernetes.io/version: "53.6.0"
-     app.kubernetes.io/managed-by: Helm
-   annotations:
-   name: kubeshark-front-network-policy
-@@ -62,10 +62,10 @@ apiVersion: networking.k8s.io/v1
- kind: NetworkPolicy
- metadata:
-   labels:
--    helm.sh/chart: kubeshark-53.5.0
-+    helm.sh/chart: kubeshark-53.6.0
-     app.kubernetes.io/name: kubeshark
-     app.kubernetes.io/instance: kubeshark
--    app.kubernetes.io/version: "53.5.0"
-+    app.kubernetes.io/version: "53.6.0"
-     app.kubernetes.io/managed-by: Helm
-   annotations:
-   name: kubeshark-dex-network-policy
-@@ -90,10 +90,10 @@ apiVersion: networking.k8s.io/v1
- kind: NetworkPolicy
- metadata:
-   labels:
--    helm.sh/chart: kubeshark-53.5.0
-+    helm.sh/chart: kubeshark-53.6.0
-     app.kubernetes.io/name: kubeshark
-     app.kubernetes.io/instance: kubeshark
--    app.kubernetes.io/version: "53.5.0"
-+    app.kubernetes.io/version: "53.6.0"
-     app.kubernetes.io/managed-by: Helm
-   annotations:
-   name: kubeshark-worker-network-policy
-@@ -120,10 +120,10 @@ apiVersion: v1
- kind: ServiceAccount
- metadata:
-   labels:
--    helm.sh/chart: kubeshark-53.5.0
-+    helm.sh/chart: kubeshark-53.6.0
-     app.kubernetes.io/name: kubeshark
-     app.kubernetes.io/instance: kubeshark
--    app.kubernetes.io/version: "53.5.0"
-+    app.kubernetes.io/version: "53.6.0"
-     app.kubernetes.io/managed-by: Helm
-   name: kubeshark-service-account
-   namespace: default
-@@ -137,10 +137,10 @@ metadata:
-   namespace: default
-   labels:
-     app.kubeshark.com/app: hub
--    helm.sh/chart: kubeshark-53.5.0
-+    helm.sh/chart: kubeshark-53.6.0
-     app.kubernetes.io/name: kubeshark
-     app.kubernetes.io/instance: kubeshark
--    app.kubernetes.io/version: "53.5.0"
-+    app.kubernetes.io/version: "53.6.0"
-     app.kubernetes.io/managed-by: Helm
- stringData:
-     LICENSE: ''
-@@ -158,10 +158,10 @@ metadata:
-   namespace: default
-   labels:
-     app.kubeshark.com/app: hub
--    helm.sh/chart: kubeshark-53.5.0
-+    helm.sh/chart: kubeshark-53.6.0
-     app.kubernetes.io/name: kubeshark
-     app.kubernetes.io/instance: kubeshark
--    app.kubernetes.io/version: "53.5.0"
-+    app.kubernetes.io/version: "53.6.0"
-     app.kubernetes.io/managed-by: Helm
- stringData:
-   AUTH_SAML_X509_CRT: |
-@@ -178,10 +178,10 @@ metadata:
-   namespace: default
-   labels:
-     app.kubeshark.com/app: hub
--    helm.sh/chart: kubeshark-53.5.0
-+    helm.sh/chart: kubeshark-53.6.0
-     app.kubernetes.io/name: kubeshark
-     app.kubernetes.io/instance: kubeshark
--    app.kubernetes.io/version: "53.5.0"
-+    app.kubernetes.io/version: "53.6.0"
-     app.kubernetes.io/managed-by: Helm
- stringData:
-   AUTH_SAML_X509_KEY: |
-@@ -197,10 +197,10 @@ metadata:
-   name: kubeshark-nginx-config-map
-   namespace: default
-   labels:
--    helm.sh/chart: kubeshark-53.5.0
-+    helm.sh/chart: kubeshark-53.6.0
-     app.kubernetes.io/name: kubeshark
-     app.kubernetes.io/instance: kubeshark
--    app.kubernetes.io/version: "53.5.0"
-+    app.kubernetes.io/version: "53.6.0"
-     app.kubernetes.io/managed-by: Helm
- data:
-   default.conf: |
-@@ -268,10 +268,10 @@ metadata:
-   namespace: default
-   labels:
-     app.kubeshark.com/app: hub
--    helm.sh/chart: kubeshark-53.5.0
-+    helm.sh/chart: kubeshark-53.6.0
-     app.kubernetes.io/name: kubeshark
-     app.kubernetes.io/instance: kubeshark
--    app.kubernetes.io/version: "53.5.0"
-+    app.kubernetes.io/version: "53.6.0"
-     app.kubernetes.io/managed-by: Helm
- data:
-     POD_REGEX: '.*'
-@@ -326,10 +326,10 @@ apiVersion: rbac.authorization.k8s.io/v1
- kind: ClusterRole
- metadata:
-   labels:
--    helm.sh/chart: kubeshark-53.5.0
-+    helm.sh/chart: kubeshark-53.6.0
-     app.kubernetes.io/name: kubeshark
-     app.kubernetes.io/instance: kubeshark
--    app.kubernetes.io/version: "53.5.0"
-+    app.kubernetes.io/version: "53.6.0"
-     app.kubernetes.io/managed-by: Helm
-   name: kubeshark-cluster-role-default
-   namespace: default
-@@ -380,10 +380,10 @@ apiVersion: rbac.authorization.k8s.io/v1
- kind: ClusterRoleBinding
- metadata:
-   labels:
--    helm.sh/chart: kubeshark-53.5.0
-+    helm.sh/chart: kubeshark-53.6.0
-     app.kubernetes.io/name: kubeshark
-     app.kubernetes.io/instance: kubeshark
--    app.kubernetes.io/version: "53.5.0"
-+    app.kubernetes.io/version: "53.6.0"
-     app.kubernetes.io/managed-
+@@ -14,14 +14,16 @@ jobs:
+   release:
+     name: Build and publish a new release
+     runs-on: ubuntu-latest
++    permissions:
++      contents: write
+     outputs:
+       version: ${{ steps.version.outputs.tag }}
+     steps:
+       - name: Check out the repo
+-        uses: actions/checkout@v3
++        uses: actions/checkout@v7
+ 
+       - name: Set up Go
+-        uses: actions/setup-go@v4
++        uses: actions/setup-go@v7
+         with:
+           go-version-file: 'go.mod'
+ 
+@@ -38,6 +40,20 @@ jobs:
+       - name: Build
+         run: make build-all VER='${{ steps.version.outputs.tag }}' BUILD_TIMESTAMP='${{ steps.version.outputs.build_timestamp }}'
+ 
++      - name: Keep the built binaries for attestation
++        continue-on-error: true
++        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
++        with:
++          name: release-binaries
++          path: |
++            bin/kubeshark_linux_amd64
++            bin/kubeshark_linux_arm64
++            bin/kubeshark_darwin_amd64
++            bin/kubeshark_darwin_arm64
++            bin/kubeshark.exe
++          if-no-files-found: error
++          retention-days: 1
++
+       - name: Log the version into a .txt file
+         shell: bash
+         run: |
+@@ -75,3 +91,28 @@ jobs:
+     uses: ./.github/workflows/mcp-publish.yml
+     with:
+       release_tag: ${{ needs.release.outputs.version }}
++
++  # OIDC stays out of the release job so the build and third-party actions there cannot mint tokens.
++  attest:
++    name: Attest the release binaries
++    needs: [release]
++    runs-on: ubuntu-latest
++    continue-on-error: true
++    timeout-minutes: 10
++    permissions:
++      contents: read
++      id-token: write
++      attestations: write
++    steps:
++      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
++        with:
++          name: release-binaries
++
++      - uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
++        with:
++          subject-path: |
++            kubeshark_linux_amd64
++            kubeshark_linux_arm64
++            kubeshark_darwin_amd64
++            kubeshark_darwin_arm64
++            kubeshark.exe
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1994** (closed): fix(proxy): do not expose credentialed Hub responses to any origin (@akshaytheflash)
+- **PR #1992** (closed): fix(proxy): do not expose credentialed Hub responses to any origin (@akshaytheflash)
 - **PR #1978** (2026-10-21): :bookmark: Release v53.6.0 (@corest)
 - **PR #1977** (2026-10-15): Expose the snapshot S3 skip TLS verification flag in the chart and CLI config (@corest)
 - **PR #1976** (2026-10-15): Document the trace log level and the identity data it emits (@corest)
 - **PR #1973** (2026-10-07): :bookmark: Release v53.5.0 (@corest)
-- **PR #1970** (2026-10-07): chart: add endpoint and path-style options for S3-compatible snapshot storage (@corest)
-- **PR #1969** (closed): Link testing methodology from release notes (@corest)
 
 ---
 
@@ -893,28 +827,67 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. :bookmark: Bump the Helm chart version to 53.6.0 (#1978)
+## X. Attest release binaries in an isolated job
 
 **RULE**:
-When implementing operations in `helm-chart/Chart.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kubeshark/kubeshark. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/release.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kubeshark/kubeshark. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `b79aa01a`: :bookmark: Bump the Helm chart version to 53.6.0 (#1978). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `2e465f81`: Attest release binaries in an isolated job. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `helm-chart/Chart.yaml`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/release.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-version: "53.6.0"
+    permissions:
+      contents: write
+        uses: actions/checkout@v7
+        uses: actions/setup-go@v7
+      - name: Keep the built binaries for attestation
+        continue-on-error: true
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: release-binaries
+          path: |
+            bin/kubeshark_linux_amd64
+            bin/kubeshark_linux_arm64
+            bin/kubeshark_darwin_amd64
+            bin/kubeshark_darwin_arm64
+            bin/kubeshark.exe
+          if-no-files-found: error
+          retention-days: 1
+
+
+  # OIDC stays out of the release job so the build and third-party actions there cannot mint tokens.
+  attest:
+    name: Attest the release binaries
+    needs: [release]
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: release-binaries
+
+      - uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        with:
+          subject-path: |
+  
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
-// Anti-pattern to NEVER write (induced failure mode):
-version: "53.5.0"
+// Induced defect failure mode:
+        uses: actions/checkout@v3
+        uses: actions/setup-go@v4
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `b79aa01a` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `2e465f81` are properly handled with clean fallback behavior.

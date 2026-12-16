@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-16T08:52:47.750Z",
-  "total_verified_learnings": 9331,
+  "last_updated": "2026-12-16T09:14:00.384Z",
+  "total_verified_learnings": 9332,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 36578,
+  "total_items": 36597,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -267616,8 +267616,8 @@
       "slug": "etcd-io-etcd",
       "platform": "github",
       "source_url": "https://github.com/etcd-io/etcd",
-      "source_version": "7f541681",
-      "content_hash": "594ef6ea2da48662efb00781c1af2fb4809a64ac70015e32a979cc75defd322a",
+      "source_version": "4f5dfc55",
+      "content_hash": "e5d32d42dc140a7d126605fcef818a40d1b8d18bde84e9f2ca03a5a44954d4d0",
       "dossier_path": "07_PROJECT_LEARNING/etcd-io-etcd-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/etcd-io-etcd-learnings.md",
       "promoted_rules": [
@@ -267720,6 +267720,11 @@
           "number": 14098,
           "title": "Absolute Transport Deadline Propagation Across Multiplexed Peer Conduits",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14377,
+          "title": "Empirical Invariant Guard in serve.go",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -267727,7 +267732,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-15T03:54:08.066Z",
+      "verified_at": "2026-12-16T09:09:47.568Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -267755,10 +267760,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-etcd-io-etcd-content-information-intelligence-etcd-io-etcd-core-invariants.md",
       "title": "Content & Information Intelligence: etcd-io/etcd Core Invariants",
       "repository": "etcd-io/etcd",
-      "source_version": "f889d44f",
-      "content_hash": "24d15d678c3b13585d48b5fd463ea03d67c74d33dcf9e9a808d5047500504131",
+      "source_version": "4f5dfc55",
+      "content_hash": "f6fc2e7a8fcdc3fa8bc90bbcf893b420a8c7bd7bc368193857cd2b69a90e51df",
       "domain_letter": "I",
-      "persisted_at": "2026-12-13T23:47:26.207Z"
+      "persisted_at": "2026-12-16T09:09:48.485Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-etcd-io-etcd": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-etcd-io-etcd",
@@ -267767,10 +267772,10 @@
       "relative_path": "08_VERIFICATION/etcd-io-etcd-verification-protocol-empirical-defect-shield-for-etcd-io-etcd.md",
       "title": "Verification Protocol: Empirical Defect Shield for etcd-io/etcd",
       "repository": "etcd-io/etcd",
-      "source_version": "7f541681",
-      "content_hash": "f0678b0a39322572b4c8157e8dada5d183c80a166f128ab1fb97acd257294010",
+      "source_version": "4f5dfc55",
+      "content_hash": "72dba55972c07d02a39b19f3224ea5e7e7908369a682874cf6a1104887ee0c80",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T03:54:09.914Z"
+      "persisted_at": "2026-12-16T09:09:48.796Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-webai-official-twil-8b-learnings-core-invaria": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-webai-official-twil-8b-learnings-core-invaria",
@@ -267804,9 +267809,9 @@
       "title": "Content & Information Intelligence: etcd-io-etcd-learnings Core Invariants",
       "repository": "etcd-io-etcd-learnings",
       "source_version": "HEAD",
-      "content_hash": "74a124a25a0277e13f2baeb948f2f9bc454640218363dfc33c4cad51d6bb2c29",
+      "content_hash": "5187d0500271a94a8189ad258448ac1a67137ce2d710fb057a569e8a5c57dad2",
       "domain_letter": "I",
-      "persisted_at": "2026-12-13T23:47:39.947Z"
+      "persisted_at": "2026-12-16T09:14:00.106Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-etcd-io-etcd-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-etcd-io-etcd-learnings",
@@ -267816,9 +267821,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for etcd-io-etcd-learnings",
       "repository": "etcd-io-etcd-learnings",
       "source_version": "HEAD",
-      "content_hash": "2f3921fcb9667f059c6ccefd18b9ef01ae4ea1802f8398272758f9b983b01ed8",
+      "content_hash": "ce2a88a3e5e7879ca2de6e3032315d2ac41049915a23a8b10c41b422784f39a2",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T03:54:14.337Z"
+      "persisted_at": "2026-12-16T09:14:00.384Z"
     },
     "learn-github-metrolistgroup-metrolist": {
       "learning_id": "learn-github-metrolistgroup-metrolist",
@@ -296557,16 +296562,27 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/unsloth/flint-GGUF",
       "source_version": "hf-unsloth-flint-gguf",
-      "content_hash": "73fc04957bcbad12dbb3b71bab174acddf6fd5d74affb2b0f2ba99cb8a96f232",
+      "content_hash": "7aff75ba316560ccf19938f6e882609e2d346c41d2dc757827ddaa2ed05bff28",
       "dossier_path": "07_PROJECT_LEARNING/hf-unsloth-flint-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-unsloth-flint-gguf-learnings.md",
-      "promoted_rules": [],
+      "promoted_rules": [
+        {
+          "number": 14378,
+          "title": "Invariant Bit-Width Partitioning in Sparse MoE Quantization",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14379,
+          "title": "State-Machine Guard for Asynchronous Agent Stream Reasoning Delimiters",
+          "status": "PROMOTED_AND_VERIFIED"
+        }
+      ],
       "status": "VERIFIED_LEARNING",
       "verification_status": "VERIFIED_LEARNING",
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-08T05:57:41.846Z",
+      "verified_at": "2026-12-16T09:13:50.736Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -512159,6 +512175,263 @@
       "content_hash": "877e0a7c16d012471bae4f34e1296e37673f3ea828d910da7d3f228af8361a1e",
       "domain_letter": "K",
       "persisted_at": "2026-12-16T08:52:01.766Z"
+    },
+    "learn-github-kubeshark-kubeshark": {
+      "learning_id": "learn-github-kubeshark-kubeshark",
+      "category": "HARVESTED_INTELLIGENCE_DOSSIER",
+      "source": "kubeshark/kubeshark",
+      "repository": "kubeshark/kubeshark",
+      "slug": "kubeshark-kubeshark",
+      "platform": "github",
+      "source_url": "https://github.com/kubeshark/kubeshark",
+      "source_version": "2e465f81",
+      "content_hash": "2ce966191122bafd6057a3d0390412c1ea9bd06e547c6172b13189bbd5ae385b",
+      "dossier_path": "07_PROJECT_LEARNING/kubeshark-kubeshark-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/kubeshark-kubeshark-learnings.md",
+      "promoted_rules": [
+        {
+          "number": 14376,
+          "title": "Attest release binaries in an isolated job",
+          "status": "PROMOTED_AND_VERIFIED"
+        }
+      ],
+      "status": "VERIFIED_LEARNING",
+      "verification_status": "VERIFIED_LEARNING",
+      "brain_readback": true,
+      "historical_duplicate_count": 1,
+      "historical_learning_ids": [],
+      "verified_at": "2026-12-16T09:09:42.277Z",
+      "verification_barriers": {
+        "storage_written": true,
+        "read_back_verified": true,
+        "content_hash_verified": true,
+        "rules_verified": true,
+        "index_read_back_verified": true
+      }
+    },
+    "rule-14376": {
+      "learning_id": "rule-14376",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14376,
+      "title": "Attest release binaries in an isolated job",
+      "source_url": "https://github.com/kubeshark/kubeshark",
+      "source_version": "2e465f81",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-16T09:09:42.277Z"
+    },
+    "candidate_directive-attest-release-binaries-in-an-isolated-job": {
+      "item_id": "candidate_directive-attest-release-binaries-in-an-isolated-job",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-YHA2-attest-release-binaries-in-an-isolated-job.md",
+      "title": "Attest release binaries in an isolated job",
+      "repository": "kubeshark-kubeshark-learnings",
+      "source_version": "HEAD",
+      "content_hash": "e385b3e85c92283a506d50b3b08001b851ffbc01e2cee73291571b2f391b4f76",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-16T09:13:58.011Z"
+    },
+    "domain_intelligence-architecture-intelligence-kubeshark-kubeshark-core-invariants": {
+      "item_id": "domain_intelligence-architecture-intelligence-kubeshark-kubeshark-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-kubeshark-kubeshark-architecture-intelligence-kubeshark-kubeshark-core-invariant.md",
+      "title": "Architecture Intelligence: kubeshark/kubeshark Core Invariants",
+      "repository": "kubeshark/kubeshark",
+      "source_version": "2e465f81",
+      "content_hash": "c348cc97ce913bbb8d5783562d4ed1b28455a78206dc04f497364d9d0437b234",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-16T09:09:43.286Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-kubeshark-kubeshark": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-kubeshark-kubeshark",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/kubeshark-kubeshark-verification-protocol-empirical-defect-shield-for-kubeshark-.md",
+      "title": "Verification Protocol: Empirical Defect Shield for kubeshark/kubeshark",
+      "repository": "kubeshark/kubeshark",
+      "source_version": "2e465f81",
+      "content_hash": "d094983ea69b6f5dbe67f999464655128850e120d555f3c6ea55407748d5d084",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-16T09:09:43.633Z"
+    },
+    "rule-14377": {
+      "learning_id": "rule-14377",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14377,
+      "title": "Empirical Invariant Guard in serve.go",
+      "source_url": "https://github.com/etcd-io/etcd",
+      "source_version": "4f5dfc55",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-16T09:09:47.568Z"
+    },
+    "candidate_directive-empirical-invariant-guard-in-serve-go": {
+      "item_id": "candidate_directive-empirical-invariant-guard-in-serve-go",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-YINZ-empirical-invariant-guard-in-serve-go.md",
+      "title": "Empirical Invariant Guard in serve.go",
+      "repository": "etcd-io-etcd-learnings",
+      "source_version": "HEAD",
+      "content_hash": "643f9fb0ded0c2c316f8d78701e2f1f95b4786660c6521ce0e28ce6bb98be5b0",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-16T09:13:59.808Z"
+    },
+    "rule-14378": {
+      "learning_id": "rule-14378",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14378,
+      "title": "Invariant Bit-Width Partitioning in Sparse MoE Quantization",
+      "source_url": "https://huggingface.co/unsloth/flint-GGUF",
+      "source_version": "hf-unsloth-flint-gguf",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-16T09:13:50.736Z"
+    },
+    "rule-14379": {
+      "learning_id": "rule-14379",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14379,
+      "title": "State-Machine Guard for Asynchronous Agent Stream Reasoning Delimiters",
+      "source_url": "https://huggingface.co/unsloth/flint-GGUF",
+      "source_version": "hf-unsloth-flint-gguf",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-16T09:13:50.736Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-unsloth-flint-gguf-core-invariants": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-unsloth-flint-gguf-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-unsloth-flint-gguf-technical-construction-intelligence-unsloth-flint-gguf-cor.md",
+      "title": "Technical Construction Intelligence: unsloth/flint-GGUF Core Invariants",
+      "repository": "unsloth/flint-GGUF",
+      "source_version": "hf-unsloth-flint-gguf",
+      "content_hash": "fbc5a06dea9746d82a4b55d0a161690189b3880381e489c5a543b220327437b8",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-16T09:13:51.702Z"
+    },
+    "agent_contract-agent-contract-unsloth-flint-gguf-autonomous-specialist-persona": {
+      "item_id": "agent_contract-agent-contract-unsloth-flint-gguf-autonomous-specialist-persona",
+      "artifact_type": "agent_contract",
+      "target_folder": "02_AGENT_INTELLIGENCE",
+      "relative_path": "02_AGENT_INTELLIGENCE/hf-unsloth-flint-gguf-agent-contract-unsloth-flint-gguf-autonomous-specialist-pe.md",
+      "title": "Agent Contract: unsloth/flint-GGUF Autonomous Specialist Persona",
+      "repository": "unsloth/flint-GGUF",
+      "source_version": "hf-unsloth-flint-gguf",
+      "content_hash": "746d5e70f7abc75b1d781150574caffb872e45e0ca16383b32690d5aa45d3663",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-16T09:13:52.034Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-unsloth-flint-gguf": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-unsloth-flint-gguf",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/hf-unsloth-flint-gguf-verification-protocol-empirical-defect-shield-for-unsloth-.md",
+      "title": "Verification Protocol: Empirical Defect Shield for unsloth/flint-GGUF",
+      "repository": "unsloth/flint-GGUF",
+      "source_version": "hf-unsloth-flint-gguf",
+      "content_hash": "0f3b94527bc1f7a63918972b56d2784245cb3c54e197f42ef95bba853f867b12",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-16T09:13:52.278Z"
+    },
+    "candidate_directive-invariant-bit-width-partitioning-in-sparse-moe-quantization": {
+      "item_id": "candidate_directive-invariant-bit-width-partitioning-in-sparse-moe-quantization",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-YFO3-invariant-bit-width-partitioning-in-sparse-moe-quantization.md",
+      "title": "Invariant Bit-Width Partitioning in Sparse MoE Quantization",
+      "repository": "hf-unsloth-flint-gguf-learnings",
+      "source_version": "HEAD",
+      "content_hash": "506dac84d4732fe497477ca44a14cd9537006deb0bcc15cc77e57309a957b94e",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-16T09:13:55.924Z"
+    },
+    "candidate_directive-state-machine-guard-for-asynchronous-agent-stream-reasoning-delimiters": {
+      "item_id": "candidate_directive-state-machine-guard-for-asynchronous-agent-stream-reasoning-delimiters",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-YFO3-state-machine-guard-for-asynchronous-agent-stream-reasoning-delimiters.md",
+      "title": "State-Machine Guard for Asynchronous Agent Stream Reasoning Delimiters",
+      "repository": "hf-unsloth-flint-gguf-learnings",
+      "source_version": "HEAD",
+      "content_hash": "e67ab070013d64d3a293f75c1dcb7399dc765db62e6b387688c465f1d304e2a7",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-16T09:13:56.224Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-hf-unsloth-flint-gguf-learnings-core-invaria": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-hf-unsloth-flint-gguf-learnings-core-invaria",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-unsloth-flint-gguf-learnings-technical-construction-intelligence-hf-unsloth-f.md",
+      "title": "Technical Construction Intelligence: hf-unsloth-flint-gguf-learnings Core Invariants",
+      "repository": "hf-unsloth-flint-gguf-learnings",
+      "source_version": "HEAD",
+      "content_hash": "3cec34cedf930389162f9f0209d17d7c472c4ebf377b4ea9afd76bde9f832758",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-16T09:13:56.541Z"
+    },
+    "agent_contract-agent-contract-hf-unsloth-flint-gguf-learnings-autonomous-specialist-persona": {
+      "item_id": "agent_contract-agent-contract-hf-unsloth-flint-gguf-learnings-autonomous-specialist-persona",
+      "artifact_type": "agent_contract",
+      "target_folder": "02_AGENT_INTELLIGENCE",
+      "relative_path": "02_AGENT_INTELLIGENCE/hf-unsloth-flint-gguf-learnings-agent-contract-hf-unsloth-flint-gguf-learnings-a.md",
+      "title": "Agent Contract: hf-unsloth-flint-gguf-learnings Autonomous Specialist Persona",
+      "repository": "hf-unsloth-flint-gguf-learnings",
+      "source_version": "HEAD",
+      "content_hash": "28a7dfda3f788852a823640673cbf0dd6ed8ef77a10bc4cbf0b4bdd72c305410",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-16T09:13:56.813Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-hf-unsloth-flint-gguf-learning": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-hf-unsloth-flint-gguf-learning",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/hf-unsloth-flint-gguf-learnings-verification-protocol-empirical-defect-shield-fo.md",
+      "title": "Verification Protocol: Empirical Defect Shield for hf-unsloth-flint-gguf-learnings",
+      "repository": "hf-unsloth-flint-gguf-learnings",
+      "source_version": "HEAD",
+      "content_hash": "05a05ab343dd6c79b56f767cc02b93cae0e9fadd0dcce6a2f60b0e2e68d72ccb",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-16T09:13:57.055Z"
+    },
+    "domain_intelligence-architecture-intelligence-kubeshark-kubeshark-learnings-core-invariants": {
+      "item_id": "domain_intelligence-architecture-intelligence-kubeshark-kubeshark-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-kubeshark-kubeshark-learnings-architecture-intelligence-kubeshark-kubeshark-lear.md",
+      "title": "Architecture Intelligence: kubeshark-kubeshark-learnings Core Invariants",
+      "repository": "kubeshark-kubeshark-learnings",
+      "source_version": "HEAD",
+      "content_hash": "8535b19968abfa9a941fa538242641d56fb97f2e20ca081488bc06d1bfaeddd4",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-16T09:13:58.301Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-kubeshark-kubeshark-learnings": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-kubeshark-kubeshark-learnings",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/kubeshark-kubeshark-learnings-verification-protocol-empirical-defect-shield-for-.md",
+      "title": "Verification Protocol: Empirical Defect Shield for kubeshark-kubeshark-learnings",
+      "repository": "kubeshark-kubeshark-learnings",
+      "source_version": "HEAD",
+      "content_hash": "5085753f5ec63d0e502971299ca9687a939fdf7cb7c0df6fe6e95275592dba6f",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-16T09:13:58.581Z"
     }
   },
   "ai-builder-brain": {

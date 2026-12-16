@@ -21,8 +21,8 @@
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-16T07:58:29.376Z",
-    "lastVerified": "2026-12-16T07:58:29.376Z",
+    "lastChecked": "2026-12-16T09:09:45.403Z",
+    "lastVerified": "2026-12-16T09:09:45.403Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-16T08:51:20.559Z",
-    "lastVerified": "2026-12-16T08:51:20.559Z",
+    "lastChecked": "2026-12-16T09:13:55.330Z",
+    "lastVerified": "2026-12-16T09:13:55.330Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -1247,9 +1247,9 @@
   "ajeetdsouza-zoxide": {
     "name": "zoxide",
     "officialUrl": "https://github.com/ajeetdsouza/zoxide",
-    "lastChecked": "2026-12-14T21:08:18.603Z",
+    "lastChecked": "2026-12-16T09:09:30.234Z",
     "revisionIdentifier": "155acd3c",
-    "lastVerified": "2026-12-14T21:08:18.603Z"
+    "lastVerified": "2026-12-16T09:09:30.234Z"
   },
   "hf-contrastive-lm-clm-v0.1-8b": {
     "name": "Contrastive-LM/CLM-v0.1-8B",
@@ -2339,9 +2339,9 @@
   "rosenpass-rosenpass": {
     "name": "rosenpass",
     "officialUrl": "https://github.com/rosenpass/rosenpass",
-    "lastChecked": "2026-12-16T02:42:37.869Z",
+    "lastChecked": "2026-12-16T09:09:40.231Z",
     "revisionIdentifier": "e8356f65",
-    "lastVerified": "2026-12-16T02:42:37.869Z"
+    "lastVerified": "2026-12-16T09:09:40.231Z"
   },
   "volcengine-minecontext": {
     "name": "MineContext",
@@ -5105,13 +5105,13 @@
     "officialUrl": "https://github.com/etcd-io/etcd",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-15T03:49:37.108Z",
-    "lastVerified": "2026-12-15T03:49:37.108Z",
+    "lastChecked": "2026-12-16T09:09:46.332Z",
+    "lastVerified": "2026-12-16T09:09:46.332Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-etcd-io-etcd",
-    "contentHash": "594ef6ea2da48662efb00781c1af2fb4809a64ac70015e32a979cc75defd322a",
-    "promotedRulesCount": 3,
+    "contentHash": "e5d32d42dc140a7d126605fcef818a40d1b8d18bde84e9f2ca03a5a44954d4d0",
+    "promotedRulesCount": 1,
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
@@ -6408,11 +6408,21 @@
     "lastVerified": "2026-12-14T04:12:24.752Z"
   },
   "kubeshark-kubeshark": {
-    "name": "kubeshark",
+    "name": "kubeshark/kubeshark",
     "officialUrl": "https://github.com/kubeshark/kubeshark",
-    "lastChecked": "2026-12-15T06:11:21.382Z",
-    "revisionIdentifier": "b79aa01a",
-    "lastVerified": "2026-12-15T06:11:21.382Z"
+    "sourceType": "github",
+    "technology": "Go",
+    "lastChecked": "2026-12-16T09:09:40.910Z",
+    "lastVerified": "2026-12-16T09:09:40.910Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-kubeshark-kubeshark",
+    "contentHash": "2ce966191122bafd6057a3d0390412c1ea9bd06e547c6172b13189bbd5ae385b",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "postgresml-postgresml": {
     "name": "postgresml",
@@ -12277,5 +12287,29 @@
     "lastChecked": "2026-12-16T08:48:49.377Z",
     "revisionIdentifier": "36b27267",
     "lastVerified": "2026-12-16T08:48:49.377Z"
+  },
+  "hf-unsloth-flint-gguf": {
+    "name": "unsloth/flint-GGUF",
+    "officialUrl": "https://huggingface.co/unsloth/flint-GGUF",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-16T09:09:32.764Z",
+    "lastVerified": "2026-12-16T09:09:32.764Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-unsloth-flint-gguf",
+    "contentHash": "7aff75ba316560ccf19938f6e882609e2d346c41d2dc757827ddaa2ed05bff28",
+    "promotedRulesCount": 2,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "jonnyoo-glance": {
+    "name": "glance",
+    "officialUrl": "https://github.com/jonnyoo/glance",
+    "lastChecked": "2026-12-16T09:09:35.257Z",
+    "revisionIdentifier": "2e85c532",
+    "lastVerified": "2026-12-16T09:09:35.257Z"
   }
 }

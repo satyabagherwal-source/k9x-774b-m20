@@ -19403,3 +19403,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-comfy-org-z-image-turbo` | `https://huggingface.co/Comfy-Org/Z-Image-Turbo` | `hf-comfy-o` | Multi-dimensional audit evidence | 2026-12-16T08:51:15.836Z |
 | `learn-dom-h-69af0801` | `project://hmbown-codewhale` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hmbown-codewhale-learnings.md` | 2026-12-16T08:51:55.135Z |
 | `learn-dom-h-1475d0fd` | `project://open-policy-agent-opa` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/open-policy-agent-opa-learnings.md` | 2026-12-16T08:52:45.333Z |
+| `learn-github-kubeshark-kubeshark` | `https://github.com/kubeshark/kubeshark` | `2e465f81` | Multi-dimensional audit evidence | 2026-12-16T09:09:42.644Z |
+| `learn-github-etcd-io-etcd` | `https://github.com/etcd-io/etcd` | `4f5dfc55` | Multi-dimensional audit evidence | 2026-12-16T09:09:47.895Z |
+| `learn-huggingface-unsloth-flint-gguf` | `https://huggingface.co/unsloth/flint-GGUF` | `hf-unsloth` | Multi-dimensional audit evidence | 2026-12-16T09:13:51.081Z |

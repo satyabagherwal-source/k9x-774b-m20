@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-16T08:52:46.938Z",
+  "last_updated": "2026-12-16T09:13:59.808Z",
   "directives": [
     {
       "id": "CD-001",
@@ -155744,6 +155744,57 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-16",
       "domain_letter": "F"
+    },
+    {
+      "id": "CD-YHA2",
+      "directive_title": "Attest release binaries in an isolated job",
+      "source_repo": "kubeshark-kubeshark-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-YHA2-attest-release-binaries-in-an-isolated-job.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-16",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-YINZ",
+      "directive_title": "Empirical Invariant Guard in serve.go",
+      "source_repo": "etcd-io-etcd-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-YINZ-empirical-invariant-guard-in-serve-go.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-16",
+      "domain_letter": "D"
+    },
+    {
+      "id": "CD-YFO3",
+      "directive_title": "State-Machine Guard for Asynchronous Agent Stream Reasoning Delimiters",
+      "source_repo": "hf-unsloth-flint-gguf-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-YFO3-state-machine-guard-for-asynchronous-agent-stream-reasoning-delimiters.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-16",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-9E2C8C",
+      "directive_title": "Attest release binaries in an isolated job",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "kubeshark-kubeshark",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-9E2C8C-attest-release-binaries-in-an-isolated-j.md",
+      "staged_date": "2026-12-16"
+    },
+    {
+      "id": "CD-REV-6DE5FD",
+      "directive_title": "Empirical Invariant Guard in serve.go",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "etcd-io-etcd",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-6DE5FD-empirical-invariant-guard-in-serve-go.md",
+      "staged_date": "2026-12-16"
     }
   ]
 }

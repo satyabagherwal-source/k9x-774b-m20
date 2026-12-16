@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261214-DSF6",
-    "timestamp": "2026-12-14T06:34:34.146Z",
-    "repository": "autotrust/GLM5.3-Flash-E224-DGX-Spark",
-    "learningId": "learn-huggingface-autotrust-glm5-3-flash-e224-dgx-spark",
-    "contentHash": "a20548a02f4804c463ac454f06d48dc495b45141ba3e729612aa1fbdde1eaee4",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261214-DYD3",
-    "timestamp": "2026-12-14T06:34:41.847Z",
-    "repository": "joreilly/PeopleInSpace",
-    "learningId": "learn-github-joreilly-peopleinspace",
-    "contentHash": "33b55723bb632a3d92810fd94b71735cef434a3577e968e4ead2f55a57d723d1",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261214-E1U3",
-    "timestamp": "2026-12-14T06:34:46.347Z",
-    "repository": "trufflesecurity/trufflehog",
-    "learningId": "learn-github-trufflesecurity-trufflehog",
-    "contentHash": "069b5366af64e10c14eeb0736cba18cb87cb866b59136494b88eb44e2499adf0",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261214-E459",
     "timestamp": "2026-12-14T06:34:49.341Z",
     "repository": "volcengine/OpenViking",
@@ -7490,6 +7445,51 @@
     "repository": "Comfy-Org/Z-Image-Turbo",
     "learningId": "learn-huggingface-comfy-org-z-image-turbo",
     "contentHash": "c07bc0163e3a3f4f13865526472905043c959a43b55e930db429c85e393b36f8",
+    "status": "VERIFIED",
+    "promotedRulesCount": 2,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261216-T08E",
+    "timestamp": "2026-12-16T09:09:42.638Z",
+    "repository": "kubeshark/kubeshark",
+    "learningId": "learn-github-kubeshark-kubeshark",
+    "contentHash": "2ce966191122bafd6057a3d0390412c1ea9bd06e547c6172b13189bbd5ae385b",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261216-T4AA",
+    "timestamp": "2026-12-16T09:09:47.890Z",
+    "repository": "etcd-io/etcd",
+    "learningId": "learn-github-etcd-io-etcd",
+    "contentHash": "e5d32d42dc140a7d126605fcef818a40d1b8d18bde84e9f2ca03a5a44954d4d0",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261216-YBXF",
+    "timestamp": "2026-12-16T09:13:51.075Z",
+    "repository": "unsloth/flint-GGUF",
+    "learningId": "learn-huggingface-unsloth-flint-gguf",
+    "contentHash": "7aff75ba316560ccf19938f6e882609e2d346c41d2dc757827ddaa2ed05bff28",
     "status": "VERIFIED",
     "promotedRulesCount": 2,
     "barriers": {

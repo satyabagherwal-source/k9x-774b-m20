@@ -4773,10 +4773,10 @@
     "repository": "etcd-io/etcd",
     "platform": "github",
     "sourceUrl": "https://github.com/etcd-io/etcd",
-    "sourceVersion": "7f541681",
+    "sourceVersion": "4f5dfc55",
     "license": "Apache-2.0",
-    "contentHash": "594ef6ea2da48662efb00781c1af2fb4809a64ac70015e32a979cc75defd322a",
-    "lastHarvestedAt": "2026-12-15T03:54:08.416Z",
+    "contentHash": "e5d32d42dc140a7d126605fcef818a40d1b8d18bde84e9f2ca03a5a44954d4d0",
+    "lastHarvestedAt": "2026-12-16T09:09:47.895Z",
     "learningId": "learn-github-etcd-io-etcd"
   },
   "wasm-bindgen-wasm-pack": {
@@ -6163,10 +6163,10 @@
     "repository": "kubeshark/kubeshark",
     "platform": "github",
     "sourceUrl": "https://github.com/kubeshark/kubeshark",
-    "sourceVersion": "b79aa01a",
+    "sourceVersion": "2e465f81",
     "license": "Apache-2.0",
-    "contentHash": "4b914d679a06e192a8bdae16aacfc02558f1e79709bc3a1b9994b030e1dea932",
-    "lastHarvestedAt": "2026-10-21T19:12:19.873Z",
+    "contentHash": "2ce966191122bafd6057a3d0390412c1ea9bd06e547c6172b13189bbd5ae385b",
+    "lastHarvestedAt": "2026-12-16T09:09:42.644Z",
     "learningId": "learn-github-kubeshark-kubeshark"
   },
   "duckdb-duckdb": {
@@ -10555,8 +10555,8 @@
     "sourceUrl": "https://huggingface.co/unsloth/flint-GGUF",
     "sourceVersion": "hf-unsloth-flint-gguf",
     "license": "Open-Source",
-    "contentHash": "73fc04957bcbad12dbb3b71bab174acddf6fd5d74affb2b0f2ba99cb8a96f232",
-    "lastHarvestedAt": "2026-12-08T05:57:42.245Z",
+    "contentHash": "7aff75ba316560ccf19938f6e882609e2d346c41d2dc757827ddaa2ed05bff28",
+    "lastHarvestedAt": "2026-12-16T09:13:51.081Z",
     "learningId": "learn-huggingface-unsloth-flint-gguf"
   },
   "gauthierpiarrette-highball": {

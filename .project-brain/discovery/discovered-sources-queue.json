@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-16T08:52:45.521Z",
+  "updated_at": "2026-12-16T09:13:59.393Z",
   "stats": {
-    "total_discovered": 19226,
-    "approved_pending_harvest": 18286,
+    "total_discovered": 19229,
+    "approved_pending_harvest": 18288,
     "harvested_count": 0,
-    "rejected_count": 940,
+    "rejected_count": 941,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 18243,
+      "COMMUNITY_AND_EXPERT": 18246,
       "OFFICIAL_DOCUMENTATION": 560,
       "STANDARDS_AND_SPECIFICATIONS": 238,
       "ENGINEERING_BLOGS": 11,
@@ -416422,6 +416422,65 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/open-policy-agent-opa-learnings.md",
         "fileName": "open-policy-agent-opa-learnings.md"
+      }
+    },
+    "SRC-6AF6109A2666": {
+      "id": "SRC-6AF6109A2666",
+      "url": "https://github.com/kubeshark/kubeshark",
+      "title": "https://github.com/kubeshark/kubeshark",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-16T09:13:57.434Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kubeshark-kubeshark-learnings.md",
+        "fileName": "kubeshark-kubeshark-learnings.md"
+      }
+    },
+    "SRC-21A14A7F0A63": {
+      "id": "SRC-21A14A7F0A63",
+      "url": "http://golang.org/pkg/archive/zip",
+      "title": "http://golang.org/pkg/archive/zip",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-16T09:13:57.594Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kubeshark-kubeshark-learnings.md",
+        "fileName": "kubeshark-kubeshark-learnings.md"
+      }
+    },
+    "SRC-6E2D17E6BA26": {
+      "id": "SRC-6E2D17E6BA26",
+      "url": "https://grpc-ecosystem.github.io/grpc-gateway/docs/mapping/customizing_your_gateway",
+      "title": "https://grpc-ecosystem.github.io/grpc-gateway/docs/mapping/customizing_your_gateway",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-16T09:13:59.392Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/etcd-io-etcd-learnings.md",
+        "fileName": "etcd-io-etcd-learnings.md"
       }
     }
   }

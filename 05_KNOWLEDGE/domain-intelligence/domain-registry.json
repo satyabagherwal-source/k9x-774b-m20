@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-16T08:52:47.331Z",
-  "total_records": 4191,
+  "last_updated": "2026-12-16T09:14:00.106Z",
+  "total_records": 4195,
   "domains": {
     "A": {
       "total": 45,
@@ -1715,7 +1715,7 @@
       ]
     },
     "G": {
-      "total": 653,
+      "total": 655,
       "record_ids": [
         "DOM-G-D1C40B63",
         "domain_intelligence-architecture-intelligence-zulip-zulip-learnings-core-invariants",
@@ -2369,11 +2369,13 @@
         "domain_intelligence-architecture-intelligence-gee1k-upic-core-invariants",
         "domain_intelligence-architecture-intelligence-gee1k-upic-learnings-core-invariants",
         "domain_intelligence-architecture-intelligence-internscience-sage-a1-5-core-invariants",
-        "domain_intelligence-architecture-intelligence-hf-internscience-sage-a1-5-learnings-core-invariants"
+        "domain_intelligence-architecture-intelligence-hf-internscience-sage-a1-5-learnings-core-invariants",
+        "domain_intelligence-architecture-intelligence-kubeshark-kubeshark-core-invariants",
+        "domain_intelligence-architecture-intelligence-kubeshark-kubeshark-learnings-core-invariants"
       ]
     },
     "H": {
-      "total": 1115,
+      "total": 1117,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -3489,7 +3491,9 @@
         "domain_intelligence-technical-construction-intelligence-comfy-org-z-image-turbo-core-invariants",
         "DOM-H-69AF0801",
         "domain_intelligence-technical-construction-intelligence-hf-comfy-org-z-image-turbo-learnings-core-in",
-        "DOM-H-1475D0FD"
+        "DOM-H-1475D0FD",
+        "domain_intelligence-technical-construction-intelligence-unsloth-flint-gguf-core-invariants",
+        "domain_intelligence-technical-construction-intelligence-hf-unsloth-flint-gguf-learnings-core-invaria"
       ]
     },
     "I": {
@@ -24825,8 +24829,8 @@
       "title": "Content & Information Intelligence: etcd-io/etcd Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-etcd-io-etcd-content-information-intelligence-etcd-io-etcd-core-invariants.md",
       "repository": "etcd-io/etcd",
-      "content_hash": "24d15d678c3b13585d48b5fd463ea03d67c74d33dcf9e9a808d5047500504131",
-      "created_at": "2026-12-13T23:47:26.207Z"
+      "content_hash": "f6fc2e7a8fcdc3fa8bc90bbcf893b420a8c7bd7bc368193857cd2b69a90e51df",
+      "created_at": "2026-12-16T09:09:48.485Z"
     },
     "DOM-D-CB5F7DEE": {
       "record_id": "DOM-D-CB5F7DEE",
@@ -24927,8 +24931,8 @@
       "title": "Content & Information Intelligence: etcd-io-etcd-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-etcd-io-etcd-learnings-content-information-intelligence-etcd-io-etcd-learnings-c.md",
       "repository": "etcd-io-etcd-learnings",
-      "content_hash": "74a124a25a0277e13f2baeb948f2f9bc454640218363dfc33c4cad51d6bb2c29",
-      "created_at": "2026-12-13T23:47:39.947Z"
+      "content_hash": "5187d0500271a94a8189ad258448ac1a67137ce2d710fb057a569e8a5c57dad2",
+      "created_at": "2026-12-16T09:14:00.106Z"
     },
     "domain_intelligence-architecture-intelligence-metrolistgroup-metrolist-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-metrolistgroup-metrolist-core-invariants",
@@ -74684,6 +74688,42 @@
       "confidence": 1,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-16T08:52:45.261Z"
+    },
+    "domain_intelligence-architecture-intelligence-kubeshark-kubeshark-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-kubeshark-kubeshark-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: kubeshark/kubeshark Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-kubeshark-kubeshark-architecture-intelligence-kubeshark-kubeshark-core-invariant.md",
+      "repository": "kubeshark/kubeshark",
+      "content_hash": "c348cc97ce913bbb8d5783562d4ed1b28455a78206dc04f497364d9d0437b234",
+      "created_at": "2026-12-16T09:09:43.286Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-unsloth-flint-gguf-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-unsloth-flint-gguf-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: unsloth/flint-GGUF Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-unsloth-flint-gguf-technical-construction-intelligence-unsloth-flint-gguf-cor.md",
+      "repository": "unsloth/flint-GGUF",
+      "content_hash": "fbc5a06dea9746d82a4b55d0a161690189b3880381e489c5a543b220327437b8",
+      "created_at": "2026-12-16T09:13:51.702Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-hf-unsloth-flint-gguf-learnings-core-invaria": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-hf-unsloth-flint-gguf-learnings-core-invaria",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: hf-unsloth-flint-gguf-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-unsloth-flint-gguf-learnings-technical-construction-intelligence-hf-unsloth-f.md",
+      "repository": "hf-unsloth-flint-gguf-learnings",
+      "content_hash": "3cec34cedf930389162f9f0209d17d7c472c4ebf377b4ea9afd76bde9f832758",
+      "created_at": "2026-12-16T09:13:56.541Z"
+    },
+    "domain_intelligence-architecture-intelligence-kubeshark-kubeshark-learnings-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-kubeshark-kubeshark-learnings-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: kubeshark-kubeshark-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-kubeshark-kubeshark-learnings-architecture-intelligence-kubeshark-kubeshark-lear.md",
+      "repository": "kubeshark-kubeshark-learnings",
+      "content_hash": "8535b19968abfa9a941fa538242641d56fb97f2e20ca081488bc06d1bfaeddd4",
+      "created_at": "2026-12-16T09:13:58.301Z"
     }
   }
 }
