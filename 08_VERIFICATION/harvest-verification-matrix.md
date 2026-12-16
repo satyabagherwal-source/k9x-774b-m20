@@ -19415,3 +19415,9 @@
 | `CYCLE-20261216-0J0G` | `2026-12-16T12:03:31.264Z` | `gravitl/netmaker` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14409` | Yes (`e7a51297...`) |
 | `CYCLE-20261216-1IKG` | `2026-12-16T12:04:17.344Z` | `HuggingFaceBio/Carbon-X` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14410, Rule 14411, Rule 14412` | Yes (`632f562b...`) |
 | `CYCLE-2026-12-16-PROJ-EVOLVE` | `2026-12-16T12:05:01.296Z` | `hf-huggingfacebio-carbon-x` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-08E68D28` [Domain H] | Yes (`9ec43477...`) |
+| `CYCLE-20261216-O9DO` | `2026-12-16T12:21:58.524Z` | `fallow-rs/fallow` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14413` | Yes (`2d42dde1...`) |
+| `CYCLE-20261216-OD7C` | `2026-12-16T12:22:03.480Z` | `laurent22/joplin` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14414` | Yes (`b96f08f3...`) |
+| `CYCLE-20261216-OETU` | `2026-12-16T12:22:05.586Z` | `dosco/deeporg` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/dosco-deeporg-learnings.md` | Yes (`038ecdcb...`) |
+| `CYCLE-20261216-OKEQ` | `2026-12-16T12:22:12.818Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule EXISTING` | Yes (`a331cbcd...`) |
+| `CYCLE-20261216-T5HJ` | `2026-12-16T12:25:46.759Z` | `Nanbeige/Nanbeige4.3-33B` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14415, Rule 14416, Rule 14417` | Yes (`715a59f7...`) |
+| `CYCLE-2026-12-16-PROJ-EVOLVE` | `2026-12-16T12:26:23.029Z` | `hf-nanbeige-nanbeige4.3-33b` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-58B76FB0` [Domain H] | Yes (`21137d5c...`) |

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-13T12:09:22.597Z",
+  "timestamp": "2026-12-16T12:25:53.320Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-fallow-rs-fallow-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [fallow-rs-fallow-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-13T12:09:22.597Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-16T12:25:53.320Z`  
 > **Learning ID**: `LEARN-EVO-fallow-rs-fallow-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/fallow-rs-fallow-learnings.md`  
 > **Source**: github ([https://github.com/fallow-rs/fallow](https://github.com/fallow-rs/fallow))  
-> **Source Version**: `a0576825`  
+> **Source Version**: `c801d2d1`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-13T12:09:03.211Z  
+> **Timestamp**: 2026-12-16T12:21:56.862Z  
 > **Learning ID**: `learn-github-fallow-rs-fallow`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/fallow-rs-fallow-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/fallow-rs/fallow](https://github.com/fallow-rs/fallow))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-13T12:09:03.201Z  
+> **Harvest Timestamp**: 2026-12-16T12:21:56.737Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Keep TypeScript and JavaScript codebases clean without reading every line. Catches dead code, duplication, architecture rule violations, import cycles, complexity hotspots, styling drift, and weak tests. Gates PRs and guides coding agents.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 5501 stars
+- **Stars / Engagement**: 5529 stars
 
 ---
 
@@ -380,11 +380,11 @@ export { default as Orphan } from "./Orphan.vue";
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #6358** (2026-12-13): **dead-code: scope the config dependency credit of more plugins to their workspace**
-  *Symptoms*: ## Problem  #6327 scoped the dependency credit of a workspace config file for the `prettier` and `browserslist` plugins only. The config files of other plugins still credit their packages in every workspace. A config in one workspace then hides an unused declaration in a sibling workspace.  Measured on the public project tsparticles: a scope for every plugin added 190 unused-dependency findings. A sample of these findings was correct, for example `eslint-config-prettier`, `typescript-eslint` and `@tsparticles/tsconfig` that a workspace declares but that only a sibling ESLint or TypeScript config names.  ## Why the scope is not general  Some plugins follow configs in other directories. Their result then holds the packages of a config in another workspace:  - Vitest `test.projects` can name `../ui/vitest.e2e.config.ts`. The `preact` JSX runtime of that child config belongs to `ui`, not to the outer config. - A script can run a tool with a config in a sibling folder, for example `tsc -p ../b/compiler.json`. - Prettier loads a bare plugin name from its working directory. `prettier --config ../a/.prettierrc.json` from `packages/b` needs the plugin in `b`. The current scope credits `a`.  Also, `required_dependencies` (for example `compilerOptions.plugins` of a `tsconfig.json`) stay in the shared credit for all plugins.  ## Fix boundary  - Let a plugin attach each package to the config file that names it, so a followed child config credits its own workspace. - Then add ESLint, TypeS
+- **Issue #6745** (2026-12-16): **MCP telemetry tests depend on cached state left by earlier task tests on v4**
+  *Symptoms*: ## Failure  On Linux, two MCP telemetry tests pass in isolation but fail when a task test runs first in the same process. This can fail the v4 workspace test suite. The same failures occur with all resource tests excluded.  - `a_completed_call_reports_its_classified_outcome` reports `unknown` for `FALLOW_MCP_INVALID_ARGUMENT` where the test expects `validation`. - `code_execute_truncation_envelopes_classify_as_size_limit` reports `truncated: false` for a caught output limit.  ## Reproduction  Run the MCP library tests on v4 with the task test and the telemetry module selected together.  ```sh export CARGO_BUILD_JOBS=8 cargo test -p fallow-mcp --lib -- --test-threads=1 a_task_tool_returns_a_task_and_tasks_get_returns_the_result tools::call_telemetry:: ```  With the workspace test binary, six tests passed and two failed. Running just `tools::call_telemetry::` passed all seven tests. With `FALLOW_TELEMETRY_DISABLED=1`, all eight tests passed together and all 639 MCP library tests passed.  ## Expected behavior  Outcome classification tests should give the same result regardless of test order or telemetry settings. In `crates/mcp/src/tools/call_telemetry.rs`, the shared status cache can hold `Wanted::No` after reading the task fixture's fake binary. Then `extract_call_signal` skips capturing the text that the assertions need. Isolate that state in the tests while preserving the runtime behavior for opted-out users.
 
-- **Issue #6356** (2026-12-13): **dead-code: a root config credits its packages in a workspace that has its own nearest config**
-  *Symptoms*: ## Problem  A config at the project root credits its packages in every workspace. Some tools use only the nearest config, for example Prettier and Browserslist. When a workspace has its own config, the tool ignores the root config for that workspace. The credit of the root config then hides an unused declaration in that workspace.  ## Minimal repro  - The root `package.json` declares `workspaces: ["packages/*"]`, `prettier`, and `prettier-plugin-root`. - The root `.prettierrc.json` holds `{"plugins": ["prettier-plugin-root"]}`. - `packages/a/package.json` declares `prettier-plugin-root` as a dev dependency. - `packages/a/.prettierrc.json` holds `{}`. - `packages/a/src/index.js` holds `export const a = 1;`.  Run `fallow dead-code --format json --quiet --no-cache`.  - Expected: `unused_dev_dependencies` lists `prettier-plugin-root` for `packages/a`. - Actual: the list is empty.  ## Fix boundary  - A plugin must declare that its tool uses only the nearest config. A tool that merges configs (ESLint flat config imports, TypeScript `extends`) keeps the shared root credit. - For such a plugin, credit a root config package only in the manifests below the root that have no config of their own.  #6327 scoped the credit of a workspace config file. This issue covers the credit of a root config. 
+- **Issue #6736** (2026-12-16): **Next major: include every emitted rule id in rule-registry.json and enforce parity with explain**
+  *Symptoms*: Part of #6408.  ## Problem  `npm/fallow/rule-registry.json` (generated by `fallow schema rules`) omits 14 rule ids that the v4 binary emits in SARIF and CodeClimate and defines in `crates/output/src/explain/mod.rs` (`RuleDef`):  - four `coverage-intelligence-*` rules - `feature-flag` (already a key of `RulesConfig` in `schema.json`) - `flag-retirement-candidate` - `mutation-survived` (already documented in `docs/backwards-compatibility.md` as added to the rule registry) - `refactoring-target` - five `runtime-*` rules - `shallow-directory`  Consumers that treat `rule-registry.json` as the complete rule catalog miss these ids and drop documentation pages that the binary links to through `docs_path`.  ## Expected result  1. `fallow schema rules` and `npm/fallow/rule-registry.json` contain one entry for every rule id that the v4 binary can emit, including all 14 missing ids. 2. Each registry entry records whether the rule id is configurable under `rules` in configuration (for example, `feature-flag` is configurable; non-configurable diagnostic ids are marked accordingly). 3. A permanent test asserts that the set of `RuleDef` ids in `crates/output/src/explain/mod.rs` equals the set of ids in `rule-registry.json` (and that every configurable rule key in `schema.json` is present in `rule-registry.json`). 4. Regenerate `npm/fallow/rule-registry.json` and any schema or contract files that describe its shape.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -401,1262 +401,794 @@ export { default as Orphan } from "./Orphan.vue";
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `a0576825` (2026-12-13)
-**Commit Message**: fix(type-aware): skip identical dependency duplicates under skipLibCheck (#6369)
+### Incident Patch 1: `b7507fea` (2026-12-16)
+**Commit Message**: fix(health): judge all findings in explicit gates and never cut gates with --top (#6712)
 
-* fix(type-aware): skip dependency bind diagnostics under skipLibCheck
+* fix(health): judge every finding in the exit gates
 
-A bind error in a .d.ts file below node_modules made the project
-unavailable with blocking-diagnostics. tsc does not report this error
-under skipLibCheck, so require: complete failed while tsc passed.
+The findings gates read the finding list of the report. A run without the
+complexity section leaves that list empty, and --top cuts it, so a failing
+project passed under --score, --trend, --hotspots, --format badge,
+--min-score with --min-severity, and --top.
 
-The sidecar now skips the bind diagnostics of dependency declaration
-files under skipLibCheck, and of default library files under
-skipLibCheck or skipDefaultLibCheck. Syntax diagnostics and bind
-diagnostics in project files still block.
+The engine now counts the blocking findings after the baseline and before
+--top and section selection, and the gates read that count.
 
-Closes #6367
+--fail-on-issues also raises a coverage-gaps rule at warn, as it does for
+every other rule.
 
-Signed-off-by: Bart Waardenburg <[REDACTED_EMAIL]>
-
-* fix(type-aware): skip only identical dependency duplicates
-
-A duplicate declaration with different text can change what a project
-name resolves to. Two aliases with different targets made a project
-call credit the method of one class or the other.
-
-The sidecar now skips a duplicate identifier only at the top level of
-a dependency module .d.ts file, and only when each declaration of the
-name has the same text. Other bind diagnostics block again.
+Closes #6689
+Closes #6690
+Closes #6709
 
 Signed-off-by: Bart Waardenburg <[REDACTED_EMAIL]>
 
----------
+* fix(health): keep the audit status mark and the top 0 summary in step with the gates
 
-Signed-off-by: Bart Waard
+The audit lowers gate severities after the analysis, so its complexity
+section counts the blocking findings again from the listed findings.
 
-**File**: `changelog.d/fix-skiplibcheck-duplicate-identifier.md` (added, +3/-0)
+A job summary of a run that --top 0 cut to an empty list gives the count
+of functions above a threshold.
+
+The empty-state rule of the human output is in health_status.rs. The
+files cli_args.rs and report/human/health.rs are over the size limit an
+
+**File**: `.agents/skills/fallow/references/cli/health.md` (modified, +7/-1)
 ```diff
-@@ -0,0 +1,3 @@
+@@ -15,7 +15,7 @@ Angular templates contribute synthetic `<template>` complexity findings whenever
+ | `--max-file-lines` | `string` | - | Maximum physical lines per file (overrides `health.maxFileLines`; default: `0`, off). Longer files are reported as complexity findings with `exceeded: "file_lines"` |
+ | `--complexity` | `bool` | `false` | Show only complexity findings for functions exceeding thresholds. By default all sections are shown |
+ | `--complexity-breakdown` | `bool` | `false` | Include per-decision-point complexity weights (`contributions[]`) on each complexity finding in `--format json` output. Lists each construct (`if`, `else if`, loop, boolean operator) and its cyclomatic and cognitive weight. Used by the VS Code inline breakdown; off by default to keep output small |
+-| `--top` | `string` | - | Show only the N most complex functions. Also limits file scores, hotspots and refactoring targets to N entries |
++| `--top` | `string` | - | List only the N most complex functions, file scores, hotspots and refactoring targets. Never changes the exit code |
+ | `--sort` | `severity\|cyclomatic\|cognitive\|lines` | `cyclomatic` | Sort complexity findings by `cyclomatic` (default), `cognitive`, `lines`, or `severity` |
+ | `--file-scores` | `bool` | `false` | Show only per-file health scores (fan-in, fan-out, dead-code ratio, and maintainability index), sorted by lowest maintainability index and highest CRAP risk first. `--sort` and `--baseline` apply to complexity findings only, not file scores |
+ | `--coverage-gaps` | `bool` | `false` | Show only static test coverage gaps: runtime files and exports with no import path from any test entry point |
+@@ -62,11 +62,17 @@ The gate flag in play determines what drives the exit code. Plain `fallow health
+ | Invocation | Exit 0 when | Exit 1 when |
+ |------------|-------------|-------------|
+ | `fallow health` (no gate flag) | no function exceeds a threshold | any function exceeds a threshold |
++| A section flag without `--complexity`, or `--format badge` (no gate flag) | always (the findings are not judged) | never |
++| `--fail-on-issues` / `--ci` | no function exceeds a threshold, whatever the run lists | any function exceeds a threshold |
+ | `--min-score N` | score >= N (findings informational) | score < N |
+ | `--min-severity LEVEL` | no finding at or above LEVEL | any finding at or above LEVEL |
+ | `--min-score N --min-severity LEVEL` | score >= N AND no finding >= LEVEL | score < N OR a finding >= LEVEL |
+ | `--report-only` | always | never |
+ 
++A gate flag arms a findings gate that judges every function above a threshold that the baseline does not accept, whatever the run lists. `--min-severity`, `--fail-on-issues` and `--ci` fail such a run also with a section flag (`--score`, `--hotspots`, `--ownership`, `--file-scores`, `--targets`, `--coverage-gaps`, `--trend`) or `--format badge`, where the `findings` array is empty: read `gate_outcomes`. Without a gate flag, the default gate judges the findings that the run lists. A run that lists no complexity findings (a section flag without `--complexity`, or `--format badge`) shows a view: it exits 0, and `gate_outcomes["health-findings"]` is `{"status": "skipped", "enforced": false}`, as under `--min-score`. `--top` limits the listed rows and never changes the exit code or `gate_outcomes`: with `--top N`, `gate_outcomes[...].observed` can be larger than the number of listed findings.
++
++`--fail-on-issues` raises `complexity-*` and `coverage-gaps` rules at `warn` to `error`. A `coverage-gaps` rule at `off` never gates, also when `--coverage-gaps` reports the gaps.
++
+ `--report-only` with `--min-score` / `--min-severity` exits 2 (mutually exclusive). The `--runtime-coverage` and coverage-gap gates stay independent and are not demoted by `--min-score`. For gating only newly-introduced complexity, use `fallow audit --gate new-only`.
+ 
+ ## Examples
+```
+
+**File**: `.claude/skills/fallow/references/cli/health.md` (modified, +7/-1)
+```diff
+@@ -15,7 +15,7 @@ Angular templates contribute synthetic `<template>` complexity findings whenever
+ | `--max-file-lines` | `string` | - | Maximum physical lines per file (overrides `health.maxFileLines`; default: `0`, off). Longer files are reported as complexity findings with `exceeded: "file_lines"` |
+ | `--complexity` | `bool` | `false` | Show only complexity findings for functions exceeding thresholds. By default all sections are shown |
+ | `--complexity-breakdown` | `bool` | `false` | Include per-decision-point complexity weights (`contributions[]`) on each complexity finding in `--format json` output. Lists each construct (`if`, `else if`, loop, boolean operator) and its cyclomatic and cognitive weight. Used by the VS Code inline breakdown; off by default to keep output small |
+-| `--top` | `string` | - | Show only the N most complex functions. Also limits file scores, hotspots and refactoring targets to N entries |
++| `--top` | `string` | - | List only the N most complex functions, file scores, hotspots and refactoring targets. Never changes the exit code |
+ | `--sort` | `severity\|cyclomatic\|cognitive\|lines` | `cyclomatic` | Sort complexity findings by `cyclomatic` (default), `cognitive`, `lines`, or `severity` |
+ | `--file-scores` | `bool` | `false` | Show only per-file health scores (fan-in, fan-out, dead-code ratio, and maintainability index), sorted by lowest maintainability index and highest CRAP risk first. `--sort` and `--baseline` apply to complexity findings only, not file scores |
+ | `--coverage-gaps` | `bool` | `false` | Show only static test coverage gaps: runtime files and exports with no import path from any test entry point |
+@@ -62,11 +62,17 @@ The gate flag in play determines what drives the exit code. Plain `fallow health
+ | Invocation | Exit 0 when | Exit 1 when |
+ |------------|-------------|-------------|
+ | `fallow health` (no gate flag) | no function exceeds a threshold | any function exceeds a threshold |
++| A section flag without `--complexity`, or `--format badge` (no gate flag) | always (the findings are not judged) | never |
++| `--fail-on-issues` / `--ci` | no function exceeds a threshold, whatever the run lists | any function exceeds a threshold |
+ | `--min-score N` | score >= N (findings informational) | score < N |
+ | `--min-severity LEVEL` | no finding at or above LEVEL | any finding at or above LEVEL |
+ | `--min-score N --min-severity LEVEL` | score >= N AND no finding >= LEVEL | score < N OR a finding >= LEVEL |
+ | `--report-only` | always | never |
+ 
++A gate flag arms a findings gate that judges every function above a threshold that the baseline does not accept, whatever the run lists. `--min-severity`, `--fail-on-issues` and `--ci` fail such a run also with a section flag (`--score`, `--hotspots`, `--ownership`, `--file-scores`, `--targets`, `--coverage-gaps`, `--trend`) or `--format badge`, where the `findings` array is empty: read `gate_outcomes`. Without a gate flag, the default gate judges the findings that the run lists. A run that lists no complexity findings (a section flag without `--complexity`, or `--format badge`) shows a view: it exits 0, and `gate_outcomes["health-findings"]` is `{"status": "skipped", "enforced": false}`, as under `--min-score`. `--top` limits the listed rows and never changes the exit code or `gate_outcomes`: with `--top N`, `gate_outcomes[...].observed` can be larger than the number of listed findings.
++
++`--fail-on-issues` raises `complexity-*` and `coverage-gaps` rules at `warn` to `error`. A `coverage-gaps` rule at `off` never gates, also when `--coverage-gaps` reports the gaps.
++
+ `--report-only` with `--min-score` / `--min-severity` exits 2 (mutually exclusive). The `--runtime-coverage` and coverage-gap gates stay independent and are not demoted by `--min-score`. For gating only newly-introduced complexity, use `fallow audit --gate new-only`.
+ 
+ ## Examples
+```
+
+**File**: `changelog.d/t3-health-gate-verdict.md` (added, +8/-0)
+```diff
+@@ -0,0 +1,8 @@
 +### Fixed
 +
-+- **Type-aware analysis no longer marks a project `unavailable` for an identical duplicate declaration in a dependency `.d.ts` file under `skipLibCheck`.** For example, `cloudflare@5.2.0` declares `FileFromPathOptions` two times with the same text. A project that reached those types failed `require: "complete"` with `blocking-diagnostics`, while `tsc --noEmit` passed. Fallow now skips a duplicate identifier (TS2300) at the top level of a dependency module `.d.ts` file when each declaration of the name has the same text. A duplicate with different declarations still blocks, because it can change what a project name resolves to. (Closes [#6367](https://github.com/fallow-rs/fallow/issues/6367))
++- **A `fallow health` gate that a flag armed judges every finding, whatever the run lists.** The findings gates (`health-findings`, `health-min-severity`) read the finding list of the report, and a run that does not show the complexity section leaves that list empty. `--min-score N --min-severity LEVEL` therefore never failed on a finding, and `gate_outcomes` reported `enforced: true, status: pass, observed: 0` next to a `summary` that counted the findings. With `--min-severity`, `--fail-on-issues` or `--ci`, the gate now reads a count that the analysis takes before it selects sections. **Exit codes change, only with one of these flags:** on a project with a blocking finding, `fallow health --min-severity LEVEL` (alone or with `--min-score`), `--fail-on-issues` and `--ci` now exit 1 also with `--score`, `--trend`, `--file-scores`, `--hotspots`, `--ownership`, `--targets`, `--coverage-gaps` or `--format badge`. A run without a gate flag keeps its exit code: `fallow health --score`, the other section flags without `--complexity`, and `--format badge` still exit 0 on findings. **`gate_outcomes` changes for these runs:** they did not judge the findings, so `health-findings` is now `{"status": "skipped", "enforced": false}` (the entry that `--min-score` already gives) and no longer `enforced: true, status: pass, observed: 0`. The human output of a run with no row to list no longer prints "No functions exceed complexity thresholds" when the summary counts such functions.
++  (Closes [#6689](https://github.com/fallow-rs/fallow/issues/6689))
++- **`fallow health --top N` no longer hides findings from the exit gate.** `--top` cut the findings before the gate read them, so `--top 0` always exited 0 and `--top 1` passed when the first finding only warned. `--top` now limits the listed rows only, in every output format, and `gate_outcomes[...].observed` counts every finding. **Exit codes change:** a run with `--top` exits 1 when the run without `--top` does, so `fallow health --top 0` and `--top N` with `--min-severity`, `--fail-on-issues` or `--ci` no longer pass on a finding that the cut removed. `--top` does not arm a gate: `fallow health --score --top N` still exits 0. The job summary of a `--top 0` run gives the count of functions above a threshold and no longer says "No functions exceed complexity thresholds".
++  (Closes [#6690](https://github.com/fallow-rs/fallow/issues/6690))
++- **`--fail-on-issues` raises a `coverage-gaps` rule at `warn` on `fallow health` and bare `fallow`.** The flag raises every other `warn` rule to `error`, but a run with `coverage-gaps: "warn"` reported the gaps and exited 0. **Exit codes change:** such a run now exits 1 under `--fail-on-issues` or `--ci` and publishes `gate_outcomes["health-coverage-gaps"]`. The gate also fails when the run does not list the gaps, for example under `--score --fail-on-issues`, as it does for a rule at `error`. A rule at `off` never gates.
++  (Closes [#6709](https://github.com/fallow-rs/fallow/issues/6709))
 ```
 
-**File**: `docs/type-aware-analysis.md` (modified, +8/-1)
+**File**: `crates/cli/src/audit.rs` (modified, +1/-1)
 ```diff
-@@ -681,7 +681,14 @@ verdict. Resolve the files named in `workspace_diagnostics[]` and re-run.
- 
- The current safety policy abstains for every candidate in a TypeScript project
- when configuration, program, syntax, or bind diagnostics make its structure
--unsafe. It also abstains per candidate for decorators, dynamic computed member
-+unsafe. One exception applies under `skipLibCheck`: a duplicate identifier
-+(TS2300) at the top level of a dependency module `.d.ts` file does not block
-+when each declaration of that name has the same text. Each declaration then
-+gives the same meaning. A duplicate with different declarations blocks,
-+because it can change what a project name resolves to. `tsc` reports neither
-+case under `skipLibCheck`.
-+
-+The policy also abstains per candidate for decorators, dynamic computed member
- access, optional contracts of the project, accessor pairs, overload sets,
- abstract declarations, or a dynamic import that can consume an export without
- an exact static property reference. Attached leading comments do not cause
+@@ -1670,7 +1670,7 @@ fn build_audit_result(parts: AuditResultParts) -> AuditResult {
+         performance: parts.performance,
+         check: parts.check,
+         dupes: parts.dupes,
+-        health: parts.health,
++        health: parts.health.map(HealthResult::with_listed_findings_gate),
+         elapsed: parts.elapsed,
+         review_deltas: parts.review_deltas,
+         weakening_signals: parts.weakening_signals,
 ```
 
-**File**: `tools/type-aware-sidecar/src/project-state.mjs` (modified, +59/-2)
+**File**: `crates/cli/src/cli_args.rs` (modified, +2/-2)
 ```diff
-@@ -14,7 +14,13 @@ import { canonicalFileIdentity } from "./file-identity.mjs";
- import { projectSourceFiles, relativePath } from "./semantic-identity.mjs";
+@@ -935,8 +935,8 @@ pub enum Command {
+         #[arg(long, help_heading = "Output")]
+         complexity_breakdown: bool,
  
- const { SymbolFlags } = sync;
--const { isExportDeclaration, isImportDeclaration, isNamedExports, isNamedImports } = ast;
-+const {
-+  isExportDeclaration,
-+  isImportDeclaration,
-+  isNamedExports,
-+  isNamedImports,
-+  isVariableStatement,
-+} = ast;
+-        /// Show only the N most complex functions. Also limits file scores,
+-        /// hotspots and refactoring targets to N entries.
++        /// List only the N most complex functions, file scores, hotspots and
++        /// refactoring targets. Never changes the exit code.
+         #[arg(long, help_heading = "Output")]
+         top: Option<usize>,
  
- const INFERRED_PROJECT = "<inferred>";
- const compareText = (left, right) => Buffer.compare(Buffer.from(left), Buffer.from(right));
-@@ -45,13 +51,64 @@ const isSuppressedByDirective = (project, diagnostic) => {
-   return false;
- };
- 
-+const DUPLICATE_IDENTIFIER_CODE = 2300;
-+const LEADING_TRIVIA = /^(?:\s+|\/\/[^\n]*|\/\*[\s\S]*?\*\/)*/u;
-+
-+const statementText = (sourceFile, statement) =>
-+  sourceFile.text.slice(statement.pos, statement.end).replace(LEADING_TRIVIA, "").trimEnd();
-+
-+const declaresName = (statement, name) =>
-+  statement.name?.text === name ||
-+  (isVariableStatement(statement) &&
-+    statement.declarationList.declarations.some((item) => item.name?.text === name));
-+
-+// `tsc` does not report bind diagnostics of a dependency declaration file
-+// under `skipLibCheck`. A duplicate declaration can still change what a name
-+// in the project resolves to, for example two aliases with different targets.
-+// So a duplicate identifier does not block only when the file is a module and
-+// each top-level declaration of the name has the same text. Then each
-+// declaration gives the same meaning
-+// (https://github.com/fallow-rs/fallow/issues/6367).
-+const isEquivalentDependencyDuplicate = (project, diagnostic) => {
-+  if (diagnostic.code !== DUPLICATE_IDENTIFIER_CODE || !diagnostic.fileName) return false;
-+  if (projectCompilerOptions(project).skipLibCheck !== true) return false;
-+  const sourceFile = project.program.getSourceFile(diagnostic.fileName);
-+  if (
-+    !sourceFile ||
-+    sourceFile.isDeclarationFile !== true ||
-+    sourceFile.externalModuleIndicator === undefined ||
-+    !project.program.isSourceFileFromExternalLibrary(sourceFile) ||
-+    !Number.isInteger(diagnostic.pos)
-+  ) {
-+    return false;
-+  }
-+  const flagged = sourceFile.statements.find(
-+    (statement) =>
-+      !isVariableStatement(statement) &&
-+      statement.name !== undefined &&
-+      statement.name.pos <= diagnostic.pos &&
-+      diagnostic.pos < statement.name.end,
-+  );
-+  if (!flagged || typeof flagged.name.text !== "string") return false;
-+  const texts = new Set(
-+    sourceFile.statements
-+      .filter((statement) => declaresName(statement, flagged.name.text))
-+      .map((statement) => statementText(sourceFile, statement)),
-+  );
-+  return texts.size === 1;
-+};
-+
- const structuralDiagnostics = (project) => [
-   ...project.program.getConfigFileParsingDiagnostics(),
-   ...project.program.getProgramDiagnostics(),
-   ...project.program.getSyntacticDiagnostics(),
-   ...project.program
-     .getBindDiagnostics()
--    .filter((diagnostic) => !isSuppressedByDirective(project, diagnostic)),
-+    .filter(
-+      (diagnostic) =>
-+        !isSuppressedByDirective(project, diagnostic) &&
-+        !isEquivalentDependencyDuplicate(project, diagnostic),
-+    ),
- ];
- 
- const isProjectLocalDiagnostic = (project, diagnostic) => {
 ```
 
-**File**: `tools/type-aware-sidecar/test/project-state.test.mjs` (modified, +129/-12)
+**File**: `crates/cli/src/combined/output.rs` (modified, +1/-0)
 ```diff
-@@ -18,29 +18,30 @@ const write = (root, relativePath, contents) => {
-   writeFileSync(fileName, contents);
- };
- 
--const BASE_CONFIG = JSON.stringify({
--  compilerOptions: {
--    allowArbitraryExtensions: true,
--    module: "ESNext",
--    moduleResolution: "Bundler",
--    skipLibCheck: true,
--    strict: true,
--  },
--  include: ["src/**/*.ts"],
--});
-+const projectConfig = ({ skipLibCheck = true } = {}) =>
-+  JSON.stringify({
-+    compilerOptions: {
-+      allowArbitraryExtensions: true,
-+      module: "ESNext",
-+      moduleResolution: "Bundler",
-+      skipLibCheck,
-+      strict: true,
-+    },
-+    include: ["src/**/*.ts"],
-+  });
- 
- const AMBIENT_SVELTE_MODULE = `declare module "*.svelte" {
-   const component: unknown;
-   export default component;
- }
- `;
- 
--const inspectProject = (files) => {
-+const inspectProject = (files, configOptions) => {
-   const root = createRoot();
-   const api = createApi();
-   let snapshot;
-   try {
--    write(root, "tsconfig.json", BASE_CONFIG);
-+    write(root, "tsconfig.json", projectConfig(configOptions));
-     write(root, "src/svelte.d.ts", AMBIENT_SVELTE_MODULE);
-     write(
-       root,
-@@ -125,6 +126,122 @@ test("keeps external declaration diagnostics blocking without a Svelte named-exp
-   assert.ok(state.blockingDiagnosticCount > 0);
- });
- 
-+const externalPackage = (declaration) => ({
-+  "node_modules/external/index.d.ts": declaration,
-+  "node_modules/external/package.json": JSON.stringify({
-+    name: "external",
-+    type: "module",
-+    types: "index.d.ts",
-+  }),
-+});
-+
-+const IDENTICAL_DUPLICATE = [
-+  "type Pick2<A, B> = A;",
-+  "export type Options = Pick2<{ a: string }, { b: string }>;",
-+  "export type Options = Pick2<{ a: string }, { b: string }>;",
-+  "export declare const value: number;",
-+  "",
-+].join("\n");
-+
-+// Two aliases with different targets: a project call through `choose` binds
-+// to the members of one class or the other, depending on the alias order.
-+const CONFLICTING_DUPLICATE = [
-+  "type Target<A, B> = A;",
-+  "type Target<A, B> = B;",
-+  "export declare function choose<A, B>(a: A, b: B): Target<A, B>;",
-+  "export declare const value: number;",
-+  "",
-+].join("\n");
-+
-+const IMPORTS_EXTERNAL = { "src/index.ts": 'export { value } from "external";\n' };
-+
-+const CALLS_CHOOSE = {
-+  "src/index.ts": [
-+    'import { choose } from "external";',
-+    "export class A { run() {} }",
-+    "export class B { run() {} }",
-+    "choose(new A(), new B()).run();",
-+    "",
-+  ].join("\n"),
-+};
-+
-+// `cloudflare@5.2.0` declares `FileFromPathOptions` two times with the same
-+// text. `tsc` does not report it under `skipLibCheck`
-+// (https://github.com/fallow-rs/fallow/issues/6367).
-+test("ignores identical duplicate declarations in a dependency under skipLibCheck", () => {
-+  const state = inspectProject({
-+    ...externalPackage(IDENTICAL_DUPLICATE),
-+    ...IMPORTS_EXTERNAL,
-+  });
-+
-+  assert.equal(state.status, "complete");
-+  assert.equal(state.reasonCode, null);
-+  assert.equal(state.blockingDiagnosticCount, 0);
-+});
-+
-+test("keeps identical dependency duplicates blocking without skipLibCheck", () => {
-+  const state = inspectProject(
-+    { ...externalPackage(IDENTICAL_DUPLICATE), ...IMPORTS_EXTERNAL },
-+    { skipLibCheck: false },
-+  );
-+
-+  assert.equal(state.status, "unavailable");
-+  assert.equal(state.reasonCode, "blocking-diagnostics");
-+  assert.ok(state.blockingDiagnosticCount > 0);
-+});
-+
-+test("keeps conflicting duplicate declarations in a dependency blocking", () => {
-+  const state = inspectProject({
-+    ...externalPackage(CONFLICTING_DUPLICATE),
-+    ...CALLS_CHOOSE,
-+  });
-+
-+  assert.equal(state.status, "unavailable");
-+  assert.equal(state.reasonCode, "blocking-diagnostics");
-+  assert.ok(state.blockingDiagnosticCount > 0);
-+});
-+
-+test("keeps identical duplicates in a dependency global scope blocking", () => {
-+  const state = inspectProject({
-+    ...externalPackage(
-+      [
-+        "declare global {",
-+        "  type Shared = { a: string };",
-+        "  type Shared = { a: string };",
-+        "}",
-+        "export declare const value: number;",
-+        "",
-+      ].join("\n"),
-+    ),
-+    ...IMPORTS_EXTERNAL,
-+  });
-+
-+  assert.equal(state.status, "unavailable");
-+  assert.equal(state.reasonCode, "blocking-diagnostics");
-+});
-+
-+test("keeps external declaration syntax diagnostics blocking under skipLibCheck", () => {
-+  const state = inspectProject({
-+    ...externalPackage("export declare const value: number = ;\nexport type = ;\n"),
-+    ...IMPORTS_EXTERNAL,
-+  });
-+
-+  assert.equal(state.status, "unavailable");
-+  assert.equal(state.reasonCode, "blocking-diagnostics");
-+  assert.ok(state.blockingDiagnosticCount > 0);
-+});
-+
-+test("keeps project declaration bind diagnostics blocking under skipLibCheck", () => {
-+  const state = inspectProject({
-+    "src/options.d.ts": IDENTICAL_DUPLICATE,
-+    "src/index.ts": 'import type { Options } from "./options";\nexport type Local = Options;\n',
-+  });
-+
-+  assert.equal(state.st
+@@ -1665,6 +1665,7 @@ mod tests {
+             should_fail_on_coverage_gaps: false,
+             changed_files_analyzed: None,
+             judged_threshold_overrides: None,
++            findings_gate: fallow_engine::health::HealthFindingsGate::default(),
+         };
+         crate::health::HealthResult {
+             analysis,
 ```
 
----
-
-### Incident Patch 2: `6d1a435b` (2026-12-13)
-**Commit Message**: fix(coverage): write the coverage analyze report to --output-file (#6357)
-
-* fix(coverage): write the coverage analyze report to --output-file
-
-The help of `fallow coverage analyze` listed `--output-file`, but the
-command line failed with exit 2. The option table now marks the option as
-supported for `coverage analyze`. The human report writes through the
-report sink, so it also goes to the file. The other `coverage`
-subcommands still reject the option.
-
-Closes #6329
-
-Signed-off-by: Bart Waardenburg <[REDACTED_EMAIL]>
-
-* fix(cli): keep runtime coverage captures safe from the report file
-
-`--output-file` and `--json-file` open the report file before the run
-reads its inputs. A report file that is the `--runtime-coverage` file
-erased the capture. A report file inside the capture folder was read as
-one more capture, and could fail the license check. The input check now
-refuses both cases for health, audit, security and coverage analyze.
-
-`coverage analyze` writes a report only with the JSON and human
-formats. The option table now states these formats, so another format
-fails at startup before the file opens.
-
-Signed-off-by: Bart Waardenburg <[REDACTED_EMAIL]>
-
----------
-
-Signed-off-by
-
-**File**: `changelog.d/fix-6329-coverage-analyze-output-file.md` (added, +4/-0)
+**File**: `crates/cli/src/gates.rs` (modified, +59/-16)
 ```diff
-@@ -0,0 +1,4 @@
-+### Fixed
-+
-+- **`fallow coverage analyze` now writes its report to the file of `--output-file`.** The help listed the option, but the command line failed with exit 2. The command now writes the JSON or the human report to the file, and stdout stays empty. Another format fails with exit 2 before the file opens. The other `coverage` subcommands still reject the option. ([#6329](https://github.com/fallow-rs/fallow/issues/6329))
-+- **`--output-file` and `--json-file` no longer erase a runtime coverage capture.** `fallow health`, `audit`, `security` and `coverage analyze` now refuse a report file that is the `--runtime-coverage` file, or that is inside the `--runtime-coverage` folder. Before, the report file replaced the capture, or the run read the empty report as one more capture. ([#6329](https://github.com/fallow-rs/fallow/issues/6329))
-```
-
-**File**: `crates/cli/src/coverage/analyze.rs` (modified, +10/-10)
-```diff
-@@ -14,21 +14,21 @@ use fallow_types::cloud::{CloudCommand, cloud_api_key_missing_message};
- use rayon::prelude::*;
- use rustc_hash::{FxHashMap, FxHashSet};
- 
--use crate::coverage::RunContext;
- use crate::coverage::cloud_client::{
-     CloudError, CloudNeverCalledSource, CloudRequest, CloudRuntimeContext, CloudRuntimeFunction,
-     CloudRuntimeProvenance, CloudRuntimeWarning, CloudTrackingState, fetch_runtime_context,
- };
- use crate::coverage::cloud_join::{
-     CloudMergeEntries, UnmatchedCloudFunction, cap_for_incomplete_join, collect_cloud_merge_entries,
- };
--use crate::coverage::cloud_rows;
- use crate::coverage::upload_common::parse_git_remote_to_project_id;
- use crate::coverage::upload_inventory::extension_supported;
-+use crate::coverage::{RunContext, cloud_rows};
- use crate::health::optimization_target::StaticCost;
- use crate::{
-     error::{emit_error, emit_input_error},
-     exit_codes::exit_invalid_input,
-+    report::sink::outln,
- };
- use fallow_output::{
-     RUNTIME_STALE_AFTER_DAYS, RuntimeCoverageAction, RuntimeCoverageCaptureQuality,
-@@ -1615,12 +1615,12 @@ fn print_runtime_human(
- ) -> ExitCode {
-     let display_limit = args.top.unwrap_or(HUMAN_DEFAULT_DISPLAY_LIMIT);
-     super::partial_capture::print_runtime_summary(report);
--    println!(
-+    outln!(
-         "  {}",
-         super::partial_capture::evidence_basis_line(&report.summary)
-     );
-     for finding in report.findings.iter().take(display_limit) {
--        println!("{}", human_finding_line(finding));
-+        outln!("{}", human_finding_line(finding));
-     }
-     if args.blast_radius {
-         print_runtime_blast_radius(report, display_limit);
-@@ -1629,10 +1629,10 @@ fn print_runtime_human(
-         print_runtime_importance(report, display_limit);
-     }
-     for warning in &report.warnings {
--        println!("  warning [{}]: {}", warning.code, warning.message);
-+        outln!("  warning [{}]: {}", warning.code, warning.message);
-     }
-     if let Some(hint) = source_map_upload_hint(&report.warnings, root) {
--        println!("{hint}");
-+        outln!("{hint}");
-     }
-     eprintln!("runtime coverage analyzed in {:.2}s", elapsed.as_secs_f64());
-     ExitCode::SUCCESS
-@@ -1665,9 +1665,9 @@ fn print_runtime_blast_radius(report: &RuntimeCoverageReport, display_limit: usi
-     if report.blast_radius.is_empty() {
-         return;
-     }
--    println!("  blast radius:");
-+    outln!("  blast radius:");
-     for entry in report.blast_radius.iter().take(display_limit) {
--        println!(
-+        outln!(
-             "  {}:{} {} ({} callers, importer traffic {}, {})",
-             entry.file.display(),
-             entry.line,
-@@ -1686,9 +1686,9 @@ fn print_runtime_importance(report: &RuntimeCoverageReport, display_limit: usize
-     if report.importance.is_empty() {
-         return;
-     }
--    println!("  importance:");
-+    outln!("  importance:");
-     for entry in report.importance.iter().take(display_limit) {
--        println!(
-+        outln!(
-             "  {}:{} {} ({:.1}, {} invocations, cyclomatic {}, owners {}) - {}",
-             entry.file.display(),
-             entry.line,
-```
-
-**File**: `crates/cli/src/coverage/partial_capture.rs` (modified, +7/-5)
-```diff
-@@ -1,5 +1,6 @@
- //! Limit managed partial captures to positive execution evidence.
- 
-+use crate::report::sink::outln;
- use fallow_output::{
-     RuntimeCoverageCapturePolicy, RuntimeCoverageCaptureQuality, RuntimeCoverageDataSource,
-     RuntimeCoverageReport, RuntimeCoverageSummary,
-@@ -37,16 +38,17 @@ pub(super) fn apply_capture_policy(context: &mut CloudRuntimeContext) {
- 
- pub(super) fn print_runtime_summary(report: &RuntimeCoverageReport) {
-     if report.has_positive_only_capture() {
--        println!("Runtime coverage: partial capture");
--        println!(
-+        outln!("Runtime coverage: partial capture");
-+        outln!(
-             "  {} functions with positive execution evidence, {} untracked",
--            report.summary.functions_hit, report.summary.functions_untracked
-+            report.summary.functions_hit,
-+            report.summary.functions_untracked
-         );
-         return;
-     }
--    println!("Runtime coverage: {}", report.verdict);
-+    outln!("Runtime coverage: {}", report.verdict);
-     let total = report.summary.total_functions().unwrap_or_default();
--    println!(
-+    outln!(
-         "  {} tracked, {} hit, {} unhit, {} untracked ({})",
-         report.summary.functions_tracked.unwrap_or_default(),
-         report.summary.functions_hit,
-```
-
-**File**: `crates/cli/src/global_option_support.rs` (modified, +8/-0)
-```diff
-@@ -194,6 +194,7 @@ const FORMATS_OUTPUT_FILE_MESSAGE: &str = "`fallow <command>` writes the file of
- const NOT_READ_MESSAGE: &str =
-     "`fallow <command>` does not read `<option>`, so the option has no effect.";
- const VIZ_OUTPUT_FILE_MESSAGE: &str = "`fallow viz` writes the map to the path of `--out`, so `--output-file` has no effect. Use `fallow viz --out <PATH>`.";
-+const COVERAGE_ANALYZE_OUTPUT_FILE_MESSAGE: &str = "`fallow coverage analyze` writes a report only with <formats>, so use one of these formats with `--output-file`.";
- const STDOUT_REPORT_MESSAGE: &str = "`fallow <command>` prints its output to stdout, so `--output-file` has no effect. Redirect stdout to a file instead.";
- const DOCTOR_MESSAGE: &str = "<option> is not valid with `fallow doctor`.";
- const DOCTOR_OUTPUT_FILE_MESSAGE: &str = "--output-file is not valid with `fallow doctor`; doctor is read-only and writes its report to stdout";
-@@ -625,6 +626,13 @@ pub const GLOBAL_OPTION_SUPPORT: &[GlobalOptionSupport] = &[
-             STDOUT_REPORT_COMMANDS,
-             &[
-                 rejected("doctor", DOCTOR_OUTPUT_FILE_MESSAGE),
-+                // The `coverage` row of OUTPUT_GATE_REJECTED rejects the
-+                // option for the other coverage subcommands.
-+                supported_with_formats(
-+                    "coverage analyze",
-+                    &[Format::Json, Format::Human],
-+                    COVERAGE_ANALYZE_OUTPUT_FILE_MESSAGE,
-+                ),
-                 rejected("telemetry", OUTPUT_GATE_MESSAGE),
-                 rejected("feedback", OUTPUT_GATE_MESSAGE),
-             ],
-```
-
-**File**: `crates/cli/src/write_scope.rs` (modified, +49/-5)
-```diff
-@@ -129,7 +129,9 @@ fn is_existing_special_file(path: &Path) -> bool {
- 
- /// `--output-file` and `--json-file` are opened, and so truncated, before the
- /// command reads its inputs. An output file that is one of those inputs would
--/// erase the input before it is parsed, so refuse it up front.
-+/// erase the input before it is parsed, so refuse it up front. An output file
-+/// inside an input folder, such as a folder of runtime coverage captures,
-+/// would be read as one more input, so refuse that too.
- fn report_input_alias_error(cli: &Cli) -> Option<String> {
-     let inputs = read_inputs(cli);
-     [
-@@ -140,17 +142,58 @@ fn report_input_alias_error(cli: &Cli) -> Option<String> {
-     .find_map(|(output_flag, output)| {
-         let output = output?;
-         inputs.iter().find_map(|(flag, input)| {
--            same_file(input, output).then(|| {
--                format!(
-+            if same_file(input, output) {
-+                Some(format!(
-                     "{output_flag} {} is the same file as {flag} {}. Write the report to another file, so that the input stays readable.",
-                     output.display(),
-                     input.display()
--                )
--            })
-+                ))
-+            } else {
-+                inside_folder(input, output).then(|| format!(
-+                    "{output_flag} {} is inside the folder of {flag} {}. Write the report outside that folder, so that the command does not read the report as an input.",
-+                    output.display(),
-+                    input.display()
-+                ))
-+            }
-         })
-     })
- }
- 
-+/// Whether `output` resolves to a path below the existing folder `input`.
-+fn inside_folder(input: &Path, output: &Path) -> bool {
-+    if !input.is_dir() {
-+        return false;
-+    }
-+    let (Ok(folder), Ok(absolute)) = (std::fs::canonicalize(input), std::path::absolute(output))
-+    else {
-+        return false;
-+    };
-+    resolve_step_by_step(&absolute).starts_with(folder)
-+}
-+
-+/// The `--runtime-coverage` path of the commands that read a local runtime
-+/// coverage capture.
-+fn runtime_coverage_input(cli: &Cli) -> Option<&Path> {
-+    match cli.command.as_ref()? {
-+        Command::Health {
-+            runtime_coverage, ..
-+        }
-+        | Command::Audit {
-+            runtime_coverage, ..
-+        }
-+        | Command::Security {
-+            runtime_coverage, ..
-+        }
-+        | Command::Coverage {
-+            subcommand:
-+                crate::cli_args::CoverageCli::Analyze {
-+                    runtime_coverage, ..
-+                },
-+        } => runtime_coverage.as_deref(),
-+        _ => None,
-+    }
-+}
-+
- /// The files that the command line names for the run to read.
- fn read_inputs(cli: &Cli) -> Vec<(&'static str, &Path)> {
-     let mut inputs: Vec<(&'static str, &Path)> = [
-@@ -162,6 +205,7 @@ fn read_inputs(cli: &Cli) -> Vec<(&'static str, &Path)> {
-         ("--coverage", cli.coverage.as_deref()),
-         ("--dupes-baseline", cli.dupes_baseline.as_deref()),
-         ("--health-baseline", cli.health_baseline.as_deref()),
-+        ("--runtime-coverage", runtime_coverage_input(cli)),
-     ]
-     .into_iter()
-     .filter_map(|(flag, path)| Some((flag, path?)))
-```
-
-**File**: `crates/cli/tests/integration/coverage_analyze_tests.rs` (modified, +97/-0)
-```diff
-@@ -513,3 +513,100 @@ fn coverage_analyze_reads_production_from_the_config() {
-         "{json}"
-     );
- }
-+
-+/// `--output-file` writes the report of `coverage analyze` to the file, for
-+/// both output formats, and leaves stdout empty (issue #6329).
-+#[test]
-+fn coverage_analyze_writes_the_report_to_output_file() {
-+    for format in ["json", "human"] {
-+        let (endpoint, _request, handle) = serve_once(cloud_body());
-+        let dir = tempfile::tempdir().expect("temp dir");
-+        let report = dir.path().join("report.out");
-+        let output = std::process::Command::new(fallow_bin())
-+            .args([
-+                "coverage",
-+                "analyze",
-+                "--cloud",
-+                "--repo",
-+                "acme/web",
-+                "--api-endpoint",
-+                &endpoint,
-+                "--format",
-+                format,
-+                "--output-file",
-+            ])
-+            .arg(&report)
-+            .arg("--root")
-+            .arg(fixture_path("coverage-gaps"))
-+            .env("NO_COLOR", "1")
-+            .env("RUST_LOG", "")
-+            .env("FALLOW_API_KEY", "fallow_live_test")
-+            .env_remove("FALLOW_RUNTIME_COVERAGE_SOURCE")
-+            .output()
-+            .expect("run fallow");
-+        // Check the exit code first: on a startup error the stub server
-+        // waits for a request that never comes.
-+        let command_output = crate::common::CommandOutput::from_process(output);
-+        assert_eq!(
-+            command_output.code, 0,
-+            "format={format} stderr={}",
-+            command_output.stderr
-+        );
-+        handle.join().expect("server joins");
-+        assert_eq!(command_output.stdout, "", "format={format}");
-+        let written = std::fs::read_to_string(&report).expect("report file exists");
-+        if format == "json" {
-+            let json: serde_json::Value = serde_json::from_str(&written).expect("valid JSON");
-+            assert_eq!(
-+                json.pointer("/runtime_coverage/findings/0/function")
-+                    .and_then(serde_json::Value::as_str),
-+                Some("covered")
-+            );
-+        } else {
-+            assert!(
-+                written.contains("Runtime coverage:") && written.contains("covered"),
-+                "human report={written}"
-+            );
-+        }
-+    }
-+}
-+
-+/// `coverage analyze` has no SARIF report, so the startup check refuses
-+/// `--format sarif --output-file` before it opens, and so empties, the file.
-+#[test]
-+fn coverage_analyze_refuses_an_unsupported_format_before_it_opens_the_output_file() {
-+    let dir = tempfile::tempdir().expect("temp dir");
-+    let report = dir.path().join("report.sarif");
-+    std::fs::write(&report, "previous report").expect("write report");
-+    let output = std::process::Command::new(fallow_bin())
-+        .args([
-+            "coverage",
-+            "analyze",
-+            "--runtime-coverage",
-+            "coverage.json",
-+            "--format",
-+            "sarif",
-+            "--output-file",
-+        ])
-+        .arg(&report)
-+        .arg("--root")
-+        .arg(fixture_path("coverage-gaps"))
-+        .env("NO_COLOR", "1")
-+        .env("RUST_LOG", "")
-+        .env_remove("FALLOW_RUNTIME_COVERAGE_SOURCE")
-+        .output()
-+        .expect("run fallow");
-+    let command_output = crate::common::CommandOutput::from_process(output);
-+    assert_eq!(command_output.code, 2, "stderr={}", command_output.stderr);
-+    assert!(
-+        command_output
-+            .stderr
-+            .contains("`--format json` or `--format human`"),
-+        "stderr={}",
-+        command_output.stderr
-+    );
-+    assert_eq!(
-+        std::fs::read_to_string(&report).expect("report"),
-+        "previous report"
-+    );
-+}
-```
-
-**File**: `crates/cli/tests/integration/global_option_support_tests.rs` (modified, +4/-0)
-```diff
-@@ -39,6 +39,10 @@ const NOT_RUNNABLE: &[(&str, &str)] = &[
-         "coverage",
-         "`coverage analyze` needs a runtime coverage source, and the other subcommands need Fallow Cloud",
-     ),
-+    (
-+        "coverage analyze",
-+        "needs a runtime coverage source. `coverage_analyze_tests` checks `--output-file` with a stub Fallow Cloud server",
-+    ),
-     (
-         "similar-code",
-         "needs the similar-code companion binary, which the test build does not have",
-```
-
-**File**: `crates/cli/tests/integration/output_file_tests.rs` (modified, +58/-0)
-```diff
-@@ -602,3 +602,61 @@ fn an_input_of_the_run_is_refused_as_the_output_file() {
-     );
-     assert_eq!(read(&baseline), before, "the baseline stays intact");
- }
-+
-+/// A runtime coverage capture is an input too: the report file must not
-+/// erase it, and must not land in a capture folder, where the command would
-+/// read the report as one more capture.
-+#[test]
-+fn a_runtime_coverage_capture_is_refused_as_the_output_file() {
-+    let dir = tempfile::tempdir().expect("tempdir");
-+    let captures = dir.path().join("captures");
-+    std::fs::create_dir(&captures).expect("captures dir");
-+    let capture = captures.join("coverage.json");
-+    std::fs::write(&capture, r#"{"result":[]}"#).expect("write capture");
-+    let root = fixture_path(FIXTURE);
-+    let root = root.to_str().unwrap();
-+    let capture_arg = capture.to_str().unwrap();
-+    let inside = captures.join("report.json");
-+    let cases: [(&[&str], &str, &str); 3] = [
-+        (
-+            &["coverage", "analyze"],
-+            capture_arg,
-+            "is the same file as --runtime-coverage",
-+        ),
-+        (
-+            &["health"],
-+            capture_arg,
-+            "is the same file as --runtime-coverage",
-+        ),
-+        (
-+            &["coverage", "analyze"],
-+            inside.to_str().unwrap(),
-+            "is inside the folder of --runtime-coverage",
-+        ),
-+    ];
-+    for (command, output, expected) in cases {
-+        let input = if output == capture_arg {
-+            capture_arg
-+        } else {
-+            captures.to_str().unwrap()
-+        };
-+        let mut args = command.to_vec();
-+        args.extend(["--root", root, "--runtime-coverage", input, "-o", output]);
-+        let result = run_fallow_raw(&args);
-+        assert_eq!(result.code, 2, "{args:?} stderr: {}", result.stderr);
-+        assert!(
-+            result.stderr.contains(expected),
-+            "{args:?}: {}",
-+            result.stderr
-+        );
-+        assert_eq!(
-+            read(&capture),
-+            r#"{"result":[]}"#,
-+            "{args:?}: capture intact"
-+        );
-+        assert!(
-+            !inside.exists(),
-+            "{args:?}: no report in the capture folder"
-+        );
-+    }
-+}
-```
-
----
-
-### Incident Patch 3: `20580c06` (2026-12-13)
-**Commit Message**: fix(plugins): credit the files and packages that Eleventy templates include (#6336)
-
-* fix(plugins): credit the files and packages that Eleventy templates include
-
-An Eleventy layout can paste a file into the page with
-{% include "path" %}. No module imports that file, so dead-code
-reported the included file as unused. It also reported the package of
-an included node_modules path as an unused dependency.
-
-The Eleventy plugin now reads the include tags of the .njk and .liquid
-files below the input and includes directories:
-
-- A static path into node_modules credits its package.
-- Another static path makes the first file that exists an entry point.
-  The plugin looks in the includes directory, the input directory and
-  the project root. A ./ or ../ path is relative to the template.
-- A dynamic path stays unread.
-- An include in a comment or in a raw, verbatim or comment block is
-  text, so the plugin skips it.
-
-The plugin also reads dir.includes and setIncludesDirectory.
-
-Closes #6330
-
-Signed-off-by: Bart Waardenburg <[REDACTED_EMAIL]>
-
-* fix(plugins): follow the Eleventy include lookup of each template engine
-
-The include reader now matches Eleventy 3.1.8 more closely:
-
-- Nunjucks l
-
-**File**: `.agents/rules/plugins.md` (modified, +1/-1)
-```diff
-@@ -35,7 +35,7 @@ Built-in plugins implement the `Plugin` trait with enablers (package.json detect
- - **Oxlint**: parses `.oxlintrc.json`, `.oxlintrc.jsonc`, `oxlint.json`, `oxlint.config.ts`, and `oxlint.config.mts`; `jsPlugins` string entries, tuple first-elements, and alias-object specifier values are credited as npm dependencies; relative/absolute plugin paths are recorded as support setup files; built-in Oxlint plugin names are ignored for dependency credit.
- - **Oxfmt**: keeps `.oxfmtrc.{json,jsonc}` and `oxfmt.config.{ts,mts,cts,js,mjs,cjs}` alive at the root or inside workspaces; credits static package imports from TypeScript configs (usually `defineConfig` from `oxfmt` itself); treats `oxfmt` as a tooling dependency. Oxfmt configs carry formatting options only (no plugins, extends, or presets), so there is nothing else to extract. The `fmt` block of a Vite+ `vite.config.*` holds options only, so nothing reads it.
- - **Vite+**: activates on a `vite-plus` dependency or on a root `vite.config.*` that imports `vite-plus`. Reads `pack.entry` (one tsdown config or an array of them; string, array or object map) as runtime entry points, and the `lint` block as an Oxlint config through `oxlint::credit_oxlint_config`. The `vite-plus` dependency also enables the Vitest plugin, which reads the `test` block. The script layer reads the `staged` and `run.tasks` commands, the `.vite-hooks/` scripts, and the `vp`, `vpr` and `vpx` binaries (`crates/core/src/scripts/vite_plus.rs`).
--- **Eleventy**: activates on `@11ty/eleventy`. Keeps the one config file that Eleventy loads alive and follows its imports: the first of `.eleventy.js`, `eleventy.config.js`, `eleventy.config.mjs` and `eleventy.config.cjs` that exists in the directory. Makes global data files (`<input>/<data>/**/*.{js,cjs,mjs}`), template and directory data files (`<input>/**/*.11tydata.{js,cjs,mjs}`) and JavaScript templates (`<input>/**/*.11ty.{js,cjs,mjs}`, only when the template formats include `11ty.js`) entry points, and credits every export of these files under `includeEntryExports`. Reads `dir.input`, `dir.data` and `templateFormats` from the `config` export (ESM or CommonJS), the returned config object and the `set*Directory`, `setTemplateFormats` and `addTemplateFormats` calls, with the precedence of Eleventy `mergeConfig`. The values of a loaded config replace the static default patterns. An input that names a file uses its directory. Reads config calls only on the first parameter of a function. Makes each script that `addPassthroughCopy` copies an entry point, and credits the package of a copied `node_modules` path after lexical normalization. Skips the `html-relative` copy mode. Treats `@11ty/eleventy` as a tooling dependency. A dynamic value, an extglob copy pattern and a custom `dataFileSuffixes` stay unread.
-+- **Eleventy**: activates on `@11ty/eleventy`. Keeps the one config file that Eleventy loads alive and follows its imports: the first of `.eleventy.js`, `eleventy.config.js`, `eleventy.config.mjs` and `eleventy.config.cjs` that exists in the directory. Makes global data files (`<input>/<data>/**/*.{js,cjs,mjs}`), template and directory data files (`<input>/**/*.11tydata.{js,cjs,mjs}`) and JavaScript templates (`<input>/**/*.11ty.{js,cjs,mjs}`, only when the template formats include `11ty.js`) entry points, and credits every export of these files under `includeEntryExports`. Reads `dir.input`, `dir.data` and `templateFormats` from the `config` export (ESM or CommonJS), the returned config object and the `set*Directory`, `setTemplateFormats` and `addTemplateFormats` calls, with the precedence of Eleventy `mergeConfig`. The values of a loaded config replace the static default patterns. An input that names a file uses its directory. Reads config calls only on the first parameter of a function. Makes each script that `addPassthroughCopy` copies an entry point, and credits the package of a copied `node_modules` path after lexical normalization. Skips the `html-relative` copy mode. Reads the static path of each `{% include "..." %}` tag in the `.njk` and `.liquid` files below the input and includes directories (`dir.includes` or `setIncludesDirectory`, default `_includes`), also in a project without a config file. Skips a page that `.eleventyignore` names or whose format the static `templateFormats` leave out. Skips comments (`{# #}` in Nunjucks only), output expressions, and `raw`, `verbatim` (Nunjucks) and `comment` (Liquid) blocks. Reads the lines of a Liquid `{% liquid %}` tag and both paths of a Nunjucks inline `if ... else`. Looks up a path in the includes directory, then the root (Nunjucks) or the input directory (Liquid); a `./` or `../` path starts next to the template. The first file that exists wins: a file in `node_modules` credits its package, another file becomes an entry point. Without an existing file, the first `node_modules` candidate credits its package. Treats `@11ty/eleventy` as a tooling dependency. A dynamic value, a d
-```
-
-**File**: `changelog.d/fix-eleventy-template-includes.md` (added, +3/-0)
-```diff
-@@ -0,0 +1,3 @@
-+### Fixed
-+
-+- `dead-code` no longer reports a file or a package that an Eleventy template includes. The Eleventy plugin reads the static path of each `{% include "..." %}` tag in the Nunjucks and Liquid templates. A path into `node_modules` credits its package, and another path makes the included file an entry point. ([#6330](https://github.com/fallow-rs/fallow/issues/6330))
-```
-
-**File**: `crates/core/src/plugins/eleventy.rs` (modified, +109/-20)
-```diff
-@@ -29,6 +29,11 @@
- //! its package. The `html-relative` mode copies only the files that an HTML
- //! page references, so the plugin does not read it.
+@@ -22,7 +22,10 @@
+ //! flag armed a gate: `error-severity-findings` on `dead-code`, `check` and the
+ //! combined run, `health-findings` on `health`, `security-advisory` on
+ //! `security` and `audit-verdict` on `audit`. A JSON reader then sees a failing
+-//! run without the exit code. `dupes` has no default rule, so a `dupes` run
++//! run without the exit code. A `health` run that passes no gate flag and
++//! lists neither the complexity section nor the `css` section (for example
++//! `health --score`) does not judge the findings: its `health-findings` entry
++//! is `skipped` with `enforced: false`. `dupes` has no default rule, so a `dupes` run
+ //! that armed nothing publishes no object and always exits 0. On `dupes`,
+ //! `--fail-on-issues` arms [`GateName::DuplicationFindings`].
  //!
-+//! The includes directory defaults to `_includes`, relative to the input
-+//! directory. The plugin reads it from `dir.includes` and from
-+//! `setIncludesDirectory`. `eleventy_includes` credits the files and the
-+//! packages that the templates include.
-+//!
- //! The plugin reads only the calls on a function parameter, such as the
- //! `eleventyConfig` parameter of the config function or of a local plugin
- //! function. A dynamic value and an extglob pattern stay unread.
-@@ -85,6 +90,8 @@ const TOOLING_DEPENDENCIES: &[&str] = &["@11ty/eleventy"];
- 
- const DEFAULT_DATA_DIR: &str = "_data";
- 
-+const DEFAULT_INCLUDES_DIR: &str = "_includes";
-+
- pub struct EleventyPlugin;
- 
- impl Plugin for EleventyPlugin {
-@@ -116,6 +123,27 @@ impl Plugin for EleventyPlugin {
-         TOOLING_DEPENDENCIES
-     }
- 
-+    /// A project without a config file uses the default directories, so the
-+    /// plugin reads the include tags of its templates here.
-+    fn resolve_package_json(&self, _pkg: &fallow_config::PackageJson, root: &Path) -> PluginResult {
-+        let mut result = PluginResult::default();
-+        let has_config = CONFIG_FILE_NAMES
-+            .iter()
-+            .any(|name| crate::discover::project_read::is_probed_file(&root.join(name)));
-+        if !has_config {
-+            super::eleventy_includes::credit_template_includes(
-+                &mut result,
-+                root,
-+                &super::eleventy_includes::TemplateDirs {
-+                    input: Path::new(""),
-+                    includes: Some(Path::new(DEFAULT_INCLUDES_DIR)),
-+                    formats: None,
-+                },
-+            );
-+        }
-+        result
-+    }
-+
-     fn resolve_config(&self, config_path: &Path, source: &str, root: &Path) -> PluginResult {
-         let mut result = PluginResult::default();
-         if is_shadowed_config(config_path) {
-@@ -131,7 +159,18 @@ impl Plugin for EleventyPlugin {
-         super::add_import_referenced_dependencies(&mut result, source, config_path);
- 
-         let settings = read_settings(source, config_path);
--        credit_convention_files(&mut result, &settings, root);
-+        if let Some(dirs) = template_dirs(&settings, root) {
-+            credit_convention_files(&mut result, &settings, &dirs);
-+            super::eleventy_includes::credit_template_includes(
-+                &mut result,
-+                root,
-+                &super::eleventy_includes::TemplateDirs {
-+                    input: &dirs.input,
-+                    includes: dirs.includes.as_deref(),
-+                    formats: settings.formats.as_deref(),
-+                },
-+            );
-+        }
-         for copied in &settings.passthrough {
-             credit_passthrough(&mut result, copied, root);
-         }
-@@ -158,8 +197,12 @@ fn is_shadowed_config(config_path: &Path) -> bool {
- struct EleventySettings {
-     input: Option<String>,
-     data: Option<String>,
-+    includes: Option<String>,
-     /// `false` only when the static template formats leave out `11ty.js`.
-     js_templates: bool,
-+    /// The template formats, or `None` when the config does not set them
-+    /// or sets a value that the plugin cannot read.
-+    formats: Option<Vec<String>>,
-     passthrough: Vec<String>,
- }
- 
-@@ -168,6 +211,7 @@ struct EleventySettings {
- struct ObjectSettings {
-     input: Option<String>,
-     data: Option<String>,
-+    includes: Option<String>,
-     formats: Option<TemplateFormats>,
- }
- 
-@@ -176,6 +220,7 @@ impl ObjectSettings {
-         Self {
-             input: config_parser::object_nested_string(object, &["dir", "input"]),
-             data: config_parser::object_nested_string(object, &["dir", "data"]),
-+            includes: config_parser::object_nested_string(object, &["dir", "includes"]),
-             formats: config_parser::property_expr(object, "templateFormats")
-                 .map(TemplateFormats::from_expression),
-         }
-@@ -228,6 +273,25 @@ impl TemplateFormats {
-     }
- }
- 
-+/// The formats that `formats` and each `addTemplateFormats` call give, or
-+/// `None` when the config does not set them or one value is dynamic.
-+fn static_formats(
-+    formats: Option<&TemplateFormats>,
-+    added: &[TemplateFormats],
-+) -> Option<Vec<String>> {
-+    let TemplateFormats::Static(base) = formats? else {
-+        return None;
-+    };
-+    let mut all = base.clone();
-+    for formats in added {
-+        let TemplateFormats::Static(more) = formats else {
-+            return None;
-+        };
-+        all.extend(more.iter().cloned());
-+    }
-+    Some(all)
-+}
-+
- fn split_formats(value: &str) -> Vec<String> {
-     value
-         .split(',')
-@@ -253,6 +317,7 @@ fn read_settings(source: &str, config_path: &Path) -> EleventySettings {
-         // `setTemplateFormats` replaces the formats of the config objects,
-         // and the `config` export w
-```
-
-**File**: `crates/core/src/plugins/eleventy_includes.rs` (added, +446/-0)
-```diff
-@@ -0,0 +1,446 @@
-+//! Files and packages that Eleventy templates include.
-+//!
-+//! A Nunjucks or Liquid template can paste a file into the page with
-+//! `{% include "path" %}`, for example a stylesheet into a `<style>` element.
-+//! No module imports such a file, so the plugin reads the include tags of
-+//! each `.njk` and `.liquid` file in the input and includes directories.
-+//!
-+//! Eleventy 3 looks up an include path in these directories, in order:
-+//!
-+//! - Nunjucks: the includes directory, then the working directory, which is
-+//!   the project root. A `./` or `../` path is relative to the template.
-+//! - Liquid: the includes directory, then the input directory. A `./` or
-+//!   `../` path is relative to the template first, then to these
-+//!   directories.
-+//!
-+//! The first file that exists wins. A file in `node_modules` credits its
-+//! package, and another file becomes an entry point. When no candidate
-+//! exists, for example because the dependencies are not installed, the
-+//! first candidate in `node_modules` credits its package.
-+//!
-+//! A page that `.eleventyignore` names, or whose format is not in the
-+//! static template formats, is not rendered, so the plugin skips it. A file
-+//! in the includes directory can be a layout of any page, so the plugin
-+//! reads it always.
-+//!
-+//! The plugin reads only a quoted path. A path that the template builds from
-+//! a variable stays unread. Both paths of an inline `if ... else` count. Text
-+//! in a comment, in an output expression, or in a `raw`, `verbatim` or
-+//! `comment` block is not a tag, so the plugin skips it.
-+
-+use std::path::{Path, PathBuf};
-+
-+use crate::discover::project_read;
-+
-+use super::{PluginResult, config_parser};
-+
-+/// A limit on the templates that the plugin reads, to keep the work bounded
-+/// in a large repository.
-+const MAX_TEMPLATES: usize = 10_000;
-+
-+/// A limit on the directory entries that the walk visits.
-+const MAX_WALK_ENTRIES: usize = 200_000;
-+
-+const IGNORE_FILE: &str = ".eleventyignore";
-+
-+/// The root-relative directories that Eleventy reads templates from.
-+pub(super) struct TemplateDirs<'a> {
-+    pub input: &'a Path,
-+    /// `None` when the includes directory is outside the project.
-+    pub includes: Option<&'a Path>,
-+    /// The static template formats, or `None` for the default formats.
-+    pub formats: Option<&'a [String]>,
-+}
-+
-+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-+enum Engine {
-+    Nunjucks,
-+    Liquid,
-+}
-+
-+impl Engine {
-+    fn of(path: &Path) -> Option<Self> {
-+        match path.extension()?.to_str()? {
-+            "njk" => Some(Self::Nunjucks),
-+            "liquid" => Some(Self::Liquid),
-+            _ => None,
-+        }
-+    }
-+
-+    const fn format(self) -> &'static str {
-+        match self {
-+            Self::Nunjucks => "njk",
-+            Self::Liquid => "liquid",
-+        }
-+    }
-+}
-+
-+/// Credit the files and packages that the templates include. The templates
-+/// are the files below the input directory and below the includes directory.
-+pub(super) fn credit_template_includes(
-+    result: &mut PluginResult,
-+    root: &Path,
-+    dirs: &TemplateDirs<'_>,
-+) {
-+    let ignored = ignored_pages(root, dirs.input);
-+    let mut templates = template_files(root, &root.join(dirs.input));
-+    if let Some(includes) = dirs.includes
-+        && !includes.starts_with(dirs.input)
-+    {
-+        templates.extend(template_files(root, &root.join(includes)));
-+    }
-+    for template in templates {
-+        let Some(engine) = Engine::of(&template) else {
-+            continue;
-+        };
-+        let Some(relative) = template.strip_prefix(root).ok() else {
-+            continue;
-+        };
-+        let is_layout = dirs
-+            .includes
-+            .is_some_and(|includes| relative.starts_with(includes));
-+        if !is_layout
-+            && (ignored.is_match(relative)
-+                || dirs
-+                    .formats
-+                    .is_some_and(|formats| !formats.iter().any(|f| f == engine.format())))
-+        {
-+            continue;
-+        }
-+        let Some(source) = project_read::read_project_file(root, &template) else {
-+            continue;
-+        };
-+        let template_dir = relative.parent().unwrap_or_else(|| Path::new(""));
-+        for path in include_paths(&source, engine) {
-+            credit_include(result, root, dirs, engine, template_dir, path);
-+        }
-+    }
-+}
-+
-+/// The pages that `.eleventyignore` in the root or in the input directory
-+/// names. A line names a glob or a directory, relative to the directory of
-+/// its file.
-+fn ignored_pages(root: &Path, input: &Path) -> globset::GlobSet {
-+    let mut builder = globset::GlobSetBuilder::new();
-+    let mut dirs = vec![PathBuf::new()];
-+    if !input.as_os_str().is_empty() {
-+        dirs.push(input.to_path_buf());
-+    }
-+    for dir in dirs {
-+        let Some(text) = project_read::read_project_file(root, &root.join(&dir).join(IGNORE_FILE))
-+        else {
-+           
-```
-
-**File**: `crates/core/src/plugins/mod.rs` (modified, +1/-0)
-```diff
-@@ -1841,6 +1841,7 @@ mod dumi;
- mod egg;
- mod electron;
- mod eleventy;
-+mod eleventy_includes;
- mod ember;
- mod entry_point_roles;
- mod eslint;
-```
-
-**File**: `crates/core/tests/integration_test/eleventy_plugin.rs` (modified, +153/-0)
-```diff
-@@ -119,3 +119,156 @@ fn eleventy_config_data_files_and_templates_stay_used() {
+@@ -557,10 +560,12 @@ pub struct HealthGateInputs<'a> {
+     pub baseline_staleness: Option<&'a fallow_output::BaselineStaleness>,
+     /// `--fail-on-stale-baseline`.
+     pub fail_on_stale_baseline: bool,
+-    /// The number of health findings at `error` severity (complexity findings
+-    /// whose `complexity-*` rule is `error` plus styling findings whose `css-*`
+-    /// rule is `error`).
+-    pub blocking_findings: usize,
++    /// The number of health findings at `error` severity that the default
++    /// findings gate judges (complexity findings whose `complexity-*` rule is
++    /// `error` plus styling findings whose `css-*` rule is `error`). `None`
++    /// when the run did not arm the gate: it passes no gate flag and lists
++    /// neither the complexity findings nor the styling findings.
++    pub blocking_findings: Option<usize>,
+     /// The metadata of the type-aware coupling pass, when it ran.
+     pub type_aware_meta: Option<&'a fallow_types::envelope::TypeAwareMeta>,
+     /// The `parse-error` gate, when it is armed, built with `enforced: true`.
+@@ -580,8 +585,11 @@ pub struct HealthGateInputs<'a> {
+ /// makes the run exit 0 before any gate runs, so it clamps `enforced` to false
+ /// on every entry and keeps each verdict. `health-findings` is the default
+ /// exit rule, so it is always in the object, except when `--min-severity`
+-/// replaces it. The type-aware completeness gate is not a health gate:
+-/// `--report-only` does not stop it, so its entry stays `enforced`.
++/// replaces it. It is `skipped` and not enforced when `--min-score` turns it
++/// off, and when a run without a gate flag lists neither the complexity
++/// section nor the `css` section. The type-aware completeness gate is not a
++/// health gate: `--report-only` does not stop it, so its entry stays
++/// `enforced`.
+ pub fn health_gate_outcomes(input: &HealthGateInputs<'_>) -> Option<GateOutcomes> {
+     let enforced = !input.report_only;
+     let mut gates = GateOutcomes::new();
+@@ -676,13 +684,16 @@ pub fn health_gate_outcomes(input: &HealthGateInputs<'_>) -> Option<GateOutcomes
+     if input.min_severity.is_none() {
+         gates.insert(
+             GateName::HealthFindings,
+-            if input.min_score.is_some() {
+-                // `--min-score` alone turns the findings branch off: complexity
+-                // findings become informational.
+-                GateOutcome::new(GateStatus::Skipped, false)
+-            } else {
+-                health_findings_outcome(input.blocking_findings, enforced)
+-            },
++            // `--min-score` alone turns the findings branch off: complexity
++            // findings become informational. A run that did not arm the gate
++            // has the same entry, because nothing judged its findings.
++            input
++                .blocking_findings
++                .filter(|_| input.min_score.is_none())
++                .map_or_else(
++                    || GateOutcome::new(GateStatus::Skipped, false),
++                    |blocking| health_findings_outcome(blocking, enforced),
++                ),
          );
      }
+ 
+@@ -1228,7 +1239,7 @@ mod tests {
+             runtime_coverage: None,
+             baseline_staleness: None,
+             fail_on_stale_baseline: false,
+-            blocking_findings: 0,
++            blocking_findings: Some(0),
+             type_aware_meta: None,
+             parse_error: parse_error_outcome(true, true, &files),
+             stale_threshold_override: None,
+@@ -1240,6 +1251,38 @@ mod tests {
+         assert!(!entry.fails_run());
+     }
+ 
++    #[test]
++    fn a_default_findings_gate_that_the_run_did_not_arm_is_skipped() {
++        let inputs = |blocking_findings, min_score| HealthGateInputs {
++            report_only: false,
++            min_score,
++            min_severity: None,
++            coverage_gaps: None,
++            runtime_coverage: None,
++            baseline_staleness: None,
++            fail_on_stale_baseline: false,
++            blocking_findings,
++            type_aware_meta: None,
++            parse_error: None,
++            stale_threshold_override: None,
++            unmatched_coverage: None,
++        };
++        let entry = |inputs: &
+```
+
+**File**: `crates/cli/src/health/mod.rs` (modified, +80/-26)
+```diff
+@@ -727,6 +727,24 @@ impl std::ops::DerefMut for HealthResult {
  }
-+
-+#[test]
-+fn eleventy_template_includes_credit_files_and_packages() {
-+    let dir = tempfile::tempdir().expect("temp dir");
-+    let root = dir.path();
-+    write(
-+        root,
-+        "package.json",
-+        r#"{
-+            "name": "eleventy-includes-fixture",
-+            "private": true,
-+            "type": "module",
-+            "devDependencies": {
-+                "@11ty/eleventy": "3.1.8",
-+                "prismjs": "1.30.0",
-+                "@scope/anchors": "1.0.0",
-+                "@scope/content": "1.0.0",
-+                "commented-out": "1.0.0"
-+            }
-+        }"#,
-+    );
-+    write(
-+        root,
-+        "eleventy.config.js",
-+        "export default function () {}\n\
-+         export const config = { dir: { input: 'content', includes: '../_includes' } };\n",
-+    );
-+    write(
-+        root,
-+        "content/index.njk",
-+        "{% include 'node_modules/@scope/content/a.css' %}\n",
-+    );
-+    write(
-+        root,
-+        "_includes/layouts/base.njk",
-+        "<style>{% include \"css/index.css\" %}</style>\n\
-+         {# <style>{% include \"node_modules/commented-out/a.css\" %}</style> #}\n\
-+         <script type=\"module\">{%- include \"node_modules/@scope/anchors/a.js\" -%}</script>\n\
-+         {% include \"partials/inline.js\" %}\n\
-+         {% raw %}{% include \"css/raw-example.css\" %}{% endraw %}\n\
-+         {% include \"css/\" + name %}\n",
-+    );
-+    write(
-+        root,
-+        "_includes/layouts/post.liquid",
-+        "<style>{% include 'node_modules/prismjs/themes/prism.css' %}</style>\n",
-+    );
-+    write(root, "css/index.css", "@import './nested.css';\n");
-+    write(root, "css/nested.css", "a { color: red; }\n");
-+    write(root, "css/raw-example.css", "a { color: blue; }\n");
-+    write(root, "css/orphan.css", "a { color: green; }\n");
-+    write(
-+        root,
-+        "_includes/partials/inline.js",
-+        "document.title = 'x';\n",
-+    );
-+
-+    let config = create_config(root.to_path_buf());
-+    let results = fallow_core::analyze(&config).expect("analysis should succeed");
-+
-+    let unused_files = unused_file_paths(root, &results);
-+    for used in [
-+        "css/index.css",
-+        "css/nested.css",
-+        "_includes/partials/inline.js",
-+    ] {
-+        assert!(
-+            !unused_files.iter().any(|path| path == used),
-+            "a template includes {used}. unused_files={unused_files:?}"
+ 
+ impl HealthResult {
++    /// Count the blocking findings again from the listed findings.
++    ///
++    /// The audit lowers the gate severity of some findings after the analysis
++    /// (test files, estimated CRAP under `new-only`), and its runs list every
++    /// finding. Without the new count, the status line of its complexity
++    /// section shows a failure for findings that cannot fail the verdict.
++    #[must_use]
++    pub fn with_listed_findings_gate(mut self) -> Self {
++        self.analysis.findings_gate = fallow_engine::health::HealthFindingsGate::from_findings(
++            self.analysis
++                .report
++                .findings
++                .iter()
++                .map(|finding| &finding.violation),
 +        );
-+    }
-+    for unused in ["css/orphan.css", "css/raw-example.css"] {
-+        assert!(
-+            unused_files.iter().any(|path| path == unused),
-+            "no template includes {unused}. unused_files={unused_files:?}"
-+        );
++        self
 +    }
 +
-+    let unused_dev_deps: Vec<&str> = results
-+        .unused_dev_dependencies
-+        .iter()
-+        .map(|dep| dep.dep.package_name.as_str())
-+        .collect();
-+    for dep in ["prismjs", "@scope/anchors", "@scope/content"] {
-+        assert!(
-+            !unused_dev_deps.contains(&dep),
-+            "a template includes a file of {dep}. unused_dev_deps={unused_dev_deps:?}"
-+        );
-+    }
-+    assert!(
-+        unused_dev_deps.contains(&"commented-out"),
-+        "an include in a template comment credits nothing. unused_dev_deps={unused_dev_deps:?}"
-+    );
+     /// The view of this result that the audit attribution reads.
+     pub fn audit_view(&self) -> fallow_api::audit_run::HealthView<'_> {
+         fallow_api::audit_run::HealthView {
+@@ -747,8 +765,9 @@ impl HealthResult {
+ /// the lines. Standalone `fallow health` invocations pass `false`.
+ ///
+ /// Exit-code gating (when `report_only` is `false`): the score gate
+-/// (`--min-score`), the findings gate (`--min-severity`, or any finding when
+-/// no gate flag is set), the runtime-coverage gate, the opt-in stale-baseline
++/// (`--min-score`), the findings gate (`--min-severity`, or the default gate
++/// of `default_findings_gate_count` when no gate flag is set), the
++/// runtime-coverage gate, the opt-in stale-baseline
+ /// gate (`--fail-on-stale-baseline`) and the coverage-gap gate are
+ /// OR-combined. `report_only` short-circuits all of them to
+ /// `ExitCode::SUCCESS` after rendering. Combined and audit callers pass
+@@ -888,14 +907,10 @@ fn health_gate_outcomes(
+                 result.report.health_score.as_ref().map(|score| score.score),
+             )
+         }),
+-        min_severity: options.gates.min_severity.map(|floor| {
+-            (
+-                floor,
+-                blocking_complexity_findings(result)
+-                    .filter(|finding| finding.severity >= floor)
+-                    .count(),
+-            )
+-        }),
++        min_severity: options
++            .gates
++            .min_severity
++            .map(|floor| (floor, result.findings_gate.blocking_at_or_above(floor))),
+         coverage_gaps: result
+             .should_fail_on_coverage_gaps
+             .then_some(result.coverage_gaps_has_error_findings),
+@@ -906,7 +921,7 @@ fn health_gate_outcomes(
+             .then(|| has_failing_runtime_coverage(result)),
+         baseline_staleness: result.report.summary.baseline_staleness.as_ref(),
+         fail_on_stale_baseline: options.gates.fail_on_stale_baseline,
+-        blocking_findings: blocking_findings_count(result),
++        blocking_findings: default_findings_gate_count(result, options),
+         type_aware_meta: result.type_aware_meta.as_ref(),
+         parse_error: health_parse_error_outcome(result, options),
+         stale_threshold_override: health_stale_threshold_override_outcome(result, options),
+@@ -1275,39 +1290,73 @@ fn score_gate_failed(result: &HealthResult, options: HealthPrintOptions<'_>) ->
+ 
+ fn findings_gate_failed(result: &HealthResult, options: HealthPrintOptions<'_>) -> bool {
+     if let Some(min_sev) = options.gates.min_severity {
+-        blocking_complexity_findings(result).any(|f| f.severity >= min_sev)
++        result.findings_gate.blocking_at_or_above(min_sev) > 0
+     } else if options.gates.min_score.is_none() {
+-        blocking_findings_count(result) > 0
++        default_findings_gate_count(result, options).is_some_and(|blocking| blocking > 0)
+     } else {
+         false
+     }
+ }
+ 
+-/// Complexity findings whose `complexity-*` rule resolves to `error`.
++/// The count that the default `health-findings` gate judges on a standalone
++/// run, or `None` when the run does not arm the gate.
++///
++/// `--fail-on-issues` and `--ci` arm the gate for every complexity finding,
++/// whatever the run lists. Without them, the gate judges what the run lists:
++/// the complexity findings when the `complexity` section is in the report,
++/// and the styling findings when the `css` section is. A run that lists
++/// neither, for example `--score`, `--hotspots` or `--format badge`, asked
++/// for a view and not for a verdict on the findings, so it exits 0 and its
++/// gate entry is `skipped`.
+ ///
+-/// The rule applies first. `--min-severity` then filters these findings by
+-/// band, so a `warn` finding never fails the run, whatever its band.
+-fn blocking_complexity_findings(
++/// `--top` never changes the count: an armed gate reads the engine count,
++/// which covers the findings that the cut removed.
++fn default_findings_gate_count(
+     result: &HealthResult,
+-) -> impl Iterator<Item = &fallow_output::HealthFinding> {
++    options: HealthPrintOptions<'_>,
++) -> Option<usize> {
++    use fallow_output::HealthSection;
++
++    //
+```
+
+---
+
+### Incident Patch 2: `6fbf46ca` (2026-12-16)
+**Commit Message**: fix(lsp): decide diagnostic staleness by the content that the analysis read (#6713)
+
+* fix(lsp): decide diagnostic staleness by the content that the analysis read
+
+The language server put the results of a run onto a document by comparing
+document versions and a disk match that it took when the run started. The
+analysis reads the files later, so neither proves that a buffer has the
+content of the results.
+
+The dead-code run of an editor session now returns the content hash of
+each file that it parsed (`EditorDeadCodeAnalysisOutput::source_hashes`).
+The server compares that hash with the hash of the open buffer. For a file
+that the analysis reads without a parse, such as a `package.json`, the
+server reads the disk after the run and accepts the content only when the
+file did not change during the run. Publishing, pull diagnostics, code
+lenses, hovers and the suppress code actions share this check.
+
+- Documents, the pull cache and the run evidence use one key for each
+  file, the URI that `Uri::from_file_path` gives. Messages about an open
+  document use the URI spelling of the client. A client that does not
+  percent-encode `(`, `)`, `+` or `@` no longer gets diagnostics on unsaved
+  
+
+**File**: `changelog.d/t3-fix-lsp-diagnostic-staleness.md` (added, +30/-0)
+```diff
+@@ -0,0 +1,30 @@
++### Fixed
++
++- **The language server no longer shows findings on the wrong lines of a
++  buffer that differs from the file it analyzed.** The server now compares
++  the content of each open buffer with the content that the analysis read,
++  instead of document versions and a disk comparison at another moment.
++  This fixes wrong-line diagnostics after another tool rewrites an open
++  file (also for a client without a file watcher, such as Neovim on Linux),
++  and after a file is opened, edited and saved during a run. A buffer that
++  is edited and restored during a run now gets its findings.
++  (Closes [#6698](https://github.com/fallow-rs/fallow/issues/6698),
++  [#6699](https://github.com/fallow-rs/fallow/issues/6699),
++  [#6700](https://github.com/fallow-rs/fallow/issues/6700),
++  [#6701](https://github.com/fallow-rs/fallow/issues/6701))
++- **The language server matches a document whose URI the client does not
++  percent-encode.** Zed and Helix leave `(`, `)`, `+` and `@` as they are,
++  so files in a Next.js route group, SvelteKit `+page.ts` files and `@scope`
++  directories got diagnostics on unsaved edits and an empty pull report.
++  The server now uses one identity for each file and answers with the URI
++  spelling of the client.
++  (Closes [#6696](https://github.com/fallow-rs/fallow/issues/6696))
++- **Pull diagnostics no longer return the ranges of the saved file for an
++  edited buffer.** A `textDocument/diagnostic` report now has a `resultId`,
++  and the server answers `unchanged` when the client already holds the
++  result.
++  (Closes [#6697](https://github.com/fallow-rs/fallow/issues/6697))
++- **Code lenses, hovers and the "Dismiss this security candidate" actions no
++  longer use the line numbers of the last analysis on an edited buffer.**
++  They return when the buffer has the analyzed content again.
++  (Closes [#6702](https://github.com/fallow-rs/fallow/issues/6702))
+```
+
+**File**: `crates/api/src/editor.rs` (modified, +25/-8)
+```diff
+@@ -2,7 +2,7 @@
+ 
+ use std::path::{Path, PathBuf};
+ 
+-use rustc_hash::FxHashSet;
++use rustc_hash::{FxHashMap, FxHashSet};
+ 
+ use fallow_types::{discover::DiscoveredFile, extract::ModuleInfo};
+ 
+@@ -282,6 +282,14 @@ pub struct EditorDeadCodeAnalysisOutput {
+     pub modules: Option<Vec<ModuleInfo>>,
+     /// Retained discovered-file records matching `modules`.
+     pub files: Option<Vec<DiscoveredFile>>,
++    /// The content hash of each source file that this analysis parsed, by
++    /// path. A finding in a file belongs to the content with this hash.
++    /// [`editor_source_hash`] gives the comparable hash of an editor buffer.
++    /// A file that the analysis reads without a parse, such as a
++    /// `package.json`, has no entry. Only
++    /// [`EditorAnalysisSession::analyze_project_with_changed_files`] fills
++    /// the map.
++    pub source_hashes: FxHashMap<PathBuf, u64>,
+ }
+ 
+ impl EditorDeadCodeAnalysisOutput {
+@@ -290,10 +298,19 @@ impl EditorDeadCodeAnalysisOutput {
+             results: output.results,
+             modules: output.modules,
+             files: output.files,
++            source_hashes: FxHashMap::default(),
+         }
+     }
+ }
+ 
++/// The hash that [`EditorDeadCodeAnalysisOutput::source_hashes`] has for a
++/// file with the content `text`. The leading byte order mark does not count,
++/// because an editor buffer usually has none.
++#[must_use]
++pub fn editor_source_hash(text: &str) -> u64 {
++    fallow_engine::source::source_content_hash(text)
 +}
 +
-+#[test]
-+fn eleventy_template_includes_without_a_config_file_use_the_default_dirs() {
-+    let dir = tempfile::tempdir().expect("temp dir");
-+    let root = dir.path();
-+    write(
-+        root,
-+        "package.json",
-+        r#"{ "name": "eleventy-no-config", "private": true, "scripts": { "build": "eleventy" },
-+            "devDependencies": { "@11ty/eleventy": "3.1.8" } }"#,
-+    );
-+    write(
-+        root,
-+        "index.njk",
-+        "<style>{% include \"paint.css\" %}</style>\n",
-+    );
-+    write(root, "_includes/paint.css", "a { color: red; }\n");
-+    write(root, "orphan.css", "a { color: blue; }\n");
+ /// Editor-facing inline complexity signal for code lens and similar surfaces.
+ ///
+ /// The finding is derived from retained typed engine parse artifacts, but the
+@@ -750,31 +767,31 @@ impl EditorAnalysisSession {
+         retain_complexity_artifacts: bool,
+         changed_files: Option<&FxHashSet<PathBuf>>,
+     ) -> fallow_engine::EngineResult<EditorProjectAnalysisOutput> {
+-        let artifacts = if self.runs_duplication {
++        let mut artifacts = if self.runs_duplication {
+             self.inner.analyze_project_with_artifacts(
+                 duplicates_config,
+                 fallow_engine::project_analysis::ProjectAnalysisArtifactOptions {
+                     retain_complexity_artifacts,
+                     changed_files: changed_files.cloned(),
++                    collect_file_hashes: true,
+                     ..fallow_engine::project_analysis::ProjectAnalysisArtifactOptions::default()
+                 },
+             )?
+         } else {
+             fallow_engine::project_analysis::ProjectAnalysisArtifacts {
+                 dead_code: self
+                     .inner
+-                    .analyze_dead_code_with_artifacts(retain_complexity_artifacts, false)?,
++                    .analyze_dead_code_with_file_hashes(retain_complexity_artifacts)?,
+                 duplication: fallow_types::duplicates::DuplicationReport::default(),
+                 ignored_clone_groups: Vec::new(),
+                 changed_files: changed_files.cloned(),
+                 source_fingerprints: None,
+             }
+         };
+-        Ok(
+-            self.with_resolved_rule_severities(EditorProjectAnalysisOutput::from_engine(
+-                artifacts.into_output(),
+-            )),
+-        )
++        let source_hashes = std::mem::take(&mut artifacts.dead_code.file_hashes);
++        let mut output = EditorProjectAnalysisOutput::from_engine(artifacts.into_output());
++        output.dead_code.source_hashes = source_hashes;
++        Ok(self.with_resolved_rule_severities(output))
+     }
+ 
+     /// Narrow the dead-code findings and clone groups of this project to a
+```
+
+**File**: `crates/api/src/lib.rs` (modified, +3/-3)
+```diff
+@@ -121,9 +121,9 @@ pub use editor::{
+     EditorInlineComplexityExceeded, EditorInlineComplexityFinding, EditorMirroredDirectory,
+     EditorProjectAnalysisOutput, EditorRefactoringKind, EditorRefactoringSuggestion,
+     EditorSessionParseCounts, collect_inline_complexity, editor_duplicates, editor_extract,
+-    editor_results, editor_security, editor_suppress, filter_inline_complexity_by_change_scope,
+-    filter_inline_complexity_by_changed_files, resolve_git_toplevel,
+-    try_get_changed_files_with_toplevel,
++    editor_results, editor_security, editor_source_hash, editor_suppress,
++    filter_inline_complexity_by_change_scope, filter_inline_complexity_by_changed_files,
++    resolve_git_toplevel, try_get_changed_files_with_toplevel,
+ };
+ pub use explain::{
+     AUDIT_RULES, CHECK_RULES, DUPES_RULES, FLAGS_RULES, HEALTH_RULES, MUTATION_RULES, RuleDef,
+```
+
+**File**: `crates/api/src/runtime/audit.rs` (modified, +1/-0)
+```diff
+@@ -896,6 +896,7 @@ fn run_dead_code_and_duplication_with_project_artifacts(
+                 retain_graph: input.retain_dead_code_artifacts,
+                 changed_files: input.changed_files.cloned(),
+                 collect_source_fingerprints: false,
++                collect_file_hashes: false,
+             },
+         )
+         .map_err(|err| {
+```
+
+**File**: `crates/api/src/runtime/combined.rs` (modified, +1/-0)
+```diff
+@@ -485,6 +485,7 @@ fn analyze_project_artifacts_for_combined(
+                 retain_graph: retain_dead_code_artifacts,
+                 changed_files: run.changed_files.cloned(),
+                 collect_source_fingerprints: false,
++                collect_file_hashes: false,
+             },
+         )
+         .map_err(|err| {
+```
+
+**File**: `crates/benchmarks/benches/component_engine.rs` (modified, +1/-0)
+```diff
+@@ -957,6 +957,7 @@ fn component_engine_project_analysis_artifacts(c: &mut Criterion) {
+                             retain_complexity_artifacts: true,
+                             retain_graph: true,
+                             collect_source_fingerprints: true,
++                            collect_file_hashes: false,
+                             ..ProjectAnalysisArtifactOptions::default()
+                         },
+                     )
+```
+
+**File**: `crates/engine/src/lib.rs` (modified, +1/-0)
+```diff
+@@ -791,6 +791,7 @@ mod tests {
+                     retain_graph: true,
+                     changed_files: Some(changed_files),
+                     collect_source_fingerprints: true,
++                    collect_file_hashes: false,
+                 },
+             )
+             .expect("project analysis succeeds");
+```
+
+**File**: `crates/engine/src/project_analysis.rs` (modified, +3/-0)
+```diff
+@@ -22,4 +22,7 @@ pub struct ProjectAnalysisArtifactOptions {
+     pub changed_files: Option<FxHashSet<PathBuf>>,
+     /// Collect source metadata fingerprints for follow-up cache decisions.
+     pub collect_source_fingerprints: bool,
++    /// Collect the content hash of each parsed file, also when the module
++    /// graph is dropped.
++    pub collect_file_hashes: bool,
+ }
+```
+
+---
+
+### Incident Patch 3: `1259a852` (2026-12-15)
+**Commit Message**: feat: add v4 rule aliases, per-code security config, and migrate v4 bridge (#6676)
+
+* feat: add v4 rule aliases, per-code security config, and migrate v4 bridge
+
+Add the v3.59 compatibility bridge for v4 rule names and security configuration:
+
+- Accept the four v4 complexity aliases (high-cyclomatic-complexity,
+  high-cognitive-complexity, high-crap-score, long-file) in rules,
+  overrides, extends conflict checks, and JSON Schema.
+- Backport v4 per-code security rules (all 50 codes), security-sinks and
+  server-leaks groups, explicit off semantics, opt-in rule protection
+  (hardcoded-secret, secret-to-network), and validated security.candidates.
+- Refuse configs that mix legacy v3 and v4 security settings with exit
+  code 2, and add --only-rules / --skip-rules to fallow security.
+- Accept security-sinks, server-leaks, and all 50 security rule codes in
+  suppression comments and stale-suppression tracking; bump extraction
+  and duplication cache versions.
+- Rename --preserve-v3-severities to --preserve-v3-defaults, undo the
+  coverage-gaps to coverage-gap rewrite, migrate security.categories into
+  per-code rules and optional security.candidates, create .fallowrc.json
+  when no conf
+
+**File**: `.agents/skills/fallow/references/cli-reference.md` (modified, +2/-2)
+```diff
+@@ -89,13 +89,13 @@ Every fallow command with its purpose and key flags. The table is regenerated fr
+ | `baselines` | Maintain committed baselines: `baselines prune` removes the entries of fixed findings and never adds one | `prune --check`, `prune --only`, `prune --dead-code-baseline`, `prune --health-baseline`, `prune --dupes-baseline`, `prune --production`, `prune --include-entry-exports` |
+ | `decision-surface` | Surface the consequential structural DECISIONS a change embeds (the apex of the review brief), each framed as a judgment question with the routed expert to ask | `--max-decisions` |
+ | `impact` | Show what fallow has done for you: how many issues it is surfacing, the trend since the last recorded run, and how many commits it contained at the pre-commit gate | `--all`, `--sort`, `--limit` |
+-| `security` | Surface opt-in local security candidates for agent verification (not confirmed vulnerabilities). Rule families include the graph rule `client-server-leak`, a data-driven `tainted-sink` catalogue, and the include-required `hardcoded-secret` category for provider-prefix credentials and high-entropy literals assigned to secret-shaped identifiers. Most catalogue rows require non-literal input; narrowly literal-aware rows flag deterministic unsafe literals. Rules default off; suppress a file with `// fallow-ignore-file security-sink`; scope categories with `security.categories`. Add project-local request object names with `security.requestReceivers`; it extends the built-in `req` / `request` / `ctx` / `context` / `event` allowlist for HTTP `query`, `params`, and `body` reads. `hardcoded-secret` runs only when listed in `security.categories.include`. | `--format human\|json\|sarif`, `--changed-since`, `--file`, `--diff-file`, `--workspace`, `--changed-workspaces`, `--surface`, `--ci`, `--fail-on-issues`, `--sarif-file`, `--summary` |
++| `security` | Surface opt-in local security candidates for agent verification (not confirmed vulnerabilities). Rule families include the graph rule `client-server-leak`, a data-driven `tainted-sink` catalogue, and the include-required `hardcoded-secret` category for provider-prefix credentials and high-entropy literals assigned to secret-shaped identifiers. Most catalogue rows require non-literal input; narrowly literal-aware rows flag deterministic unsafe literals. Rules default off; suppress a file with `// fallow-ignore-file security-sink`; scope categories with `security.categories`. Add project-local request object names with `security.requestReceivers`; it extends the built-in `req` / `request` / `ctx` / `context` / `event` allowlist for HTTP `query`, `params`, and `body` reads. `hardcoded-secret` runs only when listed in `security.categories.include`. | `--format human\|json\|sarif`, `--changed-since`, `--file`, `--diff-file`, `--workspace`, `--changed-workspaces`, `--surface`, `--only-rules`, `--skip-rules`, `--ci`, `--fail-on-issues`, `--sarif-file`, `--summary` |
+ | `report` | Render a saved `--format json` results file in another format without re-running analysis (analyze once, render annotations and the job summary from the same file). With a CI format, `--mutation-report` adds a saved `fallow mutation --format json` report, and `--mutation-not-run` states why mutation testing did not run. | `--from`, `--mutation-report`, `--mutation-not-run` |
+ | `schema` | Dump CLI definition as JSON | `--cli-reference` |
+ | `feedback` | Send feedback to the Fallow maintainers as a GitHub issue | `message`, `--type`, `--impact`, `--task`, `--command`, `--expected`, `--actual`, `--agent` |
+ | `ci-template` | Print or vendor CI integration templates |  |
+ | `migrate` | Import a knip, jscpd, or stylelint config | `--dry-run`, `--from PATH` |
+-| `migrate v4` | Preview a Fallow project upgrade | `--dry-run`, `--preserve-v3-severities`, `--write` |
++| `migrate v4` | Preview a Fallow project upgrade | `--dry-run`, `--preserve-v3-defaults`, `--write` |
+ | `license` | Manage the local license JWT for continuous/cloud runtime monitoring (activate, status, refresh, deactivate) | `activate --trial --email <addr>`, `activate --from-file`, `activate --stdin`, `status`, `refresh`, `deactivate` |
+ | `telemetry` | Manage opt-in, off-by-default product telemetry (never collects code, paths, or names). Agents must not enable it; only the user may | `status`, `enable`, `disable`, `inspect --example` |
+ | `coverage` | Runtime coverage setup, focused analysis, and cloud inventory workflow helper | `setup`, `setup --yes`, `setup --non-interactive`, `analyze --runtime-coverage <path>`, `analyze --cloud --repo owner/repo`, `upload-inventory` |
+```
+
+**File**: `.agents/skills/fallow/references/cli/migrate.md` (modified, +6/-5)
+```diff
+@@ -5,18 +5,19 @@ Use `fallow migrate v4` to upgrade a Fallow project.
+ 
+ ## Upgrade to v4
+ 
+-Run `fallow migrate v4 --dry-run --preserve-v3-severities` on the source
++Run `fallow migrate v4 --dry-run --preserve-v3-defaults` on the source
+ revision that produced the baselines. Use `--config <path>` to select a
+ project config. Without `--write`, the command only shows a diff. Use
+ `--format json` for the file paths, diffs, and notes.
+ 
+ Review rule suggestions, duplicate settings, and each baseline path.
+-A path under `baselines` also applies outside `audit`. The severity flag
+-sets implicit rule severities to their v3 values and leaves explicit rules
+-in place. Omit it to use the v4 defaults for implicit rules.
++A path under `baselines` also applies outside `audit`. The defaults flag
++sets implicit rule severities and `security.candidates` to their v3 values and
++leaves explicit rules in place. Omit it to use the v4 defaults for implicit
++rules and security detection.
+ 
+ After approval, repeat the preview command with `--write` in place of
+-`--dry-run`. Read the new files with v4. For an embedded regression
++`--dry-run`. Read the new files with v3.59 or v4. For an embedded regression
+ baseline, pass `--regression-baseline fallow-regression.json` with
+ `--fail-on-regression`.
+ 
+```
+
+**File**: `.agents/skills/fallow/references/cli/security.md` (modified, +3/-1)
+```diff
+@@ -67,8 +67,10 @@ Build-config and test files are excluded from candidate generation. The open-red
+ | `--runtime-coverage` | `string` | - | Path to runtime coverage input (a V8 directory, a single V8 JSON file, or an Istanbul `coverage-final.json`). Adds runtime execution state to `tainted-sink` candidates as a ranking signal. A single local capture is free; continuous or multi-capture monitoring requires a license (see `fallow license`) |
+ | `--min-invocations-hot` | `string` | `100` | Minimum invocation count to classify a function as a hot path when `--runtime-coverage` is set |
+ | `--file` | `string` | - | Only report security candidates in or reachable from the specified files (repeatable). Fallow still builds the full project graph and scopes output to matching anchors or trace hops |
+-| `--gate` | `new\|newly-reachable` | - | Opt-in regression gate: exit with code 8 when the change adds a security-sink candidate (`new`) or makes one reachable from an entry point (`newly-reachable`). `new` needs a diff source (`--changed-since`, `--diff-file`, or `--diff-stdin`) and checks changed lines only. `newly-reachable` compares with the base tree of `--changed-since <ref>`; a diff-only input exits with code 2. On a failed verdict, human output says `REVIEW REQUIRED`. JSON output adds a `gate` block (`mode`, `verdict`, `new_count`), and SARIF output holds the verdict in `run.properties.fallowGate`. |
++| `--gate` | `new\|newly-reachable` | - | Opt-in regression gate: exit with code 8 when the change adds a security-sink candidate (`new`) or makes one reachable from an entry point (`newly-reachable`). `new` needs a diff source (`--changed-since`, `--diff-file`, or `--diff-stdin`) and checks changed lines only. `newly-reachable` compares with the base tree of `--changed-since <ref>`; a diff-only input exits with code 2. On failure, human output says `REVIEW REQUIRED`, JSON adds a `gate` block, and SARIF sets `run.properties.fallowGate`. |
+ | `--surface` | `bool` | `false` | Include the attack-surface inventory in JSON output |
++| `--only-rules` | `angular-trusted-html\|cleartext-transport\|code-injection\|command-injection\|dangerous-html\|deprecated-cipher\|dom-document-write\|dynamic-module-load\|dynamic-regex\|electron-unsafe-webpreferences\|hardcoded-secret\|header-injection\|insecure-cookie\|insecure-randomness\|insecure-temp-file\|jquery-html\|jwt-alg-none\|jwt-verify-missing-algorithms\|llm-call-injection\|mass-assignment\|mysql-multiple-statements\|nextjs-open-redirect\|nosql-injection\|open-redirect\|path-traversal\|permissive-cors\|postmessage-wildcard-origin\|prototype-pollution\|react-router-open-redirect\|redos-regex\|remix-open-redirect\|resource-amplification\|route-send-file\|secret-pii-log\|secret-to-network\|sql-injection\|ssrf\|ssti\|template-escape-bypass\|tls-validation-disabled\|unsafe-buffer-alloc\|unsafe-deserialization\|weak-crypto\|webview-injection\|world-writable-permission\|xpath-injection\|xxe\|zip-slip\|client-server-leak\|server-only-import\|security-sinks\|server-leaks` | - | Report only these security rules. A name is a rule code (for example `sql-injection`, `client-server-leak`, `hardcoded-secret`) or a group: `security-sinks`, `server-leaks`. Comma-separated or repeated. An empty list reports nothing. `security-sinks` does not enable opt-in rules |
++| `--skip-rules` | `angular-trusted-html\|cleartext-transport\|code-injection\|command-injection\|dangerous-html\|deprecated-cipher\|dom-document-write\|dynamic-module-load\|dynamic-regex\|electron-unsafe-webpreferences\|hardcoded-secret\|header-injection\|insecure-cookie\|insecure-randomness\|insecure-temp-file\|jquery-html\|jwt-alg-none\|jwt-verify-missing-algorithms\|llm-call-injection\|mass-assignment\|mysql-multiple-statements\|nextjs-open-redirect\|nosql-injection\|open-redirect\|path-traversal\|permissive-cors\|postmessage-wildcard-origin\|prototype-pollution\|react-router-open-redirect\|redos-regex\|remix-open-redirect\|resource-amplification\|route-send-file\|secret-pii-log\|secret-to-network\|sql-injection\|ssrf\|ssti\|template-escape-bypass\|tls-validation-disabled\|unsafe-buffer-alloc\|unsafe-deserialization\|weak-crypto\|webview-injection\|world-writable-permission\|xpath-injection\|xxe\|zip-slip\|client-server-leak\|server-only-import\|security-sinks\|server-leaks` | - | Report every security rule except these. Takes the same names as `--only-rules` |
+ 
+ Common global flags for this command: [`--format`](global-flags.md), [`--quiet`](global-flags.md), [`--changed-since`](global-flags.md), [`--diff-file`](global-flags.md), [`--diff-stdin`](global-flags.md), [`--workspace`](global-flags.md), [`--changed-workspaces`](global-flags.md).
+ <!-- generated:flags:security:end -->
+```
+
+**File**: `.claude/skills/fallow/references/cli-reference.md` (modified, +2/-2)
+```diff
+@@ -89,13 +89,13 @@ Every fallow command with its purpose and key flags. The table is regenerated fr
+ | `baselines` | Maintain committed baselines: `baselines prune` removes the entries of fixed findings and never adds one | `prune --check`, `prune --only`, `prune --dead-code-baseline`, `prune --health-baseline`, `prune --dupes-baseline`, `prune --production`, `prune --include-entry-exports` |
+ | `decision-surface` | Surface the consequential structural DECISIONS a change embeds (the apex of the review brief), each framed as a judgment question with the routed expert to ask | `--max-decisions` |
+ | `impact` | Show what fallow has done for you: how many issues it is surfacing, the trend since the last recorded run, and how many commits it contained at the pre-commit gate | `--all`, `--sort`, `--limit` |
+-| `security` | Surface opt-in local security candidates for agent verification (not confirmed vulnerabilities). Rule families include the graph rule `client-server-leak`, a data-driven `tainted-sink` catalogue, and the include-required `hardcoded-secret` category for provider-prefix credentials and high-entropy literals assigned to secret-shaped identifiers. Most catalogue rows require non-literal input; narrowly literal-aware rows flag deterministic unsafe literals. Rules default off; suppress a file with `// fallow-ignore-file security-sink`; scope categories with `security.categories`. Add project-local request object names with `security.requestReceivers`; it extends the built-in `req` / `request` / `ctx` / `context` / `event` allowlist for HTTP `query`, `params`, and `body` reads. `hardcoded-secret` runs only when listed in `security.categories.include`. | `--format human\|json\|sarif`, `--changed-since`, `--file`, `--diff-file`, `--workspace`, `--changed-workspaces`, `--surface`, `--ci`, `--fail-on-issues`, `--sarif-file`, `--summary` |
++| `security` | Surface opt-in local security candidates for agent verification (not confirmed vulnerabilities). Rule families include the graph rule `client-server-leak`, a data-driven `tainted-sink` catalogue, and the include-required `hardcoded-secret` category for provider-prefix credentials and high-entropy literals assigned to secret-shaped identifiers. Most catalogue rows require non-literal input; narrowly literal-aware rows flag deterministic unsafe literals. Rules default off; suppress a file with `// fallow-ignore-file security-sink`; scope categories with `security.categories`. Add project-local request object names with `security.requestReceivers`; it extends the built-in `req` / `request` / `ctx` / `context` / `event` allowlist for HTTP `query`, `params`, and `body` reads. `hardcoded-secret` runs only when listed in `security.categories.include`. | `--format human\|json\|sarif`, `--changed-since`, `--file`, `--diff-file`, `--workspace`, `--changed-workspaces`, `--surface`, `--only-rules`, `--skip-rules`, `--ci`, `--fail-on-issues`, `--sarif-file`, `--summary` |
+ | `report` | Render a saved `--format json` results file in another format without re-running analysis (analyze once, render annotations and the job summary from the same file). With a CI format, `--mutation-report` adds a saved `fallow mutation --format json` report, and `--mutation-not-run` states why mutation testing did not run. | `--from`, `--mutation-report`, `--mutation-not-run` |
+ | `schema` | Dump CLI definition as JSON | `--cli-reference` |
+ | `feedback` | Send feedback to the Fallow maintainers as a GitHub issue | `message`, `--type`, `--impact`, `--task`, `--command`, `--expected`, `--actual`, `--agent` |
+ | `ci-template` | Print or vendor CI integration templates |  |
+ | `migrate` | Import a knip, jscpd, or stylelint config | `--dry-run`, `--from PATH` |
+-| `migrate v4` | Preview a Fallow project upgrade | `--dry-run`, `--preserve-v3-severities`, `--write` |
++| `migrate v4` | Preview a Fallow project upgrade | `--dry-run`, `--preserve-v3-defaults`, `--write` |
+ | `license` | Manage the local license JWT for continuous/cloud runtime monitoring (activate, status, refresh, deactivate) | `activate --trial --email <addr>`, `activate --from-file`, `activate --stdin`, `status`, `refresh`, `deactivate` |
+ | `telemetry` | Manage opt-in, off-by-default product telemetry (never collects code, paths, or names). Agents must not enable it; only the user may | `status`, `enable`, `disable`, `inspect --example` |
+ | `coverage` | Runtime coverage setup, focused analysis, and cloud inventory workflow helper | `setup`, `setup --yes`, `setup --non-interactive`, `analyze --runtime-coverage <path>`, `analyze --cloud --repo owner/repo`, `upload-inventory` |
+```
+
+**File**: `.claude/skills/fallow/references/cli/migrate.md` (modified, +6/-5)
+```diff
+@@ -5,18 +5,19 @@ Use `fallow migrate v4` to upgrade a Fallow project.
+ 
+ ## Upgrade to v4
+ 
+-Run `fallow migrate v4 --dry-run --preserve-v3-severities` on the source
++Run `fallow migrate v4 --dry-run --preserve-v3-defaults` on the source
+ revision that produced the baselines. Use `--config <path>` to select a
+ project config. Without `--write`, the command only shows a diff. Use
+ `--format json` for the file paths, diffs, and notes.
+ 
+ Review rule suggestions, duplicate settings, and each baseline path.
+-A path under `baselines` also applies outside `audit`. The severity flag
+-sets implicit rule severities to their v3 values and leaves explicit rules
+-in place. Omit it to use the v4 defaults for implicit rules.
++A path under `baselines` also applies outside `audit`. The defaults flag
++sets implicit rule severities and `security.candidates` to their v3 values and
++leaves explicit rules in place. Omit it to use the v4 defaults for implicit
++rules and security detection.
+ 
+ After approval, repeat the preview command with `--write` in place of
+-`--dry-run`. Read the new files with v4. For an embedded regression
++`--dry-run`. Read the new files with v3.59 or v4. For an embedded regression
+ baseline, pass `--regression-baseline fallow-regression.json` with
+ `--fail-on-regression`.
+ 
+```
+
+**File**: `.claude/skills/fallow/references/cli/security.md` (modified, +3/-1)
+```diff
+@@ -67,8 +67,10 @@ Build-config and test files are excluded from candidate generation. The open-red
+ | `--runtime-coverage` | `string` | - | Path to runtime coverage input (a V8 directory, a single V8 JSON file, or an Istanbul `coverage-final.json`). Adds runtime execution state to `tainted-sink` candidates as a ranking signal. A single local capture is free; continuous or multi-capture monitoring requires a license (see `fallow license`) |
+ | `--min-invocations-hot` | `string` | `100` | Minimum invocation count to classify a function as a hot path when `--runtime-coverage` is set |
+ | `--file` | `string` | - | Only report security candidates in or reachable from the specified files (repeatable). Fallow still builds the full project graph and scopes output to matching anchors or trace hops |
+-| `--gate` | `new\|newly-reachable` | - | Opt-in regression gate: exit with code 8 when the change adds a security-sink candidate (`new`) or makes one reachable from an entry point (`newly-reachable`). `new` needs a diff source (`--changed-since`, `--diff-file`, or `--diff-stdin`) and checks changed lines only. `newly-reachable` compares with the base tree of `--changed-since <ref>`; a diff-only input exits with code 2. On a failed verdict, human output says `REVIEW REQUIRED`. JSON output adds a `gate` block (`mode`, `verdict`, `new_count`), and SARIF output holds the verdict in `run.properties.fallowGate`. |
++| `--gate` | `new\|newly-reachable` | - | Opt-in regression gate: exit with code 8 when the change adds a security-sink candidate (`new`) or makes one reachable from an entry point (`newly-reachable`). `new` needs a diff source (`--changed-since`, `--diff-file`, or `--diff-stdin`) and checks changed lines only. `newly-reachable` compares with the base tree of `--changed-since <ref>`; a diff-only input exits with code 2. On failure, human output says `REVIEW REQUIRED`, JSON adds a `gate` block, and SARIF sets `run.properties.fallowGate`. |
+ | `--surface` | `bool` | `false` | Include the attack-surface inventory in JSON output |
++| `--only-rules` | `angular-trusted-html\|cleartext-transport\|code-injection\|command-injection\|dangerous-html\|deprecated-cipher\|dom-document-write\|dynamic-module-load\|dynamic-regex\|electron-unsafe-webpreferences\|hardcoded-secret\|header-injection\|insecure-cookie\|insecure-randomness\|insecure-temp-file\|jquery-html\|jwt-alg-none\|jwt-verify-missing-algorithms\|llm-call-injection\|mass-assignment\|mysql-multiple-statements\|nextjs-open-redirect\|nosql-injection\|open-redirect\|path-traversal\|permissive-cors\|postmessage-wildcard-origin\|prototype-pollution\|react-router-open-redirect\|redos-regex\|remix-open-redirect\|resource-amplification\|route-send-file\|secret-pii-log\|secret-to-network\|sql-injection\|ssrf\|ssti\|template-escape-bypass\|tls-validation-disabled\|unsafe-buffer-alloc\|unsafe-deserialization\|weak-crypto\|webview-injection\|world-writable-permission\|xpath-injection\|xxe\|zip-slip\|client-server-leak\|server-only-import\|security-sinks\|server-leaks` | - | Report only these security rules. A name is a rule code (for example `sql-injection`, `client-server-leak`, `hardcoded-secret`) or a group: `security-sinks`, `server-leaks`. Comma-separated or repeated. An empty list reports nothing. `security-sinks` does not enable opt-in rules |
++| `--skip-rules` | `angular-trusted-html\|cleartext-transport\|code-injection\|command-injection\|dangerous-html\|deprecated-cipher\|dom-document-write\|dynamic-module-load\|dynamic-regex\|electron-unsafe-webpreferences\|hardcoded-secret\|header-injection\|insecure-cookie\|insecure-randomness\|insecure-temp-file\|jquery-html\|jwt-alg-none\|jwt-verify-missing-algorithms\|llm-call-injection\|mass-assignment\|mysql-multiple-statements\|nextjs-open-redirect\|nosql-injection\|open-redirect\|path-traversal\|permissive-cors\|postmessage-wildcard-origin\|prototype-pollution\|react-router-open-redirect\|redos-regex\|remix-open-redirect\|resource-amplification\|route-send-file\|secret-pii-log\|secret-to-network\|sql-injection\|ssrf\|ssti\|template-escape-bypass\|tls-validation-disabled\|unsafe-buffer-alloc\|unsafe-deserialization\|weak-crypto\|webview-injection\|world-writable-permission\|xpath-injection\|xxe\|zip-slip\|client-server-leak\|server-only-import\|security-sinks\|server-leaks` | - | Report every security rule except these. Takes the same names as `--only-rules` |
+ 
+ Common global flags for this command: [`--format`](global-flags.md), [`--quiet`](global-flags.md), [`--changed-since`](global-flags.md), [`--diff-file`](global-flags.md), [`--diff-stdin`](global-flags.md), [`--workspace`](global-flags.md), [`--changed-workspaces`](global-flags.md).
+ <!-- generated:flags:security:end -->
+```
+
+**File**: `changelog.d/feat-migrate-v4-upgrade-support.md` (modified, +1/-1)
+```diff
+@@ -2,7 +2,7 @@
+ 
+ - **Preview the upgrade to v4 with `fallow migrate v4`.** Review the config
+   and baseline changes before you add `--write`. Use
+-  `--preserve-v3-severities` to keep v3 rule defaults. The command stops if a
++  `--preserve-v3-defaults` to keep v3 rule defaults and security candidates. The command stops if a
+   baseline lacks the identities that v4 needs. The command writes the
+   baseline and config files in the v4 format, so v4 reads them with no second
+   migration. Rule keys become the report codes of the rules. It also upgrades the regression file `fallow-regression.json`.
+```
+
+**File**: `changelog.d/feat-v359-d14-rule-aliases.md` (added, +26/-0)
+```diff
+@@ -0,0 +1,26 @@
++### Added
 +
-+    let config = create_config(root.to_path_buf());
-+    let results = fallow_core::analyze(&config).expect("analysis should succeed");
-+    let unused_files = unused_file_paths(root, &results);
-+    assert!(
-+        !unused_files
-+            .iter()
-+            .any(|path| path == "_includes/paint.css"),
-+        "index.njk includes _includes/paint.css. unused_files={unused_files:?}"
-+    );
-+    assert!(
-+        unused_files.iter().any(|path| path == "orphan.css"),
-+        "no template includes orphan.css. unused_files={unused_files:?}"
-+    );
-+}
++- **v4 rule names and per-code security config on v3.59.** Config files now
++  accept the v4 complexity aliases (`high-cyclomatic-complexity`,
++  `high-cognitive-complexity`, `high-crap-score`, `long-file`), the v4 security
++  groups (`security-sinks`, `server-leaks`), all 50 individual security rule
++  codes, and `security.candidates`. Explicit `off` under any v4 security code
++  or group stays `off` on every command, including `fallow security`. Group
++  settings never enable opt-in rules (`hardcoded-secret`, `secret-to-network`).
++  Mixing legacy v3 and v4 security settings fails with exit code 2.
++- **Security rule selection and per-code suppressions.** `fallow security` now
++  accepts `--only-rules` and `--skip-rules` with rule codes and the
++  `security-sinks` and `server-leaks` groups. Inline and file suppression
++  comments accept `security-sinks`, `server-leaks`, and all 50 security rule
++  codes.
 +
-+#[test]
-+fn eleventy_includes_dir_outside_the_project_keeps_the_data_files() {
-+    let dir = tempfile::tempdir().expect("temp dir");
-+    let root = dir.path();
-+    write(
-+        root,
-+        "package.json",
-+        r#"{ "name": "eleventy-external-includes", "private": true, "type": "module",
-+            "devDependencies": { "@11ty/eleventy": "3.1.8" } }"#,
-+    );
-+    write(
-+        root,
-+        "eleventy.config.js",
-+   
++### Changed
++
++- **`fallow migrate v4` uses `--preserve-v3-defaults` and migrates security
++  categories.** `--preserve-v3-defaults` replaces `--preserve-v3-severities`,
++  pins v3 rule defaults without pinning either security family, writes
++  `security.candidates`, and creates `.fallowrc.json` when no config file
++  exists. The migration rewrites `security.categories` into per-code `rules`
++  entries, removes legacy top-level `"off"` on `security-sink` and
++  `security-client-server-leak`, rewrites the four complexity keys and both
++  security group names, and keeps `coverage-gaps` unchanged.
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #6369** (2026-12-13): fix(type-aware): skip identical dependency duplicates under skipLibCheck (@BartWaardenburg)
-- **PR #6366** (2026-12-13): docs(ci): make the input and flag descriptions match the behavior (@BartWaardenburg)
-- **PR #6365** (2026-12-13): test(mutation): cover all six regex class-escape swaps (@BartWaardenburg)
-- **PR #6363** (2026-12-13): docs(ci): use the fallow terms in the action and GitLab template descriptions (@BartWaardenburg)
-- **PR #6361** (2026-12-13): fix: raise the fallow-mod version in the skills companion sync (@BartWaardenburg)
-- **PR #6360** (2026-12-13): fix(plugins): scope the config credit of ESLint, TypeScript and root configs (@BartWaardenburg)
+- **PR #6762** (2026-12-16): fix(ci): track the renamed duplication cache across branch syncs (@BartWaardenburg)
+- **PR #6759** (2026-12-16): test(mcp): pass cached telemetry status into extract_call_signal on v4 (@BartWaardenburg)
+- **PR #6758** (closed): fix(ci): omit review suggestion when removing the last export of a module (@brixtonpham)
+- **PR #6757** (2026-12-16): fix(cli): mark unused-type fixable in metadata and align bare fallow config_fixable (@BartWaardenburg)
+- **PR #6747** (2026-12-16): fix(schema): include every explainable rule in the v4 registry (@BartWaardenburg)
+- **PR #6746** (2026-12-16): docs: link Fallow Cloud production runtime coverage in READMEs (@BartWaardenburg)
 
 ---
 
@@ -1676,33 +1208,34 @@ The include reader now matches Eleventy 3.1.8 more closely:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. type-aware): skip identical dependency duplicates under skipLibCheck
+## X. health): judge all findings in explicit gates and never cut gates with --top
 
 **RULE**:
-When implementing operations in `changelog.d/fix-skiplibcheck-duplicate-identifier.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in fallow-rs/fallow. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.agents/skills/fallow/references/cli/health.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in fallow-rs/fallow. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `a0576825`: type-aware): skip identical dependency duplicates under skipLibCheck. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `b7507fea`: health): judge all findings in explicit gates and never cut gates with --top. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `changelog.d/fix-skiplibcheck-duplicate-identifier.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.agents/skills/fallow/references/cli/health.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-### Fixed
-
-- **Type-aware analysis no longer marks a project `unavailable` for an identical duplicate declaration in a dependency `.d.ts` file under `skipLibCheck`.** For example, `cloudflare@5.2.0` declares `FileFromPathOptions` two times with the same text. A project that reached those types failed `require: "complete"` with `blocking-diagnostics`, while `tsc --noEmit` passed. Fallow now skips a duplicate identifier (TS2300) at the top level of a dependency module `.d.ts` file when each declaration of the name has the same text. A duplicate with different declarations still blocks, because it can change what a project name resolves to. (Closes [#6367](https://github.com/fallow-rs/fallow/issues/6367))
+| `--top` | `string` | - | List only the N most complex functions, file scores, hotspots and refactoring targets. Never changes the exit code |
+| A section flag without `--complexity`, or `--format badge` (no gate flag) | always (the findings are not judged) | never |
+| `--fail-on-issues` / `--ci` | no function exceeds a threshold, whatever the run lists | any function exceeds a threshold |
+A gate flag arms a findings gate that judges every function above a threshold that the baseline does not accept, whatever the run lists. `--min-severity`, `--fail-on-issues` and `--ci` fail such a run also with a section flag (`--score`, `--hotspots`, `--ownership`, `--file-scores`, `--targets`, `--coverage-gaps`, `--trend`) or `--format badge`, where the `findings` array is empty: read `gate_outcomes`. Without a gate flag, the default gate judges the findings that the run lists. A run that lists no complexity findings (a section flag without `--complexity`, or `--format badge`) shows a view: it exits 0, and `gate_outcomes["health-findings"]` is `{"status": "skipped", "enforced": false}`, as under `--min-score`. `--top` limits the listed rows and never changes the exit code or `gate_outcomes`: w
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+| `--top` | `string` | - | Show only the N most complex functions. Also limits file scores, hotspots and refactoring targets to N entries |
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `a0576825` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `b7507fea` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

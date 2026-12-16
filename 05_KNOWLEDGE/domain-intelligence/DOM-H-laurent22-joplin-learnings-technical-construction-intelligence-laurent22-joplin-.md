@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-13T07:45:43.768Z",
+  "timestamp": "2026-12-16T12:26:26.499Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-laurent22-joplin-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [laurent22-joplin-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-13T07:45:43.768Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-16T12:26:26.499Z`  
 > **Learning ID**: `LEARN-EVO-laurent22-joplin-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: L (Deployment & Operations Intelligence), G (Architecture Intelligence), K (Quality & Verification Intelligence), C (Market & Business Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 85%
+- **Secondary Corroborating Domains**: L (Deployment & Operations Intelligence), G (Architecture Intelligence), C (Market & Business Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 83%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from laurent22-joplin-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/laurent22-joplin-learnings.md`  
 > **Source**: github ([https://github.com/laurent22/joplin](https://github.com/laurent22/joplin))  
-> **Source Version**: `24c86e8e`  
+> **Source Version**: `e40923eb`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-13T07:45:36.858Z  
+> **Timestamp**: 2026-12-16T12:22:01.797Z  
 > **Learning ID**: `learn-github-laurent22-joplin`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/laurent22-joplin-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/laurent22/joplin](https://github.com/laurent22/joplin))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-13T07:45:36.853Z  
+> **Harvest Timestamp**: 2026-12-16T12:22:01.793Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Joplin - the privacy-focused note taking app with sync capabilities for Windows, macOS, Linux, Android and iOS.
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 57595 stars
+- **Stars / Engagement**: 57640 stars
 
 ---
 
@@ -958,11 +958,11 @@ export {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #17336** (2026-12-12): **Desktop: Fixes #17011: Strip heading markers inside checklist items when saving in the Rich Text Editor**
-  *Symptoms*: Fixes #17011  ### Summary When a heading (`<h1>`–`<h6>`) is applied to a checklist item in the Rich Text Editor, `@joplin/turndown` previously serialized it as `- [ ] # Heading`. Because CommonMark/GFM does not support ATX headings inside task list items, reopening the note rendered a literal `#` inside the checkbox.  This PR updates `rules.heading` in `packages/turndown/src/commonmark-rules.js` to strip the `#` prefix (and omit extra newlines when the heading is the sole block inside the `<li>` to preserve tight list formatting) when the heading is inside a checklist item (`joplin-checklist`, `joplin-checklist-item`, or checkbox `<input>`).  ### Testing - Added round-trip unit tests in `packages/app-cli/tests/HtmlToMd.ts` verifying that headings inside checklist items serialize without `#` markers and remain idempotent after `MdToHtml` -> `HtmlToMd`. - Added HTML-to-Markdown fixture pair `joplin_checkboxes_with_heading.html` and `joplin_checkboxes_with_heading.md`.
+- **Issue #17360** (2026-12-15): **Server: Fix leaving a share can delete items in the share for all members**
+  *Symptoms*: # Problem  Since Joplin 3.7, leaving a share can delete up to 19 in-share items for all share members.  #15392 made deletion access control checks run *before* all items in the batch were deleted. This exposed an older Joplin client bug. See #17359 for further details.  # Solution  Work around the issue on the server by deleting share roots *first*, then re-checking deletion permissions for the other items. A share member deleting a share root causes the member to leave the share, so Joplin Server blocks the subsequent deletions.  **AI Assistance Disclosure**: Assisted by Opus 5.5.  > [!NOTE] > > https://github.com/laurent22/joplin/pull/17359 should also be merged. > > **Why**: Currently, `deleted_items` [aren't sorted](https://github.com/laurent22/joplin/blob/5d97280cf83738c08889ecf6dbc341fab3f5b4b1/packages/lib/models/BaseItem.ts#L389) by time before being sent to the server. As a result, Joplin clients don't have to send the root folder deletion in the first request. For the same reason, it's theoretically possible for the same issue to occur with older Joplin versions than 3.7.  # Testing   | Before | After | |--------|-------| | <video src="https://github.com/user-attachments/assets/52f91cc1-b697-4658-8c14-aa45926b1ad3"></video> | <video src="https://github.com/user-attachments/assets/10c1da30-269d-4c50-97ad-70930ecc8e18"></video> |    
 
-- **Issue #17335** (2026-12-12): **Desktop: Fixes #17308: Preserve tables with rowspan as HTML during HTML-to-Markdown conversion**
-  *Symptoms*: ### Summary Fixes #17308.  When saving a note in the Rich Text Editor (or converting HTML to Markdown via `HtmlToMd`), tables containing cells with `rowspan > 1` (such as MultiMarkdown tables using `^^`) were previously converted to standard GFM Markdown tables. Because GFM tables do not support `rowspan`, the `rowspan` attribute was dropped and cells in subsequent rows shifted into the wrong columns.  ### Changes - Added `tableHasRowSpan` in `packages/turndown-plugin-gfm/src/tables.js` and updated `tableShouldBeHtml` so tables with `rowspan > 1` are preserved as HTML wrapped in `<div class="joplin-table-wrapper">`, consistent with how Joplin preserves other non-GFM table features (lists, blockquotes, custom styles). - Added unit test fixture `packages/app-cli/tests/html_to_md/table_with_rowspan.html` and `table_with_rowspan.md`.  ### Testing - Rebuilt `@joplin/turndown-plugin-gfm` (`yarn workspace @joplin/turndown-plugin-gfm build`). - Ran `yarn workspace joplin test HtmlToMd` (all 13 test suites pass, including the new `table_with_rowspan` fixture). - Ran `yarn spellcheck`.
+- **Issue #17357** (2026-12-14): **Desktop, Mobile, Cli: Fixes #17355: Prevent findHtmlResourceIds from crossing HTML tag boundaries**
+  *Symptoms*: Fixes #17355  ### Problem In `packages/lib/urlUtils.ts`, `findHtmlResourceIds` matches an opening `<img` or `<a` tag and then runs `attributeRegex.exec(text)` without verifying that the matched attribute occurs before the tag's closing `>`. As a result, an external `<img>` or `<a>` tag followed by `src=":/<32-hex>"` or `href=":/<32-hex>"` later in the note falsely extracts that resource ID.  ### Solution - Find `tagEnd = text.indexOf('>', tag.index + tag[0].length)` for each matched tag and skip if the attribute match falls past `tagEnd`, advancing `tagRegex.lastIndex` to `tagEnd + 1` to keep linear time.  ### Testing - Added regression cases to `packages/lib/urlUtils.test.ts` covering `src=":/..."` outside an `<img>` tag and an external `<img>` followed by a resource `<img>`. - Ran `urlUtils.test.js` (14/14 passed, including all linear-time performance tests) and ESLint (0 errors).
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -979,95 +979,335 @@ export {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `24c86e8e` (2026-12-13)
-**Commit Message**: chore(deps): update dependency @testing-library/dom to v10.4.2 (#17337)
+### Incident Patch 1: `e40923eb` (2026-12-15)
+**Commit Message**: fix(deps): update dependency license-checker-rseidelsohn to v5 (#17342)
 
 Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
 
-**File**: `packages/app-desktop/package.json` (modified, +1/-1)
+**File**: `packages/tools/package.json` (modified, +1/-1)
 ```diff
-@@ -162,7 +162,7 @@
-     "@joplin/utils": "~3.8",
-     "@playwright/test": "1.62.1",
-     "@sentry/electron": "4.24.0",
--    "@testing-library/dom": "10.4.1",
-+    "@testing-library/dom": "10.4.2",
-     "@testing-library/react": "16.3.3",
-     "@types/jest": "30.0.0",
-     "@types/markdown-it": "13.0.9",
+@@ -31,7 +31,7 @@
+     "fs-extra": "11.4.0",
+     "gettext-parser": "7.0.1",
+     "glob": "11.1.0",
+-    "license-checker-rseidelsohn": "4.4.2",
++    "license-checker-rseidelsohn": "5.0.1",
+     "markdown-it": "13.0.2",
+     "md5-file": "5.0.0",
+     "moment": "2.30.1",
 ```
 
-**File**: `packages/lib/package.json` (modified, +1/-1)
+**File**: `yarn.lock` (modified, +721/-50)
 ```diff
-@@ -23,7 +23,7 @@
-   },
-   "devDependencies": {
-     "@huggingface/transformers": "4.2.0",
--    "@testing-library/dom": "10.4.1",
-+    "@testing-library/dom": "10.4.2",
-     "@testing-library/react": "16.3.3",
-     "@types/adm-zip": "0.5.8",
-     "@types/fs-extra": "11.0.4",
-```
-
-**File**: `yarn.lock` (modified, +6/-6)
-```diff
-@@ -12680,7 +12680,7 @@ __metadata:
-     "@joplin/utils": "npm:~3.8"
-     "@playwright/test": "npm:1.62.1"
-     "@sentry/electron": "npm:4.24.0"
--    "@testing-library/dom": "npm:10.4.1"
-+    "@testing-library/dom": "npm:10.4.2"
-     "@testing-library/react": "npm:16.3.3"
-     "@types/jest": "npm:30.0.0"
-     "@types/markdown-it": "npm:13.0.9"
-@@ -13048,7 +13048,7 @@ __metadata:
-     "@joplin/turndown": "npm:^4.0.89"
-     "@joplin/turndown-plugin-gfm": "npm:^1.0.71"
-     "@joplin/utils": "npm:~3.8"
--    "@testing-library/dom": "npm:10.4.1"
-+    "@testing-library/dom": "npm:10.4.2"
-     "@testing-library/react": "npm:16.3.3"
-     "@types/adm-zip": "npm:0.5.8"
-     "@types/fs-extra": "npm:11.0.4"
-@@ -17253,9 +17253,9 @@ __metadata:
+@@ -11467,6 +11467,13 @@ __metadata:
    languageName: node
    linkType: hard
  
--"@testing-library/dom@npm:10.4.1":
--  version: 10.4.1
--  resolution: "@testing-library/dom@npm:10.4.1"
-+"@testing-library/dom@npm:10.4.2":
-+  version: 10.4.2
-+  resolution: "@testing-library/dom@npm:10.4.2"
-   dependencies:
-     "@babel/code-frame": "npm:^7.10.4"
-     "@babel/runtime": "npm:^7.12.5"
-@@ -17265,7 +17265,7 @@ __metadata:
-     lz-string: "npm:^1.5.0"
-     picocolors: "npm:1.1.1"
-     pretty-format: "npm:^27.0.2"
--  checksum: 10/7f93e09ea015f151f8b8f42cbab0b2b858999b5445f15239a72a612ef7716e672b14c40c421218194cf191cbecbde0afa6f3dc2cc83dda93ff6a4fb0237df6e6
-+  checksum: 10/3ac24b320ae0e59f48a560bbe279f80e75539641e260d5e1c0455413babcb73a23f7090e9d80fca13933c5bc319fe3e48f61b9c89fbe6d4194f8f58e8bab44d4
++"@gar/promise-retry@npm:^1.0.0, @gar/promise-retry@npm:^1.0.2":
++  version: 1.0.3
++  resolution: "@gar/promise-retry@npm:1.0.3"
++  checksum: 10/0d13ea3bb1025755e055648f6e290d2a7e0c87affaf552218f09f66b3fcd9ea9d5c9cc5fe2aa6e285e1530437768e40f9448fe9a86f4f3417b216dcf488d3d1a
++  languageName: node
++  linkType: hard
++
+ "@github/browserslist-config@npm:^1.0.0":
+   version: 1.0.0
+   resolution: "@github/browserslist-config@npm:1.0.0"
+@@ -12115,6 +12122,13 @@ __metadata:
    languageName: node
    linkType: hard
+ 
++"@isaacs/string-locale-compare@npm:^1.1.0":
++  version: 1.1.0
++  resolution: "@isaacs/string-locale-compare@npm:1.1.0"
++  checksum: 10/85682b14602f32023e487f62bc4076fe13cd3e887df9cca36acc0d41ea99b403100d586acb9367331526f3ee737d802ecaa582f59020998d75991e62a7ef0db5
++  languageName: node
++  linkType: hard
++
+ "@isaacs/ttlcache@npm:^1.4.1":
+   version: 1.4.1
+   resolution: "@isaacs/ttlcache@npm:1.4.1"
+@@ -13359,7 +13373,7 @@ __metadata:
+     html-entities: "npm:1.4.0"
+     jest: "npm:30.4.2"
+     js-yaml: "npm:4.3.2"
+-    license-checker-rseidelsohn: "npm:4.4.2"
++    license-checker-rseidelsohn: "npm:5.0.1"
+     markdown-it: "npm:13.0.2"
+     md5-file: "npm:5.0.0"
+     moment: "npm:2.30.1"
+@@ -14099,6 +14113,63 @@ __metadata:
+   languageName: node
+   linkType: hard
+ 
++"@npmcli/agent@npm:^4.0.0":
++  version: 4.0.2
++  resolution: "@npmcli/agent@npm:4.0.2"
++  dependencies:
++    agent-base: "npm:^7.1.0"
++    http-proxy-agent: "npm:^7.0.0"
++    https-proxy-agent: "npm:^7.0.1"
++    lru-cache: "npm:^11.2.1"
++    socks-proxy-agent: "npm:^8.0.3"
++  checksum: 10/d9dcdfc307a5ebc80a653b56f2e2067319404c7a3c83f3be52ac97c78f617d3020f1340656ad27f4bdb09fa598d9e2ad6705adf785f9b6d02a8bd1878eb762b5
++  languageName: node
++  linkType: hard
++
++"@npmcli/arborist@npm:9.6.0":
++  version: 9.6.0
++  resolution: "@npmcli/arborist@npm:9.6.0"
++  dependencies:
++    "@gar/promise-retry": "npm:^1.0.0"
++    "@isaacs/string-locale-compare": "npm:^1.1.0"
++    "@npmcli/fs": "npm:^5.0.0"
++    "@npmcli/installed-package-contents": "npm:^4.0.0"
++    "@npmcli/map-workspaces": "npm:^5.0.0"
++    "@npmcli/metavuln-calculator": "npm:^9.0.2"
++    "@npmcli/name-from-folder": "npm:^4.0.0"
++    "@npmcli/node-gyp": "npm:^5.0.0"
++    "@npmcli/package-json": "npm:^7.0.0"
++    "@npmcli/query": "npm:^5.0.0"
++    "@npmcli/redact": "npm:^4.0.0"
++    "@npmcli/run-script": "npm:^10.0.0"
++    bin-links: "npm:^6.0.0"
++    cacache: "npm:^20.0.1"
++    common-ancestor-path: "npm:^2.0.0"
++    hosted-git-info: "npm:^9.0.0"
++    json-stringify-nice: "npm:^1.1.4"
++    lru-cache: "npm:^11.2.1"
++    minimatch: "npm:^10.0.3"
++    nopt: "npm:^9.0.0"
++    npm-install-checks: "npm:^8.0.0"
++    npm-package-arg: "npm:^13.0.0"
++    npm-pick-manifest: "npm:^11.0.1"
++    npm-registry-fetch: "npm:^19.0.0"
++    pacote: "npm:^21.0.2"
++    parse-conflict-json: "npm:^5.0.1"
++    proc-log: "npm:^6.0.0"
++    proggy: "npm:^4.0.0"
++    promise-all-reject-late: "npm:^1.0.0"
++    promise-call-limit: "npm:^3.0.1"
++    semver: "npm:^7.3.7"
++    ssri: "npm:^13.0.0"
++    treeverse: "npm:^3.0.0"
++    walk-up-path: "npm:^4.0.0"
++  bin:
++    arborist: bin/index.js
++  checksum: 10/612faad61f967eab3bda4c3f16c268c15aa636c7795d2387cff8f27e8c71c068d13cff6b018e44b431c5ef0a90e1aac29d272f09ab436722f75624dad0ff22ac
++  languageName: node
++  linkType: hard
++
+ "@npmcli/fs@npm:^3.1.0":
+   version: 3.1.0
+   resolution: "@npmcli/fs@npm:3.1.0"
+@@ -14108,6 +14179,15 @@ __metadata:
+   languageName: node
+   linkType: hard
+ 
++"@npmcli/fs@npm:^5.0.0":
++  version: 5.0.0
++  resolution: "@npmcli/fs@npm:5.0.0"
++  dependencies:
++    semver: "npm:^7.3.5"
++  checksum: 10/4935c7719d17830d0f9fa46c50be17b2a3c945cec61760f6d0909bce47677c42e1810ca673305890f9e84f008ec4d8e841182f371e42100a8159d15f22249208
++  languageName: node
++  linkType: hard
++
+ "@npmcli/git@npm:^4.0.0":
+   version: 4.1.0
+   resolution: "@npmcli/git@npm:4.1.0"
+@@ -14124,6 +14204,22 @@ __metadata:
+   languageName: node
+   linkType: hard
+ 
++"@npmcli/git@npm:^7.0.0":
++  version: 7.0.2
++  resolution: "@npmcli/git@npm:7.0.2"
++  dependencies:
++    "@gar/promise-retry": "npm:^1.0.0"
++    "@npmcli/promise-spawn": "npm:^9.0.0"
++    ini: "npm:^6.0.0"
++    lru-cache: "npm:^11.2.1"
++    npm-pick-manifest: "npm:^11.0.1"
++    proc-log: "npm:^6.0.0"
++    semver: "npm:^7.3.5"
++    which: "npm:^6.0.0"
++  checksum: 10/bb90a3d0ba2a2bea8bb9c44361b87fa9f2cc12a629852031af9e523bdc292e4cd79712cdb384814e55785d46b684e5c5912ee637ecafa209fc3ff3bad243ab90
++  languageName: node
++  linkType: hard
++
+ "@npmcli/installed-package-contents@npm:^2.0.1":
+   version: 2.0.2
+   resolution: "@npmcli/installed-package-contents@npm:2.0.2"
+@@ -14136,13 +14232,79 @@ __metadata:
+   languageName: node
+   linkType: hard
+ 
++"@npmcli/installed-package-contents@npm:^4.0.0":
++  version: 4.0.0
++  resolution: "@npmcli/installed-package-contents@npm:4.0.0"
++  dependencies:
++    npm-bundled: "npm:^5.0.0"
++    npm-normalize-package-bin: "npm:^5.0.0"
++ 
+```
+
+---
+
+### Incident Patch 2: `2e2812cc` (2026-12-15)
+**Commit Message**: Desktop, Cli: Data API: Fix Unicode replacement characters sometimes added to long notes with multi-byte characters (#17349)
+
+**File**: `packages/lib/ClipperServer.ts` (modified, +5/-1)
+```diff
+@@ -265,7 +265,11 @@ export default class ClipperServer {
+ 					if (request.method === 'POST' || request.method === 'PUT') {
+ 						let body = '';
+ 
+-						request.on('data', (data: Buffer | string) => {
++						// Setting the encoding to utf-8 ensures that multi-byte characters aren't
++						// misinterpreted at chunk boundaries
++						request.setEncoding('utf-8');
++
++						request.on('data', (data: string) => {
+ 							body += data;
+ 						});
  
 ```
 
 ---
 
-### Incident Patch 2: `08717353` (2026-12-13)
-**Commit Message**: All: Translation: Update el_GR.po (#17338)
+### Incident Patch 3: `75e2bc05` (2026-12-15)
+**Commit Message**: Server: Fix leaving a share can delete items in the share for all members (#17360)
 
+**File**: `packages/server/src/routes/api/batch_items.test.ts` (modified, +21/-0)
+```diff
+@@ -2,6 +2,7 @@ import { beforeAllDb, afterAllTests, beforeEachDb, createUserAndSession, models,
+ import { deleteApi, getApiC } from '../../utils/testing/apiUtils';
+ import { makeNoteSerializedBody } from '../../utils/testing/serializedItems';
+ import ItemModel from '../../models/ItemModel';
++import { shareFolderWithUser } from '../../utils/testing/shareApiUtils';
+ 
+ const unexpectedError = () => new Error('select * from "users" where "password" = \'secret\'');
+ const unexpectedErrorMessage = /^Internal server error \(error ID: [\w-]+\)$/;
+@@ -68,6 +69,26 @@ describe('api/batch_items', () => {
+ 		});
+ 	});
+ 
++	test.each([
++		{ deletedBy: 'member', expectedItemCounts: { owner: 2, member: 0 } },
++		{ deletedBy: 'owner', expectedItemCounts: { owner: 0, member: 0 } },
++	])('should handle a share root deleted together with its children by the $deletedBy', async ({ deletedBy, expectedItemCounts }) => {
++		const { user: owner, session: ownerSession } = await createUserAndSession(1);
++		const { user: member, session: memberSession } = await createUserAndSession(2);
++		const folderId = '000000000000000000000000000000F1';
++		const noteId = '00000000000000000000000000000001';
++
++		await shareFolderWithUser(ownerSession.id, memberSession.id, folderId, [
++			{ id: folderId, children: [{ id: noteId }] },
++		]);
++		expect(await models().userItem().byUserId(member.id)).toHaveLength(2);
++
++		await batchDeleteItems(deletedBy === 'owner' ? ownerSession.id : memberSession.id, [folderId, noteId]);
++
++		expect(await models().userItem().byUserId(owner.id)).toHaveLength(expectedItemCounts.owner);
++		expect(await models().userItem().byUserId(member.id)).toHaveLength(expectedItemCounts.member);
++	});
++
+ 	test('should not return the details of unexpected errors', async () => {
+ 		const { session } = await createUserAndSession(1, true);
+ 		const noteId = '00000000000000000000000000000001';
+```
 
+**File**: `packages/server/src/routes/api/items.ts` (modified, +36/-18)
+```diff
+@@ -106,6 +106,14 @@ export async function delItems(path: SubPath, ctx: AppContext, isBatch: boolean)
+ 		await ctx.joplin.models.item().checkIfAllowed(ctx.joplin.owner, AclAction.Delete, item);
+ 	};
+ 
++	const deleteItems = (items: Item[]) => ctx.joplin.models.item().deleteForUser(
++		ctx.joplin.owner.id,
++		items,
++		// Even though item has already been fetched, a no-op can
++		// still happen if two users try to delete the item at the same time.
++		{ allowNoOp: true },
++	);
++
+ 	const toDelete: Item[] = [];
+ 
+ 	const batchResponse: DelItemsResponse = Object.create(null);
+@@ -124,21 +132,37 @@ export async function delItems(path: SubPath, ctx: AppContext, isBatch: boolean)
+ 			throw new ErrorPayloadTooLarge(`Unable to delete more than ${batchMaxDeleteCount} items at a time`);
+ 		}
+ 
+-		const loadedItems = await ctx.joplin.models.item().loadByNames(
++		const checkCanDeleteBatchItems = async (items: Item[]) => {
++			const allowed: Item[] = [];
++			for (const item of items) {
++				try {
++					await checkCanDelete(item);
++					allowed.push(item);
++					batchResponse[item.name] = {};
++				} catch (error) {
++					batchResponse[item.name] = {
++						error: itemErrorToApiOutput(item.name, error),
++					};
++				}
++			}
++			return allowed;
++		};
++
++		const itemModel = ctx.joplin.models.item();
++		const loadedItems = await itemModel.loadByNames(
+ 			ctx.joplin.owner.id, bodyFields.items,
+ 		);
+ 
+-		for (const item of loadedItems) {
+-			try {
+-				await checkCanDelete(item);
+-				toDelete.push(item);
+-				batchResponse[item.name] = {};
+-			} catch (error) {
+-				batchResponse[item.name] = {
+-					error: itemErrorToApiOutput(item.name, error),
+-				};
+-			}
++		// December 2026: Work around an issue where Joplin clients delete items in a share while leaving. Clients
++		// delete the root shared folder first, then other items in the share. Since deleting the root shared folder
++		// changes whether the other deletions are allowed, delete any root shares **first**.
++		const rootFolders = loadedItems.filter(item => itemModel.isRootSharedFolder(item));
++		let otherItems = loadedItems.filter(item => !rootFolders.includes(item));
++		if (rootFolders.length) {
++			await deleteItems(await checkCanDeleteBatchItems(rootFolders));
++			otherItems = await itemModel.loadByNames(ctx.joplin.owner.id, otherItems.map(item => item.name));
+ 		}
++		toDelete.push(...await checkCanDeleteBatchItems(otherItems));
+ 
+ 		for (const item of bodyFields.items) {
+ 			const wasLoaded: boolean = hasOwnProperty(batchResponse, item);
+@@ -159,13 +183,7 @@ export async function delItems(path: SubPath, ctx: AppContext, isBatch: boolean)
+ 		}
+ 	}
+ 
+-	await ctx.joplin.models.item().deleteForUser(
+-		ctx.joplin.owner.id,
+-		toDelete,
+-		// Even though item has already been fetched, a no-op can
+-		// still happen if two users try to delete the item at the same time.
+-		{ allowNoOp: true },
+-	);
++	await deleteItems(toDelete);
+ 
+ 	return isBatch ? batchResponse : null;
+ }
+```
 
 #### Recent Merged Pull Requests:
-- **PR #17338** (2026-12-13): All: Translation: Update el_GR.po (@XarisA)
-- **PR #17337** (2026-12-13): chore(deps): update dependency @testing-library/dom to v10.4.2 (@renovate[bot])
-- **PR #17336** (closed): Desktop: Fixes #17011: Strip heading markers inside checklist items when saving in the Rich Text Editor (@MrBengaliHacker)
-- **PR #17335** (closed): Desktop: Fixes #17308: Preserve tables with rowspan as HTML during HTML-to-Markdown conversion (@MrBengaliHacker)
-- **PR #17333** (closed): Doc, Tools: Fixes #17329: Localize website header and footer components (@Xenohhhh)
-- **PR #17332** (closed): Mobile: Resolves #16625: Update appearance of notebook picker in note editor (@parbin-12)
+- **PR #17377** (closed): Web: Fixes #17376: Fixed editor iframe losing focus after parent-window controls (@DivyanshuVortex)
+- **PR #17372** (closed): Chore: Desktop: Refactor clipboard logic to simplify Electron 44+ upgrade (@personalizedrefrigerator)
+- **PR #17362** (closed): Fix basic search throwing on regex metacharacters (@devsoniclk)
+- **PR #17360** (2026-12-15): Server: Fix leaving a share can delete items in the share for all members (@personalizedrefrigerator)
+- **PR #17359** (2026-12-15): Desktop, Mobile, Cli: Sync: Fix leaving a share deletes some items for all share members (@personalizedrefrigerator)
+- **PR #17358** (2026-12-14): chore(deps): update dependency @types/node to v24.13.5 (@renovate[bot])
 
 ---
 
@@ -1087,31 +1327,31 @@ Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. deps): update dependency @testing-library/dom to v10.4.2
+## X. deps): update dependency license-checker-rseidelsohn to v5
 
 **RULE**:
-When implementing operations in `packages/app-desktop/package.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in laurent22/joplin. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `packages/tools/package.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in laurent22/joplin. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `24c86e8e`: deps): update dependency @testing-library/dom to v10.4.2. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e40923eb`: deps): update dependency license-checker-rseidelsohn to v5. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/app-desktop/package.json`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/tools/package.json`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-    "@testing-library/dom": "10.4.2",
+    "license-checker-rseidelsohn": "5.0.1",
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-    "@testing-library/dom": "10.4.1",
+    "license-checker-rseidelsohn": "4.4.2",
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `24c86e8e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e40923eb` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-16T12:04:17.361Z",
+  "last_updated": "2026-12-16T12:25:46.774Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3681,14 +3681,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-dathere-qsv",
-      "content_hash": "45b802fdcf328ed4b2b41e46b65dbba959a6f927487567613d68b1e97b4a4914",
-      "verified_at": "2026-12-15T13:00:21.477Z",
+      "content_hash": "a331cbcd1ee49ecd99ed69972612490966135a8dbf64b8650f5ebc1720f7ee09",
+      "verified_at": "2026-12-16T12:22:12.833Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-15T13:00:21.477Z"
+      "last_updated": "2026-12-16T12:22:12.833Z"
     },
     "assistant-ui/assistant-ui": {
       "repository": "assistant-ui/assistant-ui",
@@ -4896,14 +4896,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-fallow-rs-fallow",
-      "content_hash": "b33a8be24657a5c068228a5c6f95201b2fc0d415caabe379e46b11db87f2cfd0",
-      "verified_at": "2026-12-14T23:09:15.184Z",
+      "content_hash": "2d42dde1f923699c5651fb119dca563e4bdf8484de148fa5de6bc6fd84686923",
+      "verified_at": "2026-12-16T12:21:58.540Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-14T23:09:15.184Z"
+      "last_updated": "2026-12-16T12:21:58.540Z"
     },
     "expo/create-react-native-app": {
       "repository": "expo/create-react-native-app",
@@ -15486,14 +15486,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-laurent22-joplin",
-      "content_hash": "80011baae13b00564e37e849a3c0cce0a6f3657c084acc8250fd92327e763620",
-      "verified_at": "2026-12-13T07:45:38.529Z",
+      "content_hash": "b96f08f327f56da1846c41130bfb38f482b4d0042bfe6f4f472129fae0d4aac7",
+      "verified_at": "2026-12-16T12:22:03.494Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-13T07:45:38.529Z"
+      "last_updated": "2026-12-16T12:22:03.494Z"
     },
     "appwrite/appwrite": {
       "repository": "appwrite/appwrite",
@@ -16086,14 +16086,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-nanbeige-nanbeige4-3-33b",
-      "content_hash": "7d214c35ef32a0972ac2f3136e881a9729c080a18a8d075d1a772716607d61c0",
-      "verified_at": "2026-12-08T07:28:16.504Z",
+      "content_hash": "715a59f77a080de3f819cee05957b9b00b0342b1388909e0e0861fbe4dc761f5",
+      "verified_at": "2026-12-16T12:25:46.773Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T07:28:16.504Z"
+      "last_updated": "2026-12-16T12:25:46.773Z"
     },
     "kajisho5/ffmpeg-skill": {
       "repository": "kajisho5/ffmpeg-skill",
@@ -19776,14 +19776,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-dosco-deeporg",
-      "content_hash": "c5db4b3d3cd8899073c625692728f8b9d172486fc31a2eeacb4d14f33e62d2ad",
-      "verified_at": "2026-12-14T19:39:10.795Z",
+      "content_hash": "038ecdcbcd40dd563df93926f6ce87654c3a52588e735becbe7d54377afd1742",
+      "verified_at": "2026-12-16T12:22:05.686Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-14T19:39:10.795Z"
+      "last_updated": "2026-12-16T12:22:05.686Z"
     },
     "openai/clip-vit-large-patch14": {
       "repository": "openai/clip-vit-large-patch14",

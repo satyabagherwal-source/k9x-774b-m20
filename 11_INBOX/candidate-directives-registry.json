@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-16T12:05:05.129Z",
+  "last_updated": "2026-12-16T12:26:26.673Z",
   "directives": [
     {
       "id": "CD-001",
@@ -13471,14 +13471,14 @@
       "domain_letter": "D"
     },
     {
-      "id": "CD-8N9H",
+      "id": "CD-OKOP",
       "directive_title": "update lock file",
       "source_repo": "dathere/qsv",
-      "source_commit": "19f4ed87",
-      "staged_file": "11_INBOX/candidate-directives/CD-8N9H-update-lock-file.md",
+      "source_commit": "1dcf87c4",
+      "staged_file": "11_INBOX/candidate-directives/CD-OKOP-update-lock-file.md",
       "status": "STAGED_FOR_REVIEW",
       "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
-      "date_staged": "2026-12-11",
+      "date_staged": "2026-12-16",
       "domain_letter": "G"
     },
     {
@@ -156298,6 +156298,94 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-16",
       "domain_letter": "I"
+    },
+    {
+      "id": "CD-O9NS",
+      "directive_title": "judge all findings in explicit gates and never cut gates with --top",
+      "source_repo": "fallow-rs/fallow",
+      "source_commit": "c801d2d1",
+      "staged_file": "11_INBOX/candidate-directives/CD-O9NS-judge-all-findings-in-explicit-gates-and-never-cut-gates-with-top.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-16",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-ODH9",
+      "directive_title": "update dependency license-checker-rseidelsohn to v5",
+      "source_repo": "laurent22/joplin",
+      "source_commit": "e40923eb",
+      "staged_file": "11_INBOX/candidate-directives/CD-ODH9-update-dependency-license-checker-rseidelsohn-to-v5.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-16",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-OF6Y",
+      "directive_title": "transaction boundaries, mutation validation, JWT setup and large catalog startup",
+      "source_repo": "dosco/deeporg",
+      "source_commit": "268769b6",
+      "staged_file": "11_INBOX/candidate-directives/CD-OF6Y-transaction-boundaries-mutation-validation-jwt-setup-and-large-catalog-startup.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-16",
+      "domain_letter": "D"
+    },
+    {
+      "id": "CD-TAOX",
+      "directive_title": "health): judge all findings in explicit gates and never cut gates with --top",
+      "source_repo": "fallow-rs-fallow-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-TAOX-health-judge-all-findings-in-explicit-gates-and-never-cut-gates-with-top.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-16",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-TXTR",
+      "directive_title": "High-Base RoPE Frequency Precision Guard",
+      "source_repo": "hf-nanbeige-nanbeige4.3-33b-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-TXTR-high-base-rope-frequency-precision-guard.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-16",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-TXTS",
+      "directive_title": "Strict Generation Cache Invariant Enforcement",
+      "source_repo": "hf-nanbeige-nanbeige4.3-33b-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-TXTS-strict-generation-cache-invariant-enforcement.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-16",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-TXTT",
+      "directive_title": "Non-Power-of-Two Head Tensor-Parallel Sharding Guard",
+      "source_repo": "hf-nanbeige-nanbeige4.3-33b-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-TXTT-non-power-of-two-head-tensor-parallel-sharding-guard.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-16",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-U0A9",
+      "directive_title": "deps): update dependency license-checker-rseidelsohn to v5",
+      "source_repo": "laurent22-joplin-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-U0A9-deps-update-dependency-license-checker-rseidelsohn-to-v5.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-16",
+      "domain_letter": "H"
     }
   ]
 }

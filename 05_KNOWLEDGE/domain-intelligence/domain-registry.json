@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-16T12:05:05.621Z",
-  "total_records": 4216,
+  "last_updated": "2026-12-16T12:26:27.005Z",
+  "total_records": 4219,
   "domains": {
     "A": {
       "total": 45,
@@ -2378,7 +2378,7 @@
       ]
     },
     "H": {
-      "total": 1130,
+      "total": 1131,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -3509,7 +3509,8 @@
         "domain_intelligence-technical-construction-intelligence-orcarouter-deepseek-v4-1-flash-1017-ablitera",
         "DOM-H-D2269B52",
         "domain_intelligence-technical-construction-intelligence-hf-orcarouter-deepseek-v4-1-flash-1017-ablit",
-        "DOM-H-08E68D28"
+        "DOM-H-08E68D28",
+        "DOM-H-58B76FB0"
       ]
     },
     "I": {
@@ -3859,7 +3860,7 @@
       ]
     },
     "K": {
-      "total": 341,
+      "total": 343,
       "record_ids": [
         "DOM-K-353B93D6",
         "DOM-K-76C43650",
@@ -4201,7 +4202,9 @@
         "domain_intelligence-quality-verification-intelligence-checkmarx-kics-core-invariants",
         "domain_intelligence-quality-verification-intelligence-temporalio-temporal-core-invariants",
         "DOM-K-A4D4A26B",
-        "DOM-K-DD611727"
+        "DOM-K-DD611727",
+        "domain_intelligence-quality-verification-intelligence-nanbeige-nanbeige4-3-33b-core-invariants",
+        "domain_intelligence-quality-verification-intelligence-hf-nanbeige-nanbeige4-3-33b-learnings-core-inv"
       ]
     },
     "L": {
@@ -11573,8 +11576,8 @@
       "title": "Technical Construction Intelligence: laurent22/joplin Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-laurent22-joplin-technical-construction-intelligence-laurent22-joplin-core-invar.md",
       "repository": "laurent22/joplin",
-      "content_hash": "e8d911d325543e2610d7c440b48282968c7f50a3aef83d8ec0a156c8376649db",
-      "created_at": "2026-12-13T07:45:39.242Z"
+      "content_hash": "d4bbf4f57ca716e9fa0bb85b0c676d2366ab814b1dea2c1aff9702e9b71b521d",
+      "created_at": "2026-12-16T12:22:04.141Z"
     },
     "domain_intelligence-technical-construction-intelligence-freenet-freenet-core-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-freenet-freenet-core-core-invariants",
@@ -11651,8 +11654,8 @@
       "title": "Technical Construction Intelligence: laurent22-joplin-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-laurent22-joplin-learnings-technical-construction-intelligence-laurent22-joplin-.md",
       "repository": "laurent22-joplin-learnings",
-      "content_hash": "413616f45a49a7c449f1adf84d5bec8b68b9e4b304001072001b8dc529fff10b",
-      "created_at": "2026-12-13T07:45:44.322Z"
+      "content_hash": "234bc778721c2536f3d896a54a3587067af8d9347281942dd9a2888683cc870c",
+      "created_at": "2026-12-16T12:26:27.005Z"
     },
     "domain_intelligence-technical-construction-intelligence-freenet-freenet-core-learnings-core-invarian": {
       "record_id": "domain_intelligence-technical-construction-intelligence-freenet-freenet-core-learnings-core-invarian",
@@ -14273,8 +14276,8 @@
       "title": "Architecture Intelligence: dathere/qsv Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-architecture-intelligence-dathere-qsv-core-invariants.md",
       "repository": "dathere/qsv",
-      "content_hash": "3f6615b74242d5e1cad6579576f97f5f03367698f9257602a5dacfd4be40186c",
-      "created_at": "2026-12-15T13:00:22.132Z"
+      "content_hash": "58d43416ccbec9189c8ed3006dc6b0516e4ff98a4d0a8b6d82ddf6d62d350cb6",
+      "created_at": "2026-12-16T12:22:13.485Z"
     },
     "DOM-D-F5645095": {
       "record_id": "DOM-D-F5645095",
@@ -21352,8 +21355,8 @@
       "title": "Technical Construction Intelligence: fallow-rs/fallow Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-fallow-rs-fallow-technical-construction-intelligence-fallow-rs-fallow-core-invar.md",
       "repository": "fallow-rs/fallow",
-      "content_hash": "7e5fd95c995202c92aa6232e045c02a6b7610e9ddf13040790e1eae0d1881f35",
-      "created_at": "2026-12-11T05:07:45.419Z"
+      "content_hash": "e3e9ed7e017e8ed27625bd73eb3252c13a66b6fad896d701017d429b045659e0",
+      "created_at": "2026-12-16T12:21:59.197Z"
     },
     "domain_intelligence-technical-construction-intelligence-liquidai-lfm2-5-24b-a2b-gguf-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-liquidai-lfm2-5-24b-a2b-gguf-core-invariants",
@@ -21370,8 +21373,8 @@
       "title": "Technical Construction Intelligence: fallow-rs-fallow-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-fallow-rs-fallow-learnings-technical-construction-intelligence-fallow-rs-fallow-.md",
       "repository": "fallow-rs-fallow-learnings",
-      "content_hash": "0554049c34ae8d80b4e82ea1fa80ae526e7b0252a4d1dc0dcd9b88beadf6fb3b",
-      "created_at": "2026-12-11T05:08:00.276Z"
+      "content_hash": "bf15bfa1a6a0d4607472435e99bae6f7fd6538861befa139c0be04c795343002",
+      "created_at": "2026-12-16T12:25:53.803Z"
     },
     "domain_intelligence-technical-construction-intelligence-hf-liquidai-lfm2-5-24b-a2b-gguf-learnings-co": {
       "record_id": "domain_intelligence-technical-construction-intelligence-hf-liquidai-lfm2-5-24b-a2b-gguf-learnings-co",
@@ -40918,10 +40921,10 @@
       "record_id": "domain_intelligence-research-knowledge-intelligence-dosco-deeporg-core-invariants",
       "domain_letter": "D",
       "title": "Research & Knowledge Intelligence: dosco/deeporg Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-dosco-graphjin-research-knowledge-intelligence-dosco-deeporg-core-invariants.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-dosco-deeporg-research-knowledge-intelligence-dosco-deeporg-core-invariants.md",
       "repository": "dosco/deeporg",
-      "content_hash": "31f36fb7a7f41e9b3bf961265999e093f696dc65d54bfff490217985bd62022b",
-      "created_at": "2026-12-14T19:39:11.459Z"
+      "content_hash": "420707bc8438b866a7d2d23b24eeb30b4cb07ae31f686a8249d1251ff3473d57",
+      "created_at": "2026-12-16T12:22:06.348Z"
     },
     "domain_intelligence-technical-construction-intelligence-prunaai-p-image-oss-comfy-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-prunaai-p-image-oss-comfy-core-invariants",
@@ -75178,6 +75181,58 @@
       "repository": "appwrite-appwrite-learnings",
       "content_hash": "47cb6724e7732857b9b48442d4700aa5d98d49df1ab9da29ab76d9c5e54f0d7d",
       "created_at": "2026-12-16T12:05:05.621Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-nanbeige-nanbeige4-3-33b-core-invariants": {
+      "record_id": "domain_intelligence-quality-verification-intelligence-nanbeige-nanbeige4-3-33b-core-invariants",
+      "domain_letter": "K",
+      "title": "Quality & Verification Intelligence: Nanbeige/Nanbeige4.3-33B Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-hf-nanbeige-nanbeige4-3-33b-quality-verification-intelligence-nanbeige-nanbeige4.md",
+      "repository": "Nanbeige/Nanbeige4.3-33B",
+      "content_hash": "f2db8c9eb517e5fd8827f4f117b8a8f6ba1844e59f80ff4d42aa4e3fb4adc9a4",
+      "created_at": "2026-12-16T12:25:47.533Z"
+    },
+    "DOM-H-58B76FB0": {
+      "record_id": "DOM-H-58B76FB0",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [],
+      "title": "Execution Time Degradation Caused by Static Cache Disablement (BUG-NBG-02)",
+      "content": "Training configurations must be sanitized during checkpoint conversion pipelines to prevent training flags from crippling production serving.",
+      "content_hash": "21137d5c8b8c0e44535b93dfb40f72901775147851a991ac18f95a64f33edc7f",
+      "summary": "The repository retains training-time checkpoint defaults (`use_cache: false` used for activation checkpointing). Downstream runtime engines  -> Training configurations must be sanitized during checkpoint conversion pipelines to prevent training flags from crippling production serving",
+      "provenance": {
+        "source_uri": "project://hf-nanbeige-nanbeige4.3-33b/hf-nanbeige-nanbeige4.3-33b-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-16T12:25:54.314Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-nanbeige-nanbeige4.3-33b)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Both `config.json` and `generation_config.json` contain `\"use_cache\": false`."
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-16T12:26:22.967Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-hf-nanbeige-nanbeige4-3-33b-learnings-core-inv": {
+      "record_id": "domain_intelligence-quality-verification-intelligence-hf-nanbeige-nanbeige4-3-33b-learnings-core-inv",
+      "domain_letter": "K",
+      "title": "Quality & Verification Intelligence: hf-nanbeige-nanbeige4.3-33b-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-hf-nanbeige-nanbeige4-3-33b-learnings-quality-verification-intelligence-hf-nanbe.md",
+      "repository": "hf-nanbeige-nanbeige4.3-33b-learnings",
+      "content_hash": "0a4561e6fda3c14d752e178b9d557ea0aae4b9c12067acde1472b292f3b75e88",
+      "created_at": "2026-12-16T12:26:24.502Z"
     }
   }
 }

@@ -19448,3 +19448,9 @@ Every entry in this ledger must capture:
 | `learn-github-gravitl-netmaker` | `https://github.com/gravitl/netmaker` | `ed8627d1` | Multi-dimensional audit evidence | 2026-12-16T12:03:31.269Z |
 | `learn-huggingface-huggingfacebio-carbon-x` | `https://huggingface.co/HuggingFaceBio/Carbon-X` | `hf-hugging` | Multi-dimensional audit evidence | 2026-12-16T12:04:17.350Z |
 | `learn-dom-h-08e68d28` | `project://hf-huggingfacebio-carbon-x` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-huggingfacebio-carbon-x-learnings.md` | 2026-12-16T12:05:01.296Z |
+| `learn-github-fallow-rs-fallow` | `https://github.com/fallow-rs/fallow` | `c801d2d1` | Multi-dimensional audit evidence | 2026-12-16T12:21:58.530Z |
+| `learn-github-laurent22-joplin` | `https://github.com/laurent22/joplin` | `e40923eb` | Multi-dimensional audit evidence | 2026-12-16T12:22:03.485Z |
+| `learn-github-dosco-deeporg` | `https://github.com/dosco/deeporg` | `268769b6` | Multi-dimensional audit evidence | 2026-12-16T12:22:05.592Z |
+| `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `1dcf87c4` | Multi-dimensional audit evidence | 2026-12-16T12:22:12.824Z |
+| `learn-huggingface-nanbeige-nanbeige4-3-33b` | `https://huggingface.co/Nanbeige/Nanbeige4.3-33B` | `hf-nanbeig` | Multi-dimensional audit evidence | 2026-12-16T12:25:46.764Z |
+| `learn-dom-h-58b76fb0` | `project://hf-nanbeige-nanbeige4.3-33b` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-nanbeige-nanbeige4.3-33b-learnings.md` | 2026-12-16T12:26:23.029Z |

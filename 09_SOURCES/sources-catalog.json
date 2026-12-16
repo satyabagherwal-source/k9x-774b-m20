@@ -2363,10 +2363,10 @@
     "repository": "dathere/qsv",
     "platform": "github",
     "sourceUrl": "https://github.com/dathere/qsv",
-    "sourceVersion": "7d40b34b",
+    "sourceVersion": "1dcf87c4",
     "license": "NOASSERTION",
-    "contentHash": "45b802fdcf328ed4b2b41e46b65dbba959a6f927487567613d68b1e97b4a4914",
-    "lastHarvestedAt": "2026-12-15T13:00:21.468Z",
+    "contentHash": "a331cbcd1ee49ecd99ed69972612490966135a8dbf64b8650f5ebc1720f7ee09",
+    "lastHarvestedAt": "2026-12-16T12:22:12.824Z",
     "learningId": "learn-github-dathere-qsv"
   },
   "assistant-ui-assistant-ui": {
@@ -3183,10 +3183,10 @@
     "repository": "fallow-rs/fallow",
     "platform": "github",
     "sourceUrl": "https://github.com/fallow-rs/fallow",
-    "sourceVersion": "87e7788b",
+    "sourceVersion": "c801d2d1",
     "license": "MIT",
-    "contentHash": "b33a8be24657a5c068228a5c6f95201b2fc0d415caabe379e46b11db87f2cfd0",
-    "lastHarvestedAt": "2026-12-14T23:09:15.173Z",
+    "contentHash": "2d42dde1f923699c5651fb119dca563e4bdf8484de148fa5de6bc6fd84686923",
+    "lastHarvestedAt": "2026-12-16T12:21:58.530Z",
     "learningId": "learn-github-fallow-rs-fallow"
   },
   "expo-create-react-native-app": {
@@ -10313,10 +10313,10 @@
     "repository": "laurent22/joplin",
     "platform": "github",
     "sourceUrl": "https://github.com/laurent22/joplin",
-    "sourceVersion": "24c86e8e",
+    "sourceVersion": "e40923eb",
     "license": "NOASSERTION",
-    "contentHash": "80011baae13b00564e37e849a3c0cce0a6f3657c084acc8250fd92327e763620",
-    "lastHarvestedAt": "2026-12-13T07:45:38.519Z",
+    "contentHash": "b96f08f327f56da1846c41130bfb38f482b4d0042bfe6f4f472129fae0d4aac7",
+    "lastHarvestedAt": "2026-12-16T12:22:03.485Z",
     "learningId": "learn-github-laurent22-joplin"
   },
   "appwrite-appwrite": {
@@ -10705,8 +10705,8 @@
     "sourceUrl": "https://huggingface.co/Nanbeige/Nanbeige4.3-33B",
     "sourceVersion": "hf-nanbeige-nanbeige4.3-33b",
     "license": "Open-Source",
-    "contentHash": "7d214c35ef32a0972ac2f3136e881a9729c080a18a8d075d1a772716607d61c0",
-    "lastHarvestedAt": "2026-12-08T07:28:16.495Z",
+    "contentHash": "715a59f77a080de3f819cee05957b9b00b0342b1388909e0e0861fbe4dc761f5",
+    "lastHarvestedAt": "2026-12-16T12:25:46.764Z",
     "learningId": "learn-huggingface-nanbeige-nanbeige4-3-33b"
   },
   "kajisho5-ffmpeg-skill": {
@@ -13123,10 +13123,10 @@
     "repository": "dosco/deeporg",
     "platform": "github",
     "sourceUrl": "https://github.com/dosco/deeporg",
-    "sourceVersion": "1684e70d",
+    "sourceVersion": "268769b6",
     "license": "Apache-2.0",
-    "contentHash": "94cc6aa9dce08c1c42ebd7d619e8c27c21904899f9786f46b363bf91a1dc25a0",
-    "lastHarvestedAt": "2026-12-14T06:08:15.836Z",
+    "contentHash": "038ecdcbcd40dd563df93926f6ce87654c3a52588e735becbe7d54377afd1742",
+    "lastHarvestedAt": "2026-12-16T12:22:05.592Z",
     "learningId": "learn-github-dosco-deeporg"
   },
   "hf-openai-clip-vit-large-patch14": {

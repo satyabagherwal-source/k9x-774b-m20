@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-16T12:05:06.357Z",
+  "last_updated": "2026-12-16T12:26:27.325Z",
   "total_verified_learnings": 9333,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 36702,
+  "total_items": 36719,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112142,10 +112142,10 @@
       "relative_path": "08_VERIFICATION/dathere-qsv-verification-protocol-empirical-defect-shield-for-dathere-qsv.md",
       "title": "Verification Protocol: Empirical Defect Shield for dathere/qsv",
       "repository": "dathere/qsv",
-      "source_version": "7d40b34b",
-      "content_hash": "1b937a85cd802d8868fa884889778f6f3971e89602d6a95d4fc9d31b44c70043",
+      "source_version": "1dcf87c4",
+      "content_hash": "8d13c5fd84d2bb8a2bec6bc7c8d14dd2cf5cacd83618632b999d989de0f72430",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T13:00:22.413Z"
+      "persisted_at": "2026-12-16T12:22:13.766Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-xingchen-agi-xing4-0-29b-a4b-learnings-core-i": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-xingchen-agi-xing4-0-29b-a4b-learnings-core-i",
@@ -114626,10 +114626,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-laurent22-joplin-technical-construction-intelligence-laurent22-joplin-core-invar.md",
       "title": "Technical Construction Intelligence: laurent22/joplin Core Invariants",
       "repository": "laurent22/joplin",
-      "source_version": "24c86e8e",
-      "content_hash": "e8d911d325543e2610d7c440b48282968c7f50a3aef83d8ec0a156c8376649db",
+      "source_version": "e40923eb",
+      "content_hash": "d4bbf4f57ca716e9fa0bb85b0c676d2366ab814b1dea2c1aff9702e9b71b521d",
       "domain_letter": "H",
-      "persisted_at": "2026-12-13T07:45:39.242Z"
+      "persisted_at": "2026-12-16T12:22:04.141Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-laurent22-joplin": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-laurent22-joplin",
@@ -114638,10 +114638,10 @@
       "relative_path": "08_VERIFICATION/laurent22-joplin-verification-protocol-empirical-defect-shield-for-laurent22-jop.md",
       "title": "Verification Protocol: Empirical Defect Shield for laurent22/joplin",
       "repository": "laurent22/joplin",
-      "source_version": "24c86e8e",
-      "content_hash": "ba97d073dcdf0ef7f664c9893159d550914c62a6987b13d943e7f74584ceb02d",
+      "source_version": "e40923eb",
+      "content_hash": "213410df7c9a841d0df2e02cfc73c2ed0d1cb6cc98e3c0fad1f70d2e33987762",
       "domain_letter": "K",
-      "persisted_at": "2026-12-13T07:45:39.565Z"
+      "persisted_at": "2026-12-16T12:22:04.473Z"
     },
     "candidate_directive-test-a-lost-virtualtime-wakeup-and-drive_on_threads-advancing-over-busy-worker": {
       "item_id": "candidate_directive-test-a-lost-virtualtime-wakeup-and-drive_on_threads-advancing-over-busy-worker",
@@ -114735,9 +114735,9 @@
       "title": "Technical Construction Intelligence: laurent22-joplin-learnings Core Invariants",
       "repository": "laurent22-joplin-learnings",
       "source_version": "HEAD",
-      "content_hash": "413616f45a49a7c449f1adf84d5bec8b68b9e4b304001072001b8dc529fff10b",
+      "content_hash": "234bc778721c2536f3d896a54a3587067af8d9347281942dd9a2888683cc870c",
       "domain_letter": "H",
-      "persisted_at": "2026-12-13T07:45:44.322Z"
+      "persisted_at": "2026-12-16T12:26:27.005Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-laurent22-joplin-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-laurent22-joplin-learnings",
@@ -114747,9 +114747,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for laurent22-joplin-learnings",
       "repository": "laurent22-joplin-learnings",
       "source_version": "HEAD",
-      "content_hash": "13d48c116e0480068b86485db23c6a2f6f044dd5c8ecb43329b5520884167602",
+      "content_hash": "3a19cb5a61b951037bb9e45349fcb1f1b1cda4b5559c723cc327ec9e6a2211ab",
       "domain_letter": "K",
-      "persisted_at": "2026-12-13T07:45:44.666Z"
+      "persisted_at": "2026-12-16T12:26:27.325Z"
     },
     "domain_intelligence-technical-construction-intelligence-freenet-freenet-core-learnings-core-invarian": {
       "item_id": "domain_intelligence-technical-construction-intelligence-freenet-freenet-core-learnings-core-invarian",
@@ -223556,8 +223556,8 @@
       "slug": "dathere-qsv",
       "platform": "github",
       "source_url": "https://github.com/dathere/qsv",
-      "source_version": "7d40b34b",
-      "content_hash": "45b802fdcf328ed4b2b41e46b65dbba959a6f927487567613d68b1e97b4a4914",
+      "source_version": "1dcf87c4",
+      "content_hash": "a331cbcd1ee49ecd99ed69972612490966135a8dbf64b8650f5ebc1720f7ee09",
       "dossier_path": "07_PROJECT_LEARNING/dathere-qsv-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/dathere-qsv-learnings.md",
       "promoted_rules": [
@@ -224092,7 +224092,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-15T13:00:21.118Z",
+      "verified_at": "2026-12-16T12:22:12.463Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -225689,10 +225689,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-architecture-intelligence-dathere-qsv-core-invariants.md",
       "title": "Architecture Intelligence: dathere/qsv Core Invariants",
       "repository": "dathere/qsv",
-      "source_version": "7d40b34b",
-      "content_hash": "3f6615b74242d5e1cad6579576f97f5f03367698f9257602a5dacfd4be40186c",
+      "source_version": "1dcf87c4",
+      "content_hash": "58d43416ccbec9189c8ed3006dc6b0516e4ff98a4d0a8b6d82ddf6d62d350cb6",
       "domain_letter": "G",
-      "persisted_at": "2026-12-15T13:00:22.132Z"
+      "persisted_at": "2026-12-16T12:22:13.485Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-minimaxai-minimax-h3-learnings-core-invariant": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-minimaxai-minimax-h3-learnings-core-invariant",
@@ -248641,13 +248641,13 @@
       "item_id": "candidate_directive-update-lock-file",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-8N9H-update-lock-file.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-OKOP-update-lock-file.md",
       "title": "update lock file",
       "repository": "dathere/qsv",
-      "source_version": "19f4ed87",
-      "content_hash": "57938e2aaa63db7af7e3b23ff456f0fdc07f9e6dfac0531e15a0af1a78834a6a",
+      "source_version": "1dcf87c4",
+      "content_hash": "51204e0887eafdb264faf8bcc3072b8771be34def9c96abe0049e272674248e8",
       "domain_letter": "G",
-      "persisted_at": "2026-12-11T15:03:26.412Z"
+      "persisted_at": "2026-12-16T12:22:13.178Z"
     },
     "learn-huggingface-qwen-qwen-image-2-1-turbo": {
       "learning_id": "learn-huggingface-qwen-qwen-image-2-1-turbo",
@@ -255185,8 +255185,8 @@
       "slug": "fallow-rs-fallow",
       "platform": "github",
       "source_url": "https://github.com/fallow-rs/fallow",
-      "source_version": "87e7788b",
-      "content_hash": "b33a8be24657a5c068228a5c6f95201b2fc0d415caabe379e46b11db87f2cfd0",
+      "source_version": "c801d2d1",
+      "content_hash": "2d42dde1f923699c5651fb119dca563e4bdf8484de148fa5de6bc6fd84686923",
       "dossier_path": "07_PROJECT_LEARNING/fallow-rs-fallow-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/fallow-rs-fallow-learnings.md",
       "promoted_rules": [
@@ -255264,6 +255264,11 @@
           "number": 13776,
           "title": "skip secret-pii-log for logs of identifiers and metadata",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14413,
+          "title": "judge all findings in explicit gates and never cut gates with --top",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -255271,7 +255276,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-14T23:09:14.676Z",
+      "verified_at": "2026-12-16T12:21:58.155Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -255299,10 +255304,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-fallow-rs-fallow-technical-construction-intelligence-fallow-rs-fallow-core-invar.md",
       "title": "Technical Construction Intelligence: fallow-rs/fallow Core Invariants",
       "repository": "fallow-rs/fallow",
-      "source_version": "13f6b58f",
-      "content_hash": "7e5fd95c995202c92aa6232e045c02a6b7610e9ddf13040790e1eae0d1881f35",
+      "source_version": "c801d2d1",
+      "content_hash": "e3e9ed7e017e8ed27625bd73eb3252c13a66b6fad896d701017d429b045659e0",
       "domain_letter": "H",
-      "persisted_at": "2026-12-11T05:07:45.419Z"
+      "persisted_at": "2026-12-16T12:21:59.197Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-fallow-rs-fallow": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-fallow-rs-fallow",
@@ -255311,10 +255316,10 @@
       "relative_path": "08_VERIFICATION/fallow-rs-fallow-verification-protocol-empirical-defect-shield-for-fallow-rs-fal.md",
       "title": "Verification Protocol: Empirical Defect Shield for fallow-rs/fallow",
       "repository": "fallow-rs/fallow",
-      "source_version": "a0576825",
-      "content_hash": "f67f63612f13a783696d2b9326d0abb4a6b9dcab25849f928986baa4152d792f",
+      "source_version": "c801d2d1",
+      "content_hash": "b20274f4878ee0ff543e09cedeae449182dfc271e977c064dbc1efe3f4967c18",
       "domain_letter": "K",
-      "persisted_at": "2026-12-13T12:09:05.589Z"
+      "persisted_at": "2026-12-16T12:21:59.482Z"
     },
     "learn-huggingface-liquidai-lfm2-5-24b-a2b-gguf": {
       "learning_id": "learn-huggingface-liquidai-lfm2-5-24b-a2b-gguf",
@@ -255436,9 +255441,9 @@
       "title": "Technical Construction Intelligence: fallow-rs-fallow-learnings Core Invariants",
       "repository": "fallow-rs-fallow-learnings",
       "source_version": "HEAD",
-      "content_hash": "0554049c34ae8d80b4e82ea1fa80ae526e7b0252a4d1dc0dcd9b88beadf6fb3b",
+      "content_hash": "bf15bfa1a6a0d4607472435e99bae6f7fd6538861befa139c0be04c795343002",
       "domain_letter": "H",
-      "persisted_at": "2026-12-11T05:08:00.276Z"
+      "persisted_at": "2026-12-16T12:25:53.803Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-fallow-rs-fallow-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-fallow-rs-fallow-learnings",
@@ -255448,9 +255453,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for fallow-rs-fallow-learnings",
       "repository": "fallow-rs-fallow-learnings",
       "source_version": "HEAD",
-      "content_hash": "31a24f6ec39caba2a8a25268774bbb47f3f61eeb6dfee0e56a32fb2345df9ec3",
+      "content_hash": "517d4ed1dbd36a2d2df27c9bd6a5ca3fd08f923dd3d8e0643ac912c0e87e54b4",
       "domain_letter": "K",
-      "persisted_at": "2026-12-13T12:09:23.559Z"
+      "persisted_at": "2026-12-16T12:25:54.081Z"
     },
     "candidate_directive-embedded-metadata-parameter-authority-gguf-sampling-self-containment": {
       "item_id": "candidate_directive-embedded-metadata-parameter-authority-gguf-sampling-self-containment",
@@ -289256,8 +289261,8 @@
       "slug": "laurent22-joplin",
       "platform": "github",
       "source_url": "https://github.com/laurent22/joplin",
-      "source_version": "24c86e8e",
-      "content_hash": "80011baae13b00564e37e849a3c0cce0a6f3657c084acc8250fd92327e763620",
+      "source_version": "e40923eb",
+      "content_hash": "b96f08f327f56da1846c41130bfb38f482b4d0042bfe6f4f472129fae0d4aac7",
       "dossier_path": "07_PROJECT_LEARNING/laurent22-joplin-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/laurent22-joplin-learnings.md",
       "promoted_rules": [
@@ -289330,6 +289335,11 @@
           "number": 13804,
           "title": "update dependency @testing-library/dom to v10.4.2",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14414,
+          "title": "update dependency license-checker-rseidelsohn to v5",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -289337,7 +289347,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-13T07:45:38.156Z",
+      "verified_at": "2026-12-16T12:22:03.118Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -297966,7 +297976,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Nanbeige/Nanbeige4.3-33B",
       "source_version": "hf-nanbeige-nanbeige4.3-33b",
-      "content_hash": "7d214c35ef32a0972ac2f3136e881a9729c080a18a8d075d1a772716607d61c0",
+      "content_hash": "715a59f77a080de3f819cee05957b9b00b0342b1388909e0e0861fbe4dc761f5",
       "dossier_path": "07_PROJECT_LEARNING/hf-nanbeige-nanbeige4.3-33b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-nanbeige-nanbeige4.3-33b-learnings.md",
       "promoted_rules": [
@@ -297984,6 +297994,21 @@
           "number": 9033,
           "title": "High-Base Rotary Position Embedding (RoPE) Invariant for Ultra-Long Sequences",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14415,
+          "title": "High-Base RoPE Frequency Precision Guard",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14416,
+          "title": "Strict Generation Cache Invariant Enforcement",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14417,
+          "title": "Non-Power-of-Two Head Tensor-Parallel Sharding Guard",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -297991,7 +298016,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-08T07:28:16.143Z",
+      "verified_at": "2026-12-16T12:25:46.427Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -298060,9 +298085,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for Nanbeige/Nanbeige4.3-33B",
       "repository": "Nanbeige/Nanbeige4.3-33B",
       "source_version": "hf-nanbeige-nanbeige4.3-33b",
-      "content_hash": "0be335d8ec73af18c3066646f4a1ea08bcef597d70e9b75b8e25d3eabc08c278",
+      "content_hash": "c291a8ed5d5fb577eb0e878720ba1d2b1b3e840303373565c3b7ed5f7044b774",
       "domain_letter": "K",
-      "persisted_at": "2026-11-17T18:44:17.755Z"
+      "persisted_at": "2026-12-16T12:25:48.091Z"
     },
     "candidate_directive-non-power-of-two-grouped-query-head-allocation-invariant": {
       "item_id": "candidate_directive-non-power-of-two-grouped-query-head-allocation-invariant",
@@ -298108,9 +298133,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for hf-nanbeige-nanbeige4.3-33b-learnings",
       "repository": "hf-nanbeige-nanbeige4.3-33b-learnings",
       "source_version": "HEAD",
-      "content_hash": "5f9a63dee98db4a0675d31ac769b40afc01788193753fd8dab4864edf45065de",
+      "content_hash": "25fd23eb6af9b838facda488ecbc512f98aba414696485bdb3527c70bbe52e9d",
       "domain_letter": "K",
-      "persisted_at": "2026-11-17T18:44:44.934Z"
+      "persisted_at": "2026-12-16T12:26:25.105Z"
     },
     "candidate_directive-sleep-re-read-lid-state-instead-of-caching-external-ownership": {
       "item_id": "candidate_directive-sleep-re-read-lid-state-instead-of-caching-external-ownership",
@@ -331019,13 +331044,13 @@
       "category": "HARVESTED_INTELLIGENCE_DOSSIER",
       "source": "dosco/deeporg",
       "repository": "dosco/deeporg",
-      "slug": "dosco-graphjin",
+      "slug": "dosco-deeporg",
       "platform": "github",
-      "source_url": "https://github.com/dosco/graphjin",
-      "source_version": "1684e70d",
-      "content_hash": "c5db4b3d3cd8899073c625692728f8b9d172486fc31a2eeacb4d14f33e62d2ad",
-      "dossier_path": "07_PROJECT_LEARNING/dosco-graphjin-learnings.md",
-      "dossier_file": "07_PROJECT_LEARNING/dosco-graphjin-learnings.md",
+      "source_url": "https://github.com/dosco/deeporg",
+      "source_version": "268769b6",
+      "content_hash": "038ecdcbcd40dd563df93926f6ce87654c3a52588e735becbe7d54377afd1742",
+      "dossier_path": "07_PROJECT_LEARNING/dosco-deeporg-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/dosco-deeporg-learnings.md",
       "promoted_rules": [
         {
           "number": 8489,
@@ -331178,7 +331203,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-14T19:39:10.372Z",
+      "verified_at": "2026-12-16T12:22:05.249Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -331203,13 +331228,13 @@
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-dosco-deeporg",
       "artifact_type": "verification_contract",
       "target_folder": "08_VERIFICATION",
-      "relative_path": "08_VERIFICATION/dosco-graphjin-verification-protocol-empirical-defect-shield-for-dosco-deeporg.md",
+      "relative_path": "08_VERIFICATION/dosco-deeporg-verification-protocol-empirical-defect-shield-for-dosco-deeporg.md",
       "title": "Verification Protocol: Empirical Defect Shield for dosco/deeporg",
       "repository": "dosco/deeporg",
-      "source_version": "1684e70d",
-      "content_hash": "68dd539ce1c48059d58eac62a3e5d87b8be131b183d91c440997be1ed55f7115",
+      "source_version": "268769b6",
+      "content_hash": "8f52c1a624b4dd14b0ebfdd300d382fbd4af2befdfb502ff9a9c5db5c87c7660",
       "domain_letter": "K",
-      "persisted_at": "2026-12-14T19:39:11.767Z"
+      "persisted_at": "2026-12-16T12:22:06.632Z"
     },
     "rule-9688": {
       "learning_id": "rule-9688",
@@ -339174,13 +339199,13 @@
       "item_id": "domain_intelligence-research-knowledge-intelligence-dosco-deeporg-core-invariants",
       "artifact_type": "domain_intelligence",
       "target_folder": "05_KNOWLEDGE",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-dosco-graphjin-research-knowledge-intelligence-dosco-deeporg-core-invariants.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-dosco-deeporg-research-knowledge-intelligence-dosco-deeporg-core-invariants.md",
       "title": "Research & Knowledge Intelligence: dosco/deeporg Core Invariants",
       "repository": "dosco/deeporg",
-      "source_version": "1684e70d",
-      "content_hash": "31f36fb7a7f41e9b3bf961265999e093f696dc65d54bfff490217985bd62022b",
+      "source_version": "268769b6",
+      "content_hash": "420707bc8438b866a7d2d23b24eeb30b4cb07ae31f686a8249d1251ff3473d57",
       "domain_letter": "D",
-      "persisted_at": "2026-12-14T19:39:11.459Z"
+      "persisted_at": "2026-12-16T12:22:06.348Z"
     },
     "rule-9885": {
       "learning_id": "rule-9885",
@@ -513957,6 +513982,220 @@
       "content_hash": "47cb6724e7732857b9b48442d4700aa5d98d49df1ab9da29ab76d9c5e54f0d7d",
       "domain_letter": "I",
       "persisted_at": "2026-12-16T12:05:05.621Z"
+    },
+    "rule-14413": {
+      "learning_id": "rule-14413",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14413,
+      "title": "judge all findings in explicit gates and never cut gates with --top",
+      "source_url": "https://github.com/fallow-rs/fallow",
+      "source_version": "c801d2d1",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-16T12:21:58.155Z"
+    },
+    "candidate_directive-judge-all-findings-in-explicit-gates-and-never-cut-gates-with-top": {
+      "item_id": "candidate_directive-judge-all-findings-in-explicit-gates-and-never-cut-gates-with-top",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-O9NS-judge-all-findings-in-explicit-gates-and-never-cut-gates-with-top.md",
+      "title": "judge all findings in explicit gates and never cut gates with --top",
+      "repository": "fallow-rs/fallow",
+      "source_version": "c801d2d1",
+      "content_hash": "2f77ee4489e229dfe2b6712f87e901bf9c0893bc7d501142165cbe020d134f7f",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-16T12:21:58.889Z"
+    },
+    "rule-14414": {
+      "learning_id": "rule-14414",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14414,
+      "title": "update dependency license-checker-rseidelsohn to v5",
+      "source_url": "https://github.com/laurent22/joplin",
+      "source_version": "e40923eb",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-16T12:22:03.118Z"
+    },
+    "candidate_directive-update-dependency-license-checker-rseidelsohn-to-v5": {
+      "item_id": "candidate_directive-update-dependency-license-checker-rseidelsohn-to-v5",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-ODH9-update-dependency-license-checker-rseidelsohn-to-v5.md",
+      "title": "update dependency license-checker-rseidelsohn to v5",
+      "repository": "laurent22/joplin",
+      "source_version": "e40923eb",
+      "content_hash": "c4fd66b68d395f8c140595b24ff95af39bf1193c1869bd97608f1c24386914f3",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-16T12:22:03.839Z"
+    },
+    "candidate_directive-transaction-boundaries-mutation-validation-jwt-setup-and-large-catalog-startup": {
+      "item_id": "candidate_directive-transaction-boundaries-mutation-validation-jwt-setup-and-large-catalog-startup",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-OF6Y-transaction-boundaries-mutation-validation-jwt-setup-and-large-catalog-startup.md",
+      "title": "transaction boundaries, mutation validation, JWT setup and large catalog startup",
+      "repository": "dosco/deeporg",
+      "source_version": "268769b6",
+      "content_hash": "fa93d33f9a56c0eb47a8a411399f47157780236e4af9091f38570feb7ac24ebb",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-16T12:22:06.059Z"
+    },
+    "rule-14415": {
+      "learning_id": "rule-14415",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14415,
+      "title": "High-Base RoPE Frequency Precision Guard",
+      "source_url": "https://huggingface.co/Nanbeige/Nanbeige4.3-33B",
+      "source_version": "hf-nanbeige-nanbeige4.3-33b",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-16T12:25:46.427Z"
+    },
+    "rule-14416": {
+      "learning_id": "rule-14416",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14416,
+      "title": "Strict Generation Cache Invariant Enforcement",
+      "source_url": "https://huggingface.co/Nanbeige/Nanbeige4.3-33B",
+      "source_version": "hf-nanbeige-nanbeige4.3-33b",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-16T12:25:46.427Z"
+    },
+    "rule-14417": {
+      "learning_id": "rule-14417",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14417,
+      "title": "Non-Power-of-Two Head Tensor-Parallel Sharding Guard",
+      "source_url": "https://huggingface.co/Nanbeige/Nanbeige4.3-33B",
+      "source_version": "hf-nanbeige-nanbeige4.3-33b",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-16T12:25:46.427Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-nanbeige-nanbeige4-3-33b-core-invariants": {
+      "item_id": "domain_intelligence-quality-verification-intelligence-nanbeige-nanbeige4-3-33b-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-hf-nanbeige-nanbeige4-3-33b-quality-verification-intelligence-nanbeige-nanbeige4.md",
+      "title": "Quality & Verification Intelligence: Nanbeige/Nanbeige4.3-33B Core Invariants",
+      "repository": "Nanbeige/Nanbeige4.3-33B",
+      "source_version": "hf-nanbeige-nanbeige4.3-33b",
+      "content_hash": "f2db8c9eb517e5fd8827f4f117b8a8f6ba1844e59f80ff4d42aa4e3fb4adc9a4",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-16T12:25:47.533Z"
+    },
+    "agent_contract-agent-contract-nanbeige-nanbeige4-3-33b-autonomous-specialist-persona": {
+      "item_id": "agent_contract-agent-contract-nanbeige-nanbeige4-3-33b-autonomous-specialist-persona",
+      "artifact_type": "agent_contract",
+      "target_folder": "02_AGENT_INTELLIGENCE",
+      "relative_path": "02_AGENT_INTELLIGENCE/hf-nanbeige-nanbeige4-3-33b-agent-contract-nanbeige-nanbeige4-3-33b-autonomous-s.md",
+      "title": "Agent Contract: Nanbeige/Nanbeige4.3-33B Autonomous Specialist Persona",
+      "repository": "Nanbeige/Nanbeige4.3-33B",
+      "source_version": "hf-nanbeige-nanbeige4.3-33b",
+      "content_hash": "6670d1561e03d354aa47e52fae5b903fa6e74232f5d692f81fc0b9e89eccc5f6",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-16T12:25:47.853Z"
+    },
+    "candidate_directive-health-judge-all-findings-in-explicit-gates-and-never-cut-gates-with-top": {
+      "item_id": "candidate_directive-health-judge-all-findings-in-explicit-gates-and-never-cut-gates-with-top",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-TAOX-health-judge-all-findings-in-explicit-gates-and-never-cut-gates-with-top.md",
+      "title": "health): judge all findings in explicit gates and never cut gates with --top",
+      "repository": "fallow-rs-fallow-learnings",
+      "source_version": "HEAD",
+      "content_hash": "b4d6cc3f5dcec7540147d218fa32c6a145a889772f977736e3f7ae63825b6c77",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-16T12:25:53.506Z"
+    },
+    "candidate_directive-high-base-rope-frequency-precision-guard": {
+      "item_id": "candidate_directive-high-base-rope-frequency-precision-guard",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-TXTR-high-base-rope-frequency-precision-guard.md",
+      "title": "High-Base RoPE Frequency Precision Guard",
+      "repository": "hf-nanbeige-nanbeige4.3-33b-learnings",
+      "source_version": "HEAD",
+      "content_hash": "b99ffd96cda9f967d3f910ba00f588512d6db3cd9665391dc1165215cf9f24a3",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-16T12:26:23.489Z"
+    },
+    "candidate_directive-strict-generation-cache-invariant-enforcement": {
+      "item_id": "candidate_directive-strict-generation-cache-invariant-enforcement",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-TXTS-strict-generation-cache-invariant-enforcement.md",
+      "title": "Strict Generation Cache Invariant Enforcement",
+      "repository": "hf-nanbeige-nanbeige4.3-33b-learnings",
+      "source_version": "HEAD",
+      "content_hash": "be7d3dc0dd3fdca63d01e0bbbc1d19a754ba89720f7f15a69b65180071a7baff",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-16T12:26:23.834Z"
+    },
+    "candidate_directive-non-power-of-two-head-tensor-parallel-sharding-guard": {
+      "item_id": "candidate_directive-non-power-of-two-head-tensor-parallel-sharding-guard",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-TXTT-non-power-of-two-head-tensor-parallel-sharding-guard.md",
+      "title": "Non-Power-of-Two Head Tensor-Parallel Sharding Guard",
+      "repository": "hf-nanbeige-nanbeige4.3-33b-learnings",
+      "source_version": "HEAD",
+      "content_hash": "50a6588e24d74ea248e67ddf41efe6deb53f5718d111501ef8890e3bc18a8989",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-16T12:26:24.167Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-hf-nanbeige-nanbeige4-3-33b-learnings-core-inv": {
+      "item_id": "domain_intelligence-quality-verification-intelligence-hf-nanbeige-nanbeige4-3-33b-learnings-core-inv",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-hf-nanbeige-nanbeige4-3-33b-learnings-quality-verification-intelligence-hf-nanbe.md",
+      "title": "Quality & Verification Intelligence: hf-nanbeige-nanbeige4.3-33b-learnings Core Invariants",
+      "repository": "hf-nanbeige-nanbeige4.3-33b-learnings",
+      "source_version": "HEAD",
+      "content_hash": "0a4561e6fda3c14d752e178b9d557ea0aae4b9c12067acde1472b292f3b75e88",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-16T12:26:24.502Z"
+    },
+    "agent_contract-agent-contract-hf-nanbeige-nanbeige4-3-33b-learnings-autonomous-specialist-perso": {
+      "item_id": "agent_contract-agent-contract-hf-nanbeige-nanbeige4-3-33b-learnings-autonomous-specialist-perso",
+      "artifact_type": "agent_contract",
+      "target_folder": "02_AGENT_INTELLIGENCE",
+      "relative_path": "02_AGENT_INTELLIGENCE/hf-nanbeige-nanbeige4-3-33b-learnings-agent-contract-hf-nanbeige-nanbeige4-3-33b.md",
+      "title": "Agent Contract: hf-nanbeige-nanbeige4.3-33b-learnings Autonomous Specialist Persona",
+      "repository": "hf-nanbeige-nanbeige4.3-33b-learnings",
+      "source_version": "HEAD",
+      "content_hash": "0cbaf54b86ef7c91126dff4edf6224634e59023031a107ca22860eec362b168b",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-16T12:26:24.824Z"
+    },
+    "candidate_directive-deps-update-dependency-license-checker-rseidelsohn-to-v5": {
+      "item_id": "candidate_directive-deps-update-dependency-license-checker-rseidelsohn-to-v5",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-U0A9-deps-update-dependency-license-checker-rseidelsohn-to-v5.md",
+      "title": "deps): update dependency license-checker-rseidelsohn to v5",
+      "repository": "laurent22-joplin-learnings",
+      "source_version": "HEAD",
+      "content_hash": "ff71a7694bb922bdb5bc4e26c6664fbe823b2be8a9fa9d0935b9654831397fe1",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-16T12:26:26.673Z"
     }
   },
   "ai-builder-brain": {
