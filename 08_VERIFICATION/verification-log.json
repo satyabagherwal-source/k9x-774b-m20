@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261213-U3FG",
-    "timestamp": "2026-12-13T23:47:20.668Z",
-    "repository": "bridgecrewio/checkov",
-    "learningId": "learn-github-bridgecrewio-checkov",
-    "contentHash": "5264ae487078bae78d266c96667151d1bbd8fe18f7bb7963a917e57ba431bc70",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261213-U728",
-    "timestamp": "2026-12-13T23:47:25.376Z",
-    "repository": "etcd-io/etcd",
-    "learningId": "learn-github-etcd-io-etcd",
-    "contentHash": "a279a67e54e67834c25328171bf94f41a09f1963ea7a9901647596dd1273e25a",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261213-8JHA",
-    "timestamp": "2026-12-13T23:58:34.654Z",
-    "repository": "FermionResearch/Phonon-2",
-    "learningId": "learn-huggingface-fermionresearch-phonon-2",
-    "contentHash": "fd8292bccf7331e29c8fea0181d7ca6600b20c0703fb3433addbb7b4b63ea8a2",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261213-8LOK",
     "timestamp": "2026-12-13T23:58:37.508Z",
     "repository": "ntex-rs/ntex",
@@ -7490,6 +7445,51 @@
     "repository": "Jarvis322/macos-sysdata",
     "learningId": "learn-github-jarvis322-macos-sysdata",
     "contentHash": "df758ba1ad12552220a52f475877aae65ec5a386abee92bc44260ccdfae1f033",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261216-BI2O",
+    "timestamp": "2026-12-16T04:16:09.792Z",
+    "repository": "h3js/h3",
+    "learningId": "learn-github-h3js-h3",
+    "contentHash": "33f9d35fa72645fd33596d6e88e4696050852867656c94ef3f1873bb88bc4f8d",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261216-BJ1S",
+    "timestamp": "2026-12-16T04:16:11.056Z",
+    "repository": "a2ui-project/a2ui",
+    "learningId": "learn-github-a2ui-project-a2ui",
+    "contentHash": "096c03a2f31fcbd20d94d4e43632aba2ec339a0b4d2a4813b9dff5b7db892fd6",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261216-BM2K",
+    "timestamp": "2026-12-16T04:16:14.972Z",
+    "repository": "xevrion/hatchzip",
+    "learningId": "learn-github-xevrion-hatchzip",
+    "contentHash": "b64f4a22232403233fd183ae5b29d7a0839701d211e4c6fbb397341bab7e8e85",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

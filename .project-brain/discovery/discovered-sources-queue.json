@@ -2,15 +2,15 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-16T03:40:30.619Z",
+  "updated_at": "2026-12-16T04:16:23.527Z",
   "stats": {
-    "total_discovered": 19080,
-    "approved_pending_harvest": 18150,
+    "total_discovered": 19083,
+    "approved_pending_harvest": 18153,
     "harvested_count": 0,
     "rejected_count": 930,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 18101,
-      "OFFICIAL_DOCUMENTATION": 558,
+      "COMMUNITY_AND_EXPERT": 18103,
+      "OFFICIAL_DOCUMENTATION": 559,
       "STANDARDS_AND_SPECIFICATIONS": 237,
       "ENGINEERING_BLOGS": 11,
       "SECURITY_ADVISORIES": 153,
@@ -413280,6 +413280,72 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kirillzyusko-react-native-keyboard-controller-learnings.md",
         "fileName": "kirillzyusko-react-native-keyboard-controller-learnings.md"
+      }
+    },
+    "SRC-96ED57B31B89": {
+      "id": "SRC-96ED57B31B89",
+      "url": "https://claude.ai/code/session_01A5wBavctE6JnJQ6Ma7E6zv",
+      "title": "https://claude.ai/code/session_01A5wBavctE6JnJQ6Ma7E6zv",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-16T04:16:21.255Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/unjs-h3-learnings.md",
+        "fileName": "unjs-h3-learnings.md"
+      }
+    },
+    "SRC-8B8B843E130E": {
+      "id": "SRC-8B8B843E130E",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Response/Response",
+      "title": "https://developer.mozilla.org/en-US/docs/Web/API/Response/Response",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "OFFICIAL_DOCUMENTATION",
+      "authorityTier": "AUTHORITATIVE_DOC",
+      "trustScore": 0.92,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-16T04:16:21.400Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/unjs-h3-learnings.md",
+        "fileName": "unjs-h3-learnings.md"
+      }
+    },
+    "SRC-076773703EEE": {
+      "id": "SRC-076773703EEE",
+      "url": "https://github.com/protobufjs/protobuf.js",
+      "title": "https://github.com/protobufjs/protobuf.js",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-16T04:16:23.527Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/a2ui-project-a2ui-learnings.md",
+        "fileName": "a2ui-project-a2ui-learnings.md"
       }
     }
   }

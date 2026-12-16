@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-16T04:04:45.806Z",
-  "total_records": 4163,
+  "last_updated": "2026-12-16T04:16:24.502Z",
+  "total_records": 4165,
   "domains": {
     "A": {
       "total": 45,
@@ -2367,7 +2367,7 @@
       ]
     },
     "H": {
-      "total": 1095,
+      "total": 1097,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -3463,7 +3463,9 @@
         "DOM-H-3BF280C9",
         "DOM-H-7F78AFF7",
         "DOM-H-39C427B7",
-        "DOM-H-AED44545"
+        "DOM-H-AED44545",
+        "domain_intelligence-technical-construction-intelligence-h3js-h3-core-invariants",
+        "domain_intelligence-technical-construction-intelligence-unjs-h3-learnings-core-invariants"
       ]
     },
     "I": {
@@ -41354,8 +41356,8 @@
       "title": "Architecture Intelligence: xevrion/hatchzip Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-xevrion-hatchzip-architecture-intelligence-xevrion-hatchzip-core-invariants.md",
       "repository": "xevrion/hatchzip",
-      "content_hash": "6110b976d4ac341615d5db32ce49f289a3ddfe97f7d371933a3cb669dead2b3f",
-      "created_at": "2026-12-12T19:41:25.095Z"
+      "content_hash": "8a21f06e33b1ae118cfa352c9f259e49054dfcfc00e5e441b6d0410e9855690a",
+      "created_at": "2026-12-16T04:16:15.616Z"
     },
     "domain_intelligence-architecture-intelligence-xevrion-hatchzip-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-xevrion-hatchzip-learnings-core-invariants",
@@ -41363,8 +41365,8 @@
       "title": "Architecture Intelligence: xevrion-hatchzip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-xevrion-hatchzip-learnings-architecture-intelligence-xevrion-hatchzip-learnings-.md",
       "repository": "xevrion-hatchzip-learnings",
-      "content_hash": "49c148795c983bf672593da6ed31b268a3770d16e4b07c41575529aba5b76bd0",
-      "created_at": "2026-12-12T19:41:37.196Z"
+      "content_hash": "10681cc312ec3ab323dac5f35a2429ff47a7510d532418d3983f14f5e534f869",
+      "created_at": "2026-12-16T04:16:19.608Z"
     },
     "domain_intelligence-design-intelligence-abue-ammar-tinycast-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-abue-ammar-tinycast-core-invariants",
@@ -47843,8 +47845,8 @@
       "title": "Content & Information Intelligence: a2ui-project/a2ui Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-a2ui-project-a2ui-content-information-intelligence-a2ui-project-a2ui-core-invari.md",
       "repository": "a2ui-project/a2ui",
-      "content_hash": "4cf00a35c262abb7bc6d94c432df2c3687f35e77ed5e17dd4b92d113c57856ca",
-      "created_at": "2026-11-26T13:44:42.393Z"
+      "content_hash": "61656a9fe73a6a5569fd928bd2e5002fe70f643b2e39a726c45ca19a0f561722",
+      "created_at": "2026-12-16T04:16:11.682Z"
     },
     "domain_intelligence-content-information-intelligence-a2ui-project-a2ui-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-a2ui-project-a2ui-learnings-core-invariants",
@@ -47852,8 +47854,8 @@
       "title": "Content & Information Intelligence: a2ui-project-a2ui-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-a2ui-project-a2ui-learnings-content-information-intelligence-a2ui-project-a2ui-l.md",
       "repository": "a2ui-project-a2ui-learnings",
-      "content_hash": "75be1800f05b22ca0972bed821ad8fcdcff6a058ae1055e3447773550aa72cd1",
-      "created_at": "2026-11-26T13:44:59.208Z"
+      "content_hash": "6c62f73b214f02fd2c4e6ad952fa55c774fed8a6337172dd64ef24c8d9f39cdb",
+      "created_at": "2026-12-16T04:16:24.502Z"
     },
     "DOM-D-15A70146": {
       "record_id": "DOM-D-15A70146",
@@ -74246,6 +74248,24 @@
       "confidence": 0.86,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-16T03:40:25.661Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-h3js-h3-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-h3js-h3-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: h3js/h3 Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-unjs-h3-technical-construction-intelligence-h3js-h3-core-invariants.md",
+      "repository": "h3js/h3",
+      "content_hash": "6cf481a9f40e97a2eb0d2b86275bdf53872cea02d23b086f9e21f790a5000384",
+      "created_at": "2026-12-16T04:16:10.514Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-unjs-h3-learnings-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-unjs-h3-learnings-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: unjs-h3-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-unjs-h3-learnings-technical-construction-intelligence-unjs-h3-learnings-core-inv.md",
+      "repository": "unjs-h3-learnings",
+      "content_hash": "56bc1c7b2690959d05b991d28cf5b8f55b8d582b45fa22c724a8f04022a6ecdc",
+      "created_at": "2026-12-16T04:16:22.382Z"
     }
   }
 }

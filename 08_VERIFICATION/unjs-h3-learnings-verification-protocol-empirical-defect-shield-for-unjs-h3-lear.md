@@ -6,16 +6,16 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-13T12:46:10.557Z",
+  "timestamp": "2026-12-16T04:16:21.888Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
-  "learning_id": "LEARN-REEXTRACT-unjs-h3-learnings",
+  "learning_id": "LEARN-EVO-unjs-h3-learnings",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [unjs-h3-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-13T12:46:10.557Z`  
-> **Learning ID**: `LEARN-REEXTRACT-unjs-h3-learnings`
+> **License**: Open-Source | **Timestamp**: `2026-12-16T04:16:21.888Z`  
+> **Learning ID**: `LEARN-EVO-unjs-h3-learnings`
 
 
 ## 1. Scope & Verification Target
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/unjs-h3-learnings.md`  
 > **Source**: github ([https://github.com/unjs/h3](https://github.com/unjs/h3))  
-> **Source Version**: `f0e17808`  
+> **Source Version**: `98e6de0d`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-10-24T19:50:13.222Z  
+> **Timestamp**: 2026-12-16T04:16:08.099Z  
 > **Learning ID**: `learn-github-h3js-h3`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/unjs-h3-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/unjs/h3](https://github.com/unjs/h3))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-10-24T19:50:11.361Z  
+> **Harvest Timestamp**: 2026-12-16T04:16:07.990Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: ⚡️ Minimal H(TTP) framework built for high performance and portability 
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 5470 stars
+- **Stars / Engagement**: 5624 stars
 
 ---
 
@@ -488,10 +488,10 @@ import { hasEmptySegmentAfterBase, withoutBase, withoutTrailingSlash } from "./i
  * @param base The base path to prefix.
  * @param handler The event handler to use with the adapted path.
  */
-export function withBase<_RequestT extends EventHandlerRequest = EventHandlerRequest>(
+export function withBase<TRequest extends EventHandlerRequest = EventHandlerRequest>(
   base: string,
-  input: HTTPHandler<_RequestT>,
-): EventHandler<ResolvedRequest<_RequestT>> {
+  input: HTTPHandler<TRequest>,
+): EventHandler<ResolvedRequest<TRequest>> {
   base = withoutTrailingSlash(base);
 
   const handler = toEventHandler(input);
@@ -544,9 +544,10 @@ export interface ReadBodyOptions {
  * Reads request body and tries to parse using JSON.parse or URLSearchParams.
  *
  * By default the body is parsed as JSON (falling back to URL-encoded parsing
- * when the `Content-Type` is `application/x-www-form-urlencoded`). Other body
- * types, such as `multipart/form-data`, must be opted into explicitly via
- * `options.type` and are never auto-detected from the request headers.
+ * when the `Content-Type` is `application/x-www-form-urlencoded`). Requests
+ * with `Content-Type: multipart/form-data` are rejected with
+ * `415 Unsupported Media Type` without reading the body unless `options.type`
+ * is set explicitly (for example `{ type: "formData" }`).
  *
  * @example
  * app.post("/", async (event) => {
@@ -565,11 +566,14 @@ export interface ReadBodyOptions {
  */
 export async function readBody<
   T,
-  _Event extends HTTPEvent = HTTPEvent,
-  _T = InferEventInput<"body", _Event, T>,
->(event: _Event, options?: ReadBodyOptions): Promise<undefined | _T> {
+  TEvent extends HTTPEvent = HTTPEvent,
+  TBody = InferEventInput<"body", TEvent, T>,
+>(event: TEvent, options?: ReadBodyOptions): Promise<undefined | TBody> {
   // Media types are case-insensitive (RFC 9110, section 8.3.1).
-  const contentType = (event.req.headers.get("content-type") || "").toLowerCase();
+  const mediaType = (event.req.headers.get("content-type") || "")
+    .split(";", 1)[0]
+    .trim()
+    .toLowerCase();
   const type = options?.type;
 
   // `formData` (multipart or url-encoded) is strictly opt-in: unlike JSON it
@@ -592,30 +596,35 @@ export async function readBody<
         message: "Invalid form data body",
       });
     }
-    return parseFormData(form) as _T;
+    return parseFormData(form) as TBody;
+  }
+
+  if (!type && mediaType === "multipart/form-data") {
+    throw new HTTPError({
+      status: 415,
+      statusText: "Unsupported Media Type",
+      message: "Multipart bodies are not supported",
+    });
   }
 
   const text = await event.req.text();
 
   // Text is returned verbatim, including an empty body as `""`.
   if (type === "text") {
-    return text as _T;
+    return text as TBody;
   }
 
   if (!text) {
     return undefined;
   }
 
-  if (
-    type === "urlencoded" ||
-    (!type && contentType.startsWith("application/x-www-form-urlencoded"))
-  ) {
-    return parseURLEncodedBody(text) as _T;
+  if (type === "urlencoded" || (!type && mediaType === "application/x-www-form-urlencoded")) {
+    return parseURLEncodedBody(text) as TBody;
   }
 
   // Default, and explicit `type: "json"`.
   try {
-    return JSON.parse(text) as _T;
+    return JSON.parse(text) as TBody;
   } catch {
     throw new HTTPError({
       status: 400,
@@ -625,22 +634,22 @@ export async function readBody<
   }
 }
 
-export async function readValidatedBody<Event extends HTTPEvent, S extends StandardSchemaV1>(
-  event: Event,
+export async function readValidatedBody<TEvent extends HTTPEvent, S extends StandardSchemaV1>(
+  event: TEvent,
   validate: S,
   options?: ReadBodyOptions & { onError?: (result: FailureResult) => ErrorDetails },
 ): Promise<InferOutput<S>>;
 export async function readValidatedBody<
-  Event extends HTTPEvent,
-  OutputT,
-  InputT = InferEventInput<"body", Event, OutputT>,
+  TEvent extends HTTPEvent,
+  TOutput,
+  TInput = InferEventInput<"body", TEvent, TOutput>,
 >(
-  event: Event,
-  validate: (data: InputT) => ValidateResult<OutputT> | Promise<ValidateResult<OutputT>>,
+  event: TEvent,
+  validate: (data: TInput) => ValidateResult<TOutput> | Promise<ValidateResult<TOutput>>,
   options?: ReadBodyOptions & {
     onError?: () => ErrorDetails;
   },
-): Promise<OutputT>;
+): Promise<TOutput>;
 /**
  * Tries to read the request body via `readBody`, then uses the provided validation schema or function and either throws a validation error or returns the result.
  *
@@ -773,6 +782,7 @@ function bodyTooLargeError(limit: number): HTTPError {
 ```
 import type { H3Event } from "../event.ts";
 import { isCacheMatch } from "./internal/cache.ts";
+import { isPrivateCacheControl, isPublicCacheControl } from "./internal/cache-control.ts";
 import {
   detachStagedHeaders,
   getStagedHeader,
@@ -794,19 +804,13 @@ export interface CacheConditions {
   ifModifiedSince?: string;
 }
 
-// Match a whole comma-separated Cache-Control directive (optionally with an
-// `=value`), anchored to the start of an entry or a comma so we don't match a
-// substring like `x-private` or a quoted value such as `no-cache="private"`.
-// Entries may bundle multiple directives (e.g. "max-age=60, private"), which is
-// why anchoring only to `^` would miss them.
-const RE_PRIVATE = /(?:^|,)\s*(?:private|no-store)(?:\s*=|\s*,|\s*$)/i;
-const RE_PUBLIC = /(?:^|,)\s*public(?:\s*=|\s*,|\s*$)/i;
-
 /**
  * Check request caching headers (`If-None-Match`, `If-Modified-Since`) and add caching headers (Last-Modified, ETag, Cache-Control).
  *
+ * Matching validators set status `304` for `GET`, `HEAD`, and `QUERY`. `CONNECT`, `OPTIONS`, and `TRACE` ignore both conditional headers. Other methods ignore `If-Modified-Since` and set status `412` for a matching `If-None-Match` (without a `Cache-Control` header). When building your own response, use `event.res.status` rather than assuming `304`.
+ *
  * Note: `public` is added by default, but never alongside a caller-supplied `private`/`no-store` directive, so passing `cacheControls: ["private"]` no longer produces a contradictory `public, private`.
- * @returns `true` when cache headers are matching. When `true` is returned, no response should be sent anymore
+ * @returns `true` when the request should stop with the status set above. When `true` is returned, no response should be sent anymore
  */
 export function handleCacheHeaders(event: H3Event, opts: CacheConditions): boolean {
   const cacheControls = [...(opts.cacheControls || [])];
@@ -814,12 +818,12 @@ export function handleCacheHeaders(event: H3Event, opts: CacheConditions): boole
 
   // A response is private when the caller opts into `private` or `no-store`;
   // shared-cache directives (`public`, `s-maxage`) must not be added for it.
-  const isPrivate = RE_PRIVATE.test(joined);
+  const isPrivate = isPrivateCacheControl(joined);
 
   // Default to `public` for shared caches, but never alongside an explicit
   // visibility directive — that would produce contradictory pairs like
   // `public, private` for authenticated/personalized responses.
-  if (!isPrivate && !RE_PUBLIC.test(joined)) {
+  if (!isPrivate && !isPublicCacheControl(joined)) {
     cacheControls.unshift("public");
   }
 
@@ -842,21 +846,30 @@ export function handleCacheHeaders(event: H3Event, opts: CacheConditions): boole
     event.res.headers.set("last-modified", lastModified.toUTCString());
   }
 
-  event.res.headers.set("cache-control", cacheControls.join(", "));
-
-  if (
+  const method = event.req.method;
+  const cacheable = method === "GET" || method === "HEAD" || method === "QUERY";
+  const matched =
+    method !== "CONNECT" &&
+    method !== "OPTIONS" &&
+    method !== "TRACE" &&
     isCacheMatch(event.req.headers, {
       etag: opts.etag,
-      lastModified,
+      lastModified: cacheable ? lastModified : undefined,
       ifNoneMatch: opts.ifNoneMatch,
       ifModifiedSince: opts.ifModifiedSince,
-    })
-  ) {
-    event.res.status = 304;
-    return true;
+    });
+
+  // A `412` describes a failed precondition, not the representation, so it
+  // must not carry the representation's freshness directives.
+  if (!matched || cacheable) {
+    event.res.headers.set("cache-control", cacheControls.join(", "));
   }
 
-  return false;
+  if (matched) {
+    event.res.status = cacheable ? 304 : 412;
+  }
+
+  return matched;
 }
 
 /**
@@ -885,11 +898,13 @@ export function handleCacheHeaders(event: H3Event, opts: CacheConditions): boole
  *
  * @param handler The cached event handler to wrap.
  */
-export function withCacheIsolation<T extends (event: H3Event) => unknown>(handler: T): T {
+export function withCacheIsolation<T extends (event: H3Event) => unknown>(
+  handler: T,
+): CacheIsolatedHandler<T> {
   async function _handlerWithCacheIsolation(event: H3Event) {
     const cacheControl = getStagedHeader(event, "cache-control");
     const privateCacheControl =
-      cacheControl !== null && RE_PRIVATE.test(cacheControl) ? cacheControl : undefined;
+      cacheControl !== null && isPrivateCacheControl(cacheControl) ? cacheControl : undefined;
     const staged = detachStagedHeaders(event);
     let res: unknown;
     try {
@@ -914,8 +929,14 @@ export function withCacheIsolation<T extends (event: H3Event) => unknown>(handle
     reattachStagedHeaders(event, staged);
     return res;
   }
-  return Object.assign(_handlerWithCacheIsolation, handler) as unknown as T;
+  return Object.assign(_handlerWithCacheIsolation, handler) as CacheIsolatedHandler<T>;
 }
+
+// The wrapper is async, so it returns a Promise even for a synchronous handler.
+type CacheIsolatedHandler<T extends (event: H3Event) => unknown> = ((
+  event: H3Event,
+) => Promise<Awaited<ReturnType<T>>>) &
+  Pick<T, keyof T>;
 
 ```
 
@@ -944,7 +965,10 @@ const CHUNKS_MAX_LENGTH = 4000;
  * ```
  */
 export function parseCookies(event: HTTPEvent): Record<string, string | undefined> {
-  return parseCookie(event.req.headers.get("cookie") || "");
+  return Object.assign(
+    Object.create(null) as Record<string, string | undefined>,
+    _parseCookies(event),
+  );
 }
 
 /**
@@ -958,18 +982,18 @@ export function parseCookies(event: HTTPEvent): Record<string, string | undefine
  *   }));
  * });
  */
-export function getValidatedCookies<Event extends HTTPEvent, S extends StandardSchemaV1<any, any>>(
-  event: Event,
+export function getValidatedCookies<TEvent extends HTTPEvent, S extends StandardSchemaV1<any, any>>(
+  event: TEvent,
   validate: S,
   options?: { onError?: (result: FailureResult) => ErrorDetails },
 ): Promise<InferOutput<S>>;
-export function getValidatedCookies<Event extends HTTPEvent, OutputT>(
-  event: Event,
+export function getValidatedCookies<TEvent extends HTTPEvent, TOutput>(
+  event: TEvent,
   validate: (
     data: Record<string, string | undefined>,
-  ) => ValidateResult<OutputT> | Promise<ValidateResult<OutputT>>,
+  ) => ValidateResult<TOutput> | Promise<ValidateResult<TOutput>>,
   options?: { onError?: () => ErrorDetails },
-): Promise<OutputT>;
+): Promise<TOutput>;
 export function getValidatedCookies(
   event: HTTPEvent,
   validate: any,
@@ -989,7 +1013,7 @@ export function getValidatedCookies(
  * ```
  */
 export function getCookie(event: HTTPEvent, name: string): string | undefined {
-  return parseCookies(event)[name];
+  return _parseCookies(event)[name];
 }
 
 /**
@@ -1075,7 +1099,7 @@ export function deleteCookie(
  * ```
  */
 export function getChunkedCookie(event: HTTPEvent, name: string): string | undefined {
-  const cookies = parseCookies(event);
+  const cookies = _parseCookies(event);
   const mainCookie = cookies[name];
   if (!mainCookie || !mainCookie.startsWith(CHUNKED_COOKIE)) {
     return mainCookie;
@@ -1136,15 +1160,12 @@ export function setChunkedCookie(
   }
 
   // delete any prior left over chunks if the cookie is updated
-  const previousCookie = getCookie(event, name);
-  if (previousCookie?.startsWith(CHUNKED_COOKIE)) {
-    const previousChunkCount = getChunkedCookieCount(previousCookie);
-    // Number of chunk cookies (`name.N`) written for the new value. Values that
-    // fit in a single cookie are stored unchunked, so no chunks are written.
-    const newChunkCount = chunkCount <= 1 ? 0 : chunkCount;
-    for (let i = newChunkCount + 1; i <= previousChunkCount; i++) {
-      deleteCookie(event, chunkCookieName(name, i), options);
-    }
+  const previousChunkCount = getPreviousChunkCount(event, name);
+  // Number of chunk cookies (`name.N`) written for the new value. Values that
+  // fit in a single cookie are stored unchunked, so no chunks are written.
+  const newChunkCount = chunkCount <= 1 ? 0 : chunkCount;
+  for (let i = newChunkCount + 1; i <= previousChunkCount; i++) {
+    deleteCookie(event, chunkCookieName(name, i), options);
   }
 
   if (chunkCount <= 1) {
@@ -1176,14 +1197,11 @@ export function deleteChunkedCookie(
   name: string,
   serializeOptions?: CookieSerializeOptions,
 ): void {
-  const mainCookie = getCookie(event, name);
+  const chunksCount = getPreviousChunkCount(event, name);
   deleteCookie(event, name, serializeOptions);
 
-  const chunksCount = getChunkedCookieCount(mainCookie);
-  if (chunksCount >= 0) {
-    for (let i = 0; i < chunksCount; i++) {
-      deleteCookie(event, chunkCookieName(name, i + 1), serializeOptions);
-    }
+  for (let i = 1; i <= chunksCount; i++) {
+    deleteCookie(event, chunkCookieName(name, i), serializeOptions);
   }
 }
 
@@ -1211,7 +1229,8 @@ function getChunkedCookieCount(cookie: string | undefined): number {
   if (!cookie?.startsWith(CHUNKED_COOKIE)) {
     return Number.NaN;
   }
-
+  const count = Number.parseInt(cookie.slice(CHUNKED_COOKIE.length));
+  if (Number.isNaN(count) || count < 0 || count > MAX_CHUNKED_COOKIE_COU
 ```
 
 ### Core Architecture Module: `src/utils/cors.ts`
@@ -1722,14 +1741,11 @@ export function isEventStream(input: unknown): input is EventStream {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #1545** (2026-09-07): **fix: `HTTPHandler` with `EventHandler<any, any>` type shape causes typescript eslint error**
-  *Symptoms*: ### Environment  h3@2.0.1-rc.30  ### Reproduction  https://stackblitz.com/edit/unjs-h3-pqkunrof?file=server.ts  ### Describe the bug  A [recent change](https://github.com/h3js/h3/commit/69ec3c73bc2b2f5086023a5fb3e7bd9a201b0f00#diff-d78b1387942039c256ea6ebde5c7c623105390c7972d3dcfaaf8c10a0f620ad1R8) to the `HTTPHandler` type now explicitly passes `any` to type generic parameters, causing the shape to raise `typescript-eslint` errors for strictness (specifically the `@typescript-eslint/no-unsafe-argument` rule).  The specific use case flagging this rule is a common case of passing an event handler `event` to another internal H3 function:  ```ts import { H3, proxyRequest } from 'h3';  const app = new H3(); //                                   ⌄ H3Event<EventHandlerRequest> expected app.get('/', (event) => proxyRequest(event, '/test')); //            ^ H3Event<any> passed  export default app; ```  ESLint output:  ```shell > lint > eslint   /home/projects/unjs-h3-pqkunrof/server.ts   5:38  error  Unsafe argument of type `H3Event<any>` assigned to a parameter of type `H3Event<EventHandlerRequest>`  @typescript-eslint/no-unsafe-argument  ✖ 1 problem (1 error, 0 warnings) ```  ### Additional context  Wondering if the explicit `any` being passed can be omitted entirely, or if this is something needed, the issue can be closed with wontfix and I can disable this lint rule in my projects.  Thanks!  ### Logs  ```sh  ```
+- **Issue #1726** (2026-12-15): **fix(cache): ignore `If-Modified-Since` that is not a valid HTTP-date**
+  *Symptoms*: `handleCacheHeaders` and `serveStatic` answer `304 Not Modified` to requests like `If-Modified-Since: 2099-01-01` or `If-Modified-Since: 2099`, because `isCacheMatch` parses the header with `new Date()`, which accepts far more than an HTTP-date. RFC 9110 §13.1.3 says a recipient MUST ignore the header if the value is not a valid HTTP-date, so these requests should get the full response.  `isCacheMatch` now uses the `parseHTTPDate` helper that `If-Unmodified-Since` already goes through (#1703), so both date validators accept the same three formats and reject everything else, including impossible dates such as `31 Feb`.  Tests added for `handleCacheHeaders` and `serveStatic`. They fail on `main` (expected 200, got 304) and pass with this change.  🤖 Generated with [Claude Code](https://claude.com/claude-code)  https://claude.ai/code/session_01A5wBavctE6JnJQ6Ma7E6zv  <!-- This is an auto-generated comment: release notes by coderabbit.ai -->  <!-- coderabbit-ai-generated:v1 -->  ## Summary by CodeRabbit  * **Bug Fixes**   * Cache validation now recognizes only valid HTTP-date values in `If-Modified-Since` requests. Invalid or impossible dates no longer incorrectly trigger a “not modified” response.   * Valid HTTP-date formats, including older standard formats, continue to be supported.  <!-- end of auto-generated comment: release notes by coderabbit.ai -->
 
-- **Issue #1510** (2026-07-24): **[v2] Regression: Response sended before first stream payload**
-  *Symptoms*: ### Environment  - h3: 2.0.1-rc.25 - node: 24.18.0  ### Reproduction  ## v2.0.1-rc.25 (Broken status/headers)  ```tsx import { H3, serve } from "h3";  const app = new H3().get("/", async (event) => {   return ReadableStream.from((async function* () {     event.res.status = 201;     event.res.headers.set("hello", "world");      yield "Hello World";   })()) });  serve(app, { port: 3000 }); ```  ## v1.15.11 (Working status/headers)  ```ts import { setResponseHeader, setResponseStatus } from "h3"; import { createApp, defineEventHandler, sendStream, toNodeListener } from "h3"; import { createServer } from "http";  const app = createApp(); app.use("/", defineEventHandler(async (event) => {   return ReadableStream.from((async function* () {     setResponseStatus(event, 201);     setResponseHeader(event, "hello", "world");      yield "Hello World";   })()) }));  createServer(toNodeListener(app)).listen(3000) ```  ### Describe the bug  h3 v1 waited with sending the response until the first async stream payload. This allowed setting response status codes and headers from within a stream (as long as it was part of the first payload). In h3 v2 you must set response status codes and headers before returning the stream. Response changes made while async rendering the first stream payload are now ignored. This makes it impossible to set response status/headers depending on async data within stream based frameworks such as SolidStart.  ### Additional context  Related: solidjs/solid-start#222
-  **Post-Mortem & Fix Analysis**:
-  > I will check it might be a fundumental difference when we migrated to web apis.  btw any reason you are not using h3 [`iterable`](https://h3.dev/utils/response#iterableiterable) util? to send reponse
-  > Thank you 🙂. No special reason, I didn't know `iterable` existed 😅
+- **Issue #1725** (2026-12-15): **fix: share one staged-header merge**
+  *Symptoms*: Staged headers were merged into a handler's response in three places, each with slightly different rules. This puts them in one `mergeStagedHeaders`, which fixes `withCacheIsolation` dropping `Server-Timing` entries (it replaced them instead of appending).  It also reads `Cache-Control` directives outside quoted arguments, in `handleCacheHeaders` and in the `cache` rule. A `private` inside `x="a, private"` is no longer read as a directive.  ### Precedence stays as on main The merge doesn't depend on which header it is. A staged header replaces the returned `Response`'s (or `HTTPError`'s) own header of the same name, and `Set-Cookie`, `Server-Timing` and `Vary` are appended. Tests now pin this, and the docs show how to stage a header only as a default: after `next()`, when the returned value doesn't already have it.  An earlier version of this PR kept a handler's `private`/`no-store` over a staged `Cache-Control`. It was dropped because: - It blocked deliberate overrides. For example, a `headers` route rule could no longer make a `no-store` upstream cacheable. - Every other single-valued header raises the same question (`CDN-Cache-Control`, `Surrogate-Control`, CSP, `X-Frame-Options`, …).  The merge can't tell a default from an override; only the code staging the header can.  🤖 Generated with AI assistant   <!-- This is an auto-generated comment: release notes by coderabbit.ai -->  <!-- coderabbit-ai-generated:v1 -->  ## Summary by CodeRabbit  * **Bug Fixes**   * Prepared res
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1746,327 +1762,517 @@ export function isEventStream(input: unknown): input is EventStream {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f90f4c8e` (2026-10-22)
-**Commit Message**: fix(rules): let `HTTPError.headers` opt out of `headers` rule on errors (#1613)
+### Incident Patch 1: `542eb7ba` (2026-12-10)
+**Commit Message**: perf(response): render 404 without constructing HTTPError (#1695)
 
-**File**: `src/rules/handlers/headers.ts` (modified, +31/-8)
+A missing route is a normal outcome (probes, bots, stale clients), not an
+exception, but `prepareResponse` allocated an `HTTPError` per miss.
+`HTTPError` extends `Error`, so V8 captures a stack trace on construction and
+then throws it away: only `debug` renders `error.stack`, and only `onError`
+receives the instance. `unhandled` is undefined for this error, so it is never
+logged either.
+
+Measured on the real path, not a synthetic one. Of the 45,360 instructions a
+404 cost before this change, 25,781 (57%) were stack capture. Verified by
+running the old code with `Error.stackTraceLimit = 0`:
+
+  before                    63,689 instructions per miss
+  before, stack disabled    37,908
+  after                     18,329
+
+The rest is the error object, the `new Headers(jsonHeaders)` copy and the
+duplicate object + stringify inside `errorResponse()`, all of which the direct
+path skips.
+
+That made the miss path the most expensive path in the framework: 7.2x a
+static route hit.
+
+The cold path is outlined into its own top-level function, so the hot
+`prepareResponse` gets smaller rather than larger:
+
+  if (val === kNotFound) {
+
+
+**File**: `src/response.ts` (modified, +6/-2)
 ```diff
-@@ -1,27 +1,50 @@
-+import type { HTTPError } from "../../error.ts";
-+import type { H3Event } from "../../event.ts";
- import type { RuleHandler } from "../types.ts";
+@@ -137,10 +137,14 @@ function prepareResponse(
+   }
  
- // order: -1. Sets headers after `next()` so they win even when an inner rule
- // (e.g. `cache`) short-circuits and overwrites headers like `cache-control` (h3js/h3-rules#5).
- //
--// `finally`, not a plain post-`next()` loop: a downstream throw unwinds past the
--// `await`, and the rule's headers must still apply to the resulting error
-+// Applied on both the return and the throw path: a downstream throw unwinds past
-+// the `await`, and the rule's headers must still apply to the resulting error
- // response. Both header bags are set for the same reason — `prepareResponse`
- // serves `event.res.errHeaders` (not `event.res.headers`) for status >= 400, so
- // a `headers`-only bag vanishes on every 4xx/5xx (mirrors h3's own
- // `setCorsHeaders`, `src/utils/cors.ts`).
-+//
-+// An `HTTPError` (thrown or returned) that carries one of the rule's keys in its
-+// own `headers` keeps it: that is the handler explicitly opting its error response
-+// out (e.g. `cache-control: no-store` on a 404 under an immutable asset rule,
-+// h3js/h3#1612). `errHeaders` would otherwise win over `error.headers`.
- export const headers: RuleHandler<"headers"> = {
-   order: -1,
-   handler: (m) => {
-     const entries = Object.entries(m.options || {});
-     return async function headersRouteRule(event, next) {
-+      let result: unknown;
-       try {
--        return await next();
--      } finally {
--        for (const [key, value] of entries) {
--          event.res.headers.set(key, value);
--          event.res.errHeaders.set(key, value);
--        }
-+        result = await next();
-+      } catch (error) {
-+        setRuleHeaders(event, entries, error);
-+        throw error;
-       }
-+      setRuleHeaders(event, entries, result);
-+      return result;
-     };
-   },
- };
-+
-+function setRuleHeaders(event: H3Event, entries: [string, string][], outcome: unknown): void {
-+  // Inlined `HTTPError.isError`: importing `HTTPError` would pull `error.ts` into
-+  // every `headers`-only bundle (test/rules/treeshake.test.ts budget).
-+  const own =
-+    outcome instanceof Error && outcome.name === "HTTPError" && (outcome as HTTPError).status > 99
-+      ? (outcome as HTTPError).headers
-+      : undefined;
-+  for (const [key, value] of entries) {
-+    event.res.headers.set(key, value);
-+    if (!own?.has(key)) {
-+      event.res.errHeaders.set(key, value);
-+    }
-+  }
-+}
+   if (val === kNotFound) {
+-    val = new HTTPError({
++    const body = {
+       status: 404,
+       message: `Cannot find any route matching [${event.req.method}] ${event.url}`,
+-    });
++    };
++    val =
++      config.debug || config.onError
++        ? new HTTPError(body)
++        : new FastResponse(JSON.stringify(body), { status: 404, headers: jsonHeaders });
+   }
+ 
+   if (val && val instanceof Error) {
 ```
 
-**File**: `test/rules/rules.test.ts` (modified, +135/-1)
+**File**: `test/bench/bundle.test.ts` (modified, +4/-4)
 ```diff
-@@ -1,4 +1,4 @@
--import { H3 } from "../../src/index.ts";
-+import { H3, HTTPError, appendCorsHeaders } from "../../src/index.ts";
- import { describe, expect, it } from "vitest";
- import { routeRules } from "../../src/rules/middleware.ts";
- import { canonicalPath, isPathInScope } from "../../src/rules/internal/scope.ts";
-@@ -75,6 +75,140 @@ describe("headers rule on error responses", () => {
-     expect(res.status).toBe(500);
-     expect(res.headers.get("x-rule")).toBe("1");
+@@ -34,8 +34,8 @@ describe("benchmark", () => {
+     if (process.env.DEBUG) {
+       console.log(`Bundle size (H3Core): ${bundle.bytes} (gzip: ${bundle.gzipSize})`);
+     }
+-    expect(bundle.bytes).toBeLessThanOrEqual(7900); // <7.9kb
+-    expect(bundle.gzipSize).toBeLessThanOrEqual(3170); // <3.17kb
++    expect(bundle.bytes).toBeLessThanOrEqual(7970); // <7.97kb
++    expect(bundle.gzipSize).toBeLessThanOrEqual(3200); // <3.2kb
    });
+ 
+   it("bundle size (defineHandler)", async () => {
+@@ -50,8 +50,8 @@ describe("benchmark", () => {
+     if (process.env.DEBUG) {
+       console.log(`Bundle size (defineHandler): ${bundle.bytes} (gzip: ${bundle.gzipSize})`);
+     }
+-    expect(bundle.bytes).toBeLessThanOrEqual(7080); // <7.08kb
+-    expect(bundle.gzipSize).toBeLessThanOrEqual(2890); // <2.89kb
++    expect(bundle.bytes).toBeLessThanOrEqual(7160); // <7.16kb
++    expect(bundle.gzipSize).toBeLessThanOrEqual(2920); // <2.92kb
+   });
+ });
+ 
+```
+
+**File**: `test/errors.test.ts` (modified, +46/-0)
+```diff
+@@ -6,6 +6,52 @@ import { describeMatrix } from "./_setup.ts";
+ describeMatrix("errors", (t, { it, expect, describe }) => {
+   const consoleMock = ((globalThis.console.error as any) = vi.fn());
+ 
++  describe("404 fast path (no onError, non-debug)", () => {
++    it("renders the same body as the HTTPError path", async () => {
++      const url = "/missing-equivalence";
++      t.app.config.debug = false;
++      t.app.config.onError = undefined;
++      const fast = await t.fetch(url);
++      const fastBody = await fast.text();
 +
-+  // h3js/h3#1612: an error carrying the header in its own `headers` opts its
-+  // response out of that rule header (e.g. keep an immutable `cache-control` off a 404).
-+  const CACHE_RULES: Record<string, RouteRuleConfig> = {
-+    "/build/**": {
-+      headers: { "cache-control": "public, max-age=31536000, immutable", "x-rule": "1" },
-+    },
-+  };
-+  const IMMUTABLE = "public, max-age=31536000, immutable";
++      t.app.config.onError = t.hooks.onError;
++      const slow = await t.fetch(url);
++      const slowBody = await slow.text();
 +
-+  it("yields to a thrown HTTPError's own header", async () => {
-+    const app = createApp(CACHE_RULES);
-+    app.get("/build/**", () => {
-+      throw new HTTPError({ status: 404, headers: { "Cache-Control": "no-store" } });
++      expect(fast.status).toBe(404);
++      expect(slow.status).toBe(404);
++      expect(fastBody).toBe(slowBody);
++      expect(fast.headers.get("content-type")).toBe("application/json;charset=UTF-8");
++      expect(JSON.parse(fastBody)).toEqual({
++        status: 404,
++        message: expect.stringMatching(/^Cannot find any route matching \[GET\] /),
++      });
 +    });
-+    const res = await app.fetch(new Request("http://test/build/missing.js"));
-+    expect(res.status).toBe(404);
-+    expect(res.headers.get("cache-control")).toBe("no-store");
-+    expect(res.headers.get("x-rule")).toBe("1");
++
++    it("strips the HEAD body without an onError hook", async () => {
++      t.app.config.debug = false;
++      t.app.config.onError = undefined;
++      const res = await t.fetch("/missing-fast-head", { method: "HEAD" });
++      expect(res.status).toBe(404);
++      expect(res.headers.get("content-length")).toBeNull();
++      expect(await res.text()).toBe("");
++    });
++
++    it("keeps only errHeaders staged before the miss", async () => {
++      t.app.config.debug = false;
++      t.app.config.onError = undefined;
++      t.app.use((event) => {
++        event.res.headers.set("x-success", "1");
++        event.res.errHeaders.set("access-control-allow-origin", "*");
++      });
++      const res = await t.fetch("/missing-fast-errheaders");
++      expect(res.status).toBe(404);
++      expect(res.headers.get("access-control-allow-origin")).toBe("*");
++      expect(res.headers.get("x-success")).toBeNull();
++      expect(res.headers.get("content-type")).toBe("application/json;charset=UTF-8");
++    });
 +  });
 +
-+  it("yields to a returned HTTPError's own header", async () => {
-+    const app = createApp(CACHE_RULES);
-+    app.get(
-+      "/build/**",
-+      () => new HTTPError({ status: 404, headers: { "cache-control": "no-store" } }),
-+    );
-+    const res = await app.fetch(new Request("http://test/build/missing.js"));
-+    expect(res.status).toBe(404);
-+    expect(res.headers.get("cache-control")).toBe("no-store");
-+    expect(res.headers.get("x-rule")).toBe("1");
-+  });
-+
-+  it("yields to an HTTPError header from inner middleware, with onError", async () => {
-+    const app = new H3({ onError: () => {} });
-+    app.use(routeRules(CACHE_RULES));
-+    app.use(() => {
-+      throw new HTTPError({ status: 404, headers: { "cache-control": "no-store" } });
-+    });
-+    const res = await app.fetch(new Request("http://test/build/missing.js"));
-+    expect(res.status).toBe(404);
-+    expect(res.headers.get("cache-control")).toBe("no-store");
-+  });
-+
-+  it("still wins over errHeaders staged inside the rule", async () => {
-+    // CORS helpers and appends write errHeaders too, so it is not an opt-out signal.
-+    const app = createApp({
-+      "/build/**": {
-+        headers: { "access-control-allow-origin": "https://rule.com", vary: "x-rule" },
-+      },
-+    });
-+    app.use((event) => {
-+      appendCorsHeaders(event, { origin: "*" });
-+      event.res.errHeaders.append("vary", "accept-encoding");
-+    });
-+    app.get("/build/**", () => {
-+      throw new HTTPError({ status: 404 });
-+    });
-+    const res = await app.fetch(new Request("http://test/build/missing.js"));
-+    expect(res.status).toBe(404);
-+    expect(res.headers.get("access-control-allow-origin")).toBe("https://rule.com");
-+    expect(res.headers.get("vary")).toBe("x-rule");
-+  });
-+
-+  it("still wins over a returned error Response's own header", async () => {
-+    // e.g. an upstream 404 passed through by `proxy`: not an h3-level opt-out.
-+    const app = createApp(CACHE_RULES);
-+    app.get(
-+      "/build/**",
-+      () => new Response("nope", { status: 404, headers: { "cache-control": "max-age=60" } }),
-+    );
-+    const res = await app.fetch(new Request("http://test/build/missing.js"));
-+    expect(res.status).toBe(404);
-+    expect(res.headers.get("cache-control")).toBe(IMMUTABLE);
-+  });
-+
-+  it("still wins over errHeaders staged outside the rule", async () => {
-+    const app = new H3();
-+    app.use((event) => {
-+      event.res.errHeaders.set("cache-control", "outer");
-+    });
-+    app.use(routeRules(CACHE_RULES));
-+    app.get("/build/**", () => {
-+      throw new HTTPError({ status: 404 });
-+    });
-+    const res = await app.fetch(new Request("http://test/build/missing.js"));
-+    expect(res.status).toBe(404);
-+    expect(res.headers.get("cache-control")).toBe(IMMUTABLE);
-+  });
-+
-+  it("still wins over cors-staged errHeaders", async () => {
-+    // `cors` (order -3) stages `vary: origin` into errHeaders before this rule runs.
-+    const app = createApp({
-+      "/api/**": { cors: { origin: ["https://a.com"] }, headers: { vary: "x-rule" } },
-+    });
-+    app.get("/api/x", () => {
-+      throw new HTTPError({ status: 404 });
-+    });
-+    const res = await app.fetch(
-+      new Request("http://test/api/x", { headers: { origin: "https://a.com" } }),
-+    );
-+    expect(res.status).toBe(404);
-+    expect(res.headers.get("access-control-allow-origin")).toBe("https://a.com");
-+    expect(res.headers.get("vary")).toBe("x-rule");
-+  });
-+
-+  it("stacked rules: outer wins, and both yield to an HTTPError header", async () => {
-+    const app = new H3();
-+    app.use(routeRules({ "/build/**": { 
+   describe("error response bodies", () => {
+     for (const withOnError of [false, true]) {
+       const hook = withOnError ? "with onError" : "without onError";
 ```
 
 ---
 
-### Incident Patch 2: `1326e74d` (2026-10-20)
-**Commit Message**: fix: keep middleware-staged headers out of handler-level caches (#1608)
+### Incident Patch 2: `98e6de0d` (2026-12-15)
+**Commit Message**: fix: share one staged-header merge (#1725)
 
-**File**: `AGENTS.md` (modified, +1/-1)
+* fix(response): keep a handler's `private`/`no-store` cache-control over staged headers
+
+* fix: merge staged headers in one place
+
+* refactor: share `Vary` name parsing via `varyNames`
+
+* test(rules): cover dropping `cors` rule's `Vary: Origin` from cached entries
+
+* fix: add staged `private`/`no-store` by name instead of joining raw values
+
+* fix(rules): stop staging `Vary` again
+
+* fix: keep the staged header merge header-agnostic
+
+Drop the `Cache-Control` merge rule: a staged value replaces the returned
+value's own again, as on main. The rule also blocked deliberate overrides,
+such as a `headers` route rule making a `no-store` upstream cacheable, and
+the same question comes up for any single-valued header (CDN-Cache-Control,
+CSP, ...). The merge can't tell a default from an override; only the code
+staging the header can, by checking the returned value after `next()`.
+
+Pin which side wins in tests, document the default idiom, and restore
+main's bundle budgets.
+
+* docs: make the prepared-header default idiom safe for plain values and handler-staged headers
+
+Check `instanceof Response | HTTPResponse` before reading the returned value's h
+
+**File**: `docs/1.guide/1.basics/5.response.md` (modified, +17/-2)
 ```diff
-@@ -82,7 +82,7 @@ src/
- │   ├── json-rpc.ts       # defineJsonRpcHandler, defineJsonRpcWebSocketHandler
- │   ├── event-stream.ts   # createEventStream (SSE)
- │   ├── static.ts         # serveStatic
--│   ├── cache.ts          # handleCacheHeaders
-+│   ├── cache.ts          # handleCacheHeaders, withCacheIsolation
- │   ├── middleware.ts      # onRequest, onResponse, onError, bodyLimit
- │   ├── route.ts          # defineRoute
- │   ├── base.ts           # withBase
+@@ -48,7 +48,7 @@ defineHandler((event) => {
+ ```
+ 
+ > [!NOTE]
+-> If a full [Response](https://developer.mozilla.org/en-US/docs/Web/API/Response/Response) value is returned, prepared status is discarded and headers will be merged/overridden. For performance reasons, it is best to only set headers only from final Response in this case.
++> If a full [Response](https://developer.mozilla.org/en-US/docs/Web/API/Response/Response) value is returned, prepared status is discarded and prepared headers are merged into it as described in [`Response`](#response). For performance reasons, it is best to only set headers only from final Response in this case.
+ 
+ > [!NOTE]
+ > If an Error happens, prepared status and headers will be discarded. The recommended way to include headers in error responses is via `new HTTPError({ headers })`. As a last resort for headers that need to be set implicitly before the error is known (e.g., CORS), you can use `event.res.errHeaders` — these will be merged into error responses automatically.
+@@ -112,7 +112,22 @@ app.get("/", (event) => new Response("Hello, world!", { headers: { "x-powered-by
+ ```
+ 
+ > [!IMPORTANT]
+-> When sending a `Response`, any [prepared headers](#preparing-response) that set before, will be merged as default headers. `event.res.{status,statusText}` will be ignored. For performance reasons, it is best to only set headers only from final `Response`.
++> When sending a `Response`, any [prepared headers](#preparing-response) set before replace the `Response`'s own headers of the same name. `Set-Cookie`, `Server-Timing` and `Vary` are lists, so prepared values are appended to the `Response`'s own instead. `event.res.{status,statusText}` will be ignored. For performance reasons, it is best to only set headers only from final `Response`.
++>
++> This also applies to `Cache-Control`: a prepared `public` replaces a `Response`'s own `private` or `no-store`. To prepare a header only as a default, set it after `next()` when neither the returned response nor the handler set one:
++>
++> ```js
++> import { HTTPResponse } from "h3";
++>
++> app.use(async (event, next) => {
++>   const res = await next();
++>   const own = res instanceof Response || res instanceof HTTPResponse ? res.headers : undefined;
++>   if (!own?.has("cache-control") && !event.res.headers.has("cache-control")) {
++>     event.res.headers.set("cache-control", "public, max-age=3600");
++>   }
++>   return res;
++> });
++> ```
+ >
+ > If the returned `Response` has an error status (`>= 400`), prepared headers are discarded — same as for a thrown error — and only `event.res.errHeaders` are merged. Success and redirect responses (`< 400`) receive all prepared headers, so `setCookie()` before returning a `302` works as expected.
+ 
 ```
 
-**File**: `docs/2.utils/1.request.md` (modified, +27/-0)
+**File**: `docs/1.guide/1.basics/6.error.md` (modified, +2/-0)
 ```diff
-@@ -162,6 +162,33 @@ Check request caching headers (`If-None-Match`, `If-Modified-Since`) and add cac
+@@ -71,6 +71,8 @@ This will end the request with `400 - Bad Request` status code and the following
+ > ```
+ >
+ > When an error is thrown, any [prepared headers](/guide/basics/response#preparing-response) set via `event.res.headers` are **not** included in the error response. As a last resort for headers that need to be set implicitly before the error is known (e.g., CORS headers), you can use `event.res.errHeaders`. Built-in utilities like `handleCors` automatically set both.
++>
++> `event.res.errHeaders` are merged into the error's own headers the same way [prepared headers merge into a returned `Response`](/guide/basics/response#response): an `errHeaders` value replaces the `HTTPError`'s own header of the same name, and `Set-Cookie`, `Server-Timing` and `Vary` are appended.
  
- Note: `public` is added by default, but never alongside a caller-supplied `private`/`no-store` directive, so passing `cacheControls: ["private"]` no longer produces a contradictory `public, private`.
- 
-+### `withCacheIsolation(handler)`
-+
-+Wrap a cached handler so headers staged on `event.res` before it runs (for example by global middleware) never enter its cache entry.
-+
-+A cache miss usually renders the handler result with `toResponse(value, event)`, which merges staged headers into the stored response, so later hits would replay one user's headers to everyone. The wrapper takes them off the event for the cached dispatch and merges them onto each successful response, hit or miss; error responses (4xx/5xx) don't receive them, as in h3. When the handler returns something other than a `Response`, they are put back on the event instead.
-+
-+A staged header wins over the same header set by the handler, so a miss looks the same as a hit.
-+
-+Headers that decide whether a response may be stored stay visible to the cache: a staged `Cache-Control` and every staged `Vary` name except `origin`. A response that middleware marked `private`/`no-store`, or that varies on a request header the cache isn't keyed on, is therefore not stored. A staged `private`/`no-store` `Cache-Control` is also sent to the client in place of the one the cached handler sets, so a CDN in front of the app doesn't store it either. A `Vary: Origin` is isolated, because the CORS headers it declares are staged per request as well.
-+
-+Properties of the wrapped handler (such as ocache's `invalidate`, `expire` and `resolveKeys`) are copied to the returned handler.
-+
-+**Example:**
-+
-+```ts
-+import { handleCacheHeaders, toResponse, withCacheIsolation } from "h3";
-+import { defineCachedHandler } from "ocache";
-+const cached = withCacheIsolation(
-+  defineCachedHandler(() => "hello", {
-+    maxAge: 60,
-+    toResponse: (value, event) => toResponse(value, event),
-+    handleCacheHeaders: (event, conditions) => handleCacheHeaders(event, conditions),
-+  }),
-+);
-+app.get("/cached", cached);
-+```
-+
- <!-- /automd -->
- 
- ## More Request Utils
+ > [!IMPORTANT]
+ > Error `statusText` should be short (max 512 to 1024 characters) and only include tab, spaces or visible ASCII characters and extended characters (byte value 128–255). Prefer `message` in JSON body for extended message.
 ```
 
-**File**: `src/index.ts` (modified, +1/-1)
+**File**: `src/response.ts` (modified, +8/-17)
 ```diff
-@@ -177,7 +177,7 @@ export { sanitizeStatusCode, sanitizeStatusMessage } from "./utils/sanitize.ts";
+@@ -1,6 +1,7 @@
+ import { FastResponse } from "srvx";
+ import { HTTPError } from "./error.ts";
+ import { isJSONSerializable } from "./utils/internal/object.ts";
++import { mergeStagedHeaders } from "./utils/internal/staged-headers.ts";
+ import { sanitizeStatusCode, sanitizeStatusMessage } from "./utils/sanitize.ts";
  
- // Cache
+ import type { H3Config } from "./types/h3.ts";
+@@ -207,7 +208,7 @@ function prepareResponse(
+       statusText: rawStatusText === undefined ? undefined : sanitizeStatusMessage(rawStatusText),
+       headers:
+         res.headers && preparedHeaders
+-          ? mergeHeaders(res.headers, preparedHeaders)
++          ? mergeStagedHeaders(new Headers(res.headers), preparedHeaders)
+           : res.headers || preparedHeaders,
+     });
+   }
+@@ -231,7 +232,7 @@ function prepareResponse(
+     // appended rather than set, one request's session cookie would then be re-emitted to
+     // every later client receiving that same object. Build a new response instead.
+     const stripBody = !!nullBody(event.req.method, val.status);
+-    const headers = mergeHeaders(val.headers, preparedHeaders);
++    const headers = mergeStagedHeaders(new Headers(val.headers), preparedHeaders);
+     // srvx's Node `FastResponse` copies itself without reading `.body`, which would build the
+     // native `Response` (chunked instead of `content-length`, and a locked stream on reuse).
+     return (
+@@ -259,19 +260,6 @@ function prepareResponse(
+     : val;
+ }
  
--export { type CacheConditions, handleCacheHeaders } from "./utils/cache.ts";
-+export { type CacheConditions, handleCacheHeaders, withCacheIsolation } from "./utils/cache.ts";
+-// `Set-Cookie`, `Server-Timing` and `Vary` are lists: keep the response's own entries and
+-// append the staged ones.
+-function mergeHeaders(base: HeadersInit, overrides: Headers, target = new Headers(base)): Headers {
+-  for (const [name, value] of overrides) {
+-    if (name === "set-cookie" || name === "server-timing" || name === "vary") {
+-      target.append(name, value);
+-    } else {
+-      target.set(name, value);
+-    }
+-  }
+-  return target;
+-}
+-
+ const frozen =
+   (name: string) =>
+   (...args: any[]) => {
+@@ -377,9 +365,12 @@ function nullBody(method: string, status: number | undefined): boolean | 0 | und
+ }
  
- // Path
- 
+ function errorResponse(error: HTTPError, debug?: boolean, errHeaders?: Headers): Response {
+-  let headers = error.headers ? mergeHeaders(jsonHeaders, error.headers) : new Headers(jsonHeaders);
++  const headers = new Headers(jsonHeaders);
++  if (error.headers) {
++    mergeStagedHeaders(headers, error.headers);
++  }
+   if (errHeaders) {
+-    headers = mergeHeaders(headers, errHeaders);
++    mergeStagedHeaders(headers, errHeaders);
+   }
+   return new FastResponse(
+     JSON.stringify(
 ```
 
-**File**: `src/rules/cache.ts` (modified, +4/-118)
+**File**: `src/rules/cache.ts` (modified, +9/-25)
 ```diff
-@@ -1,8 +1,7 @@
- import { defineHandler } from "../handler.ts";
+@@ -2,6 +2,8 @@ import { defineHandler } from "../handler.ts";
  import { HTTPError } from "../error.ts";
  import { HTTPResponse, toResponse } from "../response.ts";
--import { handleCacheHeaders } from "../utils/cache.ts";
--import { kEventRes, kEventResHeaders } from "../event.ts";
-+import { handleCacheHeaders, withCacheIsolation } from "../utils/cache.ts";
+ import { handleCacheHeaders, withCacheIsolation } from "../utils/cache.ts";
++import { isPrivateCacheControl } from "../utils/internal/cache-control.ts";
++import { varyNames } from "../utils/internal/vary.ts";
  import type { H3Event } from "../event.ts";
  import type { EventHandler } from "../types/handler.ts";
  import type { ServerRequest } from "srvx";
-@@ -77,7 +76,7 @@ function withoutVaryOrigin(vary: string): string | undefined {
-  * an undeclared `Vary` name is not cacheable, and keying by origin instead
-  * would give every origin its own copy of the same body.
-  *
-- * With `routeRules()` as global middleware {@link detachStagedHeaders} already
-+ * With `routeRules()` as global middleware {@link withCacheIsolation} already
-  * keeps the rule's headers out; as route middleware the `cors` rule runs again
-  * inside the cached dispatch and stages them where `toResponse` sees them.
-  */
-@@ -137,104 +136,6 @@ function moveVolatileHeaders(res: Response, event: H3Event): Response {
+@@ -53,18 +55,6 @@ function getSetCookies(headers: Headers): string[] {
+   return value === null ? [] : [value];
+ }
+ 
+-// Matches the `origin` entry of a comma-separated `Vary` list.
+-const RE_VARY_ORIGIN = /(?:^|,)\s*origin\s*(?:,|$)/i;
+-
+-/** Drop `origin` from a `Vary` list, returning `undefined` for an empty rest. */
+-function withoutVaryOrigin(vary: string): string | undefined {
+-  const rest = vary
+-    .split(",")
+-    .map((name) => name.trim())
+-    .filter((name) => name && name.toLowerCase() !== "origin");
+-  return rest.length > 0 ? rest.join(", ") : undefined;
+-}
+-
+ /**
+  * Keep request-specific CORS and `Set-Cookie` headers out of shared entries
+  * while preserving them on the cache-miss response.
+@@ -95,8 +85,9 @@ function moveVolatileHeaders(res: Response, event: H3Event): Response {
+   // Only the `cors` rule's own `Vary: Origin` is dropped — a handler that
+   // declares one keeps it, and ocache then declines to store its response.
+   const vary = event.context.routeRules?.cors ? res.headers.get("vary") : null;
+-  const dropVaryOrigin = vary !== null && RE_VARY_ORIGIN.test(vary);
+-  const varyRest = dropVaryOrigin ? withoutVaryOrigin(vary) : undefined;
++  const varyAll = varyNames(vary);
++  const varyRest = varyAll.filter((name) => name.toLowerCase() !== "origin");
++  const dropVaryOrigin = varyRest.length < varyAll.length;
+   if (moved.length === 0 && cookies.length === 0 && !dropVaryOrigin) {
+     return res;
+   }
+@@ -108,10 +99,10 @@ function moveVolatileHeaders(res: Response, event: H3Event): Response {
+       headers.delete("set-cookie");
+     }
+     if (dropVaryOrigin) {
+-      if (varyRest === undefined) {
+-        headers.delete("vary");
++      if (varyRest.length > 0) {
++        headers.set("vary", varyRest.join(", "));
+       } else {
+-        headers.set("vary", varyRest);
++        headers.delete("vary");
+       }
+     }
+   };
+@@ -128,11 +119,6 @@ function moveVolatileHeaders(res: Response, event: H3Event): Response {
+   for (const cookie of cookies) {
+     event.res.headers.append("set-cookie", cookie);
+   }
+-  if (dropVaryOrigin) {
+-    // `toResponse` above consumed the staged headers, so the miss response only
+-    // keeps what is staged again here — the full `Vary` the client should see.
+-    event.res.headers.set("vary", vary);
+-  }
    return res;
  }
  
--// Matches a `*` entry of a comma-separated `Vary` list.
--const RE_VARY_WILDCARD = /(?:^|,)\s*\*\s*(?:,|$)/;
+@@ -202,8 +188,6 @@ const savedHeaders = /* @__PURE__ */ new WeakMap<H3Event, HeaderValues>();
+ 
+ const servedCacheControl = /* @__PURE__ */ new WeakMap<H3Event, string>();
+ 
+-const RE_PRIVATE = /(?:^|,)\s*(?:private|no-store)(?:\s*=|\s*,|\s*$)/i;
 -
--/**
-- * Take the headers earlier middleware staged on `event.res` out of the event,
-- * so the `toResponse` of a cache miss cannot merge them into the shared entry
-- * (h3js/h3#1605). They are per-request and go back onto every response, hit
-- * or miss, through {@link withStagedHeaders}.
-- *
-- * `Cache-Control` and a wildcard `Vary` stay staged: they decide whether the
-- * response may be stored at all, and ocache only sees them in the entry. A
-- * middleware staging `private` for an authenticated request must keep that
-- * response out of the shared cache, not just off the wire.
-- *
-- * They stay out of the event rather than being restored onto it: an `swr`
-- * revalidation keeps running the handler on this event after the stale
-- * response is returned. Error headers are left alone, since an error status
-- * is never stored.
-- */
--function detachStagedHeaders(event: H3Event): Headers | undefined {
--  const res = (event as any)[kEventRes];
--  const staged: Headers | undefined = res?.[kEventResHeaders];
--  if (!staged) {
--    return;
+ /** Preserve `private`/`no-store` and explicit opt-out from cache-control synthesis. */
+ function withPreservedCacheControl(
+   event: H3Event,
+@@ -214,7 +198,7 @@ function withPreservedCacheControl(
+   sendCacheControl: boolean,
+ ): boolean {
+   const existing = servedCacheControl.get(event) ?? event.res.headers.get("cache-control");
+-  const preserve = !sendCacheControl || (existing !== null && RE_PRIVATE.test(existing));
++  const preserve = !sendCacheControl || (existing !== null && isPrivateCacheControl(existing));
+   const matched = handleCacheHeaders(event, conditions);
+   if (preserve) {
+     if (existing) {
+```
+
+**File**: `src/utils/cache.ts` (modified, +4/-11)
+```diff
+@@ -1,5 +1,6 @@
+ import type { H3Event } from "../event.ts";
+ import { isCacheMatch } from "./internal/cache.ts";
++import { isPrivateCacheControl, isPublicCacheControl } from "./internal/cache-control.ts";
+ import {
+   detachStagedHeaders,
+   getStagedHeader,
+@@ -21,14 +22,6 @@ export interface CacheConditions {
+   ifModifiedSince?: string;
+ }
+ 
+-// Match a whole comma-separated Cache-Control directive (optionally with an
+-// `=value`), anchored to the start of an entry or a comma so we don't match a
+-// substring like `x-private` or a quoted value such as `no-cache="private"`.
+-// Entries may bundle multiple directives (e.g. "max-age=60, private"), which is
+-// why anchoring only to `^` would miss them.
+-const RE_PRIVATE = /(?:^|,)\s*(?:private|no-store)(?:\s*=|\s*,|\s*$)/i;
+-const RE_PUBLIC = /(?:^|,)\s*public(?:\s*=|\s*,|\s*$)/i;
+-
+ /**
+  * Check request caching headers (`If-None-Match`, `If-Modified-Since`) and add caching headers (Last-Modified, ETag, Cache-Control).
+  *
+@@ -43,12 +36,12 @@ export function handleCacheHeaders(event: H3Event, opts: CacheConditions): boole
+ 
+   // A response is private when the caller opts into `private` or `no-store`;
+   // shared-cache directives (`public`, `s-maxage`) must not be added for it.
+-  const isPrivate = RE_PRIVATE.test(joined);
++  const isPrivate = isPrivateCacheControl(joined);
+ 
+   // Default to `public` for shared caches, but never alongside an explicit
+   // visibility directive — that would produce contradictory pairs like
+   // `public, private` for authenticated/personalized responses.
+-  if (!isPrivate && !RE_PUBLIC.test(joined)) {
++  if (!isPrivate && !isPublicCacheControl(joined)) {
+     cacheControls.unshift("public");
+   }
+ 
+@@ -129,7 +122,7 @@ export function withCacheIsolation<T extends (event: H3Event) => unknown>(
+   async function _handlerWithCacheIsolation(event: H3Event) {
+     const cacheControl = getStagedHeader(event, "cache-control");
+     const privateCacheControl =
+-      cacheControl !== null && RE_PRIVATE.test(cacheControl) ? cacheControl : undefined;
++      cacheControl !== null && isPrivateCacheControl(cacheControl) ? cacheControl : undefined;
+     const staged = detachStagedHeaders(event);
+     let res: unknown;
+     try {
+```
+
+**File**: `src/utils/internal/cache-control.ts` (added, +22/-0)
+```diff
+@@ -0,0 +1,22 @@
++const RE_PRIVATE = /(?:^|,)\s*(?:private|no-store)\s*(?:[=,]|$)/i;
++const RE_PUBLIC = /(?:^|,)\s*public\s*(?:[=,]|$)/i;
++
++/**
++ * Whether a `Cache-Control` value keeps shared caches from storing the response:
++ * `private` lets only a private cache (a browser) store it, `no-store` lets none.
++ */
++export function isPrivateCacheControl(value: string): boolean {
++  return RE_PRIVATE.test(withoutQuotedStrings(value));
++}
++
++/** Whether a `Cache-Control` value holds the `public` directive. */
++export function isPublicCacheControl(value: string): boolean {
++  return RE_PUBLIC.test(withoutQuotedStrings(value));
++}
++
++function withoutQuotedStrings(value: string): string {
++  // Drop quoted arguments (RFC 9110 §5.6.4), so a comma inside one doesn't start a directive.
++  // Quoted-pairs go first, which leaves every remaining quote a delimiter. An unclosed quote
++  // runs to the end of the value, as a strict recipient reads it.
++  return value.replace(/\\./gs, "").replace(/"[^"]*"?/g, "");
++}
+```
+
+**File**: `src/utils/internal/staged-headers.ts` (modified, +28/-44)
+```diff
+@@ -1,5 +1,26 @@
+ import { kEventRes, kEventResHeaders } from "../../event.ts";
+ import type { H3Event } from "../../event.ts";
++import { varyNames } from "./vary.ts";
++
++/**
++ * Merge staged headers into a response's own headers, in place. `Set-Cookie`, `Server-Timing`
++ * and `Vary` are lists: the staged entries are appended to the response's own. Any other staged
++ * header replaces the response's own.
++ *
++ * The merge is deliberately header-agnostic: it can't tell whether a staged value was meant as
++ * a default or as an override, only the code that staged it can (it can inspect the returned
++ * value after `next()`, as the `headers` and `cache` rules do).
++ */
++export function mergeStagedHeaders(target: Headers, staged: Headers): Headers {
++  for (const [name, value] of staged) {
++    if (name === "set-cookie" || name === "server-timing" || name === "vary") {
++      target.append(name, value);
++    } else {
++      target.set(name, value);
++    }
++  }
++  return target;
++}
+ 
+ /** Read a header staged on `event.res` without creating the response. */
+ export function getStagedHeader(event: H3Event, name: string): string | null {
+@@ -41,10 +62,7 @@ export function detachStagedHeaders(event: H3Event): Headers | undefined {
+     // are detached with it. Any other name may select what the handler renders
+     // (e.g. middleware reading `accept-language` into the context), so the
+     // cache must see it and refuse to store an entry it isn't keyed on.
+-    const names = vary
+-      .split(",")
+-      .map((name) => name.trim())
+-      .filter(Boolean);
++    const names = varyNames(vary);
+     const rest = names.filter((name) => name.toLowerCase() !== "origin");
+     if (rest.length > 0) {
+       kept.set("vary", rest.join(", "));
+@@ -69,50 +87,16 @@ export function withStagedHeaders(res: Response, staged: Headers): Response {
+   if (res.status >= 400) {
+     return res;
+   }
+-  const headers = new Headers(res.headers);
+-  mergeStagedHeaders(headers, staged);
+-  return new Response(res.body, { status: res.status, statusText: res.statusText, headers });
++  return new Response(res.body, {
++    status: res.status,
++    statusText: res.statusText,
++    headers: mergeStagedHeaders(new Headers(res.headers), staged),
++  });
+ }
+ 
+ /** Put detached headers back under whatever was staged since, for h3 to render. */
+ export function reattachStagedHeaders(event: H3Event, staged: Headers): void {
+   const res = event.res;
+   const after = res[kEventResHeaders];
+-  if (after) {
+-    mergeStagedHeaders(staged, after);
 -  }
--  const kept = new Headers();
--  const cacheControl = staged.get("cache-control");
--  if (cacheControl !== null) {
--    kept.set("cache-control", cacheControl);
--    staged.delete("cache-control");
--  }
--  const vary = staged.get("vary");
--  if (vary !== null && RE_VARY_WILDCARD.test(vary)) {
--    kept.set("vary", vary);
--    staged.delete("vary");
--  }
--  res[kEventResHeaders] = kept.keys().next().done ? undefined : kept;
--  return staged.keys().next().done ? undefined : staged;
+-  res[kEventResHeaders] = staged;
 -}
 -
 -/**
@@ -2100,660 +2306,215 @@ Observed empirical fixes and code patches:
 -    }
 -  }
 -  headers.set("vary", names.filter(Boolean).join(", "));
--}
--
--/**
-- * Apply detached staged headers to the response the cache returned. Headers
-- * staged during the dispatch (`handleCacheHeaders`, moved volatile headers)
-- * are still on `event.res` and are merged over these by h3 as usual. Like h3,
-- * success headers never reach an error response.
-- */
--function withStagedHeaders(res: Response, staged: Headers): Response {
--  if (res.status >= 400) {
--    return res;
--  }
--  const headers = new Headers(res.headers);
--  mergeStagedHeaders(headers, staged);
--  return new Response(res.body, { status: res.status, statusText: res.statusText, headers });
--}
--
--/** Put detached headers back under whatever was staged since, for h3 to render. */
--function reattachStagedHeaders(event: H3Event, staged: Headers): void {
--  const res = event.res as any;
--  const after: Headers | undefined = res[kEventResHeaders];
--  if (after) {
--    mergeStagedHeaders(staged, after);
--  }
--  res[kEventResHeaders] = staged;
--}
--
- /**
-  * Requests ocache never reads or writes an entry for (`isBypassedMethod`): it
-  * runs the handler live and returns, so the rule has nothing to cont
-```
-
-**File**: `src/utils/cache.ts` (modified, +64/-0)
-```diff
-@@ -1,5 +1,11 @@
- import type { H3Event } from "../event.ts";
- import { isCacheMatch } from "./internal/cache.ts";
-+import {
-+  detachStagedHeaders,
-+  getStagedHeader,
-+  reattachStagedHeaders,
-+  withStagedHeaders,
-+} from "./internal/staged-headers.ts";
- 
- export interface CacheConditions {
-   modifiedTime?: string | Date;
-@@ -79,3 +85,61 @@ export function handleCacheHeaders(event: H3Event, opts: CacheConditions): boole
- 
-   return false;
++  res[kEventResHeaders] = after ? mergeStagedHeaders(staged, after) : staged;
  }
-+
-+/**
-+ * Wrap a cached handler so headers staged on `event.res` before it runs (for example by global middleware) never enter its cache entry.
-+ *
-+ * A cache miss usually renders the handler result with `toResponse(value, event)`, which merges staged headers into the stored response, so later hits would replay one user's headers to everyone. The wrapper takes them off the event for the cached dispatch and merges them onto each successful response, hit or miss; error responses (4xx/5xx) don't receive them, as in h3. When the handler returns something other than a `Response`, they are put back on the event instead.
-+ *
-+ * A staged header wins over the same header set by the handler, so a miss looks the same as a hit.
-+ *
-+ * Headers that decide whether a response may be stored stay visible to the cache: a staged `Cache-Control` and every staged `Vary` name except `origin`. A response that middleware marked `private`/`no-store`, or that varies on a request header the cache isn't keyed on, is therefore not stored. A staged `private`/`no-store` `Cache-Control` is also sent to the client in place of the one the cached handler sets, so a CDN in front of the app doesn't store it either. A `Vary: Origin` is isolated, because the CORS headers it declares are staged per request as well.
-+ *
-+ * Properties of the wrapped handler (such as ocache's `invalidate`, `expire` and `resolveKeys`) are copied to the returned handler.
-+ *
-+ * @example
-+ * import { handleCacheHeaders, toResponse, withCacheIsolation } from "h3";
-+ * import { defineCachedHandler } from "ocache";
-+ *
-+ * const cached = withCacheIsolation(
-+ *   defineCachedHandler(() => "hello", {
-+ *     maxAge: 60,
-+ *     toResponse: (value, event) => toResponse(value, event),
-+ *     handleCacheHeaders: (event, conditions) => handleCacheHeaders(event, conditions),
-+ *   }),
-+ * );
-+ * app.get("/cached", cached);
-+ *
-+ * @param handler The cached event handler to wrap.
-+ */
-+export function withCacheIsolation<T extends (event: H3Event) => unknown>(handler: T): T {
-+  async function _handlerWithCacheIsolation(event: H3Event) {
-+    const cacheControl = getStagedHeader(event, "cache-control");
-+    const privateCacheControl =
-+      cacheControl !== null && RE_PRIVATE.test(cacheControl) ? cacheControl : undefined;
-+    const staged = detachStagedHeaders(event);
-+    let res: unknown;
-+    try {
-+      res = await handler(event);
-+    } catch (error) {
-+      if (staged) {
-+        reattachStagedHeaders(event, staged);
-+      }
-+      throw error;
-+    }
-+    if (privateCacheControl) {
-+      // The cached dispatch's `handleCacheHeaders` replaces it with `public`;
-+      // a shared cache in front of the app must still see it as private.
-+      event.res.headers.set("cache-control", privateCacheControl);
-+    }
-+    if (!staged) {
-+      return res;
-+    }
-+    if (res instanceof Response) {
-+      return withStagedHeaders(res, staged);
-+    }
-+    reattachStagedHeaders(event, staged);
-+    return res;
-+  }
-+  return Object.assign(_handlerWithCacheIsolation, handler) as unknown as T;
-+}
 ```
 
-**File**: `src/utils/internal/staged-headers.ts` (added, +118/-0)
+**File**: `src/utils/internal/vary.ts` (added, +7/-0)
 ```diff
-@@ -0,0 +1,118 @@
-+import { kEventRes, kEventResHeaders } from "../../event.ts";
-+import type { H3Event } from "../../event.ts";
-+
-+/** Read a header staged on `event.res` without creating the response. */
-+export function getStagedHeader(event: H3Event, name: string): string | null {
-+  return (event as any)[kEventRes]?.[kEventResHeaders]?.get(name) ?? null;
-+}
-+
-+/**
-+ * Take the headers earlier middleware staged on `event.res` out of the event,
-+ * so the `toResponse` of a cache miss cannot merge them into the shared entry
-+ * (h3js/h3#1605). They are per-request and go back onto every response, hit
-+ * or miss, through {@link withStagedHeaders}.
-+ *
-+ * `Cache-Control` and `Vary` names other than `origin` stay staged: they
-+ * decide whether the response may be stored at all, and the cache only sees
-+ * them in the entry. A middleware staging `private` for an authenticated
-+ * request must keep that response out of the shared cache, not just off the
-+ * wire.
-+ *
-+ * They stay out of the event rather than being restored onto it: an `swr`
-+ * revalidation keeps running the handler on this event after the stale
-+ * response is returned. Error headers are left alone, since an error status
-+ * is never stored.
-+ */
-+export function detachStagedHeaders(event: H3Event): Headers | undefined {
-+  const res = (event as any)[kEventRes];
-+  const staged: Headers | undefined = res?.[kEventResHeaders];
-+  if (!staged) {
-+    return;
-+  }
-+  const kept = new Headers();
-+  const cacheControl = staged.get("cache-control");
-+  if (cacheControl !== null) {
-+    kept.set("cache-control", cacheControl);
-+    staged.delete("cache-control");
-+  }
-+  const vary = staged.get("vary");
-+  if (vary !== null) {
-+    // Only `origin` is detached: it declares the per-request CORS headers that
-+    // are detached with it. Any other name may select what the handler renders
-+    // (e.g. middleware reading `accept-language` into the context), so the
-+    // cache must see it and refuse to store an entry it isn't keyed on.
-+    const names = vary
-+      .split(",")
-+      .map((name) => name.trim())
-+      .filter(Boolean);
-+    const rest = names.filter((name) => name.toLowerCase() !== "origin");
-+    if (rest.length > 0) {
-+      kept.set("vary", rest.join(", "));
-+    }
-+    if (rest.length === names.length) {
-+      staged.delete("vary");
-+    } else {
-+      staged.set("vary", "origin");
-+    }
-+  }
-+  res[kEventResHeaders] = kept.keys().next().done ? undefined : kept;
-+  return staged.keys().next().done ? undefined : staged;
-+}
-+
-+/**
-+ * Apply detached staged headers to the response the cache returned. Headers
-+ * staged during the dispatch (`handleCacheHeaders`, ...) are still on
-+ * `event.res` and are merged over these by h3 as usual. Like h3, success
-+ * headers never reach an error response.
-+ */
-+export function withStagedHeaders(res: Response, staged: Headers): Response {
-+  if (res.status >= 400) {
-+    return res;
-+  }
-+  const headers = new Headers(res.headers);
-+  mergeStagedHeaders(headers, staged);
-+  return new Response(res.body, { status: res.status, statusText: res.statusText, headers });
-+}
-+
-+/** Put detached headers back under whatever was staged since, for h3 to render. */
-+export function reattachStagedHeaders(event: H3Event, staged: Headers): void {
-+  const res = event.res as any;
-+  const after: Headers | undefined = res[kEventResHeaders];
-+  if (after) {
-+    mergeStagedHeaders(staged, after);
-+  }
-+  res[kEventResHeaders] = staged;
-+}
-+
-+/**
-+ * Merge `source` into `target` the way h3 merges staged headers into a
-+ * response, except that `Vary` lists are joined: the entry's own `Vary`
-+ * declares its cache key and must not be replaced by a staged one.
-+ */
-+function mergeStagedHeaders(target: Headers, source: Headers): void {
-+  for (const [name, value] of source) {
-+    if (name === "set-cookie") {
-+      target.append(name, value);
-+    } else if (name === "vary" && target.has("vary")) {
-+      appendVary(target, value);
-+    } else {
-+      target.set(name, value);
-+    }
-+  }
-+}
-+
-+function appendVary(headers: Headers, value: string): void {
-+  const names = headers
-+    .get("vary")!
+@@ -0,0 +1,7 @@
++/** Field names listed in a `Vary` value, as written. */
++export function varyNames(vary: string | null): string[] {
++  return (vary || "")
 +    .split(",")
-+    .map((name) => name.trim());
-+  const known = new Set(names.map((name) => name.toLowerCase()));
-+  for (const name of value.split(",")) {
-+    const trimmed = name.trim();
-+    if (trimmed && !known.has(trimmed.toLowerCase())) {
-+      known.add(trimmed.toLowerCase());
-+      names.push(trimmed);
-+    }
-+  }
-+  headers.set("vary", names.filter(Boolean).join(", "));
++    .map((name) => name.trim())
++    .filter(Boolean);
 +}
-```
-
-**File**: `test/cache.test.ts` (added, +226/-0)
-```diff
-@@ -0,0 +1,226 @@
-+import { createMemoryStorage, defineCachedHandler } from "ocache";
-+import {
-+  HTTPError,
-+  defineHandler,
-+  handleCacheHeaders,
-+  toResponse,
-+  withCacheIsolation,
-+} from "../src/index.ts";
-+import { H3Event } from "../src/index.ts";
-+import { describeMatrix } from "./_setup.ts";
-+
-+describeMatrix("withCacheIsolation", (t, { it, expect }) => {
-+  // A handler-level cache the way frameworks such as Nitro build one (h3js/h3#1607).
-+  const createCached = (handler: (event: H3Event) => unknown, opts?: { varies?: string[] }) =>
-+    withCacheIsolation(
-+      defineCachedHandler(handler, {
-+        storage: createMemoryStorage(),
-+        maxAge: 60,
-+        ...opts,
-+        toResponse: (value, event) => toResponse(value, event as H3Event),
-+        handleCacheHeaders: (event, conditions) => handleCacheHeaders(event as H3Event, conditions),
-+      }),
-+    );
-+
-+  it("keeps middleware-staged headers out of the cache entry", async () => {
-+    const cached = createCached(() => "hello");
-+    t.app.use((event) => {
-+      const echo = event.req.headers.get("x-echo");
-+      if (echo) event.res.headers.set("x-echo", echo);
-+    });
-+    t.app.get(
-+      "/cached",
-+      defineHandler((event) => cached(event)),
-+    );
-+
-+    const miss = await t.fetch("/cached", { headers: { "x-echo": "a" } });
-+    expect(miss.headers.get("x-echo")).toBe("a");
-+    expect(await miss.text()).toBe("hello");
-+
-+    const hit = await t.fetch("/cached");
-+    expect(hit.headers.get("x-echo")).toBeNull();
-+    expect(await hit.text()).toBe("hello");
-+
-+    const other = await t.fetch("/cached", { headers: { "x-echo": "b" } });
-+    expect(other.headers.get("x-echo")).toBe("b");
-+  });
-+
-+  it("keeps middleware-staged cookies out of the cache entry", async () => {
-+    const cached = createCached(() => "hello");
-+    t.app.use((event) => {
-+      const user = event.req.headers.get("x-user");
-+      if (user) event.res.headers.append("set-cookie", `user=${user}`);
-+    });
-+    t.app.get("/cached", cached);
-+
-+    const miss = await t.fetch("/cached", { headers: { "x-user": "alice" } });
-+    expect(miss.headers.get("set-cookie")).toBe("user=alice");
-+    const hit = await t.fetch("/cached");
-+    expect(hit.headers.get("set-cookie")).toBeNull();
-+  });
-+
-+  it("still caches a route behind middleware that stages `vary: origin`", async () => {
-+    let calls = 0;
-+    const cached = createCached(() => `hello ${++calls}`);
-+    t.app.use((event) => {
-+      event.res.headers.set("vary", "origin");
-+    });
-+    t.app.get("/cached", cached);
-+
-+    const first = await t.fetch("/cached");
-+    expect(await first.text()).toBe("hello 1");
-+    expect(first.headers.get("vary")).toBe("origin");
-+    const second = await t.fetch("/cached");
-+    expect(await second.text()).toBe("hello 1");
-+    expect(second.headers.get("vary")).toBe("origin");
-+  });
-+
-+  it("does not store a response that varies on a header the cache isn't keyed on", async () => {
-+    const cached = createCached((event) => `hello in ${event.context.lang}`);
-+    t.app.use((event) => {
-+      event.context.lang = event.req.headers.get("accept-language") ?? "en";
-+      event.res.headers.set("vary", "origin, accept-language");
-+    });
-+    t.app.get("/cached", cached);
-+
-+    const en = await t.fetch("/cached", { headers: { "accept-language": "en" } });
-+    expect(await en.text()).toBe("hello in en");
-+    const fr = await t.fetch("/cached", { headers: { "accept-language": "fr" } });
-+    expect(await fr.text()).toBe("hello in fr");
-+    expect(fr.headers.get("vary")).toBe("accept-language, origin");
-+  });
-+
-+  it("caches per value of a staged `Vary` the cache is keyed on", async () => {
-+    let calls = 0;
-+    const cached = createCached((event) => `hello in ${event.context.lang} (${++calls})`, {
-+      varies: ["accept-language"],
-+    });
-+    t.app.use((event) => {
-+      event.context.lang = event.req.headers.get("accept-language") ?? "en";
-+      event.res.headers.set("vary", "accept-language");
-+    });
-+    t.app.get("/cached", cached);
-+
-+    const fetchLang = async (lang: string) =>
-+      (await t.fetch("/cached", { headers: { "accept-language": lang } })).text();
-+    expect(await fetchLang("en")).toBe("hello in en (1)");
-+    expect(await fetchLang("fr")).toBe("hello in fr (2)");
-+    expect(await fetchLang("en")).toBe("hello in en (1)");
-+  });
-+
-+  it("keeps the cached handler's own methods", async () => {
-+    let calls = 0;
-+    let url = "";
-+    const cached = createCached((event) => {
-+      url = event.req.url;
-+      return `hello ${++calls}`;
-+    });
-+    t.app.get("/cached", cached);
-+
-+    expect(await (await t.fetch("/cached")).text()).toBe("hello 1");
-+    expect(await (await t.fetch("/cached")).text()).toBe("hello 1");
-+    expect(typeof cached.expire).toBe("function");
-+    expect(typeof cached.resolveKeys).toBe("function");
-+    await cached.invalidate(new H3Event(new Request(url)));
-+    expect(await (await t.fetch
-```
-
-**File**: `test/rules/cache.test.ts` (modified, +22/-0)
-```diff
-@@ -753,6 +753,28 @@ describe("cache rule (ocache-backed, h3/rules/cache)", () => {
-     }
-   });
- 
-+  it("never stores a response behind middleware staging a non-`origin` `Vary`", async () => {
-+    // Middleware that picks the rendered language from a request header the
-+    // rule isn't keyed on must keep the cache from storing one language for all.
-+    const app = new H3();
-+    app.use((event) => {
-+      event.context.lang = event.req.headers.get("accept-language") ?? "en";
-+      event.res.headers.set("vary", "accept-language");
-+    });
-+    app.use(routeRules({ "/cached-lang": { cache: { maxAge: 60 } } }, { handlers: { cache } }));
-+    app.get("/cached-lang", (event) => `hello in ${event.context.lang}`);
-+
-+    const en = await app.fetch(
-+      new Request("http://localhost/cached-lang", { headers: { "accept-language": "en" } }),
-+    );
-+    expect(await en.text()).toBe("hello in en");
-+    const fr = await app.fetch(
-+      new Request("http://localhost/cached-lang", { headers: { "accept-language": "fr" } }),
-+    );
-+    expect(await fr.text()).toBe("hello in fr");
-+    expect(fr.headers.get("vary")).toMatch(/accept-language/i);
-+  });
-+
-   it("never stores a response middleware staged as `private`", async () => {
-     // An auth middleware marks a personalized response private. Detaching that
-     // `cache-control` with the other staged headers would store Alice's body
 ```
 
 ---
 
-### Incident Patch 3: `d6588158` (2026-10-20)
-**Commit Message**: fix(rules): keep middleware-staged headers out of `cache` entries (#1606)
+### Incident Patch 3: `e3eed7e9` (2026-12-10)
+**Commit Message**: fix(handler): don't share a pending lazy handler load between requests (#1705)
 
-**File**: `src/rules/cache.ts` (modified, +120/-1)
+* fix(handler): don't share a pending lazy handler load between requests
+
+defineLazyEventHandler kept the first request's load promise and gave it
+to every later request. If that promise never settled (a cancelled
+request on Cloudflare Workers) or rejected, the route stayed broken
+until the process or isolate restarted.
+
+Cache only the resolved handler. Until then each request calls the
+loader itself.
+
+Closes #1661
+
+* docs(handler): describe when a lazy handler's loader can run again
+
+* fix(handler): share the pending lazy load and retry once when it fails
+
+Concurrent first requests share one load again, so the loader still runs only once. A failed load is not cached: the next request loads again, and calls that joined someone else's pending load retry once with their own load when it fails (on Cloudflare Workers, a load started by a request that was cancelled rejects in every other request awaiting it). Once resolved, the handler is called directly.
+
+---------
+
+Co-authored-by: Pooya Parsa <[REDACTED_EMAIL]>
+
+**File**: `docs/1.guide/1.basics/4.handler.md` (modified, +1/-1)
 ```diff
-@@ -2,6 +2,7 @@ import { defineHandler } from "../handler.ts";
- import { HTTPError } from "../error.ts";
- import { HTTPResponse, toResponse } from "../response.ts";
- import { handleCacheHeaders } from "../utils/cache.ts";
-+import { kEventRes, kEventResHeaders } from "../event.ts";
- import type { H3Event } from "../event.ts";
- import type { EventHandler } from "../types/handler.ts";
- import type { ServerRequest } from "srvx";
-@@ -75,6 +76,10 @@ function withoutVaryOrigin(vary: string): string | undefined {
-  * Left in place it would only make ocache refuse to store the entry at all —
-  * an undeclared `Vary` name is not cacheable, and keying by origin instead
-  * would give every origin its own copy of the same body.
-+ *
-+ * With `routeRules()` as global middleware {@link detachStagedHeaders} already
-+ * keeps the rule's headers out; as route middleware the `cors` rule runs again
-+ * inside the cached dispatch and stages them where `toResponse` sees them.
-  */
- function moveVolatileHeaders(res: Response, event: H3Event): Response {
-   if (event.req.method !== "GET" && event.req.method !== "HEAD") {
-@@ -132,6 +137,104 @@ function moveVolatileHeaders(res: Response, event: H3Event): Response {
-   return res;
- }
+@@ -83,7 +83,7 @@ console.log(response, await response.text());
  
-+// Matches a `*` entry of a comma-separated `Vary` list.
-+const RE_VARY_WILDCARD = /(?:^|,)\s*\*\s*(?:,|$)/;
-+
-+/**
-+ * Take the headers earlier middleware staged on `event.res` out of the event,
-+ * so the `toResponse` of a cache miss cannot merge them into the shared entry
-+ * (h3js/h3#1605). They are per-request and go back onto every response, hit
-+ * or miss, through {@link withStagedHeaders}.
-+ *
-+ * `Cache-Control` and a wildcard `Vary` stay staged: they decide whether the
-+ * response may be stored at all, and ocache only sees them in the entry. A
-+ * middleware staging `private` for an authenticated request must keep that
-+ * response out of the shared cache, not just off the wire.
-+ *
-+ * They stay out of the event rather than being restored onto it: an `swr`
-+ * revalidation keeps running the handler on this event after the stale
-+ * response is returned. Error headers are left alone, since an error status
-+ * is never stored.
-+ */
-+function detachStagedHeaders(event: H3Event): Headers | undefined {
-+  const res = (event as any)[kEventRes];
-+  const staged: Headers | undefined = res?.[kEventResHeaders];
-+  if (!staged) {
-+    return;
-+  }
-+  const kept = new Headers();
-+  const cacheControl = staged.get("cache-control");
-+  if (cacheControl !== null) {
-+    kept.set("cache-control", cacheControl);
-+    staged.delete("cache-control");
-+  }
-+  const vary = staged.get("vary");
-+  if (vary !== null && RE_VARY_WILDCARD.test(vary)) {
-+    kept.set("vary", vary);
-+    staged.delete("vary");
-+  }
-+  res[kEventResHeaders] = kept.keys().next().done ? undefined : kept;
-+  return staged.keys().next().done ? undefined : staged;
-+}
-+
-+/**
-+ * Merge `source` into `target` the way h3 merges staged headers into a
-+ * response, except that `Vary` lists are joined: the entry's own `Vary`
-+ * declares its cache key and must not be replaced by a staged one.
-+ */
-+function mergeStagedHeaders(target: Headers, source: Headers): void {
-+  for (const [name, value] of source) {
-+    if (name === "set-cookie") {
-+      target.append(name, value);
-+    } else if (name === "vary" && target.has("vary")) {
-+      appendVary(target, value);
-+    } else {
-+      target.set(name, value);
-+    }
-+  }
-+}
-+
-+function appendVary(headers: Headers, value: string): void {
-+  const names = headers
-+    .get("vary")!
-+    .split(",")
-+    .map((name) => name.trim());
-+  const known = new Set(names.map((name) => name.toLowerCase()));
-+  for (const name of value.split(",")) {
-+    const trimmed = name.trim();
-+    if (trimmed && !known.has(trimmed.toLowerCase())) {
-+      known.add(trimmed.toLowerCase());
-+      names.push(trimmed);
-+    }
-+  }
-+  headers.set("vary", names.filter(Boolean).join(", "));
-+}
-+
-+/**
-+ * Apply detached staged headers to the response the cache returned. Headers
-+ * staged during the dispatch (`handleCacheHeaders`, moved volatile headers)
-+ * are still on `event.res` and are merged over these by h3 as usual. Like h3,
-+ * success headers never reach an error response.
-+ */
-+function withStagedHeaders(res: Response, staged: Headers): Response {
-+  if (res.status >= 400) {
-+    return res;
-+  }
-+  const headers = new Headers(res.headers);
-+  mergeStagedHeaders(headers, staged);
-+  return new Response(res.body, { status: res.status, statusText: res.statusText, headers });
-+}
-+
-+/** Put detached headers back under whatever was staged since, for h3 to render. */
-+function reattachStagedHeaders(event: H3Event, staged: Headers): void {
-+  const res = event.res as any;
-+  const after: Headers | undefined = res[kEventResHeaders];
-+  if (after) {
-+    mergeStagedHeaders(staged, after);
-+  }
-+  res[kEventResHeaders] = staged;
-+}
-+
- /**
-  * Requests ocache never reads or writes an entry for (`isBypassedMethod`): it
-  * run
+ ## Lazy Handlers
+ 
+-You can define lazy event handlers using `defineLazyEventHandler`. This allow you to define some one-time logic that will be executed only once when the first request matching the route is received.
++You can define lazy event handlers using `defineLazyEventHandler`. This allows you to define some one-time logic that will be executed only once when the first request matching the route is received. If the loader throws or rejects, the failure is not cached and the next request tries again.
+ 
+ A lazy event handler must return an event handler.
+ 
 ```
 
-**File**: `test/rules/cache.test.ts` (modified, +114/-1)
+**File**: `src/handler.ts` (modified, +27/-7)
 ```diff
-@@ -1,4 +1,4 @@
--import { H3, defineHandler, setCookie } from "../../src/index.ts";
-+import { H3, HTTPError, defineHandler, setCookie } from "../../src/index.ts";
- import type { EventHandler } from "../../src/index.ts";
- import { describe, expect, it, vi } from "vitest";
- import { routeRules } from "../../src/rules/middleware.ts";
-@@ -702,6 +702,119 @@ describe("cache rule (ocache-backed, h3/rules/cache)", () => {
-     expect(calls).toBe(1);
+@@ -153,16 +153,36 @@ export function defineLazyEventHandler<_RequestT extends EventHandlerRequest = E
+ ): EventHandlerWithFetch<ResolvedRequest<_RequestT>> {
+   let handler: EventHandler | undefined;
+   let promise: Promise<EventHandler> | undefined;
++  const load = () =>
++    (promise = Promise.resolve(loader()).then(function resolveLazyHandler(r: any) {
++      const resolved = toEventHandler(r) || toEventHandler(r.default);
++      if (typeof resolved !== "function") {
++        throw new TypeError("Invalid lazy handler", { cause: { resolved: r } });
++      }
++      return (handler = resolved);
++    }));
++  // A failed load is never cached. Calls that joined someone else's pending load
++  // retry once with their own: on Cloudflare Workers, a load started by a
++  // request that was cancelled rejects in every other request awaiting it.
++  const run = (p: Promise<EventHandler>, event: H3Event, retry: boolean): Promise<unknown> =>
++    p.then(
++      (h) => h(event),
++      (error) => {
++        if (promise === p) {
++          promise = undefined;
++        }
++        if (!retry) {
++          throw error;
++        }
++        return run(promise || load(), event, false);
++      },
++    );
+   return defineHandler(function lazyHandler(event) {
+     return handler
+       ? handler(event)
+-      : (promise ??= Promise.resolve(loader()).then(function resolveLazyHandler(r: any) {
+-          handler = toEventHandler(r) || toEventHandler(r.default);
+-          if (typeof handler !== "function") {
+-            throw new TypeError("Invalid lazy handler", { cause: { resolved: r } });
+-          }
+-          return handler;
+-        })).then((r) => r(event));
++      : promise
++        ? run(promise, event, true)
++        : run(load(), event, false);
+   });
+ }
+ 
+```
+
+**File**: `test/handler.test.ts` (modified, +87/-0)
+```diff
+@@ -122,6 +122,93 @@ describe("handler.ts", () => {
+       await expect(promise).rejects.toThrowError("Invalid lazy handler");
+       await expect(promise).rejects.toMatchObject({ cause: { resolved: mod } });
+     });
++
++    it("should share a pending load between concurrent calls", async () => {
++      const lazyHandler = vi.fn(async (_: H3Event) => "lazy");
++      const load = vi.fn(async () => lazyHandler);
++      const lazyEventHandler = defineLazyEventHandler(load);
++
++      const results = await Promise.all([
++        lazyEventHandler({} as H3Event),
++        lazyEventHandler({} as H3Event),
++        lazyEventHandler({} as H3Event),
++      ]);
++
++      expect(results).toEqual(["lazy", "lazy", "lazy"]);
++      expect(load).toHaveBeenCalledTimes(1);
++      expect(lazyHandler).toHaveBeenCalledTimes(3);
++    });
++
++    it("should load again in calls that joined a failed shared load", async () => {
++      // e.g. on Cloudflare Workers, a load started by a request that was cancelled
++      // rejects in every other request awaiting it
++      const lazyHandler = vi.fn(async (_: H3Event) => "lazy");
++      const load = vi
++        .fn<() => Promise<typeof lazyHandler>>()
++        .mockRejectedValueOnce(new Error("load failed"))
++        .mockResolvedValue(lazyHandler);
++      const lazyEventHandler = defineLazyEventHandler(load);
++
++      const first = lazyEventHandler({} as H3Event);
++      const second = lazyEventHandler({} as H3Event);
++      const third = lazyEventHandler({} as H3Event);
++
++      await expect(first).rejects.toThrowError("load failed");
++      expect(await second).toBe("lazy");
++      expect(await third).toBe("lazy");
++      // the joiners share a single retry
++      expect(load).toHaveBeenCalledTimes(2);
++    });
++
++    it("should retry a failed shared load only once per call", async () => {
++      const load = vi
++        .fn<() => Promise<never>>()
++        .mockRejectedValueOnce(new Error("first load failed"))
++        .mockRejectedValue(new Error("retry failed"));
++      const lazyEventHandler = defineLazyEventHandler(load);
++
++      const first = lazyEventHandler({} as H3Event);
++      const second = lazyEventHandler({} as H3Event);
++
++      await expect(first).rejects.toThrowError("first load failed");
++      await expect(second).rejects.toThrowError("retry failed");
++      expect(load).toHaveBeenCalledTimes(2);
++    });
++
++    it("should load again after a failed load", async () => {
++      const lazyHandler = vi.fn(async (_: H3Event) => "lazy");
++      const load = vi
++        .fn<() => Promise<typeof lazyHandler>>()
++        .mockRejectedValueOnce(new Error("load failed"))
++        .mockResolvedValue(lazyHandler);
++      const lazyEventHandler = defineLazyEventHandler(load);
++
++      await expect(lazyEventHandler({} as H3Event)).rejects.toThrowError("load failed");
++      expect(await lazyEventHandler({} as H3Event)).toBe("lazy");
++    });
++
++    it("should not call the loader again once it resolved", async () => {
++      const lazyHandler = vi.fn(async (_: H3Event) => "lazy");
++      const load = vi.fn(() => Promise.resolve(lazyHandler));
++      const lazyEventHandler = defineLazyEventHandler(load);
++
++      await lazyEventHandler({} as H3Event);
++      await lazyEventHandler({} as H3Event);
++
++      expect(load).toHaveBeenCalledTimes(1);
++      expect(lazyHandler).toHaveBeenCalledTimes(2);
++    });
++
++    it("should call the resolved handler directly", async () => {
++      const lazyHandler = vi.fn((_: H3Event) => "lazy");
++      const load = vi.fn(async () => lazyHandler);
++      const lazyEventHandler = defineLazyEventHandler(load);
++
++      expect(await lazyEventHandler({} as H3Event)).toBe("lazy");
++      // no promise hop once loaded: a sync handler's value is returned as is
++      expect(lazyEventHandler({} as H3Event)).toBe("lazy");
++      expect(load).toHaveBeenCalledTimes(1);
++    });
    });
  
-+  it("keeps headers staged by earlier middleware out of the entry (#1605)", async () => {
-+    let calls = 0;
-+    const app = new H3();
-+    app.use((event) => {
-+      const user = event.url.searchParams.get("user");
-+      if (user) event.res.headers.set("x-user", user);
-+    });
-+    app.use(routeRules({ "/cached": { cache: { maxAge: 60 } } }, { handlers: { cache } }));
-+    app.get("/cached", () => ({ calls: ++calls }));
-+
-+    const miss = await app.fetch(new Request("http://localhost/cached?user=alice"));
-+    expect(miss.headers.get("x-cache")).toBe("MISS");
-+    expect(miss.headers.get("x-user")).toBe("alice");
-+
-+    const hit = await app.fetch(new Request("http://localhost/cached"));
-+    expect(hit.headers.get("x-cache")).toBe("HIT");
-+    expect(await hit.json()).toEqual({ calls: 1 });
-+    expect(hit.headers.get("x-user")).toBeNull();
-+
-+    // Merged back onto hits too.
-+    const bob = await app.fetch(new Request("http://localhost/cached?user=bob"));
-+    expect(bob.headers.get("x-cache")).toBe("HIT");
-+    expect(bob.headers.get("x-user")).toBe("bob");
-+  });
-+
-+  it("caches a route behind middleware that stages `vary: origin` (#1605)", async () => {
-+    let calls = 0;
-+    const app = new H3();
-+    app.use((event) => {
-+      event.res.headers.set("vary", "origin");
-+    });
-+    app.use(
-+      routeRules(
-+        { "/cached-vary": { cache: { maxAge: 60, varies: ["accept-language"] } } },
-+        { handlers: { cache } },
-+      ),
-+    );
-+    app.get("/cached-vary", () => ({ calls: ++calls }));
-+
-+    const first = await app.fetch(new Request("http://localhost/cached-vary"));
-+    expect(first.headers.get("x-cache")).toBe("MISS");
-+    const second = await app.fetch(new Request("http://localhost/cached-vary"));
-+    expect(second.headers.get("x-cache")).toBe("HIT");
-+    expect(await second.json()).toEqual({ calls: 1 });
-+    // The staged `Vary` joins the entry's own instead of replacing it.
-+    for (const res of [first, second]) {
-+      expect(res.headers.get("vary")).toMatch(/origin/i);
-+      expect(res.headers.get("vary")).toMatch(/accept-language/i);
-+    }
-+  });
-+
-+  it("never stores a response middleware staged as `private`", async () => {
-+    // An auth middleware marks a personalized response private. Detaching that
-+    // `cache-control` with the other staged headers would store Alice's body
-+    // and serve it to the next anonymous request.
-+    const app = new H3();
-+    app.use((event) => {
-+      const user = event.url.searchParams.get("user");
-+      if (user) {
-+        event.context.user = user;
-+        event.res.headers.set("cache-control", "private, no-store");
-+      }
-+    });
-+    app.use(routeRules({ "/cached-private": { cache: { maxAge: 60 } } }, { handlers: { cache } }));
-+    app.get("/cached-private", (event) => ({ user: event.context.user ?? null }));
-+
-+    const alice = await app.fetch(new Request("http://localhost/cached-private?user=alice"));
-+    expect(alice.headers.get("cache-control")).toBe("private, no-store");
-+    expect(await alice.json()).toEqual({ user: "alice" });
-+
-+    const anon = await app.fetch(new Request("http://localhost/cached-private"));
-+    expect(anon.headers.get("x-cache")).toBe("MISS");
-+    expect(await anon.json()).toEqual({ user: null });
-+  });
-+
-+  it("caches a `cors` + `cache` route with `routeRules()` as route middleware", async () => {
-+    // The `cors` rule runs again inside the cached dispatch here, staging its
-+    // `Vary: Origin` where the miss's `toResponse` merges it into the entry.
-+    let calls = 0;
-+    const app = new H3();
-+    app.get("/cached-route-cors/:id", () => ({ calls: ++calls }), {
-+      middleware: [
-+        routeRules(
-+          { "/cached-route-cors/**": { cors: { origin: "*" }, cache: { maxAge: 60 } } },
-+          { handlers: { cache } },
-+        ),
-+      ],
-+    });
-+
-+    const req = (origin: string) =>
-+      app.fetch(new Request("http://localhost/cached-route-cors/a", { headers: { origin } }));
-+    const first = await req("https://a.com");
-+    expect(first.headers.get("x-cache")).toBe("MISS");
-+    const second = await req("https://b.com");
-+    expect(second.headers.get("x-cache")).toBe("HIT");
-+    expect(await second.json()).toEqual({ calls: 1 });
-+  });
-+
-+  it("keeps middleware-staged error headers when the cached handler throws", async () => {
-+    const app = new H3();
-+    app.use((event) => {
-+      event.res.errHeaders.set("x-request-id", "abc");
-+    });
-+    app.use(routeRules({ "/cached-throw": { cache: { maxAg
+   describe("defineValidatedHandler", () => {
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #1614** (closed): fix(rules): keep `errHeaders` a handler staged for its own error response (@sarankumar1325)
-- **PR #1613** (2026-10-22): fix(rules): let `HTTPError.headers` opt out of `headers` rule on errors (@pi0x)
-- **PR #1608** (2026-10-20): fix: keep middleware-staged headers out of handler-level caches (@pi0x)
-- **PR #1606** (2026-10-20): fix(rules): keep middleware-staged headers out of `cache` entries (@pi0x)
-- **PR #1604** (closed): chore: remove `CLAUDE.md` (@iiio2)
-- **PR #1602** (2026-10-18): build: remove bundled docs and open h3.dev from `h3 docs` (@pi0x)
+- **PR #1727** (2026-12-15): perf(cookie): cache parsed cookies per event (@jaimecab)
+- **PR #1726** (2026-12-15): fix(cache): ignore `If-Modified-Since` that is not a valid HTTP-date (@santoshtanugula)
+- **PR #1725** (2026-12-15): fix: share one staged-header merge (@sandros94)
+- **PR #1724** (closed): perf(cookie): cache parsed cookies per event (@pingshengyanyuren-a11y)
+- **PR #1722** (2026-12-11): perf(node): avoid `FastResponse` materialization when merging staged headers (@pi0x)
+- **PR #1721** (2026-12-11): types: drop redundant type assertions and annotations (@DamianGlowala)
 
 ---
 
@@ -2773,61 +2534,37 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. rules): let `HTTPError.headers` opt out of `headers` rule on errors (#1613)
+## X. response): render 404 without constructing HTTPError
 
 **RULE**:
-When implementing operations in `src/rules/handlers/headers.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in h3js/h3. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/response.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in h3js/h3. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `f90f4c8e`: rules): let `HTTPError.headers` opt out of `headers` rule on errors (#1613). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `542eb7ba`: response): render 404 without constructing HTTPError. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/rules/handlers/headers.ts`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/response.ts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-import type { HTTPError } from "../../error.ts";
-import type { H3Event } from "../../event.ts";
-// Applied on both the return and the throw path: a downstream throw unwinds past
-// the `await`, and the rule's headers must still apply to the resulting error
-//
-// An `HTTPError` (thrown or returned) that carries one of the rule's keys in its
-// own `headers` keeps it: that is the handler explicitly opting its error response
-// out (e.g. `cache-control: no-store` on a 404 under an immutable asset rule,
-// h3js/h3#1612). `errHeaders` would otherwise win over `error.headers`.
-      let result: unknown;
-        result = await next();
-      } catch (error) {
-        setRuleHeaders(event, entries, error);
-        throw error;
-      setRuleHeaders(event, entries, result);
-      return result;
-
-function setRuleHeaders(event: H3Event, entries: [string, string][], outcome: unknown): void {
-  // Inlined `HTTPError.isError`: importing `HTTPError` would pull `error.ts` into
-  // every `headers`-only bundle (test/rules/treeshake.test.ts budget).
-  const own =
-    outcome instanceof Error && outcome.name === "HTTPError" && (outcome as HTTPError).status > 99
-      ? (outcome as HTTPError).headers
-  
+    const body = {
+    };
+    val =
+      config.debug || config.onError
+        ? new HTTPError(body)
+        : new FastResponse(JSON.stringify(body), { status: 404, headers: jsonHeaders });
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
-// Anti-pattern to NEVER write (induced failure mode):
-// `finally`, not a plain post-`next()` loop: a downstream throw unwinds past the
-// `await`, and the rule's headers must still apply to the resulting error
-        return await next();
-      } finally {
-        for (const [key, value] of entries) {
-          event.res.headers.set(key, value);
-          event.res.errHeaders.set(key, value);
-        }
+// Induced defect failure mode:
+    val = new HTTPError({
+    });
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f90f4c8e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `542eb7ba` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

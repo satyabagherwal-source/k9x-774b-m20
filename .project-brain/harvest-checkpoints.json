@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-16T04:04:37.196Z",
+  "last_updated": "2026-12-16T04:16:14.989Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3186,14 +3186,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-h3js-h3",
-      "content_hash": "f4a9760cb0d81fe432bc89d3dc9cb2e2643acab99b29e3b9ba3e74a12867ba7e",
-      "verified_at": "2026-11-13T00:31:09.641Z",
+      "content_hash": "33f9d35fa72645fd33596d6e88e4696050852867656c94ef3f1873bb88bc4f8d",
+      "verified_at": "2026-12-16T04:16:09.811Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-13T00:31:09.641Z"
+      "last_updated": "2026-12-16T04:16:09.811Z"
     },
     "unjs/ufo": {
       "repository": "unjs/ufo",
@@ -18111,14 +18111,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-a2ui-project-a2ui",
-      "content_hash": "8f5c683ea1d2a2ceb173ea0b89d9051429849f707706aaa4669c963a1ed74364",
-      "verified_at": "2026-12-09T05:40:35.545Z",
+      "content_hash": "096c03a2f31fcbd20d94d4e43632aba2ec339a0b4d2a4813b9dff5b7db892fd6",
+      "verified_at": "2026-12-16T04:16:11.071Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T05:40:35.545Z"
+      "last_updated": "2026-12-16T04:16:11.071Z"
     },
     "milind-soni/OpenMausBot": {
       "repository": "milind-soni/OpenMausBot",
@@ -19551,14 +19551,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-xevrion-hatchzip",
-      "content_hash": "a080335a64ef33ae61c793091bb1c6a40ff2fad6c5bdfc6c7404a0b1625a6e53",
-      "verified_at": "2026-12-14T15:49:18.482Z",
+      "content_hash": "b64f4a22232403233fd183ae5b29d7a0839701d211e4c6fbb397341bab7e8e85",
+      "verified_at": "2026-12-16T04:16:14.988Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-14T15:49:18.482Z"
+      "last_updated": "2026-12-16T04:16:14.988Z"
     },
     "thejagstudio/tessera-small": {
       "repository": "thejagstudio/tessera-small",

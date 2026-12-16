@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/unjs-h3-learnings.md`  
 > **Source**: github ([https://github.com/unjs/h3](https://github.com/unjs/h3))  
-> **Source Version**: `2f29b875`  
+> **Source Version**: `98e6de0d`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-13T00:30:56.813Z  
+> **Timestamp**: 2026-12-16T04:16:08.099Z  
 > **Learning ID**: `learn-github-h3js-h3`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/unjs-h3-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/unjs/h3](https://github.com/unjs/h3))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-13T00:30:56.571Z  
+> **Harvest Timestamp**: 2026-12-16T04:16:07.990Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: ⚡️ Minimal H(TTP) framework built for high performance and portability 
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 5536 stars
+- **Stars / Engagement**: 5624 stars
 
 ---
 
@@ -463,10 +463,10 @@ import { hasEmptySegmentAfterBase, withoutBase, withoutTrailingSlash } from "./i
  * @param base The base path to prefix.
  * @param handler The event handler to use with the adapted path.
  */
-export function withBase<_RequestT extends EventHandlerRequest = EventHandlerRequest>(
+export function withBase<TRequest extends EventHandlerRequest = EventHandlerRequest>(
   base: string,
-  input: HTTPHandler<_RequestT>,
-): EventHandler<ResolvedRequest<_RequestT>> {
+  input: HTTPHandler<TRequest>,
+): EventHandler<ResolvedRequest<TRequest>> {
   base = withoutTrailingSlash(base);
 
   const handler = toEventHandler(input);
@@ -519,9 +519,10 @@ export interface ReadBodyOptions {
  * Reads request body and tries to parse using JSON.parse or URLSearchParams.
  *
  * By default the body is parsed as JSON (falling back to URL-encoded parsing
- * when the `Content-Type` is `application/x-www-form-urlencoded`). Other body
- * types, such as `multipart/form-data`, must be opted into explicitly via
- * `options.type` and are never auto-detected from the request headers.
+ * when the `Content-Type` is `application/x-www-form-urlencoded`). Requests
+ * with `Content-Type: multipart/form-data` are rejected with
+ * `415 Unsupported Media Type` without reading the body unless `options.type`
+ * is set explicitly (for example `{ type: "formData" }`).
  *
  * @example
  * app.post("/", async (event) => {
@@ -540,11 +541,14 @@ export interface ReadBodyOptions {
  */
 export async function readBody<
   T,
-  _Event extends HTTPEvent = HTTPEvent,
-  _T = InferEventInput<"body", _Event, T>,
->(event: _Event, options?: ReadBodyOptions): Promise<undefined | _T> {
+  TEvent extends HTTPEvent = HTTPEvent,
+  TBody = InferEventInput<"body", TEvent, T>,
+>(event: TEvent, options?: ReadBodyOptions): Promise<undefined | TBody> {
   // Media types are case-insensitive (RFC 9110, section 8.3.1).
-  const contentType = (event.req.headers.get("content-type") || "").toLowerCase();
+  const mediaType = (event.req.headers.get("content-type") || "")
+    .split(";", 1)[0]
+    .trim()
+    .toLowerCase();
   const type = options?.type;
 
   // `formData` (multipart or url-encoded) is strictly opt-in: unlike JSON it
@@ -567,30 +571,35 @@ export async function readBody<
         message: "Invalid form data body",
       });
     }
-    return parseFormData(form) as _T;
+    return parseFormData(form) as TBody;
+  }
+
+  if (!type && mediaType === "multipart/form-data") {
+    throw new HTTPError({
+      status: 415,
+      statusText: "Unsupported Media Type",
+      message: "Multipart bodies are not supported",
+    });
   }
 
   const text = await event.req.text();
 
   // Text is returned verbatim, including an empty body as `""`.
   if (type === "text") {
-    return text as _T;
+    return text as TBody;
   }
 
   if (!text) {
     return undefined;
   }
 
-  if (
-    type === "urlencoded" ||
-    (!type && contentType.startsWith("application/x-www-form-urlencoded"))
-  ) {
-    return parseURLEncodedBody(text) as _T;
+  if (type === "urlencoded" || (!type && mediaType === "application/x-www-form-urlencoded")) {
+    return parseURLEncodedBody(text) as TBody;
   }
 
   // Default, and explicit `type: "json"`.
   try {
-    return JSON.parse(text) as _T;
+    return JSON.parse(text) as TBody;
   } catch {
     throw new HTTPError({
       status: 400,
@@ -600,22 +609,22 @@ export async function readBody<
   }
 }
 
-export async function readValidatedBody<Event extends HTTPEvent, S extends StandardSchemaV1>(
-  event: Event,
+export async function readValidatedBody<TEvent extends HTTPEvent, S extends StandardSchemaV1>(
+  event: TEvent,
   validate: S,
   options?: ReadBodyOptions & { onError?: (result: FailureResult) => ErrorDetails },
 ): Promise<InferOutput<S>>;
 export async function readValidatedBody<
-  Event extends HTTPEvent,
-  OutputT,
-  InputT = InferEventInput<"body", Event, OutputT>,
+  TEvent extends HTTPEvent,
+  TOutput,
+  TInput = InferEventInput<"body", TEvent, TOutput>,
 >(
-  event: Event,
-  validate: (data: InputT) => ValidateResult<OutputT> | Promise<ValidateResult<OutputT>>,
+  event: TEvent,
+  validate: (data: TInput) => ValidateResult<TOutput> | Promise<ValidateResult<TOutput>>,
   options?: ReadBodyOptions & {
     onError?: () => ErrorDetails;
   },
-): Promise<OutputT>;
+): Promise<TOutput>;
 /**
  * Tries to read the request body via `readBody`, then uses the provided validation schema or function and either throws a validation error or returns the result.
  *
@@ -748,6 +757,7 @@ function bodyTooLargeError(limit: number): HTTPError {
 ```
 import type { H3Event } from "../event.ts";
 import { isCacheMatch } from "./internal/cache.ts";
+import { isPrivateCacheControl, isPublicCacheControl } from "./internal/cache-control.ts";
 import {
   detachStagedHeaders,
   getStagedHeader,
@@ -769,14 +779,6 @@ export interface CacheConditions {
   ifModifiedSince?: string;
 }
 
-// Match a whole comma-separated Cache-Control directive (optionally with an
-// `=value`), anchored to the start of an entry or a comma so we don't match a
-// substring like `x-private` or a quoted value such as `no-cache="private"`.
-// Entries may bundle multiple directives (e.g. "max-age=60, private"), which is
-// why anchoring only to `^` would miss them.
-const RE_PRIVATE = /(?:^|,)\s*(?:private|no-store)(?:\s*=|\s*,|\s*$)/i;
-const RE_PUBLIC = /(?:^|,)\s*public(?:\s*=|\s*,|\s*$)/i;
-
 /**
  * Check request caching headers (`If-None-Match`, `If-Modified-Since`) and add caching headers (Last-Modified, ETag, Cache-Control).
  *
@@ -791,12 +793,12 @@ export function handleCacheHeaders(event: H3Event, opts: CacheConditions): boole
 
   // A response is private when the caller opts into `private` or `no-store`;
   // shared-cache directives (`public`, `s-maxage`) must not be added for it.
-  const isPrivate = RE_PRIVATE.test(joined);
+  const isPrivate = isPrivateCacheControl(joined);
 
   // Default to `public` for shared caches, but never alongside an explicit
   // visibility directive — that would produce contradictory pairs like
   // `public, private` for authenticated/personalized responses.
-  if (!isPrivate && !RE_PUBLIC.test(joined)) {
+  if (!isPrivate && !isPublicCacheControl(joined)) {
     cacheControls.unshift("public");
   }
 
@@ -871,11 +873,13 @@ export function handleCacheHeaders(event: H3Event, opts: CacheConditions): boole
  *
  * @param handler The cached event handler to wrap.
  */
-export function withCacheIsolation<T extends (event: H3Event) => unknown>(handler: T): T {
+export function withCacheIsolation<T extends (event: H3Event) => unknown>(
+  handler: T,
+): CacheIsolatedHandler<T> {
   async function _handlerWithCacheIsolation(event: H3Event) {
     const cacheControl = getStagedHeader(event, "cache-control");
     const privateCacheControl =
-      cacheControl !== null && RE_PRIVATE.test(cacheControl) ? cacheControl : undefined;
+      cacheControl !== null && isPrivateCacheControl(cacheControl) ? cacheControl : undefined;
     const staged = detachStagedHeaders(event);
     let res: unknown;
     try {
@@ -900,8 +904,14 @@ export function withCacheIsolation<T extends (event: H3Event) => unknown>(handle
     reattachStagedHeaders(event, staged);
     return res;
   }
-  return Object.assign(_handlerWithCacheIsolation, handler) as unknown as T;
+  return Object.assign(_handlerWithCacheIsolation, handler) as CacheIsolatedHandler<T>;
 }
+
+// The wrapper is async, so it returns a Promise even for a synchronous handler.
+type CacheIsolatedHandler<T extends (event: H3Event) => unknown> = ((
+  event: H3Event,
+) => Promise<Awaited<ReturnType<T>>>) &
+  Pick<T, keyof T>;
 
 ```
 
@@ -930,7 +940,10 @@ const CHUNKS_MAX_LENGTH = 4000;
  * ```
  */
 export function parseCookies(event: HTTPEvent): Record<string, string | undefined> {
-  return parseCookie(event.req.headers.get("cookie") || "");
+  return Object.assign(
+    Object.create(null) as Record<string, string | undefined>,
+    _parseCookies(event),
+  );
 }
 
 /**
@@ -944,18 +957,18 @@ export function parseCookies(event: HTTPEvent): Record<string, string | undefine
  *   }));
  * });
  */
-export function getValidatedCookies<Event extends HTTPEvent, S extends StandardSchemaV1<any, any>>(
-  event: Event,
+export function getValidatedCookies<TEvent extends HTTPEvent, S extends StandardSchemaV1<any, any>>(
+  event: TEvent,
   validate: S,
   options?: { onError?: (result: FailureResult) => ErrorDetails },
 ): Promise<InferOutput<S>>;
-export function getValidatedCookies<Event extends HTTPEvent, OutputT>(
-  event: Event,
+export function getValidatedCookies<TEvent extends HTTPEvent, TOutput>(
+  event: TEvent,
   validate: (
     data: Record<string, string | undefined>,
-  ) => ValidateResult<OutputT> | Promise<ValidateResult<OutputT>>,
+  ) => ValidateResult<TOutput> | Promise<ValidateResult<TOutput>>,
   options?: { onError?: () => ErrorDetails },
-): Promise<OutputT>;
+): Promise<TOutput>;
 export function getValidatedCookies(
   event: HTTPEvent,
   validate: any,
@@ -975,7 +988,7 @@ export function getValidatedCookies(
  * ```
  */
 export function getCookie(event: HTTPEvent, name: string): string | undefined {
-  return parseCookies(event)[name];
+  return _parseCookies(event)[name];
 }
 
 /**
@@ -1061,7 +1074,7 @@ export function deleteCookie(
  * ```
  */
 export function getChunkedCookie(event: HTTPEvent, name: string): string | undefined {
-  const cookies = parseCookies(event);
+  const cookies = _parseCookies(event);
   const mainCookie = cookies[name];
   if (!mainCookie || !mainCookie.startsWith(CHUNKED_COOKIE)) {
     return mainCookie;
@@ -1122,15 +1135,12 @@ export function setChunkedCookie(
   }
 
   // delete any prior left over chunks if the cookie is updated
-  const previousCookie = getCookie(event, name);
-  if (previousCookie?.startsWith(CHUNKED_COOKIE)) {
-    const previousChunkCount = getChunkedCookieCount(previousCookie);
-    // Number of chunk cookies (`name.N`) written for the new value. Values that
-    // fit in a single cookie are stored unchunked, so no chunks are written.
-    const newChunkCount = chunkCount <= 1 ? 0 : chunkCount;
-    for (let i = newChunkCount + 1; i <= previousChunkCount; i++) {
-      deleteCookie(event, chunkCookieName(name, i), options);
-    }
+  const previousChunkCount = getPreviousChunkCount(event, name);
+  // Number of chunk cookies (`name.N`) written for the new value. Values that
+  // fit in a single cookie are stored unchunked, so no chunks are written.
+  const newChunkCount = chunkCount <= 1 ? 0 : chunkCount;
+  for (let i = newChunkCount + 1; i <= previousChunkCount; i++) {
+    deleteCookie(event, chunkCookieName(name, i), options);
   }
 
   if (chunkCount <= 1) {
@@ -1162,14 +1172,11 @@ export function deleteChunkedCookie(
   name: string,
   serializeOptions?: CookieSerializeOptions,
 ): void {
-  const mainCookie = getCookie(event, name);
+  const chunksCount = getPreviousChunkCount(event, name);
   deleteCookie(event, name, serializeOptions);
 
-  const chunksCount = getChunkedCookieCount(mainCookie);
-  if (chunksCount >= 0) {
-    for (let i = 0; i < chunksCount; i++) {
-      deleteCookie(event, chunkCookieName(name, i + 1), serializeOptions);
-    }
+  for (let i = 1; i <= chunksCount; i++) {
+    deleteCookie(event, chunkCookieName(name, i), serializeOptions);
   }
 }
 
@@ -1197,7 +1204,8 @@ function getChunkedCookieCount(cookie: string | undefined): number {
   if (!cookie?.startsWith(CHUNKED_COOKIE)) {
     return Number.NaN;
   }
-
+  const count = Number.parseInt(cookie.slice(CHUNKED_COOKIE.length));
+  if (Number.isNaN(count) || count < 0 || count > MAX_CHUNKED_COOKIE_COU
 ```
 
 ### Core Architecture Module: `src/utils/cors.ts`
@@ -1708,14 +1716,11 @@ export function isEventStream(input: unknown): input is EventStream {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #1545** (2026-09-07): **fix: `HTTPHandler` with `EventHandler<any, any>` type shape causes typescript eslint error**
-  *Symptoms*: ### Environment  h3@2.0.1-rc.30  ### Reproduction  https://stackblitz.com/edit/unjs-h3-pqkunrof?file=server.ts  ### Describe the bug  A [recent change](https://github.com/h3js/h3/commit/69ec3c73bc2b2f5086023a5fb3e7bd9a201b0f00#diff-d78b1387942039c256ea6ebde5c7c623105390c7972d3dcfaaf8c10a0f620ad1R8) to the `HTTPHandler` type now explicitly passes `any` to type generic parameters, causing the shape to raise `typescript-eslint` errors for strictness (specifically the `@typescript-eslint/no-unsafe-argument` rule).  The specific use case flagging this rule is a common case of passing an event handler `event` to another internal H3 function:  ```ts import { H3, proxyRequest } from 'h3';  const app = new H3(); //                                   ⌄ H3Event<EventHandlerRequest> expected app.get('/', (event) => proxyRequest(event, '/test')); //            ^ H3Event<any> passed  export default app; ```  ESLint output:  ```shell > lint > eslint   /home/projects/unjs-h3-pqkunrof/server.ts   5:38  error  Unsafe argument of type `H3Event<any>` assigned to a parameter of type `H3Event<EventHandlerRequest>`  @typescript-eslint/no-unsafe-argument  ✖ 1 problem (1 error, 0 warnings) ```  ### Additional context  Wondering if the explicit `any` being passed can be omitted entirely, or if this is something needed, the issue can be closed with wontfix and I can disable this lint rule in my projects.  Thanks!  ### Logs  ```sh  ```
+- **Issue #1726** (2026-12-15): **fix(cache): ignore `If-Modified-Since` that is not a valid HTTP-date**
+  *Symptoms*: `handleCacheHeaders` and `serveStatic` answer `304 Not Modified` to requests like `If-Modified-Since: 2099-01-01` or `If-Modified-Since: 2099`, because `isCacheMatch` parses the header with `new Date()`, which accepts far more than an HTTP-date. RFC 9110 §13.1.3 says a recipient MUST ignore the header if the value is not a valid HTTP-date, so these requests should get the full response.  `isCacheMatch` now uses the `parseHTTPDate` helper that `If-Unmodified-Since` already goes through (#1703), so both date validators accept the same three formats and reject everything else, including impossible dates such as `31 Feb`.  Tests added for `handleCacheHeaders` and `serveStatic`. They fail on `main` (expected 200, got 304) and pass with this change.  🤖 Generated with [Claude Code](https://claude.com/claude-code)  https://claude.ai/code/session_01A5wBavctE6JnJQ6Ma7E6zv  <!-- This is an auto-generated comment: release notes by coderabbit.ai -->  <!-- coderabbit-ai-generated:v1 -->  ## Summary by CodeRabbit  * **Bug Fixes**   * Cache validation now recognizes only valid HTTP-date values in `If-Modified-Since` requests. Invalid or impossible dates no longer incorrectly trigger a “not modified” response.   * Valid HTTP-date formats, including older standard formats, continue to be supported.  <!-- end of auto-generated comment: release notes by coderabbit.ai -->
 
-- **Issue #1510** (2026-07-24): **[v2] Regression: Response sended before first stream payload**
-  *Symptoms*: ### Environment  - h3: 2.0.1-rc.25 - node: 24.18.0  ### Reproduction  ## v2.0.1-rc.25 (Broken status/headers)  ```tsx import { H3, serve } from "h3";  const app = new H3().get("/", async (event) => {   return ReadableStream.from((async function* () {     event.res.status = 201;     event.res.headers.set("hello", "world");      yield "Hello World";   })()) });  serve(app, { port: 3000 }); ```  ## v1.15.11 (Working status/headers)  ```ts import { setResponseHeader, setResponseStatus } from "h3"; import { createApp, defineEventHandler, sendStream, toNodeListener } from "h3"; import { createServer } from "http";  const app = createApp(); app.use("/", defineEventHandler(async (event) => {   return ReadableStream.from((async function* () {     setResponseStatus(event, 201);     setResponseHeader(event, "hello", "world");      yield "Hello World";   })()) }));  createServer(toNodeListener(app)).listen(3000) ```  ### Describe the bug  h3 v1 waited with sending the response until the first async stream payload. This allowed setting response status codes and headers from within a stream (as long as it was part of the first payload). In h3 v2 you must set response status codes and headers before returning the stream. Response changes made while async rendering the first stream payload are now ignored. This makes it impossible to set response status/headers depending on async data within stream based frameworks such as SolidStart.  ### Additional context  Related: solidjs/solid-start#222
-  **Post-Mortem & Fix Analysis**:
-  > I will check it might be a fundumental difference when we migrated to web apis.  btw any reason you are not using h3 [`iterable`](https://h3.dev/utils/response#iterableiterable) util? to send reponse
-  > Thank you 🙂. No special reason, I didn't know `iterable` existed 😅
+- **Issue #1725** (2026-12-15): **fix: share one staged-header merge**
+  *Symptoms*: Staged headers were merged into a handler's response in three places, each with slightly different rules. This puts them in one `mergeStagedHeaders`, which fixes `withCacheIsolation` dropping `Server-Timing` entries (it replaced them instead of appending).  It also reads `Cache-Control` directives outside quoted arguments, in `handleCacheHeaders` and in the `cache` rule. A `private` inside `x="a, private"` is no longer read as a directive.  ### Precedence stays as on main The merge doesn't depend on which header it is. A staged header replaces the returned `Response`'s (or `HTTPError`'s) own header of the same name, and `Set-Cookie`, `Server-Timing` and `Vary` are appended. Tests now pin this, and the docs show how to stage a header only as a default: after `next()`, when the returned value doesn't already have it.  An earlier version of this PR kept a handler's `private`/`no-store` over a staged `Cache-Control`. It was dropped because: - It blocked deliberate overrides. For example, a `headers` route rule could no longer make a `no-store` upstream cacheable. - Every other single-valued header raises the same question (`CDN-Cache-Control`, `Surrogate-Control`, CSP, `X-Frame-Options`, …).  The merge can't tell a default from an override; only the code staging the header can.  🤖 Generated with AI assistant   <!-- This is an auto-generated comment: release notes by coderabbit.ai -->  <!-- coderabbit-ai-generated:v1 -->  ## Summary by CodeRabbit  * **Bug Fixes**   * Prepared res
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1732,446 +1737,759 @@ export function isEventStream(input: unknown): input is EventStream {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `fb2a9943` (2026-11-10)
-**Commit Message**: fix(proxy): preserve content-length for unencoded responses (#1643)
+### Incident Patch 1: `542eb7ba` (2026-12-10)
+**Commit Message**: perf(response): render 404 without constructing HTTPError (#1695)
 
-* fix(proxy): preserve content-length for unencoded responses
+A missing route is a normal outcome (probes, bots, stale clients), not an
+exception, but `prepareResponse` allocated an `HTTPError` per miss.
+`HTTPError` extends `Error`, so V8 captures a stack trace on construction and
+then throws it away: only `debug` renders `error.stack`, and only `onError`
+receives the instance. `unhandled` is undefined for this error, so it is never
+logged either.
 
-The proxy strips Content-Length from every upstream response even when fetch returns the body unchanged. This discards valid framing metadata for full and partial media responses, as well as HEAD and empty responses. Stripping the header is still necessary when fetch transparently decompresses a response.
+Measured on the real path, not a synthetic one. Of the 45,360 instructions a
+404 cost before this change, 25,781 (57%) were stack capture. Verified by
+running the old code with `Error.stackTraceLimit = 0`:
 
-Move Content-Length out of the unconditional response-header denylist and preserve it when Content-Encoding is absent or identity. Keep dropping it for encoded or CORS-filtered responses and respect Connection-nominated hop-by-hop fields. Add regression coverage for full and partial binary responses, identity encoding, empty responses, HEAD, real HTTP gzip/deflate/Brotli decompression, and the header-filtering safeguards.
+  before                    63,689 instructions per miss
+  before, stack disabled    37,908
+  after                     18,329
 
-* fix(proxy): handle head method overrides when forwarding length
+The rest is the error object, the `new Headers(jsonHeaders)` copy and the
+duplicate object + stringify inside `errorResponse()`, all of which the direct
+path skips.
 
-A GET request proxied with fetchOptions.method set to HEAD could forward the upstream representation length despite having no response body. Clients would wait for bytes that never arrived.
+That made the miss path the most expensive path in the framework: 7.2x a
+static route hit.
 
-Only preserve a nonzero length without a body when the downstream request i
+The cold path is outlined into its own top-level function, so the hot
+`prepareResponse` gets smaller rather than larger:
 
-**File**: `src/utils/internal/proxy.ts` (modified, +2/-4)
+  if (val === kNotFound) {
+
+
+**File**: `src/response.ts` (modified, +6/-2)
 ```diff
-@@ -55,13 +55,11 @@ export function connectionTokens(connection: string | null): Set<string> {
- }
+@@ -137,10 +137,14 @@ function prepareResponse(
+   }
  
- /**
-- * Hop-by-hop response headers (plus length/encoding headers that fetch has
-- * already normalized) that must be stripped from the upstream response instead
-- * of being relayed to the client.
-+ * Hop-by-hop response headers and the encoding header normalized by fetch.
-+ * Content-Length is handled separately because decoded bodies need a new length.
-  */
- export const ignoredResponseHeaders: Set<string> = /* @__PURE__ */ new Set([
-   "content-encoding",
--  "content-length",
-   "transfer-encoding",
-   "connection",
-   "keep-alive",
+   if (val === kNotFound) {
+-    val = new HTTPError({
++    const body = {
+       status: 404,
+       message: `Cannot find any route matching [${event.req.method}] ${event.url}`,
+-    });
++    };
++    val =
++      config.debug || config.onError
++        ? new HTTPError(body)
++        : new FastResponse(JSON.stringify(body), { status: 404, headers: jsonHeaders });
+   }
+ 
+   if (val && val instanceof Error) {
 ```
 
-**File**: `src/utils/proxy.ts` (modified, +16/-1)
+**File**: `test/bench/bundle.test.ts` (modified, +4/-4)
 ```diff
-@@ -413,8 +413,23 @@ export async function proxy(
-   // `Connection` header (RFC 9110 §7.6.1), on top of the static denylist.
-   const connectionNominated = connectionTokens(response.headers.get("connection"));
- 
-+  // Fetch can decode bodies without updating headers; CORS can hide the encoding.
-+  // Without a body, a nonzero length is only meaningful for downstream HEAD or 304.
-+  const contentEncoding = response.headers.get("content-encoding")?.toLowerCase();
-+  const preserveContentLength =
-+    response.status !== 204 &&
-+    response.type !== "cors" &&
-+    !response.headers.has("transfer-encoding") &&
-+    (!contentEncoding || contentEncoding === "identity") &&
-+    (response.body !== null || event.req.method === "HEAD" || response.status === 304);
-+
-   for (const [key, value] of response.headers.entries()) {
--    if (ignoredResponseHeaders.has(key) || connectionNominated.has(key) || key === "set-cookie") {
-+    if (
-+      ignoredResponseHeaders.has(key) ||
-+      connectionNominated.has(key) ||
-+      key === "set-cookie" ||
-+      (key === "content-length" && !preserveContentLength)
-+    ) {
-       continue;
+@@ -34,8 +34,8 @@ describe("benchmark", () => {
+     if (process.env.DEBUG) {
+       console.log(`Bundle size (H3Core): ${bundle.bytes} (gzip: ${bundle.gzipSize})`);
      }
-     headers.append(key, value);
-```
-
-**File**: `test/proxy-response.test.ts` (added, +192/-0)
-```diff
-@@ -0,0 +1,192 @@
-+import { brotliCompressSync, deflateSync, gzipSync } from "node:zlib";
-+import { vi } from "vitest";
-+import { proxyRequest } from "../src/utils/proxy.ts";
-+import { describeMatrix } from "./_setup.ts";
-+
-+describeMatrix("proxy response content-length", (t, { it, expect }) => {
-+  // Exercise internal sub-requests in web mode and native fetch over HTTP in node mode.
-+  const upstream = () => (t.target === "node" ? `${t.url}/upstream` : "/upstream");
-+
-+  for (const status of [200, 206]) {
-+    it(`preserves content-length for an unencoded ${status} response`, async () => {
-+      const body = new Uint8Array([0, 255]);
-+      t.app.all(
-+        "/upstream",
-+        () =>
-+          new Response(body, {
-+            status,
-+            headers: {
-+              "content-type": "video/mp4",
-+              "content-length": "2",
-+              "accept-ranges": "bytes",
-+              ...(status === 206 ? { "content-range": "bytes 0-1/100" } : {}),
-+            },
-+          }),
-+      );
-+      t.app.all("/", (event) => proxyRequest(event, upstream()));
-+
-+      const res = await t.fetch("/", {
-+        headers: status === 206 ? { range: "bytes=0-1" } : {},
-+      });
-+      expect(res.status).toBe(status);
-+      expect(res.headers.get("content-length")).toBe("2");
-+      expect(res.headers.get("accept-ranges")).toBe("bytes");
-+      expect(res.headers.get("content-range")).toBe(status === 206 ? "bytes 0-1/100" : null);
-+      expect(new Uint8Array(await res.arrayBuffer())).toEqual(body);
-+    });
-+  }
-+
-+  it("preserves content-length with identity encoding", async () => {
-+    t.app.all(
-+      "/upstream",
-+      () =>
-+        new Response("hello", {
-+          headers: { "content-length": "5", "content-encoding": "Identity" },
-+        }),
-+    );
-+    t.app.all("/", (event) => proxyRequest(event, upstream()));
-+
-+    const res = await t.fetch("/");
-+    expect(res.headers.get("content-length")).toBe("5");
-+    expect(res.headers.has("content-encoding")).toBe(false);
-+    expect(await res.text()).toBe("hello");
-+  });
-+
-+  it("preserves the representation length for HEAD", async () => {
-+    t.app.all("/upstream", () => new Response(null, { headers: { "content-length": "100" } }));
-+    t.app.all("/", (event) => proxyRequest(event, upstream()));
-+
-+    const res = await t.fetch("/", { method: "HEAD" });
-+    expect(res.headers.get("content-length")).toBe("100");
-+    expect(await res.text()).toBe("");
-+  });
-+
-+  it("does not send a HEAD representation length for a downstream GET", async () => {
-+    t.app.all("/upstream", (event) => {
-+      expect(event.req.method).toBe("HEAD");
-+      return new Response(null, { headers: { "content-length": "5" } });
-+    });
-+    t.app.all("/", (event) =>
-+      proxyRequest(event, upstream(), { fetchOptions: { method: "HEAD" } }),
-+    );
-+
-+    const res = await t.fetch("/");
-+    expect(res.status).toBe(200);
-+    expect(res.headers.has("content-length")).toBe(false);
-+    expect(await res.text()).toBe("");
-+  });
-+
-+  it("preserves the representation length for 304", async () => {
-+    t.app.all(
-+      "/upstream",
-+      () => new Response(null, { status: 304, headers: { "content-length": "100" } }),
-+    );
-+    t.app.all("/", (event) => proxyRequest(event, upstream()));
-+
-+    const res = await t.fetch("/");
-+    expect(res.status).toBe(304);
-+    expect(res.headers.get("content-length")).toBe("100");
-+    expect(await res.text()).toBe("");
-+  });
-+
-+  for (const [method, length] of [
-+    ["GET", "0"],
-+    ["HEAD", "5"],
-+  ] as const) {
-+    it(`strips content-length from a 204 response to ${method}`, async () => {
-+      t.app.all(
-+        "/upstream",
-+        () =>
-+          new Response(null, {
-+            status: 204,
-+            headers: { "content-length": length },
-+          }),
-+      );
-+      t.app.all("/", (event) => proxyRequest(event, upstream()));
-+
-+      const res = await t.fetch("/", { method });
-+      expect(res.status).toBe(204);
-+      expect(res.headers.has("content-length")).toBe(false);
-+      expect(await res.text()).toBe("");
-+    });
-+  }
-+
-+  it("drops content-length when transfer-encoding is present", async () => {
-+    t.app.all(
-+      "/upstream",
-+      () =>
-+        new Response("hello", {
-+          headers: { "transfer-encoding": "chunked", "content-length": "100" },
-+        }),
-+    );
-+    // Internal targets bypass the HTTP parser that rejects conflicting headers.
-+    t.app.all("/", (event) => proxyRequest(event, "/upstream"));
-+
-+    const res = await t.fetch("/");
-+    expect(res.headers.has("content-length")).toBe(false);
-+    expect(await res.text()).toBe("hello");
-+  });
-+
-+  for (const [encoding, compress] of [
-+    ["gzip", gzipSync],
-+    ["deflate", deflateSync],
-+    ["br", brotliCompressSync],
-+  ] as const) {
-+    it.runIf(t.target === "node")(
-+      `drops the stale length after fetch decompresses ${encoding}`,
-+      async () => {
-+        const body = "hello from the compr
-```
-
-**File**: `test/unit/proxy.test.ts` (modified, +1/-2)
-```diff
-@@ -11,10 +11,9 @@ describe("proxy internal header sets", () => {
-     expect(ignoredHeaders.has("accept-encoding")).toBe(true);
+-    expect(bundle.bytes).toBeLessThanOrEqual(7900); // <7.9kb
+-    expect(bundle.gzipSize).toBeLessThanOrEqual(3170); // <3.17kb
++    expect(bundle.bytes).toBeLessThanOrEqual(7970); // <7.97kb
++    expect(bundle.gzipSize).toBeLessThanOrEqual(3200); // <3.2kb
    });
  
--  it("strips hop-by-hop and length/encoding response headers", () => {
-+  it("strips hop-by-hop and encoding response headers", () => {
-     for (const key of [
-       "content-encoding",
--      "content-length",
-       "transfer-encoding",
-       "connection",
-       "keep-alive",
+   it("bundle size (defineHandler)", async () => {
+@@ -50,8 +50,8 @@ describe("benchmark", () => {
+     if (process.env.DEBUG) {
+       console.log(`Bundle size (defineHandler): ${bundle.bytes} (gzip: ${bundle.gzipSize})`);
+     }
+-    expect(bundle.bytes).toBeLessThanOrEqual(7080); // <7.08kb
+-    expect(bundle.gzipSize).toBeLessThanOrEqual(2890); // <2.89kb
++    expect(bundle.bytes).toBeLessThanOrEqual(7160); // <7.16kb
++    expect(bundle.gzipSize).toBeLessThanOrEqual(2920); // <2.92kb
+   });
+ });
+ 
+```
+
+**File**: `test/errors.test.ts` (modified, +46/-0)
+```diff
+@@ -6,6 +6,52 @@ import { describeMatrix } from "./_setup.ts";
+ describeMatrix("errors", (t, { it, expect, describe }) => {
+   const consoleMock = ((globalThis.console.error as any) = vi.fn());
+ 
++  describe("404 fast path (no onError, non-debug)", () => {
++    it("renders the same body as the HTTPError path", async () => {
++      const url = "/missing-equivalence";
++      t.app.config.debug = false;
++      t.app.config.onError = undefined;
++      const fast = await t.fetch(url);
++      const fastBody = await fast.text();
++
++      t.app.config.onError = t.hooks.onError;
++      const slow = await t.fetch(url);
++      const slowBody = await slow.text();
++
++      expect(fast.status).toBe(404);
++      expect(slow.status).toBe(404);
++      expect(fastBody).toBe(slowBody);
++      expect(fast.headers.get("content-type")).toBe("application/json;charset=UTF-8");
++      expect(JSON.parse(fastBody)).toEqual({
++        status: 404,
++        message: expect.stringMatching(/^Cannot find any route matching \[GET\] /),
++      });
++    });
++
++    it("strips the HEAD body without an onError hook", async () => {
++      t.app.config.debug = false;
++      t.app.config.onError = undefined;
++      const res = await t.fetch("/missing-fast-head", { method: "HEAD" });
++      expect(res.status).toBe(404);
++      expect(res.headers.get("content-length")).toBeNull();
++      expect(await res.text()).toBe("");
++    });
++
++    it("keeps only errHeaders staged before the miss", async () => {
++      t.app.config.debug = false;
++      t.app.config.onError = undefined;
++      t.app.use((event) => {
++        event.res.headers.set("x-success", "1");
++        event.res.errHeaders.set("access-control-allow-origin", "*");
++      });
++      const res = await t.fetch("/missing-fast-errheaders");
++      expect(res.status).toBe(404);
++      expect(res.headers.get("access-control-allow-origin")).toBe("*");
++      expect(res.headers.get("x-success")).toBeNull();
++      expect(res.headers.get("content-type")).toBe("application/json;charset=UTF-8");
++    });
++  });
++
+   describe("error response bodies", () => {
+     for (const withOnError of [false, true]) {
+       const hook = withOnError ? "with onError" : "without onError";
 ```
 
 ---
 
-### Incident Patch 2: `2f29b875` (2026-11-10)
-**Commit Message**: fix(static): join `indexNames` on a single `/` while keeping extension fallbacks (#1585)
+### Incident Patch 2: `98e6de0d` (2026-12-15)
+**Commit Message**: fix: share one staged-header merge (#1725)
 
-**File**: `src/utils/static.ts` (modified, +23/-2)
+* fix(response): keep a handler's `private`/`no-store` cache-control over staged headers
+
+* fix: merge staged headers in one place
+
+* refactor: share `Vary` name parsing via `varyNames`
+
+* test(rules): cover dropping `cors` rule's `Vary: Origin` from cached entries
+
+* fix: add staged `private`/`no-store` by name instead of joining raw values
+
+* fix(rules): stop staging `Vary` again
+
+* fix: keep the staged header merge header-agnostic
+
+Drop the `Cache-Control` merge rule: a staged value replaces the returned
+value's own again, as on main. The rule also blocked deliberate overrides,
+such as a `headers` route rule making a `no-store` upstream cacheable, and
+the same question comes up for any single-valued header (CDN-Cache-Control,
+CSP, ...). The merge can't tell a default from an override; only the code
+staging the header can, by checking the returned value after `next()`.
+
+Pin which side wins in tests, document the default idiom, and restore
+main's bundle budgets.
+
+* docs: make the prepared-header default idiom safe for plain values and handler-staged headers
+
+Check `instanceof Response | HTTPResponse` before reading the returned value's h
+
+**File**: `docs/1.guide/1.basics/5.response.md` (modified, +17/-2)
 ```diff
-@@ -47,7 +47,13 @@ export interface ServeStaticOptions {
-   encodings?: Record<string, string>;
+@@ -48,7 +48,7 @@ defineHandler((event) => {
+ ```
  
-   /**
--   * Default index file to serve when the path is a directory
-+   * Candidate names tried, in order, when the exact path is not found.
-+   *
-+   * - Entries starting with `.` are extension fallbacks appended to the path
-+   *   (e.g. `".html"` resolves `/about` to `/about.html`).
-+   * - Other entries are directory index files joined with `/`; the leading slash
-+   *   is optional (`"/index.html"` and `"index.html"` both resolve `/` to
-+   *   `/index.html` and `/docs` to `/docs/index.html`).
-    *
-    * @default ["/index.html"]
-    */
-@@ -341,11 +347,26 @@ function idSearchPaths(id: string, encodings: string[], indexNames: string[]) {
-   const ids: { id: string; assetId: string }[] = [];
+ > [!NOTE]
+-> If a full [Response](https://developer.mozilla.org/en-US/docs/Web/API/Response/Response) value is returned, prepared status is discarded and headers will be merged/overridden. For performance reasons, it is best to only set headers only from final Response in this case.
++> If a full [Response](https://developer.mozilla.org/en-US/docs/Web/API/Response/Response) value is returned, prepared status is discarded and prepared headers are merged into it as described in [`Response`](#response). For performance reasons, it is best to only set headers only from final Response in this case.
  
-   for (const suffix of ["", ...indexNames]) {
--    const assetId = `${id}${suffix}`;
-+    const assetId = withIndexName(id, suffix);
-     for (const encoding of [...encodings, ""]) {
-       ids.push({ id: `${assetId}${encoding}`, assetId });
+ > [!NOTE]
+ > If an Error happens, prepared status and headers will be discarded. The recommended way to include headers in error responses is via `new HTTPError({ headers })`. As a last resort for headers that need to be set implicitly before the error is known (e.g., CORS), you can use `event.res.errHeaders` — these will be merged into error responses automatically.
+@@ -112,7 +112,22 @@ app.get("/", (event) => new Response("Hello, world!", { headers: { "x-powered-by
+ ```
+ 
+ > [!IMPORTANT]
+-> When sending a `Response`, any [prepared headers](#preparing-response) that set before, will be merged as default headers. `event.res.{status,statusText}` will be ignored. For performance reasons, it is best to only set headers only from final `Response`.
++> When sending a `Response`, any [prepared headers](#preparing-response) set before replace the `Response`'s own headers of the same name. `Set-Cookie`, `Server-Timing` and `Vary` are lists, so prepared values are appended to the `Response`'s own instead. `event.res.{status,statusText}` will be ignored. For performance reasons, it is best to only set headers only from final `Response`.
++>
++> This also applies to `Cache-Control`: a prepared `public` replaces a `Response`'s own `private` or `no-store`. To prepare a header only as a default, set it after `next()` when neither the returned response nor the handler set one:
++>
++> ```js
++> import { HTTPResponse } from "h3";
++>
++> app.use(async (event, next) => {
++>   const res = await next();
++>   const own = res instanceof Response || res instanceof HTTPResponse ? res.headers : undefined;
++>   if (!own?.has("cache-control") && !event.res.headers.has("cache-control")) {
++>     event.res.headers.set("cache-control", "public, max-age=3600");
++>   }
++>   return res;
++> });
++> ```
+ >
+ > If the returned `Response` has an error status (`>= 400`), prepared headers are discarded — same as for a thrown error — and only `event.res.errHeaders` are merged. Success and redirect responses (`< 400`) receive all prepared headers, so `setCookie()` before returning a `302` works as expected.
+ 
+```
+
+**File**: `docs/1.guide/1.basics/6.error.md` (modified, +2/-0)
+```diff
+@@ -71,6 +71,8 @@ This will end the request with `400 - Bad Request` status code and the following
+ > ```
+ >
+ > When an error is thrown, any [prepared headers](/guide/basics/response#preparing-response) set via `event.res.headers` are **not** included in the error response. As a last resort for headers that need to be set implicitly before the error is known (e.g., CORS headers), you can use `event.res.errHeaders`. Built-in utilities like `handleCors` automatically set both.
++>
++> `event.res.errHeaders` are merged into the error's own headers the same way [prepared headers merge into a returned `Response`](/guide/basics/response#response): an `errHeaders` value replaces the `HTTPError`'s own header of the same name, and `Set-Cookie`, `Server-Timing` and `Vary` are appended.
+ 
+ > [!IMPORTANT]
+ > Error `statusText` should be short (max 512 to 1024 characters) and only include tab, spaces or visible ASCII characters and extended characters (byte value 128–255). Prefer `message` in JSON body for extended message.
+```
+
+**File**: `src/response.ts` (modified, +8/-17)
+```diff
+@@ -1,6 +1,7 @@
+ import { FastResponse } from "srvx";
+ import { HTTPError } from "./error.ts";
+ import { isJSONSerializable } from "./utils/internal/object.ts";
++import { mergeStagedHeaders } from "./utils/internal/staged-headers.ts";
+ import { sanitizeStatusCode, sanitizeStatusMessage } from "./utils/sanitize.ts";
+ 
+ import type { H3Config } from "./types/h3.ts";
+@@ -207,7 +208,7 @@ function prepareResponse(
+       statusText: rawStatusText === undefined ? undefined : sanitizeStatusMessage(rawStatusText),
+       headers:
+         res.headers && preparedHeaders
+-          ? mergeHeaders(res.headers, preparedHeaders)
++          ? mergeStagedHeaders(new Headers(res.headers), preparedHeaders)
+           : res.headers || preparedHeaders,
+     });
+   }
+@@ -231,7 +232,7 @@ function prepareResponse(
+     // appended rather than set, one request's session cookie would then be re-emitted to
+     // every later client receiving that same object. Build a new response instead.
+     const stripBody = !!nullBody(event.req.method, val.status);
+-    const headers = mergeHeaders(val.headers, preparedHeaders);
++    const headers = mergeStagedHeaders(new Headers(val.headers), preparedHeaders);
+     // srvx's Node `FastResponse` copies itself without reading `.body`, which would build the
+     // native `Response` (chunked instead of `content-length`, and a locked stream on reuse).
+     return (
+@@ -259,19 +260,6 @@ function prepareResponse(
+     : val;
+ }
+ 
+-// `Set-Cookie`, `Server-Timing` and `Vary` are lists: keep the response's own entries and
+-// append the staged ones.
+-function mergeHeaders(base: HeadersInit, overrides: Headers, target = new Headers(base)): Headers {
+-  for (const [name, value] of overrides) {
+-    if (name === "set-cookie" || name === "server-timing" || name === "vary") {
+-      target.append(name, value);
+-    } else {
+-      target.set(name, value);
+-    }
+-  }
+-  return target;
+-}
+-
+ const frozen =
+   (name: string) =>
+   (...args: any[]) => {
+@@ -377,9 +365,12 @@ function nullBody(method: string, status: number | undefined): boolean | 0 | und
+ }
+ 
+ function errorResponse(error: HTTPError, debug?: boolean, errHeaders?: Headers): Response {
+-  let headers = error.headers ? mergeHeaders(jsonHeaders, error.headers) : new Headers(jsonHeaders);
++  const headers = new Headers(jsonHeaders);
++  if (error.headers) {
++    mergeStagedHeaders(headers, error.headers);
++  }
+   if (errHeaders) {
+-    headers = mergeHeaders(headers, errHeaders);
++    mergeStagedHeaders(headers, errHeaders);
+   }
+   return new FastResponse(
+     JSON.stringify(
+```
+
+**File**: `src/rules/cache.ts` (modified, +9/-25)
+```diff
+@@ -2,6 +2,8 @@ import { defineHandler } from "../handler.ts";
+ import { HTTPError } from "../error.ts";
+ import { HTTPResponse, toResponse } from "../response.ts";
+ import { handleCacheHeaders, withCacheIsolation } from "../utils/cache.ts";
++import { isPrivateCacheControl } from "../utils/internal/cache-control.ts";
++import { varyNames } from "../utils/internal/vary.ts";
+ import type { H3Event } from "../event.ts";
+ import type { EventHandler } from "../types/handler.ts";
+ import type { ServerRequest } from "srvx";
+@@ -53,18 +55,6 @@ function getSetCookies(headers: Headers): string[] {
+   return value === null ? [] : [value];
+ }
+ 
+-// Matches the `origin` entry of a comma-separated `Vary` list.
+-const RE_VARY_ORIGIN = /(?:^|,)\s*origin\s*(?:,|$)/i;
+-
+-/** Drop `origin` from a `Vary` list, returning `undefined` for an empty rest. */
+-function withoutVaryOrigin(vary: string): string | undefined {
+-  const rest = vary
+-    .split(",")
+-    .map((name) => name.trim())
+-    .filter((name) => name && name.toLowerCase() !== "origin");
+-  return rest.length > 0 ? rest.join(", ") : undefined;
+-}
+-
+ /**
+  * Keep request-specific CORS and `Set-Cookie` headers out of shared entries
+  * while preserving them on the cache-miss response.
+@@ -95,8 +85,9 @@ function moveVolatileHeaders(res: Response, event: H3Event): Response {
+   // Only the `cors` rule's own `Vary: Origin` is dropped — a handler that
+   // declares one keeps it, and ocache then declines to store its response.
+   const vary = event.context.routeRules?.cors ? res.headers.get("vary") : null;
+-  const dropVaryOrigin = vary !== null && RE_VARY_ORIGIN.test(vary);
+-  const varyRest = dropVaryOrigin ? withoutVaryOrigin(vary) : undefined;
++  const varyAll = varyNames(vary);
++  const varyRest = varyAll.filter((name) => name.toLowerCase() !== "origin");
++  const dropVaryOrigin = varyRest.length < varyAll.length;
+   if (moved.length === 0 && cookies.length === 0 && !dropVaryOrigin) {
+     return res;
+   }
+@@ -108,10 +99,10 @@ function moveVolatileHeaders(res: Response, event: H3Event): Response {
+       headers.delete("set-cookie");
      }
+     if (dropVaryOrigin) {
+-      if (varyRest === undefined) {
+-        headers.delete("vary");
++      if (varyRest.length > 0) {
++        headers.set("vary", varyRest.join(", "));
+       } else {
+-        headers.set("vary", varyRest);
++        headers.delete("vary");
+       }
+     }
+   };
+@@ -128,11 +119,6 @@ function moveVolatileHeaders(res: Response, event: H3Event): Response {
+   for (const cookie of cookies) {
+     event.res.headers.append("set-cookie", cookie);
+   }
+-  if (dropVaryOrigin) {
+-    // `toResponse` above consumed the staged headers, so the miss response only
+-    // keeps what is staged again here — the full `Vary` the client should see.
+-    event.res.headers.set("vary", vary);
+-  }
+   return res;
+ }
+ 
+@@ -202,8 +188,6 @@ const savedHeaders = /* @__PURE__ */ new WeakMap<H3Event, HeaderValues>();
+ 
+ const servedCacheControl = /* @__PURE__ */ new WeakMap<H3Event, string>();
+ 
+-const RE_PRIVATE = /(?:^|,)\s*(?:private|no-store)(?:\s*=|\s*,|\s*$)/i;
+-
+ /** Preserve `private`/`no-store` and explicit opt-out from cache-control synthesis. */
+ function withPreservedCacheControl(
+   event: H3Event,
+@@ -214,7 +198,7 @@ function withPreservedCacheControl(
+   sendCacheControl: boolean,
+ ): boolean {
+   const existing = servedCacheControl.get(event) ?? event.res.headers.get("cache-control");
+-  const preserve = !sendCacheControl || (existing !== null && RE_PRIVATE.test(existing));
++  const preserve = !sendCacheControl || (existing !== null && isPrivateCacheControl(existing));
+   const matched = handleCacheHeaders(event, conditions);
+   if (preserve) {
+     if (existing) {
+```
+
+**File**: `src/utils/cache.ts` (modified, +4/-11)
+```diff
+@@ -1,5 +1,6 @@
+ import type { H3Event } from "../event.ts";
+ import { isCacheMatch } from "./internal/cache.ts";
++import { isPrivateCacheControl, isPublicCacheControl } from "./internal/cache-control.ts";
+ import {
+   detachStagedHeaders,
+   getStagedHeader,
+@@ -21,14 +22,6 @@ export interface CacheConditions {
+   ifModifiedSince?: string;
+ }
+ 
+-// Match a whole comma-separated Cache-Control directive (optionally with an
+-// `=value`), anchored to the start of an entry or a comma so we don't match a
+-// substring like `x-private` or a quoted value such as `no-cache="private"`.
+-// Entries may bundle multiple directives (e.g. "max-age=60, private"), which is
+-// why anchoring only to `^` would miss them.
+-const RE_PRIVATE = /(?:^|,)\s*(?:private|no-store)(?:\s*=|\s*,|\s*$)/i;
+-const RE_PUBLIC = /(?:^|,)\s*public(?:\s*=|\s*,|\s*$)/i;
+-
+ /**
+  * Check request caching headers (`If-None-Match`, `If-Modified-Since`) and add caching headers (Last-Modified, ETag, Cache-Control).
+  *
+@@ -43,12 +36,12 @@ export function handleCacheHeaders(event: H3Event, opts: CacheConditions): boole
+ 
+   // A response is private when the caller opts into `private` or `no-store`;
+   // shared-cache directives (`public`, `s-maxage`) must not be added for it.
+-  const isPrivate = RE_PRIVATE.test(joined);
++  const isPrivate = isPrivateCacheControl(joined);
+ 
+   // Default to `public` for shared caches, but never alongside an explicit
+   // visibility directive — that would produce contradictory pairs like
+   // `public, private` for authenticated/personalized responses.
+-  if (!isPrivate && !RE_PUBLIC.test(joined)) {
++  if (!isPrivate && !isPublicCacheControl(joined)) {
+     cacheControls.unshift("public");
    }
  
-   return ids;
- }
+@@ -129,7 +122,7 @@ export function withCacheIsolation<T extends (event: H3Event) => unknown>(
+   async function _handlerWithCacheIsolation(event: H3Event) {
+     const cacheControl = getStagedHeader(event, "cache-control");
+     const privateCacheControl =
+-      cacheControl !== null && RE_PRIVATE.test(cacheControl) ? cacheControl : undefined;
++      cacheControl !== null && isPrivateCacheControl(cacheControl) ? cacheControl : undefined;
+     const staged = detachStagedHeaders(event);
+     let res: unknown;
+     try {
+```
+
+**File**: `src/utils/internal/cache-control.ts` (added, +22/-0)
+```diff
+@@ -0,0 +1,22 @@
++const RE_PRIVATE = /(?:^|,)\s*(?:private|no-store)\s*(?:[=,]|$)/i;
++const RE_PUBLIC = /(?:^|,)\s*public\s*(?:[=,]|$)/i;
 +
 +/**
-+ * Resolve an `indexNames` entry against the request path `id`.
-+ *
-+ * Entries starting with `.` are extension fallbacks appended as-is (`/about` → `/about.html`).
-+ * Other entries are index files joined on a single `/`, with leading slashes optional
-+ * (`/` → `/index.html`, `/docs` → `/docs/index.html`).
++ * Whether a `Cache-Control` value keeps shared caches from storing the response:
++ * `private` lets only a private cache (a browser) store it, `no-store` lets none.
 + */
-+function withIndexName(id: string, name: string): string {
-+  if (!name || name[0] === ".") {
-+    return id + name;
-+  }
-+  const file = name.replace(/^\/+/, "");
-+  return !file ? id : id === "/" ? `/${file}` : `${id}/${file}`;
++export function isPrivateCacheControl(value: string): boolean {
++  return RE_PRIVATE.test(withoutQuotedStrings(value));
++}
++
++/** Whether a `Cache-Control` value holds the `public` directive. */
++export function isPublicCacheControl(value: string): boolean {
++  return RE_PUBLIC.test(withoutQuotedStrings(value));
++}
++
++function withoutQuotedStrings(value: string): string {
++  // Drop quoted arguments (RFC 9110 §5.6.4), so a comma inside one doesn't start a directive.
++  // Quoted-pairs go first, which leaves every remaining quote a delimiter. An unclosed quote
++  // runs to the end of the value, as a strict recipient reads it.
++  return value.replace(/\\./gs, "").replace(/"[^"]*"?/g, "");
 +}
 ```
 
-**File**: `test/static.test.ts` (modified, +81/-0)
+**File**: `src/utils/internal/staged-headers.ts` (modified, +28/-44)
 ```diff
-@@ -676,3 +676,84 @@ describe("serve static (malformed url)", () => {
-     expect(servedId).not.toMatch(/(^|[\\/])\.\.([\\/]|$)/); // no bare `..` segment
-   });
- });
+@@ -1,5 +1,26 @@
+ import { kEventRes, kEventResHeaders } from "../../event.ts";
+ import type { H3Event } from "../../event.ts";
++import { varyNames } from "./vary.ts";
 +
-+describeMatrix("serve static index resolution", (t, { it, expect }) => {
-+  const assets: Record<string, string> = {
-+    "/index.html": "root-index",
-+    "/about.html": "about-page",
-+    "/docs/index.html": "docs-index",
-+  };
-+
-+  const createOptions = (indexNames?: string[]): ServeStaticOptions => ({
-+    getContents: (id) => assets[id] ?? null,
-+    getMeta: (id) => (assets[id] ? { size: assets[id].length } : undefined),
-+    indexNames,
++/**
++ * Merge staged headers into a response's own headers, in place. `Set-Cookie`, `Server-Timing`
++ * and `Vary` are lists: the staged entries are appended to the response's own. Any other staged
++ * header replaces the response's own.
++ *
++ * The merge is deliberately header-agnostic: it can't tell whether a staged value was meant as
++ * a default or as an override, only the code that staged it can (it can inspect the returned
++ * value after `next()`, as the `headers` and `cache` rules do).
++ */
++export function mergeStagedHeaders(target: Headers, staged: Headers): Headers {
++  for (const [name, value] of staged) {
++    if (name === "set-cookie" || name === "server-timing" || name === "vary") {
++      target.append(name, value);
++    } else {
++      target.set(name, value);
++    }
++  }
++  return target;
++}
+ 
+ /** Read a header staged on `event.res` without creating the response. */
+ export function getStagedHeader(event: H3Event, name: string): string | null {
+@@ -41,10 +62,7 @@ export function detachStagedHeaders(event: H3Event): Headers | undefined {
+     // are detached with it. Any other name may select what the handler renders
+     // (e.g. middleware reading `accept-language` into the context), so the
+     // cache must see it and refuse to store an entry it isn't keyed on.
+-    const names = vary
+-      .split(",")
+-      .map((name) => name.trim())
+-      .filter(Boolean);
++    const names = varyNames(vary);
+     const rest = names.filter((name) => name.toLowerCase() !== "origin");
+     if (rest.length > 0) {
+       kept.set("vary", rest.join(", "));
+@@ -69,50 +87,16 @@ export function withStagedHeaders(res: Response, staged: Headers): Response {
+   if (res.status >= 400) {
+     return res;
+   }
+-  const headers = new Headers(res.headers);
+-  mergeStagedHeaders(headers, staged);
+-  return new Response(res.body, { status: res.status, statusText: res.statusText, headers });
++  return new Response(res.body, {
++    status: res.status,
++    statusText: res.statusText,
++    headers: mergeStagedHeaders(new Headers(res.headers), staged),
 +  });
-+
-+  it("serves root index.html without double slashes", async () => {
-+    t.app.all("/**", (event) => serveStatic(event, createOptions(["/index.html"])));
-+    const res = await t.fetch("/");
-+    expect(res.status).toBe(200);
-+    expect(await res.text()).toBe("root-index");
-+  });
-+
-+  it("serves subdirectory index.html with leading slash indexName", async () => {
-+    t.app.all("/**", (event) => serveStatic(event, createOptions(["/index.html"])));
-+    const res = await t.fetch("/docs");
-+    expect(res.status).toBe(200);
-+    expect(await res.text()).toBe("docs-index");
-+
-+    const resSlash = await t.fetch("/docs/");
-+    expect(resSlash.status).toBe(200);
-+    expect(await resSlash.text()).toBe("docs-index");
-+  });
-+
-+  it("supports extension fallback with indexNames", async () => {
-+    t.app.all("/**", (event) => serveStatic(event, createOptions([".html", "/index.html"])));
-+    const res = await t.fetch("/about");
-+    expect(res.status).toBe(200);
-+    expect(await res.text()).toBe("about-page");
-+  });
-+
-+  it("serves index.html when relative indexNames entries lack leading slashes", async () => {
-+    t.app.all("/**", (event) => serveStatic(event, createOptions(["index.html"])));
-+    const rootRes = await t.fetch("/");
-+    expect(rootRes.status).toBe(200);
-+    expect(await rootRes.text()).toBe("root-index");
-+
-+    const docsRes = await t.fetch("/docs");
-+    expect(docsRes.status).toBe(200);
-+    expect(await docsRes.text()).toBe("docs-index");
-+
-+    const docsSlashRes = await t.fetch("/docs/");
-+    expect(docsSlashRes.status).toBe(200);
-+    expect(await docsSlashRes.text()).toBe("docs-index");
-+  });
-+
-+  it("does not add a double slash when joining indexNames", async () => {
-+    const options = createOptions(["/index.html", "index.html", "//index.html"]);
-+    const getMeta = vi.fn(options.getMeta);
-+    t.app.all("/**", (event) => serveStatic(event, { ...options, getMeta }));
-+    await t.fetch("/");
-+    await t.fetch("/missing/");
-+    const ids = getMeta.mock.calls.map(([id]) => id);
-+    expect(ids).toContain("/index.html");
-+    expect(ids).toContain("/missing/index.html");
-+    expect(ids.filter((id) => id.includes("//"))).toEqual([]);
-+  });
-+
-+  it("normalizes multiple leading slashes in indexNames entries", async () => {
-+    t.app.all("/**", (event) => serveStatic(event, createOptions(["//index.html"])));
-+    const rootRes = await t.fetch("/");
-+    expect(rootRes.status).toBe(200);
-+    expect(await rootRes.text()).toBe("root-index");
-+
-+    const docsRes = await t.fetch("/docs");
-+    expect(docsRes.status).toBe(200);
-+    expect(await docsRes.text()).toBe("docs-index");
-+
-+    const docsSlashRes = await t.fetch("/docs/");
-+    expect(docsSlashRes.status).toBe(200);
-+    expect(await docsSlashRes.text()).toBe("docs-index");
-+  });
-+});
+ }
+ 
+ /** Put detached headers back under whatever was staged since, for h3 to render. */
+ export function reattachStagedHeaders(event: H3Event, staged: Headers): void {
+   const res = event.res;
+   const after = res[kEventResHeaders];
+-  if (after) {
+-    mergeStagedHeaders(staged, after);
+-  }
+-  res[kEventResHeaders] = staged;
+-}
+-
+-/**
+- * Merge `source` into `target` the way h3 merges staged headers into a
+- * response, except that `Vary` lists are joined: the entry's own `Vary`
+- * declares its cache key and must not be replaced by a staged one.
+- */
+-function mergeStagedHeaders(target: Headers, source: Headers): void {
+-  for (const [name, value] of source) {
+-    if (name === "set-cookie") {
+-      target.append(name, value);
+-    } else if (name === "vary" && target.has("vary")) {
+-      appendVary(target, value);
+-    } else {
+-      target.set(name, value);
+-    }
+-  }
+-}
+-
+-function appendVary(headers: Headers, value: string): void {
+-  const names = headers
+-    .get("vary")!
+-    .split(",")
+-    .map((name) => name.trim());
+-  const known = new Set(names.map((name) => name.toLowerCase()));
+-  for (const name of value.split(",")) {
+-    const trimmed = name.trim();
+-    if (trimmed && !known.has(trimmed.toLowerCase())) {
+-      known.add(trimmed.toLowerCase());
+-      names.push(trimmed);
+-    }
+-  }
+-  headers.set("vary", names.filter(Boolean).join(", "));
++  res[kEventResHeaders] = after ? mergeStagedHeaders(staged, after) : staged;
+ }
+```
+
+**File**: `src/utils/internal/vary.ts` (added, +7/-0)
+```diff
+@@ -0,0 +1,7 @@
++/** Field names listed in a `Vary` value, as written. */
++export function varyNames(vary: string | null): string[] {
++  return (vary || "")
++    .split(",")
++    .map((name) => name.trim())
++    .filter(Boolean);
++}
 ```
 
 ---
 
-### Incident Patch 3: `3a7ed0e7` (2026-11-10)
-**Commit Message**: fix(response): absorb rejected `iterator.return()` when `iterable` is cancelled
+### Incident Patch 3: `e3eed7e9` (2026-12-10)
+**Commit Message**: fix(handler): don't share a pending lazy handler load between requests (#1705)
 
-Resolves #1645
+* fix(handler): don't share a pending lazy handler load between requests
 
-**File**: `src/utils/response.ts` (modified, +5/-1)
+defineLazyEventHandler kept the first request's load promise and gave it
+to every later request. If that promise never settled (a cancelled
+request on Cloudflare Workers) or rejected, the route stayed broken
+until the process or isolate restarted.
+
+Cache only the resolved handler. Until then each request calls the
+loader itself.
+
+Closes #1661
+
+* docs(handler): describe when a lazy handler's loader can run again
+
+* fix(handler): share the pending lazy load and retry once when it fails
+
+Concurrent first requests share one load again, so the loader still runs only once. A failed load is not cached: the next request loads again, and calls that joined someone else's pending load retry once with their own load when it fails (on Cloudflare Workers, a load started by a request that was cancelled rejects in every other request awaiting it). Once resolved, the handler is called directly.
+
+---------
+
+Co-authored-by: Pooya Parsa <[REDACTED_EMAIL]>
+
+**File**: `docs/1.guide/1.basics/4.handler.md` (modified, +1/-1)
 ```diff
-@@ -253,7 +253,11 @@ export async function iterable<Value = unknown, Return = unknown>(
-       },
-       cancel() {
-         cancelled = true;
--        iterator.return?.();
-+        // Nobody awaits a cancelled body (e.g. client disconnect), so a failing cleanup
-+        // (sync throw or rejected `return()`) must not surface as an unhandled rejection.
-+        try {
-+          Promise.resolve(iterator.return?.()).catch(() => {});
-+        } catch {}
-       },
-     }),
-   );
+@@ -83,7 +83,7 @@ console.log(response, await response.text());
+ 
+ ## Lazy Handlers
+ 
+-You can define lazy event handlers using `defineLazyEventHandler`. This allow you to define some one-time logic that will be executed only once when the first request matching the route is received.
++You can define lazy event handlers using `defineLazyEventHandler`. This allows you to define some one-time logic that will be executed only once when the first request matching the route is received. If the loader throws or rejects, the failure is not cached and the next request tries again.
+ 
+ A lazy event handler must return an event handler.
+ 
 ```
 
-**File**: `test/iterable.test.ts` (modified, +34/-0)
+**File**: `src/handler.ts` (modified, +27/-7)
 ```diff
-@@ -96,6 +96,40 @@ describeMatrix("iterable", (t, { it, expect, describe }) => {
-       expect(serialized).toEqual(["a"]);
-     });
- 
-+    it("absorbs a rejected iterator cleanup when the response is cancelled", async () => {
-+      const unhandled: unknown[] = [];
-+      const onUnhandled = (reason: unknown) => unhandled.push(reason);
-+      process.on("unhandledRejection", onUnhandled);
-+      try {
-+        let cleanedUp = false;
-+        t.app.use(() =>
-+          iterable(async function* () {
-+            try {
-+              for (;;) {
-+                yield "a";
-+                await new Promise((resolve) => setTimeout(resolve, 5));
-+              }
-+            } finally {
-+              cleanedUp = true;
-+              // oxlint-disable-next-line no-unsafe-finally
-+              throw new Error("cleanup failed");
-+            }
-+          }),
-+        );
-+        const controller = new AbortController();
-+        const result = await t.fetch("/", { signal: controller.signal });
-+        const reader = result.body!.getReader();
-+        await reader.read();
-+        controller.abort();
-+        reader.cancel().catch(() => {});
-+        await vi.waitFor(() => expect(cleanedUp).toBe(true));
-+        await new Promise((resolve) => setTimeout(resolve, 10));
-+        expect(unhandled).toEqual([]);
-+      } finally {
-+        process.off("unhandledRejection", onUnhandled);
+@@ -153,16 +153,36 @@ export function defineLazyEventHandler<_RequestT extends EventHandlerRequest = E
+ ): EventHandlerWithFetch<ResolvedRequest<_RequestT>> {
+   let handler: EventHandler | undefined;
+   let promise: Promise<EventHandler> | undefined;
++  const load = () =>
++    (promise = Promise.resolve(loader()).then(function resolveLazyHandler(r: any) {
++      const resolved = toEventHandler(r) || toEventHandler(r.default);
++      if (typeof resolved !== "function") {
++        throw new TypeError("Invalid lazy handler", { cause: { resolved: r } });
 +      }
++      return (handler = resolved);
++    }));
++  // A failed load is never cached. Calls that joined someone else's pending load
++  // retry once with their own: on Cloudflare Workers, a load started by a
++  // request that was cancelled rejects in every other request awaiting it.
++  const run = (p: Promise<EventHandler>, event: H3Event, retry: boolean): Promise<unknown> =>
++    p.then(
++      (h) => h(event),
++      (error) => {
++        if (promise === p) {
++          promise = undefined;
++        }
++        if (!retry) {
++          throw error;
++        }
++        return run(promise || load(), event, false);
++      },
++    );
+   return defineHandler(function lazyHandler(event) {
+     return handler
+       ? handler(event)
+-      : (promise ??= Promise.resolve(loader()).then(function resolveLazyHandler(r: any) {
+-          handler = toEventHandler(r) || toEventHandler(r.default);
+-          if (typeof handler !== "function") {
+-            throw new TypeError("Invalid lazy handler", { cause: { resolved: r } });
+-          }
+-          return handler;
+-        })).then((r) => r(event));
++      : promise
++        ? run(promise, event, true)
++        : run(load(), event, false);
+   });
+ }
+ 
+```
+
+**File**: `test/handler.test.ts` (modified, +87/-0)
+```diff
+@@ -122,6 +122,93 @@ describe("handler.ts", () => {
+       await expect(promise).rejects.toThrowError("Invalid lazy handler");
+       await expect(promise).rejects.toMatchObject({ cause: { resolved: mod } });
+     });
++
++    it("should share a pending load between concurrent calls", async () => {
++      const lazyHandler = vi.fn(async (_: H3Event) => "lazy");
++      const load = vi.fn(async () => lazyHandler);
++      const lazyEventHandler = defineLazyEventHandler(load);
++
++      const results = await Promise.all([
++        lazyEventHandler({} as H3Event),
++        lazyEventHandler({} as H3Event),
++        lazyEventHandler({} as H3Event),
++      ]);
++
++      expect(results).toEqual(["lazy", "lazy", "lazy"]);
++      expect(load).toHaveBeenCalledTimes(1);
++      expect(lazyHandler).toHaveBeenCalledTimes(3);
 +    });
 +
-     describe("iterable support", () => {
-       const cases: [string, () => unknown][] = [
-         ["Array", () => ["the-value"]],
++    it("should load again in calls that joined a failed shared load", async () => {
++      // e.g. on Cloudflare Workers, a load started by a request that was cancelled
++      // rejects in every other request awaiting it
++      const lazyHandler = vi.fn(async (_: H3Event) => "lazy");
++      const load = vi
++        .fn<() => Promise<typeof lazyHandler>>()
++        .mockRejectedValueOnce(new Error("load failed"))
++        .mockResolvedValue(lazyHandler);
++      const lazyEventHandler = defineLazyEventHandler(load);
++
++      const first = lazyEventHandler({} as H3Event);
++      const second = lazyEventHandler({} as H3Event);
++      const third = lazyEventHandler({} as H3Event);
++
++      await expect(first).rejects.toThrowError("load failed");
++      expect(await second).toBe("lazy");
++      expect(await third).toBe("lazy");
++      // the joiners share a single retry
++      expect(load).toHaveBeenCalledTimes(2);
++    });
++
++    it("should retry a failed shared load only once per call", async () => {
++      const load = vi
++        .fn<() => Promise<never>>()
++        .mockRejectedValueOnce(new Error("first load failed"))
++        .mockRejectedValue(new Error("retry failed"));
++      const lazyEventHandler = defineLazyEventHandler(load);
++
++      const first = lazyEventHandler({} as H3Event);
++      const second = lazyEventHandler({} as H3Event);
++
++      await expect(first).rejects.toThrowError("first load failed");
++      await expect(second).rejects.toThrowError("retry failed");
++      expect(load).toHaveBeenCalledTimes(2);
++    });
++
++    it("should load again after a failed load", async () => {
++      const lazyHandler = vi.fn(async (_: H3Event) => "lazy");
++      const load = vi
++        .fn<() => Promise<typeof lazyHandler>>()
++        .mockRejectedValueOnce(new Error("load failed"))
++        .mockResolvedValue(lazyHandler);
++      const lazyEventHandler = defineLazyEventHandler(load);
++
++      await expect(lazyEventHandler({} as H3Event)).rejects.toThrowError("load failed");
++      expect(await lazyEventHandler({} as H3Event)).toBe("lazy");
++    });
++
++    it("should not call the loader again once it resolved", async () => {
++      const lazyHandler = vi.fn(async (_: H3Event) => "lazy");
++      const load = vi.fn(() => Promise.resolve(lazyHandler));
++      const lazyEventHandler = defineLazyEventHandler(load);
++
++      await lazyEventHandler({} as H3Event);
++      await lazyEventHandler({} as H3Event);
++
++      expect(load).toHaveBeenCalledTimes(1);
++      expect(lazyHandler).toHaveBeenCalledTimes(2);
++    });
++
++    it("should call the resolved handler directly", async () => {
++      const lazyHandler = vi.fn((_: H3Event) => "lazy");
++      const load = vi.fn(async () => lazyHandler);
++      const lazyEventHandler = defineLazyEventHandler(load);
++
++      expect(await lazyEventHandler({} as H3Event)).toBe("lazy");
++      // no promise hop once loaded: a sync handler's value is returned as is
++      expect(lazyEventHandler({} as H3Event)).toBe("lazy");
++      expect(load).toHaveBeenCalledTimes(1);
++    });
+   });
+ 
+   describe("defineValidatedHandler", () => {
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #1649** (closed): fix(response): preserve Vary when merging headers (@obaseyi2)
-- **PR #1646** (closed): fix(static): evaluate `If-Match` and `If-Unmodified-Since` preconditions (@Ishkirat-Singh)
-- **PR #1644** (closed): fix(response): merge Vary when combining prepared headers (@junaidkhan80121)
-- **PR #1643** (2026-11-10): fix(proxy): preserve content-length for unencoded responses (@caiquecastro)
-- **PR #1641** (closed): fix(static): evaluate If-Match and If-Unmodified-Since preconditions (@abdul-karim-mia)
-- **PR #1640** (closed): test(proxy): unit-cover x-forwarded, location rewrite and header merge helpers (@pengzh1)
+- **PR #1727** (2026-12-15): perf(cookie): cache parsed cookies per event (@jaimecab)
+- **PR #1726** (2026-12-15): fix(cache): ignore `If-Modified-Since` that is not a valid HTTP-date (@santoshtanugula)
+- **PR #1725** (2026-12-15): fix: share one staged-header merge (@sandros94)
+- **PR #1724** (closed): perf(cookie): cache parsed cookies per event (@pingshengyanyuren-a11y)
+- **PR #1722** (2026-12-11): perf(node): avoid `FastResponse` materialization when merging staged headers (@pi0x)
+- **PR #1721** (2026-12-11): types: drop redundant type assertions and annotations (@DamianGlowala)
 
 ---
 
@@ -2191,32 +2509,34 @@ Resolves #1645
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. proxy): preserve content-length for unencoded responses (#1643)
+## X. response): render 404 without constructing HTTPError
 
 **RULE**:
-When implementing operations in `src/utils/internal/proxy.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in h3js/h3. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/response.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in h3js/h3. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `fb2a9943`: proxy): preserve content-length for unencoded responses (#1643). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `542eb7ba`: response): render 404 without constructing HTTPError. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/utils/internal/proxy.ts`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/response.ts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
- * Hop-by-hop response headers and the encoding header normalized by fetch.
- * Content-Length is handled separately because decoded bodies need a new length.
+    const body = {
+    };
+    val =
+      config.debug || config.onError
+        ? new HTTPError(body)
+        : new FastResponse(JSON.stringify(body), { status: 404, headers: jsonHeaders });
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
-// Anti-pattern to NEVER write (induced failure mode):
- * Hop-by-hop response headers (plus length/encoding headers that fetch has
- * already normalized) that must be stripped from the upstream response instead
- * of being relayed to the client.
-  "content-length",
+// Induced defect failure mode:
+    val = new HTTPError({
+    });
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `fb2a9943` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `542eb7ba` are properly handled with clean fallback behavior.

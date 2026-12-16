@@ -2033,10 +2033,10 @@
     "repository": "h3js/h3",
     "platform": "github",
     "sourceUrl": "https://github.com/unjs/h3",
-    "sourceVersion": "2f29b875",
+    "sourceVersion": "98e6de0d",
     "license": "MIT",
-    "contentHash": "f4a9760cb0d81fe432bc89d3dc9cb2e2643acab99b29e3b9ba3e74a12867ba7e",
-    "lastHarvestedAt": "2026-11-13T00:31:09.630Z",
+    "contentHash": "33f9d35fa72645fd33596d6e88e4696050852867656c94ef3f1873bb88bc4f8d",
+    "lastHarvestedAt": "2026-12-16T04:16:09.799Z",
     "learningId": "learn-github-h3js-h3"
   },
   "unjs-ufo": {
@@ -12033,10 +12033,10 @@
     "repository": "a2ui-project/a2ui",
     "platform": "github",
     "sourceUrl": "https://github.com/a2ui-project/a2ui",
-    "sourceVersion": "5086aa38",
+    "sourceVersion": "9b695fb3",
     "license": "Apache-2.0",
-    "contentHash": "8f5c683ea1d2a2ceb173ea0b89d9051429849f707706aaa4669c963a1ed74364",
-    "lastHarvestedAt": "2026-12-09T05:40:35.535Z",
+    "contentHash": "096c03a2f31fcbd20d94d4e43632aba2ec339a0b4d2a4813b9dff5b7db892fd6",
+    "lastHarvestedAt": "2026-12-16T04:16:11.061Z",
     "learningId": "learn-github-a2ui-project-a2ui"
   },
   "milind-soni-openmausbot": {
@@ -12973,10 +12973,10 @@
     "repository": "xevrion/hatchzip",
     "platform": "github",
     "sourceUrl": "https://github.com/xevrion/hatchzip",
-    "sourceVersion": "7058d76c",
+    "sourceVersion": "a4ed382d",
     "license": "Apache-2.0",
-    "contentHash": "a080335a64ef33ae61c793091bb1c6a40ff2fad6c5bdfc6c7404a0b1625a6e53",
-    "lastHarvestedAt": "2026-12-14T15:49:18.467Z",
+    "contentHash": "b64f4a22232403233fd183ae5b29d7a0839701d211e4c6fbb397341bab7e8e85",
+    "lastHarvestedAt": "2026-12-16T04:16:14.978Z",
     "learningId": "learn-github-xevrion-hatchzip"
   },
   "hf-thejagstudio-tessera-small": {
