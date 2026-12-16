@@ -5223,10 +5223,10 @@
     "repository": "StarRocks/starrocks",
     "platform": "github",
     "sourceUrl": "https://github.com/StarRocks/starrocks",
-    "sourceVersion": "9cd3baea",
+    "sourceVersion": "39cf8de7",
     "license": "Apache-2.0",
-    "contentHash": "adc636bb5f68bc46a33dba836720cca833115d087b9d712a13a8bb918c4a7599",
-    "lastHarvestedAt": "2026-12-15T15:20:54.805Z",
+    "contentHash": "af749fc692063da627df94cc7263c94dc9e3bc11a2d0d1c9638687da291753a6",
+    "lastHarvestedAt": "2026-12-16T21:22:28.406Z",
     "learningId": "learn-github-starrocks-starrocks"
   },
   "lobehub-lobe-ui": {
@@ -11725,8 +11725,8 @@
     "sourceUrl": "https://huggingface.co/xiaomi-research/Xiaomi-OCR-0",
     "sourceVersion": "hf-xiaomi-research-xiaomi-ocr-0",
     "license": "Open-Source",
-    "contentHash": "397e246b1ad609a24f0fa176dfad0d05e7da81f84d7166f0e722d661421e4d62",
-    "lastHarvestedAt": "2026-12-08T17:29:16.974Z",
+    "contentHash": "59ca609a7497b70ec0f48f8a2d1f788034f5c7008ecfd39d9592609fb59a4bb1",
+    "lastHarvestedAt": "2026-12-16T21:22:04.165Z",
     "learningId": "learn-huggingface-xiaomi-research-xiaomi-ocr-0"
   },
   "hf-liquidai-d1-2b": {

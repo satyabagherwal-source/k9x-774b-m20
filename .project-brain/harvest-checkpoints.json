@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-16T21:12:01.968Z",
+  "last_updated": "2026-12-16T21:22:28.414Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -7956,14 +7956,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-starrocks-starrocks",
-      "content_hash": "adc636bb5f68bc46a33dba836720cca833115d087b9d712a13a8bb918c4a7599",
-      "verified_at": "2026-12-15T15:20:54.817Z",
+      "content_hash": "af749fc692063da627df94cc7263c94dc9e3bc11a2d0d1c9638687da291753a6",
+      "verified_at": "2026-12-16T21:22:28.414Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-15T15:20:54.817Z"
+      "last_updated": "2026-12-16T21:22:28.414Z"
     },
     "lobehub/lobe-ui": {
       "repository": "lobehub/lobe-ui",
@@ -17646,14 +17646,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-xiaomi-research-xiaomi-ocr-0",
-      "content_hash": "397e246b1ad609a24f0fa176dfad0d05e7da81f84d7166f0e722d661421e4d62",
-      "verified_at": "2026-12-08T17:29:16.984Z",
+      "content_hash": "59ca609a7497b70ec0f48f8a2d1f788034f5c7008ecfd39d9592609fb59a4bb1",
+      "verified_at": "2026-12-16T21:22:04.179Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T17:29:16.984Z"
+      "last_updated": "2026-12-16T21:22:04.179Z"
     },
     "LiquidAI/d1-2B": {
       "repository": "LiquidAI/d1-2B",

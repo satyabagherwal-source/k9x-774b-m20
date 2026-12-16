@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-16T21:12:09.629Z",
+  "last_updated": "2026-12-16T21:22:35.800Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-16T19:21:01.019Z",
@@ -43,7 +43,7 @@
       "staged_for_review": 0
     },
     "zoontek-react-native-permissions-learnings.md": {
-      "processed_at": "2026-12-16T09:35:05.382Z",
+      "processed_at": "2026-12-16T21:22:34.564Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -793,9 +793,9 @@
       "staged_for_review": 1
     },
     "starrocks-starrocks-learnings.md": {
-      "processed_at": "2026-12-14T08:23:22.049Z",
-      "promoted_canonical": 1,
-      "staged_for_review": 0
+      "processed_at": "2026-12-16T21:22:32.932Z",
+      "promoted_canonical": 0,
+      "staged_for_review": 1
     },
     "pimalaya-himalaya-learnings.md": {
       "processed_at": "2026-11-29T01:24:40.614Z",
@@ -2963,7 +2963,7 @@
       "staged_for_review": 0
     },
     "hf-xiaomi-research-xiaomi-ocr-0-learnings.md": {
-      "processed_at": "2026-12-08T17:29:31.356Z",
+      "processed_at": "2026-12-16T21:22:32.214Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -4958,7 +4958,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 11394,
+  "total_dossiers_evaluated": 11397,
   "total_canonical_promoted": 1021,
-  "total_staged_for_review": 8490
+  "total_staged_for_review": 8492
 }

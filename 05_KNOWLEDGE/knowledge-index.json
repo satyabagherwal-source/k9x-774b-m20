@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-16T21:12:09.393Z",
+  "last_updated": "2026-12-16T21:22:35.595Z",
   "total_verified_learnings": 9336,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 36899,
+  "total_items": 36901,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -222354,9 +222354,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "bcbca9813811eecae4ee3a1ce1697c52f89f0dd7fd0a8735a5d6c7798de54902",
+      "content_hash": "72e4997c364a9a2b0056fb4ada04197e64bf06aa9877c1186d6c1593369650df",
       "domain_letter": "H",
-      "persisted_at": "2026-12-16T09:35:06.558Z"
+      "persisted_at": "2026-12-16T21:22:35.364Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio",
@@ -222366,9 +222366,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-permissions-learnings",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "7cf571cedb5a8da86ee48b8cfe89c323723fba9566f2ab6007173ae6acada8ea",
+      "content_hash": "8c2be85a82bf8033c579407811f8a9fe532bf5c7c453b74bdfe2987526a85697",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T09:35:06.926Z"
+      "persisted_at": "2026-12-16T21:22:35.595Z"
     },
     "learn-huggingface-hexgrad-kokoro-82m": {
       "learning_id": "learn-huggingface-hexgrad-kokoro-82m",
@@ -243411,8 +243411,8 @@
       "slug": "starrocks-starrocks",
       "platform": "github",
       "source_url": "https://github.com/StarRocks/starrocks",
-      "source_version": "9cd3baea",
-      "content_hash": "adc636bb5f68bc46a33dba836720cca833115d087b9d712a13a8bb918c4a7599",
+      "source_version": "39cf8de7",
+      "content_hash": "af749fc692063da627df94cc7263c94dc9e3bc11a2d0d1c9638687da291753a6",
       "dossier_path": "07_PROJECT_LEARNING/starrocks-starrocks-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/starrocks-starrocks-learnings.md",
       "promoted_rules": [
@@ -243575,6 +243575,11 @@
           "number": 14184,
           "title": "[BugFix] Accept information functions inside the ODBC escape {fn ...}",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14485,
+          "title": "[BugFix] Hash column_name for statistics tables to avoid PK overflow",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -243582,7 +243587,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-15T15:20:54.356Z",
+      "verified_at": "2026-12-16T21:22:27.990Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -243624,10 +243629,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-starrocks-starrocks-technical-construction-intelligence-starrocks-starrocks-core.md",
       "title": "Technical Construction Intelligence: StarRocks/starrocks Core Invariants",
       "repository": "StarRocks/starrocks",
-      "source_version": "9cd3baea",
-      "content_hash": "3cbcb67c4ffae5ea3d030399ef61aaa498b0e983db949a354b77d93f33e44c28",
+      "source_version": "39cf8de7",
+      "content_hash": "c5fe7370931cea378382606594143c6ca70ab04e596c36c10dd7f18994427237",
       "domain_letter": "H",
-      "persisted_at": "2026-12-15T15:20:55.699Z"
+      "persisted_at": "2026-12-16T21:22:28.981Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-starrocks-starrocks": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-starrocks-starrocks",
@@ -243636,10 +243641,10 @@
       "relative_path": "08_VERIFICATION/starrocks-starrocks-verification-protocol-empirical-defect-shield-for-starrocks-.md",
       "title": "Verification Protocol: Empirical Defect Shield for StarRocks/starrocks",
       "repository": "StarRocks/starrocks",
-      "source_version": "9cd3baea",
-      "content_hash": "eb4b9d77707c82c00aba43e94b166cfb99225fdc1665bf4d6dfbbf47f04c37e7",
+      "source_version": "39cf8de7",
+      "content_hash": "839f3c173bd51d33e20af06ef0f9eede2d2dd6e5d2e971c8d49e63316180ab44",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T15:20:56.156Z"
+      "persisted_at": "2026-12-16T21:22:29.274Z"
     },
     "learn-huggingface-autotrust-jev-27b-vl": {
       "learning_id": "learn-huggingface-autotrust-jev-27b-vl",
@@ -243767,9 +243772,9 @@
       "title": "Technical Construction Intelligence: starrocks-starrocks-learnings Core Invariants",
       "repository": "starrocks-starrocks-learnings",
       "source_version": "HEAD",
-      "content_hash": "5e241b41d71a6a54f0a62a1bcb1b0aab043f0530a9c4260f450c40c1e626e17d",
+      "content_hash": "63c2500e5f3be26dd03fe2b3ee4151a54f435fd8e332f68176d102825b7a1f06",
       "domain_letter": "H",
-      "persisted_at": "2026-12-14T08:23:28.625Z"
+      "persisted_at": "2026-12-16T21:22:34.062Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-starrocks-starrocks-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-starrocks-starrocks-learnings",
@@ -243779,9 +243784,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for starrocks-starrocks-learnings",
       "repository": "starrocks-starrocks-learnings",
       "source_version": "HEAD",
-      "content_hash": "9c4beaa057393c23aa2acabf0385864a7fd6c10bd309c096dbf1b44431abe150",
+      "content_hash": "b70a681d3d28b54eabf2634855dd720011d33ec387560cebe5a6f696cec23602",
       "domain_letter": "K",
-      "persisted_at": "2026-12-14T08:23:29.144Z"
+      "persisted_at": "2026-12-16T21:22:34.320Z"
     },
     "learn-github-oven-sh-bun": {
       "learning_id": "learn-github-oven-sh-bun",
@@ -261586,7 +261591,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/xiaomi-research/Xiaomi-OCR-0",
       "source_version": "hf-xiaomi-research-xiaomi-ocr-0",
-      "content_hash": "397e246b1ad609a24f0fa176dfad0d05e7da81f84d7166f0e722d661421e4d62",
+      "content_hash": "59ca609a7497b70ec0f48f8a2d1f788034f5c7008ecfd39d9592609fb59a4bb1",
       "dossier_path": "07_PROJECT_LEARNING/hf-xiaomi-research-xiaomi-ocr-0-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-xiaomi-research-xiaomi-ocr-0-learnings.md",
       "promoted_rules": [],
@@ -261595,7 +261600,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-08T17:29:16.634Z",
+      "verified_at": "2026-12-16T21:22:03.889Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -261612,9 +261617,9 @@
       "title": "Research & Knowledge Intelligence: xiaomi-research/Xiaomi-OCR-0 Core Invariants",
       "repository": "xiaomi-research/Xiaomi-OCR-0",
       "source_version": "hf-xiaomi-research-xiaomi-ocr-0",
-      "content_hash": "ee23a1492804fcc706178e07576abcbb88774e95fe177c01baf2443161e08932",
+      "content_hash": "1ce16c1f0ed4f28f2f75b1a42e58b0cfe42c31aeb0cf815feeaef73a7506c360",
       "domain_letter": "D",
-      "persisted_at": "2026-12-08T17:29:17.277Z"
+      "persisted_at": "2026-12-16T21:22:04.490Z"
     },
     "learn-github-darrylmorley-whatcable": {
       "learning_id": "learn-github-darrylmorley-whatcable",
@@ -261780,9 +261785,9 @@
       "title": "Research & Knowledge Intelligence: hf-xiaomi-research-xiaomi-ocr-0-learnings Core Invariants",
       "repository": "hf-xiaomi-research-xiaomi-ocr-0-learnings",
       "source_version": "HEAD",
-      "content_hash": "85094f10390f6f381f24123dc044323144c211d92d8b4a6943f28a86836c6736",
+      "content_hash": "0bc60bd4be6a181180d7506bbabad403970b7e0f67b95f044ae18b2534093561",
       "domain_letter": "D",
-      "persisted_at": "2026-12-08T17:29:31.689Z"
+      "persisted_at": "2026-12-16T21:22:32.578Z"
     },
     "domain_intelligence-research-knowledge-intelligence-darrylmorley-whatcable-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-darrylmorley-whatcable-learnings-core-invariants",
@@ -479108,13 +479113,13 @@
       "item_id": "candidate_directive-docs-fix-typos-in-readme",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-PNSE-docs-fix-typos-in-readme.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-ZHKO-docs-fix-typos-in-readme.md",
       "title": "docs: fix typos in README",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "6087c21e7304980ea388209e0b39c6fef1623454256529791bd3f002dffe1306",
+      "content_hash": "4279c7b3457c682de94192c4bba297a444ffd1a2c2255b0b607ff9b422f1bfff",
       "domain_letter": "I",
-      "persisted_at": "2026-12-16T09:35:06.158Z"
+      "persisted_at": "2026-12-16T21:22:35.064Z"
     },
     "candidate_directive-deps-bump-github-codeql-action-upload-sarif-from-4-39-4-to-4-39-5": {
       "item_id": "candidate_directive-deps-bump-github-codeql-action-upload-sarif-from-4-39-4-to-4-39-5",
@@ -516862,6 +516867,32 @@
       "content_hash": "d46f3235490530ceda8f006165903eda80c02ae8bca993be9af220a1803b2521",
       "domain_letter": "I",
       "persisted_at": "2026-12-16T21:12:07.162Z"
+    },
+    "rule-14485": {
+      "learning_id": "rule-14485",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14485,
+      "title": "[BugFix] Hash column_name for statistics tables to avoid PK overflow",
+      "source_url": "https://github.com/StarRocks/starrocks",
+      "source_version": "39cf8de7",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-16T21:22:27.990Z"
+    },
+    "candidate_directive-bugfix-hash-column_name-for-statistics-tables-to-avoid-pk-overflow": {
+      "item_id": "candidate_directive-bugfix-hash-column_name-for-statistics-tables-to-avoid-pk-overflow",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-ZGLZ-bugfix-hash-column_name-for-statistics-tables-to-avoid-pk-overflow.md",
+      "title": "[BugFix] Hash column_name for statistics tables to avoid PK overflow",
+      "repository": "starrocks-starrocks-learnings",
+      "source_version": "HEAD",
+      "content_hash": "043f99c68893bdfd8f04a797882bac92836c27a95919cea815831fffcab1a18a",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-16T21:22:33.815Z"
     }
   },
   "ai-builder-brain": {

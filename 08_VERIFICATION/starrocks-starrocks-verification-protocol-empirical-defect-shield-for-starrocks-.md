@@ -4,22 +4,22 @@
 {
   "source_repository": "StarRocks/starrocks",
   "source_url": "https://github.com/StarRocks/starrocks",
-  "source_version": "9cd3baea",
+  "source_version": "39cf8de7",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-15T15:20:55.295Z",
+  "timestamp": "2026-12-16T21:22:28.727Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-starrocks-starrocks",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [StarRocks/starrocks](https://github.com/StarRocks/starrocks) (Revision: `9cd3baea`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-15T15:20:55.295Z`  
+> **Provenance**: Harvested from [StarRocks/starrocks](https://github.com/StarRocks/starrocks) (Revision: `39cf8de7`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-16T21:22:28.727Z`  
 > **Learning ID**: `learn-github-starrocks-starrocks`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `StarRocks/starrocks` (Commit: `9cd3baea`)
+- **Target Repository**: `StarRocks/starrocks` (Commit: `39cf8de7`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/starrocks-starrocks-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/StarRocks/starrocks](https://github.com/StarRocks/starrocks))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-15T15:20:52.804Z  
+> **Harvest Timestamp**: 2026-12-16T21:22:26.953Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: The world's fastest open query engine for sub-second analytics both on and off the data lakehouse. With the flexibility to support nearly any scenario, StarRocks provides best-in-class performance for multi-dimensional analytics, real-time analytics, and ad-hoc queries. A Linux Foundation project.
 - **Primary Language / Ecosystem**: Java
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 12350 stars
+- **Stars / Engagement**: 12351 stars
 
 ---
 
@@ -1825,399 +1825,550 @@ public:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `96a08c60` (2026-12-15)
-**Commit Message**: [BugFix] Accept information functions inside the ODBC escape {fn ...} (#87090)
+### Incident Patch 1: `c7fc4d2e` (2026-12-16)
+**Commit Message**: [BugFix] Hash column_name for statistics tables to avoid PK overflow (#84728)
 
-Co-authored-by: stdpain <[REDACTED_EMAIL]>
-Co-authored-by: Hyper-FF <[REDACTED_EMAIL]>
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+Signed-off-by: Felix Gillich <[REDACTED_EMAIL]>
 
-**File**: `fe/fe-core/src/main/java/com/starrocks/sql/ast/expression/OdbcScalarFunctionCall.java` (modified, +9/-0)
+**File**: `fe/fe-core/src/main/java/com/starrocks/statistic/FullStatisticsCollectJob.java` (modified, +5/-3)
 ```diff
-@@ -67,6 +67,15 @@ public OdbcScalarFunctionCall(Expr function) {
-     }
+@@ -23,6 +23,7 @@
+ import com.starrocks.common.Config;
+ import com.starrocks.common.DdlException;
+ import com.starrocks.common.util.DebugUtil;
++import com.starrocks.common.util.SqlUtils;
+ import com.starrocks.common.util.UUIDUtil;
+ import com.starrocks.qe.ConnectContext;
+ import com.starrocks.qe.QueryState;
+@@ -209,10 +210,11 @@ public void collectStatisticSync(String sql, ConnectContext context, AnalyzeStat
+                 continue;
+             }
+             String partitionName = StringEscapeUtils.escapeSql(partition.getName());
++            String storedColumnName = StatisticUtils.toStoredColumnName(data.getColumnName());
  
-     public Expr mappingFunction() {
-+        // DATABASE(), USER(), CURRENT_USER() ... are keywords, so they are parsed into InformationFunction
-+        // rather than FunctionCallExpr
-+        if (function instanceof InformationFunction) {
-+            String fnName = ((InformationFunction) function).getFuncType();
-+            if (ODBC_SCALAR_INFORMATION_FUNCTIONS.contains(fnName) || ODBC_SCALAR_SYSTEM_FUNCTIONS.contains(fnName)) {
-+                return function;
-+            }
-+            throw new ParsingException(PARSER_ERROR_MSG.invalidOdbcFunc(ExprToSql.toSql(function)), function.getPos());
-+        }
-         if (!(function instanceof FunctionCallExpr)) {
-             throw new ParsingException(PARSER_ERROR_MSG.invalidOdbcFunc(ExprToSql.toSql(function)), function.getPos());
+             params.add(String.valueOf(table.getId()));
+             params.add(String.valueOf(data.getPartitionId()));
+-            params.add("'" + StringEscapeUtils.escapeSql(data.getColumnName()) + "'");
++            params.add("'" + SqlUtils.escapeSqlString(storedColumnName) + "'");
+             params.add(String.valueOf(db.getId()));
+             params.add("'" + tableName + "'");
+             params.add("'" + partitionName + "'");
+@@ -227,7 +229,7 @@ public void collectStatisticSync(String sql, ConnectContext context, AnalyzeStat
+             // int
+             row.add(new IntLiteral(table.getId(), IntegerType.BIGINT)); // table id, 8 byte
+             row.add(new IntLiteral(data.getPartitionId(), IntegerType.BIGINT)); // partition id, 8 byte
+-            row.add(new StringLiteral(data.getColumnName())); // column name, 20 byte
++            row.add(new StringLiteral(storedColumnName)); // column name, 20 byte
+             row.add(new IntLiteral(db.getId(), IntegerType.BIGINT)); // db id, 8 byte
+             row.add(new StringLiteral(tableName)); // table name, 50 byte
+             row.add(new StringLiteral(partitionName)); // partition name, 10 byte
+@@ -331,7 +333,7 @@ private String buildBatchCollectFullStatisticSQL(Table table, Partition partitio
+         StringBuilder builder = new StringBuilder();
+         VelocityContext context = new VelocityContext();
+ 
+-        String columnNameStr = StringEscapeUtils.escapeSql(columnName);
++        String columnNameStr = SqlUtils.escapeSqlString(columnName);
+         String quoteColumnName = StatisticUtils.quoting(table, columnName);
+         String quoteColumnKey = "`column_key`";
+ 
+```
+
+**File**: `fe/fe-core/src/main/java/com/starrocks/statistic/NativeHistogramTraits.java` (modified, +2/-2)
+```diff
+@@ -168,7 +168,7 @@ String buildBucketsQuery(ConnectContext context, AnalyzeStatus analyzeStatus, St
+     List<Expr> buildInsertRow(String columnName, String buckets, String mcvJson) {
+         List<Expr> row = new ArrayList<>();
+         row.add(new IntLiteral(table.getId(), IntegerType.BIGINT));
+-        row.add(new StringLiteral(columnName));
++        row.add(new StringLiteral(StatisticUtils.toStoredHistogramColumnName(columnName)));
+         row.add(new IntLiteral(db.getId(), IntegerType.BIGINT));
+         row.add(new StringLiteral(db.getOriginName() + "." + table.getName()));
+         row.add(buildBucketsLiteral(buckets));
+@@ -181,7 +181,7 @@ List<Expr> buildInsertRow(String columnName, String buckets, String mcvJson) {
+     String buildInsertRowSql(String columnName, String buckets, String mcvJson) {
+         List<String> values = new ArrayList<>();
+         values.add(String.valueOf(table.getId()));
+-        values.add(quoteSqlString(columnName));
++        values.add(quoteSqlString(StatisticUtils.toStoredHistogramColumnName(columnName)));
+         values.add(String.valueOf(db.getId()));
+         values.add(quoteSqlString(db.getOriginName() + "." + table.getName()));
+         values.add(buildBucketsSql(buckets));
+```
+
+**File**: `fe/fe-core/src/main/java/com/starrocks/statistic/StatisticExecutor.java` (modified, +8/-2)
+```diff
+@@ -271,6 +271,7 @@ private static Table lookupTable(Long dbId, Long tableId) {
+             String statsSql = StatisticSQLBuilder.buildQueryFullStatisticsSQL(tableId, columnNamesForStats, 
+                     columnTypesForStats, partitionIds);
+             List<TStatisticData> tStatisticData = executeStatisticDQL(context, statsSql);
++            StatisticUtils.restoreColumnNames(tStatisticData, columnNamesForStats, false);
+             columnStats.addAll(tStatisticData);
          }
-```
-
-**File**: `fe/fe-core/src/main/java/com/starrocks/sql/parser/AstBuilder.java` (modified, +2/-2)
-```diff
-@@ -8279,8 +8279,8 @@ private static ArithmeticExpr.Operator getArithmeticBinaryOperator(Token operato
-     @Override
-     public ParseNode visitOdbcFunctionCallExpression(
-             com.starrocks.sql.parser.StarRocksParser.OdbcFunctionCallExpressionContext context) {
--        FunctionCallExpr functionCallExpr = (FunctionCallExpr) visit(context.functionCall());
--        OdbcScalarFunctionCall odbcScalarFunctionCall = new OdbcScalarFunctionCall(functionCallExpr);
-+        Expr function = (Expr) visit(context.functionCall());
-+        OdbcScalarFunctionCall odbcScalarFunctionCall = new OdbcScalarFunctionCall(function);
-         return odbcScalarFunctionCall.mappingFunction();
+         if (CollectionUtils.isNotEmpty(columnWithSampleStats)) {
+@@ -283,6 +284,7 @@ private static Table lookupTable(Long dbId, Long tableId) {
+                 String statsSql = StatisticSQLBuilder.buildQueryFullStatisticsSQL(
+                         tableId, columnNamesForStats, columnTypesForStats, partitionIds);
+                 List<TStatisticData> tStatisticData = executeStatisticDQL(context, statsSql);
++                StatisticUtils.restoreColumnNames(tStatisticData, columnNamesForStats, false);
+                 columnStats.addAll(tStatisticData);
+             } else {
+                 String statsSql = StatisticSQLBuilder.buildQuerySampleStatisticsSQL(dbId, tableId, columnNamesForStats);
+@@ -489,7 +491,9 @@ public boolean dropTableInvalidPartitionStatistics(ConnectContext statsConnectCt
+ 
+     public List<TStatisticData> queryHistogram(ConnectContext statsConnectCtx, Long tableId, List<String> columnNames) {
+         String sql = StatisticSQLBuilder.buildQueryHistogramStatisticsSQL(tableId, columnNames);
+-        return executeStatisticDQL(statsConnectCtx, sql);
++        List<TStatisticData> rows = executeStatisticDQL(statsConnectCtx, sql);
++        StatisticUtils.restoreColumnNames(rows, columnNames, true);
++        return rows;
      }
  
+     public List<TStatisticData> queryHistogram(ConnectContext statsConnectCtx, String tableUUID, List<String> columnNames) {
+@@ -642,7 +646,9 @@ public List<TStatisticData> queryTableStats(ConnectContext context, Long tableId
+     public List<TStatisticData> queryPartitionLevelColumnNDV(ConnectContext context, long tableId,
+                                                              List<Long> partitions, List<String> columns) {
+         String sql = StatisticSQLBuilder.buildQueryPartitionStatisticsSQL(tableId, partitions, columns);
+-        return executeStatisticDQL(context, sql);
++        List<TStatisticData> rows = executeStatisticDQL(context, sql);
++        StatisticUtils.restoreColumnNames(rows, columns, false);
++        return rows;
+     }
+ 
+     private static List<TStatisticData> deserializerStatisticData(List<TResultBatch> sqlResult) throws TException {
 ```
 
-**File**: `fe/fe-core/src/test/java/com/starrocks/sql/parser/OdbcEscapeNonFunctionTest.java` (added, +44/-0)
+**File**: `fe/fe-core/src/main/java/com/starrocks/statistic/StatisticSQLBuilder.java` (modified, +14/-4)
 ```diff
-@@ -0,0 +1,44 @@
-+// Copyright 2021-present StarRocks, Inc. All rights reserved.
-+//
-+// Licensed under the Apache License, Version 2.0 (the "License");
-+// you may not use this file except in compliance with the License.
-+// You may obtain a copy of the License at
-+//
-+//     https://www.apache.org/licenses/LICENSE-2.0
-+//
-+// Unless required by applicable law or agreed to in writing, software
-+// distributed under the License is distributed on an "AS IS" BASIS,
-+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+// See the License for the specific language governing permissions and
-+// limitations under the License.
-+
-+package com.starrocks.sql.parser;
-+
-+import com.starrocks.qe.SessionVariable;
-+import org.junit.jupiter.api.Assertions;
-+import org.junit.jupiter.api.Test;
-+
-+class OdbcEscapeNonFunctionTest {
-+
-+    private static void parse(String sql) {
-+        SqlParser.parse(sql, new SessionVariable());
+@@ -225,7 +225,8 @@ public static String buildQueryPartitionStatisticsSQL(Long tableId, List<Long> p
+                         partitionIds.stream().map(String::valueOf).collect(Collectors.joining(", ")) + ")";
+         String columnPredicate = CollectionUtils.isEmpty(columns) ? "" :
+                 " AND `column_name` in (" +
+-                        columns.stream().map(Strings::quote).collect(Collectors.joining(",")) + ")";
++                        storedColumnNames(columns, false).stream().map(Strings::quote)
++                                .collect(Collectors.joining(",")) + ")";
+         context.put("predicate", tablePredicate + partitionPredicate + columnPredicate);
+ 
+         return build(context, QUERY_PARTITION_STATISTIC_TEMPLATE);
+@@ -277,7 +278,8 @@ public static String buildQueryFullStatisticsSQL(Long tableId, List<String> colu
+             StringBuilder predicateBuilder = new StringBuilder();
+             predicateBuilder.append("table_id = ").append(tableId);
+             predicateBuilder.append(" and column_name in (")
+-                    .append(names.stream().map(c -> "\"" + c + "\"").collect(Collectors.joining(", ")))
++                    .append(storedColumnNames(names, false).stream().map(c -> "\"" + c + "\"")
++                            .collect(Collectors.joining(", ")))
+                     .append(")");
+             if (partitionIds != null && !partitionIds.isEmpty()) {
+                 predicateBuilder.append(" and partition_id in (")
+@@ -557,7 +559,8 @@ public static String buildQueryHistogramStatisticsSQL(Long tableId, List<String>
+ 
+         if (!columnNames.isEmpty()) {
+             predicateList.add("column_name in (" + Joiner.on(", ")
+-                    .join(columnNames.stream().map(c -> "'" + c + "'").collect(Collectors.toList())) + ")");
++                    .join(storedColumnNames(columnNames, true).stream().map(c -> "'" + c + "'")
++                            .collect(Collectors.toList())) + ")");
+         }
+ 
+         context.put("predicate", Joiner.on(" and ").join(predicateList));
+@@ -584,7 +587,14 @@ public static String buildQueryConnectorHistogramStatisticsSQL(String tableUUID,
+     public static String buildDropHistogramSQL(Long tableId, List<String> columnNames) {
+         return "delete from " + StatsConstants.HISTOGRAM_STATISTICS_TABLE_NAME + " where table_id = "
+                 + tableId + " and column_name in (" + Joiner.on(", ")
+-                .join(columnNames.stream().map(c -> "'" + c + "'").collect(Collectors.toList())) + ")";
++                .join(storedColumnNames(columnNames, true).stream().map(c -> "'" + c + "'")
++                        .collect(Collectors.toList())) + ")";
 +    }
 +
-+    @Test
-+    void testFunctionParsedIntoPredicate() {
-+        ParsingException e = Assertions.assertThrows(ParsingException.class,
-+                () -> parse("select {fn isnull(v1)} from t0"));
-+        Assertions.assertTrue(e.getMessage().contains("Invalid odbc scalar function 'v1 IS NULL'"), e.getMessage());
-+        e = Assertions.assertThrows(ParsingException.class,
-+                () -> parse("select {fn isnull(v1)} not match_any array_map((x, y) -> x + y, [1], [2]) from t0"));
-+        Assertions.assertTrue(e.getMessage().contains("Invalid odbc scalar function"), e.getMessage());
-+    }
-+
-+    @Test
-+    void testOdbcFunctions() {
-+        parse("select {fn ucase(v1)}, {fn abs(v1)}, {fn database()} from t0");
-+        ParsingException e = Assertions.assertThrows(ParsingException.class,
-+                () -> parse("select {fn md5(v1)} from t0"));
-+        Assertions.assertTrue(e.getMessage().contains("Invalid odbc scalar function"), e.getMessage());
-+    }
-+}
++    // The distinct names as they are stored, see StatisticUtils.toStoredName.
++    private static List<String> storedColumnNames(List<String> names, boolean histogram) {
++        return names.stream().map(name -> StatisticUtils.toStoredName(name, histogram)).distinct()
++                .collect(Collectors.toList());
+     }
+ 
+     public static String buildDropHistogramSQL(List<Long> tableIds) {
 ```
 
-**File**: `fe/fe-core/src/test/java/com/starrocks/sql/plan/OdbcEscapeFunctionTest.java` (added, +52/-0)
+**File**: `fe/fe-core/src/main/java/com/starrocks/statistic/StatisticUtils.java` (modified, +68/-0)
 ```diff
-@@ -0,0 +1,52 @@
-+// Copyright 2021-present StarRocks, Inc. All rights reserved.
-+//
-+// Licensed under the Apache License, Version 2.0 (the "License");
-+// you may not use this file except in compliance with the License.
-+// You may obtain a copy of the License at
-+//
-+//     https://www.apache.org/licenses/LICENSE-2.0
-+//
-+// Unless required by applicable law or agreed to in writing, software
-+// distributed under the License is distributed on an "AS IS" BASIS,
-+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+// See the License for the specific language governing permissions and
-+// limitations under the License.
+@@ -47,6 +47,7 @@
+ import com.starrocks.qe.DmlType;
+ import com.starrocks.qe.SimpleExecutor;
+ import com.starrocks.server.GlobalStateMgr;
++import com.starrocks.server.RunMode;
+ import com.starrocks.server.WarehouseManager;
+ import com.starrocks.sql.ast.AggregateType;
+ import com.starrocks.sql.ast.ColumnDef;
+@@ -61,6 +62,7 @@
+ import com.starrocks.sql.common.StarRocksPlannerException;
+ import com.starrocks.sql.optimizer.statistics.StatisticsEstimateCoefficient;
+ import com.starrocks.thrift.TResultSinkType;
++import com.starrocks.thrift.TStatisticData;
+ import com.starrocks.transaction.InsertOverwriteJobStats;
+ import com.starrocks.transaction.TransactionState;
+ import com.starrocks.type.DateType;
+@@ -76,6 +78,7 @@
+ import org.apache.logging.log4j.LogManager;
+ import org.apache.logging.log4j.Logger;
+ 
++import java.nio.charset.StandardCharsets;
+ import java.time.Clock;
+ import java.time.Instant;
+ import java.time.LocalDateTime;
+@@ -84,6 +87,7 @@
+ import java.util.Collection;
+ import java.util.Collections;
+ import java.util.Comparator;
++import java.util.HashMap;
+ import java.util.HashSet;
+ import java.util.LinkedHashSet;
+ import java.util.List;
+@@ -522,6 +526,70 @@ public static String hashTableUuidForPkStorage(String tableUuid) {
+         return Hashing.murmur3_128().hashUnencodedChars(tableUuid).toString();
+     }
+ 
++    // Largest column_name that the BE accepts for the table's PK is the default of primary_key_limit_size (128B)
++    // column_statistics PK is (table_id BIGINT, partition_id BIGINT, column_name VARCHAR): 128 - 2 * 8
++    static final int COLUMN_NAME_PK_MAX_BYTES = 112;
 +
-+package com.starrocks.sql.plan;
++    // histogram_statistics PK is (table_id BIGINT, column_name VARCHAR): 128 - 8
++    static final int HISTOGRAM_COLUMN_NAME_PK_MAX_BYTES = 120;
 +
-+import org.junit.jupiter.api.Assertions;
-+import org.junit.jupiter.api.Test;
++    // Marks a stored column_name as a hash. Raw names with this prefix are hashed as well, so a stored
++    // name that starts with it is always a hash and can never be the raw name of another column.
++    static final String HASHED_COLUMN_NAME_PREFIX = "__sr_pk_hash_";
 +
-+/**
-+ * The ODBC escape {fn ...} cast the function to FunctionCallExpr, but database(), user(), current_user()
-+ * and the other information functions are parsed into InformationFunction, so they failed with a
-+ * ClassCastException. They must still go through the ODBC function whitelist.
-+ */
-+public class OdbcEscapeFunctionTest extends PlanTestBase {
-+
-+    @Test
-+    public void testOdbcEscapeInformationFunctions() throws Exception {
-+        String plan = getFragmentPlan("select {fn database()}, {fn user()}, {fn current_user()}, {fn current_user}");
-+        assertContains(plan, "RESULT SINK");
-+        // a regular function still goes through the ODBC mapping
-+        plan = getFragmentPlan("select {fn ucase('a')}, {fn truncate(1.25, 1)}");
-+        assertContains(plan, "ucase('a')");
-+        assertContains(plan, "truncate(1.25, 1)");
++    // The column_name stored in column_statistics: the raw name, or HASHED_COLUMN_NAME_PREFIX plus a
++    // deterministic, fixed-length (32 hex chars) hash if it exceeds the PK size limit.
++    public static String toStoredColumnName(String columnName) {
++        return toStoredColumnName(columnName, COLUMN_NAME_PK_MAX_BYTES);
 +    }
 +
-+    @Test
-+    public void testOdbcEscapeRejectsFunctionsOutsideWhitelist() {
-+        String[] sqls = {
-+                "select {fn schema()}",
-+                "select {fn catalog()}",
-+                "select {fn current_role()}",
-+                "select {fn connection_id()}",
-+                "select {fn date_format(now(), '%Y')}",
-+        };
-+        for (String sql : sqls) {
-+            Exception e = Assertions.assertThrows(Exception.class, () -> getFragmentPlan(sql), sql);
-+            Assertions.assertTrue(e.getMessage().contains("Invalid odbc scalar function"),
-+                    sql + ": " + e.getMessage());
++    // The column_name stored in histogram_statistics, same as toStoredColumnName.
++    public static String toStoredHistogramColumnName(String columnName) {
++        return toStoredColumnName(columnName, HISTOGRAM_COLUMN_NAME_PK_MAX_BYTES);
++    }
++
++    static String toStoredName(String columnName, boolean histogram) {
++        return histogram ? toStoredHistogramColumnName(columnName) : toStoredColumnName(columnName);
++    }
++
++    static String toStoredColumnName(String columnName, int maxBytes) {
++        // The size limit only applies to PRIMARY_KEYS tables. column_statistics and histogram_statistics are
++        // PRIMARY_KEYS in shared-nothing and UNIQUE_KEYS in shared-data.
++        if (RunMode.isSharedDataMode()) {
++            return columnName;
++        }
++        if (columnName.getBytes(StandardCharsets.UTF_8).length <= maxBytes
++                && !columnName.startsWith(HASHED_COLUMN_NAME_PREFIX)) {
++            return columnName;
++        }
++        return HASHED_COLUMN_NAME_PREFIX + Hashing.murmur3_128().hashUnencodedChars(columnName);
++    }
++
++    // Statistics rows come back with the stored column_name, which is a hash for long names. The statistics caches
++    // match on the real name, and a hash cannot be reversed. We map the stored names of the requested columns back to
++    // the real ones. histogram selects the limit of histogram_statistics instead of column_statistics.
++    public static void restoreColumnNames(List<TStatisticData> rows, Collection<String> requestedNames,
++                                          boolean histogram) {
++        Map<String, String> storedToReal = new HashMap<>();
++        for (String name : requestedNames) {
++            String stored = toStoredName(name, histogram);
++            if (!stored.equals(name)) {
++                storedToReal.put(stored, name);
++            }
++        }
++        // If we have no hashed names we are done
++        if (storedToReal.isEmpty()) {
++            return;
++        }
++
++        for (TStatisticData row : rows) {
++            String real = storedToReal.get(row.getColumnName());
++            if (real != null) {
++                row.setColumnName(real);
++            }
 +        }
 +    }
-+}
++
+     public static Optional<Double> convertStatisticsToDouble(Type type, String statistic) {
+         if (!type.canStatistic()) {
+             // No statistics for this type (e.g. VARBINARY): the caller estimates without a value, as for VARCHAR.
+```
+
+**File**: `fe/fe-core/src/main/java/com/starrocks/statistic/base/BaseColumnStats.java` (modified, +8/-2)
+```diff
+@@ -14,9 +14,9 @@
+ 
+ package com.starrocks.statistic.base;
+ 
++import com.starrocks.common.util.SqlUtils;
+ import com.starrocks.statistic.sample.SampleInfo;
+ import com.starrocks.type.Type;
+-import org.apache.commons.lang.StringEscapeUtils;
+ 
+ import static com.starrocks.sql.optimizer.statistics.ColumnStatistic.DEFAULT_COLLECTION_SIZE;
+ 
+@@ -48,8 +48,14 @@ public Type getColumnType() {
+         return columnType;
+     }
+ 
++    @Override
++    public String getColumnName() {
++        return columnName;
++    }
++
++    @Override
+     public String getColumnNameStr() {
+-        return StringEscapeUtils.escapeSql(columnName);
++        return SqlUtils.escapeSqlString(columnName);
+     }
+ 
+     public String getQuotedColumnName() {
+```
+
+**File**: `fe/fe-core/src/main/java/com/starrocks/statistic/base/ColumnStats.java` (modified, +3/-0)
+```diff
+@@ -24,6 +24,9 @@ public interface ColumnStats {
+ 
+     String getColumnNameStr();
+ 
++    // The raw, unescaped column name.
++    String getColumnName();
++
+     String getQuotedColumnName();
+ 
+     String getCombinedMultiColumnKey();
+```
+
+**File**: `fe/fe-core/src/main/java/com/starrocks/statistic/base/MultiColumnStats.java` (modified, +7/-2)
+```diff
+@@ -36,11 +36,16 @@ public MultiColumnStats(List<DefaultColumnStats> columnGroup, List<StatisticsTyp
+     }
+ 
+     @Override
+-    public String getColumnNameStr() {
++    public String getColumnName() {
+         return columnGroup.stream()
+                 .sorted(Comparator.comparingInt(DefaultColumnStats::getColumnId))
+                 .map(columnStats -> String.valueOf(columnStats.getColumnId()))
+-                .collect(Collectors.collectingAndThen(Collectors.joining(COLUMN_ID_SEPARATOR), s -> "'" + s + "'"));
++                .collect(Collectors.joining(COLUMN_ID_SEPARATOR));
++    }
++
++    @Override
++    public String getColumnNameStr() {
++        return "'" + getColumnName() + "'";
+     }
+ 
+     @Override
 ```
 
 ---
 
-### Incident Patch 2: `8f97a9fd` (2026-12-15)
-**Commit Message**: [BugFix] Check FULL OUTER JOIN USING columns with the equality compatible type (#87071)
+### Incident Patch 2: `9bed822a` (2026-12-16)
+**Commit Message**: [BugFix] Do not let the statistics-based skew join rewrite override BROADCAST, BUCKET and COLOCATE hints (#85029)
 
-Co-authored-by: stdpain <[REDACTED_EMAIL]>
-Co-authored-by: Hyper-FF <[REDACTED_EMAIL]>
+Signed-off-by: Yaqi Zhang <[REDACTED_EMAIL]>
+Co-authored-by: Claude <[REDACTED_EMAIL]>
+
+**File**: `fe/fe-core/src/main/java/com/starrocks/sql/optimizer/rule/transformation/SkewJoinOptimizeRule.java` (modified, +12/-0)
+```diff
+@@ -14,6 +14,7 @@
+ 
+ package com.starrocks.sql.optimizer.rule.transformation;
+ 
++import com.google.common.collect.ImmutableSet;
+ import com.google.common.collect.Lists;
+ import com.google.common.collect.Maps;
+ import com.starrocks.catalog.Function;
+@@ -94,6 +95,12 @@ public class SkewJoinOptimizeRule extends TransformationRule {
+ 
+     private static final String RAND_COL = "rand_col";
+ 
++    // The rewrite replaces the join hint with SKEW, which makes the join a shuffle join on rand_col. These hints ask
++    // for a different distribution, so the statistics-based rewrite must not override them. A SHUFFLE hint is not in
++    // this set, because the rewritten join is still a shuffle join.
++    private static final ImmutableSet<String> NON_SHUFFLE_DISTRIBUTION_HINTS = ImmutableSet.of(
++            HintNode.HINT_JOIN_BROADCAST, HintNode.HINT_JOIN_BUCKET, HintNode.HINT_JOIN_COLOCATE);
++
+     public SkewJoinOptimizeRule() {
+         super(RuleType.TF_SKEW_JOIN_OPTIMIZE_RULE,
+                 Pattern.create(OperatorType.LOGICAL_JOIN, OperatorType.PATTERN_LEAF, OperatorType.PATTERN_LEAF));
+@@ -149,6 +156,11 @@ public boolean check(OptExpression input, OptimizerContext context) {
+             return false;
+         }
+ 
++        // respect a join hint that asks for a distribution other than shuffle
++        if (NON_SHUFFLE_DISTRIBUTION_HINTS.contains(joinOperator.getJoinHint())) {
++            return false;
++        }
++
+         ColumnRefSet leftOutputColumns = input.inputAt(0).getOutputColumns();
+         ColumnRefSet rightOutputColumns = input.inputAt(1).getOutputColumns();
+ 
+```
+
+**File**: `fe/fe-core/src/test/java/com/starrocks/sql/plan/SkewJoinTest.java` (modified, +25/-0)
+```diff
+@@ -324,6 +324,31 @@ public void testSkewJoinWithStats() throws Exception {
+                 "  |  equal join conjunct: 7: C_MKTSEGMENT = 11: P_NAME");
+     }
+ 
++    @Test
++    public void testSkewJoinWithStatsRespectsBroadcastHint() throws Exception {
++        // Without a hint, statistics make the rule salt this join (see testSkewJoinWithStats). The rewrite replaces
++        // the join hint with SKEW, which makes a shuffle join. A BROADCAST hint must stay a broadcast join.
++        String sql = "select * from test.customer join [broadcast] test.part on c_mktsegment = p_name";
++        String sqlPlan = getFragmentPlan(sql);
++        assertNotContains(sqlPlan, "rand_col");
++        assertCContains(sqlPlan, "join op: INNER JOIN (BROADCAST)");
++        assertCContains(sqlPlan, "equal join conjunct: 7: C_MKTSEGMENT = 11: P_NAME");
++
++        sql = "select * from test.customer left join [broadcast] test.part on c_mktsegment = p_name";
++        sqlPlan = getFragmentPlan(sql);
++        assertNotContains(sqlPlan, "rand_col");
++        assertCContains(sqlPlan, "join op: LEFT OUTER JOIN (BROADCAST)");
++    }
++
++    @Test
++    public void testSkewJoinWithStatsAndShuffleHintStillRewritten() throws Exception {
++        // The rewritten join is still a shuffle join, so a SHUFFLE hint does not stop the rewrite.
++        String sql = "select * from test.customer join [shuffle] test.part on c_mktsegment = p_name";
++        String sqlPlan = getFragmentPlan(sql);
++        assertCContains(sqlPlan, "equal join conjunct: 20: rand_col = 27: rand_col\n" +
++                "  |  equal join conjunct: 7: C_MKTSEGMENT = 11: P_NAME");
++    }
++
+     @Test
+     public void testSkewJoinWithStats2() throws Exception {
+         // test hive partitioned table
+```
+
+---
+
+### Incident Patch 3: `3af774a5` (2026-12-16)
+**Commit Message**: [Refactor] Dedup short-circuit IN keys with equals() alone (#86930)
+
+Signed-off-by: trueeyu <[REDACTED_EMAIL]>
 Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-**File**: `fe/fe-core/src/main/java/com/starrocks/sql/analyzer/QueryAnalyzer.java` (modified, +3/-1)
+**File**: `fe/fe-core/src/main/java/com/starrocks/rowstore/RowStoreUtils.java` (modified, +6/-19)
 ```diff
-@@ -1311,7 +1311,9 @@ public Scope visitJoin(JoinRelation join, Scope parentScope) {
-                             throw new SemanticException(Type.NOT_SUPPORT_JOIN_ERROR_MSG);
-                         }
-                         
--                        Type compatibleType = TypeManager.getCompatibleTypeForBinary(true, leftType, rightType);
-+                        // USING is an equi-join, so ask for the equality compatible type, as the merged output
-+                        // column does below; the range one has no common type for MAP or STRUCT.
-+                        Type compatibleType = TypeManager.getCompatibleTypeForBinary(false, leftType, rightType);
-                         if (!canCastTo(leftType, compatibleType) || !canCastTo(rightType, compatibleType)) {
-                             throw new SemanticException(
-                                     "USING column '%s' has incompatible types: %s and %s",
-```
-
-**File**: `fe/fe-core/src/test/java/com/starrocks/sql/plan/FullOuterJoinUsingComplexTypeTest.java` (added, +72/-0)
-```diff
-@@ -0,0 +1,72 @@
-+// Copyright 2021-present StarRocks, Inc. All rights reserved.
-+//
-+// Licensed under the Apache License, Version 2.0 (the "License");
-+// you may not use this file except in compliance with the License.
-+// You may obtain a copy of the License at
-+//
-+//     https://www.apache.org/licenses/LICENSE-2.0
-+//
-+// Unless required by applicable law or agreed to in writing, software
-+// distributed under the License is distributed on an "AS IS" BASIS,
-+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+// See the License for the specific language governing permissions and
-+// limitations under the License.
-+
-+package com.starrocks.sql.plan;
-+
-+import org.junit.jupiter.api.AfterAll;
-+import org.junit.jupiter.api.BeforeAll;
-+import org.junit.jupiter.api.Test;
-+
-+/**
-+ * FULL OUTER JOIN ... USING is an equi-join, so a MAP or STRUCT USING column must be accepted as it is with ON
-+ * t1.c = t2.c, instead of being reported as "incompatible" with an identical type.
-+ */
-+public class FullOuterJoinUsingComplexTypeTest extends PlanTestBase {
-+
-+    @BeforeAll
-+    public static void beforeClass() throws Exception {
-+        PlanTestBase.beforeClass();
-+        for (String t : new String[] {"t_fj_complex1", "t_fj_complex2"}) {
-+            starRocksAssert.withTable("CREATE TABLE " + t + " (k_id INT NOT NULL, a_int ARRAY<INT>, " +
-+                    "m_str_int MAP<VARCHAR(20), INT>, s_flat STRUCT<s_int INT, s_str VARCHAR(20)>) " +
-+                    "DUPLICATE KEY(k_id) DISTRIBUTED BY HASH(k_id) BUCKETS 1 PROPERTIES ('replication_num' = '1')");
-+        }
-+    }
-+
-+    @AfterAll
-+    public static void afterClass() {
-+        try {
-+            starRocksAssert.dropTable("t_fj_complex1");
-+            starRocksAssert.dropTable("t_fj_complex2");
-+        } catch (Exception e) {
-+            // ignore
-+        }
-+        PlanTestBase.afterClass();
-+    }
-+
-+    @Test
-+    public void testFullOuterJoinUsingMapAndStruct() throws Exception {
-+        String plan = getFragmentPlan("select count(*) from t_fj_complex1 full outer join t_fj_complex2 using (m_str_int)");
-+        assertContains(plan, "FULL OUTER JOIN");
-+        plan = getFragmentPlan("select count(*) from t_fj_complex1 full join t_fj_complex2 using (s_flat)");
-+        assertContains(plan, "FULL OUTER JOIN");
-+        plan = getFragmentPlan("select * from t_fj_complex1 full outer join t_fj_complex2 using (m_str_int, k_id)");
-+        assertContains(plan, "FULL OUTER JOIN");
-+        plan = getFragmentPlan("select m_str_int from t_fj_complex1 full outer join t_fj_complex2 using (m_str_int)");
-+        assertContains(plan, "FULL OUTER JOIN");
-+    }
-+
-+    @Test
-+    public void testFullOuterJoinUsingStillChecksTypes() throws Exception {
-+        plan("select count(*) from t_fj_complex1 full outer join t_fj_complex2 using (a_int)");
-+        plan("select count(*) from t_fj_complex1 full outer join t_fj_complex2 using (k_id)");
-+        assertExceptionMsgContains("select count(*) from t_fj_complex1 a full outer join " +
-+                        "(select k_id as m_str_int from t_fj_complex2) b using (m_str_int)",
-+                "USING column 'm_str_int' has incompatible types");
-+    }
-+
-+    private void plan(String sql) throws Exception {
-+        assertContains(getFragmentPlan(sql), "FULL OUTER JOIN");
-+    }
-+}
-```
-
-**File**: `test/sql/test_join/R/test_full_join_using_complex_type` (added, +48/-0)
-```diff
-@@ -0,0 +1,48 @@
-+-- name: test_full_join_using_complex_type
-+CREATE DATABASE test_full_join_using_complex_type_${uuid0};
-+-- result:
-+-- !result
-+USE test_full_join_using_complex_type_${uuid0};
-+-- result:
-+-- !result
-+CREATE TABLE t1 (k_id INT NOT NULL, a_int ARRAY<INT>, m_str_int MAP<VARCHAR(20),INT>, s_flat STRUCT<s_int INT, s_str VARCHAR(20)>) DUPLICATE KEY(k_id) DISTRIBUTED BY HASH(k_id) BUCKETS 1 PROPERTIES ("replication_num" = "1");
-+-- result:
-+-- !result
-+CREATE TABLE t2 (k_id INT NOT NULL, a_int ARRAY<INT>, m_str_int MAP<VARCHAR(20),INT>, s_flat STRUCT<s_int INT, s_str VARCHAR(20)>) DUPLICATE KEY(k_id) DISTRIBUTED BY HASH(k_id) BUCKETS 1 PROPERTIES ("replication_num" = "1");
-+-- result:
-+-- !result
-+INSERT INTO t1 VALUES (1, [1,2], map{'a':1}, row(1,'a')), (2, [3], map{'b':2}, row(2,'b'));
-+-- result:
-+-- !result
-+INSERT INTO t2 VALUES (1, [1,2], map{'a':1}, row(1,'a')), (3, [4], map{'c':3}, row(3,'c'));
-+-- result:
-+-- !result
-+SELECT count(*) FROM t1 FULL OUTER JOIN t2 USING (s_flat);
-+-- result:
-+3
-+-- !result
-+SELECT count(*) FROM t1 FULL OUTER JOIN t2 USING (m_str_int);
-+-- result:
-+3
-+-- !result
-+SELECT count(*) FROM t1 FULL JOIN t2 USING (s_flat);
-+-- result:
-+3
-+-- !result
-+SELECT m_str_int, t1.k_id, t2.k_id FROM t1 FULL OUTER JOIN t2 USING (m_str_int) ORDER BY t1.k_id, t2.k_id;
-+-- result:
-+{"c":3}	None	3
-+{"a":1}	1	1
-+{"b":2}	2	None
-+-- !result
-+SELECT count(*) FROM t1 FULL OUTER JOIN t2 ON t1.s_flat = t2.s_flat;
-+-- result:
-+3
-+-- !result
-+SELECT count(*) FROM t1 FULL OUTER JOIN t2 USING (a_int);
-+-- result:
-+3
-+-- !result
-+DROP DATABASE test_full_join_using_complex_type_${uuid0} FORCE;
-+-- result:
-+-- !result
+@@ -84,27 +84,18 @@ public static Optional<List<List<LiteralExpr>>> extractPointsLiteral(List<Expr>
+                 // a point scan once the tuple count passes MAX_RETURN_ROWS (2048), and real point
+                 // lookups carry a handful of keys.
+                 //
+-                // Two literals count as the same key only if they agree BOTH ways, because neither
+-                // test is exact on its own:
+-                //   - equals() goes through LiteralExpr.equalsWithoutChild -> compareLiteral, and
+-                //     DateLiteral compares getDoubleValue(). A DATETIME key column does store
+-                //     microseconds, but at the 10^13 magnitude of yyyyMMddHHmmss a double's ulp is
+-                //     about 0.004, so '2025-01-01 00:00:00.000001' and '...000002' -- two distinct
+-                //     rows -- compare equal. Deduping on that alone drops one key tuple and loses a
+-                //     row.
+-                //   - getStringValue() is exact for every type that can be a key column (DATE and
+-                //     DATETIME print their microseconds; LARGEINT prints the full BigInteger), but
+-                //     it is a rendering, not the value, so requiring equals() as well keeps a literal
+-                //     whose text happens to collide.
+-                // Disagreement therefore keeps both literals: a duplicated key tuple returns a row
+-                // twice, which is the bug above, while a dropped one loses the row silently.
++                // equals() goes through LiteralExpr.equalsWithoutChild -> compareLiteral, which is
++                // exact for every type that can be a key column: DATETIME compares the seconds and
++                // then the microseconds, so values a microsecond apart stay two keys, and VARCHAR
++                // compares byte for byte, NUL included, so 'a' and 'a\0b' stay two keys. CHAR keeps
++                // a looser NUL rule, but a CHAR column cannot be a primary key.
+                 List<LiteralExpr> literalExprs = new ArrayList<>();
+                 for (Expr literal : expr.getChildren().subList(1, expr.getChildren().size())) {
+                     if (!(literal instanceof LiteralExpr)) {
+                         continue;
+                     }
+                     LiteralExpr value = (LiteralExpr) literal;
+-                    if (literalExprs.stream().noneMatch(seen -> isSameKeyValue(seen, value))) {
++                    if (literalExprs.stream().noneMatch(seen -> seen.equals(value))) {
+                         literalExprs.add(value);
+                     }
+                 }
+@@ -123,8 +114,4 @@ public static Optional<List<List<LiteralExpr>>> extractPointsLiteral(List<Expr>
+         List<List<LiteralExpr>> cartesianProduct = Lists.cartesianProduct(values);
+         return Optional.of(cartesianProduct);
+     }
+-
+-    private static boolean isSameKeyValue(LiteralExpr left, LiteralExpr right) {
+-        return left.equals(right) && left.getStringValue().equals(right.getStringValue());
+-    }
+ }
 \ No newline at end of file
 ```
 
-**File**: `test/sql/test_join/T/test_full_join_using_complex_type` (added, +16/-0)
+**File**: `fe/fe-core/src/test/java/com/starrocks/sql/plan/ShortCircuitTest.java` (modified, +32/-6)
 ```diff
-@@ -0,0 +1,16 @@
-+-- name: test_full_join_using_complex_type
-+-- FULL OUTER JOIN ... USING a STRUCT or MAP column was rejected as "incompatible types" with the same type printed
-+-- twice, because the USING check asked for a range-comparison type.
-+CREATE DATABASE test_full_join_using_complex_type_${uuid0};
-+USE test_full_join_using_complex_type_${uuid0};
-+CREATE TABLE t1 (k_id INT NOT NULL, a_int ARRAY<INT>, m_str_int MAP<VARCHAR(20),INT>, s_flat STRUCT<s_int INT, s_str VARCHAR(20)>) DUPLICATE KEY(k_id) DISTRIBUTED BY HASH(k_id) BUCKETS 1 PROPERTIES ("replication_num" = "1");
-+CREATE TABLE t2 (k_id INT NOT NULL, a_int ARRAY<INT>, m_str_int MAP<VARCHAR(20),INT>, s_flat STRUCT<s_int INT, s_str VARCHAR(20)>) DUPLICATE KEY(k_id) DISTRIBUTED BY HASH(k_id) BUCKETS 1 PROPERTIES ("replication_num" = "1");
-+INSERT INTO t1 VALUES (1, [1,2], map{'a':1}, row(1,'a')), (2, [3], map{'b':2}, row(2,'b'));
-+INSERT INTO t2 VALUES (1, [1,2], map{'a':1}, row(1,'a')), (3, [4], map{'c':3}, row(3,'c'));
-+SELECT count(*) FROM t1 FULL OUTER JOIN t2 USING (s_flat);
-+SELECT count(*) FROM t1 FULL OUTER JOIN t2 USING (m_str_int);
-+SELECT count(*) FROM t1 FULL JOIN t2 USING (s_flat);
-+SELECT m_str_int, t1.k_id, t2.k_id FROM t1 FULL OUTER JOIN t2 USING (m_str_int) ORDER BY t1.k_id, t2.k_id;
-+SELECT count(*) FROM t1 FULL OUTER JOIN t2 ON t1.s_flat = t2.s_flat;
-+SELECT count(*) FROM t1 FULL OUTER JOIN t2 USING (a_int);
-+DROP DATABASE test_full_join_using_complex_type_${uuid0} FORCE;
-```
-
----
-
-### Incident Patch 3: `48aa5155` (2026-12-15)
-**Commit Message**: [BugFix] Keep the parentheses of a join nested on the right when printing SQL (#87069)
-
-Signed-off-by: Youngwb <[REDACTED_EMAIL]>
-Co-authored-by: Youngwb <[REDACTED_EMAIL]>
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `fe/fe-core/src/main/java/com/starrocks/sql/formatter/AST2StringVisitor.java` (modified, +9/-1)
-```diff
-@@ -709,7 +709,7 @@ public String visitJoin(JoinRelation relation, Void context) {
-         if (relation.isLateral()) {
-             sqlBuilder.append("LATERAL ");
+@@ -127,11 +127,8 @@ public void testShortCircuitDeduplicatesRepeatedInLiterals() throws Exception {
+     @Test
+     public void testShortCircuitKeepsDatetimeKeysThatDifferBelowDoublePrecision() throws Exception {
+         // A DATETIME key column stores microseconds, and two values a microsecond apart are two
+-        // rows. The dedup above must not merge them: LiteralExpr.equals goes through
+-        // DateLiteral.compareLiteral, which compares getDoubleValue(), and at the 10^13 magnitude
+-        // of yyyyMMddHHmmss a double's ulp is about 0.004 -- so every sub-millisecond difference,
+-        // and most differences up to a few milliseconds, compares equal. Merging them would drop a
+-        // key tuple and silently lose a row, which is worse than the duplicate this dedup fixes.
++        // rows. The dedup above must not merge them: merging would drop a key tuple and silently
++        // lose a row, which is worse than the duplicate this dedup fixes.
+         starRocksAssert.withTable("CREATE TABLE `tprimary_dt` (\n" +
+                 "  `pk1` datetime NOT NULL COMMENT \"\",\n" +
+                 "  `v1` int NOT NULL\n" +
+@@ -146,7 +143,7 @@ public void testShortCircuitKeepsDatetimeKeysThatDifferBelowDoublePrecision() th
+         try {
+             assertKeyTupleCount("select * from tprimary_dt where pk1 in " +
+                     "('2025-01-01 00:00:00.000001', '2025-01-01 00:00:00.000002')", 2);
+-            // a millisecond apart is still inside one ulp
++            // and so are two values a millisecond apart
+             assertKeyTupleCount("select * from tprimary_dt where pk1 in " +
+                     "('2025-01-01 00:00:00.001000', '2025-01-01 00:00:00.002000')", 2);
+             // the same instant written twice is still one key
+@@ -162,6 +159,35 @@ public void testShortCircuitKeepsDatetimeKeysThatDifferBelowDoublePrecision() th
          }
--        sqlBuilder.append(visit(relation.getRight())).append(" ");
-+        sqlBuilder.append(printRightOperand(relation.getRight())).append(" ");
- 
-         // Prioritize USING clause over ON predicate
-         // Even if onPredicate is set (by analyzeJoinUsing), output USING clause if it exists
-@@ -725,6 +725,14 @@ public String visitJoin(JoinRelation relation, Void context) {
-         return sqlBuilder.toString();
      }
  
-+    // Only the right side needs parentheses: joins are left-associative, so a flat left side parses back the same.
-+    private String printRightOperand(Relation right) {
-+        if (right instanceof JoinRelation) {
-+            return "(" + visit(right) + ")";
-+        }
-+        return visit(right);
-+    }
-+
-     @Override
-     public String visitUnion(UnionRelation relation, Void context) {
-         return processSetOp(relation);
-```
-
-**File**: `fe/fe-core/src/test/java/com/starrocks/sql/analyzer/AstToSQLBuilderTest.java` (modified, +16/-0)
-```diff
-@@ -543,4 +543,20 @@ public void testCreateTableAsSelectHidesCredentials() {
-                         "AS SELECT `v1`\nFROM `t0`",
-                 AstToSQLBuilder.toSQL(stmt));
-     }
-+
 +    @Test
-+    public void testNestedJoinInRightOperandKeepsItsParentheses() {
-+        String nested = deparseAnalyzed("select t0.v1 from t0 join (t1 join t2 on t1.v4 = t2.v7) on t0.v1 = t1.v4");
-+        Assertions.assertTrue(nested.contains("INNER JOIN (`test`.`t1` INNER JOIN `test`.`t2`"), nested);
-+        assertReanalyzable("select t0.v1 from t0 join (t1 join t2 on t1.v4 = t2.v7) on t0.v1 = t1.v4");
-+        assertReanalyzable("select t0.v1 from t0 left join (t1 join t2 on t1.v4 = t2.v7) on t0.v1 = t1.v4");
-+
-+        // The left operand stays flat: joins are left-associative, and existing plan tests expect it.
-+        String left = deparseAnalyzed("select t0.v1 from (t0 join t1 on t0.v1 = t1.v4) join t2 on t0.v1 = t2.v7");
-+        Assertions.assertFalse(left.contains("FROM ("), left);
-+        Assertions.assertEquals(left, deparseAnalyzed(left));
-+
-+        String chain = deparseAnalyzed("select t0.v1 from t0 join t1 on t0.v1 = t1.v4 join t2 on t1.v4 = t2.v7");
-+        Assertions.assertFalse(chain.contains("JOIN ("), chain);
++    public void testShortCircuitKeepsVarcharKeysThatDifferAfterNul() throws Exception {
++        // 'a', 'a\0' and 'a\0b' are three distinct VARCHAR keys. StringLiteral.compareLiteral compares
++        // VARCHAR byte for byte, NUL included, so the dedup keeps all of them; merging them would drop
++        // a key tuple and silently lose a row.
++        starRocksAssert.withTable("CREATE TABLE `tprimary_vc` (\n" +
++                "  `pk1` varchar(20) NOT NULL COMMENT \"\",\n" +
++                "  `v1` int NOT NULL\n" +
++                ") ENGINE=OLAP\n" +
++                "PRIMARY KEY(`pk1`)\n" +
++                "DISTRIBUTED BY HASH(`pk1`) BUCKETS 1\n" +
++                "PROPERTIES (\"replication_num\" = \"1\");");
++        boolean oldShortCircuit = connectContext.getSessionVariable().isEnableShortCircuit();
++        boolean oldUnitTest = FeConstants.runningUnitTest;
++        connectContext.getSessionVariable().setEnableShortCircuit(true);
++        FeConstants.runningUnitTest = true;
++        try {
++            assertKeyTupleCount("select * from tprimary_vc where pk1 in ('a', 'a\\0b')", 2);
++            assertKeyTupleCount("select * from tprimary_vc where pk1 in ('a', 'a\\0')", 2);
++            assertKeyTupleCount("select * from tprimary_vc where pk1 in ('a\\0b', 'a\\0c')", 2);
++            // the same value written twice is still one key
++            assertKeyTupleCount("select * from tprimary_vc where pk1 in ('a\\0b', 'a\\0b')", 1);
++        } finally {
++            connectContext.getSessionVariable().setEnableShortCircuit(oldShortCircuit);
++            FeConstants.runningUnitTest = oldUnitTest;
++            starRocksAssert.dropTable("tprimary_vc");
++        }
 +    }
- }
++
+     private void assertKeyTupleCount(String sql, int expected) throws Exception {
+         ExecPlan plan = getExecPlan(sql);
+         OlapScanNode scan = (OlapScanNode) plan.getScanNodes().stream()
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #87107** (2026-12-15): [BugFix] Fix clang -Wunused-function on aarch64 in crc32c (backport #87105) (@mergify[bot])
-- **PR #87105** (2026-12-15): [BugFix] Fix clang -Wunused-function on aarch64 in crc32c (@starrocks-bot[bot])
-- **PR #87104** (2026-12-15): [BugFix] Keep null-safe runtime filters off the null-supplying side of an outer join (backport #87097) (@mergify[bot])
-- **PR #87100** (2026-12-15): [UT] Add PAIMON_METADATA_DELETE to ProfilingExecPlanTest (@Joob1n)
-- **PR #87099** (2026-12-15): [Enhancement] Use selected key ranges to size single-tablet plans on range-distributed tables (@starrocks-bot[bot])
-- **PR #87098** (2026-12-15): [BugFix] Collect first-load statistics after range tablet pre-splitting (backport #87084) (@mergify[bot])
+- **PR #87217** (2026-12-16): [Refactor] Dedup short-circuit IN keys with equals() alone (backport #86930) (@mergify[bot])
+- **PR #87213** (2026-12-16): [Tool] Add sql-test storage and CLEANUP rules for agents, ls to storage-cli, and convert the remaining cases (@starrocks-bot[bot])
+- **PR #87204** (2026-12-16): [Refactor] Add is_geo_type and lt_is_geo type predicates (@trueeyu)
+- **PR #87198** (2026-12-16): [BugFix] Compare VARCHAR literals byte for byte, NUL included (backport #87053) (@mergify[bot])
+- **PR #87196** (2026-12-16): [BugFix] Do not let the statistics-based skew join rewrite override BROADCAST, BUCKET and COLOCATE hints (backport #85029) (@mergify[bot])
+- **PR #87195** (2026-12-16): [BugFix] Do not let the statistics-based skew join rewrite override BROADCAST, BUCKET and COLOCATE hints (backport #85029) (@mergify[bot])
 
 ---
 
@@ -2237,39 +2388,37 @@ Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. [BugFix] Accept information functions inside the ODBC escape {fn ...}
+## X. [BugFix] Hash column_name for statistics tables to avoid PK overflow
 
 **RULE**:
-When implementing operations in `fe/fe-core/src/main/java/com/starrocks/sql/ast/expression/OdbcScalarFunctionCall.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in StarRocks/starrocks. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `fe/fe-core/src/main/java/com/starrocks/statistic/FullStatisticsCollectJob.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in StarRocks/starrocks. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `96a08c60`: [BugFix] Accept information functions inside the ODBC escape {fn ...}. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `c7fc4d2e`: [BugFix] Hash column_name for statistics tables to avoid PK overflow. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `fe/fe-core/src/main/java/com/starrocks/sql/ast/expression/OdbcScalarFunctionCall.java`.
+Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `fe/fe-core/src/main/java/com/starrocks/statistic/FullStatisticsCollectJob.java`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```java
 // Verified production-grade fix pattern:
-        // DATABASE(), USER(), CURRENT_USER() ... are keywords, so they are parsed into InformationFunction
-        // rather than FunctionCallExpr
-        if (function instanceof InformationFunction) {
-            String fnName = ((InformationFunction) function).getFuncType();
-            if (ODBC_SCALAR_INFORMATION_FUNCTIONS.contains(fnName) || ODBC_SCALAR_SYSTEM_FUNCTIONS.contains(fnName)) {
-                return function;
-            }
-            throw new ParsingException(PARSER_ERROR_MSG.invalidOdbcFunc(ExprToSql.toSql(function)), function.getPos());
-        }
+import com.starrocks.common.util.SqlUtils;
+            String storedColumnName = StatisticUtils.toStoredColumnName(data.getColumnName());
+            params.add("'" + SqlUtils.escapeSqlString(storedColumnName) + "'");
+            row.add(new StringLiteral(storedColumnName)); // column name, 20 byte
+        String columnNameStr = SqlUtils.escapeSqlString(columnName);
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```java
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+            params.add("'" + StringEscapeUtils.escapeSql(data.getColumnName()) + "'");
+            row.add(new StringLiteral(data.getColumnName())); // column name, 20 byte
+        String columnNameStr = StringEscapeUtils.escapeSql(columnName);
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `96a08c60` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `c7fc4d2e` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

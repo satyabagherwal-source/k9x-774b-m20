@@ -19570,3 +19570,5 @@ Every entry in this ledger must capture:
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `fee88759` | Multi-dimensional audit evidence | 2026-12-16T21:01:16.515Z |
 | `learn-huggingface-fusioncow-sulphur-3` | `https://huggingface.co/FusionCow/Sulphur-3` | `hf-fusionc` | Multi-dimensional audit evidence | 2026-12-16T21:11:47.075Z |
 | `learn-github-shayanabbas1-dbdelve` | `https://github.com/ShayanAbbas1/dbdelve` | `bb086f0b` | Multi-dimensional audit evidence | 2026-12-16T21:12:01.959Z |
+| `learn-huggingface-xiaomi-research-xiaomi-ocr-0` | `https://huggingface.co/xiaomi-research/Xiaomi-OCR-0` | `hf-xiaomi-` | Multi-dimensional audit evidence | 2026-12-16T21:22:04.165Z |
+| `learn-github-starrocks-starrocks` | `https://github.com/StarRocks/starrocks` | `39cf8de7` | Multi-dimensional audit evidence | 2026-12-16T21:22:28.406Z |
