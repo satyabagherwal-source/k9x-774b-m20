@@ -19499,3 +19499,7 @@
 | `CYCLE-20261216-SG8C` | `2026-12-16T18:29:09.036Z` | `Bitterbot-AI/bitterbot-desktop` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/bitterbot-ai-bitterbot-desktop-learnings.md` | Yes (`55915f0e...`) |
 | `CYCLE-20261216-SGST` | `2026-12-16T18:29:09.773Z` | `tursodatabase/libsql` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14465` | Yes (`77d64bd4...`) |
 | `CYCLE-2026-12-16-PROJ-EVOLVE` | `2026-12-16T18:29:55.072Z` | `bitterbot-ai-bitterbot-desktop` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-9B4D2006` [Domain H] | Yes (`681d7e11...`) |
+| `CYCLE-20261216-8IQY` | `2026-12-16T18:41:38.794Z` | `OliviaRossi/Minimax-h3_Singularity-x-10Eros-Max_PRISM` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-oliviarossi-minimax-h3_singularity-x-10eros-max_prism-learnings.md` | Yes (`1e084ec9...`) |
+| `CYCLE-20261216-8S51` | `2026-12-16T18:41:50.965Z` | `loft-sh/vcluster` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14466` | Yes (`d0cdfe5c...`) |
+| `CYCLE-20261216-8X18` | `2026-12-16T18:41:57.308Z` | `tursodatabase/turso` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14467` | Yes (`49aab20d...`) |
+| `CYCLE-2026-12-16-PROJ-EVOLVE` | `2026-12-16T18:42:35.800Z` | `loft-sh-vcluster` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-K-354850F2` [Domain K] | Yes (`d71bb325...`) |

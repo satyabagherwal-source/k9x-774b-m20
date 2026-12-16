@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261214-ZKHD",
-    "timestamp": "2026-12-14T18:03:21.073Z",
-    "repository": "rtk-ai/rtk",
-    "learningId": "learn-github-rtk-ai-rtk",
-    "contentHash": "e54aa31fae8a120d610483bcc860bb6181c9962a9b9cd0c2a0ba69327d77d89b",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261214-ZNWY",
-    "timestamp": "2026-12-14T18:03:25.522Z",
-    "repository": "TableProApp/TablePro",
-    "learningId": "learn-github-tableproapp-tablepro",
-    "contentHash": "1d4262bfbdbf46f69b36593d22b8a65e2a4a30037cdd702b298cc24607e038f8",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261214-FQSP",
-    "timestamp": "2026-12-14T18:15:55.753Z",
-    "repository": "sxyazi/yazi",
-    "learningId": "learn-github-sxyazi-yazi",
-    "contentHash": "4b4d8776304099893668a5d8357fd98152474a5c1b258f8e50e1367b2c15902d",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261214-FY1Y",
     "timestamp": "2026-12-14T18:16:05.158Z",
     "repository": "kumahq/kuma",
@@ -7490,6 +7445,51 @@
     "repository": "tursodatabase/libsql",
     "learningId": "learn-github-tursodatabase-libsql",
     "contentHash": "77d64bd41611600dc70a3c5e3ec71bcfd8290d900d387a8e01d98c3a99f86ee0",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261216-8IQY",
+    "timestamp": "2026-12-16T18:41:38.794Z",
+    "repository": "OliviaRossi/Minimax-h3_Singularity-x-10Eros-Max_PRISM",
+    "learningId": "learn-huggingface-oliviarossi-minimax-h3_singularity-x-10eros-max_prism",
+    "contentHash": "1e084ec9a1422cfc50dfbf6df35cd6bd32d7b8aee1ff8b39e827337ec512e53d",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261216-8S51",
+    "timestamp": "2026-12-16T18:41:50.965Z",
+    "repository": "loft-sh/vcluster",
+    "learningId": "learn-github-loft-sh-vcluster",
+    "contentHash": "d0cdfe5c96664c2ecc57605a94f2dbdbdea5f9d29f306c328d5599bb0a260369",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261216-8X18",
+    "timestamp": "2026-12-16T18:41:57.308Z",
+    "repository": "tursodatabase/turso",
+    "learningId": "learn-github-tursodatabase-turso",
+    "contentHash": "49aab20dbc3d57149196729e68c7b834806ebc2f8607c69b5a2e6ca7d2450f03",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

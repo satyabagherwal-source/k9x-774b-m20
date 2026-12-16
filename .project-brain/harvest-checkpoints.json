@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-16T18:29:09.792Z",
+  "last_updated": "2026-12-16T18:41:57.324Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -9516,14 +9516,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-tursodatabase-turso",
-      "content_hash": "ceabbaef09ec9c7b3c4aed572f9c64cbc55290151ba51b9b224f4ce6bf9bbb2b",
-      "verified_at": "2026-12-15T19:28:22.918Z",
+      "content_hash": "49aab20dbc3d57149196729e68c7b834806ebc2f8607c69b5a2e6ca7d2450f03",
+      "verified_at": "2026-12-16T18:41:57.323Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-15T19:28:22.918Z"
+      "last_updated": "2026-12-16T18:41:57.323Z"
     },
     "carbon-design-system/carbon": {
       "repository": "carbon-design-system/carbon",
@@ -11046,14 +11046,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-loft-sh-vcluster",
-      "content_hash": "14208cf56c512a8aae3e27628a70a0870897d993994a6b8f8ab127b14db63b4e",
-      "verified_at": "2026-12-15T15:07:10.660Z",
+      "content_hash": "d0cdfe5c96664c2ecc57605a94f2dbdbdea5f9d29f306c328d5599bb0a260369",
+      "verified_at": "2026-12-16T18:41:50.980Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-15T15:07:10.660Z"
+      "last_updated": "2026-12-16T18:41:50.980Z"
     },
     "arkivanov/Decompose": {
       "repository": "arkivanov/Decompose",
@@ -17421,14 +17421,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-oliviarossi-minimax-h3_singularity-x-10eros-max_prism",
-      "content_hash": "a612b34a5bc26490f99842111dde2fceece84f2404ff3ef4d48cb2d151ba35da",
-      "verified_at": "2026-12-08T14:47:00.228Z",
+      "content_hash": "1e084ec9a1422cfc50dfbf6df35cd6bd32d7b8aee1ff8b39e827337ec512e53d",
+      "verified_at": "2026-12-16T18:41:38.818Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T14:47:00.228Z"
+      "last_updated": "2026-12-16T18:41:38.818Z"
     },
     "LiquidAI/LFM3-1.7B-GGUF": {
       "repository": "LiquidAI/LFM3-1.7B-GGUF",

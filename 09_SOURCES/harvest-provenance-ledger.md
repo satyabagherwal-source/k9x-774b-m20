@@ -19532,3 +19532,7 @@ Every entry in this ledger must capture:
 | `learn-github-bitterbot-ai-bitterbot-desktop` | `https://github.com/Bitterbot-AI/bitterbot-desktop` | `e3046054` | Multi-dimensional audit evidence | 2026-12-16T18:29:09.043Z |
 | `learn-github-tursodatabase-libsql` | `https://github.com/libsql/libsql` | `ebdb7b6d` | Multi-dimensional audit evidence | 2026-12-16T18:29:09.779Z |
 | `learn-dom-h-9b4d2006` | `project://bitterbot-ai-bitterbot-desktop` | `e3046054` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/bitterbot-ai-bitterbot-desktop-learnings.md` | 2026-12-16T18:29:55.072Z |
+| `learn-huggingface-oliviarossi-minimax-h3_singularity-x-10eros-max_prism` | `https://huggingface.co/OliviaRossi/Minimax-h3_Singularity-x-10Eros-Max_PRISM` | `hf-oliviar` | Multi-dimensional audit evidence | 2026-12-16T18:41:38.800Z |
+| `learn-github-loft-sh-vcluster` | `https://github.com/loft-sh/vcluster` | `d82a58ba` | Multi-dimensional audit evidence | 2026-12-16T18:41:50.971Z |
+| `learn-github-tursodatabase-turso` | `https://github.com/tursodatabase/limbo` | `7fd32d35` | Multi-dimensional audit evidence | 2026-12-16T18:41:57.314Z |
+| `learn-dom-k-354850f2` | `project://loft-sh-vcluster` | `d82a58ba` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/loft-sh-vcluster-learnings.md` | 2026-12-16T18:42:35.800Z |

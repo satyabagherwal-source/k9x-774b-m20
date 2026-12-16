@@ -38,8 +38,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-16T18:29:13.985Z",
-    "lastVerified": "2026-12-16T18:29:13.985Z",
+    "lastChecked": "2026-12-16T18:42:01.066Z",
+    "lastVerified": "2026-12-16T18:42:01.066Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -142,8 +142,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-16T17:43:31.139Z",
-    "lastVerified": "2026-12-16T17:43:31.139Z",
+    "lastChecked": "2026-12-16T18:41:49.981Z",
+    "lastVerified": "2026-12-16T18:41:49.981Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -206,9 +206,9 @@
   "microsoft-security-101": {
     "name": "Security-101",
     "officialUrl": "https://github.com/microsoft/Security-101",
-    "lastChecked": "2026-12-16T09:34:43.128Z",
+    "lastChecked": "2026-12-16T18:41:44.879Z",
     "revisionIdentifier": "b0a31ff7",
-    "lastVerified": "2026-12-16T09:34:43.128Z"
+    "lastVerified": "2026-12-16T18:41:44.879Z"
   },
   "meilisearch-meilisearch": {
     "name": "meilisearch/meilisearch",
@@ -1687,14 +1687,14 @@
     "officialUrl": "https://github.com/loft-sh/vcluster",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-15T15:07:08.518Z",
-    "lastVerified": "2026-12-15T15:07:08.518Z",
+    "lastChecked": "2026-12-16T18:41:49.203Z",
+    "lastVerified": "2026-12-16T18:41:49.203Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-loft-sh-vcluster",
-    "contentHash": "14208cf56c512a8aae3e27628a70a0870897d993994a6b8f8ab127b14db63b4e",
+    "contentHash": "d0cdfe5c96664c2ecc57605a94f2dbdbdea5f9d29f306c328d5599bb0a260369",
     "promotedRulesCount": 1,
-    "recentFixesCount": 3,
+    "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -2192,9 +2192,9 @@
   "expo-create-react-native-app": {
     "name": "create-react-native-app",
     "officialUrl": "https://github.com/expo/create-react-native-app",
-    "lastChecked": "2026-12-13T12:52:18.892Z",
+    "lastChecked": "2026-12-16T18:41:40.086Z",
     "revisionIdentifier": "3a7b11ee",
-    "lastVerified": "2026-12-13T12:52:18.892Z"
+    "lastVerified": "2026-12-16T18:41:40.086Z"
   },
   "kubeedge-kubeedge": {
     "name": "kubeedge",
@@ -3122,9 +3122,9 @@
   "ekzhang-bore": {
     "name": "bore",
     "officialUrl": "https://github.com/ekzhang/bore",
-    "lastChecked": "2026-12-15T02:48:10.789Z",
+    "lastChecked": "2026-12-16T18:41:34.895Z",
     "revisionIdentifier": "00a735a8",
-    "lastVerified": "2026-12-15T02:48:10.789Z"
+    "lastVerified": "2026-12-16T18:41:34.895Z"
   },
   "hf-ista-daslab-qwen3.8-flash-next-gsq-rco-gguf": {
     "name": "ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF",
@@ -6994,14 +6994,14 @@
     "officialUrl": "https://github.com/tursodatabase/limbo",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-15T11:23:01.330Z",
-    "lastVerified": "2026-12-15T11:23:01.330Z",
+    "lastChecked": "2026-12-16T18:41:55.597Z",
+    "lastVerified": "2026-12-16T18:41:55.597Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-tursodatabase-turso",
-    "contentHash": "6dc78cb854357db15b83e66e2dd2d9167667689db2698d225a02d62c233f0ca7",
+    "contentHash": "49aab20dbc3d57149196729e68c7b834806ebc2f8607c69b5a2e6ca7d2450f03",
     "promotedRulesCount": 1,
-    "recentFixesCount": 3,
+    "recentFixesCount": 7,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -12956,6 +12956,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-liquidai-lfm3-audio-2b",
     "contentHash": "e6389b855b7fd31da52e667da2f9c945fb431529391c0472a5e42af5e5ac2cae",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-oliviarossi-minimax-h3_singularity-x-10eros-max_prism": {
+    "name": "OliviaRossi/Minimax-h3_Singularity-x-10Eros-Max_PRISM",
+    "officialUrl": "https://huggingface.co/OliviaRossi/Minimax-h3_Singularity-x-10Eros-Max_PRISM",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-16T18:41:37.792Z",
+    "lastVerified": "2026-12-16T18:41:37.792Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-oliviarossi-minimax-h3_singularity-x-10eros-max_prism",
+    "contentHash": "1e084ec9a1422cfc50dfbf6df35cd6bd32d7b8aee1ff8b39e827337ec512e53d",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

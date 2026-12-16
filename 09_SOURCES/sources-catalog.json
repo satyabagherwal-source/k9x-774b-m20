@@ -6263,10 +6263,10 @@
     "repository": "tursodatabase/turso",
     "platform": "github",
     "sourceUrl": "https://github.com/tursodatabase/limbo",
-    "sourceVersion": "da660f9f",
+    "sourceVersion": "7fd32d35",
     "license": "MIT",
-    "contentHash": "6dc78cb854357db15b83e66e2dd2d9167667689db2698d225a02d62c233f0ca7",
-    "lastHarvestedAt": "2026-12-15T11:23:02.768Z",
+    "contentHash": "49aab20dbc3d57149196729e68c7b834806ebc2f8607c69b5a2e6ca7d2450f03",
+    "lastHarvestedAt": "2026-12-16T18:41:57.314Z",
     "learningId": "learn-github-tursodatabase-turso"
   },
   "carbon-design-system-carbon": {
@@ -7333,10 +7333,10 @@
     "repository": "loft-sh/vcluster",
     "platform": "github",
     "sourceUrl": "https://github.com/loft-sh/vcluster",
-    "sourceVersion": "ab9e4d57",
+    "sourceVersion": "d82a58ba",
     "license": "Apache-2.0",
-    "contentHash": "14208cf56c512a8aae3e27628a70a0870897d993994a6b8f8ab127b14db63b4e",
-    "lastHarvestedAt": "2026-12-15T15:07:10.648Z",
+    "contentHash": "d0cdfe5c96664c2ecc57605a94f2dbdbdea5f9d29f306c328d5599bb0a260369",
+    "lastHarvestedAt": "2026-12-16T18:41:50.971Z",
     "learningId": "learn-github-loft-sh-vcluster"
   },
   "arkivanov-decompose": {
@@ -11585,8 +11585,8 @@
     "sourceUrl": "https://huggingface.co/OliviaRossi/Minimax-h3_Singularity-x-10Eros-Max_PRISM",
     "sourceVersion": "hf-oliviarossi-minimax-h3_singularity-x-10eros-max_prism",
     "license": "Open-Source",
-    "contentHash": "a612b34a5bc26490f99842111dde2fceece84f2404ff3ef4d48cb2d151ba35da",
-    "lastHarvestedAt": "2026-12-08T14:47:00.216Z",
+    "contentHash": "1e084ec9a1422cfc50dfbf6df35cd6bd32d7b8aee1ff8b39e827337ec512e53d",
+    "lastHarvestedAt": "2026-12-16T18:41:38.800Z",
     "learningId": "learn-huggingface-oliviarossi-minimax-h3_singularity-x-10eros-max_prism"
   },
   "hf-liquidai-lfm3-1.7b-gguf": {

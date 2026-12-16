@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-16T18:29:09.787Z",
-  "total_cycles_completed": 18348,
-  "total_learnings_persisted": 18348,
-  "total_rules_promoted": 15654,
+  "last_updated": "2026-12-16T18:41:57.321Z",
+  "total_cycles_completed": 18351,
+  "total_learnings_persisted": 18351,
+  "total_rules_promoted": 15656,
   "history": [
-    {
-      "timestamp": "2026-12-16T02:30:10.412Z",
-      "repository": "gauthierpiarrette/highball",
-      "learningId": "learn-github-gauthierpiarrette-highball",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-16T02:30:13.324Z",
-      "repository": "pulumi/pulumi",
-      "learningId": "learn-github-pulumi-pulumi",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-16T02:42:39.021Z",
-      "repository": "ShiGuangSchedule/shiguangschedule",
-      "learningId": "learn-github-shiguangschedule-shiguangschedule",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-16T02:42:45.569Z",
       "repository": "doobidoo/mcp-memory-service",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-16T18:29:09.787Z",
       "repository": "tursodatabase/libsql",
       "learningId": "learn-github-tursodatabase-libsql",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-16T18:41:38.807Z",
+      "repository": "OliviaRossi/Minimax-h3_Singularity-x-10Eros-Max_PRISM",
+      "learningId": "learn-huggingface-oliviarossi-minimax-h3_singularity-x-10eros-max_prism",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-16T18:41:50.978Z",
+      "repository": "loft-sh/vcluster",
+      "learningId": "learn-github-loft-sh-vcluster",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-16T18:41:57.321Z",
+      "repository": "tursodatabase/turso",
+      "learningId": "learn-github-tursodatabase-turso",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

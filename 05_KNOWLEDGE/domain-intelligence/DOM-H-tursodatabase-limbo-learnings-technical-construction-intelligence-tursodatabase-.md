@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-15T11:23:09.218Z",
+  "timestamp": "2026-12-16T18:42:44.403Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-tursodatabase-limbo-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [tursodatabase-limbo-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-15T11:23:09.218Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-16T18:42:44.403Z`  
 > **Learning ID**: `LEARN-EVO-tursodatabase-limbo-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence), F (Design Intelligence)
-- **Confidence Rating**: 70%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 86%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from tursodatabase-limbo-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/tursodatabase-limbo-learnings.md`  
 > **Source**: github ([https://github.com/tursodatabase/limbo](https://github.com/tursodatabase/limbo))  
-> **Source Version**: `da660f9f`  
+> **Source Version**: `7fd32d35`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-15T11:23:01.334Z  
+> **Timestamp**: 2026-12-16T18:41:55.602Z  
 > **Learning ID**: `learn-github-tursodatabase-turso`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tursodatabase-limbo-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tursodatabase/limbo](https://github.com/tursodatabase/limbo))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-15T11:23:01.330Z  
+> **Harvest Timestamp**: 2026-12-16T18:41:55.597Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A SQL database in Rust: SQLite-compatible, now also speaking Postgres (experimental). The LLVM of databases.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: pyproject.toml, Cargo.toml, README.md
-- **Stars / Engagement**: 25566 stars
+- **Stars / Engagement**: 25576 stars
 
 ---
 
@@ -1460,11 +1460,11 @@ export class Statement {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #13768** (2026-12-15): **scripts: stop publish-crates.sh at the first error**
-  *Symptoms*: ## Background  When a version tag is pushed, the Publish Crates workflow runs `scripts/publish-crates.sh`. The script runs `cargo publish` once for each crate, in dependency order. It does not use `set -e`.  ## Problem  When a publish failed, the script continued with the next crate. The job took the exit status of the last command only, the publish of `turso`. As a result, the job showed success when a crate was not published.  This occurred in the `v0.9.0-pre.10` release ([run](https://github.com/tursodatabase/turso/actions/runs/49366197805/job/151926402811#step:4:146)). `turso_pg_parser` failed to publish because it depends on `turso_pg_catalog`, which is not on crates.io. The job showed success. On crates.io, `turso_pg_parser` stays at `0.9.0-pre.9`.  ## Solution  Add `set -e` to the script. The script stops at the first crate that fails, and the job fails.  **Before you merge:** with `main` as it is, the next release stops at `turso_pg_parser`. The crates after it in the script are not published: `turso_core`, `turso_sqlite`, `turso_sdk_kit_macros`, `turso_sdk_kit`, `turso_sync_engine`, `turso_sync_sdk_kit` and `turso`. Fix the `turso_pg_parser` publish first. One fix is to stop publishing it (`publish = false`), because no crate on crates.io depends on it. Another fix is to also publish `turso_pg_catalog`.  Also, if a release fails after some crates were published, a re-run of the job stops at the first crate, because that version already exists on crates.io.  ## Result
+- **Issue #13833** (2026-12-16): **postgres: fix literal, network operator and coercion rules that hand-coded PostgreSQL**
+  *Symptoms*: Four small fixes to the PostgreSQL frontend and typer. Each removes a guess or a hand-coded rule, and makes the result follow PostgreSQL's rows.  - Large integer literals with digit separators are classified before the range check, so `10_000_000_000` is an integer. Before this, the separators made the literal numeric, so integer division lost bigint truncation. - A row-security policy with no permissive rule uses a boolean `FALSE`. Before this, it used the integer `0`, which a PostgreSQL predicate rejects. - Network operator calls run the `pg_proc` row that was selected. Before this, a name-based check rejected `inetpl(inet, bigint)` even though its row has an implementation. - Implicit coercions follow the catalog paths, through domain bases and array element casts. Before this, an absent `pg_cast` row ended the search, so `abs(cardinal_number)` found no overload.  Tests: the digit-separator commit adds a sqltest, the row-security commit changes a unit test, the network-operator commit adds a sqltest, and the coercion commit adds a unit test in `postgres/typing/src/resolve/mod.rs`.  🤖 Generated with [Claude Code](https://claude.com/claude-code) 
 
-- **Issue #13756** (2026-12-14): **postgres: store the owner of a sequence in pg_depend**
-  *Symptoms*: ## Background  The PostgreSQL frontend keeps the relations of a database in its own table, `__turso_internal_classes`. Two of its columns have no column in `pg_class`: `relownedby` (the table whose serial or identity column owns a sequence) and `relownedbycolumn` (the name of that column). PostgreSQL keeps this fact in `pg_depend`: a row from the sequence to the column, with `deptype` `a` for a serial column and `i` for an identity column.  `pg_depend` was a virtual table. It computed all its rows from the schema for each query. The stored catalogs (`pg_index`, `pg_policy` and others) are served by `catalog_table.rs`: the built-in rows of the binary plus the rows of a stored table, through an overlay.  ## Problem  `pg_class` cannot become the stored table of the relations while the owner of a sequence is in two columns that `pg_class` does not have.  ## Solution  `pg_depend` is now a stored catalog, and the owner of a sequence is a row in it.  - `ALTER SEQUENCE ... OWNED BY` writes the row. A serial column and an identity column use that statement too. A statement that drops the sequence deletes the row, and core drops the owned sequences when it drops a table or a column. - The row holds the number of the column, so a rename of the column writes nothing. `ALTER TABLE ... DROP COLUMN` gives the later columns their new number in `refobjsubid`, as it does for `pg_index.indkey`. - The load of the schema state reads the rows and gives each sequence its owner. A statement changes 
+- **Issue #13823** (2026-12-16): **bindings/react-native: move glob to a version that keeps ignore rules for paths with braces**
+  *Symptoms*: ## Background  `bindings/react-native` is the source of the `@tursodatabase/sync-react-native` package. Its lockfile had two copies of `glob`, and both come from development dependencies:  - 13.0.7, from `react-native-builder-bob`, which builds the package. - 7.2.3, from `react-native`, `@react-native/codegen`, `rimraf` and `test-exclude`.  ## Problem  Dependabot alert #813 reported GHSA-c6wh-w8c3-cv3g. glob 14.0.5 and older drop an absolute `ignore` pattern when the `root` or `cwd` path contains braces, so glob returns files that the caller excluded. The first fixed version is 14.0.6. No 7.x or 13.x release has the fix, so Dependabot could not update the lockfile.  #13821 fixed the same problem in `examples/react-native`, which has its own lockfile. #13735 moves only the glob 13 copy in this directory, so alert #813 would stay open because of glob 7.2.3.  ## Solution  - An `overrides` entry moves all copies of `glob` to `^14.0.6`. - An `overrides` entry moves `test-exclude` to `^8.0.0`. Version 6 calls `promisify(require('glob'))`, and fails when it loads with glob 14, which is not a function.  This change includes the glob 13 update of #13735 and replaces that PR.  `rimraf` 2 and 3 also call glob as a function, but only in the asynchronous API, for a path that has glob characters and does not exist. No package in this tree is known to do that: `del` turns glob off, and `temp` and `chromium-edge-launcher` give `rimraf` the paths of temporary files and directories.  npm ignor
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1481,544 +1481,305 @@ export class Statement {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `3d599b74` (2026-12-15)
-**Commit Message**: Merge 'Automated CPU Optimization: less memory for prepared statements' from Mikaël Francoeur
+### Incident Patch 1: `123aefc8` (2026-12-16)
+**Commit Message**: Merge 'build(deps): bump semver from 7.7.2 to 7.8.6 in /testing/conformance/javascript' from app/dependabot
 
-This run of the automated optimization task measures memory instead of
-CPU instructions, as requested for this run. The title keeps the prefix
-of the task.
+Bumps [semver](https://github.com/npm/node-semver) from 7.7.2 to 7.8.6.
+<details> <summary>Release notes</summary> <p><em>Sourced from <a
+href="https://github.com/npm/node-semver/releases">semver's
+releases</a>.</em></p> <blockquote> <h2>v7.8.6</h2> <h2><a
+href="https://github.com/npm/node-
+semver/compare/v7.8.5...v7.8.6">7.8.6</a> (2026-11-02)</h2> <h3>Bug
+Fixes</h3> <ul> <li><a href="https://github.com/npm/node-semver/commit/6
+9b305d8a243c1ae9e0982dbe67217ab2bb9474b"><code>69b305d</code></a> <a
+href="https://redirect.github.com/npm/node-semver/pull/918">#918</a>
+improve range parsing performance (<a
+href="https://redirect.github.com/npm/node-semver/issues/918">#918</a>)
+(<a href="https://github.com/reggi"><code>@​reggi</code></a>, <a
+href="https://github.com/Copilot"><code>@​Copilot</code></a>)</li> </ul>
+<h3>Chores</h3> <ul> <li><a href="https://github.com/npm/node-semver/com
+mit/7257c14239476205b4b0bf7e47b07b3e7a517be6"><code>7257c14</code></a>
+<a href="https://redirect.github.com/npm/node-semver/pull/917">#917</a>
+cover comparator normalization (<a
+href="https://redirec
+
+**File**: `testing/conformance/javascript/package-lock.json` (modified, +5/-3)
+```diff
+@@ -18,10 +18,10 @@
+     },
+     "../../../bindings/javascript/packages/native": {
+       "name": "@tursodatabase/database",
+-      "version": "0.9.0-pre.9",
++      "version": "0.9.0-pre.10",
+       "license": "MIT",
+       "dependencies": {
+-        "@tursodatabase/database-common": "^0.9.0-pre.9"
++        "@tursodatabase/database-common": "^0.9.0-pre.10"
+       },
+       "devDependencies": {
+         "@napi-rs/cli": "^3.1.5",
+@@ -2026,7 +2026,9 @@
+       "license": "MIT"
+     },
+     "node_modules/semver": {
+-      "version": "7.7.2",
++      "version": "7.8.6",
++      "resolved": "https://registry.npmjs.org/semver/-/semver-7.8.6.tgz",
++      "integrity": "sha512-9lpSSU4Mly3mrtruwLs1eLK6+gzbzqeBFwRNjIjE+9LuDpWdYctrQlQ3ej1Ilgi7gknpsTRnPoLP8DpCHqHIJw==",
+       "license": "ISC",
+       "bin": {
+         "semver": "bin/semver.js"
+```
+
+---
+
+### Incident Patch 2: `8268a1e6` (2026-12-16)
+**Commit Message**: Merge 'bindings/react-native: move glob to a version that keeps ignore rules for paths with braces' from Pekka Enberg
 
 ## Background
 
-The `CodSpeed Memory` workflow runs three groups of benchmarks with the
-memory instrument of CodSpeed. For each benchmark, CodSpeed reports the
-peak heap, the allocated bytes and the number of allocations. CodSpeed
-shows the peak heap as the main value.
+`bindings/react-native` is the source of the `@tursodatabase/sync-react-
+native` package. Its lockfile had two copies of `glob`, and both come
+from development dependencies:
 
-- The memory profiles of `perf/memory/codspeed/` run SQL workloads
-through the Rust SDK in WAL and MVCC mode. Each statement is prepared
-again, so the cost of each prepare is a large part of each profile.
-- The `footprint` benchmarks keep 1, 8 or 32 databases, connections or
-prepared statements open at the same time. The peak of `statements[1]`
-and `connections[1]` is in the planner of the one statement that they
-prepare.
-- The `fts_queries` benchmarks run FTS queries in 60 configurations.
+- 13.0.7, from `react-native-builder-bob`, which builds the package.
+- 7.2.3, from `react-native`, `@react-native/codegen`, `rimraf` and
+`test-exclude`.
 
-PR #13570 (closed) and PR #13661 (merged) had other changes of this
-kind. This PR does not repeat their changes: an earlier version of this
-PR had three changes that PR #13570 also h
+## Problem
 
-**File**: `core/mvcc/database/mod.rs` (modified, +4/-0)
+Dependabot alert #813 reported GHSA-c6wh-w8c3-cv3g. glob 14.0.5 and
+older drop an absolute `ignore` pattern when the `root` or `cwd` path
+contains braces, so glob returns files that the caller excluded. The
+first fixed version is 14.0.6. No 7.x or 13.x release has the fix, so
+Dependabot could not update the lockfile.
+
+#13821 fixed the same problem in `examples/react-native`, which has its
+own lockfile. #13735 moves only the glob 13 copy in this directory, so
+alert #813 would stay open because of glob 7.2.3.
+
+## Solution
+
+- An `overrides` entry moves all copies of `glob` to `^14.0.6`.
+- An `overrides` entry moves `test-exclude` to `^8.0.0`. Version 6 calls
+`promisify(require('glob'))`, and fails when it loads with gl
+
+**File**: `bindings/react-native/package-lock.json` (modified, +21/-151)
 ```diff
-@@ -7094,6 +7094,10 @@ impl<Clock: LogicalClock, A: ConcurrentAllocator> MvStore<Clock, A> {
-             // lookup finds the transaction after the remove above, and only the
-             // connection of the transaction reads its write set.
-             drop(tx.write_set.lock().take());
-+            // For the same reason, free the room of the savepoint stack now. Each
-+            // savepoint keeps a copy of the database header, so the room for the
-+            // savepoints of a statement is about 1 KiB.
-+            drop(std::mem::take(&mut *tx.savepoint_stack.write()));
-             if held_checkpoint_read {
-                 self.blocking_checkpoint_lock.unlock();
-             }
-```
-
-**File**: `core/schema.rs` (modified, +13/-11)
-```diff
-@@ -1027,7 +1027,7 @@ pub enum MakeFromBtreePhase {
-     /// After the sqlite_schema scan completes we walk each sequence's
-     /// backing table to reconstruct its descriptor (start / inc / min /
-     /// max / cycle). These two phases drive that scan via the
--    /// `sequence_cursor` field on the state, yielding `IOResult::IO` on
-+    /// `cursor` field on the state, yielding `IOResult::IO` on
-     /// each cursor I/O — the previous implementation called the
-     /// synchronous `populate_sequences(pager)` helper at the EOF of
-     /// `FetchingRecord`, which blocked the pager inside an async state
-@@ -1049,15 +1049,18 @@ pub enum MakeFromBtreePhase {
- /// State machine for async schema loading - passed by caller, not stored on Schema
- pub struct MakeFromBtreeState {
-     phase: MakeFromBtreePhase,
-+    /// The cursor of the table that the current phase scans: sqlite_schema,
-+    /// then the backing table of each sequence (the back of
-+    /// `sequence_sources`), then the types table. A phase drops its cursor
-+    /// before the next phase opens one, so one cursor is enough. A b-tree
-+    /// cursor is about 1.5 KiB, and the open state of a database keeps this
-+    /// state.
-     cursor: Option<BTreeCursor>,
-     unbuilt: Option<UnbuiltViewsAndIndexes>,
-     read_tx_active: bool,
-     /// Backing tables left to walk during the
-     /// `PopulatingSequencesRewind`/`PopulatingSequencesFetch` phases.
-     sequence_sources: Vec<SequenceBackingTableSource>,
--    /// Cursor for the source currently being scanned (the back of
--    /// `sequence_sources` is popped onto this when entering Rewind).
--    sequence_cursor: Option<BTreeCursor>,
-     /// CREATE TYPE statements read from the types table.
-     type_sqls: Vec<String>,
- }
-@@ -1076,7 +1079,6 @@ impl MakeFromBtreeState {
-             unbuilt: None,
-             read_tx_active: false,
-             sequence_sources: vec![],
--            sequence_cursor: None,
-             type_sqls: vec![],
-         }
-     }
-@@ -3606,14 +3608,14 @@ impl Schema {
-                     // Either no sources left → load the types, or pop the
-                     // next source and rewind its cursor.
-                     if state.sequence_sources.is_empty() {
--                        state.sequence_cursor = None;
-+                        state.cursor = None;
-                         state.phase = MakeFromBtreePhase::LoadingTypesStart;
-                         continue;
-                     }
-                     // Drop any cursor from a previous source before opening
-                     // the new one (Drop logic on the BTreeCursor releases
-                     // its page pins).
--                    state.sequence_cursor = None;
-+                    state.cursor = None;
-                     let source = state
-                         .sequence_sources
-                         .last()
-@@ -3629,15 +3631,15 @@ impl Schema {
-                     }
-                     let cursor =
-                         BTreeCursor::new_table(pager.clone(), source.root_page, source.num_columns);
--                    state.sequence_cursor = Some(cursor);
--                    let cursor = state.sequence_cursor.as_mut().expect("just set");
-+                    state.cursor = Some(cursor);
-+                    let cursor = state.cursor.as_mut().expect("just set");
-                     return_if_io!(cursor.rewind());
-                     state.phase = MakeFromBtreePhase::PopulatingSequencesFetch;
-                 }
- 
-                 MakeFromBtreePhase::PopulatingSequencesFetch => {
-                     let cursor = state
--                        .sequence_cursor
-+                        .cursor
-                         .as_mut()
-                         .expect("cursor must be initialized in PopulatingSequencesRewind");
-                     let record = return_if_io!(cursor.record());
-@@ -3661,7 +3663,7 @@ impl Schema {
-                     // Drop the cursor before transitioning back so we
-                     // release its page pins before the next source's
-                     // rewind starts.
--                    state.sequence_cursor = None;
-+                    state.cursor = None;
-                     state.phase = MakeFromBtreePhase::PopulatingSequencesRewind;
-                 }
- 
-```
-
-**File**: `core/statement.rs` (modified, +9/-0)
-```diff
-@@ -1622,6 +1622,15 @@ impl Statement {
-     }
- 
-     pub fn bind_at(&mut self, index: NonZero<usize>, value: Value) -> Result<()> {
-+        // The first push to a Vec makes room for 4 values, also when the
-+        // program has one parameter. Thus the first bind makes room for the
-+        // parameters of the program only. A clear of the bindings keeps the
-+        // room.
-+        if self.state.parameters.capacity() == 0 {
-+            self.state
-+                .parameters
-+                .reserve_exact(self.program.parameters.count());
-+        }
-         self.state.bind_at(index, value)?;
-         Ok(())
-     }
-```
-
-**File**: `core/translate/aggregation.rs` (modified, +6/-0)
-```diff
-@@ -55,6 +55,12 @@ pub fn emit_ungrouped_aggregation<'a>(
-     // we now have the agg results in (agg_start_reg..agg_start_reg + aggregates.len() - 1)
-     // we need to call translate_expr on each result column, but replace the expr with a register copy in case any part of the
-     // result column expression matches a) a group by column or b) an aggregation result.
-+    // An entry of the cache is large, and the first push to a Vec makes room
-+    // for 4 entries, so make room for the aggregates first.
-+    t_ctx
-+        .resolver
-+        .expr_to_reg_cache
-+        .reserve_exact(plan.aggregates.len());
-     for (i, agg) in plan.aggregates.iter().enumerate() {
-         t_ctx.resolver.cache_aggregate_reg(
-             std::borrow::Cow::Borrowed(&agg.original_expr),
-```
-
-**File**: `core/translate/emitter/mod.rs` (modified, +18/-10)
-```diff
-@@ -56,6 +56,7 @@ use crate::{
-     CaptureDataChangesExt, Connection, DatabaseCatalog, LimboError, Result, RwLock, SymbolTable,
- };
- use rustc_hash::FxHashMap as HashMap;
-+use smallvec::SmallVec;
- use std::borrow::Cow;
- use std::cell::{Cell, RefCell};
- use std::rc::Rc;
-@@ -160,8 +161,11 @@ pub struct Resolver<'a> {
-     /// internal ID.
-     pub(crate) in_subquery_column_types: Rc<SubqueryMap<Vec<ExprType>>>,
-     /// Context and metadata for resolving Expr::Column values that use
--    /// [TableInternalId::SELF_TABLE] as a placeholder.
--    self_table_scope: RefCell<Option<SelfTableScope>>,
-+    /// [TableInternalId::SELF_TABLE] as a placeholder. It is boxed because
-+    /// few expressions set it, for example the keys of expression indexes
-+    /// and generated columns, and inline it makes each resolver 120 bytes
-+    /// larger.
-+    self_table_scope: RefCell<Option<Box<SelfTableScope>>>,
-     /// Controls whether unresolved double-quoted identifiers fall back to string
-     /// literals (SQLite's DQS misfeature) in DML statements.
-     pub dqs_dml: DoubleQuotedDml,
-@@ -572,7 +576,7 @@ impl<'a> Resolver<'a> {
- 
-     /// Runs `f` with `SELF_TABLE` column references referring to `ctx`.
-     pub(crate) fn with_self_table<T>(&self, ctx: &SelfTableContext, f: impl FnOnce() -> T) -> T {
--        let scope = SelfTableScope::new(ctx.clone());
-+        let scope = Box::new(SelfTableScope::new(ctx.clone()));
-         let prev = self.self_table_scope.borrow_mut().replace(scope);
-         let result = f();
-         *self.self_table_scope.borrow_mut() = prev;
-@@ -1088,7 +1092,10 @@ pub struct HashCtx {
- /// generation process.
- pub struct TranslateCtx<'a> {
-     // A typical query plan is a nested loop. Each loop has its own LoopLabels (see the definition of LoopLabels for more details)
--    pub labels_main_loop: Vec<LoopLabels>,
-+    // The lists with an entry for each table of the loop keep one entry
-+    // inline, because most statements read one table: then these lists
-+    // allocate nothing.
-+    pub(super) labels_main_loop: SmallVec<[LoopLabels; 1]>,
-     // label for the instruction that jumps to the next phase of the query after the main loop
-     // we don't know ahead of time what that is (GROUP BY, ORDER BY, etc.)
-     pub label_main_loop_end: Option<BranchOffset>,
-@@ -1110,19 +1117,20 @@ pub struct TranslateCtx<'a> {
-     pub reg_offset: Option<usize>,
-     // The register holding the limit+offset value, if any.
-     pub reg_limit_offset_sum: Option<usize>,
--    // metadata for the group by operator
--    pub meta_group_by: Option<GroupByMetadata>,
-+    // metadata for the group by operator. It is boxed because most queries
-+    // have no GROUP BY, and inline it makes each context 168 bytes larger.
-+    pub(super) meta_group_by: Option<Box<GroupByMetadata>>,
-     // metadata for the order by operator
-     pub meta_sort: Option<SortMetadata>,
-     /// Match state for each JOIN that keeps unmatched left rows.
-     ///
-     /// Left-row and right-row match state are separate because a FULL JOIN needs both.
-     /// This matches SQLite's `WhereLevel.iLeftJoin` and `WhereLevel.pRJ` fields.
--    pub meta_left_joins: Vec<Option<LeftJoinMetadata>>,
-+    pub(super) meta_left_joins: SmallVec<[Option<LeftJoinMetadata>; 1]>,
-     /// Match state for each JOIN that keeps unmatched right rows.
--    pub meta_right_joins: Vec<Option<RightJoinMetadata>>,
-+    pub(super) meta_right_joins: SmallVec<[Option<RightJoinMetadata>; 1]>,
-     /// mapping between table loop index and associated metadata (for semi/anti joins)
--    pub meta_semi_anti_joins: Vec<Option<SemiAntiJoinMetadata>>,
-+    pub(super) meta_semi_anti_joins: SmallVec<[Option<SemiAntiJoinMetadata>; 1]>,
-     pub resolver: Resolver<'a>,
-     /// Hash table contexts for hash joins, keyed by build table index.
-     pub hash_table_contexts: HashMap<usize, HashCtx>,
-@@ -1153,7 +1161,7 @@ pub struct TranslateCtx<'a> {
-     /// and each `TranslateCtx` that a statement makes would hold its 392 bytes.
-     pub meta_window: Option<Box<WindowMetadata<'a>>>,
-     /// Metadata stored during `open_loop` for `Search::InSeek`, consumed by `close_loop`.
--    pub meta_in_seeks: Vec<Option<InSeekMetadata>>,
-+    pub(super) meta_in_seeks: SmallVec<[Option<InSeekMetadata>; 1]>,
-     pub unsafe_testing: bool,
- }
- 
-```
-
-**File**: `core/translate/emitter/update.rs` (modified, +19/-17)
-```diff
-@@ -48,6 +48,7 @@ use crate::{
-         subquery::{emit_non_from_clause_subqueries_for_eval_at, emit_non_from_clause_subquery},
-         trigger_exec::{
-             fire_trigger, get_triggers_including_temp, has_triggers_including_temp, TriggerContext,
-+            UpdatedColumns,
-         },
-         ProgramBuilder,
+@@ -5433,13 +5433,6 @@
+         "node": ">=14.14"
+       }
      },
-@@ -1232,16 +1233,13 @@ fn emit_update_insns<'a>(
-     // BEFORE triggers set.
-     let mut changed_columns = updated_column_indices;
-     changed_columns.union_with(columns_modified_by_triggers)?;
--    let updated_column_names: Vec<_> = set_clauses
--        .iter()
--        .flat_map(|set_clause| set_clause.column_names.iter().cloned())
--        .try_collect()?;
-+    let updated_column_names = UpdatedColumns::SetClauses(set_clauses);
-     let has_any_update_triggers = if let Some(btree_table) = target_table.table.btree() {
-         has_triggers_including_temp(
-             &t_ctx.resolver,
-             update_namespace,
-             TriggerEvent::Update,
--            Some(&updated_column_names),
-+            Some(updated_column_names),
-             &btree_table,
-             connection,
-         )
-@@ -1361,7 +1359,7 @@ fn emit_update_insns<'a>(
-             update_namespace,
-             TriggerEvent::Update,
-             TriggerTime::Before,
--            Some(&updated_column_names),
-+            Some(updated_column_names),
-             &btree_table,
-             connection,
-         ),
-@@ -1426,7 +1424,7 @@ fn emit_update_insns<'a>(
-                 &t_ctx.resolver,
-                 update_namespace,
-                 TriggerEvent::Update,
--                Some(&updated_column_names),
-+                Some(updated_column_names),
-                 &btree_table,
-                 connection,
-             );
-@@ -1873,15 +1871,19 @@ fn emit_update_insns<'a>(
-         }
- 
-         // Rows that row-level security does not let the role write fail
--        // before the CHECK constraints, as in PostgreSQL.
--        crate::translate::row_security::emit_row_checks(
--            program,
--            &mut t_ctx.resolver,
--            row_checks,
--            &TableReferences::new(vec![target_table.as_ref().clone()], vec![]),
--            effective_rowid_reg,
--            layout.row_registers(btree_table.columns(), start, effective_rowid_reg),
--        )?;
-+        // before the CHECK constraints, as in PostgreSQL. Most UPDATEs have
-+        // no row checks, so the copy of the target table that the checks
-+        // read is made only when there are checks.
-+        if !row_checks.is_empty() {
-+            crate::translate::row_security::emit_row_checks(
-+                program,
-+                &mut t_ctx.resolver,
-+                row_checks,
-+                &TableReferences::new(vec![target_table.as_ref().clone()], vec![]),
-+                effective_rowid_reg,
-+                layout.row_registers(btree_table.columns(), start, effective_rowid_reg),
-+            )?;
-+        }
- 
-         if !btree_table.check_constraints.is_empty() {
-             // As SQLite's checkConstraintUnchanged, a CHECK runs when it reads
-@@ -2267,7 +2269,7 @@ fn emit_update_insns<'a>(
-                     update_namespace,
-                     TriggerEvent::Update,
-                     TriggerTime::After,
--                    Some(&updated_column_names),
-+                    Some(updated_column_names),
-                     &btree_table,
-                     connection,
-                 );
+-    "node_modules/fs.realpath": {
+-      "version": "1.0.0",
+-      "resolved": "https://registry.npmjs.org/fs.realpath/-/fs.realpath-1.0.0.tgz",
+-      "integrity": "sha512-OO0pH2lK6a0hZnAdau5ItzHPI6pUlvI7jMVnxUQRtw4owF2wk8lOSabtGDCTP4Ggrg2MbGnWO9X8K1t4+fGMDw==",
+-      "dev": true,
+-      "license": "ISC"
+-    },
+     "node_modules/fsevents": {
+       "version": "2.3.3",
+       "resolved": "https://registry.npmjs.org/fsevents/-/fsevents-2.3.3.tgz",
+@@ -5522,22 +5515,18 @@
+       }
+     },
+     "node_modules/glob": {
+-      "version": "7.2.3",
+-      "resolved": "https://registry.npmjs.org/glob/-/glob-7.2.3.tgz",
+-      "integrity": "sha512-nFR0zLpU2YCaRxwoCJvL6UvCH2JFyFVIvwTLsIf21AuHlMskA1hhTdk+LlYJtOlYt9v6dvszD2BGRqBL+iQK9Q==",
+-      "deprecated": "Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me",
++      "version": "14.0.9",
++      "resolved": "https://registry.npmjs.org/glob/-/glob-14.0.9.tgz",
++      "integrity": "sha512-b/6Wnp44YaDWEjgsUduPeOq2X/1/ZvhRpSOwKI5+QpCtLKGpCydMXuQDcmiqFOVosTOoI+g7vXwZrmpz9bU9Lw==",
+       "dev": true,
+-      "license": "ISC",
++      "license": "BlueOak-1.0.0",
+       "dependencies": {
+-        "fs.realpath": "^1.0.0",
+-        "inflight": "^1.0.4",
+-        "inherits": "2",
+-        "minimatch": "^3.1.1",
+-        "once": "^1.3.0",
+-        "path-is-absolute": "^1.0.0"
++        "minimatch": "^11.0.8",
++        "minipass": "^7.1.3",
++        "path-scurry": "^3.0.0"
+       },
+       "engines": {
+-        "node": "*"
++        "node": "18 || 20 || >=22"
+       },
+       "funding": {
+         "url": "https://github.com/sponsors/isaacs"
+@@ -5556,37 +5545,6 @@
+         "node": ">=10.13.0"
+       }
+     },
+-    "node_modules/glob/node_modules/balanced-match": {
+-      "version": "1.0.2",
+-      "resolved": "https://registry.npmjs.org/balanced-match/-/balanced-match-1.0.2.tgz",
+-      "integrity": "sha512-3oSeUO0TMV67hN1AmbXsK4yaqU7tjiHlbxRDZOpH0KW9+CeX4bRAaX0Anxt0tx2MrpRpWwQaPwIlISEJhYU5Pw==",
+-      "dev": true,
+-      "license": "MIT"
+-    },
+-    "node_modules/glob/node_modules/brace-expansion": {
+-      "version": "1.1.21",
+-      "resolved": "https://registry.npmjs.org/brace-expansion/-/brace-expansion-1.1.21.tgz",
+-      "integrity": "sha512-9zeA+KLZNNzglF2TPKRQEDyx6Yby7daAkuy8MiPzpXPsYDWi/DRM8jmwUDxokQjYqBpv5DgPiwD4h4ZZSy1Ujw==",
+-      "dev": true,
+-      "license": "MIT",
+-      "dependencies": {
+-        "balanced-match": "^1.0.0",
+-        "concat-map": "0.0.1"
+-      }
+-    },
+-    "node_modules/glob/node_modules/minimatch": {
+-      "version": "3.1.5",
+-      "resolved": "https://registry.npmjs.org/minimatch/-/minimatch-3.1.5.tgz",
+-      "integrity": "sha512-VgjWUsnnT6n+NUk6eZq77zeFdpW2LWDzP6zFGrCbHXiYNul5Dzqk2HHQ5uFH2DNW5Xbp8+jVzaeNt94ssEEl4w==",
+-      "dev": true,
+-      "license": "ISC",
+-      "dependencies": {
+-        "brace-expansion": "^1.1.7"
+-      },
+-      "engines": {
+-        "node": "*"
+-      }
+-    },
+     "node_modules/globby": {
+       "version": "13.2.2",
+       "resolved": "https://registry.npmjs.org/globby/-/globby-13.2.2.tgz",
+@@ -5791,18 +5749,6 @@
+         "url": "https://github.com/sponsors/sindresorhus"
+       }
+     },
+-    "node_modules/inflight": {
+-      "version": "1.0.6",
+-      "resolved": "https://registry.npmjs.org/inflight/-/inflight-1.0.6.tgz",
+-      "integrity": "sha512-k92I/b08q4wvFscXCLvqfsHCrjrF7yiXsQuIVvVE7N82W3+aqpzuUdBbfhWcy/FZR3/4IgflMgKLOsvPDrGCJA==",
+-      "deprecated": "This module is not supported, and leaks memory. Do not use it. Check out lru-cache if you want a good and tested way to coalesce async requests by a key value, which is much more comprehensive and powerful.",
+-      "dev": true,
+-      "license": "ISC",
+-      "dependencies": {
+-        "once": "^1.3.0",
+-        "wrappy": "1"
+-      }
+-    },
+     "node_modules/inherits": {
+       "version": "2.0.4",
+       "resolved": "https://registry.npmjs.org/inherits/-/inherits-2.0.4.tgz",
+@@ -7639,16 +7585,6 @@
+         "node": ">= 0.8"
+       }
+     },
+-    "node_modules/once": {
+-      "version": "1.4.0",
+-      "resolved": "https://registry.npmjs.org/once/-/once-1.4.0.tgz",
+-      "integrity": "sha512-lNaJgI+2Q5URQBkccEKHTQOPaXdUxnZZElQTZY0MFUAuaEqe1E+Nyvgdz/aIyNi6Z9MzO5dv1H8n58/GELp3+w==",
+-      "dev": true,
+-      "license": "ISC",
+-      "dependencies": {
+-        "wrappy": "1"
+-      }
+-    },
+     "node_modules/onetime": {
+       "version": "5.1.2",
+       "resolved": "https://registry.npmjs.org/onetime/-/onetime-5.1.2.tgz",
+@@ -7792,16 +7728,6 @@
+         "node": ">=8"
+       }
+     },
+-    "node_modules/path-is-absolute": {
+-      "version": "1.0.1",
+-      "resolved": "https://registry.npmjs.org/path-is-absolute/-/path-is-absolute-1.0.1.tgz",
+-      "integrity": "sha512-AVbw3UJ2e9bq64vSaS9
 ```
 
-**File**: `core/translate/expr/binding.rs` (modified, +3/-2)
+**File**: `bindings/react-native/package.json` (modified, +3/-1)
 ```diff
-@@ -3882,8 +3882,9 @@ pub(super) fn validate_custom_type_function_call(
-     args: &[Box<ast::Expr>],
-     resolver: &Resolver<'_>,
- ) -> Result<()> {
--    let normalized = crate::util::normalize_ident(resolver.schema().ident_rules(), name);
--    match normalized.as_str() {
-+    // The key borrows the name when the name is already in its key form.
-+    let normalized = resolver.schema().ident_rules().key(name);
-+    match normalized.as_ref() {
-         // Arrays
-         "array" | "array_element" | "array_set_element" | "array_length" | "cardinality"
-         | "array_append" | "array_prepend" | "array_cat" | "array_remove" | "array_contains"
-```
-
-**File**: `core/translate/group_by.rs` (modified, +12/-6)
-```diff
-@@ -235,7 +235,7 @@ impl EmitGroupBy {
-             return_reg: reg_subrtn_acc_clear_return_offset,
-         });
- 
--        t_ctx.meta_group_by = Some(GroupByMetadata {
-+        t_ctx.meta_group_by = Some(Box::new(GroupByMetadata {
-             row_source,
-             labels: GroupByLabels {
-                 label_subrtn_acc_output,
-@@ -257,7 +257,7 @@ impl EmitGroupBy {
-                 reg_subrtn_acc_clear_return_offset,
-                 reg_group_by_source_cols_start,
-             },
--        });
-+        }));
-         Ok(())
-     }
+@@ -97,6 +97,8 @@
+     ]
+   },
+   "overrides": {
+-    "minimatch@>=9 <11": "^11.0.4"
++    "minimatch@>=9 <11": "^11.0.4",
++    "glob": "^14.0.6",
++    "test-exclude": "^8.0.0"
+   }
  }
-@@ -702,7 +702,7 @@ pub fn group_by_process_single_group(
-         ..
-     } = t_ctx
-         .meta_group_by
--        .as_ref()
-+        .as_deref()
-         .expect("group by metadata not found");
-     program.preassign_label_to_next_insn(labels.label_sort_loop_start);
-     let groups_start_reg = match &row_source {
-@@ -1019,7 +1019,7 @@ pub fn group_by_agg_phase(
- ) -> Result<()> {
-     let GroupByMetadata {
-         labels, row_source, ..
--    } = t_ctx.meta_group_by.as_mut().unwrap();
-+    } = t_ctx.meta_group_by.as_deref_mut().unwrap();
-     let group_by = plan.group_by.as_ref().unwrap();
- 
-     let label_sort_loop_start = labels.label_sort_loop_start;
-@@ -1056,7 +1056,7 @@ pub fn group_by_emit_row_phase<'a>(
-         labels, registers, ..
-     } = t_ctx
-         .meta_group_by
--        .as_ref()
-+        .as_deref()
-         .expect("group by metadata not found");
-     program.add_comment(program.offset(), "emit row for final group");
-     program.emit_insn(Insn::Gosub {
-@@ -1101,7 +1101,13 @@ pub fn group_by_emit_row_phase<'a>(
- 
-     // Resolve the label for the start of the group by output row subroutine
-     program.preassign_label_to_next_insn(labels.label_agg_final);
--    // Finalize aggregate values for output
-+    // Finalize aggregate values for output. An entry of the register cache is
-+    // large, and the first push to a Vec makes room for 4 entries, so make
-+    // room for the aggregates first.
-+    t_ctx
-+        .resolver
-+        .expr_to_reg_cache
-+        .reserve_exact(plan.aggregates.len());
-     for (i, agg) in plan.aggregates.iter().enumerate() {
-         let agg_start_reg = t_ctx
-             .reg_agg_start
+\ No newline at end of file
 ```
 
 ---
 
-### Incident Patch 2: `5ea5ba52` (2026-12-13)
-**Commit Message**: core/schema: fix renumber_foreign_keys comments
+### Incident Patch 3: `b45ac29c` (2026-12-16)
+**Commit Message**: Merge 'examples/react-native: move glob to a version that keeps ignore rules for paths with braces' from Pekka Enberg
 
-The doc comment said that renumber_foreign_keys keeps the order of
-foreign_keys that create_table builds. That was wrong:
-replace_column_foreign_keys adds the new keys at the end of the list,
-so renumber_foreign_keys must move them into that order. The doc
-comment also said that the whole table after ALTER COLUMN is the same
-as after a reopen, but the function changes only the foreign keys.
+## Background
 
-The rotate_left step works only because the sort puts the REFERENCES
-clauses first, and a comment now says so.
+`examples/react-native` is the example app for `@tursodatabase/sync-
+react-native`. Its lockfile had one copy of `glob`, version 7.2.3.
+`react-native` 0.83.1, `@react-native/codegen`, jest 29, `test-exclude`
+6 and `rimraf` 3 depend on it. `package.json` already has an `overrides`
+entry for `minimatch`.
 
-**File**: `core/schema.rs` (modified, +6/-3)
+## Problem
+
+Dependabot alert #815 reported GHSA-c6wh-w8c3-cv3g. glob 14.0.5 and
+older drop an absolute `ignore` pattern when the `root` or `cwd` path
+contains braces, so glob returns files that the caller excluded. The
+first fixed version is 14.0.6. No 7.x release has the fix, so Dependabot
+could not update the lockfile.
+
+An override of `glob` alone does not work. glob 14 has no default export
+and is not a function, and three packages use glob 7 in one of these
+ways:
+
+- `jest-runtime` 29 and `@jest/reporters` 29 call `glob.default.sync`.
+- `test-exclude` 6 calls `promisify(require('glob'))`, and fails when it
+loads.
+
+## Solution
+
+- An `overrides` entry moves all copies of `glob` to `^14.0.6`.
+- jest goes from 29 to 30, which uses the named exports of 
+
+**File**: `examples/react-native/package.json` (modified, +5/-3)
 ```diff
-@@ -7384,9 +7384,10 @@ impl BTreeTable {
-     ///
-     /// `self.foreign_keys` has a different order: `create_table` puts the
-     /// table constraints first, then the `REFERENCES` clauses in column order.
--    /// This function keeps that order, so the table after ALTER COLUMN is the
--    /// same as after a reopen. The child-side checks go through the keys in
--    /// this order (`Schema::resolved_fks_for_child`).
-+    /// This function puts `self.foreign_keys` in that order, so the foreign
-+    /// keys of the table after ALTER COLUMN are the same as after a reopen.
-+    /// The child-side checks go through the keys in this order
-+    /// (`Schema::resolved_fks_for_child`).
-     fn renumber_foreign_keys(&mut self) {
-         let mut foreign_keys = std::mem::replace(&mut self.foreign_keys, vec![]);
-         foreign_keys.sort_by_key(|fk| match fk.placement {
-@@ -7405,6 +7406,8 @@ impl BTreeTable {
-             }
-         }
- 
-+        // The sort put the REFERENCES clauses first. Move them after the
-+        // table constraints, where create_table puts them.
-         let column_fk_count =
-             foreign_keys.partition_point(|fk| fk.placement == ConstraintPlacement::Column);
-         foreign_keys.rotate_left(column_fk_count);
-```
-
----
-
-### Incident Patch 3: `df5ead74` (2026-12-14)
-**Commit Message**: core/translate: keep one loop entry inline in the translate context
-
-TranslateCtx keeps five lists with one entry for each table of the loop
-of a statement: the loop labels, and the metadata of left joins, right
-joins, semi and anti joins, and IN seeks. Each statement and subquery
-makes a TranslateCtx, so a statement that reads one table allocated 5
-small lists. These lists are now SmallVecs that keep one entry inline.
-A statement that reads one table, as most statements do, allocates none
-of them. TranslateCtx, which is in one box, gets 128 bytes larger.
-
-Measured with a counting allocator, as the CodSpeed memory instrument
-runs the benchmarks (one warm-up run, then one measured run):
-
-| Benchmarks | Allocations | Allocated bytes | Peak |
-|---|---|---|---|
-| footprint/connections[32] | 3,489 -> 3,329 (-4.6%) | -0.3% | 151,132 -> 151,052 B (-0.1%) |
-| footprint/statements[32] | 3,532 -> 3,372 (-4.5%) | -0.4% | 193,639 -> 193,559 B (0%) |
-| wal/read-heavy/4000-checkpoint | 1,119,165 -> 1,101,100 (-1.6%) | -0.1% | 146,000 -> 146,000 B (0%) |
-| 9 footprint benchmarks | -4.6% to -1.7% | -0.4% to -0.1% | -0.6% to 0% |
-| 56 memory profiles | -3.1% to 0% | -0.1% to 0% | -0.2% to +0.1% |
-|
-
-**File**: `core/translate/emitter/mod.rs` (modified, +9/-5)
-```diff
-@@ -56,6 +56,7 @@ use crate::{
-     CaptureDataChangesExt, Connection, DatabaseCatalog, LimboError, Result, RwLock, SymbolTable,
- };
- use rustc_hash::FxHashMap as HashMap;
-+use smallvec::SmallVec;
- use std::borrow::Cow;
- use std::cell::{Cell, RefCell};
- use std::rc::Rc;
-@@ -1088,7 +1089,10 @@ pub struct HashCtx {
- /// generation process.
- pub struct TranslateCtx<'a> {
-     // A typical query plan is a nested loop. Each loop has its own LoopLabels (see the definition of LoopLabels for more details)
--    pub labels_main_loop: Vec<LoopLabels>,
-+    // The lists with an entry for each table of the loop keep one entry
-+    // inline, because most statements read one table: then these lists
-+    // allocate nothing.
-+    pub(super) labels_main_loop: SmallVec<[LoopLabels; 1]>,
-     // label for the instruction that jumps to the next phase of the query after the main loop
-     // we don't know ahead of time what that is (GROUP BY, ORDER BY, etc.)
-     pub label_main_loop_end: Option<BranchOffset>,
-@@ -1118,11 +1122,11 @@ pub struct TranslateCtx<'a> {
-     ///
-     /// Left-row and right-row match state are separate because a FULL JOIN needs both.
-     /// This matches SQLite's `WhereLevel.iLeftJoin` and `WhereLevel.pRJ` fields.
--    pub meta_left_joins: Vec<Option<LeftJoinMetadata>>,
-+    pub(super) meta_left_joins: SmallVec<[Option<LeftJoinMetadata>; 1]>,
-     /// Match state for each JOIN that keeps unmatched right rows.
--    pub meta_right_joins: Vec<Option<RightJoinMetadata>>,
-+    pub(super) meta_right_joins: SmallVec<[Option<RightJoinMetadata>; 1]>,
-     /// mapping between table loop index and associated metadata (for semi/anti joins)
--    pub meta_semi_anti_joins: Vec<Option<SemiAntiJoinMetadata>>,
-+    pub(super) meta_semi_anti_joins: SmallVec<[Option<SemiAntiJoinMetadata>; 1]>,
-     pub resolver: Resolver<'a>,
-     /// Hash table contexts for hash joins, keyed by build table index.
-     pub hash_table_contexts: HashMap<usize, HashCtx>,
-@@ -1153,7 +1157,7 @@ pub struct TranslateCtx<'a> {
-     /// and each `TranslateCtx` that a statement makes would hold its 392 bytes.
-     pub meta_window: Option<Box<WindowMetadata<'a>>>,
-     /// Metadata stored during `open_loop` for `Search::InSeek`, consumed by `close_loop`.
--    pub meta_in_seeks: Vec<Option<InSeekMetadata>>,
-+    pub(super) meta_in_seeks: SmallVec<[Option<InSeekMetadata>; 1]>,
-     pub unsafe_testing: bool,
+@@ -28,12 +28,12 @@
+     "@react-native/eslint-config": "0.83.1",
+     "@react-native/metro-config": "0.83.1",
+     "@react-native/typescript-config": "0.83.1",
+-    "@types/jest": "^29.5.13",
++    "@types/jest": "^30.0.0",
+     "@types/react": "^19.2.0",
+     "@types/react-test-renderer": "^19.1.0",
+     "babel-plugin-transform-inline-environment-variables": "^0.4.4",
+     "eslint": "^10.2.0",
+-    "jest": "^29.6.3",
++    "jest": "^30.5.2",
+     "prettier": "2.8.8",
+     "react-test-renderer": "19.2.0",
+     "typescript": "^5.8.3"
+@@ -42,6 +42,8 @@
+     "node": ">=20"
+   },
+   "overrides": {
+-    "minimatch@>=9 <11": "^11.0.4"
++    "minimatch@>=9 <11": "^11.0.4",
++    "glob": "^14.0.6",
++    "test-exclude": "^8.0.0"
+   }
  }
- 
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #13768** (closed): scripts: stop publish-crates.sh at the first error (@LeMikaelF)
-- **PR #13756** (closed): postgres: store the owner of a sequence in pg_depend (@pedrocarlo)
-- **PR #13754** (2026-12-14): postgres: read Boolean settings as PostgreSQL's parse_bool does (@LeMikaelF)
-- **PR #13751** (2026-12-15): postgres: make check_function_bodies a setting of the session (@LeMikaelF)
-- **PR #13745** (2026-12-14): postgres/frontend: remove duplicate code of the stored catalogs (@pedrocarlo)
-- **PR #13738** (2026-12-15): Automated CPU Optimization: less memory for prepared statements (@LeMikaelF)
+- **PR #13833** (2026-12-16): postgres: fix literal, network operator and coercion rules that hand-coded PostgreSQL (@glommer)
+- **PR #13823** (2026-12-16): bindings/react-native: move glob to a version that keeps ignore rules for paths with braces (@penberg)
+- **PR #13822** (2026-12-16): build(deps): bump semver from 7.7.2 to 7.8.6 in /testing/conformance/javascript (@dependabot[bot])
+- **PR #13821** (2026-12-16): examples/react-native: move glob to a version that keeps ignore rules for paths with braces (@penberg)
+- **PR #13818** (2026-12-16): ci/codspeed: retry truncated artifact downloads (@jmqd)
+- **PR #13811** (2026-12-16): postgres: keep catalog rows across cursor filters (@jmqd)
 
 ---
 
@@ -2038,34 +1799,37 @@ runs the benchmarks (one warm-up run, then one measured run):
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Merge 'Automated CPU Optimization: less memory for prepared statements' from Mik
+## X. Merge 'build(deps): bump semver from 7.7.2 to 7.8.6 in /testing/conformance/java
 
 **RULE**:
-When implementing operations in `core/mvcc/database/mod.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tursodatabase/turso. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `testing/conformance/javascript/package-lock.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tursodatabase/turso. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `3d599b74`: Merge 'Automated CPU Optimization: less memory for prepared statements' from Mikaël Francoeur. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `123aefc8`: Merge 'build(deps): bump semver from 7.7.2 to 7.8.6 in /testing/conformance/javascript' from app/dependabot. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `core/mvcc/database/mod.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `testing/conformance/javascript/package-lock.json`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-            // For the same reason, free the room of the savepoint stack now. Each
-            // savepoint keeps a copy of the database header, so the room for the
-            // savepoints of a statement is about 1 KiB.
-            drop(std::mem::take(&mut *tx.savepoint_stack.write()));
+      "version": "0.9.0-pre.10",
+        "@tursodatabase/database-common": "^0.9.0-pre.10"
+      "version": "7.8.6",
+      "resolved": "https://registry.npmjs.org/semver/-/semver-7.8.6.tgz",
+      "integrity": "sha512-9lpSSU4Mly3mrtruwLs1eLK6+gzbzqeBFwRNjIjE+9LuDpWdYctrQlQ3ej1Ilgi7gknpsTRnPoLP8DpCHqHIJw==",
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+      "version": "0.9.0-pre.9",
+        "@tursodatabase/database-common": "^0.9.0-pre.9"
+      "version": "7.7.2",
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `3d599b74` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `123aefc8` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

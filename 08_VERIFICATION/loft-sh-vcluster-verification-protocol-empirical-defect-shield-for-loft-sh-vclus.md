@@ -4,22 +4,22 @@
 {
   "source_repository": "loft-sh/vcluster",
   "source_url": "https://github.com/loft-sh/vcluster",
-  "source_version": "ab9e4d57",
+  "source_version": "d82a58ba",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-15T15:07:11.213Z",
+  "timestamp": "2026-12-16T18:41:51.326Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-loft-sh-vcluster",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [loft-sh/vcluster](https://github.com/loft-sh/vcluster) (Revision: `ab9e4d57`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-15T15:07:11.213Z`  
+> **Provenance**: Harvested from [loft-sh/vcluster](https://github.com/loft-sh/vcluster) (Revision: `d82a58ba`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-16T18:41:51.326Z`  
 > **Learning ID**: `learn-github-loft-sh-vcluster`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `loft-sh/vcluster` (Commit: `ab9e4d57`)
+- **Target Repository**: `loft-sh/vcluster` (Commit: `d82a58ba`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/loft-sh-vcluster-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/loft-sh/vcluster](https://github.com/loft-sh/vcluster))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-15T15:07:08.518Z  
+> **Harvest Timestamp**: 2026-12-16T18:41:49.203Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: vCluster creates tenant clusters: fully isolated environments delivered as managed Kubernetes, or as the foundation for Slurm, Ray, Run:ai and inference clusters. Each gets its own API server, CRDs and RBAC, and runs on an existing cluster or standalone on bare metal. CNCF Certified Kubernetes.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 11446 stars
+- **Stars / Engagement**: 11448 stars
 
 ---
 
@@ -1378,539 +1378,510 @@ func toTLSConfig(certificates *Certificates) (*tls.Config, error) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f32473c0` (2026-12-14)
-**Commit Message**: fix(metrics): decode kubelet metrics by upstream Content-Type (#4307)
+### Incident Patch 1: `d82a58ba` (2026-12-16)
+**Commit Message**: test: add node proxy e2e tests and improve existing unit tests (#2932)
 
-The metrics proxy always parsed kubelet responses as Prometheus text
-format. If metrics are returned from upstream in a non-text format like
-protobuf the decoding fails and an error is reported back to the caller.
+Monorepo-Commit: 4e5c4f50612a288f9c8963534c6357c622614c8c
 
-This change picks the decoder by inspecting the upstream response
-content-type for an appropriate type e.g. Protobuf and falls back to
-text if it is not recognized.
-
-It also add tests covering protobuf and text decoding, content-type mismatches,
-empty bodies, and various upstream/client format combinations.
-
-Co-authored-by: Steve Gargan <[REDACTED_EMAIL]>
-
-**File**: `pkg/server/filters/metrics.go` (modified, +50/-6)
+**File**: `e2e/README.md` (modified, +4/-1)
 ```diff
-@@ -4,8 +4,10 @@ import (
- 	"bytes"
- 	"compress/gzip"
- 	"encoding/json"
-+	"errors"
- 	"fmt"
- 	"io"
-+	"mime"
- 	"net/http"
- 	"net/http/httptest"
- 	"path"
-@@ -97,8 +99,8 @@ func WithMetricsProxy(h http.Handler, registerCtx *synccontext.RegisterContext)
- 	})
- }
- 
--func rewritePrometheusMetrics(ctx *synccontext.SyncContext, req *http.Request, data []byte) ([]byte, error) {
--	metricsFamilies, err := MetricsDecode(data)
-+func rewritePrometheusMetrics(ctx *synccontext.SyncContext, req *http.Request, respHeader http.Header, data []byte) ([]byte, error) {
-+	metricsFamilies, err := MetricsDecodeWithHeader(data, respHeader)
- 	if err != nil {
- 		return nil, err
- 	}
-@@ -281,7 +283,7 @@ func handleNodeRequest(ctx *synccontext.RegisterContext, w http.ResponseWriter,
- 	// now rewrite the metrics
- 	newData := data
- 	if IsKubeletMetrics(req.URL.Path) {
--		newData, err = rewritePrometheusMetrics(ctx.ToSyncContext("node-request"), req, data)
-+		newData, err = rewritePrometheusMetrics(ctx.ToSyncContext("node-request"), req, header, data)
- 		if err != nil {
- 			return false, err
- 		}
-@@ -502,6 +504,50 @@ func rewritePods(ctx *synccontext.SyncContext, data []byte) ([]byte, error) {
- 	return json.MarshalIndent(podList, "", "  ")
- }
- 
-+const protobufMediaType = "application/vnd.google.protobuf"
+@@ -18,6 +18,7 @@ e2e/
+ ├── suite_ha_cert_rotation_test.go        # Suite: ha-short-certs-vcluster
+ ├── suite_metricsproxy_test.go            # Suite: metricsproxy-vcluster
+ ├── suite_node_test.go                    # Suite: node-sync-vcluster
++├── suite_node_syncback_test.go           # Suite: node-syncback-vcluster
+ ├── suite_scheduler_test.go               # Suite: scheduler-vcluster
+ ├── suite_isolation_mode_test.go          # Suite: isolation-mode-vcluster
+ ├── suite_rootless_test.go                # Suite: rootless-vcluster
+@@ -53,7 +54,7 @@ e2e/
+ ├── test_deploy/                   # Deploy tests (helm charts, init manifests)
+ ├── test_integration/              # Plugin, metrics-proxy integration tests
+ ├── test_modes/                    # scheduler, nodesync mode tests
+-├── test_security/                 # Webhook, rootless, isolation, certs, kubeletproxy tests
++├── test_security/                 # Webhook, rootless, isolation, certs, kubeletproxy, proxyauthz tests
+ ├── test_storage/                  # Snapshot and volume snapshot sync tests
+ ├── labels/                        # Ginkgo label constants
+ ├── constants/                     # Shared constants (timeouts, cluster name, image)
+@@ -140,6 +141,7 @@ Each suite file maps to one vCluster. One file, one vCluster, one function.
+ | `suite_metricsproxy_test.go` | `metricsproxy-vcluster` | no |
+ | `suite_isolation_mode_test.go` | `isolation-mode-vcluster` | no |
+ | `suite_node_test.go` | `node-sync-vcluster` | no |
++| `suite_node_syncback_test.go` | `node-syncback-vcluster` | yes |
+ | `suite_rootless_test.go` | `rootless-vcluster` | no |
+ | `suite_scheduler_test.go` | `scheduler-vcluster` | no |
+ | `suite_plugin_test.go` | `plugin-vcluster` | no |
+@@ -173,6 +175,7 @@ Labels are defined in `labels/labels.go`. `labels.PR` goes on suites that should
+ | `migration` | `migration-vcluster` |
+ | `misconfig` | `misconfig-sts-vcluster`, `misconfig-deploy-vcluster` |
+ | `nodesync` | `node-sync-vcluster` |
++| `nodesyncback` | `node-syncback-vcluster` |
+ | `plugin` | `plugin-vcluster` |
+ | `rootless` | `rootless-vcluster` |
+ | `scheduler` | `scheduler-vcluster` |
+```
+
+**File**: `e2e/labels/labels.go` (modified, +1/-0)
+```diff
+@@ -46,6 +46,7 @@ var (
+ 	Rootless         = Label("rootless")
+ 	Isolation        = Label("isolation")
+ 	NodeSync         = Label("nodesync")
++	NodeSyncBack     = Label("nodesyncback")
+ 	Plugin           = Label("plugin")
+ 	CLI              = Label("cli")
+ 	ExportKubeConfig = Label("exportkubeconfig")
+```
+
+**File**: `e2e/suite_node_syncback_test.go` (added, +38/-0)
+```diff
+@@ -0,0 +1,38 @@
++// Suite: node-syncback-vcluster
++// vCluster: all host nodes synced, node changes synced back to the host.
++// Run:      just run-e2e 'nodesyncback'
++package e2e
 +
-+// MetricsDecodeWithHeader decodes Prometheus metrics according to the Content-Type of the
-+// upstream response. Delimited protobuf is decoded as such, the non-delimited protobuf encodings
-+// (text, compact-text) are rejected as unsupported and everything else is treated as Prometheus
-+// text format.
-+func MetricsDecodeWithHeader(data []byte, header http.Header) ([]*dto.MetricFamily, error) {
-+	format := expfmt.ResponseFormat(header)
-+	if format.FormatType() != expfmt.TypeProtoDelim {
-+		// expfmt.ResponseFormat reports non-delimited protobuf encodings as unknown, so check the
-+		// media type to avoid feeding them to the text parser
-+		if mediaType, _, err := mime.ParseMediaType(header.Get("Content-Type")); err == nil && mediaType == protobufMediaType {
-+			return nil, fmt.Errorf("unsupported upstream metrics format %q", header.Get("Content-Type"))
-+		}
++import (
++	"context"
++	_ "embed"
 +
-+		return MetricsDecode(data)
-+	}
++	"github.com/loft-sh/e2e-framework/pkg/setup/cluster"
++	"github.com/loft-sh/vcluster/e2e/clusters"
++	"github.com/loft-sh/vcluster/e2e/labels"
++	"github.com/loft-sh/vcluster/e2e/setup/lazyvcluster"
++	"github.com/loft-sh/vcluster/e2e/test_security/proxyauthz"
++	. "github.com/onsi/ginkgo/v2"
++)
 +
-+	// accept UTF-8 names; ResponseFormat drops escaping, so NewDecoder would validate as legacy
-+	decoder := expfmt.NewDecoder(bytes.NewReader(data), format.WithEscapingScheme(model.NoEscaping))
-+	metricFamilies := []*dto.MetricFamily{}
-+	for {
-+		fam := &dto.MetricFamily{}
-+		if err := decoder.Decode(fam); err != nil {
-+			if errors.Is(err, io.EOF) {
-+				break
-+			}
++//go:embed vcluster-node-syncback.yaml
++var nodeSyncBackVClusterYAML string
 +
-+			return nil, fmt.Errorf("reading protobuf format failed: %w", err)
-+		}
++const nodeSyncBackVClusterName = "node-syncback-vcluster"
 +
-+		metricFamilies = append(metricFamilies, fam)
-+	}
++func init() { suiteNodeSyncBackVCluster() }
 +
-+	sortMetricFamilies(metricFamilies)
-+	return metricFamilies, nil
++func suiteNodeSyncBackVCluster() {
++	// Serial: the node specs cordon the host node, which every other suite schedules on.
++	Describe("node-syncback-vcluster", labels.PR, labels.NodeSyncBack, Ordered, Serial,
++		cluster.Use(clusters.HostCluster),
++		func() {
++			BeforeAll(func(ctx context.Context) context.Context {
++				return lazyvcluster.LazyVCluster(ctx, nodeSyncBackVClusterName, nodeSyncBackVClusterYAML)
++			})
++
++			proxyauthz.NodeWriteAuthorizationSpec()
++			proxyauthz.ServiceWriteAuthorizationSpec()
++		},
++	)
++}
+```
+
+**File**: `e2e/test_security/proxyauthz/helpers.go` (added, +72/-0)
+```diff
+@@ -0,0 +1,72 @@
++// Package proxyauthz contains tests for the authorization of the writes the
++// vCluster proxy handles itself, with its own privileged clients, instead of
++// passing them on to the virtual API server.
++package proxyauthz
++
++import (
++	"context"
++	"fmt"
++
++	"github.com/loft-sh/vcluster/e2e/constants"
++	. "github.com/onsi/ginkgo/v2"
++	. "github.com/onsi/gomega"
++	authenticationv1 "k8s.io/api/authentication/v1"
++	corev1 "k8s.io/api/core/v1"
++	kerrors "k8s.io/apimachinery/pkg/api/errors"
++	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
++	"k8s.io/client-go/kubernetes"
++	"k8s.io/client-go/rest"
++	ctrlclient "sigs.k8s.io/controller-runtime/pkg/client"
++)
++
++// expectForbidden checks that err is the 403 the authorizer writes when it
++// denies the user the verb on the resource. A subresource is part of the
++// resource, as in "nodes/status".
++func expectForbidden(err error, username, verb, resource string) {
++	GinkgoHelper()
++	Expect(kerrors.IsForbidden(err)).To(BeTrue(), "expected 403 Forbidden, got: %v", err)
++	Expect(err).To(MatchError(ContainSubstring(fmt.Sprintf("User %q cannot %s resource %q", username, verb, resource))),
++		"the denial should name the user, the verb and the resource")
 +}
 +
-+func sortMetricFamilies(fams []*dto.MetricFamily) {
-+	sort.Slice(fams, func(i, j int) bool {
-+		return fams[i].GetName() < fams[j].GetName()
++// createNamespace creates a namespace in the virtual cluster and removes it
++// when the spec ends.
++func createNamespace(ctx context.Context, vClusterClient kubernetes.Interface, name string) {
++	GinkgoHelper()
++	_, err := vClusterClient.CoreV1().Namespaces().Create(ctx,
++		&corev1.Namespace{ObjectMeta: metav1.ObjectMeta{Name: name}},
++		metav1.CreateOptions{})
++	Expect(err).To(Succeed())
++	DeferCleanup(func(ctx context.Context) {
++		err := vClusterClient.CoreV1().Namespaces().Delete(ctx, name, metav1.DeleteOptions{})
++		Expect(ctrlclient.IgnoreNotFound(err)).To(Succeed())
 +	})
 +}
 +
- func MetricsDecode(data []byte) ([]*dto.MetricFamily, error) {
- 	parser := expfmt.NewTextParser(model.UTF8Validation)
- 	metricFamilies, err := parser.TextToMetricFamilies(strings.NewReader(string(data)))
-@@ -519,9 +565,7 @@ func MetricsDecode(data []byte) ([]*dto.MetricFamily, error) {
- 
- 		metricFamiliesArr = append(metricFamiliesArr, fam)
- 	}
--	sort.Slice(metricFamiliesArr, func(i int, j int) bool {
--		return *metricFamiliesArr[i].Name < *metricFamiliesArr[j].Name
--	})
-+	sortMetricFamilies(metricFamiliesArr)
- 
- 	return metricFamiliesArr, nil
- }
++// serviceAccountClient creates a ServiceAccount in an existing namespace of the
++// virtual cluster and returns a client that carries only a token of it. The
++// ServiceAccount is removed with its namespace.
++func serviceAccountClient(ctx context.Context, vClusterClient kubernetes.Interface, vClusterConfig *rest.Config, namespace, name string) *kubernetes.Clientset {
++	GinkgoHelper()
++	_, err := vClusterClient.CoreV1().ServiceAccounts(namespace).Create(ctx,
++		&corev1.ServiceAccount{ObjectMeta: metav1.ObjectMeta{Name: name, Namespace: namespace}},
++		metav1.CreateOptions{})
++	Expect(err).To(Succeed())
++
++	var token *authenticationv1.TokenRequest
++	// The ServiceAccount is created moments earlier, so the TokenRequest can
++	// race its propagation to the issuer.
++	Eventually(func(g Gomega) {
++		var err error
++		token, err = vClusterClient.CoreV1().ServiceAccounts(namespace).CreateToken(ctx, name,
++			&authenticationv1.TokenRequest{}, metav1.CreateOptions{})
++		g.Expect(err).To(Succeed(), "minting a token for ServiceAccount %s/%s", namespace, name)
++		g.Expect(token.Status.Token).NotTo(BeEmpty(), "token for ServiceAccount %s/%s came back empty", namespace, name)
++	}).WithContext(ctx).WithPolling(constants.PollingInterval).WithTimeout(constants.PollingTimeoutShort).Should(Succeed())
++
++	cfg := rest.AnonymousClientConfig(vClusterConfig)
++	cfg.BearerToken = token.Status.Token
++	clientset, err := kubernetes.NewForConfig(cfg)
++	Expect(err).To(Succeed())
++	return clientset
++}
 ```
 
-**File**: `pkg/server/filters/metrics_test.go` (modified, +368/-0)
+**File**: `e2e/test_security/proxyauthz/test_node_writes.go` (added, +326/-0)
 ```diff
-@@ -1,12 +1,24 @@
- package filters
- 
- import (
-+	"bytes"
- 	"net/http"
- 	"net/http/httptest"
- 	"testing"
- 
- 	"github.com/loft-sh/vcluster/pkg/scheme"
-+	syncertesting "github.com/loft-sh/vcluster/pkg/syncer/testing"
-+	testingutil "github.com/loft-sh/vcluster/pkg/util/testing"
+@@ -0,0 +1,326 @@
++package proxyauthz
++
++import (
++	"context"
++	"fmt"
++	"slices"
++
++	"github.com/loft-sh/e2e-framework/pkg/setup/cluster"
++	"github.com/loft-sh/vcluster/e2e/constants"
++	"github.com/loft-sh/vcluster/e2e/labels"
++	"github.com/loft-sh/vcluster/pkg/util/random"
 +	"github.com/loft-sh/vcluster/pkg/util/translate"
-+	dto "github.com/prometheus/client_model/go"
-+	"github.com/prometheus/common/expfmt"
-+	"gotest.tools/v3/assert"
++	. "github.com/onsi/ginkgo/v2"
++	. "github.com/onsi/gomega"
 +	corev1 "k8s.io/api/core/v1"
++	rbacv1 "k8s.io/api/rbac/v1"
++	kerrors "k8s.io/apimachinery/pkg/api/errors"
 +	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
-+	"k8s.io/apimachinery/pkg/runtime"
- 	"k8s.io/apimachinery/pkg/runtime/serializer"
 +	"k8s.io/apimachinery/pkg/types"
-+	"k8s.io/utils/ptr"
- )
- 
- func TestParseKubeletContainerLogsPath(t *testing.T) {
-@@ -473,3 +485,359 @@ func TestHasDotSegment(t *testing.T) {
- 		}
- 	}
- }
-+
-+const (
-+	kubeletProtoContentType = "application/vnd.google.protobuf; proto=io.prometheus.client.MetricFamily; encoding=delimited; escaping=underscores"
-+	kubeletTextContentType  = "text/plain; version=0.0.4; charset=utf-8"
-+
-+	protobufTextContentType        = "application/vnd.google.protobuf; proto=io.prometheus.client.MetricFamily; encoding=text"
-+	protobufCompactTextContentType = "application/vnd.google.protobuf; proto=io.prometheus.client.MetricFamily; encoding=compact-text"
++	"k8s.io/apiserver/pkg/authentication/user"
++	"k8s.io/client-go/kubernetes"
++	"k8s.io/client-go/rest"
++	"k8s.io/client-go/util/retry"
++	ctrlclient "sigs.k8s.io/controller-runtime/pkg/client"
 +)
 +
-+func testGaugeFamily(name, help, pod string, value float64) *dto.MetricFamily {
-+	metricType := dto.MetricType_GAUGE
-+	metric := &dto.Metric{Gauge: &dto.Gauge{Value: &value}}
-+	if pod != "" {
-+		podLabel, podValue := "pod", pod
-+		metric.Label = []*dto.LabelPair{{Name: &podLabel, Value: &podValue}}
-+	}
++// NodeWriteAuthorizationSpec registers the spec.
++// The vCluster must be configured with sync.fromHost.nodes.syncBackChanges=true.
++// Only then does the proxy apply a node update or patch to the host node itself
++// (pkg/server/filters/nodechanges.go), with a client that may change any node,
++// so the proxy has to authorize the caller before it does.
++func NodeWriteAuthorizationSpec() {
++	Describe("Node write authorization in the vCluster proxy",
++		labels.Security,
++		func() {
++			var (
++				hostClient     kubernetes.Interface
++				vClusterClient kubernetes.Interface
++				vClusterConfig *rest.Config
++				vClusterName   string
++				anonClient     *kubernetes.Clientset
 +
-+	return &dto.MetricFamily{
-+		Name:   &name,
-+		Help:   &help,
-+		Type:   &metricType,
-+		Metric: []*dto.Metric{metric},
-+	}
-+}
++				suffix   string
++				nodeName string
 +
-+func encodeTestFamilies(t *testing.T, format expfmt.Format, fams ...*dto.MetricFamily) []byte {
-+	t.Helper()
++				// markerKey is the label key, the taint key and the extended
++				// resource name the specs try to put on the node.
++				markerKey string
++			)
 +
-+	buf := &bytes.Buffer{}
-+	encoder := expfmt.NewEncoder(buf, format)
-+	for _, fam := range fams {
-+		assert.NilError(t, encoder.Encode(fam), "encode family %s", fam.GetName())
-+	}
++			cordonPatch := []byte(`{"spec":{"unschedulable":true}}`)
 +
-+	return buf.Bytes()
-+}
++			BeforeEach(func(ctx context.Context) {
++				hostClient = cluster.KubeClientFrom(ctx, constants.GetHostClusterName())
++				Expect(hostClient).NotTo(BeNil())
++				vClusterClient = cluster.CurrentKubeClientFrom(ctx)
++				Expect(vClusterClient).NotTo(BeNil())
++				vClusterName = cluster.CurrentClusterNameFrom(ctx)
++				vClusterConfig = cluster.CurrentClusterFrom(ctx).KubernetesRestConfig()
++				Expect(vClusterConfig).NotTo(BeNil())
 +
-+func TestMetricsDecodeWithHeader(t *testing.T) {
-+	// deliberately unsorted so we verify that both formats are sorted alphabetically
-+	protoBody := encodeTestFamilies(t, expfmt.NewFormat(expfmt.TypeProtoDelim),
-+		testGaugeFamily("zz_metric", "last", "pod-a", 1),
-+		testGaugeFamily("aa_metric", "first", "", 2),
-+	)
-+	textBody := encodeTestFamilies(t, expfmt.NewFormat(expfmt.TypeTextPlain),
-+		testGaugeFamily("zz_metric", "last", "pod-a", 1),
-+		testGaugeFamily("aa_metric", "first", "", 2),
-+	)
++				var err error
++				anonClient, err = kubernetes.NewForConfig(rest.AnonymousClientConfig(vClusterConfig))
++				Expect(err).To(Succeed())
 +
-+	tests := []struct {
-+		name        string
-+		contentType string
-+		body        []byte
-+		wantNames   []string
-+		wantErr     string
-+	}{
-+		{
-+			name:        "protobuf as returned by the kubelet",
-+			contentType: kubeletProtoContentType,
-+			body:        protoBody,
-+			wantNames:   []string{"aa_metric", "zz_metric"},
-+		},
-+		{
-+			name:        "protobuf without escaping parameter",
-+			contentType: string(expfmt.NewFormat(expfmt.TypeProtoDelim)),
-+			body:        protoBody,
-+			wantNames:   []string{"aa_metric", "zz_metric"},
-+		},
-+		{
-+			name:        "text format",
-+			contentType: kubeletTextContentType,
-+			body:        textBody,
-+			wantNames:   []string{"aa_metric", "zz_metric"},
-+		},
-+		{
-+			name:        "missing content type falls back to text",
-+			contentType: "",
-+			body:        textBody,
-+			wantNames:   []string{"aa_metric", "zz_metric"},
-+		},
-+		{
-+			name:        "empty protobuf body",
-+			contentType: kubeletProtoContentType,
-+			body:        nil,
-+			wantNames:   []string{},
-+		},
-+		{
-+			name:        "text body with protobuf content type fails",
-+			contentType: kubeletProtoContentType,
-+			body:        textBody,
-+			wantErr:     "reading protobuf format failed",
-+		},
-+		{
-+			name:        "protobuf body with text content type fails",
-+			contentType: kubeletTextContentType,
-+			body:        protoBody,
-+			wantErr:     "reading text format failed",
-+		},
-+		{
-+			name:        "protobuf text encoding is unsupported",
-+			contentType: protobufTextContentType,
-+			body:        textBody,
-+			wantErr:     "unsupported upstream metrics format",
-+		},
-+		{
-+			name:        "protobuf compact-text encoding is unsupported",
-+			contentType: protobufCompactTextContentType,
-+			body:        textBody,
-+			wantErr:     "unsupported upstream metrics format",
-+		},
-+	}
++				suffix = random.String(6)
++				markerKey = "e2e.vcluster.com/node-write-" + suffix
 +
-+	for _, tt := range tests {
-+		t.Run(tt.name, func(t *testing.T) {
-+			header := http.Header{}
-+			if tt.contentType != "" {
-+				header.Set("Content-Type", tt.contentType)
-+			}
++				Eventually(func(g Gomega) {
++					nodes, err := vClusterClient.CoreV1().Nodes().List(ctx, metav1.ListOptions{})
++					g.Expect(err).To(Succeed(), "failed to list virtual nodes")
++					g.Expect(nodes.Items).NotTo(BeEmpty(), "no host node is synced into the virtual cluster")
++					nodeName = nodes.Items[0].Name
++				}).WithContext(ctx).WithPolling(constants.PollingInterval).WithTimeout(constants.PollingTimeout).Should(Succeed())
 +
-+			fams, err := MetricsDecodeWithHeader(tt.body, header)
-+			if tt.wantErr != "" {
-+				assert.ErrorContains(t, err, tt.wantErr)
-+				return
-+			}
-+			assert.NilError(t, err)
++				// Every suite on this kind cluster schedules on the host node, so
++				// a write that got through is taken back off it.
++				DeferCleanup(func(ctx context.Context) {
++					err := retry.RetryOnConflict(retry.DefaultRetry, func() error {
++						node, err := hostClient.CoreV1().Nodes().Get(ctx, nodeName, metav1.GetOptions{})
++						if err != nil {
++							return err
++						}
++						node.Spec.Unschedulable = false
++						node.Spec.Taints = slices.DeleteFunc(node.Spec.Taints, func(taint corev1.Taint) bool { return taint.Key == markerKey })
++						delete(node.Labels, markerKey)
++						// a write that is synced back copies all labels of the
++						// virtual node, including the marker of this vCluster
++						if node.Labels[translate.MarkerLabel] == vClusterName {
++							delete(node.Labels, translate.MarkerLabel)
++						}
++						_, err = hostClient.CoreV1().Nodes().Update(ctx, node, metav1.UpdateOptions{})
++						return err
++					})
++					Expect(err).To(Succeed(), "restore host node %s", nodeName)
 +
-+			gotNames := []string{}
-+			for _, fam := range fams {
-+				gotNames = append(gotNames, fam.GetName())
-+			}
-+			assert.DeepEqual(t, gotNames, tt.wantNames)
++					// Nodes().Update ignores status, so a capacity write that got through needs its own call.
++					err = retry.RetryOnConflict(retry.DefaultRetry, func() error {
++						node, err := hostClient.CoreV1().Nodes().Get(ctx, nodeName, metav1.GetOptions{})
++						if err != nil {
++							return err
++						}
++						resource := corev1.ResourceName(markerKey)
++						_, inCapacity := node.Status.Capacity[resource]
++						_, inAllocatable := node.Status.Allocatable[resource]
++						if !inCapacity && !inAllocatable {
++							return nil
++						}
++						delete(node.Status.Capacity, resource)
++						delete(node.Status.Allocatable, resource)
++						_, err = hostClient.CoreV1().Nodes().UpdateStatus(ctx, node, metav1.UpdateOptions{})
++						return err
++					})
++					Expect(err).To(Succeed(), "restore the status of host node %s", nodeName)
++				})
 +
-+			// check labels and values survived decoding
-+			for _, fam := range fams {
-+				if fam.GetName() != "zz_metric" {
-+	
++				hostNode, err := hostClient.CoreV1().Nodes().Get(ctx, nodeName, metav1.GetOptions{})
++				Expect(err).To(Succeed())
++				Expect(hostNode.Spec.Unschedulable).To(BeFalse(), "host node %s must be schedulable before the spec starts", nodeName)
++			})
++
++			expectHostNodeStaysUnchanged := func(ctx context.Context
 ```
 
----
-
-### Incident Patch 2: `2a13a780` (2026-12-14)
-**Commit Message**: fix(pods): log pods running on nodes outside the node selector (#2930)
-
-* fix(pods): log pods running on nodes outside the node selector
-
-* test(pods): give the host pod its own namespace in the node selector test
-
-Monorepo-Commit: 00de6fb43bade253a1086196a801cda731255639
-
-**File**: `pkg/controllers/resources/pods/syncer.go` (modified, +5/-0)
+**File**: `e2e/test_security/proxyauthz/test_service_writes.go` (added, +256/-0)
 ```diff
-@@ -585,6 +585,11 @@ func (s *podSyncer) warnIfHostNodeOutsideSelector(ctx *synccontext.SyncContext,
- 		return nil
- 	}
- 
-+	// the event only reaches the tenant: log it too, so a platform admin sees it in the syncer logs
-+	ctx.Log.Infof(
-+		"Warning: host pod %s/%s (virtual pod %s/%s) runs on node %s, which does not match sync.fromHost.nodes.selector.labels; delete the pod to reschedule it",
-+		pObj.Namespace, pObj.Name, vObj.Namespace, vObj.Name, pObj.Spec.NodeName,
-+	)
- 	s.EventRecorder().Eventf(
- 		vObj,
- 		nil,
+@@ -0,0 +1,256 @@
++package proxyauthz
++
++import (
++	"context"
++
++	"github.com/loft-sh/e2e-framework/pkg/setup/cluster"
++	"github.com/loft-sh/vcluster/e2e/constants"
++	"github.com/loft-sh/vcluster/e2e/labels"
++	"github.com/loft-sh/vcluster/pkg/util/random"
++	"github.com/loft-sh/vcluster/pkg/util/translate"
++	. "github.com/onsi/ginkgo/v2"
++	. "github.com/onsi/gomega"
++	corev1 "k8s.io/api/core/v1"
++	rbacv1 "k8s.io/api/rbac/v1"
++	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
++	"k8s.io/apimachinery/pkg/types"
++	"k8s.io/apiserver/pkg/authentication/user"
++	"k8s.io/client-go/kubernetes"
++	"k8s.io/client-go/rest"
++)
++
++// ServiceWriteAuthorizationSpec registers the spec.
++// The proxy handles a service create, and a service update that changes the
++// type from ExternalName, itself (pkg/server/filters/service.go): it writes the
++// host service first, with a client that may change any service of the
++// vCluster, so the proxy has to authorize the caller before it does.
++func ServiceWriteAuthorizationSpec() {
++	Describe("Service write authorization in the vCluster proxy",
++		labels.Security,
++		func() {
++			var (
++				hostClient     kubernetes.Interface
++				vClusterClient kubernetes.Interface
++				vClusterConfig *rest.Config
++				vClusterName   string
++				anonClient     *kubernetes.Clientset
++
++				suffix      string
++				nsName      string
++				svcName     string
++				hostNS      string
++				hostSvcName string
++			)
++
++			BeforeEach(func(ctx context.Context) {
++				hostClient = cluster.KubeClientFrom(ctx, constants.GetHostClusterName())
++				Expect(hostClient).NotTo(BeNil())
++				vClusterClient = cluster.CurrentKubeClientFrom(ctx)
++				Expect(vClusterClient).NotTo(BeNil())
++				vClusterName = cluster.CurrentClusterNameFrom(ctx)
++				vClusterConfig = cluster.CurrentClusterFrom(ctx).KubernetesRestConfig()
++				Expect(vClusterConfig).NotTo(BeNil())
++
++				var err error
++				anonClient, err = kubernetes.NewForConfig(rest.AnonymousClientConfig(vClusterConfig))
++				Expect(err).To(Succeed())
++
++				suffix = random.String(6)
++				nsName = "service-write-authz-" + suffix
++				svcName = "external-name-" + suffix
++				hostNS = "vcluster-" + vClusterName
++				hostSvcName = translate.SingleNamespaceHostName(svcName, nsName, vClusterName)
++
++				createNamespace(ctx, vClusterClient, nsName)
++			})
++
++			// createExternalNameService creates an ExternalName service in the
++			// virtual cluster, waits for its host service and returns the UID of
++			// that host service.
++			createExternalNameService := func(ctx context.Context) types.UID {
++				GinkgoHelper()
++				_, err := vClusterClient.CoreV1().Services(nsName).Create(ctx, &corev1.Service{
++					ObjectMeta: metav1.ObjectMeta{Name: svcName},
++					Spec: corev1.ServiceSpec{
++						Type:         corev1.ServiceTypeExternalName,
++						ExternalName: "example.com",
++						Ports:        []corev1.ServicePort{{Name: "http", Port: 80, Protocol: corev1.ProtocolTCP}},
++					},
++				}, metav1.CreateOptions{})
++				Expect(err).To(Succeed())
++
++				var hostUID types.UID
++				Eventually(func(g Gomega) {
++					hostSvc, err := hostClient.CoreV1().Services(hostNS).Get(ctx, hostSvcName, metav1.GetOptions{})
++					g.Expect(err).To(Succeed(), "host service %s/%s of %s/%s should exist", hostNS, hostSvcName, nsName, svcName)
++					g.Expect(hostSvc.Spec.Type).To(Equal(corev1.ServiceTypeExternalName))
++					hostUID = hostSvc.UID
++				}).WithContext(ctx).WithPolling(constants.PollingInterval).WithTimeout(constants.PollingTimeout).Should(Succeed())
++				return hostUID
++			}
++
++			// switchToClusterIP changes a service the way a client does that
++			// moves it off ExternalName.
++			switchToClusterIP := func(svc *corev1.Service) {
++				svc.Spec.Type = corev1.ServiceTypeClusterIP
++				svc.Spec.ExternalName = ""
++				svc.Spec.ClusterIP = ""
++			}
++
++			// The syncer creates a deleted host service again, as ExternalName,
++			// so only the UID shows that the host service was never deleted.
++			expectHostServiceStaysUntouched := func(ctx context.Context, hostUID types.UID) {
++				GinkgoHelper()
++				Consistently(func(g Gomega, ctx context.Context) {
++					hostSvc, err := hostClient.CoreV1().Services(hostNS).Get(ctx, hostSvcName, metav1.GetOptions{})
++					g.Expect(err).To(Succeed(), "host service %s/%s should still exist", hostNS, hostSvcName)
++					g.Expect(hostSvc.Spec.Type).To(Equal(corev1.ServiceTypeExternalName), "host service %s/%s changed its type", hostNS, hostSvcName)
++					g.Expect(hostSvc.UID).To(Equal(hostUID), "host service %s/%s was deleted and created again", hostNS, hostSvcName)
++				}).WithContext(ctx).
++					WithPolling(constants.PollingInterval).
++					WithTimeout(constants.PollingTimeoutVeryShort).
++					Should(Succeed())
++			}
++
++			It("denies a service create from a caller with no credentials", func(ctx context.Context) {
++				name := "cluster-ip-" + suffix
++				hostName := translate.SingleNamespaceHostName(name, nsName, vClusterName)
++
++				// The proxy writes the host service before t
 ```
 
-**File**: `pkg/controllers/resources/pods/syncer_nodename_test.go` (modified, +16/-0)
+**File**: `e2e/vcluster-node-syncback.yaml` (added, +14/-0)
 ```diff
-@@ -2,14 +2,19 @@ package pods
- 
- import (
- 	"context"
-+	"fmt"
- 	"maps"
-+	"slices"
-+	"strings"
- 	"testing"
- 	"time"
- 
-+	"github.com/go-logr/logr/funcr"
- 	"github.com/loft-sh/vcluster/pkg/specialservices"
+@@ -0,0 +1,14 @@
++controlPlane:
++  statefulSet:
++    image:
++      registry: ""
++      repository: {{.Repository}}
++      tag: {{.Tag}}
++
++sync:
++  fromHost:
++    nodes:
++      enabled: true
++      syncBackChanges: true
++      selector:
++        all: true
+```
+
+**File**: `pkg/server/server_test.go` (modified, +14/-0)
+```diff
+@@ -18,6 +18,7 @@ import (
  	"github.com/loft-sh/vcluster/pkg/syncer/synccontext"
- 	syncertesting "github.com/loft-sh/vcluster/pkg/syncer/testing"
- 	syncertypes "github.com/loft-sh/vcluster/pkg/syncer/types"
-+	"github.com/loft-sh/vcluster/pkg/util/loghelper"
- 	testingutil "github.com/loft-sh/vcluster/pkg/util/testing"
- 	"github.com/loft-sh/vcluster/pkg/util/translate"
- 	"gotest.tools/assert"
-@@ -196,13 +201,24 @@ func TestEnsureNodeWarnsAboutHostPodOutsideNodeSelector(t *testing.T) {
- 			syncer.GenericTranslator = recordingTranslator{GenericTranslator: syncer.GenericTranslator, recorder: recorder}
- 			assert.NilError(t, pClient.Create(context.Background(), &corev1.Node{ObjectMeta: metav1.ObjectMeta{Name: "node-1", Labels: tc.nodeLabels}}))
- 
-+			var logLines []string
-+			syncCtx.Log = loghelper.NewFromExisting(funcr.New(func(_, args string) {
-+				logLines = append(logLines, args)
-+			}, funcr.Options{}), "test")
-+
- 			pPod := testPod("legacy-host", "node-1")
-+			// a host namespace distinct from the virtual one, so the log must name each pod's own namespace
-+			pPod.Namespace = "vcluster-host"
- 			pPod.Spec.NodeSelector = tc.podNodeSelector
- 
- 			requeue, err := syncer.ensureNode(syncCtx, pPod, vPod.DeepCopy())
- 			assert.NilError(t, err)
- 			assert.Equal(t, requeue, tc.wantRequeue)
- 
-+			wantLog := fmt.Sprintf("Warning: host pod %s/%s (virtual pod %s/%s) runs on node node-1, which does not match sync.fromHost.nodes.selector.labels", pPod.Namespace, pPod.Name, vPod.Namespace, vPod.Name)
-+			loggedWarning := slices.ContainsFunc(logLines, func(line string) bool { return strings.Contains(line, wantLog) })
-+			assert.Equal(t, loggedWarning, tc.wantEvent != "", "syncer log lines: %v", logLines)
-+
- 			select {
- 			case event := <-recorder.Events:
- 				assert.Equal(t, event, tc.wantEvent)
-```
-
----
-
-### Incident Patch 3: `2bb3af7b` (2026-12-14)
-**Commit Message**: fix(syncer): keep tenant endpointslices when their host copy is synced again (#2929)
-
-* fix(syncer): keep tenant endpointslices when their host copy is synced again
-
-* test(syncer): cover removing and restoring the endpointslice service-name label
-
-* fix(syncer): keep a re-created endpointslice when its host copy is synced again
-
-Monorepo-Commit: 0508856227e8711030cc81657c2b749f6d42b208
-
-**File**: `pkg/controllers/resources/endpointslices/syncer.go` (modified, +14/-0)
-```diff
-@@ -209,6 +209,8 @@ func (s *endpointSliceSyncer) ReconcileStart(ctx *synccontext.SyncContext, req c
- 			if err != nil {
- 				return true, fmt.Errorf("error deleting endpointSlice from host %s: %w", eps.Name, err)
- 			}
-+			// the tenant may create an EndpointSlice under the same name again before the object cache cleanup runs
-+			forgetHostEndpointSlice(ctx, hostEps)
- 			return true, nil
- 		}
- 
-@@ -266,6 +268,7 @@ func (s *endpointSliceSyncer) ReconcileStart(ctx *synccontext.SyncContext, req c
- 			if err != nil {
- 				return true, fmt.Errorf("error deleting endpointSlice %s/%s: %w", endpointSlice.Namespace, endpointSlice.Name, err)
- 			}
-+			forgetHostEndpointSlice(ctx, endpointSlice)
- 		}
- 
- 		return true, nil
-@@ -319,5 +322,16 @@ func (s *endpointSliceSyncer) deleteManagedHostEndpointSlice(ctx *synccontext.Sy
- 		return fmt.Errorf("error deleting host endpointSlice %s/%s: %w", hostEps.Namespace, hostEps.Name, err)
- 	}
- 
-+	forgetHostEndpointSlice(ctx, hostEps)
- 	return nil
- }
-+
-+// forgetHostEndpointSlice removes a host EndpointSlice that ReconcileStart deleted from the object cache.
-+// ReconcileStart skips the object cache update, so the cache would keep the deleted host copy while the virtual
-+// object exists. Once the slice syncs again, SyncToHost would then see the cached copy as a host object someone
-+// else deleted and delete the tenant's EndpointSlice instead of creating its host copy again.
-+func forgetHostEndpointSlice(ctx *synccontext.SyncContext, hostEps *discoveryv1.EndpointSlice) {
-+	if ctx.ObjectCache != nil {
-+		ctx.ObjectCache.Host().Delete(hostEps)
-+	}
-+}
-```
-
-**File**: `pkg/controllers/resources/endpointslices/syncer_test.go` (modified, +228/-0)
-```diff
-@@ -16,6 +16,7 @@ import (
- 	"gotest.tools/assert"
+ 	authorizationv1 "k8s.io/api/authorization/v1"
  	corev1 "k8s.io/api/core/v1"
- 	discoveryv1 "k8s.io/api/discovery/v1"
-+	kerrors "k8s.io/apimachinery/pkg/api/errors"
- 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
- 	"k8s.io/apimachinery/pkg/runtime"
- 	"k8s.io/apimachinery/pkg/runtime/schema"
-@@ -672,6 +673,233 @@ func TestSync(t *testing.T) {
++	"k8s.io/apiserver/pkg/authentication/user"
+ 	"k8s.io/apiserver/pkg/server/dynamiccertificates"
+ 	certutil "k8s.io/client-go/util/cert"
+ 	"sigs.k8s.io/controller-runtime/pkg/client"
+@@ -54,6 +55,7 @@ func TestServeOnListenerTLSAuthorizesInterceptedRequests(t *testing.T) {
+ 
+ 	var reviews atomic.Int32
+ 	var lastReview atomic.Pointer[authorizationv1.ResourceAttributes]
++	var lastUser atomic.Pointer[string]
+ 	virtualClient := fake.NewClientBuilder().
+ 		WithIndex(&corev1.Node{}, constants.IndexByHostName, func(client.Object) []string { return nil }).
+ 		WithInterceptorFuncs(interceptor.Funcs{
+@@ -64,6 +66,8 @@ func TestServeOnListenerTLSAuthorizesInterceptedRequests(t *testing.T) {
+ 				}
+ 				reviews.Add(1)
+ 				lastReview.Store(sar.Spec.ResourceAttributes.DeepCopy())
++				reviewedUser := sar.Spec.User
++				lastUser.Store(&reviewedUser)
+ 				sar.Status.Allowed = false
+ 				return nil
  			},
- 			Sync: reconcileStart,
- 		},
-+		{
-+			// ENGCP-2206: the host copy deleted while the service was missing stayed in the object cache, so the
-+			// next sync took it for a host object someone deleted and deleted the tenant's EndpointSlice
-+			Name: "Tenant EndpointSlice relabelled to a missing service and back to a valid service is kept and synced again",
-+			InitialVirtualState: []runtime.Object{
-+				baseEndpointSlice,
-+				&corev1.Service{ObjectMeta: metav1.ObjectMeta{Name: "test-svc", Namespace: baseEndpointSlice.Namespace}},
-+				&corev1.Service{ObjectMeta: metav1.ObjectMeta{Name: "other", Namespace: baseEndpointSlice.Namespace}},
-+			},
-+			InitialPhysicalState: []runtime.Object{
-+				testSvcHostService,
-+				otherHostService,
-+			},
-+			ExpectedVirtualState: map[schema.GroupVersionKind][]runtime.Object{
-+				discoveryv1.SchemeGroupVersion.WithKind("EndpointSlice"): {
-+					retargetedEndpointSlice,
-+				},
-+			},
-+			ExpectedPhysicalState: map[schema.GroupVersionKind][]runtime.Object{
-+				discoveryv1.SchemeGroupVersion.WithKind("EndpointSlice"): {
-+					syncedRetargetedEndpointSlice,
-+				},
-+			},
-+			Sync: func(ctx *synccontext.RegisterContext) {
-+				_, fakeSyncer := newFakeSyncer(t, ctx)
-+				syncController, err := syncer.NewSyncController(ctx, fakeSyncer)
-+				assert.NilError(t, err)
+@@ -187,6 +191,7 @@ func TestServeOnListenerTLSAuthorizesInterceptedRequests(t *testing.T) {
+ 	for _, tt := range tests {
+ 		t.Run(tt.name, func(t *testing.T) {
+ 			lastReview.Store(nil)
++			lastUser.Store(nil)
+ 			reviewsBefore := reviews.Load()
+ 			reachedBefore := reachedCount(tt.method + " " + tt.path)
+ 
+@@ -230,6 +235,15 @@ func TestServeOnListenerTLSAuthorizesInterceptedRequests(t *testing.T) {
+ 			if *got != tt.wantReview {
+ 				t.Fatalf("expected the subject access review to ask about %+v, got %+v", tt.wantReview, *got)
+ 			}
 +
-+				vKey := types.NamespacedName{Namespace: baseEndpointSlice.Namespace, Name: baseEndpointSlice.Name}
-+				hKey := types.NamespacedName{Namespace: syncedSnapshot.Namespace, Name: syncedSnapshot.Name}
-+				reconcile := func() {
-+					_, err := syncController.Reconcile(ctx, ctrl.Request{NamespacedName: vKey})
-+					assert.NilError(t, err)
-+				}
-+				relabel := func(service string) {
-+					vEps := &discoveryv1.EndpointSlice{}
-+					assert.NilError(t, ctx.VirtualManager.GetClient().Get(ctx, vKey, vEps))
-+					vEps.Labels[translate.K8sServiceNameLabel] = service
-+					assert.NilError(t, ctx.VirtualManager.GetClient().Update(ctx, vEps))
-+				}
-+
-+				// the host copy is created for the valid service
-+				reconcile()
-+				assert.NilError(t, ctx.HostManager.GetClient().Get(ctx, hKey, &discoveryv1.EndpointSlice{}))
-+
-+				// the host copy is deleted while the service does not exist
-+				relabel("other-invalid")
-+				reconcile()
-+				err = ctx.HostManager.GetClient().Get(ctx, hKey, &discoveryv1.EndpointSlice{})
-+				assert.Assert(t, kerrors.IsNotFound(err), "expected host copy to be deleted, got %v", err)
-+
-+				// the host copy is created again once the label names a valid service
-+				relabel("other")
-+				reconcile()
-+			},
-+		},
-+		{
-+			// the same as above, but the host copy is deleted because the tenant service gets a selector
-+			Name: "Tenant EndpointSlice is kept and synced again after its service gets a selector and loses it again",
-+			InitialVirtualState: []runtime.Object{
-+				baseEndpointSlice,
-+				&corev1.Service{ObjectMeta: metav1.ObjectMeta{Name: "test-svc", Namespace: baseEndpointSlice.Namespace}},
-+			},
-+			InitialPhysicalState: []runtime.Object{
-+				testSvcHostService,
-+			},
-+			ExpectedVirtualState: map[schema.GroupVersionKind][]runtime.Object{
-+				discoveryv1.SchemeGroupVersion.WithKind("EndpointSlice"): {
-+					baseEndpointSlice,
-+				},
-+			},
-+			ExpectedPhysicalState: map[schema.GroupVersionKind][]runtime.Object{
-+				discoveryv1.SchemeGroupVersion.WithKind("EndpointSlice"): {
-+					syncedSnapshot,
-+				},
-+			},
-+			Sync: func(ctx *synccontext.RegisterContext) {
-+				_, fakeSyncer := newFakeSyncer(t, ctx)
-+				syncController, err := syncer.NewSyncController(ctx, fakeSyncer)
-+				assert.NilError(t, err)
-+
-+				vKey := types.NamespacedName{Namespace: baseEndpointSlice.Namespace, Name: baseEndpointSlice.Name}
-+				hKey := types.NamespacedName{Namespace: syncedSnapshot.Namespace, Name: syncedSnapshot.Name}
-+				svcKey := types.NamespacedName{Namespace: baseEndpointSlice.Namespace, Name: "test-svc"}
-+				reconcile := func() {
-+					_, err := syncController.Reconcile(ctx, ctrl.Request{NamespacedName: vKey})
-+					assert.NilError(t, err)
-+				}
-+				setSelector := func(selector map[string]string) {
-+					svc := &corev1.Service{}
-+					assert.NilError(t, ctx.VirtualManager.GetClient().Get(ctx, svcKey, svc))
-+					svc.Spec.Selector = selector
-+					assert.NilError(t, ctx.VirtualManager.GetClient().Update(ctx, svc))
-+				}
-+
-+				// the host copy is created for the service without a selector
-+				reconcile()
-+				assert.NilError(t, ctx.HostManager.GetClient().Get(ctx, hKey, &discoveryv1.EndpointSlice{}))
-+
-+				// the host copy is deleted while Kubernetes manages the endpoints of the service
-+				setSelector(map[string]string{"app": "test"})
-+				re
++			// the requests carry no credentials, so the review must be about the anonymous user and nobody else
++			gotUser := lastUser.Load()
++			if gotUser == nil {
++				t.Fatal("expected the subject access review to name a user")
++			}
++			if *gotUser != user.Anonymous {
++				t.Fatalf("expected the subject access review to ask about user %q, got %q", user.Anonymous, *gotUser)
++			}
+ 		})
+ 	}
+ }
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #4331** (2026-12-16): test: add node proxy e2e tests and improve existing unit tests (backport v0.36 oss) (@loft-bot)
+- **PR #4330** (2026-12-16): chore(v0.36): bump minimum platform version to v4.11.6 (@deniseschannon)
 - **PR #4328** (2026-12-15): fix(pods): log pods running on nodes outside the node selector (backport v0.36 oss) (@loft-bot)
 - **PR #4327** (2026-12-14): fix(syncer): keep tenant endpointslices when their host copy is synced again (backport v0.36 oss) (@loft-bot)
 - **PR #4326** (2026-12-14): fix(deps): bump the default kubernetes image to v1.36.8 and the 1.35 entry to v1.35.12 (backport v0.36 oss) (@loft-bot)
 - **PR #4325** (2026-12-14): fix(deps): bump the default kubernetes image to v1.36.8 and the 1.35 entry to v1.35.12 (backport v0.35 oss) (@loft-bot)
-- **PR #4322** (2026-12-14): fix(node): node authorization uses URL name (backport v0.36 oss) (@loft-bot)
-- **PR #4321** (2026-12-14): fix(node): node authorization uses URL name (backport v0.35 oss) (@loft-bot)
 
 ---
 
@@ -1930,53 +1901,34 @@ Monorepo-Commit: 0508856227e8711030cc81657c2b749f6d42b208
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. metrics): decode kubelet metrics by upstream Content-Type
+## X. test: add node proxy e2e tests and improve existing unit tests
 
 **RULE**:
-When implementing operations in `pkg/server/filters/metrics.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in loft-sh/vcluster. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `e2e/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in loft-sh/vcluster. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `f32473c0`: metrics): decode kubelet metrics by upstream Content-Type. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d82a58ba`: test: add node proxy e2e tests and improve existing unit tests. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/server/filters/metrics.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `e2e/README.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	"errors"
-	"mime"
-func rewritePrometheusMetrics(ctx *synccontext.SyncContext, req *http.Request, respHeader http.Header, data []byte) ([]byte, error) {
-	metricsFamilies, err := MetricsDecodeWithHeader(data, respHeader)
-		newData, err = rewritePrometheusMetrics(ctx.ToSyncContext("node-request"), req, header, data)
-const protobufMediaType = "application/vnd.google.protobuf"
-
-// MetricsDecodeWithHeader decodes Prometheus metrics according to the Content-Type of the
-// upstream response. Delimited protobuf is decoded as such, the non-delimited protobuf encodings
-// (text, compact-text) are rejected as unsupported and everything else is treated as Prometheus
-// text format.
-func MetricsDecodeWithHeader(data []byte, header http.Header) ([]*dto.MetricFamily, error) {
-	format := expfmt.ResponseFormat(header)
-	if format.FormatType() != expfmt.TypeProtoDelim {
-		// expfmt.ResponseFormat reports non-delimited protobuf encodings as unknown, so check the
-		// media type to avoid feeding them to the text parser
-		if mediaType, _, err := mime.ParseMediaType(header.Get("Content-Type")); err == nil && mediaType == protobufMediaType {
-			return nil, fmt.Errorf("unsupported upstream metrics format %q
+├── suite_node_syncback_test.go           # Suite: node-syncback-vcluster
+├── test_security/                 # Webhook, rootless, isolation, certs, kubeletproxy, proxyauthz tests
+| `suite_node_syncback_test.go` | `node-syncback-vcluster` | yes |
+| `nodesyncback` | `node-syncback-vcluster` |
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-func rewritePrometheusMetrics(ctx *synccontext.SyncContext, req *http.Request, data []byte) ([]byte, error) {
-	metricsFamilies, err := MetricsDecode(data)
-		newData, err = rewritePrometheusMetrics(ctx.ToSyncContext("node-request"), req, data)
-	sort.Slice(metricFamiliesArr, func(i int, j int) bool {
-		return *metricFamiliesArr[i].Name < *metricFamiliesArr[j].Name
-	})
+├── test_security/                 # Webhook, rootless, isolation, certs, kubeletproxy tests
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f32473c0` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d82a58ba` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

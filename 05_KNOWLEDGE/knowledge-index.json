@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-16T18:29:58.359Z",
+  "last_updated": "2026-12-16T18:42:46.072Z",
   "total_verified_learnings": 9335,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 36848,
+  "total_items": 36853,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113015,25 +113015,25 @@
       "item_id": "domain_intelligence-technical-construction-intelligence-tursodatabase-turso-core-invariants",
       "artifact_type": "domain_intelligence",
       "target_folder": "05_KNOWLEDGE",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tursodatabase-turso-technical-construction-intelligence-tursodatabase-turso-core.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tursodatabase-limbo-technical-construction-intelligence-tursodatabase-turso-core.md",
       "title": "Technical Construction Intelligence: tursodatabase/turso Core Invariants",
       "repository": "tursodatabase/turso",
-      "source_version": "f0e637e8",
-      "content_hash": "ab1bae5cdcc483b8f0ebe53a509251e169b748be447762db036f874a1a36fc87",
+      "source_version": "7fd32d35",
+      "content_hash": "7f746845f4c52ff7f5ad1fc9584314061fad326c835cecc61ce28343d3ec5064",
       "domain_letter": "H",
-      "persisted_at": "2026-12-15T19:28:23.788Z"
+      "persisted_at": "2026-12-16T18:41:57.984Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-tursodatabase-turso": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-tursodatabase-turso",
       "artifact_type": "verification_contract",
       "target_folder": "08_VERIFICATION",
-      "relative_path": "08_VERIFICATION/tursodatabase-turso-verification-protocol-empirical-defect-shield-for-tursodatab.md",
+      "relative_path": "08_VERIFICATION/tursodatabase-limbo-verification-protocol-empirical-defect-shield-for-tursodatab.md",
       "title": "Verification Protocol: Empirical Defect Shield for tursodatabase/turso",
       "repository": "tursodatabase/turso",
-      "source_version": "f0e637e8",
-      "content_hash": "949fb32222b91ab365b1740191a6f74be1c35652d9aeca0020410943b5e0330e",
+      "source_version": "7fd32d35",
+      "content_hash": "5663c2b549a3677bce48709f6a7cd19d8f422c8b6224ea460b8718a1640bd248",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T19:28:24.237Z"
+      "persisted_at": "2026-12-16T18:41:58.273Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-altworld-hemmingway-1-learnings-core-invarian": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-altworld-hemmingway-1-learnings-core-invarian",
@@ -214427,13 +214427,13 @@
       "category": "HARVESTED_INTELLIGENCE_DOSSIER",
       "source": "tursodatabase/turso",
       "repository": "tursodatabase/turso",
-      "slug": "tursodatabase-turso",
+      "slug": "tursodatabase-limbo",
       "platform": "github",
-      "source_url": "https://github.com/tursodatabase/turso",
-      "source_version": "f0e637e8",
-      "content_hash": "ceabbaef09ec9c7b3c4aed572f9c64cbc55290151ba51b9b224f4ce6bf9bbb2b",
-      "dossier_path": "07_PROJECT_LEARNING/tursodatabase-turso-learnings.md",
-      "dossier_file": "07_PROJECT_LEARNING/tursodatabase-turso-learnings.md",
+      "source_url": "https://github.com/tursodatabase/limbo",
+      "source_version": "7fd32d35",
+      "content_hash": "49aab20dbc3d57149196729e68c7b834806ebc2f8607c69b5a2e6ca7d2450f03",
+      "dossier_path": "07_PROJECT_LEARNING/tursodatabase-limbo-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/tursodatabase-limbo-learnings.md",
       "promoted_rules": [
         {
           "number": 8367,
@@ -214644,6 +214644,11 @@
           "number": 14214,
           "title": "Merge 'Automated CPU Optimization: less memory for FTS queries, sorts, hash join",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14467,
+          "title": "Merge 'build(deps): bump semver from 7.7.2 to 7.8.6 in /testing/conformance/java",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -214651,7 +214656,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-15T19:28:22.450Z",
+      "verified_at": "2026-12-16T18:41:56.896Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -227279,8 +227284,8 @@
       "slug": "loft-sh-vcluster",
       "platform": "github",
       "source_url": "https://github.com/loft-sh/vcluster",
-      "source_version": "ab9e4d57",
-      "content_hash": "14208cf56c512a8aae3e27628a70a0870897d993994a6b8f8ab127b14db63b4e",
+      "source_version": "d82a58ba",
+      "content_hash": "d0cdfe5c96664c2ecc57605a94f2dbdbdea5f9d29f306c328d5599bb0a260369",
       "dossier_path": "07_PROJECT_LEARNING/loft-sh-vcluster-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/loft-sh-vcluster-learnings.md",
       "promoted_rules": [
@@ -227378,6 +227383,11 @@
           "number": 14180,
           "title": "decode kubelet metrics by upstream Content-Type",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14466,
+          "title": "add node proxy e2e tests and improve existing unit tests",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -227385,7 +227395,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-15T15:07:10.160Z",
+      "verified_at": "2026-12-16T18:41:50.600Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -227427,10 +227437,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-loft-sh-vcluster-deployment-operations-intelligence-loft-sh-vcluster-core-invari.md",
       "title": "Deployment & Operations Intelligence: loft-sh/vcluster Core Invariants",
       "repository": "loft-sh/vcluster",
-      "source_version": "af39310d",
-      "content_hash": "8e0f446cd63da6beddafa1a00be6bf1818030fc8ab695d62785c0fa2a311edce",
+      "source_version": "d82a58ba",
+      "content_hash": "a8c8f68d223290f7562f2ab4af0e9bdfa82be5ee2e747420a929542b05410b93",
       "domain_letter": "L",
-      "persisted_at": "2026-12-14T11:33:08.624Z"
+      "persisted_at": "2026-12-16T18:41:51.644Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-loft-sh-vcluster": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-loft-sh-vcluster",
@@ -227439,10 +227449,10 @@
       "relative_path": "08_VERIFICATION/loft-sh-vcluster-verification-protocol-empirical-defect-shield-for-loft-sh-vclus.md",
       "title": "Verification Protocol: Empirical Defect Shield for loft-sh/vcluster",
       "repository": "loft-sh/vcluster",
-      "source_version": "af39310d",
-      "content_hash": "aa09ed2accd9dc85c72f7f469b270c55ae7d8a18dd870b4a70fe046d580c9743",
+      "source_version": "d82a58ba",
+      "content_hash": "7d98ac3e8313d3ae3ade644ee1af3534283d93a4e75e06835ea6fb8a5466cc0d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-14T11:33:09.160Z"
+      "persisted_at": "2026-12-16T18:41:52.247Z"
     },
     "learn-github-neuron-core-neuron-ai": {
       "learning_id": "learn-github-neuron-core-neuron-ai",
@@ -227614,9 +227624,9 @@
       "title": "Deployment & Operations Intelligence: loft-sh-vcluster-learnings Core Invariants",
       "repository": "loft-sh-vcluster-learnings",
       "source_version": "HEAD",
-      "content_hash": "d8a20d80ae1708c122a1973f65ad570ce6db8c61f06d98432e06bd5b241a2af8",
+      "content_hash": "f215b084041b40e0b9c16e98512d2cdd9bc18b6e586f2b44fc560a1dcaf09feb",
       "domain_letter": "L",
-      "persisted_at": "2026-12-15T15:07:23.408Z"
+      "persisted_at": "2026-12-16T18:42:38.282Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-loft-sh-vcluster-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-loft-sh-vcluster-learnings",
@@ -227626,9 +227636,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for loft-sh-vcluster-learnings",
       "repository": "loft-sh-vcluster-learnings",
       "source_version": "HEAD",
-      "content_hash": "96b99ec5cb4c96f31ca65ce34b269ae07e4e02fc5881ada12805354a2d8f49e1",
+      "content_hash": "15b1ed38a7978d4a62e4f5c4b177911e6dd778f5a34fb4937fc24a7fb2d63e25",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T15:07:24.121Z"
+      "persisted_at": "2026-12-16T18:42:38.940Z"
     },
     "domain_intelligence-technical-construction-intelligence-neuron-core-neuron-ai-learnings-core-invaria": {
       "item_id": "domain_intelligence-technical-construction-intelligence-neuron-core-neuron-ai-learnings-core-invaria",
@@ -273262,9 +273272,9 @@
       "title": "Technical Construction Intelligence: tursodatabase-limbo-learnings Core Invariants",
       "repository": "tursodatabase-limbo-learnings",
       "source_version": "HEAD",
-      "content_hash": "b41dbec69cecc9b3012a784741aa7f67b972b26bacc83e3b6b1f2aaacb76f5f5",
+      "content_hash": "dd06c30a8acfe52d4ae91d0e259a2438a1de83e36c9ef566c457dca57c61e9a3",
       "domain_letter": "H",
-      "persisted_at": "2026-12-15T11:23:09.705Z"
+      "persisted_at": "2026-12-16T18:42:44.934Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-tursodatabase-limbo-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-tursodatabase-limbo-learnings",
@@ -273274,9 +273284,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for tursodatabase-limbo-learnings",
       "repository": "tursodatabase-limbo-learnings",
       "source_version": "HEAD",
-      "content_hash": "c0e8cbe8fcc1c7db087847c00c77fbe5acbddb289d798c5d8795f45085c9bfd7",
+      "content_hash": "fd2dda6caaed758b5a8240ef5bd2d2bc6100cbb836557bd2a5097a4f5f6f6b47",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T11:23:09.942Z"
+      "persisted_at": "2026-12-16T18:42:45.261Z"
     },
     "rule-8724": {
       "learning_id": "rule-8724",
@@ -283068,7 +283078,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/OliviaRossi/Minimax-h3_Singularity-x-10Eros-Max_PRISM",
       "source_version": "hf-oliviarossi-minimax-h3_singularity-x-10eros-max_prism",
-      "content_hash": "a612b34a5bc26490f99842111dde2fceece84f2404ff3ef4d48cb2d151ba35da",
+      "content_hash": "1e084ec9a1422cfc50dfbf6df35cd6bd32d7b8aee1ff8b39e827337ec512e53d",
       "dossier_path": "07_PROJECT_LEARNING/hf-oliviarossi-minimax-h3_singularity-x-10eros-max_prism-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-oliviarossi-minimax-h3_singularity-x-10eros-max_prism-learnings.md",
       "promoted_rules": [],
@@ -283077,7 +283087,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-08T14:46:59.775Z",
+      "verified_at": "2026-12-16T18:41:38.429Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -283094,9 +283104,9 @@
       "title": "Research & Knowledge Intelligence: OliviaRossi/Minimax-h3_Singularity-x-10Eros-Max_PRISM Core Invariants",
       "repository": "OliviaRossi/Minimax-h3_Singularity-x-10Eros-Max_PRISM",
       "source_version": "hf-oliviarossi-minimax-h3_singularity-x-10eros-max_prism",
-      "content_hash": "fdf00034123cbdc868a5c55987cef335d34778f8c8106eaa0159de77063fc9a2",
+      "content_hash": "1ffd90e6d4f6e0e313e7419637817cf367a12d42cf9abbf68ee21b3ec1059565",
       "domain_letter": "D",
-      "persisted_at": "2026-12-08T14:47:00.642Z"
+      "persisted_at": "2026-12-16T18:41:39.164Z"
     },
     "learn-github-keyboardkit-keyboardkit": {
       "learning_id": "learn-github-keyboardkit-keyboardkit",
@@ -337925,9 +337935,9 @@
       "title": "Research & Knowledge Intelligence: hf-oliviarossi-minimax-h3_singularity-x-10eros-max_prism-learnings Core Invariants",
       "repository": "hf-oliviarossi-minimax-h3_singularity-x-10eros-max_prism-learnings",
       "source_version": "HEAD",
-      "content_hash": "a0982e27eb12fad3d2daff0ce66fa4f159d52f7413bc9829b4bedfb4ad6e9130",
+      "content_hash": "d1da8288a2e4561a0e8136da00a09e786592561373b8dc66982cc681b50f4d91",
       "domain_letter": "D",
-      "persisted_at": "2026-12-08T14:47:12.304Z"
+      "persisted_at": "2026-12-16T18:42:46.072Z"
     },
     "rule-9852": {
       "learning_id": "rule-9852",
@@ -384279,10 +384289,10 @@
       "relative_path": "02_AGENT_INTELLIGENCE/loft-sh-vcluster-agent-contract-loft-sh-vcluster-autonomous-specialist-persona.md",
       "title": "Agent Contract: loft-sh/vcluster Autonomous Specialist Persona",
       "repository": "loft-sh/vcluster",
-      "source_version": "ab9e4d57",
-      "content_hash": "6d6130506bcaaf4e3c4a69892a30d1fd24d147a3043e8d75f547111d2e318f15",
+      "source_version": "d82a58ba",
+      "content_hash": "732cdb056b27a03dddef3f4200fe7864602a8319467249a7b2aa8661ca7bcc2a",
       "domain_letter": "L",
-      "persisted_at": "2026-12-15T15:07:12.058Z"
+      "persisted_at": "2026-12-16T18:41:51.993Z"
     },
     "rule-10972": {
       "learning_id": "rule-10972",
@@ -384330,9 +384340,9 @@
       "title": "Agent Contract: loft-sh-vcluster-learnings Autonomous Specialist Persona",
       "repository": "loft-sh-vcluster-learnings",
       "source_version": "HEAD",
-      "content_hash": "4e7291e93a0fa28ec4ab384201dfe8d40cc00b3d063b0a6f32f735fcdd5b2dad",
+      "content_hash": "b903cfa3c8a34472ec742e19655149ad83e2dc77854713ed5276df163e367510",
       "domain_letter": "L",
-      "persisted_at": "2026-12-15T15:07:23.783Z"
+      "persisted_at": "2026-12-16T18:42:38.640Z"
     },
     "rule-10973": {
       "learning_id": "rule-10973",
@@ -516104,6 +516114,70 @@
       "content_hash": "121def69090c0a983ee5fbef1cf0373d61c358a6ce0362e6b4b30bb246452639",
       "domain_letter": "H",
       "persisted_at": "2026-12-16T18:29:56.096Z"
+    },
+    "rule-14466": {
+      "learning_id": "rule-14466",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14466,
+      "title": "add node proxy e2e tests and improve existing unit tests",
+      "source_url": "https://github.com/loft-sh/vcluster",
+      "source_version": "d82a58ba",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-16T18:41:50.600Z"
+    },
+    "candidate_directive-add-node-proxy-e2e-tests-and-improve-existing-unit-tests": {
+      "item_id": "candidate_directive-add-node-proxy-e2e-tests-and-improve-existing-unit-tests",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-8SF1-add-node-proxy-e2e-tests-and-improve-existing-unit-tests.md",
+      "title": "add node proxy e2e tests and improve existing unit tests",
+      "repository": "loft-sh/vcluster",
+      "source_version": "d82a58ba",
+      "content_hash": "17df0f861be79dad5c3ebd6224831069377ad9c2b236199fd59e7594091fd1a1",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-16T18:41:51.327Z"
+    },
+    "rule-14467": {
+      "learning_id": "rule-14467",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14467,
+      "title": "Merge 'build(deps): bump semver from 7.7.2 to 7.8.6 in /testing/conformance/java",
+      "source_url": "https://github.com/tursodatabase/limbo",
+      "source_version": "7fd32d35",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-16T18:41:56.896Z"
+    },
+    "candidate_directive-merge-build-deps-bump-semver-from-7-7-2-to-7-8-6-in-testing-conformance-java": {
+      "item_id": "candidate_directive-merge-build-deps-bump-semver-from-7-7-2-to-7-8-6-in-testing-conformance-java",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-9XIG-merge-build-deps-bump-semver-from-7-7-2-to-7-8-6-in-testing-conformance-java.md",
+      "title": "Merge 'build(deps): bump semver from 7.7.2 to 7.8.6 in /testing/conformance/java",
+      "repository": "tursodatabase-limbo-learnings",
+      "source_version": "HEAD",
+      "content_hash": "03fc88b681cf3345e3e20e602ebc3bf93aebf9179f4f71c6dd02cf97edd995e8",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-16T18:42:44.584Z"
+    },
+    "candidate_directive-test-add-node-proxy-e2e-tests-and-improve-existing-unit-tests": {
+      "item_id": "candidate_directive-test-add-node-proxy-e2e-tests-and-improve-existing-unit-tests",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-9RJE-test-add-node-proxy-e2e-tests-and-improve-existing-unit-tests.md",
+      "title": "test: add node proxy e2e tests and improve existing unit tests",
+      "repository": "loft-sh-vcluster-learnings",
+      "source_version": "HEAD",
+      "content_hash": "67d442b87a206e39906af2e050776fdd8a5108d7393e2a3a1ac062271bb0db7c",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-16T18:42:36.865Z"
     }
   },
   "ai-builder-brain": {

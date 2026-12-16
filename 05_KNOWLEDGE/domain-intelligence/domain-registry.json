@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-16T18:29:57.947Z",
-  "total_records": 4232,
+  "last_updated": "2026-12-16T18:42:46.072Z",
+  "total_records": 4233,
   "domains": {
     "A": {
       "total": 46,
@@ -3871,7 +3871,7 @@
       ]
     },
     "K": {
-      "total": 345,
+      "total": 346,
       "record_ids": [
         "DOM-K-353B93D6",
         "DOM-K-76C43650",
@@ -4217,7 +4217,8 @@
         "domain_intelligence-quality-verification-intelligence-nanbeige-nanbeige4-3-33b-core-invariants",
         "domain_intelligence-quality-verification-intelligence-hf-nanbeige-nanbeige4-3-33b-learnings-core-inv",
         "domain_intelligence-quality-verification-intelligence-future-agi-omega-core-invariants",
-        "domain_intelligence-quality-verification-intelligence-future-agi-omega-learnings-core-invariants"
+        "domain_intelligence-quality-verification-intelligence-future-agi-omega-learnings-core-invariants",
+        "DOM-K-354850F2"
       ]
     },
     "L": {
@@ -10441,10 +10442,10 @@
       "record_id": "domain_intelligence-technical-construction-intelligence-tursodatabase-turso-core-invariants",
       "domain_letter": "H",
       "title": "Technical Construction Intelligence: tursodatabase/turso Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tursodatabase-turso-technical-construction-intelligence-tursodatabase-turso-core.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tursodatabase-limbo-technical-construction-intelligence-tursodatabase-turso-core.md",
       "repository": "tursodatabase/turso",
-      "content_hash": "ab1bae5cdcc483b8f0ebe53a509251e169b748be447762db036f874a1a36fc87",
-      "created_at": "2026-12-15T19:28:23.788Z"
+      "content_hash": "7f746845f4c52ff7f5ad1fc9584314061fad326c835cecc61ce28343d3ec5064",
+      "created_at": "2026-12-16T18:41:57.984Z"
     },
     "DOM-D-991F9C3C": {
       "record_id": "DOM-D-991F9C3C",
@@ -14841,8 +14842,8 @@
       "title": "Deployment & Operations Intelligence: loft-sh/vcluster Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-loft-sh-vcluster-deployment-operations-intelligence-loft-sh-vcluster-core-invari.md",
       "repository": "loft-sh/vcluster",
-      "content_hash": "d82c84355803a0b94de3010c9cbb0e0e4f4e4f7157eba5caf85493aa48b0f27a",
-      "created_at": "2026-12-15T15:07:11.648Z"
+      "content_hash": "a8c8f68d223290f7562f2ab4af0e9bdfa82be5ee2e747420a929542b05410b93",
+      "created_at": "2026-12-16T18:41:51.644Z"
     },
     "domain_intelligence-technical-construction-intelligence-neuron-core-neuron-ai-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-neuron-core-neuron-ai-core-invariants",
@@ -14910,8 +14911,8 @@
       "title": "Deployment & Operations Intelligence: loft-sh-vcluster-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-loft-sh-vcluster-learnings-deployment-operations-intelligence-loft-sh-vcluster-l.md",
       "repository": "loft-sh-vcluster-learnings",
-      "content_hash": "d8a20d80ae1708c122a1973f65ad570ce6db8c61f06d98432e06bd5b241a2af8",
-      "created_at": "2026-12-15T15:07:23.408Z"
+      "content_hash": "f215b084041b40e0b9c16e98512d2cdd9bc18b6e586f2b44fc560a1dcaf09feb",
+      "created_at": "2026-12-16T18:42:38.282Z"
     },
     "domain_intelligence-technical-construction-intelligence-neuron-core-neuron-ai-learnings-core-invaria": {
       "record_id": "domain_intelligence-technical-construction-intelligence-neuron-core-neuron-ai-learnings-core-invaria",
@@ -25904,8 +25905,8 @@
       "title": "Technical Construction Intelligence: tursodatabase-limbo-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tursodatabase-limbo-learnings-technical-construction-intelligence-tursodatabase-.md",
       "repository": "tursodatabase-limbo-learnings",
-      "content_hash": "b41dbec69cecc9b3012a784741aa7f67b972b26bacc83e3b6b1f2aaacb76f5f5",
-      "created_at": "2026-12-15T11:23:09.705Z"
+      "content_hash": "dd06c30a8acfe52d4ae91d0e259a2438a1de83e36c9ef566c457dca57c61e9a3",
+      "created_at": "2026-12-16T18:42:44.934Z"
     },
     "domain_intelligence-technical-construction-intelligence-oxc-project-oxc-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-oxc-project-oxc-core-invariants",
@@ -27375,8 +27376,8 @@
       "title": "Research & Knowledge Intelligence: OliviaRossi/Minimax-h3_Singularity-x-10Eros-Max_PRISM Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-oliviarossi-minimax-h3_singularity-x-10eros-max_prism-research-knowledge-inte.md",
       "repository": "OliviaRossi/Minimax-h3_Singularity-x-10Eros-Max_PRISM",
-      "content_hash": "fdf00034123cbdc868a5c55987cef335d34778f8c8106eaa0159de77063fc9a2",
-      "created_at": "2026-12-08T14:47:00.642Z"
+      "content_hash": "1ffd90e6d4f6e0e313e7419637817cf367a12d42cf9abbf68ee21b3ec1059565",
+      "created_at": "2026-12-16T18:41:39.164Z"
     },
     "domain_intelligence-architecture-intelligence-keyboardkit-keyboardkit-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-keyboardkit-keyboardkit-core-invariants",
@@ -40328,8 +40329,8 @@
       "title": "Research & Knowledge Intelligence: hf-oliviarossi-minimax-h3_singularity-x-10eros-max_prism-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-oliviarossi-minimax-h3_singularity-x-10eros-max_prism-learnings-research-know.md",
       "repository": "hf-oliviarossi-minimax-h3_singularity-x-10eros-max_prism-learnings",
-      "content_hash": "a0982e27eb12fad3d2daff0ce66fa4f159d52f7413bc9829b4bedfb4ad6e9130",
-      "created_at": "2026-12-08T14:47:12.304Z"
+      "content_hash": "d1da8288a2e4561a0e8136da00a09e786592561373b8dc66982cc681b50f4d91",
+      "created_at": "2026-12-16T18:42:46.072Z"
     },
     "domain_intelligence-research-knowledge-intelligence-erkamyaman-rust-anything-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-erkamyaman-rust-anything-core-invariants",
@@ -75526,6 +75527,48 @@
       "confidence": 0.75,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-16T18:29:54.990Z"
+    },
+    "DOM-K-354850F2": {
+      "record_id": "DOM-K-354850F2",
+      "domain_letter": "K",
+      "domain_id": "quality_verification",
+      "domain_name": "Quality & Verification Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "G",
+          "id": "architecture",
+          "name": "Architecture Intelligence"
+        }
+      ],
+      "title": "test: add node proxy e2e tests and improve existing unit tests",
+      "content": "When implementing operations in `e2e/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in loft-sh/vcluster. All inputs crossing module boundaries must be explicitly verified before state persistence.",
+      "content_hash": "d71bb325c408fb1a499e726aa7937df2d8c557eb5d42ffbf3a3dae53c779d19b",
+      "summary": "Prevents defects observed in production commit `d82a58ba`: test: add node proxy e2e tests and improve existing unit tests. Unvalidated execu -> When implementing operations in `e2e/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/con",
+      "provenance": {
+        "source_uri": "project://loft-sh-vcluster/loft-sh-vcluster-learnings.md",
+        "source_version": "d82a58ba",
+        "observed_at": "2026-12-16T18:41:49.208Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (loft-sh-vcluster)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of loft-sh-vcluster"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "G"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.79,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-16T18:42:35.730Z"
     }
   }
 }
