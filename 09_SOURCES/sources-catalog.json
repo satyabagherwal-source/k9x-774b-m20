@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "eec1764a",
+    "sourceVersion": "0272daa9",
     "license": "Apache-2.0",
-    "contentHash": "96264643d3324c95654f6280da7fd894e914e8980ddc8dafbe8c49df27cf0bf1",
-    "lastHarvestedAt": "2026-12-16T14:45:51.827Z",
+    "contentHash": "ec76fc325150f1597e97dc505efe8851ad4013af228eaa57df0c715634fd9f0e",
+    "lastHarvestedAt": "2026-12-16T16:08:48.492Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -2613,10 +2613,10 @@
     "repository": "zulip/zulip",
     "platform": "github",
     "sourceUrl": "https://github.com/zulip/zulip",
-    "sourceVersion": "15c6f9ae",
+    "sourceVersion": "2f4bc597",
     "license": "Apache-2.0",
-    "contentHash": "663ae6c36d5db4db885d29c19083433a8f922e2607dff4481f641f22c7341eb4",
-    "lastHarvestedAt": "2026-12-13T10:22:09.952Z",
+    "contentHash": "1dbebd7467b224fd056cadb12554a1ca33eb6d896b34fd9c60acd3ef46139145",
+    "lastHarvestedAt": "2026-12-16T16:08:39.993Z",
     "learningId": "learn-github-zulip-zulip"
   },
   "goodrain-rainbond": {
@@ -3733,10 +3733,10 @@
     "repository": "Orange-OpenSource/hurl",
     "platform": "github",
     "sourceUrl": "https://github.com/Orange-OpenSource/hurl",
-    "sourceVersion": "1f22b523",
+    "sourceVersion": "e761e718",
     "license": "Apache-2.0",
-    "contentHash": "68400ffc528c820354fdcb2d1568d21ba490bab69580f6df3d2eacbc420a1284",
-    "lastHarvestedAt": "2026-12-15T01:12:42.842Z",
+    "contentHash": "74b8b22fa2ef6797af12705a2d04556d121ecc4c1cdaef887329f5f951099bdb",
+    "lastHarvestedAt": "2026-12-16T16:08:34.527Z",
     "learningId": "learn-github-orange-opensource-hurl"
   },
   "gregberge-svgr": {
@@ -11415,8 +11415,8 @@
     "sourceUrl": "https://huggingface.co/openbmb/MiniCPM-OCR-1.0",
     "sourceVersion": "hf-openbmb-minicpm-ocr-1.0",
     "license": "Open-Source",
-    "contentHash": "e373f850ce5b46479909f35399c8f4626dfd2e0c60f8c373df6940a4dbb775c8",
-    "lastHarvestedAt": "2026-12-08T12:31:40.563Z",
+    "contentHash": "6777df99a940660f249ff3e9efa5bbe87a5d75896583998b5854ed7c04f0b01e",
+    "lastHarvestedAt": "2026-12-16T16:08:31.948Z",
     "learningId": "learn-huggingface-openbmb-minicpm-ocr-1-0"
   },
   "hf-nvidia-nvidia-nemotron-3.5-transcribe-30b-a4b": {

@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-16T15:52:40.192Z",
+  "updated_at": "2026-12-16T16:08:55.960Z",
   "stats": {
-    "total_discovered": 19336,
-    "approved_pending_harvest": 18391,
+    "total_discovered": 19338,
+    "approved_pending_harvest": 18393,
     "harvested_count": 0,
     "rejected_count": 945,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 18352,
+      "COMMUNITY_AND_EXPERT": 18354,
       "OFFICIAL_DOCUMENTATION": 561,
       "STANDARDS_AND_SPECIFICATIONS": 238,
       "ENGINEERING_BLOGS": 11,
@@ -418807,6 +418807,50 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/gardener-gardener-learnings.md",
         "fileName": "gardener-gardener-learnings.md"
+      }
+    },
+    "SRC-7F7CDB71334A": {
+      "id": "SRC-7F7CDB71334A",
+      "url": "https://github.com/user-attachments/assets/0d772646-920e-4f39-8129-c4934132700a",
+      "title": "https://github.com/user-attachments/assets/0d772646-920e-4f39-8129-c4934132700a",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-16T16:08:55.792Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/zulip-zulip-learnings.md",
+        "fileName": "zulip-zulip-learnings.md"
+      }
+    },
+    "SRC-BA35E72A9FB2": {
+      "id": "SRC-BA35E72A9FB2",
+      "url": "https://github.com/user-attachments/assets/d3ab2b14-01a6-4433-9c46-29af5d9d1c13",
+      "title": "https://github.com/user-attachments/assets/d3ab2b14-01a6-4433-9c46-29af5d9d1c13",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-16T16:08:55.960Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/zulip-zulip-learnings.md",
+        "fileName": "zulip-zulip-learnings.md"
       }
     }
   }

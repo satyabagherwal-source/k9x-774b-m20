@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-13T09:34:42.514Z",
+  "timestamp": "2026-12-16T16:08:56.293Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-zulip-zulip-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [zulip-zulip-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-13T09:34:42.514Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-16T16:08:56.293Z`  
 > **Learning ID**: `LEARN-EVO-zulip-zulip-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence), C (Market & Business Intelligence), B (Product Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 70%
+- **Secondary Corroborating Domains**: I (Content & Information Intelligence), G (Architecture Intelligence), A (Human & Need Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 76%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from zulip-zulip-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/zulip-zulip-learnings.md`  
 > **Source**: github ([https://github.com/zulip/zulip](https://github.com/zulip/zulip))  
-> **Source Version**: `4b5ef42d`  
+> **Source Version**: `2f4bc597`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-11T15:49:20.234Z  
+> **Timestamp**: 2026-12-16T16:08:38.247Z  
 > **Learning ID**: `learn-github-zulip-zulip`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/zulip-zulip-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/zulip/zulip](https://github.com/zulip/zulip))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-11T15:49:20.228Z  
+> **Harvest Timestamp**: 2026-12-16T16:08:38.242Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Zulip server and web application. Open-source team chat that helps teams stay productive and focused.
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: package.json, pyproject.toml, README.md
-- **Stars / Engagement**: 26430 stars
+- **Stars / Engagement**: 26457 stars
 
 ---
 
@@ -1238,14 +1238,11 @@ def check_rabbitmq_queues() -> None:
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #40964** (2026-12-11): **oidc: Fix extra_attrs dropping non-string claims.**
-  *Symptoms*: CZO: [#issues > OIDC extra_attrs drops non-string values @ 💬](https://chat.zulip.org/#narrow/channel/9-issues/topic/OIDC.20extra_attrs.20drops.20non-string.20values/near/2567585)  <details> <summary>Self-review checklist</summary>  <!-- Prior to submitting a PR, follow our step-by-step guide to review your own code: https://zulip.readthedocs.io/en/latest/contributing/code-reviewing.html#how-to-review-code -->  <!-- Once you create the PR, check off all the steps below that you have completed. If any of these steps are not relevant or not completed, leave them unchecked.-->  - [ ] [Self-reviewed](https://zulip.readthedocs.io/en/latest/contributing/code-reviewing.html#how-to-review-code) the changes for clarity and maintainability       (variable names, code reuse, readability, etc.). - [ ] Followed the [AI use policy](https://zulip.readthedocs.io/en/latest/contributing/contributing.html#ai-use-policy-and-guidelines).  Communicate decisions, questions, and potential concerns.  - [ ] Explains differences from previous plans (e.g., issue description). - [ ] Highlights technical choices and bugs encountered. - [ ] Calls out remaining decisions and concerns. - [ ] Automated tests verify logic where appropriate.  Individual commits are ready for review (see [commit discipline](https://zulip.readthedocs.io/en/latest/contributing/commit-discipline.html)).  - [ ] Each commit is a coherent idea. - [ ] Commit message(s) explain reasoning and motivation for changes.  Completed manual rev
-  **Post-Mortem & Fix Analysis**:
-  > Hello @zulip/server-authentication members, this pull request was labeled with the "area: authentication" label, so you may want to check it out!  <!-- areaLabelAddition --> 
-  > @mateuszmandera Can you take a  look?
+- **Issue #40988** (2026-12-14): **Messages show as a code block at first when the default code block language is math, quote or spoiler**
+  *Symptoms*: With the default code block language set to `math`, untagged code blocks first show as a plain code block and only change to the formula a few seconds later.  **Steps to reproduce**  1. In organization settings set "Default language for code blocks" to `math`. 2. In a channel send:         ```        \frac{9}{10}        ```  **Expected:**  The formula 9/10 is shown as soon as the message is sent.  **Actual:**  The message first shows a grey code block with `\frac{9}{10}`. A few seconds later it changes to 9/10.  The same happens with `quote` and `spoiler` and with the channel-level default. It also happens when editing a message and in the compose preview. In the Drafts list the draft stays as a code block and never shows the formula.  The server applies the default language to untagged code blocks, but the web app's own markdown renderer (`web/src/fenced_code.ts`) which shows the message before the server's version arrives, doesn't.  Right after sending:  <img width="814" height="158" alt="image" src="https://github.com/user-attachments/assets/0d772646-920e-4f39-8129-c4934132700a" />  15 seconds later:  <img width="814" height="168" alt="image" src="https://github.com/user-attachments/assets/d3ab2b14-01a6-4433-9c46-29af5d9d1c13" />  I'd like to work on this.   **Zulip Server and web app version:**  - [ ] Zulip Cloud (`*.zulipchat.com`) - [ ] Zulip Server 13.x - [ ] Zulip Server 12.x - [ ] Zulip Server 11.x - [ ] Zulip Server 10.x or older - [x] Other or not sure  Development
 
-- **Issue #40933** (2026-12-09): **settings_emoji: Long custom emoji names cause horizontal overflow in Custom emoji table**
-  *Symptoms*: ### Description  In **Organization settings → Custom emoji**, if any custom emoji has a long name without spaces, it stretches the `Name` column past the container width. This triggers horizontal scrolling (`simplebar-scrollable-x`) and pushes the `Image`, `Author`, and `Actions` columns off-screen to the right (visible on both `chat.zulip.org` when scrolling down the emoji list and locally).  ### Steps to reproduce  1. Go to **Organization settings → Custom emoji**. 2. Add a custom emoji with a long unspaced name (e.g., 60+ lowercase letters without spaces or underscores), or scroll down the Custom emoji list on `chat.zulip.org` until a long emoji name is rendered. 3. Observe the table layout on desktop or narrow viewports.  ### Expected behavior  Long emoji names wrap cleanly (or clamp with an overflow tooltip) so all columns (`Name`, `Image`, `Author`, `Actions`) remain visible without horizontal scrolling.  <img width="840" height="470" alt="image" src="https://github.com/user-attachments/assets/05d7d6a7-6036-4a23-9e18-4bb845e459b5" />  <img width="840" height="481" alt="image" src="https://github.com/user-attachments/assets/59522cc9-e753-4e8a-871e-b1882c9fc513" />  ### Actual behavior  The `Name` column expands horizontally to fit the full string, pushing the `Image`, `Author`, and `Actions` columns off-screen.  <img width="1449" height="873" alt="msedge_1T6T0CVChQ" src="https://github.com/user-attachments/assets/77093cb1-5b63-4322-8d26-f7baa6d17a8b" />  <img width="315"
+- **Issue #40976** (2026-12-14): **Re-subscribing to a channel before the deferred_work queue catches up marks new messages as read**
+  *Symptoms*: <p>When a user unsubscribes from a channel, <code>send_subscription_remove_events</code> (in <code>zerver/actions/streams.py</code>) queues a <code>mark_stream_messages_as_read</code> event on the <code>deferred_work</code> queue. When <code>DeferredWorker</code> later processes it, it calls <code>do_mark_stream_messages_as_read</code> for each channel without checking whether the user is still unsubscribed.</p>  <p>So if the user re-subscribes before the worker gets to the event, all their unread messages in that channel get marked as read, including messages that arrived after they re-subscribed. Nothing tells the user this happened; their unread count just drops.</p>  <p>The delay can be long: on a default install, realm exports and Slack imports run on the same <code>deferred_work</code> queue (unless <code>dedicated_deferred_work_high_latency_queue</code> is enabled), and those can take many minutes.</p>  <p><strong>Steps to reproduce:</strong></p> <ol>   <li>Stop the <code>deferred_work</code> worker (or start a realm export to keep it busy).</li>   <li>Unsubscribe from a channel, then subscribe to it again.</li>   <li>Have another user send some messages to that channel. They show as unread.</li>   <li>Start the worker again.</li> </ol>  <p><strong>Expected:</strong> The messages stay unread, since the user is subscribed to the channel.</p>  <p><strong>Actual:</strong> All unread messages in the channel are marked as read.</p>  <p><strong>Possible fix:</strong> In <cod
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1262,344 +1259,518 @@ def check_rabbitmq_queues() -> None:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `4b5ef42d` (2026-12-11)
-**Commit Message**: requirements: Replace orjson with meteorjson.
+### Incident Patch 1: `0dfbaa3d` (2026-12-15)
+**Commit Message**: email_mirror: Fix the text of attached emails being dropped.
 
-orjson has five unpatched security vulnerabilities (CVE-2026-111182,
-CVE-2026-111186, CVE-2026-111189, CVE-2026-120505, CVE-2026-120506)
-with no upstream fix available.
+When an email had a body of its own, the text of any email attached
+to it was dropped. So a note forwarding an email as an attachment was
+posted without the email, or as "(No email body)" if the note was
+blank or only a signature. A mailing list post that Mailman's DMARC
+mitigation wrapped with an explanation was posted as only the
+explanation.
 
-https://blog.trailofbits.com/2026/12/10/unpatched-critical-vulnerabilities-in-orjson/
-https://kb.cert.org/vuls/id/691395
+Attached emails are now quoted after the body, starting with their
+From and Subject. That includes the posts in a mailing list's MIME
+digest, and an original email that an email client attaches to a
+reply, which can't be reliably told apart from a forwarded one.
 
-Replace it with Trail of Bits' meteorjson fork using the
-meteorjson[orjson] compatibility extra. Clear its import hook in
-setup_path when switching venvs so uWSGI rolling restarts don't keep
-referencing an older deployment after it is purged. Rolling back to a
-commit before this one requires a full uWSGI restart rather than a
-rolling restart.
+An email with no body of its own and a single inline attached email,
+like a post that Mailman wrapped without an explanation, is still
+posted as that email's text. A body of only blank lines or a footer
+now counts as no body for this. Other attached emails, like an email
+forwarded as an attachment with no note, are now quoted even then,
+so that their sender is shown.
 
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+Footers are removed from each email separately, so that one email's
+footer can't cut off the emails quoted after it. Code blocks that an
+email's text leave
 
-**File**: `pyproject.toml` (modified, +6/-2)
+**File**: `starlight_help/src/content/docs/message-a-channel-by-email.mdx` (modified, +3/-2)
 ```diff
-@@ -79,8 +79,9 @@ prod = [
-   # Tornado used for server->client push system
-   "tornado",
+@@ -58,8 +58,9 @@ API](/api/send-message).
+ <ChannelSettingsNavbarTip />
  
--  # Fast JSON parser
--  "orjson",
-+  # Fast JSON parser: meteorjson is a fork of orjson with security
-+  # fixes, and its orjson extra makes `import orjson` load meteorjson.
-+  "meteorjson[orjson]",
+ The email subject will become the Zulip [topic](/help/introduction-to-topics),
+-and the email body will become the Zulip message. Note that it may take up to
+-one minute for the message to show up in Zulip.
++and the email body will become the Zulip message. Any attached emails (e.g.,
++an email forwarded as an attachment) will be quoted after the body. Note that it
++may take up to one minute for the message to show up in Zulip.
  
-   # Needed for iOS push notifications
-   "aioapns",
-@@ -348,6 +349,9 @@ dev = [
- 
- [tool.uv]
- exclude-newer = "24 hours"
-+# orjson is replaced by meteorjson[orjson]; don't let other packages
-+# (e.g. mypy[faster-cache]) pull it back in.
-+exclude-dependencies = ["orjson"]
- no-binary-package = [
-   # https://github.com/xmlsec/python-xmlsec/issues/320
-   "lxml",
+ When sending a test email, be aware that an email with nothing in the body
+ and no attachments will not result in a Zulip message.
 ```
 
-**File**: `scripts/lib/setup_path.py` (modified, +8/-0)
+**File**: `zerver/lib/email_mirror.py` (modified, +135/-27)
 ```diff
-@@ -17,6 +17,14 @@ def setup_path() -> None:
-                 sys.path,
-             )
+@@ -33,7 +33,7 @@
+ )
+ from zerver.lib.exceptions import JsonableError, RateLimitedError
+ from zerver.lib.markdown import get_markdown_link_for_url
+-from zerver.lib.markdown.fenced_code import close_unclosed_fences
++from zerver.lib.markdown.fenced_code import close_unclosed_fences, wrap_in_quote_block
+ from zerver.lib.markdown.from_html import convert_html_to_markdown
+ from zerver.lib.message import normalize_body, truncate_topic
+ from zerver.lib.rate_limiter import RateLimitedObject
+@@ -181,14 +181,16 @@ def construct_zulip_body(
+ ) -> str:
+     decode_attached_emails(message)
+     postamble = extract_and_upload_attachments(message, realm, sender)
+-    body = extract_body(message, include_quotes, prefer_text, has_attachments=postamble != "")
+-    # Remove null characters, since Zulip will reject
+-    body = body.replace("\x00", "")
+-    if not include_footer:
+-        body = filter_footer(body)
+-    # Close any code block that the body leaves open, so that the
+-    # attachment links after it aren't posted inside it.
+-    body = close_unclosed_fences(body, realm.default_code_block_language)
++    body = extract_email_text(
++        message,
++        realm,
++        include_quotes=include_quotes,
++        prefer_text=prefer_text,
++        include_footer=include_footer,
++        # The attachments are still worth posting, with a placeholder
++        # for the body.
++        allow_empty_body=postamble != "",
++    )
+ 
+     if not body.rstrip():
+         body = "(No email body)"
+@@ -267,8 +269,7 @@ def iter_non_multipart_parts(part: MIMEPart) -> Iterator[MIMEPart]:
+ 
+ def iter_body_candidates(message: EmailMessage) -> Iterator[MIMEPart]:
+     for part in iter_non_multipart_parts(message):
+-        # Parts with a filename are uploaded as attachments by
+-        # extract_and_upload_attachments.
++        # Parts with a filename are attachments, not this email's body.
+         if not part.get_filename():
+             yield part
+ 
+@@ -349,30 +350,135 @@ def decode_attached_emails(message: EmailMessage) -> None:
          )
-+        # A uWSGI master started from an older deployment has already
-+        # installed the `import orjson` hook from meteorjson[orjson] in
-+        # that deployment's venv, which may since have been deleted.
-+        # Remove it, so that activate_this.py installs this venv's.
-+        sys.meta_path = [
-+            finder for finder in sys.meta_path if type(finder).__module__ != "_meteorjson_orjson"
-+        ]
-+        sys.modules.pop("_meteorjson_orjson", None)
-         activate_this = os.path.join(venv, "bin", "activate_this.py")
-         activate_locals = dict(__file__=activate_this)
-         with open(activate_this) as f:
-```
-
-**File**: `uv.lock` (modified, +103/-82)
-```diff
-@@ -3,12 +3,12 @@ revision = 5
- requires-python = ">=3.10"
- resolution-markers = [
-     "python_full_version >= '3.15' and sys_platform == 'emscripten'",
--    "python_full_version == '3.14.*' and sys_platform == 'emscripten'",
--    "python_full_version == '3.13.*' and sys_platform == 'emscripten'",
--    "python_full_version == '3.12.*' and sys_platform == 'emscripten'",
-     "python_full_version >= '3.15' and sys_platform != 'emscripten'",
-+    "python_full_version == '3.14.*' and sys_platform == 'emscripten'",
-     "python_full_version == '3.14.*' and sys_platform != 'emscripten'",
-+    "python_full_version == '3.13.*' and sys_platform == 'emscripten'",
-     "python_full_version == '3.13.*' and sys_platform != 'emscripten'",
-+    "python_full_version == '3.12.*' and sys_platform == 'emscripten'",
-     "python_full_version == '3.11.*' or (python_full_version == '3.12.*' and sys_platform != 'emscripten')",
-     "python_full_version < '3.11'",
- ]
-@@ -17,6 +17,9 @@ resolution-markers = [
- exclude-newer = "0001-01-01T00:00:00Z" # This has no effect and is included for backwards compatibility when using relative exclude-newer values.
- exclude-newer-span = "PT24H"
  
-+[manifest]
-+excludes = ["orjson"]
+ 
++def is_inline(part: MIMEPart) -> bool:
++    # Email clients attach an email as a file, such as when forwarding
++    # it as an attachment, while Mailman wraps a mailing list post
++    # inline.
++    return part.get_content_disposition() != "attachment" and part.get_filename() is None
 +
- [[package]]
- name = "aioapns"
- version = "4.0"
-@@ -3339,6 +3342,95 @@ wheels = [
-     { url = "https://files.pythonhosted.org/packages/b3/38/89ba8ad64ae25be8de66a6d463314cf1eb366222074cfda9ee839c56a4b4/mdurl-0.1.2-py3-none-any.whl", hash = "sha256:84008a41e51615a49fc9966191ff91509e3c40b939176e643fd50a5c2196b8f8", size = 9979, upload-time = "2022-08-14T12:40:09.779Z" },
- ]
- 
-+[[package]]
-+name = "meteorjson"
-+version = "3.13.0"
-+source = { registry = "https://pypi.org/simple" }
-+sdist = { url = "https://files.pythonhosted.org/packages/6b/5f/a1672c32245cba237bbd77c2fafbb07ca50fd5330c1268c694259ddbc947/meteorjson-3.13.0.tar.gz", hash = "sha256:0e88f4df859e88580cda521e9c84a22260f35cddd94fe9be91b2938e6ba35cdd", size = 3422034, upload-time = "2026-12-09T17:06:32.054Z" }
-+wheels = [
-+    { url = "https://files.pythonhosted.org/packages/a4/96/9bb70c68ee25c68acc040d0be2d1f369b8f97d6ad988293d6a67625d53f2/meteorjson-3.13.0-cp310-cp310-macosx_10_15_universal2.macosx_10_15_x86_64.macosx_11_0_arm64.whl", hash = "sha256:6072443124072fd092a9bbe6b9e6243971407df847c641fe94615868083dd7bc", size = 229504, upload-time = "2026-12-09T17:05:06.634Z" },
-+    { url = "https://files.pythonhosted.org/packages/b2/76/951bd9a86b7e8d717e79bda16cc3dd20c127f3c426efe982f9b10c083294/meteorjson-3.13.0-cp310-cp310-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:2cda8c7f5f0963771cc65b8a944880660228e2eefcde0c651cdf753b4b9800ca", size = 129010, upload-time = "2026-12-09T17:05:08.302Z" },
-+    { url = "https://files.pythonhosted.org/packages/67/66/2b5f6fe0b2949d2460f11205b9b9d7ad3228518382bd670dcbf1fea2d78a/meteorjson-3.13.0-cp310-cp310-manylinux2014_i686.manylinux_2_17_i686.whl", hash = "sha256:6fd4b6aca117aaf5993c6ed82eb1e27859bdb3ad88030cc5b68237024bc173e8", size = 127454, upload-time = "2026-12-09T17:05:09.552Z" },
-+    { url = "https://files.pythonhosted.org/packages/9f/8e/f37d11fc7cfc95c799c34c90687b8106af61b50eecfef636e4449e91d49f/meteorjson-3.13.0-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:47ef573d67d95fb2862ed99731d4466758288ba428c3eeadc5dbfbb406867ac7", size = 132045, upload-time = "2026-12-09T17:05:10.862Z" },
-+    { url = "https://files.pythonhosted.org/packages/ac/08/ea4d8ea405f5bf8e0bb2617554595bcf85f942a2b150c6f2b3b165947f08/meteorjson-3.13.0-cp310-cp310-manylinux_2_35_armv7l.whl", hash = "sha256:5812e8b160925403b5161f9f3eb4cc252011f7575e62e7629030c43672b56d15", size = 109963, upload-time = "2026-12-09T17:05:12.224Z" },
-+    { url = "https://files.pythonhosted.org/packages/82/14/3b1d8e81e3923292e98a2f40d100773954c524c2a6004318a6eb4578f783/meteorjson-3.13.0-cp310-cp310-musllinux_1_2_aarch64.whl", hash = "sha256:424d1df1b5a817cfb78795988ee97e5f6dc0fedc5cd27d7900ed81ae449fbf1d", size = 135344, upload-time = "2026-12-09T17:05:13.489Z" },
-+    { url = "https://files.pythonhosted.org/packages/dc/2b/7d85899b40b9368dccd5dcbb7533207c593e10baf86553e8666525b7df11/meteorjson-3.13.0-cp310-cp310-musllinux_1_2_x86_64.whl", hash = "sha256:c18d66133142d84910fb794a8842637956dfc2b05944837b42180a7efc3e7cbe", size = 129939, upload-time = "2026-12-09T17:05:14.879Z" },
-+    { url = "https://files.pythonhosted.org/packages/cc/fc/897827682e5cb77fec41551dcbfd67cf5f4bba100be171b19c83c45054b9/meteorjson-3.13.0-cp310-cp310-win32.whl", hash = "sha256:74390f2fd7fcee8beabea5081d7f61e6e85d44771735ab3163d88c6ded9d0eb5", size = 123667, upload-time = "2026-12-09T17:05:16.171Z" },
-+    { url = "https://files.pythonhosted.org/packages/d2/32/868380cb9013813b8c329a866dd7d4850e7562c2d9e8bf7c37dadc12f77a/meteorjson-3.13.0-cp310-cp310-win_amd64.whl", hash = "sha256:43f763f57a92728dda38bbdf4e3ebb90abe5d625148353daef4ddb53353cf45a", size = 122892, upload-time = "2026-12-09T17:05:17.425Z" },
-+    { url = "https://files.pythonhosted.org
++
++def extract_email_text(
++    message: EmailMessage,
++    realm: Realm,
++    *,
++    include_quotes: bool,
++    prefer_text: bool,
++    include_footer: bool,
++    allow_empty_body: bool,
++) -> str:
++    """Returns the text of the email's body and of the emails attached
++    to it. Like extract_body, rejects an email whose body and attached
++    emails are all empty, unless allow_empty_body is set.
++    """
++    attached_emails = [
++        (part, attached_email)
++        for part in iter_non_multipart_parts(message)
++        if (attached_email := get_attached_email(part)) is not None
++    ]
++    body = extract_body(
++        message,
++        include_quotes,
++        prefer_text,
++        allow_empty_body=allow_empty_body or len(attached_emails) > 0,
++    )
++    # Remove null characters, since Zulip will reject
++    body = body.replace("\x00", "")
++    if not include_footer:
++        body = filter_footer(body)
++
++    # A mailing list post that Mailman wrapped for DMARC is an inline
++    # attached email. It's posted unquoted, as the email's text, if the
++    # email has no body of its own.
++    if body.strip() == "" and len(attached_emails) == 1 and is_inline(attached_emails[0][0]):
++        sections = [
++            extract_email_text(
++                attached_emails[0][1],
++                realm,
++                include_quotes=include_quotes,
++                prefer_text=prefer_text,
++                include_footer=include_footer,
++                allow_empty_body=True,
++            )
++        ]
++    else:
++        sections = [
++            body,
++            *(
++                quote_attached_email(
++                    attached_email,
++                    realm,
++                    include_quotes=include_quotes,
++                    prefer_text=prefer_text,
++                    include_footer=include_footer,
++                )
++                for _, attached_email in attached_emails
++            ),
++        ]
++
++    text = "\n\n".join(
++        # Close any code block that a section leaves open, so that what
++        # comes after it, like the next section or the attachment links,
++        # isn't posted inside it.
++        close_unclosed_fences(section.rstrip(), realm.default_code_block_language)
++        for section in sections
++        if section.strip()
++    )
++    if text == "" and len(attached_emails) > 0 and not allow_empty_body:
++        # extract_body allowed an empty body only because of the
++        # attached emails, which turned out to be empty too.
++        raise ZulipEmailForwardUserError("Email has no nonempty body sections; ignoring.")
++    return text
++
++
++def get_header_text(message: Em
 ```
 
-**File**: `version.py` (modified, +1/-1)
+**File**: `zerver/tests/test_email_mirror.py` (modified, +422/-3)
 ```diff
-@@ -48,4 +48,4 @@
- #   historical commits sharing the same major version, in which case a
- #   minor version bump suffices.
+@@ -1340,7 +1340,7 @@ def test_receive_only_html_with_attached_email(self) -> None:
+         )
  
--PROVISION_VERSION = (394, 2)  # bumped 2026-11-09 to upgrade brotli
-+PROVISION_VERSION = (394, 3)  # bumped 2026-12-11 to replace orjson with meteorjson
+         attached_email = EmailMessage()
+-        attached_email.set_content("Attached email text that should get skipped.")
++        attached_email.set_content("Attached email text")
+         incoming_valid_message.add_attachment(attached_email)
+ 
+         incoming_valid_message["Subject"] = "TestStreamEmailMessages subject"
+@@ -1351,7 +1351,311 @@ def test_receive_only_html_with_attached_email(self) -> None:
+         process_message(incoming_valid_message)
+         message = most_recent_message(user_profile)
+ 
+-        self.assertEqual(message.content, "**Test html message**")
++        self.assertEqual(
++            message.content, "**Test html message**\n\n```quote\nAttached email text\n```"
++        )
++
++    def test_receive_attached_email(self) -> None:
++        """An email attached as a file, like a forwarded email, is quoted
++        after the body, with its From and Subject headers."""
++        user_profile = self.example_user("hamlet")
++        self.login_user(user_profile)
++        self.subscribe(user_profile, "Denmark")
++        stream = get_stream("Denmark", user_profile.realm)
++        email_token = get_channel_email_token(stream, creator=user_profile, sender=user_profile)
++        stream_to_address = encode_email_address(stream.name, email_token)
++
++        attached_email = EmailMessage()
++        attached_email["From"] = "alice@example.com"
++        attached_email["Subject"] = "Attached email subject"
++        attached_email.set_content("Attached email text")
++        incoming_valid_message = EmailMessage()
++        incoming_valid_message.set_content("Test body")
++        incoming_valid_message.add_attachment(attached_email, filename="Attached email.eml")
++
++        incoming_valid_message["Subject"] = "TestStreamEmailMessages subject"
++        incoming_valid_message["From"] = self.example_email("hamlet")
++        incoming_valid_message["To"] = stream_to_address
++        incoming_valid_message["Reply-to"] = self.example_email("othello")
++
++        with self.assertNoLogs(logger_name, level="WARNING"):
++            process_message(incoming_valid_message)
++        message = most_recent_message(user_profile)
++
++        self.assertEqual(
++            message.content,
++            "Test body\n\n"
++            "```quote\n"
++            "**From:** alice@example.com\n"
++            "**Subject:** Attached email subject\n\n"
++            "Attached email text\n"
++            "```",
++        )
++
++    def test_receive_nested_attached_emails(self) -> None:
++        user_profile = self.example_user("hamlet")
++        self.login_user(user_profile)
++        self.subscribe(user_profile, "Denmark")
++        stream = get_stream("Denmark", user_profile.realm)
++        email_token = get_channel_email_token(stream, creator=user_profile, sender=user_profile)
++        stream_to_address = encode_email_address(stream.name, email_token)
++
++        inner_email = EmailMessage()
++        inner_email["Subject"] = "Inner email subject"
++        inner_email.set_content("Inner email text")
++        outer_email = EmailMessage()
++        outer_email["Subject"] = "Outer email subject"
++        outer_email.set_content("Outer email text")
++        outer_email.add_attachment(inner_email)
++        incoming_valid_message = EmailMessage()
++        incoming_valid_message.set_content("Test body")
++        incoming_valid_message.add_attachment(outer_email)
++
++        incoming_valid_message["Subject"] = "TestStreamEmailMessages subject"
++        incoming_valid_message["From"] = self.example_email("hamlet")
++        incoming_valid_message["To"] = stream_to_address
++        incoming_valid_message["Reply-to"] = self.example_email("othello")
++
++        process_message(incoming_valid_message)
++        message = most_recent_message(user_profile)
++
++        self.assertEqual(
++            message.content,
++            "Test body\n\n"
++            "````quote\n"
++            "**Subject:** Outer email subject\n\n"
++            "Outer email text\n\n"
++            "```quote\n"
++            "**Subject:** Inner email subject\n\n"
++            "Inner email text\n"
++            "```\n"
++            "````",
++        )
++
++    def test_receive_attached_email_with_attachment(self) -> None:
++        user_profile = self.example_user("hamlet")
++        self.login_user(user_profile)
++        self.subscribe(user_profile, "Denmark")
++        stream = get_stream("Denmark", user_profile.realm)
++        email_token = get_channel_email_token(stream, creator=user_profile, sender=user_profile)
++        stream_to_address = encode_email_address(stream.name, email_token)
++
++        attached_email = EmailMessage()
++        attached_email["Subject"] = "Attached email subject"
++        attached_email.set_content("Attached email text")
++        attached_email.add_attachment(
++            b"Attachment text", maintype="text", subtype="plain", filename="attachment.txt"
++        )
++      
 ```
 
 ---
 
-### Incident Patch 2: `df9c32da` (2026-11-18)
-**Commit Message**: widgets: Fix clipped focus outline on title bar buttons.
+### Incident Patch 2: `161a4b3c` (2026-12-15)
+**Commit Message**: email_mirror: Fix attachment links posted in an unclosed code block.
 
-`.message_content` sets `overflow: hidden`, which clips the 2px
-outline from Zulip's global `button:focus-visible` rule on any
-button at its edge.  The todo title bar's check button sat flush
-against the right edge.  In both widgets, the cancel button sat
-flush against the left edge once the buttons wrapped below the
-input.  The poll bar's 2px right margin only covered the right edge.
+When an email's text left a code block open, the attachment links
+after it were posted inside that code block, where they don't work.
+That also happened when truncating a long email cut it off inside a
+code block, such as one converted from a <pre> element in an HTML
+email, which put the truncation marker inside it too.
 
-Replace that margin with 2px of inline margin on the buttons wrapper
-in both widgets, and use a 3px column gap on the bar to keep the
-input 5px from the buttons.  The two bars' rules are now identical,
-so merge them.
+Close the code blocks that the email's text leaves open, and truncate
+with truncate_quote_content, which closes the blocks that the cut
+leaves open. It now takes the realm's default code block language,
+which decides how a fence without a language is parsed.
+
+This also keeps the marker and links out of the quote blocks that a
+later commit uses for attached emails.
 
 Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-**File**: `web/styles/widgets.css` (modified, +9/-13)
+**File**: `zerver/lib/compose_reply.py` (modified, +6/-2)
 ```diff
-@@ -25,15 +25,6 @@
- }
- 
- .todo-widget {
--    .todo-task-list-title-bar {
--        flex: 1 1 auto;
--        display: flex;
--        /* Ensure controls remain visible on narrower screens. */
--        flex-flow: row wrap;
--        gap: 5px;
--        margin-bottom: var(--markdown-interelement-space-px);
--    }
--
-     .add-task-bar {
-         display: flex;
-         /* Ensure controls remain visible on narrower screens. */
-@@ -333,14 +324,17 @@ input {
-     }
- }
- 
--.poll-question-bar {
-+.poll-question-bar,
-+.todo-task-list-title-bar {
-     flex: 1 1 auto;
-     display: flex;
-     /* Ensure controls remain visible on narrower screens. */
-     flex-flow: row wrap;
--    gap: 5px;
--    /* Reserve space for the focus outline to prevent it from being cut off */
--    margin-right: 2px;
-+    /* The row gap spaces the rows when the buttons wrapper wraps
-+       below.  The buttons wrapper reserves 2px of inline margin
-+       for its focus outline, so the 3px column gap preserves the
-+       5px of space between the input and the buttons wrapper. */
-+    gap: 5px 3px;
-     margin-bottom: var(--markdown-interelement-space-px);
- }
- 
-@@ -351,6 +345,8 @@ input {
-        a single unit instead. */
-     flex: 0 0 auto;
-     gap: 5px;
-+    /* Reserve space for the focus outline to prevent it from being cut off */
-+    margin-inline: 2px;
- }
- 
- .poll-widget-header-area,
-```
-
----
-
-### Incident Patch 3: `12bdd0a1` (2026-12-10)
-**Commit Message**: Revert "markdown: Preserve tabs in fenced code blocks."
-
-This reverts commit af21f910776a6e35e68a125460755cd2b5ffecff.
-
-**File**: `web/src/fenced_code.ts` (modified, +2/-2)
-```diff
-@@ -25,13 +25,13 @@ type Handler = {
- // See backend fenced_code.py:71 for associated regexp
- const fencestr =
-     "^(~{3,}|`{3,})" + // Opening fence
--    "[ \\t]*" +
-+    "[ ]*" + // Spaces
-     "(" +
-     "\\{?\\.?" +
-     "([a-zA-Z0-9_+-./#]*)" + // Language
-     "\\}?" +
-     ")" +
--    "[ \\t]*" +
-+    "[ ]*" + // Spaces
-     "(" +
-     "\\{?\\.?" +
-     "([^~`]*)" + // Header (see fenced_code.py)
-```
-
-**File**: `zerver/lib/markdown/__init__.py` (modified, +3/-22)
-```diff
-@@ -2232,26 +2232,6 @@ def get_sub_registry(r: markdown.util.Registry[T], keys: list[str]) -> markdown.
- DEFAULT_MARKDOWN_KEY = -1
- 
- 
--class ZulipNormalizeWhitespace(markdown.preprocessors.Preprocessor):
--    """Normalize whitespace for consistent parsing."""
--
--    @override
--    def run(self, lines: list[str]) -> list[str]:
--        source = "\n".join(lines)
--        source = source.replace(markdown.util.STX, "").replace(markdown.util.ETX, "")
--        source = source.replace("\r\n", "\n").replace("\r", "\n") + "\n\n"
--        source = re.sub(r"(?<=\n)[ \t]+\n", "\n", source)
--        return source.split("\n")
--
--
--class ExpandTabs(markdown.preprocessors.Preprocessor):
--    @override
--    def run(self, lines: list[str]) -> list[str]:
--        source = "\n".join(lines)
--        source = source.expandtabs(self.md.tab_length)
--        return source.split("\n")
--
--
- class ZulipMarkdown(markdown.Markdown):
-     zulip_message: Message | None
-     zulip_realm: Realm | None
-@@ -2307,9 +2287,10 @@ def build_preprocessors(self) -> markdown.util.Registry[markdown.preprocessors.P
-         # reference - references don't make sense in a chat context.
-         preprocessors = markdown.util.Registry[markdown.preprocessors.Preprocessor]()
-         preprocessors.register(MarkdownListPreprocessor(self), "hanging_lists", 35)
--        preprocessors.register(ZulipNormalizeWhitespace(self), "normalize_whitespace", 30)
-+        preprocessors.register(
-+            markdown.preprocessors.NormalizeWhitespace(self), "normalize_whitespace", 30
-+        )
-         preprocessors.register(fenced_code.FencedBlockPreprocessor(self), "fenced_code_block", 25)
--        preprocessors.register(ExpandTabs(self), "expand_tabs", 24)
-         preprocessors.register(
-             AlertWordNotificationProcessor(self), "custom_text_notifications", 20
-         )
-```
-
-**File**: `zerver/lib/markdown/fenced_code.py` (modified, +2/-2)
-```diff
-@@ -104,7 +104,7 @@
-         ^(?:~{3,}|`{3,})
+@@ -49,18 +49,22 @@ def get_measurements_for_quote_and_reply_content(
      )
  
--    [ \t]*
-+    [ ]* # spaces
  
-     (?:
-         # language, like ".py" or "{javascript}"
-@@ -115,7 +115,7 @@
-     + r"""
-         ) # "py" or "javascript"
+-def truncate_quote_content(content: str, max_length: int) -> str:
++def truncate_quote_content(
++    content: str, max_length: int, *, default_language: str | None = None
++) -> str:
+     """Truncates content like truncate_content does, but closes any fenced
+     block the cut leaves open, before the truncation message. The closing
+     fences need room too, and cutting shorter to make it can leave a
+     different set of blocks open, so this cuts until the result fits.
++    default_language is the realm's default code block language, used
++    for fences that don't name a language.
+     """
+     if len(content) <= max_length:
+         return content
  
--        [ \t]*
-+        [ ]* # spaces
- 
-         # header for features that use fenced block header syntax (like spoilers)
-         (?P<header>
+     truncation_length = max_length - len(TRUNCATION_MESSAGE)
+     while truncation_length > 0:
+-        truncated_content = close_unclosed_fences(content[:truncation_length])
++        truncated_content = close_unclosed_fences(content[:truncation_length], default_language)
+         overflow = len(truncated_content) + len(TRUNCATION_MESSAGE) - max_length
+         if overflow <= 0:
+             return truncated_content + TRUNCATION_MESSAGE
 ```
 
-**File**: `zerver/tests/fixtures/markdown_test_cases.json` (modified, +0/-33)
+**File**: `zerver/lib/email_mirror.py` (modified, +10/-4)
 ```diff
-@@ -96,39 +96,6 @@
-       "expected_output": "<div class=\"codehilite\"><pre><span></span><code>fenced code\n</code></pre></div>\n<p><code>inline code</code></p>",
-       "text_content": "fenced code\n\ninline code"
-     },
--    {
--      "name": "codeblock_preserve_tabs",
--      "input": "```\nreal\t0m0.322s\n```",
--      "expected_output": "<div class=\"codehilite\"><pre><span></span><code>real\t0m0.322s\n</code></pre></div>",
--      "text_content": "real\t0m0.322s\n"
--    },
--    {
--      "name": "tab_indented_codeblock",
--      "input": "\tindented",
--      "expected_output": "<div class=\"codehilite\"><pre><span></span><code>indented\n</code></pre></div>",
--      "text_content": "indented\n"
--    },
--    {
--      "name": "tab_only_line_separates_paragraphs",
--      "input": "a\n\t\nb",
--      "expected_output": "<p>a</p>\n<p>b</p>"
--    },
--    {
--      "name": "codeblock_tab_after_fence",
--      "input": "```\t\ncode\tx\n```",
--      "expected_output": "<div class=\"codehilite\"><pre><span></span><code>code\tx\n</code></pre></div>"
--    },
--    {
--      "name": "codeblock_tab_before_language",
--      "input": "```\tpython\ncode\tx\n```",
--      "expected_output": "<div class=\"codehilite\" data-code-language=\"Python\"><pre><span></span><code><span class=\"n\">code</span>\t<span class=\"n\">x</span>\n</code></pre></div>",
--      "marked_expected_output": "<div class=\"codehilite\" data-code-language=\"Python\"><pre><span></span><code>code\tx\n</code></pre></div>"
--    },
--    {
--      "name": "spoiler_tab_before_header",
--      "input": "```spoiler\tHeader\ncontent\n```",
--      "expected_output": "<div class=\"spoiler-block\"><div class=\"spoiler-header\">\n<p>Header</p>\n</div><div class=\"spoiler-content\" aria-hidden=\"true\">\n<p>content</p>\n</div></div>"
--    },
-     {
-       "name": "hanging_multi_codeblock",
-       "input": "Hamlet said:\n~~~~\ndef speak(self):\n    x = 1\n# Comment to make this code block longer to test Trac #1162\n~~~~\n\nThen he mentioned ````y = 4 + x**2```` and\n~~~~\ndef foobar(self):\n    return self.baz()",
+@@ -20,6 +20,7 @@
+     internal_send_private_message,
+     internal_send_stream_message,
+ )
++from zerver.lib.compose_reply import truncate_quote_content
+ from zerver.lib.display_recipient import get_display_recipient
+ from zerver.lib.email_mirror_helpers import (
+     ZulipEmailForwardError,
+@@ -29,8 +30,9 @@
+ )
+ from zerver.lib.exceptions import JsonableError, RateLimitedError
+ from zerver.lib.markdown import get_markdown_link_for_url
++from zerver.lib.markdown.fenced_code import close_unclosed_fences
+ from zerver.lib.markdown.from_html import convert_html_to_markdown
+-from zerver.lib.message import normalize_body, truncate_content, truncate_topic
++from zerver.lib.message import normalize_body, truncate_topic
+ from zerver.lib.rate_limiter import RateLimitedObject
+ from zerver.lib.send_email import FromAddress
+ from zerver.lib.streams import access_stream_for_send_message
+@@ -180,6 +182,9 @@ def construct_zulip_body(
+     body = body.replace("\x00", "")
+     if not include_footer:
+         body = filter_footer(body)
++    # Close any code block that the body leaves open, so that the
++    # attachment links after it aren't posted inside it.
++    body = close_unclosed_fences(body, realm.default_code_block_language)
+ 
+     if not body.rstrip():
+         body = "(No email body)"
+@@ -199,11 +204,12 @@ def construct_zulip_body(
+         postamble = "\n" + postamble
+ 
+     # Truncate the content ourselves, to ensure that the attachments
+-    # all make it into the body-as-posted
+-    body = truncate_content(
++    # all make it into the body-as-posted, outside of any code block
++    # that the cut leaves open.
++    body = truncate_quote_content(
+         body,
+         settings.MAX_MESSAGE_LENGTH - len(preamble) - len(postamble),
+-        "\n[message truncated]",
++        default_language=realm.default_code_block_language,
+     )
+     return preamble + body + postamble
+ 
+```
+
+**File**: `zerver/tests/test_compose_reply.py` (modified, +7/-0)
+```diff
+@@ -122,6 +122,13 @@ def test_truncate_quote_content(self) -> None:
+             "```\n" + "c" * 16 + "\n```\n[message truncated]",
+         )
+         self.assertEqual(truncate_quote_content("a" * 50, 10), "\n[message truncated]")
++        # With quote as the realm's default code block language, a fence
++        # without a language opens a quote, so the code block in it needs
++        # closing too.
++        self.assertEqual(
++            truncate_quote_content("```\n```python\n" + "c" * 100, 50, default_language="quote"),
++            "```\n```python\n" + "c" * 8 + "\n```\n```\n[message truncated]",
++        )
+ 
+     def test_compose_quote_and_reply_for_channel_message_truncates_long_content(self) -> None:
+         max_message_length = 10000
+```
+
+**File**: `zerver/tests/test_email_mirror.py` (modified, +59/-0)
+```diff
+@@ -1014,6 +1014,65 @@ def test_message_with_attachment_long_body(self) -> None:
+             f"aaaaaa\n[message truncated]\n[image.png](/user_uploads/{attachment.path_id})"
+         )
+ 
++    def test_message_with_attachment_unclosed_code_block(self) -> None:
++        user_profile = self.example_user("hamlet")
++        self.login_user(user_profile)
++        self.subscribe(user_profile, "Denmark")
++        stream = get_stream("Denmark", user_profile.realm)
++        email_token = get_channel_email_token(stream, creator=user_profile, sender=user_profile)
++        stream_to_address = encode_email_address(stream.name, email_token)
++
++        incoming_valid_message = EmailMessage()
++        incoming_valid_message.set_content("```\ncode")
++        incoming_valid_message.add_attachment(
++            b"Attachment text", maintype="text", subtype="plain", filename="attachment.txt"
++        )
++
++        incoming_valid_message["Subject"] = "TestStreamEmailMessages subject"
++        incoming_valid_message["From"] = self.example_email("hamlet")
++        incoming_valid_message["To"] = stream_to_address
++        incoming_valid_message["Reply-to"] = self.example_email("othello")
++
++        process_message(incoming_valid_message)
++
++        message = most_recent_message(user_profile)
++        attachment = Attachment.objects.last()
++        assert attachment is not None
++        self.assertEqual(
++            message.content,
++            f"```\ncode\n```\n\n[attachment.txt](/user_uploads/{attachment.path_id})",
++        )
++
++    def test_message_with_attachment_long_code_block(self) -> None:
++        user_profile = self.example_user("hamlet")
++        self.login_user(user_profile)
++        self.subscribe(user_profile, "Denmark")
++        stream = get_stream("Denmark", user_profile.realm)
++        email_token = get_channel_email_token(stream, creator=user_profile, sender=user_profile)
++        stream_to_address = encode_email_address(stream.name, email_token)
++
++        incoming_valid_message = EmailMessage()
++        incoming_valid_message.set_content("```\n" + "a" * settings.MAX_MESSAGE_LENGTH + "\n```")
++        incoming_valid_message.add_attachment(
++            b"Attachment text", maintype="text", subtype="plain", filename="attachment.txt"
++        )
++
++        incoming_valid_message["Subject"] = "TestStreamEmailMessages subject"
++        incoming_valid_message["From"] = self.example_email("hamlet")
++        incoming_valid_message["To"] = stream_to_address
++        incoming_valid_message["Reply-to"] = self.example_email("othello")
++
++        process_message(incoming_valid_message)
++
++        message = most_recent_message(user_profile)
++        attachment = Attachment.objects.last()
++        assert attachment is not None
++        self.assert_length(message.content, settings.MAX_MESSAGE_LENGTH)
++        assert message.content.endswith(
++            "aaaaaa\n```\n[message truncated]\n"
++            f"[attachment.txt](/user_uploads/{attachment.path_id})"
++        )
++
+     def test_message_with_attachment_utf8_filename(self) -> None:
+         user_profile = self.example_user("hamlet")
+         self.login_user(user_profile)
+```
+
+---
+
+### Incident Patch 3: `06f73280` (2026-12-15)
+**Commit Message**: test_email_mirror: Fix nested attachment test attaching an email.
+
+test_message_with_valid_nested_attachment was written to cover an
+attachment inside a nested multipart part. Since bff3dcadc8 migrated
+it to the new email API, add_attachment has attached that part as an
+email (message/rfc822) instead.
+
+The following commits change how attached emails are posted, which
+this test isn't meant to cover.
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `zerver/tests/test_email_mirror.py` (modified, +2/-1)
+```diff
+@@ -1082,7 +1082,8 @@ def test_message_with_valid_nested_attachment(self) -> None:
+             subtype="png",
+             filename="image.png",
+         )
+-        incoming_valid_message.add_attachment(nested_multipart)
++        incoming_valid_message.make_mixed()
++        incoming_valid_message.attach(nested_multipart)
+ 
+         incoming_valid_message["Subject"] = "Subject"
+         incoming_valid_message["From"] = self.example_email("hamlet")
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #40973** (closed): [ai] composebox_typeahead: Suggest topics when typing '#' without a channel. (@sujalzombie01)
-- **PR #40972** (2026-12-11): requirements: Replace orjson with meteorjson. (@mateuszmandera)
-- **PR #40964** (2026-12-11): oidc: Fix extra_attrs dropping non-string claims. (@PieterCK)
-- **PR #40954** (2026-12-10): Revert "markdown: Preserve tabs in fenced code blocks." (@amanagr)
-- **PR #40944** (closed): Channel default color setting (@Eklavya-byte16)
-- **PR #40943** (closed): message_edit: Show edit button while saving changes. (@ayushdwivedi-stack)
+- **PR #41035** (2026-12-16): [ai] Navbar popover tweaks (@pratik-pc)
+- **PR #41028** (closed): Add OpenHands PR review and test generation workflows (@kirthi28-gi)
+- **PR #41027** (2026-12-15): docker: Upgrade docker-postgresql to 18. (@maltokyo)
+- **PR #41025** (2026-12-15): Reject slack user token in favor of bot token (@PieterCK)
+- **PR #41022** (2026-12-15): [ai] email_mirror: Fix the text of attached emails being dropped. (@amanagr)
+- **PR #41019** (2026-12-16): composebox_typeahead: Fix missing topic typeahead in message edit. (@shubham-padia)
 
 ---
 
@@ -1619,37 +1790,34 @@ This reverts commit af21f910776a6e35e68a125460755cd2b5ffecff.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. requirements: Replace orjson with meteorjson.
+## X. email_mirror: Fix the text of attached emails being dropped.
 
 **RULE**:
-When implementing operations in `pyproject.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zulip/zulip. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `starlight_help/src/content/docs/message-a-channel-by-email.mdx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zulip/zulip. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `4b5ef42d`: requirements: Replace orjson with meteorjson.. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `0dfbaa3d`: email_mirror: Fix the text of attached emails being dropped.. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `pyproject.toml`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `starlight_help/src/content/docs/message-a-channel-by-email.mdx`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-  # Fast JSON parser: meteorjson is a fork of orjson with security
-  # fixes, and its orjson extra makes `import orjson` load meteorjson.
-  "meteorjson[orjson]",
-# orjson is replaced by meteorjson[orjson]; don't let other packages
-# (e.g. mypy[faster-cache]) pull it back in.
-exclude-dependencies = ["orjson"]
+and the email body will become the Zulip message. Any attached emails (e.g.,
+an email forwarded as an attachment) will be quoted after the body. Note that it
+may take up to one minute for the message to show up in Zulip.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-  # Fast JSON parser
-  "orjson",
+and the email body will become the Zulip message. Note that it may take up to
+one minute for the message to show up in Zulip.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `4b5ef42d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `0dfbaa3d` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

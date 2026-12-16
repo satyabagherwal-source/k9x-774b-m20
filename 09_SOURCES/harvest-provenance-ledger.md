@@ -19488,3 +19488,7 @@ Every entry in this ledger must capture:
 | `learn-huggingface-prithivmlmods-gender-classifier-mini` | `https://huggingface.co/prithivMLmods/Gender-Classifier-Mini` | `hf-prithiv` | Multi-dimensional audit evidence | 2026-12-16T15:52:23.747Z |
 | `learn-github-maotoumao-musicfree` | `https://github.com/maotoumao/MusicFree` | `f7886b50` | Multi-dimensional audit evidence | 2026-12-16T15:52:30.478Z |
 | `learn-github-gardener-gardener` | `https://github.com/gardener/gardener` | `4379f559` | Multi-dimensional audit evidence | 2026-12-16T15:52:33.841Z |
+| `learn-huggingface-openbmb-minicpm-ocr-1-0` | `https://huggingface.co/openbmb/MiniCPM-OCR-1.0` | `hf-openbmb` | Multi-dimensional audit evidence | 2026-12-16T16:08:31.948Z |
+| `learn-github-orange-opensource-hurl` | `https://github.com/Orange-OpenSource/hurl` | `e761e718` | Multi-dimensional audit evidence | 2026-12-16T16:08:34.527Z |
+| `learn-github-zulip-zulip` | `https://github.com/zulip/zulip` | `2f4bc597` | Multi-dimensional audit evidence | 2026-12-16T16:08:39.993Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `0272daa9` | Multi-dimensional audit evidence | 2026-12-16T16:08:48.492Z |

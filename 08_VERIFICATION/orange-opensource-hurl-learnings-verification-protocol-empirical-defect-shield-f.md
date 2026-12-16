@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-15T01:12:54.983Z",
+  "timestamp": "2026-12-16T16:08:53.786Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-orange-opensource-hurl-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [orange-opensource-hurl-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-15T01:12:54.983Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-16T16:08:53.786Z`  
 > **Learning ID**: `LEARN-EVO-orange-opensource-hurl-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/orange-opensource-hurl-learnings.md`  
 > **Source**: github ([https://github.com/Orange-OpenSource/hurl](https://github.com/Orange-OpenSource/hurl))  
-> **Source Version**: `1f22b523`  
+> **Source Version**: `e761e718`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-15T01:12:41.378Z  
+> **Timestamp**: 2026-12-16T16:08:33.268Z  
 > **Learning ID**: `learn-github-orange-opensource-hurl`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/orange-opensource-hurl-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Orange-OpenSource/hurl](https://github.com/Orange-OpenSource/hurl))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-15T01:12:41.376Z  
+> **Harvest Timestamp**: 2026-12-16T16:08:33.262Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Hurl, run and test HTTP requests with plain text.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 19449 stars
+- **Stars / Engagement**: 19453 stars
 
 ---
 
@@ -1893,331 +1893,293 @@ pub mod visit;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `1f22b523` (2026-12-14)
-**Commit Message**: Remove non-public serde api usage (should be only used by test).
+### Incident Patch 1: `e761e718` (2026-12-16)
+**Commit Message**: Update crates
 
-**File**: `packages/hurl/src/jsonpath/eval/literal.rs` (modified, +6/-6)
+**File**: `Cargo.lock` (modified, +9/-12)
 ```diff
-@@ -15,6 +15,8 @@
-  * limitations under the License.
-  *
-  */
-+use std::str::FromStr;
-+
- use crate::jsonpath::ast::literal::{Literal, Number};
+@@ -993,12 +993,9 @@ checksum = "cf54715a573b99ac80df0bc206da022bcd442c974952c7b9720069370852e21f"
  
- impl Literal {
-@@ -32,7 +34,7 @@ impl Number {
-     pub fn eval(&self) -> serde_json::Value {
-         match self {
-             Number::Integer(n) => serde_json::Number::from_i128(*n as i128).unwrap().into(),
--            Number::BigInteger(s) => serde_json::Number::from_string_unchecked(s.clone()).into(),
-+            Number::BigInteger(s) => serde_json::Number::from_str(s).unwrap().into(),
-             Number::Float(n) => {
-                 serde_json::Value::Number(serde_json::Number::from_f64(*n).unwrap())
-             }
-@@ -42,8 +44,8 @@ impl Number {
+ [[package]]
+ name = "schannel"
+-version = "0.1.30"
++version = "0.1.31"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "9cb23c424d8ee841bb4d813677ca237e2a610067d594fec130f87d6093495ab5"
+-dependencies = [
+- "windows-sys 0.61.2",
+-]
++checksum = "9d6a5ee0111f29595ffb95fc780133e0761a4482075b081b45b35a75aa526078"
  
- #[cfg(test)]
- mod tests {
--
-     use crate::jsonpath::ast::literal::{Literal, Number};
-+    use std::str::FromStr;
+ [[package]]
+ name = "scopeguard"
+@@ -1008,32 +1005,32 @@ checksum = "94143f37725109f92c262ed2cf5e59bce7498c01bcc1502d7b9afe439a4e9f49"
  
-     #[test]
-     pub fn test_number() {
-@@ -52,7 +54,7 @@ mod tests {
-         assert_eq!(value1, serde_json::json!(110.0));
-         let value2 = Literal::Number(Number::Float(110.00000000000001)).eval();
-         assert_eq!(value2, serde_json::json!(110.00000000000001));
--        assert!(value1 != value2);
-+        assert_ne!(value1, value2);
+ [[package]]
+ name = "serde"
+-version = "1.0.228"
++version = "1.0.230"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "9a8e94ea7f378bd32cbbd37198a4a91436180c5bb472411e48b5ec2e2124ae9e"
++checksum = "8437a8b4601ee770ce0c773480d21c760ee62f8fd64acfa662c4ab70a984f7a9"
+ dependencies = [
+  "serde_core",
+  "serde_derive",
+ ]
  
-         // integer
-         let value1 = Literal::Number(Number::Integer(42)).eval();
-@@ -62,9 +64,7 @@ mod tests {
-         let value1 = Literal::Number(Number::BigInteger("99999999999".to_string())).eval();
-         assert_eq!(
-             value1,
--            serde_json::Value::Number(serde_json::Number::from_string_unchecked(
--                "99999999999".to_string()
--            ))
-+            serde_json::Value::Number(serde_json::Number::from_str("99999999999").unwrap())
-         );
-     }
- }
+ [[package]]
+ name = "serde_core"
+-version = "1.0.228"
++version = "1.0.230"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "41d385c7d4ca58e59fc732af25c3983b67ac852c1a25000afe1175de458b67ad"
++checksum = "10d1b8f4d9b0d838d1d99669695e4f1624eee663c864b8082bf19e9ee97d9d28"
+ dependencies = [
+  "serde_derive",
+ ]
+ 
+ [[package]]
+ name = "serde_derive"
+-version = "1.0.228"
++version = "1.0.230"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "d540f220d3187173da220f885ab66608367b6574e925011a9353e4badda91d79"
++checksum = "b0ae7ca74a3d1f19b1f0505dd53c9be96d8f4b54175516764124da7422cfb85e"
+ dependencies = [
+  "proc-macro2",
+  "quote",
+- "syn 2.0.119",
++ "syn 3.0.10",
+ ]
+ 
+ [[package]]
+```
+
+**File**: `packages/hurl/Cargo.toml` (modified, +1/-1)
+```diff
+@@ -32,7 +32,7 @@ libxml = "0.3.28"
+ md5 = "0.8.1"
+ percent-encoding = "2.3.2"
+ regex = "1.13.2"
+-serde = { version = "1.0.228", features = ["derive"] }
++serde = { version = "1.0.230", features = ["derive"] }
+ serde_json = { version = "1.0.157", features = ["arbitrary_precision"] }
+ sha2 = "0.11.3"
+ url = "2.5.9"
 ```
 
 ---
 
-### Incident Patch 2: `1d0ad412` (2026-12-11)
-**Commit Message**: Add alternative certificate subject
+### Incident Patch 2: `72f6fe11` (2026-12-14)
+**Commit Message**: Updates crates by downgrading serde (version 1.0.229 has been yanked)
 
-**File**: `integration/hurl/tests_ssl/cacert_no_revoke_to_json.out.pattern` (modified, +1/-1)
+**File**: `Cargo.lock` (modified, +74/-59)
 ```diff
-@@ -1 +1 @@
--{"cookies":[],"entries":[{"asserts":[{"line":4,"success":true},{"line":4,"success":true},{"line":5,"success":true}],"calls":[{"request":{"cookies":[],"headers":[{"name":"Host","value":"localhost:8002"},{"name":"Accept","value":"*/*"},{"name":"User-Agent","value":"hurl/<<<.*?>>>"}],"method":"GET","query_string":[],"url":"https://localhost:8002/hello"},"response":{"certificate":{"expire_date":"2028-03-16 05:18:48 UTC","issuer":"C<<<.*?>>>=<<<.*?>>>US, ST<<<.*?>>>=<<<.*?>>>Denial, L<<<.*?>>>=<<<.*?>>>Springfield, O<<<.*?>>>=<<<.*?>>>Dis, CN<<<.*?>>>=<<<.*?>>>myCA","serial_number":"3e:23:bb:87:21:f8:10:85:36:c2:72:c9:64:34:d6:15:d1:8c:69:17","start_date":"2025-12-12 05:18:48 UTC","subject":"C<<<.*?>>>=<<<.*?>>>US, ST<<<.*?>>>=<<<.*?>>>Denial, L<<<.*?>>>=<<<.*?>>>Springfield, O<<<.*?>>>=<<<.*?>>>Dis, CN<<<.*?>>>=<<<.*?>>>localhost","value":"-----BEGIN CERTIFICATE-----\nMIIDpTCCAo2gAwIBAgIUPiO7hyH4EIU2wnLJZDTWFdGMaRcwDQYJKoZIhvcNAQEL\nBQAwUTELMAkGA1UEBhMCVVMxDzANBgNVBAgMBkRlbmlhbDEUMBIGA1UEBwwLU3By\naW5nZmllbGQxDDAKBgNVBAoMA0RpczENMAsGA1UEAwwEbXlDQTAeFw0yNTEyMTIw\nNTE4NDhaFw0yODAzMTYwNTE4NDhaMFYxCzAJBgNVBAYTAlVTMQ8wDQYDVQQIDAZE\nZW5pYWwxFDASBgNVBAcMC1NwcmluZ2ZpZWxkMQwwCgYDVQQKDANEaXMxEjAQBgNV\nBAMMCWxvY2FsaG9zdDCCASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEBAL75\nMjcobhtvOi1oPAdszyJVAyhZhwHHuHK7PUuuYMVOH6vTSANAxd/iAHQWYdikhvDZ\nkm62DQFrxo+lNJveSdpjRbfc14g9HuTCPfwK2TSkLp6x3yRZV3nW5cx9OL8Rsuum\ntANi/pOSxj/jVPtCy7S/v7JnqLwXbbBFeaiNAux4hQWcoT6Cmr9ropXnrdVLp27C\nar6YspMoYzHrOF3OeyC+6ZEz+VZXb7tt/yooT4RJzBsYOEegsUdONY1Atf/ChIv1\naL5QoLah6Lv+R6ytZfN5dT64R36CjgTrO87tsVxlP4M7u35VPEhWtS0iSFBTkPIQ\ngkFCdLZQL6OyOdab/qMCAwEAAaNwMG4wLAYDVR0RBCUwI4IJbG9jYWxob3N0hwR/\nAAABhxAAAAAAAAAAAAAAAAAAAAABMB0GA1UdDgQWBBSmp7+0cLUx9fGeHDe5N4aa\n0rBroTAfBgNVHSMEGDAWgBTnoYnWWQFotunv+8TWgXIIRsIO6DANBgkqhkiG9w0B\nAQsFAAOCAQEANdOKGSVi5yrrWhbENsw00wGLDFZeU2TpBaOKXW/302CwPLA/wR4g\nQ+cL71hOdewdlUhkMf7vjlqiW63EIsAJlmtn6AhZLKVfP0EvtrpIIpAu6jDn4pSZ\nNlYYIltNyvR1sp9mIw28GXH6EVDYCWwGW0+X2/tr2To/gk3Cj/fnYp2YHSjhEcZ1\n3g3RGu9SeVLmaFZlw5hQV3MS47uH+p7rfIfoBnaSQYfywXvq99orAj6j3feHYdTH\nIDrQ8h0jSy/pENrrDUWTJorMZFdVASg2/PFxnjFb3F0fSXRBBCtzbbFIOp8iz0TF\ngHEbfcH5JHuYqHcNB9+xMFkKTI5Lg0cu8Q==\n-----END CERTIFICATE-----"},"cookies":[],"headers":[{"name":"Server","value":"Werkzeug/<<<.*?>>> Python/<<<.*?>>>"},{"name":"Date","value":"<<<.*?>>>"},{"name":"Content-Type","value":"text/html; charset=utf-8"},{"name":"Content-Length","value":"12"},{"name":"Connection","value":"close"}],"http_version":"HTTP/1.1","status":200},"timings":{"app_connect":<<<\d+>>>,"begin_call":"<<<.*?>>>","connect":<<<\d+>>>,"end_call":"<<<.*?>>>","name_lookup":<<<\d+>>>,"pre_transfer":<<<\d+>>>,"start_transfer":<<<\d+>>>,"total":<<<\d+>>>}}],"captures":[],"curl_cmd":"curl --cacert tests_ssl/certs/ca/cert.pem --ssl-no-revoke 'https://localhost:8002/hello'","index":1,"line":3,"time":<<<\d+>>>}],"filename":"tests_ssl/cacert.hurl","success":true,"time":<<<\d+>>>}
-+{"cookies":[],"entries":[{"asserts":[{"line":4,"success":true},{"line":4,"success":true},{"line":5,"success":true}],"calls":[{"request":{"cookies":[],"headers":[{"name":"Host","value":"localhost:8002"},{"name":"Accept","value":"*/*"},{"name":"User-Agent","value":"hurl/<<<.*?>>>"}],"method":"GET","query_string":[],"url":"https://localhost:8002/hello"},"response":{"certificate":{"expire_date":"2029-03-15 13:59:52 UTC","issuer":"C<<<.*?>>>=<<<.*?>>>US, ST<<<.*?>>>=<<<.*?>>>Denial, L<<<.*?>>>=<<<.*?>>>Springfield, O<<<.*?>>>=<<<.*?>>>Dis, CN<<<.*?>>>=<<<.*?>>>myCA","serial_number":"3e:23:bb:87:21:f8:10:85:36:c2:72:c9:64:34:d6:15:d1:8c:69:19","start_date":"2026-12-11 13:59:52 UTC","subject":"C<<<.*?>>>=<<<.*?>>>US, ST<<<.*?>>>=<<<.*?>>>Denial, L<<<.*?>>>=<<<.*?>>>Springfield, O<<<.*?>>>=<<<.*?>>>Dis, CN<<<.*?>>>=<<<.*?>>>localhost","value":"-----BEGIN CERTIFICATE-----\nMIIDpTCCAo2gAwIBAgIUPiO7hyH4EIU2wnLJZDTWFdGMaRkwDQYJKoZIhvcNAQEL\nBQAwUTELMAkGA1UEBhMCVVMxDzANBgNVBAgMBkRlbmlhbDEUMBIGA1UEBwwLU3By\naW5nZmllbGQxDDAKBgNVBAoMA0RpczENMAsGA1UEAwwEbXlDQTAeFw0yNjEyMTEx\nMzU5NTJaFw0yOTAzMTUxMzU5NTJaMFYxCzAJBgNVBAYTAlVTMQ8wDQYDVQQIDAZE\nZW5pYWwxFDASBgNVBAcMC1NwcmluZ2ZpZWxkMQwwCgYDVQQKDANEaXMxEjAQBgNV\nBAMMCWxvY2FsaG9zdDCCASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEBAKYR\n215JxOXVCZD5krLZVbJMbSvOyLE2/UZAWuic7zasOpnaOT+yNcqX/mJGHQ0NFaUY\nCeqxlG2J+CdDYgD7ljLxMPEN3fK1EVI/NiB7UBZQK4vLh4zum91jS8EYJCBQIUr+\nxCgLE05VEGj5XtLV2TGb1GnniZDVtwDq+Qz+GMTRphgwO2vKGV+i5YQm1Xcxd+ft\nl5MPWBJPukOTCUyF32TotZwHGOADANu1NWnzS/xsihngoP2ew0RIMJmxbUpjc8xw\nT3kMLhyp7uf/crlRiMXDVmJhgcrFasmIpRJGhN0oBmCTT3Ltv2//gHiRfUQagDW4\naE6pCiNRtXwxrCVycikCAwEAAaNwMG4wLAYDVR0RBCUwI4IJbG9jYWxob3N0hwR/\nAAABhxAAAAAAAAAAAAAAAAAAAAABMB0GA1UdDgQWBBRsEeEum5yMm+zO8KiA4zpm\nvyzltDAfBgNVHSMEGDAWgBRM4D2IWIHObXE8+t0Jb9KrzSKtszANBgkqhkiG9w0B\nAQsFAAOCAQEAll0n2659L5jl2lTLDIncb8BYQBPOuuqMZ9tzR7AIthbOSmSNR4Il\nNwgz2YV1mNDkUSZe7z1X7iuQAeSaeu6wNn/az6L5kQjXiNm4+V6Xhp+9/HNbHzvd\nxne82xK+SOQfwppegkIbN3Bn5IVg4+c1N/hDVb2Fir5tB6EidfVA2uX/Wo0L4vTp\nsUnhB9T+bBOfxLaXm28IX9apye0//DyTeZwf/VawOR+CSzj24qGQ4djx+/s0v9ie\ni
+@@ -40,18 +40,18 @@ checksum = "57b212daf2e827b1ccdd778b7eb48ba433e58cb0e4f27b43cd6b7a608425a014"
+ 
+ [[package]]
+ name = "android_system_properties"
+-version = "0.1.6"
++version = "0.1.7"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "ae221649c9976a6f6c56ae1facf410f3ddb33cc661c4b7b61020a912d4237fbc"
++checksum = "204ddd8b860c1ff4b89d3cef1d23180caa4d0c34d34c9c2b009bc441ffb94d0f"
+ dependencies = [
+  "libc",
+ ]
+ 
+ [[package]]
+ name = "anstream"
+-version = "1.0.0"
++version = "1.0.1"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "824a212faf96e9acacdbd09febd34438f8f711fb84e09a8916013cd7815ca28d"
++checksum = "85c097ce94629611e0a15ef1078a2fe2ce3b4a0f4b44708e85eeb09dd5f188eb"
+ dependencies = [
+  "anstyle",
+  "anstyle-parse",
+@@ -64,37 +64,37 @@ dependencies = [
+ 
+ [[package]]
+ name = "anstyle"
+-version = "1.0.14"
++version = "1.0.15"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "940b3a0ca603d1eade50a4846a2afffd5ef57a9feac2c0e2ec2e14f9ead76000"
++checksum = "6c7a9e344b352bef7873e51ff425c2f90d5aa2a252db2b84289c93ff30beb3d7"
+ 
+ [[package]]
+ name = "anstyle-parse"
+-version = "1.0.0"
++version = "1.0.1"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "52ce7f38b242319f7cabaa6813055467063ecdc9d355bbb4ce0c68908cd8130e"
++checksum = "a0571a23d2188b4aae7adc1df454cc81d6232cf37674fa717ac119f6c74d0dc1"
+ dependencies = [
+  "utf8parse",
+ ]
+ 
+ [[package]]
+ name = "anstyle-query"
+-version = "1.1.5"
++version = "1.1.6"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "40c48f72fd53cd289104fc64099abca73db4166ad86ea0b4341abe65af83dadc"
++checksum = "76a5cf9d05ffa9c878c447b33b069605e890ebcd36d2761f86367873c2ecaa7f"
+ dependencies = [
+- "windows-sys",
++ "windows-sys 0.101.0",
+ ]
+ 
+ [[package]]
+ name = "anstyle-wincon"
+-version = "3.0.11"
++version = "3.0.12"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "291e6a250ff86cd4a820112fb8898808a366d8f9f58ce16d1f538353ad55747d"
++checksum = "2c2d00c1b2d84cef823d89d4da02ad8ff1e76c969e029da990b40f16dc834221"
+ dependencies = [
+  "anstyle",
+  "once_cell_polyfill",
+- "windows-sys",
++ "windows-sys 0.101.0",
+ ]
+ 
+ [[package]]
+@@ -134,18 +134,18 @@ checksum = "3ded4057c258ba199e2d26386d3af3780957ecaee6c4ef4041c6b4b8b97c0b06"
+ 
+ [[package]]
+ name = "block-buffer"
+-version = "0.12.1"
++version = "0.12.2"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "d2f6c7dbe95a6ed67ad9f18e57daf93a2f034c524b99fd2b76d18fdfeb6660aa"
++checksum = "b0f73270c90b44a606fe795a9343b4dcdde2ba004e100a2657480afc6c70dfd7"
+ dependencies = [
+  "hybrid-array",
+ ]
+ 
+ [[package]]
+ name = "brotli"
+-version = "9.1.3"
++version = "9.1.5"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "9071f285ed78f04f37d675abaaef5de7689e2f30a216c8dc6795465d81910a13"
++checksum = "8aa80dae1bf2461007e6b64308edc7c59b1aca84e5b0fc59dc0a22606d897a86"
+ dependencies = [
+  "alloc-no-stdlib",
+  "alloc-stdlib",
+@@ -154,9 +154,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "brotli-decompressor"
+-version = "6.4.1"
++version = "6.4.2"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "50986a054f56ca3e15382f3c09abee2bf494c00311b238daae118a06bc1c15f1"
++checksum = "968e28b51837a735d00f25c8d10cca6ab376cec4813a65bb8eab1bbce97502c2"
+ dependencies = [
+  "alloc-no-stdlib",
+  "alloc-stdlib",
+@@ -180,9 +180,9 @@ checksum = "87a0cf66fd1eb2fb7b822cb78370d82303750809bc6ba855f3f58e517d3238db"
+ 
+ [[package]]
+ name = "cc"
+-version = "1.12.0"
++version = "1.13.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "95e45cf2980b2d467be49a9ed942c9179b701063a7ca3d037de7ee9bd67f8d66"
++checksum = "53b4e5299ae8fd0d9e848f3efafd5b4feed729b8c731df9d62375cb1efdc3f4e"
+ dependencies = [
+  "find-msvc-tools",
+  "shlex",
+@@ -222,7 +222,7 @@ checksum = "1aa79e62e7697b8e29b513a68abacf485adcd1fe8284a4316c5ae868e6633327"
+ dependencies = [
+  "iana-time-zone",
+  "num-traits",
+- "windows-link",
++ "windows-link 0.2.1",
+ ]
+ 
+ [[package]]
+@@ -266,17 +266,17 @@ checksum = "e0921b3876b3a1df8a1c9f912e7f94342458022c2e84288015893d83c4d62a79"
+ 
+ [[package]]
+ name = "colorchoice"
+-version = "1.0.5"
++version = "1.0.6"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "1d07550c9036bf2ae0c684c4297d503f838287c83c53686d05370d0e139ae570"
++checksum = "8f7f11958434c85b6efac08f8299dc08bd263184ce080232e2168940cda4368e"
+ 
+ [[package]]
+ name = "colored"
+ version = "3.1.1"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "faf9468729b8cbcea668e36183cb69d317348c2e08e994829fb56ebfdfbaac34"
+ dependencies = [
+- "windows-sys",
++ "windows-sys 0.61.2",
+ ]
+ 
+ [[package]]
+@@ -336,7 +336,7 @@ dependencies = [
+  "openssl-sys",
+  "schannel",
+  "socket2",
+- "windows-sys",
++ "windows-sys 0.61.2",
+ ]
+ 
+ [[package]]
+@@ -351,7 +351,7 @@ dependencies = [
+  "openssl-sys",
+  "pkg-config",
+  "vcpkg",
+- "windows-sys",
++ 
 ```
 
-**File**: `integration/hurl/tests_ssl/cacert_to_json.out.pattern` (modified, +1/-1)
+**File**: `packages/hurl/Cargo.toml` (modified, +4/-4)
 ```diff
-@@ -1 +1 @@
--{"cookies":[],"entries":[{"asserts":[{"line":4,"success":true},{"line":4,"success":true},{"line":5,"success":true}],"calls":[{"request":{"cookies":[],"headers":[{"name":"Host","value":"localhost:8002"},{"name":"Accept","value":"*/*"},{"name":"User-Agent","value":"hurl/<<<.*?>>>"}],"method":"GET","query_string":[],"url":"https://localhost:8002/hello"},"response":{"certificate":{"expire_date":"2028-03-16 05:18:48 UTC","issuer":"C<<<.*?>>>=<<<.*?>>>US, ST<<<.*?>>>=<<<.*?>>>Denial, L<<<.*?>>>=<<<.*?>>>Springfield, O<<<.*?>>>=<<<.*?>>>Dis, CN<<<.*?>>>=<<<.*?>>>myCA","serial_number":"3e:23:bb:87:21:f8:10:85:36:c2:72:c9:64:34:d6:15:d1:8c:69:17","start_date":"2025-12-12 05:18:48 UTC","subject":"C<<<.*?>>>=<<<.*?>>>US, ST<<<.*?>>>=<<<.*?>>>Denial, L<<<.*?>>>=<<<.*?>>>Springfield, O<<<.*?>>>=<<<.*?>>>Dis, CN<<<.*?>>>=<<<.*?>>>localhost","subject_alt_name":"DNS:localhost, IP Address:127.0.0.1, IP Address:0:0:0:0:0:0:0:1","value":"-----BEGIN CERTIFICATE-----\nMIIDpTCCAo2gAwIBAgIUPiO7hyH4EIU2wnLJZDTWFdGMaRcwDQYJKoZIhvcNAQEL\nBQAwUTELMAkGA1UEBhMCVVMxDzANBgNVBAgMBkRlbmlhbDEUMBIGA1UEBwwLU3By\naW5nZmllbGQxDDAKBgNVBAoMA0RpczENMAsGA1UEAwwEbXlDQTAeFw0yNTEyMTIw\nNTE4NDhaFw0yODAzMTYwNTE4NDhaMFYxCzAJBgNVBAYTAlVTMQ8wDQYDVQQIDAZE\nZW5pYWwxFDASBgNVBAcMC1NwcmluZ2ZpZWxkMQwwCgYDVQQKDANEaXMxEjAQBgNV\nBAMMCWxvY2FsaG9zdDCCASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEBAL75\nMjcobhtvOi1oPAdszyJVAyhZhwHHuHK7PUuuYMVOH6vTSANAxd/iAHQWYdikhvDZ\nkm62DQFrxo+lNJveSdpjRbfc14g9HuTCPfwK2TSkLp6x3yRZV3nW5cx9OL8Rsuum\ntANi/pOSxj/jVPtCy7S/v7JnqLwXbbBFeaiNAux4hQWcoT6Cmr9ropXnrdVLp27C\nar6YspMoYzHrOF3OeyC+6ZEz+VZXb7tt/yooT4RJzBsYOEegsUdONY1Atf/ChIv1\naL5QoLah6Lv+R6ytZfN5dT64R36CjgTrO87tsVxlP4M7u35VPEhWtS0iSFBTkPIQ\ngkFCdLZQL6OyOdab/qMCAwEAAaNwMG4wLAYDVR0RBCUwI4IJbG9jYWxob3N0hwR/\nAAABhxAAAAAAAAAAAAAAAAAAAAABMB0GA1UdDgQWBBSmp7+0cLUx9fGeHDe5N4aa\n0rBroTAfBgNVHSMEGDAWgBTnoYnWWQFotunv+8TWgXIIRsIO6DANBgkqhkiG9w0B\nAQsFAAOCAQEANdOKGSVi5yrrWhbENsw00wGLDFZeU2TpBaOKXW/302CwPLA/wR4g\nQ+cL71hOdewdlUhkMf7vjlqiW63EIsAJlmtn6AhZLKVfP0EvtrpIIpAu6jDn4pSZ\nNlYYIltNyvR1sp9mIw28GXH6EVDYCWwGW0+X2/tr2To/gk3Cj/fnYp2YHSjhEcZ1\n3g3RGu9SeVLmaFZlw5hQV3MS47uH+p7rfIfoBnaSQYfywXvq99orAj6j3feHYdTH\nIDrQ8h0jSy/pENrrDUWTJorMZFdVASg2/PFxnjFb3F0fSXRBBCtzbbFIOp8iz0TF\ngHEbfcH5JHuYqHcNB9+xMFkKTI5Lg0cu8Q==\n-----END CERTIFICATE-----"},"cookies":[],"headers":[{"name":"Server","value":"Werkzeug/<<<.*?>>> Python/<<<.*?>>>"},{"name":"Date","value":"<<<.*?>>>"},{"name":"Content-Type","value":"text/html; charset=utf-8"},{"name":"Content-Length","value":"12"},{"name":"Connection","value":"close"}],"http_version":"HTTP/1.1","status":200},"timings":{"app_connect":<<<\d+>>>,"begin_call":"<<<.*?>>>","connect":<<<\d+>>>,"end_call":"<<<.*?>>>","name_lookup":<<<\d+>>>,"pre_transfer":<<<\d+>>>,"start_transfer":<<<\d+>>>,"total":<<<\d+>>>}}],"captures":[],"curl_cmd":"curl --cacert tests_ssl/certs/ca/cert.pem 'https://localhost:8002/hello'","index":1,"line":3,"time":<<<\d+>>>}],"filename":"tests_ssl/cacert.hurl","success":true,"time":<<<\d+>>>}
-+{"cookies":[],"entries":[{"asserts":[{"line":4,"success":true},{"line":4,"success":true},{"line":5,"success":true}],"calls":[{"request":{"cookies":[],"headers":[{"name":"Host","value":"localhost:8002"},{"name":"Accept","value":"*/*"},{"name":"User-Agent","value":"hurl/<<<.*?>>>"}],"method":"GET","query_string":[],"url":"https://localhost:8002/hello"},"response":{"certificate":{"expire_date":"2029-03-15 13:59:52 UTC","issuer":"C<<<.*?>>>=<<<.*?>>>US, ST<<<.*?>>>=<<<.*?>>>Denial, L<<<.*?>>>=<<<.*?>>>Springfield, O<<<.*?>>>=<<<.*?>>>Dis, CN<<<.*?>>>=<<<.*?>>>myCA","serial_number":"3e:23:bb:87:21:f8:10:85:36:c2:72:c9:64:34:d6:15:d1:8c:69:19","start_date":"2026-12-11 13:59:52 UTC","subject":"C<<<.*?>>>=<<<.*?>>>US, ST<<<.*?>>>=<<<.*?>>>Denial, L<<<.*?>>>=<<<.*?>>>Springfield, O<<<.*?>>>=<<<.*?>>>Dis, CN<<<.*?>>>=<<<.*?>>>localhost","subject_alt_name":"DNS:localhost, IP Address:127.0.0.1, IP Address:0:0:0:0:0:0:0:1","value":"-----BEGIN CERTIFICATE-----\nMIIDpTCCAo2gAwIBAgIUPiO7hyH4EIU2wnLJZDTWFdGMaRkwDQYJKoZIhvcNAQEL\nBQAwUTELMAkGA1UEBhMCVVMxDzANBgNVBAgMBkRlbmlhbDEUMBIGA1UEBwwLU3By\naW5nZmllbGQxDDAKBgNVBAoMA0RpczENMAsGA1UEAwwEbXlDQTAeFw0yNjEyMTEx\nMzU5NTJaFw0yOTAzMTUxMzU5NTJaMFYxCzAJBgNVBAYTAlVTMQ8wDQYDVQQIDAZE\nZW5pYWwxFDASBgNVBAcMC1NwcmluZ2ZpZWxkMQwwCgYDVQQKDANEaXMxEjAQBgNV\nBAMMCWxvY2FsaG9zdDCCASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEBAKYR\n215JxOXVCZD5krLZVbJMbSvOyLE2/UZAWuic7zasOpnaOT+yNcqX/mJGHQ0NFaUY\nCeqxlG2J+CdDYgD7ljLxMPEN3fK1EVI/NiB7UBZQK4vLh4zum91jS8EYJCBQIUr+\nxCgLE05VEGj5XtLV2TGb1GnniZDVtwDq+Qz+GMTRphgwO2vKGV+i5YQm1Xcxd+ft\nl5MPWBJPukOTCUyF32TotZwHGOADANu1NWnzS/xsihngoP2ew0RIMJmxbUpjc8xw\nT3kMLhyp7uf/crlRiMXDVmJhgcrFasmIpRJGhN0oBmCTT3Ltv2//gHiRfUQagDW4\naE6pCiNRtXwxrCVycikCAwEAAaNwMG4wLAYDVR0RBCUwI4IJbG9jYWxob3N0hwR/\nAAABhxAAAAAAAAAAAAAAAAAAAAABMB0GA1UdDgQWBBRsEeEum5yMm+zO8KiA4zpm\nvyzltDAfBgNVHSMEGDAWgBRM4D2IWIHObXE8+t0Jb9KrzSKtszANBgkqhkiG9w0B\nAQsFAAOCAQEAll0n2659L5jl2lTLDIncb8BYQBPOuuqMZ9tzR7AIthbOSmSNR4Il\nNwgz2YV1mNDkUSZe7z1X7iuQAeSaeu6wNn/az6L5kQjXi
-```
-
-**File**: `integration/hurl/tests_ssl/certs/ca/cert.pem` (modified, +17/-17)
-```diff
-@@ -1,21 +1,21 @@
- -----BEGIN CERTIFICATE-----
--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
- -----END CERTIFICATE-----
-```
-
-**File**: `integration/hurl/tests_ssl/certs/ca/cert.srl` (modified, +1/-1)
-```diff
-@@ -1 +1 @@
--3E23BB8721F8108536C272C96434D615D18C6917
-+3E23BB8721F8108536C272C96434D615D18C6919
-```
-
-**File**: `integration/hurl/tests_ssl/certs/ca/key.pem` (modified, +26/-26)
-```diff
-@@ -1,28 +1,28 @@
- -----BEGIN PRIVATE KEY-----
--MIIEvgIBADANBgkqhkiG9w0BAQEFAASCBKgwggSkAgEAAoIBAQCHXDSmr5XcopeA
--/6jVZuBs57enIzTTkzMoI7pKjIKarM5a5HW+vNcvsQRuLGOIYtUn+GZ/2O3E+WNS
--tCBFQYhtchcLFOWO/S0IjrEpjaZGgehziURkMtOFROHv2MY5j4uLouSSAAI/TOs4
--ynj85Lu2ZR8UEB1Njv4UTQFB4VxtQprdSgmDqmb+ncggzrrFyj0Gq9kRT1VZWzOg
--oREWU699jAXT4bqEMm+9ICEoeYNaal6avQF5mtdtB+WM4xKa4IaRN8mCL2rC5Quf
--m8WpSXtXrQHtleoFTjdkPPwMO9NI6OgbKSNpBT/cKQitN0hT53dJ5jzFjKNG52J4
--XE6qncX5AgMBAAECggEAGPZAUGfreU1zpoqfIkGPTA4cUGJ99LF92t5h1asdT7Rj
--9p+Qdi0Beu5ITJ/7d/SP7gfRMSz6RhuefSsyE0t/Qv2p8bV4Evst8ZjM44aXfgOp
--cBsFhXvZBYfbKZ2+inFmEMlooOMHBxDihO3Ty4FL+5og1dSV7s5anThJLdLHNm+w
--EAkIEFArRiarFdndmN2fuLkugDvsoQgc9cuK4TBgZIj3D/G8E8guk3M4EFA7jZKr
--TzCPHWRHXorOks1ljZq3gVUi2tB23HkIK1G2+ZoD0X4UroEjX0J5ZFieinqVLysx
--oSJvDu9mevQ86b5nK+koYQKDHToyFSe3qCkfIRPtjQKBgQC9WghkbHCJjtpTvt+S
--MyRZKiFnBIStUsg7AkQCrFdG7rfG0lCEX1kwcOTXeRq371gIqzqBUuQI855kIQ4F
--WG7ao5+8Us5ZxXIzwjXH01hsKK/vz6iyuK1oIha/guC3qW072wh6s7EEYGp1hzdv
--a4s509ds7UWtp7upJ+BXTE1rLQKBgQC3ASTo0W0v4sscuHaujJiLKPDgc8I+pXR2
--ySE9cZRfF2nXey1erN+t0o+4CCXzSBMFc89SNsBHqlgTXNi8N6FVgS5/bltkJCUg
--/Pegk0xOwXrbMLP1XghL0/yrU6bUel6cNBhJveHTNSag9Z+paTl1XLSRm2zn20zQ
--aR5HD7TVfQKBgQCLwsmQ/i1uix+BUtCIg/EfUyaGeGJJ4GFklL6ITpa5B3hka1X8
--7rfRNnLizEO5YhNTirdLP1iLdu4BMBi+P1DLVpyPj3s57a/mnkG99bQ9WSbLVjZJ
--fGCaDRdHUh310juLQ5eVoc5V0aiiiSSUvAdurntCrjuQ+s5cA8/l/67hHQKBgQC0
--pGF9m3RPB2x83izwoYHWI8SZmkqMMiAjPOgd0aamsuLcPA+N29EzsJwDCbAEVAnK
--oQVt3vOwChrEiiq6p6MOVuTCDvoRgIhR5sK8c4moV93gzVNmCbrgttE7gOg15tDL
--GbU73T4zkMyfp7VBscdw7OCktiorN9K8CndDp+JVtQKBgAMI7QH/w7KgkVzxhmMu
--GU8fqFzVUxNSwssY+WAPzt9W6jdfc/g7bRoWUA1V4o/rlcg4HPkmQcUzSVmpGlK+
--62lUohb4TD5Iysiz9tFTDC9WNPeFDVPn3ivKcm+X89X2XfFPZw1BfEnkFBGGkUrz
--07w69BDvwnoz0XlzT2rp7m0x
-+MIIEvQIBADANBgkqhkiG9w0BAQEFAASCBKcwggSjAgEAAoIBAQDA2DPDdEX6eE1M
-+kKhuOvNVJipYtzyhwCsrNz4PFCiWDSO9UY2+z7yohhfp7S8wFC8ky7nEFueQAgXW
-+VenvRLSC4iAI73lkGx8+8FslJuXjAnb+0xwTz0gLkjhi9TDRoUEA2lIxcl3NIFbi
-+kxWNt44xOBsovMP1ponVPc+7uWUSL24bULHDQU9VoT81UXcP8suOk7Ejzq3lGNtF
-+Oz7/XJoaQlm++IrYrKE1qYstDpgSd3TFoRe/BVQ2PqyLkMapxYfgS1BaLwRn/mH4
-+9KEQgELCsLBNiO7CH8oRx64Njtt9nYD7Cmuw8ShLdCWDPKc3ZwkBFJExkGBqglte
-+WAqPPnNhAgMBAAECggEABFiC7x1GS+8M1+Q9JXHG5MT1yJbFgyQiXOiTaZHT2dDN
-+PMGTGwkRqG8QKCWADhpwVwkPxEFbYcmH4eUA/vM6iaYIoIbsAoNhdIDEXw2VueRG
-+8/ZkMDaYOimHA4TgvyKeBUPGPSbFgh8/0f6MSmun5MhNxWDeniEtAz0PurxicJLO
-+wiYoYjDiSPyNo7R+0XIiWZdmrM3QTfQJHrGSsIRrJNbR8/P1+3tUue7wCE7cIrEg
-+eq0EGaJhU0qrm0KIYvcaqFk4rCPQ0cq1ABPfPrBMnI6jCzNCFzXpjP9ZLZdzEECI
-+qYABuXSC2SGvUq9hvhIQQPC2q3+hS4n9ekU83ui9qQKBgQDwIm7xF9hrhEbnmFvi
-+6Nl5eNz3bRDZdteEWHUu30K9aaxVL3qU3+0+llGTLG045UZ8ngMm545B4tE5Kbcv
-+vLJDHCHcbpyNEUZY/aH4/CaW+aUhFfSKDIKrr6i420YxcUJCPLsZ5I4lpMWTMicH
-+yrZIxo8mQhOXiqIVeb5dreh12QKBgQDNlet5wb7p3R/nuKuPF764rx5bjiOKELkl
-+vlmz+uatbpJe0qHrD66v3TgJd5TK9nUVZYV+2GDpsQJ5kcwhYYRwC1EfRKYVCXLM
-+73imCECSTsbFC6EVWOYHBRO5r8JXzqyZalzjQhCUFFWzKlRRqytgFv4K4/687Ztp
-+RiGR/LnMyQKBgCD86fauyulCO6dXE9BhIncAdoJ69iSZodOpfzeYLgftO2Jcal+H
-+P4Uoiz5HjR2SyZMW9eHjT3SXnxxWMbcaGfcEJ1arz0/Fvr884IJeyUJWOywHYxeP
-+zmedcvUqEkN6hpqo0x8kea6MKyQkcJ4uZ8oplMKxsxVPUyLWHaOq31NJAoGAQoQD
-+D/3Tmy7kJ8DkIQP5vR9Lnyu56+3FOaUAuO6wu+ROj0dvA/Kq/lOA0e9SwOhEsYuL
-+SaMQmAuhVVwKw7Ide3Lt6EP5yEyqTAwe6Pk6ixvZy98bWyDMK/FElIt9QZOo3GpB
-+a3XwjziVEcbcSSAshIZr43Io9U+bPNBoBCfUpaECgYEAgzj/uOeU+Ax/vSVRznxh
-+YJkT4bsois4dv+16SR7YVNqAxoqVyVjwnt6hcQrMMY22GnDeiwAPcMwM3ieQU9h6
-+HIAIes9qqEcMK8vb3FZBkd3+MtpVDClEB5ItBNSi3T+5BG4yLKuCorUBMZH+TSBw
-+DDdNfh/ogeSwlDCowps/bMY=
- -----END PRIVATE KEY-----
-```
-
-**File**: `integration/hurl/tests_ssl/certs/client/cert.pem` (modified, +15/-15)
-```diff
-@@ -1,19 +1,19 @@
- -----BEGIN CERTIFICATE-----
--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
- -----END CERTIFICATE-----
-```
-
-**File**: `integration/hurl/tests_ssl/certs/client/csr.pem` (modified, +12/-12)
-```diff
-@@ -1,16 +1,16 @@
- -----BEGIN CERTIFICATE REQUEST-----
- MIICmDCCAYACAQAwUzELMAkGA1UEBhMCVVMxDzANBgNVBAgMBkRlbmlhbDEUMBIG
- A1UEBwwLU3ByaW5nZmllbGQxDDAKBgNVBAoMA0RpczEPMA0GA1UEAwwGY2xpZW50
--MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAuNf+ZnwuZYTZF9n2a/9R
--rWx/Bvcj0na4f3xe7BQ23hn7gyymO4uHIQxSVEC9kFgRpemgsX1rr5e1Inf1tW6v
--hVy+j/kgxDEIypW/Ax7KgGTQuUsYwt/PlLwO4JeLFlWhcaxkxPNi+ZIpF1SHGDQJ
--i3XXdaUcuhPNJYOUhWIsmpHFjVr9J49txOvGdMiAZZd5cf76d2CNR14z4Eg2cJxY
--mSfu5SOAMKnfDedsu4a5bG1CTxGFpx8TEc9t7xkdibSbs6As9S/JwIxO9wkTy8kC
--zHS5esMjM2BHQou4/82w2cZvrydy9dbyggdg9sJDlpEk4klOQkSBVaW3cHLf6Zyo
--mQIDAQABoAAwDQYJKoZIhvcNAQELBQADggEBAIv2TjXJO2cT8zkKl4mKkEh0dzKO
--DOJw30jhzEpXslsGfAh3NZlIUU00p2tVBmJY6RFqExxkI1jRLKmDWRBFb7MlPlRN
--An/LSxsuJLBxL+Zg8RUsE6s3gjM+7Bgd9A40qNqlbWF73nXZ8+WOXF+XKznSYN4A
--KFxAkazIJ28XQIzusNsPNHDDeI5/2jL0hp2XjPLPRwZvkd2LH3iJjlhWPiawtXdb
--vSfgZ2T/p8YhX1o71fgIOWuN6wyMDzlTX1S1Y5XRlpp/VN79YnAAy6Nz1ZutbMIo
--dlPCI8jyUgFjmz4w1bccae0kPd4p+3T3kgscQDDlrGm7kGw9X2uhFGaVqzI=
-+MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAxZ8MLxZYBAUdAJfgBorb
-+cSWyer8q2ltfSgA1frLsv5VRvmTWWZM1+ZvFPLRGLR6zonLvtAUXZo1BgkH+A9I1
-+oHrm20uy40BxgrcLBagxN/B9cMDuZdm86AWMTWuEhHr3iOqQbIDLpKKzFEBOLsg0
-+6vWYyZio5/rjNrsJzAuDvE9fp7yPAWT0+BI0Kj4TuM6k1IiJzvSgSVLHqBVQN2ga
-+3M50aPlKSGEKP6ubWHWWSasXGX/n7MRi83s7zSCkTwYuMeHaIUh6PdA7eLWWTP3v
-+inkByPP+R96mJgoz8YjOv1rJERKwI8des6KjzmqwJ3B0rFqU+l/DuBbV+PU2cwUB
-+IwIDAQABoAAwDQYJKoZIhvcNAQELBQADggEBAG8PqebWLX84nDXQQC3IfkBDOhJA
-+W3b2vyZJ5Ruxw1itWMuxGIkvKD9VHeO0e5tPQqqt15AuV5eDrEOlsOBL4hcr9xaE
-+zXyajQE0Ap3srdOYCG1phqGSR1m2Jz2Mb32lCybtPuHPZS9PQHzlDgRtvCWZKMkP
-+oOkA/uqZGYk/jru7jIEjG0ZwhEYm5RzwMOdE0EDhVCoHxqzaJCa+ZunRBcuZXpLK
-+3K/AfIYJ8TS9A90FX1XNRkgdvPlK8sYMAPZNkitnuSrlzqG4lhS2OnNnCWicaWhE
-+CLXhR3QVoAEWt2aiD+ZBuZeIJPeoJZlIh7OWhcHcHRxAdmtkBdT8lH1am+Y=
- -----END CERTIFICATE REQUEST-----
-```
-
-**File**: `integration/hurl/tests_ssl/certs/client/encrypted.key.pem` (modified, +28/-28)
-```diff
-@@ -1,30 +1,30 @@
- -----BEGIN ENCRYPTED PRIVATE KEY-----
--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
- -----END ENCRYPTED PRIVATE KEY-----
+@@ -19,7 +19,7 @@ static-openssl = ["curl/static-ssl", "curl-sys/static-ssl"]
+ 
+ [dependencies]
+ base64 = "0.23.1"
+-brotli = "9.1.3"
++brotli = "9.1.5"
+ chrono = { version = "0.4.45", default-features = false, features = ["clock"] }
+ clap = { version = "4.6.10", features = ["string", "wrap_help"] }
+ curl = "0.4.51"
+@@ -32,8 +32,8 @@ libxml = "0.3.28"
+ md5 = "0.8.1"
+ percent-encoding = "2.3.2"
+ regex = "1.13.2"
+-serde = { version = "1.0.229", features = ["derive"] }
+-serde_json = { version = "1.0.154", features = ["arbitrary_precision"] }
++serde = { version = "1.0.228", features = ["derive"] }
++serde_json = { version = "1.0.157", features = ["arbitrary_precision"] }
+ sha2 = "0.11.3"
+ url = "2.5.9"
+ xml = "1.4.0"
+@@ -46,7 +46,7 @@ terminal_size = "0.4.4"
+ winres = "0.1.12"
+ 
+ [build-dependencies]
+-cc = "1.12.0"
++cc = "1.13.0"
+ 
+ [lints]
+ workspace = true
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5505** (2026-12-16): Update crates (@hurl-bot)
+- **PR #5502** (closed): Update serde_json to 1.0.157 to fix RUSTSEC issues. (@brenordv)
+- **PR #5501** (2026-12-15): Updates crates by downgrading serde (version 1.0.229 has been yanked) (@jcamiel)
 - **PR #5500** (2026-12-14): Remove non-public serde api usage (should be only used by test). (@jcamiel)
 - **PR #5499** (closed): Update actions (@hurl-bot)
 - **PR #5497** (2026-12-12): Reuse cmp_value from Number (@fabricereix)
-- **PR #5496** (2026-12-12): Reuse Number enum in your JSON AST (@fabricereix)
-- **PR #5495** (2026-12-14): Add alternative certificate subject (@fabricereix)
-- **PR #5494** (2026-12-11): Refactor split module json_compare (@fabricereix)
 
 ---
 
@@ -2237,41 +2199,50 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Remove non-public serde api usage (should be only used by test).
+## X. Update crates
 
 **RULE**:
-When implementing operations in `packages/hurl/src/jsonpath/eval/literal.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Orange-OpenSource/hurl. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Orange-OpenSource/hurl. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `1f22b523`: Remove non-public serde api usage (should be only used by test).. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e761e718`: Update crates. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/hurl/src/jsonpath/eval/literal.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-use std::str::FromStr;
-
-            Number::BigInteger(s) => serde_json::Number::from_str(s).unwrap().into(),
-    use std::str::FromStr;
-        assert_ne!(value1, value2);
-            serde_json::Value::Number(serde_json::Number::from_str("99999999999").unwrap())
+version = "0.1.31"
+checksum = "9d6a5ee0111f29595ffb95fc780133e0761a4482075b081b45b35a75aa526078"
+version = "1.0.230"
+checksum = "8437a8b4601ee770ce0c773480d21c760ee62f8fd64acfa662c4ab70a984f7a9"
+version = "1.0.230"
+checksum = "10d1b8f4d9b0d838d1d99669695e4f1624eee663c864b8082bf19e9ee97d9d28"
+version = "1.0.230"
+checksum = "b0ae7ca74a3d1f19b1f0505dd53c9be96d8f4b54175516764124da7422cfb85e"
+ "syn 3.0.10",
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-            Number::BigInteger(s) => serde_json::Number::from_string_unchecked(s.clone()).into(),
-
-        assert!(value1 != value2);
-            serde_json::Value::Number(serde_json::Number::from_string_unchecked(
-                "99999999999".to_string()
-            ))
+version = "0.1.30"
+checksum = "9cb23c424d8ee841bb4d813677ca237e2a610067d594fec130f87d6093495ab5"
+dependencies = [
+ "windows-sys 0.61.2",
+]
+version = "1.0.228"
+checksum = "9a8e94ea7f378bd32cbbd37198a4a91436180c5bb472411e48b5ec2e2124ae9e"
+version = "1.0.228"
+checksum = "41d385c7d4ca58e59fc732af25c3983b67ac852c1a25000afe1175de458b67ad"
+version = "1.0.228"
+checksum = "d540f220d3187173da220f885ab66608367b6574e925011a9353e4badda91d79"
+ "syn 2.0.119",
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `1f22b523` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e761e718` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

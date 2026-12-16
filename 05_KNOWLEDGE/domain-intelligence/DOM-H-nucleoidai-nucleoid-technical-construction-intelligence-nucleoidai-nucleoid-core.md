@@ -4,24 +4,24 @@
 {
   "source_repository": "NucleoidAI/Nucleoid",
   "source_url": "https://github.com/NucleoidAI/Nucleoid",
-  "source_version": "eec1764a",
+  "source_version": "0272daa9",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-16T14:45:52.249Z",
+  "timestamp": "2026-12-16T16:08:48.963Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-nucleoidai-nucleoid",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `eec1764a`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-16T14:45:52.249Z`  
+> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `0272daa9`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-16T16:08:48.963Z`  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), C (Market & Business Intelligence), B (Product Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 52%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), F (Design Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence), M (Feedback & Evolution Intelligence), C (Market & Business Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 55%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from NucleoidAI/Nucleoid:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-16T14:45:49.944Z  
+> **Harvest Timestamp**: 2026-12-16T16:08:47.612Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1747,168 +1747,10 @@ export { document } from "./dataset";
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `eec1764a` (2026-12-16)
-**Commit Message**: Draft NUC 216 Interactive Sessions After Runs
+### Incident Patch 1: `0272daa9` (2026-12-16)
+**Commit Message**: Add standard input program execution
 
-Category: Runtime features, drawn uniformly at random for a continuous
-/nuc-proposal cycle: index 1 of the five eligible categories in NUC 1's
-registry, p = 1/5, no redraw, on 16-Dec-2026. No stale Draft was found
-first: NUC 214, another session's, was allocated at 12:11 UTC today. No
-NUC proposes an interactive session after a run; NUC 203 and NUC 205
-both set it aside as another proposal. No accepted test pins -i or
---interactive.
-
-Runtime applicability: new_feature. No accepted option opens the
-interactive session after running a program: the accepted binary
-rejects -i and --interactive with a usage error and exit status 2, and
-a file run exits after printing its result. The change adds no syntax,
-so the token comparison is skipped, as NUC 1's matrix requires for a
-brand-new Runtime features proposal in a continuous cycle.
-
-Requested change: the command-line option -i, also --interactive.
-- nucleoid -i FILE runs its sources (files, --stdin, -e texts) exactly
-  as without -i, printing the same output, then opens the interactive
-  session (the line REPL, or the workspace on a terminal unless --plain)
-  on the same runtime, so the prog
-
-**File**: `docs/nuc-0000.md` (modified, +2/-0)
-```diff
-@@ -136,6 +136,7 @@ Created: 31-Jul-2026
- | [194](nuc-0194.md) | Command-Line Syntax Check | Accepted |
- | [203](nuc-0203.md) | Multi-File Runs | Accepted |
- | [215](nuc-0215.md) | Standard Input Programs | Accepted |
-+| [216](nuc-0216.md) | Interactive Sessions After Runs | Draft |
- 
- ### Utility enhancement
- 
-@@ -485,6 +486,7 @@ Created: 31-Jul-2026
- | [213](nuc-0213.md) | C# List Method Aliases | Standards Track | Language compatibility | Accepted |
- | [214](nuc-0214.md) | Kotlin List Method Aliases | Standards Track | Language compatibility | Draft |
- | [215](nuc-0215.md) | Standard Input Programs | Standards Track | Runtime features | Accepted |
-+| [216](nuc-0216.md) | Interactive Sessions After Runs | Standards Track | Runtime features | Draft |
- 
- ## Copyright
- 
-```
-
-**File**: `docs/nuc-0216.md` (added, +65/-0)
-```diff
-@@ -0,0 +1,65 @@
-+# NUC 216 -- Interactive Sessions After Runs
-+
-+```
-+NUC: 216
-+Title: Interactive Sessions After Runs
-+Author: Can Mingir <canmingir@gmail.com>
-+Status: Draft
-+Type: Standards Track
-+Category: Runtime features
-+Created: 16-Dec-2026
-+```
-+
-+## Abstract
-+
-+- Add the command-line option `-i`, also spelled `--interactive`:
-+  `nucleoid -i FILE` runs its sources exactly as `nucleoid FILE` does,
-+  printing the same output, and then opens the interactive session on the
-+  same runtime instead of exiting. That is the line REPL, or the full-screen
-+  workspace on a terminal unless `--plain` is given. The program's
-+  declarations, classes, instances and rules are there to query and extend,
-+  as `python -i script.py` leaves a script's names in its REPL.
-+  - Every source counts: files ([NUC 203](nuc-0203.md)), inline programs
-+    ([NUC 205](nuc-0205.md)) and standard input
-+    ([NUC 215](nuc-0215.md)). The proposal fixes what follows a run that
-+    fails, how `-i` combines with `--check` and `--stdin`, and the exit
-+    status.
-+- No syntax, keyword, built-in or error type of the language changes.
-+  Without `-i` the command line behaves as before. With no source, `-i`
-+  opens the session exactly as the bare command does.
-+
-+## Motivation
-+
-+- A model kept in a file is explored interactively: load it, then ask
-+  questions, add instances and watch rules react. Today the session starts
-+  empty, and a file run prints one result and exits, so exploring a model
-+  means pasting its text into the REPL statement by statement.
-+- Entering interactive mode after running a program is the convention of
-+  interpreters, such as `python -i`, `irb -r FILE`, `ghci FILE` and
-+  `node -i -e`. [NUC 203](nuc-0203.md) and [NUC 205](nuc-0205.md) both
-+  set it aside as another proposal.
-+- `-i` and `--interactive` are usage errors at the accepted revision, so
-+  giving them a meaning changes no accepted output.
-+
-+## Rationale
-+
-+- Pending: the proposer completes this section.
-+
-+## Specification
-+
-+- Pending: the proposer completes this section.
-+
-+## Errors
-+
-+- Pending: the proposer completes this section.
-+
-+## Reference Implementation
-+
-+- Pending: the proposer completes this section.
-+
-+## Copyright
-+
-+Copyright 2020 Nucleoid
-+
-+This document is licensed under the Apache License, Version 2.0. See
-+[LICENSE](../LICENSE) for the full text.
-```
-
----
-
-### Incident Patch 2: `77c2cfe9` (2026-12-16)
-**Commit Message**: NUC 215 Standard Input Programs
-
-Accepted under the automatic acceptance rule, in a continuous
-/nuc-proposal cycle: every hard criterion passes, every policy check
-passes, and the independent evaluation's overall decision is Accepted.
-Neither ARC- nor user-requested.
-
-The binary gains the visible flag --stdin: nucleoid --stdin reads
-standard input to its end as one program and runs it exactly as a file
-holding the same bytes, with the same output, --json/--graph, exit
-status, diagnostics, --max-steps and --now; --check --stdin checks its
-syntax. Sources run as files, then standard input, then -e texts, and
-standard input is named --stdin in multi-source diagnostics. Without the
-flag nothing changes: a pipe without a file still opens the line REPL
-and - still names a file. The library and grammar are unchanged.
-
-Category: Runtime features (uniform draw). Runtime applicability:
-new_feature, verified independently: the accepted binary rejects
---stdin with exit status 2 and no library API reads standard input.
-
-Hard criteria (frozen candidate, diff sha256 92b2a3b8..., unchanged
-before and after evaluation; integrated unchanged, main had not moved):
-- No compile errors: cargo fmt --chec
-
-**File**: `README.md` (modified, +11/-0)
-```diff
-@@ -143,6 +143,17 @@ model kept in a file. With several sources, inline texts are named `-e 1`,
- `-e 2` and so on in errors, an inline text alone opens no REPL, and
- `--check -e CODE` checks it without running; see [NUC 205](docs/nuc-0205.md).
- 
-+`generate | nucleoid --stdin` runs the program piped to it, as `python -` and
-+`node -` do: standard input is read to its end and run exactly as
-+`nucleoid FILE` runs a file holding the same text, with one result and the
-+same `--json` and `--graph` output, errors and exit status, and
-+`--check --stdin` checks it without running it. Standard input runs after any
-+files and before any `-e` texts, so
-+`generate | nucleoid model.nuc --stdin -e 'r.area'` runs a generated program
-+against a model kept in a file; with several sources its errors are named
-+`--stdin`. Without the flag a pipe still feeds the line REPL and `-` is still
-+a file name; see [NUC 215](docs/nuc-0215.md).
-+
- ### C-style comments
- 
- Hash (`#`) line comments, `//` line comments and non-nesting `/* ... */`
-```
+Add --stdin support for runs and syntax checks, ordered between files and inline programs. Accept NUC 215 and draft NUC 216 for interactive sessions after runs.
 
 **File**: `docs/README.md` (modified, +26/-2)
 ```diff
@@ -1953,23 +1795,25 @@ before and after evaluation; integrated unchanged, main had not moved):
 +  the order, names and exit statuses.
 ```
 
-**File**: `docs/nuc-0000.md` (modified, +2/-2)
+**File**: `docs/nuc-0000.md` (modified, +4/-2)
 ```diff
-@@ -135,7 +135,7 @@ Created: 31-Jul-2026
+@@ -135,7 +135,8 @@ Created: 31-Jul-2026
  | [191](nuc-0191.md) | Fixed Runtime Clock | Accepted |
  | [194](nuc-0194.md) | Command-Line Syntax Check | Accepted |
  | [203](nuc-0203.md) | Multi-File Runs | Accepted |
 -| [215](nuc-0215.md) | Standard Input Programs | Draft |
 +| [215](nuc-0215.md) | Standard Input Programs | Accepted |
++| [216](nuc-0216.md) | Interactive Sessions After Runs | Draft |
  
  ### Utility enhancement
  
-@@ -484,7 +484,7 @@ Created: 31-Jul-2026
+@@ -484,7 +485,8 @@ Created: 31-Jul-2026
  | [212](nuc-0212.md) | C# LINQ Query Method Aliases | Standards Track | Language compatibility | Accepted |
  | [213](nuc-0213.md) | C# List Method Aliases | Standards Track | Language compatibility | Accepted |
  | [214](nuc-0214.md) | Kotlin List Method Aliases | Standards Track | Language compatibility | Draft |
 -| [215](nuc-0215.md) | Standard Input Programs | Standards Track | Runtime features | Draft |
 +| [215](nuc-0215.md) | Standard Input Programs | Standards Track | Runtime features | Accepted |
++| [216](nuc-0216.md) | Interactive Sessions After Runs | Standards Track | Runtime features | Draft |
  
  ## Copyright
  
@@ -2068,6 +1912,76 @@ before and after evaluation; integrated unchanged, main had not moved):
 +  - A lone source stays unprefixed, so `nucleoid --stdin` prints exactly
 +    what `nucleoid FILE` prints.
 +- **Loaded in turn.** Every source is read and compiled, in order, bef
+```
+
+**File**: `docs/nuc-0216.md` (added, +65/-0)
+```diff
+@@ -0,0 +1,65 @@
++# NUC 216 -- Interactive Sessions After Runs
++
++```
++NUC: 216
++Title: Interactive Sessions After Runs
++Author: Can Mingir <canmingir@gmail.com>
++Status: Draft
++Type: Standards Track
++Category: Runtime features
++Created: 16-Dec-2026
++```
++
++## Abstract
++
++- Add the command-line option `-i`, also spelled `--interactive`:
++  `nucleoid -i FILE` runs its sources exactly as `nucleoid FILE` does,
++  printing the same output, and then opens the interactive session on the
++  same runtime instead of exiting. That is the line REPL, or the full-screen
++  workspace on a terminal unless `--plain` is given. The program's
++  declarations, classes, instances and rules are there to query and extend,
++  as `python -i script.py` leaves a script's names in its REPL.
++  - Every source counts: files ([NUC 203](nuc-0203.md)), inline programs
++    ([NUC 205](nuc-0205.md)) and standard input
++    ([NUC 215](nuc-0215.md)). The proposal fixes what follows a run that
++    fails, how `-i` combines with `--check` and `--stdin`, and the exit
++    status.
++- No syntax, keyword, built-in or error type of the language changes.
++  Without `-i` the command line behaves as before. With no source, `-i`
++  opens the session exactly as the bare command does.
++
++## Motivation
++
++- A model kept in a file is explored interactively: load it, then ask
++  questions, add instances and watch rules react. Today the session starts
++  empty, and a file run prints one result and exits, so exploring a model
++  means pasting its text into the REPL statement by statement.
++- Entering interactive mode after running a program is the convention of
++  interpreters, such as `python -i`, `irb -r FILE`, `ghci FILE` and
++  `node -i -e`. [NUC 203](nuc-0203.md) and [NUC 205](nuc-0205.md) both
++  set it aside as another proposal.
++- `-i` and `--interactive` are usage errors at the accepted revision, so
++  giving them a meaning changes no accepted output.
++
++## Rationale
++
++- Pending: the proposer completes this section.
++
++## Specification
++
++- Pending: the proposer completes this section.
++
++## Errors
++
++- Pending: the proposer completes this section.
++
++## Reference Implementation
++
++- Pending: the proposer completes this section.
++
++## Copyright
++
++Copyright 2020 Nucleoid
++
++This document is licensed under the Apache License, Version 2.0. See
++[LICENSE](../LICENSE) for the full text.
 ```
 
 **File**: `nucleoid.spec.md` (modified, +75/-2)
@@ -2364,6 +2278,141 @@ before and after evaluation; integrated unchanged, main had not moved):
 +            "TypeError: Step limit exceeded (line 4, column 1)\n",
 ```
 
+---
+
+### Incident Patch 2: `6e967288` (2026-12-16)
+**Commit Message**: Split feature docs from README
+
+Move the language feature catalog and runnable examples into FEATURES.md, keep README focused on the introduction, and update document generation, tests, and proposal guidance to include the new feature document.
+
+**File**: `.claude/rules/documents.instructions.md` (modified, +1/-1)
+```diff
+@@ -16,6 +16,6 @@ Grammars are written in W3C EBNF, the notation of the XML 1.0 specification, nev
+ 
+ `dataset/nucleoid.synth.*.jsonl` are the canonical, self-contained fine-tuning records, maintained directly as JSONL. Do not regenerate them from Markdown or create Markdown source copies. Preserve their stable IDs, descriptions, programs, and expected results when updating them. Dataset metadata belongs in existing project documentation, not a duplicate dataset card or case corpus. ARC instruction examples are maintained separately in `arc/src/instruct_dataset/`.
+ 
+-The crate executes its normative documents rather than restating them: `tests/nucleoid.spec.rs` exports `dataset/nucleoid.spec.jsonl` as individually named tests that embed their own code and expected return, while `tests/docs.rs` runs `tests/reference.md` (the executable form of `docs/README.md`) and the ```nuc blocks in `README.md` and `docs/examples.md`. Synthesized use cases are not normative runtime tests. `tests/dataset.rs` checks the generated specification export against its source and validates the standalone synthesized JSONL records, failing on invalid records, duplicate Markdown sources, or non-JSONL entries in `dataset/`. Adding a case to a normative executable document adds a test; adding a synthesized case only updates the fine-tuning dataset.
++The crate executes its normative documents rather than restating them: `tests/nucleoid.spec.rs` exports `dataset/nucleoid.spec.jsonl` as individually named tests that embed their own code and expected return, while `tests/docs.rs` runs `tests/reference.md` (the executable form of `docs/README.md`) and the ```nuc blocks in `README.md`, `FEATURES.md` and `docs/examples.md`. `README.md` stays a short introduction to the language; the section and example of each new feature go to `FEATURES.md`. Synthesized use cases are not normative runtime tests. `tests/dataset.rs` checks the generated specification export against its source and validates the standalone synthesized JSONL records, failing on invalid records, duplicate Markdown sources, or non-JSONL entries in `dataset/`. Adding a case to a normative executable document adds a test; adding a synthesized case only updates the fine-tuning dataset.
+ 
+ A case whose assertions sit on a branch that is never taken proves nothing, so the suites also compare `Runtime::assertions_run()` against the number of `assert` calls in the source and fail when fewer ran.
+```
+
+**File**: `.claude/rules/rust-guidelines.instructions.md` (modified, +1/-1)
+```diff
+@@ -205,7 +205,7 @@ change by every agent: features, fixes, refactors, NUC candidates and the
+ 
+ - Rust source gains no comments: no `//` narration and no new rustdoc. Names,
+   types, named constants and tests carry the intent, and behavior is
+-  documented in `nucleoid.spec.md`, `docs/`, `README.md` and
++  documented in `nucleoid.spec.md`, `docs/`, `FEATURES.md`, `README.md` and
+   `CONTRIBUTING.md`. `Cargo.toml` keeps its note on why each dependency was
+   chosen.
+ - Existing comments and rustdoc stay, including the crate documentation in
+```
+
+**File**: `.claude/skills/nuc-evaluate/SKILL.md` (modified, +1/-1)
+```diff
+@@ -77,7 +77,7 @@ when optional shorter forms or runtime features are added. A compatibility
+ failure rejects the proposal regardless of token savings or a passing gate.
+ 
+ The checked corpus is `nucleoid.spec.md`, `tests/reference.md`, and the
+-`nuc` blocks in `README.md` and `docs/examples.md`. Generated Rust and
++`nuc` blocks in `README.md`, `FEATURES.md` and `docs/examples.md`. Generated Rust and
+ synthesized training records are not scored.
+ 
+ ## Assess advisory usefulness (optional)
+```
+
+**File**: `.claude/skills/nuc-proposal/SKILL.md` (modified, +4/-2)
+```diff
+@@ -416,8 +416,10 @@ combine pending proposals.
+ 
+ Implement the candidate change where needed,
+ then rewrite applicable cases in `nucleoid.spec.md`, `tests/reference.md`, and
+-the `nuc` blocks in `README.md`
+-and `docs/examples.md`. Preserve case identities, assertion order and canonical
++the `nuc` blocks in `README.md`, `FEATURES.md`
++and `docs/examples.md`. Add a new feature's section and example to
++`FEATURES.md`, not to `README.md`, which stays a short introduction to the
++language. Preserve case identities, assertion order and canonical
+ assertions, expected returns, and executed assertion coverage. Do not remove
+ cases, weaken assertions, replace them with tautologies, or bypass branches.
+ A process-only proposal needs no artificial code or case rewrite.
+```
+
+**File**: `CONTRIBUTING.md` (modified, +3/-1)
+```diff
+@@ -39,6 +39,8 @@ which digests them for the crate and records its deliberate divergences.
+ | `dataset/` | JSONL files only; no Markdown mirrors or local dataset card |
+ | `docs/` | the language reference, as NUC documents in the style of a PEP |
+ | `docs/README.md` | prose reference; `tests/reference.md` is its executable form |
++| `README.md` | short introduction to the language; its `nuc` blocks run as tests |
++| `FEATURES.md` | one section per language feature, with examples that run as tests; new features go here, not in `README.md` |
+ | `src/` | the runtime |
+ | `tests/` | executable specification, documentation, dataset, and runtime checks |
+ | `.claude/` | agent instruction index (`CLAUDE.md`), instruction files (`rules/`), custom agents (`agents/`), and skills (`skills/`) shared by Claude Code and GitHub Copilot |
+@@ -215,7 +217,7 @@ a successful skip. Missing comparisons still fail a required token gate;
+ missing artifacts do not establish that a feature is uncomparable.
+ 
+ When required, the gate measures each case from the specification and executable
+-reference, README, and examples. It uses Nucleoid lexer tokens, including
++reference, README, features, and examples. It uses Nucleoid lexer tokens, including
+ `Newline`, `Indent`, and `Dedent`, excluding `Eof`; it does not measure LLM
+ tokens, generated Rust, or synthesized training records. Each paired case must
+ use the same or fewer tokens for the gate to pass. Any increase fails it,
+```
+
+**File**: `build.rs` (modified, +5/-0)
+```diff
+@@ -48,6 +48,11 @@ const DOCUMENTS: &[Document] = &[
+         path: "README.md",
+         format: Format::Snippets,
+     },
++    Document {
++        module: "features",
++        path: "FEATURES.md",
++        format: Format::Snippets,
++    },
+     Document {
+         module: "examples",
+         path: "docs/examples.md",
+```
+
+**File**: `tests/all_distinct_quantifiers.rs` (modified, +2/-2)
+```diff
+@@ -119,7 +119,7 @@ fn documents() -> [(&'static str, Vec<common::Case>); 4] {
+         ("reference", common::cases(include_str!("reference.md"))),
+         (
+             "readme",
+-            common::snippets(include_str!("../README.md"), "README.md"),
++            common::snippets(include_str!("../FEATURES.md"), "FEATURES.md"),
+         ),
+         (
+             "examples",
+@@ -838,7 +838,7 @@ fn the_language_reference_shows_the_reference_case_verbatim() {
+         .find("\n(all name in collection: condition) ")
+         .unwrap();
+     assert!(paired < summary && summary < every && every < grouped);
+-    assert!(include_str!("../README.md").contains("[NUC 204](docs/nuc-0204.md)"));
++    assert!(include_str!("../FEATURES.md").contains("[NUC 204](docs/nuc-0204.md)"));
+     assert!(include_str!("../docs/examples.md").contains("[NUC 204](nuc-0204.md)"));
+     let specification = include_str!("../nucleoid.spec.md").replace("\r\n", "\n");
+     let groups = specification
+```
+
+**File**: `tests/any_all_class_references.rs` (modified, +1/-1)
+```diff
+@@ -356,7 +356,7 @@ fn graph_of(runtime: &Runtime) -> Vec<(String, String, Vec<String>)> {
+ fn appended_document_cases_run_every_assertion() {
+     let spec = common::cases(include_str!("../nucleoid.spec.md"));
+     let reference = common::cases(include_str!("reference.md"));
+-    let readme = common::snippets(include_str!("../README.md"), "README.md");
++    let readme = common::snippets(include_str!("../FEATURES.md"), "FEATURES.md");
+     let examples = common::snippets(include_str!("../docs/examples.md"), "docs/examples.md");
+     let appended = SPEC_TITLES.iter().map(|title| (&spec, *title)).chain([
+         (&reference, REFERENCE_TITLE),
+```
+
 #### Recent Merged Pull Requests:
 - **PR #72** (closed): Bump the npm_and_yarn group with 2 updates (@dependabot[bot])
 - **PR #70** (2025-01-09): Variable Value in Python (@canmingir)
@@ -2390,32 +2439,52 @@ before and after evaluation; integrated unchanged, main had not moved):
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Draft NUC 216 Interactive Sessions After Runs
+## X. Add standard input program execution
 
 **RULE**:
-When implementing operations in `docs/nuc-0000.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `eec1764a`: Draft NUC 216 Interactive Sessions After Runs. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `0272daa9`: Add standard input program execution. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/nuc-0000.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/README.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-| [216](nuc-0216.md) | Interactive Sessions After Runs | Draft |
-| [216](nuc-0216.md) | Interactive Sessions After Runs | Standards Track | Runtime features | Draft |
+  effect, `--check` without a file, `-e` or `--stdin` is a usage error with
+  exit status 2, and runs without `--check` are unchanged. The
+
+## Standard input programs
+
+- [NUC 215](nuc-0215.md) lets a script or an agent pipe a program in, as
+  `python -` and `node -` read one: `generate | nucleoid --stdin` reads
+  standard input to its end and runs it exactly as `nucleoid FILE` runs a
+  file that holds the same text, with the same result, `--json` and
+  `--graph` output, errors and exit status, under `--max-steps` and `--now`.
+- Standard input is decoded as a file is, as UTF-8 and otherwise unchanged,
+  and empty input is an empty program. Input that cannot be read or is not
+  UTF-8 fails as an unreadable file does, with
+  `nucleoid: cannot read --stdin: <reason>` and exit status 1.
+- Standard input is one more source of a
+  [multi-file run](#multi-file-runs): it runs after every file and before
+  every [inline text](#inline-program-arguments), wherever `--stdin`
+  stands, so `generate | nucleoid model.nuc --stdin -e 'r.area'` loads a
+  model, runs the generated program and asks its question. With several
+  sources, its errors and failed assertions are named `--stdin`.
+- `nucleoid -
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+  effect, `--check` without a file is a usage error with exit status 2, and
+  runs without `--check` are unchanged. The
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `eec1764a` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `0272daa9` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

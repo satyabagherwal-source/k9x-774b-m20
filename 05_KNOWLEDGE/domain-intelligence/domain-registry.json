@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-16T15:52:40.937Z",
+  "last_updated": "2026-12-16T16:08:56.816Z",
   "total_records": 4220,
   "domains": {
     "A": {
@@ -17983,8 +17983,8 @@
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "72712c8b3feb327904e0bf6f9469bee89550443fec644f30eafcb22568ae1447",
-      "created_at": "2026-12-16T14:45:52.646Z"
+      "content_hash": "51663a6b1c1f7f178959e34807ba83d285743d30f3a4032e875834984383d19f",
+      "created_at": "2026-12-16T16:08:49.286Z"
     },
     "DOM-D-C603EFBB": {
       "record_id": "DOM-D-C603EFBB",
@@ -32179,8 +32179,8 @@
       "title": "Architecture Intelligence: Orange-OpenSource/hurl Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-orange-opensource-hurl-architecture-intelligence-orange-opensource-hurl-core-inv.md",
       "repository": "Orange-OpenSource/hurl",
-      "content_hash": "0b93ceac1bc6968bbe010390e09be4b7744d907e2bf3a4fd9180a3f9619f592e",
-      "created_at": "2026-12-15T01:12:43.434Z"
+      "content_hash": "a46f6916a5b4345a96f4a24704778b11dde39920a5be1ee28c814716fcdcf92a",
+      "created_at": "2026-12-16T16:08:35.235Z"
     },
     "domain_intelligence-quality-verification-intelligence-etcd-io-etcd-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-etcd-io-etcd-core-invariants",
@@ -32197,8 +32197,8 @@
       "title": "Architecture Intelligence: orange-opensource-hurl-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-orange-opensource-hurl-learnings-architecture-intelligence-orange-opensource-hur.md",
       "repository": "orange-opensource-hurl-learnings",
-      "content_hash": "2f6c8372eeb138999381fb4dda21aca752a99d5b13ba656b04d35568578e86a7",
-      "created_at": "2026-12-15T01:12:55.475Z"
+      "content_hash": "8cfd5feee8bcb9ba76e91169ff01a2e74a4545c16324a19c17999925c916c2af",
+      "created_at": "2026-12-16T16:08:54.297Z"
     },
     "domain_intelligence-quality-verification-intelligence-etcd-io-etcd-learnings-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-etcd-io-etcd-learnings-core-invariants",
@@ -33298,8 +33298,8 @@
       "title": "Technical Construction Intelligence: zulip/zulip Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zulip-zulip-technical-construction-intelligence-zulip-zulip-core-invariants.md",
       "repository": "zulip/zulip",
-      "content_hash": "953b96f70b61649e0f7c8c53fffd9e1d56bdcd669064e1743400201af530d94c",
-      "created_at": "2026-12-11T15:49:23.012Z"
+      "content_hash": "86e17a625107a95540a6a02d59f78b141dfac9ef9af08a6877e3290909ef9f22",
+      "created_at": "2026-12-16T16:08:40.682Z"
     },
     "domain_intelligence-content-information-intelligence-hmbown-codewhale-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-hmbown-codewhale-learnings-core-invariants",
@@ -33316,8 +33316,8 @@
       "title": "Technical Construction Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zulip-zulip-learnings-technical-construction-intelligence-zulip-zulip-learnings-.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "cb15c67af92e19d90fb193671991867d4744a6b885d483927e5a008d75d631f0",
-      "created_at": "2026-12-13T09:34:43.115Z"
+      "content_hash": "42f83bb042bb633acb3a14ba6b05bb2caa4271208b9d6d2bf1e6011b20bf8f42",
+      "created_at": "2026-12-16T16:08:56.816Z"
     },
     "domain_intelligence-product-intelligence-software-mansion-argent-core-invariants": {
       "record_id": "domain_intelligence-product-intelligence-software-mansion-argent-core-invariants",
@@ -46316,8 +46316,8 @@
       "title": "Research & Knowledge Intelligence: openbmb/MiniCPM-OCR-1.0 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-openbmb-minicpm-ocr-1-0-research-knowledge-intelligence-openbmb-minicpm-ocr-1.md",
       "repository": "openbmb/MiniCPM-OCR-1.0",
-      "content_hash": "6b08986102706ef01b872f2ab253bf6bba98f2eaf04750d96218aa289474fa48",
-      "created_at": "2026-12-08T12:31:40.992Z"
+      "content_hash": "65356e6974d32f119fa9f24f6eb7895b07c04d5b70e6b6d8fec36c3fad664092",
+      "created_at": "2026-12-16T16:08:32.329Z"
     },
     "DOM-D-776ABDA3": {
       "record_id": "DOM-D-776ABDA3",
@@ -46367,8 +46367,8 @@
       "title": "Research & Knowledge Intelligence: hf-openbmb-minicpm-ocr-1.0-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-openbmb-minicpm-ocr-1-0-learnings-research-knowledge-intelligence-hf-openbmb-.md",
       "repository": "hf-openbmb-minicpm-ocr-1.0-learnings",
-      "content_hash": "fbc465aa6192c9f2ef60e1cfe2b2f5dd02373bbfa3d0a78f8205f626436a4c08",
-      "created_at": "2026-12-08T12:32:04.537Z"
+      "content_hash": "642261d6146d5f88316dba82424826486a74f3c1dc67ab53303f100c7fc2f6f6",
+      "created_at": "2026-12-16T16:08:55.269Z"
     },
     "domain_intelligence-architecture-intelligence-authzed-spicedb-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-authzed-spicedb-core-invariants",

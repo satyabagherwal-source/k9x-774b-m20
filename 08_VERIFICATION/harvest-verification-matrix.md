@@ -19455,3 +19455,7 @@
 | `CYCLE-20261216-6V25` | `2026-12-16T15:52:23.741Z` | `prithivMLmods/Gender-Classifier-Mini` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-prithivmlmods-gender-classifier-mini-learnings.md` | Yes (`5ba9121b...`) |
 | `CYCLE-20261216-7093` | `2026-12-16T15:52:30.471Z` | `maotoumao/MusicFree` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14439` | Yes (`7ad77cba...`) |
 | `CYCLE-20261216-72UJ` | `2026-12-16T15:52:33.835Z` | `gardener/gardener` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14440` | Yes (`4b865e8e...`) |
+| `CYCLE-20261216-RM4M` | `2026-12-16T16:08:31.942Z` | `openbmb/MiniCPM-OCR-1.0` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-openbmb-minicpm-ocr-1.0-learnings.md` | Yes (`6777df99...`) |
+| `CYCLE-20261216-RO48` | `2026-12-16T16:08:34.520Z` | `Orange-OpenSource/hurl` | Commit diff / Patch analysis | `VERIFIED` | `Rule 7098` | Yes (`74b8b22f...`) |
+| `CYCLE-20261216-RSC2` | `2026-12-16T16:08:39.986Z` | `zulip/zulip` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14441` | Yes (`1dbebd74...`) |
+| `CYCLE-20261216-RYW5` | `2026-12-16T16:08:48.485Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md` | Yes (`ec76fc32...`) |
