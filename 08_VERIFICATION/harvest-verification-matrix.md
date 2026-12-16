@@ -19443,3 +19443,8 @@
 | `CYCLE-20261216-SWQS` | `2026-12-16T14:45:33.508Z` | `ccore/Qwen3.5-4B-3D-Coder` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-ccore-qwen3.5-4b-3d-coder-learnings.md` | Yes (`4ad34603...`) |
 | `CYCLE-20261216-T4C3` | `2026-12-16T14:45:43.347Z` | `NervJS/taro` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14430` | Yes (`017ca60c...`) |
 | `CYCLE-20261216-TAVI` | `2026-12-16T14:45:51.822Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14431` | Yes (`96264643...`) |
+| `CYCLE-20261216-S5SY` | `2026-12-16T15:12:58.210Z` | `LiquidAI/LFM3-1.7B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-liquidai-lfm3-1.7b-learnings.md` | Yes (`040ab45d...`) |
+| `CYCLE-20261216-S8DU` | `2026-12-16T15:13:01.554Z` | `ratatui/ratatui` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14432` | Yes (`3876c289...`) |
+| `CYCLE-20261216-SE3H` | `2026-12-16T15:13:08.957Z` | `projectcontour/contour` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14433` | Yes (`f67152bd...`) |
+| `CYCLE-20261216-SFG1` | `2026-12-16T15:13:10.705Z` | `RustCrypto/hashes` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14434` | Yes (`53fa8448...`) |
+| `CYCLE-20261216-SIG9` | `2026-12-16T15:13:14.601Z` | `ytsaurus/ytsaurus` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14435` | Yes (`b814963b...`) |

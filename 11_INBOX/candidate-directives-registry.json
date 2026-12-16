@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-16T14:46:00.332Z",
+  "last_updated": "2026-12-16T15:13:24.318Z",
   "directives": [
     {
       "id": "CD-001",
@@ -156644,6 +156644,70 @@
       "source_repo": "nucleoidai-nucleoid",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-84EC3F-draft-nuc-216-interactive-sessions-after.md",
+      "staged_date": "2026-12-16"
+    },
+    {
+      "id": "CD-S8O0",
+      "directive_title": "prevent u16 overflow panics with very large inputs",
+      "source_repo": "ratatui/ratatui",
+      "source_commit": "7a6bfb1a",
+      "staged_file": "11_INBOX/candidate-directives/CD-S8O0-prevent-u16-overflow-panics-with-very-large-inputs.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-16",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-SPY5",
+      "directive_title": "apis/projectcontour/v1: add panicThreshold to HTTPProxy health checks",
+      "source_repo": "projectcontour-contour-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-SPY5-apis-projectcontour-v1-add-panicthreshold-to-httpproxy-health-checks.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-16",
+      "domain_letter": "I"
+    },
+    {
+      "id": "CD-SFPQ",
+      "directive_title": "fix incorrect and missing changelog PR references",
+      "source_repo": "RustCrypto/hashes",
+      "source_commit": "d81f576a",
+      "staged_file": "11_INBOX/candidate-directives/CD-SFPQ-fix-incorrect-and-missing-changelog-pr-references.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-16",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-SIQ5",
+      "directive_title": "Allow PutBlocks to fill gaps above the location memory limit",
+      "source_repo": "ytsaurus/ytsaurus",
+      "source_commit": "16f7fffb",
+      "staged_file": "11_INBOX/candidate-directives/CD-SIQ5-allow-putblocks-to-fill-gaps-above-the-location-memory-limit.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-16",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-SNF7",
+      "directive_title": "barchart): prevent u16 overflow panics with very large inputs",
+      "source_repo": "ratatui-ratatui-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-SNF7-barchart-prevent-u16-overflow-panics-with-very-large-inputs.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-16",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-66C57E",
+      "directive_title": "apis/projectcontour/v1: add panicThreshold to HTTPProxy health checks",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "projectcontour-contour",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-66C57E-apis-projectcontour-v1-add-panicthreshol.md",
       "staged_date": "2026-12-16"
     }
   ]

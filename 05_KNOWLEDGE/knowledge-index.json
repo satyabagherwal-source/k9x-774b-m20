@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-16T14:46:01.143Z",
+  "last_updated": "2026-12-16T15:13:24.914Z",
   "total_verified_learnings": 9333,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 36749,
+  "total_items": 36758,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -247633,8 +247633,8 @@
       "slug": "ytsaurus-ytsaurus",
       "platform": "github",
       "source_url": "https://github.com/ytsaurus/ytsaurus",
-      "source_version": "84680996",
-      "content_hash": "c763d1927c5ca71506c5c3592762cf042888cc7f82b274477ff76240c6c9bc74",
+      "source_version": "16f7fffb",
+      "content_hash": "b814963b4d34efb22173f41c89b6d5cb2d83b7e6fc37d394ae1264079eb1256e",
       "dossier_path": "07_PROJECT_LEARNING/ytsaurus-ytsaurus-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/ytsaurus-ytsaurus-learnings.md",
       "promoted_rules": [
@@ -247772,6 +247772,11 @@
           "number": 14125,
           "title": "YQL-21692 prebuilt purecalc",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14435,
+          "title": "Allow PutBlocks to fill gaps above the location memory limit",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -247779,7 +247784,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-15T07:10:20.167Z",
+      "verified_at": "2026-12-16T15:13:14.231Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -247833,10 +247838,10 @@
       "relative_path": "08_VERIFICATION/ytsaurus-ytsaurus-verification-protocol-empirical-defect-shield-for-ytsaurus-yts.md",
       "title": "Verification Protocol: Empirical Defect Shield for ytsaurus/ytsaurus",
       "repository": "ytsaurus/ytsaurus",
-      "source_version": "84680996",
-      "content_hash": "845b3d8aadfc974de855df8814939a8d71de3205e8177e930c6b7e450f56f3cc",
+      "source_version": "16f7fffb",
+      "content_hash": "9c7ccc865028480ea93582ae02e71ff45fd014ec9d1c7f0c20caf3a87e1faa7e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T07:10:21.525Z"
+      "persisted_at": "2026-12-16T15:13:15.619Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-autotrust-gev-26b-decide-nvfp4-learnings-core": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-autotrust-gev-26b-decide-nvfp4-learnings-core",
@@ -271020,10 +271025,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-ytsaurus-ytsaurus-technical-construction-intelligence-ytsaurus-ytsaurus-core-inv.md",
       "title": "Technical Construction Intelligence: ytsaurus/ytsaurus Core Invariants",
       "repository": "ytsaurus/ytsaurus",
-      "source_version": "6902318e",
-      "content_hash": "17127bac9bb1c5d2bfa7cbbe65cfae398b51a153e80db6085e489daf6876320d",
+      "source_version": "16f7fffb",
+      "content_hash": "fce59e1e44e6b218fbdb7dcfe25645c098abedfa5a86893739a1267ca03288b5",
       "domain_letter": "H",
-      "persisted_at": "2026-12-14T03:00:53.498Z"
+      "persisted_at": "2026-12-16T15:13:15.270Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-baidu-ernie-5-5-flash-base-learnings-core-inv": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-baidu-ernie-5-5-flash-base-learnings-core-inv",
@@ -281987,8 +281992,8 @@
       "slug": "ratatui-ratatui",
       "platform": "github",
       "source_url": "https://github.com/ratatui/ratatui",
-      "source_version": "2fef8c34",
-      "content_hash": "6ab00c60655197107b41985ef0d24bf8a09c72dc5f722740aba68a3042dc69f8",
+      "source_version": "7a6bfb1a",
+      "content_hash": "3876c289d1ea68a1c55c1c3e8f0b75a6e7158a166e677f3c91765ce51d1adf25",
       "dossier_path": "07_PROJECT_LEARNING/ratatui-ratatui-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/ratatui-ratatui-learnings.md",
       "promoted_rules": [
@@ -282066,6 +282071,11 @@
           "number": 14076,
           "title": "build(deps): bump marocchino/sticky-pull-request-comment from 3.0.5 to 4.0.0",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14432,
+          "title": "prevent u16 overflow panics with very large inputs",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -282073,7 +282083,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-15T00:36:36.554Z",
+      "verified_at": "2026-12-16T15:13:01.187Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -282115,10 +282125,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-ratatui-ratatui-architecture-intelligence-ratatui-ratatui-core-invariants.md",
       "title": "Architecture Intelligence: ratatui/ratatui Core Invariants",
       "repository": "ratatui/ratatui",
-      "source_version": "2fef8c34",
-      "content_hash": "f7bfd410c42e4950834108910aae7088ea03c712e08c9ed63c38cb94cb502492",
+      "source_version": "7a6bfb1a",
+      "content_hash": "38ffc16d9ba566e428fc179b9fa8f17711e346ad59450a12e10b66cef9926ed4",
       "domain_letter": "G",
-      "persisted_at": "2026-12-15T00:36:37.962Z"
+      "persisted_at": "2026-12-16T15:13:02.253Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-ratatui-ratatui": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-ratatui-ratatui",
@@ -282127,10 +282137,10 @@
       "relative_path": "08_VERIFICATION/ratatui-ratatui-verification-protocol-empirical-defect-shield-for-ratatui-ratatu.md",
       "title": "Verification Protocol: Empirical Defect Shield for ratatui/ratatui",
       "repository": "ratatui/ratatui",
-      "source_version": "2fef8c34",
-      "content_hash": "7f933209a5867e695e78040e645d715bfac8786a734f7873e891483968bcbac2",
+      "source_version": "7a6bfb1a",
+      "content_hash": "d42f17c3aee64d4ee4ae33d5992f65d83718f226cd2b65b45c7fff51c5538587",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T00:36:38.450Z"
+      "persisted_at": "2026-12-16T15:13:02.616Z"
     },
     "rule-8825": {
       "learning_id": "rule-8825",
@@ -282204,9 +282214,9 @@
       "title": "Architecture Intelligence: ratatui-ratatui-learnings Core Invariants",
       "repository": "ratatui-ratatui-learnings",
       "source_version": "HEAD",
-      "content_hash": "ea35a7a09a340651052359186e21299124289033b76ee979f4f6eac76d222776",
+      "content_hash": "aac8a6ee7c5c31b6277ffe9585a5229ed5e5f279c04f971454c29eb0c71aea8e",
       "domain_letter": "G",
-      "persisted_at": "2026-12-15T00:37:02.681Z"
+      "persisted_at": "2026-12-16T15:13:21.376Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-ratatui-ratatui-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-ratatui-ratatui-learnings",
@@ -282216,9 +282226,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for ratatui-ratatui-learnings",
       "repository": "ratatui-ratatui-learnings",
       "source_version": "HEAD",
-      "content_hash": "55690c12eec65c0f664d9d43b34e93632d8449cb537082873b287622cb8bb91d",
+      "content_hash": "a62d714e8a8729f12a902fea46f80ebd4fe656f43641bbe9be1cdc122db40c47",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T00:37:03.058Z"
+      "persisted_at": "2026-12-16T15:13:21.666Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-prunaai-p-h3-image-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-prunaai-p-h3-image-learnings-core-invariants",
@@ -298776,7 +298786,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/LiquidAI/LFM3-1.7B",
       "source_version": "hf-liquidai-lfm3-1.7b",
-      "content_hash": "3e86aaf71265b13314e21a98cbcf20b149884fb180748c1753da232473dfc8af",
+      "content_hash": "040ab45d77010592defab8841fab487bbfe66628f46515829b60c7259aafead5",
       "dossier_path": "07_PROJECT_LEARNING/hf-liquidai-lfm3-1.7b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-liquidai-lfm3-1.7b-learnings.md",
       "promoted_rules": [],
@@ -298785,7 +298795,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-08T11:13:19.136Z",
+      "verified_at": "2026-12-16T15:12:57.852Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -298802,9 +298812,9 @@
       "title": "Research & Knowledge Intelligence: LiquidAI/LFM3-1.7B Core Invariants",
       "repository": "LiquidAI/LFM3-1.7B",
       "source_version": "hf-liquidai-lfm3-1.7b",
-      "content_hash": "56ccf1f41290be06df8b1c19f22378e455569af806fd599722e13a71b77cdcf0",
+      "content_hash": "9679d29ad7cba5dbaf8e11cbfa192f035ed9910e153b8ad82dcdb565954865ec",
       "domain_letter": "D",
-      "persisted_at": "2026-12-08T11:13:19.781Z"
+      "persisted_at": "2026-12-16T15:12:58.585Z"
     },
     "rule-9040": {
       "learning_id": "rule-9040",
@@ -298892,9 +298902,9 @@
       "title": "Research & Knowledge Intelligence: hf-liquidai-lfm3-1.7b-learnings Core Invariants",
       "repository": "hf-liquidai-lfm3-1.7b-learnings",
       "source_version": "HEAD",
-      "content_hash": "2bb62d38ff702067e8316d22c85f0876753e65065f3eefbeb81ab3884d569b36",
+      "content_hash": "6956445345f35c9aa8f0d02c6a2fe09a9719de20b452250fff39a1cc19b94a61",
       "domain_letter": "D",
-      "persisted_at": "2026-12-08T11:13:31.314Z"
+      "persisted_at": "2026-12-16T15:13:22.347Z"
     },
     "candidate_directive-kubeletproxy-match-allowed-node-proxy-subpaths-exactly": {
       "item_id": "candidate_directive-kubeletproxy-match-allowed-node-proxy-subpaths-exactly",
@@ -308311,8 +308321,8 @@
       "slug": "projectcontour-contour",
       "platform": "github",
       "source_url": "https://github.com/projectcontour/contour",
-      "source_version": "8cd8c20e",
-      "content_hash": "4e2c15fa1d45e84ebec9dcc0ba76b64ef68be62e967ad1779783b7a9e38588a3",
+      "source_version": "0b291e23",
+      "content_hash": "f67152bdb440c83e426b9a67c0bf74d4f5ea68942afbf87ca08671185edd5e5d",
       "dossier_path": "07_PROJECT_LEARNING/projectcontour-contour-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/projectcontour-contour-learnings.md",
       "promoted_rules": [
@@ -308350,6 +308360,11 @@
           "number": 14154,
           "title": "fix the tracing Collector example",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14433,
+          "title": "apis/projectcontour/v1: add panicThreshold to HTTPProxy health checks",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -308357,7 +308372,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-15T10:35:58.520Z",
+      "verified_at": "2026-12-16T15:13:08.521Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -308399,10 +308414,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-projectcontour-contour-content-information-intelligence-projectcontour-contour-c.md",
       "title": "Content & Information Intelligence: projectcontour/contour Core Invariants",
       "repository": "projectcontour/contour",
-      "source_version": "8cd8c20e",
-      "content_hash": "f7b03785693f7dc1a11514edb9f8f72545c82f8f6a27e0747b7eb95f67624c9e",
+      "source_version": "0b291e23",
+      "content_hash": "6a468be314d278cfdff60b581b7bb33b28cb28fa35a3774cd2468ff198648a1c",
       "domain_letter": "I",
-      "persisted_at": "2026-12-15T10:35:59.916Z"
+      "persisted_at": "2026-12-16T15:13:09.740Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-projectcontour-contour": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-projectcontour-contour",
@@ -308424,9 +308439,9 @@
       "title": "Content & Information Intelligence: projectcontour-contour-learnings Core Invariants",
       "repository": "projectcontour-contour-learnings",
       "source_version": "HEAD",
-      "content_hash": "6f4de33476779c87e41f127126aa8bfe746b246b68182efbb6778200d48ef0dc",
+      "content_hash": "d2c5530376b3da9f71efc12e21e6a4574b2af4c266f59045cc71a97f531949de",
       "domain_letter": "I",
-      "persisted_at": "2026-12-15T10:36:17.930Z"
+      "persisted_at": "2026-12-16T15:13:24.625Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-projectcontour-contour-learnin": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-projectcontour-contour-learnin",
@@ -308436,9 +308451,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for projectcontour-contour-learnings",
       "repository": "projectcontour-contour-learnings",
       "source_version": "HEAD",
-      "content_hash": "b4a7f488c64b0b6433853571f7e0af0849a5e7fc7d11248a6da10382227fadfa",
+      "content_hash": "359bcd52048768cbc1cc46fa5a8c9de5367e28c74e1d80f47346acf326f911d8",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T10:36:18.294Z"
+      "persisted_at": "2026-12-16T15:13:24.914Z"
     },
     "rule-9202": {
       "learning_id": "rule-9202",
@@ -311076,8 +311091,8 @@
       "slug": "rustcrypto-hashes",
       "platform": "github",
       "source_url": "https://github.com/RustCrypto/hashes",
-      "source_version": "1c67628b",
-      "content_hash": "35eb6c9f51e84e27aac3b57d0d91a61a5c5c039cb5d9aa2ff3d99c73e38c20fd",
+      "source_version": "d81f576a",
+      "content_hash": "53fa84480de992746b1b7209df95acb219a99aecd0918127a2202b988adcfa91",
       "dossier_path": "07_PROJECT_LEARNING/rustcrypto-hashes-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/rustcrypto-hashes-learnings.md",
       "promoted_rules": [
@@ -311140,6 +311155,11 @@
           "number": 13987,
           "title": "run fsb tests when whirlpool changes",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14434,
+          "title": "fix incorrect and missing changelog PR references",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -311147,7 +311167,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-14T20:21:09.499Z",
+      "verified_at": "2026-12-16T15:13:10.338Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -311189,10 +311209,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-rustcrypto-hashes-architecture-intelligence-rustcrypto-hashes-core-invariants.md",
       "title": "Architecture Intelligence: RustCrypto/hashes Core Invariants",
       "repository": "RustCrypto/hashes",
-      "source_version": "1c67628b",
-      "content_hash": "0e0f78f2b626067234acd5833809a123d8d1e18fdea2d3e9518bf67e10c08d17",
+      "source_version": "d81f576a",
+      "content_hash": "d8d7c155d96610b7e7baea694b78268ad0a7b9896a3bb19d9d220df2c7458f56",
       "domain_letter": "G",
-      "persisted_at": "2026-12-14T20:21:10.825Z"
+      "persisted_at": "2026-12-16T15:13:11.370Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-rustcrypto-hashes": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-rustcrypto-hashes",
@@ -311201,10 +311221,10 @@
       "relative_path": "08_VERIFICATION/rustcrypto-hashes-verification-protocol-empirical-defect-shield-for-rustcrypto-h.md",
       "title": "Verification Protocol: Empirical Defect Shield for RustCrypto/hashes",
       "repository": "RustCrypto/hashes",
-      "source_version": "1c67628b",
-      "content_hash": "34ed0b19e1879cfc9a37e1c93218f724321d4f5ad3dfc00b88fd120c7573e911",
+      "source_version": "d81f576a",
+      "content_hash": "e55bdab2dad4949997d5c052aae2b39ac8e21d8a055e11a87f96a9ecf0799807",
       "domain_letter": "K",
-      "persisted_at": "2026-12-14T20:21:11.210Z"
+      "persisted_at": "2026-12-16T15:13:11.757Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-o2sh-onefetch-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-o2sh-onefetch-learnings",
@@ -514647,6 +514667,122 @@
       "content_hash": "ac4f5545a6917f1f45d2f2f6890ef652d9eee16f705279ec618f61649b075bdd",
       "domain_letter": "H",
       "persisted_at": "2026-12-16T14:45:58.012Z"
+    },
+    "rule-14432": {
+      "learning_id": "rule-14432",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14432,
+      "title": "prevent u16 overflow panics with very large inputs",
+      "source_url": "https://github.com/ratatui/ratatui",
+      "source_version": "7a6bfb1a",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-16T15:13:01.187Z"
+    },
+    "candidate_directive-prevent-u16-overflow-panics-with-very-large-inputs": {
+      "item_id": "candidate_directive-prevent-u16-overflow-panics-with-very-large-inputs",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-S8O0-prevent-u16-overflow-panics-with-very-large-inputs.md",
+      "title": "prevent u16 overflow panics with very large inputs",
+      "repository": "ratatui/ratatui",
+      "source_version": "7a6bfb1a",
+      "content_hash": "3f81f29fae912fe90c53a3af35535a5faf91110d4415ac64dc31598afe752c2f",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-16T15:13:01.921Z"
+    },
+    "rule-14433": {
+      "learning_id": "rule-14433",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14433,
+      "title": "apis/projectcontour/v1: add panicThreshold to HTTPProxy health checks",
+      "source_url": "https://github.com/projectcontour/contour",
+      "source_version": "0b291e23",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-16T15:13:08.521Z"
+    },
+    "candidate_directive-apis-projectcontour-v1-add-panicthreshold-to-httpproxy-health-checks": {
+      "item_id": "candidate_directive-apis-projectcontour-v1-add-panicthreshold-to-httpproxy-health-checks",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-SPY5-apis-projectcontour-v1-add-panicthreshold-to-httpproxy-health-checks.md",
+      "title": "apis/projectcontour/v1: add panicThreshold to HTTPProxy health checks",
+      "repository": "projectcontour-contour-learnings",
+      "source_version": "HEAD",
+      "content_hash": "6b3f8df1a15da16c1c828d7e7fc83b0d23fe7d773e4e4063d002def5fef9592b",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-16T15:13:24.318Z"
+    },
+    "rule-14434": {
+      "learning_id": "rule-14434",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14434,
+      "title": "fix incorrect and missing changelog PR references",
+      "source_url": "https://github.com/RustCrypto/hashes",
+      "source_version": "d81f576a",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-16T15:13:10.338Z"
+    },
+    "candidate_directive-fix-incorrect-and-missing-changelog-pr-references": {
+      "item_id": "candidate_directive-fix-incorrect-and-missing-changelog-pr-references",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-SFPQ-fix-incorrect-and-missing-changelog-pr-references.md",
+      "title": "fix incorrect and missing changelog PR references",
+      "repository": "RustCrypto/hashes",
+      "source_version": "d81f576a",
+      "content_hash": "db752a3deb63cfc58dca9834e97e571ffac0df18ef4b14b4504a3b927d577733",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-16T15:13:11.055Z"
+    },
+    "rule-14435": {
+      "learning_id": "rule-14435",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14435,
+      "title": "Allow PutBlocks to fill gaps above the location memory limit",
+      "source_url": "https://github.com/ytsaurus/ytsaurus",
+      "source_version": "16f7fffb",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-16T15:13:14.231Z"
+    },
+    "candidate_directive-allow-putblocks-to-fill-gaps-above-the-location-memory-limit": {
+      "item_id": "candidate_directive-allow-putblocks-to-fill-gaps-above-the-location-memory-limit",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-SIQ5-allow-putblocks-to-fill-gaps-above-the-location-memory-limit.md",
+      "title": "Allow PutBlocks to fill gaps above the location memory limit",
+      "repository": "ytsaurus/ytsaurus",
+      "source_version": "16f7fffb",
+      "content_hash": "099540db502dfe2c6c0e6bc937f455a41152d25314624dbde51e8e48ddeb1d62",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-16T15:13:14.958Z"
+    },
+    "candidate_directive-barchart-prevent-u16-overflow-panics-with-very-large-inputs": {
+      "item_id": "candidate_directive-barchart-prevent-u16-overflow-panics-with-very-large-inputs",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-SNF7-barchart-prevent-u16-overflow-panics-with-very-large-inputs.md",
+      "title": "barchart): prevent u16 overflow panics with very large inputs",
+      "repository": "ratatui-ratatui-learnings",
+      "source_version": "HEAD",
+      "content_hash": "750214ff3c26ac2b1b248b7fd6cfa5d632eb8be612316715155c3a26f699a5e6",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-16T15:13:21.044Z"
     }
   },
   "ai-builder-brain": {

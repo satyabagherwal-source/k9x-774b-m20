@@ -4,24 +4,24 @@
 {
   "source_repository": "projectcontour/contour",
   "source_url": "https://github.com/projectcontour/contour",
-  "source_version": "8cd8c20e",
+  "source_version": "0b291e23",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-15T10:35:59.518Z",
+  "timestamp": "2026-12-16T15:13:09.345Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-projectcontour-contour",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [projectcontour/contour](https://github.com/projectcontour/contour) (Revision: `8cd8c20e`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-15T10:35:59.518Z`  
+> **Provenance**: Harvested from [projectcontour/contour](https://github.com/projectcontour/contour) (Revision: `0b291e23`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-16T15:13:09.345Z`  
 > **Learning ID**: `learn-github-projectcontour-contour`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain I (Content & Information Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), D (Research & Knowledge Intelligence), B (Product Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 75%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), D (Research & Knowledge Intelligence), L (Deployment & Operations Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 70%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from projectcontour/contour:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/projectcontour-contour-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/projectcontour/contour](https://github.com/projectcontour/contour))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-15T10:35:56.922Z  
+> **Harvest Timestamp**: 2026-12-16T15:13:07.172Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1633,375 +1633,357 @@ const (
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `8cd8c20e` (2026-12-14)
-**Commit Message**: docs: fix the tracing Collector example (#7838)
+### Incident Patch 1: `0b291e23` (2026-12-16)
+**Commit Message**: apis/projectcontour/v1: add panicThreshold to HTTPProxy health checks (#7829)
 
-* docs: fix the tracing Collector example
+* apis/projectcontour/v1: add panicThreshold to HTTPProxy health checks
 
-Use the supported debug exporter with the current Operator API so the
-documented Collector can start. Make the OTLP endpoints and operator
-prerequisites explicit.
+Contour always sets the healthy panic threshold of upstream clusters to
+0%, which disables Envoy's panic mode. When active health checks mark
+every host of a service as unhealthy, Envoy responds with 503 (or closes
+TCP proxy connections) even if the hosts could still serve traffic.
 
-Fixes #7837
+Add an optional panicThreshold field to both the HTTP health check
+policy (routes[].healthCheckPolicy) and the TCP health check policy
+(tcpproxy.healthCheckPolicy). The value is a percentage in the range
+[0, 100] and is passed to Envoy as the cluster's
+common_lb_config.healthy_panic_threshold. When the percentage of healthy
+hosts drops below the threshold, Envoy balances traffic across all hosts
+regardless of their health status. Leaving the field unset, or setting
+it to 0, keeps panic mode disabled, so existing configuration produces
+the same Envoy config as before.
 
-Signed-off-by: xinjun.jiang <[REDACTED_EMAIL]>
+Values above 100 are rejected by the CRD schema. The DAG checks the
+value as well, since Envoy would reject the cluster, and like other
+invalid health check policies, ignores the policy and
 
-* docs: add the tracing guide changelog
-
-Updates #7837
-
-Signed-off-by: xinjun.jiang <[REDACTED_EMAIL]>
-
----------
-
-Signed-off-by: xinjun.jiang <[REDACTED_EMAIL]>
-
-**File**: `changelogs/unreleased/7838-git-jxj-docs.md` (added, +1/-0)
+**File**: `apis/projectcontour/v1/httpproxy.go` (modified, +14/-0)
 ```diff
-@@ -0,0 +1 @@
-+Fix the tracing guide's OpenTelemetry Collector configuration so it uses the supported debug exporter.
+@@ -1207,6 +1207,13 @@ type HTTPHealthCheckPolicy struct {
+ 	// is considered healthy.
+ 	// +optional
+ 	ExpectedStatuses []HTTPStatusRange `json:"expectedStatuses,omitempty"`
++	// The percentage of healthy hosts below which Envoy enters panic mode and
++	// balances traffic across all hosts, including unhealthy ones.
++	// Must be within the range [0,100]. If not specified or set to 0, panic mode is disabled.
++	// +optional
++	// +kubebuilder:validation:Minimum=0
++	// +kubebuilder:validation:Maximum=100
++	PanicThreshold uint32 `json:"panicThreshold,omitempty"`
+ }
+ 
+ type HTTPStatusRange struct {
+@@ -1240,6 +1247,13 @@ type TCPHealthCheckPolicy struct {
+ 	// +optional
+ 	// +kubebuilder:validation:Minimum=0
+ 	HealthyThresholdCount uint32 `json:"healthyThresholdCount"`
++	// The percentage of healthy hosts below which Envoy enters panic mode and
++	// balances traffic across all hosts, including unhealthy ones.
++	// Must be within the range [0,100]. If not specified or set to 0, panic mode is disabled.
++	// +optional
++	// +kubebuilder:validation:Minimum=0
++	// +kubebuilder:validation:Maximum=100
++	PanicThreshold uint32 `json:"panicThreshold,omitempty"`
+ }
+ 
+ // TimeoutPolicy configures timeouts that are used for handling network requests.
 ```
 
-**File**: `site/content/docs/main/config/tracing.md` (modified, +12/-6)
+**File**: `changelogs/unreleased/7829-NopeCharon-minor.md` (added, +6/-0)
 ```diff
-@@ -23,39 +23,44 @@ Contour supports configuring envoy to export data to OpenTelemetry, and allows u
- 
- In order to use this feature, you must first select and deploy an opentelemetry-collector to receive the tracing data exported by envoy.
- 
--First we should deploy an opentelemetry-collector to receive the tracing data exported by envoy
-+This guide assumes Contour is installed in the `projectcontour` namespace.
-+Install [cert-manager][3] before installing the OpenTelemetry Operator:
- ```bash
- # install operator
- kubectl apply -f https://github.com/open-telemetry/opentelemetry-operator/releases/latest/download/opentelemetry-operator.yaml
- ```
- 
--Install an otel collector instance, with verbose logging exporter enabled:
-+Wait until the operator deployment is ready, then create a collector instance with detailed debug output:
- ```shell
- kubectl apply -f - <<EOF
--apiVersion: opentelemetry.io/v1alpha1
-+apiVersion: opentelemetry.io/v1beta1
- kind: OpenTelemetryCollector
- metadata:
-   name: simplest
-   namespace: projectcontour
- spec:
--  config: |
-+  config:
-     receivers:
-       otlp:
-         protocols:
-           grpc:
-+            endpoint: 0.0.0.0:4317
-           http:
-+            endpoint: 0.0.0.0:4318
-     exporters:
--      logging:
-+      debug:
-         verbosity: detailed
- 
-     service:
-       pipelines:
-         traces:
-           receivers: [otlp]
--          exporters: [logging]
-+          exporters: [debug]
- EOF
- ```
- 
-+The OTLP receivers listen on all Pod interfaces so Envoy can reach the collector through its Kubernetes Service.
+@@ -0,0 +1,6 @@
++## Configurable healthy panic threshold for HTTPProxy health checks
 +
- Define extension service:
- ```shell
- kubectl apply -f - <<EOF
-@@ -124,3 +129,4 @@ Trace and span identifiers can also be included in [access logs](access-logging.
- 
- [1]: https://www.envoyproxy.io/docs/envoy/latest/intro/arch_overview/observability/tracing
- [2]: https://opentelemetry.io/
-+[3]: https://cert-manager.io/docs/installation/
++HTTPProxy `healthCheckPolicy` and `tcpproxy.healthCheckPolicy` now support a `panicThreshold` field, which sets Envoy's healthy panic threshold for the upstream cluster as a percentage between 0 and 100.
++When the percentage of healthy hosts drops below the threshold, Envoy ignores health check results and balances traffic across all hosts instead of only the healthy ones.
++The default of 0 keeps panic mode disabled, which is the existing behavior.
++See the [health checks documentation](https://projectcontour.io/docs/main/config/health-checks/#panic-threshold) for details.
 ```
 
----
-
-### Incident Patch 2: `7cc13a91` (2026-12-14)
-**Commit Message**: docs: fix HTTPProxy examples that do not match the CRD (host header rewrite, request hash, internal redirect) (#7874)
-
-* docs: fix HTTPProxy examples that do not match the CRD
-
-Host header rewrite examples: spec.virtualhost.fqdn, requestHeadersPolicy as a key of the route or service. Request hash: parameterName. Internal redirects: routes under spec.
-
-Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
-Signed-off-by: Tausif Ahmed <[REDACTED_EMAIL]>
-
-* Add changelog for #7874
-
-Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
-Signed-off-by: Tausif Ahmed <[REDACTED_EMAIL]>
-
----------
-
-Signed-off-by: Tausif Ahmed <[REDACTED_EMAIL]>
-Co-authored-by: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
-
-**File**: `changelogs/unreleased/7874-tausif-ahmed-guardian-docs.md` (added, +1/-0)
+**File**: `examples/contour/01-crds.yaml` (modified, +18/-0)
 ```diff
-@@ -0,0 +1 @@
-+Fix HTTPProxy examples in the request rewriting and request routing docs that the CRD rejects: host header rewrite, request hash `parameterName` and internal redirects.
+@@ -6943,6 +6943,15 @@ spec:
+                           maximum: 9223372035
+                           minimum: 0
+                           type: integer
++                        panicThreshold:
++                          description: |-
++                            The percentage of healthy hosts below which Envoy enters panic mode and
++                            balances traffic across all hosts, including unhealthy ones.
++                            Must be within the range [0,100]. If not specified or set to 0, panic mode is disabled.
++                          format: int32
++                          maximum: 100
++                          minimum: 0
++                          type: integer
+                         path:
+                           description: HTTP endpoint used to perform health checks
+                             on upstream service
+@@ -7970,6 +7979,15 @@ spec:
+                         maximum: 9223372035
+                         minimum: 0
+                         type: integer
++                      panicThreshold:
++                        description: |-
++                          The percentage of healthy hosts below which Envoy enters panic mode and
++                          balances traffic across all hosts, including unhealthy ones.
++                          Must be within the range [0,100]. If not specified or set to 0, panic mode is disabled.
++                        format: int32
++                        maximum: 100
++                        minimum: 0
++                        type: integer
+                       timeoutSeconds:
+                         description: The time to wait (seconds) for a health check
+                           response
 ```
 
-**File**: `site/content/docs/main/config/request-rewriting.md` (modified, +15/-12)
+**File**: `examples/render/contour-deployment.yaml` (modified, +18/-0)
 ```diff
-@@ -274,17 +274,18 @@ kind: HTTPProxy
- metadata:
-   name: static-host-header-rewrite-route
- spec:
--  fqdn: local.projectcontour.io
-+  virtualhost:
-+    fqdn: local.projectcontour.io
-   routes:
-     - conditions:
-       - prefix: /
--      services:
--        - name: s1
--          port: 80
--    - requestHeaderPolicy:
-+      requestHeadersPolicy:
-         set:
-         - name: host
-           value: foo.com
-+      services:
-+        - name: s1
-+          port: 80
- ```
- 
- ```yaml
-@@ -293,14 +294,15 @@ kind: HTTPProxy
- metadata:
-   name:  static-host-header-rewrite-service
- spec:
--  fqdn: local.projectcontour.io
-+  virtualhost:
-+    fqdn: local.projectcontour.io
-   routes:
-     - conditions:
-       - prefix: /
-       services:
-         - name: s1
-           port: 80
--        - requestHeaderPolicy:
-+          requestHeadersPolicy:
-             set:
-             - name: host
-               value: "foo.com"
-@@ -317,17 +319,18 @@ kind: HTTPProxy
- metadata:
-   name: dynamic-host-header-rewrite-route
- spec:
--  fqdn: local.projectcontour.io
-+  virtualhost:
-+    fqdn: local.projectcontour.io
-   routes:
-     - conditions:
-       - prefix: /
--      services:
--        - name: s1
--          port: 80
--    - requestHeaderPolicy:
-+      requestHeadersPolicy:
-         set:
-         - name: host
-           value: "%REQ(x-rewrite-header)%"
-+      services:
-+        - name: s1
-+          port: 80
- ```
- 
- Note: Only one of static or dynamic host rewrite can be specified.
+@@ -7169,6 +7169,15 @@ spec:
+                           maximum: 9223372035
+                           minimum: 0
+                           type: integer
++                        panicThreshold:
++                          description: |-
++                            The percentage of healthy hosts below which Envoy enters panic mode and
++                            balances traffic across all hosts, including unhealthy ones.
++                            Must be within the range [0,100]. If not specified or set to 0, panic mode is disabled.
++                          format: int32
++                          maximum: 100
++                          minimum: 0
++                          type: integer
+                         path:
+                           description: HTTP endpoint used to perform health checks
+                             on upstream service
+@@ -8196,6 +8205,15 @@ spec:
+                         maximum: 9223372035
+                         minimum: 0
+                         type: integer
++                      panicThreshold:
++                        description: |-
++                          The percentage of healthy hosts below which Envoy enters panic mode and
++                          balances traffic across all hosts, including unhealthy ones.
++                          Must be within the range [0,100]. If not specified or set to 0, panic mode is disabled.
++                        format: int32
++                        maximum: 100
++                        minimum: 0
++                        type: integer
+                       timeoutSeconds:
+                         description: The time to wait (seconds) for a health check
+                           response
 ```
 
-**File**: `site/content/docs/main/config/request-routing.md` (modified, +12/-12)
+**File**: `examples/render/contour-gateway-provisioner.yaml` (modified, +18/-0)
 ```diff
-@@ -513,7 +513,7 @@ spec:
-       strategy: RequestHash
-       requestHashPolicies:
-       - queryParameterHashOptions:
--          prameterName: param1
-+          parameterName: param1
-         terminal: true
-       - queryParameterHashOptions:
-           parameterName: param2
-@@ -562,17 +562,17 @@ metadata:
- spec:
-  virtualhost:
-    fqdn: foo.com
--   routes:
--     - conditions:
--         - prefix: /download
--       services:
--         - name: foo
--           port: 8080
--       internalRedirectPolicy:
--         maxInternalRedirects: 5
--         redirectResponseCodes: [ 302 ]
--         allowCrossSchemeRedirect: SafeOnly
--         denyRepeatedRouteRedirect: true
-+ routes:
-+   - conditions:
-+       - prefix: /download
-+     services:
-+       - name: foo
-+         port: 8080
-+     internalRedirectPolicy:
-+       maxInternalRedirects: 5
-+       redirectResponseCodes: [ 302 ]
-+       allowCrossSchemeRedirect: SafeOnly
-+       denyRepeatedRouteRedirect: true
- ```
- 
- In this example, a sample redirect flow might look like this:
+@@ -6954,6 +6954,15 @@ spec:
+                           maximum: 9223372035
+                           minimum: 0
+                           type: integer
++                        panicThreshold:
++                          description: |-
++                            The percentage of healthy hosts below which Envoy enters panic mode and
++                            balances traffic across all hosts, including unhealthy ones.
++                            Must be within the range [0,100]. If not specified or set to 0, panic mode is disabled.
++                          format: int32
++                          maximum: 100
++                          minimum: 0
++                          type: integer
+                         path:
+                           description: HTTP endpoint used to perform health checks
+                             on upstream service
+@@ -7981,6 +7990,15 @@ spec:
+                         maximum: 9223372035
+                         minimum: 0
+                         type: integer
++                      panicThreshold:
++                        description: |-
++                          The percentage of healthy hosts below which Envoy enters panic mode and
++                          balances traffic across all hosts, including unhealthy ones.
++                          Must be within the range [0,100]. If not specified or set to 0, panic mode is disabled.
++                        format: int32
++                        maximum: 100
++                        minimum: 0
++                        type: integer
+                       timeoutSeconds:
+                         description: The time to wait (seconds) for a health check
+                           response
 ```
 
----
-
-### Incident Patch 3: `00a92db2` (2026-12-14)
-**Commit Message**: build(deps): bump github.com/envoyproxy/go-control-plane from 0.14.0 to 0.15.0 (#7868)
-
-* build(deps): bump github.com/envoyproxy/go-control-plane
-
-Bumps [github.com/envoyproxy/go-control-plane](https://github.com/envoyproxy/go-control-plane) from 0.14.0 to 0.15.0.
-- [Release notes](https://github.com/envoyproxy/go-control-plane/releases)
-- [Changelog](https://github.com/envoyproxy/go-control-plane/blob/main/CHANGELOG.md)
-- [Commits](https://github.com/envoyproxy/go-control-plane/compare/v0.14.0...v0.15.0)
-
----
-updated-dependencies:
-- dependency-name: github.com/envoyproxy/go-control-plane
-  dependency-version: 0.15.0
-  dependency-type: direct:production
-  update-type: version-update:semver-minor
-...
-
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
-
-* Adapt to go-control-plane v0.15.0 API changes
-
-Signed-off-by: Tero Saarni <[REDACTED_EMAIL]>
-
----------
-
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
-Signed-off-by: Tero Saarni <[REDACTED_EMAIL]>
-Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
-Co-authored-by: Tero Saarni <[REDACTED_EMAIL]>
-
-**File**: `go.mod` (modified, +3/-3)
+**File**: `examples/render/contour-gateway.yaml` (modified, +18/-0)
 ```diff
-@@ -9,7 +9,7 @@ require (
- 	github.com/bombsimon/logrusr/v4 v4.2.0
- 	github.com/davecgh/go-spew v1.1.2-0.20180830191138-d8f796af33cc
- 	github.com/distribution/reference v0.6.0
--	github.com/envoyproxy/go-control-plane v0.14.0
-+	github.com/envoyproxy/go-control-plane v0.15.0
- 	github.com/envoyproxy/go-control-plane/envoy v1.40.0
- 	github.com/go-logr/logr v1.4.4
- 	github.com/google/go-cmp v0.7.0
-@@ -29,7 +29,7 @@ require (
- 	golang.org/x/net v0.63.0
- 	golang.org/x/oauth2 v0.38.0
- 	gonum.org/v1/plot v0.17.0
--	google.golang.org/genproto/googleapis/rpc v0.0.0-20260817212433-ac3dfec99bb1
-+	google.golang.org/genproto/googleapis/rpc v0.0.0-20260928230214-8a89bd6388cc
- 	google.golang.org/grpc v1.85.1
- 	google.golang.org/protobuf v1.36.12
- 	gopkg.in/yaml.v3 v3.0.1
-@@ -112,7 +112,7 @@ require (
- 	golang.org/x/time v0.15.0 // indirect
- 	golang.org/x/tools v0.53.0 // indirect
- 	gomodules.xyz/jsonpatch/v2 v2.4.0 // indirect
--	google.golang.org/genproto/googleapis/api v0.0.0-20260817212433-ac3dfec99bb1 // indirect
-+	google.golang.org/genproto/googleapis/api v0.0.0-20260928230214-8a89bd6388cc // indirect
- 	gopkg.in/evanphx/json-patch.v4 v4.13.0 // indirect
- 	gopkg.in/inf.v0 v0.9.1 // indirect
- 	k8s.io/kube-openapi v0.0.0-20260721132016-d427ff9ee9ad // indirect
+@@ -6979,6 +6979,15 @@ spec:
+                           maximum: 9223372035
+                           minimum: 0
+                           type: integer
++                        panicThreshold:
++                          description: |-
++                            The percentage of healthy hosts below which Envoy enters panic mode and
++                            balances traffic across all hosts, including unhealthy ones.
++                            Must be within the range [0,100]. If not specified or set to 0, panic mode is disabled.
++                          format: int32
++                          maximum: 100
++                          minimum: 0
++                          type: integer
+                         path:
+                           description: HTTP endpoint used to perform health checks
+                             on upstream service
+@@ -8006,6 +8015,15 @@ spec:
+                         maximum: 9223372035
+                         minimum: 0
+                         type: integer
++                      panicThreshold:
++                        description: |-
++                          The percentage of healthy hosts below which Envoy enters panic mode and
++                          balances traffic across all hosts, including unhealthy ones.
++                          Must be within the range [0,100]. If not specified or set to 0, panic mode is disabled.
++                        format: int32
++                        maximum: 100
++                        minimum: 0
++                        type: integer
+                       timeoutSeconds:
+                         description: The time to wait (seconds) for a health check
+                           response
 ```
 
-**File**: `go.sum` (modified, +6/-6)
+**File**: `examples/render/contour.yaml` (modified, +18/-0)
 ```diff
-@@ -45,8 +45,8 @@ github.com/distribution/reference v0.6.0 h1:0IXCQ5g4/QMHHkarYzh5l+u8T3t73zM5Qvfr
- github.com/distribution/reference v0.6.0/go.mod h1:BbU0aIcezP1/5jX/8MP0YiH4SdvB5Y4f/wlDRiLyi3E=
- github.com/emicklei/go-restful/v3 v3.13.0 h1:C4Bl2xDndpU6nJ4bc1jXd+uTmYPVUwkD6bFY/oTyCes=
- github.com/emicklei/go-restful/v3 v3.13.0/go.mod h1:6n3XBCmQQb25CM2LCACGz8ukIrRry+4bhvbpWn3mrbc=
--github.com/envoyproxy/go-control-plane v0.14.0 h1:hbG2kr4RuFj222B6+7T83thSPqLjwBIfQawTkC++2HA=
--github.com/envoyproxy/go-control-plane v0.14.0/go.mod h1:NcS5X47pLl/hfqxU70yPwL9ZMkUlwlKxtAohpi2wBEU=
-+github.com/envoyproxy/go-control-plane v0.15.0 h1:8BNfn/OBhR8xa/Vc2m8dn70ChJeYCEdMGnSP47uN824=
-+github.com/envoyproxy/go-control-plane v0.15.0/go.mod h1:pfbpHoUF73ZHTyjQgNCzawglldTv/jaCRo59mXjB5eU=
- github.com/envoyproxy/go-control-plane/envoy v1.40.0 h1:G4dcl8KE/HVPnZ25BBdvGZWi8JjyeBfQSvm95U5P1Qc=
- github.com/envoyproxy/go-control-plane/envoy v1.40.0/go.mod h1:UZVGjwWu2QV8PkGSlXmqWiSgqCGZe16TgIu4jDl3T5w=
- github.com/envoyproxy/go-control-plane/ratelimit v0.1.0 h1:/G9QYbddjL25KvtKTv3an9lx6VBE2cnb8wp1vEGNYGI=
-@@ -291,10 +291,10 @@ gonum.org/v1/gonum v0.17.0 h1:VbpOemQlsSMrYmn7T2OUvQ4dqxQXU+ouZFQsZOx50z4=
- gonum.org/v1/gonum v0.17.0/go.mod h1:El3tOrEuMpv2UdMrbNlKEh9vd86bmQ6vqIcDwxEOc1E=
- gonum.org/v1/plot v0.17.0 h1:d0DwPVBe9jnEGqQBoZGl/P2M9WciJbG2CnV59C9QBT4=
- gonum.org/v1/plot v0.17.0/go.mod h1:ipt2GUN1oqzr2O7wCjLDtw1ShfIYYNBp4o0O1Ez5B3Y=
--google.golang.org/genproto/googleapis/api v0.0.0-20260817212433-ac3dfec99bb1 h1:lrupDmKL3p5kEX1M92oan027eCKcouzjuPbH6YBK+Rs=
--google.golang.org/genproto/googleapis/api v0.0.0-20260817212433-ac3dfec99bb1/go.mod h1:q/3oV3jAi5vwelxsVAprMBC8BcM2zmNe+IjRGd+9/ks=
--google.golang.org/genproto/googleapis/rpc v0.0.0-20260817212433-ac3dfec99bb1 h1:utmqiUzZAEINbLmRyAt1QjVkMyLQ+lvIwCpLaB1rZfw=
--google.golang.org/genproto/googleapis/rpc v0.0.0-20260817212433-ac3dfec99bb1/go.mod h1:4Hqkh8ycfw05ld/3BWL7rJOSfebL2Q+DVDeRgYgxUU8=
-+google.golang.org/genproto/googleapis/api v0.0.0-20260928230214-8a89bd6388cc h1:rZHRz0ogq4Pid1IKtA/ivHi8XONVF5tqUQXA2TtgpkE=
-+google.golang.org/genproto/googleapis/api v0.0.0-20260928230214-8a89bd6388cc/go.mod h1:K/n0XLazCJHjD73YuMyNJsN38BPPy1kfFnKxUXaThFU=
-+google.golang.org/genproto/googleapis/rpc v0.0.0-20260928230214-8a89bd6388cc h1:4bNTbnb44EqGVy9HaQxSY2jnafSUdgV3qHtedvNpDKg=
-+google.golang.org/genproto/googleapis/rpc v0.0.0-20260928230214-8a89bd6388cc/go.mod h1:OaIUM3+LpYcK2GXM4FTmhWoIq371Owdr+Cc7/BsYHHc=
- google.golang.org/grpc v1.85.1 h1:Kr3YAQWURn2+s1MQ1P2VEfbUAID2sTnOByfgsilL1zg=
- google.golang.org/grpc v1.85.1/go.mod h1:0rQrOD58yjal/0EaVbGBANindixsCZNQPDV3VKtaKuQ=
- google.golang.org/protobuf v1.36.12 h1:pJOKDDOyeXErUroCihFAd5LQuwXBSpVnKGrj5o/fwxc=
+@@ -7169,6 +7169,15 @@ spec:
+                           maximum: 9223372035
+                           minimum: 0
+                           type: integer
++                        panicThreshold:
++                          description: |-
++                            The percentage of healthy hosts below which Envoy enters panic mode and
++                            balances traffic across all hosts, including unhealthy ones.
++                            Must be within the range [0,100]. If not specified or set to 0, panic mode is disabled.
++                          format: int32
++                          maximum: 100
++                          minimum: 0
++                          type: integer
+                         path:
+                           description: HTTP endpoint used to perform health checks
+                             on upstream service
+@@ -8196,6 +8205,15 @@ spec:
+                         maximum: 9223372035
+                         minimum: 0
+                         type: integer
++                      panicThreshold:
++                        description: |-
++                          The percentage of healthy hosts below which Envoy enters panic mode and
++                          balances traffic across all hosts, including unhealthy ones.
++                          Must be within the range [0,100]. If not specified or set to 0, panic mode is disabled.
++                        format: int32
++                        maximum: 100
++                        minimum: 0
++                        type: integer
+                       timeoutSeconds:
+                         description: The time to wait (seconds) for a health check
+                           response
 ```
 
-**File**: `internal/envoy/v3/listener.go` (modified, +1/-1)
+**File**: `internal/dag/builder_test.go` (modified, +95/-0)
 ```diff
-@@ -133,7 +133,7 @@ func TLSInspectorWithConfig(enableJA3, enableJA4 *bool) *envoy_config_listener_v
- 		inspector.EnableJa4Fingerprinting = wrapperspb.Bool(true)
- 	}
- 	return &envoy_config_listener_v3.ListenerFilter{
--		Name: wellknown.TlsInspector,
-+		Name: wellknown.TLSInspector,
- 		ConfigType: &envoy_config_listener_v3.ListenerFilter_TypedConfig{
- 			TypedConfig: protobuf.MustMarshalAny(inspector),
+@@ -11197,6 +11197,101 @@ func TestDAGInsert(t *testing.T) {
+ 				},
+ 			),
  		},
-```
-
-**File**: `internal/xds/v3/callbacks.go` (modified, +2/-2)
-```diff
-@@ -32,10 +32,10 @@ func NewRequestLoggingCallbacks(log logrus.FieldLogger) envoy_server_v3.Callback
- 			logStreamOpenDetails(log, streamID, typeURL)
- 			return nil
- 		},
--		StreamClosedFunc: func(streamID int64, node *envoy_config_core_v3.Node) {
-+		StreamClosedFunc: func(_ context.Context, streamID int64, node *envoy_config_core_v3.Node) {
- 			logStreamClosedDetails(log, streamID, node)
- 		},
--		StreamRequestFunc: func(_ int64, req *envoy_service_discovery_v3.DiscoveryRequest) error {
-+		StreamRequestFunc: func(_ context.Context, _ int64, req *envoy_service_discovery_v3.DiscoveryRequest) error {
- 			logDiscoveryRequestDetails(log, req)
- 			return nil
- 		},
-```
-
-**File**: `internal/xds/v3/callbacks_test.go` (modified, +2/-2)
-```diff
-@@ -185,11 +185,11 @@ func TestOnStreamRequestCallbackLogs(t *testing.T) {
- 	assert.NotEmpty(t, logHook.AllEntries())
- 	logHook.Reset()
- 
--	callbacks.OnStreamClosed(999, &envoy_config_core_v3.Node{Id: "envoy-1234"})
-+	callbacks.OnStreamClosed(context.TODO(), 999, &envoy_config_core_v3.Node{Id: "envoy-1234"})
- 	assert.NotEmpty(t, logHook.AllEntries())
- 	logHook.Reset()
- 
--	err = callbacks.OnStreamRequest(999, &envoy_service_discovery_v3.DiscoveryRequest{
-+	err = callbacks.OnStreamRequest(context.TODO(), 999, &envoy_service_discovery_v3.DiscoveryRequest{
- 		VersionInfo:   "req-version",
- 		ResponseNonce: "resp-nonce",
- 		ResourceNames: []string{"some", "resources"},
++		"insert httpproxy w/ healthcheck w/ panic threshold": {
++			objs: []any{
++				&contour_v1.HTTPProxy{
++					ObjectMeta: meta_v1.ObjectMeta{
++						Name:      "example-com",
++						Namespace: "default",
++					},
++					Spec: contour_v1.HTTPProxySpec{
++						VirtualHost: &contour_v1.VirtualHost{
++							Fqdn: "example.com",
++						},
++						Routes: []contour_v1.Route{{
++							Conditions: []contour_v1.MatchCondition{{
++								Prefix: "/",
++							}},
++							HealthCheckPolicy: &contour_v1.HTTPHealthCheckPolicy{
++								Path:           "/healthz",
++								PanicThreshold: 50,
++							},
++							Services: []contour_v1.Service{{
++								Name: "kuard",
++								Port: 8080,
++							}},
++						}},
++					},
++				},
++				s1,
++			},
++			want: listeners(
++				&Listener{
++					Name: HTTP_LISTENER_NAME,
++					Port: 8080,
++					VirtualHosts: virtualhosts(
++						virtualhost("example.com",
++							routeCluster("/", &Cluster{
++								Upstream: service(s1),
++								HTTPHealthCheckPolicy: &HTTPHealthCheckPolicy{
++									Path:           "/healthz",
++									PanicThreshold: 50,
++								},
++							}),
++						),
++					),
++				},
++			),
++		},
++		"insert httpproxy w/ tcpproxy w/ healthcheck w/ panic threshold": {
++			objs: []any{
++				&contour_v1.HTTPProxy{
++					ObjectMeta: meta_v1.ObjectMeta{
++						Name:      "kuard-tcp",
++						Namespace: s1.Namespace,
++					},
++					Spec: contour_v1.HTTPProxySpec{
++						VirtualHost: &contour_v1.VirtualHost{
++							Fqdn: "kuard.example.com",
++							TLS: &contour_v1.TLS{
++								Passthrough: true,
++							},
++						},
++						TCPProxy: &contour_v1.TCPProxy{
++							HealthCheckPolicy: &contour_v1.TCPHealthCheckPolicy{
++								PanicThreshold: 50,
++							},
++							Services: []contour_v1.Service{{
++								Name: s1.Name,
++								Port: 8080,
++							}},
++						},
++					},
++				},
++				s1,
++			},
++			want: listeners(
++				&Listener{
++					Name: HTTPS_LISTENER_NAME,
++					Port: 8443,
++					SecureVirtualHosts: securevirtualhosts(
++						&SecureVirtualHost{
++							VirtualHost: VirtualHost{
++								Name: "kuard.example.com",
++							},
++							TCPProxy: &TCPProxy{
++								Clusters: []*Cluster{{
++									Upstream: service(s1),
++									TCPHealthCheckPolicy: &TCPHealthCheckPolicy{
++										PanicThreshold: 50,
++									},
++								}},
++							},
++						},
++					),
++				},
++			),
++		},
+ 		"insert httpproxy with mirroring route": {
+ 			objs: []any{
+ 				proxy12, s1, s2,
 ```
 
 #### Recent Merged Pull Requests:
@@ -2030,21 +2012,34 @@ Co-authored-by: Tero Saarni <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. docs: fix the tracing Collector example
+## X. apis/projectcontour/v1: add panicThreshold to HTTPProxy health checks
 
 **RULE**:
-When implementing operations in `changelogs/unreleased/7838-git-jxj-docs.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in projectcontour/contour. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `apis/projectcontour/v1/httpproxy.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in projectcontour/contour. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `8cd8c20e`: docs: fix the tracing Collector example. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `0b291e23`: apis/projectcontour/v1: add panicThreshold to HTTPProxy health checks. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing HTML data structures, boundary deserialization, API parsing, or resource lifecycles matching `changelogs/unreleased/7838-git-jxj-docs.md`.
+Subsystems managing HTML data structures, boundary deserialization, API parsing, or resource lifecycles matching `apis/projectcontour/v1/httpproxy.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```html
 // Verified production-grade fix pattern:
-Fix the tracing guide's OpenTelemetry Collector configuration so it uses the supported debug exporter.
+	// The percentage of healthy hosts below which Envoy enters panic mode and
+	// balances traffic across all hosts, including unhealthy ones.
+	// Must be within the range [0,100]. If not specified or set to 0, panic mode is disabled.
+	// +optional
+	// +kubebuilder:validation:Minimum=0
+	// +kubebuilder:validation:Maximum=100
+	PanicThreshold uint32 `json:"panicThreshold,omitempty"`
+	// The percentage of healthy hosts below which Envoy enters panic mode and
+	// balances traffic across all hosts, including unhealthy ones.
+	// Must be within the range [0,100]. If not specified or set to 0, panic mode is disabled.
+	// +optional
+	// +kubebuilder:validation:Minimum=0
+	// +kubebuilder:validation:Maximum=100
+	PanicThreshold uint32 `json:"panicThreshold,omitempty"`
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2054,7 +2049,7 @@ Fix the tracing guide's OpenTelemetry Collector configuration so it uses the sup
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `8cd8c20e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `0b291e23` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

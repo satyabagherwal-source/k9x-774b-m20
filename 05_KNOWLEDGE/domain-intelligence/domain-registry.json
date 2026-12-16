@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-16T14:46:00.822Z",
+  "last_updated": "2026-12-16T15:13:24.625Z",
   "total_records": 4220,
   "domains": {
     "A": {
@@ -25479,8 +25479,8 @@
       "title": "Technical Construction Intelligence: ytsaurus/ytsaurus Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-ytsaurus-ytsaurus-technical-construction-intelligence-ytsaurus-ytsaurus-core-inv.md",
       "repository": "ytsaurus/ytsaurus",
-      "content_hash": "17127bac9bb1c5d2bfa7cbbe65cfae398b51a153e80db6085e489daf6876320d",
-      "created_at": "2026-12-14T03:00:53.498Z"
+      "content_hash": "fce59e1e44e6b218fbdb7dcfe25645c098abedfa5a86893739a1267ca03288b5",
+      "created_at": "2026-12-16T15:13:15.270Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-baidu-ernie-5-5-flash-base-learnings-core-inv": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-baidu-ernie-5-5-flash-base-learnings-core-inv",
@@ -27204,8 +27204,8 @@
       "title": "Architecture Intelligence: ratatui/ratatui Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-ratatui-ratatui-architecture-intelligence-ratatui-ratatui-core-invariants.md",
       "repository": "ratatui/ratatui",
-      "content_hash": "f7bfd410c42e4950834108910aae7088ea03c712e08c9ed63c38cb94cb502492",
-      "created_at": "2026-12-15T00:36:37.962Z"
+      "content_hash": "38ffc16d9ba566e428fc179b9fa8f17711e346ad59450a12e10b66cef9926ed4",
+      "created_at": "2026-12-16T15:13:02.253Z"
     },
     "domain_intelligence-architecture-intelligence-ratatui-ratatui-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-ratatui-ratatui-learnings-core-invariants",
@@ -27213,8 +27213,8 @@
       "title": "Architecture Intelligence: ratatui-ratatui-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-ratatui-ratatui-learnings-architecture-intelligence-ratatui-ratatui-learnings-co.md",
       "repository": "ratatui-ratatui-learnings",
-      "content_hash": "ea35a7a09a340651052359186e21299124289033b76ee979f4f6eac76d222776",
-      "created_at": "2026-12-15T00:37:02.681Z"
+      "content_hash": "aac8a6ee7c5c31b6277ffe9585a5229ed5e5f279c04f971454c29eb0c71aea8e",
+      "created_at": "2026-12-16T15:13:21.376Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-prunaai-p-h3-image-learnings-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-prunaai-p-h3-image-learnings-core-invariants",
@@ -30825,8 +30825,8 @@
       "title": "Research & Knowledge Intelligence: LiquidAI/LFM3-1.7B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-liquidai-lfm3-1-7b-research-knowledge-intelligence-liquidai-lfm3-1-7b-core-in.md",
       "repository": "LiquidAI/LFM3-1.7B",
-      "content_hash": "56ccf1f41290be06df8b1c19f22378e455569af806fd599722e13a71b77cdcf0",
-      "created_at": "2026-12-08T11:13:19.781Z"
+      "content_hash": "9679d29ad7cba5dbaf8e11cbfa192f035ed9910e153b8ad82dcdb565954865ec",
+      "created_at": "2026-12-16T15:12:58.585Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-liquidai-lfm3-1-7b-learnings-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-liquidai-lfm3-1-7b-learnings-core-invariants",
@@ -30834,8 +30834,8 @@
       "title": "Research & Knowledge Intelligence: hf-liquidai-lfm3-1.7b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-liquidai-lfm3-1-7b-learnings-research-knowledge-intelligence-hf-liquidai-lfm3.md",
       "repository": "hf-liquidai-lfm3-1.7b-learnings",
-      "content_hash": "2bb62d38ff702067e8316d22c85f0876753e65065f3eefbeb81ab3884d569b36",
-      "created_at": "2026-12-08T11:13:31.314Z"
+      "content_hash": "6956445345f35c9aa8f0d02c6a2fe09a9719de20b452250fff39a1cc19b94a61",
+      "created_at": "2026-12-16T15:13:22.347Z"
     },
     "domain_intelligence-research-knowledge-intelligence-thinkingmachines-inkling-2-small-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-thinkingmachines-inkling-2-small-core-invariants",
@@ -33067,8 +33067,8 @@
       "title": "Content & Information Intelligence: projectcontour/contour Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-projectcontour-contour-content-information-intelligence-projectcontour-contour-c.md",
       "repository": "projectcontour/contour",
-      "content_hash": "f7b03785693f7dc1a11514edb9f8f72545c82f8f6a27e0747b7eb95f67624c9e",
-      "created_at": "2026-12-15T10:35:59.916Z"
+      "content_hash": "6a468be314d278cfdff60b581b7bb33b28cb28fa35a3774cd2468ff198648a1c",
+      "created_at": "2026-12-16T15:13:09.740Z"
     },
     "domain_intelligence-content-information-intelligence-projectcontour-contour-learnings-core-invariant": {
       "record_id": "domain_intelligence-content-information-intelligence-projectcontour-contour-learnings-core-invariant",
@@ -33076,8 +33076,8 @@
       "title": "Content & Information Intelligence: projectcontour-contour-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-projectcontour-contour-learnings-content-information-intelligence-projectcontour.md",
       "repository": "projectcontour-contour-learnings",
-      "content_hash": "6f4de33476779c87e41f127126aa8bfe746b246b68182efbb6778200d48ef0dc",
-      "created_at": "2026-12-15T10:36:17.930Z"
+      "content_hash": "d2c5530376b3da9f71efc12e21e6a4574b2af4c266f59045cc71a97f531949de",
+      "created_at": "2026-12-16T15:13:24.625Z"
     },
     "domain_intelligence-research-knowledge-intelligence-automattic-harper-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-automattic-harper-core-invariants",
@@ -33784,8 +33784,8 @@
       "title": "Architecture Intelligence: RustCrypto/hashes Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-rustcrypto-hashes-architecture-intelligence-rustcrypto-hashes-core-invariants.md",
       "repository": "RustCrypto/hashes",
-      "content_hash": "0e0f78f2b626067234acd5833809a123d8d1e18fdea2d3e9518bf67e10c08d17",
-      "created_at": "2026-12-14T20:21:10.825Z"
+      "content_hash": "d8d7c155d96610b7e7baea694b78268ad0a7b9896a3bb19d9d220df2c7458f56",
+      "created_at": "2026-12-16T15:13:11.370Z"
     },
     "domain_intelligence-architecture-intelligence-rustcrypto-hashes-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-rustcrypto-hashes-learnings-core-invariants",

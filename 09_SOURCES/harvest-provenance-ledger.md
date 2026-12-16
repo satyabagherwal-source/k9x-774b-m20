@@ -19476,3 +19476,8 @@ Every entry in this ledger must capture:
 | `learn-huggingface-ccore-qwen3-5-4b-3d-coder` | `https://huggingface.co/ccore/Qwen3.5-4B-3D-Coder` | `hf-ccore-q` | Multi-dimensional audit evidence | 2026-12-16T14:45:33.514Z |
 | `learn-github-nervjs-taro` | `https://github.com/NervJS/taro` | `bbf6918d` | Multi-dimensional audit evidence | 2026-12-16T14:45:43.352Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `eec1764a` | Multi-dimensional audit evidence | 2026-12-16T14:45:51.827Z |
+| `learn-huggingface-liquidai-lfm3-1-7b` | `https://huggingface.co/LiquidAI/LFM3-1.7B` | `hf-liquida` | Multi-dimensional audit evidence | 2026-12-16T15:12:58.217Z |
+| `learn-github-ratatui-ratatui` | `https://github.com/ratatui/ratatui` | `7a6bfb1a` | Multi-dimensional audit evidence | 2026-12-16T15:13:01.560Z |
+| `learn-github-projectcontour-contour` | `https://github.com/projectcontour/contour` | `0b291e23` | Multi-dimensional audit evidence | 2026-12-16T15:13:08.963Z |
+| `learn-github-rustcrypto-hashes` | `https://github.com/RustCrypto/hashes` | `d81f576a` | Multi-dimensional audit evidence | 2026-12-16T15:13:10.711Z |
+| `learn-github-ytsaurus-ytsaurus` | `https://github.com/ytsaurus/ytsaurus` | `16f7fffb` | Multi-dimensional audit evidence | 2026-12-16T15:13:14.607Z |

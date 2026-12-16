@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-16T14:45:51.838Z",
+  "last_updated": "2026-12-16T15:13:14.617Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -4701,14 +4701,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-rustcrypto-hashes",
-      "content_hash": "35eb6c9f51e84e27aac3b57d0d91a61a5c5c039cb5d9aa2ff3d99c73e38c20fd",
-      "verified_at": "2026-12-14T20:21:10.036Z",
+      "content_hash": "53fa84480de992746b1b7209df95acb219a99aecd0918127a2202b988adcfa91",
+      "verified_at": "2026-12-16T15:13:10.720Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-14T20:21:10.036Z"
+      "last_updated": "2026-12-16T15:13:10.720Z"
     },
     "onlook-dev/onlook": {
       "repository": "onlook-dev/onlook",
@@ -5451,14 +5451,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-ratatui-ratatui",
-      "content_hash": "6ab00c60655197107b41985ef0d24bf8a09c72dc5f722740aba68a3042dc69f8",
-      "verified_at": "2026-12-15T00:36:37.038Z",
+      "content_hash": "3876c289d1ea68a1c55c1c3e8f0b75a6e7158a166e677f3c91765ce51d1adf25",
+      "verified_at": "2026-12-16T15:13:01.569Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-15T00:36:37.038Z"
+      "last_updated": "2026-12-16T15:13:01.569Z"
     },
     "invertase/react-native-firebase": {
       "repository": "invertase/react-native-firebase",
@@ -8556,14 +8556,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-ytsaurus-ytsaurus",
-      "content_hash": "c763d1927c5ca71506c5c3592762cf042888cc7f82b274477ff76240c6c9bc74",
-      "verified_at": "2026-12-15T07:10:20.546Z",
+      "content_hash": "b814963b4d34efb22173f41c89b6d5cb2d83b7e6fc37d394ae1264079eb1256e",
+      "verified_at": "2026-12-16T15:13:14.617Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-15T07:10:20.546Z"
+      "last_updated": "2026-12-16T15:13:14.617Z"
     },
     "franken-ui/ui": {
       "repository": "franken-ui/ui",
@@ -10251,14 +10251,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-projectcontour-contour",
-      "content_hash": "4e2c15fa1d45e84ebec9dcc0ba76b64ef68be62e967ad1779783b7a9e38588a3",
-      "verified_at": "2026-12-15T10:35:59.058Z",
+      "content_hash": "f67152bdb440c83e426b9a67c0bf74d4f5ea68942afbf87ca08671185edd5e5d",
+      "verified_at": "2026-12-16T15:13:08.972Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-15T10:35:59.058Z"
+      "last_updated": "2026-12-16T15:13:08.972Z"
     },
     "topoteretes/cognee": {
       "repository": "topoteretes/cognee",
@@ -17076,14 +17076,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-liquidai-lfm3-1-7b",
-      "content_hash": "3e86aaf71265b13314e21a98cbcf20b149884fb180748c1753da232473dfc8af",
-      "verified_at": "2026-12-08T11:13:19.492Z",
+      "content_hash": "040ab45d77010592defab8841fab487bbfe66628f46515829b60c7259aafead5",
+      "verified_at": "2026-12-16T15:12:58.233Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T11:13:19.492Z"
+      "last_updated": "2026-12-16T15:12:58.233Z"
     },
     "michael-denyer/pstack-claude": {
       "repository": "michael-denyer/pstack-claude",

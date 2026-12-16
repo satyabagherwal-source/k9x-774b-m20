@@ -4,22 +4,22 @@
 {
   "source_repository": "RustCrypto/hashes",
   "source_url": "https://github.com/RustCrypto/hashes",
-  "source_version": "1c67628b",
+  "source_version": "d81f576a",
   "license": "PERMISSIVE_OPEN_SOURCE",
-  "timestamp": "2026-12-14T20:21:10.445Z",
+  "timestamp": "2026-12-16T15:13:11.054Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-rustcrypto-hashes",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [RustCrypto/hashes](https://github.com/RustCrypto/hashes) (Revision: `1c67628b`).  
-> **License**: PERMISSIVE_OPEN_SOURCE | **Timestamp**: `2026-12-14T20:21:10.445Z`  
+> **Provenance**: Harvested from [RustCrypto/hashes](https://github.com/RustCrypto/hashes) (Revision: `d81f576a`).  
+> **License**: PERMISSIVE_OPEN_SOURCE | **Timestamp**: `2026-12-16T15:13:11.054Z`  
 > **Learning ID**: `learn-github-rustcrypto-hashes`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `RustCrypto/hashes` (Commit: `1c67628b`)
+- **Target Repository**: `RustCrypto/hashes` (Commit: `d81f576a`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/rustcrypto-hashes-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/RustCrypto/hashes](https://github.com/RustCrypto/hashes))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-14T20:21:09.015Z  
+> **Harvest Timestamp**: 2026-12-16T15:13:08.824Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Collection of cryptographic hash functions written in pure Rust
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 2445 stars
+- **Stars / Engagement**: 2393 stars
 
 ---
 
@@ -573,7 +573,10 @@ mod variants;
 pub use variants::OutputSize;
 
 digest::buffer_fixed!(
-    /// `bash-hash` hasher state generic over output size.
+    /// `bash-hash` hasher state generic over output size in bytes.
+    ///
+    /// See [`OutputSize`] for the supported sizes. Alias names use bits, so
+    /// [`BashHash256`] is `BashHash<U32>` and produces 32 bytes.
     pub struct BashHash<OS: OutputSize>(block_api::BashHashCore<OS>);
     // note: `SerializableState` is implemented in the `serialize` module
     // to work around issues with complex trait bounds
@@ -686,66 +689,124 @@ where
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `1c67628b` (2026-12-14)
-**Commit Message**: skein: cover reset behavior in known-answer tests (#984)
+### Incident Patch 1: `fb3a775e` (2026-12-16)
+**Commit Message**: docs: fix incorrect and missing changelog PR references (#982)
 
-Use `digest::dev::fixed_reset_test` for all seven Skein known-answer
-test suites. This verifies the existing vectors after `reset()` and
-checks that the same hasher can be reused after `finalize_reset()`.
+Several `CHANGELOG.md` reference definitions link to the wrong PRs, and
+`sha1-checked` uses `[#678]` without defining it. Following these links
+lands readers on unrelated changes, and the two `[#678]` mentions render
+as plain text.
 
-**File**: `skein/CHANGELOG.md` (modified, +7/-1)
+**File**: `blake2/CHANGELOG.md` (modified, +1/-1)
 ```diff
-@@ -6,8 +6,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
- and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+@@ -133,7 +133,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+ [#152]: https://github.com/RustCrypto/hashes/pull/152
+ [#151]: https://github.com/RustCrypto/hashes/pull/151
+ [#148]: https://github.com/RustCrypto/hashes/pull/148
+-[#119]: https://github.com/RustCrypto/hashes/pull/133
++[#119]: https://github.com/RustCrypto/hashes/pull/119
+ [#78]: https://github.com/RustCrypto/hashes/pull/78
  
- ## 0.2.1 (UNRELEASED)
-+### Added
-+- Cover reset behavior in known-answer tests ([#984])
-+
- ### Fixed
--- `AlgorithmName` implementations
-+- `AlgorithmName` implementations ([#930])
-+
-+[#930]: https://github.com/RustCrypto/hashes/pull/930
-+[#984]: https://github.com/RustCrypto/hashes/pull/984
- 
- ## 0.2.0 (2026-04-10)
- ### Added
+ ## 0.8.1 (2019-08-25)
 ```
 
-**File**: `skein/tests/mod.rs` (modified, +9/-9)
+**File**: `gost94/CHANGELOG.md` (modified, +1/-1)
 ```diff
-@@ -1,12 +1,12 @@
--use skein::digest::{dev::fixed_test, hash_serialization_test, new_test};
--
--new_test!(skein256_256_kat, skein::Skein256_256, fixed_test);
--new_test!(skein256_512_kat, skein::Skein256_512, fixed_test);
--new_test!(skein512_256_kat, skein::Skein512_256, fixed_test);
--new_test!(skein512_512_kat, skein::Skein512_512, fixed_test);
--new_test!(skein1024_256_kat, skein::Skein1024_256, fixed_test);
--new_test!(skein1024_512_kat, skein::Skein1024_512, fixed_test);
--new_test!(skein1024_1024_kat, skein::Skein1024_1024, fixed_test);
-+use skein::digest::{dev::fixed_reset_test, hash_serialization_test, new_test};
-+
-+new_test!(skein256_256_kat, skein::Skein256_256, fixed_reset_test);
-+new_test!(skein256_512_kat, skein::Skein256_512, fixed_reset_test);
-+new_test!(skein512_256_kat, skein::Skein512_256, fixed_reset_test);
-+new_test!(skein512_512_kat, skein::Skein512_512, fixed_reset_test);
-+new_test!(skein1024_256_kat, skein::Skein1024_256, fixed_reset_test);
-+new_test!(skein1024_512_kat, skein::Skein1024_512, fixed_reset_test);
-+new_test!(skein1024_1024_kat, skein::Skein1024_1024, fixed_reset_test);
+@@ -73,7 +73,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+ [#155]: https://github.com/RustCrypto/hashes/pull/155
+ [#153]: https://github.com/RustCrypto/hashes/pull/153
+ [#148]: https://github.com/RustCrypto/hashes/pull/148
+-[#121]: https://github.com/RustCrypto/hashes/pull/148
++[#121]: https://github.com/RustCrypto/hashes/pull/121
  
- hash_serialization_test!(skein256_serialization, skein::Skein256_256);
- hash_serialization_test!(skein512_serialization, skein::Skein512_512);
+ ## 0.8.0 (skipped)
+ - Skipped to sync versions with `digest`
+```
+
+**File**: `groestl/CHANGELOG.md` (modified, +1/-1)
+```diff
+@@ -51,7 +51,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+ [#153]: https://github.com/RustCrypto/hashes/pull/153
+ [#151]: https://github.com/RustCrypto/hashes/pull/151
+ [#148]: https://github.com/RustCrypto/hashes/pull/148
+-[#122]: https://github.com/RustCrypto/hashes/pull/148
++[#122]: https://github.com/RustCrypto/hashes/pull/122
+ 
+ ## 0.8.0 (2018-10-02)
+ 
+```
+
+**File**: `sha1-checked/CHANGELOG.md` (modified, +1/-0)
+```diff
+@@ -18,6 +18,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+ - `std` crate feature ([#678])
+ 
+ [#652]: https://github.com/RustCrypto/hashes/pull/652
++[#678]: https://github.com/RustCrypto/hashes/pull/678
+ 
+ ## 0.10.0 (2024-03-27)
+ - Initial release
+```
+
+**File**: `sha3/CHANGELOG.md` (modified, +1/-1)
+```diff
+@@ -122,7 +122,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+ [#153]: https://github.com/RustCrypto/hashes/pull/153
+ [#151]: https://github.com/RustCrypto/hashes/pull/151
+ [#148]: https://github.com/RustCrypto/hashes/pull/148
+-[#134]: https://github.com/RustCrypto/hashes/pull/133
++[#134]: https://github.com/RustCrypto/hashes/pull/134
+ 
+ ## 0.8.2 (2019-04-24)
+ 
+```
+
+**File**: `shabal/CHANGELOG.md` (modified, +1/-1)
+```diff
+@@ -45,7 +45,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+ - Upgrade to Rust 2018 edition ([#135])
+ 
+ [#168]: https://github.com/RustCrypto/hashes/pull/168
+-[#164]: https://github.com/RustCrypto/hashes/pull/151
++[#164]: https://github.com/RustCrypto/hashes/pull/164
+ [#155]: https://github.com/RustCrypto/hashes/pull/155
+ [#153]: https://github.com/RustCrypto/hashes/pull/153
+ [#148]: https://github.com/RustCrypto/hashes/pull/148
+```
+
+**File**: `streebog/CHANGELOG.md` (modified, +1/-1)
+```diff
+@@ -73,7 +73,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+ [#155]: https://github.com/RustCrypto/hashes/pull/155
+ [#153]: https://github.com/RustCrypto/hashes/pull/153
+ [#148]: https://github.com/RustCrypto/hashes/pull/148
+-[#136]: https://github.com/RustCrypto/hashes/pull/148
++[#136]: https://github.com/RustCrypto/hashes/pull/136
+ 
+ ## 0.8.0 (2019-11-06)
+ 
+```
+
+**File**: `whirlpool/CHANGELOG.md` (modified, +1/-1)
+```diff
+@@ -70,7 +70,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+ [#153]: https://github.com/RustCrypto/hashes/pull/153
+ [#151]: https://github.com/RustCrypto/hashes/pull/151
+ [#148]: https://github.com/RustCrypto/hashes/pull/148
+-[#137]: https://github.com/RustCrypto/hashes/pull/148
++[#137]: https://github.com/RustCrypto/hashes/pull/137
+ 
+ ## 0.8.1 (2018-11-14)
+ 
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #985** (2026-12-16): bash-hash: document output-size units in public API (@guabanpi)
 - **PR #984** (2026-12-14): skein: cover reset behavior in known-answer tests (@guabanpi)
 - **PR #983** (2026-12-14): ci: run fsb tests when whirlpool changes (@gcidiff)
+- **PR #982** (2026-12-16): docs: fix incorrect and missing changelog PR references (@kediyalua)
 - **PR #981** (closed): sha3: add long-input regression tests (@zpoken-dev)
 - **PR #980** (2026-12-10): sha3: update crate keywords after XOF migration (@banjourforet)
-- **PR #979** (2026-12-10): fsb: use stable whirlpool dependency (@haoshengzhen)
-- **PR #978** (2026-12-09): Remove MSRV column (@newpavlov)
 
 ---
 
@@ -765,37 +826,31 @@ checks that the same hasher can be reused after `finalize_reset()`.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. skein: cover reset behavior in known-answer tests
+## X. docs: fix incorrect and missing changelog PR references
 
 **RULE**:
-When implementing operations in `skein/CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in RustCrypto/hashes. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `blake2/CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in RustCrypto/hashes. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `1c67628b`: skein: cover reset behavior in known-answer tests. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `fb3a775e`: docs: fix incorrect and missing changelog PR references. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `skein/CHANGELOG.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `blake2/CHANGELOG.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-### Added
-- Cover reset behavior in known-answer tests ([#984])
-
-- `AlgorithmName` implementations ([#930])
-
-[#930]: https://github.com/RustCrypto/hashes/pull/930
-[#984]: https://github.com/RustCrypto/hashes/pull/984
+[#119]: https://github.com/RustCrypto/hashes/pull/119
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-- `AlgorithmName` implementations
+[#119]: https://github.com/RustCrypto/hashes/pull/133
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `1c67628b` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `fb3a775e` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

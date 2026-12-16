@@ -3053,10 +3053,10 @@
     "repository": "RustCrypto/hashes",
     "platform": "github",
     "sourceUrl": "https://github.com/RustCrypto/hashes",
-    "sourceVersion": "1c67628b",
+    "sourceVersion": "d81f576a",
     "license": "PERMISSIVE_OPEN_SOURCE",
-    "contentHash": "35eb6c9f51e84e27aac3b57d0d91a61a5c5c039cb5d9aa2ff3d99c73e38c20fd",
-    "lastHarvestedAt": "2026-12-14T20:21:09.931Z",
+    "contentHash": "53fa84480de992746b1b7209df95acb219a99aecd0918127a2202b988adcfa91",
+    "lastHarvestedAt": "2026-12-16T15:13:10.711Z",
     "learningId": "learn-github-rustcrypto-hashes"
   },
   "onlook-dev-onlook": {
@@ -3553,10 +3553,10 @@
     "repository": "ratatui/ratatui",
     "platform": "github",
     "sourceUrl": "https://github.com/ratatui/ratatui",
-    "sourceVersion": "2fef8c34",
+    "sourceVersion": "7a6bfb1a",
     "license": "MIT",
-    "contentHash": "6ab00c60655197107b41985ef0d24bf8a09c72dc5f722740aba68a3042dc69f8",
-    "lastHarvestedAt": "2026-12-15T00:36:37.025Z",
+    "contentHash": "3876c289d1ea68a1c55c1c3e8f0b75a6e7158a166e677f3c91765ce51d1adf25",
+    "lastHarvestedAt": "2026-12-16T15:13:01.560Z",
     "learningId": "learn-github-ratatui-ratatui"
   },
   "invertase-react-native-firebase": {
@@ -5623,10 +5623,10 @@
     "repository": "ytsaurus/ytsaurus",
     "platform": "github",
     "sourceUrl": "https://github.com/ytsaurus/ytsaurus",
-    "sourceVersion": "84680996",
+    "sourceVersion": "16f7fffb",
     "license": "Apache-2.0",
-    "contentHash": "c763d1927c5ca71506c5c3592762cf042888cc7f82b274477ff76240c6c9bc74",
-    "lastHarvestedAt": "2026-12-15T07:10:20.535Z",
+    "contentHash": "b814963b4d34efb22173f41c89b6d5cb2d83b7e6fc37d394ae1264079eb1256e",
+    "lastHarvestedAt": "2026-12-16T15:13:14.607Z",
     "learningId": "learn-github-ytsaurus-ytsaurus"
   },
   "franken-ui-ui": {
@@ -6793,10 +6793,10 @@
     "repository": "projectcontour/contour",
     "platform": "github",
     "sourceUrl": "https://github.com/projectcontour/contour",
-    "sourceVersion": "8cd8c20e",
+    "sourceVersion": "0b291e23",
     "license": "Apache-2.0",
-    "contentHash": "4e2c15fa1d45e84ebec9dcc0ba76b64ef68be62e967ad1779783b7a9e38588a3",
-    "lastHarvestedAt": "2026-12-15T10:35:59.046Z",
+    "contentHash": "f67152bdb440c83e426b9a67c0bf74d4f5ea68942afbf87ca08671185edd5e5d",
+    "lastHarvestedAt": "2026-12-16T15:13:08.963Z",
     "learningId": "learn-github-projectcontour-contour"
   },
   "topoteretes-cognee": {
@@ -11365,8 +11365,8 @@
     "sourceUrl": "https://huggingface.co/LiquidAI/LFM3-1.7B",
     "sourceVersion": "hf-liquidai-lfm3-1.7b",
     "license": "Open-Source",
-    "contentHash": "3e86aaf71265b13314e21a98cbcf20b149884fb180748c1753da232473dfc8af",
-    "lastHarvestedAt": "2026-12-08T11:13:19.483Z",
+    "contentHash": "040ab45d77010592defab8841fab487bbfe66628f46515829b60c7259aafead5",
+    "lastHarvestedAt": "2026-12-16T15:12:58.217Z",
     "learningId": "learn-huggingface-liquidai-lfm3-1-7b"
   },
   "michael-denyer-pstack-claude": {

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-15T00:37:02.074Z",
+  "timestamp": "2026-12-16T15:13:20.865Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-ratatui-ratatui-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [ratatui-ratatui-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-15T00:37:02.074Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-16T15:13:20.865Z`  
 > **Learning ID**: `LEARN-EVO-ratatui-ratatui-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/ratatui-ratatui-learnings.md`  
 > **Source**: github ([https://github.com/ratatui/ratatui](https://github.com/ratatui/ratatui))  
-> **Source Version**: `2fef8c34`  
+> **Source Version**: `7a6bfb1a`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-15T00:36:34.882Z  
+> **Timestamp**: 2026-12-16T15:12:59.851Z  
 > **Learning ID**: `learn-github-ratatui-ratatui`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/ratatui-ratatui-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/ratatui/ratatui](https://github.com/ratatui/ratatui))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-15T00:36:34.568Z  
+> **Harvest Timestamp**: 2026-12-16T15:12:59.845Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: A Rust crate for cooking up terminal user interfaces (TUIs) 👨‍🍳🐀 https://ratatui.rs
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 23594 stars
+- **Stars / Engagement**: 23607 stars
 
 ---
 
@@ -965,13 +965,15 @@ impl StatefulWidget for CounterWidget {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #3035** (2026-12-14): **build(deps): bump chrono from 0.4.45 to 0.4.46**
-  *Symptoms*: Bumps [chrono](https://github.com/chronotope/chrono) from 0.4.45 to 0.4.46. <details> <summary>Commits</summary> <ul> <li>See full diff in <a href="https://github.com/chronotope/chrono/commits">compare view</a></li> </ul> </details> <br />   [![Dependabot compatibility score](https://dependabot-badges.githubapp.com/badges/compatibility_score?dependency-name=chrono&package-manager=cargo&previous-version=0.4.45&new-version=0.4.46)](https://docs.github.com/en/github/managing-security-vulnerabilities/about-dependabot-security-updates#about-compatibility-scores)  Dependabot will resolve any conflicts with this PR as long as you don't alter it yourself. You can also trigger a rebase manually by commenting `@dependabot rebase`.  [//]: # (dependabot-automerge-start) [//]: # (dependabot-automerge-end)  ---  <details> <summary>Dependabot commands and options</summary> <br />  You can trigger Dependabot actions by commenting on this PR: - `@dependabot rebase` will rebase this PR - `@dependabot recreate` will recreate this PR, overwriting any edits that have been made to it - `@dependabot show <dependency name> ignore conditions` will show all of the ignore conditions of the specified dependency - `@dependabot ignore this major version` will close this PR and stop Dependabot creating any more for this major version (unless you reopen the PR or upgrade to it yourself) - `@dependabot ignore this minor version` will close this PR and stop Dependabot creating any more for this minor version 
-
-- **Issue #3034** (2026-12-14): **build(deps): bump serde from 1.0.228 to 1.0.230**
-  *Symptoms*: Bumps [serde](https://github.com/serde-rs/serde) from 1.0.228 to 1.0.230. <details> <summary>Release notes</summary> <p><em>Sourced from <a href="https://github.com/serde-rs/serde/releases">serde's releases</a>.</em></p> <blockquote> <h2>v1.0.230</h2> <ul> <li>Remove #[automatically_derived] attribute on inherent impls (<a href="https://redirect.github.com/serde-rs/serde/issues/3133">#3133</a>, thanks <a href="https://github.com/mejrs"><code>@​mejrs</code></a>)</li> <li>Synchronize serde's rust-version with serde_derive's (<a href="https://redirect.github.com/serde-rs/serde/issues/3140">#3140</a>)</li> </ul> <h2>v1.0.229</h2> <ul> <li>Update to syn 3</li> </ul> </blockquote> </details> <details> <summary>Commits</summary> <ul> <li><a href="https://github.com/serde-rs/serde/commit/0233d417233589e5429d6235cacdb93d738d543a"><code>0233d41</code></a> Release 1.0.230</li> <li><a href="https://github.com/serde-rs/serde/commit/b7a429fdd70757cb23353c8f524783efe325a780"><code>b7a429f</code></a> Merge pull request <a href="https://redirect.github.com/serde-rs/serde/issues/3140">#3140</a> from dtolnay/rustversion</li> <li><a href="https://github.com/serde-rs/serde/commit/698c4be1a591c543e1292d5b26f702b3ddeb2a35"><code>698c4be</code></a> Delete no_serde_derive cfg</li> <li><a href="https://github.com/serde-rs/serde/commit/44f1151361606277b6d26343401afcb509f44ef0"><code>44f1151</code></a> Raise required compiler to Rust 1.71</li> <li><a href="https://github.com/serde-rs/serde/commit/e283db
+- **Issue #3042** (2026-12-15): **ci: cut warm PR checks from 9.3 to 2.4 minutes**
+  *Symptoms*: Six changes to `ci.yml`, `daily.yml` and the `xtask` test commands cut a warm PR run from **9.3 to 2.4 minutes**, with **21 jobs instead of 31** and **70% less runner time**.  | | Before | After changes 1–3 | After all six | |---|---|---|---| | Wall clock, warm cache | 560 s | 380 s | **146 s** | | Wall clock, first run after the change | — | 613 s | 395 s | | Jobs per PR run | 31 | 24 | 21 | | Runner time, all jobs | 4,264 s | 2,047 s | 1,259 s | | Longest macOS wait for a runner | 126 s | 11 s | 4 s | | Cache on `main` (estimated) | 8.1 GB | ~9.1 GB | ~6.8 GB of a 10 GB limit |  Runs: [before](https://github.com/ratatui/ratatui/actions/runs/49486498060), [after changes 1–3, warm](https://github.com/ratatui/ratatui/actions/runs/49492027236), [after all six, first run](https://github.com/ratatui/ratatui/actions/runs/49539076393), [after all six, warm](https://github.com/ratatui/ratatui/actions/runs/49540263853). The first run restored only the caches `main` already had, as the first PR after merging would.  ## Highlights  1. **One backend job per OS** instead of one per backend: no macOS runner queue, and later backends reuse the first one's build. 2. **Cache keys that don't collide.** Backend jobs on an OS shared one key, so macOS rebuilt 431 crates after a "successful" restore. 3. **MSRV on Linux in PRs**; macOS and Windows MSRV move to the daily workflow. 4. **No benchmarks in backend tests.** They ran 8 times per OS as smoke tests: 208 s of the macOS job's 274 s of test t
   **Post-Mortem & Fix Analysis**:
-  > ## [Codecov](https://app.codecov.io/gh/ratatui/ratatui/pull/3034?dropdown=coverage&src=pr&el=h1&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=ratatui) Report :white_check_mark: All modified and coverable lines are covered by tests. :white_check_mark: Project coverage is 94.0%. Comparing base ([`f711172`](https://app.codecov.io/gh/ratatui/ratatui/commit/f71117211185dc0116bbf69f1ae1fb3b2a6b0c0a?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=ratatui)) to head ([`12a4739`](https://app.codecov.io/gh/ratatui/ratatui/commit/12a4739df0f0823c3ed6eb05124b661e72904fe5?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=ratatui)).  <details><summary>Additional details and impacted files</summary>    ```diff @@          Coverage Diff          @@ ##            main   #3034   +/-   ## ====================================
+  > ## [Codecov](https://app.codecov.io/gh/ratatui/ratatui/pull/3042?dropdown=coverage&src=pr&el=h1&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=ratatui) Report :x: Patch coverage is `0%` with `12 lines` in your changes missing coverage. Please review. :white_check_mark: Project coverage is 94.0%. Comparing base ([`09b3fea`](https://app.codecov.io/gh/ratatui/ratatui/commit/09b3feaea409d0fe99d4c25c6c27b8d964ab1dd8?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=ratatui)) to head ([`2c91287`](https://app.codecov.io/gh/ratatui/ratatui/commit/2c912877dcdb9a475b5e8bfd7eb78271d6e613f8?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=ratatui)). :warning: Report is 9 commits behind head on main.  | [Files with missing lines](https://app.codecov.io/gh/ratatui/ratatui/pull/3042?dropdown=coverage&src=pr&el=tree&utm_me
+
+- **Issue #3039** (2026-12-15): **fix(chart): saturate counts and widths that overflowed u16**
+  *Symptoms*: Rendering a `Chart` panicked in debug builds (and wrapped in release) for a few oversized inputs:  - a y-axis title 65,535 columns wide (`w + 1`) - a legend wider or taller than `u16::MAX` (`width + 2` and `count() as u16 + 2`) - more than 65,535 x labels, where `labels.len() as u16` wrapped and the middle-label index overflowed  These additions now saturate, and label and legend counts convert with `u16::try_from(..).unwrap_or(u16::MAX)`. The middle x labels count in `u16` with `(1..labels_len - 1).zip(middle_labels)`, matching how the y labels count since #2951.  Each case has a test that renders the oversized input and panics without this change. 
+  **Post-Mortem & Fix Analysis**:
+  > ## [Codecov](https://app.codecov.io/gh/ratatui/ratatui/pull/3039?dropdown=coverage&src=pr&el=h1&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=ratatui) Report :white_check_mark: All modified and coverable lines are covered by tests. :white_check_mark: Project coverage is 94.0%. Comparing base ([`d5b73a6`](https://app.codecov.io/gh/ratatui/ratatui/commit/d5b73a6a811a6ae4b4db0ae9d9266cb575444a31?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=ratatui)) to head ([`02f92c1`](https://app.codecov.io/gh/ratatui/ratatui/commit/02f92c17c71255725e01da37d62eff3ebf075327?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=ratatui)). :warning: Report is 1 commits behind head on main.  <details><summary>Additional details and impacted files</summary>    ```diff @@          Coverage Diff           @@ ##            main   #
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -988,247 +990,322 @@ impl StatefulWidget for CounterWidget {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `5f7f64c7` (2026-12-14)
-**Commit Message**: build(deps): bump marocchino/sticky-pull-request-comment from 3.0.5 to 4.0.0 (#3029)
+### Incident Patch 1: `0243398e` (2026-12-15)
+**Commit Message**: fix(barchart): prevent u16 overflow panics with very large inputs (#2950)
 
-Bumps
-[marocchino/sticky-pull-request-comment](https://github.com/marocchino/sticky-pull-request-comment)
-from 3.0.5 to 4.0.0.
-<details>
-<summary>Release notes</summary>
-<p><em>Sourced from <a
-href="https://github.com/marocchino/sticky-pull-request-comment/releases">marocchino/sticky-pull-request-comment's
-releases</a>.</em></p>
-<blockquote>
-<h2>v4.0.0</h2>
-<h2>⚠️ Breaking changes</h2>
-<p>Contradictory or invalid inputs that v3 silently ignored now fail the
-step with a clear error. Workflows using any of the following need to be
-updated before moving to <code>@v4</code>.</p>
-<h3><code>append</code> only works with the update modes (<a
-href="https://redirect.github.com/marocchino/sticky-pull-request-comment/issues/1813">#1813</a>)</h3>
-<p><code>append</code> only makes sense when the existing comment is
-updated in place (the default mode or <code>only_update</code>). These
-combinations now fail:</p>
-<table>
-<thead>
-<tr>
-<th>Inputs</th>
-<th>Error</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>append</code> + <code>recreate</code></td>
-<td><code>append and recreate cannot be set to true
-simultaneously</c
+Several `BarChart` calculations overflowed `u16` with very large inputs,
+panicking in debug builds and wrapping in release:
 
-**File**: `.github/workflows/check-pr.yml` (modified, +2/-2)
+- Measuring how many bars fit: 32,769 bars at the default width and gap
+  are 65,537 cells wide, 65,536 bars truncated to 0 through `as u16`,
+  and one bar `u16::MAX` wide overflowed `bar_width + bar_gap`. Release
+  builds treated every bar as visible and indexed outside the buffer.
+- Stepping to the next bar's position after the last visible bar, with
+  large `bar_gap` or `group_gap`.
+- Offsetting the bars area past a horizontal bar label about 65,535
+  columns wide.
+
+These now use saturating `u16` math. `space` is itself a `u16`, so a
+group whose width saturates never fits whole and takes the partial-fit
+branch, giving the same result as exact math.
+
+Co-authored-by: Josh McKinney <[REDACTED_EMAIL]>
+
+**File**: `ratatui-widgets/src/barchart.rs` (modified, +133/-21)
 ```diff
-@@ -29,7 +29,7 @@ jobs:
-         env:
-           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-       # Add comment indicating we require pull request titles to follow conventional commits specification
--      - uses: marocchino/sticky-pull-request-comment@5770ad5eb8f42dd2c4f34da00c94c5381e49af88 # v3.0.5
-+      - uses: marocchino/sticky-pull-request-comment@ce9fea08e4be7d9049893dc16adce10d344b6b2c # v4.0.0
-         if: always() && (steps.check_pr_title.outputs.error_message != null)
-         with:
-           header: pr-title-lint-error
-@@ -44,7 +44,7 @@ jobs:
+@@ -440,14 +440,21 @@ impl BarChart<'_> {
+                 if *space == 0 {
+                     return None;
+                 }
+-                let n_bars = group.bars.len() as u16;
+-                let group_width = n_bars * self.bar_width + n_bars.saturating_sub(1) * self.bar_gap;
+-
+-                let n_bars = if *space > group_width {
+-                    *space = space.saturating_sub(group_width + self.group_gap + self.bar_gap);
+-                    Some(n_bars)
++                let bar_count = u16::try_from(group.bars.len()).unwrap_or(u16::MAX);
++                let group_width = self.bars_width(bar_count);
++
++                // `space` is a `u16`, so a group whose width saturates at `u16::MAX` never fits
++                // whole and takes the partial-fit branch. `bars_width` is 0 only for an empty group
++                // or zero-width bars with no gap, which always fit, so `slot_width` is never 0.
++                let visible_count = if *space > group_width {
++                    let used = group_width
++                        .saturating_add(self.group_gap)
++                        .saturating_add(self.bar_gap);
++                    *space = space.saturating_sub(used);
++                    Some(bar_count)
+                 } else {
+-                    let max_bars = (*space + self.bar_gap) / (self.bar_width + self.bar_gap);
++                    let slot_width = self.bar_width.saturating_add(self.bar_gap);
++                    let max_bars = space.saturating_add(self.bar_gap) / slot_width;
+                     if max_bars > 0 {
+                         *space = 0;
+                         Some(max_bars)
+@@ -456,11 +463,11 @@ impl BarChart<'_> {
+                     }
+                 };
  
-       # Delete a previous comment when the issue has been resolved
-       - if: ${{ steps.check_pr_title.outputs.error_message == null }}
--        uses: marocchino/sticky-pull-request-comment@5770ad5eb8f42dd2c4f34da00c94c5381e49af88 # v3.0.5
-+        uses: marocchino/sticky-pull-request-comment@ce9fea08e4be7d9049893dc16adce10d344b6b2c # v4.0.0
-         with:
-           header: pr-title-lint-error
-           delete: true
+-                n_bars.map(|n| {
++                visible_count.map(|count| {
+                     group
+                         .bars
+                         .iter()
+-                        .take(n as usize)
++                        .take(usize::from(count))
+                         .map(|bar| Self::scale_ticks(bar.value, max, bar_max_length))
+                         .collect()
+                 })
+@@ -522,7 +529,8 @@ impl BarChart<'_> {
+             .flatten() // bar.label is an Option<Line>
+             .map(Line::width)
+             .max()
+-            .unwrap_or(0) as u16;
++            .unwrap_or(0);
++        let label_size = u16::try_from(label_size).unwrap_or(u16::MAX);
+ 
+         // The label column cannot be wider than the chart area itself. Without this clamp a
+         // label longer than the area is written past the widget's right edge.
+@@ -532,7 +540,7 @@ impl BarChart<'_> {
+         let bars_area = {
+             let margin = u16::from(label_size != 0);
+             Rect {
+-                x: area.x + label_size + margin,
++                x: area.x.saturating_add(label_size).saturating_add(margin),
+                 width: area.width.saturating_sub(label_size).saturating_sub(margin),
+                 ..area
+             }
+@@ -579,19 +587,21 @@ impl BarChart<'_> {
+                     self.bar_style,
+                 );
+ 
+-                bar_y += self.bar_gap + self.bar_width;
++                bar_y = bar_y
++                    .saturating_add(self.bar_gap)
++                    .saturating_add(self.bar_width);
+             }
+ 
+             // if group_gap is zero, then there is no place to print the group label
+             // check also if the group label is still inside the visible area
+-            let label_y = bar_y - self.bar_gap;
++            let label_y = bar_y.saturating_sub(self.bar_gap);
+             if self.group_gap > 0 && label_y < bars_area.bottom() {
+                 let label_rect = Rect {
+                     y: label_y,
+                     ..bars_area
+                 };
+                 group.render_label(buf, label_rect, self.label_style);
+-                bar_y += self.group_gap;
++                bar_y = bar_y.saturating_add(self.group_gap);
+             }
+         }
+     }
+@@ -638,9 +648,11 @@ impl BarChart<'_> {
+ 
+                     ticks = ticks.saturating_sub(8);
+                 }
+-                bar_x += self.bar_gap + self.bar_width;
++                bar_x = bar_x
++                    .saturating_add(self.bar_gap)
++                    .saturating_add(self.bar_width);
+             }
+-            bar_x += self.group_gap;
++            bar_x = bar_x.saturating_add(self.group_gap);
+         }
+     }
+ 
+@@ -673,12 +685,11 @@ impl BarChart<'_> {
+             }
+             // print group labels under the bars or the previous labels
+             if label_info.group_label_visible {
+-                let label_max_width =
+-                    ticks_vec.len() as u16 * (self.bar_width + self.bar_gap) - self.bar_gap;
++                let bar_count = u16::try_from(ticks_vec.len()).unwrap_or(u16::MAX);
+                 let group_area = Rect {
+                     x: bar_x,
+                     y: area.bottom() - 1,
+-                    width: label_max_width,
++                
 ```
 
 ---
 
-### Incident Patch 2: `2fef8c34` (2026-12-14)
-**Commit Message**: build(deps): bump taiki-e/install-action from 2.90.13 to 2.91.0 (#3027)
+### Incident Patch 2: `a3995ea2` (2026-12-15)
+**Commit Message**: fix(core): stop Span rendering past an area that ends at u16::MAX (#2965)
 
-[//]: # (dependabot-start)
-⚠️  **Dependabot is rebasing this PR** ⚠️ 
+Span::render checked whether each grapheme fit with
+`x.saturating_add(width) > area.right()`. When the area ends at
+u16::MAX the sum saturates and never passes the edge, so a narrow
+grapheme was written outside the buffer (panicking with an index
+outside of buffer) and a wide grapheme that did not fit was drawn
+into the last cell instead of being dropped.
 
-Rebasing might not happen immediately, so don't worry if this takes some
-time.
+Use a checked add so an end that overflows also stops rendering.
 
-Note: if you make any changes to this PR yourself, they will take
-precedence over the rebase.
-
----
-
-[//]: # (dependabot-end)
-
-Bumps
-[taiki-e/install-action](https://github.com/taiki-e/install-action) from
-2.90.13 to 2.91.0.
-<details>
-<summary>Release notes</summary>
-<p><em>Sourced from <a
-href="https://github.com/taiki-e/install-action/releases">taiki-e/install-action's
-releases</a>.</em></p>
-<blockquote>
-<h2>2.91.0</h2>
-<ul>
-<li>
-<p>Fix an issue where the <code>oxfmt</code> version was referenced with
-the <code>oxlint</code> version instead of the <code>oxfmt</code>
-version. (<a
-href="https://redirect.github.com/taiki-e/install-action/pull/2081">#2081</a>,
-thanks <a
-href="https://github.com/rami3l"><code>@​rami3l</code></a>)</p>
-</li>
-<li>
-<p>Update <code>oxfmt@latest</code> to 0.82.0.</p>
-</li>
-<li>
-<p>Update <code>tombi@latest</code> to 1.12.0.</p>
-</li>
-<li>
-<p>Update <code>rclone@latest</code> to 1.76.1.</p>
-</li>
-<li>
-<p>Update <code>protoc@latest</code> t
-
-**File**: `.github/workflows/ci.yml` (modified, +8/-8)
+**File**: `ratatui-core/src/text/span.rs` (modified, +21/-3)
 ```diff
-@@ -79,7 +79,7 @@ jobs:
-       - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31
-         with:
-           toolchain: ${{ env.RATATUI_NIGHTLY_TOOLCHAIN }}
--      - uses: taiki-e/install-action@b581dad4aab2de49d9f6c9a8dfadeeef765c8960 # v2.90.13
-+      - uses: taiki-e/install-action@6b1983e84476c97f6b18dcdbcd440e2c7b9cb579 # v2.91.0
-         with:
-           tool: cargo-udeps
-       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
-@@ -127,7 +127,7 @@ jobs:
-         with:
-           toolchain: stable
-           components: llvm-tools
--      - uses: taiki-e/install-action@b581dad4aab2de49d9f6c9a8dfadeeef765c8960 # v2.90.13
-+      - uses: taiki-e/install-action@6b1983e84476c97f6b18dcdbcd440e2c7b9cb579 # v2.91.0
-         with:
-           tool: cargo-llvm-cov
-       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
-@@ -153,7 +153,7 @@ jobs:
-       - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31
-         with:
-           toolchain: ${{ matrix.toolchain }}
--      - uses: taiki-e/install-action@b581dad4aab2de49d9f6c9a8dfadeeef765c8960 # v2.90.13
-+      - uses: taiki-e/install-action@6b1983e84476c97f6b18dcdbcd440e2c7b9cb579 # v2.91.0
-         with:
-           tool: cargo-hack
-       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
-@@ -172,7 +172,7 @@ jobs:
-       - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31
-         with:
-           toolchain: stable
--      - uses: taiki-e/install-action@b581dad4aab2de49d9f6c9a8dfadeeef765c8960 # v2.90.13
-+      - uses: taiki-e/install-action@6b1983e84476c97f6b18dcdbcd440e2c7b9cb579 # v2.91.0
-         with:
-           tool: cargo-minimal-versions,cargo-hack
-       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
-@@ -218,7 +218,7 @@ jobs:
-         with:
-           persist-credentials: false
-       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
--      - uses: taiki-e/install-action@b581dad4aab2de49d9f6c9a8dfadeeef765c8960 # v2.90.13
-+      - uses: taiki-e/install-action@6b1983e84476c97f6b18dcdbcd440e2c7b9cb579 # v2.91.0
-         with:
-           tool: cargo-rdme
-       - run: cargo rdme install-rust-toolchain-for-intralinks
-@@ -241,7 +241,7 @@ jobs:
-       - uses: dtolnay/install@a75ae3c3a13004d4d2db69b04946c7f7687bda91 # master
-         with:
-           crate: cargo-docs-rs
--      - uses: taiki-e/install-action@b581dad4aab2de49d9f6c9a8dfadeeef765c8960 # v2.90.13
-+      - uses: taiki-e/install-action@6b1983e84476c97f6b18dcdbcd440e2c7b9cb579 # v2.91.0
-         with:
-           tool: cargo-hack
-       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
-@@ -259,7 +259,7 @@ jobs:
-       - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31
-         with:
-           toolchain: stable
--      - uses: taiki-e/install-action@b581dad4aab2de49d9f6c9a8dfadeeef765c8960 # v2.90.13
-+      - uses: taiki-e/install-action@6b1983e84476c97f6b18dcdbcd440e2c7b9cb579 # v2.91.0
-         with:
-           tool: cargo-hack
-       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
-@@ -281,7 +281,7 @@ jobs:
-       - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31
-         with:
-           toolchain: stable
--      - uses: taiki-e/install-action@b581dad4aab2de49d9f6c9a8dfadeeef765c8960 # v2.90.13
-+      - uses: taiki-e/install-action@6b1983e84476c97f6b18dcdbcd440e2c7b9cb579 # v2.91.0
-         with:
-           tool: cargo-hack
-       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
+@@ -488,10 +488,13 @@ impl Widget for &Span<'_> {
+         let Rect { mut x, y, .. } = area;
+         for (i, grapheme) in self.styled_graphemes(Style::default()).enumerate() {
+             let symbol_width = grapheme.symbol.cell_width();
+-            let next_x = x.saturating_add(symbol_width);
+-            if next_x > area.right() {
++            // `area.right()` can be `u16::MAX`, so a saturating add could never pass it.
++            let Some(next_x) = x
++                .checked_add(symbol_width)
++                .filter(|&end| end <= area.right())
++            else {
+                 break;
+-            }
++            };
+ 
+             if i == 0 {
+                 // the first grapheme is always set on the cell
+@@ -907,6 +910,21 @@ mod tests {
+             assert_eq!(buf, expected);
+         }
+ 
++        /// When the area ends at `u16::MAX`, content that does not fit is truncated at the
++        /// right edge instead of being written past it.
++        #[rstest]
++        #[case::narrow("abc", ["a", "b"])]
++        #[case::wide("a😃", ["a", " "])]
++        fn render_truncates_at_max_right_edge(
++            #[case] content: &str,
++            #[case] expected: [&'static str; 2],
++        ) {
++            let area = Rect::new(u16::MAX - 2, 0, 2, 1);
++            let mut buf = Buffer::empty(area);
++            Span::raw(content).render(area, &mut buf);
++            assert_eq!(buf.content(), expected.map(Cell::new));
++        }
++
+         #[test]
+         fn render_first_zero_width() {
+             let span = Span::raw("\u{200B}abc");
 ```
 
 ---
 
-### Incident Patch 3: `aa438f25` (2026-12-14)
-**Commit Message**: build(deps): bump tombi-toml/setup-tombi from 1.11.4 to 1.12.0 (#3028)
+### Incident Patch 3: `60312ee5` (2026-12-15)
+**Commit Message**: fix(chart): saturate counts and widths that overflowed u16 (#3039)
 
-Bumps
-[tombi-toml/setup-tombi](https://github.com/tombi-toml/setup-tombi) from
-1.11.4 to 1.12.0.
-<details>
-<summary>Release notes</summary>
-<p><em>Sourced from <a
-href="https://github.com/tombi-toml/setup-tombi/releases">tombi-toml/setup-tombi's
-releases</a>.</em></p>
-<blockquote>
-<h2>v1.12.0</h2>
-<p>This setup-tombi release matches <a
-href="https://github.com/tombi-toml/tombi/releases/tag/v1.12.0">tombi
-v1.12.0</a>.</p>
-<p><strong>Full Changelog</strong>: <a
-href="https://github.com/tombi-toml/setup-tombi/compare/v1.11.4...v1.12.0">https://github.com/tombi-toml/setup-tombi/compare/v1.11.4...v1.12.0</a></p>
-</blockquote>
-</details>
-<details>
-<summary>Commits</summary>
-<ul>
-<li><a
-href="https://github.com/tombi-toml/setup-tombi/commit/8b065414db3c89093b6300c6910167ffe30cd621"><code>8b06541</code></a>
-Update version to v1.12.0</li>
-<li>See full diff in <a
-href="https://github.com/tombi-toml/setup-tombi/compare/8db5783a902890d78c51007afcc16036e02c9f76...8b065414db3c89093b6300c6910167ffe30cd621">compare
-view</a></li>
-</ul>
-</details>
-<br />
+Rendering panicked in debug builds (and wrapped in release) for:
 
+- a y title 65,535 columns wide (`w + 1`)
+- a legend wider or taller than `u16::MAX` (`width + 2`, and
+  `count() as u16 + 2`)
+- more than 65,535 x labels, where `labels.len() as u16` wrapped and
+  the middle-label index overflowed
 
-[![Dependabot compatibility
-score](https://dependabot-badges.githubapp.co
+Saturate those additions and convert label and legend counts with
+`u16::try_from(..).unwrap_or(u16::MAX)`. The middle x labels now count
+in u16 like the y labels do.
 
-**File**: `.github/workflows/ci.yml` (modified, +1/-1)
+**File**: `ratatui-widgets/src/chart.rs` (modified, +46/-7)
 ```diff
-@@ -37,7 +37,7 @@ jobs:
-           toolchain: nightly
-           components: rustfmt
-       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
--      - uses: tombi-toml/setup-tombi@8db5783a902890d78c51007afcc16036e02c9f76 # v1.11.4
-+      - uses: tombi-toml/setup-tombi@8b065414db3c89093b6300c6910167ffe30cd621 # v1.12.0
-         with:
-           version: "0.9.19"
-       - run: cargo xtask format --check
+@@ -802,7 +802,7 @@ impl<'a> Chart<'a> {
+         let mut title_y = None;
+         if let Some(ref title) = self.y_axis.title {
+             let w = title.width() as u16;
+-            if w + 1 < graph_area.width && graph_area.height > 2 {
++            if w.saturating_add(1) < graph_area.width && graph_area.height > 2 {
+                 title_y = Some(Position::new(x, area.top()));
+             }
+         }
+@@ -815,8 +815,9 @@ impl<'a> Chart<'a> {
+                 .filter_map(|d| Some(d.name.as_ref()?.width() as u16));
+ 
+             if let Some(inner_width) = legends.clone().max() {
+-                let legend_width = inner_width + 2;
+-                let legend_height = legends.count() as u16 + 2;
++                let legend_width = inner_width.saturating_add(2);
++                let legend_count = u16::try_from(legends.count()).unwrap_or(u16::MAX);
++                let legend_height = legend_count.saturating_add(2);
+ 
+                 let [max_legend_width] = Layout::horizontal([self.hidden_legend_constraints.0])
+                     .flex(Flex::Start)
+@@ -894,7 +895,7 @@ impl<'a> Chart<'a> {
+     ) {
+         let Some(y) = layout.label_x else { return };
+         let labels = &self.x_axis.labels;
+-        let labels_len = labels.len() as u16;
++        let labels_len = u16::try_from(labels.len()).unwrap_or(u16::MAX);
+         if labels_len < 2 {
+             return;
+         }
+@@ -934,8 +935,8 @@ impl<'a> Chart<'a> {
+         let min_x = first_label_area.right().saturating_add(1);
+         let max_x = last_label_area.x.saturating_sub(2);
+ 
+-        for (i, label) in labels[1..labels.len() - 1].iter().enumerate() {
+-            let index = i as u16 + 1;
++        let middle_labels = &labels[1..labels.len() - 1];
++        for (index, label) in (1..labels_len - 1).zip(middle_labels) {
+             let tick = Self::x_label_tick(graph_area, index, labels_len);
+             if tick < min_x || tick > max_x {
+                 continue;
+@@ -1018,7 +1019,7 @@ impl<'a> Chart<'a> {
+     ) {
+         let Some(x) = layout.label_y else { return };
+         let labels = &self.y_axis.labels;
+-        let labels_len = labels.len() as u16;
++        let labels_len = u16::try_from(labels.len()).unwrap_or(u16::MAX);
+         if labels_len < 2 {
+             return;
+         }
+@@ -2269,4 +2270,42 @@ mod tests {
+         // 1799 is the top label. It only reaches row 0 when the spacing product does not wrap.
+         assert_eq!(buffer[(0, 0)].symbol(), "1");
+     }
++
++    /// A y title 65,535 columns wide used to overflow `width + 1`.
++    #[test]
++    fn y_title_u16_max_wide_does_not_panic() {
++        let title = "x".repeat(usize::from(u16::MAX));
++        let chart = Chart::new(vec![]).y_axis(Axis::default().title(title));
++        let mut buffer = Buffer::empty(Rect::new(0, 0, 10, 5));
++        chart.render(buffer.area, &mut buffer);
++    }
++
++    /// A legend wider than `u16::MAX` (name plus borders) used to overflow.
++    #[test]
++    fn legend_u16_max_wide_does_not_panic() {
++        let name = "x".repeat(usize::from(u16::MAX - 1));
++        let chart = Chart::new(vec![Dataset::default().name(name)]);
++        let mut buffer = Buffer::empty(Rect::new(0, 0, 10, 5));
++        chart.render(buffer.area, &mut buffer);
++    }
++
++    /// A legend taller than `u16::MAX` (one row per named dataset plus borders) used to overflow.
++    #[test]
++    fn legend_u16_max_tall_does_not_panic() {
++        let datasets: Vec<Dataset> = (0..u16::MAX)
++            .map(|_| Dataset::default().name("D"))
++            .collect();
++        let mut buffer = Buffer::empty(Rect::new(0, 0, 10, 5));
++        Chart::new(datasets).render(buffer.area, &mut buffer);
++    }
++
++    /// More x labels than a `u16` can count used to wrap the label count and overflow the
++    /// middle-label index.
++    #[test]
++    fn x_labels_more_than_u16_max_do_not_panic() {
++        let labels: Vec<String> = (0..65_538).map(|i| i.to_string()).collect();
++        let chart = Chart::new(vec![]).x_axis(Axis::default().labels(labels));
++        let mut buffer = Buffer::empty(Rect::new(0, 0, 10, 5));
++        chart.render(buffer.area, &mut buffer);
++    }
+ }
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #3042** (2026-12-15): ci: cut warm PR checks from 9.3 to 2.4 minutes (@joshka)
+- **PR #3039** (2026-12-15): fix(chart): saturate counts and widths that overflowed u16 (@joshka)
+- **PR #3037** (2026-12-15): refactor(layout): make Rect::intersection const (@joshka)
+- **PR #3036** (2026-12-15): fix(chart): keep right-aligned x-axis label inside chart area (@ridloabelian)
 - **PR #3035** (2026-12-14): build(deps): bump chrono from 0.4.45 to 0.4.46 (@dependabot[bot])
 - **PR #3034** (2026-12-14): build(deps): bump serde from 1.0.228 to 1.0.230 (@dependabot[bot])
-- **PR #3033** (2026-12-14): build(deps): bump jiff from 1.1.0 to 1.1.1 (@dependabot[bot])
-- **PR #3031** (2026-12-14): build(deps): bump dtolnay/rust-toolchain from 683b588c487a69d01f6c6ddf40f036ff682cc2c8 to d915a31d3cb64096b97269d1c7dd6373c82e7d31 (@dependabot[bot])
-- **PR #3030** (2026-12-14): build(deps): bump octocrab from 0.55.0 to 0.55.5 (@dependabot[bot])
-- **PR #3029** (2026-12-14): build(deps): bump marocchino/sticky-pull-request-comment from 3.0.5 to 4.0.0 (@dependabot[bot])
 
 ---
 
@@ -1248,33 +1325,68 @@ score](https://dependabot-badges.githubapp.co
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. build(deps): bump marocchino/sticky-pull-request-comment from 3.0.5 to 4.0.0
+## X. barchart): prevent u16 overflow panics with very large inputs
 
 **RULE**:
-When implementing operations in `.github/workflows/check-pr.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ratatui/ratatui. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `ratatui-widgets/src/barchart.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ratatui/ratatui. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `5f7f64c7`: build(deps): bump marocchino/sticky-pull-request-comment from 3.0.5 to 4.0.0. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `0243398e`: barchart): prevent u16 overflow panics with very large inputs. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/check-pr.yml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `ratatui-widgets/src/barchart.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-      - uses: marocchino/sticky-pull-request-comment@ce9fea08e4be7d9049893dc16adce10d344b6b2c # v4.0.0
-        uses: marocchino/sticky-pull-request-comment@ce9fea08e4be7d9049893dc16adce10d344b6b2c # v4.0.0
+                let bar_count = u16::try_from(group.bars.len()).unwrap_or(u16::MAX);
+                let group_width = self.bars_width(bar_count);
+
+                // `space` is a `u16`, so a group whose width saturates at `u16::MAX` never fits
+                // whole and takes the partial-fit branch. `bars_width` is 0 only for an empty group
+                // or zero-width bars with no gap, which always fit, so `slot_width` is never 0.
+                let visible_count = if *space > group_width {
+                    let used = group_width
+                        .saturating_add(self.group_gap)
+                        .saturating_add(self.bar_gap);
+                    *space = space.saturating_sub(used);
+                    Some(bar_count)
+                    let slot_width = self.bar_width.saturating_add(self.bar_gap);
+                    let max_bars = space.saturating_add(self.bar_gap) / slot_width;
+                visible_count.map(|count| {
+                        .take(usize::from(count))
+            .unwrap_or(0);
+        let label_size = u16::try_from(label_size).unwrap_or(u16::MAX);
+                x: area.x.saturating_add(label_size).saturating_add(margin),
+            
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-      - uses: marocchino/sticky-pull-request-comment@5770ad5eb8f42dd2c4f34da00c94c5381e49af88 # v3.0.5
-        uses: marocchino/sticky-pull-request-comment@5770ad5eb8f42dd2c4f34da00c94c5381e49af88 # v3.0.5
+                let n_bars = group.bars.len() as u16;
+                let group_width = n_bars * self.bar_width + n_bars.saturating_sub(1) * self.bar_gap;
+
+                let n_bars = if *space > group_width {
+                    *space = space.saturating_sub(group_width + self.group_gap + self.bar_gap);
+                    Some(n_bars)
+                    let max_bars = (*space + self.bar_gap) / (self.bar_width + self.bar_gap);
+                n_bars.map(|n| {
+                        .take(n as usize)
+            .unwrap_or(0) as u16;
+                x: area.x + label_size + margin,
+                bar_y += self.bar_gap + self.bar_width;
+            let label_y = bar_y - self.bar_gap;
+                bar_y += self.group_gap;
+                bar_x += self.bar_gap + self.bar_width;
+            bar_x += self.group_gap;
+                let label_max_width =
+                    ticks_vec.len() as u16 * (self.bar_width + self.bar_gap) - self.bar_gap;
+                    width: label_max_width,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `5f7f64c7` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `0243398e` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

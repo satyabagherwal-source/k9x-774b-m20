@@ -4,24 +4,24 @@
 {
   "source_repository": "ytsaurus/ytsaurus",
   "source_url": "https://github.com/ytsaurus/ytsaurus",
-  "source_version": "6902318e",
+  "source_version": "16f7fffb",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-14T03:00:53.220Z",
+  "timestamp": "2026-12-16T15:13:14.957Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-ytsaurus-ytsaurus",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [ytsaurus/ytsaurus](https://github.com/ytsaurus/ytsaurus) (Revision: `6902318e`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-14T03:00:53.220Z`  
+> **Provenance**: Harvested from [ytsaurus/ytsaurus](https://github.com/ytsaurus/ytsaurus) (Revision: `16f7fffb`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-16T15:13:14.957Z`  
 > **Learning ID**: `learn-github-ytsaurus-ytsaurus`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 55%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 72%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from ytsaurus/ytsaurus:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/ytsaurus-ytsaurus-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/ytsaurus/ytsaurus](https://github.com/ytsaurus/ytsaurus))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-14T03:00:51.391Z  
+> **Harvest Timestamp**: 2026-12-16T15:13:12.901Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1209,704 +1209,214 @@ private:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `87cff78d` (2026-12-12)
-**Commit Message**: убрать остатки Python-builder
+### Incident Patch 1: `14b3b484` (2026-12-16)
+**Commit Message**: YT-25386: Allow PutBlocks to fill gaps above the location memory limit
 
-После удаления Python-билдера в убираем оставшийся код совместимости. Объединение дисковых сторов вынесено в(https://nda.ya.ru/t/dlNUwvJF7yuc4B
+When a later block arrives first, the data node reserves memory for the missing blocks. Rejecting those blocks at the total memory limit prevents the session from writing the buffered data and releasing the reservation.
 
-### Как выбираются локальные пиры
+Apply the same blocksWindowShifted check to the combined read and write memory limit as to the write memory limits. Reads and in-flight I/O limits are unchanged.
 
-- При конфигурации `ya make` и при установке в TypeScript-билдере источником путей служат записи `packages` с `resolution.type: directory` из `pnpm-lock.yaml`. Так учитываются транзитивные зависимости и результат применения overrides. Удалён неиспользуемый Python-код поиска пиров по манифесту.
-- Конфигурация уже отклоняет `link:` по(https://nda.ya.ru/t/Pfv4Crfu7yuc4C, включая `specifier: workspace:…` с `version: link:…`. Убраны обе ветки, которые восстанавливали такие пиры из `importers`.
-- В `nots install` цели сборки по-прежнему выбираются по текущему `package.json` и настройкам до обновления lockfile. Если разработчик вручную добавил новый Tier-0 пир, CLI включит его в сборку уже при первой установке. Этот случай закреплён тестом.
+Added a regression test that checks both window extension and gap filling under the same memory pressure. The test was not run locally.
 
-### Что ещё изменилось
-
-- Загрузка и проверка lockfile отделены от копирования в герметичном режиме. В трассировке шаг называется `PackageManager._load_lockfile`. Для проектов без зависимостей и overrides пропускается подготовка архивов.
-- Выхо
-
-**File**: `build/conf/ts/node_modules.conf` (modified, +3/-0)
-```diff
-@@ -6,6 +6,9 @@ PM_TYPE=pnpm
- _NODE_MODULES_INOUTS=
- _NODE_MODULES_BUNDLE_ARG=
- _NODE_MODULES_BUNDLE_COPY_CMD=
-+_TS_NODE_MODULES_BUNDLE_OUTPUT=${hide;output:"workspace_node_modules.tar"}
-+_TS_COPY_PREPARED_NODE_MODULES_BUNDLE_CMD=$COPY_CMD \
-+    ${input;pre=${ARCADIA_BUILD_ROOT}/${MODDIR}/:"_workspace_node_modules.tar"} ${output:"workspace_node_modules.tar"}
- _PREPARE_DEPS_BUNDLE_ARGS=
- _YATOOL_PREBUILDER_ARG=
- _SUPPORTS_HERMETIC_NODE_MODULES=
-```
-
-**File**: `build/plugins/lib/nots/package_manager/__init__.py` (modified, +2/-4)
-```diff
-@@ -1,6 +1,6 @@
--from . import constants, utils
-+from . import constants
- from .lockfile import Lockfile, LockfilePackageMeta, LockfilePackageMetaInvalidError
--from .package_json import PackageJson, PackageJsonWorkspaceError
-+from .package_json import PackageJson
- from .package_manager import PackageManager, PackageManagerError
- 
- __all__ = [
-@@ -10,7 +10,5 @@
-     "PackageManager",
-     "PackageManagerError",
-     "PackageJson",
--    "PackageJsonWorkspaceError",
-     "constants",
--    "utils",
- ]
-```
-
-**File**: `build/plugins/lib/nots/package_manager/common_config.py` (modified, +0/-14)
-```diff
-@@ -136,20 +136,6 @@ def load_effective_pnpm_config(pj, sources_root, target_dir=None):
-     return filename, catalogs, join_pnpm_settings(settings, local)
- 
- 
--def workspace_settings_paths(settings):
--    overrides = list(settings.get("overrides", {}).values())
--    specs = list(overrides)
--    for extension in settings.get("packageExtensions", {}).values():
--        for section in ("dependencies", "optionalDependencies", "peerDependencies"):
--            specs.extend(extension.get(section, {}).values())
--    paths = [spec[len("workspace:") :] for spec in specs if re.match(r"^workspace:\.\.?/", spec)]
--    for spec in overrides:
--        if not spec.startswith("file:"):
--            continue
--        paths.append(spec[len("file:") :])
--    return paths
--
--
- def common_config_inputs(pj, sources_root, effective_config=None):
-     """The target's explicit configs, effective patches and pnpmfiles are build inputs."""
-     inputs = set()
-```
-
-**File**: `build/plugins/lib/nots/package_manager/constants.py` (modified, +1/-7)
-```diff
-@@ -1,16 +1,10 @@
- # Base constants
--BUILD_DIRNAME = "build"
--BUNDLE_DIRNAME = "bundle"
- NODE_MODULES_DIRNAME = "node_modules"
--NODE_MODULES_WORKSPACE_BUNDLE_FILENAME = "workspace_node_modules.tar"
--PREPARED_NODE_MODULES_BUNDLE_FILENAME = "_" + NODE_MODULES_WORKSPACE_BUNDLE_FILENAME
-+PREPARED_NODE_MODULES_BUNDLE_FILENAME = "_workspace_node_modules.tar"
- NODE_MODULES_LAYER_FILENAME = "node_modules.layer"
--OUTPUT_TAR_FILENAME = "output.tar"
--OUTPUT_TAR_UUID_FILENAME = "output.tar.uuid"
- PACKAGE_JSON_FILENAME = "package.json"
- 
- # PNPM-specific constants
--PNPM_WS_FILENAME = "pnpm-workspace.yaml"
- PNPM_LOCKFILE_FILENAME = "pnpm-lock.yaml"
- 
- VIRTUAL_STORE_DIRNAME = ".pnpm"
-```
-
-**File**: `build/plugins/lib/nots/package_manager/lockfile.py` (modified, +0/-38)
-```diff
-@@ -66,33 +66,6 @@ def package_id_from_snapshot_id(snapshot_id):
- 
-         return package_id
- 
--    @staticmethod
--    def package_name_from_package_id(package_id):
--        """
--        In v9 we have "packages" with keys like "@optional_scope/package_name@version".
--        e.g. '@babel/plugin-syntax-class-properties@7.12.13'
--        In v9 we have "dependencies" with keys like "@optional_scope/package_name".
--        e.g. '@babel/plugin-syntax-class-properties'
--        So we need to take only the part before last '@', and we can have one '@' for scope:
--
--        Args:
--            package_id (str): package_id from v9 lockfile.
--
--        Raises:
--            Exception: in case of invalid package_id
--
--        Returns:
--            str: package_name that can be used in v9 lockfile
--        """
--        package_specifier_elements = package_id.split("@", 3)
--        if len(package_specifier_elements) > 1:
--            package_specifier_elements.pop(-1)
--        package_name = "@".join(package_specifier_elements)
--        if not package_name:
--            raise Exception(f"Can't get package name from package id: '{package_id}'")
--
--        return package_name
--
- 
- class Lockfile(object):
-     @classmethod
-@@ -159,17 +132,6 @@ def find_link(value, location):
-         for section in ("importers", "packages", "snapshots", "overrides", "catalogs"):
-             find_link(self.data.get(section), section)
- 
--    def write(self, path=None):
--        """
--        :param path: path to store lockfile, defaults to original path
--        :type path: str
--        """
--        if path is None:
--            path = self.path
--
--        with open(path, "w") as f:
--            yaml.dump(self.data, f, Dumper=yaml.CSafeDumper)
--
-     def get_packages_meta(self, platform=None, supported_architectures=None):
-         """
-         Extracts packages meta from lockfile.
-```
-
-**File**: `build/plugins/lib/nots/package_manager/package_json.py` (modified, +0/-61)
-```diff
-@@ -6,10 +6,6 @@
- logger = logging.getLogger(__name__)
- 
- 
--class PackageJsonWorkspaceError(RuntimeError):
--    pass
--
--
- class PackageJson(object):
-     DEP_KEY = "dependencies"
-     DEV_DEP_KEY = "devDependencies"
-@@ -19,8 +15,6 @@ class PackageJson(object):
-     DEPENDENCY_SECTIONS = (DEP_KEY, DEV_DEP_KEY, PEER_DEP_KEY, OPT_DEP_KEY)
-     DEP_KEYS = (*DEPENDENCY_SECTIONS, PNPM_OVERRIDES_KEY)
- 
--    WORKSPACE_SCHEMA = "workspace:"
--
-     @classmethod
-     def load(cls, path):
-         """
-@@ -134,61 +128,6 @@ def has_dependencies(self):
-     def get_files(self) -> list[str]:
-         return self.data.get("files", [])
- 
--    def bins_iter(self):
--        bins = self.data.get("bin")
--        if isinstance(bins, str):
--            yield bins
--        elif isinstance(bins, dict):
--            for bin in bins.values():
--                yield bin
--
--    def get_workspace_dep_spec_paths(self) -> list[tuple[str, str]]:
--        """
--        Returns names and paths from specifiers of the defined workspace dependencies.
--        :rtype: list[tuple[str, str]]
--        """
--        return list(self._workspace_dep_spec_paths_iter())
--
--    def _workspace_dep_spec_paths_iter(self):
--        # file: can use an alias or an override selector unrelated to the manifest name.
--        schema = self.WORKSPACE_SCHEMA
--        schema_len = len(schema)
--
--        for name, spec in self.dependencies_iter():
--            if spec.startswith("file:"):
--                relative = spec[len("file:") :]
--                directory = os.path.normpath(os.path.join(os.path.dirname(self.path), relative))
--                if not os.path.isabs(relative) and (
--                    os.path.isfile(os.path.join(directory, "ya.make"))
--                    or os.path.isfile(os.path.join(directory, "output.tar.uuid"))
--                ):
--                    yield name, relative
--                continue
--            if not spec.startswith(schema):
--                continue
--
--            spec_path = spec[schema_len:]
--            if not (spec_path.startswith(".") or spec_path.startswith("..")):
--                raise PackageJsonWorkspaceError(
--                    "Expected relative path specifier for workspace dependency, but got '{}' for {} in {}".format(
--                        spec, name, self.path
--                    )
--                )
--
--            yield name, spec_path
--
--    def get_workspace_dep_paths(self, base_path=None):
--        """
--        Returns paths of the defined workspace dependencies.
--        :param base_path: base path to resolve relative dep paths
--        :type base_path: str
--        :rtype: list of str
--        """
--        if base_path is None:
--            base_path = os.path.dirname(self.path)
--
--        return [os.path.normpath(os.path.join(base_path, p)) for _, p in self.get_workspace_dep_spec_paths()]
--
-     def validate_prebuilds(self, common_overrides=None):
-         pnpm_overrides = dict(common_overrides or {})
-         from .common_config import load_local_config
-```
-
-**File**: `build/plugins/lib/nots/package_manager/package_manager.py` (modified, +10/-66)
-```diff
-@@ -1,34 +1,19 @@
- import os
- 
-+from .constants import PACKAGE_JSON_FILENAME, PNPM_LOCKFILE_FILENAME
- from .lockfile import Lockfile
- from .package_json import PackageJson
- from .timeit import timeit
--from .utils import (
--    b_rooted,
--    build_lockfile_path,
--    build_pj_path,
--    build_ws_config_path,
--    s_rooted,
--)
- 
- 
- class PackageManagerError(RuntimeError):
-     pass
- 
- 
- class PackageManager(object):
--    def __init__(
--        self,
--        build_root,
--        build_path,
--        sources_path,
--        module_path=None,
--        sources_root=None,
--    ):
--        self.module_path = build_path[len(build_root) + 1 :] if module_path is None else module_path
--        self.build_path = build_path
-+    def __init__(self, sources_path, module_path, sources_root=None):
-+        self.module_path = module_path
-         self.sources_path = sources_path
--        self.build_root = build_root
-         self.sources_root = sources_path[: -len(self.module_path) - 1] if sources_root is None else sources_root
- 
-     @classmethod
-@@ -47,7 +32,7 @@ def load_package_json_from_dir(cls, dir_path, empty_if_missing=False):
-         :type dir_path: str
-         :rtype: PackageJson
-         """
--        pj_path = build_pj_path(dir_path)
-+        pj_path = os.path.join(dir_path, PACKAGE_JSON_FILENAME)
-         if empty_if_missing and not os.path.exists(pj_path):
-             pj = PackageJson(pj_path)
-             pj.data = {}
-@@ -70,32 +55,9 @@ def load_lockfile_from_dir(cls, dir_path):
-         :type dir_path: str
-         :rtype: Lockfile
-         """
--        return cls.load_lockfile(build_lockfile_path(dir_path))
--
--    def get_local_peers_from_package_json(self, pj=None, settings=None):
--        """
--        Returns paths of direct workspace dependencies (source root related).
--        :rtype: list of str
--        """
--        from .common_config import load_effective_pnpm_config, workspace_settings_paths
-+        return cls.load_lockfile(os.path.join(dir_path, PNPM_LOCKFILE_FILENAME))
- 
--        if pj is None:
--            pj = self.load_package_json_from_dir(self.sources_path)
--        if settings is None:
--            _, _, settings = load_effective_pnpm_config(pj, self.sources_root, self.sources_path)
--        peers = pj.get_workspace_dep_paths(base_path=self.module_path)
--        candidates = workspace_settings_paths(settings)
--        candidates.extend(spec[len("file:") :] for _, spec in pj.dependencies_iter() if spec.startswith("file:"))
--        for relative in candidates:
--            if os.path.isabs(relative):
--                continue
--            source_peer = os.path.normpath(os.path.join(self.sources_path, relative))
--            build_peer = os.path.normpath(os.path.join(self.build_path, relative))
--            if os.path.isfile(os.path.join(source_peer, "ya.make")) or os.path.isfile(build_ws_config_path(build_peer)):
--                peers.append(os.path.normpath(os.path.join(self.module_path, relative)))
--        return sorted(set(peers))
--
--    def get_workspace_package_paths(self, pj=None, settings=None):
-+    def get_local_peers(self, pj=None, settings=None):
-         """Return source-root-relative paths of workspace packages from the project lockfile."""
-         if pj is None:
-             pj = self.load_package_json_from_dir(self.sources_path)
-@@ -112,26 +74,8 @@ def get_workspace_package_paths(self, pj=None, settings=None):
-             for package in lockfile.data.get("packages", {}).values()
-             if (resolution := package.get("resolution", {})).get("type") == "directory"
-         }
--        # Linked workspace packages have an importer entry but no package snapshot.
--        importer = lockfile.get_importers().get(".", {})
--        for section in ("dependencies", "devDependencies", "optionalDependencies", "peerDependencies"):
--            for dependency in importer.get(section, {}).values():
--                if not isinstance(dependency, dict):
--                    continue
--                specifier = dependency.get("specifier")
--                version = dependency.get("version")
--                if (
--                    isinstance(specifier, str)
--                    and specifier.startswith("workspace:")
--                    and isinstance(version, str)
--                    and version.startswith("link:")
--                ):
--                    directories.add(version.removeprefix("link:"))
-         return sorted({os.path.normpath(os.path.join(self.module_path, directory)) for directory in directories})
- 
--    def _tarballs_store_path(self, pkg, store_path):
--        return os.path.join(self.module_path, store_path, pkg.tarball_path)
--
-     @timeit
-     def calc_prepare_deps_inouts_and_resources(
-         self,
-@@ -141,11 +85,11 @@ def calc_prepare_deps_inouts_and_resources(
-         platform=None,
-         supported_architectures=None,
-     ) -> tuple[list[str], list[str], list[str]]:
--        ins = [s_rooted(build_pj_path(self.module_path))]
--        lockfile_path = bui
-```
-
-**File**: `build/plugins/lib/nots/package_manager/tests/test_common_config.py` (modified, +6/-105)
-```diff
-@@ -191,17 +191,14 @@ def test_scalar_types_come_from_shared_policy(tmp_path, monkeypatch):
- 
- @pytest.mark.parametrize("relative", ["./replacement", "./unused/../replacement", "replacement"])
- def test_common_file_overrides_are_rebased_for_injected_dependencies(tmp_path, relative):
--    from build.plugins.lib.nots.package_manager.common_config import (
--        rebase_pnpm_settings,
--        workspace_settings_paths,
--    )
-+    from build.plugins.lib.nots.package_manager.common_config import rebase_pnpm_settings
- 
-     pj, config = fixture(
-         tmp_path, "catalogs: {project/common: {colors: 1.4.0}}\noverrides: {colors: 'file:" + relative + "'}"
-     )
-     _, _, settings = load_common_config(pj, str(tmp_path), include_settings=True)
--    peers = rebase_pnpm_settings(settings, str(config.parent), str(Path(pj.path).parent))
--    assert workspace_settings_paths(peers) == ["../replacement"]
-+    rebased = rebase_pnpm_settings(settings, str(config.parent), str(Path(pj.path).parent))
-+    assert rebased["overrides"] == {"colors": "file:../replacement"}
-     generated = rebase_pnpm_settings(settings, "/build/project", "/build/project/pkg")
-     assert generated["overrides"] == {"colors": "file:../replacement"}
-     assert settings["overrides"] == {"colors": "file:" + relative}
-@@ -240,34 +237,12 @@ def test_workspace_peers_require_dependencies_or_effective_overrides(tmp_path, o
-     if overrides:
-         (project / "nots.yaml").write_text("overrides: {peer: 'file:../peer'}\n")
- 
--    pm = PackageManager("$B", "$B/app", str(project), module_path="app", sources_root=str(tmp_path))
-+    pm = PackageManager(str(project), module_path="app", sources_root=str(tmp_path))
-     pj = pm.load_package_json_from_dir(pm.sources_path)
-     _, _, settings = load_effective_pnpm_config(pj, pm.sources_root)
-     expected = ["peer"] if overrides else []
--    assert pm.get_workspace_package_paths() == expected
--    assert pm.get_workspace_package_paths(pj, settings) == expected
--
--
--@pytest.mark.parametrize("local", [False, True])
--def test_override_only_peers_are_available_without_dependencies(tmp_path, local):
--    from build.plugins.lib.nots.package_manager.package_manager import PackageManager
--
--    pj, _ = fixture(tmp_path, "overrides: {foo: 'file:./replacement'}")
--    pj.data.pop("dependencies")
--    if local:
--        pj.data["pnpm"] = {"overrides": {"foo": "file:../local"}}
--    pj.write()
--    for peer_name in ("replacement", "local"):
--        peer = tmp_path / "project" / peer_name
--        peer.mkdir()
--        (peer / "ya.make").write_text("TS_PACKAGE()\nEND()")
--    pm = PackageManager(
--        str(tmp_path / "build"),
--        str(tmp_path / "build/project/pkg"),
--        str(Path(pj.path).parent),
--        sources_root=str(tmp_path),
--    )
--    assert pm.get_local_peers_from_package_json() == ["project/local" if local else "project/replacement"]
-+    assert pm.get_local_peers() == expected
-+    assert pm.get_local_peers(pj, settings) == expected
- 
- 
- @pytest.mark.parametrize("common", [False, True])
-@@ -298,80 +273,6 @@ def test_local_override_replaces_common_workspace_override(tmp_path):
-     load_common_config(pj, str(tmp_path))
- 
- 
--@pytest.mark.parametrize("section", ["dependencies", "devDependencies", "optionalDependencies"])
--def test_file_dependencies_add_tier0_peers(tmp_path, section):
--    from build.plugins.lib.nots.package_manager.package_manager import PackageManager
--
--    pj, _ = fixture(tmp_path, "catalogs: {}")
--    pj.data.pop("dependencies")
--    pj.data[section] = {
--        "replacement": "file:../replacement",
--        "archive": "file:../archive.tgz",
--        "plain": "file:../plain",
--    }
--    pj.write()
--    peer = tmp_path / "project/replacement"
--    peer.mkdir()
--    (peer / "ya.make").write_text("TS_PACKAGE()\nEND()")
--    plain = tmp_path / "project/plain"
--    plain.mkdir()
--    (plain / "package.json").write_text('{"name":"plain"}')
--    pm = PackageManager(
--        str(tmp_path / "build"),
--        str(tmp_path / "build/project/pkg"),
--        str(Path(pj.path).parent),
--        sources_root=str(tmp_path),
--    )
--    assert pm.get_local_peers_from_package_json() == ["project/replacement"]
--
--
--@pytest.mark.parametrize("section", ["dependencies", "devDependencies", "optionalDependencies", "overrides"])
--def test_absolute_file_dependency_is_not_a_build_peer(tmp_path, section):
--    from types import SimpleNamespace
--    from build.plugins.lib.nots.package_manager.package_manager import PackageManager
--
--    pj, _ = fixture(tmp_path)
--    peer = tmp_path / "project/peer"
--    peer.mkdir()
--    (peer / "ya.make").write_text("TS_PACKAGE()\nEND()")
--    (peer / "pnpm-workspace.yaml").write_text("packages: []\n")
--    dependencies = {"peer": "file:" + str(peer)}
--    if section == "overrides":
--        pj.data["pnpm"] = {"overrides": dependencies}
--    else:
--        pj.data[section] = dependencies
--    pm = SimpleNamespace(
--        sources_path=str(tmp_path / "project/pkg"),
--
-```
-
----
-
-### Incident Patch 2: `a5b19ad8` (2026-12-13)
-**Commit Message**: YT-30860: Fix chunk snapshot_dump serialization of column weights
-
-Reading a chunk's snapshot_dump can crash the master because column_data_weights is registered as a serialized row despite containing quantized weight bytes. Render those bytes as a list of unsigned integers and validate their range when converting back.
-commit_hash:7fa70e3e7388a67f16aebfc2ca09d922986c4aca
-
-**File**: `yt/yt/client/chunk_client/read_limit.cpp` (modified, +1/-1)
-```diff
-@@ -933,7 +933,7 @@ void Serialize(const TReadRange& readLimit, NYson::IYsonConsumer* consumer)
- 
- REGISTER_INTERMEDIATE_PROTO_INTEROP_BYTES_FIELD_REPRESENTATION(
-     NProto::TReadLimit,
--    /*key*/ 4,
-+    /*legacy_key*/ 4,
-     TUnversionedOwningRow);
- 
- ////////////////////////////////////////////////////////////////////////////////
-```
-
-**File**: `yt/yt/client/table_client/helpers.cpp` (modified, +22/-1)
-```diff
-@@ -1767,10 +1767,31 @@ REGISTER_INTERMEDIATE_PROTO_INTEROP_BYTES_FIELD_REPRESENTATION(
-     /*entries*/ 1,
-     TUnversionedOwningRow);
- 
-+namespace {
-+
-+using NYTree::Serialize;
-+
-+////////////////////////////////////////////////////////////////////////////////
-+
-+void FromBytes(std::vector<ui8>* weights, TStringBuf bytes)
-+{
-+    weights->assign(bytes.begin(), bytes.end());
-+}
-+
-+void ToBytes(TString* bytes, const std::vector<ui8>& weights)
-+{
-+    bytes->resize(weights.size());
-+    std::copy(weights.begin(), weights.end(), bytes->begin());
-+}
-+
- REGISTER_INTERMEDIATE_PROTO_INTEROP_BYTES_FIELD_REPRESENTATION(
-     NProto::THeavyColumnStatisticsExt,
-     /*column_data_weights*/ 5,
--    TUnversionedOwningRow);
-+    std::vector<ui8>);
-+
-+////////////////////////////////////////////////////////////////////////////////
-+
-+} // namespace
- 
- ////////////////////////////////////////////////////////////////////////////////
- 
-```
-
----
-
-### Incident Patch 3: `2550ef6b` (2026-12-13)
-**Commit Message**: Set a separate timeout for companion batch processing
+Relates: YT-25386
 
 * Changelog entry
-Type: change
-Component: flow
+Type: fix
+Component: data-node
 
-Companion batch attempts now have a separate process_batch_timeout, which defaults to 10 minutes. The timeout setting now applies only to control requests and still defaults to 10 seconds.
-commit_hash:d91ad3ea26002e121987813fd312126838cce2b8
+Fix write failures when blocks arrive out of order and the data node has already reserved memory for the missing blocks.
+commit_hash:1a260d3dcae8af39fc9ce4fbea1b5bb8b3a7646b
 
-**File**: `yt/docs/en/_includes/flow/concepts/companion.md` (modified, +10/-0)
+**File**: `yt/yt/server/node/data_node/location.cpp` (modified, +1/-1)
 ```diff
-@@ -43,6 +43,7 @@ Here’s an example of declaring the resource in a static spec for Java:
-     "resource_class_name" = "NYT::NFlow::NCompanion::TJavaCompanionManager";
-     "parameters" = {
-         "timeout" = "10s";
-+        "process_batch_timeout" = "10m";
-         "jdk_bin_path" = "/app/ytflow/jdk/bin/java";
-         "main_class" = "tech.ytsaurus.flow.examples.wordcount.WordCountApplication";
-         "classpath" = "/app/ytflow/lib/*";
-@@ -82,6 +83,15 @@ Here’s an example of declaring a Computation in a static spec:
- 
- The key point in this example is using the `CompanionManager` resource to launch the companion process and the specialized Computation class `NYT::NFlow::NCompanion::TTransformCompanionComputation`.
- 
-+### Companion request timeouts {#timeouts}
-+
-+In the static spec, set the following fields in the `parameters` of the `CompanionManager` resource for any companion SDK.
-+
-+- `timeout` limits each control request, including `CompanionInfo`. The default is `10s`.
-+- `process_batch_timeout` limits one attempt to process the entire batch, including all sequential waits. The default is `10m`.
-+
-+If your pipeline previously used `timeout` to limit batch processing, set `process_batch_timeout` to the same value.
-+
- ### C++ companion {#cpp-companion}
- 
- You can move user C++ code out of the worker into a separate process as well. The SDK is located in `yt/yt/flow/library/cpp/companion/server`: you declare the served Computations in `TPipeline`, specifying the process function type (this typed declaration replaces `YT_FLOW_DEFINE_PROCESS_FUNCTION`), and build a separate binary with the `RunCompanionMain` entry point:
+@@ -1142,7 +1142,7 @@ TChunkLocation::TWriteThrottlingResult TChunkLocation::CheckWriteThrottling(
+     } else if (i64 usedMemory = GetUsedMemory(EIODirection::Read) +
+             GetUsedMemory(EIODirection::Write),
+         memoryLimit = GetTotalMemoryLimit();
+-        !withProbing && usedMemory > memoryLimit)
++        !withProbing && usedMemory > memoryLimit && blocksWindowShifted)
+     {
+         reason = ELocationWriteThrottlingReason::TotalMemoryLimitExceeded;
+         error = TError(
 ```
 
-**File**: `yt/docs/en/_includes/flow/java/computation.md` (modified, +3/-0)
+**File**: `yt/yt/server/node/data_node/unittests/data_node_service_ut.cpp` (modified, +27/-0)
 ```diff
-@@ -420,6 +420,7 @@ To run a companion in Java or Kotlin, you must declare the `CompanionManager` re
-     "resource_class_name" = "NYT::NFlow::NCompanion::TJavaCompanionManager";
-     "parameters" = {
-         "timeout" = "10s";
-+        "process_batch_timeout" = "10m";
-         "jdk_bin_path" = "/app/ytflow/jdk/bin/java";
-         "main_class" = "tech.ytsaurus.flow.examples.waitclickjoin.PipelineMain";
-         "classpath" = "/app/ytflow/lib/*";
-@@ -428,6 +429,8 @@ To run a companion in Java or Kotlin, you must declare the `CompanionManager` re
- };
- ```
+@@ -2125,6 +2125,33 @@ TEST_F(TZeroBucketWeightTest, AcceptsZeroWeights)
  
-+Use `parameters.process_batch_timeout` to set the [batch timeout](../../../flow/concepts/companion.md#timeouts) independently of `parameters.timeout` for control requests.
+ ////////////////////////////////////////////////////////////////////////////////
+ 
++TEST_F(TDataNodeTest, TotalMemoryLimitOnlyThrottlesWritesThatExtendBlockWindow)
++{
++    const auto& locations = GetDataNodeBootstrap()->GetChunkStore()->Locations();
++    ASSERT_EQ(locations.size(), 1u);
++    const auto& location = locations.front();
++    const TWorkloadDescriptor workload(EWorkloadCategory::SystemReplication);
 +
- The `resource_class_name` parameter specifies the resource class that will run the companion.
- For a Java or Kotlin companion, `resource_class_name` must always be `NYT::NFlow::NCompanion::TJavaCompanionManager` (it supports both languages via the JVM).
++    // Only the sum of pending reads and writes exceeds the location limit.
++    auto readGuard = location->AcquireLocationMemory(
++        /*memoryGuard*/ {},
++        EIODirection::Read,
++        workload,
++        location->GetTotalMemoryLimit() - 1_KB);
++    auto writeGuard = location->AcquireLocationMemory(
++        /*memoryGuard*/ {},
++        EIODirection::Write,
++        workload,
++        2_KB);
++
++    auto extension = location->CheckWriteThrottling(workload, /*blocksWindowShifted*/ true, /*withProbing*/ false);
++    EXPECT_EQ(extension.Reason, ELocationWriteThrottlingReason::TotalMemoryLimitExceeded);
++
++    auto gap = location->CheckWriteThrottling(workload, /*blocksWindowShifted*/ false, /*withProbing*/ false);
++    EXPECT_TRUE(gap.Error.IsOK());
++    EXPECT_FALSE(gap.IsEnabled());
++}
++
+ TEST_F(TDataNodeTest, ColdChunkMetaReadRespectsPendingDiskReadLimit)
+ {
+     constexpr auto MemoryCategory = EMemoryCategory::PendingDiskRead;
+```
+
+---
+
+### Incident Patch 2: `3f9a4340` (2026-12-16)
+**Commit Message**: Fix claude findings about corner cases
+commit_hash:c3cd27fffb322c6568adbd6f7f1948bc6e2d8e09
+
+**File**: `yt/yt/ytlib/hive/downed_cell_tracker.cpp` (modified, +1/-1)
+```diff
+@@ -73,7 +73,7 @@ TCellId TDownedCellTracker::ChooseOne(const std::vector<TCellId>& candidates, TI
+                 notBannedCandidates.push_back(candidateCellId);
+             } else if (notBannedCandidates.empty()) {
+                 auto expirationInstant = it->second->first;
+-                if (expirationInstant < firstToExpireCandidateExpiration) {
++                if (expirationInstant < firstToExpireCandidateExpiration || firstToExpireCandidate == NullCellId) {
+                     firstToExpireCandidate = candidateCellId;
+                     firstToExpireCandidateExpiration = expirationInstant;
+                 }
+```
+
+---
+
+### Incident Patch 3: `022af753` (2026-12-16)
+**Commit Message**: get rid of parsing json from TMemoryInput in some places (rapidjson+direct buf is better)
+commit_hash:8a8c8f61f9ea5dba266fe102f545a6f74d6aba4f
+
+**File**: `library/cpp/yson/node/node_io.cpp` (modified, +8/-11)
+```diff
+@@ -15,7 +15,6 @@
+ #include <util/stream/input.h>
+ #include <util/stream/output.h>
+ #include <util/stream/str.h>
+-#include <util/stream/mem.h>
+ 
+ namespace NYT {
+ 
+@@ -107,8 +106,11 @@ static TNode NodeFromYsonStream(IInputStream* input, ::NYson::EYsonType type, bo
+ 
+ TNode NodeFromYsonString(const TStringBuf input, ::NYson::EYsonType type)
+ {
+-    TMemoryInput stream(input);
+-    return NodeFromYsonStream(&stream, type);
++    TNode result = CreateEmptyNodeByType(type);
++    TNodeBuilder builder(&result);
++    ::NYson::TStatelessYsonParser parser(&builder);
++    parser.Parse(input, type);
++    return result;
+ }
+ 
+ TString NodeToYsonString(const TNode& node, NYson::EYsonFormat format)
+@@ -153,33 +155,28 @@ void NodeToCanonicalYsonStream(const TNode& node, IOutputStream* output, NYson::
+ 
+ bool TryNodeFromJsonString(const TStringBuf input, TNode& dst)
+ {
+-    TMemoryInput stream(input);
+     TNodeBuilder builder(&dst);
+     TYson2JsonCallbacksAdapter callbacks(&builder, /*throwException*/ false);
+     NJson::TJsonReaderConfig config;
+     config.DontValidateUtf8 = true;
+-    NJson::ReadJson(&stream, &config, &callbacks);
++    NJson::ReadJson(input, &config, &callbacks);
+     return !callbacks.GetHaveErrors();
+ }
+ 
+ TNode NodeFromJsonString(const TStringBuf input)
+ {
+-    TMemoryInput stream(input);
+-
+     TNode result;
+ 
+     TNodeBuilder builder(&result);
+     TYson2JsonCallbacksAdapter callbacks(&builder, /*throwException*/ true);
+     NJson::TJsonReaderConfig config;
+     config.DontValidateUtf8 = true;
+-    NJson::ReadJson(&stream, &config, &callbacks);
++    NJson::ReadJson(input, &config, &callbacks);
+     return result;
+ }
+ 
+ TNode NodeFromJsonStringIterative(const TStringBuf input, ui64 maxDepth)
+ {
+-    TMemoryInput stream(input);
+-
+     TNode result;
+ 
+     TNodeBuilder builder(&result);
+@@ -188,7 +185,7 @@ TNode NodeFromJsonStringIterative(const TStringBuf input, ui64 maxDepth)
+     config.DontValidateUtf8 = true;
+     config.UseIterativeParser = true;
+     config.MaxDepth = maxDepth;
+-    NJson::ReadJson(&stream, &config, &callbacks);
++    NJson::ReadJson(input, &config, &callbacks);
+     return result;
+ }
  
 ```
 
-**File**: `yt/docs/en/_includes/flow/python/computation.md` (modified, +2/-0)
+**File**: `library/cpp/yson/node/node_io_ut.cpp` (modified, +25/-0)
 ```diff
-@@ -341,6 +341,8 @@ To run a Python companion, you need to declare the `CompanionManager` resource i
- };
- ```
+@@ -19,6 +19,31 @@ namespace {
+     }
+ }
  
-+Use `parameters.process_batch_timeout` to set the [batch timeout](../../../flow/concepts/companion.md#timeouts) independently of `parameters.timeout` for control requests.
++Y_UNIT_TEST_SUITE(TNodeStringInput) {
++    Y_UNIT_TEST(YsonFragmentsAndEof) {
++        const auto check = [](TStringBuf text, EYsonType type) {
++            TMemoryInput stream(text);
++            UNIT_ASSERT(NYT::NodeFromYsonString(text, type) == NYT::NodeFromYsonStream(&stream, type));
++        };
++        check("", EYsonType::ListFragment);
++        check("", EYsonType::MapFragment);
++        check("1;2;#;", EYsonType::ListFragment);
++        check("a=1;b=[%true;];", EYsonType::MapFragment);
++        check("<a=1;>{b=2;}", EYsonType::Node);
++        const NYT::TNode node(TString(70000, '\0'));
++        check(NYT::NodeToYsonString(node, EYsonFormat::Binary), EYsonType::Node);
++        UNIT_ASSERT_EXCEPTION(NYT::NodeFromYsonString("{}{}"), std::exception);
++    }
 +
- The `resource_class_name` parameter specifies the resource class that will launch the companion.
- For a Python companion, `resource_class_name` must always be `NYT::NFlow::NCompanion::TCompanionManager`.
- 
-```
-
-**File**: `yt/docs/en/flow/go/computation.md` (modified, +2/-0)
-```diff
-@@ -533,6 +533,8 @@ To start a Go companion, declare the `CompanionManager` resource in the static s
- };
- ```
- 
-+Use `parameters.process_batch_timeout` to set the [batch timeout](../concepts/companion.md#timeouts) independently of `parameters.timeout` for control requests.
++    Y_UNIT_TEST(JsonErrors) {
++        NYT::TNode result;
++        UNIT_ASSERT(!NYT::TryNodeFromJsonString("[1,]", result));
++        UNIT_ASSERT_EXCEPTION(NYT::NodeFromJsonString("[1,]"), std::exception);
++        UNIT_ASSERT(NYT::TryNodeFromJsonString(R"({"a":1})", result));
++        UNIT_ASSERT(result == NYT::NodeFromJsonStringIterative(R"({"a":1})"));
++    }
++} // Y_UNIT_TEST_SUITE(TNodeStringInput)
 +
- The `resource_class_name` parameter points to the resource class that will start the companion.
- For a Go companion, `resource_class_name` must always be `NYT::NFlow::NCompanion::TCompanionManager`.
- 
-```
-
-**File**: `yt/docs/ru/_includes/flow/concepts/companion.md` (modified, +10/-0)
-```diff
-@@ -44,6 +44,7 @@ Computation на стороне Worker-a собирает батч сообще
-     "parameters" = {
-         "main_class" = "tech.ytsaurus.flow.examples.wordcount.WordCountApplication";
-         "timeout" = "10s";
-+        "process_batch_timeout" = "10m";
-         "jdk_bin_path" = "/app/ytflow/jdk/bin/java";
-         "classpath" = "/app/ytflow/lib/*";
-     };
-@@ -81,6 +82,15 @@ Computation на стороне Worker-a собирает батч сообще
- 
- Ключевое в данном примере – использование ресурса `CompanionManager` для запуска процесса-компаньона и специализированный класс Computation-a `NYT::NFlow::NCompanion::TTransformCompanionComputation`.
- 
-+### Таймауты запросов к компаньону {#timeouts}
-+
-+В статической спеке в секции `parameters` ресурса `CompanionManager` для любого SDK можно задать два таймаута.
-+
-+- `timeout` ограничивает время каждого служебного запроса, включая `CompanionInfo`. Значение по умолчанию — `10s`.
-+- `process_batch_timeout` ограничивает время одной попытки обработки всего батча, включая все последовательные ожидания. Значение по умолчанию — `10m`.
-+
-+Если раньше вы ограничивали время обработки батча с помощью `timeout`, задайте такое же значение в `process_batch_timeout`.
-+
- ### C++ компаньон {#cpp-companion}
- 
- Пользовательский C++ код тоже можно вынести из воркера в отдельный процесс. SDK находится в `yt/yt/flow/library/cpp/companion/server`: пользователь объявляет обслуживаемые Computation-ы в `TPipeline`, указывая тип process function (типизированное объявление заменяет `YT_FLOW_DEFINE_PROCESS_FUNCTION`), и собирает отдельный бинарник с точкой входа `RunCompanionMain`:
-```
-
-**File**: `yt/docs/ru/_includes/flow/java/computation.md` (modified, +3/-0)
-```diff
-@@ -424,13 +424,16 @@ Options по умолчанию используют порядковый ном
-     "parameters" = {
-         "main_class" = "tech.ytsaurus.flow.examples.waitclickjoin.PipelineMain";
-         "timeout" = "10s";
-+        "process_batch_timeout" = "10m";
-         "jdk_bin_path" = "/app/ytflow/jdk/bin/java";
-         "classpath" = "/app/ytflow/lib/*";
-     };
-     "dependencies" = {};
- };
- ```
- 
-+Задайте `parameters.process_batch_timeout`, чтобы настроить [таймаут батча](../../../flow/concepts/companion.md#timeouts) независимо от таймаута служебных запросов `parameters.timeout`.
-+
- Параметр `resource_class_name` указывает на класс ресурса, который будет осуществлять запуск компаньона.
- В случае компаньона на Java или Kotlin `resource_class_name` всегда должен быть `NYT::NFlow::NCompanion::TJavaCompanionManager` (поддерживает оба языка через JVM).
- 
-```
-
-**File**: `yt/docs/ru/_includes/flow/python/computation.md` (modified, +2/-0)
-```diff
-@@ -344,6 +344,8 @@ def on_message(self, message, output, ctx):
- };
- ```
- 
-+Задайте `parameters.process_batch_timeout`, чтобы настроить [таймаут батча](../../../flow/concepts/companion.md#timeouts) независимо от таймаута служебных запросов `parameters.timeout`.
-+
- Параметр `resource_class_name` указывает на класс ресурса, который будет осуществлять запуск компаньона.
- В случае Python-компаньона `resource_class_name` всегда должен быть `NYT::NFlow::NCompanion::TCompanionManager`.
- 
-```
-
-**File**: `yt/docs/ru/flow/go/computation.md` (modified, +2/-0)
-```diff
-@@ -533,6 +533,8 @@ out.AddMessage(keyedMessage, flow.AddMessageOptions{
- };
- ```
- 
-+Задайте `parameters.process_batch_timeout`, чтобы настроить [таймаут батча](../concepts/companion.md#timeouts) независимо от таймаута служебных запросов `parameters.timeout`.
-+
- Параметр `resource_class_name` указывает на класс ресурса, который будет осуществлять запуск компаньона.
- В случае Go-компаньона `resource_class_name` всегда должен быть `NYT::NFlow::NCompanion::TCompanionManager`.
- 
+ Y_UNIT_TEST_SUITE(TestNodeFromJsonStringIterativeTest) {
+     Y_UNIT_TEST(NoCrashOn1e5Brackets) {
+         constexpr ui32 brackets = static_cast<ui32>(1e5);
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1953** (closed): [docs] Update Release Notes (@ytsaurus-actions[bot])
 - **PR #1951** (closed): [docs] Update Release Notes (@ytsaurus-actions[bot])
 - **PR #1934** (closed): [YQL agent] Add qtworker, udf_resolver and udf_dep_stub to QT image (@loochek)
 - **PR #1933** (closed): SQL translation for CDC compression settings. NBYDB-2641 (@dcherednik)
 - **PR #1932** (closed): [docs] Update Release Notes (@ytsaurus-actions[bot])
 - **PR #1922** (closed): [go] Preserve POST request bodies on replay (@adriansmares)
-- **PR #1919** (closed): yt/go/yson: do not allocate when writing binary varints and floats (@orloffv)
 
 ---
 
@@ -1926,33 +1436,31 @@ commit_hash:d91ad3ea26002e121987813fd312126838cce2b8
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. убрать остатки Python-builder
+## X. YT-25386: Allow PutBlocks to fill gaps above the location memory limit
 
 **RULE**:
-When implementing operations in `build/conf/ts/node_modules.conf`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ytsaurus/ytsaurus. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `yt/yt/server/node/data_node/location.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ytsaurus/ytsaurus. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `87cff78d`: убрать остатки Python-builder. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `14b3b484`: YT-25386: Allow PutBlocks to fill gaps above the location memory limit. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `build/conf/ts/node_modules.conf`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `yt/yt/server/node/data_node/location.cpp`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-_TS_NODE_MODULES_BUNDLE_OUTPUT=${hide;output:"workspace_node_modules.tar"}
-_TS_COPY_PREPARED_NODE_MODULES_BUNDLE_CMD=$COPY_CMD \
-    ${input;pre=${ARCADIA_BUILD_ROOT}/${MODDIR}/:"_workspace_node_modules.tar"} ${output:"workspace_node_modules.tar"}
+        !withProbing && usedMemory > memoryLimit && blocksWindowShifted)
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+        !withProbing && usedMemory > memoryLimit)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `87cff78d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `14b3b484` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
