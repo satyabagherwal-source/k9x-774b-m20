@@ -21,8 +21,8 @@
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-16T20:15:42.514Z",
-    "lastVerified": "2026-12-16T20:15:42.514Z",
+    "lastChecked": "2026-12-16T21:11:58.163Z",
+    "lastVerified": "2026-12-16T21:11:58.163Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-16T21:01:20.535Z",
-    "lastVerified": "2026-12-16T21:01:20.535Z",
+    "lastChecked": "2026-12-16T21:12:05.794Z",
+    "lastVerified": "2026-12-16T21:12:05.794Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -1064,9 +1064,9 @@
   "mimblewimble-grin": {
     "name": "grin",
     "officialUrl": "https://github.com/mimblewimble/grin",
-    "lastChecked": "2026-12-16T13:35:18.741Z",
+    "lastChecked": "2026-12-16T21:11:53.245Z",
     "revisionIdentifier": "dbaff34f",
-    "lastVerified": "2026-12-16T13:35:18.741Z"
+    "lastVerified": "2026-12-16T21:11:53.245Z"
   },
   "chroma-core-chroma": {
     "name": "chroma",
@@ -2581,9 +2581,9 @@
   "permify-permify": {
     "name": "permify",
     "officialUrl": "https://github.com/Permify/permify",
-    "lastChecked": "2026-12-15T18:11:59.634Z",
+    "lastChecked": "2026-12-16T21:11:50.736Z",
     "revisionIdentifier": "19612685",
-    "lastVerified": "2026-12-15T18:11:59.634Z"
+    "lastVerified": "2026-12-16T21:11:50.736Z"
   },
   "crate-crate": {
     "name": "crate/crate",
@@ -2938,9 +2938,9 @@
   "akveo-react-native-ui-kitten": {
     "name": "react-native-ui-kitten",
     "officialUrl": "https://github.com/akveo/react-native-ui-kitten",
-    "lastChecked": "2026-12-13T15:35:49.938Z",
+    "lastChecked": "2026-12-16T21:11:48.401Z",
     "revisionIdentifier": "e73dce62",
-    "lastVerified": "2026-12-13T15:35:49.938Z"
+    "lastVerified": "2026-12-16T21:11:48.401Z"
   },
   "beclab-olares": {
     "name": "beclab/Olares",
@@ -3673,9 +3673,9 @@
   "mufeedvh-code2prompt": {
     "name": "code2prompt",
     "officialUrl": "https://github.com/mufeedvh/code2prompt",
-    "lastChecked": "2026-12-15T05:09:24.595Z",
+    "lastChecked": "2026-12-16T21:11:43.223Z",
     "revisionIdentifier": "d762d9bb",
-    "lastVerified": "2026-12-15T05:09:24.595Z"
+    "lastVerified": "2026-12-16T21:11:43.223Z"
   },
   "hf-qwen-qwen3-0.6b": {
     "name": "Qwen/Qwen3-0.6B",
@@ -7600,14 +7600,14 @@
     "officialUrl": "https://github.com/ShayanAbbas1/dbdelve",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-15T15:07:12.891Z",
-    "lastVerified": "2026-12-15T15:07:12.891Z",
+    "lastChecked": "2026-12-16T21:12:00.484Z",
+    "lastVerified": "2026-12-16T21:12:00.484Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-shayanabbas1-dbdelve",
-    "contentHash": "4116bb1ab8ab9f4b2495a0a3043f1dc58d56e431e0826fb9d2bb765356a5d90a",
+    "contentHash": "3df8fb2bcdf79ffdee11c5b61f49979a6c8c023843361faf7e81961de6716c46",
     "promotedRulesCount": 1,
-    "recentFixesCount": 3,
+    "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -13189,5 +13189,22 @@
     "lastChecked": "2026-12-16T21:00:56.475Z",
     "revisionIdentifier": "hf-liquidai-",
     "lastVerified": "2026-12-16T21:00:56.475Z"
+  },
+  "hf-fusioncow-sulphur-3": {
+    "name": "SulphurAI/Sulphur-3",
+    "officialUrl": "https://huggingface.co/FusionCow/Sulphur-3",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-16T21:11:46.096Z",
+    "lastVerified": "2026-12-16T21:11:46.096Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-fusioncow-sulphur-3",
+    "contentHash": "dc7079d640538760519698ea4e55c90d27bf0501466b0f755435b09f8814c831",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   }
 }

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-16T21:01:16.526Z",
+  "last_updated": "2026-12-16T21:12:01.968Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -19820,15 +19820,15 @@
       "pipeline_mode": "CLOUD_HARVEST",
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
-      "learning_id": "learn-huggingface-sulphurai-sulphur-3",
-      "content_hash": "aabc0936d5e21ae44db23c03e8857316e5d392b39c16db78bcb4f89caf0ccc4f",
-      "verified_at": "2026-12-09T13:33:08.385Z",
+      "learning_id": "learn-huggingface-fusioncow-sulphur-3",
+      "content_hash": "dc7079d640538760519698ea4e55c90d27bf0501466b0f755435b09f8814c831",
+      "verified_at": "2026-12-16T21:11:47.091Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T13:33:08.385Z"
+      "last_updated": "2026-12-16T21:11:47.091Z"
     },
     "PrunaAI/P-Image-OSS-Comfy": {
       "repository": "PrunaAI/P-Image-OSS-Comfy",
@@ -22371,14 +22371,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-shayanabbas1-dbdelve",
-      "content_hash": "4116bb1ab8ab9f4b2495a0a3043f1dc58d56e431e0826fb9d2bb765356a5d90a",
-      "verified_at": "2026-12-15T15:07:15.069Z",
+      "content_hash": "3df8fb2bcdf79ffdee11c5b61f49979a6c8c023843361faf7e81961de6716c46",
+      "verified_at": "2026-12-16T21:12:01.967Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-15T15:07:15.069Z"
+      "last_updated": "2026-12-16T21:12:01.967Z"
     },
     "SteelmanLabs/Dexter-1-0.8B": {
       "repository": "SteelmanLabs/Dexter-1-0.8B",

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-16T21:01:24.437Z",
+  "last_updated": "2026-12-16T21:12:09.135Z",
   "total_records": 4237,
   "domains": {
     "A": {
@@ -10970,8 +10970,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "e768eb47ef531d9f832d8429344c748cf7c184b8bf02c2a44302f0de2fa0a2ae",
-      "created_at": "2026-12-16T20:15:54.353Z"
+      "content_hash": "ced76db74f6137720e4eb7d4662e04f92a689fbfeaee92755a080f93fd6d372f",
+      "created_at": "2026-12-16T21:12:09.135Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -23008,8 +23008,8 @@
       "title": "Research & Knowledge Intelligence: hf-fusioncow-sulphur-3-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-fusioncow-sulphur-3-learnings-research-knowledge-intelligence-hf-fusioncow-su.md",
       "repository": "hf-fusioncow-sulphur-3-learnings",
-      "content_hash": "af2e47ec3d09b1a78efbdd3263c0df5a2aff15c473d6c888307d99a65ebf523c",
-      "created_at": "2026-12-08T17:18:54.876Z"
+      "content_hash": "1b079616914e1b952b1580a2b99a5ec9ca2e4c1cca9a0da6505cbcb1c776ba20",
+      "created_at": "2026-12-16T21:12:06.394Z"
     },
     "domain_intelligence-technical-construction-intelligence-databendlabs-databend-learnings-core-invaria": {
       "record_id": "domain_intelligence-technical-construction-intelligence-databendlabs-databend-learnings-core-invaria",
@@ -40400,10 +40400,10 @@
       "record_id": "domain_intelligence-research-knowledge-intelligence-sulphurai-sulphur-3-core-invariants",
       "domain_letter": "D",
       "title": "Research & Knowledge Intelligence: SulphurAI/Sulphur-3 Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-sulphurai-sulphur-3-research-knowledge-intelligence-sulphurai-sulphur-3-core-.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-fusioncow-sulphur-3-research-knowledge-intelligence-sulphurai-sulphur-3-core-.md",
       "repository": "SulphurAI/Sulphur-3",
-      "content_hash": "abdd667ad24e8f0cfcfb1de689da6d3a08032a1b6ef43f009ce4f3d7170e2336",
-      "created_at": "2026-12-09T13:33:08.805Z"
+      "content_hash": "23e8fc6495104f3bc815e049ce36896553e74f982c641835858c2927d9851b70",
+      "created_at": "2026-12-16T21:11:47.429Z"
     },
     "DOM-D-3CF395C7": {
       "record_id": "DOM-D-3CF395C7",
@@ -71817,8 +71817,8 @@
       "title": "Content & Information Intelligence: ShayanAbbas1/dbdelve Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-shayanabbas1-dbdelve-content-information-intelligence-shayanabbas1-dbdelve-core-.md",
       "repository": "ShayanAbbas1/dbdelve",
-      "content_hash": "25ba9f22d1eaaf17f65ca1c3fa864a0c5d214b1a22c730f41482eb36627a98f9",
-      "created_at": "2026-12-15T15:07:15.959Z"
+      "content_hash": "4e36d5d2c1243d0f26df907a6fe9ffa7c0d0b17424267f4ad9feaac929e2f0c1",
+      "created_at": "2026-12-16T21:12:02.674Z"
     },
     "domain_intelligence-content-information-intelligence-shayanabbas1-dbdelve-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-shayanabbas1-dbdelve-learnings-core-invariants",
@@ -71826,8 +71826,8 @@
       "title": "Content & Information Intelligence: shayanabbas1-dbdelve-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-shayanabbas1-dbdelve-learnings-content-information-intelligence-shayanabbas1-dbd.md",
       "repository": "shayanabbas1-dbdelve-learnings",
-      "content_hash": "f66a74386b5fbabdbcc84fc8fff201937bd66ea2669ac2aee2cf09afe0288c0c",
-      "created_at": "2026-12-14T07:57:47.755Z"
+      "content_hash": "72e124b8563e7eb7ca74cc69bf8f830647390ec735cd8cf69715ed0e8caff68c",
+      "created_at": "2026-12-16T21:12:07.436Z"
     },
     "DOM-H-77E79456": {
       "record_id": "DOM-H-77E79456",

@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-16T21:01:16.522Z",
-  "total_cycles_completed": 18381,
-  "total_learnings_persisted": 18381,
-  "total_rules_promoted": 15673,
+  "last_updated": "2026-12-16T21:12:01.965Z",
+  "total_cycles_completed": 18383,
+  "total_learnings_persisted": 18383,
+  "total_rules_promoted": 15674,
   "history": [
-    {
-      "timestamp": "2026-12-16T05:17:21.265Z",
-      "repository": "Comfy-Org/MOSS-Image",
-      "learningId": "learn-huggingface-comfy-org-moss-image",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-16T05:17:27.984Z",
-      "repository": "jithin-sabu/purge-app",
-      "learningId": "learn-github-jithin-sabu-purge-app",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-16T05:31:24.322Z",
       "repository": "Comfy-Org/Z-Image-Turbo",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-16T21:01:16.522Z",
       "repository": "NucleoidAI/Nucleoid",
       "learningId": "learn-github-nucleoidai-nucleoid",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-16T21:11:47.081Z",
+      "repository": "SulphurAI/Sulphur-3",
+      "learningId": "learn-huggingface-fusioncow-sulphur-3",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-16T21:12:01.965Z",
+      "repository": "ShayanAbbas1/dbdelve",
+      "learningId": "learn-github-shayanabbas1-dbdelve",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

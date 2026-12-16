@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-14T07:57:47.159Z",
+  "timestamp": "2026-12-16T21:12:07.026Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-shayanabbas1-dbdelve-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [shayanabbas1-dbdelve-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-14T07:57:47.159Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-16T21:12:07.026Z`  
 > **Learning ID**: `LEARN-EVO-shayanabbas1-dbdelve-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain I (Content & Information Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), B (Product Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence), E (Creative Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 51%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), B (Product Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), E (Creative Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 57%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from shayanabbas1-dbdelve-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/shayanabbas1-dbdelve-learnings.md`  
 > **Source**: github ([https://github.com/ShayanAbbas1/dbdelve](https://github.com/ShayanAbbas1/dbdelve))  
-> **Source Version**: `735c982c`  
+> **Source Version**: `bb086f0b`  
 > **License**: GPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-14T07:57:36.645Z  
+> **Timestamp**: 2026-12-16T21:12:00.490Z  
 > **Learning ID**: `learn-github-shayanabbas1-dbdelve`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/shayanabbas1-dbdelve-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/ShayanAbbas1/dbdelve](https://github.com/ShayanAbbas1/dbdelve))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-14T07:57:36.634Z  
+> **Harvest Timestamp**: 2026-12-16T21:12:00.484Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Fast and lightweight DB Client made in Rust and GPUI.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 2669 stars
+- **Stars / Engagement**: 2772 stars
 
 ---
 
@@ -87,6 +87,7 @@ fn column(default: Option<&str>) -> ColumnDefinition {
         data_type: "int".into(),
         nullable: true,
         default: default.map(Into::into),
+        comment: None,
     }
 }
 
@@ -187,6 +188,12 @@ fn engine_answers_per_engine() {
             engine.takes_new_fields(),
         );
         answer(&mut out, engine, "opened_column", engine.opened_column());
+        answer(
+            &mut out,
+            engine,
+            "groups_keys_as_tree",
+            engine.groups_keys_as_tree(),
+        );
         answer(
             &mut out,
             engine,
@@ -411,12 +418,7 @@ fn engine_answers_per_engine() {
                 operator.offered(engine, None),
             );
         }
-        for name in ["key", "type", "Name"] {
-            answer(
-                &mut out,
-                engine,
-                &format!("filters_on {name}"),
-                filter::filters_on(engi
+        for name in ["key", "type
 ```
 
 ### Core Architecture Module: `dev/mongo/init/001-dbdelve-demo.js`
@@ -2838,11 +2840,11 @@ mod tests {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #403** (2026-12-15): **报错信息无法复制**
+  *Symptoms*: ### What happened  报错信息没法复制去google查原因。希望能解决。  ### Steps to reproduce  报错信息没法复制去google查原因。  ### Engine  DuckDB  ### DBDelve version and OS  windows 11  ### Diagnostics  _No response_  ### Sensitive information  - [x] I've checked any diagnostics or logs I'm sharing for sensitive information
+
 - **Issue #383** (2026-12-13): **fix(db): say which row holds text that is not UTF-8**
   *Symptoms*: Fixes #382.  ## What changed and why  A TEXT value that is not valid UTF-8 failed the read with an error naming only its column. On SQLite this is common, since SQLite stores whatever bytes it was handed (a Windows-1252 accented letter, say), and finding the row meant bisecting the table by hand.  `non_utf8_error` now also names the row, counted from 1 among the rows the statement returned:  > The value in column note, row 2 of the rows this statement returned, is not valid UTF-8 text and cannot be displayed.  The error is shared, so SQLite, MySQL and Postgres all gain the row.  ## Considered and dropped  Showing the bytes as U+FFFD (as DBeaver does) was tried first. Review found it leaked into Export, Copy As and Copy DDL, which would quietly write U+FFFD over the stored bytes, so the value is still refused.  The row is counted per statement, so on page 3 of a preview it counts from that page's first row. The wording says so instead of passing the page offset through the shared run path.  ## Testing  - `cargo fmt --check`, `cargo clippy --all-targets -- -D warnings` - `cargo test`: 3491 passed, 0 failed; new `text_that_is_not_utf8_names_its_row` - The database-backed `live_` tests were not run locally.
-
-- **Issue #382** (2026-12-13): **Not valid UTF-8 text**
-  *Symptoms*: INFO - DBdelve: 0.8.1 - database: SQLite - OS: Windows 10  When I run a query on the SPESE table, I get the following error: `A value in column note is not a valid UTF-8 text and cannot be displayed.`  I managed to identify the row containing the invalid character, but it was a long process of trial and error. It would be helpful if DBdelve also reported the rowid of the row that caused the error.  (PS: DBeaver has no trouble displaying that row.)  
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2859,496 +2861,371 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `02e27df7` (2026-12-13)
-**Commit Message**: fix(grid): open each new result as a table, and toggle Table / JSON from the keyboard (#384)
+### Incident Patch 1: `7113d2ad` (2026-12-15)
+**Commit Message**: fix(grid): let a failed query's error be selected and copied (#408)
 
-Follow-up to #356.
+## Why
 
-**Each new result opens as a table.** With JSON showing, running a
-statement drew the table while it ran and switched to JSON once the rows
-landed. A run that replaces the rows now resets the pane to Table.
-Explain → Data and a refresh that keeps the restored rows still stay in
-JSON, because the rows on screen haven't changed.
-`Session::json_results_mut` now takes the tab, so a run resets the tab
-it belongs to.
+A failed query's error could not be copied, so there was no way to paste
+it into a search (#403, reported on DuckDB on Windows).
 
-**Toggle Table / JSON from the keyboard.** `secondary-shift-j` (beside
-Toggle Results' `secondary-j`) flips the result in front between Table
-and JSON. It's also in the command palette ("Show results as JSON" /
-"Show results as table", listed only when the result offers JSON) and in
-the View menu, and it can be rebound in Settings. With no result to
-show, or with edits that block JSON, it says why rather than doing
-nothing.
+## What
 
-**Tests**
-- `a_new_result_opens_as_a_table_after_json`: runs from JSON, with focus
-in the JSON editor and in the query editor. Checks that Table is showing
-and that a keybinding still lands. Fails without the fix.
-- `a_chord_toggles_between_
+- The error pane's message is now selectable text, as the Messages
+pane's already is. Select it and press ⌘C or Ctrl+C.
+- A **Copy error** button copies the server's message alone, without the
+`(at byte N)` suffix DBDelve appends. It shares one row with "Go to
+line…" and Reconnect.
+- `SelectableText` emits its selection change without requesting a
+frame, so a drag's highlight lagged until something else repainted. The
+error pane and the Messages pane now repaint on a press and on a move
+with the left button held, through one helper, `selectable_text_floor`.
 
-**File**: `src/actions.rs` (modified, +1/-0)
+## Verification
+
+- New e2e test `a_failed_querys_error_copies_to_the_clipboard`: it runs
+`select * from nope` on SQLite, clicks Copy error and checks the
+clipboard. It failed before the fix with `copy-error is not drawn` and
+passes after it.
+- Tried in the dev app on macOS: the highlight follows a drag, and both
+ways of copying work.
+- The full suite passed locally before the repaint change; CI covers the
+final comm
+
+**File**: `src/views.rs` (modified, +90/-57)
 ```diff
-@@ -256,6 +256,7 @@ actions!(
-         ToggleResults,
-         ToggleRowPanel,
-         ToggleRowEdit,
-+        ToggleJsonResults,
-         ToggleStructure,
-         ToggleResultsFocus,
-         FocusSidebar,
-```
-
-**File**: `src/keybindings.rs` (modified, +6/-4)
-```diff
-@@ -44,10 +44,10 @@ use crate::{
-         SaveQuery, SaveQueryAs, SearchEverything, SelectDatabase, SelectTheme, SetDefault,
-         SetEmpty, SetMode, SetNull, ShowAll, ShowAllColumns, ShowEditor, ShowMessages,
-         ShowReferences, SortActiveColumn, SubmitConnection, SwitchConnection, TickDialogBox,
--        ToggleAutoCommit, ToggleComment, ToggleNextJoin, TogglePinColumn, ToggleResults,
--        ToggleResultsFocus, ToggleRowEdit, ToggleRowPanel, ToggleSidebar, ToggleStructure,
--        UsersListFirst, UsersListLast, UsersListNext, UsersListPrevious, ZoomEditorIn,
--        ZoomEditorOut,
-+        ToggleAutoCommit, ToggleComment, ToggleJsonResults, ToggleNextJoin, TogglePinColumn,
-+        ToggleResults, ToggleResultsFocus, ToggleRowEdit, ToggleRowPanel, ToggleSidebar,
-+        ToggleStructure, UsersListFirst, UsersListLast, UsersListNext, UsersListPrevious,
-+        ZoomEditorIn, ZoomEditorOut,
-     },
-     db::ExplainMode,
-     export::FixedCopy,
-@@ -244,6 +244,8 @@ registry! {
-     ("toggle_results", "Toggle Results", None, ["secondary-j"], ToggleResults),
-     ("toggle_row_panel", "Toggle Row Panel", None, ["secondary-shift-i"], ToggleRowPanel),
-     ("toggle_row_edit", "Toggle Row Panel Edit Mode", None, ["secondary-shift-e"], ToggleRowEdit),
-+    // Beside Toggle Results' `secondary-j`: both change what the results pane shows.
-+    ("toggle_json_results", "Toggle Table / JSON", None, ["secondary-shift-j"], ToggleJsonResults),
-     ("toggle_structure", "Toggle Data / Structure", None, ["secondary-shift-d"], ToggleStructure),
-     ("toggle_results_focus", "Toggle Editor / Results Focus", None, ["secondary-k r"], ToggleResultsFocus),
-     ("focus_sidebar", "Focus Sidebar", None, ["secondary-k e"], FocusSidebar),
-```
-
-**File**: `src/main.rs` (modified, +3/-2)
-```diff
-@@ -78,8 +78,8 @@ use actions::{
-     SetFilterColumn, SetFilterOperator, SetFilterRaw, SetMode, SetNull, SetQueryLimit, SetRowLimit,
-     ShowAll, ShowAllColumns, ShowEditor, ShowMessages, ShowReferences, SortActiveColumn,
-     SortColumn, SubmitConnection, SwitchConnection, ToggleAutoCommit, ToggleComment,
--    ToggleFilterJoin, ToggleNextJoin, TogglePinColumn, ToggleResults, ToggleRowEdit,
--    ToggleRowPanel, ToggleSidebar, ToggleStructure, ZoomEditorIn, ZoomEditorOut,
-+    ToggleFilterJoin, ToggleJsonResults, ToggleNextJoin, TogglePinColumn, ToggleResults,
-+    ToggleRowEdit, ToggleRowPanel, ToggleSidebar, ToggleStructure, ZoomEditorIn, ZoomEditorOut,
+@@ -20,7 +20,7 @@ use std::{
+ use gpui::{
+     Animation, AnimationExt, AnyElement, App, AppContext, ClickEvent, ClipboardItem, Context, Div,
+     Entity, Focusable, FontWeight, HighlightStyle, Hsla, InteractiveElement, IntoElement,
+-    MouseButton, MouseDownEvent, ParentElement, RenderOnce, SharedString, Stateful,
++    MouseButton, MouseDownEvent, MouseMoveEvent, ParentElement, RenderOnce, SharedString, Stateful,
+     StatefulInteractiveElement, Styled, StyledText, Task, Window, div, prelude::FluentBuilder, px,
  };
- use completion::SchemaCompletions;
- use connection_form::{ConnectionForm, default_profile_name};
-@@ -475,6 +475,7 @@ pub(crate) fn app_menus(imports_rows: bool) -> Vec<Menu> {
-                 MenuItem::action("Toggle Results", ToggleResults),
-                 MenuItem::action("Toggle Row Panel", ToggleRowPanel),
-                 MenuItem::action("Toggle Row Panel Edit Mode", ToggleRowEdit),
-+                MenuItem::action("Toggle Table / JSON", ToggleJsonResults),
-                 MenuItem::action("Toggle Data / Structure", ToggleStructure),
-                 MenuItem::separator(),
-                 MenuItem::action("Zoom In", ZoomEditorIn),
-```
-
-**File**: `src/palette.rs` (modified, +15/-0)
-```diff
-@@ -472,6 +472,9 @@ pub enum Command {
-     ToggleResults,
-     ToggleRowPanel,
-     ToggleRowEdit,
-+    /// Show the result in front as JSON (`true`) or as a table: the view
-+    /// the row names, even if a chord flipped it while the palette was up.
-+    ShowJsonResults(bool),
-     ResetEditorZoom,
-     OpenSettings,
-     /// Pick data files to open in DuckDB.
-@@ -4874,6 +4877,18 @@ fn command_items(workspace: &Workspace, profile: &Profile, cx: &App) -> Vec<Item
-         ),
-         "toggle_row_edit",
-     ));
-+    if session.offers_json_results(cx) {
-+        let json = !session.shows_json_results(cx);
-+        let (label, icon) = if json {
-+            ("Show results as JSON", icon::QUERIES_MONGO)
-+        } else {
-+            ("Show results as table", icon::TABLE)
-+        };
-+        items.push(bound(
-+            command(label, icon, Command::ShowJsonResults(json), WINDOW),
-+            "toggle_json_results",
-+        ));
-+    }
-     if matches!(session.active, Tab::Query(_)) {
-         items.push(bound(
-             command(
-```
-
-**File**: `src/session.rs` (modified, +5/-2)
-```diff
-@@ -2350,8 +2350,11 @@ impl Session {
+ use gpui_base::{
+@@ -1944,7 +1944,6 @@ fn render_result_body(
+     cx: &mut Context<Workspace>,
+ ) -> AnyElement {
+     let t = *theme(cx);
+-    let code = fonts(cx).editor.clone();
+     let grid = fonts(cx).grid.clone();
+     let centered = |child: AnyElement| {
+         div()
+@@ -2062,50 +2061,15 @@ fn render_result_body(
+                 (None, Some(position)) => format!(" (at byte {position})"),
+                 _ => String::new(),
+             };
+-            Some(
+-                div()
+-                    .size_full()
+-                    .p(px(layout::SPACE_LG))
+-                    .flex()
+-                    .flex_col()
+-                    .gap(px(layout::SPACE_MD))
+-                    .child(
+-                        div()
+-                            .font_family(code)
+-                            .text_color(t.danger)
+-                            .child(format!("{}{position}", error.message)),
+-                    )
+-                    .when_some(at, |pane, at| {
+-                        pane.child(
+-                            div().flex().child(
+-                                button(
+-                                    "jump-to-error",
+-                                    format!(
+-                                        "Go to line {}, column {}",
+-                                        at.line + 1,
+-                                        at.character + 1
+-                                    ),
+-                                    Tone::Quiet,
+-                                    Control::Compact,
+-                                    t,
+-                                )
+-                                .on_click(cx.listener(
+-                                    |workspace, _, window, cx| {
+-                                        workspace.jump_to_error(window, cx);
+-                                    },
+-                                )),
+-                            ),
+-                        )
+-                    })
+-                    .when(disconnected, |pane| {
+-                        pane.child(
+-                            div()
+-                                .flex()
+-                                .child(reconnect_button("reconnect-from-error", t)),
+-                        )
+-                    })
+-                    .into_any_element(),
+-            )
++            let jump =
++                at.map(|at| format!("Go to line {}, column {}", at.line + 1, at.character + 1));
++            Some(render_query_error(
++                &error.message,
++                &position,
++                jump,
++                disconnected,
++                cx,
++            ))
          }
-     }
+         // A restored snapshot written before it kept a row count is `Complete`
+         // over zero rows it can nonetheless show, so the count alone cannot
+@@ -2524,6 +2488,85 @@ fn result_chip(
+         .into_any_element()
+ }
  
--    pub(crate) fn json_results_mut(&mut self) -> Option<&mut Option<crate::views::JsonResults>> {
--        match self.active {
-+    pub(crate) fn json_results_mut(
-+        &mut self,
-+        tab: Tab,
-+    ) -> Option<&mut Option<crate::views::JsonResults>> {
-+        match tab {
-             Tab::Query(id) => Some(&mut self.query_tab_mut(id)?.json_results),
-             Tab::Object(id) => match &mut self.objects.iter_mut().find(|tab| tab.id == id)?.body {
-                 ObjectBody::Relation { json_results, .. } => Some(json_results),
++/// The pane under a run's selectable text: its messages or its error.
++///
++/// Copy is `Root`'s, which reads the window's selection, and a focused buffer
++/// or grid would take the keystroke for a copy of its own first, so a press
++/// hands focus to the window's floor, which has no copy of its own.
++///
++/// `SelectableText` emits its selection's change without asking for a frame,
++/// so the highlight would lag the pointer until something else repainted.
++/// Hence a frame on every press (a double click's word) and on every move
++/// with the button held (a drag).
++fn selectable_text_floor<E: InteractiveElement>(pane: E, cx: &mut Context<Workspace>) -> E {
++    pane.on_mouse_down(
++        MouseButton::Left,
++        cx.listener(|workspace, _: &MouseDownEvent, window, cx| {
++            workspace.focus.focus(window, cx);
++            cx.notify();
++        }),
++    )
++    .on_mouse_move(cx.listener(|_, event: &MouseMoveEvent, _, cx| {
++        if event.pressed_button == Some(MouseButton::Left) {
++            cx.notify();
++        }
++    }))
++}
++
++/// A failed run's error, selectable and copyable so it can be searched for.
++/// Copy takes the server's words alone, without the byte offset DBDelve adds.
++fn render_query_error(
++    message: &str,
++    position: &str,
++    jump: Option<String>,
++    disconnected: bool,
++    cx: &mut Context<Workspace>,
++) -> AnyElement {
++    let t = *theme(cx);
++    let code = fonts(cx).editor.clone();
++    let copied = message.to_string();
++    selectable_text_floor(div(), cx)
++        .size_full()
++        .p(px(layo
 ```
 
-**File**: `src/workspace/commands.rs` (modified, +2/-1)
+**File**: `src/workspace/e2e.rs` (modified, +18/-0)
 ```diff
-@@ -269,7 +269,7 @@ impl Workspace {
-         // be left focused on nothing, with no path for the chord back.
-         if let Some(session) = self.profile_mut().map(|profile| &mut profile.session) {
-             session.reveal_results(session.active);
--            if let Some(Some(json)) = session.json_results_mut() {
-+            if let Some(Some(json)) = session.json_results_mut(session.active) {
-                 json.visible = false;
-             }
-         }
-@@ -1017,6 +1017,7 @@ impl Workspace {
-             Command::ToggleResults => self.toggle_results(&ToggleResults, window, cx),
-             Command::ToggleRowPanel => self.toggle_row_panel(&ToggleRowPanel, window, cx),
-             Command::ToggleRowEdit => self.toggle_row_edit(&ToggleRowEdit, window, cx),
-+            Command::ShowJsonResults(json) => self.set_json_results(json, window, cx),
-             // Explicit, because the palette still holds focus here and would
-             // read as the chrome.
-             Command::ResetEditorZoom => self.set_zoom(FontSlot::Editor, 100, cx),
-```
-
-**File**: `src/workspace/e2e.rs` (modified, +136/-0)
-```diff
-@@ -7096,6 +7096,142 @@ fn running_from_copy_json_returns_focus_to_the_query_editor(cx: &mut TestAppCont
+@@ -6578,6 +6578,24 @@ fn a_selection_failing_part_way_says_what_it_already_committed(cx: &mut TestAppC
      });
  }
  
 +#[gpui::test]
-+fn a_new_result_opens_as_a_table_after_json(cx: &mut TestAppContext) {
++fn a_failed_querys_error_copies_to_the_clipboard(cx: &mut TestAppContext) {
 +    store::tests::with_home(|| {
-+        let (workspace, cx) = launch_on_sqlite_holding(cx, "create table birds (name text);");
++        let (workspace, cx) = launch_on_sqlite(cx);
 +        cx.executor().allow_parking();
-+        for json_has_keyboard in [false, true] {
-+            run_in_front(&workspace, cx, "select 'wren' as bird");
-+            click_selector(cx, "json-results");
-+            assert!(cx.debug_bounds("json-result-pane").is_some());
-+            if !json_has_keyboard {
-+                let editor = query_tab(&workspace, cx, |tab, _, _| tab.editor.clone());
-+                cx.update(|window, cx| editor.focus_handle(cx).focus(window, cx));
-+                settle(cx);
-+            }
-+            cx.simulate_keystrokes("secondary-enter");
-+            settle(cx);
-+            assert!(matches!(
-+                front_state(&workspace, cx),
-+                QueryState::Complete { .. }
-+            ));
-+            assert!(cx.debug_bounds("json-result-pane").is_none());
-+            assert!(cx.debug_bounds("json-results").is_some());
-+            cx.simulate_keystrokes("secondary-k e");
-+            settle(cx);
-+            assert!(sidebar_has_keyboard(&workspace, cx));
-+        }
++        cx.simulate_input("select * from nope");
++        cx.simulate_keystrokes("secondary-enter");
++        settle(cx);
++        let error = query_tab(&workspace, cx, |tab, _, _| match &tab.query {
++            QueryState::Failed(error) => error.message.clone(),
++            _ => panic!("the query did not fail"),
++        });
++        click_selector(cx, "copy-error");
++        assert_eq!(cx.read_from_clipboard().unwrap().text().unwrap(), error);
 +        quit(workspace, cx);
 +    });
 +}
 +
-+#[gpui::test]
-+fn a_batch_moving_on_leaves_an_earlier_result_in_json(cx: &mut TestAppContext) {
-+    use crate::session::{Finished, Queue};
-+
-+    store::tests::with_home(|| {
-+        let (workspace, cx) = launch_on_sqlite_holding(cx, "create table birds (name text);");
-+        cx.executor().allow_parking();
-+        run_in_front(&workspace, cx, "select 'wren' as bird");
-+        // As `send_next_statement` leaves a reader parked on the first result:
-+        // the queue's next statement runs into a spare grid, not that one.
-+        let id = query_tab(&workspace, cx, |tab, _, _| tab.id);
-+        workspace.update_in(cx, |workspace, window, cx| {
-+            let session = &mut workspace.profile_mut().unwrap().session;
-+            let tab = session.query_tab_mut(id).unwrap();
-+            let first = tab.results.clone();
-+            tab.queue = Some(Queue {
-+                sql: "select 'wren' as bird; select 'tit' as bird".into(),
-+                remaining: Vec::new(),
-+                showing: 0,
-+                done: vec![Finished {
-+                    start: 0,
-+                    sql: "select 'wren' as bird".into(),
-+                    state: tab.query.clone(),
-+                    grid: first,
-+                }],
-+                awaiting: true,
-+                spare: Vec::new(),
-+            });
-+            tab.results = crate::result_grid::new_grid(window, cx);
-+        });
-+        settle(cx);
-+        workspace.update_in(cx, |workspace, window, cx| {
-+            workspace.show_json_results(true, window, cx)
-+        });
-+        settle(cx);
-+        assert!(cx.debug_bounds("json-result-pane").is_some());
-+
-+        workspace.update(cx, |workspace, cx| {
-+            workspace.execute_own("select 'tit' as bird".into(), Tab::Query(id), None, cx)
-+        });
-+        settle(cx);
-+        assert!(cx.debug_bounds("json-result-pane").is_some());
-+        quit(workspace, cx);
-+    });
-+}
-+
-+#[gpui::test]
-+fn a_hidden_json_editor_does_not_keep_the_keyboard(cx: &mut TestAppContext) {
-+    store::tests::with_home(|| {
-+        let (workspace, cx) = launch_on_sqlite_holding(cx, "create table birds (name text);");
-+        cx.executor().allow_parking();
-+        run_in_front(&workspace, cx, "select 'wren' as bird");
-+        click_selector(cx, "json-results");
-+        let json = query_tab(&workspace, cx, |tab, _, _| {
-+            tab.json_results.as_ref().unwrap().editor.clone()
-+        });
-+        cx.update(|window, cx| json.focus_handle(cx).focus(window, cx));
-+        settle(cx);
-+        // A result that lands before the next frame: no frame sees the run,
-+        // only a finished result in Table with the JSON editor still focused.
-+        let id = query_tab(&workspace, cx, |tab, _, _| tab.id);
-+        workspace.update(cx, |workspace, cx| {
-+            let session = &mut workspace.profile_mut().unwrap().session;
-+            let tab = session.query_tab_mut(id).unwrap();
-+            tab.json_results.as_mut().unwrap().visible = false;
-+            cx.notify();
-+        });
-+        settle(cx);
-+        assert!(cx.debug_bounds("json-result-pane").is_none());
-+        cx.simulate_keystrokes("secondary-k e");
-+        settle(cx);
-+        assert!(sidebar_has_keyboard(&workspace, cx));
-+        quit(workspace, cx);
-+    });
-+}
-+
-+#[gpui::test]
-+fn a_chord_toggles_between_table_and_json(cx: &mut TestAppContext) {
-+    store::tests::with_home(|| {
-+        let (workspace, cx) = launch_on_sqlite_holding(cx, "create table birds (name text);");
-+        cx.executor().allow_parking();
-+        cx.simulate
-```
-
-**File**: `src/workspace/mod.rs` (modified, +11/-3)
-```diff
-@@ -1883,9 +1883,16 @@ impl Render for Workspace {
-             if form_open {
-                 return None;
-             }
--            // A run can remove the switch from either Table or JSON.
--            let json_unmounted = profile.session.json_focus.contains_focused(window, cx)
--                && !profile.session.offers_json_results(cx);
-+            // A run can remove the switch from either Table or JSON, and
-+            // a new result hides the JSON editor even where it lands before
-+            // a frame could see the switch go.
-+            let session = &profile.session;
-+            let json_unmounted = (session.json_focus.contains_focused(window, cx)
-+                && !session.offers_json_results(cx))
-+                || (session
-+                    .json_results()
-+                    .is_some_and(|json| json.editor.focus_handle(cx).contains_focused(window, cx))
-+                    && !session.shows_json_results(cx));
-             if !profile.session.editor_needs_focus && !json_unmounted {
-                 return None;
-             }
-@@ -3003,6 +3010,7 @@ impl Render for Workspace {
-                     .on_action(cx.listener(Self::go_to_column))
-                     .on_action(cx.listener(Self::toggle_results))
-                     .on_action(cx.listener(Self::toggle_row_panel))
-+                    .on_action(cx.listener(Self::toggle_json_results))
-                     .on_action(cx.listener(Self::toggle_row_edit))
-                     .on_action(cx.listener(Self::toggle_structure))
-                     .on_action(cx.listener(Self::toggle_results_focus))
+ #[gpui::test]
+ fn a_selection_failing_inside_a_bound_tabs_transaction_says_nothing_was_committed(
+     cx: &mut TestAppContext,
 ```
 
 ---
 
-### Incident Patch 2: `0754ceb0` (2026-12-13)
-**Commit Message**: fix(db): say which row holds text that is not UTF-8 (#383)
+### Incident Patch 2: `bb086f0b` (2026-12-16)
+**Commit Message**: fix(store): keep the settings a newer build saved when an older one saves (#414)
 
-Fixes #382.
+A build saves `profiles.toml` from its own fields only, so a key it has
+no field for is dropped on the next save. Switching between DBDelve and
+Nightly, or running a dev build from another branch, wipes what the
+newer build saved. Today that is the AI settings: `ai_features`,
+`agent_access`, the policy rows, and each connection's `agent_visible`.
+This happened during the MCP server work in #268.
 
-## What changed and why
+## What changes
 
-A TEXT value that is not valid UTF-8 failed the read with an error
-naming only its column. On SQLite this is common, since SQLite stores
-whatever bytes it was handed (a Windows-1252 accented letter, say), and
-finding the row meant bisecting the table by hand.
+`store::save_profiles` reads the file it is about to replace. It writes
+back the keys of `[settings]`, and of each profile matched by id, that
+this build reads no field from, as the file holds them at that moment.
 
-`non_utf8_error` now also names the row, counted from 1 among the rows
-the statement returned:
+- A key this build knows is never touched: its own value wins.
+- A profile id the file holds twice carries nothing, since a key can't
+be matched to the right entry.
+- A file with no unknown key is written byte for byte as before.
 
-> The value in column note, row 2 of the rows this statement returned,
-is not valid UTF-8 text and cannot be displayed.
+## Why it should land first
 
-The error is shared, so SQLite, MySQL and Postgres all gain the row.
-
-## Considered and dropped
-
-Showing the bytes as U+FFFD (as DBeaver does) was tried first. Review
-found it leaked into Export, Copy As and Copy DDL, which would quietly
-write U+FFFD over the stored bytes, so the value is still refused.
-
-The row is counted per statement, so on page 3 of a preview it counts
-from that page's first row. The wording says so instead of passing the
-page offset through the shared run path.
+Every build from this one on keeps keys it doesn't know, so later
+features can add settings without older builds deleting them.
 
 ## Testing
 
-- `cargo fmt --check`, `cargo clippy --all-targets -- -D warnings`
-- `cargo test`: 3491 passed, 0 failed; new
-`text_that_is
+- `a_save_keeps_what_a_newer_build_saved_and_this_one_does_not_read`
+saves a file hol
 
-**File**: `src/db/mod.rs` (modified, +6/-2)
+**File**: `src/store.rs` (modified, +157/-4)
 ```diff
-@@ -5413,14 +5413,18 @@ pub(super) fn unexpected_catalog_value(label: &str, value: &str) -> DbError {
-     plain_error(format!("Catalog query returned unknown {label} {value}."))
+@@ -1512,10 +1512,110 @@ fn interleaved<'a>(
  }
  
--pub(super) fn non_utf8_error(columns: &[Column], index: usize) -> DbError {
-+/// `row` counts from 1 in the order the rows arrived, kept or not: a table's
-+/// value is found again with the same statement, which a rowid would not be
-+/// for a view or a join.
-+pub(super) fn non_utf8_error(columns: &[Column], index: usize, row: usize) -> DbError {
-     let column = columns
-         .get(index)
-         .map(|column| format!("column {}", column.name))
-         .unwrap_or_else(|| format!("column {index}"));
- 
-     plain_error(format!(
--        "A value in {column} is not valid UTF-8 text and cannot be displayed."
-+        "The value in {column}, row {row} of the rows this statement returned, is not \
-+         valid UTF-8 text and cannot be displayed."
-     ))
+ pub fn save_profiles(list: &ProfileList) -> Result<(), String> {
+-    write_file(
+-        &dbdelve_directory()?.join(PROFILES_FILE),
+-        &encode_profiles(list)?,
+-    )
++    let path = dbdelve_directory()?.join(PROFILES_FILE);
++    let encoded = encode_profiles(list)?;
++    // What a newer build saved that this one has no field for is written back
++    // as the file holds it now, so switching builds never wipes a newer
++    // build's settings.
++    let encoded = match fs::read_to_string(&path) {
++        Ok(saved) => keeping_unknown_keys(&saved, &encoded),
++        Err(_) => encoded,
++    };
++    write_file(&path, &encoded)
++}
++
++/// The keys of `[settings]`, and of each profile, that `saved` holds and this
++/// build reads no field from.
++#[derive(Default)]
++struct UnknownKeys {
++    settings: toml::Table,
++    /// By profile id, for an id the file holds once.
++    profiles: HashMap<String, toml::Table>,
++}
++
++/// A table read as `T`, with what `T` did not take set aside. Serde hands a
++/// flattened struct its own fields first, so `rest` holds only the others.
++#[derive(Deserialize)]
++struct Rest<T> {
++    #[serde(flatten)]
++    _known: T,
++    #[serde(flatten)]
++    rest: toml::Table,
++}
++
++#[derive(Deserialize)]
++struct SavedFile {
++    #[serde(default)]
++    settings: Option<Rest<StoredSettings>>,
++    #[serde(default)]
++    profiles: Vec<toml::Table>,
++}
++
++fn unknown_keys(saved: &str) -> UnknownKeys {
++    let Ok(file) = toml::from_str::<SavedFile>(saved) else {
++        return UnknownKeys::default();
++    };
++    let mut profiles: HashMap<String, Option<toml::Table>> = HashMap::new();
++    for table in file.profiles {
++        let Some(id) = table
++            .get("id")
++            .and_then(toml::Value::as_str)
++            .map(str::to_string)
++        else {
++            continue;
++        };
++        let rest = toml::Value::Table(table)
++            .try_into::<Rest<StoredProfile>>()
++            .ok()
++            .map(|read| read.rest);
++        profiles
++            .entry(id)
++            // A repeated id cannot say which entry a key was saved on.
++            .and_modify(|seen| *seen = None)
++            .or_insert(rest);
++    }
++    UnknownKeys {
++        settings: file.settings.map(|read| read.rest).unwrap_or_default(),
++        profiles: profiles
++            .into_iter()
++            .filter_map(|(id, rest)| Some((id, rest?)))
++            .filter(|(_, rest)| !rest.is_empty())
++            .collect(),
++    }
++}
++
++/// `encoded` with the keys only `saved` knows put back: into `[settings]`, and
++/// into the profile of the same id. `encoded` as it is when there are none, or
++/// when it cannot be read back.
++fn keeping_unknown_keys(saved: &str, encoded: &str) -> String {
++    let unknown = unknown_keys(saved);
++    if unknown.settings.is_empty() && unknown.profiles.is_empty() {
++        return encoded.to_string();
++    }
++    let Ok(mut file) = toml::from_str::<toml::Table>(encoded) else {
++        return encoded.to_string();
++    };
++    if !unknown.settings.is_empty() {
++        let settings = file
++            .entry("settings")
++            .or_insert_with(|| toml::Value::Table(toml::Table::new()));
++        if let Some(settings) = settings.as_table_mut() {
++            for (key, value) in unknown.settings {
++                settings.entry(key).or_insert(value);
++            }
++        }
++    }
++    if let Some(profiles) = file.get_mut("profiles").and_then(toml::Value::as_array_mut) {
++        for profile in profiles.iter_mut().filter_map(toml::Value::as_table_mut) {
++            let id = profile.get("id").and_then(toml::Value::as_str);
++            if let Some(rest) = id.and_then(|id| unknown.profiles.get(id)) {
++                for (key, value) in rest {
++                    profile.entry(key.clone()).or_insert_with(|| value.clone());
++                }
++            }
++        }
++    }
++    toml::to_string_pretty(&file).unwrap_or_else(|_| encoded.to_string())
  }
  
-```
-
-**File**: `src/db/mysql.rs` (modified, +3/-2)
-```diff
-@@ -1485,7 +1485,7 @@ impl Connection {
-                     }
-                     for (index, column) in described.iter().enumerate() {
-                         let value = row.as_ref(index).unwrap_or(&Value::NULL);
--                        let cell = render(value, column.binary, &columns, index)?;
-+                        let cell = render(value, column.binary, &columns, index, returned)?;
-                         builder.push(cell.as_deref());
-                     }
-                     let cells = builder.finish()?;
-@@ -2014,6 +2014,7 @@ fn render<'a>(
-     binary: bool,
-     columns: &[Column],
-     index: usize,
-+    row: usize,
- ) -> Result<Option<Cow<'a, str>>, DbError> {
-     Ok(match value {
-         Value::NULL => None,
-@@ -2026,7 +2027,7 @@ fn render<'a>(
-             // stored can return bytes that are not text at all. Postgres raises
-             // the same error for the same reason, naming the column.
-             std::str::from_utf8(bytes)
--                .map_err(|_| non_utf8_error(columns, index))?
-+                .map_err(|_| non_utf8_error(columns, index, row))?
-                 .into(),
-         ),
-         // Unreachable through the text protocol, which sends everything as
-```
-
-**File**: `src/db/postgres.rs` (modified, +3/-3)
-```diff
-@@ -3152,9 +3152,9 @@ impl<'a> Assembly<'a> {
-                         _ => None,
-                     };
-                     for index in 0..row.len() {
--                        let cell = row
--                            .try_get(index)
--                            .map_err(|_| non_utf8_error(&self.result.columns, index))?;
-+                        let cell = row.try_get(index).map_err(|_| {
-+                            non_utf8_error(&self.result.columns, index, self.returned)
-+                        })?;
-                         self.result.bytes += cell.map_or(0, str::len);
-                         let wkt = cell
-                             .filter(|_| {
-```
-
-**File**: `src/db/sqlite.rs` (modified, +22/-3)
-```diff
-@@ -1619,17 +1619,18 @@ fn render<'a>(
-     value: ValueRef<'a>,
-     columns: &[Column],
-     index: usize,
-+    row: usize,
- ) -> Result<Option<Cow<'a, str>>, DbError> {
-     Ok(match value {
-         ValueRef::Null => None,
-         ValueRef::Integer(integer) => Some(integer.to_string().into()),
-         ValueRef::Real(real) => Some(render_real(real).into()),
-         // A database whose text was written as something other than UTF-8 can
-         // return bytes that are not text at all. Postgres raises the same error
--        // for the same reason, naming the column rather than the row.
-+        // for the same reason, naming the column.
-         ValueRef::Text(bytes) => Some(
-             std::str::from_utf8(bytes)
--                .map_err(|_| non_utf8_error(columns, index))?
-+                .map_err(|_| non_utf8_error(columns, index, row))?
-                 .into(),
-         ),
-         // SQLite's own literal syntax for a blob, rather than bare hex, so a
-@@ -1814,7 +1815,7 @@ fn ran(
-                             _ => {}
-                         }
-                     }
--                    let cell = render(value, &columns, index)?;
-+                    let cell = render(value, &columns, index, returned)?;
-                     builder.push(cell.as_deref());
-                 }
-                 let cells = builder.finish()?;
-@@ -3370,6 +3371,24 @@ CREATE TRIGGER accounts_touch AFTER INSERT ON Accounts BEGIN SELECT 1; END;"
-         assert!(text.edit.is_some(), "the text row is still edited");
+ pub fn profile_id(name: &str, existing: &[String]) -> String {
+@@ -2937,6 +3037,59 @@ pub(crate) mod tests {
+         )
      }
  
-+    /// SQLite stores text in whatever encoding it was handed, and the error
-+    /// says which row holds the value that is not UTF-8, so it can be found.
 +    #[test]
-+    fn text_that_is_not_utf8_names_its_row() {
-+        let connection = memory(
-+            "create table notes (id integer primary key, note text);
-+             insert into notes values (1, 'fine'), (2, CAST(x'636166E8' AS TEXT));",
++    fn a_save_keeps_what_a_newer_build_saved_and_this_one_does_not_read() {
++        let saved = format!(
++            "[settings]\ntheme = 'Old'\nai_features = true\n\n\
++             [settings.agent_policy]\nexecute_sql_writes = 'ask'\n\n{}",
++            supported_stub(None, "agent_visible = true\n")
 +        );
-+        let error = connection
-+            .query("SELECT id, note FROM notes ORDER BY id", Fetch::default())
-+            .expect_err("bytes that are not UTF-8");
-+        assert_eq!(
-+            error.message,
-+            "The value in column note, row 2 of the rows this statement returned, is not \
-+             valid UTF-8 text and cannot be displayed."
-+        );
-+    }
-+
-     /// An infinite REAL renders as `inf`, which is also a text a REAL column
-     /// can hold: the predicate spelled from it would name the text row, so a
-     /// result holding one is not edited by value.
++        // This window's own list: a theme changed here, and nothing of the
++        // keys it has no field for.
++        let mut list = decode_profiles(&saved, &[]).expect("the file loads");
++        list.settings.as_mut().expect("settings").theme = Some("New".to_string());
++        let written: toml::Table = toml::from_str(&keeping_unknown_keys(
++            &saved,
++            &encode_profiles(&list).unwrap(),
++        ))
++        .expect("the save is TOML");
++        let settings = written["settings"].as
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #389** (2026-12-13): test(grid): isolate MongoDB result tests from PostgreSQL environment variables (@juhwanHeo)
-- **PR #384** (2026-12-13): fix(grid): open each new result as a table, and toggle Table / JSON from the keyboard (@ShayanAbbas1)
-- **PR #383** (2026-12-13): fix(db): say which row holds text that is not UTF-8 (@ShayanAbbas1)
-- **PR #378** (2026-12-13): feat(connections): open a SQLite or DuckDB file from the desktop (@thatguy7)
-- **PR #372** (2026-12-11): feat(help): About dialog and Check for Updates (@ShayanAbbas1)
-- **PR #371** (2026-12-10): fix(keychain): save and delete connection secrets off the main thread (@ShayanAbbas1)
+- **PR #414** (2026-12-16): fix(store): keep the settings a newer build saved when an older one saves (@ShayanAbbas1)
+- **PR #412** (2026-12-16): feat(grid): show a geometry or geography value on a map in the row panel (@ShayanAbbas1)
+- **PR #408** (2026-12-15): fix(grid): let a failed query's error be selected and copied (@ShayanAbbas1)
+- **PR #402** (2026-12-16): feat(connections): add k8s port forwarding (@ManiacMaxo)
+- **PR #401** (2026-12-15): fix: draw right-to-left text in reading order on Windows (@AbdullahHouso)
+- **PR #397** (2026-12-14): fix(diagram): respect composite unique keys in cardinality (@kuldeeprajput-dev)
 
 ---
 
@@ -3368,31 +3245,82 @@ page offset through the shared run path.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. grid): open each new result as a table, and toggle Table / JSON from the keyboar
+## X. grid): let a failed query's error be selected and copied
 
 **RULE**:
-When implementing operations in `src/actions.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ShayanAbbas1/dbdelve. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/views.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ShayanAbbas1/dbdelve. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `02e27df7`: grid): open each new result as a table, and toggle Table / JSON from the keyboard. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `7113d2ad`: grid): let a failed query's error be selected and copied. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/actions.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/views.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-        ToggleJsonResults,
+    MouseButton, MouseDownEvent, MouseMoveEvent, ParentElement, RenderOnce, SharedString, Stateful,
+            let jump =
+                at.map(|at| format!("Go to line {}, column {}", at.line + 1, at.character + 1));
+            Some(render_query_error(
+                &error.message,
+                &position,
+                jump,
+                disconnected,
+                cx,
+            ))
+/// The pane under a run's selectable text: its messages or its error.
+///
+/// Copy is `Root`'s, which reads the window's selection, and a focused buffer
+/// or grid would take the keystroke for a copy of its own first, so a press
+/// hands focus to the window's floor, which has no copy of its own.
+///
+/// `SelectableText` emits its selection's change without asking for a frame,
+/// so the highlight would lag the pointer until something else repainted.
+/// Hence a frame on every press (a double click's word) and on every move
+/// with the button held (a drag).
+fn selectable_text_floor<E: InteractiveElement>(pane: E, cx: &mut Context<Workspace>) -> E {
+    pane.on_mouse_down(
+        MouseButton::Left,
+        cx.listener(|workspace, _: &MouseDownEvent, window, cx| {
+            workspac
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+    MouseButton, MouseDownEvent, ParentElement, RenderOnce, SharedString, Stateful,
+    let code = fonts(cx).editor.clone();
+            Some(
+                div()
+                    .size_full()
+                    .p(px(layout::SPACE_LG))
+                    .flex()
+                    .flex_col()
+                    .gap(px(layout::SPACE_MD))
+                    .child(
+                        div()
+                            .font_family(code)
+                            .text_color(t.danger)
+                            .child(format!("{}{position}", error.message)),
+                    )
+                    .when_some(at, |pane, at| {
+                        pane.child(
+                            div().flex().child(
+                                button(
+                                    "jump-to-error",
+                                    format!(
+                                        "Go to line {}, column {}",
+                                        at.line + 1,
+                                        at.character + 1
+                                    ),
+                                    Tone::Quiet,
+                                    Control::Compact,
+       
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `02e27df7` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `7113d2ad` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

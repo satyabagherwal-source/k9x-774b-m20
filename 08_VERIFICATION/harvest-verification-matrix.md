@@ -19535,3 +19535,5 @@
 | `CYCLE-20261216-7VGO` | `2026-12-16T21:01:06.696Z` | `software-mansion/react-native-reanimated` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14481` | Yes (`743949d9...`) |
 | `CYCLE-20261216-817R` | `2026-12-16T21:01:14.151Z` | `rerun-io/rerun` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14482` | Yes (`baeba7df...`) |
 | `CYCLE-20261216-831A` | `2026-12-16T21:01:16.510Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14483` | Yes (`dbc08559...`) |
+| `CYCLE-20261216-LLKT` | `2026-12-16T21:11:47.069Z` | `SulphurAI/Sulphur-3` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-fusioncow-sulphur-3-learnings.md` | Yes (`dc7079d6...`) |
+| `CYCLE-20261216-LX2A` | `2026-12-16T21:12:01.954Z` | `ShayanAbbas1/dbdelve` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14484` | Yes (`3df8fb2b...`) |

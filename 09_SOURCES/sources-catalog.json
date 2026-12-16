@@ -11715,8 +11715,8 @@
     "sourceUrl": "https://huggingface.co/FusionCow/Sulphur-3",
     "sourceVersion": "hf-fusioncow-sulphur-3",
     "license": "Open-Source",
-    "contentHash": "7d9beced7dc940b6b606e65490e6eae390f6e94a67e7ab202107afd0f60f022a",
-    "lastHarvestedAt": "2026-12-08T17:18:32.685Z",
+    "contentHash": "dc7079d640538760519698ea4e55c90d27bf0501466b0f755435b09f8814c831",
+    "lastHarvestedAt": "2026-12-16T21:11:47.075Z",
     "learningId": "learn-huggingface-fusioncow-sulphur-3"
   },
   "hf-xiaomi-research-xiaomi-ocr-0": {
@@ -14773,10 +14773,10 @@
     "repository": "ShayanAbbas1/dbdelve",
     "platform": "github",
     "sourceUrl": "https://github.com/ShayanAbbas1/dbdelve",
-    "sourceVersion": "a6c7e3d3",
+    "sourceVersion": "bb086f0b",
     "license": "GPL-3.0",
-    "contentHash": "4116bb1ab8ab9f4b2495a0a3043f1dc58d56e431e0826fb9d2bb765356a5d90a",
-    "lastHarvestedAt": "2026-12-15T15:07:15.056Z",
+    "contentHash": "3df8fb2bcdf79ffdee11c5b61f49979a6c8c023843361faf7e81961de6716c46",
+    "lastHarvestedAt": "2026-12-16T21:12:01.959Z",
     "learningId": "learn-github-shayanabbas1-dbdelve"
   },
   "hf-steelmanlabs-dexter-1-0.8b": {

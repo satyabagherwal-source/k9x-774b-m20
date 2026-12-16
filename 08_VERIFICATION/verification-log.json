@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261214-3NSI",
-    "timestamp": "2026-12-14T21:50:28.914Z",
-    "repository": "cilium/cilium",
-    "learningId": "learn-github-cilium-cilium",
-    "contentHash": "5f9bc98d989b9d732b38dfbb98a2e929d602ab7216288a863c8235a80a860cd5",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261214-K4IG",
-    "timestamp": "2026-12-14T22:03:17.080Z",
-    "repository": "FalkorDB/FalkorDB",
-    "learningId": "learn-github-falkordb-falkordb",
-    "contentHash": "e538552d917d15f9ef6f320152131321fe45a68cf8a38bbf1f5b368377b1d1b5",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261214-K9O0",
     "timestamp": "2026-12-14T22:03:23.760Z",
     "repository": "doobidoo/mcp-memory-service",
@@ -7490,6 +7460,36 @@
     "repository": "NucleoidAI/Nucleoid",
     "learningId": "learn-github-nucleoidai-nucleoid",
     "contentHash": "dbc08559f498e021d6cb5a180660446d7f57fd05a6a0e136f0794a2605076bfc",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261216-LLKT",
+    "timestamp": "2026-12-16T21:11:47.069Z",
+    "repository": "SulphurAI/Sulphur-3",
+    "learningId": "learn-huggingface-fusioncow-sulphur-3",
+    "contentHash": "dc7079d640538760519698ea4e55c90d27bf0501466b0f755435b09f8814c831",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261216-LX2A",
+    "timestamp": "2026-12-16T21:12:01.954Z",
+    "repository": "ShayanAbbas1/dbdelve",
+    "learningId": "learn-github-shayanabbas1-dbdelve",
+    "contentHash": "3df8fb2bcdf79ffdee11c5b61f49979a6c8c023843361faf7e81961de6716c46",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

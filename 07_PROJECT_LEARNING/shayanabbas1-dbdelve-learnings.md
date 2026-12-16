@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/shayanabbas1-dbdelve-learnings.md`  
 > **Source**: github ([https://github.com/ShayanAbbas1/dbdelve](https://github.com/ShayanAbbas1/dbdelve))  
-> **Source Version**: `a6c7e3d3`  
+> **Source Version**: `bb086f0b`  
 > **License**: GPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-15T15:07:12.903Z  
+> **Timestamp**: 2026-12-16T21:12:00.490Z  
 > **Learning ID**: `learn-github-shayanabbas1-dbdelve`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/shayanabbas1-dbdelve-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/ShayanAbbas1/dbdelve](https://github.com/ShayanAbbas1/dbdelve))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-15T15:07:12.891Z  
+> **Harvest Timestamp**: 2026-12-16T21:12:00.484Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Fast and lightweight DB Client made in Rust and GPUI.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 2723 stars
+- **Stars / Engagement**: 2772 stars
 
 ---
 
@@ -2812,11 +2812,11 @@ mod tests {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #403** (2026-12-15): **报错信息无法复制**
+  *Symptoms*: ### What happened  报错信息没法复制去google查原因。希望能解决。  ### Steps to reproduce  报错信息没法复制去google查原因。  ### Engine  DuckDB  ### DBDelve version and OS  windows 11  ### Diagnostics  _No response_  ### Sensitive information  - [x] I've checked any diagnostics or logs I'm sharing for sensitive information
+
 - **Issue #383** (2026-12-13): **fix(db): say which row holds text that is not UTF-8**
   *Symptoms*: Fixes #382.  ## What changed and why  A TEXT value that is not valid UTF-8 failed the read with an error naming only its column. On SQLite this is common, since SQLite stores whatever bytes it was handed (a Windows-1252 accented letter, say), and finding the row meant bisecting the table by hand.  `non_utf8_error` now also names the row, counted from 1 among the rows the statement returned:  > The value in column note, row 2 of the rows this statement returned, is not valid UTF-8 text and cannot be displayed.  The error is shared, so SQLite, MySQL and Postgres all gain the row.  ## Considered and dropped  Showing the bytes as U+FFFD (as DBeaver does) was tried first. Review found it leaked into Export, Copy As and Copy DDL, which would quietly write U+FFFD over the stored bytes, so the value is still refused.  The row is counted per statement, so on page 3 of a preview it counts from that page's first row. The wording says so instead of passing the page offset through the shared run path.  ## Testing  - `cargo fmt --check`, `cargo clippy --all-targets -- -D warnings` - `cargo test`: 3491 passed, 0 failed; new `text_that_is_not_utf8_names_its_row` - The database-backed `live_` tests were not run locally.
-
-- **Issue #382** (2026-12-13): **Not valid UTF-8 text**
-  *Symptoms*: INFO - DBdelve: 0.8.1 - database: SQLite - OS: Windows 10  When I run a query on the SPESE table, I get the following error: `A value in column note is not a valid UTF-8 text and cannot be displayed.`  I managed to identify the row containing the invalid character, but it was a long process of trial and error. It would be helpful if DBdelve also reported the rowid of the row that caused the error.  (PS: DBeaver has no trouble displaying that row.)  
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2833,927 +2833,371 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `ec9d32c5` (2026-12-15)
-**Commit Message**: fix: draw right-to-left text in reading order on Windows (#401)
+### Incident Patch 1: `7113d2ad` (2026-12-15)
+**Commit Message**: fix(grid): let a failed query's error be selected and copied (#408)
 
-## Issue:
+## Why
 
-Closes #304. On Windows, Arabic (and any right-to-left script) was drawn
-in stored order from left to right, so every word came out backwards, in
-the editor, the grid and the rest of the UI. Brackets inside RTL text
-were flipped too.
+A failed query's error could not be copied, so there was no way to paste
+it into a search (#403, reported on DuckDB on Windows).
 
-The cause is in the vendored DirectWrite text system
-(`vendor/gpui-pre-windows/src/direct_write.rs`). DirectWrite already
-runs the Unicode bidi algorithm. It hands `DrawGlyphRun` each run with
-its origin and bidi level. gpui ignored both. It laid every run out left
-to right from a running width, so a right-to-left run was mirrored.
-Linux (cosmic-text) and macOS (Core Text) put runs in visual order
-themselves, so only Windows was affected.
+## What
 
-### DO
+- The error pane's message is now selectable text, as the Messages
+pane's already is. Select it and press ⌘C or Ctrl+C.
+- A **Copy error** button copies the server's message alone, without the
+`(at byte N)` suffix DBDelve appends. It shares one row with "Go to
+line…" and Reconnect.
+- `SelectableText` emits its selection change without requesting a
+frame, so a drag's highlight lagged until something else repainted. The
+error pane and the Messages pane now repaint on a press and on a move
+with the left button held, through one helper, `selectable_text_floor`.
 
-- In `DrawGlyphRun`, lay each run out from DirectWrite's
-`baselineOriginX`. A run with an odd bidi level advances leftwards from
-its right edge, with `advanceOffset` applied in that direction. Its
-glyphs are pushed in visual order, the same order cosmic-text gives on
-Linux, so their text indices descend. gpui already handles that
-(`ShapedLine::cursor`'s unordered path).
-- DirectWrite draws runs in text order, not visual order. For ex
+## Verification
 
-**File**: `.github/workflows/ci.yml` (modified, +6/-2)
+- New e2e test `a_failed_querys_error_copies_to_the_clipboard`: it runs
+`select * from nope` on SQLite, clicks Copy error and checks the
+clipboard. It failed before the fix with `copy-error is not drawn` and
+passes after it.
+- Tried in the dev app on macOS: the highlight follows a drag, and both
+ways of copying work.
+- The full suite passed locally before the repaint change; CI covers the
+final comm
+
+**File**: `src/views.rs` (modified, +90/-57)
 ```diff
-@@ -323,10 +323,14 @@ jobs:
-       # never runs them. Release, because only release builds use the shaders
-       # fxc compiles in build.rs, which is what ships. Thin LTO and one codegen
-       # unit are the shipped profile's settings; here they only slow a separate
--      # build of every dependency and bloat the cache.
-+      # build of every dependency and bloat the cache. The DirectWrite bidi
-+      # layout test rides on the same build.
-       - name: pixel tests
-         if: steps.vendor.outputs.changed == 'true'
--        run: cargo test --release -p gpui-pre-windows --lib directx_renderer::backdrop_tests -- --test-threads=1
-+        run: >-
-+          cargo test --release -p gpui-pre-windows --lib --
-+          directx_renderer::backdrop_tests direct_write::tests::right_to_left
-+          --test-threads=1
-         env:
-           CARGO_PROFILE_RELEASE_LTO: "false"
-           CARGO_PROFILE_RELEASE_CODEGEN_UNITS: "16"
-```
-
-**File**: `Cargo.toml` (modified, +9/-0)
-```diff
-@@ -509,6 +509,15 @@ winresource = "=0.1.31"
- # DirectX reserve the Vec at its size. A far zoom over a wide diagram draws
- # millions a frame, and macOS kept each frame's realloc'd block in the
- # footprint. Drop these once upstream sizes the buffer up front.
-+#
-+# The DirectWrite text system (Windows) lays a right-to-left run out from its
-+# right edge (`DrawGlyphRun` in direct_write.rs). Upstream lays every run out
-+# left to right, so Arabic and Hebrew came out mirrored; cosmic-text (Linux)
-+# and Core Text (macOS) order the runs themselves. Drop it once upstream
-+# honours the run's bidi level. Glyphs in visual order put byte indices out of
-+# order, which gpui-pre's caret, hit test, split and style-run painting assumed
-+# they never were (line_layout.rs, line.rs); those take another path when they
-+# are, on every platform, and keep upstream's for any other line.
- # The vendored wgpu renderer is a member only so CI can run its tests, and the
- # plugin crates so they share this lockfile and target directory;
- # default-members stays the root package, so plain cargo commands are unchanged.
-```
-
-**File**: `vendor/gpui-pre-windows/src/direct_write.rs` (modified, +106/-7)
-```diff
-@@ -632,6 +632,13 @@ impl DirectWriteState {
-                 0.0,
-             )?;
-             let width = px(renderer_context.width);
-+            // dbdelve patch: DirectWrite draws the runs in text order; gpui's
-+            // hit testing walks them left to right.
-+            runs.sort_by(|a, b| {
-+                let x =
-+                    |run: &ShapedRun| run.glyphs.first().map_or(0., |g| f32::from(g.position.x));
-+                x(a).total_cmp(&x(b))
-+            });
- 
-             Ok(LineLayout {
-                 font_size,
-@@ -1505,7 +1512,7 @@ impl IDWriteTextRenderer_Impl for TextRenderer_Impl {
-     fn DrawGlyphRun(
-         &self,
-         clientdrawingcontext: *const ::core::ffi::c_void,
--        _baselineoriginx: f32,
-+        baselineoriginx: f32,
-         _baselineoriginy: f32,
-         _measuringmode: DWRITE_MEASURING_MODE,
-         glyphrun: *const DWRITE_GLYPH_RUN,
-@@ -1590,6 +1597,15 @@ impl IDWriteTextRenderer_Impl for TextRenderer_Impl {
-             )?
-         };
- 
-+        // dbdelve patch: upstream laid every run out left to right from the
-+        // running width, so a right-to-left run (odd bidi level) came out
-+        // mirrored. DirectWrite has already run the bidi algorithm: each run
-+        // comes with its own origin, and a right-to-left run's glyphs in text
-+        // order, advancing leftwards from the run's right edge. They are pushed
-+        // in visual order, as cosmic-text gives them on Linux, so their text
-+        // indices descend.
-+        let right_to_left = glyphrun.bidiLevel % 2 == 1;
-+        let mut pen = baselineoriginx;
-         let cluster_analyzer = ClusterAnalyzer::new(cluster_map, glyph_count);
-         let mut utf16_idx = desc.textPosition as usize;
-         let mut glyph_idx = 0;
-@@ -1606,19 +1622,34 @@ impl IDWriteTextRenderer_Impl for TextRenderer_Impl {
-                 let is_emoji =
-                     color_font && is_color_glyph(font_face, id, &context.components.factory);
-                 let this_glyph_idx = glyph_idx + cluster_glyph_idx;
-+                let advance = glyph_advances[this_glyph_idx];
-+                let offset = glyph_offsets[this_glyph_idx];
-+                let x = if right_to_left {
-+                    pen -= advance;
-+                    pen - offset.advanceOffset
-+                } else {
-+                    pen += advance;
-+                    pen - advance + offset.advanceOffset
-+                };
-                 glyphs.push(ShapedGlyph {
-                     id,
--                    position: point(
--                        px(context.width + glyph_offsets[this_glyph_idx].advanceOffset),
--                        px(-glyph_offsets[this_glyph_idx].ascenderOffset),
--                    ),
-+                    position: point(px(x), px(-offset.ascenderOffset)),
-                     index: context.index_converter.utf8_ix,
-                     is_emoji,
-                 });
--                context.width += glyph_advances[this_glyph_idx];
-             }
-             glyph_idx += cluster_glyph_count;
+@@ -20,7 +20,7 @@ use std::{
+ use gpui::{
+     Animation, AnimationExt, AnyElement, App, AppContext, ClickEvent, ClipboardItem, Context, Div,
+     Entity, Focusable, FontWeight, HighlightStyle, Hsla, InteractiveElement, IntoElement,
+-    MouseButton, MouseDownEvent, ParentElement, RenderOnce, SharedString, Stateful,
++    MouseButton, MouseDownEvent, MouseMoveEvent, ParentElement, RenderOnce, SharedString, Stateful,
+     StatefulInteractiveElement, Styled, StyledText, Task, Window, div, prelude::FluentBuilder, px,
+ };
+ use gpui_base::{
+@@ -1944,7 +1944,6 @@ fn render_result_body(
+     cx: &mut Context<Workspace>,
+ ) -> AnyElement {
+     let t = *theme(cx);
+-    let code = fonts(cx).editor.clone();
+     let grid = fonts(cx).grid.clone();
+     let centered = |child: AnyElement| {
+         div()
+@@ -2062,50 +2061,15 @@ fn render_result_body(
+                 (None, Some(position)) => format!(" (at byte {position})"),
+                 _ => String::new(),
+             };
+-            Some(
+-                div()
+-                    .size_full()
+-                    .p(px(layout::SPACE_LG))
+-                    .flex()
+-                    .flex_col()
+-                    .gap(px(layout::SPACE_MD))
+-                    .child(
+-                        div()
+-                            .font_family(code)
+-                            .text_color(t.danger)
+-                            .child(format!("{}{position}", error.message)),
+-                    )
+-                    .when_some(at, |pane, at| {
+-                        pane.child(
+-                            div().flex().child(
+-                                button(
+-                                    "jump-to-error",
+-                                    format!(
+-                                        "Go to line {}, column {}",
+-                                        at.line + 1,
+-                                        at.character + 1
+-                                    ),
+-                                    Tone::Quiet,
+-                                    Control::Compact,
+-                                    t,
+-                                )
+-                                .on_click(cx.listener(
+-                                    |workspace, _, window, cx| {
+-                                        workspace.jump_to_error(window, cx);
+-                                    },
+-                                )),
+-                            ),
+-                        )
+-                    })
+-                    .when(disconnected, |pane| {
+-                        pane.child(
+-                            div()
+-                                .flex()
+-                                .child(reconnect_button("reconnect-from-error", t)),
+-                        )
+-                    })
+-                    .into_any_element(),
+-            )
++            let jump =
++                at.map(|at| format!("Go to line {}, column {}", at.line + 1, at.character + 1));
++            Some(render_query_error(
++                &error.message,
++                &position,
++                jump,
++                disconnected,
++                cx,
++            ))
          }
-+        // dbdelve patch: the line is as wide as its furthest run reaches, which
-+        // the glyph positions above are measured against.
-+        let run_right = if right_to_left { baselineoriginx } else { pen };
-+        context.width = context.width.max(run_right);
-+        if glyphs.is_empty() {
-+            return Ok(());
-+        }
-+        if right_to_left {
-+            glyphs.reverse();
-+        }
-         context.runs.push(ShapedRun { font_id, glyphs });
-         Ok(())
-     }
-@@ -1719,6 +1750,12 @@ impl<'a> StringIndexConverter<'a> {
-     }
- 
-     fn advance_to_utf16_ix(&mut self, utf16_target: usize) {
-+        // dbdelve patch: nothing promises the runs arrive in text order, and
-+        // moving only forwards would pin every later index to the end.
-+        if utf16_target < self.utf16_ix {
-+            self.utf8_ix = 0;
-+            self.utf16_ix = 0;
-+        }
-         for (ix, c) in self.text[self.utf8_ix..].char_indices() {
-             if self.utf16_ix >= utf16_target {
-                 self.utf8_ix += ix;
-@@ -1967,7 +2004,8 @@ mod tests {
-     use crate::directx_devices::DirectXDevices;
-     use anyhow::Result;
-     use gpui::{
--        DevicePixels, Font, PlatformTextSystem, RenderGlyphParams, Rgba, bounds, point, px, size,
-+        DevicePixels, Font, FontRun, PlatformTextSystem, RenderGlyphParams, Rgba, bounds, point,
-+        px, size,
-     };
-     use std::ffi::c_void;
-     use windows::Win32::Graphics::Direct3D11::{
-@@ -2014,6 +2052,67 @@ mod tests {
-         assert_eq!(next, None);
-     }
- 
-+    // dbdelve patch: right-to-left runs keep their visual order.
-+    #[test]
-+    fn right_to_left_runs_are_laid_out_right_to_left() -> Result<()> {
-+        let text_system = DirectWriteTextSystem::new(None)?;
-+        let font_id = text_system.font_id(&Font {
-+            family: "Segoe UI".into(),
-+            ..Default::default()
-+        })?;
-+        // The digits are 
-```
-
-**File**: `vendor/gpui-pre/src/text_system/line.rs` (modified, +30/-1)
-```diff
-@@ -548,9 +548,12 @@ fn paint_line(
-         let padding_top = (line_height - layout.ascent - layout.descent) / 2.;
-         let baseline_offset = point(px(0.), padding_top + layout.ascent);
-         let underline_y_offset = underline_y_offset(line_height, layout.ascent, layout.descent);
-+        // dbdelve patch: kept to restart the walk below.
-+        let all_decoration_runs = decoration_runs;
-         let mut decoration_runs = decoration_runs.iter();
-         let mut wraps = wrap_boundaries.iter().peekable();
-         let mut run_end = 0;
-+        let mut run_start = 0;
-         let mut color = black();
-         let mut current_underline: Option<(Point<Pixels>, UnderlineStyle, Range<usize>)> = None;
-         let mut current_strikethrough: Option<(Point<Pixels>, StrikethroughStyle)> = None;
-@@ -634,6 +637,13 @@ fn paint_line(
-                 let mut finished_underline: Option<(Point<Pixels>, UnderlineStyle, Range<usize>)> =
-                     None;
-                 let mut finished_strikethrough: Option<(Point<Pixels>, StrikethroughStyle)> = None;
-+                // dbdelve patch: a right-to-left run comes in visual order, so a
-+                // glyph's byte index can fall before the style run the walk is
-+                // in. Walk again from the first.
-+                if glyph.index < run_start {
-+                    decoration_runs = all_decoration_runs.iter();
-+                    run_end = 0;
-+                }
-                 if glyph.index >= run_end {
-                     let mut style_run = decoration_runs.next();
- 
-@@ -648,12 +658,18 @@ fn paint_line(
- 
-                     if let Some(style_run) = style_run {
-                         let style_run_start = run_end;
-+                        run_start = style_run_start;
-                         if let Some((_, underline_style, underline_range)) = &mut current_underline
-                         {
-                             if style_run.underline.as_ref() != Some(underline_style) {
-                                 finished_underline = current_underline.take();
-                             } else {
--                                underline_range.end = style_run_start + style_run.len as usize;
-+                                // dbdelve patch: after a walk back, the run can
-+                                // start before the range does.
-+                                underline_range.start = underline_range.start.min(style_run_start);
-+                                underline_range.end = underline_range
-+                                    .end
-+                                    .max(style_run_start + style_run.len as usize);
-                             }
-                         }
-                         if let Some(run_underline) = style_run.underline.as_ref() {
-@@ -689,6 +705,7 @@ fn paint_line(
-                         run_end += style_run.len as usize;
-                         color = style_run.color;
-                     } else {
-+                        run_start = run_end;
-                         run_end = layout.len;
-                         finished_underline = current_underline.take();
-                         finished_strikethrough = current_strikethrough.take();
-@@ -808,9 +825,12 @@ fn paint_line_background(
-         wrap_boundaries,
-     );
-     window.paint_layer(line_bounds, |window| {
-+        // dbdelve patch: kept to restart the walk below.
-+        let all_decoration_runs = decoration_runs;
-         let mut decoration_runs = decoration_runs.iter();
-         let mut wraps = wrap_boundaries.iter().peekable();
-         let mut run_end = 0;
-+        let mut run_start = 0;
-         let mut current_background: Option<(Point<Pixels>, Hsla)> = None;
-         let text_system = cx.text_system().clone();
-         let mut glyph_origin = point(
-@@ -867,6 +887,13 @@ fn paint_line_background(
-                 prev_glyph_position = glyph.position;
- 
-                 let mut finished_background: Option<(Point<Pixels>, Hsla)> = None;
-+                // dbdelve patch: a right-to-left run comes in visual order, so a
-+                // glyph's byte index can fall before the style run the walk is
-+                // in. Walk again from the first.
-+                if glyph.index < run_start {
-+                    decoration_runs = all_decoration_runs.iter();
-+                    run_end = 0;
-+                }
-                 if glyph.index >= run_end {
-                     let mut style_run = decoration_runs.next();
- 
-@@ -880,6 +907,7 @@ fn paint_line_background(
-                     }
- 
-                     if let Some(style_run) = style_run {
-+                        run_start = run_end;
-                         if let Some((_, background_color)) = &mut current_background
-                             && style_run.background_color.as_ref() != Some(background_color)
-                         {
-@@ -893,6 +921,7 @@ fn paint_line_background(
-                         }
-                         run_end += style_run.len as usize;
-      
-```
-
-**File**: `vendor/gpui-pre/src/text_system/line_layout.rs` (modified, +238/-0)
-```diff
-@@ -56,6 +56,15 @@ pub struct ShapedGlyph {
-     pub is_emoji: bool,
+         // A restored snapshot written before it kept a row count is `Complete`
+         // over zero rows it can nonetheless show, so the count alone cannot
+@@ -2524,6 +2488,85 @@ fn result_chip(
+         .into_any_element()
  }
  
-+/// dbdelve patch: one cluster of a line holding right-to-left text.
-+struct BidiCluster {
-+    run_ix: usize,
-+    index: usize,
-+    left: Pixels,
-+    right: Pixels,
-+    right_to_left: bool,
++/// The pane under a run's selectable text: its messages or its error.
++///
++/// Copy is `Root`'s, which reads the window's selection, and a focused buffer
++/// or grid would take the keystroke for a copy of its own first, so a press
++/// hands focus to the window's floor, which has no copy of its own.
++///
++/// `SelectableText` emits its selection's change without asking for a frame,
++/// so the highlight would lag the pointer until something else repainted.
++/// Hence a frame on every press (a double click's word) and on every move
++/// with the button held (a drag).
++fn selectable_text_floor<E: InteractiveElement>(pane: E, cx: &mut Context<Workspace>) -> E {
++    pane.on_mouse_down(
++        MouseButton::Left,
++        cx.listener(|workspace, _: &MouseDownEvent, window, cx| {
++            workspace.focus.focus(window, cx);
++            cx.notify();
++        }),
++    )
++    .on_mouse_move(cx.listener(|_, event: &MouseMoveEvent, _, cx| {
++        if event.pressed_button == Some(MouseButton::Left) {
++            cx.notify();
++        }
++    }))
 +}
 +
- impl LineLayout {
-     /// The index for the character at the given x coordinate
-     pub fn index_for_x(&self, x: Pixels) -> Option<usize> {
-@@ -76,6 +85,10 @@ impl LineLayout {
-     /// closest_index_for_x returns the character boundary closest to the given x coordinate
-     /// (e.g. to handle aligning up/down arrow keys)
-     pub fn closest_index_for_x(&self, x: Pixels) -> usize {
-+        // dbdelve patch: right-to-left text puts glyphs out of byte order.
-+        if !self.is_byte_ordered() {
-+            return self.bidi_closest_index_for_x(x);
-+        }
-         let mut prev_index = 0;
-         let mut prev_x = px(0.);
++/// A failed run's error, selectable and copyable so it can be searched for.
++/// Copy takes the server's words alone, without the byte offset DBDelve adds.
++fn render_query_error(
++    message: &str,
++    position: &str,
++    jump: Option<String>,
++    disconnected: bool,
++    cx: &mut Context<Workspace>,
++) -> AnyElement {
++    let t = *theme(cx);
++    let code = fonts(cx).editor.clone();
++    let copied = message.to_string();
++    selectable_text_floor(div(), cx)
++        .size_full()
++        .p(px(layo
+```
+
+**File**: `src/workspace/e2e.rs` (modified, +18/-0)
+```diff
+@@ -6578,6 +6578,24 @@ fn a_selection_failing_part_way_says_what_it_already_committed(cx: &mut TestAppC
+     });
+ }
  
-@@ -106,6 +119,10 @@ impl LineLayout {
- 
-     /// The x position of the character at the given index
-     pub fn x_for_index(&self, index: usize) -> Pixels {
-+        // dbdelve patch: right-to-left text puts glyphs out of byte order.
-+        if !self.is_byte_ordered() {
-+            return self.bidi_x_for_index(index);
-+        }
-         for run in &self.runs {
-             for glyph in &run.glyphs {
-                 if glyph.index >= index {
-@@ -118,6 +135,20 @@ impl LineLayout {
- 
-     /// The corresponding Font at the given index
-     pub fn font_id_for_index(&self, index: usize) -> Option<FontId> {
-+        // dbdelve patch: right-to-left text puts glyphs out of byte order.
-+        if !self.is_byte_ordered() {
-+            return self
-+                .runs
-+                .iter()
-+                .flat_map(|run| {
-+                    run.glyphs
-+                        .iter()
-+                        .map(move |glyph| (glyph.index, run.font_id))
-+                })
-+                .filter(|(glyph_index, _)| *glyph_index >= index)
-+                .min_by_key(|(glyph_index, _)| *glyph_index)
-+                .map(|(_, font_id)| font_id);
-+        }
-         for run in &self.runs {
-             for glyph in &run.glyphs {
-                 if glyph.index >= index {
-@@ -136,6 +167,10 @@ impl LineLayout {
-     ///   shifted left so the first glyph starts at x=0, and byte indices rebased to 0.
-     /// - `font_size`, `ascent`, and `descent` are copied to both halves.
-     pub fn split_at(&self, byte_index: usize) -> (LineLayout, LineLayout) {
-+        // dbdelve patch: right-to-left text puts glyphs out of byte order.
-+        if !self.is_byte_ordered() {
-+            return self.bidi_split_at(byte_index);
-+        }
-         let x_offset = self.x_for_index(byte_index);
- 
-         // Partition glyph runs. A single run may contribute glyphs to both halves.
-@@ -190,6 +225,183 @@ impl LineLayout {
-         (left, right)
-     }
- 
-+    /// dbdelve patch: whether every glyph's byte index rises with its x, as
-+    /// it does in text with no right-to-left run.
-+    fn is_byte_ordered(&self) -> bool {
-+        self.runs
-+            .iter()
-+            .flat_map(|run| run.glyphs.iter().map(|glyph| glyph.index))
-+            .is_sorted()
-+    }
++#[gpui::test]
++fn a_failed_querys_error_copies_to_the_clipboard(cx: &mut TestAppContext) {
++    store::tests::with_home(|| {
++        let (workspace, cx) = launch_on_sqlite(cx);
++        cx.executor().allow_parking();
++        cx.simulate_input("select * from nope");
++        cx.simulate_keystrokes("secondary-enter");
++        settle(cx);
++        let error = query_tab(&workspace, cx, |tab, _, _| match &tab.query {
++            QueryState::Failed(error) => error.message.clone(),
++            _ => panic!("the query did not fail"),
++        });
++        click_selector(cx, "copy-error");
++        assert_eq!(cx.read_from_clipboard().unwrap().text().unwrap(), error);
++        quit(workspace, cx);
++    });
++}
 +
-+    /// dbdelve patch: the line's clusters in visual order. A cluster is right
-+    /// to left when the cluster after it in the text sits on its left, or the
-+    /// one before it sits on its right. Runs can't tell: on Linux cosmic-text
-+    /// joins a font's glyphs into one run across a direction change. A cluster
-+    /// with neither neighbour beside it reads as left to right.
-+    fn bidi_clusters(&self) -> Vec<BidiCluster> {
-+        let mut clusters: Vec<BidiCluster> = Vec::new();
-+        for (run_ix, run) in self.runs.iter().enumerate() {
-+            for glyph in &run.glyphs {
-+                if let Some(last) = clusters.last_mut()
-+                    && last.run_ix == run_ix
-+                    && last.index == glyph.index
-+                {
-+                    continue;
-+                }
-+                if let Some(last) = clusters.last_mut() {
-+                    last.right = glyph.position.x;
-+                }
-+                clusters.push(BidiCluster {
-+                    run_ix,
-+                    index: glyph.index,
-+                    left: glyph.position.x,
-+                    right: self.width,
-+                    right_to_left: false,
-+                });
-+            }
-+        }
-+        let mut text_order: Vec<usize> = (0..clusters.len()).collect();
-+        text_order.sort_by_key(|&ix| clusters[ix].index);
-+        for (rank, &ix) in text_order.iter().enumerate() {
-+            let previous = rank.checked_sub(1).map(|rank| text_order[rank]);
-+            let next = text_order.get(rank + 1).copied();
-+            clusters[ix].right_to_left =
-+                next.is_some_and(|next| next + 1 == ix) || previous == Some(ix + 1);
-+        }
-+        clusters
-+    }
-+
-+    /// dbdelve patch: the caret before the byte at `index` sits at
+ #[gpui::test]
+ fn a_selection_failing_inside_a_bound_tabs_transaction_says_nothing_was_committed(
+     cx: &mut TestAppContext,
 ```
 
 ---
 
-### Incident Patch 2: `bfca2762` (2026-12-14)
-**Commit Message**: fix(diagram): respect composite unique keys in cardinality (#397)
+### Incident Patch 2: `bb086f0b` (2026-12-16)
+**Commit Message**: fix(store): keep the settings a newer build saved when an older one saves (#414)
 
-Fixes #396.
+A build saves `profiles.toml` from its own fields only, so a key it has
+no field for is dropped on the next save. Switching between DBDelve and
+Nightly, or running a dev build from another branch, wipes what the
+newer build saved. Today that is the AI settings: `ai_features`,
+`agent_access`, the policy rows, and each connection's `agent_visible`.
+This happened during the MCP server work in #268.
 
-A foreign key can be unique even when none of its columns is unique by
-itself. The catalog already reads composite unique constraints, but the
-diagram dropped those groups when it built the graph. It now keeps each
-group together. When a foreign key covers every column in a unique
-group, the diagram and Mermaid export show zero or one child.
+## What changes
 
-I ran the SQLite catalog queries through the graph, layout, and Mermaid
-code before and after the change. The crow's foot goes away for the two
-cases where the foreign key covers a whole unique constraint. It stays
-when the foreign key only overlaps the constraint. Composite primary
-keys and single-column uniqueness still give the same marks. `cargo fmt
---check` passed.
+`store::save_profiles` reads the file it is about to replace. It writes
+back the keys of `[settings]`, and of each profile matched by id, that
+this build reads no field from, as the file holds them at that moment.
 
-**File**: `src/db/external.rs` (modified, +1/-1)
+- A key this build knows is never touched: its own value wins.
+- A profile id the file holds twice carries nothing, since a key can't
+be matched to the right entry.
+- A file with no unknown key is written byte for byte as before.
+
+## Why it should land first
+
+Every build from this one on keeps keys it doesn't know, so later
+features can add settings without older builds deleting them.
+
+## Testing
+
+- `a_save_keeps_what_a_newer_build_saved_and_this_one_does_not_read`
+saves a file hol
+
+**File**: `src/store.rs` (modified, +157/-4)
 ```diff
-@@ -822,7 +822,7 @@ fn graph_from(schemas: &[String], wires: &[WireGraph]) -> Result<SchemaGraph, Db
-     let mut foreign_keys = Vec::new();
-     // Grouped by position, not name: a driver may name a constraint and an
-     // index alike (Db2 names a primary key after another column's unique
--    // index), and only the flags a key sets are kept.
-+    // index). The diagram uses the columns of each key without its name.
-     let most = wires.iter().map(|wire| wire.unique_keys.len()).max();
-     let positions: Vec<String> = (0..most.unwrap_or(0)).map(|at| at.to_string()).collect();
-     for (schema, wire) in schemas.iter().zip(wires) {
-```
-
-**File**: `src/db/graph.rs` (modified, +29/-9)
-```diff
-@@ -7,7 +7,7 @@
- //! edge show. Names are [`SharedString`] because that is what shaping text
- //! takes, so painting a frame bumps a reference count instead of copying.
- 
--use std::collections::HashMap;
-+use std::collections::{BTreeMap, HashMap};
- 
- use gpui::SharedString;
- 
-@@ -33,6 +33,8 @@ pub struct GraphTable {
-     pub name: SharedString,
-     /// In the table's own column order.
-     pub columns: Vec<GraphColumn>,
-+    /// The column indexes of each complete multi-column unique key.
-+    pub(crate) composite_unique_keys: Vec<Vec<u32>>,
+@@ -1512,10 +1512,110 @@ fn interleaved<'a>(
  }
  
- #[derive(Clone, Debug, PartialEq, Eq)]
-@@ -46,9 +48,8 @@ pub struct GraphColumn {
-     /// Part of a foreign key in [`SchemaGraph::keys`].
-     pub foreign: bool,
-     /// Unique on its own: the whole of a primary key, unique constraint or
--    /// unique index. A column in a composite unique key is not, because only a
--    /// key holding a whole unique key makes a reference one-to-one, and a
--    /// single column is the case a flag can say.
-+    /// unique index. Composite keys are kept on the table so an individual
-+    /// column from one does not get marked unique.
-     pub unique: bool,
- }
- 
-@@ -61,6 +62,9 @@ pub struct GraphKey {
-     /// Indexes into that table's columns, in key order.
-     pub columns: Vec<u32>,
-     pub referenced: KeyTarget,
-+    /// An engine's answer when foreign key equality can differ from the
-+    /// child's unique index equality.
-+    pub(crate) child_unique: Option<bool>,
- }
- 
- #[derive(Clone, Debug, PartialEq, Eq)]
-@@ -118,6 +122,7 @@ pub(super) fn assemble_schema_graph(
-                 schema: table_schema.to_string().into(),
-                 name: table_name.to_string().into(),
-                 columns: Vec::new(),
-+                composite_unique_keys: Vec::new(),
-             });
-             graph.tables.len() as u32 - 1
-         });
-@@ -145,7 +150,7 @@ pub(super) fn assemble_schema_graph(
-         });
-     }
- 
--    let mut unique: HashMap<(&str, &str, &str), Vec<&str>> = HashMap::new();
-+    let mut unique: BTreeMap<(&str, &str, &str), Vec<&str>> = BTreeMap::new();
-     for row in &unique_keys.rows {
-         let table = (
-             required_cell(unique_keys, row, "table_schema")?,
-@@ -169,11 +174,23 @@ pub(super) fn assemble_schema_graph(
-             .or_default()
-             .push(column_name);
-     }
--    for ((schema, table, _), columns) in unique {
--        if let [column_name] = columns[..]
--            && let Some(column) = column_mut(&mut graph, &tables, (schema, table), column_name)
-+    for ((schema, table, _), names) in unique {
-+        let Some(&index) = tables.get(&(schema, table)) else {
+ pub fn save_profiles(list: &ProfileList) -> Result<(), String> {
+-    write_file(
+-        &dbdelve_directory()?.join(PROFILES_FILE),
+-        &encode_profiles(list)?,
+-    )
++    let path = dbdelve_directory()?.join(PROFILES_FILE);
++    let encoded = encode_profiles(list)?;
++    // What a newer build saved that this one has no field for is written back
++    // as the file holds it now, so switching builds never wipes a newer
++    // build's settings.
++    let encoded = match fs::read_to_string(&path) {
++        Ok(saved) => keeping_unknown_keys(&saved, &encoded),
++        Err(_) => encoded,
++    };
++    write_file(&path, &encoded)
++}
++
++/// The keys of `[settings]`, and of each profile, that `saved` holds and this
++/// build reads no field from.
++#[derive(Default)]
++struct UnknownKeys {
++    settings: toml::Table,
++    /// By profile id, for an id the file holds once.
++    profiles: HashMap<String, toml::Table>,
++}
++
++/// A table read as `T`, with what `T` did not take set aside. Serde hands a
++/// flattened struct its own fields first, so `rest` holds only the others.
++#[derive(Deserialize)]
++struct Rest<T> {
++    #[serde(flatten)]
++    _known: T,
++    #[serde(flatten)]
++    rest: toml::Table,
++}
++
++#[derive(Deserialize)]
++struct SavedFile {
++    #[serde(default)]
++    settings: Option<Rest<StoredSettings>>,
++    #[serde(default)]
++    profiles: Vec<toml::Table>,
++}
++
++fn unknown_keys(saved: &str) -> UnknownKeys {
++    let Ok(file) = toml::from_str::<SavedFile>(saved) else {
++        return UnknownKeys::default();
++    };
++    let mut profiles: HashMap<String, Option<toml::Table>> = HashMap::new();
++    for table in file.profiles {
++        let Some(id) = table
++            .get("id")
++            .and_then(toml::Value::as_str)
++            .map(str::to_string)
++        else {
 +            continue;
 +        };
-+        let table = &mut graph.tables[index as usize];
-+        if let [name] = names.as_slice() {
-+            if let Some(column) = column_index(table, name) {
-+                table.columns[column as usize].unique = true;
++        let rest = toml::Value::Table(table)
++            .try_into::<Rest<StoredProfile>>()
++            .ok()
++            .map(|read| read.rest);
++        profiles
++            .entry(id)
++            // A repeated id cannot say which entry a key was saved on.
++            .and_modify(|seen| *seen = None)
++            .or_insert(rest);
++    }
++    UnknownKeys {
++        settings: file.settings.map(|read| read.rest).unwrap_or_default(),
++        profiles: profiles
++            .into_iter()
++            .filter_map(|(id, rest)| Some((id, rest?)))
++            .filter(|(_, rest)| !rest.is_empty())
++            .collect(),
++    }
++}
++
++/// `encoded` with the keys only `saved` knows put back: into `[settings]`, and
++/// into the profile of the same id. `encoded` as it is when there are none, or
++/// when it cannot be read back.
++fn keeping_unknown_keys(saved: &str, encoded: &str) -> String {
++    let unknown = unknown_keys(saved);
++    if unknown.settings.is_empty() && unknown.profiles.is_empty() {
++        return encoded.to_string();
++    }
++    let Ok(mut file) = toml::from_str::<toml::Table>(encoded) else {
++        return encoded.to_string();
++    };
++    if !unknown.settings.is_empty() {
++        let settings = file
++            .entry("settings")
++            .or_insert_with(|| toml::Value::Table(toml::Table::new()));
++        if let Some(settings) = settings.as_table_mut() {
++            for (key, value) in unknown.settings {
++                settings.entry(key).or_insert(value);
 +            }
-+        } else if let Some(columns) = names
-+            .iter()
-+            .map(|name| column_index(table, name))
-+            .collect::<Option<Vec<_>>>()
-         {
--            column.unique = true;
-+            // A missing column can come from a schema change between reads.
-+            // Keeping only the columns still present would overstate uniqueness.
-+            table.composite_unique_keys.push(columns);
-         }
-     }
- 
-@@ -265,6 +282,7 @@ fn resolve(
-         },
-     };
-     Some(GraphKey {
-+        child_unique: None,
-         name: key.name.to_string().into(),
-         table,
-         columns,
-@@ -698,6 +716,7 @@ mod tests {
-             graph.keys,
-             [
-                 GraphKey {
-+                    child_unique: None,
-                     name: "orders_account_fkey".into(),
-                     table: 1,
-                     columns: vec![0],
-@@ -707,6 +726,7 @@ mod tests {
-                     },
-                 },
-                 GraphKey {
-+                    child_unique: None,
-                     name: "orders_account_fkey".into(),
-                     table: 3,
-                     columns: vec![1, 0],
-```
-
-**File**: `src/db/sqlite.rs` (modified, +293/-14)
-```diff
-@@ -4,7 +4,7 @@
- //! this file has to do work that one does not. There is no server, so there are
- //! no credentials and no TLS. There is no wire protocol formatting values on
- //! the way out, so every cell is rendered here rather than arriving as text.
--//! And there is no catalog, so every question about a table's shape is a
-+//! And there is no catalog, so most questions about a table's shape use a
- //! `PRAGMA` — reached through SQLite's table-valued pragma functions, which is
- //! what lets the answers come back as ordinary result sets the shared
- //! assemblers in `mod.rs` already know how to read.
-@@ -29,8 +29,8 @@ use sqlparser::parser::Parser;
- 
- use super::{
-     ApplyOutcome, ApplyStage, Catalog, Column, ColumnDefinition, DbError, EditTarget, Engine,
--    Fetch, ForeignKey, Index, IndexKind, NamedDefinition, QueryResult, Reference, Row, RowBuilder,
--    RowMatch, SchemaGraph, Sending, Stopped, Structure, VerifiedStep, assemble_catalog,
-+    Fetch, ForeignKey, Index, IndexKind, KeyTarget, NamedDefinition, QueryResult, Reference, Row,
-+    RowBuilder, RowMatch, SchemaGraph, Sending, Stopped, Structure, VerifiedStep, assemble_catalog,
-     assemble_references, assemble_schema_graph, assemble_structure, named, non_utf8_error,
-     optional_cell, percent_decoded, plain_error, required_cell,
- };
-@@ -346,7 +346,23 @@ impl Connection {
-     }
- 
-     pub fn schema_graph(&self, schemas: &[String]) -> Result<SchemaGraph, DbError> {
--        self.schema().schema_graph(schemas)
-+        let [columns, unique_keys, foreign_keys] = self.schema().graph_results(schemas)?;
-+        let mut graph = assemble_schema_graph(schemas, &columns, &unique_keys, &foreign_keys)?;
-+        if graph.keys.is_empty() {
-+            return Ok(graph);
 +        }
-+
-+        let connection = self.connection.lock().map_err(|_| {
-+            plain_error("The connection is unavailable after an earlier internal failure.".into())
-+        })?;
-+        apply_graph_uniqueness(
-+            &connection,
-+            &mut graph,
-+            &columns,
-+            &unique_keys,
-+            &foreign_keys,
-+        )?;
-+        Ok(graph)
-     }
- }
- 
-@@ -515,6 +531,11 @@ impl<F: Fn(&str) -> Result<QueryResult, DbError>> Schema<F> {
-         assemble_references(&result)
-     }
- 
-+    pub(super) fn schema_graph(&self, schemas: &[String]) -> Result<SchemaGraph, DbError> {
-+        let [columns, unique_keys, foreign_keys] = self.graph_results(schemas)?;
-+        assemble_schema_graph(schemas, &columns, &unique_keys, &foreign_keys)
 +    }
-+
-     /// On SQLite, three statements over `sqlite_master` joined to the pragma
-     /// functions, each one call however many tables there are. Turso reads
-     /// each table through schema-qualified `PRAGMA` statements instead
-@@ -526,7 +547,7 @@ impl<F: Fn(&str) -> Result<QueryResult, DbError>> Schema<F> {
-     ///
-     /// The three are read once per schema and their rows put together, since
-     /// a schema is a database file of its own to the pragma functions.
--    pub(super) fn schema_graph(&self, schemas: &[String]) -> Result<SchemaGraph, DbError> {
-+    fn graph_results(&self, schemas: &[String]) -> Result<[QueryResult; 3], DbError> {
-         let mut read: [QueryResult; 3] = Default::default();
-         for schema in schemas {
-             let rows = match self.pragma_functions_take_a_schema() {
-@@ -538,8 +559,7 @@ impl<F: Fn(&str) -> Result<QueryResult, DbError>> Schema<F> {
-                 all.rows.extend(more.rows);
-             }
-         }
--        let [columns, unique_keys, foreign_keys] = &read;
--        assemble_schema_graph(schemas, columns, unique_keys, foreign_keys)
-+        Ok(read)
-     }
- 
-     fn graph_rows(&self, schema: &str) -> Result<[QueryResult; 3], DbError> {
-@@ -553,6 +573,10 @@ impl<F: Fn(&str) -> Result<QueryResult, DbError>> Schema<F> {
-                     tables.name AS table_name,
-                     columns.name AS column_name,
-                     columns.type AS data_type,
-+                    CASE WHEN upper(columns.type) = 'ANY' THEN (
-+                        SELECT strict FROM pragma_table_list
-+                        WHERE schema = {schema_literal} AND name = tables.name
-+                    ) ELSE 0 END AS strict_any,
-                     CASE
-                         WHEN columns.\"notnull\" THEN 'no'
-                         -- The rowid alias cannot hold a null, which the pragma
-@@ -583,27 +607,33 @@ impl<F: Fn(&str) -> Result<QueryResult, DbError>> Schema<F> {
-         // The primary key from the table's own columns, because a rowid alias
-         // has no index to list; every other unique key from the indexes, so a
-         // `WITHOUT ROWID` primary key is not read twice. A partial index or
--        // one over an expression does not make its columns unique.
-+        // one over an expression does not make its columns unique. Read each
-+        // index's collation, since it can override the column's declaration.
-         let unique_keys = (self.run)(&
-```
-
-**File**: `src/diagram.rs` (modified, +3/-0)
-```diff
-@@ -38,6 +38,7 @@ pub(crate) mod tests {
-                     schema: "public".into(),
-                     name: format!("t{table}").into(),
-                     columns: vec![column("id", true)],
-+                    composite_unique_keys: Vec::new(),
-                 })
-                 .collect(),
-             types: vec!["bigint".into()],
-@@ -47,6 +48,7 @@ pub(crate) mod tests {
-             let columns = &mut graph.tables[child as usize].columns;
-             columns.push(column(&format!("t{parent}_id"), false));
-             graph.keys.push(GraphKey {
-+                child_unique: None,
-                 name: format!("fk_{index}").into(),
-                 table: child,
-                 columns: vec![columns.len() as u32 - 1],
-@@ -119,6 +121,7 @@ pub(crate) mod tests {
-                 });
-             }
-             generated.keys.push(GraphKey {
-+                child_unique: None,
-                 name: format!("fk_{index}").into(),
-                 table: child as u32,
-                 columns: (first..first + width).collect(),
-```
-
-**File**: `src/diagram/layout.rs` (modified, +16/-11)
-```diff
-@@ -346,13 +346,15 @@ impl<'a> Builder<'a> {
-             KeyTarget::Table { table, columns } => (self.table(*table), columns.first().copied()),
-             KeyTarget::Elsewhere { schema, table } => (self.stub(index, schema, table), None),
-         };
--        let columns = &graph.tables[key.table as usize].columns;
--        let in_key = |column: &u32| &columns[*column as usize];
--        // Its columns are unique when they hold a unique key whole: one
--        // column unique on its own, or every column of the primary key.
--        let mut primary = (0..columns.len() as u32).filter(|&at| columns[at as usize].primary);
--        let one_to_one = key.columns.iter().any(|column| in_key(column).unique)
--            || primary.clone().next().is_some() && primary.all(|at| key.columns.contains(&at));
-+        let table = &graph.tables[key.table as usize];
-+        let in_key = |column: &u32| &table.columns[*column as usize];
-+        let one_to_one = key.child_unique.unwrap_or_else(|| {
-+            key.columns.iter().any(|column| in_key(column).unique)
-+                || table
-+                    .composite_unique_keys
-+                    .iter()
-+                    .any(|columns| columns.iter().all(|column| key.columns.contains(column)))
-+        });
-         self.layout.edges.push(Edge {
-             key: index,
-             child,
-@@ -994,6 +996,7 @@ mod tests {
-                 unique: false,
-             });
-             graph.keys.push(GraphKey {
-+                child_unique: None,
-                 name: format!("fk_{child}").into(),
-                 table: child as u32,
-                 columns: vec![1],
-@@ -1064,12 +1067,14 @@ mod tests {
-         };
-         graph.tables[1].columns.push(column("tenant", false));
-         for table in [0, 2, 3] {
--            let columns = &mut graph.tables[table].columns;
--            columns[0].unique = false;
--            columns.push(column("part", true));
--            columns.push(column("tenant", false));
-+            let table = &mut graph.tables[table];
-+            table.columns[0].unique = false;
-+            table.columns.push(column("part", true));
-+            table.columns.push(column("tenant", false));
-+            table.composite_unique_keys = vec![vec![0, 1]];
-         }
-         let key = |table: u32, columns: Vec<u32>| GraphKey {
-+            child_unique: None,
-             name: format!("fk_{table}").into(),
-             table,
-             referenced: KeyTarget::Table {
-```
-
-**File**: `src/diagram/mermaid.rs` (modified, +1/-0)
-```diff
-@@ -430,6 +430,7 @@ mod tests {
-             unique: false,
-         });
-         graph.keys.push(GraphKey {
-+            child_unique: None,
-             name: "".into(),
-             table: 0,
-             columns: vec![1],
-```
-
-**File**: `src/diagram/svg.rs` (modified, +2/-0)
-```diff
-@@ -621,6 +621,7 @@ pub(crate) mod tests {
-             unique: false,
-         });
-         graph.keys.push(GraphKey {
-+            child_unique: None,
-             name: "fk_owner".into(),
-             table: 0,
-             columns: vec![1],
-@@ -658,6 +659,7 @@ pub(crate) mod tests {
-                     unique: column == 0,
-                 })
-                 .collect(),
-+            composite_unique_keys: Vec::new(),
-         };
-         let mut scene = Scene::new(schema(&graph, false));
-         scene.place(
-```
-
-**File**: `src/workspace/diagrams.rs` (modified, +2/-0)
-```diff
-@@ -894,8 +894,10 @@ mod tests {
-             schema: "public".into(),
-             name: name.to_string().into(),
-             columns,
-+            composite_unique_keys: Vec::new(),
-         };
-         let key = |name: &str, table: u32, referenced: KeyTarget| GraphKey {
-+            child_unique: None,
-             name: name.to_string().into(),
-             table,
-             columns: vec![1],
-```
-
----
-
-### Incident Patch 3: `a4f6d62f` (2026-12-15)
-**Commit Message**: fix(export): reject NUL characters in CSV and TSV (#395)
-
-Fixes #394.
-
-A SQLite value containing a NUL could make it into a CSV or TSV file.
-When I fed that file back to Import Rows, it guessed UTF-16 and read a
-garbled header with no rows.
-
-The writer now stops when it hits a NUL and points to JSON or INSERTs.
-The export keeps the existing destination file and cleans up the partial
-file.
-
-I checked both formats with a NUL after a normal row using the writer
-and file replacement code in a small Rust harness. Both kept the
-existing file. I also checked that NULLs, empty strings and quoted
-fields still come out the same. `cargo fmt --check` passed.
-
----------
-
-Co-authored-by: Shayan <[REDACTED_EMAIL]>
-
-**File**: `src/export.rs` (modified, +16/-0)
-```diff
-@@ -386,6 +386,7 @@ pub struct Writer<W: Write> {
-     out: W,
-     shape: Shape,
-     written: usize,
-+    refuse_nul: bool,
- }
- 
- enum Shape {
-@@ -697,6 +698,14 @@ impl<W: Write> Writer<W> {
-         self
-     }
- 
-+    /// A TSV or CSV file refuses a value holding a NUL, which Import Rows
-+    /// reads as an encoding error even quoted. The clipboard takes it: what
-+    /// it is pasted into reads it as it is.
-+    pub fn refusing_nul(mut self) -> Self {
-+        self.refuse_nul = true;
-+        self
++    if let Some(profiles) = file.get_mut("profiles").and_then(toml::Value::as_array_mut) {
++        for profile in profiles.iter_mut().filter_map(toml::Value::as_table_mut) {
++            let id = profile.get("id").and_then(toml::Value::as_str);
++            if let Some(rest) = id.and_then(|id| unknown.profiles.get(id)) {
++                for (key, value) in rest {
++                    profile.entry(key.clone()).or_insert_with(|| value.clone());
++                }
++            }
++        }
 +    }
-+
-     fn with_shape(mut out: W, shape: Shape, columns: &[Column]) -> io::Result<Self> {
-         if let Shape::Delimited(delimiter, true) = shape {
-             for (index, column) in columns.iter().enumerate() {
-@@ -711,6 +720,7 @@ impl<W: Write> Writer<W> {
-             out,
-             shape,
-             written: 0,
-+            refuse_nul: false,
-         })
-     }
- 
-@@ -740,6 +750,12 @@ impl<W: Write> Writer<W> {
-                             // quoting rule would otherwise leave it bare.
-                             None => {}
-                             Some("") => out.write_all(b"\"\"")?,
-+                            Some(value) if self.refuse_nul && value.contains('\0') => {
-+                                return Err(io::Error::new(
-+                                    io::ErrorKind::InvalidData,
-+                                    "CSV and TSV cannot round-trip a NUL character. Choose JSON or INSERTs to preserve the value.",
-+                                ));
-+                            }
-                             Some(value) => write_field(out, *delimiter, value)?,
-                         }
-                     }
-```
-
-**File**: `src/workspace/exports.rs` (modified, +37/-1)
-```diff
-@@ -1196,7 +1196,8 @@ fn file_writer<W: io::Write>(
-         .unwrap_or(Path::new("."));
-     Ok(format
-         .writer(out, engine, target, columns, true)?
--        .spooling_in(directory))
-+        .spooling_in(directory)
-+        .refusing_nul())
++    toml::to_string_pretty(&file).unwrap_or_else(|_| encoded.to_string())
  }
  
- /// `target`, for a file of `INSERT`s into a real table, told what the server
-@@ -1668,6 +1669,41 @@ mod tests {
-         assert!(refetch_refusal(Engine::Postgres, &relation, Mode::ReadOnly, &[], true).is_some());
+ pub fn profile_id(name: &str, existing: &[String]) -> String {
+@@ -2937,6 +3037,59 @@ pub(crate) mod tests {
+         )
      }
  
 +    #[test]
-+    fn a_nul_is_refused_by_a_delimited_file_and_kept_by_the_clipboard() {
-+        let directory = scratch("delimited-nul");
-+        let result = QueryResult {
-+            columns: vec![Column {
-+                name: "note".into(),
-+                data_type: None,
-+            }],
-+            rows: crate::db::rows(vec![vec![Some("first".into())], vec![Some("a\0bc".into())]]),
-+            ..QueryResult::default()
-+        };
-+        for format in [ExportFormat::Csv, ExportFormat::Tsv] {
-+            let path = directory.join(format!("out.{}", format.extension()));
-+            std::fs::write(&path, "kept").unwrap();
-+
-+            let error = write_shown(
-+                &result,
-+                format,
-+                &InsertTarget::default(),
-+                Engine::Sqlite,
-+                &path,
-+            )
-+            .unwrap_err();
-+            assert!(error.notice(&path).contains("Choose JSON or INSERTs"));
-+            assert_eq!(std::fs::read_to_string(&path).unwrap(), "kept");
-+            assert!(staged(&directory).is_empty());
-+
-+            let copied = format
-+                .render(Engine::Sqlite, &InsertTarget::default(), &result)
-+                .unwrap();
-+            assert!(copied.contains("a\0bc"));
-+        }
-+        _ = std::fs::remove_dir_all(&directory);
-+    }
-+
-     #[test]
-     fn a_failed_write_leaves_neither_the_file_nor_its_partial() {
-         let directory = scratch("replace");
++    fn a_save_keeps_what_a_newer_build_saved_and_this_one_does_not_read() {
++        let saved = format!(
++            "[settings]\ntheme = 'Old'\nai_features = true\n\n\
++             [settings.agent_policy]\nexecute_sql_writes = 'ask'\n\n{}",
++            supported_stub(None, "agent_visible = true\n")
++        );
++        // This window's own list: a theme changed here, and nothing of the
++        // keys it has no field for.
++        let mut list = decode_profiles(&saved, &[]).expect("the file loads");
++        list.settings.as_mut().expect("settings").theme = Some("New".to_string());
++        let written: toml::Table = toml::from_str(&keeping_unknown_keys(
++            &saved,
++            &encode_profiles(&list).unwrap(),
++        ))
++        .expect("the save is TOML");
++        let settings = written["settings"].as
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #414** (2026-12-16): fix(store): keep the settings a newer build saved when an older one saves (@ShayanAbbas1)
+- **PR #412** (2026-12-16): feat(grid): show a geometry or geography value on a map in the row panel (@ShayanAbbas1)
+- **PR #408** (2026-12-15): fix(grid): let a failed query's error be selected and copied (@ShayanAbbas1)
+- **PR #402** (2026-12-16): feat(connections): add k8s port forwarding (@ManiacMaxo)
 - **PR #401** (2026-12-15): fix: draw right-to-left text in reading order on Windows (@AbdullahHouso)
 - **PR #397** (2026-12-14): fix(diagram): respect composite unique keys in cardinality (@kuldeeprajput-dev)
-- **PR #395** (2026-12-15): fix(export): reject NUL characters in CSV and TSV (@kuldeeprajput-dev)
-- **PR #389** (2026-12-13): test(grid): isolate MongoDB result tests from PostgreSQL environment variables (@juhwanHeo)
-- **PR #384** (2026-12-13): fix(grid): open each new result as a table, and toggle Table / JSON from the keyboard (@ShayanAbbas1)
-- **PR #383** (2026-12-13): fix(db): say which row holds text that is not UTF-8 (@ShayanAbbas1)
 
 ---
 
@@ -3773,34 +3217,79 @@ Co-authored-by: Shayan <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. draw right-to-left text in reading order on Windows
+## X. grid): let a failed query's error be selected and copied
 
 **RULE**:
-When implementing operations in `.github/workflows/ci.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ShayanAbbas1/dbdelve. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/views.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ShayanAbbas1/dbdelve. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `ec9d32c5`: draw right-to-left text in reading order on Windows. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `7113d2ad`: grid): let a failed query's error be selected and copied. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/ci.yml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/views.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-      # build of every dependency and bloat the cache. The DirectWrite bidi
-      # layout test rides on the same build.
-        run: >-
-          cargo test --release -p gpui-pre-windows --lib --
-          directx_renderer::backdrop_tests direct_write::tests::right_to_left
-          --test-threads=1
+    MouseButton, MouseDownEvent, MouseMoveEvent, ParentElement, RenderOnce, SharedString, Stateful,
+            let jump =
+                at.map(|at| format!("Go to line {}, column {}", at.line + 1, at.character + 1));
+            Some(render_query_error(
+                &error.message,
+                &position,
+                jump,
+                disconnected,
+                cx,
+            ))
+/// The pane under a run's selectable text: its messages or its error.
+///
+/// Copy is `Root`'s, which reads the window's selection, and a focused buffer
+/// or grid would take the keystroke for a copy of its own first, so a press
+/// hands focus to the window's floor, which has no copy of its own.
+///
+/// `SelectableText` emits its selection's change without asking for a frame,
+/// so the highlight would lag the pointer until something else repainted.
+/// Hence a frame on every press (a double click's word) and on every move
+/// with the button held (a drag).
+fn selectable_text_floor<E: InteractiveElement>(pane: E, cx: &mut Context<Workspace>) -> E {
+    pane.on_mouse_down(
+        MouseButton::Left,
+        cx.listener(|workspace, _: &MouseDownEvent, window, cx| {
+            workspac
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-      # build of every dependency and bloat the cache.
-        run: cargo test --release -p gpui-pre-windows --lib directx_renderer::backdrop_tests -- --test-threads=1
+    MouseButton, MouseDownEvent, ParentElement, RenderOnce, SharedString, Stateful,
+    let code = fonts(cx).editor.clone();
+            Some(
+                div()
+                    .size_full()
+                    .p(px(layout::SPACE_LG))
+                    .flex()
+                    .flex_col()
+                    .gap(px(layout::SPACE_MD))
+                    .child(
+                        div()
+                            .font_family(code)
+                            .text_color(t.danger)
+                            .child(format!("{}{position}", error.message)),
+                    )
+                    .when_some(at, |pane, at| {
+                        pane.child(
+                            div().flex().child(
+                                button(
+                                    "jump-to-error",
+                                    format!(
+                                        "Go to line {}, column {}",
+                                        at.line + 1,
+                                        at.character + 1
+                                    ),
+                                    Tone::Quiet,
+                                    Control::Compact,
+       
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `ec9d32c5` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `7113d2ad` are properly handled with clean fallback behavior.

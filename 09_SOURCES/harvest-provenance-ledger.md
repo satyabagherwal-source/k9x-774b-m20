@@ -19568,3 +19568,5 @@ Every entry in this ledger must capture:
 | `learn-github-software-mansion-react-native-reanimated` | `https://github.com/software-mansion/react-native-reanimated` | `5e6ad4e3` | Multi-dimensional audit evidence | 2026-12-16T21:01:06.701Z |
 | `learn-github-rerun-io-rerun` | `https://github.com/rerun-io/rerun` | `bcf4c37f` | Multi-dimensional audit evidence | 2026-12-16T21:01:14.157Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `fee88759` | Multi-dimensional audit evidence | 2026-12-16T21:01:16.515Z |
+| `learn-huggingface-fusioncow-sulphur-3` | `https://huggingface.co/FusionCow/Sulphur-3` | `hf-fusionc` | Multi-dimensional audit evidence | 2026-12-16T21:11:47.075Z |
+| `learn-github-shayanabbas1-dbdelve` | `https://github.com/ShayanAbbas1/dbdelve` | `bb086f0b` | Multi-dimensional audit evidence | 2026-12-16T21:12:01.959Z |
