@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-08T14:12:47.677Z",
+  "timestamp": "2026-12-16T18:01:34.063Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-hf-liconstudio-minimax-h3-vbvr-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [hf-liconstudio-minimax-h3-vbvr-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-08T14:12:47.677Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-16T18:01:34.063Z`  
 > **Learning ID**: `LEARN-EVO-hf-liconstudio-minimax-h3-vbvr-learnings`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Source Version**: `hf-liconstud`  
 > **License**: Open-Source  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-08T14:12:43.449Z  
+> **Timestamp**: 2026-12-16T18:01:08.215Z  
 > **Learning ID**: `learn-huggingface-liconstudio-minimax-h3-vbvr`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-liconstudio-minimax-h3-vbvr-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/LiconStudio/Minimax-H3-VBVR](https://huggingface.co/LiconStudio/Minimax-H3-VBVR))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-08T14:12:19.290Z  
+> **Harvest Timestamp**: 2026-12-16T18:01:08.212Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: ML Foundation Model
 - **Primary Language / Ecosystem**: Model
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 17027 downloads | 196 likes
+- **Stars / Engagement**: 17038 downloads | 198 likes
 
 ---
 

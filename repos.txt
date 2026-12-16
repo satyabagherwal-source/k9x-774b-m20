@@ -5996,3 +5996,7 @@ https://huggingface.co/fishaudio/realtime1-mini-thinker
 # --- Automatically Discovered by AI Scout Engine [2026-12-16T17:43:10.378Z] ---
 # [AI-AGENTS] future-agi/omega (1130 score) - Next-generation open-source framework for long-running, self-improving autonomou
 https://github.com/future-agi/omega
+
+# --- Automatically Discovered by AI Scout Engine [2026-12-16T18:01:00.052Z] ---
+# [HUGGINGFACE-AI-MODELS] banyohavlusu23/Qwen4-35B-A3B-Fable-5-Coding-Distilled-GGUF (5020 score) - Verified Hugging Face Model: banyohavlusu23/Qwen4-35B-A3B-Fable-5-Coding-Distill
+https://huggingface.co/banyohavlusu23/Qwen4-35B-A3B-Fable-5-Coding-Distilled-GGUF

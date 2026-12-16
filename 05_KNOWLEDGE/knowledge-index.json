@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-16T17:44:14.097Z",
-  "total_verified_learnings": 9334,
+  "last_updated": "2026-12-16T18:02:11.288Z",
+  "total_verified_learnings": 9335,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 36825,
+  "total_items": 36833,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112454,10 +112454,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-duckdb-duckdb-architecture-intelligence-duckdb-duckdb-core-invariants.md",
       "title": "Architecture Intelligence: duckdb/duckdb Core Invariants",
       "repository": "duckdb/duckdb",
-      "source_version": "4c173439",
-      "content_hash": "e54b79c581b7b2ac8f362557b924fa661281457619a50233e6b70f5693bacf53",
+      "source_version": "1695f815",
+      "content_hash": "a95f4ea60e0cd0f875474cb019deae7e65a8246e569c9bb73fa1e38a81499209",
       "domain_letter": "G",
-      "persisted_at": "2026-12-15T10:10:20.170Z"
+      "persisted_at": "2026-12-16T18:01:29.574Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-duckdb-duckdb": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-duckdb-duckdb",
@@ -112466,10 +112466,10 @@
       "relative_path": "08_VERIFICATION/duckdb-duckdb-verification-protocol-empirical-defect-shield-for-duckdb-duckdb.md",
       "title": "Verification Protocol: Empirical Defect Shield for duckdb/duckdb",
       "repository": "duckdb/duckdb",
-      "source_version": "4c173439",
-      "content_hash": "28527fdb484dfe1e0eeec470134cef2373b1591c7739e9934ce38d427945267b",
+      "source_version": "1695f815",
+      "content_hash": "629c41d346d583b44991fb4a81066cd466a14e7117a23188fd70f9f2380d8260",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T10:10:20.447Z"
+      "persisted_at": "2026-12-16T18:01:29.927Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-comfy-org-wan-2-2-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-comfy-org-wan-2-2-learnings-core-invariants",
@@ -220238,8 +220238,8 @@
       "slug": "callstack-react-native-paper",
       "platform": "github",
       "source_url": "https://github.com/callstack/react-native-paper",
-      "source_version": "c05552f2",
-      "content_hash": "18f345a603a998f294c9996d9a43a11a428eec5278487dc1fa543d80b6e1b24c",
+      "source_version": "adcc953d",
+      "content_hash": "49b610e3ff0c43a9a2f88c4d05c385e5b70aecd61df7d6d79fe6939af61963c9",
       "dossier_path": "07_PROJECT_LEARNING/callstack-react-native-paper-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/callstack-react-native-paper-learnings.md",
       "promoted_rules": [
@@ -220287,6 +220287,11 @@
           "number": 13173,
           "title": "!: remove stateLayerPressed, apply the pressed opacity in the r",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14459,
+          "title": "fill four migration and testing guide gaps",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -220294,7 +220299,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T14:46:25.180Z",
+      "verified_at": "2026-12-16T18:01:19.559Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -220322,10 +220327,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-callstack-react-native-paper-design-intelligence-callstack-react-native-paper-co.md",
       "title": "Design Intelligence: callstack/react-native-paper Core Invariants",
       "repository": "callstack/react-native-paper",
-      "source_version": "c05552f2",
-      "content_hash": "ead26595aac29cc9ff85c5ca22873dff86b8e2a90da8b16cd39f8cb300c57d7f",
+      "source_version": "adcc953d",
+      "content_hash": "198a234e84423b311cf48bc6380ee9df0f77cb5bf5a7fcad9034d5e242902bf1",
       "domain_letter": "F",
-      "persisted_at": "2026-12-09T14:46:26.393Z"
+      "persisted_at": "2026-12-16T18:01:20.634Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-callstack-react-native-paper": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-callstack-react-native-paper",
@@ -220334,10 +220339,10 @@
       "relative_path": "08_VERIFICATION/callstack-react-native-paper-verification-protocol-empirical-defect-shield-for-c.md",
       "title": "Verification Protocol: Empirical Defect Shield for callstack/react-native-paper",
       "repository": "callstack/react-native-paper",
-      "source_version": "c05552f2",
-      "content_hash": "5d6b3796dd013e50f4d229e8adc1e117d5082004fccb6475769eefba64d0dd63",
+      "source_version": "adcc953d",
+      "content_hash": "21a26b76e365837603d4a819c75f8c2fb889a4aee3054c67a8b6b75f2ce75b93",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T14:46:26.742Z"
+      "persisted_at": "2026-12-16T18:01:20.988Z"
     },
     "learn-github-databendlabs-databend": {
       "learning_id": "learn-github-databendlabs-databend",
@@ -220676,9 +220681,9 @@
       "title": "Design Intelligence: callstack-react-native-paper-learnings Core Invariants",
       "repository": "callstack-react-native-paper-learnings",
       "source_version": "HEAD",
-      "content_hash": "473bbf0a8eb14cae5c5aa5ba1daa8ad180dd362cf5200872fe63ed8c583ac2e5",
+      "content_hash": "20fec32c01de7e3eb217c32658af6dbcf25c81f10bcbae42d306a30582443cec",
       "domain_letter": "F",
-      "persisted_at": "2026-12-09T14:46:39.937Z"
+      "persisted_at": "2026-12-16T18:02:10.932Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-callstack-react-native-paper-l": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-callstack-react-native-paper-l",
@@ -220688,9 +220693,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for callstack-react-native-paper-learnings",
       "repository": "callstack-react-native-paper-learnings",
       "source_version": "HEAD",
-      "content_hash": "7d925088af1b2f774824d8673a23d3028de01736db957005b4a9257417584daa",
+      "content_hash": "4e78e911029fe75e418c56c11f9a33beb9671559b134f06cbe54a6590c1754ab",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T14:46:40.308Z"
+      "persisted_at": "2026-12-16T18:02:11.288Z"
     },
     "learn-github-xudong-huang-may": {
       "learning_id": "learn-github-xudong-huang-may",
@@ -251193,8 +251198,8 @@
       "slug": "duckdb-duckdb",
       "platform": "github",
       "source_url": "https://github.com/duckdb/duckdb",
-      "source_version": "4c173439",
-      "content_hash": "cbc9138832bfcb0c148b2dd8eca32e2df360ce8895c8b110106d90cf202a0c89",
+      "source_version": "1695f815",
+      "content_hash": "f5df0bddd25ca955c4fe6b294429c070ac436d99174662d6f278572eb9a8b41a",
       "dossier_path": "07_PROJECT_LEARNING/duckdb-duckdb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/duckdb-duckdb-learnings.md",
       "promoted_rules": [
@@ -251327,6 +251332,11 @@
           "number": 14150,
           "title": "Avoid rebuilding incoming dependencies in DependencyManager::AlterObject on in-p",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14460,
+          "title": "[VARIANT] Build the fields of shredded objects on first use",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -251334,7 +251344,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-15T10:10:19.021Z",
+      "verified_at": "2026-12-16T18:01:28.538Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -268577,7 +268587,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/LiconStudio/Minimax-H3-VBVR",
       "source_version": "hf-liconstudio-minimax-h3-vbvr",
-      "content_hash": "201e4b23f73ea128a6aba43e63d6fcb99b67b1b8c85ddcb1e6516bcd3fda367f",
+      "content_hash": "e2bf8d82c82b2fc7b680fa4df43d2e235ec7e8fd96f97641b8506a857c5b1c94",
       "dossier_path": "07_PROJECT_LEARNING/hf-liconstudio-minimax-h3-vbvr-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-liconstudio-minimax-h3-vbvr-learnings.md",
       "promoted_rules": [],
@@ -268586,7 +268596,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-08T14:12:43.847Z",
+      "verified_at": "2026-12-16T18:01:08.686Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -268603,9 +268613,9 @@
       "title": "Research & Knowledge Intelligence: LiconStudio/Minimax-H3-VBVR Core Invariants",
       "repository": "LiconStudio/Minimax-H3-VBVR",
       "source_version": "hf-liconstudio-minimax-h3-vbvr",
-      "content_hash": "1636ebb13e6dfcf4e6c959b9643694b5af9d8835362194caa48940c560fa6d34",
+      "content_hash": "e965372b9feb61ca312e9a7599c9610f59b1481b07ed78ddeb647b326ab2ded6",
       "domain_letter": "D",
-      "persisted_at": "2026-12-08T14:12:44.504Z"
+      "persisted_at": "2026-12-16T18:01:09.416Z"
     },
     "learn-github-alexpasmantier-television": {
       "learning_id": "learn-github-alexpasmantier-television",
@@ -268760,9 +268770,9 @@
       "title": "Research & Knowledge Intelligence: hf-liconstudio-minimax-h3-vbvr-learnings Core Invariants",
       "repository": "hf-liconstudio-minimax-h3-vbvr-learnings",
       "source_version": "HEAD",
-      "content_hash": "61621144a1ec9a8f7c9b2553414ac1ae3d90689b724726ec027b0c0e89808ea7",
+      "content_hash": "b345b7fb75ec82a383a2a75326f9c886ebce1486af8a190aa133b8ea088c9a68",
       "domain_letter": "D",
-      "persisted_at": "2026-12-08T14:12:47.830Z"
+      "persisted_at": "2026-12-16T18:01:34.237Z"
     },
     "domain_intelligence-architecture-intelligence-rqlite-rqlite-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-rqlite-rqlite-learnings-core-invariants",
@@ -515764,6 +515774,121 @@
       "content_hash": "c8069e6bb0d35a32fd13f178ca01f62071cccdcbde6e236c223545d61910ceb3",
       "domain_letter": "G",
       "persisted_at": "2026-12-16T17:44:13.488Z"
+    },
+    "learn-huggingface-banyohavlusu23-qwen4-35b-a3b-fable-5-coding-distilled-gguf": {
+      "learning_id": "learn-huggingface-banyohavlusu23-qwen4-35b-a3b-fable-5-coding-distilled-gguf",
+      "category": "HARVESTED_INTELLIGENCE_DOSSIER",
+      "source": "banyohavlusu23/Qwen4-35B-A3B-Fable-5-Coding-Distilled-GGUF",
+      "repository": "banyohavlusu23/Qwen4-35B-A3B-Fable-5-Coding-Distilled-GGUF",
+      "slug": "hf-banyohavlusu23-qwen4-35b-a3b-fable-5-coding-distilled-gguf",
+      "platform": "huggingface",
+      "source_url": "https://huggingface.co/banyohavlusu23/Qwen4-35B-A3B-Fable-5-Coding-Distilled-GGUF",
+      "source_version": "hf-banyohavlusu23-qwen4-35b-a3b-fable-5-coding-distilled-gguf",
+      "content_hash": "671b1ea3d7fd977a5d065d72da188dcec873f7ce4cfe3d8f8d1ccae31b1f5fc8",
+      "dossier_path": "07_PROJECT_LEARNING/hf-banyohavlusu23-qwen4-35b-a3b-fable-5-coding-distilled-gguf-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/hf-banyohavlusu23-qwen4-35b-a3b-fable-5-coding-distilled-gguf-learnings.md",
+      "promoted_rules": [],
+      "status": "VERIFIED_LEARNING",
+      "verification_status": "VERIFIED_LEARNING",
+      "brain_readback": true,
+      "historical_duplicate_count": 1,
+      "historical_learning_ids": [],
+      "verified_at": "2026-12-16T18:01:06.104Z",
+      "verification_barriers": {
+        "storage_written": true,
+        "read_back_verified": true,
+        "content_hash_verified": true,
+        "rules_verified": true,
+        "index_read_back_verified": true
+      }
+    },
+    "domain_intelligence-research-knowledge-intelligence-banyohavlusu23-qwen4-35b-a3b-fable-5-coding-dist": {
+      "item_id": "domain_intelligence-research-knowledge-intelligence-banyohavlusu23-qwen4-35b-a3b-fable-5-coding-dist",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-banyohavlusu23-qwen4-35b-a3b-fable-5-coding-distilled-gguf-research-knowledge.md",
+      "title": "Research & Knowledge Intelligence: banyohavlusu23/Qwen4-35B-A3B-Fable-5-Coding-Distilled-GGUF Core Invariants",
+      "repository": "banyohavlusu23/Qwen4-35B-A3B-Fable-5-Coding-Distilled-GGUF",
+      "source_version": "hf-banyohavlusu23-qwen4-35b-a3b-fable-5-coding-distilled-gguf",
+      "content_hash": "453b07a221f3e9f3fbc836cde03427cd5c7d4e969e6288278cc301c18ba87f52",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-16T18:01:06.866Z"
+    },
+    "rule-14459": {
+      "learning_id": "rule-14459",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14459,
+      "title": "fill four migration and testing guide gaps",
+      "source_url": "https://github.com/callstack/react-native-paper",
+      "source_version": "adcc953d",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-16T18:01:19.559Z"
+    },
+    "candidate_directive-fill-four-migration-and-testing-guide-gaps": {
+      "item_id": "candidate_directive-fill-four-migration-and-testing-guide-gaps",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-SOMH-fill-four-migration-and-testing-guide-gaps.md",
+      "title": "fill four migration and testing guide gaps",
+      "repository": "callstack/react-native-paper",
+      "source_version": "adcc953d",
+      "content_hash": "ea6c62d4ccc6cd08346c906a8bb0f2001b1d1fd2ec02d82aa890425bde8f0f75",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-16T18:01:20.298Z"
+    },
+    "rule-14460": {
+      "learning_id": "rule-14460",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14460,
+      "title": "[VARIANT] Build the fields of shredded objects on first use",
+      "source_url": "https://github.com/duckdb/duckdb",
+      "source_version": "1695f815",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-16T18:01:28.538Z"
+    },
+    "candidate_directive-variant-build-the-fields-of-shredded-objects-on-first-use": {
+      "item_id": "candidate_directive-variant-build-the-fields-of-shredded-objects-on-first-use",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-SVJC-variant-build-the-fields-of-shredded-objects-on-first-use.md",
+      "title": "[VARIANT] Build the fields of shredded objects on first use",
+      "repository": "duckdb/duckdb",
+      "source_version": "1695f815",
+      "content_hash": "0a74d09900c59eccba12c5b4091b74598c34d8530a688dc1ab80b56f016e9cc4",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-16T18:01:29.257Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-hf-banyohavlusu23-qwen4-35b-a3b-fable-5-coding-d": {
+      "item_id": "domain_intelligence-research-knowledge-intelligence-hf-banyohavlusu23-qwen4-35b-a3b-fable-5-coding-d",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-banyohavlusu23-qwen4-35b-a3b-fable-5-coding-distilled-gguf-learnings-research.md",
+      "title": "Research & Knowledge Intelligence: hf-banyohavlusu23-qwen4-35b-a3b-fable-5-coding-distilled-gguf-learnings Core Invariants",
+      "repository": "hf-banyohavlusu23-qwen4-35b-a3b-fable-5-coding-distilled-gguf-learnings",
+      "source_version": "HEAD",
+      "content_hash": "6ea76d0a1bac78cf730d714825bf331b257e52e7ccd8e028ed52c11b711ed2ed",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-16T18:01:33.491Z"
+    },
+    "candidate_directive-docs-fill-four-migration-and-testing-guide-gaps": {
+      "item_id": "candidate_directive-docs-fill-four-migration-and-testing-guide-gaps",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-TQJQ-docs-fill-four-migration-and-testing-guide-gaps.md",
+      "title": "docs: fill four migration and testing guide gaps",
+      "repository": "callstack-react-native-paper-learnings",
+      "source_version": "HEAD",
+      "content_hash": "046be776b21766f209c9d67dfbc9abf2a47bbe58688c114201a1e9bff343faec",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-16T18:02:09.447Z"
     }
   },
   "ai-builder-brain": {

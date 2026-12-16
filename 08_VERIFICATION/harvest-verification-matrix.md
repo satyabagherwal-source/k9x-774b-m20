@@ -19485,3 +19485,8 @@
 | `CYCLE-20261216-5SMW` | `2026-12-16T17:43:32.408Z` | `tailscale/tailscale` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14457` | Yes (`2b644642...`) |
 | `CYCLE-20261216-5UUA` | `2026-12-16T17:43:35.266Z` | `dragonflydb/dragonfly` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14458` | Yes (`a074640c...`) |
 | `CYCLE-2026-12-16-PROJ-EVOLVE` | `2026-12-16T17:44:06.391Z` | `future-agi-omega` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-AB23455B` [Domain H] | Yes (`f1bc581c...`) |
+| `CYCLE-20261216-SDYU` | `2026-12-16T18:01:06.486Z` | `banyohavlusu23/Qwen4-35B-A3B-Fable-5-Coding-Distilled-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-banyohavlusu23-qwen4-35b-a3b-fable-5-coding-distilled-gguf-learnings.md` | Yes (`671b1ea3...`) |
+| `CYCLE-20261216-SFY0` | `2026-12-16T18:01:09.048Z` | `LiconStudio/Minimax-H3-VBVR` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-liconstudio-minimax-h3-vbvr-learnings.md` | Yes (`e2bf8d82...`) |
+| `CYCLE-20261216-SOC7` | `2026-12-16T18:01:19.927Z` | `callstack/react-native-paper` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14459` | Yes (`49b610e3...`) |
+| `CYCLE-20261216-SV9J` | `2026-12-16T18:01:28.903Z` | `duckdb/duckdb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14460` | Yes (`f5df0bdd...`) |
+| `CYCLE-2026-12-16-PROJ-EVOLVE` | `2026-12-16T18:02:08.394Z` | `callstack-react-native-paper` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-023A91E7` [Domain H] | Yes (`16b98e16...`) |

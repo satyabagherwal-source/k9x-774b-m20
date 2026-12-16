@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-16T17:44:13.038Z",
+  "updated_at": "2026-12-16T18:02:08.869Z",
   "stats": {
-    "total_discovered": 19390,
-    "approved_pending_harvest": 18444,
+    "total_discovered": 19393,
+    "approved_pending_harvest": 18447,
     "harvested_count": 0,
     "rejected_count": 946,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 18403,
+      "COMMUNITY_AND_EXPERT": 18406,
       "OFFICIAL_DOCUMENTATION": 564,
       "STANDARDS_AND_SPECIFICATIONS": 238,
       "ENGINEERING_BLOGS": 11,
@@ -419988,6 +419988,72 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/streetwriters-notesnook-learnings.md",
         "fileName": "streetwriters-notesnook-learnings.md"
+      }
+    },
+    "SRC-067146A7BF71": {
+      "id": "SRC-067146A7BF71",
+      "url": "https://huggingface.co/banyohavlusu23/Qwen4-35B-A3B-Fable-5-Coding-Distilled-GGUF",
+      "title": "https://huggingface.co/banyohavlusu23/Qwen4-35B-A3B-Fable-5-Coding-Distilled-GGUF",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-16T18:01:33.066Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-banyohavlusu23-qwen4-35b-a3b-fable-5-coding-distilled-gguf-learnings.md",
+        "fileName": "hf-banyohavlusu23-qwen4-35b-a3b-fable-5-coding-distilled-gguf-learnings.md"
+      }
+    },
+    "SRC-2420BB0915E9": {
+      "id": "SRC-2420BB0915E9",
+      "url": "https://snack.expo.dev/@react-native-paper/more-examples---comprehensive-portal-example",
+      "title": "https://snack.expo.dev/@react-native-paper/more-examples---comprehensive-portal-example",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-16T18:02:08.657Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/callstack-react-native-paper-learnings.md",
+        "fileName": "callstack-react-native-paper-learnings.md"
+      }
+    },
+    "SRC-BE76C81726CF": {
+      "id": "SRC-BE76C81726CF",
+      "url": "https://snack.expo.dev/@react-native-paper/more-examples---snackbar-rendered-regardless-of-the-parent-positioning",
+      "title": "https://snack.expo.dev/@react-native-paper/more-examples---snackbar-rendered-regardless-of-the-parent-positioning",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-16T18:02:08.869Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/callstack-react-native-paper-learnings.md",
+        "fileName": "callstack-react-native-paper-learnings.md"
       }
     }
   }

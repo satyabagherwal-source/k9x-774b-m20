@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-16T17:44:14.350Z",
+  "last_updated": "2026-12-16T18:02:11.593Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-16T16:08:55.663Z",
@@ -128,7 +128,7 @@
       "staged_for_review": 0
     },
     "hf-liconstudio-minimax-h3-vbvr-learnings.md": {
-      "processed_at": "2026-12-08T14:12:47.478Z",
+      "processed_at": "2026-12-16T18:01:33.842Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -2208,8 +2208,8 @@
       "staged_for_review": 0
     },
     "callstack-react-native-paper-learnings.md": {
-      "processed_at": "2026-12-09T14:46:38.875Z",
-      "promoted_canonical": 0,
+      "processed_at": "2026-12-16T18:02:08.394Z",
+      "promoted_canonical": 1,
       "staged_for_review": 1
     },
     "hf-amazon-chronos-2-learnings.md": {
@@ -4946,9 +4946,14 @@
       "processed_at": "2026-12-16T17:44:06.391Z",
       "promoted_canonical": 1,
       "staged_for_review": 0
+    },
+    "hf-banyohavlusu23-qwen4-35b-a3b-fable-5-coding-distilled-gguf-learnings.md": {
+      "processed_at": "2026-12-16T18:01:32.958Z",
+      "promoted_canonical": 0,
+      "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 11349,
-  "total_canonical_promoted": 1016,
-  "total_staged_for_review": 8462
+  "total_dossiers_evaluated": 11352,
+  "total_canonical_promoted": 1017,
+  "total_staged_for_review": 8464
 }

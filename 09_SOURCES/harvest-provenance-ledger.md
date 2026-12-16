@@ -19518,3 +19518,8 @@ Every entry in this ledger must capture:
 | `learn-github-tailscale-tailscale` | `https://github.com/tailscale/tailscale` | `913b5165` | Multi-dimensional audit evidence | 2026-12-16T17:43:32.414Z |
 | `learn-github-dragonflydb-dragonfly` | `https://github.com/dragonflydb/dragonfly` | `17e7cfaa` | Multi-dimensional audit evidence | 2026-12-16T17:43:35.270Z |
 | `learn-dom-h-ab23455b` | `project://future-agi-omega` | `f8d3e2e1` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/future-agi-omega-learnings.md` | 2026-12-16T17:44:06.391Z |
+| `learn-huggingface-banyohavlusu23-qwen4-35b-a3b-fable-5-coding-distilled-gguf` | `https://huggingface.co/banyohavlusu23/Qwen4-35B-A3B-Fable-5-Coding-Distilled-GGUF` | `hf-banyoha` | Multi-dimensional audit evidence | 2026-12-16T18:01:06.492Z |
+| `learn-huggingface-liconstudio-minimax-h3-vbvr` | `https://huggingface.co/LiconStudio/Minimax-H3-VBVR` | `hf-liconst` | Multi-dimensional audit evidence | 2026-12-16T18:01:09.054Z |
+| `learn-github-callstack-react-native-paper` | `https://github.com/callstack/react-native-paper` | `adcc953d` | Multi-dimensional audit evidence | 2026-12-16T18:01:19.933Z |
+| `learn-github-duckdb-duckdb` | `https://github.com/duckdb/duckdb` | `1695f815` | Multi-dimensional audit evidence | 2026-12-16T18:01:28.909Z |
+| `learn-dom-h-023a91e7` | `project://callstack-react-native-paper` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/callstack-react-native-paper-learnings.md` | 2026-12-16T18:02:08.394Z |

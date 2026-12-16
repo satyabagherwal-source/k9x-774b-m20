@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-16T17:43:35.280Z",
+  "last_updated": "2026-12-16T18:01:28.919Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -4671,14 +4671,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-callstack-react-native-paper",
-      "content_hash": "18f345a603a998f294c9996d9a43a11a428eec5278487dc1fa543d80b6e1b24c",
-      "verified_at": "2026-12-09T14:46:25.604Z",
+      "content_hash": "49b610e3ff0c43a9a2f88c4d05c385e5b70aecd61df7d6d79fe6939af61963c9",
+      "verified_at": "2026-12-16T18:01:19.942Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T14:46:25.604Z"
+      "last_updated": "2026-12-16T18:01:19.942Z"
     },
     "tensorchord/pgvecto.rs": {
       "repository": "tensorchord/pgvecto.rs",
@@ -9381,14 +9381,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-duckdb-duckdb",
-      "content_hash": "cbc9138832bfcb0c148b2dd8eca32e2df360ce8895c8b110106d90cf202a0c89",
-      "verified_at": "2026-12-15T10:10:19.520Z",
+      "content_hash": "f5df0bddd25ca955c4fe6b294429c070ac436d99174662d6f278572eb9a8b41a",
+      "verified_at": "2026-12-16T18:01:28.918Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-15T10:10:19.520Z"
+      "last_updated": "2026-12-16T18:01:28.918Z"
     },
     "megh-bari/pattern-craft": {
       "repository": "megh-bari/pattern-craft",
@@ -17331,14 +17331,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-liconstudio-minimax-h3-vbvr",
-      "content_hash": "201e4b23f73ea128a6aba43e63d6fcb99b67b1b8c85ddcb1e6516bcd3fda367f",
-      "verified_at": "2026-12-08T14:12:44.221Z",
+      "content_hash": "e2bf8d82c82b2fc7b680fa4df43d2e235ec7e8fd96f97641b8506a857c5b1c94",
+      "verified_at": "2026-12-16T18:01:09.071Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T14:12:44.221Z"
+      "last_updated": "2026-12-16T18:01:09.071Z"
     },
     "yuezhiai/jonex": {
       "repository": "yuezhiai/jonex",
@@ -22649,6 +22649,21 @@
       "brain_readback": true,
       "knowledge_index_updated": true,
       "last_updated": "2026-12-16T17:43:20.930Z"
+    },
+    "banyohavlusu23/Qwen4-35B-A3B-Fable-5-Coding-Distilled-GGUF": {
+      "repository": "banyohavlusu23/Qwen4-35B-A3B-Fable-5-Coding-Distilled-GGUF",
+      "pipeline_mode": "CLOUD_HARVEST",
+      "stage": "VERIFIED",
+      "status": "VERIFIED_LEARNING",
+      "learning_id": "learn-huggingface-banyohavlusu23-qwen4-35b-a3b-fable-5-coding-distilled-gguf",
+      "content_hash": "671b1ea3d7fd977a5d065d72da188dcec873f7ce4cfe3d8f8d1ccae31b1f5fc8",
+      "verified_at": "2026-12-16T18:01:06.509Z",
+      "extracted": true,
+      "validated": true,
+      "brain_write": true,
+      "brain_readback": true,
+      "knowledge_index_updated": true,
+      "last_updated": "2026-12-16T18:01:06.509Z"
     }
   },
   "repos": {

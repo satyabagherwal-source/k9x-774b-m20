@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-16T17:44:13.788Z",
-  "total_records": 4227,
+  "last_updated": "2026-12-16T18:02:10.932Z",
+  "total_records": 4230,
   "domains": {
     "A": {
       "total": 46,
@@ -120,7 +120,7 @@
       ]
     },
     "D": {
-      "total": 1389,
+      "total": 1391,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1510,7 +1510,9 @@
         "DOM-D-B2F81257",
         "domain_intelligence-research-knowledge-intelligence-atomicchat-deepseek-v4-1-flash-1214-uncensored-g",
         "domain_intelligence-research-knowledge-intelligence-hf-atomicchat-deepseek-v4-1-flash-1214-uncensore",
-        "DOM-D-F801AF96"
+        "DOM-D-F801AF96",
+        "domain_intelligence-research-knowledge-intelligence-banyohavlusu23-qwen4-35b-a3b-fable-5-coding-dist",
+        "domain_intelligence-research-knowledge-intelligence-hf-banyohavlusu23-qwen4-35b-a3b-fable-5-coding-d"
       ]
     },
     "E": {
@@ -2379,7 +2381,7 @@
       ]
     },
     "H": {
-      "total": 1136,
+      "total": 1137,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -3516,7 +3518,8 @@
         "DOM-H-5459FB86",
         "domain_intelligence-technical-construction-intelligence-zeromicro-go-zero-core-invariants",
         "domain_intelligence-technical-construction-intelligence-trufflesecurity-trufflehog-core-invariants",
-        "DOM-H-AB23455B"
+        "DOM-H-AB23455B",
+        "DOM-H-023A91E7"
       ]
     },
     "I": {
@@ -10123,8 +10126,8 @@
       "title": "Architecture Intelligence: duckdb/duckdb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-duckdb-duckdb-architecture-intelligence-duckdb-duckdb-core-invariants.md",
       "repository": "duckdb/duckdb",
-      "content_hash": "e54b79c581b7b2ac8f362557b924fa661281457619a50233e6b70f5693bacf53",
-      "created_at": "2026-12-15T10:10:20.170Z"
+      "content_hash": "a95f4ea60e0cd0f875474cb019deae7e65a8246e569c9bb73fa1e38a81499209",
+      "created_at": "2026-12-16T18:01:29.574Z"
     },
     "DOM-D-A827EB1D": {
       "record_id": "DOM-D-A827EB1D",
@@ -13207,8 +13210,8 @@
       "title": "Design Intelligence: callstack/react-native-paper Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-callstack-react-native-paper-design-intelligence-callstack-react-native-paper-co.md",
       "repository": "callstack/react-native-paper",
-      "content_hash": "ead26595aac29cc9ff85c5ca22873dff86b8e2a90da8b16cd39f8cb300c57d7f",
-      "created_at": "2026-12-09T14:46:26.393Z"
+      "content_hash": "198a234e84423b311cf48bc6380ee9df0f77cb5bf5a7fcad9034d5e242902bf1",
+      "created_at": "2026-12-16T18:01:20.634Z"
     },
     "domain_intelligence-technical-construction-intelligence-databendlabs-databend-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-databendlabs-databend-core-invariants",
@@ -13294,8 +13297,8 @@
       "title": "Design Intelligence: callstack-react-native-paper-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-callstack-react-native-paper-learnings-design-intelligence-callstack-react-nativ.md",
       "repository": "callstack-react-native-paper-learnings",
-      "content_hash": "473bbf0a8eb14cae5c5aa5ba1daa8ad180dd362cf5200872fe63ed8c583ac2e5",
-      "created_at": "2026-12-09T14:46:39.937Z"
+      "content_hash": "20fec32c01de7e3eb217c32658af6dbcf25c81f10bcbae42d306a30582443cec",
+      "created_at": "2026-12-16T18:02:10.932Z"
     },
     "domain_intelligence-architecture-intelligence-xudong-huang-may-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-xudong-huang-may-core-invariants",
@@ -25026,8 +25029,8 @@
       "title": "Research & Knowledge Intelligence: LiconStudio/Minimax-H3-VBVR Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-liconstudio-minimax-h3-vbvr-research-knowledge-intelligence-liconstudio-minim.md",
       "repository": "LiconStudio/Minimax-H3-VBVR",
-      "content_hash": "1636ebb13e6dfcf4e6c959b9643694b5af9d8835362194caa48940c560fa6d34",
-      "created_at": "2026-12-08T14:12:44.504Z"
+      "content_hash": "e965372b9feb61ca312e9a7599c9610f59b1481b07ed78ddeb647b326ab2ded6",
+      "created_at": "2026-12-16T18:01:09.416Z"
     },
     "domain_intelligence-technical-construction-intelligence-alexpasmantier-television-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-alexpasmantier-television-core-invariants",
@@ -25095,8 +25098,8 @@
       "title": "Research & Knowledge Intelligence: hf-liconstudio-minimax-h3-vbvr-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-liconstudio-minimax-h3-vbvr-learnings-research-knowledge-intelligence-hf-lico.md",
       "repository": "hf-liconstudio-minimax-h3-vbvr-learnings",
-      "content_hash": "61621144a1ec9a8f7c9b2553414ac1ae3d90689b724726ec027b0c0e89808ea7",
-      "created_at": "2026-12-08T14:12:47.830Z"
+      "content_hash": "b345b7fb75ec82a383a2a75326f9c886ebce1486af8a190aa133b8ea088c9a68",
+      "created_at": "2026-12-16T18:01:34.237Z"
     },
     "domain_intelligence-architecture-intelligence-rqlite-rqlite-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-rqlite-rqlite-learnings-core-invariants",
@@ -75418,6 +75421,58 @@
       "repository": "future-agi-omega-learnings",
       "content_hash": "49c960380f8424fcc6ebd100afb35642718460f406b2bb9ac7b246fa95e530b2",
       "created_at": "2026-12-16T17:44:10.381Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-banyohavlusu23-qwen4-35b-a3b-fable-5-coding-dist": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-banyohavlusu23-qwen4-35b-a3b-fable-5-coding-dist",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: banyohavlusu23/Qwen4-35B-A3B-Fable-5-Coding-Distilled-GGUF Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-banyohavlusu23-qwen4-35b-a3b-fable-5-coding-distilled-gguf-research-knowledge.md",
+      "repository": "banyohavlusu23/Qwen4-35B-A3B-Fable-5-Coding-Distilled-GGUF",
+      "content_hash": "453b07a221f3e9f3fbc836cde03427cd5c7d4e969e6288278cc301c18ba87f52",
+      "created_at": "2026-12-16T18:01:06.866Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-hf-banyohavlusu23-qwen4-35b-a3b-fable-5-coding-d": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-hf-banyohavlusu23-qwen4-35b-a3b-fable-5-coding-d",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: hf-banyohavlusu23-qwen4-35b-a3b-fable-5-coding-distilled-gguf-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-banyohavlusu23-qwen4-35b-a3b-fable-5-coding-distilled-gguf-learnings-research.md",
+      "repository": "hf-banyohavlusu23-qwen4-35b-a3b-fable-5-coding-distilled-gguf-learnings",
+      "content_hash": "6ea76d0a1bac78cf730d714825bf331b257e52e7ccd8e028ed52c11b711ed2ed",
+      "created_at": "2026-12-16T18:01:33.491Z"
+    },
+    "DOM-H-023A91E7": {
+      "record_id": "DOM-H-023A91E7",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [],
+      "title": "4: FAB and FABExtended at the default size",
+      "content": "`FAB` and `FAB.Extended` at the default `size`",
+      "content_hash": "16b98e160968bb1595b4316c6c45f387ca0387bfd05c90bfe7d390f055952884",
+      "summary": "`FAB` and `FAB.Extended` at the default `size` -> `FAB` and `FAB.Extended` at the default `size`",
+      "provenance": {
+        "source_uri": "project://callstack-react-native-paper/callstack-react-native-paper-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "`large`",
+        "author_or_entity": "AI-Builder-Brain Project Learning (callstack-react-native-paper)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of callstack-react-native-paper"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-16T18:02:08.334Z"
     }
   }
 }

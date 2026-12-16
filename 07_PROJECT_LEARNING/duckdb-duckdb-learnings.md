@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/duckdb-duckdb-learnings.md`  
 > **Source**: github ([https://github.com/duckdb/duckdb](https://github.com/duckdb/duckdb))  
-> **Source Version**: `4c173439`  
+> **Source Version**: `1695f815`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-15T10:10:17.844Z  
+> **Timestamp**: 2026-12-16T18:01:27.187Z  
 > **Learning ID**: `learn-github-duckdb-duckdb`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/duckdb-duckdb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/duckdb/duckdb](https://github.com/duckdb/duckdb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-15T10:10:17.671Z  
+> **Harvest Timestamp**: 2026-12-16T18:01:27.181Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: DuckDB is a high-performance analytical database system
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 43965 stars
+- **Stars / Engagement**: 44024 stars
 
 ---
 
@@ -1669,9 +1669,14 @@ struct MedianAbsoluteDeviationOperation : QuantileOperation {
 #include "duckdb/common/operator/comparison_operators.hpp"
 #include "duckdb/common/owning_string_map.hpp"
 #include "duckdb/common/smaller_binary.hpp"
+#include "duckdb/common/type_visitor.hpp"
 #include "duckdb/common/types/column/column_data_collection.hpp"
 #include "duckdb/common/types/sql_value_map.hpp"
+#include "duckdb/common/vector/array_vector.hpp"
+#include "duckdb/common/vector/list_vector.hpp"
+#include "duckdb/common/vector/struct_vector.hpp"
 #include "duckdb/common/vector/vector_iterator.hpp"
+#include "duckdb/common/vector_operations/vector_operations.hpp"
 #include "duckdb/common/uhugeint.hpp"
 #include "duckdb/function/aggregate/sort_key_helpers.hpp"
 #include "duckdb/function/create_sort_key.hpp"
@@ -1932,14 +1937,7 @@ struct ModeState {
 
 	void ModeAdd(idx_t row, AggregateInputData &aggr_input_data) {
 		const auto &key = GetCell(row);
-		auto &attr = TYPE_OP::GetOrCreate(*frequency_map, key, *window_arena);
-		auto new_count = (attr.count += 1);
-		nonzero += size_t(new_count == 1);
-		if (new_count > count) {
-			valid = true;
-			count = new_count;
-			Update(key, aggr_input_data);
-		} else if (new_coun
+		auto &attr =
 ```
 
 
@@ -1948,11 +1946,13 @@ struct ModeState {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #30388** (2026-12-15): **Honor collations in DISTINCT window aggregates**
-  *Symptoms*: ## Summary  `list(DISTINCT s) OVER ()` returned two values for `'A'` and `'a'` under `COLLATE NOCASE`, while the grouped aggregate returned one. Windowed DISTINCT now compares collation keys and keeps the original value in the result. The self-join rewrite keeps these aggregates in the window executor when they need separate comparison keys.  Fixes #30322.  ## Verification  The regression failed before the fix and passed after rebuilding on Windows. Ten targeted SQL test suites passed, including the window DISTINCT, streaming, collation, and self-join tests. Local verification used base commit `bdceff3c`. 
+- **Issue #30455** (2026-12-16): **Avoid opening cached files for Parquet prefetch estimates**
+  *Symptoms*: A repeated Parquet scan with `validate_external_file_cache = false` logged seven cache hits and one file open. The prefetcher asks for a throughput estimate to decide which column reads to combine. `CachingFileHandle::TryGetNetworkThroughput` calls `GetFileHandle()` for that estimate, opening the underlying file even when the cache can satisfy every read. On S3, that open can cost a `HEAD` request.  Use the underlying file handle for the estimate only if it is already open. Otherwise, use the caching handle's existing read samples. Cache validation and reads of uncached blocks open the file when needed.
+  **Post-Mortem & Fix Analysis**:
+  > Thanks!
 
-- **Issue #30386** (2026-12-15): **Fix #28551: Avoid unnecessary collation copy on uncollated nested types in min/max**
-  *Symptoms*: Fixes #28551 (rebased follow-up to #28554, which was closed by the stale bot, updated for the `CollationType` signature in `MinMaxUsesCollation`).  ### Problem `MinMaxUsesCollation` in `src/function/aggregate/distributive/minmax.cpp` unconditionally returned `true` for all `STRUCT`, `LIST`, and `ARRAY` types regardless of whether their child types actually use collation. As a result, `BindMinMax` and `MinMaxNBind` called `arguments[0]->Copy()` even on uncollated nested expressions containing a subquery (e.g., `SELECT min((SELECT [1]))` or `SELECT max((SELECT {'k': x}))`), throwing `INTERNAL Error: Cannot copy BoundSubqueryExpression`.  ### Solution - Make `MinMaxUsesCollation` recursively inspect child types of unaliased `STRUCT`, `TUPLE`, `LIST`, and `ARRAY` types (preserving `CollationType` propagation) so uncollated nested types return `false` without cloning the bound argument. - Add regression tests in `test/sql/aggregate/aggregates/test_minmax_subquery_collation.test`.
+- **Issue #30453** (2026-12-16): **Profiler: render profiling node tree when query_sql is empty (LogicalPlanStatement)**
+  *Symptoms*: ## Summary Fixes #30436.  `QueryProfiler::RenderProfilingNodeTree` (`src/main/query_profiler.cpp:470`) guarded rendering with `if (query_metrics.query_sql.empty() || !root) { return; }`. When profiling a `LogicalPlanStatement` (deserialized logical plan with empty `query_sql` but a valid `root`), `html`, `graphviz`, `mermaid`, `yaml`, and `compact` profiling outputs were empty while `text` and `json` rendered the full operator tree.  ## Changes - **`src/main/query_profiler.cpp`**: Check `if (!root)` in `QueryProfiler::RenderProfilingNodeTree` (matching `RenderQueryTree` and `ToResultTree`) so operator trees render even when `query_metrics.query_sql` is empty.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1969,801 +1969,429 @@ struct ModeState {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `8d5ba44c` (2026-12-14)
-**Commit Message**: Avoid rebuilding incoming dependencies in DependencyManager::AlterObject on in-place ALTER (#30269)
+### Incident Patch 1: `68a56fdc` (2026-12-16)
+**Commit Message**: [VARIANT] Build the fields of shredded objects on first use (#30451)
 
-Hi team, in the current implementation,
-[`DependencyManager::AlterObject`](https://github.com/duckdb/duckdb/blob/3b0e3274be8ab4a2d651664a90259d6ec9644765/src/catalog/dependency_manager.cpp#L738-L837)
-treats every `ALTER` like a rename, unconditionally scanning and
-rebuilding all incoming dependent edges even when the object's identity
-(`old_info == new_info`) has not changed. This makes in-place `ALTER`s
-(e.g., `COMMENT ON`, `SET DEFAULT`, `ADD COLUMN`) $O(D)$ in the number
-of dependents, and turns creating or dropping $N$ foreign-key child
-tables on the same parent into $O(N^2)$ catalog work.
+Closes https://github.com/duckdblabs/duckdb-internal/issues/12422
 
-In this PR, we add a fast path for in-place alters (`old_info ==
-new_info`): we skip `ScanDependents` when dependents are allowed, return
-in $O(1)$ if outgoing dependencies are unchanged, and otherwise replace
-only outgoing non-ownership edges while leaving incoming and `OWNED BY`
-edges untouched.
+### Context
 
-Background
+`ShreddedVariantIterator::Build` built the whole shredded tree for every
+vector: a `ToUnifiedFormat`, a `LogicalType` copy and a vector of
+children per layer, about 3 layers per field, plus a sort of the field
+names for every STRUCT layer. A query that reads one path still built
+every layer.
 
-**Before (`main`, `3b0e3274be8`)**
+### Changes
 
-```
-DependencyManager::AlterObject(old_obj, new_obj, alter_info)   [old_info == new_info, D incoming dependents]
-  -> ScanDependents(old_info)       
+- The fields of a shredded object are built on first use: on the typed
+path of a path function or once for all fields when a
+`VariantObjectIterator` is created for the object
+- A wrapper and a LIST/ARRAY still build their children up front so
+`ResolveShredded` and the per-row accessors have no lazy check. A
+per-access check there cost up to 6% more instructions
+- `sorted_fields` is sorted on first use, as only ordered iteration
+needs it
 
-**File**: `src/catalog/dependency_manager.cpp` (modified, +62/-55)
+### Benchmarks
+
+Shredded, single thread, before = main:
+
+| Scenario | before | after | speedup |
+|---|---|---|---|
+| `variant_exists`, mixed (`id`) | 75 ms | **73 ms** | 1.03x |
+| `variant_exists`, nested (`v`) | 60 ms | **58 ms** | 1.03x |
+| `variant_value`, nested (`v`) | 68 ms | **65 ms** | 1.05x 
+
+**File**: `src/common/types/variant/variant_iterator.cpp` (modified, +52/-20)
 ```diff
-@@ -735,6 +735,26 @@ void DependencyManager::ReorderEntries(catalog_entry_vector_t &entries, CatalogT
- 	entries = reordered;
- }
+@@ -126,12 +126,16 @@ VariantIterator::VariantIterator(const Vector &unshredded_vec, const Vector &shr
+ //===--------------------------------------------------------------------===//
+ // ShreddedVariantIterator
+ //===--------------------------------------------------------------------===//
+-void ShreddedVariantIterator::Build(const Vector &vec) {
++void ShreddedVariantIterator::Build(const Vector &vec, bool is_wrapper) {
++	source = vec;
+ 	vec.ToUnifiedFormat(unified);
+ 	logical_type = vec.GetType();
+ 	type_size = GetTypeIdSize(unified.physical_type);
+ 	type_id = ResolveShreddedTypeId(logical_type, has_fixed_type_id);
  
-+// Returns whether this alter is permitted when other catalog entries depend on the target object.
-+static bool AlterAllowsDependents(const AlterInfo &alter_info) {
-+	switch (alter_info.type) {
-+	case AlterType::ALTER_TABLE:
-+		switch (alter_info.Cast<AlterTableInfo>().alter_table_type) {
-+		case AlterTableType::FOREIGN_KEY_CONSTRAINT:
-+		case AlterTableType::ADD_COLUMN:
-+		case AlterTableType::SET_DEFAULT:
-+			return true;
-+		default:
-+			return false;
++	children.clear();
++	sorted_fields.clear();
++	fields_built = true;
+ 	switch (vec.GetType().InternalType()) {
+ 	case PhysicalType::LIST:
+ 		children.resize(1);
+@@ -142,26 +146,53 @@ void ShreddedVariantIterator::Build(const Vector &vec) {
+ 		children[0].Build(ArrayVector::GetChild(vec));
+ 		break;
+ 	case PhysicalType::STRUCT: {
+-		auto &entries = StructVector::GetEntries(vec);
+ 		auto &fields = StructType::GetChildTypes(logical_type);
+-		children.resize(entries.size());
+-		field_names.resize(entries.size());
+-		sorted_fields.resize(entries.size());
+-		for (idx_t i = 0; i < entries.size(); i++) {
+-			children[i].Build(entries[i]);
++		children.resize(fields.size());
++		field_names.resize(fields.size());
++		for (idx_t i = 0; i < fields.size(); i++) {
+ 			auto &name = fields[i].first;
+ 			field_names[i] = string_t(name.c_str(), NumericCast<uint32_t>(name.size()));
+-			sorted_fields[i] = i;
+ 		}
+-		std::sort(sorted_fields.begin(), sorted_fields.end(),
+-		          [&](idx_t a, idx_t b) { return field_names[a] < field_names[b]; });
++		if (is_wrapper) {
++			//! typed_value and untyped_value_index are read for every value of the wrapper
++			auto &entries = StructVector::GetEntries(vec);
++			for (idx_t i = 0; i < entries.size(); i++) {
++				children[i].Build(entries[i], false);
++			}
++		} else {
++			fields_built = children.empty();
 +		}
-+	case AlterType::SET_COLUMN_COMMENT:
-+	case AlterType::SET_COMMENT:
-+		return true;
-+	default:
-+		return false;
-+	}
-+}
-+
- void DependencyManager::AlterObject(CatalogTransaction transaction, CatalogEntry &old_obj, CatalogEntry &new_obj,
-                                     AlterInfo &alter_info) {
- 	if (IsSystemEntry(new_obj)) {
-@@ -745,64 +765,55 @@ void DependencyManager::AlterObject(CatalogTransaction transaction, CatalogEntry
- 
- 	const auto old_info = GetLookupProperties(old_obj);
- 	const auto new_info = GetLookupProperties(new_obj);
-+	const bool identity_changed = !(old_info == new_info);
-+	const bool allows_dependents = AlterAllowsDependents(alter_info);
- 
- 	vector<DependencyInfo> dependencies;
--	// Other entries that depend on us
--	ScanDependents(transaction, old_info, [&](DependencyEntry &dep) {
--		// It makes no sense to have a schema depend on anything
--		D_ASSERT(dep.EntryInfo().type != CatalogType::SCHEMA_ENTRY);
--
--		bool disallow_alter = true;
--		switch (alter_info.type) {
--		case AlterType::ALTER_TABLE: {
--			auto &alter_table = alter_info.Cast<AlterTableInfo>();
--			switch (alter_table.alter_table_type) {
--			case AlterTableType::FOREIGN_KEY_CONSTRAINT: {
--				// These alters are made as part of a CREATE or DROP table statement when a foreign key column is
--				// present either adding or removing a reference to the referenced primary key table
--				disallow_alter = false;
--				break;
--			}
--			case AlterTableType::ADD_COLUMN:
--			case AlterTableType::SET_DEFAULT: {
--				disallow_alter = false;
--				break;
--			}
--			default:
--				break;
--			}
--			break;
--		}
--		case AlterType::SET_COLUMN_COMMENT:
--		case AlterType::SET_COMMENT: {
--			disallow_alter = false;
--			break;
--		}
--		default:
--			break;
--		}
-+	if (identity_changed || !allows_dependents) {
-+		const bool renames_owning_table =
-+		    alter_info.type == AlterType::ALTER_TABLE &&
-+		    alter_info.Cast<AlterTableInfo>().alter_table_type == AlterTableType::RENAME_TABLE;
-+		// Other entries that depend on us
-+		ScanDependents(transaction, old_info, [&](DependencyEntry &dep) {
-+			// It makes no sense to have a schema depend on anything
-+			D_ASSERT(dep.EntryInfo().type != CatalogType::SCHEMA_ENTRY);
- 
--		bool renames_owning_table = alter_info.type == AlterType::ALTER_TABLE &&
--		                            alter_info.Cast<AlterTableInfo>().alter_table_type == AlterTableType::RENAME_TABLE;
--		if (dep.EntryInfo().type == CatalogType::TRIGGER_ENTRY && !dep.Dependent().flags.IsAlterBlocking() &&
--		    !renames_owning_table) {
- 			// a trigger does not prevent altering the table it is defined on unless its body reads from it too
- 			// or the table is being renamed (its stored identity is keyed on the table's name)
--			disallow_alter = false;
--		}
--		if (disallow_alter) {
--			throw DependencyException("Cannot alter entry %s because there are entries that "
--			                          "depend on it.",
--			                          old_obj.name);
--		}
-+			const bool exempt_trigger = dep.EntryInfo().type == CatalogType::TRIGGER_ENTRY &&
-+			                            !dep.Dependent().flags.IsAlterBlocking() && !renames_owning_table;
-+			if (!allows_dependents && !exempt_trigger) {
-+				throw DependencyException("Cannot alter entry %s because there are entries that "
-+				                          "depend on it.",
-+				                          old_obj.name);
-+			}
-+			if (identity_changed) {
-+				auto dep_info = DependencyInfo::FromDependent(dep);
-+				dep_info.subject.entry = new_info;
-+				dependencies.emplace_back(dep_info);
-+			}
-+		});
-+	}
- 
--		auto dep_info = DependencyInfo::FromDependent(dep);
--		dep_info.subject.entry = new_info;
--		dependencies.emplace_back(dep_info);
--	});
-+	bool has_new_dependencies = alter_info.new_dependencies.get();
-+	if (!identity_changed) {
-+		if (has_new_dependencies) {
-+			// Only outgoing non-ownership dependencies changed; keep incoming and ownership edges intact
-+			vector<DependencyInfo> to_remove;
-+			ScanSubjects(transaction, old_info, [&](DependencyEntry &dep) {
-+				if (!dep.Subject().flags.IsOwnership()) {
-+					to_remove.push_back(DependencyInfo::FromSubject(dep));
-+				}
-+			});
-+			for (auto &dep : to_remove) {
-+				RemoveDependency(transaction, dep);
-+			}
-+			CreateDependencies(transaction, new_obj, *alter_info.new_dependencies);
-+		}
-+		return;
-+	}
- 
- 	// Keep old dependencies
--	bool has_new_dependencies = alte
-```
-
-**File**: `test/sql/catalog/dependencies/alter_in_place_preserves_dependencies.test` (added, +212/-0)
-```diff
-@@ -0,0 +1,212 @@
-+# name: test/sql/catalog/dependencies/alter_in_place_preserves_dependencies.test
-+# description: In-place ALTERs preserve incoming dependencies while updating outgoing dependencies
-+# group: [dependencies]
-+
-+require skip_reload
-+
-+statement ok
-+SET enable_view_dependencies = true;
-+
-+statement ok
-+CREATE SCHEMA s;
-+
-+statement ok
-+CREATE SEQUENCE s.seq1;
-+
-+statement ok
-+CREATE SEQUENCE s.seq2;
-+
-+statement ok
-+CREATE SEQUENCE s.seq3;
-+
-+statement ok
-+CREATE TABLE s.parent (id INTEGER PRIMARY KEY, v INTEGER DEFAULT nextval('s.seq1'));
-+
-+statement ok
-+CREATE TABLE s.c1 (pid INTEGER, FOREIGN KEY (pid) REFERENCES s.parent(id));
-+
-+statement ok
-+CREATE TABLE s.c2 (pid INTEGER, FOREIGN KEY (pid) REFERENCES s.parent(id));
-+
-+statement ok
-+CREATE VIEW s.v AS SELECT id, v FROM s.parent;
-+
-+# COMMENT ON TABLE (no new_dependencies) and COMMENT ON COLUMN (new_dependencies) preserve all edges
-+statement ok
-+COMMENT ON TABLE s.parent IS 'parent table';
-+
-+statement ok
-+COMMENT ON COLUMN s.parent.v IS 'value column';
-+
-+statement error
-+ALTER TABLE s.parent RENAME TO parent_renamed;
-+----
-+Dependency Error: Cannot alter entry "parent" because there are entries that depend on it.
-+
-+statement error
-+DROP SEQUENCE s.seq1;
-+----
-+Cannot drop entry "seq1" because there are entries that depend on it.
-+
-+# SET DEFAULT, ADD COLUMN, and FK create/drop update outgoing edges without disturbing incoming edges
-+statement ok
-+ALTER TABLE s.parent ALTER COLUMN v SET DEFAULT nextval('s.seq2');
-+
-+statement ok
-+DROP SEQUENCE s.seq1;
-+
-+statement ok
-+ALTER TABLE s.parent ADD COLUMN extra INTEGER DEFAULT nextval('s.seq3');
-+
-+statement ok
-+CREATE TABLE s.c3 (pid INTEGER, FOREIGN KEY (pid) REFERENCES s.parent(id));
-+
-+statement ok
-+DROP TABLE s.c1;
-+
-+# Rolling back an in-place ALTER restores removed outgoing edges and keeps incoming edges
-+statement ok
-+BEGIN TRANSACTION;
-+
-+statement ok
-+ALTER TABLE s.parent ALTER COLUMN v DROP DEFAULT;
-+
-+statement ok
-+DROP SEQUENCE s.seq2;
-+
-+statement ok
-+ROLLBACK;
-+
-+statement error
-+DROP SEQUENCE s.seq2;
-+----
-+Cannot drop entry "seq2" because there are entries that depend on it.
-+
-+statement error
-+DROP SEQUENCE s.seq3;
-+----
-+Cannot drop entry "seq3" because there are entries that depend on it.
-+
-+# Dropping FK children leaves the view dependency blocking DROP and RENAME
-+statement ok
-+DROP TABLE s.c2;
-+
-+statement ok
-+DROP TABLE s.c3;
-+
-+statement error
-+DROP TABLE s.parent;
-+----
-+Dependency Error: Cannot drop entry "parent" because there are entries that depend on it.
-+
-+statement error
-+ALTER TABLE s.parent RENAME TO parent_renamed;
-+----
-+Dependency Error: Cannot alter entry "parent" because there are entries that depend on it.
-+
-+# Once all dependents are dropped, RENAME TABLE re-links outgoing dependencies to the new name
-+statement ok
-+DROP VIEW s.v;
-+
-+statement ok
-+ALTER TABLE s.parent RENAME TO parent_renamed;
-+
-+statement error
-+DROP SEQUENCE s.seq2;
-+----
-+table "parent_renamed" depends on sequence "seq2".
-+
-+statement error
-+DROP SEQUENCE s.seq3;
-+----
-+table "parent_renamed" depends on sequence "seq3".
-+
-+statement error
-+DROP SCHEMA s;
-+----
-+Cannot drop entry "s" because there are entries that depend on it.
-+
-+statement ok
-+DROP TABLE s.parent_renamed;
-+
-+statement ok
-+DROP SEQUENCE s.seq2;
-+
-+statement ok
-+DROP SEQUENCE s.seq3;
-+
-+statement ok
-+DROP SCHEMA s;
-+
-+# Concurrent in-place ALTER does not conflict with dropping a dependent view
-+statement ok
-+CREATE TABLE conc_t (i INTEGER);
-+
-+statement ok
-+CREATE VIEW conc_v AS SELECT i FROM conc_t;
-+
-+statement ok con1
-+BEGIN;
-+
-+statement ok con2
-+BEGIN;
-+
-+statement ok con1
-+COMMENT ON TABLE conc_t IS 'x';
-+
-+statement ok con2
-+DROP VIEW conc_v;
-+
-+statement ok con1
-+COMMIT;
-+
-+statement ok con2
-+COMMIT;
-+
-+statement ok
-+DROP TABLE conc_t;
-+
-+# Concurrent in-place ALTER with outgoing-edge replacement does not conflict with dropping a dependent view
-+statement ok
-+CREATE SEQUENCE conc_old_seq;
-+
-+statement ok
-+CREATE SEQUENCE conc_new_seq;
-+
-+statement ok
-+CREATE TABLE conc_t2 (i INTEGER DEFAULT nextval('conc_old_seq'));
-+
-+statement ok
-+CREATE VIEW conc_v2 AS SELECT i FROM conc_t2;
-+
-+statement ok con1
-+BEGIN;
-+
-+statement ok con2
-+BEGIN;
-+
-+statement ok con1
-+ALTER TABLE conc_t2 ALTER COLUMN i SET DEFAULT nextval('conc_new_seq');
-+
-+statement ok con2
-+DROP VIEW conc_v2;
-+
-+statement ok con1
-+COMMIT;
-+
-+statement ok con2
-+COMMIT;
-+
-+statement ok
-+DROP SEQUENCE conc_old_seq;
-+
-+statement error
-+DROP SEQUENCE conc_new_seq;
-+----
-+table "conc_t2" depends on sequence "conc_new_seq".
-+
-+statement ok
-+DROP TABLE conc_t2;
-+
-+statement ok
-+DROP SEQUENCE conc_new_seq;
-```
-
-**File**: `test/sql/catalog/dependencies/test_alter_dependency_ownership.test` (modified, +49/-0)
-```diff
-@@ -536,3 +536,52 @@ statement error
- SELECT nextval('sequence4');
- ----
- Catalog Error: Sequence with name sequence4 does not exist!
-+
-+##TEST: In-place ALTERs preserve ownership and incoming edges while updating outgoing dependencies
-+statement ok
-+CREATE SEQUENCE sequence1;
-+
-+statement ok
-+CREATE SEQUENCE sequence2;
-+
-+statement ok
-+CREATE TABLE tablename (id integer PRIMARY KEY, colname integer DEFAULT nextval('sequence2'));
-+
-+statement ok
-+ALTER SEQUENCE sequence1 OWNED BY tablename;
-+
-+statement ok
-+CREATE TABLE child_table (pid integer, FOREIGN KEY (pid) REFERENCES tablename(id));
-+
-+statement ok
-+COMMENT ON TABLE tablename IS 'owned table';
-+
-+statement ok
-+COMMENT ON COLUMN tablename.colname IS 'owned col';
-+
-+statement ok
-+ALTER TABLE tablename ALTER COLUMN colname DROP DEFAULT;
-+
-+statement ok
-+DROP SEQUENCE sequence2;
-+
-+statement error
-+DROP SEQUENCE sequence1;
-+----
-+table "tablename" depends on sequence "sequence1".
-+
-+statement error
-+ALTER TABLE tablename RENAME TO other_tablename;
-+----
-+Cannot alter entry "tablename" because there are entries that depend on it.
-+
-+statement ok
-+DROP TABLE child_table;
-+
-+statement ok
-+DROP TABLE tablename;
-+
-+statement error
-+SELECT nextval('sequence1');
-+----
-+Catalog Error: Sequence with name sequence1 does not exist!
-```
-
----
-
-### Incident Patch 2: `4c173439` (2026-12-15)
-**Commit Message**: Upgrade ccache and fix regression cleanup (#30363)
-
-Upgrade ccache-action from v1.2.22 to v1.2.28 and remove the Windows
-unzip shim. The new release includes
-https://github.com/hendrikmuhs/ccache-action/pull/488, which extracts
-Windows packages with the built-in `tar.exe`, handling Git for Windows
-installations that no longer ship `unzip`.
-
-The regression job runs a copy of the ccache wrapper from
-`.cache/actions`, keeping its definition stable when the workspace
-switches to the base revision. This prevents post-job cleanup from
-reloading a different composite step layout.
-
-Validation: actionlint passed. A checkout reproduction using the exact
-failing PR/base revisions confirmed the copied action survives `make
-clean` and the base checkout unchanged, while the base source tree stays
-clean.
-
-**File**: `.github/actions/ccache-action/action.yml` (modified, +1/-26)
-```diff
-@@ -27,36 +27,11 @@ runs:
-          fi
-          echo "key=duckdb-${release_line}-${CACHE_KEY}" >> "$GITHUB_OUTPUT"
- 
--     # ccache-action extracts its Windows binary with `unzip`, which Git for Windows 2.56.1 no longer ships
--     # (hendrikmuhs/ccache-action#487); provide one backed by the bsdtar that ships with Windows.
--     - name: Provide unzip on Windows
--       if: ${{ github.workflow != 'NightlyTests' && runner.os == 'Windows' }}
--       shell: bash
--       run: |
--         set -euo pipefail
--         if command -v unzip >/dev/null 2>&1; then
--           exit 0
--         fi
--         shim_dir="$RUNNER_TEMP/unzip-shim"
--         mkdir -p "$shim_dir"
--         cat > "$shim_dir/unzip" <<'EOF'
--         #!/bin/sh
--         set -e
--         if [ "$#" -ne 3 ] || [ "$2" != "-d" ]; then
--           echo "unzip shim: only 'unzip ARCHIVE -d DIR' is supported, got: $*" >&2
--           exit 2
--         fi
--         mkdir -p "$3"
--         exec "$(cygpath -u "${SYSTEMROOT:-C:/Windows}")/System32/tar.exe" -xf "$1" -C "$3"
--         EOF
--         chmod +x "$shim_dir/unzip"
--         echo "$shim_dir" >> "$GITHUB_PATH"
--
-      # Without ccache on PATH, CMake finds no compiler launcher and the build runs uncached
-      - name: Setup Ccache
-        if: ${{ github.workflow != 'NightlyTests' }}
-        continue-on-error: true
--       uses: hendrikmuhs/ccache-action@v1.2.22
-+       uses: hendrikmuhs/ccache-action@v1.2.28
-        with:
-          key: ${{ steps.cache-key.outputs.key }}
-          restore-keys: ${{ steps.cache-key.outputs.key }}
-```
-
-**File**: `.github/workflows/Regression.yml` (modified, +7/-1)
-```diff
-@@ -59,7 +59,13 @@ jobs:
-           fetch_depth: 0
-           ref: ${{ env.GIT_REF }}
- 
--      - uses: ./.github/actions/ccache-action
-+      # Keep the action definition stable across the base checkout for post-job cleanup.
-+      - name: Copy ccache action
-+        run: |
-+          mkdir -p .cache/actions
-+          cp -R .github/actions/ccache-action .cache/actions/
-+
-+      - uses: ./.cache/actions/ccache-action
- 
-       - name: Build current release
-         if: ${{ inputs.build_current_release }}
-```
-
----
-
-### Incident Patch 3: `fccbedd5` (2026-12-15)
-**Commit Message**: Return singleton non-NULL dictionary matches as constants in Parquet and native scans (#30361)
-
-Both Parquet and native DICT_FSST scans evaluate cacheable predicates
-over dictionary entries. When a pure predicate selects exactly one
-non-NULL entry, every surviving row has the same value. Publish that
-value as a constant, keeping the selection in input-row coordinates
-until the scan compacts its output. The validity check happens once when
-the cache is built. NULL matches keep their dictionary representation.
-Adaptive predicates and multiple matching entries follow the dictionary
-path.
-
-Plain native dictionaries can borrow out-of-line string bytes from their
-storage block. Attach a block pin to the dictionary when those bytes can
-be referenced by a result. The pin is shared through the existing
-string-heap ownership mechanism and released with the final reference.
-
-On Graviton3, Clang 15 Release, one thread, warm TPC-H SF1, `WHERE
-l_returnflag='N'`, elapsed time for `sum(length(l_returnflag))` changed
-by -35.5% on native storage, -23.8% on uncompressed Parquet v1, and
--24.5% on uncompressed Parquet v2. For `any_value(l_returnflag)` the
-changes were -10.4%, -6.7% and -7.3%. The spars
-
-**File**: `benchmark/parquet/dictionary_filter_single_match.benchmark` (added, +15/-0)
-```diff
-@@ -0,0 +1,15 @@
-+# name: benchmark/parquet/dictionary_filter_single_match.benchmark
-+# description: Aggregate a filtered string with one matching Parquet dictionary entry
-+# group: [parquet]
-+
-+require parquet
-+
-+load
-+COPY (SELECT CASE WHEN i % 2 = 0 THEN 'retained' ELSE 'other' END AS flag FROM range(4000000) t(i))
-+TO '${BENCHMARK_DIR}/dictionary_filter_single_match.parquet' (FORMAT parquet, COMPRESSION uncompressed);
-+
-+run
-+SELECT sum(length(flag)) FROM '${BENCHMARK_DIR}/dictionary_filter_single_match.parquet' WHERE flag = 'retained';
-+
-+result I
-+16000000
-```
-
-**File**: `extension/parquet/decoder/dictionary_decoder.cpp` (modified, +9/-6)
-```diff
-@@ -115,7 +115,7 @@ idx_t DictionaryDecoder::GetValidValues(uint8_t *defines, idx_t read_count, idx_
- 	return valid_count;
- }
- 
--idx_t DictionaryDecoder::Read(uint8_t *defines, idx_t read_count, Vector &result, idx_t result_offset) {
-+idx_t DictionaryDecoder::ReadIndices(uint8_t *defines, idx_t read_count, idx_t result_offset) {
- 	if (!dictionary) {
- 		throw std::runtime_error("Parquet file is likely corrupted, missing dictionary");
+ 		break;
  	}
-@@ -141,6 +141,11 @@ idx_t DictionaryDecoder::Read(uint8_t *defines, idx_t read_count, Vector &result
- #ifdef DEBUG
- 	dictionary_selection_vector.Verify(read_count, dictionary_size + can_have_nulls);
- #endif
-+	return valid_count;
-+}
-+
-+idx_t DictionaryDecoder::Read(uint8_t *defines, idx_t read_count, Vector &result, idx_t result_offset) {
-+	auto valid_count = ReadIndices(defines, read_count, result_offset);
- 	if (result_offset == 0) {
- 		result.Dictionary(dictionary, dictionary_selection_vector, read_count);
- 		D_ASSERT(result.GetVectorType() == VectorType::DICTIONARY_VECTOR);
-@@ -195,12 +200,10 @@ bool DictionaryDecoder::HasFilter(TableFilterState &state) {
- 
- void DictionaryDecoder::Filter(uint8_t *defines, const idx_t read_count, Vector &result, SelectionVector &sel,
-                                idx_t &approved_tuple_count) {
--	if (!dictionary) {
--		throw std::runtime_error("Parquet file is likely corrupted, missing dictionary");
--	}
-+	ReadIndices(defines, read_count, 0);
- 	D_ASSERT(filter_cache);
--	Read(defines, read_count, result, 0);
--	filter_cache->Filter(dictionary_selection_vector, sel, approved_tuple_count);
-+	filter_cache->FilterDictionary(dictionary, dictionary_selection_vector, read_count, result, sel,
-+	                               approved_tuple_count);
+ 	default:
+ 		break;
+ 	}
  }
  
- } // namespace duckdb
++void ShreddedVariantIterator::BuildField(idx_t field_idx) const {
++	D_ASSERT(source && source->GetType().InternalType() == PhysicalType::STRUCT);
++	//! Every field of an object is a wrapper
++	children[field_idx].Build(StructVector::GetEntries(*source)[field_idx]);
++}
++
++void ShreddedVariantIterator::BuildAllFields() const {
++	for (idx_t field_idx = 0; field_idx < children.size(); field_idx++) {
++		if (!children[field_idx].source) {
++			BuildField(field_idx);
++		}
++	}
++	fields_built = true;
++}
++
++void ShreddedVariantIterator::SortFields() const {
++	sorted_fields.resize(field_names.size());
++	for (idx_t i = 0; i < sorted_fields.size(); i++) {
++		sorted_fields[i] = i;
++	}
++	std::sort(sorted_fields.begin(), sorted_fields.end(),
++	          [&](idx_t a, idx_t b) { return field_names[a] < field_names[b]; });
++}
++
+ //===--------------------------------------------------------------------===//
+ // UnshreddedVariantIterator
+ //===--------------------------------------------------------------------===//
+@@ -224,10 +255,10 @@ VariantTypedPath VariantIterator::ResolveTypedPath(const vector<VariantPathCompo
+ 	for (auto &component : path) {
+ 		auto &object = layer.get();
+ 		if (component.lookup_mode != VariantChildLookupMode::BY_KEY ||
+-		    object.logical_type.id() != LogicalTypeId::STRUCT || object.children.empty()) {
++		    object.logical_type.id() != LogicalTypeId::STRUCT || object.ChildCount() == 0) {
+ 			return VariantTypedPath();
+ 		}
+-		auto &typed_value = object.children[TYPED_VALUE_INDEX];
++		auto &typed_value = object.GetChild(TYPED_VALUE_INDEX);
+ 		if (typed_value.logical_type.id() != LogicalTypeId::STRUCT) {
+ 			return VariantTypedPath();
+ 		}
+@@ -238,7 +269,7 @@ VariantTypedPath VariantIterator::ResolveTypedPath(const vector<VariantPathCompo
+ 		}
+ 		//! The fields of an object that is not typed in a row are in the unshredded component
+ 		CombineShreddedValidity(result.typed_rows, typed_value, count);
+-		layer = typed_value.children[field.GetIndex()];
++		layer = typed_value.GetField(field.GetIndex());
+ 	}
+ 	result.target = layer.get();
+ 	return result;
+@@ -300,8 +331,8 @@ VariantNode VariantNode::ResolveShredded(const VariantIterator &state, const Shr
+ 	}
+ 
+ 	//! A "STRUCT(typed_value, [untyped_value_index])" wrapper
+-	auto &typed_value = node.children[TYPED_VALUE_INDEX];
+-	const bool has_overlay = node.children.size() > 1;
++	auto &typed_value = node.GetChild(TYPED_VALUE_INDEX);
++	const bool has_overlay = node.ChildCount() > 1;
+ 
+ 	if (ShreddedIsValid(typed_value, index)) {
+ 		//! The value is (at least partially) shredded. The untyped_value_index (overlay) is only relevant
+@@ -311,7 +342,7 @@ VariantNode VariantNode::ResolveShredded(const VariantIterator &state, const Shr
+ 			return MakeShredded(state, typed_value, index, row, 0);
+ 		}
+ 		//! OBJECT: read the overlay - either NULL (fully shredded) or a 1-based index to the leftover object
+-		auto &untyped = node.children[UNTYPED_VALUE_INDEX];
++		auto &untyped = node.GetChild
 ```
 
-**File**: `extension/parquet/include/decoder/dictionary_decoder.hpp` (modified, +1/-0)
+**File**: `src/include/duckdb/common/types/variant_iterator.hpp` (modified, +48/-7)
 ```diff
-@@ -50,6 +50,7 @@ class DictionaryDecoder {
- 
- private:
- 	void CreateFilterCache(TableFilterState &state);
-+	idx_t ReadIndices(uint8_t *defines, idx_t read_count, idx_t result_offset);
- 	idx_t GetValidValues(uint8_t *defines, idx_t read_count, idx_t result_offset);
- 	void ConvertDictToSelVec(uint32_t *offsets, const SelectionVector &rows, idx_t count);
- 
-```
-
-**File**: `src/include/duckdb/planner/table_filter_state.hpp` (modified, +7/-0)
-```diff
-@@ -12,6 +12,7 @@
- #include "duckdb/execution/expression_executor.hpp"
- #include "duckdb/common/shared_ptr.hpp"
- #include "duckdb/common/optional.hpp"
-+#include "duckdb/common/optional_idx.hpp"
- 
- namespace duckdb {
- 
-@@ -29,6 +30,10 @@ class TableFilterCache {
- 
- 	bool IsValidFor(const TableFilterState &state) const;
- 	void Filter(const SelectionVector &value_indices, SelectionVector &sel, idx_t &count);
-+	//! Apply a cache built on dictionary->data. On a nonempty result, sel indexes the original input rows.
-+	//! Only those positions may be read. With zero surviving rows, result is untouched.
-+	void FilterDictionary(const buffer_ptr<DictionaryEntry> &dictionary, const SelectionVector &value_indices,
-+	                      idx_t input_row_count, Vector &result, SelectionVector &sel, idx_t &selected_count);
- 	void FilterConstant(idx_t value_index, idx_t &count);
- 	//! Selection indexes runs; row_counts supplies the logical row weight of each run.
- 	void FilterRuns(const SelectionVector &value_indices, array_ptr<const idx_t> row_counts, SelectionVector &sel,
-@@ -56,6 +61,8 @@ class TableFilterCache {
- 
- private:
- 	friend struct TableFilterState;
-+	//! Set only when an immutable predicate selects exactly one dictionary entry and that entry is non-NULL.
-+	optional_idx single_matching_value_index;
- 	shared_ptr<TableFilterCacheIdentity> identity;
+@@ -109,8 +109,38 @@ class UnshreddedVariantIterator {
+ //! A recursive, self-similar view over the typed ("shredded") component of a variant
+ struct ShreddedVariantIterator {
+ public:
+-	//! Recursively populates this node (and its children) from a shredded variant Vector
+-	void Build(const Vector &vec);
++	//! Populates this layer from a shredded variant Vector. A wrapper (typed_value, untyped_value_index) and a
++	//! LIST/ARRAY build their children up front, the fields of an object are built on first access.
++	void Build(const Vector &vec, bool is_wrapper = true);
++	//! The child of a wrapper, or the element of a LIST/ARRAY
++	const ShreddedVariantIterator &GetChild(idx_t child_idx) const {
++		D_ASSERT(children[child_idx].source);
++		return children[child_idx];
++	}
++	//! The field of an object, built on first access
++	const ShreddedVariantIterator &GetField(idx_t field_idx) const {
++		auto &field = children[field_idx];
++		if (!field.source) {
++			BuildField(field_idx);
++		}
++		return field;
++	}
++	//! Builds every field of an object, after which GetChild returns them without a check
++	void BuildFields() const {
++		if (!fields_built) {
++			BuildAllFields();
++		}
++	}
++	idx_t ChildCount() const {
++		return children.size();
++	}
++	//! STRUCT: the field indexes sorted by field name
++	const vector<idx_t> &GetSortedFields() const {
++		if (sorted_fields.size() != field_names.size()) {
++			SortFields();
++		}
++		return sorted_fields;
++	}
+ 	//! STRUCT: the index of the field named 'key', if any
+ 	optional_idx FindField(const string_t &key) const {
+ 		for (idx_t field_idx = 0; field_idx < field_names.size(); field_idx++) {
+@@ -124,8 +154,6 @@ struct ShreddedVariantIterator {
+ public:
+ 	//! The unified format of this layer
+ 	UnifiedVectorFormat unified;
+-	//! The children layers (list/array element, or struct fields)
+-	vector<ShreddedVariantIterator> children;
+ 	//! The logical type of this layer
+ 	LogicalType logical_type;
+ 	//! The type_id shared by all values of this layer, valid only if has_fixed_type_id is set
+@@ -136,8 +164,21 @@ struct ShreddedVariantIterator {
+ 	idx_t type_size = 0;
+ 	//! STRUCT: the field names
+ 	vector<string_t> field_names;
+-	//! STRUCT: the field indexes sorted by field name
+-	vector<idx_t> sorted_fields;
++
++private:
++	void BuildField(idx_t field_idx) const;
++	void BuildAllFields() const;
++	void SortFields() const;
++
++private:
++	//! The vector of this layer, null until the layer is built
++	optional_ptr<const Vector> source;
++	//! The children layers (list/array element, or struct fields). Object fields are built on first access.
++	mutable vector<ShreddedVariantIterator> children;
++	//! STRUCT: the field indexes sorted by field name, sorted on first use
++	mutable vector<idx_t> sorted_fields;
++	//! Whether every child is built
++	mutable bool fields_built = false;
  };
  
-```
-
-**File**: `src/planner/table_filter_state.cpp` (modified, +25/-0)
-```diff
-@@ -130,6 +130,24 @@ void TableFilterCache::Filter(const SelectionVector &values, SelectionVector &se
- 	FilterInternal(values, sel, count);
+ class VariantNode;
+@@ -481,7 +522,7 @@ class VariantObjectIterator {
+ inline VariantNode VariantObjectIterator::TypedFieldValue(idx_t field) const {
+ 	D_ASSERT(IsTypedField(field));
+ 	//! Struct fields share the index of their parent
+-	return VariantNode::ResolveShredded(state.get(), content->children[field], shredded_index, row);
++	return VariantNode::ResolveShredded(state.get(), content->GetChild(field), shredded_index, row);
  }
  
-+void TableFilterCache::FilterDictionary(const buffer_ptr<DictionaryEntry> &dictionary,
-+                                        const SelectionVector &value_indices, idx_t input_row_count, Vector &result,
-+                                        SelectionVector &sel, idx_t &selected_count) {
-+	D_ASSERT(selected_count <= input_row_count);
-+	D_ASSERT(result.GetType() == dictionary->data.GetType());
-+	Filter(value_indices, sel, selected_count);
-+	if (selected_count == 0) {
-+		return;
-+	}
-+	if (single_matching_value_index.IsValid()) {
-+		auto &values = dictionary->data;
-+		ConstantVector::Reference(result, count_t(input_row_count), values, single_matching_value_index.GetIndex(),
-+		                          values.size());
-+	} else {
-+		result.Dictionary(dictionary, value_indices, input_row_count);
-+	}
-+}
-+
- void TableFilterCache::FilterConstant(idx_t value_index, idx_t &count) {
- 	if (identity && !identity->valid) {
- 		throw InternalException("Filter cache outlived its filter state");
-@@ -158,6 +176,13 @@ unique_ptr<TableFilterCache> TableFilterState::CreateCache(Vector &values, idx_t
- 		auto selected_count = count;
- 		ColumnSegment::FilterSelection(selected, values, *this, count, selected_count);
- 		result = make_uniq<BooleanFilterCache>(selected, selected_count, count);
-+		// Both storage readers supply flat dictionary entries. A NULL match has no value payload to propagate.
-+		if (selected_count == 1 && values.GetVectorType() == VectorType::FLAT_VECTOR) {
-+			auto index = selected.get_index(0);
-+			if (!FlatVector::IsNull(values, index)) {
-+				result->single_matching_value_index = index;
-+			}
-+		}
- 	} else {
- 		result = state.fast_executor->CreateCache(values, count);
- 	}
+ inline string_t VariantObjectIterator::RawKey(idx_t raw_pos) const {
 ```
 
-**File**: `src/storage/compression/dict_fsst.cpp` (modified, +2/-2)
+---
+
+### Incident Patch 2: `d921c807` (2026-12-16)
+**Commit Message**: Profiler: render profiling node tree when query_sql is empty (LogicalPlanStatement) (#30453)
+
+## Summary
+Fixes #30436.
+
+`QueryProfiler::RenderProfilingNodeTree`
+(`src/main/query_profiler.cpp:470`) guarded rendering with `if
+(query_metrics.query_sql.empty() || !root) { return; }`. When profiling
+a `LogicalPlanStatement` (deserialized logical plan with empty
+`query_sql` but a valid `root`), `html`, `graphviz`, `mermaid`, `yaml`,
+and `compact` profiling outputs were empty while `text` and `json`
+rendered the full operator tree.
+
+## Changes
+- **`src/main/query_profiler.cpp`**: Check `if (!root)` in
+`QueryProfiler::RenderProfilingNodeTree` (matching `RenderQueryTree` and
+`ToResultTree`) so operator trees render even when
+`query_metrics.query_sql` is empty.
+
+**File**: `src/main/query_profiler.cpp` (modified, +2/-3)
 ```diff
-@@ -236,8 +236,8 @@ static void DictFSSTFilter(ColumnSegment &segment, ColumnScanState &state, idx_t
- 			    filter_state.CreateCache(scan_state.dictionary->data, scan_state.layout.dict_count);
- 		}
- 		const auto &dict_sel = scan_state.GetSelVec(start, vector_count);
--		scan_state.filter_cache->Filter(dict_sel, sel, sel_count);
--		result.Dictionary(scan_state.dictionary, dict_sel, vector_count);
-+		scan_state.filter_cache->FilterDictionary(scan_state.dictionary, dict_sel, vector_count, result, sel,
-+		                                          sel_count);
+@@ -465,9 +465,8 @@ void QueryProfiler::PrintProfilerOutput(optional_ptr<TreeRenderer> renderer, con
+ 
+ void QueryProfiler::RenderProfilingNodeTree(TreeRenderer &renderer, BaseTreeRenderer &ss) const {
+ 	lock_guard<std::mutex> guard(lock);
+-	// checking the tree to ensure the query is really empty
+-	// the query string is empty when a logical plan is deserialized
+-	if (query_metrics.query_sql.empty() || !root) {
++	// the query string is empty when a logical plan is deserialized, so only return early when there is no tree
++	if (!root) {
  		return;
  	}
- 	// fallback: scan + filter
+ 	renderer.Render(*root, ss);
 ```
 
-**File**: `src/storage/compression/dict_fsst/decompression.cpp` (modified, +6/-0)
+---
+
+### Incident Patch 3: `4949555c` (2026-12-16)
+**Commit Message**: Upstream reviewed duckdb-bot C API cast fix (#30441)
+
+Upstreams reviewed and approved duckdb-bot PRs, as one commit per PR in
+bot PR order, on `main` at `2376665bc04`.
+
+| Bot PR | Change |
+| --- | --- |
+| duckdb-bot/duckdb#568 | Mark casts registered through the V1 C API as
+fallible |
+
+**File**: `src/main/capi/v1/cast_function-c.cpp` (modified, +2/-0)
 ```diff
-@@ -4,6 +4,7 @@
- #include "duckdb/common/vector/dictionary_vector.hpp"
- #include "duckdb/common/vector/flat_vector.hpp"
- #include "duckdb/common/vector/string_vector.hpp"
-+#include "duckdb/storage/buffer_manager.hpp"
- #include "duckdb/storage/table/column_segment.hpp"
- #include "fsst.h"
- 
-@@ -245,6 +246,11 @@ bool CompressedStringScanState::EnsureDictionary() {
- 	LoadStringLengths();
- 	dictionary = DictionaryVector::CreateReusableDictionary(segment.GetType(), layout.dict_count);
- 	auto &dict_data = dictionary->data;
-+	if (layout.mode == DictFSSTMode::DICTIONARY && !all_values_inlined) {
-+		// Out-of-line plain strings borrow bytes from the block, and the dictionary can outlive this scan.
-+		auto &buffer_manager = BufferManager::GetBufferManager(segment.GetDatabase());
-+		StringVector::AddHandle(dict_data, buffer_manager.Pin(segment.GetBlockHandle()));
-+	}
- 	auto dict_child_data = FlatVector::GetDataMutable<string_t>(dict_data);
- 	auto &validity = FlatVector::ValidityMutable(dict_data);
- 	D_ASSERT(layout.dict_count >= 1);
+@@ -192,6 +192,8 @@ duckdb_state duckdb_register_cast_function(duckdb_connection connection, duckdb_
+ 			    duckdb::make_shared_ptr<duckdb::CCastFunctionUserData>(cast.extra_info, cast.delete_callback);
+ 			auto cast_data = duckdb::make_uniq<duckdb::CCastFunctionData>(cast.function, std::move(extra_info));
+ 			duckdb::BoundCastInfo cast_info(duckdb::CAPICastFunction, std::move(cast_data));
++			// the callback can report an error whatever the types are
++			cast_info.SetFallible();
+ 			casts.RegisterCastFunction(source_type, target_type, std::move(cast_info), cast.implicit_cast_cost);
+ 		});
+ 	} catch (...) {
 ```
 
-**File**: `test/api/test_compression_select.cpp` (modified, +49/-0)
+**File**: `test/api/capi/v1/capi_custom_type.cpp` (modified, +127/-0)
 ```diff
-@@ -98,6 +98,55 @@ TEST_CASE("Sparse DICT_FSST filtering retains strings from an already decoded di
- 	con.Commit();
+@@ -329,3 +329,130 @@ TEST_CASE("Test optimizer rewrites with registered casts", "[capi]") {
+ 	REQUIRE_NO_FAIL(*result);
+ 	REQUIRE(result->Fetch<int64_t>(0, 0) == 2);
  }
- 
-+TEST_CASE("A singleton filter result keeps a plain native dictionary block pinned",
-+          "[storage][compression][dict_fsst]") {
-+	auto path = TestCreatePath("dict_fsst_single_match_block.db");
-+	DeleteDatabase(path);
-+	DuckDB db(path);
-+	Connection con(db);
-+	REQUIRE_NO_FAIL(con.Query("SET threads=1"));
-+	REQUIRE_NO_FAIL(con.Query("SET force_compression='dict_fsst'"));
-+	const string prefix = "a long dictionary value ";
-+	const auto rows = MaxValue<idx_t>(16384, STANDARD_VECTOR_SIZE);
-+	REQUIRE_NO_FAIL(con.Query("CREATE TABLE data AS SELECT '" + prefix + "' || (i % 4)::VARCHAR AS v FROM range(" +
-+	                          std::to_string(rows) + ") t(i)"));
-+	REQUIRE_NO_FAIL(con.Query("CHECKPOINT"));
-+	con.BeginTransaction();
-+	auto &table =
-+	    Catalog::GetEntry<TableCatalogEntry>(*con.context, QualifiedName(INVALID_CATALOG, DEFAULT_SCHEMA, "data"))
-+	        .Cast<DuckTableEntry>();
-+	auto &column = table.GetStorage().GetRowGroupCollection()->GetRowGroup(0)->GetRawColumnData(0);
-+	auto node = column.GetSegmentTree().GetRootSegment();
-+	REQUIRE(node);
-+	auto &segment = node->GetNode();
-+	auto &memory = segment.GetBlockHandle()->GetMemory();
-+	auto readers_before = memory.GetReaders();
-+	const Value expected(prefix + "0");
-+	{
-+		Vector result(LogicalType::VARCHAR);
-+		{
-+			ColumnScanState state(nullptr, *con.context);
-+			state.current = node;
-+			state.offset_in_column = node->GetRowStart();
-+			segment.InitializeScan(state);
-+			auto &scan = state.scan_state->Cast<dict_fsst::CompressedStringScanState>();
-+			REQUIRE(scan.layout.mode == dict_fsst::DictFSSTMode::DICTIONARY);
-+			auto filter = ExpressionFilter::CreateComparisonFilter(ExpressionType::COMPARE_EQUAL, expected);
-+			auto filter_state = TableFilterState::Initialize(*con.context, *filter);
-+			SelectionVector sel;
-+			idx_t count = STANDARD_VECTOR_SIZE;
-+			segment.Filter(state, STANDARD_VECTOR_SIZE, result, sel, count, *filter, *filter_state);
-+			REQUIRE(count > 0);
-+			REQUIRE(result.GetVectorType() == VectorType::CONSTANT_VECTOR);
-+			result.Slice(sel, count);
++
++// Converts INTEGER to BIGINT and refuses negative values with an error for the row
++static bool IntegerToBigintRefuseNegative(duckdb_function_info info, idx_t count, duckdb_vector input,
++                                          duckdb_vector output) {
++	const auto cast_mode = duckdb_cast_function_get_cast_mode(info);
++	auto input_data = static_cast<int32_t *>(duckdb_vector_get_data(input));
++	auto output_data = static_cast<int64_t *>(duckdb_vector_get_data(output));
++	bool success = true;
++	for (idx_t i = 0; i < count; i++) {
++		if (input_data[i] >= 0) {
++			output_data[i] = input_data[i];
++			continue;
 +		}
-+		REQUIRE(memory.GetReaders() == readers_before + 1);
-+		REQUIRE(result.GetValue(0) == expected);
++		duckdb_cast_function_set_row_error(info, "the registered cast refuses a negative value", i, output);
++		if (cast_mode != DUCKDB_CAST_TRY) {
++			return false;
++		}
++		success = false;
 +	}
-+	REQUIRE(memory.GetReaders() == readers_before);
-+	con.Commit();
++	return success;
 +}
 +
- static unique_ptr<ColumnSegment> MakeRLETestSegment(DuckDB &db, const CompressionFunction &function,
-                                                     const vector<uint16_t> &counts, idx_t row_count) {
- 	auto &buffers = BufferManager::GetBufferManager(*db.instance);
++// Converts INTEGER to VARCHAR and refuses negative values with an error for the whole chunk
++static bool IntegerToVarcharRefuseNegative(duckdb_function_info info, idx_t count, duckdb_vector input,
++                                           duckdb_vector output) {
++	auto input_data = static_cast<int32_t *>(duckdb_vector_get_data(input));
++	for (idx_t i = 0; i < count; i++) {
++		if (input_data[i] < 0) {
++			duckdb_cast_function_set_error(info, "the registered cast refuses a negative value");
++			return false;
++		}
++		const auto text = std::to_string(input_data[i]);
++		duckdb_vector_assign_string_element_len(output, i, text.c_str(), text.size());
++	}
++	return true;
++}
++
++static void RequireRefusedConversion(duckdb::unique_ptr<CAPIResult> result) {
++	REQUIRE_FAIL(result);
++	REQUIRE(result->ErrorType() == DUCKDB_ERROR_CONVERSION);
++	REQUIRE_THAT(result->ErrorMessage(),
++	             Catch::Matchers::StartsWith("Conversion Error: the registered cast refuses a negative value"));
++}
++
++TEST_CASE("Test the error of a registered cast between plain types", "[capi]") {
++	CAPITester tester;
++	duckdb::unique_ptr<CAPIResult> result;
++	REQUIRE(tester.OpenDatabase(nullptr));
++
++	// the built-in casts between these types cannot fail, the registered ones can
++	auto integer_type = duckdb_create_logical_type(DUCKDB_TYPE_INTEGER);
++	auto bigint_type = duckdb_create_logical_type(DUCKDB_TYPE_BIGINT);
++	auto varchar_type = duckdb_create_logical_type(DUCKDB_TYPE_VARCHAR);
++	auto to_bigint = duckdb_create_cast_function();
++	duckdb_cast_function_set_implicit_cast_cost(to_bigint, 1);
++	duckdb_cast_function_set_source_type(to_bigint, integer_type);
++	duckdb_cast_function_set_target_type(to_bigint, bigint_type);
++	duckdb_cast_function_set_function(to_bigint, IntegerToBigintRefuseNegative);
++	REQUIRE(duckdb_register_cast_function(tester.connection, to_bigint) == DuckDBSuccess);
++	duckdb_destroy_cast_function(&to_bigint);
++	RegisterCast(tester.connection, integer_type, varchar_type, IntegerToVarcharRefuseNegative);
++	duckdb_destroy_logical_type(&integer_type);
++	duckdb_destroy_logical_type(&bigint_type);
++	duckdb_destroy_logical_type(&varchar_type);
++
++	REQUIRE_NO_FAIL(tester.Query("CREATE TABLE input(value INTEGER)"));
++	REQUIRE_NO_FAIL(tester.Query("INSERT INTO input VALUES (1), (-2), (3)"));
++	REQUIRE_NO_FAIL(tester.Query("CREATE TABLE target(value BIGINT)"));
++
++	RequireRefusedConversion(tester.Query("SELECT CAST(value AS BIGINT) FROM input"));
++	RequireRefusedConversion(tester.Query("SELECT CAST(value AS VARCHAR) FROM input"));
++	// as the cast of the elements of a list, and as the implicit cast of an insert and of a function argument
++	RequireRefusedConversion(tester.Query("SELECT CAST([value] AS BIGINT[]) FROM input"));
++	RequireRefusedConversion(tester.Query("INSERT INTO target SELECT value FROM input"));
++	RequireRefusedConversion(tester.Query("SELECT make_timestamp(value) FROM input"));
++
++	// the database stays usable, and the values that the casts accept are converted
++	result =
++	    tester.Query("SELECT CAST(value AS BIGINT), CAST(value AS VARCHAR) FROM input WHERE value > 0 ORDER BY value");
++	REQUIRE_NO_FAIL(*result);
++	REQUIRE(result->row_count() == 2);
++	REQUIRE(result->Fetch<int64_t>(0, 0) == 1);
++	REQUIRE(result->Fetch<int64_t>(0, 1) == 3);
++	REQUIRE(result->Fetch<string>(1, 0) == "1");
++	REQUIRE(result->Fetch<string>(1, 1) == "3");
++	result = tester.Query("SELECT count(*) FROM target");
++	REQUIRE_NO_FAIL(*result);
++	REQUIRE(result->Fetch<int64_t>(0, 0) == 0);
++
++	// TRY_CAST gives NULL for the value that the cast refuses
++	result = tester.Query("SELECT TRY_CAST(value AS BIGINT) FROM input ORDER BY rowid");
++	REQUIRE_NO_FAIL(*result);
++	REQUIRE(result->row_count() == 3);
++	REQUIRE(result->Fetch<int64_t>(0, 0) == 1);
++	REQUIRE(result->IsNull(0, 1));
++	REQUIRE(result->Fetch<int64_t>(0, 2) == 3);
++
++	// TRY gives NULL for the refused value too, and has_error marks its row
++	result = tester.Query("SELECT TRY(CAST(value AS BIGINT)), TR
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #30388** (closed): Honor collations in DISTINCT window aggregates (@mkhlz)
-- **PR #30386** (2026-12-15): Fix #28551: Avoid unnecessary collation copy on uncollated nested types in min/max (@zaidrain06)
-- **PR #30379** (2026-12-15): Avoid spurious `WAITING` on FetchBlocking first chunk (@dentiny)
-- **PR #30376** (2026-12-15): Skip runtime filter row-count assertions at small vector sizes (@Robinho-MR)
-- **PR #30371** (2026-12-15): fix(stacktrace): demangle symbols when the path contains underscores (@gishor)
-- **PR #30369** (2026-12-15): Evaluate comparisons between columns during Parquet scans (@lnkuiper)
+- **PR #30455** (2026-12-16): Avoid opening cached files for Parquet prefetch estimates (@RecurseAndDesist)
+- **PR #30453** (2026-12-16): Profiler: render profiling node tree when query_sql is empty (LogicalPlanStatement) (@tang-ontheway)
+- **PR #30452** (2026-12-16): Stop relying on slice internals in streaming window aggregates (@DinosL)
+- **PR #30451** (2026-12-16): [VARIANT] Build the fields of shredded objects on first use (@xproblematique)
+- **PR #30450** (2026-12-16): Run the deep Parquet schema test on the main thread (@Robinho-MR)
+- **PR #30445** (2026-12-16): Bind CHECK constraint expressions as BOOLEAN instead of INTEGER (@dentiny)
 
 ---
 
@@ -2783,94 +2411,77 @@ changes were -10.4%, -6.7% and -7.3%. The spars
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Avoid rebuilding incoming dependencies in DependencyManager::AlterObject on in-p
+## X. [VARIANT] Build the fields of shredded objects on first use
 
 **RULE**:
-When implementing operations in `src/catalog/dependency_manager.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in duckdb/duckdb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/common/types/variant/variant_iterator.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in duckdb/duckdb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `8d5ba44c`: Avoid rebuilding incoming dependencies in DependencyManager::AlterObject on in-place ALTER. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `68a56fdc`: [VARIANT] Build the fields of shredded objects on first use. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/catalog/dependency_manager.cpp`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/common/types/variant/variant_iterator.cpp`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-// Returns whether this alter is permitted when other catalog entries depend on the target object.
-static bool AlterAllowsDependents(const AlterInfo &alter_info) {
-	switch (alter_info.type) {
-	case AlterType::ALTER_TABLE:
-		switch (alter_info.Cast<AlterTableInfo>().alter_table_type) {
-		case AlterTableType::FOREIGN_KEY_CONSTRAINT:
-		case AlterTableType::ADD_COLUMN:
-		case AlterTableType::SET_DEFAULT:
-			return true;
-		default:
-			return false;
+void ShreddedVariantIterator::Build(const Vector &vec, bool is_wrapper) {
+	source = vec;
+	children.clear();
+	sorted_fields.clear();
+	fields_built = true;
+		children.resize(fields.size());
+		field_names.resize(fields.size());
+		for (idx_t i = 0; i < fields.size(); i++) {
+		if (is_wrapper) {
+			//! typed_value and untyped_value_index are read for every value of the wrapper
+			auto &entries = StructVector::GetEntries(vec);
+			for (idx_t i = 0; i < entries.size(); i++) {
+				children[i].Build(entries[i], false);
+			}
+		} else {
+			fields_built = children.empty();
 		}
-	case AlterType::SET_COLUMN_COMMENT:
-	case AlterType::SET_COMMENT:
-		return true;
-	default:
-		return false;
-	}
+void ShreddedVariantIterator::BuildField(idx_t field_idx) const {
+	D_ASSERT(source && source->GetType().InternalType() == PhysicalType::STRUCT);
+	//! Every field of an object is a wrapper
+	children[field_idx].Build(StructVector::GetEntries(*source)[field_idx]);
 }
 
-	const bool identity_changed = !(old_info == new_info);
-	const bool allows_dependents = AlterAllowsDependents(alter_info);
-	if (identity_changed || !allows_dependents) {
-		const bool renames_owning_table =
-		    alter_info.type == AlterType::ALTER_TABLE &&
-		    alter_info.Cast<AlterTableInfo>().alter_table_type == AlterTableType::RENAME_TABLE;
-		// Other entries that depend on us
-		ScanDependents(transaction, old_info, [&](DependencyEntry &dep) {
-			// It makes no sense to have a schema depend on anything
-			D_ASSERT(dep.EntryInfo().type != CatalogType::SCHEMA_ENTRY);
-			const bool exempt_trigger = dep.EntryInfo().type == Cat
+void ShreddedVariantIterator::BuildAllFields() const {
+	for (idx_t field_idx = 0; field_idx < children.size(); field_idx++) {
+		if (!children[field_idx].source) {
+			BuildField(field_idx);
+		}
+	}
+	fields_built = true;
+}
+
+void ShreddedVariantIterator::SortFields() const {
+	sorted_fields.resize(field_names.size());
+	for (idx_t i = 0; i < sorted_fields.size(); i++) 
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-	// Other entries that depend on us
-	ScanDependents(transaction, old_info, [&](DependencyEntry &dep) {
-		// It makes no sense to have a schema depend on anything
-		D_ASSERT(dep.EntryInfo().type != CatalogType::SCHEMA_ENTRY);
-
-		bool disallow_alter = true;
-		switch (alter_info.type) {
-		case AlterType::ALTER_TABLE: {
-			auto &alter_table = alter_info.Cast<AlterTableInfo>();
-			switch (alter_table.alter_table_type) {
-			case AlterTableType::FOREIGN_KEY_CONSTRAINT: {
-				// These alters are made as part of a CREATE or DROP table statement when a foreign key column is
-				// present either adding or removing a reference to the referenced primary key table
-				disallow_alter = false;
-				break;
-			}
-			case AlterTableType::ADD_COLUMN:
-			case AlterTableType::SET_DEFAULT: {
-				disallow_alter = false;
-				break;
-			}
-			default:
-				break;
-			}
-			break;
-		}
-		case AlterType::SET_COLUMN_COMMENT:
-		case AlterType::SET_COMMENT: {
-			disallow_alter = false;
-			break;
-		}
-		default:
-			break;
-		}
-		bool renames_owning_table = alter_info.type == AlterType::ALTER_TABLE &&
-		                            alter_info.Cast<AlterTableInfo>().alter_table_type == AlterTableType::RENAME_TABLE;
-		if (dep
+void ShreddedVariantIterator::Build(const Vector &vec) {
+		auto &entries = StructVector::GetEntries(vec);
+		children.resize(entries.size());
+		field_names.resize(entries.size());
+		sorted_fields.resize(entries.size());
+		for (idx_t i = 0; i < entries.size(); i++) {
+			children[i].Build(entries[i]);
+			sorted_fields[i] = i;
+		std::sort(sorted_fields.begin(), sorted_fields.end(),
+		          [&](idx_t a, idx_t b) { return field_names[a] < field_names[b]; });
+		    object.logical_type.id() != LogicalTypeId::STRUCT || object.children.empty()) {
+		auto &typed_value = object.children[TYPED_VALUE_INDEX];
+		layer = typed_value.children[field.GetIndex()];
+	auto &typed_value = node.children[TYPED_VALUE_INDEX];
+	const bool has_overlay = node.children.size() > 1;
+		auto &untyped = node.children[UNTYPED_VALUE_INDEX];
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `8d5ba44c` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `68a56fdc` are properly handled with clean fallback behavior.

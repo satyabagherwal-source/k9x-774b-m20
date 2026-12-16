@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-16T17:43:39.070Z",
-    "lastVerified": "2026-12-16T17:43:39.070Z",
+    "lastChecked": "2026-12-16T18:01:32.709Z",
+    "lastVerified": "2026-12-16T18:01:32.709Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -231,9 +231,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-16T16:54:03.610Z",
+    "lastChecked": "2026-12-16T18:01:20.736Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-16T16:54:03.610Z"
+    "lastVerified": "2026-12-16T18:01:20.736Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -1470,9 +1470,9 @@
   "go-kratos-kratos": {
     "name": "kratos",
     "officialUrl": "https://github.com/go-kratos/kratos",
-    "lastChecked": "2026-12-15T14:07:14.026Z",
+    "lastChecked": "2026-12-16T18:01:13.090Z",
     "revisionIdentifier": "56cfd65d",
-    "lastVerified": "2026-12-15T14:07:14.026Z"
+    "lastVerified": "2026-12-16T18:01:13.090Z"
   },
   "build-trust-ockam": {
     "name": "ockam",
@@ -1964,11 +1964,21 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "callstack-react-native-paper": {
-    "name": "react-native-paper",
+    "name": "callstack/react-native-paper",
     "officialUrl": "https://github.com/callstack/react-native-paper",
-    "lastChecked": "2026-12-13T12:09:04.099Z",
-    "revisionIdentifier": "c05552f2",
-    "lastVerified": "2026-12-13T12:09:04.099Z"
+    "sourceType": "github",
+    "technology": "TypeScript",
+    "lastChecked": "2026-12-16T18:01:18.183Z",
+    "lastVerified": "2026-12-16T18:01:18.183Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-callstack-react-native-paper",
+    "contentHash": "49b610e3ff0c43a9a2f88c4d05c385e5b70aecd61df7d6d79fe6939af61963c9",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 4,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "higress-group-higress": {
     "name": "higress",
@@ -2199,8 +2209,8 @@
     "officialUrl": "https://github.com/mitmproxy/mitmproxy",
     "sourceType": "github",
     "technology": "Python",
-    "lastChecked": "2026-12-16T08:32:32.007Z",
-    "lastVerified": "2026-12-16T08:32:32.007Z",
+    "lastChecked": "2026-12-16T18:01:15.557Z",
+    "lastVerified": "2026-12-16T18:01:15.557Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-mitmproxy-mitmproxy",
@@ -6769,14 +6779,14 @@
     "officialUrl": "https://github.com/duckdb/duckdb",
     "sourceType": "github",
     "technology": "C++",
-    "lastChecked": "2026-12-15T10:10:17.671Z",
-    "lastVerified": "2026-12-15T10:10:17.671Z",
+    "lastChecked": "2026-12-16T18:01:27.181Z",
+    "lastVerified": "2026-12-16T18:01:27.181Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-duckdb-duckdb",
-    "contentHash": "cbc9138832bfcb0c148b2dd8eca32e2df360ce8895c8b110106d90cf202a0c89",
+    "contentHash": "f5df0bddd25ca955c4fe6b294429c070ac436d99174662d6f278572eb9a8b41a",
     "promotedRulesCount": 1,
-    "recentFixesCount": 12,
+    "recentFixesCount": 8,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -12872,6 +12882,40 @@
     "promotedRulesCount": 1,
     "recentFixesCount": 23,
     "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-banyohavlusu23-qwen4-35b-a3b-fable-5-coding-distilled-gguf": {
+    "name": "banyohavlusu23/Qwen4-35B-A3B-Fable-5-Coding-Distilled-GGUF",
+    "officialUrl": "https://huggingface.co/banyohavlusu23/Qwen4-35B-A3B-Fable-5-Coding-Distilled-GGUF",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-16T18:01:05.529Z",
+    "lastVerified": "2026-12-16T18:01:05.529Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-banyohavlusu23-qwen4-35b-a3b-fable-5-coding-distilled-gguf",
+    "contentHash": "671b1ea3d7fd977a5d065d72da188dcec873f7ce4cfe3d8f8d1ccae31b1f5fc8",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-liconstudio-minimax-h3-vbvr": {
+    "name": "LiconStudio/Minimax-H3-VBVR",
+    "officialUrl": "https://huggingface.co/LiconStudio/Minimax-H3-VBVR",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-16T18:01:08.212Z",
+    "lastVerified": "2026-12-16T18:01:08.212Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-liconstudio-minimax-h3-vbvr",
+    "contentHash": "e2bf8d82c82b2fc7b680fa4df43d2e235ec7e8fd96f97641b8506a857c5b1c94",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
   }

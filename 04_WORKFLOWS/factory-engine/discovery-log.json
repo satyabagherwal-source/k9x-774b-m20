@@ -24298,5 +24298,17 @@
     "qualityScore": 1130,
     "verifiedOrg": false,
     "discoveredAt": "2026-12-16T17:39:28.367Z"
+  },
+  {
+    "name": "banyohavlusu23/Qwen4-35B-A3B-Fable-5-Coding-Distilled-GGUF",
+    "fullName": "banyohavlusu23/Qwen4-35B-A3B-Fable-5-Coding-Distilled-GGUF",
+    "url": "https://huggingface.co/banyohavlusu23/Qwen4-35B-A3B-Fable-5-Coding-Distilled-GGUF",
+    "type": "huggingface",
+    "domain": "huggingface-ai-models",
+    "description": "Verified Hugging Face Model: banyohavlusu23/Qwen4-35B-A3B-Fable-5-Coding-Distilled-GGUF (302 likes, 211777 downloads)",
+    "likes": 302,
+    "downloads": 211777,
+    "qualityScore": 5020,
+    "discoveredAt": "2026-12-16T17:58:51.618Z"
   }
 ]
