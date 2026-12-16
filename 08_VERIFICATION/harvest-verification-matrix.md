@@ -19315,3 +19315,6 @@
 | `CYCLE-20261216-I6ZQ` | `2026-12-16T05:17:21.254Z` | `Comfy-Org/MOSS-Image` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-comfy-org-moss-image-learnings.md` | Yes (`a48b221c...`) |
 | `CYCLE-20261216-IC6B` | `2026-12-16T05:17:27.971Z` | `jithin-sabu/purge-app` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14319` | Yes (`c9d5b3c7...`) |
 | `CYCLE-2026-12-16-PROJ-EVOLVE` | `2026-12-16T05:18:00.971Z` | `jithin-sabu-purge-app` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-L-A5DBB6B6` [Domain L] | Yes (`62d80bbf...`) |
+| `CYCLE-20261216-09HW` | `2026-12-16T05:31:24.308Z` | `Comfy-Org/Z-Image-Turbo` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-comfy-org-z_image_turbo-learnings.md` | Yes (`e74695e3...`) |
+| `CYCLE-20261216-0G37` | `2026-12-16T05:31:32.851Z` | `chocoford/ExcalidrawZ` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14320` | Yes (`564af25a...`) |
+| `CYCLE-20261216-0IQB` | `2026-12-16T05:31:36.275Z` | `DNSControl/dnscontrol` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14321` | Yes (`bf9975b5...`) |

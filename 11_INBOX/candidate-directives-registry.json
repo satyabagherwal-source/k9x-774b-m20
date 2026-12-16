@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-16T05:18:03.035Z",
+  "last_updated": "2026-12-16T05:31:45.099Z",
   "directives": [
     {
       "id": "CD-001",
@@ -154870,6 +154870,46 @@
       "source_repo": "zoontek-react-native-permissions",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-5CF10D-docs-fix-typos-in-readme.md",
+      "staged_date": "2026-12-16"
+    },
+    {
+      "id": "CD-0NQF",
+      "directive_title": "BYOK Base URL field crashing or resetting the editor on iPad",
+      "source_repo": "chocoford-excalidrawz-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-0NQF-byok-base-url-field-crashing-or-resetting-the-editor-on-ipad.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-16",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-0PJF",
+      "directive_title": "p/POWERDNS): fix broken PowerDNS setup in init command",
+      "source_repo": "dnscontrol-dnscontrol-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-0PJF-p-powerdns-fix-broken-powerdns-setup-in-init-command.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-16",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-BFA1F3",
+      "directive_title": "BYOK Base URL field crashing or resetting the editor on iPad",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "chocoford-excalidrawz",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-BFA1F3-byok-base-url-field-crashing-or-resettin.md",
+      "staged_date": "2026-12-16"
+    },
+    {
+      "id": "CD-REV-5D736E",
+      "directive_title": "p/POWERDNS): fix broken PowerDNS setup in init command",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "dnscontrol-dnscontrol",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-5D736E-p-powerdns-fix-broken-powerdns-setup-in-.md",
       "staged_date": "2026-12-16"
     }
   ]

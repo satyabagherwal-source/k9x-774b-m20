@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-16T05:17:27.984Z",
-  "total_cycles_completed": 18183,
-  "total_learnings_persisted": 18183,
-  "total_rules_promoted": 15500,
+  "last_updated": "2026-12-16T05:31:36.288Z",
+  "total_cycles_completed": 18186,
+  "total_learnings_persisted": 18186,
+  "total_rules_promoted": 15502,
   "history": [
-    {
-      "timestamp": "2026-12-15T09:56:29.228Z",
-      "repository": "zama-ai/tfhe-rs",
-      "learningId": "learn-github-zama-ai-tfhe-rs",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-15T09:56:33.460Z",
-      "repository": "kubernetes-sigs/aws-load-balancer-controller",
-      "learningId": "learn-github-kubernetes-sigs-aws-load-balancer-controller",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-15T10:10:19.517Z",
-      "repository": "duckdb/duckdb",
-      "learningId": "learn-github-duckdb-duckdb",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-15T10:13:36.157Z",
       "repository": "webrecorder/pywb",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-16T05:17:27.984Z",
       "repository": "jithin-sabu/purge-app",
       "learningId": "learn-github-jithin-sabu-purge-app",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-16T05:31:24.322Z",
+      "repository": "Comfy-Org/Z-Image-Turbo",
+      "learningId": "learn-huggingface-comfy-org-z_image_turbo",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-16T05:31:32.865Z",
+      "repository": "chocoford/ExcalidrawZ",
+      "learningId": "learn-github-chocoford-excalidrawz",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-16T05:31:36.288Z",
+      "repository": "DNSControl/dnscontrol",
+      "learningId": "learn-github-dnscontrol-dnscontrol",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-16T05:17:27.987Z",
+  "last_updated": "2026-12-16T05:31:36.293Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -8241,14 +8241,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-dnscontrol-dnscontrol",
-      "content_hash": "954837634d87f55387e4ec5d7d2889b47932ecf3032972034f82ee7c3cdb73f3",
-      "verified_at": "2026-12-14T01:10:56.180Z",
+      "content_hash": "bf9975b57b7a721f177e2ef6c8ff0edbe6f0a0a58e64131fe08265cd4bef034d",
+      "verified_at": "2026-12-16T05:31:36.292Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-14T01:10:56.180Z"
+      "last_updated": "2026-12-16T05:31:36.292Z"
     },
     "ydb-platform/ydb": {
       "repository": "ydb-platform/ydb",
@@ -15845,15 +15845,15 @@
       "pipeline_mode": "CLOUD_HARVEST",
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
-      "learning_id": "learn-huggingface-comfy-org-z-image-turbo",
-      "content_hash": "aec86df6248a41c9daff004dda016c3134d71bd6df6f283b6d19be082213c339",
-      "verified_at": "2026-12-08T05:45:29.363Z",
+      "learning_id": "learn-huggingface-comfy-org-z_image_turbo",
+      "content_hash": "e74695e3071b1dd29c34985274f5cb2e701790c08ae2889552a3f95acf944ab8",
+      "verified_at": "2026-12-16T05:31:24.326Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T05:45:29.363Z"
+      "last_updated": "2026-12-16T05:31:24.326Z"
     },
     "unsloth/flint-GGUF": {
       "repository": "unsloth/flint-GGUF",
@@ -19056,14 +19056,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-chocoford-excalidrawz",
-      "content_hash": "c2dbe075ece15becb4c6bd2eb64624ca84b289b77e846d24cb34f61530eb9d63",
-      "verified_at": "2026-12-06T05:24:23.498Z",
+      "content_hash": "564af25aa84bed85a91cfdd5c435c575aac49842359a506a2cdc92fc0f791e9c",
+      "verified_at": "2026-12-16T05:31:32.868Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-06T05:24:23.498Z"
+      "last_updated": "2026-12-16T05:31:32.868Z"
     },
     "searchsolved/search-solved-public-seo": {
       "repository": "searchsolved/search-solved-public-seo",

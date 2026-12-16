@@ -2,16 +2,16 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-16T04:53:58.540Z",
+  "updated_at": "2026-12-16T05:31:44.537Z",
   "stats": {
-    "total_discovered": 19119,
-    "approved_pending_harvest": 18180,
+    "total_discovered": 19122,
+    "approved_pending_harvest": 18183,
     "harvested_count": 0,
     "rejected_count": 939,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 18139,
+      "COMMUNITY_AND_EXPERT": 18141,
       "OFFICIAL_DOCUMENTATION": 559,
-      "STANDARDS_AND_SPECIFICATIONS": 237,
+      "STANDARDS_AND_SPECIFICATIONS": 238,
       "ENGINEERING_BLOGS": 11,
       "SECURITY_ADVISORIES": 153,
       "LEGAL_AND_REGULATORY": 3,
@@ -414075,6 +414075,72 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/sceneview-sceneview-learnings.md",
         "fileName": "sceneview-sceneview-learnings.md"
+      }
+    },
+    "SRC-53AEE2CA762B": {
+      "id": "SRC-53AEE2CA762B",
+      "url": "https://api.example.com/v1",
+      "title": "https://api.example.com/v1",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-16T05:31:42.195Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/chocoford-excalidrawz-learnings.md",
+        "fileName": "chocoford-excalidrawz-learnings.md"
+      }
+    },
+    "SRC-7C3A1CC04237": {
+      "id": "SRC-7C3A1CC04237",
+      "url": "https://github.com/PowerDNS/pdns/issues/10558",
+      "title": "https://github.com/PowerDNS/pdns/issues/10558",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-16T05:31:44.103Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/dnscontrol-dnscontrol-learnings.md",
+        "fileName": "dnscontrol-dnscontrol-learnings.md"
+      }
+    },
+    "SRC-A6BB0159D483": {
+      "id": "SRC-A6BB0159D483",
+      "url": "https://www.rfc-editor.org/rfc/rfc7489",
+      "title": "IETF RFC 7489",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "STANDARDS_AND_SPECIFICATIONS",
+      "authorityTier": "CANONICAL_STANDARD",
+      "trustScore": 0.98,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-16T05:31:44.537Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/dnscontrol-dnscontrol-learnings.md",
+        "fileName": "dnscontrol-dnscontrol-learnings.md"
       }
     }
   }

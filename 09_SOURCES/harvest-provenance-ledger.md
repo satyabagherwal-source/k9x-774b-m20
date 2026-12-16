@@ -19348,3 +19348,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-comfy-org-moss-image` | `https://huggingface.co/Comfy-Org/MOSS-Image` | `hf-comfy-o` | Multi-dimensional audit evidence | 2026-12-16T05:17:21.259Z |
 | `learn-github-jithin-sabu-purge-app` | `https://github.com/jithin-sabu/purge-app` | `546fe217` | Multi-dimensional audit evidence | 2026-12-16T05:17:27.977Z |
 | `learn-dom-l-a5dbb6b6` | `project://jithin-sabu-purge-app` | `546fe217` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/jithin-sabu-purge-app-learnings.md` | 2026-12-16T05:18:00.971Z |
+| `learn-huggingface-comfy-org-z_image_turbo` | `https://huggingface.co/Comfy-Org/z_image_turbo` | `hf-comfy-o` | Multi-dimensional audit evidence | 2026-12-16T05:31:24.314Z |
+| `learn-github-chocoford-excalidrawz` | `https://github.com/chocoford/ExcalidrawZ` | `c03460b1` | Multi-dimensional audit evidence | 2026-12-16T05:31:32.857Z |
+| `learn-github-dnscontrol-dnscontrol` | `https://github.com/DNSControl/dnscontrol` | `45083798` | Multi-dimensional audit evidence | 2026-12-16T05:31:36.280Z |

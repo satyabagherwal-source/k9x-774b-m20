@@ -5413,10 +5413,10 @@
     "repository": "DNSControl/dnscontrol",
     "platform": "github",
     "sourceUrl": "https://github.com/DNSControl/dnscontrol",
-    "sourceVersion": "405b2385",
+    "sourceVersion": "45083798",
     "license": "MIT",
-    "contentHash": "954837634d87f55387e4ec5d7d2889b47932ecf3032972034f82ee7c3cdb73f3",
-    "lastHarvestedAt": "2026-12-14T01:10:56.172Z",
+    "contentHash": "bf9975b57b7a721f177e2ef6c8ff0edbe6f0a0a58e64131fe08265cd4bef034d",
+    "lastHarvestedAt": "2026-12-16T05:31:36.280Z",
     "learningId": "learn-github-dnscontrol-dnscontrol"
   },
   "ydb-platform-ydb": {
@@ -7005,8 +7005,8 @@
     "sourceUrl": "https://huggingface.co/Comfy-Org/z_image_turbo",
     "sourceVersion": "hf-comfy-org-z_image_turbo",
     "license": "Open-Source",
-    "contentHash": "5e9637691ebb9356a9165aaef01232f666928d7f01bf118d942653519be0cc42",
-    "lastHarvestedAt": "2026-12-08T02:58:58.772Z",
+    "contentHash": "e74695e3071b1dd29c34985274f5cb2e701790c08ae2889552a3f95acf944ab8",
+    "lastHarvestedAt": "2026-12-16T05:31:24.314Z",
     "learningId": "learn-huggingface-comfy-org-z_image_turbo"
   },
   "jhspetersson-fselect": {
@@ -12643,10 +12643,10 @@
     "repository": "chocoford/ExcalidrawZ",
     "platform": "github",
     "sourceUrl": "https://github.com/chocoford/ExcalidrawZ",
-    "sourceVersion": "a607301b",
+    "sourceVersion": "c03460b1",
     "license": "MIT",
-    "contentHash": "c2dbe075ece15becb4c6bd2eb64624ca84b289b77e846d24cb34f61530eb9d63",
-    "lastHarvestedAt": "2026-12-06T05:24:23.452Z",
+    "contentHash": "564af25aa84bed85a91cfdd5c435c575aac49842359a506a2cdc92fc0f791e9c",
+    "lastHarvestedAt": "2026-12-16T05:31:32.857Z",
     "learningId": "learn-github-chocoford-excalidrawz"
   },
   "searchsolved-search-solved-public-seo": {

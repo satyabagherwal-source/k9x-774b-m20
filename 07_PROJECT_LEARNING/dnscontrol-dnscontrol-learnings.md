@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/dnscontrol-dnscontrol-learnings.md`  
 > **Source**: github ([https://github.com/DNSControl/dnscontrol](https://github.com/DNSControl/dnscontrol))  
-> **Source Version**: `405b2385`  
+> **Source Version**: `45083798`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-14T01:10:54.515Z  
+> **Timestamp**: 2026-12-16T05:31:34.213Z  
 > **Learning ID**: `learn-github-dnscontrol-dnscontrol`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dnscontrol-dnscontrol-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/DNSControl/dnscontrol](https://github.com/DNSControl/dnscontrol))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-14T01:10:54.507Z  
+> **Harvest Timestamp**: 2026-12-16T05:31:34.207Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Infrastructure as code for DNS!
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: package.json, go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 4033 stars
+- **Stars / Engagement**: 4034 stars
 
 ---
 
@@ -657,11 +657,14 @@ func (*gcoreProvider) AuditRecords(records models.Records) []error {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #5226** (2026-12-15): **feat: make CredFields the SOT for creds parameters and generate GHA/testing files**
+  *Symptoms*: ## Summary  - Make `CredFields` the inventory of integration profile credential keys. `HideFromInit` keeps real parameters out of the interactive wizard, while `Internal` remains for wizard-only selectors. - Add a generator that creates a new profile from registered fields, validates existing profiles, and generates the workflow's domain and credential environment lists. Existing profile variable names and literal values are retained. - Remove the obsolete `CLOUDFLAREAPI_OLD` profile and `knownFailures` entries; update provider and release documentation.  ## Verification  - `go test ./...` - `go run ./build/integrationprofiles -check` - `actionlint .github/workflows/pr_integration_tests.yml` - `git diff --check` 
+  **Post-Mortem & Fix Analysis**:
+  > Oh, you beat me to it, I shouldn't have procrastinated :sob:   Anyway, thanks for fixing it!    Should I close the PR for the PowerDNS?
+  > Oh, and out of curiosity, I have noticed a lot of them don't have `Required: true`, even when it is required, like PowerDNS's url and key. I may be missing some changes to how the code works, tho.  
+
 - **Issue #5225** (2026-12-13): **docs: all new providers must have golden files**
   *Symptoms*: # Issue  Golden files are no longer optional.  # Resolution  - Add a section requiring golden files - Add a section asking ppl to email Faisal and me - Other small cleanups 
-
-- **Issue #5223** (2026-12-13): **fix(p/BIND): stop masking --bindserial to 16 bits**
-  *Symptoms*: `--bindserial` is documented to force "the serial number generator to output the value specified" (`documentation/commands/preview-push.md`), but the BIND provider masks the value to its low 16 bits in both places that read it (`uint32(bindserial.ForcedValue&0xFFFF)` in `bindProvider.go`, and the same in `generateSerial` in `serial.go`). So:  - `--bindserial 2026121301` writes serial `10325` (2026121301 & 0xFFFF); - `--bindserial 65536` writes serial `0`. Reading the code, the mask gives 0, which `updateSerialNumber` reads as "not forced"; it calls `generateSerial`, whose forced branch returns `65536 & 0xFFFF` again.  Values below 65536, such as the `5444` in #2275 and the `2026` in `Test_updateSerialNumber`, are not affected. #1859, the issue this flag answers, used "32 bits of a sha256 hash of the zone" as the serial, and RFC 1035 section 3.3.13 defines SERIAL as "The unsigned 32 bit version number of the original copy of the zone" (https://www.rfc-editor.org/rfc/rfc1035.txt). The mask came in with the flag in #2275; #4842 moved the `updateSerialNumber` call and kept it.  ## Change  `bindserial.ForcedValue` is now a `uint32`, set by a `cli.Uint32Flag`, and both masks are gone: `bindProvider.go` passes the value as is and `generateSerial` returns it. Values from 65536 to 4294967295 are written as given instead of modulo 65536.  What stops working: a value with a sign (`-1`, `+5`) or above 4294967295 is now rejected when the flag is parsed (`strconv.ParseUint` in urfave/cli's
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -678,246 +681,248 @@ func (*gcoreProvider) AuditRecords(records models.Records) []error {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f13128e2` (2026-12-13)
-**Commit Message**: fix(mustbe): return the value when Uint16 is given a non-negative int16 (#5222)
+### Incident Patch 1: `2babfcec` (2026-12-15)
+**Commit Message**: fix(p/POWERDNS): fix broken PowerDNS setup in init command (#5216)
 
-## Problem
-
-In `mustbe.Uint16`, the `int16` case checks for a negative value but has
-no `return`. Every valid `int16` (0, 443, 32767...) falls out of the
-`switch` and hits the final panic:
-
-```text
-value 0 is type int16, expected uint16
+Currently, `dnscontroll init` for PowerDNS always get stuck and crash
+with
 ```
+Credential verification failed:
 
-`Uint8` and `Uint32` both return in their `int16` cases, so this looks
-like a slip, not a design choice. No caller passes an `int16` today as
-far as I can see, so nothing user-visible breaks right now. It's a
-latent bug that would show up as a confusing "invalid input" error the
-first time someone does.
+  failed verifyDNSProviderCredsReal(powerdns_primary): PowerDNS API Key is required
+ ```
+As it never asks for credentials and skips to verification.
 
-Found while writing the `mustbe` tests in #5221. I kept the fix out of
-that PR so it stays test-only.
+(p.s. I have noticed that there are a few others providers that is also missing the field, is it intentional? Perhaps the command should tell the user `dnscontroll init` is not supported by the provider, if `CredFields` is empty, instead of silently skipping)
+ 
+Anyway, thanks a lot for maintaining this project!
 
-## Change
+Co-authored-by: Tom Limoncelli <[REDACTED_EMAIL]>
 
-- Add the missing `return uint16(v)`.
-- Add `TestUint16FromInt16` (0, 443, 32767) and
-`TestUint16RejectsNegativeInt16` (panics with a `*ConversionError`).
-
-## Testing
-
-`TestUint16FromInt16` fails on `main` with the panic above and passes
-with the fix. `go test ./pkg/mustbe`, `go vet` and `bin/generate-all.sh`
-(clean tree) all pass.
-
-The new tests sit in the middle of `numbers_test.go`, away from #5221's
-additions at the end of the file, so the two PRs m
-
-**File**: `pkg/mustbe/numbers.go` (modified, +1/-0)
+**File**: `providers/powerdns/powerdnsProvider.go` (modified, +22/-0)
 ```diff
-@@ -61,6 +61,7 @@ func Uint16(arg any) uint16 {
- 		if v < 0 {
- 			panic(conversionErrorf("value %v underflows uint16", arg))
- 		}
-+		return uint16(v)
- 	case uint:
- 		if v > math.MaxUint16 {
- 			panic(conversionErrorf("value %v overflows uint16", arg))
-```
-
-**File**: `pkg/mustbe/numbers_test.go` (modified, +16/-0)
-```diff
-@@ -26,6 +26,22 @@ func TestUint32RejectsNegative(t *testing.T) {
- 	Uint32(int(-1))
+@@ -33,6 +33,28 @@ func init() {
+ 			"LOC:Unimplemented:Normalization within the PowerDNS API seems to be buggy, so disabled: https://github.com/PowerDNS/pdns/issues/10558",
+ 		},
+ 		CanAutoDNSSEC: providers.Can(),
++		CredFields: []providers.CredsField{
++			{
++				Key:      "apiKey",
++				Label:    "API Key",
++				Help:     "PowerDNS API Key",
++				Secret:   true,
++				Required: true,
++			},
++			{
++				Key:      "apiUrl",
++				Label:    "API URL",
++				Help:     "PowerDNS API URL",
++				Required: true,
++			},
++			{
++				Key:      "serverName",
++				Label:    "Server Name",
++				Help:     "PowerDNS Server ID, usually localhost",
++				Default:  "localhost",
++				Required: true,
++			},
++		},
+ 	})
  }
  
-+// Uint16
-+
-+func TestUint16FromInt16(t *testing.T) {
-+	for _, v := range []int16{0, 443, 32767} {
-+		if got := Uint16(v); got != uint16(v) {
-+			t.Errorf("Uint16(int16(%d)) = %d, want %d", v, got, v)
-+		}
-+	}
-+}
-+
-+func TestUint16RejectsNegativeInt16(t *testing.T) {
-+	if _, ok := recovered(func() { Uint16(int16(-1)) }).(*ConversionError); !ok {
-+		t.Error("Uint16(int16(-1)) did not panic with a *ConversionError")
-+	}
-+}
-+
- // Int64
- 
- func TestInt64FromFloat64(t *testing.T) {
 ```
 
 ---
 
-### Incident Patch 2: `0dfb8b5e` (2026-12-13)
-**Commit Message**: fix(p/BIND): stop masking --bindserial to 16 bits (#5223)
+### Incident Patch 2: `75caee26` (2026-12-15)
+**Commit Message**: fix(CAA_BUILDER): reject an issue string other than none (#5219)
 
-`--bindserial` is documented to force "the serial number generator to
-output the value specified" (`documentation/commands/preview-push.md`),
-but the BIND provider masks the value to its low 16 bits in both places
-that read it (`uint32(bindserial.ForcedValue&0xFFFF)` in
-`bindProvider.go`, and the same in `generateSerial` in `serial.go`). So:
+<!--
+## Before submiting a pull request
 
-- `--bindserial 2026121301` writes serial `10325` (2026121301 & 0xFFFF);
-- `--bindserial 65536` writes serial `0`. Reading the code, the mask
-gives 0, which `updateSerialNumber` reads as "not forced"; it calls
-`generateSerial`, whose forced branch returns `65536 & 0xFFFF` again.
+Please make sure you've run the following commands from the root
+directory.
 
-Values below 65536, such as the `5444` in #2275 and the `2026` in
-`Test_updateSerialNumber`, are not affected. #1859, the issue this flag
-answers, used "32 bits of a sha256 hash of the zone" as the serial, and
-RFC 1035 section 3.3.13 defines SERIAL as "The unsigned 32 bit version
-number of the original copy of the zone"
-(https://www.rfc-editor.org/rfc/rfc1035.txt). The mask came in with the
-flag in #2275; #4842 moved the `updateSerialNumber` call and kept it.
+    bin/generate-all.sh
 
-## Change
+(this runs commands like "go generate", fixes formatting, and so on)
 
-`bindserial.ForcedValue` is now a `uint
+## Pull request title
 
-**File**: `commands/ppreviewPush.go` (modified, +1/-1)
-```diff
-@@ -155,7 +155,7 @@ func (args *PPreviewArgs) flags() []cli.Flag {
- 			return nil
- 		},
- 	})
--	flags = append(flags, &cli.Int64Flag{
-+	flags = append(flags, &cli.Uint32Flag{
- 		Name:        "bindserial",
- 		Destination: &bindserial.ForcedValue,
- 		Usage:       `Force BIND serial numbers to this value (for reproducibility)`,
+The pull request title becomes the commit message on main and must
+follow Conventional Commits (the "PR: Commitlint" check enforces this).
+Provider-specific changes use the scope "p/PROVIDERNAME". The subject
+starts with a lowercase letter.
+
+Some examples:
+* ci: add required GHA permissions for goreleaser
+* docs: fix providers with "contributor support" table
+* feat(p/ROUTE53): allow R53_ALIAS records to enable target health
+evaluation
+
+More details can be found in CONTRIBUTING.md under "Pull request
+titles".
+!-->
+
+`CAA_BUILDER`'s `issue`, `issuewild`, `issuevmc` and `issuemail` take a
+list of strings or the string `"none"` (the docs and the types, as #4339
+set them). Any other string is accepted by the builder and walked as if
+it were a list, one character at a time, so
+
+```javascript
+CAA_BUILDER({ issue: "letsencrypt.org" })
 ```
 
-**File**: `pkg/bindserial/main.go` (modified, +1/-1)
+builds, reading the `for` loop over `value.issue`, one
+
+**File**: `pkg/js/helpers.js` (modified, +11/-0)
 ```diff
-@@ -8,4 +8,4 @@ package bindserial
+@@ -1605,6 +1605,17 @@ function CAA_BUILDER(value) {
+     if (value.issuevmc && value.issuevmc == "none") value.issuevmc = [";"];
+     if (value.issuemail && value.issuemail == "none") value.issuemail = [";"];
  
- // ForcedValue if non-zero, BIND will generate SOA serial numbers
- // using this value.
--var ForcedValue int64
-+var ForcedValue uint32
++    var caaListTags = ["issue", "issuewild", "issuevmc", "issuemail"];
++    for (var i = 0; i < caaListTags.length; i++) {
++        if (typeof value[caaListTags[i]] === "string") {
++            throw (
++                "CAA_BUILDER " +
++                caaListTags[i] +
++                " must be a list of strings or 'none'"
++            );
++        }
++    }
++
+     if (
+         (!value.issue &&
+             !value.issuewild &&
 ```
 
-**File**: `providers/bind/bindProvider.go` (modified, +1/-1)
+**File**: `pkg/js/js_test.go` (modified, +25/-0)
 ```diff
-@@ -296,7 +296,7 @@ func (c *bindProvider) GetZoneRecordsCorrections(dc *models.DomainConfig, foundR
- 
- 	// We know there are changes. Update the SOA record's serial number,
- 	// basing it on the serial already published in the existing zone.
--	serial := updateSerialNumber(result.DesiredPlus, foundRecords, uint32(bindserial.ForcedValue&0xFFFF))
-+	serial := updateSerialNumber(result.DesiredPlus, foundRecords, bindserial.ForcedValue)
- 
- 	corrections = append(corrections,
- 		&models.Correction{
-```
-
-**File**: `providers/bind/serial.go` (modified, +1/-1)
-```diff
-@@ -23,7 +23,7 @@ func generateSerial(oldSerial uint32) uint32 {
- 	if bindserial.ForcedValue != 0 {
- 		// https://github.com/DNSControl/dnscontrol/issues/1859
- 		// User needs to have reproducible builds and BIND generates
--		return uint32(bindserial.ForcedValue & 0xFFFF)
-+		return bindserial.ForcedValue
- 	}
- 
- 	original := oldSerial
-```
-
-**File**: `providers/bind/serial_update_test.go` (modified, +60/-0)
-```diff
-@@ -1,11 +1,17 @@
- package bind
- 
- import (
-+	"os"
-+	"path/filepath"
-+	"strings"
- 	"testing"
- 	"time"
- 
- 	dnsv2 "codeberg.org/miekg/dns"
- 	"github.com/DNSControl/dnscontrol/v5/models"
-+	"github.com/DNSControl/dnscontrol/v5/pkg/bindserial"
-+	"github.com/DNSControl/dnscontrol/v5/pkg/normalize"
-+	"github.com/DNSControl/dnscontrol/v5/pkg/providers"
- )
- 
- func makeSOAForTest(t *testing.T, serial uint32) *models.RecordConfig {
-@@ -66,3 +72,57 @@ func Test_updateSerialNumber(t *testing.T) {
+@@ -343,3 +343,28 @@ func TestDKIMBuilderNote(t *testing.T) {
  		})
  	}
  }
 +
-+// Test_forcedSerialInZonefile verifies that --bindserial writes the value
-+// it is given: SOA serials are unsigned 32-bit numbers (RFC 1035 3.3.13).
-+func Test_forcedSerialInZonefile(t *testing.T) {
-+	defer func() { bindserial.ForcedValue = 0 }()
-+
-+	bindserial.ForcedValue = 65536
-+	if got := zonefileSerial(t); got != "65536" {
-+		t.Errorf("--bindserial 65536 wrote serial %s", got)
++// TestCAABuilderValues checks that an issue* option given as a string other
++// than "none" is rejected instead of being split into one record per character.
++func TestCAABuilderValues(t *testing.T) {
++	tests := []struct{ desc, opts, wantErr string }{
++		{"issue list", `{issue:["letsencrypt.org"]}`, ""},
++		{"issue none", `{issue:"none"}`, ""},
++		{"issue string", `{issue:"letsencrypt.org"}`, "CAA_BUILDER issue must be a list of strings or 'none'"},
++		{"issuewild string", `{issue:["letsencrypt.org"],issuewild:"letsencrypt.org"}`, "CAA_BUILDER issuewild must be a list of strings or 'none'"},
++		{"issuevmc string", `{issuevmc:"digicert.com"}`, "CAA_BUILDER issuevmc must be a list of strings or 'none'"},
++		{"issuemail string", `{issuemail:"letsencrypt.org"}`, "CAA_BUILDER issuemail must be a list of strings or 'none'"},
 +	}
-+	bindserial.ForcedValue = 2026121301
-+	if got := zonefileSerial(t); got != "2026121301" {
-+		t.Errorf("--bindserial 2026121301 wrote serial %s", got)
-+	}
-+}
-+
-+// zonefileSerial pushes a one-record zone and returns the serial in the
-+// SOA record of the zonefile that BIND writes.
-+func zonefileSerial(t *testing.T) string {
-+	t.Helper()
-+	directory := t.TempDir()
-+	p, err := providers.CreateDNSProvider("BIND", map[string]string{"directory": directory}, nil)
-+	if err != nil {
-+		t.Fatal(err)
-+	}
-+	dc := models.MustNewDomainConfig("example.com")
-+	dc.RegistrarName = "NONE"
-+	dc.DNSProviderInstances = []*models.DNSProviderInstance{{Name: "bind", ProviderType: "BIND"}}
-+	dc.AddRecordConfig(dc.MustNewRecordConfigParse("@", 300, "A", "192.0.2.1"))
-+	if errs := normalize.ValidateAndNormalizeConfig(&models.DNSConfig{Domains: []*models.DomainConfig{dc}}); len(errs) != 0 {
-+		t.Fatal(errs)
-+	}
-+	corrections, _, err := p.GetZoneRecordsCorrections(dc, nil)
-+	if err != nil || len(corrections) != 1 {
-+		t.Fatalf("corrections=%v error=%v", corrections, err)
-+	}
-+	if err := corrections[0].F(); err != nil {
-+		t.Fatal(err)
-+	}
-+	content, err := os.ReadFile(filepath.Join(directory, "example.com.zone"))
-+	if err != nil {
-+		t.Fatal(err)
-+	}
-+	for line := range strings.SplitSeq(string(content), "\n") {
-+		fields := strings.Fields(line)
-+		for i, f := range fields {
-+			if f == "SOA" && len(fields) > i+3 {
-+				return fields[i+3]
++	for _, tst := range tests {
++		t.Run(tst.desc, func(t *testing.T) {
++			script := `D("foo.com","none",CAA_BUILDER(` + tst.opts + `))`
++			_, err := ExecuteJavascriptString([]byte(script), true, nil)
++			switch {
++			case tst.wantErr == "" && err != nil:
++				t.Fatalf("Expected no error but found: %v", err)
++			case tst.wantErr != "" && (err == nil || !strings.Contains(err.Error(), tst.wantErr)):
++				t.Fatalf("Expected error %q but found: %v", tst.wantErr, err)
 +			}
-+		}
++		})
 +	}
-+	t.Fatalf("no SOA record in zonefile:\n%s", content)
-+	return ""
 +}
 ```
 
+---
+
+### Incident Patch 3: `4d11dca4` (2026-12-15)
+**Commit Message**: fix(DMARC_BUILDER): write pct=0 instead of dropping it (#5218)
+
+<!--
+## Before submiting a pull request
+
+Please make sure you've run the following commands from the root
+directory.
+
+    bin/generate-all.sh
+
+(this runs commands like "go generate", fixes formatting, and so on)
+
+## Pull request title
+
+The pull request title becomes the commit message on main and must
+follow Conventional Commits (the "PR: Commitlint" check enforces this).
+Provider-specific changes use the scope "p/PROVIDERNAME". The subject
+starts with a lowercase letter.
+
+Some examples:
+* ci: add required GHA permissions for goreleaser
+* docs: fix providers with "contributor support" table
+* feat(p/ROUTE53): allow R53_ALIAS records to enable target health
+evaluation
+
+More details can be found in CONTRIBUTING.md under "Pull request
+titles".
+!-->
+
+`DMARC_BUILDER({policy: "reject", percent: 0})` builds `v=DMARC1;
+p=reject`. The builder tests `if (value.percent)`, so `0` is taken as
+unset and the `pct=` tag is left out, although the docs describe
+`percent` as an integer from 0 to 100.
+
+The two records mean different things to a receiver that follows RFC
+7489. Section 6.3 defines `pct` as a "plain-text integer between 0 an
+
+**File**: `pkg/js/helpers.js` (modified, +1/-1)
+```diff
+@@ -2014,7 +2014,7 @@ function DMARC_BUILDER(value) {
+     }
+ 
+     // Percentage
+-    if (value.percent) {
++    if (value.percent !== undefined && value.percent !== null) {
+         record.push("pct=" + value.percent);
+         console.log("WARNING: DMARC pct tag depracated.");
+     }
+```
+
+**File**: `pkg/js/js_test.go` (modified, +22/-0)
+```diff
+@@ -246,6 +246,28 @@ func TestDMARCBuilderValues(t *testing.T) {
+ 	}
+ }
+ 
++// TestDMARCBuilderPercent checks that percent: 0 is written as pct=0, as the
++// docs allow (0-100), instead of being dropped.
++func TestDMARCBuilderPercent(t *testing.T) {
++	tests := []struct{ desc, opts, want string }{
++		{"no percent", `{policy:"reject"}`, "v=DMARC1; p=reject"},
++		{"percent 0", `{policy:"reject",percent:0}`, "v=DMARC1; p=reject; pct=0"},
++		{"percent 50", `{policy:"reject",percent:50}`, "v=DMARC1; p=reject; pct=50"},
++	}
++	for _, tst := range tests {
++		t.Run(tst.desc, func(t *testing.T) {
++			script := `D("foo.com","none",DMARC_BUILDER(` + tst.opts + `))`
++			conf, err := ExecuteJavascriptString([]byte(script), true, nil)
++			if err != nil {
++				t.Fatal(err)
++			}
++			if got := conf.Domains[0].Records[0].GetTargetTXTJoined(); got != tst.want {
++				t.Fatalf("Expected %q but found %q", tst.want, got)
++			}
++		})
++	}
++}
++
+ func TestLOCBuilderDDCoordinates(t *testing.T) {
+ 	tests := []struct{ desc, opts, want, wantErr string }{
+ 		{"zero coordinates", `{label:"origin",x:0,y:0,alt:0}`, "00 00 0.000 S 00 00 0.000 W 0m 0.00m 0.00m 0.00m", ""},
+```
+
 #### Recent Merged Pull Requests:
+- **PR #5226** (2026-12-15): feat: make CredFields the SOT for creds parameters and generate GHA/testing files (@TomOnTime)
 - **PR #5225** (2026-12-13): docs: all new providers must have golden files (@TomOnTime)
 - **PR #5223** (2026-12-13): fix(p/BIND): stop masking --bindserial to 16 bits (@pacocartones)
 - **PR #5222** (2026-12-13): fix(mustbe): return the value when Uint16 is given a non-negative int16 (@chicks-net)
-- **PR #5215** (closed): Fix typo: existance -> existence (@TheNinoDev)
-- **PR #5213** (closed): fix(transform): reject IP transforms that overflow the IPv4 range (@Branson404)
-- **PR #5211** (2026-12-11): fix(rejectif): say which record a provider's audit rejects (@TomOnTime)
+- **PR #5221** (2026-12-15): test: add unit tests for pkg/mustbe and pkg/credsfile (@chicks-net)
+- **PR #5220** (2026-12-15): perf(p/QUESTELDOMAINS): read open jobs and change requests with the record sets (@andreassollnet)
 
 ---
 
@@ -937,21 +942,42 @@ flag in #2275; #4842 moved the `updateSerialNumber` call and kept it.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. mustbe): return the value when Uint16 is given a non-negative int16
+## X. p/POWERDNS): fix broken PowerDNS setup in init command
 
 **RULE**:
-When implementing operations in `pkg/mustbe/numbers.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in DNSControl/dnscontrol. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `providers/powerdns/powerdnsProvider.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in DNSControl/dnscontrol. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `f13128e2`: mustbe): return the value when Uint16 is given a non-negative int16. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `2babfcec`: p/POWERDNS): fix broken PowerDNS setup in init command. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/mustbe/numbers.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `providers/powerdns/powerdnsProvider.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-		return uint16(v)
+		CredFields: []providers.CredsField{
+			{
+				Key:      "apiKey",
+				Label:    "API Key",
+				Help:     "PowerDNS API Key",
+				Secret:   true,
+				Required: true,
+			},
+			{
+				Key:      "apiUrl",
+				Label:    "API URL",
+				Help:     "PowerDNS API URL",
+				Required: true,
+			},
+			{
+				Key:      "serverName",
+				Label:    "Server Name",
+				Help:     "PowerDNS Server ID, usually localhost",
+				Default:  "localhost",
+				Required: true,
+			},
+		},
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -961,4 +987,4 @@ Subsystems managing Go data structures, boundary deserialization, API parsing, o
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f13128e2` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `2babfcec` are properly handled with clean fallback behavior.

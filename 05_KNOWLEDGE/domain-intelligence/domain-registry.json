@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-16T05:18:03.341Z",
+  "last_updated": "2026-12-16T05:31:45.513Z",
   "total_records": 4168,
   "domains": {
     "A": {
@@ -20578,8 +20578,8 @@
       "title": "Architecture Intelligence: DNSControl/dnscontrol Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dnscontrol-dnscontrol-architecture-intelligence-dnscontrol-dnscontrol-core-invar.md",
       "repository": "DNSControl/dnscontrol",
-      "content_hash": "7a2aa636a4d4f6a0dde843fd1c9128d6d8dbeb03c1b2db4789cc05686c01c216",
-      "created_at": "2026-12-14T01:10:56.800Z"
+      "content_hash": "de1c5dee22afba39ea191fa32a63459a512de0f9806ca26063f6c22b3557eb4f",
+      "created_at": "2026-12-16T05:31:37.154Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-abenzerps-qwen-image-2-1-uncensored-quantized": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-abenzerps-qwen-image-2-1-uncensored-quantized",
@@ -20596,8 +20596,8 @@
       "title": "Architecture Intelligence: dnscontrol-dnscontrol-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dnscontrol-dnscontrol-learnings-architecture-intelligence-dnscontrol-dnscontrol-.md",
       "repository": "dnscontrol-dnscontrol-learnings",
-      "content_hash": "b3405e470ab317361391092a9fa2baf7c2709a4963ab20599784d5c0dec7c3ed",
-      "created_at": "2026-12-14T01:11:03.792Z"
+      "content_hash": "9039b66d020f45fc0bab7b0a2ad9136481a2116538c23fa9c9adef77ef52dc66",
+      "created_at": "2026-12-16T05:31:45.513Z"
     },
     "domain_intelligence-research-knowledge-intelligence-autotrust-autotrust-decider-pro-35b-core-invaria": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-autotrust-autotrust-decider-pro-35b-core-invaria",
@@ -29780,10 +29780,10 @@
       "record_id": "domain_intelligence-research-knowledge-intelligence-comfy-org-z-image-turbo-core-invariants",
       "domain_letter": "D",
       "title": "Research & Knowledge Intelligence: Comfy-Org/Z-Image-Turbo Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-comfy-org-z-image-turbo-research-knowledge-intelligence-comfy-org-z-image-tur.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-comfy-org-z_image_turbo-research-knowledge-intelligence-comfy-org-z-image-tur.md",
       "repository": "Comfy-Org/Z-Image-Turbo",
-      "content_hash": "49fee0c740995119d6bc9f6561364c8071bc55fa77997cc31965e3d069d8c050",
-      "created_at": "2026-12-08T05:45:29.792Z"
+      "content_hash": "5aa8d545e27d8c3c910679a700bccaa7c9b84d5c46421e4b25fe3751043cf3ab",
+      "created_at": "2026-12-16T05:31:24.788Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-comfy-org-z-image-turbo-learnings-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-comfy-org-z-image-turbo-learnings-core-invari",
@@ -29791,8 +29791,8 @@
       "title": "Research & Knowledge Intelligence: hf-comfy-org-z-image-turbo-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-comfy-org-z-image-turbo-learnings-research-knowledge-intelligence-hf-comfy-or.md",
       "repository": "hf-comfy-org-z-image-turbo-learnings",
-      "content_hash": "05efb6eee0b6011fbbeb5c8081b3692acec3c97e8af53a0ad2cb2a5d12de028a",
-      "created_at": "2026-12-08T05:45:50.619Z"
+      "content_hash": "7d9433b3659da300d3860b87fb797115e58fe0257654b97ceaff76a900bf189f",
+      "created_at": "2026-12-16T05:31:41.312Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-super-vl-120b-a12b-nv": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-super-vl-120b-a12b-nv",
@@ -56623,8 +56623,8 @@
       "title": "Architecture Intelligence: chocoford/ExcalidrawZ Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-chocoford-excalidrawz-architecture-intelligence-chocoford-excalidrawz-core-invar.md",
       "repository": "chocoford/ExcalidrawZ",
-      "content_hash": "93b48e2f19ce8ab569b8898c0d5059f93189f7624048e4b7ef2437f33fda7a49",
-      "created_at": "2026-12-06T05:24:24.050Z"
+      "content_hash": "966b5373b264aae37cb57bcc63c70160f67222643349aa47d37542079acd524a",
+      "created_at": "2026-12-16T05:31:33.736Z"
     },
     "domain_intelligence-architecture-intelligence-chocoford-excalidrawz-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-chocoford-excalidrawz-learnings-core-invariants",
@@ -56632,8 +56632,8 @@
       "title": "Architecture Intelligence: chocoford-excalidrawz-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-chocoford-excalidrawz-learnings-architecture-intelligence-chocoford-excalidrawz-.md",
       "repository": "chocoford-excalidrawz-learnings",
-      "content_hash": "53de16d74b23008c9e2ad522633aa85bd32087f4302bb551fedc55f38d1900da",
-      "created_at": "2026-12-06T05:24:37.968Z"
+      "content_hash": "fb5f7d1d6da39e9b256f10e1400dde17bb0a2dbc066520a47809447655ae77f0",
+      "created_at": "2026-12-16T05:31:43.167Z"
     },
     "domain_intelligence-content-information-intelligence-checkmarx-kics-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-checkmarx-kics-core-invariants",

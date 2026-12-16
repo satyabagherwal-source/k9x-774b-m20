@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-16T05:18:03.634Z",
+  "last_updated": "2026-12-16T05:31:45.887Z",
   "total_verified_learnings": 9330,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 36417,
+  "total_items": 36421,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -252172,8 +252172,8 @@
       "slug": "dnscontrol-dnscontrol",
       "platform": "github",
       "source_url": "https://github.com/DNSControl/dnscontrol",
-      "source_version": "405b2385",
-      "content_hash": "954837634d87f55387e4ec5d7d2889b47932ecf3032972034f82ee7c3cdb73f3",
+      "source_version": "45083798",
+      "content_hash": "bf9975b57b7a721f177e2ef6c8ff0edbe6f0a0a58e64131fe08265cd4bef034d",
       "dossier_path": "07_PROJECT_LEARNING/dnscontrol-dnscontrol-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/dnscontrol-dnscontrol-learnings.md",
       "promoted_rules": [
@@ -252256,6 +252256,11 @@
           "number": 13906,
           "title": "return the value when Uint16 is given a non-negative int16",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14321,
+          "title": "p/POWERDNS): fix broken PowerDNS setup in init command",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -252263,7 +252268,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-14T01:10:55.833Z",
+      "verified_at": "2026-12-16T05:31:35.834Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -252305,10 +252310,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dnscontrol-dnscontrol-architecture-intelligence-dnscontrol-dnscontrol-core-invar.md",
       "title": "Architecture Intelligence: DNSControl/dnscontrol Core Invariants",
       "repository": "DNSControl/dnscontrol",
-      "source_version": "405b2385",
-      "content_hash": "7a2aa636a4d4f6a0dde843fd1c9128d6d8dbeb03c1b2db4789cc05686c01c216",
+      "source_version": "45083798",
+      "content_hash": "de1c5dee22afba39ea191fa32a63459a512de0f9806ca26063f6c22b3557eb4f",
       "domain_letter": "G",
-      "persisted_at": "2026-12-14T01:10:56.800Z"
+      "persisted_at": "2026-12-16T05:31:37.154Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-dnscontrol-dnscontrol": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-dnscontrol-dnscontrol",
@@ -252317,10 +252322,10 @@
       "relative_path": "08_VERIFICATION/dnscontrol-dnscontrol-verification-protocol-empirical-defect-shield-for-dnscontr.md",
       "title": "Verification Protocol: Empirical Defect Shield for DNSControl/dnscontrol",
       "repository": "DNSControl/dnscontrol",
-      "source_version": "405b2385",
-      "content_hash": "bae43fc814d8d58de97fd00f6d74e03141d584f40700422cb7cec14c28ac1431",
+      "source_version": "45083798",
+      "content_hash": "b69011f058d52d54285b788cbb3f34267f5ca1016596958bfd3ec93ddc179439",
       "domain_letter": "K",
-      "persisted_at": "2026-12-14T01:10:57.090Z"
+      "persisted_at": "2026-12-16T05:31:37.617Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-abenzerps-qwen-image-2-1-uncensored-quantized": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-abenzerps-qwen-image-2-1-uncensored-quantized",
@@ -252354,9 +252359,9 @@
       "title": "Architecture Intelligence: dnscontrol-dnscontrol-learnings Core Invariants",
       "repository": "dnscontrol-dnscontrol-learnings",
       "source_version": "HEAD",
-      "content_hash": "b3405e470ab317361391092a9fa2baf7c2709a4963ab20599784d5c0dec7c3ed",
+      "content_hash": "9039b66d020f45fc0bab7b0a2ad9136481a2116538c23fa9c9adef77ef52dc66",
       "domain_letter": "G",
-      "persisted_at": "2026-12-14T01:11:03.792Z"
+      "persisted_at": "2026-12-16T05:31:45.513Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-dnscontrol-dnscontrol-learning": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-dnscontrol-dnscontrol-learning",
@@ -252366,9 +252371,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for dnscontrol-dnscontrol-learnings",
       "repository": "dnscontrol-dnscontrol-learnings",
       "source_version": "HEAD",
-      "content_hash": "de76c2a5c28b308c4ecf56ff874b04ff12d11dce4996e59f943dbfdd94e97698",
+      "content_hash": "bc139d9b086360e7f7d0b56c8ec3a048829ee82e5f28a709eaeaa65ecf9db978",
       "domain_letter": "K",
-      "persisted_at": "2026-12-14T01:11:04.052Z"
+      "persisted_at": "2026-12-16T05:31:45.887Z"
     },
     "learn-huggingface-autotrust-jev-35b": {
       "learning_id": "learn-huggingface-autotrust-jev-35b",
@@ -263323,8 +263328,8 @@
       "slug": "chocoford-excalidrawz",
       "platform": "github",
       "source_url": "https://github.com/chocoford/ExcalidrawZ",
-      "source_version": "a607301b",
-      "content_hash": "c2dbe075ece15becb4c6bd2eb64624ca84b289b77e846d24cb34f61530eb9d63",
+      "source_version": "c03460b1",
+      "content_hash": "564af25aa84bed85a91cfdd5c435c575aac49842359a506a2cdc92fc0f791e9c",
       "dossier_path": "07_PROJECT_LEARNING/chocoford-excalidrawz-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/chocoford-excalidrawz-learnings.md",
       "promoted_rules": [
@@ -263337,6 +263342,11 @@
           "number": 12032,
           "title": "Enable Basic BYOK in Sparkle builds and harden AI setup",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14320,
+          "title": "BYOK Base URL field crashing or resetting the editor on iPad",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -263344,7 +263354,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-06T05:24:23.177Z",
+      "verified_at": "2026-12-16T05:31:32.399Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -263398,10 +263408,10 @@
       "relative_path": "08_VERIFICATION/chocoford-excalidrawz-verification-protocol-empirical-defect-shield-for-chocofor.md",
       "title": "Verification Protocol: Empirical Defect Shield for chocoford/ExcalidrawZ",
       "repository": "chocoford/ExcalidrawZ",
-      "source_version": "a607301b",
-      "content_hash": "0c5a296d9c548a63031263b4bf5070ae945071e9402c39d6c9dc921f1bf3e589",
+      "source_version": "c03460b1",
+      "content_hash": "25f109072c115d0bd8a1910c12ebd3501cf9cd8e87925c120dfbf598121f7de8",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T05:24:24.309Z"
+      "persisted_at": "2026-12-16T05:31:34.197Z"
     },
     "learn-github-jacklandrin-onlyswitch": {
       "learning_id": "learn-github-jacklandrin-onlyswitch",
@@ -263574,9 +263584,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for chocoford-excalidrawz-learnings",
       "repository": "chocoford-excalidrawz-learnings",
       "source_version": "HEAD",
-      "content_hash": "87ccd896caa8f7c3321a26104309e699cf22ba528b3bf35fc87931721998b9e5",
+      "content_hash": "1b4b296f67d16336455d6fff4ce1776cd1fe00108089e264e0fa362ba1d6b154",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T05:24:38.239Z"
+      "persisted_at": "2026-12-16T05:31:43.542Z"
     },
     "domain_intelligence-technical-construction-intelligence-jacklandrin-onlyswitch-learnings-core-invari": {
       "item_id": "domain_intelligence-technical-construction-intelligence-jacklandrin-onlyswitch-learnings-core-invari",
@@ -293651,7 +293661,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Comfy-Org/z_image_turbo",
       "source_version": "hf-comfy-org-z_image_turbo",
-      "content_hash": "5e9637691ebb9356a9165aaef01232f666928d7f01bf118d942653519be0cc42",
+      "content_hash": "e74695e3071b1dd29c34985274f5cb2e701790c08ae2889552a3f95acf944ab8",
       "dossier_path": "07_PROJECT_LEARNING/hf-comfy-org-z_image_turbo-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-comfy-org-z_image_turbo-learnings.md",
       "promoted_rules": [],
@@ -293660,7 +293670,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-08T02:58:58.338Z",
+      "verified_at": "2026-12-16T05:31:23.878Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -293673,13 +293683,13 @@
       "item_id": "domain_intelligence-research-knowledge-intelligence-comfy-org-z-image-turbo-core-invariants",
       "artifact_type": "domain_intelligence",
       "target_folder": "05_KNOWLEDGE",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-comfy-org-z-image-turbo-research-knowledge-intelligence-comfy-org-z-image-tur.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-comfy-org-z_image_turbo-research-knowledge-intelligence-comfy-org-z-image-tur.md",
       "title": "Research & Knowledge Intelligence: Comfy-Org/Z-Image-Turbo Core Invariants",
       "repository": "Comfy-Org/Z-Image-Turbo",
-      "source_version": "hf-comfy-org-z-image-turbo",
-      "content_hash": "49fee0c740995119d6bc9f6561364c8071bc55fa77997cc31965e3d069d8c050",
+      "source_version": "hf-comfy-org-z_image_turbo",
+      "content_hash": "5aa8d545e27d8c3c910679a700bccaa7c9b84d5c46421e4b25fe3751043cf3ab",
       "domain_letter": "D",
-      "persisted_at": "2026-12-08T05:45:29.792Z"
+      "persisted_at": "2026-12-16T05:31:24.788Z"
     },
     "rule-8978": {
       "learning_id": "rule-8978",
@@ -293741,9 +293751,9 @@
       "title": "Research & Knowledge Intelligence: hf-comfy-org-z-image-turbo-learnings Core Invariants",
       "repository": "hf-comfy-org-z-image-turbo-learnings",
       "source_version": "HEAD",
-      "content_hash": "05efb6eee0b6011fbbeb5c8081b3692acec3c97e8af53a0ad2cb2a5d12de028a",
+      "content_hash": "7d9433b3659da300d3860b87fb797115e58fe0257654b97ceaff76a900bf189f",
       "domain_letter": "D",
-      "persisted_at": "2026-12-08T05:45:50.619Z"
+      "persisted_at": "2026-12-16T05:31:41.312Z"
     },
     "candidate_directive-test-fix-flaky-tests-in-socket-auth-capture-and-fd-churn": {
       "item_id": "candidate_directive-test-fix-flaky-tests-in-socket-auth-capture-and-fd-churn",
@@ -423177,10 +423187,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-chocoford-excalidrawz-architecture-intelligence-chocoford-excalidrawz-core-invar.md",
       "title": "Architecture Intelligence: chocoford/ExcalidrawZ Core Invariants",
       "repository": "chocoford/ExcalidrawZ",
-      "source_version": "a607301b",
-      "content_hash": "93b48e2f19ce8ab569b8898c0d5059f93189f7624048e4b7ef2437f33fda7a49",
+      "source_version": "c03460b1",
+      "content_hash": "966b5373b264aae37cb57bcc63c70160f67222643349aa47d37542079acd524a",
       "domain_letter": "G",
-      "persisted_at": "2026-12-06T05:24:24.050Z"
+      "persisted_at": "2026-12-16T05:31:33.736Z"
     },
     "rule-12033": {
       "learning_id": "rule-12033",
@@ -423228,9 +423238,9 @@
       "title": "Architecture Intelligence: chocoford-excalidrawz-learnings Core Invariants",
       "repository": "chocoford-excalidrawz-learnings",
       "source_version": "HEAD",
-      "content_hash": "53de16d74b23008c9e2ad522633aa85bd32087f4302bb551fedc55f38d1900da",
+      "content_hash": "fb5f7d1d6da39e9b256f10e1400dde17bb0a2dbc066520a47809447655ae77f0",
       "domain_letter": "G",
-      "persisted_at": "2026-12-06T05:24:37.968Z"
+      "persisted_at": "2026-12-16T05:31:43.167Z"
     },
     "rule-12034": {
       "learning_id": "rule-12034",
@@ -509824,6 +509834,58 @@
       "content_hash": "e0d883dbc2b9ccea6e1acefc0865d178e6203ec3d21a4442755611787a48e599",
       "domain_letter": "G",
       "persisted_at": "2026-12-16T05:18:01.522Z"
+    },
+    "rule-14320": {
+      "learning_id": "rule-14320",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14320,
+      "title": "BYOK Base URL field crashing or resetting the editor on iPad",
+      "source_url": "https://github.com/chocoford/ExcalidrawZ",
+      "source_version": "c03460b1",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-16T05:31:32.399Z"
+    },
+    "candidate_directive-byok-base-url-field-crashing-or-resetting-the-editor-on-ipad": {
+      "item_id": "candidate_directive-byok-base-url-field-crashing-or-resetting-the-editor-on-ipad",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-0NQF-byok-base-url-field-crashing-or-resetting-the-editor-on-ipad.md",
+      "title": "BYOK Base URL field crashing or resetting the editor on iPad",
+      "repository": "chocoford-excalidrawz-learnings",
+      "source_version": "HEAD",
+      "content_hash": "7d1217a8e7ed27baaae9d48014a071c7b994dc3c6619340932f9af38689a6349",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-16T05:31:42.760Z"
+    },
+    "rule-14321": {
+      "learning_id": "rule-14321",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14321,
+      "title": "p/POWERDNS): fix broken PowerDNS setup in init command",
+      "source_url": "https://github.com/DNSControl/dnscontrol",
+      "source_version": "45083798",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-16T05:31:35.834Z"
+    },
+    "candidate_directive-p-powerdns-fix-broken-powerdns-setup-in-init-command": {
+      "item_id": "candidate_directive-p-powerdns-fix-broken-powerdns-setup-in-init-command",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-0PJF-p-powerdns-fix-broken-powerdns-setup-in-init-command.md",
+      "title": "p/POWERDNS): fix broken PowerDNS setup in init command",
+      "repository": "dnscontrol-dnscontrol-learnings",
+      "source_version": "HEAD",
+      "content_hash": "505e193ad4cf3a33349dc157379f98f4d887a8f951554f47855f02ec0977d9db",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-16T05:31:45.099Z"
     }
   },
   "ai-builder-brain": {

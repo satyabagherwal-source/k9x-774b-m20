@@ -4,22 +4,22 @@
 {
   "source_repository": "chocoford/ExcalidrawZ",
   "source_url": "https://github.com/chocoford/ExcalidrawZ",
-  "source_version": "a607301b",
+  "source_version": "c03460b1",
   "license": "MIT",
-  "timestamp": "2026-12-06T05:24:23.766Z",
+  "timestamp": "2026-12-16T05:31:33.327Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-chocoford-excalidrawz",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [chocoford/ExcalidrawZ](https://github.com/chocoford/ExcalidrawZ) (Revision: `a607301b`).  
-> **License**: MIT | **Timestamp**: `2026-12-06T05:24:23.766Z`  
+> **Provenance**: Harvested from [chocoford/ExcalidrawZ](https://github.com/chocoford/ExcalidrawZ) (Revision: `c03460b1`).  
+> **License**: MIT | **Timestamp**: `2026-12-16T05:31:33.327Z`  
 > **Learning ID**: `learn-github-chocoford-excalidrawz`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `chocoford/ExcalidrawZ` (Commit: `a607301b`)
+- **Target Repository**: `chocoford/ExcalidrawZ` (Commit: `c03460b1`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/chocoford-excalidrawz-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/chocoford/ExcalidrawZ](https://github.com/chocoford/ExcalidrawZ))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-06T05:24:22.867Z  
+> **Harvest Timestamp**: 2026-12-16T05:31:30.792Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: 【Unofficial】Excalidraw app for mac. Powered by pure SwiftUI.
 - **Primary Language / Ecosystem**: Swift
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 2033 stars
+- **Stars / Engagement**: 2047 stars
 
 ---
 
@@ -1551,663 +1551,499 @@ actor ExcalidrawWebActor {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `a607301b` (2026-12-05)
-**Commit Message**: Merge pull request #203 from chocoford/dev
+### Incident Patch 1: `d997b1f2` (2026-12-13)
+**Commit Message**: Fix BYOK Base URL field crashing or resetting the editor on iPad
 
-=> 3.0.1
+On iPadOS 27.2, focusing the Base URL field in the BYOK connection
+editor either crashes inside UIKit's keyboard (predictive text on) or
+recreates the sheet and resets the draft to the first provider
+(predictive text off), so a custom endpoint can't be entered on iPad.
 
-**File**: `CHANGELOG.md` (modified, +25/-0)
+- Present AIInferenceConnectionEditor from the AISettingsView root,
+  like the other settings sheets, instead of from a row inside the
+  lazy Form, so a rebuilt row can't recreate the sheet and drop its
+  @State draft.
+- Drop .keyboardType(.URL) on the Base URL field. It is the only
+  field in the sheet that switches keyplanes, and every crash log is
+  in the keyplane-change path. Autocapitalization and autocorrection
+  stay disabled.
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `ExcalidrawZ/Settings/AISettings/AISettingsView+BYOKConnection.swift` (modified, +2/-1)
 ```diff
-@@ -1,3 +1,28 @@
-+## 3.0.1
-+
-+Requires macOS 14+, iOS 17+, or iPadOS 17+.
-+
-+#### Features
-+
-+- Added automatic daily backups on iPhone and iPad. Browse, preview, and export backups in Settings.
-+- On Mac, drag a selection box around drawings in the file browser and move selected drawings together between groups or between Linked Folders.
-+- Added an option in Settings to turn off automatic freehand stroke closing for handwriting.
-+
-+#### Optimizations
-+
-+- Refined the iPad sidebar for touch and moved New File next to New Folder when the sidebar is hidden.
-+- Improved the sizing of Settings, upgrade, folder creation, PDF, and math sheets on iPad. File History on iPhone and iPad now shows a preview, timestamp, file size, and element count for each version.
-+- Linked iCloud Drive folders now show when a download is needed, can be downloaded again from the app, and show clearer progress for their files.
-+
-+#### Bug fixed
-+
-+- Preserved the latest edits when saving, exporting, or moving temporary drawings, including drawings opened from other apps on iPhone and iPad.
-+- Removed deleted Linked Folder drawings from Recently visited immediately and prevented pending saves from recreating them.
-+- Fixed model selection when switching between ExcalidrawZ AI and BYOK, and kept replies in order when reopening a conversation.
-+- Fixed taps on library items adding them to the canvas while in selection mode. Tapping anywhere on an item now selects it.
-+- Fixed the upgrade screen staying behind Settings on iPhone and iPad.
-+- Limited how long Dropbox requests can keep Linked Storage loading and made it easier to reconnect an expired account.
-+
- ## 3.0.0
- 
- Requires macOS 14+, iOS 17+, or iPadOS 17+.
-```
-
-**File**: `ExcalidrawZ.xcodeproj/project.pbxproj` (modified, +18/-18)
-```diff
-@@ -1066,7 +1066,7 @@
- 				CODE_SIGN_ENTITLEMENTS = ExcalidrawZ/ExcalidrawZ.entitlements;
- 				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Apple Development";
- 				CODE_SIGN_STYLE = Automatic;
--				CURRENT_PROJECT_VERSION = 121;
-+				CURRENT_PROJECT_VERSION = 122;
- 				DEAD_CODE_STRIPPING = YES;
- 				DEVELOPMENT_ASSET_PATHS = "\"ExcalidrawZ/Preview Content\"";
- 				ENABLE_APP_SANDBOX = YES;
-@@ -1099,7 +1099,7 @@
- 				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
- 				LOCALIZED_STRING_SWIFTUI_SUPPORT = NO;
- 				MACOSX_DEPLOYMENT_TARGET = "$(RECOMMENDED_MACOSX_DEPLOYMENT_TARGET)";
--				MARKETING_VERSION = 3.0.0;
-+				MARKETING_VERSION = 3.0.1;
- 				PRODUCT_BUNDLE_IDENTIFIER = "com.chocoford.excalidraw-Debug";
- 				PRODUCT_NAME = ExcalidrawZ;
- 				REGISTER_APP_GROUPS = YES;
-@@ -1120,7 +1120,7 @@
- 				CODE_SIGN_ENTITLEMENTS = ExcalidrawZ/ExcalidrawZ.entitlements;
- 				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Apple Development";
- 				CODE_SIGN_STYLE = Automatic;
--				CURRENT_PROJECT_VERSION = 121;
-+				CURRENT_PROJECT_VERSION = 122;
- 				DEAD_CODE_STRIPPING = YES;
- 				DEVELOPMENT_ASSET_PATHS = "\"ExcalidrawZ/Preview Content\"";
- 				ENABLE_APP_SANDBOX = YES;
-@@ -1153,7 +1153,7 @@
- 				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
- 				LOCALIZED_STRING_SWIFTUI_SUPPORT = NO;
- 				MACOSX_DEPLOYMENT_TARGET = "$(RECOMMENDED_MACOSX_DEPLOYMENT_TARGET)";
--				MARKETING_VERSION = 3.0.0;
-+				MARKETING_VERSION = 3.0.1;
- 				PRODUCT_BUNDLE_IDENTIFIER = com.chocoford.excalidraw;
- 				PRODUCT_NAME = ExcalidrawZ;
- 				REGISTER_APP_GROUPS = YES;
-@@ -1235,7 +1235,7 @@
- 				CODE_SIGN_ENTITLEMENTS = ExcalidrawZ/ExcalidrawZ.entitlements;
- 				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Apple Development";
- 				CODE_SIGN_STYLE = Automatic;
--				CURRENT_PROJECT_VERSION = 121;
-+				CURRENT_PROJECT_VERSION = 122;
- 				DEAD_CODE_STRIPPING = YES;
- 				DEVELOPMENT_ASSET_PATHS = "\"ExcalidrawZ/Preview Content\"";
- 				ENABLE_APP_SANDBOX = YES;
-@@ -1268,7 +1268,7 @@
- 				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
- 				LOCALIZED_STRING_SWIFTUI_SUPPORT = NO;
- 				MACOSX_DEPLOYMENT_TARGET = "$(RECOMMENDED_MACOSX_DEPLOYMENT_TARGET)";
--				MARKETING_VERSION = 3.0.0;
-+				MARKETING_VERSION = 3.0.1;
- 				PRODUCT_BUNDLE_IDENTIFIER = com.chocoford.excalidraw;
- 				PRODUCT_NAME = ExcalidrawZ;
- 				REGISTER_APP_GROUPS = YES;
-@@ -1289,7 +1289,7 @@
- 				CODE_SIGN_ENTITLEMENTS = ExcalidrawZ/ExcalidrawZ.entitlements;
- 				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Apple Development";
- 				CODE_SIGN_STYLE = Automatic;
--				CURRENT_PROJECT_VERSION = 121;
-+				CURRENT_PROJECT_VERSION = 122;
- 				DEAD_CODE_STRIPPING = YES;
- 				DEVELOPMENT_ASSET_PATHS = "\"ExcalidrawZ/Preview Content\"";
- 				ENABLE_APP_SANDBOX = YES;
-@@ -1329,7 +1329,7 @@
- 				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
- 				LOCALIZED_STRING_SWIFTUI_SUPPORT = NO;
- 				MACOSX_DEPLOYMENT_TARGET = "$(RECOMMENDED_MACOSX_DEPLOYMENT_TARGET)";
--				MARKETING_VERSION = 3.0.0;
-+				MARKETING_VERSION = 3.0.1;
- 				PRODUCT_BUNDLE_IDENTIFIER = com.chocoford.excalidraw;
- 				PRODUCT_NAME = ExcalidrawZ;
- 				REGISTER_APP_GROUPS = YES;
-@@ -1522,7 +1522,7 @@
- 				CODE_SIGN_ENTITLEMENTS = ExcalidrawZ/ExcalidrawZ.entitlements;
- 				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Apple Development";
- 				CODE_SIGN_STYLE = Automatic;
--				CURRENT_PROJECT_VERSION = 121;
-+				CURRENT_PROJECT_VERSION = 122;
- 				DEAD_CODE_STRIPPING = YES;
- 				DEVELOPMENT_ASSET_PATHS = "\"ExcalidrawZ/Preview Content\"";
- 				ENABLE_APP_SANDBOX = YES;
-@@ -1562,7 +1562,7 @@
- 				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
- 				LOCALIZED_STRING_SWIFTUI_SUPPORT = NO;
- 				MACOSX_DEPLOYMENT_TARGET = "$(RECOMMENDED_MACOSX_DEPLOYMENT_TARGET)";
--				MARKETING_VERSION = 3.0.0;
-+				MARKETING_VERSION = 3.0.1;
- 				PRODUCT_BUNDLE_IDENTIFIER = "com.chocoford.excalidraw-Debug";
- 				PRODUCT_NAME = ExcalidrawZ;
- 				REGISTER_APP_GROUPS = YES;
-@@ -1583,7 +1583,7 @@
- 				CODE_SIGN_ENTITLEMENTS = ExcalidrawZ/ExcalidrawZ.entitlements;
- 				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Apple Development";
- 				CODE_SIGN_STYLE = Automatic;
--				CURRENT_PROJECT_VERSION = 121;
-+				CURRENT_PROJECT_VERSION = 122;
- 				DEAD_CODE_STRIPPING = YES;
- 				DEVELOPMENT_ASSET_PATHS = "\"ExcalidrawZ/Preview Content\"";
- 				ENABLE_APP_SANDBOX = YES;
-@@ -1623,7 +1623,7 @@
- 				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
- 				LOCALIZED_STRING_SWIFTUI_SUPPORT = NO;
- 				MACOSX_DEPLOYMENT_TARGET = "$(RECOMMENDED_MACOSX_DEPLOYMENT_TARGET)";
--				MARKETING_VERSION = 3.0.0;
-+				MARKETING_VERSION = 3.0.1;
- 				PRODUCT_BUNDLE_IDENTIFIER = com.chocoford.excalidraw;
- 				PRODUCT_NAME = ExcalidrawZ;
- 				REGISTER_APP_GROUPS = YES;
-@@ -1726,7 +1726,7 @@
- 			buildSettings = {
- 				CODE_SIGN_ENTITLEMENTS = QuickLookPreviewExtension/QuickLookPreviewExtension.entitlements;
- 				CODE_SIGN_STYLE = Automatic;
--				CURRENT_PROJECT_VERSION = 121
-```
-
-**File**: `ExcalidrawZ.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved` (modified, +13/-13)
-```diff
-@@ -60,8 +60,8 @@
-       "kind" : "remoteSourceControl",
-       "location" : "https://github.com/onevcat/Kingfisher.git",
-       "state" : {
--        "revision" : "80e7d020ea0a76b65431ebba839046cea2e7ea8e",
--        "version" : "8.15.0"
-+        "revision" : "cb3cd5a0ac00538752333e3bd286f46904451571",
-+        "version" : "8.17.0"
-       }
-     },
-     {
-@@ -70,7 +70,7 @@
-       "location" : "https://github.com/chocoford/LLMCore.git",
-       "state" : {
-         "branch" : "main",
--        "revision" : "ed7d9cf014c4b51e5315d94aa48fd5da9a563dee"
-+        "revision" : "bb000fff9051f3bf3b6405ed5746daea54a41687"
-       }
-     },
-     {
-@@ -79,7 +79,7 @@
-       "location" : "https://github.com/chocoford/LLMKit.git",
-       "state" : {
-         "branch" : "dev",
--        "revision" : "43e1dec8c40e52c855d504da01288d274f822726"
-+        "revision" : "b12e9c64f6e282fc972362b8a324d934523a72d4"
-       }
-     },
-     {
-@@ -106,7 +106,7 @@
-       "location" : "https://github.com/MacPaw/OpenAI.git",
-       "state" : {
-         "branch" : "main",
--        "revision" : "f5d181533a78a21ee50a12b7abc7ce8eba960100"
-+        "revision" : "80e60109ac16f35fa7277fd1352bfc60cfa9a84a"
-       }
-     },
-     {
-@@ -177,8 +177,8 @@
-       "kind" : "remoteSourceControl",
-       "location" : "https://github.com/apple/swift-log.git",
-       "state" : {
--        "revision" : "e3da04078777e6a1b72ce19981fbd6539b0847d8",
--        "version" : "1.17.0"
-+        "revision" : "c7413d967b97aae67c46452bf7645bdb7b200e8e",
-+        "version" : "1.17.2"
-       }
-     },
-     {
-@@ -195,17 +195,17 @@
-       "kind" : "remoteSourceControl",
-       "location" : "https://github.com/apple/swift-openapi-runtime",
-       "state" : {
--        "revision" : "6927ad435adf4d00fe55fc61b9a07a04673c79c8",
--        "version" : "1.13.3"
-+        "revision" : "b9ebb3f06f1dac717156a04f0919ad444cbcf8f5",
-+        "version" : "1.13.4"
-       }
-     },
-     {
-       "identity" : "swiftui-introspect",
-       "kind" : "remoteSourceControl",
-       "location" : "https://github.com/siteline/swiftui-introspect",
-       "state" : {
--        "revision" : "7f76fe19415a60ce28493c5ec67b8da629f27a44",
--        "version" : "27.1.0"
-+        "revision" : "a2b5e92c15dbfe009b48df15cb830e868c723ed4",
-+        "version" : "27.2.0"
-       }
-     },
-     {
-@@ -231,8 +231,8 @@
-       "kind" : "remoteSourceControl",
-       "location" : "https://github.com/twostraws/Vortex.git",
-       "state" : {
--        "revision" : "9d9d9016ceace579455f01f8e0bd59facae7d252",
--        "version" : "1.0.4"
-+        "revision" : "6c01f073c48bc718fed1a97e859eee7bd9914cb8",
-+        "version" : "1.0.6"
-       }
-     },
-     {
-```
-
-**File**: `ExcalidrawZ/ContentView+/Content+OpenFromURL.swift` (modified, +12/-18)
-```diff
-@@ -52,6 +52,11 @@ final class ContentWindowActivationCoordinator {
+@@ -146,7 +146,8 @@ struct AIInferenceConnectionEditor: View {
+                         get: { baseURL }, set: { updateBaseURL($0) }
+                     ), prompt: Text(preset?.baseURL.absoluteString ?? "https://api.example.com/v1/"))
+ #if os(iOS)
+-                        .keyboardType(.URL)
++                        // No .keyboardType(.URL): on iPadOS 27.2 the URL keyplane crashes
++                        // UIKit's keyboard (predictive on) or resets this sheet (predictive off).
+                         .textInputAutocapitalization(.never)
+                         .autocorrectionDisabled()
  #endif
+```
+
+**File**: `ExcalidrawZ/Settings/AISettings/AISettingsView+Billing.swift` (modified, +0/-3)
+```diff
+@@ -120,9 +120,6 @@ extension AISettingsView {
+             .disabled(inferenceBilling.isBusy)
+         }
+         .frame(maxWidth: .infinity)
+-        .sheet(item: $byokConnectionSheet) { sheet in
+-            AIInferenceConnectionEditor(billing: inferenceBilling, profileID: sheet.profileID)
+-        }
+     }
  
- struct OpenFromURLModifier: ViewModifier {
-+    private struct ExternalURLRequest: Identifiable {
-+        let url: URL
-+        var id: URL { url }
+     private func byokConnectionRow(_ profile: AIInferenceConnectionProfile) -> some View {
+```
+
+**File**: `ExcalidrawZ/Settings/AISettings/AISettingsView.swift` (modified, +5/-0)
+```diff
+@@ -125,6 +125,11 @@ struct AISettingsView: View {
+                 applyAIServiceMode(mode)
+             }
+         }
++        // Present from the settings root, not from a row inside the lazy Form:
++        // a rebuilt row recreates the sheet and resets the editor's @State draft.
++        .sheet(item: $byokConnectionSheet) { sheet in
++            AIInferenceConnectionEditor(billing: inferenceBilling, profileID: sheet.profileID)
++        }
+         .sheet(isPresented: $isPresentingMCPConnectionGuide) {
+             mcpConnectionGuideSheet
+         }
+```
+
+---
+
+### Incident Patch 2: `ee7b5853` (2026-12-14)
+**Commit Message**: Merge pull request #206 from nenkoru/fix/ipad-byok-base-url
+
+Fix BYOK Base URL field crashing or resetting the editor on iPad
+
+**File**: `ExcalidrawZ/Persistence/CloudStorage/CloudStorageServerConnectionSheet.swift` (modified, +1/-1)
+```diff
+@@ -45,7 +45,7 @@ struct CloudStorageServerConnectionSheet: View {
+                     TextField(String(localizable: .cloudStorageServerURL), text: $serverURL)
+ #if os(iOS)
+                         .textInputAutocapitalization(.never)
+-                        .keyboardType(.URL)
++                        // No .keyboardType(.URL): see AIInferenceConnectionEditor (iPadOS 27.2 keyplane crash).
+ #endif
+                         .autocorrectionDisabled()
+ 
+```
+
+**File**: `ExcalidrawZ/Settings/AISettings/AISettingsView+BYOKConnection.swift` (modified, +2/-1)
+```diff
+@@ -146,7 +146,8 @@ struct AIInferenceConnectionEditor: View {
+                         get: { baseURL }, set: { updateBaseURL($0) }
+                     ), prompt: Text(preset?.baseURL.absoluteString ?? "https://api.example.com/v1/"))
+ #if os(iOS)
+-                        .keyboardType(.URL)
++                        // No .keyboardType(.URL): on iPadOS 27.2 the URL keyplane crashes
++                        // UIKit's keyboard (predictive on) or resets this sheet (predictive off).
+                         .textInputAutocapitalization(.never)
+                         .autocorrectionDisabled()
+ #endif
+```
+
+**File**: `ExcalidrawZ/Settings/AISettings/AISettingsView+Billing.swift` (modified, +0/-3)
+```diff
+@@ -120,9 +120,6 @@ extension AISettingsView {
+             .disabled(inferenceBilling.isBusy)
+         }
+         .frame(maxWidth: .infinity)
+-        .sheet(item: $byokConnectionSheet) { sheet in
+-            AIInferenceConnectionEditor(billing: inferenceBilling, profileID: sheet.profileID)
+-        }
+     }
+ 
+     private func byokConnectionRow(_ profile: AIInferenceConnectionProfile) -> some View {
+```
+
+**File**: `ExcalidrawZ/Settings/AISettings/AISettingsView.swift` (modified, +5/-0)
+```diff
+@@ -125,6 +125,11 @@ struct AISettingsView: View {
+                 applyAIServiceMode(mode)
+             }
+         }
++        // Present from the settings root, not from a row inside the lazy Form:
++        // a rebuilt row recreates the sheet and resets the editor's @State draft.
++        .sheet(item: $byokConnectionSheet) { sheet in
++            AIInferenceConnectionEditor(billing: inferenceBilling, profileID: sheet.profileID)
++        }
+         .sheet(isPresented: $isPresentingMCPConnectionGuide) {
+             mcpConnectionGuideSheet
+         }
+```
+
+---
+
+### Incident Patch 3: `c03460b1` (2026-12-14)
+**Commit Message**: Merge pull request #201 from maxmeis/fix/173-icloud-sidebar-visibility
+
+Add a setting to hide My Files in the sidebar
+
+**File**: `ExcalidrawZ/ContentView+/Content+ImportFiles.swift` (modified, +25/-5)
+```diff
+@@ -8,6 +8,17 @@
+ import SwiftUI
+ import SwiftyAlert
+ 
++private struct CanCreateDrawingsKey: FocusedValueKey {
++    typealias Value = Bool
++}
++
++extension FocusedValues {
++    var canCreateDrawings: Bool? {
++        get { self[CanCreateDrawingsKey.self] }
++        set { self[CanCreateDrawingsKey.self] = newValue }
 +    }
++}
 +
-     @Environment(\.managedObjectContext) var viewContext
-     @Environment(\.openURL) private var openURL
-     @Environment(\.alertToast) private var alertToast
-@@ -61,7 +66,7 @@ struct OpenFromURLModifier: ViewModifier {
+ struct MenuBarImportHandlerModifier: ViewModifier {
+     @Environment(\.alert) private var alert
      
-     let logger = Logger(label: "OpenFromURLModifier")
+@@ -27,15 +38,24 @@ struct MenuBarImportHandlerModifier: ViewModifier {
+             }
+     }
      
--    @State private var externalURLToBeOpen: URL?
-+    @State private var externalURLToBeOpen: ExternalURLRequest?
-     @State private var isCommandKeyDown = false
- 
-     @State private var webViewIsLoadingCancellable: ObservationSubscription?
-@@ -101,33 +106,22 @@ struct OpenFromURLModifier: ViewModifier {
-                     if flags.contains(.command) {
-                         openURL(url)
-                     } else {
--                        self.externalURLToBeOpen = url
-+                        self.externalURLToBeOpen = ExternalURLRequest(url: url)
-                     }
- #else
--                    self.externalURLToBeOpen = url
-+                    self.externalURLToBeOpen = ExternalURLRequest(url: url)
- #endif
++    @MainActor
+     private func handleImport(_ notification: Notification) {
+         guard let urls = notification.object as? [URL] else { return }
+         guard window?.isKeyWindow == true else { return }
+         
+-        Task.detached {
+-            do {
+-                try await fileState.importFiles(urls)
+-            } catch {
+-                await MainActor.run {
++        if AppPreference.showsMyFiles {
++            Task.detached {
++                do {
++                    try await fileState.importFiles(urls)
++                } catch {
++                    await MainActor.run { alert(error: error) }
++                }
++            }
++        } else if let destination = fileState.linkedDrawingDestination {
++            Task {
++                do {
++                    try await fileState.importDrawings(urls, into: destination)
++                } catch {
+                     alert(error: error)
                  }
              }
--            .sheet(
--                isPresented: Binding(
--                    get: {
--                        externalURLToBeOpen != nil
--                    },
--                    set: { val in
--                        if !val {
--                            externalURLToBeOpen = nil
+```
+
+**File**: `ExcalidrawZ/ContentView+/Content+OpenFromURL.swift` (modified, +2/-2)
+```diff
+@@ -391,9 +391,9 @@ struct OpenFromURLModifier: ViewModifier {
+                 fileState.setActiveFile(.file(file))
+             } else if let file = object as? CollaborationFile {
+                 fileState.setActiveFile(.collaborationFile(file))
+-            } else if let group = object as? Group {
++            } else if let group = object as? Group, AppPreference.showsMyFiles {
+                 fileState.expandToGroup(group.objectID)
+-                fileState.currentActiveGroup = .group(group)
++                fileState.setActiveGroupIfNeeded(.group(group))
+             } else if let folder = object as? LocalFolder {
+                 fileState.expandToGroup(folder.objectID)
+                 fileState.currentActiveGroup = .localFolder(folder)
+```
+
+**File**: `ExcalidrawZ/ContentView+/Content+Searchable.swift` (modified, +14/-6)
+```diff
+@@ -79,6 +79,7 @@ struct SearchableModifier: ViewModifier {
+ struct SearchResultsProvider: View {
+     @Environment(\.managedObjectContext) private var viewContext
+     @Environment(\.alertToast) private var alertToast
++    @AppStorage(AppPreference.showMyFilesInSidebarKey) private var showsMyFiles = true
+     
+     var searchText: String
+     var content: ([FileState.ActiveFile]) -> AnyView
+@@ -98,7 +99,8 @@ struct SearchResultsProvider: View {
+     @State private var isSearching = false
+     
+     var body: some View {
+-        content(searchResults)
++        content(searchResults.filter { showsMyFiles || !$0.isInMyFiles })
++            .onChange(of: showsMyFiles) { _, _ in fetchFiles() }
+             .onReceive(NotificationCenter.default.publisher(for: .linkedFolderContentsDidChange)) { _ in fetchFiles() }
+             .onChange(of: searchText, initial: true, throttle: 0.5, latest: true) { newValue in
+                 fetchFiles()
+@@ -117,7 +119,7 @@ struct SearchResultsProvider: View {
+                     if !searchText.isEmpty {
+                         fileFetchRequest.predicate = NSPredicate(format: "name contains %@", searchText)
+                     }
+-                    let searchFiles = try viewContext.fetch(fileFetchRequest)
++                    let searchFiles = try showsMyFiles ? viewContext.fetch(fileFetchRequest) : []
+                     
+                     let collaborationFilesFetchRequest = NSFetchRequest<CollaborationFile>(entityName: "CollaborationFile")
+                     if !searchText.isEmpty {
+@@ -148,6 +150,7 @@ struct SearchResultsProvider: View {
+ struct SerachContent: View {
+     @Environment(\.managedObjectContext) private var viewContext
+     @Environment(\.alertToast) private var alertToast
++    @AppStorage(AppPreference.showMyFilesInSidebarKey) private var showsMyFiles = true
+     
+     @Environment(Store.self) private var store
+     @Environment(FileState.self) private var fileState
+@@ -173,7 +176,8 @@ struct SerachContent: View {
+     
+     @State private var searchText = ""
+     
+-    @State private var searchFiles: [File] = []
++    @State private var matchedMyFiles: [File] = []
++    private var searchFiles: [File] { showsMyFiles ? matchedMyFiles : [] }
+     @State private var searchFilesPath: [String] = []
+     @State private var searchCollaborationFiles: [CollaborationFile] = []
+     @State private var searchLocalFiles: [URL] = []
+@@ -255,7 +259,11 @@ struct SerachContent: View {
+             }
+         }
+         .onReceive(NotificationCenter.default.publisher(for: .linkedFolderContentsDidChange)) { _ in fetchFiles() }
+-        .onChange(of: searchText, initial: true, throttle: 0.5, latest: true) { newValue in
++        .onChange(of: searchText, initial: true, throttle: 0.5, latest: true) { _ in
++            fetchFiles()
++        }
++        .onChange(of: showsMyFiles) { _, _ in
++            selectionIndex = nil
+             fetchFiles()
+         }
+ #if canImport(AppKit)
+@@ -441,15 +449,15 @@ struct SerachContent: View {
+                     if !searchText.isEmpty {
+                         fileFetchRequest.predicate = NSPredicate(format: "name contains %@", searchText)
+                     }
+-                    let searchFiles = try viewContext.fetch(fileFetchRequest)
++                    let searchFiles = try showsMyFiles ? viewContext.fetch(fileFetchRequest) : []
+                     
+                     let collaborationFilesFetchRequest = NSFetchRequest<CollaborationFile>(entityName: "CollaborationFile")
+                     if !searchText.isEmpty {
+                         collaborationFilesFetchRequest.predicate = NSPredicate(format: "name contains %@", searchText)
+                     }
+                     let searchCollaborationFiles = try viewContext.fetch(collaborationFilesFetchRequest)
+                     
+-                    self.searchFiles = searchFiles
++                    self.matchedMyFiles = searchFiles
+                     self.searchLocalFiles = searchLocalFiles
+                     self.searchCollaborationFiles = searchCollaborationFiles
+                     
+```
+
+**File**: `ExcalidrawZ/ContentView+/Content+UserActivity.swift` (modified, +2/-1)
+```diff
+@@ -42,7 +42,8 @@ struct UserActivityHandlerModifier: ViewModifier {
+     
+     
+     private func handleUserSearchableItemAction(userActivity: NSUserActivity) {
+-        guard let userinfo = userActivity.userInfo as? [String : Any] else { return }
++        guard AppPreference.showsMyFiles,
++              let userinfo = userActivity.userInfo as? [String : Any] else { return }
+         let identifier = userinfo["kCSSearchableItemActivityIdentifier"] as? String ?? ""
+ 
+         if let fileID = UUID(uuidString: identifier),
+```
+
+**File**: `ExcalidrawZ/ContentView+/Detail/Home/CompactIOS/CompactBrowseRootView.swift` (modified, +45/-37)
+```diff
+@@ -48,6 +48,7 @@ struct CompactBrowseRootView: View {
+         }
+     }
+     
++    @AppStorage(AppPreference.showMyFilesInSidebarKey) private var showsMyFiles = true
+     @State private var isICloudSectionExpanded = true
+     @State private var isLocalSectionExpanded = true
+ 
+@@ -67,42 +68,44 @@ struct CompactBrowseRootView: View {
+                 }
+             }
+ 
+-            // iCloud Section
+-            expandableSection(isExpanded: $isICloudSectionExpanded) {
+-                ForEach(displayedGroups) { group in
+-                    NavigationLink(value: group.objectID) {
+-                        Label {
+-                            Text(group.name ?? String(localizable: .generalUntitled))
+-                        } icon: {
+-                            if group.groupType == .trash {
+-                                Image(systemSymbol: .trash)
+-                                    .foregroundStyle(.red)
+-                            } else {
+-                                Image(systemSymbol: .folderFill)
+-                                    .foregroundStyle(.blue)
+-                            }
++            if showsMyFiles {
++                expandableSection(isExpanded: $isICloudSectionExpanded) {
++                    ForEach(displayedGroups) { group in
++                        NavigationLink(value: group.objectID) {
++                            Label {
++                                Text(group.name ?? String(localizable: .generalUntitled))
++                            } icon: {
++                                if group.groupType == .trash {
++                                    Image(systemSymbol: .trash)
++                                        .foregroundStyle(.red)
++                                } else {
++                                    Image(systemSymbol: .folderFill)
++                                        .foregroundStyle(.blue)
++                                }
+ 
 -                        }
 -                    }
--                )
--            ) {
-+            .sheet(item: $externalURLToBeOpen) { request in
-                 if verticalSizeClass == .compact {
--                    OpenURLSheetView(url: externalURLToBeOpen!)
-+                    OpenURLSheetView(url: request.url)
- #if os(iOS)
-                         .presentationDetents([.fraction(0.3)])
-                         .presentationDragIndicator(.visible)
- #endif
-                 } else {
--                    OpenURLSheetView(url: externalURLToBeOpen!)
-+                    OpenURLSheetView(url: request.url)
- #if os(iOS)
-                         .presentationDetents([.height(240)])
-                         .padding(.bottom)
-@@ -181,7 +175,7 @@ struct OpenFromURLModifier: ViewModifier {
-             } else if components.host == "entity" {
-                 onOpenDatabaseEntity(components: components)
-             } else {
--                self.externalURLToBeOpen = url
-+                self.externalURLToBeOpen = ExternalURLRequest(url: url)
+-                    .modifier(
+-                        GroupContextMenuViewModifier(
+-                            group: group,
+-                            canExpand: false,
+-                            showsSwipeActions: true,
+-                            onRequestDelete: {
+-                                groupPendingDeletionID = group.objectID
+                             }
++                        }
++                        .modifier(
++                            GroupContextMenuViewModifier(
++                                group: group,
++                                canExpand: false,
++                                showsSwipeActions: true,
++                                onRequestDelete: {
++                                    groupPendingDeletionID = group.objectID
++                                }
++                            )
+                         )
+-                    )
+-                    .modifier(
+-                        GroupDeletionConfirmationModifier(
+-                            group: group,
+-                            selectedGroupObjectID: $groupPendingDeletionID
++                        .modifier(
++                            GroupDeletionConfirmationModifier(
++                                group: group,
++                                selectedGroupObjectID: $groupPendingDeletionID
++                            )
+                         )
+-                    )
++                    }
++                } header: {
++                    Text(localizable: .sidebarGroupListSectionHeaderMyFiles)
++                        .modifier(MyFilesHideMenuModifier())
+                 }
+-            } header: {
+-                Text("iCloud")
              }
-         }
-     }
-```
-
-**File**: `ExcalidrawZ/ContentView+/Detail/Components/FileHomeBatchDrag.swift` (added, +64/-0)
-```diff
-@@ -0,0 +1,64 @@
-+import SwiftUI
-+import UniformTypeIdentifiers
-+
-+extension UTType {
-+    static let excalidrawLibraryFileBatch = UTType(exportedAs: "com.chocoford.excalidraw.library-file-batch")
-+    static let excalidrawLinkedFileBatch = UTType(exportedAs: "com.chocoford.excalidraw.linked-file-batch")
-+}
-+
-+struct FileHomeBatchDrop {
-+    let type: UTType
-+    let perform: @MainActor ([URL]) async -> Void
-+
-+    func load(from provider: NSItemProvider) {
-+        provider.loadDataRepresentation(forTypeIdentifier: type.identifier) { data, _ in
-+            guard let data, let urls = try? JSONDecoder().decode([URL].self, from: data), urls.count > 1 else { return }
-+            Task { await perform(urls) }
-+        }
-+    }
-+
-+    static func itemProvider(urls: [URL], type: UTType) -> NSItemProvider {
-+        let provider = NSItemProvider()
-+        // A batch is only accepted by the matching in-app folder target.
-+        provider.registerDataRepresentation(forTypeIdentifier: type.identifier, visibility: .ownProcess) { complete in
-+            do { complete(try JSONEncoder().encode(urls), nil) }
-+            catch { complete(nil, error) }
-+            return nil
-+        }
-+        return provider
-+    }
-+}
-+
-+#if os(macOS)
-+struct FileHomeBatchDragPreview: View {
-+    let file: FileState.ActiveFile
-+    let count: Int
-+
-+    var body: some View {
-+        FileHomeItemView(file: file, interactionMode: .presentationOnly, coverMode: .cachedOnly)
-+            .frame(width: 180)
-+            .background {
-+                RoundedRectangle(cornerRadius: FileHomeItemView.roundedCornerRadius)
-+                    .fill(.background)
-+            }
-+            .background {
-+                ForEach((1..<min(count, 4)).reversed(), id: \.self) { depth in
-+                    RoundedRectangle(cornerRadius: FileHomeItemView.roundedCornerRadius)
-+                        .fill(.background)
-+                        .strokeBorder(.separator)
-+                        .offset(x: CGFloat(depth) * 5, y: CGFloat(depth) * 5)
-+                }
-+            }
-+            .overlay(alignment: .topTrailing) {
-+                Text(count.formatted())
-+                    .font(.caption.bold().monospacedDigit())
-+                    .foregroundStyle(.white)
-+                    .padding(.horizontal, 7)
-+                    .padding(.vertical, 4)
-+                    .background(Color.accentColor, in: Capsule())
-+                    .offset(x: 5, y: -5)
-+            }
-+            .padding(15)
-+    }
-+}
-+#endif
-```
-
-**File**: `ExcalidrawZ/ContentView+/Detail/Components/FileHomeItemView.swift` (modified, +71/-6)
-```diff
-@@ -225,7 +225,7 @@ struct FileHomeItemView: View {
-                     style: config.style
-                 )
-             )
--            .modifier(FileHomeItemDragModifier(file: file))
-+            .modifier(FileHomeItemDragModifier(file: file, selectionSiblings: selectionSiblings))
-             .modifier(FileHomeItemTransitionVisibilityModifier(fileID: fileID))
-         }
-     }
-@@ -642,10 +642,8 @@ private struct FileHomeItemContentView: View {
-                                     EmptyView()
-                                     // ExcalidrawIconView().frame(height: 8)
-                                 case .localFile:
--                                    FileICloudStatusIndicator(file: file) {
--                                        Image(systemSymbol: .externaldrive)
--                                    }
--                                    .controlSize(.mini)
-+                                    FileICloudStatusIndicator(file: file)
-+                                        .controlSize(.mini)
-                                 case .temporaryFile:
-                                     Image(systemSymbol: .clock)
-                                 case .collaborationFile:
-@@ -854,9 +852,44 @@ private struct FileHomeItemContextMenuModifier: ViewModifier {
+ 
+             // Linked Storage Section
+@@ -245,12 +248,14 @@ struct CompactBrowseRootView: View {
+         
+         ToolbarItemGroup(placement: .automatic) {
+             LinkedStorageAddMenu {
+-                Button {
+-                    isCreateGroupDialogPresented.toggle()
+-                } label: {
+-                    Label(.localizable(.fileHomeButtonCreateNewGroup), systemSymbol: .plusCircleFill)
++                if showsMyFiles {
++                    Button {
++                        isCreateGroupDialogPresented.toggle()
++                    } label: {
++                        Label(.localizable(.fileHomeButtonCreateNewGroup), systemSymbol: .plusCircleFill)
++                    }
++                    .labelStyle(.titleAndIcon)
+                 }
+-                .labelStyle(.titleAndIcon)
+             } label: { isLoading in
+                 if isLoading {
+                     ProgressView()
+@@ -331,6 +336,7 @@ private struct TemporaryFileBrowseRow: View {
  }
  
- private struct FileHomeItemDragModifier: ViewModifier {
-+#if os(macOS)
-+    @Environment(FileState.self) private var fileState
-+    @Environment(ItemDragState.self) private var dragState
-+#endif
-     var file: FileState.ActiveFile
--    
-+    var selectionSiblings: [FileState.ActiveFile]?
-+
-+    @ViewBuilder
-     func body(content: Content) -> some View {
-+#if os(macOS)
-+        if let source = batchCapableSource {
-+            content
-+                .opacity(dragState.isDraggingFileHomeItem(source.item, at: source.url) ? 0.3 : 1)
-+                .onDrag {
-+                    let urls = selectedURLs()
-+                    dragState.beginFileHomeDrag(source.item, batchURLs: urls)
-+                    if urls.count > 1 {
-+                        return FileHomeBatchDrop.itemProvider(urls: urls, type: source.batchType)
-+                    }
-+                    return NSItemProvider(item: source.url.dataRepresentation as NSData, typeIdentifier: source.singleType.identifier)
-+                } preview: {
-+                    let count = selectedURLs().count
-+                    if count > 1 {
-+                        FileHomeBatchDragPreview(file: file, count: count)
-+                    } else {
-+                        content
-+                    }
-+                }
-+        } else {
-+            singleFileDraggable(content)
-+        }
-+#else
-+        singleFileDraggable(content)
-+#endif
-+    }
-+
-+    @ViewBuilder
-+    private func singleFileDraggable(_ content: Content) -> some View {
-         switch file {
-             case .file(let file):
-                 content
-@@ -875,6 +908,38 @@ private struct FileHomeItemDragModifier: ViewModifier {
-                 
-         }
-     }
-+
-+#if os(macOS)
-+    private var batchCapableSource: (item: ItemDragState.DragItem, url: URL, singleType: UTType, batchType: UTType)? {
-+        guard selectionSiblings != nil else { return nil }
-+        switch file {
-+            case .file(let file) where !file.inTrash:
-+                return (.file(file.objectID), file.objectID.uriRepresentation(), .excalidrawFileRow, .excalidrawLibraryFileBatch)
-+            case .localFile(let url):
-+                return (.localFile(url), url, .fileURL, .excalidrawLinkedFileBatch)
-+            default:
-+                return nil
-+        }
-+    }
-+
-+    private func selectedURLs() -> [URL] {
-+        guard let selectionSiblings else { return [] }
-+        switch file {
-+            case .file(let primary) where fileState.selectedFiles.contains(primary):
-+                return selectionSiblings.compactMap {
-+                    guard case .file(let file) = $0, !file.inTrash, fileState.selectedFiles.contains(file) else { return nil }
-+                    return file.objectID.uriRepresentation()
-+                }
-+            case .localFile(let primary) where fileState.selectedLocalFiles.contains(primary):
-+                return selectionSiblings.compactMap {
-+                    guard case .localFile(let url) = $0, fileState.selectedLocalFiles.contains(url) else { return nil }
-+                    return url
-+                }
-+            default:
-+                return []
-+        }
-+    }
-+#endif
- }
- 
- private struct MissingFileHomeItemViewModifier: ViewModifier {
+ struct CompactBrowserDestinationView: View {
++    @AppStorage(AppPreference.showMyFilesInSidebarKey) private var showsMyFiles = true
+     @Environment(\.dismiss) private var dismiss
+     @Environment(\.managedObjectContext) private var viewContext
+     @Environment(\.editMode) private var editMode
+@@ -348,7 +354,9 @@ struct Comp
 ```
 
-**File**: `ExcalidrawZ/ContentView+/Detail/Components/FileICloudStatusIndicator.swift` (modified, +25/-41)
+**File**: `ExcalidrawZ/ContentView+/Detail/Home/CompactIOS/CompactBrowserView.swift` (modified, +1/-1)
 ```diff
-@@ -10,24 +10,6 @@ import SwiftUI
- @MainActor
- struct FileICloudStatusIndicator: View {
-     var file: FileState.ActiveFile
--    
--    var downloadedFallbackView: AnyView?
--    
--    init<Content: View>(
--        file: FileState.ActiveFile,
--        @ViewBuilder downloadedFallbackView: () -> Content
--    ) {
--        self.file = file
--        self.downloadedFallbackView = AnyView(downloadedFallbackView())
--    }
--    
--    init(
--        file: FileState.ActiveFile,
--    ) {
--        self.file = file
--    }
--    
--    @State private var fileStatus: FileStatus? = nil
+@@ -109,7 +109,7 @@ struct CompactBrowserContentView<HomeGroup: ExcalidrawGroup>: View {
+         .navigationBarBackButtonHidden(fileState.currentActiveFile != nil)
+         .onAppear {
+             if let group = group as? Group {
+-                fileState.currentActiveGroup = .group(group)
++                fileState.setActiveGroupIfNeeded(.group(group))
+             } else if let folder = group as? LocalFolder {
+                 fileState.currentActiveGroup = .localFolder(folder)
+             }
+```
+
+**File**: `ExcalidrawZ/ContentView+/Detail/Home/CompactIOS/CompactRecentlyView.swift` (modified, +5/-1)
+```diff
+@@ -28,6 +28,8 @@ struct CompactRecentlyView: View {
+     }
+     
  
-     @ViewBuilder
++    @AppStorage(AppPreference.showMyFilesInSidebarKey) private var showsMyFiles = true
++
      var body: some View {
-@@ -36,33 +18,29 @@ struct FileICloudStatusIndicator: View {
-                 CloudStorageDocumentSyncIndicator(reference: reference)
- 
-             default:
--                iCloudStatusContent
--                    .bindFileStatus(for: file, status: $fileStatus)
--                    .symbolRenderingMode(.multicolor)
--                    .animation(.smooth, value: fileStatus?.iCloudStatus)
-+                FileStatusProvider(file: file) { fileStatus in
-+                    iCloudStatusContent(fileStatus?.iCloudStatus)
-+                        .symbolRenderingMode(.multicolor)
-+                        .animation(.smooth, value: fileStatus?.iCloudStatus)
-+                }
-         }
-     }
- 
--    private var iCloudStatusContent: some View {
-+    // Ready files have no badge, whether they are local or downloaded from iCloud.
-+    private func iCloudStatusContent(_ status: ICloudFileStatus?) -> some View {
-         ZStack {
-             if #available(macOS 26.0, iOS 26.0, *) {
--                switch fileStatus?.iCloudStatus {
-+                switch status {
-                     case .notDownloaded:
-                         Image(systemSymbol: .icloudAndArrowDown)
-                             .drawOnAppear(options: .speed(2))
-                     case .downloading(let progress):
--                        CircularProgressIndicator(
--                            progress: progress ?? 0,
--                            size: 20
--                        )
--                    case .downloaded:
--                        downloadedFallbackView
--                            .drawOnAppear(options: .speed(2))
-+                        downloadProgress(progress)
-                     case .outdated:
-                         Image(systemName: "icloud.dashed")
-                     case .loading:
-                         ProgressView()
--                    case .local:
-+                    case .local, .downloaded:
-                         EmptyView()
-                     case .uploading:
-                         Image(systemSymbol: .icloudAndArrowUp)
-@@ -73,7 +51,7 @@ struct FileICloudStatusIndicator: View {
-                     case .error(_):
-                         Image(systemSymbol: .exclamationmarkTriangle)
-                             .symbolEffect(.drawOn, options: .speed(2), isActive: {
--                                if case .error = fileStatus?.iCloudStatus {
-+                                if case .error = status {
-                                     return true
-                                 }
-                                 return false
-@@ -82,21 +60,16 @@ struct FileICloudStatusIndicator: View {
-                         EmptyView()
+         if #available(iOS 18.0, *) {
+             content()
+@@ -64,7 +66,9 @@ struct CompactRecentlyView: View {
+                     }
                  }
-             } else {
--                switch fileStatus?.iCloudStatus {
-+                switch status {
-                     case .notDownloaded:
-                         Image(systemSymbol: .icloudAndArrowDown)
-                     case .downloading(let progress):
--                        CircularProgressIndicator(
--                            progress: progress ?? 0,
--                            size: 20
--                        )
--                    case .downloaded:
--                        downloadedFallbackView
-+                        downloadProgress(progress)
-                     case .outdated:
-                         Image(systemName: "icloud.dashed")
-                     case .loading:
-                         ProgressView()
--                    case .local:
-+                    case .local, .downloaded:
-                         EmptyView()
-                     case .uploading:
-                         Image(systemSymbol: .icloudAndArrowUp)
-@@ -110,4 +83,15 @@ struct FileICloudStatusIndicator: View {
+                 ToolbarItemGroup(placement: .automatic) {
+-                    NewFileButton(usesFileHomeOpenTransition: true)
++                    if showsMyFiles {
++                        NewFileButton(usesFileHomeOpenTransition: true)
++                    }
+                     CompactContentMoreMenu()
+                 }
              }
-         }
-     }
-+
-+    @ViewBuilder
-+    private func downloadProgress(_ progress: Double?) -> some View {
-+        if let progress {
-+            CircularProgressIndicator(progress: progress, size: 16)
-+        } else {
-+            ProgressView()
-+                .controlSize(.mini)
-+                .accessibilityLabel(Text(.localizable(.cloudStorageStatusDownloading)))
-+        }
-+    }
- }
 ```
 
-**File**: `ExcalidrawZ/ContentView+/Detail/Components/HomeFolderItemView.swift` (modified, +6/-4)
+**File**: `ExcalidrawZ/ContentView+/Detail/Home/HomeView.swift` (modified, +7/-4)
 ```diff
-@@ -29,13 +29,14 @@ struct HomeFolderItemView: View {
-             Image(systemSymbol: .folderFill)
-                 .resizable()
-                 .scaledToFit()
--                .frame(height: 24)
-+                .frame(width: 30, height: 24)
-                 .foregroundStyle(Color(red: 12/255.0, green: 157/255.0, blue: 229/255.0))
-             
-             VStack(alignment: .leading) {
-                 Text(name)
-                     .font(.headline)
--                    .lineLimit(1)
-+                    .lineLimit(2)
-+                    .fixedSize(horizontal: false, vertical: true)
-                 if #available(macOS 13.0, iOS 16.0, *) {
-                     Text(localizable: .homeGroupItemsFormatter(itemsCount))
-                         .font(.footnote)
-@@ -44,8 +45,9 @@ struct HomeFolderItemView: View {
-                    
-                 }
+@@ -163,6 +163,7 @@ struct HomeView: View {
+ }
+ 
+ struct RecentlyFilesProvider: View {
++    @AppStorage(AppPreference.showMyFilesInSidebarKey) private var showsMyFiles = true
+     @Environment(\.scenePhase) private var scenePhase
+     @Environment(\.colorScheme) private var colorScheme
+     @Environment(LocalFolderState.self) private var localFolderState
+@@ -259,7 +260,8 @@ struct RecentlyFilesProvider: View {
+     }
+     
+     var body: some View {
+-        content(recentlyFiles)
++        content(recentlyFiles.filter { showsMyFiles || !$0.isInMyFiles })
++            .onChange(of: showsMyFiles) { _, _ in getRecentlyFiles() }
+             .watch(value: linkedFolderIndex.recentFiles) { _ in
+                 getRecentlyFiles()
              }
--                   
--            Spacer()
-+            .frame(maxWidth: .infinity, alignment: .leading)
-+            .layoutPriority(1)
-+
-             if let localFolder {
-                 LocalFolderAvailabilityIndicator(folder: localFolder)
-             }
+@@ -314,9 +316,10 @@ struct RecentlyFilesProvider: View {
+         
+         var allDatedFiles: [FileState.ActiveFile : Date] = [:]
+         
+-        // files
+-        files.forEach { file in
+-            allDatedFiles[.file(file)] = file.visitedAt ?? file.updatedAt ?? file.createdAt ?? .distantPast
++        if showsMyFiles {
++            files.forEach { file in
++                allDatedFiles[.file(file)] = file.visitedAt ?? file.updatedAt ?? file.createdAt ?? .distantPast
++            }
+         }
+         
+         // Linked-folder disk work is owned by the background index, independent of Home.
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #206** (2026-12-14): Fix BYOK Base URL field crashing or resetting the editor on iPad (@nenkoru)
 - **PR #203** (2026-12-05): => 3.0.1 (@chocoford)
+- **PR #201** (2026-12-14): Add a setting to hide My Files in the sidebar (@maxmeis)
 - **PR #198** (2026-12-03): => 3.0.0 (@chocoford)
 - **PR #197** (closed): fix: keep PDF import actions visible on iPad (@lenard-d)
 - **PR #196** (closed): Simplify presentation and chat welcome views (@lenard-d)
-- **PR #195** (closed): fix: use configured iCloud container at runtime (@lenard-d)
-- **PR #194** (2026-10-18): => 2.5.0 (@chocoford)
 
 ---
 
@@ -2227,51 +2063,32 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in CHANGELOG.md
+## X. BYOK Base URL field crashing or resetting the editor on iPad
 
 **RULE**:
-When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in chocoford/ExcalidrawZ. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `ExcalidrawZ/Settings/AISettings/AISettingsView+BYOKConnection.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in chocoford/ExcalidrawZ. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `a607301b`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d997b1f2`: BYOK Base URL field crashing or resetting the editor on iPad. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `ExcalidrawZ/Settings/AISettings/AISettingsView+BYOKConnection.swift`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```swift
 // Verified production-grade fix pattern:
-## 3.0.1
-
-Requires macOS 14+, iOS 17+, or iPadOS 17+.
-
-#### Features
-
-- Added automatic daily backups on iPhone and iPad. Browse, preview, and export backups in Settings.
-- On Mac, drag a selection box around drawings in the file browser and move selected drawings together between groups or between Linked Folders.
-- Added an option in Settings to turn off automatic freehand stroke closing for handwriting.
-
-#### Optimizations
-
-- Refined the iPad sidebar for touch and moved New File next to New Folder when the sidebar is hidden.
-- Improved the sizing of Settings, upgrade, folder creation, PDF, and math sheets on iPad. File History on iPhone and iPad now shows a preview, timestamp, file size, and element count for each version.
-- Linked iCloud Drive folders now show when a download is needed, can be downloaded again from the app, and show clearer progress for their files.
-
-#### Bug fixed
-
-- Preserved the latest edits when saving, exporting, or moving temporary drawings, including drawings opened from other apps on iPhone and iPad.
-- Removed deleted Linked Folder drawings from Recently visited immediately and prevented pending saves from recreating them.
-- Fixed model selection when sw
+                        // No .keyboardType(.URL): on iPadOS 27.2 the URL keyplane crashes
+                        // UIKit's keyboard (predictive on) or resets this sheet (predictive off).
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```swift
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+                        .keyboardType(.URL)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `a607301b` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d997b1f2` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
