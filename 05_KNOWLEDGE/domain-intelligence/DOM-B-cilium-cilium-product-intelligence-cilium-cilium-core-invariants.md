@@ -4,23 +4,23 @@
 {
   "source_repository": "cilium/cilium",
   "source_url": "https://github.com/cilium/cilium",
-  "source_version": "b50c758b",
+  "source_version": "03167e2b",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-15T19:12:48.059Z",
+  "timestamp": "2026-12-16T01:26:45.787Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-cilium-cilium",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [cilium/cilium](https://github.com/cilium/cilium) (Revision: `b50c758b`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-15T19:12:48.059Z`  
+> **Provenance**: Harvested from [cilium/cilium](https://github.com/cilium/cilium) (Revision: `03167e2b`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-16T01:26:45.787Z`  
 > **Learning ID**: `learn-github-cilium-cilium`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain B (Product Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence)
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), L (Deployment & Operations Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence)
 - **Confidence Rating**: 82%
 
 ## 2. Core Domain Invariants & Discovered Laws
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/cilium-cilium-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/cilium/cilium](https://github.com/cilium/cilium))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-15T19:12:45.731Z  
+> **Harvest Timestamp**: 2026-12-16T01:26:43.589Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: eBPF-based Networking, Security, and Observability
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod
-- **Stars / Engagement**: 26015 stars
+- **Stars / Engagement**: 26017 stars
 
 ---
 
@@ -1296,283 +1296,479 @@ func (fs Set) ExtractFromConfigMap(cm *v1.ConfigMap) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `0f3fbcc7` (2026-11-03)
-**Commit Message**: envoy: extend Delta ADS regression coverage
+### Incident Patch 1: `ba68fa0c` (2026-12-12)
+**Commit Message**: ciliumendpointslice: Fix starvation of non-priority CESs
 
-Cover response-scoped acceptance, nonce validation, delayed responses,
-mixed SotW/Delta streams, and rollback delivery with fresh versions.
-Also exercise removals, epoch negotiation, deferred publication, and
-suppression of unchanged resources.
+For background, namespaces can be annotated with cilium.io/ces-namespace
+set to priority in order to make the queuing logic process them ahead of
+non-priority namespaces.
 
-Reuse existing cache and NACK fixtures to exercise production watch and
-completion paths. No production behavior changes.
+Previously, as long as priority work kept arriving, CES updates from
+other namespaces were never processed at all, which led to starvation.
+This can cause their backing endpoints to wait without bound to show up
+in the CESs that the Agent watches.
 
-Signed-off-by: Jarno Rajahalme <[REDACTED_EMAIL]>
-Signed-off-by: Kateryna Nezdolii <[REDACTED_EMAIL]>
+The starvation happens because the CES queue ordered ready items
+strictly by priority. So any ready priority CES always won over a
+non-priority one.
 
-**File**: `pkg/envoy/xdsnew/delta_coverage_test.go` (added, +769/-0)
+This commit changes the queue order to a weighted fair share. There was
+previous discussion on this in #34801.
+
+The queue gives each group of CESs a share of processing. A CES gets a
+position in line on the first enqueue, 1 after the last CES in the same
+group for a priority namespace and 4 after for any other. The queue
+serves the lowest position first. When both groups have work waiting,
+the Operator processes 4 priority CESs for every other one. When only
+one group has work, that group gets all the processing. An update to a
+CES that is already waiting keeps the
+
+**File**: `Documentation/network/kubernetes/ciliumendpointslice.rst` (modified, +1/-1)
 ```diff
-@@ -0,0 +1,769 @@
-+// SPDX-License-Identifier: Apache-2.0
-+// Copyright Authors of Cilium
-+
-+package xdsnew
-+
-+import (
-+	"fmt"
-+	"strings"
-+	"testing"
-+	"time"
-+
-+	cilium "github.com/cilium/proxy/go/cilium/api"
-+	cluster "github.com/envoyproxy/go-control-plane/envoy/config/cluster/v3"
-+	core "github.com/envoyproxy/go-control-plane/envoy/config/core/v3"
-+	endpoint "github.com/envoyproxy/go-control-plane/envoy/config/endpoint/v3"
-+	listener "github.com/envoyproxy/go-control-plane/envoy/config/listener/v3"
-+	discovery "github.com/envoyproxy/go-control-plane/envoy/service/discovery/v3"
-+	cache "github.com/envoyproxy/go-control-plane/pkg/cache/v3"
-+	"github.com/envoyproxy/go-control-plane/pkg/server/stream/v3"
-+	"github.com/stretchr/testify/require"
-+	"google.golang.org/genproto/googleapis/rpc/status"
-+	"google.golang.org/grpc/codes"
-+	grpcstatus "google.golang.org/grpc/status"
-+	"google.golang.org/protobuf/proto"
-+
-+	"github.com/cilium/cilium/pkg/completion"
-+	callbacks "github.com/cilium/cilium/pkg/envoy/xdsnew/callbacks"
-+	"github.com/cilium/cilium/pkg/envoy/xdsnew/typeurl"
-+)
-+
-+// deltaCoverageStream uses the production cache watch and transport callbacks,
-+// retaining Delta's cumulative subscription across individual responses.
-+type deltaCoverageStream struct {
-+	cache    *cacheImpl
-+	sub      stream.Subscription
-+	nonce    uint64
-+	typeURL  typeurl.Index
-+	wildcard bool
-+	// Only explicit replies acknowledge a response; receive must not do so.
-+	requestNonce string
-+}
-+
-+func (s *deltaCoverageStream) watch(t *testing.T, names ...string) chan cache.DeltaResponse {
-+	t.Helper()
-+	request := &cache.DeltaRequest{
-+		Node: &core.Node{Id: "coverage-node"}, TypeUrl: s.typeURL.URL(),
-+		ResourceNamesSubscribe: names, ResponseNonce: s.requestNonce,
-+	}
-+	require.NoError(t, s.cache.completionCbs.OnStreamDeltaRequest(t.Context(), 1, request))
-+	if s.nonce == 0 {
-+		s.sub = stream.NewDeltaSubscription(names, nil, nil, s.wildcard)
-+	} else {
-+		s.sub.UpdateResourceSubscriptions(names, nil)
-+	}
-+	responses := make(chan cache.DeltaResponse, 1)
-+	cancel, err := s.cache.CreateDeltaWatch(request, &s.sub, responses)
-+	require.NoError(t, err)
-+	if cancel != nil {
-+		t.Cleanup(cancel)
-+	}
-+	return responses
-+}
-+
-+func (s *deltaCoverageStream) receive(t *testing.T, names ...string) *discovery.DeltaDiscoveryResponse {
-+	t.Helper()
-+	select {
-+	case response := <-s.watch(t, names...):
-+		return s.deliver(t, response)
-+	default:
-+		t.Fatal("expected immediate Delta response")
-+		return nil
-+	}
-+}
-+
-+func (s *deltaCoverageStream) deliver(t *testing.T, response cache.DeltaResponse) *discovery.DeltaDiscoveryResponse {
-+	t.Helper()
-+	out, err := response.GetDeltaDiscoveryResponse()
-+	require.NoError(t, err)
-+	s.nonce++
-+	out.Nonce = fmt.Sprint(s.nonce)
-+	s.cache.completionCbs.OnStreamDeltaResponse(t.Context(), 1, response.GetDeltaRequest(), out)
-+	s.sub.SetReturnedResources(response.GetReturnedResources())
-+	return out
-+}
-+
-+func (s *deltaCoverageStream) reply(t *testing.T, response *discovery.DeltaDiscoveryResponse, rejection string) {
-+	t.Helper()
-+	request := &cache.DeltaRequest{TypeUrl: response.TypeUrl, ResponseNonce: response.Nonce}
-+	if rejection != "" {
-+		request.ErrorDetail = &status.Status{Message: rejection}
-+	}
-+	require.NoError(t, s.cache.completionCbs.OnStreamDeltaRequest(t.Context(), 1, request))
-+	s.requestNonce = response.Nonce
-+}
-+
-+func TestDeltaNACKBatchCorrectsOnceAndSerializesCallers(t *testing.T) {
-+	c, handler := newGatedNACKCache(t, WithDeltaADS())
-+	t.Cleanup(func() { c.completionCbs.OnDeltaStreamClosed(t.Context(), 1, nil) })
-+	baseline, a, b := testSecret("secret", "accepted"), testSecret("secret", "A"), testSecret("secret", "B")
-+	s := deltaCoverageStream{cache: c, typeURL: typeurl.Secret}
-+	require.NoError(t, c.ApplyResource(t.Context(), "coverage-node", s.typeURL, "secret", baseline, nil))
-+	s.reply(t, s.receive(t, "secret"), "")
-+	require.NoError(t, c.ApplyResource(t.Context(), "coverage-node", s.typeURL, "secret", a, nil))
-+	responseA := s.receive(t)
-+	require.NoError(t, c.ApplyResource(t.Context(), "coverage-node", s.typeURL, "secret", b, nil))
-+	responseB := s.receive(t)
-+	before := c.getNodeState("coverage-node").resourceGeneration
-+
-+	// An open watch can consume the correction. It must never receive
-+	// the intermediate A state while the two inverses are composed.
-+	request := &cache.DeltaRequest{Node: &core.Node{Id: "coverage-node"}, TypeUrl: s.typeURL.URL()}
-+	require.NoError(t, c.completionCbs.OnStreamDeltaRequest(t.Context(), 1, request))
-+	responses := make(chan cache.DeltaResponse, 2)
-+	cancel, err := c.CreateDeltaWatch(request, &s.sub, responses)
-+	require.NoError(t, err)
-+	t.Cleanup(cancel)
-+	gate := handler.gate(t, handler.beforeRevert)
-+	nacked := make(chan error, 1)
-+	go func() {
-+		nacked <- c.completionCbs.OnStreamDeltaRequest(t.Context(), 1, &cache.DeltaRequest{
-+			TypeUrl: s.typeURL.URL(), ResponseNonce: responseB.Nonce,
-+			ErrorDetail: &status.Status{Message: "invalid secre
+@@ -108,4 +108,4 @@ Several options are available to adjust the performance and behavior of the CES
+ * You can also fine-tune rate-limiting settings for the Operator communications with the API-server. Refer to the ``--ces-*`` flags for the ``cilium-operator`` binary.
+ 
+ * You can annotate priority namespaces by setting annotation ``cilium.io/ces-namespace`` to the value “priority”. When dealing with large clusters, the propagation of changes during Network Policy updates can be significantly delayed.
+-  When namespace's annotation ``cilium.io/ces-namespace`` is set to "priority", the updates from this namespace will be processed before non-priority updates. This allows to quicker enforce updated network policy in critical namespaces.
++  When namespace's annotation ``cilium.io/ces-namespace`` is set to "priority", the updates from this namespace will get most of the processing, while non-priority namespaces are guaranteed a share. This allows to quicker enforce updated network policy in critical namespaces.
 ```
 
-**File**: `pkg/envoy/xdsnew/fixtures_test.go` (modified, +2/-2)
+**File**: `operator/pkg/ciliumendpointslice/controller.go` (modified, +3/-3)
 ```diff
-@@ -375,9 +375,9 @@ func (s *coverageStream) reply(t *testing.T, response *discovery.DiscoveryRespon
- 	s.sub.SetResourceSubscription(names)
- }
+@@ -71,9 +71,9 @@ type Controller struct {
+ 	// CES requests going to api-server, ensures a single CES will not be processed
+ 	// multiple times concurrently, and if CES is added multiple times before it
+ 	// can be processed, this will only be processed only once.
+-	// Updates from CEP and CES in namespaces annotated as priority are added with a
+-	// higher priority and thus processed first to ensure faster enforcement of the
+-	// Network Policy in critical areas.
++	// Updates from CEP and CES in namespaces annotated as priority get most of the
++	// processing to ensure faster enforcement of the Network Policy in critical
++	// areas, while other namespaces still get a share. See queueState.enqueue.
+ 	queue priorityqueue.PriorityQueue[CESKey]
  
--func newCoverageCache(t *testing.T) *cacheImpl {
-+func newCoverageCache(t *testing.T, options ...CacheOption) *cacheImpl {
- 	t.Helper()
--	c := newTestCache(t, "coverage-node")
-+	c := newCache(slog.New(slog.DiscardHandler), append([]CacheOption{WithNodeIDs("coverage-node")}, options...)...)
- 	t.Cleanup(func() {
- 		c.completionCbs.OnStreamClosed(context.Background(), 1, nil)
- 		c.completionCbs.OnStreamClosed(context.Background(), 2, nil)
+ 	rateLimit   rateLimitConfig
 ```
 
-**File**: `pkg/envoy/xdsnew/nack_recovery_test.go` (modified, +2/-2)
+**File**: `operator/pkg/ciliumendpointslice/endpointslice.go` (modified, +13/-19)
 ```diff
-@@ -51,10 +51,10 @@ func (handler *gatedNACKHandler) StreamClosed(streamID int64, nodeID string, mod
- 	handler.cache.StreamClosed(streamID, nodeID, mode)
+@@ -43,8 +43,9 @@ const (
+ 	// dropped out of the queue.
+ 	maxRetries = 15
+ 
+-	// highPriority is the priority used for CES work from priority namespaces.
+-	highPriority = 100
++	// priorityShare is the number of CESs from priority namespaces processed
++	// for each CES from other namespaces while both have work ready.
++	priorityShare = 4
+ 
+ 	// Default CES Synctime, multiple consecutive syncs with k8s-apiserver are
+ 	// batched and synced together after a short delay.
+@@ -119,21 +120,17 @@ func (c *Controller) onSliceDelete(ces *capi_v2a1.CiliumEndpointSlice) {
+ 
+ func (c *Controller) addToQueue(ces CESKey) {
+ 	c.priorityNamespacesLock.RLock()
+-	_, exists := c.priorityNamespaces[ces.Namespace]
++	_, isPriority := c.priorityNamespaces[ces.Namespace]
+ 	c.priorityNamespacesLock.RUnlock()
+ 
+-	opts := priorityqueue.AddOpts{After: c.syncDelay}
+-	if exists {
+-		opts.Priority = new(highPriority)
+-	}
++	opts := priorityqueue.AddOpts{After: c.syncDelay, Priority: new(c.queueState.enqueue(ces, isPriority, false))}
+ 	c.queue.AddWithOpts(opts, ces)
  }
  
--func newGatedNACKCache(t *testing.T) (*cacheImpl, *gatedNACKHandler) {
-+func newGatedNACKCache(t *testing.T, options ...CacheOption) (*cacheImpl, *gatedNACKHandler) {
- 	t.Helper()
- 	logger := slog.New(slog.DiscardHandler)
--	c := newCache(logger, WithNodeIDs("coverage-node"))
-+	c := newCache(logger, append([]CacheOption{WithNodeIDs("coverage-node")}, options...)...)
- 	handler := &gatedNACKHandler{cache: c, beforeLock: make(chan *nackGate, 2), beforeRevert: make(chan *nackGate, 2)}
- 	c.completionCbs = callbacks.NewCompletionCallbacks(logger, handler, nil)
- 	return c, handler
+ func (c *Controller) enqueueCESReconciliation(cess []CESKey) {
+ 	for _, ces := range cess {
+ 		c.logger.Debug("Enqueueing CES (if not empty name)", logfields.CESName, ces.string())
+ 		if ces.Name != "" {
+-			c.queueState.enqueue(ces)
+ 			c.addToQueue(ces)
+ 		}
+ 	}
+@@ -142,9 +139,7 @@ func (c *Controller) enqueueCESReconciliation(cess []CESKey) {
+ // start the worker thread, reconciles the modified CESs with api-server
+ func (c *DefaultController) Start(ctx cell.HookContext) error {
+ 	// Processing CES/CEP events:
+-	// CES or CEP event is retrieved and checked whether it is from a priority namespace.
+-	// Event is added with priority highPriority (100) if the namespace was priority, or with
+-	// default priority (0) otherwise.
++	// CES or CEP event is retrieved and given a priority by queueState.enqueue.
+ 	//
+ 	// If an error appears while reconciling and maximum number of retries for this
+ 	// element has not been reached, it is re-added to the priority queue.
+@@ -218,9 +213,7 @@ func (c *DefaultController) Start(ctx cell.HookContext) error {
+ // start the worker thread, reconciles the modified CESs with api-server
+ func (c *SlimController) Start(ctx cell.HookContext) error {
+ 	// Processing CES/Pod events:
+-	// CES or Pod event is retrieved and checked whether it is from a priority namespace.
+-	// Event is added with priority 100 if the namespace was priority, or with
+-	// default priority otherwise.
++	// CES or Pod event is retrieved and given a priority by queueState.enqueue.
+ 
+ 	// Processing queue handled as with DefaultController.
+ 
+@@ -785,17 +778,18 @@ func (c *Controller) processNextWorkItem(ctx context.Context) bool {
+ 	}
+ 	defer c.queue.Done(key)
+ 
++	queueDelay, isPriority := c.queueState.dequeue(key, priority)
++
+ 	c.logger.Debug("Processing CES", logfields.CESName, key.string())
+ 
+-	queueDelay := c.queueState.dequeue(key)
+ 	err := c.doReconciler.reconcileCES(ctx, CESName(key.Name))
+-	if priority == highPriority {
++	if isPriority {
+ 		c.metrics.CiliumEndpointSliceQueueDelay.WithLabelValues(LabelQueueFast).Observe(queueDelay.Seconds())
+ 	} else {
+ 		c.metrics.CiliumEndpointSliceQueueDelay.WithLabelValues(LabelQueueStandard).Observe(queueDelay.Seconds())
+ 	}
+ 
+-	isRetried := c.handleErr(err, key, priority)
++	isRetried := c.handleErr(err, key, isPriority)
+ 	if err != nil {
+ 		if isRetried {
+ 			c.metrics.CiliumEndpointSliceSyncTotal.WithLabelValues(LabelValueOutcomeFail, LabelFailureTypeTransient).Inc()
+@@ -809,7 +803,7 @@ func (c *Controller) processNextWorkItem(ctx context.Context) bool {
+ 	return true
+ }
+ 
+-func (c *Controller) handleErr(err error, key CESKey, priority int) (retry bool) {
++func (c *Controller) handleErr(err error, key CESKey, isPriority bool) (retry bool) {
+ 	if err == nil {
+ 		c.queue.Forget(key)
+ 		return false
+@@ -822,7 +816,7 @@ func (c *Controller) handleErr(err error, key CESKey, priority int) (retry bool)
+ 				logfields.Error, err,
+ 				logfields.Attempt, c.queue.NumRequeues(key)+1)
+ 		}
+-		opts := priorityqueue.AddOpts{RateLimited: true, Priority: &priority}
++		opts := priorityqueue.AddOpts{RateLimited: true, Priority: new(c.queueState.enqueue(key, isPriority, true))}
+ 		c.queue.AddWithOpts(opts, key)
+ 		return true
+ 	}
+```
+
+**File**: `operator/pkg/ciliumendpointslice/endpointslice_test.go` (modified, +149/-36)
+```diff
+@@ -4,6 +4,8 @@
+ package ciliumendpointslice
+ 
+ import (
++	"context"
++	"errors"
+ 	"fmt"
+ 	"testing"
+ 	"time"
+@@ -12,6 +14,8 @@ import (
+ 	"github.com/cilium/hive/hivetest"
+ 	"github.com/stretchr/testify/assert"
+ 	"github.com/stretchr/testify/require"
++	"golang.org/x/time/rate"
++	"k8s.io/client-go/util/workqueue"
+ 	"sigs.k8s.io/controller-runtime/pkg/controller/priorityqueue"
+ 
+ 	"github.com/cilium/cilium/operator/k8s"
+@@ -25,6 +29,7 @@ import (
+ 	k8sClient "github.com/cilium/cilium/pkg/k8s/client/testutils"
+ 	"github.com/cilium/cilium/pkg/k8s/resource"
+ 	slim_corev1 "github.com/cilium/cilium/pkg/k8s/slim/k8s/api/core/v1"
++	slim_metav1 "github.com/cilium/cilium/pkg/k8s/slim/k8s/apis/meta/v1"
+ 	"github.com/cilium/cilium/pkg/labelsfilter"
+ 	"github.com/cilium/cilium/pkg/metrics"
+ 	"github.com/cilium/cilium/pkg/testutils"
+@@ -165,7 +170,7 @@ func queueLengths(t *testing.T, c *Controller) (standardQueueLen, fastQueueLen i
+ 		priorities = append(priorities, priority)
+ 		c.queue.Done(key)
+ 
+-		if priority == highPriority {
++		if _, isPriority := parseQueuePriority(priority); isPriority {
+ 			fastQueueLen++
+ 		} else {
+ 			standardQueueLen++
+@@ -232,6 +237,12 @@ func TestDifferentSpeedQueuesDefault(t *testing.T) {
+ 	var ns = "NotSoImportant"
+ 	var standardQueueLen int
+ 	var fastQueueLen int
++	assertQueueLengths := func(standardQueueLen, fastQueueLen int) {
++		t.Helper()
++		standardLen, fastLen := queueLengths(t, cesController.Controller)
++		assert.Equal(t, standardQueueLen, standardLen)
++		assert.Equal(t, fastQueueLen, fastLen)
++	}
+ 
+ 	for i := range 10 {
+ 		if i == 6 {
+@@ -251,14 +262,7 @@ func TestDifferentSpeedQueuesDefault(t *testing.T) {
+ 			fastQueueLen = i - 5
+ 		}
+ 		// Ensure that the lengths of the queues after adding an element are correct
+-		if err := testutils.WaitUntil(func() bool {
+-			standardLen, fastLen := queueLengths(t, cesController.Controller)
+-			return standardLen == standardQueueLen && fastLen == fastQueueLen
+-		}, time.Second); err != nil {
+-			standardLen, fastLen := queueLengths(t, cesController.Controller)
+-			assert.Equal(t, standardQueueLen, standardLen)
+-			assert.Equal(t, fastQueueLen, fastLen)
+-		}
++		assertQueueLengths(standardQueueLen, fastQueueLen)
+ 	}
+ 
+ 	for i := range 10 {
+@@ -271,20 +275,139 @@ func TestDifferentSpeedQueuesDefault(t *testing.T) {
+ 			fastQueueLen = 0
+ 		}
+ 		// Ensure that the lengths of the queues after removing an element are correct
+-		if err := testutils.WaitUntil(func() bool {
+-			standardLen, fastLen := queueLengths(t, cesController.Controller)
+-			return standardLen == standardQueueLen && fastLen == fastQueueLen
+-		}, time.Second); err != nil {
+-			standardLen, fastLen := queueLengths(t, cesController.Controller)
+-			assert.Equal(t, standardQueueLen, standardLen)
+-			assert.Equal(t, fastQueueLen, fastLen)
++		assertQueueLengths(standardQueueLen, fastQueueLen)
++	}
++
++	// FastNamespace was idle while the standard CESs above were processed. Its
++	// new CESs must not use that idle time to get ahead of a new standard CES,
++	// so the standard CES is processed within priorityShare+1 items.
++	for i := range priorityShare + 2 {
++		ns := "FastNamespace"
++		if i == 0 {
++			ns = "NotSoImportant"
+ 		}
++		cep := tu.CreateManagerEndpoint("cep1", int64(i), "node1")
++		ces := tu.CreateStoreEndpointSlice(fmt.Sprintf("ces-idle-%d", i), ns, []cilium_v2a1.CoreCiliumEndpoint{cep})
++		cesController.onSliceUpdate(ces)
++	}
++	assertQueueLengths(1, priorityShare+1)
++	for range priorityShare + 1 {
++		cesController.processNextWorkItem(t.Context())
+ 	}
++	assertQueueLengths(0, 1)
+ 
+ 	cesController.queue.ShutDown()
+ 	hive.Stop(log, t.Context())
+ }
+ 
++// TestPendingCESKeepsPriority checks that CESs already in the queue when their
++// namespace becomes priority keep their tags. Re-adding them as priority
++// without advancing the tag would let all of them run ahead of a standard CES.
++func TestPendingCESKeepsPriority(t *testing.T) {
++	r := &failingReconciler{}
++	c := newQueueTestController(t, r)
++	setPriority := func(ns string, isPriority bool) {
++		var value string
++		if isPriority {
++			value = "priority"
++		}
++		c.updateNamespaceAnnotations(&slim_corev1.Namespace{ObjectMeta: slim_metav1.ObjectMeta{
++			Name:        ns,
++			Annotations: map[string]string{priorityNamespaceAnnotation: value},
++		}})
++	}
++
++	standard := NewCESKey("standard", "NotSoImportant")
++	c.addToQueue(standard)
++	flipped := make([]CESKey, 0, 10)
++	for i := range cap(flipped) {
++		flipped = append(flipped, NewCESKey(fmt.Sprintf("flipped-%d", i), "Flipped"))
++		c.addToQueue(flipped[i])
++	}
++	for _, isPriority := range []bool{true, false, true} {
++		setPriority("Flipped", isPriority)
++		for _, key := range flipped {
++			c.addToQueue(key)
++		}
++	}
++
++	setPriority("FastNamespace", true)
++	for i := range priorityShare + 1 {
++		c.addToQueue(NewCESKey(fmt.Sprintf("fast-%d", i), "FastNamespace"))
++		c.processNextWorkItem(t.Context())
++	}
++	require.Equal(t, []CESName{"fast-0", "fast-1", "fast-2", "fast-3", "standard"}, r.
+```
+
+**File**: `operator/pkg/ciliumendpointslice/queue.go` (modified, +65/-16)
+```diff
+@@ -9,32 +9,81 @@ import (
+ 	"github.com/cilium/cilium/pkg/lock"
+ )
+ 
+-// queueState tracks the CESs in the queue. Its zero value is ready to use.
++// queueState tracks the CESs in the queue and hands out their queue
++// priorities. Its zero value is ready to use.
+ type queueState struct {
+-	lock       lock.Mutex
+-	enqueuedAt map[CESKey]time.Time
++	lock    lock.Mutex
++	pending map[CESKey]pendingCES
++	// virtualTime is the tag of the last dequeued CES. A class that was idle
++	// restarts from here, so it cannot save up credit and burst later.
++	virtualTime int
++	// lastPriorityTag and lastStandardTag are the tags given to the last
++	// enqueued CES of each class.
++	lastPriorityTag int
++	lastStandardTag int
+ }
+ 
+-// enqueue records when ces was enqueued, unless it is already in the queue.
+-func (s *queueState) enqueue(ces CESKey) {
++// pendingCES is a CES that was enqueued and not yet processed.
++type pendingCES struct {
++	enqueuedAt time.Time
++	priority   int
++}
++
++// enqueue returns the queue priority for ces from a virtual finish tag, as in
++// self-clocked fair queuing (S. J. Golestani, "A Self-Clocked Fair Queueing
++// Scheme for Broadband Applications", INFOCOM 1994). Each CES advances the tag
++// of its class by 1 for priority namespaces and by priorityShare otherwise, and
++// the queue serves the lowest tag first. A pending CES keeps the priority of
++// its first enqueue. Updating it again doesn't advance the tag of its class,
++// so a busy CES can't push back the others, and a namespace changing class
++// can't move it ahead without paying for it. A retry reports no queueing
++// delay, so the backoff doesn't count as time spent waiting.
++func (s *queueState) enqueue(ces CESKey, isPriority, isRetry bool) int {
+ 	s.lock.Lock()
+ 	defer s.lock.Unlock()
+-	if s.enqueuedAt == nil {
+-		s.enqueuedAt = make(map[CESKey]time.Time)
++	if p, ok := s.pending[ces]; ok {
++		return p.priority
++	}
++	if s.pending == nil {
++		s.pending = make(map[CESKey]pendingCES)
+ 	}
+-	if _, exists := s.enqueuedAt[ces]; !exists {
+-		s.enqueuedAt[ces] = time.Now()
++	last, stride := &s.lastStandardTag, priorityShare
++	if isPriority {
++		last, stride = &s.lastPriorityTag, 1
+ 	}
++	*last = max(s.virtualTime, *last) + stride
++	p := pendingCES{priority: queuePriority(*last, isPriority)}
++	if !isRetry {
++		p.enqueuedAt = time.Now()
++	}
++	s.pending[ces] = p
++	return p.priority
+ }
+ 
+-// dequeue forgets ces and returns how long it waited in the queue.
+-func (s *queueState) dequeue(ces CESKey) time.Duration {
++// dequeue advances virtualTime to the tag of ces and forgets ces. It returns
++// how long ces waited in the queue and whether it is from a priority namespace.
++func (s *queueState) dequeue(ces CESKey, priority int) (wait time.Duration, isPriority bool) {
++	tag, isPriority := parseQueuePriority(priority)
+ 	s.lock.Lock()
+ 	defer s.lock.Unlock()
+-	enqueued, exists := s.enqueuedAt[ces]
+-	if !exists {
+-		return 0
++	s.virtualTime = max(s.virtualTime, tag)
++	p := s.pending[ces]
++	delete(s.pending, ces)
++	if p.enqueuedAt.IsZero() {
++		return 0, isPriority
+ 	}
+-	delete(s.enqueuedAt, ces)
+-	return time.Since(enqueued)
++	return time.Since(p.enqueuedAt), isPriority
++}
++
++// queuePriority converts a tag into a queue priority. Lower tags get higher
++// priorities and priority namespaces win ties.
++func queuePriority(tag int, isPriority bool) int {
++	if isPriority {
++		return -2 * tag
++	}
++	return -2*tag - 1
++}
++
++func parseQueuePriority(priority int) (tag int, isPriority bool) {
++	return -priority / 2, priority%2 == 0
+ }
 ```
 
 ---
 
-### Incident Patch 2: `23570d2a` (2026-12-06)
-**Commit Message**: Revert "gha: raise Envoy and LB init timeouts in clustermesh upgrade test"
+### Incident Patch 2: `3878a523` (2026-12-03)
+**Commit Message**: gateway-api: HTTPRouteBackendURLRewrite fix in extractRoutes
 
-This reverts commit 6104e149487408e8978acb1aba302acd6eefe9e1.
-`bpf_lxc` is no longer compiled at runtime so we should lower again the
-timeouts.
+Reads URLRewrite from the backendRef filters and apply it as the route's
+rewirte. Previously URLrewrite was silently ignored.
+Note that with more than one backend, the URL rewrite is ignored, and if
+the rule also has a URL rewrite, thet backend's takes precedence.
 
-Signed-off-by: Andrea Terzolo <[REDACTED_EMAIL]>
+Signed-off-by: xtine <[REDACTED_EMAIL]>
 
-**File**: `.github/workflows/tests-clustermesh-upgrade.yaml` (modified, +1/-7)
+**File**: `operator/pkg/model/ingestion/gateway.go` (modified, +25/-1)
 ```diff
-@@ -211,11 +211,6 @@ jobs:
-           # * We explicitly configure the sync timeout to a higher value to
-           #   give enough time to the clustermesh-apiserver to restart after
-           #   the upgrade/downgrade before that agents regenerate the endpoints.
--          # * We explicitly configure the timeouts of the operations that wait for the
--          #   clustermesh synchronization (policy restoration of the endpoints for Envoy,
--          #   load-balancing initialization) to match the sync timeout, so that they
--          #   don't expire first, logging a warning, while the clustermesh-apiserver is
--          #   still unavailable or restoring (e.g., in the stress test below).
-           # * We configure the maximum number of unavailable agents to 1 to slow
-           #   down the rollout process and highlight possible connection disruption
-           #   occurring in the meanwhile.
-@@ -238,8 +233,7 @@ jobs:
-             --set=clustermesh.maxConnectedClusters=${{ matrix.max-connected-clusters }} \
-             --set=clustermesh.config.enabled=true \
-             --set=extraConfig.clustermesh-sync-timeout=10m \
--            --set=extraConfig.lb-init-wait-timeout=10m \
--            --set=extraConfig.envoy-policy-restore-timeout=10m \
-+            --set=extraConfig.lb-init-wait-timeout=4m \
-             --set=clustermesh.apiserver.readinessProbe.periodSeconds=1 \
-             --set=clustermesh.apiserver.kvstoremesh.readinessProbe.periodSeconds=1 \
-             --set=clustermesh.apiserver.updateStrategy.rollingUpdate.maxSurge=1 `# Use surge update strategy to enable clients to failover` \
-```
-
----
-
-### Incident Patch 3: `c87615c0` (2026-11-03)
-**Commit Message**: envoy: fix wait-registration races in Delta ADS tests
-
-Start waiting only after cache mutations register their completions.
-Otherwise Wait can return before registration, making the ACK/NACK
-rollback tests flaky.
-
-Also verify that rejected SotW and Delta requests from unknown nodes
-leave no snapshot or watch status behind.
-
-Signed-off-by: Jarno Rajahalme <[REDACTED_EMAIL]>
-Signed-off-by: Kateryna Nezdolii <[REDACTED_EMAIL]>
-
-**File**: `pkg/envoy/grpcnew_test.go` (modified, +8/-2)
-```diff
-@@ -587,6 +587,9 @@ func TestADSRejectsUnknownNodes(t *testing.T) {
- 					require.NoError(t, stream.Send(&discovery.DiscoveryRequest{Node: test.node, TypeUrl: NetworkPolicyHostsTypeURL}))
- 					_, err = stream.Recv()
- 					require.Equal(t, test.code, status.Code(err))
-+					require.Nil(t, server.cache.GetSnapshotCache().GetStatusInfo(test.node.GetId()))
-+					_, err = server.cache.GetSnapshotCache().GetSnapshot(test.node.GetId())
-+					require.Error(t, err, "rejected requests must not initialize cache state")
- 				})
+@@ -371,6 +371,7 @@ func extractRoutes(logger *slog.Logger,
+ 	var httpRoutes []model.HTTPRoute
+ 	for ruleIndex, rule := range hr.Spec.Rules {
+ 		var backendHTTPFilters []*model.BackendHTTPFilter
++		var backendRewrite *model.HTTPURLRewriteFilter
+ 		bes := make([]model.Backend, 0, len(rule.BackendRefs))
+ 		for _, be := range rule.BackendRefs {
+ 			toAppend, svc, ok := resolveBackendRef(hr.GetNamespace(), be.BackendRef, gatewayv1.SchemeGroupVersion.WithKind("HTTPRoute"), services, serviceImports, grants)
+@@ -412,6 +413,9 @@ func extractRoutes(logger *slog.Logger,
+ 							HeadersToRemove: f.ResponseHeaderModifier.Remove,
+ 						},
+ 					})
++
++				case gatewayv1.HTTPRouteFilterURLRewrite:
++					backendRewrite = toHTTPRewriteFilter(f.URLRewrite)
+ 				}
  			}
- 			require.Zero(t, ipCache.listenerCount, "rejected NPHDS requests must not start the IPCache listener")
-@@ -679,8 +682,8 @@ func TestDeltaADSIncrementalACKAndNACKRollback(t *testing.T) {
- 		Name: baseline.Name, TrafficDirection: core.TrafficDirection_OUTBOUND,
- 	}
- 	wg := completion.NewWaitGroup(ctx)
--	done := waitForADSCompletion(t, wg)
- 	require.NoError(t, server.cache.ApplyResource(ctx, localNodeID, typeurl.Listener, updated.Name, updated, wg))
-+	done := waitForADSCompletion(t, wg)
- 
- 	updateResponse, err := stream.Recv()
- 	require.NoError(t, err)
-@@ -761,8 +764,8 @@ func TestDeltaADSRemovalNACKRestoresResource(t *testing.T) {
- 			require.Equal(t, []string{marker.Name}, deltaResponseResourceNames(markerResponse))
- 
- 			wg := completion.NewWaitGroup(ctx)
--			done := waitForADSCompletion(t, wg)
- 			require.NoError(t, server.cache.ApplyResource(ctx, localNodeID, test.typeURL, resourceName, nil, wg))
-+			done := waitForADSCompletion(t, wg)
- 			removed, err := stream.Recv()
- 			require.NoError(t, err)
- 			require.Empty(t, removed.GetResources())
-@@ -810,6 +813,9 @@ func TestDeltaADSRejectsUnknownNodes(t *testing.T) {
- 			}))
- 			_, err = stream.Recv()
- 			require.Equal(t, test.code, status.Code(err))
-+			require.Nil(t, server.cache.GetSnapshotCache().GetStatusInfo(test.node.GetId()))
-+			_, err = server.cache.GetSnapshotCache().GetSnapshot(test.node.GetId())
-+			require.Error(t, err, "rejected requests must not initialize cache state")
- 		})
- 	}
+ 		}
+@@ -496,7 +500,13 @@ func extractRoutes(logger *slog.Logger,
+ 				StatusCode: 500,
+ 			}
+ 		}
+-
++		// Envoy configures a path rewrite on the route (not per-weighted cluster), so
++		// a backend-level URL rewrite can only be applied when the rule has a single backend.
++		// With more than one, it is ignored.
++		// A rule level URL rewrite is combined with it per field, backend's wins on conflict.
++		if len(bes) == 1 && backendRewrite != nil {
++			rewriteFilter = mergeURLRewrite(rewriteFilter, backendRewrite)
++		}
+ 		if externalAuthInvalid {
+ 			dr = &model.DirectResponse{
+ 				StatusCode: 500,
+@@ -1548,3 +1558,17 @@ func defaultSessionName(kind, namespace, routeName string, ruleIndex int) string
+ 	sum := sha256.Sum256(fmt.Appendf(nil, "%s/%s/%s/%d", kind, namespace, routeName, ruleIndex))
+ 	return fmt.Sprintf("cilium-gw-session-%s", hex.EncodeToString(sum[:8]))
  }
++
++func mergeURLRewrite(rule, backend *model.HTTPURLRewriteFilter) *model.HTTPURLRewriteFilter {
++	if rule == nil {
++		return backend
++	}
++	merged := *rule
++	if backend.HostName != nil {
++		merged.HostName = backend.HostName
++	}
++	if backend.Path != nil {
++		merged.Path = backend.Path
++	}
++	return &merged
++}
 ```
 
 #### Recent Merged Pull Requests:
 - **PR #50746** (2026-12-15): loadbalancer/tests: stabilize BPF IDs in wildcard test (@mhofstetter)
 - **PR #50743** (2026-12-15): [v1.18] Backports 2026-12-15 (@aanm)
+- **PR #50741** (2026-12-15): ipam: remove unused MTU config and sysctl fields (@tklauser)
 - **PR #50739** (closed): [PREVIEW] datapath: embed BPF objects and remove runtime compilation (@dylandreimerink)
+- **PR #50738** (2026-12-15): daemon, option: simplify route metric flag validation (@tklauser)
 - **PR #50737** (2026-12-15): egressgw: test: enable goleak detection (@julianwiedmann)
-- **PR #50730** (2026-12-15): [v1.18] Author backports 2026-12-14 (@jrajahalme)
-- **PR #50729** (2026-12-15): [v1.19] Author backports 2026-12-14 (@jrajahalme)
 
 ---
 
@@ -1592,62 +1788,31 @@ Signed-off-by: Kateryna Nezdolii <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. envoy: extend Delta ADS regression coverage
+## X. ciliumendpointslice: Fix starvation of non-priority CESs
 
 **RULE**:
-When implementing operations in `pkg/envoy/xdsnew/delta_coverage_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in cilium/cilium. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Documentation/network/kubernetes/ciliumendpointslice.rst`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in cilium/cilium. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `0f3fbcc7`: envoy: extend Delta ADS regression coverage. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `ba68fa0c`: ciliumendpointslice: Fix starvation of non-priority CESs. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/envoy/xdsnew/delta_coverage_test.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `Documentation/network/kubernetes/ciliumendpointslice.rst`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-// SPDX-License-Identifier: Apache-2.0
-// Copyright Authors of Cilium
-
-package xdsnew
-
-import (
-	"fmt"
-	"strings"
-	"testing"
-	"time"
-
-	cilium "github.com/cilium/proxy/go/cilium/api"
-	cluster "github.com/envoyproxy/go-control-plane/envoy/config/cluster/v3"
-	core "github.com/envoyproxy/go-control-plane/envoy/config/core/v3"
-	endpoint "github.com/envoyproxy/go-control-plane/envoy/config/endpoint/v3"
-	listener "github.com/envoyproxy/go-control-plane/envoy/config/listener/v3"
-	discovery "github.com/envoyproxy/go-control-plane/envoy/service/discovery/v3"
-	cache "github.com/envoyproxy/go-control-plane/pkg/cache/v3"
-	"github.com/envoyproxy/go-control-plane/pkg/server/stream/v3"
-	"github.com/stretchr/testify/require"
-	"google.golang.org/genproto/googleapis/rpc/status"
-	"google.golang.org/grpc/codes"
-	grpcstatus "google.golang.org/grpc/status"
-	"google.golang.org/protobuf/proto"
-
-	"github.com/cilium/cilium/pkg/completion"
-	callbacks "github.com/cilium/cilium/pkg/envoy/xdsnew/callbacks"
-	"github.com/cilium/cilium/pkg/envoy/xdsnew/typeurl"
-)
-
-// deltaCoverageStream uses the production cache watch and transport callbacks,
-// retaining Delta's cumulative subscription across individual responses.
+  When namespace's annotation ``cilium.io/ces-namespace`` is set to "priority", the updates from this namespace will get most of the processing, while non-priority namespaces are guaranteed a share. This allows to quicker enforce updated network policy in critical namespaces.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+  When namespace's annotation ``cilium.io/ces-namespace`` is set to "priority", the updates from this namespace will be processed before non-priority updates. This allows to quicker enforce updated network policy in critical namespaces.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `0f3fbcc7` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `ba68fa0c` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

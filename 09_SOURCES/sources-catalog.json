@@ -3343,10 +3343,10 @@
     "repository": "cilium/cilium",
     "platform": "github",
     "sourceUrl": "https://github.com/cilium/cilium",
-    "sourceVersion": "b50c758b",
+    "sourceVersion": "03167e2b",
     "license": "Apache-2.0",
-    "contentHash": "ef7692bea8ae8da7a2c66fe73dfdf72a04388ad184b18feabe75fdf57dfc7765",
-    "lastHarvestedAt": "2026-12-15T19:12:47.695Z",
+    "contentHash": "4920b15f9ce540933397f5c957113112d9e4ce0f53b7d0b9c6df70542a15a6b3",
+    "lastHarvestedAt": "2026-12-16T01:26:45.382Z",
     "learningId": "learn-github-cilium-cilium"
   },
   "seekstorm-seekstorm": {
@@ -4163,10 +4163,10 @@
     "repository": "nitrictech/nitric",
     "platform": "github",
     "sourceUrl": "https://github.com/nitrictech/nitric",
-    "sourceVersion": "e77ab882",
+    "sourceVersion": "f70d26d0",
     "license": "Apache-2.0",
-    "contentHash": "38c85688a8549f3f4ce70e0912230452c286c84d734ee587c0d93224f4ef3da8",
-    "lastHarvestedAt": "2026-12-14T23:09:23.538Z",
+    "contentHash": "0bd714b38ebe369c316fbe2dfcfc39ec099609ffcf36abfa556747c61bbbea04",
+    "lastHarvestedAt": "2026-12-16T01:26:43.237Z",
     "learningId": "learn-github-nitrictech-nitric"
   },
   "skytable-skytable": {
@@ -7743,10 +7743,10 @@
     "repository": "pola-rs/polars",
     "platform": "github",
     "sourceUrl": "https://github.com/pola-rs/polars",
-    "sourceVersion": "9ed782a8",
+    "sourceVersion": "810c68cc",
     "license": "MIT",
-    "contentHash": "1defcd98a3205754e9632d16eb45da70371cbe4e7899b805cb054371a8e904ce",
-    "lastHarvestedAt": "2026-12-14T11:33:00.088Z",
+    "contentHash": "ae05d2a96fe974c87fb22c3693de032069db2ec17d6ad904ed41f5bb7d61c2d9",
+    "lastHarvestedAt": "2026-12-16T01:26:34.237Z",
     "learningId": "learn-github-pola-rs-polars"
   },
   "mrkai77-loop": {
@@ -8483,10 +8483,10 @@
     "repository": "tauri-apps/tauri",
     "platform": "github",
     "sourceUrl": "https://github.com/tauri-apps/tauri",
-    "sourceVersion": "4d6afebc",
+    "sourceVersion": "11a00203",
     "license": "Apache-2.0",
-    "contentHash": "dca646a675dbe18c0286a4002183a782fb819c86cdc306f0ed855ed8d450b0ef",
-    "lastHarvestedAt": "2026-12-09T02:55:46.508Z",
+    "contentHash": "fa17eae66c024e41911bfdbf7c9cbc84cc48d9219a8281e90f6c02967489ac9e",
+    "lastHarvestedAt": "2026-12-16T01:26:39.847Z",
     "learningId": "learn-github-tauri-apps-tauri"
   },
   "oliviertassinari-react-swipeable-views": {
@@ -10263,10 +10263,10 @@
     "repository": "dubzzz/fast-check",
     "platform": "github",
     "sourceUrl": "https://github.com/dubzzz/fast-check",
-    "sourceVersion": "85c3564e",
+    "sourceVersion": "b82c8a58",
     "license": "MIT",
-    "contentHash": "80ec2921b1498d8a1e4c11ec23f25b2718f8ff0e2c441df686a140244084a02f",
-    "lastHarvestedAt": "2026-12-07T19:14:46.217Z",
+    "contentHash": "439f319247d43c2dbee6344746807321475778fdfff5b8377d5abd620fbce461",
+    "lastHarvestedAt": "2026-12-16T01:26:37.499Z",
     "learningId": "learn-github-dubzzz-fast-check"
   },
   "react-react-native": {

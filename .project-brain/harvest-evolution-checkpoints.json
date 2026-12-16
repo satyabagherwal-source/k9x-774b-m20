@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-16T01:14:55.610Z",
+  "last_updated": "2026-12-16T01:27:00.804Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-16T00:39:00.484Z",
@@ -108,7 +108,7 @@
       "staged_for_review": 1
     },
     "pola-rs-polars-learnings.md": {
-      "processed_at": "2026-12-14T11:33:12.172Z",
+      "processed_at": "2026-12-16T01:26:49.590Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -1278,7 +1278,7 @@
       "staged_for_review": 1
     },
     "dubzzz-fast-check-learnings.md": {
-      "processed_at": "2026-12-07T19:15:00.285Z",
+      "processed_at": "2026-12-16T01:26:51.295Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -1898,7 +1898,7 @@
       "staged_for_review": 0
     },
     "tauri-apps-tauri-learnings.md": {
-      "processed_at": "2026-12-09T02:56:00.166Z",
+      "processed_at": "2026-12-16T01:26:57.748Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4928,7 +4928,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 11169,
+  "total_dossiers_evaluated": 11172,
   "total_canonical_promoted": 994,
-  "total_staged_for_review": 8335
+  "total_staged_for_review": 8338
 }

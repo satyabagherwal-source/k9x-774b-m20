@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/pola-rs-polars-learnings.md`  
 > **Source**: github ([https://github.com/pola-rs/polars](https://github.com/pola-rs/polars))  
-> **Source Version**: `9ed782a8`  
+> **Source Version**: `810c68cc`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-14T11:32:58.374Z  
+> **Timestamp**: 2026-12-16T01:26:32.468Z  
 > **Learning ID**: `learn-github-pola-rs-polars`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/pola-rs-polars-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/pola-rs/polars](https://github.com/pola-rs/polars))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-14T11:32:58.369Z  
+> **Harvest Timestamp**: 2026-12-16T01:26:32.270Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Extremely fast Query Engine for DataFrames, written in Rust
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 40845 stars
+- **Stars / Engagement**: 40785 stars
 
 ---
 
@@ -1718,770 +1718,932 @@ pub fn check_same_len(lhs: &dyn Array, rhs: &dyn Array) -> PolarsResult<()> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `70e52037` (2026-12-14)
-**Commit Message**: fix: Raise instead of panicking on writes to `hf://` paths (#31611)
+### Incident Patch 1: `71a13c0d` (2026-12-15)
+**Commit Message**: fix: Make `pl.duration` overflow-safe, constant-fold it exactly as it evaluates, and speed it up (#31129)
 
-**File**: `crates/polars-io/src/cloud/object_store_setup.rs` (modified, +3/-1)
+**File**: `crates/polars-core/src/chunked_array/temporal/duration.rs` (modified, +397/-0)
 ```diff
-@@ -367,7 +367,9 @@ impl PolarsObjectStoreBuilder {
-                 #[cfg(not(feature = "http"))]
-                 return err_missing_feature("http", &cloud_location.scheme);
-             },
--            CloudType::Hf => panic!("impl error: unresolved hf:// path"),
-+            CloudType::Hf => polars_bail!(
-+                InvalidOperation: "unresolved Hugging Face path: {}", self.path
-+            ),
-             CloudType::Ext(scheme) => {
-                 let prefix = &self.path.as_str()[..self.path.authority_end_position()];
- 
-```
-
-**File**: `crates/polars-plan/src/plans/conversion/dsl_to_ir/mod.rs` (modified, +24/-1)
-```diff
-@@ -15,7 +15,7 @@ use polars_error::{ErrorAttachment, SqlLocation, feature_gated};
- use polars_io::ExternalCompression;
- use polars_utils::format_pl_smallstr;
- use polars_utils::itertools::Itertools;
--use polars_utils::pl_path::PlRefPath;
-+use polars_utils::pl_path::{CloudScheme, PlRefPath};
- use polars_utils::unique_id::UniqueId;
- use polars_utils::with_drop::WithDrop;
- 
-@@ -1535,6 +1535,29 @@ pub fn to_alp_impl(lp: DslPlan, ctxt: &mut DslConversionContext) -> PolarsResult
-                 })
-             }
- 
-+            // Writes to `hf://` are not supported: raise before the sink runs. A provider function
-+            // may return a writable instead of a path under the base path.
-+            let sink_path = match &payload {
-+                SinkType::File(FileSinkOptions {
-+                    target: SinkTarget::Path(path),
-+                    ..
-+                }) => Some(path),
-+                SinkType::Partitioned(options)
-+                    if !matches!(
-+                        options.file_path_provider,
-+                        Some(FileProviderType::Function(_))
-+                    ) =>
-+                {
-+                    Some(&options.base_path)
-+                },
-+                _ => None,
-+            };
-+            if let Some(path) = sink_path
-+                && matches!(path.scheme(), Some(CloudScheme::Hf))
-+            {
-+                polars_bail!(InvalidOperation: "writing to Hugging Face is not supported: {}", path);
-+            }
+@@ -1,5 +1,14 @@
++use std::cmp::Ordering;
 +
-             let input = to_alp_impl(owned(input), &mut ctxt).context(failed_here!(sink))?;
-             let input_schema = ctxt.lp_arena.get(input).schema(ctxt.lp_arena).into_owned();
+ use chrono::Duration as ChronoDuration;
++use polars_arrow::array::{PrimitiveArray, Splitable};
++use polars_arrow::bitmap::Bitmap;
++use polars_arrow::compute::utils::combine_validities_and;
++use polars_arrow::temporal_conversions::{NANOSECONDS, NANOSECONDS_IN_DAY};
++use polars_compute::min_max::MinMaxKernel;
++use polars_utils::broadcast::broadcast_len;
  
-```
-
-**File**: `py-polars/tests/unit/io/cloud/test_cloud.py` (modified, +37/-0)
-```diff
-@@ -216,6 +216,43 @@ def test_huggingface_token_env_var() -> None:
-     assert b"Bearer of news" in capture
- 
- 
-+@pytest.mark.parametrize(
-+    "write",
-+    [
-+        lambda lf, path: lf.sink_parquet(f"{path}.parquet"),
-+        lambda lf, path: lf.filter(False).sink_csv(pl.PartitionBy(path, key="a")),
-+        lambda lf, path: lf.collect().write_parquet(f"{path}.parquet"),
-+        lambda lf, path: lf.collect().write_csv(f"{path}.csv"),
-+    ],
-+    ids=["sink", "partitioned_empty", "write_parquet", "write_csv"],
-+)
-+def test_write_hf_raises(write: Any) -> None:
-+    lf = pl.LazyFrame({"a": [1]})
-+    with pytest.raises(
-+        pl.exceptions.InvalidOperationError,
-+        match="writing to Hugging Face is not supported",
-+    ):
-+        write(lf, "hf://datasets/ns/name/out")
-+
-+
-+def test_partitioned_sink_hf_base_to_writable() -> None:
-+    buf = io.BytesIO()
-+    pl.LazyFrame({"a": [1]}).sink_csv(
-+        pl.PartitionBy(
-+            "hf://datasets/ns/name/out", key="a", file_path_provider=lambda _: buf
-+        )
-+    )
-+    assert buf.getvalue() == b"a\n1\n"
-+
-+
-+def test_read_parquet_metadata_hf_raises() -> None:
-+    with pytest.raises(
-+        pl.exceptions.InvalidOperationError,
-+        match="unresolved Hugging Face path",
-+    ):
-+        pl.read_parquet_metadata("hf://datasets/ns/name/x.parquet")
-+
-+
- @pytest.mark.parametrize(
-     "func",
-     [
-```
-
----
-
-### Incident Patch 2: `9ed782a8` (2026-12-14)
-**Commit Message**: fix: Match Parquet sorting columns to their leaf column (#31420)
-
-Co-authored-by: Simon Lin <[REDACTED_EMAIL]>
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `crates/polars-io/src/parquet/read/mod.rs` (modified, +1/-1)
-```diff
-@@ -35,7 +35,7 @@ pub use options::{ParallelStrategy, ParquetOptions};
- use polars_error::{ErrString, PolarsError};
- pub use polars_parquet::arrow::read::infer_schema;
- pub use polars_parquet::read::FileMetadata;
--pub use read_impl::{create_sorting_map, try_set_sorted_flag};
-+pub use read_impl::try_set_sorted_flag;
- pub use reader::ParquetReader;
- pub use utils::materialize_empty_df;
- 
-```
-
-**File**: `crates/polars-io/src/parquet/read/read_impl.rs` (modified, +16/-30)
-```diff
-@@ -60,41 +60,31 @@ fn should_copy_sortedness(dtype: &DataType) -> bool {
-     )
- }
- 
--pub fn try_set_sorted_flag(series: &mut Series, col_idx: usize, sorting_map: &[(usize, IsSorted)]) {
--    let Some((sorted_col, is_sorted)) = sorting_map.first() else {
-+pub fn try_set_sorted_flag(series: &mut Series, md: &RowGroupMetadata) {
-+    let Some(sorting) = md.sorting_columns().and_then(|s| s.first()) else {
-         return;
-     };
--    if *sorted_col != col_idx || !should_copy_sortedness(series.dtype()) {
-+    if !should_copy_sortedness(series.dtype()) {
-         return;
++use crate::chunked_array::ops::arity::{broadcast_binary_elementwise, unary_elementwise};
+ use crate::fmt::{fmt_duration_string, iso_duration_string};
+ use crate::prelude::DataType::Duration;
+ use crate::prelude::*;
+@@ -82,3 +91,391 @@ impl DurationChunked {
+         Int64Chunked::from_iter_options(name, vals).into_duration(tu)
      }
-+    // A sorting column indexes one leaf, so it only sorts a field made of just that leaf.
-+    let leaf_idxs = md.columns_idxs_under_root_iter(series.name());
-+    if !matches!(leaf_idxs, Some(&[leaf]) if leaf == sorting.column_idx as usize) {
-+        return;
+ }
++
++/// Nanoseconds in each (weeks, days, hours, minutes, seconds, milliseconds,
++/// microseconds, nanoseconds) component of [`impl_duration`].
++const COMPONENT_NS: [i64; 8] = [
++    7 * NANOSECONDS_IN_DAY,
++    NANOSECONDS_IN_DAY,
++    3_600 * NANOSECONDS,
++    60 * NANOSECONDS,
++    NANOSECONDS,
++    TimeUnit::Milliseconds.nanoseconds(),
++    TimeUnit::Microseconds.nanoseconds(),
++    1,
++];
++
++/// The duration in `time_unit` of the (weeks, days, hours, minutes, seconds, milliseconds,
++/// microseconds, nanoseconds) inputs: the exact integer sum plus the float sum (summed in float
++/// precision), truncated once; null where the total does not fit. Integer inputs must fit Int64
++/// (the type coercion and the literal fold both cast them to it).
++pub fn impl_duration(s: &[Column], time_unit: TimeUnit) -> PolarsResult<Column> {
++    polars_ensure!(
++        s.len() == 8 && s.iter().all(|c| c.dtype().is_integer() || c.dtype().is_float()),
++        InvalidOperation: "duration expects 8 integer or float inputs"
++    );
++    let name = s[0].name().clone();
++    let dtype = Duration(time_unit);
++    let unit_ns = time_unit.nanoseconds();
++    // (an empty input only broadcasts against scalars)
++    let len = broadcast_len(s.iter())?;
++    if len == 0 {
++        return Ok(Column::new_empty(name, &dtype));
 +    }
-+    let is_sorted = if sorting.descending {
-+        IsSorted::Descending
-+    } else {
-+        IsSorted::Ascending
-+    };
-     if config::verbose() {
-         eprintln!(
-             "Parquet conserved SortingColumn for column chunk of '{}' to {is_sorted:?}",
-             series.name()
-         );
-     }
- 
--    series.set_sorted_flag(*is_sorted);
--}
--
--pub fn create_sorting_map(md: &RowGroupMetadata) -> Vec<(usize, IsSorted)> {
--    let capacity = md.sorting_columns().map_or(0, |s| s.len());
--    let mut sorting_map = Vec::with_capacity(capacity);
--
--    if let Some(sorting_columns) = md.sorting_columns() {
--        for sorting in sorting_columns {
--            sorting_map.push((
--                sorting.column_idx as usize,
--                if sorting.descending {
--                    IsSorted::Descending
--                } else {
--                    IsSorted::Ascending
--                },
--            ))
--        }
--    }
--
--    sorting_map
-+    series.set_sorted_flag(is_sorted);
- }
- 
- fn column_idx_to_series(
-@@ -211,8 +201,6 @@ fn rg_to_dfs_optionally_par_over_columns(
-             split_slice_at_file(&mut n_rows_processed, md.num_rows(), slice.0, slice_end);
-         let current_row_count = md.num_rows() as IdxSize;
- 
--        let sorting_map = create_sorting_map(md);
--
-         let f = |column_i: &usize| {
-             let (name, field) = schema.get_at_index(*column_i).unwrap();
- 
-@@ -234,7 +222,7 @@ fn rg_to_dfs_optionally_par_over_columns(
-                 store,
-             )?;
- 
--            try_set_sorted_flag(&mut series, *column_i, &sorting_map);
-+            try_set_sorted_flag(&mut series, md);
-             Ok(series.into_column())
-         };
- 
-@@ -351,8 +339,6 @@ fn rg_to_dfs_par_over_rg(
-                     assert!(std::env::var("POLARS_PANIC_IF_PARQUET_PARSED").is_err())
-                 }
- 
--                let sorting_map = create_sorting_map(md);
--
-                 let columns = projection
-                     .iter()
-                     .map(|column_i| {
-@@ -376,7 +362,7 @@ fn rg_to_dfs_par_over_rg(
-                             store,
-                         )?;
- 
--                        try_set_sorted_flag(&mut series, *column_i, &sorting_map);
-+                        try_set_sorted_flag(&mut series, md);
-                         Ok(series.into_column())
-                     })
-                     .collect::<PolarsResult<Vec<_>>>()?;
-```
-
-**File**: `crates/polars-parquet/src/parquet/metadata/file_metadata.rs` (modified, +37/-4)
-```diff
-@@ -1,6 +1,8 @@
-+use std::cell::LazyCell;
- use std::sync::Arc;
- 
- use polars_buffer::Buffer;
-+use polars_parquet_format::SortingColumn;
- use polars_utils::aliases::{InitHashMaps, PlHashMap};
- 
- use super::RowGroupMetadata;
-@@ -96,7 +98,8 @@ impl FileMetadata {
-     /// `predicate_top_level_names` is treated as a subset of
-     /// `keep_top_level_names`; pass `&[]` to drop all stats. `created_by` and
-     /// `key_value_metadata` are also dropped (not needed by the read hot
--    /// path); `column_orders` is kept for the remaining leaves.
-+    /// path); `column_orders` is kept for the remaining leaves. Sorting columns
-+    /// are renumbered to the remaining leaves and cut at the first pruned one.
-     ///
-     /// Metadata for encrypted files is returned unpruned, as decrypting column
-     /// chunks relies on each column's position in the full file schema.
-@@ -154,8 +157,25 @@ impl FileMetadata {
-                 .is_none_or(|o| o.len() == pruned_schema.columns().len())
-         );
- 
--        // 3. Per row group: pick chunks whose top-level field is in `keep`,
--        //    drop stats from non-predicate columns.
-+        // Sorting columns index the source leaves: map each to its index among the
-+        // kept leaves, or `None` if pruned. Built only if a row group has any.
-+        let kept_leaf_idx = LazyCell::new(|| {
-+            let mut num_kept = 0;
-+            self.schema_descr
-+                .columns()
-+                .iter()
-+                .map(|column| {
-+                    keep.contains_key(column.path_in_schema[0].as_str())
-+                        .then(|| {
-+                            num_kept += 1;
-+                            num_kept - 1
-+                        })
-+                })
-+                .collect::<Vec<Option<i32>>>()
++
++    // (a null scalar makes every result null)
++    let is_scalar = |c: &Column| c.len() == 1 || matches!(c, Column::Scalar(_));
++    if s.iter().any(|c| is_scalar(c) && c.has_nulls()) {
++        return Ok(Column::full_null(name, len, &dtype));
++    }
++
++    // The inputs other than zero scalars, with their units
++    let is_zero = |c: &Column| is_scalar(c) && c.get(0).is_ok_and(|v| v.extract() == Some(0.0));
++    let (ints, floats): (Vec<_>, Vec<_>) = s
++        .iter()
++        .zip(COMPONENT_NS)
++        .filter(|(c, _)| !is_zero(c))
++        .partition(|(c, _)| c.dtype().is_integer());
++
++    // Floats are rescaled to `time_unit` (dividing exactly, unlike `Column / f64`) and summed
++    let mut float_sum = None;
++    for (c, component_ns) in floats {
++        let c = c.cast(&DataType::Float64)?;
++        let c = c.as_materialized_series_maintain_scalar().f64()?.clone();
++        let term = match component_ns.cmp(&unit_ns) {
++            Ordering::Equal => c,
++            Ordering::Greater => &c * (component_ns / unit_ns) as f64,
++            Ordering::Less => {
++                let divisor = (unit_ns / component_ns) as f64;
++                c.apply_values(|v| v / divisor)
++            },
++        };
++        float_sum = Some(match float_sum {
++            Some(sum) => &sum + &term,
++            None => term,
 +        });
-+
-+        // 3. Per row group: pick chunks whose top-level field is in `keep`, drop
-+        //    stats from non-predicate columns, and renumber the sorting columns.
-         let mut max_row_group_height = 0;
-         let row_groups: Vec<RowGroupMetadata> = self
-             .row_groups
-@@ -178,7 +198,20 @@ impl FileMetadata {
-                     columns: kept_chunks,
-                     total_byte_size: rg.total_byte_size() as i64,
-                     num_rows: rg.num_rows() as i64,
--                    sorting_columns: rg.sorting_columns().map(|sc| sc.to_vec()),
-+                    // Later sorting columns only order the ties of earlier ones, so the
-+                    // list stops before the first pruned (or out-of-range) one.
-+                    sorting_columns: rg.sorting_columns().map(|sorting_columns| {
-+                        sorting_columns
-+                            .iter()
-+                            .map_while(|s| {
-+                                let column_idx = (*kept_leaf_idx.get(s.column_idx as usize)?)?;
-+                                Some(SortingColumn {
-+                                    column_idx,
-+                                    ..s.clone()
-+                                })
-+                            })
-+                            .collect()
-+                    }),
-                 };
- 
-                 let md = RowGroupMetadata::from_compact(&pruned_schema, compact_rg, None)?;
-```
-
-**File**: `crates/polars-stream/src/nodes/io_sources/parquet/row_group_data_fetch.rs` (modified, +1/-5)
-```diff
-@@ -6,12 +6,11 @@ use std::sync::atomic::{AtomicUsize, Ordering};
- use polars_buffer::Buffer;
- use polars_core::prelude::PlHashMap;
- use polars_core::runtime::ASYNC;
--use polars_core::series::IsSorted;
- use polars_core::utils::polars_arrow::bitmap::Bitmap;
- use polars_error::{PolarsResult, polars_ensure};
- use polars_io::cloud::concurrency::in_issue_order;
- use polars_io::predicates::ScanIOPredicate;
--use polars_io::prelude::{FileMetadata, create_sorting_map};
-+use polars_io::prelude::FileMetadata;
- use polars_io::utils::byte_source::{ByteSource, DynByteSource};
- use polars_parquet::parquet::error::ParquetResult;
- use polars_parquet::read::RowGroupMetadata;
-@@ -27,7 +26,6 @@ pub(super) struct RowGroupData {
-     pub(super) row_offset: usize,
-     pub(super) slice: Option<(usize, usize)>,
-     pub(super) row_group_metadata: RowGroupMetadata,
--    pub(super) sorting_map: Vec<(usize, IsSorted)>,
- }
- 
- pub(super) struct RowGroupDataFetcher {
-@@ -200,7 +198,6 @@ impl RowGroupDataFetcher {
-             row_offset: current_row_offset,
-             slice,
-         } = self.row_groups.pop_front()?;
--        let sorting_map = create_sorting_map(&self.metadata.row_groups[idx]);
- 
-         let metadata = self.metadata.clone();
-         let current_byte_source = self.byte_source.clone();
-@@ -300,7 +297,6 @@ impl RowGroupDataFetcher {
-                 slice,
-                 // @TODO: Remove clone
-                 row_group_metadata: row_group_metadata.clone(),
--                sorting_map,
-             })
-         }));
- 
-```
-
-**File**: `crates/polars-stream/src/nodes/io_sources/parquet/row_group_decode.rs` (modified, +2/-16)
-```diff
-@@ -516,14 +516,7 @@ fn decode_column(
-     let mut series = Series::try_from((arrow_field, arrays))?;
-     canonicalize_parquet_maps(&mut series)?;
- 
--    if let Some(col_idxs) = row_group_data
--        .row_group_metadata
--        .columns_idxs_under_root_iter(&arrow_field.name)
--    {
--        if col_idxs.len() == 1 {
--            try_set_sorted_flag(&mut series, col_idxs[0], &row_group_data.sorting_map);
--        }
--    }
-+    try_set_sorted_flag(&mut series, &row_group_data.row_group_metadata);
- 
-     // TODO: Also load in the metadata.
- 
-@@ -1264,14 +1257,7 @@ fn decode_column_prefiltered(
- 
-     let mut series = Series::try_from((arrow_field, array))?;
- 
--    if let Some(col_idxs) = row_group_data
--        .row_group_metadata
--        .columns_idxs_under_root_iter(&arrow_field.name)
--    {
--        if col_idxs.len() == 1 {
--            try_set_sorted_flag(&mut series, col_idxs[0], &row_group_data.sorting_map);
--        }
--    }
-+    try_set_sorted_flag(&mut series, &row_group_data.row_group_metadata);
- 
-     canonicalize_parquet_maps(&mut series)?;
- 
-```
-
-**File**: `py-polars/tests/unit/io/test_parquet.py` (modified, +28/-0)
-```diff
-@@ -7882,6 +7882,34 @@ def test_read_parquet_unrecognized_type_ignores_sorting_columns_28627() -> None:
-     assert not df["y"].flags["SORTED_ASC"]
- 
- 
-+@pytest.mark.may_fail_cloud  # reason: sortedness flag
-+@pytest.mark.parametrize("descending", [False, True])
-+@pytest.mark.parametrize("prune_metadata", [False, True])
-+def test_read_parquet_sorting_column_leaf(
-+    prune_metadata: bool, descending: bool, plmonkeypatch: PlMonkeyPatch
-+) -> None:
-+    # sorting columns are leaf indices: "x" is leaf 2 (field 1) after the two leaves
-+    # of "s". pruned metadata must renumber x's sorting column when "x" is selected,
-+    # and drop it (and y's, which only orders x's ties) when "x" is not
-+    plmonkeypatch.setenv("POLARS_PRUNE_PARQUET_METADATA", str(int(prune_metadata)))
-+    s = [{"a": 1, "b": 3}, {"a": 2, "b": 1}, {"a": 3, "b": 2}]
-+    x = [3, 2, 1] if descending else [1, 2, 3]
-+    tbl = pa.table({"s": s, "x": x, "y": [3, 1, 2]})
-+    f = io.BytesIO()
-+    sorting_columns = [pq.SortingColumn(2, descending), pq.SortingColumn(3)]
-+    pq.write_table(tbl, f, sorting_columns=sorting_columns)
-+    f.seek(0)
-+    lf = pl.scan_parquet(f)
-+    flag = "SORTED_DESC" if descending else "SORTED_ASC"
-+
-+    assert lf.select("x").collect()["x"].flags[flag]
-+    assert lf.select("s", "x").collect()["x"].flags[flag]
-+
-+    # dropping a row on "y" decodes "x" prefiltered
-+    assert lf.filter(pl.col("y") > 1).select("x").collect()["x"].flags[flag]
-+    assert not lf.select("s", "y").collect()["y"].flags["SORTED_ASC"]
-+
-+
- @pytest.mark.parametrize(
-     "field",
-     [
-```
-
----
-
-### Incident Patch 3: `529b0a13` (2026-12-14)
-**Commit Message**: fix: Skip bool collections, sets and maps (including nested) in Parquet Thrift metadata (#31409)
-
-**File**: `crates/polars-parquet/src/parquet/handwritten_thrift/file_metadata_thrift.rs` (modified, +29/-25)
-```diff
-@@ -47,21 +47,42 @@ fn bool_field(f: &FieldIdentifier, name: &str) -> ParquetResult<bool> {
-         .ok_or_else(|| ParquetError::oos(format!("{name} is not a boolean field")))
- }
- 
--/// Decode a Thrift list by reading the prefix and invoking `read_one` for
--/// each element. Pre-sizes the `Vec` from the list header.
-+/// Decode a Thrift list, calling `read_one` per element. Every element takes
-+/// at least one byte, so the count can't exceed the remaining input.
- #[inline]
- fn read_list<T>(
-     prot: &mut ThriftSliceInputProtocol<'_>,
-     mut read_one: impl FnMut(&mut ThriftSliceInputProtocol<'_>) -> ParquetResult<T>,
- ) -> ParquetResult<Vec<T>> {
--    let list = prot.read_list_begin()?;
--    let mut v = Vec::with_capacity(list.size.max(0) as usize);
--    for _ in 0..list.size {
-+    let size = prot.read_list_begin()?.size as usize;
-+    let remaining = prot.as_slice().len();
-+    if size > remaining {
-+        return Err(ParquetError::oos(format!(
-+            "list count {size} exceeds remaining input of {remaining} bytes"
-+        )));
 +    }
-+    let mut v = Vec::new();
-+    v.try_reserve_exact(size)?;
-+    for _ in 0..size {
-         v.push(read_one(prot)?);
-     }
-     Ok(v)
- }
- 
-+/// Read a Thrift `binary` as an uncopied [`ByteRange`] relative to `origin_ptr`.
-+#[inline]
-+fn read_byte_range(
-+    prot: &mut ThriftSliceInputProtocol<'_>,
-+    origin_ptr: *const u8,
-+) -> ParquetResult<ByteRange> {
-+    let len = prot.read_vlq()?;
-+    let len = u32::try_from(len)
-+        .map_err(|_| ParquetError::oos(format!("binary length {len} exceeds u32::MAX")))?;
-+    let offset = prot.offset_from(origin_ptr);
-+    prot.skip_bytes(len as usize)?;
-+    Ok(ByteRange { offset, len })
++
++    // Integers are summed exactly, then truncated to `time_unit` together with the floats.
++    let total = match (ints.as_slice(), float_sum) {
++        ([], Some(sum)) => sum.into_column(),
++        ([], None) => Column::new_scalar(name.clone(), 0i64.into(), len),
++        (ints, float_sum) => {
++            let int_len = if ints.iter().all(|(c, _)| is_scalar(c)) {
++                1
++            } else {
++                len
++            };
++            integer_sum(ints, unit_ns, int_len, float_sum.as_ref())?
++        },
++    };
++    let mut duration = total.cast(&dtype)?;
++    duration.broadcast_in_place_to(len)?;
++    Ok(duration.with_name(name))
 +}
 +
- /// Walk a Thrift struct's fields, dispatching on id; unmatched ids skip.
- /// `$f` exposes `f.id`, `f.field_type`, `f.bool_val` inside each arm.
- /// Evaluates to whether the struct had any field (for a union: a variant).
-@@ -360,12 +381,7 @@ fn read_column_chunk(
-         6 => column_index_offset = Some(prot.read_i64()?),
-         7 => column_index_length = Some(prot.read_i32()?),
-         8 => crypto_metadata = Some(read_column_crypto_metadata(prot)?),
--        9 => {
--            let len = prot.read_vlq()? as u32;
--            let offset = prot.offset_from(origin_ptr);
--            prot.skip_bytes(len as usize)?;
--            encrypted_column_metadata = Some(ByteRange { offset, len });
--        },
-+        9 => encrypted_column_metadata = Some(read_byte_range(prot, origin_ptr)?),
-     });
- 
-     // Encrypted column metadata without crypto metadata is out of spec, and is ignored.
-@@ -566,25 +582,13 @@ fn read_statistics(
-     let mut is_min_value_exact: Option<bool> = None;
- 
-     // Ids 1/2 (deprecated max/min from pre-2019 writers): skip without alloc.
--    // Ids 5/6 (max_value/min_value): record (offset, len) into the shared
--    // footer; skip the bytes themselves.
-     read_struct_fields!(prot, |f| {
-         1 => prot.skip_binary()?,
-         2 => prot.skip_binary()?,
-         3 => null_count = Some(prot.read_i64()?),
-         4 => distinct_count = Some(prot.read_i64()?),
--        5 => {
--            let len = prot.read_vlq()? as u32;
--            let offset = prot.offset_from(origin_ptr);
--            prot.skip_bytes(len as usize)?;
--            max_value = Some(ByteRange { offset, len });
--        },
--        6 => {
--            let len = prot.read_vlq()? as u32;
--            let offset = prot.offset_from(origin_ptr);
--            prot.skip_bytes(len as usize)?;
--            min_value = Some(ByteRange { offset, len });
--        },
-+        5 => max_value = Some(read_byte_range(prot, origin_ptr)?),
-+        6 => min_value = Some(read_byte_range(prot, origin_ptr)?),
-         7 => is_max_value_exact = Some(bool_field(&f, "is_max_value_exact")?),
-         8 => is_min_value_exact = Some(bool_field(&f, "is_min_value_exact")?),
-     });
++/// The exact sum of the integer `terms` in the finest unit that they need (so that rescaling
++/// them only multiplies), plus `floats`, truncated once to `time_unit`; null where the final
++/// duration does not fit.
++fn integer_sum(
++    terms: &[(&Column, i64)],
++    unit_ns: i64,
++    len: usize,
++    floats: Option<&Float64Chunked>,
++) -> PolarsResult<Column> {
++    // Sum scalar integers once, then broadcast over the float column if present.
++    if len == 1 {
++        let mut total_ns = 0i128;
++        for &(c, component_ns) in terms {
++            let c = c.strict_cast(&DataType::Int64)?;
++            total_ns += c.get(0)?.extract::<i64>().unwrap() as i128 * component_ns as i128;
++        }
++        let q = total_ns / unit_ns as i128;
++        let r = (total_ns % unit_ns as i128) as i64;
++        let Some(f) = floats else {
++            let scalar = Scalar::new(DataType::Int64, i64::tr
 ```
 
-**File**: `crates/polars-parquet/src/parquet/handwritten_thrift/parquet_thrift.rs` (modified, +66/-37)
+**File**: `crates/polars-core/src/chunked_array/temporal/mod.rs` (modified, +2/-0)
 ```diff
-@@ -15,12 +15,11 @@
- // specific language governing permissions and limitations
- // under the License.
+@@ -22,6 +22,8 @@ use chrono::NaiveTime;
+ use chrono::TimeZone as _;
+ #[cfg(feature = "timezones")]
+ use chrono_tz::Tz;
++#[cfg(feature = "dtype-duration")]
++pub use duration::impl_duration;
+ #[cfg(feature = "timezones")]
+ use polars_arrow::legacy::kernels::{Ambiguous, NonExistent, convert_to_naive_local};
+ #[cfg(feature = "timezones")]
+```
+
+**File**: `crates/polars-ops/src/series/ops/duration.rs` (removed, +0/-91)
+```diff
+@@ -1,91 +0,0 @@
+-use polars_arrow::temporal_conversions::{MICROSECONDS, MILLISECONDS, NANOSECONDS, SECONDS_IN_DAY};
+-use polars_core::datatypes::{AnyValue, DataType, TimeUnit};
+-use polars_core::prelude::Column;
+-use polars_error::PolarsResult;
+-use polars_utils::broadcast::broadcast_len;
+-
+-pub fn impl_duration(s: &[Column], time_unit: TimeUnit) -> PolarsResult<Column> {
+-    if s.iter().any(|s| s.is_empty()) {
+-        return Ok(Column::new_empty(
+-            s[0].name().clone(),
+-            &DataType::Duration(time_unit),
+-        ));
+-    }
+-
+-    // TODO: Handle overflow for UInt64
+-    let weeks = &s[0];
+-    let days = &s[1];
+-    let hours = &s[2];
+-    let minutes = &s[3];
+-    let seconds = &s[4];
+-    let mut milliseconds = s[5].clone();
+-    let mut microseconds = s[6].clone();
+-    let mut nanoseconds = s[7].clone();
+-
+-    let is_scalar = |s: &Column| s.len() == 1;
+-    let is_zero = |av: AnyValue<'_>| match av {
+-        v if v.is_integer() => v == AnyValue::Int64(0),
+-        v if v.is_float() => v == AnyValue::Float64(0.0),
+-        _ => false,
+-    };
+-    let is_zero_scalar = |s: &Column| is_scalar(s) && is_zero(s.get(0).unwrap());
+-
+-    // Process subseconds
+-    let max_len = broadcast_len(s.iter())?;
+-    let mut duration = match time_unit {
+-        TimeUnit::Microseconds => {
+-            microseconds.broadcast_in_place_to(max_len)?;
+-            if !is_zero_scalar(&nanoseconds) {
+-                microseconds = (microseconds + (nanoseconds.wrapping_trunc_div_scalar(1_000)))?;
+-            }
+-            if !is_zero_scalar(&milliseconds) {
+-                microseconds = (microseconds + milliseconds * 1_000)?;
+-            }
+-            microseconds
+-        },
+-        TimeUnit::Nanoseconds => {
+-            nanoseconds.broadcast_in_place_to(max_len)?;
+-            if !is_zero_scalar(&microseconds) {
+-                nanoseconds = (nanoseconds + microseconds * 1_000)?;
+-            }
+-            if !is_zero_scalar(&milliseconds) {
+-                nanoseconds = (nanoseconds + milliseconds * 1_000_000)?;
+-            }
+-            nanoseconds
+-        },
+-        TimeUnit::Milliseconds => {
+-            milliseconds.broadcast_in_place_to(max_len)?;
+-            if !is_zero_scalar(&nanoseconds) {
+-                milliseconds = (milliseconds + (nanoseconds.wrapping_trunc_div_scalar(1_000_000)))?;
+-            }
+-            if !is_zero_scalar(&microseconds) {
+-                milliseconds = (milliseconds + (microseconds.wrapping_trunc_div_scalar(1_000)))?;
+-            }
+-            milliseconds
+-        },
+-    };
+-
+-    // Process other duration specifiers
+-    let multiplier = match time_unit {
+-        TimeUnit::Nanoseconds => NANOSECONDS,
+-        TimeUnit::Microseconds => MICROSECONDS,
+-        TimeUnit::Milliseconds => MILLISECONDS,
+-    };
+-    if !is_zero_scalar(seconds) {
+-        duration = (duration + seconds * multiplier)?;
+-    }
+-    if !is_zero_scalar(minutes) {
+-        duration = (duration + minutes * (multiplier * 60))?;
+-    }
+-    if !is_zero_scalar(hours) {
+-        duration = (duration + hours * (multiplier * 60 * 60))?;
+-    }
+-    if !is_zero_scalar(days) {
+-        duration = (duration + days * (multiplier * SECONDS_IN_DAY))?;
+-    }
+-    if !is_zero_scalar(weeks) {
+-        duration = (duration + weeks * (multiplier * SECONDS_IN_DAY * 7))?;
+-    }
+-
+-    duration.cast(&DataType::Duration(time_unit))
+-}
+```
+
+**File**: `crates/polars-ops/src/series/ops/mod.rs` (modified, +2/-4)
+```diff
+@@ -153,11 +153,9 @@ mod not;
+ #[cfg(feature = "dtype-array")]
+ pub mod concat_arr;
+ pub mod concat_list;
+-#[cfg(feature = "dtype-duration")]
+-pub(crate) mod duration;
+-#[cfg(feature = "dtype-duration")]
+-pub use duration::*;
+ pub use not::*;
++#[cfg(feature = "dtype-duration")]
++pub use polars_core::chunked_array::temporal::impl_duration;
  
--// Verbatim arrow-rs 57.0 port (see module docs in `mod.rs`). Polars wires only
--// the read-side primitives into the file-metadata decoder; the write-side
--// primitives + `ThriftReadInputProtocol` + `ReadThrift` macros stay byte-identical
--// to arrow-rs for future re-ports but are unused in this build. Allow the
--// resulting dead-code / private-interfaces lints at the module boundary so the
--// source body itself remains an unmodified copy of arrow-rs.
-+// Ported from arrow-rs 57.0 (see `mod.rs`). Only the read side is wired into
-+// the footer decoder; the write side, `ThriftReadInputProtocol` and `ReadThrift`
-+// macros are kept for re-ports but unused, hence the allow below. Re-ports must
-+// keep the Polars read-side fixes: fastparquet's bare `0x00` empty list,
-+// one-byte bool elements, set/map skipping, and the varint/size limits.
- #![allow(dead_code, private_interfaces)]
+ pub trait SeriesSealed {
+     fn as_series(&self) -> &Series;
+```
+
+**File**: `crates/polars-plan/src/dsl/functions/temporal.rs` (modified, +29/-86)
+```diff
+@@ -1,7 +1,7 @@
+ use chrono::{Datelike, Timelike};
+-use polars_arrow::temporal_conversions::{NANOSECONDS, NANOSECONDS_IN_DAY};
++#[cfg(feature = "dtype-duration")]
++use polars_core::chunked_array::temporal::impl_duration;
+ use polars_defs::time::date_diff::DateDiffUnit;
+-use polars_utils::array;
  
- //! Structs used for encoding and decoding Parquet Thrift objects.
-@@ -63,6 +62,8 @@ pub(crate) enum ThriftProtocolError {
-     IO(Error),
-     InvalidFieldType(u8),
-     InvalidElementType(u8),
-+    InvalidCollectionSize(u64),
-+    InvalidVarint,
-     FieldDeltaOverflow { field_delta: u8, last_field_id: i16 },
-     InvalidBoolean(u8),
-     Utf8Error,
-@@ -80,7 +81,13 @@ impl From<ThriftProtocolError> for ParquetError {
-                 general_err!("Unexpected struct field type {}", value)
-             },
-             ThriftProtocolError::InvalidElementType(value) => {
--                general_err!("Unexpected list/set element type {}", value)
-+                general_err!("Unexpected list/set/map element type {}", value)
-+            },
-+            ThriftProtocolError::InvalidCollectionSize(value) => {
-+                general_err!("Collection size {} exceeds i32::MAX", value)
-+            },
-+            ThriftProtocolError::InvalidVarint => {
-+                general_err!("Invalid varint (longer than 10 bytes or wider than 64 bits)")
-             },
-             ThriftProtocolError::FieldDeltaOverflow {
-                 field_delta,
-@@ -190,25 +197,26 @@ impl TryFrom<u8> for FieldType {
+ use super::*;
+ 
+@@ -335,106 +335,49 @@ impl DurationArgs {
+     impl_unit_setter!(with_microseconds(microseconds));
+     impl_unit_setter!(with_nanoseconds(nanoseconds));
+ 
+-    fn as_literal(&self) -> Option<Expr> {
+-        use time_unit::convert_time_units;
+-
+-        let extract_i64_as_i128 = |e: &Expr| {
++    #[cfg(feature = "dtype-duration")]
++    fn as_literal(input: &[Expr; 8], time_unit: TimeUnit) -> Option<Expr> {
++        // Fold by evaluating the function expr on the literals, cast as type coercion casts
++        // them (other dtypes, nulls, and integers that do not fit into i64 are not folded)
++        let to_column = |e: &Expr| {
+             let Expr::Literal(lv) = e else { return None };
+             let av = lv.to_any_value()?;
+-            if !av.is_integer() {
++            let scalar = if av.is_integer() {
++                Scalar::from(av.extract::<i64>()?)
++            } else if av.is_float() {
++                Scalar::from(av.extract::<f64>()?)
++            } else {
+                 return None;
+             };
+-            av.extract::<i64>().map(i128::from)
+-        };
+-        let extract_f64 = |e: &Expr| {
+-            let Expr::Literal(lv) = e else { return None };
+-            let av = lv.to_any_value()?;
+-            av.extract::<f64>()
++            Some(scalar.into_column(PlSmallStr::EMPTY))
+         };
+-        let overflows_i64 = |e: &&Expr| {
+-            let Expr::Literal(lv) = e else { return false };
+-            let av = lv.to_any_value();
+-            match av {
+-                Some(AnyValue::UInt128(x)) => x > i64::MAX as u128,
+-                Some(AnyValue::UInt64(x)) => x > i64::MAX as u64,
+-                Some(AnyValue::Int128(x)) => x < i64::MIN as i128 || x > i64::MAX as i128,
+-                _ => false,
+-            }
+-        };
+-
+-        let fields = [
+-            &self.weeks,
+-            &self.days,
+-            &self.hours,
+-            &self.minutes,
+-            &self.seconds,
+-            &self.milliseconds,
+-            &self.microseconds,
+-            &self.nanoseconds,
+-        ];
+-
+-        // go into the function expr implementation to throw an error
+-        if fields.iter().any(overflows_i64) {
+-            return None;
+-        }
+-
+-        let d = if let Some(fields) = array::try_map(fields, extract_i64_as_i128) {
+-            let [w, d, h, m, s, ms, us, ns] = fields;
+ 
+-            let total_ns = w * 7 * NANOSECONDS_IN_DAY as i128
+-                + d * NANOSECONDS_IN_DAY as i128
+-                + h * 3600 * NANOSECONDS as i128
+-                + m * 60 * NANOSECONDS as i128
+-                + s * NANOSECONDS as i128
+-                + ms * 1_000_000
+-                + us * 1_000
+-                + ns;
++        let inputs = input.iter().map(to_column).collect::<Option<Vec<_>>>()?;
++        let d = impl_duration(&inputs, time_unit).ok()?;
+ 
+-            convert_time_units(total_ns, TimeUnit::Nanoseconds, self.time_unit) as i64
+-        } else if let Some(fields) = array::try_map(fields, extract_f64) {
+-            let [w, d, h, m, s, ms, us, ns] = fields;
+-
+-            let total_ns = w * 7.0 * NANOSECONDS_IN_DAY as f64
+-                + d * NANOSECONDS_IN_DAY as f64
+-                + h * 3600.0 * NANOSECONDS as f64
+-                + m * 60.0 * NANOSECONDS as f64
+-                + s * NANOSECONDS as f64
+-                + ms * 1_000_000.0
+-                + us * 1_000.0
+-                + ns;
+-
+-            convert_time_units(total_ns, TimeUnit::Nanoseconds, self.time_unit) as i64
+-        } else {
+-            return None;
+-        };
+-
+-        Some(
+-            Expr::Literal(LiteralValue::Scalar(Scalar::new(
+-                DataType::Duration(self.time_unit),
+-                AnyValue::Duration(d, self.time_unit),
+-            )))
+-            .alias(PlSmallStr::from_static("duration")),
+-        )
++        let scalar = Scalar::new(DataType::Duration(time_unit), d.get(0).ok()?.into_static());
++        Some(lit(scalar).alias(PlSmallStr::from_static("duration")))
      }
  }
  
--impl TryFrom<ElementType> for FieldType {
--    type Error = ThriftProtocolError;
--    fn try_from(value: ElementType) -> std::result::Result<Self, Self::Error> {
-+/// The type to skip a collection element as (a bool element is one byte).
-+impl From<ElementType> for FieldType {
-+    fn from(value: ElementType) -> Self {
-         match value {
--            ElementType::Bool => Ok(Self::BooleanTrue),
--            ElementType::Byte => Ok(Self::Byte),
--            ElementType::I16 => Ok(Self::I16),
--            ElementType::I32 => Ok(Self::I32),
--            ElementType::I64 => Ok(Self::I64),
--            ElementType::Double => Ok(Self::Double),
--            ElementType::Binary => Ok(Self::Binary),
--            ElementType::List => Ok(Self::List),
--            ElementType::Struct => Ok(Self::Struct),
--            _ => Err(ThriftProtocolError::InvalidFieldType(value as u8)),
-+            ElementType::Bool => Self::Byte,
-+            ElementType::Byte => Self::Byte,
-+            ElementType::I16 => Self::I16,
-+            ElementType::I32 => Self::I32,
-+            ElementType::I64 => Self::I64,
-+            ElementType::Double => Self::Double,
-+            ElementType::Binary => Self::Binary,
-+            ElementType::List => Self::List,
-+            ElementType::Set => Self::Set,
-+            ElementType::Map => Self::Map,
-+            ElementType::Struct => Self::Struct,
+ /// Construct a column of [`Duration`] from the provided [`DurationArgs`]
+ #[cfg(feature = "dtype-duration")]
+ pub fn duration(args: DurationArgs) -> Expr {
+-    if let Some(e) = args.as_literal() {
++    let input = [
++        args.weeks,
++        args.days,
++        args.hours,
++        args.minutes,
++        args.seconds,
++        args.milliseconds,
++        args.microseconds,
++        args.nanoseconds,
++    ];
++    if let Some(e) = DurationArgs::as_literal(&input, args.time_unit) {
+         return e;
+     }
+     Expr::Function {
+-        input: vec![
+-            args.weeks,
+-            args.days,
+-            args.hours,
+-            args.minutes,
+-            ar
+```
+
+**File**: `crates/polars-utils/src/array.rs` (modified, +0/-13)
+```diff
+@@ -3,19 +3,6 @@ use std::mem::ManuallyDrop;
+ #[repr(C)]
+ struct ArrayPair<T, const NUM_LEFT: usize, const NUM_RIGHT: usize>([T; NUM_LEFT], [T; NUM_RIGHT]);
+ 
+-pub fn try_map<T, U, const N: usize>(
+-    array: [T; N],
+-    f: impl FnMut(T) -> Option<U>,
+-) -> Option<[U; N]> {
+-    let mut array = array.map(f);
+-
+-    if array.iter().any(Option::is_none) {
+-        return None;
+-    }
+-
+-    Some(std::array::from_fn(|n| array[n].take().unwrap()))
+-}
+-
+ /// Concatenate 2 arrays.
+ pub fn array_concat<T, const NUM_LEFT: usize, const NUM_RIGHT: usize, const NUM_TOTAL: usize>(
+     left: [T; NUM_LEFT],
+```
+
+**File**: `py-polars/src/polars/functions/as_datatype.py` (modified, +5/-0)
+```diff
+@@ -333,6 +333,11 @@ def duration(
+     For non-fixed durations such as "calendar month" or "calendar day",
+     please use :meth:`polars.Expr.dt.offset_by` instead.
+ 
++    Integer components are combined exactly, and float components with float
++    precision; their sum is then truncated (towards zero) to `time_unit`. Totals that
++    do not fit into `time_unit`, or are not finite, are null (integer inputs that do
++    not fit into Int64 raise an error).
++
+     Examples
+     --------
+     >>> from datetime import datetime
+```
+
+**File**: `py-polars/tests/unit/functions/as_datatype/test_duration.py` (modified, +156/-0)
+```diff
+@@ -1,11 +1,13 @@
+ from __future__ import annotations
+ 
+ from datetime import date, datetime, timedelta
++from decimal import Decimal
+ from typing import TYPE_CHECKING
+ 
+ import pytest
+ 
+ import polars as pl
++from polars.exceptions import InvalidOperationError, ShapeError
+ from polars.testing import assert_frame_equal
+ 
+ if TYPE_CHECKING:
+@@ -17,6 +19,13 @@ def test_empty_duration() -> None:
+     assert s.dtypes == [pl.Duration("us")]
+     assert s.shape == (0, 1)
+ 
++    # (an empty input only broadcasts against scalars)
++    df = pl.DataFrame({"a": [1, 2, 3]})
++    empty = pl.col("a").filter(pl.col("a") > 100)
++    assert df.select(pl.duration(days=1, hours=empty)).shape == (0, 1)
++    with pytest.raises(ShapeError):
++        df.select(pl.duration(days="a", hours=empty))
++
+ 
+ @pytest.mark.parametrize(
+     ("time_unit", "expected"),
+@@ -261,3 +270,150 @@ def test_duration_from_i128_23050() -> None:
+             )
+         ),
+     )
++
++
++@pytest.mark.parametrize(
++    ("components", "unit", "expected"),
++    [
++        # Sum integers before truncating towards zero in the output unit.
++        ({"microseconds": 1, "nanoseconds": 999_999}, "ms", 1),
++        ({"milliseconds": 2, "nanoseconds": -2_000_999}, "us", 0),
++        ({"weeks": 50_000, "days": -349_999}, "ns", 86_400 * 10**9),
++        ({"weeks": -50_000, "days": 349_999}, "ns", -86_400 * 10**9),
++        ({"days": 300 * 365, "nanoseconds": 1}, "us", 300 * 365 * 86_400 * 10**6),
++        ({"weeks": 15_000, "days": 2_000}, "ns", None),
++        # Sum floats before truncating. Multiplying by a reciprocal can round up.
++        ({"seconds": 1.0, "microseconds": -1.0}, "ms", 999),
++        ({"nanoseconds": 4_413_651_200_609_999.5}, "us", 4_413_651_200_609),
++        ({"nanoseconds": 71, "microseconds": 0.9289999999999999}, "us", 0),
++        # Add the float subtotal to the exact integer subtotal, then truncate once.
++        ({"nanoseconds": 999, "microseconds": 0.9995}, "us", 1),
++        ({"nanoseconds": 500, "microseconds": -1.2}, "us", 0),
++        ({"seconds": 1, "nanoseconds": -1, "milliseconds": 0.5}, "ms", 1_000),
++        ({"nanoseconds": 2**53 + 1, "seconds": 0.0}, "ns", 2**53 + 1),
++        (
++            {"nanoseconds": 2**53 + 1, "seconds": 0.5, "milliseconds": -500.0},
++            "ns",
++            2**53 + 1,
++        ),
++        (
++            {"seconds": 10**10, "nanoseconds": 1_000, "microseconds": 0.0},
++            "us",
++            10**16 + 1,
++        ),
++        ({"days": 200_000, "hours": -4_800_000.0}, "ns", 0),
++        ({"nanoseconds": -(9 * 10**18), "seconds": 1.8e10}, "ns", 9 * 10**18),
++        # Add the float subtotal's integer part exactly, rounding only the fractions.
++        ({"nanoseconds": 2**53 + 1, "microseconds": 0.5}, "ns", 2**53 + 501),
++        ({"nanoseconds": 2**60 + 1, "seconds": 1e-9}, "ns", 2**60 + 2),
++        ({"nanoseconds": 2**60, "microseconds": -0.0005}, "ns", 2**60 - 1),
++        ({"nanoseconds": -(2**60), "microseconds": 0.0005}, "ns", -(2**60) + 1),
++        (
++            {"nanoseconds": 9_100_000_000_000_001_999, "microseconds": 1.5},
++            "us",
++            9_100_000_000_000_003,
++        ),
++        (
++            {"nanoseconds": 1_700_000_000_123_456_789, "seconds": 0.5},
++            "ns",
++            1_700_000_000_623_456_789,
++        ),
++        (
++            {"days": 200_000, "nanoseconds": 1, "hours": -4_800_000.5},
++            "us",
++            -1_799_999_999,
++        ),
++        # Near the Int64 limits.
++        ({"nanoseconds": -(2**63), "microseconds": -0.0005}, "ns", -(2**63)),
++        ({"nanoseconds": 2**63 - 2, "microseconds": 0.0015}, "ns", 2**63 - 1),
++        ({"nanoseconds": 2**63 - 2, "microseconds": 0.0025}, "ns", None),
++        ({"days": 1, "seconds": float("nan")}, "ns", None),
++        ({"milliseconds": float("inf")}, "ms", None),
++        ({"milliseconds": float(2**63)}, "ms", None),
++        ({"milliseconds": float(2**63 - 1024)}, "ms", 2**63 - 1024),
++        ({"milliseconds": float(-(2**63))}, "ms", -(2**63)),
++    ],
++)
++def test_duration_combines_components(
++    components: dict[str, float], unit: TimeUnit, expected: int | None
++) -> None:
++    folded = pl.duration(**components, time_unit=unit)  # type: ignore[arg-type]
++    assert folded.meta.is_literal(allow_aliasing=True)
++    assert pl.select(folded.to_physical())["duration"].item() == expected
++
++    df = pl.DataFrame({k: [v, None] for k, v in components.items()})
++    columns = {k: pl.col(k) for k in components}
++    physical = pl.duration(**columns, time_unit=unit).to_physical()  # type: ignore[arg-type]
++    assert df.select(physical).to_series().to_list() == [expected, None]
++    assert df.head(1).select(physical).item() == expected
++
++
++def test_duration_broadcast_scalars() -> None:
++    df = pl.DataFrame(
++        {"h": [-4_800_000.0, -4_799_999.0, None], "i": [2, -25, 2**61]}
++    ).with_columns(ns=pl.lit(1501), missing=pl.lit(None, dtype=pl.Int64))
++    result = df.select(
++        wide=
+```
+
+---
+
+### Incident Patch 2: `af4d900d` (2026-12-15)
+**Commit Message**: fix: Don't keep the sorted flag through a wrapping cast that can overflow (#31419)
+
+**File**: `crates/polars-core/src/chunked_array/cast.rs` (modified, +9/-3)
+```diff
+@@ -10,7 +10,9 @@ use super::flags::StatisticsFlags;
+ #[cfg(feature = "dtype-datetime")]
+ use crate::prelude::DataType::Datetime;
+ use crate::prelude::*;
+-use crate::utils::{handle_array_casting_failures, handle_casting_failures};
++use crate::utils::{
++    get_numeric_upcast_supertype_lossless, handle_array_casting_failures, handle_casting_failures,
++};
+ 
+ #[derive(Copy, Clone, Debug, Default, PartialEq, Hash, Eq)]
+ #[cfg_attr(feature = "serde-lazy", derive(Serialize, Deserialize))]
+@@ -197,11 +199,15 @@ where
+                 // maintain sorted if data types
+                 // - remain signed
+                 // - unsigned -> signed
+-                // this may still fail with overflow?
++                // - nothing wraps: other overflow raises or becomes null (caught by the null
++                //   count) but a wrapping cast reorders values unless the target holds them all
+                 let to_signed = dtype.is_signed_integer();
+                 let unsigned2unsigned =
+                     self.dtype().is_unsigned_integer() && dtype.is_unsigned_integer();
+-                let allowed = to_signed || unsigned2unsigned;
++                let allowed = (to_signed || unsigned2unsigned)
++                    && (options != CastOptions::Overflowing
++                        || get_numeric_upcast_supertype_lossless(self.dtype(), dtype).as_ref()
++                            == Some(dtype));
+ 
+                 if (allowed)
+                     && (s.null_count() == self.null_count())
+```
+
+**File**: `py-polars/tests/unit/io/test_parquet.py` (modified, +6/-3)
+```diff
+@@ -3172,22 +3172,25 @@ def test_conserve_sortedness(
+         }
+     )
+ 
+-    for col, descending, nulls_last in [("a", False, False), ("c", True, True)]:
++    for col, descending, nulls_first in [("a", False, False), ("c", True, True)]:
+         col_idx = df.get_column_index(col)
+         f.seek(0)
+         pq.write_table(
+             df.to_arrow(),
+             f,
+             sorting_columns=[
+-                pq.SortingColumn(col_idx, descending, nulls_last),
++                pq.SortingColumn(col_idx, descending, nulls_first),
+             ],
+         )
+         f.truncate()
+         f.seek(0)
+ 
+         plmonkeypatch.setenv("POLARS_VERBOSE", "1")
+ 
+-        df = pl.scan_parquet(f, parallel=parallel).filter(pl.col.f > 1).collect()
++        # drop a middle row, so the null at either end is kept
++        out = pl.scan_parquet(f, parallel=parallel).filter(pl.col.f != 2).collect()
++        assert out[col].null_count() == 1
++        assert out[col].flags["SORTED_DESC" if descending else "SORTED_ASC"]
+ 
+         captured = capfd.readouterr().err
+ 
+```
+
+**File**: `py-polars/tests/unit/operations/test_cast.py` (modified, +39/-0)
+```diff
+@@ -717,6 +717,45 @@ def test_cast_temporal_in_range_keeps_sorted_flag_30077(
+     assert s.cast(to_dtype, strict=False).flags["SORTED_ASC"]
+ 
+ 
++@pytest.mark.parametrize("descending", [False, True])
++@pytest.mark.parametrize(
++    ("values", "from_dtype", "to_dtype"),
++    [
++        ([0, 1, 2**32], pl.Int64, pl.Int32),
++        ([1, 2, 2**31], pl.UInt32, pl.Int32),
++        ([1, 2, 256], pl.UInt64, pl.UInt8),
++        ([1.0, 2.0, float("nan")], pl.Float64, pl.Int32),
++    ],
++)
++def test_cast_wrapping_overflow_unsets_sorted_flag(
++    values: list[Any],
++    from_dtype: PolarsDataType,
++    to_dtype: PolarsDataType,
++    descending: bool,
++) -> None:
++    s = pl.Series(values, dtype=from_dtype).sort(descending=descending)
++    assert s.flags["SORTED_DESC" if descending else "SORTED_ASC"]
++
++    # the last value wraps (or NaN becomes 0), so the result is no longer sorted
++    result = s.cast(to_dtype, wrap_numerical=True)
++    assert not result.flags["SORTED_ASC"]
++    assert not result.flags["SORTED_DESC"]
++    assert result.min() == min(result.to_list())
++    assert result.max() == max(result.to_list())
++
++
++@pytest.mark.parametrize(
++    ("from_dtype", "to_dtype"),
++    [(pl.Int32, pl.Int64), (pl.UInt32, pl.Int64), (pl.UInt8, pl.UInt16)],
++)
++def test_cast_wrapping_lossless_keeps_sorted_flag(
++    from_dtype: PolarsDataType, to_dtype: PolarsDataType
++) -> None:
++    # scans cast to a lossless supertype with wrapping (to skip overflow checks)
++    s = pl.Series([None, 1, 2], dtype=from_dtype).sort()
++    assert s.cast(to_dtype, wrap_numerical=True).flags["SORTED_ASC"]
++
++
+ def test_cast_integer_to_decimal() -> None:
+     s = pl.Series([1, 2, 3])
+     result = s.cast(pl.Decimal(10, 2))
+```
+
+---
+
+### Incident Patch 3: `94a24914` (2026-12-15)
+**Commit Message**: fix: Deadlock in block_in_place_on inside rayon (#31555)
+
+**File**: `Cargo.lock` (modified, +1/-0)
+```diff
+@@ -3091,6 +3091,7 @@ dependencies = [
+  "polars-error",
+  "polars-utils",
+  "rand",
++ "rayon",
+  "slotmap",
+  "tokio",
+ ]
+```
+
+**File**: `crates/polars-async/Cargo.toml` (modified, +1/-0)
+```diff
+@@ -17,6 +17,7 @@ hwlocality-sys = { workspace = true, optional = true }
+ parking_lot = { workspace = true }
+ pin-project-lite = { workspace = true }
+ rand = { workspace = true }
++rayon = { workspace = true }
+ slotmap = { workspace = true }
+ tokio = { workspace = true, features = ["rt-multi-thread", "sync", "net", "time"] }
+ 
+```
+
+**File**: `crates/polars-async/src/lib.rs` (modified, +80/-1)
+```diff
+@@ -1,7 +1,12 @@
++use std::pin::Pin;
++use std::sync::atomic::{AtomicBool, Ordering};
+ use std::sync::{Arc, LazyLock};
++use std::task::{Context, Poll, Waker};
++use std::time::Duration;
+ 
+ use polars_error::polars_warn;
+ use polars_utils::relaxed_cell::RelaxedCell;
++use polars_utils::with_drop::WithDrop;
+ use tokio::runtime::{Builder, Runtime};
+ 
+ use crate::executor::{THREAD_SPAWNED_BY_POLARS_EXECUTOR, is_scheduling_polars_executor_thread};
+@@ -74,15 +79,89 @@ impl RuntimeManager {
+     /// simultaneously a deadlock may occur.
+     pub fn block_in_place_on<F>(&self, future: F) -> F::Output
+     where
+-        F: Future,
++        F: Future + Send,
++        F::Output: Send,
+     {
+         if THREAD_SPAWNED_BY_POLARS_EXECUTOR.get() {
+             executor::block_in_place(|| self.rt.block_on(future))
++        } else if rayon::current_thread_index().is_some() {
++            self.block_on_rayon_worker(future)
+         } else {
+             tokio::task::block_in_place(|| self.rt.block_on(future))
          }
      }
- }
  
--// Thrift compact protocol types for list elements
-+// Thrift compact protocol collection element types
- #[derive(Clone, Copy, Debug, Eq, PartialEq)]
- pub(crate) enum ElementType {
-     Bool = 2,
-@@ -264,14 +272,14 @@ pub(crate) struct FieldIdentifier {
-     pub(crate) bool_val: Option<bool>,
- }
- 
--/// Struct used to describe a [thrift list].
-+/// Struct used to describe a [thrift list] or set.
- ///
- /// [thrift list]: https://github.com/apache/thrift/blob/master/doc/specs/thrift-compact-protocol.md#list-and-set
- #[derive(Clone, Debug, Eq, PartialEq)]
- pub(crate) struct ListIdentifier {
-     /// The type for each element in the list.
-     pub(crate) element_type: ElementType,
--    /// Number of elements contained in the list.
-+    /// Number of elements in the list; `read_list_begin` ensures it's non-negative.
-     pub(crate) size: i32,
- }
- 
-@@ -319,7 +327,11 @@ pub(crate) trait ThriftCompactInputProtocol<'a> {
-         let mut shift = 7;
-         loop {
-             let byte = self.read_byte()?;
--            in_progress |= ((byte & 0x7F) as u64).wrapping_shl(shift);
-+            // the 10th byte holds only bit 63 and must end the varint
-+            if shift == 63 && byte > 1 {
-+                return Err(ThriftProtocolError::InvalidVarint);
++    /// Evaluates the future on this rayon worker. If the future has to wait, it continues as a
++    /// task on the async runtime while this worker runs other rayon jobs, so that rayon jobs the
++    /// future waits on can still make progress.
++    fn block_on_rayon_worker<F>(&self, future: F) -> F::Output
++    where
++        F: Future + Send,
++        F::Output: Send,
++    {
++        let mut out = None;
++        let join_result = {
++            let done = AtomicBool::new(false);
++            let waiter = std::thread::current();
++            let mut task = std::pin::pin!(async {
++                out = Some(future.await);
++                done.store(true, Ordering::Release);
++                waiter.unpark();
++            });
++
++            // Many calls finish without waiting, which needs no task.
++            let ready = {
++                let _guard = self.rt.enter();
++                task.as_mut()
++                    .poll(&mut Context::from_waker(Waker::noop()))
++                    .is_ready()
++            };
++            if ready {
++                Ok(())
++            } else {
++                let task: Pin<&mut (dyn Future<Output = ()> + Send + '_)> = task;
++
++                // SAFETY: we wait until the task has finished before returning from here,
++                // after which the runtime no longer accesses it. If for whatever reason we
++                // unwind we abort.
++                let abort = WithDrop::new((), |()| std::process::abort());
++                let task: Pin<&'static mut (dyn Future<Output = ()> + Send)> =
++                    unsafe { std::mem::transmute(task) };
++                let mut handle = self.rt.spawn(task);
++
++                while !handle.is_finished() {
++                    match rayon::yield_now() {
++                        Some(rayon::Yield::Executed) => {},
++                        // Sleep until the task is done, but wake up now and then to run new
++                        // rayon jobs.
++                        Some(rayon::Yield::Idle) if !done.load(Ordering::Acquire) => {
++                            std::thread::park_timeout(Duration::from_millis(1))
++                        },
++                        Some(rayon::Yield::Idle) => std::thread::yield_now(),
++                        None => unreachable!(),
++                    }
++                }
++
++                WithDrop::dismiss(abort);
++                // Unconstrained, as the coop budget could make it return Pending even though
++                // the task has finished.
++                let Poll::Ready(join_result) =
++                    std::pin::pin!(tokio::task::unconstrained(&mut handle))
++                        .poll(&mut Context::from_waker(Waker::noop()))
++                else {
++                    unreachable!()
++                };
++                join_result
 +            }
-+            in_progress |= ((byte & 0x7F) as u64) << shift;
-             if byt
++        };
++
++        match join_result {
++            Ok(()) => out.unwrap(),
++            Err(e) if e.is_panic() => std::panic::resume_unwind(e.into_panic()),
++            Err(e) => panic!("{e}"),
++        }
++    }
++
+     /// Blocks this thread to evaluate the given future.
+     ///
+     /// Panics if the current thread is an async runtime worker thread.
 ```
 
-**File**: `py-polars/tests/unit/io/test_parquet.py` (modified, +107/-3)
+**File**: `crates/polars-plan/src/lib.rs` (modified, +1/-0)
 ```diff
-@@ -7445,11 +7445,11 @@ def _write_patched_parquet(
-     return io.BytesIO(body + footer + len(footer).to_bytes(4, "little") + b"PAR1")
+@@ -1,3 +1,4 @@
++#![recursion_limit = "256"]
+ #![cfg_attr(docsrs, feature(doc_cfg))]
+ #![cfg_attr(feature = "nightly", allow(clippy::needless_pass_by_ref_mut))] // remove once stable
+ #![cfg_attr(feature = "nightly", allow(clippy::blocks_in_conditions))] // Remove once stable.
+```
+
+**File**: `crates/polars-plan/src/plans/conversion/dsl_to_ir/mod.rs` (modified, +4/-3)
+```diff
+@@ -142,9 +142,10 @@ async fn fetch_metadata(
  
+     // A resolver's schema may call a plugin on a blocking thread, which can't be aborted: it is
+     // waited for when anything fails, so that it doesn't keep running after the query returned.
+-    let mut futures = FuturesUnordered::<Pin<Box<dyn Future<Output = PolarsResult<()>>>>>::new();
++    let mut futures =
++        FuturesUnordered::<Pin<Box<dyn Future<Output = PolarsResult<()>> + Send>>>::new();
+     let mut resolver_futures =
+-        FuturesUnordered::<Pin<Box<dyn Future<Output = PolarsResult<()>>>>>::new();
++        FuturesUnordered::<Pin<Box<dyn Future<Output = PolarsResult<()>> + Send>>>::new();
  
--def _unrecognized_type(prev_field_id: int) -> bytes:
-+def _unrecognized_type(prev_field_id: int, payload: bytes = b"") -> bytes:
-     # `logical_type` (id 10) following field `prev_field_id` of a `SchemaElement`,
--    # set to an (empty) union variant (id 100) this reader doesn't know
-+    # set to a union variant (id 100) this reader doesn't know, with fields `payload`
-     header = (10 - prev_field_id) << 4 | 0x0C  # struct field
--    return bytes([header, 0x0C, 0xC8, 0x01, 0x00, 0x00])
-+    return bytes([header, 0x0C, 0xC8, 0x01]) + payload + b"\x00\x00"
+     for dsl in lp.into_iter() {
+         match dsl {
+@@ -211,7 +212,7 @@ async fn fetch_metadata(
  
+ /// Runs the futures until the first error.
+ async fn run_all(
+-    futures: &mut FuturesUnordered<Pin<Box<dyn Future<Output = PolarsResult<()>>>>>,
++    futures: &mut FuturesUnordered<Pin<Box<dyn Future<Output = PolarsResult<()>> + Send>>>,
+ ) -> PolarsResult<()> {
+     use futures::stream::StreamExt;
+     while let Some(result) = futures.next().await {
+```
+
+**File**: `crates/polars-plan/src/plans/optimizer/call_dsl_resolvers.rs` (modified, +4/-2)
+```diff
+@@ -33,7 +33,7 @@ pub(super) fn call_dsl_resolvers(
+     opt_flags: OptFlags,
+     hooks: ExecutionHooks,
+ ) -> PolarsResult<()> {
+-    let mut resolve_tasks: FuturesUnordered<Pin<Box<dyn Future<Output = _>>>> =
++    let mut resolve_tasks: FuturesUnordered<Pin<Box<dyn Future<Output = _> + Send>>> =
+         FuturesUnordered::new();
+     // We can have same args pointing to same cache. This means the same resolver was referenced
+     // multiple times in the plan, but were not CSE'd, so we must split the caches.
+@@ -376,7 +376,9 @@ pub(super) fn call_dsl_resolvers(
+ /// when another one failed. A resolver may call a plugin on a blocking thread, which can't be
+ /// aborted: it should not keep running after the query has returned its error, but one that never
+ /// returns must not hang the error.
+-fn drain_resolve_tasks<T>(resolve_tasks: &mut FuturesUnordered<Pin<Box<dyn Future<Output = T>>>>) {
++fn drain_resolve_tasks<T>(
++    resolve_tasks: &mut FuturesUnordered<Pin<Box<dyn Future<Output = T> + Send>>>,
++) {
+     if !resolve_tasks.is_empty()
+         && ASYNC.block_in_place_on(crate::utils::drain_bounded(resolve_tasks))
+         && verbose()
+```
+
+**File**: `crates/polars-plan/src/plans/optimizer/expand_datasets.rs` (modified, +5/-6)
+```diff
+@@ -7,7 +7,7 @@ use std::sync::Arc;
+ use std::sync::Mutex;
  
- UINT64_TYPE, STRING_TYPE = b"\x4c\xac\x13\x40\x12\x00\x00", b"\x4c\x1c\x00\x00"
-@@ -7579,3 +7579,107 @@ def test_read_parquet_unrecognized_type_ignores_sorting_columns_28627() -> None:
-     df = pl.read_parquet(f)
-     assert not df["x"].flags["SORTED_ASC"]
-     assert not df["y"].flags["SORTED_ASC"]
-+
-+
-+@pytest.mark.parametrize(
-+    "field",
-+    [
-+        # list<bool> of one out-of-spec byte (3), skipped as a raw byte
-+        pytest.param(b"\xb9\x11\x03", id="bool-list"),
-+        pytest.param(b"\xbb\x00", id="empty-map"),
-+        # list<map<i32, set<i32>>> of [{1: {1}}]
-+        pytest.param(b"\xb9\x1b\x01\x5a\x02\x15\x02", id="nested-collections"),
-+    ],
-+)
-+@pytest.mark.parametrize("in_logical_type", [False, True])
-+def test_read_parquet_skips_unknown_collection_field(
-+    field: bytes, in_logical_type: bool
-+) -> None:
-+    # insert an unknown field into the leaf's `SchemaElement` (id 15, delta 0xb from
-+    # its `name`), or into a logical type variant polars doesn't know (id 11)
-+    if in_logical_type:
-+        field = _unrecognized_type(4, payload=field)
-+    tbl = pa.table({"x": [2.5]})
-+    f = _write_patched_parquet(tbl, {UNTYPED_X: b"\x18\x01x" + field + b"\x00"})
-+    assert pq.read_table(f)["x"].to_pylist() == [2.5]  # the bytes are valid Thrift
-+    f.seek(0)
-+    assert pl.read_parquet(f)["x"].to_list() == [2.5]
-+
-+
-+@pytest.mark.parametrize(
-+    ("field", "match"),
-+    [
-+        # 64 nested lists or maps, the innermost holding values past the skip depth
-+        pytest.param(
-+            b"\xb9" + b"\x19" * 63 + b"\x11\x01",
-+            "cannot parse past Byte",
-+            id="bool-too-deep",
-+        ),
-+        pytest.param(
-+            b"\xbb" + b"\x01\x5b\x02" * 63 + b"\x01\x51\x02\x01",
-+            "cannot parse past I32",
-+            id="map-too-deep",
-+        ),
-+        # a set or map of 2^31 elements (collection sizes are i32)
-+        pytest.param(
-+            b"\xba\xf5\x80\x80\x80\x80\x08",
-+            "Collection size 2147483648",
-+            id="set-too-large",
-+        ),
-+        pytest.param(
-+            b"\xbb\x80\x80\x80\x80\x08",
-+            "Collection size 2147483648",
-+            id="map-too-large",
-+        ),
-+        # a map whose key type is 0
-+        pytest.param(b"\xbb\x01\x05", "map element type 0", id="map-key-type"),
-+        # a list<i32> count padded to 11 bytes, or with bit 64 set
-+        pytest.param(
-+            b"\xb9\xf5\x81" + b"\x80" * 9 + b"\x00\x02",
-+            "Invalid varint",
-+            id="varint-too-long",
-+        ),
-+        pytest.param(
-+            b"\xb9\xf5\x81" + b"\x80" * 8 + b"\x02\x02",
-+            "Invalid varint",
-+            id="varint-overflow",
-+        ),
-+        # bit 63 set: a valid varint, but too large a count
-+        pytest.param(
-+            b"\xb9\xf5\x81" + b"\x80" * 8 + b"\x01",
-+            "Collection size 9223372036854775809",
-+            id="varint-bit-63",
-+        ),
-+    ],
-+)
-+def test_read_parquet_rejects_malformed_unknown_field(field: bytes, match: str) -> None:
-+    tbl = pa.table({"x": [2.5]})
-+    f = _write_patched_parquet(tbl, {UNTYPED_X: b"\x18\x01x" + field + b"\x00"})
-+    with pytest.raises(pl.exceptions.ComputeError, match=match):
-+        pl.read_parquet(f)
-+
-+
-+@pytest.mark.parametrize(
-+    ("old", "new", "match"),
-+    [
-+        # more schema elements than remaining footer bytes
-+        pytest.param(
-+            b"\x15\x04\x19\x2c",
-+            b"\x15\x04\x19\xfc\xff\xff\xff\xff\x07",
-+            "list count 2147483647 exceeds remaining input",
-+            id="schema-count",
-+        ),
-+        # a `max_value` length of 2^32 + 8 (must not be truncated to 8)
-+        pytest.param(
-+            b"\x28\x08",
-+            b"\x28\x88\x80\x80\x80\x10",
-+            "binary length 4294967304 exceeds u32::MAX",
-+            id="statistics-length",
-+        ),
-+    ],
-+)
-+def test_read_parquet_rejects_oversized_footer_length(
-+    old: bytes, new: bytes, match: str
-+) -> None:
-+    with pytest.raises(pl.exceptions.ComputeError, match=match):
-+        pl.read_parquet(_write_patched_parquet(pa.table({"x": [2.5]}), {old: new}))
+ use futures::StreamExt;
+-use futures::future::LocalBoxFuture;
++use futures::future::BoxFuture;
+ use futures::stream::FuturesUnordered;
+ use polars_core::config;
+ use polars_core::error::{PolarsResult, polars_bail, polars_ensure};
+@@ -49,8 +49,7 @@ pub(super) fn expand_datasets(
+     prune_hive_filters: bool,
+     apply_scan_predicate_to_scan_ir: ApplyScanPredicateFn,
+ ) -> PolarsResult<()> {
+-    // Polled locally by block_in_place_on; the continuations do not need Send.
+-    let mut expansion_tasks: FuturesUnordered<LocalBoxFuture<'static, (Node, PolarsResult<IR>)>> =
++    let mut expansion_tasks: FuturesUnordered<BoxFuture<'static, (Node, PolarsResult<IR>)>> =
+         FuturesUnordered::new();
+     let mut hive_filter_nodes = Vec::new();
+ 
+@@ -282,11 +281,11 @@ fn expand_concurrently(
+     scans: Vec<(Node, Option<Arc<[PlSmallStr]>>)>,
+     ir_arena: &mut Arena<IR>,
+     expr_arena: &Arena<AExpr>,
+-    mut on_expanded: impl FnMut(&mut Arena<IR>, Node, PolarsResult<IR>) -> PolarsResult<()>,
++    mut on_expanded: impl FnMut(&mut Arena<IR>, Node, PolarsResult<IR>) -> PolarsResult<()> + Send,
+ ) -> PolarsResult<()> {
+     let py_scan_resolve_threadpool =
+         Arc::new(PyScanResolveThreadPool::new_scan_resolve_thread_pool());
+-    let mut expansion_tasks: FuturesUnordered<LocalBoxFuture<'static, (Node, PolarsResult<IR>)>> =
++    let mut expansion_tasks: FuturesUnordered<BoxFuture<'static, (Node, PolarsResult<IR>)>> =
+         FuturesUnordered::new();
+ 
+     for (node, columns) in scans {
+@@ -490,7 +489,7 @@ fn spawn_expansion(
+     ir: IR,
+     args: DatasetScanArgs,
+     py_scan_resolve_threadpool: Arc<PyScanResolveThreadPool>,
+-) -> LocalBoxFuture<'static, (Node, PolarsResult<IR>)> {
++) -> BoxFuture<'static, (Node, PolarsResult<IR>)> {
+     assert!(matches!(ir, IR::Scan { .. }));
+ 
+     let handle = AbortOnDropHandle(ASYNC.spawn_blocking(move || {
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #31615** (closed): fix: Preserve fractional scalars in integer Series arithmetic and comparisons (@Marchematics)
-- **PR #31611** (2026-12-14): fix: Raise instead of panicking on writes to `hf://` paths (@kdn36)
-- **PR #31595** (closed): fix(python): Allow re-entering a Config context manager (@wangentong50-cmyk)
-- **PR #31578** (2026-12-11): feat: Better OOC disk space limits (@orlp)
-- **PR #31576** (2026-12-11): fix: Order categoricals in nested and extension dtypes by their strings in `search_sorted` and `is_sorted` (@dancsi)
-- **PR #31571** (2026-12-11): perf: Fuse simple projections into InMemorySource nodes (@orlp)
+- **PR #31642** (closed): feat: add lsuffix and rsuffix support to join (@ChickenisLegit)
+- **PR #31641** (2026-12-15): feat: Cherry pick PR#31547 onto 2026-12-01 nanook backport branch (@lun3x)
+- **PR #31631** (2026-12-15): fix: Raise if the current snapshot of an Iceberg table is missing (@kdn36)
+- **PR #31620** (2026-12-15): feat: Read Iceberg deletion vectors natively (@kdn36)
+- **PR #31617** (2026-12-14): perf: Fill the tail of the merge indicator with one `resize` (@dsprenkels)
+- **PR #31616** (2026-12-14): refactor: Replace `contains_dtype_recursive` with `satisfies_recursive` (@dsprenkels)
 
 ---
 
@@ -2501,30 +2663,55 @@ Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Raise instead of panicking on writes to `hf://` paths
+## X. Make `pl.duration` overflow-safe, constant-fold it exactly as it evaluates, and 
 
 **RULE**:
-When implementing operations in `crates/polars-io/src/cloud/object_store_setup.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pola-rs/polars. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/polars-core/src/chunked_array/temporal/duration.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pola-rs/polars. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `70e52037`: Raise instead of panicking on writes to `hf://` paths. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `71a13c0d`: Make `pl.duration` overflow-safe, constant-fold it exactly as it evaluates, and speed it up. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/polars-io/src/cloud/object_store_setup.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/polars-core/src/chunked_array/temporal/duration.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-            CloudType::Hf => polars_bail!(
-                InvalidOperation: "unresolved Hugging Face path: {}", self.path
-            ),
+use std::cmp::Ordering;
+
+use polars_arrow::array::{PrimitiveArray, Splitable};
+use polars_arrow::bitmap::Bitmap;
+use polars_arrow::compute::utils::combine_validities_and;
+use polars_arrow::temporal_conversions::{NANOSECONDS, NANOSECONDS_IN_DAY};
+use polars_compute::min_max::MinMaxKernel;
+use polars_utils::broadcast::broadcast_len;
+use crate::chunked_array::ops::arity::{broadcast_binary_elementwise, unary_elementwise};
+
+/// Nanoseconds in each (weeks, days, hours, minutes, seconds, milliseconds,
+/// microseconds, nanoseconds) component of [`impl_duration`].
+const COMPONENT_NS: [i64; 8] = [
+    7 * NANOSECONDS_IN_DAY,
+    NANOSECONDS_IN_DAY,
+    3_600 * NANOSECONDS,
+    60 * NANOSECONDS,
+    NANOSECONDS,
+    TimeUnit::Milliseconds.nanoseconds(),
+    TimeUnit::Microseconds.nanoseconds(),
+    1,
+];
+
+/// The duration in `time_unit` of the (weeks, days, hours, minutes, seconds, milliseconds,
+/// microseconds, nanoseconds) inputs: the exact integer sum plus the float sum (summed in float
+/// precision), truncated once; null where the total does not fit. Integer inputs must fit Int64
+/// (the type coercion and the literal fold both cast them to it).
+pub fn impl_duration(s: &[Column], time_
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-            CloudType::Hf => panic!("impl error: unresolved hf:// path"),
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `70e52037` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `71a13c0d` are properly handled with clean fallback behavior.

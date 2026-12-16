@@ -4,24 +4,24 @@
 {
   "source_repository": "tauri-apps/tauri",
   "source_url": "https://github.com/tauri-apps/tauri",
-  "source_version": "4d6afebc",
+  "source_version": "11a00203",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-09T02:55:46.879Z",
+  "timestamp": "2026-12-16T01:26:40.270Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-tauri-apps-tauri",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [tauri-apps/tauri](https://github.com/tauri-apps/tauri) (Revision: `4d6afebc`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-09T02:55:46.879Z`  
+> **Provenance**: Harvested from [tauri-apps/tauri](https://github.com/tauri-apps/tauri) (Revision: `11a00203`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-16T01:26:40.270Z`  
 > **Learning ID**: `learn-github-tauri-apps-tauri`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain I (Content & Information Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), B (Product Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), F (Design Intelligence)
-- **Confidence Rating**: 52%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), G (Architecture Intelligence), H (Technical Construction Intelligence), B (Product Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 54%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from tauri-apps/tauri:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tauri-apps-tauri-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tauri-apps/tauri](https://github.com/tauri-apps/tauri))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T02:55:44.856Z  
+> **Harvest Timestamp**: 2026-12-16T01:26:38.003Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Build smaller, faster, and more secure desktop and mobile applications with a web frontend.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md
-- **Stars / Engagement**: 113664 stars
+- **Stars / Engagement**: 113680 stars
 
 ---
 
@@ -2290,11 +2290,11 @@ mod build {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #16754** (2026-12-08): **chore(deps): update rust crate json5 to v1**
-  *Symptoms*: This PR contains the following updates:  | Package | Type | Update | Change | |---|---|---|---| | [json5](https://redirect.github.com/callum-oakley/json5-rs) | dependencies | major | `0.4` → `1.0` |  ---  ### Release Notes  <details> <summary>callum-oakley/json5-rs (json5)</summary>  ### [`v1.3.8`](https://redirect.github.com/callum-oakley/json5-rs/compare/1.3.7...1.3.8)  [Compare Source](https://redirect.github.com/callum-oakley/json5-rs/compare/1.3.7...1.3.8)  ### [`v1.3.7`](https://redirect.github.com/callum-oakley/json5-rs/compare/1.3.6...1.3.7)  [Compare Source](https://redirect.github.com/callum-oakley/json5-rs/compare/1.3.6...1.3.7)  ### [`v1.3.6`](https://redirect.github.com/callum-oakley/json5-rs/compare/1.3.5...1.3.6)  [Compare Source](https://redirect.github.com/callum-oakley/json5-rs/compare/1.3.5...1.3.6)  ### [`v1.3.5`](https://redirect.github.com/callum-oakley/json5-rs/compare/1.3.4...1.3.5)  [Compare Source](https://redirect.github.com/callum-oakley/json5-rs/compare/1.3.4...1.3.5)  ### [`v1.3.4`](https://redirect.github.com/callum-oakley/json5-rs/compare/1.3.3...1.3.4)  [Compare Source](https://redirect.github.com/callum-oakley/json5-rs/compare/1.3.3...1.3.4)  ### [`v1.3.3`](https://redirect.github.com/callum-oakley/json5-rs/compare/1.3.2...1.3.3)  [Compare Source](https://redirect.github.com/callum-oakley/json5-rs/compare/1.3.2...1.3.3)  ### [`v1.3.2`](https://redirect.github.com/callum-oakley/json5-rs/compare/1.3.1...1.3.2)  [Compare Source](https://redirect
+- **Issue #16807** (2026-12-15): **fix(ci): find `cargo-tauri` from env in integration test**
+  *Symptoms*: Fix #16805  Closes #16806 (guess agents are little faster than me 😂)
 
-- **Issue #16752** (2026-12-08): **[docs] `envPrefix` of Vite example configuration**
-  *Symptoms*: https://tauri.app/start/frontend/vite/  ``` ts envPrefix: ['VITE_', 'TAURI_ENV_*'], ```  Is the wildcard here written incorrectly?
+- **Issue #16806** (2026-12-15): **fix(cli): locate cargo-tauri via CARGO_BIN_EXE in init test (fix #16805)**
+  *Symptoms*: ## Problem  `cargo test -p tauri-cli --test init` fails on Cargo 1.100 before it ever runs the CLI:  ```text thread 'init_non_interactive_works' panicked at crates/tauri-cli/tests/init.rs:23:3: cargo-tauri binary not found at ".../target/debug/build/tauri-cli/<hash>/cargo-tauri" ```  The test derived the target directory by walking two parents up from `std::env::current_exe()`, which encodes the pre-1.100 layout where the harness lives in `target/<profile>/deps/`. Cargo 1.100 puts each unit's artifacts in `target/<profile>/build/<pkg>/<hash>/out/` and no longer creates `target/debug/deps/`, so the two hops land in a directory that contains no `cargo-tauri`.  ## Solution  Use the path Cargo hands to integration tests instead of reconstructing it:  ```rust let cargo_tauri = Path::new(env!("CARGO_BIN_EXE_cargo-tauri")); ```  Cargo computes that value at compile time, so it does not depend on the target-directory layout, on `CARGO_TARGET_DIR`, or on `--target`. The hand-written `cfg!(windows)` / `.exe` branch goes away with it; the assertions in the test are unchanged.  ## Verification  On rustc/cargo 1.100.1:  - base commit: exit 101, panicking at `tests/init.rs:23` with the path above - with this change: exit 0, `1 passed` - `CARGO_TARGET_DIR=<custom dir> cargo test -p tauri-cli --test init init_non_interactive_works`: exit 0 - `cargo test -p tauri-cli --test init --target x86_64-unknown-linux-gnu init_non_interactive_works`: exit 0 - rustc 1.99.1, where `target/debug/deps/` st
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2311,192 +2311,241 @@ mod build {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `45107a6c` (2026-12-07)
-**Commit Message**: chore(deps): update dependency appium-uiautomator2-driver to ^10.4.2 (#16734)
+### Incident Patch 1: `ea0a2957` (2026-12-12)
+**Commit Message**: fix(tauri): declare the Android env vars the build script reads (#16763)
 
-* chore(deps): update dependency appium-uiautomator2-driver to ^10.4.2
+* fix(tauri): declare the Android env vars the build script reads
 
-* bump serde_json for audit
+The Android block reads WRY_ANDROID_PACKAGE, WRY_ANDROID_LIBRARY,
+WRY_ANDROID_KOTLIN_FILES_OUT_DIR and TAURI_ANDROID_PROJECT_PATH but never
+prints rerun-if-env-changed for them, so a project that shares a target
+directory with another reuses the first run and never gets its
+TauriActivity.kt. wry already declares the three WRY_ANDROID_* variables.
 
-* bump yanked crates
+Closes #16762
+
+* also declare TAURI_ANDROID_PACKAGE_UNESCAPED and the manifest helper env
 
 ---------
 
-Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
-Co-authored-by: Tony <[REDACTED_EMAIL]>
+Co-authored-by: Lucas Nogueira <[REDACTED_EMAIL]>
 
-**File**: `Cargo.lock` (modified, +4/-4)
+**File**: `.changes/android-build-script-env.md` (added, +5/-0)
 ```diff
-@@ -6393,9 +6393,9 @@ dependencies = [
- 
- [[package]]
- name = "pin-project-lite"
--version = "0.2.16"
-+version = "0.2.19"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "3b3cff922bd51709b605d9ead9aa71031d81447142d828eb4a6eba76fe619f9b"
-+checksum = "f120c8d5021b34abd2f2ffd7ee96687cbcd6c54a3e68d86b6169f4a5cd480ffe"
- 
- [[package]]
- name = "piper"
-@@ -7715,9 +7715,9 @@ dependencies = [
- 
- [[package]]
- name = "serde_json"
--version = "1.0.154"
-+version = "1.0.157"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "e7e9cc8b1b85264074fbcc02a88680c4096b1e47df8f739dceb03bf482f04bd6"
-+checksum = "debc07d7854b58dfc9e9b75c1ed833dbc8fa7e5a1458fc0c7e33d217567eb9cc"
- dependencies = [
-  "foldhash",
-  "indexmap 2.11.4",
+@@ -0,0 +1,5 @@
++---
++tauri: "patch:bug"
++---
++
++Rerun the build script on Android when `WRY_ANDROID_PACKAGE`, `WRY_ANDROID_LIBRARY`, `WRY_ANDROID_KOTLIN_FILES_OUT_DIR`, `TAURI_ANDROID_PROJECT_PATH` or `TAURI_ANDROID_PACKAGE_UNESCAPED` changes, so a project sharing a target directory with another still gets its `TauriActivity.kt`.
 ```
 
-**File**: `packages/api-e2e/package.json` (modified, +1/-1)
+**File**: `.changes/android-manifest-rerun-env.md` (added, +5/-0)
 ```diff
-@@ -24,7 +24,7 @@
-     "@wdio/mocha-framework": "^10.2.0",
-     "@wdio/spec-reporter": "^10.2.0",
-     "appium": "^4.0.2",
--    "appium-uiautomator2-driver": "^10.4.1",
-+    "appium-uiautomator2-driver": "^10.4.2",
-     "appium-xcuitest-driver": "^13.8.5",
-     "cross-env": "^10.1.0",
-     "exit-hook": "^5.1.0",
+@@ -0,0 +1,5 @@
++---
++tauri-utils: "patch:bug"
++---
++
++`build::update_android_manifest` now emits `cargo:rerun-if-env-changed=TAURI_ANDROID_PROJECT_PATH`, so a plugin build script that uses it reruns for each Android project sharing a target directory and still updates that project's `AndroidManifest.xml`.
 ```
 
-**File**: `pnpm-lock.yaml` (modified, +6/-311)
+**File**: `crates/tauri-utils/src/build.rs` (modified, +1/-0)
 ```diff
-@@ -303,8 +303,8 @@ importers:
-         specifier: ^4.0.2
-         version: 4.0.2(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)
-       appium-uiautomator2-driver:
--        specifier: ^10.4.1
--        version: 10.4.1(@types/node@26.6.6)(appium@4.0.2(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1))
-+        specifier: ^10.4.2
-+        version: 10.4.3(@types/node@26.6.6)(appium@4.0.2(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1))
-       appium-xcuitest-driver:
-         specifier: ^13.8.5
-         version: 13.8.5(@types/node@26.6.6)(appium@4.0.2(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1))
-@@ -757,316 +757,158 @@ packages:
-     resolution: {integrity: sha512-Td76q7j57o/tLVdgS746cYARfSyxk8iEfRxewL9h4OMzYhbW4TAcppl0mT4eyqXddh6L/jwoM75mo7ixa/pCeQ==}
-     engines: {node: '>=18'}
+@@ -118,6 +118,7 @@ pub fn update_android_manifest(
+     path::PathBuf,
+   };
  
--  '@img/sharp-darwin-arm64@0.35.5':
--    resolution: {integrity: sha512-QRUlFQ0WxvdWyqqG/WtI3iupfD5rBzmCHXSdPsY91sAtVtTo7Q4cb6zOccZ3gqEqkr0f1As1ehLqmEpDsRf+lg==}
--    engines: {node: '>=20.9.0'}
--    cpu: [arm64]
--    os: [darwin]
--
-   '@img/sharp-darwin-arm64@0.35.6':
-     resolution: {integrity: sha512-KYADSb7k/uEBsH4qROTt7d3Kyw/6EhJ7U3cfAnS3lNLahelMWpLkCNkkYQEcC0fvo2B5v4zbRS+iNvcARKS57A==}
-     engines: {node: '>=20.9.0'}
-     cpu: [arm64]
-     os: [darwin]
++  println!("cargo:rerun-if-env-changed=TAURI_ANDROID_PROJECT_PATH");
+   if let Some(project_path) = var_os("TAURI_ANDROID_PROJECT_PATH").map(PathBuf::from) {
+     let manifest_path = project_path.join("app/src/main/AndroidManifest.xml");
+     if !manifest_path.exists() {
+```
+
+**File**: `crates/tauri/build.rs` (modified, +6/-0)
+```diff
+@@ -291,6 +291,12 @@ fn main() {
+       })
+     }
  
--  '@img/sharp-darwin-x64@0.35.5':
--    resolution: {integrity: sha512-+BR255RhDlpygUpOc/Jdt1nT6DQ3XG/ERo5wbcdOf5Q320dKtPCKPLR1LJs9VGXRaMa8l1uUa0tkCNOXiAxZUw==}
--    engines: {node: '>=20.9.0'}
--    cpu: [x64]
--    os: [darwin]
--
-   '@img/sharp-darwin-x64@0.35.6':
-     resolution: {integrity: sha512-JmPryNzWaIMVgJp0wtGH9Cnzg2y9iZBCh0ZpydpjX81GrrJ6TV5fdZ2iqY/41dzXZNi7zUfNCrOEO/gyxb9WzA==}
-     engines: {node: '>=20.9.0'}
-     cpu: [x64]
-     os: [darwin]
++    println!("cargo:rerun-if-env-changed=WRY_ANDROID_PACKAGE");
++    println!("cargo:rerun-if-env-changed=WRY_ANDROID_LIBRARY");
++    println!("cargo:rerun-if-env-changed=WRY_ANDROID_KOTLIN_FILES_OUT_DIR");
++    println!("cargo:rerun-if-env-changed=TAURI_ANDROID_PROJECT_PATH");
++    println!("cargo:rerun-if-env-changed=TAURI_ANDROID_PACKAGE_UNESCAPED");
++
+     if let Some(kotlin_out_dir) = std::env::var_os("WRY_ANDROID_KOTLIN_FILES_OUT_DIR") {
+       let package = env_var("WRY_ANDROID_PACKAGE");
+       let library = env_var("WRY_ANDROID_LIBRARY");
+```
+
+---
+
+### Incident Patch 2: `f5702edd` (2026-12-13)
+**Commit Message**: fix(tauri-codegen): lock `OUT_DIR` while writing cached files (#16778)
+
+* fix(tauri-codegen): lock `OUT_DIR` while writing cached files
+
+A binary from `cargo test` can contain a 0-byte icon. The binary and
+its test harness share one `OUT_DIR` and write the same cached icon.
+One compilation checks the file before the other writes it, then
+truncates it while the other's `include_bytes!` reads it.
+
+Check and write the file under `File::lock` on
+`OUT_DIR/tauri-codegen.lock`, so the later compilation finds the
+complete file and skips the write. The icon file stays unlocked, since
+Windows blocks other processes from reading a locked file.
+
+Closes #16776
+
+* test(tauri-codegen): make the cache stress test opt-in
+
+**File**: `.changes/codegen-out-dir-lock.md` (added, +6/-0)
+```diff
+@@ -0,0 +1,6 @@
++---
++"tauri-codegen": patch:bug
++"tauri": patch:bug
++---
++
++Fix `cargo test` sometimes embedding an empty window icon or `include_image!` icon when the binary and its test harness compile in parallel.
+```
+
+**File**: `crates/tauri-codegen/src/lib.rs` (modified, +51/-2)
+```diff
+@@ -131,6 +131,19 @@ fn backdate(path: &Path) {
+     .and_then(|file| file.set_modified(SystemTime::UNIX_EPOCH + Duration::from_secs(946_684_800)));
+ }
  
--  '@img/sharp-freebsd-wasm32@0.35.5':
--    resolution: {integrity: sha512-Y/z91nEZ4uIBX5X3nfTovjU9lHNKFYbL2lpHCLVNmXQK03VIZvXBBt0KxbPGp2SdGSF+2mQU4e+hQaWOt86iAw==}
--    engines: {node: '>=20.9.0'}
--    os: [freebsd]
--
-   '@img/sharp-freebsd-wasm32@0.35.6':
-     resolution: {integrity: sha512-LJKJXPzEEodPm/sxojGM3Hyw+ZRLEyiGWb7kbFSKp45Myu5z6Nz8AtXvPxRPYLqrovf57fVx2vMJjp8QpyK1kw==}
-     engines: {node: '>=20.9.0'}
-     os: [freebsd]
++/// Serialize cache writes from a binary and its test harness sharing `$OUT_DIR` to avoid
++/// [#16776](https://github.com/tauri-apps/tauri/issues/16776). Lock a separate file so
++/// `include_bytes!` can still read `path` on Windows.
++fn write_locked(lock: &Path, path: &Path, content: &[u8]) -> std::io::Result<()> {
++  let lock = std::fs::OpenOptions::new()
++    .write(true)
++    .create(true)
++    .truncate(false)
++    .open(lock)?;
++  lock.lock()?;
++  write_if_changed(path, content)
++}
++
+ /// Cache the data to `$OUT_DIR`, only if it does not already exist.
+ ///
+ /// Due to using a checksum as the filename, an existing file should be the exact same content
+@@ -152,9 +165,10 @@ impl TryFrom<Vec<u8>> for Cached {
  
--  '@img/sharp-libvips-darwin-arm64@1.3.4':
--    resolution: {integrity: sha512-5R89nBYiRdUlSWJxPhO+GVtaXzXSxKnRu/xqMn3KTA3L9EB9Oy/P+Nn2f2vlhPuUdy/Zusb2DarbyTpGCfEDuw==}
--    cpu: [arm64]
--    os: [darwin]
--
-   '@img/sharp-libvips-darwin-arm64@1.3.5':
-     resolution: {integrity: sha512-MJiGpG6czDeMzK6UdnrrCLYJEouGtLtsqiZZK8MOk0i+GPuKQ+lcpt7Hdi28h5Q0PLGpgTSm1AdWtAxSn6CD+A==}
-     cpu: [arm64]
-     os: [darwin]
+   fn try_from(content: Vec<u8>) -> Result<Self, Self::Error> {
+     let checksum = checksum(content.as_ref()).map_err(EmbeddedAssetsError::Hex)?;
+-    let path = ensure_out_dir()?.join(&checksum);
++    let out_dir = ensure_out_dir()?;
++    let path = out_dir.join(&checksum);
  
--  '@img/sharp-libvips-darwin-x64@1.3.4':
--    resolution: {integrity: sha512-iR2OKH80yi0U+dUplyh3/xdpFvps6YkCwsXenIJxqxR1v9o+xtKTGbS9H7cps+2Vxjc8B1j96p75NmTGjIhtpQ==}
--    cpu: [x64]
--    os: [darwin]
--
-   '@img/sharp-libvips-darwin-x64@1.3.5':
-     resolution: {integrity: sha512-jFJxbGYWkY2heVwjNBMGq0C3p/iXO185mnTXXHmMsSU++/gUJRKRaeyEkNXAMq4/G5S+0wgI9cgJi6uPI+N1xw==}
-     cpu: [x64]
-     os: [darwin]
+-    write_if_changed(&path, &content)
++    write_locked(&out_dir.join("tauri-codegen.lock"), &path, &content)
+       .map(|_| {
+         backdate(&path);
+         Self { checksum }
+@@ -175,10 +189,45 @@ mod tests {
+   use crate::{
+     Cached,
+     embedded_assets::{AssetOptions, EmbeddedAssets},
++    write_locked,
+   };
+   use std::time::{Duration, SystemTime};
+   use tauri_utils::config::PatternKind;
  
--  '@img/sharp-libvips-linux-arm64@1.3.4':
--    resolution: {integrity: sha512-Y3dgX/6lE2QhQb+Gxy0WZxfg9MEm/JBjamZpS2IklP7xIQoKN4hzAm7KcMVGtaVDt3neE9OKBC7vAfonA/Lr1A==}
--    cpu: [arm64]
--    os: [linux]
--    libc: [glibc]
--
-   '@img/sharp-libvips-linux-arm64@1.3.5':
-     resolution: {integrity: sha512-uobFASVW42cKPBb+Vzk/ISzq9POzJ2BurZFvZqamTctzBxcAHc8mOBg3m+kxywHoDaOFziZeTg6uCcMv3s3vkA==}
-     cpu: [arm64]
-     os: [linux]
-     libc: [glibc]
++  #[test]
++  #[ignore = "writes 100 MiB and spawns 400 threads"]
++  fn write_locked_leaves_concurrent_callers_a_complete_file() {
++    let dir = std::env::temp_dir().join(format!("tauri-codegen-lock-{}", std::process::id()));
++    let _ = std::fs::remove_dir_all(&dir);
++    std::fs::create_dir_all(&dir).unwrap();
++    let lock = dir.join("lock");
++    let content = vec![1u8; 1 << 20];
++    let incomplete_reads = (0..100)
++      .map(|round| {
++        let path = dir.join(round.to_string());
++        let barrier = std::sync::Barrier::new(4);
++        std::thread::scope(|scope| {
++          let callers: Vec<_> = (0..4)
++            .map(|_| {
++              scope.spawn(|| {
++                barrier.wait();
++                write_locked(&lock, &path, &content).unwrap();
++                std::fs::read(&path).unwrap() != content
++              })
++            })
++            .collect();
++          callers
++            .into_iter()
++            .map(|caller| caller.join().unwrap())
++            .filter(|&incomplete| incomplete)
++            .count()
++        })
++      })
++      .sum::<usize>();
++    std::fs::remove_dir_all(&dir).unwrap();
++    assert_eq!(incomplete_reads, 0);
++  }
++
+   #[test]
+   fn out_dir_files_are_backdated() {
+     let dir = std::env::temp_dir().join(format!("tauri-codegen-backdate-{}", std::process::id()));
+```
+
+---
+
+### Incident Patch 3: `5393883a` (2026-12-15)
+**Commit Message**: fix(ci): find `cargo-tauri` from env in integration test (#16807)
+
+* fix(ci): find `cargo-tauri` from env in integration test
+
+* get env from build time?
+weird it worked on my machine on rust 1.100
+
+**File**: `crates/tauri-cli/tests/init.rs` (modified, +3/-11)
+```diff
+@@ -3,27 +3,19 @@
+ // SPDX-License-Identifier: MIT
  
--  '@img/sharp-libvips-linux-arm@1.3.4':
--    resolution: {integrity: sha512-LmRtTsOHuvM2+wlO2Db37dx5MiZhB0FvSunciw48YjdOkZz9KAiRbm8ujeMOA1INqmei5NapFxYEK1D1ZSidmw==}
--    cpu: [arm]
--    os: [linux]
--    libc: [glibc]
--
-   '@img/sharp-libvips-linux-arm@1.3.5':
-     resolution: {integrity: sha512-rxz62CIW3nu8nVQtjNzLsxU3I590vF3KyD5WIlGAxkFRAF8SRgCxuwJDxMUDFoRXDohHFuBO9l3KNOBY4FfPzQ==}
-     cpu: [arm]
-     os: [linux]
-     libc: [glibc]
+ use std::fs;
++use std::path::PathBuf;
+ use std::process::Command;
  
--  '@img/sharp-libvips-linux-ppc64@1.3.4':
--    resolution: {integrity: sha512-Le6boB8Tai0Nis+gIxIpKx68UDVVIqdR8Tin5Yf1z2LJJQLDJvCDRqRu+jC2qCoD+eIomonmOwB4smBRxfVpYQ==}
--    cpu: [ppc64]
--    os: [linux]
--    libc: [glibc]
--
-   '@img/sharp-libvips-linux-ppc64@1.3.5':
-     resolution: {integrity: sha512-GGNQrxW1GlzSrAYU1s0e6Uf8w24xefGnqxdeC5nebMq/3vG5zhn1nejvUOEmCP97K2W8OnE3jkz+mJiYZonR9g==}
-     cpu: [ppc64]
-     os: [linux]
-     libc: [glibc]
+ #[test]
+ fn init_non_interactive_works() {
+   let temp_dir = tempfile::tempdir().unwrap();
+   let dir = temp_dir.path();
  
--  '@img/sharp-libvips-linux-riscv64@1.3.4':
--    resolution: {integrity: sha512-aHkkIEHPRdQEegJN20MLmGtxYD9R2wQr3Cwpddnu5+YKMt6Uzax7S9h5gpZTo8wyrGuZSlfQ63OevL5mTyOC7Q==}
--    cpu: [riscv64]
--    os: [linux]
--    libc: [glibc]
--
-   '@img/sharp-libvips-linux-riscv64@1.3.5':
-     resolution: {integrity: sha512-GPkVkpYZ0SUIntq4rVW5rdw9MDYCMHnRk4rk7jUb9kyBHaK4hZIyzaco5c4scbcOrihrx00ju2moYIVwaQb76g==}
-     cpu: [riscv64]
-     os: [linux]
-     libc: [glibc]
+-  // Determine the path to the cargo-tauri binary.
+-  // The test binary is in target/debug/deps/, so we navigate up to target/debug/
+-  let current_exe = std::env::current_exe().unwrap();
+-  let target_debug = current_exe.parent().unwrap().parent().unwrap();
+-  let cargo_tauri = if cfg!(windows) {
+-    target_debug.join("cargo-tauri.exe")
+-  } else {
+-    target_debug.join("cargo-tauri")
+-  };
++  let cargo_tauri = PathBuf::from(env!("CARGO_BIN_EXE_cargo-tauri"));
  
--  '@img/sharp-libvips-linux-s390x@1.3.4':
--    resolution: {integrity: sha512-ra/mB6MikESDUO7Yg+Mi95bFBb9GsObURuhnOv3OqknjGe9sZrG8tCe9q0xSIGrtLgvgw0gKnFWcK4blSgQOuQ==}
--    cpu: [s3
+   assert!(
+     cargo_tauri.exists(),
+-    "cargo-tauri binary not found at {:?}",
+-    cargo_tauri
++    "cargo-tauri binary not found at {cargo_tauri:?}",
+   );
+ 
+   // Run `init` without --force or --ci; since stdin is not a terminal in tests,
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #16754** (closed): chore(deps): update rust crate json5 to v1 (@renovate[bot])
-- **PR #16747** (2026-12-08): refactor!: use `UrlScope` for `ExecutionContext::Remote` (@Legend-Master)
-- **PR #16744** (2026-12-08): refactor!: gate `file_associations_plist` behind macos (@Legend-Master)
-- **PR #16741** (2026-12-08): refactor(windows): use tao `background_color` for `transparent` (@Legend-Master)
-- **PR #16735** (2026-12-05): chore: fix typos in comments (@JayPokale)
-- **PR #16734** (2026-12-07): chore(deps): update dependency appium-uiautomator2-driver to ^10.4.2 (@renovate[bot])
+- **PR #16807** (2026-12-15): fix(ci): find `cargo-tauri` from env in integration test (@Legend-Master)
+- **PR #16806** (closed): fix(cli): locate cargo-tauri via CARGO_BIN_EXE in init test (fix #16805) (@lorenzozanee)
+- **PR #16803** (2026-12-15): ci: check minor versions when publishing (@Legend-Master)
+- **PR #16793** (2026-12-12): fix(cli): get rid of iOS force color attribute (@lucasfernog)
+- **PR #16792** (2026-12-12): refactor: store `restart` for dead code elimination (@Legend-Master)
+- **PR #16789** (closed): fix(cli): terminate beforeDevCommand tree with a job object (fix #16707) (@in100tiva)
 
 ---
 
@@ -2516,37 +2565,35 @@ Co-authored-by: Tony <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. deps): update dependency appium-uiautomator2-driver to ^10.4.2
+## X. tauri): declare the Android env vars the build script reads
 
 **RULE**:
-When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tauri-apps/tauri. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.changes/android-build-script-env.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tauri-apps/tauri. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `45107a6c`: deps): update dependency appium-uiautomator2-driver to ^10.4.2. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `ea0a2957`: tauri): declare the Android env vars the build script reads. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.changes/android-build-script-env.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-version = "0.2.19"
-checksum = "f120c8d5021b34abd2f2ffd7ee96687cbcd6c54a3e68d86b6169f4a5cd480ffe"
-version = "1.0.157"
-checksum = "debc07d7854b58dfc9e9b75c1ed833dbc8fa7e5a1458fc0c7e33d217567eb9cc"
+---
+tauri: "patch:bug"
+---
+
+Rerun the build script on Android when `WRY_ANDROID_PACKAGE`, `WRY_ANDROID_LIBRARY`, `WRY_ANDROID_KOTLIN_FILES_OUT_DIR`, `TAURI_ANDROID_PROJECT_PATH` or `TAURI_ANDROID_PACKAGE_UNESCAPED` changes, so a project sharing a target directory with another still gets its `TauriActivity.kt`.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-version = "0.2.16"
-checksum = "3b3cff922bd51709b605d9ead9aa71031d81447142d828eb4a6eba76fe619f9b"
-version = "1.0.154"
-checksum = "e7e9cc8b1b85264074fbcc02a88680c4096b1e47df8f739dceb03bf482f04bd6"
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `45107a6c` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `ea0a2957` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

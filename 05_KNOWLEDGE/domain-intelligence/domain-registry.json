@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-16T01:14:55.090Z",
-  "total_records": 4151,
+  "last_updated": "2026-12-16T01:27:00.225Z",
+  "total_records": 4152,
   "domains": {
     "A": {
       "total": 44,
@@ -4143,7 +4143,7 @@
       ]
     },
     "L": {
-      "total": 67,
+      "total": 68,
       "record_ids": [
         "DOM-L-1B851132",
         "DOM-L-80D1F65C",
@@ -4211,7 +4211,8 @@
         "DOM-L-F896567E",
         "DOM-L-9622BE35",
         "DOM-L-B126C6F4",
-        "DOM-L-4CAFE6E5"
+        "DOM-L-4CAFE6E5",
+        "domain_intelligence-deployment-operations-intelligence-nitrictech-nitric-core-invariants"
       ]
     },
     "M": {
@@ -9894,8 +9895,8 @@
       "title": "Product Intelligence: cilium/cilium Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-cilium-cilium-product-intelligence-cilium-cilium-core-invariants.md",
       "repository": "cilium/cilium",
-      "content_hash": "10f425a1e82b9e79fd39503fc2ee7dc100800f2cdb820a68b6365c7b797fe42e",
-      "created_at": "2026-12-15T19:12:48.383Z"
+      "content_hash": "48ce66138031e103f7235f2c639b4d2538855f72fe4a5d097ebe31d0b97c2eb4",
+      "created_at": "2026-12-16T01:26:46.159Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-",
@@ -19033,8 +19034,8 @@
       "title": "Architecture Intelligence: pola-rs/polars Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-pola-rs-polars-architecture-intelligence-pola-rs-polars-core-invariants.md",
       "repository": "pola-rs/polars",
-      "content_hash": "423d69dad5049358ca00081145c94ea0e3a5442a7451141ca720a54f18e83e8e",
-      "created_at": "2026-12-14T11:33:00.738Z"
+      "content_hash": "a428144e0edf7e992368cc453bbc5fdb2f6808e8265d832b748b9d0be70552ad",
+      "created_at": "2026-12-16T01:26:35.067Z"
     },
     "domain_intelligence-content-information-intelligence-yugabyte-yugabyte-db-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-yugabyte-yugabyte-db-core-invariants",
@@ -19051,8 +19052,8 @@
       "title": "Architecture Intelligence: pola-rs-polars-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-pola-rs-polars-learnings-architecture-intelligence-pola-rs-polars-learnings-core.md",
       "repository": "pola-rs-polars-learnings",
-      "content_hash": "94ed77d33705fb2ba5040e6bab92f918c3ce94c116c9bdce579018c1fed958ae",
-      "created_at": "2026-12-14T11:33:13.136Z"
+      "content_hash": "571368255ea24b40667f97be816b22a50ac54d873614aeaa59dc4b726034f183",
+      "created_at": "2026-12-16T01:26:50.635Z"
     },
     "DOM-D-A6170DB1": {
       "record_id": "DOM-D-A6170DB1",
@@ -28764,8 +28765,8 @@
       "title": "Technical Construction Intelligence: dubzzz/fast-check Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-dubzzz-fast-check-technical-construction-intelligence-dubzzz-fast-check-core-inv.md",
       "repository": "dubzzz/fast-check",
-      "content_hash": "9bd49d379484b08ff004df13cf4095a7d4defbc024f095689b4b31d1a15a4802",
-      "created_at": "2026-11-25T02:02:02.672Z"
+      "content_hash": "3a44641f45f10844b7907dfc971f9bd0e603a4dc23df18050814cf7cf6ba30f3",
+      "created_at": "2026-12-16T01:26:38.307Z"
     },
     "domain_intelligence-technical-construction-intelligence-trinodb-trino-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-trinodb-trino-core-invariants",
@@ -28850,8 +28851,8 @@
       "title": "Technical Construction Intelligence: dubzzz-fast-check-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-dubzzz-fast-check-learnings-technical-construction-intelligence-dubzzz-fast-chec.md",
       "repository": "dubzzz-fast-check-learnings",
-      "content_hash": "a56c51ab51c67fd2e64c347ee0792c81d1af48edaba6b4cda5be501efb4ce52a",
-      "created_at": "2026-11-25T02:02:13.244Z"
+      "content_hash": "7fdb757b42769ab6189da3bf8638eb51276e7e97748ce090c6820dd8bbcd02cd",
+      "created_at": "2026-12-16T01:26:57.061Z"
     },
     "DOM-H-C6C068D9": {
       "record_id": "DOM-H-C6C068D9",
@@ -50870,8 +50871,8 @@
       "title": "Content & Information Intelligence: tauri-apps/tauri Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-tauri-apps-tauri-content-information-intelligence-tauri-apps-tauri-core-invarian.md",
       "repository": "tauri-apps/tauri",
-      "content_hash": "7ef1939ebf619d5c6b211c303fb01d2fba18ae2270eaf7a4c0b429184f860698",
-      "created_at": "2026-12-09T02:55:47.261Z"
+      "content_hash": "7b4c3eb2edfa70ad674f4e7955a7955d17ae7be0468e7aec515a7d41459c10b8",
+      "created_at": "2026-12-16T01:26:40.598Z"
     },
     "domain_intelligence-content-information-intelligence-tauri-apps-tauri-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-tauri-apps-tauri-learnings-core-invariants",
@@ -50879,8 +50880,8 @@
       "title": "Content & Information Intelligence: tauri-apps-tauri-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-tauri-apps-tauri-learnings-content-information-intelligence-tauri-apps-tauri-lea.md",
       "repository": "tauri-apps-tauri-learnings",
-      "content_hash": "0b93f696269dbfdfe9a109c158f410b4dfad8b35643388e428740e86b3dd74bd",
-      "created_at": "2026-12-09T02:56:03.646Z"
+      "content_hash": "da707f52a74b17fa5606ae36350116dee33208d1a93de29a9ee47e049c658f5e",
+      "created_at": "2026-12-16T01:27:00.225Z"
     },
     "domain_intelligence-architecture-intelligence-makecindy-cindy-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-makecindy-cindy-core-invariants",
@@ -73988,6 +73989,15 @@
       "repository": "jestjs-jest-learnings",
       "content_hash": "797bbb63d2e283cdc3954ccd3ed25151c6d7233d0a0d53ad32eea9e9e12530ed",
       "created_at": "2026-12-16T00:50:56.398Z"
+    },
+    "domain_intelligence-deployment-operations-intelligence-nitrictech-nitric-core-invariants": {
+      "record_id": "domain_intelligence-deployment-operations-intelligence-nitrictech-nitric-core-invariants",
+      "domain_letter": "L",
+      "title": "Deployment & Operations Intelligence: nitrictech/nitric Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-nitrictech-nitric-deployment-operations-intelligence-nitrictech-nitric-core-inva.md",
+      "repository": "nitrictech/nitric",
+      "content_hash": "561a484006e9142c5a5380b8d0090fc9a0a9b04f3a0e402178cd5b68638d4e23",
+      "created_at": "2026-12-16T01:26:44.039Z"
     }
   }
 }

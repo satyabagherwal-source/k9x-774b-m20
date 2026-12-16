@@ -4,22 +4,22 @@
 {
   "source_repository": "dubzzz/fast-check",
   "source_url": "https://github.com/dubzzz/fast-check",
-  "source_version": "85c3564e",
+  "source_version": "b82c8a58",
   "license": "MIT",
-  "timestamp": "2026-12-07T19:14:46.511Z",
+  "timestamp": "2026-12-16T01:26:37.931Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-dubzzz-fast-check",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [dubzzz/fast-check](https://github.com/dubzzz/fast-check) (Revision: `85c3564e`).  
-> **License**: MIT | **Timestamp**: `2026-12-07T19:14:46.511Z`  
+> **Provenance**: Harvested from [dubzzz/fast-check](https://github.com/dubzzz/fast-check) (Revision: `b82c8a58`).  
+> **License**: MIT | **Timestamp**: `2026-12-16T01:26:37.931Z`  
 > **Learning ID**: `learn-github-dubzzz-fast-check`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `dubzzz/fast-check` (Commit: `85c3564e`)
+- **Target Repository**: `dubzzz/fast-check` (Commit: `b82c8a58`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dubzzz-fast-check-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/dubzzz/fast-check](https://github.com/dubzzz/fast-check))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-07T19:14:44.749Z  
+> **Harvest Timestamp**: 2026-12-16T01:26:35.776Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Property based testing framework for JavaScript (like QuickCheck) written in TypeScript
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json
-- **Stars / Engagement**: 5394 stars
+- **Stars / Engagement**: 5435 stars
 
 ---
 
@@ -376,9 +376,24 @@ function localHookEdit(
   if (j(callback).find(j.JSXIdentifier, { name: param.name }).size()) {
     return unsupported();
   }
-  const binding = j(callback).paths()[0].get('params', 0);
+  // ast-types does not visit the decorators of parameters, so referencesOf cannot follow the uses of the parameter there.
+  const decorators = j(callback)
+    .find(j.Function)
+    .nodes()
+    .flatMap((fn) => fn.params.flatMap((p) => ('decorators' in p && p.decorators) || []));
+  if (
+    decorators.some((decorator) =>
+      j(decorator)
+        .find(j.Identifier, { name: param.name })
+        .some((path) => isVariable(j, path)),
+    )
+  ) {
+    return unsupported();
+  }
+  const callbackPath = j(callback).paths()[0];
+  const binding = callbackPath.get('params', 0);
   // Declared again in the body, as in `var previous`, the parameter has no reference of its own to follow.
-  if (findBinding(j, binding, param.name)?.node !== param) {
+  if (findBinding(j, callbackPath.get('body'), param.name)?.node !== param) {
     return unsupported();
   }
   const references = referencesOf(j, binding);
@@ -494,28 +509,7 @@ function localHooks(site: PluginCall): PluginEdit | undefined {
   const asyncProperty = factory === 'asyncProperty';
   for (const { name, callback } of hooks.reverse()) {
     conflicts.push(name, name === 'beforeEach' ? 'asyncBeforeEach' : 'asyncAfterEach');
-    const edit = localHookEdit(site, name, callback, asyncProperty);
-    if (!edit) {
-      return undefined;
-    }
-    const chain = name === 'beforeEach' ? before : after;
-    if (edit.previous === 'never') {
-      chain.length = 0;
-    }
-    if (edit.callback) {
-      const value = hookCallback(site, edit.callback, asyncProperty);
-      if (!value) {
-        return undefined;
-      }
-      if (edit.previous === 'last') {
-        chain.unshift(value);
-      } else {
-        chain.push(value);
-      }
-    }
-  }
-
-  const plugins = before.map((fn) => ({ 
+    const edit = localHo
 ```
 
 ### Core Architecture Module: `packages/fast-check/src/check/plugin/LifeCyclePlugins.ts`
@@ -819,17 +813,17 @@ export function signalAsPromise(signal: AbortSignal): {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #7761** (2026-12-07): **⚡️ Share a single error across unmappers**
-  *Symptoms*: ## Description  Built-in unmappers reject the values they cannot unmap by throwing. They used to build a new `Error` for every rejection, and capturing its stack trace is most of the cost of a rejection. With this PR, all of them reject through `assertUnmappable(condition)`, which throws a single error built once:  ```ts const sharedUnmapperError = /* @__PURE__ */ new Error();  export function assertUnmappable(condition: unknown): asserts condition {   if (!condition) {     throw sharedUnmapperError;   } } ```  The error never reaches the user: `MapArbitrary.canShrinkWithoutContext` catches it and answers `false`, and `MapArbitrary.shrink` only calls the unmapper on values `canShrinkWithoutContext` already accepted. Generated values and shrink paths do not change. Constraint errors raised when building an arbitrary (`fc.integer maximum value should be…`, unsupported regex features…) are untouched.  Some paths reject a lot of values: - building a `string` on top of a non-cached unit checks many strings against the unit: every `fc.stringMatching`, custom units, and the first `domain`/`emailAddress`/`webUrl`/`ipV6` built in a process; - shrinking values without context: `examples`, `oneof` probing its branches, values nested in arrays/records.  `assertUnmappable` being an assertion function, the checks keep narrowing types (`assertUnmappable(typeof value === 'string')`). The `multiTrailingUnmapper` of `ipV6` now also rejects values without `::` upfront instead of failing on a na
+- **Issue #7826** (2026-12-15): **⬆️ Update dependency @types/react to ^19.3.4**
+  *Symptoms*: This PR contains the following updates:  | Package | Change | [Age](https://docs.renovatebot.com/merge-confidence/) | [Confidence](https://docs.renovatebot.com/merge-confidence/) | |---|---|---|---| | [@types/react](https://redirect.github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/react) ([source](https://redirect.github.com/DefinitelyTyped/DefinitelyTyped/tree/HEAD/types/react)) | [`^19.3.3` → `^19.3.4`](https://renovatebot.com/diffs/npm/@types%2freact/19.3.3/19.3.4) | ![age](https://developer.mend.io/api/mc/badges/age/npm/@types%2freact/19.3.4?slim=true) | ![confidence](https://developer.mend.io/api/mc/badges/confidence/npm/@types%2freact/19.3.3/19.3.4?slim=true) |  ---  ### Configuration  📅 **Schedule**: (UTC)  - Branch creation   - At any time (no schedule defined) - Automerge   - At any time (no schedule defined)  🚦 **Automerge**: Enabled.  ♻ **Rebasing**: Whenever PR is behind base branch, or you tick the rebase/retry checkbox.  🔕 **Ignore**: Close this PR and you won't be reminded about this update again.  ---   - [ ] <!-- rebase-check -->If you want to rebase/retry this PR, check this box  ---  This PR was generated by [Mend Renovate](https://mend.io/renovate/). View the [repository job log](https://developer.mend.io/github/dubzzz/fast-check). <!--renovate-debug:eyJjcmVhdGVkSW5WZXIiOiI0NS4zNi4wIiwibGFiZWxzIjpbImRlcGVuZGVuY2llcyJdLCJ0YXJnZXRCcmFuY2giOiJtYWluIiwidXBkYXRlZEluVmVyIjoiNDUuMzYuMCJ9--> 
   **Post-Mortem & Fix Analysis**:
-  > ### 🦋 Changeset detected  Latest commit: abe67cab58476a79a1629383db9e2d5df6407536  **The changes in this PR will be included in the next version bump.**  <details><summary>This PR includes changesets to release 1 package</summary>    | Name       | Type  | | ---------- | ----- | | fast-check | Patch |  </details>  Not sure what this means? [Click here to learn what changesets are](https://changesets.dev/faq).  [Click here if you're a maintainer who wants to add another changeset to this PR](https://github.com/dubzzz/fast-check/new/ccr-4d45b4e1-novvyt?filename=.changeset/sweet-cougars-clap.md&value=---%0A%22fast-check%22%3A%20patch%0A---%0A%0A%E2%9A%A1%EF%B8%8F%20Share%20a%20single%20error%20across%20unmappers%0A)  
-  > <!-- coderabbit-ai-generated:v1 -->  <!-- This is an auto-generated comment: summarize by coderabbit.ai --> <!-- review_stack_entry_start -->  <a href="https://app.coderabbit.ai/change-stack/dubzzz/fast-check/pull/7761?scope=ghh_OusAJGA4HG8ljoOV0wJvVx8NmnZIjc2DdjmxOu0xZWA&amp;cs_source=review_comment"><picture><source media="(prefers-color-scheme: dark)" srcset="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg"><img src="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg" alt="Explain Change →" height="32"></picture></a>  <!-- review_stack_entry_end --> <!-- approval_notice_start --> **Automatic approval withheld**  | Assessment | Current risk | Maximum for approval | | :--- | :--- | :--- | | Security architecture risk | Unavailable 
+  > ### ⚠️ No Changeset found  Latest commit: 0d8645b0982a7a277dcaebf56a3d08a20449f564  Merging this PR will not cause a version bump for any packages. If these changes should not result in a new version, you're good to go. **If these changes should result in a version bump, you need to add a changeset.**  <details><summary>This PR includes no changesets</summary>    When changesets are added to this PR, you'll see the packages that this PR includes changesets for and the associated semver types  </details>  [Click here to learn what changesets are, and how to add one](https://changesets.dev/faq).  [Click here if you're a maintainer who wants to add a changeset to this PR](https://github.com/dubzzz/fast-check/new/renovate/react-monorepo?filename=.changeset/legal-clocks-slide.md&value=---%0A%22%40fast-check%2Fexamples%22%3A%20patch%0A%22website%22%3A%20patch%0A---%0A%0A%E2%AC%86%EF%B8%8F%20Update%20dependency%20%40types%2Freact%20to%20%5E19.3.4%0A)  
+  > <!-- coderabbit-ai-generated:v1 -->  <!-- This is an auto-generated comment: summarize by coderabbit.ai --> <!-- This is an auto-generated comment: skip review by coderabbit.ai -->  > [!IMPORTANT] > ## Review skipped >  > Bot user detected. >  > To trigger a single review, invoke the `@coderabbitai review` command. >  > <details> > <summary><strong><picture><source media="(prefers-color-scheme: dark)" srcset="https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/cog-dark.svg"><img src="https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/cog.svg" width="16" height="16" align="absmiddle" alt=""></picture> Run configuration</strong></summary> > <dl> > <dd> > <br> >  > - **Source mode**: Auto > - **Repository**: Unavailable > - **Branch**: Unavailable > - **File**: No configuration file from this repository applied > - **Commit**: Unavailable > - **Layers**: Repository UI (base), Organization UI (inherited) > - **Review profile**: ASSER
 
-- **Issue #7759** (2026-12-06): **🔥(codemod) Stop skipping plugin migrations when options carry comments**
-  *Symptoms*: ## Description  `v5/runnerPlugins` and `v5/lifecyclePlugins` (through `migratePluginCalls`) refused to migrate, or left a node in place, as soon as a comment was attached to something the migration removes. This came in with #7617. We do not need it: a comment on an option that goes away can go away with it.  Guards dropped:  | Input | Before | After | | --- | --- | --- | | `fc.assert(prop, { /* c */ timeout: 1 })` | unchanged + "Review the commented options" | `fc.assert(prop, { plugins: [fc.timeout(1)] })` | | `// c` above `const opts = { timeout: 1 }; fc.assert(prop, opts)` | silently skipped | inlined and migrated | | `fc.check(prop, /* c */ {})` | unchanged | `fc.check(prop)` | | `// c` above a `fc.configureGlobal({ ...fc.readConfigureGlobal() })` left empty by the migration | kept | removed |  Not touched: the places that *carry* comments onto replacement nodes (`withComments`), and the check that skips the template reformatting when the two remaining properties have comments, since that one protects comments on options that are kept.  The only test asserting the old behaviour (the `/* keep */` case in `pluginMigration.spec.ts`) is removed. Codemod tests (874), typecheck, lint and format pass locally. I checked the four rows above against `main` and against this branch.  ## Checklist  — _Don't delete this checklist and make sure you do the following before opening the PR_  - [ ] I have a full understanding of every line in this PR — whether the code was hand-written, AI
+- **Issue #7825** (2026-12-15): **⬆️ Update dependency jimp to ^2.3.1**
+  *Symptoms*: This PR contains the following updates:  | Package | Change | [Age](https://docs.renovatebot.com/merge-confidence/) | [Confidence](https://docs.renovatebot.com/merge-confidence/) | |---|---|---|---| | [jimp](https://redirect.github.com/jimp-dev/jimp) | [`^2.3.0` → `^2.3.1`](https://renovatebot.com/diffs/npm/jimp/2.3.0/2.3.1) | ![age](https://developer.mend.io/api/mc/badges/age/npm/jimp/2.3.1?slim=true) | ![confidence](https://developer.mend.io/api/mc/badges/confidence/npm/jimp/2.3.0/2.3.1?slim=true) |  ---  ### Release Notes  <details> <summary>jimp-dev/jimp (jimp)</summary>  ### [`v2.3.1`](https://redirect.github.com/jimp-dev/jimp/compare/v2.3.0...3a158de13adf0aef376d3ef8d9a6bd5443088ea8)  [Compare Source](https://redirect.github.com/jimp-dev/jimp/compare/v2.3.0...3a158de13adf0aef376d3ef8d9a6bd5443088ea8)  </details>  ---  ### Configuration  📅 **Schedule**: (UTC)  - Branch creation   - At any time (no schedule defined) - Automerge   - At any time (no schedule defined)  🚦 **Automerge**: Enabled.  ♻ **Rebasing**: Whenever PR is behind base branch, or you tick the rebase/retry checkbox.  🔕 **Ignore**: Close this PR and you won't be reminded about this update again.  ---   - [ ] <!-- rebase-check -->If you want to rebase/retry this PR, check this box  ---  This PR was generated by [Mend Renovate](https://mend.io/renovate/). View the [repository job log](https://developer.mend.io/github/dubzzz/fast-check). <!--renovate-debug:eyJjcmVhdGVkSW5WZXIiOiI0NS4zNS4wIiwibGFiZWxzIjpbImRl
   **Post-Mortem & Fix Analysis**:
-  > ### 🦋 Changeset detected  Latest commit: 3f2f869fc1f79d1f2e23f59d28c4f15db0b5bea1  **The changes in this PR will be included in the next version bump.**  <details><summary>This PR includes changesets to release 1 package</summary>    | Name                | Type  | | ------------------- | ----- | | @fast-check/codemod | Patch |  </details>  Not sure what this means? [Click here to learn what changesets are](https://changesets.dev/faq).  [Click here if you're a maintainer who wants to add another changeset to this PR](https://github.com/dubzzz/fast-check/new/claude/codemod-drop-comment-guards?filename=.changeset/shaky-corners-jog.md&value=---%0A%22%40fast-check%2Fcodemod%22%3A%20patch%0A---%0A%0A%F0%9F%94%A5(codemod)%20Stop%20skipping%20plugin%20migrations%20when%20options%20carry%20comments%0A)  
-  > <!-- agentscanapp-bot --> ### Automation signals  Activity patterns show signs of automation.  [View full analysis →](https://agentscan.tools/user/dubzzz)  <details> <summary>Evidence</summary>  - Fast PRs to one repo: 9 PRs opened to dubzzz/fast-check each less than 57s after the last - High push frequency: 127 consecutive same-repo push pairs within 10 min of each other (142 pushes involved)  Last 5 PRs: - https://redirect.github.com/dubzzz/fast-check/pull/7723 - https://redirect.github.com/dubzzz/fast-check/pull/7724 - https://redirect.github.com/dubzzz/fast-check/pull/7725 - https://redirect.github.com/dubzzz/fast-check/pull/7726 - https://redirect.github.com/dubzzz/fast-check/pull/7727  </details>  <sub>This is an automated analysis by [AgentScan](https://agentscan.tools)</sub>
+  > ### ⚠️ No Changeset found  Latest commit: 129ad430bb5b766ff648e026bf34ad706d5de088  Merging this PR will not cause a version bump for any packages. If these changes should not result in a new version, you're good to go. **If these changes should result in a version bump, you need to add a changeset.**  <details><summary>This PR includes no changesets</summary>    When changesets are added to this PR, you'll see the packages that this PR includes changesets for and the associated semver types  </details>  [Click here to learn what changesets are, and how to add one](https://changesets.dev/faq).  [Click here if you're a maintainer who wants to add a changeset to this PR](https://github.com/dubzzz/fast-check/new/renovate/jimp-2.x?filename=.changeset/large-cycles-poke.md&value=---%0A%22website%22%3A%20patch%0A---%0A%0A%E2%AC%86%EF%B8%8F%20Update%20dependency%20jimp%20to%20%5E2.3.1%0A)  
+  > <!-- coderabbit-ai-generated:v1 -->  <!-- This is an auto-generated comment: summarize by coderabbit.ai --> <!-- This is an auto-generated comment: skip review by coderabbit.ai -->  > [!IMPORTANT] > ## Review skipped >  > Bot user detected. >  > To trigger a single review, invoke the `@coderabbitai review` command. >  > <details> > <summary><strong><picture><source media="(prefers-color-scheme: dark)" srcset="https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/cog-dark.svg"><img src="https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/cog.svg" width="16" height="16" align="absmiddle" alt=""></picture> Run configuration</strong></summary> > <dl> > <dd> > <br> >  > - **Source mode**: Auto > - **Repository**: Unavailable > - **Branch**: Unavailable > - **File**: No configuration file from this repository applied > - **Commit**: Unavailable > - **Layers**: Repository UI (base), Organization UI (inherited) > - **Review profile**: ASSER
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -846,257 +840,222 @@ export function signalAsPromise(signal: AbortSignal): {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `85c3564e` (2026-12-07)
-**Commit Message**: ⚡️ Share a single error across unmappers (#7761)
+### Incident Patch 1: `ac1520a1` (2026-12-11)
+**Commit Message**: 📝 Fix broken external links on fast-check.dev (#7805)
 
 ## Description
 
-Built-in unmappers reject the values they cannot unmap by throwing. They
-used to build a new `Error` for every rejection, and capturing its stack
-trace is most of the cost of a rejection. With this PR, all of them
-reject through `assertUnmappable(condition)`, which throws a single
-error built once:
+Audit of every external link rendered on fast-check.dev: docs, blog,
+homepage components, `docusaurus.config.ts`, the API reference (rendered
+from the JSDoc of the public API), and the homepage contributors list.
+About 1,270 unique URLs were checked; this PR fixes the broken ones that
+live in hand-written files.
 
-```ts
-const sharedUnmapperError = /* @__PURE__ */ new Error();
+**Fixes:**
+- Blog "fast-check loves Docusaurus":
+`https://svelte.dev/tutorial/basics` returns 404 →
+`https://svelte.dev/tutorial/svelte/welcome-to-svelte` (where
+`/tutorial` now lands).
+- Homepage quote by Emilian Bold: the tweet it linked to
+(`1623036880555020300`) no longer exists (404 on x.com and oEmbed; the
+account still exists; no archived copy). The quote is kept but is no
+longer a link: `messageUrl` of `QuoteBlock` is now optional, and the
+original URL stays in the code as a comment.
+- `docs/ecosystem.md`: `http://jsverify.github.io/` → `https://`. This
+was the last `http://` link outside the contributors list; the only
+other one is the SVG XML namespace in `custom.css`, which is not a link.
 
-export function assertUnmappable(condition: unknown): asserts condition {
-  if (!condition) {
-    throw sharedUnmapperError;
-  }
-}
+**Broken, but not changed: `.all-contributorsrc` is generated.** These
+homepage contributor links are b
+
+**File**: `website/blog/2023-05-16-fast-check-loves-docusaurus/index.md` (modified, +1/-1)
+```diff
+@@ -62,7 +62,7 @@ While attracting and retaining users remains crucial, this iteration primarily a
+ 
+ ### Inspirations
+ 
+-Before diving into specific solutions, we first examined the current state-of-the-art of documentation practices. Personally, I was amazed when I came across the documentation for [Svelte](https://svelte.dev/tutorial/basics) and had the opportunity to interact with it. The interactive and hands-on nature of the tutorial left a lasting impression. Inspired by this experience, I created a basic adaptation of a hands-on tutorial using markdown pages only.
++Before diving into specific solutions, we first examined the current state-of-the-art of documentation practices. Personally, I was amazed when I came across the documentation for [Svelte](https://svelte.dev/tutorial/svelte/welcome-to-svelte) and had the opportunity to interact with it. The interactive and hands-on nature of the tutorial left a lasting impression. Inspired by this experience, I created a basic adaptation of a hands-on tutorial using markdown pages only.
+ 
+ Documentations started incorporating interactive elements, enabling users to experiment and code within the browser itself. This approach revolutionized the learning experience, empowering users to engage with the technology more effectively without needing to go outside of the browser. The new documentation of [react](https://react.dev/learn) is a great example of such switch.
+ 
 ```
 
-The error never reaches the user: `MapArbitrary.canShrinkWithoutContext`
-catches it and answers `false`, and `MapArbitrary.shrink` only calls the
-unmapper on values `canShrinkWithoutContext` already accepted. Generated
-values and shrink paths do not change. Constraint errors raised when
-building an arbitrary (`fc.integer maximum value should be…`,
-unsupported regex features…) are untouched.
-
-Some paths reject a lot of values:
-- building a `string` on top of a non-cached unit checks many strings
-against the unit: every `fc.stringMatching`, custom units, and the first
-`domain`/`emailAddress`/`webUrl`/`ipV6` built in a process;
-
-
-**File**: `.changeset/shared-unmapper-error.md` (added, +5/-0)
+**File**: `website/docs/ecosystem.md` (modified, +1/-1)
 ```diff
-@@ -0,0 +1,5 @@
-+---
-+"fast-check": patch
-+---
-+
-+⚡️ Faster rejections from built-in unmappers by throwing a shared error
+@@ -202,7 +202,7 @@ More details on the [package itself](https://npmx.dev/package/mock-data-gen)!
+ ![license](https://img.shields.io/npm/l/jsverify-to-fast-check.svg)
+ ![official package](https://img.shields.io/badge/-official%20package-%23ffcb00.svg)
+ 
+-Ease your migration path to fast-check by easily converting the arbitraries you defined for [jsverify](http://jsverify.github.io/) into some for fast-check. While still maintained, we do not work actively on this project given the current state of jsverify: last released in 2018.
++Ease your migration path to fast-check by easily converting the arbitraries you defined for [jsverify](https://jsverify.github.io/) into some for fast-check. While still maintained, we do not work actively on this project given the current state of jsverify: last released in 2018.
+ 
+ ```js
+ import { jsc2fc } from 'jsverify-to-fast-check';
 ```
 
-**File**: `packages/fast-check/src/arbitrary/_internals/builders/CharacterRangeArbitraryBuilder.ts` (modified, +2/-3)
+**File**: `website/src/components/HomepageQuotes/index.js` (modified, +9/-4)
 ```diff
-@@ -2,6 +2,7 @@ import type { Arbitrary } from '../../../check/arbitrary/definition/Arbitrary.js
- import { oneof } from '../../oneof.js';
- import { mapToConstant } from '../../mapToConstant.js';
- import { string } from '../../string.js';
-+import { assertUnmappable } from '../helpers/SharedUnmapperError.js';
- 
- const lowerCaseMapper = { num: 26, build: (v: number) => String.fromCharCode(v + 0x61) };
- 
-@@ -14,9 +15,7 @@ function percentCharArbMapper(c: string): string {
-   return c !== encoded ? encoded : `%${c.charCodeAt(0).toString(16)}`; // always %xy / no %x or %xyz
- }
- function percentCharArbUnmapper(value: unknown): string {
--  if (typeof value !== 'string') {
--    throw new Error('Unsupported');
--  }
-+  assertUnmappable(typeof value === 'string');
-   const decoded = decodeURIComponent(value);
-   return decoded;
- }
-```
-
-**File**: `packages/fast-check/src/arbitrary/_internals/builders/TypedIntArrayArbitraryBuilder.ts` (modified, +2/-1)
-```diff
-@@ -1,6 +1,7 @@
- import type { Arbitrary } from '../../../check/arbitrary/definition/Arbitrary.js';
- import { array } from '../../array.js';
- import type { SizeForArbitrary } from '../helpers/MaxLengthFromMinLength.js';
-+import { assertUnmappable } from '../helpers/SharedUnmapperError.js';
- 
- type TypedIntArrayBuilderConstraints<TValue> = {
-   minLength?: number;
-@@ -31,7 +32,7 @@ export function typedIntArrayArbitraryArbitraryBuilder<TTypedArrayType extends I
-   return array(arbitraryBuilder({ min, max }), arrayConstraints).map(
-     (data) => TypedArrayClass.from(data),
-     (value: unknown): TValue[] => {
--      if (!(value instanceof TypedArrayClass)) throw new Error('Invalid type');
-+      assertUnmappable(value instanceof TypedArrayClass);
-       return [...(value as TTypedArrayType)];
-     },
-   );
-```
-
-**File**: `packages/fast-check/src/arbitrary/_internals/helpers/DoubleOnlyHelpers.ts` (modified, +2/-1)
-```diff
-@@ -1,5 +1,6 @@
- import type { DoubleConstraints } from '../../double.js';
- import { refineConstraintsForFloatingOnly } from './FloatingOnlyHelpers.js';
-+import { assertUnmappable } from './SharedUnmapperError.js';
- 
- // The last floating point value available with 64 bits floating point numbers is: 4503599627370495.5
- // The start of integers' world is: 4503599627370496 = 2**52 = 2**(significand_size_with_sign-1)
-@@ -30,7 +31,7 @@ export function doubleOnlyMapper(value: number): number {
- }
- 
- export function doubleOnlyUnmapper(value: unknown): number {
--  if (typeof value !== 'number') throw new Error('Unsupported type');
-+  assertUnmappable(typeof value === 'number');
-   return value === Number.POSITIVE_INFINITY
-     ? onlyIntegersAfterThisValue
-     : value === Number.NEGATIVE_INFINITY
-```
-
-**File**: `packages/fast-check/src/arbitrary/_internals/helpers/FloatOnlyHelpers.ts` (modified, +2/-1)
-```diff
-@@ -1,6 +1,7 @@
- import type { FloatConstraints } from '../../float.js';
- import { MAX_VALUE_32 } from './FloatHelpers.js';
- import { refineConstraintsForFloatingOnly } from './FloatingOnlyHelpers.js';
-+import { assertUnmappable } from './SharedUnmapperError.js';
- 
- // The last floating point value available with 32 bits floating point numbers is: 8388607.5
- // The start of integers' world is: 8388608 = 2**23 = 2**(significand_size_with_sign-1)
-@@ -26,7 +27,7 @@ export function floatOnlyMapper(value: number): number {
- }
- 
- export function floatOnlyUnmapper(value: unknown): number {
--  if (typeof value !== 'number') throw new Error('Unsupported type');
-+  assertUnmappable(typeof value === 'number');
-   return value === Number.POSITIVE_INFINITY
-     ? onlyIntegersAfterThisValue
-     : value === Number.NEGATIVE_INFINITY
-```
-
-**File**: `packages/fast-check/src/arbitrary/_internals/helpers/SharedUnmapperError.ts` (added, +7/-0)
-```diff
-@@ -0,0 +1,7 @@
-+const sharedUnmapperError = /* @__PURE__ */ new Error();
-+
-+export function assertUnmappable(condition: unknown): asserts condition {
-+  if (!condition) {
-+    throw sharedUnmapperError;
-+  }
-+}
-```
-
-**File**: `packages/fast-check/src/arbitrary/_internals/mappers/ArrayToMap.ts` (modified, +4/-6)
-```diff
-@@ -1,14 +1,12 @@
-+import { assertUnmappable } from '../helpers/SharedUnmapperError.js';
-+
- export function arrayToMapMapper<TKey, TValue>(data: [TKey, TValue][]): Map<TKey, TValue> {
-   return new Map(data);
- }
- 
- export function arrayToMapUnmapper<TKey, TValue>(value: unknown): [TKey, TValue][] {
--  if (typeof value !== 'object' || value === null) {
--    throw new Error('Incompatible instance received: should be a non-null object');
--  }
--  if (!('constructor' in value) || value.constructor !== Map) {
--    throw new Error('Incompatible instance received: should be of exact type Map');
--  }
-+  assertUnmappable(typeof value === 'object' && value !== null);
-+  assertUnmappable('constructor' in value && value.constructor === Map);
-   // Remark: We do not really check for TValue, this will be the responsability of our caller
-   // Unmappers are not supposed to inspect to far into the data they receive, they just have to check if the value
-   // could have been produced using them: here Array -> Map so if it is a Map then we just return the array.
-```
-
-**File**: `packages/fast-check/src/arbitrary/_internals/mappers/ArrayToSet.ts` (modified, +4/-6)
-```diff
-@@ -1,14 +1,12 @@
-+import { assertUnmappable } from '../helpers/SharedUnmapperError.js';
-+
- export function arrayToSetMapper<TValue>(data: TValue[]): Set<TValue> {
-   return new Set(data);
- }
- 
- export function arrayToSetUnmapper<TValue>(value: unknown): TValue[] {
--  if (typeof value !== 'object' || value === null) {
--    throw new Error('Incompatible instance received: should be a non-null object');
--  }
--  if (!('constructor' in value) || value.constructor !== Set) {
--    throw new Error('Incompatible instance received: should be of exact type Set');
--  }
-+  assertUnmappable(typeof value === 'object' && value !== null);
-+  assertUnmappable('constructor' in value && value.constructor === Set);
-   // Remark: We do not really check for TValue, this will be the responsability of our caller
-   // Unmappers are not supposed to inspect to far into the data they receive, they just have to check if the value
-   // could have been produced using them: here Array -> Set so if it is a Set then we just return the array.
+@@ -7,9 +7,13 @@ function QuoteBlock(props) {
+   return (
+     <div className={styles.quoteBlock}>
+       <div className={styles.quoteBlockMessage}>
+-        <a href={props.messageUrl} target="_blank" rel="noopener">
+-          {props.message}
+-        </a>
++        {props.messageUrl !== undefined ? (
++          <a href={props.messageUrl} target="_blank" rel="noopener">
++            {props.message}
++          </a>
++        ) : (
++          props.message
++        )}
+       </div>
+       <div className={styles.quoteBlockAuthor}>
+         <a className={styles.avatar} href={props.profileUrl} target="_blank" rel="noopener noreferrer">
+@@ -75,7 +79,8 @@ export default function HomepageQuotes(props) {
+           profileUrl="https://twitter.com/emilianbold"
+           name="Emilian Bold"
+           jobDescription={'Software engineer'}
+-          messageUrl="https://twitter.com/emilianbold/status/1623036880555020300"
++          // The tweet is no longer available:
++          // messageUrl="https://twitter.com/emilianbold/status/1623036880555020300"
+           message={
+             <>
+               <b>@ndubien</b>'s fast-check is unit testing on steroids.
 ```
 
 ---
 
-### Incident Patch 2: `5993e6ec` (2026-12-06)
-**Commit Message**: ⚡️ Stop importing `fast-check` from within itself (#7756)
+### Incident Patch 2: `c854d23a` (2026-12-10)
+**Commit Message**: 💚 Fix broken pnpm lockfile (#7802)
 
 ## Description
 
-`src/check/plugin/TimeoutPlugin.ts` imported `PreconditionFailure` from
-the bare specifier `fast-check` (added in #7426):
+`pnpm install --frozen-lockfile` fails on `main` with
+`ERR_PNPM_LOCKFILE_MISSING_DEPENDENCY`.
+`@microsoft/api-extractor@7.61.0` depends on `minimatch: 11.0.9`, but
+the lockfile has no entry for that version anymore. #7800 and #7801 both
+changed the lockfile and were merged one after the other, and the second
+one dropped the entry the first one needed.
 
-```ts
-import { PreconditionFailure } from 'fast-check';
-```
+This points `@microsoft/api-extractor` at `minimatch@11.0.12`, which is
+already in the lockfile and satisfies its `~11.0.9` range. This is the
+one-line change `pnpm install --fix-lockfile` makes.
 
-TypeScript maps `fast-check` to the sources through `paths` in
-`tsconfig.common.json`, so type checks and tests never noticed.
-Rolldown, however, keeps every bare specifier external (`external:
-/^[^./]/`), so the published `lib/fast-check.js` imported itself:
+After the change, a clean `pnpm install --frozen-lockfile` passes, and
+`fast-check` and the website build.
 
-```js
-import { PreconditionFailure as PreconditionFailure$1 } from "fast-check";
-// ...
-if (PreconditionFailure$1.isFailure(signal.reason)) return signal.reason;
-```
+No changeset: only the lockfile changes.
 
-Node resolves this through package self-referencing, so it works, but it
-adds an extra resolution and linking step whenever fast-check is
-imported. It also only works if `fast-check` resolves back to the same
-copy of the package.
+## Checklist
 
-This PR imports `PreconditionFailure` through its relative path, as
-every other internal module does. The bundle now imports only
-`pure-rand`, and drops from 290,581 B to 290,504 B.
+- [ ] I have a full understanding of every line in this PR — whether the
+code was hand-written, AI-generated (our [AI
+Policy](https://github.com/dubzzz/fast-check/blob/main/AI_POLICY.md)),
+copied from external sources or produced by any other tool
+- [ ] I flagged the impact of my change (minor / patch / major) either
+by running `pnpm run bump` or by following the instructions from the
+changeset bot
+- [ ] I kept this PR focused 
 
-Measured on Node 22: the median cold `import('fast-check')` over 250–300
-fresh processes drops by a
-
-**File**: `.changeset/no-self-import-timeout.md` (added, +5/-0)
+**File**: `pnpm-lock.yaml` (modified, +1/-1)
 ```diff
-@@ -0,0 +1,5 @@
-+---
-+"fast-check": patch
-+---
-+
-+⚡️ Stop importing `fast-check` from within itself
+@@ -14327,7 +14327,7 @@ snapshots:
+       '@rushstack/terminal': 0.24.10(@types/node@26.6.11)
+       '@rushstack/ts-command-line': 5.3.20(@types/node@26.6.11)
+       diff: 8.0.4
+-      minimatch: 11.0.9
++      minimatch: 11.0.12
+       resolve: 1.22.14
+       semver: 7.7.4
+       source-map: 0.6.1
 ```
 
-**File**: `packages/fast-check/src/check/plugin/TimeoutPlugin.ts` (modified, +1/-1)
+---
+
+### Incident Patch 3: `535462e6` (2026-12-09)
+**Commit Message**: ✅ Disable user-event delays in the todolist race example (#7788)
+
+## Description
+
+`examples/005-race/todolist/main.spec.tsx` is the slowest test file on
+Windows CI: ~62s, against ~13s on Ubuntu and ~10s on macOS.
+
+The test runs ~3,000–4,000 sequential `setTimeout(…, 0)` per run, ~78%
+of them from `@testing-library/user-event`: with its default `delay: 0`,
+user-event waits on a 0ms timer after each keystroke, pointer action and
+call. Node clamps those to 1ms timers, which cost ~1–1.4ms each on
+Linux/macOS runners but ~10–15ms each on Windows runners, where waits
+are bound to a coarse system timer.
+
+This PR passes `{ delay: null }` to every user-event call of the example
+(`clear` has no options in the direct API, so it goes through
+`userEvent.setup({ delay: null })`). Per the user-event docs, `null`
+"prevents `setTimeout` from being called"; events are still dispatched
+in the same order, and React updates are still flushed by `act`.
+
+To check that the example still finds the race condition it is about, a
+race bug was injected in `TodoList` (draft todos dropped on fetch): the
+original and the updated test gave identical pass/fail results and
+shrink counts on 18 seeds.
+
+Locally (Linux,
+
+**File**: `.changeset/todolist-user-event-no-delay.md` (added, +2/-0)
 ```diff
-@@ -1,4 +1,4 @@
--import { PreconditionFailure } from 'fast-check';
-+import { PreconditionFailure } from '../precondition/PreconditionFailure.js';
- import type { PredicateExecutionContext } from '../property/types/PredicateExecutionContext.js';
- import type { Property } from '../property/types/Property.js';
- import type { PropertyFailure } from '../property/types/PropertyFailure.js';
+@@ -0,0 +1,2 @@
++---
++---
+```
+
+**File**: `examples/005-race/todolist/model-based/AddItemCommand.ts` (modified, +6/-3)
+```diff
+@@ -18,12 +18,15 @@ export class AddItemCommand implements TodolistCommand {
+   async run(m: TodolistModel, r: TodolistReal): Promise<void> {
+     const todosBefore = await listTodos();
+ 
++    // `delay: null` stops user-event from scheduling a setTimeout after each action (costly on Windows runners)
+     await act(async () => {
+-      await userEvent.clear(screen.getByTestId('todo-new-item-input'));
++      await userEvent.setup({ delay: null }).clear(screen.getByTestId('todo-new-item-input'));
+       if (this.label.length !== 0) {
+-        await userEvent.type(screen.getByTestId('todo-new-item-input'), escapeKeyboardInput(this.label));
++        await userEvent.type(screen.getByTestId('todo-new-item-input'), escapeKeyboardInput(this.label), {
++          delay: null,
++        });
+       }
+-      await userEvent.click(screen.getByTestId('todo-new-item-button'));
++      await userEvent.click(screen.getByTestId('todo-new-item-button'), { delay: null });
+     });
+     const todosAfter = await listTodos();
+ 
+```
+
+**File**: `examples/005-race/todolist/model-based/Model.ts` (modified, +2/-2)
+```diff
+@@ -26,10 +26,10 @@ export const listTodos = async (): Promise<ExtractedTodoItem[]> => {
+     const toggleHtmlElement = dom.getElementsByTagName('input')[0];
+     const removeHtmlElement = dom.getElementsByTagName('button')[0];
+     const toggle = async () => {
+-      await userEvent.click(toggleHtmlElement);
++      await userEvent.click(toggleHtmlElement, { delay: null });
+     };
+     const remove = async () => {
+-      await userEvent.click(removeHtmlElement);
++      await userEvent.click(removeHtmlElement, { delay: null });
+     };
+     return {
+       actions: { toggle, remove },
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #7761** (2026-12-07): ⚡️ Share a single error across unmappers (@dubzzz)
-- **PR #7759** (closed): 🔥(codemod) Stop skipping plugin migrations when options carry comments (@dubzzz)
-- **PR #7756** (2026-12-06): ⚡️ Stop importing `fast-check` from within itself (@dubzzz)
-- **PR #7755** (2026-12-05): ⬆️ Update dependency jimp to ^2.3.0 (@renovate[bot])
-- **PR #7750** (2026-12-04): ♻️(codemod) Keep the reporter migration inside runnerPlugins (@dubzzz)
-- **PR #7749** (closed): ⚡️ Mark top-level calls as pure so that bundlers can drop them (@dubzzz)
+- **PR #7826** (2026-12-15): ⬆️ Update dependency @types/react to ^19.3.4 (@renovate[bot])
+- **PR #7825** (2026-12-15): ⬆️ Update dependency jimp to ^2.3.1 (@renovate[bot])
+- **PR #7823** (2026-12-14): ⬆️ Update dependency tsx to ^4.23.16 (@renovate[bot])
+- **PR #7822** (2026-12-14): 📝 Reorganize documentation and align its URLs (@dubzzz)
+- **PR #7818** (2026-12-12): 💥 Drop `withBigInt` from `falsy` (@dubzzz)
+- **PR #7815** (2026-12-12): ⬆️ Update dependency rolldown to ^1.5.0 (@renovate[bot])
 
 ---
 
@@ -1116,35 +1075,31 @@ fresh processes drops by a
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ⚡️ Share a single error across unmappers
+## X. 📝 Fix broken external links on fast-check.dev
 
 **RULE**:
-When implementing operations in `.changeset/shared-unmapper-error.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dubzzz/fast-check. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `website/blog/2023-05-16-fast-check-loves-docusaurus/index.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dubzzz/fast-check. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `85c3564e`: ⚡️ Share a single error across unmappers. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `ac1520a1`: 📝 Fix broken external links on fast-check.dev. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `.changeset/shared-unmapper-error.md`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `website/blog/2023-05-16-fast-check-loves-docusaurus/index.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
----
-"fast-check": patch
----
-
-⚡️ Faster rejections from built-in unmappers by throwing a shared error
+Before diving into specific solutions, we first examined the current state-of-the-art of documentation practices. Personally, I was amazed when I came across the documentation for [Svelte](https://svelte.dev/tutorial/svelte/welcome-to-svelte) and had the opportunity to interact with it. The interactive and hands-on nature of the tutorial left a lasting impression. Inspired by this experience, I created a basic adaptation of a hands-on tutorial using markdown pages only.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+Before diving into specific solutions, we first examined the current state-of-the-art of documentation practices. Personally, I was amazed when I came across the documentation for [Svelte](https://svelte.dev/tutorial/basics) and had the opportunity to interact with it. The interactive and hands-on nature of the tutorial left a lasting impression. Inspired by this experience, I created a basic adaptation of a hands-on tutorial using markdown pages only.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `85c3564e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `ac1520a1` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

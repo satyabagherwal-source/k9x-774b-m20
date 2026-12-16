@@ -1,80 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261213-HRZ7",
-    "timestamp": "2026-12-13T19:53:49.027Z",
-    "repository": "hexgrad/Kokoro-82M",
-    "learningId": "learn-huggingface-hexgrad-kokoro-82m",
-    "contentHash": "ae574e3087383ae8480d8b6634d03ea0d5076cb98babf4579f9662d2abb42386",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261213-XEJN",
-    "timestamp": "2026-12-13T20:05:58.115Z",
-    "repository": "meta-llama/Meta-Llama-3-8B",
-    "learningId": "learn-huggingface-meta-llama-meta-llama-3-8b",
-    "contentHash": "067b47d6d9c2a81ae0c925b807adb8267cf9c43396c0f1414afe1353f5432391",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261213-XGKL",
-    "timestamp": "2026-12-13T20:06:00.741Z",
-    "repository": "mtkennerly/ludusavi",
-    "learningId": "learn-github-mtkennerly-ludusavi",
-    "contentHash": "3c75be318f718a02319a8d673733d6f8e7c18291587745fab84a832d943abd99",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261213-XKLO",
-    "timestamp": "2026-12-13T20:06:05.964Z",
-    "repository": "midudev/preguntas-entrevista-react",
-    "learningId": "learn-github-midudev-preguntas-entrevista-react",
-    "contentHash": "51afa62ccaf42cd1c7e19166e1c66b96bb5661789fccd9eb8a425bbab5a2173a",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261213-B6BA",
-    "timestamp": "2026-12-13T20:16:40.630Z",
-    "repository": "openai/whisper-large-v3",
-    "learningId": "learn-huggingface-openai-whisper-large-v3",
-    "contentHash": "11a1080d08faa1c04917a0e45ce96309986734d8c1a5eddbf5934c2317ae9758",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261213-BIBZ",
     "timestamp": "2026-12-13T20:16:56.207Z",
     "repository": "MaterializeInc/materialize",
@@ -7490,6 +7415,81 @@
     "repository": "lioensky/VCPToolBox",
     "learningId": "learn-github-lioensky-vcptoolbox",
     "contentHash": "7be84b7fc1c1669fac977f44c699b5db699b2246bcf1e45ad36a7fb6453dcd82",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261216-9EK7",
+    "timestamp": "2026-12-16T01:26:34.231Z",
+    "repository": "pola-rs/polars",
+    "learningId": "learn-github-pola-rs-polars",
+    "contentHash": "ae05d2a96fe974c87fb22c3693de032069db2ec17d6ad904ed41f5bb7d61c2d9",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261216-9H2U",
+    "timestamp": "2026-12-16T01:26:37.494Z",
+    "repository": "dubzzz/fast-check",
+    "learningId": "learn-github-dubzzz-fast-check",
+    "contentHash": "439f319247d43c2dbee6344746807321475778fdfff5b8377d5abd620fbce461",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261216-9IW2",
+    "timestamp": "2026-12-16T01:26:39.842Z",
+    "repository": "tauri-apps/tauri",
+    "learningId": "learn-github-tauri-apps-tauri",
+    "contentHash": "fa17eae66c024e41911bfdbf7c9cbc84cc48d9219a8281e90f6c02967489ac9e",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261216-9LI7",
+    "timestamp": "2026-12-16T01:26:43.231Z",
+    "repository": "nitrictech/nitric",
+    "learningId": "learn-github-nitrictech-nitric",
+    "contentHash": "0bd714b38ebe369c316fbe2dfcfc39ec099609ffcf36abfa556747c61bbbea04",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261216-9N5T",
+    "timestamp": "2026-12-16T01:26:45.377Z",
+    "repository": "cilium/cilium",
+    "learningId": "learn-github-cilium-cilium",
+    "contentHash": "4920b15f9ce540933397f5c957113112d9e4ce0f53b7d0b9c6df70542a15a6b3",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

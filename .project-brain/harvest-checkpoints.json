@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-16T01:14:46.009Z",
+  "last_updated": "2026-12-16T01:26:45.393Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -5136,14 +5136,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-cilium-cilium",
-      "content_hash": "ef7692bea8ae8da7a2c66fe73dfdf72a04388ad184b18feabe75fdf57dfc7765",
-      "verified_at": "2026-12-15T19:12:47.706Z",
+      "content_hash": "4920b15f9ce540933397f5c957113112d9e4ce0f53b7d0b9c6df70542a15a6b3",
+      "verified_at": "2026-12-16T01:26:45.392Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-15T19:12:47.706Z"
+      "last_updated": "2026-12-16T01:26:45.392Z"
     },
     "SeekStorm/SeekStorm": {
       "repository": "SeekStorm/SeekStorm",
@@ -6366,14 +6366,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nitrictech-nitric",
-      "content_hash": "38c85688a8549f3f4ce70e0912230452c286c84d734ee587c0d93224f4ef3da8",
-      "verified_at": "2026-12-14T23:09:23.548Z",
+      "content_hash": "0bd714b38ebe369c316fbe2dfcfc39ec099609ffcf36abfa556747c61bbbea04",
+      "verified_at": "2026-12-16T01:26:43.246Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-14T23:09:23.548Z"
+      "last_updated": "2026-12-16T01:26:43.246Z"
     },
     "skytable/skytable": {
       "repository": "skytable/skytable",
@@ -11661,14 +11661,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-pola-rs-polars",
-      "content_hash": "1defcd98a3205754e9632d16eb45da70371cbe4e7899b805cb054371a8e904ce",
-      "verified_at": "2026-12-14T11:33:00.097Z",
+      "content_hash": "ae05d2a96fe974c87fb22c3693de032069db2ec17d6ad904ed41f5bb7d61c2d9",
+      "verified_at": "2026-12-16T01:26:34.247Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-14T11:33:00.097Z"
+      "last_updated": "2026-12-16T01:26:34.247Z"
     },
     "mrkai77/Loop": {
       "repository": "mrkai77/Loop",
@@ -12771,14 +12771,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-tauri-apps-tauri",
-      "content_hash": "dca646a675dbe18c0286a4002183a782fb819c86cdc306f0ed855ed8d450b0ef",
-      "verified_at": "2026-12-09T02:55:46.517Z",
+      "content_hash": "fa17eae66c024e41911bfdbf7c9cbc84cc48d9219a8281e90f6c02967489ac9e",
+      "verified_at": "2026-12-16T01:26:39.857Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T02:55:46.517Z"
+      "last_updated": "2026-12-16T01:26:39.857Z"
     },
     "oliviertassinari/react-swipeable-views": {
       "repository": "oliviertassinari/react-swipeable-views",
@@ -15411,14 +15411,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-dubzzz-fast-check",
-      "content_hash": "80ec2921b1498d8a1e4c11ec23f25b2718f8ff0e2c441df686a140244084a02f",
-      "verified_at": "2026-12-07T19:14:46.226Z",
+      "content_hash": "439f319247d43c2dbee6344746807321475778fdfff5b8377d5abd620fbce461",
+      "verified_at": "2026-12-16T01:26:37.509Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-07T19:14:46.226Z"
+      "last_updated": "2026-12-16T01:26:37.509Z"
     },
     "react/react-native": {
       "repository": "react/react-native",

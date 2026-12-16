@@ -19288,3 +19288,8 @@ Every entry in this ledger must capture:
 | `learn-github-clastix-kamaji` | `https://github.com/clastix/kamaji` | `0df35f25` | Multi-dimensional audit evidence | 2026-12-16T01:14:40.783Z |
 | `learn-github-sigstore-cosign` | `https://github.com/sigstore/cosign` | `f2d5b2a4` | Multi-dimensional audit evidence | 2026-12-16T01:14:42.368Z |
 | `learn-github-lioensky-vcptoolbox` | `https://github.com/lioensky/VCPToolBox` | `148b6dfb` | Multi-dimensional audit evidence | 2026-12-16T01:14:46.000Z |
+| `learn-github-pola-rs-polars` | `https://github.com/pola-rs/polars` | `810c68cc` | Multi-dimensional audit evidence | 2026-12-16T01:26:34.237Z |
+| `learn-github-dubzzz-fast-check` | `https://github.com/dubzzz/fast-check` | `b82c8a58` | Multi-dimensional audit evidence | 2026-12-16T01:26:37.499Z |
+| `learn-github-tauri-apps-tauri` | `https://github.com/tauri-apps/tauri` | `11a00203` | Multi-dimensional audit evidence | 2026-12-16T01:26:39.847Z |
+| `learn-github-nitrictech-nitric` | `https://github.com/nitrictech/nitric` | `f70d26d0` | Multi-dimensional audit evidence | 2026-12-16T01:26:43.237Z |
+| `learn-github-cilium-cilium` | `https://github.com/cilium/cilium` | `03167e2b` | Multi-dimensional audit evidence | 2026-12-16T01:26:45.382Z |
