@@ -19560,3 +19560,7 @@ Every entry in this ledger must capture:
 | `learn-github-beautifulrem-tdl-next` | `https://github.com/beautifulrem/tdl-next` | `fdd37d1f` | Multi-dimensional audit evidence | 2026-12-16T20:31:39.720Z |
 | `learn-github-authzed-spicedb` | `https://github.com/authzed/spicedb` | `35876b53` | Multi-dimensional audit evidence | 2026-12-16T20:31:48.273Z |
 | `learn-dom-d-8961c30a` | `project://beautifulrem-tdl-next` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/beautifulrem-tdl-next-learnings.md` | 2026-12-16T20:32:30.063Z |
+| `learn-huggingface-obliteratus-deepseek-v4-1-flash-1017-obliterated` | `https://huggingface.co/OBLITERATUS/DeepSeek-V4.1-Flash-1017-obliterated` | `hf-obliter` | Multi-dimensional audit evidence | 2026-12-16T20:48:30.502Z |
+| `learn-github-fujiapple852-trippy` | `https://github.com/fujiapple852/trippy` | `0a164711` | Multi-dimensional audit evidence | 2026-12-16T20:48:33.221Z |
+| `learn-github-nats-io-nats-go` | `https://github.com/nats-io/nats.go` | `b4857d05` | Multi-dimensional audit evidence | 2026-12-16T20:48:40.512Z |
+| `learn-github-datalevin-datalevin` | `https://github.com/datalevin/datalevin` | `bab63d28` | Multi-dimensional audit evidence | 2026-12-16T20:48:46.172Z |

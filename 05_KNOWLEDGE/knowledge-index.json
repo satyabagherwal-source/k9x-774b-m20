@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-16T20:32:35.452Z",
+  "last_updated": "2026-12-16T20:48:56.680Z",
   "total_verified_learnings": 9336,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 36883,
+  "total_items": 36889,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -259765,7 +259765,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/OBLITERATUS/DeepSeek-V4.1-Flash-1017-obliterated",
       "source_version": "hf-obliteratus-deepseek-v4.1-flash-1017-obliterated",
-      "content_hash": "75b22616bf86529669c19615a1401e4d02e9ec771ca48aeeb0019f75d8279d51",
+      "content_hash": "f899dbfaa40f44be00ec680e391de61bc1b2892abab29dcbf0b2d4180c28f9b8",
       "dossier_path": "07_PROJECT_LEARNING/hf-obliteratus-deepseek-v4.1-flash-1017-obliterated-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-obliteratus-deepseek-v4.1-flash-1017-obliterated-learnings.md",
       "promoted_rules": [
@@ -259790,7 +259790,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-08T16:54:15.659Z",
+      "verified_at": "2026-12-16T20:48:30.054Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -262247,8 +262247,8 @@
       "slug": "fujiapple852-trippy",
       "platform": "github",
       "source_url": "https://github.com/fujiapple852/trippy",
-      "source_version": "837bb77a",
-      "content_hash": "11ae4e02fc4d340464caea422f2cbd35c0bd86671ab7763fccd07c4707e21421",
+      "source_version": "0a164711",
+      "content_hash": "954683045a4176cafaa57b957515bdd7ac0e5af7b5286553f91c8fdac89928d3",
       "dossier_path": "07_PROJECT_LEARNING/fujiapple852-trippy-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/fujiapple852-trippy-learnings.md",
       "promoted_rules": [
@@ -262266,6 +262266,11 @@
           "number": 13186,
           "title": "bump serde_with from 3.24.0 to 3.25.0",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14478,
+          "title": "bump jiff from 1.1.0 to 1.1.1",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -262273,7 +262278,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T16:55:09.626Z",
+      "verified_at": "2026-12-16T20:48:32.765Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -262315,10 +262320,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-fujiapple852-trippy-quality-verification-intelligence-fujiapple852-trippy-core-i.md",
       "title": "Quality & Verification Intelligence: fujiapple852/trippy Core Invariants",
       "repository": "fujiapple852/trippy",
-      "source_version": "837bb77a",
-      "content_hash": "9d443a857aa8e5145f95771fe2ba11df72b3fc4b4a2daba75222c63f26b4d438",
+      "source_version": "0a164711",
+      "content_hash": "457ffeb01ce8e89973e098009f3c96052fef13e77cf148926880df89557e2ad5",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T16:55:10.759Z"
+      "persisted_at": "2026-12-16T20:48:34.133Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-fujiapple852-trippy": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-fujiapple852-trippy",
@@ -262327,10 +262332,10 @@
       "relative_path": "08_VERIFICATION/fujiapple852-trippy-verification-protocol-empirical-defect-shield-for-fujiapple8.md",
       "title": "Verification Protocol: Empirical Defect Shield for fujiapple852/trippy",
       "repository": "fujiapple852/trippy",
-      "source_version": "837bb77a",
-      "content_hash": "fe30d71cd9815bf3bb2b5a6dbe60b58691e0611b0efe80cf661d46038f2256d9",
+      "source_version": "0a164711",
+      "content_hash": "152ff55797dd86b061147069acba84001221fb767fbecc88333932fa05df9f4e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T16:55:11.063Z"
+      "persisted_at": "2026-12-16T20:48:34.656Z"
     },
     "rule-8616": {
       "learning_id": "rule-8616",
@@ -262392,9 +262397,9 @@
       "title": "Quality & Verification Intelligence: fujiapple852-trippy-learnings Core Invariants",
       "repository": "fujiapple852-trippy-learnings",
       "source_version": "HEAD",
-      "content_hash": "8b9cc0ce726516e2f9f2f785670f36bb5a82b0b3bee350a86830dbc9f8ffca19",
+      "content_hash": "c7f95fcc2920d1d65bfd4af7d191aa1b01092b3f29a1e8bad0876aa803b92d59",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T16:55:30.041Z"
+      "persisted_at": "2026-12-16T20:48:53.201Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-fujiapple852-trippy-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-fujiapple852-trippy-learnings",
@@ -262404,9 +262409,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for fujiapple852-trippy-learnings",
       "repository": "fujiapple852-trippy-learnings",
       "source_version": "HEAD",
-      "content_hash": "ce10177d937caa5a4c1fe10fa7dd8593f8d3c9e983385ac3f58bd8a3e5ea11fd",
+      "content_hash": "5fe099e1a412fe0badc36ed716b60a12a686b299a535e140566aee11fde39f20",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T16:55:30.367Z"
+      "persisted_at": "2026-12-16T20:48:53.586Z"
     },
     "candidate_directive-statistics-keep-same-upper-groups-together-at-global-histogram-cuts": {
       "item_id": "candidate_directive-statistics-keep-same-upper-groups-together-at-global-histogram-cuts",
@@ -264290,8 +264295,8 @@
       "slug": "nats-io-nats.go",
       "platform": "github",
       "source_url": "https://github.com/nats-io/nats.go",
-      "source_version": "4f89caaa",
-      "content_hash": "4c763aa4e0c1ede0390d2f076cb8c42bc3a426b92f741b087a91157bd8278e5e",
+      "source_version": "b4857d05",
+      "content_hash": "dfce4c480a27ca9b73ef85f21b870092f8b992f1bf4cd4cdf27ca4d472ae974e",
       "dossier_path": "07_PROJECT_LEARNING/nats-io-nats.go-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nats-io-nats.go-learnings.md",
       "promoted_rules": [
@@ -264389,6 +264394,11 @@
           "number": 14202,
           "title": "[FIXED] Avoid panic in Header.Get for empty value slices",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14479,
+          "title": "[FIXED] Do not brick ordered consumer after a failed Consume/Messages/Fetch star",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -264396,7 +264406,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-15T17:41:51.154Z",
+      "verified_at": "2026-12-16T20:48:40.047Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -264438,10 +264448,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nats-io-nats-go-technical-construction-intelligence-nats-io-nats-go-core-invaria.md",
       "title": "Technical Construction Intelligence: nats-io/nats.go Core Invariants",
       "repository": "nats-io/nats.go",
-      "source_version": "4f89caaa",
-      "content_hash": "cca5977ee36b480189d72ea271de34812930a993c5566e4719bbf0ffca518fb5",
+      "source_version": "b4857d05",
+      "content_hash": "03af0f25425625949da5c93aa11e235516a6fda346bf775df85de3d5713ef5de",
       "domain_letter": "H",
-      "persisted_at": "2026-12-15T17:41:52.777Z"
+      "persisted_at": "2026-12-16T20:48:41.442Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nats-io-nats-go": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nats-io-nats-go",
@@ -264450,10 +264460,10 @@
       "relative_path": "08_VERIFICATION/nats-io-nats-go-verification-protocol-empirical-defect-shield-for-nats-io-nats-g.md",
       "title": "Verification Protocol: Empirical Defect Shield for nats-io/nats.go",
       "repository": "nats-io/nats.go",
-      "source_version": "4f89caaa",
-      "content_hash": "c9b7b5d9f8f767bcd444d3d3d13c244812f77bdcc6931a3b7c82c9547daf0497",
+      "source_version": "b4857d05",
+      "content_hash": "b3fc638ad94662017a92e39c511617b8bc62555eae038ddd8465864fa60725b4",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T17:41:53.213Z"
+      "persisted_at": "2026-12-16T20:48:41.951Z"
     },
     "rule-8635": {
       "learning_id": "rule-8635",
@@ -264501,9 +264511,9 @@
       "title": "Technical Construction Intelligence: nats-io-nats.go-learnings Core Invariants",
       "repository": "nats-io-nats.go-learnings",
       "source_version": "HEAD",
-      "content_hash": "f60461b3ed9e2c81182ad310a6a68399474faf705ef8b91337350d53eb4a044c",
+      "content_hash": "9de8c67069550c0794cdbfe4ff4f5d605fa0a4f20b00b69e7dc38fbc908f5a64",
       "domain_letter": "H",
-      "persisted_at": "2026-12-15T17:42:03.456Z"
+      "persisted_at": "2026-12-16T20:48:56.304Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nats-io-nats-go-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nats-io-nats-go-learnings",
@@ -264513,9 +264523,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for nats-io-nats.go-learnings",
       "repository": "nats-io-nats.go-learnings",
       "source_version": "HEAD",
-      "content_hash": "d3f0f1c45669794275c0e0812467deb8e3a0ff4a7fc636658537ec3c3bc45128",
+      "content_hash": "0f5527e7c16fa62ad18a8e275db5f82cf025fbbeea1ad2e1d1ad5d9d941f9cd8",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T17:42:03.883Z"
+      "persisted_at": "2026-12-16T20:48:56.680Z"
     },
     "candidate_directive-security-drop-hardcoded-cloudflare-credentials-from-sync_status-py": {
       "item_id": "candidate_directive-security-drop-hardcoded-cloudflare-credentials-from-sync_status-py",
@@ -338694,9 +338704,9 @@
       "title": "Research & Knowledge Intelligence: OBLITERATUS/DeepSeek-V4.1-Flash-1017-obliterated Core Invariants",
       "repository": "OBLITERATUS/DeepSeek-V4.1-Flash-1017-obliterated",
       "source_version": "hf-obliteratus-deepseek-v4.1-flash-1017-obliterated",
-      "content_hash": "d8b4ddb2861a2b7a6a2a921f8a82997738e4dfb15175f2049c235354255a373c",
+      "content_hash": "759963534d13db0a75dfcf3cbcbe344afc63404d529c5ab5c7f7e14147d68054",
       "domain_letter": "D",
-      "persisted_at": "2026-12-08T16:54:16.322Z"
+      "persisted_at": "2026-12-16T20:48:31.009Z"
     },
     "rule-9869": {
       "learning_id": "rule-9869",
@@ -338732,9 +338742,9 @@
       "title": "Research & Knowledge Intelligence: hf-obliteratus-deepseek-v4.1-flash-1017-obliterated-learnings Core Invariants",
       "repository": "hf-obliteratus-deepseek-v4.1-flash-1017-obliterated-learnings",
       "source_version": "HEAD",
-      "content_hash": "cde4a3992d15f63faeb0e13b638e3c867f25f90ec01654ad9ddf6da9ba69477e",
+      "content_hash": "5e4b43a96e4361f4622f37b134cfe2e9197dc7f8ee4ce1778aa1b7138b90a9df",
       "domain_letter": "D",
-      "persisted_at": "2026-12-08T16:54:34.233Z"
+      "persisted_at": "2026-12-16T20:48:54.533Z"
     },
     "rule-9870": {
       "learning_id": "rule-9870",
@@ -427211,8 +427221,8 @@
       "slug": "datalevin-datalevin",
       "platform": "github",
       "source_url": "https://github.com/datalevin/datalevin",
-      "source_version": "2cb50b45",
-      "content_hash": "1fe9879e1d62e85c8a469436a1a8ed7f25a14b060131430520982ae29d8b6d75",
+      "source_version": "bab63d28",
+      "content_hash": "ec961fe3f469790b4c4da0e31337a9f5e56dc1e309840c79a352e8340ddc3eb5",
       "dossier_path": "07_PROJECT_LEARNING/datalevin-datalevin-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/datalevin-datalevin-learnings.md",
       "promoted_rules": [
@@ -427240,6 +427250,11 @@
           "number": 13690,
           "title": "add timeout to tpch harness",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14480,
+          "title": "ldbc regression",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -427247,7 +427262,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-12T12:34:32.940Z",
+      "verified_at": "2026-12-16T20:48:45.714Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -427289,10 +427304,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-datalevin-datalevin-technical-construction-intelligence-datalevin-datalevin-core.md",
       "title": "Technical Construction Intelligence: datalevin/datalevin Core Invariants",
       "repository": "datalevin/datalevin",
-      "source_version": "2cb50b45",
-      "content_hash": "61d8cae567868970db4169b3376dc410cd07b805609f4e93e940827bdbcfa9b6",
+      "source_version": "bab63d28",
+      "content_hash": "3fb6c8e4ba29a3bebf2f591be379ae2f03ef18cf20a279113a80290e0d5762af",
       "domain_letter": "H",
-      "persisted_at": "2026-12-12T12:34:34.263Z"
+      "persisted_at": "2026-12-16T20:48:47.074Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-datalevin-datalevin": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-datalevin-datalevin",
@@ -427301,10 +427316,10 @@
       "relative_path": "08_VERIFICATION/datalevin-datalevin-verification-protocol-empirical-defect-shield-for-datalevin-.md",
       "title": "Verification Protocol: Empirical Defect Shield for datalevin/datalevin",
       "repository": "datalevin/datalevin",
-      "source_version": "2cb50b45",
-      "content_hash": "c34658a2ab4568d936dec685341ef6c20920a065162918913857b247ae3c2e73",
+      "source_version": "bab63d28",
+      "content_hash": "5ce0143e3eb72517e1ab66f08fd729ce4923ddcecd7c3b2d58562358081086da",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T12:34:34.693Z"
+      "persisted_at": "2026-12-16T20:48:47.588Z"
     },
     "rule-12125": {
       "learning_id": "rule-12125",
@@ -516621,6 +516636,84 @@
       "content_hash": "c56563574d44dd1e2abe521a4930f149d59f919366198ee95a2ad35b075dcc1b",
       "domain_letter": "A",
       "persisted_at": "2026-12-16T20:32:34.622Z"
+    },
+    "rule-14478": {
+      "learning_id": "rule-14478",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14478,
+      "title": "bump jiff from 1.1.0 to 1.1.1",
+      "source_url": "https://github.com/fujiapple852/trippy",
+      "source_version": "0a164711",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-16T20:48:32.765Z"
+    },
+    "candidate_directive-bump-jiff-from-1-1-0-to-1-1-1": {
+      "item_id": "candidate_directive-bump-jiff-from-1-1-0-to-1-1-1",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-S55S-bump-jiff-from-1-1-0-to-1-1-1.md",
+      "title": "bump jiff from 1.1.0 to 1.1.1",
+      "repository": "fujiapple852-trippy-learnings",
+      "source_version": "HEAD",
+      "content_hash": "e80ead7a409022f6ff167767ac4bab832f48907cc83e1fc8e2ace806e25204f6",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-16T20:48:52.769Z"
+    },
+    "rule-14479": {
+      "learning_id": "rule-14479",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14479,
+      "title": "[FIXED] Do not brick ordered consumer after a failed Consume/Messages/Fetch star",
+      "source_url": "https://github.com/nats-io/nats.go",
+      "source_version": "b4857d05",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-16T20:48:40.047Z"
+    },
+    "candidate_directive-fixed-do-not-brick-ordered-consumer-after-a-failed-consume-messages-fetch-star": {
+      "item_id": "candidate_directive-fixed-do-not-brick-ordered-consumer-after-a-failed-consume-messages-fetch-star",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-S7J2-fixed-do-not-brick-ordered-consumer-after-a-failed-consume-messages-fetch-star.md",
+      "title": "[FIXED] Do not brick ordered consumer after a failed Consume/Messages/Fetch star",
+      "repository": "nats-io-nats.go-learnings",
+      "source_version": "HEAD",
+      "content_hash": "fd2c4857abfd4b5ae4595653afb42cd19e24207a813ff2d5b94fd1984143d41e",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-16T20:48:55.838Z"
+    },
+    "rule-14480": {
+      "learning_id": "rule-14480",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14480,
+      "title": "ldbc regression",
+      "source_url": "https://github.com/datalevin/datalevin",
+      "source_version": "bab63d28",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-16T20:48:45.714Z"
+    },
+    "candidate_directive-ldbc-regression": {
+      "item_id": "candidate_directive-ldbc-regression",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-S0GA-ldbc-regression.md",
+      "title": "ldbc regression",
+      "repository": "datalevin/datalevin",
+      "source_version": "bab63d28",
+      "content_hash": "44970513a7e519a37f5d0b325ca0f1066c1ec7fa711ec3875de4cdd621c59813",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-16T20:48:46.667Z"
     }
   },
   "ai-builder-brain": {

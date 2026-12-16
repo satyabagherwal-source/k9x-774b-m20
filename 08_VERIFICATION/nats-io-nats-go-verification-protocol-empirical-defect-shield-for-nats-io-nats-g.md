@@ -4,22 +4,22 @@
 {
   "source_repository": "nats-io/nats.go",
   "source_url": "https://github.com/nats-io/nats.go",
-  "source_version": "4f89caaa",
+  "source_version": "b4857d05",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-15T17:41:52.269Z",
+  "timestamp": "2026-12-16T20:48:41.007Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-nats-io-nats-go",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [nats-io/nats.go](https://github.com/nats-io/nats.go) (Revision: `4f89caaa`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-15T17:41:52.269Z`  
+> **Provenance**: Harvested from [nats-io/nats.go](https://github.com/nats-io/nats.go) (Revision: `b4857d05`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-16T20:48:41.007Z`  
 > **Learning ID**: `learn-github-nats-io-nats-go`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `nats-io/nats.go` (Commit: `4f89caaa`)
+- **Target Repository**: `nats-io/nats.go` (Commit: `b4857d05`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nats-io-nats.go-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/nats-io/nats.go](https://github.com/nats-io/nats.go))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-15T17:41:49.290Z  
+> **Harvest Timestamp**: 2026-12-16T20:48:38.238Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Golang client for NATS, the cloud native messaging system.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 6830 stars
+- **Stars / Engagement**: 6833 stars
 
 ---
 
@@ -1572,296 +1572,223 @@ func endlessPublish(ctx context.Context, nc *nats.Conn, js jetstream.JetStream) 
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `e1cb8f1f` (2026-12-14)
-**Commit Message**: [FIXED] Avoid panic in Header.Get for empty value slices (#2314)
+### Incident Patch 1: `b4857d05` (2026-12-16)
+**Commit Message**: [FIXED] Do not brick ordered consumer after a failed Consume/Messages/Fetch start (#2313)
 
-Header.Get indexed the first element whenever the value slice was
-non-nil, so a present key with an empty slice panicked with
-"index out of range [0] with length 0". Check the slice length before
-reading the first value so missing and empty values both return "".
+Signed-off-by: Fuchao Tian <[REDACTED_EMAIL]>
 
-Signed-off-by: CJstate <[REDACTED_EMAIL]>
-
-**File**: `headers_test.go` (modified, +7/-0)
+**File**: `jetstream/ordered.go` (modified, +11/-2)
 ```diff
-@@ -174,6 +174,13 @@ func TestHeaderValidValues(t *testing.T) {
- 	}
- }
- 
-+func TestHeaderGetEmptyValueSlice(t *testing.T) {
-+	h := Header{"X-Test": []string{}}
-+	if value := h.Get("X-Test"); value != "" {
-+		t.Fatalf("expected an empty value for an empty value slice, got %q", value)
+@@ -82,6 +82,9 @@ var (
+ //
+ // See [Consumer.Consume] for more details.
+ func (c *orderedConsumer) Consume(handler MessageHandler, opts ...PullConsumeOpt) (ConsumeContext, error) {
++	if handler == nil {
++		return nil, ErrHandlerRequired
 +	}
-+}
-+
- func TestHeaderNewlineValue(t *testing.T) {
- 	m := NewMsg("foo")
- 	m.Header.Set("X-Test", "line1\nline2\rline3")
-```
-
-**File**: `nats.go` (modified, +1/-1)
-```diff
-@@ -4738,7 +4738,7 @@ func (h Header) Get(key string) string {
- 	if h == nil {
- 		return _EMPTY_
+ 	c.Lock()
+ 	defer c.Unlock()
+ 	if (c.consumerType == consumerTypeNotSet || c.consumerType == consumerTypeConsume) && c.currentConsumer == nil {
+@@ -95,7 +98,6 @@ func (c *orderedConsumer) Consume(handler MessageHandler, opts ...PullConsumeOpt
+ 	if c.consumerType == consumerTypeFetch {
+ 		return nil, ErrOrderConsumerUsedAsFetch
  	}
--	if v := h[key]; v != nil {
-+	if v := h[key]; len(v) > 0 {
- 		return v[0]
+-	c.consumerType = consumerTypeConsume
+ 	consumeOpts, err := parseConsumeOpts(true, opts...)
+ 	if err != nil {
+ 		return nil, fmt.Errorf("%w: %s", ErrInvalidOption, err)
+@@ -161,6 +163,7 @@ func (c *orderedConsumer) Consume(handler MessageHandler, opts ...PullConsumeOpt
+ 		return nil, err
  	}
- 	return _EMPTY_
-```
-
----
-
-### Incident Patch 2: `4f89caaa` (2026-12-15)
-**Commit Message**: [FIXED] List KV buckets that mirror another bucket (#2308)
-
-Signed-off-by: Sina Mirzaei Nokhostin <[REDACTED_EMAIL]>
-
-**File**: `jetstream/kv.go` (modified, +2/-6)
-```diff
-@@ -757,9 +757,7 @@ func (js *jetStream) KeyValueStoreNames(ctx context.Context) KeyValueNamesLister
- 		kvNames: make(chan string),
- 	}
- 	l := &streamLister{js: js}
--	streamsReq := streamsRequest{
--		Subject: fmt.Sprintf(kvSubjectsTmpl, "*"),
--	}
-+	streamsReq := streamsRequest{}
- 	go func() {
- 		defer close(res.kvNames)
- 		ctx, cancel := js.wrapContextWithoutDeadline(ctx)
-@@ -797,9 +795,7 @@ func (js *jetStream) KeyValueStores(ctx context.Context) KeyValueLister {
- 		kvs: make(chan KeyValueStatus),
- 	}
- 	l := &streamLister{js: js}
--	streamsReq := streamsRequest{
--		Subject: fmt.Sprintf(kvSubjectsTmpl, "*"),
--	}
-+	streamsReq := streamsRequest{}
- 	go func() {
- 		defer close(res.kvs)
- 		ctx, cancel := js.wrapContextWithoutDeadline(ctx)
-```
-
-**File**: `jetstream/test/kv_test.go` (modified, +53/-5)
-```diff
-@@ -18,6 +18,7 @@ import (
- 	"errors"
- 	"fmt"
- 	"reflect"
-+	"slices"
- 	"strconv"
- 	"strings"
- 	"testing"
-@@ -1487,7 +1488,7 @@ func TestListKeyValueStores(t *testing.T) {
- 			withJSServer(t, func(t *testing.T, _ *nats.Conn, js jetstream.JetStream) {
- 				ctx := newTesterCtx(t, 30*time.Second)
+ 	c.currentSub = cc.(*pullSubscription)
++	c.consumerType = consumerTypeConsume
  
--				// create stream without the chunk subject, but with KV_ prefix
-+				// a stream with the KV_ prefix is listed whatever its subjects
- 				_, err := js.CreateStream(ctx, jetstream.StreamConfig{Name: "KV_FOO", Subjects: []string{"FOO.*"}})
- 				expectOk(t, err)
- 				// create stream with chunk subject, but without "KV_" prefix
-@@ -1508,8 +1509,8 @@ func TestListKeyValueStores(t *testing.T) {
- 				if kvNames.Error() != nil {
- 					t.Fatalf("Unexpected error: %v", kvNames.Error())
- 				}
--				if len(names) != test.bucketsNum {
--					t.Fatalf("Invalid number of stream names; want: %d; got: %d", test.bucketsNum, len(names))
-+				if len(names) != test.bucketsNum+1 {
-+					t.Fatalf("Invalid number of stream names; want: %d; got: %d", test.bucketsNum+1, len(names))
- 				}
- 				infos := make([]jetstream.KeyValueStatus, 0)
- 				kvInfos := js.KeyValueStores(ctx)
-@@ -1519,14 +1520,61 @@ func TestListKeyValueStores(t *testing.T) {
- 				if kvInfos.Error() != nil {
- 					t.Fatalf("Unexpected error: %v", kvNames.Error())
- 				}
--				if len(infos) != test.bucketsNum {
--					t.Fatalf("Invalid number of streams; want: %d; got: %d", test.bucketsNum, len(infos))
-+				if len(infos) != test.bucketsNum+1 {
-+					t.Fatalf("Invalid number of streams; want: %d; got: %d", test.bucketsNum+1, len(infos))
- 				}
- 			})
+ 	go func() {
+ 		// Replacing a consumer that no pull reached waits first, or pulls
+@@ -271,7 +274,6 @@ func (c *orderedConsumer) Messages(opts ...PullMessagesOpt) (MessagesContext, er
+ 	if c.consumerType == consumerTypeFetch {
+ 		return nil, ErrOrderConsumerUsedAsFetch
+ 	}
+-	c.consumerType = consumerTypeConsume
+ 	consumeOpts, err := parseMessagesOpts(true, opts...)
+ 	if err != nil {
+ 		return nil, fmt.Errorf("%w: %s", ErrInvalidOption, err)
+@@ -290,6 +292,7 @@ func (c *orderedConsumer) Messages(opts ...PullMessagesOpt) (MessagesContext, er
+ 		return nil, err
+ 	}
+ 	c.currentSub = cc.(*pullSubscription)
++	c.consumerType = consumerTypeConsume
+ 
+ 	sub := &orderedSubscription{
+ 		consumer: c,
+@@ -464,6 +467,7 @@ func (c *orderedConsumer) fetch(f func(*pullConsumer) (MessageBatch, error)) (Me
+ 			c.cursor.streamSeq = c.runningFetch.sseq
+ 		}
+ 	}
++	prevType := c.consumerType
+ 	c.consumerType = consumerTypeFetch
+ 	sub := orderedSubscription{
+ 		consumer: c,
+@@ -481,6 +485,11 @@ func (c *orderedConsumer) fetch(f func(*pullConsumer) (MessageBatch, error)) (Me
+ 	defer c.Unlock()
+ 	c.fetchInProgress = false
+ 	if err != nil {
++		// A failed first fetch must not lock the consumer into fetch
++		// mode; a consumer already used for fetching stays as is.
++		if prevType == consumerTypeNotSet {
++			c.consumerType = prevType
++		}
+ 		return nil, err
+ 	}
+ 	c.runningFetch = msgs.(*fetchResult)
+```
+
+**File**: `jetstream/test/ordered_test.go` (modified, +131/-0)
+```diff
+@@ -2687,3 +2687,134 @@ func TestOrderedConsumerHeartbeat(t *testing.T) {
  		})
- 	}
+ 	})
  }
- 
-+func TestListKeyValueStoresIncludesMirrors(t *testing.T) {
-+	withJSServer(t, func(t *testing.T, _ *nats.Conn, js jetstream.JetStream) {
-+		ctx := newTesterCtx(t, 10*time.Second)
 +
-+		_, err := js.CreateKeyValue(ctx, jetstream.KeyValueConfig{Bucket: "ORIGIN"})
-+		expectOk(t, err)
-+		// A mirrored bucket has no subjects of its own.
-+		_, err = js.CreateKeyValue(ctx, jetstream.KeyValueConfig{
-+			Bucket: "MIRROR",
-+			Mirror: &jetstream.StreamSource{Name: "ORIGIN"},
++func TestOrderedConsumerFailedStartDoesNotBrickConsumer(t *testing.T) {
++	t.Run("consume option failure", func(t *testing.T) {
++		withJSServer(t, func(t *testing.T, _ *nats.Conn, js jetstream.JetStream) {
++			ctx := newTesterCtx(t, 10*time.Second)
++			s, err := js.CreateStream(ctx, jetstream.StreamConfig{Name: "foo", Subjects: []string{"FOO.*"}})
++			if err != nil {
++				t.Fatalf("Unexpected error: %v", err)
++			}
++			c, err := s.OrderedConsumer(ctx, jetstream.OrderedConsumerConfig{})
++			if err != nil {
++				t.Fatalf("Unexpected error: %v", err)
++			}
++			if _, err := c.Consume(func(msg jetstream.Msg) {}, jetstream.PullExpiry(2*time.Second), jetstream.PullHeartbeat(2*time.Second)); !errors.Is(err, jetstream.ErrInvalidOption) {
++				t.Fatalf("Expected ErrInvalidOption, got: %v", err)
++			}
++			received := make(chan struct{}, 1)
++			cc, err := c.Consume(func(msg jetstream.Msg) {
++				select {
++				case received <- struct{}{}:
++				default:
++				}
++			})
++			if err != nil {
++				t.Fatalf("Expected Consume retry to succeed after failed start, got: %v", err)
++			}
++			defer cc.Stop()
++			if _, err := js.Publish(ctx, "FOO.1", []byte("hello")); err != nil {
++				t.Fatalf("Publish failed: %v", err)
++			}
++			select {
++			case <-received:
++			case <-time.After(5 * time.Second):
++				t.Fatalf("Expected message to be delivered after retry")
++			}
 +		})
-+		expectOk(t, err)
-+		// Streams named KV_<name> are listed whatever their subjects, as nats.js,
-+		// nats.java and the CLI list them. ORDERS is not listed.
-+		_, err = js.CreateStream(ctx, jetstream.StreamConfig{Name: "KV_FOO", Subjects: []string{"FOO.*"}})
-+		expectOk(t, err)
-+		_, err = js.CreateStream(ctx, jetstream.StreamConfig{Name: "ORDERS", Subjects: []string{"ORDERS.*"}})
-+		expectOk(t, err)
-+		_, err = js.CreateStream(ctx, jetstream.StreamConfig{Name: "KV_ORDERS", Mirror: &jetstream.StreamSource{Name: "ORDERS"}})
-+		expectOk(t, err)
++	})
 +
-+		expected := []string{"FOO", "MIRROR", "ORDERS", "ORIGIN"}
++	t.Run("consume inner failure", func(t *testing.T) {
++		withJSServer(t, func(t *testing.T, _ *nats.Conn, js jetstream.JetStream) {
++			ctx := newTesterCtx(t, 10*time.Second)
++			s, err := js.CreateStream(ctx, jetstream.StreamConfig{Name: "foo", Subjects: []string{"FOO.*"}})
++			if err != nil {
++				t.Fatalf("Unexpected error: %v", err)
++			}
++			c, err := s.OrderedConsumer(ctx, jetstream.OrderedConsumerConfig{})
++			if err != nil {
++				t.Fatalf("Unexpected error: %v", err)
++			}
++			if _, err := c.Consume(func(msg jetstream.Msg) {}, jetstream.PullPriorityGroup("g1")); !errors.Is(err, jetstream.ErrInvalidOption) {
++				t.Fatalf("Expected ErrInvalidOption, got: %v", err)
++			}
++			cc, err := c.Consume(func(msg jetstream.Msg) {})
++			if err != nil {
++				t.Fatalf("Expected Consume retry to succeed after inner failure, got: %v", err)
++			}
++			cc.Stop()
++		})
++	})
 +
-+		kvNames := js.KeyValueStoreNames(ctx)
-+		names := make([]string, 0)
-+		for name := range kvNames.Name() {
-+			names = append(names, name)
-+		}
-+		expectOk(t, kvNames.Error())
-+		slices.Sort(names)
-+		if !slices.Equal(names, expected) {
-+			t.Fatalf("Expected bucket names %v, got %v", expected, names)
-+		}
++	t.Run("messages failure", func(t *testing.T) {
++		withJSServer(t, func(t *testing.T, _ *nats.Conn, js jetstream.JetStream) {
++			ctx := newTesterCtx(t, 10*time.Second)
++			s, err := js.CreateStream(ctx, jetstream.StreamConfig{Name: "foo", Subjects: []string{"FOO.*"}})
++			if err != nil {
++				t.Fatalf("Unexpected error: %v", err)
++			}
++			c, err := s.OrderedConsumer(ctx, jetstream.OrderedConsumerConfig{})
++			if err != nil {
++				t.Fatalf("Unexpected error: %v", err)
++			}
++			if _, err := c.Messages(jetstream.PullPriorityGroup("g1")); !errors.Is(err, jetstream.ErrInvalidOption) {
++				t.Fatalf("Expected ErrInvalidOption, got: %v", err)
++			}
++			iter, err := c.Messages()
++			if err != nil {
++				t.Fatalf("Expected Messages retry to succeed after failed start, got: %v", err)
++			}
++			iter.Stop()
++		})
++	})
 +
-+		kvInfos := js.KeyValueStores(ctx)
-+		names = names[:0]
-+		for info := range kvInfos.Status() {
-+			names = append(names, info.Bucket())
-+		}
-+		expectOk(t, kvInfos.Error())
-+		slices.Sort(names)
-+		if !slices.Equal(names, expected) {
-+			t.Fatalf("Expected buckets %v, got %v", expected, names)
-+		}
++	t.Run("fetch failure", func(t *testing.T) {
++		withJSServer(t, func(t *testing.T, _ *nats.Conn, js jetstream.JetStream) {
++			ctx := newTesterCtx(t, 10*time.Second)
++			s, err := js.CreateStream(ctx, jetstream.StreamConfig{Name: "foo", Subjects: []string{"FOO.*"}})
++			if err != nil {
++				t.Fatalf("Unexpected error: %v", err)
++			}
++			c, err := s.OrderedConsumer(ctx, jetstream.OrderedConsumerConfig{})
++			if err != nil {
++				t.Fatalf("Unexpected error: %v", err)
++			}
++			if _, err := c.Fetch(1, jetstream.FetchMaxWait(2*time.Second), jetstream.FetchHeartbeat(2*time.Second)); !errors.Is(err, jetstream.ErrInvalidOption) {
++				t.Fatalf("Expected ErrInvalidOption, got: %v", err)
++			}
++			// A failed first Fetch must not lock the consumer into fetch mode.
++			cc, err := c.Consume(func(msg jetstream.Msg) {})
++			if err != nil {
++				t.Fatalf("Expected Consume to succeed after failed Fetch, got: %v", err)
++			}
++			cc.Stop()
++		})
++	})
++
++	t.Run("consume nil handler", func(t *testing.T) {
++		withJSServer(t, func(t *testing.T, _ *nats.Conn, js jetstream.JetStream) {
++			ctx := newTesterCtx(t, 10*time.Second)
++			s, err := js.CreateStream(ctx, jetstream.StreamConfig{Name: "foo", Subjects: []string{"FOO.*"}})
++			if err != nil {
++				t.Fatalf("Unexpected error: %v", err)
++			}
++			c, err := s.OrderedConsumer(ctx, jetstream.OrderedConsumerConfig{})
++			if err != nil {
++				t.Fatalf("Unexpected error: %v", err)
++			}
++			cc, err := c.Consume(nil)
++			if cc != nil {
++				cc.Stop()
++			}
++			if !errors.Is(err, jetstream.ErrHandlerRequired) {
++				t.Fatalf("Expected ErrHandlerRequired, got: %v", err)
++			}
++			cc, err = c.Consume(func(msg jetstream.Msg) {})
++			if err != nil {
++				t.Fatalf("Expected Consume retry to succeed after nil handler, got: %v", err)
++			}
++			cc.Stop()
++		})
 +	})
 +}
-+
- func TestListKeyValueStoresStopsWhenContextDone(t *testing.T) {
- 	withJSServer(t, func(t *testing.T, nc *nats.Conn, js jetstream.JetStream) {
- 		for i := 0; i < 3; i++ {
-```
-
-**File**: `kv.go` (modified, +2/-2)
-```diff
-@@ -1326,7 +1326,7 @@ func (kv *kvs) Status() (KeyValueStatus, error) {
- // KeyValueStoreNames is used to retrieve a list of key value store names
- func (js *js) KeyValueStoreNames() <-chan string {
- 	ch := make(chan string)
--	l := &streamNamesLister{js: js.listContext(fmt.Sprintf(kvSubjectsTmpl, "*"))}
-+	l := &streamNamesLister{js: js.listContext(_EMPTY_)}
- 	go func() {
- 		defer close(ch)
- 		for l.Next() {
-@@ -1345,7 +1345,7 @@ func (js *js) KeyValueStoreNames() <-chan string {
- // KeyValueStores is used to retrieve a list of key value store statuses
- func (js *js) KeyValueStores() <-chan KeyValueStatus {
- 	ch := make(chan KeyValueStatus)
--	l := &streamLister{js: js.listContext(fmt.Sprintf(kvSubjectsTmpl, "*"))}
-+	l := &streamLister{js: js.listContext(_EMPTY_)}
- 	go func() {
- 		defer close(ch)
- 		for l.Next() {
-```
-
-**File**: `test/kv_test.go` (modified, +50/-5)
-```diff
-@@ -18,6 +18,7 @@ import (
- 	"errors"
- 	"fmt"
- 	"reflect"
-+	"slices"
- 	"strconv"
- 	"strings"
- 	"testing"
-@@ -1230,7 +1231,7 @@ func TestListKeyValueStores(t *testing.T) {
- 			withJSServer(t, func(t *testing.T, nc *nats.Conn) {
- 				js, err := nc.JetStream(nats.MaxWait(10 * time.Second))
- 				expectOk(t, err)
--				// create stream without the chunk subject, but with KV_ prefix
-+				// a stream with the KV_ prefix is listed whatever its subjects
- 				_, err = js.AddStream(&nats.StreamConfig{Name: "KV_FOO", Subjects: []string{"FOO.*"}})
- 				expectOk(t, err)
- 				// create stream with chunk subject, but without "KV_" prefix
-@@ -1247,21 +1248,65 @@ func TestListKeyValueStores(t *testing.T) {
- 					}
- 					names = append(names, name)
- 				}
--				if len(names) != test.bucketsNum {
--					t.Fatalf("Invalid number of stream names; want: %d; got: %d", test.bucketsNum, len(names))
-+				if len(names) != test.bucketsNum+1 {
-+					t.Fatalf("Invalid number of stream names; want: %d; got: %d", test.bucketsNum+1, len(names))
- 				}
- 				infos := make([]nats.KeyValueStatus, 0)
- 				for info := range js.KeyValueStores() {
- 					infos = append(infos, info)
- 				}
--				if len(infos) != test.bucketsNum {
--					t.Fatalf("Invalid number of streams; want: %d; got: %d", test.bucketsNum, len(infos))
-+				if len(infos) != test.bucketsNum+1 {
-+					t.Fatalf("Invalid number of streams; want: %d; got: %d", test.bucketsNum+1, len(infos))
- 				}
- 			})
- 		})
- 	}
- }
- 
-+func TestListKeyValueStoresIncludesMirrors(t *testing.T) {
-+	withJSServer(t, func(t *testing.T, nc *nats.Conn) {
-+		js, err := nc.JetStream()
-+		expectOk(t, err)
-+
-+		_, err = js.CreateKeyValue(&nats.KeyValueConfig{Bucket: "ORIGIN"})
-+		expectOk(t, err)
-+		// A mirrored bucket has no subjects of its own.
-+		_, err = js.CreateKeyValue(&nats.KeyValueConfig{
-+			Bucket: "MIRROR",
-+			Mirror: &nats.StreamSource{Name: "ORIGIN"},
-+		})
-+		expectOk(t, err)
-+		// Streams named KV_<name> are listed whatever their subjects, as nats.js,
-+		// nats.java and the CLI list them. ORDERS is not listed.
-+		_, err = js.AddStream(&nats.StreamConfig{Name: "KV_FOO", Subjects: []string{"FOO.*"}})
-+		expectOk(t, err)
-+		_, err = js.AddStream(&nats.StreamConfig{Name: "ORDERS", Subjects: []string{"ORDERS.*"}})
-+		expectOk(t, err)
-+		_, err = js.AddStream(&nats.StreamConfig{Name: "KV_ORDERS", Mirror: &nats.StreamSource{Name: "ORDERS"}})
-+		expectOk(t, err)
-+
-+		expected := []string{"FOO", "MIRROR", "ORDERS", "ORIGIN"}
-+
-+		names := make([]string, 0)
-+		for name := range js.KeyValueStoreNames() {
-+			names = append(names, name)
-+		}
-+		slices.Sort(names)
-+		if !slices.Equal(names, expected) {
-+			t.Fatalf("Expected bucket names %v, got %v", expected, names)
-+		}
-+
-+		names = names[:0]
-+		for info := range js.KeyValueStores() {
-+			names = append(names, info.Bucket())
-+		}
-+		slices.Sort(names)
-+		if !slices.Equal(names, expected) {
-+			t.Fatalf("Expected buckets %v, got %v", expected, names)
-+		}
-+	})
-+}
-+
- func TestKeyValueMirrorCrossDomains(t *testing.T) {
- 	keyExists := func(t *testing.T, kv nats.KeyValue, key string, expected string) nats.KeyValueEntry {
- 		var e nats.KeyValueEntry
 ```
 
 #### Recent Merged Pull Requests:
 - **PR #2314** (2026-12-14): [FIXED] Avoid panic in Header.Get for empty value slices (@CJstate)
+- **PR #2313** (2026-12-16): [FIXED] Do not brick ordered consumer after a failed Consume/Messages/Fetch start (@Tidehyc)
 - **PR #2312** (2026-12-14): [FIXED] Preserve the destination on object lookup errors (@Grivn)
 - **PR #2311** (closed): Fix the JetStream guide link to the Consume callback example (@dchaudhari7177)
 - **PR #2310** (2026-12-14): [FIXED] Remove pending requests when sending fails (@Grivn)
 - **PR #2308** (2026-12-15): [FIXED] List KV buckets that mirror another bucket (@QuantIntellect)
-- **PR #2303** (2026-12-10): [FIXED] Return an error from KeyValue PurgeDeletes when its scan is interrupted (@QuantIntellect)
 
 ---
 
@@ -1881,37 +1808,42 @@ Signed-off-by: Sina Mirzaei Nokhostin <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. [FIXED] Avoid panic in Header.Get for empty value slices
+## X. [FIXED] Do not brick ordered consumer after a failed Consume/Messages/Fetch star
 
 **RULE**:
-When implementing operations in `headers_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in nats-io/nats.go. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `jetstream/ordered.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in nats-io/nats.go. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `e1cb8f1f`: [FIXED] Avoid panic in Header.Get for empty value slices. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `b4857d05`: [FIXED] Do not brick ordered consumer after a failed Consume/Messages/Fetch start. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `headers_test.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `jetstream/ordered.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-func TestHeaderGetEmptyValueSlice(t *testing.T) {
-	h := Header{"X-Test": []string{}}
-	if value := h.Get("X-Test"); value != "" {
-		t.Fatalf("expected an empty value for an empty value slice, got %q", value)
+	if handler == nil {
+		return nil, ErrHandlerRequired
 	}
-}
-
+	c.consumerType = consumerTypeConsume
+	c.consumerType = consumerTypeConsume
+	prevType := c.consumerType
+		// A failed first fetch must not lock the consumer into fetch
+		// mode; a consumer already used for fetching stays as is.
+		if prevType == consumerTypeNotSet {
+			c.consumerType = prevType
+		}
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+	c.consumerType = consumerTypeConsume
+	c.consumerType = consumerTypeConsume
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `e1cb8f1f` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `b4857d05` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

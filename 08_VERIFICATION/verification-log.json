@@ -1,65 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261214-0CP0",
-    "timestamp": "2026-12-14T20:51:55.332Z",
-    "repository": "codewhale-hq/Codewhale",
-    "learningId": "learn-github-codewhale-hq-codewhale",
-    "contentHash": "a48f3e53f92952b71637dc2be2cd12bf0a0e93af9c92fa7c5fc1bc5c8174bfbe",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261214-0G40",
-    "timestamp": "2026-12-14T20:51:59.760Z",
-    "repository": "argoproj/argo-events",
-    "learningId": "learn-github-argoproj-argo-events",
-    "contentHash": "c5fa825e19fbeadc817c613b77711b54207c3a0a5896751dd848f71be79f249a",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261214-LQQV",
-    "timestamp": "2026-12-14T21:08:33.319Z",
-    "repository": "krakend/krakend-ce",
-    "learningId": "learn-github-krakend-krakend-ce",
-    "contentHash": "3002fdb1d4115d12644c3e701f77c184c56ae5d6bdbc07f6ccec2aec30f1b33b",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261214-LWUY",
-    "timestamp": "2026-12-14T21:08:41.242Z",
-    "repository": "NucleoidAI/Nucleoid",
-    "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "962f0866058e9a09612a2ee4aed482dceb617662caf1e346bf34664481f2cde8",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261214-7SIE",
     "timestamp": "2026-12-14T21:25:42.038Z",
     "repository": "zama-ai/tfhe-rs",
@@ -7490,6 +7430,66 @@
     "repository": "authzed/spicedb",
     "learningId": "learn-github-authzed-spicedb",
     "contentHash": "520f37ef30f8118151f9b3e61c602cc2f9341a615cf6c3f60b71836299f7b9fe",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261216-RNZ4",
+    "timestamp": "2026-12-16T20:48:30.496Z",
+    "repository": "OBLITERATUS/DeepSeek-V4.1-Flash-1017-obliterated",
+    "learningId": "learn-huggingface-obliteratus-deepseek-v4-1-flash-1017-obliterated",
+    "contentHash": "f899dbfaa40f44be00ec680e391de61bc1b2892abab29dcbf0b2d4180c28f9b8",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261216-RQ2N",
+    "timestamp": "2026-12-16T20:48:33.215Z",
+    "repository": "fujiapple852/trippy",
+    "learningId": "learn-github-fujiapple852-trippy",
+    "contentHash": "954683045a4176cafaa57b957515bdd7ac0e5af7b5286553f91c8fdac89928d3",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261216-RVP6",
+    "timestamp": "2026-12-16T20:48:40.506Z",
+    "repository": "nats-io/nats.go",
+    "learningId": "learn-github-nats-io-nats-go",
+    "contentHash": "dfce4c480a27ca9b73ef85f21b870092f8b992f1bf4cd4cdf27ca4d472ae974e",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261216-S02E",
+    "timestamp": "2026-12-16T20:48:46.166Z",
+    "repository": "datalevin/datalevin",
+    "learningId": "learn-github-datalevin-datalevin",
+    "contentHash": "ec961fe3f469790b4c4da0e31337a9f5e56dc1e309840c79a352e8340ddc3eb5",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

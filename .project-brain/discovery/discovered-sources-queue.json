@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-16T20:32:33.897Z",
+  "updated_at": "2026-12-16T20:48:52.180Z",
   "stats": {
-    "total_discovered": 19446,
-    "approved_pending_harvest": 18496,
+    "total_discovered": 19449,
+    "approved_pending_harvest": 18499,
     "harvested_count": 0,
     "rejected_count": 950,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 18459,
+      "COMMUNITY_AND_EXPERT": 18462,
       "OFFICIAL_DOCUMENTATION": 564,
       "STANDARDS_AND_SPECIFICATIONS": 238,
       "ENGINEERING_BLOGS": 11,
@@ -421192,6 +421192,72 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/authzed-spicedb-learnings.md",
         "fileName": "authzed-spicedb-learnings.md"
+      }
+    },
+    "SRC-94161DB9601A": {
+      "id": "SRC-94161DB9601A",
+      "url": "https://github.com/BurntSushi/jiff/compare/1.1.0...1.1.1",
+      "title": "https://github.com/BurntSushi/jiff/compare/1.1.0...1.1.1",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-16T20:48:51.557Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/fujiapple852-trippy-learnings.md",
+        "fileName": "fujiapple852-trippy-learnings.md"
+      }
+    },
+    "SRC-74A1F572CD0B": {
+      "id": "SRC-74A1F572CD0B",
+      "url": "https://github.com/tokio-rs/tokio/releases",
+      "title": "https://github.com/tokio-rs/tokio/releases",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-16T20:48:51.940Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/fujiapple852-trippy-learnings.md",
+        "fileName": "fujiapple852-trippy-learnings.md"
+      }
+    },
+    "SRC-031E1F1EF51A": {
+      "id": "SRC-031E1F1EF51A",
+      "url": "https://github.com/tokio-rs/tokio/compare/tokio-1.54.1...tokio-1.54.2",
+      "title": "https://github.com/tokio-rs/tokio/compare/tokio-1.54.1...tokio-1.54.2",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-16T20:48:52.180Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/fujiapple852-trippy-learnings.md",
+        "fileName": "fujiapple852-trippy-learnings.md"
       }
     }
   }

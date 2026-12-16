@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-16T20:32:35.053Z",
+  "last_updated": "2026-12-16T20:48:56.304Z",
   "total_records": 4237,
   "domains": {
     "A": {
@@ -23329,8 +23329,8 @@
       "title": "Quality & Verification Intelligence: fujiapple852/trippy Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-fujiapple852-trippy-quality-verification-intelligence-fujiapple852-trippy-core-i.md",
       "repository": "fujiapple852/trippy",
-      "content_hash": "9d443a857aa8e5145f95771fe2ba11df72b3fc4b4a2daba75222c63f26b4d438",
-      "created_at": "2026-12-09T16:55:10.759Z"
+      "content_hash": "457ffeb01ce8e89973e098009f3c96052fef13e77cf148926880df89557e2ad5",
+      "created_at": "2026-12-16T20:48:34.133Z"
     },
     "domain_intelligence-quality-verification-intelligence-fujiapple852-trippy-learnings-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-fujiapple852-trippy-learnings-core-invariants",
@@ -23338,8 +23338,8 @@
       "title": "Quality & Verification Intelligence: fujiapple852-trippy-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-fujiapple852-trippy-learnings-quality-verification-intelligence-fujiapple852-tri.md",
       "repository": "fujiapple852-trippy-learnings",
-      "content_hash": "8b9cc0ce726516e2f9f2f785670f36bb5a82b0b3bee350a86830dbc9f8ffca19",
-      "created_at": "2026-12-09T16:55:30.041Z"
+      "content_hash": "c7f95fcc2920d1d65bfd4af7d191aa1b01092b3f29a1e8bad0876aa803b92d59",
+      "created_at": "2026-12-16T20:48:53.201Z"
     },
     "domain_intelligence-research-knowledge-intelligence-liquidai-lfm3-vl-2b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-liquidai-lfm3-vl-2b-core-invariants",
@@ -23885,8 +23885,8 @@
       "title": "Technical Construction Intelligence: nats-io/nats.go Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nats-io-nats-go-technical-construction-intelligence-nats-io-nats-go-core-invaria.md",
       "repository": "nats-io/nats.go",
-      "content_hash": "cca5977ee36b480189d72ea271de34812930a993c5566e4719bbf0ffca518fb5",
-      "created_at": "2026-12-15T17:41:52.777Z"
+      "content_hash": "03af0f25425625949da5c93aa11e235516a6fda346bf775df85de3d5713ef5de",
+      "created_at": "2026-12-16T20:48:41.442Z"
     },
     "domain_intelligence-technical-construction-intelligence-nats-io-nats-go-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-nats-io-nats-go-learnings-core-invariants",
@@ -23894,8 +23894,8 @@
       "title": "Technical Construction Intelligence: nats-io-nats.go-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nats-io-nats-go-learnings-technical-construction-intelligence-nats-io-nats-go-le.md",
       "repository": "nats-io-nats.go-learnings",
-      "content_hash": "f60461b3ed9e2c81182ad310a6a68399474faf705ef8b91337350d53eb4a044c",
-      "created_at": "2026-12-15T17:42:03.456Z"
+      "content_hash": "9de8c67069550c0794cdbfe4ff4f5d605fa0a4f20b00b69e7dc38fbc908f5a64",
+      "created_at": "2026-12-16T20:48:56.304Z"
     },
     "domain_intelligence-technical-construction-intelligence-doobidoo-mcp-memory-service-learnings-core-i": {
       "record_id": "domain_intelligence-technical-construction-intelligence-doobidoo-mcp-memory-service-learnings-core-i",
@@ -40719,8 +40719,8 @@
       "title": "Research & Knowledge Intelligence: OBLITERATUS/DeepSeek-V4.1-Flash-1017-obliterated Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-obliteratus-deepseek-v4-1-flash-1017-obliterated-research-knowledge-intellige.md",
       "repository": "OBLITERATUS/DeepSeek-V4.1-Flash-1017-obliterated",
-      "content_hash": "d8b4ddb2861a2b7a6a2a921f8a82997738e4dfb15175f2049c235354255a373c",
-      "created_at": "2026-12-08T16:54:16.322Z"
+      "content_hash": "759963534d13db0a75dfcf3cbcbe344afc63404d529c5ab5c7f7e14147d68054",
+      "created_at": "2026-12-16T20:48:31.009Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-obliteratus-deepseek-v4-1-flash-1017-oblitera": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-obliteratus-deepseek-v4-1-flash-1017-oblitera",
@@ -40728,8 +40728,8 @@
       "title": "Research & Knowledge Intelligence: hf-obliteratus-deepseek-v4.1-flash-1017-obliterated-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-obliteratus-deepseek-v4-1-flash-1017-obliterated-learnings-research-knowledge.md",
       "repository": "hf-obliteratus-deepseek-v4.1-flash-1017-obliterated-learnings",
-      "content_hash": "cde4a3992d15f63faeb0e13b638e3c867f25f90ec01654ad9ddf6da9ba69477e",
-      "created_at": "2026-12-08T16:54:34.233Z"
+      "content_hash": "5e4b43a96e4361f4622f37b134cfe2e9197dc7f8ee4ce1778aa1b7138b90a9df",
+      "created_at": "2026-12-16T20:48:54.533Z"
     },
     "DOM-D-6EECDBA7": {
       "record_id": "DOM-D-6EECDBA7",
@@ -57251,8 +57251,8 @@
       "title": "Technical Construction Intelligence: datalevin/datalevin Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-datalevin-datalevin-technical-construction-intelligence-datalevin-datalevin-core.md",
       "repository": "datalevin/datalevin",
-      "content_hash": "61d8cae567868970db4169b3376dc410cd07b805609f4e93e940827bdbcfa9b6",
-      "created_at": "2026-12-12T12:34:34.263Z"
+      "content_hash": "3fb6c8e4ba29a3bebf2f591be379ae2f03ef18cf20a279113a80290e0d5762af",
+      "created_at": "2026-12-16T20:48:47.074Z"
     },
     "domain_intelligence-technical-construction-intelligence-datalevin-datalevin-learnings-core-invariant": {
       "record_id": "domain_intelligence-technical-construction-intelligence-datalevin-datalevin-learnings-core-invariant",

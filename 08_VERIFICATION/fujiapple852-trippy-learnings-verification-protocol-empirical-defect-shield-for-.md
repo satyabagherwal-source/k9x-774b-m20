@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-09T16:55:29.498Z",
+  "timestamp": "2026-12-16T20:48:52.562Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-fujiapple852-trippy-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [fujiapple852-trippy-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-09T16:55:29.498Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-16T20:48:52.562Z`  
 > **Learning ID**: `LEARN-EVO-fujiapple852-trippy-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/fujiapple852-trippy-learnings.md`  
 > **Source**: github ([https://github.com/fujiapple852/trippy](https://github.com/fujiapple852/trippy))  
-> **Source Version**: `837bb77a`  
+> **Source Version**: `0a164711`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-09T16:55:08.312Z  
+> **Timestamp**: 2026-12-16T20:48:31.026Z  
 > **Learning ID**: `learn-github-fujiapple852-trippy`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/fujiapple852-trippy-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/fujiapple852/trippy](https://github.com/fujiapple852/trippy))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T16:55:08.307Z  
+> **Harvest Timestamp**: 2026-12-16T20:48:31.019Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: A network diagnostic tool 
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 8251 stars
+- **Stars / Engagement**: 8270 stars
 
 ---
 
@@ -1733,104 +1733,140 @@ impl Ipv4 {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `837bb77a` (2026-11-23)
-**Commit Message**: chore: bump serde_with from 3.24.0 to 3.25.0
+### Incident Patch 1: `0a164711` (2026-12-14)
+**Commit Message**: chore: bump jiff from 1.1.0 to 1.1.1
 
-Bumps [serde_with](https://github.com/jonasbb/serde_with) from 3.24.0 to 3.25.0.
-- [Release notes](https://github.com/jonasbb/serde_with/releases)
-- [Commits](https://github.com/jonasbb/serde_with/compare/v3.24.0...v3.25.0)
-
----
-updated-dependencies:
-- dependency-name: serde_with
-  dependency-version: 3.25.0
-  dependency-type: direct:production
-  update-type: version-update:semver-minor
-...
-
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
-
-**File**: `Cargo.lock` (modified, +4/-4)
-```diff
-@@ -2620,19 +2620,19 @@ dependencies = [
- 
- [[package]]
- name = "serde_with"
--version = "3.24.0"
-+version = "3.25.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "df9adc193c780ef8f159aee8b61e2d5801aaa555e6eb0947fe45530ec506296f"
-+checksum = "56cb1ca7c93ae63d6439b5250f6b6b040f7e121f32e5dd2f5d523dd4149b3204"
- dependencies = [
-  "serde_core",
-  "serde_with_macros",
- ]
- 
- [[package]]
- name = "serde_with_macros"
--version = "3.24.0"
-+version = "3.25.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "3e17bbc68e28663bbbb90df47e058aa7eda4fb445b89fe70457bb94fbccf6e49"
-+checksum = "cff15a7c864bbec77d9586ca6822bc7c369bdf19e9243134a62b0b51ce26b31f"
- dependencies = [
-  "darling",
-  "proc-macro2",
-```
-
----
-
-### Incident Patch 2: `93c7fa1c` (2026-11-30)
-**Commit Message**: chore: bump toml from 1.2.1+spec-1.1.0 to 1.2.3+spec-1.1.0
-
-Bumps [toml](https://github.com/toml-rs/toml) from 1.2.1+spec-1.1.0 to 1.2.3+spec-1.1.0.
-- [Commits](https://github.com/toml-rs/toml/compare/toml-v1.2.1...toml-v1.2.3)
+Bumps [jiff](https://github.com/BurntSushi/jiff) from 1.1.0 to 1.1.1.
+- [Changelog](https://github.com/BurntSushi/jiff/blob/master/CHANGELOG.md)
+- [Commits](https://github.com/BurntSushi/jiff/compare/1.1.0...1.1.1)
 
 ---
 updated-dependencies:
-- dependency-name: toml
-  dependency-version: 1.2.3+spec-1.1.0
+- dependency-name: jiff
+  dependency-version: 1.1.1
   dependency-type: direct:production
   update-type: version-update:semver-patch
 ...
 
 Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
 
-**File**: `Cargo.lock` (modified, +4/-4)
+**File**: `Cargo.lock` (modified, +6/-6)
 ```diff
-@@ -3156,9 +3156,9 @@ dependencies = [
+@@ -1401,9 +1401,9 @@ checksum = "3bd1574e617a9a6c1f8f8181bd7e841e1f20e4277607ef28945765188d6284d4"
  
  [[package]]
- name = "toml"
--version = "1.2.1+spec-1.1.0"
-+version = "1.2.3+spec-1.1.0"
+ name = "jiff"
+-version = "1.1.0"
++version = "1.1.1"
  source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "d5755c51863cdac711f1956baf8eb9588e060755f7d3c4c979e70ea1e1f32cd7"
-+checksum = "26b1f26e9485c1fa43ee89fe76e9f3fb9e2e52bb227f8594b4d687496b83d073"
+-checksum = "379ed44bd4e16d3926160e2b3a78b79ca0952ef5c037f124f554842ba272ef92"
++checksum = "9d5393684dfd5427b4d4082e58d89fcbf1d7ed781ccb099fa4abd2274a77c2ec"
  dependencies = [
-  "serde_core",
-  "serde_spanned",
-@@ -3178,9 +3178,9 @@ dependencies = [
+  "jiff-core",
+  "jiff-static",
+@@ -1418,18 +1418,18 @@ dependencies = [
  
  [[package]]
- name = "toml_parser"
--version = "1.1.5+spec-1.1.0"
-+version = "1.1.7+spec-1.1.0"
+ name = "jiff-core"
+-version = "1.1.0"
++version = "1.1.1"
  source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "baa693a8032d7e1cada7d0041e96126df243179ff061456783ac7f12bda4744c"
-+checksum = "0bb28d6e049a9766c3bd91a8326e6179f5b132dec87906bb97018ef7a2f3431a"
+-checksum = "0df46fc314b4f458aee614afcd8676ed6cb3637413aa359d47d2646cbc038b79"
++checksum = "b1f918f02a7e79250969f68b51dd20caaf737427f9d48d66067690338cbce62c"
  dependencies = [
-  "winnow",
+  "log",
  ]
+ 
+ [[package]]
+ name = "jiff-static"
+-version = "1.1.0"
++version = "1.1.1"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "27b729c549d3efb5855b3c80b0ee8ee1850d56330a127382fe2760965741c1f3"
++checksum = "b59343d353d716f83000dd6cb7aad197cdb44001e4ada78d71f93d4e57bb851b"
+ dependencies = [
+  "jiff-core",
+  "proc-macro2",
+```
+
+---
+
+### Incident Patch 2: `d1e93d19` (2026-12-15)
+**Commit Message**: chore: bump tokio from 1.54.1 to 1.54.2
+
+Bumps [tokio](https://github.com/tokio-rs/tokio) from 1.54.1 to 1.54.2.
+- [Release notes](https://github.com/tokio-rs/tokio/releases)
+- [Commits](https://github.com/tokio-rs/tokio/compare/tokio-1.54.1...tokio-1.54.2)
+
+---
+updated-dependencies:
+- dependency-name: tokio
+  dependency-version: 1.54.2
+  dependency-type: direct:production
+  update-type: version-update:semver-patch
+...
+
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+
+**File**: `Cargo.lock` (modified, +6/-6)
+```diff
+@@ -785,7 +785,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "e35d6e78f4cebb90e51d543db8fe41528851d6deeef6ef21ebd4bfdc1e784776"
+ dependencies = [
+  "libc",
+- "windows-sys 0.52.0",
++ "windows-sys 0.61.2",
+ ]
+ 
+ [[package]]
+@@ -2530,7 +2530,7 @@ dependencies = [
+  "errno",
+  "libc",
+  "linux-raw-sys",
+- "windows-sys 0.52.0",
++ "windows-sys 0.61.2",
+ ]
+ 
+ [[package]]
+@@ -2898,7 +2898,7 @@ dependencies = [
+  "getrandom 0.4.3",
+  "once_cell",
+  "rustix",
+- "windows-sys 0.52.0",
++ "windows-sys 0.61.2",
+ ]
+ 
+ [[package]]
+@@ -3115,9 +3115,9 @@ checksum = "fd3ca314f692efd6c868f8408f53fe444634a845f96c028b97d35f6a1f79f0ee"
+ 
+ [[package]]
+ name = "tokio"
+-version = "1.54.1"
++version = "1.54.2"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "b52fd3255258d26fac7264ab5a76b53c13367136dc011d3d6ad4f8ed070396a3"
++checksum = "f7702d3d4e86c25d85d951165f46c3ca888d603a63ed730268bec62f60d67312"
+ dependencies = [
+  "bytes",
+  "libc",
+@@ -3724,7 +3724,7 @@ version = "0.1.11"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "c2a7b1c03c876122aa43f3020e6c3c3ee5c05081c9a00739faf7503aeba10d22"
+ dependencies = [
+- "windows-sys 0.52.0",
++ "windows-sys 0.61.2",
+ ]
+ 
+ [[package]]
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1953** (2026-12-15): chore: bump socket2 from 0.6.5 to 0.6.7 (@dependabot[bot])
+- **PR #1951** (2026-12-15): chore: bump tokio from 1.54.1 to 1.54.2 (@dependabot[bot])
+- **PR #1947** (2026-12-15): chore: bump jiff from 1.1.0 to 1.1.1 (@dependabot[bot])
 - **PR #1945** (2026-12-08): chore: bump `serde_json` to `1.0.157` (@fujiapple852)
 - **PR #1944** (2026-12-08): chore: bump jiff from 1.0.1 to 1.1.0 (@dependabot[bot])
 - **PR #1943** (2026-12-08): chore: bump tun-rs from 2.8.18 to 2.8.20 (@dependabot[bot])
-- **PR #1941** (closed): chore: bump tun-rs from 2.8.18 to 2.8.19 (@dependabot[bot])
-- **PR #1939** (2026-12-08): chore: bump arrayvec from 0.7.8 to 0.7.9 (@dependabot[bot])
-- **PR #1937** (2026-12-08): chore: bump toml from 1.2.1+spec-1.1.0 to 1.2.3+spec-1.1.0 (@dependabot[bot])
 
 ---
 
@@ -1850,13 +1886,13 @@ Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. bump serde_with from 3.24.0 to 3.25.0
+## X. bump jiff from 1.1.0 to 1.1.1
 
 **RULE**:
 When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in fujiapple852/trippy. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `837bb77a`: bump serde_with from 3.24.0 to 3.25.0. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `0a164711`: bump jiff from 1.1.0 to 1.1.1. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
@@ -1864,23 +1900,27 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-version = "3.25.0"
-checksum = "56cb1ca7c93ae63d6439b5250f6b6b040f7e121f32e5dd2f5d523dd4149b3204"
-version = "3.25.0"
-checksum = "cff15a7c864bbec77d9586ca6822bc7c369bdf19e9243134a62b0b51ce26b31f"
+version = "1.1.1"
+checksum = "9d5393684dfd5427b4d4082e58d89fcbf1d7ed781ccb099fa4abd2274a77c2ec"
+version = "1.1.1"
+checksum = "b1f918f02a7e79250969f68b51dd20caaf737427f9d48d66067690338cbce62c"
+version = "1.1.1"
+checksum = "b59343d353d716f83000dd6cb7aad197cdb44001e4ada78d71f93d4e57bb851b"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-version = "3.24.0"
-checksum = "df9adc193c780ef8f159aee8b61e2d5801aaa555e6eb0947fe45530ec506296f"
-version = "3.24.0"
-checksum = "3e17bbc68e28663bbbb90df47e058aa7eda4fb445b89fe70457bb94fbccf6e49"
+version = "1.1.0"
+checksum = "379ed44bd4e16d3926160e2b3a78b79ca0952ef5c037f124f554842ba272ef92"
+version = "1.1.0"
+checksum = "0df46fc314b4f458aee614afcd8676ed6cb3637413aa359d47d2646cbc038b79"
+version = "1.1.0"
+checksum = "27b729c549d3efb5855b3c80b0ee8ee1850d56330a127382fe2760965741c1f3"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `837bb77a` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `0a164711` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

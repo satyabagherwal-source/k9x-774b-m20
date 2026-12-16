@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-16T20:31:48.285Z",
+  "last_updated": "2026-12-16T20:48:46.185Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3981,14 +3981,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nats-io-nats-go",
-      "content_hash": "4c763aa4e0c1ede0390d2f076cb8c42bc3a426b92f741b087a91157bd8278e5e",
-      "verified_at": "2026-12-15T17:41:51.845Z",
+      "content_hash": "dfce4c480a27ca9b73ef85f21b870092f8b992f1bf4cd4cdf27ca4d472ae974e",
+      "verified_at": "2026-12-16T20:48:40.524Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-15T17:41:51.845Z"
+      "last_updated": "2026-12-16T20:48:40.524Z"
     },
     "ChrispyBacon-dev/DockFlare": {
       "repository": "ChrispyBacon-dev/DockFlare",
@@ -6861,14 +6861,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-fujiapple852-trippy",
-      "content_hash": "11ae4e02fc4d340464caea422f2cbd35c0bd86671ab7763fccd07c4707e21421",
-      "verified_at": "2026-12-09T16:55:09.990Z",
+      "content_hash": "954683045a4176cafaa57b957515bdd7ac0e5af7b5286553f91c8fdac89928d3",
+      "verified_at": "2026-12-16T20:48:33.233Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T16:55:09.990Z"
+      "last_updated": "2026-12-16T20:48:33.233Z"
     },
     "BuilderIO/builder": {
       "repository": "BuilderIO/builder",
@@ -17601,14 +17601,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-obliteratus-deepseek-v4-1-flash-1017-obliterated",
-      "content_hash": "75b22616bf86529669c19615a1401e4d02e9ec771ca48aeeb0019f75d8279d51",
-      "verified_at": "2026-12-08T16:54:16.029Z",
+      "content_hash": "f899dbfaa40f44be00ec680e391de61bc1b2892abab29dcbf0b2d4180c28f9b8",
+      "verified_at": "2026-12-16T20:48:30.524Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T16:54:16.029Z"
+      "last_updated": "2026-12-16T20:48:30.524Z"
     },
     "burner22/numbat": {
       "repository": "burner22/numbat",
@@ -21261,14 +21261,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-datalevin-datalevin",
-      "content_hash": "1fe9879e1d62e85c8a469436a1a8ed7f25a14b060131430520982ae29d8b6d75",
-      "verified_at": "2026-12-12T12:34:33.414Z",
+      "content_hash": "ec961fe3f469790b4c4da0e31337a9f5e56dc1e309840c79a352e8340ddc3eb5",
+      "verified_at": "2026-12-16T20:48:46.185Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-12T12:34:33.414Z"
+      "last_updated": "2026-12-16T20:48:46.185Z"
     },
     "google/medgemma-2-26B-A4B-it": {
       "repository": "google/medgemma-2-26B-A4B-it",

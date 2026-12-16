@@ -19527,3 +19527,7 @@
 | `CYCLE-20261216-601T` | `2026-12-16T20:31:39.713Z` | `beautifulrem/tdl-next` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/beautifulrem-tdl-next-learnings.md` | Yes (`e9a8ba06...`) |
 | `CYCLE-20261216-66NF` | `2026-12-16T20:31:48.267Z` | `authzed/spicedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14477` | Yes (`520f37ef...`) |
 | `CYCLE-2026-12-16-PROJ-EVOLVE` | `2026-12-16T20:32:30.063Z` | `beautifulrem-tdl-next` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-8961C30A` [Domain D] | Yes (`d633d733...`) |
+| `CYCLE-20261216-RNZ4` | `2026-12-16T20:48:30.496Z` | `OBLITERATUS/DeepSeek-V4.1-Flash-1017-obliterated` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-obliteratus-deepseek-v4.1-flash-1017-obliterated-learnings.md` | Yes (`f899dbfa...`) |
+| `CYCLE-20261216-RQ2N` | `2026-12-16T20:48:33.215Z` | `fujiapple852/trippy` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14478` | Yes (`95468304...`) |
+| `CYCLE-20261216-RVP6` | `2026-12-16T20:48:40.506Z` | `nats-io/nats.go` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14479` | Yes (`dfce4c48...`) |
+| `CYCLE-20261216-S02E` | `2026-12-16T20:48:46.166Z` | `datalevin/datalevin` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14480` | Yes (`ec961fe3...`) |
