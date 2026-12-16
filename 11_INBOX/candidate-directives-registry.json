@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-16T06:26:20.911Z",
+  "last_updated": "2026-12-16T06:38:04.512Z",
   "directives": [
     {
       "id": "CD-001",
@@ -142955,11 +142955,11 @@
       "domain_letter": "I"
     },
     {
-      "id": "CD-951Q",
+      "id": "CD-DYBG",
       "directive_title": "stream_popover: Fix missing archive icon for archived channels.",
       "source_repo": "zulip-zulip-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-951Q-stream_popover-fix-missing-archive-icon-for-archived-channels.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-DYBG-stream_popover-fix-missing-archive-icon-for-archived-channels.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-16",
@@ -152775,15 +152775,15 @@
       "domain_letter": "K"
     },
     {
-      "id": "CD-KAW5",
-      "directive_title": "Static Native C-Runtime Dependency Isolation Invariant",
+      "id": "CD-DZLM",
+      "directive_title": "Immediate Deserialization Buffer Release Invariant",
       "source_repo": "zvec-ai-zvec-grep-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-KAW5-static-native-c-runtime-dependency-isolation-invariant.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-DZLM-immediate-deserialization-buffer-release-invariant.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-16",
-      "domain_letter": "K"
+      "domain_letter": "H"
     },
     {
       "id": "CD-KAW6",
@@ -152912,11 +152912,11 @@
       "staged_date": "2026-12-15"
     },
     {
-      "id": "CD-KAW4",
+      "id": "CD-DZLL",
       "directive_title": "Dual-Lock Location Arbitration & State Invalidation Invariant",
       "source_repo": "zvec-ai-zvec-grep-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-KAW4-dual-lock-location-arbitration-state-invalidation-invariant.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-DZLL-dual-lock-location-arbitration-state-invalidation-invariant.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-16",
@@ -155083,6 +155083,15 @@
       "source_repo": "abue-ammar-tinycast",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-CD9418-retry-a-release-only-after-github-fails-.md",
+      "staged_date": "2026-12-16"
+    },
+    {
+      "id": "CD-REV-8EC846",
+      "directive_title": "stream_popover: Fix missing archive icon for archived channels.",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zulip-zulip",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-8EC846-stream-popover-fix-missing-archive-icon-.md",
       "staged_date": "2026-12-16"
     }
   ]

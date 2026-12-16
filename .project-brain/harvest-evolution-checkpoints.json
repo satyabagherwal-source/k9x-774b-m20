@@ -1,14 +1,14 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-16T06:26:22.001Z",
+  "last_updated": "2026-12-16T06:38:05.601Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
-      "processed_at": "2026-12-16T04:42:18.346Z",
+      "processed_at": "2026-12-16T06:38:01.603Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
     "zvec-ai-zvec-grep-learnings.md": {
-      "processed_at": "2026-12-16T00:39:02.751Z",
+      "processed_at": "2026-12-16T06:38:03.358Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -1493,7 +1493,7 @@
       "staged_for_review": 0
     },
     "hf-lodestones-moss-image-sft-8-steps-dmd-learnings.md": {
-      "processed_at": "2026-12-08T04:08:01.345Z",
+      "processed_at": "2026-12-16T06:38:00.825Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -4928,7 +4928,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 11241,
+  "total_dossiers_evaluated": 11244,
   "total_canonical_promoted": 999,
-  "total_staged_for_review": 8395
+  "total_staged_for_review": 8396
 }

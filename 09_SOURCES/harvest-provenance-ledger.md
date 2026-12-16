@@ -19364,3 +19364,4 @@ Every entry in this ledger must capture:
 | `learn-huggingface-reflection-beam-1-0-501b-a23b` | `https://huggingface.co/reflection/Beam-1.0-501B-A23B` | `hf-reflect` | Multi-dimensional audit evidence | 2026-12-16T06:26:02.593Z |
 | `learn-github-lapce-lapce` | `https://github.com/lapce/lapce` | `0a4078d3` | Multi-dimensional audit evidence | 2026-12-16T06:26:04.277Z |
 | `learn-github-abue-ammar-tinycast` | `https://github.com/abue-ammar/tinycast` | `ec1dd17d` | Multi-dimensional audit evidence | 2026-12-16T06:26:09.550Z |
+| `learn-huggingface-lodestones-moss-image-sft-8-steps-dmd` | `https://huggingface.co/lodestones/MOSS-Image-SFT-8-steps-dmd` | `hf-lodesto` | Multi-dimensional audit evidence | 2026-12-16T06:37:49.386Z |

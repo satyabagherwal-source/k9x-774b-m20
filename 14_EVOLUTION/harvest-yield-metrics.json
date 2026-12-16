@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-16T06:26:09.559Z",
-  "total_cycles_completed": 18199,
-  "total_learnings_persisted": 18199,
+  "last_updated": "2026-12-16T06:37:49.392Z",
+  "total_cycles_completed": 18200,
+  "total_learnings_persisted": 18200,
   "total_rules_promoted": 15510,
   "history": [
-    {
-      "timestamp": "2026-12-15T12:00:01.131Z",
-      "repository": "tickernelz/opencode-mem",
-      "learningId": "learn-github-tickernelz-opencode-mem",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-15T12:24:33.660Z",
       "repository": "Xudong-Huang/may",
@@ -1403,6 +1396,13 @@
       "repository": "abue-ammar/tinycast",
       "learningId": "learn-github-abue-ammar-tinycast",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-16T06:37:49.392Z",
+      "repository": "lodestones/MOSS-Image-SFT-8-steps-dmd",
+      "learningId": "learn-huggingface-lodestones-moss-image-sft-8-steps-dmd",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]

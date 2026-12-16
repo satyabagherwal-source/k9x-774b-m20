@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-16T06:26:13.887Z",
-    "lastVerified": "2026-12-16T06:26:13.887Z",
+    "lastChecked": "2026-12-16T06:38:00.616Z",
+    "lastVerified": "2026-12-16T06:38:00.616Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -232,9 +232,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-16T05:44:43.656Z",
+    "lastChecked": "2026-12-16T06:38:00.608Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-16T05:44:43.656Z"
+    "lastVerified": "2026-12-16T06:38:00.608Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -422,9 +422,9 @@
   "tabbyml-tabby": {
     "name": "tabby",
     "officialUrl": "https://github.com/TabbyML/tabby",
-    "lastChecked": "2026-12-14T19:02:05.515Z",
+    "lastChecked": "2026-12-16T06:37:45.731Z",
     "revisionIdentifier": "21b29048",
-    "lastVerified": "2026-12-14T19:02:05.515Z"
+    "lastVerified": "2026-12-16T06:37:45.731Z"
   },
   "hf-cross-encoder-ms-marco-minilm-l6-v2": {
     "name": "cross-encoder/ms-marco-MiniLM-L6-v2",
@@ -1523,9 +1523,9 @@
   "lunasec-io-lunasec": {
     "name": "lunasec",
     "officialUrl": "https://github.com/lunasec-io/lunasec",
-    "lastChecked": "2026-12-16T00:38:52.701Z",
+    "lastChecked": "2026-12-16T06:37:55.605Z",
     "revisionIdentifier": "c6bb0762",
-    "lastVerified": "2026-12-16T00:38:52.701Z"
+    "lastVerified": "2026-12-16T06:37:55.605Z"
   },
   "seaql-sea-orm": {
     "name": "SeaQL/sea-orm",
@@ -4489,9 +4489,9 @@
   "cozodb-cozo": {
     "name": "cozo",
     "officialUrl": "https://github.com/cozodb/cozo",
-    "lastChecked": "2026-12-15T01:47:20.710Z",
+    "lastChecked": "2026-12-16T06:37:58.127Z",
     "revisionIdentifier": "481af058",
-    "lastVerified": "2026-12-15T01:47:20.710Z"
+    "lastVerified": "2026-12-16T06:37:58.127Z"
   },
   "webrtc-rs-webrtc": {
     "name": "webrtc-rs/webrtc",
@@ -5826,9 +5826,9 @@
   "pytest-dev-pytest-testinfra": {
     "name": "pytest-testinfra",
     "officialUrl": "https://github.com/pytest-dev/pytest-testinfra",
-    "lastChecked": "2026-12-15T04:04:17.788Z",
+    "lastChecked": "2026-12-16T06:37:53.188Z",
     "revisionIdentifier": "04cccc39",
-    "lastVerified": "2026-12-15T04:04:17.788Z"
+    "lastVerified": "2026-12-16T06:37:53.188Z"
   },
   "ydb-platform-ydb": {
     "name": "ydb-platform/ydb",
@@ -11917,5 +11917,29 @@
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-lodestones-moss-image-sft-8-steps-dmd": {
+    "name": "lodestones/MOSS-Image-SFT-8-steps-dmd",
+    "officialUrl": "https://huggingface.co/lodestones/MOSS-Image-SFT-8-steps-dmd",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-16T06:37:48.490Z",
+    "lastVerified": "2026-12-16T06:37:48.490Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-lodestones-moss-image-sft-8-steps-dmd",
+    "contentHash": "6cddb397a59132dbe4c69b473949082a841dc315c727000010cb4d9c45609799",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "daveebbelaar-bama": {
+    "name": "bama",
+    "officialUrl": "https://github.com/daveebbelaar/bama",
+    "lastChecked": "2026-12-16T06:37:50.750Z",
+    "revisionIdentifier": "22dc792e",
+    "lastVerified": "2026-12-16T06:37:50.750Z"
   }
 }

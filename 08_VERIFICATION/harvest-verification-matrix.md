@@ -19331,3 +19331,4 @@
 | `CYCLE-20261216-YJ16` | `2026-12-16T06:26:02.586Z` | `reflection/Beam-1.0-501B-A23B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-reflection-beam-1.0-501b-a23b-learnings.md` | Yes (`d9be0e62...`) |
 | `CYCLE-20261216-YKBY` | `2026-12-16T06:26:04.270Z` | `lapce/lapce` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14327` | Yes (`2ad307cd...`) |
 | `CYCLE-20261216-YOEG` | `2026-12-16T06:26:09.544Z` | `abue-ammar/tinycast` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14328` | Yes (`3a900479...`) |
+| `CYCLE-20261216-DOEB` | `2026-12-16T06:37:49.379Z` | `lodestones/MOSS-Image-SFT-8-steps-dmd` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-lodestones-moss-image-sft-8-steps-dmd-learnings.md` | Yes (`6cddb397...`) |

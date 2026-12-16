@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-16T06:26:21.673Z",
+  "last_updated": "2026-12-16T06:38:05.357Z",
   "total_verified_learnings": 9330,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
@@ -112071,9 +112071,9 @@
       "title": "Technical Construction Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "2b3df188c9f4cd443d331b35bf4c9c20b088115368c92e6e795c28a364dd6003",
+      "content_hash": "e076866c5c42941d6f06369a65968f0d1b203e254890a58578aa7f10fa88072e",
       "domain_letter": "H",
-      "persisted_at": "2026-12-16T00:39:04.642Z"
+      "persisted_at": "2026-12-16T06:38:04.808Z"
     },
     "agent_contract-agent-contract-zvec-ai-zvec-grep-learnings-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-zvec-ai-zvec-grep-learnings-autonomous-specialist-persona",
@@ -112083,9 +112083,9 @@
       "title": "Agent Contract: zvec-ai-zvec-grep-learnings Autonomous Specialist Persona",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "321c6ed817d2ca18f7a27fc3ceb6d3f2e10f08b32cde4d93dcdcef9688e733b4",
+      "content_hash": "3f020cabeb405ab839a4d37671f2418f45bbfc397ae4a2cbc3f66e9d47be768f",
       "domain_letter": "H",
-      "persisted_at": "2026-12-16T00:39:05.036Z"
+      "persisted_at": "2026-12-16T06:38:05.109Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings",
@@ -112095,9 +112095,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zvec-ai-zvec-grep-learnings",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "f36c2b42c29fc2b352d404c6bc970f454433da8483c3f0c9c2d868e39ce7679b",
+      "content_hash": "8ac014c1a4d03e7f1b8ce0be6ee08be9c485eb101ea60763f37eb7915c998ee4",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T00:39:05.357Z"
+      "persisted_at": "2026-12-16T06:38:05.357Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -112203,9 +112203,9 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "4991eb18258e4cf2a9169066fbac10cd03d709071e90a00bb2ba53e73d6de55d",
+      "content_hash": "afecee3fa4d63799f94cf4182bc80eacd0b5e697f1d8dd88df1d4fbae61da302",
       "domain_letter": "G",
-      "persisted_at": "2026-12-16T04:42:19.604Z"
+      "persisted_at": "2026-12-16T06:38:02.536Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings",
@@ -112215,9 +112215,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "08efa5804dec32381cfcc4204dd1b05ee800148b26931e7dc74511e85654be20",
+      "content_hash": "ec76ccad4e3c5fd5659d23279987e6faee8bec1f3e69ad2956d9c4cf6e583d7e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T04:42:20.300Z"
+      "persisted_at": "2026-12-16T06:38:03.110Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -294742,7 +294742,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/lodestones/MOSS-Image-SFT-8-steps-dmd",
       "source_version": "hf-lodestones-moss-image-sft-8-steps-dmd",
-      "content_hash": "b0152eea0b376857d93127e415c1cc9b560d0f3fdf02509beccebede6bfff6f9",
+      "content_hash": "6cddb397a59132dbe4c69b473949082a841dc315c727000010cb4d9c45609799",
       "dossier_path": "07_PROJECT_LEARNING/hf-lodestones-moss-image-sft-8-steps-dmd-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-lodestones-moss-image-sft-8-steps-dmd-learnings.md",
       "promoted_rules": [],
@@ -294751,7 +294751,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-08T04:07:42.816Z",
+      "verified_at": "2026-12-16T06:37:49.027Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -294768,9 +294768,9 @@
       "title": "Research & Knowledge Intelligence: lodestones/MOSS-Image-SFT-8-steps-dmd Core Invariants",
       "repository": "lodestones/MOSS-Image-SFT-8-steps-dmd",
       "source_version": "hf-lodestones-moss-image-sft-8-steps-dmd",
-      "content_hash": "387b0f47fcfeaee90e7d52d4bd2daaa2a5be586af76ca3bc8d6502143ac4060e",
+      "content_hash": "830542c838a86d2946639f1ab36add472d8d6e7db6ebeab825e630d7b858849f",
       "domain_letter": "D",
-      "persisted_at": "2026-12-08T04:07:43.626Z"
+      "persisted_at": "2026-12-16T06:37:49.750Z"
     },
     "rule-8991": {
       "learning_id": "rule-8991",
@@ -294856,9 +294856,9 @@
       "title": "Research & Knowledge Intelligence: hf-lodestones-moss-image-sft-8-steps-dmd-learnings Core Invariants",
       "repository": "hf-lodestones-moss-image-sft-8-steps-dmd-learnings",
       "source_version": "HEAD",
-      "content_hash": "e308a9127ab02e8eac60183570e8c30c0ab8b21ee855c1e451b9a48e8a0d0068",
+      "content_hash": "e0e8f9099f8e024c8e06e6f87c5b287b28922ac196f52e4932e83f870f4281d7",
       "domain_letter": "D",
-      "persisted_at": "2026-12-08T04:08:01.754Z"
+      "persisted_at": "2026-12-16T06:38:01.227Z"
     },
     "agent_contract-agent-contract-freenet-freenet-core-learnings-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-freenet-freenet-core-learnings-autonomous-specialist-persona",
@@ -465947,9 +465947,9 @@
       "title": "Skill: Operational & Integration Playbook for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "49bd9a8acf4269cb147f08bfb220ae4acaaa5035b45323b213dfc79c310cd47b",
+      "content_hash": "ae3de0a221041acb723acc191c84d2342704bd5559d0e33d2cb2543420169631",
       "domain_letter": "G",
-      "persisted_at": "2026-12-16T04:42:19.978Z"
+      "persisted_at": "2026-12-16T06:38:02.819Z"
     },
     "rule-13157": {
       "learning_id": "rule-13157",
@@ -492733,13 +492733,13 @@
       "item_id": "candidate_directive-stream_popover-fix-missing-archive-icon-for-archived-channels",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-951Q-stream_popover-fix-missing-archive-icon-for-archived-channels.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-DYBG-stream_popover-fix-missing-archive-icon-for-archived-channels.md",
       "title": "stream_popover: Fix missing archive icon for archived channels.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "37f3c50fb60b2f78010ba4e263b9cb440f6dc6277186f747afbc4f9b1134dee3",
+      "content_hash": "5fff39f991d77d725efeb25af2df39e8dfbbd78d2223aed73ce23f81d5c05380",
       "domain_letter": "G",
-      "persisted_at": "2026-12-16T04:42:19.215Z"
+      "persisted_at": "2026-12-16T06:38:02.236Z"
     },
     "candidate_directive-sidebar-show-closed-folder-icon-for-collapsed-schema-nodes": {
       "item_id": "candidate_directive-sidebar-show-closed-folder-icon-for-collapsed-schema-nodes",
@@ -506644,37 +506644,37 @@
       "item_id": "candidate_directive-dual-lock-location-arbitration-state-invalidation-invariant",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-KAW4-dual-lock-location-arbitration-state-invalidation-invariant.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-DZLL-dual-lock-location-arbitration-state-invalidation-invariant.md",
       "title": "Dual-Lock Location Arbitration & State Invalidation Invariant",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "4712e47e3cfb40c5facddc2e067236f5e78f077c35e52621b3b689703913c078",
+      "content_hash": "027e67cdeb3256a237cdd183f2bc02d585d1068c7e371591ae66c68547b0b5e1",
       "domain_letter": "G",
-      "persisted_at": "2026-12-16T00:39:03.462Z"
+      "persisted_at": "2026-12-16T06:38:03.899Z"
     },
     "candidate_directive-static-native-c-runtime-dependency-isolation-invariant": {
       "item_id": "candidate_directive-static-native-c-runtime-dependency-isolation-invariant",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-KAW5-static-native-c-runtime-dependency-isolation-invariant.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-DZLM-static-native-c-runtime-dependency-isolation-invariant.md",
       "title": "Static Native C-Runtime Dependency Isolation Invariant",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "533a459c99869e769f49316387bdbee740e1447ca39ebc5c87b0c89cf3b631fc",
+      "content_hash": "49a48263ae88cf493f8baebf79871b7dced9dce90dbee0373746fe660820e5db",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T00:39:03.873Z"
+      "persisted_at": "2026-12-16T06:38:04.214Z"
     },
     "candidate_directive-immediate-deserialization-buffer-release-invariant": {
       "item_id": "candidate_directive-immediate-deserialization-buffer-release-invariant",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-KAW6-immediate-deserialization-buffer-release-invariant.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-DZLM-immediate-deserialization-buffer-release-invariant.md",
       "title": "Immediate Deserialization Buffer Release Invariant",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "56abe1dc82a1af195339ec3c34c3e2607e0cb49b77f7b629691d51fda4478f65",
+      "content_hash": "d4abfcb5255a2d4301e816fe5448c1f0b46234d5d204cd73b9aeb3d6bfd30ce9",
       "domain_letter": "H",
-      "persisted_at": "2026-12-16T00:39:04.255Z"
+      "persisted_at": "2026-12-16T06:38:04.512Z"
     },
     "rule-14227": {
       "learning_id": "rule-14227",
