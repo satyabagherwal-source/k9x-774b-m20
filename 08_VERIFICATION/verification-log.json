@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261213-SPTL",
-    "timestamp": "2026-12-13T17:42:21.369Z",
-    "repository": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
-    "learningId": "learn-huggingface-sentence-transformers-paraphrase-multilingual-minilm-l12-v2",
-    "contentHash": "33df3638cf621da97b572f78f4320050fd9e60b81badf36fb3531460f60f6ddb",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261213-9680",
-    "timestamp": "2026-12-13T17:55:09.120Z",
-    "repository": "google/electra-base-discriminator",
-    "learningId": "learn-huggingface-google-electra-base-discriminator",
-    "contentHash": "da6b35faa7ef309037f870ce4a5893004bdaf16ff549e6736283af552053a5c8",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261213-9H9Y",
     "timestamp": "2026-12-13T17:55:23.446Z",
     "repository": "doobidoo/mcp-memory-service",
@@ -7490,6 +7460,36 @@
     "repository": "Planetable/Planet",
     "learningId": "learn-github-planetable-planet",
     "contentHash": "80d2b9bb20fa1545d9be3ca829cf370956ccd66545f2574f6cf21a1bfbeac573",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261216-L497",
+    "timestamp": "2026-12-16T00:11:41.899Z",
+    "repository": "oxc-project/oxc",
+    "learningId": "learn-github-oxc-project-oxc",
+    "contentHash": "56184339e1ddffdff6f406e0ee6b86ff8ec4541cfb92f1b9a2d6f0cb97fc7ec8",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261216-L4R9",
+    "timestamp": "2026-12-16T00:11:42.549Z",
+    "repository": "mswjs/msw",
+    "learningId": "learn-github-mswjs-msw",
+    "contentHash": "b936b18e1d678c31ad3b9a0cd9aa773354eaa745d7ae7e10449612f8237a47df",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

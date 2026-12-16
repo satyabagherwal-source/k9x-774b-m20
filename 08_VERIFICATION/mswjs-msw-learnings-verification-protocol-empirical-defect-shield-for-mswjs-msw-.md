@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-07T18:02:37.596Z",
+  "timestamp": "2026-12-16T00:11:52.050Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-mswjs-msw-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [mswjs-msw-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-07T18:02:37.596Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-16T00:11:52.050Z`  
 > **Learning ID**: `LEARN-EVO-mswjs-msw-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/mswjs-msw-learnings.md`  
 > **Source**: github ([https://github.com/mswjs/msw](https://github.com/mswjs/msw))  
-> **Source Version**: `77c08f3e`  
+> **Source Version**: `82d330fd`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-07T18:01:54.317Z  
+> **Timestamp**: 2026-12-16T00:11:40.831Z  
 > **Learning ID**: `learn-github-mswjs-msw`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/mswjs-msw-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/mswjs/msw](https://github.com/mswjs/msw))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-07T18:01:54.312Z  
+> **Harvest Timestamp**: 2026-12-16T00:11:40.825Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: The industry standard for API mocking in JavaScript.
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 18380 stars
+- **Stars / Engagement**: 18389 stars
 
 ---
 
@@ -421,6 +421,7 @@ export class ServiceWorkerSource extends NetworkSource<ServiceWorkerHttpNetworkF
     context?: NetworkFrameResolutionContext,
   ): Promise<ServiceWorkerRegistration> {
     this.#context = context
+    this.#channel.open()
     this.#channel.removeAllListeners()
     this.#frames.clear()
 
@@ -602,7 +603,7 @@ Please consider using a custom "serviceWorker.url" option to point to the actual
     })
 
     this.#keepAliveInterval = window.setInterval(() => {
-      this.#channel.postMessage('KEEPALIVE_REQUEST'
+      this.#channel.postMe
 ```
 
 ### Core Architecture Module: `src/browser/utils/deserialize-request.ts`
@@ -850,235 +851,504 @@ export function supportsReadableStreamTransfer() {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `e5a918bb` (2026-12-04)
-**Commit Message**: test: add server-first socket in handler regression test (#2844)
+### Incident Patch 1: `e43d5e00` (2026-12-14)
+**Commit Message**: fix(worker): resolve navigations initiated by nested clients (#2852)
 
-**File**: `test/regressions/2842-server-first-socket-in-handler.node.test.ts` (added, +82/-0)
+**File**: `src/mockServiceWorker.js` (modified, +8/-2)
 ```diff
-@@ -0,0 +1,82 @@
+@@ -437,10 +437,16 @@ async function resolveNavigationClient(event) {
+   // Such a referrer does not tell the client at the root URL from any other.
+   const isOriginReferrer = referrer === `${self.location.origin}/`
+ 
++  // A nested client (e.g. a page in an iframe) can only be
++  // the initiator if it has enabled mocking itself.
+   const referrerClients = isOriginReferrer
+     ? []
+-    : topLevelClients.filter((client) => {
+-        return getClientUrl(client) === referrer
++    : allClients.filter((client) => {
++        return (
++          (client.frameType === 'top-level' ||
++            activeClientIds.has(client.id)) &&
++          getClientUrl(client) === referrer
++        )
+       })
+ 
+   // The referrer cannot always be matched against the client
+```
+
+**File**: `test/msw-api/setup-worker/scenarios/iframe/iframe-nested-navigation.browser.test.ts` (added, +31/-0)
+```diff
+@@ -0,0 +1,31 @@
 +/**
-+ * @see https://github.com/mswjs/msw/issues/2842
++ * @see https://github.com/mswjs/msw/issues/2849
 + */
-+// @vitest-environment node
-+import net from 'node:net'
 +import { http, HttpResponse } from 'msw'
-+import { setupServer } from 'msw/node'
++import { onTestFinished } from 'vitest'
++import { defineTestNetwork, expect } from '../../../../setup/vitest-helpers'
 +
-+const server = setupServer()
-+
-+beforeAll(() => {
-+  server.listen()
-+})
-+
-+afterEach(() => {
-+  server.resetHandlers()
-+})
-+
-+afterAll(() => {
-+  server.close()
-+})
-+
-+async function createGreetingServer() {
-+  const greetingServer = net.createServer((socket) => {
-+    socket.end('220 ready\r\n')
-+  })
-+  const listening = Promise.withResolvers<void>()
-+  greetingServer.listen(0, '127.0.0.1', listening.resolve)
-+  await listening.promise
-+
-+  const address = greetingServer.address()
-+
-+  if (address === null || typeof address === 'string') {
-+    throw new Error('Failed to resolve the greeting server address')
-+  }
-+
-+  return {
-+    port: address.port,
-+    async [Symbol.asyncDispose]() {
-+      const closed = Promise.withResolvers<void>()
-+      greetingServer.close(() => {
-+        closed.resolve()
-+      })
-+      await closed.promise
-+    },
-+  }
-+}
-+
-+function readGreeting(port: number) {
-+  const greeting = Promise.withResolvers<string>()
-+  const socket = net.connect(port, '127.0.0.1')
-+
-+  socket.once('data', (data) => {
-+    greeting.resolve(data.toString())
-+    socket.destroy()
-+  })
-+  socket.once('error', greeting.reject)
-+
-+  return greeting.promise
-+}
-+
-+test('receives the server greeting on a socket opened outside of a request handler', async () => {
-+  await using greetingServer = await createGreetingServer()
-+
-+  await expect(readGreeting(greetingServer.port)).resolves.toBe('220 ready\r\n')
-+})
-+
-+test('receives the server greeting on a socket opened inside a request handler', async () => {
-+  await using greetingServer = await createGreetingServer()
-+
-+  server.use(
-+    http.get('http://localhost/greeting', async () => {
-+      return HttpResponse.text(await readGreeting(greetingServer.port))
++const test = defineTestNetwork({
++  handlers: [
++    http.get('/nested-frame', () => {
++      return HttpResponse.html('<h1>Mocked frame</h1>')
 +    }),
-+  )
++  ],
++})
 +
-+  const response = await fetch('http://localhost/greeting', {
-+    signal: AbortSignal.timeout(2000),
++test('intercepts iframe navigation initiated by a page inside an iframe', async () => {
++  expect(window.parent, 'runs the test page in an iframe').not.toBe(window)
++
++  const frame = document.createElement('iframe')
++  frame.setAttribute('src', '/nested-frame')
++  document.body.append(frame)
++  onTestFinished(() => {
++    frame.remove()
 +  })
 +
-+  await expect(response.text()).resolves.toBe('220 ready\r\n')
++  await expect
++    .poll(() => {
++      return frame.contentDocument?.querySelector('h1')?.textContent
++    })
++    .toBe('Mocked frame')
 +})
 ```
 
 ---
 
-### Incident Patch 2: `4c3d3265` (2026-12-04)
-**Commit Message**: fix: update dependencies (#2845)
+### Incident Patch 2: `8f24054b` (2026-12-14)
+**Commit Message**: fix(worker): subscribe to worker messages on enable (#2851)
 
-**File**: `package.json` (modified, +34/-34)
+**File**: `src/browser/sources/service-worker-source.ts` (modified, +1/-0)
 ```diff
-@@ -137,62 +137,62 @@
-   ],
-   "sideEffects": false,
-   "dependencies": {
--    "@inquirer/confirm": "^6.0.11",
-+    "@inquirer/confirm": "^6.4.1",
-     "@msw/url": "^0.1.3",
--    "@mswjs/interceptors": "^0.45.11",
--    "cookie": "^2.0.1",
-+    "@mswjs/interceptors": "^0.45.15",
-+    "cookie": "^2.0.2",
-     "headers-polyfill": "^5.0.1",
-     "is-node-process": "^1.2.0",
-     "outvariant": "^1.4.3",
--    "rettime": "^0.11.12",
--    "tough-cookie": "^6.0.2",
-+    "rettime": "^0.11.13",
-+    "tough-cookie": "^6.1.0",
-     "type-fest": "^5.5.0",
--    "until-async": "^3.0.2",
-+    "until-async": "^3.0.3",
-     "yargs": "^18.2.0"
-   },
-   "devDependencies": {
--    "@commitlint/cli": "^21.2.1",
--    "@commitlint/config-conventional": "^21.2.0",
-+    "@commitlint/cli": "^21.3.0",
-+    "@commitlint/config-conventional": "^21.3.0",
-     "@epic-web/test-server": "^0.1.6",
--    "@fastify/websocket": "^11.3.0",
-+    "@fastify/websocket": "^11.3.8",
-     "@graphql-typed-document-node/core": "^3.2.0",
-     "@ossjs/release": "^0.11.1",
--    "@playwright/test": "^1.59.1",
-+    "@playwright/test": "^1.65.2",
-     "@types/express": "^5.0.6",
-     "@types/json-bigint": "^1.0.4",
-     "@types/node": "~24.19.0",
--    "@types/serviceworker": "^0.0.202",
--    "@types/ws": "^8.18.1",
--    "@vitest/browser-playwright": "5.0.2",
--    "@web/dev-server": "^1.0.0",
--    "axios": "^1.15.0",
--    "commitizen": "^4.3.1",
-+    "@types/serviceworker": "^0.0.211",
-+    "@types/ws": "^8.18.2",
-+    "@vitest/browser-playwright": "5.1.2",
-+    "@web/dev-server": "^1.0.2",
-+    "axios": "^1.22.0",
-+    "commitizen": "^5.0.1",
-     "cross-env": "^10.1.0",
--    "cz-conventional-changelog": "3.3.0",
-+    "cz-conventional-changelog": "4.0.0",
-     "esbuild": "^0.28.0",
--    "express": "^5.2.1",
--    "fastify": "^5.8.5",
-+    "express": "^5.3.0",
-+    "fastify": "^5.12.8",
-     "fs-teardown": "^0.3.0",
--    "glob": "^13.0.6",
--    "graphql": "^17.0.2",
--    "graphql-ws": "^6.1.1",
--    "graphql-yoga": "^5.21.2",
--    "jsdom": "^30.1.1",
-+    "glob": "^15.0.0",
-+    "graphql": "^17.1.0",
-+    "graphql-ws": "^6.4.3",
-+    "graphql-yoga": "^6.1.1",
-+    "jsdom": "^31.0.1",
-     "json-bigint": "^1.0.0",
--    "knip": "^6.34.0",
--    "lint-staged": "^17.1.1",
-+    "knip": "^6.50.0",
-+    "lint-staged": "^17.6.3",
-     "msw": "workspace:^",
--    "oxlint": "^1.75.0",
-+    "oxlint": "^1.96.0",
-     "page-with": "^0.6.1",
--    "prettier": "^3.9.6",
--    "publint": "^0.3.22",
--    "rimraf": "^6.1.3",
-+    "prettier": "^3.10.2",
-+    "publint": "^0.3.25",
-+    "rimraf": "^6.1.4",
-     "simple-git-hooks": "^2.13.1",
--    "tsdown": "^0.23.0",
-+    "tsdown": "^0.23.8",
-     "typescript": "^7.0.2",
--    "vite": "^8.1.5",
--    "vitest": "^5.0.2",
--    "ws": "^8.21.3"
-+    "vite": "^8.4.1",
-+    "vitest": "^5.1.2",
-+    "ws": "^8.23.1"
-   },
-   "peerDependencies": {
-     "graphql": ">=16",
-```
-
-**File**: `test/modules/node/vitest.config.ts` (modified, +1/-1)
-```diff
-@@ -3,7 +3,7 @@ import { defineConfig } from 'vitest/config'
- export default defineConfig({
-   test: {
-     globals: true,
--    dir: __dirname,
-+    dir: import.meta.dirname,
-     environment: 'node',
-     testTimeout: 60_000,
-     hookTimeout: 60_000,
-```
-
-**File**: `vitest.config.ts` (modified, +1/-1)
-```diff
-@@ -5,7 +5,7 @@ import typescriptPackageJson from 'typescript/package.json' with { type: 'json'
- import { defineConfig, defaultExclude } from 'vitest/config'
- import { msw } from './lib/vite/index.js'
- import { mswExports, fromRoot } from './test/support/alias.js'
--import { browserCommands } from './test/setup/browser-commands'
-+import { browserCommands } from './test/setup/browser-commands.js'
+@@ -117,6 +117,7 @@ export class ServiceWorkerSource extends NetworkSource<ServiceWorkerHttpNetworkF
+     context?: NetworkFrameResolutionContext,
+   ): Promise<ServiceWorkerRegistration> {
+     this.#context = context
++    this.#channel.open()
+     this.#channel.removeAllListeners()
+     this.#frames.clear()
  
- const exclude = [
-   ...defaultExclude,
+```
+
+**File**: `src/browser/utils/worker-channel.ts` (modified, +13/-2)
+```diff
+@@ -145,7 +145,7 @@ export interface WorkerChannelOptions {
+ 
+ export class WorkerChannel extends Emitter<WorkerChannelEventMap> {
+   #getWorker: WorkerChannelOptions['getWorker']
+-  #controller: AbortController
++  #controller?: AbortController
+ 
+   constructor(options: WorkerChannelOptions) {
+     super()
+@@ -156,6 +156,17 @@ export class WorkerChannel extends Emitter<WorkerChannelEventMap> {
+     )
+ 
+     this.#getWorker = options.getWorker
++  }
++
++  /**
++   * Start listening to the messages from the Service Worker.
++   * Calling this on an already open channel does nothing.
++   */
++  public open(): void {
++    if (this.#controller != null) {
++      return
++    }
++
+     this.#controller = new AbortController()
+ 
+     navigator.serviceWorker.addEventListener(
+@@ -197,7 +208,7 @@ export class WorkerChannel extends Emitter<WorkerChannelEventMap> {
+    * and all emitter subscriptions. The channel is not usable afterwards.
+    */
+   public terminate(): void {
+-    this.#controller.abort()
++    this.#controller?.abort()
+     this.removeAllListeners()
+   }
+ }
+```
+
+**File**: `test/memory/2850-unused-source.browser.memory.test.ts` (added, +46/-0)
+```diff
+@@ -0,0 +1,46 @@
++/**
++ * @see https://github.com/mswjs/msw/issues/2850
++ */
++import { http, HttpResponse } from 'msw'
++import { commands } from 'vitest/browser'
++import { defineTestNetwork, expect } from '../setup/vitest'
++
++const WARMUP_REQUESTS = 50
++const TOTAL_REQUESTS = 200
++const EVENT_CONSTRUCTOR_NAME = 'MessageEvent'
++
++const test = defineTestNetwork({
++  handlers: [
++    http.get('/resource', () => {
++      return HttpResponse.json({ ok: true })
++    }),
++  ],
++})
++
++async function fireMockedRequests(count: number): Promise<void> {
++  for (let i = 0; i < count; i++) {
++    const response = await fetch('/resource')
++    await response.json()
++  }
++}
++
++test('does not retain worker messages after mocked requests settle', async () => {
++  // Warm-up so we don't count startup allocation.
++  await fireMockedRequests(WARMUP_REQUESTS)
++  const baselineEvents = await commands.countHeapObjects(EVENT_CONSTRUCTOR_NAME)
++
++  // The actual measurement burst.
++  await fireMockedRequests(TOTAL_REQUESTS)
++  const settledEvents = await commands.countHeapObjects(EVENT_CONSTRUCTOR_NAME)
++  const eventDelta = settledEvents - baselineEvents
++
++  console.log(
++    `\n${EVENT_CONSTRUCTOR_NAME} count after ${TOTAL_REQUESTS} mocked requests:\n` +
++      `  baseline: ${baselineEvents}\n` +
++      `  settled:  ${settledEvents}\n` +
++      `  delta:    ${eventDelta >= 0 ? '+' : ''}${eventDelta}\n`,
++  )
++
++  // Threshold: 5% of request count to allow for noise.
++  expect(eventDelta).toBeLessThan(TOTAL_REQUESTS * 0.05)
++})
+```
+
+**File**: `test/setup/browser-commands.ts` (modified, +9/-2)
+```diff
+@@ -83,13 +83,20 @@ function countConstructor(
+   const fieldCount = meta.node_fields.length
+   const typeFieldIndex = meta.node_fields.indexOf('type')
+   const nameFieldIndex = meta.node_fields.indexOf('name')
+-  const objectTypeIndex = meta.node_types[0].indexOf('object')
++  /**
++   * @note DOM objects (e.g. `MessageEvent`) are reported as "native" nodes
++   * since their JavaScript wrappers are merged with the native counterparts.
++   */
++  const countedTypeIndexes = [
++    meta.node_types[0].indexOf('object'),
++    meta.node_types[0].indexOf('native'),
++  ]
+   let count = 0
+ 
+   for (let nodeIndex = 0; nodeIndex < nodeCount; nodeIndex++) {
+     const base = nodeIndex * fieldCount
+ 
+-    if (snapshot.nodes[base + typeFieldIndex] !== objectTypeIndex) {
++    if (!countedTypeIndexes.includes(snapshot.nodes[base + typeFieldIndex])) {
+       continue
+     }
+ 
+```
+
+---
+
+### Incident Patch 3: `85be6075` (2026-12-07)
+**Commit Message**: fix(worker): improve navigation and `_blank` links handling (#2847)
+
+**File**: `src/mockServiceWorker.js` (modified, +88/-0)
+```diff
+@@ -154,6 +154,21 @@ addEventListener('message', function (event) {
+ })
+ 
+ addEventListener('fetch', function (event) {
++  // Bypass top-level navigations that no page has initiated (e.g. opening
++  // a new tab). Nothing ties such requests to any of the clients so they must
++  // never be resolved against the request handlers of an unrelated client.
++  if (
++    event.request.mode === 'navigate' &&
++    event.request.destination === 'document' &&
++    // Safari: "clientId" is empty on every navigation.
++    // Chrome: "clientId" is an empty string for navigations in a new tab.
++    // In an existing tab, it points to the document being navigated away from.
++    event.clientId === '' &&
++    event.request.referrer === ''
++  ) {
++    return
++  }
++
+   // Opening the DevTools triggers the "only-if-cached" request
+   // that cannot be handled by the worker. Bypass such requests.
+   if (
+@@ -362,6 +377,13 @@ async function handleRequest(event) {
+  * @returns {Promise<Client | undefined>}
+  */
+ async function resolveMainClient(event) {
++  // Navigations without a client (e.g. opening a link in a new tab, loading
++  // an iframe, or any navigation in Safari) have to be traced back to the client
++  // that has initiated them, never to the first available client.
++  if (event.request.mode === 'navigate' && event.clientId === '') {
++    return resolveNavigationClient(event)
++  }
++
+   const client = await self.clients.get(event.clientId)
+ 
+   if (activeClientIds.has(event.clientId)) {
+@@ -388,6 +410,72 @@ async function resolveMainClient(event) {
+     })
+ }
+ 
++/**
++ * Resolve the client that has initiated the given navigation.
++ * Returns the client only if it is the single possible initiator.
++ * @param {FetchEvent} event
++ * @returns {Promise<Client | undefined>}
++ */
++async function resolveNavigationClient(event) {
++  const referrer = event.request.referrer
++
++  // Navigations initiated by other origins have no client to resolve them.
++  if (referrer === '' || new URL(referrer).origin !== self.location.origin) {
++    return undefined
++  }
++
++  const allClients = await self.clients.matchAll({
++    type: 'window',
++    includeUncontrolled: true,
++  })
++
++  const topLevelClients = allClients.filter((client) => {
++    return client.frameType === 'top-level'
++  })
++
++  // The referrer policy can trim the referrer down to the origin.
++  // Such a referrer does not tell the client at the root URL from any other.
++  const isOriginReferrer = referrer === `${self.location.origin}/`
++
++  const referrerClients = isOriginReferrer
++    ? []
++    : topLevelClients.filter((client) => {
++        return getClientUrl(client) === referrer
++      })
++
++  // The referrer cannot always be matched against the client
++  // (e.g. the client has changed its URL via the History API).
++  // In that case, any of the clients could have initiated the navigation.
++  const initiatorClients =
++    referrerClients.length > 0 ? referrerClients : topLevelClients
++
++  // Never guess the initiator among multiple clients.
++  // Bypass the navigation instead.
++  if (initiatorClients.length !== 1) {
++    return undefined
++  }
++
++  const [initiatorClient] = initiatorClients
++
++  if (activeClientIds.has(initiatorClient.id)) {
++    return initiatorClient
++  }
++
++  return undefined
++}
++
++/**
++ * Get the client URL as it would be sent in the request referrer.
++ * @param {Client} client
++ * @returns {string}
++ */
++function getClientUrl(client) {
++  const url = new URL(client.url)
++  url.hash = ''
++
++  return url.href
++}
++
+ /**
+  * @param {FetchEvent} event
+  * @param {Client | undefined} client
+```
+
+**File**: `test/msw-api/setup-worker/scenarios/navigation-multiple-tabs.pw.test.ts` (added, +267/-0)
+```diff
+@@ -0,0 +1,267 @@
++/**
++ * @see https://github.com/mswjs/msw/issues/2846
++ */
++import { inlineModule, test, expect } from '../../../setup/playwright'
++
++declare namespace window {
++  export const msw: {
++    worker: import('msw/browser').SetupWorker
++  }
++}
++
++const example = inlineModule(async ({ http, HttpResponse, setupWorker }) => {
++  const worker = setupWorker(
++    http.get('*/resource', () => {
++      return HttpResponse.json({ mocked: true })
++    }),
++  )
++  await worker.start()
++  Object.assign(window, { msw: { worker } })
++})
++
++test('navigates in a new tab while another tab is unresponsive', async ({
++  loadExample,
++  page,
++  context,
++}) => {
++  const { compilation } = await loadExample(example)
++  await page.waitForFunction(() => window.msw != null)
++
++  await page.evaluate(() => {
++    setTimeout(() => {
++      const blockedUntil = Date.now() + 60_000
++
++      while (Date.now() < blockedUntil) {
++        continue
++      }
++    }, 0)
++  })
++
++  const secondPage = await context.newPage()
++  const response = await secondPage.goto(compilation.previewUrl, {
++    timeout: 5_000,
++  })
++
++  expect(response?.status()).toBe(200)
++})
++
++test('navigates in a tab opened from a link while another tab is unresponsive', async ({
++  loadExample,
++  page,
++  context,
++}) => {
++  const { compilation } = await loadExample(example)
++  await page.waitForFunction(() => window.msw != null)
++  const secondPage = await context.newPage()
++  await secondPage.goto(new URL('?tab=second', compilation.previewUrl).href)
++  await secondPage.waitForFunction(() => window.msw != null)
++
++  await secondPage.evaluate(() => {
++    setTimeout(() => {
++      const blockedUntil = Date.now() + 60_000
++
++      while (Date.now() < blockedUntil) {
++        continue
++      }
++    }, 0)
++  })
++
++  await page.evaluate((url) => {
++    const link = document.createElement('a')
++    link.setAttribute('href', url)
++    link.setAttribute('target', '_blank')
++    link.textContent = 'Open in a new tab'
++    document.body.append(link)
++  }, compilation.previewUrl)
++
++  const openedPagePromise = context.waitForEvent('page')
++  await page.getByRole('link', { name: 'Open in a new tab' }).click()
++  const openedPage = await openedPagePromise
++
++  await expect(openedPage).toHaveURL(compilation.previewUrl)
++})
++
++test('navigates in a tab opened from a link while another tab at the same url is unresponsive', async ({
++  loadExample,
++  page,
++  context,
++}) => {
++  const { compilation } = await loadExample(example)
++  await page.waitForFunction(() => window.msw != null)
++  const secondPage = await context.newPage()
++  await secondPage.goto(compilation.previewUrl)
++  await secondPage.waitForFunction(() => window.msw != null)
++
++  await secondPage.evaluate(() => {
++    setTimeout(() => {
++      const blockedUntil = Date.now() + 60_000
++
++      while (Date.now() < blockedUntil) {
++        continue
++      }
++    }, 0)
++  })
++
++  await page.evaluate((url) => {
++    const link = document.createElement('a')
++    link.setAttribute('href', url)
++    link.setAttribute('target', '_blank')
++    link.textContent = 'Open in a new tab'
++    document.body.append(link)
++  }, compilation.previewUrl)
++
++  const openedPagePromise = context.waitForEvent('page')
++  await page.getByRole('link', { name: 'Open in a new tab' }).click()
++  const openedPage = await openedPagePromise
++
++  await expect(openedPage).toHaveURL(compilation.previewUrl)
++})
++
++test('navigates in a tab opened from a page without mocking while another tab is unresponsive', async ({
++  loadExample,
++  page,
++  context,
++}) => {
++  const { compilation } = await loadExample(example, {
++    beforeNavigation(compilation) {
++      compilation.use((router) => {
++        router.get('/plain', (req, res) => {
++          res
++            .set('content-type', 'text/html')
++            .end(`<a href="./" target="_blank">Open in a new tab</a>`)
++        })
++      })
++    },
++  })
++  await page.waitForFunction(() => window.msw != null)
++  const secondPage = await context.newPage()
++  await secondPage.goto(new URL('./plain', compilation.previewUrl).href)
++
++  await page.evaluate(() => {
++    setTimeout(() => {
++      const blockedUntil = Date.now() + 60_000
++
++      while (Date.now() < blockedUntil) {
++        continue
++      }
++    }, 0)
++  })
++
++  const openedPagePromise = context.waitForEvent('page')
++  await secondPage.getByRole('link', { name: 'Open in a new tab' }).click()
++  const openedPage = await openedPagePromise
++
++  await expect(openedPage).toHaveURL(compilation.previewUrl)
++})
++
++test('loads an iframe while another tab is unresponsive', async ({
++  loadExample,
++  page,
++  context,
++}) => {
++  const { compilation } = await loadExample(example, {
++    beforeNavigation(compilation) {
++      compilation.use((router) => {
++        router.get('/frame', (req, res) => {
++          res.set('content-type', 'text/html').end(`<h1>Frame content</h1>`)
++        })
++      })
++    },
++  })
++  await page.waitForFunction(() =
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #2852** (2026-12-14): fix(worker): resolve navigations initiated by nested clients (@kettanaito)
+- **PR #2851** (2026-12-14): fix(worker): subscribe to worker messages on enable (@kettanaito)
+- **PR #2847** (2026-12-07): fix(worker): improve navigation and `_blank` links handling (@kettanaito)
 - **PR #2845** (2026-12-04): fix: update dependencies (@kettanaito)
 - **PR #2844** (2026-12-04): test: add server-first socket in handler regression test (@kettanaito)
 - **PR #2841** (2026-11-25): fix: reset generators on `.resetHandlers()` (@kettanaito)
-- **PR #2840** (2026-11-17): fix: upddate `@msw/url` to 0.1.3 (@kettanaito)
-- **PR #2838** (2026-11-14): fix: preserve optional path parameters and pipes in handler paths (@kettanaito)
-- **PR #2837** (2026-11-14): docs: update contributing guidelines after 3.0 (@kettanaito)
 
 ---
 
@@ -1098,84 +1368,39 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. test: add server-first socket in handler regression test
+## X. worker): resolve navigations initiated by nested clients
 
 **RULE**:
-When implementing operations in `test/regressions/2842-server-first-socket-in-handler.node.test.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in mswjs/msw. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/mockServiceWorker.js`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in mswjs/msw. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `e5a918bb`: test: add server-first socket in handler regression test. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e43d5e00`: worker): resolve navigations initiated by nested clients. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `test/regressions/2842-server-first-socket-in-handler.node.test.ts`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/mockServiceWorker.js`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-/**
- * @see https://github.com/mswjs/msw/issues/2842
- */
-// @vitest-environment node
-import net from 'node:net'
-import { http, HttpResponse } from 'msw'
-import { setupServer } from 'msw/node'
-
-const server = setupServer()
-
-beforeAll(() => {
-  server.listen()
-})
-
-afterEach(() => {
-  server.resetHandlers()
-})
-
-afterAll(() => {
-  server.close()
-})
-
-async function createGreetingServer() {
-  const greetingServer = net.createServer((socket) => {
-    socket.end('220 ready\r\n')
-  })
-  const listening = Promise.withResolvers<void>()
-  greetingServer.listen(0, '127.0.0.1', listening.resolve)
-  await listening.promise
-
-  const address = greetingServer.address()
-
-  if (address === null || typeof address === 'string') {
-    throw new Error('Failed to resolve the greeting server address')
-  }
-
-  return {
-    port: address.port,
-    async [Symbol.asyncDispose]() {
-      const closed = Promise.withResolvers<void>()
-      greetingServer.close(() => {
-        closed.resolve()
-      })
-      await closed.promise
-    },
-  }
-}
-
-function readGreeting(port: number) {
-  const greeting = Promise.withResolvers<string>()
-  const socket = net.connect(port, '127.0.0.1')
-
-  socket.once('data', (data) => {
-    
+  // A nested client (e.g. a page in an iframe) can only be
+  // the initiator if it has enabled mocking itself.
+    : allClients.filter((client) => {
+        return (
+          (client.frameType === 'top-level' ||
+            activeClientIds.has(client.id)) &&
+          getClientUrl(client) === referrer
+        )
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+    : topLevelClients.filter((client) => {
+        return getClientUrl(client) === referrer
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `e5a918bb` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e43d5e00` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

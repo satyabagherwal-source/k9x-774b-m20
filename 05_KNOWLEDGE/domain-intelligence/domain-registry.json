@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-16T00:00:16.056Z",
+  "last_updated": "2026-12-16T00:11:54.272Z",
   "total_records": 4149,
   "domains": {
     "A": {
@@ -9919,8 +9919,8 @@
       "title": "Technical Construction Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zvec-ai-zvec-grep-learnings-technical-construction-intelligence-zvec-ai-zvec-gre.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "f66b440a88f042fee89cdfecb11427b3e0dc101683c40d82b6102bf0cea52517",
-      "created_at": "2026-12-15T23:35:51.204Z"
+      "content_hash": "df4f6264793e3c1b7328ac7bcdc7b5dcfa270b9a37f1350c8a0cebd5bca5ab0a",
+      "created_at": "2026-12-16T00:11:54.272Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -25830,8 +25830,8 @@
       "title": "Technical Construction Intelligence: oxc-project/oxc Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-oxc-project-oxc-technical-construction-intelligence-oxc-project-oxc-core-invaria.md",
       "repository": "oxc-project/oxc",
-      "content_hash": "ad0b7c98e1e7e11f513d43edcda29480e2eb2ac1a333d2dd9444b6dff72c4f6f",
-      "created_at": "2026-12-14T09:47:01.469Z"
+      "content_hash": "7b35dccc5122521134462ef941e0849ddcd16bd94e79afc43b0fd35298bc1092",
+      "created_at": "2026-12-16T00:11:42.559Z"
     },
     "domain_intelligence-technical-construction-intelligence-oxc-project-oxc-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-oxc-project-oxc-learnings-core-invariants",
@@ -25839,8 +25839,8 @@
       "title": "Technical Construction Intelligence: oxc-project-oxc-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-oxc-project-oxc-learnings-technical-construction-intelligence-oxc-project-oxc-le.md",
       "repository": "oxc-project-oxc-learnings",
-      "content_hash": "df487685ac53d882ed5f2a8e695fd5bd5fdb6f407c0138fe034124b56893875f",
-      "created_at": "2026-12-14T09:47:16.706Z"
+      "content_hash": "7535f8ed59bebca028e90fcf0775e2c9dc9d137597e6867c7cc32256f60e1ca6",
+      "created_at": "2026-12-16T00:11:50.133Z"
     },
     "domain_intelligence-technical-construction-intelligence-astral-sh-ruff-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-astral-sh-ruff-core-invariants",
@@ -39027,8 +39027,8 @@
       "title": "Architecture Intelligence: mswjs/msw Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-mswjs-msw-architecture-intelligence-mswjs-msw-core-invariants.md",
       "repository": "mswjs/msw",
-      "content_hash": "31aa6eea8fec6ee7cd4dda5b9649106c37238560cabc0964432f744108adf7c4",
-      "created_at": "2026-12-07T18:01:56.479Z"
+      "content_hash": "20de669e9b89299a222a967ea4a7942e38d2781bb68ca178a73b5a083b97360e",
+      "created_at": "2026-12-16T00:11:43.284Z"
     },
     "DOM-H-0664FD36": {
       "record_id": "DOM-H-0664FD36",
@@ -39070,8 +39070,8 @@
       "title": "Architecture Intelligence: mswjs-msw-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-mswjs-msw-learnings-architecture-intelligence-mswjs-msw-learnings-core-invariant.md",
       "repository": "mswjs-msw-learnings",
-      "content_hash": "631b99bb2d150f39501ef2fec2e71ae44130bcaf28a3e2e14751e6cdcb8d9bfc",
-      "created_at": "2026-12-07T18:02:38.015Z"
+      "content_hash": "1b624ecaccf426f79ae5fba2ccf89e962f21fd2745320425de279fdab890f760",
+      "created_at": "2026-12-16T00:11:52.493Z"
     },
     "domain_intelligence-research-knowledge-intelligence-biomejs-biome-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-biomejs-biome-core-invariants",

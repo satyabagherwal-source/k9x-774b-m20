@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-16T00:00:05.399Z",
-  "total_cycles_completed": 18113,
-  "total_learnings_persisted": 18113,
-  "total_rules_promoted": 15435,
+  "last_updated": "2026-12-16T00:11:42.561Z",
+  "total_cycles_completed": 18115,
+  "total_learnings_persisted": 18115,
+  "total_rules_promoted": 15437,
   "history": [
-    {
-      "timestamp": "2026-12-15T00:21:48.167Z",
-      "repository": "MaterializeInc/materialize",
-      "learningId": "learn-github-materializeinc-materialize",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-15T00:36:37.034Z",
-      "repository": "ratatui/ratatui",
-      "learningId": "learn-github-ratatui-ratatui",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-15T00:36:44.236Z",
       "repository": "aws/aws-cdk",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-16T00:00:05.399Z",
       "repository": "Planetable/Planet",
       "learningId": "learn-github-planetable-planet",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-16T00:11:41.912Z",
+      "repository": "oxc-project/oxc",
+      "learningId": "learn-github-oxc-project-oxc",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-16T00:11:42.561Z",
+      "repository": "mswjs/msw",
+      "learningId": "learn-github-mswjs-msw",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-16T00:00:15.745Z",
+  "last_updated": "2026-12-16T00:11:54.002Z",
   "directives": [
     {
       "id": "CD-001",
@@ -152775,25 +152775,25 @@
       "domain_letter": "K"
     },
     {
-      "id": "CD-B04G",
+      "id": "CD-LD65",
       "directive_title": "Static Native C-Runtime Dependency Isolation Invariant",
       "source_repo": "zvec-ai-zvec-grep-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-B04G-static-native-c-runtime-dependency-isolation-invariant.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-LD65-static-native-c-runtime-dependency-isolation-invariant.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
-      "date_staged": "2026-12-15",
+      "date_staged": "2026-12-16",
       "domain_letter": "K"
     },
     {
-      "id": "CD-B04H",
+      "id": "CD-LD66",
       "directive_title": "Immediate Deserialization Buffer Release Invariant",
       "source_repo": "zvec-ai-zvec-grep-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-B04H-immediate-deserialization-buffer-release-invariant.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-LD66-immediate-deserialization-buffer-release-invariant.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
-      "date_staged": "2026-12-15",
+      "date_staged": "2026-12-16",
       "domain_letter": "H"
     },
     {
@@ -152912,14 +152912,14 @@
       "staged_date": "2026-12-15"
     },
     {
-      "id": "CD-B04F",
+      "id": "CD-LD5T",
       "directive_title": "Dual-Lock Location Arbitration & State Invalidation Invariant",
       "source_repo": "zvec-ai-zvec-grep-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-B04F-dual-lock-location-arbitration-state-invalidation-invariant.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-LD5T-dual-lock-location-arbitration-state-invalidation-invariant.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
-      "date_staged": "2026-12-15",
+      "date_staged": "2026-12-16",
       "domain_letter": "G"
     },
     {
@@ -153539,6 +153539,50 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-E415F3-deps-pin-vendor-jian-8430e18-for-large-d.md",
       "staged_date": "2026-12-16"
+    },
+    {
+      "id": "CD-L4J5",
+      "directive_title": "accept a RegExp from another realm",
+      "source_repo": "oxc-project/oxc",
+      "source_commit": "c36aac26",
+      "staged_file": "11_INBOX/candidate-directives/CD-L4J5-accept-a-regexp-from-another-realm.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-16",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-L519",
+      "directive_title": "resolve navigations initiated by nested clients",
+      "source_repo": "mswjs/msw",
+      "source_commit": "82d330fd",
+      "staged_file": "11_INBOX/candidate-directives/CD-L519-resolve-navigations-initiated-by-nested-clients.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-16",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-LAE5",
+      "directive_title": "napi): accept a RegExp from another realm",
+      "source_repo": "oxc-project-oxc-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-LAE5-napi-accept-a-regexp-from-another-realm.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-16",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-LC7U",
+      "directive_title": "worker): resolve navigations initiated by nested clients",
+      "source_repo": "mswjs-msw-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-LC7U-worker-resolve-navigations-initiated-by-nested-clients.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-16",
+      "domain_letter": "G"
     }
   ]
 }

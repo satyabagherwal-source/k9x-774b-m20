@@ -1117909,3 +1117909,177 @@ private final class PipeEOFTracker: @unchecked Sendable {
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `9fb630f0` are properly handled with clean fallback behavior.
+
+
+---
+
+## 14259. accept a RegExp from another realm (Harvested from oxc-project/oxc)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "accept a RegExp from another realm",
+  "source": "oxc-project/oxc",
+  "source_url": "https://github.com/oxc-project/oxc",
+  "source_version": "c36aac26",
+  "license": "MIT",
+  "extracted_at": "2026-12-16T00:11:41.029Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-oxc-project-oxc",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [oxc-project/oxc](https://github.com/oxc-project/oxc) (Revision: `c36aac26`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `crates/oxc_napi/src/js_reg_exp.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in oxc-project/oxc. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `135d95ba`: napi): accept a RegExp from another realm. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/oxc_napi/src/js_reg_exp.rs`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+use std::ptr;
+
+        let Some(source) = reg_exp_source(Env::from(env), &object)? else {
+        };
+            source,
+/// Reads `object`'s pattern through the `RegExp.prototype.source` getter, or returns `None` if
+/// `object` isn't a regular expression.
+///
+/// `instanceof RegExp` isn't enough: each `node:vm` context (used by Vitest's `vmThreads` and
+/// `vmForks` pools) has its own `RegExp` and `RegExp.prototype`, so a regular expression from
+/// another context fails it, while an object that merely inherits from `RegExp.prototype` passes.
+/// Node-API has `napi_is_array`, `napi_is_date` and similar checks, but no `napi_is_regexp`.
+///
+/// The `source` getter is the spec's brand check instead: it throws a `TypeError` for any object
+/// without a regular expression's internal slots, whichever realm created it.
+fn reg_exp_source(env: Env, object: &Object) -> napi::Result<Option<String>> {
+    let raw_env = env.raw();
+    let global = env.get_global()?;
+    let constructor = global.get_named_property::<Function<Unknown, ()>>("RegExp")?;
+    let prototype = constructor.get_named_property::<Object>("prototype")?;
+    // `RegExp.prototype` is the one non-regexp the getter accepts: i
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+        let env = Env::from(env);
+        let global = env.get_global()?;
+        let constructor = global.get_named_property::<Function<Unknown, ()>>("RegExp")?;
+
+        if !object.instanceof(constructor)? {
+        }
+            source: object.get_named_property::<String>("source")?,
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `135d95ba` are properly handled with clean fallback behavior.
+
+
+---
+
+## 14260. resolve navigations initiated by nested clients (Harvested from mswjs/msw)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "resolve navigations initiated by nested clients",
+  "source": "mswjs/msw",
+  "source_url": "https://github.com/mswjs/msw",
+  "source_version": "82d330fd",
+  "license": "MIT",
+  "extracted_at": "2026-12-16T00:11:41.688Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-mswjs-msw",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [mswjs/msw](https://github.com/mswjs/msw) (Revision: `82d330fd`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `src/mockServiceWorker.js`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in mswjs/msw. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `e43d5e00`: worker): resolve navigations initiated by nested clients. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/mockServiceWorker.js`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```typescript
+// Verified production-grade fix pattern:
+  // A nested client (e.g. a page in an iframe) can only be
+  // the initiator if it has enabled mocking itself.
+    : allClients.filter((client) => {
+        return (
+          (client.frameType === 'top-level' ||
+            activeClientIds.has(client.id)) &&
+          getClientUrl(client) === referrer
+        )
+```
+
+**NEGATIVE CONSTRAINT**:
+```typescript
+// Induced defect failure mode:
+    : topLevelClients.filter((client) => {
+        return getClientUrl(client) === referrer
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `e43d5e00` are properly handled with clean fallback behavior.

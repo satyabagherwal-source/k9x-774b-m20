@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-16T00:00:05.404Z",
+  "last_updated": "2026-12-16T00:11:42.565Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -11631,14 +11631,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-oxc-project-oxc",
-      "content_hash": "de0efa1cd7ffe6959c00ccb41156c90bef9465826ea7a2b0dfed75464e945c87",
-      "verified_at": "2026-12-14T09:47:00.611Z",
+      "content_hash": "56184339e1ddffdff6f406e0ee6b86ff8ec4541cfb92f1b9a2d6f0cb97fc7ec8",
+      "verified_at": "2026-12-16T00:11:41.914Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-14T09:47:00.611Z"
+      "last_updated": "2026-12-16T00:11:41.914Z"
     },
     "pointfreeco/swift-composable-architecture": {
       "repository": "pointfreeco/swift-composable-architecture",
@@ -15276,14 +15276,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-mswjs-msw",
-      "content_hash": "bc75150529a74293eda580f874e5e5c89e9e27b6c73c34f4c55227ccbd784b96",
-      "verified_at": "2026-12-07T18:01:55.887Z",
+      "content_hash": "b936b18e1d678c31ad3b9a0cd9aa773354eaa745d7ae7e10449612f8237a47df",
+      "verified_at": "2026-12-16T00:11:42.564Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-07T18:01:55.887Z"
+      "last_updated": "2026-12-16T00:11:42.564Z"
     },
     "signerlabs/Klee": {
       "repository": "signerlabs/Klee",
