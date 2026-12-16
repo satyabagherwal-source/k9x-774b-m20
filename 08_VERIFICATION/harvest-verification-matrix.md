@@ -19346,3 +19346,7 @@
 | `CYCLE-20261216-3L67` | `2026-12-16T07:25:57.871Z` | `max-sixty/worktrunk` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14335` | Yes (`384f5467...`) |
 | `CYCLE-20261216-3PQL` | `2026-12-16T07:26:03.789Z` | `GeoPortApp/geoport-desktop` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14336` | Yes (`5dd711a4...`) |
 | `CYCLE-20261216-3W45` | `2026-12-16T07:26:12.053Z` | `cilium/cilium` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14337` | Yes (`5ebb0f28...`) |
+| `CYCLE-20261216-L35N` | `2026-12-16T07:39:34.331Z` | `RecursiveSI/flint` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-recursivesi-flint-learnings.md` | Yes (`bc9a3756...`) |
+| `CYCLE-20261216-L9AX` | `2026-12-16T07:39:42.297Z` | `erkamyaman/unslop-anything` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14338` | Yes (`cfb7a2e4...`) |
+| `CYCLE-20261216-LC8U` | `2026-12-16T07:39:46.110Z` | `argoproj/argo-workflows` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14339` | Yes (`42818343...`) |
+| `CYCLE-20261216-LGAX` | `2026-12-16T07:39:51.369Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14340` | Yes (`776731f0...`) |

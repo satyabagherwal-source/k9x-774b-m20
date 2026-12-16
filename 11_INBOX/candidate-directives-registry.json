@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-16T07:26:23.154Z",
+  "last_updated": "2026-12-16T07:40:07.222Z",
   "directives": [
     {
       "id": "CD-001",
@@ -155283,6 +155283,61 @@
       "staged_file": "11_INBOX/candidate-directives/CD-44OH-docs-update-loopback-tunnel-setup-guide-v5-2-details-skip-ci.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records; LOCAL_MACHINE_PATH_DETECTED: Contains local workstation or hardcoded developer path",
+      "date_staged": "2026-12-16",
+      "domain_letter": "I"
+    },
+    {
+      "id": "CD-L9P0",
+      "directive_title": "read a wrapped @apply",
+      "source_repo": "erkamyaman/unslop-anything",
+      "source_commit": "7187fca7",
+      "staged_file": "11_INBOX/candidate-directives/CD-L9P0-read-a-wrapped-apply.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-16",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-LCMP",
+      "directive_title": "update react-markdown to v10 to render Markdown tables",
+      "source_repo": "argoproj/argo-workflows",
+      "source_commit": "2de515af",
+      "staged_file": "11_INBOX/candidate-directives/CD-LCMP-update-react-markdown-to-v10-to-render-markdown-tables.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-16",
+      "domain_letter": "I"
+    },
+    {
+      "id": "CD-LGOK",
+      "directive_title": "Draft NUC 213 C# List Method Aliases",
+      "source_repo": "NucleoidAI/Nucleoid",
+      "source_commit": "6b042f45",
+      "staged_file": "11_INBOX/candidate-directives/CD-LGOK-draft-nuc-213-c-list-method-aliases.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-16",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-LLAL",
+      "directive_title": "detect): read a wrapped @apply",
+      "source_repo": "erkamyaman-unslop-anything-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-LLAL-detect-read-a-wrapped-apply.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-16",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-LSJ9",
+      "directive_title": "ui): update react-markdown to v10 to render Markdown tables",
+      "source_repo": "argoproj-argo-workflows-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-LSJ9-ui-update-react-markdown-to-v10-to-render-markdown-tables.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-16",
       "domain_letter": "I"
     }

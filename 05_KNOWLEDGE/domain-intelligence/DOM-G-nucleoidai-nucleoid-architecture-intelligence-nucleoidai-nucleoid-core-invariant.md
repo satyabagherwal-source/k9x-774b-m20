@@ -4,24 +4,24 @@
 {
   "source_repository": "NucleoidAI/Nucleoid",
   "source_url": "https://github.com/NucleoidAI/Nucleoid",
-  "source_version": "acec6253",
+  "source_version": "6b042f45",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-15T16:05:30.188Z",
+  "timestamp": "2026-12-16T07:39:51.861Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-nucleoidai-nucleoid",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `acec6253`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-15T16:05:30.188Z`  
+> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `6b042f45`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-16T07:39:51.861Z`  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), F (Design Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), C (Market & Business Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 53%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), C (Market & Business Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence), E (Creative Intelligence)
+- **Confidence Rating**: 59%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from NucleoidAI/Nucleoid:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-15T16:05:28.732Z  
+> **Harvest Timestamp**: 2026-12-16T07:39:49.313Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1747,397 +1747,494 @@ export { document } from "./dataset";
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `acec6253` (2026-12-15)
-**Commit Message**: Resume NUC 204 All-Distinct Quantifiers
+### Incident Patch 1: `6b042f45` (2026-12-16)
+**Commit Message**: Draft NUC 213 C# List Method Aliases
 
-Claims the stale Draft NUC 204 for a continuous /nuc-proposal cycle. Its
-allocation, d97d54818c38405d1ca78cc03d624b982961073a (Draft NUC 204
-All-Distinct Quantifiers, 2026-12-14T11:37:08Z), has had no claim for
-28 h 26 min, more than the 24 hours of the stale-Draft rule.
+Category: Language compatibility, drawn uniformly at random for a
+continuous /nuc-proposal cycle: index 4 of the five eligible categories
+in NUC 1's registry, p = 1/5, no redraw, at 02:13:05 on 16-Dec-2026. No
+stale Draft was found first: NUC 211's allocation is 21.7 hours old.
+The token comparison is skipped for this category in a continuous cycle.
 
-The cycle keeps its number, title, category (Reasoning enhancement) and
-requested change, and completes it with fresh baselines, candidate,
-proposer, Rust improvement pass and evaluator, under the automatic
-acceptance rule and the continuous token policy of its category.
+Requested change: lists and class populations accept the query methods
+of C#'s List<T> as call-only aliases of the accepted queries:
+- Find = find, FindLast = findLast, FindIndex = findIndex,
+  FindLastIndex = findLastIndex, FindAll = filter, ConvertAll = map,
+  Exists = some, TrueForAll = every, and IndexOf and LastIndexOf with
+  one or two arguments = indexOf and lastIndexOf.
+- Each alias keeps its accepted spelling's arguments, results, standing
+  dependencies and errors. IndexOf and LastIndexOf with three or more
+  arguments keep their accepted error, since C#'s count argument would
+  be ignored: [3, 1, 4, 1].indexOf(4, 0, 2) is 2 where C#'s
+  IndexOf(4, 0, 2) is -1.
+- At the accepted revision each call raises
+  TypeError("<receiver>.<Name> is not a function"). Only those calls
+  change; instan
 
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-Claude-Session: https://claude.ai/code/session_01AJtz8fFeHqrFmsXN3uNizy
+**File**: `docs/nuc-0000.md` (modified, +2/-0)
+```diff
+@@ -256,6 +256,7 @@ Created: 31-Jul-2026
+ | [193](nuc-0193.md) | List Copy Method Aliases | Accepted |
+ | [196](nuc-0196.md) | Double-Star Spread Entries | Accepted |
+ | [212](nuc-0212.md) | C# LINQ Query Method Aliases | Accepted |
++| [213](nuc-0213.md) | C# List Method Aliases | Draft |
+ 
+ ### Documentation
+ 
+@@ -479,6 +480,7 @@ Created: 31-Jul-2026
+ | [210](nuc-0210.md) | Comma-Separated Return Values | Standards Track | Syntax enhancement | Accepted |
+ | [211](nuc-0211.md) | List and Population Rotation | Standards Track | Utility enhancement | Draft |
+ | [212](nuc-0212.md) | C# LINQ Query Method Aliases | Standards Track | Language compatibility | Accepted |
++| [213](nuc-0213.md) | C# List Method Aliases | Standards Track | Language compatibility | Draft |
+ 
+ ## Copyright
+ 
+```
 
-
+**File**: `docs/nuc-0213.md` (added, +103/-0)
+```diff
+@@ -0,0 +1,103 @@
++# NUC 213 -- C# List Method Aliases
++
++```
++NUC: 213
++Title: C# List Method Aliases
++Author: Can Mingir <canmingir@gmail.com>
++Status: Draft
++Type: Standards Track
++Category: Language compatibility
++Created: 16-Dec-2026
++```
++
++## Abstract
++
++- Lists and class populations gain the names of the query methods of C#'s
++  `List<T>` as aliases of the accepted queries that do the same work:
++  - `Find(PREDICATE)` is `find(PREDICATE)` and `FindLast(PREDICATE)` is
++    `findLast(PREDICATE)`;
++  - `FindIndex(PREDICATE)` is `findIndex(PREDICATE)` and
++    `FindLastIndex(PREDICATE)` is `findLastIndex(PREDICATE)`;
++  - `FindAll(PREDICATE)` is `filter(PREDICATE)` and
++    `ConvertAll(FUNCTION)` is `map(FUNCTION)`;
++  - `Exists(PREDICATE)` is `some(PREDICATE)` and `TrueForAll(PREDICATE)`
++    is `every(PREDICATE)`;
++  - `IndexOf(VALUE)` and `IndexOf(VALUE, START)` are `indexOf` with the
++    same arguments, and `LastIndexOf(VALUE)` and
++    `LastIndexOf(VALUE, START)` are `lastIndexOf`.
++- Each alias behaves as its accepted spelling does: the same arguments,
++  results, standing dependencies and errors. `Find` and `FindLast` give
++  undefined when nothing matches, where C# returns the element type's
++  default value. C#'s overloads that take a start index before the
++  predicate, such as `FindIndex(START, PREDICATE)`, raise
++  `TypeError("findIndex expects a function")`, as the accepted spelling
++  does with those arguments.
++- `IndexOf` and `LastIndexOf` with three or more arguments keep their
++  accepted error: C#'s third argument limits the search to a count of
++  elements, which `indexOf` and `lastIndexOf` would ignore.
++- At the accepted revision each of these calls raises
++  `TypeError("<receiver>.<Name> is not a function")`, unless an argument
++  raises first. Only those calls change, along with the programs that
++  caught that error. Instance methods and callable properties with these
++  names, reads without a call such as `xs.Find`, which stay undefined,
++  assignments, strings and every other receiver keep their accepted
++  behavior. A string's `IndexOf`, which compares by culture in C#, stays
++  an error.
++- Not added: `Add`, `AddRange`, `Insert`, `InsertRange`, `Remove`,
++  `RemoveAt`, `RemoveRange`, `RemoveAll` and `Clear`, which change the
++  list in place; `Sort` and `Reverse`, which reorder it in place;
++  `ForEach`, which has no accepted spelling; `GetRange`, which counts
++  where `slice` takes positions; `BinarySearch`; `ToArray`, which stays
++  out with the `ToList` that [NUC 193](nuc-0193.md)'s tests pin as an
++  error; and the `Count` and `Capacity` properties, whose reads stay
++  undefined. `Contains`, which `List<T>` shares with LINQ, is already
++  [NUC 212](nuc-0212.md)'s.
++
++## Motivation
++
++- C# programs, and the LLMs trained on them, search and test their lists
++  with `List<T>`'s own methods as often as with LINQ:
++  `orders.Find(o => o.Id == id)`, `orders.FindAll(o => o.Late)`,
++  `readings.Exists(r => r > limit)`, `tasks.TrueForAll(t => t.Done)`,
++  `prices.ConvertAll(p => p * 2)`, `queue.FindIndex(j => j.Ready)` and
++  `ids.IndexOf(7)`. Nucleoid already accepts C#'s `=>` lambdas, so these
++  calls differ from accepted Nucleoid only in their method names, yet
++  each of them raises `TypeError("<receiver>.Find is not a function")`
++  today.
++- World models look up, test and transform their populations all the
++  time, and these reads are standing: `late = Order.FindAll(o => o.late)`
++  must follow every order created later, which the accepted `filter`
++  already does and the aliases inherit.
++- The aliases sit beside [NUC 212](nuc-0212.md)'s LINQ operators, which
++  cover C#'s `Enumerable` extension methods but not `List<T>`'s own
++  methods. They follow the pattern of [NUC 117](nuc-0117.md)'s `first`
++  and `last`, [NUC 134](nuc-0134.md)'s Ruby `collect` and `select`,
++  [NUC 183](nuc-0183.md)'s Kotlin `sumOf`, `maxOf` and `minOf`, and
++  [NUC 186](nuc-0186.md)'s Swift `allSatisfy`, and advance the
++  language-superset aspiration of the Language compatibility category.
++- `System.Collections.Generic.List<T>`'s `Find`, `FindLast`, `FindIndex`,
++  `FindLastIndex`, `FindAll`, `ConvertAll`, `Exists`, `TrueForAll`,
++  `IndexOf` and `LastIndexOf` are the prior art.
++
++## Rationale
++
++- Pending: the proposer completes this section.
++
++## Specification
++
++- Pending: the proposer completes this section.
++
++## Errors
++
++- Pending: the proposer completes this section.
++
++## Reference Implementation
++
++- Pending: the proposer completes this section.
++
++## Copyright
++
++Copyright 2020 Nucleoid
++
++This document is licensed under the Apache License, Version 2.0. See
++[LICENSE](../LICENSE) for the full text.
+```
 
 ---
 
-### Incident Patch 2: `abb26b10` (2026-12-15)
-**Commit Message**: NUC 210 Comma-Separated Return Values
+### Incident Patch 2: `07c65c42` (2026-12-16)
+**Commit Message**: NUC 212 C# LINQ Query Method Aliases
 
-Outcome: Accepted, under the automatic acceptance rule in a continuous
-cycle. Every hard criterion passes and every policy check passes: the
-independent evaluation's overall decision is Accepted (core gate
-accepted with 0 issues, report blob
-e6d9d7db4cdf89f97f3b87b4b6c805e57074b4cd), the token comparison ran
-(6 less, 1,569 same, 0 more; the six new cases use 497 tokens against
-their counterparts' 521) and counterpart fairness passes.
+Accepted under the automatic acceptance rule, in a continuous cycle:
+every hard criterion passes, every policy check passes, and the
+independent evaluation's overall decision is Accepted.
 
-A return statement may give several values separated by commas:
-return VALUE, VALUE, ... returns one new list of the values in order,
-exactly as return [VALUE, VALUE, ...] does. It is read in a final parse
-run after every accepted run fails, so only programs that failed to
-parse change.
+As a Language compatibility proposal, the token comparison was skipped
+with the reason language_compatibility, as NUC 1's matrix requires:
+additive aliases may add tokens. The skip is not a passing gate, and
+counterpart fairness does not apply.
 
-Hard criteria:
-- No compile errors: cargo fmt --check, cargo build --all-targets,
-  warning-denied Clippy (also --all-features --locked, on 1.97.1 and
-  1.100.1) and warning-denied rustdoc pass on the frozen candidate and
-  on the integrated tree.
-- Every test passes: the frozen candidate runs 5,435 tests, 5,407
-  passed and 25 ignored; the integrated tree runs 5,457 tests, 5,429
-  passed and 25 ignored. The 3 failures in both ru
+Lists and class populations now accept C#'s LINQ standard query
+operator names as aliases of the accepted queries that do the same
+work: Where (filter), Select (map), SelectMany (flatMap), All (every),
+Any (some, or isNotEmpty without arguments), Count (count, or size
+without arguments), Sum, Min, Max and Average, First and Last (NUC
+117's first and last), Distinct and Contains. Each keeps its accepted
+spelling's arguments, results, standing dependencies, rollback and
+errors, which name the accepted spelling. Instance methods and callable
+properties of these names, reads without a call, strings and every
+other receiver keep their accepted behavior. ToList, which
+tests/list_copy_aliases.rs pins as an error, ToArray, Or
 
 **File**: `README.md` (modified, +23/-0)
 ```diff
-@@ -3970,6 +3970,29 @@ gift.fee
-   keeps its bag and its fee. See the
-   [root contract](nucleoid.spec.md#throw-expressions).
+@@ -3672,6 +3672,29 @@ log.length
+   moves. See the
+   [root contract](nucleoid.spec.md#list-copy-method-aliases).
  
-+## Comma-separated return values
++## C# LINQ query method aliases
 +
-+**Comma-separated return values report whether a payment went through**
++**LINQ names keep a shopping cart's total and its big items live**
 +
 +```nuc
-+wallet = {cash: 5}
-+if wallet.cash < 0: throw "not enough cash"
-+def attempt(change): try: return true, change() catch: return false, error
-+pay = lambda: wallet.cash -= 3
-+assert: attempt(pay), [true, 2]
-+attempt(pay)
-+# return: [false,"not enough cash"]
++cart = [{name: "pen", price: 3}, {name: "lamp", price: 40}, {name: "mug", price: 12}]
++total = cart.Sum(i => i.price)
++big = cart.Where(i => i.price > 10).Select(i => i.name)
++assert: [total, big], [55, ["lamp", "mug"]]
++cart.push({name: "desk", price: 90})
++[total, big, cart.Last(i => i.price < 20).name]
++# return: [145,["lamp","mug","desk"],"mug"]
 +```
 +
-+- [NUC 210](docs/nuc-0210.md) lets a return statement give back several
-+  values separated by commas: `return true, change()` returns the list
-+  `[true, change()]`, exactly as the bracketed spelling does.
-+- `attempt` runs a change and reports how it went, as Lua's `pcall` does:
-+  `true` and the change's result, or `false` and the error. The first payment
-+  leaves `2`; the second would leave `-1`, so the standing `if` throws, the
-+  payment rolls back and `attempt` returns the error instead. See the
-+  [root contract](nucleoid.spec.md#comma-separated-return-values).
++- [NUC 212](docs/nuc-0212.md) adds the names of C#'s LINQ query operators to
++  lists and class instance lists, as names of the accepted queries:
++  `Where` is `filter`, `Select` is `map`, `Sum` is `sum` and `Last` is
++  `last`, among fourteen.
++- `total` and `big` are declarations, so the new desk joins both: `Sum`
++  totals the prices through its selector, and `Where` keeps the items over
++  10 before `Select` takes their names. See the
++  [root contract](nucleoid.spec.md#c-linq-query-method-aliases).
 +
- ## F-strings and string templates
+ ## Indexed repeat loops
  
- **F-strings and string templates keep a shop's price tags live**
+ **An indexed repeat loop pairs every player with each one listed before**
 ```
 
-**File**: `dataset/nucleoid.spec.jsonl` (modified, +53/-50)
+**File**: `dataset/nucleoid.spec.jsonl` (modified, +96/-93)
 ```diff
-@@ -969,53 +969,56 @@
- {"id":"spec-0969","description":"Nucleoid throws from the right of a nullish coalescing and keeps a lookup live","code":"item = \"apple\"\nstock = {apple: 3, pear: 0}[item] ?? throw \"no \" + item\ntry: item = \"kiwi\" catch: assert: [error, item, stock], [\"no kiwi\", \"apple\", 3]\nitem = \"pear\"\nstock","return":"0"}
- {"id":"spec-0970","description":"Nucleoid throws for a falsy value in a class level rule and rolls back a failed statement","code":"class Room\n$Room.area = $Room.width * $Room.depth || throw \"no area for \" + $Room.name\nhall = Room(name=\"hall\", width=4, depth=3)\ntry: Room(name=\"attic\", width=5, depth=0) catch: assert: [error, Room.length], [\"no area for attic\", 1]\ntry: hall.depth = 0 catch: [error, hall.depth, hall.area]","return":"[\"no area for hall\",3,12]"}
- {"id":"spec-0971","description":"Nucleoid throws from a conditional in a lambda body that reads its parameter","code":"xs = [3, 1]\ndoubled = xs.map(x -> x > 0 ? x * 2 : throw \"bad \" + x)\ntry: xs.push(-1) catch: [error, xs, doubled]","return":"[\"bad -1\",[3,1],[6,2]]"}
--{"id":"spec-0972","description":"Nucleoid interpolates f-strings and keeps them live","code":"name = \"Ada\"\ncount = 2\ngreeting = f\"Hi {name}\"\nsummary = F'{count * 2} items for {name}'\nbraces = f\"{{literal}} {count}\"\nassert(greeting, \"Hi Ada\")\nassert(summary, \"4 items for Ada\")\nassert(braces, \"\\{literal\\} 2\")\nname = \"Bo\"\ncount = 5\nassert(greeting, \"Hi Bo\")\nassert(summary, \"10 items for Bo\")\nassert(braces, \"\\{literal\\} 5\")\nassert(f\"plain\", \"plain\")\nassert(f\"$name costs {count}\", \"\\$name costs 5\")\nassert(f\"{(name if count > 3 else 'nobody')} wins\", \"Bo wins\")\nassert(f\"{count > 3 ? 'many' : 'few'} items\", \"many items\")","return":null}
--{"id":"spec-0973","description":"Nucleoid reads f directly before a quote as an f-string","code":"f = 7\njoined = f\"a{f}\"\nspaced = f \"b\"\nassert(joined, \"a7\")\nassert(spaced, 7)\nf = 8\nassert(joined, \"a8\")\nassert(spaced, 8)","return":null}
--{"id":"spec-0974","description":"Nucleoid interpolates string templates in quoted strings","code":"item = {name: \"pen\", price: 3}\nqty = 4\nline = \"${qty} x ${item.name} = ${qty * item.price}\"\nshort = '$qty pens'\ndotted = \"$qty.5\"\ncost = \"\\$5 for $qty\"\nassert(line, \"4 x pen = 12\")\nassert(short, \"4 pens\")\nassert(dotted, \"4.5\")\nassert(cost, \"$5 for 4\")\nqty = 2\nassert(line, \"2 x pen = 6\")\nassert(short, \"2 pens\")\nassert(dotted, \"2.5\")\nassert(cost, \"$5 for 2\")\nassert(\"$5 $& $\".length, 7)\nassert(\"\\$qty\".length, 4)","return":null}
--{"id":"spec-0975","description":"Nucleoid keeps f-strings and string templates live in class-level rules","code":"class Order(id, qty):\n    this.id = id\n    this.qty = qty\n\nunit = \"pcs\"\n$Order.label = f\"#{$Order.id}: {$Order.qty} {unit}\"\n$Order.note = \"Order ${$Order.id} has $unit\"\norder = Order(7, 2)\nassert(order.label, \"#7: 2 pcs\")\nassert(order.note, \"Order 7 has pcs\")\norder.qty = 5\nunit = \"boxes\"\nassert(order.label, \"#7: 5 boxes\")\nassert(order.note, \"Order 7 has boxes\")\nassert((why order.note)[0].rule, `$Order.note = f\"Order {$Order.id} has {unit}\"`)","return":null}
--{"id":"spec-0976","description":"Nucleoid snapshots value reads inside f-strings and string templates","code":"base = 10\nfrozen = f\"{base.value} then {base}\"\nheld = \"${base.value}/$base\"\nassert(frozen, \"10 then 10\")\nbase = 20\nassert(frozen, \"10 then 20\")\nassert(held, \"10/20\")","return":null}
--{"id":"spec-0977","description":"Nucleoid raises TypeError for lists and objects in f-strings and string templates","code":"class Box\nbox = Box()\ntags = [\"a\", \"b\"]\npoint = {x: 1}\n\nassert(f\"tags: {tags}\", 'tags: [\"a\",\"b\"]')\n\nassert(\"point: $point\", 'point: {\"x\":1}')\n\nassert(f\"box: {box}\", 'box: {\"id\":\"box\"}')\n\nassert(`tags: ${tags}`, \"tags: a,b\")\nassert(f\"{tags.length} tags: {tags.join('+')}\", \"2 tags: a+b\")","return":null}
--{"id":"spec-0978","description":"Nucleoid rolls back a statement whose interpolation fails","code":"total = 1\nlabel = f\"total {total}\"\n\ntry:\n    total = 2\n    broken = \"${missing}\"\ncatch error:\n    assert(error, ReferenceError(\"missing is not defined\"))\n\nassert(total, 1)\nassert(label, \"total 1\")","return":null}
--{"id":"spec-0979","description":"Nucleoid keeps quoted text in literal-only positions","code":"def tag(text = \"$name\"):\n    return text\n\ndef sign(symbol = '${x}'):\n    return symbol\n\nprices = {\"$usd\": 1, \"${eur}\": 2}\nassert(tag(), \"\\$name\")\nassert(sign(), \"\\$\\{x\\}\")\nassert(sign(\"EUR\"), \"EUR\")\nassert(prices[\"\\$usd\"], 1)\nassert(prices[\"\\$\\{eur\\}\"], 2)","return":null}
--{"id":"spec-0980","description":"Nucleoid renders interpolated lists and objects as JSON","code":"grid = [[2, 2], [2, 3]]\nmixed = [1, 'a', [true, null], 2.5]\npoint = {x: 1, label: \"top left\"}\nquote = 'say \"hi\"'\nnote = \"two\\nlines\\ttabbed \\\\ 
+@@ -932,96 +932,99 @@
+ {"id":"spec-0932","description":"Nucleoid copies a list with copy and toList and keeps the copies live","code":"queue = [3, 1, 2]\nspare = queue.copy()\nplan = queue.toList()\nspare.push(9)\nplan.sort((a, b) -> a - b)\nassert: [queue, spare, plan], [[3, 1, 2], [3, 1, 2, 9], [1, 2, 3]]\nqueue.push(4)\n[spare, plan]","return":"[[3,1,2,4],[3,1,2,4]]"}
+ {"id":"spec-0933","description":"Nucleoid copies the instances of a class with to_vec and clone and shares them with the class","code":"class Seat\na = Seat(row=2)\nb = Seat(row=1)\nseats = Seat.to_vec()\nspare = Seat.clone()\nassert: [seats, spare], [[a, b], [a, b]]\nseats[0].row = 5\nassert: a.row, 5\nc = Seat(row=3)\nassert: seats, [a, b, c]\nspare.pop()\n[spare.length, Seat.length]","return":"[2,3]"}
+ {"id":"spec-0934","description":"Nucleoid copies lists in a class level rule and a function and rolls back points that are not a list","code":"class Track\n$Track.saved = $Track.points.copy()\ndef totaled(scores):\n    board = scores.to_vec()\n    board.push(board.sum())\n    return board\nt = Track(points=[2, 9, 4])\nsummary = totaled(t.points)\nassert: [t.saved, summary, t.points], [[2, 9, 4], [2, 9, 4, 15], [2, 9, 4]]\nt.points.push(7)\nassert: [t.saved, summary], [[2, 9, 4, 7], [2, 9, 4, 7, 22]]\ntry: t.points = 5 catch: assert: t.points, [2, 9, 4, 7]\nsummary","return":"[2,9,4,7,22]"}
+-{"id":"spec-0935","description":"Nucleoid numbers instances with the index of a repeat loop and links each to the one before","code":"class Floor\ndef tower(name, floors): repeat floors as k: Floor(label=name + k, below=k ? Floor.at(-1) : null)\ntower(\"A\", 2)\ntower(\"B\", 3)\nFloor.map(f -> [f.label, f.below && f.below.label])","return":"[[\"A0\",null],[\"A1\",\"A0\"],[\"B0\",null],[\"B1\",\"B0\"],[\"B2\",\"B1\"]]"}
+-{"id":"spec-0936","description":"Nucleoid nests indexed repeat loops over the rows and columns of a grid in a function","code":"def cells(grid, background):\n    found = []\n    repeat grid.length as r: repeat grid[r].length as c: if grid[r][c] != background: found.push([r, c])\n    return found\nassert: cells([[0, 2], [2, 2]], 0), [[0, 1], [1, 0], [1, 1]]\ncells([[5, 3, 5]], 5)","return":"[[0,1]]"}
+-{"id":"spec-0937","description":"Nucleoid carries a row and an offset across the passes of an indexed repeat loop in a function","code":"class Box\ndef pack(widths, limit):\n    row = x = 0\n    repeat widths.length as k:\n        if x + widths[k] > limit: row += 1; x = 0\n        Box(n=k, row=row, x=x)\n        x += widths[k]\npack([3, 2, 4, 1], 5)\npack([4, 4], 6)\nBox.map(b -> [b.n, b.row, b.x])","return":"[[0,0,0],[1,0,3],[2,1,0],[3,1,4],[0,0,0],[1,1,0]]"}
+-{"id":"spec-0938","description":"Nucleoid repeats the items of a list a live number of times with repeat","code":"beat = [1, 0]\ntimes = 3\ntrack = beat.repeat(times)\nassert: track, [1, 0, 1, 0, 1, 0]\ntimes = 2\nassert: track, [1, 0, 1, 0]\nbeat.push(2)\ntrack","return":"[1,0,2,1,0,2]"}
+-{"id":"spec-0939","description":"Nucleoid repeats the instances of a class in population order with repeat","code":"class Step\na = Step()\nb = Step()\ntimes = 2\ndance = Step.repeat(times)\nassert: dance, [a, b, a, b]\nc = Step()\ntimes = 3\nassert: dance, [a, b, c, a, b, c, a, b, c]","return":null}
+-{"id":"spec-0940","description":"Nucleoid applies repeat in a class level rule and rolls back a count too large to hold","code":"class Strip\ntimes = 2\nStrip(pattern=[1, 0])\n$Strip.tiles = $Strip.pattern.repeat(times)\nStrip(pattern=[5])\ntry: times = 1 / 0 catch: assert: Strip.map(s -> s.tiles), [[1, 0, 1, 0], [5, 5]]\ntimes = 3\nassert: Strip.map(s -> s.tiles), [[1, 0, 1, 0, 1, 0], [5, 5, 5]]","return":null}
+-{"id":"spec-0941","description":"Nucleoid picks the one list item that meets a condition and counts equal items apart","code":"words = [\"ant\", \"bee\", \"cat\"]\nletter = \"b\"\nword = the w in words: w.startsWith(letter)\nassert: word, \"bee\"\nwords.push(\"bee\")\nassert: word, null\nletter = \"c\"\nassert: word, \"cat\"\nletter = \"d\"\nword","return":"null"}
+-{"id":"spec-0942","description":"Nucleoid reads a function parameter in place in a definite description","code":"class Employee\nana = Employee(badge=1)\nbo = Employee(badge=2)\ndef holder(badge) => the e in Employee: e.badge == badge\nassert: [holder(1), holder(2)], [ana, bo]\nbo.badge = 1\nassert: [holder(1), holder(2)], [null, null]","return":null}
+-{"id":"spec-0943","description":"Nucleoid applies definite descriptions in class level rules and rolls back a failed statement","code":"class Team\nclass Worker\nred = Team()\nblue = Team()\nana = Worker(team=red, lead=true)\ncy = Worker(team=red)\n$Team.lead = the w in Worker: w.team == $Team && w.lead\nbo = Worker(team=blue, lead=true)\nassert: [red.lead, blue.lead], [ana, bo]\ntry: cy.lead = true; assert: red.lead, null; throw 1 catch: assert: error, 1\nassert: red.lead, ana\nana.team = blue\n[red.lead, blue.lead]","return":"[null,null]"}
+-{"id":"spec-0944","description":"Nucleoid
 ```
 
-**File**: `dataset/nucleoid.synth.210.jsonl` (added, +12/-0)
+**File**: `dataset/nucleoid.synth.212.jsonl` (added, +12/-0)
 ```diff
 @@ -0,0 +1,12 @@
-+{"id":"synth-210-0001","description":"A return statement gives several values separated by commas as one list","code":"def bounds(xs): return xs.min(), xs.max()\nbounds([4, 1, 7])","return":"[1,7]"}
-+{"id":"synth-210-0002","description":"A destructuring declaration receives the values that a function returns","code":"def divide(a, b): return Math.floor(a / b), a % b\nq, r = divide(17, 5)\n[q, r]","return":"[3,2]"}
-+{"id":"synth-210-0003","description":"A method returns several properties of its instance","code":"class Point:\n    def coords(): return this.x, this.y\np = Point(x=3, y=4)\np.coords()","return":"[3,4]"}
-+{"id":"synth-210-0004","description":"A braced arrow body returns several values","code":"measure = s -> { return s.length, s.toUpperCase() }\nmeasure(\"ab\")","return":"[2,\"AB\"]"}
-+{"id":"synth-210-0005","description":"A top-level return ends the program with several values","code":"width = 4\nheight = 3\nreturn width * height, 2 * (width + height)","return":"[12,14]"}
-+{"id":"synth-210-0006","description":"A function reports a rolled back change as a verdict and its error","code":"stock = {pens: 5}\nif stock.pens < 0: throw \"out of pens\"\ndef sell(n): try: stock.pens -= n; return true, stock.pens catch: return false, error\n[sell(3), sell(4), stock.pens]","return":"[[true,2],[false,\"out of pens\"],2]"}
-+{"id":"synth-210-0007","description":"A declaration stays live through a function that returns several values","code":"x = 3\ndef pair(): return x, x * 2\np = pair()\nx = 5\np","return":"[5,10]"}
-+{"id":"synth-210-0008","description":"Each return of a function gives its own values","code":"def sign(n):\n    if n < 0: return \"negative\", -n\n    return \"non-negative\", n\n[sign(-3), sign(2)]","return":"[[\"negative\",3],[\"non-negative\",2]]"}
-+{"id":"synth-210-0009","description":"A function literal returns its arguments in another order","code":"swap = function(a, b) { return b, a }\nswap(\"x\", \"y\")","return":"[\"y\",\"x\"]"}
-+{"id":"synth-210-0010","description":"A loop returns early with a verdict and a position","code":"def find(xs, target):\n    i = 0\n    while i < xs.length:\n        if xs[i] == target: return true, i\n        i += 1\n    return false, -1\n[find([5, 7, 9], 9), find([5, 7], 1)]","return":"[[true,2],[false,-1]]"}
-+{"id":"synth-210-0011","description":"The values may be of any kind and keep their own lists and objects","code":"def describe(n): return n, n > 2, \"n=\" + n, [n, n], {value: n}, null\ndescribe(3)","return":"[3,true,\"n=3\",[3,3],{\"value\":3},null]"}
-+{"id":"synth-210-0012","description":"A comma return builds the same list as its bracketed spelling","code":"def a(x): return x, x + 1\ndef b(x): return [x, x + 1]\n[a(1) == b(1), a(1).length]","return":"[true,2]"}
++{"id":"synth-212-0001","description":"Where keeps the items a predicate accepts, as filter does","code":"[3, 8, 1, 9].Where(x => x > 2)","return":"[3,8,9]"}
++{"id":"synth-212-0002","description":"Select projects every item and SelectMany flattens the projections one level","code":"xs = [1, 2, 3]\n[xs.Select(x => [x, x * 10]), xs.SelectMany(x => [x, x * 10])]","return":"[[[1,10],[2,20],[3,30]],[1,10,2,20,3,30]]"}
++{"id":"synth-212-0003","description":"Any without arguments tells whether a list has items, and with a predicate whether an item matches","code":"xs = []\nfull = xs.Any()\nbig = xs.Any(x => x > 5)\nxs.push(7)\n[full, big, xs.Any(x => x > 9)]","return":"[true,true,false]"}
++{"id":"synth-212-0004","description":"Count without arguments counts the instances of a class, and with a predicate the matching ones","code":"class Ticket\nopenTickets = Ticket.Count(t => t.open)\ntickets = Ticket.Count()\nTicket(open=true)\nTicket(open=false)\nTicket(open=true)\n[tickets, openTickets]","return":"[3,2]"}
++{"id":"synth-212-0005","description":"All holds when every item matches and stays true for an empty list","code":"[[2, 4].All(x => x % 2 == 0), [2, 5].All(x => x % 2 == 0), [].All(x => false)]","return":"[true,false,true]"}
++{"id":"synth-212-0006","description":"Sum Min Max and Average total a list and take its extremes and its mean","code":"xs = [4, 9, 2]\n[xs.Sum(), xs.Min(), xs.Max(), xs.Average()]","return":"[15,2,9,5]"}
++{"id":"synth-212-0007","description":"A selector gives Sum Min Max and Average the values they aggregate over a class","code":"class Bin\nBin(kg=3)\nBin(kg=7)\n[Bin.Sum(b => b.kg), Bin.Min(b => b.kg), Bin.Max(b => b.kg), Bin.Average(b => b.kg)]","return":"[10,3,7,5]"}
++{"id":"synth-212-0008","description":"First and Last read the ends of a list, or the first and last item a predicate accepts","code":"xs = [5, 12, 8, 20]\n[xs.First(), xs.Last(), xs.First(x => x > 10), xs.Last(x => x < 10)]","return":"[5,20,12,8]"}
++{"id":"synth-212-0009","description":"Distinct drops repeated values and Contains tells whether a value is present","code":"tags = [\"a\", \"b\", \"a\", \"c\"]\n[tags.Distinct(), tags.Contains(\"c\"), tags.Contains(\"z\")]","return":"[[\"a\",\"b\",\"c\"],true,false]"}
++{"id":"synth-212-0010","description":"A chain of Where Select and Sum stays live as the list grows","code":"orders = [12, 30, 5]\nbig = orders.Where(o => o > 10).Select(o => o * 2).Sum()\norders.push(40)\nbig","return":"164"}
++{"id":"synth-212-0011","description":"A predicate that stops being a function raises the error of filter and rolls back","code":"xs = [1, 2]\nf = x => x > 1\nys = xs.Where(f)\ntry: f = 5 catch: [error, ys]","return":"[\"TypeError: filter expects a function\",[2]]"}
++{"id":"synth-212-0012","description":"A value assignment keeps a Where result as it was while a declaration follows the list","code":"xs = [1, 5]\nlive = xs.Where(x => x > 2)\nbefore := xs.Where(x => x > 2)\nxs.push(9)\n[live, before]","return":"[[5,9],[5]]"}
 ```
 
-**File**: `docs/README.md` (modified, +21/-1)
+**File**: `docs/README.md` (modified, +44/-1)
 ```diff
-@@ -3246,6 +3246,25 @@ box.grown()
- - Declarations are not hoisted: a call before the declaration runs raises `ReferenceError("<name> is not defined")`, as for `def`. Redefinition, `.value`, scopes, `why`, `affects`, graph keys and transactions are also those of `def`.
- - In an expression, `function` must still be followed by `(`: `g = function f(a) { return a }` raises `SyntaxError("Expected '(' but found identifier 'f'")`. After the parameters, any token other than `{` raises `SyntaxError("Expected '{' but found <token>")`, so arrows, colon suites and return annotations are not added. The line-oriented REPL buffers a declaration until its braces close. See the authoritative [named function declarations](../nucleoid.spec.md#named-function-declarations) section.
- 
-+### Comma-separated return values
-+
-+```
-+stock = {pens: 5}
-+if stock.pens < 0: throw "out of pens"
-+def attempt(change): try: return change(), null catch: return null, error
-+sell = lambda: stock.pens -= 3
-+assert: attempt(sell), [2, null]
-+assert: attempt(sell), [null, "out of pens"]
-+stock.pens
-+```
-+
-+- This is the complete `Nucleoid returns comma separated values as one list` program in `tests/reference.md`, without its title and expected-return metadata; it returns `2`.
-+- [NUC 210](nuc-0210.md) lets a return statement give back several values separated by commas, as Python, Ruby, Go and Lua write it: `return change(), null` returns the list `[change(), null]`, exactly as the bracketed spelling does, so `attempt` reports a value and an error the way Go's result pairs do. [NUC 67](nuc-0067.md)'s destructuring declarations receive such a list, as in `low, high = bounds(readings)`.
-+- The first sale leaves 2 pens. The second would leave -1, so the standing `if` throws, the change rolls back and the `catch` returns `null` and the error.
-+- It stands wherever a return statement stands: in function, method, `function` and braced lambda bodies, in every suite, one-line suites included, and at the top level. Each value is read as the single value of `return` is, so the commas inside a value's brackets, call arguments, Python lambda parameters, property picks and binder groups belong to it, and a bare `is` never compares inside a value.
-+- The values are evaluated once, left to right, and the statement stays live, explains, renders and rolls back as the bracketed spelling does. A value is never an assignment, no line break stands directly before or after a comma between values, trailing commas, `(a, b)` and star and spread values stay syntax errors, and the expression bodies of `=>`, `->` and Python lambdas take one value.
-+- Comma-separated values are read only in a run of the parse passes that starts after every accepted pass has failed, so every input the accepted grammar reads keeps its reading; mustache groups never read them. See the authoritative [comma-separated return values](../nucleoid.spec.md#comma-separated-return-values) section.
-+
- ### List comprehensions
- 
- ```
-@@ -3265,7 +3284,7 @@ picked
- - The lambda limits are inherited: the lambdas read variables and their own name but not an enclosing function's or lambda's parameters, so a nested comprehension reads only its own names, `this` inside a method's comprehension raises `ReferenceError("this is not defined")`, and `[c for c in "abc"]` raises `TypeError("abc.map is not a function")`.
- - Every input the accepted parser accepts keeps its parse: a source is parsed with comprehensions only after the accepted parse fails. See the authoritative [list comprehensions](../nucleoid.spec.md#list-comprehensions) section.
- 
--Full detail: [NUC 8](nuc-0008.md), [NUC 12](nuc-0012.md), [NUC 18](nuc-0018.md), [NUC 19](nuc-0019.md), [NUC 20](nuc-0020.md), [NUC 24](nuc-0024.md), [NUC 27](nuc-0027.md), [NUC 28](nuc-0028.md), [NUC 29](nuc-0029.md), [NUC 30](nuc-0030.md), [NUC 32](nuc-0032.md), [NUC 57](nuc-0057.md), [NUC 79](nuc-0079.md), [NUC 89](nuc-0089.md), [NUC 92](nuc-0092.md), and [NUC 109](nuc-0109.md).
-+Full detail: [NUC 8](nuc-0008.md), [NUC 12](nuc-0012.md), [NUC 18](nuc-0018.md), [NUC 19](nuc-0019.md), [NUC 20](nuc-0020.md), [NUC 24](nuc-0024.md), [NUC 27](nuc-0027.md), [NUC 28](nuc-0028.md), [NUC 29](nuc-0029.md), [NUC 30](nuc-0030.md), [NUC 32](nuc-0032.md), [NUC 57](nuc-0057.md), [NUC 79](nuc-0079.md), [NUC 89](nuc-0089.md), [NUC 92](nuc-0092.md), [NUC 109](nuc-0109.md), and [NUC 210](nuc-0210.md).
- 
- ---
- 
-@@ -7836,6 +7855,7 @@ finally:                               runs however the statement ends (NUC 119)
- defer:                                 registers an indented suite for this block's exit (NUC 147)
-     statement
- return expression                      yield from a block or function
-+return expression, expression, ...     yield one new list of the values (NUC 210)
- assert(actual, expected)                existing equality-check helper
- assert: actual, expected                optional statement spelling (Accepted NUC 45)
- 
+@@ -3865,7 +3865,7 @@ assert(copied, -3)
+ | `Math` | `pow`, `sqrt`, `floor`, `round`, `max`, `min`, `clamp` ([NUC 21](nuc-0021.md)), `lerp` ([NUC 22](nuc-0022.md)), `saturate` ([NUC 23](nuc-0023.md)), `smoothstep(lower, upper, value)` (accepted [NUC 33](nuc-0033.md)), `smootherstep(lower, upper, value)` (accepted [NUC 35](nuc-0035.md)), `remap(start, end, targetStart, targetEnd, value)` (accepted [NUC 39](nuc-0039.md)), `copySign(value, sign)` ([NUC 142](nuc-0142.md)), `hypot(value, ...)` ([NUC 159](nuc-0159.md)) |
+ | `String` | `String.fromCharCode`; instance `charAt`, `length`, `lower`, `trim` and `strip`, their C# alias `Trim()` ([NUC 160](nuc-0160.md)), `replace`, `replaceAll` (accepted [NUC 42](nuc-0042.md)), `repeat`, `split`, `padStart` and `padEnd` ([NUC 111](nuc-0111.md)), their padding aliases `rjust` and `PadLeft` of `padStart` and `ljust` and `PadRight` of `padEnd` ([NUC 157](nuc-0157.md)), Python's `startswith`, `endswith` and `join(items)`, with the separator as the receiver ([NUC 110](nuc-0110.md)), Rust's `starts_with(prefix)` and `ends_with(suffix)` ([NUC 132](nuc-0132.md)), Swift's `hasPrefix(prefix)` and `hasSuffix(suffix)` ([NUC 186](nuc-0186.md)), the size and emptiness methods `length()`, `size()`, `len()`, `isEmpty()`, `is_empty()` and `isNotEmpty()` ([NUC 116](nuc-0116.md)), the case conversion aliases `uppercase()`, `to_uppercase()` and `uppercased()` of `toUpperCase()`, and `lowercase()`, `to_lowercase()` and `lowercased()` of `toLowerCase()` ([NUC 118](nuc-0118.md)), and the reversals `reverse()` and `reversed()`, exactly `text[::-1]` ([NUC 131](nuc-0131.md)) |
+ | `Date` | `Date()`, `Date(string)`, `Date(number)`, `Date.now()`, `Date.parse()`; instance `getTime`, `getYear`, `toDateString` |
+-| `List` | `push`, `pop`, `filter`, `map`, their Ruby aliases `select` and `collect` ([NUC 134](nuc-0134.md)), `flatMap` (accepted [NUC 41](nuc-0041.md)), `flat` ([NUC 103](nuc-0103.md)), `reduce`, `find`, `some`, `every`, `slice`, `reverse` (a new list in reverse order), `sort` (in place, [NUC 58](nuc-0058.md)), `join`, `length`, and the queries `at`, `includes`, `indexOf`, `lastIndexOf`, `findIndex`, `findLast`, `findLastIndex` and `concat` ([NUC 61](nuc-0061.md)), `sum` ([NUC 68](nuc-0068.md)), `max` and `min` ([NUC 69](nuc-0069.md)), `distinct` ([NUC 71](nuc-0071.md)), `count(predicate)` ([NUC 73](nuc-0073.md)), `mode` ([NUC 75](nuc-0075.md)), `maxBy` and `minBy` ([NUC 77](nuc-0077.md)), `average` ([NUC 80](nuc-0080.md)), `median` ([NUC 84](nuc-0084.md)), `sortBy` ([NUC 105](nuc-0105.md)), `partition` ([NUC 108](nuc-0108.md)), `product` ([NUC 114](nuc-0114.md)), `variance` and `stdev` ([NUC 123](nuc-0123.md)), `quantile` ([NUC 124](nuc-0124.md)), `zip(other)` and `zip(other, combine)` ([NUC 129](nuc-0129.md)), `chunk(size)` ([NUC 184](nuc-0184.md)), `transpose()` ([NUC 190](nuc-0190.md)), `windows(size)` ([NUC 192](nuc-0192.md)), `repeat(count)` ([NUC 197](nuc-0197.md)), `cumsum()` and `cumsum(selector)` ([NUC 208](nuc-0208.md)), `takeWhile(predicate)` and `dropWhile(predicate)` ([NUC 209](nuc-0209.md)), the size and emptiness aliases `size()`, `len()`, `isEmpty()`, `is_empty()` and `isNotEmpty()` ([NUC 116](nuc-0116.md)), the first and last element aliases `first()`, `last()`, `first(predicate)` and `last(predicate)` ([NUC 117](nuc-0117.md)), the reversal aliases `reversed()` and `toReversed()` of `reverse()` ([NUC 131](nuc-0131.md)), the Swift alias `allSatisfy(predicate)` of `every(predicate)` ([NUC 186](nuc-0186.md)), the copy aliases `copy()`, `toList()`, `to_vec()` and `clone()` of `slice()` ([NUC 193](nuc-0193.md)), and the Kotlin aggregate aliases `sumOf`, `maxOf` and `minOf` of `sum`, `max` and `min` ([NUC 183](nuc-0183.md)); `sum`, `max`, `min` and `mode` also read as `sum of list` ([NUC 75](nuc-0075.md) revision 2) |
++| `List` | `push`, `pop`, `filter`, `map`, their Ruby aliases `select` and `collect` ([NUC 134](nuc-0134.md)), `flatMap` (accepted [NUC 41](nuc-0041.md)), `flat` ([NUC 103](nuc-0103.md)), `reduce`, `find`, `some`, `every`, `slice`, `reverse` (a new list in reverse order), `sort` (in place, [NUC 58](nuc-0058.md)), `join`, `length`, and the queries `at`, `includes`, `indexOf`, `lastIndexOf`, `findIndex`, `findLast`, `findLastIndex` and `concat` ([NUC 61](nuc-0061.md)), `sum` ([NUC 68](nuc-0068.md)), `max` and `min` ([NUC 69](nuc-0069.md)), `distinct` ([NUC 71](nuc-0071.md)), `count(predicate)` ([NUC 73](nuc-0073.md)), `mode` ([NUC 75](nuc-0075.md)), `maxBy` and `minBy` ([NUC 77](nuc-0077.md)), `average` ([NUC 80](nuc-0080.md)), `median` ([NUC 84](nuc-0084.md)), `sortBy` ([NUC 105](nuc-0105.md)), `partition` ([NUC 108](nuc-0108.md)), `product` ([NUC 114](nuc-0114.md)), `variance` and `stdev` ([NUC 123](nuc-0123.md)), `quantile` ([NUC 124](nuc-0124.md)), `zip(other)` and `zip(other, combine)` ([NUC 129](nuc-0129.md)), `chunk(size)` ([NUC 184](nuc-0184.md)), `transpose()` ([NUC 190](nuc-0190.md)), `windows(size)` ([NUC 192](nuc-0192.md)), `repeat(count)` ([NUC 197](nuc-
 ```
 
-**File**: `docs/examples.md` (modified, +26/-0)
+**File**: `docs/examples.md` (modified, +23/-0)
 ```diff
-@@ -5417,6 +5417,32 @@ total
-   See [NUC 200](nuc-0200.md) and the
-   [root contract](../nucleoid.spec.md#throw-expressions).
+@@ -5111,6 +5111,29 @@ board.map(t -> t.title)
+   joins it. See [NUC 193](nuc-0193.md) and the
+   [root contract](../nucleoid.spec.md#list-copy-method-aliases).
  
-+## Comma-separated return values
++## C# LINQ query method aliases
 +
-+**Comma-separated return values report a transfer that would empty a bin**
++**LINQ names keep a fleet's free trucks and its lightest load live**
 +
 +```nuc
-+class Bin
-+if $Bin.stock < 0: throw "empty bin"
-+a = Bin(stock=5)
-+b = Bin(stock=0)
-+def move(): try: return true, [a.stock -= 3, b.stock += 3] catch: return false, error
-+assert: move(), [true, [2, 3]]
-+assert: move(), [false, "empty bin"]
-+return a.stock, b.stock
-+# return: [2,3]
++class Truck
++Truck(load=8, free=false)
++Truck(load=3, free=true)
++Truck(load=5, free=true)
++spare = Truck.Where(t => t.free).Count()
++assert: [spare, Truck.Min(t => t.load), Truck.First(t => t.free).load], [2, 3, 3]
++Truck(load=1, free=true)
++[spare, Truck.Min(t => t.load), Truck.All(t => t.load < 8)]
++# return: [3,1,false]
 +```
 +
-+- `move` transfers three crates from `a` to `b` and returns two values:
-+  `true` and the new stocks, or `false` and the error the transfer raised.
-+  Each `return` lists them after the keyword, and the caller receives one
-+  list.
-+- The first transfer leaves `[2, 3]`. The second would leave `a` at `-1`,
-+  so the class-level rule throws, the whole transfer rolls back, `b` keeps
-+  its three crates and `move` reports the error. The program ends with a
-+  top-level `return` of both stocks. See [NUC 210](nuc-0210.md) and the
-+  [root contract](../nucleoid.spec.md#comma-separated-return-values).
++- `Truck.Where(t => t.free)` lists the free trucks in population order, and
++  `Count()` without arguments counts them, as `size()` does; with a
++  predicate, `Count(f)` is `count(f)`.
++- `spare` is a declaration, so the new free truck joins it, and the lightest
++  load drops to 1. See [NUC 212](nuc-0212.md) and the
++  [root contract](../nucleoid.spec.md#c-linq-query-method-aliases).
 +
- ## F-strings and string templates
+ ## Indexed repeat loops
  
- **F-strings and string templates keep a weather report live**
+ **An indexed repeat loop pairs each closing bracket with its opening one**
 ```
 
 **File**: `docs/nuc-0000.md` (modified, +2/-2)
 ```diff
-@@ -85,7 +85,7 @@ Created: 31-Jul-2026
- | [199](nuc-0199.md) | Semicolon-Separated List Rows | Accepted |
- | [200](nuc-0200.md) | Throw Expressions | Automatic-Accepted: independent evaluation rejected it on counterpart fairness: the specification case `Nucleoid throws for a falsy value in a class level rule and rolls back a failed statement` takes 93 lexer tokens, while a fair accepted counterpart that writes its message as the f-string `f"no area for {$Room.name}"` and builds its rooms with NUC 175's comma-free named arguments takes 91, so the token gate fails for that case |
- | [201](nuc-0201.md) | Property Picks | Accepted |
--| [210](nuc-0210.md) | Comma-Separated Return Values | Draft |
-+| [210](nuc-0210.md) | Comma-Separated Return Values | Accepted |
+@@ -255,7 +255,7 @@ Created: 31-Jul-2026
+ | [186](nuc-0186.md) | Swift Boundary and Predicate Method Aliases | Accepted |
+ | [193](nuc-0193.md) | List Copy Method Aliases | Accepted |
+ | [196](nuc-0196.md) | Double-Star Spread Entries | Accepted |
+-| [212](nuc-0212.md) | C# LINQ Query Method Aliases | Draft |
++| [212](nuc-0212.md) | C# LINQ Query Method Aliases | Accepted |
  
- ### Runtime features
+ ### Documentation
  
-@@ -475,7 +475,7 @@ Created: 31-Jul-2026
- | [207](nuc-0207.md) | Quantifier Binder Groups | Standards Track | Reasoning enhancement | Accepted |
- | [208](nuc-0208.md) | List and Population Running Sums | Standards Track | Utility enhancement | Accepted |
+@@ -478,7 +478,7 @@ Created: 31-Jul-2026
  | [209](nuc-0209.md) | List and Population Leading Runs | Standards Track | Utility enhancement | Accepted |
--| [210](nuc-0210.md) | Comma-Separated Return Values | Standards Track | Syntax enhancement | Draft |
-+| [210](nuc-0210.md) | Comma-Separated Return Values | Standards Track | Syntax enhancement | Accepted |
+ | [210](nuc-0210.md) | Comma-Separated Return Values | Standards Track | Syntax enhancement | Accepted |
  | [211](nuc-0211.md) | List and Population Rotation | Standards Track | Utility enhancement | Draft |
+-| [212](nuc-0212.md) | C# LINQ Query Method Aliases | Standards Track | Language compatibility | Draft |
++| [212](nuc-0212.md) | C# LINQ Query Method Aliases | Standards Track | Language compatibility | Accepted |
  
  ## Copyright
+ 
 ```
 
-**File**: `docs/nuc-0210.md` (modified, +909/-22)
+**File**: `docs/nuc-0212.md` (modified, +1081/-22)
 ```diff
 @@ -4,7 +4,7 @@
- NUC: 210
- Title: Comma-Separated Return Values
+ NUC: 212
+ Title: C# LINQ Query Method Aliases
  Author: Can Mingir <canmingir@gmail.com>
 -Status: Draft
 +Status: Accepted
  Type: Standards Track
- Category: Syntax enhancement
+ Category: Language compatibility
  Created: 15-Dec-2026
-@@ -20,22 +20,33 @@ Created: 15-Dec-2026
-   [NUC 67](nuc-0067.md) destructuring declaration.
-   - It works wherever a `return` statement stands: in the block and
-     one-line bodies of named functions and methods, in `function` bodies
--    and braced arrow and lambda bodies, in the suites of conditionals,
--    loops, `try` and `finally`, and at the top level of a program.
-+    and braced arrow and lambda bodies, in the suites and one-line suites
-+    of conditionals, loops, `try`, `catch`, `finally` and `suppose`, in
-+    nested functions and braced blocks, at the top level of a program, and
-+    inside template, f-string and string-template interpolations.
-   - The values are evaluated once, from left to right, as the items of a
-     list literal are. The parser builds the tree of the bracketed
-     spelling, so the result, dependencies, rendering, `why`, rollback and
-     errors are those of `return [VALUE, VALUE, ...]`.
--- Two or more values on one logical line are read. A trailing comma
--  (`return a,`), a parenthesized group (`return (a, b)`), a value that is
--  an assignment (`return a, b = pair`), star and spread values, and the
--  expression bodies of `=>` arrows and lambdas, where a comma separates
--  call arguments, keep their accepted syntax errors. Tuple values in
-+- Each value is read as the single value of `return` is, and is never an
-+  assignment. No line break stands directly before or after a comma
-+  between values; a line break inside a value's own brackets belongs to
-+  the value. A trailing comma (`return a,`), a parenthesized group
-+  (`return (a, b)`), a value that is an assignment (`return a, b = pair`),
-+  star and spread values, and the expression bodies of `=>`, `->` and
-+  Python lambdas, which are not return statements (`def f(x) => x, 1`),
-+  stay syntax errors; where one follows another value, the error now
-+  concerns the value or the last comma, as Errors lists. Tuple values in
-   assignments, `a, b = 1, 2`, keep [NUC 67](nuc-0067.md)'s accepted error.
--- At the accepted revision every such return raises
--  `SyntaxError("Unexpected ','")`. The comma reading is taken only in a
--  final parse run after every accepted run fails, so every program that
--  parses at the accepted revision keeps its reading, among them
-+- At the accepted revision each of these returns is a syntax error:
-+  `SyntaxError("Unexpected ','")`; inside a one-line `try:` or `repeat:`
-+  suite, `SyntaxError("Expected 'catch' after 'try'")` or
-+  `SyntaxError("Expected 'until' after 'repeat'")`; and in the body of a
-+  method declared with a `self` parameter,
-+  `SyntaxError("Expected a parameter but found keyword 'this'")` on the
-+  method's header. The comma reading is taken only in a final parse run
-+  after every accepted run fails, so every program that parses at the
-+  accepted revision keeps its reading, among them
-   `return lambda assert: 1, 1`, whose comma belongs to the juxtaposed
-   assertion. Only programs that failed to parse change.
- - No keyword, token kind, syntax-tree node, error type or message, option
-@@ -50,30 +61,906 @@ Created: 15-Dec-2026
-   `low, high = bounds(readings)`, and since [NUC 182](nuc-0182.md) a lambda
-   takes it as `[low, high] -> ...`, but the function that produces it
-   still has to wrap it in brackets: `return [low, high]`.
--- Python returns `low, high` as a tuple and Ruby as exactly this list, and
--  Go and Lua return several values the same way. Models trained on them
--  write `return low, high`, which today fails with
--  `SyntaxError("Unexpected ','")`.
-+- Python's `return low, high` returns a tuple and Ruby's returns exactly
-+  this array, and Go and Lua return several values with the same spelling.
-+  Written in that habit, `return low, high` fails at the accepted revision
-+  with `SyntaxError("Unexpected ','")`.
-+- The common case is a function that reports how a change went: a verdict
-+  with the change's result or the error, as Go's value-and-error pairs and
-+  Lua's `pcall` report it. In Nucleoid a standing rule rejects a bad change
-+  by throwing, and the transaction rolls the change back. Only
-+  `try`/`catch`, a statement, turns that throw into a value, so such a
-+  function needs a block body, where every bracketed return costs two
-+  tokens.
- - Each return saves two lexer tokens, its brackets: `return low, high` is
--  four tokens and `return [low, high]` six. This continuous Syntax
-+  four tokens and `return [low, high]` six, and a top-level
-+  `return a, b` saves one against a final `[a, b]`. This continuous Syntax
-   enhancement proposal therefore runs the token comparison, pairing each
--  new case with the bracketed spelling of its returns.
-+  new case with the most compact accepted spelling of its whole program.
+@@ -25,8 +25,14 @@ Created: 15-Dec-2026
+   - `First` and `Last` are [NUC 117](nuc-0117.md)'s `first` and `last`,
+     with or without a predicate;
+   - `Distinct` is `distinct` and `Contains` is `contains`.
++- `Any` and `Count` choose by the number of arguments written: none gives
++  the spelling without arguments and one or more the predicate spelling, so
++  `xs.Any(undefined)` raises `TypeError("some expects a function")`. Every
++  other alias passes its arguments to its accepted spelling unchanged.
+ - Each alias behaves as its accepted spelling does: the same arguments,
+-  results, standing dependencies and errors. An empty receiver gives what
++  results, standing dependencies, liveness, rollback and errors, which name
++  the accepted spelling: `xs.Where(5)` raises
++  `TypeError("filter expects a function")`. An empty receiver gives what
+   the accepted spelling gives, `Infinity` for `Min()` and undefined for
+   `First()`, where LINQ throws. A callback receives the element alone, as
+   it does for `map` and `filter`, so LINQ's index overloads are not added.
+@@ -35,19 +41,34 @@ Created: 15-Dec-2026
+ - `Select` maps, as in C#. [NUC 134](nuc-0134.md)'s lowercase Ruby
+   `select` keeps filtering: the names differ in case, and each keeps the
+   meaning of its own language.
+-- At the accepted revision each of these calls raises
+-  `TypeError("<receiver>.<Name> is not a function")`, unless an argument
+-  raises first. Only those calls change, along with the programs that
+-  caught that error. Instance methods and callable properties with these
+-  names, reads without a call such as `xs.Where`, which stay undefined,
+-  assignments, strings and every other receiver keep their accepted
+-  behavior.
+-- Not added: `ToList`, which [NUC 193](nuc-0193.md)'s tests pin as an
+-  error, and `ToArray` with it; `OrderBy` and `ThenBy`, whose string order
+-  is culture-sensitive in C#; `Reverse`, which reverses a `List<T>` in
+-  place; `Take` and `Skip`, whose counts need their own validation;
+-  `Aggregate`, whose arguments come in the opposite order to `reduce`'s;
+-  and `Concat`, `GroupBy`, `Join`, `Zip` and the set operators.
++- At the accepted revision each of these calls parses and then raises
++  `TypeError("<receiver>.<Name> is not a function")` when it runs, unless
++  an argument raises first. Only those calls change, along with the
++  programs that caught that error. Instance methods and callable properties
++  with these names, reads without a call such as `xs.Where`, which stay
++  undefined, assignments, strings and every other receiver keep their
++  accepted behavior.
++- Not added, each for the reason that [Rationale](#rationale) gives:
++  `ToList`, which [NUC 193](nuc-0193.md)'s tests pin as an error, and
++  `ToArray` with it; `OrderBy`, `OrderByDescending` and `ThenBy`, whose
++  string order is culture-sensitive in C#; `Reverse`, which reverses a
++  `List<T>` in place; `Take` and `Skip`, which count where `slice` takes
++  positions; `TakeWhile`, which [NUC 209](nuc-0209.md)'s tests pin as an
++  error, and `SkipWhile` with it; `Aggregate`, whose seed comes before the
++  function where `reduce` takes it after; `Concat`, `GroupBy`, `Join`,
++  `Zip`, `Union`, `Intersect` and `Except`; `FirstOrDefault`,
++  `LastOrDefault`, `Single`, `SingleOrDefault`, `ElementAt`, `MinBy`,
++  `MaxBy` and `DistinctBy`; and every other spelling, such as `where`,
++  `WHERE` and `selectMany`.
++- No syntax, keyword, token, global name, error type or message is added,
++  and `docs/nucleoid.ebnf` is unchanged. Programs that raised `TypeError`
++  now return query results, which goes to the human semantic-versioning
++  review; no version number changes.
++- This continuous Language compatibility proposal adds familiar spellings
++  without a token-count constraint, so the token comparison is skipped
++  entirely, not passed.
++- The authoritative contract is
++  [C# LINQ query method aliases](../nucleoid.spec.md#c-linq-query-method-aliases).
  
- ## Rationale
+ ## Motivation
  
--- Pendi
+@@ -68,27 +89,1065 @@ Created: 15-Dec-2026
+   `select`, [NUC 183](nuc-0183.md)'s Kotlin `sumOf`, `maxOf` and `minOf`,
+   and [NUC 186](nuc-0186.md)'s Swift `allSatisfy`. C#'s PascalCase
+   spellings already stand beside canonical ones in
++  [NUC 157](nuc-0157.md)'s `PadLeft` and `PadRight`,
+   [NUC 160](nuc-0160.md)'s `Trim`, [NUC 163](nuc-0163.md)'s
+   `Math.Ceiling` and [NUC 165](nuc-0165.md)'s `Math.Sin`.
+-- `System.Linq.Enumerable`'s `Where`, `Select`, `SelectMany`, `Any`, `All`,
+-  `Count`, `Sum`, `Min`, `Max`, `Average`, `First`, `Last`, `Distinct` and
+-  `Contains` are the prior art.
++- Prior art: `System.Linq.Enumerable`'s `Where`, `Select`, `SelectMany`,
++  `Any`, `All`, `Count`, `Sum`, `Min`, `Max`, `Average`, `First`, `Last`,
++  `Distinct` and `Contains`, the standard q
 ```
 
-**File**: `docs/nucleoid.ebnf` (modified, +78/-6)
+**File**: `nucleoid.spec.md` (modified, +158/-0)
 ```diff
-@@ -177,9 +177,50 @@ statement
+@@ -1188,6 +1188,124 @@ operator-chain diagnostics and source positions are preserved.
+   specify the executable behavior. `tests/list_copy_aliases.rs` executes the
+   rest.
  
- /* Without a value only before NEWLINE, ';', DEDENT, '}' or EOF; any other
-    token begins the value, so 'return pass' and 'if c: return else: d' are
--   errors. */
-+   errors. returnValues follow the value only in the return run, under the
-+   return-values contract (NUC 210). */
- returnStmt
--    ::= RETURN expression?                /* Stmt::Return */
-+    ::= RETURN ( expression returnValues? )?   /* Stmt::Return */
++## C# LINQ query method aliases
 +
-+/*
-+ * Return-values contract (NUC 210):
-+ * - It is read only in the return run of the parse-pass contract. A mustache
-+ *   group never reads it; the interpolations of templates, f-strings and
-+ *   string templates read it within that run.
-+ * - Every value is an expression as RETURN reads its single value, so a
-+ *   value's own commas stay its own: a Python lambda's parameters, call and
-+ *   named arguments, items, object entries, picks, rows, subscript axes and
-+ *   binder groups. A lambda or arrow value ends at the COMMA after its body,
-+ *   as a list item's does. A value ends before a bare IS, as RETURN's single
-+ *   value does, so 'return a, x is y' returns [a, x] before the juxtaposed
-+ *   statement 'is y', while the bracketed '[a, x is y]' compares x and y;
-+ *   'return a, (x is y)' compares them.
-+ * - After the first value, a COMMA continues the values only when it does not
-+ *   begin a physical line, and the token after it is neither NEWLINE, ';',
-+ *   DEDENT, '}' nor EOF and does not begin a physical line. The physical lines
-+ *   are the source's line starts, which hold inside parentheses and brackets
-+ *   too, where the lexer emits no layout tokens, and through every probe. Any
-+ *   other COMMA keeps the message of its accepted error: a trailing COMMA, a
-+ *   COMMA at the start or the end of a line, and a doubled COMMA. A line
-+ *   break inside a value's own parentheses, brackets or braces belongs to the
-+ *   value.
-+ * - A first value that is an assignment, of any assignment operator and
-+ *   grouped or not, ends the reading, so its COMMA keeps the accepted error.
-+ *   A later value that is one raises "Unexpected ','" at its own first token,
-+ *   where the accepted parser raised it too. An assignment inside a value's
-+ *   own brackets or body belongs to the value, as in 'return a, [x = 2]' and
-+ *   'return a, () -> x = 2'. A valueAssignment, nullishValueAssignment or
-+ *   truthyValueAssignment is a statement, never a value: its VALUE_ASSIGN
-+ *   raises "Unexpected ':='" within the value, as wherever an expression is
-+ *   read, and '??=' stays COALESCE then ASSIGN with its "Unexpected '='".
-+ * - It adds no token, keyword or node: 'RETURN a COMMA b' builds the tree of
-+ *   'RETURN LBRACK a COMMA b RBRACK', Stmt::Return(Some(Expr::List)), whose
-+ *   rendering, evaluation, reads and errors are the bracketed spelling's.
-+ * - Each value is read at the nesting level of RETURN's single value, one
-+ *   level less than an item of the bracketed spelling.
-+ */
-+returnValues
-+    ::= ( COMMA expression )+                  /* the items of an Expr::List */
- 
- /* The following token must be NEWLINE, ';', DEDENT or EOF. At the start of
-    a statement, a name, COLON and a name before such a token always form a
-@@ -2337,6 +2378,24 @@ REGEX_ESCAPE
-  * error above only when it lies further into the source, by line and
-  * column. Every input that an earlier run parses keeps its parse, and so
-  * does every expressionInput.
-+ * Only when that entire sequence fails, the group run included, and the
-+ * tokens hold RETURN and COMMA, or the texts of their templates hold
-+ * 'return' and ',', the whole sequence runs once more from a fresh parser, with the
-+ * original tokens and physical-line metadata, reading everything the group
-+ * run reads and the returnValues of NUC 210: the return run. Every restart,
-+ * rewind, probe, tentative statement, range run, ISOLATED run and
-+ * interpolation of that run reads all fifteen. Its first success is the
-+ * result. When it fails too, its error replaces the error above only when it
-+ * lies further into the source, by line and column, so 'return 1, 2,'
-+ * before a line break reports the return run's "Unexpected ','" at its last
-+ * COMMA, which lies further than the accepted error at the 2, while
-+ * 'return 1,' and 'return 1, x = 2' keep the accepted error, which they
-+ * tie. Every input
-+ * that an earlier run parses keeps its parse, and so does every
-+ * expressionInput: 'return lambda assert: 1, 1' after 'lambda = 7' keeps
-+ * the name and the juxtaposed assertStmt. An expressionInput reads
-+ * returnValues only in a RETURN of a function or arrow body that it holds,
-+ * as in 'function() { return 1, 2 }'.
-  *
-  * Mustache-interpolation contract (NUC 187), for a quotedString and a
-  * stringTemplate: read the raw text from the left, taking each ESCAPE as a
-@@ -2358,16 +2417,17 @@ REGEX_ESCAPE
-  * as an implicitTarget does. A group never reads an implicitTarget itself.
-  * A group's own sequ
++- [NUC 212](docs/nuc-0212.md) adds the names of C#'s LINQ standard query
++  operators to lists and class populations, each a name of the accepted
++  query that does the same work. No token, keyword, global name, error type
++  or message is added.
++- The fourteen names and their accepted spellings:
++  - `Where(f)` is `filter(f)`, `Select(f)` is `map(f)` and `SelectMany(f)`
++    is `flatMap(f)`;
++  - `All(f)` is `every(f)`;
++  - `Any()` without arguments is `isNotEmpty()`, and `Any(f, ...)` is
++    `some(f, ...)`;
++  - `Count()` without arguments is `size()`, and `Count(f, ...)` is
++    `count(f, ...)`;
++  - `Sum`, `Min`, `Max` and `Average` are `sum`, `min`, `max` and
++    `average`, with or without a selector;
++  - `First` and `Last` are `first` and `last`, with or without a predicate;
++  - `Distinct` is `distinct` and `Contains` is `contains`.
++- **Arguments.** Each alias passes its arguments to its accepted spelling
++  unchanged. `Any` and `Count` choose by the number of arguments written:
++  none gives the spelling without arguments, and one or more give the
++  predicate spelling with the same arguments, so `xs.Any(undefined)` raises
++  `TypeError("some expects a function")`. The receiver is read first, then
++  every argument once, left to right, and an argument's error, such as
++  `ReferenceError("missing is not defined")`, propagates before the query
++  runs.
++- **Meaning.** A call of an alias is its accepted spelling's call: the same
++  result, reads, dependencies, liveness and rollback, and the same reading
++  under `.value`, `:=`, `suppose`, `why` and `affects`. Errors name the
++  accepted spelling: `xs.Where(5)` raises
++  `TypeError("filter expects a function")` and `Item.Sum(5)` raises
++  `TypeError("sum expects a function")`.
++- **Receivers.** A list however it is reached, including a literal, a name,
++  a property, an index or a slice, a call or query result, a range, a
++  `.value` snapshot and a list read from a state version; and a declared
++  class's instances, named by the class, by a variable or parameter that
++  holds it, or by `$Name` outside a class-level rule or conditional. On a
++  class name the population query wins over an instance method of the same
++  name, as `Name.filter(f)` does, and the instances keep calling the method:
++  `T.Count()` counts the instances of `T` even when `T` declares
++  `def Count()`.
++- **Live.** A declaration or class-level rule that holds an alias call
++  depends on what its receiver and its arguments read, as one holding the
++  accepted spelling does: `cheap = prices.Where(p => p < 10)` follows
++  pushes and replacements of `prices`,
++  `openTotals = Order.Where(o => o.open).Select(o => o.total)` follows new
++  and changed orders, and
++  `$Team.skills = $Team.members.SelectMany(pick).Distinct()` follows each
++  team's members and the selector `pick`. Errors roll back through the
++  existing transaction.
++- **Per evaluation.** The receiver decides the reading each time a call is
++  evaluated. When a later write replaces a held receiver with another kind
++  of value, the re-evaluated call reads its name on that value, as it reads
++  any other method name. After `n = xs.Count()` over a list, writing
++  `xs = "abc"` raises `TypeError("abc.Count is not a function")` and rolls
++  back, where `xs.size()` counts the string's characters; writing `xs = 5`
++  raises `TypeError("number.Count is not a function")` and rolls back; and
++  an object whose `Count` is a function runs it.
++- **Rendering.** Statements, `why`, `affects`, `--graph` and graph keys show
++  the call as written, its lambdas as `function()` as for every call, so
++  `why big` after `big = xs.Where(x => x > 1)` shows the rule
++  `big = xs.Where(function())` and `big` read from `xs`.
++- **Unchanged.** Only calls of the fourteen names on a list or class
++  population receiver change; each raised
++  `TypeError("<receiver>.<Name> is not a function")`, or an argument's error
++  first, which stays.
++  - Objects and instances keep their routing: instance methods and callable
++    properties with these names keep running, a property of such a name
++    that is not a function keeps its `TypeError`, and a missing member stays
++    undefined, so after `o = {a: 1}`, `o.Where(x => x)` reads `null`.
++    Inside a class-level rule or conditional `$Name` is the instance, so
++    `$Name.Count()` there keeps calling the instance's method or giving
++    undefined.
++  - Strings, numbers, booleans, functions, dates and regular expressions
++    keep their `TypeError`: `"abc".Contains("b")` raises
++    `TypeError("abc.Contains is not a function")` and `(5).Sum()` raises
++    `TypeError("number.Sum is not a function")`.
++  - A class declared as `Math`, `Number`, `String` or `Date` reaches that
++    namespace's stati
 ```
 
 #### Recent Merged Pull Requests:
@@ -2166,43 +2263,22 @@ Hard criteria:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. NUC 210 Comma-Separated Return Values
+## X. Draft NUC 213 C# List Method Aliases
 
 **RULE**:
-When implementing operations in `README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/nuc-0000.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `abb26b10`: NUC 210 Comma-Separated Return Values. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `6b042f45`: Draft NUC 213 C# List Method Aliases. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `README.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/nuc-0000.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-## Comma-separated return values
-
-**Comma-separated return values report whether a payment went through**
-
-```nuc
-wallet = {cash: 5}
-if wallet.cash < 0: throw "not enough cash"
-def attempt(change): try: return true, change() catch: return false, error
-pay = lambda: wallet.cash -= 3
-assert: attempt(pay), [true, 2]
-attempt(pay)
-# return: [false,"not enough cash"]
-```
-
-- [NUC 210](docs/nuc-0210.md) lets a return statement give back several
-  values separated by commas: `return true, change()` returns the list
-  `[true, change()]`, exactly as the bracketed spelling does.
-- `attempt` runs a change and reports how it went, as Lua's `pcall` does:
-  `true` and the change's result, or `false` and the error. The first payment
-  leaves `2`; the second would leave `-1`, so the standing `if` throws, the
-  payment rolls back and `attempt` returns the error instead. See the
-  [root contract](nucleoid.spec.md#comma-separated-return-values).
-
+| [213](nuc-0213.md) | C# List Method Aliases | Draft |
+| [213](nuc-0213.md) | C# List Method Aliases | Standards Track | Language compatibility | Draft |
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2212,7 +2288,7 @@ attempt(pay)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `abb26b10` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `6b042f45` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

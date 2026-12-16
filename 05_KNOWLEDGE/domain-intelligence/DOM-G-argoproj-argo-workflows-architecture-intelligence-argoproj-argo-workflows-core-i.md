@@ -4,24 +4,24 @@
 {
   "source_repository": "argoproj/argo-workflows",
   "source_url": "https://github.com/argoproj/argo-workflows",
-  "source_version": "0cf65ed2",
+  "source_version": "2de515af",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-15T05:09:40.028Z",
+  "timestamp": "2026-12-16T07:39:46.610Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-argoproj-argo-workflows",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [argoproj/argo-workflows](https://github.com/argoproj/argo-workflows) (Revision: `0cf65ed2`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-15T05:09:40.028Z`  
+> **Provenance**: Harvested from [argoproj/argo-workflows](https://github.com/argoproj/argo-workflows) (Revision: `2de515af`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-16T07:39:46.610Z`  
 > **Learning ID**: `learn-github-argoproj-argo-workflows`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: A (Human & Need Intelligence), H (Technical Construction Intelligence), L (Deployment & Operations Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 68%
+- **Secondary Corroborating Domains**: A (Human & Need Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), E (Creative Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 71%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from argoproj/argo-workflows:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/argoproj-argo-workflows-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/argoproj/argo-workflows](https://github.com/argoproj/argo-workflows))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-15T05:09:37.970Z  
+> **Harvest Timestamp**: 2026-12-16T07:39:44.017Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Workflow Engine for Kubernetes
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 17159 stars
+- **Stars / Engagement**: 17160 stars
 
 ---
 
@@ -1130,13 +1130,13 @@ func validateNoCycles(depGraph map[string][]string) error {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #17966** (2026-12-14): **chore(deps): update module github.com/argoproj/argo-events to v1.9.14 (main)**
-  *Symptoms*: This PR contains the following updates:  | Package | Change | [Age](https://docs.renovatebot.com/merge-confidence/) | [Adoption](https://docs.renovatebot.com/merge-confidence/) | [Passing](https://docs.renovatebot.com/merge-confidence/) | [Confidence](https://docs.renovatebot.com/merge-confidence/) | |---|---|---|---|---|---| | [github.com/argoproj/argo-events](https://redirect.github.com/argoproj/argo-events) | `v1.9.13` → `v1.9.14` | ![age](https://developer.mend.io/api/mc/badges/age/go/github.com%2fargoproj%2fargo-events/v1.9.14?slim=true) | ![adoption](https://developer.mend.io/api/mc/badges/adoption/go/github.com%2fargoproj%2fargo-events/v1.9.14?slim=true) | ![passing](https://developer.mend.io/api/mc/badges/compatibility/go/github.com%2fargoproj%2fargo-events/v1.9.13/v1.9.14?slim=true) | ![confidence](https://developer.mend.io/api/mc/badges/confidence/go/github.com%2fargoproj%2fargo-events/v1.9.13/v1.9.14?slim=true) |  ---  ### Release Notes  <details> <summary>argoproj/argo-events (github.com/argoproj/argo-events)</summary>  ### [`v1.9.14`](https://redirect.github.com/argoproj/argo-events/compare/v1.9.13...v1.9.14)  [Compare Source](https://redirect.github.com/argoproj/argo-events/compare/v1.9.13...v1.9.14)  </details>  ---  ### Configuration  📅 **Schedule**: (UTC)  - Branch creation   - At any time (no schedule defined) - Automerge   - At any time (no schedule defined)  🚦 **Automerge**: Enabled.  ♻ **Rebasing**: Whenever PR is behind base branch, or you tick the reb
-  **Post-Mortem & Fix Analysis**:
-  > ## [Codecov](https://app.codecov.io/gh/argoproj/argo-workflows/pull/17966?dropdown=coverage&src=pr&el=h1&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=argoproj) Report :white_check_mark: All modified and coverable lines are covered by tests. :white_check_mark: Project coverage is 66.20%. Comparing base ([`6cecd40`](https://app.codecov.io/gh/argoproj/argo-workflows/commit/6cecd40929d4f2592cb469030fab128fa6d2692b?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=argoproj)) to head ([`1da8b8f`](https://app.codecov.io/gh/argoproj/argo-workflows/commit/1da8b8f76774a5dd1485cb5c8b20856992004512?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=argoproj)).  <details><summary>Additional details and impacted files</summary>    ```diff @@            Coverage Diff             @@ ##             main   #17966      +/-   
+- **Issue #17993** (2026-12-15): **chore(deps): update module github.com/aws/aws-sdk-go-v2/config to v1.34.0 (main)**
+  *Symptoms*: This PR contains the following updates:  | Package | Change | [Age](https://docs.renovatebot.com/merge-confidence/) | [Adoption](https://docs.renovatebot.com/merge-confidence/) | [Passing](https://docs.renovatebot.com/merge-confidence/) | [Confidence](https://docs.renovatebot.com/merge-confidence/) | |---|---|---|---|---|---| | [github.com/aws/aws-sdk-go-v2/config](https://redirect.github.com/aws/aws-sdk-go-v2) | `v1.33.30` → `v1.34.0` | ![age](https://developer.mend.io/api/mc/badges/age/go/github.com%2faws%2faws-sdk-go-v2%2fconfig/v1.34.0?slim=true) | ![adoption](https://developer.mend.io/api/mc/badges/adoption/go/github.com%2faws%2faws-sdk-go-v2%2fconfig/v1.34.0?slim=true) | ![passing](https://developer.mend.io/api/mc/badges/compatibility/go/github.com%2faws%2faws-sdk-go-v2%2fconfig/v1.33.30/v1.34.0?slim=true) | ![confidence](https://developer.mend.io/api/mc/badges/confidence/go/github.com%2faws%2faws-sdk-go-v2%2fconfig/v1.33.30/v1.34.0?slim=true) |  ---  ### Release Notes  <details> <summary>aws/aws-sdk-go-v2 (github.com/aws/aws-sdk-go-v2/config)</summary>  ### [`v1.34.0`](https://redirect.github.com/aws/aws-sdk-go-v2/blob/HEAD/CHANGELOG.md#Release-2026-08-25)  #### General Highlights  - **Dependency Update**: Update to smithy-go v1.27.10. - **Dependency Update**: Updated to the latest SDK module versions  #### Module Highlights  - `github.com/aws/aws-sdk-go-v2`: v1.43.8   - **Bug Fix**: Make X-Amz-Checksum-Mode appear on query parameters on presigned URLs - `github.com/aw
 
-- **Issue #17965** (2026-12-14): **chore(deps): update dependency prettier to v3.10.3 (main)**
-  *Symptoms*: This PR contains the following updates:  | Package | Change | [Age](https://docs.renovatebot.com/merge-confidence/) | [Adoption](https://docs.renovatebot.com/merge-confidence/) | [Passing](https://docs.renovatebot.com/merge-confidence/) | [Confidence](https://docs.renovatebot.com/merge-confidence/) | |---|---|---|---|---|---| | [prettier](https://prettier.io) ([source](https://redirect.github.com/prettier/prettier)) | [`3.10.2` → `3.10.3`](https://renovatebot.com/diffs/npm/prettier/3.10.2/3.10.3) | ![age](https://developer.mend.io/api/mc/badges/age/npm/prettier/3.10.3?slim=true) | ![adoption](https://developer.mend.io/api/mc/badges/adoption/npm/prettier/3.10.3?slim=true) | ![passing](https://developer.mend.io/api/mc/badges/compatibility/npm/prettier/3.10.2/3.10.3?slim=true) | ![confidence](https://developer.mend.io/api/mc/badges/confidence/npm/prettier/3.10.2/3.10.3?slim=true) |  ---  ### Release Notes  <details> <summary>prettier/prettier (prettier)</summary>  ### [`v3.10.3`](https://redirect.github.com/prettier/prettier/blob/HEAD/CHANGELOG.md#3103)  [Compare Source](https://redirect.github.com/prettier/prettier/compare/3.10.2...3.10.3)  [diff](https://redirect.github.com/prettier/prettier/compare/3.10.2...3.10.3)  ##### JavaScript: Fix extra semicolon after an ignored exported declaration ([#&#8203;20716](https://redirect.github.com/prettier/prettier/pull/20716) by [@&#8203;MIbtehajNasar](https://redirect.github.com/MIbtehajNasar), [#&#8203;20719](https://redirect.github.co
+- **Issue #17992** (2026-12-15): **chore(deps): update dependency cronstrue to v3.69.0 (main)**
+  *Symptoms*: This PR contains the following updates:  | Package | Change | [Age](https://docs.renovatebot.com/merge-confidence/) | [Adoption](https://docs.renovatebot.com/merge-confidence/) | [Passing](https://docs.renovatebot.com/merge-confidence/) | [Confidence](https://docs.renovatebot.com/merge-confidence/) | |---|---|---|---|---|---| | [cronstrue](https://redirect.github.com/bradymholt/cronstrue) ([source](https://redirect.github.com/bradymholt/cRonstrue)) | [`3.67.0` → `3.69.0`](https://renovatebot.com/diffs/npm/cronstrue/3.67.0/3.69.0) | ![age](https://developer.mend.io/api/mc/badges/age/npm/cronstrue/3.69.0?slim=true) | ![adoption](https://developer.mend.io/api/mc/badges/adoption/npm/cronstrue/3.69.0?slim=true) | ![passing](https://developer.mend.io/api/mc/badges/compatibility/npm/cronstrue/3.67.0/3.69.0?slim=true) | ![confidence](https://developer.mend.io/api/mc/badges/confidence/npm/cronstrue/3.67.0/3.69.0?slim=true) |  ---  ### Release Notes  <details> <summary>bradymholt/cRonstrue (cronstrue)</summary>  ### [`v3.69.0`](https://redirect.github.com/bradymholt/cRonstrue/releases/tag/v3.69.0)  [Compare Source](https://redirect.github.com/bradymholt/cRonstrue/compare/v3.68.0...v3.69.0)  #### What's Changed  - Remove doubled spaces around Chinese (Simplified) day numbers by [@&#8203;zzoraemon043](https://redirect.github.com/zzoraemon043) in [#&#8203;480](https://redirect.github.com/bradymholt/cRonstrue/pull/480)  **Full Changelog**: <https://github.com/bradymholt/cRonstrue/compare/v
+  **Post-Mortem & Fix Analysis**:
+  > ## [Codecov](https://app.codecov.io/gh/argoproj/argo-workflows/pull/17992?dropdown=coverage&src=pr&el=h1&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=argoproj) Report :white_check_mark: All modified and coverable lines are covered by tests. :white_check_mark: Project coverage is 66.21%. Comparing base ([`50737e0`](https://app.codecov.io/gh/argoproj/argo-workflows/commit/50737e0892a236b79b6c00b398f5300e9d3e0996?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=argoproj)) to head ([`a135728`](https://app.codecov.io/gh/argoproj/argo-workflows/commit/a135728ce75b702af2b3a174eb689f99c33c2cbc?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=argoproj)).  <details><summary>Additional details and impacted files</summary>    ```diff @@            Coverage Diff             @@ ##             main   #17992      +/-   
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1153,431 +1153,512 @@ func validateNoCycles(depGraph map[string][]string) error {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `b673b8ca` (2026-12-14)
-**Commit Message**: ci: fail fast with the Tilt log when an E2E image build fails (#17927)
+### Incident Patch 1: `50737e08` (2026-12-15)
+**Commit Message**: fix(ui): update react-markdown to v10 to render Markdown tables (#17949)
 
-Signed-off-by: Alan Clucas <[REDACTED_EMAIL]>
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+Signed-off-by: Riccardo Capraro <[REDACTED_EMAIL]>
 
-**File**: `.github/workflows/ci-build.yaml` (modified, +7/-26)
+**File**: `ui/e2e/fixtures/workflows.ts` (modified, +1/-1)
 ```diff
-@@ -417,28 +417,18 @@ jobs:
-       - name: Build images and start Argo in-cluster
-         # tilt builds the production images, deploys them, and then keeps
-         # running through the test steps so its port-forwards (argo-server,
--        # minio, databases) keep serving the tests over localhost. `tilt wait`
--        # gates on every resource (image builds, deploys, readiness probes)
--        # becoming Ready; the step timeout bounds the wait.
-+        # minio, databases) keep serving the tests over localhost.
-+        # hack/tilt/wait-ready.sh gates on every resource (image builds, deploys,
-+        # readiness probes) becoming Ready.
-         run: |
-           tilt up --stream -- --mode=ci --profile=${{matrix.profile}} \
-             --api=${{matrix.use-api}} \
-             --secure=${{matrix.secure || 'false'}} \
-             --auth-mode=${{matrix.auth-mode || 'client'}} \
-             --initless=${{matrix.initless || 'false'}} \
-             --pod-status-capture-finalizer=true > /tmp/tilt.log 2>&1 &
--          # resources only register once the Tiltfile finishes evaluating; wait
--          # for one we know is always defined before trusting `--all`, which
--          # would otherwise pass on the (Tiltfile) resource alone
--          until tilt get uiresource workflow-controller >/dev/null 2>&1; do
--            echo "waiting for Tilt to load..."
--            sleep 2
--          done
--          until tilt wait --for=condition=Ready uiresource --all --timeout=15s 2>/dev/null; do
--            echo "waiting for Tilt resources to become ready..."
--            tilt get uiresources 2>/dev/null || true
--            sleep 5
--          done
-+          # fails at once on a build error; gives up before the step timeout
-+          hack/tilt/wait-ready.sh 840
-         timeout-minutes: 15
-       - name: Validate release manifests
-         run: make manifests-validate
-@@ -689,17 +679,8 @@ jobs:
-             --auth-mode=client \
-             --base-href=${{ matrix.base-href }} \
-             --pod-status-capture-finalizer=true > /tmp/tilt.log 2>&1 &
--          # resources only register once the Tiltfile finishes evaluating; wait
--          # for one we know is always defined before trusting `--all`
--          until tilt get uiresource workflow-controller >/dev/null 2>&1; do
--            echo "waiting for Tilt to load..."
--            sleep 2
--          done
--          until tilt wait --for=condition=Ready uiresource --all --timeout=15s 2>/dev/null; do
--            echo "waiting for Tilt resources to become ready..."
--            tilt get uiresources 2>/dev/null || true
--            sleep 5
--          done
-+          # fails at once on a build error; gives up before the step timeout
-+          hack/tilt/wait-ready.sh 840
-         timeout-minutes: 15
-       - name: Wait for argo-server
-         # Tilt (--mode=ci) keeps its argo-server port-forward on :2746 serving
+@@ -8,7 +8,7 @@ import {NAMESPACE} from './auth';
+ export const TEST_LABEL = 'workflows.argoproj.io/test';
+ 
+ export interface TestResource {
+-    metadata: {generateName?: string; name?: string; namespace?: string; labels?: Record<string, string>};
++    metadata: {generateName?: string; name?: string; namespace?: string; labels?: Record<string, string>; annotations?: Record<string, string>};
+     spec: unknown;
+ }
+ 
 ```
 
-**File**: `hack/tilt/wait-ready.sh` (added, +71/-0)
+**File**: `ui/e2e/pages/workflow-list-page.ts` (modified, +18/-13)
 ```diff
-@@ -0,0 +1,71 @@
-+#!/usr/bin/env bash
-+# Wait for every resource of a running `tilt up` to become ready, for CI.
-+#
-+# `tilt up` does not retry a failed build until its files change, so a build
-+# error fails at once, with that resource's log, instead of polling until the
-+# step times out. Tilt's own output goes to a file that the "Failure debug -
-+# logs" step prints, so each failure here points there.
-+#
-+# Usage: hack/tilt/wait-ready.sh [TIMEOUT_SECONDS]
-+# Keep TIMEOUT_SECONDS below the step's timeout-minutes, so this reports what is
-+# not ready before GitHub kills the step.
-+set -euo pipefail
+@@ -23,23 +23,21 @@ export class WorkflowListPage {
+         return this.page.locator(`a[href*="/workflows/${NAMESPACE}/${name}"]`);
+     }
+ 
++    /** The whole list row: its name link, status cell, SHOW/HIDE toggle and drawer. */
++    rowContainer(name: string): Locator {
++        return this.page.locator('.workflows-list__row-container').filter({has: this.row(name)});
++    }
 +
-+timeout_seconds=${1:-840}
-+debug_hint="The full Tilt log is printed by the 'Failure debug - logs' step at the end of this job."
+     /** The phase icon within a given row's status cell. */
+     rowStatusIcon(name: string): Locator {
+         // Scope to the row container holding this workflow's name link, then its
+         // status cell (a stable data-testid), rather than walking the row markup.
+-        return this.page
+-            .locator('.workflows-list__row-container')
+-            .filter({has: this.row(name)})
+-            .getByTestId('workflow-status')
+-            .locator('i');
++        return this.rowContainer(name).getByTestId('workflow-status').locator('i');
+     }
+ 
+     /** A given row's ARCHIVED cell: `true` for a workflow served from the archive. */
+     rowArchived(name: string): Locator {
+-        return this.page
+-            .locator('.workflows-list__row-container')
+-            .filter({has: this.row(name)})
+-            .getByTestId('workflow-archived');
++        return this.rowContainer(name).getByTestId('workflow-archived');
+     }
+ 
+     async filterByName(name: string): Promise<void> {
+@@ -73,10 +71,17 @@ export class WorkflowListPage {
+ 
+     /** The selection checkbox in a given workflow's row, which arms the bulk toolbar. */
+     rowCheckbox(name: string): Locator {
+-        return this.page
+-            .locator('.workflows-list__row-container')
+-            .filter({has: this.row(name)})
+-            .locator('input[type=checkbox]');
++        return this.rowContainer(name).locator('input[type=checkbox]');
++    }
 +
-+# Print an error annotation (GitHub needs %, CR and LF escaped) and exit.
-+fail() {
-+  local msg="$1 $debug_hint"
-+  msg=${msg//'%'/'%25'}
-+  msg=${msg//$'\r'/'%0D'}
-+  msg=${msg//$'\n'/'%0A'}
-+  echo "::error::$msg"
-+  exit 1
-+}
++    /** Clicks a given row's SHOW/HIDE toggle, which opens or closes its drawer. */
++    async toggleDrawer(name: string): Promise<void> {
++        await this.rowContainer(name).locator('.workflows-row__action').click();
++    }
 +
-+show_status() {
-+  tilt get uiresources -o custom-columns=NAME:.metadata.name,BUILD:.status.updateStatus,RUNTIME:.status.runtimeStatus 2>/dev/null || true
-+}
++    /** A given row's drawer, which renders the title and description annotations as Markdown. */
++    drawer(name: string): Locator {
++        return this.rowContainer(name).locator('.workflow-drawer');
+     }
+ 
+     /** A bulk action button, enabled only while at least one row is selected. */
+```
+
+**File**: `ui/e2e/tests/workflow-list.spec.ts` (modified, +12/-0)
+```diff
+@@ -22,3 +22,15 @@ test('lists submitted workflows, filters by name, and opens details', async ({ap
+     await workflowListPage.openWorkflow(wanted);
+     await expect(page).toHaveURL(new RegExp(`/workflows/${api.namespace}/${wanted}`));
+ });
 +
-+# Fail with each errored resource's log if any build or deploy has failed.
-+check_build_errors() {
-+  local errored
-+  errored=$(tilt get uiresources -o jsonpath='{range .items[?(@.status.updateStatus=="error")]}{.metadata.name}{"\n"}{end}' 2>/dev/null) || return 0
-+  [ -n "$errored" ] || return 0
-+  show_status
-+  local resource
-+  while read -r resource; do
-+    echo "::group::Tilt log for $resource (last 100 lines)"
-+    tilt logs "$resource" 2>&1 | tail -n 100 || true
-+    # the log need not end in a newline, and ::endgroup:: must start a line
-+    printf '\n::endgroup::\n'
-+  done <<< "$errored"
-+  fail "Tilt failed to build or deploy: ${errored//$'\n'/, }. Its log is above."
-+}
++test('renders a Markdown table in a workflow description', async ({api, workflowListPage}) => {
++    const workflow = echoWorkflow('markdown e2e');
++    workflow.metadata.annotations = {'workflows.argoproj.io/description': '| a | b |\n|---|---|\n| 1 | 2 |'};
++    const name = await api.submitWorkflow(workflow);
++    await api.waitForPhase(name, 'Succeeded');
 +
-+check_deadline() {
-+  if (( SECONDS >= timeout_seconds )); then
-+    show_status
-+    fail "Tilt resources were not ready after ${timeout_seconds}s: $1"
-+  fi
-+}
++    await workflowListPage.goto();
++    await workflowListPage.toggleDrawer(name);
 +
-+# Resources only register once the Tiltfile finishes evaluating; wait for one
-+# we know is always defined before trusting `--all`, which would otherwise pass
-+# on the (Tiltfile) resource alone.
-+until tilt get uiresource workflow-controller >/dev/null 2>&1; do
-+  echo "waiting for Tilt to load..."
-+  check_build_errors
-+  check_deadline "the Tiltfile did not finish loading."
-+  sleep 2
-+done
++    await expect(workflowListPage.drawer(name).getByRole('cell', {name: '2'})).toBeVisible();
++});
+```
+
+**File**: `ui/package.json` (modified, +1/-1)
+```diff
+@@ -35,7 +35,7 @@
+         "react-chartjs-2": "^2.11.2",
+         "react-datepicker": "^4.25.0",
+         "react-dom": "^18.3.1",
+-        "react-markdown": "^8.0.7",
++        "react-markdown": "^10.1.0",
+         "react-monaco-editor": "^0.50.1",
+         "react-router": "^4.3.1",
+         "react-router-dom": "^4.2.2",
+```
+
+**File**: `ui/yarn.lock` (modified, +214/-428)
+```diff
+@@ -2063,7 +2063,14 @@
+   dependencies:
+     "@types/ms" "*"
+ 
+-"@types/estree@^1.0.8":
++"@types/estree-jsx@^1.0.0":
++  version "1.0.5"
++  resolved "https://registry.yarnpkg.com/@types/estree-jsx/-/estree-jsx-1.0.5.tgz#858a88ea20f34fe65111f005a689fa1ebf70dc18"
++  integrity sha512-52CcUVNFyfb1A2ALocQw/Dd1BQFNmSdkuC3BkZ6iqhdMfQz7JWOFRuJFloOzjk+6WijU56m9oKXFAXc7o3Towg==
++  dependencies:
++    "@types/estree" "*"
 +
-+until tilt wait --for=condition=Ready uiresource --all --timeout=15s 2>/dev/null; do
-+  echo "waiting for Tilt resources to become ready..."
-+  check_build_errors
-+  check_deadline "see the BUILD and RUNTIME columns above."
-+  show_status
-+  sleep 5
-+done
-+show_status
++"@types/estree@*", "@types/estree@^1.0.0", "@types/estree@^1.0.8":
+   version "1.0.11"
+   resolved "https://registry.yarnpkg.com/@types/estree/-/estree-1.0.11.tgz#34689679c1d4868100519b746d3f9d21d4a6954b"
+   integrity sha512-YBdNe5JcjYR0sPhJW1QIeRCmI11YhYvaRuGCs9+WCeTTb+Yhb2BE2XMe5/wAqF10FK5g3+q1PDhQABfT7aX0gg==
+@@ -2095,12 +2102,12 @@
+   dependencies:
+     "@types/node" "*"
+ 
+-"@types/hast@^2.0.0":
+-  version "2.3.8"
+-  resolved "https://registry.yarnpkg.com/@types/hast/-/hast-2.3.8.tgz#4ac5caf38b262b7bd5ca3202dda71f0271635660"
+-  integrity sha512-aMIqAlFd2wTIDZuvLbhUT+TGvMxrNC8ECUIVtH6xxy0sQLs3iu6NO8Kp/VT5je7i5ufnebXzdV1dNDMnvaH6IQ==
++"@types/hast@^3.0.0":
++  version "3.0.5"
++  resolved "https://registry.yarnpkg.com/@types/hast/-/hast-3.0.5.tgz#48020de4c0e63492f4ca9db42068c108f68b7f8f"
++  integrity sha512-rp/ezSWaD1m44dPKICGhiskI13nVr7qTloFwDa/IYkhhf5nzwP+zIQcIJh3WIFSBOy/H1PzB40jPjMDksN4F+g==
+   dependencies:
+-    "@types/unist" "^2"
++    "@types/unist" "*"
+ 
+ "@types/history@^4.6.2", "@types/history@^4.7.11":
+   version "4.7.11"
+@@ -2156,13 +2163,6 @@
+   resolved "https://registry.yarnpkg.com/@types/json-schema/-/json-schema-7.0.15.tgz#596a1747233694d50f6ad8a7869fcb6f56cf5841"
+   integrity sha512-5+fP8P8MFNC+AyZCDxrB2pkZFPGzqQWUzpSeuuVLvm8VMcorNYavBqoFcxK8bQz4Qsbn4oUEEem4wDLfcysGHA==
+ 
+-"@types/mdast@^3.0.0":
+-  version "3.0.15"
+-  resolved "https://registry.yarnpkg.com/@types/mdast/-/mdast-3.0.15.tgz#49c524a263f30ffa28b71ae282f813ed000ab9f5"
+-  integrity sha512-LnwD+mUEfxWMa1QpDraczIn6k0Ee3SMicuYSSzS6ZYl2gKS09EClnJYGd8Du6rfc5r/GZEk5o1mRb8TaTj03sQ==
+-  dependencies:
+-    "@types/unist" "^2"
+-
+ "@types/mdast@^4.0.0":
+   version "4.0.4"
+   resolved "https://registry.yarnpkg.com/@types/mdast/-/mdast-4.0.4.tgz#7ccf72edd2f1aa7dd3437e180c64373585804dd6"
+@@ -2202,7 +2202,7 @@
+   resolved "https://registry.yarnpkg.com/@types/prettier/-/prettier-2.7.3.tgz#3e51a17e291d01d17d3fc61422015a933af7a08f"
+   integrity sha512-+68kP9yzs4LMp7VNh8gdzMSPZFL44MLGqiHWvttYJe+6qnuVr4Ek9wSBQoveqY/r+LwjCcU29kNVkidwim+kYA==
+ 
+-"@types/prop-types@*", "@types/prop-types@^15.0.0", "@types/prop-types@^15.7.11":
++"@types/prop-types@*", "@types/prop-types@^15.7.11":
+   version "15.7.15"
+   resolved "https://registry.yarnpkg.com/@types/prop-types/-/prop-types-15.7.15.tgz#e6e5a86d602beaca71ce5163fadf5f95d70931c7"
+   integrity sha512-F6bEyamV9jKGAFBEmlQnesRPGOQqS2+Uwi0Em15xenOxHaf2hv6L8YCVn3rPdPJOiJfPiCnLIRyvwVaqMY3MIw==
+@@ -2340,16 +2340,16 @@
+     "@types/node" "*"
+     form-data "^4.0.0"
+ 
+-"@types/unist@*", "@types/unist@^2", "@types/unist@^2.0.0":
+-  version "2.0.10"
+-  resolved "https://registry.yarnpkg.com/@types/unist/-/unist-2.0.10.tgz#04ffa7f406ab628f7f7e97ca23e290cd8ab15efc"
+-  integrity sha512-IfYcSBWE3hLpBg8+X2SEa8LVkJdJEkT2Ese2aaLs3ptGdVtABxndrMaxuFlQ1qdFf9Q5rDvDpxI3WwgvKFAsQA==
+-
+-"@types/unist@^3.0.0":
++"@types/unist@*", "@types/unist@^3.0.0":
+   version "3.0.3"
+   resolved "https://registry.yarnpkg.com/@types/unist/-/unist-3.0.3.tgz#acaab0f919ce69cce629c2d4ed2eb4adc1b6c20c"
+   integrity sha512-ko/gIFJRv177XgZsZcBwnqJN5x/Gien8qNOn0D5bQU/zAzVf9Zt3BlcUiLqhV9y4ARk0GbT3tnUiPNgnTXzc/Q==
+ 
++"@types/unist@^2.0.0":
++  version "2.0.10"
++  resolved "https://registry.yarnpkg.com/@types/unist/-/unist-2.0.10.tgz#04ffa7f406ab628f7f7e97ca23e290cd8ab15efc"
++  integrity sha512-IfYcSBWE3hLpBg8+X2SEa8LVkJdJEkT2Ese2aaLs3ptGdVtABxndrMaxuFlQ1qdFf9Q5rDvDpxI3WwgvKFAsQA==
++
+ "@types/uuid@^9.0.7":
+   version "9.0.8"
+   resolved "https://registry.yarnpkg.com/@types/uuid/-/uuid-9.0.8.tgz#7545ba4fc3c003d6c756f651f3bf163d8f0f29ba"
+@@ -2467,7 +2467,7 @@
+     "@typescript-eslint/types" "6.21.0"
+     eslint-visitor-keys "^3.4.1"
+ 
+-"@ungap/structured-clone@^1.2.0", "@ungap/structured-clone@^1.3.0":
++"@ungap/structured-clone@^1.0.0", "@ungap/structured-clone@^1.2.0", "@ungap/structured-clone@^1.3.0":
+   version "1.4.0"
+   resolved "https://registry.yarnpkg.com/@ungap/structured-clone/-/structured-clone-1.4.0.tgz#5e2e1374c0a30b5a42e8b083523a225c6945f88a"
+   integrity sha512-1mEZtMKPM09vDmQt5y7YvmN2+DFTP7Tg0EWXdic8/C6VRnpb33e4ghisCIE3WZjsE2N8mf+QV1Zqh7ZFYLWInQ==
+@@ -3359,11 +3359,26 @@ char-regex@^1.0.2:
+   resolved "https://registry.yarnpkg.com/char-regex/-/char-regex-1.0.2.tgz#d744358226217f981ed58f479b1d6bcc29545dcf"
+   integrity sha512-kWWXztvZ5SBQV+eRgKFeh8q5sLuZY2+8WUIzlxWVTg+oGwY14qylx1KbKzHd8P6ZYkAg0xyIDU9JMHhyJMZ1jw==
+ 
++character-entities-html4@^2.0.0:
++  version "2.1.0"
++  resolved "https://registry.yarnpkg.com/character-entities-html4/-/character-entities-html4-2.1.0.tgz#1f1adb940c971a4b22ba39ddca6b618dc6e56b2b"
++  integrity sha512-1v7fgQRj6hn
 ```
 
 ---
 
-### Incident Patch 2: `b6e99c02` (2026-12-14)
-**Commit Message**: feat(ui): add previous runs section to sensor details page (#14851)
+### Incident Patch 2: `06397a7f` (2026-12-15)
+**Commit Message**: fix(artifacts): send Content-Length when saving HTTP artifacts (#17968)
 
-Signed-off-by: puretension <[REDACTED_EMAIL]>
+Signed-off-by: Riccardo Capraro <[REDACTED_EMAIL]>
 
-**File**: `.features/pending/14809-sensor-previous-runs.md` (added, +9/-0)
+**File**: `workflow/artifacts/http/http.go` (modified, +26/-6)
 ```diff
-@@ -0,0 +1,9 @@
-+Component: UI
-+Issues: 14809
-+Description: Add Previous Runs section to Sensor details page to display workflows triggered by sensors
-+Author: [puretension](https://github.com/puretension)
-+
-+The Sensor details page now lists the Workflows that this Sensor's triggers created, below the Sensor editor.
-+Use it to check whether a Sensor is firing and to open the Workflows it produced, instead of going to the workflow list and filtering by label yourself.
-+When the Sensor has not triggered anything, the page tells you so.
-+The list works the same way as the one on the CronWorkflow details page.
+@@ -170,18 +170,38 @@ func (h *ArtifactDriver) Save(ctx context.Context, path string, outputArtifact *
+ 		if err != nil {
+ 			return true, err
+ 		}
+-		// http.Client.Do closes f once the request is sent; this covers the paths
+-		// where it never is. A second Close is harmless.
++		// http.Client.Do closes the request body once the request is sent; this
++		// closes f where it never is, or where the body is http.NoBody. A second
++		// Close is harmless.
+ 		defer func() {
+ 			_ = f.Close()
+ 		}()
+-		req, url, err := h.buildPutRequest(ctx, f, outputArtifact)
++		info, err := f.Stat()
+ 		if err != nil {
+ 			return true, err
+ 		}
+-		// we set the GetBody func of the request in order to enable following 307 POST/PUT redirects, needed e.g. for webHDFS
+-		req.GetBody = func() (io.ReadCloser, error) {
+-			return os.Open(cleanPath)
++		size := info.Size()
++		// An empty file must use http.NoBody, since a zero ContentLength with a
++		// non-nil Body means unknown.
++		var body io.Reader = http.NoBody
++		if size > 0 {
++			body = f
++		}
++		req, url, err := h.buildPutRequest(ctx, body, outputArtifact)
++		if err != nil {
++			return true, err
++		}
++		if size > 0 {
++			// http.NewRequest only infers the length of in-memory bodies, so without
++			// this the file is sent chunked, which some servers (e.g. S3 pre-signed
++			// URLs) reject. The length comes from Stat, as in the S3 driver, so a
++			// pseudo-file whose Stat size is wrong (procfs, sysfs) won't upload
++			// correctly.
++			req.ContentLength = size
++			// we set the GetBody func of the request in order to enable following 307 POST/PUT redirects, needed e.g. for webHDFS
++			req.GetBody = func() (io.ReadCloser, error) {
++				return os.Open(cleanPath)
++			}
+ 		}
+ 		statusCode, err := h.doPutRequest(req, url, fmt.Sprintf("saving file %s", path))
+ 		return err == nil || !isTransientSaveErr(ctx, statusCode, err), err
 ```
 
-**File**: `ui/src/sensors/sensor-details.tsx` (modified, +24/-1)
+**File**: `workflow/artifacts/http/http_test.go` (modified, +49/-40)
 ```diff
-@@ -9,13 +9,16 @@ import {uiUrl} from '../shared/base';
- import {ErrorNotice} from '../shared/components/error-notice';
- import {Node} from '../shared/components/graph/types';
- import {Loading} from '../shared/components/loading';
-+import {ZeroState} from '../shared/components/zero-state';
- import {Context} from '../shared/context';
- import {historyUrl} from '../shared/history';
--import {Sensor} from '../shared/models';
-+import * as models from '../shared/models';
-+import {Sensor, Workflow} from '../shared/models';
- import {services} from '../shared/services';
- import {useCollectEvent} from '../shared/use-collect-event';
- import {useEditableObject} from '../shared/use-editable-object';
- import {useQueryParams} from '../shared/use-query-params';
-+import {WorkflowDetailsList} from '../workflows/components/workflow-details-list/workflow-details-list';
- import {SensorEditor} from './sensor-editor';
- import {SensorSidePanel} from './sensor-side-panel';
+@@ -7,6 +7,7 @@ import (
+ 	"net/http/httptest"
+ 	"os"
+ 	"path/filepath"
++	"strconv"
+ 	"strings"
+ 	"sync/atomic"
+ 	"testing"
+@@ -96,49 +97,57 @@ func TestArtifactoryArtifactDriver_Load(t *testing.T) {
+ 	})
+ }
  
-@@ -30,6 +33,8 @@ export function SensorDetails({match, location, history}: RouteComponentProps<an
-     const [namespace] = useState(match.params.namespace);
-     const [name] = useState(match.params.name);
-     const [tab, setTab] = useState<string>(queryParams.get('tab'));
-+    const [workflows, setWorkflows] = useState<Workflow[]>();
-+    const [columns, setColumns] = useState<models.Column[]>([]);
+-func TestSaveHTTPArtifactRedirect(t *testing.T) {
+-	tempDir := t.TempDir()
++// TestSaveContentLength checks that Save sends the file's size as Content-Length
++// instead of a chunked body, including after a 307 redirect.
++func TestSaveContentLength(t *testing.T) {
++	ctx := logging.TestContext(t.Context())
  
-     const {object: sensor, setObject: setSensor, resetObject: resetSensor, serialization, edited, lang, setLang} = useEditableObject<Sensor>();
-     const [selectedLogNode, setSelectedLogNode] = useState<Node>(queryParams.get('selectedLogNode'));
-@@ -66,6 +71,16 @@ export function SensorDetails({match, location, history}: RouteComponentProps<an
-             .catch(setError);
-     }, [namespace, name]);
+-	tempFile := filepath.Join(tempDir, "tmpfile")
+-	content := "temporary file's content"
+-	err := os.WriteFile(tempFile, []byte(content), 0o600)
+-	require.NoError(t, err)
+-
+-	firstRequest := true
+-	svr := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+-		if firstRequest {
+-			// first response sends out only the 307
+-			w.Header().Add("Location", r.RequestURI)
+-			w.WriteHeader(http.StatusTemporaryRedirect)
+-			firstRequest = false
+-		} else {
+-			// check that content is really there
+-			buf := new(bytes.Buffer)
+-			_, err = buf.ReadFrom(r.Body)
+-			if assert.NoError(t, err) {
+-				assert.Equal(t, content, buf.String())
+-			}
++	tests := []struct {
++		name        string
++		content     string
++		artifactory bool
++		redirect    bool
++	}{
++		{name: "http", content: "hello"},
++		{name: "artifactory", content: "hello", artifactory: true},
++		{name: "empty file", content: ""},
++		{name: "after a 307 redirect", content: "hello", redirect: true},
++		{name: "empty file after a 307 redirect", content: "", redirect: true},
++	}
++	for _, tt := range tests {
++		t.Run(tt.name, func(t *testing.T) {
++			tempFile := filepath.Join(t.TempDir(), "artifact")
++			require.NoError(t, os.WriteFile(tempFile, []byte(tt.content), 0o600))
  
-+    useEffect(() => {
-+        (async () => {
-+            const workflowList = await services.workflows.list(namespace, null, [`${models.eventsLabels.sensor}=${name}`], {limit: 50});
-+            const workflowsInfo = await services.info.getInfo();
-+
-+            setWorkflows(workflowList.items || []);
-+            setColumns(workflowsInfo.columns);
-+        })().catch(setError);
-+    }, [namespace, name]);
-+
-     useCollectEvent('openedSensorDetails');
+-			w.WriteHeader(http.StatusCreated)
+-		}
+-	}))
+-	defer svr.Close()
++			var requests atomic.Int32
++			svr := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
++				assert.Equal(t, strconv.Itoa(len(tt.content)), r.Header.Get("Content-Length"))
++				assert.Empty(t, r.TransferEncoding)
++				body, err := io.ReadAll(r.Body)
++				assert.NoError(t, err)
++				assert.Equal(t, tt.content, string(body))
++				if requests.Add(1) == 1 && tt.redirect {
++					w.Header().Add("Location", r.RequestURI)
++					w.WriteHeader(http.StatusTemporaryRedirect)
++					return
++				}
++				w.WriteHeader(http.StatusCreated)
++			}))
++			defer svr.Close()
  
-     const selected = (() => {
-@@ -142,6 +157,14 @@ export function SensorDetails({match, location, history}: RouteComponentProps<an
-                         onTabSelected={setTab}
-                     />
-                 )}
-+                {workflows &&
-+                    (workflows.length === 0 ? (
-+                        <ZeroState title='No previous runs'>
-+                            <p>No workflows have been triggered by this sensor yet.</p>
-+                        </ZeroState>
-+                    ) : (
-+                        <WorkflowDetailsList workflows={workflows} columns={columns} />
-+                    ))}
-             </>
-             {!!selectedLogNode && (
-                 <SensorSidePanel
-```
-
-**File**: `ui/src/shared/models/events.ts` (modified, +5/-0)
-```diff
-@@ -1,5 +1,10 @@
- import {Arguments, kubernetes, WorkflowTemplateRef} from './index';
+-	t.Run("SaveHTTPArtifactRedirect", func(t *testing.T) {
+-		driver := ArtifactDriver{
+-			Client: &http.Client{},
+-		}
+-		art := wfv1.Artifact{
+-			ArtifactLocation: wfv1.ArtifactLocation{
+-				HTTP: &wfv1.HTTPArtifact{
+-					URL: svr.URL,
+-				},
+-			},
+-		}
+-		ctx := logging.TestContext(t.Context())
+-		err := driver.Save(ctx, tempFile, &art)
+-		require.NoError(t, err)
+-	})
++			driver := &ArtifactDriver{Client: svr.Client()}
++			art := &wfv1.Artifact{ArtifactLocation: wfv1.ArtifactLocation{HTTP: &wfv1.HTTPArtifact{URL: svr.URL}}}
++			if tt.artifactory {
++				art.ArtifactLocation = wfv1.ArtifactLocation{Artifactory: &wfv1.ArtifactoryArtifact{URL: svr.URL}}
++			}
++			require.NoError(t, driver.Save(ctx, tempFile, art))
++			wantRequests := int32(1)
++			if tt.redirect {
++				wantRequests = 2
++			}
++			assert.Equal(t, wantRequests, requests.Load())
++		})
++	}
+ }
  
-+// labels that Argo Events puts on the resources its Sensor triggers create
-+export const eventsLabels = {
-+    sensor: 'events.argoproj.io/sensor'
-+};
-+
- export interface Event {
-     metadata: kubernetes.ObjectMeta;
-     involvedObject: {
+ func TestSaveStream(t *testing.T) {
 ```
 
 ---
 
-### Incident Patch 3: `eb32c07b` (2026-12-14)
-**Commit Message**: docs: make the release page and installation guide install commands work as written (#17850)
+### Incident Patch 3: `a93b86e8` (2026-12-15)
+**Commit Message**: build: use Node.js 26 everywhere (#17957)
 
-Signed-off-by: Alan Clucas <[REDACTED_EMAIL]>
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+Signed-off-by: Riccardo Capraro <[REDACTED_EMAIL]>
 
-**File**: `Makefile` (modified, +5/-1)
+**File**: `.devcontainer/builder/devcontainer.json` (modified, +1/-1)
 ```diff
-@@ -1136,8 +1136,12 @@ pre-commit: codegen lint docs  ## Run the pre-commit hooks
- 
- # release
- 
-+# Read the Docs publishes docs per release branch (release-X.Y), not per tag.
-+# Release candidates are tagged on main before that branch exists, so anything
-+# that is not a final vX.Y.Z tag links to the docs for main (latest).
- release-notes: /dev/null
--	version=$(VERSION) envsubst '$$version' < hack/release-notes.md > release-notes
-+	docs_version=$$(echo '$(VERSION)' | sed -nE 's/^v([0-9]+\.[0-9]+)\.[0-9]+$$/release-\1/p'); \
-+	version=$(VERSION) docs_version=$${docs_version:-latest} envsubst '$$version $$docs_version' < hack/release-notes.md > release-notes
- 
- .PHONY: checksums
- checksums:
+@@ -17,7 +17,7 @@
+       "version": "1.27.5"
+     },
+     "ghcr.io/devcontainers/features/node:2": {
+-      "version": "20"
++      "version": "26"
+     },
+     "ghcr.io/devcontainers/features/docker-in-docker:4": {},
+     "ghcr.io/devcontainers/features/python:1": {}
 ```
 
-**File**: `docs/installation.md` (modified, +54/-5)
+**File**: `.github/workflows/ci-build.yaml` (modified, +2/-2)
 ```diff
-@@ -10,15 +10,64 @@ If you just want to try out Argo Workflows in a non-production environment (incl
- 
- #### Official release manifests
- 
--To install Argo Workflows, navigate to the [releases page](https://github.com/argoproj/argo-workflows/releases/latest) and find the release you wish to use (the latest full release is preferred). Scroll down to the `Controller and Server` section and execute the `kubectl` commands.
-+Choose a release on the [releases page](https://github.com/argoproj/argo-workflows/releases).
-+Prefer the newest full release: the highest version number that is not a pre-release.
-+
-+Set the release in an environment variable, replacing `v4.1.7` with the release you chose:
-+
-+```bash
-+ARGO_WORKFLOWS_VERSION="v4.1.7"
-+```
-+
-+Install the Workflow Controller and Argo Server:
-+
-+```bash
-+kubectl create namespace argo
-+kubectl apply --server-side -n argo -f "https://github.com/argoproj/argo-workflows/releases/download/${ARGO_WORKFLOWS_VERSION}/install.yaml"
-+```
-+
-+`--server-side` is required for the [full CRDs](#full-crds).
-+
-+`install.yaml` gives workflow pods no permissions, so a Workflow you submit now ends in `Error` with `workflowtaskresults.argoproj.io is forbidden`.
-+First create the Role on the [workflow RBAC](workflow-rbac.md) page and bind it to the ServiceAccount your Workflows run as.
-+The Argo Server asks for a login token: create an [access token](access-token.md) to use the UI or the API, and give its Role the permissions you need, such as `create` on `workflows` to submit Workflows from the UI.
- 
- You can use Kustomize to patch your preferred [configurations](managed-namespace.md) on top of the base manifest.
- 
- !!! Note "Use a full hash"
--    If you are using a [remote base](https://github.com/kubernetes-sigs/kustomize/blob/ab519fdc13ded9875e42d70ac8a5b1b9023a2dbb/examples/remoteBuild.md) with Kustomize, you should specify a full commit hash, for example `?ref=960af331a8c0a3f2e263c8b90f1daf4303816ba8`.
--
--!!! Warning "`latest` vs stable"
--    `latest` is the tip of the `main` branch and may not be stable.
-+    If you are using a [remote base](https://github.com/kubernetes-sigs/kustomize/blob/ab519fdc13ded9875e42d70ac8a5b1b9023a2dbb/examples/remoteBuild.md) with Kustomize, you should specify the full commit hash of the release, not a tag or a branch name.
-+
-+This command prints the commit hash of the release:
-+
-+```bash
-+git ls-remote https://github.com/argoproj/argo-workflows "refs/tags/${ARGO_WORKFLOWS_VERSION}"
-+```
-+
-+For `v4.1.7`, the hash is `21748f1a8b8df09c8f8b1d8d3c8d701d93991f29`.
-+The manifests in the repository use the `latest` image tag, even at a release commit, so also set the image tags to the release.
-+This `kustomization.yaml` is a cluster install of `v4.1.7`:
-+
-+```yaml
-+apiVersion: kustomize.config.k8s.io/v1beta1
-+kind: Kustomization
-+resources:
-+  - https://github.com/argoproj/argo-workflows/manifests/cluster-install?ref=21748f1a8b8df09c8f8b1d8d3c8d701d93991f29
-+images:
-+  - name: quay.io/argoproj/argocli
-+    newTag: v4.1.7
-+  - name: quay.io/argoproj/workflow-controller
-+    newTag: v4.1.7
-+```
-+
-+Apply it, instead of `install.yaml`, from the directory that contains the file:
-+
-+```bash
-+kubectl create namespace argo
-+kubectl apply --server-side -k .
-+```
-+
-+!!! Warning "The `latest` image tag"
-+    The `latest` image tag is built from the tip of the `main` branch and may not be stable.
-     In production, you should use a specific release version.
- 
- #### Full CRDs
+@@ -590,7 +590,7 @@ jobs:
+       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+         with:
+-          node-version: "24" # change in all GH Workflows
++          node-version: "26" # change in all GH Workflows
+           cache: yarn
+           cache-dependency-path: ui/yarn.lock
+       - run: sh hack/retry-download.sh yarn --cwd ui install
+@@ -661,7 +661,7 @@ jobs:
+           cache: true
+       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+         with:
+-          node-version: "24" # change in all GH Workflows
++          node-version: "26" # change in all GH Workflows
+           cache: yarn
+           cache-dependency-path: ui/yarn.lock
+       - name: Set up k3d cluster and E2E tooling
 ```
 
-**File**: `hack/release-notes.md` (modified, +27/-21)
+**File**: `.github/workflows/docs.yaml` (modified, +1/-1)
 ```diff
-@@ -1,47 +1,53 @@
--# Quick Start
--
- ## What's New?
+@@ -40,7 +40,7 @@ jobs:
+           go-version-file: go.mod
+       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+         with:
+-          node-version: "24"
++          node-version: "26"
+       # This is mainly here so the dependencies get saved to the cache by "actions/setup-go"
+       - name: Download go dependencies
+         run: sh hack/retry-download.sh go mod download
+```
+
+**File**: `.github/workflows/pr-readiness-test.yaml` (modified, +1/-1)
+```diff
+@@ -36,7 +36,7 @@ jobs:
+       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+         with:
+-          node-version: "24"
++          node-version: "26"
+           cache: npm
+           cache-dependency-path: .github/pr-readiness/package-lock.json
+       - run: npm ci
+```
+
+**File**: `.github/workflows/release.yaml` (modified, +1/-1)
+```diff
+@@ -333,7 +333,7 @@ jobs:
+       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+         with:
+-          node-version: "24" # change in all GH Workflows
++          node-version: "26" # change in all GH Workflows
+       - name: Restore node packages cache
+         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+         with:
+```
+
+**File**: `.github/workflows/renovate-config.yaml` (modified, +1/-1)
+```diff
+@@ -47,7 +47,7 @@ jobs:
+           EOF
+       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+         with:
+-          node-version: "24"
++          node-version: "26"
+       # Unpinned on purpose: the hosted Renovate app runs the latest release, so
+       # validate with the same version. --strict also fails when Renovate wants a
+       # config migration (deprecated options), not just on invalid config.
+```
+
+**File**: `.github/workflows/snyk.yml` (modified, +1/-1)
+```diff
+@@ -53,7 +53,7 @@ jobs:
+       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+         with:
+-          node-version: "24" # change in all GH Workflows
++          node-version: "26" # change in all GH Workflows
+           cache: yarn
+           cache-dependency-path: ui/yarn.lock
+       - run: yarn --cwd ui install
+```
+
+**File**: `.oss-scanner/Dockerfile` (modified, +3/-3)
+```diff
+@@ -13,9 +13,9 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
+       ca-certificates curl git make jq procps \
+     && rm -rf /var/lib/apt/lists/*
  
--Find out on [our blog](https://blog.argoproj.io) and [changelog](https://github.com/argoproj/argo-workflows/blob/main/CHANGELOG.md).
-+The [changelog](https://github.com/argoproj/argo-workflows/blob/main/CHANGELOG.md) lists the changes in this release. For the features of this minor version, read [new features](https://argo-workflows.readthedocs.io/en/$docs_version/new-features/) and the announcement on [our blog](https://blog.argoproj.io).
- 
- ## Breaking Changes and Known Issues
- 
--Check the [upgrading guide](https://argo-workflows.readthedocs.io/en/latest/upgrading/) and search for [existing issues on GitHub](https://github.com/argoproj/argo-workflows/issues).
-+Check the [upgrading guide](https://argo-workflows.readthedocs.io/en/$docs_version/upgrading/) and search for [existing issues on GitHub](https://github.com/argoproj/argo-workflows/issues).
- 
- ## Installation
- 
-+These commands install the CLI and the production manifest. To try Argo Workflows on a local cluster, follow the [quick start](https://argo-workflows.readthedocs.io/en/latest/quick-start/) instead.
-+
- ### CLI
- 
- #### Mac / Linux
- 
--Available via `curl`
-+Available via `curl`. The block detects your OS and architecture, downloads the binary and the checksums, verifies the download, unzips it, installs it into your path and removes the downloaded files, then prints the installed version. Each step from the first download on runs only if the one before it succeeds. If you are root, leave out `sudo`.
- 
- ```bash
--# Detect OS
- ARGO_OS="darwin"
- if [[ "$(uname -s)" != "Darwin" ]]; then
-   ARGO_OS="linux"
- fi
- 
--# Download the binary
--curl -sLO "https://github.com/argoproj/argo-workflows/releases/download/$version/argo-$ARGO_OS-amd64.gz"
--
--# Unzip
--gunzip "argo-$ARGO_OS-amd64.gz"
--
--# Make binary executable
--chmod +x "argo-$ARGO_OS-amd64"
--
--# Move binary to path
--mv "./argo-$ARGO_OS-amd64" /usr/local/bin/argo
--
--# Test installation
--argo version
-+ARGO_ARCH="$(uname -m)"
-+case "$ARGO_ARCH" in
-+  x86_64) ARGO_ARCH="amd64" ;;
-+  aarch64) ARGO_ARCH="arm64" ;;
-+esac
-+
-+curl -fsSLO "https://github.com/argoproj/argo-workflows/releases/download/$version/argo-$ARGO_OS-$ARGO_ARCH.gz" &&
-+  curl -fsSLO "https://github.com/argoproj/argo-workflows/releases/download/$version/argo-workflows-cli-checksums.txt" &&
-+  if command -v shasum >/dev/null; then
-+    grep "argo-$ARGO_OS-$ARGO_ARCH.gz" argo-workflows-cli-checksums.txt | shasum -a 256 -c -
-+  else
-+    grep "argo-$ARGO_OS-$ARGO_ARCH.gz" argo-workflows-cli-checksums.txt | sha256sum -c -
-+  fi &&
-+  gunzip -f "argo-$ARGO_OS-$ARGO_ARCH.gz" &&
-+  sudo install -m 0755 "argo-$ARGO_OS-$ARGO_ARCH" /usr/local/bin/argo &&
-+  rm "argo-$ARGO_OS-$ARGO_ARCH" argo-workflows-cli-checksums.txt &&
-+  argo version
- ```
- 
- ### Controller and Server
- 
- ```bash
- kubectl create namespace argo
--kubectl apply -n argo -f https://github.com/argoproj/argo-workflows/releases/download/$version/install.yaml
-+kubectl apply --server-side -n argo -f https://github.com/argoproj/argo-workflows/releases/download/$version/install.yaml
- ```
-+
-+`--server-side` is required. Without it, `kubectl apply` rejects the largest CRDs with `metadata.annotations: Too long` and the Workflow Controller fails to start.
-+
-+`install.yaml` gives workflow pods no permissions, so a workflow you submit now ends in `Error` with `workflowtaskresults.argoproj.io is forbidden`. First create the Role on the [workflow RBAC](https://argo-workflows.readthedocs.io/en/latest/workflow-rbac/) page and bind it to the service account your workflows run as. The Argo Server asks for a login token: create an [access token](https://argo-workflows.readthedocs.io/en/latest/access-token/) to use the UI or the API, and give its Role the permissions you need, such as `create` on `workflows` to submit Workflows from the UI.
+-# Node.js for the UI, from the official image (CI builds the UI with Node 24), and yarn classic, which the UI uses.
+-COPY --from=docker.io/library/node:24-trixie /usr/local/bin/node /usr/local/bin/node
+-COPY --from=docker.io/library/node:24-trixie /usr/local/lib/node_modules /usr/local/lib/node_modules
++# Node.js for the UI, from the official image (CI builds the UI with Node 26), and yarn classic, which the UI uses.
++COPY --from=docker.io/library/node:26-trixie /usr/local/bin/node /usr/local/bin/node
++COPY --from=docker.io/library/node:26-trixie /usr/local/lib/node_modules /usr/local/lib/node_modules
+ RUN ln -s ../lib/node_modules/npm/bin/npm-cli.js /usr/local/bin/npm \
+     && ln -s ../lib/node_modules/npm/bin/npx-cli.js /usr/local/bin/npx \
+     && npm install -g yarn@1.22.22 \
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #17966** (2026-12-14): chore(deps): update module github.com/argoproj/argo-events to v1.9.14 (main) (@renovate[bot])
-- **PR #17965** (2026-12-14): chore(deps): update dependency prettier to v3.10.3 (main) (@renovate[bot])
-- **PR #17963** (2026-12-14): chore(deps): update dependency minimatch to v11.0.13 (main) (@renovate[bot])
-- **PR #17962** (2026-12-14): chore(deps): update dependency linkify-it to v6.1.1 (main) (@renovate[bot])
-- **PR #17961** (2026-12-14): docs: make the release page and installation guide install commands work as written (cherry-pick #17850 for 4.0) (@argo-cd-cherry-pick-bot[bot])
-- **PR #17960** (2026-12-14): docs: make the release page and installation guide install commands work as written (cherry-pick #17850 for 4.1) (@argo-cd-cherry-pick-bot[bot])
+- **PR #17993** (2026-12-15): chore(deps): update module github.com/aws/aws-sdk-go-v2/config to v1.34.0 (main) (@renovate[bot])
+- **PR #17992** (2026-12-15): chore(deps): update dependency cronstrue to v3.69.0 (main) (@renovate[bot])
+- **PR #17989** (2026-12-15): chore(deps): update dependency @playwright/test to v1.66.0 (main) (@renovate[bot])
+- **PR #17988** (2026-12-15): chore(deps): update softprops/action-gh-release action to v3.0.6 (main) (@renovate[bot])
+- **PR #17982** (2026-12-15): chore(deps): update peter-evans/create-pull-request action to v8.1.4 (main) (@renovate[bot])
+- **PR #17981** (2026-12-15): chore(deps): update module github.com/klauspost/pgzip to v1.3.1 (main) (@renovate[bot])
 
 ---
 
@@ -1597,58 +1678,31 @@ Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ci: fail fast with the Tilt log when an E2E image build fails
+## X. ui): update react-markdown to v10 to render Markdown tables
 
 **RULE**:
-When implementing operations in `.github/workflows/ci-build.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in argoproj/argo-workflows. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `ui/e2e/fixtures/workflows.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in argoproj/argo-workflows. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `b673b8ca`: ci: fail fast with the Tilt log when an E2E image build fails. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `50737e08`: ui): update react-markdown to v10 to render Markdown tables. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/ci-build.yaml`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `ui/e2e/fixtures/workflows.ts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-        # minio, databases) keep serving the tests over localhost.
-        # hack/tilt/wait-ready.sh gates on every resource (image builds, deploys,
-        # readiness probes) becoming Ready.
-          # fails at once on a build error; gives up before the step timeout
-          hack/tilt/wait-ready.sh 840
-          # fails at once on a build error; gives up before the step timeout
-          hack/tilt/wait-ready.sh 840
+    metadata: {generateName?: string; name?: string; namespace?: string; labels?: Record<string, string>; annotations?: Record<string, string>};
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-        # minio, databases) keep serving the tests over localhost. `tilt wait`
-        # gates on every resource (image builds, deploys, readiness probes)
-        # becoming Ready; the step timeout bounds the wait.
-          # resources only register once the Tiltfile finishes evaluating; wait
-          # for one we know is always defined before trusting `--all`, which
-          # would otherwise pass on the (Tiltfile) resource alone
-          until tilt get uiresource workflow-controller >/dev/null 2>&1; do
-            echo "waiting for Tilt to load..."
-            sleep 2
-          done
-          until tilt wait --for=condition=Ready uiresource --all --timeout=15s 2>/dev/null; do
-            echo "waiting for Tilt resources to become ready..."
-            tilt get uiresources 2>/dev/null || true
-            sleep 5
-          done
-          # resources only register once the Tiltfile finishes evaluating; wait
-          # for one we know is always defined before trusting `--all`
-          until tilt get uiresource workflow-controller >/dev/null 2>&1; do
-            echo "waiting for Tilt to load..."
-            sleep 2
-          done
-          until tilt wait --for=condition=Ready 
+    metadata: {generateName?: string; name?: string; namespace?: string; labels?: Record<string, string>};
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `b673b8ca` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `50737e08` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

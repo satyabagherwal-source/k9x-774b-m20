@@ -1,38 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-16T07:26:12.066Z",
-  "total_cycles_completed": 18214,
-  "total_learnings_persisted": 18214,
-  "total_rules_promoted": 15519,
+  "last_updated": "2026-12-16T07:39:51.383Z",
+  "total_cycles_completed": 18218,
+  "total_learnings_persisted": 18218,
+  "total_rules_promoted": 15522,
   "history": [
-    {
-      "timestamp": "2026-12-15T14:07:13.295Z",
-      "repository": "Dicklesworthstone/destructive_command_guard",
-      "learningId": "learn-github-dicklesworthstone-destructive_command_guard",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-15T14:07:22.738Z",
-      "repository": "smallstep/cli",
-      "learningId": "learn-github-smallstep-cli",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-15T14:35:50.467Z",
-      "repository": "walidboulanouar/freefall",
-      "learningId": "learn-github-walidboulanouar-freefall",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-15T14:35:54.443Z",
-      "repository": "hmlongco/Factory",
-      "learningId": "learn-github-hmlongco-factory",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-15T14:35:58.937Z",
       "repository": "nats-io/nats-server",
@@ -1402,6 +1374,34 @@
       "timestamp": "2026-12-16T07:26:12.066Z",
       "repository": "cilium/cilium",
       "learningId": "learn-github-cilium-cilium",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-16T07:39:34.346Z",
+      "repository": "RecursiveSI/flint",
+      "learningId": "learn-huggingface-recursivesi-flint",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-16T07:39:42.313Z",
+      "repository": "erkamyaman/unslop-anything",
+      "learningId": "learn-github-erkamyaman-unslop-anything",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-16T07:39:46.123Z",
+      "repository": "argoproj/argo-workflows",
+      "learningId": "learn-github-argoproj-argo-workflows",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-16T07:39:51.383Z",
+      "repository": "NucleoidAI/Nucleoid",
+      "learningId": "learn-github-nucleoidai-nucleoid",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-16T07:26:24.194Z",
+  "last_updated": "2026-12-16T07:40:08.310Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-16T06:38:01.603Z",
@@ -98,9 +98,9 @@
       "staged_for_review": 1
     },
     "argoproj-argo-workflows-learnings.md": {
-      "processed_at": "2026-12-15T05:09:48.299Z",
+      "processed_at": "2026-12-16T07:39:58.950Z",
       "promoted_canonical": 0,
-      "staged_for_review": 1
+      "staged_for_review": 0
     },
     "trufflesecurity-trufflehog-learnings.md": {
       "processed_at": "2026-12-16T01:54:24.451Z",
@@ -1533,7 +1533,7 @@
       "staged_for_review": 0
     },
     "hf-recursivesi-flint-learnings.md": {
-      "processed_at": "2026-12-08T05:00:20.578Z",
+      "processed_at": "2026-12-16T07:39:56.191Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -4233,9 +4233,9 @@
       "staged_for_review": 0
     },
     "erkamyaman-unslop-anything-learnings.md": {
-      "processed_at": "2026-12-10T09:55:35.525Z",
-      "promoted_canonical": 1,
-      "staged_for_review": 0
+      "processed_at": "2026-12-16T07:39:57.215Z",
+      "promoted_canonical": 0,
+      "staged_for_review": 1
     },
     "hf-alesha-pro-looped-qwen3.8-flash-next-learnings.md": {
       "processed_at": "2026-12-06T12:41:28.271Z",
@@ -4933,7 +4933,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 11256,
+  "total_dossiers_evaluated": 11259,
   "total_canonical_promoted": 999,
-  "total_staged_for_review": 8405
+  "total_staged_for_review": 8406
 }

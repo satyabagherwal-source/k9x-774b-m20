@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-16T07:26:12.071Z",
+  "last_updated": "2026-12-16T07:39:51.387Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3486,14 +3486,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nucleoidai-nucleoid",
-      "content_hash": "83097395a628c58654f532c0ec9ec42c211ed3b08b2a5fb28f8746f54a9b4aba",
-      "verified_at": "2026-12-16T00:50:50.600Z",
+      "content_hash": "776731f0fb28d5b188927740c0a303c711234ed702ad0558c270d716c353b8cb",
+      "verified_at": "2026-12-16T07:39:51.387Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T00:50:50.600Z"
+      "last_updated": "2026-12-16T07:39:51.387Z"
     },
     "tusen-ai/naive-ui": {
       "repository": "tusen-ai/naive-ui",
@@ -8991,14 +8991,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-argoproj-argo-workflows",
-      "content_hash": "28b1d617f95b15c718e5bac5bb5cf590a58a765bc9dcea0cb9954c1c7f127d38",
-      "verified_at": "2026-12-15T05:09:39.709Z",
+      "content_hash": "4281834373cf334f4e6831545838e3cf735bcde6217f62574d8fe52884e8d147",
+      "verified_at": "2026-12-16T07:39:46.127Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-15T05:09:39.709Z"
+      "last_updated": "2026-12-16T07:39:46.127Z"
     },
     "postgresml/postgresml": {
       "repository": "postgresml/postgresml",
@@ -15801,14 +15801,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-recursivesi-flint",
-      "content_hash": "3d599a3255aea8e93d4c65d9572178616077cf63358fed7c161470b76347ddd7",
-      "verified_at": "2026-12-08T04:59:55.299Z",
+      "content_hash": "bc9a37565e5d91174a0bf8375bfc40947e1f364ff99bd75601946b2e4b4f0951",
+      "verified_at": "2026-12-16T07:39:34.350Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T04:59:55.299Z"
+      "last_updated": "2026-12-16T07:39:34.350Z"
     },
     "Qwen/Qwen3-14B": {
       "repository": "Qwen/Qwen3-14B",
@@ -21036,14 +21036,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-erkamyaman-unslop-anything",
-      "content_hash": "9433a68243af3b51fa28d18f2fc2ea7b429708005616ea3a1e195d05c3e4c17f",
-      "verified_at": "2026-12-10T09:54:50.516Z",
+      "content_hash": "cfb7a2e429a204be126f1691171b5be62a61f9849677a5f4d10b02c3670ecf9c",
+      "verified_at": "2026-12-16T07:39:42.317Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-10T09:54:50.516Z"
+      "last_updated": "2026-12-16T07:39:42.317Z"
     },
     "alesha-pro/Looped-Qwen3.8-Flash-Next": {
       "repository": "alesha-pro/Looped-Qwen3.8-Flash-Next",

@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "9f47d857",
+    "sourceVersion": "6b042f45",
     "license": "Apache-2.0",
-    "contentHash": "83097395a628c58654f532c0ec9ec42c211ed3b08b2a5fb28f8746f54a9b4aba",
-    "lastHarvestedAt": "2026-12-16T00:50:50.591Z",
+    "contentHash": "776731f0fb28d5b188927740c0a303c711234ed702ad0558c270d716c353b8cb",
+    "lastHarvestedAt": "2026-12-16T07:39:51.375Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -5913,10 +5913,10 @@
     "repository": "argoproj/argo-workflows",
     "platform": "github",
     "sourceUrl": "https://github.com/argoproj/argo-workflows",
-    "sourceVersion": "0cf65ed2",
+    "sourceVersion": "2de515af",
     "license": "Apache-2.0",
-    "contentHash": "28b1d617f95b15c718e5bac5bb5cf590a58a765bc9dcea0cb9954c1c7f127d38",
-    "lastHarvestedAt": "2026-12-15T05:09:39.701Z",
+    "contentHash": "4281834373cf334f4e6831545838e3cf735bcde6217f62574d8fe52884e8d147",
+    "lastHarvestedAt": "2026-12-16T07:39:46.116Z",
     "learningId": "learn-github-argoproj-argo-workflows"
   },
   "postgresml-postgresml": {
@@ -10515,8 +10515,8 @@
     "sourceUrl": "https://huggingface.co/RecursiveSI/flint",
     "sourceVersion": "hf-recursivesi-flint",
     "license": "Open-Source",
-    "contentHash": "3d599a3255aea8e93d4c65d9572178616077cf63358fed7c161470b76347ddd7",
-    "lastHarvestedAt": "2026-12-08T04:59:55.290Z",
+    "contentHash": "bc9a37565e5d91174a0bf8375bfc40947e1f364ff99bd75601946b2e4b4f0951",
+    "lastHarvestedAt": "2026-12-16T07:39:34.338Z",
     "learningId": "learn-huggingface-recursivesi-flint"
   },
   "hf-qwen-qwen3-14b": {
@@ -13913,10 +13913,10 @@
     "repository": "erkamyaman/unslop-anything",
     "platform": "github",
     "sourceUrl": "https://github.com/erkamyaman/unslop-anything",
-    "sourceVersion": "27d2df75",
+    "sourceVersion": "7187fca7",
     "license": "MIT",
-    "contentHash": "9433a68243af3b51fa28d18f2fc2ea7b429708005616ea3a1e195d05c3e4c17f",
-    "lastHarvestedAt": "2026-12-10T09:54:50.506Z",
+    "contentHash": "cfb7a2e429a204be126f1691171b5be62a61f9849677a5f4d10b02c3670ecf9c",
+    "lastHarvestedAt": "2026-12-16T07:39:42.304Z",
     "learningId": "learn-github-erkamyaman-unslop-anything"
   },
   "hf-alesha-pro-looped-qwen3.8-flash-next": {

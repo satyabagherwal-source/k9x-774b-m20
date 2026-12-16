@@ -19379,3 +19379,7 @@ Every entry in this ledger must capture:
 | `learn-github-max-sixty-worktrunk` | `https://github.com/max-sixty/worktrunk` | `b18c2309` | Multi-dimensional audit evidence | 2026-12-16T07:25:57.877Z |
 | `learn-github-geoportapp-geoport-desktop` | `https://github.com/GeoPortApp/GeoPort` | `7b5a1691` | Multi-dimensional audit evidence | 2026-12-16T07:26:03.827Z |
 | `learn-github-cilium-cilium` | `https://github.com/cilium/cilium` | `2ce3490c` | Multi-dimensional audit evidence | 2026-12-16T07:26:12.059Z |
+| `learn-huggingface-recursivesi-flint` | `https://huggingface.co/RecursiveSI/flint` | `hf-recursi` | Multi-dimensional audit evidence | 2026-12-16T07:39:34.338Z |
+| `learn-github-erkamyaman-unslop-anything` | `https://github.com/erkamyaman/unslop-anything` | `7187fca7` | Multi-dimensional audit evidence | 2026-12-16T07:39:42.304Z |
+| `learn-github-argoproj-argo-workflows` | `https://github.com/argoproj/argo-workflows` | `2de515af` | Multi-dimensional audit evidence | 2026-12-16T07:39:46.116Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `6b042f45` | Multi-dimensional audit evidence | 2026-12-16T07:39:51.375Z |

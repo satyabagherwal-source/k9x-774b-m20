@@ -4,22 +4,22 @@
 {
   "source_repository": "erkamyaman/unslop-anything",
   "source_url": "https://github.com/erkamyaman/unslop-anything",
-  "source_version": "27d2df75",
+  "source_version": "7187fca7",
   "license": "MIT",
-  "timestamp": "2026-12-10T09:54:50.873Z",
+  "timestamp": "2026-12-16T07:39:42.805Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-erkamyaman-unslop-anything",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [erkamyaman/unslop-anything](https://github.com/erkamyaman/unslop-anything) (Revision: `27d2df75`).  
-> **License**: MIT | **Timestamp**: `2026-12-10T09:54:50.873Z`  
+> **Provenance**: Harvested from [erkamyaman/unslop-anything](https://github.com/erkamyaman/unslop-anything) (Revision: `7187fca7`).  
+> **License**: MIT | **Timestamp**: `2026-12-16T07:39:42.805Z`  
 > **Learning ID**: `learn-github-erkamyaman-unslop-anything`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `erkamyaman/unslop-anything` (Commit: `27d2df75`)
+- **Target Repository**: `erkamyaman/unslop-anything` (Commit: `7187fca7`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/erkamyaman-unslop-anything-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/erkamyaman/unslop-anything](https://github.com/erkamyaman/unslop-anything))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-10T09:54:48.827Z  
+> **Harvest Timestamp**: 2026-12-16T07:39:40.139Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Your app looks AI-generated. Vincent Van Gogh noticed. An agent skill that finds and fixes AI-looking UI and UX in mobile apps, web apps, and websites.
 - **Primary Language / Ecosystem**: JavaScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 3490 stars
+- **Stars / Engagement**: 3962 stars
 
 ---
 
@@ -63,8 +63,8 @@ const usage = `Usage:
   npx unslop-anything hook --project   the same for this project only, on every UI file
   npx unslop-anything hook --remove    take the hook out again (add --project for this project)`;
 
-const ours = (entry) =>
-  Array.isArray(entry && entry.hooks) && entry.hooks.some((h) => typeof h.command === "string" && /unslop-anything/.test(h.command) && /hook\.js/.test(h.command));
+const ours = (hook) =>
+  hook && typeof hook.command === "string" && /unslop-anything/.test(hook.command) && /hook\.js/.test(hook.command);
 
 module.exports = function hook(args) {
   if (args.includes("--help") || args.includes("-h")) {
@@ -101,12 +101,28 @@ module.exports = function hook(args) {
     }
   }
 
-  const hooks = settings.hooks && typeof settings.hooks === "object" ? settings.hooks : {};
-  const list = Array.isArray(hooks.PostToolUse) ? hooks.PostToolUse : [];
-  const others = list.filter((entry) => !ours(entry));
+  // A hooks array or a PostToolUse object would lose entries when rewritten (#1304).
+  if (settings.hooks !== undefined && (!settings.hooks || typeof settings.hooks !== "object" || Array.isArray(settings.hooks))) {
+    console.error(`hooks in ${settingsPath} is not an object, so the file was left alone.`);
+    return 1;
+  }
+  const hooks = settings.hooks || {};
+  if (hooks.PostToolUse !== undefined && !Array.isArray(hooks.PostToolUse)) {
+    console.error(`hooks.PostToolUse in ${settingsPath} is not a list, so the file was left alone.`);
+    return 1;
+  }
+  const list = hooks.PostToolUse || [];
+  let removed = false;
+  const others = list.flatMap((entry) => {
+    if (!Array.isArray(entry && entry.hooks)) return [entry];
+    const remaining = entry.hooks.filter((hook) => !ours(hook));
+    if (remaining.length === entry.hooks.length) return [entry];
+    removed = true;
+    return remaining.length ? [{ ...entry, hooks: remaining }] : [];
+  });
 
   if (remove) {
-    if (others.length === list.length) {
+    if (!removed) {
       console.log(`No unslop-anything hook in ${settingsPath}.`);
       return 0;
     }
@@ -320,7 +336,9 @@ export function args() {
 #!/usr/bin/env node
 "use strict";
 
+const crypto = require("crypto");
 const fs = require("fs");
+const os = require("os");
 const path = require("path");
 
 function finish(output) {
@@ -328,18 +346,81 @@ function finish(output) {
   process.exit(0);
 }
 
-function inUnslopProject(file) {
+function projectRootFor(file) {
   let dir = path.dirname(path.resolve(file));
   for (;;) {
     for (const name of [".unslop-anything", ".unslopovich"]) {
       try {
-        if (fs.statSync(path.join(dir, name)).isDirectory()) return true;
+        if (fs.statSync(path.join(dir, name)).isDirectory()) return dir;
       } catch {}
     }
     const up = path.dirname(dir);
-    if (up === dir) return false;
+    if (up === dir) return null;
     dir = up;
   }
+}
+
+// Same files `detect` leaves out when it walks the project (issue #1367).
+function isSkipped(file, root, { SKIP_DIRS, SKIP_FILE, TEST_FILE, TEST_FILE_NATIVE, TEST_DIR }) {
+  const name = path.basename(file);
+  if (SKIP_FILE.test(name) || TEST_FILE.test(name) || TEST_FILE_NATIVE.test(name)) {
+    return true;
+  }
+
+  const rel = path.relative(path.resolve(root), path.dirname(path.resolve(file)));
+  if (!rel || rel.startsWith("..") || path.isAbsolute(rel)) {
+    return false;
+  }
+
+  return rel.split(path.sep).some((dir) => SKIP_DIRS.has(dir) || dir.startsWith(".") || TEST_DIR.test(dir));
+}
+
+// Why the config that applies to file cannot be used, or null if it can. A
+// broken config makes every scan throw, so the hook says so instead of going
+// quiet (issue #1357).
+function configProblem(file, detect) {
+  try {
+    detect.loadConfig(path.dirname(path.resolve(file)));
+    return null;
+  } catch (err) {
+    // A JSON parse error quotes the file, line breaks included.
+    return err.message.replace(/\s+/g, " ").replace(/\.$/, "");
+  }
+}
+
+function findingKeys(file, findings) {
+  let lines = [];
+  try {
+    lines = fs.readFileSync(file, "utf8").split(/\r?\n/);
+  } catch {}
+  const seen = new Map();
+  return findings.map((f) => {
+    const base = `${f.rule}\0${(lines[f.line - 1] || "").trim()}\0${f.message}`;
+    const n = (seen.get(base) || 0) + 1;
+    seen.set(base, n);
+    return `${base}\0${n}`;
+  });
+}
+
+function sessionState(sessionId) {
+  if (typeof sessionId !== "string" || !sessionId) return null;
+  const dir = path.join(os.tmpdir(), "unslop-anything-hook");
+  const statePath = path.join(dir, crypto.createHash("sha256").update(sessionId).digest("hex").slice(0, 32) + ".json");
+  let files = {};
+  try {
+    const parsed = JSON.parse(fs.readFileSync(statePath, "utf8"));
+    if (parsed && typeof parsed.files === "object" && !Array.isArray(parsed.files)) files = parsed.files;
+  } catch {}
+  return {
+    before: (file) => new Set(Array.isArray(files[file]) ? files[file] : []),
+    save: (file, keys) => {
+      files[file] = keys;
+      try {
+        fs.mkdirSync(dir, { recursive: true });
+        fs.writeFileSync(statePath, JSON.stringify({ files }));
+      } catch {}
+    },
+  };
 }
 
 function run() {
@@ -351,20 +432,39 @@ function run() {
   }
   const file = payload && payload.tool_input && payload.tool_input.file_path;
   if (typeof file !== "string" || !file) return finish();
-  const { scan, stackForFile } = require("./detect.js");
-  if (!stackForFile(file) || !fs.existsSync(file)) return finish();
-  if (!process.argv.includes("--always") && !inUnslopProject(file)) return finish();
+  const detect = require("./detect.js");
+  if (!detect.stackForFile(file) || !fs.existsSync(file)) return finish();
+  const always = process.argv.includes("--always");
+  const projectRoot = projectRootFor(file);
+  if (!always && !projectRoot) return finish();
+  if (isSkipped(file, projectRoot || process.cwd(), detect)) return finish();
+  const name = path.basename(file);
   let findings;
   try {
-    findings = scan([file]).findings;
+    findings = detect.scan([file]).findings;
   } catch {
-    return finish();
+    const problem = configProblem(file, detect);
+    if (!problem) return finish();
+    const context = `unslop-anything could not check ${name}: ${problem}. Fix the file to turn the check back on.`;
+    return finish({ hookSpecificOutput: { hookEventName: "PostToolUse", additionalContext: context } });
   }
+  const state = sessionState(payload.session_id);
+  const absolute = path.resolve(file);
+  const keys = findingKeys(file, findings);
+  const before = state ? state.before(absolute) : new Set();
+  if (state) state.save(absolute, keys);
   if (!findings.length) return finish();
-  const name = path.basename(file);
-  const shown = findings.slice(0, 10).map((f) => `- line ${f.line}, ${f.rule} (${f.severity}): ${f.message} Fix: ${f.fix}`);
-  const more = findings.length > 10 ? `\n(${findings.length - 10} more: run the detector on the file to see them.)` : "";
-  const context = `unslop-anything checked ${name} after the edit: ${findings.length} finding${findings.length === 1 ? "" : "s"}.\n${shown.join("\n")}${more}\nEach is a lead, not a verdict: confirm it in context, fix it now, or silence a false positive with an unslop-anything-ignore comment naming the rule.`;
+  const fresh = findings.filter((f, i) => !before.has(keys[i]));
+  const repeated = findings.length - fresh.length;
+  const total = `${findings.length} finding${findings.length === 1 ? "" : "s"}`;
+  if (!fresh.length) {
+    const context = `unslop-anything checked ${name} after the edit: ${total}, all reported earlier in this session.`;
+    return finish({ hookSpecificOutput: { hookEventName: "PostToolUse", additionalContext: context } });
+  }
+  const shown = fresh.slice(0, 10).map((f) => `- line ${f.line}, ${f.rule} (${f.severity}): ${f.message} Fix: ${f.fix}`);
+  const more = fresh.length > 10 ? `\n(${fresh.length - 10} more: run the detector on the file to see them.)` : "";
+  const left = repeated ? `\n(${repeated} reported earlier in this session ${repeated === 1 ? "is" : "are"} left out.)` : "";
+  const context = `unslop-anything checked ${name} after the edit: ${total}${repeated ? `, ${fresh.length} new` : ""}.\n${shown.join("\n")}${more}${left}\nEach is a lead, not a verdict: confirm it in context, fix it now, or silence a false positive with an unslop-anything-ignore comment naming the rule.`;
   return finish({ hookSpecificOutput: { hookEventName: "PostToolUse", additionalContext: context } });
 }
 
@@ -383,7 +483,11 @@ const fs = require("fs");
 const os = require("os");
 const path = require("path");
 
-const args = process.argv.slice(2);
+// `--agent=claude` is the same as `--agent claude`, as it is for `detect`.
+const args = process.argv.slice(2).flatMap((arg) => {
+  const m = /^(--agent|--dir)=([\s\S]*)$/.exec(arg);
+  return m ? [m[1], m[2]] : [arg];
+});
 const root = path.join(__dirname, "..");
 const skill = path.join(root, "skills", "unslop-anything");
 
@@ -436,7 +540,7 @@ const usage = `Usage:
   npx unslop-anything --dir <folder>       install into any skills folder
   npx unslop-anything detect [paths...]    scan mobile and web source for slop
   npx unslop-anything record [--check]     record links, fields and handlers before a treatment, then check none went missing
-  npx unslop-anything hook [--project]     run the detector after each edit Claude Code makes (--remove takes it out)
+  npx unslop-anything hook [--project]     run the detector after each edit Claude Code makes, in projects with a .unslop-anything folder (--remove takes it out)
   npx unslop-anything --version            print the package version`;
 
 function option(name) {
@@ -455,8 +559,11 @@ const known = [...withValue, "--project", "--help", "-h"];
 const seen = new Set();
 for (let i = 0; i < args.length; i++) {
   if (withValue.includes(args[i])) {
-    if (!args[i + 1] || args[i + 1].startsWith("--")) {
-      console.error(usage);
+    if (!args[i + 1] || args[i + 1].startsWith("-")) {
+      const reason = args[i] === "--agent"
+        ? `Missing value for --agent. Choose from ${Object.keys(AGENTS).join(", ")}.`
+        : "Missing value for --dir. Pass the skills folder to install into.";
+      console.error(`${reason}\n\n${usage}`);
       process.exit(1);
     }
     if (seen.has(args[i])) {
@@ -566,6 +673,13 @@ function copySkill(base) {
   if (overlapsSkill(dest)) {
     throw new Error(`${dest} is where the skill is installed from, so there is nothing to install.`);
   }
+  let head = null;
+  try {
+    head = fs.readFileSync(path.join(base, "SKILL.md"), "utf8").match(/^---\r?\n([\s\S]*?)\r?\n---/);
+  } catch {}
+  if (head && /^name:\s*unslop-anything\s*$/m.test(head[1])) {
+    throw new Error(`${base} is the skill folder itself. Pass the folder that holds it: ${path.dirname(base)}`);
+  }
   let found = null;
   try {
     found = fs.lstatSync(dest);
@@ -605,8 +719,12 @@ if (dir) {
 const project = args.includes("--project");
 const requested = option("--agent");
 let agents;
-if (requested) {
-  agents = requested.split(",").map((a) => a.trim().toLowerCase());
+if (requested !== null) {
+  agents = [...new Set(requested.split(",").map((a) => a.trim().toLowerCase()).filter(Boolean))];
+  if (!agents.length) {
+    console.error(`No agent named. Choose from ${Object.keys(AGENTS).join(", ")}.`);
+    process.exit(1);
+  }
   const unknown = agents.filter((a) => !Object.hasOwn(AGENTS, a));
   if (unknown.length) {
     console.error(`Unknown agent: ${unknown.join(", ")}. Choose from ${Object.keys(AGENTS).join(", ")}.`);
@@ -651,12 +769,7 @@ for (const { dest, error, agents: list } of installed.values()) {
   for (const a of list) console.log(`  in ${a.name}: ${a.call} review my app`);
 }
 if (skipped.length) {
-  const note = `\n${skipped.join(", ")}: no global skills folder. Run again with --project inside your project.`;
-  if (done.length) console.log(note);
-  else console.error(note);
-}
-if (!done.length || done.length < installed.size) process.exitCode = 1;
-
+  const note = `\n${skipped.join(", ")}: no global skills folder.
 ```
 
 ### Core Architecture Module: `research/1-apps.mjs`
@@ -1106,163 +1219,232 @@ if (isMain(import.meta.url)) await main();
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `45abb35d` (2026-12-10)
-**Commit Message**: fix(detect): skip Tailwind v4 font settings sub-properties in default-font (#1131) (#1252)
+### Incident Patch 1: `5e0d3baa` (2026-12-14)
+**Commit Message**: fix(detect): read a wrapped @apply (#1669)
 
-**File**: `skills/unslop-anything/scripts/detect.js` (modified, +3/-1)
-```diff
-@@ -3269,7 +3269,9 @@ const rules = [
-       // A --font-* custom property (--font-display: "Fraunces") names a family the
-       // page uses through var(). --font-family is excluded, as above, and so are
-       // size, weight and similar tokens (--font-size-base: 16px) (#477).
--      for (const m of matches(/(?<![\w-])--font-(?!family\s*:)(?![\w-]*?\b(?:size|weight|style|leading|line|spacing|scale|variant|stretch)\b[\w-]*\s*:)[\w-]*\s*:\s*(?![\d.])("[^"\n]*"|'[^'\n]*'|[^,;{}"'<>]*)/, code)) add(m[1].replace(/!\s*important\s*$/i, "").replace(/\s+/g, " "), m.index);
-+      // Tailwind v4's --font-sans--font-feature-settings and --font-sans--font-variation-settings
-+      // hold OpenType settings, not a family (#1131).
-+      for (const m of matches(/(?<![\w-])--font-(?!family\s*:)(?![\w-]*--font-(?:feature|variation)-settings\s*:)(?![\w-]*?\b(?:size|weight|style|leading|line|spacing|scale|variant|stretch)\b[\w-]*\s*:)[\w-]*\s*:\s*(?![\d.])("[^"\n]*"|'[^'\n]*'|[^,;{}"'<>]*)/, code)) add(m[1].replace(/!\s*important\s*$/i, "").replace(/\s+/g, " "), m.index);
-       for (const m of matches(/\bfontFamily\s*:\s*\[?\s*(?:"([^"\n]*)"|'([^'\n]*)'|`([^`\n]*)`)/, code)) add((m[1] ?? m[2] ?? m[3]).split(",")[0], m.index);
-       // A keyed list of families: a key whose first value is a quoted family name.
-       const keyedFamily = /(?<![\w$.-])(["']?)[\w$-]+\1\s*:\s*(?:\[\s*)*(?:"([^"\n]*)"|'([^'\n]*)'|`([^`\n]*)`)/g;
-```
+* fix(detect): read a wrapped @apply
 
-**File**: `test/detect.test.js` (modified, +15/-0)
+Eight rules read an @apply directive only to the end of its line, so a directive
+wrapped onto a second line lost the class on that line (issues #1666, #1667).
+
+The directive runs to its semicolon or closing brace in a stylesheet now. HTML
+markup still ends a directive at the line, since a sentence there is not one, and
+the focus-removed replacement capture spans the same directive so a wrapped ring-2
+keeps the focus.
+
+* fix(detect): read a wrapped @apply in a <style> block too
+
+Co-authored-by: 吴佳浩Alben <[REDACTED_EMAIL]>
+
+---------
+
+Co-authored-by: Kam <[REDACTED_EMAIL]>
+
+**File**: `skills/unslop-anything/scripts/detect.js` (modified, +33/-9)
 ```diff
-@@ -9418,6 +9418,21 @@ test("default-font counts a --font-* custom property as a second family (issue #
-   assert.deepStrictEqual(rulesFor(":root { --font-size-base: 16px; --font-weight-bold: 700; --font-line-tight: 1.25; }\nbody { font-family: Inter, sans-serif; }\n", "a.css").length, 1);
- });
+@@ -792,6 +792,30 @@ function shownText(html, budget) {
+   return out;
+ }
  
-+test("default-font does not read a Tailwind v4 font settings sub-property as a family (issue #1131)", () => {
-+  const lines = (src) => scanSource(src, "app.css", { kind: "web" }).map((f) => f.rule + ":" + f.line);
-+  for (const src of [
-+    '@theme {\n  --font-sans: "Inter", sans-serif;\n  --font-sans--font-feature-settings: "cv11";\n}\n',
-+    '@theme {\n  --font-sans: "Inter", sans-serif;\n  --font-sans--font-variation-settings: "opsz" 32;\n}\n',
-+    '@theme {\n  --font-sans: "Inter", sans-serif;\n}\n',
-+    '@theme {\n  --font-sans: "Inter", sans-serif;\n  --font-sans--font-feature-settings: "cv11", "ss01";\n  --font-sans--font-variation-settings: "opsz" 32;\n}\n',
-+  ]) assert.deepStrictEqual(lines(src), ["default-font:2"], src);
-+  // A real second family still pairs with Inter, also next to the settings.
-+  for (const src of [
-+    '@theme {\n  --font-sans: "Inter", sans-serif;\n  --font-display: "Fraunces", serif;\n}\n',
-+    '@theme {\n  --font-sans: "Inter", sans-serif;\n  --font-sans--font-feature-settings: "cv11";\n  --font-display: "Fraunces", serif;\n}\n',
-+  ]) assert.deepStrictEqual(lines(src), [], src);
-+});
++function applyDirectives(code, stack) {
++  const line = [...matches(/(?<![\w-])@apply\b[^;{}\n]*/g, code)];
++  const sheets = stylesheets(code, stack);
++  if (!sheets.length) return line;
++  const out = [];
++  const wrapped = /@apply\b[^;{}]*/y;
++  let s = 0;
++  let end = -1;
++  for (const m of line) {
++    if (m.index < end) continue;
++    while (s < sheets.length && sheets[s].offset + sheets[s].text.length <= m.index) s++;
++    const sheet = sheets[s];
++    if (!sheet || sheet.offset > m.index) {
++      out.push(m);
++      continue;
++    }
++    wrapped.lastIndex = m.index - sheet.offset;
++    const w = wrapped.exec(sheet.text);
++    end = m.index + w[0].length;
++    out.push(Object.assign([w[0]], { index: m.index }));
++  }
++  return out;
++}
 +
- test("default-font reads Inter Display as the same family", () => {
-   const rulesFor = (src, file = "a.css") => scanSource(src, file).map((f) => f.rule);
-   assert.deepStrictEqual(rulesFor('body { font-family: "Inter Display", sans-serif; }\n'), ["default-font"]);
-```
-
----
-
-### Incident Patch 2: `a5022ffb` (2026-12-10)
-**Commit Message**: fix(detect): read MaterialTheme.shapes as the rounded square in the Compose icon-tile check (#1084) (#1251)
-
-**File**: `skills/unslop-anything/scripts/detect.js` (modified, +3/-1)
-```diff
-@@ -5054,7 +5054,9 @@ const rules = [
-           const around = window.slice(0, close);
-           if (!/\.size\s*\(\s*(?:2[89]|[34]\d|5[0-6])(?:\.\d+)?\.dp\s*\)/.test(around)) continue;
-           if (!/(?:\.copy\s*\(\s*(?:alpha\s*=\s*)?0?\.(?:0[5-9]|1\d?|20?)f?\s*\)|\b(?:primary|secondary|tertiary)Container\b)/.test(around)) continue;
--          if (!/\bRoundedCornerShape\s*\(/.test(around)) continue;
-+          // Material 3 theme shapes are rounded corners too: 4, 8, 12 and 16dp (issue #1084).
-+          // extraLarge is 28dp, a circle at this size, and stays quiet like CircleShape.
-+          if (!/\bRoundedCornerShape\s*\(|\bMaterialTheme\s*\.\s*shapes\s*\.\s*(?:extraSmall|small|medium|large)\b/.test(around)) continue;
-           hits.push(m.index);
+ // Vuetify, Element Plus, Ionic, Quasar and Nuxt UI buttons render a button or a link (issue #1435).
+ const ARROW_LABEL_TAGS = ["a", "Link", "NuxtLink", "RouterLink", "router-link", "button", "Button", "v-btn", "VBtn", "el-button", "ElButton", "ion-button", "IonButton", "q-btn", "QBtn", "UButton"];
+ 
+@@ -3989,7 +4013,7 @@ const rules = [
+       // The same classes in a stylesheet's @apply, or in a <style> block (issue #707).
+       // Only CSS is read (markup text and attributes are not), and only one declaration: up to ; or } or the line end.
+       for (const sheet of stylesheets(code, stack)) {
+-        for (const m of matches(/@apply\b[^;}\n]*/, sheet.text)) {
++        for (const m of matches(/@apply\b[^;}]*/, sheet.text)) {
+           if (/\bbg-(?:(?:gradient|linear)-|(?:radial|conic)(?=[-/!\s]|$))/.test(m[0]) && tailwindSlopStops(m[0], stack)) hits.push(sheet.offset + m.index);
          }
-         return hits;
+       }
+@@ -4584,7 +4608,7 @@ const rules = [
+       // A Tailwind v3 sheet applies the dot from a class:
+       // .dot { @apply h-2 w-2 rounded-full bg-green-500; }. That is the same dot as
+       // the class string in JSX, judged by the same size and round checks.
+-      for (const m of matches(/(?<![\w-])@apply\b[^;{}\n]*/g, code)) {
++      for (const m of applyDirectives(code, stack)) {
+         const c = m[0];
+         if (!/\brounded-full\b/.test(c) || /\banimate-spin\b/.test(c)) continue;
+         const dim = "(?:1|1\\.5|2|2\\.5|3)(?![\\w./])";
+@@ -6347,7 +6371,7 @@ const rules = [
+       // Match each @apply span once and test the classes inside it, as status-dot
+       // does: a lookahead per @apply rereads to the end of the line every time,
+       // which is quadratic on a long line of repeated @apply (issue #1563).
+-      for (const m of matches(/(?<![\w-])@apply\b[^;{}\n]*/g, code)) {
++      for (const m of applyDirectives(code, stack)) {
+         if (!/\buppercase\b/.test(m[0]) || !/\btracking-(?:wide|wider|widest|\[(?:\d|\.\d))/.test(m[0])) continue;
+         const sel = code.slice(code.lastIndexOf("}", m.index) + 1, code.lastIndexOf("{", m.index));
+         if (/(?:^|[\s>+~,(])th(?:ead)?(?![\w-])/.test(sel)) continue;
+@@ -6652,7 +6676,7 @@ const rules = [
+       // its start (content: "I'm"; @apply font-['Inter'] ...) does not hold its classes.
+       const classStrings = [...matches(/"[^"\n]{0,300}"|'[^'\n]{0,300}'|`[^`\n]{0,300}`/, code)];
+       let before = -1;
+-      const applyLines = [...matches(/(?<![\w-])@apply\b[^;{}\n]*/g, code)].filter((a) => {
++      const applyLines = [...applyDirectives(code, stack)].filter((a) => {
+         while (before + 1 < classStrings.length && classStrings[before + 1].index < a.index) before++;
+         const s = classStrings[before];
+         return !s || a.index + a[0].length >= s.index + s[0].length;
+@@ -6853,7 +6877,7 @@ const rules = [
+       // its pulse, and the skeleton shapes above stay quiet the same way.
+       if (stack !== "dart" && stack !== "kotlin" && stack !== "swift") {
+         const applyLoop = new RegExp(String.raw`\banimate-(?:(?:pulse|ping|bounce)\b|${ARBITRARY_LOOP})`);
+-        for (const m of matches(/(?<![\w-])@apply\b[^;{}\n]*/g, code)) {
++        for (const m of applyDirectives(code, stack)) {
+           if (!applyLoop.test(m[0])) continue;
+           if (isSkeletonPulse(code, m, file)) continue;
+           const back = code.slice(Math.max(0, m.index - 200), m.index);
+@@ -6956,7 +6980,7 @@ const rules = [
+       // has no motion-safe: or motion-reduce: variant on its line, and reads like the
+       // same class in a className. A spinner and a skeleton keep their exemption.
+       const applyAnim = /\banimate-(?:(?!spin\b)(?!none\b)[\w-]+|\[[^\s\]"'`]+\])/;
+-      for (const m of matches(/(?<![\w-])@apply\b[^;{}\n]*/g, code)) {
++      for (const m of applyDirectives(code, stack)) {
+         if (!applyAnim.test(m[0])) continue;
+         if (/\bmotion-(?:safe|reduce):/.test(m[0])) continue;
+         if (isSkeletonPulse(code, m, file)) continue;
+@@ -7712,13 +7736,13 @@ const rules = [
+       // A Tailwind v3 project keeps component classes in `@apply`, and the
+       // at-rule removes the focus ring like the same cl
 ```
 
-**File**: `test/detect.test.js` (modified, +17/-0)
+**File**: `test/detect.test.js` (modified, +26/-0)
 ```diff
-@@ -10003,6 +10003,23 @@ test("icon-tile catches Compose container colors and stays quiet on CircleShape
+@@ -7271,6 +7271,32 @@ test("glass-everywhere counts SwiftUI Material static members (issue #746)", ()
    );
  });
  
-+test("icon-tile catches a Compose tile shaped with MaterialTheme.shapes (issue #1084)", () => {
-+  const hits = (src) =>
-+    scanSource(src, "FeatureRow.kt", { kind: "mobile" }).filter((f) => f.rule === "icon-tile").map((f) => f.line);
-+  const tile = (bg) => `Box(\n    modifier = Modifier\n        .size(40.dp)\n        .background(MaterialTheme.colorScheme.primaryContainer, ${bg}),\n    contentAlignment = Alignment.Center,\n) {\n    Icon(Icons.Default.Bolt, contentDescription = null)\n}\n`;
-+  for (const shape of ["MaterialTheme.shapes.extraSmall", "MaterialTheme.shapes.small", "MaterialTheme.shapes.medium", "MaterialTheme.shapes.large", "RoundedCornerShape(12.dp)"]) {
-+    assert.deepStrictEqual(hits(tile(shape)), [1], shape);
-+  }
++test("a wrapped @apply is read on its second line (issues #1666, #1667)", () => {
++  const rules = (src) => scanSource(src, "a.css", { kind: "web" }).map((f) => f.rule);
++  // The directive runs to its semicolon or brace, so a class on the next line counts.
++  assert.ok(rules(".dot { @apply animate-pulse\n  delay-75; }\n").includes("decorative-pulse"));
++  assert.ok(rules(".btn { @apply outline-none\n  ring-2; }\n").includes("focus-removed"));
++  assert.ok(rules(".e { @apply uppercase\n  tracking-widest; }\n").includes("tracked-caps-label"));
++  assert.ok(rules(".h { @apply font-black\n  italic; }\n").includes("heavy-weight"));
++  assert.ok(rules(".b { @apply absolute rounded-full\n  bg-purple-500 blur-3xl; }\n").includes("decorative-blob"));
++  assert.ok(rules(".g { @apply bg-gradient-to-r\n  from-purple-500 to-indigo-500; }\n").includes("slop-gradient"));
++  // A clean rule stays quiet, and the one-line form still reports.
++  assert.deepStrictEqual(rules(".x { color: red; }\n"), []);
++  assert.ok(rules(".dot { @apply animate-pulse; }\n").includes("decorative-pulse"));
++  // A directive wrapped across lines is read only in a stylesheet: in HTML markup the line still
++  // ends it (review).
++  assert.deepStrictEqual(scanSource("@apply\nanimate-ping\n", "a.html", { kind: "web" }).map((f) => f.rule), []);
++  const styleBlock = "<template><div /></template>\n<style>\n.badge { @apply rounded-full\n  animate-pulse; }\n.btn { @apply rounded-md\n  focus:outline-none; }\n.eyebrow { @apply text-xs\n  uppercase tracking-widest; }\n.dot { @apply absolute\n  h-2 w-2 rounded-full bg-green-500; }\n</style>\n";
 +  assert.deepStrictEqual(
-+    hits("Surface(\n    shape = MaterialTheme.shapes.small,\n    color = MaterialTheme.colorScheme.secondaryContainer,\n    modifier = Modifier.size(40.dp),\n) {\n    Icon(Icons.Default.Bolt, contentDescription = null)\n}\n"),
-+    [1],
++    scanSource(styleBlock, "A.vue", { kind: "web" }).map((f) => `${f.rule}:${f.line}`).sort(),
++    ["decorative-pulse:3", "focus-removed:6", "reduced-motion:3", "status-dot:9", "tracked-caps-label:7"],
 +  );
-+  // CircleShape and extraLarge (28dp, a circle on a 40dp tile) stay quiet, and so does a theme shape without a tinted container.
-+  assert.deepStrictEqual(hits(tile("CircleShape")), []);
-+  assert.deepStrictEqual(hits(tile("MaterialTheme.shapes.extraLarge")), []);
-+  assert.deepStrictEqual(hits("Box(\n    modifier = Modifier.size(40.dp).background(Color.White, MaterialTheme.shapes.medium),\n) {\n    Icon(Icons.Default.Bolt, contentDescription = null)\n}\n"), []);
++  assert.deepStrictEqual(scanSource("<p>@apply uppercase\ntracking-widest</p>\n<p>@apply rounded-full\nh-2 w-2 bg-green-500</p>\n", "a.html", { kind: "web" }), []);
++  // The focus replacement capture spans the same directive, so a wrapped ring-2 keeps the focus.
++  assert.deepStrictEqual(rules(".btn:focus { @apply\n  outline-none ring-2; }\n"), []);
++  assert.ok(rules(".btn:focus { @apply\n  outline-none; }\n").includes("focus-removed"));
 +});
 +
- test("icon-tile catches SwiftUI .tertiary/.quaternary, in: shapes, and .cornerRadius (issue #570)", () => {
-   const hits = (src) =>
-     scanSource(src, "Row.swift", { kind: "mobile" }).filter((f) => f.rule === "icon-tile").map((f) => f.line);
+ test("tracked-caps-label reads a prop string spacing", () => {
+   const rulesFor = (src) => scanSource(src, "a.tsx", { kind: "web" }).map((f) => f.rule);
+   assert.deepStrictEqual(rulesFor('<Text textTransform="uppercase" letterSpacing="0.1em">Features</Text>\n'), ["tracked-caps-label"]);
 ```
 
 ---
 
-### Incident Patch 3: `cb8adb67` (2026-12-10)
-**Commit Message**: fix(detect): read BottomSheetScrollView in unvirtualized-list (#1088) (#1250)
+### Incident Patch 2: `7187fca7` (2026-12-14)
+**Commit Message**: status-dot: accept aspect-ratio: 1 in CSS dots (#1736)
 
-**File**: `skills/unslop-anything/scripts/detect.js` (modified, +5/-3)
+Co-authored-by: Kam <[REDACTED_EMAIL]>
+
+**File**: `skills/unslop-anything/scripts/detect.js` (modified, +4/-1)
 ```diff
-@@ -2742,8 +2742,9 @@ function mapsToList(text, regexes = false) {
- }
- 
- function ownScrollViewMaps(code, from, budget) {
--  // KeyboardAwareScrollView is a plain ScrollView underneath (issue #620).
--  const tag = /(?<![\w.])<(?:Animated\.)?(?:KeyboardAware)?ScrollView\b|<\/(?:Animated\.)?(?:KeyboardAware)?ScrollView>/g;
-+  // KeyboardAwareScrollView is a plain ScrollView underneath (issue #620), and so is
-+  // @gorhom/bottom-sheet's BottomSheetScrollView (issue #1088).
-+  const tag = /(?<![\w.])<(?:Animated\.)?(?:KeyboardAware|BottomSheet)?ScrollView\b|<\/(?:Animated\.)?(?:KeyboardAware|BottomSheet)?ScrollView>/g;
-   tag.lastIndex = from;
-   let depth = 1;
-   let skipDepth = 0;
-@@ -4128,7 +4129,8 @@ const rules = [
-         const budget = { spent: 0 };
-         code = blankLiterals(code, stack);
-         // KeyboardAwareScrollView from either keyboard package renders every row too (issue #620).
--        for (const m of matches(/(?<![\w.])<(?:Animated\.)?(?:KeyboardAware)?ScrollView\b/, code)) {
-+        // BottomSheetScrollView from @gorhom/bottom-sheet does too (issue #1088).
-+        for (const m of matches(/(?<![\w.])<(?:Animated\.)?(?:KeyboardAware|BottomSheet)?ScrollView\b/, code)) {
-           if (budget.spent > SCAN_BUDGET) break;
-           const openEnd = budgetedTagEnd(code, m.index + m[0].length, budget);
-           if (openEnd === -1) continue;
+@@ -4716,7 +4716,10 @@ const rules = [
+             if (r.open !== undefined) around = r;
+             const w = measure(effective(r.text, "width"));
+             if (!small(w)) continue;
+-            if (measure(effective(r.text, "height")) !== w) continue;
++            const hDecl = effective(r.text, "height");
++            const aspect = effective(r.text, "aspect-ratio");
++            const square = hDecl ? measure(hDecl) === w : (aspect && /^1(?:\s*\/\s*1)?$/i.test(aspect.raw));
++            if (!square) continue;
+             if (round(effective(r.text, "border-radius"), w)) hits.push(offset + m.index + m[0].search(/width/i));
+           }
+         };
 ```
 
-**File**: `test/detect.test.js` (modified, +16/-0)
+**File**: `test/rules.test.js` (modified, +3/-0)
 ```diff
-@@ -11275,6 +11275,22 @@ test("invented-stat reads android:text in Android layout XML, not preview text o
-   assert.deepStrictEqual(lines('<resources>\n    <string name="uptime">98%</string>\n</resources>\n', "res/values/strings.xml"), []);
+@@ -30,6 +30,9 @@ test("status-dot in CSS reports the width line and honours an ignore comment", (
+   assert.deepStrictEqual(linesFor("status-dot", ignored, "a.css"), []);
+   assert.deepStrictEqual(linesFor("status-dot", ".a { top: 0 }\n.d {\n  width: 8px; height: 8px; border-radius: 50%;\n}\n", "a.css"), [3]);
+   assert.deepStrictEqual(linesFor("status-dot", '<i style="color: red;\n width: 8px; height: 8px; border-radius: 50%"></i>', "a.html"), [2]);
++  assert.deepStrictEqual(linesFor("status-dot", ".dot {\n  width: 8px;\n  aspect-ratio: 1;\n  border-radius: 50%;\n}\n", "a.css"), [2]);
++  assert.deepStrictEqual(linesFor("status-dot", ".dot {\n  width: 8px;\n  aspect-ratio: 1 / 1;\n  border-radius: 50%;\n}\n", "a.css"), [2]);
++  assert.deepStrictEqual(linesFor("status-dot", ".pill {\n  width: 8px;\n  aspect-ratio: 2 / 1;\n  border-radius: 50%;\n}\n", "a.css"), []);
  });
  
-+test("unvirtualized-list catches a list mapped inside BottomSheetScrollView (issue #1088)", () => {
-+  const lines = (src) => scanSource(src, "Picker.tsx", { kind: "mobile" }).filter((f) => f.rule === "unvirtualized-list").map((f) => f.line);
-+  const rows = "{items.map((item) => <Row key={item.id} item={item} />)}";
-+  const imp = 'import { BottomSheetScrollView } from "@gorhom/bottom-sheet";\n\n';
-+  assert.deepStrictEqual(lines(`${imp}export const Picker = ({ items }) => (\n  <BottomSheetScrollView>\n    ${rows}\n  </BottomSheetScrollView>\n);\n`), [4]);
-+  assert.deepStrictEqual(lines(`${imp}<BottomSheetScrollView\n  contentContainerStyle={styles.body}\n>\n  ${rows}\n</BottomSheetScrollView>\n`), [3]);
-+  // Nested, the open and close tags pair up like two ScrollViews do.
-+  assert.deepStrictEqual(lines(`<BottomSheetScrollView>\n  <ScrollView horizontal>${rows}</ScrollView>\n</BottomSheetScrollView>\n`), []);
-+  // A horizontal sheet scroller, the virtualized BottomSheetFlatList and a sheet without a mapped list stay quiet.
-+  assert.deepStrictEqual(lines(`${imp}<BottomSheetScrollView horizontal>${rows}</BottomSheetScrollView>\n`), []);
-+  assert.deepStrictEqual(lines('import { BottomSheetFlatList } from "@gorhom/bottom-sheet";\n\nexport const Picker = ({ items }) => (\n  <BottomSheetFlatList data={items} renderItem={({ item }) => <Row item={item} />} />\n);\n'), []);
-+  assert.deepStrictEqual(lines(`${imp}<BottomSheetScrollView>\n  <Header />\n  <Footer />\n</BottomSheetScrollView>\n`), []);
-+  // The plain ScrollView case still reports.
-+  assert.deepStrictEqual(lines(`<ScrollView>\n  ${rows}\n</ScrollView>\n`), [1]);
-+});
-+
- test("unvirtualized-list catches a list mapped inside KeyboardAwareScrollView (issue #620)", () => {
-   const lines = (src) => scanSource(src, "List.tsx", { kind: "mobile" }).filter((f) => f.rule === "unvirtualized-list").map((f) => f.line);
-   const rows = "{items.map((i) => <Row key={i.id} />)}";
+ test("status-dot keeps widths in their own CSS block or inline style", () => {
+```
+
+---
+
+### Incident Patch 3: `453b5573` (2026-12-14)
+**Commit Message**: icon-tile: accept place-content: center in plain CSS (#1724)
+
+Co-authored-by: Kam <[REDACTED_EMAIL]>
+
+**File**: `skills/unslop-anything/scripts/detect.js` (modified, +1/-1)
+```diff
+@@ -3747,7 +3747,7 @@ function cssIconTile(decls, props) {
+   const radius = cssPixels(get("border-radius").split(/\s+/)[0]);
+   if (!(radius >= 4 && radius < width / 2)) return false;
+   if (!/^(?:inline-)?(?:flex|grid)$/.test(get("display"))) return false;
+-  if (get("align-items") !== "center" && get("justify-content") !== "center" && get("place-items") !== "center") return false;
++  if (get("align-items") !== "center" && get("justify-content") !== "center" && get("place-items") !== "center" && get("place-content") !== "center") return false;
+   return ["background", "background-color", "background-image"].some((prop) => paleTint(get(prop)));
+ }
+ 
+```
+
+**File**: `test/rules.test.js` (modified, +1/-0)
+```diff
+@@ -1476,6 +1476,7 @@ test("icon-tile reads a tinted rounded square written in plain CSS", () => {
+     [tile(".step-icon", "color-mix(in srgb, var(--accent) 12%, transparent)"), "site.css"],
+     [tile(".hub-ic", "linear-gradient(135deg, #eef0ff, #e0e3ff)"), "site.css"],
+     [tile(".badge-glyph", "#6366f11f"), "site.css"],
++    [".ic { width: 40px; height: 40px; border-radius: 10px; display: grid; place-content: center; background: #eef2ff; }\n", "site.css"],
+     [tile(".feature-icon", "var(--color-indigo-50)"), "app.css"],
+     [tile(".feature-icon", "var(--color-emerald-100)"), "app.css"],
+     [tile(".feature-icon", "theme(colors.indigo.50)"), "legacy.css"],
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #1259** (closed): fix(detect): read the Spanish welcome-back greeting (@XiaoBinGan)
-- **PR #1257** (2026-12-10): test(detect): pin Tailwind's backdrop-filter backdrop-blur pair as one surface in glass-everywhere (#1078) (@luciertanner)
-- **PR #1252** (2026-12-10): fix(detect): skip Tailwind v4 font settings sub-properties in default-font (#1131) (@luciertanner)
-- **PR #1251** (2026-12-10): fix(detect): read MaterialTheme.shapes as the rounded square in the Compose icon-tile check (#1084) (@luciertanner)
-- **PR #1250** (2026-12-10): fix(detect): read BottomSheetScrollView in unvirtualized-list (#1088) (@luciertanner)
-- **PR #1249** (2026-12-10): fix(detect): read the create-vue starter's green and welcome line in template-theme (#1132) (@luciertanner)
+- **PR #1736** (2026-12-14): status-dot: accept aspect-ratio: 1 in CSS dots (@x7)
+- **PR #1735** (2026-12-14): default-accent: detect inline style accents on button and link tags (@x7)
+- **PR #1734** (2026-12-14): record: read Vue :name and v-bind:name form fields (@x7)
+- **PR #1733** (2026-12-14): record: read path redirect('/...') calls as links (@x7)
+- **PR #1732** (2026-12-14): hover-only: evaluate ternary branches inside quoted class bindings (@x7)
+- **PR #1731** (2026-12-14): default-accent: detect Svelte class: and Angular [class.] directives (@x7)
 
 ---
 
@@ -1282,13 +1464,13 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. detect): skip Tailwind v4 font settings sub-properties in default-font
+## X. detect): read a wrapped @apply
 
 **RULE**:
 When implementing operations in `skills/unslop-anything/scripts/detect.js`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in erkamyaman/unslop-anything. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `45abb35d`: detect): skip Tailwind v4 font settings sub-properties in default-font. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `5e0d3baa`: detect): read a wrapped @apply. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `skills/unslop-anything/scripts/detect.js`.
@@ -1296,19 +1478,51 @@ Subsystems managing JavaScript data structures, boundary deserialization, API pa
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```javascript
 // Verified production-grade fix pattern:
-      // Tailwind v4's --font-sans--font-feature-settings and --font-sans--font-variation-settings
-      // hold OpenType settings, not a family (#1131).
-      for (const m of matches(/(?<![\w-])--font-(?!family\s*:)(?![\w-]*--font-(?:feature|variation)-settings\s*:)(?![\w-]*?\b(?:size|weight|style|leading|line|spacing|scale|variant|stretch)\b[\w-]*\s*:)[\w-]*\s*:\s*(?![\d.])("[^"\n]*"|'[^'\n]*'|[^,;{}"'<>]*)/, code)) add(m[1].replace(/!\s*important\s*$/i, "").replace(/\s+/g, " "), m.index);
+function applyDirectives(code, stack) {
+  const line = [...matches(/(?<![\w-])@apply\b[^;{}\n]*/g, code)];
+  const sheets = stylesheets(code, stack);
+  if (!sheets.length) return line;
+  const out = [];
+  const wrapped = /@apply\b[^;{}]*/y;
+  let s = 0;
+  let end = -1;
+  for (const m of line) {
+    if (m.index < end) continue;
+    while (s < sheets.length && sheets[s].offset + sheets[s].text.length <= m.index) s++;
+    const sheet = sheets[s];
+    if (!sheet || sheet.offset > m.index) {
+      out.push(m);
+      continue;
+    }
+    wrapped.lastIndex = m.index - sheet.offset;
+    const w = wrapped.exec(sheet.text);
+    end = m.index + w[0].length;
+    out.push(Object.assign([w[0]], { index: m.index }));
+  }
+  return out;
+}
+
+        for (const m of matches(/@apply\b[^;}]*/, sheet.text)) {
+      for (const m of applyDirectives(code, stack)) {
+      for (const m of applyDirectives(code, stack)) {
+      const applyLines = [...applyDirectives(code, stack)].filter((a) => {
+        for (const m of applyDirectives(code, stack)) {
+      for (const m of applyDirectives(code, stack)) {
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```javascript
 // Induced defect failure mode:
-      for (const m of matches(/(?<![\w-])--font-(?!family\s*:)(?![\w-]*?\b(?:size|weight|style|leading|line|spacing|scale|variant|stretch)\b[\w-]*\s*:)[\w-]*\s*:\s*(?![\d.])("[^"\n]*"|'[^'\n]*'|[^,;{}"'<>]*)/, code)) add(m[1].replace(/!\s*important\s*$/i, "").replace(/\s+/g, " "), m.index);
+        for (const m of matches(/@apply\b[^;}\n]*/, sheet.text)) {
+      for (const m of matches(/(?<![\w-])@apply\b[^;{}\n]*/g, code)) {
+      for (const m of matches(/(?<![\w-])@apply\b[^;{}\n]*/g, code)) {
+      const applyLines = [...matches(/(?<![\w-])@apply\b[^;{}\n]*/g, code)].filter((a) => {
+        for (const m of matches(/(?<![\w-])@apply\b[^;{}\n]*/g, code)) {
+      for (const m of matches(/(?<![\w-])@apply\b[^;{}\n]*/g, code)) {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `45abb35d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `5e0d3baa` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

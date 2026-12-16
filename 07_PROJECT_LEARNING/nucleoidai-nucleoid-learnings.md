@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source**: github ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
-> **Source Version**: `9f47d857`  
+> **Source Version**: `6b042f45`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-16T00:50:48.965Z  
+> **Timestamp**: 2026-12-16T07:39:49.320Z  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-16T00:50:48.960Z  
+> **Harvest Timestamp**: 2026-12-16T07:39:49.313Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1733,128 +1733,133 @@ export { document } from "./dataset";
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `9f47d857` (2026-12-16)
-**Commit Message**: Draft NUC 212 C# LINQ Query Method Aliases
+### Incident Patch 1: `6b042f45` (2026-12-16)
+**Commit Message**: Draft NUC 213 C# List Method Aliases
 
 Category: Language compatibility, drawn uniformly at random for a
 continuous /nuc-proposal cycle: index 4 of the five eligible categories
-in NUC 1's registry, p = 1/5, no redraw, at 19:06:33 on 15-Dec-2026. No
-stale Draft was found first: NUC 211's allocation is 14.6 hours old.
+in NUC 1's registry, p = 1/5, no redraw, at 02:13:05 on 16-Dec-2026. No
+stale Draft was found first: NUC 211's allocation is 21.7 hours old.
 The token comparison is skipped for this category in a continuous cycle.
 
-Requested change: lists and class populations accept C#'s LINQ standard
-query operator names as call-only aliases of the accepted queries:
-- Where = filter, Select = map, SelectMany = flatMap, All = every,
-  Any(f) = some(f) and Any() = isNotEmpty(), Count(f) = count(f) and
-  Count() = size(), Sum/Min/Max/Average = sum/min/max/average, First and
-  Last = NUC 117's first and last, Distinct = distinct and
-  Contains = contains.
+Requested change: lists and class populations accept the query methods
+of C#'s List<T> as call-only aliases of the accepted queries:
+- Find = find, FindLast = findLast, FindIndex = findIndex,
+  FindLastIndex = findLastIndex, FindAll = filter, ConvertAll = map,
+  Exists = some, TrueForAll = every, and IndexOf and LastIndexOf with
+  one or two arguments = indexOf and lastIndexOf.
 - Each alias keeps its accepted spelling's arguments, results, standing
-  dependencies and errors; empty receivers give what the accepted
-  spelling gives, callbacks receive the element alone, and queries are
-  not deferred.
+  dependencies and errors. IndexOf and LastIndexOf with three or more
+  arguments keep their accepted error, since C#'s count argument would
+  be ignored: [3, 1, 4, 1].indexOf(4, 0, 2) is 2 where C#'s
+  IndexOf(4, 0, 2) is -1.
 - At the accepted revision each call raises
   TypeError("<receiver>.<Name> is not a function"). Only those calls
-  change; instance methods, callabl
+  change; instan
 
 **File**: `docs/nuc-0000.md` (modified, +2/-0)
 ```diff
-@@ -255,6 +255,7 @@ Created: 31-Jul-2026
- | [186](nuc-0186.md) | Swift Boundary and Predicate Method Aliases | Accepted |
+@@ -256,6 +256,7 @@ Created: 31-Jul-2026
  | [193](nuc-0193.md) | List Copy Method Aliases | Accepted |
  | [196](nuc-0196.md) | Double-Star Spread Entries | Accepted |
-+| [212](nuc-0212.md) | C# LINQ Query Method Aliases | Draft |
+ | [212](nuc-0212.md) | C# LINQ Query Method Aliases | Accepted |
++| [213](nuc-0213.md) | C# List Method Aliases | Draft |
  
  ### Documentation
  
-@@ -477,6 +478,7 @@ Created: 31-Jul-2026
- | [209](nuc-0209.md) | List and Population Leading Runs | Standards Track | Utility enhancement | Accepted |
+@@ -479,6 +480,7 @@ Created: 31-Jul-2026
  | [210](nuc-0210.md) | Comma-Separated Return Values | Standards Track | Syntax enhancement | Accepted |
  | [211](nuc-0211.md) | List and Population Rotation | Standards Track | Utility enhancement | Draft |
-+| [212](nuc-0212.md) | C# LINQ Query Method Aliases | Standards Track | Language compatibility | Draft |
+ | [212](nuc-0212.md) | C# LINQ Query Method Aliases | Standards Track | Language compatibility | Accepted |
++| [213](nuc-0213.md) | C# List Method Aliases | Standards Track | Language compatibility | Draft |
  
  ## Copyright
  
 ```
 
-**File**: `docs/nuc-0212.md` (added, +98/-0)
+**File**: `docs/nuc-0213.md` (added, +103/-0)
 ```diff
-@@ -0,0 +1,98 @@
-+# NUC 212 -- C# LINQ Query Method Aliases
+@@ -0,0 +1,103 @@
++# NUC 213 -- C# List Method Aliases
 +
 +```
-+NUC: 212
-+Title: C# LINQ Query Method Aliases
++NUC: 213
++Title: C# List Method Aliases
 +Author: Can Mingir <canmingir@gmail.com>
 +Status: Draft
 +Type: Standards Track
 +Category: Language compatibility
-+Created: 15-Dec-2026
++Created: 16-Dec-2026
 +```
 +
 +## Abstract
 +
-+- Lists and class populations gain the names of C#'s LINQ standard query
-+  operators as aliases of the accepted queries that do the same work:
-+  - `Where(PREDICATE)` is `filter(PREDICATE)`, `Select(FUNCTION)` is
-+    `map(FUNCTION)` and `SelectMany(FUNCTION)` is `flatMap(FUNCTION)`;
-+  - `All(PREDICATE)` is `every(PREDICATE)`. `Any(PREDICATE)` is
-+    `some(PREDICATE)`, and `Any()` without arguments is `isNotEmpty()`;
-+  - `Count(PREDICATE)` is `count(PREDICATE)`, and `Count()` without
-+    arguments is `size()`;
-+  - `Sum`, `Min`, `Max` and `Average` are `sum`, `min`, `max` and
-+    `average`, with or without a selector;
-+  - `First` and `Last` are [NUC 117](nuc-0117.md)'s `first` and `last`,
-+    with or without a predicate;
-+  - `Distinct` is `distinct` and `Contains` is `contains`.
++- Lists and class populations gain the names of the query methods of C#'s
++  `List<T>` as aliases of the accepted queries that do the same work:
++  - `Find(PREDICATE)` is `find(PREDICATE)` and `FindLast(PREDICATE)` is
++    `findLast(PREDICATE)`;
++  - `FindIndex(PREDICATE)` is `findIndex(PREDICATE)` and
++    `FindLastIndex(PREDICATE)` is `findLastIndex(PREDICATE)`;
++  - `FindAll(PREDICATE)` is `filter(PREDICATE)` and
++    `ConvertAll(FUNCTION)` is `map(FUNCTION)`;
++  - `Exists(PREDICATE)` is `some(PREDICATE)` and `TrueForAll(PREDICATE)`
++    is `every(PREDICATE)`;
++  - `IndexOf(VALUE)` and `IndexOf(VALUE, START)` are `indexOf` with the
++    same arguments, and `LastIndexOf(VALUE)` and
++    `LastIndexOf(VALUE, START)` are `lastIndexOf`.
 +- Each alias behaves as its accepted spelling does: the same arguments,
-+  results, standing dependencies and errors. An empty receiver gives what
-+  the accepted spelling gives, `Infinity` for `Min()` and undefined for
-+  `First()`, where LINQ throws. A callback receives the element alone, as
-+  it does for `map` and `filter`, so LINQ's index overloads are not added.
-+  Queries run when they are evaluated and stay live as declarations,
-+  rather than being deferred.
-+- `Select` maps, as in C#. [NUC 134](nuc-0134.md)'s lowercase Ruby
-+  `select` keeps filtering: the names differ in case, and each keeps the
-+  meaning of its own language.
++  results, standing dependencies and errors. `Find` and `FindLast` give
++  undefined when nothing matches, where C# returns the element type's
++  default value. C#'s overloads that take a start index before the
++  predicate, such as `FindIndex(START, PREDICATE)`, raise
++  `TypeError("findIndex expects a function")`, as the accepted spelling
++  does with those arguments.
++- `IndexOf` and `LastIndexOf` with three or more arguments keep their
++  accepted error: C#'s third argument limits the search to a count of
++  elements, which `indexOf` and `lastIndexOf` would ignore.
 +- At the accepted revision each of these calls raises
 +  `TypeError("<receiver>.<Name> is not a function")`, unless an argument
 +  raises first. Only those calls change, along with the programs that
 +  caught that error. Instance methods and callable properties with these
-+  names, reads without a call such as `xs.Where`, which stay undefined,
++  names, reads without a call such as `xs.Find`, which stay undefined,
 +  assignments, strings and every other receiver keep their accepted
-+  behavior.
-+- Not added: `ToList`, which [NUC 193](nuc-0193.md)'s tests pin as an
-+  error, and `ToArray` with it; `OrderBy` and `ThenBy`, whose string order
-+  is culture-sensitive in C#; `Reverse`, which reverses a `List<T>` in
-+  place; `Take` and `Skip`, whose counts need their own validation;
-+  `Aggregate`, whose arguments come in the opposite order to `reduce`'s;
-+  and `Concat`, `GroupBy`, `Join`, `Zip` and the set operators.
++  behavior. A string's `IndexOf`, which compares by culture in C#, stays
++  an error.
++- Not added: `Add`, `AddRange`, `Insert`, `InsertRange`, `Remove`,
++  `RemoveAt`, `RemoveRange`, `RemoveAll` and `Clear`, which change the
++  list in place; `Sort` and `Reverse`, which reorder it in place;
++  `ForEach`, which has no accepted spelling; `GetRange`, which counts
++  where `slice` takes positions; `BinarySearch`; `ToArray`, which stays
++  out with the `ToList` that [NUC 193](nuc-0193.md)'s tests pin as an
++  error; and the `Count` and `Capacity` properties, whose reads stay
++  undefined. `Contains`, which `List<T>` shares with LINQ, is already
++  [NUC 212](nuc-0212.md)'s.
 +
 +## Motivation
 +
-+- C# programs, and the LLMs trained on them, query collections with LINQ:
-+  `orders.Where(o => o.Open).Select(o => o.Total).Sum()`,
-+  `readings.Any(r => r > limit)`, `tasks.All(t => t.Done)`,
-+  `items.Count(i => i.Low)`, `prices.Average()` and `queue.First()`.
-+  Nucleoid already accepts C#'s `=>` lambdas, so these chains differ from
-+  accepted Nucleoid only in their method names, yet each of them raises
-+  `TypeError("<receiver>.Where is not a function")` today.
-+- World models filter, project, count and total their populations all the
-+  time, and these reads are standing: `open = Order.Where(o => o.open)`
++- C# programs, and the LLMs trained on them, search and test their lists
++  with `List<T>`'s own methods as often as with LINQ:
++  `orders.Find(o => o.Id == id)`, `orders.FindAll(o => o.Late)`,
++  `readings.Exists(r => r > limit)`, `tasks.TrueForAll(t => t.Done)`,
++  `prices.ConvertAll(p => p * 2)`, `queue.FindIndex(j => j.Ready)` and
++  `ids.IndexOf(7)`. Nucleoid already accepts C#'s `=>` lambdas, so these
++  calls differ from accepted Nucleoid only in their method names, yet
++  each of them raises `TypeError("<receiver>.Find is not a function")`
++  today.
++- World models look up, test and transform their populations all the
++  time, and these reads are standing: `late = Order.FindAll(o => o.late)`
 +  must follow every order created later, which the accepted `filter`
 +  already does and the aliases inherit.
-+- The aliases advance the language-superset aspiration of the Language
-+  compatibility category, in the pattern of [NUC 117](nuc-0117.md)'s
-+  `first` and `last`, [NUC 134](nuc-0134.md)'s Ruby `collect` and
-+  `select`, [NUC 183](nuc-0183.md)'s Kotlin `sumOf`, `maxOf` and `minOf`,
-+  and [NUC 186](nuc-0186.md)'s Swift `allSatisfy`. C#'s PascalCase
-+  spellings already stand beside canonical ones in
-+  [NUC 160](nuc-0160.md)'s `Trim`, [NUC 163](nuc-0163.md)'s
-+  `Math.Ceiling` and [NUC 165](nuc-0165.md)'s `Math.Sin`.
-+- `System.Linq.Enumerable`'s `Where`, `Select`, `SelectMany`, `Any`, `All`,
-+  `Count`, `Sum`, `Min`, `Max`, `Average`, `First`, `Last`, `Distinct` and
-+  `Contains` are the prior art.
++- The aliases sit beside [NUC 212](nuc-0212.md)'s LINQ operators, which
++  cover C#'s `Enumerable` extension methods but not `List<T>`'s own
++  methods. They follow the pattern of [NUC 117](nuc-0117.md)'s `first`
++  and `last`, [NUC 134](nuc-0134.md)'s Ruby `collect` and `select`,
++  [NUC 183](nuc-0183.md)'s Kotlin `sumOf`, `maxOf` and `minOf`, and
++  [NUC 186](nuc-0186.md)'s Swift `allSatisfy`, and advance the
++  language-superset aspiration of the Language compatibility category.
++- `System.Collections.Generic.List<T>`'s `Find`, `FindLast`, `FindIndex`,
++  `FindLastIndex`, `FindAll`, `ConvertAll`, `Exists`, `TrueForAll`,
++  `IndexOf` and `LastIndexOf` are the prior art.
 +
 +## Rationale
 +
@@ -1882,409 +1887,340 @@ query operator names as call-only aliases of the accepted queries:
 
 ---
 
-### Incident Patch 2: `5a1ebb4d` (2026-12-16)
-**Commit Message**: NUC 204 All-Distinct Quantifiers
+### Incident Patch 2: `07c65c42` (2026-12-16)
+**Commit Message**: NUC 212 C# LINQ Query Method Aliases
 
-Outcome: Automatic-Accepted, under the automatic acceptance rule in a
-continuous cycle. Every hard criterion passes, but one policy check
-failed: the independent evaluation's overall decision is Rejected
-because the new placement test in tests/all_distinct_quantifiers.rs
-asserts that the new cases stand immediately after NUC 210's last case
-and immediately before NUC 177's first, where its brief required their
-relative order only, so a later NUC that places cases in that slot must
-raise the test's offsets. Every other policy check passed: the core
-gate is accepted with 0 issues (report blob
-9e5ca719d246af72d59cd140c1b3827e422b4fee), the token comparison ran
-(6 less, 1,581 same, 0 more; the six new cases use 457 tokens against
-their counterparts' 498) and counterpart fairness passes.
+Accepted under the automatic acceptance rule, in a continuous cycle:
+every hard criterion passes, every policy check passes, and the
+independent evaluation's overall decision is Accepted.
 
-An all-distinct quantifier, all distinct NAME in COLLECTION: KEY or
-every distinct NAME in COLLECTION: KEY, is true when no two members of
-the collection give equal keys, as
-COLLECTION.distinct(NAME -> KEY).length == COLLECTION.length is
-wherever every key is evaluated. It is read in a final parse run after
-every accepted run fails, so only programs that failed to pars
+As a Language compatibility proposal, the token comparison was skipped
+with the reason language_compatibility, as NUC 1's matrix requires:
+additive aliases may add tokens. The skip is not a passing gate, and
+counterpart fairness does not apply.
 
-**File**: `README.md` (modified, +28/-0)
+Lists and class populations now accept C#'s LINQ standard query
+operator names as aliases of the accepted queries that do the same
+work: Where (filter), Select (map), SelectMany (flatMap), All (every),
+Any (some, or isNotEmpty without arguments), Count (count, or size
+without arguments), Sum, Min, Max and Average, First and Last (NUC
+117's first and last), Distinct and Contains. Each keeps its accepted
+spelling's arguments, results, standing dependencies, rollback and
+errors, which name the accepted spelling. Instance methods and callable
+properties of these names, reads without a call, strings and every
+other receiver keep their accepted behavior. ToList, which
+tests/list_copy_aliases.rs pins as an error, ToArray, Or
+
+**File**: `README.md` (modified, +23/-0)
 ```diff
-@@ -3993,6 +3993,34 @@ attempt(pay)
-   payment rolls back and `attempt` returns the error instead. See the
-   [root contract](nucleoid.spec.md#comma-separated-return-values).
+@@ -3672,6 +3672,29 @@ log.length
+   moves. See the
+   [root contract](nucleoid.spec.md#list-copy-method-aliases).
  
-+## All-distinct quantifiers
++## C# LINQ query method aliases
 +
-+**All-distinct quantifiers give every passenger a seat of their own**
++**LINQ names keep a shopping cart's total and its big items live**
 +
 +```nuc
-+class Passenger
-+Passenger(row=12, seat="A")
-+bo = Passenger(row=12, seat="A")
-+Passenger(row=14, seat="C")
-+seated = all distinct p in Passenger: `${p.row}${p.seat}`
-+assert: seated, false
-+bo.seat = "C"
-+assert: seated, true
-+Passenger(row=14, seat="C")
-+seated
-+# return: false
++cart = [{name: "pen", price: 3}, {name: "lamp", price: 40}, {name: "mug", price: 12}]
++total = cart.Sum(i => i.price)
++big = cart.Where(i => i.price > 10).Select(i => i.name)
++assert: [total, big], [55, ["lamp", "mug"]]
++cart.push({name: "desk", price: 90})
++[total, big, cart.Last(i => i.price < 20).name]
++# return: [145,["lamp","mug","desk"],"mug"]
 +```
 +
-+- [NUC 204](docs/nuc-0204.md) adds `all distinct NAME in COLLECTION: KEY`,
-+  which holds when no two members of the collection give equal keys. Each
-+  passenger's key here is the seat label built from the row and the
-+  letter, so two passengers in `12A` break it.
-+- `seated` is live: moving `bo` to `12C` leaves every label unique, and a
-+  fourth passenger in `14C` breaks it again. The key is stated once, where
-+  the accepted spelling compares `Passenger.distinct(...).length` with
-+  `Passenger.length`. See the
-+  [root contract](nucleoid.spec.md#all-distinct-quantifiers).
++- [NUC 212](docs/nuc-0212.md) adds the names of C#'s LINQ query operators to
++  lists and class instance lists, as names of the accepted queries:
++  `Where` is `filter`, `Select` is `map`, `Sum` is `sum` and `Last` is
++  `last`, among fourteen.
++- `total` and `big` are declarations, so the new desk joins both: `Sum`
++  totals the prices through its selector, and `Where` keeps the items over
++  10 before `Select` takes their names. See the
++  [root contract](nucleoid.spec.md#c-linq-query-method-aliases).
 +
- ## F-strings and string templates
+ ## Indexed repeat loops
  
- **F-strings and string templates keep a shop's price tags live**
+ **An indexed repeat loop pairs every player with each one listed before**
 ```
 
-**File**: `dataset/nucleoid.spec.jsonl` (modified, +53/-50)
+**File**: `dataset/nucleoid.spec.jsonl` (modified, +96/-93)
 ```diff
-@@ -972,53 +972,56 @@
- {"id":"spec-0972","description":"Nucleoid returns comma separated values from try and catch and keeps declarations live through them","code":"tank = {level: 5}\nif tank.level < 0: throw \"empty tank\"\ndef attempt(change): try: return true, change() catch: return false, error\ndraw = lambda: tank.level -= 3\nhalf = attempt(lambda: tank.level / 2)\nassert: half, [true, 2.5]\nassert: attempt(draw), [true, 2]\nassert: attempt(draw), [false, \"empty tank\"]\nhalf","return":"[true,1]"}
- {"id":"spec-0973","description":"Nucleoid returns comma separated values from a method and rolls back the failed change","code":"class Account:\n    def attempt(change): try: return true, change(this) catch: return false, error\nif $Account.balance < 0: throw \"overdrawn\"\npay = a -> a.balance -= 6\nassert: Account(balance=8).attempt(pay), [true, 2]\ncard = Account(balance=3)\nassert: card.attempt(pay), [false, \"overdrawn\"]\ncard.balance","return":"3"}
- {"id":"spec-0974","description":"Nucleoid returns comma separated values from a hypothetical in a braced lambda and at the top level","code":"guests = 1\nif guests > 4: throw \"no seats\"\ncrowded = guests > 2\ncheck = n -> { try: suppose guests += n: return true, crowded catch: return false, error }\nassert: check(2), [true, true]\nreturn check(4), crowded","return":"[[false,\"no seats\"],false]"}
--{"id":"spec-0975","description":"Nucleoid interpolates f-strings and keeps them live","code":"name = \"Ada\"\ncount = 2\ngreeting = f\"Hi {name}\"\nsummary = F'{count * 2} items for {name}'\nbraces = f\"{{literal}} {count}\"\nassert(greeting, \"Hi Ada\")\nassert(summary, \"4 items for Ada\")\nassert(braces, \"\\{literal\\} 2\")\nname = \"Bo\"\ncount = 5\nassert(greeting, \"Hi Bo\")\nassert(summary, \"10 items for Bo\")\nassert(braces, \"\\{literal\\} 5\")\nassert(f\"plain\", \"plain\")\nassert(f\"$name costs {count}\", \"\\$name costs 5\")\nassert(f\"{(name if count > 3 else 'nobody')} wins\", \"Bo wins\")\nassert(f\"{count > 3 ? 'many' : 'few'} items\", \"many items\")","return":null}
--{"id":"spec-0976","description":"Nucleoid reads f directly before a quote as an f-string","code":"f = 7\njoined = f\"a{f}\"\nspaced = f \"b\"\nassert(joined, \"a7\")\nassert(spaced, 7)\nf = 8\nassert(joined, \"a8\")\nassert(spaced, 8)","return":null}
--{"id":"spec-0977","description":"Nucleoid interpolates string templates in quoted strings","code":"item = {name: \"pen\", price: 3}\nqty = 4\nline = \"${qty} x ${item.name} = ${qty * item.price}\"\nshort = '$qty pens'\ndotted = \"$qty.5\"\ncost = \"\\$5 for $qty\"\nassert(line, \"4 x pen = 12\")\nassert(short, \"4 pens\")\nassert(dotted, \"4.5\")\nassert(cost, \"$5 for 4\")\nqty = 2\nassert(line, \"2 x pen = 6\")\nassert(short, \"2 pens\")\nassert(dotted, \"2.5\")\nassert(cost, \"$5 for 2\")\nassert(\"$5 $& $\".length, 7)\nassert(\"\\$qty\".length, 4)","return":null}
--{"id":"spec-0978","description":"Nucleoid keeps f-strings and string templates live in class-level rules","code":"class Order(id, qty):\n    this.id = id\n    this.qty = qty\n\nunit = \"pcs\"\n$Order.label = f\"#{$Order.id}: {$Order.qty} {unit}\"\n$Order.note = \"Order ${$Order.id} has $unit\"\norder = Order(7, 2)\nassert(order.label, \"#7: 2 pcs\")\nassert(order.note, \"Order 7 has pcs\")\norder.qty = 5\nunit = \"boxes\"\nassert(order.label, \"#7: 5 boxes\")\nassert(order.note, \"Order 7 has boxes\")\nassert((why order.note)[0].rule, `$Order.note = f\"Order {$Order.id} has {unit}\"`)","return":null}
--{"id":"spec-0979","description":"Nucleoid snapshots value reads inside f-strings and string templates","code":"base = 10\nfrozen = f\"{base.value} then {base}\"\nheld = \"${base.value}/$base\"\nassert(frozen, \"10 then 10\")\nbase = 20\nassert(frozen, \"10 then 20\")\nassert(held, \"10/20\")","return":null}
--{"id":"spec-0980","description":"Nucleoid raises TypeError for lists and objects in f-strings and string templates","code":"class Box\nbox = Box()\ntags = [\"a\", \"b\"]\npoint = {x: 1}\n\nassert(f\"tags: {tags}\", 'tags: [\"a\",\"b\"]')\n\nassert(\"point: $point\", 'point: {\"x\":1}')\n\nassert(f\"box: {box}\", 'box: {\"id\":\"box\"}')\n\nassert(`tags: ${tags}`, \"tags: a,b\")\nassert(f\"{tags.length} tags: {tags.join('+')}\", \"2 tags: a+b\")","return":null}
--{"id":"spec-0981","description":"Nucleoid rolls back a statement whose interpolation fails","code":"total = 1\nlabel = f\"total {total}\"\n\ntry:\n    total = 2\n    broken = \"${missing}\"\ncatch error:\n    assert(error, ReferenceError(\"missing is not defined\"))\n\nassert(total, 1)\nassert(label, \"total 1\")","return":null}
--{"id":"spec-0982","description":"Nucleoid keeps quoted text in literal-only positions","code":"def tag(text = \"$name\"):\n    return text\n\ndef sign(symbol = '${x}'):\n    return symbol\n\nprices = {\"$usd\": 1, \"${eur}\": 2}\nassert(tag(), \"\\$name\")\nassert(sign(), \"\\$\\{x\\}\")\nassert(sign(\"EUR\"), \"EUR\")\nassert(prices[\"\\$usd\"], 1)\nassert(prices[\"\\$\\{eur\\}\"], 
+@@ -932,96 +932,99 @@
+ {"id":"spec-0932","description":"Nucleoid copies a list with copy and toList and keeps the copies live","code":"queue = [3, 1, 2]\nspare = queue.copy()\nplan = queue.toList()\nspare.push(9)\nplan.sort((a, b) -> a - b)\nassert: [queue, spare, plan], [[3, 1, 2], [3, 1, 2, 9], [1, 2, 3]]\nqueue.push(4)\n[spare, plan]","return":"[[3,1,2,4],[3,1,2,4]]"}
+ {"id":"spec-0933","description":"Nucleoid copies the instances of a class with to_vec and clone and shares them with the class","code":"class Seat\na = Seat(row=2)\nb = Seat(row=1)\nseats = Seat.to_vec()\nspare = Seat.clone()\nassert: [seats, spare], [[a, b], [a, b]]\nseats[0].row = 5\nassert: a.row, 5\nc = Seat(row=3)\nassert: seats, [a, b, c]\nspare.pop()\n[spare.length, Seat.length]","return":"[2,3]"}
+ {"id":"spec-0934","description":"Nucleoid copies lists in a class level rule and a function and rolls back points that are not a list","code":"class Track\n$Track.saved = $Track.points.copy()\ndef totaled(scores):\n    board = scores.to_vec()\n    board.push(board.sum())\n    return board\nt = Track(points=[2, 9, 4])\nsummary = totaled(t.points)\nassert: [t.saved, summary, t.points], [[2, 9, 4], [2, 9, 4, 15], [2, 9, 4]]\nt.points.push(7)\nassert: [t.saved, summary], [[2, 9, 4, 7], [2, 9, 4, 7, 22]]\ntry: t.points = 5 catch: assert: t.points, [2, 9, 4, 7]\nsummary","return":"[2,9,4,7,22]"}
+-{"id":"spec-0935","description":"Nucleoid numbers instances with the index of a repeat loop and links each to the one before","code":"class Floor\ndef tower(name, floors): repeat floors as k: Floor(label=name + k, below=k ? Floor.at(-1) : null)\ntower(\"A\", 2)\ntower(\"B\", 3)\nFloor.map(f -> [f.label, f.below && f.below.label])","return":"[[\"A0\",null],[\"A1\",\"A0\"],[\"B0\",null],[\"B1\",\"B0\"],[\"B2\",\"B1\"]]"}
+-{"id":"spec-0936","description":"Nucleoid nests indexed repeat loops over the rows and columns of a grid in a function","code":"def cells(grid, background):\n    found = []\n    repeat grid.length as r: repeat grid[r].length as c: if grid[r][c] != background: found.push([r, c])\n    return found\nassert: cells([[0, 2], [2, 2]], 0), [[0, 1], [1, 0], [1, 1]]\ncells([[5, 3, 5]], 5)","return":"[[0,1]]"}
+-{"id":"spec-0937","description":"Nucleoid carries a row and an offset across the passes of an indexed repeat loop in a function","code":"class Box\ndef pack(widths, limit):\n    row = x = 0\n    repeat widths.length as k:\n        if x + widths[k] > limit: row += 1; x = 0\n        Box(n=k, row=row, x=x)\n        x += widths[k]\npack([3, 2, 4, 1], 5)\npack([4, 4], 6)\nBox.map(b -> [b.n, b.row, b.x])","return":"[[0,0,0],[1,0,3],[2,1,0],[3,1,4],[0,0,0],[1,1,0]]"}
+-{"id":"spec-0938","description":"Nucleoid repeats the items of a list a live number of times with repeat","code":"beat = [1, 0]\ntimes = 3\ntrack = beat.repeat(times)\nassert: track, [1, 0, 1, 0, 1, 0]\ntimes = 2\nassert: track, [1, 0, 1, 0]\nbeat.push(2)\ntrack","return":"[1,0,2,1,0,2]"}
+-{"id":"spec-0939","description":"Nucleoid repeats the instances of a class in population order with repeat","code":"class Step\na = Step()\nb = Step()\ntimes = 2\ndance = Step.repeat(times)\nassert: dance, [a, b, a, b]\nc = Step()\ntimes = 3\nassert: dance, [a, b, c, a, b, c, a, b, c]","return":null}
+-{"id":"spec-0940","description":"Nucleoid applies repeat in a class level rule and rolls back a count too large to hold","code":"class Strip\ntimes = 2\nStrip(pattern=[1, 0])\n$Strip.tiles = $Strip.pattern.repeat(times)\nStrip(pattern=[5])\ntry: times = 1 / 0 catch: assert: Strip.map(s -> s.tiles), [[1, 0, 1, 0], [5, 5]]\ntimes = 3\nassert: Strip.map(s -> s.tiles), [[1, 0, 1, 0, 1, 0], [5, 5, 5]]","return":null}
+-{"id":"spec-0941","description":"Nucleoid picks the one list item that meets a condition and counts equal items apart","code":"words = [\"ant\", \"bee\", \"cat\"]\nletter = \"b\"\nword = the w in words: w.startsWith(letter)\nassert: word, \"bee\"\nwords.push(\"bee\")\nassert: word, null\nletter = \"c\"\nassert: word, \"cat\"\nletter = \"d\"\nword","return":"null"}
+-{"id":"spec-0942","description":"Nucleoid reads a function parameter in place in a definite description","code":"class Employee\nana = Employee(badge=1)\nbo = Employee(badge=2)\ndef holder(badge) => the e in Employee: e.badge == badge\nassert: [holder(1), holder(2)], [ana, bo]\nbo.badge = 1\nassert: [holder(1), holder(2)], [null, null]","return":null}
+-{"id":"spec-0943","description":"Nucleoid applies definite descriptions in class level rules and rolls back a failed statement","code":"class Team\nclass Worker\nred = Team()\nblue = Team()\nana = Worker(team=red, lead=true)\ncy = Worker(team=red)\n$Team.lead = the w in Worker: w.team == $Team && w.lead\nbo = Worker(team=blue, lead=true)\nassert: [red.lead, blue.lead], [ana, bo]\ntry: cy.lead = true; assert: red.lead, null; throw 1 catch: assert: error, 1\nassert: red.lead, ana\nana.team = blue\n[red.lead, blue.lead]","return":"[null,null]"}
+-{"id":"spec-0944","description":"Nucleoid
 ```
 
-**File**: `dataset/nucleoid.synth.204.jsonl` (added, +12/-0)
+**File**: `dataset/nucleoid.synth.212.jsonl` (added, +12/-0)
 ```diff
 @@ -0,0 +1,12 @@
-+{"id":"synth-204-0001","description":"An all distinct quantifier over a list holds while no two items repeat","code":"codes = [3, 7, 9]\nunique = all distinct c in codes: c\nassert(unique, true)\ncodes.push(7)\nunique","return":"false"}
-+{"id":"synth-204-0002","description":"An all distinct quantifier over a class's instances follows the population and their keys","code":"class Badge\nBadge(number=1)\nb = Badge(number=2)\nunique = all distinct x in Badge: x.number\nassert(unique, true)\nBadge(number=2)\nassert(unique, false)\nb.number = 3\nunique","return":"true"}
-+{"id":"synth-204-0003","description":"Every distinct is the same quantifier as all distinct","code":"words = [\"Tea\", \"tea\", \"Cup\"]\nclean = every distinct w in words: w.toLowerCase()\nassert(clean, false)\nwords.shift()\nclean","return":"true"}
-+{"id":"synth-204-0004","description":"Keys are evaluated in member order and the first repeated key decides","code":"log = []\ndef key(v):\n    log.push(v)\n    return v % 2\nassert(all distinct v in [1, 3, 4]: key(v), false)\nlog","return":"[1,3]"}
-+{"id":"synth-204-0005","description":"An all distinct quantifier in an if header runs its suite while every key differs","code":"class Room\nRoom(slot=1)\nRoom(slot=2)\nif all distinct r in Room: r.slot:\n    status = \"clear\"\nelse:\n    status = \"clash\"\nassert(status, \"clear\")\nRoom(slot=2)\nstatus","return":"\"clash\""}
-+{"id":"synth-204-0006","description":"An all distinct quantifier nested under all reads the outer binder in its key","code":"class Exam\nExam(scores=[80, 75])\nExam(scores=[80, 90])\nrounds = [0]\nuntied = all r in rounds: all distinct e in Exam: e.scores[r]\nassert(untied, false)\nrounds = [1]\nuntied","return":"true"}
-+{"id":"synth-204-0007","description":"An all distinct quantifier in a class level rule reads the rule's instance","code":"class Order\n$Order.unique = all distinct l in $Order.lines: l.sku\no = Order(lines=[{sku: \"A\"}, {sku: \"B\"}])\nassert(o.unique, true)\no.lines.push({sku: \"A\"})\no.unique","return":"false"}
-+{"id":"synth-204-0008","description":"An all distinct quantifier in a function body reads the function's parameter","code":"class Plate\nPlate(code=\"AB12\")\nPlate(code=\"AB34\")\ndef unique(n) => all distinct p in Plate: p.code[:n]\nassert([unique(2), unique(4)], [false, true])\nPlate(code=\"AB34\")\nunique(4)","return":"false"}
-+{"id":"synth-204-0009","description":"An all distinct quantifier in a lambda body reads the lambda's parameter","code":"grids = [[1, 2, 3], [4, 4]]\nflags = grids.map(g -> all distinct v in g: v % 3)\nassert(flags, [true, false])\ngrids.push([3, 6])\nflags","return":"[true,false,false]"}
-+{"id":"synth-204-0010","description":"A null collection stores null and a single member is distinct","code":"ids = null\nunique = all distinct i in ids: i\nassert(unique, null)\nids = [4]\nassert(unique, true)\nids.push(4)\nunique","return":"false"}
-+{"id":"synth-204-0011","description":"Keys match under deep equality, so equal lists repeat while 1 and \"1\" differ","code":"keys = [[1, 2], 1, \"1\"]\nok = all distinct k in keys: k\nassert(ok, true)\nkeys.push([1, 2])\nok","return":"false"}
-+{"id":"synth-204-0012","description":"A failed update guarded by an all distinct quantifier rolls back","code":"class Seat\nSeat(code=\"A1\")\ns = Seat(code=\"B2\")\nif not all distinct x in Seat: x.code: throw \"TAKEN\"\ntry: s.code = \"A1\" catch: assert: [error, s.code], [\"TAKEN\", \"B2\"]\ns.code = \"C3\"\ns.code","return":"\"C3\""}
++{"id":"synth-212-0001","description":"Where keeps the items a predicate accepts, as filter does","code":"[3, 8, 1, 9].Where(x => x > 2)","return":"[3,8,9]"}
++{"id":"synth-212-0002","description":"Select projects every item and SelectMany flattens the projections one level","code":"xs = [1, 2, 3]\n[xs.Select(x => [x, x * 10]), xs.SelectMany(x => [x, x * 10])]","return":"[[[1,10],[2,20],[3,30]],[1,10,2,20,3,30]]"}
++{"id":"synth-212-0003","description":"Any without arguments tells whether a list has items, and with a predicate whether an item matches","code":"xs = []\nfull = xs.Any()\nbig = xs.Any(x => x > 5)\nxs.push(7)\n[full, big, xs.Any(x => x > 9)]","return":"[true,true,false]"}
++{"id":"synth-212-0004","description":"Count without arguments counts the instances of a class, and with a predicate the matching ones","code":"class Ticket\nopenTickets = Ticket.Count(t => t.open)\ntickets = Ticket.Count()\nTicket(open=true)\nTicket(open=false)\nTicket(open=true)\n[tickets, openTickets]","return":"[3,2]"}
++{"id":"synth-212-0005","description":"All holds when every item matches and stays true for an empty list","code":"[[2, 4].All(x => x % 2 == 0), [2, 5].All(x => x % 2 == 0), [].All(x => false)]","return":"[true,false,true]"}
++{"id":"synth-212-0006","description":"Sum Min Max and Average total a list and take its extremes and its mean","code":"xs = [4, 9, 2]\n[xs.Sum(), xs.Min(), xs.Max(), xs.Average()]","return":"[15,2,9,5]"}
++{"id":"synth-212-0007","description":"A selector gives Sum Min Max and Average the values they aggregate over a class","code":"class Bin\nBin(kg=3)\nBin(kg=7)\n[Bin.Sum(b => b.kg), Bin.Min(b => b.kg), Bin.Max(b => b.kg), Bin.Average(b => b.kg)]","return":"[10,3,7,5]"}
++{"id":"synth-212-0008","description":"First and Last read the ends of a list, or the first and last item a predicate accepts","code":"xs = [5, 12, 8, 20]\n[xs.First(), xs.Last(), xs.First(x => x > 10), xs.Last(x => x < 10)]","return":"[5,20,12,8]"}
++{"id":"synth-212-0009","description":"Distinct drops repeated values and Contains tells whether a value is present","code":"tags = [\"a\", \"b\", \"a\", \"c\"]\n[tags.Distinct(), tags.Contains(\"c\"), tags.Contains(\"z\")]","return":"[[\"a\",\"b\",\"c\"],true,false]"}
++{"id":"synth-212-0010","description":"A chain of Where Select and Sum stays live as the list grows","code":"orders = [12, 30, 5]\nbig = orders.Where(o => o > 10).Select(o => o * 2).Sum()\norders.push(40)\nbig","return":"164"}
++{"id":"synth-212-0011","description":"A predicate that stops being a function raises the error of filter and rolls back","code":"xs = [1, 2]\nf = x => x > 1\nys = xs.Where(f)\ntry: f = 5 catch: [error, ys]","return":"[\"TypeError: filter expects a function\",[2]]"}
++{"id":"synth-212-0012","description":"A value assignment keeps a Where result as it was while a declaration follows the list","code":"xs = [1, 5]\nlive = xs.Where(x => x > 2)\nbefore := xs.Where(x => x > 2)\nxs.push(9)\n[live, before]","return":"[[5,9],[5]]"}
 ```
 
-**File**: `docs/README.md` (modified, +52/-0)
+**File**: `docs/README.md` (modified, +44/-1)
 ```diff
-@@ -7419,6 +7419,55 @@ open
-   [quantifier binder groups](../nucleoid.spec.md#quantifier-binder-groups)
-   section.
- 
-+### All-distinct quantifiers
-+
-+```
-+class Commit
-+Commit(id="4f2a")
-+Commit(id="4f9c")
-+Commit(id="7b1d")
-+unique = k -> all distinct c in Commit: c.id[:k]
-+assert: unique(2), false
-+assert: unique(3), true
-+Commit(id="7b14")
-+unique(3)
-+```
-+
-+- This is the complete
-+  `Nucleoid states that no two members share a key with all distinct`
-+  program in `tests/reference.md`, without its title and expected-return
-+  metadata; it returns `false`.
-+- [NUC 204](nuc-0204.md) adds `all distinct NAME in COLLECTION: KEY` and
-+  its `every distinct` spelling. It is `true` when no two members give
-+  equal keys and `false` otherwise: `unique(2)` finds two commits whose ids
-+  begin with `4f`, `unique(3)` tells the three apart, and the fourth
-+  commit, `7b14`, shares `7b1` with `7b1d`.
-+- The key is evaluated in place, so it reads the lambda's parameter `k`,
-+  which a `distinct` callback cannot; it reads enclosing binders, `this`
-+  and the instance of a class-level rule too. Keys are evaluated in member
-+  order and compared with the deep equality of `distinct`: the quantifier
-+  is `false` at the first key that it finds equal to an earlier one, and
-+  once it has evaluated every key, it compares the keys that hold objects
-+  again as they stand, so it then gives what the `distinct` count of the
-+  same keys gives. A collection with fewer than two members is `true`
-+  without evaluating a key. A null collection stores `null`, and a value
-+  that is not a list or a class's instances raises
-+  `TypeError("<collection> is not a collection")`.
-+- `distinct` stays an ordinary name. Only an input that the accepted parser
-+  and its later runs reject is read with all-distinct quantifiers, so
-+  without its colon `all distinct v in xs` keeps its accepted reading,
-+  `all distinct in xs: distinct > 0` still quantifies with a binder named
-+  `distinct`, and the top level of a template interpolation needs
-+  parentheses: `` `${(all distinct x in xs: x)}` ``. Mustache groups never
-+  read them, so `"{{all distinct v in xs: v}}"` stays text.
-+- Only `all` and `every` take `distinct`, with neither a guard nor binder
-+  groups: `any`, `none`, `the`, `most` and the counting quantifiers keep
-+  their accepted errors before it, and a filtered collection states a
-+  guard, as in `all distinct a in Account.filter(.open): a.number`.
-+- The authoritative contract is the
-+  [all-distinct quantifiers](../nucleoid.spec.md#all-distinct-quantifiers)
-+  section.
-+
- ### Hypotheticals
- 
- - `suppose PREMISE:` followed by a suite runs the premise statement and the
-@@ -7576,6 +7625,7 @@ Messages are exact and are part of the observable behaviour of the language.
- | An `exactly`, `at least` or `at most` counting quantifier over a value that is neither null nor a list or a declared class's instances | `<collection> is not a collection` |
- | A `the` definite description over a value that is neither null nor a list or a declared class's instances | `<collection> is not a collection` |
- | A `most` quantifier over a value that is neither null nor a list or a declared class's instances | `<collection> is not a collection` |
-+| An `all distinct` or `every distinct` quantifier over a value that is neither null nor a list or a declared class's instances | `<collection> is not a collection` |
- | An `in`, `not in` or `!in` membership test over a value that is neither null nor a list, a string or a declared class's instances | `<collection> is not a collection` |
- | A `depth` stage limit that is neither `null`, undefined nor a non-negative integer number | `<limit> is not a non-negative integer` |
- | A two-name `for key, value of source` loop over a value that is not an object | `<source> is not an object` |
-@@ -8004,6 +8054,8 @@ all name in coll if guard: condition  the condition holds for every member that
- any name in coll if guard: condition  some member passes the guard and meets the condition (NUC 206)
- all x in xs, y in ys: condition       the condition holds for every pair of members (NUC 207)
- any x in xs, y in ys: condition       some pair of members meets the condition (NUC 207)
-+all distinct name in coll: key        true when no two members give equal keys (NUC 204)
-+every distinct name in coll: key      the same quantifier as all distinct (NUC 204)
- (all name in collection: condition)   parenthesize to combine with what follows (NUC 62)
- suppose premise: suite                run premise and suite, then roll both back (NUC 65)
- suppose: suite                        a hypothetical without a premise (NUC 65)
+@@ -3865,7 +3865,7 @@ assert(copied, -3)
+ | `Math` | `pow`, `sqrt`, `floor`, `round`, `max`, `min`, `clamp` ([NUC 21](nuc-0021.md)), `lerp` ([NUC 22](nuc-0022.md)), `saturate` ([NUC 23](nuc-0023.md)), `smoothstep(lower, upper, value)` (accepted [NUC 33](nuc-0033.md)), `smootherstep(lower, upper, value)` (accepted [NUC 35](nuc-0035.md)), `remap(start, end, targetStart, targetEnd, value)` (accepted [NUC 39](nuc-0039.md)), `copySign(value, sign)` ([NUC 142](nuc-0142.md)), `hypot(value, ...)` ([NUC 159](nuc-0159.md)) |
+ | `String` | `String.fromCharCode`; instance `charAt`, `length`, `lower`, `trim` and `strip`, their C# alias `Trim()` ([NUC 160](nuc-0160.md)), `replace`, `replaceAll` (accepted [NUC 42](nuc-0042.md)), `repeat`, `split`, `padStart` and `padEnd` ([NUC 111](nuc-0111.md)), their padding aliases `rjust` and `PadLeft` of `padStart` and `ljust` and `PadRight` of `padEnd` ([NUC 157](nuc-0157.md)), Python's `startswith`, `endswith` and `join(items)`, with the separator as the receiver ([NUC 110](nuc-0110.md)), Rust's `starts_with(prefix)` and `ends_with(suffix)` ([NUC 132](nuc-0132.md)), Swift's `hasPrefix(prefix)` and `hasSuffix(suffix)` ([NUC 186](nuc-0186.md)), the size and emptiness methods `length()`, `size()`, `len()`, `isEmpty()`, `is_empty()` and `isNotEmpty()` ([NUC 116](nuc-0116.md)), the case conversion aliases `uppercase()`, `to_uppercase()` and `uppercased()` of `toUpperCase()`, and `lowercase()`, `to_lowercase()` and `lowercased()` of `toLowerCase()` ([NUC 118](nuc-0118.md)), and the reversals `reverse()` and `reversed()`, exactly `text[::-1]` ([NUC 131](nuc-0131.md)) |
+ | `Date` | `Date()`, `Date(string)`, `Date(number)`, `Date.now()`, `Date.parse()`; instance `getTime`, `getYear`, `toDateString` |
+-| `List` | `push`, `pop`, `filter`, `map`, their Ruby aliases `select` and `collect` ([NUC 134](nuc-0134.md)), `flatMap` (accepted [NUC 41](nuc-0041.md)), `flat` ([NUC 103](nuc-0103.md)), `reduce`, `find`, `some`, `every`, `slice`, `reverse` (a new list in reverse order), `sort` (in place, [NUC 58](nuc-0058.md)), `join`, `length`, and the queries `at`, `includes`, `indexOf`, `lastIndexOf`, `findIndex`, `findLast`, `findLastIndex` and `concat` ([NUC 61](nuc-0061.md)), `sum` ([NUC 68](nuc-0068.md)), `max` and `min` ([NUC 69](nuc-0069.md)), `distinct` ([NUC 71](nuc-0071.md)), `count(predicate)` ([NUC 73](nuc-0073.md)), `mode` ([NUC 75](nuc-0075.md)), `maxBy` and `minBy` ([NUC 77](nuc-0077.md)), `average` ([NUC 80](nuc-0080.md)), `median` ([NUC 84](nuc-0084.md)), `sortBy` ([NUC 105](nuc-0105.md)), `partition` ([NUC 108](nuc-0108.md)), `product` ([NUC 114](nuc-0114.md)), `variance` and `stdev` ([NUC 123](nuc-0123.md)), `quantile` ([NUC 124](nuc-0124.md)), `zip(other)` and `zip(other, combine)` ([NUC 129](nuc-0129.md)), `chunk(size)` ([NUC 184](nuc-0184.md)), `transpose()` ([NUC 190](nuc-0190.md)), `windows(size)` ([NUC 192](nuc-0192.md)), `repeat(count)` ([NUC 197](nuc-0197.md)), `cumsum()` and `cumsum(selector)` ([NUC 208](nuc-0208.md)), `takeWhile(predicate)` and `dropWhile(predicate)` ([NUC 209](nuc-0209.md)), the size and emptiness aliases `size()`, `len()`, `isEmpty()`, `is_empty()` and `isNotEmpty()` ([NUC 116](nuc-0116.md)), the first and last element aliases `first()`, `last()`, `first(predicate)` and `last(predicate)` ([NUC 117](nuc-0117.md)), the reversal aliases `reversed()` and `toReversed()` of `reverse()` ([NUC 131](nuc-0131.md)), the Swift alias `allSatisfy(predicate)` of `every(predicate)` ([NUC 186](nuc-0186.md)), the copy aliases `copy()`, `toList()`, `to_vec()` and `clone()` of `slice()` ([NUC 193](nuc-0193.md)), and the Kotlin aggregate aliases `sumOf`, `maxOf` and `minOf` of `sum`, `max` and `min` ([NUC 183](nuc-0183.md)); `sum`, `max`, `min` and `mode` also read as `sum of list` ([NUC 75](nuc-0075.md) revision 2) |
++| `List` | `push`, `pop`, `filter`, `map`, their Ruby aliases `select` and `collect` ([NUC 134](nuc-0134.md)), `flatMap` (accepted [NUC 41](nuc-0041.md)), `flat` ([NUC 103](nuc-0103.md)), `reduce`, `find`, `some`, `every`, `slice`, `reverse` (a new list in reverse order), `sort` (in place, [NUC 58](nuc-0058.md)), `join`, `length`, and the queries `at`, `includes`, `indexOf`, `lastIndexOf`, `findIndex`, `findLast`, `findLastIndex` and `concat` ([NUC 61](nuc-0061.md)), `sum` ([NUC 68](nuc-0068.md)), `max` and `min` ([NUC 69](nuc-0069.md)), `distinct` ([NUC 71](nuc-0071.md)), `count(predicate)` ([NUC 73](nuc-0073.md)), `mode` ([NUC 75](nuc-0075.md)), `maxBy` and `minBy` ([NUC 77](nuc-0077.md)), `average` ([NUC 80](nuc-0080.md)), `median` ([NUC 84](nuc-0084.md)), `sortBy` ([NUC 105](nuc-0105.md)), `partition` ([NUC 108](nuc-0108.md)), `product` ([NUC 114](nuc-0114.md)), `variance` and `stdev` ([NUC 123](nuc-0123.md)), `quantile` ([NUC 124](nuc-0124.md)), `zip(other)` and `zip(other, combine)` ([NUC 129](nuc-0129.md)), `chunk(size)` ([NUC 184](nuc-0184.md)), `transpose()` ([NUC 190](nuc-0190.md)), `windows(size)` ([NUC 192](nuc-0192.md)), `repeat(count)` ([NUC 197](nuc-
 ```
 
-**File**: `docs/examples.md` (modified, +22/-0)
+**File**: `docs/examples.md` (modified, +23/-0)
 ```diff
-@@ -5443,6 +5443,28 @@ return a.stock, b.stock
-   top-level `return` of both stocks. See [NUC 210](nuc-0210.md) and the
-   [root contract](../nucleoid.spec.md#comma-separated-return-values).
+@@ -5111,6 +5111,29 @@ board.map(t -> t.title)
+   joins it. See [NUC 193](nuc-0193.md) and the
+   [root contract](../nucleoid.spec.md#list-copy-method-aliases).
  
-+## All-distinct quantifiers
++## C# LINQ query method aliases
 +
-+**All-distinct quantifiers keep tags unique whatever their case**
++**LINQ names keep a fleet's free trucks and its lightest load live**
 +
 +```nuc
-+tags = ["Rust", "go", "GO"]
-+clean = every distinct t in tags: t.toLowerCase()
-+assert: clean, false
-+tags.pop()
-+assert: clean, true
-+tags.push("rust")
-+clean
-+# return: false
++class Truck
++Truck(load=8, free=false)
++Truck(load=3, free=true)
++Truck(load=5, free=true)
++spare = Truck.Where(t => t.free).Count()
++assert: [spare, Truck.Min(t => t.load), Truck.First(t => t.free).load], [2, 3, 3]
++Truck(load=1, free=true)
++[spare, Truck.Min(t => t.load), Truck.All(t => t.load < 8)]
++# return: [3,1,false]
 +```
 +
-+- `every distinct t in tags: t.toLowerCase()` keys every tag by its
-+  lower-case spelling, so `go` and `GO` count as the same tag. `every`
-+  spells `all` here, as it does in every quantifier.
-+- `clean` follows the list: popping `GO` leaves every tag unique, and
-+  pushing `rust` repeats `Rust`. See [NUC 204](nuc-0204.md) and the
-+  [root contract](../nucleoid.spec.md#all-distinct-quantifiers).
++- `Truck.Where(t => t.free)` lists the free trucks in population order, and
++  `Count()` without arguments counts them, as `size()` does; with a
++  predicate, `Count(f)` is `count(f)`.
++- `spare` is a declaration, so the new free truck joins it, and the lightest
++  load drops to 1. See [NUC 212](nuc-0212.md) and the
++  [root contract](../nucleoid.spec.md#c-linq-query-method-aliases).
 +
- ## F-strings and string templates
+ ## Indexed repeat loops
  
- **F-strings and string templates keep a weather report live**
+ **An indexed repeat loop pairs each closing bracket with its opening one**
 ```
 
 **File**: `docs/nuc-0000.md` (modified, +2/-2)
 ```diff
-@@ -219,7 +219,7 @@ Created: 31-Jul-2026
- | [189](nuc-0189.md) | None Quantifiers | Automatic-Accepted: independent evaluation rejected it on counterpart fairness: the specification cases `Nucleoid applies none to explanation steps and list items in functions` and `Nucleoid marks objects with none in class level rules and rolls back a failed statement` take 103 and 179 lexer tokens, while fair accepted counterparts that test the two banned words with `in` instead of quantifying over the list, and that write the class-level `if` on one line, take 102 and 178, so the token gate fails for those two cases |
- | [198](nuc-0198.md) | Definite Descriptions | Accepted |
- | [202](nuc-0202.md) | Most Quantifiers | Accepted |
--| [204](nuc-0204.md) | All-Distinct Quantifiers | Draft |
-+| [204](nuc-0204.md) | All-Distinct Quantifiers | Automatic-Accepted: independent evaluation rejected it because the placement test of `tests/all_distinct_quantifiers.rs` asserts that the new cases stand immediately after NUC 210's last case and immediately before NUC 177's first, where its brief required their relative order only, so a later NUC that places cases in that slot must raise the test's offsets |
- | [205](nuc-0205.md) | Inline Program Arguments | Accepted |
- | [206](nuc-0206.md) | Guarded Quantifiers | Accepted |
- | [207](nuc-0207.md) | Quantifier Binder Groups | Accepted |
-@@ -469,7 +469,7 @@ Created: 31-Jul-2026
- | [201](nuc-0201.md) | Property Picks | Standards Track | Syntax enhancement | Accepted |
- | [202](nuc-0202.md) | Most Quantifiers | Standards Track | Reasoning enhancement | Accepted |
- | [203](nuc-0203.md) | Multi-File Runs | Standards Track | Runtime features | Accepted |
--| [204](nuc-0204.md) | All-Distinct Quantifiers | Standards Track | Reasoning enhancement | Draft |
-+| [204](nuc-0204.md) | All-Distinct Quantifiers | Standards Track | Reasoning enhancement | Automatic-Accepted: independent evaluation rejected it because the placement test of `tests/all_distinct_quantifiers.rs` asserts that the new cases stand immediately after NUC 210's last case and immediately before NUC 177's first, where its brief required their relative order only, so a later NUC that places cases in that slot must raise the test's offsets |
- | [205](nuc-0205.md) | Inline Program Arguments | Standards Track | Runtime features | Accepted |
- | [206](nuc-0206.md) | Guarded Quantifiers | Standards Track | Reasoning enhancement | Accepted |
- | [207](nuc-0207.md) | Quantifier Binder Groups | Standards Track | Reasoning enhancement | Accepted |
+@@ -255,7 +255,7 @@ Created: 31-Jul-2026
+ | [186](nuc-0186.md) | Swift Boundary and Predicate Method Aliases | Accepted |
+ | [193](nuc-0193.md) | List Copy Method Aliases | Accepted |
+ | [196](nuc-0196.md) | Double-Star Spread Entries | Accepted |
+-| [212](nuc-0212.md) | C# LINQ Query Method Aliases | Draft |
++| [212](nuc-0212.md) | C# LINQ Query Method Aliases | Accepted |
+ 
+ ### Documentation
+ 
+@@ -478,7 +478,7 @@ Created: 31-Jul-2026
+ | [209](nuc-0209.md) | List and Population Leading Runs | Standards Track | Utility enhancement | Accepted |
+ | [210](nuc-0210.md) | Comma-Separated Return Values | Standards Track | Syntax enhancement | Accepted |
+ | [211](nuc-0211.md) | List and Population Rotation | Standards Track | Utility enhancement | Draft |
+-| [212](nuc-0212.md) | C# LINQ Query Method Aliases | Standards Track | Language compatibility | Draft |
++| [212](nuc-0212.md) | C# LINQ Query Method Aliases | Standards Track | Language compatibility | Accepted |
+ 
+ ## Copyright
+ 
 ```
 
-**File**: `docs/nuc-0204.md` (modified, +1319/-42)
+**File**: `docs/nuc-0212.md` (modified, +1081/-22)
 ```diff
 @@ -4,7 +4,7 @@
- NUC: 204
- Title: All-Distinct Quantifiers
+ NUC: 212
+ Title: C# LINQ Query Method Aliases
  Author: Can Mingir <canmingir@gmail.com>
 -Status: Draft
-+Status: Automatic-Accepted
++Status: Accepted
  Type: Standards Track
- Category: Reasoning enhancement
- Created: 14-Dec-2026
-@@ -13,58 +13,83 @@ Created: 14-Dec-2026
- ## Abstract
+ Category: Language compatibility
+ Created: 15-Dec-2026
+@@ -25,8 +25,14 @@ Created: 15-Dec-2026
+   - `First` and `Last` are [NUC 117](nuc-0117.md)'s `first` and `last`,
+     with or without a predicate;
+   - `Distinct` is `distinct` and `Contains` is `contains`.
++- `Any` and `Count` choose by the number of arguments written: none gives
++  the spelling without arguments and one or more the predicate spelling, so
++  `xs.Any(undefined)` raises `TypeError("some expects a function")`. Every
++  other alias passes its arguments to its accepted spelling unchanged.
+ - Each alias behaves as its accepted spelling does: the same arguments,
+-  results, standing dependencies and errors. An empty receiver gives what
++  results, standing dependencies, liveness, rollback and errors, which name
++  the accepted spelling: `xs.Where(5)` raises
++  `TypeError("filter expects a function")`. An empty receiver gives what
+   the accepted spelling gives, `Infinity` for `Min()` and undefined for
+   `First()`, where LINQ throws. A callback receives the element alone, as
+   it does for `map` and `filter`, so LINQ's index overloads are not added.
+@@ -35,19 +41,34 @@ Created: 15-Dec-2026
+ - `Select` maps, as in C#. [NUC 134](nuc-0134.md)'s lowercase Ruby
+   `select` keeps filtering: the names differ in case, and each keeps the
+   meaning of its own language.
+-- At the accepted revision each of these calls raises
+-  `TypeError("<receiver>.<Name> is not a function")`, unless an argument
+-  raises first. Only those calls change, along with the programs that
+-  caught that error. Instance methods and callable properties with these
+-  names, reads without a call such as `xs.Where`, which stay undefined,
+-  assignments, strings and every other receiver keep their accepted
+-  behavior.
+-- Not added: `ToList`, which [NUC 193](nuc-0193.md)'s tests pin as an
+-  error, and `ToArray` with it; `OrderBy` and `ThenBy`, whose string order
+-  is culture-sensitive in C#; `Reverse`, which reverses a `List<T>` in
+-  place; `Take` and `Skip`, whose counts need their own validation;
+-  `Aggregate`, whose arguments come in the opposite order to `reduce`'s;
+-  and `Concat`, `GroupBy`, `Join`, `Zip` and the set operators.
++- At the accepted revision each of these calls parses and then raises
++  `TypeError("<receiver>.<Name> is not a function")` when it runs, unless
++  an argument raises first. Only those calls change, along with the
++  programs that caught that error. Instance methods and callable properties
++  with these names, reads without a call such as `xs.Where`, which stay
++  undefined, assignments, strings and every other receiver keep their
++  accepted behavior.
++- Not added, each for the reason that [Rationale](#rationale) gives:
++  `ToList`, which [NUC 193](nuc-0193.md)'s tests pin as an error, and
++  `ToArray` with it; `OrderBy`, `OrderByDescending` and `ThenBy`, whose
++  string order is culture-sensitive in C#; `Reverse`, which reverses a
++  `List<T>` in place; `Take` and `Skip`, which count where `slice` takes
++  positions; `TakeWhile`, which [NUC 209](nuc-0209.md)'s tests pin as an
++  error, and `SkipWhile` with it; `Aggregate`, whose seed comes before the
++  function where `reduce` takes it after; `Concat`, `GroupBy`, `Join`,
++  `Zip`, `Union`, `Intersect` and `Except`; `FirstOrDefault`,
++  `LastOrDefault`, `Single`, `SingleOrDefault`, `ElementAt`, `MinBy`,
++  `MaxBy` and `DistinctBy`; and every other spelling, such as `where`,
++  `WHERE` and `selectMany`.
++- No syntax, keyword, token, global name, error type or message is added,
++  and `docs/nucleoid.ebnf` is unchanged. Programs that raised `TypeError`
++  now return query results, which goes to the human semantic-versioning
++  review; no version number changes.
++- This continuous Language compatibility proposal adds familiar spellings
++  without a token-count constraint, so the token comparison is skipped
++  entirely, not passed.
++- The authoritative contract is
++  [C# LINQ query method aliases](../nucleoid.spec.md#c-linq-query-method-aliases).
  
- - Add a distinctness quantifier, `all distinct NAME in COLLECTION: KEY`,
--  beside the `all`, `any`, `none` and `most` quantifiers, the counting
--  quantifiers of [NUC 176](nuc-0176.md) and the definite descriptions of
--  [NUC 198](nuc-0198.md). It is true when no two members of the collection
--  give equal `KEY` values and false otherwise, so
--  `numbered = all distinct a in Account: a.number` holds while no two
--  accounts share a number.
-+  with its `every distinct` spelling, beside the `all`, `any`, `none` and
-+  `most` quantifiers, the counting quantifiers of [NUC 176](nuc-0176.md)
-+  and the definite descriptions of [NUC 198](nuc-0198.md). It is `true`
-+  when no two members of the collection give equal `KEY` values and
-+  `false` otherwise, so `numbered = all distinct a in Account: a.number`
-+  holds while no two accounts share a number.
-   - The members are those that `all` and `any` range over: a list's items
-     or a class's instances. A collection with fewer than two members has no
--    two keys to compare, so the quantifier is true for it; a null or
--    undefined collection stores `null`, as `all` and `any` do.
-+    two keys to compare, so the quantifier is `true` for it without
-+    evaluating a key; a null or undefined collection stores `null`, and any
-+    other value raises the `TypeError` that `all` raises.
-   - Keys are compared with the deep equality that `distinct`, `assert`,
--    `includes` and `indexOf` use, so the quantifier gives what
--    `COLLECTION.distinct(NAME -> KEY).length == COLLECTION.length` gives,
--    with the collection evaluated once. A key may be any value, so a list
--    or a [NUC 201](nuc-0201.md) property pick, as in
-+    `includes` and `indexOf` use, so over a list or a class's instances the
-+    quantifier gives the value of
-+    `COLLECTION.distinct(NAME -> KEY).length == COLLECTION.length`
-+    wherever that callback can be written and the quantifier evaluates
-+    every key. It evaluates the collection once, no key for fewer than two
-+    members and no key after the first repeat it meets, and a key that it
-+    does not evaluate makes no change, not even one that would set the
-+    repeated keys apart again. A key may be any value, so a list, a
-+    template or a [NUC 201](nuc-0201.md) property pick, as in
-     `all distinct m in Meeting: m.{room, slot}`, states a composite key.
--  - Keys are evaluated in member order, and the quantifier is false at the
--    first key equal to an earlier one, as `all` is false at the first falsy
--    condition.
-+  - Keys are evaluated once each, in member order, and the quantifier is
-+    `false` at the first key that it finds equal to an earlier one, as
-+    `all` is `false` at its first falsy condition; the keys after it are
-+    never evaluated. A key's evaluation can change an object that an
-+    earlier key holds, so once every key is evaluated, the keys that hold
-+    objects are compared again as they stand.
-   - The key is an expression in the enclosing context, as the condition of
-     the other quantifiers is, so it can read an enclosing binder, a
--    function's parameters and a method's `this`, which a callback cannot.
-+    function's or lambda's parameters and a method's `this`, which a
-+    callback cannot.
- - A declaration or class-level rule that holds the quantifier stays live:
-   it follows the members, the population and the properties its keys read,
-   as the other quantifiers do.
- - `all` and `distinct` keep every accepted reading. `all distinct` without a
--  name, `in` and a colon keeps [NUC 104](nuc-0104.md)'s class reference
--  `$distinct`, a binder named `distinct`, as in
-+  binder, `in`, a collection and a colon keeps [NUC 104](nuc-0104.md)'s
-+  class reference `$distinct`, a binder named `distinct`, as in
-   `all distinct in xs: distinct > 0`, keeps [NUC 62](nuc-0062.md)'s reading,
-   and `xs.distinct(...)` keeps [NUC 71](nuc-0071.md)'s.
- - At the accepted revision `all distinct NAME in COLLECTION: KEY` is a
-   syntax error wherever the parser reads it: `r = all distinct v in xs: v`
-   raises `SyntaxError("Unexpected keyword 'in'")`. The new reading is taken
-   only in a final parse run after the accepted runs fail, after
--  [NUC 202](nuc-0202.md)'s most run, so every program that parses at the
-+  [NUC 210](nuc-0210.md)'s return run, so every program that parses at the
-   accepted revision keeps its reading and only programs that failed to
-   parse change. No token kind or keyword is added.
--- This continuous Reasoning enhancement proposal states with one
--  quantifier what accepted spellings state by comparing two counts or by
--  nesting counting quantifiers, so the token comparison runs: each new case
--  is paired with its
+ ## Motivation
+ 
+@@ -68,27 +89,1065 @@ Created: 15-Dec-2026
+   `select`, [NUC 183](nuc-0183.md)'s Kotlin `sumOf`, `maxOf` and `minOf`,
+   and [NUC 186](nuc-0186.md)'s Swift `allSatisfy`. C#'s PascalCase
+   spellings already stand beside canonical ones in
++  [NUC 157](nuc-0157.md)'s `PadLeft` and `PadRight`,
+   [NUC 160](nuc-0160.md)'s `Trim`, [NUC 163](nuc-0163.md)'s
+   `Math.Ceiling` and [NUC 165](nuc-0165.md)'s `Math.Sin`.
+-- `System.Linq.Enumerable`'s `Where`, `Select`, `SelectMany`, `Any`, `All`,
+-  `Count`, `Sum`, `Min`, `Max`, `Average`, `First`, `Last`, `Distinct` and
+-  `Contains` are the prior art.
++- Prior art: `System.Linq.Enumerable`'s `Where`, `Select`, `SelectMany`,
++  `Any`, `All`, `Count`, `Sum`, `Min`, `Max`, `Average`, `First`, `Last`,
++  `Distinct` and `Contains`, the standard q
 ```
 
-**File**: `docs/nucleoid.ebnf` (modified, +105/-14)
+**File**: `nucleoid.spec.md` (modified, +158/-0)
 ```diff
-@@ -439,8 +439,8 @@ elseClause
- /* A direct else/elif condition needs a real indented body. Its balanced
-    header rejects top-level ';', ':=', DEDENT and EOF; ':' belonging to a
-    conditional, a quantifier or, in the runs that read them, a
--   countingQuantifier, a noneQuantifier, a definiteDescription or a
--   mostQuantifier stays in the header. */
-+   countingQuantifier, a noneQuantifier, a definiteDescription, a
-+   mostQuantifier or an allDistinctQuantifier stays in the header. */
- directCondition
-     ::= clauseExpression COLON? indentedBlock elseClause?
+@@ -1188,6 +1188,124 @@ operator-chain diagnostics and source positions are preserved.
+   specify the executable behavior. `tests/list_copy_aliases.rs` executes the
+   rest.
  
-@@ -1198,6 +1198,7 @@ primary
-     ::= receiverRead
-       | atVariable
-       | quantified
-+      | allDistinctQuantifier
-       | countingQuantifier
-       | noneQuantifier
-       | definiteDescription
-@@ -1336,9 +1337,9 @@ quantified
-  *   Expr::Quantified whose condition is Expr::Logical with LogicalOp::Or
-  *   over Expr::Unary with UnaryOp::Not, or with LogicalOp::And. Rendering,
-  *   graph keys and the 'rule' text are that tree's.
-- * - noneQuantifier, definiteDescription, mostQuantifier and
-- *   countingQuantifier take no guard; an IF after their collection keeps
-- *   its accepted reading and error.
-+ * - noneQuantifier, definiteDescription, mostQuantifier,
-+ *   allDistinctQuantifier and countingQuantifier take no guard; an IF after
-+ *   their collection keeps its accepted reading and error.
-  */
- quantifierGuard
-     ::= IF clauseExpression                    /* lowered into the condition */
-@@ -1365,9 +1366,9 @@ quantifierGuard
-  *   Rendering, graph keys and the 'rule' text are that nested tree's.
-  * - Each group after the first is read inside one level of the nesting
-  *   guard, so too many groups raise "Expressions are nested too deeply".
-- * - noneQuantifier, definiteDescription, mostQuantifier and
-- *   countingQuantifier take no binderGroup; a COMMA after their collection
-- *   keeps its accepted reading and error.
-+ * - noneQuantifier, definiteDescription, mostQuantifier,
-+ *   allDistinctQuantifier and countingQuantifier take no binderGroup; a
-+ *   COMMA after their collection keeps its accepted reading and error.
-  */
- binderGroup
-     ::= COMMA name IN clauseExpression          /* nests the same quantifier */
-@@ -1568,14 +1569,65 @@ definiteDescription
- mostQuantifier
-     ::= 'most' name IN clauseExpression COLON expression   /* Expr::Quantified with Quantifier::Most */
- 
-+/*
-+ * All-distinct-quantifier contract (NUC 204):
-+ * - It is read only in the distinct run of the parse-pass contract, where an
-+ *   operand begins outside the top level of an interpolation, after
-+ *   quantified and before countingQuantifier. A mustache group never reads
-+ *   it.
-+ * - 'distinct' is a NAME token, not a word token, and stays an ordinary
-+ *   name everywhere else. Lexical prefix: ALL or EVERY, the NAME
-+ *   'distinct', a name and IN, one after another. A name, not IN, follows
-+ *   the ALL or EVERY, so the prefix of quantified never matches it, while a
-+ *   binder named 'distinct', as in 'all distinct in xs: distinct', is
-+ *   quantified as before. The parser's recognition and the directCondition
-+ *   lookahead use that prefix, and the native REPL's colon-free header scan
-+ *   checks the same prefix. Those two scans count it as an opener whose
-+ *   COLON is not the suite colon, as they count the prefix of quantified.
-+ * - Tentative reading: after the lexical prefix, the collection is a
-+ *   clauseExpression that ends at COLON and does not end with LAMBDA, as in
-+ *   noneQuantifier. When it is missing or does not parse, the reading
-+ *   consumes nothing and the tokens keep the accepted reading, the
-+ *   spelledClass 'all distinct' or 'every distinct' with the rest
-+ *   juxtaposed, so 'all distinct v in xs' without COLON stays the two
-+ *   statements 'all distinct' and 'v in xs'. An IF or a COMMA after the
-+ *   collection ends it before COLON, so a guard or a binderGroup keeps its
-+ *   accepted reading and error. A collection nested beyond MAX_NESTING does
-+ *   not parse either, so it falls back in the same way. Each tentative
-+ *   reading runs once per token position, nesting depth and item mode, and
-+ *   shares its memo with noneQuantifier, definiteDescription and
-+ *   mostQuantifier, whose prefixes start at other names.
-+ * - Inside an ifStmt, an EVERY that starts the lexical prefix and whose
-+ *   tentative reading succeeds builds the quantifier, not the misplaced
-+ *   EVERY spelledClass; when the reading falls back, the spelledClass and
-+ *   its "Use all instead of every inside if" are as before.
-+ * - After COLON the key is required and the reading is kept; the key is an
-+ *   expression in the enclosing context, as the condition of quantified is.
-+ * - It builds Expr::Quantified with Quantifier::Distinct and the key as its
-+ *   condition, EVERY building the same node, and renders
-+ *   '(all distinct NAME in COLLECTION:KEY)'. It evaluates the collection
-+ *   once, as quantified does; with fewer than 
++## C# LINQ query method aliases
++
++- [NUC 212](docs/nuc-0212.md) adds the names of C#'s LINQ standard query
++  operators to lists and class populations, each a name of the accepted
++  query that does the same work. No token, keyword, global name, error type
++  or message is added.
++- The fourteen names and their accepted spellings:
++  - `Where(f)` is `filter(f)`, `Select(f)` is `map(f)` and `SelectMany(f)`
++    is `flatMap(f)`;
++  - `All(f)` is `every(f)`;
++  - `Any()` without arguments is `isNotEmpty()`, and `Any(f, ...)` is
++    `some(f, ...)`;
++  - `Count()` without arguments is `size()`, and `Count(f, ...)` is
++    `count(f, ...)`;
++  - `Sum`, `Min`, `Max` and `Average` are `sum`, `min`, `max` and
++    `average`, with or without a selector;
++  - `First` and `Last` are `first` and `last`, with or without a predicate;
++  - `Distinct` is `distinct` and `Contains` is `contains`.
++- **Arguments.** Each alias passes its arguments to its accepted spelling
++  unchanged. `Any` and `Count` choose by the number of arguments written:
++  none gives the spelling without arguments, and one or more give the
++  predicate spelling with the same arguments, so `xs.Any(undefined)` raises
++  `TypeError("some expects a function")`. The receiver is read first, then
++  every argument once, left to right, and an argument's error, such as
++  `ReferenceError("missing is not defined")`, propagates before the query
++  runs.
++- **Meaning.** A call of an alias is its accepted spelling's call: the same
++  result, reads, dependencies, liveness and rollback, and the same reading
++  under `.value`, `:=`, `suppose`, `why` and `affects`. Errors name the
++  accepted spelling: `xs.Where(5)` raises
++  `TypeError("filter expects a function")` and `Item.Sum(5)` raises
++  `TypeError("sum expects a function")`.
++- **Receivers.** A list however it is reached, including a literal, a name,
++  a property, an index or a slice, a call or query result, a range, a
++  `.value` snapshot and a list read from a state version; and a declared
++  class's instances, named by the class, by a variable or parameter that
++  holds it, or by `$Name` outside a class-level rule or conditional. On a
++  class name the population query wins over an instance method of the same
++  name, as `Name.filter(f)` does, and the instances keep calling the method:
++  `T.Count()` counts the instances of `T` even when `T` declares
++  `def Count()`.
++- **Live.** A declaration or class-level rule that holds an alias call
++  depends on what its receiver and its arguments read, as one holding the
++  accepted spelling does: `cheap = prices.Where(p => p < 10)` follows
++  pushes and replacements of `prices`,
++  `openTotals = Order.Where(o => o.open).Select(o => o.total)` follows new
++  and changed orders, and
++  `$Team.skills = $Team.members.SelectMany(pick).Distinct()` follows each
++  team's members and the selector `pick`. Errors roll back through the
++  existing transaction.
++- **Per evaluation.** The receiver decides the reading each time a call is
++  evaluated. When a later write replaces a held receiver with another kind
++  of value, the re-evaluated call reads its name on that value, as it reads
++  any other method name. After `n = xs.Count()` over a list, writing
++  `xs = "abc"` raises `TypeError("abc.Count is not a function")` and rolls
++  back, where `xs.size()` counts the string's characters; writing `xs = 5`
++  raises `TypeError("number.Count is not a function")` and rolls back; and
++  an object whose `Count` is a function runs it.
++- **Rendering.** Statements, `why`, `affects`, `--graph` and graph keys show
++  the call as written, its lambdas as `function()` as for every call, so
++  `why big` after `big = xs.Where(x => x > 1)` shows the rule
++  `big = xs.Where(function())` and `big` read from `xs`.
++- **Unchanged.** Only calls of the fourteen names on a list or class
++  population receiver change; each raised
++  `TypeError("<receiver>.<Name> is not a function")`, or an argument's error
++  first, which stays.
++  - Objects and instances keep their routing: instance methods and callable
++    properties with these names keep running, a property of such a name
++    that is not a function keeps its `TypeError`, and a missing member stays
++    undefined, so after `o = {a: 1}`, `o.Where(x => x)` reads `null`.
++    Inside a class-level rule or conditional `$Name` is the instance, so
++    `$Name.Count()` there keeps calling the instance's method or giving
++    undefined.
++  - Strings, numbers, booleans, functions, dates and regular expressions
++    keep their `TypeError`: `"abc".Contains("b")` raises
++    `TypeError("abc.Contains is not a function")` and `(5).Sum()` raises
++    `TypeError("number.Sum is not a function")`.
++  - A class declared as `Math`, `Number`, `String` or `Date` reaches that
++    namespace's stati
 ```
 
 #### Recent Merged Pull Requests:
@@ -2313,13 +2249,13 @@ every accepted run fails, so only programs that failed to pars
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Draft NUC 212 C# LINQ Query Method Aliases
+## X. Draft NUC 213 C# List Method Aliases
 
 **RULE**:
 When implementing operations in `docs/nuc-0000.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `9f47d857`: Draft NUC 212 C# LINQ Query Method Aliases. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `6b042f45`: Draft NUC 213 C# List Method Aliases. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/nuc-0000.md`.
@@ -2327,8 +2263,8 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-| [212](nuc-0212.md) | C# LINQ Query Method Aliases | Draft |
-| [212](nuc-0212.md) | C# LINQ Query Method Aliases | Standards Track | Language compatibility | Draft |
+| [213](nuc-0213.md) | C# List Method Aliases | Draft |
+| [213](nuc-0213.md) | C# List Method Aliases | Standards Track | Language compatibility | Draft |
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2338,4 +2274,4 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `9f47d857` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `6b042f45` are properly handled with clean fallback behavior.

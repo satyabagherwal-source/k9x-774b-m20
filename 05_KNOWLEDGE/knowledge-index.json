@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-16T07:26:23.915Z",
+  "last_updated": "2026-12-16T07:40:07.982Z",
   "total_verified_learnings": 9331,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 36470,
+  "total_items": 36478,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -212405,8 +212405,8 @@
       "slug": "argoproj-argo-workflows",
       "platform": "github",
       "source_url": "https://github.com/argoproj/argo-workflows",
-      "source_version": "0cf65ed2",
-      "content_hash": "28b1d617f95b15c718e5bac5bb5cf590a58a765bc9dcea0cb9954c1c7f127d38",
+      "source_version": "2de515af",
+      "content_hash": "4281834373cf334f4e6831545838e3cf735bcde6217f62574d8fe52884e8d147",
       "dossier_path": "07_PROJECT_LEARNING/argoproj-argo-workflows-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/argoproj-argo-workflows-learnings.md",
       "promoted_rules": [
@@ -212534,6 +212534,11 @@
           "number": 14106,
           "title": "fail fast with the Tilt log when an E2E image build fails",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14339,
+          "title": "update react-markdown to v10 to render Markdown tables",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -212541,7 +212546,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-15T05:09:39.376Z",
+      "verified_at": "2026-12-16T07:39:45.639Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -212595,10 +212600,10 @@
       "relative_path": "08_VERIFICATION/argoproj-argo-workflows-verification-protocol-empirical-defect-shield-for-argopr.md",
       "title": "Verification Protocol: Empirical Defect Shield for argoproj/argo-workflows",
       "repository": "argoproj/argo-workflows",
-      "source_version": "0cf65ed2",
-      "content_hash": "613606d9047ccc5e8ba29d7429162d8dcb4efbe37dc4db10d58571197585eecb",
+      "source_version": "2de515af",
+      "content_hash": "20a69f8b0e4d046f43dee8bf9796eb852fac207c85b6e42292fc5b1abe4c373d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T05:09:40.624Z"
+      "persisted_at": "2026-12-16T07:39:47.480Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-psrben-visionhope-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-psrben-visionhope-learnings-core-invariants",
@@ -212644,9 +212649,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for argoproj-argo-workflows-learnings",
       "repository": "argoproj-argo-workflows-learnings",
       "source_version": "HEAD",
-      "content_hash": "b7f60dc9ac507d2ab6db628d08af4b7fb9037cabd7c68796964b4e5f9d17228b",
+      "content_hash": "54a895f8a77b35f40b0b44dc43e3f337e060a068d1285b5f37fe1e866f35787a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T05:09:54.097Z"
+      "persisted_at": "2026-12-16T07:40:07.982Z"
     },
     "learn-huggingface-ista-daslab-qwen3-8-flash-next-gsq-rco-coder-gguf": {
       "learning_id": "learn-huggingface-ista-daslab-qwen3-8-flash-next-gsq-rco-coder-gguf",
@@ -237046,8 +237051,8 @@
       "slug": "nucleoidai-nucleoid",
       "platform": "github",
       "source_url": "https://github.com/NucleoidAI/Nucleoid",
-      "source_version": "9f47d857",
-      "content_hash": "83097395a628c58654f532c0ec9ec42c211ed3b08b2a5fb28f8746f54a9b4aba",
+      "source_version": "6b042f45",
+      "content_hash": "776731f0fb28d5b188927740c0a303c711234ed702ad0558c270d716c353b8cb",
       "dossier_path": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "promoted_rules": [
@@ -237640,6 +237645,11 @@
           "number": 14264,
           "title": "Draft NUC 212 C# LINQ Query Method Aliases",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14340,
+          "title": "Draft NUC 213 C# List Method Aliases",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -237647,7 +237657,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-16T00:50:50.249Z",
+      "verified_at": "2026-12-16T07:39:50.928Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -237689,10 +237699,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nucleoidai-nucleoid-architecture-intelligence-nucleoidai-nucleoid-core-invariant.md",
       "title": "Architecture Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "acec6253",
-      "content_hash": "623dbc5f6701288e98a59d824f1489ad3f20677444b8ed78528357ec929b4c7d",
+      "source_version": "6b042f45",
+      "content_hash": "6e06d794259c36157a9c602cc4c7c16af3711522cd070f79ca0636d36da527a8",
       "domain_letter": "G",
-      "persisted_at": "2026-12-15T16:05:30.513Z"
+      "persisted_at": "2026-12-16T07:39:52.275Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nucleoidai-nucleoid": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nucleoidai-nucleoid",
@@ -237701,10 +237711,10 @@
       "relative_path": "08_VERIFICATION/nucleoidai-nucleoid-verification-protocol-empirical-defect-shield-for-nucleoidai.md",
       "title": "Verification Protocol: Empirical Defect Shield for NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "9f47d857",
-      "content_hash": "14fe39b5fe582875d4bbe7cd66c4d4f1cfa8494d2f984ed660e717b1c984c06f",
+      "source_version": "6b042f45",
+      "content_hash": "491c35bff2ce4b25ba7fbab608e331a5ba70e32320d8139e02c86aa5471a129d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T00:50:51.549Z"
+      "persisted_at": "2026-12-16T07:39:53.070Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -295463,7 +295473,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/RecursiveSI/flint",
       "source_version": "hf-recursivesi-flint",
-      "content_hash": "3d599a3255aea8e93d4c65d9572178616077cf63358fed7c161470b76347ddd7",
+      "content_hash": "bc9a37565e5d91174a0bf8375bfc40947e1f364ff99bd75601946b2e4b4f0951",
       "dossier_path": "07_PROJECT_LEARNING/hf-recursivesi-flint-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-recursivesi-flint-learnings.md",
       "promoted_rules": [],
@@ -295472,7 +295482,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-08T04:59:54.922Z",
+      "verified_at": "2026-12-16T07:39:33.901Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -295489,9 +295499,9 @@
       "title": "Research & Knowledge Intelligence: RecursiveSI/flint Core Invariants",
       "repository": "RecursiveSI/flint",
       "source_version": "hf-recursivesi-flint",
-      "content_hash": "72c6aa8ac2bd8d7334f790f3cb77debea6cb2cfaefe7484002798f86a16e138b",
+      "content_hash": "2a5ca9ec53e3aa48ded34eb03e0c76206b01c1ac6b49df2462c23a54e59fb221",
       "domain_letter": "D",
-      "persisted_at": "2026-12-08T04:59:55.608Z"
+      "persisted_at": "2026-12-16T07:39:34.830Z"
     },
     "rule-9000": {
       "learning_id": "rule-9000",
@@ -295591,9 +295601,9 @@
       "title": "Research & Knowledge Intelligence: hf-recursivesi-flint-learnings Core Invariants",
       "repository": "hf-recursivesi-flint-learnings",
       "source_version": "HEAD",
-      "content_hash": "ea7e23e4e830a702a3452d95bda5a3c2a6a2bd17c970e05a407527ac20c323fa",
+      "content_hash": "6352f0424d615f9cc083dd070d468e2b460e608409b1e725250adb08a7a23df0",
       "domain_letter": "D",
-      "persisted_at": "2026-12-08T05:00:20.922Z"
+      "persisted_at": "2026-12-16T07:39:56.774Z"
     },
     "learn-huggingface-xhtoken-spark-x2-6-4b": {
       "learning_id": "learn-huggingface-xhtoken-spark-x2-6-4b",
@@ -338541,10 +338551,10 @@
       "relative_path": "02_AGENT_INTELLIGENCE/nucleoidai-nucleoid-agent-contract-nucleoidai-nucleoid-autonomous-specialist-per.md",
       "title": "Agent Contract: NucleoidAI/Nucleoid Autonomous Specialist Persona",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "5779103e",
-      "content_hash": "dc5ebe28d900c8fbcf121075920ed7190d526077beb028164218fc68b34a65fb",
+      "source_version": "6b042f45",
+      "content_hash": "b1e593639141bea5c202e781121a1453d4d25285a79a99c163ab7daf7b46788e",
       "domain_letter": "G",
-      "persisted_at": "2026-11-23T13:23:40.836Z"
+      "persisted_at": "2026-12-16T07:39:52.742Z"
     },
     "agent_contract-agent-contract-nucleoidai-nucleoid-learnings-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-nucleoidai-nucleoid-learnings-autonomous-specialist-persona",
@@ -347283,10 +347293,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-argoproj-argo-workflows-architecture-intelligence-argoproj-argo-workflows-core-i.md",
       "title": "Architecture Intelligence: argoproj/argo-workflows Core Invariants",
       "repository": "argoproj/argo-workflows",
-      "source_version": "0cf65ed2",
-      "content_hash": "689aef2e13547d2496a633258306ba4f029e10aa471646b044be9de99205f9fc",
+      "source_version": "2de515af",
+      "content_hash": "dabe26d99004d8950446cd09fb0b60273b71644dfd43237a2cdc7df658ad7cfa",
       "domain_letter": "G",
-      "persisted_at": "2026-12-15T05:09:40.303Z"
+      "persisted_at": "2026-12-16T07:39:47.011Z"
     },
     "candidate_directive-resource-ignore-unspecified-container-timestamps": {
       "item_id": "candidate_directive-resource-ignore-unspecified-container-timestamps",
@@ -347308,9 +347318,9 @@
       "title": "Architecture Intelligence: argoproj-argo-workflows-learnings Core Invariants",
       "repository": "argoproj-argo-workflows-learnings",
       "source_version": "HEAD",
-      "content_hash": "29430540d3be858b1fc1d0ab380619027cf6f147436611f5b5df2f5cc713a537",
+      "content_hash": "8617a45d59da1bf0acc1f716fa2b19cce36f1730336dc676715fdfdd42a23409",
       "domain_letter": "G",
-      "persisted_at": "2026-12-15T05:09:53.846Z"
+      "persisted_at": "2026-12-16T07:40:07.612Z"
     },
     "rule-10064": {
       "learning_id": "rule-10064",
@@ -411691,8 +411701,8 @@
       "slug": "erkamyaman-unslop-anything",
       "platform": "github",
       "source_url": "https://github.com/erkamyaman/unslop-anything",
-      "source_version": "27d2df75",
-      "content_hash": "9433a68243af3b51fa28d18f2fc2ea7b429708005616ea3a1e195d05c3e4c17f",
+      "source_version": "7187fca7",
+      "content_hash": "cfb7a2e429a204be126f1691171b5be62a61f9849677a5f4d10b02c3670ecf9c",
       "dossier_path": "07_PROJECT_LEARNING/erkamyaman-unslop-anything-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/erkamyaman-unslop-anything-learnings.md",
       "promoted_rules": [
@@ -411715,6 +411725,11 @@
           "number": 13332,
           "title": "skip Tailwind v4 font settings sub-properties in default-font",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14338,
+          "title": "read a wrapped @apply",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -411722,7 +411737,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-10T09:54:50.108Z",
+      "verified_at": "2026-12-16T07:39:41.784Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -411764,10 +411779,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-erkamyaman-unslop-anything-technical-construction-intelligence-erkamyaman-unslop.md",
       "title": "Technical Construction Intelligence: erkamyaman/unslop-anything Core Invariants",
       "repository": "erkamyaman/unslop-anything",
-      "source_version": "27d2df75",
-      "content_hash": "d6d6033b35f5ae54807eebf8246e0bbda567a303d1b85dcb1404086bbfd3d51a",
+      "source_version": "7187fca7",
+      "content_hash": "0a3a22cd629fc839cd0a5b645bdc91bf5b808896bbd4a8d830e5fe19816705f9",
       "domain_letter": "H",
-      "persisted_at": "2026-12-10T09:54:51.179Z"
+      "persisted_at": "2026-12-16T07:39:43.245Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-erkamyaman-unslop-anything": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-erkamyaman-unslop-anything",
@@ -411776,10 +411791,10 @@
       "relative_path": "08_VERIFICATION/erkamyaman-unslop-anything-verification-protocol-empirical-defect-shield-for-erk.md",
       "title": "Verification Protocol: Empirical Defect Shield for erkamyaman/unslop-anything",
       "repository": "erkamyaman/unslop-anything",
-      "source_version": "27d2df75",
-      "content_hash": "4ce58d2d37ad761fab39e07c20b04fbbfe966031425436b9b70ed734a9270ac9",
+      "source_version": "7187fca7",
+      "content_hash": "abb7f99c796d4464708b6aaded594454bf231d682a579760665d175eb9e54d6a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-10T09:54:51.517Z"
+      "persisted_at": "2026-12-16T07:39:43.628Z"
     },
     "rule-11726": {
       "learning_id": "rule-11726",
@@ -411827,9 +411842,9 @@
       "title": "Technical Construction Intelligence: erkamyaman-unslop-anything-learnings Core Invariants",
       "repository": "erkamyaman-unslop-anything-learnings",
       "source_version": "HEAD",
-      "content_hash": "204bd15ef52563c2258772e170afa0252b734253cb7282e12f28c99a60cfb672",
+      "content_hash": "1841cf2dcf843c202cd52346e35b969510961ec41a09c9fdc715c2a068228583",
       "domain_letter": "H",
-      "persisted_at": "2026-12-10T09:55:36.546Z"
+      "persisted_at": "2026-12-16T07:39:58.241Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-erkamyaman-unslop-anything-lea": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-erkamyaman-unslop-anything-lea",
@@ -411839,9 +411854,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for erkamyaman-unslop-anything-learnings",
       "repository": "erkamyaman-unslop-anything-learnings",
       "source_version": "HEAD",
-      "content_hash": "e6447ee5b11528a6b5f95458220cda657ae704d8875d46421a0fcf3e83d255a1",
+      "content_hash": "3fc774fa655b992af0affa21388c651cf448f44b31809ff862504943a5476935",
       "domain_letter": "K",
-      "persisted_at": "2026-12-10T09:55:36.931Z"
+      "persisted_at": "2026-12-16T07:39:58.610Z"
     },
     "rule-11727": {
       "learning_id": "rule-11727",
@@ -510601,6 +510616,108 @@
       "content_hash": "53cbe4dd8895b97f0caff81f65a584262d6bf81b24f811e798138742eb9850bc",
       "domain_letter": "I",
       "persisted_at": "2026-12-16T07:26:23.154Z"
+    },
+    "rule-14338": {
+      "learning_id": "rule-14338",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14338,
+      "title": "read a wrapped @apply",
+      "source_url": "https://github.com/erkamyaman/unslop-anything",
+      "source_version": "7187fca7",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-16T07:39:41.784Z"
+    },
+    "candidate_directive-read-a-wrapped-apply": {
+      "item_id": "candidate_directive-read-a-wrapped-apply",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-L9P0-read-a-wrapped-apply.md",
+      "title": "read a wrapped @apply",
+      "repository": "erkamyaman/unslop-anything",
+      "source_version": "7187fca7",
+      "content_hash": "6cde74e424b0090e0cf7d251531040c49c50ac461e5140a0001a3b9ba0a36c1b",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-16T07:39:42.806Z"
+    },
+    "rule-14339": {
+      "learning_id": "rule-14339",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14339,
+      "title": "update react-markdown to v10 to render Markdown tables",
+      "source_url": "https://github.com/argoproj/argo-workflows",
+      "source_version": "2de515af",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-16T07:39:45.639Z"
+    },
+    "candidate_directive-update-react-markdown-to-v10-to-render-markdown-tables": {
+      "item_id": "candidate_directive-update-react-markdown-to-v10-to-render-markdown-tables",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-LCMP-update-react-markdown-to-v10-to-render-markdown-tables.md",
+      "title": "update react-markdown to v10 to render Markdown tables",
+      "repository": "argoproj/argo-workflows",
+      "source_version": "2de515af",
+      "content_hash": "db574ab79a337ebc4085d3edad1d63c0e4f711743fe58249bb0ae12104dbaa5c",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-16T07:39:46.611Z"
+    },
+    "rule-14340": {
+      "learning_id": "rule-14340",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14340,
+      "title": "Draft NUC 213 C# List Method Aliases",
+      "source_url": "https://github.com/NucleoidAI/Nucleoid",
+      "source_version": "6b042f45",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-16T07:39:50.928Z"
+    },
+    "candidate_directive-draft-nuc-213-c-list-method-aliases": {
+      "item_id": "candidate_directive-draft-nuc-213-c-list-method-aliases",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-LGOK-draft-nuc-213-c-list-method-aliases.md",
+      "title": "Draft NUC 213 C# List Method Aliases",
+      "repository": "NucleoidAI/Nucleoid",
+      "source_version": "6b042f45",
+      "content_hash": "82910dd89a931c28a0ed0370c86a3019d0406502ef4155dab1e74028fc728296",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-16T07:39:51.862Z"
+    },
+    "candidate_directive-detect-read-a-wrapped-apply": {
+      "item_id": "candidate_directive-detect-read-a-wrapped-apply",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-LLAL-detect-read-a-wrapped-apply.md",
+      "title": "detect): read a wrapped @apply",
+      "repository": "erkamyaman-unslop-anything-learnings",
+      "source_version": "HEAD",
+      "content_hash": "fee1938fdc0985396675a90783ac79d06b2d5c737cd93c3d6283359d46a336af",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-16T07:39:57.838Z"
+    },
+    "candidate_directive-ui-update-react-markdown-to-v10-to-render-markdown-tables": {
+      "item_id": "candidate_directive-ui-update-react-markdown-to-v10-to-render-markdown-tables",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-LSJ9-ui-update-react-markdown-to-v10-to-render-markdown-tables.md",
+      "title": "ui): update react-markdown to v10 to render Markdown tables",
+      "repository": "argoproj-argo-workflows-learnings",
+      "source_version": "HEAD",
+      "content_hash": "bd50c5eeb2f937707d2de505f7ed3e59ab290bcf0cacb769ddddfed5addaddff",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-16T07:40:07.222Z"
     }
   },
   "ai-builder-brain": {

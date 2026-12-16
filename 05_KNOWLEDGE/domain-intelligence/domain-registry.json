@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-16T07:26:23.601Z",
+  "last_updated": "2026-12-16T07:40:07.612Z",
   "total_records": 4173,
   "domains": {
     "A": {
@@ -17252,8 +17252,8 @@
       "title": "Architecture Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nucleoidai-nucleoid-architecture-intelligence-nucleoidai-nucleoid-core-invariant.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "623dbc5f6701288e98a59d824f1489ad3f20677444b8ed78528357ec929b4c7d",
-      "created_at": "2026-12-15T16:05:30.513Z"
+      "content_hash": "6e06d794259c36157a9c602cc4c7c16af3711522cd070f79ca0636d36da527a8",
+      "created_at": "2026-12-16T07:39:52.275Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -30144,8 +30144,8 @@
       "title": "Research & Knowledge Intelligence: RecursiveSI/flint Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-recursivesi-flint-research-knowledge-intelligence-recursivesi-flint-core-inva.md",
       "repository": "RecursiveSI/flint",
-      "content_hash": "72c6aa8ac2bd8d7334f790f3cb77debea6cb2cfaefe7484002798f86a16e138b",
-      "created_at": "2026-12-08T04:59:55.608Z"
+      "content_hash": "2a5ca9ec53e3aa48ded34eb03e0c76206b01c1ac6b49df2462c23a54e59fb221",
+      "created_at": "2026-12-16T07:39:34.830Z"
     },
     "domain_intelligence-quality-verification-intelligence-milvus-io-milvus-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-milvus-io-milvus-core-invariants",
@@ -30162,8 +30162,8 @@
       "title": "Research & Knowledge Intelligence: hf-recursivesi-flint-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-recursivesi-flint-learnings-research-knowledge-intelligence-hf-recursivesi-fl.md",
       "repository": "hf-recursivesi-flint-learnings",
-      "content_hash": "ea7e23e4e830a702a3452d95bda5a3c2a6a2bd17c970e05a407527ac20c323fa",
-      "created_at": "2026-12-08T05:00:20.922Z"
+      "content_hash": "6352f0424d615f9cc083dd070d468e2b460e608409b1e725250adb08a7a23df0",
+      "created_at": "2026-12-16T07:39:56.774Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xhtoken-spark-x2-6-4b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xhtoken-spark-x2-6-4b-core-invariants",
@@ -42516,8 +42516,8 @@
       "title": "Architecture Intelligence: argoproj/argo-workflows Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-argoproj-argo-workflows-architecture-intelligence-argoproj-argo-workflows-core-i.md",
       "repository": "argoproj/argo-workflows",
-      "content_hash": "689aef2e13547d2496a633258306ba4f029e10aa471646b044be9de99205f9fc",
-      "created_at": "2026-12-15T05:09:40.303Z"
+      "content_hash": "dabe26d99004d8950446cd09fb0b60273b71644dfd43237a2cdc7df658ad7cfa",
+      "created_at": "2026-12-16T07:39:47.011Z"
     },
     "domain_intelligence-architecture-intelligence-argoproj-argo-workflows-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-argoproj-argo-workflows-learnings-core-invariants",
@@ -42525,8 +42525,8 @@
       "title": "Architecture Intelligence: argoproj-argo-workflows-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-argoproj-argo-workflows-learnings-architecture-intelligence-argoproj-argo-workfl.md",
       "repository": "argoproj-argo-workflows-learnings",
-      "content_hash": "29430540d3be858b1fc1d0ab380619027cf6f147436611f5b5df2f5cc713a537",
-      "created_at": "2026-12-15T05:09:53.846Z"
+      "content_hash": "8617a45d59da1bf0acc1f716fa2b19cce36f1730336dc676715fdfdd42a23409",
+      "created_at": "2026-12-16T07:40:07.612Z"
     },
     "domain_intelligence-architecture-intelligence-duongductrong-snapzy-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-duongductrong-snapzy-core-invariants",
@@ -55041,8 +55041,8 @@
       "title": "Technical Construction Intelligence: erkamyaman/unslop-anything Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-erkamyaman-unslop-anything-technical-construction-intelligence-erkamyaman-unslop.md",
       "repository": "erkamyaman/unslop-anything",
-      "content_hash": "d6d6033b35f5ae54807eebf8246e0bbda567a303d1b85dcb1404086bbfd3d51a",
-      "created_at": "2026-12-10T09:54:51.179Z"
+      "content_hash": "0a3a22cd629fc839cd0a5b645bdc91bf5b808896bbd4a8d830e5fe19816705f9",
+      "created_at": "2026-12-16T07:39:43.245Z"
     },
     "domain_intelligence-technical-construction-intelligence-erkamyaman-unslop-anything-learnings-core-in": {
       "record_id": "domain_intelligence-technical-construction-intelligence-erkamyaman-unslop-anything-learnings-core-in",
@@ -55050,8 +55050,8 @@
       "title": "Technical Construction Intelligence: erkamyaman-unslop-anything-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-erkamyaman-unslop-anything-learnings-technical-construction-intelligence-erkamya.md",
       "repository": "erkamyaman-unslop-anything-learnings",
-      "content_hash": "204bd15ef52563c2258772e170afa0252b734253cb7282e12f28c99a60cfb672",
-      "created_at": "2026-12-10T09:55:36.546Z"
+      "content_hash": "1841cf2dcf843c202cd52346e35b969510961ec41a09c9fdc715c2a068228583",
+      "created_at": "2026-12-16T07:39:58.241Z"
     },
     "domain_intelligence-content-information-intelligence-msasikanth-twine-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-msasikanth-twine-core-invariants",
