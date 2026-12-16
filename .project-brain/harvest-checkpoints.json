@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-16T20:15:46.929Z",
+  "last_updated": "2026-12-16T20:31:48.285Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3891,14 +3891,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-authzed-spicedb",
-      "content_hash": "2835ece3747af8960f3a2fd87e1a33be1446186bf65aee9bfe783735b265797c",
-      "verified_at": "2026-12-15T17:14:53.984Z",
+      "content_hash": "520f37ef30f8118151f9b3e61c602cc2f9341a615cf6c3f60b71836299f7b9fe",
+      "verified_at": "2026-12-16T20:31:48.284Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-15T17:14:53.984Z"
+      "last_updated": "2026-12-16T20:31:48.284Z"
     },
     "hashicorp/boundary": {
       "repository": "hashicorp/boundary",
@@ -17585,15 +17585,15 @@
       "pipeline_mode": "CLOUD_HARVEST",
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
-      "learning_id": "learn-huggingface-edge0-audio8-tts-realistic-0-6b",
-      "content_hash": "e6ae58f48ebfca0da72fb195cbfaef3e2261769b1ca7e46686fb5cc6027721b9",
-      "verified_at": "2026-12-16T19:59:30.047Z",
+      "learning_id": "learn-huggingface-edge0-audio8-tts-realistic-air",
+      "content_hash": "0f5e5fa733c9b75ea4d6b0dd13ef76870e411c17980a4249cd130fec4d1020fb",
+      "verified_at": "2026-12-16T20:31:38.542Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T19:59:30.047Z"
+      "last_updated": "2026-12-16T20:31:38.542Z"
     },
     "OBLITERATUS/DeepSeek-V4.1-Flash-1017-obliterated": {
       "repository": "OBLITERATUS/DeepSeek-V4.1-Flash-1017-obliterated",
@@ -22536,14 +22536,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-beautifulrem-tdl-next",
-      "content_hash": "c2dc042deaa8de159ed7552d045eba1bae61841ecb97d3c62874529e13727799",
-      "verified_at": "2026-12-15T04:29:18.832Z",
+      "content_hash": "e9a8ba066344e5bf9c7113679bae35fb101791ccba1b9f602cd600dfdde1cb18",
+      "verified_at": "2026-12-16T20:31:39.732Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-15T04:29:18.832Z"
+      "last_updated": "2026-12-16T20:31:39.732Z"
     },
     "walidboulanouar/freefall": {
       "repository": "walidboulanouar/freefall",

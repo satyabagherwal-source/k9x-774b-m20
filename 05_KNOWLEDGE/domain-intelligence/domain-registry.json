@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-16T20:15:54.353Z",
-  "total_records": 4236,
+  "last_updated": "2026-12-16T20:32:35.053Z",
+  "total_records": 4237,
   "domains": {
     "A": {
       "total": 46,
@@ -120,7 +120,7 @@
       ]
     },
     "D": {
-      "total": 1394,
+      "total": 1395,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1515,7 +1515,8 @@
         "domain_intelligence-research-knowledge-intelligence-hf-banyohavlusu23-qwen4-35b-a3b-fable-5-coding-d",
         "domain_intelligence-research-knowledge-intelligence-loyalai-loyal-6gb-core-invariants",
         "DOM-D-A1EA3236",
-        "domain_intelligence-research-knowledge-intelligence-hf-loyalai-loyal-6gb-learnings-core-invariants"
+        "domain_intelligence-research-knowledge-intelligence-hf-loyalai-loyal-6gb-learnings-core-invariants",
+        "DOM-D-8961C30A"
       ]
     },
     "E": {
@@ -22474,10 +22475,10 @@
       "record_id": "domain_intelligence-research-knowledge-intelligence-edge0-audio8-tts-realistic-air-core-invariants",
       "domain_letter": "D",
       "title": "Research & Knowledge Intelligence: Edge0/Audio8-TTS-Realistic-Air Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-edge0-audio8-tts-realistic-0-6b-research-knowledge-intelligence-edge0-audio8-.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-edge0-audio8-tts-realistic-air-research-knowledge-intelligence-edge0-audio8-t.md",
       "repository": "Edge0/Audio8-TTS-Realistic-Air",
-      "content_hash": "d9ce28a8b83414deb51ad081d0254af60175a74a799fd04d61b6e94877ab1546",
-      "created_at": "2026-12-16T19:59:30.525Z"
+      "content_hash": "914e6cf035eb2b3d389399e3d64a6cbd2141c712b825de21cfb0fddb997c1d04",
+      "created_at": "2026-12-16T20:31:39.061Z"
     },
     "domain_intelligence-architecture-intelligence-mrkai77-loop-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-mrkai77-loop-core-invariants",
@@ -22545,8 +22546,8 @@
       "title": "Research & Knowledge Intelligence: hf-edge0-audio8-tts-realistic-air-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-edge0-audio8-tts-realistic-air-learnings-research-knowledge-intelligence-hf-e.md",
       "repository": "hf-edge0-audio8-tts-realistic-air-learnings",
-      "content_hash": "b616302601b1d0e60fafce6c22b119f6ee716aebc11d181d1fd2916783af5a77",
-      "created_at": "2026-12-08T16:43:57.825Z"
+      "content_hash": "43238bc5aa0f82becd83ad6bf2175b687d3c94dfd74e7c031bfeaf6445d495a7",
+      "created_at": "2026-12-16T20:32:31.768Z"
     },
     "domain_intelligence-architecture-intelligence-mrkai77-loop-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-mrkai77-loop-learnings-core-invariants",
@@ -73028,8 +73029,8 @@
       "title": "Architecture Intelligence: beautifulrem/tdl-next Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-beautifulrem-tdl-next-architecture-intelligence-beautifulrem-tdl-next-core-invar.md",
       "repository": "beautifulrem/tdl-next",
-      "content_hash": "74eab7794a1ac67babde7793a87d07b4ae2ec1d6828aa7c20d29f9aa35872ac8",
-      "created_at": "2026-12-15T04:29:19.681Z"
+      "content_hash": "6ae5866e2e7c5897756ee0eacbe92ac50dc5ef698e028527758daabeac25b9ca",
+      "created_at": "2026-12-16T20:31:40.245Z"
     },
     "domain_intelligence-architecture-intelligence-beautifulrem-tdl-next-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-beautifulrem-tdl-next-learnings-core-invariants",
@@ -73037,8 +73038,8 @@
       "title": "Architecture Intelligence: beautifulrem-tdl-next-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-beautifulrem-tdl-next-learnings-architecture-intelligence-beautifulrem-tdl-next-.md",
       "repository": "beautifulrem-tdl-next-learnings",
-      "content_hash": "d18d1a333f3b57eab991749d3628640948cbc0e8838bae338901a4ca981ed39a",
-      "created_at": "2026-12-15T04:29:37.705Z"
+      "content_hash": "523f32c358bea729369c246b2c016bc2568f20a46ece65b5f1b6cfe7d115b250",
+      "created_at": "2026-12-16T20:32:30.716Z"
     },
     "DOM-D-D8D55741": {
       "record_id": "DOM-D-D8D55741",
@@ -73552,8 +73553,8 @@
       "title": "Human & Need Intelligence: authzed/spicedb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-A-authzed-spicedb-human-need-intelligence-authzed-spicedb-core-invariants.md",
       "repository": "authzed/spicedb",
-      "content_hash": "3980bdfcb26abfde168480c03b0ca05de3607dfdde5780223049cfc8633f7941",
-      "created_at": "2026-12-15T17:14:54.838Z"
+      "content_hash": "cb7291ced9bf779e0f63607670ee891667f42a01153f540d8a2a947f809aa678",
+      "created_at": "2026-12-16T20:31:49.160Z"
     },
     "domain_intelligence-architecture-intelligence-aio-libs-aiohttp-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-aio-libs-aiohttp-core-invariants",
@@ -73613,8 +73614,8 @@
       "title": "Human & Need Intelligence: authzed-spicedb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-A-authzed-spicedb-learnings-human-need-intelligence-authzed-spicedb-learnings-core.md",
       "repository": "authzed-spicedb-learnings",
-      "content_hash": "b21861a2e65203ea46440bc65e8aeee14a913be17b1d582e630e46c121664c63",
-      "created_at": "2026-12-15T17:20:01.917Z"
+      "content_hash": "7ad81d691bd447b7d0125a5532bd5d5214529e0939db21d8d26497e216aea8bf",
+      "created_at": "2026-12-16T20:32:35.053Z"
     },
     "DOM-H-5AEC24F8": {
       "record_id": "DOM-H-5AEC24F8",
@@ -75632,6 +75633,48 @@
       "repository": "hf-loyalai-loyal-6gb-learnings",
       "content_hash": "5c83240a2306e5035d1c38e0392400c9155292a70b5d70e29a70850882524d90",
       "created_at": "2026-12-16T20:00:26.623Z"
+    },
+    "DOM-D-8961C30A": {
+      "record_id": "DOM-D-8961C30A",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "D",
+          "id": "research_knowledge",
+          "name": "Research & Knowledge Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): beautifulrem/tdl-next",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/beautifulrem-tdl-next-learnings.md`  \n> **Source**: github ([https://github.com/beautifulrem/tdl-next](https://github.com/beautifulrem/tdl-next))  \n> **Source Version**: `fdd37d1f`  \n> **License**: AGPL-3.0  \n> **Synthesized By**: zero-clone-st",
+      "content_hash": "d633d73310849b244af00e6d24613fe0301aa1d865d8c4e1678a02d118bb0169",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/beautifulrem-tdl-next-learnings.md`  \n> **Source**: github ([https://github.com/beau -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/beautifulrem-tdl-next-learnings.md`  \n> **Source**: github ([https://github.com/beau",
+      "provenance": {
+        "source_uri": "project://beautifulrem-tdl-next/beautifulrem-tdl-next-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-16T20:31:52.721Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (beautifulrem-tdl-next)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of beautifulrem-tdl-next"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "D"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.6,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-16T20:32:29.989Z"
     }
   }
 }

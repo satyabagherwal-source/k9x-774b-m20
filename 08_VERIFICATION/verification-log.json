@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261214-WXT6",
-    "timestamp": "2026-12-14T20:21:16.458Z",
-    "repository": "Bitterbot-AI/bitterbot-desktop",
-    "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
-    "contentHash": "fb2dd4631479666c623b0a53ca3366e7df674349c12e40a28bb449c6c48268f6",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261214-IZ1Z",
-    "timestamp": "2026-12-14T20:38:24.503Z",
-    "repository": "igorescodro/alkaa",
-    "learningId": "learn-github-igorescodro-alkaa",
-    "contentHash": "588f1a3c055d90eee530827684dc32c6180d6e84a034af414df5cf98c52b84eb",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261214-J6B2",
-    "timestamp": "2026-12-14T20:38:33.902Z",
-    "repository": "dathere/qsv",
-    "learningId": "learn-github-dathere-qsv",
-    "contentHash": "c22afda0692cde75a8e52f61d3df36afb4ef3738f4d94250d413843b5a4760ee",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261214-0CP0",
     "timestamp": "2026-12-14T20:51:55.332Z",
     "repository": "codewhale-hq/Codewhale",
@@ -7492,6 +7447,51 @@
     "contentHash": "e3f716702ce83222dfa9e182c982584738c48273379f4cdb5c6bd437e6ce0ec4",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261216-5Z4K",
+    "timestamp": "2026-12-16T20:31:38.516Z",
+    "repository": "Edge0/Audio8-TTS-Realistic-Air",
+    "learningId": "learn-huggingface-edge0-audio8-tts-realistic-air",
+    "contentHash": "0f5e5fa733c9b75ea4d6b0dd13ef76870e411c17980a4249cd130fec4d1020fb",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261216-601T",
+    "timestamp": "2026-12-16T20:31:39.713Z",
+    "repository": "beautifulrem/tdl-next",
+    "learningId": "learn-github-beautifulrem-tdl-next",
+    "contentHash": "e9a8ba066344e5bf9c7113679bae35fb101791ccba1b9f602cd600dfdde1cb18",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261216-66NF",
+    "timestamp": "2026-12-16T20:31:48.267Z",
+    "repository": "authzed/spicedb",
+    "learningId": "learn-github-authzed-spicedb",
+    "contentHash": "520f37ef30f8118151f9b3e61c602cc2f9341a615cf6c3f60b71836299f7b9fe",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

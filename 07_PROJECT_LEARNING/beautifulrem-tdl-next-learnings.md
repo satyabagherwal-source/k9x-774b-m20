@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/beautifulrem-tdl-next-learnings.md`  
 > **Source**: github ([https://github.com/beautifulrem/tdl-next](https://github.com/beautifulrem/tdl-next))  
-> **Source Version**: `650ff2ee`  
+> **Source Version**: `fdd37d1f`  
 > **License**: AGPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-15T04:29:16.604Z  
+> **Timestamp**: 2026-12-16T20:31:38.606Z  
 > **Learning ID**: `learn-github-beautifulrem-tdl-next`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/beautifulrem-tdl-next-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/beautifulrem/tdl-next](https://github.com/beautifulrem/tdl-next))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-15T04:29:16.453Z  
+> **Harvest Timestamp**: 2026-12-16T20:31:38.598Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: A fast, resumable Telegram downloader, uploader and exporter, written in Rust. Command-line tool and full-screen TUI.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 3001 stars
+- **Stars / Engagement**: 3016 stars
 
 ---
 
@@ -477,19 +477,8 @@ impl InlineProgressState {
                 }
                 None
             }
-            EngineEvent::TransferProgress(mut snap) => {
-                normalize_snapshot(&mut snap);
-                if self.tasks.get(&snap.task_id).is_some_and(|existing| {
-                    is_stale_transfer_update(
-                        existing.updated_at_ms,
-                        existing.state,
-                        snap.updated_at_ms,
-                        snap.state,
-                        true,
-                    )
-                }) {
-                    return None;
-                }
+            EngineEvent::TransferProgress(snap) => {
+                let (snap, _) = self.record_progress(snap, true)?;
                 if debug {
                     self.last_diag = Some(format!(
                         "debug: chunk={}/{} workers={}/{} rate={}",
@@ -500,7 +489,6 @@ impl InlineProgressState {
                         format_rate(snap.bytes_per_sec),
                     ));
                 }
-                self.tasks.insert(snap.task_id, snap);
                 None
             }
             EngineEvent::RateLimitWait {
@@ -526,6 +514,37 @@ impl InlineProgressState {
                 sanitize_single_line(&message),
                 None,
             )),
+        }
+    }
+
+    /// Reject stale updates. For accepted ones return the normalized snapshot
+    /// and whether it changed, so JSONL can skip duplicates without cloning it.
+    pub(super) fn record_progress(
+        &mut self,
+        mut snap: TaskProgressSnapshot,
+        progress_only: bool,
+    ) -> Option<(&TaskProgressSnapshot, bool)> {
+        use std::collections::btree_map::Entry;
+        snap.normalize_for_state();
+        match self.tasks.entry(snap.task_id) {
+            Entry::Vacant(entry) => Some((entry.insert(snap), true)),
+            Entry::Occupied(mut entry) => {
+                let old = entry.get();
+                if is_stale_transfer_update(
+                    old.updated_at_ms,
+                    old.state,
+                    snap.updated_at_ms,
+                    snap.state,
+                    progress_only,
+                ) {
+                    return None;
+                }
+                let changed = old != &snap;
+                if changed {
+                    entry.insert(snap);
+                }
+                Some((entry.into_mut(), changed))
+            }
         }
     }
 
@@ -594,7 +613,7 @@ impl InlineProgressState {
             }
             snap.state = to;
             snap.updated_at_ms = at_ms;
-            normalize_snapshot(snap);
+            snap.normalize_for_state();
         }
         let name = self
             .labels
@@ -608,26 +627,7 @@ impl InlineProgressState {
                     .get(&task_id)
                     .map_or(0, |t| t.total_bytes.max(t.bytes_done));
                 Some(LogLine::new(
-                    LogKind::Done,
-                    name,
-                    Some(format_binary_bytes(bytes)),
-                ))
-            }
-            TransferState::Failed => {
-                let why = reason.unwrap_or("failed");
-                Some(LogLine::new(
-                    LogKind::Failed,
-                    name,
-                    Some(sanitize_single_line(why)),
-                ))
-            }
-            TransferState::Canceled => Some(LogLine::new(LogKind::Canceled, name, None)),
-            _ => None,
-        }
-    }
-
-    pub fn reconcile_snapshot(&mut self, tasks: Vec<TaskProgressSnapshot>, pool: DcPoolTelemetry) {
-        self.apply_
+  
 ```
 
 ### Core Architecture Module: `crates/tdl-core/src/brand.rs`
@@ -1188,12 +1188,10 @@ impl ChunkBitmap {
         let mut ranges = Vec::with_capacity(data.len() / 16);
         let mut prev_end: Option<u64> = None;
 
-        for pair in data.as_chunks::<16>().0 {
-            let [s_buf, e_buf] = pair.as_chunks::<8>().0 else {
-                unreachable!("16-byte chunk always contains two 8-byte halves");
-            };
-            let start = u64::from_le_bytes(*s_buf);
-            let end = u64::from_le_bytes(*e_buf);
+        let (words, _) = data.as_chunks::<8>();
+        for &[start, end] in words.as_chunks::<2>().0 {
+            let start = u64::from_le_bytes(start);
+            let end = u64::from_le_bytes(end);
             if start >= end || end > total_size {
                 return Err(CoreError::InvalidChunkSpec(format!(
                     "compact bitmap range [{start}, {end}) out of bounds for total_size {total_size}"
@@ -1221,10 +1219,17 @@ mod tests {
     use super::*;
 
     #[test]
-    fn coalesces_overlapping_and_adjacent_ranges() {
-        let mut bm = ChunkBitmap::new(10_000);
-        bm.mark_range_done(4096, 4096);
-        bm.mark_range_done(0, 4096
+    fn compact_bitmap_requires_complete_ordered_non_adjacent_pairs() {
+        for words in [
+            &[0u64][..],
+            &[1, 1],
+            &[2, 1],
+            &[0, 11],
+            &[1, 3, 2, 5],
+            &[1, 3, 3, 4],
+            &[5, 6, 1, 2],
+        ] {
+     
 ```
 
 ### Core Architecture Module: `crates/tdl-core/src/config/duration.rs`
@@ -1304,10 +1309,8 @@ pub fn parse_go_duration(raw: &str) -> Result<Duration, CoreError> {
             }
         };
 
-        let seg_ns = scale_decimal_ns(num_str, unit_ns)
-            .ok_or_else(|| CoreError::InvalidConfig(format!("duration overflow in '{raw}'")))?;
-        total_ns = total_ns
-            .checked_add(seg_ns)
+        total_ns = scale_decimal_ns(num_str, unit_ns)
+            .and_then(|segment| total_ns.checked_add(segment))
             .ok_or_else(|| CoreError::InvalidConfig(format!("duration overflow in '{raw}'")))?;
     }
 
@@ -1318,52 +1321,31 @@ pub fn parse_go_duration(raw: &str) -> Result<Duration, CoreError> {
 }
 
 fn scale_decimal_ns(num_str: &str, unit_ns: u128) -> Option<u128> {
-    if let Some((int_part, frac_part)) = num_str.split_once('.') {
-        let whole: u128 = if int_part.is_empty() {
-            0
-        } else {
-            int_part.parse().ok()?
-        };
-        // Fold right to left so fractional digits can contribute whole nanoseconds
-        // even when the unit is not a power of ten.
-        let frac_ns = frac_part.bytes().rev().fold(0, |ns, digit| {
-            (ns + u128::from(digit - b'0') * unit_ns) / 10
-        });
-        whole.checked_mul(unit_ns)?.checked_add(frac_ns)
+    let (int_part, frac_part) = num_str.split_once('.').unwrap_or((num_str, ""));
+    let whole: u128 = if int_part.is_empty() {
+        0
     } else {
-        let whole: u128 = num_str.parse().ok()?;
-        whole.checked_mul(unit_ns)
-    }
+        int_part.parse().ok()?
+    };
+    // Fold right to left so fractional digits can contribute whole nanoseconds
+    // even when the unit is not a power of ten.
+    let frac_ns = frac_part.bytes().rev().fold(0, |ns, digit| {
+        (ns + u128::from(digit - b'0') * unit_ns) / 10
+    });
+    whole.checked_mul(unit_ns)?.checked_add(frac_ns)
 }
 
 ```
 
-### Core Architecture Module: `crates/tdl-core/src/config/mod.rs`
+### Core Architecture Module: `crates/tdl-core/src/config/http.rs`
 ```
-use std::fmt;
 use std::io::Read as _;
-use std::net::SocketAddr;
-use std::path::{Path, PathBuf};
-use std::str::FromStr;
-use std::time::Duration;
+use std::path::Path;
 
-use serde::{Deserialize, Deserializer, Serialize};
-use tdl_protocol::{ProxyConfig, validate_download_chunk};
-use zeroize::Zeroize as _;
-
-use crate::error::CoreError;
-
-mod duration;
-#[cfg(test)]
-mod tests;
-
-pub use duration::parse_go_duration;
-
-/// Default download filename template.
-pub const DEFAULT_DL_TEMPLATE: &str = "{{ .DialogID }}_{{ .MessageID }}_{{ filenamify .FileName }}";
+use super::{AppConfig, CoreError, ProxyConfig};
 
 /// Maximum custom CA PEM bundle size accepted by config, update, and doctor probes.
-const MAX_CUSTOM_CA_PEM_BYTES: usize = 1024 * 1024;
+pub(super) const MAX_CUSTOM_CA_PEM_BYTES: usize = 1024 * 1024;
 
 /// Reads a custom CA PEM bundle from a regular file, rejecting special files and oversized inputs.
 pub fn read_bounded_ca_pem(path: &Path) -> std::io::Result<Vec<u8>> {
@@ -1499,6 +1481,65 @@ pub fn redact_url_credentials(raw: &str) -> String {
     }
 }
 
+pub(super) fn load_ca(path: &Path, source: &str) -> Result<Vec<u8>, CoreError> {
+    read_bounded_ca_pem(path).map_err(|e| {
+        CoreError::InvalidConfig(format!("failed to read {source} '{}': {e}", path.display()))
+    })
+}
+
+impl AppConfig {
+    /// Replaces the proxy only after CA loading and validation succeed.
+    pub fn set_proxy(&mut self, proxy: ProxyConfig) -> Result<(), CoreError> {
+        let mut next = Self {
+            proxy,
+            ..self.clone()
+        };
+        next.sync_proxy_ca()?;
+        next.validate()?;
+        *self = next;
+        Ok(())
+    }
+
+    /// Propagates `custom_ca_pem_path` onto `ProxyConfig::HttpConnect` without altering `tls_verify`.
+    pub fn sync_proxy_ca(&mut self) -> Result<(), CoreError> {
+        if let ProxyConfig::HttpConnect { custom_ca_pem, .. } = &mut self.proxy {
+            *custom_ca_pem = self
+                .custom_ca_pem_path
+                .as_deref()
+                .map(|path| load_ca(path, "custom CA PEM"))
+                .transpose()?;
+        }
+        Ok(())
+    }
+}
+
+```
+
+### Core Architecture Module: `crates/tdl-core/src/config/mod.rs`
+```
+use std::fmt;
+use std::net::SocketAddr;
+use std::path::PathBuf;
+use std::str::FromStr;
+use std::time::Duration;
+
+use serde::{Deserialize, Deserializer, Serialize};
+use tdl_protocol::{ProxyConfig, validate_download_chunk};
+use zeroize::Zeroize as _;
+
+use crate::error::CoreError;
+
+mod duration;
+mod http;
+#[cfg(test)]
+mod tests;
+
+pub use duration::parse_go_duration;
+pub use http::{read_bounded_ca_pem, redact_url_credentials};
+
+/// Default download filename template.
+pub const DEFAULT_DL_TEMPLATE: &str = "{{ .DialogID }}_{{ .MessageID }}_{{ filenamify .FileName }}";
+
 /// Built-in TDL Next API ID, registered by beautifulrem. Telegram shows the app title
 /// registered for this ID in the active-sessions list.
 const BUILTIN_APP_ID: i32 = 32_190_320;
@@ -1620,7 +1661,177 @@ impl AppProfile {
     }
 
     /// Custom API credentials profile.
-    pub fn custom(api_id: 
+    pub fn custom(api_id: i32, api_hash: impl Into<String>) -> Result<Self, CoreError> {
+        let profile = Self::Custom {
+            api_id,
+            api_hash: api_hash.into(),
+        };
+        profile.validate()?;
+        Ok(profile)
+    }
+
+    /// Reconstructs an [`AppProfile`] from persisted `(api_id, api_hash)` credentials.
+    pub fn from_stored_credentials(api_id: i32, api_hash: &str) -> Option<Self> {
+        if api_id <= 0 || api_hash.trim().is_empty() {
+            return None;
+        }
+        if api_id == BUILTIN_APP_ID && api_hash == BUILTIN_APP_HASH {
+            Some(Self::builtin())
+        } else if api_id == DESKTOP_APP_ID && api_hash == DESKTOP_APP_HASH {
+            Some(Self::desktop())
+        } else {
+            Self::custom(api_id, api_hash).ok()
+        }
+    }
+
+    /// Returns the canonical lowercase profile kind (`"builtin"`, `"desktop"`, or `"custom"`).
+    pub const fn kind_label(&self) -> &'static str {
+        match self {
+            Self::Builtin { .. } => "builtin",
+            Self::Desktop { .. } => "desktop",
+            Self::Custom { .. } => "custom",
+        }
+    }
+
+    pub fn api_id(&self) -> i32 {
+        match self {
+            Self::Builtin { api_id, .. }
+            | Self::Desktop { api_id, .. }
+            | Self::Custom { api_id, .. } => *api_id,
+        }
+    }
+
+    pub fn api_hash(&self) -> &str {
+        match self {
+            Self::Builtin { api_hash, .. }
+            | Self::Desktop { api_hash, .. }
+            | Self::Custom { api_hash, .. } => api_hash,
+        }
+    }
+
+    pub fn validate(&self) -> Result<(), CoreError> {
+        if self.api_id() <= 0 {
+            return Err(CoreError::InvalidConfig(format!(
+                "api_id must be positive, got {}",
+                self.api_id()
+            )));
+        }
+        if self.api_hash().trim().is_empty() {
+            return Err(CoreError::InvalidConfig(
+                "api_hash must not be empty".to_string(),
+            ));
+        }
+        Ok(())
+    }
+}
+
+impl Default for AppProfile {
+    fn default() -> Self {
+        Self::builtin()
+    }
+}
+
+impl fmt::Debug for AppProfile {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        let name = match self {
+            Self::Builtin { .. } => "Builtin",
+            Self::Desktop { .. } => "Desktop",
+            Self::Custom { .. } => "Custom",
+        };
+        f.debug_struct(name)
+            .field("api_id", &self.api_id())
+            .field("api_hash", &"[REDACTED]")
+            .finish()
+    }
+}
+
+impl Drop for AppProfile {
+    fn drop(&mut self) {
+        match self {
+            Self::Builtin { api_hash, .. }
+            | Self::Desktop { api_hash, .. }
+            | Self::Custom { api_hash, .. } => api_hash.zeroize(),
+        }
+    }
+}
+
+/// Storage backend kind (`--storage type=...`).
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Hash, Serialize, Deserialize)]
+pub enum StorageKind {
+    #[default]
+    Sqlite,
+}
+
+/// Storage configuration parsed from `--storage` / `TDLN_STORAGE`.
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
+pub struct StorageConfig {
+    pub kind: StorageKind,
+    /// `path=` from the spec, kept so old specs still parse. Storage never reads it: the
+    /// database always lives in the data directory, and the CLI warns when it is set.
+    pub path: Option<PathBuf>,
+}
+
+impl StorageConfig {
+    /// Parses `--storage` driver strings like `"type=sqlite,path=/tmp/tdln.sqlite"` or `"sqlite"`.
+    pub fn parse(raw: &str) -> Result<Self, CoreError> {
+        let trimmed = raw.trim();
+        if trimmed.is_empty() {
+            return Ok(Self::default());
+        }
+        if !trimmed.contains('=') {
+            let kind = parse_storage_kind(trimmed)?;
+            return Ok(Self { kind, path: None });
+        }
+
+        let mut kind: Option<StorageKind> = None;
+        let mut path: Option<PathBuf> = None;
+        for part in trimmed.split(',') {
+            let part = part.trim();
+            if part.is_empty() {
+                continue;
+            }
+            let (k, v) = part.split_once('=').ok_or_else(|| {
+                CoreError::InvalidConfig(format!("invalid storage segment '{part}'"))
+            })?;
+            match k.trim().to_ascii_lowercase().as_str() {
+                "type" => kind = Some(parse_storage_kind(v.trim())?),
+                "path" => {
+                    let p = v.trim();
+                    if p.is_empty() {
+                        return Err(CoreError::InvalidConfig(
+                            "storage path must not be empty".to_string(),
+                        ));
+                    }
+                    path = Some(PathBuf::from(p));
+                }
+                other => {
+                    return Err(CoreError::InvalidConfig(format!(
+                        "unknown storage option '{other}'"
+                    )));
+                }
+            }
+        }
+        Ok(Self {
+            kind: kind.unwrap_or(StorageKind::Sqlite),
+            path,
+        })
+    }
+}
+
+fn parse_storage_kind(s: &str) -> Result<StorageKind, CoreError> {
+    match s.to_ascii_lowercase().as_str() {
+        "sqlite" => Ok(StorageKind::Sqlite),
+        other => Err(CoreError::InvalidConfig(format!(
+            "unsupported storage type '{other}' (only 'sqlite' is supported)"
+        ))),
+    }
+}
+
+/// Pure-domain application configuration with Go `tdl` flag/env defaults and strict TLS.
+#[derive(Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct AppConfig {
+    pub namespace: Namespace,
+    pub data
 ```
 
 ### Core Architecture Module: `crates/tdl-core/src/domain.rs`
@@ -1636,6 +1847,18 @@ use uuid::Uuid;
 use crate::chunk::ChunkBitmap;
 use crate::config::Namespace;
 use crate::error::CoreError;
+
+/// Wall-clock time for persisted timestamps. Clocks before 1970 map to zero.
+pub fn unix_time() -> std::time::Duration {
+    std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .unwrap_or_default()
+}
+
+/// Unix timestamp in milliseconds, saturated to the range of a SQLite integer.
+pub fn now_unix_ms() -> i64 {
+    i64::try_from(unix_time().as_millis()).unwrap_or(i64::MAX)
+}
 
 /// Globally unique identifier for a persistent transfer task.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord, Serialize, Deserialize)]
@@ -1943,20 +2166,7 @@ mod tests {
                     thumb_size: None,
                 },
                 origin: OriginRef::Message {
-                    peer: PeerRefData {
-                        id: 100,
-                        kind: PeerIdKind::Channel,
-                        access_hash: Some(999),
-                    },
-                    message_id: 42,
-                },
-                video_meta: None,
-                audio_meta: None,
-            }),
-            views: None,
-            forwards: None,
-            mentioned: false,
-   
+          
 ```
 
 ### Core Architecture Module: `crates/tdl-core/src/error.rs`
@@ -2017,15 +2227,7 @@ impl From<tdl_protocol::ProtocolError> for CoreError {
     }
 }
 
-#[cfg(test)]
-mod tests {
-    use super::CoreError;
-
-    #[test]
-    fn core_error_fits_clippy_result_large_err_limit() {
-        assert!(std::mem::size_of::<CoreError>() <= 128);
-    }
-}
+const _: () = assert!(std::mem::size_of::<CoreError>() <= 128);
 
 ```
 
@@ -2353,69 +2555,17 @@ impl<'de> Visitor<'de> for MessageVisitor {
         while seq.next_element::<IgnoredAny>()?.is_s
 ```
 
-### Core Architecture Module: `crates/tdl-core/src/lib.rs`
-```
-//! Pure-domain core library for TDL Next.
-//!
-//! Contains zero UI (`clap`, `ratatui`, `crossterm`), HTTP (`axum`, `hyper`, `reqwest`),
-//! or SQLite dependencies. Wire-level value types are re-exported from `tdl-protocol`
-//! (so this crate links the protocol stack), while `grammers-*` backend types stay
-//! private to `tdl-protocol`.
-
-pub mod brand;
-mod chunk;
-mod config;
-mod domain;
-mod error;
-mod export;
-mod links;
-mod path;
-pub mod tdata;
-mod template;
-pub mod text;
-
-// Wire-level value types from `tdl-protocol` that other crates import through `tdl-core`
-// (no `grammers-*` or backend traits).
-pub use tdl_protocol::{
-    BIG_FILE_THRESHOLD, ChunkSpec, ONE_MIB, OriginRef, PeerIdKind, PeerRefData, ProxyConfig,
-    TakeoutSessionId, validate_download_chunk, validate_upload_part,
-};
-
-pub use chunk::{ByteRange, ChunkAlign, ChunkBitmap};
-pub use config::{
-    AppConfig, AppProfile, DEFAULT_DL_TEMPLATE, Namespace, StorageConfig, StorageKind,
-    parse_env_bool, parse_go_duration, read_bounded_ca_pem, redact_url_credentials,
-};
-pub use domain::{MediaDescriptor, TransferId, TransferKind, TransferState, TransferTask};
-pub use error::CoreError;
-pub use export::ExportStreamParser;
-pub use links::{LinkTarget, MessageSourceInput, parse_message_source, parse_peer_url};
-pub use path::{SafePath, sanitize_filename_component, validate_path_segment};
-pub use tdata::{
-    DBI_MTP_AUTHORIZATION, LOCAL_ENCRYPT_SALT_SIZE, TdataAccount, TdataReader, account_data_prefix,
-    create_local_key, discover_tdata_paths, encode_tdf_file, encrypt_local, open_tdf_file,
-    parse_key_data, tdesktop_file_key,
-};
-pub use template::{
-    CompiledTemplate, FileTemplateContext, TemplateRenderer, format_binary_bytes, tpl_filenamify,
-};
-pub use text::is_bidi_control;
-
-```
-
 
 ### D2: Asynchronous State & Concurrency
 - Analyzed concurrency guarantees, async pipelines, and event handling from PR resolutions and commit changes.
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #5** (2026-12-08): **https://github.com/beautifulrem/tdl-next**
-  *Symptoms*: 
-
-- **Issue #4** (2026-12-04): **Harden tdl-next and simplify repository internals**
-  *Symptoms*: ## Changes - Replace the yanked `pin-project-lite` release in the workspace and benchmark lockfiles. - Release the transfer permit when a task is canceled while waiting for another task to load Telegram app configuration.  ## Verification - Reproduced the cancellation failure with a deterministic regression test, then confirmed it passes with the fix. - Ran the engine pool tests, targeted Clippy, workspace formatting, and `cargo deny check`. - Ran the verified 50-file offline download benchmark for three iterations. 
+- **Issue #6** (2026-12-15): **tdl login failed**
+  *Symptoms*: ### What happened?   錯誤訊息如下 ``` Enter 2FA password: error: storage error: secret store unavailable: Couldn't access platform storage: SS error: result not returned from SS API ``` 不管用 qrcode , 還是 code 都會失敗，因為是VPS 主機，沒有裝桌面環境 ，只能用這兩種方式登入，但是都一樣的錯誤  ### Steps to reproduce  ```text tdl login -T code ```  ### Version and environment  ```text OS: ubuntu 26.04 x64 ```  ### How did you install tdl-next?  Built from source  ### Logs  ```text  ```
   **Post-Mortem & Fix Analysis**:
-  > <!-- coderabbit-ai-generated:v1 -->  <!-- This is an auto-generated comment: summarize by coderabbit.ai --> <!-- This is an auto-generated comment: skip review by coderabbit.ai -->  > [!IMPORTANT] > ## Draft PR not reviewed >  > Draft PRs are not automatically reviewed by default. >  > - [ ] <!-- {"checkboxId":"e9bb8d72-00e8-4f67-9cb2-caf3b22574fe"} --> Trigger a manual review >  > To automatically review draft PRs, update your CodeRabbit configuration: >  > ```yaml > reviews: >   auto_review: >     drafts: true > ```  <!-- end of auto-generated comment: skip review by coderabbit.ai -->  <!-- autopilot:start --> - [ ] <!-- {"checkboxId":"2708ad07-9f24-4260-9c11-7dc76a49f2e3"} --> <strong title="Keep fixing CodeRabbit findings and required CI, and resolving merge conflicts">Autofix</strong> · Keep fixing CodeRabbit findings and required CI, and resolving merge conflicts <!-- autopilot:end --> <!-- tips_start -->    Thanks for using [CodeRabbit](https://coderabbit.ai?utm_source=oss&utm_m
+  > 可以暂时使用 `export TDLN_DISABLE_KEYRING=1`，下个版本将进行修复
+  > 已修复问题
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2432,862 +2582,1219 @@ pub use text::is_bidi_control;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `6d3faac8` (2026-12-13)
-**Commit Message**: fix(storage): interrupt SQLite lock waits on command cancellation
+### Incident Patch 1: `7c71cc55` (2026-12-15)
+**Commit Message**: test(tui): isolate account changes and transfer resume scenarios
 
-**File**: `CHANGELOG.md` (modified, +1/-0)
+**File**: `crates/tdl-tui/tests/integration/engine_tui_tests.rs` (modified, +2/-1049)
 ```diff
-@@ -16,6 +16,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
- 
- ### Fixed
- 
-+- Interrupt SQLite lock retries during CLI shutdown, including peer-cache writes and WAL checkpoints blocked by other processes.
- - Honor shutdown signals received while closing a command, including backup and recovery, and keep the original command error when one already occurred.
- - Expand albums by neighboring messages so gaps in message IDs do not drop downloads or split a forward into separate posts.
- - Pin release builds to the event commit and reject manual preview labels that disagree with the selected workspace version.
-```
-
-**File**: `crates/tdl-cli/src/config.rs` (modified, +3/-1)
-```diff
-@@ -270,7 +270,9 @@ pub(crate) async fn open_local_stores(
-     let storage = tokio::select! {
-         biased;
-         () = cancel.cancelled() => return Err(CliError::Engine(EngineError::Canceled)),
--        res = StorageHandle::open(StorageOptions::in_data_dir(&app.data_dir)) => res?,
-+        res = StorageHandle::open_with_lock_cancellation(
-+            StorageOptions::in_data_dir(&app.data_dir), cancel.clone()
-+        ) => res?,
-     };
-     let result: Result<SecretStore, CliError> = async {
-         let data_dir_secrets = app.data_dir.clone();
-```
-
-**File**: `crates/tdl-storage/src/fs_sec.rs` (modified, +1/-1)
-```diff
-@@ -770,7 +770,7 @@ mod tests {
-         ));
-         let bad_db = PathBuf::from(format!("{}/", missing_parent.join("app.sqlite").display()));
-         assert!(matches!(
--            crate::migrations::open_writer_connection(&bad_db, 0),
-+            crate::migrations::open_writer_connection(&bad_db, 0, None),
-             Err(StorageError::UnsafePath(_))
-         ));
-         assert!(
-```
-
-**File**: `crates/tdl-storage/src/handle/mod.rs` (modified, +19/-2)
-```diff
-@@ -10,6 +10,7 @@ use std::sync::{Arc, RwLock};
- 
- use tdl_core::{Namespace, TransferId};
- use tokio::sync::{Semaphore, mpsc, oneshot};
-+use tokio_util::sync::CancellationToken;
- 
- use crate::error::StorageError;
- use crate::migrations::{open_writer_connection, verify_integrity};
-@@ -73,6 +74,22 @@ impl StorageHandle {
-     /// Opens (or creates) the SQLite WAL database using `options`, runs quick integrity check and
-     /// schema migrations, enforces `0o700`/`0o600` permissions, and starts the single-writer actor.
-     pub async fn open(options: StorageOptions) -> Result<Self, StorageError> {
-+        Self::open_inner(options, None).await
-+    }
-+
-+    /// Open storage with interruptible SQLite lock waits for the lifetime of
-+    /// this handle and its clones. Cancellation only stops retries on contention.
-+    pub async fn open_with_lock_cancellation(
-+        options: StorageOptions,
-+        cancel: CancellationToken,
-+    ) -> Result<Self, StorageError> {
-+        Self::open_inner(options, Some(cancel)).await
-+    }
-+
-+    async fn open_inner(
-+        options: StorageOptions,
-+        cancel: Option<CancellationToken>,
-+    ) -> Result<Self, StorageError> {
-         let writer_queue_capacity = options.writer_queue_capacity.max(16);
-         if writer_queue_capacity > Semaphore::MAX_PERMITS {
-             return Err(tdl_core::CoreError::InvalidConfig(format!(
-@@ -87,8 +104,8 @@ impl StorageHandle {
-         let read_pool_size = options.read_pool_size;
- 
-         let (writer_conn, read_pool) = tokio::task::spawn_blocking(move || {
--            let writer = open_writer_connection(&db_path_open, now_ms)?;
--            let pool = WalReadPool::new(db_path_open, read_pool_size)?;
-+            let writer = open_writer_connection(&db_path_open, now_ms, cancel.as_ref())?;
-+            let pool = WalReadPool::new(db_path_open, read_pool_size, cancel)?;
-             Ok::<_, StorageError>((writer, pool))
-         })
-         .await
-```
-
-**File**: `crates/tdl-storage/src/migrations.rs` (modified, +46/-10)
-```diff
-@@ -1,7 +1,8 @@
- use std::path::Path;
--use std::time::Duration;
-+use std::time::{Duration, Instant};
- 
- use rusqlite::{Connection, ErrorCode, OpenFlags, params};
-+use tokio_util::sync::CancellationToken;
- 
- use crate::error::StorageError;
- use crate::fs_sec::{
-@@ -86,6 +87,7 @@ fn busy_backoff(attempt: u32) -> Duration {
- pub(crate) fn open_writer_connection(
-     db_path: &Path,
-     now_ms: i64,
-+    cancel: Option<&CancellationToken>,
- ) -> Result<Connection, StorageError> {
-     validate_file_target_path(db_path)?;
-     ensure_secure_dir(crate::fs_sec::parent_dir_or_dot(db_path)?)?;
-@@ -95,7 +97,7 @@ pub(crate) fn open_writer_connection(
-         | OpenFlags::SQLITE_OPEN_CREATE
-         | OpenFlags::SQLITE_OPEN_NO_MUTEX;
- 
--    open_with_busy_retry(db_path, flags, |conn| {
-+    open_with_busy_retry(db_path, flags, cancel, |conn| {
-         configure_writer_pragmas(conn)?;
-         verify_quick_check(conn)?;
-         run_migrations(conn, now_ms)?;
-@@ -104,16 +106,46 @@ pub(crate) fn open_writer_connection(
-     })
+@@ -664,571 +664,6 @@ async fn offline_closed_endpoint_degrades_gracefully_across_all_views() {
+     let _ = worker.join_handle.await;
  }
  
-+/// Keep the normal five-second busy budget. Dropping the async caller does
-+/// not stop a blocking SQLite thread, so check for shutdown between retries.
-+fn configure_busy_wait(
-+    conn: &mut Connection,
-+    cancel: Option<&CancellationToken>,
-+) -> Result<(), StorageError> {
-+    const BUDGET: Duration = Duration::from_secs(5);
-+    let Some(cancel) = cancel.cloned() else {
-+        return Ok(conn.busy_timeout(BUDGET)?);
+-#[tokio::test]
+-async fn logout_confirmation_cannot_revoke_a_replaced_inactive_session() {
+-    use crossterm::event::{KeyCode, KeyEvent, KeyModifiers};
+-
+-    let cluster = MockTelegramCluster::start().await;
+-    let (tmp, engine, backend, storage) = setup_test_engine_with_backend(Some(&cluster)).await;
+-    let ns = Namespace::new("work").expect("namespace");
+-    let profile = tdl_core::AppProfile::builtin();
+-    storage
+-        .save_session_split_with_proxy(
+-            engine.secrets(),
+-            &ns,
+-            &profile,
+-            (Some(9001), None),
+-            &cluster.build_client_session().export_snapshot(),
+-            100,
+-        )
+-        .await
+-        .expect("original account");
+-    let cfg = TuiConfig {
+-        initial_view: TuiView::Accounts,
+-        ..Default::default()
+-    };
+-    let cancel = CancelToken::new();
+-    let mut worker = spawn_worker_with_backend(
+-        Arc::clone(&engine),
+-        Some(backend),
+-        None,
+-        storage.clone(),
+-        cfg.clone(),
+-        cancel.clone(),
+-    );
+-    let mut app = TuiApp::new(cfg, TuiTheme::from_mode(TuiColorMode::Mono));
+-    tokio::time::timeout(Duration::from_secs(5), async {
+-        while !app.accounts.entries.iter().any(|a| a.user_id == Some(9001)) {
+-            app.apply_worker_update(worker.update_rx.recv().await.expect("accounts"));
+-        }
+-    })
+-    .await
+-    .expect("load accounts");
+-    app.accounts.selected = app
+-        .accounts
+-        .entries
+-        .iter()
+-        .position(|a| a.namespace == ns)
+-        .expect("work");
+-    let key = |ch| KeyEvent::new(KeyCode::Char(ch), KeyModifiers::NONE);
+-    assert!(app.handle_key(key('L')).is_none());
+-    assert!(
+-        matches!(&app.auth.modal, Some(tdl_tui::AuthModal::ConfirmLogout {namespace, ..}) if namespace == &ns)
+-    );
+-
+-    let other = StorageHandle::open_in_dir(&tmp.path().join("state"))
+-        .await
+-        .expect("second process");
+-    other
+-        .save_session_split_with_proxy(
+-            engine.secrets(),
+-            &ns,
+-            &profile,
+-            (Some(9002), None),
+-            &cluster.build_client_session().export_snapshot(),
+-            101,
+-        )
+-        .await
+-        .expect("replace inactive account");
+-    let revision = other
+-        .session_revision(&ns)
+-        .await
+-        .expect("replacement revision");
+-    cluster.clear_audit_log().await;
+-    worker
+-        .cmd_tx
+-        .send(app.handle_key(key('y')).expect("confirmation"))
+-        .await
+-        .expect("logout");
+-    tokio::time::timeout(Duration::from_secs(5), async {
+-        loop {
+-            match worker.update_rx.recv().await.expect("logout result") {
+-                WorkerUpdate::LoggedOut(_) => panic!("logged out the replacement"),
+-                WorkerUpdate::StatusBanner {
+-                    is_error: true,
+-                    message,
+-                    ..
+-                } => {
+-                    assert!(message.contains("changed"), "{message}");
+-                    break;
+-                }
+-                _ => {}
+-            }
+-        }
+-    })
+-    .await
+-    .expect("reject stale confirmation");
+-    assert_eq!(
+-        other.session_revision(&ns).await.expect("revision"),
+-        revision
+-    );
+-    assert_eq!(
+-        engine
+-            .secrets()
+-            .load_account(&ns)
+-            .expect("credentials")
+-            .user_id,
+-        Some(9002)
+-    );
+-    assert!(
+-        cluster
+-            .audit_log()
+-            .await
+-            .iter()
+-            .all(|e| e.rpc_name != "auth.logOut")
+-    );
+-    // A fresh confirmation of the newly displayed session still works.
+-    tokio::time::timeout(Duration::from_secs(5), async {
+-        while !app.accounts.entries.iter().any(|a| a.user_id == Some(9002)) {
+-            app.apply_worker_update(worker.update_rx.recv().await.expect("refresh accounts"));
+-        }
+-        app.accounts.selected = app
+-            .accounts
+-            .entries
+-            .iter()
+-            .position(|a| a.namespace == ns)
+-            .expect("work");
+-        assert!(app.handle_key(key('L')).is_none());
+-        worker
+-            .cmd_tx
+-            .send(app.handle_key(key('y')).expect("confirm again"))
+-            .await
+-            .expect("logout");
+-        loop {
+-            if let WorkerUpdate::LoggedOut(summary) = worker.update_rx.recv().await.expect("result")
+-            {
+-                assert_eq!(summary.namespace, ns);
+-                assert!(summary.remote_logged_out && summary.local_purged);
+-                break;
+-            }
+-        }
+-    })
+-    .await
+-    .expect("logout after refresh");
+-    assert!(engine.secrets().load_account(&ns).is_err());
+-    cancel.cancel();
+-    worker.join_handle.await.expect("worker exit");
+-    ot
+```
+
+**File**: `crates/tdl-tui/tests/integration/engine_tui_tests/accounts.rs` (added, +566/-0)
+```diff
+@@ -0,0 +1,566 @@
++use super::*;
++
++#[tokio::test]
++async fn logout_confirmation_cannot_revoke_a_replaced_inactive_session() {
++    use crossterm::event::{KeyCode, KeyEvent, KeyModifiers};
++
++    let cluster = MockTelegramCluster::start().await;
++    let (tmp, engine, backend, storage) = setup_test_engine_with_backend(Some(&cluster)).await;
++    let ns = Namespace::new("work").expect("namespace");
++    let profile = tdl_core::AppProfile::builtin();
++    storage
++        .save_session_split_with_proxy(
++            engine.secrets(),
++            &ns,
++            &profile,
++            (Some(9001), None),
++            &cluster.build_client_session().export_snapshot(),
++            100,
++        )
++        .await
++        .expect("original account");
++    let cfg = TuiConfig {
++        initial_view: TuiView::Accounts,
++        ..Default::default()
 +    };
-+    let mut start = Instant::now();
-+    conn.busy_handler(Some(move |count: i32| {
-+        if count == 0 {
-+            start = Instant::now();
++    let cancel = CancelToken::new();
++    let mut worker = spawn_worker_with_backend(
++        Arc::clone(&engine),
++        Some(backend),
++        None,
++        storage.clone(),
++        cfg.clone(),
++        cancel.clone(),
++    );
++    let mut app = TuiApp::new(cfg, TuiTheme::from_mode(TuiColorMode::Mono));
++    tokio::time::timeout(Duration::from_secs(5), async {
++        while !app.accounts.entries.iter().any(|a| a.user_id == Some(9001)) {
++            app.apply_worker_update(worker.update_rx.recv().await.expect("accounts"));
 +        }
-+        let remaining = BUDGET.saturating_sub(start.elapsed());
-+        if remaining.is_zero() || cancel.is_cancelled() {
-+            return false;
++    })
++    .await
++    .expect("load accounts");
++    app.accounts.selected = app
++        .accounts
++        .entries
++        .iter()
++        .position(|a| a.namespace == ns)
++        .expect("work");
++    let key = |ch| KeyEvent::new(KeyCode::Char(ch), KeyModifiers::NONE);
++    assert!(app.handle_key(key('L')).is_none());
++    assert!(
++        matches!(&app.auth.modal, Some(tdl_tui::AuthModal::ConfirmLogout {namespace, ..}) if namespace == &ns)
++    );
++
++    let other = StorageHandle::open_in_dir(&tmp.path().join("state"))
++        .await
++        .expect("second process");
++    other
++        .save_session_split_with_proxy(
++            engine.secrets(),
++            &ns,
++            &profile,
++            (Some(9002), None),
++            &cluster.build_client_session().export_snapshot(),
++            101,
++        )
++        .await
++        .expect("replace inactive account");
++    let revision = other
++        .session_revision(&ns)
++        .await
++        .expect("replacement revision");
++    cluster.clear_audit_log().await;
++    worker
++        .cmd_tx
++        .send(app.handle_key(key('y')).expect("confirmation"))
++        .await
++        .expect("logout");
++    tokio::time::timeout(Duration::from_secs(5), async {
++        loop {
++            match worker.update_rx.recv().await.expect("logout result") {
++                WorkerUpdate::LoggedOut(_) => panic!("logged out the replacement"),
++                WorkerUpdate::StatusBanner {
++                    is_error: true,
++                    message,
++                    ..
++                } => {
++                    assert!(message.contains("changed"), "{message}");
++                    break;
++                }
++                _ => {}
++            }
 +        }
-+        let delay = Duration::from_millis(1 << count.clamp(0, 4));
-+        std::thread::sleep(remaining.min(delay));
-+        !cancel.is_cancelled()
-+    }))?;
-+    Ok(())
++    })
++    .await
++    .expect("reject stale confirmation");
++    assert_eq!(
++        other.session_revision(&ns).await.expect("revision"),
++        revision
++    );
++    assert_eq!(
++        engine
++            .secrets()
++            .load_account(&ns)
++            .expect("credentials")
++            .user_id,
++        Some(9002)
++    );
++    assert!(
++        cluster
++            .audit_log()
++            .await
++            .iter()
++            .all(|e| e.rpc_name != "auth.logOut")
++    );
++    // A fresh confirmation of the newly displayed session still works.
++    tokio::time::timeout(Duration::from_secs(5), async {
++        while !app.accounts.entries.iter().any(|a| a.user_id == Some(9002)) {
++            app.apply_worker_update(worker.update_rx.recv().await.expect("refresh accounts"));
++        }
++        app.accounts.selected = app
++            .accounts
++            .entries
++            .iter()
++            .position(|a| a.namespace == ns)
++            .expect("work");
++        assert!(app.handle_key(key('L')).is_none());
++        worker
++            .cmd_tx
++            .send(app.handle_key(key('y')).expect("confirm again"))
++            .await
++            .expect("logout");
++        loop {
++            if let WorkerUpdate::LoggedOut(summary) = worker.update_rx.recv().await.expect("result")
++            {
++                assert_eq!(summary.namespace, ns);
++                assert!(summary.remote_logged_out && summary.local_purged);
++                break;
++            }
++        }
++    })
++    .await
++    .expect("logout after refresh");
++    assert!(engine.secrets().load_account(&ns).is_err());
++    cancel.cancel();
++    worker.join_handle.await.expect("worker exit");
++    other.shutdown().await.expect("second process exit");
 +}
 +
- /// Opens a connection with `flags`, retrying both the open and `init` while SQLite
- /// reports busy/locked (WAL checkpoint or schema contention) with jittered backoff.
- fn open_with_busy_retry(
-     db_path: &Path,
-     flags: OpenFlags,
-+    cancel: Option<&CancellationToken>,
-     init: impl Fn(&mut Connection) -> Result<(), StorageError>,
- ) -> Result<Connection, StorageError> {
-     const MAX_ATTEMPTS: u32 = 40;
-     let mut attempt = 0u32;
-     loop {
-+        if attempt > 0 && cancel.is_some_and(CancellationToken::is_cancelled) {
-+            return Err(StorageError::Io("database lock wait canceled".into()));
-+        }
-         let mut conn = match Connection::open_with_flags(db_path, flags) {
-             Ok(c) => c,
-             Err(e) if is_rusqlite_busy(&e) && attempt < MAX_ATTEMPTS => {
-@@ -124,6 +156,7 @@ fn open_with_busy_retry(
-             Err(e) => return Err(e.into()),
-         };
- 
-+        configure_busy_wait(&mut conn, cancel)?;
-         match init(&mut conn) {
-             Ok(()) => return Ok(conn),
-             Err(e) if is_storage_busy(&e) && attempt < MAX_ATTEMPTS => {
-@@ -137,18 +170,22 @@ fn open_with_busy_retry(
- }
- 
- /// Opens a read-only WAL SQLite connection (`SQLITE_OPEN_READ_ONLY | SQLITE_OPEN_NO_MUTEX`).
--pub(crate) fn open_reader_connection(db_path: &Path) -> Result<Connection, StorageError> {
-+pub(crate) fn open_reader_connection(
-+    db_path: &Path,
-+    cancel: Option<&CancellationToken>,
-+) -> Result<Connection, StorageError> {
-     validate_db_paths(db_path)?;
-     let flags = OpenFlags::SQLITE_OPEN_READ_ONLY | OpenFlags::SQLITE_OPEN_NO_MUTEX;
- 
--    open_with_busy_retry(db_path, flags, |conn| configure_reader_pragmas(conn))
-+    open_with_busy_retry(db_path, flags, cancel, |conn| {
-+        configure_reader_pragmas(conn)
-+    })
- }
- 
--/// Applies required WAL, foreign-key, synchronous, and busy-timeout PRAGMAs to a writer connection.
-+/// Applies required WAL, foreign-key and synchronous PRAGMAs to a writer connection.
- fn configure_writer_pragmas(conn: &Connection) -> Result<(), StorageError> {
-     conn.execute_batch(
--        "PRAGMA busy_timeout = 5000;
--         PRAGMA journal_mode = WAL;
-+        "PRAGMA journal_mode = WAL;
-          PRAGMA synchronous = NORMAL;
-          PRAGMA foreign_keys = ON;
-          PRAGMA wal_autocheckpoint = 1000;
-@@ -163,11 +200,10 @@ fn configure_writer_pragmas(conn: &Connection) -> Result<(), StorageError> {
-     Ok(())
- }
- 
--/// Applies required WAL, foreign-key, busy-timeout, and `query_only = ON` PRAGMAs to a reader connection.
-+/// Applies required WAL, foreign-key and `query_only = ON` PRAGMAs to a reader connection.
- fn configure_reader_pragmas(conn: &Connection) -> Result<(), StorageError> {
-     conn.execute_batch(
--        "PRAGMA busy_timeout = 5000;
--         PRAGMA synchronous = NORMAL;
-+        "PRAGMA synchronous = NORMAL;
-          PRAGMA foreign_keys = ON;
-          PRAGMA query_only = ON;",
-     )?;
-```
-
-**File**: `crates/tdl-storage/src/pool.rs` (modified, +30/-7)
-```diff
-@@ -3,6 +3,7 @@ use std::sync::{Arc, Mutex};
- 
- use rusqlite::Connection;
- use tokio::sync::{Notify, Semaphore};
-+use tokio_util::sync::CancellationToken;
- 
- use crate::error::StorageError;
- use crate::migrations::open_reader_connection;
-@@ -36,6 +37,7 @@ impl Drop for ActiveReaderGuard<'_> {
- #[derive(Debug)]
- pub(crate) struct WalReadPool {
-     db_path: PathBuf,
-+    lock_cancel: Option<CancellationToken>,
-     max_conns: usize,
-     /// Bounds concurrent async `query()` tasks before `spawn_blocking`. Never acquired by
-     /// `query_blocking()` so synchronous blocking-thread callers cannot AB-BA deadlock with
-@@ -46,13 +48,18 @@ pub(crate) struct WalReadPool {
- }
- 
- impl WalReadPool {
--    pub(crate) fn new(db_path: PathBuf, size: usize) -> Result<Self, StorageError> {
-+    pub(crate) fn new(
-+        db_path: PathBuf,
-+        size: usize,
-+        lock_cancel: Option<CancellationToken>,
-+    ) -> Result<Self, StorageError> {
-         let max_conns = size.clamp(1, 16);
-         let mut conns = Vec::with_capacity(max_conns);
-         // Eagerly open one reader connection to validate WAL reader PRAGMAs upfront.
--        conns.push(open_reader_connection(&db_path)?);
-+        conns.push(open_reader_connection(&db_path, lock_cancel.as_ref())?);
-         Ok(Self {
-             db_path,
-+            lock_cancel,
-             max_conns,
-             query_semaphore: Arc::new(Semaphore::new(max_conns)),
-             state: Arc::new(Mutex::new(PoolState {
-@@ -66,6 +73,7 @@ impl WalReadPool {
- 
-     fn run_reader_sync<F, T>(
-         db_path: &Path,
-+        lock_cancel: Option<&CancellationToken>,
-         state: &Mutex<PoolState>,
-         drained: &Notify,
-         max_conns: usize,
-@@ -85,7 +93,7 @@ impl WalReadPool {
-         let _active = ActiveReaderGuard { state, drained };
-         let conn = match conn_opt {
-             Some(c) => c,
--            None => open_reader_connection(db_path)?,
-+            None => open_reader_connection(db_path, lock_cancel)?,
-         };
- 
-         let res = f(&conn);
-@@ -124,13 +132,21 @@ impl WalReadPool {
-             .await
-             .map_err(|_| StorageError::ActorClosed)?;
-         let db_path = self.db_path.clone();
-+        let lock_cancel = self.lock_cancel.clone();
-         let state = Arc::clone(&self.state);
-         let drained = Arc::clone(&self.drained);
-         let max_conns = self.max_conns;
- 
-         tokio::task::spawn_blocking(move || {
-             let _permit = permit;
--            Self::run_reader_sync(&db_path, &state, &drained, max_conns, f)
-+            Self::run_reader_sync(
-+                &db_path,
-+                lock_cancel.as_ref(),
-+                &state,
-+                &drained,
-+                max_conns,
-+                f,
-+            )
-         })
-         .await
-         .map_err(|e| StorageError::Sqlite(format!("read task panicked: {e}")))?
-@@ -142,7 +158,14 @@ impl WalReadPool {
-     where
-         F: FnOnce(&Connection) -> Result<T, StorageError>,
-     {
--        Self::run_reader_sync(&self.db_path, &self.state, &self.drained, self.max_conns, f)
-+        Self::run_reader_sync(
-+            &self.db_path,
-+            self.lock_cancel.as_ref(),
-+            &self.state,
-+            &self.drained,
-+            self.max_conns,
-+            f,
-+        )
-     }
- 
-     /// Drains all in-flight queries and synchronously closes every pooled reader connection so no
-@@ -181,8 +204,8 @@ mod tests {
-     async fn reader_pool_rolls_back_dangling_transaction_before_reuse() {
-         let tmp = tempfile::tempdir().expect("tempdir");
-         let db_path = tmp.path().join("tdln.sqlite");
--        let writer = open_writer_connection(&db_path, 100).expect("open writer");
--        let pool = WalReadPool::new(db_path, 1).expect("open pool");
-+        let writer = open_writer_connection(&db_path, 100, None).expect("open writer");
-+        let pool = WalReadPool::new(db_path, 1, None).expect("open pool");
- 
-         pool.query(|conn| {
-             conn.execute_batch("BEGIN DEFERRED; SELECT COUNT(*) FROM namespaces;")?;
-```
-
-**File**: `crates/tdl-storage/src/writer/actor.rs` (modified, +7/-4)
-```diff
-@@ -489,11 +489,13 @@ mod tests {
-     fn checkpoint_truncate_skips_success_metrics_when_busy() {
-         let tmp = tempfile::tempdir().expect("tempdir");
-         let db_path = tmp.path().join("tdln.sqlite");
--        let writer = crate::migrations::open_writer_connection(&db_path, 100).expect("open writer");
-+        let writer =
-+            crate::migrations::open_writer_connection(&db_path, 100, None).expect("open writer");
-         writer
-             .execute_batch("CREATE TABLE sample(value INTEGER); INSERT INTO sample VALUES (1);")
-             .expect("seed");
--        let reader = crate::migrations::open_reader_connection(&db_path).expect("open reader");
-+        let reader =
-+            crate::migrations::open_reader_connection(&db_path, None).expect("open reader");
-         reader
-             .execute_batch("BEGIN; SELECT * FROM sample;")
-             .expect("pin read snapshot");
-@@ -521,14 +523,15 @@ mod tests {
-     async fn writer_actor_stages_overlay_progress_over_corrupt_sqlite_bitmap() {
-         let tmp = tempfile::tempdir().expect("tempdir");
-         let db_path = tmp.path().join("tdln.sqlite");
--        let conn = crate::migrations::open_writer_connection(&db_path, 100).expect("open");
-+        let conn = crate::migrations::open_writer_connection(&db_path, 100, None).expect("open");
-         let task = TransferTask::new(Namespace::default(), TransferKind::Download, 8192, 100);
-         let overlay: OverlayMap = Arc::new(RwLock::new(HashMap::new()));
-         let flush_seq = Arc::new(AtomicU64::new(0));
-         let metrics = Arc::new(AtomicMetrics::default());
-         upsert_task_tx(&mut { conn }, &task, None, &overlay, &flush_seq).expect("seed task");
- 
--        let writer_conn = crate::migrations::open_writer_connection(&db_path, 101).expect("reopen");
-+        let writer_conn =
-+            crate::migrations::open_writer_connection(&db_path, 101, None).expect("reopen");
-         writer_conn
-             .execute(
-                 "UPDATE chunk_bitmaps SET compact_ranges = X'FF' WHERE task_id = ?1;",
-```
-
-**File**: `crates/tdl-storage/tests/integration/writer_regression_tests.rs` (modified, +60/-0)
-```diff
-@@ -5,6 +5,66 @@ use tdl_core::{Namespace, TransferKind, TransferTask};
- use tdl_storage::{SecretBackendMode, SecretStore, StorageHandle, StorageOptions};
- use tempfile::tempdir;
- 
 +#[tokio::test]
-+async fn canceling_sqlite_lock_waits_preserves_committed_state_and_uncontended_writes() {
-+    let tmp = tempdir().expect("tempdir");
-+    let cancel = tokio_util::sync::CancellationToken::new();
-+    let storage = StorageHandle::open_with_lock_cancellation(
-+        StorageOptions::in_data_dir(tmp.path()),
++async fn external_session_repla
+```
+
+**File**: `crates/tdl-tui/tests/integration/engine_tui_tests/resume.rs` (added, +486/-0)
+```diff
+@@ -0,0 +1,486 @@
++use super::*;
++
++#[tokio::test]
++async fn worker_rejects_upload_and_forward_resume_without_mutating_task() {
++    let (_tmp, engine, storage) = setup_test_engine(None).await;
++    let cancel = CancelToken::new();
++    let mut worker = spawn_worker(
++        Arc::clone(&engine),
++        storage.clone(),
++        TuiConfig::default(),
 +        cancel.clone(),
-+    )
-+    .await
-+    .expect("open");
-+    storage
-+        .save_app_metadata("test", "1", 1)
-+        .await
-+        .expect("first write");
-+    let writer = rusqlite::Connection::open(storage.db_path()).expect("other writer");
-+    writer.execute_batch("BEGIN IMMEDIATE").expect("lock");
-+    let mut write = Box::pin(storage.save_app_metadata("test", "2", 2));
-+    assert!(
-+        tokio::time::timeout(Duration::from_millis(60), &mut write)
++    );
++
++    for kind in [TransferKind::Upload, TransferKind::Forward] {
++        let mut task = TransferTask::new(Namespace::default(), kind, 100, 1_700_000_010);
++        task.state = TransferState::Paused;
++        task.destination = Some(PathBuf::from("source.bin"));
++        storage.upsert_task(&task).await.expect("upsert task");
++        worker
++            .cmd_tx
++            .send(UiCommand::ResumeTask(task.id))
 +            .await
-+            .is_err()
-+    );
++            .expect("send resume");
++
++        let deadline = tokio::time::Instant::now() + Duration::from_secs(4);
++        let mut saw_rejection = false;
++        while !saw_rejection && tokio::time::Instant::now() < deadline {
++            if let Ok(Some(WorkerUpdate::StatusBanner {
++                is_error, message, ..
++            })) = tokio::time::timeout(Duration::from_millis(200), worker.update_rx.recv()).await
++            {
++                saw_rejection = is_error && message.contains("isn't supported");
++            }
++        }
++        assert!(
++            saw_rejection,
++            "missing unsupported-resume banner for {kind:?}"
++        );
++        let after = storage.get_task(task.id).await.expect("get").expect("task");
++        assert_eq!(after.state, TransferState::Paused);
++    }
++
 +    cancel.cancel();
-+    let err = tokio::time::timeout(Duration::from_secs(2), write)
-+        .await
-+        .expect("lock wait did not stop")
-+        .expect_err("busy");
-+    assert!(
-+        matches!(err, tdl_storage::StorageError::Sqlite(_)),
-+        "{err:?}"
++    let _ = worker.join_handle.await;
++}
++
++#[tokio::test]
++async fn worker_resume_serializes_with_pause_cancel_and_duplicate_resume() {
++    let cluster = MockTelegramCluster::start().await;
++    let payload = vec![0x3d; 64 * 1024];
++    let loc = cluster.seed_file(9101, payload.clone()).await;
++    let (tmp, engine, backend, storage) = setup_test_engine_with_backend(Some(&cluster)).await;
++    let cancel = CancelToken::new();
++    let mut worker = spawn_worker(
++        Arc::clone(&engine),
++        storage.clone(),
++        TuiConfig {
++            download_dir: tmp.path().to_path_buf(),
++            ..TuiConfig::default()
++        },
++        cancel.clone(),
 +    );
-+    writer.execute_batch("ROLLBACK").expect("unlock");
-+    drop(writer);
++
++    let seed_paused = |name: &str| {
++        let mut task = TransferTask::new(
++            Namespace::default(),
++            TransferKind::Download,
++            payload.len() as u64,
++            1_700_000_020,
++        );
++        let paths = tdl_engine::resolve_download_paths(
++            tmp.path(),
++            std::path::Path::new(name),
++            task.id,
++            false,
++        )
++        .expect("download paths");
++        let dest = paths.final_path.as_path().to_owned();
++        let part = paths.part_path.as_path().to_owned();
++        std::fs::write(&part, b"partial").expect("write .part");
++        task.state = TransferState::Paused;
++        task.destination = Some(dest.clone());
++        task.staging_path = Some(part.clone());
++        task.media = Some(MediaDescriptor {
++            file_name: Some(name.to_string()),
++            mime_type: Some("application/octet-stream".into()),
++            size: Some(payload.len() as u64),
++            location: loc.clone(),
++            origin: OriginRef::Message {
++                peer: PeerRefData {
++                    kind: PeerIdKind::Channel,
++                    id: 1,
++                    access_hash: Some(1),
++                },
++                message_id: 1,
++            },
++        });
++        (task, dest, part)
++    };
++
++    // 0) Resume of a paused download whose destination is occupied must surface the conflict
++    //    and leave the task Paused with its .part untouched (never stuck Queued).
++    let (blocked, dest, part) = seed_paused("occupied.bin");
++    storage.upsert_task(&blocked).await.expect("seed");
++    std::fs::write(&dest, b"existing").expect("occupy");
++    worker
++        .cmd_tx
++        .send(UiCommand::ResumeTask(blocked.id))
++        .await
++        .expect("resume");
++    tokio::time::timeout(Duration::from_secs(4), async {
++        while let Some(msg) = worker.update_rx.recv().await {
++            if matches!(msg, WorkerUpdate::StatusBanner {
++                is_error: true,
++                ref message,
++                ..
++            } if message.contains("already exists"))
++            {
++                return;
++            }
++        }
++        panic!("updates closed");
++    })
++    .await
++    .expect("error banner");
 +    assert_eq!(
 +        storage
-+            .get_app_metadata("test")
++            .get_task(blocked.id)
 +            .await
-+            .expect("read")
-+            .as_deref(),
-+        Some("1")
++            .expect("get")
++            .expect("task")
++            .state,
++        TransferState::Paused
 +    );
-+    storage
-+        .save_app_metadata("test", "3", 3)
-+        .await
-+        .expect("uncontended write");
-+    storage.shutdown().await.expect("shutdown");
-+    let reopened = StorageHandle::open(StorageOptions::in_data_dir(tmp.path()))
-+        .await
-+        .expect("reopen");
-+    assert_eq!(
-+        reopened
-+            .get_app_metadata("test")
-+            .await
-+            .expect("last write")
-+            .as_deref(),
-+        Some("3")
-+    );
-+    reopened.shutdown().await.expect("shutdown");
-+}
++    assert_eq!(std::fs::read(dest).expect("file"), b"existing");
++    assert!(part.exists());
 +
- #[tokio::test]
- async fn oversized_writer_queue_is_rejected_before_opening_sqlite() {
-     let tmp = tempdir().expect("tempdir");
++    // 1) Duplicate ResumeTask back-to-back must complete cleanly with zero e
 ```
 
 ---
 
-### Incident Patch 2: `b21dc33c` (2026-12-13)
-**Commit Message**: fix(upload): share delivery receipts and locks for General posts
+### Incident Patch 2: `31080307` (2026-12-16)
+**Commit Message**: fix(npm): clean up failed staging and publish the launcher last
 
-**File**: `CHANGELOG.md` (modified, +1/-0)
+**File**: `.github/workflows/npm-publish.yml` (modified, +7/-10)
 ```diff
-@@ -16,6 +16,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
- 
- ### Fixed
- 
-+- Share upload locks and receipts between General and the default destination, including receipts saved with an explicit topic ID of 1.
- - Clamp arbitrarily large byte-range endpoints and suffixes to the file and retain valid ranges alongside out-of-bounds positions.
- - Filter the focused media pane by filename or message ID without changing the selected chat, and download the visible row.
- - Send uploads and cloned posts to the forum topic root without duplicating the reply ID. Route General posts as ordinary group messages.
+@@ -40,6 +40,11 @@ jobs:
+   publish:
+     name: Publish npm packages (${{ inputs.tag }})
+     runs-on: ubuntu-24.04
++    env:
++      # Publish platform packages before the launcher that depends on them.
++      PUBLISH_PACKAGES: >-
++        tdl-next-darwin-arm64 tdl-next-darwin-x64 tdl-next-linux-x64-gnu
++        tdl-next-linux-arm64-gnu tdl-next-windows-x64 tdl-next
+     steps:
+       - name: Setup Node.js
+         uses: actions/setup-node@v7
+@@ -124,14 +129,7 @@ jobs:
+           DRY_RUN: ${{ inputs.dry_run }}
+         run: |
+           set -euo pipefail
+-          # Platform packages first so the launcher's optionalDependencies resolve on install.
+-          for pkg in \
+-            tdl-next-darwin-arm64 \
+-            tdl-next-darwin-x64 \
+-            tdl-next-linux-x64-gnu \
+-            tdl-next-linux-arm64-gnu \
+-            tdl-next-windows-x64 \
+-            tdl-next; do
++          for pkg in $PUBLISH_PACKAGES; do
+             if [[ "$(npm view "$pkg@$VERSION" version --prefer-online 2>/dev/null || true)" == "$VERSION" ]]; then
+               echo "$pkg@$VERSION is already published; skipping."
+               continue
+@@ -175,8 +173,7 @@ jobs:
+           # New versions can take several minutes to appear ("Your package is being
+           # processed"), so poll with one shared 10-minute budget for all packages.
+           deadline=$(( $(date +%s) + 600 ))
+-          for pkg in tdl-next-darwin-arm64 tdl-next-darwin-x64 tdl-next-linux-x64-gnu \
+-                     tdl-next-linux-arm64-gnu tdl-next-windows-x64 tdl-next; do
++          for pkg in $PUBLISH_PACKAGES; do
+             until [[ "$(npm view "$pkg@$VERSION" version 2>/dev/null || true)" == "$VERSION" ]]; do
+               if (( $(date +%s) >= deadline )); then
+                 echo "::error::$pkg@$VERSION not visible on the registry after 10 minutes"
 ```
 
-**File**: `crates/tdl-engine/src/services/up/mod.rs` (modified, +53/-16)
+**File**: `npm/tdl-next/bin/tdln.js` (modified, +4/-11)
 ```diff
-@@ -88,6 +88,21 @@ struct UploadIdemRecord {
+@@ -79,21 +79,14 @@ const child = spawn(binPath, process.argv.slice(2), {
+ // Terminal Ctrl+C is delivered to the foreground process group; ignore SIGINT in this
+ // launcher on a TTY so tdln finishes restoring raw mode, alternate screen, WAL, and takeout
+ // leases. When non-interactive (e.g. `kill -INT <wrapper_pid>`), forward SIGINT to child.
+-process.on("SIGINT", () => {
+-  if (!process.stdin.isTTY) {
+-    try {
+-      child.kill("SIGINT");
+-    } catch {
+-      // Child already exited.
+-    }
+-  }
+-});
+-for (const sig of ["SIGTERM", "SIGHUP"]) {
++for (const sig of ["SIGINT", "SIGTERM", "SIGHUP"]) {
+   process.on(sig, () => {
++    if (sig === "SIGINT" && process.stdin.isTTY) return;
++    if (child.exitCode !== null || child.signalCode !== null) return;
+     try {
+       child.kill(sig);
+     } catch {
+-      // Child already exited.
++      // The child exited while the signal was being delivered.
+     }
+   });
+ }
+```
+
+**File**: `scripts/stage-npm.py` (modified, +113/-170)
+```diff
+@@ -164,24 +164,23 @@ def extract_binary(
+ 
+ def stage_packages(version: str, artifacts_dir: Path, out_dir: Path) -> list[Path]:
+     ver = normalize_version(version)
+-    if out_dir.exists():
+-        raise ValueError(
+-            f"output directory already exists; choose a new --out-dir: {out_dir}"
+-        )
+-    out_dir.parent.mkdir(parents=True, exist_ok=True)
+-    tmp_stage = Path(
+-        tempfile.mkdtemp(prefix=f".{out_dir.name}.staging.", dir=out_dir.parent)
+-    )
+-    try:
+-        _populate_stage_dir(ver, artifacts_dir, tmp_stage)
+-        if out_dir.exists():
++
++    def require_new_output() -> None:
++        if out_dir.exists() or out_dir.is_symlink():
+             raise ValueError(
+                 f"output directory already exists; choose a new --out-dir: {out_dir}"
+             )
++
++    require_new_output()
++    out_dir.parent.mkdir(parents=True, exist_ok=True)
++    with tempfile.TemporaryDirectory(
++        prefix=f".{out_dir.name}.staging.", dir=out_dir.parent
++    ) as work:
++        tmp_stage = Path(work) / "packages"
++        tmp_stage.mkdir(mode=0o700)
++        _populate_stage_dir(ver, artifacts_dir, tmp_stage)
++        require_new_output()
+         tmp_stage.rename(out_dir)
+-    except Exception:
+-        shutil.rmtree(tmp_stage, ignore_errors=True)
+-        raise
+     return [*(out_dir / spec.pkg_name for spec in PLATFORMS), out_dir / "tdl-next"]
+ 
+ 
+@@ -295,16 +294,22 @@ def check_platform_tables() -> None:
+ 
+     bootstrap = (REPO_ROOT / "scripts" / "npm-bootstrap.sh").read_text(encoding="utf-8")
+     listed = bootstrap.split("PACKAGES=(", 1)[1].split(")", 1)[0].split()
+-    expected_pkgs = {spec.pkg_name for spec in PLATFORMS} | {"tdl-next"}
+-    assert set(listed) == expected_pkgs, (
+-        f"npm-bootstrap.sh PACKAGES {sorted(listed)} != {sorted(expected_pkgs)}"
++    publish = (REPO_ROOT / ".github/workflows/npm-publish.yml").read_text(
++        encoding="utf-8"
++    )
++    published = (
++        publish.split("PUBLISH_PACKAGES: >-", 1)[1].split("steps:", 1)[0].split()
++    )
++    expected = [spec.pkg_name for spec in PLATFORMS]
++    assert listed == published == [*expected, "tdl-next"], (
++        f"npm package order differs: bootstrap={listed}, publish={published}, stage={expected}"
+     )
+ 
+     committed = json.loads(
+         (REPO_ROOT / "npm" / "tdl-next" / "package.json").read_text(encoding="utf-8")
+     )
+     optional = set(committed.get("optionalDependencies", {}))
+-    assert optional == expected_pkgs - {"tdl-next"}, (
++    assert optional == set(expected), (
+         f"package.json optionalDependencies {sorted(optional)}"
+     )
+ 
+@@ -335,27 +340,87 @@ def check_platform_tables() -> None:
+     )
+ 
+ 
++def _check_node_launcher(out_dir: Path, stub_sh: bytes) -> None:
++    if platform.system().lower() not in ("darwin", "linux") or not shutil.which("node"):
++        return
++
++    # Let require.resolve find the staged platform packages.
++    root = out_dir / "tdl-next"
++    modules = root / "node_modules"
++    modules.mkdir()
++    for spec in PLATFORMS:
++        shutil.copytree(out_dir / spec.pkg_name, modules / spec.pkg_name)
++    launcher = root / "bin" / "tdln.js"
++    env = os.environ.copy()
++    env.pop("TDLN_BINARY_PATH", None)
++
++    def launch(*args: str, **extra_env: str) -> subprocess.CompletedProcess[str]:
++        return subprocess.run(
++            ["node", launcher, *args],
++            cwd=out_dir.parent,
++            env={**env, **extra_env},
++            capture_output=True,
++            text=True,
++            timeout=10,
++            check=False,
++        )
++
++    version = launch("version", "--json")
++    version.check_returncode()
++    assert json.loads(version.stdout)["name"] == "tdln"
++    for marker, expected in (
++        ("", "node"),
++        ("npm", "npm"),
++        (" pnPM ", "pnpm"),
++        ("bun", "bun"),
++        ("yarn", "yarn"),
++        ("standalone", "node"),
++    ):
++        proc = launch("channel", TDLN_INSTALL_CHANNEL=marker)
++        proc.check_returncode()
++        assert proc.stdout.strip() == expected, (marker, proc)
++
++    proc = launch("-c", "kill -HUP $$", TDLN_BINARY_PATH="/bin/sh")
++    assert proc.returncode == 128 + signal.SIGHUP, proc
++
++    override = out_dir.parent / "local-tdln-override"
++    override.write_bytes(stub_sh.replace(b'"tdln"', b'"override"'))
++    override.chmod(0o755)
++    proc = launch(
++        "channel", TDLN_BINARY_PATH=str(override), TDLN_INSTALL_CHANNEL="source"
++    )
++    proc.check_returncode()
++    assert proc.stdout.strip() == "source"
++    proc = launch("version", "--json", TDLN_BINARY_PATH=override.name)
++    proc.check_returncode()
++    assert json.loads(proc.stdout)["name"] == "override"
++
++    proc = launch("version", TDLN_BINARY_PATH=str(out_dir.parent / "does-not-exist"))
++    assert (
++        proc.returncode != 0 and "does not point to an existing file" in proc.stderr
++    ), proc
++
++
+ def run_self_test() -> None:
++    from unittest import TestCase
++    from unittest.mock import p
+```
+
+---
+
+### Incident Patch 3: `910d94b5` (2026-12-16)
+**Commit Message**: fix(serve): share pending reads and propagate failures to waiters
+
+**File**: `Cargo.lock` (modified, +1/-0)
+```diff
+@@ -3526,6 +3526,7 @@ name = "tdl-serve"
+ version = "0.2.1"
+ dependencies = [
+  "bytes",
++ "hashlink",
+  "http",
+  "httpdate",
+  "hyper",
+```
+
+**File**: `Cargo.toml` (modified, +1/-0)
+```diff
+@@ -45,6 +45,7 @@ tdl-serve = { path = "crates/tdl-serve" }
+ tdl-tui = { path = "crates/tdl-tui" }
+ tdl-testkit = { path = "crates/tdl-testkit" }
+ bytes = "1"
++hashlink = "0.12"
+ lofty = { version = "0.26", default-features = false }
+ 
+ # Filesystem capability safety
+```
+
+**File**: `benches/rust_baseline/Cargo.lock` (modified, +1/-0)
+```diff
+@@ -3267,6 +3267,7 @@ name = "tdl-serve"
+ version = "0.2.1"
+ dependencies = [
+  "bytes",
++ "hashlink",
+  "http",
+  "httpdate",
+  "hyper",
+```
+
+**File**: `crates/tdl-serve/Cargo.toml` (modified, +1/-0)
+```diff
+@@ -18,6 +18,7 @@ tdl-protocol.workspace = true
+ tdl-storage.workspace = true
+ 
+ bytes.workspace = true
++hashlink.workspace = true
+ http.workspace = true
+ httpdate.workspace = true
+ hyper.workspace = true
+```
+
+**File**: `crates/tdl-serve/src/cache.rs` (modified, +90/-159)
+```diff
+@@ -2,6 +2,7 @@ use std::collections::HashMap;
+ use std::sync::{Arc, Mutex as StdMutex, PoisonError};
+ 
+ use bytes::Bytes;
++use hashlink::LinkedHashMap;
+ use tdl_engine::{EngineHandle, ServeMediaEntry, ServeMediaRangeReader};
+ use tdl_protocol::TakeoutSessionId;
+ use tokio::sync::watch;
+@@ -20,78 +21,38 @@ pub(crate) enum BlockFetchOutcome {
+ 
+ const MAX_CACHE_ENTRIES: usize = 4096;
+ 
+-#[derive(Debug)]
+-struct CacheEntry {
+-    data: Bytes,
+-    last_used: u64,
+-}
+-
+ #[derive(Debug, Default)]
+-struct CacheInner {
+-    map: HashMap<BlockKey, CacheEntry>,
++struct CacheState {
++    blocks: LinkedHashMap<BlockKey, Bytes>,
+     total_bytes: usize,
+     cap_bytes: usize,
+-    clock: u64,
++    in_flight: HashMap<BlockKey, InFlightReceiver>,
  }
  
- impl UploadIdemRecord {
-+    fn matching(
-+        receipts: [Option<String>; 2],
-+        batch: &[PreparedUploadItem],
-+    ) -> Result<Option<Self>, EngineError> {
-+        // A new attempt (including --restart) supersedes the old General
-+        // receipt for these bytes, even while the new send is pending.
-+        for raw in receipts.into_iter().flatten() {
-+            let record = Self::decode(&raw, batch)?;
-+            if record.matches_content(batch) {
-+                return Ok(Some(record));
-+            }
-+        }
-+        Ok(None)
-+    }
-+
-     fn decode(raw: &str, batch: &[PreparedUploadItem]) -> Result<Self, EngineError> {
-         let invalid = || {
-             EngineError::Storage(
-@@ -212,23 +227,26 @@ pub(crate) async fn submit_upload(
-         if cancel.is_cancelled() {
-             return Err(EngineError::Canceled);
+-impl CacheInner {
+-    fn new(cap_bytes: usize) -> Self {
+-        Self {
+-            map: HashMap::new(),
+-            total_bytes: 0,
+-            cap_bytes,
+-            clock: 0,
+-        }
+-    }
+-
++impl CacheState {
+     fn get(&mut self, key: BlockKey) -> Option<Bytes> {
+-        self.clock = self.clock.wrapping_add(1);
+-        let entry = self.map.get_mut(&key)?;
+-        entry.last_used = self.clock;
+-        Some(entry.data.clone())
++        self.blocks.to_back(&key).cloned()
+     }
+ 
+     fn insert(&mut self, key: BlockKey, data: Bytes) {
+-        if self.cap_bytes == 0 || data.is_empty() || data.len() > self.cap_bytes {
++        if data.is_empty() || data.len() > self.cap_bytes {
+             return;
          }
--        let idem_key =
--            compute_upload_idem_key(&opts.namespace, &target_peer, topic_id, raw_caption, &batch);
-+        // General is an ordinary group post. Use the same batch lock,
-+        // transfer IDs and receipt regardless of how it was selected.
-+        let key_for = |topic| {
-+            compute_upload_idem_key(&opts.namespace, &target_peer, topic, raw_caption, &batch)
-+        };
-+        let effective_topic = topic_id.filter(|&id| id > 1);
-+        let idem_key = key_for(effective_topic);
-         let _idem_lock = if preview.is_none() {
-             acquire_upload_idem_lock(engine, &idem_key, &cancel).await?
-         } else {
-             None
-         };
--        let prior = if opts.restart {
--            None
--        } else {
--            engine
--                .storage()
--                .get_app_metadata(&idem_key)
--                .await?
--                .map(|raw| UploadIdemRecord::decode(&raw, &batch))
--                .transpose()?
--        };
-+        let mut receipts = [None, None];
-+        if !opts.restart {
-+            receipts[0] = engine.storage().get_app_metadata(&idem_key).await?;
-+            if effective_topic.is_none() {
-+                // Older versions stored explicit --topic 1 under its own key.
-+                receipts[1] = engine.storage().get_app_metadata(&key_for(Some(1))).await?;
-+            }
-+        }
-         // Hash sources once per batch so idempotent skips, post-send removals, and wire
-         // payloads all bind the inspected bytes, not just metadata. Real runs also record
-         // per-part digests in the same pass; fresh previews stay hash-free.
-@@ -239,7 +257,8 @@ pub(crate) async fn submit_upload(
-             && batch
-                 .iter()
-                 .any(|item| pending.contains_key(&item.file.canon_path));
--        let mut batch = if preview.is_none() || prior.is_some() || has_pending {
-+        let mut batch = if preview.is_none() || receipts.iter().any(Option::is_some) || has_pending
-+        {
-             let cancel = cancel.clone();
-             tokio::task::spawn_blocking(move || {
-                 let mut batch = batch;
-@@ -277,9 +296,7 @@ pub(crate) async fn submit_upload(
-                 "a previous upload was delivered but source cleanup is pending. Resolve the cleanup error or use --restart to resend".into()
-             ));
+-        if let Some(old) = self.map.remove(&key) {
+-            self.total_bytes = self.total_bytes.saturating_sub(old.data.len());
++        if let Some(old) = self.blocks.remove(&key) {
++            self.total_bytes -= old.len();
          }
--        if let Some(rec) = prior
--            && rec.matches_content(&batch)
+-        while !self.map.is_empty()
+-            && (self.map.len() >= MAX_CACHE_ENTRIES
+-                || self.total_bytes.saturating_add(data.len()) > self.cap_bytes)
 -        {
-+        if let Some(rec) = UploadIdemRecord::matching(receipts, &batch)? {
-             if !rec.completed || super::verify_delivery(&rec.sent_message_ids, batch.len()).is_err()
-             {
-                 return Err(EngineError::InvalidResponse(
-@@ -739,6 +756,26 @@ async fn resolve_upload_task_id(
- mod tests {
+-            let oldest = self
+-                .map
+-                .iter()
+-                .min_by_key(|(_, entry)| entry.last_used)
+-                .map(|(&key, _)| key);
+-            let Some(oldest) = oldest else {
++        let remaining = self.cap_bytes - data.len();
++        while self.blocks.len() >= MAX_CACHE_ENTRIES || self.total_bytes > remaining {
++            let Some((_, evicted)) = self.blocks.pop_front() else {
+                 break;
+             };
+-            if let Some(evicted) = self.map.remove(&oldest) {
+-                self.total_bytes = self.total_bytes.saturating_sub(evicted.data.len());
+-            }
++            self.total_bytes -= evicted.len();
+         }
+-        self.clock = self.clock.wrapping_add(1);
+-        self.total_bytes = self.total_bytes.saturating_add(data.len());
+-        self.map.insert(
+-            key,
+-            CacheEntry {
+-                data,
+-                last_used: self.clock,
+-            },
+-        );
++        self.total_bytes += data.len();
++        self.blocks.insert(key, data);
+     }
+ }
+ 
+-#[derive(Debug)]
+-struct CacheState {
+-    lru: CacheInner,
+-    in_flight: HashMap<BlockKey, InFlightReceiver>,
+-}
+-
+ pub(crate) enum BlockFetchSlot {
+     Cached(Bytes),
+     Leader(InFlightLeaderGuard),
+@@ -118,7 +79,7 @@ impl InFlightLeaderGuard {
+         {
+             let mut st = self.state.lock().unwrap_or_else(|e| e.into_inner());
+             if let BlockFetchOutcome::Ready(data) = &outcome {
+-                st.lru.insert(self.key, data.clone());
++                st.insert(self.key, data.clone());
+             }
+             st.in_flight.remove(&self.key);
+             self.completed = true;
+@@ -147,22 +108,15 @@ impl ServerChunkCache {
+     pub(crate) fn new(cap_bytes: usize) -> Self {
+         Self {
+             state: Arc::new(StdMutex::new(CacheState {
+-                lru: CacheInner::new(cap_bytes),
+-                in_flight: HashMap::new(),
++                cap_bytes,
++                ..Default::default()
+             })),
+         }
+     }
+ 
+-    pub(crate) fn acquire_block_slot(
+-        &self,
+-        dialog_id: i64,
+-        message_id: i32,
+-        block_start: u64,
+-        expected_len: usize,
+-    ) -> BlockFetchSlot {
+-        let key = (dialog_id, message_id, block_start);
++    pub(crate) fn acquire_block_slot(&self, key: BlockKey, expected_len: usize) -> BlockFetchSlot {
+         let mut st = self.state.lock().unwrap_or_else(|e| e.into_inner());
+-        if let Some(cached) = st.lru.get(key)
++        if let Some(cached) = st.get(key)
+             && cached.len() == expected_len
+         {
+             return BlockFetchSlot::Cached(cached);
+@@ -179,36 +133,6 @@ impl ServerChunkCache {
+             completed: false,
+         })
+     }
+-
+-    /// Looks up a cached aligned block for `(dialog_id, message_id, block_start)`.
+-    #[cfg(test)]
+-    fn get(&self, dialog_id: i64, message_id: i32, block_start: u64) -> Option<Bytes> {
+-        self.state
+-            .lock()
+-            .unwrap_or_else(|e| e.into_inner())
+-            .lru
+-            .g
+```
+
+**File**: `crates/tdl-serve/src/config.rs` (modified, +63/-50)
+```diff
+@@ -156,20 +156,17 @@ impl ServeConfig {
+                 )));
+             }
+         }
+-        if self.limits.max_header_bytes < 512 {
+-            return Err(ServeError::InvalidConfig(
+-                "max_header_bytes must be >= 512".into(),
+-            ));
+-        }
+-        if self.limits.stream_chunk_bytes < 1024 {
+-            return Err(ServeError::InvalidConfig(
+-                "stream_chunk_bytes must be >= 1024".into(),
+-            ));
+-        }
+-        if self.limits.max_ranges_per_request == 0 {
+-            return Err(ServeError::InvalidConfig(
+-                "max_ranges_per_request must be >= 1".into(),
+-            ));
++        let limits = &self.limits;
++        for (name, value, min) in [
++            ("max_header_bytes", limits.max_header_bytes, 512),
++            ("stream_chunk_bytes", limits.stream_chunk_bytes, 1024),
++            ("max_ranges_per_request", limits.max_ranges_per_request, 1),
++        ] {
++            if value < min {
++                return Err(ServeError::InvalidConfig(format!(
++                    "{name} must be >= {min}"
++                )));
++            }
+         }
+         Ok(())
+     }
+@@ -180,45 +177,52 @@ mod tests {
      use super::*;
  
-+    #[test]
-+    fn general_receipt_fallback_respects_the_latest_attempt() {
-+        let complete = r#"{"completed":true,"sent_message_ids":[17]}"#;
-+        let pending = r#"{"completed":false,"sent_message_ids":[]}"#;
-+        for (current, old, completed) in [
-+            (None, complete, true),
-+            (None, pending, false),
-+            (Some(pending), complete, false),
-+            (Some(complete), pending, true),
-+            (Some(complete), "{", true),
-+        ] {
-+            let record =
-+                UploadIdemRecord::matching([current.map(String::from), Some(old.into())], &[])
-+                    .expect("valid receipt")
-+                    .expect("matching receipt");
-+            assert_eq!(record.completed, completed);
+     #[test]
+-    fn config_rejects_oversized_tokio_capacities() {
++    fn config_checks_the_limits_before_starting_the_server() {
+         let max = Semaphore::MAX_PERMITS;
+-        let mut cfg = ServeConfig::default();
+-        for (name, limits) in [
+-            (
+-                "max_concurrent_connections",
+-                ServeLimits {
+-                    max_concurrent_connections: max + 1,
+-                    ..ServeLimits::default()
+-                },
+-            ),
+-            (
+-                "max_in_flight_requests",
+-                ServeLimits {
+-                    max_in_flight_requests: max + 1,
+-                    ..ServeLimits::default()
+-                },
+-            ),
+-            (
+-                "stream_channel_chunks",
+-                ServeLimits {
+-                    stream_channel_chunks: max + 1,
+-                    ..ServeLimits::default()
+-                },
+-            ),
+-        ] {
+-            cfg.limits = limits;
+-            assert!(matches!(
+-                cfg.validate(),
+-                Err(ServeError::InvalidConfig(message)) if message.contains(name)
+-            ));
++        for value in [0, max + 1] {
++            assert_invalid("max_concurrent_connections", |cfg| {
++                cfg.limits.max_concurrent_connections = value
++            });
++            assert_invalid("max_in_flight_requests", |cfg| {
++                cfg.limits.max_in_flight_requests = value
++            });
++            assert_invalid("stream_channel_chunks", |cfg| {
++                cfg.limits.stream_channel_chunks = value
++            });
+         }
+-        cfg.limits = ServeLimits {
++        assert_invalid("max_ranges_per_request", |cfg| {
++            cfg.limits.max_ranges_per_request = 0
++        });
++        assert_invalid("stream_chunk_bytes", |cfg| {
++            cfg.limits.stream_chunk_bytes = 1023
++        });
++        assert_invalid("max_header_bytes", |cfg| cfg.limits.max_header_bytes = 511);
++
++        let limits = ServeLimits {
+             max_concurrent_connections: max,
+             max_in_flight_requests: max,
+             stream_channel_chunks: max,
+-            ..ServeLimits::default()
++            max_cache_bytes: 0,
++            max_header_bytes: 512,
++            stream_chunk_bytes: 1024,
++            max_ranges_per_request: 1,
+         };
+-        cfg.validate().expect("capacity at Tokio's limit is valid");
++        ServeConfig {
++            limits,
++            ..ServeConfig::default()
 +        }
-+        assert!(UploadIdemRecord::matching([None, Some("{".into())], &[]).is_err());
++        .validate()
++        .expect("boundary limits including disabled cache");
 +    }
 +
-     /// Receipts written before content fingerprints existed keep suppressing duplicate sends
-     /// but must never authorize `--rm` on bytes that were never hashed.
++    fn assert_invalid(name: &str, change: impl FnOnce(&mut ServeConfig)) {
++        let mut cfg = ServeConfig::default();
++        change(&mut cfg);
++        let err = cfg.validate().expect_err(name);
++        assert!(
++            matches!(&err, ServeError::InvalidConfig(msg) if msg.contains(name)),
++            "{name}: {err}"
++        );
+     }
+ 
      #[test]
-```
-
-**File**: `crates/tdl-engine/tests/integration/services_up.rs` (modified, +16/-7)
-```diff
-@@ -380,7 +380,7 @@ async fn up_concurrent_identical_submissions_send_once() {
-             username: Some("upchan2".into()),
-             broadcast: false,
-             megagroup: true,
--            forum: false,
-+            forum: true,
-             noforwards: false,
-             photo_id: None,
-         })
-@@ -389,20 +389,29 @@ async fn up_concurrent_identical_submissions_send_once() {
-     let (tmp, engine, backend) = setup_engine(&cluster, AppConfig::default()).await;
-     let path = tmp.path().join("concurrent.bin");
-     std::fs::write(&path, b"payload").expect("write");
--    let opts = || UploadOptions {
-+    let opts = |topic_id| UploadOptions {
-         paths: vec![path.clone()],
-         chat: Some("upchan2".into()),
-+        topic_id,
-         ..Default::default()
-     };
+@@ -240,8 +244,17 @@ mod tests {
  
--    let (first, second) = tokio::join!(
--        engine.submit_upload(opts(), engine.cancel_token()),
--        engine.submit_upload(opts(), engine.cancel_token())
-+    let (first, second, general) = tokio::join!(
-+        engine.submit_upload(opts(None), engine.cancel_token()),
-+        engine.submit_upload(opts(None), engine.cancel_token()),
-+        engine.submit_upload(opts(Some(1)), engine.cancel_token())
-     );
-     let first = first.expect("first upload");
-     let second = second.expect("second upload");
--    assert_eq!(first.uploaded.len() + second.uploaded.len(), 1);
--    assert_eq!(first.skipped_idempotent + second.skipped_idempotent, 1);
-+    let general = general.expect("explicit General upload");
-+    assert_eq!(
-+        first.uploaded.len() + second.uploaded.len() + general.uploaded.len(),
-+        1
-+    );
-+    assert_eq!(
-+        first.skipped_idempotent + second.skipped_idempotent + general.skipped_idempotent,
-+        2
-+    );
-     assert_eq!(cluster.sent_records().await.len(), 1);
-     let state = engine
-         .storage()
-```
-
-**File**: `docs/filtering-and-templates.md` (modified, +1/-1)
-```diff
-@@ -45,7 +45,7 @@ tdln up -p ./mixed_dir -c me --include jpg,jpeg,png --photo --group
- 
- ## Forum topics and HTML captions
- 
--For uploads and forwards, `--topic 1` selects General and sends an ordinary group post. Larger IDs select the corresponding forum topic. See the [Telegram forum rules](https://core.telegram.org/api/forum).
-+For uploads and forwards, `--topic 1` selects General and sends an ordinary group post. Uploads to General share a delivery receipt with uploads that omit `--topic`. Larger IDs select the corresponding forum topic. See the [Telegram forum rules](https://core.telegram.org/api/forum).
- 
- `tdln up` and `tdln fwd` accept literal peer identifiers (`me`/`self`, `@username`, numeric ID, or link), optional forum `--topic <ID>`, and Telegram HTML strings:
+     #[test]
+     fn config_timeouts_reject_zero_durations() {
+-        let mut cfg = ServeConfig::default();
+-        cfg.timeouts.header_read_timeout = Duration::ZERO;
+-        assert!(matches!(cfg.validate(), Err(ServeError::InvalidConfig(_))));
++        assert_invalid("header_read_timeout", |cfg| {
++            cfg.timeouts.header_read_timeout = Duration::ZERO
++        });
++        assert_invalid("chunk_fetch_timeout", |cfg| {
++            cfg.timeouts.chunk_fetch_timeout = Duration::ZERO
++        });
++        assert_invalid("idle_connection_timeout", |cfg| {
++            cfg.timeouts.idle_connection_timeout = Duration::ZERO
++        });
++        assert_invalid("shutdown_grace_timeout", |cfg| {
++            cfg.timeouts.shutdown_grace_timeout = Duration::ZERO
++        });
  
 ```
 
-**File**: `docs/zh/filtering-and-templates.md` (modified, +1/-1)
+**File**: `crates/tdl-serve/src/idle_io.rs` (modified, +29/-33)
 ```diff
-@@ -47,7 +47,7 @@ tdln up -p ./mixed_dir -c me --include jpg,jpeg,png --photo --group
- 
- ## 论坛话题与 HTML 说明文字
- 
--上传和转发时，`--topic 1` 表示 General 话题，按普通群消息发送。大于 1 的 ID 指向对应论坛话题。详见 [Telegram 论坛规则](https://core.telegram.org/api/forum)。
-+上传和转发时，`--topic 1` 表示 General 话题，按普通群消息发送。上传到 General 与省略 `--topic` 时共用同一份发送回执。大于 1 的 ID 指向对应论坛话题。详见 [Telegram 论坛规则](https://core.telegram.org/api/forum)。
- 
- `tdln up` 和 `tdln fwd` 接受原样的 peer 标识（`me`/`self`、`@username`、数字 ID 或链接）、可选的论坛 `--topic <ID>`，以及 Telegram HTML 字符串：
- 
-```
-
-**File**: `tests/e2e/tier2/test_f20_t2_upload.py` (modified, +26/-0)
-```diff
-@@ -68,6 +68,30 @@ def test_same_numbered_recipients_require_a_typed_target(
-         assert plan["dry_run_items"][0]["to_peer_kind"] == "channel"
- 
- 
-+@pytest.mark.parametrize("explicit_first", [True, False])
-+def test_general_topic_upload_shares_receipt_with_default(
-+    runner: TdlRunner, sandbox: Sandbox, explicit_first: bool
-+) -> None:
-+    source, _ = write_media_file(sandbox.workdir / "general.bin", 4096, seed=25)
-+    args = ["up", "-p", str(source), "-c", "testchannel", "--json"]
-+    explicit = [*args, "--topic", "1"]
-+    first, retry = (explicit, args) if explicit_first else (args, explicit)
-+    with MultiDcMockCluster() as cluster:
-+        cluster.state.channels[2001].forum = True
-+        env = bootstrap_authenticated_cluster(runner, cluster)
-+        runner.run(first, env=env, check=True)
-+        for extra in (["--dry-run"], []):
-+            result = runner.run([*retry, *extra], env=env, check=True).json()
-+            assert result["skipped_idempotent"] == 1
-+            assert len(cluster.state.sent_media) == 1
-+        runner.run([*args, "--topic", "12"], env=env, check=True)
-+        assert len(cluster.state.sent_media) == 2
-+        runner.run([*retry, "--restart"], env=env, check=True)
-+        assert len(cluster.state.sent_media) == 3
-+        runner.run([*first, "--rm"], env=env, check=True)
-+        assert not source.exists() and len(cluster.state.sent_media) == 3
-+
-+
- @pytest.mark.parametrize(
-     "receipt", ["truncated", "missing_fields", "missing_digests", "legacy"]
- )
-@@ -149,6 +173,8 @@ def test_upload_receipt_write_failure_does_not_repeat_delivery(
-             assert not source.exists()
-         else:
-             assert retry.returncode != 0 and "--restart" in retry.stderr
-+            general = runner.run([*args, "--topic", "1"], env=env)
-+            assert general.returncode != 0 and "--restart" in general.stderr
-             assert source.exists()
-         assert len(cluster.state.sent_media) == 1
- 
-```
-
----
-
-### Incident Patch 3: `0c42e437` (2026-12-13)
-**Commit Message**: docs(tui): show media paging and search controls in help and guides
-
-**File**: `CHANGELOG.md` (modified, +4/-0)
-```diff
-@@ -6,6 +6,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
- 
- ## [Unreleased]
- 
-+### Added
-+
-+- Browse older files in Chats by scrolling to the bottom of the media pane. Use `PageUp` and `PageDown` to move one screen at a time. Press `/`, type a filename or message ID and press `Enter` to search older pages. The pane shows loading progress, retries and the end of history.
-+
- ## [0.2.0] - 2026-12-13
- 
- ### Highlights
-```
-
-**File**: `crates/tdl-tui/src/ui/help.rs` (modified, +7/-2)
-```diff
-@@ -41,7 +41,12 @@ const HELP_RIGHT: [HelpSection; 3] = [
-     ),
-     (
-         "Chats",
--        &[("h l ← →", "chats / media pane"), ("d", "download file")],
-+        &[
-+            ("h l ← →", "chats / media pane"),
-+            ("PgUp PgDn", "move one screen"),
-+            ("/ Enter", "search older media"),
-+            ("d", "download file"),
-+        ],
-     ),
-     (
-         "Accounts",
-@@ -63,7 +68,7 @@ fn help_lines(app: &TuiApp, sections: &[HelpSection]) -> Vec<Line<'static>> {
-         lines.push(Line::styled(*title, app.theme.title));
-         for (key, label) in *keys {
-             lines.push(Line::from(vec![
--                Span::styled(format!("  {key:<9}"), app.theme.key),
-+                Span::styled(format!("  {key:<8} "), app.theme.key),
-                 Span::styled(*label, app.theme.base),
-             ]));
+@@ -34,6 +34,10 @@ impl ConnActivity {
          }
-```
-
-**File**: `crates/tdl-tui/src/ui/mod.rs` (modified, +14/-3)
-```diff
-@@ -300,8 +300,19 @@ fn view_actions(app: &TuiApp) -> Vec<(&'static str, &'static str)> {
-         ],
-         TuiView::History => vec![("Enter", "details")],
-         TuiView::Chats => match app.chats_focus {
--            ChatsPaneFocus::ChatsList => vec![("Enter", "open"), ("l", "media"), ("R", "reload")],
--            ChatsPaneFocus::MediaList => vec![("d", "download"), ("h", "chats"), ("R", "reload")],
-+            ChatsPaneFocus::ChatsList => vec![
-+                ("Enter", "open"),
-+                ("l", "media"),
-+                ("PgUp/PgDn", "page"),
-+                ("R", "reload"),
-+            ],
-+            ChatsPaneFocus::MediaList => vec![
-+                ("d", "download"),
-+                ("/", "search"),
-+                ("PgUp/PgDn", "page"),
-+                ("h", "chats"),
-+                ("R", "reload"),
-+            ],
-         },
-         TuiView::Network => vec![("R", "refresh")],
-         TuiView::Accounts => vec![
-@@ -315,7 +326,7 @@ fn view_actions(app: &TuiApp) -> Vec<(&'static str, &'static str)> {
-     if app.active_view != TuiView::Accounts && !app.active_account_authenticated() {
-         actions.insert(0, ("c", "sign in"));
      }
--    if app.active_view != TuiView::Network {
-+    if app.active_view != TuiView::Network && !app.media_focused() {
-         actions.push(("/", "filter"));
-     }
-     actions.push(("Tab", "next view"));
+ 
++    fn is_idle(&self) -> bool {
++        self.active_requests.load(Ordering::Acquire) == 0
++    }
++
+     fn end_request(&self) {
+         self.idle_epoch.fetch_add(1, Ordering::Release);
+         if self.active_requests.fetch_sub(1, Ordering::AcqRel) == 1
+@@ -190,47 +194,39 @@ impl<S: AsyncRead + Unpin> AsyncRead for IdleTimeoutStream<S> {
+         cx: &mut Context<'_>,
+         buf: &mut ReadBuf<'_>,
+     ) -> Poll<io::Result<()>> {
+-        if self.activity.active_requests.load(Ordering::Acquire) > 0 {
++        let mut idle = self.activity.is_idle();
++        if !idle {
+             self.was_active = true;
+             self.observed_request_seq = self.activity.request_seq.load(Ordering::Acquire);
+             self.header_sleep = None;
+             if let Ok(mut guard) = self.activity.read_waker.lock() {
+                 *guard = Some(cx.waker().clone());
+             }
+-            if self.activity.active_requests.load(Ordering::Acquire) > 0 {
+-                let before = buf.filled().len();
+-                let res = Pin::new(&mut self.inner).poll_read(cx, buf);
+-                if let Poll::Ready(Ok(())) = &res
+-                    && buf.filled().len() > before
+-                {
+-                    self.feed_read_bytes(&buf.filled()[before..]);
+-                    self.reset_timer();
+-                }
+-                return res;
+-            }
++            // The last request may have ended before its waker was registered.
++            idle = self.activity.is_idle();
+         }
+ 
+-        if self.sync_completed_request() {
+-            self.reset_timer();
+-        }
++        if idle {
++            if self.sync_completed_request() {
++                self.reset_timer();
++            }
+ 
+-        if let Some(header_sleep) = self.header_sleep.as_mut()
+-            && header_sleep.as_mut().poll(cx).is_ready()
+-            && self.activity.active_requests.load(Ordering::Acquire) == 0
+-        {
+-            return Poll::Ready(Err(io::Error::new(
+-                io::ErrorKind::TimedOut,
+-                "header read timeout",
+-            )));
+-        }
++            if let Some(header_sleep) = self.header_sleep.as_mut()
++                && header_sleep.as_mut().poll(cx).is_ready()
++                && self.activity.is_idle()
++            {
++                return Poll::Ready(Err(io::Error::new(
++                    io::ErrorKind::TimedOut,
++                    "header read timeout",
++                )));
++            }
+ 
+-        if self.sleep.as_mut().poll(cx).is_ready()
+-            && self.activity.active_requests.load(Ordering::Acquire) == 0
+-        {
+-            return Poll::Ready(Err(io::Error::new(
+-                io::ErrorKind::TimedOut,
+-                "idle connection timeout",
+-            )));
++            if self.sleep.as_mut().poll(cx).is_ready() && self.activity.is_idle() {
++                return Poll::Ready(Err(io::Error::new(
++                    io::ErrorKind::TimedOut,
++                    "idle connection timeout",
++                )));
++            }
+         }
+ 
+         let before = buf.filled().len();
+@@ -240,7 +236,7 @@ impl<S: AsyncRead + Unpin> AsyncRead for IdleTimeoutStream<S> {
+         {
+             self.feed_read_bytes(&buf.filled()[before..]);
+             self.reset_timer();
+-            if self.activity.active_requests.load(Ordering::Acquire) == 0 {
++            if idle && self.activity.is_idle() {
+                 let header_timeout = self.header_timeout;
+                 self.header_sleep
+                     .get_or_insert_with(|| Box::pin(tokio::time::sleep(header_timeout)));
+@@ -264,7 +260,7 @@ impl<S: AsyncWrite + Unpin> AsyncWrite for IdleTimeoutStream<S> {
+                 // Keep timers synchronized and registered when idle so hyper's `is_read_blocked()`
+                 // fast-path after response flush wakes at 1x timeout rather than re-arming.
+                 // Start pipelined Request 2's header timeout from the final write of Response 1.
+-                if self.activity.active_requests.load(Ordering::Acquire) == 0 {
++                if self.activity.is_idle() {
+                     if !self.sync_completed_request() && self.header_sleep.is_some() {
+                         self.reset_header_timer();
+                     }
 ```
 
-**File**: `crates/tdl-tui/tests/integration/snapshot_tests.rs` (modified, +6/-6)
+**File**: `crates/tdl-serve/src/range.rs` (modified, +21/-54)
 ```diff
-@@ -1664,32 +1664,32 @@ const GOLDEN: &[&str] = &[
-     "mono/Transfers=7342fe36945f11c1",
-     "mono/Queue=2830a74bf11883e1",
-     "mono/History=bd6612111e4efad1",
--    "mono/Chats=dd525b41ee6d29e0",
-+    "mono/Chats=60a31c3b847207e6",
-     "mono/Network=630fa54b1fb13e38",
-     "mono/Accounts=342ea2a61a02bda3",
--    "mono/overlays=3a58769c4a3e5079",
-+    "mono/overlays=58c3ae5610d9e8ee",
-     "mono/update=7a64d3e0d8e4c998",
-     "mono/splash=10e4513f4fde28f3",
-     "mono/plasma=1e9704fc69805698",
-     "mono/transition-toast-fireworks=db5bcb946e40b7b7",
-     "color/Transfers=c180f7faf968e971",
-     "color/Queue=c5b78af9459f5569",
-     "color/History=feef4251dabfcfe1",
--    "color/Chats=2d315074622caf3a",
-+    "color/Chats=ca1158830350c0aa",
-     "color/Network=446866ad5b0c7fa2",
-     "color/Accounts=75bc33bc9239134d",
--    "color/overlays=f1ff85dbbf94d961",
-+    "color/overlays=ffedc7efdb716816",
-     "color/update=4ceb8d58b8dc5a4a",
-     "color/splash=4f3518d331347201",
-     "color/plasma=f4a7832ea7050970",
-     "color/transition-toast-fireworks=cb73b45721646a14",
-     "truecolor/Transfers=715263bd882e6225",
-     "truecolor/Queue=ac09b0c0fc3f98c8",
-     "truecolor/History=d522148fc08180de",
--    "truecolor/Chats=e5173ad9ce33dd41",
-+    "truecolor/Chats=f65927182e23703c",
-     "truecolor/Network=7e993112978140b3",
-     "truecolor/Accounts=01911315627ff76a",
--    "truecolor/overlays=9a6b087da02ca6a7",
-+    "truecolor/overlays=0e58a31cd88a1833",
-     "truecolor/update=f5d4ed03accdf013",
-     "truecolor/splash=f0113e3f40674345",
-     "truecolor/plasma=1e8ae5775817d37c",
-```
-
-**File**: `docs/tui.md` (modified, +6/-1)
-```diff
-@@ -66,6 +66,10 @@ Press `1`–`6` or `Tab` / `Shift+Tab` (or click the header tabs) to switch view
- 1. Select a dialog with `j`/`k` and press `Enter` to load its media list.
- 2. Press `l` (or `Right`) to focus the media pane, select a message, and press `d` or `Enter` to start the download. Files land in `downloads/` under the working directory, the same default as `tdln dl`; pick another folder with `--dir` or `TDLN_DOWNLOAD_DIR`.
+@@ -271,51 +271,27 @@ mod tests {
+             RangeOutcome::Full
+         );
  
-+**Browse older files.** In either pane, `PageUp` and `PageDown` move one screen at a time. In the media pane, scroll down with the wheel, `j` or `↓` to load older messages automatically. Each request reads up to 50 messages. The status line shows how many messages were checked, including those without files. The list stays usable while loading. If a request fails, press `↓` at the bottom to retry. `R` reloads from the newest messages.
-+
-+**Search across pages.** Press `/` in the media pane and type a filename fragment or message ID such as `#1234`. Typing filters loaded files. Press `Enter` to continue through older history until there are enough matches for a screen or the history ends. Scroll down for more matches. `Esc` clears the search and stops requesting pages. A page already in flight can still arrive.
-+
- ### Managing accounts (`6`)
+-        // Single closed, clamped, open-ended, suffix
+-        assert_eq!(
+-            parse_range_header(Some("bytes=0-0"), 1000, 16),
+-            RangeOutcome::Single(ByteRange {
+-                start: 0,
+-                end_inclusive: 0
+-            })
+-        );
+-        assert_eq!(
+-            parse_range_header(Some("bytes=900-5000"), 1000, 16),
+-            RangeOutcome::Single(ByteRange {
+-                start: 900,
+-                end_inclusive: 999
+-            })
+-        );
+-        assert_eq!(
+-            parse_range_header(Some("bytes=900-"), 1000, 16),
+-            RangeOutcome::Single(ByteRange {
+-                start: 900,
+-                end_inclusive: 999
+-            })
+-        );
+-        assert_eq!(
+-            parse_range_header(Some("bytes=-64"), 1000, 16),
+-            RangeOutcome::Single(ByteRange {
+-                start: 936,
+-                end_inclusive: 999
+-            })
+-        );
+-        assert_eq!(
+-            parse_range_header(Some("bytes=-999999"), 1000, 16),
+-            RangeOutcome::Single(ByteRange {
+-                start: 0,
+-                end_inclusive: 999
+-            })
+-        );
+-
+-        // Maximum permitted configured limit.
+-        assert_eq!(
+-            parse_range_header(Some("bytes=0-0"), 1000, usize::MAX),
+-            RangeOutcome::Single(ByteRange {
+-                start: 0,
+-                end_inclusive: 0
+-            })
+-        );
++        // The expected endpoints are inclusive, including when one of the
++        // requested ranges is unsatisfiable and must be discarded.
++        for (header, max_ranges, start, end_inclusive) in [
++            ("bytes=0-0", 16, 0, 0),
++            ("bytes=900-5000", 16, 900, 999),
++            ("bytes=900-", 16, 900, 999),
++            ("bytes=-64", 16, 936, 999),
++            ("bytes=-999999", 16, 0, 999),
++            ("bytes=0-0", usize::MAX, 0, 0),
++            ("bytes=-0, 0-10", 16, 0, 10),
++            ("bytes=12-17, 1000-", 16, 12, 17),
++        ] {
++            assert_eq!(
++                parse_range_header(Some(header), 1000, max_ranges),
++                RangeOutcome::Single(ByteRange {
++                    start,
++                    end_inclusive
++                }),
++                "{header}"
++            );
++        }
  
- `c`, `Q` and `i` work from every view: they open the Accounts view with the sign-in flow ready.
-@@ -104,7 +108,8 @@ Terminals shorter than 14 rows skip the banner row; `u` still opens the dialog.
- |---|---|
- | `1`–`6`, `Tab` / `Shift+Tab` | Jump or cycle between views. |
- | `j` / `Down`, `k` / `Up` | Move selection (mouse wheel also scrolls). |
--| `g` / `Home`, `G` / `End` | Jump to top / bottom row. |
-+| `g` / `Home`, `G` / `End` | Jump to the first or last loaded row. |
-+| `PageUp` / `PageDown` | Move one screen in the focused Chats pane. |
- | `/` | Filter the active list as you type. In Chats, the dialog list and media list have separate filters. Search media by filename or message ID. `Enter` keeps the active filter, `Esc` clears it, and switching views clears both. |
- | `p` / `x` | Pause or cancel the selected task in Transfers or Queue. Canceling a download removes its `.part` file. Control a task running in another process from that process. |
- | `r` | Resume a download from Queue. For uploads and forwards, rerun the original `tdln up` or `tdln fwd` command. |
-```
-
-**File**: `docs/zh/tui.md` (modified, +6/-1)
-```diff
-@@ -68,6 +68,10 @@ tdln -n work tui --view chats --color mono
- 1. 用 `j`/`k` 选择会话，按 `Enter` 加载其媒体列表。
- 2. 按 `l`（或 `Right`）把焦点移到媒体窗格，选中一条消息，按 `d` 或 `Enter` 开始下载。文件保存在工作目录下的 `downloads/` 中，与 `tdln dl` 的默认位置相同；可用 `--dir` 或 `TDLN_DOWNLOAD_DIR` 改到别的目录。
+         // Multi-range and cap enforcement
+         assert_eq!(
+@@ -336,15 +312,6 @@ mod tests {
+             RangeOutcome::Unsatisfiable
+         );
  
-+**浏览更早的文件**　左右窗格都可以用 `PageUp` 和 `PageDown` 上下翻一屏。聚焦媒体栏后，用滚轮、`j` 或 `↓` 滚到底会自动加载更早的消息。每次最多读取 50 条消息，遇到纯文字页会继续查找。底部显示已检查的消息数，加载时仍可浏览和下载已有文件。若加载失败，在列表底部按 `↓` 重试。按 `R` 从最新消息重新加载。
-+
-+**跨页搜索**　在媒体栏按 `/`，输入文件名片段或消息编号（如 `#1234`）。输入时先筛选已加载的文件，按 `Enter` 后继续搜索更早的消息，直到匹配结果够显示一屏或已查到历史末尾。向下滚动可继续查找。按 `Esc` 清除搜索并停止请求新页面，已发出的请求仍可能返回。
-+
- ### 管理账号（`6`）
- 
- 在某个命名空间上按 `Enter`，后台传输引擎会重新绑定到该账号，并干净地刷新所有视图，不会残留上一个命名空间的会话。
-@@ -106,7 +110,8 @@ TUI 启动时会在后台查找更新的稳定版，与 CLI 的[新版本提示]
- |---|---|
- | `1`–`6`、`Tab` / `Shift+Tab` | 直接跳转或循环切换视图。 |
- | `j` / `Down`、`k` / `Up` | 移动选中行（也可用鼠标滚轮滚动）。 |
--| `g` / `Home`、`G` / `End` | 跳到第一行 / 最后一行。 |
-+| `g` / `Home`、`G` / `End` | 跳到已加载的第一行 / 最后一行。 |
-+| `PageUp` / `PageDown` | 在 Chats 当前聚焦的窗格中向上或向下翻一屏。 |
- | `/` | 随输入筛选当前列表。Chats 的会话列表和媒体列表分别保留筛选条件。媒体可按文件名或消息 ID 搜索。`Enter` 保留当前条件，`Esc` 清除当前条件，切换视图会清除两栏的条件。 |
- | `p` / `x` | 暂停或取消 Transfers 或 Queue 中选中的任务。取消下载会删除对应的 `.part` 文件。在其他进程中运行的任务需在该进程中操作。 |
- | `r` | 在 Queue 中恢复下载。上传和转发请重新运行原来的 `tdln up` 或 `tdln fwd` 命令。 |
+-        // Multi-range where one range is unsatisfiable (-0 or past EOF) returns remaining satisfiable range.
+-        assert_eq!(
+-            parse_range_header(Some("bytes=-0, 0-10"), 1000, 16),
+-            RangeOutcome::Single(ByteRange {
+-                start: 0,
+-                end_inclusive: 10
+-            })
+-        );
+-
+         // Unsatisfiable and malformed
+         for bad in [
+             "bytes=1000-",
 ```
 
 #### Recent Merged Pull Requests:
@@ -3307,34 +3814,3 @@ Observed empirical fixes and code patches:
 ## 4. Promotion & Integration Status
 - **Status**: HARVESTED_DEEP_FORENSIC
 - **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
-
-
----
-
-## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
-
-## X. storage): interrupt SQLite lock waits on command cancellation
-
-**RULE**:
-When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in beautifulrem/tdl-next. All inputs crossing module boundaries must be explicitly verified before state persistence.
-
-**WHY**:
-Prevents defects observed in production commit `6d3faac8`: storage): interrupt SQLite lock waits on command cancellation. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
-
-**WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
-
-**VERIFIED IMPLEMENTATION PATTERN**:
-```rust
-// Verified production-grade fix pattern:
-- Interrupt SQLite lock retries during CLI shutdown, including peer-cache writes and WAL checkpoints blocked by other processes.
-```
-
-**NEGATIVE CONSTRAINT**:
-```rust
-// Induced defect failure mode:
-// Defect-prone omission of boundary validation
-```
-
-**VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `6d3faac8` are properly handled with clean fallback behavior.

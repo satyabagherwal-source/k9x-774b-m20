@@ -19556,3 +19556,7 @@ Every entry in this ledger must capture:
 | `learn-dom-d-a1ea3236` | `project://hf-loyalai-loyal-6gb` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-loyalai-loyal-6gb-learnings.md` | 2026-12-16T20:00:25.847Z |
 | `learn-huggingface-burner22-numbat` | `https://huggingface.co/burner22/numbat` | `hf-burner2` | Multi-dimensional audit evidence | 2026-12-16T20:15:31.119Z |
 | `learn-github-kividbio-kividb` | `https://github.com/kividbio/kividb` | `6fd25ad1` | Multi-dimensional audit evidence | 2026-12-16T20:15:46.835Z |
+| `learn-huggingface-edge0-audio8-tts-realistic-air` | `https://huggingface.co/Edge0/Audio8-TTS-Realistic-Air` | `hf-edge0-a` | Multi-dimensional audit evidence | 2026-12-16T20:31:38.522Z |
+| `learn-github-beautifulrem-tdl-next` | `https://github.com/beautifulrem/tdl-next` | `fdd37d1f` | Multi-dimensional audit evidence | 2026-12-16T20:31:39.720Z |
+| `learn-github-authzed-spicedb` | `https://github.com/authzed/spicedb` | `35876b53` | Multi-dimensional audit evidence | 2026-12-16T20:31:48.273Z |
+| `learn-dom-d-8961c30a` | `project://beautifulrem-tdl-next` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/beautifulrem-tdl-next-learnings.md` | 2026-12-16T20:32:30.063Z |

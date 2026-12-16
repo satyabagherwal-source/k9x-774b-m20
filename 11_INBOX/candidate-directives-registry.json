@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-16T20:15:54.031Z",
+  "last_updated": "2026-12-16T20:32:34.622Z",
   "directives": [
     {
       "id": "CD-001",
@@ -157590,6 +157590,26 @@
       "source_repo": "zseven-w-openpencil",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-22A702-deps-pin-vendor-jian-8430e18-for-large-d.md",
+      "staged_date": "2026-12-16"
+    },
+    {
+      "id": "CD-76F2",
+      "directive_title": "LookupResources no longer fails on self under intersection or exclusion",
+      "source_repo": "authzed-spicedb-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-76F2-lookupresources-no-longer-fails-on-self-under-intersection-or-exclusion.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-16",
+      "domain_letter": "A"
+    },
+    {
+      "id": "CD-REV-84A5FA",
+      "directive_title": "LookupResources no longer fails on self under intersection or exclusion",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "authzed-spicedb",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-84A5FA-lookupresources-no-longer-fails-on-self-.md",
       "staged_date": "2026-12-16"
     }
   ]

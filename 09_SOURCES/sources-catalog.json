@@ -2503,10 +2503,10 @@
     "repository": "authzed/spicedb",
     "platform": "github",
     "sourceUrl": "https://github.com/authzed/spicedb",
-    "sourceVersion": "77e1edb8",
+    "sourceVersion": "35876b53",
     "license": "Apache-2.0",
-    "contentHash": "2835ece3747af8960f3a2fd87e1a33be1446186bf65aee9bfe783735b265797c",
-    "lastHarvestedAt": "2026-12-15T17:14:53.972Z",
+    "contentHash": "520f37ef30f8118151f9b3e61c602cc2f9341a615cf6c3f60b71836299f7b9fe",
+    "lastHarvestedAt": "2026-12-16T20:31:48.273Z",
     "learningId": "learn-github-authzed-spicedb"
   },
   "hashicorp-boundary": {
@@ -11685,8 +11685,8 @@
     "sourceUrl": "https://huggingface.co/Edge0/Audio8-TTS-Realistic-Air",
     "sourceVersion": "hf-edge0-audio8-tts-realistic-air",
     "license": "Open-Source",
-    "contentHash": "6a75d92940ac2cdb942df0ccced92f01eafe2a8d9f6403ba6440594b0a16c69c",
-    "lastHarvestedAt": "2026-12-08T16:43:43.263Z",
+    "contentHash": "0f5e5fa733c9b75ea4d6b0dd13ef76870e411c17980a4249cd130fec4d1020fb",
+    "lastHarvestedAt": "2026-12-16T20:31:38.522Z",
     "learningId": "learn-huggingface-edge0-audio8-tts-realistic-air"
   },
   "hf-obliteratus-deepseek-v4.1-flash-1017-obliterated": {
@@ -14883,10 +14883,10 @@
     "repository": "beautifulrem/tdl-next",
     "platform": "github",
     "sourceUrl": "https://github.com/beautifulrem/tdl-next",
-    "sourceVersion": "650ff2ee",
+    "sourceVersion": "fdd37d1f",
     "license": "AGPL-3.0",
-    "contentHash": "c2dc042deaa8de159ed7552d045eba1bae61841ecb97d3c62874529e13727799",
-    "lastHarvestedAt": "2026-12-15T04:29:18.819Z",
+    "contentHash": "e9a8ba066344e5bf9c7113679bae35fb101791ccba1b9f602cd600dfdde1cb18",
+    "lastHarvestedAt": "2026-12-16T20:31:39.720Z",
     "learningId": "learn-github-beautifulrem-tdl-next"
   },
   "walidboulanouar-freefall": {
