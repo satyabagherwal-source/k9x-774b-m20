@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-16T07:14:07.548Z",
+  "last_updated": "2026-12-16T07:26:24.194Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-16T06:38:01.603Z",
@@ -293,7 +293,7 @@
       "staged_for_review": 1
     },
     "max-sixty-worktrunk-learnings.md": {
-      "processed_at": "2026-12-14T19:39:20.037Z",
+      "processed_at": "2026-12-16T07:26:16.445Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -1528,7 +1528,7 @@
       "staged_for_review": 1
     },
     "hf-orcarouter-orcacyber-nano-1.0-learnings.md": {
-      "processed_at": "2026-12-08T04:49:41.411Z",
+      "processed_at": "2026-12-16T07:26:18.599Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -4018,7 +4018,7 @@
       "staged_for_review": 0
     },
     "geoportapp-geoport-learnings.md": {
-      "processed_at": "2026-12-06T07:06:17.497Z",
+      "processed_at": "2026-12-16T07:26:19.460Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4933,7 +4933,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 11253,
+  "total_dossiers_evaluated": 11256,
   "total_canonical_promoted": 999,
-  "total_staged_for_review": 8403
+  "total_staged_for_review": 8405
 }

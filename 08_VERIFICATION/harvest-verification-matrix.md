@@ -19342,3 +19342,7 @@
 | `CYCLE-20261216-NUCF` | `2026-12-16T07:13:43.263Z` | `nvidia/NVIDIA-Nemotron-Labs-Dory1.0-4B-BF16` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-nvidia-nvidia-nemotron-labs-dory1.0-4b-bf16-learnings.md` | Yes (`54070750...`) |
 | `CYCLE-20261216-NZX1` | `2026-12-16T07:13:50.485Z` | `oshai/kotlin-logging` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14333` | Yes (`711383e8...`) |
 | `CYCLE-20261216-O5Z6` | `2026-12-16T07:13:58.338Z` | `slatedb/slatedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14334` | Yes (`5eb8584b...`) |
+| `CYCLE-20261216-3I4W` | `2026-12-16T07:25:53.936Z` | `orcarouter/OrcaCyber-Nano-1.0` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-orcarouter-orcacyber-nano-1.0-learnings.md` | Yes (`787120c8...`) |
+| `CYCLE-20261216-3L67` | `2026-12-16T07:25:57.871Z` | `max-sixty/worktrunk` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14335` | Yes (`384f5467...`) |
+| `CYCLE-20261216-3PQL` | `2026-12-16T07:26:03.789Z` | `GeoPortApp/geoport-desktop` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14336` | Yes (`5dd711a4...`) |
+| `CYCLE-20261216-3W45` | `2026-12-16T07:26:12.053Z` | `cilium/cilium` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14337` | Yes (`5ebb0f28...`) |

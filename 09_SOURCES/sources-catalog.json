@@ -2323,10 +2323,10 @@
     "repository": "max-sixty/worktrunk",
     "platform": "github",
     "sourceUrl": "https://github.com/max-sixty/worktrunk",
-    "sourceVersion": "10e63c92",
+    "sourceVersion": "b18c2309",
     "license": "Apache-2.0",
-    "contentHash": "321aa52f9bc315f424d73f68438258a749b6da0d210a8134ab8f0eef2c58d031",
-    "lastHarvestedAt": "2026-12-14T19:39:01.999Z",
+    "contentHash": "384f546722b3c369a851b8943517fa36fe52bc04fd68a2cdecfaeeeb7fb51b19",
+    "lastHarvestedAt": "2026-12-16T07:25:57.877Z",
     "learningId": "learn-github-max-sixty-worktrunk"
   },
   "mattermost-mattermost": {
@@ -3343,10 +3343,10 @@
     "repository": "cilium/cilium",
     "platform": "github",
     "sourceUrl": "https://github.com/cilium/cilium",
-    "sourceVersion": "03167e2b",
+    "sourceVersion": "2ce3490c",
     "license": "Apache-2.0",
-    "contentHash": "4920b15f9ce540933397f5c957113112d9e4ce0f53b7d0b9c6df70542a15a6b3",
-    "lastHarvestedAt": "2026-12-16T01:26:45.382Z",
+    "contentHash": "5ebb0f28150ecfaa927397f7f5db2db41a8d3300f45c77d7819bc4a8b5e3cf5b",
+    "lastHarvestedAt": "2026-12-16T07:26:12.059Z",
     "learningId": "learn-github-cilium-cilium"
   },
   "seekstorm-seekstorm": {
@@ -10435,8 +10435,8 @@
     "sourceUrl": "https://huggingface.co/orcarouter/OrcaCyber-Nano-1.0",
     "sourceVersion": "hf-orcarouter-orcacyber-nano-1.0",
     "license": "Open-Source",
-    "contentHash": "619af29136d7320e26c412619789035e77e43270b877b9c039faac007a0deec6",
-    "lastHarvestedAt": "2026-12-08T04:48:52.070Z",
+    "contentHash": "787120c8972309ddf383a50d1bfbf2c272a0ef15e403f0f88a416b12788b92d8",
+    "lastHarvestedAt": "2026-12-16T07:25:53.942Z",
     "learningId": "learn-huggingface-orcarouter-orcacyber-nano-1-0"
   },
   "ryder-sun-meldwork": {
@@ -13603,10 +13603,10 @@
     "repository": "GeoPortApp/geoport-desktop",
     "platform": "github",
     "sourceUrl": "https://github.com/GeoPortApp/GeoPort",
-    "sourceVersion": "c1028662",
+    "sourceVersion": "7b5a1691",
     "license": "GPL-3.0",
-    "contentHash": "bb85f6b436946c2979410e4f65c26a51de22a935885f36633297e36359cad7a8",
-    "lastHarvestedAt": "2026-12-06T07:06:09.248Z",
+    "contentHash": "5dd711a4f9e069020b251e8bcca9b4697857c77fbdc1d25c790298a491a8e2cd",
+    "lastHarvestedAt": "2026-12-16T07:26:03.827Z",
     "learningId": "learn-github-geoportapp-geoport-desktop"
   },
   "oracle-devrel-oracle-ai-developer-hub": {

@@ -1,65 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261214-PV29",
-    "timestamp": "2026-12-14T04:23:59.361Z",
-    "repository": "lilylilith/QI_2.1_AnyAngle",
-    "learningId": "learn-huggingface-lilylilith-qi_2-1_anyangle",
-    "contentHash": "fb413724251efaa93af37aac8f35cbdff3d164e69acb19bbdf4b577baac1d42f",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261214-Q6P8",
-    "timestamp": "2026-12-14T04:24:14.444Z",
-    "repository": "genkit-ai/genkit",
-    "learningId": "learn-github-genkit-ai-genkit",
-    "contentHash": "5151c3a16851ba68a0473f007f6b5847ead78691bbb5290d85e755954e7c9114",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261214-75UT",
-    "timestamp": "2026-12-14T04:37:26.501Z",
-    "repository": "BAAI/bge-large-en-v1.5",
-    "learningId": "learn-huggingface-baai-bge-large-en-v1-5",
-    "contentHash": "20b9612489105b06db0101b22683f25b154c7d67d2d07bcb891efa9adf0cce50",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261214-7CHJ",
-    "timestamp": "2026-12-14T04:37:35.095Z",
-    "repository": "onejs/one",
-    "learningId": "learn-github-onejs-one",
-    "contentHash": "8d066789bf2fc06412d1e6e62ddef8edc02e03ad9e779adef91dd05f55858c2e",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261214-7HYM",
     "timestamp": "2026-12-14T04:37:42.190Z",
     "repository": "RediSearch/RediSearch",
@@ -7490,6 +7430,66 @@
     "repository": "slatedb/slatedb",
     "learningId": "learn-github-slatedb-slatedb",
     "contentHash": "5eb8584bb75aaa9b3fa9e868fb9bcb1b1172722860cb0d4ea49c8c8e3b0b49f6",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261216-3I4W",
+    "timestamp": "2026-12-16T07:25:53.936Z",
+    "repository": "orcarouter/OrcaCyber-Nano-1.0",
+    "learningId": "learn-huggingface-orcarouter-orcacyber-nano-1-0",
+    "contentHash": "787120c8972309ddf383a50d1bfbf2c272a0ef15e403f0f88a416b12788b92d8",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261216-3L67",
+    "timestamp": "2026-12-16T07:25:57.871Z",
+    "repository": "max-sixty/worktrunk",
+    "learningId": "learn-github-max-sixty-worktrunk",
+    "contentHash": "384f546722b3c369a851b8943517fa36fe52bc04fd68a2cdecfaeeeb7fb51b19",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261216-3PQL",
+    "timestamp": "2026-12-16T07:26:03.789Z",
+    "repository": "GeoPortApp/geoport-desktop",
+    "learningId": "learn-github-geoportapp-geoport-desktop",
+    "contentHash": "5dd711a4f9e069020b251e8bcca9b4697857c77fbdc1d25c790298a491a8e2cd",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261216-3W45",
+    "timestamp": "2026-12-16T07:26:12.053Z",
+    "repository": "cilium/cilium",
+    "learningId": "learn-github-cilium-cilium",
+    "contentHash": "5ebb0f28150ecfaa927397f7f5db2db41a8d3300f45c77d7819bc4a8b5e3cf5b",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

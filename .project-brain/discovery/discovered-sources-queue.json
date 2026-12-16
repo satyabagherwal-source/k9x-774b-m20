@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-16T07:14:06.296Z",
+  "updated_at": "2026-12-16T07:26:22.508Z",
   "stats": {
-    "total_discovered": 19173,
-    "approved_pending_harvest": 18233,
+    "total_discovered": 19186,
+    "approved_pending_harvest": 18246,
     "harvested_count": 0,
     "rejected_count": 940,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 18191,
+      "COMMUNITY_AND_EXPERT": 18204,
       "OFFICIAL_DOCUMENTATION": 560,
       "STANDARDS_AND_SPECIFICATIONS": 238,
       "ENGINEERING_BLOGS": 11,
@@ -415256,6 +415256,292 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/oshai-kotlin-logging-learnings.md",
         "fileName": "oshai-kotlin-logging-learnings.md"
+      }
+    },
+    "SRC-07C262BB3711": {
+      "id": "SRC-07C262BB3711",
+      "url": "https://github.com/nushell/nushell/blob/0.112.2/crates/nu-path/src/helpers.rs",
+      "title": "https://github.com/nushell/nushell/blob/0.112.2/crates/nu-path/src/helpers.rs",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-16T07:26:16.939Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/max-sixty-worktrunk-learnings.md",
+        "fileName": "max-sixty-worktrunk-learnings.md"
+      }
+    },
+    "SRC-4803934FB76A": {
+      "id": "SRC-4803934FB76A",
+      "url": "https://geoport.me/source.json%60",
+      "title": "https://geoport.me/source.json%60",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-16T07:26:19.747Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/geoportapp-geoport-learnings.md",
+        "fileName": "geoportapp-geoport-learnings.md"
+      }
+    },
+    "SRC-AA40AB39B800": {
+      "id": "SRC-AA40AB39B800",
+      "url": "https://geoport.me/images/guide/desktop-ios-1-signin-install.png",
+      "title": "https://geoport.me/images/guide/desktop-ios-1-signin-install.png",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-16T07:26:20.018Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/geoportapp-geoport-learnings.md",
+        "fileName": "geoportapp-geoport-learnings.md"
+      }
+    },
+    "SRC-D7AAF6828795": {
+      "id": "SRC-D7AAF6828795",
+      "url": "https://geoport.me/images/guide/desktop-ios-2-untethered-ready.png",
+      "title": "https://geoport.me/images/guide/desktop-ios-2-untethered-ready.png",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-16T07:26:20.199Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/geoportapp-geoport-learnings.md",
+        "fileName": "geoportapp-geoport-learnings.md"
+      }
+    },
+    "SRC-BB458EFD25FE": {
+      "id": "SRC-BB458EFD25FE",
+      "url": "https://geoport.me/images/screenshots/framed/v52-settings-hub.png",
+      "title": "https://geoport.me/images/screenshots/framed/v52-settings-hub.png",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-16T07:26:20.374Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/geoportapp-geoport-learnings.md",
+        "fileName": "geoportapp-geoport-learnings.md"
+      }
+    },
+    "SRC-AE697EB45198": {
+      "id": "SRC-AE697EB45198",
+      "url": "https://geoport.me/images/screenshots/framed/step-loopback.png",
+      "title": "https://geoport.me/images/screenshots/framed/step-loopback.png",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-16T07:26:20.568Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/geoportapp-geoport-learnings.md",
+        "fileName": "geoportapp-geoport-learnings.md"
+      }
+    },
+    "SRC-F0ECD1806728": {
+      "id": "SRC-F0ECD1806728",
+      "url": "https://geoport.me/images/screenshots/framed/v52-fuel.png",
+      "title": "https://geoport.me/images/screenshots/framed/v52-fuel.png",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-16T07:26:20.735Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/geoportapp-geoport-learnings.md",
+        "fileName": "geoportapp-geoport-learnings.md"
+      }
+    },
+    "SRC-3B2F1076200B": {
+      "id": "SRC-3B2F1076200B",
+      "url": "https://apps.apple.com/app/localdevvpn/id6755608044",
+      "title": "https://apps.apple.com/app/localdevvpn/id6755608044",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-16T07:26:20.907Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/geoportapp-geoport-learnings.md",
+        "fileName": "geoportapp-geoport-learnings.md"
+      }
+    },
+    "SRC-36F7BFB2E9B7": {
+      "id": "SRC-36F7BFB2E9B7",
+      "url": "https://geoport.me/whats-new.html",
+      "title": "https://geoport.me/whats-new.html",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-16T07:26:21.476Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/geoportapp-geoport-learnings.md",
+        "fileName": "geoportapp-geoport-learnings.md"
+      }
+    },
+    "SRC-3A38B60D75EC": {
+      "id": "SRC-3A38B60D75EC",
+      "url": "https://github.com/GeoPortApp/geoport-ios/releases/latest",
+      "title": "https://github.com/GeoPortApp/geoport-ios/releases/latest",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-16T07:26:21.676Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/geoportapp-geoport-learnings.md",
+        "fileName": "geoportapp-geoport-learnings.md"
+      }
+    },
+    "SRC-9E8341124CFB": {
+      "id": "SRC-9E8341124CFB",
+      "url": "https://geoport.me/hotspots.html",
+      "title": "https://geoport.me/hotspots.html",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-16T07:26:21.845Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/geoportapp-geoport-learnings.md",
+        "fileName": "geoportapp-geoport-learnings.md"
+      }
+    },
+    "SRC-B8CEBCC2CEE7": {
+      "id": "SRC-B8CEBCC2CEE7",
+      "url": "https://img.shields.io/badge/GeoPort%20iOS%20v5.2%20(Build%20001",
+      "title": "https://img.shields.io/badge/GeoPort%20iOS%20v5.2%20(Build%20001",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-16T07:26:22.257Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/geoportapp-geoport-learnings.md",
+        "fileName": "geoportapp-geoport-learnings.md"
+      }
+    },
+    "SRC-9632A1AE5424": {
+      "id": "SRC-9632A1AE5424",
+      "url": "https://img.shields.io/badge/Tour-What",
+      "title": "https://img.shields.io/badge/Tour-What",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-16T07:26:22.508Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/geoportapp-geoport-learnings.md",
+        "fileName": "geoportapp-geoport-learnings.md"
       }
     }
   }

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-16T07:14:07.022Z",
+  "last_updated": "2026-12-16T07:26:23.601Z",
   "total_records": 4173,
   "domains": {
     "A": {
@@ -9916,8 +9916,8 @@
       "title": "Product Intelligence: cilium/cilium Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-cilium-cilium-product-intelligence-cilium-cilium-core-invariants.md",
       "repository": "cilium/cilium",
-      "content_hash": "48ce66138031e103f7235f2c639b4d2538855f72fe4a5d097ebe31d0b97c2eb4",
-      "created_at": "2026-12-16T01:26:46.159Z"
+      "content_hash": "a8a2bc3d8eee259bd9f0c471d7ae0fe297a1fc11c4ce4ad5b6626276259e64ae",
+      "created_at": "2026-12-16T07:26:12.907Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-",
@@ -20130,8 +20130,8 @@
       "title": "Research & Knowledge Intelligence: max-sixty/worktrunk Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-max-sixty-worktrunk-research-knowledge-intelligence-max-sixty-worktrunk-core-inv.md",
       "repository": "max-sixty/worktrunk",
-      "content_hash": "1466c043c2d6a225758d1e4d0a7cf1c7165bed19054ee97b2a0233ee79647a60",
-      "created_at": "2026-12-14T19:39:02.681Z"
+      "content_hash": "79e39772643ea8498927e0519915d6e2d3fd552c4457dee1f57a23c7dea8c493",
+      "created_at": "2026-12-16T07:25:58.697Z"
     },
     "domain_intelligence-research-knowledge-intelligence-max-sixty-worktrunk-learnings-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-max-sixty-worktrunk-learnings-core-invariants",
@@ -20139,8 +20139,8 @@
       "title": "Research & Knowledge Intelligence: max-sixty-worktrunk-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-max-sixty-worktrunk-learnings-research-knowledge-intelligence-max-sixty-worktrun.md",
       "repository": "max-sixty-worktrunk-learnings",
-      "content_hash": "320825b1031e37a61e5b5227fab1e456ae6d61b4168340efe0d4d612062aa569",
-      "created_at": "2026-12-14T19:39:21.075Z"
+      "content_hash": "ef722aebb1b94f1f03f328e666f8c245726f0acb5febae0a19927a397140dbc9",
+      "created_at": "2026-12-16T07:26:17.970Z"
     },
     "DOM-D-88E5B240": {
       "record_id": "DOM-D-88E5B240",
@@ -30126,8 +30126,8 @@
       "title": "Research & Knowledge Intelligence: orcarouter/OrcaCyber-Nano-1.0 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-orcarouter-orcacyber-nano-1-0-research-knowledge-intelligence-orcarouter-orca.md",
       "repository": "orcarouter/OrcaCyber-Nano-1.0",
-      "content_hash": "cf8a1830f5ade09333776c73c4d8f0d39f0e315a1f58f7355a60912aec159b99",
-      "created_at": "2026-12-08T04:48:52.363Z"
+      "content_hash": "3fc1915848e51cc250790c49e6f820ae1a38e65f22b448bc220132290a6367d8",
+      "created_at": "2026-12-16T07:25:54.364Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-orcarouter-orcacyber-nano-1-0-learnings-core-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-orcarouter-orcacyber-nano-1-0-learnings-core-",
@@ -30135,8 +30135,8 @@
       "title": "Research & Knowledge Intelligence: hf-orcarouter-orcacyber-nano-1.0-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-orcarouter-orcacyber-nano-1-0-learnings-research-knowledge-intelligence-hf-or.md",
       "repository": "hf-orcarouter-orcacyber-nano-1.0-learnings",
-      "content_hash": "2be5b145b8fb990235646d80f9c251d52bd899eed5facd065a09f71d69fe9794",
-      "created_at": "2026-12-08T04:49:41.754Z"
+      "content_hash": "dcf7f16b279ddd156eaf65feb65acddd941de547208f28dd95c6bfb6694eee78",
+      "created_at": "2026-12-16T07:26:19.067Z"
     },
     "domain_intelligence-research-knowledge-intelligence-recursivesi-flint-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-recursivesi-flint-core-invariants",
@@ -48684,8 +48684,8 @@
       "title": "Content & Information Intelligence: geoportapp-geoport-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-geoportapp-geoport-learnings-content-information-intelligence-geoportapp-geoport.md",
       "repository": "geoportapp-geoport-learnings",
-      "content_hash": "56b359ba575421dabca9d80ee4af0a72f4b0de55274a70603b03fdff07270ccc",
-      "created_at": "2026-12-06T07:06:19.708Z"
+      "content_hash": "783aae135f4704d1c11618636678f7bc54f92a1df5c0de667dd1700b6a22cf75",
+      "created_at": "2026-12-16T07:26:23.601Z"
     },
     "domain_intelligence-architecture-intelligence-apache-maka-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-apache-maka-core-invariants",
@@ -56758,8 +56758,8 @@
       "title": "Content & Information Intelligence: GeoPortApp/geoport-desktop Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-geoportapp-geoport-content-information-intelligence-geoportapp-geoport-desktop-c.md",
       "repository": "GeoPortApp/geoport-desktop",
-      "content_hash": "348bbe3834ebed333c75a9e0084e286eaddc3b11706013ecda8b5b8bb4b1b151",
-      "created_at": "2026-12-06T07:06:10.020Z"
+      "content_hash": "328c00457095b57795bd6ef47a2cfcc94b1853a7dd3cfacec7526f3165b1c208",
+      "created_at": "2026-12-16T07:26:04.636Z"
     },
     "domain_intelligence-product-intelligence-argoproj-argo-workflows-core-invariants": {
       "record_id": "domain_intelligence-product-intelligence-argoproj-argo-workflows-core-invariants",

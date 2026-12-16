@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-16T07:14:02.069Z",
-    "lastVerified": "2026-12-16T07:14:02.069Z",
+    "lastChecked": "2026-12-16T07:26:16.166Z",
+    "lastVerified": "2026-12-16T07:26:16.166Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -232,9 +232,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-16T06:38:00.608Z",
+    "lastChecked": "2026-12-16T07:26:05.494Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-16T06:38:00.608Z"
+    "lastVerified": "2026-12-16T07:26:05.494Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -784,14 +784,14 @@
     "officialUrl": "https://github.com/max-sixty/worktrunk",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-14T19:39:00.163Z",
-    "lastVerified": "2026-12-14T19:39:00.163Z",
+    "lastChecked": "2026-12-16T07:25:55.979Z",
+    "lastVerified": "2026-12-16T07:25:55.979Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-max-sixty-worktrunk",
-    "contentHash": "321aa52f9bc315f424d73f68438258a749b6da0d210a8134ab8f0eef2c58d031",
+    "contentHash": "384f546722b3c369a851b8943517fa36fe52bc04fd68a2cdecfaeeeb7fb51b19",
     "promotedRulesCount": 1,
-    "recentFixesCount": 11,
+    "recentFixesCount": 8,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -1865,14 +1865,14 @@
     "officialUrl": "https://github.com/cilium/cilium",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-16T01:26:43.589Z",
-    "lastVerified": "2026-12-16T01:26:43.589Z",
+    "lastChecked": "2026-12-16T07:26:10.225Z",
+    "lastVerified": "2026-12-16T07:26:10.225Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-cilium-cilium",
-    "contentHash": "4920b15f9ce540933397f5c957113112d9e4ce0f53b7d0b9c6df70542a15a6b3",
+    "contentHash": "5ebb0f28150ecfaa927397f7f5db2db41a8d3300f45c77d7819bc4a8b5e3cf5b",
     "promotedRulesCount": 1,
-    "recentFixesCount": 2,
+    "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -4750,9 +4750,9 @@
   "tako8ki-gobang": {
     "name": "gobang",
     "officialUrl": "https://github.com/TaKO8Ki/gobang",
-    "lastChecked": "2026-12-15T02:33:19.733Z",
+    "lastChecked": "2026-12-16T07:26:02.746Z",
     "revisionIdentifier": "7b1b5f7e",
-    "lastVerified": "2026-12-15T02:33:19.733Z"
+    "lastVerified": "2026-12-16T07:26:02.746Z"
   },
   "ekzhang-rustpad": {
     "name": "rustpad",
@@ -6027,9 +6027,9 @@
   "camptocamp-terraboard": {
     "name": "terraboard",
     "officialUrl": "https://github.com/camptocamp/terraboard",
-    "lastChecked": "2026-12-15T04:53:25.187Z",
+    "lastChecked": "2026-12-16T07:25:57.794Z",
     "revisionIdentifier": "6f6b6b60",
-    "lastVerified": "2026-12-15T04:53:25.187Z"
+    "lastVerified": "2026-12-16T07:25:57.794Z"
   },
   "ytsaurus-ytsaurus": {
     "name": "ytsaurus/ytsaurus",
@@ -12068,6 +12068,40 @@
     "contentHash": "711383e83a1e9264a5cca2530272ac12915ad922c55451527d7610f4b19a0f85",
     "promotedRulesCount": 1,
     "recentFixesCount": 0,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-orcarouter-orcacyber-nano-1.0": {
+    "name": "orcarouter/OrcaCyber-Nano-1.0",
+    "officialUrl": "https://huggingface.co/orcarouter/OrcaCyber-Nano-1.0",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-16T07:25:52.931Z",
+    "lastVerified": "2026-12-16T07:25:52.931Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-orcarouter-orcacyber-nano-1-0",
+    "contentHash": "787120c8972309ddf383a50d1bfbf2c272a0ef15e403f0f88a416b12788b92d8",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "geoportapp-geoport": {
+    "name": "GeoPortApp/geoport-desktop",
+    "officialUrl": "https://github.com/GeoPortApp/GeoPort",
+    "sourceType": "github",
+    "technology": "HTML",
+    "lastChecked": "2026-12-16T07:26:02.009Z",
+    "lastVerified": "2026-12-16T07:26:02.009Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-geoportapp-geoport-desktop",
+    "contentHash": "5dd711a4f9e069020b251e8bcca9b4697857c77fbdc1d25c790298a491a8e2cd",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 3,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"

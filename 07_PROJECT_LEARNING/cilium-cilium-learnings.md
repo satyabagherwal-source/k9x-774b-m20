@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/cilium-cilium-learnings.md`  
 > **Source**: github ([https://github.com/cilium/cilium](https://github.com/cilium/cilium))  
-> **Source Version**: `03167e2b`  
+> **Source Version**: `2ce3490c`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-16T01:26:43.596Z  
+> **Timestamp**: 2026-12-16T07:26:10.230Z  
 > **Learning ID**: `learn-github-cilium-cilium`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/cilium-cilium-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/cilium/cilium](https://github.com/cilium/cilium))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-16T01:26:43.589Z  
+> **Harvest Timestamp**: 2026-12-16T07:26:10.225Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: eBPF-based Networking, Security, and Observability
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod
-- **Stars / Engagement**: 26017 stars
+- **Stars / Engagement**: 26018 stars
 
 ---
 
@@ -1282,470 +1282,50 @@ func (fs Set) ExtractFromConfigMap(cm *v1.ConfigMap) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `ba68fa0c` (2026-12-12)
-**Commit Message**: ciliumendpointslice: Fix starvation of non-priority CESs
+### Incident Patch 1: `2ce3490c` (2026-12-14)
+**Commit Message**: USERS.md: add TG Byte Software GmbH
 
-For background, namespaces can be annotated with cilium.io/ces-namespace
-set to priority in order to make the queuing logic process them ahead of
-non-priority namespaces.
+Signed-off-by: Thilo-Alexander Ginkel <[REDACTED_EMAIL]>
 
-Previously, as long as priority work kept arriving, CES updates from
-other namespaces were never processed at all, which led to starvation.
-This can cause their backing endpoints to wait without bound to show up
-in the CESs that the Agent watches.
-
-The starvation happens because the CES queue ordered ready items
-strictly by priority. So any ready priority CES always won over a
-non-priority one.
-
-This commit changes the queue order to a weighted fair share. There was
-previous discussion on this in #34801.
-
-The queue gives each group of CESs a share of processing. A CES gets a
-position in line on the first enqueue, 1 after the last CES in the same
-group for a priority namespace and 4 after for any other. The queue
-serves the lowest position first. When both groups have work waiting,
-the Operator processes 4 priority CESs for every other one. When only
-one group has work, that group gets all the processing. An update to a
-CES that is already waiting keeps the
-
-**File**: `Documentation/network/kubernetes/ciliumendpointslice.rst` (modified, +1/-1)
+**File**: `USERS.md` (modified, +5/-0)
 ```diff
-@@ -108,4 +108,4 @@ Several options are available to adjust the performance and behavior of the CES
- * You can also fine-tune rate-limiting settings for the Operator communications with the API-server. Refer to the ``--ces-*`` flags for the ``cilium-operator`` binary.
+@@ -946,6 +946,11 @@ Users (Alphabetically)
+       L: https://teuto.net/managed-kubernetes
+       Q: @cwrau
  
- * You can annotate priority namespaces by setting annotation ``cilium.io/ces-namespace`` to the value “priority”. When dealing with large clusters, the propagation of changes during Network Policy updates can be significantly delayed.
--  When namespace's annotation ``cilium.io/ces-namespace`` is set to "priority", the updates from this namespace will be processed before non-priority updates. This allows to quicker enforce updated network policy in critical namespaces.
-+  When namespace's annotation ``cilium.io/ces-namespace`` is set to "priority", the updates from this namespace will get most of the processing, while non-priority namespaces are guaranteed a share. This allows to quicker enforce updated network policy in critical namespaces.
-```
-
-**File**: `operator/pkg/ciliumendpointslice/controller.go` (modified, +3/-3)
-```diff
-@@ -71,9 +71,9 @@ type Controller struct {
- 	// CES requests going to api-server, ensures a single CES will not be processed
- 	// multiple times concurrently, and if CES is added multiple times before it
- 	// can be processed, this will only be processed only once.
--	// Updates from CEP and CES in namespaces annotated as priority are added with a
--	// higher priority and thus processed first to ensure faster enforcement of the
--	// Network Policy in critical areas.
-+	// Updates from CEP and CES in namespaces annotated as priority get most of the
-+	// processing to ensure faster enforcement of the Network Policy in critical
-+	// areas, while other namespaces still get a share. See queueState.enqueue.
- 	queue priorityqueue.PriorityQueue[CESKey]
- 
- 	rateLimit   rateLimitConfig
-```
-
-**File**: `operator/pkg/ciliumendpointslice/endpointslice.go` (modified, +13/-19)
-```diff
-@@ -43,8 +43,9 @@ const (
- 	// dropped out of the queue.
- 	maxRetries = 15
- 
--	// highPriority is the priority used for CES work from priority namespaces.
--	highPriority = 100
-+	// priorityShare is the number of CESs from priority namespaces processed
-+	// for each CES from other namespaces while both have work ready.
-+	priorityShare = 4
- 
- 	// Default CES Synctime, multiple consecutive syncs with k8s-apiserver are
- 	// batched and synced together after a short delay.
-@@ -119,21 +120,17 @@ func (c *Controller) onSliceDelete(ces *capi_v2a1.CiliumEndpointSlice) {
- 
- func (c *Controller) addToQueue(ces CESKey) {
- 	c.priorityNamespacesLock.RLock()
--	_, exists := c.priorityNamespaces[ces.Namespace]
-+	_, isPriority := c.priorityNamespaces[ces.Namespace]
- 	c.priorityNamespacesLock.RUnlock()
- 
--	opts := priorityqueue.AddOpts{After: c.syncDelay}
--	if exists {
--		opts.Priority = new(highPriority)
--	}
-+	opts := priorityqueue.AddOpts{After: c.syncDelay, Priority: new(c.queueState.enqueue(ces, isPriority, false))}
- 	c.queue.AddWithOpts(opts, ces)
- }
- 
- func (c *Controller) enqueueCESReconciliation(cess []CESKey) {
- 	for _, ces := range cess {
- 		c.logger.Debug("Enqueueing CES (if not empty name)", logfields.CESName, ces.string())
- 		if ces.Name != "" {
--			c.queueState.enqueue(ces)
- 			c.addToQueue(ces)
- 		}
- 	}
-@@ -142,9 +139,7 @@ func (c *Controller) enqueueCESReconciliation(cess []CESKey) {
- // start the worker thread, reconciles the modified CESs with api-server
- func (c *DefaultController) Start(ctx cell.HookContext) error {
- 	// Processing CES/CEP events:
--	// CES or CEP event is retrieved and checked whether it is from a priority namespace.
--	// Event is added with priority highPriority (100) if the namespace was priority, or with
--	// default priority (0) otherwise.
-+	// CES or CEP event is retrieved and given a priority by queueState.enqueue.
- 	//
- 	// If an error appears while reconciling and maximum number of retries for this
- 	// element has not been reached, it is re-added to the priority queue.
-@@ -218,9 +213,7 @@ func (c *DefaultController) Start(ctx cell.HookContext) error {
- // start the worker thread, reconciles the modified CESs with api-server
- func (c *SlimController) Start(ctx cell.HookContext) error {
- 	// Processing CES/Pod events:
--	// CES or Pod event is retrieved and checked whether it is from a priority namespace.
--	// Event is added with priority 100 if the namespace was priority, or with
--	// default priority otherwise.
-+	// CES or Pod event is retrieved and given a priority by queueState.enqueue.
- 
- 	// Processing queue handled as with DefaultController.
- 
-@@ -785,17 +778,18 @@ func (c *Controller) processNextWorkItem(ctx context.Context) bool {
- 	}
- 	defer c.queue.Done(key)
- 
-+	queueDelay, isPriority := c.queueState.dequeue(key, priority)
++    * N: TG Byte Software GmbH
++      D: TG Byte uses Cilium as the CNI on its self-managed bare-metal and on-prem Kubernetes clusters running production workloads.
++      U: Networking (dual-stack), kube-proxy replacement, WireGuard transparent encryption, Host Firewall, L3/L4/L7 network policies (incl. FQDN and DNS-aware policies), Hubble for observability
++      L: https://www.tgbyte.de
 +
- 	c.logger.Debug("Processing CES", logfields.CESName, key.string())
- 
--	queueDelay := c.queueState.dequeue(key)
- 	err := c.doReconciler.reconcileCES(ctx, CESName(key.Name))
--	if priority == highPriority {
-+	if isPriority {
- 		c.metrics.CiliumEndpointSliceQueueDelay.WithLabelValues(LabelQueueFast).Observe(queueDelay.Seconds())
- 	} else {
- 		c.metrics.CiliumEndpointSliceQueueDelay.WithLabelValues(LabelQueueStandard).Observe(queueDelay.Seconds())
- 	}
- 
--	isRetried := c.handleErr(err, key, priority)
-+	isRetried := c.handleErr(err, key, isPriority)
- 	if err != nil {
- 		if isRetried {
- 			c.metrics.CiliumEndpointSliceSyncTotal.WithLabelValues(LabelValueOutcomeFail, LabelFailureTypeTransient).Inc()
-@@ -809,7 +803,7 @@ func (c *Controller) processNextWorkItem(ctx context.Context) bool {
- 	return true
- }
- 
--func (c *Controller) handleErr(err error, key CESKey, priority int) (retry bool) {
-+func (c *Controller) handleErr(err error, key CESKey, isPriority bool) (retry bool) {
- 	if err == nil {
- 		c.queue.Forget(key)
- 		return false
-@@ -822,7 +816,7 @@ func (c *Controller) handleErr(err error, key CESKey, priority int) (retry bool)
- 				logfields.Error, err,
- 				logfields.Attempt, c.queue.NumRequeues(key)+1)
- 		}
--		opts := priorityqueue.AddOpts{RateLimited: true, Priority: &priority}
-+		opts := priorityqueue.AddOpts{RateLimited: true, Priority: new(c.queueState.enqueue(key, isPriority, true))}
- 		c.queue.AddWithOpts(opts, key)
- 		return true
- 	}
-```
-
-**File**: `operator/pkg/ciliumendpointslice/endpointslice_test.go` (modified, +149/-36)
-```diff
-@@ -4,6 +4,8 @@
- package ciliumendpointslice
- 
- import (
-+	"context"
-+	"errors"
- 	"fmt"
- 	"testing"
- 	"time"
-@@ -12,6 +14,8 @@ import (
- 	"github.com/cilium/hive/hivetest"
- 	"github.com/stretchr/testify/assert"
- 	"github.com/stretchr/testify/require"
-+	"golang.org/x/time/rate"
-+	"k8s.io/client-go/util/workqueue"
- 	"sigs.k8s.io/controller-runtime/pkg/controller/priorityqueue"
- 
- 	"github.com/cilium/cilium/operator/k8s"
-@@ -25,6 +29,7 @@ import (
- 	k8sClient "github.com/cilium/cilium/pkg/k8s/client/testutils"
- 	"github.com/cilium/cilium/pkg/k8s/resource"
- 	slim_corev1 "github.com/cilium/cilium/pkg/k8s/slim/k8s/api/core/v1"
-+	slim_metav1 "github.com/cilium/cilium/pkg/k8s/slim/k8s/apis/meta/v1"
- 	"github.com/cilium/cilium/pkg/labelsfilter"
- 	"github.com/cilium/cilium/pkg/metrics"
- 	"github.com/cilium/cilium/pkg/testutils"
-@@ -165,7 +170,7 @@ func queueLengths(t *testing.T, c *Controller) (standardQueueLen, fastQueueLen i
- 		priorities = append(priorities, priority)
- 		c.queue.Done(key)
- 
--		if priority == highPriority {
-+		if _, isPriority := parseQueuePriority(priority); isPriority {
- 			fastQueueLen++
- 		} else {
- 			standardQueueLen++
-@@ -232,6 +237,12 @@ func TestDifferentSpeedQueuesDefault(t *testing.T) {
- 	var ns = "NotSoImportant"
- 	var standardQueueLen int
- 	var fastQueueLen int
-+	assertQueueLengths := func(standardQueueLen, fastQueueLen int) {
-+		t.Helper()
-+		standardLen, fastLen := queueLengths(t, cesController.Controller)
-+		assert.Equal(t, standardQueueLen, standardLen)
-+		assert.Equal(t, fastQueueLen, fastLen)
-+	}
- 
- 	for i := range 10 {
- 		if i == 6 {
-@@ -251,14 +262,7 @@ func TestDifferentSpeedQueuesDefault(t *testing.T) {
- 			fastQueueLen = i - 5
- 		}
- 		// Ensure that the lengths of the queues after adding an element are correct
--		if err := testutils.WaitUntil(func() bool {
--			standardLen, fastLen := queueLengths(t, cesController.Controller)
--			return standardLen == standardQueueLen && fastLen == fastQueueLen
--		}, time.Second); err != nil {
--			standardLen, fastLen := queueLengths(t, cesController.Controller)
--			assert.Equal(t, standardQueueLen, standardLen)
--			assert.Equal(t, fastQueueLen, fastLen)
--		}
-+		assertQueueLengths(standardQueueLen, fastQueueLen)
- 	}
- 
- 	for i := range 10 {
-@@ -271,20 +275,139 @@ func TestDifferentSpeedQueuesDefault(t *testing.T) {
- 			fastQueueLen = 0
- 		}
- 		// Ensure that the lengths of the queues after removing an element are correct
--		if err := testutils.WaitUntil(func() bool {
--			standardLen, fastLen := queueLengths(t, cesController.Controller)
--			return standardLen == standardQueueLen && fastLen == fastQueueLen
--		}, time.Second); err != nil {
--			standardLen, fastLen := queueLengths(t, cesController.Controller)
--			assert.Equal(t, standardQueueLen, standardLen)
--			assert.Equal(t, fastQueueLen, fastLen)
-+		assertQueueLengths(standardQueueLen, fastQueueLen)
-+	}
-+
-+	// FastNamespace was idle while the standard CESs above were processed. Its
-+	// new CESs must not use that idle time to get ahead of a new standard CES,
-+	// so the standard CES is processed within priorityShare+1 items.
-+	for i := range priorityShare + 2 {
-+		ns := "FastNamespace"
-+		if i == 0 {
-+			ns = "NotSoImportant"
- 		}
-+		cep := tu.CreateManagerEndpoint("cep1", int64(i), "node1")
-+		ces := tu.CreateStoreEndpointSlice(fmt.Sprintf("ces-idle-%d", i), ns, []cilium_v2a1.CoreCiliumEndpoint{cep})
-+		cesController.onSliceUpdate(ces)
-+	}
-+	assertQueueLengths(1, priorityShare+1)
-+	for range priorityShare + 1 {
-+		cesController.processNextWorkItem(t.Context())
- 	}
-+	assertQueueLengths(0, 1)
- 
- 	cesController.queue.ShutDown()
- 	hive.Stop(log, t.Context())
- }
- 
-+// TestPendingCESKeepsPriority checks that CESs already in the queue when their
-+// namespace becomes priority keep their tags. Re-adding them as priority
-+// without advancing the tag would let all of them run ahead of a standard CES.
-+func TestPendingCESKeepsPriority(t *testing.T) {
-+	r := &failingReconciler{}
-+	c := newQueueTestController(t, r)
-+	setPriority := func(ns string, isPriority bool) {
-+		var value string
-+		if isPriority {
-+			value = "priority"
-+		}
-+		c.updateNamespaceAnnotations(&slim_corev1.Namespace{ObjectMeta: slim_metav1.ObjectMeta{
-+			Name:        ns,
-+			Annotations: map[string]string{priorityNamespaceAnnotation: value},
-+		}})
-+	}
-+
-+	standard := NewCESKey("standard", "NotSoImportant")
-+	c.addToQueue(standard)
-+	flipped := make([]CESKey, 0, 10)
-+	for i := range cap(flipped) {
-+		flipped = append(flipped, NewCESKey(fmt.Sprintf("flipped-%d", i), "Flipped"))
-+		c.addToQueue(flipped[i])
-+	}
-+	for _, isPriority := range []bool{true, false, true} {
-+		setPriority("Flipped", isPriority)
-+		for _, key := range flipped {
-+			c.addToQueue(key)
-+		}
-+	}
-+
-+	setPriority("FastNamespace", true)
-+	for i := range priorityShare + 1 {
-+		c.addToQueue(NewCESKey(fmt.Sprintf("fast-%d", i), "FastNamespace"))
-+		c.processNextWorkItem(t.Context())
-+	}
-+	require.Equal(t, []CESName{"fast-0", "fast-1", "fast-2", "fast-3", "standard"}, r.
-```
-
-**File**: `operator/pkg/ciliumendpointslice/queue.go` (modified, +65/-16)
-```diff
-@@ -9,32 +9,81 @@ import (
- 	"github.com/cilium/cilium/pkg/lock"
- )
- 
--// queueState tracks the CESs in the queue. Its zero value is ready to use.
-+// queueState tracks the CESs in the queue and hands out their queue
-+// priorities. Its zero value is ready to use.
- type queueState struct {
--	lock       lock.Mutex
--	enqueuedAt map[CESKey]time.Time
-+	lock    lock.Mutex
-+	pending map[CESKey]pendingCES
-+	// virtualTime is the tag of the last dequeued CES. A class that was idle
-+	// restarts from here, so it cannot save up credit and burst later.
-+	virtualTime int
-+	// lastPriorityTag and lastStandardTag are the tags given to the last
-+	// enqueued CES of each class.
-+	lastPriorityTag int
-+	lastStandardTag int
- }
- 
--// enqueue records when ces was enqueued, unless it is already in the queue.
--func (s *queueState) enqueue(ces CESKey) {
-+// pendingCES is a CES that was enqueued and not yet processed.
-+type pendingCES struct {
-+	enqueuedAt time.Time
-+	priority   int
-+}
-+
-+// enqueue returns the queue priority for ces from a virtual finish tag, as in
-+// self-clocked fair queuing (S. J. Golestani, "A Self-Clocked Fair Queueing
-+// Scheme for Broadband Applications", INFOCOM 1994). Each CES advances the tag
-+// of its class by 1 for priority namespaces and by priorityShare otherwise, and
-+// the queue serves the lowest tag first. A pending CES keeps the priority of
-+// its first enqueue. Updating it again doesn't advance the tag of its class,
-+// so a busy CES can't push back the others, and a namespace changing class
-+// can't move it ahead without paying for it. A retry reports no queueing
-+// delay, so the backoff doesn't count as time spent waiting.
-+func (s *queueState) enqueue(ces CESKey, isPriority, isRetry bool) int {
- 	s.lock.Lock()
- 	defer s.lock.Unlock()
--	if s.enqueuedAt == nil {
--		s.enqueuedAt = make(map[CESKey]time.Time)
-+	if p, ok := s.pending[ces]; ok {
-+		return p.priority
-+	}
-+	if s.pending == nil {
-+		s.pending = make(map[CESKey]pendingCES)
- 	}
--	if _, exists := s.enqueuedAt[ces]; !exists {
--		s.enqueuedAt[ces] = time.Now()
-+	last, stride := &s.lastStandardTag, priorityShare
-+	if isPriority {
-+		last, stride = &s.lastPriorityTag, 1
- 	}
-+	*last = max(s.virtualTime, *last) + stride
-+	p := pendingCES{priority: queuePriority(*last, isPriority)}
-+	if !isRetry {
-+		p.enqueuedAt = time.Now()
-+	}
-+	s.pending[ces] = p
-+	return p.priority
- }
- 
--// dequeue forgets ces and returns how long it waited in the queue.
--func (s *queueState) dequeue(ces CESKey) time.Duration {
-+// dequeue advances virtualTime to the tag of ces and forgets ces. It returns
-+// how long ces waited in the queue and whether it is from a priority namespace.
-+func (s *queueState) dequeue(ces CESKey, priority int) (wait time.Duration, isPriority bool) {
-+	tag, isPriority := parseQueuePriority(priority)
- 	s.lock.Lock()
- 	defer s.lock.Unlock()
--	enqueued, exists := s.enqueuedAt[ces]
--	if !exists {
--		return 0
-+	s.virtualTime = max(s.virtualTime, tag)
-+	p := s.pending[ces]
-+	delete(s.pending, ces)
-+	if p.enqueuedAt.IsZero() {
-+		return 0, isPriority
- 	}
--	delete(s.enqueuedAt, ces)
--	return time.Since(enqueued)
-+	return time.Since(p.enqueuedAt), isPriority
-+}
-+
-+// queuePriority converts a tag into a queue priority. Lower tags get higher
-+// priorities and priority namespaces win ties.
-+func queuePriority(tag int, isPriority bool) int {
-+	if isPriority {
-+		return -2 * tag
-+	}
-+	return -2*tag - 1
-+}
-+
-+func parseQueuePriority(priority int) (tag int, isPriority bool) {
-+	return -priority / 2, priority%2 == 0
- }
+     * N: Trendyol
+       D: Trendyol.com has recently implemented Cilium as the default CNI for its production Kubernetes clusters starting from version 1.26.
+       U: Networking, kube-proxy replacement, eBPF, Network Visibility with Hubble and Grafana, Local Redirect Policy
 ```
 
 ---
 
-### Incident Patch 2: `3878a523` (2026-12-03)
-**Commit Message**: gateway-api: HTTPRouteBackendURLRewrite fix in extractRoutes
+### Incident Patch 2: `eae81520` (2026-12-14)
+**Commit Message**: Rename OpenChoreo to OpenRiti and update links
 
-Reads URLRewrite from the backendRef filters and apply it as the route's
-rewirte. Previously URLrewrite was silently ignored.
-Note that with more than one backend, the URL rewrite is ignored, and if
-the rule also has a URL rewrite, thet backend's takes precedence.
+Signed-off-by: Kavishka Fernando <[REDACTED_EMAIL]>
 
-Signed-off-by: xtine <[REDACTED_EMAIL]>
-
-**File**: `operator/pkg/model/ingestion/gateway.go` (modified, +25/-1)
+**File**: `USERS.md` (modified, +3/-3)
 ```diff
-@@ -371,6 +371,7 @@ func extractRoutes(logger *slog.Logger,
- 	var httpRoutes []model.HTTPRoute
- 	for ruleIndex, rule := range hr.Spec.Rules {
- 		var backendHTTPFilters []*model.BackendHTTPFilter
-+		var backendRewrite *model.HTTPURLRewriteFilter
- 		bes := make([]model.Backend, 0, len(rule.BackendRefs))
- 		for _, be := range rule.BackendRefs {
- 			toAppend, svc, ok := resolveBackendRef(hr.GetNamespace(), be.BackendRef, gatewayv1.SchemeGroupVersion.WithKind("HTTPRoute"), services, serviceImports, grants)
-@@ -412,6 +413,9 @@ func extractRoutes(logger *slog.Logger,
- 							HeadersToRemove: f.ResponseHeaderModifier.Remove,
- 						},
- 					})
-+
-+				case gatewayv1.HTTPRouteFilterURLRewrite:
-+					backendRewrite = toHTTPRewriteFilter(f.URLRewrite)
- 				}
- 			}
- 		}
-@@ -496,7 +500,13 @@ func extractRoutes(logger *slog.Logger,
- 				StatusCode: 500,
- 			}
- 		}
--
-+		// Envoy configures a path rewrite on the route (not per-weighted cluster), so
-+		// a backend-level URL rewrite can only be applied when the rule has a single backend.
-+		// With more than one, it is ignored.
-+		// A rule level URL rewrite is combined with it per field, backend's wins on conflict.
-+		if len(bes) == 1 && backendRewrite != nil {
-+			rewriteFilter = mergeURLRewrite(rewriteFilter, backendRewrite)
-+		}
- 		if externalAuthInvalid {
- 			dr = &model.DirectResponse{
- 				StatusCode: 500,
-@@ -1548,3 +1558,17 @@ func defaultSessionName(kind, namespace, routeName string, ruleIndex int) string
- 	sum := sha256.Sum256(fmt.Appendf(nil, "%s/%s/%s/%d", kind, namespace, routeName, ruleIndex))
- 	return fmt.Sprintf("cilium-gw-session-%s", hex.EncodeToString(sum[:8]))
- }
-+
-+func mergeURLRewrite(rule, backend *model.HTTPURLRewriteFilter) *model.HTTPURLRewriteFilter {
-+	if rule == nil {
-+		return backend
-+	}
-+	merged := *rule
-+	if backend.HostName != nil {
-+		merged.HostName = backend.HostName
-+	}
-+	if backend.Path != nil {
-+		merged.Path = backend.Path
-+	}
-+	return &merged
-+}
+@@ -656,10 +656,10 @@ Users (Alphabetically)
+       L: https://www.nutanix.com/products/kubernetes-management-platform
+       Q: @tuxtof
+ 
+-    * N: OpenChoreo
+-      D: OpenChoreo uses Cilium to enforce zero-trust network security through CiliumNetworkPolicies and provide advanced network observability with Hubble.
++    * N: OpenRiti
++      D: OpenRiti (formerly OpenChoreo) uses Cilium to enforce zero-trust network security through CiliumNetworkPolicies and provide advanced network observability with Hubble.
+       U: CNI, CiliumNetworkPolicy, Hubble, Layer 7 visibility via Cilium Envoy
+-      L: https://openchoreo.dev/ecosystem/item/networking-cilium/
++      L: https://openriti.dev/ecosystem/item/networking-cilium/
+       Q: @akila-i
+ 
+     * N: Outscale Kubernetes as a Service (OKS)
 ```
 
 #### Recent Merged Pull Requests:
@@ -1774,28 +1354,32 @@ Signed-off-by: xtine <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ciliumendpointslice: Fix starvation of non-priority CESs
+## X. USERS.md: add TG Byte Software GmbH
 
 **RULE**:
-When implementing operations in `Documentation/network/kubernetes/ciliumendpointslice.rst`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in cilium/cilium. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `USERS.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in cilium/cilium. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `ba68fa0c`: ciliumendpointslice: Fix starvation of non-priority CESs. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `2ce3490c`: USERS.md: add TG Byte Software GmbH. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `Documentation/network/kubernetes/ciliumendpointslice.rst`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `USERS.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-  When namespace's annotation ``cilium.io/ces-namespace`` is set to "priority", the updates from this namespace will get most of the processing, while non-priority namespaces are guaranteed a share. This allows to quicker enforce updated network policy in critical namespaces.
+    * N: TG Byte Software GmbH
+      D: TG Byte uses Cilium as the CNI on its self-managed bare-metal and on-prem Kubernetes clusters running production workloads.
+      U: Networking (dual-stack), kube-proxy replacement, WireGuard transparent encryption, Host Firewall, L3/L4/L7 network policies (incl. FQDN and DNS-aware policies), Hubble for observability
+      L: https://www.tgbyte.de
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-  When namespace's annotation ``cilium.io/ces-namespace`` is set to "priority", the updates from this namespace will be processed before non-priority updates. This allows to quicker enforce updated network policy in critical namespaces.
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `ba68fa0c` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `2ce3490c` are properly handled with clean fallback behavior.

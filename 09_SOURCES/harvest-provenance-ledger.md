@@ -19375,3 +19375,7 @@ Every entry in this ledger must capture:
 | `learn-huggingface-nvidia-nvidia-nemotron-labs-dory1-0-4b-bf16` | `https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory1.0-4B-BF16` | `hf-nvidia-` | Multi-dimensional audit evidence | 2026-12-16T07:13:43.270Z |
 | `learn-github-oshai-kotlin-logging` | `https://github.com/oshai/kotlin-logging` | `eebf59ec` | Multi-dimensional audit evidence | 2026-12-16T07:13:50.491Z |
 | `learn-github-slatedb-slatedb` | `https://github.com/slatedb/slatedb` | `b9c64652` | Multi-dimensional audit evidence | 2026-12-16T07:13:58.344Z |
+| `learn-huggingface-orcarouter-orcacyber-nano-1-0` | `https://huggingface.co/orcarouter/OrcaCyber-Nano-1.0` | `hf-orcarou` | Multi-dimensional audit evidence | 2026-12-16T07:25:53.942Z |
+| `learn-github-max-sixty-worktrunk` | `https://github.com/max-sixty/worktrunk` | `b18c2309` | Multi-dimensional audit evidence | 2026-12-16T07:25:57.877Z |
+| `learn-github-geoportapp-geoport-desktop` | `https://github.com/GeoPortApp/GeoPort` | `7b5a1691` | Multi-dimensional audit evidence | 2026-12-16T07:26:03.827Z |
+| `learn-github-cilium-cilium` | `https://github.com/cilium/cilium` | `2ce3490c` | Multi-dimensional audit evidence | 2026-12-16T07:26:12.059Z |

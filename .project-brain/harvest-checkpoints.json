@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-16T07:13:58.354Z",
+  "last_updated": "2026-12-16T07:26:12.071Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3621,14 +3621,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-max-sixty-worktrunk",
-      "content_hash": "321aa52f9bc315f424d73f68438258a749b6da0d210a8134ab8f0eef2c58d031",
-      "verified_at": "2026-12-14T19:39:02.008Z",
+      "content_hash": "384f546722b3c369a851b8943517fa36fe52bc04fd68a2cdecfaeeeb7fb51b19",
+      "verified_at": "2026-12-16T07:25:57.888Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-14T19:39:02.008Z"
+      "last_updated": "2026-12-16T07:25:57.888Z"
     },
     "mattermost/mattermost": {
       "repository": "mattermost/mattermost",
@@ -5136,14 +5136,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-cilium-cilium",
-      "content_hash": "4920b15f9ce540933397f5c957113112d9e4ce0f53b7d0b9c6df70542a15a6b3",
-      "verified_at": "2026-12-16T01:26:45.392Z",
+      "content_hash": "5ebb0f28150ecfaa927397f7f5db2db41a8d3300f45c77d7819bc4a8b5e3cf5b",
+      "verified_at": "2026-12-16T07:26:12.070Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T01:26:45.392Z"
+      "last_updated": "2026-12-16T07:26:12.070Z"
     },
     "SeekStorm/SeekStorm": {
       "repository": "SeekStorm/SeekStorm",
@@ -15681,14 +15681,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-orcarouter-orcacyber-nano-1-0",
-      "content_hash": "619af29136d7320e26c412619789035e77e43270b877b9c039faac007a0deec6",
-      "verified_at": "2026-12-08T04:48:52.078Z",
+      "content_hash": "787120c8972309ddf383a50d1bfbf2c272a0ef15e403f0f88a416b12788b92d8",
+      "verified_at": "2026-12-16T07:25:53.954Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T04:48:52.078Z"
+      "last_updated": "2026-12-16T07:25:53.954Z"
     },
     "Ryder-Sun/Meldwork": {
       "repository": "Ryder-Sun/Meldwork",
@@ -20661,14 +20661,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-geoportapp-geoport-desktop",
-      "content_hash": "bb85f6b436946c2979410e4f65c26a51de22a935885f36633297e36359cad7a8",
-      "verified_at": "2026-12-06T07:06:09.259Z",
+      "content_hash": "5dd711a4f9e069020b251e8bcca9b4697857c77fbdc1d25c790298a491a8e2cd",
+      "verified_at": "2026-12-16T07:26:03.897Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-06T07:06:09.259Z"
+      "last_updated": "2026-12-16T07:26:03.897Z"
     },
     "AtomicChat/Ternary-Bonsai-2.5-27B-Uncensored-GGUF": {
       "repository": "AtomicChat/Ternary-Bonsai-2.5-27B-Uncensored-GGUF",

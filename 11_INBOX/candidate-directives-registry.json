@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-16T07:14:06.707Z",
+  "last_updated": "2026-12-16T07:26:23.154Z",
   "directives": [
     {
       "id": "CD-001",
@@ -155230,6 +155230,61 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-16",
       "domain_letter": "K"
+    },
+    {
+      "id": "CD-3LI4",
+      "directive_title": "fix integration tests that could not fail",
+      "source_repo": "max-sixty/worktrunk",
+      "source_commit": "b18c2309",
+      "staged_file": "11_INBOX/candidate-directives/CD-3LI4-fix-integration-tests-that-could-not-fail.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-16",
+      "domain_letter": "D"
+    },
+    {
+      "id": "CD-3Q4L",
+      "directive_title": "update loopback tunnel setup guide & v5.2 details [skip ci]",
+      "source_repo": "GeoPortApp/geoport-desktop",
+      "source_commit": "7b5a1691",
+      "staged_file": "11_INBOX/candidate-directives/CD-3Q4L-update-loopback-tunnel-setup-guide-v5-2-details-skip-ci.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence (LOCAL_MACHINE_PATH_DETECTED: Contains local workstation or hardcoded developer path)",
+      "date_staged": "2026-12-16",
+      "domain_letter": "I"
+    },
+    {
+      "id": "CD-3WFZ",
+      "directive_title": "USERS.md: add TG Byte Software GmbH",
+      "source_repo": "cilium/cilium",
+      "source_commit": "2ce3490c",
+      "staged_file": "11_INBOX/candidate-directives/CD-3WFZ-users-md-add-tg-byte-software-gmbh.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-16",
+      "domain_letter": "B"
+    },
+    {
+      "id": "CD-40BK",
+      "directive_title": "test: fix integration tests that could not fail",
+      "source_repo": "max-sixty-worktrunk-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-40BK-test-fix-integration-tests-that-could-not-fail.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-16",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-44OH",
+      "directive_title": "docs: update loopback tunnel setup guide & v5.2 details [skip ci]",
+      "source_repo": "geoportapp-geoport-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-44OH-docs-update-loopback-tunnel-setup-guide-v5-2-details-skip-ci.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records; LOCAL_MACHINE_PATH_DETECTED: Contains local workstation or hardcoded developer path",
+      "date_staged": "2026-12-16",
+      "domain_letter": "I"
     }
   ]
 }
