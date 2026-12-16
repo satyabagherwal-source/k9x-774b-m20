@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-16T13:36:07.523Z",
+  "updated_at": "2026-12-16T14:07:24.409Z",
   "stats": {
-    "total_discovered": 19301,
-    "approved_pending_harvest": 18357,
+    "total_discovered": 19304,
+    "approved_pending_harvest": 18359,
     "harvested_count": 0,
-    "rejected_count": 944,
+    "rejected_count": 945,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 18318,
+      "COMMUNITY_AND_EXPERT": 18321,
       "OFFICIAL_DOCUMENTATION": 560,
       "STANDARDS_AND_SPECIFICATIONS": 238,
       "ENGINEERING_BLOGS": 11,
@@ -418044,6 +418044,65 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/react-hook-form-react-hook-form-learnings.md",
         "fileName": "react-hook-form-react-hook-form-learnings.md"
+      }
+    },
+    "SRC-85EA1AE94769": {
+      "id": "SRC-85EA1AE94769",
+      "url": "https://github.com/nginx/kubernetes-ingress/issues/10980",
+      "title": "https://github.com/nginx/kubernetes-ingress/issues/10980",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-16T14:07:24.051Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/nginx-kubernetes-ingress-learnings.md",
+        "fileName": "nginx-kubernetes-ingress-learnings.md"
+      }
+    },
+    "SRC-A62536910410": {
+      "id": "SRC-A62536910410",
+      "url": "https://github.com/nginx/kubernetes-ingress/issues/7778",
+      "title": "https://github.com/nginx/kubernetes-ingress/issues/7778",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-16T14:07:24.219Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/nginx-kubernetes-ingress-learnings.md",
+        "fileName": "nginx-kubernetes-ingress-learnings.md"
+      }
+    },
+    "SRC-6178722D7F9F": {
+      "id": "SRC-6178722D7F9F",
+      "url": "http://{endpoint.public_ip/",
+      "title": "http://{endpoint.public_ip/",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-16T14:07:24.409Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/nginx-kubernetes-ingress-learnings.md",
+        "fileName": "nginx-kubernetes-ingress-learnings.md"
       }
     }
   }

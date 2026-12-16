@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-16T13:36:12.129Z",
+  "last_updated": "2026-12-16T14:07:25.161Z",
   "total_records": 4220,
   "domains": {
     "A": {
@@ -26469,8 +26469,8 @@
       "title": "Architecture Intelligence: nginx/kubernetes-ingress Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nginx-kubernetes-ingress-architecture-intelligence-nginx-kubernetes-ingress-core.md",
       "repository": "nginx/kubernetes-ingress",
-      "content_hash": "f57beb973194952e1259816bd3b07b2dbdcd71d2bb62b87e57462c4691efce3a",
-      "created_at": "2026-12-15T09:31:57.789Z"
+      "content_hash": "9a90f2860c15a0c00c70207e59459c9f634971fd5c2755f7c07735abe5b27bba",
+      "created_at": "2026-12-16T14:07:18.054Z"
     },
     "domain_intelligence-technical-construction-intelligence-rustls-rustls-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-rustls-rustls-core-invariants",
@@ -26487,8 +26487,8 @@
       "title": "Architecture Intelligence: nginx-kubernetes-ingress-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nginx-kubernetes-ingress-learnings-architecture-intelligence-nginx-kubernetes-in.md",
       "repository": "nginx-kubernetes-ingress-learnings",
-      "content_hash": "4e20c41584e960a3f1ee0c7818b81f089ba3d93237efc726bac99b9054a1cce3",
-      "created_at": "2026-12-15T09:32:54.173Z"
+      "content_hash": "49db53585ea5790bf5c04316a21bc285cddb295b42bcad68552263c410f85186",
+      "created_at": "2026-12-16T14:07:25.161Z"
     },
     "domain_intelligence-technical-construction-intelligence-rustls-rustls-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-rustls-rustls-learnings-core-invariants",
@@ -30771,8 +30771,8 @@
       "title": "Research & Knowledge Intelligence: FastVideo/FastH3-Omni-Comfy Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-fastvideo-fasth3-omni-comfy-research-knowledge-intelligence-fastvideo-fasth3-.md",
       "repository": "FastVideo/FastH3-Omni-Comfy",
-      "content_hash": "eaa58f42d31e74a09bc0599016e537705a452d5365a0fe087239dfa2fd37eec3",
-      "created_at": "2026-12-08T09:14:30.498Z"
+      "content_hash": "66d119846e3b14eb6fc01961797dc7445f4b4b201716d7ac4fab1bf3c7adca2b",
+      "created_at": "2026-12-16T14:07:06.073Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-fastvideo-fasth3-omni-comfy-learnings-core-in": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-fastvideo-fasth3-omni-comfy-learnings-core-in",
@@ -30780,8 +30780,8 @@
       "title": "Research & Knowledge Intelligence: hf-fastvideo-fasth3-omni-comfy-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-fastvideo-fasth3-omni-comfy-learnings-research-knowledge-intelligence-hf-fast.md",
       "repository": "hf-fastvideo-fasth3-omni-comfy-learnings",
-      "content_hash": "4461e834120fddae413fcc007a2f2a0b0168688aec6f4149f8670383e7314ed9",
-      "created_at": "2026-12-08T09:15:07.158Z"
+      "content_hash": "2b7e0e6fd5235a4730e1a6df315c2c06334b971c740be301f24b676aa0b92979",
+      "created_at": "2026-12-16T14:07:23.184Z"
     },
     "domain_intelligence-research-knowledge-intelligence-baidu-unlimited-ocr-2-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-baidu-unlimited-ocr-2-core-invariants",
@@ -51011,8 +51011,8 @@
       "title": "Quality & Verification Intelligence: Kuddev/pebrel Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-kuddev-pebrel-quality-verification-intelligence-kuddev-pebrel-core-invariants.md",
       "repository": "Kuddev/pebrel",
-      "content_hash": "b474183513205cc054924c42a0c39aec7896622ccb530709248b0556fe1fcf27",
-      "created_at": "2026-11-28T20:59:36.467Z"
+      "content_hash": "314b5f4a513d7e86b0c2f4ddd497102720eedbf131f9cfc4d1016c114a24c75c",
+      "created_at": "2026-12-16T14:07:09.788Z"
     },
     "domain_intelligence-quality-verification-intelligence-kuddev-pebrel-learnings-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-kuddev-pebrel-learnings-core-invariants",
@@ -51020,8 +51020,8 @@
       "title": "Quality & Verification Intelligence: kuddev-pebrel-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-kuddev-pebrel-learnings-quality-verification-intelligence-kuddev-pebrel-learning.md",
       "repository": "kuddev-pebrel-learnings",
-      "content_hash": "f3aaac4d8a8d4413f92304957070de1877ec4d0b227943e0635471aecebecf78",
-      "created_at": "2026-11-28T20:59:47.081Z"
+      "content_hash": "1d4550f3a1a9567edfbd294c4728f5aa49883057f29ea2785b936da0d1634a14",
+      "created_at": "2026-12-16T14:07:22.223Z"
     },
     "domain_intelligence-research-knowledge-intelligence-appwrite-appwrite-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-appwrite-appwrite-core-invariants",

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-16T13:35:28.610Z",
+  "last_updated": "2026-12-16T14:07:17.374Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -5181,14 +5181,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-kuddev-pebrel",
-      "content_hash": "0516a5765a87460acd24b6f959c787b8d2614f6bb8ff89679adfb8d49f801b5f",
-      "verified_at": "2026-12-14T23:57:38.017Z",
+      "content_hash": "1a5c26c1a748397799d1f2f63d37aa42a1159fdbee832c4c1770d87c5bffae34",
+      "verified_at": "2026-12-16T14:07:09.051Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-14T23:57:38.017Z"
+      "last_updated": "2026-12-16T14:07:09.051Z"
     },
     "alibaba/formily": {
       "repository": "alibaba/formily",
@@ -10056,14 +10056,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nginx-kubernetes-ingress",
-      "content_hash": "fd127e62ae253a9376046b82bf4fc661fe1ac5e5742a4e5805cb164387e08c95",
-      "verified_at": "2026-12-15T09:31:56.997Z",
+      "content_hash": "672e26e7be50ca22d896f09d0099dde4a12f226bebf064bc4005bc5406e5acdd",
+      "verified_at": "2026-12-16T14:07:17.374Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-15T09:31:56.997Z"
+      "last_updated": "2026-12-16T14:07:17.374Z"
     },
     "milvus-io/milvus": {
       "repository": "milvus-io/milvus",
@@ -16326,14 +16326,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-fastvideo-fasth3-omni-comfy",
-      "content_hash": "f9895ea99335b80d0b2873d60d3e6b5ed11245e26fafe4acf71aa411d0bdded1",
-      "verified_at": "2026-12-08T09:14:30.212Z",
+      "content_hash": "5062efda74ac346944f25e5a12618f5a4f00395b50d954592b5b82520647e464",
+      "verified_at": "2026-12-16T14:07:05.721Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T09:14:30.212Z"
+      "last_updated": "2026-12-16T14:07:05.721Z"
     },
     "YoanWai/agent-manager": {
       "repository": "YoanWai/agent-manager",

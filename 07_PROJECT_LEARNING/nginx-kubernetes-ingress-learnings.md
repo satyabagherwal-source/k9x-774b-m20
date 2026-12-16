@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/nginx-kubernetes-ingress-learnings.md`  
 > **Source**: github ([https://github.com/nginx/kubernetes-ingress](https://github.com/nginx/kubernetes-ingress))  
-> **Source Version**: `1de759a3`  
+> **Source Version**: `706c1f31`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-15T09:31:55.043Z  
+> **Timestamp**: 2026-12-16T14:07:15.612Z  
 > **Learning ID**: `learn-github-nginx-kubernetes-ingress`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nginx-kubernetes-ingress-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/nginx/kubernetes-ingress](https://github.com/nginx/kubernetes-ingress))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-15T09:31:54.919Z  
+> **Harvest Timestamp**: 2026-12-16T14:07:15.607Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: NGINX and  NGINX Plus Ingress Controllers for Kubernetes
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: pyproject.toml, go.mod, README.md
-- **Stars / Engagement**: 5121 stars
+- **Stars / Engagement**: 5123 stars
 
 ---
 
@@ -1437,8 +1437,8 @@ func main() {
   **Post-Mortem & Fix Analysis**:
   > ## [Codecov](https://app.codecov.io/gh/nginx/kubernetes-ingress/pull/11637?dropdown=coverage&src=pr&el=h1&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=nginx) Report :white_check_mark: All modified and coverable lines are covered by tests. :white_check_mark: Project coverage is 72.13%. Comparing base ([`33fec4b`](https://app.codecov.io/gh/nginx/kubernetes-ingress/commit/33fec4b4227b9507357f2f52324570a2858fc108?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=nginx)) to head ([`89e1a7a`](https://app.codecov.io/gh/nginx/kubernetes-ingress/commit/89e1a7a6f86fdca13d5d127619dc7eb8e3aac4b2?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=nginx)). :warning: Report is 1 commits behind head on release-5.8.  <details><summary>Additional details and impacted files</summary>    ```diff @@               Coverage Diff 
 
-- **Issue #11578** (2026-12-01): **Hash TLS Passthrough unix socket file names**
-  *Symptoms*: ### Proposed changes  TLS Passthrough TransportServers listen on a unix socket at /var/lib/nginx/passthrough-<namespace>_<name>.sock. Linux limits unix socket paths to 107 characters, so any TransportServer whose namespace and name add up to more than 74 characters produces a path NGINX rejects ("too long path in the unix domain socket"). Without -enable-config-safety the bad config stays on disk and every later reload fails, for every resource, until the TransportServer is fixed or deleted.  Name the socket after the sha256 hex of "<namespace>/<name>" instead. The path is always 96 characters, whatever the length of the namespace and name. The socket path is only used inside NIC (the TransportServer listen directive and the TLS Passthrough hosts map), and leftover sockets are removed on startup, so upgrading needs no migration.  - Add -tls-passthrough-hashed-socket-names (default true) and the controller.tlsPassthroughHashedSocketNames Helm value. - With the flag off, keep the <namespace>_<name> names, log a warning on startup, and reject TLS Passthrough TransportServers whose socket path would exceed the limit during validation, so they never reach NGINX. - To find which TransportServer a socket belongs to, read the listen directive in /etc/nginx/stream-conf.d/ts_<namespace>_<name>.conf or run: echo -n "<namespace>/<name>" | sha256sum  Docs PR incoming  ### Linked issue  Fixes #11040  ### How I tested  Multiple unit, chart, and integration tests.  ### AI assistance  Claude 
+- **Issue #11587** (2026-12-16): **prevent skipping NGINX reloads when a resource fails during EndpointSlice update**
+  *Symptoms*: ### Proposed changes  When `-enable-config-safety` is enabled, an EndpointSlice change rebuilds the config of every Ingress, mergeable Ingress, VirtualServer and TransportServer that uses the Service. In each of the four `UpdateEndpoints` methods, the first resource that failed to rebuild made the method return immediately. This skipped rebuilding any other resources and prevented an NGIN reload. NGINX would then keep routing to stale pod IPs, returning 504s, until an unrelated change triggered a reload.   This PR records each resource's error and continues to the next resource instead of returning. NGINX is then reloaded so every resource that rebuilt successfully gets the new endpoints. A resource whose config is rejected keeps its last valid config, as before.  The endpoint loops no longer call `deferReload()` just because an earlier resource succeeded as, with these changes, a rejected resource no longer prevents the next healthy resource from updating through the Plus API.  ### Linked issue  Closes https://github.com/nginx/kubernetes-ingress/issues/10980  ### How I tested  - Unit test   - Added `TestUpdateEndpointsContinuesPastFailingResource`. It covers all four resource types, including a rejected resource between two healthy ones, all-rejected updates, unchanged configuration, and pending reloads. - Integration test   - Added `test_endpoint_slice_update_with_rejected_ingress`. It changes one EndpointSlice and checks that both healthy Ingresses reach t
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1455,140 +1455,518 @@ func main() {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `1de759a3` (2026-12-14)
-**Commit Message**: Update docker.io/library/golang Docker tag to v1.27.5 (main) (#11626)
+### Incident Patch 1: `706c1f31` (2026-12-16)
+**Commit Message**: prevent skipping NGINX reloads when a resource fails during EndpointSlice update (#11587)
 
-Update docker.io/library/golang Docker tag to v1.27.5
+* collect errors in updateEndpoint functions to ensure resource failure doesn't prevent a reload
 
-| datasource | package                  | from   | to     |
-| ---------- | ------------------------ | ------ | ------ |
-| docker     | docker.io/library/golang | 1.27.4 | 1.27.5 |
+* add unit tests
 
-Signed-off-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
-Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
+* avoid unnecessary reloads after EndpointSlice update failures
 
-**File**: `build/Dockerfile` (modified, +1/-1)
+**File**: `internal/configs/batch_reload_test.go` (modified, +2/-2)
 ```diff
-@@ -29,7 +29,7 @@ ARG UBI10_PACKAGES_IMAGE=${GHCR_REGISTRY}/nginx/dependencies/nginx-ubi:ubi10@sha
+@@ -702,8 +702,8 @@ func (m *failOnNameManager) CreateConfig(name string, content []byte) (bool, err
+ }
  
- 
- ############################################# External dependency images #############################################
--FROM ${DOCKER_REGISTRY}/library/golang:1.27.4-alpine@sha256:0a5f7fe796599ff487605987432e7619ae45beeb2fba4c2ce0b907879932aebf AS golang-builder
-+FROM ${DOCKER_REGISTRY}/library/golang:1.27.5-alpine@sha256:116c17d8c68fa18fe4d06e6701246279c4640780f2b45d91282fa33b3bc8e3b1 AS golang-builder
- FROM ${GHCR_REGISTRY}/nginx/alpine-fips:0.6.0-alpine3.24@sha256:2122f993efed0ba145bfc118699f042a7c7dce82274d01e7f72ed3884cdfed4b AS alpine-fips-3.24
- FROM ${UBI10_PACKAGES_IMAGE} AS ubi10-packages
- FROM ${DOCKER_REGISTRY}/redhat/ubi10-minimal:10.3-1794499233@sha256:fb2f7f857cc60d88e3fad19da505083a682ca4569d7b55a61f64aaa43641f741 AS ubi-minimal
-```
-
----
-
-### Incident Patch 2: `68f3cd6b` (2026-12-14)
-**Commit Message**: Update golang.org/x (main) (#11606)
-
-Update golang.org/x
-
-| datasource | package             | from    | to      |
-| ---------- | ------------------- | ------- | ------- |
-| go         | golang.org/x/crypto | v0.59.0 | v0.61.0 |
-| go         | golang.org/x/tools  | v0.53.0 | v0.54.0 |
-
-Signed-off-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
-Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
-
-**File**: `Makefile` (modified, +1/-1)
-```diff
-@@ -89,7 +89,7 @@ TELEMETRY_ENDPOINT            ?= oss.edge.df.f5.com:443
- # renovate: datasource=github-releases depName=golangci/golangci-lint
- GOLANGCI_LINT_VERSION         ?= v2.16.0 ## The version of golangci-lint to use
- # renovate: datasource=go depName=golang.org/x/tools
--GOIMPORTS_VERSION             ?= v0.53.0 ## The version of goimports to use
-+GOIMPORTS_VERSION             ?= v0.54.0 ## The version of goimports to use
- # renovate: datasource=go depName=mvdan.cc/gofumpt
- GOFUMPT_VERSION               ?= v0.12.0 ## The version of gofumpt to use
+ // TestBatchPartialEndpointFailureStillReloads pins the UpdateEndpoints* loops: when a
+-// later resource fails after an earlier one in the same call was written, the loop must
+-// call deferReload(), otherwise ReloadForBatchUpdates(false) is a silent no-op.
++// later resource fails after an earlier config changed, the loop must still request
++// a reload so ReloadForBatchUpdates(false) applies the change.
+ func TestBatchPartialEndpointFailureStillReloads(t *testing.T) {
+ 	t.Parallel()
  
 ```
 
-**File**: `go.mod` (modified, +7/-7)
+**File**: `internal/configs/configurator.go` (modified, +74/-55)
 ```diff
-@@ -19,7 +19,7 @@ require (
- 	go.opentelemetry.io/otel v1.47.0
- 	go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc v1.47.0
- 	go.yaml.in/yaml/v4 v4.0.0
--	golang.org/x/crypto v0.59.0
-+	golang.org/x/crypto v0.61.0
- 	k8s.io/api v0.37.2
- 	k8s.io/apiextensions-apiserver v0.37.2
- 	k8s.io/apimachinery v0.37.2
-@@ -128,15 +128,15 @@ require (
- 	go.yaml.in/yaml/v2 v2.4.5 // indirect
- 	go.yaml.in/yaml/v3 v3.0.5 // indirect
- 	golang.org/x/exp v0.0.0-20261007192929-f45ad48fbe92 // indirect
--	golang.org/x/mod v0.42.0 // indirect
--	golang.org/x/net v0.62.0 // indirect
-+	golang.org/x/mod v0.43.0 // indirect
-+	golang.org/x/net v0.64.0 // indirect
- 	golang.org/x/oauth2 v0.38.0 // indirect
- 	golang.org/x/sync v0.25.0 // indirect
--	golang.org/x/sys v0.50.0 // indirect
--	golang.org/x/term v0.48.0 // indirect
--	golang.org/x/text v0.44.0 // indirect
-+	golang.org/x/sys v0.51.0 // indirect
-+	golang.org/x/term v0.49.0 // indirect
-+	golang.org/x/text v0.45.0 // indirect
- 	golang.org/x/time v0.16.0 // indirect
--	golang.org/x/tools v0.52.0 // indirect
-+	golang.org/x/tools v0.53.0 // indirect
- 	google.golang.org/genproto/googleapis/api v0.0.0-20260928230214-8a89bd6388cc // indirect
- 	google.golang.org/genproto/googleapis/rpc v0.0.0-20260928230214-8a89bd6388cc // indirect
- 	google.golang.org/grpc v1.83.2 // indirect
+@@ -3,6 +3,7 @@ package configs
+ import (
+ 	"bytes"
+ 	"encoding/json"
++	"errors"
+ 	"fmt"
+ 	"slices"
+ 	"strings"
+@@ -493,20 +494,21 @@ func (cnf *Configurator) hasActiveEmptyHostIngress() bool {
+ 	return false
+ }
+ 
+-func (cnf *Configurator) syncDefaultServerConfig() error {
++func (cnf *Configurator) syncDefaultServerConfig() (bool, error) {
+ 	if cnf.hasActiveEmptyHostIngress() {
+-		return nil
++		return false, nil
+ 	}
+ 
+ 	defaultCfg := cnf.buildDefaultServerConfig()
+ 	content, err := cnf.templateExecutor.ExecuteIngressConfigTemplate(&defaultCfg)
+ 	if err != nil {
+-		return fmt.Errorf("error generating default server config: %w", err)
++		return false, fmt.Errorf("error generating default server config: %w", err)
+ 	}
+-	if _, err := cnf.nginxManager.CreateConfig(DefaultServerConfigName, content); err != nil {
+-		return fmt.Errorf("error writing default server config: %w", err)
++	changed, err := cnf.nginxManager.CreateConfig(DefaultServerConfigName, content)
++	if err != nil {
++		return false, fmt.Errorf("error writing default server config: %w", err)
+ 	}
+-	return nil
++	return changed, nil
+ }
+ 
+ // addOrUpdateIngress returns a bool that specifies if the underlying config
+@@ -551,18 +553,20 @@ func (cnf *Configurator) addOrUpdateIngress(ingEx *IngressEx) (changed bool, war
+ 	if configName != name {
+ 		if current, exists := cnf.ingresses[name]; exists && !current.ValidHosts[emptyHostName] {
+ 			cnf.nginxManager.DeleteConfig(name)
++			configChanged = true
+ 		}
+ 	}
+ 
+ 	cnf.ingresses[name] = ingEx
+ 	if (cnf.isPlus && cnf.isPrometheusEnabled) || cnf.isLatencyMetricsEnabled {
+ 		cnf.updateIngressMetricsLabels(ingEx, nginxCfg.Upstreams)
+ 	}
+-	if err := cnf.syncDefaultServerConfig(); err != nil {
++	defaultChanged, err := cnf.syncDefaultServerConfig()
++	if err != nil {
+ 		cnf.deferReload()
+ 		return false, warnings, fmt.Errorf("error syncing default server config for ingress %v: %w", name, err)
+ 	}
+-	return configChanged, warnings, nil
++	return configChanged || defaultChanged, warnings, nil
+ }
+ 
+ // AddOrUpdateMergeableIngress adds or updates NGINX configuration for the Ingress resources with Mergeable Types.
+@@ -616,6 +620,7 @@ func (cnf *Configurator) addOrUpdateMergeableIngress(mergeableIngs *MergeableIng
+ 	if configName != name {
+ 		if current, exists := cnf.ingresses[name]; exists && !current.ValidHosts[emptyHostName] {
+ 			cnf.nginxManager.DeleteConfig(name)
++			changed = true
+ 		}
+ 	}
+ 
+@@ -631,12 +636,13 @@ func (cnf *Configurator) addOrUpdateMergeableIngress(mergeableIngs *MergeableIng
+ 	if (cnf.isPlus && cnf.isPrometheusEnabled) || cnf.isLatencyMetricsEnabled {
+ 		cnf.updateIngressMetricsLabels(mergeableIngs.Master, nginxCfg.Upstreams)
+ 	}
+-	if err := cnf.syncDefaultServerConfig(); err != nil {
++	defaultChanged, err := cnf.syncDefaultServerConfig()
++	if err != nil {
+ 		cnf.deferReload()
+ 		return false, warnings, fmt.Errorf("error syncing default server config for mergeable ingress %v: %w", name, err)
+ 	}
+ 
+-	return changed, warnings, nil
++	return changed || defaultChanged, warnings, nil
+ }
+ 
+ func (cnf *Configurator) updateVirtualServerMetricsLabels(virtualServerEx *VirtualServerEx, upstreams []version2.Upstream) {
+@@ -1202,7 +1208,7 @@ func (cnf *Configurator) DeleteIngress(key string, skipReload bool) error {
+ 	delete(cnf.ingresses, name)
+ 	delete(cnf.minions, name)
+ 	delete(cnf.mergeableIngresses, name)
+-	if err := cnf.syncDefaultServerConfig(); err != nil {
++	if _, err := cnf.syncDefaultServerConfig(); err != nil {
+ 		cnf.deferReload()
+ 		return fmt.Errorf("error syncing default server config after deleting ingress %v: %w", key, err)
+ 	}
+@@ -1295,15 +1301,16 @@ func (cnf *Configurator) UpdateEndpoints(ingExes []*IngressEx) (Warnings, error)
+ 	l := nl.LoggerFromContext(cnf.CfgParams.Context)
+ 	reloadPlus := false
+ 	allWarnings := newWarnings()
++	var errs []error
++	configChanged := false
+ 
+-	for i, ingEx := range ingExes {
+-		_, warnings, err := cnf.addOrUpdateIngress(ingEx)
++	for _, ingEx := range ingExes {
++		changed, warnings, err := cnf.addOrUpdateIngress(ingEx)
+ 		if err != nil {
+-			if i > 0 {
+-				cnf.deferReload() // an earlier resource was already written
+-			}
+-			return allWarnings, fmt.Errorf("error adding or updating ingress %v/%v: %w", ingEx.Ingress.Namespace, ingEx.Ingress.Name, err)
++			errs = append(errs, fmt.Errorf("error adding or updating ingress %v/%v: %w", ingEx.Ingress.Namespace, ingEx.Ingress.Name, err))
++			continue
+ 		}
++		configChanged = configChanged || changed
+ 		allWarnings.Add(warnings)
+ 
+ 		if cnf.isPlus {
+@@ -1315,44 +1322,44 @@ func (cnf *Configurator) UpdateEndpoints(ingExes []*IngressEx) (Warnings, error)
+ 		}
+ 	}
+ 
+-	if cnf.isPlus && !reloadPlus && !cnf.plusWritesSuppressed() {
++	if !cnf.needsEndpointReload(configChanged, reloadPlus) {
+ 		nl.Debug(l, "No need to reload nginx")
+-		return allWarnings, nil
++		return allWarnings, errors.Join(errs...)
+ 	}
+ 
+ 	if err := cnf.Reload(nginx.ReloadForEndpointsUpdate); err != nil {
+-		return allWarnings, fmt.Errorf("error reloading NGIN
 ```
 
-**File**: `go.sum` (modified, +14/-14)
+**File**: `internal/configs/configurator_test.go` (modified, +216/-4)
 ```diff
-@@ -307,29 +307,29 @@ go.yaml.in/yaml/v3 v3.0.5 h1:N6y/pJk8buWs9NY5ERU2HSMfm+IuD/OtfdAnq6kESPw=
- go.yaml.in/yaml/v3 v3.0.5/go.mod h1:HVTZu1O7/Vkt2N+BFy8Zza+lnLsABggaTM2ZpNIGuKg=
- go.yaml.in/yaml/v4 v4.0.0 h1:/LG1pNO84Z4l603j/xMn69CcS5OYhMQ/f7l2LoQUGuw=
- go.yaml.in/yaml/v4 v4.0.0/go.mod h1:aZqd9kCMsGL7AuUv/m/PvWLdg5sjJsZ4oHDEnfPPfY0=
--golang.org/x/crypto v0.59.0 h1:xS2jhqYbzNrpvkWP2YTDf4TJwBy3ykR03i8vFDxEc7c=
--golang.org/x/crypto v0.59.0/go.mod h1:veDyUwATGs3c+vN3VfTbzViMGXeTBk3WyhBOkn+F/4U=
-+golang.org/x/crypto v0.61.0 h1:+NM0C+V6ik1W6g+IfnOCluS/oMe9xRcsUPWL5QRmLqU=
-+golang.org/x/crypto v0.61.0/go.mod h1:TGXmdml0XUWQoOrnHpTCpkjJrNiVRC+uPNmK7V7E5Zs=
- golang.org/x/exp v0.0.0-20261007192929-f45ad48fbe92 h1:kc+Gi2MFkd0KWtdDlVxVwjw4KB98/77usJDFj+6YFQ8=
- golang.org/x/exp v0.0.0-20261007192929-f45ad48fbe92/go.mod h1:SRjTzy5WcYqRRqquLUvHeeovSwLO0CZ3xcltZNO4Fck=
--golang.org/x/mod v0.42.0 h1:ICeL3t2L30ljSPHHxDnR4fqVcBt/zR2zJAb9juavmQg=
--golang.org/x/mod v0.42.0/go.mod h1:u5fzIrRInkL8MaO1cbRkUHT64v303YIT5KEqpNr7jRs=
--golang.org/x/net v0.62.0 h1:18ELalfM5+XNRwzM2nYqXsZQ9ByS1uhj2O/U7+5jqRY=
--golang.org/x/net v0.62.0/go.mod h1:WgDCOTH8iwtB66T4/GfI94AHo/hhdb7Hah9NDseQfiI=
-+golang.org/x/mod v0.43.0 h1:MFuq5J6s35W9D3IjkwyWc9vHh0nENOrt5K8Iof4ofmg=
-+golang.org/x/mod v0.43.0/go.mod h1:4ec1JnuyBz5+FIVhg86UsA39YG8BpnrZdJYSNHmGzHY=
-+golang.org/x/net v0.64.0 h1:53ifrhEzp+ONK30skBCpjs0ucZyn/eIpWUhqQQjrFNM=
-+golang.org/x/net v0.64.0/go.mod h1:gOcQcV4PHo2QhD63hJ2d6hB5KrznRWNqYXmFsfIVSWc=
- golang.org/x/oauth2 v0.38.0 h1:uW7XQbcu1eoiQS7uMJvLOjPMl04bTbmY1VeRPxvbspI=
- golang.org/x/oauth2 v0.38.0/go.mod h1:IxwZNxUULJmpBFf9K/9NTMSIfZZuvuTy1gGxhigP/58=
- golang.org/x/sync v0.25.0 h1:dJnifr0nMV8/SBnBvdo4eSGGnrc3O4FFx6IqvtLcmRs=
- golang.org/x/sync v0.25.0/go.mod h1:sUUOizhqBxiL6pEWpqNLUiaJn1ShEbZ6BBqskPbjZm0=
- golang.org/x/sys v0.6.0/go.mod h1:oPkhp1MJrh7nUepCBck5+mAzfO9JrbApNNgaTdGDITg=
--golang.org/x/sys v0.50.0 h1:dkKZEFTEKaLr1sjhs0WiKqoi8Jj5nHbS3Njmx1UoMJs=
--golang.org/x/sys v0.50.0/go.mod h1:hNLxWAXmnKAxqDtdwIYC4bM9oQPEecfsnNMuSxOs3og=
--golang.org/x/term v0.48.0 h1:G6UU1eiSB8nl3DzeUGt7Mg+2SctI8tPS6Z5/mBt6cOk=
--golang.org/x/term v0.48.0/go.mod h1:BRDLHCZr2SUjIeBHHpRyQeC9xzSAVbzY2rvKgafnHf4=
--golang.org/x/text v0.44.0 h1:YItdp/mQNGnsmrgpcdA5yQ3bnRxCfo/Tj/iByGW9GGo=
--golang.org/x/text v0.44.0/go.mod h1:S4FR1waQ9LbjQTls97SyRjDaUUVkaM+cXwwuG/G+MwY=
-+golang.org/x/sys v0.51.0 h1:GiQbI5SIsPK6ijvHbEJTccHfVpu1NeUOzk2I0ojkU/s=
-+golang.org/x/sys v0.51.0/go.mod h1:hNLxWAXmnKAxqDtdwIYC4bM9oQPEecfsnNMuSxOs3og=
-+golang.org/x/term v0.49.0 h1:oW3KVlANijdXEC55bgoaNdUeP5RwPj3Wlfc+I41q3+U=
-+golang.org/x/term v0.49.0/go.mod h1:98Ti7e/jKtf56IfbLHjzwo63eyvRZGwnEtVJcqzstEM=
-+golang.org/x/text v0.45.0 h1:cld7bVBlRl50y3P0xk8sJHwwJGrV9w1Nl2dBJV9SHvs=
-+golang.org/x/text v0.45.0/go.mod h1:HyjXI45nxFL2/k49Jgo8aVuS9htpab6JRFtRaNntmaU=
- golang.org/x/time v0.16.0 h1:vMb6ptszcQMkcwiRTAuNNU50gom6++Q/6gY2hDM6VDE=
- golang.org/x/time v0.16.0/go.mod h1:rVKOqvZeKvrDKTQiAHJ7wmwP0RzleSphoEA9RcdLA0s=
--golang.org/x/tools v0.52.0 h1:ryxg4U63oaUYk7uOLTF37n43f4qgtGvqV4Ioit1BaEs=
--golang.org/x/tools v0.52.0/go.mod h1:ItcP5UNaVGG+Yc4eIYmaFLNJ4soEopkx5Y2d4lcEurs=
-+golang.org/x/tools v0.53.0 h1:T3bIVp3zjHG9/aEiFk6BXxFh5/Vcbk7JA5hRq1cG8IU=
-+golang.org/x/tools v0.53.0/go.mod h1:vg+Vrb7y5mTTtxZLTdbTK8G745wcaLcsCtgCWgQONCI=
- golang.org/x/tools/go/expect v0.1.1-deprecated h1:jpBZDwmgPhXsKZC6WhL20P4b/wmnpsEAGHaNy0n/rJM=
- golang.org/x/tools/go/expect v0.1.1-deprecated/go.mod h1:eihoPOH+FgIqa3FpoTwguz/bVUSGBlGQU67vpBeOrBY=
- golang.org/x/tools/go/packages/packagestest v0.1.1-deprecated h1:1h2MnaIAIXISqTFKdENegdpAgUXz6NrPEsbIeWaBRvM=
+@@ -7,6 +7,8 @@ import (
+ 	"fmt"
+ 	"reflect"
+ 	"regexp"
++	"slices"
++	"strings"
+ 	"sync"
+ 	"testing"
+ 
+@@ -476,6 +478,44 @@ func (m *recordingFakeManager) UpdateServersInPlus(upstream string, servers []st
+ 	return nil
+ }
+ 
++// endpointFailureManager simulates per-resource config write failures, such as a
++// config that `nginx -t` rejects under -enable-config-safety. CreateConfig and
++// CreateStreamConfig fail for any name in failNames and record successful validations.
++// Reloads and Plus API writes are counted by the embedded recordingBatchManager.
++type endpointFailureManager struct {
++	*recordingBatchManager
++	failNames map[string]bool
++	unchanged bool
++	validated []string
++}
++
++func newEndpointFailureManager(failNames ...string) *endpointFailureManager {
++	m := &endpointFailureManager{
++		recordingBatchManager: newRecordingBatchManager(),
++		failNames:             map[string]bool{},
++	}
++	for _, name := range failNames {
++		m.failNames[name] = true
++	}
++	return m
++}
++
++func (m *endpointFailureManager) record(name string) (bool, error) {
++	if m.failNames[name] {
++		return false, fmt.Errorf("simulated config write failure for %s", name)
++	}
++	m.validated = append(m.validated, name)
++	return !m.unchanged, nil
++}
++
++func (m *endpointFailureManager) CreateConfig(name string, _ []byte) (bool, error) {
++	return m.record(name)
++}
++
++func (m *endpointFailureManager) CreateStreamConfig(name string, _ []byte) (bool, error) {
++	return m.record(name)
++}
++
+ func TestUpdatePlusExternalAuthEndpoints(t *testing.T) {
+ 	t.Parallel()
+ 	tests := []struct {
+@@ -621,11 +661,183 @@ func TestUpdateEndpointsMergeableIngressFailsWithInvalidTemplate(t *testing.T) {
+ 	}
+ }
+ 
++// endpointFailureKind describes one UpdateEndpoints* function under test.
++type endpointFailureKind struct {
++	name                 string
++	configName           func(name string) string
++	update               func(cnf *Configurator, names []string) error
++	apiWrites            func(m *endpointFailureManager) int32
++	apiWritesPerResource int
++}
++
++// endpointFailureVariant describes one ordering of healthy and failing resources.
++type endpointFailureVariant struct {
++	name        string
++	isPlus      bool
++	order       []string
++	unchanged   bool
++	pending     bool
++	wantReloads int32
++}
++
++func namedCafeIngressEx(name string) *IngressEx {
++	ingEx := createCafeIngressEx()
++	ingEx.Ingress.Name = name
++	return &ingEx
++}
++
++func namedMergeableCafeIngress(name string) *MergeableIngresses {
++	m := createMergeableCafeIngress()
++	m.Master.Ingress.Name = name
++	return m
++}
++
++func namedCafeVSEx(name string) *VirtualServerEx {
++	vsEx := cafeVSExWithEndpoints("10.0.0.1:80")
++	vsEx.VirtualServer.Name = name
++	return vsEx
++}
++
++func namedDNSTSEx(name string) *TransportServerEx {
++	tsEx := dnsTSExWithEndpoints("10.0.0.1:5353")
++	tsEx.TransportServer.Name = name
++	return tsEx
++}
++
++func buildEach[T any](names []string, build func(string) T) []T {
++	out := make([]T, 0, len(names))
++	for _, n := range names {
++		out = append(out, build(n))
++	}
++	return out
++}
++
++// TestUpdateEndpointsContinuesPastFailingResource checks that with -enable-config-safety,
++// a resource whose config fails to rebuild during an EndpointSlice update must not stop
++// the remaining resources from being updated, or stop NGINX from being reloaded or
++// updated via the Plus API.
++func TestUpdateEndpointsContinuesPastFailingResource(t *testing.T) {
++	t.Parallel()
++
++	httpAPIWrites := func(m *endpointFailureManager) int32 { return m.updateServersInPlus.Load() }
++
++	kinds := []endpointFailureKind{
++		{
++			name: "Ingress",
++			configName: func(name string) string {
++				return objectMetaToFileName(&namedCafeIngressEx(name).Ingress.ObjectMeta)
++			},
++			update: func(cnf *Configurator, names []string) error {
++				_, err := cnf.UpdateEndpoints(buildEach(names, namedCafeIngressEx))
++				return err
++			},
++			apiWrites:            httpAPIWrites,
++			apiWritesPerResource: 2, // coffee and tea
++		},
++		{
++			name: "MergeableIngress",
++			configName: func(name string) string {
++				return objectMetaToFileName(&namedMergeableCafeIngress(name).Master.Ingress.ObjectMeta)
++			},
++			update: func(cnf *Configurator, names []string) error {
++				_, err := cnf.UpdateEndpointsMergeableIngress(buildEach(names, namedMergeableCafeIngress))
++				return err
++			},
++			apiWrites:            httpAPIWrites,
++			apiWritesPerResource: 2, // one upstream per minion
++		},
++		{
++			name: "VirtualServer",
++			configName: func(name string) string {
++				return getFileNameForVirtualServer(namedCafeVSEx(name).VirtualServer)
++			},
++			update: func(cnf *Configurator, names []string) error {
++				_, err := cnf.UpdateEndpointsForVirtualServers(buildEach(names, namedCafeVSEx))
++				return err
++			},
++			apiWrites:            httpAPIWrites,
++			apiWritesPerResource: 1,
++		},
++		{
++			name: "TransportServer",
++			configName: func(name string) string {
++				return getFileNameForTransportServer(namedDNSTSEx(name).TransportServer)
++			},
++			
+```
+
+**File**: `internal/k8s/controller.go` (modified, +3/-4)
+```diff
+@@ -1363,12 +1363,11 @@ func (lbc *LoadBalancerController) sync(task task) {
+ 		// On NGINX Plus, UpdateEndpoints*/updatePlusEndpoints* apply the
+ 		// change via the Plus API during the batch (see
+ 		// Configurator.isPlusAPIEnabled) and only fall back to Reload() on
+-		// API failure. On OSS, those same functions always call Reload().
++		// API failure or when a reload is already pending. On OSS, those
++		// functions call Reload() when config changed or a reload is pending.
+ 		// Either way, Configurator marks the batch dirty itself whenever that
+ 		// matters: Reload() sets reloadDeferred when it no-ops, and the
+-		// UpdateEndpoints* functions also call it directly if they abort
+-		// after an earlier resource in the same call already wrote its
+-		// config (see Configurator.deferReload). ReloadForBatchUpdates
++		// per-resource helpers mark partial writes on failure. ReloadForBatchUpdates
+ 		// honors reloadDeferred at batch end — so this path no longer needs
+ 		// to infer "was a reload needed" from the task Kind or from
+ 		// syncEndpointSlices's return value. See
+```
+
+**File**: `internal/k8s/endpoint_slice.go` (modified, +3/-3)
+```diff
+@@ -59,9 +59,9 @@ func (nsi *namespacedInformer) addEndpointSliceHandler(handlers cache.ResourceEv
+ }
+ 
+ // Every Configurator call reachable from here (directly, or via the
+-// updateNumberOfIngressControllerReplicas early return below) must mark the
+-// batch dirty on its own error path when it can have already written config
+-// before failing — see the invariant documented on Configurator.deferReload.
++// updateNumberOfIngressControllerReplicas early return below) must request a
++// reload for pending config even when a resource fails — see Configurator.Reload
++// and Configurator.deferReload.
+ // sync() no longer forces a reload at the end of an endpointslice-only batch
+ // (https://github.com/nginx/kubernetes-ingress/issues/7778), so that
+ // deferral is the only thing standing between a partially-applied write and
+```
+
+**File**: `internal/k8s/reload_invariant_test.go` (modified, +4/-5)
+```diff
+@@ -22,9 +22,9 @@ import (
+ // pending (see the invariant documented on Configurator.deferReload). Every
+ // entry on this list has been checked to either honor that invariant or to
+ // not need to (the two state-only accessors, which never write NGINX
+-// config). The four UpdateEndpoints* entries call Configurator.deferReload from
+-// their loops once an earlier iteration wrote; the three AddOrUpdate* entries
+-// rely on their addOrUpdate* helpers calling it on post-write errors.
++// config). The four UpdateEndpoints* entries continue past errors and decide
++// at the end whether to reload. Both they and the AddOrUpdate* entries rely
++// on per-resource helpers to call deferReload on post-write errors.
+ //
+ // If this test fails because it found a method NOT on this list: a new
+ // Configurator call was added somewhere reachable from an endpointslice-only
+@@ -47,8 +47,7 @@ import (
+ // functions) without that cost.
+ var configuratorCallAllowlist = map[string]bool{
+ 	// Reached directly from syncEndpointSlices for ordinary (non-controller)
+-	// resources. All four already mark the batch dirty on error via
+-	// Configurator.deferReload.
++	// resources. All four reach the reload decision even on resource errors.
+ 	"UpdateEndpoints":                    true,
+ 	"UpdateEndpointsMergeableIngress":    true,
+ 	"UpdateEndpointsForVirtualServers":   true,
+```
+
+**File**: `tests/suite/test_config_rollback_ingress.py` (modified, +132/-0)
+```diff
+@@ -1,9 +1,11 @@
+ """Tests for config rollback with Ingress resources."""
+ 
+ import copy
++from ipaddress import ip_address
+ 
+ import pytest
+ import yaml
++from kubernetes.client import DiscoveryV1Api
+ from settings import TEST_DATA
+ from suite.utils.custom_assertions import (
+     assert_ingress_conf_not_exists,
+@@ -16,19 +18,26 @@
+     create_ingress,
+     create_ingress_from_yaml,
+     create_items_from_yaml,
++    create_service,
+     delete_common_app,
+     delete_ingress,
+     delete_items_from_yaml,
++    delete_namespace,
+     ensure_connection_to_public_endpoint,
+     generate_e2e_run_id,
+     get_e2e_run_selector,
+     get_events_for_object,
+     get_first_pod_name,
+     get_ingress_nginx_template_conf,
++    get_pod_list,
++    get_reload_count,
+     get_ts_nginx_template_conf,
+     replace_configmap,
+     replace_ingress,
++    retry_get_until_body_contains,
+     wait_before_test,
++    wait_for_event,
++    wait_for_reload,
+     wait_until_all_pods_are_ready,
+ )
+ from suite.utils.yaml_utils import get_first_ingress_host_from_yaml, get_name_from_yaml
+@@ -451,3 +460,126 @@ def test_configmap_partial_rollback(
+         delete_ingress(kube_apis.networking_v1, ingress2_name, test_namespace)
+         delete_ingress(kube_apis.networking_v1, ingress3_name, test_namespace)
+         wait_before_test()
++
++
++@pytest.mark.ingresses
++@pytest.mark.parametrize(
++    "ingress_controller",
++    [{"extra_args": ["-enable-config-safety", "-enable-snippets", "-enable-prometheus-metrics"]}],
++    indirect=True,
++)
++class TestConfigRollbackIngressEndpointSlice:
++    def test_endpoint_slice_update_with_rejected_ingress(
++        self,
++        request,
++        kube_apis,
++        cli_arguments,
++        ingress_controller,
++        ingress_controller_prerequisites,
++        ingress_controller_endpoint,
++        test_namespace,
++        e2e_run_id,
++    ):
++        if request.config.getoption("--skip-fixture-teardown") == "no":
++            request.addfinalizer(lambda: delete_namespace(kube_apis.v1, test_namespace))
++
++        create_example_app(kube_apis, "simple", test_namespace, e2e_run_id=e2e_run_id)
++        selector = get_e2e_run_selector(e2e_run_id)
++        backends = []
++        for app in ("backend1", "backend2"):
++            backend_selector = f"{selector},app={app}"
++            wait_until_all_pods_are_ready(kube_apis.v1, test_namespace, backend_selector)
++            backends.append(get_pod_list(kube_apis.v1, test_namespace, backend_selector)[0])
++        backend1, backend2 = backends
++
++        # A selectorless Service lets the test swap backends in one EndpointSlice event.
++        service_name = "rollback-backend"
++        create_service(
++            kube_apis.v1,
++            test_namespace,
++            {"metadata": {"name": service_name}, "spec": {"ports": [{"port": 80, "targetPort": 8080}]}},
++        )
++        discovery = DiscoveryV1Api(kube_apis.v1.api_client)
++        slice_name = discovery.create_namespaced_endpoint_slice(
++            test_namespace,
++            {
++                "metadata": {
++                    "name": service_name,
++                    "labels": {
++                        "kubernetes.io/service-name": service_name,
++                        "endpointslice.kubernetes.io/managed-by": "nginx-ingress-e2e",
++                    },
++                },
++                "addressType": f"IPv{ip_address(backend1.status.pod_ip).version}",
++                "ports": [{"port": 8080, "protocol": "TCP"}],
++                "endpoints": [{"addresses": [backend1.status.pod_ip], "conditions": {"ready": True}}],
++            },
++        ).metadata.name
++
++        # NIC reconciles Ingresses in hostname order: healthy A, rejected B, healthy C.
++        healthy_hosts = ("a-endpoint-rollback.example.com", "c-endpoint-rollback.example.com")
++        rejected_name = "b-endpoint-rollback"
++        endpoint = ingress_controller_endpoint
++        url = f"http://{endpoint.public_ip}:{endpoint.port}/backend1"
++        metrics_url = f"http://{endpoint.public_ip}:{endpoint.metrics_port}/metrics"
++
++        def create_test_ingress(host, manifest):
++            with open(manifest) as f:
++                ingress = yaml.safe_load(f)
++            ingress["metadata"]["name"] = host.split(".")[0]
++            rule = ingress["spec"]["rules"][0]
++            rule["host"] = host
++            rule["http"]["paths"][0]["backend"]["service"]["name"] = service_name
++            create_ingress(kube_apis.networking_v1, test_namespace, ingress)
++
++        def assert_routes_to(backend):
++            backend_identity = f"Server name: {backend.metadata.name}"
++            for host in healthy_hosts:
++                response = retry_get_until_body_contains(url, host, backend_identity)
++                assert (
++                    response.status_code == 200 and backend_identity in response.text
++                ), f"{host} did not reach {backend.metadata.name}"
++
++        for host in healthy_hosts:
++            create_test_ingress(
 ```
 
 #### Recent Merged Pull Requests:
@@ -1617,28 +1995,30 @@ Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Update docker.io/library/golang Docker tag to v1.27.5 (main)
+## X. prevent skipping NGINX reloads when a resource fails during EndpointSlice update
 
 **RULE**:
-When implementing operations in `build/Dockerfile`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in nginx/kubernetes-ingress. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `internal/configs/batch_reload_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in nginx/kubernetes-ingress. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `1de759a3`: Update docker.io/library/golang Docker tag to v1.27.5 (main). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `706c1f31`: prevent skipping NGINX reloads when a resource fails during EndpointSlice update. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `build/Dockerfile`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `internal/configs/batch_reload_test.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-FROM ${DOCKER_REGISTRY}/library/golang:1.27.5-alpine@sha256:116c17d8c68fa18fe4d06e6701246279c4640780f2b45d91282fa33b3bc8e3b1 AS golang-builder
+// later resource fails after an earlier config changed, the loop must still request
+// a reload so ReloadForBatchUpdates(false) applies the change.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-FROM ${DOCKER_REGISTRY}/library/golang:1.27.4-alpine@sha256:0a5f7fe796599ff487605987432e7619ae45beeb2fba4c2ce0b907879932aebf AS golang-builder
+// later resource fails after an earlier one in the same call was written, the loop must
+// call deferReload(), otherwise ReloadForBatchUpdates(false) is a silent no-op.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `1de759a3` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `706c1f31` are properly handled with clean fallback behavior.

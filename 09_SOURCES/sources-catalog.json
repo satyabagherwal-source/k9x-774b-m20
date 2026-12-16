@@ -3373,10 +3373,10 @@
     "repository": "Kuddev/pebrel",
     "platform": "github",
     "sourceUrl": "https://github.com/Kuddev/pebrel",
-    "sourceVersion": "2e07a827",
+    "sourceVersion": "a9145f6f",
     "license": "GPL-3.0",
-    "contentHash": "0516a5765a87460acd24b6f959c787b8d2614f6bb8ff89679adfb8d49f801b5f",
-    "lastHarvestedAt": "2026-12-14T23:57:38.008Z",
+    "contentHash": "1a5c26c1a748397799d1f2f63d37aa42a1159fdbee832c4c1770d87c5bffae34",
+    "lastHarvestedAt": "2026-12-16T14:07:09.042Z",
     "learningId": "learn-github-kuddev-pebrel"
   },
   "alibaba-formily": {
@@ -6663,10 +6663,10 @@
     "repository": "nginx/kubernetes-ingress",
     "platform": "github",
     "sourceUrl": "https://github.com/nginx/kubernetes-ingress",
-    "sourceVersion": "1de759a3",
+    "sourceVersion": "706c1f31",
     "license": "Apache-2.0",
-    "contentHash": "fd127e62ae253a9376046b82bf4fc661fe1ac5e5742a4e5805cb164387e08c95",
-    "lastHarvestedAt": "2026-12-15T09:31:56.986Z",
+    "contentHash": "672e26e7be50ca22d896f09d0099dde4a12f226bebf064bc4005bc5406e5acdd",
+    "lastHarvestedAt": "2026-12-16T14:07:17.364Z",
     "learningId": "learn-github-nginx-kubernetes-ingress"
   },
   "milvus-io-milvus": {
@@ -10865,8 +10865,8 @@
     "sourceUrl": "https://huggingface.co/FastVideo/FastH3-Omni-Comfy",
     "sourceVersion": "hf-fastvideo-fasth3-omni-comfy",
     "license": "Open-Source",
-    "contentHash": "f9895ea99335b80d0b2873d60d3e6b5ed11245e26fafe4acf71aa411d0bdded1",
-    "lastHarvestedAt": "2026-12-08T09:14:30.204Z",
+    "contentHash": "5062efda74ac346944f25e5a12618f5a4f00395b50d954592b5b82520647e464",
+    "lastHarvestedAt": "2026-12-16T14:07:05.703Z",
     "learningId": "learn-huggingface-fastvideo-fasth3-omni-comfy"
   },
   "yoanwai-agent-manager": {

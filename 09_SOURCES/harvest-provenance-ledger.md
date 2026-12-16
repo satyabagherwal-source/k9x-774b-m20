@@ -19467,3 +19467,6 @@ Every entry in this ledger must capture:
 | `learn-github-actions-actions-runner-controller` | `https://github.com/actions/actions-runner-controller` | `7102a4f4` | Multi-dimensional audit evidence | 2026-12-16T13:35:21.737Z |
 | `learn-github-ydb-platform-ydb` | `https://github.com/ydb-platform/ydb` | `33597e7b` | Multi-dimensional audit evidence | 2026-12-16T13:35:28.600Z |
 | `learn-dom-h-a5d7cea9` | `project://react-hook-form-react-hook-form` | `d27da762` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/react-hook-form-react-hook-form-learnings.md` | 2026-12-16T13:36:07.355Z |
+| `learn-huggingface-fastvideo-fasth3-omni-comfy` | `https://huggingface.co/FastVideo/FastH3-Omni-Comfy` | `hf-fastvid` | Multi-dimensional audit evidence | 2026-12-16T14:07:05.703Z |
+| `learn-github-kuddev-pebrel` | `https://github.com/Kuddev/pebrel` | `a9145f6f` | Multi-dimensional audit evidence | 2026-12-16T14:07:09.042Z |
+| `learn-github-nginx-kubernetes-ingress` | `https://github.com/nginx/kubernetes-ingress` | `706c1f31` | Multi-dimensional audit evidence | 2026-12-16T14:07:17.364Z |

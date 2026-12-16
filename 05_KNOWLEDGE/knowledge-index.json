@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-16T13:36:12.464Z",
+  "last_updated": "2026-12-16T14:07:25.457Z",
   "total_verified_learnings": 9333,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 36737,
+  "total_items": 36741,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -221370,8 +221370,8 @@
       "slug": "nginx-kubernetes-ingress",
       "platform": "github",
       "source_url": "https://github.com/nginx/kubernetes-ingress",
-      "source_version": "1de759a3",
-      "content_hash": "fd127e62ae253a9376046b82bf4fc661fe1ac5e5742a4e5805cb164387e08c95",
+      "source_version": "706c1f31",
+      "content_hash": "672e26e7be50ca22d896f09d0099dde4a12f226bebf064bc4005bc5406e5acdd",
       "dossier_path": "07_PROJECT_LEARNING/nginx-kubernetes-ingress-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nginx-kubernetes-ingress-learnings.md",
       "promoted_rules": [
@@ -221464,6 +221464,11 @@
           "number": 14145,
           "title": "Update docker.io/library/golang Docker tag to v1.27.5 (main)",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14427,
+          "title": "prevent skipping NGINX reloads when a resource fails during EndpointSlice update",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -221471,7 +221476,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-15T09:31:56.542Z",
+      "verified_at": "2026-12-16T14:07:16.979Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -221525,10 +221530,10 @@
       "relative_path": "08_VERIFICATION/nginx-kubernetes-ingress-verification-protocol-empirical-defect-shield-for-nginx.md",
       "title": "Verification Protocol: Empirical Defect Shield for nginx/kubernetes-ingress",
       "repository": "nginx/kubernetes-ingress",
-      "source_version": "1de759a3",
-      "content_hash": "3d57b63512226c7a81cf8cc5257b39b2a9a1923bc7ccb10e147d4a0cf2659423",
+      "source_version": "706c1f31",
+      "content_hash": "ba7e213530e2fa4c6782bfbfcb93efec1b97212e1e6b0981d4189557a5ea58e7",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T09:31:58.137Z"
+      "persisted_at": "2026-12-16T14:07:18.408Z"
     },
     "domain_intelligence-research-knowledge-intelligence-vercel-labs-agent-desktop-learnings-core-invaria": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-vercel-labs-agent-desktop-learnings-core-invaria",
@@ -221586,9 +221591,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for nginx-kubernetes-ingress-learnings",
       "repository": "nginx-kubernetes-ingress-learnings",
       "source_version": "HEAD",
-      "content_hash": "ec01194dd9eb4938c9dc1d0a9fea7569026982202eb33479f43fd54a983595c0",
+      "content_hash": "ff23dd837fdc5c803d01925cd844707db74a2be9f6c50576ecc0561b07505565",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T09:32:54.547Z"
+      "persisted_at": "2026-12-16T14:07:25.457Z"
     },
     "learn-huggingface-timm-mobilenetv3_small_100-lamb_in1k": {
       "learning_id": "learn-huggingface-timm-mobilenetv3_small_100-lamb_in1k",
@@ -256689,8 +256694,8 @@
       "slug": "kuddev-pebrel",
       "platform": "github",
       "source_url": "https://github.com/Kuddev/pebrel",
-      "source_version": "2e07a827",
-      "content_hash": "0516a5765a87460acd24b6f959c787b8d2614f6bb8ff89679adfb8d49f801b5f",
+      "source_version": "a9145f6f",
+      "content_hash": "1a5c26c1a748397799d1f2f63d37aa42a1159fdbee832c4c1770d87c5bffae34",
       "dossier_path": "07_PROJECT_LEARNING/kuddev-pebrel-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/kuddev-pebrel-learnings.md",
       "promoted_rules": [
@@ -256768,6 +256773,11 @@
           "number": 14070,
           "title": "Empirical Invariant Guard in bashrc",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14426,
+          "title": "Empirical Invariant Guard in ssh_connect.rs",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -256775,7 +256785,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-14T23:57:37.568Z",
+      "verified_at": "2026-12-16T14:07:08.647Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -256815,10 +256825,10 @@
       "relative_path": "08_VERIFICATION/kuddev-pebrel-verification-protocol-empirical-defect-shield-for-kuddev-pebrel.md",
       "title": "Verification Protocol: Empirical Defect Shield for Kuddev/pebrel",
       "repository": "Kuddev/pebrel",
-      "source_version": "2e07a827",
-      "content_hash": "d117d92211aa1a9e8cb492b112246ea710b2d5fc3e70f0d83758f2490ecde70e",
+      "source_version": "a9145f6f",
+      "content_hash": "31dd03bfd7c49d3c903a0e68ce3c64f8e73e476db48e89eb59cfd738af73a727",
       "domain_letter": "K",
-      "persisted_at": "2026-12-14T23:57:39.170Z"
+      "persisted_at": "2026-12-16T14:07:10.153Z"
     },
     "domain_intelligence-architecture-intelligence-kuddev-pebrel-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-kuddev-pebrel-learnings-core-invariants",
@@ -256840,9 +256850,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for kuddev-pebrel-learnings",
       "repository": "kuddev-pebrel-learnings",
       "source_version": "HEAD",
-      "content_hash": "f0eba16453327e2e57156816e52527958e61226b57f08f21dcf7b66a142eb409",
+      "content_hash": "aa5f2d665d1040b1e0585d5bec75aa1f1c31c4ff3d16aadb5319ba96adb62bd6",
       "domain_letter": "K",
-      "persisted_at": "2026-12-14T23:57:58.058Z"
+      "persisted_at": "2026-12-16T14:07:22.518Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-black-forest-labs-flux-3-image-klein-comfy-le": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-black-forest-labs-flux-3-image-klein-comfy-le",
@@ -276791,10 +276801,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nginx-kubernetes-ingress-architecture-intelligence-nginx-kubernetes-ingress-core.md",
       "title": "Architecture Intelligence: nginx/kubernetes-ingress Core Invariants",
       "repository": "nginx/kubernetes-ingress",
-      "source_version": "1de759a3",
-      "content_hash": "f57beb973194952e1259816bd3b07b2dbdcd71d2bb62b87e57462c4691efce3a",
+      "source_version": "706c1f31",
+      "content_hash": "9a90f2860c15a0c00c70207e59459c9f634971fd5c2755f7c07735abe5b27bba",
       "domain_letter": "G",
-      "persisted_at": "2026-12-15T09:31:57.789Z"
+      "persisted_at": "2026-12-16T14:07:18.054Z"
     },
     "learn-github-rustls-rustls": {
       "learning_id": "learn-github-rustls-rustls",
@@ -277070,9 +277080,9 @@
       "title": "Architecture Intelligence: nginx-kubernetes-ingress-learnings Core Invariants",
       "repository": "nginx-kubernetes-ingress-learnings",
       "source_version": "HEAD",
-      "content_hash": "4e20c41584e960a3f1ee0c7818b81f089ba3d93237efc726bac99b9054a1cce3",
+      "content_hash": "49db53585ea5790bf5c04316a21bc285cddb295b42bcad68552263c410f85186",
       "domain_letter": "G",
-      "persisted_at": "2026-12-15T09:32:54.173Z"
+      "persisted_at": "2026-12-16T14:07:25.161Z"
     },
     "domain_intelligence-technical-construction-intelligence-rustls-rustls-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-rustls-rustls-learnings-core-invariants",
@@ -298508,7 +298518,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/FastVideo/FastH3-Omni-Comfy",
       "source_version": "hf-fastvideo-fasth3-omni-comfy",
-      "content_hash": "f9895ea99335b80d0b2873d60d3e6b5ed11245e26fafe4acf71aa411d0bdded1",
+      "content_hash": "5062efda74ac346944f25e5a12618f5a4f00395b50d954592b5b82520647e464",
       "dossier_path": "07_PROJECT_LEARNING/hf-fastvideo-fasth3-omni-comfy-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-fastvideo-fasth3-omni-comfy-learnings.md",
       "promoted_rules": [],
@@ -298517,7 +298527,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-08T09:14:29.897Z",
+      "verified_at": "2026-12-16T14:07:05.318Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -298534,9 +298544,9 @@
       "title": "Research & Knowledge Intelligence: FastVideo/FastH3-Omni-Comfy Core Invariants",
       "repository": "FastVideo/FastH3-Omni-Comfy",
       "source_version": "hf-fastvideo-fasth3-omni-comfy",
-      "content_hash": "eaa58f42d31e74a09bc0599016e537705a452d5365a0fe087239dfa2fd37eec3",
+      "content_hash": "66d119846e3b14eb6fc01961797dc7445f4b4b201716d7ac4fab1bf3c7adca2b",
       "domain_letter": "D",
-      "persisted_at": "2026-12-08T09:14:30.498Z"
+      "persisted_at": "2026-12-16T14:07:06.073Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-fastvideo-fasth3-omni-comfy-learnings-core-in": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-fastvideo-fasth3-omni-comfy-learnings-core-in",
@@ -298546,9 +298556,9 @@
       "title": "Research & Knowledge Intelligence: hf-fastvideo-fasth3-omni-comfy-learnings Core Invariants",
       "repository": "hf-fastvideo-fasth3-omni-comfy-learnings",
       "source_version": "HEAD",
-      "content_hash": "4461e834120fddae413fcc007a2f2a0b0168688aec6f4149f8670383e7314ed9",
+      "content_hash": "2b7e0e6fd5235a4730e1a6df315c2c06334b971c740be301f24b676aa0b92979",
       "domain_letter": "D",
-      "persisted_at": "2026-12-08T09:15:07.158Z"
+      "persisted_at": "2026-12-16T14:07:23.184Z"
     },
     "learn-huggingface-baidu-unlimited-ocr-2": {
       "learning_id": "learn-huggingface-baidu-unlimited-ocr-2",
@@ -390610,10 +390620,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-kuddev-pebrel-quality-verification-intelligence-kuddev-pebrel-core-invariants.md",
       "title": "Quality & Verification Intelligence: Kuddev/pebrel Core Invariants",
       "repository": "Kuddev/pebrel",
-      "source_version": "d41783f2",
-      "content_hash": "b474183513205cc054924c42a0c39aec7896622ccb530709248b0556fe1fcf27",
+      "source_version": "a9145f6f",
+      "content_hash": "314b5f4a513d7e86b0c2f4ddd497102720eedbf131f9cfc4d1016c114a24c75c",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T20:59:36.467Z"
+      "persisted_at": "2026-12-16T14:07:09.788Z"
     },
     "rule-11148": {
       "learning_id": "rule-11148",
@@ -390649,9 +390659,9 @@
       "title": "Quality & Verification Intelligence: kuddev-pebrel-learnings Core Invariants",
       "repository": "kuddev-pebrel-learnings",
       "source_version": "HEAD",
-      "content_hash": "f3aaac4d8a8d4413f92304957070de1877ec4d0b227943e0635471aecebecf78",
+      "content_hash": "1d4550f3a1a9567edfbd294c4728f5aa49883057f29ea2785b936da0d1634a14",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T20:59:47.081Z"
+      "persisted_at": "2026-12-16T14:07:22.223Z"
     },
     "rule-11149": {
       "learning_id": "rule-11149",
@@ -514468,6 +514478,58 @@
       "content_hash": "58249931535d1a4c1c6236936eeeab207d1376cefc7d1e0151ec7bf6c311aefe",
       "domain_letter": "G",
       "persisted_at": "2026-12-16T13:36:11.765Z"
+    },
+    "rule-14426": {
+      "learning_id": "rule-14426",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14426,
+      "title": "Empirical Invariant Guard in ssh_connect.rs",
+      "source_url": "https://github.com/Kuddev/pebrel",
+      "source_version": "a9145f6f",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-16T14:07:08.647Z"
+    },
+    "candidate_directive-empirical-invariant-guard-in-ssh_connect-rs": {
+      "item_id": "candidate_directive-empirical-invariant-guard-in-ssh_connect-rs",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-FSIO-empirical-invariant-guard-in-ssh_connect-rs.md",
+      "title": "Empirical Invariant Guard in ssh_connect.rs",
+      "repository": "kuddev-pebrel-learnings",
+      "source_version": "HEAD",
+      "content_hash": "b11330dede7306aca4118bc72fea0a95bc04acac3c18e14e07ea949a1176934f",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-16T14:07:21.890Z"
+    },
+    "rule-14427": {
+      "learning_id": "rule-14427",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14427,
+      "title": "prevent skipping NGINX reloads when a resource fails during EndpointSlice update",
+      "source_url": "https://github.com/nginx/kubernetes-ingress",
+      "source_version": "706c1f31",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-16T14:07:16.979Z"
+    },
+    "candidate_directive-prevent-skipping-nginx-reloads-when-a-resource-fails-during-endpointslice-update": {
+      "item_id": "candidate_directive-prevent-skipping-nginx-reloads-when-a-resource-fails-during-endpointslice-update",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-FUSA-prevent-skipping-nginx-reloads-when-a-resource-fails-during-endpointslice-update.md",
+      "title": "prevent skipping NGINX reloads when a resource fails during EndpointSlice update",
+      "repository": "nginx-kubernetes-ingress-learnings",
+      "source_version": "HEAD",
+      "content_hash": "d297f8d015a883607cc7894d517f7ad87499553d2f658e1e7a7856fd4dcc3cd1",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-16T14:07:24.827Z"
     }
   },
   "ai-builder-brain": {

@@ -19434,3 +19434,6 @@
 | `CYCLE-20261216-AMWY` | `2026-12-16T13:35:21.730Z` | `actions/actions-runner-controller` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14424` | Yes (`cf06818e...`) |
 | `CYCLE-20261216-AS7M` | `2026-12-16T13:35:28.594Z` | `ydb-platform/ydb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14425` | Yes (`91859ab2...`) |
 | `CYCLE-2026-12-16-PROJ-EVOLVE` | `2026-12-16T13:36:07.355Z` | `react-hook-form-react-hook-form` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-A5D7CEA9` [Domain H] | Yes (`1763b354...`) |
+| `CYCLE-20261216-FG0W` | `2026-12-16T14:07:05.696Z` | `FastVideo/FastH3-Omni-Comfy` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-fastvideo-fasth3-omni-comfy-learnings.md` | Yes (`5062efda...`) |
+| `CYCLE-20261216-FILO` | `2026-12-16T14:07:09.036Z` | `Kuddev/pebrel` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14426` | Yes (`1a5c26c1...`) |
+| `CYCLE-20261216-FP0T` | `2026-12-16T14:07:17.357Z` | `nginx/kubernetes-ingress` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14427` | Yes (`672e26e7...`) |

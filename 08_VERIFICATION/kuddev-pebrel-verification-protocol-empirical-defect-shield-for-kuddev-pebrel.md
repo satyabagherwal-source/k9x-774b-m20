@@ -4,22 +4,22 @@
 {
   "source_repository": "Kuddev/pebrel",
   "source_url": "https://github.com/Kuddev/pebrel",
-  "source_version": "2e07a827",
+  "source_version": "a9145f6f",
   "license": "GPL-3.0",
-  "timestamp": "2026-12-14T23:57:38.417Z",
+  "timestamp": "2026-12-16T14:07:09.441Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-kuddev-pebrel",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [Kuddev/pebrel](https://github.com/Kuddev/pebrel) (Revision: `2e07a827`).  
-> **License**: GPL-3.0 | **Timestamp**: `2026-12-14T23:57:38.417Z`  
+> **Provenance**: Harvested from [Kuddev/pebrel](https://github.com/Kuddev/pebrel) (Revision: `a9145f6f`).  
+> **License**: GPL-3.0 | **Timestamp**: `2026-12-16T14:07:09.441Z`  
 > **Learning ID**: `learn-github-kuddev-pebrel`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `Kuddev/pebrel` (Commit: `2e07a827`)
+- **Target Repository**: `Kuddev/pebrel` (Commit: `a9145f6f`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/kuddev-pebrel-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Kuddev/pebrel](https://github.com/Kuddev/pebrel))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-14T23:57:36.033Z  
+> **Harvest Timestamp**: 2026-12-16T14:07:07.272Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: A fast, GPU-accelerated cross-platform terminal, SSH workspace, and native home for AI CLI workflows, written in Rust.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 4119 stars
+- **Stars / Engagement**: 4131 stars
 
 ---
 
@@ -1530,11 +1530,11 @@ def destinations(owner, deadline):
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #1250** (2026-12-14): **[Bug] 终端文字乱码**
-  *Symptoms*: ### Operating system / 操作系统  Windows  ### OS version and display / 系统版本与显示  25H2  ### Pebrel version / 版本号  2.6.6  ### How did you install Pebrel? / 安装方式  GitHub Release (.exe / .zip / .dmg / .AppImage / .deb)  ### Shell in the affected pane / 出问题的面板用的 Shell  PowerShell 7 (pwsh)  ### Program running in the pane / 面板里正在跑的程序  Gemini CLI / other AI agent — 其他 AI agent  ### Connection type / 连接方式  Local terminal / 本地终端  ### Affected area / 影响范围  Terminal rendering / scrolling / selection / garbled text — 终端渲染、滚动、选区、乱码  ### Did it work in a previous version? / 旧版本是否正常？  Not sure / 不确定  ### Can you reproduce it? / 复现概率  Always (100%) / 必现  ### Steps to reproduce / 复现步骤  1.打开Pebrel 2.输入agy进入agy cli 3.输入指令,查看结果  ### Expected behavior / 期望结果  文字正常显示  ### Actual behavior / 实际结果  文字乱码:  <img width="1615" height="907" alt="image" src="https://github.com/user-attachments/assets/99308981-5f9f-4dca-a0dd-1e15763824c0" />  同一会话,部分文字正常显示,部分文字异常:  <img width="1622" height="668" alt="image" src="https://github.com/user-attachments/assets/d37f1896-4da7-4c81-b055-2cd7d4aff6ba" />  ### Logs / screenshots / 日志或截图  <img width="1622" height="668" alt="image" src="https://github.com/user-attachments/assets/e4c6abfe-56d1-4f58-a7fb-652ac2147be2" />  ### Non-default settings / 改过的设置  _No response_  ### Before submitting / 提交前确认  - [x] I searched existing issues and did not find a duplicate / 已搜索，无重复 - [x] I tested with the latest release / 已用最新版本试过 - [x] I removed passwords, private keys, tokens and other
+- **Issue #1279** (2026-12-15): **[Bug] SSH 连接在认证阶段快速失败（< 350ms）时，连接卡片进度条红点错误停留在“解析”阶段**
+  *Symptoms*: ### Operating system / 操作系统  Windows  ### OS version and display / 系统版本与显示  Windows 11 26H2  ### Pebrel version / 版本号  2.6.81  ### How did you install Pebrel? / 安装方式  GitHub Release (.exe / .zip / .dmg / .AppImage / .deb)  ### Shell in the affected pane / 出问题的面板用的 Shell  PowerShell 7 (pwsh)  ### Program running in the pane / 面板里正在跑的程序  ssh client / remote shell — 远程 shell  ### Connection type / 连接方式  Local terminal / 本地终端  ### Affected area / 影响范围  SSH / proxy / jump host — SSH、代理、跳板, Terminal rendering / scrolling / selection / garbled text — 终端渲染、滚动、选区、乱码  ### Did it work in a previous version? / 旧版本是否正常？  No, it never worked / 一直如此  ### Can you reproduce it? / 复现概率  Always (100%) / 必现  ### Steps to reproduce / 复现步骤  1. 在局域网内连接一台 SSH 主机，使其在 350ms 内完成解析和 TCP/KEX 握手，并在 `Authenticate`（认证）阶段快速失败（例如触发服务端 `MaxAuthTries`、认证立即被拒等）。 2. 观察弹出的 SSH 连接失败卡片顶部的四阶段进度条（解析 / 连接 / 认证 / 会话）以及下方展开的 Logs。  ### Expected behavior / 期望结果  连接卡片顶部的红色失败节点应停在真正发生失败的阶段（例如第 3 格“认证”），与下方 Logs 记录的实际阶段保持一致。  ### Actual behavior / 实际结果  下方 Logs 明确显示 `resolve` 和 `connect` 已完成，失败发生在 `0.15s auth` 之后的 `0.23s`；但顶部进度条的红色节点停留在第 1 格“解析”，容易误导用户以为是 `~/.ssh/config` 别名或 DNS 解析失败。  ### 原因定位（基于 v2.6.81 源码供参考） 在 `pebrel_app/src/display/ssh_connect.rs` 中： - 连接卡片有 `REVEAL_DELAY = 350ms`（L34），在耗时小于 350ms 即失败时，动画插值尚未推进，`self.fill` 仍为 `0.0`； - `set_stage()`（L126）在收到 `SshStage::Failed(_)` 时直接覆写了 `self.stage`，未保存失败前所处的真实阶段； - `stage_index()`（L197、L204）在 `SshStage::Failed(_)` 分支返回 `self.fill.round().clamp(0.0, 3.0) as usize`，因此在快速
 
-- **Issue #1231** (2026-12-14): **[Bug] 设置页左侧分类布局样式对齐**
-  *Symptoms*: ### Operating system / 操作系统  Windows  ### OS version and display / 系统版本与显示  Windows 11 26H2   ### Pebrel version / 版本号  2.6.7  ### How did you install Pebrel? / 安装方式  GitHub Release (.exe / .zip / .dmg / .AppImage / .deb)  ### Shell in the affected pane / 出问题的面板用的 Shell  PowerShell 7 (pwsh)  ### Program running in the pane / 面板里正在跑的程序  Nothing, plain shell prompt / 什么都没跑  ### Connection type / 连接方式  Local terminal / 本地终端  ### Affected area / 影响范围  Settings / theme / layout / blur — 设置页、主题、布局、模糊背景  ### Did it work in a previous version? / 旧版本是否正常？  Not sure / 不确定  ### Can you reproduce it? / 复现概率  Always (100%) / 必现  ### Steps to reproduce / 复现步骤  1. 启动 Pebrel 2. 打开设置页，即可看到布局错误问题  ### Expected behavior / 期望结果  左侧分类保持对齐  ### Actual behavior / 实际结果  <img width="269" height="771" alt="image" src="https://github.com/user-attachments/assets/8663dca0-a748-44f2-969e-0747b43eceb5" />  ### Logs / screenshots / 日志或截图  <img width="269" height="771" alt="image" src="https://github.com/user-attachments/assets/62cf73b7-620d-4a15-9993-8a93e77358f1" />  ### Non-default settings / 改过的设置  _No response_  ### Before submitting / 提交前确认  - [x] I searched existing issues and did not find a duplicate / 已搜索，无重复 - [x] I tested with the latest release / 已用最新版本试过 - [x] I removed passwords, private keys, tokens and other secrets / 已删除敏感信息
+- **Issue #1278** (2026-12-15): **[Bug] SSH Auto 认证易打满服务端 MaxAuthTries（未跨 Agent/本地私钥去重、盲发 keyboard-interactive、未遵循 IdentitiesOnly）**
+  *Symptoms*: ### Operating system / 操作系统  Windows  ### OS version and display / 系统版本与显示  Windows 11 26H2  ### Pebrel version / 版本号  2.6.81  ### How did you install Pebrel? / 安装方式  GitHub Release (.exe / .zip / .dmg / .AppImage / .deb)  ### Shell in the affected pane / 出问题的面板用的 Shell  PowerShell 7 (pwsh)  ### Program running in the pane / 面板里正在跑的程序  ssh client / remote shell — 远程 shell  ### Connection type / 连接方式  SSH via Pebrel host list / Pebrel 内 SSH 主机  ### Affected area / 影响范围  SSH / proxy / jump host — SSH、代理、跳板  ### Did it work in a previous version? / 旧版本是否正常？  No, it never worked / 一直如此  ### Can you reproduce it? / 复现概率  Always (100%) / 必现  ### Steps to reproduce / 复现步骤  1. 在 Windows 本机启用 `ssh-agent`，加载 4 把密钥（其中 1 把为默认路径 `~/.ssh/id_ed25519`，且本地文件 `~/.ssh/id_ed25519` 存在）。 2. 目标主机为局域网内一台 OpenSSH 8.2 服务器（群晖 NAS，默认 `MaxAuthTries 6`），仅支持 `publickey,password`（未启用 `keyboard-interactive`），使用密码登录。 3. 在 `~/.ssh/config` 中配置该主机别名（Host / HostName / Port / User）。 4. 启动 Pebrel，从 SSH 主机列表以默认的 `Auto` 认证模式连接该主机。 5. 对比：在同一环境下打开 PowerShell 7 运行 `ssh <host>`。  ### Expected behavior / 期望结果  1. 与 OpenSSH 行为保持一致：     - 对 `ssh-agent` 已尝试过的公钥与本地 `IdentityFile` 做跨来源去重，不重复发送同一把密钥；     - 根据服务端返回的 `remaining_methods` 跳过服务端不支持的 `keyboard-interactive`，避免白白消耗 `MaxAuthTries` 次数；     - 遵循 `~/.ssh/config`（`ssh -G`）解析出的 `IdentitiesOnly yes` / `PubkeyAuthentication no` / `PreferredAuthentications` 等指令。 2. 正常弹出密码输入框并完成登录；若仍被服务端主动断开，尽量在 UI 提示真实断开原因（如 `Too many authentication failures`）而非仅显示泛化的 channel 错误。  ### Actual be
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1551,663 +1551,1270 @@ def destinations(owner, deadline):
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `663521cf` (2026-12-14)
-**Commit Message**: Merge pull request #1280 from Kuddev/integrate/issue-bugfixes-20261215
+### Incident Patch 1: `da7284f6` (2026-12-15)
+**Commit Message**: Merge pull request #1283 from Kuddev/fix/ssh-auth-and-stage-1278-1279
 
-fix: resolve verified reflow, selection contrast, agent session cleanup, and shell mouse-reset bugs
+fix(ssh): respect auth remaining methods/ssh_config & preserve fast-fail stage (#1278, #1279)
 
-**File**: `pebrel_app/res/shell/bashrc` (modified, +1/-1)
+**File**: `pebrel_app/src/display/ssh_connect.rs` (modified, +36/-1)
 ```diff
-@@ -59,7 +59,7 @@ _nebula_preexec() {
- _nebula_capture_status() {
-     _nebula_last_status=${1:-$?}
-     # A killed TUI cannot turn mouse reporting off before Readline takes input again.
--    if [[ $_nebula_last_status == 137 && -t 1 ]]; then
-+    if (( _nebula_last_status > 128 && _nebula_last_status <= 192 )) && [[ -t 1 ]]; then
-         printf '\e[?1000l\e[?1002l\e[?1003l\e[?1006l'
-     fi
-     if [[ ${_nebula_native_preexec:-0} == 1 ]]; then
-```
-
-**File**: `pebrel_app/res/shell/powershell.ps1` (modified, +3/-0)
-```diff
-@@ -14,6 +14,9 @@ if (-not $ExecutionContext.SessionState.PSVariable.GetValue('global:PebrelUnixRe
-     function global:Write-PebrelUnixPrompt {
-         param($Succeeded, $ExitCode, $Rendered)
-         $code = if ($Succeeded) { 0 } elseif ($ExitCode) { $ExitCode } else { 1 }
-+        if ($code -lt 0 -or ($code -gt 128 -and $code -le 192)) {
-+            [Console]::Write("$([char]27)[?1000l$([char]27)[?1002l$([char]27)[?1003l$([char]27)[?1006l")
-+        }
-         [Console]::Write("$([char]27)]133;D;$code$([char]7)")
-         [Console]::Write("$([char]27)]1337;SetUserVar=pebrel_shell=$global:PebrelShellToken$([char]7)")
-         if ($global:PebrelCompletionInputReady) {
-```
-
-**File**: `pebrel_app/res/shell/zshrc` (modified, +4/-0)
-```diff
-@@ -57,6 +57,10 @@ _nebula_preexec() {
- 
- _nebula_precmd() {
-     local status_code=$?
-+    # A killed TUI cannot turn mouse reporting off before ZLE takes input again.
-+    if (( status_code > 128 && status_code <= 192 )) && [[ -t 1 ]]; then
-+        printf '\e[?1000l\e[?1002l\e[?1003l\e[?1006l'
-+    fi
-     printf '\e]1337;SetUserVar=pebrel_shell=%s\a' "$__pebrel_shell_token"
-     if typeset -f __pebrel_editor_ready_report >/dev/null; then __pebrel_editor_ready_report; fi
-     if [[ ${_nebula_command_running:-0} == 1 ]]; then
-```
-
-**File**: `pebrel_app/src/display/ui/tokens.rs` (modified, +2/-2)
-```diff
-@@ -156,8 +156,8 @@ pub mod terminal_feedback {
-     pub const APPLICATION_CURSOR_MIN_CONTRAST: f64 = 3.0;
-     pub const STROKE_CURSOR_ALPHA_LIGHT: f32 = 0.72;
-     pub const STROKE_CURSOR_ALPHA_DARK: f32 = 0.82;
--    pub const SELECTION_ALPHA_LIGHT: f32 = 0.15;
--    pub const SELECTION_ALPHA_DARK: f32 = 0.22;
-+    pub const SELECTION_ALPHA_LIGHT: f32 = 0.26;
-+    pub const SELECTION_ALPHA_DARK: f32 = 0.30;
-     /// WCAG AA normal-text floor for application-owned terminal RGB colors.
-     pub const FIXED_TEXT_MIN_CONTRAST: f64 = 4.5;
- }
-```
-
-**File**: `pebrel_app/src/gpui_shell/terminal/view/activity_tests.rs` (modified, +58/-0)
-```diff
-@@ -48,6 +48,64 @@ fn wsl_claude_session_end_without_shell_markers_clears_the_saved_agent(cx: &mut
-     });
- }
- 
-+#[gpui::test]
-+fn exiting_foreground_agent_emits_session_identity_changed_for_checkpoint(cx: &mut TestAppContext) {
-+    use std::cell::Cell;
-+    use std::rc::Rc;
-+
-+    let (view, window, _) = open(cx);
-+    let identity_events = Rc::new(Cell::new(0usize));
-+    let observed = identity_events.clone();
-+    let _subscription = view.update(window, |_, cx| {
-+        cx.subscribe(&view, move |_, _, event, _| {
-+            if matches!(event, TerminalViewEvent::SessionIdentityChanged) {
-+                observed.set(observed.get() + 1);
-+            }
-+        })
-+    });
-+
-+    view.update(window, |view, cx| {
-+        view.suggest.suggest_env =
-+            crate::display::SuggestEnv::Wsl { distro: "session-end-434".into() };
-+        assert!(view.handle_ai_hook(&remote_hook("exited", "SessionStart", "434:2", 1), cx));
-+        assert!(view.session_agent().is_some());
-+    });
-+    window.run_until_parked();
-+    let after_start = identity_events.get();
-+    assert!(after_start >= 1, "starting an agent must checkpoint its session identity");
-+
-+    view.update(window, |view, cx| {
-+        assert!(view.handle_ai_hook(&remote_hook("exited", "SessionEnd", "434:2", 2), cx));
-+        assert!(view.session_agent().is_none());
-+    });
-+    window.run_until_parked();
-+    assert!(
-+        identity_events.get() > after_start,
-+        "SessionEnd must emit SessionIdentityChanged so session.json clears the exited agent"
-+    );
-+
-+    let before_command_done = identity_events.get();
-+    view.update(window, |view, cx| {
-+        assert!(view.handle_ai_hook(&remote_hook("cmd-done", "SessionStart", "434:3", 1), cx));
-+    });
-+    window.run_until_parked();
-+    let after_second_start = identity_events.get();
-+    assert!(after_second_start > before_command_done);
-+
-+    view.update(window, |view, cx| {
-+        view.process_event(
-+            TermEvent::CommandDone { exit_code: Some(0), empty_prompt_zone: false },
-+            cx,
-+        );
-+        assert!(view.session_agent().is_none());
-+    });
-+    window.run_until_parked();
-+    assert!(
-+        identity_events.get() > after_second_start,
-+        "CommandDone clearing an agent must emit SessionIdentityChanged"
-+    );
-+}
-+
- #[gpui::test]
- fn runtime_attention_details_track_hook_requests_and_disappear_after_resolution(
-     cx: &mut TestAppContext,
-```
-
-**File**: `pebrel_app/src/gpui_shell/terminal/view/agent_activity.rs` (modified, +3/-1)
-```diff
-@@ -119,7 +119,9 @@ impl TerminalView {
-                 event.source == "pi" && event.kind != AiHookKind::SessionEnd,
-             );
-         }
--        if let Some(target) = target {
-+        if event.kind != AiHookKind::SessionEnd
-+            && let Some(target) = target
-+        {
-             let previous = self.recovery.target.clone();
-             self.recovery.confirm(target);
-             if previous != self.recovery.target {
-```
-
-**File**: `pebrel_app/src/gpui_shell/terminal/view/runtime.rs` (modified, +4/-0)
-```diff
-@@ -170,6 +170,7 @@ impl TerminalView {
-     /// the primary edge; the cached-prompt path calls the same reset so the two
-     /// lifecycle routes cannot drift apart.
-     pub(super) fn clear_foreground_agent_state(&mut self, cx: &mut Context<Self>) -> bool {
-+        let previous_identity = self.session_agent();
-         if let Some(session) = &self.session {
-             session.term.lock().set_redraw_anchor_enabled(false);
-         }
-@@ -208,6 +209,9 @@ impl TerminalView {
-         self.suggest.pending_command_prompt = None;
-         self.awaiting_input = false;
-         self.sync_program_progress(cx);
-+        if self.session_agent() != previous_identity {
-+            cx.emit(TerminalViewEvent::SessionIdentityChanged);
-+        }
-         title_changed
-     }
- 
-```
-
-**File**: `pebrel_settings/src/custom_theme.rs` (modified, +5/-1)
-```diff
-@@ -55,7 +55,11 @@ impl ThemeDefinition {
-                     cursor_text: Some(term.background),
-                     cursor_stroke: Some(palette.accent),
-                     selection_foreground: Some(palette.foreground),
--                    selection_background: Some(palette.shell),
-+                    selection_background: Some(crate::themes::selection_background(
-+                        term.background,
-+                        palette.accent,
-+                        term.is_light,
-+                    )),
-                 }
+@@ -88,6 +88,9 @@ pub(crate) struct SshConnectState {
+     /// 填充条的当前进度（0..3 的连续值）。向 `stage_index` 插值，避免阶段
+     /// 推进时轨道瞬移。
+     fill: f32,
++    /// 失败发生时所处的真实阶段下标；快速失败（< REVEAL_DELAY）时动画尚未推进，
++    /// 必须保留真实阶段而非依赖滞后的 `fill`。
++    failed_stage_index: Option<usize>,
+     /// 失败原因；`Some` 时卡片停止动画并转为可读的错误态。
+     failure: Option<String>,
+     /// 当前悬停的部位。
+@@ -108,6 +111,7 @@ impl SshConnectState {
+             started: Instant::now(),
+             phase: 0.0,
+             fill: 0.0,
++            failed_stage_index: None,
+             failure: None,
+             hover: SshConnectHit::None,
+             logs_open: false,
+@@ -136,10 +140,15 @@ impl SshConnectState {
              }
-         });
-```
-
----
-
-### Incident Patch 2: `fb7a975f` (2026-12-14)
-**Commit Message**: fix(shell): reset stale mouse reporting after abnormal TUI exits across shells
-
-Previously only bash cleared mouse reporting modes (?1000l/?1002l/?1003l/?1006l)
-and only for exit status 137 (SIGKILL). Extend the same reset to all fatal
-POSIX signal exits (129..=192) in bash, zsh, and Windows Git Bash, and to
-negative NTSTATUS or fatal signal exits in Unix and Windows PowerShell prompts
-so a crashed or killed fullscreen TUI cannot leak SGR mouse reports into the
-shell prompt. Also extract the Windows TTY unit tests into tty/windows/test/mod.rs
-to keep tty/windows/mod.rs within the line budget.
-
-Refs #1005
-
-**File**: `pebrel_app/res/shell/bashrc` (modified, +1/-1)
-```diff
-@@ -59,7 +59,7 @@ _nebula_preexec() {
- _nebula_capture_status() {
-     _nebula_last_status=${1:-$?}
-     # A killed TUI cannot turn mouse reporting off before Readline takes input again.
--    if [[ $_nebula_last_status == 137 && -t 1 ]]; then
-+    if (( _nebula_last_status > 128 && _nebula_last_status <= 192 )) && [[ -t 1 ]]; then
-         printf '\e[?1000l\e[?1002l\e[?1003l\e[?1006l'
-     fi
-     if [[ ${_nebula_native_preexec:-0} == 1 ]]; then
-```
-
-**File**: `pebrel_app/res/shell/powershell.ps1` (modified, +3/-0)
-```diff
-@@ -14,6 +14,9 @@ if (-not $ExecutionContext.SessionState.PSVariable.GetValue('global:PebrelUnixRe
-     function global:Write-PebrelUnixPrompt {
-         param($Succeeded, $ExitCode, $Rendered)
-         $code = if ($Succeeded) { 0 } elseif ($ExitCode) { $ExitCode } else { 1 }
-+        if ($code -lt 0 -or ($code -gt 128 -and $code -le 192)) {
-+            [Console]::Write("$([char]27)[?1000l$([char]27)[?1002l$([char]27)[?1003l$([char]27)[?1006l")
-+        }
-         [Console]::Write("$([char]27)]133;D;$code$([char]7)")
-         [Console]::Write("$([char]27)]1337;SetUserVar=pebrel_shell=$global:PebrelShellToken$([char]7)")
-         if ($global:PebrelCompletionInputReady) {
-```
-
-**File**: `pebrel_app/res/shell/zshrc` (modified, +4/-0)
-```diff
-@@ -57,6 +57,10 @@ _nebula_preexec() {
- 
- _nebula_precmd() {
-     local status_code=$?
-+    # A killed TUI cannot turn mouse reporting off before ZLE takes input again.
-+    if (( status_code > 128 && status_code <= 192 )) && [[ -t 1 ]]; then
-+        printf '\e[?1000l\e[?1002l\e[?1003l\e[?1006l'
-+    fi
-     printf '\e]1337;SetUserVar=pebrel_shell=%s\a' "$__pebrel_shell_token"
-     if typeset -f __pebrel_editor_ready_report >/dev/null; then __pebrel_editor_ready_report; fi
-     if [[ ${_nebula_command_running:-0} == 1 ]]; then
-```
-
-**File**: `pebrel_terminal/src/tty/windows/mod.rs` (modified, +10/-790)
-```diff
-@@ -463,7 +463,12 @@ $global:NebulaPromptTemplate = {
-         if (-not $originalDollarQuestion) {
-             $nebExit = if ($null -ne $originalLastExitCode -and $originalLastExitCode -ne 0) { $originalLastExitCode } else { 1 }
          }
--        if ($outermost) { [Console]::Write("$e]133;D;$nebExit$([char]7)") }
-+        if ($outermost) {
-+            if ($nebExit -lt 0 -or ($nebExit -gt 128 -and $nebExit -le 192)) {
-+                [Console]::Write("$e[?1000l$e[?1002l$e[?1003l$e[?1006l")
-+            }
-+            [Console]::Write("$e]133;D;$nebExit$([char]7)")
-+        }
-         $useShellPrompt = -not (Get-NebulaBoolSetting 'powerline' $true)
-         if ($useShellPrompt -and $outermost) {
-             # Host output from the original function (including Write-Host) belongs inside the prompt.
-@@ -999,6 +1004,9 @@ __nebula_precmd() {
-     # PIPESTATUS 只剩下 local/assignment 的结果，而不是用户的管道结果。
-     NEBULA_CMD_STATUS=$? NEBULA_PIPE_STATUS=("${PIPESTATUS[@]}")
-     local cmd_status="$NEBULA_CMD_STATUS" end_ms=""
-+    if (( cmd_status > 128 && cmd_status <= 192 )) && [[ -t 1 ]]; then
-+        printf '\033[?1000l\033[?1002l\033[?1003l\033[?1006l'
-+    fi
-     printf '\033]1337;SetUserVar=pebrel_shell=%s\007' "$__pebrel_shell_token"
-     if typeset -f __pebrel_editor_ready_report >/dev/null; then __pebrel_editor_ready_report; fi
- 
-@@ -1206,792 +1214,4 @@ pub fn win32_string<S: AsRef<OsStr> + ?Sized>(value: &S) -> Vec<u16> {
- }
- 
- #[cfg(test)]
--mod test {
--    mod bash_input;
--    mod git_branch_encoding;
--    mod provider_listing;
--    use std::io::Write;
--    use std::process::{Command, Stdio};
--
--    use crate::tty::windows::{
--        NEBULA_BASH_RC, NEBULA_PROMPT_PS1, NebulaRuntimeSettings, NebulaShellExecutor,
--        explicit_bash_integration_args, nebula_default_shell, nebula_find_bash,
--        powershell_integration_args,
--    };
--    use crate::tty::{Options, Shell};
--
--    #[test]
--    fn powershell_cat_defaults_to_utf8() {
--        assert!(NEBULA_PROMPT_PS1.contains("PSDefaultParameterValues['Get-Content:Encoding']"));
--    }
--
--    #[test]
--    fn powershell_startup_uses_the_rust_http_proxy_marker() {
--        assert!(NEBULA_PROMPT_PS1.contains("$env:PEBREL_HTTP_PROXY"));
--        assert!(NEBULA_PROMPT_PS1.contains("$PSVersionTable.PSEdition"));
--        assert!(NEBULA_PROMPT_PS1.contains("[System.Net.WebRequest]::DefaultWebProxy"));
--        assert!(NEBULA_PROMPT_PS1.contains("Invoke-WebRequest"));
--        assert!(NEBULA_PROMPT_PS1.contains("${command}:Proxy"));
--        assert!(!NEBULA_PROMPT_PS1.contains("ssh_proxy_mode"));
--        assert!(!NEBULA_PROMPT_PS1.contains("ssh_proxy_url"));
--    }
--
--    /// gpui keymap 在传统 VT 路径把 Ctrl+Backspace 编成 \x17（Ctrl+W）；
--    /// 托管 PowerShell 必须把它绑到 BackwardKillWord，否则仍是单字符退格。
--    #[test]
--    fn powershell_ctrl_backspace_binds_backward_kill_word_in_the_managed_prompt() {
--        assert!(
--            NEBULA_PROMPT_PS1
--                .contains("Set-PSReadLineKeyHandler -Key Ctrl+w -Function BackwardKillWord")
--        );
--    }
--
--    #[test]
--    fn powershell_prompt_preserves_previous_hooks_and_both_status_channels() {
--        assert!(NEBULA_PROMPT_PS1.contains("NebulaPreviousPrompt"));
--        assert!(NEBULA_PROMPT_PS1.contains("NebulaPreviousPSConsoleHostReadLine"));
--        assert!(NEBULA_PROMPT_PS1.contains("$originalDollarQuestion = $global:?"));
--        assert!(NEBULA_PROMPT_PS1.contains("$global:LASTEXITCODE = $originalLastExitCode"));
--        assert!(NEBULA_PROMPT_PS1.contains("Write-Error '' -ErrorAction Ignore"));
--        assert!(
--            !NEBULA_PROMPT_PS1.contains("return $output"),
--            "an early return would skip common $? restoration"
--        );
--    }
--
--    #[test]
--    fn disabling_powerline_restores_the_shell_prompt_and_keeps_command_boundaries() {
--        let prelude = format!("{PS_PRELUDE}\n$expected = (prompt) -join ''");
--        for shell in ["powershell", "pwsh"] {
--            run_powershell_case(shell, &prelude, include_str!("test/native_prompt.ps1"));
--        }
--    }
--
--    #[test]
--    fn powershell_prompt_detects_a_user_prompt_by_its_body() {
--        assert!(NEBULA_PROMPT_PS1.contains("function global:Test-NebulaUserPrompt"));
--        assert!(
--            NEBULA_PROMPT_PS1
--                .contains("$body.Contains('$executionContext.SessionState.Path.CurrentLocation')"),
--            "内置提示符的判据只能是函数体"
--        );
--        assert!(NEBULA_PROMPT_PS1.contains("$global:NebulaUserOwnsPrompt"));
--        assert!(
--            NEBULA_PROMPT_PS1.contains("Set-Item -Path function:global:prompt"),
--            "prompt 被会话中途替换后必须能重新包回来"
--        );
--    }
--
--    #[test]
--    fn powershell_reports_absolute_cwd_while_displaying_home_as_tilde() {
--        assert!(NEBULA_PROMPT_PS1.contains("$cwd = (Get-Location).Path"));
--        assert!(NEBULA_PROMPT_PS1.contains("$loc = $cwd"));
--        assert!(NEBULA_PROMPT_PS1.contains("$loc = '~' + $loc.Substring($hp.Length)"));
--        assert!(NEBULA_PROMPT_PS1.conta
-```
-
-**File**: `pebrel_terminal/src/tty/windows/test/mod.rs` (added, +779/-0)
-```diff
-@@ -0,0 +1,779 @@
-+mod bash_input;
-+mod git_branch_encoding;
-+mod provider_listing;
-+use std::io::Write;
-+use std::process::{Command, Stdio};
-+
-+use crate::tty::windows::{
-+    NEBULA_BASH_RC, NEBULA_PROMPT_PS1, NebulaRuntimeSettings, NebulaShellExecutor,
-+    explicit_bash_integration_args, nebula_default_shell, nebula_find_bash,
-+    powershell_integration_args,
-+};
-+use crate::tty::{Options, Shell};
-+
-+#[test]
-+fn powershell_cat_defaults_to_utf8() {
-+    assert!(NEBULA_PROMPT_PS1.contains("PSDefaultParameterValues['Get-Content:Encoding']"));
-+}
-+
-+#[test]
-+fn powershell_startup_uses_the_rust_http_proxy_marker() {
-+    assert!(NEBULA_PROMPT_PS1.contains("$env:PEBREL_HTTP_PROXY"));
-+    assert!(NEBULA_PROMPT_PS1.contains("$PSVersionTable.PSEdition"));
-+    assert!(NEBULA_PROMPT_PS1.contains("[System.Net.WebRequest]::DefaultWebProxy"));
-+    assert!(NEBULA_PROMPT_PS1.contains("Invoke-WebRequest"));
-+    assert!(NEBULA_PROMPT_PS1.contains("${command}:Proxy"));
-+    assert!(!NEBULA_PROMPT_PS1.contains("ssh_proxy_mode"));
-+    assert!(!NEBULA_PROMPT_PS1.contains("ssh_proxy_url"));
-+}
-+
-+/// gpui keymap 在传统 VT 路径把 Ctrl+Backspace 编成 \x17（Ctrl+W）；
-+/// 托管 PowerShell 必须把它绑到 BackwardKillWord，否则仍是单字符退格。
-+#[test]
-+fn powershell_ctrl_backspace_binds_backward_kill_word_in_the_managed_prompt() {
-+    assert!(
-+        NEBULA_PROMPT_PS1
-+            .contains("Set-PSReadLineKeyHandler -Key Ctrl+w -Function BackwardKillWord")
-+    );
-+}
-+
-+#[test]
-+fn powershell_prompt_preserves_previous_hooks_and_both_status_channels() {
-+    assert!(NEBULA_PROMPT_PS1.contains("NebulaPreviousPrompt"));
-+    assert!(NEBULA_PROMPT_PS1.contains("NebulaPreviousPSConsoleHostReadLine"));
-+    assert!(NEBULA_PROMPT_PS1.contains("$originalDollarQuestion = $global:?"));
-+    assert!(NEBULA_PROMPT_PS1.contains("$global:LASTEXITCODE = $originalLastExitCode"));
-+    assert!(NEBULA_PROMPT_PS1.contains("Write-Error '' -ErrorAction Ignore"));
-+    assert!(
-+        !NEBULA_PROMPT_PS1.contains("return $output"),
-+        "an early return would skip common $? restoration"
-+    );
-+}
-+
-+#[test]
-+fn disabling_powerline_restores_the_shell_prompt_and_keeps_command_boundaries() {
-+    let prelude = format!("{PS_PRELUDE}\n$expected = (prompt) -join ''");
-+    for shell in ["powershell", "pwsh"] {
-+        run_powershell_case(shell, &prelude, include_str!("native_prompt.ps1"));
-+    }
-+}
-+
-+#[test]
-+fn powershell_prompt_detects_a_user_prompt_by_its_body() {
-+    assert!(NEBULA_PROMPT_PS1.contains("function global:Test-NebulaUserPrompt"));
-+    assert!(
-+        NEBULA_PROMPT_PS1
-+            .contains("$body.Contains('$executionContext.SessionState.Path.CurrentLocation')"),
-+        "内置提示符的判据只能是函数体"
-+    );
-+    assert!(NEBULA_PROMPT_PS1.contains("$global:NebulaUserOwnsPrompt"));
-+    assert!(
-+        NEBULA_PROMPT_PS1.contains("Set-Item -Path function:global:prompt"),
-+        "prompt 被会话中途替换后必须能重新包回来"
-+    );
-+}
-+
-+#[test]
-+fn powershell_reports_absolute_cwd_while_displaying_home_as_tilde() {
-+    assert!(NEBULA_PROMPT_PS1.contains("$cwd = (Get-Location).Path"));
-+    assert!(NEBULA_PROMPT_PS1.contains("$loc = $cwd"));
-+    assert!(NEBULA_PROMPT_PS1.contains("$loc = '~' + $loc.Substring($hp.Length)"));
-+    assert!(NEBULA_PROMPT_PS1.contains("NEBULA|$cwd|$branch"));
-+    assert!(
-+        !NEBULA_PROMPT_PS1.contains("NEBULA|$loc|$branch"),
-+        "the display-only tilde path must not leak into cwd consumers"
-+    );
-+}
-+
-+#[test]
-+fn disabling_powerline_keeps_the_complete_osc_lifecycle() {
-+    let toggle = NEBULA_PROMPT_PS1
-+        .find("Get-NebulaBoolSetting 'powerline'")
-+        .expect("powerline visual branch");
-+    let done = NEBULA_PROMPT_PS1.find("]133;D;").expect("OSC command done");
-+    let prompt = NEBULA_PROMPT_PS1.find("]133;A").expect("prompt boundary");
-+    let start = NEBULA_PROMPT_PS1[toggle..].find("]133;C").expect("OSC command start");
-+
-+    assert!(done < toggle, "command completion must not depend on the visual branch");
-+    assert!(
-+        prompt < toggle + start,
-+        "the powerline-off prompt and ReadLine wrapper must both stay"
-+    );
-+}
-+
-+#[test]
-+fn shell_integrations_share_the_portable_settings_override() {
-+    for script in [NEBULA_PROMPT_PS1, NEBULA_BASH_RC] {
-+        assert!(script.contains("PEBREL_CONFIG_DIR"));
-+        assert!(script.contains("NEBULA_CONFIG_DIR"));
-+        assert!(script.contains("pebrel_settings.txt"));
-+        assert!(script.find("PEBREL_CONFIG_DIR") < script.find("NEBULA_CONFIG_DIR"));
-+    }
-+}
-+
-+#[test]
-+fn shell_integrations_clear_stale_mouse_reporting_after_abnormal_exit() {
-+    assert!(NEBULA_PROMPT_PS1.contains("$e[?1000l$e[?1002l$e[?1003l$e[?1006l"));
-+    assert!(NEBULA_BASH_RC.contains(r"\033[?1000l\033[?1002l\033[?1003l\033[?1006l"));
-+}
-+
-+#[test]
-+fn explicit_powershell_keeps_existing_args_and_adds_only_integration() {
-+    let script = std::path::Path::new(r"C:\Temp Folder\nebula_prompt.ps1");
-+    let args = powershell_integration_args(vec!["-NoLogo".to_owned()], scri
-```
-
-**File**: `scripts/tests/test_shell_integration.py` (modified, +25/-5)
-```diff
-@@ -311,14 +311,34 @@ def test_bash_startup_can_replace_the_login_prompt_hook(self) -> None:
- 
-     def test_bash_clears_mouse_reporting_after_a_killed_foreground_command(self) -> None:
-         session = self.start("bash", "PROMPT_COMMAND='printf \"STATUS=%s_END\" \"$?\"'\n")
--        output = session.command(r"""sh -c 'printf "\033[?1000h\033[?1006h"; kill -KILL $$'""",
--                                 b"\x1b]133;D;137\x07")
-         reset = b"\x1b[?1000l\x1b[?1002l\x1b[?1003l\x1b[?1006l"
--        self.assertIn(b"\x1b[?1000h\x1b[?1006h", output)
--        self.assertIn(reset, output)
--        self.assertLess(output.index(reset), output.index(b"STATUS=137_END"))
-+        for sig, code in (("KILL", 137), ("TERM", 143)):
-+            output = session.command(
-+                rf"""sh -c 'printf "\033[?1000h\033[?1006h"; kill -{sig} $$'""",
-+                f"\x1b]133;D;{code}\x07".encode(),
-+            )
-+            self.assertIn(b"\x1b[?1000h\x1b[?1006h", output)
-+            self.assertIn(reset, output)
-+            self.assertLess(output.index(reset), output.index(f"STATUS={code}_END".encode()))
-         self.assertNotIn(reset, session.command("false", b"\x1b]133;D;1\x07"))
- 
-+    def test_zsh_clears_mouse_reporting_after_a_killed_foreground_command(self) -> None:
-+        session = self.start(
-+            "zsh",
-+            "autoload -Uz add-zsh-hook\n_user_precmd() { printf 'STATUS=%s_END' \"$?\"; }\n"
-+            "add-zsh-hook precmd _user_precmd\n",
-+        )
-+        reset = b"\x1b[?1000l\x1b[?1002l\x1b[?1003l\x1b[?1006l"
-+        for sig, code in (("KILL", 137), ("TERM", 143)):
-+            output = session.command(
-+                rf"""sh -c 'printf "\033[?1000h\033[?1006h"; kill -{sig} $$'""",
-+                f"STATUS={code}_END".encode(),
-+            )
-+            self.assertIn(b"\x1b[?1000h\x1b[?1006h", output)
-+            self.assertIn(reset, output)
-+            self.assertLess(output.index(reset), output.index(f"STATUS={code}_END".encode()))
-+        self.assertNotIn(reset, session.command("false", b"STATUS=1_END"))
-+
-     def test_bash_does_not_replace_user_debug_trap(self) -> None:
-         session = self.start("bash", "trap 'printf USER_DEBUG' DEBUG\n")
-         session.command("trap -p DEBUG", b"trap -- 'printf USER_DEBUG' DEBUG")
-```
-
----
-
-### Incident Patch 3: `d573672c` (2026-12-14)
-**Commit Message**: fix(agents): emit SessionIdentityChanged when clearing exited foreground agents
-
-Previously handle_ai_hook confirmed recovery.target even on AiHookKind::SessionEnd
-before calling clear_foreground_agent_state, and clear_foreground_agent_state
-never emitted TerminalViewEvent::SessionIdentityChanged. As a result, neither
-SessionEnd hooks nor OSC 133;D command completion triggered a session.json
-checkpoint to clear the exited agent identity.
-
-Skip recovery.confirm on SessionEnd and emit SessionIdentityChanged whenever
-clear_foreground_agent_state changes session_agent().
-
-Refs #434
-
-**File**: `pebrel_app/src/gpui_shell/terminal/view/activity_tests.rs` (modified, +58/-0)
-```diff
-@@ -48,6 +48,64 @@ fn wsl_claude_session_end_without_shell_markers_clears_the_saved_agent(cx: &mut
-     });
- }
- 
-+#[gpui::test]
-+fn exiting_foreground_agent_emits_session_identity_changed_for_checkpoint(cx: &mut TestAppContext) {
-+    use std::cell::Cell;
-+    use std::rc::Rc;
-+
-+    let (view, window, _) = open(cx);
-+    let identity_events = Rc::new(Cell::new(0usize));
-+    let observed = identity_events.clone();
-+    let _subscription = view.update(window, |_, cx| {
-+        cx.subscribe(&view, move |_, _, event, _| {
-+            if matches!(event, TerminalViewEvent::SessionIdentityChanged) {
-+                observed.set(observed.get() + 1);
-+            }
-+        })
-+    });
-+
-+    view.update(window, |view, cx| {
-+        view.suggest.suggest_env =
-+            crate::display::SuggestEnv::Wsl { distro: "session-end-434".into() };
-+        assert!(view.handle_ai_hook(&remote_hook("exited", "SessionStart", "434:2", 1), cx));
-+        assert!(view.session_agent().is_some());
-+    });
-+    cx.run_until_parked();
-+    let after_start = identity_events.get();
-+    assert!(after_start >= 1, "starting an agent must checkpoint its session identity");
-+
-+    view.update(window, |view, cx| {
-+        assert!(view.handle_ai_hook(&remote_hook("exited", "SessionEnd", "434:2", 2), cx));
-+        assert!(view.session_agent().is_none());
-+    });
-+    cx.run_until_parked();
-+    assert!(
-+        identity_events.get() > after_start,
-+        "SessionEnd must emit SessionIdentityChanged so session.json clears the exited agent"
-+    );
-+
-+    let before_command_done = identity_events.get();
-+    view.update(window, |view, cx| {
-+        assert!(view.handle_ai_hook(&remote_hook("cmd-done", "SessionStart", "434:3", 1), cx));
-+    });
-+    cx.run_until_parked();
-+    let after_second_start = identity_events.get();
-+    assert!(after_second_start > before_command_done);
-+
-+    view.update(window, |view, cx| {
-+        view.process_event(
-+            TermEvent::CommandDone { exit_code: Some(0), empty_prompt_zone: false },
-+            cx,
-+        );
-+        assert!(view.session_agent().is_none());
-+    });
-+    cx.run_until_parked();
-+    assert!(
-+        identity_events.get() > after_second_start,
-+        "CommandDone clearing an agent must emit SessionIdentityChanged"
-+    );
-+}
-+
- #[gpui::test]
- fn runtime_attention_details_track_hook_requests_and_disappear_after_resolution(
-     cx: &mut TestAppContext,
-```
-
-**File**: `pebrel_app/src/gpui_shell/terminal/view/agent_activity.rs` (modified, +3/-1)
-```diff
-@@ -119,7 +119,9 @@ impl TerminalView {
-                 event.source == "pi" && event.kind != AiHookKind::SessionEnd,
-             );
+         if let SshStage::Failed(message) = &stage {
++            let failed_index = self.failed_stage_index.unwrap_or_else(|| self.stage_index());
++            self.failed_stage_index = Some(failed_index);
++            self.fill = failed_index as f32;
+             self.failure = Some(message.clone());
+             // 失败的原因是最该被看见的东西，直接把 Logs 展开，不让用户再点
+             // 一次才发现真正的线索。
+             self.logs_open = true;
++        } else {
++            self.failed_stage_index = None;
          }
--        if let Some(target) = target {
-+        if event.kind != AiHookKind::SessionEnd
-+            && let Some(target) = target
-+        {
-             let previous = self.recovery.target.clone();
-             self.recovery.confirm(target);
-             if previous != self.recovery.target {
-```
-
-**File**: `pebrel_app/src/gpui_shell/terminal/view/runtime.rs` (modified, +4/-0)
-```diff
-@@ -170,6 +170,7 @@ impl TerminalView {
-     /// the primary edge; the cached-prompt path calls the same reset so the two
-     /// lifecycle routes cannot drift apart.
-     pub(super) fn clear_foreground_agent_state(&mut self, cx: &mut Context<Self>) -> bool {
-+        let previous_identity = self.session_agent();
-         if let Some(session) = &self.session {
-             session.term.lock().set_redraw_anchor_enabled(false);
+         self.stage = stage;
+     }
+@@ -201,7 +210,9 @@ impl SshConnectState {
+             SshStage::Authenticate => 2,
+             SshStage::OpenShell | SshStage::Ready => 3,
+             // 失败停在它失败的那一格；解析阶段就失败的情况归到第 0 格。
+-            SshStage::Failed(_) => self.fill.round().clamp(0.0, 3.0) as usize,
++            SshStage::Failed(_) => self
++                .failed_stage_index
++                .unwrap_or_else(|| self.fill.round().clamp(0.0, 3.0) as usize),
          }
-@@ -208,6 +209,9 @@ impl TerminalView {
-         self.suggest.pending_command_prompt = None;
-         self.awaiting_input = false;
-         self.sync_program_progress(cx);
-+        if self.session_agent() != previous_identity {
-+            cx.emit(TerminalViewEvent::SessionIdentityChanged);
-+        }
-         title_changed
      }
  
+@@ -1298,6 +1309,30 @@ mod tests {
+         assert!(!covers(VIEW, 1001.0, 400.0));
+     }
+ 
++    #[test]
++    fn fast_failure_before_animation_preserves_the_stage_where_it_failed() {
++        for (stages, expected_index) in [
++            (&[][..], 0usize),
++            (&[SshStage::Connect][..], 1),
++            (&[SshStage::Connect, SshStage::Authenticate][..], 2),
++            (&[SshStage::Connect, SshStage::Authenticate, SshStage::OpenShell][..], 3),
++        ] {
++            let mut state = SshConnectState::new("root@lan-host".into());
++            for stage in stages {
++                state.set_stage(stage.clone());
++            }
++            // No animation frames stepped (< REVEAL_DELAY): fill is still 0.0.
++            assert_eq!(state.fill_now(), 0.0);
++            state.set_stage(SshStage::Failed("Too many authentication failures".into()));
++            assert_eq!(state.stage_index(), expected_index);
++            assert_eq!(state.fill_now(), expected_index as f32);
++            // A duplicate Failed report must not lose the original failed stage.
++            state.set_stage(SshStage::Failed("duplicate".into()));
++            assert_eq!(state.stage_index(), expected_index);
++            assert_eq!(state.fill_now(), expected_index as f32);
++        }
++    }
++
+     #[test]
+     fn opening_the_log_makes_the_card_taller_not_narrower() {
+         let size = probe_size();
+```
+
+**File**: `pebrel_app/src/ssh_session.rs` (modified, +35/-583)
+```diff
+@@ -7,24 +7,30 @@ use std::borrow::Cow;
+ use std::io;
+ use std::path::{Path, PathBuf};
+ use std::process::Command;
+-use std::sync::{Arc, OnceLock};
++use std::sync::{Arc, Mutex, OnceLock};
+ use std::time::Duration;
+ 
+ use log::{info, warn};
+ use pebrel_terminal::event::{Event as TerminalEvent, WindowSize};
+ use pebrel_terminal::event_loop::{EventLoopSender, StreamProcessor};
+ use pebrel_terminal::sync::FairMutex;
+ use pebrel_terminal::term::Term;
+-use russh::client::{self, KeyboardInteractiveAuthResponse};
++use russh::client;
+ use russh::keys::ssh_key;
+-use russh::keys::{HashAlg, PrivateKeyWithHashAlg};
+ use tokio::io::{AsyncRead, AsyncReadExt, AsyncWrite, AsyncWriteExt};
+ 
+ #[cfg(feature = "legacy-shell")]
+ use crate::event::EventProxy;
+ use crate::proxy_test::{ProxyTestFailure, ProxyTestOutcome, ProxyTestResult, ProxyTestRoute};
+ 
+ mod agent;
++mod auth;
++#[cfg(test)]
++use auth::{
++    AuthMethod, auth_failure, authentication_plan, authentication_plan_for_config,
++    is_password_prompt, key_needs_passphrase,
++};
++use auth::{attach_disconnect_reason, authenticate, rsa_hash_for, test_authenticate};
+ pub(crate) mod completion;
+ mod config;
+ pub(crate) use config::parse_resolved_config;
+@@ -72,6 +78,7 @@ struct AcquiredSession {
+ struct OpenedTransport {
+     session: ClientSession,
+     jump_sessions: Vec<SharedSession>,
++    disconnect_reason: Arc<Mutex<Option<String>>>,
+ }
+ 
+ /// 直连 SSH 会话的宿主回调抽象：终端事件泵（[`EventListener`]）+ 连接
+@@ -151,73 +158,6 @@ fn report_stage<H: SshEventHost>(progress: Option<&H>, stage: SshStage) {
+     }
+ }
+ 
+-#[derive(Debug, Clone, PartialEq, Eq)]
+-enum AuthMethod {
+-    PrivateKey(PathBuf),
+-    Agent,
+-    StoredPassword,
+-    KeyboardInteractive,
+-    PromptPassword,
+-}
+-
+-#[derive(Debug, Default)]
+-struct KeyboardInteractiveAttempt {
+-    success: bool,
+-    prompted: bool,
+-    prompt_required: bool,
+-    used_password: bool,
+-}
+-
+-fn authentication_plan(
+-    mode: crate::ssh_profiles::SshAuthMode,
+-    explicit_keys: &[PathBuf],
+-    resolved_keys: &[PathBuf],
+-) -> Vec<AuthMethod> {
+-    use crate::ssh_profiles::SshAuthMode;
+-
+-    let key_methods = |with_agent| {
+-        let mut seen = Vec::<std::ffi::OsString>::new();
+-        let mut methods = Vec::new();
+-        for (index, paths) in [explicit_keys, resolved_keys].into_iter().enumerate() {
+-            if with_agent && index == 1 {
+-                methods.push(AuthMethod::Agent);
+-            }
+-            for path in paths {
+-                let normalized = crate::ssh_profiles::key_path_identity(path);
+-                if !seen.contains(&normalized) {
+-                    seen.push(normalized);
+-                    methods.push(AuthMethod::PrivateKey(path.clone()));
+-                }
+-            }
+-        }
+-        methods
+-    };
+-
+-    match mode {
+-        SshAuthMode::Auto => {
+-            let mut methods = key_methods(true);
+-            methods.extend([
+-                AuthMethod::StoredPassword,
+-                AuthMethod::KeyboardInteractive,
+-                AuthMethod::PromptPassword,
+-            ]);
+-            methods
+-        },
+-        SshAuthMode::Password => {
+-            // 一些 sshd/PAM 只公布 keyboard-interactive，即使提示本质上仍是
+-            // 登录密码。已输入的密码必须先复用到这个单提示流程，不能直接再
+-            // 弹一次系统凭据窗口。
+-            vec![
+-                AuthMethod::StoredPassword,
+-                AuthMethod::KeyboardInteractive,
+-                AuthMethod::PromptPassword,
+-            ]
+-        },
+-        SshAuthMode::PublicKey => key_methods(false),
+-        SshAuthMode::KeyboardInteractive => vec![AuthMethod::KeyboardInteractive],
+-    }
+-}
+-
+ #[derive(Debug, Clone, PartialEq, Eq)]
+ pub struct SshDestination {
+     pub original: String,
+@@ -227,6 +167,7 @@ pub struct SshDestination {
+     identity_files: Vec<PathBuf>,
+     proxy_jump: Option<String>,
+     proxy_command: Option<config::ProxyCommand>,
++    auth_config: config::SshAuthConfig,
+ }
+ 
+ impl SshDestination {
+@@ -254,6 +195,7 @@ impl SshDestination {
+             identity_files: Vec::new(),
+             proxy_jump: None,
+             proxy_command: None,
++            auth_config: config::SshAuthConfig::default(),
+         })
+     }
+ 
+@@ -321,6 +263,7 @@ impl SshDestination {
+             identity_files: default_identity_files(),
+             proxy_jump: None,
+             proxy_command: None,
++            auth_config: config::SshAuthConfig::default(),
+         })
+     }
+ 
+@@ -512,6 +455,7 @@ struct ClientHandler {
+     port: u16,
+     allow_prompt: bool,
+     handshake: lifecycle::Handshake,
++    disconnect_reason: Arc<Mutex<Option<String>>>,
+     #[cfg(test)]
+     known_hosts_path: Option<PathBuf>,
+ }
+@@ -583,6 +527,15 @@ impl client::Handler for ClientHandler {
+         match reason {
+             client::DisconnectReason::ReceivedDisconnect(info) => {
+                 info!("SSH 连接 {}:{} 已关闭: {info:?}", self.host, self.port);
++                let message = info.message.trim();
++                let detail = if message.is_empty() {
++                  
+```
+
+**File**: `pebrel_app/src/ssh_session/agent.rs` (modified, +45/-9)
+```diff
+@@ -7,10 +7,10 @@ use std::collections::HashSet;
+ use std::path::{Path, PathBuf};
+ use std::time::Duration;
+ 
+-use russh::MethodKind;
+ use russh::client::AuthResult;
+ use russh::keys::agent::AgentIdentity;
+ use russh::keys::ssh_key::{Certificate, PublicKey};
++use russh::{MethodKind, MethodSet};
+ use tokio::io::AsyncReadExt as _;
+ 
+ use super::{ClientSession, SessionError, SshDestination, lifecycle};
+@@ -36,27 +36,45 @@ pub(super) async fn authenticate(
+     session: &mut ClientSession,
+     destination: &SshDestination,
+     explicit_keys: &[PathBuf],
++    offered: &mut HashSet<Vec<u8>>,
++    remaining_methods: &mut Option<MethodSet>,
+ ) -> Result<Attempt, SessionError> {
+-    authenticate_with_endpoints(session, destination, explicit_keys, ENDPOINTS).await
++    authenticate_with_endpoints(
++        session,
++        destination,
++        explicit_keys,
++        ENDPOINTS,
++        offered,
++        remaining_methods,
++    )
++    .await
+ }
+ 
+ async fn authenticate_with_endpoints(
+     session: &mut ClientSession,
+     destination: &SshDestination,
+     explicit_keys: &[PathBuf],
+     endpoints: &[Endpoint],
++    offered: &mut HashSet<Vec<u8>>,
++    remaining_methods: &mut Option<MethodSet>,
+ ) -> Result<Attempt, SessionError> {
++    if remaining_methods.as_ref().is_some_and(|methods| !methods.contains(&MethodKind::PublicKey)) {
++        return Ok(Attempt::Rejected { available: 0, attempted: 0 });
++    }
++    let identities_only = destination.auth_config.identities_only;
+     let preferred = tokio::time::timeout(
+         SELECTOR_BUDGET,
+-        preferred_keys(explicit_keys.iter().chain(&destination.identity_files)),
++        preferred_keys(explicit_keys.iter().chain(&destination.identity_files), identities_only),
+     )
+     .await
+     .unwrap_or_default();
++    if identities_only && preferred.is_empty() {
++        return Ok(Attempt::Rejected { available: 0, attempted: 0 });
++    }
+     let mut remaining = DISCOVERY_TOTAL;
+     let mut available = 0;
+     let mut attempted = 0;
+     let mut reachable = false;
+-    let mut offered = HashSet::new();
+ 
+     for &endpoint in endpoints {
+         if remaining.is_zero() {
+@@ -76,12 +94,18 @@ async fn authenticate_with_endpoints(
+             },
+         };
+         reachable = true;
++        if identities_only {
++            identities.retain(|identity| {
++                preferred.iter().any(|key| key.key_data() == identity.public_key().key_data())
++            });
++        }
+         available += identities.len();
+         log::debug!("SSH agent {endpoint:?} returned {} identities", identities.len());
+         rank_identities(&mut identities, &preferred);
+         for identity in identities {
+-            // The same key may be exposed by both Windows endpoints. Certificates
+-            // retain their full blob, since a certificate and a raw key are distinct.
++            // The same key may be exposed by both Windows endpoints or also exist
++            // as an IdentityFile on disk. Certificates retain their full blob,
++            // since a certificate and a raw key are distinct.
+             let blob = identity_blob(&identity)?;
+             if !offered.insert(blob) {
+                 continue;
+@@ -114,14 +138,15 @@ async fn authenticate_with_endpoints(
+             log::debug!("SSH agent {endpoint:?}: offered {attempted} of {available} identities");
+             match response {
+                 AuthResult::Success => return Ok(Attempt::Authenticated),
+-                AuthResult::Failure { remaining_methods, partial_success } => {
++                AuthResult::Failure { remaining_methods: methods, partial_success } => {
++                    *remaining_methods = Some(methods.clone());
+                     if session.is_closed() {
+                         return Err(fatal("SSH session closed during agent authentication".into()));
+                     }
+                     if partial_success {
+                         return Ok(Attempt::PartialSuccess { available, attempted });
+                     }
+-                    if !remaining_methods.contains(&MethodKind::PublicKey) {
++                    if !methods.contains(&MethodKind::PublicKey) {
+                         return Ok(Attempt::Rejected { available, attempted });
+                     }
+                 },
+@@ -159,11 +184,22 @@ async fn connect(endpoint: Endpoint, _destination: &str) -> Result<DynamicAgent,
+     }
+ }
+ 
+-async fn preferred_keys<'a>(paths: impl Iterator<Item = &'a PathBuf>) -> Vec<PublicKey> {
++pub(super) async fn read_public_key_blob(path: &Path) -> Option<Vec<u8>> {
++    read_public_selector(&public_selector(path)).await.and_then(|key| key.to_bytes().ok())
++}
++
++async fn preferred_keys<'a>(
++    paths: impl Iterator<Item = &'a PathBuf>,
++    allow_unencrypted_private_fallback: bool,
++) -> Vec<PublicKey> {
+     let mut preferred = Vec::new();
+     for path in paths {
+         if let Some(key) = read_public_selector(&public_selector(path)).await {
+             preferred.push(key)
+```
+
+**File**: `pebrel_app/src/ssh_session/agent/test_support.rs` (modified, +27/-1)
+```diff
+@@ -40,13 +40,16 @@ pub(super) struct ServerOptions {
+     pub second_factor: bool,
+     pub rsa_hash: Option<HashAlg>,
+     pub forward: Option<(String, u16)>,
++    pub methods: Option<MethodSet>,
++    pub max_auth_attempts: Option<usize>,
+ }
+ 
+ #[derive(Default)]
+ pub(super) struct ServerStats {
+     pub password_users: Mutex<Vec<String>>,
+     pub offered: Mutex<Vec<PublicKey>>,
+     pub passwords: AtomicUsize,
++    pub kbd_interactive: AtomicUsize,
+     pub accepted: AtomicUsize,
+     pub certificates: AtomicUsize,
+     pub closed: AtomicUsize,
+@@ -124,6 +127,16 @@ impl server::Handler for Server {
+         )
+     }
+ 
++    async fn auth_keyboard_interactive<'a>(
++        &'a mut self,
++        _user: &str,
++        _submethods: &str,
++        _response: Option<server::Response<'a>>,
++    ) -> Result<Auth, Self::Error> {
++        self.stats.kbd_interactive.fetch_add(1, Ordering::SeqCst);
++        Ok(Auth::reject())
++    }
++
+     async fn channel_open_direct_tcpip(
+         &mut self,
+         channel: russh::Channel<server::Msg>,
+@@ -175,6 +188,12 @@ impl Fixture {
+             auth_rejection_time_initial: Some(Duration::ZERO),
+             ..Default::default()
+         };
++        if let Some(methods) = options.methods.clone() {
++            config.methods = methods;
++        }
++        if let Some(max_auth_attempts) = options.max_auth_attempts {
++            config.max_auth_attempts = max_auth_attempts;
++        }
+         if let Some(hash) = options.rsa_hash {
+             config.preferred.key =
+                 vec![Algorithm::Ed25519, Algorithm::Rsa { hash: Some(hash) }].into();
+@@ -249,12 +268,19 @@ impl Fixture {
+             false,
+         )
+         .await?;
+-        transport.session.authenticate_none(&self.route.destination.user).await?;
++        let mut remaining_methods =
++            match transport.session.authenticate_none(&self.route.destination.user).await? {
++                AuthResult::Success => return Ok(Attempt::Authenticated),
++                AuthResult::Failure { remaining_methods, .. } => Some(remaining_methods),
++            };
++        let mut offered = HashSet::new();
+         authenticate_with_endpoints(
+             &mut transport.session,
+             &self.route.destination,
+             &self.route.profile.private_keys,
+             endpoints,
++            &mut offered,
++            &mut remaining_methods,
+         )
+         .await
+     }
+```
+
+**File**: `pebrel_app/src/ssh_session/agent/tests.rs` (modified, +104/-1)
+```diff
+@@ -493,7 +493,7 @@ fn selector_order_is_explicit_then_resolved_and_other_identities_stay_stable() {
+             std::fs::write(public_selector(path), identity.public_key().to_openssh().unwrap())
+                 .unwrap();
+         }
+-        let preferred = preferred_keys(paths.iter()).await;
++        let preferred = preferred_keys(paths.iter(), false).await;
+         let mut identities = [
+             Identity::plain(other.clone()),
+             Identity::plain(resolved.clone()),
+@@ -562,3 +562,106 @@ fn endpoint_fallback_order_and_duplicate_identity_suppression() {
+         assert_eq!(fixture.stats.offered.lock().unwrap().len(), 1);
+     });
+ }
++
++#[test]
++fn auto_auth_deduplicates_agent_and_disk_keys_and_skips_unsupported_kbd_interactive() {
++    check(async {
++        let shared = key();
++        let mut fixture = Fixture::new(ServerOptions {
++            password: Some("synology-secret".into()),
++            methods: Some([MethodKind::PublicKey, MethodKind::Password].as_slice().into()),
++            max_auth_attempts: Some(6),
++            ..Default::default()
++        })
++        .await;
++        let disk_path = fixture.directory.path().join("id_ed25519");
++        std::fs::write(
++            &disk_path,
++            shared.to_openssh(russh::keys::ssh_key::LineEnding::LF).unwrap().as_bytes(),
++        )
++        .unwrap();
++        std::fs::write(public_selector(&disk_path), shared.public_key().to_openssh().unwrap())
++            .unwrap();
++        fixture.route.destination.identity_files.push(disk_path);
++
++        let agent = Agent::new(vec![
++            Identity::plain(shared),
++            Identity::plain(key()),
++            Identity::plain(key()),
++            Identity::plain(key()),
++        ]);
++        with_factory(move |_, _| Ok(agent.connect()), async {
++            assert!(fixture.test(Some("wrong-password")).await.is_err());
++            assert_eq!(
++                fixture.stats.offered.lock().unwrap().len(),
++                4,
++                "duplicate local key already tried via agent must not be sent again"
++            );
++            assert_eq!(
++                fixture.stats.kbd_interactive.load(Ordering::SeqCst),
++                0,
++                "keyboard-interactive must be skipped when absent from remaining_methods"
++            );
++            assert_eq!(fixture.stats.passwords.load(Ordering::SeqCst), 1);
++
++            fixture.test(Some("synology-secret")).await.unwrap();
++        })
++        .await;
++        assert_eq!(fixture.stats.offered.lock().unwrap().len(), 8);
++        assert_eq!(fixture.stats.kbd_interactive.load(Ordering::SeqCst), 0);
++        assert_eq!(fixture.stats.passwords.load(Ordering::SeqCst), 2);
++    });
++}
++
++#[test]
++fn identities_only_and_pubkey_no_limit_agent_attempts() {
++    check(async {
++        let allowed = key();
++        let mut fixture = Fixture::new(ServerOptions {
++            password: Some("secret".into()),
++            methods: Some([MethodKind::PublicKey, MethodKind::Password].as_slice().into()),
++            max_auth_attempts: Some(3),
++            ..Default::default()
++        })
++        .await;
++        let allowed_path = fixture.directory.path().join("allowed-key");
++        std::fs::write(
++            &allowed_path,
++            allowed.to_openssh(russh::keys::ssh_key::LineEnding::LF).unwrap().as_bytes(),
++        )
++        .unwrap();
++        fixture.route.destination.identity_files.push(allowed_path);
++        fixture.route.destination.auth_config.identities_only = true;
++
++        let agent = Agent::new(vec![
++            Identity::plain(key()),
++            Identity::plain(key()),
++            Identity::plain(allowed),
++            Identity::plain(key()),
++        ]);
++        with_factory(move |_, _| Ok(agent.connect()), fixture.test(Some("secret"))).await.unwrap();
++        assert_eq!(
++            fixture.stats.offered.lock().unwrap().len(),
++            1,
++            "IdentitiesOnly yes must only offer keys matching configured identity files"
++        );
++        assert_eq!(fixture.stats.passwords.load(Ordering::SeqCst), 1);
++
++        // PubkeyAuthentication no skips agent and disk keys altogether.
++        let mut no_pubkey = Fixture::new(ServerOptions {
++            password: Some("secret".into()),
++            methods: Some([MethodKind::PublicKey, MethodKind::Password].as_slice().into()),
++            ..Default::default()
++        })
++        .await;
++        no_pubkey.route.destination.auth_config.pubkey_authentication = false;
++        with_factory(
++            |_, _| panic!("PubkeyAuthentication no must not query the agent"),
++            no_pubkey.test(Some("secret")),
++        )
++        .await
++        .unwrap();
++        assert_eq!(no_pubkey.stats.offered.lock().unwrap().len(), 0);
++        assert_eq!(no_pubkey.stats.passwords.load(Ordering::SeqCst), 1);
++    });
++}
+```
+
+**File**: `pebrel_app/src/ssh_session/auth.rs` (added, +824/-0)
+```diff
+@@ -0,0 +1,824 @@
++//! SSH 认证计划、执行路径、服务端允许方法追踪与断开原因透传。
++
++use std::collections::HashSet;
++use std::io;
++use std::path::{Path, PathBuf};
++use std::sync::{Arc, Mutex};
++
++use log::warn;
++use russh::client::{AuthResult, KeyboardInteractiveAuthResponse};
++use russh::keys::{HashAlg, PrivateKeyWithHashAlg};
++use russh::{MethodKind, MethodSet};
++
++use super::config::{SshAuthConfig, SshConfigAuthKind};
++use super::{
++    ClientSession, SessionError, SshDestination, SshTestRequest, TEST_TIMEOUT, agent, lifecycle,
++};
++
++#[derive(Debug, Clone, PartialEq, Eq)]
++pub(super) enum AuthMethod {
++    PrivateKey(PathBuf),
++    Agent,
++    StoredPassword,
++    KeyboardInteractive,
++    PromptPassword,
++}
++
++#[derive(Debug, Default)]
++pub(super) struct KeyboardInteractiveAttempt {
++    pub(super) success: bool,
++    pub(super) prompted: bool,
++    pub(super) prompt_required: bool,
++    pub(super) used_password: bool,
++    pub(super) remaining_methods: Option<MethodSet>,
++}
++
++#[cfg(test)]
++pub(super) fn authentication_plan(
++    mode: crate::ssh_profiles::SshAuthMode,
++    explicit_keys: &[PathBuf],
++    resolved_keys: &[PathBuf],
++) -> Vec<AuthMethod> {
++    authentication_plan_for_config(mode, explicit_keys, resolved_keys, &SshAuthConfig::default())
++}
++
++pub(super) fn authentication_plan_for_config(
++    mode: crate::ssh_profiles::SshAuthMode,
++    explicit_keys: &[PathBuf],
++    resolved_keys: &[PathBuf],
++    auth_config: &SshAuthConfig,
++) -> Vec<AuthMethod> {
++    use crate::ssh_profiles::SshAuthMode;
++
++    let key_methods = |with_agent| {
++        let mut seen = Vec::<std::ffi::OsString>::new();
++        let mut methods = Vec::new();
++        for (index, paths) in [explicit_keys, resolved_keys].into_iter().enumerate() {
++            if with_agent && index == 1 {
++                methods.push(AuthMethod::Agent);
++            }
++            for path in paths {
++                let normalized = crate::ssh_profiles::key_path_identity(path);
++                if !seen.contains(&normalized) {
++                    seen.push(normalized);
++                    methods.push(AuthMethod::PrivateKey(path.clone()));
++                }
++            }
++        }
++        methods
++    };
++
++    match mode {
++        SshAuthMode::Auto => {
++            let Some(preferred) = auth_config.preferred_authentications.as_deref() else {
++                let mut methods =
++                    if auth_config.pubkey_authentication { key_methods(true) } else { Vec::new() };
++                methods.extend([
++                    AuthMethod::StoredPassword,
++                    AuthMethod::KeyboardInteractive,
++                    AuthMethod::PromptPassword,
++                ]);
++                return methods;
++            };
++            auto_plan_from_preferred(preferred, auth_config.pubkey_authentication, || {
++                key_methods(true)
++            })
++        },
++        SshAuthMode::Password => {
++            // 一些 sshd/PAM 只公布 keyboard-interactive，即使提示本质上仍是
++            // 登录密码。已输入的密码必须先复用到这个单提示流程，不能直接再
++            // 弹一次系统凭据窗口。
++            vec![
++                AuthMethod::StoredPassword,
++                AuthMethod::KeyboardInteractive,
++                AuthMethod::PromptPassword,
++            ]
++        },
++        SshAuthMode::PublicKey => key_methods(false),
++        SshAuthMode::KeyboardInteractive => vec![AuthMethod::KeyboardInteractive],
++    }
++}
++
++fn auto_plan_from_preferred(
++    preferred: &[SshConfigAuthKind],
++    pubkey_enabled: bool,
++    key_methods: impl FnOnce() -> Vec<AuthMethod>,
++) -> Vec<AuthMethod> {
++    let mut methods = Vec::new();
++    let mut keys = Some(key_methods);
++    let mut password_emitted = false;
++    let mut kbd_emitted = false;
++    let has_password = preferred.contains(&SshConfigAuthKind::Password);
++
++    for &kind in preferred {
++        match kind {
++            SshConfigAuthKind::PublicKey if pubkey_enabled => {
++                if let Some(build) = keys.take() {
++                    methods.extend(build());
++                }
++            },
++            SshConfigAuthKind::PublicKey => {},
++            SshConfigAuthKind::KeyboardInteractive if !kbd_emitted => {
++                kbd_emitted = true;
++                // 当配置同时允许 password 与 keyboard-interactive（含 OpenSSH 默认值
++                // `publickey,keyboard-interactive,password`）时，先走 StoredPassword 以
++                // 静默复用已存凭据，再由 remaining_methods 过滤掉服务端不支持的方法。
++                if has_password && !password_emitted {
++                    methods.push(AuthMethod::StoredPassword);
++                    methods.push(AuthMethod::KeyboardInteractive);
++                    methods.push(AuthMethod::PromptPassword);
++                    password_emitted = true;
++                } else {
++                    methods.push(AuthMethod::KeyboardInteractive);
++                }
++            },
++            SshConfigAuthKind::Password if !password_emitted => {
++                password_emitted = true;
++                methods.push(AuthMethod::Store
+```
+
+**File**: `pebrel_app/src/ssh_session/config.rs` (modified, +102/-0)
+```diff
+@@ -9,6 +9,71 @@ pub(super) use proxy_command::ProxyCommand;
+ mod probe;
+ pub(super) use probe::read as read_probe;
+ 
++#[derive(Debug, Clone, Copy, PartialEq, Eq)]
++pub(super) enum SshConfigAuthKind {
++    PublicKey,
++    KeyboardInteractive,
++    Password,
++}
++
++#[derive(Debug, Clone, PartialEq, Eq)]
++pub(super) struct SshAuthConfig {
++    pub(super) identities_only: bool,
++    pub(super) pubkey_authentication: bool,
++    pub(super) preferred_authentications: Option<Vec<SshConfigAuthKind>>,
++}
++
++impl Default for SshAuthConfig {
++    fn default() -> Self {
++        Self {
++            identities_only: false,
++            pubkey_authentication: true,
++            preferred_authentications: None,
++        }
++    }
++}
++
++fn parse_ssh_yes_no(value: &str) -> Option<bool> {
++    if value.eq_ignore_ascii_case("yes") {
++        Some(true)
++    } else if value.eq_ignore_ascii_case("no") {
++        Some(false)
++    } else {
++        None
++    }
++}
++
++fn parse_pubkey_authentication(value: &str) -> Option<bool> {
++    if value.eq_ignore_ascii_case("no") {
++        Some(false)
++    } else if value.eq_ignore_ascii_case("yes")
++        || value.eq_ignore_ascii_case("unbound")
++        || value.eq_ignore_ascii_case("host-bound")
++    {
++        Some(true)
++    } else {
++        None
++    }
++}
++
++fn parse_preferred_authentications(value: &str) -> Vec<SshConfigAuthKind> {
++    let mut parsed = Vec::new();
++    for item in value.split(',') {
++        let kind = match item.trim().to_ascii_lowercase().as_str() {
++            "publickey" => Some(SshConfigAuthKind::PublicKey),
++            "keyboard-interactive" => Some(SshConfigAuthKind::KeyboardInteractive),
++            "password" => Some(SshConfigAuthKind::Password),
++            _ => None,
++        };
++        if let Some(kind) = kind
++            && !parsed.contains(&kind)
++        {
++            parsed.push(kind);
++        }
++    }
++    parsed
++}
++
+ pub(super) fn resolve_from_ssh_config(original: &str) -> io::Result<Option<SshDestination>> {
+     match crate::ssh::read_ssh_config() {
+         Ok(text) => resolve_from_ssh_config_text(original, &text),
+@@ -33,6 +98,8 @@ pub(super) fn resolve_from_ssh_config_text(
+         address.rsplit_once('@').map_or((None, address), |(user, target)| (Some(user), target));
+     let (alias, explicit_port) = parse_host_port_optional(host_port)?;
+     let (mut user, mut hostname, mut port, mut proxy_jump) = (None, None, None, None);
++    let (mut identities_only, mut pubkey_authentication, mut preferred_authentications) =
++        (None, None, None);
+     let mut identities = Vec::new();
+     let mut identities_specified = false;
+     let mut active = true;
+@@ -93,6 +160,20 @@ pub(super) fn resolve_from_ssh_config_text(
+                 // ProxyCommand and ProxyJump share the same first-match slot.
+                 proxy_jump.get_or_insert_with(|| value.clone());
+             },
++            "identitiesonly" => {
++                let parsed =
++                    parse_ssh_yes_no(value).ok_or_else(|| invalid("invalid IdentitiesOnly"))?;
++                identities_only.get_or_insert(parsed);
++            },
++            "pubkeyauthentication" => {
++                let parsed = parse_pubkey_authentication(value)
++                    .ok_or_else(|| invalid("invalid PubkeyAuthentication"))?;
++                pubkey_authentication.get_or_insert(parsed);
++            },
++            "preferredauthentications" => {
++                preferred_authentications
++                    .get_or_insert_with(|| parse_preferred_authentications(value));
++            },
+             _ => return Err(invalid(format!("{keyword} requires the system SSH client"))),
+         }
+     }
+@@ -120,6 +201,11 @@ pub(super) fn resolve_from_ssh_config_text(
+         identity_files: if identities_specified { identities } else { default_identity_files() },
+         proxy_jump: proxy_jump.filter(|jump| !jump.eq_ignore_ascii_case("none")),
+         proxy_command: None,
++        auth_config: SshAuthConfig {
++            identities_only: identities_only.unwrap_or(false),
++            pubkey_authentication: pubkey_authentication.unwrap_or(true),
++            preferred_authentications,
++        },
+     }))
+ }
+ 
+@@ -177,6 +263,7 @@ pub(crate) fn parse_resolved_config(original: &str, text: &str) -> Option<SshDes
+     let mut identity_files = Vec::new();
+     let mut proxy_jump = None;
+     let mut proxy_command = None;
++    let mut auth_config = SshAuthConfig::default();
+     for line in text.lines() {
+         if let Some((key, command)) = line.trim_start().split_once(char::is_whitespace)
+             && key.eq_ignore_ascii_case("proxycommand")
+@@ -208,6 +295,20 @@ pub(crate) fn parse_resolved_config(original: &str, text: &str) -> Option<SshDes
+             "proxyjump" if !value.eq_ignore_ascii_case("none") => {
+                 proxy_jump = Some(value);
+             },
++            "identitiesonly" => {
++                if let Some(parsed) = parse_ssh_yes_no(&value) {
++              
+```
+
+**File**: `pebrel_app/src/ssh_session/forward/tests.rs` (modified, +1/-0)
+```diff
+@@ -105,6 +105,7 @@ impl Fixture {
+                 port: 22,
+                 allow_prompt: false,
+                 handshake: super::super::lifecycle::Handshake::default(),
++                disconnect_reason: Default::default(),
+                 known_hosts_path: Some(known_hosts),
+             },
+         )
+```
+
+---
+
+### Incident Patch 2: `a9145f6f` (2026-12-16)
+**Commit Message**: Merge pull request #1171 from WilliamWang1721/feat/issue-886-proxy-bypass-ui
+
+feat(network): add proxy bypass list (no_proxy) setting to Network pane
+
+**File**: `.config/nextest.toml` (modified, +1/-1)
+```diff
+@@ -6,7 +6,7 @@
+ theme-studio = { max-threads = 1 }
+ 
+ [[profile.default.overrides]]
+-filter = 'test(serial_editor_saves_reloads_and_reopens_without_ssh_username) or test(gpui_shell::settings_pane::theme_studio_tests::) or test(ctrl_wheel_font_zoom_toggle_gates_zoom_and_terminal_scroll) or test(ctrl_wheel_font_zoom_setting_is_searchable_and_has_a_visible_switch) or test(=gpui_shell::settings_pane::tests::automatic_command_output_switch_is_searchable_and_persists) or test(environment_refresh_switch_is_searchable_and_persists) or test(pasted_proxy_scheme_updates_the_visible_protocol_and_saved_url) or test(capsule_uses_inset_thumb_full_hit_targets_and_keyboard_selection) or test(completion_capsules_keep_all_chinese_choices_at_large_font_size) or test(font_size_click_input_commits_cancels_and_bounds_values) or test(cjk_dropdown_selection_preserves_the_english_font_chain) or test(review_regression_font_fields_align_and_dropdown_toggles_with_search) or test(=gpui_shell::workspace::keyboard_bindings::tests::dispatch::hybrid_completion_uses_window_tab_dispatch_in_both_workspace_layouts) or test(=gpui_shell::workspace::windowing::startup::startup_tests::launch_visibility_reaches_the_actual_workspace) or test(=gpui_shell::workspace::windowing::elevated_launch::tests::elevated_launch_reuses_window_and_preserves_each_program_and_directory) or test(=gpui_shell::workspace::windowing::elevated_launch::tests::elevated_launch_new_window_policy_and_invalid_requests_preserve_existing_tabs) or test(=gpui_shell::workspace::windowing::elevated_launch::tests::update_recovery_tracks_its_windows_and_retries_only_missing_slots) or test(=gpui_shell::settings_pane::tests::rename_keymap_row_is_searchable_and_enters_capture) or test(=gpui_shell::settings_pane::providers::interaction_tests::api_key_and_json_edits_stay_in_sync_without_recursive_updates) or test(=gpui_shell::workspace::windowing::elevated_launch::tests::elevated_hold_is_scoped_to_each_forwarded_pane) or test(=gpui_shell::workspace::windowing::startup::startup_tests::cli_hold_reaches_the_initial_pane_after_successful_exit)'
++filter = 'test(serial_editor_saves_reloads_and_reopens_without_ssh_username) or test(gpui_shell::settings_pane::theme_studio_tests::) or test(ctrl_wheel_font_zoom_toggle_gates_zoom_and_terminal_scroll) or test(ctrl_wheel_font_zoom_setting_is_searchable_and_has_a_visible_switch) or test(=gpui_shell::settings_pane::tests::automatic_command_output_switch_is_searchable_and_persists) or test(environment_refresh_switch_is_searchable_and_persists) or test(pasted_proxy_scheme_updates_the_visible_protocol_and_saved_url) or test(=gpui_shell::settings_pane::tests::custom_proxy_bypass_list_persists_and_clears) or test(capsule_uses_inset_thumb_full_hit_targets_and_keyboard_selection) or test(completion_capsules_keep_all_chinese_choices_at_large_font_size) or test(font_size_click_input_commits_cancels_and_bounds_values) or test(cjk_dropdown_selection_preserves_the_english_font_chain) or test(review_regression_font_fields_align_and_dropdown_toggles_with_search) or test(=gpui_shell::workspace::keyboard_bindings::tests::dispatch::hybrid_completion_uses_window_tab_dispatch_in_both_workspace_layouts) or test(=gpui_shell::workspace::windowing::startup::startup_tests::launch_visibility_reaches_the_actual_workspace) or test(=gpui_shell::workspace::windowing::elevated_launch::tests::elevated_launch_reuses_window_and_preserves_each_program_and_directory) or test(=gpui_shell::workspace::windowing::elevated_launch::tests::elevated_launch_new_window_policy_and_invalid_requests_preserve_existing_tabs) or test(=gpui_shell::workspace::windowing::elevated_launch::tests::update_recovery_tracks_its_windows_and_retries_only_missing_slots) or test(=gpui_shell::settings_pane::tests::rename_keymap_row_is_searchable_and_enters_capture) or test(=gpui_shell::settings_pane::providers::interaction_tests::api_key_and_json_edits_stay_in_sync_without_recursive_updates) or test(=gpui_shell::workspace::windowing::elevated_launch::tests::elevated_hold_is_scoped_to_each_forwarded_pane) or test(=gpui_shell::workspace::windowing::startup::startup_tests::cli_hold_reaches_the_initial_pane_after_successful_exit)'
+ test-group = 'theme-studio'
+ 
+ # 三模式夹具包含九个真实 Git/窗口场景；原生进程的墙钟期限不能用并发 UI 负载测试。
+```
+
+**File**: `pebrel_app/i18n/de-DE.json` (modified, +4/-0)
+```diff
+@@ -50,6 +50,10 @@
+       "address": {
+         "label": "Proxyadresse"
+       },
++      "no_proxy": {
++        "label": "Proxy umgehen",
++        "description": "Kommagetrennte Hosts oder Domains für direkte Verbindungen (no_proxy)"
++      },
+       "action": {
+         "test": "Netzwerk testen",
+         "testing": "Test läuft…"
+```
+
+**File**: `pebrel_app/i18n/en-US.json` (modified, +5/-1)
+```diff
+@@ -209,7 +209,7 @@
+         "profiles": "profiles shell terminal completion command history clear startup environment refresh path ai message notifications toast alerts bell duration timeout persistent auto-dismiss automatic command output views render structured",
+         "providers": "providers provider ai api prediction prompt suggestions",
+         "ssh": "ssh host remote connection",
+-        "network": "network proxy connectivity",
++        "network": "network proxy connectivity bypass no_proxy no proxy direct",
+         "interaction": "interaction copy paste tab panel focus follows mouse",
+         "keymap": "keymap key binding shortcut quick terminal",
+         "advanced": "advanced session tray restore startup autostart login silent",
+@@ -311,6 +311,10 @@
+       "address": {
+         "label": "Proxy address"
+       },
++      "no_proxy": {
++        "label": "Proxy bypass",
++        "description": "Comma-separated hosts or domains that connect directly (no_proxy)"
++      },
+       "terminal": {
+         "label": "System proxy",
+         "description": "When enabled, new terminals use the current Windows system proxy. A custom proxy address is applied to new terminals on its own, without this switch."
+```
+
+**File**: `pebrel_app/i18n/es-ES.json` (modified, +4/-0)
+```diff
+@@ -50,6 +50,10 @@
+       "address": {
+         "label": "Dirección del proxy"
+       },
++      "no_proxy": {
++        "label": "Omitir proxy",
++        "description": "Hosts o dominios separados por comas que se conectan directamente (no_proxy)"
++      },
+       "action": {
+         "test": "Probar red",
+         "testing": "Probando…"
+```
+
+**File**: `pebrel_app/i18n/fr-FR.json` (modified, +4/-0)
+```diff
+@@ -50,6 +50,10 @@
+       "address": {
+         "label": "Adresse du proxy"
+       },
++      "no_proxy": {
++        "label": "Ignorer le proxy",
++        "description": "Hôtes ou domaines séparés par des virgules en connexion directe (no_proxy)"
++      },
+       "action": {
+         "test": "Tester le réseau",
+         "testing": "Test en cours…"
+```
+
+**File**: `pebrel_app/i18n/it-IT.json` (modified, +4/-0)
+```diff
+@@ -50,6 +50,10 @@
+       "address": {
+         "label": "Indirizzo proxy"
+       },
++      "no_proxy": {
++        "label": "Ignora proxy",
++        "description": "Host o domini separati da virgola per connessione diretta (no_proxy)"
++      },
+       "action": {
+         "test": "Verifica rete",
+         "testing": "Verifica in corso…"
+```
+
+**File**: `pebrel_app/i18n/ja-JP.json` (modified, +5/-1)
+```diff
+@@ -38,7 +38,7 @@
+         "profiles": "プロファイル シェル ターミナル 補完 コマンド 履歴 消去 起動 起動ディレクトリ 環境変数 更新 パス 通知 メッセージ トースト アラート ベル 表示時間 タイムアウト 常時表示 自動 閉じる",
+         "providers": "プロバイダー モデル 予測 プロンプト 候補",
+         "ssh": "ホスト リモート 接続 資格情報 パスワード 踏み台 踏み台ホスト",
+-        "network": "ネットワーク プロキシ 接続",
++        "network": "ネットワーク プロキシ 接続 除外 バイパス no_proxy bypass",
+         "interaction": "操作 コピー 貼り付け タブ パネル フォーカス マウス 自動",
+         "keymap": "キー割り当て キー キーバインド ホットキー ショートカット クイックターミナル 独立 ウィンドウ 既存",
+         "advanced": "詳細設定 セッション トレイ 復元 起動 自動起動 ログイン サイレント",
+@@ -121,6 +121,10 @@
+       "address": {
+         "label": "プロキシアドレス"
+       },
++      "no_proxy": {
++        "label": "プロキシ除外",
++        "description": "プロキシを経由しないホストやドメインをカンマ区切りで指定（no_proxy）"
++      },
+       "terminal": {
+         "label": "システムプロキシ",
+         "description": "オンにすると、新しいターミナルで現在の Windows システムプロキシを使用します。カスタムプロキシのアドレスを入力した場合は、この設定に関係なく新しいターミナルに適用されます。"
+```
+
+**File**: `pebrel_app/i18n/ko-KR.json` (modified, +4/-0)
+```diff
+@@ -50,6 +50,10 @@
+       "address": {
+         "label": "프록시 주소"
+       },
++      "no_proxy": {
++        "label": "프록시 우회",
++        "description": "프록시를 거치지 않을 호스트나 도메인을 쉼표로 구분해 입력 (no_proxy)"
++      },
+       "action": {
+         "test": "네트워크 테스트",
+         "testing": "테스트 중…"
+```
+
+---
+
+### Incident Patch 3: `6e87c9ca` (2026-12-16)
+**Commit Message**: Merge branch 'main' into feat/issue-886-proxy-bypass-ui
+
+**File**: `mobile/android/app/src/main/java/io/github/kuddev/pebrel/mobile/ui/CommandComposer.kt` (modified, +2/-2)
+```diff
+@@ -163,7 +163,7 @@ fun CommandComposer(
+                 },
+             )
+         } else if (conversation) {
+-            Row(Modifier.fillMaxWidth().testTag("composer-editor").liquidGlass()
++            Row(Modifier.fillMaxWidth().testTag("composer-editor").liquidGlass(chromaticAberration = false)
+                 .clip(RoundedCornerShape(26.dp)).padding(start = 16.dp, end = 4.dp),
+                 verticalAlignment = Alignment.CenterVertically) {
+                 if (onAttach != null) ComposerIconButton(R.drawable.ic_plus, stringResource(R.string.composer_attach),
+@@ -199,7 +199,7 @@ fun CommandComposer(
+                     Column(
+                         Modifier.fillMaxWidth().testTag("composer-editor")
+                             .animateContentSize(motion.contentSizeSpec())
+-                            .liquidGlass(RoundedCornerShape(26.dp))
++                            .liquidGlass(RoundedCornerShape(26.dp), chromaticAberration = false)
+                             .border(2.dp, outline, editorShape)
+                             .padding(horizontal = 10.dp, vertical = 8.dp),
+                     ) {
+```
+
+**File**: `mobile/android/app/src/main/java/io/github/kuddev/pebrel/mobile/ui/ComposerToolbar.kt` (modified, +1/-1)
+```diff
+@@ -127,7 +127,7 @@ internal fun ComposerToolbar(
+     Row(
+         Modifier.fillMaxWidth().testTag("composer-direct")
+             .heightIn(min = 52.dp)
+-            .liquidGlass()
++            .liquidGlass(chromaticAberration = false)
+             .padding(horizontal = 2.dp),
+         verticalAlignment = Alignment.CenterVertically,
+     ) {
+```
+
+**File**: `mobile/android/app/src/main/java/io/github/kuddev/pebrel/mobile/ui/LiquidGlass.kt` (modified, +3/-2)
+```diff
+@@ -72,11 +72,12 @@ internal fun GlassOverlay(
+     }
+ }
+ 
+-/** The HTML's 2 px haze and RGB dispersion are applied to the sampled background. */
++/** The HTML's 2 px haze and optional RGB dispersion are applied to the sampled background. */
+ @Composable
+ internal fun Modifier.liquidGlass(
+     shape: RoundedCornerShape = RoundedCornerShape(50),
+     backdrop: Backdrop? = LocalLiquidBackdrop.current,
++    chromaticAberration: Boolean = true,
+ ): Modifier {
+     val colors = MaterialTheme.colorScheme
+     val dark = colors.background.luminance() < .5f
+@@ -92,7 +93,7 @@ internal fun Modifier.liquidGlass(
+         effects = {
+             vibrancy()
+             blur(2.dp.toPx())
+-            lens(22.dp.toPx(), 18.dp.toPx(), chromaticAberration = true)
++            lens(22.dp.toPx(), 18.dp.toPx(), chromaticAberration = chromaticAberration)
+         },
+         highlight = { Highlight.Plain.copy(alpha = if (dark) .22f else .32f) },
+         shadow = null,
+```
+
+**File**: `mobile/android/app/src/main/java/io/github/kuddev/pebrel/mobile/ui/TerminalScreen.kt` (modified, +20/-24)
+```diff
+@@ -12,6 +12,7 @@ import androidx.compose.ui.Modifier
+ import androidx.compose.ui.draw.clip
+ import androidx.compose.foundation.shape.RoundedCornerShape
+ import androidx.compose.ui.platform.LocalDensity
++import androidx.compose.ui.platform.testTag
+ import androidx.compose.ui.res.stringResource
+ import androidx.compose.ui.semantics.contentDescription
+ import androidx.compose.ui.semantics.semantics
+@@ -66,7 +67,17 @@ fun LocalTerminalScreen(session: LocalSession, repository: SessionRepository, on
+     Column(Modifier.fillMaxSize()) {
+         if (session.status == "ended" || (session.hasConnected && session.status != "ready"))
+             TerminalDisconnected(session, if (session.host != null) retry else null)
+-        GlassOverlay(Modifier.weight(1f).fillMaxWidth(), bottom = {
++        // Keep the terminal viewport strictly above the bottom capsule so TUI input bars (e.g. Claude Code / Codex) are never occluded.
++        Box(Modifier.weight(1f).fillMaxWidth().testTag("terminal-viewport")) {
++            key(session.id) {
++                // 退出动画仍保留旧视图，但它已失去输入所有权；延迟单击不得在文件页弹回键盘。
++                TerminalSurface(session, repository, Modifier.fillMaxSize(), direct && active, prefs.fontSize, keyboardRequest)
++            }
++            if (session.host != null && !session.hasConnected && session.status in setOf("connecting", "failed")) {
++                SshConnectionStatus(session, onClose, retry, onEdit,
++                    trust = trust?.takeIf { it.ownerId == session.id }, onTrust = repository::answerTrust)
++            }
++        }
+         CommandComposer(session.id, repository, session.status == "ready", direct, {
+             direct = it
+             if (it) keyboardRequest++
+@@ -80,18 +91,6 @@ fun LocalTerminalScreen(session: LocalSession, repository: SessionRepository, on
+             val bytes = (command + "\r").toByteArray()
+             session.terminal.tryWrite(bytes, 0, bytes.size)
+         }
+-        }) {
+-        Box(Modifier.fillMaxSize()) {
+-            key(session.id) {
+-                // 退出动画仍保留旧视图，但它已失去输入所有权；延迟单击不得在文件页弹回键盘。
+-                TerminalSurface(session, repository, Modifier.fillMaxSize(), direct && active, prefs.fontSize, keyboardRequest)
+-            }
+-            if (session.host != null && !session.hasConnected && session.status in setOf("connecting", "failed")) {
+-                SshConnectionStatus(session, onClose, retry, onEdit,
+-                    trust = trust?.takeIf { it.ownerId == session.id }, onTrust = repository::answerTrust)
+-            }
+-        }
+-        }
+     }
+     }
+     if (retryCredentials) SshRetryCredentials(session.host?.keyUri?.isNotEmpty() == true,
+@@ -155,25 +154,22 @@ fun DesktopTerminalScreen(desktop: DesktopWorkspace, pane: DesktopPane, reposito
+             HelperText(stringResource(R.string.composer_pc_read_only_short), Modifier.weight(1f))
+             TextButton({ showPermission = true }) { Text(stringResource(R.string.composer_pc_enable_input)) }
+         }
+-        GlassOverlay(Modifier.weight(1f).fillMaxWidth(), bottom = {
+-        CommandComposer(identity, repository, enabled, direct, {
+-            direct = it
+-            if (it) keyboardRequest++
+-        }, { label ->
+-            if (TerminalShortcut.parse(label)?.send(input) != true) repository.error.value = "input_rejected"
+-        }, onKeyboard = { keyboardRequest++ }, focused = focused, onToggleFocus = { focused = !focused },
+-            send = input::submit)
+-        }) {
+         DesktopOutputSurface(identity, if (output.target == identity) output.text else "", prefs.fontSize,
+             prefs.pinchZoom, { size -> repository.display.update { it.copy(fontSize = size) } },
+-            Modifier.fillMaxSize(), frame = if (output.target == identity) output.frame else null,
++            Modifier.weight(1f).fillMaxWidth().testTag("terminal-viewport"), frame = if (output.target == identity) output.frame else null,
+             inputTarget = input.takeIf { enabled && direct }, keyboardRequest = keyboardRequest,
+             loading = output.loading, connected = desktop.status == "ready", wrapLines = wrapLines,
+             zoomScale = prefs.desktopZoom, onZoomScale = { scale -> repository.display.update { it.copy(desktopZoom = scale) } },
+             pasteTarget = input.takeIf { enabled }, scrollTarget = input.takeIf { enabled },
+             onHistoryPage = { start -> repository.requestDesktopHistory(desktop.id, pane, start) })
+         if (output.loading && output.text.isBlank()) LinearProgressIndicator(Modifier.fillMaxWidth())
+-        }
++        CommandComposer(identity, repository, enabled, direct, {
++            direct = it
++            if (it) keyboardRequest++
++        }, { label ->
++            if (TerminalShortcut.parse(label)?.send(input) != true) repository.error.value = "input_rejected"
++        }, onKeyboard = { keyboardRequest++ }, focused = focused, onToggleFocus = { focused = !focused },
++            send = input::submit)
+     }
+     }
+     if (showPermiss
+```
+
+**File**: `mobile/android/app/src/test/java/io/github/kuddev/pebrel/mobile/ui/CommandComposerTest.kt` (modified, +12/-0)
+```diff
+@@ -314,9 +314,21 @@ class CommandComposerTest {
+         }
+         compose.onNodeWithTag("composer-editor").assertDoesNotExist()
+         compose.onNodeWithTag("composer-direct").assertExists()
++        val viewportDirect = compose.onNodeWithTag("terminal-viewport").fetchSemanticsNode().boundsInRoot
++        val directBar = compose.onNodeWithTag("composer-direct").fetchSemanticsNode().boundsInRoot
++        assertTrue(
++            "Terminal viewport (${viewportDirect.bottom}) must stay above bottom capsule (${directBar.top})",
++            viewportDirect.bottom <= directBar.top + 0.5f,
++        )
+         compose.onNodeWithContentDescription(context.getString(R.string.composer_mode_edit)).performClick()
+         compose.onNodeWithTag("composer-direct").assertDoesNotExist()
+         compose.onAllNodes(hasSetTextAction()).assertCountEquals(1)
++        val viewportEdit = compose.onNodeWithTag("terminal-viewport").fetchSemanticsNode().boundsInRoot
++        val editBar = compose.onNodeWithTag("composer-editor").fetchSemanticsNode().boundsInRoot
++        assertTrue(
++            "Terminal viewport (${viewportEdit.bottom}) must stay above expanded composer (${editBar.top})",
++            viewportEdit.bottom <= editBar.top + 0.5f,
++        )
+     }
+ 
+     @Test fun oldComposerFirstPreferenceMigratesOnceAndLaterChoiceIsPreserved() {
+```
+
+**File**: `pebrel_app/src/gpui_shell/workspace.rs` (modified, +1/-1)
+```diff
+@@ -1192,7 +1192,7 @@ impl NebulaWorkspace {
+         };
+         let (cols, rows, launch) = {
+             let view = anchor.view.read(cx);
+-            let launch = tab_duplication::split_launch(view, cx);
++            let launch = tab_duplication::split_launch(view, &self.remote_browser, focused, cx);
+             (view.grid_cols() as u16, view.grid_rows() as u16, launch)
+         };
+         let grid = match direction {
+```
+
+**File**: `pebrel_app/src/gpui_shell/workspace/tab_duplication.rs` (modified, +58/-0)
+```diff
+@@ -117,10 +117,34 @@ impl<'a> PaneOrigin<'a> {
+     }
+ }
+ 
++fn ssh_split_launch(
++    destination: &str,
++    remote_cwd: Option<String>,
++    remote_browser_path: Option<&str>,
++) -> crate::gpui_shell::terminal::view::TerminalLaunch {
++    let cwd = remote_cwd
++        .filter(|dir| !dir.trim().is_empty())
++        .or_else(|| remote_browser_path.filter(|dir| !dir.trim().is_empty()).map(str::to_owned));
++    crate::gpui_shell::terminal::view::TerminalLaunch::Ssh {
++        destination: destination.to_owned(),
++        cwd,
++        resume_target: None,
++    }
++}
++
+ pub(super) fn split_launch(
+     view: &crate::gpui_shell::terminal::view::TerminalView,
++    remote_browser: &super::remote_files::RemoteBrowser,
++    pane_id: u64,
+     cx: &gpui::App,
+ ) -> crate::gpui_shell::terminal::view::TerminalLaunch {
++    if let Some(destination) = &view.ssh_destination {
++        return ssh_split_launch(
++            destination,
++            view.remote_cwd(),
++            remote_browser.path_for(pane_id, destination),
++        );
++    }
+     let (launch, cwd) =
+         copy_launch(view.session_launch.clone(), CopyKind::Split, PaneOrigin::of(view));
+     let launch = match launch {
+@@ -507,6 +531,40 @@ mod tests {
+         assert_eq!(split(own, guest("Ubuntu"), "").1.unwrap(), ["-d", "Ubuntu", "--cd", "~/work"]);
+         assert_eq!(split(shell("pwsh", "pwsh.exe", &[]), None, "/x"), (Some(host.clone()), None));
+     }
++
++    #[test]
++    fn ssh_split_inherits_destination_and_remote_directory_precedence() {
++        use crate::gpui_shell::terminal::view::TerminalLaunch;
++
++        let TerminalLaunch::Ssh { destination, cwd, resume_target } =
++            ssh_split_launch("ops@prod", Some("/srv/app".into()), Some("/home/ops"))
++        else {
++            panic!("expected SSH split launch");
++        };
++        assert_eq!(destination, "ops@prod");
++        assert_eq!(cwd.as_deref(), Some("/srv/app"));
++        assert!(resume_target.is_none());
++
++        let TerminalLaunch::Ssh { cwd, .. } = ssh_split_launch("ops@prod", None, Some("/var/log"))
++        else {
++            panic!("expected SSH split launch");
++        };
++        assert_eq!(cwd.as_deref(), Some("/var/log"));
++
++        let TerminalLaunch::Ssh { cwd, .. } =
++            ssh_split_launch("ops@prod", Some(String::new()), Some("/var/log"))
++        else {
++            panic!("expected SSH split launch");
++        };
++        assert_eq!(cwd.as_deref(), Some("/var/log"));
++
++        let TerminalLaunch::Ssh { cwd, .. } =
++            ssh_split_launch("ops@prod", Some(String::new()), None)
++        else {
++            panic!("expected SSH split launch");
++        };
++        assert_eq!(cwd, None);
++    }
+ }
+ 
+ #[cfg(all(test, feature = "gpui-test-support"))]
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1291** (2026-12-16): fix(android): dock terminal bottom capsule below viewport without chromatic aberration (@Kuddev)
+- **PR #1283** (2026-12-15): fix(ssh): respect auth remaining methods/ssh_config & preserve fast-fail stage (#1278, #1279) (@Kuddev)
+- **PR #1282** (closed): fix(ssh): keep the connection card on the stage that failed (@khoipn21)
 - **PR #1281** (2026-12-14): Polish close confirmation dialogs and fix backup card corner layering (@Kuddev)
 - **PR #1280** (2026-12-14): fix: resolve verified reflow, selection contrast, agent session cleanup, and shell mouse-reset bugs (@Kuddev)
 - **PR #1277** (2026-12-14): Record Pebrel 2.6.81 and its verified package checksums (@Kuddev)
-- **PR #1276** (2026-12-14): Check the installed macOS app locale independently of login profiles (@Kuddev)
-- **PR #1275** (2026-12-14): Fix light settings opacity, macOS tab spacing and stale shell selection (@Kuddev)
-- **PR #1274** (2026-12-14): 恢复侧栏选中样式、分组菜单、标签图标和居中标题栏 (@Kuddev)
 
 ---
 
@@ -2227,31 +2834,56 @@ Refs #434
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in bashrc
+## X. Empirical Invariant Guard in ssh_connect.rs
 
 **RULE**:
-When implementing operations in `pebrel_app/res/shell/bashrc`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Kuddev/pebrel. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pebrel_app/src/display/ssh_connect.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Kuddev/pebrel. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `663521cf`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `da7284f6`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `pebrel_app/res/shell/bashrc`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `pebrel_app/src/display/ssh_connect.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    if (( _nebula_last_status > 128 && _nebula_last_status <= 192 )) && [[ -t 1 ]]; then
+    /// 失败发生时所处的真实阶段下标；快速失败（< REVEAL_DELAY）时动画尚未推进，
+    /// 必须保留真实阶段而非依赖滞后的 `fill`。
+    failed_stage_index: Option<usize>,
+            failed_stage_index: None,
+            let failed_index = self.failed_stage_index.unwrap_or_else(|| self.stage_index());
+            self.failed_stage_index = Some(failed_index);
+            self.fill = failed_index as f32;
+        } else {
+            self.failed_stage_index = None;
+            SshStage::Failed(_) => self
+                .failed_stage_index
+                .unwrap_or_else(|| self.fill.round().clamp(0.0, 3.0) as usize),
+    #[test]
+    fn fast_failure_before_animation_preserves_the_stage_where_it_failed() {
+        for (stages, expected_index) in [
+            (&[][..], 0usize),
+            (&[SshStage::Connect][..], 1),
+            (&[SshStage::Connect, SshStage::Authenticate][..], 2),
+            (&[SshStage::Connect, SshStage::Authenticate, SshStage::OpenShell][..], 3),
+        ] {
+            let mut state = SshConnectState::new("root@lan-host".into());
+            for stage in stages {
+                state.set_stage(stage.clone());
+            }
+            // No animation frames stepped (< REVEAL_DELAY): fill is still 0.0.
+   
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-    if [[ $_nebula_last_status == 137 && -t 1 ]]; then
+            SshStage::Failed(_) => self.fill.round().clamp(0.0, 3.0) as usize,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `663521cf` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `da7284f6` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
