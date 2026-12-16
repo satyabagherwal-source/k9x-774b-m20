@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-16T15:36:32.821Z",
+  "last_updated": "2026-12-16T15:52:40.937Z",
   "total_records": 4220,
   "domains": {
     "A": {
@@ -11568,8 +11568,8 @@
       "title": "Research & Knowledge Intelligence: prithivMLmods/Gender-Classifier-Mini Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-prithivmlmods-gender-classifier-mini-research-knowledge-intelligence-prithivm.md",
       "repository": "prithivMLmods/Gender-Classifier-Mini",
-      "content_hash": "70e4209b2611329bc80473bcc961cddeb6e5e4228e141d5f29e1da5e99a9e0df",
-      "created_at": "2026-12-08T12:08:13.423Z"
+      "content_hash": "977948cf805c7c520f67ee39e73f7d08291be9321f8f99decc481542a994ad98",
+      "created_at": "2026-12-16T15:52:24.117Z"
     },
     "domain_intelligence-technical-construction-intelligence-laurent22-joplin-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-laurent22-joplin-core-invariants",
@@ -11646,8 +11646,8 @@
       "title": "Research & Knowledge Intelligence: hf-prithivmlmods-gender-classifier-mini-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-prithivmlmods-gender-classifier-mini-learnings-research-knowledge-intelligenc.md",
       "repository": "hf-prithivmlmods-gender-classifier-mini-learnings",
-      "content_hash": "041c56fc86a7d44c79f611552a3b0a58a1dff5947f4a93de2b021eb316375757",
-      "created_at": "2026-12-08T12:08:34.785Z"
+      "content_hash": "9289aaae25e437a0c79ac63d9fa3096024b49e2eb3b6ba267e277075b1a202f9",
+      "created_at": "2026-12-16T15:52:38.206Z"
     },
     "domain_intelligence-technical-construction-intelligence-laurent22-joplin-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-laurent22-joplin-learnings-core-invariants",
@@ -13809,8 +13809,8 @@
       "title": "Deployment & Operations Intelligence: gardener/gardener Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-gardener-gardener-deployment-operations-intelligence-gardener-gardener-core-inva.md",
       "repository": "gardener/gardener",
-      "content_hash": "6a53cd5cc20261249927d7b8878660f953026464e2af93f7109a2b718b5065fc",
-      "created_at": "2026-12-15T11:22:57.887Z"
+      "content_hash": "08cf3e7dbb60d8d10ab2731ef34f8bf59f5bf6ef0a985e8ccbc866f17121601a",
+      "created_at": "2026-12-16T15:52:34.509Z"
     },
     "domain_intelligence-design-intelligence-openai-whisper-large-v3-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-openai-whisper-large-v3-core-invariants",
@@ -13904,8 +13904,8 @@
       "title": "Deployment & Operations Intelligence: gardener-gardener-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-gardener-gardener-learnings-deployment-operations-intelligence-gardener-gardener.md",
       "repository": "gardener-gardener-learnings",
-      "content_hash": "0d3bd8ea1b53935d0690e292f52805152dccaa6d177a2e74b8bccddf16957a17",
-      "created_at": "2026-12-15T11:23:08.360Z"
+      "content_hash": "6b00426e9650a3e8650b019a11018b231395bbf81e6abc1468e170d83bff62d1",
+      "created_at": "2026-12-16T15:52:40.937Z"
     },
     "domain_intelligence-research-knowledge-intelligence-atomicchat-lfm3-1-7b-uncensored-gguf-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-atomicchat-lfm3-1-7b-uncensored-gguf-core-invari",
@@ -56934,8 +56934,8 @@
       "title": "Technical Construction Intelligence: maotoumao/MusicFree Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-maotoumao-musicfree-technical-construction-intelligence-maotoumao-musicfree-core.md",
       "repository": "maotoumao/MusicFree",
-      "content_hash": "acb643dce615343298cfac123472b58ee88a4b064964e5a6f5e577e6d49c595e",
-      "created_at": "2026-12-11T15:37:40.361Z"
+      "content_hash": "fb1a74e1e6247f8654728d84c0841bdab396f3b3c05d8764d6573680120ad130",
+      "created_at": "2026-12-16T15:52:31.150Z"
     },
     "domain_intelligence-technical-construction-intelligence-maotoumao-musicfree-learnings-core-invariant": {
       "record_id": "domain_intelligence-technical-construction-intelligence-maotoumao-musicfree-learnings-core-invariant",
@@ -56943,8 +56943,8 @@
       "title": "Technical Construction Intelligence: maotoumao-musicfree-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-maotoumao-musicfree-learnings-technical-construction-intelligence-maotoumao-musi.md",
       "repository": "maotoumao-musicfree-learnings",
-      "content_hash": "9b9054b268abc562559a65ad90d437e8dd9ec184f7266980fb4b5428bea07b76",
-      "created_at": "2026-12-11T15:37:45.752Z"
+      "content_hash": "9b9b66ab3cbd93bbf51b4f1abb57ae396a894dc1c578c4dc8164f858e21b194d",
+      "created_at": "2026-12-16T15:52:39.367Z"
     },
     "domain_intelligence-research-knowledge-intelligence-openuncensored-ergo-uncensored-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-openuncensored-ergo-uncensored-core-invariants",

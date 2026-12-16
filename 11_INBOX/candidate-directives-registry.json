@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-16T15:36:32.417Z",
+  "last_updated": "2026-12-16T15:52:40.627Z",
   "directives": [
     {
       "id": "CD-001",
@@ -156762,6 +156762,46 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-16",
       "domain_letter": "H"
+    },
+    {
+      "id": "CD-76V1",
+      "directive_title": "备份恢复、切歌与 Android 版本号",
+      "source_repo": "maotoumao-musicfree-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-76V1-android.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-16",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-7836",
+      "directive_title": "Add VictoriaLogs UI endpoint to its VirtualService",
+      "source_repo": "gardener-gardener-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-7836-add-victorialogs-ui-endpoint-to-its-virtualservice.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-16",
+      "domain_letter": "L"
+    },
+    {
+      "id": "CD-REV-975178",
+      "directive_title": "备份恢复、切歌与 Android 版本号",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "maotoumao-musicfree",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-975178--android-.md",
+      "staged_date": "2026-12-16"
+    },
+    {
+      "id": "CD-REV-795EF7",
+      "directive_title": "Add VictoriaLogs UI endpoint to its VirtualService",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "gardener-gardener",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-795EF7-add-victorialogs-ui-endpoint-to-its-virt.md",
+      "staged_date": "2026-12-16"
     }
   ]
 }

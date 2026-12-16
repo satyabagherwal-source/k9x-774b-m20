@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-16T15:36:21.313Z",
+  "last_updated": "2026-12-16T15:52:33.851Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3966,14 +3966,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-maotoumao-musicfree",
-      "content_hash": "fe6580746f1e03a1e586ef6f8e530b5cd85bde2b9e35043b422d674495340289",
-      "verified_at": "2026-12-13T10:05:22.706Z",
+      "content_hash": "7ad77cba2bf181a4f94029563ebd61a2a1e07db0772e5c4dd0d1a99e135043fb",
+      "verified_at": "2026-12-16T15:52:30.487Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-13T10:05:22.706Z"
+      "last_updated": "2026-12-16T15:52:30.487Z"
     },
     "nats-io/nats.go": {
       "repository": "nats-io/nats.go",
@@ -10401,14 +10401,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-gardener-gardener",
-      "content_hash": "0b7fc4791a5d44f5558dbdec3446d1f44a9208afe2eb144edad400827c2b2fff",
-      "verified_at": "2026-12-15T11:22:57.221Z",
+      "content_hash": "4b865e8ebf6bcc258c8c87285d433d17e4797bf5c3555a095381edbbe55c2f70",
+      "verified_at": "2026-12-16T15:52:33.850Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-15T11:22:57.221Z"
+      "last_updated": "2026-12-16T15:52:33.850Z"
     },
     "NirDiamant/RAG_Techniques": {
       "repository": "NirDiamant/RAG_Techniques",
@@ -17136,14 +17136,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-prithivmlmods-gender-classifier-mini",
-      "content_hash": "4630dcff6c3369ae71594a8c82dd7a7360eca70bce2cd03df9ad479c2dc16f83",
-      "verified_at": "2026-12-08T12:08:12.983Z",
+      "content_hash": "5ba9121bf22e5dc1c41d505565f8b85269f1995cff90cc0118bcd2be0980b1fe",
+      "verified_at": "2026-12-16T15:52:23.765Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T12:08:12.983Z"
+      "last_updated": "2026-12-16T15:52:23.765Z"
     },
     "openbmb/MiniCPM-OCR-1.0": {
       "repository": "openbmb/MiniCPM-OCR-1.0",

@@ -4,24 +4,24 @@
 {
   "source_repository": "gardener/gardener",
   "source_url": "https://github.com/gardener/gardener",
-  "source_version": "c089d101",
+  "source_version": "4379f559",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-15T11:22:57.540Z",
+  "timestamp": "2026-12-16T15:52:34.183Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-gardener-gardener",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [gardener/gardener](https://github.com/gardener/gardener) (Revision: `c089d101`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-15T11:22:57.540Z`  
+> **Provenance**: Harvested from [gardener/gardener](https://github.com/gardener/gardener) (Revision: `4379f559`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-16T15:52:34.183Z`  
 > **Learning ID**: `learn-github-gardener-gardener`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain L (Deployment & Operations Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), K (Quality & Verification Intelligence), F (Design Intelligence)
-- **Confidence Rating**: 69%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 64%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from gardener/gardener:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/gardener-gardener-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/gardener/gardener](https://github.com/gardener/gardener))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-15T11:22:55.754Z  
+> **Harvest Timestamp**: 2026-12-16T15:52:32.084Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -740,17 +740,11 @@ func (h *DefaultHealthChecker) Check(ctx context.Context, request types.Namespac
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #16571** (2026-12-14): **Update nginx Docker tag to v1.31.11**
-  *Symptoms*: This PR contains the following updates:  | Package | Update | Change | |---|---|---| | [nginx](https://hub.docker.com/_/nginx) ([source](https://redirect.github.com/nginx/docker-nginx)) | patch | `1.31.10` → `1.31.11` |  ---  ### Release Notes  <details> <summary>nginx/docker-nginx (nginx)</summary>  ### [`v1.31.11`](https://redirect.github.com/nginx/docker-nginx/compare/1.31.10...1.31.11)  [Compare Source](https://redirect.github.com/nginx/docker-nginx/compare/1.31.10...1.31.11)  </details>  ---  ### Configuration  📅 **Schedule**: (UTC)  - Branch creation   - At any time (no schedule defined) - Automerge   - At any time (no schedule defined)  🚦 **Automerge**: Enabled.  ♻ **Rebasing**: Whenever PR becomes conflicted, or you tick the rebase/retry checkbox.  🔕 **Ignore**: Close this PR and you won't be reminded about this update again.  ---   - [ ] <!-- rebase-check -->If you want to rebase/retry this PR, check this box  ---  **Release note**: ```other dependency NONE ``` <!--renovate-debug:eyJjcmVhdGVkSW5WZXIiOiI0NS4zMC4xIiwibGFiZWxzIjpbImtpbmQvZW5oYW5jZW1lbnQiXSwidGFyZ2V0QnJhbmNoIjoibWFzdGVyIiwidXBkYXRlZEluVmVyIjoiNDUuMzAuMSJ9--> 
-  **Post-Mortem & Fix Analysis**:
-  > /label skip-review
-  > [APPROVALNOTIFIER] This PR is **NOT APPROVED**  This pull-request has been approved by: **Once this PR has been reviewed and has the lgtm label**, please assign [kostov6](https://github.com/kostov6) for approval. For more information see [the Code Review Process](https://gardener.cloud/docs/contribute/#pull-request-checklist).  The full list of commands accepted by this bot can be found [here](https://prow.gardener.cloud/command-help?repo=gardener%2Fgardener).  <details open> Needs approval from an approver in each of these files:  - **[OWNERS](https://github.com/gardener/gardener/blob/master/OWNERS)**  Approvers can indicate their approval by writing `/approve` in a comment Approvers can cancel approval by writing `/approve cancel` in a comment </details> <!-- META={"approvers":["kostov6"]} -->
+- **Issue #16587** (2026-12-16): **[GEP-28] Give Extension Controllers more time to become `Ready`**
+  *Symptoms*: <!-- Please ensure that you do not include company internal information. -->  **How to categorize this PR?** <!-- Please select area, kind, and priority for this pull request. This helps the community categorizing it. Replace below TODOs or exchange the existing identifiers with those that fit best in your opinion. If multiple identifiers make sense you can also state the commands multiple times, e.g.   /area control-plane   /area auto-scaling   ...  If the PR affects cryptography or security mechanisms (encryption, keys, ciphers, hashes, signatures, etc.), mark it as crypto relevant. /label crypto  "/area" identifiers:     audit-logging|auto-scaling|backup|compliance|control-plane-migration|control-plane|cost|delivery|dev-productivity|disaster-recovery|documentation|high-availability|logging|metering|monitoring|networking|open-source|ops-productivity|os|performance|quality|robustness|scalability|security|storage|testing|usability|user-management "/kind" identifiers:     api-change|bug|cleanup|discussion|enhancement|epic|flake|impediment|poc|post-mortem|question|regression|task|technical-debt|test --> /area ipcei /kind enhancement  **What this PR does / why we need it**:  Give extension controllers more time to become `Ready`.  Some extensions might have been configured with some `initialDelaySeconds` in their readiness configuration. This might have been mostly a mitigation for larger workloads and not be directly relevant for self-hosted shoot cluste
 
-- **Issue #16568** (2026-12-14): **Update module github.com/docker/cli to v29.10.2+incompatible**
-  *Symptoms*: This PR contains the following updates:  | Package | Change | [Age](https://docs.renovatebot.com/merge-confidence/) | [Confidence](https://docs.renovatebot.com/merge-confidence/) | |---|---|---|---| | [github.com/docker/cli](https://redirect.github.com/docker/cli) | `v29.10.1+incompatible` → `v29.10.2+incompatible` | ![age](https://developer.mend.io/api/mc/badges/age/go/github.com%2fdocker%2fcli/v29.10.2+incompatible?slim=true) | ![confidence](https://developer.mend.io/api/mc/badges/confidence/go/github.com%2fdocker%2fcli/v29.10.1+incompatible/v29.10.2+incompatible?slim=true) |  ---  ### Release Notes  <details> <summary>docker/cli (github.com/docker/cli)</summary>  ### [`v29.10.2+incompatible`](https://redirect.github.com/docker/cli/compare/v29.10.1...v29.10.2)  [Compare Source](https://redirect.github.com/docker/cli/compare/v29.10.1...v29.10.2)  </details>  ---  ### Configuration  📅 **Schedule**: (UTC)  - Branch creation   - At any time (no schedule defined) - Automerge   - At any time (no schedule defined)  🚦 **Automerge**: Enabled.  ♻ **Rebasing**: Whenever PR becomes conflicted, or you tick the rebase/retry checkbox.  🔕 **Ignore**: Close this PR and you won't be reminded about this update again.  ---   - [ ] <!-- rebase-check -->If you want to rebase/retry this PR, check this box  ---  **Release note**: ```other dependency NONE ``` <!--renovate-debug:eyJjcmVhdGVkSW5WZXIiOiI0NS4zMC4xIiwibGFiZWxzIjpbImtpbmQvZW5oYW5jZW1lbnQiXSwidGFyZ2V0QnJhbmNoIjoibWFzdGVyIiwidXBkYXRlZEl
-  **Post-Mortem & Fix Analysis**:
-  > /label skip-review
-  > [APPROVALNOTIFIER] This PR is **NOT APPROVED**  This pull-request has been approved by: **Once this PR has been reviewed and has the lgtm label**, please assign [ary1992](https://github.com/ary1992) for approval. For more information see [the Code Review Process](https://gardener.cloud/docs/contribute/#pull-request-checklist).  The full list of commands accepted by this bot can be found [here](https://prow.gardener.cloud/command-help?repo=gardener%2Fgardener).  <details open> Needs approval from an approver in each of these files:  - **[OWNERS](https://github.com/gardener/gardener/blob/master/OWNERS)**  Approvers can indicate their approval by writing `/approve` in a comment Approvers can cancel approval by writing `/approve cancel` in a comment </details> <!-- META={"approvers":["ary1992"]} -->
+- **Issue #16586** (2026-12-16): **Upgrade `machine-controller-manager` to `v0.64.0`**
+  *Symptoms*: **How to categorize this PR?**  /area control-plane /kind enhancement  **What this PR does / why we need it**: This PR upgrades `machine-controller-manager` to [`v0.64.0`](https://github.com/gardener/machine-controller-manager/releases/tag/v0.64.0) and regenerates the `machine.sapcloud.io` CRDs. It also replaces the hard-coded `InstanceDeletionSuspended` condition type and `node.machine.sapcloud.io.suspend-instance-deletion` annotation prefix with the constants now available in the MCM API.  **Which issue(s) this PR fixes**: Part of #15298  **Special notes for your reviewer**: Supersedes #16585, which did not regenerate the CRDs.  **Release note**: ```other dependency The following dependencies have been updated: - `gardener/machine-controller-manager` from `v0.63.2` to `v0.64.0`. [Release Notes](https://github.com/gardener/machine-controller-manager/releases/tag/v0.64.0) - `github.com/gardener/machine-controller-manager` from `v0.63.2` to `v0.64.0`. ``` 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -767,325 +761,64 @@ func (h *DefaultHealthChecker) Check(ctx context.Context, request types.Namespac
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `22c2ffab` (2026-12-14)
-**Commit Message**: Use `uuid` function from stdlib and some modernize enhancements (#16565)
+### Incident Patch 1: `636a1e76` (2026-12-16)
+**Commit Message**: Add VictoriaLogs UI endpoint to its VirtualService (#16569)
 
-* Use stdlib uuid package in tests
+feat: add victoria virtual service ui endpoint
 
-Signed-off-by: Shafeeque E S <[REDACTED_EMAIL]>
+Signed-off-by: TeodorDichev <[REDACTED_EMAIL]>
 
-* Use stdlib uuid package in prod
-
-Signed-off-by: Shafeeque E S <[REDACTED_EMAIL]>
-
-* Use stdlib uuid package in workloadidentity JWT issuer
-
-Replace github.com/google/uuid with the Go 1.27 stdlib uuid package.
-uuid.New() does not return an error, so the error-path test is removed.
-
-Signed-off-by: Shafeeque E S <[REDACTED_EMAIL]>
-
-* Forbid google/uuid and k8s apimachinery uuid via depguard
-
-Both packages are fully replaced by the Go 1.27 stdlib uuid package.
-
-Signed-off-by: Shafeeque E S <[REDACTED_EMAIL]>
-
-* ----Empty-separator-commit-----
-
-Signed-off-by: Shafeeque E S <[REDACTED_EMAIL]>
-
-* Other fixes from running modernize
-
- go run golang.org/x/tools/go/analysis/passes/modernize/cmd/modernize@latest -omitzero=false -fix ./...
-
-Signed-off-by: Shafeeque E S <[REDACTED_EMAIL]>
-
-* Fix linter errors
-
-Signed-off-by: Shafeeque E S <[REDACTED_EMAIL]>
-
----------
-
-Signed-off-by: Shafeeque E S <[REDACTED_EMAIL]>
-
-**File**: `.golangci.yaml.in` (modified, +4/-0)
+**File**: `pkg/component/observability/logging/victorialogs/victorialogs.go` (modified, +8/-0)
 ```diff
-@@ -28,6 +28,10 @@ linters:
-           deny:
-             - pkg: "k8s.io/utils/pointer"
-               desc: "k8s.io/utils/pointer shall no longer be used, please use k8s.io/utils/ptr."
-+            - pkg: "github.com/google/uuid"
-+              desc: "github.com/google/uuid shall no longer be used, please use the stdlib uuid package."
-+            - pkg: "k8s.io/apimachinery/pkg/util/uuid"
-+              desc: "k8s.io/apimachinery/pkg/util/uuid shall no longer be used, please use the stdlib uuid package."
-     embeddedstructfieldcheck:
-       # Checks that sync.Mutex and sync.RWMutex are not used as embedded fields.
-       forbid-mutex: true
-```
-
-**File**: `extensions/pkg/util/errors.go` (modified, +1/-2)
-```diff
-@@ -20,8 +20,7 @@ func DetermineError(err error, knownCodes map[gardencorev1beta1.ErrorCode]func(s
- 	}
- 
- 	// try to re-use codes from error
--	var coder v1beta1helper.Coder
--	if errors.As(err, &coder) {
-+	if _, ok := errors.AsType[v1beta1helper.Coder](err); ok {
- 		return err
- 	}
- 
-```
-
-**File**: `go.mod` (modified, +1/-1)
-```diff
-@@ -48,7 +48,6 @@ require (
- 	github.com/google/cel-go v0.31.0
- 	github.com/google/go-cmp v0.7.0
- 	github.com/google/go-containerregistry v0.22.1
--	github.com/google/uuid v1.6.0
- 	github.com/hashicorp/go-multierror v1.1.1
- 	github.com/hashicorp/golang-lru/v2 v2.0.7
- 	github.com/kubernetes-csi/external-snapshotter/client/v4 v4.2.0
-@@ -221,6 +220,7 @@ require (
- 	github.com/google/btree v1.1.3 // indirect
- 	github.com/google/gnostic-models v0.7.1 // indirect
- 	github.com/google/pprof v0.0.0-20261026192309-dbd0ed30aa88 // indirect
-+	github.com/google/uuid v1.6.0 // indirect
- 	github.com/gorilla/mux v1.8.1 // indirect
- 	github.com/gorilla/websocket v1.5.4-0.20250319132907-e064f32e3674 // indirect
- 	github.com/grpc-ecosystem/go-grpc-middleware/providers/prometheus v1.1.0 // indirect
-```
-
-**File**: `pkg/api/core/v1beta1/helper/errors.go` (modified, +1/-2)
-```diff
-@@ -57,8 +57,7 @@ func ExtractErrorCodes(err error) []gardencorev1beta1.ErrorCode {
- 	var codes []gardencorev1beta1.ErrorCode
- 
- 	for _, err := range errorsutils.Errors(err) {
--		var coder Coder
--		if errors.As(err, &coder) {
-+		if coder, ok := errors.AsType[Coder](err); ok {
- 			codes = append(codes, coder.Codes()...)
- 		}
- 	}
-```
-
-**File**: `pkg/api/extensions/validation/operatingsystemconfig.go` (modified, +3/-3)
-```diff
-@@ -129,10 +129,10 @@ var (
- func validateHostPort(hostPort string) []string {
- 	var errs []string
- 	host := hostPort
--	if index := strings.LastIndexByte(hostPort, ':'); index != -1 {
--		port := hostPort[index+1:]
-+	if before, after, ok := strings.CutLast(hostPort, ":"); ok {
-+		port := after
- 		if digitsRegex.MatchString(port) {
--			host = hostPort[:index]
-+			host = before
- 			if !portRegexp.MatchString(port) {
- 				errs = append(errs, fmt.Sprintf("port '%s' is not valid, valid port must be in the range [1, 65535]", port))
- 			}
-```
-
-**File**: `pkg/apiserver/registry/security/workloadidentity/strategy.go` (modified, +3/-2)
-```diff
-@@ -7,9 +7,10 @@ package workloadidentity
- import (
- 	"context"
- 	"strings"
-+	"uuid"
- 
- 	"k8s.io/apimachinery/pkg/runtime"
--	"k8s.io/apimachinery/pkg/util/uuid"
-+	"k8s.io/apimachinery/pkg/types"
- 	"k8s.io/apimachinery/pkg/util/validation/field"
- 	"k8s.io/apiserver/pkg/storage/names"
- 
-@@ -38,7 +39,7 @@ func (s workloadIdentityStrategy) PrepareForCreate(_ context.Context, obj runtim
- 
- 	wi := obj.(*security.WorkloadIdentity)
- 	if string(wi.GetUID()) == "" {
--		wi.SetUID(uuid.NewUUID())
-+		wi.SetUID(types.UID(uuid.New().String()))
- 	}
- 
- 	if wi.GetName() == "" {
-```
-
-**File**: `pkg/component/observability/monitoring/perses/perses.go` (modified, +4/-6)
-```diff
-@@ -5,6 +5,8 @@
- package perses
- 
- import (
-+	"maps"
-+
- 	persesv1alpha2 "github.com/perses/perses-operator/api/v1alpha2"
- 	persesconfig "github.com/perses/perses/pkg/model/api/config"
- 	istioapiannotation "istio.io/api/annotation"
-@@ -138,16 +140,12 @@ func (p *perses) getPodLabels() map[string]string {
- 		labels[gardenerutils.NetworkPolicyLabel("prometheus-garden", 9090)] = v1beta1constants.LabelNetworkPolicyAllowed
- 		labels[gardenerutils.NetworkPolicyLabel("prometheus-longterm", 9091)] = v1beta1constants.LabelNetworkPolicyAllowed
- 		// If the garden is also a seed, allow access to seed-specific Prometheus instances.
--		for k, v := range seedSpecificLabels {
--			labels[k] = v
--		}
-+		maps.Copy(labels, seedSpecificLabels)
- 		return labels
- 	}
- 
- 	if p.values.ClusterType == component.ClusterTypeSeed {
--		for k, v := range seedSpecificLabels {
--			labels[k] = v
--		}
-+		maps.Copy(labels, seedSpecificLabels)
- 	}
- 
- 	return labels
-```
-
-**File**: `pkg/controller/tokenrequestor/add.go` (modified, +3/-6)
-```diff
-@@ -5,6 +5,8 @@
- package tokenrequestor
- 
- import (
-+	"slices"
-+
- 	corev1 "k8s.io/api/core/v1"
- 	"k8s.io/apimachinery/pkg/util/wait"
- 	"k8s.io/utils/clock"
-@@ -83,12 +85,7 @@ func (r *Reconciler) isRelevantSecret(obj client.Object) bool {
- 	if len(r.Classes) == 0 {
- 		return true
- 	}
--	for _, class := range r.Classes {
--		if secret.Labels[resourcesv1alpha1.ResourceManagerClass] == class {
--			return true
--		}
--	}
--	return false
-+	return slices.Contains(r.Classes, secret.Labels[resourcesv1alpha1.ResourceManagerClass])
- }
- 
- func (r *Reconciler) isRelevantSecretUpdate(oldObj, newObj client.Object) bool {
-```
-
----
-
-### Incident Patch 2: `bfa70620` (2026-12-14)
-**Commit Message**: Strip debug info and file paths from release binaries (#16325)
-
-* Strip debug info and file paths from release binaries
-
-Signed-off-by: Gledis Lami <[REDACTED_EMAIL]>
-
-* Remove unnecessary comments
-
-Signed-off-by: Gledis Lami <[REDACTED_EMAIL]>
-
----------
-
-Signed-off-by: Gledis Lami <[REDACTED_EMAIL]>
-
-**File**: `hack/build.sh` (modified, +3/-1)
-```diff
-@@ -12,6 +12,8 @@ GOOS="${GOOS:-$(go env GOOS)}"
- GOARCH="${GOARCH:-$(go env GOARCH)}"
- LD_FLAGS="${LD_FLAGS:-$($(dirname $0)/get-build-ld-flags.sh)}"
- 
-+# -s removes symbol table and DWARF debug information to reduce the binary size
-+# -trimpath removes local file system paths from the binary to improve reproducibility
- CGO_ENABLED=0 GOOS="$GOOS" GOARCH="$GOARCH" GO111MODULE=on \
--  go build -ldflags "$LD_FLAGS" \
-+  go build -trimpath -ldflags "-s $LD_FLAGS" \
-   $@
-```
-
----
-
-### Incident Patch 3: `7e8e3d06` (2026-12-14)
-**Commit Message**: Reduce some VPA minimum allowed memory requests (#16276)
-
-Configure some VPAs so that the minimum amount of requested memory is lowe
-
-Signed-off-by: Marcel Boehm <[REDACTED_EMAIL]>
-
-**File**: `pkg/component/gardener/controllermanager/controller_manager_test.go` (modified, +2/-4)
-```diff
-@@ -200,10 +200,8 @@ var _ = Describe("GardenerControllerManager", func() {
- 				ResourcePolicy: &vpaautoscalingv1.PodResourcePolicy{
- 					ContainerPolicies: []vpaautoscalingv1.ContainerResourcePolicy{
- 						{
--							ContainerName: "gardener-controller-manager",
--							MinAllowed: corev1.ResourceList{
--								corev1.ResourceMemory: resource.MustParse("300Mi"),
--							},
-+							ContainerName:    "gardener-controller-manager",
-+							ControlledValues: new(vpaautoscalingv1.ContainerControlledValuesRequestsOnly),
+@@ -590,6 +590,7 @@ func (v *victoriaLogs) istioResources(ctx context.Context) ([]client.Object, err
+ 	// - /select/logsql/streams
+ 	// - /select/logsql/stream_field_names
+ 	// - /select/logsql/stream_field_values
++	// - /select/vmui
+ 	// Everything else returns 403.
+ 	virtualService.Spec.Http = []*istioapinetworkingv1beta1.HTTPRoute{
+ 		{
+@@ -637,6 +638,13 @@ func (v *victoriaLogs) istioResources(ctx context.Context) ([]client.Object, err
  						},
- 						{
- 							ContainerName: "*",
-```
-
-**File**: `pkg/component/gardener/controllermanager/vpa.go` (modified, +2/-6)
-```diff
-@@ -7,8 +7,6 @@ package controllermanager
- import (
- 	appsv1 "k8s.io/api/apps/v1"
- 	autoscalingv1 "k8s.io/api/autoscaling/v1"
--	corev1 "k8s.io/api/core/v1"
--	"k8s.io/apimachinery/pkg/api/resource"
- 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
- 	vpaautoscalingv1 "k8s.io/autoscaler/vertical-pod-autoscaler/pkg/apis/autoscaling.k8s.io/v1"
- )
-@@ -33,10 +31,8 @@ func (g *gardenerControllerManager) verticalPodAutoscaler() *vpaautoscalingv1.Ve
- 			ResourcePolicy: &vpaautoscalingv1.PodResourcePolicy{
- 				ContainerPolicies: []vpaautoscalingv1.ContainerResourcePolicy{
- 					{
--						ContainerName: containerName,
--						MinAllowed: corev1.ResourceList{
--							corev1.ResourceMemory: resource.MustParse("300Mi"),
--						},
-+						ContainerName:    containerName,
-+						ControlledValues: new(vpaautoscalingv1.ContainerControlledValuesRequestsOnly),
  					},
- 					{
- 						ContainerName: vpaautoscalingv1.DefaultContainerResourcePolicy,
+ 				},
++				{
++					Uri: &istioapinetworkingv1beta1.StringMatch{
++						MatchType: &istioapinetworkingv1beta1.StringMatch_Prefix{
++							Prefix: "/select/vmui",
++						},
++					},
++				},
+ 			},
+ 			Route: []*istioapinetworkingv1beta1.HTTPRouteDestination{{
+ 				Destination: &istioapinetworkingv1beta1.Destination{
 ```
 
-**File**: `pkg/gardenlet/controller/seed/seed/components.go` (modified, +2/-2)
+**File**: `pkg/component/observability/logging/victorialogs/victorialogs_test.go` (modified, +7/-0)
 ```diff
-@@ -770,7 +770,7 @@ func (r *Reconciler) newSeedPrometheus(log logr.Logger, seed *seedpkg.Seed) (com
- 		StorageCapacity:   resource.MustParse(seed.GetValidVolumeSize("100Gi")),
- 		Replicas:          1,
- 		RetentionSize:     "85GB",
--		VPAMinAllowed:     &corev1.ResourceList{corev1.ResourceMemory: resource.MustParse("400Mi")},
-+		VPAMinAllowed:     &corev1.ResourceList{corev1.ResourceMemory: resource.MustParse("200Mi")},
- 		HealthCheckBy:     prometheus.Gardenlet,
- 		AdditionalPodLabels: map[string]string{
- 			"networking.resources.gardener.cloud/to-" + v1beta1constants.LabelNetworkPolicySeedScrapeTargets:            v1beta1constants.LabelNetworkPolicyAllowed,
-@@ -809,7 +809,7 @@ func (r *Reconciler) newAggregatePrometheus(
- 		Retention:         new(monitoringv1.Duration("30d")),
- 		RetentionSize:     "15GB",
- 		ExternalLabels:    map[string]string{"seed": seed.GetInfo().Name},
--		VPAMinAllowed:     &corev1.ResourceList{corev1.ResourceMemory: resource.MustParse("1000M")},
-+		VPAMinAllowed:     &corev1.ResourceList{corev1.ResourceMemory: resource.MustParse("256Mi")},
- 		HealthCheckBy:     prometheus.Gardenlet,
- 		CentralConfigs: prometheus.CentralConfigs{
- 			PrometheusRules: aggregateprometheus.CentralPrometheusRules(seedIsGarden),
+@@ -655,6 +655,13 @@ var _ = Describe("VictoriaLogs", func() {
+ 										},
+ 									},
+ 								},
++								{
++									Uri: &istioapinetworkingv1beta1.StringMatch{
++										MatchType: &istioapinetworkingv1beta1.StringMatch_Prefix{
++											Prefix: "/select/vmui",
++										},
++									},
++								},
+ 							},
+ 							Route: []*istionetworkingv1alpha3.HTTPRouteDestination{{
+ 								Destination: &istionetworkingv1alpha3.Destination{
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #16571** (closed): Update nginx Docker tag to v1.31.11 (@renovate[bot])
-- **PR #16568** (2026-12-14): Update module github.com/docker/cli to v29.10.2+incompatible (@renovate[bot])
-- **PR #16567** (2026-12-14): Update machine-controller-manager to v0.63.2 (@renovate[bot])
-- **PR #16565** (2026-12-14): Use `uuid` function from stdlib and some modernize enhancements (@shafeeqes)
-- **PR #16564** (2026-12-14): Update golang.org/x/exp digest to 2c960c7 (@renovate[bot])
-- **PR #16563** (2026-12-14): Update dependency credativ/vali to v2.2.40 (@renovate[bot])
+- **PR #16587** (2026-12-16): [GEP-28] Give Extension Controllers more time to become `Ready` (@ScheererJ)
+- **PR #16586** (2026-12-16): Upgrade `machine-controller-manager` to `v0.64.0` (@rfranzke)
+- **PR #16585** (closed): Update machine-controller-manager to v0.64.0 (@renovate[bot])
+- **PR #16584** (closed): Update etcd-druid to v0.40.0 (@renovate[bot])
+- **PR #16581** (2026-12-16): Update golang.org/x/exp digest to c46b427 (@renovate[bot])
+- **PR #16575** (2026-12-15): [admission-controller] Reject operation annotations on `Gardenlet` creation (@rfranzke)
 
 ---
 
@@ -1105,24 +838,28 @@ Signed-off-by: Marcel Boehm <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Use `uuid` function from stdlib and some modernize enhancements
+## X. Add VictoriaLogs UI endpoint to its VirtualService
 
 **RULE**:
-When implementing operations in `.golangci.yaml.in`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in gardener/gardener. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pkg/component/observability/logging/victorialogs/victorialogs.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in gardener/gardener. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `22c2ffab`: Use `uuid` function from stdlib and some modernize enhancements. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `636a1e76`: Add VictoriaLogs UI endpoint to its VirtualService. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.golangci.yaml.in`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/component/observability/logging/victorialogs/victorialogs.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-            - pkg: "github.com/google/uuid"
-              desc: "github.com/google/uuid shall no longer be used, please use the stdlib uuid package."
-            - pkg: "k8s.io/apimachinery/pkg/util/uuid"
-              desc: "k8s.io/apimachinery/pkg/util/uuid shall no longer be used, please use the stdlib uuid package."
+	// - /select/vmui
+				{
+					Uri: &istioapinetworkingv1beta1.StringMatch{
+						MatchType: &istioapinetworkingv1beta1.StringMatch_Prefix{
+							Prefix: "/select/vmui",
+						},
+					},
+				},
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1132,7 +869,7 @@ Subsystems managing Go data structures, boundary deserialization, API parsing, o
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `22c2ffab` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `636a1e76` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

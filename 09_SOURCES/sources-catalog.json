@@ -2553,10 +2553,10 @@
     "repository": "maotoumao/MusicFree",
     "platform": "github",
     "sourceUrl": "https://github.com/maotoumao/MusicFree",
-    "sourceVersion": "831d6eda",
+    "sourceVersion": "f7886b50",
     "license": "AGPL-3.0",
-    "contentHash": "fe6580746f1e03a1e586ef6f8e530b5cd85bde2b9e35043b422d674495340289",
-    "lastHarvestedAt": "2026-12-13T10:05:22.695Z",
+    "contentHash": "7ad77cba2bf181a4f94029563ebd61a2a1e07db0772e5c4dd0d1a99e135043fb",
+    "lastHarvestedAt": "2026-12-16T15:52:30.478Z",
     "learningId": "learn-github-maotoumao-musicfree"
   },
   "nats-io-nats.go": {
@@ -6893,10 +6893,10 @@
     "repository": "gardener/gardener",
     "platform": "github",
     "sourceUrl": "https://github.com/gardener/gardener",
-    "sourceVersion": "c089d101",
+    "sourceVersion": "4379f559",
     "license": "Apache-2.0",
-    "contentHash": "0b7fc4791a5d44f5558dbdec3446d1f44a9208afe2eb144edad400827c2b2fff",
-    "lastHarvestedAt": "2026-12-15T11:22:57.213Z",
+    "contentHash": "4b865e8ebf6bcc258c8c87285d433d17e4797bf5c3555a095381edbbe55c2f70",
+    "lastHarvestedAt": "2026-12-16T15:52:33.841Z",
     "learningId": "learn-github-gardener-gardener"
   },
   "nirdiamant-rag_techniques": {
@@ -11405,8 +11405,8 @@
     "sourceUrl": "https://huggingface.co/prithivMLmods/Gender-Classifier-Mini",
     "sourceVersion": "hf-prithivmlmods-gender-classifier-mini",
     "license": "Open-Source",
-    "contentHash": "4630dcff6c3369ae71594a8c82dd7a7360eca70bce2cd03df9ad479c2dc16f83",
-    "lastHarvestedAt": "2026-12-08T12:08:12.970Z",
+    "contentHash": "5ba9121bf22e5dc1c41d505565f8b85269f1995cff90cc0118bcd2be0980b1fe",
+    "lastHarvestedAt": "2026-12-16T15:52:23.747Z",
     "learningId": "learn-huggingface-prithivmlmods-gender-classifier-mini"
   },
   "hf-openbmb-minicpm-ocr-1.0": {

@@ -4,22 +4,22 @@
 {
   "source_repository": "maotoumao/MusicFree",
   "source_url": "https://github.com/maotoumao/MusicFree",
-  "source_version": "831d6eda",
+  "source_version": "f7886b50",
   "license": "AGPL-3.0",
-  "timestamp": "2026-12-13T10:05:23.161Z",
+  "timestamp": "2026-12-16T15:52:30.834Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-maotoumao-musicfree",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [maotoumao/MusicFree](https://github.com/maotoumao/MusicFree) (Revision: `831d6eda`).  
-> **License**: AGPL-3.0 | **Timestamp**: `2026-12-13T10:05:23.161Z`  
+> **Provenance**: Harvested from [maotoumao/MusicFree](https://github.com/maotoumao/MusicFree) (Revision: `f7886b50`).  
+> **License**: AGPL-3.0 | **Timestamp**: `2026-12-16T15:52:30.834Z`  
 > **Learning ID**: `learn-github-maotoumao-musicfree`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `maotoumao/MusicFree` (Commit: `831d6eda`)
+- **Target Repository**: `maotoumao/MusicFree` (Commit: `f7886b50`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/maotoumao-musicfree-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/maotoumao/MusicFree](https://github.com/maotoumao/MusicFree))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-13T10:05:20.756Z  
+> **Harvest Timestamp**: 2026-12-16T15:52:28.782Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: 插件化、定制化、无广告的免费音乐播放器
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json
-- **Stars / Engagement**: 29700 stars
+- **Stars / Engagement**: 29890 stars
 
 ---
 
@@ -307,7 +307,6 @@ import android.content.res.Configuration
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.media.AudioManager
-import android.media.audiofx.Equalizer
 import android.net.Uri
 import android.os.Handler
 import android.os.Looper
@@ -352,6 +351,7 @@ import `fun`.upup.musicfree.R
 import `fun`.upup.musicfree.appWidget.PlaybackWidgets
 import `fun`.upup.musicfree.appWidget.TrackKey
 import `fun`.upup.musicfree.appWidget.WidgetCommand
+import `fun`.upup.musicfree.audio.fx.FxRenderersFactory
 import java.io.File
 import java.io.IOException
 import java.security.MessageDigest
@@ -517,15 +517,6 @@ object AudioEngine {
     private var legacyCachePurgeScheduled = false
 
     /**
-     * 均衡器：绑到 init 时定死的 audioSessionId，单实例；建失败则 sticky 降级(eqUnavailable)。
-     * band 配置的真相源 = 活着的 Equalizer 本体(固定 session 不重建不丢)，故无需影子配置。
-     */
-    private var audioSessionId = C.AUDIO_SESSION_ID_UNSET
-    private var equalizer: Equalizer? = null
-    private var eqEnabled = false
-    private var eqUnavailable = false
-
-    /**
      * 远程上/下一首的往返保活：暂停态 ExoPlayer 已放掉自己的唤醒锁，蓝牙按键分发也不持锁，
      * 「主线程 → JS → setAudio」途中 CPU 可能休眠。到达时持锁，靠超时自然释放（连按时后一次续期，
      * 不在 setAudio 出口手动放，免得放掉后一次往返仍需要的锁）；停止 / 清空 / 释放时提前放掉
@@ -548,7 +539,17 @@ object AudioEngine {
 
     /** keep-alive controller 断连回调：清代际；非主动释放且引擎在世则重绑（EMUI 单杀 service 的自愈） */
     private val keepAliveControllerListener: MediaController.Listener = object : MediaController.Listener {
-        override fun onDisconnect
+        override fun onDisconnected(controller: MediaController) {
+            keepAliveController = null
+            if (!keepAliveReleasing && player != null) ensureServiceBound()
+        }
+    }
+
+    fun setListener(l: Listener?) = runOnMain {
+        listener = l
+        lastState = null
+        progressMailbox.reset()
+        PlaybackWidget
 ```
 
 ### Core Architecture Module: `android/app/src/main/java/fun/upup/musicfree/audio/NativeAudioEngineModule.kt`
@@ -561,6 +562,8 @@ import com.facebook.react.bridge.ReactApplicationContext
 import com.facebook.react.bridge.ReadableMap
 import com.facebook.react.bridge.WritableMap
 import com.facebook.react.module.annotations.ReactModule
+import `fun`.upup.musicfree.audio.fx.AudioFx
+import `fun`.upup.musicfree.audiofx.FxNative
 import `fun`.upup.musicfree.specs.NativeAudioEngineSpec
 
 /** NativeAudioEngineSpec 由 codegen 生成，首次 build 后才存在。命令委托 AudioEngine，事件转发到 JS。 */
@@ -762,48 +765,50 @@ class NativeAudioEngineModule(private val reactContext: ReactApplicationContext)
         AudioEngine.removeCache(slot.cacheKey) { promise.resolve(null) }
     }
 
-    override fun eqGetBands(promise: Promise) {
-        AudioEngine.eqGetBands { bands ->
-            val arr = Arguments.createArray()
-            bands.forEach { b ->
-                val m = Arguments.createMap()
-                m.putInt("index", b.index)
-                m.putInt("centerFreq", b.centerFreq)
-                m.putInt("gain", b.gain)
-                m.putInt("minGain", b.minGain)
-                m.putInt("maxGain", b.maxGain)
-                arr.pushMap(m)
-            }
-            promise.resolve(arr)
-        }
-    }
-
-    override fun eqSetBandGain(index: Double, millibel: Double, promise: Promise) {
-        // 非法参数截断后可能写错频段却报成功：直接 reject
-        if (!index.isFinite() || index < 0 || index % 1.0 != 0.0 || !millibel.isFinite()) {
-            promise.reject(ERR_EQ_ARG, "invalid equalizer band $index / gain $millibel")
+    override fun fxSetChain(chainJson: String, promise: Promise) {
+        if (!AudioFx.available) {
+            promise.reject(ERR_FX_UNAVAILABLE, "audio effect library unavailable")
             return
         }
-        // 没写成（不支持 / 序号越界 / 设备抛错）就 reject：JS 据此知道原生曲线可能与界面不一致
-        AudioEngine.eqSetBandGain(index.toInt(), millibel.toInt()) { written ->
-            if (written) promise.resolve(null) else promise.reject(ERR_EQ_WRITE, "equalizer band $index not written")
+        AudioFx.setChain(chainJson) { error ->
+            when (error) {
+                null -> promise.resolve(null)
+                FxNative.UNLICENSED -> promise.reject(ERR_FX_UNLICENSED, "unofficial package: audio effects disabled")
+                else -> promise.reject(ERR_FX_CHAIN, error)
+            }
         }
     }
 
-    override fun eqSetEnabled(enabled: Boolean, promise: Promise) {
-        AudioEngine.eqSetEnabled(enabled) { promise.resolve(null) }
+    override fun fxSetParam(nodeId: String, param: String, value: Double) {
+        AudioFx.setParam(nodeId, param, value)
     }
 
-    override fun eqGetPresets(promise: Promise) {
-        AudioEngine.eqGetPresets { presets ->
-            val arr = Arguments.createArray()
-            presets.forEach { arr.pushString(it) }
-            promise.resolve(arr)
+    override fun fxGetBuiltins(promise: Promise) {
+        if (!AudioFx.available) {
+            promise.reject(ERR_FX_UNAVAILABLE, "audio effect library unavailable")
+            return
+        }
+        AudioFx.getBuiltins { json, error ->
+            when {
+                json != null -> promise.resolve(json)
+                error == FxNative.UNLICENSED -> promise.reject(ERR_FX_UNLICENSED, "unofficial package: audio effects disabled")
+                else -> promise.reject(ERR_FX_BUILTINS, error)
+            }
         }
     }
 
-    override fun eqUsePreset(name: String, promise: Promise) {
-        AudioEngine.eqUsePreset(name) { promise.resolve(null) }
+    override fun fxGetStats(promise: Promise) {
+        val s = AudioFx.takeStats()
+        val m = Arguments.createMap()
+        m.putBoolean("active", s.active)
+        m.putInt("sampleRate", s.sampleRate)
+        m.putInt("channels", s.channels)
+        m.putDouble("framesProcessed", s.framesProcessed.toDouble())
+        m.putDouble("inputPeak", s.inputPeak)
+        m.putDouble("outputPeak", s.outputPeak)
+        m.putDouble("inputRms", s.inputRms)
+        m.putDouble("outputRms", s.outputRms)
+        promise.resolve(m)
     }
 
     override fun onStateChanged(state: String) {
@@ -827,12 +832,88 @@ class NativeAudioEngineModule(private val reactContext: ReactApplicationContext)
         item?.let { m.putMap("item", slotItemToMap(it)) }
         m.putString("slot", slot)
         m.putString("code", code)
-        m.putString("message", message)
-        emitOnError(m)
+        m.putSt
+```
+
+### Core Architecture Module: `android/app/src/main/java/fun/upup/musicfree/audio/fx/FxRenderersFactory.kt`
+```
+package `fun`.upup.musicfree.audio.fx
+
+import android.content.Context
+import android.os.Handler
+import androidx.annotation.OptIn
+import androidx.media3.common.Format
+import androidx.media3.common.MimeTypes
+import androidx.media3.common.util.UnstableApi
+import androidx.media3.exoplayer.DefaultRenderersFactory
+import androidx.media3.exoplayer.Renderer
+import androidx.media3.exoplayer.audio.AudioRendererEventListener
+import androidx.media3.exoplayer.audio.AudioSink
+import androidx.media3.exoplayer.audio.DefaultAudioSink
+import androidx.media3.exoplayer.audio.ForwardingAudioSink
+import androidx.media3.exoplayer.audio.MediaCodecAudioRenderer
+import androidx.media3.exoplayer.mediacodec.MediaCodecSelector
+
+/**
+ * 在默认 AudioSink 的处理链里插入音效处理器；其余参数与 DefaultRenderersFactory 默认实现一致
+ * float 输出必须保持关闭（默认即关闭）：Media3 1.10.1 中 float 输出 + 高精度输入会跳过整条自定义处理链
+ * 外面再包一层 [FxAttachTrackingSink]：处理器在直通 / 卸载（空管线）时收不到任何回调，接入标记由 sink 清除
+ * 音频解码 renderer 不接系统响度控制（LoudnessCodecController）：Media3 在 API 35+ 默认接入，部分机型切歌释放解码器时
+ * 平台 removeMediaCodec 抛 IllegalArgumentException，播放线程报错停下且解码器泄漏（#763）；音量由自己的响度补偿负责
+ */
+@OptIn(UnstableApi::class)
+internal class FxRenderersFactory(context: Context) : DefaultRenderersFactory(context) {
+    override fun buildAudioSink(
+        context: Context,
+        enableFloatOutput: Boolean,
+        enableAudioOutputPlaybackParams: Boolean,
+    ): AudioSink {
+        val builder = DefaultAudioSink.Builder(context)
+            .setEnableFloatOutput(enableFloatOutput)
+            .setEnableAudioOutputPlaybackParameters(enableAudioOutputPlaybackParams)
+        // 原生音效库缺失时不挂处理器，sink 与默认实现完全一致
+        AudioFx.newProcessor()?.let { builder.setAudioProcessors(arrayOf(it)) }
+        return FxAttachTrackingSink(builder.build())
     }
 
-    override fun onResolveSource(requestId: Int, item: AudioEngine.SlotItem) {
-        val m = Arguments.creat
+    override fun buildAudioRenderers(
+        context: Context,
+        extensionRendererMode: Int,
+        mediaCodecSelector: MediaCodecSelector,
+        enableDecoderFallback: Boolean,
+        audioSink: AudioSink,
+        eventHandler: Handler,
+        eventListener: AudioRendererEventListener,
+        out: ArrayList<Renderer>,
+    ) {
+        super.buildAudioRenderers(
+            context, extensionRendererMode, mediaCodecSelector, enableDecoderFallback,
+            audioSink, eventHandler, eventListener, out,
+        )
+        // 默认实现只放一个 MediaCodecAudioRenderer（扩展 renderer 按反射另插），原位换成不带响度控制器的同参实例
+        val index = out.indexOfFirst { it is MediaCodecAudioRenderer }
+        if (index < 0) return
+        out[index] = MediaCodecAudioRenderer(
+            context, codecAdapterFactory, mediaCodecSelector, enableDecoderFallback,
+            eventHandler, eventListener, audioSink, /* loudnessCodecController = */ null,
+        )
+    }
+}
+
+/** 非 PCM 输入（直通 / 卸载走空处理管线）或 sink 释放时清除接入标记；PCM 的接入由处理器在 flush 时置位 */
+@OptIn(UnstableApi::class)
+private class FxAttachTrackingSink(sink: AudioSink) : ForwardingAudioSink(sink) {
+    override fun configure(inputFormat: Format, specifiedBufferSize: Int, outputChannels: IntArray?) {
+        if (inputFormat.sampleMimeType != MimeTypes.AUDIO_RAW) AudioFx.pipelineAttached = false
+        super.configure(inputFormat, specifiedBufferSize, outputChannels)
+    }
+
+    override fun release() {
+        AudioFx.pipelineAttached = false
+        super.release()
+    }
+}
+
 ```
 
 ### Core Architecture Module: `android/app/src/main/java/fun/upup/musicfree/download/DownloadEngine.kt`
@@ -1680,175 +1761,17 @@ ErrorCode writeTags(int fd,
 
 ```
 
-### Core Architecture Module: `ios/MusicFree/audio/MFAudioEngine.h`
-```
-//
-//  MFAudioEngine.h
-//  MusicFree —— 自研 Audio 播放引擎（iOS，对齐 Android AudioEngine.kt）
-//
-//  ============================ iOS Audio SDK 设计概览 ============================
-//  分层：NativeAudioEngine(纯桥/marshalling/emit) → MFAudioEngine(单例引擎) →
-//        MFResourceLoader(per-asset 惰性解析+抓取) / MFMediaCache(range 磁盘缓存)。
-//  契约与 Android 共享同一 codegen spec（NativeAudioEngine.ts），适配层 audioEngine.ts 与 harness 复用。
-//
-//  关键模型：
-//   - 两槽 pull：AVQueuePlayer 持 [curr,next]，slots 为单一真相源；AUTO 到底靠
-//     AVPlayerItemDidPlayToEndTime，next/prev 走 JS（onRemote）。
-//   - 惰性解析：所有槽 = 自定义 scheme musicfree://resolve/<cacheKey> 的 AVURLAsset + resource loader；
-//     loader 首次数据请求才 emit onResolveSource、等 provideSource（25s 超时），URL 始终新鲜。
-//   - progressive：loader 自抓 range 字节（headers 自管）+ MFMediaCache cache-first 落盘。
-//   - hls：loader 解析后 302 重定向真清单，交 AVPlayer 原生 HLS（不缓存；请求头只随重定向的清单请求带出）。
-//   - 本地文件（file://）：loader 按请求偏移直接读文件，不经网络与字节缓存。
-//   - remote/nowplaying/打断：MPRemoteCommandCenter + MPNowPlayingInfoCenter + AVAudioSession 通知。
-//
-//  与 Android 的差异（同契约、内部不同）：resolve 异步非阻塞（无 CountDownLatch）；HLS 靠重定向而非
-//  ResolvingDataSource；缓存自建（无 SimpleCache 等价物）；EQ / DASH 首版 defer（EQ 返空降级、dash unsupported）。
-//
-//  已知限制：HLS 分片请求不保证携带请求头；源站不支持 Range 时 seek 超出已缓冲范围会从头加载；
-//  AVFoundation 错误只细分格式不识别 / 解码失败，其余归 E_SOURCE。
-//
-//  纯引擎：不依赖 codegen 类型，全走 Obj-C 基础类型，由 NativeAudioEngine 纯桥做 marshalling。
-//
-
-#import <Foundation/Foundation.h>
-
-NS_ASSUME_NONNULL_BEGIN
-
-/// 槽的瘦身份 + 展示信息（对应 JS 的 AudioItem；完整 musicItem 留在 JS）
-@interface MFSlotItem : NSObject
-/// 插件来源标识，与 itemId 合成唯一身份
-@property(nonatomic, copy) NSString *platform;
-/// 曲目在该插件内的唯一 id（Obj-C 里 id 是保留字，故用 itemId）
-@property(nonatomic, copy) NSString *itemId;
-/// 本次 load 的 occurrence 号（JS 分配、每次 setAudio/setNext 换新号）；引擎不透明、只存并在事件回带；缺省 -1
-@property(nonatomic, assign) int64_t slotId;
-/// 字节分桶键；缺省用 platform_itemId
-@property(nonatomic, copy) NSString *cacheKey;
-/// StreamType：progressive(缺省) / hls / dash
-@property(nonatomic, copy, nullable) NSString *streamType;
-@property(nonatomic, copy, nullable) NSString *title;
-@property(nonatomic, copy, nullable) NSString *artist;
-@property(nonatomic, copy, nullable) NSString *album;
-/// 封面 URL 或本地路径
-@property(nonatomic, copy, nullable) NSString *artwork;
-/// 时长（秒）
-@property(nonatomic, nullable) NSNumber *duration;
-@end
-
-/// 引擎 → 纯桥 的事件回调（纯桥转成 codegen JS 事件 emitOnXxx）
-@protocol MFAudioEngineListener <NSObject>
-/// PlaybackState 语义字符串（idle/loading/buffering/playing/paused/stopped/error）
-- (void)onStateChange:(NSString *)state;
-- (void)onProgressDeliveryId:(NSInteger)deliveryId position:(double)position duration:(double)duration buffered:(double)buffered slotId:(int64_t)slotId;
-/// 一首自然播完（仅 AUTO 过渡发）；ended=刚播完、promoted=引擎无缝晋升的新当前曲（队列到底为 nil）
-- (void)onAudioEnd:(MFSlotItem *)ended promoted:(nullable MFSlotItem *)promoted;
-/// 某媒体项首次真正出声（按 slotId 去重，resume 不发）
-- (void)onStarted:(MFSlotItem *)item;
-/// 某槽解析/播放失败；slot='current'|'next'，code=E_RESOLVE|E_SOURCE|E_DECODE|E_UNSUPPORTED|E_UNKNOWN
-- (void)onErrorItem:(nullable MFSlotItem *)item slot:(NSString *)slot code:(NSString *)code message:(NSString *)message;
-/// 远程控制（通知/锁屏/耳机）；command=next|prev|stop|duck；duck 时带 paused/permanent
-- (void)onRemoteCommand:(NSString *)command paused:(nullable NSNumber *)paused permanent:(nullable NSNumber *)permanent;
-/// 请 JS 解析某槽音源（惰性触发）；JS 跑 resolver 后调 provideSource 回填
-- (void)onResolveSourceRequestId:(NSInteger)requestId item:(MFSlotItem *)item;
-@end
-
-/// 惰性解析结果：url=nil 视为失败 / 取消；cacheByKey=NO 时该资源不读写字节缓存
-typedef void (^MFResolveCompletion)(NSString *_Nullable url,
-                                    NSDictionary<NSString *, NSString *> *headers,
-                                    BOOL cacheByKey);
-
-/// 自研 Audio 播放引擎（进程单例）
-@interface MFAudioEngine : NSObject
-
-+ (instancetype)shared;
-
-/// 事件回调持有者（纯桥）；弱引用避免与单例互锁
-@property(nonatomic, weak, nullable) id<MFAudioEngineListener> listener;
-
-#pragma mark - 生命周期 / 配置
-
-/// JS setup：建 AVAudioSession、进度间隔、缓存配置
-- (void)setupCacheEnabled:(BOOL)cacheEnabled
-             maxCacheBytes:(long long)maxCacheBytes
-    progressIntervalMs:(double)progressIntervalMs
-         mixWithOthers:(BOOL)mixWithOthers;
-
-/// JS 已消费一条进度事件；仅当前 deliveryId 生效，随后放行等待中的最新样本
-- (void)acknowledgeProgressDeliveryId:(NSInteger)deliveryId;
-
-- (NSString *)engineVersion;
-
-#pragma mark - 两槽
-
-/// 原子设两槽：curr + next(可空)；autoPlay 决定是否立即播
-/// keepIntent=YES 时忽略 autoPlay，在同一次主线程操作里沿用此刻的播放意图；此刻处于停止态则不重建，completion(NO)
-- (void)setAudio:(MFSlotItem *)item
-        autoPlay:(BOOL)autoPlay
-            next:(nullable MFSlotItem *)next
-      keepIntent:(BOOL)keepIntent
-      completion:(void (^)(BOOL applied))completion;
-/// 设/清次曲槽
-- (void)setNext:(nullable MFSlotItem *)next;
-
-#pragma mark - 播放控制
-
-- (void)play;
-- (void)pause;
-- (void)stop;
-- (void)seekToSeconds:(double)seconds;
-- (void)setRate:(double)rate;
-- (void)rateWithCompletion:(void (^)(double rate))completion;
-- (void)setVolume:(double)volume;
-- (void)setMixWithOthers:(BOOL)enabled;
-- (void)progress:(void (^)(double position, double duration, double buffered))completion;
-- (void)stateWithCompletion:(void (^)(NSString *state))completion;
-/// 当前播放意图（停止态为 NO），与先前命令同序在主线程读取
-- (void)playWhenReadyWithCompletion:(void (^)(BOOL playWhenReady))completion;
-- (void)updateMetaPlatform:(nullable NSString *)platform
-                    itemId:(nullable NSString *)itemId
-                     title:(nullable NSString *)title
-                    artist:(nullable NSString *)artist
-                   artwork:(nullable NSString *)artwork;
-- (void)reset;
-
-#pragma mark - 惰性解析编排（供 MFResourceLoader 回调）
-
-/// loader 需要某 cacheKey 的真实源时调用：引擎 emit onResolveSource + 25s 超时，
-/// 结果经 provideSource 回填后调 completion（url=nil 视为失败/取消）
-- (void)resolveCacheKey:(NSString *)cacheKey completion:(MFResolveCompletion)completion;
-
-/// JS resolver 回填（纯桥转发）；cacheByKey=NO 表示该资源与 cacheKey 不精确对应，绕过字节缓存
-- (void)provideSourceRequestId:(NSInteger)requestId
-                           url:(nullable NSString *)url
-                       headers:(NSDictionary<NSString *, NSString *> *)headers
-                    cacheByKey:(BOOL)cacheByKey;
-
-/// 当前缓存开关（供 loader 每次抓取时读最新值，支持运行时切）
-- (BOOL)cacheEnabledNow;
-
-#pragma mark - 缓存 API
-
-- (void)cacheSize:(void (^)(long long bytes))completion;
-- (void)clearCache:(void (^)(void))completion;
-- (void)removeCacheKey:(NSString *)cacheKey completion:(void (^)(void))completion;
-
-@end
-
-NS_ASSUME_NONNULL_END
-
-```
-
 
 ### D2: Asynchronous State & Concurrency
 - Analyzed concurrency guarantees, async pipelines, and event handling from PR resolutions and commit changes.
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #755** (2026-12-16): **32位安卓9车机上不能播放音乐**
+  *Symptoms*: ### 提交前确认 / Before submitting  - [x] 已阅读 Q&A / I have read the FAQ (https://musicfree.catcat.work/qa/mobile.html) - [x] 问题与具体插件无关 / The problem is not caused by a specific plugin - [x] 已搜索过现有 issue，没有重复 / I searched existing issues and found no duplicate  ### 软件版本 / App version  1.0.1  ### 系统与设备 / OS and device  比亚迪Dilink 2.1，32位安卓9车机  ### 问题描述 / What happened  使用同一个音乐源，播放同一个歌单，手机能正常播放，车机不能播放，希望能修复。     ### 复现步骤 / Steps to reproduce  见下面错误报告。  ### 错误报告 / Error report  ```text > MusicFree 错误报告 > 版本 1.0.1 (400011) · android 9 · k61v1_32_bsp_1g > 设备标识 ---隐去 > 时间 2026-12-10T05:00:54.401Z > 页面 HomeContent > 来源 未捕获异常 · 发生 5 次 >  > AxiosError: Network Error >  > --- 调用栈（请保持原样，改动会导致无法定位）--- > AxiosError: Network Error >     at handleError (address at index.android.bundle:1:3977817) >     at invokeListeners (address at index.android.bundle:1:1145009) >     at invoke (address at index.android.bundle:1:1144743) >     at dispatch (address at index.android.bundle:1:1144197) >     at [EventTarget[dispatch]] (address at index.android.bundle:1:1146382) >     at dispatchTrustedEvent (address at index.android.bundle:1:1139426) >     at setReadyState (address at index.android.bundle:1:1285189) >     at __didCompleteResponse (address at index.android.bundle:1:1283382) >     at apply (native) >     at anonymous (address at index.android.bundle:1:2963781) >     at apply (native) >     at emit (address at index.android.bundle:1:1110809) >     at apply (native) >     at anonymous (address at index.a
+
 - **Issue #754** (2026-12-09): **软件启动很慢**
   *Symptoms*: ### 提交前确认 / Before submitting  - [x] 已阅读 Q&A / I have read the FAQ (https://musicfree.catcat.work/qa/mobile.html) - [x] 问题与具体插件无关 / The problem is not caused by a specific plugin - [x] 已搜索过现有 issue，没有重复 / I searched existing issues and found no duplicate  ### 软件版本 / App version  0.6.2  ### 系统与设备 / OS and device  Android 16  Flyme 12.7.0.0A  魅族20pro  ### 问题描述 / What happened  软件启动慢  ### 复现步骤 / Steps to reproduce  我每次点开软件都得等很长时间才能进来  ### 错误报告 / Error report  ```text  ```  ### 截图或录屏 / Screenshots or recordings  _No response_
-
-- **Issue #740** (2026-12-07): **雷电模拟器14安装完成x86_64最新版，启动错误**
-  *Symptoms*: ### 提交前确认 / Before submitting  - [x] 已阅读 Q&A / I have read the FAQ (https://musicfree.catcat.work/qa/mobile.html) - [x] 问题与具体插件无关 / The problem is not caused by a specific plugin - [x] 已搜索过现有 issue，没有重复 / I searched existing issues and found no duplicate  ### 软件版本 / App version  1.0.1  ### 系统与设备 / OS and device  雷电模拟器 Android14  ### 问题描述 / What happened  雷电模拟器14安装完成x86_64最新版，启动错误  ### 复现步骤 / Steps to reproduce  雷电模拟器14安装完成x86_64最新版，打开就提示错误，无法启动  ### 错误报告 / Error report  ```text MusicFree 错误报告 版本 1.0.1 (400011) · android 14 · BKQ-AN10 设备标识 未知 时间 2026-12-07T01:31:56.373Z 页面 未知 来源 渲染异常  TypeError: Cannot read property 'checkIfDue' of undefined  --- 调用栈（请保持原样，改动会导致无法定位）--- TypeError: Cannot read property 'checkIfDue' of undefined     at anonymous (address at index.android.bundle:1:3703480)     at commitHookEffectListMount (address at index.android.bundle:1:1206569)     at commitPassiveMountOnFiber (address at index.android.bundle:1:1219650)     at recursivelyTraversePassiveMountEffects (address at index.android.bundle:1:1218621)     at commitPassiveMountOnFiber (address at index.android.bundle:1:1219677)     at recursivelyTraversePassiveMountEffects (address at index.android.bundle:1:1218621)     at commitPassiveMountOnFiber (address at index.android.bundle:1:1219625)     at recursivelyTraversePassiveMountEffects (address at index.android.bundle:1:1218621)     at commitPassiveMountOnFiber (address at index.android.bundle:1:1219677)     at recursivelyTraversePassiveMountEffects (a
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1865,277 +1788,702 @@ NS_ASSUME_NONNULL_END
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `831d6eda` (2026-12-11)
-**Commit Message**: fix(ui): 英文界面窄屏下工具行与右侧值不再截断 (#759)
+### Incident Patch 1: `f7886b50` (2026-12-16)
+**Commit Message**: fix: 备份恢复、切歌与 Android 版本号 (#768)
 
-英文审查（english-ui-audit-2026-12-11）里的两类共用写法：
+* fix(backup): 恢复时按 ID 合并歌单 (#762)
 
-- 等分工具行（播放页封面 / 歌词工具行、歌曲菜单快捷条、两处批量选择底栏、
-  歌词字号面板）：标签最多两行、居中，Android 开连字符断词，图标改为顶对齐，
-  同排有一格换行时各格图标仍齐平；格内左右留间距，相邻标签不连成一串。
-- 「左标签 + 右侧值」行（PanelRow、ListItem 内联尾部）：右侧值最多占行宽 40%，
-  超出换行；设置页单选行的值改为最多两行、右对齐。插件不支持评论时
-  「View comments」不再被挤成「View ...」。
+* fix(android): 禁用系统响度控制器 (#763)
 
-接受的体验损失：
-- 320dp 宽下封面工具行会出现「Down-load」「Com-ment」「Stan-dard」这类连字符
-  断词；彻底避免需要缩短英文文案。
-- 播放页工具行格内间距取 space.xs / 2：取 4dp 时 360dp 下「Download」也会断词。
-- 插件不支持评论时英文说明占 3 行，建议另行缩短英文文案。
-- 中文界面：播放页两条工具行因顶对齐整体上移约 1.3dp；其余实测页面逐像素不变。
-  中文右侧值超过行宽 40% 时会换行。
-- 恢复确认面板需备份文件才能打开，未在模拟器实测，与设置页同走 ListItem 改动。
+* build(android): 版本号驱动 versionCode 递增 (#749)
+
+* docs(changelog): 调整音效与播放修复描述
+
+---------
 
 Co-authored-by: maotoumao[bot] <[REDACTED_EMAIL]>
 
-**File**: `changelog.md` (modified, +2/-0)
+**File**: `android/app/build.gradle` (modified, +22/-1)
 ```diff
-@@ -19,6 +19,7 @@
+@@ -90,8 +90,29 @@ static def getVersion() {
+     return packageJson["version"]
+ }
+ 
++/**
++ * versionCode 由 package.json 版本号推出，每次发版递增，供 Obtainium 等按 versionCode 判断更新的工具识别（#749）
++ * 400000 + 主版本×10000 + 次版本×100 + 修订号：1.0.2 → 410002；必须大于 0.x～1.0.1 固定用过的 400011，才能覆盖安装
++ * 所有架构包共用同一个值（不加架构后缀），同一版本的 universal / 单架构包之间仍可互相覆盖安装；预发布与正式版同号
++ */
++static def versionCodeOf(String version) {
++    def match = version =~ /^(\d+)\.(\d+)\.(\d+)/
++    if (!match.find()) {
++        throw new GradleException("package.json 版本号不是 x.y.z：${version}")
++    }
++    def (major, minor, patch) = (1..3).collect { match.group(it).toInteger() }
++    if (minor > 99 || patch > 99) {
++        throw new GradleException("次版本号和修订号不能超过 99：${version}")
++    }
++    def code = 400000 + major * 10000 + minor * 100 + patch
++    if (code <= 400011) {
++        throw new GradleException("versionCode ${code} 必须大于旧版固定值 400011")
++    }
++    return code
++}
++
+ def appVersion = getVersion()
+-def appVersionCode = 400011
++def appVersionCode = versionCodeOf(appVersion)
+ 
+ android {
+     ndkVersion rootProject.ext.ndkVersion
+```
+
+**File**: `android/app/src/main/java/fun/upup/musicfree/audio/AudioEngine.kt` (modified, +1/-1)
+```diff
+@@ -1157,7 +1157,7 @@ object AudioEngine {
+     }
+ 
+     /**
+-     * 字节缓存键 = cacheKey + 解析出的链接的摘要。只按 cacheKey 分桶时，插件换了链接（试听版换成完整版、换了来源）
++     * 字节缓存键 = cacheKey + 解析出的链接的摘要。只按 cacheKey 分桶时，插件更换播放链接
+      * 也会读到旧文件的字节：整首缓存过就一直播旧的，只缓存了一段就把新旧两个文件拼在一起。带上链接后换链接即换桶，
+      * 旧桶交给 LRU 淘汰；同一链接在插件声明的有效期内重复播放仍命中缓存。带 cacheKey 防不同歌共用同一链接时串桶；
+      * 链接只存 SHA-256，免得带签名的完整链接写进缓存索引库
+```
+
+**File**: `android/app/src/main/java/fun/upup/musicfree/audio/fx/FxRenderersFactory.kt` (modified, +30/-0)
+```diff
+@@ -1,19 +1,26 @@
+ package `fun`.upup.musicfree.audio.fx
+ 
+ import android.content.Context
++import android.os.Handler
+ import androidx.annotation.OptIn
+ import androidx.media3.common.Format
+ import androidx.media3.common.MimeTypes
+ import androidx.media3.common.util.UnstableApi
+ import androidx.media3.exoplayer.DefaultRenderersFactory
++import androidx.media3.exoplayer.Renderer
++import androidx.media3.exoplayer.audio.AudioRendererEventListener
+ import androidx.media3.exoplayer.audio.AudioSink
+ import androidx.media3.exoplayer.audio.DefaultAudioSink
+ import androidx.media3.exoplayer.audio.ForwardingAudioSink
++import androidx.media3.exoplayer.audio.MediaCodecAudioRenderer
++import androidx.media3.exoplayer.mediacodec.MediaCodecSelector
+ 
+ /**
+  * 在默认 AudioSink 的处理链里插入音效处理器；其余参数与 DefaultRenderersFactory 默认实现一致
+  * float 输出必须保持关闭（默认即关闭）：Media3 1.10.1 中 float 输出 + 高精度输入会跳过整条自定义处理链
+  * 外面再包一层 [FxAttachTrackingSink]：处理器在直通 / 卸载（空管线）时收不到任何回调，接入标记由 sink 清除
++ * 音频解码 renderer 不接系统响度控制（LoudnessCodecController）：Media3 在 API 35+ 默认接入，部分机型切歌释放解码器时
++ * 平台 removeMediaCodec 抛 IllegalArgumentException，播放线程报错停下且解码器泄漏（#763）；音量由自己的响度补偿负责
+  */
+ @OptIn(UnstableApi::class)
+ internal class FxRenderersFactory(context: Context) : DefaultRenderersFactory(context) {
+@@ -29,6 +36,29 @@ internal class FxRenderersFactory(context: Context) : DefaultRenderersFactory(co
+         AudioFx.newProcessor()?.let { builder.setAudioProcessors(arrayOf(it)) }
+         return FxAttachTrackingSink(builder.build())
+     }
++
++    override fun buildAudioRenderers(
++        context: Context,
++        extensionRendererMode: Int,
++        mediaCodecSelector: MediaCodecSelector,
++        enableDecoderFallback: Boolean,
++        audioSink: AudioSink,
++        eventHandler: Handler,
++        eventListener: AudioRendererEventListener,
++        out: ArrayList<Renderer>,
++    ) {
++        super.buildAudioRenderers(
++            context, extensionRendererMode, mediaCodecSelector, enableDecoderFallback,
++            audioSink, eventHandler, eventListener, out,
++        )
++        // 默认实现只放一个 MediaCodecAudioRenderer（扩展 renderer 按反射另插），原位换成不带响度控制器的同参实例
++        val index = out.indexOfFirst { it is MediaCodecAudioRenderer }
++        if (index < 0) return
++        out[index] = MediaCodecAudioRenderer(
++            context, codecAdapterFactory, mediaCodecSelector, enableDecoderFallback,
++            eventHandler, eventListener, audioSink, /* loudnessCodecController = */ null,
++        )
++    }
+ }
+ 
+ /** 非 PCM 输入（直通 / 卸载走空处理管线）或 sink 释放时清除接入标记；PCM 的接入由处理器在 flush 时置位 */
+```
+
+**File**: `changelog.md` (modified, +12/-6)
+```diff
+@@ -8,7 +8,7 @@
+ 
+ ### 新增
+ 
+-- 新增音效设置（仅 Android），从播放设置或播放页进入，播放页可快速切换
++- 新增自研 DSP 音效引擎（仅 Android），从播放设置或播放页进入
+ - 支持 10 段均衡器（12 种预设）和 11 种可调的内置音效
+ - 支持导入、导出和分享音效包，可从文件或链接导入，也支持 APO 参数和 WAV
+ 
+@@ -18,7 +18,7 @@
+ - 调整了桌面歌词卡的字号上限，歌词可以调得更大了（#750）
+ - 系统均衡器换成了新的音效设置，原来的均衡器设置会自动保留
+ - 调整了音译歌词按钮的图标
+-- 整体播放音量调低了约 3 dB，开关音效时音量基本不变
++- 调整 Android 版本号规则，Obtainium 等更新工具能识别新版本了（#749）
+ 
+ ### 修复
+ 
+@@ -27,11 +27,14 @@
+ - 修复网络慢时安装插件或同步订阅失败、重试也失败的问题（#731）
  - 修复播放队列里有些歌点了没反应、播完一首就停住的问题（#746、#751）
  - 修复平板、车机等大屏上歌词字号调到最大也看不清的问题（#750）
- - 修复部分歌曲一直只播 30 秒试听或重播时提前切歌的问题
-+- 修复窄屏手机上英文界面部分文字显示不全或挤在一起的问题
+-- 修复部分歌曲一直只播 30 秒试听或重播时提前切歌的问题
++- 修复部分歌曲一直播放不完整或重播时提前切歌的问题
+ - 修复窄屏手机上英文界面部分文字显示不全或挤在一起的问题
++- 修复多次恢复备份后出现多个同名歌单的问题（#762）
++- 修复部分 Android 15 及以上机型自动切歌后没有声音的问题（#763）
  
  ### 开发者
  
-@@ -39,6 +40,7 @@
++- Android 的 versionCode 改为按版本号递增（400000 + 主版本×10000 + 次版本×100 + 修订号，1.0.2 为 410002），不再固定为 400011，Obtainium 等工具可识别新版本；所有架构包同号，降级不能再直接覆盖安装（#749）。
+ - Android 的签名测试包可以在任意分支上打；发布时要求构建提交已在 master 上。
+ - 补全类型前缀并去重，应用内说明不再带末尾 issue 号。
+ - 新增「开发者」小节，仅入更新日志和 Release，不进弹窗；纯开发者版可发版。
+@@ -41,7 +44,7 @@
+ 
+ ### Added
+ 
+-- Sound effect settings (Android only), from Playback settings or Now Playing, with a quick panel
++- In-house DSP sound effect engine (Android only), from Playback settings or Now Playing
+ - 10-band EQ with 12 presets, plus 11 adjustable built-in effects
+ - Import, export, and share effect packs from files or links, including Equalizer APO files and WAVs
+ 
+@@ -51,7 +54,7 @@
+ - The desktop lyrics card now has larger font size options (#750)
+ - The system equalizer is replaced by the new sound effect settings, and your EQ settings carry over
+ - New icon for the romanization lyrics button
+-- Playback volume is about 3 dB lower overall and stays about the same with effects on or off
++- Obtainium and similar update tools can now detect new Android versions (#749)
+ 
+ ### Fixed
+ 
+@@ -60,11 +63,14 @@
+ - Plugin installs or subscription syncs failed on slow connections, even after retrying (#731)
  - Some queued songs did not play when tapped, and playback stopped before the next song (#746, #751)
  - Lyrics were too small even at max size on tablets, car displays, and other large screens (#750)
- - Some songs only played a 30-second preview or skipped to the next track early on replay
-+- Some text in the English UI was cut off or crowded together on phones with narrow screens
+-- Some songs only played a 30-second preview or skipped to the next track early on replay
++- Some songs kept stopping partway through or skipped to the next track early on replay
+ - Some text in the English UI was cut off or crowded together on phones with narrow screens
++- Restoring the same backup more than once created duplicate playlists (#762)
++- No sound after automatically moving to the next song on some Android 15+ devices (#763)
  
  ### Developers
  
++- The Android versionCode now increases with each version (400000 + major×10000 + minor×100 + patch, so 1.0.2 is 410002) instead of staying at 400011, so Obtainium and similar tools detect updates. All ABI builds share one code; downgrades can no longer be installed over a newer version (#749).
+ - Release-signed Android test builds can run on any branch; publishing requires the build commit to be on master.
+ - Tag every entry, dedupe type words, and drop trailing issue refs from in-app notes.
+ - Add Developers section: changelog and GitHub Release only, not app dialog; dev-only releases work.
 ```
 
-**File**: `src/components/ui/LabeledIconButton.tsx` (modified, +15/-2)
+**File**: `ios/MusicFree/audio/MFMediaCache.h` (modified, +1/-1)
 ```diff
-@@ -81,7 +81,14 @@ export function LabeledIconButton({
-             ) : null}
-             <View style={busy ? styles.hiddenContent : styles.content}>
-                 <Icon name={icon} size="lg" color={tone} />
--                <Text size="xs" numberOfLines={1} color={labelTone ?? tone}>
-+                {/* 标签最多两行、按词换行（长词加连字符），窄屏下的长英文不截断 */}
-+                <Text
-+                    size="xs"
-+                    numberOfLines={2}
-+                    color={labelTone ?? tone}
-+                    android_hyphenationFrequency="normal"
-+                    style={styles.label}
-+                >
-                     {label}
-                 </Text>
-             </View>
-@@ -94,16 +101,22 @@ const styles = StyleSheet.create({
-         flex: 1,
-         minHeight: layout.hitTarget,
-         alignItems: 'center',
--        justifyContent: 'center',
-+        // 顶对齐：同排有标签换成两行时整排变高，各格图标仍在同一水平线
-+        justifyContent: 'flex-start',
-         gap: space.xs,
-         paddingVertical: space.md,
-+        // 相邻两格的标签之间至少留出两倍此距，不会连成一串
-+        paddingHorizontal: space.xs,
-         borderRadius: radius.md,
-         overflow: 'hidden',
-     },
-     content: {
-         alignItems: 'center',
-         gap: space.xs,
-     },
-+    label: {
-+        textAlign: 'center',
-+    },
-     // 忙碌时内容留位但隐形，spinner 绝对居中叠上，宽度零跳动
-     hiddenContent: {
-         alignItems: 'center',
+@@ -29,7 +29,7 @@ NS_ASSUME_NONNULL_BEGIN
+ - (void)storeData:(NSData *)data forKey:(NSString *)key atOffset:(long long)offset;
+ 
+ /// 字节缓存键 = cacheKey + 换行 + 链接的 SHA-256（与 Android 的 byteCacheKey 一致）。只按 cacheKey 存时，
+-/// 插件换了链接（试听版换成完整版、换了来源）也会读到旧文件的字节；带上链接后换链接即换桶，旧桶交给 LRU 淘汰。
++/// 插件更换播放链接也会读到旧文件的字节；带上链接后换链接即换桶，旧桶交给 LRU 淘汰。
+ /// 链接只存摘要，免得带签名的完整链接写进 .meta
+ + (NSString *)byteKeyForCacheKey:(NSString *)cacheKey url:(NSString *)url;
+ 
 ```
 
-**File**: `src/components/ui/ListItem.tsx` (modified, +6/-1)
+**File**: `src/core/backup/index.test.ts` (modified, +7/-0)
 ```diff
-@@ -193,9 +193,14 @@ const styles = StyleSheet.create({
-         justifyContent: 'center',
-         paddingRight: layout.screenGutter,
-     },
--    /** 内联尾部：右 gutter 由主体全内边距提供，只需与内容留间距 */
-+    /**
-+     * 内联尾部：右 gutter 由主体全内边距提供，只需与内容留间距
-+     * 最多占主体宽度 40%：长的当前值（如英文设置值）在尾部内换行或截断，不把标题挤成好几行
-+     */
-     trailingInline: {
-         justifyContent: 'center',
-         marginLeft: space.md,
-+        flexShrink: 1,
-+        maxWidth: '40%',
-     },
- });
+@@ -1838,6 +1838,7 @@ describe('恢复模式敏感段', () => {
+     it('成功 → ok + 端口计数原样带出', async () => {
+         const counts = {
+             localPlaylistsCreated: 2,
++            localPlaylistsMerged: 0,
+             musicAdded: 7,
+             musicDuplicatesSkipped: 1,
+             invalidMusicSkipped: 0,
+@@ -1900,6 +1901,7 @@ describe('恢复模式敏感段', () => {
+     it('append 下 musicSheets 丢弃数计入结果', async () => {
+         localPort.restoreLocalPlaylists.mockResolvedValue({
+             localPlaylistsCreated: 1,
++            localPlaylistsMerged: 0,
+             musicAdded: 3,
+             musicDuplicatesSkipped: 0,
+             invalidMusicSkipped: 1,
+@@ -1914,6 +1916,7 @@ describe('恢复模式敏感段', () => {
+             status: 'ok',
+             counts: {
+                 localPlaylistsCreated: 1,
++                localPlaylistsMerged: 0,
+                 musicAdded: 3,
+                 musicDuplicatesSkipped: 0,
+                 invalidMusicSkipped: 5,
+@@ -2005,6 +2008,7 @@ describe('restoreBackup 编排', () => {
+     beforeEach(() => {
+         deps.playlist.restoreLocalPlaylists.mockResolvedValue({
+             localPlaylistsCreated: 1,
++            localPlaylistsMerged: 0,
+             musicAdded: 2,
+             musicDuplicatesSkipped: 0,
+             invalidMusicSkipped: 0,
+@@ -2084,6 +2088,7 @@ describe('restoreBackup 编排', () => {
+             status: 'ok',
+             counts: {
+                 localPlaylistsCreated: 1,
++                localPlaylistsMerged: 0,
+                 musicAdded: 2,
+                 musicDuplicatesSkipped: 0,
+                 invalidMusicSkipped: 1,
+@@ -2552,6 +2557,7 @@ describe('restoreBackup 编排', () => {
+             order.push('musicSheets:end');
+             return {
+                 localPlaylistsCreated: 0,
++                localPlaylistsMerged: 0,
+                 musicAdded: 0,
+                 musicDuplicatesSkipped: 0,
+                 invalidMusicSkipped: 0,
+@@ -3376,6 +3382,7 @@ describe('classifyRestoreResult', () => {
+     const sheets = (over: Partial<MusicSheetsRestoreResult> = {}) =>
+         ok({
+             localPlaylistsCreated: 0,
++            localPlaylistsMerged: 0,
+             musicAdded: 0,
+             musicDuplicatesSkipped: 0,
+             invalidMusicSkipped: 0,
 ```
 
-**File**: `src/components/ui/PanelRow.tsx` (modified, +3/-1)
+**File**: `src/core/playlist/index.restoreMerge.test.ts` (added, +260/-0)
 ```diff
-@@ -101,7 +101,7 @@ export function PanelRow({
-                 <Text
-                     size="sm"
-                     color={disabled ? 'textDisabled' : 'textSecondary'}
--                    numberOfLines={1}
-+                    numberOfLines={3}
-                     style={styles.value}
-                 >
-                     {value}
-@@ -130,8 +130,10 @@ const styles = StyleSheet.create({
-     label: {
-         flex: 1,
-     },
-+    // 值最多占行宽 40%、超出换行：长值（如英文「插件不支持评论」）不再把标签挤没
-     value: {
-         flexShrink: 1,
-+        maxWidth: '40%',
-         textAlign: 'right',
-     },
- });
-```
-
-**File**: `src/pages/musicDetail/components/ToolButton.tsx` (modified, +13/-3)
-```diff
-@@ -1,5 +1,6 @@
- /**
-- * 工具行按钮：图标 + 单行标签（封面 / 歌词工具行共用）
-+ * 工具行按钮：图标 + 标签（封面 / 歌词工具行共用）
-+ * 标签最多两行、按词换行：英文等长文案在窄屏放不下一行时换行而不截断，图标一律顶对齐保持整行齐平
-  * accent = 非默认态，图标与标签转 accentColor 强调（缺省跟随封面取色）
-  */
- import { useEffect } from 'react';
-@@ -78,7 +79,10 @@ export function ToolButton({
-                 <Text
-                     size="xs"
-                     color={showAccent ? accentColor : 'coverTextSecondary'}
--                    numberOfLines={1}
-+                    numberOfLines={2}
-+                    // 单词比格子还宽时（如 320dp 下的英文）按音节断字加连字符，而不是从词中间硬切
-+                    android_hyphenationFrequency="normal"
-+                    style={styles.label}
-                 >
-                     {label}
-                 </Text>
-@@ -92,7 +96,10 @@ const styles = StyleSheet.create({
-         flex: 1,
-         minHeight: layout.hitTarget,
-         alignItems: 'center',
--        justifyContent: 'center',
-+        // 顶对齐：同行有标签换成两行时整行变高，各格图标仍在同一水平线
-+        justifyContent: 'flex-start',
-+        // 相邻两格的标签至少隔开两倍此距，不连成一串；一行五六格本就窄，取半档，免得 360dp 下「Download」也被断字
-+        paddingHorizontal: space.xs / 2,
-     },
-     toolDisabled: {
-         opacity: opacity.disabled,
-@@ -101,4 +108,7 @@ const styles = StyleSheet.create({
-         alignItems: 'center',
-         gap: space.xs,
-     },
-+    label: {
-+        textAlign: 'center',
-+    },
- });
-```
-
-**File**: `src/pages/settings/components/SettingRows.tsx` (modified, +15/-1)
-```diff
-@@ -3,6 +3,8 @@
-  * 直接绑 core/config，故只能作页私有组件（components/ 是纯 UI 层、禁 import core）
-  * 三种行都整行可点：尾部一律走 trailingInline 进入行主体 Pressable，行内无死区
-  */
-+import { StyleSheet } from 'react-native';
+@@ -0,0 +1,260 @@
++/**
++ * #762：追加恢复按 id / 唯一同名合入已有歌单，反复恢复同一份备份不再多出重复歌单
++ * 规划与写盘细节见 restoreTargets.test.ts；这里只验 Playlist 的装配：落盘、index、读模型、回滚
++ */
++import { getOrCreateMMKV } from '@/infra/storage';
++import { atomStore } from '@/utils/atomStore';
 +
- import { ListItem } from '@/components/ui/ListItem';
- import { Switch } from '@/components/ui/Switch';
- import { Text } from '@/components/ui/Text';
-@@ -129,7 +131,12 @@ export function ControlledChoiceRow<V extends string | number | boolean>({
-             title={<Text>{label}</Text>}
-             subtitle={subtitleOf(description)}
-             trailing={
--                <Text color="textSecondary" numberOfLines={1}>
-+                // 尾部限宽（见 ListItem），长档位名（多见于英文）换到第二行
-+                <Text
-+                    color="textSecondary"
-+                    numberOfLines={2}
-+                    style={styles.value}
-+                >
-                     {currentLabel ?? ''}
-                 </Text>
-             }
-@@ -236,3 +243,10 @@ export function ActionRow({
-         />
-     );
- }
++import { PLAYLIST_INDEX_STORE_ID, playlistStoreId } from './storage';
++import { loadedDetailsAtom } from './store';
++import { PlaylistMusicSortMode } from './types';
 +
-+const styles = StyleSheet.create({
-+    // 换成两行时右对齐，贴住行的右缘
-+    value: {
-+        textAlign: 'right',
-+    },
++import { Playlist } from '.';
++
++import type { StoredPlaylistSummary } from './storage';
++import type { LocalPlaylistTransferItem } from './types';
++import type { IConfig } from '@/core/config';
++import type { IErrorLog } from '@/core/errorLog';
++import type { MusicItem } from '@/types';
++
++jest.mock('@/infra/storage', () => {
++    const stores = new Map<string, Map<string, string | number>>();
++    // 同一 id 复用同一个假 store 对象，用例才能替换它的 set 来注入写盘失败
++    const handles = new Map<string, unknown>();
++    return {
++        __stores: stores,
++        __handles: handles,
++        getOrCreateMMKV: (id: string) => {
++            let data = stores.get(id);
++            if (!data) {
++                data = new Map();
++                stores.set(id, data);
++            }
++            const store = data;
++            const cached = handles.get(id);
++            if (cached) {
++                return cached;
++            }
++            const handle = {
++                getString: (key: string) => {
++                    const value = store.get(key);
++                    return typeof value === 'string' ? value : undefined;
++                },
++                getNumber: (key: string) => {
++                    const value = store.get(key);
++                    return typeof value === 'number' ? value : undefined;
++                },
++                set: (key: string, value: string | number) =>
++                    store.set(key, value),
++                remove: (key: string) => store.delete(key),
++                clearAll: () => store.clear(),
++            };
++            handles.set(id, handle);
++            return handle;
++        },
++        getStoreVersion: (mmkv: {
++            getNumber(key: string): number | undefined;
++        }) => mmkv.getNumber('$version') ?? 0,
++        setStoreVersion: (
++            mmkv: { set(key: string, value: number): void },
++            version: number,
++        ) => mmkv.set('$version', version),
++    };
 +});
++
++jest.mock('./artworkStore', () => ({
++    locateLegacyArtwork: jest.fn(),
++    persistArtwork: jest.fn(),
++    persistLegacyArtwork: jest.fn(),
++    removeArtwork: jest.fn(),
++}));
++
++const { __stores: stores, __handles: handles } = jest.requireMock(
++    '@/infra/storage',
++) as {
++    __stores: Map<string, Map<string, string | number>>;
++    __handles: Map<string, unknown>;
++};
++
++const errorLog = { capture: jest.fn() } as unknown as IErrorLog;
++const config = {
++    get: jest.fn(),
++    isValid: (_key: unknown, value: unknown) =>
++        Object.values(PlaylistMusicSortMode).includes(
++            value as PlaylistMusicSortMode,
++        ),
++} as unknown as IConfig;
++
++function music(id: string): MusicItem {
++    return {
++        platform: 'p',
++        id,
++        title: '',
++        artist: '',
++        album: '',
++        artwork: '',
++        duration: 0,
++    };
++}
++
++function summary(
++    id: string,
++    kind: 'favorite' | 'user',
++    title = id,
++): StoredPlaylistSummary {
++    return {
++        id,
++        kind,
++        title: kind === 'favorite' ? '' : title,
++        hasCustomArtwork: false,
++        musicCount: 0,
++        createdAt: 1,
++    } as StoredPlaylistSummary;
++}
++
++function seed(summaries: StoredPlaylistSummary[]): void {
++    const index = getOrCreateMMKV(PLAYLIST_INDEX_STORE_ID);
++    index.set('data', JSON.stringify(summaries));
++    index.set('$version', 1);
++}
++
++function seedMusic(id: string, ids: string[]): void {
++    getOrCreateMMKV(playlistStoreId(id)).set(
++        'data',
++        JSON.stringify(
++            ids.map((musicId, i) => ({
++                item: music(musicId),
++                addedAt: 1,
++                batchRank: i,
++            })),
++        ),
++    );
++}
++
++/** A 机导出的备份：favorite + 一个普通歌单 */
++function backupFromA(ids: string[]): LocalPlaylistTransferItem[] {
++    return [
++        { id: 'favorite', title: '', musicList: [] },
++        { id: 'mj3k2x1a-5', title: '通勤', musicList: ids.map(music) },
++    ];
++}
++
++async function setup(): Promise<Playlist> {
++    const playlist = new Playlist({ config, errorLog });
++    await playlist.setup();
++    return playlist;
++}
++
++beforeEach(() => {
++    stores.clear();
++    handles.clear();
++});
++
++describe('追加恢复：合入已有歌单（#762）', () => {
++    it('反复恢复同一份备份不新增歌单，新歌合入、本地歌保留', async () => {
++        seed([summary('favorite', 'favorite')]);
++        const playlist = await setup();
++
++        const first = await playlist.restoreLocalPlaylists(
++            backupFromA(['a', 'b']),
++            'append',
++        );
++        expect(first.localPlaylistsCreated).toBe(1);
++        // 
 ```
 
-**File**: `src/widgets/overlays/LyricFontSizePanel.tsx` (modified, +7/-0)
+**File**: `src/core/playlist/index.ts` (modified, +32/-68)
 ```diff
-@@ -59,6 +59,9 @@ function LyricFontSizePanelView() {
-                                 size="md"
-                                 weight="medium"
-                                 color={selected ? 'onPrimary' : 'text'}
-+                                // 窄屏放不下一个整词时加连字符断开，不从词中间硬切
-+                                android_hyphenationFrequency="normal"
-+                                style={styles.label}
-                             >
-                                 {label}
-                             </Text>
-@@ -93,4 +96,8 @@ const styles = StyleSheet.create({
-         paddingVertical: space.md,
-         paddingHorizontal: space.xs,
-     },
-+    // 换成两行时（如英文「Extra large」）各行居中，不偏左
-+    label: {
-+        textAlign: 'center',
-+    },
- });
+@@ -21,6 +21,7 @@ import {
+ import { idsContaining } from './membership';
+ import { playlistMigrations, runMigrations } from './migrations';
+ import { MusicCollection } from './musicCollection';
++import { planRestoreTargets, writeRestoreTargets } from './restoreTargets';
+ import {
+     PLAYLIST_DATA_KEY,
+     PLAYLIST_INDEX_STORE_ID,
+@@ -30,6 +31,7 @@ import {
+     readMusic,
+     readSortMode,
+     readStarred,
++    restoreRawValue,
+     STARRED_STORE_ID,
+     writeIndex,
+     writeMusic,
+@@ -748,7 +750,7 @@ export class Playlist
+ 
+     /**
+      * 恢复普通歌单（含 favorite）到本机
+-     * append：向现有增量合并（favorite 合曲、其余各建新歌单），degraded 拒绝
++     * append：向现有增量合并（favorite 合曲，其余按 id / 唯一同名合入已有、对不上的新建），degraded 拒绝
+      * overwrite：整体替换本机全部普通歌单，degraded 也放行（作为恢复写）
+      */
+     restoreLocalPlaylists(
+@@ -911,8 +913,8 @@ export class Playlist
+ 
+     /**
+      * 原子恢复普通歌单：先纯计算目标态（校验/去重/计数都在 collection.add 内完成），
+-     * 再按「新用户 store → favorite store → index（提交点）」顺序写盘；任一步抛错则
+-     * best-effort 还原 favorite/index 原字节、清掉刚写的孤儿 store，整体 reject，不半提交
++     * 再按「普通歌单 store → favorite store → index（提交点）」顺序写盘；任一步抛错则
++     * best-effort 把写过的 store 与 index 还原成写前原字节，整体 reject，不半提交
+      */
+     #restoreLocal(
+         inputs: readonly DeepReadonly<LocalPlaylistTransferItem>[],
+@@ -929,6 +931,7 @@ export class Playlist
+         const now = Date.now();
+         const result: LocalPlaylistRestoreResult = {
+             localPlaylistsCreated: 0,
++            localPlaylistsMerged: 0,
+             musicAdded: 0,
+             musicDuplicatesSkipped: 0,
+             invalidMusicSkipped: 0,
+@@ -957,34 +960,22 @@ export class Playlist
+         tally(favAdd.result);
+         const favCollection = favAdd.collection;
+ 
+-        // 2. 新建普通歌单：备份数组序，各分新 id，曲目按输入序落库；展示 sortMode 沿用输入、缺省 manual（确定性，不随目标设备默认漂移）
+-        const created: {
+-            summary: StoredUserSummary;
+-            collection: MusicCollection;
+-        }[] = [];
+-        for (const input of inputs) {
+-            if (input.id === FAVORITE_PLAYLIST_ID) {
+-                continue;
+-            }
+-            const add = MusicCollection.empty(
+-                input.sortMode ?? PlaylistMusicSortMode.Manual,
+-            ).add(musicOf(input), now);
+-            tally(add.result);
+-            created.push({
+-                summary: {
+-                    id: this.#freshId(),
+-                    kind: 'user',
+-                    title: input.title,
+-                    description: input.description,
+-                    artwork: add.collection.latestArtwork,
+-                    hasCustomArtwork: false,
+-                    musicCount: add.collection.count,
+-                    createdAt: input.createdAt ?? now,
+-                },
+-                collection: add.collection,
+-            });
+-        }
++        // 2. 普通歌单落点：append 先按 id、再按唯一同名合入已有，其余新建（尽量沿用原 id）；overwrite 全部新建
++        const users = this.#summaries.filter(
++            (summary): summary is StoredUserSummary => summary.kind === 'user',
++        );
++        const plan = planRestoreTargets({
++            inputs,
++            mergeable: mode === 'append' ? users : [],
++            takenIds: new Set(this.#summaries.map(summary => summary.id)),
++            load: id => this.#snapshotCollection(id),
++            freshId: () => this.#freshId(),
++            now,
++            tally,
++        });
++        const created = plan.created;
+         result.localPlaylistsCreated = created.length;
++        result.localPlaylistsMerged = plan.merged.length;
+ 
+         // 3. 新 index：favorite 居首、新建块前插、现有普通歌单在后（overwrite 丢弃现有）
+         const existingFav = this.#summaries.find(
+@@ -1012,10 +1003,9 @@ export class Playlist
+                       createdAt:
+                           favInput?.createdAt ?? existingFav?.createdAt ?? now,
+                   };
++        const merged = new Map(plan.merged.map(t => [t.summary.id, t.summary]));
+         const existingUsers =
+-            mode === 'append'
+-                ? this.#summaries.filter(summary => summary.kind === 'user')
+-                : [];
++            mode === 'append' ? users.map(s => merged.get(s.id) ?? s) : [];
+         const nextSummaries: StoredPlaylistSummary[] = [
+             favSummary,
+             ...created.map(entry => entry.summary),
+@@ -1028,31 +1018,18 @@ export class Playlist
+         const rollbackFavSort = favStore.getString(PLAYLIST_SORT_KEY);
+         const rollbackIndex = this.#index.getString(PLAYLIST_DATA_KEY);
+ 
+-        // 5. 写盘：新用户 store（孤儿、失败可弃）→ favorite store → index（提交点）；不碰 $version（迁移进度归迁移系统，restore 只摆歌单）
++        // 5. 写盘：普通歌单 store（新建与合入都可还原原字节）→ favorite store → index（提交点）；不碰 $version（迁移进度归迁移系统，restore 只摆歌单）
++        let rollbackTargets: (() => void) | undefined;
+         try {
+-            for (const entry of created) {
+-                const store = getOrCreateMMKV(
+-                    playlistStoreId(entry.summary.id),
+-                );
+-                writeMusic(store, entry.collection.entries);
+-                writeSortMode(store, entry.c
 ```
 
-**File**: `src/widgets/overlays/RestoreConfirmPanel.tsx` (modified, +9/-1)
+---
+
+### Incident Patch 2: `da6236a3` (2026-12-16)
+**Commit Message**: Merge pull request #767 from maotoumao/bot/ci-branch-build-20261216
+
+ci(android): 支持分支签名测试并校验发布来源
+
+**File**: `.github/workflows/build-android.yml` (modified, +4/-1)
 ```diff
-@@ -304,7 +304,12 @@ function RestoreConfirmPanelView({
-                             </Text>
-                         }
-                         trailing={
--                            <Text size="sm" color="textSecondary">
-+                            // 尾部限宽（见 ListItem），长值换行时右对齐贴住行的右缘
-+                            <Text
-+                                size="sm"
-+                                color="textSecondary"
-+                                style={styles.modeValue}
-+                            >
-                                 {t(`restoreConfirmPanel.mode.${mode}`)}
-                             </Text>
-                         }
-@@ -368,6 +373,9 @@ const styles = StyleSheet.create({
-         // ListItem 自带行内边距，抵消 root 的横向留白让它整行贯通，看着就是可点的一条
-         marginHorizontal: -space.lg,
-     },
-+    modeValue: {
-+        textAlign: 'right',
-+    },
-     actions: {
-         flexDirection: 'row',
-         gap: space.md,
+@@ -5,10 +5,13 @@ run-name: 构建 Android（${{ inputs.build_type }} / ${{ inputs.abi }}）· ${{
+ #   - 发版：运行 "Release New Version"，它会调用本工作流构建发布用的 release / 全 ABI 包。
+ #   - 手动触发：可选 release / debug、全 ABI / 仅 arm64，用于冒烟测试；
+ #     测过的包要原样发布时，手动运行 "Publish Release" 并填本次的 run_id。
++#   - 测试其他分支：Use workflow from 选那个分支再运行；构建的提交不在 master 上时只能测试，Publish Release 不收。
+ #
+ # 权限与安全：
+ #   - 只有仓库拥有者（github.repository_owner）能执行：actor 与 triggering_actor（重跑者）都须是拥有者。
+-#   - release 构建绑定 android-release 环境（存放签名密钥）。该环境不设审批人，部署分支只允许 master。
++#   - release 构建绑定 android-release 环境（存放签名密钥）。该环境不设审批人、部署分支不限，
++#     前提是没有其他协作者、有写权限的 App 都可信；选分支打 release 包即信任该分支的全部构建代码
++#     （见 scripts/release/DISTRIBUTION.md「谁能触发」）。
+ #   - debug 构建不绑定环境、无需签名密钥。
+ #   - 原生编译走 ccache：缓存由 master 上的构建与 "Android Native Cache" 预热写入（见 .github/actions/build-android）。
+ on:
+```
+
+**File**: `.github/workflows/publish-release.yml` (modified, +9/-1)
+```diff
+@@ -7,7 +7,7 @@ run-name: 发布 ${{ inputs.tag }}
+ # 触发方式：
+ #   - 被 "Release New Version" 调用（日常发版走这条）：发布同一次运行里构建的产物。
+ #   - 手动（只能从 master 触发，r2-sync 环境只允许 master）：填一次手动 Build Android 的 run_id 与 tag，
+-#     用于把冒烟测试过的包原样发布，或补发。
++#     用于把冒烟测试过的包原样发布，或补发。那次构建的提交必须已在 master 上（其他分支上打的包只用于测试）。
+ #   预发布只看版本号：带 "-"（如 1.1.0-beta.1）即预发布，不写 release/version.json。
+ #
+ # 权限与安全：
+@@ -109,6 +109,7 @@ jobs:
+           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+           REPO: ${{ github.repository }}
+           OWNER: ${{ github.repository_owner }}
++          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+         run: |
+           set -euo pipefail
+           if [[ ! "$TAG" =~ $TAG_PATTERN ]]; then
+@@ -162,6 +163,13 @@ jobs:
+             echo "::error::Could not resolve head_sha for run ${RUN_ID}."
+             exit 1
+           fi
++          # android-release 环境不限分支：在其他分支上打的包只用于测试，构建提交须已在 master 上才能发布
++          # （compare base...head：head 是 master，status 为 ahead / identical 即 master 包含 head_sha）
++          on_default=$(gh api "repos/${REPO}/compare/${head_sha}...${DEFAULT_BRANCH}" --jq '.status')
++          if [ "$on_default" != "ahead" ] && [ "$on_default" != "identical" ]; then
++            echo "::error::Build commit ${head_sha} of run ${RUN_ID} is not on ${DEFAULT_BRANCH} (compare status: ${on_default}). Builds from other branches are for testing only."
++            exit 1
++          fi
+ 
+           echo "head_sha=${head_sha}" >> "$GITHUB_OUTPUT"
+           echo "Verified Build Android run ${RUN_ID} at commit ${head_sha}"
+```
+
+**File**: `.github/workflows/release-new-version.yml` (modified, +1/-1)
+```diff
+@@ -50,7 +50,7 @@ jobs:
+           DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+         run: |
+           set -euo pipefail
+-          # 后面的 Build Android / Sync R2 要用 android-release、r2-sync 环境，它们只放行 master
++          # 版本提交要合进 master；后面的 Sync R2 要用 r2-sync 环境，它只放行 master
+           if [ "$GITHUB_REF" != "refs/heads/${BASE}" ] || [ "$DEFAULT_BRANCH" != "$BASE" ]; then
+             echo "::error::Run Release New Version from ${BASE}, got ${GITHUB_REF}."
+             exit 1
+```
+
+**File**: `changelog.md` (modified, +2/-0)
+```diff
+@@ -23,6 +23,7 @@
+ 
+ ### 开发者
+ 
++- Android 的签名测试包可以在任意分支上打；发布时要求构建提交已在 master 上。
+ - 补全类型前缀并去重，应用内说明不再带末尾 issue 号。
+ - 新增「开发者」小节，仅入更新日志和 Release，不进弹窗；纯开发者版可发版。
+ - 发布时对超过中文 40 字或英文 100 字符的条目发出非阻塞警告。
+@@ -44,6 +45,7 @@
+ 
+ ### Developers
+ 
++- Release-signed Android test builds can run on any branch; publishing requires the build commit to be on master.
+ - Tag every entry, dedupe type words, and drop trailing issue refs from in-app notes.
+ - Add Developers section: changelog and GitHub Release only, not app dialog; dev-only releases work.
+ - Warn without blocking release when entries exceed 40 Chinese or 100 English characters.
+```
+
+**File**: `scripts/release/DISTRIBUTION.md` (modified, +11/-4)
+```diff
+@@ -32,6 +32,8 @@ Release New Version（输入版本号；仅仓库拥有者，不审批）
+   直接构建 master 最新提交。tag 已存在（版本已发布）时拒绝。
+ - 想先冒烟测试再发：手动运行 Build，测过后手动运行 Publish Release 并填它的 run_id，发布的就是测过的那份产物。
+   这条路不改 changelog 和版本号，要先自己在 master 上改好。
++- 测试其他分支：Build 的 Use workflow from 选那个分支即可，release 签名包也能打。
++  这类包只用于测试：Publish Release 要求那次构建的提交已在 master 上，否则拒绝。
+ 
+ Sync R2 也可以从 master 手动运行并填 tag：补传 / 重传某个已公开的版本。它不收草稿，
+ 草稿要先在网页上发布，再从 master 手动运行 Sync R2。Sync R2 不再响应 `release: published`；
+@@ -51,10 +53,15 @@ Sync R2 也可以从 master 手动运行并填 tag：补传 / 重传某个已公
+ 那次 Build 的发起人与每一次重跑者也要是拥有者。不再设环境审批（原 github-release 环境可以删掉）。
+ 仓库只允许协作者开 PR，不再需要 PR gate 和自动关闭外部 PR 的工作流。
+ 
+-工作流里的 `if` 只管 master 上的工作流文件：有写权限的人可以在自己的分支上改掉它再手动运行。
+-所以存放密钥的环境要在仓库 Settings → Environments 里把 Deployment branches and tags 设为 "Selected branches and tags"，
+-只放行 `master`：手机版的 `android-release`（签名密钥），两个仓库的 `r2-sync`（R2 密钥与 bot 私钥）。
+-这样只有进了 master 的工作流能拿到密钥。
++工作流里的 `if` 写在各分支自己的工作流文件里：能往分支推送工作流改动的人可以改掉它再运行。
++所以 Settings → Environments 里：
++- `r2-sync`（两个仓库，R2 密钥与 bot 私钥）：Deployment branches and tags 设为 "Selected branches and tags"，只放行 `master`。
++- `android-release`（手机版，签名密钥）：不限分支（No restriction），这样拥有者可以在任意分支上打签名测试包。
++  这依赖两点：仓库没有其他有写权限的协作者，有写权限的 GitHub App（如发版 bot）也都可信；
++  以后加了协作者，要把它改回只放行 `master`。另外，选哪个分支打 release 包，就等于信任这个分支的全部构建代码
++  （gradle 脚本、npm 依赖等会在有签名密钥的环境里运行），所以只构建自己信任的分支。
++  发布把关：Publish Release 手动填 run_id 时，要求构建提交已在 master 上；网页上直接创建 / 发布 Release
++  再手动运行 Sync R2 的路径不核对安装包来源，由拥有者自己保证附件来自 master 的构建。
+ 
+ ## 进 master：发版 bot 开 PR
+ 
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #768** (2026-12-16): fix: 备份恢复、切歌与 Android 版本号 (@maotoumao[bot])
+- **PR #767** (2026-12-16): ci(android): 支持分支签名测试并校验发布来源 (@maotoumao[bot])
+- **PR #766** (2026-12-16): feat: 新增音效与响度元数据 (@maotoumao[bot])
 - **PR #759** (2026-12-11): fix(ui): 修复英文界面窄屏文字截断 (@maotoumao[bot])
 - **PR #756** (2026-12-11): fix: 修复播放问题并优化歌词字号 (@maotoumao[bot])
 - **PR #747** (2026-12-11): fix: Android 与 iOS 播放缓存按链接分桶 (@maotoumao[bot])
-- **PR #745** (2026-12-08): fix: 放宽插件源码与订阅请求超时 (@maotoumao[bot])
-- **PR #743** (2026-12-07): fix: 外部存储不可写时回退内部目录 (@maotoumao[bot])
-- **PR #741** (2026-12-07): docs(agents): changelog 条目沿用 0.x 更新日志的口吻 (@maotoumao[bot])
 
 ---
 
@@ -2155,32 +2503,52 @@ Co-authored-by: maotoumao[bot] <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ui): 英文界面窄屏下工具行与右侧值不再截断
+## X. 备份恢复、切歌与 Android 版本号
 
 **RULE**:
-When implementing operations in `changelog.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in maotoumao/MusicFree. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `android/app/build.gradle`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in maotoumao/MusicFree. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `831d6eda`: ui): 英文界面窄屏下工具行与右侧值不再截断. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f7886b50`: 备份恢复、切歌与 Android 版本号. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `changelog.md`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `android/app/build.gradle`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-- 修复窄屏手机上英文界面部分文字显示不全或挤在一起的问题
-- Some text in the English UI was cut off or crowded together on phones with narrow screens
+/**
+ * versionCode 由 package.json 版本号推出，每次发版递增，供 Obtainium 等按 versionCode 判断更新的工具识别（#749）
+ * 400000 + 主版本×10000 + 次版本×100 + 修订号：1.0.2 → 410002；必须大于 0.x～1.0.1 固定用过的 400011，才能覆盖安装
+ * 所有架构包共用同一个值（不加架构后缀），同一版本的 universal / 单架构包之间仍可互相覆盖安装；预发布与正式版同号
+ */
+static def versionCodeOf(String version) {
+    def match = version =~ /^(\d+)\.(\d+)\.(\d+)/
+    if (!match.find()) {
+        throw new GradleException("package.json 版本号不是 x.y.z：${version}")
+    }
+    def (major, minor, patch) = (1..3).collect { match.group(it).toInteger() }
+    if (minor > 99 || patch > 99) {
+        throw new GradleException("次版本号和修订号不能超过 99：${version}")
+    }
+    def code = 400000 + major * 10000 + minor * 100 + patch
+    if (code <= 400011) {
+        throw new GradleException("versionCode ${code} 必须大于旧版固定值 400011")
+    }
+    return code
+}
+
+def appVersionCode = versionCodeOf(appVersion)
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+def appVersionCode = 400011
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `831d6eda` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f7886b50` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

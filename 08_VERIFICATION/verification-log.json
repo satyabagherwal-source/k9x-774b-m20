@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261214-R3KW",
-    "timestamp": "2026-12-14T13:16:49.760Z",
-    "repository": "vllm-sr/d3",
-    "learningId": "learn-huggingface-vllm-sr-d3",
-    "contentHash": "4e6b24bd1cb896fd5117de3c7245b66a092fa944e98d8a9109f18764ac61cd08",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261214-NJUZ",
-    "timestamp": "2026-12-14T13:42:03.851Z",
-    "repository": "LiquidAI/LFM2.5-24B-A2B-GGUF",
-    "learningId": "learn-huggingface-liquidai-lfm2-5-24b-a2b-gguf",
-    "contentHash": "4b3845f4d0c34927ed0a565cd1b5914da4f64d7bc8f6817c109e2859ae18a025",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261214-NMT5",
-    "timestamp": "2026-12-14T13:42:07.673Z",
-    "repository": "mrjackwills/oxker",
-    "learningId": "learn-github-mrjackwills-oxker",
-    "contentHash": "3108d45666be2eb21d0d3f030cd8020e6ecfcd5c28190d9ba7bd992cc8899b65",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261214-NWS4",
     "timestamp": "2026-12-14T13:42:20.596Z",
     "repository": "t8y2/dbx",
@@ -7490,6 +7445,51 @@
     "repository": "apache/incubator-pegasus",
     "learningId": "learn-github-apache-incubator-pegasus",
     "contentHash": "89caaacd6138d788eb3a679ed11bf1667aec06eb2165c4adb6a20f5f1d0e2612",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261216-6V25",
+    "timestamp": "2026-12-16T15:52:23.741Z",
+    "repository": "prithivMLmods/Gender-Classifier-Mini",
+    "learningId": "learn-huggingface-prithivmlmods-gender-classifier-mini",
+    "contentHash": "5ba9121bf22e5dc1c41d505565f8b85269f1995cff90cc0118bcd2be0980b1fe",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261216-7093",
+    "timestamp": "2026-12-16T15:52:30.471Z",
+    "repository": "maotoumao/MusicFree",
+    "learningId": "learn-github-maotoumao-musicfree",
+    "contentHash": "7ad77cba2bf181a4f94029563ebd61a2a1e07db0772e5c4dd0d1a99e135043fb",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261216-72UJ",
+    "timestamp": "2026-12-16T15:52:33.835Z",
+    "repository": "gardener/gardener",
+    "learningId": "learn-github-gardener-gardener",
+    "contentHash": "4b865e8ebf6bcc258c8c87285d433d17e4797bf5c3555a095381edbbe55c2f70",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

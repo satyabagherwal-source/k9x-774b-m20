@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-16T15:36:25.530Z",
-    "lastVerified": "2026-12-16T15:36:25.530Z",
+    "lastChecked": "2026-12-16T15:52:37.599Z",
+    "lastVerified": "2026-12-16T15:52:37.599Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -231,9 +231,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-16T14:21:10.654Z",
+    "lastChecked": "2026-12-16T15:52:35.583Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-16T14:21:10.654Z"
+    "lastVerified": "2026-12-16T15:52:35.583Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -832,14 +832,14 @@
     "officialUrl": "https://github.com/gardener/gardener",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-15T11:22:55.754Z",
-    "lastVerified": "2026-12-15T11:22:55.754Z",
+    "lastChecked": "2026-12-16T15:52:32.084Z",
+    "lastVerified": "2026-12-16T15:52:32.084Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-gardener-gardener",
-    "contentHash": "0b7fc4791a5d44f5558dbdec3446d1f44a9208afe2eb144edad400827c2b2fff",
+    "contentHash": "4b865e8ebf6bcc258c8c87285d433d17e4797bf5c3555a095381edbbe55c2f70",
     "promotedRulesCount": 1,
-    "recentFixesCount": 4,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -1281,14 +1281,14 @@
     "officialUrl": "https://github.com/maotoumao/MusicFree",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-13T10:05:20.756Z",
-    "lastVerified": "2026-12-13T10:05:20.756Z",
+    "lastChecked": "2026-12-16T15:52:28.782Z",
+    "lastVerified": "2026-12-16T15:52:28.782Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-maotoumao-musicfree",
-    "contentHash": "fe6580746f1e03a1e586ef6f8e530b5cd85bde2b9e35043b422d674495340289",
+    "contentHash": "7ad77cba2bf181a4f94029563ebd61a2a1e07db0772e5c4dd0d1a99e135043fb",
     "promotedRulesCount": 1,
-    "recentFixesCount": 1,
+    "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -1559,9 +1559,9 @@
   "lunasec-io-lunasec": {
     "name": "lunasec",
     "officialUrl": "https://github.com/lunasec-io/lunasec",
-    "lastChecked": "2026-12-16T06:37:55.605Z",
+    "lastChecked": "2026-12-16T15:52:30.293Z",
     "revisionIdentifier": "c6bb0762",
-    "lastVerified": "2026-12-16T06:37:55.605Z"
+    "lastVerified": "2026-12-16T15:52:30.293Z"
   },
   "seaql-sea-orm": {
     "name": "SeaQL/sea-orm",
@@ -2585,9 +2585,9 @@
   "rigellute-spotify-tui": {
     "name": "spotify-tui",
     "officialUrl": "https://github.com/Rigellute/spotify-tui",
-    "lastChecked": "2026-12-15T01:01:59.847Z",
+    "lastChecked": "2026-12-16T15:52:20.247Z",
     "revisionIdentifier": "c4dcf6b9",
-    "lastVerified": "2026-12-15T01:01:59.847Z"
+    "lastVerified": "2026-12-16T15:52:20.247Z"
   },
   "hf-deepseek-ai-deepseek-v4.1-flash": {
     "name": "deepseek-ai/DeepSeek-V4.1-Flash",
@@ -6222,12 +6222,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "startrail-org-leann": {
-    "name": "StarTrail-org/LEANN",
+    "name": "LEANN",
     "officialUrl": "https://github.com/StarTrail-org/LEANN",
     "sourceType": "github",
     "technology": "Python",
-    "lastChecked": "2026-12-15T07:37:08.055Z",
-    "lastVerified": "2026-12-15T07:37:08.055Z",
+    "lastChecked": "2026-12-16T15:52:32.969Z",
+    "lastVerified": "2026-12-16T15:52:32.969Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-startrail-org-leann",
@@ -6236,7 +6236,8 @@
     "recentFixesCount": 3,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "235f84c6"
   },
   "pauljuliusmartinez-jless": {
     "name": "jless",
@@ -12704,6 +12705,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-tencent-hy-simulmt-30b-a3b-fp8",
     "contentHash": "c6a5e00ce06edad6602e769ace11b625023482048fe4f137b786d9776033e71d",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-prithivmlmods-gender-classifier-mini": {
+    "name": "prithivMLmods/Gender-Classifier-Mini",
+    "officialUrl": "https://huggingface.co/prithivMLmods/Gender-Classifier-Mini",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-16T15:52:22.800Z",
+    "lastVerified": "2026-12-16T15:52:22.800Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-prithivmlmods-gender-classifier-mini",
+    "contentHash": "5ba9121bf22e5dc1c41d505565f8b85269f1995cff90cc0118bcd2be0980b1fe",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

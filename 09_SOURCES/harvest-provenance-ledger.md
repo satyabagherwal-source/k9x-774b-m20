@@ -19485,3 +19485,6 @@ Every entry in this ledger must capture:
 | `learn-github-1jehuang-jcode` | `https://github.com/1jehuang/jcode` | `d3fbc680` | Multi-dimensional audit evidence | 2026-12-16T15:36:09.390Z |
 | `learn-github-karakeep-app-karakeep` | `https://github.com/karakeep-app/karakeep` | `27bf814d` | Multi-dimensional audit evidence | 2026-12-16T15:36:15.065Z |
 | `learn-github-apache-incubator-pegasus` | `https://github.com/apache/incubator-pegasus` | `889436ba` | Multi-dimensional audit evidence | 2026-12-16T15:36:21.299Z |
+| `learn-huggingface-prithivmlmods-gender-classifier-mini` | `https://huggingface.co/prithivMLmods/Gender-Classifier-Mini` | `hf-prithiv` | Multi-dimensional audit evidence | 2026-12-16T15:52:23.747Z |
+| `learn-github-maotoumao-musicfree` | `https://github.com/maotoumao/MusicFree` | `f7886b50` | Multi-dimensional audit evidence | 2026-12-16T15:52:30.478Z |
+| `learn-github-gardener-gardener` | `https://github.com/gardener/gardener` | `4379f559` | Multi-dimensional audit evidence | 2026-12-16T15:52:33.841Z |

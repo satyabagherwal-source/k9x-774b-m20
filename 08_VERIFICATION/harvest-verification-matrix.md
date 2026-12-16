@@ -19452,3 +19452,6 @@
 | `CYCLE-20261216-LZ8O` | `2026-12-16T15:36:09.384Z` | `1jehuang/jcode` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14436` | Yes (`cbea132b...`) |
 | `CYCLE-20261216-M3M9` | `2026-12-16T15:36:15.057Z` | `karakeep-app/karakeep` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14437` | Yes (`f04d323e...`) |
 | `CYCLE-20261216-M8FH` | `2026-12-16T15:36:21.293Z` | `apache/incubator-pegasus` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14438` | Yes (`89caaacd...`) |
+| `CYCLE-20261216-6V25` | `2026-12-16T15:52:23.741Z` | `prithivMLmods/Gender-Classifier-Mini` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-prithivmlmods-gender-classifier-mini-learnings.md` | Yes (`5ba9121b...`) |
+| `CYCLE-20261216-7093` | `2026-12-16T15:52:30.471Z` | `maotoumao/MusicFree` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14439` | Yes (`7ad77cba...`) |
+| `CYCLE-20261216-72UJ` | `2026-12-16T15:52:33.835Z` | `gardener/gardener` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14440` | Yes (`4b865e8e...`) |

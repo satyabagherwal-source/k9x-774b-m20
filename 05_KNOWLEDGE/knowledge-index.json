@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-16T15:36:33.200Z",
+  "last_updated": "2026-12-16T15:52:41.229Z",
   "total_verified_learnings": 9333,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 36765,
+  "total_items": 36769,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -114723,9 +114723,9 @@
       "title": "Research & Knowledge Intelligence: hf-prithivmlmods-gender-classifier-mini-learnings Core Invariants",
       "repository": "hf-prithivmlmods-gender-classifier-mini-learnings",
       "source_version": "HEAD",
-      "content_hash": "041c56fc86a7d44c79f611552a3b0a58a1dff5947f4a93de2b021eb316375757",
+      "content_hash": "9289aaae25e437a0c79ac63d9fa3096024b49e2eb3b6ba267e277075b1a202f9",
       "domain_letter": "D",
-      "persisted_at": "2026-12-08T12:08:34.785Z"
+      "persisted_at": "2026-12-16T15:52:38.206Z"
     },
     "domain_intelligence-technical-construction-intelligence-laurent22-joplin-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-laurent22-joplin-learnings-core-invariants",
@@ -223126,8 +223126,8 @@
       "slug": "gardener-gardener",
       "platform": "github",
       "source_url": "https://github.com/gardener/gardener",
-      "source_version": "c089d101",
-      "content_hash": "0b7fc4791a5d44f5558dbdec3446d1f44a9208afe2eb144edad400827c2b2fff",
+      "source_version": "4379f559",
+      "content_hash": "4b865e8ebf6bcc258c8c87285d433d17e4797bf5c3555a095381edbbe55c2f70",
       "dossier_path": "07_PROJECT_LEARNING/gardener-gardener-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/gardener-gardener-learnings.md",
       "promoted_rules": [
@@ -223275,6 +223275,11 @@
           "number": 14159,
           "title": "Use `uuid` function from stdlib and some modernize enhancements",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14440,
+          "title": "Add VictoriaLogs UI endpoint to its VirtualService",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -223282,7 +223287,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-15T11:22:56.913Z",
+      "verified_at": "2026-12-16T15:52:33.479Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -223324,10 +223329,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-gardener-gardener-deployment-operations-intelligence-gardener-gardener-core-inva.md",
       "title": "Deployment & Operations Intelligence: gardener/gardener Core Invariants",
       "repository": "gardener/gardener",
-      "source_version": "c089d101",
-      "content_hash": "6a53cd5cc20261249927d7b8878660f953026464e2af93f7109a2b718b5065fc",
+      "source_version": "4379f559",
+      "content_hash": "08cf3e7dbb60d8d10ab2731ef34f8bf59f5bf6ef0a985e8ccbc866f17121601a",
       "domain_letter": "L",
-      "persisted_at": "2026-12-15T11:22:57.887Z"
+      "persisted_at": "2026-12-16T15:52:34.509Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-gardener-gardener": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-gardener-gardener",
@@ -223336,10 +223341,10 @@
       "relative_path": "08_VERIFICATION/gardener-gardener-verification-protocol-empirical-defect-shield-for-gardener-gar.md",
       "title": "Verification Protocol: Empirical Defect Shield for gardener/gardener",
       "repository": "gardener/gardener",
-      "source_version": "c089d101",
-      "content_hash": "00916ffb4912a575f25554d6d437deeacb66babf6f2ba2f3da0a3dbd25e57e62",
+      "source_version": "4379f559",
+      "content_hash": "751ac836651a99d475c6b6393d617495af251317d569444ca6fcf39195a55a4c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T11:22:58.233Z"
+      "persisted_at": "2026-12-16T15:52:34.802Z"
     },
     "rule-8406": {
       "learning_id": "rule-8406",
@@ -223513,9 +223518,9 @@
       "title": "Deployment & Operations Intelligence: gardener-gardener-learnings Core Invariants",
       "repository": "gardener-gardener-learnings",
       "source_version": "HEAD",
-      "content_hash": "0d3bd8ea1b53935d0690e292f52805152dccaa6d177a2e74b8bccddf16957a17",
+      "content_hash": "6b00426e9650a3e8650b019a11018b231395bbf81e6abc1468e170d83bff62d1",
       "domain_letter": "L",
-      "persisted_at": "2026-12-15T11:23:08.360Z"
+      "persisted_at": "2026-12-16T15:52:40.937Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-gardener-gardener-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-gardener-gardener-learnings",
@@ -223525,9 +223530,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for gardener-gardener-learnings",
       "repository": "gardener-gardener-learnings",
       "source_version": "HEAD",
-      "content_hash": "daa8dd07fd2d2654fbfa1ac33740fc882e4e338fd0bd60809989067aa115cc80",
+      "content_hash": "6293027df475529aefa5d0914ed07a93474cd52560b968e5a72c1a3c5efaa5a4",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T11:23:08.603Z"
+      "persisted_at": "2026-12-16T15:52:41.229Z"
     },
     "learn-huggingface-atomicchat-lfm3-1-7b-uncensored-gguf": {
       "learning_id": "learn-huggingface-atomicchat-lfm3-1-7b-uncensored-gguf",
@@ -305042,7 +305047,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/prithivMLmods/Gender-Classifier-Mini",
       "source_version": "hf-prithivmlmods-gender-classifier-mini",
-      "content_hash": "4630dcff6c3369ae71594a8c82dd7a7360eca70bce2cd03df9ad479c2dc16f83",
+      "content_hash": "5ba9121bf22e5dc1c41d505565f8b85269f1995cff90cc0118bcd2be0980b1fe",
       "dossier_path": "07_PROJECT_LEARNING/hf-prithivmlmods-gender-classifier-mini-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-prithivmlmods-gender-classifier-mini-learnings.md",
       "promoted_rules": [],
@@ -305051,7 +305056,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-08T12:08:12.536Z",
+      "verified_at": "2026-12-16T15:52:23.378Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -305068,9 +305073,9 @@
       "title": "Research & Knowledge Intelligence: prithivMLmods/Gender-Classifier-Mini Core Invariants",
       "repository": "prithivMLmods/Gender-Classifier-Mini",
       "source_version": "hf-prithivmlmods-gender-classifier-mini",
-      "content_hash": "70e4209b2611329bc80473bcc961cddeb6e5e4228e141d5f29e1da5e99a9e0df",
+      "content_hash": "977948cf805c7c520f67ee39e73f7d08291be9321f8f99decc481542a994ad98",
       "domain_letter": "D",
-      "persisted_at": "2026-12-08T12:08:13.423Z"
+      "persisted_at": "2026-12-16T15:52:24.117Z"
     },
     "rule-9135": {
       "learning_id": "rule-9135",
@@ -425514,8 +425519,8 @@
       "slug": "maotoumao-musicfree",
       "platform": "github",
       "source_url": "https://github.com/maotoumao/MusicFree",
-      "source_version": "831d6eda",
-      "content_hash": "fe6580746f1e03a1e586ef6f8e530b5cd85bde2b9e35043b422d674495340289",
+      "source_version": "f7886b50",
+      "content_hash": "7ad77cba2bf181a4f94029563ebd61a2a1e07db0772e5c4dd0d1a99e135043fb",
       "dossier_path": "07_PROJECT_LEARNING/maotoumao-musicfree-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/maotoumao-musicfree-learnings.md",
       "promoted_rules": [
@@ -425543,6 +425548,11 @@
           "number": 13844,
           "title": "英文界面窄屏下工具行与右侧值不再截断",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14439,
+          "title": "备份恢复、切歌与 Android 版本号",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -425550,7 +425560,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-13T10:05:22.267Z",
+      "verified_at": "2026-12-16T15:52:30.090Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -425592,10 +425602,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-maotoumao-musicfree-technical-construction-intelligence-maotoumao-musicfree-core.md",
       "title": "Technical Construction Intelligence: maotoumao/MusicFree Core Invariants",
       "repository": "maotoumao/MusicFree",
-      "source_version": "d9e3ccae",
-      "content_hash": "acb643dce615343298cfac123472b58ee88a4b064964e5a6f5e577e6d49c595e",
+      "source_version": "f7886b50",
+      "content_hash": "fb1a74e1e6247f8654728d84c0841bdab396f3b3c05d8764d6573680120ad130",
       "domain_letter": "H",
-      "persisted_at": "2026-12-11T15:37:40.361Z"
+      "persisted_at": "2026-12-16T15:52:31.150Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-maotoumao-musicfree": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-maotoumao-musicfree",
@@ -425604,10 +425614,10 @@
       "relative_path": "08_VERIFICATION/maotoumao-musicfree-verification-protocol-empirical-defect-shield-for-maotoumao-.md",
       "title": "Verification Protocol: Empirical Defect Shield for maotoumao/MusicFree",
       "repository": "maotoumao/MusicFree",
-      "source_version": "831d6eda",
-      "content_hash": "422aa7c5b2d3a18872438f96737495bbc637af7a778c0db41ab12ace437b64d7",
+      "source_version": "f7886b50",
+      "content_hash": "1439569e1c93286c0b84411d14a702cb0aa958cd129d8e880bfa878ae1b66e00",
       "domain_letter": "K",
-      "persisted_at": "2026-12-13T10:05:23.979Z"
+      "persisted_at": "2026-12-16T15:52:31.499Z"
     },
     "rule-12086": {
       "learning_id": "rule-12086",
@@ -425643,9 +425653,9 @@
       "title": "Technical Construction Intelligence: maotoumao-musicfree-learnings Core Invariants",
       "repository": "maotoumao-musicfree-learnings",
       "source_version": "HEAD",
-      "content_hash": "9b9054b268abc562559a65ad90d437e8dd9ec184f7266980fb4b5428bea07b76",
+      "content_hash": "9b9b66ab3cbd93bbf51b4f1abb57ae396a894dc1c578c4dc8164f858e21b194d",
       "domain_letter": "H",
-      "persisted_at": "2026-12-11T15:37:45.752Z"
+      "persisted_at": "2026-12-16T15:52:39.367Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-maotoumao-musicfree-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-maotoumao-musicfree-learnings",
@@ -425655,9 +425665,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for maotoumao-musicfree-learnings",
       "repository": "maotoumao-musicfree-learnings",
       "source_version": "HEAD",
-      "content_hash": "57b360dd501488f6523047f50b7152e19a09fe75e74e82beccae74158d91d114",
+      "content_hash": "4b64e599291e14697cb096fee79376b53cb9be04eda261cc425f5e7c25155abc",
       "domain_letter": "K",
-      "persisted_at": "2026-12-13T10:05:39.055Z"
+      "persisted_at": "2026-12-16T15:52:39.664Z"
     },
     "rule-12087": {
       "learning_id": "rule-12087",
@@ -514888,6 +514898,58 @@
       "content_hash": "1f0ca750d13f48076ea2705bc30de39f4af4b58644301839d06da67949abe66a",
       "domain_letter": "H",
       "persisted_at": "2026-12-16T15:36:32.417Z"
+    },
+    "rule-14439": {
+      "learning_id": "rule-14439",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14439,
+      "title": "备份恢复、切歌与 Android 版本号",
+      "source_url": "https://github.com/maotoumao/MusicFree",
+      "source_version": "f7886b50",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-16T15:52:30.090Z"
+    },
+    "candidate_directive-android": {
+      "item_id": "candidate_directive-android",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-76V1-android.md",
+      "title": "备份恢复、切歌与 Android 版本号",
+      "repository": "maotoumao-musicfree-learnings",
+      "source_version": "HEAD",
+      "content_hash": "dc86cb9c60338d5400295c4405871f756d2dd5c76278b1fa8b3b7d423e0bb5cb",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-16T15:52:39.038Z"
+    },
+    "rule-14440": {
+      "learning_id": "rule-14440",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14440,
+      "title": "Add VictoriaLogs UI endpoint to its VirtualService",
+      "source_url": "https://github.com/gardener/gardener",
+      "source_version": "4379f559",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-16T15:52:33.479Z"
+    },
+    "candidate_directive-add-victorialogs-ui-endpoint-to-its-virtualservice": {
+      "item_id": "candidate_directive-add-victorialogs-ui-endpoint-to-its-virtualservice",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-7836-add-victorialogs-ui-endpoint-to-its-virtualservice.md",
+      "title": "Add VictoriaLogs UI endpoint to its VirtualService",
+      "repository": "gardener-gardener-learnings",
+      "source_version": "HEAD",
+      "content_hash": "2f81e62d30f2a19103e97ecfe168a100efed9a565058be94935958d15b582061",
+      "domain_letter": "L",
+      "persisted_at": "2026-12-16T15:52:40.627Z"
     }
   },
   "ai-builder-brain": {
