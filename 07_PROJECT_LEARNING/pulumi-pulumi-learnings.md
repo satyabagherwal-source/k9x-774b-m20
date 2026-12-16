@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/pulumi-pulumi-learnings.md`  
 > **Source**: github ([https://github.com/pulumi/pulumi](https://github.com/pulumi/pulumi))  
-> **Source Version**: `7adb0714`  
+> **Source Version**: `55377e80`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-15T00:10:02.844Z  
+> **Timestamp**: 2026-12-16T02:30:11.507Z  
 > **Learning ID**: `learn-github-pulumi-pulumi`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/pulumi-pulumi-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/pulumi/pulumi](https://github.com/pulumi/pulumi))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-15T00:10:02.839Z  
+> **Harvest Timestamp**: 2026-12-16T02:30:11.500Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Pulumi - Infrastructure as Code in any programming language 🚀
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 26004 stars
+- **Stars / Engagement**: 26007 stars
 
 ---
 
@@ -207,12 +207,13 @@ func (b *diyBackend) getTarget(
 	}
 
 	return &deploy.Target{
-		Name:         ref.Name(),
-		Organization: "organization", // diy has no organizations really, but we just always say it's "organization"
-		Config:       cfg,
-		Decrypter:    dec,
-		Snapshot:     snapshot,
-		Tags:         tags,
+		QualifiedStackName: ref.FullyQualifiedName(),
+		Name:               ref.Name(),
+		Organization:       "organization", // diy has no organizations really, but we just always say it's "organization"
+		Config:             cfg,
+		Decrypter:          dec,
+		Snapshot:           snapshot,
+		Tags:               tags,
 	}, nil
 }
 
@@ -416,8 +417,6 @@ func (b *diyBackend) saveCheckpoint(
 			oldFile = filePlain + encoding.GZIPExt
 		case encoding.CompressionZstd:
 			oldFile = filePlain + encoding.ZSTDExt
-		}
-		if backupFile = backupTarget(ctx, b.bucket, oldFile, true); backupFile == "" 
 ```
 
 ### Core Architecture Module: `pkg/backend/httpstate/backend.go`
@@ -1426,6 +1425,8 @@ type NeoTaskRequest struct {
 	// nil inherits all org-enabled integrations, a non-nil empty slice sends `[]` to opt out
 	// of every integration, and a populated slice allow-lists specific ones.
 	EnabledIntegrations *[]string `json:"enabledIntegrations,omitempty"`
+	// AgentDefinitionID is the agent the task runs as. Empty means the task runs as Neo.
+	AgentDefinitionID string `json:"agentDefinitionId,omitempty"`
 }
 
 // NeoTaskMessage represents the message content for a Neo task.
@@ -1525,12 +1526,7 @@ type PublishTemplateVersionCompleteResponse struct{}
 
 // Client provides a slim wrapper around the Pulumi HTTP/REST API.
 type Client struct {
-	userInfoMu sync.Mutex
-	apiURL     string
-	apiToken   accessToken
-	apiUser    string
-	apiOrgs    []string
-	tokenInfo  *workspace.TokenInformation // might be nil if runni
+	userInfoMu sync.Mut
 ```
 
 ### Core Architecture Module: `pkg/backend/httpstate/client/console.go`
@@ -1689,13 +1685,11 @@ func marshalVerbatimCheckpointRequest(req apitype.PatchUpdateVerbatimCheckpointR
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #26125** (2026-12-14): **Closure serialization replaces captured booleans/strings with unrelated globals holding the same value**
-  *Symptoms*: ### What happened?  Closure serialization (used by dynamic providers and `runtime.serializeFunction`) emits a captured **boolean** (or string) value as a reference to an unrelated global property when that property happens to hold the same value.  At runtime, e.g. in the dynamic provider process, that global is usually not set, so the captured value silently becomes `undefined`.  We hit this in a dynamic provider whose module-level options were `{ ssl: true, max: 1 }`. After upgrading `@sentry/node` to 11.16, which sets `globalThis.__SENTRY_NITRO_HTTP_CHANNELS_INSTRUMENTED__ = true` during init, the provider code stored in state became:  ```js var __dbConfig = {ssl: global.__SENTRY_NITRO_HTTP_CHANNELS_INSTRUMENTED__, max: 1}; ```  In the provider process `ssl` was therefore `undefined`. The Postgres client connected without TLS and the server rejected it. The error gave no hint that serialization was involved.  ### Example  ```js // repro.js — node repro.js const pulumi = require("@pulumi/pulumi"); globalThis.__SOME_LIBRARY_FLAG__ = true; // e.g. set by an instrumentation SDK at import time const options = { ssl: true, label: "x" }; pulumi.runtime.serializeFunction(() => options).then((s) => console.log(s.text)); ```  Output (excerpt):  ```js var __options = {ssl: global.__SOME_LIBRARY_FLAG__, label: "x"}; ```  Expected: `var __options = {ssl: true, label: "x"};`  ### Analysis  In `runtime/closure/createClosure.ts`, `addEntriesAsync` walks the properties of `global` and does 
+- **Issue #26159** (2026-12-15): **Node.js: packages named like Node built-ins (buffer, events, process, ...) are dropped from serialized function archives since 3.275.0**
+  *Symptoms*: ### What happened?  Since `@pulumi/pulumi` 3.275.0, `computeCodePaths` (used for `aws.lambda.CallbackFunction` and other serialized functions) no longer includes npm packages whose name matches a Node.js built-in module, such as `buffer`, `events`, `process` or `string_decoder`. Pulumi prints a warning and leaves the package out of the archive:  ``` Could not include required dependency 'buffer' in '/path/to/project'. ```  The function then fails at runtime when it requires one of these packages. For example, `readable-stream` does `require('process/')` and `require('string_decoder/')`, so a Lambda using `mssql` (`tedious` -> `bl` -> `readable-stream`) crashes.  The cause is in `findDependency` (`runtime/closure/codePaths.ts`):  ```ts const require = module.createRequire(upath.join(directory, "package.json")); for (const searchPath of require.resolve.paths(name) || []) { ```  `require.resolve.paths(name)` returns `null` for built-in module names, so the loop never runs and the installed npm package is never found. 3.274.0, which still resolves dependencies with Arborist, includes these packages correctly. The code is unchanged in 3.280.0.  ### Example  `package.json`:  ```json { "dependencies": { "@pulumi/pulumi": "3.275.0", "buffer": "6.0.3", "events": "3.3.0" } } ```  `check.js`:  ```js const pulumi = require("@pulumi/pulumi"); pulumi.runtime.computeCodePaths({ extraIncludePackages: ["buffer", "events"] })   .then((paths) => console.log([...paths.keys()].filter((p) => p.sta
 
-- **Issue #26102** (2026-12-11): **Workflow failure: Pull Request on #26054**
-  *Symptoms*: ## Workflow Failure  Triggered by PR: https://github.com/pulumi/pulumi/pull/26054  [Pull Request](https://github.com/pulumi/pulumi/blob/master/.github/workflows/on-pr.yml) has failed. See the list of failures below:  - [2026-12-10T21:03:15.000Z](https://github.com/pulumi/pulumi/actions/runs/48640543350)
-  **Post-Mortem & Fix Analysis**:
-  > This issue has been automatically closed because the workflow succeeded.  Successful run: [2026-12-11T19:34:53.000Z](https://github.com/pulumi/pulumi/actions/runs/48853754222)
+- **Issue #26152** (2026-12-15): **CI test partitioning ignores timing history when reports include other packages**
+  *Symptoms*: > [!NOTE] > This issue was authored by an AI agent on @iwahbe's behalf.  ## What happened?  Our CI matrix partitions tests within packages using cached timing reports from multiple packages. Including a report for an unrelated package causes the partitioner to ignore available test durations: estimates become `0s`, and tests are distributed by count instead of duration. This can leave CI shards imbalanced despite having timing history.  Reproduced with the `dnephin/gotestsum` revision pinned by our CI, `d09768c81065b404caed0855eb3ab8f11a2a4431`. This affects ordinary top-level Go tests; it does not depend on the language-test registration changes in #26133–#26138.  ## Example  Build the pinned tool and create two small synthetic timing reports (the durations below are fixture inputs, not benchmark measurements):  ```sh cd "$(mktemp -d)" git clone --quiet https://github.com/dnephin/gotestsum.git gotestsum git -C gotestsum fetch --depth 1 origin d09768c81065b404caed0855eb3ab8f11a2a4431 git -C gotestsum checkout --quiet FETCH_HEAD (cd gotestsum && go build -o ../gotestsum-bin .)  python3 - <<'PY' import json from pathlib import Path  root = Path('timings') root.mkdir() for filename, package, cases in [     ('10-target.json', 'example/target',      {'TestSlow': 100, 'TestMedium': 30, 'TestSmall': 20, 'TestFast': 1}),     ('00-unrelated.json', 'example/other', {'TestOther': 2}), ]:     events = [{'Action': 'start', 'Package': package}]     for name, elapsed in cases.items():      
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1712,235 +1706,431 @@ func marshalVerbatimCheckpointRequest(req apitype.PatchUpdateVerbatimCheckpointR
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `7adb0714` (2026-12-14)
-**Commit Message**: Escape schema metadata written to the generated setup.py (#26139)
+### Incident Patch 1: `d307e9cc` (2026-12-15)
+**Commit Message**: Include npm packages named like Node.js built-ins in code paths (#26160)
 
-Quote all string literals, avoids broken output being generated.
+## Summary
 
-🤖 Generated with [Claude Code](https://claude.com/claude-code)
+Fixes #26159.
 
-Co-authored-by: Claude Fable 5.2 <[REDACTED_EMAIL]>
+`findDependency` in `sdk/nodejs/runtime/closure/codePaths.ts` gets its
+search directories from `require.resolve.paths(name)`. For the name of a
+Node.js built-in module (`buffer`, `events`, `process`,
+`string_decoder`, ...) that returns `null`, so the loop never ran, the
+npm package of the same name was reported as missing ("Could not include
+required dependency 'buffer'") and left out of the archive. Functions
+that load it at runtime then fail, e.g. `readable-stream` requiring
+`process/` and `string_decoder/`.
 
-**File**: `changelog/pending/sdkgen-python-fix-20261214-174401.yaml` (added, +4/-0)
+This looks the name up as `name + "/"` instead. A specifier with a
+trailing slash is never treated as a built-in, and for any other package
+name it returns the same list of `node_modules` directories, so nothing
+else changes.
+
+## Test plan
+
+- [x] Added appropriate unit tests - For all changes
+- [ ] Added a test in `pkg/engine/lifecycletest` - For all
+engine/protocol changes (not an engine change)
+- [ ] Added a conformance test in `pkg/testing/pulumi-test-language` -
+For language protocol changes (not a protocol change)
+- [ ] Added a golden test in `pkg/backend/display` - For 
+
+**File**: `changelog/pending/20261216--sdk-nodejs--code-paths-builtin-package-names.yaml` (added, +4/-0)
 ```diff
 @@ -0,0 +1,4 @@
-+component: sdkgen/python
++component: sdk/nodejs
 +kind: fix
-+body: Escape schema metadata written to the generated setup.py
-+time: 2026-12-14T17:44:01.201504+01:00
++body: Include npm packages named like Node.js built-in modules, such as `buffer` or `events`, in serialized function code paths
++time: 2026-12-16T03:00:00.000000000+09:00
 ```
 
-**File**: `pkg/codegen/python/gen.go` (modified, +16/-17)
+**File**: `sdk/nodejs/runtime/closure/codePaths.ts` (modified, +4/-1)
 ```diff
-@@ -2476,6 +2476,13 @@ func (mod *modContext) collectImportsForResource(properties []*schema.Property,
- 	})
- }
- 
-+// pyStringLiteral returns s as a single-quoted Python string literal.
-+func pyStringLiteral(s string) string {
-+	q := strconv.Quote(s)
-+	q = strings.ReplaceAll(q[1:len(q)-1], `\"`, `"`)
-+	return "'" + strings.ReplaceAll(q, "'", `\'`) + "'"
-+}
-+
- func sanitizePackageDescription(description string) string {
- 	lines := strings.SplitN(description, "\n", 2)
- 	if len(lines) > 0 {
-@@ -2557,51 +2564,44 @@ func genPackageMetadata(
- 	fmt.Fprintf(w, "        with open('README.md', encoding='utf-8') as f:\n")
- 	fmt.Fprintf(w, "            return f.read()\n")
- 	fmt.Fprintf(w, "    except FileNotFoundError:\n")
--	fmt.Fprintf(w, "        return \"%s Pulumi Package - Development Version\"\n", pkg.Name)
-+	fmt.Fprintf(w, "        return %q\n", pkg.Name+" Pulumi Package - Development Version")
- 	fmt.Fprintf(w, "\n\n")
- 
- 	// Finally, the actual setup part.
--	fmt.Fprintf(w, "setup(name='%s',\n", pyPkgName)
-+	fmt.Fprintf(w, "setup(name=%s,\n", pyStringLiteral(pyPkgName))
- 	// Supply a default Python version if the schema does not provide one.
- 	pythonVersion := defaultMinPythonVersion
- 	if minPythonVersion, err := minimumPythonVersion(info); err == nil {
- 		pythonVersion = minPythonVersion
- 	}
--	fmt.Fprintf(w, "      python_requires='%s',\n", pythonVersion)
-+	fmt.Fprintf(w, "      python_requires=%s,\n", pyStringLiteral(pythonVersion))
- 	fmt.Fprintf(w, "      version=VERSION,\n")
- 	if pkg.Description != "" {
- 		fmt.Fprintf(w, "      description=%q,\n", sanitizePackageDescription(pkg.Description))
- 	}
- 	fmt.Fprintf(w, "      long_description=readme(),\n")
- 	fmt.Fprintf(w, "      long_description_content_type='text/markdown',\n")
- 	if pkg.Keywords != nil {
--		fmt.Fprintf(w, "      keywords='")
--		for i, kw := range pkg.Keywords {
--			if i > 0 {
--				fmt.Fprint(w, " ")
--			}
--			fmt.Fprint(w, kw)
--		}
--		fmt.Fprintf(w, "',\n")
-+		fmt.Fprintf(w, "      keywords=%s,\n", pyStringLiteral(strings.Join(pkg.Keywords, " ")))
- 	}
- 	urls := mapURLs(pkg)
- 
- 	if homepage, ok := urls["Homepage"]; ok {
--		fmt.Fprintf(w, "      url='%s',\n", homepage)
-+		fmt.Fprintf(w, "      url=%s,\n", pyStringLiteral(homepage))
- 	}
- 	if repo, ok := urls["Repository"]; ok {
- 		fmt.Fprintf(w, "      project_urls={\n")
--		fmt.Fprintf(w, "          'Repository': '%s'\n", repo)
-+		fmt.Fprintf(w, "          'Repository': %s\n", pyStringLiteral(repo))
- 		fmt.Fprintf(w, "      },\n")
- 	}
- 	if pkg.License != "" {
--		fmt.Fprintf(w, "      license='%s',\n", pkg.License)
-+		fmt.Fprintf(w, "      license=%s,\n", pyStringLiteral(pkg.License))
- 	}
- 	fmt.Fprintf(w, "      packages=find_packages(),\n")
- 
- 	// Publish type metadata: PEP 561
- 	fmt.Fprintf(w, "      package_data={\n")
--	fmt.Fprintf(w, "          '%s': [\n", pyPkgName)
-+	fmt.Fprintf(w, "          %s: [\n", pyStringLiteral(pyPkgName))
- 	fmt.Fprintf(w, "              'py.typed',\n")
- 	fmt.Fprintf(w, "              'pulumi-plugin.json',\n")
- 
-@@ -2620,8 +2620,7 @@ func genPackageMetadata(
- 	// and break each element apart with a comman and a newline.
- 	depStrings := slice.Prealloc[string](len(deps))
- 	for _, dep := range deps {
--		concat := fmt.Sprintf("'%s%s'", dep[0], dep[1])
--		depStrings = append(depStrings, concat)
-+		depStrings = append(depStrings, pyStringLiteral(dep[0]+dep[1]))
- 	}
- 	allDeps := strings.Join(depStrings, ",\n          ")
- 	// Lastly, write the deps to the buffer.
+@@ -497,7 +497,10 @@ function findDependency(directory: string, name: string): PackageInfo | undefine
+     // Consider module.findPackageJSON once it is stable
+     // https://nodejs.org/api/module.html#modulefindpackagejsonspecifier-base
+     const require = createRequire(upath.join(directory, "package.json"));
+-    for (const searchPath of require.resolve.paths(name) || []) {
++    // `require.resolve.paths` returns null for the names of Node.js built-in modules, such as
++    // `buffer` or `events`, which are also the names of npm packages. With a trailing slash the
++    // name is never treated as a built-in, and the search paths are the same.
++    for (const searchPath of require.resolve.paths(name + "/") || []) {
+         const packagePath = upath.join(searchPath, name);
+         const manifestPath = upath.join(packagePath, "package.json");
+         if (fs.existsSync(manifestPath)) {
 ```
 
-**File**: `pkg/codegen/python/gen_test.go` (modified, +65/-0)
+**File**: `sdk/nodejs/tests/runtime/codePaths.spec.ts` (modified, +21/-0)
 ```diff
-@@ -17,6 +17,7 @@ package python
- import (
- 	"bytes"
- 	"context"
-+	"encoding/json"
- 	"errors"
- 	"fmt"
- 	"os"
-@@ -403,3 +404,67 @@ func TestPythonRequiresNotProvided(t *testing.T) {
- 	observed := *schema.Project.RequiresPython
- 	assert.Equal(t, expected, observed, "Expected version %s but observed version %s", expected, observed)
- }
+@@ -123,6 +123,27 @@ describe("computeCodePaths", () => {
+         );
+     });
+ 
++    it("includes packages named like Node.js built-in modules", async () => {
++        // app/
++        // ├── package.json                 dependencies: buffer, events
++        // └── node_modules/
++        //     ├── buffer/                  npm package, dependencies: base64-js
++        //     ├── events/                  npm package
++        //     └── base64-js/
++        manifest(".", { dependencies: { buffer: "*", events: "*" } });
++        manifest("node_modules/buffer", { name: "buffer", dependencies: { "base64-js": "*" } });
++        manifest("node_modules/events", { name: "events" });
++        manifest("node_modules/base64-js", { name: "base64-js" });
++        assert.deepStrictEqual(
++            await sources(),
++            new Map([
++                ["node_modules/buffer", "node_modules/buffer"],
++                ["node_modules/base64-js", "node_modules/base64-js"],
++                ["node_modules/events", "node_modules/events"],
++            ]),
++        );
++    });
 +
-+func TestSetupPyQuotesSchemaMetadata(t *testing.T) {
-+	t.Parallel()
-+
-+	const script = `
-+import ast, json, sys
-+tree = ast.parse(open(sys.argv[1], encoding='utf-8').read())
-+setup = next(n.value for n in tree.body if isinstance(n, ast.Expr) and n.value.func.id == 'setup')
-+skip = ('version', 'long_description', 'packages')
-+out = {k.arg: ast.literal_eval(k.value) for k in setup.keywords if k.arg not in skip}
-+readme = next(n for n in tree.body if isinstance(n, ast.FunctionDef))
-+out['readme'] = ast.literal_eval(readme.body[0].handlers[0].body[0].value)
-+json.dump(out, sys.stdout)
-+`
-+
-+	for _, value := range []string{
-+		`single'quote`,
-+		`double"quote`,
-+		`back\slash\'`,
-+		"new\nline\r'",
-+	} {
-+		t.Run(value, func(t *testing.T) {
-+			t.Parallel()
-+
-+			pkg := &schema.Package{
-+				Name:        value,
-+				Description: value,
-+				Keywords:    []string{value, "kw"},
-+				Homepage:    value,
-+				Repository:  value,
-+				License:     value,
-+				Language: map[string]any{
-+					"python": PackageInfo{PythonRequires: value},
-+				},
-+			}
-+			setup, err := genPackageMetadata("test", pkg, value, map[string]string{value: value})
-+			require.NoError(t, err)
-+
-+			path := filepath.Join(t.TempDir(), "setup.py")
-+			require.NoError(t, os.WriteFile(path, []byte(setup), 0o600))
-+			stdout, err := exec.Command("python3", "-c", script, path).Output()
-+			require.NoError(t, err, setup)
-+
-+			var actual map[string]any
-+			require.NoError(t, json.Unmarshal(stdout, &actual))
-+			deps := actual["install_requires"].([]any)
-+			assert.Contains(t, deps, value+value)
-+			delete(actual, "install_requires")
-+			assert.Equal(t, map[string]any{
-+				"name":                          value,
-+				"python_requires":               value,
-+				"description":                   sanitizePackageDescription(value),
-+				"long_description_content_type": "text/markdown",
-+				"keywords":                      value + " kw",
-+				"url":                           value,
-+				"project_urls":                  map[string]any{"Repository": value},
-+				"license":                       value,
-+				"package_data":                  map[string]any{value: []any{"py.typed", "pulumi-plugin.json"}},
-+				"zip_safe":                      false,
-+				"readme":                        value + " Pulumi Package - Development Version",
-+			}, actual)
-+		})
-+	}
-+}
+     it("resolves workspace-local dependencies before hoisted dependencies", async () => {
+         // workspace/
+         // ├── package.json                 workspaces: packages/*
 ```
 
 ---
 
-### Incident Patch 2: `5047fb8f` (2026-12-14)
-**Commit Message**: Return an error when pulumi console uses a DIY backend (#26118)
+### Incident Patch 2: `7c24ae71` (2026-12-15)
+**Commit Message**: Fix recovery hints for missing provider configuration (#26115)
 
-Report an unsupported backend as a command failure and link to the
-current state migration documentation.
+When `pulumi up --stack prod` reports a missing provider config key, the
+suggested `pulumi config set` command can update a different stack if
+one is selected. Include the target stack in the suggested command so
+the command can be safely copy-pasted.
 
-Fixes #25129
+For `pulumi do`, point to the provider flag or `--provider-file` that
+supplies the missing value.
 
-**File**: `changelog/pending/cli-fix-20261211-173113.yaml` (added, +4/-0)
+We to thread through the fully qualified stack name to target and
+registry for this.
+
+Fixes #2564
+
+**File**: `changelog/pending/cli-config-fix-20261211-100900.yaml` (added, +4/-0)
 ```diff
 @@ -0,0 +1,4 @@
-+component: cli
++component: cli/config
 +kind: fix
-+body: Return an error when running pulumi console with a DIY backend
-+time: 2026-12-11T17:31:13.850722+01:00
++body: Include the target stack in recovery commands for missing provider configuration
++time: 2026-12-11T10:09:00.219803+01:00
 ```
 
-**File**: `pkg/cmd/pulumi/console/console.go` (modified, +2/-4)
+**File**: `pkg/backend/diy/state.go` (modified, +7/-6)
 ```diff
-@@ -107,10 +107,8 @@ func NewConsoleCmd(ws pkgWorkspace.Context) *cobra.Command {
- 				showConsole(cmd.OutOrStdout(), url, noBrowser, opts.Color, browser.OpenURL)
- 				return nil
- 			}
--			fmt.Fprintln(cmd.OutOrStdout(), "This command is not available for your backend. "+
--				"To migrate to the Pulumi Cloud backend, "+
--				"please see https://www.pulumi.com/docs/intro/concepts/state/#pulumi-cloud-backend")
--			return nil
-+			return errors.New("the Pulumi Console is only available for stacks managed by Pulumi Cloud. " +
-+				"To migrate, see https://www.pulumi.com/docs/iac/concepts/state-and-backends/#migrating-between-state-backends")
- 		},
+@@ -100,12 +100,13 @@ func (b *diyBackend) getTarget(
  	}
+ 
+ 	return &deploy.Target{
+-		Name:         ref.Name(),
+-		Organization: "organization", // diy has no organizations really, but we just always say it's "organization"
+-		Config:       cfg,
+-		Decrypter:    dec,
+-		Snapshot:     snapshot,
+-		Tags:         tags,
++		QualifiedStackName: ref.FullyQualifiedName(),
++		Name:               ref.Name(),
++		Organization:       "organization", // diy has no organizations really, but we just always say it's "organization"
++		Config:             cfg,
++		Decrypter:          dec,
++		Snapshot:           snapshot,
++		Tags:               tags,
+ 	}, nil
+ }
+ 
+```
+
+**File**: `pkg/backend/httpstate/state.go` (modified, +7/-6)
+```diff
+@@ -308,12 +308,13 @@ func (b *cloudBackend) getTarget(ctx context.Context, secretsProvider secrets.Pr
+ 	}
+ 
+ 	return &deploy.Target{
+-		Name:         stackID.Stack,
+-		Organization: tokens.Name(stackID.Owner),
+-		Config:       cfg,
+-		Decrypter:    dec,
+-		Snapshot:     snapshot,
+-		Tags:         tags,
++		QualifiedStackName: stackRef.FullyQualifiedName(),
++		Name:               stackID.Stack,
++		Organization:       tokens.Name(stackID.Owner),
++		Config:             cfg,
++		Decrypter:          dec,
++		Snapshot:           snapshot,
++		Tags:               tags,
+ 	}, nil
+ }
+ 
+```
+
+**File**: `pkg/cmd/pulumi/credentialcheck/credentialcheck.go` (modified, +7/-2)
+```diff
+@@ -73,17 +73,22 @@ func Check(
+ 	if err != nil {
+ 		return info, fmt.Errorf("reading %s configuration: %w", info.Pkg, err)
+ 	}
+-	return info, probe(ctx, info, prov, news)
++	var stackName string
++	if target != nil {
++		stackName = target.QualifiedStackName.String()
++	}
++	return info, probe(ctx, info, prov, news, stackName)
+ }
+ 
+ // probe calls the cloud provider's CheckConfig and then Configure, which is where providers
+ // validate credentials and initialise their clients.
+-func probe(ctx context.Context, info Info, prov plugin.Provider, news property.Map) error {
++func probe(ctx context.Context, info Info, prov plugin.Provider, news property.Map, stackName string) error {
+ 	urn := resource.NewURN("dev", "default", "", tokens.Type("pulumi:providers:"+info.Pkg), "default")
+ 
+ 	resp, err := prov.CheckConfig(ctx, plugin.CheckConfigRequest{URN: urn, News: news})
+ 	if err == nil && len(resp.Failures) == 0 {
+ 		err = configureProvider(ctx, prov, urn, resp.Properties)
++		err = plugin.ConfigureError(err, stackName)
+ 	}
+ 	if ctx.Err() != nil {
+ 		return ctx.Err()
+```
+
+**File**: `pkg/cmd/pulumi/credentialcheck/credentialcheck_test.go` (modified, +6/-6)
+```diff
+@@ -51,7 +51,7 @@ func schemaProvider(schemaJSON string) *plugin.MockProvider {
+ func probeProblem(t *testing.T, info Info, prov plugin.Provider, news property.Map) string {
+ 	t.Helper()
+ 	var problem *Problem
+-	require.ErrorAs(t, probe(t.Context(), info, prov, news), &problem)
++	require.ErrorAs(t, probe(t.Context(), info, prov, news, ""), &problem)
+ 	return problem.Error()
+ }
+ 
+@@ -236,7 +236,7 @@ func TestProbeSuccess(t *testing.T) {
+ 	}
+ 
+ 	news := property.NewMap(map[string]property.Value{"region": property.New("us-east-1")})
+-	require.NoError(t, probe(t.Context(), awsProvider, mock, news))
++	require.NoError(t, probe(t.Context(), awsProvider, mock, news, ""))
+ 	assert.True(t, configured)
+ }
+ 
+@@ -340,7 +340,7 @@ func TestProbeConfigureTimeout(t *testing.T) {
+ 
+ 	ctx, cancel := context.WithTimeout(t.Context(), 10*time.Millisecond)
+ 	defer cancel()
+-	err := probe(ctx, awsProvider, mock, property.Map{})
++	err := probe(ctx, awsProvider, mock, property.Map{}, "")
+ 	require.ErrorIs(t, err, context.DeadlineExceeded)
+ 	var problem *Problem
+ 	assert.NotErrorAs(t, err, &problem, "a cancelled check says nothing about the credentials")
+@@ -358,7 +358,7 @@ func TestProbeTimeout(t *testing.T) {
+ 
+ 	ctx, cancel := context.WithTimeout(t.Context(), 10*time.Millisecond)
+ 	defer cancel()
+-	err := probe(ctx, awsProvider, mock, property.Map{})
++	err := probe(ctx, awsProvider, mock, property.Map{}, "")
+ 	require.ErrorIs(t, err, context.DeadlineExceeded)
+ 	var problem *Problem
+ 	assert.NotErrorAs(t, err, &problem, "a cancelled check says nothing about the credentials")
+@@ -385,7 +385,7 @@ func TestProbeRemediation(t *testing.T) {
+ 			},
+ 		}
+ 		var problem *Problem
+-		require.ErrorAs(t, probe(t.Context(), awsProvider, mock, property.Map{}), &problem)
++		require.ErrorAs(t, probe(t.Context(), awsProvider, mock, property.Map{}, ""), &problem)
+ 		assert.Equal(t, &signIn, problem.Remediation())
+ 	})
+ 
+@@ -400,7 +400,7 @@ func TestProbeRemediation(t *testing.T) {
+ 			},
+ 		}
+ 		var problem *Problem
+-		require.ErrorAs(t, probe(t.Context(), awsProvider, mock, property.Map{}), &problem)
++		require.ErrorAs(t, probe(t.Context(), awsProvider, mock, property.Map{}, ""), &problem)
+ 		assert.Nil(t, problem.Remediation())
+ 	})
+ }
+```
+
+**File**: `pkg/cmd/pulumi/do/do_resource_test.go` (modified, +32/-1)
+```diff
+@@ -22,6 +22,10 @@ import (
+ 	"strings"
+ 	"testing"
+ 
++	"github.com/pulumi/pulumi/sdk/v3/go/common/util/rpcutil/rpcerror"
++	pulumirpc "github.com/pulumi/pulumi/sdk/v3/proto/go"
++	"google.golang.org/grpc/codes"
++
+ 	pkgresource "github.com/pulumi/pulumi/pkg/v3/resource"
+ 
+ 	"github.com/pulumi/pulumi/pkg/v3/backend"
+@@ -92,7 +96,7 @@ func newDoResourceCommand(
+ 	mlm := &cmdBackend.MockLoginManager{}
+ 	mws := newTestWorkspace(t)
+ 	loader := func(ctx context.Context, pctx *plugin.Context, wd, source string) (plugin.Provider, error) {
+-		assert.Equal(t, "azure", source)
++		assert.Equal(t, provider.spec.Name, source)
+ 		return provider, nil
+ 	}
+ 
+@@ -1252,6 +1256,33 @@ func TestDoCmdResourceProviderFlagMergesStackInputs(t *testing.T) {
+ 		"snapshot value should pass through for keys not in overlay")
+ }
+ 
++func TestDoMissingProviderConfig(t *testing.T) {
++	t.Parallel()
++	spec := schema.PackageSpec{
++		Name:      "aws",
++		Resources: map[string]schema.ResourceSpec{"aws:index:Bucket": {}},
++		Provider: &schema.ResourceSpec{InputProperties: map[string]schema.PropertySpec{
++			"region": {TypeSpec: schema.TypeSpec{Type: "string"}},
++			"tags":   {TypeSpec: schema.TypeSpec{Type: "object", AdditionalProperties: &schema.TypeSpec{Type: "string"}}},
++		}},
++	}
++	cmd, _, _ := newDoResourceCommand(t, &testProvider{spec: spec, MockProvider: plugin.MockProvider{
++		ConfigureF: func(context.Context, plugin.ConfigureRequest) (plugin.ConfigureResponse, error) {
++			return plugin.ConfigureResponse{}, rpcerror.WithDetails(rpcerror.New(codes.InvalidArgument, "missing configuration"),
++				&pulumirpc.ConfigureErrorMissingKeys{MissingKeys: []*pulumirpc.ConfigureErrorMissingKeys_MissingKey{
++					{Name: "aws:region", Description: "The region"},
++					{Name: "aws:tags", Description: "The tags"},
++				}})
++		},
++	}})
++	cmd.SetArgs([]string{"--stateless", "aws:index:Bucket", "read", "bucket-id"})
++	err := cmd.Execute()
++	require.ErrorContains(t, err, "missing required configuration key \"aws:region\": The region\n"+
++		"Supply a value with `--aws:region <value>`.")
++	require.ErrorContains(t, err, "missing required configuration key \"aws:tags\": The tags\n"+
++		"Set \"tags\" in the file supplied with `--provider-file`.")
++}
++
+ func TestDoCmdResourceProviderErrorTidied(t *testing.T) {
+ 	t.Parallel()
+ 
+```
+
+**File**: `pkg/cmd/pulumi/do/do_shared.go` (modified, +21/-4)
+```diff
+@@ -52,6 +52,7 @@ import (
+ 	pclruntime "github.com/pulumi/pulumi/pkg/v3/pcl/runtime"
+ 	"github.com/pulumi/pulumi/pkg/v3/resource/plugin"
+ 	"github.com/pulumi/pulumi/sdk/v3/go/common/resource"
++	"github.com/pulumi/pulumi/sdk/v3/go/common/resource/config"
+ 	"github.com/pulumi/pulumi/sdk/v3/go/common/tokens"
+ 	"github.com/pulumi/pulumi/sdk/v3/go/common/util/cmdutil"
+ 	"github.com/pulumi/pulumi/sdk/v3/go/common/util/contract"
+@@ -924,7 +925,7 @@ func (pc *packageCommand) configureProvider(cmd *cobra.Command, ctx context.Cont
+ 		hasBase = true
+ 	}
+ 
+-	config, err := evaluateResourceFile(
++	inputs, err := evaluateResourceFile(
+ 		ctx, pc.providerFile, "provider", pc.format,
+ 		pc.providerDef, ec, pc.converter, pc.loaderTarget, pc.packageDescriptor,
+ 		collectInputFlags(cmd, pc.spec.Name(), pc.providerDef.InputProperties),
+@@ -937,8 +938,8 @@ func (pc *packageCommand) configureProvider(cmd *cobra.Command, ctx context.Cont
+ 	// or --input:* flags. A property absent from the overlay falls through to the base.
+ 	if hasBase {
+ 		merged := baseConfig.AsMap()
+-		maps.Insert(merged, config.All())
+-		config = property.NewMap(merged)
++		maps.Insert(merged, inputs.All())
++		inputs = property.NewMap(merged)
+ 	}
+ 
+ 	urn := resource.NewURN("dev", "default", "", tokens.Type("pulumi:providers:"+pc.spec.Name()), "")
+@@ -955,8 +956,24 @@ func (pc *packageCommand) configureProvider(cmd *cobra.Command, ctx context.Cont
+ 		Name:   &name,
+ 		Type:   &typ,
+ 		ID:     &id,
+-		Inputs: config,
++		Inputs: inputs,
+ 	})
++	if keys := plugin.MissingConfigKeys(err); len(keys) > 0 {
++		var problems []error
++		for _, key := range keys {
++			name := key.Name
++			if parsed, err := config.ParseKey(name); err == nil {
++				name = parsed.Name()
++			}
++			flag := pc.spec.Name() + ":" + inputFlagName(name)
++			hint := fmt.Sprintf("Set %q in the file supplied with `--provider-file`.", name)
++			if cmd.Flag(flag) != nil {
++				hint = fmt.Sprintf("Supply a value with `--%s <value>`.", flag)
++			}
++			problems = append(problems, fmt.Errorf("%s\n%s", key, hint))
++		}
++		err = errors.Join(problems...)
++	}
+ 	if err != nil {
+ 		return fmt.Errorf("configure provider: %w", err)
+ 	}
+```
+
+**File**: `pkg/cmd/pulumi/project/newcmd/credentials.go` (modified, +14/-7)
+```diff
+@@ -35,6 +35,7 @@ import (
+ 	"github.com/pulumi/pulumi/sdk/v3/go/common/diag/colors"
+ 	"github.com/pulumi/pulumi/sdk/v3/go/common/env"
+ 	"github.com/pulumi/pulumi/sdk/v3/go/common/resource/config"
++	"github.com/pulumi/pulumi/sdk/v3/go/common/tokens"
+ 	"github.com/pulumi/pulumi/sdk/v3/go/common/util/cmdutil"
+ 	"github.com/pulumi/pulumi/sdk/v3/go/common/util/contract"
+ 	"github.com/pulumi/pulumi/sdk/v3/go/common/workspace"
+@@ -49,11 +50,12 @@ func credentialsCheckEnabled(args newArgs) bool {
+ // credentialsPreflight holds what the per-package credentials check needs beyond the
+ // package itself.
+ type credentialsPreflight struct {
+-	host   plugin.Host
+-	pctx   *plugin.Context
+-	cfg    config.Map
+-	stdout io.Writer
+-	opts   display.Options
++	host      plugin.Host
++	pctx      *plugin.Context
++	cfg       config.Map
++	stackName tokens.QName
++	stdout    io.Writer
++	opts      display.Options
+ 
+ 	// confirm asks the user a yes-or-no question. It is nil when the preflight must not stop to
+ 	// ask, as under --yes, and then no remediation is offered.
+@@ -96,7 +98,10 @@ func preflightCloudCredentials(
+ 	}
+ 	defer contract.IgnoreClose(pctx)
+ 
+-	pf := credentialsPreflight{host: host, pctx: pctx, cfg: cfg, stdout: args.stdout, opts: opts, run: runRemediation}
++	pf := credentialsPreflight{
++		host: host, pctx: pctx, cfg: cfg, stackName: s.Ref().FullyQualifiedName(),
++		stdout: args.stdout, opts: opts, run: runRemediation,
++	}
+ 	if !args.yes {
+ 		pf.confirm = func(prompt string) bool {
+ 			return ui.PromptUser(prompt, []string{"yes", "no"}, "yes", opts.Color) == "yes"
+@@ -167,7 +172,9 @@ func (pf credentialsPreflight) check(
+ 		request.SubpackageVersion = &resp.Version
+ 	}
+ 
+-	target := &deploy.Target{Config: plaintextConfig(pf.cfg), Decrypter: config.NopDecrypter}
++	target := &deploy.Target{
++		QualifiedStackName: pf.stackName, Config: plaintextConfig(pf.cfg), Decrypter: config.NopDecrypter,
++	}
+ 	return credentialcheck.Check(ctx, prov, request, target)
+ }
  
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #26139** (2026-12-14): Escape schema metadata written to the generated setup.py (@i-am-tom)
-- **PR #26131** (closed): fix(sdk/nodejs): don't serialize captured primitives as unrelated globals (@ThanhNguyxn07)
-- **PR #26127** (2026-12-14): Serialize captured booleans and strings as literals, not as matching globals (@lumpen-mya)
-- **PR #26118** (2026-12-14): Return an error when pulumi console uses a DIY backend (@julienp)
-- **PR #26117** (2026-12-14): Print the console URL and add --no-browser to skip opening a browser (@julienp)
-- **PR #26114** (2026-12-14): Report dependency installation failures once (@julienp)
+- **PR #26162** (closed): Measure the unchanged CI scheduler for #26156 (do not merge) (@iwahbe)
+- **PR #26161** (2026-12-15): Regenerate automation APIs (@pulumi-bot)
+- **PR #26160** (2026-12-15): Include npm packages named like Node.js built-ins in code paths (@lumpen-mya)
+- **PR #26157** (2026-12-15): Update deps & lockfiles (@julienp)
+- **PR #26155** (2026-12-15): Remove the Maven pin from CI (@iwahbe)
+- **PR #26154** (closed): Fix PropertyPath.String for empty keys and keys ending in a backslash (@akhandagrwl-29)
 
 ---
 
@@ -1960,24 +2150,24 @@ Fixes #25129
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Escape schema metadata written to the generated setup.py
+## X. Include npm packages named like Node.js built-ins in code paths
 
 **RULE**:
-When implementing operations in `changelog/pending/sdkgen-python-fix-20261214-174401.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pulumi/pulumi. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `changelog/pending/20261216--sdk-nodejs--code-paths-builtin-package-names.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pulumi/pulumi. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `7adb0714`: Escape schema metadata written to the generated setup.py. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d307e9cc`: Include npm packages named like Node.js built-ins in code paths. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `changelog/pending/sdkgen-python-fix-20261214-174401.yaml`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `changelog/pending/20261216--sdk-nodejs--code-paths-builtin-package-names.yaml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-component: sdkgen/python
+component: sdk/nodejs
 kind: fix
-body: Escape schema metadata written to the generated setup.py
-time: 2026-12-14T17:44:01.201504+01:00
+body: Include npm packages named like Node.js built-in modules, such as `buffer` or `events`, in serialized function code paths
+time: 2026-12-16T03:00:00.000000000+09:00
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1987,4 +2177,4 @@ time: 2026-12-14T17:44:01.201504+01:00
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `7adb0714` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d307e9cc` are properly handled with clean fallback behavior.

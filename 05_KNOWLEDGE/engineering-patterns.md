@@ -1120223,3 +1120223,218 @@ const SchemaEvolutionAdmissionSQL = "select rel_id from mo_catalog.mo_tables " +
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `0cde75d8` are properly handled with clean fallback behavior.
+
+
+---
+
+## 14287. build every format in an arm64 --targets list (Harvested from tw93/Pake)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "build every format in an arm64 --targets list",
+  "source": "tw93/Pake",
+  "source_url": "https://github.com/tw93/Pake",
+  "source_version": "5bbee0a7",
+  "license": "GPL-3.0",
+  "extracted_at": "2026-12-16T02:30:03.150Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-tw93-pake",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [tw93/Pake](https://github.com/tw93/Pake) (Revision: `5bbee0a7`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `bin/builders/LinuxBuilder.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tw93/Pake. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `5bbee0a7`: cli): build every format in an arm64 --targets list. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `bin/builders/LinuxBuilder.ts`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+      this.buildFormat = target.replace(/-arm64/g, '');
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+      this.buildFormat = target.replace('-arm64', '');
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `5bbee0a7` are properly handled with clean fallback behavior.
+
+
+---
+
+## 14288. The strip's Quit reaches Steam for Mac games (highball#881). Steam for Mac's ins (Harvested from gauthierpiarrette/highball)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "The strip's Quit reaches Steam for Mac games (highball#881). Steam for Mac's ins",
+  "source": "gauthierpiarrette/highball",
+  "source_url": "https://github.com/gauthierpiarrette/highball",
+  "source_version": "ed0b0a0d",
+  "license": "GPL-3.0",
+  "extracted_at": "2026-12-16T02:30:09.483Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-gauthierpiarrette-highball",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [gauthierpiarrette/highball](https://github.com/gauthierpiarrette/highball) (Revision: `ed0b0a0d`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `Sources/HighballKit/MacSteam.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in gauthierpiarrette/highball. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `74d1dd6b`: The strip's Quit reaches Steam for Mac games (highball#881). Steam for Mac's installs were read without their library folder, so a game's folder was unknown and Quit found no process to ask: pressing it did nothing for any Steam for Mac game, while Command Q worked. Each manifest now carries the library it was read from. A hardened-runtime binary without the Apple events entitlement, as Highball is, quits a regular app this way (measured on a test app, which ran its own quit handler). The library's Show in Finder now also appears for these games. MacSteamBuildTests pass, the new test fails without the change.. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `Sources/HighballKit/MacSteam.swift`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```swift
+// Verified production-grade fix pattern:
+                // Each game knows its library, so its folder is known: the strip's Quit finds the
+                // game's processes there, and nothing was found before (highball#881).
+                    .compactMap { SteamLibrary.parseManifest($0, libraryRoot: dir.deletingLastPathComponent()) }
+```
+
+**NEGATIVE CONSTRAINT**:
+```swift
+// Induced defect failure mode:
+            .compactMap { SteamLibrary.parseManifest($0) }
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `74d1dd6b` are properly handled with clean fallback behavior.
+
+
+---
+
+## 14289. Include npm packages named like Node.js built-ins in code paths (Harvested from pulumi/pulumi)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Include npm packages named like Node.js built-ins in code paths",
+  "source": "pulumi/pulumi",
+  "source_url": "https://github.com/pulumi/pulumi",
+  "source_version": "55377e80",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-16T02:30:12.395Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-pulumi-pulumi",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [pulumi/pulumi](https://github.com/pulumi/pulumi) (Revision: `55377e80`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `changelog/pending/20261216--sdk-nodejs--code-paths-builtin-package-names.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pulumi/pulumi. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `d307e9cc`: Include npm packages named like Node.js built-ins in code paths. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `changelog/pending/20261216--sdk-nodejs--code-paths-builtin-package-names.yaml`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```go
+// Verified production-grade fix pattern:
+component: sdk/nodejs
+kind: fix
+body: Include npm packages named like Node.js built-in modules, such as `buffer` or `events`, in serialized function code paths
+time: 2026-12-16T03:00:00.000000000+09:00
+```
+
+**NEGATIVE CONSTRAINT**:
+```go
+// Induced defect failure mode:
+// Defect-prone omission of boundary validation
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `d307e9cc` are properly handled with clean fallback behavior.

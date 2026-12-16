@@ -1703,10 +1703,10 @@
     "repository": "tw93/Pake",
     "platform": "github",
     "sourceUrl": "https://github.com/tw93/Pake",
-    "sourceVersion": "c7138268",
+    "sourceVersion": "5bbee0a7",
     "license": "GPL-3.0",
-    "contentHash": "83597c9b0207563267cf15097c520300f3a5b9de5dd1fe4f09d392463e948059",
-    "lastHarvestedAt": "2026-12-12T17:34:35.900Z",
+    "contentHash": "97f028dbe7d3363f7f471782bbae073fdda2dab2ce864c6bd0cb702e1953e6ad",
+    "lastHarvestedAt": "2026-12-16T02:30:04.018Z",
     "learningId": "learn-github-tw93-pake"
   },
   "hf-datalab-to-indra-ocr": {
@@ -4713,10 +4713,10 @@
     "repository": "pulumi/pulumi",
     "platform": "github",
     "sourceUrl": "https://github.com/pulumi/pulumi",
-    "sourceVersion": "7adb0714",
+    "sourceVersion": "55377e80",
     "license": "Apache-2.0",
-    "contentHash": "3fb06f0b8c8f75327d92930bdec09c886e09a747484896b0e1620f28d96d3c64",
-    "lastHarvestedAt": "2026-12-15T00:10:04.578Z",
+    "contentHash": "e4f981c71b8f6c0a603c4db63434b8f7c7225fd7fe7269e2f2355ebb5800e872",
+    "lastHarvestedAt": "2026-12-16T02:30:13.318Z",
     "learningId": "learn-github-pulumi-pulumi"
   },
   "sqlpage-sqlpage": {
@@ -10563,10 +10563,10 @@
     "repository": "gauthierpiarrette/highball",
     "platform": "github",
     "sourceUrl": "https://github.com/gauthierpiarrette/highball",
-    "sourceVersion": "2dc1b6f4",
+    "sourceVersion": "ed0b0a0d",
     "license": "GPL-3.0",
-    "contentHash": "9d2dc7a4a405db261a3b3e75025104a0b203e39c394e0d75f442578fe607696c",
-    "lastHarvestedAt": "2026-12-09T03:58:36.052Z",
+    "contentHash": "f1c9a9d08abffc38fcdb5d36fcf17779d2e9dda74a8ee89bd963b808c002a5b8",
+    "lastHarvestedAt": "2026-12-16T02:30:10.404Z",
     "learningId": "learn-github-gauthierpiarrette-highball"
   },
   "hf-minimaxai-minimax-m3.1-flash": {

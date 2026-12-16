@@ -19308,3 +19308,7 @@ Every entry in this ledger must capture:
 | `learn-github-aquasecurity-trivy` | `https://github.com/aquasecurity/trivy` | `70629ab3` | Multi-dimensional audit evidence | 2026-12-16T02:17:58.795Z |
 | `learn-github-mitmproxy-mitmproxy` | `https://github.com/mitmproxy/mitmproxy` | `b2d225a7` | Multi-dimensional audit evidence | 2026-12-16T02:18:01.243Z |
 | `learn-github-matrixorigin-matrixone` | `https://github.com/matrixorigin/matrixone` | `4d320227` | Multi-dimensional audit evidence | 2026-12-16T02:18:06.517Z |
+| `learn-github-tw93-pake` | `https://github.com/tw93/Pake` | `5bbee0a7` | Multi-dimensional audit evidence | 2026-12-16T02:30:04.018Z |
+| `learn-github-gauthierpiarrette-highball` | `https://github.com/gauthierpiarrette/highball` | `ed0b0a0d` | Multi-dimensional audit evidence | 2026-12-16T02:30:10.404Z |
+| `learn-github-pulumi-pulumi` | `https://github.com/pulumi/pulumi` | `55377e80` | Multi-dimensional audit evidence | 2026-12-16T02:30:13.318Z |
+| `learn-dom-h-39c427b7` | `project://pulumi-pulumi` | `55377e80` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/pulumi-pulumi-learnings.md` | 2026-12-16T02:30:56.596Z |

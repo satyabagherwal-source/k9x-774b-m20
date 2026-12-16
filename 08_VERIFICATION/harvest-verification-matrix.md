@@ -19275,3 +19275,7 @@
 | `CYCLE-20261216-3IMD` | `2026-12-16T02:17:58.789Z` | `aquasecurity/trivy` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14285` | Yes (`1edaaf1d...`) |
 | `CYCLE-20261216-3KIC` | `2026-12-16T02:18:01.236Z` | `mitmproxy/mitmproxy` | Commit diff / Patch analysis | `VERIFIED` | `Rule 4495` | Yes (`94e2f778...`) |
 | `CYCLE-20261216-3OKW` | `2026-12-16T02:18:06.512Z` | `matrixorigin/matrixone` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14286` | Yes (`181d4226...`) |
+| `CYCLE-20261216-J27H` | `2026-12-16T02:30:04.013Z` | `tw93/Pake` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14287` | Yes (`97f028db...`) |
+| `CYCLE-20261216-J74U` | `2026-12-16T02:30:10.398Z` | `gauthierpiarrette/highball` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14288` | Yes (`f1c9a9d0...`) |
+| `CYCLE-20261216-J9DS` | `2026-12-16T02:30:13.312Z` | `pulumi/pulumi` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14289` | Yes (`e4f981c7...`) |
+| `CYCLE-2026-12-16-PROJ-EVOLVE` | `2026-12-16T02:30:56.596Z` | `pulumi-pulumi` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-39C427B7` [Domain H] | Yes (`5419afc5...`) |

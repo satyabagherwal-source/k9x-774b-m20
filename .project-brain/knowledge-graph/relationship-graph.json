@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-16T01:41:24.546Z",
+  "updated_at": "2026-12-16T02:30:56.591Z",
   "statistics": {
-    "total_nodes": 1008,
+    "total_nodes": 1009,
     "total_edges": 358,
     "domain_distribution": {
       "D": 510,
       "M": 1,
-      "H": 253,
+      "H": 254,
       "J": 31,
       "K": 87,
       "L": 25,
@@ -22462,6 +22462,28 @@
       ],
       "created_at": "2026-12-16T01:41:24.545Z",
       "updated_at": "2026-12-16T01:41:24.545Z"
+    },
+    "DOM-H-39C427B7": {
+      "id": "DOM-H-39C427B7",
+      "domain": "H",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Include npm packages named like Node.js built-ins in code paths",
+      "summary": "Prevents defects observed in production commit `d307e9cc`: Include npm packages named like Node.js built-ins in code paths. Unvalidated exec -> When implementing operations in `changelog/pending/20261216--sdk-nodejs--code-paths-builtin-package-names.yaml`, engineers MUST enforce rigo",
+      "confidence": 0.75,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://pulumi-pulumi/pulumi-pulumi-learnings.md",
+        "source_version": "55377e80",
+        "observed_at": "2026-12-16T02:30:11.507Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (pulumi-pulumi)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "H",
+        "Technical Construction Intelligence"
+      ],
+      "created_at": "2026-12-16T02:30:56.591Z",
+      "updated_at": "2026-12-16T02:30:56.591Z"
     }
   },
   "edges": [

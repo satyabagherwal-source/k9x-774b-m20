@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-09T03:58:55.441Z",
+  "timestamp": "2026-12-16T02:30:20.961Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-gauthierpiarrette-highball-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [gauthierpiarrette-highball-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-09T03:58:55.441Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-16T02:30:20.961Z`  
 > **Learning ID**: `LEARN-EVO-gauthierpiarrette-highball-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/gauthierpiarrette-highball-learnings.md`  
 > **Source**: github ([https://github.com/gauthierpiarrette/highball](https://github.com/gauthierpiarrette/highball))  
-> **Source Version**: `2dc1b6f4`  
+> **Source Version**: `ed0b0a0d`  
 > **License**: GPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-09T03:58:34.080Z  
+> **Timestamp**: 2026-12-16T02:30:08.578Z  
 > **Learning ID**: `learn-github-gauthierpiarrette-highball`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/gauthierpiarrette-highball-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/gauthierpiarrette/highball](https://github.com/gauthierpiarrette/highball))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T03:58:34.073Z  
+> **Harvest Timestamp**: 2026-12-16T02:30:08.573Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Run Windows games on Apple Silicon — free, open source, with an open compatibility database that tells you what actually works.
 - **Primary Language / Ecosystem**: Swift
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 2451 stars
+- **Stars / Engagement**: 2482 stars
 
 ---
 
@@ -61,6 +61,69 @@ PROVENANCE_END -->
 ### D1: Architecture & Structural Boundaries
 - Entry configurations inspected via direct stream: README.md.
 - Evaluated system abstractions and modular contracts.
+
+### Core Architecture Module: `Scripts/validate-engine-manifests.py`
+```
+#!/usr/bin/env python3
+"""Validate shipped manifests against the repository-owned v0 JSON Schema.
+
+Run with jsonschema==4.25.1 installed. Optional arguments select other manifests.
+No remote schemas or engine archives are fetched.
+"""
+
+from copy import deepcopy
+import json
+from pathlib import Path
+import sys
+
+from jsonschema import Draft202012Validator
+
+
+def main():
+    root = Path(__file__).resolve().parent.parent
+    schema = json.loads((root / "schemas/engine-manifest-v0.schema.json").read_text())
+    Draft202012Validator.check_schema(schema)
+    validator = Draft202012Validator(schema, format_checker=Draft202012Validator.FORMAT_CHECKER)
+    fixture = json.loads((root / "Tests/Fixtures/engine-manifest-validation.json").read_text())
+    failed = False
+    for case in fixture["cases"]:
+        document = deepcopy(fixture["base"])
+        for change in case["changes"]:
+            target = document
+            for key in change["path"][:-1]:
+                target = target[key]
+            key = change["path"][-1]
+            if change.get("remove"):
+                target.pop(key)
+            else:
+                target[key] = change["value"]
+        if validator.is_valid(document) != case["valid"]:
+            print(f"Schema contract regression: {case['name']}", file=sys.stderr)
+            failed = True
+    files = [Path(arg) for arg in sys.argv[1:]] if sys.argv[1:] else [
+        root / "spike/engine-manifest.json", *sorted((root / "spike/engines").glob("*.json"))
+    ]
+    for file in files:
+        try:
+            manifest = json.loads(file.read_text())
+        except (OSError, ValueError) as error:
+            print(f"{file}: {error}", file=sys.stderr)
+            failed = True
+            continue
+        for error in sorted(validator.iter_errors(manifest), key=lambda e: str(list(e.absolute_path))):
+            location = ".".join(map(str, error.absolute_path)) or "<root>"
+            print(f"{file}: {location}: {error.message}", file=sys.stderr)
+            failed = True
+    if failed:
+        return 1
+    print(f"Validated {len(files)} engine manifests and {len(fixture['cases'])} contract cases against the v0 schema.")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
+
+```
 
 ### Core Architecture Module: `Sources/HighballApp/AppState.swift`
 ```
@@ -681,6 +744,80 @@ public enum EngineIntegrity {
 
 ```
 
+### Core Architecture Module: `Sources/HighballKit/EngineManifestValidation.swift`
+```
+import Foundation
+
+extension EngineManifest {
+    /// Checks the v0 installation contract without reading archives or changing disk state.
+    /// Unknown JSON fields remain compatible; descriptive metadata is not a file inventory.
+    /// Callers that only read installed manifests may decode without validating them again.
+    public func validate() throws {
+        guard Self.isManifestName(id) else {
+            throw HighballError.failed("The engine ID must start with a letter or number and contain only letters, numbers, periods, underscores or hyphens.")
+        }
+        guard !displayName.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
+            throw HighballError.failed("The engine displayName must not be blank.")
+        }
+        guard arch == "x86_64" || arch == "arm64" else {
+            throw HighballError.failed("This engine architecture is not supported. Use x86_64 or arm64.")
+        }
+        guard minMacOS.range(of: #"\A[0-9]+(?:\.[0-9]+){0,2}\z"#, options: .regularExpression) != nil,
+              minMacOS.split(separator: ".").allSatisfy({ Int($0) != nil }) else {
+            throw HighballError.failed("The engine minMacOS must be a numeric version, such as 14, 14.0 or 14.0.1.")
+        }
+        guard let wine = components["wine"] else {
+            throw HighballError.failed("This manifest does not describe a complete engine. It must include a Wine component.")
+        }
+        guard wine.kind == "engine", !wine.isOptional, wine.extract?.into == "engine" else {
+            throw HighballError.failed("The Wine component must have kind 'engine', be required, and extract into 'engine'.")
+        }
+        let kinds: Set<String> = ["engine", "frameworks", "runtime", "renderer", "patch", "tool"]
+        for name in components.keys.sorted() {
+            let component = components[name]!
+            guard Self.isManifestName(name) else {
+                throw HighballError.failed("The manifest contains an invalid component name.")
+            }
+            guard kinds.contains(component.kind) else {
+                throw HighballError.failed("Component '\(name)' has an unsupported kind '\(component.kind)'.")
+            }
+            guard Self.isComponentURL(component.url) else {
+                throw HighballError.failed("Component '\(name)' must use an HTTP or HTTPS URL with a host, or an absolute local file URL.")
+            }
+            guard component.sha256.range(of: #"\A[0-9A-Fa-f]{64}\z"#, options: .regularExpression) != nil else {
+                throw HighballError.failed("Component '\(name)' must have a 64-character hexadecimal SHA-256 checksum.")
+            }
+            guard component.size.map({ $0 >= 0 }) ?? true else {
+                throw HighballError.failed("Component '\(name)' size must not be negative.")
+            }
+            if let extract = component.extract {
+                let paths = [extract.into, extract.subpath, extract.strip].compactMap { $0 }
+                guard paths.allSatisfy(Self.isManifestPath) else {
+                    throw HighballError.failed("Component extraction paths must be relative and stay inside the engine folder.")
+                }
+            }
+        }
+    }
+
+    private static func isManifestName(_ name: String) -> Bool {
+        name.range(of: #"\A[A-Za-z0-9][A-Za-z0-9._-]*\z"#, options: .regularExpression) != nil
+    }
+
+    private static func isManifestPath(_ path: String) -> Bool {
+        !path.isEmpty && !path.hasPrefix("/") && !path.contains("\\")
+            && !path.utf8.contains(0) && !path.split(separator: "/").contains("..")
+    }
+
+    private static func isComponentURL(_ url: URL) -> Bool {
+        if url.isFileURL {
+            return url.path.hasPrefix("/") && [nil, "", "localhost"].contains(url.host?.lowercased())
+        }
+        return ["http", "https"].contains(url.scheme?.lowercased() ?? "") && !(url.host ?? "").isEmpty
+    }
+}
+
+```
+
 ### Core Architecture Module: `Sources/HighballKit/EngineStore.swift`
 ```
 import CryptoKit
@@ -906,235 +1043,22 @@ let package = Package(
 
 ```
 
-### Core Architecture Module: `Scripts/audit-localization.py`
-```
-#!/usr/bin/env python3
-"""Static localization inventory. Candidates require review; they are not coverage claims."""
-import argparse
-import collections
-import json
-from pathlib import Path
-import re
-
-ROOT = Path(__file__).resolve().parent.parent
-PAIR = re.compile(r'^\s*"((?:[^"\\]|\\.)*)"\s*:\s*"((?:[^"\\]|\\.)*)"', re.M)
-CALL = re.compile(r'\b(?:L|L10n\.translate|L10n\.format|format)\(\s*"((?:[^"\\]|\\.)*)"')
-TOKEN = re.compile(r'%(?:\d+\$)?(?:[-+0#]*\d*(?:\.\d+)?)(?:ll|l|z)?[@diufgs]|%%')
-
-def signature(text):
-    """Argument index/type pairs allow positional reordering but reject changed types."""
-    result = []; sequential = 0
-    for token in TOKEN.findall(text):
-        if token == '%%':
-            result.append((0, '%%')); continue
-        match = re.match(r'%(\d+)\$', token)
-        if match:
-            index = int(match.group(1)); spec = '%' + token[match.end():]
-        else:
-            sequential += 1; index = sequential; spec = token
-        result.append((index, spec))
-    return sorted(result)
-
-def audit():
-    dictionaries = {}
-    duplicates = {}; mismatches = {}; newlines = {}
-    for lang, name in [('zh-Hans', 'Chinese'), ('fr', 'French')]:
-        pairs = PAIR.findall((ROOT / f'Sources/HighballKit/L10n{name}.swift').read_text())
-        counts = collections.Counter(k for k, _ in pairs)
-        duplicates[lang] = [k for k, n in counts.items() if n > 1]
-        dictionaries[lang] = dict(pairs)
-        mismatches[lang] = [k for k, v in pairs if signature(k) != signature(v)]
-        newlines[lang] = [k for k, v in pairs if k.count('\\n') != v.count('\\n')]
-    used = set(); candidates = []; dynamic = []
-    # Include the complete app and kit: runtime diagnostics and external data are intentionally
-    # reported as candidates, never blindly rewritten as display text.
-    for path in sorted((ROOT / 'Sources').rglob('*.swift')):
-        if path.name in {'L10n.swift', 'L10nChinese.swift', 'L10nFrench.swift'}: continue
-        text = path.read_text()
-        used.update(CALL.findall(text))
-        for number, line in enumerate(text.splitlines(), 1):
-            stripped = line.lstrip()
-            if stripped.startswith('//'): continue
-            if '"' not in line: continue
-            loc = {'file': str(path.relative_to(ROOT)), 'line': number, 'source': stripped}
-            if '\\(' in line and re.search(r'\b(Text|headline|meaning|detail|runBusy|stage|return)\b', line):
-                dynamic.append(loc)
-            if re.search(r'\b(?:Text|Button|Label|Toggle|Picker|Section|TextField)\(\s*"|\.(?:help|navigationTitle|accessibilityLabel)\(\s*"|\b(?:return|headline:|meaning:|detail:|stage\s*=|busyTitle\s*=)\s*"', line):
-                candidates.append(loc)
-    return {
-        'entries': {k: len(v) for k,v in dictionaries.items()},
-        'localized_keys': len(used),
-        'missing': {lang: sorted(used-set(d)) for lang,d in dictionaries.items()},
-        'duplicates': duplicates, 'placeholder_mismatches': mismatches, 'newline_mismatches': newlines,
-        'unreferenced_or_dynamic_keys': {lang: sorted(set(d)-used) for lang,d in dictionaries.items()},
-        'potentially_untranslated_source_lines': candidates,
-        'dynamic_source_lines_to_review': dynamic,
-        'limitations': 'Static candidates include technical identifiers, CLI diagnostics, numbers, external database text and nested localization calls. Unreferenced keys may be runtime values; do not delete automatically.'
-    }
-
-if __name__ == '__main__':
-    parser = argparse.ArgumentParser(); parser.add_argument('--output', type=Path)
-    args = parser.parse_args(); report = audit()
-    if args.output:
-        args.output.parent.mkdir(parents=True, exist_ok=True)
-        args.output.write_text(json.dumps(report, ensure_ascii=False, indent=2)+'\n')
-    print(json.dumps({k:v for k,v in report.items() if k in ['entries','localized_keys','duplicates','placeholder_mismatches','newline_mismatches']}, ensure_ascii=False, indent=2))
-    for lang, missing in report['missing'].items(): print(f'{lang}: {len(missing)} missing keys (English fallback)')
-    # Preserve upstream's warning-only policy for incomplete translations.
-    raise SystemExit(1 if any(report['duplicates'].values()) or report['placeholder_mismatches']['zh-Hans'] or report['newline_mismatches']['zh-Hans'] else 0)
-
-```
-
-### Core Architecture Module: `Scripts/make-dmg-background.swift`
-```
-// Renders the background of the Highball disk-image window: warm cream ground, wordmark, and
-// a gold arrow from where Highball.app sits to the Applications folder.
-// The ground is light on purpose: Finder paints icon labels black over a background picture
-// in BOTH light and dark mode (verified on macOS 26), so a dark ground hides "Highball" and
-// "Applications". The geometry (window size, icon centres) must match the icon positions
-// baked into Scripts/dmg/DS_Store — regenerate that with Scripts/dmg-layout.sh when it changes.
-// Usage: swift Scripts/make-dmg-background.swift <out-1x.png> <out-2x.png>
-import AppKit
-
-// Window content size in points and the icon centres, all measured from the top-left.
-// The image is rendered taller than the content: Finder anchors it top-left and clips the
-// rest, so a title bar that is a few points shorter on another macOS never exposes a bare
-// strip under the paper. Nothing important is drawn below contentH.
-let W: CGFloat = 660, contentH: CGFloat = 400, H: CGFloat = 440
-let iconSize: CGFloat = 128
-let appCenter  = CGPoint(x: 150, y: 185)
-let appsCenter = CGPoint(x: 510, y: 185)
-
-func color(_ hex: UInt32, _ a: CGFloat = 1) -> NSColor {
-    NSColor(srgbRed: CGFloat((hex >> 16) & 0xFF) / 255, green: CGFloat((hex >> 8) & 0xFF) / 255,
-            blue: CGFloat(hex & 0xFF) / 255, alpha: a)
-}
-// The app icon's and gethighball.com's palette, on paper instead of charcoal.
-let paperTop: UInt32 = 0xF7F1E5, paperBottom: UInt32 = 0xEEE5D2
-let ink: UInt32 = 0x16110A, mutedInk: UInt32 = 0x75654D, amber: UInt32 = 0xD79A45, amberDeep: UInt32 = 0xB87A2E
-
-func rounded(_ size: CGFloat, _ weight: NSFont.Weight) -> NSFont {
-    let base = NSFont.systemFont(ofSize: size, weight: weight)
-    guard let d = base.fontDescriptor.withDesign(.rounded), let f = NSFont(descriptor: d, size: size) else { return base }
-    return f
-}
-
-func text(_ s: String, _ font: NSFont, _ c: NSColor, at p: CGPoint, align: NSTextAlignment = .left) {
-    let attrs: [NSAttributedString.Key: Any] = [.font: font, .foregroundColor: c]
-    let str = NSAttributedString(string: s, attributes: attrs)
-    let size = str.size()
-    var x = p.x
-    if align == .center { x -= size.width / 2 } else if align == .right { x -= size.width }
-    str.draw(at: CGPoint(x: x, y: p.y))
-}
-
-func render(scale: CGFloat) -> NSImage {
-    NSImage(size: NSSize(width: W * scale, height: H * scale), flipped: true) { _ in
-        guard let ctx = NSGraphicsContext.current?.cgContext else { return false }
-        ctx.scaleBy(x: scale, y: scale)
-        ctx.setAllowsAntialiasing(true)
-        ctx.setShouldSmoothFonts(true)
-        let space = CGColorSpace(name: CGColorSpace.sRGB)!
-
-        // Paper ground, a touch brighter at the top.
-        let paper = CGGradient(colorsSpace: space, colors: [color(paperTop).cgColor, color(paperBottom).cgColor] as CFArray, locations: [0, 1])!
-        ctx.drawLinearGradient(paper, start: .zero, end: CGPoint(x: 0, y: H), options: [])
-
-        // Warm amber pool behind the icon row: the drink, not a spotlight.
-        let mid = CGPoint(x: (appCenter.x + appsCenter.x) / 2, y: appCenter.y + 10)
-        let glow = CGGradient(colorsSpace: space,
-                              colors: [color(amber, 0.20).cgColor, color(amber, 0.07).cgColor, color(amber, 0).cgColor] as CFArray,
-                              locations: [0, 0.5, 1])!
-        ctx.drawRadialGradient(glow, startCenter: mid, startRadius: 0, endCenter: mid, endRadius: 340, options: [])
-
-        // The shelf the icons stand on: a hairline that fades out at both ends.
-        let shelfY = appCenter.y + iconSize / 2 + 34
-        let shelf = CGGradient(colorsSpace: space,
-                               colors: [color(ink, 0).cgColor, color(ink, 0.18).cgColor, color(ink, 0).cgColor] as CFArray,
-                               locations: [0, 0.5, 1])!
-        ctx.saveGState()
-        ctx.clip(to: CGRect(x: 60, y: shelfY, width: W - 120, height: 1))
-        ctx.drawLinearGradient(shelf, start: CGPoint(x: 60, y: shelfY), end: CGPoint(x: W - 60, y: shelfY), options: [])
-        ctx.restoreGState()
-
-        // The arrow: app -> Applications. Thick, round, gold, lit from above.
-        let gap: CGFloat = 36
-        let x0 = appCenter.x + iconSize / 2 + gap
-        let x1 = appsCenter.x - iconSize / 2 - gap
-        let y = appCenter.y
-        let head: CGFloat = 22
-        let arrow = CGMutablePath()
-        arrow.move(to: CGPoint(x: x0, y: y))
-        arrow.addLine(to: CGPoint(x: x1, y: y))
-        arrow.move(to: CGPoint(x: x1 - head, y: y - head))
-        arrow.addLine(to: CGPoint(x: x1, y: y))
-        arrow.addLine(to: CGPoint(x: x1 - head, y: y + head))
-        ctx.setLineCap(.round); ctx.setLineJoin(.round)
-        ctx.saveGState()
-        ctx.setShadow(offset: CGSize(width: 0, height: 3), blur: 10, color: color(amberDeep, 0.35).cgColor)
-        ctx.setStrokeColor(color(amberDeep).cgColor)
-        ctx.setLineWidth(10)
-        ctx.addPath(arrow); ctx.strokePath()
-        ctx.restoreGState()
-        ctx.setStrokeColor(color(amber).cgColor)
-        ctx.setLineWidth(8)
-        ctx.addPath(arrow); ctx.strokePath()
-        ctx.setStrokeColor(color(0xF3CE8B, 0.9).cgColor)
-        ctx.setLineWidth(2.5)
-        ctx.addPath(arrow); ctx.strokePath()
-
-        // Wordmark and tagline, top-left. Same rounded heavy face as the app's sidebar.
-        text("Highball", rounded(24, .heavy), color(ink), at: CGPoint(x: 36, y: 28))
-        text("Run Windows games on Apple Silicon.", rounded(13, .medium), color(mutedInk), at: CGPoint(x: 37, y: 60))
-
-        // Instruction, centred under the shelf.
-        text("Drag Highball into Applications", rounded(15, .semibold), color(ink), at: CGPoint(x: W / 2, y: shelfY + 22), align: .center)
-        text("then open it from your Applications folder.", rounded(13, .regular), color(mutedInk), at: CGPoint(x: W / 2, y: shelfY + 46), align: .center)
-
-        text("gethighball.com", rounded(11, .medium), color(mutedInk, 0.7), at: CGPoint(x: W - 36, y: contentH - 30), align: .right)
-        return true
-    }
-}
-
-func writePNG(_ image: NSImage, _ path: String, scale: CGFloat) {
-    let rep = NSBitmapImageRep(bitmapDataPlanes: nil, pixelsWide: Int(W * scale), pixelsHigh: Int(H * scale),
-                               bitsPerSample: 8, samplesPerPixel: 4, hasAlpha: true, isPlanar: false,
-                               colorSpaceName: .deviceRGB, bytesPerRow: 0, bitsPerPixel: 0)!
-    rep.size = NSSize(width: W * scale, height: H * scale)
-    NSGraphicsContext.saveGraphicsState()
-    NSGraphicsContext.current = NSGraphicsContext(bitmapImageRep: rep)
-    image.draw(in: NSRect(x: 0, y: 0, width: W * scale, height: H * scale))
-    NSGraphicsContext.restoreGraphicsState()
-    guard let png = rep.representation(using: .png, properties: [:]) else { fatalError("render failed") }
-    try! png.write(to: URL(fileURLWithPath: path))
-    print("wrote \(path) (\(Int(W * scale))x\(Int(H * scale)))")
-}
-
-let args = CommandLine.arguments
-guard args.count == 3 else {
-    print("usage: swift Scripts/make-dmg-background.swift <out-1x.png> <out-2x.png>"); exit(2)
-}
-writePNG(render(scale: 1), args[1], scale: 1)
-writePNG(render(scale: 2), args[2], scale: 2)
-
-```
-
 
 ### D2: Asynchronous State & Concurrency
 - Analyzed concurrency guarantees, async pipelines, and event handling from PR resolutions and commit changes.
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #857** (2026-12-05): **Age of Empires IV: Anniversary Edition**
-  *Symptoms*: ### What happened  I'm getting 6-7FPS in game.  ### Chip and macOS  Apple M1 Max, macOS 27.2.1  ### Highball version  0.10.29  ### Log  ~/Library/Application Support/Highball/logs/2026-12-04T211528Z-Games-steam.exe.log: # gin x64-crossover26.3-r35 bottle=Games renderer=d3dmetal # wine ~/Library/Application Support/Highball/bottles/Games/drive_c/Program Files (x86)/Steam/steam.exe -silent -applaunch 1466860 # sync=msync winver=win10 dpi=96 retina dxvkAsync=false frameGen=off # audio out=48000 Hz # WINEDLLPATH_PREPEND=~/Library/Application Support/Highball/engines/x64-crossover26.3-r35/renderers/d3dmetal-tsshim/wine:~/Library/Application Support/Highball/engines/x64-crossover26.3-r35/frameworks/renderer/d3dmetal/wine:~/Library/Application Support/Highba… ( 52 chars) # WINEDLLOVERRIDES=winemenubuilder.exe=d # ROSETTA_ADVERTISE_AVX=1 # MTL_HUD_ENABLED=1 # CX_FWD_COMPAT_GL_CTX=1 # DXVK_CONFIG_FILE=C:\highball\dxvk.conf # DXVK_LOG_PATH=C:\highball\logs # DXMT_ALLOW_CROSS_PROCESS_SWAPCHAIN=1 # DXMT_LOG_PATH=C:\highball\logs # HB_D3D12_REAL=Z:\Users\Bastien\Library\Application Support\Highball\engines\x64-crossover26.3-r35\renderers\d3dmetal-tsshim\wine\x86_64-windows\apd12.dll # MVK_CONFIG_LOG_LEVEL=2 #   dxvk.enableAsync = False … 6 lines … # the line above repeated 1 more times … 4 lines … 0380:err:module:import_dll Library SDL2.dll (which is needed by L"C:\\Program Files (x86)\\Steam\\bin\\gldriverquery.exe") not found 0380:err:module:loader_init Importing dlls for L"C:\\Program 
+- **Issue #899** (2026-12-11): **highball invalid: HTTP 404 for https://github.com/Sikarugir-App/Template/releases/download/v1.0/Template-1.0.11.tar.xz**
+  *Symptoms*: ### What happened  i was trying to open and saw this invalid: HTTP 404 for https://github.com/Sikarugir-App/Template/releases/download/v1.0/Template-1.0.11.tar.xz   ### Chip and macOS  Apple M1, macOS 26.1  ### Highball version  0.10.29  ### Log  _No response_
   **Post-Mortem & Fix Analysis**:
-  > Thanks, I'm folding this into #849, your first report of the same game. The slowness on the Wine 11 engine is known and a fix is waiting to go into the engine, more there.
+  > It appears that Template-1.0.30.tar.xz was released yesterday. Highball shouldn't presume that 1.0.11 will always exist at https://github.com/Sikarugir-App/Template/releases/
+  > It is a bit atypical for a GitHub project to not have a release entry for each release (1.0.11, 1.0.30, etc.), but only a single [v1.0](https://github.com/Sikarugir-App/Template/releases/tag/v1.0) entry which gets updated for each 1.0.x release.
 
-- **Issue #842** (2026-12-08): **ui bug**
-  *Symptoms*: ### What happened  there is a ui bug in details section  ### Chip and macOS  M5 , Golden gate 27.2.1  ### Highball version  0.10.29  ### Log  <img width="2940" height="1912" alt="image" src="https://github.com/user-attachments/assets/49f2c53c-efe4-44c1-ac7a-a51eb0d20c4e" /> after clicking details  <img width="2940" height="1912" alt="image" src="https://github.com/user-attachments/assets/9511173c-d387-412c-85a4-9e9acb598ca5" />
+- **Issue #898** (2026-12-11): **highball not working**
+  *Symptoms*: ### What happened  highball is not working on MacBook m5 software has also been updated  <img width="1710" height="1107" alt="Screenshot 2026-12-11 at 10 51 09 AM" src="https://github.com/user-attachments/assets/e94e58bb-0791-4121-935b-13a0bfd39245" />  ### Chip and macOS  Apple M5, macOS 27.2.1  ### Highball version  0.10.29  ### Log  _No response_
   **Post-Mortem & Fix Analysis**:
-  > Thanks for the screenshots, they made it clear. Opening Details inside that sheet made it grow and then draw blank. In the next version the sheet shows the output straight away, with no second Details to open (#855).
-  > Highball 0.10.30 is out, and the Details sheet now shows the output straight away. It's a beta for now. Turn on Get beta builds in Highball's settings and use Check for Updates, or download it from https://github.com/gauthierpiarrette/highball/releases. Closing since it's fixed, feel free to reopen if it still draws blank.
+  > Thanks for the screenshot, the message there is the same problem as #886. Sikarugir removed the older templates from its release on December 10, and Highball pins that exact file by its checksum, so every new setup fails. I put an unchanged copy of the same file on Highball's own releases. The next Highball version downloads it from there and is on its way today. Until then this gets you going. Download https://github.com/gauthierpiarrette/highball-engine/releases/download/inputs-sikarugir-v1.0/Template-1.0.11.tar.xz and move `Template-1.0.11.tar.xz` into the folder `~/Library/Application Support/Highball/downloads`, keeping its name. In Finder use Go, Go to Folder to open it, and create the folder if it isn't there. Then press Get started again, and Highball takes the file from there since its checksum matches. Closing as a duplicate of #886, which I'll update when the new version is out. Feel free to reopen if it still fails.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1151,319 +1075,249 @@ writePNG(render(scale: 2), args[2], scale: 2)
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `2dc1b6f4` (2026-12-08)
-**Commit Message**: Merge pull request #864 from himbeles/bundled-cli
+### Incident Patch 1: `74d1dd6b` (2026-12-11)
+**Commit Message**: The strip's Quit reaches Steam for Mac games (highball#881). Steam for Mac's installs were read without their library folder, so a game's folder was unknown and Quit found no process to ask: pressing it did nothing for any Steam for Mac game, while Command Q worked. Each manifest now carries the library it was read from. A hardened-runtime binary without the Apple events entitlement, as Highball is, quits a regular app this way (measured on a test app, which ran its own quit handler). The library's Show in Finder now also appears for these games. MacSteamBuildTests pass (23), the new test fails without the change.
 
-Run the Highball CLI from the app executable
-
-**File**: `Package.swift` (modified, +5/-5)
+**File**: `Sources/HighballKit/MacSteam.swift` (modified, +3/-1)
 ```diff
-@@ -15,13 +15,13 @@ let package = Package(
-     ],
-     targets: [
-         .target(name: "HighballKit", path: "Sources/HighballKit", swiftSettings: [.enableUpcomingFeature("StrictConcurrency")]),
--        .executableTarget(
--            name: "highball",
--            dependencies: ["HighballKit", .product(name: "ArgumentParser", package: "swift-argument-parser")],
--            path: "Sources/highball"),
-+        .target(
-+            name: "HighballCLI",
-+            dependencies: ["HighballKit", .product(name: "ArgumentParser", package: "swift-argument-parser")]),
-+        .executableTarget(name: "highball", dependencies: ["HighballCLI"]),
-         .executableTarget(
-             name: "HighballApp",
--            dependencies: ["HighballKit", .product(name: "Sparkle", package: "Sparkle")],
-+            dependencies: ["HighballCLI", "HighballKit", .product(name: "Sparkle", package: "Sparkle")],
-             path: "Sources/HighballApp",
-             linkerSettings: [.unsafeFlags(["-Xlinker", "-rpath", "-Xlinker", "@executable_path/../Frameworks"])]),
-         .testTarget(name: "HighballKitTests", dependencies: ["HighballKit"], path: "Tests/HighballKitTests"),
-```
-
-**File**: `README.md` (modified, +7/-2)
-```diff
-@@ -91,15 +91,20 @@ unpacks its own ~235 MB client. Under Rosetta that can take 15 to 25 minutes; th
- bottom of the window shows the step, the elapsed time and the range it usually takes. Let it
- finish. If it stalls, relaunch and it resumes.
- 
--Everything lives in `~/Library/Application Support/Highball/`. Nothing touches `/usr` or
--`/Library`; deleting that folder is a full uninstall.
-+To uninstall, remove Highball.app and `~/Library/Application Support/Highball/`.
-+If you set up the CLI in Settings, remove `~/.local/bin/highball` and the Highball block
-+in `~/.zprofile` if present.
- 
- ⌘C / ⌘V / ⌘A work inside Windows apps — the Command keys are mapped to Ctrl, and Option to
- Alt so Alt-based game bindings keep working. Turn it off per environment (Settings, then
- Environments) for Wine's default, where Command acts as Alt.
- 
- <details><summary>Prefer the terminal? The CLI does everything the app does.</summary>
- 
-+In Highball.app, choose **Settings → Troubleshooting → Install Command-Line Tool** to create
-+`~/.local/bin/highball`. Choose **Add to Terminal PATH…** to enable `highball` in new zsh login shells.
-+You can also build the standalone CLI from source.
-+
- ```sh
- git clone https://github.com/gauthierpiarrette/highball && cd highball        # the app + CLI
- git clone https://github.com/gauthierpiarrette/highball-db ../highball-db     # recipes + game database (CC0)
-```
-
-**File**: `README.zh-CN.md` (modified, +6/-1)
-```diff
-@@ -55,12 +55,17 @@ Steam 和 Epic（通过 Legendary）在默认引擎上就能用。Rockstar、EA
- 
- 第一次运行需要一些时间。引擎下载有几百 MB，Steam 第一次启动还要解压自己约 235 MB 的客户端。在 Rosetta 下这可能需要 15 到 25 分钟，窗口底部的状态栏会显示当前步骤、已用时间和通常需要的时间范围。请耐心等它完成。如果卡住了，重新打开应用就会接着进行。
- 
--所有文件都放在 `~/Library/Application Support/Highball/`，不会改动 `/usr` 或 `/Library`。删除这个文件夹就是完整卸载。
-+卸载时，请移除 Highball.app 和 `~/Library/Application Support/Highball/`。
-+如果曾通过设置安装命令行工具，请移除 `~/.local/bin/highball` 和 `~/.zprofile` 中的 Highball 配置段（如有）。
- 
- 在 Windows 程序里可以用 ⌘C / ⌘V / ⌘A。Command 键映射为 Ctrl，Option 映射为 Alt，这样依赖 Alt 的游戏按键依然有效。你可以按环境关闭这个映射（Settings，然后 Environments），恢复 Wine 的默认行为，也就是 Command 当作 Alt。
- 
- <details><summary>更喜欢终端？命令行工具能做应用能做的一切。</summary>
- 
-+在 Highball.app 中打开**设置 → 故障排除 → 安装命令行工具**，即可创建
-+`~/.local/bin/highball`。选择**添加到终端 PATH…**，即可在新的 zsh 登录 shell 中使用 `highball`。
-+也可以从源码构建独立的命令行工具。
-+
- ```sh
- git clone https://github.com/gauthierpiarrette/highball && cd highball        # 应用和命令行工具
- git clone https://github.com/gauthierpiarrette/highball-db ../highball-db     # 配方和游戏数据库（CC0）
-```
-
-**File**: `Sources/HighballApp/CommandLineToolSettings.swift` (added, +122/-0)
-```diff
-@@ -0,0 +1,122 @@
-+import Darwin
-+import SwiftUI
-+
-+struct CommandLineToolSettings: View {
-+    @State private var busy = false
-+    @State private var installedLink: URL?
-+    @State private var message: String?
-+    @State private var askingToAddPath = false
-+
-+    var body: some View {
-+        VStack(alignment: .leading, spacing: 8) {
-+            Text(L("Use the highball command in Terminal or a frontend like ES-DE."))
-+                .font(.callout).foregroundStyle(.secondary)
-+            HStack {
-+                Button(L("Install Command-Line Tool")) {
-+                    perform {
-+                        installedLink = try await Task.detached { try CommandLineToolInstaller.install() }.value
-+                    }
-+                }
-+                if installedLink != nil {
-+                    Button(L("Add to Terminal PATH…")) { askingToAddPath = true }
-+                }
-+            }
-+            if let installedLink {
-+                Text(String(format: L("Installed at %@."), installedLink.path))
-+                    .font(.callout).textSelection(.enabled)
-+            }
-+            if let message {
-+                Text(message).font(.callout).textSelection(.enabled)
-+            }
-+        }
-+        .disabled(busy)
-+        .alert(L("Add Highball to Terminal PATH?"), isPresented: $askingToAddPath) {
-+            Button(L("Cancel"), role: .cancel) {}
-+            Button(L("Add to PATH")) {
-+                perform {
-+                    try await Task.detached { try CommandLineToolInstaller.addToZshPath() }.value
-+                    message = L("Open a new Terminal window and run highball --help.")
-+                }
-+            }
-+        } message: {
-+            Text(L("Highball will add ~/.local/bin to ~/.zprofile for new zsh login shells."))
-+        }
-+    }
-+
-+    private func perform(_ action: @escaping @MainActor () async throws -> Void) {
-+        busy = true
-+        message = nil
-+        Task {
-+            defer { busy = false }
-+            do { try await action() }
-+            catch { message = error.localizedDescription }
-+        }
-+    }
-+}
-+
-+enum CommandLineToolInstaller {
-+    static func install() throws -> URL {
-+        let bundle = Bundle.main
-+        guard bundle.bundleURL.pathExtension == "app",
-+              let executable = bundle.executableURL,
-+              try bundle.bundleURL.resourceValues(forKeys: [.volumeIsReadOnlyKey]).volumeIsReadOnly != true else {
-+            throw InstallError.copyApp
-+        }
-+
-+        let manager = FileManager.default
-+        let directory = manager.homeDirectoryForCurrentUser.appending(path: ".local/bin", directoryHint: .isDirectory)
-+        let link = directory.appending(path: "highball")
-+        if let destination = try? manager.destinationOfSymbolicLink(atPath: link.path) {
-+            guard destination == executable.path else { throw InstallError.occupied(link) }
-+            return link
-+        }
-+        guard !manager.fileExists(atPath: link.path) else { throw InstallError.occupied(link) }
-+
-+        try manager.createDirectory(at: directory, withIntermediateDirectories: true)
-+        try manager.createSymbolicLink(at: link, withDestinationURL: executable)
-+        return link
-+    }
-+
-+    static func addToZshPath() throws {
-+        let profile = FileManager.default.homeDirectoryForCurrentUser.appending(path: ".zprofile")
-+        let fd = open(profile.path, O_RDWR | O_APPEND | O_CREAT | O_NONBLOCK, 0o600)
-+        guard fd >= 0 else { throw POSIXError(POSIXErrorCode(rawValue: errno) ?? .EIO) }
-+        let handle = FileHandle(fileDescriptor: fd, closeOnDealloc: true)
-+        defer { try? handle.close() }
-+
-+        var info = stat()
-+        guard fstat(fd, &info) == 0 else { throw POSIXError(POSIXErrorCode(rawValue: errno) ?? .EIO) }
-+        guard info.st_mode & S_IFMT == S_IFREG else { throw InstallError.invalidProfile }
-+        guard flock(fd, LOCK_EX | LOCK_NB) == 0 else { throw POSIXError(POSIXErrorCode(rawValue: errno) ?? .EIO) }
-+
-+        // Keep any existing profile bytes and append the block at most once.
-+        let contents = try handle.readToEnd() ?? Data()
-+        let setup = Data("""
-+            # Highball command-line tool
-+            case ":$PATH:" in
-+                *":$HOME/.local/bin:"*) ;;
-+                *) export PATH="${PATH:+$PATH:}$HOME/.local/bin" ;;
-+            esac
-+
-+            """.utf8)
-+        guard contents.range(of: setup) == nil else { return }
-+        try handle.write(contentsOf: contents.isEmpty ? setup : Data([0x0A]) + setup)
-+    }
-+
-+    private enum InstallError: LocalizedError {
-+        case copyApp
-+        case occupied(URL)
-+        case invalidProfile
-+
-+        var errorDescription: String? {
-+            switch self {
-+            case .copyApp:
-+                L("Copy Highball to Applications and open that copy before installing the command-line tool.")
-+            case .occupied(let link):
-+                String(format: L("A file a
-```
-
-**File**: `Sources/HighballApp/HighballApp.swift` (modified, +16/-0)
-```diff
-@@ -1,9 +1,25 @@
- import AppKit
-+import HighballCLI
- import HighballKit
- import Sparkle
- import SwiftUI
- 
- @main
-+enum HighballEntryPoint {
-+    @MainActor static func main() {
-+        // The bundle executable is Highball. The CLI symlink is lowercase, including on APFS
-+        // volumes that treat these names as equal. Check argv[0] before resolving the symlink.
-+        if CommandLine.arguments.first?.split(separator: "/").last == "highball" {
-+            Task {
-+                await HighballCommand.main()
-+                exit(EXIT_SUCCESS)
-+            }
-+            dispatchMain()
-+        }
-+        HighballApp.main()
-+    }
-+}
-+
- struct HighballApp: App {
-     @NSApplicationDelegateAdaptor(AppDelegate.self) var delegate
-     @State private var state = AppState()
-```
-
-**File**: `Sources/HighballApp/SettingsView.swift` (modified, +2/-0)
-```diff
-@@ -387,6 +387,8 @@ struct TroubleshootingPane: View {
-                     .font(.caption).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
-                 Button(L("Stop all processes")) { state.killBottle(b) }.disabled(state.busy)
+@@ -43,10 +43,12 @@ public enum MacSteam {
+         return steamappsDirectories(root: root)
+             .flatMap { dir in
+                 // Resolved first, as SteamLibrary.games does: a symlinked steamapps lists as nothing.
++                // Each game knows its library, so its folder is known: the strip's Quit finds the
++                // game's processes there, and nothing was found before (highball#881).
+                 ((try? FileManager.default.contentsOfDirectory(at: dir.resolvingSymlinksInPath(), includingPropertiesForKeys: nil)) ?? [])
+                     .filter { $0.lastPathComponent.hasPrefix("appmanifest_") && $0.pathExtension == "acf" }
++                    .compactMap { SteamLibrary.parseManifest($0, libraryRoot: dir.deletingLastPathComponent()) }
              }
-+            Divider()
-+            CommandLineToolSettings()
-             Spacer()
-         }
-         .padding(20)
+-            .compactMap { SteamLibrary.parseManifest($0) }
+             // A manifest the Windows client wrote is that client's game, not a Mac install (a shared
+             // library folder lists both).
+             .filter { $0.isReady && !$0.installedByWindowsSteam && $0.appid != 228980 && seen.insert($0.appid).inserted }
 ```
 
-**File**: `Sources/HighballCLI/HighballCommand.swift` (renamed, +4/-3)
+**File**: `Tests/HighballKitTests/MacSteamBuildTests.swift` (modified, +12/-0)
 ```diff
-@@ -2,9 +2,10 @@ import ArgumentParser
- import Foundation
- import HighballKit
+@@ -87,6 +87,18 @@ final class MacSteamBuildTests: EnglishCopyTestCase {
+         XCTAssertFalse(try XCTUnwrap(SteamLibrary.parseManifest(dir.appending(path: "appmanifest_588650.acf"))).installedByWindowsSteam)
+     }
  
--@main
--struct Highball: AsyncParsableCommand {
--    static let configuration = CommandConfiguration(
-+package struct HighballCommand: AsyncParsableCommand {
-+    package init() {}
++    /// The strip's Quit asks the apps running from the game's folder to quit. Without the library
++    /// the folder was unknown, so Quit found nothing for any Steam for Mac game (highball#881).
++    func testEachInstallKnowsItsFolder() throws {
++        let root = try macSteam([
++            "root": [(2379780, "Balatro", 4)],
++            "External Drive": [(588650, "Dead Cells", 4)],
++        ])
++        let folders = Dictionary(uniqueKeysWithValues: MacSteam.installedGames(root: root).map { ($0.appid, $0.installFolder?.standardizedFileURL.path) })
++        XCTAssertEqual(folders[2379780], root.appending(path: "steamapps/common/Balatro").standardizedFileURL.path)
++        XCTAssertEqual(folders[588650], root.deletingLastPathComponent().appending(path: "External Drive/steamapps/common/Dead Cells").standardizedFileURL.path)
++    }
 +
-+    package static let configuration = CommandConfiguration(
-         commandName: "highball",
-         abstract: "Highball — run Windows games on Apple Silicon. Free, open, engine-agnostic.",
-         subcommands: [Config.self, Engine.self, Bottle.self, Run.self, LibraryCommand.self, Play.self, QuitCommand.self, PinCommand.self, Recipe.self, Tricks.self, Env.self, Epic.self, GOG.self, Report.self, BugReportCommand.self, Verify.self],
-```
-
-**File**: `Sources/HighballKit/L10nChinese.swift` (modified, +11/-0)
-```diff
-@@ -3,6 +3,17 @@
- // English keys are stable templates. Keep placeholders and newlines unchanged.
- extension L10n {
-     static let zhHans: [String: String] = [
-+        "Use the highball command in Terminal or a frontend like ES-DE.": "在终端或 ES-DE 等前端中使用 highball 命令。",
-+        "Install Command-Line Tool": "安装命令行工具",
-+        "Add to Terminal PATH…": "添加到终端 PATH…",
-+        "Installed at %@.": "已安装到 %@。",
-+        "Add Highball to Terminal PATH?": "将 Highball 添加到终端 PATH？",
-+        "Add to PATH": "添加到 PATH",
-+        "Open a new Terminal window and run highball --help.": "打开新的终端窗口并运行 highball --help。",
-+        "Highball will add ~/.local/bin to ~/.zprofile for new zsh login shells.": "Highball 会将 ~/.local/bin 添加到 ~/.zprofile，使其在新的 zsh 登录 shell 中生效。",
-+        "Copy Highball to Applications and open that copy before installing the command-line tool.": "请将 Highball 复制到“应用程序”文件夹并打开该副本，然后再安装命令行工具。",
-+        "A file already exists at %@. Move it before installing this copy.": "%@ 已有文件。请先移走该文件，再安装此副本。",
-+        "Highball can add to PATH when ~/.zprofile is a regular file.": "只有 ~/.zprofile 是普通文件时，Highball 才能修改 PATH。",
-         "Share game activity with Discord": "向 Discord 分享游戏动态",
-         "Let Discord show what you play and the game's Rich Presence while both apps are open. Off by default.": "当两个应用同时打开时，允许 Discord 显示你正在游玩的游戏及其 Rich Presence 状态。默认关闭。",
-         "Frame generation (Lossless Scaling, beta)": "帧生成（Lossless Scaling，测试版）",
+     func testNoSteamForMacIsNothingInstalled() {
+         let nowhere = FileManager.default.temporaryDirectory.appending(path: "hb-nosteam-\(UUID())")
+         XCTAssertEqual(MacSteam.installedGames(root: nowhere), [])
 ```
 
 ---
 
-### Incident Patch 2: `f8242698` (2026-12-08)
-**Commit Message**: release: v0.10.30 appcast
+### Incident Patch 2: `4afec895` (2026-12-08)
+**Commit Message**: Play waits for a stop still running in the same environment. Quit on Steam's row stops the environment in the background, up to ten seconds on the old wineserver and then a signal to whatever still runs, and a Play pressed meanwhile was ended by it with status 15 after 0 s, which Highball read as the graphics mode failing and answered with the DXVK advice (highball#862, Against the Storm on DXMT). Launches now wait until the stop is done, thirty seconds at most.
 
-**File**: `appcast.xml` (modified, +8/-0)
+**File**: `Sources/HighballKit/PrefixStops.swift` (added, +42/-0)
 ```diff
-@@ -4,6 +4,14 @@
-     <title>Highball</title>
-     <link>https://github.com/gauthierpiarrette/highball</link>
-     <description>Run Windows games on Apple Silicon.</description>
-+    <item>
-+      <title>Highball 0.10.30</title>
-+      <description><![CDATA[Steam's window draws on the Wine 11 engines in every mode, Epic games keep their cloud saves on the Mac version too, and Mac games get a Quit button.]]></description>
-+      <pubDate>Tue, 08 Dec 2026 14:36:40 +0100</pubDate>
-+      <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-+      <sparkle:channel>beta</sparkle:channel>
-+      <enclosure url="https://github.com/gauthierpiarrette/highball/releases/download/v0.10.30/Highball-0.10.30.zip" sparkle:version="0.10.30" sparkle:shortVersionString="0.10.30" sparkle:edSignature="r51CgsD9lAZ9NqCwp64xO6IgwVinZZaSYNxElmYLoIac1XwC9qECPUIctqbR/cbFzcAOOrYCMzzsYLG7m9nRDA==" length="10063858" type="application/octet-stream"/>
-+    </item>
-     <item>
-       <title>Highball 0.10.29</title>
-       <description><![CDATA[Diablo II: Resurrected plays, programs move between environments, Simplified Chinese, and new fixes for Tale of Wuxia, Assassin's Creed, RollerCoaster Tycoon 3 and Fort Solis]]></description>
+@@ -0,0 +1,42 @@
++import Foundation
++
++/// Stops in flight, by environment. `WineRunner.kill()` waits up to ten seconds on the old
++/// wineserver and then ends whatever still runs in the prefix, so a program started meanwhile was
++/// ended along with it (status 15 after 0 s, which Play read as the graphics mode failing and
++/// offered DXVK for), or joined a server on its way out and hung with one line in its log. Play
++/// pressed right after Stop did both (highball#862, Against the Storm). Launches into a prefix wait
++/// for its stop to finish first. In this process only: a stop from the command line is not seen.
++public enum PrefixStops {
++    private final class State: @unchecked Sendable {
++        let lock = NSLock()
++        var counts: [String: Int] = [:]
++    }
++    private static let state = State()
++
++    static func key(_ prefix: URL) -> String { prefix.standardizedFileURL.path }
++
++    static func begin(_ prefix: URL) {
++        state.lock.lock(); defer { state.lock.unlock() }
++        state.counts[key(prefix), default: 0] += 1
++    }
++
++    static func end(_ prefix: URL) {
++        state.lock.lock(); defer { state.lock.unlock() }
++        let k = key(prefix)
++        if let n = state.counts[k], n > 1 { state.counts[k] = n - 1 } else { state.counts[k] = nil }
++    }
++
++    public static func isStopping(_ prefix: URL) -> Bool {
++        state.lock.lock(); defer { state.lock.unlock() }
++        return state.counts[key(prefix)] != nil
++    }
++
++    /// Returns once no stop runs in the prefix, or after `limit` seconds. A stop is bounded by its
++    /// own ten second wait on the server and the two second grace it gives leftovers.
++    public static func waitUntilStopped(_ prefix: URL, limit: TimeInterval = 30) async {
++        let deadline = Date().addingTimeInterval(limit)
++        while isStopping(prefix), Date() < deadline {
++            try? await Task.sleep(nanoseconds: 100_000_000)
++        }
++    }
++}
+```
+
+**File**: `Sources/HighballKit/WineRunner.swift` (modified, +5/-0)
+```diff
+@@ -174,6 +174,7 @@ public struct WineRunner: Sendable {
+         headerNote: String? = nil,
+         onOutput: (@Sendable (String) -> Void)? = nil
+     ) async throws -> LaunchResult {
++        await PrefixStops.waitUntilStopped(bottle.url)
+         try paths.ensure()
+         // A boot that died halfway would leave the bottle's real .NET shim set aside (see
+         // setAsideForeignMscoree); put it back before anything runs in this prefix. The boot
+@@ -336,6 +337,8 @@ public struct WineRunner: Sendable {
+     /// a link the Mac does not see), while `executable` still names the log and the checks.
+     @discardableResult
+     public func start(_ executable: URL, arguments: [String] = [], renderer: Renderer? = nil, extraEnvironment: [String: String] = [:], workingDirectory: URL? = nil, headerNote: String? = nil, program: String? = nil, onOutput: (@Sendable (String) -> Void)? = nil) async throws -> LaunchResult {
++        // A stop still running in this prefix would end this launch with it (see PrefixStops).
++        await PrefixStops.waitUntilStopped(bottle.url)
+         // First, while no server holds the hive: the syncs below start the environment's server.
+         let linkedSteamView = (try? SteamRegistryView.repair(prefix: bottle.url)) == true
+         let prefixVersion = Self.prefixWindowsVersion(prefix: bottle.url)
+@@ -586,6 +589,8 @@ public struct WineRunner: Sendable {
+     }
+ 
+     public func kill() throws -> [pid_t] {
++        PrefixStops.begin(bottle.url)
++        defer { PrefixStops.end(bottle.url) }
+         let env = try bottle.environment(engine: engine, renderer: .wined3d)
+         // `-k` fails when no server holds the lock, which is exactly the crashed-server case
+         // the reaper below exists for, so its failure must not end the stop early.
+```
+
+**File**: `Tests/HighballKitTests/PrefixStopsTests.swift` (added, +39/-0)
+```diff
+@@ -0,0 +1,39 @@
++import XCTest
++@testable import HighballKit
++
++/// A launch into an environment waits for a stop still running there: Play pressed right after
++/// Stop was ended by that stop's sweep of leftovers, or hung on the server going away (highball#862).
++final class PrefixStopsTests: XCTestCase {
++    func testALaunchWaitsForTheStopAndOnlyInItsOwnEnvironment() async throws {
++        let prefix = URL(fileURLWithPath: "/tmp/hb-prefixstops-\(UUID().uuidString)/bottles/Games")
++        let other = prefix.deletingLastPathComponent().appending(path: "Other")
++        XCTAssertFalse(PrefixStops.isStopping(prefix))
++        PrefixStops.begin(prefix)
++        PrefixStops.begin(prefix)   // two stops at once, the second ending last
++        XCTAssertTrue(PrefixStops.isStopping(prefix))
++        XCTAssertTrue(PrefixStops.isStopping(URL(fileURLWithPath: prefix.path + "/")), "the same folder however it's spelled")
++        XCTAssertFalse(PrefixStops.isStopping(other), "another environment starts at once")
++
++        let started = Date()
++        Task.detached {
++            try? await Task.sleep(nanoseconds: 300_000_000)
++            PrefixStops.end(prefix)
++            try? await Task.sleep(nanoseconds: 300_000_000)
++            PrefixStops.end(prefix)
++        }
++        await PrefixStops.waitUntilStopped(prefix)
++        let waited = Date().timeIntervalSince(started)
++        XCTAssertFalse(PrefixStops.isStopping(prefix))
++        XCTAssertGreaterThanOrEqual(waited, 0.55, "it waited for both stops")
++        XCTAssertLessThan(waited, 5)
++    }
++
++    func testAStopThatNeverEndsDoesNotHoldALaunchForever() async {
++        let prefix = URL(fileURLWithPath: "/tmp/hb-prefixstops-\(UUID().uuidString)/bottles/Stuck")
++        PrefixStops.begin(prefix)
++        defer { PrefixStops.end(prefix) }
++        let started = Date()
++        await PrefixStops.waitUntilStopped(prefix, limit: 0.3)
++        XCTAssertLessThan(Date().timeIntervalSince(started), 2)
++    }
++}
+```
+
+---
+
+### Incident Patch 3: `04fe4fa3` (2026-12-11)
+**Commit Message**: Merge pull request #900 from gauthierpiarrette/mac-steam-quit-881
+
+The strip's Quit reaches Steam for Mac games (#881)
+
+**File**: `Sources/HighballApp/AppState.swift` (modified, +7/-0)
+```diff
+@@ -3418,6 +3418,13 @@ final class AppState {
+                 }
+             }
+             let note = headerNote, servedRenderer = served
++            // What the wait looks for, in Details: a launch that never saw a running game, cured
++            // by reopening Highball, left nothing to tell which folder name it watched (highball#629).
++            await MainActor.run {
++                self.appendLog(game.installdir.isEmpty
++                    ? "\(game.name): Steam's record of it names no install folder, so its process can't be recognized"
++                    : "\(game.name): waiting for a process running from steamapps/common/\(game.installdir)")
++            }
+             let box = LaunchOutcome()
+             let log = logLine(box)
+             watchedLaunch(box) {
+```
+
+**File**: `Sources/HighballKit/MacSteam.swift` (modified, +3/-1)
+```diff
+@@ -43,10 +43,12 @@ public enum MacSteam {
+         return steamappsDirectories(root: root)
+             .flatMap { dir in
+                 // Resolved first, as SteamLibrary.games does: a symlinked steamapps lists as nothing.
++                // Each game knows its library, so its folder is known: the strip's Quit finds the
++                // game's processes there, and nothing was found before (highball#881).
+                 ((try? FileManager.default.contentsOfDirectory(at: dir.resolvingSymlinksInPath(), includingPropertiesForKeys: nil)) ?? [])
+                     .filter { $0.lastPathComponent.hasPrefix("appmanifest_") && $0.pathExtension == "acf" }
++                    .compactMap { SteamLibrary.parseManifest($0, libraryRoot: dir.deletingLastPathComponent()) }
+             }
+-            .compactMap { SteamLibrary.parseManifest($0) }
+             // A manifest the Windows client wrote is that client's game, not a Mac install (a shared
+             // library folder lists both).
+             .filter { $0.isReady && !$0.installedByWindowsSteam && $0.appid != 228980 && seen.insert($0.appid).inserted }
+```
+
+**File**: `Tests/HighballKitTests/MacSteamBuildTests.swift` (modified, +12/-0)
+```diff
+@@ -87,6 +87,18 @@ final class MacSteamBuildTests: EnglishCopyTestCase {
+         XCTAssertFalse(try XCTUnwrap(SteamLibrary.parseManifest(dir.appending(path: "appmanifest_588650.acf"))).installedByWindowsSteam)
+     }
+ 
++    /// The strip's Quit asks the apps running from the game's folder to quit. Without the library
++    /// the folder was unknown, so Quit found nothing for any Steam for Mac game (highball#881).
++    func testEachInstallKnowsItsFolder() throws {
++        let root = try macSteam([
++            "root": [(2379780, "Balatro", 4)],
++            "External Drive": [(588650, "Dead Cells", 4)],
++        ])
++        let folders = Dictionary(uniqueKeysWithValues: MacSteam.installedGames(root: root).map { ($0.appid, $0.installFolder?.standardizedFileURL.path) })
++        XCTAssertEqual(folders[2379780], root.appending(path: "steamapps/common/Balatro").standardizedFileURL.path)
++        XCTAssertEqual(folders[588650], root.deletingLastPathComponent().appending(path: "External Drive/steamapps/common/Dead Cells").standardizedFileURL.path)
++    }
++
+     func testNoSteamForMacIsNothingInstalled() {
+         let nowhere = FileManager.default.temporaryDirectory.appending(path: "hb-nosteam-\(UUID())")
+         XCTAssertEqual(MacSteam.installedGames(root: nowhere), [])
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #900** (2026-12-11): The strip's Quit reaches Steam for Mac games (#881) (@gauthierpiarrette)
+- **PR #892** (2026-12-11): Download Sikarugir's template and Wine 10 archive from our mirror (fresh setup 404, #886) (@gauthierpiarrette)
+- **PR #880** (2026-12-10): Play waits for a stop in progress, and the process list keeps names outside ASCII (@gauthierpiarrette)
+- **PR #867** (2026-12-12): The library has a list layout beside the cover grid (#856) (@mscipio)
 - **PR #864** (2026-12-08): Run the Highball CLI from the app executable (@himbeles)
 - **PR #863** (2026-12-05): A launcher counts as installed only when its program is there (#861) (@gauthierpiarrette)
-- **PR #855** (2026-12-04): The log sheet shows its output without a second Details (#842) (@gauthierpiarrette)
-- **PR #854** (2026-12-04): The app records the SDK it was built with, so macOS 26 and later draw its current look (#834) (@gauthierpiarrette)
-- **PR #846** (closed): Newer, simpler and less-sloppy UI redesign | Ready to merge (@komomorisan)
-- **PR #844** (2026-12-04): Use the install folder for pinned Unreal game sizes and Finder (@ZeLebo)
 
 ---
 
@@ -1483,39 +1337,33 @@ Run the Highball CLI from the app executable
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in Package.swift
+## X. The strip's Quit reaches Steam for Mac games (highball#881). Steam for Mac's ins
 
 **RULE**:
-When implementing operations in `Package.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in gauthierpiarrette/highball. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Sources/HighballKit/MacSteam.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in gauthierpiarrette/highball. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `2dc1b6f4`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `74d1dd6b`: The strip's Quit reaches Steam for Mac games (highball#881). Steam for Mac's installs were read without their library folder, so a game's folder was unknown and Quit found no process to ask: pressing it did nothing for any Steam for Mac game, while Command Q worked. Each manifest now carries the library it was read from. A hardened-runtime binary without the Apple events entitlement, as Highball is, quits a regular app this way (measured on a test app, which ran its own quit handler). The library's Show in Finder now also appears for these games. MacSteamBuildTests pass, the new test fails without the change.. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `Package.swift`.
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `Sources/HighballKit/MacSteam.swift`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```swift
 // Verified production-grade fix pattern:
-        .target(
-            name: "HighballCLI",
-            dependencies: ["HighballKit", .product(name: "ArgumentParser", package: "swift-argument-parser")]),
-        .executableTarget(name: "highball", dependencies: ["HighballCLI"]),
-            dependencies: ["HighballCLI", "HighballKit", .product(name: "Sparkle", package: "Sparkle")],
+                // Each game knows its library, so its folder is known: the strip's Quit finds the
+                // game's processes there, and nothing was found before (highball#881).
+                    .compactMap { SteamLibrary.parseManifest($0, libraryRoot: dir.deletingLastPathComponent()) }
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```swift
 // Induced defect failure mode:
-        .executableTarget(
-            name: "highball",
-            dependencies: ["HighballKit", .product(name: "ArgumentParser", package: "swift-argument-parser")],
-            path: "Sources/highball"),
-            dependencies: ["HighballKit", .product(name: "Sparkle", package: "Sparkle")],
+            .compactMap { SteamLibrary.parseManifest($0) }
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `2dc1b6f4` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `74d1dd6b` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

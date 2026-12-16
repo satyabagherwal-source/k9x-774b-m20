@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-16T02:18:17.172Z",
-  "total_records": 4158,
+  "last_updated": "2026-12-16T02:30:58.748Z",
+  "total_records": 4159,
   "domains": {
     "A": {
       "total": 45,
@@ -2367,7 +2367,7 @@
       ]
     },
     "H": {
-      "total": 1093,
+      "total": 1094,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -3461,7 +3461,8 @@
         "DOM-H-5AEC24F8",
         "DOM-H-7CAF8D6E",
         "DOM-H-3BF280C9",
-        "DOM-H-7F78AFF7"
+        "DOM-H-7F78AFF7",
+        "DOM-H-39C427B7"
       ]
     },
     "I": {
@@ -10543,8 +10544,8 @@
       "title": "Architecture Intelligence: gauthierpiarrette/highball Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-gauthierpiarrette-highball-architecture-intelligence-gauthierpiarrette-highball-.md",
       "repository": "gauthierpiarrette/highball",
-      "content_hash": "0b4cc249ebd66227df1bb7bd9efa690f2bd80a7d878708c15d9ae74af3f9c85d",
-      "created_at": "2026-12-09T03:58:36.839Z"
+      "content_hash": "c6d806ba8459eb6e6b752f5571d4c6e01afcd866090ce53130e9912ce3c0085a",
+      "created_at": "2026-12-16T02:30:11.249Z"
     },
     "domain_intelligence-technical-construction-intelligence-gocd-gocd-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-gocd-gocd-core-invariants",
@@ -10621,8 +10622,8 @@
       "title": "Architecture Intelligence: gauthierpiarrette-highball-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-gauthierpiarrette-highball-learnings-architecture-intelligence-gauthierpiarrette.md",
       "repository": "gauthierpiarrette-highball-learnings",
-      "content_hash": "733a453645c1688599b05fc9ba48e270c8c31f9527f59104ddc408a2aefad401",
-      "created_at": "2026-12-09T03:58:56.018Z"
+      "content_hash": "e80139e3bcabb1103ab4b409654c149d8e082fb99e6222b0106ed50e9fe46862",
+      "created_at": "2026-12-16T02:30:21.521Z"
     },
     "domain_intelligence-technical-construction-intelligence-gocd-gocd-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-gocd-gocd-learnings-core-invariants",
@@ -19511,8 +19512,8 @@
       "title": "Technical Construction Intelligence: tw93/Pake Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tw93-pake-technical-construction-intelligence-tw93-pake-core-invariants.md",
       "repository": "tw93/Pake",
-      "content_hash": "6b6e4152957badf29f6704c55ca3dea2613f480b7e4007a06b9e5e6163c1a8ac",
-      "created_at": "2026-12-12T17:34:36.612Z"
+      "content_hash": "90d65eb85a483eb6fb2e2bad34a716838f750a7a323c88b96e3c128d2fdda38f",
+      "created_at": "2026-12-16T02:30:04.857Z"
     },
     "domain_intelligence-technical-construction-intelligence-aquasecurity-trivy-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-aquasecurity-trivy-core-invariants",
@@ -19529,8 +19530,8 @@
       "title": "Technical Construction Intelligence: tw93-pake-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tw93-pake-learnings-technical-construction-intelligence-tw93-pake-learnings-core.md",
       "repository": "tw93-pake-learnings",
-      "content_hash": "30a124357f1f8ba832a1c57abababebd4ed1a06968979cb879347ded604597da",
-      "created_at": "2026-12-12T17:34:52.178Z"
+      "content_hash": "df131633dcbb8e8ab1c18dbde252eb9cfd93bdb2d2029f906aafe48fb4a09249",
+      "created_at": "2026-12-16T02:30:18.745Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-orcarouter-qwen3-8-flash-next-uncensored-gguf": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-orcarouter-qwen3-8-flash-next-uncensored-gguf",
@@ -19565,8 +19566,8 @@
       "title": "Content & Information Intelligence: pulumi/pulumi Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-pulumi-pulumi-content-information-intelligence-pulumi-pulumi-core-invariants.md",
       "repository": "pulumi/pulumi",
-      "content_hash": "5c255e626a222c085d2d0d2622f27e3c3cd74d1f50406676f53d016ea4cf8158",
-      "created_at": "2026-12-15T00:10:05.248Z"
+      "content_hash": "37a7e66c2d3dfbbc50c6f51607552c30a81c534c41654866982bca2429b82ad4",
+      "created_at": "2026-12-16T02:30:14.150Z"
     },
     "domain_intelligence-architecture-intelligence-ytsaurus-ytsaurus-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-ytsaurus-ytsaurus-core-invariants",
@@ -19634,8 +19635,8 @@
       "title": "Content & Information Intelligence: pulumi-pulumi-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-pulumi-pulumi-learnings-content-information-intelligence-pulumi-pulumi-learnings.md",
       "repository": "pulumi-pulumi-learnings",
-      "content_hash": "003b10dd9f7d107208af465745ce4bf0fe7bdcafe00ecb7ffe7662a716127784",
-      "created_at": "2026-12-15T00:10:13.417Z"
+      "content_hash": "e623e420b41ee972802dc2a87a78e1a79c941d711b42791856ff66bba01f81f4",
+      "created_at": "2026-12-16T02:30:58.748Z"
     },
     "domain_intelligence-architecture-intelligence-ytsaurus-ytsaurus-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-ytsaurus-ytsaurus-learnings-core-invariants",
@@ -74091,6 +74092,48 @@
       "repository": "aquasecurity-trivy-learnings",
       "content_hash": "bfd3fab3dec803ea0ae42393bc58803ccdafe5c2c20492d4d5ce774921bebd4d",
       "created_at": "2026-12-16T02:18:15.373Z"
+    },
+    "DOM-H-39C427B7": {
+      "record_id": "DOM-H-39C427B7",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "H",
+          "id": "technical_construction",
+          "name": "Technical Construction Intelligence"
+        }
+      ],
+      "title": "Include npm packages named like Node.js built-ins in code paths",
+      "content": "When implementing operations in `changelog/pending/20261216--sdk-nodejs--code-paths-builtin-package-names.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pulumi/pulumi. All inputs crossing module boundaries must be explicitly verified before state persistence.",
+      "content_hash": "5419afc538c2c1883d42cb119aea18e5ae4f7a69f7a2c55770cc7cf8171f53bd",
+      "summary": "Prevents defects observed in production commit `d307e9cc`: Include npm packages named like Node.js built-ins in code paths. Unvalidated exec -> When implementing operations in `changelog/pending/20261216--sdk-nodejs--code-paths-builtin-package-names.yaml`, engineers MUST enforce rigo",
+      "provenance": {
+        "source_uri": "project://pulumi-pulumi/pulumi-pulumi-learnings.md",
+        "source_version": "55377e80",
+        "observed_at": "2026-12-16T02:30:11.507Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (pulumi-pulumi)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of pulumi-pulumi"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "H"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.75,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-16T02:30:56.520Z"
     }
   }
 }

@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-16T02:18:10.252Z",
-    "lastVerified": "2026-12-16T02:18:10.252Z",
+    "lastChecked": "2026-12-16T02:30:17.340Z",
+    "lastVerified": "2026-12-16T02:30:17.340Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -323,8 +323,8 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-16T01:40:44.858Z",
-    "lastVerified": "2026-12-16T01:40:44.858Z",
+    "lastChecked": "2026-12-16T02:30:14.325Z",
+    "lastVerified": "2026-12-16T02:30:14.325Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
@@ -2231,12 +2231,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "aleo-labs-protocol-snarkos": {
-    "name": "aleo-labs-protocol/snarkOS",
+    "name": "snarkOS",
     "officialUrl": "https://github.com/aleo-labs-protocol/snarkOS",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-15T20:24:35.327Z",
-    "lastVerified": "2026-12-15T20:24:35.327Z",
+    "lastChecked": "2026-12-16T02:30:09.119Z",
+    "lastVerified": "2026-12-16T02:30:09.119Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-aleo-labs-protocol-snarkos",
@@ -2245,7 +2245,8 @@
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "a19c324f"
   },
   "paradedb-paradedb": {
     "name": "paradedb/paradedb",
@@ -3406,9 +3407,9 @@
   "featureform-featureform": {
     "name": "featureform",
     "officialUrl": "https://github.com/featureform/featureform",
-    "lastChecked": "2026-12-14T21:50:24.350Z",
+    "lastChecked": "2026-12-16T02:30:11.803Z",
     "revisionIdentifier": "dc8b9fca",
-    "lastVerified": "2026-12-14T21:50:24.350Z"
+    "lastVerified": "2026-12-16T02:30:11.803Z"
   },
   "pemistahl-grex": {
     "name": "grex",
@@ -4655,14 +4656,14 @@
     "officialUrl": "https://github.com/pulumi/pulumi",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-15T00:10:02.839Z",
-    "lastVerified": "2026-12-15T00:10:02.839Z",
+    "lastChecked": "2026-12-16T02:30:11.500Z",
+    "lastVerified": "2026-12-16T02:30:11.500Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-pulumi-pulumi",
-    "contentHash": "3fb06f0b8c8f75327d92930bdec09c886e09a747484896b0e1620f28d96d3c64",
+    "contentHash": "e4f981c71b8f6c0a603c4db63434b8f7c7225fd7fe7269e2f2355ebb5800e872",
     "promotedRulesCount": 1,
-    "recentFixesCount": 0,
+    "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -8100,11 +8101,21 @@
     "lastVerified": "2026-12-14T12:59:06.050Z"
   },
   "tw93-pake": {
-    "name": "Pake",
+    "name": "tw93/Pake",
     "officialUrl": "https://github.com/tw93/Pake",
-    "lastChecked": "2026-12-14T13:16:46.122Z",
-    "revisionIdentifier": "c7138268",
-    "lastVerified": "2026-12-14T13:16:46.122Z"
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-16T02:30:02.185Z",
+    "lastVerified": "2026-12-16T02:30:02.185Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-tw93-pake",
+    "contentHash": "97f028dbe7d3363f7f471782bbae073fdda2dab2ce864c6bd0cb702e1953e6ad",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 1,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "hf-vllm-sr-d3": {
     "name": "vllm-sr/d3",
@@ -11341,6 +11352,30 @@
     "contentHash": "f370ef4c1e8d38122c9a3302143a95844c7402bb7805c1a39129fa9c87e39c8c",
     "promotedRulesCount": 1,
     "recentFixesCount": 1,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "syntax-tree-unist": {
+    "name": "unist",
+    "officialUrl": "https://github.com/syntax-tree/unist",
+    "lastChecked": "2026-12-16T02:30:01.598Z",
+    "revisionIdentifier": "8b10b611",
+    "lastVerified": "2026-12-16T02:30:01.598Z"
+  },
+  "gauthierpiarrette-highball": {
+    "name": "gauthierpiarrette/highball",
+    "officialUrl": "https://github.com/gauthierpiarrette/highball",
+    "sourceType": "github",
+    "technology": "Swift",
+    "lastChecked": "2026-12-16T02:30:08.573Z",
+    "lastVerified": "2026-12-16T02:30:08.573Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-gauthierpiarrette-highball",
+    "contentHash": "f1c9a9d08abffc38fcdb5d36fcf17779d2e9dda74a8ee89bd963b808c002a5b8",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 4,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"

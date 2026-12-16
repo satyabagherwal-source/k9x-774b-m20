@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-16T02:18:16.889Z",
+  "last_updated": "2026-12-16T02:30:58.344Z",
   "directives": [
     {
       "id": "CD-001",
@@ -154145,6 +154145,59 @@
       "source_repo": "mitmproxy-mitmproxy",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-8C3B43-reopen-main-for-development.md",
+      "staged_date": "2026-12-16"
+    },
+    {
+      "id": "CD-J2JB",
+      "directive_title": "build every format in an arm64 --targets list",
+      "source_repo": "tw93/Pake",
+      "source_commit": "5bbee0a7",
+      "staged_file": "11_INBOX/candidate-directives/CD-J2JB-build-every-format-in-an-arm64-targets-list.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-16",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-JFF4",
+      "directive_title": "The strip's Quit reaches Steam for Mac games (highball#881). Steam for Mac's ins",
+      "source_repo": "gauthierpiarrette-highball-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-JFF4-the-strip-s-quit-reaches-steam-for-mac-games-highball-881-steam-for-mac-s-ins.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-16",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-K84N",
+      "directive_title": "Include npm packages named like Node.js built-ins in code paths",
+      "source_repo": "pulumi-pulumi-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-K84N-include-npm-packages-named-like-node-js-built-ins-in-code-paths.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-16",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-JD7X",
+      "directive_title": "cli): build every format in an arm64 --targets list",
+      "source_repo": "tw93-pake-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-JD7X-cli-build-every-format-in-an-arm64-targets-list.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-16",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-7CBAE9",
+      "directive_title": "The strip's Quit reaches Steam for Mac games (highball#881). Steam for Mac's ins",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "gauthierpiarrette-highball",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-7CBAE9-the-strip-s-quit-reaches-steam-for-mac-g.md",
       "staged_date": "2026-12-16"
     }
   ]

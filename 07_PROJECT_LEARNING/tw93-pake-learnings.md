@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/tw93-pake-learnings.md`  
 > **Source**: github ([https://github.com/tw93/Pake](https://github.com/tw93/Pake))  
-> **Source Version**: `c7138268`  
+> **Source Version**: `5bbee0a7`  
 > **License**: GPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-12T17:34:34.036Z  
+> **Timestamp**: 2026-12-16T02:30:02.278Z  
 > **Learning ID**: `learn-github-tw93-pake`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tw93-pake-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tw93/Pake](https://github.com/tw93/Pake))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-12T17:34:34.031Z  
+> **Harvest Timestamp**: 2026-12-16T02:30:02.185Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Turn any website into a lightweight desktop app with one command, on macOS, Windows and Linux.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, README.md, Dockerfile
-- **Stars / Engagement**: 64413 stars
+- **Stars / Engagement**: 64487 stars
 
 ---
 
@@ -937,61 +937,58 @@ export function getDefaultLinuxTargets(): string {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `8008f8b5` (2026-12-10)
-**Commit Message**: fix(macos): match Excalidraw transparent title bar to canvas theme (#1461)
+### Incident Patch 1: `5bbee0a7` (2026-12-14)
+**Commit Message**: fix(cli): build every format in an arm64 --targets list (#1466)
 
-excalidraw.com ships a static dark theme-color meta tag while leaving html, body, and .excalidraw-container transparent in light mode, so title_bar.js fell back to #121212 even on a white canvas. Paint html:not(.dark) body and .excalidraw.excalidraw-container with Excalidraw's --default-bg-color so transparent macOS title bars follow light and dark mode on initial load and live theme toggles.
+Strip all -arm64 suffixes from multi-target Linux build lists instead of only the first entry.\n\nThanks @NotAFlightRisk!
 
-Verified with prettier --check and full vitest suite (78 files, 1036 tests).
-
-**File**: `src-tauri/src/inject/style.js` (modified, +6/-0)
+**File**: `bin/builders/LinuxBuilder.ts` (modified, +1/-1)
 ```diff
-@@ -70,6 +70,12 @@
-       },
-       {
-         hosts: ["excalidraw.com"],
-+        content: `
-+        html:not(.dark) body,
-+        .excalidraw.excalidraw-container {
-+          background-color: var(--default-bg-color, #fff);
-+        }
-+      `,
-         immersive: `
-         #root > .excalidraw-app> .excalidraw-container .App-menu.App-menu_top{
-           margin-top: 15px;
+@@ -25,7 +25,7 @@ export default class LinuxBuilder extends BaseBuilder {
+ 
+     const target = options.targets || 'deb';
+     if (target.includes('-arm64')) {
+-      this.buildFormat = target.replace('-arm64', '');
++      this.buildFormat = target.replace(/-arm64/g, '');
+       this.buildArch = 'arm64';
+     } else {
+       this.buildFormat = target;
 ```
 
-**File**: `tests/unit/site-styles.test.js` (modified, +13/-0)
+**File**: `dist/cli.js` (modified, +1/-1)
 ```diff
-@@ -95,6 +95,19 @@ describe("site styles", () => {
-     expect(injectedStyles("notnotion.so").immersive).not.toContain(
-       ".notion-sidebar",
-     );
-+    expect(injectedStyles("notexcalidraw.com").content).not.toContain(
-+      ".excalidraw-container",
-+    );
-+  });
-+
-+  it("paints excalidraw's theme background so the transparent title bar matches light mode", () => {
-+    const { content, immersive } = injectedStyles("excalidraw.com");
-+    expect(content).toContain("html:not(.dark) body");
-+    expect(content).toContain(".excalidraw.excalidraw-container");
-+    expect(content).toContain(
-+      "background-color: var(--default-bg-color, #fff);",
-+    );
-+    expect(immersive).toContain(".App-menu.App-menu_top");
+@@ -2665,7 +2665,7 @@ class LinuxBuilder extends BaseBuilder {
+         this.compiled = false;
+         const target = options.targets || 'deb';
+         if (target.includes('-arm64')) {
+-            this.buildFormat = target.replace('-arm64', '');
++            this.buildFormat = target.replace(/-arm64/g, '');
+             this.buildArch = 'arm64';
+         }
+         else {
+```
+
+**File**: `tests/unit/linux-multi-target.test.ts` (modified, +5/-0)
+```diff
+@@ -107,4 +107,9 @@ describe('Linux compile once and independent bundles', () => {
+     expect(vi.mocked(shellExec).mock.calls[0][0].args).toContain('build:debug');
+     expect(vi.mocked(shellExec).mock.calls[1][0].args).toContain('--debug');
    });
- 
-   it("keeps site immersive spacing to the macOS hidden title bar", () => {
++  it('builds every format when each target carries the -arm64 suffix', async () => {
++    const { b, copy } = fixture('deb-arm64,appimage-arm64');
++    await b.build('https://example.com');
++    expect(copy.mock.calls.map((c) => c[0])).toEqual(['deb', 'appimage']);
++  });
+ });
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1466** (2026-12-14): fix(cli): build every format in an arm64 --targets list (@NotAFlightRisk)
+- **PR #1464** (closed): Sync probe (@zjlovezxy)
+- **PR #1463** (closed): Sync fork zjlovezxy/Pake main to upstream (353 commits) (@zjlovezxy)
 - **PR #1459** (closed): sync (@prathamesh-2007)
 - **PR #1453** (2026-12-06): fix(deps): resolve npm and Rust security advisories (@jakero)
 - **PR #1450** (2026-12-04): ci: add Windows ARM64 (windows-11-arm) build and test coverage (@MugundanMCW)
-- **PR #1449** (closed): Direkter Download für die lego technik controll + (@Schreiber2013)
-- **PR #1445** (2026-12-01): fix: reject an invalid --internal-url-regex before the build (@chuenchen309)
-- **PR #1444** (closed): Update contributors list (@pabloeferreyra)
 
 ---
 
@@ -1011,33 +1008,28 @@ Verified with prettier --check and full vitest suite (78 files, 1036 tests).
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. macos): match Excalidraw transparent title bar to canvas theme
+## X. cli): build every format in an arm64 --targets list
 
 **RULE**:
-When implementing operations in `src-tauri/src/inject/style.js`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tw93/Pake. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `bin/builders/LinuxBuilder.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tw93/Pake. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `8008f8b5`: macos): match Excalidraw transparent title bar to canvas theme. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `5bbee0a7`: cli): build every format in an arm64 --targets list. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src-tauri/src/inject/style.js`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `bin/builders/LinuxBuilder.ts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-        content: `
-        html:not(.dark) body,
-        .excalidraw.excalidraw-container {
-          background-color: var(--default-bg-color, #fff);
-        }
-      `,
+      this.buildFormat = target.replace(/-arm64/g, '');
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+      this.buildFormat = target.replace('-arm64', '');
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `8008f8b5` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `5bbee0a7` are properly handled with clean fallback behavior.

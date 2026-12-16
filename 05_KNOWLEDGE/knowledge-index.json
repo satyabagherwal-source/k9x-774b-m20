@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-16T02:18:17.444Z",
+  "last_updated": "2026-12-16T02:30:59.108Z",
   "total_verified_learnings": 9329,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 36325,
+  "total_items": 36332,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113258,10 +113258,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-gauthierpiarrette-highball-architecture-intelligence-gauthierpiarrette-highball-.md",
       "title": "Architecture Intelligence: gauthierpiarrette/highball Core Invariants",
       "repository": "gauthierpiarrette/highball",
-      "source_version": "2dc1b6f4",
-      "content_hash": "0b4cc249ebd66227df1bb7bd9efa690f2bd80a7d878708c15d9ae74af3f9c85d",
+      "source_version": "ed0b0a0d",
+      "content_hash": "c6d806ba8459eb6e6b752f5571d4c6e01afcd866090ce53130e9912ce3c0085a",
       "domain_letter": "G",
-      "persisted_at": "2026-12-09T03:58:36.839Z"
+      "persisted_at": "2026-12-16T02:30:11.249Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-gauthierpiarrette-highball": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-gauthierpiarrette-highball",
@@ -113270,10 +113270,10 @@
       "relative_path": "08_VERIFICATION/gauthierpiarrette-highball-verification-protocol-empirical-defect-shield-for-gau.md",
       "title": "Verification Protocol: Empirical Defect Shield for gauthierpiarrette/highball",
       "repository": "gauthierpiarrette/highball",
-      "source_version": "2dc1b6f4",
-      "content_hash": "879e8e0d293f24b881b9595d215f55d9e3773096271390bcedd2935fbcd361b4",
+      "source_version": "ed0b0a0d",
+      "content_hash": "dbe94430527ea33832e91a54ed2122f25072049ae88cb23987883fa5bc5eb9d3",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T03:58:37.260Z"
+      "persisted_at": "2026-12-16T02:30:11.737Z"
     },
     "candidate_directive-build-deps-dev-bump-aquasec-trivy-from-0-76-1-to-0-76-2-in-docker-14733": {
       "item_id": "candidate_directive-build-deps-dev-bump-aquasec-trivy-from-0-76-1-to-0-76-2-in-docker-14733",
@@ -113343,9 +113343,9 @@
       "title": "Architecture Intelligence: gauthierpiarrette-highball-learnings Core Invariants",
       "repository": "gauthierpiarrette-highball-learnings",
       "source_version": "HEAD",
-      "content_hash": "733a453645c1688599b05fc9ba48e270c8c31f9527f59104ddc408a2aefad401",
+      "content_hash": "e80139e3bcabb1103ab4b409654c149d8e082fb99e6222b0106ed50e9fe46862",
       "domain_letter": "G",
-      "persisted_at": "2026-12-09T03:58:56.018Z"
+      "persisted_at": "2026-12-16T02:30:21.521Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-gauthierpiarrette-highball-lea": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-gauthierpiarrette-highball-lea",
@@ -113355,9 +113355,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for gauthierpiarrette-highball-learnings",
       "repository": "gauthierpiarrette-highball-learnings",
       "source_version": "HEAD",
-      "content_hash": "55f4edee519ea80bb4040c47faf3b51dd5cbb2a787c68df5aa327380b9b7465d",
+      "content_hash": "51e0e9fdea9f74e2565d855ecf2afe342fd049e1f886f6af29d0ae6d9bbdb77d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T03:58:56.413Z"
+      "persisted_at": "2026-12-16T02:30:21.833Z"
     },
     "domain_intelligence-technical-construction-intelligence-gocd-gocd-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-gocd-gocd-learnings-core-invariants",
@@ -246729,8 +246729,8 @@
       "slug": "tw93-pake",
       "platform": "github",
       "source_url": "https://github.com/tw93/Pake",
-      "source_version": "c7138268",
-      "content_hash": "83597c9b0207563267cf15097c520300f3a5b9de5dd1fe4f09d392463e948059",
+      "source_version": "5bbee0a7",
+      "content_hash": "97f028dbe7d3363f7f471782bbae073fdda2dab2ce864c6bd0cb702e1953e6ad",
       "dossier_path": "07_PROJECT_LEARNING/tw93-pake-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/tw93-pake-learnings.md",
       "promoted_rules": [
@@ -246813,6 +246813,11 @@
           "number": 13732,
           "title": "match Excalidraw transparent title bar to canvas theme",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14287,
+          "title": "build every format in an arm64 --targets list",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -246820,7 +246825,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-12T17:34:35.497Z",
+      "verified_at": "2026-12-16T02:30:03.630Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -246862,10 +246867,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tw93-pake-technical-construction-intelligence-tw93-pake-core-invariants.md",
       "title": "Technical Construction Intelligence: tw93/Pake Core Invariants",
       "repository": "tw93/Pake",
-      "source_version": "c7138268",
-      "content_hash": "6b6e4152957badf29f6704c55ca3dea2613f480b7e4007a06b9e5e6163c1a8ac",
+      "source_version": "5bbee0a7",
+      "content_hash": "90d65eb85a483eb6fb2e2bad34a716838f750a7a323c88b96e3c128d2fdda38f",
       "domain_letter": "H",
-      "persisted_at": "2026-12-12T17:34:36.612Z"
+      "persisted_at": "2026-12-16T02:30:04.857Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-tw93-pake": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-tw93-pake",
@@ -246874,10 +246879,10 @@
       "relative_path": "08_VERIFICATION/tw93-pake-verification-protocol-empirical-defect-shield-for-tw93-pake.md",
       "title": "Verification Protocol: Empirical Defect Shield for tw93/Pake",
       "repository": "tw93/Pake",
-      "source_version": "c7138268",
-      "content_hash": "16dfa63ef5f3e6280b7a841f2df0098959149118f2d8bd3ffd5ac3f94dbb4b97",
+      "source_version": "5bbee0a7",
+      "content_hash": "fec11b0730bea8270e5062c00cbf9b5aa74d16ad23528bc774e190281f216c7a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T17:34:36.975Z"
+      "persisted_at": "2026-12-16T02:30:05.245Z"
     },
     "learn-github-aquasecurity-trivy": {
       "learning_id": "learn-github-aquasecurity-trivy",
@@ -247118,9 +247123,9 @@
       "title": "Technical Construction Intelligence: tw93-pake-learnings Core Invariants",
       "repository": "tw93-pake-learnings",
       "source_version": "HEAD",
-      "content_hash": "30a124357f1f8ba832a1c57abababebd4ed1a06968979cb879347ded604597da",
+      "content_hash": "df131633dcbb8e8ab1c18dbde252eb9cfd93bdb2d2029f906aafe48fb4a09249",
       "domain_letter": "H",
-      "persisted_at": "2026-12-12T17:34:52.178Z"
+      "persisted_at": "2026-12-16T02:30:18.745Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-tw93-pake-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-tw93-pake-learnings",
@@ -247130,9 +247135,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for tw93-pake-learnings",
       "repository": "tw93-pake-learnings",
       "source_version": "HEAD",
-      "content_hash": "36d07c61a970ede11e61b6e4fa19db06b98ee75ab4140261b57b78bd7588336e",
+      "content_hash": "e319a51467485ee18712f5c43472655742b472287fcf5c7afba7c47ad773749b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T17:34:52.487Z"
+      "persisted_at": "2026-12-16T02:30:19.110Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-orcarouter-qwen3-8-flash-next-uncensored-gguf": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-orcarouter-qwen3-8-flash-next-uncensored-gguf",
@@ -247245,8 +247250,8 @@
       "slug": "pulumi-pulumi",
       "platform": "github",
       "source_url": "https://github.com/pulumi/pulumi",
-      "source_version": "7adb0714",
-      "content_hash": "3fb06f0b8c8f75327d92930bdec09c886e09a747484896b0e1620f28d96d3c64",
+      "source_version": "55377e80",
+      "content_hash": "e4f981c71b8f6c0a603c4db63434b8f7c7225fd7fe7269e2f2355ebb5800e872",
       "dossier_path": "07_PROJECT_LEARNING/pulumi-pulumi-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/pulumi-pulumi-learnings.md",
       "promoted_rules": [
@@ -247374,6 +247379,11 @@
           "number": 14073,
           "title": "Escape schema metadata written to the generated setup.py",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14289,
+          "title": "Include npm packages named like Node.js built-ins in code paths",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -247381,7 +247391,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-15T00:10:04.154Z",
+      "verified_at": "2026-12-16T02:30:12.904Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -247423,10 +247433,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-pulumi-pulumi-content-information-intelligence-pulumi-pulumi-core-invariants.md",
       "title": "Content & Information Intelligence: pulumi/pulumi Core Invariants",
       "repository": "pulumi/pulumi",
-      "source_version": "7adb0714",
-      "content_hash": "5c255e626a222c085d2d0d2622f27e3c3cd74d1f50406676f53d016ea4cf8158",
+      "source_version": "55377e80",
+      "content_hash": "37a7e66c2d3dfbbc50c6f51607552c30a81c534c41654866982bca2429b82ad4",
       "domain_letter": "I",
-      "persisted_at": "2026-12-15T00:10:05.248Z"
+      "persisted_at": "2026-12-16T02:30:14.150Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-pulumi-pulumi": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-pulumi-pulumi",
@@ -247435,10 +247445,10 @@
       "relative_path": "08_VERIFICATION/pulumi-pulumi-verification-protocol-empirical-defect-shield-for-pulumi-pulumi.md",
       "title": "Verification Protocol: Empirical Defect Shield for pulumi/pulumi",
       "repository": "pulumi/pulumi",
-      "source_version": "7adb0714",
-      "content_hash": "9967bb9b3780a590bbdf75c61d77712ed9afa07ae5207376686c47772c60e330",
+      "source_version": "55377e80",
+      "content_hash": "f5bd4cec8e9beb646f799fca0656cfc9d4706d6252982756a26ac0d1bc04a77e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T00:10:05.538Z"
+      "persisted_at": "2026-12-16T02:30:14.470Z"
     },
     "learn-github-ytsaurus-ytsaurus": {
       "learning_id": "learn-github-ytsaurus-ytsaurus",
@@ -247673,9 +247683,9 @@
       "title": "Content & Information Intelligence: pulumi-pulumi-learnings Core Invariants",
       "repository": "pulumi-pulumi-learnings",
       "source_version": "HEAD",
-      "content_hash": "003b10dd9f7d107208af465745ce4bf0fe7bdcafe00ecb7ffe7662a716127784",
+      "content_hash": "e623e420b41ee972802dc2a87a78e1a79c941d711b42791856ff66bba01f81f4",
       "domain_letter": "I",
-      "persisted_at": "2026-12-15T00:10:13.417Z"
+      "persisted_at": "2026-12-16T02:30:58.748Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-pulumi-pulumi-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-pulumi-pulumi-learnings",
@@ -247685,9 +247695,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for pulumi-pulumi-learnings",
       "repository": "pulumi-pulumi-learnings",
       "source_version": "HEAD",
-      "content_hash": "af6bba694eaf259b1ac89235661378dfa2eac6907c03d16c11b7e83bc67c3c4d",
+      "content_hash": "1f3abbc74ac6a958129f0a95cd4981329d3fdaf06537dd63772ffdb031098690",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T00:10:13.693Z"
+      "persisted_at": "2026-12-16T02:30:59.108Z"
     },
     "domain_intelligence-architecture-intelligence-ytsaurus-ytsaurus-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-ytsaurus-ytsaurus-learnings-core-invariants",
@@ -286085,8 +286095,8 @@
       "slug": "gauthierpiarrette-highball",
       "platform": "github",
       "source_url": "https://github.com/gauthierpiarrette/highball",
-      "source_version": "2dc1b6f4",
-      "content_hash": "9d2dc7a4a405db261a3b3e75025104a0b203e39c394e0d75f442578fe607696c",
+      "source_version": "ed0b0a0d",
+      "content_hash": "f1c9a9d08abffc38fcdb5d36fcf17779d2e9dda74a8ee89bd963b808c002a5b8",
       "dossier_path": "07_PROJECT_LEARNING/gauthierpiarrette-highball-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/gauthierpiarrette-highball-learnings.md",
       "promoted_rules": [
@@ -286129,6 +286139,11 @@
           "number": 13043,
           "title": "Empirical Invariant Guard in Package.swift",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14288,
+          "title": "The strip's Quit reaches Steam for Mac games (highball#881). Steam for Mac's ins",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -286136,7 +286151,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T03:58:35.602Z",
+      "verified_at": "2026-12-16T02:30:09.949Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -508487,6 +508502,96 @@
       "content_hash": "bfd3fab3dec803ea0ae42393bc58803ccdafe5c2c20492d4d5ce774921bebd4d",
       "domain_letter": "K",
       "persisted_at": "2026-12-16T02:18:15.373Z"
+    },
+    "rule-14287": {
+      "learning_id": "rule-14287",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14287,
+      "title": "build every format in an arm64 --targets list",
+      "source_url": "https://github.com/tw93/Pake",
+      "source_version": "5bbee0a7",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-16T02:30:03.630Z"
+    },
+    "candidate_directive-build-every-format-in-an-arm64-targets-list": {
+      "item_id": "candidate_directive-build-every-format-in-an-arm64-targets-list",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-J2JB-build-every-format-in-an-arm64-targets-list.md",
+      "title": "build every format in an arm64 --targets list",
+      "repository": "tw93/Pake",
+      "source_version": "5bbee0a7",
+      "content_hash": "e1c25f2de03a3ad23e34e98d3b52e60ece7a8af95e8c46a988235c53d6cc3ded",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-16T02:30:04.440Z"
+    },
+    "rule-14288": {
+      "learning_id": "rule-14288",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14288,
+      "title": "The strip's Quit reaches Steam for Mac games (highball#881). Steam for Mac's ins",
+      "source_url": "https://github.com/gauthierpiarrette/highball",
+      "source_version": "ed0b0a0d",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-16T02:30:09.949Z"
+    },
+    "candidate_directive-the-strip-s-quit-reaches-steam-for-mac-games-highball-881-steam-for-mac-s-ins": {
+      "item_id": "candidate_directive-the-strip-s-quit-reaches-steam-for-mac-games-highball-881-steam-for-mac-s-ins",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-JFF4-the-strip-s-quit-reaches-steam-for-mac-games-highball-881-steam-for-mac-s-ins.md",
+      "title": "The strip's Quit reaches Steam for Mac games (highball#881). Steam for Mac's ins",
+      "repository": "gauthierpiarrette-highball-learnings",
+      "source_version": "HEAD",
+      "content_hash": "c8a5daecdf98ec9b127782a394df4e5ff374e22d754849550102c7f03933ca62",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-16T02:30:21.136Z"
+    },
+    "rule-14289": {
+      "learning_id": "rule-14289",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14289,
+      "title": "Include npm packages named like Node.js built-ins in code paths",
+      "source_url": "https://github.com/pulumi/pulumi",
+      "source_version": "55377e80",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-16T02:30:12.904Z"
+    },
+    "candidate_directive-include-npm-packages-named-like-node-js-built-ins-in-code-paths": {
+      "item_id": "candidate_directive-include-npm-packages-named-like-node-js-built-ins-in-code-paths",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-K84N-include-npm-packages-named-like-node-js-built-ins-in-code-paths.md",
+      "title": "Include npm packages named like Node.js built-ins in code paths",
+      "repository": "pulumi-pulumi-learnings",
+      "source_version": "HEAD",
+      "content_hash": "92b4b12b78f6a94c84f7cd4e61e888a67e0fd3ce56d370aae54fcb62a41c232e",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-16T02:30:58.344Z"
+    },
+    "candidate_directive-cli-build-every-format-in-an-arm64-targets-list": {
+      "item_id": "candidate_directive-cli-build-every-format-in-an-arm64-targets-list",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-JD7X-cli-build-every-format-in-an-arm64-targets-list.md",
+      "title": "cli): build every format in an arm64 --targets list",
+      "repository": "tw93-pake-learnings",
+      "source_version": "HEAD",
+      "content_hash": "333c22b0e8e5f129a763796f85ae93e31e1957795c455f7b8d14adadd47b8b5e",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-16T02:30:18.286Z"
     }
   },
   "ai-builder-brain": {
