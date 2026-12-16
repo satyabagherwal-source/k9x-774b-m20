@@ -4,22 +4,22 @@
 {
   "source_repository": "sigstore/cosign",
   "source_url": "https://github.com/sigstore/cosign",
-  "source_version": "ee6e3c1f",
+  "source_version": "b42b4b4a",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-15T18:57:57.753Z",
+  "timestamp": "2026-12-16T23:06:37.833Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-sigstore-cosign",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [sigstore/cosign](https://github.com/sigstore/cosign) (Revision: `ee6e3c1f`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-15T18:57:57.753Z`  
+> **Provenance**: Harvested from [sigstore/cosign](https://github.com/sigstore/cosign) (Revision: `b42b4b4a`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-16T23:06:37.833Z`  
 > **Learning ID**: `learn-github-sigstore-cosign`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `sigstore/cosign` (Commit: `ee6e3c1f`)
+- **Target Repository**: `sigstore/cosign` (Commit: `b42b4b4a`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/sigstore-cosign-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/sigstore/cosign](https://github.com/sigstore/cosign))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-15T18:57:55.765Z  
+> **Harvest Timestamp**: 2026-12-16T23:06:35.813Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Code signing and transparency for containers and binaries
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 6527 stars
+- **Stars / Engagement**: 6532 stars
 
 ---
 
@@ -1711,12 +1711,10 @@ func New() *cobra.Command {
 	cmd.AddCommand(Completion())
 	cmd.AddCommand(Copy())
 	cmd.AddCommand(Download())
-	cmd.AddCommand(Generate())
 	cmd.AddCommand(GenerateKeyPair())
 	cmd.AddCommand(ImportKeyPair())
 	cmd.AddCommand(Initialize())
 	cmd.AddCommand(Load())
-	cmd.AddCommand(Manifest())
 	cmd.AddCommand(PIVTool())
 	cmd.AddCommand(PKCS11Tool())
 	cmd.AddCommand(PublicKey())
@@ -1826,14 +1824,11 @@ PowerShell:
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #5309** (2026-12-16): **PKCS#11 keys hash with SHA-256 even for P-384/P-521 keys**
+  *Symptoms*: **Description**  <!--Tell us about the bug. What went wrong? How can we reproduce it? What should the correct behavior be? -->  The PKCS#11 key hashes with SHA-256 regardless of the key. `Sign` and `VerifySignature` hardcode SHA-256, and `SignMessage` falls back to SHA-256 when the caller passes no hash option. For an ECDSA P-384 or P-521 key on a token, sigstore pairs those with SHA-384 and SHA-512 respectively.  I hit this with a YubiKey 5 holding an ECDSA P-384 key in PIV slot 9c, used through `libykcs11`. In v3.1.6, `cosign sign-blob --key pkcs11:...` produced a signature over a SHA-256 digest, and verifying it against the public key failed with:  ``` invalid signature when validating ASN.1 encoded signature ```  On `main`, #5271 fixed this incompletely. Reproduce with:  ```shell ykman piv keys generate --algorithm ECCP384 9c p384.pem ykman piv certificates generate --subject "CN=cosign-p384-test" 9c p384.pem  URI='pkcs11:token=YubiKey%20PIV%20%23<serial>;object=Private%20key%20for%20Digital%20Signature?module-path=/path/to/libykcs11.dylib&pin-value=<pin>'  echo hello > artifact # The slot's self-signed certificate would otherwise go into the bundle in place of the key. COSIGN_PKCS11_IGNORE_CERTIFICATE=1 cosign sign-blob --key "$URI" --no-signing-config --bundle artifact.sigstore.json artifact  # Verifying with the exported public key succeeds (sigstore's verifier uses SHA-384): cosign public-key --key "$URI" > p384.pub cosign verify-blob --key p384.pub --rekor-threshold=
+
 - **Issue #5292** (2026-12-10): **fix: cosign env drops unregistered variable values containing '='**
   *Symptoms*: ## Describe the bug In `cmd/cosign/cli/env.go`, `printEnv` parses environment entries with `strings.Split(e, "=")` and only reads the value when `len(envSplit) == 2`:  ```go envSplit := strings.Split(e, "=") key := envSplit[0] ... val := "" if len(envSplit) == 2 {     val = envSplit[1] } ```  When an unregistered environment variable with a `COSIGN_`, `SIGSTORE_`, or `TUF_` prefix has a value containing `=` (such as a URL with query parameters or a base64-encoded string), `len(envSplit)` is greater than 2 and `val` is left empty: - With `--show-sensitive-values`: prints `KEY=` instead of `KEY=<value>`. - Without `--show-sensitive-values`: prints `KEY=` instead of `KEY=******`, making a set variable look unset.  ## Steps to reproduce 1. Set an unregistered `COSIGN_*` variable whose value contains `=`, e.g. `COSIGN_CUSTOM_URL="https://example.com/?a=b"`. 2. Run `cosign env` and `cosign env --show-sensitive-values`. 3. Observe both print `COSIGN_CUSTOM_URL=` instead of `COSIGN_CUSTOM_URL=******` and `COSIGN_CUSTOM_URL=https://example.com/?a=b`.  ## Expected behavior `printEnv` should split only on the first `=` (e.g., via `strings.Cut(e, "=")`), preserving values that contain `=`.
-
-- **Issue #5084** (2026-09-20): **Update golang.org/x/crypto to 0.55 - CVE-2026-56854**
-  *Symptoms*: **Description**  go.mod contains package golang.org/x/crypto in version 0.53. Since crypto in version < 0.55 are having critical [CVE-2026-56854](https://www.strix.ai/cve/CVE-2026-56854), please update it's version to 0.55.  **Version**  3.1.3 
-  **Post-Mortem & Fix Analysis**:
-  > I found a PR which will resolve this issue when it's merged: https://github.com/sigstore/cosign/pull/5082
-  > I'd like to work on this.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1850,179 +1845,301 @@ PowerShell:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `ee6e3c1f` (2026-12-14)
-**Commit Message**: chore(deps): bump github.com/google/certificate-transparency-go
+### Incident Patch 1: `b42b4b4a` (2026-12-16)
+**Commit Message**: fix: use SHA-384/SHA-512 for P-384/P-521 PKCS#11 keys (#5310)
 
-Bumps [github.com/google/certificate-transparency-go](https://github.com/google/certificate-transparency-go) from 1.4.0 to 1.5.0.
-- [Release notes](https://github.com/google/certificate-transparency-go/releases)
-- [Changelog](https://github.com/google/certificate-transparency-go/blob/master/CHANGELOG.md)
-- [Commits](https://github.com/google/certificate-transparency-go/compare/v1.4.0...v1.5.0)
+VerifySignature hardcoded SHA-256 for hashing PKCS#11 regardless of
+the key used. Sigstore pairs ECDSA P-384 with SHA-384 and P-521 with
+SHA-512, and cosign uses those hashes for software and KMS keys. A
+P-384 key on a token (for example a YubiKey PIV slot) therefore
+produced and expected signatures over the wrong digest. Verifying
+through the token with `cosign verify-blob --key pkcs11:...` rejected
+correct P-384 signatures, and VerifySignature ignored WithDigest.
 
----
-updated-dependencies:
-- dependency-name: github.com/google/certificate-transparency-go
-  dependency-version: 1.5.0
-  dependency-type: direct:production
-  update-type: version-update:semver-minor
-...
+This takes the default hash from signature.GetDefaultAlgorithmDetails,
+using it in Sign and as SignMessage's default, and computes the digest
+in VerifySignature with ComputeDigestForVerifying so it honours
+WithDigest and WithCryptoSignerOpts like SignMessage. P-256 and RSA
+keys keep hashing with SHA-256.
 
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+Signed-off-by: Mike Marcacci <[REDACTED_EMAIL]>
 
-**File**: `go.mod` (modified, +1/-2)
+**File**: `pkg/cosign/pkcs11key/pkcs11key.go` (modified, +39/-17)
 ```diff
-@@ -13,7 +13,7 @@ require (
- 	github.com/go-jose/go-jose/v4 v4.1.9
- 	github.com/go-openapi/strfmt v0.27.5
- 	github.com/go-piv/piv-go/v2 v2.6.0
--	github.com/google/certificate-transparency-go v1.4.0
-+	github.com/google/certificate-transparency-go v1.5.0
- 	github.com/google/go-cmp v0.7.1-0.20261029223239-5deca1c7dab7
- 	github.com/google/go-containerregistry v0.22.1
- 	github.com/google/go-github/v88 v88.0.0
-@@ -211,7 +211,6 @@ require (
- 	github.com/lestrrat-go/httprc/v3 v3.0.6 // indirect
- 	github.com/lestrrat-go/jwx/v3 v3.4.0 // indirect
- 	github.com/lestrrat-go/option/v2 v2.0.0 // indirect
--	github.com/lib/pq v1.12.0 // indirect
- 	github.com/miekg/dns v1.1.62 // indirect
- 	github.com/mitchellh/go-homedir v1.1.0 // indirect
- 	github.com/mitchellh/mapstructure v1.5.1-0.20231216201459-8508981c8b6c // indirect
+@@ -23,7 +23,6 @@ import (
+ 	"crypto/ecdsa"
+ 	"crypto/rand"
+ 	"crypto/rsa"
+-	"crypto/sha256"
+ 	"crypto/x509"
+ 	"errors"
+ 	"fmt"
+@@ -205,25 +204,43 @@ func (k *Key) PublicKey(opts ...signature.PublicKeyOption) (crypto.PublicKey, er
+ 	return k.signer.Public(), nil
+ }
+ 
+-func (k *Key) VerifySignature(signature, message io.Reader, opts ...signature.VerifyOption) error {
+-	sig, err := io.ReadAll(signature)
++// supportedHashFuncs are the hash functions accepted through
++// WithCryptoSignerOpts when signing or verifying.
++var supportedHashFuncs = []crypto.Hash{crypto.SHA256, crypto.SHA384, crypto.SHA512}
++
++// defaultHash returns the hash function sigstore pairs with the key by
++// default: SHA-384 for ECDSA P-384, SHA-512 for ECDSA P-521, and SHA-256 for
++// ECDSA P-256 and RSA.
++func (k *Key) defaultHash() (crypto.Hash, error) {
++	details, err := signature.GetDefaultAlgorithmDetails(k.signer.Public())
++	if err != nil {
++		return 0, err
++	}
++	return details.GetHashType(), nil
++}
++
++func (k *Key) VerifySignature(sigReader, message io.Reader, opts ...signature.VerifyOption) error {
++	sig, err := io.ReadAll(sigReader)
+ 	if err != nil {
+ 		return fmt.Errorf("read signature: %w", err)
+ 	}
+-	msg, err := io.ReadAll(message)
++	defaultHash, err := k.defaultHash()
++	if err != nil {
++		return err
++	}
++	digest, hf, err := signature.ComputeDigestForVerifying(message, defaultHash, supportedHashFuncs, opts...)
+ 	if err != nil {
+-		return fmt.Errorf("read message: %w", err)
++		return err
+ 	}
+-	digest := sha256.Sum256(msg)
+ 
+ 	switch kt := k.signer.Public().(type) {
+ 	case *ecdsa.PublicKey:
+-		if ecdsa.VerifyASN1(kt, digest[:], sig) {
++		if ecdsa.VerifyASN1(kt, digest, sig) {
+ 			return nil
+ 		}
+ 		return errors.New("invalid ecdsa signature")
+ 	case *rsa.PublicKey:
+-		return rsa.VerifyPKCS1v15(kt, crypto.SHA256, digest[:], sig)
++		return rsa.VerifyPKCS1v15(kt, hf, digest, sig)
+ 	}
+ 
+ 	return fmt.Errorf("unsupported key type: %T", k.PublicKey)
+@@ -240,21 +257,26 @@ func (k *Key) Verifier() (signature.Verifier, error) {
+ }
+ 
+ func (k *Key) Sign(ctx context.Context, rawPayload []byte) ([]byte, []byte, error) {
+-	h := sha256.Sum256(rawPayload)
+-	sig, err := k.signer.Sign(rand.Reader, h[:], crypto.SHA256)
++	hf, err := k.defaultHash()
+ 	if err != nil {
+ 		return nil, nil, err
+ 	}
+-	return sig, h[:], err
++	h := hf.New()
++	h.Write(rawPayload)
++	digest := h.Sum(nil)
++	sig, err := k.signer.Sign(rand.Reader, digest, hf)
++	if err != nil {
++		return nil, nil, err
++	}
++	return sig, digest, err
+ }
+ 
+ func (k *Key) SignMessage(message io.Reader, opts ...signature.SignOption) ([]byte, error) {
+-	digest, hf, err := signature.ComputeDigestForSigning(
+-		message,
+-		crypto.SHA256,
+-		[]crypto.Hash{crypto.SHA256, crypto.SHA384, crypto.SHA512},
+-		opts...,
+-	)
++	defaultHash, err := k.defaultHash()
++	if err != nil {
++		return nil, err
++	}
++	digest, hf, err := signature.ComputeDigestForSigning(message, defaultHash, supportedHashFuncs, opts...)
+ 	if err != nil {
+ 		return nil, err
+ 	}
 ```
 
-**File**: `go.sum` (modified, +8/-8)
+**File**: `pkg/cosign/pkcs11key/pkcs11key_test.go` (added, +181/-0)
 ```diff
-@@ -278,8 +278,8 @@ github.com/envoyproxy/go-control-plane/envoy v1.39.1-0.20260819172001-e6e3fd93e4
- github.com/envoyproxy/protoc-gen-validate v0.1.0/go.mod h1:iSmxcyjqTsJpI2R4NaDN7+kN2VEUnK/pcBlmesArF7c=
- github.com/envoyproxy/protoc-gen-validate v1.3.3 h1:MVQghNeW+LZcmXe7SY1V36Z+WFMDjpqGAGacLe2T0ds=
- github.com/envoyproxy/protoc-gen-validate v1.3.3/go.mod h1:TsndJ/ngyIdQRhMcVVGDDHINPLWB7C82oDArY51KfB0=
--github.com/fatih/color v1.18.0 h1:S8gINlzdQ840/4pfAwic/ZE0djQEH3wM94VfqLTZcOM=
--github.com/fatih/color v1.18.0/go.mod h1:4FelSpRwEGDpQ12mAdzqdOukCy4u8WUtOY6lkT/6HfU=
-+github.com/fatih/color v1.19.0 h1:Zp3PiM21/9Ld6FzSKyL5c/BULoe/ONr9KlbYVOfG8+w=
-+github.com/fatih/color v1.19.0/go.mod h1:zNk67I0ZUT1bEGsSGyCZYZNrHuTkJJB+r6Q9VuMi0LE=
- github.com/felixge/httpsnoop v1.1.0 h1:3YtUj32ZZkqZtt3sZZsClsymw/QDuVfpNhoA31zeORc=
- github.com/felixge/httpsnoop v1.1.0/go.mod h1:Zqxgdd+1Rkcz8euOqdr7lqgCRJztwr5hp9vDSi5UZCE=
- github.com/fortytw2/leaktest v1.3.0 h1:u8491cBMTQ8ft8aeV+adlcytMZylmA5nnwwkRZjI8vw=
-@@ -398,8 +398,8 @@ github.com/golang/protobuf v1.5.4/go.mod h1:lnTiLA8Wa4RWRcIUkrtSVa5nRhsEGBg48fD6
- github.com/golang/snappy v0.0.4/go.mod h1:/XxbfmMg8lxefKM7IXC3fBNl/7bRcc72aCRzEWrmP2Q=
- github.com/golang/snappy v1.0.0 h1:Oy607GVXHs7RtbggtPBnr2RmDArIsAefDwvrdWvRhGs=
- github.com/golang/snappy v1.0.0/go.mod h1:/XxbfmMg8lxefKM7IXC3fBNl/7bRcc72aCRzEWrmP2Q=
--github.com/google/certificate-transparency-go v1.4.0 h1:78uNaR2knzCoKKXXDSAGVkz9XPkDg5xXJRP9tP6+rr0=
--github.com/google/certificate-transparency-go v1.4.0/go.mod h1:iR17ZgSaXRzSa5qvjFl8TnVD5h8ky2JMVio+dzoKMgA=
-+github.com/google/certificate-transparency-go v1.5.0 h1:8H51vTwbhS/AasXonyvqH6P6rcw4eeU+7PNSS1N5qTA=
-+github.com/google/certificate-transparency-go v1.5.0/go.mod h1:jG1h/TDzulhAc+T7bPxCdDlx1wgVoVrZEEH1z/ioy+8=
- github.com/google/flatbuffers v25.2.10+incompatible h1:F3vclr7C3HpB1k9mxCGRMXq6FdUalZ6H/pNX4FP1v0Q=
- github.com/google/flatbuffers v25.2.10+incompatible/go.mod h1:1AeVuKshWv4vARoZatz6mlQ0JxURH0Kv5+zNeJKJCa8=
- github.com/google/gnostic-models v0.7.0 h1:qwTtogB15McXDaNqTZdzPJRHvaVJlAl+HVQnLmJEJxo=
-@@ -424,8 +424,8 @@ github.com/google/gofuzz v1.2.0/go.mod h1:dBl0BpW6vV/+mYPU4Po3pmUjxk6FQPldtuIdl/
- github.com/google/pprof v0.0.0-20210407192527-94a9f03dee38/go.mod h1:kpwsk12EmLew5upagYY7GY0pfYCcupk39gWOCRROcvE=
- github.com/google/s2a-go v0.1.11 h1:7v1V1TraNGP63WptsAkNqr2w8jgm4vM6A6qx6Lsw9iM=
- github.com/google/s2a-go v0.1.11/go.mod h1:pz4tyvwXvJLLbyrkh6FW1eS2zPUXMaTmyNhYtyP2tNw=
--github.com/google/trillian v1.8.0 h1:AnbjOFFMQyvqpPAARj97CKEXmoSpCy2hZw0T7Y1Y0BA=
--github.com/google/trillian v1.8.0/go.mod h1:E9eOXWvvyzIMLXLBgYmwklSl2RORBqGX1hDJkEoHdRc=
-+github.com/google/trillian v1.8.1 h1:WLnrNW4V+LMj3WAOsHmCqQrhyk8hpfO3I9i5pv7vXBM=
-+github.com/google/trillian v1.8.1/go.mod h1:814qfqspWOdsUVwoGffMwlhhwHOICDKiMgrjP9V4Jko=
- github.com/google/uuid v1.0.0/go.mod h1:TIyPZe4MgqvfeYDBFedMoGGpEw/LqOeaOT+nhxU+yHo=
- github.com/google/uuid v1.6.0 h1:NIvaJDMOsjHA8n1jAhLSgzrAzy1Hgr+hNrb57e+94F0=
- github.com/google/uuid v1.6.0/go.mod h1:TIyPZe4MgqvfeYDBFedMoGGpEw/LqOeaOT+nhxU+yHo=
-@@ -512,8 +512,8 @@ github.com/lestrrat-go/jwx/v3 v3.4.0 h1:2YSO4sfAj+M90XUuEJZsMibRNpoh1KXP1iL+C/tF
- github.com/lestrrat-go/jwx/v3 v3.4.0/go.mod h1:jrZZIM3dgHB780ZrD/3H+ARR5ou4w3X3wFjWE+JWGMU=
- github.com/lestrrat-go/option/v2 v2.0.0 h1:XxrcaJESE1fokHy3FpaQ/cXW8ZsIdWcdFzzLOcID3Ss=
- github.com/lestrrat-go/option/v2 v2.0.0/go.mod h1:oSySsmzMoR0iRzCDCaUfsCzxQHUEuhOViQObyy7S6Vg=
--github.com/lib/pq v1.12.0 h1:mC1zeiNamwKBecjHarAr26c/+d8V5w/u4J0I/yASbJo=
--github.com/lib/pq v1.12.0/go.mod h1:/p+8NSbOcwzAEI7wiMXFlgydTwcgTr3OSKMsD2BitpA=
-+github.com/lib/pq v1.12.3 h1:tTWxr2YLKwIvK90ZXEw8GP7UFHtcbTtty8zsI+YjrfQ=
-+github.com/lib/pq v1.12.3/go.mod h1:/p+8NSbOcwzAEI7wiMXFlgydTwcgTr3OSKMsD2BitpA=
- github.com/manifoldco/promptui v0.9.0 h1:3V4HzJk1TtXW1MTZMP7mdlwbBpIinw3HztaIlYthEiA=
- github.com/manifoldco/promptui v0.9.0/go.mod h1:ka04sppxSGFAtxX0qhlYQjISsg9mR4GWtQEhdbn6Pgg=
- github.com/mattn/go-colorable v0.1.14 h1:9A9LHSqF/7dyVVX6g0U9cwm9pG3kP9gSzcuIPHPsaIE=
-```
-
----
-
-### Incident Patch 2: `500dd52a` (2026-12-14)
-**Commit Message**: chore(deps): bump github.com/open-policy-agent/opa from 1.22.4 to 1.23.2
-
-Bumps [github.com/open-policy-agent/opa](https://github.com/open-policy-agent/opa) from 1.22.4 to 1.23.2.
-- [Release notes](https://github.com/open-policy-agent/opa/releases)
-- [Changelog](https://github.com/open-policy-agent/opa/blob/main/CHANGELOG.md)
-- [Commits](https://github.com/open-policy-agent/opa/compare/v1.22.4...v1.23.2)
-
----
-updated-dependencies:
-- dependency-name: github.com/open-policy-agent/opa
-  dependency-version: 1.23.2
-  dependency-type: direct:production
-  update-type: version-update:semver-minor
-...
-
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
-
-**File**: `go.mod` (modified, +2/-2)
-```diff
-@@ -26,7 +26,7 @@ require (
- 	github.com/moby/term v0.5.2
- 	github.com/mozillazg/docker-credential-acr-helper v0.4.2
- 	github.com/nozzle/throttler v0.0.0-20180817012639-2ea982251481
--	github.com/open-policy-agent/opa v1.22.4
-+	github.com/open-policy-agent/opa v1.23.2
- 	github.com/osscontainertools/docker-credential-acr v1.0.2
- 	github.com/secure-systems-lab/go-securesystemslib v0.11.1
- 	github.com/sigstore/protobuf-specs v0.5.3-0.20261112181914-a84bc5ff572a
-@@ -288,7 +288,7 @@ require (
- 	google.golang.org/grpc v1.85.0 // indirect
- 	gopkg.in/evanphx/json-patch.v4 v4.13.0 // indirect
- 	gopkg.in/inf.v0 v0.9.1 // indirect
--	gopkg.in/ini.v1 v1.67.3 // indirect
-+	gopkg.in/ini.v1 v1.68.0 // indirect
- 	gopkg.in/yaml.v3 v3.0.1 // indirect
- 	k8s.io/klog/v2 v2.140.0 // indirect
- 	k8s.io/kube-openapi v0.0.0-20260721132016-d427ff9ee9ad // indirect
-```
-
-**File**: `go.sum` (modified, +6/-6)
-```diff
-@@ -570,8 +570,8 @@ github.com/onsi/gomega v1.10.1/go.mod h1:iN09h71vgCQne3DLsj+A5owkum+a2tYe+TOCB1y
- github.com/onsi/gomega v1.17.0/go.mod h1:HnhC7FXeEQY45zxNK3PPoIUhzk/80Xly9PcubAlGdZY=
- github.com/onsi/gomega v1.19.0 h1:4ieX6qQjPP/BfC3mpsAtIGGlxTWPeA3Inl/7DtXw1tw=
- github.com/onsi/gomega v1.19.0/go.mod h1:LY+I3pBVzYsTBU1AnDwOSxaYi9WoWiqgwooUqq9yPro=
--github.com/open-policy-agent/opa v1.22.4 h1:/sKtqt7GVSvXQn1sML2PSzl8tD/mTHF2pzQC3x1CV8k=
--github.com/open-policy-agent/opa v1.22.4/go.mod h1:1V4qD8pI14x77B4wUiAHBfoQLQypj03WcokRdY6zM80=
-+github.com/open-policy-agent/opa v1.23.2 h1:hvCPmbcpWyAt7+Np+UR6gskHx4oVF3D2ldf9ibTPR/w=
-+github.com/open-policy-agent/opa v1.23.2/go.mod h1:lADRORxyzBBUzp1zdt0osf2YT8JUlwzYJY5UZrOUOsQ=
- github.com/opencontainers/go-digest v1.0.1-0.20261015205711-63db54280247 h1:c50vdnxjrjIROnn9BNSSyW0Ip/yb7QTOSB9DCCtfP4s=
- github.com/opencontainers/go-digest v1.0.1-0.20261015205711-63db54280247/go.mod h1:RqnyioA3pIEZMkSbOIcrw32YSgETfn/VrLuEikEdPNU=
- github.com/opencontainers/image-spec v1.1.1 h1:y0fUlFfIZhPF1W537XOLg0/fcx6zcHCJwooC2xJA040=
-@@ -623,8 +623,8 @@ github.com/secure-systems-lab/go-securesystemslib v0.11.1 h1:ayahDPjfSIqKegyt5YV
- github.com/secure-systems-lab/go-securesystemslib v0.11.1/go.mod h1:UyOjhoZLi76ir63u1ptubEevVe6dlNPmNxwgVvKqFFY=
- github.com/segmentio/asm v1.2.1 h1:DTNbBqs57ioxAD4PrArqftgypG4/qNpXoJx8TVXxPR0=
- github.com/segmentio/asm v1.2.1/go.mod h1:BqMnlJP91P8d+4ibuonYZw9mfnzI9HfxselHZr5aAcs=
--github.com/sergi/go-diff v1.4.0 h1:n/SP9D5ad1fORl+llWyN+D6qoUETXNZARKjyY2/KVCw=
--github.com/sergi/go-diff v1.4.0/go.mod h1:A0bzQcvG0E7Rwjx0REVgAGH58e96+X0MeOfepqsbeW4=
-+github.com/sergi/go-diff v1.4.5 h1:3LvhZn2aCAWagLwIhga3BZiEZ82j5+oQ0vKDwkhjHCI=
-+github.com/sergi/go-diff v1.4.5/go.mod h1:A0bzQcvG0E7Rwjx0REVgAGH58e96+X0MeOfepqsbeW4=
- github.com/shibumi/go-pathspec v1.3.0 h1:QUyMZhFo0Md5B8zV8x2tesohbb5kfbpTi9rBnKh5dkI=
- github.com/shibumi/go-pathspec v1.3.0/go.mod h1:Xutfslp817l2I1cZvgcfeMQJG5QnU2lh5tVaaMCl3jE=
- github.com/sigstore/protobuf-specs v0.5.3-0.20261112181914-a84bc5ff572a h1:5XG2LytaPWuYUctAEGtTPchXcqXs5VTa4RbJgVFaq4A=
-@@ -981,8 +981,8 @@ gopkg.in/inf.v0 v0.9.1 h1:73M5CoZyi3ZLMOyDlQh031Cx6N9NDJ2Vvfl76EDAgDc=
- gopkg.in/inf.v0 v0.9.1/go.mod h1:cWUDdTG/fYaXco+Dcufb5Vnc6Gp2YChqWtbxRZE0mXw=
- gopkg.in/ini.v1 v1.56.0/go.mod h1:pNLf8WUiyNEtQjuu5G5vTm06TEv9tsIgeAvK8hOrP4k=
- gopkg.in/ini.v1 v1.67.0/go.mod h1:pNLf8WUiyNEtQjuu5G5vTm06TEv9tsIgeAvK8hOrP4k=
--gopkg.in/ini.v1 v1.67.3 h1:iM9Lhz5MRSGhHVGGwCuzG9KO8PoirCXj/m/qTmOJJQw=
--gopkg.in/ini.v1 v1.67.3/go.mod h1:x/cyOwCgZqOkJoDIJ3c1KNHMo10+nLGAhh+kn3Zizss=
-+gopkg.in/ini.v1 v1.68.0 h1:Ml6Jlmf35dsiLcxJaRSjck7dxkxCOHd9T/E1f6jV9EE=
-+gopkg.in/ini.v1 v1.68.0/go.mod h1:x/cyOwCgZqOkJoDIJ3c1KNHMo10+nLGAhh+kn3Zizss=
- gopkg.in/tomb.v1 v1.0.0-20141024135613-dd632973f1e7 h1:uRGJdciOHaEIrze2W8Q3AKkepLTh2hOroT7a+7czfdQ=
- gopkg.in/tomb.v1 v1.0.0-20141024135613-dd632973f1e7/go.mod h1:dt/ZhP58zS4L8KSrWDmTeBkI65Dw0HsyUHuEVlX15mw=
- gopkg.in/yaml.v2 v2.2.2/go.mod h1:hI93XBmqTisBFMUTm0b8Fm+jr3Dg1NNxqwp+5A1VGuI=
+@@ -0,0 +1,181 @@
++//go:build pkcs11key
++
++// Copyright 2026 The Sigstore Authors.
++//
++// Licensed under the Apache License, Version 2.0 (the "License");
++// you may not use this file except in compliance with the License.
++// You may obtain a copy of the License at
++//
++//     http://www.apache.org/licenses/LICENSE-2.0
++//
++// Unless required by applicable law or agreed to in writing, software
++// distributed under the License is distributed on an "AS IS" BASIS,
++// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++// See the License for the specific language governing permissions and
++// limitations under the License.
++
++package pkcs11key
++
++import (
++	"bytes"
++	"context"
++	"crypto"
++	"crypto/ecdsa"
++	"crypto/elliptic"
++	"crypto/rand"
++	"crypto/rsa"
++	"testing"
++
++	"github.com/sigstore/sigstore/pkg/signature"
++	"github.com/sigstore/sigstore/pkg/signature/options"
++)
++
++// testKeys returns in-memory keys standing in for keys held on a PKCS#11
++// token, together with the hash sigstore pairs with each by default.
++func testKeys(t *testing.T) []struct {
++	name   string
++	signer crypto.Signer
++	hash   crypto.Hash
++} {
++	t.Helper()
++	newECDSA := func(c elliptic.Curve) crypto.Signer {
++		k, err := ecdsa.GenerateKey(c, rand.Reader)
++		if err != nil {
++			t.Fatal(err)
++		}
++		return k
++	}
++	rsaKey, err := rsa.GenerateKey(rand.Reader, 2048)
++	if err != nil {
++		t.Fatal(err)
++	}
++	return []struct {
++		name   string
++		signer crypto.Signer
++		hash   crypto.Hash
++	}{
++		{"ECDSA P-256", newECDSA(elliptic.P256()), crypto.SHA256},
++		{"ECDSA P-384", newECDSA(elliptic.P384()), crypto.SHA384},
++		{"ECDSA P-521", newECDSA(elliptic.P521()), crypto.SHA512},
++		{"RSA 2048", rsaKey, crypto.SHA256},
++	}
++}
++
++func TestDefaultHash(t *testing.T) {
++	for _, tc := range testKeys(t) {
++		t.Run(tc.name, func(t *testing.T) {
++			k := &Key{signer: tc.signer}
++			got, err := k.defaultHash()
++			if err != nil {
++				t.Fatalf("defaultHash: %v", err)
++			}
++			if got != tc.hash {
++				t.Fatalf("defaultHash = %v, want %v", got, tc.hash)
++			}
++		})
++	}
++}
++
++func TestSignMessageUsesKeyDefaultHash(t *testing.T) {
++	msg := []byte("hello, world!")
++	for _, tc := range testKeys(t) {
++		t.Run(tc.name, func(t *testing.T) {
++			k := &Key{signer: tc.signer}
++			sig, err := k.SignMessage(bytes.NewReader(msg))
++			if err != nil {
++				t.Fatalf("SignMessage: %v", err)
++			}
++			// sigstore's default verifier for the public key is what a
++			// verifier given only the public key uses.
++			v, err := signature.LoadDefaultVerifier(tc.signer.Public())
++			if err != nil {
++				t.Fatal(err)
++			}
++			if err := v.VerifySignature(bytes.NewReader(sig), bytes.NewReader(msg)); err != nil {
++				t.Fatalf("default verifier rejected signature: %v", err)
++			}
++			if err := k.VerifySignature(bytes.NewReader(sig), bytes.NewReader(msg)); err != nil {
++				t.Fatalf("Key.VerifySignature rejected signature: %v", err)
++			}
++		})
++	}
++}
++
++func TestSignUsesKeyDefaultHash(t *testing.T) {
++	msg := []byte("hello, world!")
++	for _, tc := range testKeys(t) {
++		t.Run(tc.name, func(t *testing.T) {
++			k := &Key{signer: tc.signer}
++			sig, digest, err := k.Sign(context.Background(), msg)
++			if err != nil {
++				t.Fatalf("Sign: %v", err)
++			}
++			h := tc.hash.New()
++			h.Write(msg)
++			if want := h.Sum(nil); !bytes.Equal(digest, want) {
++				t.Fatalf("Sign returned digest %x, want %v digest %x", digest, tc.hash, want)
++			}
++			v, err := signature.LoadDefaultVerifier(tc.signer.Public())
++			if err != nil {
++				t.Fatal(err)
++			}
++			if err := v.VerifySignature(bytes.NewReader(sig), bytes.NewReader(msg)); err != nil {
++				t.Fatalf("default verifier rejected signature: %v", err)
++			}
++		})
++	}
++}
++
++func TestVerifySignatureUsesKeyDefaultHash(t *testing.T) {
++	msg := []byte("hello, world!")
++	for _, tc := range testKeys(t) {
++		t.Run(tc.name, func(t *testing.T) {
++			// Sign with sigstore's default signer for the key type, which
++			// uses SHA-384 for P-384 and SHA-512 for P-521.
++			s, err := signature.LoadDefaultSigner(tc.signer)
++			if err != nil {
++				t.Fatal(err)
++			}
++			sig, err := s.SignMessage(bytes.NewReader(msg))
++			if err != nil {
++				t.Fatal(err)
++			}
++			h := tc.hash.New()
++			h.Write(msg)
++			digest := h.Sum(nil)
++
++			k := &Key{signer: tc.signer}
++			if err := k.VerifySignature(bytes.NewReader(sig), bytes.NewReader(msg)); err != nil {
++				t.Fatalf("VerifySignature over message: %v", err)
++			}
++			if err := k.VerifySignature(bytes.NewReader(sig), bytes.NewReader(nil), options.WithDigest(digest)); err != nil {
++				t.Fatalf("VerifySignature with WithDigest: %v", err)
++			}
++			if err := k.VerifySignature(bytes.NewReader(sig), bytes.NewReader([]byte("tampered"))); err == nil {
++				t.Fatal("VerifySignature accepted a signature over a different message")
++			}
++		})
++	}
++}
++
++func TestVerifySignatureRejectsMismatchedHash(t *testing.T) {
++	priv, err := ecdsa.GenerateKey(elliptic.P384(), rand.Reader)
++	if err != nil {
++		t.Fatal(err)
++	
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5319** (2026-12-16): Remove `cosign manifest` command (@piceri)
 - **PR #5317** (2026-12-15): chore(deps): bump gitlab.com/gitlab-org/api/client-go/v3 from 3.60.0 to 3.63.0 (@dependabot[bot])
 - **PR #5316** (2026-12-15): chore(deps): bump golang.org/x/term from 0.48.0 to 0.49.0 (@dependabot[bot])
 - **PR #5315** (2026-12-15): chore(deps): bump github.com/open-policy-agent/opa from 1.22.4 to 1.23.2 (@dependabot[bot])
 - **PR #5314** (2026-12-15): chore(deps): bump github.com/spiffe/go-spiffe/v2 from 2.9.0 to 2.10.0 (@dependabot[bot])
 - **PR #5313** (2026-12-15): chore(deps): bump github.com/google/certificate-transparency-go from 1.4.0 to 1.5.0 (@dependabot[bot])
-- **PR #5312** (2026-12-15): chore(deps): bump the all group with 2 updates (@dependabot[bot])
 
 ---
 
@@ -2042,32 +2159,81 @@ Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. deps): bump github.com/google/certificate-transparency-go
+## X. use SHA-384/SHA-512 for P-384/P-521 PKCS#11 keys
 
 **RULE**:
-When implementing operations in `go.mod`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in sigstore/cosign. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pkg/cosign/pkcs11key/pkcs11key.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in sigstore/cosign. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `ee6e3c1f`: deps): bump github.com/google/certificate-transparency-go. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `b42b4b4a`: use SHA-384/SHA-512 for P-384/P-521 PKCS#11 keys. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `go.mod`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/cosign/pkcs11key/pkcs11key.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	github.com/google/certificate-transparency-go v1.5.0
+// supportedHashFuncs are the hash functions accepted through
+// WithCryptoSignerOpts when signing or verifying.
+var supportedHashFuncs = []crypto.Hash{crypto.SHA256, crypto.SHA384, crypto.SHA512}
+
+// defaultHash returns the hash function sigstore pairs with the key by
+// default: SHA-384 for ECDSA P-384, SHA-512 for ECDSA P-521, and SHA-256 for
+// ECDSA P-256 and RSA.
+func (k *Key) defaultHash() (crypto.Hash, error) {
+	details, err := signature.GetDefaultAlgorithmDetails(k.signer.Public())
+	if err != nil {
+		return 0, err
+	}
+	return details.GetHashType(), nil
+}
+
+func (k *Key) VerifySignature(sigReader, message io.Reader, opts ...signature.VerifyOption) error {
+	sig, err := io.ReadAll(sigReader)
+	defaultHash, err := k.defaultHash()
+	if err != nil {
+		return err
+	}
+	digest, hf, err := signature.ComputeDigestForVerifying(message, defaultHash, supportedHashFuncs, opts...)
+		return err
+		if ecdsa.VerifyASN1(kt, digest, sig) {
+		return rsa.VerifyPKCS1v15(kt, hf, digest, sig)
+	hf, err := k.defaultHash()
+	h := hf.New()
+	h.Write(rawPayload)
+	digest := h.Sum(nil)
+	sig, err := k.signer.Sign(rand.Reader, digest, hf)
+	if err != nil {
+		return nil, nil, err
+	}
+	return sig, digest, err
+	defaultH
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	github.com/google/certificate-transparency-go v1.4.0
-	github.com/lib/pq v1.12.0 // indirect
+	"crypto/sha256"
+func (k *Key) VerifySignature(signature, message io.Reader, opts ...signature.VerifyOption) error {
+	sig, err := io.ReadAll(signature)
+	msg, err := io.ReadAll(message)
+		return fmt.Errorf("read message: %w", err)
+	digest := sha256.Sum256(msg)
+		if ecdsa.VerifyASN1(kt, digest[:], sig) {
+		return rsa.VerifyPKCS1v15(kt, crypto.SHA256, digest[:], sig)
+	h := sha256.Sum256(rawPayload)
+	sig, err := k.signer.Sign(rand.Reader, h[:], crypto.SHA256)
+	return sig, h[:], err
+	digest, hf, err := signature.ComputeDigestForSigning(
+		message,
+		crypto.SHA256,
+		[]crypto.Hash{crypto.SHA256, crypto.SHA384, crypto.SHA512},
+		opts...,
+	)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `ee6e3c1f` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `b42b4b4a` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

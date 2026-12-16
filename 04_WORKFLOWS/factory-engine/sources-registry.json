@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-16T22:54:46.343Z",
-    "lastVerified": "2026-12-16T22:54:46.343Z",
+    "lastChecked": "2026-12-16T23:06:41.148Z",
+    "lastVerified": "2026-12-16T23:06:41.148Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -144,8 +144,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-16T22:18:08.194Z",
-    "lastVerified": "2026-12-16T22:18:08.194Z",
+    "lastChecked": "2026-12-16T23:06:36.615Z",
+    "lastVerified": "2026-12-16T23:06:36.615Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -670,12 +670,12 @@
     "lastVerified": "2026-12-16T19:45:45.396Z"
   },
   "qdrant-qdrant": {
-    "name": "qdrant/qdrant",
+    "name": "qdrant",
     "officialUrl": "https://github.com/qdrant/qdrant",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-15T17:41:53.524Z",
-    "lastVerified": "2026-12-15T17:41:53.524Z",
+    "lastChecked": "2026-12-16T23:06:34.161Z",
+    "lastVerified": "2026-12-16T23:06:34.161Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-qdrant-qdrant",
@@ -684,7 +684,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "f3b7a4fb"
   },
   "automattic-harper": {
     "name": "Automattic/harper",
@@ -1807,22 +1808,21 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "sigstore-cosign": {
-    "name": "cosign",
+    "name": "sigstore/cosign",
     "officialUrl": "https://github.com/sigstore/cosign",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-16T16:38:16.543Z",
-    "lastVerified": "2026-12-16T16:38:16.543Z",
+    "lastChecked": "2026-12-16T23:06:35.813Z",
+    "lastVerified": "2026-12-16T23:06:35.813Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-sigstore-cosign",
-    "contentHash": "811b41c18d072eee045e9a6024fb456d86b29d2531166a9a4be46939ea1c1a12",
-    "promotedRulesCount": 0,
-    "recentFixesCount": 0,
+    "contentHash": "263f427b9ed74d12d915b56e347ba2b769ac24bc1bbe6b78016c0febff65f47e",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "f2d5b2a4"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "langchain4j-langchain4j": {
     "name": "langchain4j/langchain4j",
@@ -3115,9 +3115,9 @@
   "cdk-team-cdk": {
     "name": "CDK",
     "officialUrl": "https://github.com/cdk-team/CDK",
-    "lastChecked": "2026-12-15T20:24:28.970Z",
+    "lastChecked": "2026-12-16T23:06:29.022Z",
     "revisionIdentifier": "69da22ad",
-    "lastVerified": "2026-12-15T20:24:28.970Z"
+    "lastVerified": "2026-12-16T23:06:29.022Z"
   },
   "lioensky-vcptoolbox": {
     "name": "lioensky/VCPToolBox",
@@ -3480,9 +3480,9 @@
   "berty-berty": {
     "name": "berty",
     "officialUrl": "https://github.com/berty/berty",
-    "lastChecked": "2026-12-13T17:42:22.924Z",
+    "lastChecked": "2026-12-16T23:06:26.728Z",
     "revisionIdentifier": "afe5ff18",
-    "lastVerified": "2026-12-13T17:42:22.924Z"
+    "lastVerified": "2026-12-16T23:06:26.728Z"
   },
   "peerdb-io-peerdb": {
     "name": "PeerDB-io/peerdb",
@@ -4209,14 +4209,14 @@
     "officialUrl": "https://github.com/actix/actix-web",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-15T06:59:41.702Z",
-    "lastVerified": "2026-12-15T06:59:41.702Z",
+    "lastChecked": "2026-12-16T23:06:27.747Z",
+    "lastVerified": "2026-12-16T23:06:27.747Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-actix-actix-web",
-    "contentHash": "5edeb23d70380a68a9729653d0c8b7e0868ac622822e87400c87d8451fe84519",
+    "contentHash": "d7558f51c988615f97a9210eda5eecdcbd467951bd9577fbc6be1c44fb1617aa",
     "promotedRulesCount": 1,
-    "recentFixesCount": 3,
+    "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -13373,6 +13373,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-microsoft-mage-vl-cowork",
     "contentHash": "24e3940cfa64460c37e8fbc7a157f17f6a5fe9fc624f44bc2a15b78954af4538",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-qwen-qwen3-embedding-0.6b": {
+    "name": "Qwen/Qwen3-Embedding-0.6B",
+    "officialUrl": "https://huggingface.co/Qwen/Qwen3-Embedding-0.6B",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-16T23:06:24.400Z",
+    "lastVerified": "2026-12-16T23:06:24.400Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-qwen-qwen3-embedding-0-6b",
+    "contentHash": "11dbf6847d1194e14c6927069c62e09a24865dfa50d66d46556b22500d790eaf",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

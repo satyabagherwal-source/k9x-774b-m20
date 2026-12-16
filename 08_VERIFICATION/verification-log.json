@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261214-SQ1B",
-    "timestamp": "2026-12-14T23:33:57.071Z",
-    "repository": "flox/flox",
-    "learningId": "learn-github-flox-flox",
-    "contentHash": "ee8ebb0cd0a44d47038fd2aa4a330ad94d1a035a5bd36e1a8e7322811b362970",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261214-SWHZ",
-    "timestamp": "2026-12-14T23:34:05.447Z",
-    "repository": "microsoft/agent-governance-toolkit",
-    "learningId": "learn-github-microsoft-agent-governance-toolkit",
-    "contentHash": "0a9312af2a7d9891fb4be29ff62a757b9a4f50b95fb468c8c39238f5d25a32ab",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261214-SZ93",
-    "timestamp": "2026-12-14T23:34:09.015Z",
-    "repository": "pixeltable/pixeltable",
-    "learningId": "learn-github-pixeltable-pixeltable",
-    "contentHash": "be69c2898e15350fb0385143aed7454b624941fe8735ffcb62265622aa980aca",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261214-67Q7",
     "timestamp": "2026-12-14T23:44:26.527Z",
     "repository": "risingwavelabs/risingwave",
@@ -7490,6 +7445,51 @@
     "repository": "aws-amplify/amplify-js",
     "learningId": "learn-github-aws-amplify-amplify-js",
     "contentHash": "07691fb3db359134236906fb6454818fc5fb2e670c07e52751ecba45c250a51a",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261216-P0VW",
+    "timestamp": "2026-12-16T23:06:25.340Z",
+    "repository": "Qwen/Qwen3-Embedding-0.6B",
+    "learningId": "learn-huggingface-qwen-qwen3-embedding-0-6b",
+    "contentHash": "11dbf6847d1194e14c6927069c62e09a24865dfa50d66d46556b22500d790eaf",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261216-P40F",
+    "timestamp": "2026-12-16T23:06:29.391Z",
+    "repository": "actix/actix-web",
+    "learningId": "learn-github-actix-actix-web",
+    "contentHash": "d7558f51c988615f97a9210eda5eecdcbd467951bd9577fbc6be1c44fb1617aa",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261216-PA99",
+    "timestamp": "2026-12-16T23:06:37.485Z",
+    "repository": "sigstore/cosign",
+    "learningId": "learn-github-sigstore-cosign",
+    "contentHash": "263f427b9ed74d12d915b56e347ba2b769ac24bc1bbe6b78016c0febff65f47e",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

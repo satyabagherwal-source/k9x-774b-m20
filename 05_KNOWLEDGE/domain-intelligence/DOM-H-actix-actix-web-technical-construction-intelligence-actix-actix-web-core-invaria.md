@@ -4,24 +4,24 @@
 {
   "source_repository": "actix/actix-web",
   "source_url": "https://github.com/actix/actix-web",
-  "source_version": "9ece96c6",
+  "source_version": "eff8ab02",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-15T06:59:44.039Z",
+  "timestamp": "2026-12-16T23:06:29.726Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-actix-actix-web",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [actix/actix-web](https://github.com/actix/actix-web) (Revision: `9ece96c6`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-15T06:59:44.039Z`  
+> **Provenance**: Harvested from [actix/actix-web](https://github.com/actix/actix-web) (Revision: `eff8ab02`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-16T23:06:29.726Z`  
 > **Learning ID**: `learn-github-actix-actix-web`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), G (Architecture Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence)
-- **Confidence Rating**: 71%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 75%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from actix/actix-web:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/actix-actix-web-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/actix/actix-web](https://github.com/actix/actix-web))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-15T06:59:41.702Z  
+> **Harvest Timestamp**: 2026-12-16T23:06:27.747Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Actix Web is a powerful, pragmatic, and extremely fast web framework for Rust.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 25039 stars
+- **Stars / Engagement**: 25040 stars
 
 ---
 
@@ -730,13 +730,15 @@ use std::{
 
 use actix_web::{middleware, web, App, HttpServer};
 
+mod common;
+
 async fn hello() -> &'static str {
     "Hello world!"
 }
 
 #[tokio::main(flavor = "local")]
 async fn main() -> io::Result<()> {
-    env_logger::init_from_env(env_logger::Env::new().default_filter_or("info"));
+    common::init_standard_logger();
 
     let core_ids = core_affinity::get_core_ids().unwrap();
     let n_core_ids = core_ids.len();
@@ -744,7 +746,7 @@ async fn main() -> io::Result<()> {
 
     HttpServer::new(move || {
         let pin = Arc::clone(&next_core_id).fetch_add(1, Ordering::AcqRel);
-        log::info!(
+        tracing::info!(
             "setting CPU affinity for worker {}: pinning to core {}",
             thread::current().name().unwrap(),
             pin,
@@ -767,6 +769,7 @@ async fn main() -> io::Result<()> {
 ```
 use actix_files::Files;
 use actix_web::{get, guard, middleware, App, HttpServer, Responder};
+use tracing_subscriber::{filter::LevelFilter, EnvFilter};
 
 const EXAMPLES_DIR: &str = concat![env!("CARGO_MANIFEST_DIR"), "/examples"];
 
@@ -777,9 +780,17 @@ async fn index() -> impl Responder {
 
 #[tokio::main(flavor = "local")]
 async fn main() -> std::io::Result<()> {
-    env_logger::init_from_env(env_logger::Env::new().default_filter_or("info"));
+    tracing_subscriber::fmt()
+        .with_env_filter(
+            EnvFilter::builder()
+                .with_default_directive(LevelFilter::INFO.into())
+                .from_env_lossy(),
+        )
+        .without_time()
+        .with_writer(std::io::stderr)
+        .init();
 
-    log::info!("starting HTTP server at http://localhost:8080");
+    tracing::info!("starting HTTP server at http://localhost:8080");
 
     HttpServer::new(|| {
         App::new()
@@ -1557,17 +1568,14 @@ impl Files {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #4550** (2026-12-15): **fix(files): return 404 for invalid path misses**
-  *Symptoms*: ## PR Type  Bug Fix  ## PR Checklist  - [x] Tests for the changes have been added / updated. - [ ] Documentation comments have been added / updated. - [x] A changelog entry has been made for the appropriate packages. - [x] (Team) Label with affected crates and semver status.  ## Overview  `Files` returned 500 for paths that were too long or used a file as a directory. It now treats these errors as path misses and returns 404 when no default handler is configured. Multi-root lookup continues after these misses, and configured fallback handlers still handle them.
-  **Post-Mortem & Fix Analysis**:
-  > <!-- codesmith:proof --> ### <picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-claim-matches-blue-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-claim-matches-blue-light.svg"><img alt="Matches" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-claim-matches-blue-light-3x.png" align="top" width="22" height="22"></picture> Invalid path misses return 404 instead of 500 <img src="https://backend.blacksmith.sh/api/proof-report-pixel.gif?installation_model_id=430666&amp;pr_number=4550&amp;published_at=1797298723&amp;repository=actix%2Factix-web&amp;run_id=01a27756-e577-734f-a437-898116bec966&amp;signature=3b1e9a70049d86cb6a1246ae8fa9a272abb44cd150f92e394a3e93bbb9550be4" width="1" height="1" alt="">  <!-- Proof results for coding agents (blacksmith:proof-data) run 01a27756-e577-734f-a437-898116bec966: finished, conclusion success, tested co
-  > <!-- code-coverage-overview --> ### Code coverage overview  <b>Languages:</b> Rust <h4>Rust / code-coverage/cargo-llvm-cov</h4>  <table> <tr> <th scope="col"><span id="cc-branch-badge" title="actix/actix-web:main">main</span> <a id="cc-sha-link" href="/actix/actix-web/commit/018cefaa9a5c7f61ebbf998a9039bc3487f7d183">018cefa</a></th> <th scope="col"><span id="cc-branch-badge" title="actix/actix-web:files-path-misses">files-path-misses</span> <a id="cc-sha-link" href="/actix/actix-web/commit/d3034e57591b1878fd5862aceab4bd36a0125c45">d3034e5</a></th> <th scope="col">+/-</th> </tr> <tr> <td>88%</td> <td>88%</td> <td>0%</td> </tr> </table>  <details> <summary>View coverage of the 3 most impacted files.</summary>  <table> <tr> <th scope="col">File</th> <th scope="col"><span id="cc-branch-badge" title="actix/actix-web:main">main</span> <a id="cc-sha-link" href="/actix/actix-web/commit/018cefaa9a5c7f61ebbf998a9039bc3487f7d183">018cefa</a></th> <th scope="col"><span id="cc-branch-badge" title="
+- **Issue #4558** (2026-12-16): **fix(web): match cache directive names case-insensitively**
+  *Symptoms*: ## PR Type  Bug Fix  ## PR Checklist  - [x] Tests for the changes have been added / updated. - [ ] Documentation comments have been added / updated. - [x] A changelog entry has been made for the appropriate packages. - [x] (Team) Label with affected crates and semver status.  ## Overview  `CacheDirective` compared directive names case-sensitively, so `No-Store` parsed as `Extension("No-Store", None)` and `Max-Age=60` as `Extension("Max-Age", Some("60"))`. RFC 9111 §5.2 says directive names are compared case-insensitively.  Known names now match in any case. Extension names and arguments keep their original case. The new test fails without the fix.  Behavior change: code that looked for `Extension("No-Store", None)` now gets `NoStore`.  AI disclosure: I used an AI tool to find the bug and to write the fix, the test and this description. 
 
-- **Issue #4549** (2026-12-15): **fix(files): reject weak ETags in If-Range tests**
-  *Symptoms*: ## PR Type  Bug Fix  ## PR Checklist  - [x] Tests for the changes have been added / updated. - [ ] Documentation comments have been added / updated. - [x] A changelog entry has been made for the appropriate packages. - [x] (Team) Label with affected crates and semver status.  ## Overview  Add a regression case for a weak `If-Range` ETag whose opaque value matches the file’s current strong ETag. Verify that the server returns the full file with `200 OK` and no `Content-Range` header.
+- **Issue #4557** (2026-12-16): **chore: migrate examples from env_logger to tracing**
+  *Symptoms*: ## PR Type  Other  ## PR Checklist  - [x] Tests for the changes have been added / updated. - [x] Documentation comments have been added / updated. - [ ] A changelog entry has been made for the appropriate packages. - [ ] (Team) Label with affected crates and semver status.  ## Overview  Migrate examples, tests, and documentation from `env_logger` to `tracing-subscriber`. Configure `RUST_LOG` filtering with an `info` fallback and timestamp-free output, and remove `env_logger` from the workspace dependencies. Logging behavior remains compatible with the examples, including access log filtering.
   **Post-Mortem & Fix Analysis**:
-  > <!-- codesmith:proof --> ### <picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-claim-matches-blue-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-claim-matches-blue-light.svg"><img alt="Matches" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-claim-matches-blue-light-3x.png" align="top" width="22" height="22"></picture> Weak If-Range ETag matching the current strong ETag returns full 200 without Content-Range <img src="https://backend.blacksmith.sh/api/proof-report-pixel.gif?installation_model_id=430666&amp;pr_number=4549&amp;published_at=1797298597&amp;repository=actix%2Factix-web&amp;run_id=01a27756-f10c-72f3-b070-9c29fe41191a&amp;signature=4a4c36e63538119e756f199fc87ad00a2f5ec9c7d483f1ea57c73039877669f3" width="1" height="1" alt="">  <!-- Proof results for coding agents (blacksmith:proof-data) run 01a27756-f10c-72f3-b070-9c29fe41
-  > <!-- code-coverage-overview --> ### Code coverage overview  <b>Languages:</b> Rust <h4>Rust / code-coverage/cargo-llvm-cov</h4>  <table> <tr> <th scope="col"><span id="cc-branch-badge" title="actix/actix-web:main">main</span> <a id="cc-sha-link" href="/actix/actix-web/commit/018cefaa9a5c7f61ebbf998a9039bc3487f7d183">018cefa</a></th> <th scope="col"><span id="cc-branch-badge" title="actix/actix-web:files-weak-if-range">files-weak-if-range</span> <a id="cc-sha-link" href="/actix/actix-web/commit/7cd00f24872a392bec4e372274d399de8b649d4d">7cd00f2</a></th> <th scope="col">+/-</th> </tr> <tr> <td>88%</td> <td>88%</td> <td>0%</td> </tr> </table>  <details> <summary>View coverage of the 3 most impacted files.</summary>  <table> <tr> <th scope="col">File</th> <th scope="col"><span id="cc-branch-badge" title="actix/actix-web:main">main</span> <a id="cc-sha-link" href="/actix/actix-web/commit/018cefaa9a5c7f61ebbf998a9039bc3487f7d183">018cefa</a></th> <th scope="col"><span id="cc-branch-badge" tit
+  > <!-- codesmith:proof --> ### <picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-claim-matches-blue-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-claim-matches-blue-light.svg"><img alt="Matches" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-claim-matches-blue-light-3x.png" align="top" width="22" height="22"></picture> Example logs via tracing-subscriber, info default, no timestamps, access log shown <img src="https://backend.blacksmith.sh/api/proof-report-pixel.gif?installation_model_id=430666&amp;pr_number=4557&amp;published_at=1797384262&amp;repository=actix%2Factix-web&amp;run_id=01a27c71-581e-72e4-ac29-52b186f8d4fd&amp;signature=c5265174e82592e17044096e33bde82208a354b86a2481a261d195bd4e7fa6c6" width="1" height="1" alt="">  <!-- Proof results for coding agents (blacksmith:proof-data) run 01a27c71-581e-72e4-ac29-52b186f8d4fd: fi
+  > <!-- code-coverage-overview --> ### Code coverage overview  <b>Languages:</b> Rust <h4>Rust / code-coverage/cargo-llvm-cov</h4>  <table> <tr> <th scope="col"><span id="cc-branch-badge" title="actix/actix-web:main">main</span> <a id="cc-sha-link" href="/actix/actix-web/commit/9ece96c6fe83a20849b49b327fa3ac4a1bfa6538">9ece96c</a></th> <th scope="col"><span id="cc-branch-badge" title="actix/actix-web:t3/migrate-env-logger-to-tracing">t3/migrate-env-logge...</span> <a id="cc-sha-link" href="/actix/actix-web/commit/208a0019fb0dfe2cc1a1295c8bfa42458b4689b2">208a001</a></th> <th scope="col">+/-</th> </tr> <tr> <td>88%</td> <td>88%</td> <td>0%</td> </tr> </table>  :information_source: Calculations represent line coverage. Results may change as calculations are updated.  
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1584,374 +1592,268 @@ impl Files {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `9ece96c6` (2026-12-15)
-**Commit Message**: fix(files): return 404 for invalid path misses (#4550)
+### Incident Patch 1: `fa86737e` (2026-12-16)
+**Commit Message**: fix(awc): keep frozen request extra headers when following redirects (#4440)
 
-**File**: `actix-files/CHANGES.md` (modified, +2/-0)
+* fix(awc): keep frozen request extra headers when following redirects
+
+* fix(awc): drop body and origin headers that no longer apply after a redirect
+
+When a redirect changes the method to GET the body is dropped, so the
+content headers describing it go too (RFC 9110 15.4), and Expect goes
+whenever no body is sent (RFC 9110 10.1.1). An explicit Host is removed
+on a cross-origin redirect, like Authorization and Cookie.
+
+Signed-off-by: Ishan Shaurya Jaiswal <[REDACTED_EMAIL]>
+
+---------
+
+Signed-off-by: Ishan Shaurya Jaiswal <[REDACTED_EMAIL]>
+Co-authored-by: no-hup <[REDACTED_EMAIL]>
+
+**File**: `awc/CHANGES.md` (modified, +4/-0)
 ```diff
-@@ -2,6 +2,8 @@
+@@ -2,6 +2,10 @@
  
  ## Unreleased
  
-+- Fix `Files` returning 500 instead of 404 for overly long paths and paths that use a file as a directory.
++- Keep the extra headers of a `FrozenClientRequest`, including the `Content-Type` set by `send_json()` and `send_form()`, when following a redirect.
++- Remove `Content-Type`, `Content-Encoding`, `Content-Language` and `Content-Location` when a redirect changes the method to `GET`, and `Expect` when the redirected request has no body.
++- Remove an explicit `Host` header when a redirect goes to another origin.
 +
- ## 0.7.8
+ ## 3.11.2
  
- - Always respond with 200 OK when serving zero-length files, ignoring `Range` headers.
+ - Report an incomplete body when the response stream closes unexpectedly.
 ```
 
-**File**: `actix-files/src/lib.rs` (modified, +51/-5)
+**File**: `awc/src/middleware/redirect.rs` (modified, +165/-7)
 ```diff
-@@ -1243,6 +1243,28 @@ mod tests {
-         assert_eq!(resp.status(), StatusCode::NOT_FOUND);
-     }
+@@ -87,8 +87,22 @@ where
+                     RequestHeadType::Owned(ref head) => {
+                         (head.uri.clone(), head.method.clone(), head.headers.clone())
+                     }
+-                    RequestHeadType::Rc(ref head, ..) => {
+-                        (head.uri.clone(), head.method.clone(), head.headers.clone())
++                    RequestHeadType::Rc(ref head, ref extra_headers) => {
++                        let mut headers = head.headers.clone();
++
++                        // extra headers replace head headers of the same name, as they do when
++                        // the request is sent
++                        if let Some(extra_headers) = extra_headers {
++                            for name in extra_headers.keys() {
++                                headers.remove(name);
++                            }
++
++                            for (name, value) in extra_headers.iter() {
++                                headers.append(name.clone(), value.clone());
++                            }
++                        }
++
++                        (head.uri.clone(), head.method.clone(), headers)
+                     }
+                 };
  
-+    #[tokio::test(flavor = "local")]
-+    async fn test_static_files_path_miss_file_as_parent() {
-+        assert_static_files_path_miss("/Cargo.toml/child").await;
-+    }
-+
-+    #[tokio::test(flavor = "local")]
-+    async fn test_static_files_path_miss_name_too_long() {
-+        assert_static_files_path_miss(&format!("/{}", "a".repeat(4096))).await;
-+    }
-+
-+    async fn assert_static_files_path_miss(uri: &str) {
-+        let service = Files::new("/", ".").new_service(()).await.unwrap();
-+        let req = TestRequest::with_uri(uri).to_srv_request();
-+        let resp = test::call_service(&service, req).await;
-+        assert_eq!(resp.status(), StatusCode::NOT_FOUND);
-+
-+        let app = test::init_service(App::new().default_service(Files::new("/", "."))).await;
-+        let req = TestRequest::with_uri(uri).to_request();
-+        let resp = test::call_service(&app, req).await;
-+        assert_eq!(resp.status(), StatusCode::NOT_FOUND);
-+    }
-+
-     #[tokio::test(flavor = "local")]
-     async fn test_static_files_accepts_borrowed_os_string_directory() {
-         let dir = OsString::from(".");
-@@ -1331,6 +1353,26 @@ mod tests {
-         assert_eq!(test::read_body(resp).await, Bytes::from_static(b"fallback"));
-     }
+@@ -186,12 +200,12 @@ where
+                         let connector = connector.take();
  
-+    #[cfg(unix)]
-+    #[tokio::test(flavor = "local")]
-+    async fn test_static_files_multiple_directories_long_symlink_target_falls_back() {
-+        let first_dir = tempfile::tempdir().unwrap();
-+        let second_dir = tempfile::tempdir().unwrap();
-+
-+        std::os::unix::fs::symlink("a".repeat(512), first_dir.path().join("asset")).unwrap();
-+        fs::write(second_dir.path().join("asset"), "second").unwrap();
-+
-+        let service = Files::new("/", [first_dir.path(), second_dir.path()])
-+            .new_service(())
-+            .await
-+            .unwrap();
-+
-+        let req = TestRequest::with_uri("/asset").to_srv_request();
-+        let resp = test::call_service(&service, req).await;
-+        assert_eq!(resp.status(), StatusCode::OK);
-+        assert_eq!(test::read_body(resp).await, "second");
-+    }
-+
-     #[tokio::test(flavor = "local")]
-     async fn test_static_files_multiple_directories_default_handler() {
-         let first_dir = tempfile::tempdir().unwrap();
-@@ -1489,12 +1531,16 @@ mod tests {
-             .new_service(())
-             .await
-             .unwrap();
--        let req = TestRequest::with_uri("/missing").to_srv_request();
--        let resp = test::call_service(&st, req).await;
+                         // reset method
++                        let prev_method = method.take().unwrap();
+                         let method = if reuse_body {
+-                            method.take().unwrap()
++                            prev_method.clone()
+                         } else {
+-                            let method = method.take().unwrap();
+-                            match method {
+-                                Method::GET | Method::HEAD => method,
++                            match prev_method {
++                                Method::GET | Method::HEAD => prev_method.clone(),
+                                 _ => Method::GET,
+                             }
+                         };
+@@ -215,6 +229,20 @@ where
  
--        assert_eq!(resp.status(), StatusCode::OK);
--        let bytes = test::read_body(resp).await;
--        assert_eq!(bytes, web::Bytes::from_static(b"default content"));
-+        let long_path = format!("/{}", "a".repeat(4096));
-+        for uri in ["/missing", "/Cargo.toml/child", &long_path] {
-+            let req = TestRequest::with_uri(uri).to_srv_request();
-+            let resp = test::call_service(&st, req).await;
-+
-+            assert_eq!(resp.status(), StatusCode::OK);
-+            let bytes = test::read_body(resp).await;
-+            assert_eq!(bytes, web::Bytes::from_static(b"default content"));
-+        }
-     }
+                         let mut headers = headers.take().unwrap();
  
-     #[tokio::test(flavor = "local")]
-```
-
-**File**: `actix-files/src/service.rs` (modified, +12/-16)
-```diff
-@@ -211,6 +211,13 @@ impl FilesService {
++                        // the body is not sent again, so drop the headers that describe it
++                        // (RFC 9110 §15.4)
++                        if method != prev_method {
++                            headers.remove(header::CONTENT_TYPE);
++                            headers.remove(header::CONTENT_ENCODING);
++                            headers.remove(header::CONTENT_LANGUAGE);
++                            headers.remove(header::CONTENT_LOCATION);
++                        }
++
++                        // no 100 Continue to wait for without a body (RFC 9110 §10.1.1)
++                        if !matches!(body_new, AnyBody::Bytes { ref body } if !body.is_empty()) {
++                            headers.remove(header::EXPECT);
++                        }
++
+                         remove_sensitive_headers(&mut headers, &prev_uri, &next_uri);
+ 
+                         // use a new request head.
+@@ -303,6 +331,9 @@ fn remove_sensitive_headers(headers: &mut header::HeaderMap, prev_uri: &Uri, nex
+         headers.remove(header::COOKIE);
+         headers.remove(header::AUTHORIZATION);
+         headers.remove(header::PROXY_AUTHORIZATION);
++
++        // an explicit Host would still name the previous origin
++        headers.remove(header::HOST);
      }
  }
  
-+fn is_path_miss(err: &io::Error) -> bool {
-+    matches!(
-+        err.kind(),
-+        io::ErrorKind::NotFound | io::ErrorKind::NotADirectory | io::ErrorKind::InvalidFilename
-+    )
-+}
+@@ -697,6 +728,7 @@ mod tests {
+                 HeaderValue::from_str("value").unwrap(),
+             );
+             headers.insert(header::COOKIE, HeaderValue::from_str("value").unwrap());
++            headers.insert(header::HOST, HeaderValue::from_str("value").unwrap());
+             headers
+         }
+ 
+@@ -705,7 +737,7 @@ mod tests {
+         let next_uri = Uri::from_str("https://host/path2").unwrap();
+         let mut headers = gen_headers();
+         remove_sensitive_headers(&mut headers, &prev_uri, &next_uri);
+-        assert_eq!(headers.len(), 4);
++        assert_eq!(headers.len(), 5);
+ 
+         // different schema
+         let prev_uri = Uri::from_str("http://host/").unwrap();
+@@ -735,4 +767,130 @@ mod tests {
+         remove_sensitive_headers(&mut headers, &prev_uri, &next_uri);
+         assert_eq!(headers.len(), 1);
+     }
 +
- impl Service<ServiceRequest> for FilesService {
-     type Response = ServiceResponse<BoxBody>;
-     type Error = Error;
-@@ -278,10 +285,7 @@ impl Service<ServiceRequest> for FilesService {
-                 }
- 
-                 if let Err(err) = resolved {
--                    if matches!(
--                        err.kind(),
--                        io::ErrorKind::NotFound | io::ErrorKind::NotADirectory
--                    ) {
-+                    if is_path_miss(&err) {
-                         last_miss = Some(err);
-                         continue;
-                     }
-@@ -322,12 +326,7 @@ impl Service<ServiceRequest> for FilesService {
-                             // fallback to the uncompressed version
-                             match this.open_named_file(directory, &named_path) {
-                                 Ok(named_file) => return Ok(this.serve_named_file(req, named_file)),
--                                Err(err)
--                                    if matches!(
--                                        err.kind(),
--                                        io::ErrorKind::NotFound | io::ErrorKind::NotADirectory
--                                    ) =>
--                                {
-+                                Err(err) if is_path_miss(&err) => {
-                                     if this.show_index && first_index_listing.is_none() {
-                                         first_index_listing =
-                                             Some((directory.to_path_buf(), path.clone()));
-@@ -352,12 +351,7 @@ impl Service<ServiceRequest> for FilesService {
-                 } else {
-                     match NamedFile::open(&path) {
-                         Ok(named_file) => return Ok(this.serve_named_file(req, named_file)),
--                        Err(err)
--                            if matches!(
--                                err.kind(),
--                                io::ErrorKind::NotFound | io::ErrorKind::NotADirectory
--                            ) =>
--                        {
-+                        Err(err) if is_path_miss(&err) => {
-                             last_miss = Some(err);
-                         }
-                         Err(err) => return this.handle_err(err, req).await,
-@@ -376,7 +370,9 @@ impl Service<ServiceRequest> for FilesService {
-                 ));
-             }
- 
-+            // Only NotFound maps to a 404 when there is no default handler.
-             let err = last_miss
-+                .filter(|err| err.kind() == io::ErrorKind::NotFound)
-                 .unwrap_or_else(|| io::Error::new(io::ErrorKind::NotFound, "No such file"));
-             this.handle_err(err, req).await
-         })
++    #[tokio::test(flavor = "local")]
++    async fn test_redirect_keeps_frozen_request_extra_headers() {
++        let srv = actix_test::start(|| {
++            async fn root() -> HttpResponse {
++                HttpResponse::TemporaryRedirect()
++                    .append_header(("location", "/test"))
++                    .finish()
++            }
++
++            async fn test(req: HttpRequest, body: Bytes) -> HttpResponse {
++                let header = |name| {
++                    req.headers()
++                        .get(name)
++                        .map(|val| val.to_str().unwrap().to_owned())
++                        .unwrap_or_default()
++                };
++
++                HttpResponse::Ok().body(format!(
++                    "{} {} {}",
++                  
 ```
 
 ---
 
-### Incident Patch 2: `6e5a0363` (2026-12-15)
-**Commit Message**: fix(files): reject weak ETags in If-Range tests (#4549)
+### Incident Patch 2: `eff8ab02` (2026-12-16)
+**Commit Message**: fix(web): match cache directive names case-insensitively (#4558)
 
-**File**: `actix-files/src/lib.rs` (modified, +11/-4)
-```diff
-@@ -820,18 +820,25 @@ mod tests {
-         let resp = file.respond_to(&req);
-         assert_eq!(resp.status(), StatusCode::PARTIAL_CONTENT);
- 
--        // a validator that no longer matches must yield the whole current representation
--        for stale in ["\"stale\"", "W/\"stale\"", "not a validator"] {
-+        // A weak ETag cannot satisfy If-Range even when its opaque value matches.
-+        let weak_etag = format!("W/{etag}");
-+
-+        for validator in [
-+            weak_etag.as_str(),
-+            "\"stale\"",
-+            "W/\"stale\"",
-+            "not a validator",
-+        ] {
-             let file = NamedFile::open("Cargo.toml").unwrap();
-             let content = fs::read("Cargo.toml").unwrap();
- 
-             let req = TestRequest::default()
-                 .insert_header((header::RANGE, "bytes=0-9"))
--                .insert_header((header::IF_RANGE, stale))
-+                .insert_header((header::IF_RANGE, validator))
-                 .to_http_request();
- 
-             let resp = file.respond_to(&req);
--            assert_eq!(resp.status(), StatusCode::OK, "If-Range: {stale}");
-+            assert_eq!(resp.status(), StatusCode::OK, "If-Range: {validator}");
-             assert!(!resp.headers().contains_key(header::CONTENT_RANGE));
- 
-             let body = body::to_bytes(resp.into_body()).await.unwrap();
-```
+* fix(web): match cache directive names case-insensitively
 
----
+* perf(web): avoid allocating lowercase strings when matching cache directives
 
-### Incident Patch 3: `018cefaa` (2026-12-15)
-**Commit Message**: fix(web): reject signed byte positions in Range and Content-Range (#4503)
-
-RFC 9110 defines first-byte-pos, last-byte-pos, suffix-length and
-complete-length as 1*DIGIT, but u64::from_str also accepts a leading '+',
-so `bytes=+5-7` and `bytes 0-+499/+500` parsed successfully.
-
-Parse those fields with a helper that requires ASCII digits, matching the
-check actix-files already performs and the Content-Length guard in the
-HTTP/1 decoder.
+---------
 
 Co-authored-by: Rob Ede <[REDACTED_EMAIL]>
 
 **File**: `actix-web/CHANGES.md` (modified, +1/-0)
 ```diff
-@@ -2,6 +2,7 @@
+@@ -4,6 +4,7 @@
  
- ## Unreleased
- 
-+- The `Range` and `ContentRange` typed headers now reject byte positions and complete lengths with a leading `+`.
+ - The `Range` and `ContentRange` typed headers now reject byte positions and complete lengths with a leading `+`.
  - Add `Logger::log_level_fn` and `Logger::error_log_level_fn` methods to select access-log and response-error log levels from the response status code.
++- Match `CacheDirective` names case-insensitively when parsing. Directives such as `No-Store` and `Max-Age=60` were parsed as extensions.
  
  ## 4.23.1
+ 
 ```
 
-**File**: `actix-web/src/http/header/content_range.rs` (modified, +23/-4)
+**File**: `actix-web/src/http/header/cache_control.rs` (modified, +38/-12)
 ```diff
-@@ -3,7 +3,10 @@ use std::{
-     str::FromStr,
- };
+@@ -76,6 +76,23 @@ common_header! {
+             }
+         }
  
--use super::{HeaderValue, InvalidHeaderValue, TryIntoHeaderValue, Writer, CONTENT_RANGE};
-+use super::{
-+    range::parse_byte_pos, HeaderValue, InvalidHeaderValue, TryIntoHeaderValue, Writer,
-+    CONTENT_RANGE,
-+};
- use crate::error::ParseError;
- 
- crate::http::header::common_header! {
-@@ -67,6 +70,22 @@ crate::http::header::common_header! {
-         crate::http::header::common_header_test!(test_bytes_many_dashes,
-             [b"bytes 1-2-3/500"],
-             None::<ContentRange>);
-+
-+        crate::http::header::common_header_test!(test_signed_first_byte_pos,
-+            [b"bytes +0-499/500"],
-+            None::<ContentRange>);
-+
-+        crate::http::header::common_header_test!(test_signed_last_byte_pos,
-+            [b"bytes 0-+499/500"],
-+            None::<ContentRange>);
-+
-+        crate::http::header::common_header_test!(test_signed_complete_length,
-+            [b"bytes 0-499/+500"],
-+            None::<ContentRange>);
-+
-+        crate::http::header::common_header_test!(test_signed_unsatisfied_length,
-+            [b"bytes */+500"],
-+            None::<ContentRange>);
-     }
- }
- 
-@@ -123,16 +142,16 @@ impl FromStr for ContentRangeSpec {
-                 let instance_length = if instance_length == "*" {
-                     None
-                 } else {
--                    Some(instance_length.parse().map_err(|_| ParseError::Header)?)
-+                    Some(parse_byte_pos(instance_length)?)
-                 };
- 
-                 let range = if range == "*" {
-                     None
-                 } else {
-                     let (first_byte, last_byte) =
-                         range.split_once('-').ok_or(ParseError::Header)?;
--                    let first_byte = first_byte.parse().map_err(|_| ParseError::Header)?;
--                    let last_byte = last_byte.parse().map_err(|_| ParseError::Header)?;
-+                    let first_byte = parse_byte_pos(first_byte)?;
-+                    let last_byte = parse_byte_pos(last_byte)?;
-                     if last_byte < first_byte {
-                         return Err(ParseError::Header);
-                     }
-```
-
-**File**: `actix-web/src/http/header/range.rs` (modified, +34/-9)
-```diff
-@@ -8,6 +8,19 @@ use actix_http::{error::ParseError, header, HttpMessage};
- 
- use super::{Header, HeaderName, HeaderValue, InvalidHeaderValue, TryIntoHeaderValue, Writer};
- 
-+/// Parses a byte position or a suffix length, which [RFC 9110 §14.1.1] defines as `1*DIGIT`.
-+///
-+/// `u64::from_str` additionally accepts a leading `+`, which the grammar does not allow.
-+///
-+/// [RFC 9110 §14.1.1]: https://www.rfc-editor.org/info/rfc9110/#section-14.1.1
-+pub(super) fn parse_byte_pos(val: &str) -> Result<u64, ParseError> {
-+    if val.is_empty() || !val.bytes().all(|byte| byte.is_ascii_digit()) {
-+        return Err(ParseError::Header);
-+    }
-+
-+    val.parse().map_err(|_| ParseError::Header)
-+}
-+
- /// `Range` header, defined
- /// in [RFC 7233 §3.1](https://www.rfc-editor.org/info/rfc7233/#section-3.1)
- ///
-@@ -248,17 +261,11 @@ impl FromStr for ByteRangeSpec {
-         let (start, end) = s.split_once('-').ok_or(ParseError::Header)?;
- 
-         match (start, end) {
--            ("", end) => end
--                .parse()
--                .or(Err(ParseError::Header))
--                .map(ByteRangeSpec::Last),
-+            ("", end) => parse_byte_pos(end).map(ByteRangeSpec::Last),
- 
--            (start, "") => start
--                .parse()
--                .or(Err(ParseError::Header))
--                .map(ByteRangeSpec::From),
-+            (start, "") => parse_byte_pos(start).map(ByteRangeSpec::From),
- 
--            (start, end) => match (start.parse(), end.parse()) {
-+            (start, end) => match (parse_byte_pos(start), parse_byte_pos(end)) {
-                 (Ok(start), Ok(end)) if start <= end => Ok(ByteRangeSpec::FromTo(start, end)),
-                 _ => Err(ParseError::Header),
-             },
-@@ -380,6 +387,24 @@ mod tests {
-         assert_eq!(r.ok(), None);
-     }
- 
-+    #[test]
-+    fn test_parse_rejects_signed_byte_positions() {
-+        for raw in [
-+            "bytes=+1-2",
-+            "bytes=1-+2",
-+            "bytes=+1-+2",
-+            "bytes=+1-",
-+            "bytes=-+2",
-+        ] {
-+            let r: Result<Range, ParseError> = Header::parse(&req(raw));
-+            assert!(r.is_err(), "Range {raw:?} should be rejected, got {r:?}");
++        #[test]
++        fn directive_names_are_case_insensitive() {
++            for (raw, expected) in [
++                ("No-Store", CacheDirective::NoStore),
++                ("PRIVATE", CacheDirective::Private),
++                ("Max-Age=60", CacheDirective::MaxAge(60)),
++                ("S-MaxAge=\"60\"", CacheDirective::SMaxAge(60)),
++                // extension names and arguments keep their original case
++                (
++                    "Community=UCI",
++                    CacheDirective::Extension("Community".to_owned(), Some("UCI".to_owned())),
++                ),
++            ] {
++                assert_eq!(raw.parse::<CacheDirective>(), Ok(expected), "{raw}");
++            }
 +        }
 +
-+        // as with any other invalid spec, a malformed element is dropped from a list
-+        let r: Range = Header::parse(&req("bytes=1-2,+3-4")).unwrap();
-+        assert_eq!(r, Range::Bytes(vec![ByteRangeSpec::FromTo(1, 2)]));
-+    }
-+
-     #[test]
-     fn test_fmt() {
-         let range = Range::Bytes(vec![
+         common_header_test!(no_headers, [b""; 0], None);
+         common_header_test!(empty_header, [b""; 1], None);
+         common_header_test!(bad_syntax, [b"foo="], None);
+@@ -183,27 +200,36 @@ impl str::FromStr for CacheDirective {
+     fn from_str(s: &str) -> Result<Self, Self::Err> {
+         use self::CacheDirective::*;
+ 
++        // directive names are case-insensitive (RFC 9111 §5.2)
+         match s {
+             "" => Err(None),
+ 
+-            "no-cache" => Ok(NoCache),
+-            "no-store" => Ok(NoStore),
+-            "no-transform" => Ok(NoTransform),
+-            "only-if-cached" => Ok(OnlyIfCached),
+-            "must-revalidate" => Ok(MustRevalidate),
+-            "public" => Ok(Public),
+-            "private" => Ok(Private),
+-            "proxy-revalidate" => Ok(ProxyRevalidate),
++            s if s.eq_ignore_ascii_case("no-cache") => Ok(NoCache),
++            s if s.eq_ignore_ascii_case("no-store") => Ok(NoStore),
++            s if s.eq_ignore_ascii_case("no-transform") => Ok(NoTransform),
++            s if s.eq_ignore_ascii_case("only-if-cached") => Ok(OnlyIfCached),
++            s if s.eq_ignore_ascii_case("must-revalidate") => Ok(MustRevalidate),
++            s if s.eq_ignore_ascii_case("public") => Ok(Public),
++            s if s.eq_ignore_ascii_case("private") => Ok(Private),
++            s if s.eq_ignore_ascii_case("proxy-revalidate") => Ok(ProxyRevalidate),
+ 
+             _ => match s.split_once('=') {
+                 Some((name, arg)) if header::is_token(name.as_bytes()) => {
+                     let arg = header::parse_parameter_value(arg).ok_or(None)?;
+ 
+                     match name {
+-                        "max-age" => arg.parse().map(MaxAge).map_err(Some),
+-                        "max-stale" => arg.parse().map(MaxStale).map_err(Some),
+-                        "min-fresh" => arg.parse().map(MinFresh).map_err(Some),
+-                        "s-maxage" => arg.parse().map(SMaxAge).map_err(Some),
++                        n if n.eq_ignore_ascii_case("max-age") => {
++                            arg.parse().map(MaxAge).map_err(Some)
++                        }
++                        n if n.eq_ignore_ascii_case("max-stale") => {
++                            arg.parse().map(MaxStale).map_err(Some)
++                        }
++                        n if n.eq_ignore_ascii_case("min-fresh") => {
++                            arg.parse().map(MinFresh).map_err(Some)
++                        }
++                        n if n.eq_ignore_ascii_case("s-maxage") => {
++                            arg.parse().map(SMaxAge).map_err(Some)
++                        }
+                         _ => Ok(Extension(name.to_owned(), Some(arg.into_owned()))),
+                     }
+                 }
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #4558** (2026-12-16): fix(web): match cache directive names case-insensitively (@r14dd)
+- **PR #4557** (2026-12-16): chore: migrate examples from env_logger to tracing (@robjtede)
+- **PR #4551** (closed): build(deps): bump env_logger from 0.11.11 to 0.11.13 (@dependabot[bot])
 - **PR #4550** (2026-12-15): fix(files): return 404 for invalid path misses (@robjtede)
 - **PR #4549** (2026-12-15): fix(files): reject weak ETags in If-Range tests (@robjtede)
 - **PR #4548** (closed): feat(http): add named Charset variants and parse Shift_JIS (@Twiink)
-- **PR #4547** (2026-12-13): feat(http): add helpers for header parameter values and comma-delimited lists (@robjtede)
-- **PR #4545** (2026-12-13): fix(web): prefer valid entity tags over wildcards across field lines (@robjtede)
-- **PR #4544** (2026-12-13): docs(http): flag list parser error handling for v5 (@robjtede)
 
 ---
 
@@ -1971,21 +1873,23 @@ Co-authored-by: Rob Ede <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. files): return 404 for invalid path misses
+## X. awc): keep frozen request extra headers when following redirects
 
 **RULE**:
-When implementing operations in `actix-files/CHANGES.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in actix/actix-web. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `awc/CHANGES.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in actix/actix-web. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `9ece96c6`: files): return 404 for invalid path misses. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `fa86737e`: awc): keep frozen request extra headers when following redirects. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `actix-files/CHANGES.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `awc/CHANGES.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- Fix `Files` returning 500 instead of 404 for overly long paths and paths that use a file as a directory.
+- Keep the extra headers of a `FrozenClientRequest`, including the `Content-Type` set by `send_json()` and `send_form()`, when following a redirect.
+- Remove `Content-Type`, `Content-Encoding`, `Content-Language` and `Content-Location` when a redirect changes the method to `GET`, and `Expect` when the redirected request has no body.
+- Remove an explicit `Host` header when a redirect goes to another origin.
 
 ```
 
@@ -1996,7 +1900,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `9ece96c6` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `fa86737e` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

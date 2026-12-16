@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-16T22:54:53.339Z",
+  "last_updated": "2026-12-16T23:06:45.452Z",
   "total_records": 4241,
   "domains": {
     "A": {
@@ -11757,8 +11757,8 @@
       "title": "Technical Construction Intelligence: actix/actix-web Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-actix-actix-web-technical-construction-intelligence-actix-actix-web-core-invaria.md",
       "repository": "actix/actix-web",
-      "content_hash": "62b8b5a3c146ff38ed447113387b9d6728d8c2d8a8d21e1742c9e46aa725295b",
-      "created_at": "2026-12-15T06:59:44.428Z"
+      "content_hash": "c79ebb20091adb0d7d44bca7dc7bd361b36ced959575c46f983ba709f56600f7",
+      "created_at": "2026-12-16T23:06:30.025Z"
     },
     "domain_intelligence-architecture-intelligence-dkhamsing-open-source-ios-apps-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-dkhamsing-open-source-ios-apps-core-invariants",
@@ -11826,8 +11826,8 @@
       "title": "Technical Construction Intelligence: actix-actix-web-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-actix-actix-web-learnings-technical-construction-intelligence-actix-actix-web-le.md",
       "repository": "actix-actix-web-learnings",
-      "content_hash": "0d2bf4aa6ca828a04e8fede8f637197c0b85cf553d2317d3e641dd432f63a0ce",
-      "created_at": "2026-12-15T06:59:57.042Z"
+      "content_hash": "ab70edac52eb171d2a297e13f14d4b7d4c4ef88bc85fdd10067d229dc605b5df",
+      "created_at": "2026-12-16T23:06:43.183Z"
     },
     "domain_intelligence-research-knowledge-intelligence-ukisai-swift-1-5-qwen3-8-27b-gsq-rco-gguf-core-i": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-ukisai-swift-1-5-qwen3-8-27b-gsq-rco-gguf-core-i",
@@ -27027,8 +27027,8 @@
       "title": "Content & Information Intelligence: sigstore/cosign Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-sigstore-cosign-content-information-intelligence-sigstore-cosign-core-invariants.md",
       "repository": "sigstore/cosign",
-      "content_hash": "665f9a7e3c37ab76bc9320df10198653402611203a7da89acac71eaeeb162d2f",
-      "created_at": "2026-12-16T01:14:42.745Z"
+      "content_hash": "0cae038e5ec57350fbde7ae3e64f55ef31f9a6a5b293a0e7c272c4069f0e25be",
+      "created_at": "2026-12-16T23:06:38.115Z"
     },
     "domain_intelligence-technical-construction-intelligence-urllib3-urllib3-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-urllib3-urllib3-learnings-core-invariants",
@@ -27045,8 +27045,8 @@
       "title": "Content & Information Intelligence: sigstore-cosign-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-sigstore-cosign-learnings-content-information-intelligence-sigstore-cosign-learn.md",
       "repository": "sigstore-cosign-learnings",
-      "content_hash": "77e6a4ad1312ccaf289f1537c5421d81c32de9d724f5ad6859af4f2af9dd61a7",
-      "created_at": "2026-12-11T05:08:02.744Z"
+      "content_hash": "2b3c12a0609b4fdc230d5c180a5bada67583d5cb3176b7d00ffb8d1188908a3d",
+      "created_at": "2026-12-16T23:06:45.452Z"
     },
     "domain_intelligence-content-information-intelligence-encode-httpx-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-encode-httpx-core-invariants",
@@ -28485,8 +28485,8 @@
       "title": "Research & Knowledge Intelligence: Qwen/Qwen3-Embedding-0.6B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-qwen-qwen3-embedding-0-6b-research-knowledge-intelligence-qwen-qwen3-embeddin.md",
       "repository": "Qwen/Qwen3-Embedding-0.6B",
-      "content_hash": "9e69c3df89947a19d84ff2e80fec58a0a420f59d86a085b00f15e255fd271fb4",
-      "created_at": "2026-12-08T19:40:11.188Z"
+      "content_hash": "d122fb99504c2aec320252e0bc6435661610ee6efb57d3db51e5a0004bfdb5d3",
+      "created_at": "2026-12-16T23:06:25.682Z"
     },
     "domain_intelligence-technical-construction-intelligence-apache-shardingsphere-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-apache-shardingsphere-core-invariants",
@@ -28521,8 +28521,8 @@
       "title": "Research & Knowledge Intelligence: hf-qwen-qwen3-embedding-0.6b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-qwen-qwen3-embedding-0-6b-learnings-research-knowledge-intelligence-hf-qwen-q.md",
       "repository": "hf-qwen-qwen3-embedding-0.6b-learnings",
-      "content_hash": "62547bb5a7734067481692e4841d56330f2f11db73d711b04168f016356ffa82",
-      "created_at": "2026-12-08T19:40:32.912Z"
+      "content_hash": "72b7581be032d76bc956b9a75b796484757d42a254605778bfd09a76600166ee",
+      "created_at": "2026-12-16T23:06:44.109Z"
     },
     "domain_intelligence-technical-construction-intelligence-rqlite-rqlite-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-rqlite-rqlite-core-invariants",

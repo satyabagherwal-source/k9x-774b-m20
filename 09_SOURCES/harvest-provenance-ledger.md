@@ -19590,3 +19590,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-microsoft-mage-vl-cowork` | `https://huggingface.co/microsoft/Mage-VL-Cowork` | `hf-microso` | Multi-dimensional audit evidence | 2026-12-16T22:54:34.136Z |
 | `learn-github-kucherenko-jscpd` | `https://github.com/kucherenko/jscpd` | `db7a76f1` | Multi-dimensional audit evidence | 2026-12-16T22:54:36.186Z |
 | `learn-github-aws-amplify-amplify-js` | `https://github.com/aws-amplify/amplify-js` | `d1d038ea` | Multi-dimensional audit evidence | 2026-12-16T22:54:41.921Z |
+| `learn-huggingface-qwen-qwen3-embedding-0-6b` | `https://huggingface.co/Qwen/Qwen3-Embedding-0.6B` | `hf-qwen-qw` | Multi-dimensional audit evidence | 2026-12-16T23:06:25.346Z |
+| `learn-github-actix-actix-web` | `https://github.com/actix/actix-web` | `eff8ab02` | Multi-dimensional audit evidence | 2026-12-16T23:06:29.396Z |
+| `learn-github-sigstore-cosign` | `https://github.com/sigstore/cosign` | `b42b4b4a` | Multi-dimensional audit evidence | 2026-12-16T23:06:37.491Z |

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-16T22:54:41.938Z",
+  "last_updated": "2026-12-16T23:06:37.500Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -5406,14 +5406,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-sigstore-cosign",
-      "content_hash": "811b41c18d072eee045e9a6024fb456d86b29d2531166a9a4be46939ea1c1a12",
-      "verified_at": "2026-12-16T01:14:42.378Z",
+      "content_hash": "263f427b9ed74d12d915b56e347ba2b769ac24bc1bbe6b78016c0febff65f47e",
+      "verified_at": "2026-12-16T23:06:37.500Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T01:14:42.378Z"
+      "last_updated": "2026-12-16T23:06:37.500Z"
     },
     "LLPhant/LLPhant": {
       "repository": "LLPhant/LLPhant",
@@ -7911,14 +7911,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-actix-actix-web",
-      "content_hash": "5edeb23d70380a68a9729653d0c8b7e0868ac622822e87400c87d8451fe84519",
-      "verified_at": "2026-12-15T06:59:43.643Z",
+      "content_hash": "d7558f51c988615f97a9210eda5eecdcbd467951bd9577fbc6be1c44fb1617aa",
+      "verified_at": "2026-12-16T23:06:29.404Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-15T06:59:43.643Z"
+      "last_updated": "2026-12-16T23:06:29.404Z"
     },
     "wix/react-native-ui-lib": {
       "repository": "wix/react-native-ui-lib",
@@ -17856,14 +17856,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-qwen-qwen3-embedding-0-6b",
-      "content_hash": "cc4032ec3bb78a7260de1da4abd899d4c10bf5938f549700b129517e1bc5dcaf",
-      "verified_at": "2026-12-08T19:40:10.907Z",
+      "content_hash": "11dbf6847d1194e14c6927069c62e09a24865dfa50d66d46556b22500d790eaf",
+      "verified_at": "2026-12-16T23:06:25.361Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T19:40:10.907Z"
+      "last_updated": "2026-12-16T23:06:25.361Z"
     },
     "feder-cr/Jobs_Applier_AI_Agent_AIHawk": {
       "repository": "feder-cr/Jobs_Applier_AI_Agent_AIHawk",

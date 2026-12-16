@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-16T22:54:52.952Z",
+  "last_updated": "2026-12-16T23:06:45.134Z",
   "directives": [
     {
       "id": "CD-001",
@@ -157997,6 +157997,48 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-16",
       "domain_letter": "H"
+    },
+    {
+      "id": "CD-P49P",
+      "directive_title": "keep frozen request extra headers when following redirects",
+      "source_repo": "actix/actix-web",
+      "source_commit": "eff8ab02",
+      "staged_file": "11_INBOX/candidate-directives/CD-P49P-keep-frozen-request-extra-headers-when-following-redirects.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-16",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-PG5P",
+      "directive_title": "use SHA-384/SHA-512 for P-384/P-521 PKCS#11 keys",
+      "source_repo": "sigstore-cosign-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-PG5P-use-sha-384-sha-512-for-p-384-p-521-pkcs-11-keys.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-16",
+      "domain_letter": "I"
+    },
+    {
+      "id": "CD-PEF1",
+      "directive_title": "awc): keep frozen request extra headers when following redirects",
+      "source_repo": "actix-actix-web-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-PEF1-awc-keep-frozen-request-extra-headers-when-following-redirects.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-16",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-B025CB",
+      "directive_title": "use SHA-384/SHA-512 for P-384/P-521 PKCS#11 keys",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "sigstore-cosign",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-B025CB-use-sha-384-sha-512-for-p-384-p-521-pkcs.md",
+      "staged_date": "2026-12-16"
     }
   ]
 }

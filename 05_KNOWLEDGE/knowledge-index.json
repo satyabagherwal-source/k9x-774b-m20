@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-16T22:54:53.702Z",
+  "last_updated": "2026-12-16T23:06:45.734Z",
   "total_verified_learnings": 9337,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 36926,
+  "total_items": 36931,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -114950,10 +114950,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-actix-actix-web-technical-construction-intelligence-actix-actix-web-core-invaria.md",
       "title": "Technical Construction Intelligence: actix/actix-web Core Invariants",
       "repository": "actix/actix-web",
-      "source_version": "9ece96c6",
-      "content_hash": "62b8b5a3c146ff38ed447113387b9d6728d8c2d8a8d21e1742c9e46aa725295b",
+      "source_version": "eff8ab02",
+      "content_hash": "c79ebb20091adb0d7d44bca7dc7bd361b36ced959575c46f983ba709f56600f7",
       "domain_letter": "H",
-      "persisted_at": "2026-12-15T06:59:44.428Z"
+      "persisted_at": "2026-12-16T23:06:30.025Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-actix-actix-web": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-actix-actix-web",
@@ -114962,10 +114962,10 @@
       "relative_path": "08_VERIFICATION/actix-actix-web-verification-protocol-empirical-defect-shield-for-actix-actix-we.md",
       "title": "Verification Protocol: Empirical Defect Shield for actix/actix-web",
       "repository": "actix/actix-web",
-      "source_version": "9ece96c6",
-      "content_hash": "7691b84f8978a70db26d96a4fd754643151f0eefe1238681b491f4692625faf2",
+      "source_version": "eff8ab02",
+      "content_hash": "c9eb98c752360a27b83756378cd8fa2048a6b87ed65be3c9baa223f2b21d356e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T06:59:44.806Z"
+      "persisted_at": "2026-12-16T23:06:30.370Z"
     },
     "candidate_directive-update-yt-music-now-a-native-swiftui-app-2523": {
       "item_id": "candidate_directive-update-yt-music-now-a-native-swiftui-app-2523",
@@ -115047,9 +115047,9 @@
       "title": "Technical Construction Intelligence: actix-actix-web-learnings Core Invariants",
       "repository": "actix-actix-web-learnings",
       "source_version": "HEAD",
-      "content_hash": "0d2bf4aa6ca828a04e8fede8f637197c0b85cf553d2317d3e641dd432f63a0ce",
+      "content_hash": "ab70edac52eb171d2a297e13f14d4b7d4c4ef88bc85fdd10067d229dc605b5df",
       "domain_letter": "H",
-      "persisted_at": "2026-12-15T06:59:57.042Z"
+      "persisted_at": "2026-12-16T23:06:43.183Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-actix-actix-web-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-actix-actix-web-learnings",
@@ -115059,9 +115059,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for actix-actix-web-learnings",
       "repository": "actix-actix-web-learnings",
       "source_version": "HEAD",
-      "content_hash": "9584271eb7ddaa4df63a84f50daa2dc33b730bfa942f4fbe5b2a2f33fd46b94b",
+      "content_hash": "99853449e689eb6f4b4793276363b9345a5ca18f631165e4ade2719ef40c600f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T06:59:57.348Z"
+      "persisted_at": "2026-12-16T23:06:43.458Z"
     },
     "domain_intelligence-research-knowledge-intelligence-ukisai-swift-1-5-qwen3-8-27b-gsq-rco-gguf-core-i": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-ukisai-swift-1-5-qwen3-8-27b-gsq-rco-gguf-core-i",
@@ -264045,8 +264045,8 @@
       "slug": "actix-actix-web",
       "platform": "github",
       "source_url": "https://github.com/actix/actix-web",
-      "source_version": "9ece96c6",
-      "content_hash": "5edeb23d70380a68a9729653d0c8b7e0868ac622822e87400c87d8451fe84519",
+      "source_version": "eff8ab02",
+      "content_hash": "d7558f51c988615f97a9210eda5eecdcbd467951bd9577fbc6be1c44fb1617aa",
       "dossier_path": "07_PROJECT_LEARNING/actix-actix-web-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/actix-actix-web-learnings.md",
       "promoted_rules": [
@@ -264129,6 +264129,11 @@
           "number": 14121,
           "title": "return 404 for invalid path misses",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14493,
+          "title": "keep frozen request extra headers when following redirects",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -264136,7 +264141,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-15T06:59:43.231Z",
+      "verified_at": "2026-12-16T23:06:29.036Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -280731,8 +280736,8 @@
       "slug": "sigstore-cosign",
       "platform": "github",
       "source_url": "https://github.com/sigstore/cosign",
-      "source_version": "f2d5b2a4",
-      "content_hash": "811b41c18d072eee045e9a6024fb456d86b29d2531166a9a4be46939ea1c1a12",
+      "source_version": "b42b4b4a",
+      "content_hash": "263f427b9ed74d12d915b56e347ba2b769ac24bc1bbe6b78016c0febff65f47e",
       "dossier_path": "07_PROJECT_LEARNING/sigstore-cosign-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/sigstore-cosign-learnings.md",
       "promoted_rules": [
@@ -280855,6 +280860,11 @@
           "number": 14212,
           "title": "bump github.com/google/certificate-transparency-go",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14494,
+          "title": "use SHA-384/SHA-512 for P-384/P-521 PKCS#11 keys",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -280862,7 +280872,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-16T01:14:42.014Z",
+      "verified_at": "2026-12-16T23:06:37.106Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -280904,10 +280914,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-sigstore-cosign-content-information-intelligence-sigstore-cosign-core-invariants.md",
       "title": "Content & Information Intelligence: sigstore/cosign Core Invariants",
       "repository": "sigstore/cosign",
-      "source_version": "f2d5b2a4",
-      "content_hash": "665f9a7e3c37ab76bc9320df10198653402611203a7da89acac71eaeeb162d2f",
+      "source_version": "b42b4b4a",
+      "content_hash": "0cae038e5ec57350fbde7ae3e64f55ef31f9a6a5b293a0e7c272c4069f0e25be",
       "domain_letter": "I",
-      "persisted_at": "2026-12-16T01:14:42.745Z"
+      "persisted_at": "2026-12-16T23:06:38.115Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-sigstore-cosign": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-sigstore-cosign",
@@ -280916,10 +280926,10 @@
       "relative_path": "08_VERIFICATION/sigstore-cosign-verification-protocol-empirical-defect-shield-for-sigstore-cosig.md",
       "title": "Verification Protocol: Empirical Defect Shield for sigstore/cosign",
       "repository": "sigstore/cosign",
-      "source_version": "ee6e3c1f",
-      "content_hash": "fa53dc6aa46784ee225674ea757b5b6590d364ad7920366802e29f91fb4e55e4",
+      "source_version": "b42b4b4a",
+      "content_hash": "bf2a5c419a0c5fdb7490ccbfb828c4757cdf37c8a2f4db942cda85906a4a9bc2",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T18:57:58.357Z"
+      "persisted_at": "2026-12-16T23:06:38.382Z"
     },
     "candidate_directive-docs-synthesize-warn-that-synthetic-output-is-not-anonymized": {
       "item_id": "candidate_directive-docs-synthesize-warn-that-synthetic-output-is-not-anonymized",
@@ -280965,9 +280975,9 @@
       "title": "Content & Information Intelligence: sigstore-cosign-learnings Core Invariants",
       "repository": "sigstore-cosign-learnings",
       "source_version": "HEAD",
-      "content_hash": "77e6a4ad1312ccaf289f1537c5421d81c32de9d724f5ad6859af4f2af9dd61a7",
+      "content_hash": "2b3c12a0609b4fdc230d5c180a5bada67583d5cb3176b7d00ffb8d1188908a3d",
       "domain_letter": "I",
-      "persisted_at": "2026-12-11T05:08:02.744Z"
+      "persisted_at": "2026-12-16T23:06:45.452Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-sigstore-cosign-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-sigstore-cosign-learnings",
@@ -280977,9 +280987,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for sigstore-cosign-learnings",
       "repository": "sigstore-cosign-learnings",
       "source_version": "HEAD",
-      "content_hash": "1b0e4875bdb7b0775ef20d50905487993f75aef4d3d058060714137a05000aeb",
+      "content_hash": "871434c1b80eefa32f66a330100d9191bd188652359f50057a3bbe899bfb013f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T05:08:03.016Z"
+      "persisted_at": "2026-12-16T23:06:45.734Z"
     },
     "rule-8811": {
       "learning_id": "rule-8811",
@@ -289503,7 +289513,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Qwen/Qwen3-Embedding-0.6B",
       "source_version": "hf-qwen-qwen3-embedding-0.6b",
-      "content_hash": "cc4032ec3bb78a7260de1da4abd899d4c10bf5938f549700b129517e1bc5dcaf",
+      "content_hash": "11dbf6847d1194e14c6927069c62e09a24865dfa50d66d46556b22500d790eaf",
       "dossier_path": "07_PROJECT_LEARNING/hf-qwen-qwen3-embedding-0.6b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-qwen-qwen3-embedding-0.6b-learnings.md",
       "promoted_rules": [],
@@ -289512,7 +289522,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-08T19:40:10.628Z",
+      "verified_at": "2026-12-16T23:06:25.000Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -289529,9 +289539,9 @@
       "title": "Research & Knowledge Intelligence: Qwen/Qwen3-Embedding-0.6B Core Invariants",
       "repository": "Qwen/Qwen3-Embedding-0.6B",
       "source_version": "hf-qwen-qwen3-embedding-0.6b",
-      "content_hash": "9e69c3df89947a19d84ff2e80fec58a0a420f59d86a085b00f15e255fd271fb4",
+      "content_hash": "d122fb99504c2aec320252e0bc6435661610ee6efb57d3db51e5a0004bfdb5d3",
       "domain_letter": "D",
-      "persisted_at": "2026-12-08T19:40:11.188Z"
+      "persisted_at": "2026-12-16T23:06:25.682Z"
     },
     "learn-github-laurent22-joplin": {
       "learning_id": "learn-github-laurent22-joplin",
@@ -289820,9 +289830,9 @@
       "title": "Research & Knowledge Intelligence: hf-qwen-qwen3-embedding-0.6b-learnings Core Invariants",
       "repository": "hf-qwen-qwen3-embedding-0.6b-learnings",
       "source_version": "HEAD",
-      "content_hash": "62547bb5a7734067481692e4841d56330f2f11db73d711b04168f016356ffa82",
+      "content_hash": "72b7581be032d76bc956b9a75b796484757d42a254605778bfd09a76600166ee",
       "domain_letter": "D",
-      "persisted_at": "2026-12-08T19:40:32.912Z"
+      "persisted_at": "2026-12-16T23:06:44.109Z"
     },
     "candidate_directive-doc-update-security-threat-model": {
       "item_id": "candidate_directive-doc-update-security-threat-model",
@@ -517257,6 +517267,70 @@
       "content_hash": "ba913d356b293936d42540c6531f59471464adea401af4d9075664f9eeb2493e",
       "domain_letter": "H",
       "persisted_at": "2026-12-16T22:54:52.952Z"
+    },
+    "rule-14493": {
+      "learning_id": "rule-14493",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14493,
+      "title": "keep frozen request extra headers when following redirects",
+      "source_url": "https://github.com/actix/actix-web",
+      "source_version": "eff8ab02",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-16T23:06:29.037Z"
+    },
+    "candidate_directive-keep-frozen-request-extra-headers-when-following-redirects": {
+      "item_id": "candidate_directive-keep-frozen-request-extra-headers-when-following-redirects",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-P49P-keep-frozen-request-extra-headers-when-following-redirects.md",
+      "title": "keep frozen request extra headers when following redirects",
+      "repository": "actix/actix-web",
+      "source_version": "eff8ab02",
+      "content_hash": "8a09c07317f36aa2ddd20aafb3821a1f54a392f0307b4874218f01543df0e9b9",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-16T23:06:29.726Z"
+    },
+    "rule-14494": {
+      "learning_id": "rule-14494",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14494,
+      "title": "use SHA-384/SHA-512 for P-384/P-521 PKCS#11 keys",
+      "source_url": "https://github.com/sigstore/cosign",
+      "source_version": "b42b4b4a",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-16T23:06:37.106Z"
+    },
+    "candidate_directive-use-sha-384-sha-512-for-p-384-p-521-pkcs-11-keys": {
+      "item_id": "candidate_directive-use-sha-384-sha-512-for-p-384-p-521-pkcs-11-keys",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-PG5P-use-sha-384-sha-512-for-p-384-p-521-pkcs-11-keys.md",
+      "title": "use SHA-384/SHA-512 for P-384/P-521 PKCS#11 keys",
+      "repository": "sigstore-cosign-learnings",
+      "source_version": "HEAD",
+      "content_hash": "843ae196fb1cd2ed238ca29a4e42d20dce958083ca95d8de66fb44bcf32ccd31",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-16T23:06:45.134Z"
+    },
+    "candidate_directive-awc-keep-frozen-request-extra-headers-when-following-redirects": {
+      "item_id": "candidate_directive-awc-keep-frozen-request-extra-headers-when-following-redirects",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-PEF1-awc-keep-frozen-request-extra-headers-when-following-redirects.md",
+      "title": "awc): keep frozen request extra headers when following redirects",
+      "repository": "actix-actix-web-learnings",
+      "source_version": "HEAD",
+      "content_hash": "3dae82b90855438b5e8c7a7fc61fb2c40b9bd50524327d57e6062114996c2a06",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-16T23:06:42.878Z"
     }
   },
   "ai-builder-brain": {

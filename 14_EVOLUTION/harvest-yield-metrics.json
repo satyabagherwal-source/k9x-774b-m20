@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-16T22:54:41.931Z",
-  "total_cycles_completed": 18401,
-  "total_learnings_persisted": 18401,
-  "total_rules_promoted": 15683,
+  "last_updated": "2026-12-16T23:06:37.497Z",
+  "total_cycles_completed": 18404,
+  "total_learnings_persisted": 18404,
+  "total_rules_promoted": 15685,
   "history": [
-    {
-      "timestamp": "2026-12-16T06:49:52.722Z",
-      "repository": "iii-hq/iii",
-      "learningId": "learn-github-iii-hq-iii",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-16T06:49:57.741Z",
-      "repository": "NihilDigit/piko",
-      "learningId": "learn-github-nihildigit-piko",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-16T07:01:58.091Z",
-      "repository": "lodestones/Kromoss",
-      "learningId": "learn-huggingface-lodestones-kromoss",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-16T07:02:00.532Z",
       "repository": "Automattic/harper",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-16T22:54:41.931Z",
       "repository": "aws-amplify/amplify-js",
       "learningId": "learn-github-aws-amplify-amplify-js",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-16T23:06:25.353Z",
+      "repository": "Qwen/Qwen3-Embedding-0.6B",
+      "learningId": "learn-huggingface-qwen-qwen3-embedding-0-6b",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-16T23:06:29.401Z",
+      "repository": "actix/actix-web",
+      "learningId": "learn-github-actix-actix-web",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-16T23:06:37.497Z",
+      "repository": "sigstore/cosign",
+      "learningId": "learn-github-sigstore-cosign",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

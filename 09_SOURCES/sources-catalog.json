@@ -3523,10 +3523,10 @@
     "repository": "sigstore/cosign",
     "platform": "github",
     "sourceUrl": "https://github.com/sigstore/cosign",
-    "sourceVersion": "f2d5b2a4",
+    "sourceVersion": "b42b4b4a",
     "license": "Apache-2.0",
-    "contentHash": "811b41c18d072eee045e9a6024fb456d86b29d2531166a9a4be46939ea1c1a12",
-    "lastHarvestedAt": "2026-12-16T01:14:42.368Z",
+    "contentHash": "263f427b9ed74d12d915b56e347ba2b769ac24bc1bbe6b78016c0febff65f47e",
+    "lastHarvestedAt": "2026-12-16T23:06:37.491Z",
     "learningId": "learn-github-sigstore-cosign"
   },
   "llphant-llphant": {
@@ -5193,10 +5193,10 @@
     "repository": "actix/actix-web",
     "platform": "github",
     "sourceUrl": "https://github.com/actix/actix-web",
-    "sourceVersion": "9ece96c6",
+    "sourceVersion": "eff8ab02",
     "license": "Apache-2.0",
-    "contentHash": "5edeb23d70380a68a9729653d0c8b7e0868ac622822e87400c87d8451fe84519",
-    "lastHarvestedAt": "2026-12-15T06:59:43.632Z",
+    "contentHash": "d7558f51c988615f97a9210eda5eecdcbd467951bd9577fbc6be1c44fb1617aa",
+    "lastHarvestedAt": "2026-12-16T23:06:29.396Z",
     "learningId": "learn-github-actix-actix-web"
   },
   "wix-react-native-ui-lib": {
@@ -11865,8 +11865,8 @@
     "sourceUrl": "https://huggingface.co/Qwen/Qwen3-Embedding-0.6B",
     "sourceVersion": "hf-qwen-qwen3-embedding-0.6b",
     "license": "Open-Source",
-    "contentHash": "cc4032ec3bb78a7260de1da4abd899d4c10bf5938f549700b129517e1bc5dcaf",
-    "lastHarvestedAt": "2026-12-08T19:40:10.899Z",
+    "contentHash": "11dbf6847d1194e14c6927069c62e09a24865dfa50d66d46556b22500d790eaf",
+    "lastHarvestedAt": "2026-12-16T23:06:25.346Z",
     "learningId": "learn-huggingface-qwen-qwen3-embedding-0-6b"
   },
   "feder-cr-jobs_applier_ai_agent_aihawk": {

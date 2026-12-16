@@ -19557,3 +19557,6 @@
 | `CYCLE-20261216-9S41` | `2026-12-16T22:54:34.129Z` | `microsoft/Mage-VL-Cowork` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-microsoft-mage-vl-cowork-learnings.md` | Yes (`24e3940c...`) |
 | `CYCLE-20261216-9TP0` | `2026-12-16T22:54:36.180Z` | `kucherenko/jscpd` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14491` | Yes (`9f0da900...`) |
 | `CYCLE-20261216-9Y4B` | `2026-12-16T22:54:41.915Z` | `aws-amplify/amplify-js` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14492` | Yes (`07691fb3...`) |
+| `CYCLE-20261216-P0VW` | `2026-12-16T23:06:25.340Z` | `Qwen/Qwen3-Embedding-0.6B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-qwen-qwen3-embedding-0.6b-learnings.md` | Yes (`11dbf684...`) |
+| `CYCLE-20261216-P40F` | `2026-12-16T23:06:29.391Z` | `actix/actix-web` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14493` | Yes (`d7558f51...`) |
+| `CYCLE-20261216-PA99` | `2026-12-16T23:06:37.485Z` | `sigstore/cosign` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14494` | Yes (`263f427b...`) |

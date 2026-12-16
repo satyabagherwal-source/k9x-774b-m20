@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-16T22:54:52.395Z",
+  "updated_at": "2026-12-16T23:06:42.209Z",
   "stats": {
-    "total_discovered": 19484,
-    "approved_pending_harvest": 18533,
+    "total_discovered": 19487,
+    "approved_pending_harvest": 18535,
     "harvested_count": 0,
-    "rejected_count": 951,
+    "rejected_count": 952,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 18496,
+      "COMMUNITY_AND_EXPERT": 18499,
       "OFFICIAL_DOCUMENTATION": 565,
       "STANDARDS_AND_SPECIFICATIONS": 238,
       "ENGINEERING_BLOGS": 11,
@@ -422021,6 +422021,65 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/aws-amplify-amplify-js-learnings.md",
         "fileName": "aws-amplify-amplify-js-learnings.md"
+      }
+    },
+    "SRC-61369FF5ED1E": {
+      "id": "SRC-61369FF5ED1E",
+      "url": "https://backend.blacksmith.sh/api/proof-report-pixel.gif?installation_model_id=430666&amp%3Bpr_number=4557&amp%3Bpublished_at=1797384262&amp%3Brepository=actix%2Factix-web&amp%3Brun_id=01a27c71-581e-72e4-ac29-52b186f8d4fd&amp%3Bsignature=c5265174e82592e17044096e33bde82208a354b86a2481a261d195bd4e7fa6c6",
+      "title": "https://backend.blacksmith.sh/api/proof-report-pixel.gif?installation_model_id=430666&amp%3Bpr_number=4557&amp%3Bpublished_at=1797384262&amp%3Brepository=actix%2Factix-web&amp%3Brun_id=01a27c71-581e-72e4-ac29-52b186f8d4fd&amp%3Bsignature=c5265174e82592e17044096e33bde82208a354b86a2481a261d195bd4e7fa6c6",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-16T23:06:41.901Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/actix-actix-web-learnings.md",
+        "fileName": "actix-actix-web-learnings.md"
+      }
+    },
+    "SRC-E2491815D976": {
+      "id": "SRC-E2491815D976",
+      "url": "https://host/path2",
+      "title": "https://host/path2",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-16T23:06:42.057Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/actix-actix-web-learnings.md",
+        "fileName": "actix-actix-web-learnings.md"
+      }
+    },
+    "SRC-E0A05C858D79": {
+      "id": "SRC-E0A05C858D79",
+      "url": "http://host/",
+      "title": "http://host/",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-16T23:06:42.209Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/actix-actix-web-learnings.md",
+        "fileName": "actix-actix-web-learnings.md"
       }
     }
   }
