@@ -19398,3 +19398,8 @@
 | `CYCLE-20261216-PEW4` | `2026-12-16T10:58:53.476Z` | `nolabs-ai/nono` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14397` | Yes (`a995b5cf...`) |
 | `CYCLE-20261216-PHHD` | `2026-12-16T10:58:56.833Z` | `arangodb/arangodb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 8545` | Yes (`0396d87f...`) |
 | `CYCLE-2026-12-16-PROJ-EVOLVE` | `2026-12-16T10:59:37.338Z` | `falkordb-falkordb` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-K-A4D4A26B` [Domain K] | Yes (`90ed8e01...`) |
+| `CYCLE-20261216-7IP2` | `2026-12-16T11:12:58.214Z` | `ornith-ai/Ornith-1.5-122B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-ornith-ai-ornith-1.5-122b-learnings.md` | Yes (`c8f6f8c1...`) |
+| `CYCLE-20261216-7O3O` | `2026-12-16T11:13:05.220Z` | `storybookjs/storybook` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14398` | Yes (`103af355...`) |
+| `CYCLE-20261216-7PZU` | `2026-12-16T11:13:07.674Z` | `prometheus/prometheus` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14399` | Yes (`7f7a41ce...`) |
+| `CYCLE-20261216-7UQL` | `2026-12-16T11:13:13.821Z` | `trinodb/trino` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14400` | Yes (`2c8c613a...`) |
+| `CYCLE-2026-12-16-PROJ-EVOLVE` | `2026-12-16T11:13:49.878Z` | `storybookjs-storybook` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-K-DD611727` [Domain K] | Yes (`3d894a50...`) |

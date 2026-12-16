@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-16T10:58:56.849Z",
+  "last_updated": "2026-12-16T11:13:13.836Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -7731,14 +7731,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-trinodb-trino",
-      "content_hash": "7459676bbfd9c692118abcee21ba9551e1d17d1ab058ff464f62edb4e94c4ffa",
-      "verified_at": "2026-12-15T05:09:44.412Z",
+      "content_hash": "2c8c613a42bec389297d3c4f646f90df632337fcb154efcda4b6ee9a74bd4a88",
+      "verified_at": "2026-12-16T11:13:13.835Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-15T05:09:44.412Z"
+      "last_updated": "2026-12-16T11:13:13.835Z"
     },
     "pinterest/gestalt": {
       "repository": "pinterest/gestalt",
@@ -9711,14 +9711,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-prometheus-prometheus",
-      "content_hash": "83847b410e52909e8a070061497fd0e5bb48ade0e3e56dc4bccb764607693169",
-      "verified_at": "2026-12-15T07:26:47.604Z",
+      "content_hash": "7f7a41ce628e865f3b3d7a4d70bb3fcd0e38182c443dd9713a9c0c0f5a15f2ab",
+      "verified_at": "2026-12-16T11:13:07.690Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-15T07:26:47.604Z"
+      "last_updated": "2026-12-16T11:13:07.690Z"
     },
     "meilisearch/meilisearch": {
       "repository": "meilisearch/meilisearch",
@@ -15456,14 +15456,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-storybookjs-storybook",
-      "content_hash": "073d1b80fb288920069a06f8ef0eb60c113db04d5e1d506c711610c73459d7be",
-      "verified_at": "2026-12-13T07:09:19.062Z",
+      "content_hash": "103af3559e85e96ef654b03c156aa53b7d2573fc1cbda2fb508fe94bb9db8b6a",
+      "verified_at": "2026-12-16T11:13:05.235Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-13T07:09:19.062Z"
+      "last_updated": "2026-12-16T11:13:05.235Z"
     },
     "enaqx/awesome-react": {
       "repository": "enaqx/awesome-react",
@@ -15966,14 +15966,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-ornith-ai-ornith-1-5-122b",
-      "content_hash": "550d2df82dfc83132899b2349452d06e928aeb16965e50d3a84e70a8314fdb44",
-      "verified_at": "2026-12-08T06:51:36.321Z",
+      "content_hash": "c8f6f8c1e2d423a3befb0a684bc5430c0cfc18d4b321568e00d2fe214d07f7a1",
+      "verified_at": "2026-12-16T11:12:58.237Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T06:51:36.321Z"
+      "last_updated": "2026-12-16T11:12:58.237Z"
     },
     "lokoe-mehdi/scouter": {
       "repository": "lokoe-mehdi/scouter",

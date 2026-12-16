@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-16T10:59:44.888Z",
+  "last_updated": "2026-12-16T11:13:55.805Z",
   "total_verified_learnings": 9333,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 36660,
+  "total_items": 36667,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -114266,10 +114266,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-storybookjs-storybook-technical-construction-intelligence-storybookjs-storybook-.md",
       "title": "Technical Construction Intelligence: storybookjs/storybook Core Invariants",
       "repository": "storybookjs/storybook",
-      "source_version": "bc7d455d",
-      "content_hash": "3dccecc151f6631c6d856148470cd2150fe3835bb19a0623bc7ae47d26490f91",
+      "source_version": "ad3ad365",
+      "content_hash": "f79917bc7526fcd9ed51b5bb3a169a577a8f6b12de0e35af7cb04c416784ac05",
       "domain_letter": "H",
-      "persisted_at": "2026-12-13T07:09:19.814Z"
+      "persisted_at": "2026-12-16T11:13:05.860Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-storybookjs-storybook": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-storybookjs-storybook",
@@ -114278,10 +114278,10 @@
       "relative_path": "12_DECISIONS/ADR-storybookjs-storybook-adr-subsystem-boundary-modular-decoupling-in-storybookjs-s.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in storybookjs/storybook",
       "repository": "storybookjs/storybook",
-      "source_version": "bc7d455d",
-      "content_hash": "882b78ebd62803d9aaa03ea12365e6ec07dfd5b13f8b6062f1006f7dd93581e4",
+      "source_version": "ad3ad365",
+      "content_hash": "9d3a38e15ccf909f9228ae3aab52270fe4ed9cf511d3188cb88ea830dbe727d8",
       "domain_letter": "H",
-      "persisted_at": "2026-12-13T07:09:20.111Z"
+      "persisted_at": "2026-12-16T11:13:06.209Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-storybookjs-storybook": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-storybookjs-storybook",
@@ -114290,10 +114290,10 @@
       "relative_path": "08_VERIFICATION/storybookjs-storybook-verification-protocol-empirical-defect-shield-for-storyboo.md",
       "title": "Verification Protocol: Empirical Defect Shield for storybookjs/storybook",
       "repository": "storybookjs/storybook",
-      "source_version": "bc7d455d",
-      "content_hash": "2d9525ec849088e24a5b4bc30f886b08f63d1e059288d6471af47972e44308ee",
+      "source_version": "ad3ad365",
+      "content_hash": "602885c69b20490ab4116bbdb586ca1b32ee8089b86e5c9d94c3a11afc6e6e6e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-13T07:09:20.449Z"
+      "persisted_at": "2026-12-16T11:13:06.465Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-akatz-ai-minimax-h3-character-swap-lora-learn": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-akatz-ai-minimax-h3-character-swap-lora-learn",
@@ -114315,9 +114315,9 @@
       "title": "Technical Construction Intelligence: storybookjs-storybook-learnings Core Invariants",
       "repository": "storybookjs-storybook-learnings",
       "source_version": "HEAD",
-      "content_hash": "c1c02b048c363b82b80864d0e01cd14e0cf8bf6522a0583fbb2de233c9d82de5",
+      "content_hash": "65ae4118007debb145f3e1ad26137dbd821c97f45b18ea2dfd61316ee1c11ca4",
       "domain_letter": "H",
-      "persisted_at": "2026-12-13T07:09:25.639Z"
+      "persisted_at": "2026-12-16T11:13:51.429Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-storybookjs-storybook-learnings": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-storybookjs-storybook-learnings",
@@ -114327,9 +114327,9 @@
       "title": "ADR: Subsystem Boundary & Modular Decoupling in storybookjs-storybook-learnings",
       "repository": "storybookjs-storybook-learnings",
       "source_version": "HEAD",
-      "content_hash": "b68010476b941fca48862e4a1f69c11dfcf582f7397e17f5be45b7e628d8b898",
+      "content_hash": "602a5bf92d78adbda9811a8040d7a05d56266f3ea1892e6471bee3c4722dd864",
       "domain_letter": "H",
-      "persisted_at": "2026-12-13T07:09:25.960Z"
+      "persisted_at": "2026-12-16T11:13:52.636Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-storybookjs-storybook-learning": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-storybookjs-storybook-learning",
@@ -114339,9 +114339,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for storybookjs-storybook-learnings",
       "repository": "storybookjs-storybook-learnings",
       "source_version": "HEAD",
-      "content_hash": "118ab262de24b02ea6f7474f2619681be6dc79df033b6100dabd16650d68138e",
+      "content_hash": "5297a3ee029e02fbc0996ff377f29019d886b7f7bb5dd87c7d662beb8fd55115",
       "domain_letter": "K",
-      "persisted_at": "2026-12-13T07:09:26.225Z"
+      "persisted_at": "2026-12-16T11:13:53.131Z"
     },
     "candidate_directive-deps-bump-the-npm-dependencies-group-in-packages-ui-with-6-updates-766": {
       "item_id": "candidate_directive-deps-bump-the-npm-dependencies-group-in-packages-ui-with-6-updates-766",
@@ -219185,8 +219185,8 @@
       "slug": "prometheus-prometheus",
       "platform": "github",
       "source_url": "https://github.com/prometheus/prometheus",
-      "source_version": "c7aa3888",
-      "content_hash": "83847b410e52909e8a070061497fd0e5bb48ade0e3e56dc4bccb764607693169",
+      "source_version": "6b30228e",
+      "content_hash": "7f7a41ce628e865f3b3d7a4d70bb3fcd0e38182c443dd9713a9c0c0f5a15f2ab",
       "dossier_path": "07_PROJECT_LEARNING/prometheus-prometheus-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/prometheus-prometheus-learnings.md",
       "promoted_rules": [
@@ -219309,6 +219309,11 @@
           "number": 14126,
           "title": "tsdb/index: harden V4 bounds/symbols, eliminate postings builder readback, and e",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14399,
+          "title": "reject a zero remote_timeout in remote write and remote read",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -219316,7 +219321,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-15T07:26:47.177Z",
+      "verified_at": "2026-12-16T11:13:07.310Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -219358,10 +219363,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-prometheus-prometheus-content-information-intelligence-prometheus-prometheus-cor.md",
       "title": "Content & Information Intelligence: prometheus/prometheus Core Invariants",
       "repository": "prometheus/prometheus",
-      "source_version": "c7aa3888",
-      "content_hash": "9ff5ad695a6c610ca2d385f74eda9e8dd4fcfd4eca352c571b0d52f119247f6a",
+      "source_version": "6b30228e",
+      "content_hash": "531ef1a069db138b49d4d5bc50d98a88c7b2fff55659a29e19d0eb82a8e3e2d8",
       "domain_letter": "I",
-      "persisted_at": "2026-12-15T07:26:48.244Z"
+      "persisted_at": "2026-12-16T11:13:08.325Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-prometheus-prometheus": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-prometheus-prometheus",
@@ -219370,10 +219375,10 @@
       "relative_path": "08_VERIFICATION/prometheus-prometheus-verification-protocol-empirical-defect-shield-for-promethe.md",
       "title": "Verification Protocol: Empirical Defect Shield for prometheus/prometheus",
       "repository": "prometheus/prometheus",
-      "source_version": "c7aa3888",
-      "content_hash": "811c74ffab344b05b7d7c23c32642b8f0e23bac2fe2acb5ca6b9f4036451c28c",
+      "source_version": "6b30228e",
+      "content_hash": "b3caa59f38dcac2f7a5d1888af28d037e8182b160dd8610fcc591623eacc40da",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T07:26:48.556Z"
+      "persisted_at": "2026-12-16T11:13:08.657Z"
     },
     "learn-github-lancedb-lancedb": {
       "learning_id": "learn-github-lancedb-lancedb",
@@ -242120,8 +242125,8 @@
       "slug": "trinodb-trino",
       "platform": "github",
       "source_url": "https://github.com/trinodb/trino",
-      "source_version": "36ecb862",
-      "content_hash": "7459676bbfd9c692118abcee21ba9551e1d17d1ab058ff464f62edb4e94c4ffa",
+      "source_version": "55cd55e0",
+      "content_hash": "2c8c613a42bec389297d3c4f646f90df632337fcb154efcda4b6ee9a74bd4a88",
       "dossier_path": "07_PROJECT_LEARNING/trinodb-trino-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/trinodb-trino-learnings.md",
       "promoted_rules": [
@@ -242269,6 +242274,11 @@
           "number": 14107,
           "title": "Use sort key prefixes in PagesIndex sorting",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14400,
+          "title": "Time out SQL Server test fixture statements",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -242276,7 +242286,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-15T05:09:44.093Z",
+      "verified_at": "2026-12-16T11:13:13.428Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -242318,10 +242328,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-trinodb-trino-architecture-intelligence-trinodb-trino-core-invariants.md",
       "title": "Architecture Intelligence: trinodb/trino Core Invariants",
       "repository": "trinodb/trino",
-      "source_version": "36ecb862",
-      "content_hash": "bf7cbde1007f2192607737f6011e1dc9970fc4db4ffe05f850104fdba6930367",
+      "source_version": "55cd55e0",
+      "content_hash": "fa4283da7a64179df9bd4c35ec053c81b4b635204dd41669874b7a85338c2221",
       "domain_letter": "G",
-      "persisted_at": "2026-12-15T05:09:45.004Z"
+      "persisted_at": "2026-12-16T11:13:14.479Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-trinodb-trino": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-trinodb-trino",
@@ -242330,10 +242340,10 @@
       "relative_path": "08_VERIFICATION/trinodb-trino-verification-protocol-empirical-defect-shield-for-trinodb-trino.md",
       "title": "Verification Protocol: Empirical Defect Shield for trinodb/trino",
       "repository": "trinodb/trino",
-      "source_version": "36ecb862",
-      "content_hash": "0465a3abfe1828466e4b32d343bcbb1150aeb227d93b96a2d2e5783dc92f17ef",
+      "source_version": "55cd55e0",
+      "content_hash": "50cb2fee88008d42683d202cc483a62283e3b0758ddb0a7abfd1d66603b7cc86",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T05:09:45.326Z"
+      "persisted_at": "2026-12-16T11:13:14.760Z"
     },
     "candidate_directive-semantic-preserve-catch-and-var-binding-identities": {
       "item_id": "candidate_directive-semantic-preserve-catch-and-var-binding-identities",
@@ -275770,9 +275780,9 @@
       "title": "Content & Information Intelligence: prometheus-prometheus-learnings Core Invariants",
       "repository": "prometheus-prometheus-learnings",
       "source_version": "HEAD",
-      "content_hash": "227fe17fd0e178d4dac05dc27ed38fc8fe8a15c154bfba4cd67b2bd3647009aa",
+      "content_hash": "32d503d8d7a9801d8ed80627cba09787b9e95899c7a79b41565170f57cf48f87",
       "domain_letter": "I",
-      "persisted_at": "2026-12-15T07:26:52.455Z"
+      "persisted_at": "2026-12-16T11:13:55.491Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-prometheus-prometheus-learning": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-prometheus-prometheus-learning",
@@ -275782,9 +275792,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for prometheus-prometheus-learnings",
       "repository": "prometheus-prometheus-learnings",
       "source_version": "HEAD",
-      "content_hash": "a153bb09b99e01b76b5937521a5efa8a4dcdcf27db42dd6469361ef6d34c7020",
+      "content_hash": "9d23ce5b3a2297e364efb2be22c13cda3b91c600251f8077b084404f9ea09875",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T07:26:52.731Z"
+      "persisted_at": "2026-12-16T11:13:55.805Z"
     },
     "learn-github-stakater-reloader": {
       "learning_id": "learn-github-stakater-reloader",
@@ -288650,8 +288660,8 @@
       "slug": "storybookjs-storybook",
       "platform": "github",
       "source_url": "https://github.com/storybookjs/storybook",
-      "source_version": "bc7d455d",
-      "content_hash": "073d1b80fb288920069a06f8ef0eb60c113db04d5e1d506c711610c73459d7be",
+      "source_version": "ad3ad365",
+      "content_hash": "103af3559e85e96ef654b03c156aa53b7d2573fc1cbda2fb508fe94bb9db8b6a",
       "dossier_path": "07_PROJECT_LEARNING/storybookjs-storybook-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/storybookjs-storybook-learnings.md",
       "promoted_rules": [
@@ -288714,6 +288724,11 @@
           "number": 13801,
           "title": "Empirical Invariant Guard in preset.ts",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14398,
+          "title": "Empirical Invariant Guard in test-manager.test.ts",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -288721,7 +288736,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-13T07:09:18.649Z",
+      "verified_at": "2026-12-16T11:13:04.870Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -297311,7 +297326,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/ornith-ai/Ornith-1.5-122B",
       "source_version": "hf-ornith-ai-ornith-1.5-122b",
-      "content_hash": "550d2df82dfc83132899b2349452d06e928aeb16965e50d3a84e70a8314fdb44",
+      "content_hash": "c8f6f8c1e2d423a3befb0a684bc5430c0cfc18d4b321568e00d2fe214d07f7a1",
       "dossier_path": "07_PROJECT_LEARNING/hf-ornith-ai-ornith-1.5-122b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-ornith-ai-ornith-1.5-122b-learnings.md",
       "promoted_rules": [],
@@ -297320,7 +297335,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-08T06:51:35.975Z",
+      "verified_at": "2026-12-16T11:12:57.871Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -297337,9 +297352,9 @@
       "title": "Research & Knowledge Intelligence: ornith-ai/Ornith-1.5-122B Core Invariants",
       "repository": "ornith-ai/Ornith-1.5-122B",
       "source_version": "hf-ornith-ai-ornith-1.5-122b",
-      "content_hash": "8a1c77916ac3fd0fdd08ed9ef533275e2557e8d9fa621127e74d63fabca619a2",
+      "content_hash": "a76f1d098b8be57b15e97c6386042731576d28c09e22a32ddf78c6557fbf4dcc",
       "domain_letter": "D",
-      "persisted_at": "2026-12-08T06:51:36.607Z"
+      "persisted_at": "2026-12-16T11:12:58.556Z"
     },
     "rule-9025": {
       "learning_id": "rule-9025",
@@ -297375,9 +297390,9 @@
       "title": "Research & Knowledge Intelligence: hf-ornith-ai-ornith-1.5-122b-learnings Core Invariants",
       "repository": "hf-ornith-ai-ornith-1.5-122b-learnings",
       "source_version": "HEAD",
-      "content_hash": "0bd992ea191f3ce14e662c0737f25105246a71ba7edcedea96df82195a4f70fa",
+      "content_hash": "ceb82f76f0e3019974ad5fd694939422de011f6bd0617b7ea1f1ee3098bf6003",
       "domain_letter": "D",
-      "persisted_at": "2026-12-08T06:51:54.554Z"
+      "persisted_at": "2026-12-16T11:13:18.159Z"
     },
     "learn-huggingface-orcarouter-deepseek-v4-1-flash-1017-abliterated-gguf": {
       "learning_id": "learn-huggingface-orcarouter-deepseek-v4-1-flash-1017-abliterated-gguf",
@@ -513346,6 +513361,96 @@
       "content_hash": "3950afac3bd2b029b4a68f6984bfea1135decae042d10d621a8eec7f3df3ec3f",
       "domain_letter": "G",
       "persisted_at": "2026-12-16T10:59:44.053Z"
+    },
+    "rule-14398": {
+      "learning_id": "rule-14398",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14398,
+      "title": "Empirical Invariant Guard in test-manager.test.ts",
+      "source_url": "https://github.com/storybookjs/storybook",
+      "source_version": "ad3ad365",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-16T11:13:04.871Z"
+    },
+    "candidate_directive-empirical-invariant-guard-in-test-manager-test-ts": {
+      "item_id": "candidate_directive-empirical-invariant-guard-in-test-manager-test-ts",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-8NHK-empirical-invariant-guard-in-test-manager-test-ts.md",
+      "title": "Empirical Invariant Guard in test-manager.test.ts",
+      "repository": "storybookjs-storybook-learnings",
+      "source_version": "HEAD",
+      "content_hash": "49e919c457c73a723cad5bfa86088f45d38721f8f579086fd783ac6b5c4b16f9",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-16T11:13:51.081Z"
+    },
+    "rule-14399": {
+      "learning_id": "rule-14399",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14399,
+      "title": "reject a zero remote_timeout in remote write and remote read",
+      "source_url": "https://github.com/prometheus/prometheus",
+      "source_version": "6b30228e",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-16T11:13:07.310Z"
+    },
+    "candidate_directive-reject-a-zero-remote_timeout-in-remote-write-and-remote-read": {
+      "item_id": "candidate_directive-reject-a-zero-remote_timeout-in-remote-write-and-remote-read",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-7Q9P-reject-a-zero-remote_timeout-in-remote-write-and-remote-read.md",
+      "title": "reject a zero remote_timeout in remote write and remote read",
+      "repository": "prometheus/prometheus",
+      "source_version": "6b30228e",
+      "content_hash": "73262bdf977dddd6445440b9891e4f4ffd497de67281a831be3ee07c9b08f4a2",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-16T11:13:08.030Z"
+    },
+    "rule-14400": {
+      "learning_id": "rule-14400",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14400,
+      "title": "Time out SQL Server test fixture statements",
+      "source_url": "https://github.com/trinodb/trino",
+      "source_version": "55cd55e0",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-16T11:13:13.428Z"
+    },
+    "candidate_directive-time-out-sql-server-test-fixture-statements": {
+      "item_id": "candidate_directive-time-out-sql-server-test-fixture-statements",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-7V0A-time-out-sql-server-test-fixture-statements.md",
+      "title": "Time out SQL Server test fixture statements",
+      "repository": "trinodb/trino",
+      "source_version": "55cd55e0",
+      "content_hash": "bd6b5571f392576e080d78041ed9fd2d46d394d46681e2c20aafda909bd159e2",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-16T11:13:14.172Z"
+    },
+    "candidate_directive-config-reject-a-zero-remote_timeout-in-remote-write-and-remote-read": {
+      "item_id": "candidate_directive-config-reject-a-zero-remote_timeout-in-remote-write-and-remote-read",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-8QMV-config-reject-a-zero-remote_timeout-in-remote-write-and-remote-read.md",
+      "title": "config: reject a zero remote_timeout in remote write and remote read",
+      "repository": "prometheus-prometheus-learnings",
+      "source_version": "HEAD",
+      "content_hash": "9b58a980ac5115ef2616b602670e5db8b0c40032ca19992dd6a6b6adb15b4bd3",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-16T11:13:55.159Z"
     }
   },
   "ai-builder-brain": {

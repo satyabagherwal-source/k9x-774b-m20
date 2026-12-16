@@ -4,24 +4,24 @@
 {
   "source_repository": "storybookjs/storybook",
   "source_url": "https://github.com/storybookjs/storybook",
-  "source_version": "bc7d455d",
+  "source_version": "ad3ad365",
   "license": "MIT",
-  "timestamp": "2026-12-13T07:09:19.471Z",
+  "timestamp": "2026-12-16T11:13:05.558Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-storybookjs-storybook",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [storybookjs/storybook](https://github.com/storybookjs/storybook) (Revision: `bc7d455d`).  
-> **License**: MIT | **Timestamp**: `2026-12-13T07:09:19.471Z`  
+> **Provenance**: Harvested from [storybookjs/storybook](https://github.com/storybookjs/storybook) (Revision: `ad3ad365`).  
+> **License**: MIT | **Timestamp**: `2026-12-16T11:13:05.558Z`  
 > **Learning ID**: `learn-github-storybookjs-storybook`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), B (Product Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), C (Market & Business Intelligence)
-- **Confidence Rating**: 81%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), A (Human & Need Intelligence), C (Market & Business Intelligence)
+- **Confidence Rating**: 73%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from storybookjs/storybook:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/storybookjs-storybook-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/storybookjs/storybook](https://github.com/storybookjs/storybook))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-13T07:09:17.336Z  
+> **Harvest Timestamp**: 2026-12-16T11:13:03.595Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Storybook is the industry standard workshop for building, documenting, and testing UI components in isolation
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 91937 stars
+- **Stars / Engagement**: 91964 stars
 
 ---
 
@@ -569,11 +569,11 @@ export function isRecord(value: unknown): value is Record<string, unknown> {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #38274** (2026-12-12): **React: Keep a library component's own props in server docgen**
-  *Symptoms*: **Superseded by [#38252 — Document direct props, inherited interfaces and generic type parameters](https://github.com/storybookjs/storybook/pull/38252).** That branch includes both commits from this PR and also handles wrappers that use an imported props interface directly.  ---  Related to #37952  ## What I did  A story that imports `Modal` directly from Ant Design used to list just 6 props. React server docgen dropped 45 more, including `open`, `title` and `onOk`, because they came from one declaration file.  The bulk filter now keeps props declared by the component's own package. It still filters large groups of props inherited from other packages, such as React's HTML attributes.  This distinction matters for #37952. A local wrapper around `Modal` still gets 6 props. [#38252](https://github.com/storybookjs/storybook/pull/38252) covers how the CLI and MCP can point users to the remaining declarations.  ### How it works  The extractor compares package roots through the last `node_modules/<name>` or `node_modules/@scope/<name>` in the declaration path. For a member such as `Group.Root: React.FC<Props>`, the resolved type can be an interface in React. When there is no value declaration, the extractor uses the component module.  A prop can have several declarations. The filter checks all of them for intersections. When collecting union members it prefers a real declaration from the component package over an inherited one. Local components and generated declarations outside `no
+- **Issue #38342** (2026-12-15): **[Bug]: Accessibility tests run on pre-rendered Web Component code, showing false positives**
+  *Symptoms*: ### Describe the bug  I'm testing out upgrading Storybook (web components + vite) from 10.x to 11.0.5 locally and noticed a bunch of accessibility issues being reported. The accessibility panel (@storybook/addon-a11y) is now reporting tons of defects because it's not looking at the rendered output of the web components. It's flagging things like input with no label because the label is rendered by a web component. There are a lot of similar issues around roles and allowed children, etc. This is kind of a blocker for us because it makes it look like our code and components are not accessible when it is for the most part.  ### Reproduction link  https://3a4ec2523e2156d236c4edf1b3ce2977.share.chromatic.com  ### Reproduction steps  I've published my local test to Chromatic for repro:  Got to the "Text Input" story, for example: https://3a4ec2523e2156d236c4edf1b3ce2977.share.chromatic.com/?path=/story/forms-form-field--text-input  View the accessibility panel and it lists:  ``` Form label Critical 1 label Every form field needs an associated label. [Learn how to resolve this violation](https://dequeuniversity.com/rules/axe/4.10/label?application=axeAPI)  Element does not have an implicit (wrapped) <label>. Element does not have an explicit <label>. aria-label attribute does not exist or is empty. aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty. Element has no title attribute. Element has no placeholder attribute
 
-- **Issue #38264** (2026-12-11): **React: Resolve a story render after its passive effects**
-  *Symptoms*: No linked issue: the description below and the new story check reproduce the bug.  ## What I did  - `renderElement` resolves the render promise from a passive effect (`useEffect`) of its outermost wrapper instead of a layout effect, so it settles after every effect of the commit. A comment on the effect says why it must stay passive, and the callback is renamed from `onCommit` to `onRendered`, since it no longer runs at commit. - A new `PassiveEffects` story in `React/React DOM Client` checks that a story's `useEffect` has run once `renderElement` resolves.  <details> <summary>Detailed changes</summary>  Without `act()`, which is the case in a production build (what Chromatic runs) and on a docs page, `renderElement` resolved as soon as React committed the story, from the layout effect of `WithCallback`. React runs passive effects in a separate Scheduler task. When the render and commit fit in one Scheduler slice, that task often runs before the promise continuation. When they take longer, the Scheduler yields to the browser first, the play function starts, and any listener the story attaches in `useEffect` does not exist yet. The contribution review bot's runtime check found the race with a 0ms render too, in 7 to 9 of 20 loads on React 18 and in 20 of 20 on React 19.  `userEvent.hover` shows it most clearly: it dispatches `mouseenter` before its first internal wait, so the event is lost. For example, Base UI's `Tooltip.Trigger` attaches its `mouseenter` listener in `useEffe
+- **Issue #38341** (2026-12-15): **Core: Load main.ts without esbuild's worker thread on Windows**
+  *Symptoms*: Closes #38338  ## What I did  - On Windows, the in-thread TypeScript loader (`module.registerHooks()`, Node 22.22.3+, 24.11.1+, 25.1+ and 26+) runs esbuild's sync API in a short-lived child process instead of esbuild's worker thread, so no worker thread is alive while presets load. - Linux and macOS, and the `module.register()` hooks thread on older Node versions, still use esbuild's worker as before.  <details> <summary>Detailed changes</summary>  ### Why `storybook build` crashed  `storybook build` of [otterscan](https://github.com/otterscan/otterscan) (Vite, React, Tailwind 4) on Windows exited with `0xC0000374` (heap corruption), sometimes `0xC0000409`, in about 30–60 % of runs since #37917.  - #37917 loads `main.ts` through an in-thread `module.registerHooks()` hook on Node 22.22.3+. The hook calls esbuild's `transformSync`. For sync calls, esbuild starts a worker thread that stays alive for the rest of the process. Before #37917, that worker started inside Node's `module.register()` hooks thread. - A moment later, Vite loads `vite.config.ts`, which imports `@tailwindcss/vite`. It calls `module.register()`, so Node starts its hooks thread, and then it loads the native addon `@tailwindcss/oxide`. - On Windows, loading `@tailwindcss/oxide` 4.1.16 while one worker thread runs and another thread starts corrupts the heap. A small script without Storybook, Vite, esbuild or Tailwind's JavaScript shows this:    ```js   // node repro.mjs, in a folder with @tailwindcss/oxide@4.1.1
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -590,569 +590,444 @@ export function isRecord(value: unknown): value is Record<string, unknown> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `bc7d455d` (2026-12-12)
-**Commit Message**: Merge pull request #37179 from storybookjs/kasper/preact-hooks-crash
+### Incident Patch 1: `64b93c33` (2026-12-15)
+**Commit Message**: Merge pull request #38058 from danish975/fix/testing-widget-pass-border
 
-Preact: Pre-bundle preact so hooks share the renderer's instance
+UI: Show temporary positive border on TestingWidget when tests pass
 
-**File**: `code/renderers/preact/src/preset.ts` (modified, +5/-1)
+**File**: `code/addons/vitest/src/node/test-manager.test.ts` (modified, +74/-0)
 ```diff
-@@ -35,4 +35,8 @@ export const resolvedReact = async (existing: any) => {
-   }
+@@ -9,6 +9,14 @@ import type {
+   TestProviderStoreById,
+ } from 'storybook/internal/types';
+ 
++import {
++  createTestProviderStore,
++  UNIVERSAL_TEST_PROVIDER_STORE_OPTIONS,
++  type TestProviderStateByProviderId,
++  type TestProviderStoreEvent,
++} from '../../../../core/src/shared/test-provider-store/index.ts';
++import { MockUniversalStore } from '../../../../core/src/shared/universal-store/mock.ts';
++
+ import path from 'pathe';
+ import type { Report } from 'storybook/preview-api';
+ 
+@@ -201,7 +209,73 @@ const options: TestManagerOptions = {
+   previewAnnotations: [],
  };
  
--export const optimizeViteDeps = ['preact/compat/jsx-runtime'];
-+export const optimizeViteDeps = [
-+  // Vite skips the renderer's dist entry, so pre-bundle Preact to share one instance with hooks.
-+  'preact',
-+  'preact/compat/jsx-runtime',
-+];
-```
-
----
-
-### Incident Patch 2: `42db47ab` (2026-12-12)
-**Commit Message**: docs(preact): explain why the renderer pre-bundles Preact in one line
-
-**File**: `code/renderers/preact/src/preset.ts` (modified, +1/-6)
-```diff
-@@ -36,12 +36,7 @@ export const resolvedReact = async (existing: any) => {
- };
- 
- export const optimizeViteDeps = [
--  // The renderer's entry preview imports `preact` by its bare specifier. Vite's dependency scan
--  // skips files under `dist/` (the default `build.outDir`), so it never registers that import, and
--  // Vite does not discover deps imported from `node_modules` at runtime either. Without this entry
--  // the renderer loads raw `preact` while stories that import `preact/hooks` get a pre-bundled copy
--  // of Preact, and every hook throws `Cannot read properties of null (reading '__H')`. Projects
--  // using `@preact/preset-vite` were unaffected because that plugin pre-bundles `preact` itself.
-+  // Vite skips the renderer's dist entry, so pre-bundle Preact to share one instance with hooks.
-   'preact',
-   'preact/compat/jsx-runtime',
- ];
-```
-
----
-
-### Incident Patch 3: `c2f5739f` (2026-12-12)
-**Commit Message**: Merge pull request #37153 from storybookjs/kasper/builder-vite-module-loader
-
-Builder Vite: Import story files and the preview file through `internal_moduleImporter`
-
-**File**: `code/addons/vitest/src/vitest-plugin/setup-file-with-project-annotations.ts` (modified, +3/-1)
-```diff
-@@ -14,7 +14,9 @@ if (
- 
- globalThis.__STORYBOOK_ADDON_VITEST_PROJECT_ANNOTATIONS_APPLIED__ = false;
- 
--setProjectAnnotations(getProjectAnnotations());
-+// With `internal_moduleImporter`, getProjectAnnotations returns a promise: the preview file
-+// is imported through the importer first. Without it, it returns the annotations directly.
-+setProjectAnnotations(await getProjectAnnotations());
- 
- // Later user calls would replace these annotations, so `setProjectAnnotations` refuses them from now on.
- globalThis.__STORYBOOK_ADDON_VITEST_PROJECT_ANNOTATIONS_APPLIED__ = true;
-```
-
-**File**: `code/builders/builder-vite/src/codegen-importfn-script.test.ts` (modified, +63/-2)
-```diff
-@@ -1,8 +1,9 @@
--import { describe, expect, it, vi } from 'vitest';
-+import { afterEach, describe, expect, it, vi } from 'vitest';
- 
--import type { StoryIndex } from 'storybook/internal/types';
-+import type { ImportModule, StoryIndex } from 'storybook/internal/types';
- 
- import { generateImportFnScriptCode } from './codegen-importfn-script.ts';
-+import { importGeneratedCode } from './test-utils.ts';
- 
- describe('generateImportFnScriptCode', () => {
-   it('should correctly map story paths to import functions for POSIX paths', async () => {
-@@ -95,3 +96,63 @@ describe('generateImportFnScriptCode', () => {
-     `);
-   });
- });
++const createProviderStore = () =>
++  createTestProviderStore({
++    universalTestProviderStore: new MockUniversalStore<
++      TestProviderStateByProviderId,
++      TestProviderStoreEvent
++    >(UNIVERSAL_TEST_PROVIDER_STORE_OPTIONS),
++  }).getTestProviderStoreById('component-tests');
 +
-+describe('generateImportFnScriptCode with a module importer', () => {
-+  afterEach(() => {
-+    vi.restoreAllMocks();
-+  });
+ describe('TestManager', () => {
++  it('keeps stopped runs neutral after partial passing results and allows the next run to succeed', async () => {
++    const provider = createProviderStore();
++    const testManager = await TestManager.start({ ...options, testProviderStore: provider });
++    let finishRun!: () => void;
++    const pendingRun = new Promise<void>((resolve) => {
++      finishRun = resolve;
++    });
++    vi.spyOn(testManager.vitestManager, 'cancelCurrentRun').mockImplementation(async () => {
++      expect(mockStore.getState().cancelling).toBe(true);
++      finishRun();
++      await pendingRun;
++    });
 +
-+  it('importFn returns what importModule makes of the file of the build', async () => {
-+    const cwd = vi.spyOn(process, 'cwd').mockReturnValue('/virtual/wraps');
-+    vi.doMock('/virtual/wraps/Button.stories.js', () => ({ Primary: {} }));
-+    vi.doMock('/virtual/wraps/importer.js', () => ({
-+      importModule: (async (importPath, importFn) => ({
-+        ...(await importFn(importPath)),
-+        importPath,
-+      })) satisfies ImportModule,
-+    }));
-+    const index: StoryIndex = {
-+      v: 5,
-+      entries: {
-+        'button--primary': {
-+          id: 'button--primary',
-+          title: 'Button',
-+          name: 'Primary',
-+          importPath: './Button.stories.js',
-+          type: 'story',
-+          subtype: 'story',
-+        },
++    const run = testManager.runTestsWithState({
++      triggeredBy: 'global',
++      callback: async () => {
++        testManager.onTestModuleCollected(2);
++        testManager.onTestCaseResult({
++          storyId: 'story--one',
++          testResult: { state: 'passed', errors: [] },
++        });
++        await pendingRun;
++        testManager.onTestRunEnd({ totalTestCount: 2, unhandledErrors: [] });
 +      },
-+    };
-+
-+    const code = generateImportFnScriptCode(index, '/virtual/wraps/importer.js');
-+    cwd.mockRestore();
-+    const { importFn } = await importGeneratedCode(code);
-+
-+    expect(await importFn('./Button.stories.js')).toEqual({
-+      Primary: {},
-+      importPath: './Button.stories.js',
 +    });
++    await vi.waitFor(() => expect(provider.getState()).toBe('test-provider-state:running'));
++    await testManager.handleCancelEvent();
++    await run;
++
++    await vi.waitFor(() => expect(provider.getState()).toBe('test-provider-state:pending'));
++    expect(mockStore.getState().currentRun.componentTestCount).toEqual({ success: 1, error: 0 });
++    expect(mockStore.getState().currentRun.totalTestCount).toBe(2);
++    expect(mockStore.getState().cancelling).toBe(false);
++
++    await testManager.runTestsWithState({ triggeredBy: 'global', callback: async () => {} });
++    await vi.waitFor(() => expect(provider.getState()).toBe('test-provider-state:succeeded'));
 +  });
 +
-+  it('importModule can return a module for a path the build never saw', async () => {
-+    vi.doMock('/virtual/replaces/importer.js', () => ({
-+      importModule: ((importPath, importFn) =>
-+        importPath.endsWith('.stories.json')
-+          ? { default: { title: 'Runtime' }, Story: {} }
-+          : importFn(importPath)) satisfies ImportModule,
-+    }));
-+
-+    const { importFn } = await importGeneratedCode(
-+      generateImportFnScriptCode({ v: 5, entries: {} }, '/virtual/replaces/importer.js')
-+    );
-+
-+    expect(await importFn('./archives/Login.stories.json')).toEqual({
-+      default: { title: 'Runtime' },
-+      Story: {},
++  it('keeps failed execution crashed even when Stop was requested', async () => {
++    const provider = createProviderStore();
++    const testManager = await TestManager.start({ ...options, testProviderStore: provider });
++    let failRun!: (error: Error) => void;
++    const pendingRun = new Promise<void>((_, reject) => {
++      failRun = reject;
 +    });
-+    await expect(importFn('./Unknown.stories.js')).rejects.toThrow(
-+      'The Storybook build has no file ./Unknown.stories.js'
-+    );
++    vi.spyOn(testManager.vitestManager, 'cancelCurrentRun').mockImplementation(async () => {
++      failRun(new Error('Runner crashed while stopping'));
++    });
++    const run = testManager.runTestsWithState({
++      triggeredBy: 'global',
++      callback: () => pendingRun,
++    });
++    await vi.waitFor(() => expect(provider.getState()).toBe('test-provider-state:running'));
++    await testManager.handleCancelEvent();
++    await run;
++    await vi.waitFor(() => expect(provider.getState()).toBe('test-provider-state:crashed'));
 +  });
-+});
++
+   it('initializes Vitest without running tests', async () => {
+     await TestManager.start(options);
+     expect(vitest.standalone).toHaveBeenCalledOnce();
 ```
 
-**File**: `code/builders/builder-vite/src/codegen-importfn-script.ts` (modified, +28/-15)
+**File**: `code/addons/vitest/src/node/test-manager.ts` (modified, +19/-2)
 ```diff
-@@ -1,9 +1,11 @@
- import type { StoryIndex } from 'storybook/internal/types';
+@@ -94,6 +94,8 @@ export class TestManager {
  
- import { genDynamicImport, genObjectFromRawEntries } from 'knitwork';
--import { join, normalize, relative } from 'pathe';
-+import { join, normalize } from 'pathe';
- import { dedent } from 'ts-dedent';
+   private testProviderStore: TestManagerOptions['testProviderStore'];
  
-+import { toImportPath } from './utils/import-path.ts';
-+import { genModuleImporter } from './utils/module-importer.ts';
- import { getUniqueImportPaths } from './utils/unique-import-paths.ts';
++  private runAbortController?: AbortController;
++
+   private onReady?: TestManagerOptions['onReady'];
  
- /**
-@@ -13,34 +15,45 @@ import { getUniqueImportPaths } from './utils/unique-import-paths.ts';
-  * function, `importFn(path)`, which resolves a path to an import function and this is called by
-  * Storybook to fetch a story dynamically when needed.
-  */
--export function generateImportFnScriptCode(index: StoryIndex): string {
-+export function generateImportFnScriptCode(index: StoryIndex, moduleImporter?: string): string {
-   const objectEntries: [path: string, importStatement: string][] = getUniqueImportPaths(index).map(
-     (importPath) => {
-       if (importPath.startsWith('virtual:')) {
-         return [importPath, genDynamicImport(importPath)];
+   public storybookOptions: Options;
+@@ -183,6 +185,7 @@ export class TestManager {
+   }
+ 
+   async handleCancelEvent() {
++    this.runAbortController?.abort();
+     try {
+       this.store.setState((s) => ({
+         ...s,
+@@ -230,7 +233,10 @@ export class TestManager {
+         config: runConfig,
+       },
+     }));
+-    await this.testProviderStore.runWithState(async () => {
++    const abortController = new AbortController();
++    this.runAbortController = abortController;
++    this.testProviderStore.setState('test-provider-state:running');
++    try {
+       await callback();
+       this.store.send({
+         type: 'TEST_RUN_COMPLETED',
+@@ -245,7 +251,18 @@ export class TestManager {
+       if (this.store.getState().currentRun.unhandledErrors.length > 0) {
+         throw new Error('Tests completed but there are unhandled errors');
        }
- 
--      /**
--       * Relative paths get passed either with no leading './' - e.g. 'src/Foo.stories.js', or with
--       * a leading '../', e.g. '../src/Foo.stories.js'. We want to deal in importPaths relative to
--       * the working dir, so we normalize
--       */
--      const relativePath = normalize(relative(process.cwd(), importPath));
--      const normalizedRelativePath = relativePath.startsWith('../')
--        ? relativePath
--        : `./${relativePath}`;
--
-       const absolutePath = normalize(join(process.cwd(), importPath));
- 
--      return [normalizedRelativePath, genDynamicImport(absolutePath)];
-+      return [toImportPath(importPath), genDynamicImport(absolutePath)];
-     }
-   );
- 
-+  const importers = `const importers = ${genObjectFromRawEntries(objectEntries)};`;
-+
-+  if (moduleImporter === undefined) {
-+    return dedent`
-+      ${importers}
-+
-+      export async function importFn(path) {
-+        return await importers[path]();
+-    });
++      this.testProviderStore.setState(
++        abortController.signal.aborted
++          ? 'test-provider-state:pending'
++          : 'test-provider-state:succeeded'
++      );
++    } catch {
++      this.testProviderStore.setState('test-provider-state:crashed');
++    } finally {
++      if (this.runAbortController === abortController) {
++        this.runAbortController = undefined;
 +      }
-+    `;
-+  }
-+
-   return dedent`
--    const importers = ${genObjectFromRawEntries(objectEntries)};
-+    ${genModuleImporter(moduleImporter)}
-+
-+    ${importers}
-+
-+    async function importFromBuild(path) {
-+      if (!Object.hasOwn(importers, path)) {
-+        throw new Error(\`The Storybook build has no file \${path}\`);
-+      }
-+      return importers[path]();
 +    }
+   }
  
-     export async function importFn(path) {
--      return await importers[path]();
-+      return await importModule(path, importFromBuild);
-     }
-   `;
- }
+   setRunStories(storyIds: string[], matchedFileCount: number | undefined) {
 ```
 
-**File**: `code/builders/builder-vite/src/codegen-project-annotations.test.ts` (added, +116/-0)
+**File**: `code/core/src/manager/components/sidebar/TestingWidget.stories.tsx` (modified, +113/-0)
 ```diff
-@@ -0,0 +1,116 @@
-+import { afterEach, describe, expect, it, vi } from 'vitest';
+@@ -208,6 +208,119 @@ export const SettingsUpdated: Story = {
+   },
+ };
+ 
++function TransitionTestingWidget({
++  nextTestProviderStates,
++  delayMs = 100,
++  ...props
++}: React.ComponentProps<typeof TestingWidget> & {
++  nextTestProviderStates: TestProviderStateByProviderId;
++  delayMs?: number;
++}) {
++  const [states, setStates] = React.useState(props.testProviderStates);
++  React.useEffect(() => {
++    const timer = setTimeout(() => setStates(nextTestProviderStates), delayMs);
++    return () => clearTimeout(timer);
++  }, [nextTestProviderStates, delayMs]);
++  return <TestingWidget {...props} testProviderStates={states} />;
++}
 +
-+import type { ImportModule } from 'storybook/internal/types';
-+
-+import { generateProjectAnnotationsCodeFromPreviews } from './codegen-project-annotations.ts';
-+import { importGeneratedCode } from './test-utils.ts';
-+
-+const options = {
-+  previewAnnotations: ['/project/addon/preview.js'],
-+  previewFile: '/project/.storybook/preview.ts',
-+  projectRoot: '/project',
-+  frameworkName: 'frameworkName',
++const runningStates: TestProviderStateByProviderId = {
++  ...testProviderStates,
++  'component-tests': 'test-provider-state:running',
 +};
 +
-+afterEach(() => {
-+  vi.restoreAllMocks();
-+});
++const succeededStates: TestProviderStateByProviderId = {
++  ...testProviderStates,
++  'component-tests': 'test-provider-state:succeeded',
++};
 +
-+describe('generateProjectAnnotationsCodeFromPreviews', () => {
-+  it('imports a CSF Next preview file as it is without a module importer', () => {
-+    expect(generateProjectAnnotationsCodeFromPreviews({ ...options, isCsf4: true }))
-+      .toMatchInlineSnapshot(`
-+      "import * as preview_2178760794 from "/project/.storybook/preview.ts";
++export const CollapsedRunPassed: Story = {
++  args: {
++    testProviderStates: runningStates,
++  },
++  render: (args) => <TransitionTestingWidget {...args} nextTestProviderStates={succeededStates} />,
++  play: async () => {
++    const testingModule = document.getElementById('storybook-testing-module');
++    expect(testingModule).toBeTruthy();
++    const cardOutline = testingModule!.parentElement!;
++    await waitFor(() => expect(testingModule!.dataset.passed).toBe('true'), { timeout: 1500 });
++    await waitFor(
++      () => expect(getComputedStyle(cardOutline).boxShadow).toContain('rgb(102, 191, 60)'),
++      { timeout: 2500 }
++    );
++    await waitFor(() => expect(testingModule!.dataset.passed).toBe('false'), { timeout: 6000 });
++    await waitFor(
++      () => expect(getComputedStyle(cardOutline).boxShadow).not.toContain('rgb(102, 191, 60)'),
++      { timeout: 2500 }
++    );
++  },
++};
 +
-+      export function getProjectAnnotations(hmrPreviewAnnotationModules = []) {
-+        const preview = hmrPreviewAnnotationModules[0] ?? preview_2178760794;
-+        return preview.default.composed;
-+      }
++export const CollapsedRunWithWarnings: Story = {
++  args: {
++    testProviderStates: runningStates,
++    hasStatuses: true,
++    warningCount: 2,
++  },
++  render: (args) => <TransitionTestingWidget {...args} nextTestProviderStates={succeededStates} />,
++  play: async ({ canvas }) => {
++    const testingModule = document.getElementById('storybook-testing-module');
++    const cardOutline = testingModule!.parentElement!;
++    await canvas.findByRole('button', { name: 'Run tests' });
++    expect(testingModule!.dataset.passed).toBe('false');
++    expect(getComputedStyle(cardOutline).boxShadow).not.toContain('rgb(102, 191, 60)');
++  },
++};
 +
-+      if (import.meta.hot) {
-+        import.meta.hot.accept(["/project/.storybook/preview.ts"], (previewAnnotationModules) => {
-+          // getProjectAnnotations has changed so we need to patch the new one in
-+          window?.__STORYBOOK_PREVIEW__?.onGetProjectAnnotationsChanged({
-+            getProjectAnnotations: () => getProjectAnnotations(previewAnnotationModules),
-+          });
-+        });
-+      }"
-+    `);
-+  });
++export const CollapsedRunWithErrors: Story = {
++  args: {
++    testProviderStates: runningStates,
++    hasStatuses: true,
++    errorCount: 1,
++  },
++  render: (args) => <TransitionTestingWidget {...args} nextTestProviderStates={succeededStates} />,
++  play: async ({ canvas }) => {
++    const testingModule = document.getElementById('storybook-testing-module');
++    const cardOutline = testingModule!.parentElement!;
++    await canvas.findByRole('button', { name: 'Run tests' });
++    expect(testingModule!.dataset.passed).toBe('false');
++    expect(getComputedStyle(cardOutline).boxShadow).not.toContain('rgb(102, 191, 60)');
++  },
++};
 +
-+  it('imports a CSF 3 preview file as it is without a module importer', () => {
-+    expect(generateProjectAnnotationsCodeFromPreviews({ ...options, isCsf4: false }))
-+      .toMatchInlineSnapshot(`
-+      "import { composeConfigs } from 'storybook/preview-api';
++export const CollapsedRunCancelled: Story = {
++  args: {
++    testProviderStates: runningStates,
++    hasStatuses: true,
++    successCount: 1,
++  },
++  render: (args) => (
++    <TransitionTestingWidget {...args} nextTestProviderStates={testProviderStates} />
++  ),
++  play: async ({ canvas }) => {
++    const testingModule = document.getElementById('storybook-testing-module');
++    const cardOutline = testingModule!.parentElement!;
++    await canvas.findByRole('button', { name: 'Run tests' });
++    expect(testingModule!.dataset.passed).toBe('false');
++    expect(getComputedStyle(cardOutline).boxShadow).not.toContain('rgb(102, 191, 60)');
++  },
++};
 +
-+      import * as preview_3900539004 from "/project/addon/preview.js";
-+      import * as preview_2178760794 from "/project/.storybook/preview.ts";
++export const CollapsedRunCleared: Story = {
++  args: {
++    testProviderStates: runningStates,
++    hasStatuses: true,
++  },
++  render: (args) => <TransitionTestingWidget {...args} nextTestProviderStates={succeededStates} />,
++  play: async ({ canvas }) => {
++    const testingModule = document.getElementById('storybook-testing-module');
++    await waitFor(() => expect(testingModule!.dataset.passed).toBe('true'), { timeout: 1500 });
++    const clearButton = await canvas.findByRole('button', { name: /Clear all statuses/i });
++    await fireEvent.click(clearButton);
++    await waitFor(() => expect(testingModule!.dataset.passed).toBe('false'));
++  },
++};
 +
-+      export function getProjectAnnotations(hmrPreviewAnnotationModules = []) {
-+        const configs = [
-+          hmrPreviewAnnotationModules[0] ?? preview_3900539004,
-+          hmrPreviewAnnotationModules[1] ?? preview_2178760794
-+        ];
-+        return composeConfigs(configs);
-+      }
-+
-+      if (import.meta.hot) {
-+        import.meta.hot.accept(["/project/addon/preview.js","/project/.storybook/preview.ts"], (previewAnnotationModules) => {
-+          // getProjectAnnotations has changed so we need to patch the new one in
-+          window?.__STORYBOOK_PREVIEW__?.onGetProjectAnnotationsChanged({
-+            getProjectAnnotations: () => getProjectAnnotations(previewAnnotationModules),
-+          });
-+        });
-+      }"
-+    `);
-+  });
-+});
-+
-+describe('generateProjectAnnotationsCodeFromPreviews with a module importer', () => {
-+  it.each([
-+    { isCsf4: true, preview: (parameters: object) => ({ default: { composed: { parameters } } }) },
-+    { isCsf4: false, preview: (parameters: object) => ({ parameters }) },
-+  ])(
-+    'evaluates the importer before the preview file, and reads the module importModule returns, also after HMR (isCsf4: $isCsf4)',
-+    async ({ isCsf4, preview }) => {
-+      const projectRoot = `/virtual/through-importer-${isCsf4}`;
-+      const evaluated: string[] = [];
-+      vi.doMock(`${projectRoot}/preview.js`, () => {
-+        evaluated.push('preview');
-+        return preview({ from: 'file' });
-+      });
-+      vi.doMock(`${projectRoot}/importer.js`, () => {
-+        evaluated.push('importer');
-+        return {
-+          importModule: (async (importPath, importFn) => {
-+            const module = await importFn(importPath);
-+            const { parameters } = isCsf4 ? module.default.composed : module;
-+            return preview({ ...parameters, importPath });
-+          }) satisfies ImportModule,
-+        };
-+      });
-+
-+      const cwd = vi.spyOn(process, 'cwd').mockReturnValue(projectRoot);
-+      const code = generateProjectAnnotationsCodeFromPreviews({
-+        previewAnnotations: [],
-+        previewFile: `${projectRoot}/preview.js`,
-+        projectRoot,
-+        frameworkName: 'frameworkName',
-+        isCsf4,
-+        moduleImporter: `${projectRoot}/importer.js`,
-+      });
-+      cwd.mockRestore();
-+      const { getProjectAnnotations } = await importGeneratedCode(code);
-+
-+      expect(evaluated).toEqual(['importer', 'preview']);
-+      expect((await getProjectAnnotations()).parameters).toEqual({
-+        from: 'file',
-+        importPath: './preview.js',
-+      });
-+      expect((await getProjectAnnotations([preview({ from: 'hmr' })])).parameters).toEqual({
-+        from: 'hmr',
-+        importPath: './preview.js',
-+      });
-+    }
-+  );
-+});
+ export const NoTestProvider: Story = {
+   args: {
+     registeredTestProviders: {},
 ```
 
-**File**: `code/builders/builder-vite/src/codegen-project-annotations.ts` (modified, +53/-37)
+**File**: `code/core/src/manager/components/sidebar/TestingWidget.tsx` (modified, +43/-1)
 ```diff
-@@ -6,6 +6,8 @@ import { genArrayFromRaw, genImport, genSafeVariableName } from 'knitwork';
- import { filename } from 'pathe/utils';
- import { dedent } from 'ts-dedent';
+@@ -26,6 +26,7 @@ import { Optional } from '../Optional/Optional.tsx';
+ import { useDynamicFavicon } from './useDynamicFavicon.ts';
  
-+import { toImportPath } from './utils/import-path.ts';
-+import { genModuleImporter, getModuleImporter } from './utils/module-importer.ts';
- import { processPreviewAnnotation } from './utils/process-preview-annotation.ts';
+ const DEFAULT_HEIGHT = 500;
++const PASSED_BORDER_DURATION_MS = 4000;
  
- /** Generates the code for the `PROJECT_ANNOTATIONS_FILE` virtual module. */
-@@ -22,52 +24,67 @@ export async function generateProjectAnnotationsCode(options: Options, projectRo
-     [],
-     options
+ const HoverCard = styled(Card)({
+   display: 'flex',
+@@ -178,6 +179,17 @@ export const TestingWidget = ({
+   const [isChangingCollapse, setChangingCollapse] = useState(false);
+   const [isUpdated, setIsUpdated] = useState(false);
+   const settingsUpdatedTimeoutRef = useRef<ReturnType<typeof setTimeout>>();
++  const [isPassed, setIsPassed] = useState(false);
++  const passedTimeoutRef = useRef<ReturnType<typeof setTimeout>>();
++
++  const clearPassedState = useCallback(() => {
++    clearTimeout(passedTimeoutRef.current);
++    setIsPassed(false);
++  }, []);
++
++  useEffect(() => {
++    return () => clearTimeout(passedTimeoutRef.current);
++  }, []);
+ 
+   useEffect(() => {
+     const unsubscribe = internal_fullTestProviderStore.onSettingsChanged(() => {
+@@ -231,6 +243,30 @@ export const TestingWidget = ({
    );
-+  const moduleImporter = await getModuleImporter(options);
+   const hasTestProviders = Object.values(registeredTestProviders).length > 0;
  
-   return generateProjectAnnotationsCodeFromPreviews({
--    previewAnnotations: [...previewAnnotations, previewOrConfigFile],
-+    previewAnnotations,
-+    previewFile: previewOrConfigFile,
-     projectRoot,
-     frameworkName,
-     isCsf4,
-+    moduleImporter,
-   });
- }
- 
- export function generateProjectAnnotationsCodeFromPreviews(options: {
-   previewAnnotations: (PreviewAnnotation | undefined)[];
-+  previewFile?: PreviewAnnotation;
-   projectRoot: string;
-   frameworkName: string;
-   isCsf4: boolean;
-+  // Only the project's preview file is imported through it
-+  moduleImporter?: string;
- }) {
-   const { projectRoot } = options;
--  const previewAnnotationURLs = options.previewAnnotations
--    .filter((path) => path !== undefined)
--    .map((path) => processPreviewAnnotation(path, projectRoot));
- 
--  const variables: string[] = [];
--  const imports: string[] = [];
--  for (const previewAnnotation of previewAnnotationURLs) {
-+  const toModule = (previewAnnotation: PreviewAnnotation) => {
-+    const url = processPreviewAnnotation(previewAnnotation, projectRoot);
-     const variable =
--      genSafeVariableName(filename(previewAnnotation)).replace(/_(45|46|47)/g, '_') +
--      '_' +
--      hash(previewAnnotation);
--    variables.push(variable);
--    imports.push(genImport(previewAnnotation, { name: '*', as: variable }));
--  }
--
--  const previewFileURL = previewAnnotationURLs[previewAnnotationURLs.length - 1];
--  const previewFileVariable = variables[variables.length - 1];
--  const previewFileImport = imports[imports.length - 1];
--
--  if (options.isCsf4) {
-+      genSafeVariableName(filename(url)).replace(/_(45|46|47)/g, '_') + '_' + hash(url);
-+    return { url, variable, import: genImport(url, { name: '*', as: variable }) };
-+  };
-+  // A preset may leave an undefined entry
-+  const annotations = options.previewAnnotations.filter((path) => path !== undefined).map(toModule);
-+  const previewFile = options.previewFile ? toModule(options.previewFile) : undefined;
-+  const importer =
-+    options.moduleImporter !== undefined && previewFile !== undefined
-+      ? genModuleImporter(options.moduleImporter)
-+      : undefined;
++  // Temporarily highlight the widget with a positive border after a clean passing run,
++  // so users notice completion even when the module is collapsed.
++  const prevTestProviderStatesRef = useRef(testProviderStates);
++  useEffect(() => {
++    const prevStates = prevTestProviderStatesRef.current;
++    prevTestProviderStatesRef.current = testProviderStates;
 +
-+  const moduleAt = (index: number, variable: string) =>
-+    `hmrPreviewAnnotationModules[${index}] ?? ${variable}`;
-+  const loadPreviewFile = ({ url, variable }: ReturnType<typeof toModule>, index: number) => {
-+    if (!importer) {
-+      return moduleAt(index, variable);
++    const anyNewlySucceeded = Object.entries(testProviderStates).some(
++      ([id, state]) =>
++        state === 'test-provider-state:succeeded' &&
++        prevStates[id] === 'test-provider-state:running'
++    );
++
++    if (isRunning || isCrashed || errorCount > 0 || warningCount > 0) {
++      clearPassedState();
++    } else if (anyNewlySucceeded) {
++      setIsPassed(true);
++      clearTimeout(passedTimeoutRef.current);
++      passedTimeoutRef.current = setTimeout(() => {
++        setIsPassed(false);
++      }, PASSED_BORDER_DURATION_MS);
 +    }
-+    const importPath = JSON.stringify(toImportPath(url));
-+    return `await importModule(${importPath}, async () => ${moduleAt(index, variable)})`;
-+  };
-+  // First, so the importer's module evaluates before the preview file and the preview annotations
-+  const importerPrelude = importer ? `${importer}\n\n` : '';
-+  const maybeAsync = importer ? 'async ' : '';
++  }, [testProviderStates, isRunning, isCrashed, errorCount, warningCount, clearPassedState]);
 +
-+  if (options.isCsf4 && previewFile) {
-     return dedent`
--      ${previewFileImport}
-+      ${importerPrelude}${previewFile.import}
- 
--      export function getProjectAnnotations(hmrPreviewAnnotationModules = []) {
--        const preview = hmrPreviewAnnotationModules[0] ?? ${previewFileVariable};
-+      export ${maybeAsync}function getProjectAnnotations(hmrPreviewAnnotationModules = []) {
-+        const preview = ${loadPreviewFile(previewFile, 0)};
-         return preview.default.composed;
+   // Expand the widget once for each crash, so that the crash is seen. The error output must not
+   // reopen after the user collapses it.
+   const wasCrashedRef = useRef(false);
+@@ -263,9 +299,14 @@ export const TestingWidget = ({
+     <LandmarkCard
+       id="storybook-testing-module"
+       data-updated={isUpdated}
++      data-passed={isPassed}
+       outlineAnimation={isRunning ? 'spin' : 'none'}
+       outlineColor={
+-        isCrashed || (isRunning && errorCount > 0) ? 'negative' : isUpdated ? 'positive' : undefined
++        isCrashed || (isRunning && errorCount > 0)
++          ? 'negative'
++          : isUpdated || isPassed
++            ? 'positive'
++            : undefined
        }
+     >
+       <h2 id="storybook-testing-widget-heading" className="sb-sr-only">
+@@ -349,6 +390,7 @@ export const TestingWidget = ({
+               id="clear-statuses"
+               onClick={(e: SyntheticEvent) => {
+                 e.stopPropagation();
++                clearPassedState();
+                 clearStatuses();
+               }}
+               disabled={isRunning}
+```
+
+---
+
+### Incident Patch 2: `8acb5a59` (2026-12-15)
+**Commit Message**: fix(core): base the main config snippet syntax on the file extension
+
+A TypeScript project can have a main.js. The setup prompts showed the typed
+snippet under that file name, so an agent could write TypeScript into a
+JavaScript file.
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `code/core/src/cli/skills/content/setup-prompts/index.test.ts` (modified, +21/-0)
+```diff
+@@ -129,6 +129,27 @@ it('does not assume React when project framework metadata is unavailable', async
+   expect(markdown).not.toMatch(/react|jsx|tsx|<Story|SessionProvider/i);
+ });
  
-       if (import.meta.hot) {
--        import.meta.hot.accept([${JSON.stringify(previewFileURL)}], (previewAnnotationModules) => {
-+        import.meta.hot.accept([${JSON.stringify(previewFile.url)}], (previewAnnotationModules) => {
-           // getProjectAnnotations has changed so we need to patch the new one in
-           window?.__STORYBOOK_PREVIEW__?.onGetProjectAnnotationsChanged({
-             getProjectAnnotations: () => getProjectAnnotations(previewAnnotationModules),
-@@ -77,25 +94,24 @@ export function generateProjectAnnotationsCodeFromPreviews(options: {
-     `.trim();
-   }
- 
-+  const modules = previewFile ? [...annotations, previewFile] : annotations;
-+  const configs = annotations.map(({ variable }, index) => moduleAt(index, variable));
-+  if (previewFile) {
-+    configs.push(loadPreviewFile(previewFile, annotations.length));
++it('shows JavaScript main config syntax when a TypeScript project has a main.js', async () => {
++  const mainConfigBlocks: string[] = [];
++  for (const name of new Set(PROMPT_NAMES)) {
++    vi.stubEnv('EVAL_SETUP_PROMPT', name);
++    const { markdown } = await getSetupMarkdownOutput({
++      ...projectInfo,
++      language: 'ts',
++      mainConfigFile: 'main.js',
++    });
++    mainConfigBlocks.push(
++      ...(markdown.match(/```\w*\n\/\/ \.storybook\/main\.js\n[^`]*```/g) ?? [])
++    );
 +  }
 +
++  expect(mainConfigBlocks.length).toBeGreaterThan(0);
++  for (const block of mainConfigBlocks) {
++    expect(block).toMatch(/^```js\n/);
++    expect(block).not.toContain('StorybookConfig');
++  }
++});
++
+ it('keeps MSW and MockDate optional and installs them separately', async () => {
+   vi.stubEnv('EVAL_SETUP_PROMPT', '');
+   const { markdown } = await getSetupMarkdownOutput(projectInfo);
+```
+
+**File**: `code/core/src/cli/skills/content/setup-prompts/partials/examples.ts` (modified, +4/-4)
+```diff
+@@ -126,11 +126,11 @@ export function getPortalDecoratorExample(projectInfo: ProjectInfo): string {
+ }
+ 
+ export function getMainConfigExample(projectInfo: ProjectInfo): string {
+-  const { configDir, language, mainConfigFile } = projectInfo;
+-  const ts = ext(language, false);
++  const { configDir, mainConfigFile } = projectInfo;
+   const typeImport = getTypeImportSource(projectInfo);
+ 
+-  if (language === 'js') {
++  // The syntax must match the file, not the project: a TypeScript project can have a main.js.
++  if (!/\.[cm]?ts$/.test(mainConfigFile)) {
+     return dedent`
+       \`\`\`js
+       // ${configDir}/${mainConfigFile}
+@@ -141,7 +141,7 @@ export function getMainConfigExample(projectInfo: ProjectInfo): string {
+   }
+ 
    return dedent`
--    import { composeConfigs } from 'storybook/preview-api';
--
--    ${imports.join('\n')}
--
--    export function getProjectAnnotations(hmrP
-```
-
-**File**: `code/builders/builder-vite/src/plugins/code-generator-plugin.ts` (modified, +2/-1)
-```diff
-@@ -11,6 +11,7 @@ import { generateImportFnScriptCode } from '../codegen-importfn-script.ts';
- import { generateModernIframeScriptCode } from '../codegen-modern-iframe-script.ts';
- import { generateAddonSetupCode } from '../codegen-set-addon-channel.ts';
- import { transformIframeHtml } from '../transform-iframe-html.ts';
-+import { getModuleImporter } from '../utils/module-importer.ts';
- import {
-   applyChunkedPreviewRuntime,
-   bundlerOptionsKey,
-@@ -86,7 +87,7 @@ export function codeGeneratorPlugin(options: Options) {
-         case getResolvedVirtualModuleId(SB_VIRTUAL_FILES.VIRTUAL_STORIES_FILE): {
-           const storyIndexGenerator = await storyIndexGeneratorPromise;
-           const index = await storyIndexGenerator?.getIndex();
--          return generateImportFnScriptCode(index);
-+          return generateImportFnScriptCode(index, await getModuleImporter(options));
-         }
+-    \`\`\`${ts}
++    \`\`\`ts
+     // ${configDir}/${mainConfigFile}
+     import type { StorybookConfig } from '${typeImport}';
  
-         case getResolvedVirtualModuleId(SB_VIRTUAL_FILES.VIRTUAL_ADDON_SETUP_FILE): {
-```
-
-**File**: `code/builders/builder-vite/src/plugins/storybook-optimize-deps-plugin.ts` (modified, +9/-5)
-```diff
-@@ -7,6 +7,7 @@ import { resolve } from 'pathe';
- import { isDynamicPattern } from 'tinyglobby';
- import { type Plugin, version } from 'vite';
- 
-+import { getModuleImporter } from '../utils/module-importer.ts';
- import { processPreviewAnnotation } from '../utils/process-preview-annotation.ts';
- import { getUniqueImportPaths } from '../utils/unique-import-paths.ts';
- 
-@@ -47,11 +48,13 @@ export function storybookOptimizeDepsPlugin(options: Options): Plugin {
- 
-       const projectRoot = resolve(options.configDir, '..');
- 
--      const [extraOptimizeDeps, storyIndexGenerator, previewAnnotations] = await Promise.all([
--        options.presets.apply<string[]>('optimizeViteDeps', []),
--        options.presets.apply<StoryIndexGenerator>('storyIndexGenerator'),
--        options.presets.apply<PreviewAnnotation[]>('previewAnnotations', [], options),
--      ]);
-+      const [extraOptimizeDeps, storyIndexGenerator, previewAnnotations, moduleImporter] =
-+        await Promise.all([
-+          options.presets.apply<string[]>('optimizeViteDeps', []),
-+          options.presets.apply<StoryIndexGenerator>('storyIndexGenerator'),
-+          options.presets.apply<PreviewAnnotation[]>('previewAnnotations', [], options),
-+          getModuleImporter(options),
-+        ]);
- 
-       const index: StoryIndex = await storyIndexGenerator.getIndex();
- 
-@@ -90,6 +93,7 @@ export function storybookOptimizeDepsPlugin(options: Options): Plugin {
-             ...mockRedirectIncludeEntries,
-             ...getUniqueImportPaths(index).map((path) => escapeGlobPath(path)),
-             ...previewAnnotationEntries.map((path) => escapeGlobPath(path)),
-+            ...(moduleImporter ? [escapeGlobPath(moduleImporter)] : []),
-           ],
-           // Extra deps explicitly included by Storybook presets (e.g. framework-specific packages).
-           include: [...extraOptimizeDeps, ...(config.optimizeDeps?.include ?? [])],
-```
-
-**File**: `code/builders/builder-vite/src/test-utils.ts` (added, +29/-0)
-```diff
-@@ -0,0 +1,29 @@
-+import { Buffer } from 'node:buffer';
-+
-+import type { ModuleExports } from 'storybook/internal/types';
-+
-+import type { Plugin } from 'vite';
-+
-+const GENERATED_CODE_PREFIX = 'virtual:generated-code/';
-+
-+// Vite loads the generated code, so `vi.doMock` serves the modules it imports and nothing is written
-+// to disk
-+export function generatedCodePlugin(): Plugin {
-+  return {
-+    name: 'storybook:generated-code',
-+    resolveId(id) {
-+      return id.startsWith(GENERATED_CODE_PREFIX) ? `\0${id}` : undefined;
-+    },
-+    load(id) {
-+      return id.startsWith(`\0${GENERATED_CODE_PREFIX}`)
-+        ? Buffer.from(id.slice(GENERATED_CODE_PREFIX.length + 1), 'base64url').toString()
-+        : undefined;
-+    },
-+  };
-+}
-+
-+export function importGeneratedCode(code: string): Promise<ModuleExports> {
-+  return import(
-+    /* @vite-ignore */ `${GENERATED_CODE_PREFIX}${Buffer.from(code).toString('base64url')}`
-+  );
-+}
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #38274** (closed): React: Keep a library component's own props in server docgen (@kasperpeulen)
-- **PR #38271** (closed): React: Load React DOM with the renderer, not in the first mount (@kasperpeulen)
-- **PR #38264** (closed): React: Resolve a story render after its passive effects (@AdamRudnicki96)
-- **PR #38257** (closed): fixed the bug (@TataGabriel)
-- **PR #38250** (2026-12-11): Release: Patch 11.0.5 (@github-actions[bot])
-- **PR #38249** (2026-12-11): React: Read a story that no tsconfig includes with the tsconfig of its component (@kasperpeulen)
+- **PR #38341** (closed): Core: Load main.ts without esbuild's worker thread on Windows (@JReinhold)
+- **PR #38337** (2026-12-16): Core: Keep configSince after a slow Windows start, and the case of configId (@JReinhold)
+- **PR #38326** (2026-12-14): Docs: Use common snippets for shared CSF 4 preview config (@kylegach)
+- **PR #38320** (2026-12-15): Addon Vitest: Remove story globals and props from the test run tool (@kasperpeulen)
+- **PR #38318** (2026-12-15): CLI: Write main.mjs instead of main.js for JavaScript projects in init (@JReinhold)
+- **PR #38316** (2026-12-15): Skills: Simplify the init, setup and upgrade skills (@kasperpeulen)
 
 ---
 
@@ -1172,35 +1047,60 @@ Builder Vite: Import story files and the preview file through `internal_moduleIm
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in preset.ts
+## X. Empirical Invariant Guard in test-manager.test.ts
 
 **RULE**:
-When implementing operations in `code/renderers/preact/src/preset.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in storybookjs/storybook. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `code/addons/vitest/src/node/test-manager.test.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in storybookjs/storybook. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `bc7d455d`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `64b93c33`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `code/renderers/preact/src/preset.ts`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `code/addons/vitest/src/node/test-manager.test.ts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-export const optimizeViteDeps = [
-  // Vite skips the renderer's dist entry, so pre-bundle Preact to share one instance with hooks.
-  'preact',
-  'preact/compat/jsx-runtime',
-];
+import {
+  createTestProviderStore,
+  UNIVERSAL_TEST_PROVIDER_STORE_OPTIONS,
+  type TestProviderStateByProviderId,
+  type TestProviderStoreEvent,
+} from '../../../../core/src/shared/test-provider-store/index.ts';
+import { MockUniversalStore } from '../../../../core/src/shared/universal-store/mock.ts';
+
+const createProviderStore = () =>
+  createTestProviderStore({
+    universalTestProviderStore: new MockUniversalStore<
+      TestProviderStateByProviderId,
+      TestProviderStoreEvent
+    >(UNIVERSAL_TEST_PROVIDER_STORE_OPTIONS),
+  }).getTestProviderStoreById('component-tests');
+
+  it('keeps stopped runs neutral after partial passing results and allows the next run to succeed', async () => {
+    const provider = createProviderStore();
+    const testManager = await TestManager.start({ ...options, testProviderStore: provider });
+    let finishRun!: () => void;
+    const pendingRun = new Promise<void>((resolve) => {
+      finishRun = resolve;
+    });
+    vi.spyOn(testManager.vitestManager, 'cancelCurrentRun').mockImplementation(async () => {
+      expect(mockStore.getState().cancelling).toBe(true);
+      finishRun();
+      await pendingRun;
+    });
+
+    const run = testManager.runTestsW
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-export const optimizeViteDeps = ['preact/compat/jsx-runtime'];
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `bc7d455d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `64b93c33` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -19431,3 +19431,8 @@ Every entry in this ledger must capture:
 | `learn-github-nolabs-ai-nono` | `https://github.com/nolabs-ai/nono` | `c9d37c58` | Multi-dimensional audit evidence | 2026-12-16T10:58:53.482Z |
 | `learn-github-arangodb-arangodb` | `https://github.com/arangodb/arangodb` | `1465f8ea` | Multi-dimensional audit evidence | 2026-12-16T10:58:56.838Z |
 | `learn-dom-k-a4d4a26b` | `project://falkordb-falkordb` | `fa4a565c` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/falkordb-falkordb-learnings.md` | 2026-12-16T10:59:37.338Z |
+| `learn-huggingface-ornith-ai-ornith-1-5-122b` | `https://huggingface.co/ornith-ai/Ornith-1.5-122B` | `hf-ornith-` | Multi-dimensional audit evidence | 2026-12-16T11:12:58.221Z |
+| `learn-github-storybookjs-storybook` | `https://github.com/storybookjs/storybook` | `ad3ad365` | Multi-dimensional audit evidence | 2026-12-16T11:13:05.226Z |
+| `learn-github-prometheus-prometheus` | `https://github.com/prometheus/prometheus` | `6b30228e` | Multi-dimensional audit evidence | 2026-12-16T11:13:07.681Z |
+| `learn-github-trinodb-trino` | `https://github.com/trinodb/trino` | `55cd55e0` | Multi-dimensional audit evidence | 2026-12-16T11:13:13.826Z |
+| `learn-dom-k-dd611727` | `project://storybookjs-storybook` | `ad3ad365` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/storybookjs-storybook-learnings.md` | 2026-12-16T11:13:49.878Z |

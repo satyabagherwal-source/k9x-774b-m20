@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-16T10:59:44.053Z",
+  "last_updated": "2026-12-16T11:13:55.159Z",
   "directives": [
     {
       "id": "CD-001",
@@ -156115,6 +156115,50 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-16",
       "domain_letter": "G"
+    },
+    {
+      "id": "CD-8NHK",
+      "directive_title": "Empirical Invariant Guard in test-manager.test.ts",
+      "source_repo": "storybookjs-storybook-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-8NHK-empirical-invariant-guard-in-test-manager-test-ts.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-16",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-7Q9P",
+      "directive_title": "reject a zero remote_timeout in remote write and remote read",
+      "source_repo": "prometheus/prometheus",
+      "source_commit": "6b30228e",
+      "staged_file": "11_INBOX/candidate-directives/CD-7Q9P-reject-a-zero-remote_timeout-in-remote-write-and-remote-read.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-16",
+      "domain_letter": "I"
+    },
+    {
+      "id": "CD-7V0A",
+      "directive_title": "Time out SQL Server test fixture statements",
+      "source_repo": "trinodb/trino",
+      "source_commit": "55cd55e0",
+      "staged_file": "11_INBOX/candidate-directives/CD-7V0A-time-out-sql-server-test-fixture-statements.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-16",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-8QMV",
+      "directive_title": "config: reject a zero remote_timeout in remote write and remote read",
+      "source_repo": "prometheus-prometheus-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-8QMV-config-reject-a-zero-remote_timeout-in-remote-write-and-remote-read.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-16",
+      "domain_letter": "I"
     }
   ]
 }

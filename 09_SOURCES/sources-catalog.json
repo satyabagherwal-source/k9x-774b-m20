@@ -5073,10 +5073,10 @@
     "repository": "trinodb/trino",
     "platform": "github",
     "sourceUrl": "https://github.com/trinodb/trino",
-    "sourceVersion": "36ecb862",
+    "sourceVersion": "55cd55e0",
     "license": "Apache-2.0",
-    "contentHash": "7459676bbfd9c692118abcee21ba9551e1d17d1ab058ff464f62edb4e94c4ffa",
-    "lastHarvestedAt": "2026-12-15T05:09:44.404Z",
+    "contentHash": "2c8c613a42bec389297d3c4f646f90df632337fcb154efcda4b6ee9a74bd4a88",
+    "lastHarvestedAt": "2026-12-16T11:13:13.826Z",
     "learningId": "learn-github-trinodb-trino"
   },
   "pinterest-gestalt": {
@@ -6413,10 +6413,10 @@
     "repository": "prometheus/prometheus",
     "platform": "github",
     "sourceUrl": "https://github.com/prometheus/prometheus",
-    "sourceVersion": "c7aa3888",
+    "sourceVersion": "6b30228e",
     "license": "Apache-2.0",
-    "contentHash": "83847b410e52909e8a070061497fd0e5bb48ade0e3e56dc4bccb764607693169",
-    "lastHarvestedAt": "2026-12-15T07:26:47.595Z",
+    "contentHash": "7f7a41ce628e865f3b3d7a4d70bb3fcd0e38182c443dd9713a9c0c0f5a15f2ab",
+    "lastHarvestedAt": "2026-12-16T11:13:07.681Z",
     "learningId": "learn-github-prometheus-prometheus"
   },
   "meilisearch-meilisearch": {
@@ -10293,10 +10293,10 @@
     "repository": "storybookjs/storybook",
     "platform": "github",
     "sourceUrl": "https://github.com/storybookjs/storybook",
-    "sourceVersion": "bc7d455d",
+    "sourceVersion": "ad3ad365",
     "license": "MIT",
-    "contentHash": "073d1b80fb288920069a06f8ef0eb60c113db04d5e1d506c711610c73459d7be",
-    "lastHarvestedAt": "2026-12-13T07:09:19.052Z",
+    "contentHash": "103af3559e85e96ef654b03c156aa53b7d2573fc1cbda2fb508fe94bb9db8b6a",
+    "lastHarvestedAt": "2026-12-16T11:13:05.226Z",
     "learningId": "learn-github-storybookjs-storybook"
   },
   "enaqx-awesome-react": {
@@ -10625,8 +10625,8 @@
     "sourceUrl": "https://huggingface.co/ornith-ai/Ornith-1.5-122B",
     "sourceVersion": "hf-ornith-ai-ornith-1.5-122b",
     "license": "Open-Source",
-    "contentHash": "550d2df82dfc83132899b2349452d06e928aeb16965e50d3a84e70a8314fdb44",
-    "lastHarvestedAt": "2026-12-08T06:51:36.312Z",
+    "contentHash": "c8f6f8c1e2d423a3befb0a684bc5430c0cfc18d4b321568e00d2fe214d07f7a1",
+    "lastHarvestedAt": "2026-12-16T11:12:58.221Z",
     "learningId": "learn-huggingface-ornith-ai-ornith-1-5-122b"
   },
   "lokoe-mehdi-scouter": {

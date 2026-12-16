@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-16T10:59:44.519Z",
-  "total_records": 4206,
+  "last_updated": "2026-12-16T11:13:55.491Z",
+  "total_records": 4207,
   "domains": {
     "A": {
       "total": 45,
@@ -3850,7 +3850,7 @@
       ]
     },
     "K": {
-      "total": 340,
+      "total": 341,
       "record_ids": [
         "DOM-K-353B93D6",
         "DOM-K-76C43650",
@@ -4191,7 +4191,8 @@
         "domain_intelligence-quality-verification-intelligence-tuist-tuist-learnings-core-invariants",
         "domain_intelligence-quality-verification-intelligence-checkmarx-kics-core-invariants",
         "domain_intelligence-quality-verification-intelligence-temporalio-temporal-core-invariants",
-        "DOM-K-A4D4A26B"
+        "DOM-K-A4D4A26B",
+        "DOM-K-DD611727"
       ]
     },
     "L": {
@@ -11311,8 +11312,8 @@
       "title": "Technical Construction Intelligence: storybookjs/storybook Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-storybookjs-storybook-technical-construction-intelligence-storybookjs-storybook-.md",
       "repository": "storybookjs/storybook",
-      "content_hash": "3dccecc151f6631c6d856148470cd2150fe3835bb19a0623bc7ae47d26490f91",
-      "created_at": "2026-12-13T07:09:19.814Z"
+      "content_hash": "f79917bc7526fcd9ed51b5bb3a169a577a8f6b12de0e35af7cb04c416784ac05",
+      "created_at": "2026-12-16T11:13:05.860Z"
     },
     "DOM-D-33D763C2": {
       "record_id": "DOM-D-33D763C2",
@@ -11371,8 +11372,8 @@
       "title": "Technical Construction Intelligence: storybookjs-storybook-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-storybookjs-storybook-learnings-technical-construction-intelligence-storybookjs-.md",
       "repository": "storybookjs-storybook-learnings",
-      "content_hash": "c1c02b048c363b82b80864d0e01cd14e0cf8bf6522a0583fbb2de233c9d82de5",
-      "created_at": "2026-12-13T07:09:25.639Z"
+      "content_hash": "65ae4118007debb145f3e1ad26137dbd821c97f45b18ea2dfd61316ee1c11ca4",
+      "created_at": "2026-12-16T11:13:51.429Z"
     },
     "domain_intelligence-human-need-intelligence-foreactlabs-openexecutive-core-invariants": {
       "record_id": "domain_intelligence-human-need-intelligence-foreactlabs-openexecutive-core-invariants",
@@ -12952,8 +12953,8 @@
       "title": "Content & Information Intelligence: prometheus/prometheus Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-prometheus-prometheus-content-information-intelligence-prometheus-prometheus-cor.md",
       "repository": "prometheus/prometheus",
-      "content_hash": "9ff5ad695a6c610ca2d385f74eda9e8dd4fcfd4eca352c571b0d52f119247f6a",
-      "created_at": "2026-12-15T07:26:48.244Z"
+      "content_hash": "531ef1a069db138b49d4d5bc50d98a88c7b2fff55659a29e19d0eb82a8e3e2d8",
+      "created_at": "2026-12-16T11:13:08.325Z"
     },
     "domain_intelligence-content-information-intelligence-lancedb-lancedb-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-lancedb-lancedb-core-invariants",
@@ -18464,8 +18465,8 @@
       "title": "Architecture Intelligence: trinodb/trino Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-trinodb-trino-architecture-intelligence-trinodb-trino-core-invariants.md",
       "repository": "trinodb/trino",
-      "content_hash": "bf7cbde1007f2192607737f6011e1dc9970fc4db4ffe05f850104fdba6930367",
-      "created_at": "2026-12-15T05:09:45.004Z"
+      "content_hash": "fa4283da7a64179df9bd4c35ec053c81b4b635204dd41669874b7a85338c2221",
+      "created_at": "2026-12-16T11:13:14.479Z"
     },
     "domain_intelligence-architecture-intelligence-oxc-project-oxc-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-oxc-project-oxc-learnings-core-invariants",
@@ -26269,8 +26270,8 @@
       "title": "Content & Information Intelligence: prometheus-prometheus-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-prometheus-prometheus-learnings-content-information-intelligence-prometheus-prom.md",
       "repository": "prometheus-prometheus-learnings",
-      "content_hash": "227fe17fd0e178d4dac05dc27ed38fc8fe8a15c154bfba4cd67b2bd3647009aa",
-      "created_at": "2026-12-15T07:26:52.455Z"
+      "content_hash": "32d503d8d7a9801d8ed80627cba09787b9e95899c7a79b41565170f57cf48f87",
+      "created_at": "2026-12-16T11:13:55.491Z"
     },
     "domain_intelligence-technical-construction-intelligence-stakater-reloader-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-stakater-reloader-core-invariants",
@@ -30498,8 +30499,8 @@
       "title": "Research & Knowledge Intelligence: ornith-ai/Ornith-1.5-122B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ornith-ai-ornith-1-5-122b-research-knowledge-intelligence-ornith-ai-ornith-1-.md",
       "repository": "ornith-ai/Ornith-1.5-122B",
-      "content_hash": "8a1c77916ac3fd0fdd08ed9ef533275e2557e8d9fa621127e74d63fabca619a2",
-      "created_at": "2026-12-08T06:51:36.607Z"
+      "content_hash": "a76f1d098b8be57b15e97c6386042731576d28c09e22a32ddf78c6557fbf4dcc",
+      "created_at": "2026-12-16T11:12:58.556Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-ornith-ai-ornith-1-5-122b-learnings-core-inva": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-ornith-ai-ornith-1-5-122b-learnings-core-inva",
@@ -30507,8 +30508,8 @@
       "title": "Research & Knowledge Intelligence: hf-ornith-ai-ornith-1.5-122b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ornith-ai-ornith-1-5-122b-learnings-research-knowledge-intelligence-hf-ornith.md",
       "repository": "hf-ornith-ai-ornith-1.5-122b-learnings",
-      "content_hash": "0bd992ea191f3ce14e662c0737f25105246a71ba7edcedea96df82195a4f70fa",
-      "created_at": "2026-12-08T06:51:54.554Z"
+      "content_hash": "ceb82f76f0e3019974ad5fd694939422de011f6bd0617b7ea1f1ee3098bf6003",
+      "created_at": "2026-12-16T11:13:18.159Z"
     },
     "domain_intelligence-research-knowledge-intelligence-orcarouter-deepseek-v4-1-flash-1017-abliterated-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-orcarouter-deepseek-v4-1-flash-1017-abliterated-",
@@ -74956,6 +74957,54 @@
       "confidence": 0.64,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-16T10:59:37.211Z"
+    },
+    "DOM-K-DD611727": {
+      "record_id": "DOM-K-DD611727",
+      "domain_letter": "K",
+      "domain_id": "quality_verification",
+      "domain_name": "Quality & Verification Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "G",
+          "id": "architecture",
+          "name": "Architecture Intelligence"
+        },
+        {
+          "letter": "D",
+          "id": "research_knowledge",
+          "name": "Research & Knowledge Intelligence"
+        }
+      ],
+      "title": "Empirical Invariant Guard in test-manager.test.ts",
+      "content": "When implementing operations in `code/addons/vitest/src/node/test-manager.test.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in storybookjs/storybook. All inputs crossing module boundaries must be explicitly verified before state persistence.",
+      "content_hash": "3d894a5020ca54a77b6a244bd68ae0c5b87dfab80c6c6239eb54dae9fab0035a",
+      "summary": "Prevents defects observed in production commit `64b93c33`: . Unvalidated execution paths cause runtime exceptions, race conditions, and sile -> When implementing operations in `code/addons/vitest/src/node/test-manager.test.ts`, engineers MUST enforce rigorous boundary validation, saf",
+      "provenance": {
+        "source_uri": "project://storybookjs-storybook/storybookjs-storybook-learnings.md",
+        "source_version": "ad3ad365",
+        "observed_at": "2026-12-16T11:13:03.600Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (storybookjs-storybook)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of storybookjs-storybook"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "G",
+          "D"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.63,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-16T11:13:49.819Z"
     }
   }
 }

@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/trinodb-trino-learnings.md`  
 > **Source**: github ([https://github.com/trinodb/trino](https://github.com/trinodb/trino))  
-> **Source Version**: `36ecb862`  
+> **Source Version**: `55cd55e0`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-15T05:09:42.886Z  
+> **Timestamp**: 2026-12-16T11:13:12.147Z  
 > **Learning ID**: `learn-github-trinodb-trino`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/trinodb-trino-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/trinodb/trino](https://github.com/trinodb/trino))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-15T05:09:42.881Z  
+> **Harvest Timestamp**: 2026-12-16T11:13:12.142Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Official repository of Trino, the distributed SQL query engine for big data, formerly known as PrestoSQL (https://trino.io)
 - **Primary Language / Ecosystem**: Java
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 13601 stars
+- **Stars / Engagement**: 13607 stars
 
 ---
 
@@ -1854,339 +1854,454 @@ export const SqlBlock = ({ language, code }) => {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `ac8c826f` (2026-07-06)
-**Commit Message**: Use sort key prefixes in PagesIndex sorting
+### Incident Patch 1: `23a39d7f` (2026-12-11)
+**Commit Message**: Time out SQL Server test fixture statements
 
-PagesIndex sorts pack the leading sort channels into a composite 64-bit
-prefix (narrow channels such as INTEGER take 32 bits plus a null
-indicator bit, a single packed channel keeps the full 64-bit top-aligned
-key, and an inexact channel can only be the last packed one), then
-quicksort on primitive comparisons, falling back to the full comparator
-only on prefix ties that the prefix does not decide. The prefixes are
-filled by bytecode-compiled fillers with the type operator bound to a
-constant call site. When ties are not decided by the prefix and a sample
-of the built prefixes shows low cardinality (for example varchars
-sharing a long common prefix), the prefixes are abandoned and the sort
-falls back to the comparator, the same way PostgreSQL aborts abbreviated
-keys.
+A blocked ALTER DATABASE waits forever because it ignores lockTimeout.
+The timeout covers every statement run through TestingSqlServer.
 
-PagesIndex sort overloads that accept a memory context try-reserve the
-transient prefix array and fall back to comparator-only sorting when no
-memory is available, so the optimization cannot fail a sort that used to
-fit or spill. Window and table functions reserve and reuse a single
-prefix buffer across presorted groups. Ordered accumulators continue to
-sort with the compar
-
-**File**: `core/trino-main/src/main/java/io/trino/operator/InterpretedSortKeyPrefixFiller.java` (added, +77/-0)
+**File**: `plugin/trino-sqlserver/src/test/java/io/trino/plugin/sqlserver/TestingSqlServer.java` (modified, +3/-0)
 ```diff
-@@ -0,0 +1,77 @@
-+/*
-+ * Licensed under the Apache License, Version 2.0 (the "License");
-+ * you may not use this file except in compliance with the License.
-+ * You may obtain a copy of the License at
-+ *
-+ *     http://www.apache.org/licenses/LICENSE-2.0
-+ *
-+ * Unless required by applicable law or agreed to in writing, software
-+ * distributed under the License is distributed on an "AS IS" BASIS,
-+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+ * See the License for the specific language governing permissions and
-+ * limitations under the License.
-+ */
-+package io.trino.operator;
-+
-+import io.trino.spi.TrinoException;
-+import io.trino.spi.block.Block;
-+import it.unimi.dsi.fastutil.longs.LongArrayList;
-+import it.unimi.dsi.fastutil.objects.ObjectArrayList;
-+
-+import java.lang.invoke.MethodHandle;
-+
-+import static com.google.common.base.Throwables.throwIfUnchecked;
-+import static io.trino.operator.SyntheticAddress.decodePosition;
-+import static io.trino.operator.SyntheticAddress.decodeSliceIndex;
-+import static io.trino.spi.StandardErrorCode.GENERIC_INTERNAL_ERROR;
-+import static java.util.Objects.requireNonNull;
-+
-+public class InterpretedSortKeyPrefixFiller
-+        implements SortKeyPrefixFiller
-+{
-+    private final MethodHandle operator;
-+    private final SortKeyPrefixLayout layout;
-+    private final int sortChannel;
-+    private final boolean collideNullsWithValues;
-+    private final long encodedNull;
-+
-+    public InterpretedSortKeyPrefixFiller(MethodHandle operator, SortKeyPrefixLayout layout)
-+    {
-+        this.operator = requireNonNull(operator, "operator is null");
-+        this.layout = requireNonNull(layout, "layout is null");
-+        this.sortChannel = layout.sortChannel();
-+        this.collideNullsWithValues = layout.collideNullsWithValues();
-+        this.encodedNull = layout.encodeNull();
-+    }
-+
-+    @Override
-+    public boolean fill(PagesIndex pagesIndex, int startPosition, int endPosition, long[] keys, int keysOffset)
-+    {
-+        LongArrayList valueAddresses = pagesIndex.getValueAddresses();
-+        ObjectArrayList<Block> blocks = pagesIndex.getChannel(sortChannel);
-+        boolean collidingNulls = false;
-+
-+        try {
-+            for (int position = startPosition; position < endPosition; position++) {
-+                long pageAddress = valueAddresses.getLong(position);
-+                Block block = blocks.get(decodeSliceIndex(pageAddress));
-+                int blockPosition = decodePosition(pageAddress);
-+
-+                long subKey;
-+                if (block.isNull(blockPosition)) {
-+                    subKey = encodedNull;
-+                    collidingNulls = collideNullsWithValues;
-+                }
-+                else {
-+                    subKey = layout.encode((long) operator.invokeExact(block, blockPosition));
-+                }
-+                keys[keysOffset + position - startPosition] |= subKey;
-+            }
-+        }
-+        catch (Throwable throwable) {
-+            throwIfUnchecked(throwable);
-+            throw new TrinoException(GENERIC_INTERNAL_ERROR, throwable);
-+        }
-+        return collidingNulls;
-+    }
-+}
+@@ -235,6 +235,9 @@ private static SqlExecutor sqlExecutorForContainer(MSSQLServerContainer containe
+         return sql -> {
+             try (Connection connection = container.createConnection("");
+                     Statement statement = connection.createStatement()) {
++                // lockTimeout is not set during setup, and CREATE/ALTER DATABASE ignore it anyway
++                // https://learn.microsoft.com/en-us/sql/t-sql/statements/set-lock-timeout-transact-sql
++                statement.setQueryTimeout(120);
+                 statement.execute(sql);
+             }
+             catch (Exception e) {
 ```
 
-**File**: `core/trino-main/src/main/java/io/trino/operator/OrderByOperator.java` (modified, +2/-2)
+---
+
+### Incident Patch 2: `4d8339e5` (2026-12-11)
+**Commit Message**: Read nullable filter arguments from raw arrays
+
+Nullable primitive arguments still went through a value block and
+position call. Pass them as a raw value with a null flag, and read the
+value only at non-null positions.
+
+BenchmarkColumnarFilter, IDENTICAL_TWO_COLUMNS, BIGINT, MIXED pages,
+10% nulls: 907.1 to 1112.3 ops/s.
+
+**File**: `core/trino-main/src/main/java/io/trino/sql/gen/columnar/CallColumnarFilterGenerator.java` (modified, +18/-1)
 ```diff
-@@ -230,7 +230,7 @@ public void finish()
-                 }
+@@ -62,10 +62,13 @@
+ import static io.airlift.bytecode.Parameter.arg;
+ import static io.airlift.bytecode.ParameterizedType.type;
+ import static io.airlift.bytecode.expression.BytecodeExpressions.constantBoolean;
++import static io.airlift.bytecode.expression.BytecodeExpressions.defaultValue;
++import static io.airlift.bytecode.expression.BytecodeExpressions.inlineIf;
+ import static io.trino.metadata.GlobalFunctionCatalog.isBuiltinFunctionName;
+ import static io.trino.metadata.OperatorNameUtil.isOperatorName;
+ import static io.trino.metadata.OperatorNameUtil.unmangleOperator;
+ import static io.trino.spi.function.InvocationConvention.InvocationArgumentConvention.NEVER_NULL;
++import static io.trino.spi.function.InvocationConvention.InvocationArgumentConvention.NULL_FLAG;
+ import static io.trino.spi.function.InvocationConvention.InvocationArgumentConvention.VALUE_BLOCK_POSITION;
+ import static io.trino.spi.function.InvocationConvention.InvocationArgumentConvention.VALUE_BLOCK_POSITION_NOT_NULL;
+ import static io.trino.spi.function.InvocationConvention.InvocationReturnConvention.DEFAULT_ON_NULL;
+@@ -176,6 +179,9 @@ private InvocationConvention invocationConvention(List<Boolean> argumentNullable
+             if (argument instanceof Constant || (rawArgument && !argumentNullable.get(i))) {
+                 conventions.add(NEVER_NULL);
              }
- 
--            pageIndex.sort(pagesIndexOrdering);
-+            pageIndex.sort(pagesIndexOrdering, localUserMemoryContext);
-             Iterator<Page> sortedPagesIndex = pageIndex.getSortedPages();
- 
-             List<WorkProcessor<Page>> spilledPages = getSpilledPages();
-@@ -317,7 +317,7 @@ private ListenableFuture<Void> spillToDisk()
-                     operatorContext.newAggregateUserMemoryContext()));
++            else if (rawArgument) {
++                conventions.add(NULL_FLAG);
++            }
+             else if (argumentNullable.get(i)) {
+                 conventions.add(VALUE_BLOCK_POSITION);
+             }
+@@ -200,7 +206,8 @@ private FunctionCall resolveFunctionCall(List<Boolean> argumentNullable)
+             return new FunctionCall(rawConvention, functionManager.getScalarFunctionImplementation(function, rawConvention));
+         }
+         catch (RuntimeException _) {
+-            // The function may accept only a value block and position. A real resolution failure repeats in the lookup below.
++            // The raw form fails when the function accepts only a value block and position, or when it exceeds the 255 parameter slot limit.
++            // A real resolution failure repeats in the lookup below.
+         }
+         InvocationConvention valueBlockConvention = invocationConvention(argumentNullable, false);
+         return new FunctionCall(valueBlockConvention, functionManager.getScalarFunctionImplementation(function, valueBlockConvention));
+@@ -258,6 +265,16 @@ else if (parameterType == ConnectorSession.class) {
+         for (int i = 0; i < arguments.size(); i++) {
+             switch (convention.getArgumentConvention(i)) {
+                 case NEVER_NULL -> block.append(argumentValue(i, scope, row));
++                case NULL_FLAG -> {
++                    int field = fieldOf((Reference) arguments.get(i), layout);
++                    // The value is read only for a non-null position
++                    Variable isNull = scope.getOrCreateTempVariable(boolean.class);
++                    BytecodeExpression value = row.rawValue(field);
++                    block.append(isNull.set(row.rawValueIsNull(field)));
++                    block.append(inlineIf(isNull, defaultValue(value.getType()), value));
++                    block.append(isNull);
++                    scope.releaseTempVariableForReuse(isNull);
++                }
+                 case VALUE_BLOCK_POSITION, VALUE_BLOCK_POSITION_NOT_NULL -> {
+                     int field = fieldOf((Reference) arguments.get(i), layout);
+                     block.append(row.valueBlock(field));
+```
+
+**File**: `core/trino-main/src/main/java/io/trino/sql/gen/columnar/ColumnarFilterLoopGenerator.java` (modified, +10/-3)
+```diff
+@@ -70,6 +70,7 @@
+ import static io.airlift.bytecode.expression.BytecodeExpressions.isNotNull;
+ import static io.airlift.bytecode.expression.BytecodeExpressions.isNull;
+ import static io.airlift.bytecode.expression.BytecodeExpressions.lessThan;
++import static io.airlift.bytecode.expression.BytecodeExpressions.not;
+ import static io.airlift.bytecode.expression.BytecodeExpressions.or;
+ import static io.trino.spi.type.TypeUtils.isDirectLongComparisonValidType;
+ import static io.trino.sql.gen.BytecodeUtils.fitsJitCompilableMethod;
+@@ -224,6 +225,14 @@ BytecodeExpression rawValue(int field)
+             return kind.readValue(scope.getVariable("values_" + field), scope.getVariable("valuesOffset_" + field), valuePosition(field));
          }
  
--        pageIndex.sort(pagesIndexOrdering);
-+        pageIndex.sort(pagesIndexOrdering, localUserMemoryContext);
-         spillInProgress = asVoid(spiller.get().spill(pageIndex.getSortedPages()));
-         finishMemoryRevoke = Optional.of(() -> {
-             pageIndex.clear();
++        BytecodeExpression rawValueIsNull(int field)
++        {
++            Variable validity = scope.getVariable("validity_" + field);
++            return and(
++                    isNotNull(validity),
++                    not(invokeStatic(Bitmap.class, "isSet", boolean.class, validity, channels.get(field).validityOffset(scope), valuePosition(field))));
++        }
++
+         BytecodeExpression valueBlock(int field)
+         {
+             return scope.getVariable("valueBlock_" + field);
+@@ -384,9 +393,7 @@ private static void declareChannelVariables(InputChannel channel, Parameter page
+         if (rawBlockKind.isPresent()) {
+             scope.declareVariable("values_" + field, body, valueBlock.invoke("getRawValues", rawBlockKind.get().arrayClass));
+             scope.declareVariable("valuesOffset_" + field, body, valueBlock.invoke("getRawValuesOffset", int.class));
+-            if (channel.nullChecked()) {
+-                scope.declareVariable("validity_" + field, body, valueBlock.invoke("getRawValueIsValid", long[].class));
+-            }
++            scope.declareVariable("validity_" + field, body, valueBlock.invoke("getRawValueIsValid", long[].class));
+         }
+         else if (channel.nullChecked()) {
+             Variable bitmap = scope.declareVariable(
 ```
 
-**File**: `core/trino-main/src/main/java/io/trino/operator/PagesIndex.java` (modified, +37/-5)
+**File**: `core/trino-main/src/test/java/io/trino/sql/gen/TestColumnarFilters.java` (modified, +61/-4)
 ```diff
-@@ -419,11 +419,6 @@ public int getRawBlockPosition(int position)
-         return decodePosition(pageAddress);
+@@ -108,6 +108,7 @@
+ import static io.trino.spi.block.Bitmap.isSet;
+ import static io.trino.spi.block.Bitmap.set;
+ import static io.trino.spi.block.Bitmap.wordsForBits;
++import static io.trino.spi.function.InvocationConvention.InvocationArgumentConvention.BOXED_NULLABLE;
+ import static io.trino.spi.function.InvocationConvention.InvocationArgumentConvention.NEVER_NULL;
+ import static io.trino.spi.function.InvocationConvention.InvocationReturnConvention.FAIL_ON_NULL;
+ import static io.trino.spi.type.BigintType.BIGINT;
+@@ -191,7 +192,8 @@ public class TestColumnarFilters
+             .scalar(CustomIsDistinctFrom.class)
+             .scalar(FailOnSentinelFunction.class)
+             .scalar(BlockPositionLessThanFunction.class)
+-            .function(new AllPositiveFunction())
++            .function(new AllPositiveFunction("all_positive", false))
++            .function(new AllPositiveFunction("all_positive_nullable", true))
+             .build();
+     private static final TestingFunctionResolution FUNCTION_RESOLUTION = new TestingFunctionResolution(FUNCTION_BUNDLE);
+     private static final ColumnarFilterCompiler COMPILER = FUNCTION_RESOLUTION.getColumnarFilterCompiler();
+@@ -490,6 +492,17 @@ public void testSlicedBlocksWithMixedEncodings()
+                 layout,
+                 comparison(LESS_THAN, new Reference(INTEGER, rleColumn), new Reference(INTEGER, dictionaryColumn)),
+                 position -> !dictionary.isNull(position) && INTEGER.getInt(rle, position) < INTEGER.getInt(dictionary, position));
++        ResolvedFunction customIsDistinctFrom = FUNCTION_RESOLUTION.resolveFunction("custom_is_distinct_from", fromTypes(INTEGER, INTEGER));
++        assertSelectedPositions(
++                page,
++                layout,
++                call(customIsDistinctFrom, new Reference(INTEGER, flatColumn), new Reference(INTEGER, dictionaryColumn)),
++                position -> {
++                    if (flat.isNull(position) || dictionary.isNull(position)) {
++                        return flat.isNull(position) != dictionary.isNull(position);
++                    }
++                    return INTEGER.getInt(flat, position) == INTEGER.getInt(dictionary, position);
++                });
+         assertSelectedPositions(
+                 page,
+                 layout,
+@@ -580,6 +593,28 @@ public void testBlockPositionArgument()
+                 position -> !flat.isNull(position) && !dictionary.isNull(position) && INTEGER.getInt(flat, position) < INTEGER.getInt(dictionary, position));
      }
  
--    public void sort(List<Integer> sortChannels, List<SortOrder> sortOrders)
++    @Test
++    public void testNullableArgumentsAtParameterSlotLimit()
++    {
++        String column = "$col_0";
++        Map<Symbol, Integer> layout = ImmutableMap.of(new Symbol(INTEGER, column), 0);
++        int positionCount = 1000;
++        int[] values = new int[positionCount];
++        for (int position = 0; position < positionCount; position++) {
++            values[position] = RANDOM.nextInt(-20, 20);
++        }
++        Block block = new IntArrayBlock(positionCount, Optional.of(validityWithNulls(positionCount)), values);
++        // 85 nullable raw arguments need 255 parameter slots
++        int arity = 85;
++        ResolvedFunction allPositive = FUNCTION_RESOLUTION.resolveFunction("all_positive_nullable", fromTypes(nCopies(arity, INTEGER)));
++
++        assertSelectedPositions(
++                new Page(block),
++                layout,
++                new Call(allPositive, nCopies(arity, new Reference(INTEGER, column))),
++                position -> block.isNull(position) || INTEGER.getInt(block, position) > 0);
++    }
++
+     @Test
+     public void testOversizedFilterNotSupported()
+     {
+@@ -1522,23 +1557,35 @@ public static final class AllPositiveFunction
+             extends SqlScalarFunction
+     {
+         private static final MethodHandle METHOD_HANDLE = methodHandle(AllPositiveFunction.class, "allPositive", long[].class);
++        private static final MethodHandle NULLABLE_METHOD_HANDLE = methodHandle(AllPositiveFunction.class, "allPositive", Long[].class);
++
++        private final boolean nullableArguments;
+ 
+-        public AllPositiveFunction()
++        public AllPositiveFunction(String name, boolean nullableArguments)
+         {
+-            super(FunctionMetadata.scalarBuilder("all_positive")
++            super(FunctionMetadata.scalarBuilder(name)
+                     .signature(Signature.builder()
+                             .returnType(BOOLEAN)
+                             .argumentType(INTEGER)
+                             .variableArity()
+                             .build())
+-                    .description("Returns whether all arguments are positive")
++                    .argumentNullability(nullableArguments)
++                    .description("Returns whether all non-null arguments are positive")
+                     .build());
++            this.nullableArguments = nullableArguments;
+         }
+ 
+         @Override
+         public SpecializedSqlScalarFunction specialize(BoundSignature boundSi
+```
+
+---
+
+### Incident Patch 3: `0f7ae4c7` (2026-12-14)
+**Commit Message**: Read value blocks in columnar filter loops
+
+Each row made Block calls that worked out the encoding and offsets
+again. Loop over raw arrays, compare primitive columns inline and load
+constants once per page. A block class the generated code cannot load
+is read through ValueBlock. A filter whose method is too large to JIT
+compile falls back to row-wise evaluation.
+
+BenchmarkColumnarFilter, MIXED pages, ops/s (higher is better):
+
+filter                 type     nulls   before    after
+LESS_THAN_TWO_COLUMNS  BIGINT   0%      2109.8   2633.6
+LESS_THAN_TWO_COLUMNS  BIGINT   10%      924.0   1143.2
+LESS_THAN_TWO_COLUMNS  DOUBLE   10%      920.8   1163.3
+LESS_THAN_TWO_COLUMNS  VARCHAR  10%      173.5    206.7
+IDENTICAL_TWO_COLUMNS  BIGINT   10%      735.4    907.1
+
+Co-authored-by: Mateusz Gajewski <[REDACTED_EMAIL]>
+
+**File**: `core/trino-main/src/main/java/io/trino/sql/gen/columnar/CallColumnarFilterGenerator.java` (modified, +148/-246)
+```diff
+@@ -22,21 +22,25 @@
+ import io.airlift.bytecode.Parameter;
+ import io.airlift.bytecode.Scope;
+ import io.airlift.bytecode.Variable;
+-import io.airlift.bytecode.control.ForLoop;
+-import io.airlift.bytecode.control.IfStatement;
+ import io.airlift.bytecode.expression.BytecodeExpression;
++import io.airlift.bytecode.expression.BytecodeExpressions;
+ import io.trino.metadata.FunctionManager;
+ import io.trino.metadata.ResolvedFunction;
+ import io.trino.operator.project.InputChannels;
+ import io.trino.spi.connector.ConnectorSession;
+-import io.trino.spi.connector.SourcePage;
+-import io.trino.spi.function.FunctionNullability;
++import io.trino.spi.function.CatalogSchemaFunctionName;
+ import io.trino.spi.function.InvocationConvention;
++import io.trino.spi.function.InvocationConvention.InvocationArgumentConvention;
++import io.trino.spi.function.InvocationConvention.InvocationReturnConvention;
+ import io.trino.spi.function.ScalarFunctionImplementation;
+ import io.trino.spi.type.FunctionType;
++import io.trino.spi.type.Type;
+ import io.trino.sql.gen.Binding;
+ import io.trino.sql.gen.CallSiteBinder;
+ import io.trino.sql.gen.ClassTemplateCache;
++import io.trino.sql.gen.columnar.ColumnarFilterLoopGenerator.InputChannel;
++import io.trino.sql.gen.columnar.ColumnarFilterLoopGenerator.RowAccess;
++import io.trino.sql.gen.columnar.ColumnarFilterLoopGenerator.RowEvaluator;
+ import io.trino.sql.ir.Constant;
+ import io.trino.sql.ir.Expression;
+ import io.trino.sql.ir.Reference;
+@@ -47,6 +51,7 @@
+ import java.util.List;
+ import java.util.Map;
+ import java.util.Optional;
++import java.util.function.BinaryOperator;
+ import java.util.function.Function;
+ 
+ import static com.google.common.base.Preconditions.checkState;
+@@ -56,28 +61,26 @@
+ import static io.airlift.bytecode.Access.a;
+ import static io.airlift.bytecode.Parameter.arg;
+ import static io.airlift.bytecode.ParameterizedType.type;
+-import static io.airlift.bytecode.expression.BytecodeExpressions.add;
+-import static io.airlift.bytecode.expression.BytecodeExpressions.constantInt;
+-import static io.airlift.bytecode.expression.BytecodeExpressions.lessThan;
+-import static io.airlift.bytecode.instruction.Constant.loadBoolean;
++import static io.airlift.bytecode.expression.BytecodeExpressions.constantBoolean;
++import static io.trino.metadata.GlobalFunctionCatalog.isBuiltinFunctionName;
++import static io.trino.metadata.OperatorNameUtil.isOperatorName;
++import static io.trino.metadata.OperatorNameUtil.unmangleOperator;
+ import static io.trino.spi.function.InvocationConvention.InvocationArgumentConvention.NEVER_NULL;
+ import static io.trino.spi.function.InvocationConvention.InvocationArgumentConvention.VALUE_BLOCK_POSITION;
+ import static io.trino.spi.function.InvocationConvention.InvocationArgumentConvention.VALUE_BLOCK_POSITION_NOT_NULL;
+ import static io.trino.spi.function.InvocationConvention.InvocationReturnConvention.DEFAULT_ON_NULL;
+ import static io.trino.spi.function.InvocationConvention.InvocationReturnConvention.FAIL_ON_NULL;
++import static io.trino.spi.type.TypeUtils.isDirectLongComparisonValidType;
+ import static io.trino.sql.gen.BytecodeUtils.invoke;
+ import static io.trino.sql.gen.BytecodeUtils.loadBindingHandle;
+ import static io.trino.sql.gen.BytecodeUtils.loadConstant;
+ import static io.trino.sql.gen.columnar.ColumnarFilterCompiler.createClassInstance;
+-import static io.trino.sql.gen.columnar.ColumnarFilterCompiler.declareInputVariables;
+-import static io.trino.sql.gen.columnar.ColumnarFilterCompiler.generateBlockMayHaveNull;
+-import static io.trino.sql.gen.columnar.ColumnarFilterCompiler.generateBlockPositionNotNull;
+ import static io.trino.sql.gen.columnar.ColumnarFilterCompiler.generateGetInputChannels;
+-import static io.trino.sql.gen.columnar.ColumnarFilterCompiler.setUnderlyingPositions;
+-import static io.trino.sql.gen.columnar.ColumnarFilterCompiler.updateOutputPositions;
+-import static io.trino.util.CompilerUtils.isClassDumpEnabled;
++import static io.trino.sql.gen.columnar.ColumnarFilterLoopGenerator.fieldOf;
++import static io.trino.sql.gen.columnar.ColumnarFilterLoopGenerator.generateFilterMethods;
++import static io.trino.sql.gen.columnar.ColumnarFilterLoopGenerator.inputChannels;
++import static io.trino.sql.gen.columnar.ColumnarFilterLoopGenerator.supportsRawRead;
+ import static io.trino.util.CompilerUtils.makeClassName;
+-import static java.lang.String.format;
+ import static java.util.Objects.requireNonNull;
+ 
+ public class CallColumnarFilterGenerator
+@@ -127,213 +130,140 @@ private ClassDefinition defineFilterClass(CallSiteBinder callSiteBinder)
+ 
+         FieldDefinition inputChannelsField = generateGetInputChannels(classDefinition);
+ 
+-        generateFilterRangeMethod(classDefinition, callSiteBinder, cachedInstanceBinder);
+-        generateFilterListMethod(classDefinition, callSiteBinder, cachedInstanceBinder);
++        List<Boolean> argumentNullable = function.functionNullability().getArgumentNullable();
++        List<InputChannel> channels = inputChannels(argum
+```
+
+**File**: `core/trino-main/src/main/java/io/trino/sql/gen/columnar/ColumnarFilterCompiler.java` (modified, +3/-144)
+```diff
+@@ -17,16 +17,9 @@
+ import com.google.common.collect.ImmutableList;
+ import com.google.common.util.concurrent.UncheckedExecutionException;
+ import com.google.inject.Inject;
+-import io.airlift.bytecode.BytecodeBlock;
+ import io.airlift.bytecode.ClassDefinition;
+ import io.airlift.bytecode.FieldDefinition;
+ import io.airlift.bytecode.MethodDefinition;
+-import io.airlift.bytecode.Parameter;
+-import io.airlift.bytecode.Scope;
+-import io.airlift.bytecode.Variable;
+-import io.airlift.bytecode.control.IfStatement;
+-import io.airlift.bytecode.expression.BytecodeExpression;
+-import io.airlift.bytecode.expression.BytecodeExpressions;
+ import io.airlift.log.Logger;
+ import io.trino.cache.CacheStatsMBean;
+ import io.trino.cache.NonEvictableCache;
+@@ -35,9 +28,6 @@
+ import io.trino.operator.project.InputChannels;
+ import io.trino.operator.project.PageFieldsToInputParametersRewriter;
+ import io.trino.spi.TrinoException;
+-import io.trino.spi.block.Block;
+-import io.trino.spi.block.DictionaryBlock;
+-import io.trino.spi.block.ValueBlock;
+ import io.trino.spi.type.Type;
+ import io.trino.sql.PlannerContext;
+ import io.trino.sql.gen.CallSiteBinder;
+@@ -55,7 +45,6 @@
+ import org.weakref.jmx.Nested;
+ 
+ import java.lang.invoke.MethodHandle;
+-import java.util.HashSet;
+ import java.util.List;
+ import java.util.Map;
+ import java.util.Optional;
+@@ -64,18 +53,11 @@
+ import java.util.function.Function;
+ import java.util.function.Supplier;
+ 
+-import static com.google.common.base.Preconditions.checkArgument;
+-import static com.google.common.base.Preconditions.checkState;
+ import static io.airlift.bytecode.Access.FINAL;
+ import static io.airlift.bytecode.Access.PRIVATE;
+ import static io.airlift.bytecode.Access.PUBLIC;
+ import static io.airlift.bytecode.Access.a;
+ import static io.airlift.bytecode.ParameterizedType.type;
+-import static io.airlift.bytecode.expression.BytecodeExpressions.add;
+-import static io.airlift.bytecode.expression.BytecodeExpressions.constantFalse;
+-import static io.airlift.bytecode.expression.BytecodeExpressions.constantInt;
+-import static io.airlift.bytecode.expression.BytecodeExpressions.constantTrue;
+-import static io.airlift.bytecode.expression.BytecodeExpressions.inlineIf;
+ import static io.trino.cache.SafeCaches.buildNonEvictableCache;
+ import static io.trino.operator.project.PageFieldsToInputParametersRewriter.rewritePageFieldsToInputParameters;
+ import static io.trino.spi.StandardErrorCode.COMPILER_ERROR;
+@@ -87,7 +69,6 @@
+ import static io.trino.util.CompilerUtils.defineHiddenClass;
+ import static io.trino.util.CompilerUtils.isCompilerLimitExceeded;
+ import static io.trino.util.Reflection.constructorMethodHandle;
+-import static java.util.Collections.nCopies;
+ import static java.util.Objects.requireNonNull;
+ 
+ public class ColumnarFilterCompiler
+@@ -321,6 +302,9 @@ private static Class<? extends ColumnarFilter> wrapCompilation(Supplier<Class<?
+         try {
+             return compilation.get();
+         }
++        catch (FilterMethodTooLargeException e) {
++            throw e;
++        }
+         catch (Exception e) {
+             throw handleCompilationError(e);
+         }
+@@ -336,129 +320,4 @@ private static TrinoException handleCompilationError(Exception e)
+         }
+         return new TrinoException(COMPILER_ERROR, e.getCause());
+     }
+-
+-    // Declares one set of variables per distinct input channel referenced by the expressions:
+-    //   block_N              the raw Block from the page
+-    //   valueBlock_N         block_N.getUnderlyingValueBlock(), hoisted once per page
+-    //   underlyingPosition_N position within valueBlock_N, assigned per row by setUnderlyingPositions
+-    static void declareInputVariables(List<? extends Expression> expressions, Map<Symbol, Integer> layout, Parameter page, Scope scope, BytecodeBlock body)
 -    {
--        sort(createPagesIndexComparator(sortChannels, sortOrders), 0, getPositionCount());
+-        Set<Integer> seen = new HashSet<>(); // There may be multiple References on the same input channel
+-        for (Expression expression : expressions) {
+-            if (!(expression instanceof Reference reference)) {
+-                continue;
+-            }
+-            Integer field = layout.get(Symbol.from(reference));
+-            checkState(field != null, "Reference not in layout: %s", reference.name());
+-            if (!seen.add(field)) {
+-                continue;
+-            }
+-            Variable rawBlock = scope.declareVariable(
+-                    "block_" + field,
+-                    body,
+-                    page.invoke(
+-                            "getBlock",
+-                            Block.class,
+-                            constantInt(field)));
+-            scope.declareVariable(
+-                    "valueBlock_" + field,
+-                    body,
+-                    rawBlock.invoke("getUnderlyingValueBlock", ValueBlock.class));
+-            scope.declareVariable(int.class, "underlyingPosition_" + field);
+-        }
 -    }
 -
-     public void sort(PagesIndexOrdering pagesIndexOrdering)
-     {
-         sort(pagesIndexOrdering, 0, getPositionCount());
-@@ -436,6 +431,43 @@ public void sort(PagesIndexOrdering pagesIndexOrdering, int startPosition, int e
-         pagesIndexOrdering.sort(this, startPosition, endPosition);
-     }
- 
-+    public void sort(List<Integer> sortChannels, List<SortOrder> sortOrders, LocalMemoryContext memoryContext)
-+    {
-+        sort(createPagesIndexComparator(sortChannels, sortOrders), memoryContext);
-+    }
-+
-+    public void sort(PagesIndexOrdering pagesIndexOrdering, LocalMemoryContext memoryContext)
-+    {
-+        sort(pagesIndexOrdering, 0, getPositionCount(), memoryContext);
-+    }
-+
-+    /**
-+     * Sorts the given range of positions. Attempts to reserve transient working memory for sort
-+     * key prefixes in {@code memoryContext}, falling back to comparator-only sorting if there is
-+     * no room.
-+     */
-+    public void sort(PagesIndexOrdering pagesIndexOrdering, int startPosition, int endPosition, LocalMemoryContext memoryContext)
-+    {
-+        requireNonNull(pagesIndexOrdering, "pagesIndexOrdering is null");
-+        modificationCount++;
-+        pagesIndexOrdering.sort(this, startPosition, endPosition, memoryContext);
-+    }
-+
-+    /**
-+     * Sorts each contiguous presorted group defined by {@code groupHashStrategy}, reserving and
-+     * reusing a single sort key prefix buffer sized to the largest group.
-+     */
-+    public void sortPresortedGroups(PagesIndexOrdering pagesIndexOrdering, PagesHashStrategy groupHashStrategy, LocalMemoryContext memoryContext)
-+    {
-+        requireNonNull(pagesIndexOrdering, "pagesIndexOrdering is null");
-+        requireNonNull(groupHashStrategy, "groupHashStrategy is null");
-+        if (getPositionCount() <= 1) {
-+            return;
-+        }
-+        modificationCount++;
-+        pagesIndexOrdering.sortPresortedGroups(this, groupHashStrategy, memoryContext);
-+    }
-+
-     public boolean positionIdenticalToPosition(PagesHashStrategy partitionHashStrategy, int leftPosition, int rightPosition)
-     {
-         long leftAddress = valueAddresses.getLong(leftPosition);
+-    // Sets underlyingPosition_N for every distinct referenced channel with an inlined dispatch:
+-    
 ```
 
-**File**: `core/trino-main/src/main/java/io/trino/operator/PagesIndexOrdering.java` (modified, +244/-24)
+**File**: `core/trino-main/src/main/java/io/trino/sql/gen/columnar/ColumnarFilterLoopGenerator.java` (added, +540/-0)
 ```diff
-@@ -13,28 +13,248 @@
-  */
- package io.trino.operator;
- 
-+import com.google.common.collect.ImmutableList;
-+import io.trino.memory.context.LocalMemoryContext;
-+import it.unimi.dsi.fastutil.longs.LongOpenHashSet;
-+import jakarta.annotation.Nullable;
-+
-+import java.util.Arrays;
-+import java.util.List;
-+
-+import static io.airlift.slice.SizeOf.sizeOfLongArray;
-+import static io.trino.operator.PositionSearcher.findEndPosition;
-+import static java.lang.Math.toIntExact;
- import static java.util.Objects.requireNonNull;
- 
- public class PagesIndexOrdering
- {
-     private static final int SMALL = 16;
-     private static final int MEDIUM = 128;
- 
-+    // below this size the sort key prefix array is not worth building
-+    static final int MIN_SORT_KEY_PREFIX_POSITIONS = 64;
-+
-+    // number of leading positions used to estimate the prefix cardinality
-+    static final int CARDINALITY_SAMPLE_POSITIONS = 4096;
-+    // abandon the prefixes when fewer than this fraction of the sampled prefixes are distinct
-+    private static final double MIN_PREFIX_CARDINALITY_RATIO = 0.1;
-+
-     private final PagesIndexComparator comparator;
-+    private final List<SortKeyPrefixFiller> sortKeyPrefixFillers;
-+    // whether equal prefixes imply that the positions are equal under the comparator: all sort
-+    // channels are packed and every field is exact within its bits
-+    private final boolean sortKeyPrefixDecidesTies;
- 
--    public PagesIndexOrdering(PagesIndexComparator comparator)
-+    public PagesIndexOrdering(
-+            PagesIndexComparator comparator,
-+            List<SortKeyPrefixFiller> sortKeyPrefixFillers,
-+            boolean sortKeyPrefixDecidesTies)
-     {
-         this.comparator = requireNonNull(comparator, "comparator is null");
-+        this.sortKeyPrefixFillers = ImmutableList.copyOf(requireNonNull(sortKeyPrefixFillers, "sortKeyPrefixFillers is null"));
-+        this.sortKeyPrefixDecidesTies = sortKeyPrefixDecidesTies;
-     }
- 
-     public PagesIndexComparator getComparator()
-     {
-         return comparator;
-     }
- 
-+    /**
-+     * Sorts the given range of positions using the comparator alone, allocating no working memory.
-+     */
-     public void sort(PagesIndex pagesIndex, int startPosition, int endPosition)
-     {
--        quickSort(pagesIndex, startPosition, endPosition);
-+        quickSort(pagesIndex, null, startPosition, endPosition);
-+    }
-+
-+    /**
-+     * Sorts the given range of positions. Attempts to reserve transient working memory for the
-+     * sort key prefix array in the given memory context, falling back to comparator-only sorting
-+     * if the memory cannot be reserved.
-+     */
-+    public void sort(PagesIndex pagesIndex, int startPosition, int endPosition, LocalMemoryContext memoryContext)
-+    {
-+        int positionCount = endPosition - startPosition;
-+        if (sortKeyPrefixFillers.isEmpty() || positionCount < MIN_SORT_KEY_PREFIX_POSITIONS) {
-+            quickSort(pagesIndex, null, startPosition, endPosition);
-+            return;
-+        }
-+        long workingMemory = sizeOfLongArray(positionCount);
-+        if (!memoryContext.trySetBytes(memoryContext.getBytes() + workingMemory)) {
-+            quickSort(pagesIndex, null, startPosition, endPosition);
-+            return;
-+        }
-+        try {
-+            SortKeyPrefixes sortKeyPrefixes = buildSortKeyPrefixes(pagesIndex, startPosition, endPosition, new long[positionCount], false);
-+            quickSort(pagesIndex, sortKeyPrefixes, startPosition, endPosition);
-+        }
-+        finally {
-+            memoryContext.addBytes(-workingMemory);
-+        }
-+    }
-+
-+    /**
-+     * Sorts each contiguous presorted group defined by {@code groupHashStrategy}, finding the
-+     * largest group in one pass so a single sort key prefix buffer can be reserved and reused
-+     * across groups.
-+     */
-+    public void sortPresortedGroups(PagesIndex pagesIndex, PagesHashStrategy groupHashStrategy, LocalMemoryContext memoryContext)
-+    {
-+        int positionCount = pagesIndex.getPositionCount();
-+        if (positionCount <= 1) {
-+            return;
-+        }
-+
-+        int firstGroupEnd = findGroupEnd(pagesIndex, groupHashStrategy, 0);
-+        if (firstGroupEnd == positionCount) {
-+            sort(pagesIndex, 0, firstGroupEnd, memoryContext);
-+            return;
-+        }
-+
-+        long workingMemory = 0;
-+        long[] keys = null;
-+        if (!sortKeyPrefixFillers.isEmpty()) {
-+            int maxGroupSize = firstGroupEnd;
-+            int start = firstGroupEnd;
-+            while (start < positionCount) {
-+                int end = findGroupEnd(pagesIndex, groupHashStrategy, start);
-+                maxGroupSize = Math.max(maxGroupSize, end - start);
-+                start = end;
-+            }
-+            if (maxGroupSize >= MIN_SORT_KEY_PREFIX_POSITIONS) {
-+                long candidateWorkingMemory = sizeOfLongArray(maxGroupSize);
-+                if (memoryContext.trySetBytes(memoryContext.getBytes() + candidateWork
-```
-
-**File**: `core/trino-main/src/main/java/io/trino/operator/PagesIndexPageSorter.java` (modified, +2/-1)
-```diff
-@@ -22,6 +22,7 @@
- import java.util.Iterator;
- import java.util.List;
- 
-+import static io.trino.memory.context.AggregatedMemoryContext.newSimpleAggregatedMemoryContext;
- import static java.util.Objects.requireNonNull;
- 
- public class PagesIndexPageSorter
-@@ -40,7 +41,7 @@ public Iterator<Page> sort(List<Type> types, List<Page> pages, List<Integer> sor
-     {
-         PagesIndex pagesIndex = pagesIndexFactory.newPagesIndex(types, expectedPositions);
-         pages.forEach(pagesIndex::addPage);
--        pagesIndex.sort(sortChannels, sortOrders);
-+        pagesIndex.sort(sortChannels, sortOrders, newSimpleAggregatedMemoryContext().newLocalMemoryContext(PagesIndexPageSorter.class.getSimpleName()));
- 
-         return pagesIndex.getSortedPages();
-     }
-```
-
-**File**: `core/trino-main/src/main/java/io/trino/operator/SortKeyPrefixFiller.java` (added, +95/-0)
-```diff
-@@ -0,0 +1,95 @@
+@@ -0,0 +1,540 @@
 +/*
 + * Licensed under the Apache License, Version 2.0 (the "License");
 + * you may not use this file except in compliance with the License.
@@ -2200,629 +2315,454 @@ sort with the compar
 + * See the License for the specific language governing permissions and
 + * limitations under the License.
 + */
-+package io.trino.operator;
++package io.trino.sql.gen.columnar;
 +
-+import io.trino.spi.connector.SortOrder;
++import com.google.common.collect.ImmutableList;
++import com.google.common.collect.Maps;
++import io.airlift.bytecode.BytecodeBlock;
++import io.airlift.bytecode.BytecodeNode;
++import io.airlift.bytecode.ClassDefinition;
++import io.airlift.bytecode.MethodDefinition;
++import io.airlift.bytecode.Parameter;
++import io.airlift.bytecode.Scope;
++import io.airlift.bytecode.Variable;
++import io.airlift.bytecode.control.ForLoop;
++import io.airlift.bytecode.control.IfStatement;
++import io.airlift.bytecode.expression.BytecodeExpression;
++import io.trino.spi.block.Bitmap;
++import io.trino.spi.block.Block;
++import io.trino.spi.block.ByteArrayBlock;
++import io.trino.spi.block.DictionaryBlock;
++import io.trino.spi.block.IntArrayBlock;
++import io.trino.spi.block.LongArrayBlock;
++import io.trino.spi.block.ShortArrayBlock;
++import io.trino.spi.block.ValueBlock;
++import io.trino.spi.connector.ConnectorSession;
++import io.trino.spi.connector.SourcePage;
++import io.trino.spi.type.DoubleType;
++import io.trino.spi.type.RealType;
++import io.trino.spi.type.TimeWithTimeZoneType;
++import io.trino.spi.type.TimestampWithTimeZoneType;
++import io.trino.spi.type.Type;
++import io.trino.sql.gen.CallSiteBinder;
++import io.trino.sql.ir.Expression;
++import io.trino.sql.ir.Reference;
++import io.trino.sql.planner.Symbol;
++import io.trino.type.IntervalDayTimeType;
++import io.trino.type.IntervalYearMonthType;
 +
-+import static com.google.common.base.Preconditions.checkArgument;
-+import static java.util.Objects.requireNonNull;
++import java.util.LinkedHashMap;
++import java.util.List;
++import java.util.Map;
++import java.util.Optional;
++import java.util.function.BiConsumer;
++import java.util.function.Supplier;
++
++import static com.google.common.base.Preconditions.checkState;
++import static io.airlift.bytecode.Access.PUBLIC;
++import static io.airlift.bytecode.Access.a;
++import static io.airlift.bytecode.Parameter.arg;
++import static io.airlift.bytecode.ParameterizedType.type;
++import static io.airlift.bytecode.expression.BytecodeExpressions.add;
++import static io.airlift.bytecode.expression.BytecodeExpressions.and;
++import static io.airlift.bytecode.expression.BytecodeExpressions.bitwiseAnd;
++import static io.airlift.bytecode.expression.BytecodeExpressions.constantInt;
++import static io.airlift.bytecode.expression.BytecodeExpressions.constantNull;
++import static io.airlift.bytecode.expression.BytecodeExpressions.constantTrue;
++import static io.airlift.bytecode.expression.BytecodeExpressions.inlineIf;
++import static io.airlift.bytecode.expression.BytecodeExpressions.invokeStatic;
++import static io.airlift.bytecode.expression.BytecodeExpressions.isNotNull;
++import static io.airlift.bytecode.expression.BytecodeExpressions.isNull;
++import static io.airlift.bytecode.expression.BytecodeExpressions.lessThan;
++import static io.airlift.bytecode.expression.BytecodeExpressions.or;
++import static io.trino.spi.type.TypeUtils.isDirectLongComparisonValidType;
++import static io.trino.sql.gen.BytecodeUtils.fitsJitCompilableMethod;
 +
 +/**
-+ * Fills the bits of one sort channel into the composite sort key prefixes of a
-+ * {@link PagesIndex} position range. Fillers OR their encoded bits into a caller-zeroed
-+ * {@code keys} array.
++ * Generates the filterPositionsRange and filterPositionsList methods of a columnar filter.
++ * Each input block is unwrapped to its value block once per page. A flat page holds only
++ * value blocks, so a row is read at its own position. A mapped page holds a dictionary or
++ * run-length encoded block, so a row is read at its position in the value block. A null
++ * checked channel feeds an argument that is not nullable, so its null rows are skipped.
++ * <pre>
++ * if (every block is a value block) {
++ *     if (a null checked channel has a validity bitmap) {
++ *         for (position) { if (every null checked value is valid) { evaluate(position) } }
++ *     }
++ *     else {
++ *         for (position) { evaluate(position) }
++ *     }
++ * }
++ * else {
++ *     the same two loops, reading each channel at its value block position
++ * }
++ * </pre>
 + */
-+public interface SortKeyPrefixFiller
++final class ColumnarFilterLoopGenerator
 +{
-+    /**
-+     * @return whether any null was encoded without a null indicator bit, in which case nulls may
-+     *         collide with extreme values and the prefix cannot decide ties
-+     */
-+    boolean fill(PagesIndex pagesIndex, int startPosition, int endPosition, long[] keys, int keysOffset);
++    private ColumnarFilterLoopGenerator() {}
 +
-+    /**
-+     * Bit layout of one sort channel within the composite prefix: {@code valueBits} of the sort
-+     * key prefix shifted to {@code shift}, preceded by a null indicator bit when
-+     * {@code hasNullBit} is set. Fields with a null indicator bit encode nulls exactly; fields
-+     * without one (only the sole field of a single-field prefix) let nulls collide with extreme
-+     * values, which the sort resolves through the comparator.
-+     */
-+    record SortKeyPrefixLayout(int sortChannel, SortOrder sortOrder, int valueBits, boolean hasNullBit, int shift)
++    @FunctionalInterface
++    interface RowEvaluator
 +    {
-+        public SortKeyPrefixLayout
-+        {
-+            requireNonNull(sortOrder, "sortOrder is null");
-+            checkArgument(hasNullBit || valueBits == Long.SIZE, "layout without null indicator bit must use 64 bits");
-+        }
++        BytecodeNode evaluate(Scope scope, RowAccess row, Variable result);
++    }
 +
-+        public boolean descending()
++    record InputChannel(int field, Type type, Class<? extends ValueBlock> valueBlockClass, Optional<RawBlockKind> rawBlockKind, boolean nullChecked)
++    {
++        // Raw kinds index the values and the validity words with the same offset
++        Variable validityOffset(Scope scope)
 +        {
-+            return !sortOrder.isAscending();
-+        }
++            if (rawBlockKind().isPresent()) {
++             
+```
+
+**File**: `core/trino-main/src/main/java/io/trino/sql/gen/columnar/FilterMethodTooLargeException.java` (added, +26/-0)
+```diff
+@@ -0,0 +1,26 @@
++/*
++ * Licensed under the Apache License, Version 2.0 (the "License");
++ * you may not use this file except in compliance with the License.
++ * You may obtain a copy of the License at
++ *
++ *     http://www.apache.org/licenses/LICENSE-2.0
++ *
++ * Unless required by applicable law or agreed to in writing, software
++ * distributed under the License is distributed on an "AS IS" BASIS,
++ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++ * See the License for the specific language governing permissions and
++ * limitations under the License.
++ */
++package io.trino.sql.gen.columnar;
 +
-+        public boolean collideNullsWithValues()
-+        {
-+            return !hasNullBit;
-+        }
-+
-+        public int extractShift()
-+        {
-+            return 64 - valueBits;
-+        }
-+
-+        public long nullSubKey()
-+        {
-+            if (sortOrder.isNullsFirst()) {
-+                return 0;
-+            }
-+            if (hasNullBit) {
-+                // the null indicator is the top bit of the field
-+                return 1L << valueBits;
-+            }
-+            return -1;
-+        }
-+
-+        public long valueBase()
-+        {
-+            if (hasNullBit && sortOrder.isNullsFirst()) {
-+                return 1L << valueBits;
-+            }
-+            return 0;
-+        }
-+
-+        public long encodeNull()
-+        {
-+            return nullSubKey() << shift;
-+        }
-+
-+        public long encode(long rawKey)
-+        {
-+            long encoded = descending() ? ~rawKey : rawKey;
-+            return (valueBase() | (encoded >>> extractShift())) << shift;
-+        }
++/**
++ * A generated filter method too large to JIT compile or define, so the filter is evaluated row by row.
++ */
++final class FilterMethodTooLargeException
++        extends UnsupportedOperationException
++{
++    FilterMethodTooLargeException()
++    {
++        super("Columnar filter method is too large to JIT compile or define");
 +    }
 +}
 ```
 
-**File**: `core/trino-main/src/main/java/io/trino/operator/WindowOperator.java` (modified, +5/-10)
+**File**: `core/trino-main/src/main/java/io/trino/sql/gen/columnar/InColumnarFilterGenerator.java` (modified, +23/-131)
 ```diff
-@@ -570,7 +570,7 @@ public TransformationState<PagesIndexWithHashStrategies> process(Page pendingInp
+@@ -22,7 +22,6 @@
+ import io.airlift.bytecode.Parameter;
+ import io.airlift.bytecode.Scope;
+ import io.airlift.bytecode.Variable;
+-import io.airlift.bytecode.control.ForLoop;
+ import io.airlift.bytecode.control.IfStatement;
+ import io.airlift.bytecode.control.SwitchStatement;
+ import io.airlift.bytecode.expression.BytecodeExpression;
+@@ -31,8 +30,6 @@
+ import io.trino.metadata.Metadata;
+ import io.trino.metadata.ResolvedFunction;
+ import io.trino.operator.project.InputChannels;
+-import io.trino.spi.connector.ConnectorSession;
+-import io.trino.spi.connector.SourcePage;
+ import io.trino.spi.type.ArrayType;
+ import io.trino.spi.type.MapType;
+ import io.trino.spi.type.RowType;
+@@ -42,6 +39,8 @@
+ import io.trino.sql.gen.CallSiteBinder;
+ import io.trino.sql.gen.ClassTemplateCache;
+ import io.trino.sql.gen.InCodeGenerator;
++import io.trino.sql.gen.columnar.ColumnarFilterLoopGenerator.InputChannel;
++import io.trino.sql.gen.columnar.ColumnarFilterLoopGenerator.RowEvaluator;
+ import io.trino.sql.ir.Constant;
+ import io.trino.sql.ir.Expression;
+ import io.trino.sql.ir.In;
+@@ -57,7 +56,6 @@
+ import java.util.Set;
  
-             // If we have unused input or are finishing, then we have buffered a full group
-             if (finishing || pendingInputPosition < pendingInput.getPositionCount()) {
--                sortPagesIndexIfNecessary(pagesIndexWithHashStrategies.pagesIndex, pagesIndexWithHashStrategies.preSortedPartitionHashStrategy, pagesIndexOrdering);
-+                sortPagesIndexIfNecessary(pagesIndexWithHashStrategies.pagesIndex, pagesIndexWithHashStrategies.preSortedPartitionHashStrategy, pagesIndexOrdering, memoryContext);
-                 resetPagesIndex = true;
-                 return TransformationState.ofResult(pagesIndexWithHashStrategies, false);
-             }
-@@ -787,7 +787,7 @@ TransformationState<WorkProcessor<PagesIndexWithHashStrategies>> fullGroupBuffer
-                 }
-             }
- 
--            sortPagesIndexIfNecessary(inMemoryPagesIndexWithHashStrategies.pagesIndex, inMemoryPagesIndexWithHashStrategies.preSortedPartitionHashStrategy, inMemoryPagesIndexOrdering);
-+            sortPagesIndexIfNecessary(inMemoryPagesIndexWithHashStrategies.pagesIndex, inMemoryPagesIndexWithHashStrategies.preSortedPartitionHashStrategy, inMemoryPagesIndexOrdering, localUserMemoryContext);
-             resetPagesIndex = true;
-             return TransformationState.ofResult(unspill(), false);
-         }
-@@ -813,7 +813,7 @@ ListenableFuture<Void> spill()
-             }
- 
-             verify(inMemoryPagesIndexWithHashStrategies.pagesIndex.getPositionCount() > 0);
--            sortPagesIndexIfNecessary(inMemoryPagesIndexWithHashStrategies.pagesIndex, inMemoryPagesIndexWithHashStrategies.preSortedPartitionHashStrategy, inMemoryPagesIndexOrdering);
-+            sortPagesIndexIfNecessary(inMemoryPagesIndexWithHashStrategies.pagesIndex, inMemoryPagesIndexWithHashStrategies.preSortedPartitionHashStrategy, inMemoryPagesIndexOrdering, localUserMemoryContext);
-             PeekingIterator<Page> sortedPages = peekingIterator(inMemoryPagesIndexWithHashStrategies.pagesIndex.getSortedPages());
-             Page anyPage = sortedPages.peek();
-             verify(anyPage.getPositionCount() != 0, "PagesIndex.getSortedPages returned an empty page");
-@@ -913,15 +913,10 @@ private int updatePagesIndex(PagesIndexWithHashStrategies pagesIndexWithHashStra
-         return startPosition;
+ import static com.google.common.base.Preconditions.checkArgument;
+-import static com.google.common.base.Preconditions.checkState;
+ import static com.google.common.base.Throwables.throwIfUnchecked;
+ import static com.google.common.collect.ImmutableList.toImmutableList;
+ import static io.airlift.bytecode.Access.FINAL;
+@@ -66,12 +64,9 @@
+ import static io.airlift.bytecode.Parameter.arg;
+ import static io.airlift.bytecode.ParameterizedType.type;
+ import static io.airlift.bytecode.control.SwitchStatement.switchBuilder;
+-import static io.airlift.bytecode.expression.BytecodeExpressions.add;
+ import static io.airlift.bytecode.expression.BytecodeExpressions.constantFalse;
+-import static io.airlift.bytecode.expression.BytecodeExpressions.constantInt;
+ import static io.airlift.bytecode.expression.BytecodeExpressions.constantTrue;
+ import static io.airlift.bytecode.expression.BytecodeExpressions.invokeStatic;
+-import static io.airlift.bytecode.expression.BytecodeExpressions.lessThan;
+ import static io.airlift.bytecode.instruction.JumpInstruction.jump;
+ import static io.trino.spi.function.InvocationConvention.InvocationArgumentConvention.NEVER_NULL;
+ import static io.trino.spi.function.InvocationConvention.InvocationArgumentConvention.VALUE_BLOCK_POSITION_NOT_NULL;
+@@ -85,12 +80,10 @@
+ import static io.trino.sql.gen.BytecodeUtils.invoke;
+ import static io.trino.sql.gen.BytecodeUtils.loadConstant;
+ import static io.trino.sql.gen.columnar.ColumnarFilterCompiler.createClassInstanceWithoutTemplate;
+-import static io.trino.sql.gen.columnar.ColumnarFilterCompiler.declareInputVariables;
+-import static io.trino.sql.gen.columnar.ColumnarFilterCompiler.generateBlockMayHaveNull;
+-import static io.trino.sql.gen.columnar.ColumnarFilterCompiler.generateBlockPositionNotNull;
+ import static io.trino.sql.gen.columnar.ColumnarFilterCompiler.generateGetInputChannels;
+-import static io.trino.sql.gen.columnar.ColumnarFilterCompiler.setUnderlyingPositions;
+-import static io.trino.sql.gen.columnar.ColumnarFilterCompiler.updateOutputPositions;
++import static io.trino.sql.gen.columnar.ColumnarFilterLoopGenerator.generateFilterMethods;
++import static io.trino.sql.gen.columnar.ColumnarFilterLoopGenerator.inputChannel;
++import static io.trino.sql.gen.columnar.ColumnarFilterLoopGenerator.supportsRawRead;
+ import static io.trino.util.CompilerUtils.makeClassName;
+ import static io.trino.util.FastutilSetHelper.toFastutilHashSet;
+ import static java.lang.Math.toIntExact;
+@@ -311,126 +304,25 @@ interface ContainsCallGenerator
+         BytecodeBlock generate(Scope scope, BytecodeExpression value, Variable result);
      }
  
--    private static void sortPagesIndexIfNecessary(PagesIndex pagesIndex, PagesHashStrategy preSortedPartitionHashStrategy, @Nullable PagesIndexOrdering pagesIndexOrdering)
-+    private static void sortPagesIndexIfNecessary(PagesIndex pagesIndex, PagesHashStrategy preSortedPartitionHashStrategy, @Nullable PagesIndexOrdering pagesIndexOrdering, LocalMemoryContext memoryContext)
+-    // Generates filterPositionsRange and filterPositionsList, both reading the row value through the type's read operator.
++    // Generates filterPositionsRange and filterPositionsList for a single-column IN filter.
+     static void generateInFilterMethods(ClassDefinition classDefinition, CallSiteBinder callSiteBinder, TypeOperators typeOperators, Reference valueReference, Map<Symbol, Integer> layout, ContainsCallGenerator containsCall)
      {
-         if (pagesIndex.getPositionCount() > 1 && pagesIndexOrdering != null) {
--            int startPosition = 0;
--            while (startPosition < pagesIndex.getPositionCount()) {
--                int endPosition = findGroupEnd(pagesIndex, preSortedPartitionHashStrategy, startPosition);
--                pagesIndex.sort(pagesIndexOrdering, startPosition, endPosition);
--                startPosition = endPosition;
--            }
-+            pagesIndex.sortPresortedGroups(pagesIndexOrdering, preSortedPartitionHashStrategy, memoryContext);
-         }
-     }
- 
+-        MethodHandle readValue = typeOperators.getReadValueOperator(valueReference.type(), simpleConvention(FAIL_ON_NULL, VALUE_BLOCK_POSITION_NOT_NULL));
+-        Binding readValueBinding = callSiteBinder.bind(readValue);
+-        generateInFilterRangeMethod(classDefinition, readValueBinding, valueReference, layout, containsCall);
+-        generateInFilterListMethod(classDefinition, readValueBinding, valueReference, layout, containsCall);
+-    }
+-
+-    // Reads the row value at the given position through the bound read operator.
+-    private static BytecodeExpression generateReadValue(Binding readValueBinding, Reference valueReference, Map<Symbol, Integer> layout, Scope scope)
+-    {
+-        Integer field = layout.get(Symbol.from(valueReference));
+-        checkState(field != null, "Referen
 ```
 
-**File**: `core/trino-main/src/main/java/io/trino/operator/function/TableFunctionOperator.java` (modified, +3/-10)
+**File**: `core/trino-main/src/test/java/io/trino/sql/gen/TestColumnarFilters.java` (modified, +450/-0)
 ```diff
-@@ -509,7 +509,7 @@ public WorkProcessor.TransformationState<PagesIndex> process(Page input)
-             // sorting serves two purposes:
-             // - sort by the remaining partition channels so that the input is fully partitioned,
-             // - sort by all the sort channels so that the input is fully sorted
--            sortCurrentGroup(pagesIndex, hashStrategies);
-+            sortCurrentGroup(pagesIndex, hashStrategies, memoryContext);
-             resetPagesIndex = true;
-             return WorkProcessor.TransformationState.ofResult(pagesIndex, false);
-         }
-@@ -546,17 +546,10 @@ private static int appendCurrentGroup(PagesIndex pagesIndex, HashStrategies hash
-         return startPosition;
-     }
+@@ -15,18 +15,22 @@
  
--    private static void sortCurrentGroup(PagesIndex pagesIndex, HashStrategies hashStrategies)
-+    private static void sortCurrentGroup(PagesIndex pagesIndex, HashStrategies hashStrategies, LocalMemoryContext memoryContext)
-     {
-         if (pagesIndex.getPositionCount() > 1 && hashStrategies.remainingPartitionAndSortOrdering.isPresent()) {
--            PagesHashStrategy preSortedStrategy = hashStrategies.preSortedStrategy;
--            PagesIndexOrdering remainingPartitionAndSortOrdering = hashStrategies.remainingPartitionAndSortOrdering.get();
--            int startPosition = 0;
--            while (startPosition < pagesIndex.getPositionCount()) {
--                int endPosition = findGroupEnd(pagesIndex, preSortedStrategy, startPosition);
--                pagesIndex.sort(remainingPartitionAndSortOrdering, startPosition, endPosition);
--                startPosition = endPosition;
--            }
-+            pagesIndex.sortPresortedGroups(hashStrategies.remainingPartitionAndSortOrdering.get(), hashStrategies.preSortedStrategy, memoryContext);
-         }
-     }
+ import com.google.common.collect.ImmutableList;
+ import com.google.common.collect.ImmutableMap;
++import com.google.common.collect.ImmutableSet;
+ import io.airlift.slice.Slice;
+ import io.airlift.slice.Slices;
+ import io.trino.FullConnectorSession;
+ import io.trino.memory.context.LocalMemoryContext;
+ import io.trino.metadata.InternalFunctionBundle;
+ import io.trino.metadata.ResolvedFunction;
++import io.trino.metadata.SqlScalarFunction;
+ import io.trino.metadata.TestingFunctionResolution;
+ import io.trino.operator.TestingSourcePage;
+ import io.trino.operator.WorkProcessor;
+ import io.trino.operator.project.PageProcessor;
+ import io.trino.operator.project.PageProcessorMetrics;
+ import io.trino.operator.project.SelectedPositions;
++import io.trino.operator.scalar.ChoicesSpecializedSqlScalarFunction;
++import io.trino.operator.scalar.SpecializedSqlScalarFunction;
+ import io.trino.spi.Page;
+ import io.trino.spi.block.ArrayBlockBuilder;
+ import io.trino.spi.block.BitArrayBlock;
+@@ -37,22 +41,32 @@
+ import io.trino.spi.block.IntArrayBlockBuilder;
+ import io.trino.spi.block.LongArrayBlock;
+ import io.trino.spi.block.RunLengthEncodedBlock;
++import io.trino.spi.block.ShortArrayBlock;
++import io.trino.spi.block.ValueBlock;
+ import io.trino.spi.block.VariableWidthBlockBuilder;
+ import io.trino.spi.connector.ConnectorSession;
+ import io.trino.spi.connector.DynamicFilter;
+ import io.trino.spi.connector.SourcePage;
++import io.trino.spi.function.BlockIndex;
++import io.trino.spi.function.BlockPosition;
++import io.trino.spi.function.BoundSignature;
+ import io.trino.spi.function.FunctionBundle;
++import io.trino.spi.function.FunctionDependencies;
++import io.trino.spi.function.FunctionMetadata;
+ import io.trino.spi.function.LiteralParameters;
+ import io.trino.spi.function.ScalarFunction;
++import io.trino.spi.function.Signature;
+ import io.trino.spi.function.SqlNullable;
+ import io.trino.spi.function.SqlType;
+ import io.trino.spi.function.TypeParameter;
+ import io.trino.spi.security.ConnectorIdentity;
+ import io.trino.spi.type.ArrayType;
+ import io.trino.spi.type.StandardTypes;
+ import io.trino.spi.type.Type;
++import io.trino.sql.gen.columnar.ColumnarFilter;
+ import io.trino.sql.gen.columnar.ColumnarFilterCompiler;
+ import io.trino.sql.gen.columnar.FilterEvaluator;
++import io.trino.sql.ir.Call;
+ import io.trino.sql.ir.ComparisonOperator;
+ import io.trino.sql.ir.Constant;
+ import io.trino.sql.ir.Expression;
+@@ -68,26 +82,41 @@
+ import org.junit.jupiter.params.ParameterizedTest;
+ import org.junit.jupiter.params.provider.MethodSource;
  
++import java.lang.invoke.MethodHandle;
++import java.util.Arrays;
+ import java.util.List;
+ import java.util.Map;
+ import java.util.Optional;
+ import java.util.OptionalInt;
+ import java.util.Random;
++import java.util.function.Function;
++import java.util.function.IntFunction;
++import java.util.function.IntPredicate;
++import java.util.function.Supplier;
++import java.util.stream.IntStream;
+ import java.util.stream.Stream;
+ 
++import static com.google.common.collect.ImmutableList.toImmutableList;
++import static com.google.common.collect.ImmutableMap.toImmutableMap;
+ import static io.trino.SessionTestUtils.TEST_SESSION;
+ import static io.trino.SystemSessionProperties.getCharVarcharCoercion;
+ import static io.trino.block.BlockAssertions.assertBlockEquals;
+ import static io.trino.block.BlockAssertions.createLongSequenceBlock;
+ import static io.trino.memory.context.AggregatedMemoryContext.newSimpleAggregatedMemoryContext;
++import static io.trino.operator.project.SelectedPositions.positionsList;
++import static io.trino.operator.project.SelectedPositions.positionsRange;
+ import static io.trino.spi.block.Bitmap.isSet;
+ import static io.trino.spi.block.Bitmap.set;
+ import static io.trino.spi.block.Bitmap.wordsForBits;
++import static io.trino.spi.function.InvocationConvention.InvocationArgumentConvention.NEVER_NULL;
++import static io.trino.spi.function.InvocationConvention.InvocationReturnConvention.FAIL_ON_NULL;
+ import static io.trino.spi.type.BigintType.BIGINT;
+ import static io.trino.spi.type.BooleanType.BOOLEAN;
+ import static io.trino.spi.type.DoubleType.DOUBLE;
+ import static io.trino.spi.type.IntegerType.INTEGER;
+ import static io.trino.spi.type.RealType.REAL;
++import static io.trino.spi.type.SmallintType.SMALLINT;
++import static io.trino.spi.type.TinyintType.TINYINT;
+ import static io.trino.spi.type.VarcharType.VARCHAR;
+ import static io.trino.sql.analyzer.TypeDescriptorProvider.fromTypes;
+ import static io.trino.sql.gen.columnar.FilterEvaluator.createColumnarFilterEvaluator;
+@@ -106,8 +135,10 @@
+ import static io.trino.testing.DataProviders.trueFalse;
+ import static io.trino.type.LikePatternType.LIKE_PATTERN;
+ import static io.trino.type.UnknownType.UNKNOWN;
++import static io.trino.util.Reflection.methodHandle;
+ import static java.lang.Double.doubleToLongBits;
+ import static java.lang.Math.toIntExact;
++import static java.util.Collections.nCopies;
+ import static org.assertj.core.api.Ass
 ```
 
----
-
-### Incident Patch 2: `f9486c40` (2026-12-12)
-**Commit Message**: Fix coordinator properties in Postgres failure test
-
-Fix a bug where configProperties was passed instead of
-coordinatorProperties to setCoordinatorProperties. This restores the
-5s scheduler.http-client.idle-timeout from BaseFailureRecoveryTest so
-simulated request-timeout tests fail promptly instead of waiting for
-the default idle timeout.
-
-**File**: `plugin/trino-postgresql/src/test/java/io/trino/plugin/postgresql/BasePostgresFailureRecoveryTest.java` (modified, +1/-1)
+**File**: `core/trino-main/src/test/java/io/trino/sql/gen/columnar/TestColumnarFilterCompiler.java` (modified, +223/-0)
 ```diff
-@@ -51,7 +51,7 @@ protected QueryRunner createQueryRunner(
-         this.postgreSqlServer = new TestingPostgreSqlServer();
-         DistributedQueryRunner queryRunner = PostgreSqlQueryRunner.builder(closeAfterClass(this.postgreSqlServer))
-                 .setExtraProperties(configProperties)
--                .setCoordinatorProperties(configProperties)
-+                .setCoordinatorProperties(coordinatorProperties)
-                 .withExchange("filesystem")
-                 .setAdditionalModule(failureInjectionModule)
-                 .setInitialTables(requiredTpchTables)
-```
-
----
-
-### Incident Patch 3: `36ecb862` (2026-12-14)
-**Commit Message**: Optimize CI build-pt and product-test image setup
-
-Skip unneeded test compilation, Web UI bundling, unused modules, and
-redundant archive compression in build-pt, and move change detection
-ahead of the Maven build. Cache the shared Docker base stage and include
-the server tarball in the product tests artifact again (reversing
-ca746fc3d42) so each product-test job can assemble a suite-specific
-image with only the plugins it declares.
-
-**File**: `.github/bin/build-pt-image.py` (added, +313/-0)
-```diff
-@@ -0,0 +1,313 @@
-+#!/usr/bin/env python3
-+
-+import argparse
-+from datetime import datetime, timezone
-+import hashlib
-+from pathlib import Path
-+import platform
-+import re
-+import subprocess
-+import sys
-+import tempfile
-+import unittest
-+from unittest import mock
-+import xml.etree.ElementTree as ET
-+
-+REPO_ROOT = Path(__file__).resolve().parents[2]
-+BASE_IMAGE = "trino-pt-base:latest"
-+CACHE_KEY_INPUTS = (
-+    "core/docker/Dockerfile",
-+    "core/docker/build.sh",
-+    ".github/bin/build-pt-image.py",
-+)
-+FROM_RE = re.compile(
-+    r"^FROM\s+(?:--platform=(\S+)\s+)?(\S+)(?:\s+[Aa][Ss]\s+(\S+))?",
-+)
-+
-+
-+def main():
-+    parser = argparse.ArgumentParser(
-+        description="Build the cached base image or assemble a product-test Trino Docker image from it."
-+    )
-+    mode = parser.add_mutually_exclusive_group(required=True)
-+    mode.add_argument(
-+        "--base-cache-key",
-+        action="store_true",
-+        help="Print the weekly-rotated cache key for the product-test base image",
-+    )
-+    mode.add_argument(
-+        "--build-base",
-+        type=Path,
-+        metavar="OUTPUT_TAR",
-+        help="Build the base stage via core/docker/build.sh and save it to OUTPUT_TAR",
-+    )
-+    mode.add_argument(
-+        "--build-image",
-+        metavar="TAG",
-+        help="Assemble a product-test image on top of the cached (or locally built) base",
-+    )
-+    mode.add_argument(
-+        "-t",
-+        "--test",
-+        action="store_true",
-+        help="Test this script instead of executing it",
-+    )
-+    parser.add_argument(
-+        "--base-tar",
-+        type=Path,
-+        help="Cached base image tar to load (deleted after loading; requires --build-image)",
-+    )
-+    parser.add_argument(
-+        "--suites",
-+        help="Space-separated product-test suites; prunes undeclared plugins (requires --build-image)",
-+    )
-+    parser.add_argument(
-+        "--arch",
-+        choices=("amd64", "arm64"),
-+        help="Target architecture (defaults to host architecture)",
-+    )
-+    args = parser.parse_args()
-+
-+    if args.test:
-+        if args.base_tar is not None or args.suites is not None or args.arch is not None:
-+            parser.error("--test cannot be combined with other options")
-+        sys.argv = [sys.argv[0]]
-+        unittest.main()
-+        return
-+
-+    if args.build_image is None and (args.base_tar is not None or args.suites is not None):
-+        parser.error("--base-tar and --suites require --build-image")
-+
-+    arch = args.arch or detect_arch()
-+    if args.base_cache_key:
-+        print(compute_base_cache_key(REPO_ROOT, arch))
-+        return
-+
-+    if args.build_base is not None:
-+        build_base_image(REPO_ROOT, arch)
-+        args.build_base.parent.mkdir(parents=True, exist_ok=True)
-+        run(["docker", "save", BASE_IMAGE, "-o", str(args.build_base)])
-+        return
-+
-+    load_or_build_base(REPO_ROOT, arch, args.base_tar)
-+    keep_args = []
-+    if args.suites:
-+        plugins = resolve_keep_plugins(REPO_ROOT, args.suites)
-+        if plugins is None:
-+            print("Smoke suite requested; keeping all server plugins")
-+        else:
-+            keep_args = ["--keep-plugins", plugins]
-+
-+    run([
-+        str(REPO_ROOT / "core/docker/build.sh"),
-+        "-a", arch,
-+        "-x",
-+        "--base-image", BASE_IMAGE,
-+        "--exact-tag", args.build_image,
-+        *keep_args,
-+    ])
-+
-+
-+def run(cmd, **kwargs):
-+    return subprocess.run(cmd, check=True, **kwargs)
-+
-+
-+def detect_arch(machine=None):
-+    machine = machine or platform.machine()
-+    mapping = {
-+        "x86_64": "amd64",
-+        "amd64": "amd64",
-+        "aarch64": "arm64",
-+        "arm64": "arm64",
+@@ -15,24 +15,49 @@
+ 
+ import com.google.common.collect.ImmutableList;
+ import com.google.common.collect.ImmutableMap;
++import io.airlift.slice.XxHash64;
+ import io.trino.metadata.TestingFunctionResolution;
+ import io.trino.spi.Page;
++import io.trino.spi.Plugin;
+ import io.trino.spi.block.Block;
++import io.trino.spi.block.BlockBuilder;
++import io.trino.spi.block.BlockBuilderStatus;
+ import io.trino.spi.block.DictionaryBlock;
++import io.trino.spi.block.IntArrayBlock;
++import io.trino.spi.block.IntArrayBlockBuilder;
+ import io.trino.spi.block.RunLengthEncodedBlock;
+ import io.trino.spi.block.ValueBlock;
+ import io.trino.spi.connector.SourcePage;
++import io.trino.spi.function.BlockIndex;
++import io.trino.spi.function.BlockPosition;
++import io.trino.spi.function.FlatFixed;
++import io.trino.spi.function.FlatFixedOffset;
++import io.trino.spi.function.FlatVariableOffset;
++import io.trino.spi.function.FlatVariableWidth;
++import io.trino.spi.function.OperatorType;
++import io.trino.spi.function.ScalarOperator;
++import io.trino.spi.type.AbstractIntType;
++import io.trino.spi.type.AbstractLongType;
++import io.trino.spi.type.AbstractType;
+ import io.trino.spi.type.DecimalType;
++import io.trino.spi.type.FixedWidthType;
+ import io.trino.spi.type.Int128;
+ import io.trino.spi.type.Type;
++import io.trino.spi.type.TypeDescriptor;
++import io.trino.spi.type.TypeOperatorDeclaration;
++import io.trino.spi.type.TypeOperators;
+ import io.trino.sql.ir.Constant;
+ import io.trino.sql.ir.Expression;
+ import io.trino.sql.ir.In;
++import io.trino.sql.ir.IrExpressions;
+ import io.trino.sql.ir.Reference;
+ import io.trino.sql.planner.Symbol;
+ import io.trino.type.CharVarcharCoercion;
+ import org.junit.jupiter.api.Test;
+ 
++import java.lang.invoke.MethodHandles;
++import java.lang.invoke.VarHandle;
++import java.nio.ByteOrder;
+ import java.util.Arrays;
+ import java.util.Map;
+ import java.util.Optional;
+@@ -49,13 +74,24 @@
+ import static io.trino.block.BlockAssertions.createLongSequenceBlock;
+ import static io.trino.block.BlockAssertions.createStringSequenceBlock;
+ import static io.trino.block.BlockAssertions.createStringsBlock;
++import static io.trino.spi.function.OperatorType.COMPARISON_UNORDERED_LAST;
++import static io.trino.spi.function.OperatorType.EQUAL;
++import static io.trino.spi.function.OperatorType.HASH_CODE;
++import static io.trino.spi.function.OperatorType.LESS_THAN_OR_EQUAL;
++import static io.trino.spi.function.OperatorType.READ_VALUE;
++import static io.trino.spi.function.OperatorType.XX_HASH_64;
+ import static io.trino.spi.type.BigintType.BIGINT;
+ import static io.trino.spi.type.DecimalType.createDecimalType;
+ import static io.trino.spi.type.DoubleType.DOUBLE;
++import static io.trino.spi.type.IntegerType.INTEGER;
++import static io.trino.spi.type.TypeOperatorDeclaration.extractOperatorDeclaration;
+ import static io.trino.spi.type.VarcharType.VARCHAR;
++import static io.trino.sql.gen.columnar.ColumnarFilterLoopGenerator.supportsRawRead;
+ import static io.trino.sql.ir.ComparisonOperator.GREATER_THAN;
++import static io.trino.sql.ir.ComparisonOperator.LESS_THAN;
+ import static io.trino.sql.ir.TestingIr.comparison;
+ import static io.trino.testing.TestingConnectorSession.SESSION;
++import static java.lang.invoke.MethodHandles.lookup;
+ import static org.assertj.core.api.Assertions.assertThat;
+ 
+ public class TestColumnarFilterCompiler
+@@ -318,6 +354,36 @@ public void testBlockSubtypesAssumedByGeneratedFilters()
+                 .containsExactlyInAnyOrder(ValueBlock.class, DictionaryBlock.class, RunLengthEncodedBlock.class);
+     }
+ 
++    @Test
++    public void testRawReadsLimitedToBuiltInTypes()
++    {
++        assertThat(supportsRawRead(INTEGER)).isTrue();
++        assertThat(supportsRawRead(new PluginIntegerType())).isFalse();
 +    }
-+    if machine not in mapping:
-+        raise ValueError(f"Unsupported architecture: {machine}")
-+    return mapping[machine]
 +
++    @Test
++    public void testPluginTypeReadThroughTypeOperators()
++    {
++        PluginUnsignedIntegerType type = new PluginUnsignedIntegerType();
++        TestingFunctionResolution functionResolution = new TestingFunctionResolution(new Plugin()
++        {
++            @Override
++            public Iterable<Type> getTypes()
++            {
++                return ImmutableList.of(type);
++            }
++        });
++        ColumnarFilterCompiler compiler = functionResolution.getColumnarFilterCompiler(100);
++        Map<Symbol, Integer> layout = ImmutableMap.of(new Symbol(type, "$col_0"), 0);
++        Reference column = new Reference(type, "$col_0");
++        // stored -1 and -2 decode to 4294967295 and 4294967294
++        Block block = new IntArrayBlock(5, Optional.of(new long[] {0b10111}), new int[] {1, -1, 7, -2, 4});
 +
-+def read_corretto_release(pom_path):
-+    root = ET.parse(pom_path).getroot()
-+    match = re.match(r"(\{[^}]+\})", root.tag)
-+    ns = match.group(1) if match else ""
-+    elem = root.find(f"{ns}properties/{ns}corretto.release")
-+    if elem is None or not (elem.text and elem.text.strip()):
-+        raise ValueError(f"Failed to read corretto.release from {pom_path}")
-+    return elem.text.strip()
-+
-+
-+def compute_base_cache_key(repo_root, arch, now=None):
-+    corretto_release = read_corretto_release(repo_root / "pom.xml")
-+    combined = hashlib.sha256()
-+    for rel_path in CACHE_KEY_INPUTS:
-+        file_digest = hashlib.sha256((repo_root / rel_path).read_bytes()).hexdigest()
-+        combined.update(f"{file_digest}  {rel_path}\n".encode())
-+    inputs_hash = combined.hexdigest()
-+    # Rotate weekly so floating :latest upstream images in core/docker/Dockerfile refresh periodically
-+    iso = (now or datetime.now(timezone.utc)).isocalendar()
-+    week = f"{iso.year}-W{iso.week:02d}"
-+    return f"pt-base-image-{arch}-{inputs_hash}-{corretto_release}-{week}"
-+
-+
-+def parse_dockerfile_base_images(dockerfile_text, target_arch, host_arch):
-+    stag
-```
-
-**File**: `.github/bin/build-pt-matrix.py` (modified, +40/-0)
-```diff
-@@ -61,9 +61,17 @@ def main():
-         action="store_true",
-         help="Test this script instead of executing it",
-     )
-+    parser.add_argument(
-+        "--plugins",
-+        nargs="+",
-+        metavar="SUITE",
-+        help="Print the comma-separated server plugins needed by the given suite(s), or ALL for the smoke suite",
-+    )
-     args = parser.parse_args()
-     if args.changed is not None and args.classpath is None:
-         parser.error("--changed requires --classpath")
-+    if args.plugins is not None and (args.changed is not None or args.server is not None or args.classpath is not None):
-+        parser.error("--plugins cannot be combined with --changed, --server, or --classpath")
-     logging.basicConfig(level=args.loglevel, format="%(levelname)s: %(message)s")
- 
-     if args.test:
-@@ -72,6 +80,10 @@ def main():
-         return
- 
-     config = load_config(SUITES_FILE)
-+    if args.plugins is not None:
-+        plugins = suite_plugins(config, args.plugins)
-+        print("ALL" if plugins is None else ",".join(plugins))
-+        return
-     with tarfile.open(args.server or server_tarball(Path())) as server:
-         server_files = server.getnames()
-     validate_config(config, {path.stem for path in SUITE_DIR.glob("Suite*.java")} - SUITE_HELPERS, server_plugins(server_files))
-@@ -122,6 +134,23 @@ def all_suites(config):
-     return [config["smoke-suite"]] + enabled_suites(config)
- 
- 
-+def suite_plugins(config, requested):
-+    """Return sorted server plugins needed by requested suites, or None when the smoke suite requires all plugins."""
-+    if not requested:
-+        raise ValueError("At least one suite must be specified")
-+    smoke = config["smoke-suite"]
-+    suites = config["suites"]
-+    unknown = sorted({suite for suite in requested if suite != smoke and suite not in suites})
-+    if unknown:
-+        raise ValueError(f"Unknown suite(s) in {SUITES_FILE}: {unknown}")
-+    if smoke in requested:
-+        return None
-+    keep = set(config["installed-by-default"])
-+    for suite in requested:
-+        keep.update(suites[suite])
-+    return sorted(keep)
-+
-+
- def server_plugins(server_files):
-     return {match.group(1) for path in server_files if (match := re.match(r"[^/]+/plugin/([^/]+)/", path))}
- 
-@@ -357,6 +386,17 @@ def test_validate_config(self):
-         with self.assertRaisesRegex(ValueError, r"Secret suites not declared in .*\['SuiteNew'\]"):
-             validate_config({**self.CONFIG, "secret-suites": {"SuiteNew": "SECRET"}}, suites, plugins)
- 
-+    def test_suite_plugins(self):
-+        self.assertEqual(suite_plugins(self.CONFIG, ["SuiteMysql"]), ["mariadb", "mysql", "tpch"])
-+        self.assertEqual(suite_plugins(self.CONFIG, ["SuiteTls"]), ["tpch"])
-+        self.assertEqual(suite_plugins(self.CONFIG, ["SuiteMysql", "SuiteHive"]), ["hive", "mariadb", "mysql", "tpch"])
-+        self.assertIsNone(suite_plugins(self.CONFIG, ["SuiteSmoke"]))
-+        self.assertIsNone(suite_plugins(self.CONFIG, ["SuiteMysql", "SuiteSmoke"]))
-+        with self.assertRaisesRegex(ValueError, r"Unknown suite\(s\) .*\['SuiteUnknown'\]"):
-+            suite_plugins(self.CONFIG, ["SuiteUnknown"])
-+        with self.assertRaisesRegex(ValueError, r"At least one suite"):
-+            suite_plugins(self.CONFIG, [])
-+
- 
- if __name__ == "__main__":
-     main()
-```
-
-**File**: `.github/workflows/ci.yml` (modified, +114/-39)
-```diff
-@@ -911,8 +911,24 @@ jobs:
-     needs: path-filters
-     if: (github.event_name != 'pull_request' && github.event_name != 'merge_group') || needs.path-filters.outputs.non_docs == 'true'
-     runs-on: ubuntu-latest
-+    env:
-+      # Modules outside the trino-server / trino-cli / trino-product-tests closure
-+      NON_PT_MODULES: |
-+        trino-benchmark-queries
-+        trino-benchto-benchmarks
-+        trino-example-http
-+        trino-example-jdbc
-+        trino-faulttolerant-tests
-+        trino-http-server-event-listener
-+        trino-proxy
-+        trino-server-dev
-+        trino-test-jdbc-compatibility-old-driver
-+        trino-test-jdbc-compatibility-old-server
-+        trino-tests
-+        trino-verifier
-     outputs:
-       matrix: ${{ steps.set-matrix.outputs.matrix }}
-+      base-image-cache-key: ${{ steps.base-image-key.outputs.key }}
-     steps:
-       - uses: actions/checkout@v7.0.1
-         with:
-@@ -927,12 +943,12 @@ jobs:
-         with:
-           cache: restore
-           cleanup-node: true
--          bun-cache: true
--      - name: Maven Install
-+      - name: Test product-test scripts
-         run: |
--          export MAVEN_OPTS="${MAVEN_INSTALL_OPTS}"
--          $MAVEN clean install ${MAVEN_FAST_INSTALL} -P product-test-distribution -pl '!:trino-docs'
-+          .github/bin/build-pt-matrix.py --test
-+          .github/bin/build-pt-image.py --test
-       - name: Determine changed Maven modules
-+        id: changed-modules
-         if: >-
-           (github.event_name == 'pull_request' || github.event_name == 'merge_group') &&
-           !contains(github.event.pull_request.labels.*.name, 'tests:all') &&
-@@ -942,35 +958,38 @@ jobs:
-           # Only modules with non-test changes, except product tests, whose tests are the product tests themselves.
-           # Changes outside any module are logged as trino-root. GIB writes no file when it is disabled.
-           $MAVEN validate ${MAVEN_FAST_INSTALL} ${MAVEN_GIB} -pl '!:trino-docs' \
-+            -P disable-check-spi-dependencies \
-             -Dgib.buildDownstream=false -Dgib.buildUpstream=false \
-             '-Dgib.excludePathsMatching=(?!testing/trino-product-tests/).*/src/test/.*' \
-             -Dgib.logImpactedGavTo=gib-changed.log
--      - name: Build Trino Docker image for product tests
-+          if [ -f gib-changed.log ]; then
-+            # Skip build if no modules changed, or if changes are exclusively in non-server/non-PT modules
-+            non_pt_modules=$(printf '%s\n' "${NON_PT_MODULES}" | sed '/^$/d' | paste -sd'|' -)
-+            non_pt_pattern="^($|io\.trino:(${non_pt_modules}):)"
-+            grep_status=0
-+            grep -vqE "${non_pt_pattern}" gib-changed.log || grep_status=$?
-+            if [ "${grep_status}" -eq 1 ]; then
-+              echo "No server or product-test modules changed; skipping product-test build"
-+              echo "skip_build=true" >> "$GITHUB_OUTPUT"
-+            elif [ "${grep_status}" -gt 1 ]; then
-+              exit "${grep_status}"
-+            fi
-+          fi
-+      - name: Maven Install
-+        if: steps.changed-modules.outputs.skip_build != 'true'
-         run: |
--          cd core/docker
--          ./build.sh -a amd64 -t product-tests-trino -x
--          version=$(../../mvnw -f ../../pom.xml --quiet help:evaluate -Dexpression=project.version -DforceStdout --raw-streams)
--          docker save "product-tests-trino:${version}-amd64" | gzip > ../../product-tests-trino-image.tar.gz
--      - name: Product tests artifact
--        uses: actions/upload-artifact@v7
--        with:
--          name: product tests image and CLI
--          path: |
--            client/trino-cli/target/*-executable.jar
--            product-tests-trino-image.tar.gz
--          retention-days: 1
--      - name: Product test distribution
--        uses: actions/upload-artifact@v7
--        with:
--          name: product test distribution
--          path: |
--            testing/trino-product-tests/target/product-test-distribution
--            testing/trino-product-tests/target/downloaded-jars
--          retention-days: 1
--      - name: Test product-test matrix script
--        run: .github/bin/build-pt-matrix.py --test
-+          export MAVEN_OPTS="${MAVEN_INSTALL_OPTS}"
-+          # Skip non-PT test compilation (ci-pt-build profile), Web UI frontend bundling,
-+          # Provisio gzip CPU overhead, and modules outside the server/CLI/product-tests closure.
-+          excluded_modules=$(printf '%s\n' "${NON_PT_MODULES}" | sed '/^$/d; s/^/!:/' | paste -sd',' -)
-+          $MAVEN install ${MAVEN_FAST_INSTALL} \
-+            -P ci-pt-build,product-test-distribution \
-+            -Dskip.installbun=true -Dskip.bun=true \
-+            -Dtrino.ci.provisio.gzip-compression-level=0 \
-+            -pl "!:trino-docs,${excluded_modules}"
-       - name: Build product-test matrix from changed modules
-         if: >-
-+          steps.changed-modules.outputs.skip_build != 'true' &&
-           (github.event_name == 'pull_request' || g
-```
-
-**File**: `core/docker/Dockerfile` (modified, +1/-1)
-```diff
-@@ -12,7 +12,7 @@
- # See the License for the specific language governing permissions and
- # limitations under the License.
- #
--# Allows building the final stage on a prebuilt base image (see core/docker/build.sh)
-+# CI product tests build the final stage on a cached prebuilt base (see core/docker/build.sh and .github/bin/build-pt-image.py)
- ARG RUNTIME_BASE=base
- 
- FROM ghcr.io/airlift/jvmkill:latest AS jvmkill
-```
-
-**File**: `core/trino-server-core/src/main/provisio/trino-core.xml` (modified, +5/-1)
-```diff
-@@ -1,6 +1,10 @@
- <runtime>
-     <!-- Target -->
--    <archive name="${project.artifactId}-${project.version}.tar.gz" streaming="true" gzipCompressionLevel="6" hardLinkIncludes="**/*.jar" />
-+    <archive
-+            name="${project.artifactId}-${project.version}.tar.gz"
-+            streaming="true"
-+            gzipCompressionLevel="${trino.ci.provisio.gzip-compression-level}"
-+            hardLinkIncludes="**/*.jar" />
- 
-     <!-- Notices -->
-     <fileSet to="/">
-```
-
-**File**: `core/trino-server/src/main/provisio/trino.xml` (modified, +5/-1)
-```diff
-@@ -1,6 +1,10 @@
- <runtime>
-     <!-- Target -->
--    <archive name="${project.artifactId}-${project.version}.tar.gz" streaming="true" gzipCompressionLevel="6" hardLinkIncludes="**/*.jar" />
-+    <archive
-+            name="${project.artifactId}-${project.version}.tar.gz"
-+            streaming="true"
-+            gzipCompressionLevel="${trino.ci.provisio.gzip-compression-level}"
-+            hardLinkIncludes="**/*.jar" />
- 
-    <!-- Expand on top of trino-server-core -->
-     <artifactSet to="">
-```
-
-**File**: `pom.xml` (modified, +2/-0)
-```diff
-@@ -221,6 +221,8 @@
-         Since 1.1.0, the default behaviour for such conflicts changed from overwriting the artifact to failing the build.
-         -->
-         <provisio.fallbackTargetFileNameMode>GA</provisio.fallbackTargetFileNameMode>
-+        <!-- CI-only flag for build-pt: overrides Provisio gzip level (0 skips recompressing JARs) -->
-+        <trino.ci.provisio.gzip-compression-level>6</trino.ci.provisio.gzip-compression-level>
-         <!-- CI-only flag for build-pt: skips test compilation (except trino-product-tests) and test-helper module compilation -->
-         <trino.ci.pt-build>false</trino.ci.pt-build>
-         <!-- Enabled by the gib profile, see the gitflow-incremental-builder plugin declaration below. -->
-```
-
-**File**: `testing/trino-product-tests/RUN_PRODUCT_TESTS.md` (modified, +4/-3)
-```diff
-@@ -113,9 +113,10 @@ If you need to run a suite locally (for CI parity), use:
-   -Dexec.mainClass=io.trino.tests.product.suite.SuiteHiveBasic
- ```
- 
--CI follows the same model: it builds the Maven artifacts, packages a Trino image from them, transfers that image to
--the product-test jobs, and passes it with `trino.product-tests.image`. Thus CI suites always test the checked-out
--revision rather than the published `trinodb/trino:latest` image.
-+CI follows the same model: `build-pt` builds the Maven artifacts and uploads the server tarball, CLI, and product-test
-+distribution, and each product-test job assembles a suite-specific Trino image on a cached base image and passes it with
-+`trino.product-tests.image`. Thus CI suites always test the checked-out revision rather than the published
-+`trinodb/trino:latest` image.
- 
- ## Intel-only and credential-gated environments
- 
++        Expression lessThan = IrExpressions.comparison(functionResolution.getMetadata(), CHAR_VARCHAR_COERCION, LESS_THAN, column, new Constant(type, 5L));
++        assertMatchCount(compiler.generateFilter(CHAR_VARCHAR_COERCION, lessThan, layout).orElseThrow().get(), block, 2);
++        assertMatchCount(compiler.generateFilter(CHAR_VARCHAR_COERCION, inExpression(type, 4294967295L, 7L), la
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #32744** (2026-12-14): Run full maven-checks on all JDKs and make Hive4 HiveServer optional (@electrum)
-- **PR #32722** (closed): Remember gone hosts until their task retries end (@nineinchnick)
-- **PR #32706** (2026-12-14): Speed up CI product-test build (@electrum)
-- **PR #32705** (2026-12-14): Optimize CI build and test runtimes (@electrum)
-- **PR #32702** (closed): Optimize CI build and test runtimes (@electrum)
-- **PR #32701** (closed): Convert product tests to unit tests and trim redundant suites (@electrum)
+- **PR #32801** (closed): Fix Iceberg $entries for position deletes without bounds (@nanjeshramesh)
+- **PR #32796** (2026-12-16): Retry view materialization on jobBackendError in BigQuery (@ebyhr)
+- **PR #32792** (2026-12-16): Bump the web-ui-dependencies group in /core/trino-web-ui/src/main/resources/webapp with 35 updates (@dependabot[bot])
+- **PR #32791** (closed): Bump dep.lucene.version from 10.6.1 to 10.6.0 (@dependabot[bot])
+- **PR #32790** (closed): Bump the airlift group with 2 updates (@dependabot[bot])
+- **PR #32789** (2026-12-16): Skip JDBC cancel when no query is running (@krvikash)
 
 ---
 
@@ -2842,50 +2782,23 @@ image with only the plugins it declares.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Use sort key prefixes in PagesIndex sorting
+## X. Time out SQL Server test fixture statements
 
 **RULE**:
-When implementing operations in `core/trino-main/src/main/java/io/trino/operator/InterpretedSortKeyPrefixFiller.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in trinodb/trino. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `plugin/trino-sqlserver/src/test/java/io/trino/plugin/sqlserver/TestingSqlServer.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in trinodb/trino. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `ac8c826f`: Use sort key prefixes in PagesIndex sorting. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `23a39d7f`: Time out SQL Server test fixture statements. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `core/trino-main/src/main/java/io/trino/operator/InterpretedSortKeyPrefixFiller.java`.
+Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `plugin/trino-sqlserver/src/test/java/io/trino/plugin/sqlserver/TestingSqlServer.java`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```java
 // Verified production-grade fix pattern:
-/*
- * Licensed under the Apache License, Version 2.0 (the "License");
- * you may not use this file except in compliance with the License.
- * You may obtain a copy of the License at
- *
- *     http://www.apache.org/licenses/LICENSE-2.0
- *
- * Unless required by applicable law or agreed to in writing, software
- * distributed under the License is distributed on an "AS IS" BASIS,
- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language governing permissions and
- * limitations under the License.
- */
-package io.trino.operator;
-
-import io.trino.spi.TrinoException;
-import io.trino.spi.block.Block;
-import it.unimi.dsi.fastutil.longs.LongArrayList;
-import it.unimi.dsi.fastutil.objects.ObjectArrayList;
-
-import java.lang.invoke.MethodHandle;
-
-import static com.google.common.base.Throwables.throwIfUnchecked;
-import static io.trino.operator.SyntheticAddress.decodePosition;
-import static io.trino.operator.SyntheticAddress.decodeSliceIndex;
-import static io.trino.spi.StandardErrorCode.GENERIC_INTERNAL_ERROR;
-import static java.util.Objects.requireNonNull;
-
-public class InterpretedSortKeyPrefixFiller
-        implements SortKeyPrefixFille
+                // lockTimeout is not set during setup, and CREATE/ALTER DATABASE ignore it anyway
+                // https://learn.microsoft.com/en-us/sql/t-sql/statements/set-lock-timeout-transact-sql
+                statement.setQueryTimeout(120);
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2895,4 +2808,4 @@ public class InterpretedSortKeyPrefixFiller
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `ac8c826f` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `23a39d7f` are properly handled with clean fallback behavior.

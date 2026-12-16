@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-08T06:51:54.407Z",
+  "timestamp": "2026-12-16T11:13:17.982Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-hf-ornith-ai-ornith-1.5-122b-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [hf-ornith-ai-ornith-1.5-122b-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-08T06:51:54.407Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-16T11:13:17.982Z`  
 > **Learning ID**: `LEARN-EVO-hf-ornith-ai-ornith-1.5-122b-learnings`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Source Version**: `hf-ornith-ai`  
 > **License**: Open-Source  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-08T06:51:35.598Z  
+> **Timestamp**: 2026-12-16T11:12:57.426Z  
 > **Learning ID**: `learn-huggingface-ornith-ai-ornith-1-5-122b`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-ornith-ai-ornith-1.5-122b-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/ornith-ai/Ornith-1.5-122B](https://huggingface.co/ornith-ai/Ornith-1.5-122B))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-08T06:51:35.476Z  
+> **Harvest Timestamp**: 2026-12-16T11:12:57.326Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: text-generation
 - **Primary Language / Ecosystem**: Custom
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 353582 downloads | 305 likes
+- **Stars / Engagement**: 367859 downloads | 415 likes
 
 ---
 

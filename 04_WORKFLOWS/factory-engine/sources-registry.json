@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-16T10:59:00.957Z",
-    "lastVerified": "2026-12-16T10:59:00.957Z",
+    "lastChecked": "2026-12-16T11:13:17.545Z",
+    "lastVerified": "2026-12-16T11:13:17.545Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -232,9 +232,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-16T09:47:09.012Z",
+    "lastChecked": "2026-12-16T11:13:10.014Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-16T09:47:09.012Z"
+    "lastVerified": "2026-12-16T11:13:10.014Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -265,14 +265,14 @@
     "officialUrl": "https://github.com/storybookjs/storybook",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-13T07:09:17.336Z",
-    "lastVerified": "2026-12-13T07:09:17.336Z",
+    "lastChecked": "2026-12-16T11:13:03.595Z",
+    "lastVerified": "2026-12-16T11:13:03.595Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-storybookjs-storybook",
-    "contentHash": "073d1b80fb288920069a06f8ef0eb60c113db04d5e1d506c711610c73459d7be",
+    "contentHash": "103af3559e85e96ef654b03c156aa53b7d2573fc1cbda2fb508fe94bb9db8b6a",
     "promotedRulesCount": 1,
-    "recentFixesCount": 6,
+    "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -665,9 +665,9 @@
   "hashicorp-boundary": {
     "name": "boundary",
     "officialUrl": "https://github.com/hashicorp/boundary",
-    "lastChecked": "2026-12-16T04:04:35.831Z",
+    "lastChecked": "2026-12-16T11:13:04.807Z",
     "revisionIdentifier": "eeb38a1a",
-    "lastVerified": "2026-12-16T04:04:35.831Z"
+    "lastVerified": "2026-12-16T11:13:04.807Z"
   },
   "qdrant-qdrant": {
     "name": "qdrant/qdrant",
@@ -1648,9 +1648,9 @@
   "michael-a-kuykendall-shimmy": {
     "name": "shimmy",
     "officialUrl": "https://github.com/Michael-A-Kuykendall/shimmy",
-    "lastChecked": "2026-12-14T22:17:08.102Z",
+    "lastChecked": "2026-12-16T11:12:54.804Z",
     "revisionIdentifier": "9f6d996e",
-    "lastVerified": "2026-12-14T22:17:08.102Z"
+    "lastVerified": "2026-12-16T11:12:54.804Z"
   },
   "hf-xingchen-agi-xing4.0-29b-a4b": {
     "name": "XingChen-AGI/Xing4.0-29B-A4B",
@@ -5496,14 +5496,14 @@
     "officialUrl": "https://github.com/trinodb/trino",
     "sourceType": "github",
     "technology": "Java",
-    "lastChecked": "2026-12-15T05:09:42.881Z",
-    "lastVerified": "2026-12-15T05:09:42.881Z",
+    "lastChecked": "2026-12-16T11:13:12.142Z",
+    "lastVerified": "2026-12-16T11:13:12.142Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-trinodb-trino",
-    "contentHash": "7459676bbfd9c692118abcee21ba9551e1d17d1ab058ff464f62edb4e94c4ffa",
+    "contentHash": "2c8c613a42bec389297d3c4f646f90df632337fcb154efcda4b6ee9a74bd4a88",
     "promotedRulesCount": 1,
-    "recentFixesCount": 9,
+    "recentFixesCount": 13,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -6841,14 +6841,14 @@
     "officialUrl": "https://github.com/prometheus/prometheus",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-15T07:26:45.688Z",
-    "lastVerified": "2026-12-15T07:26:45.688Z",
+    "lastChecked": "2026-12-16T11:13:05.969Z",
+    "lastVerified": "2026-12-16T11:13:05.969Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-prometheus-prometheus",
-    "contentHash": "83847b410e52909e8a070061497fd0e5bb48ade0e3e56dc4bccb764607693169",
+    "contentHash": "7f7a41ce628e865f3b3d7a4d70bb3fcd0e38182c443dd9713a9c0c0f5a15f2ab",
     "promotedRulesCount": 1,
-    "recentFixesCount": 1,
+    "recentFixesCount": 4,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -12461,6 +12461,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-krafton-raon-1-mini-preview",
     "contentHash": "969fd443a8d2ba3ec53cd6a99596fab03e32aeb013b7dfb4ff09a75040386734",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-ornith-ai-ornith-1.5-122b": {
+    "name": "ornith-ai/Ornith-1.5-122B",
+    "officialUrl": "https://huggingface.co/ornith-ai/Ornith-1.5-122B",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-16T11:12:57.326Z",
+    "lastVerified": "2026-12-16T11:12:57.326Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-ornith-ai-ornith-1-5-122b",
+    "contentHash": "c8f6f8c1e2d423a3befb0a684bc5430c0cfc18d4b321568e00d2fe214d07f7a1",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
