@@ -19424,3 +19424,8 @@
 | `CYCLE-20261216-OZPW` | `2026-12-16T12:50:32.276Z` | `briaai/Fibo-2.0-dev` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-briaai-fibo-2.0-dev-learnings.md` | Yes (`117fac8d...`) |
 | `CYCLE-20261216-P6TM` | `2026-12-16T12:50:41.482Z` | `expo/expo` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14418` | Yes (`8762bfda...`) |
 | `CYCLE-20261216-PCUV` | `2026-12-16T12:50:49.303Z` | `yugabyte/yugabyte-db` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14419` | Yes (`36b6c801...`) |
+| `CYCLE-20261216-Q4JC` | `2026-12-16T13:19:24.792Z` | `XHToken/Spark-X2.6-4B-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-xhtoken-spark-x2.6-4b-gguf-learnings.md` | Yes (`7c04a526...`) |
+| `CYCLE-20261216-Q81Y` | `2026-12-16T13:19:29.350Z` | `flox/flox` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14420` | Yes (`d5051107...`) |
+| `CYCLE-20261216-QAUC` | `2026-12-16T13:19:32.964Z` | `dkhamsing/open-source-ios-apps` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14421` | Yes (`2eca4fc7...`) |
+| `CYCLE-20261216-QJY2` | `2026-12-16T13:19:44.762Z` | `GreptimeTeam/greptimedb` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/greptimeteam-greptimedb-learnings.md` | Yes (`166c39de...`) |
+| `CYCLE-20261216-QJYF` | `2026-12-16T13:19:44.775Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14422` | Yes (`a9b724fc...`) |

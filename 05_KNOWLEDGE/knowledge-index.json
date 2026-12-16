@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-16T12:50:57.819Z",
+  "last_updated": "2026-12-16T13:19:55.349Z",
   "total_verified_learnings": 9333,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 36723,
+  "total_items": 36730,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -114986,10 +114986,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dkhamsing-open-source-ios-apps-architecture-intelligence-dkhamsing-open-source-i.md",
       "title": "Architecture Intelligence: dkhamsing/open-source-ios-apps Core Invariants",
       "repository": "dkhamsing/open-source-ios-apps",
-      "source_version": "45d75446",
-      "content_hash": "5c492895331b74bbb65b1940da2be0d52ce677d1e5e67ce1d8c27f485292e896",
+      "source_version": "072bda25",
+      "content_hash": "63905ffaceb1fb1e2fdd794a5325a13e58cac7459cd35e073e128df655774935",
       "domain_letter": "G",
-      "persisted_at": "2026-12-11T14:10:03.210Z"
+      "persisted_at": "2026-12-16T13:19:33.892Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-dkhamsing-open-source-ios-apps": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-dkhamsing-open-source-ios-apps",
@@ -114999,9 +114999,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for dkhamsing-open-source-ios-apps-learnings",
       "repository": "dkhamsing-open-source-ios-apps-learnings",
       "source_version": "HEAD",
-      "content_hash": "3f2d9f6cfbbd409b0cf953172bb014947041ce7c7c1d4f2b486f02bcc309fa4a",
+      "content_hash": "b35e54b6cf47736e2357f1b42211275533adbc83498c1be24a1eb27959e14176",
       "domain_letter": "K",
-      "persisted_at": "2026-12-13T08:11:44.964Z"
+      "persisted_at": "2026-12-16T13:19:55.349Z"
     },
     "candidate_directive-merge-pull-request-13862-from-weaviate-jose-fix-named-vector-index-type-change": {
       "item_id": "candidate_directive-merge-pull-request-13862-from-weaviate-jose-fix-named-vector-index-type-change",
@@ -237111,8 +237111,8 @@
       "slug": "nucleoidai-nucleoid",
       "platform": "github",
       "source_url": "https://github.com/NucleoidAI/Nucleoid",
-      "source_version": "3b3bd832",
-      "content_hash": "3278560eb610c32931798c7fb229b79d910cfca7a2d111125a0ca0873dacfb2a",
+      "source_version": "192c2006",
+      "content_hash": "a9b724fc686d95075bff8f7b808e326e9e1846ab7940c609d03408f53f3b9dde",
       "dossier_path": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "promoted_rules": [
@@ -237710,6 +237710,11 @@
           "number": 14340,
           "title": "Draft NUC 213 C# List Method Aliases",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14422,
+          "title": "Draft NUC 215 Standard Input Programs",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -237717,7 +237722,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-16T11:36:49.331Z",
+      "verified_at": "2026-12-16T13:19:44.288Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -237759,10 +237764,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nucleoidai-nucleoid-architecture-intelligence-nucleoidai-nucleoid-core-invariant.md",
       "title": "Architecture Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "3b3bd832",
-      "content_hash": "c9fe27be07e70b721a68efc460d0ddd2f2fb8ae7197cd30daf33cfb2a95b5b6e",
+      "source_version": "192c2006",
+      "content_hash": "c4c5dad4e09db28234ffbd9c4b5d38957dd2262e2b57927f24c120b256ab4f2c",
       "domain_letter": "G",
-      "persisted_at": "2026-12-16T11:36:50.023Z"
+      "persisted_at": "2026-12-16T13:19:45.696Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nucleoidai-nucleoid": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nucleoidai-nucleoid",
@@ -237771,10 +237776,10 @@
       "relative_path": "08_VERIFICATION/nucleoidai-nucleoid-verification-protocol-empirical-defect-shield-for-nucleoidai.md",
       "title": "Verification Protocol: Empirical Defect Shield for NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "6b042f45",
-      "content_hash": "491c35bff2ce4b25ba7fbab608e331a5ba70e32320d8139e02c86aa5471a129d",
+      "source_version": "192c2006",
+      "content_hash": "ed1991eb6ff7024d73b6c6f730e2c0f5f49b25ce9e3ce359e08b43007e96d09c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T07:39:53.070Z"
+      "persisted_at": "2026-12-16T13:19:46.128Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -256074,8 +256079,8 @@
       "slug": "flox-flox",
       "platform": "github",
       "source_url": "https://github.com/flox/flox",
-      "source_version": "88d69cab",
-      "content_hash": "ee8ebb0cd0a44d47038fd2aa4a330ad94d1a035a5bd36e1a8e7322811b362970",
+      "source_version": "37ae9c37",
+      "content_hash": "d5051107d85879181536fe882d8ba3dad00e9497c134715312b0f125f613aac8",
       "dossier_path": "07_PROJECT_LEARNING/flox-flox-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/flox-flox-learnings.md",
       "promoted_rules": [
@@ -256173,6 +256178,11 @@
           "number": 14066,
           "title": "record a failed check's lockfile and error",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14420,
+          "title": "keep a build's temporary files in a per-user directory",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -256180,7 +256190,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-14T23:33:56.659Z",
+      "verified_at": "2026-12-16T13:19:28.888Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -256222,10 +256232,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-flox-flox-architecture-intelligence-flox-flox-core-invariants.md",
       "title": "Architecture Intelligence: flox/flox Core Invariants",
       "repository": "flox/flox",
-      "source_version": "30a24c58",
-      "content_hash": "ee0043bfc4df586f127122ae7e651b71d7d5b3042d9c3e1a45322e7378fc884e",
+      "source_version": "37ae9c37",
+      "content_hash": "312f6cbd500fb2bf533515e280338bf0275c352c10b47d775724036b652e9adf",
       "domain_letter": "G",
-      "persisted_at": "2026-12-11T05:30:29.954Z"
+      "persisted_at": "2026-12-16T13:19:30.243Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-flox-flox": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-flox-flox",
@@ -256234,10 +256244,10 @@
       "relative_path": "08_VERIFICATION/flox-flox-verification-protocol-empirical-defect-shield-for-flox-flox.md",
       "title": "Verification Protocol: Empirical Defect Shield for flox/flox",
       "repository": "flox/flox",
-      "source_version": "88d69cab",
-      "content_hash": "461d76d4fed729d61a7bfab8b3f7b44eba40d16ea324a59228597e0ea564c2df",
+      "source_version": "37ae9c37",
+      "content_hash": "d12e55a5ba3ac778a4872ecc696ae6c56836de26dc36aaa6023f91ffa8274d85",
       "domain_letter": "K",
-      "persisted_at": "2026-12-14T23:33:58.075Z"
+      "persisted_at": "2026-12-16T13:19:30.739Z"
     },
     "rule-8572": {
       "learning_id": "rule-8572",
@@ -256285,9 +256295,9 @@
       "title": "Architecture Intelligence: flox-flox-learnings Core Invariants",
       "repository": "flox-flox-learnings",
       "source_version": "HEAD",
-      "content_hash": "44d1bd4bd9d2bf65c17cea73107bbfaf67c0be69155f4a8c5cbd23f11306bc81",
+      "content_hash": "961999d0ce3b4d28f2ac2c65bec6e1f3f0a6fe88faf3ad0c469bed6862209627",
       "domain_letter": "G",
-      "persisted_at": "2026-12-11T05:30:43.932Z"
+      "persisted_at": "2026-12-16T13:19:50.568Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-flox-flox-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-flox-flox-learnings",
@@ -256297,9 +256307,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for flox-flox-learnings",
       "repository": "flox-flox-learnings",
       "source_version": "HEAD",
-      "content_hash": "3fa898a9e352dab3237ae1caaa97952f05abe6d6336b6d2c7a2fb88d9bfd0667",
+      "content_hash": "884b61ecf64eafd09b984a7297525e81170043eb30a89e0dd6e37de9fe690f76",
       "domain_letter": "K",
-      "persisted_at": "2026-12-14T23:34:14.688Z"
+      "persisted_at": "2026-12-16T13:19:50.935Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-pyannote-speaker-diarization-community-1-lear": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-pyannote-speaker-diarization-community-1-lear",
@@ -290135,8 +290145,8 @@
       "slug": "dkhamsing-open-source-ios-apps",
       "platform": "github",
       "source_url": "https://github.com/dkhamsing/open-source-ios-apps",
-      "source_version": "87b8deaa",
-      "content_hash": "faa829fe3dd0dd8929c75032ae044a45eed0adc7a2fb4a9020fd5145d4ae065e",
+      "source_version": "072bda25",
+      "content_hash": "2eca4fc7b3803983b9f8c6025671ca88f863c68325d851fddf07c11531f74b8f",
       "dossier_path": "07_PROJECT_LEARNING/dkhamsing-open-source-ios-apps-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/dkhamsing-open-source-ios-apps-learnings.md",
       "promoted_rules": [
@@ -290199,6 +290209,11 @@
           "number": 13807,
           "title": "Upstream Resource Relocation & Redirect Canonicalization Invariant",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14421,
+          "title": "Add Hermes Conduit by @kaishi00",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -290206,7 +290221,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-13T08:11:12.113Z",
+      "verified_at": "2026-12-16T13:19:32.438Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -298269,7 +298284,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/XHToken/Spark-X2.6-4B-GGUF",
       "source_version": "hf-xhtoken-spark-x2.6-4b-gguf",
-      "content_hash": "7b988781c98b90a5237c2c23b639fc7e89e1f0187abbc10d2f887a31becffd4f",
+      "content_hash": "7c04a526c7343ffdaabf43014fc7c046565fba5e70bfd52b142c9cb56cdb8971",
       "dossier_path": "07_PROJECT_LEARNING/hf-xhtoken-spark-x2.6-4b-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-xhtoken-spark-x2.6-4b-gguf-learnings.md",
       "promoted_rules": [],
@@ -298278,7 +298293,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-08T07:48:16.757Z",
+      "verified_at": "2026-12-16T13:19:24.340Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -298295,9 +298310,9 @@
       "title": "Research & Knowledge Intelligence: XHToken/Spark-X2.6-4B-GGUF Core Invariants",
       "repository": "XHToken/Spark-X2.6-4B-GGUF",
       "source_version": "hf-xhtoken-spark-x2.6-4b-gguf",
-      "content_hash": "214826bf7e4f8dff674ff599655c25f7c2a29ca47d616c3b6984d54154fc07b5",
+      "content_hash": "8fe321937e7a85b5744c125434729e31d28e98c5336a8848353e8522934e456e",
       "domain_letter": "D",
-      "persisted_at": "2026-12-08T07:48:17.362Z"
+      "persisted_at": "2026-12-16T13:19:25.281Z"
     },
     "rule-9035": {
       "learning_id": "rule-9035",
@@ -298369,9 +298384,9 @@
       "title": "Research & Knowledge Intelligence: hf-xhtoken-spark-x2.6-4b-gguf-learnings Core Invariants",
       "repository": "hf-xhtoken-spark-x2.6-4b-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "dd75412c9b19744f07fbe16f914e0078cd5d276327142148a9e0c65b17107709",
+      "content_hash": "ac515296dcc53d22a6191dd9c918d89f5651fb79abcbfabb97f8d702867ec618",
       "domain_letter": "D",
-      "persisted_at": "2026-12-08T07:48:38.110Z"
+      "persisted_at": "2026-12-16T13:19:51.810Z"
     },
     "learn-huggingface-nvidia-nvidia-nemotron-3-5-bolt-e4b-4gb": {
       "learning_id": "learn-huggingface-nvidia-nvidia-nemotron-3-5-bolt-e4b-4gb",
@@ -308498,9 +308513,9 @@
       "title": "Research & Knowledge Intelligence: dkhamsing-open-source-ios-apps-learnings Core Invariants",
       "repository": "dkhamsing-open-source-ios-apps-learnings",
       "source_version": "HEAD",
-      "content_hash": "40d826e05d44ed8fcff6b38ef900580698d6c4e0bf52ab06e5fd7cd9aeeeed47",
+      "content_hash": "57da385cdf86f10cafc32b9de2ccf5f71a81ec263d9f2e25862bb8a48c81a24a",
       "domain_letter": "D",
-      "persisted_at": "2026-12-01T12:04:02.387Z"
+      "persisted_at": "2026-12-16T13:19:54.948Z"
     },
     "rule-9204": {
       "learning_id": "rule-9204",
@@ -514258,6 +514273,96 @@
       "content_hash": "e1b984562d6a066ef6e5e22f4b73b961b8810024b6d3ac6c0cdedd43f8056af5",
       "domain_letter": "G",
       "persisted_at": "2026-12-16T12:50:57.239Z"
+    },
+    "rule-14420": {
+      "learning_id": "rule-14420",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14420,
+      "title": "keep a build's temporary files in a per-user directory",
+      "source_url": "https://github.com/flox/flox",
+      "source_version": "37ae9c37",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-16T13:19:28.889Z"
+    },
+    "candidate_directive-keep-a-build-s-temporary-files-in-a-per-user-directory": {
+      "item_id": "candidate_directive-keep-a-build-s-temporary-files-in-a-per-user-directory",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-Q8FK-keep-a-build-s-temporary-files-in-a-per-user-directory.md",
+      "title": "keep a build's temporary files in a per-user directory",
+      "repository": "flox/flox",
+      "source_version": "37ae9c37",
+      "content_hash": "05b55ea2cc74315f677d9546b11a70a9844dc200a490a95a1aa5a7dbc902770a",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-16T13:19:29.842Z"
+    },
+    "rule-14421": {
+      "learning_id": "rule-14421",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14421,
+      "title": "Add Hermes Conduit by @kaishi00",
+      "source_url": "https://github.com/dkhamsing/open-source-ios-apps",
+      "source_version": "072bda25",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-16T13:19:32.438Z"
+    },
+    "candidate_directive-add-hermes-conduit-by-kaishi00": {
+      "item_id": "candidate_directive-add-hermes-conduit-by-kaishi00",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-QRHS-add-hermes-conduit-by-kaishi00.md",
+      "title": "Add Hermes Conduit by @kaishi00",
+      "repository": "dkhamsing-open-source-ios-apps-learnings",
+      "source_version": "HEAD",
+      "content_hash": "7cdd9e7333de3661c8f9ccc90ab12fd6fb08368c1f18264fcb1e52ad58b5efb9",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-16T13:19:54.549Z"
+    },
+    "rule-14422": {
+      "learning_id": "rule-14422",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14422,
+      "title": "Draft NUC 215 Standard Input Programs",
+      "source_url": "https://github.com/NucleoidAI/Nucleoid",
+      "source_version": "192c2006",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-16T13:19:44.288Z"
+    },
+    "candidate_directive-draft-nuc-215-standard-input-programs": {
+      "item_id": "candidate_directive-draft-nuc-215-standard-input-programs",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-QKCQ-draft-nuc-215-standard-input-programs.md",
+      "title": "Draft NUC 215 Standard Input Programs",
+      "repository": "NucleoidAI/Nucleoid",
+      "source_version": "192c2006",
+      "content_hash": "c5da251967fc740e50eef92ae53c96c479d02b0eddd58aba80c3e184ee97942e",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-16T13:19:45.292Z"
+    },
+    "candidate_directive-build-keep-a-build-s-temporary-files-in-a-per-user-directory": {
+      "item_id": "candidate_directive-build-keep-a-build-s-temporary-files-in-a-per-user-directory",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-QO4C-build-keep-a-build-s-temporary-files-in-a-per-user-directory.md",
+      "title": "build): keep a build's temporary files in a per-user directory",
+      "repository": "flox-flox-learnings",
+      "source_version": "HEAD",
+      "content_hash": "76b7f7d2bc460d871e78b46d4aaf8a0ec3d9deeeafa084a1eb92b77f33c9922c",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-16T13:19:50.173Z"
     }
   },
   "ai-builder-brain": {

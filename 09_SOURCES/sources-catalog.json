@@ -2103,10 +2103,10 @@
     "repository": "dkhamsing/open-source-ios-apps",
     "platform": "github",
     "sourceUrl": "https://github.com/dkhamsing/open-source-ios-apps",
-    "sourceVersion": "87b8deaa",
+    "sourceVersion": "072bda25",
     "license": "CC0-1.0",
-    "contentHash": "faa829fe3dd0dd8929c75032ae044a45eed0adc7a2fb4a9020fd5145d4ae065e",
-    "lastHarvestedAt": "2026-12-13T08:11:12.580Z",
+    "contentHash": "2eca4fc7b3803983b9f8c6025671ca88f863c68325d851fddf07c11531f74b8f",
+    "lastHarvestedAt": "2026-12-16T13:19:32.970Z",
     "learningId": "learn-github-dkhamsing-open-source-ios-apps"
   },
   "moby-buildkit": {
@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "3b3bd832",
+    "sourceVersion": "192c2006",
     "license": "Apache-2.0",
-    "contentHash": "3278560eb610c32931798c7fb229b79d910cfca7a2d111125a0ca0873dacfb2a",
-    "lastHarvestedAt": "2026-12-16T11:36:49.685Z",
+    "contentHash": "a9b724fc686d95075bff8f7b808e326e9e1846ab7940c609d03408f53f3b9dde",
+    "lastHarvestedAt": "2026-12-16T13:19:44.782Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -3253,10 +3253,10 @@
     "repository": "flox/flox",
     "platform": "github",
     "sourceUrl": "https://github.com/flox/flox",
-    "sourceVersion": "88d69cab",
+    "sourceVersion": "37ae9c37",
     "license": "GPL-2.0",
-    "contentHash": "ee8ebb0cd0a44d47038fd2aa4a330ad94d1a035a5bd36e1a8e7322811b362970",
-    "lastHarvestedAt": "2026-12-14T23:33:57.077Z",
+    "contentHash": "d5051107d85879181536fe882d8ba3dad00e9497c134715312b0f125f613aac8",
+    "lastHarvestedAt": "2026-12-16T13:19:29.356Z",
     "learningId": "learn-github-flox-flox"
   },
   "wix-react-native-navigation": {
@@ -5373,10 +5373,10 @@
     "repository": "GreptimeTeam/greptimedb",
     "platform": "github",
     "sourceUrl": "https://github.com/GreptimeTeam/greptimedb",
-    "sourceVersion": "8ddcc04b",
+    "sourceVersion": "503451c4",
     "license": "Apache-2.0",
-    "contentHash": "6dc4bea77f186da4ce2ffc48204fc26d738bd53c0ef454f72101c0bcd2116bd1",
-    "lastHarvestedAt": "2026-12-15T06:11:34.293Z",
+    "contentHash": "166c39defcd73a23fc11b1c9604ac9d257abbbcce7bcb45b6f2b585e489c0070",
+    "lastHarvestedAt": "2026-12-16T13:19:44.769Z",
     "learningId": "learn-github-greptimeteam-greptimedb"
   },
   "heroui-inc-heroui-native": {
@@ -10815,8 +10815,8 @@
     "sourceUrl": "https://huggingface.co/XHToken/Spark-X2.6-4B-GGUF",
     "sourceVersion": "hf-xhtoken-spark-x2.6-4b-gguf",
     "license": "Open-Source",
-    "contentHash": "7b988781c98b90a5237c2c23b639fc7e89e1f0187abbc10d2f887a31becffd4f",
-    "lastHarvestedAt": "2026-12-08T07:48:17.068Z",
+    "contentHash": "7c04a526c7343ffdaabf43014fc7c046565fba5e70bfd52b142c9cb56cdb8971",
+    "lastHarvestedAt": "2026-12-16T13:19:24.799Z",
     "learningId": "learn-huggingface-xhtoken-spark-x2-6-4b-gguf"
   },
   "hf-nvidia-nvidia-nemotron-3.5-bolt-e4b-4gb": {

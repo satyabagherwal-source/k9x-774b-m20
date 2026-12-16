@@ -4,24 +4,24 @@
 {
   "source_repository": "flox/flox",
   "source_url": "https://github.com/flox/flox",
-  "source_version": "30a24c58",
+  "source_version": "37ae9c37",
   "license": "GPL-2.0",
-  "timestamp": "2026-12-11T05:30:29.668Z",
+  "timestamp": "2026-12-16T13:19:29.841Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-flox-flox",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [flox/flox](https://github.com/flox/flox) (Revision: `30a24c58`).  
-> **License**: GPL-2.0 | **Timestamp**: `2026-12-11T05:30:29.668Z`  
+> **Provenance**: Harvested from [flox/flox](https://github.com/flox/flox) (Revision: `37ae9c37`).  
+> **License**: GPL-2.0 | **Timestamp**: `2026-12-16T13:19:29.841Z`  
 > **Learning ID**: `learn-github-flox-flox`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), H (Technical Construction Intelligence), A (Human & Need Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), B (Product Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 68%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), H (Technical Construction Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), B (Product Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 67%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from flox/flox:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/flox-flox-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/flox/flox](https://github.com/flox/flox))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-11T05:30:27.809Z  
+> **Harvest Timestamp**: 2026-12-16T13:19:27.068Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: The Deterministic Foundation for your SDLC
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 4229 stars
+- **Stars / Engagement**: 4231 stars
 
 ---
 
@@ -1456,735 +1456,613 @@ impl ActivateEnvironmentRef {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `30a24c58` (2026-12-10)
-**Commit Message**: fix(check-for-upgrades): DEV-484 start the cooldown when an upgrade check fails (#4903)
+### Incident Patch 1: `d56dcee4` (2026-12-15)
+**Commit Message**: fix(build): keep a build's temporary files in a per-user directory (#4989)
 
-## Proposed Changes
+Flox now keeps a build's temporary files in `/tmp/flox-<uid>/` and
+`$TMPDIR/flox-<uid>/`, directories that only the current user can use,
+where `<uid>` is the user's numeric id. Before this change the package
+builder kept those files at two paths that another account on the
+machine could create first:
 
-Linear:
-[DEV-484](https://linear.app/floxdotdev/issue/DEV-484/cli-background-upgrade-check-cooldown-never-engages-for-anonymous).
-Part of the "Retire x86_64-darwin" project.
+- A manifest build whose `sandbox` setting is anything other than
+`"pure"` wrote its temporary output to `/tmp/store_<hash>-<name>`. When
+an entry that another account owned was already at that path, the build
+could not remove it and went on to use it: the build either failed or
+built on top of what was there.
+- Every build kept its working files in `$TMPDIR/<8 hex digits>`, which
+is in `/tmp` when `TMPDIR` is unset. For a manifest build those files
+include the build script that the build then runs. An account that
+created that directory first could replace the script before the build
+ran it.
 
-The background upgrade check only started its 24-hour cooldown when the
-check succeeded. When the catalog refuses a resolve, every activation
-reran the full dry upgrade. An environment that was locked for
-`x86_64-darwin` has the same problem: it still activates, but its dry
-upgrade fails on every activation.
+Four effects reach beyond the code:
 
-- A failed check writes the normal record plus `"check_failed": true`
-with an empty result. Older CLIs ignore the field and read the record as
-"checked, no upgrades".
-- Every failure is recorded, including transient ones, so a network blip
-means no retry for 24 hours.
-- A failure replaces an earlier "upgrades available" result.
-- A failed check still fetches FloxHub remote state, so a generation
-pushed from another machine is not hidden for a day.
-- `flox list --all` shows "Upgrades: not checked" after a failed check.
+- Every manifest build gets a new store path once. When `sandbox` is not
+`"pure"`, the temporary output path is an input to the derivation, and
+that path has moved. A pure build's de
 
-### Verified
-
-- Rebased on `main` (2026-12-10). Unit tests for `check_for_upgra
-
-**File**: `cli/flox-rust-sdk/src/providers/upgrade_checks.rs` (modified, +95/-2)
+**File**: `cli/flox-rust-sdk/src/providers/build.rs` (modified, +129/-1)
 ```diff
-@@ -2,6 +2,7 @@ use std::fs::{self, File, TryLockError};
- use std::path::{Path, PathBuf};
+@@ -1580,7 +1580,7 @@ mod license_tests {
+ #[cfg(test)]
+ mod tests {
+     use std::fs::{self, File};
+-    use std::os::unix::fs::PermissionsExt;
++    use std::os::unix::fs::{MetadataExt, PermissionsExt};
+     use std::os::unix::process::ExitStatusExt;
  
- use flox_core::open_lock_file;
-+use flox_manifest::lockfile::Lockfile;
- use serde::{Deserialize, Serialize};
- use thiserror::Error;
- use time::OffsetDateTime;
-@@ -30,6 +31,33 @@ pub struct UpgradeInformation {
-     pub last_checked: OffsetDateTime,
-     /// The result of the last upgrade check
-     pub upgrade_result: UpgradeResult,
-+    /// Whether the last upgrade check failed.
-+    ///
-+    /// A failed check is still recorded so that the check is not retried
-+    /// until `last_checked` has aged out.
-+    /// Its `upgrade_result` is the current lockfile upgraded to itself,
-+    /// so that it reports no upgrades.
-+    /// CLI versions that predate this field ignore it and read the record as
-+    /// a successful check that found no upgrades.
-+    /// The field is omitted when `false`,
-+    /// so that successful checks are written exactly as those versions write them.
-+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
-+    pub check_failed: bool,
-+}
+     use anyhow::Context;
+@@ -2156,6 +2156,50 @@ mod tests {
+         assert!(!dir.exists());
+     }
+ 
++    /// A pure build reads its source only through the tarball's contents, so
++    /// the path of the tarball under `$TMPDIR` must stay out of the
++    /// derivation. The build cache is off because a new cache is stamped
++    /// with the time it was created and would change the path on its own.
++    #[test]
++    fn build_sandbox_pure_store_path_is_independent_of_tmpdir() {
++        let package_name = String::from("foo");
 +
-+impl UpgradeInformation {
-+    /// Record a failed upgrade check of `lockfile`, checked now.
-+    pub fn failed_check(lockfile: Lockfile) -> Self {
-+        UpgradeInformation {
-+            last_checked: OffsetDateTime::now_utc(),
-+            upgrade_result: UpgradeResult {
-+                old_lockfile: Some(lockfile.clone()),
-+                new_lockfile: lockfile,
-+                store_path: None,
-+            },
-+            check_failed: true,
-+        }
++        let manifest = formatdoc! {r#"
++            version = 1
++
++            [build.{package_name}]
++            sandbox = "pure"
++            command = '''
++                mkdir -p $out/bin
++                echo hello > $out/bin/foo
++            '''
++        "#};
++
++        let (flox, _temp_dir_handle) = flox_instance();
++        let mut env = new_path_environment(&flox, &manifest);
++        let env_path = env.parent_path().unwrap();
++
++        let _git = GitCommandProvider::init(&env_path, false).unwrap();
++
++        let tmpdir_a = flox.temp_dir.join("tmpdir-a");
++        let tmpdir_b = flox.temp_dir.join("tmpdir-b");
++        fs::create_dir(&tmpdir_a).unwrap();
++        fs::create_dir(&tmpdir_b).unwrap();
++
++        temp_env::with_var("TMPDIR", Some(&tmpdir_a), || {
++            assert_build_status(&flox, &mut env, &package_name, Some(false), true)
++        });
++        let store_path_a = result_dir(&env_path, &package_name).read_link().unwrap();
++        fs::remove_file(result_dir(&env_path, &package_name)).unwrap();
++
++        temp_env::with_var("TMPDIR", Some(&tmpdir_b), || {
++            assert_build_status(&flox, &mut env, &package_name, Some(false), true)
++        });
++        let store_path_b = result_dir(&env_path, &package_name).read_link().unwrap();
++
++        assert_eq!(store_path_a, store_path_b);
 +    }
- }
- 
- /// A guard for a file containing upgrade information,
-@@ -212,8 +240,6 @@ mod tests {
-     use std::sync::mpsc;
-     use std::time::Duration;
- 
--    use flox_manifest::lockfile::Lockfile;
--
-     use super::*;
- 
++
      #[test]
-@@ -289,6 +315,7 @@ mod tests {
-                 new_lockfile: Lockfile::default(),
-                 store_path: None,
-             },
-+            check_failed: false,
-         });
- 
-         drop(locked);
-@@ -310,6 +337,7 @@ mod tests {
-                 new_lockfile: Lockfile::default(),
-                 store_path: None,
-             },
-+            check_failed: false,
-         };
-         let _ = locked.info_mut().insert(info.clone());
-         locked.commit().unwrap();
-@@ -319,4 +347,69 @@ mod tests {
-         let guard = UpgradeInformationGuard::read_in(temp_dir.path()).unwrap();
-         assert_eq!(guard.info(), &Some(info));
+     fn build_sandbox_off_as_default() {
+         let package_name = String::from("foo");
+@@ -3600,6 +3644,90 @@ mod tests {
+         assert_eq!(out_content, "Hello, World!\n");
      }
-+
-+    /// A record of a successful check as every CLI version writes it, and as
-+    /// versions without `check_failed` expect to read it.
-+    fn successful_check_record(lockfile: &serde_json::Value) -> serde_json::Value {
-+        serde_json::json!({
-+            "last_checked": "+001970-01-01T00:00:00.000000000Z",
-+            "upgrade_result": {
-+                "old_lockfile": lockfile,
-+                "new_lockfile": lockfile,
-+                "store_path": null,
-+            },
-+        })
-+    }
-+
-+    fn successful_check(lockfile: Lockfile) -> UpgradeInformation {
-+        UpgradeInformation {
-+            last_checked: OffsetDateTime::UNIX_EPOCH,
-+            upgrade_result: UpgradeResult {
-+                old_lockfile: Some(lockfile.clone()),
-+                new_lockfile: lockfile,
-+                store_path: None,
-+            },
-+            check_failed: false,
-+        }
-+    }
-+
+ 
++    /// The directory is in `/tmp`, which every account can write to, and
++    /// what the build leaves in `$out` becomes the package. The length
++    /// matters because the package builder replaces the `$out` path with the
++    /// store path inside compiled files.
 +    #[test]
-+    fn reads_record_without_check_failed_as_successful_check() {
-+        let lockfile = serde_json::to_value(Lockfile::default()).unwrap();
++    fn local_build_out_is_in_private_dir_and_as_long_as_store_path() {
++        let package_name = String::from("foo");
 +
-+        let info: UpgradeInformation =
-+            serde_json::from_value(successful_check_record(&lockfile)).unwrap();
++        let manifest = formatdoc! {r#"
++            version = 1
 +
-+        assert_eq!(info, successful_check(Lockfile::default()));
++            [build.{package_name}]
++            sandbox = "off"
++            command = '''
++                mkdir -p $out/bin
++                echo "$out" > out-path
++            '''
++        "#};
++
++        let (flox, _temp_dir_handle) = flox_instance();
++        let mut env = new_path_environment(&flox, &manifest);
++        let env_path = env.parent_path().unwrap();
++
++        assert_build_status(&flox, &mut env, &package_name, None, true);
++        let out_path = fs::read_to_string(env_path.join("out-path")).unwrap();
++        let out_path = PathBuf::from(out_path.trim_end());
++        let out_dir = fs::symlink_metadata(out_path.parent().unwrap()).unwrap();
++        let store_path = result_dir(&env_path, &package_name).read_link().unwrap();
++        let current_uid = fs::metadata(&flox.temp_dir).unwrap().uid();
++
++        assert_eq!(
++            (
++                out_dir.is_dir(),
++                out_dir.uid(),
++                out_dir.mode() & 0o777,
++                out_path.as_os_str().len(),
++            ),
++            (true, current_uid, 0o700, store_path.as_os_str().len()),
++            "$out was {out_path:?}"
++        );
 +    }
 +
++    /// The builder keeps the build script it runs in this directory, so a
++    /// symlink there would let whoever made it choose where the script is
++    /// read from.
 +    #[test]
-+    fn writes_successful_check_without_check_failed() {
-+        let lockfile = serde_json::to_value(Lockfile::default()).unwrap();
++    fn build_refuses_temp_dir_that_is_a_symlink() {
++        let package_name = String::from("foo");
 +
-+        let written = serde_json::to_value(successful_check(Lockfile::default())).unwrap();
++        let manifest = formatdoc! {r#"
++            version = 1
 +
-+        assert_eq!(written, successful_check_record(&lockfile));
-+    }
++            [build.{package_name}]
++            sandbox = "off"
++            command = "mkdir -p $out/bin"
++        "#};
 +
-+    #[test]
-+    fn reads_record_with_check_failed_as_failed_check() {
-+        let lockfile = serde_json::to_value(Lockfile::default()).unwrap();
-+        let record = serde_json::json!({
-+            "last_checked": "+001970-01-01T00:00:00.000000000Z",
-+            "upgrade_result": {
-+                "old_lockfile": lockfile,
-+                "new_lockfile": lockfile,
-+                "store_path": null,
-+            },
-+            "check_failed": true,
-+        });
++        let (flox, _temp_dir_handle) = flox_instance();
++        let mut env = new_path_environment(&flox, &manifest);
 +
-+        let info: UpgradeInformation = serde_json::from_value(record).unwrap();
-+
-+        assert_eq!(info, UpgradeInformation {
-+            last_checked: OffsetDateTime::UNIX_EPOCH,
-+            ..UpgradeInformation::failed_check(Lockfile::default())
-+        });
-+    }
- }
++        let tmpdir = flox.temp_dir.join("tmpdir");
++        let symlink_target = flox.temp_dir.join("symlink-target");
++        fs::create_dir(&tmpdir).unwrap();
++        fs::create_dir(&symlink_target).unwrap();
++        fs::set_permissions(&symlink_target, fs::Permissions::from_mode(0o700)).unwrap();
++        let current_uid = fs::metadata(&tmpdir).unwrap().uid();
++        let user_tmpdir = tmpdir.join(format!("flox-{cur
 ```
 
-**File**: `cli/flox/src/commands/activate.rs` (modified, +3/-0)
+**File**: `cli/flox/src/utils/catalog_lock.rs` (modified, +1/-1)
 ```diff
-@@ -1429,6 +1429,7 @@ mod upgrade_notification_tests {
- 
-                 store_path: None,
-             },
-+            check_failed: false,
-         });
- 
-         locked.commit().unwrap();
-@@ -1573,6 +1574,7 @@ mod upgrade_notification_tests {
- 
-                     store_path: None,
-                 },
-+                check_failed: false,
-             });
- 
-             locked.commit().unwrap();
-@@ -1621,6 +1623,7 @@ mod upgrade_notification_tests {
-             let _ = locked.info_mut().insert(UpgradeInformation {
-                 last_checked: OffsetDateTime::now_utc(),
-                 upgrade_result,
-+                check_failed: false,
-             });
- 
-             locked.commit().unwrap();
+@@ -92,7 +92,7 @@ impl BuildLockGuard {
+             // containing whitespace, and the ephemeral path reaches make's
+             // word-splitting positions. The system temp dir shares the
+             // whitespace-free assumption the makefile's own PROJECT_TMPDIR
+-            // (`$(TMPDIR)/<hash>`) already makes. This deliberately sits
++            // (`$(TMPDIR)/flox-<uid>/<hash>`) already makes. This deliberately sits
+             // outside flox's centralized per-process temp cleanup; the
+             // guard's drop removes the file instead, or keeps it when
+             // diagnostic retention is enabled.
 ```
 
-**File**: `cli/flox/src/commands/check_for_upgrades.rs` (modified, +315/-35)
+**File**: `package-builder/build-manifest.nix` (modified, +0/-1)
 ```diff
-@@ -4,6 +4,7 @@ use std::time::SystemTime;
- use anyhow::{Context, Result};
- use bpaf::{Bpaf, Parser};
- use flox_core::log_file_format_upgrade_check;
-+use flox_manifest::lockfile::Lockfile;
- use flox_rust_sdk::flox::Flox;
- use flox_rust_sdk::models::environment::{
-     ConcreteEnvironment,
-@@ -40,11 +41,13 @@ fn parse_uninitialized_environment_json<T: DeserializeOwned>() -> impl Parser<T>
-         .parse(|string: String| serde_json::from_str::<T>(&string))
- }
- 
--#[derive(Debug, PartialEq)]
-+#[derive(Debug)]
- enum ExitBranch {
-     LockTaken,
-     AlreadyChecked,
-     Checked,
-+    /// The dry upgrade failed and the failure was recorded.
-+    CheckFailed(EnvironmentError),
- }
- 
- impl CheckForUpgrades {
-@@ -72,23 +75,35 @@ impl CheckForUpgrades {
- 
-         let mut environment = self.environment.into_concrete_environment(&flox, None)?;
- 
--        let check_exit_branch = check_for_package_upgrades(
-+        check_for_upgrades_and_remote_state(
-             &flox,
-             &mut environment,
-             Duration::seconds(self.check_timeout),
--        )?;
--        match check_exit_branch {
--            ExitBranch::Checked => update_remote_environment_state(&flox, &environment)?,
--            // `check_exit_branch` determined,
--            // that we are already concurrently checking for updates (LockTaken)
--            // or we have `AlreadyChecked` for updates recently (within self.check_timeout)
--            // and there have been no local changes (to the lockfile).
--            //
--            // Use either case, use this to throttle environment fetches.
--            ExitBranch::LockTaken | ExitBranch::AlreadyChecked => {},
--        }
-+        )
-+    }
-+}
- 
--        Ok(())
-+/// Check for package upgrades and, unless the check was skipped, fetch the
-+/// environment's remote state.
-+///
-+/// The remote fetch is throttled by the upgrade check's cooldown,
-+/// so it runs whenever the check runs, including when the check fails.
-+/// A failed check's error is returned after the fetch, so it reaches the
-+/// check's log file; a fetch error in that case is only logged.
-+fn check_for_upgrades_and_remote_state(
-+    flox: &Flox,
-+    environment: &mut ConcreteEnvironment,
-+    timeout: Duration,
-+) -> Result<()> {
-+    match check_for_package_upgrades(flox, environment, timeout)? {
-+        ExitBranch::LockTaken | ExitBranch::AlreadyChecked => Ok(()),
-+        ExitBranch::Checked => Ok(update_remote_environment_state(flox, environment)?),
-+        ExitBranch::CheckFailed(check_error) => {
-+            if let Err(fetch_error) = update_remote_environment_state(flox, environment) {
-+                debug!(error = ?fetch_error, "Failed to fetch remote environment state");
-+            }
-+            Err(check_error.into())
-+        },
-     }
- }
- 
-@@ -122,6 +137,8 @@ fn check_for_package_upgrades(
-         return Ok(ExitBranch::LockTaken);
-     };
- 
-+    let current_lockfile: Lockfile = environment.lockfile(flox)?.into();
-+
-     // When logged out, skip the catalog resolve entirely and record a no-op
-     // result instead. old_lockfile == new_lockfile means diff() is empty,
-     // so no false upgrade notification is shown. Recording last_checked here
-@@ -130,28 +147,40 @@ fn check_for_package_upgrades(
-     // state on every activation (DEV-324).
-     let upgrade_result = if flox.auth_context.is_unauthenticated() {
-         debug!("Not logged in; skipping package upgrade resolve.");
--        let current_lockfile = environment.lockfile(flox)?.into();
--        UpgradeResult {
--            old_lockfile: Some(environment.lockfile(flox)?.into()),
--            new_lockfile: current_lockfile,
-+        Ok(UpgradeResult {
-+            old_lockfile: Some(current_lockfile.clone()),
-+            new_lockfile: current_lockfile.clone(),
-             store_path: None,
--        }
-+        })
-     } else {
-         info_span!("check-upgrade", progress = "Performing dry upgrade")
-             .entered()
--            .in_scope(|| environment.dry_upgrade(flox, &[]))?
-+            .in_scope(|| environment.dry_upgrade(flox, &[]))
-     };
- 
--    let new_info = UpgradeInformation {
--        last_checked: OffsetDateTime::now_utc(),
--        upgrade_result,
-+    // A failure is recorded too, so that a check that keeps failing, such as
-+    // a resolve the catalog refuses, reruns once per `timeout` rather than on
-+    // every activation.
-+    let (new_info, exit_branch) = match upgrade_result {
-+        Ok(upgrade_result) => (
-+            UpgradeInformation {
-+                last_checked: OffsetDateTime::now_utc(),
-+                upgrade_result,
-+                check_failed: false,
-+            },
-+            ExitBranch::Checked,
-+        ),
-+        Err(err) => (
-+            UpgradeInformation::failed_check(current_lockfile),
-+            ExitBranch::CheckFailed(err),
-+        ),
-     };
- 
-     let _ = locked.info_mut().insert(new_info);
- 
-     locked.commit()?;
- 
--    Ok(ExitBranch::Checked)
-+    Ok(exit_branch)
- }
- 
- /// Fetch remot
+@@ -78,7 +78,6 @@ pkgs.runCommand name
+       buildInputs # required to include build wrapper environment in NIX_LDFLAGS
+       flox-env-package # required to bring in all dependencies
+       develop-copy-env-package # shallow copy with no dependencies
+-      srcTarball
+       buildDepInputs
+       pname
+       version
 ```
 
-**File**: `cli/flox/src/commands/list.rs` (modified, +35/-2)
+**File**: `package-builder/flox-build.mk` (modified, +47/-6)
 ```diff
-@@ -72,7 +72,7 @@ enum UpgradesStatus {
-     ChangedSinceCheck,
-     /// Upgrades are available for other systems but not the current one.
-     OtherSystemsOnly,
--    /// The cache file does not exist (no background check has run yet).
-+    /// No background check has run yet, or the last one failed.
-     NotChecked,
-     /// The cache exists and all packages are up to date.
-     None,
-@@ -540,6 +540,10 @@ impl List {
-             return Ok((UpgradesStatus::NotChecked, None));
-         };
+@@ -68,6 +68,7 @@ _find := $(call __package_bin,$(__findutils),find)
+ _git := $(call __package_bin,$(__gitMinimal),git)
+ _grep := $(call __package_bin,$(__gnugrep),grep)
+ _head := $(call __package_bin,$(__coreutils),head)
++_id := $(call __package_bin,$(__coreutils),id)
+ _jq := $(call __package_bin,$(__jq),jq)
+ _mkdir := $(call __package_bin,$(__coreutils),mkdir)
+ _mktemp := $(call __package_bin,$(__coreutils),mktemp)
+@@ -81,6 +82,7 @@ _rm := $(call __package_bin,$(__coreutils),rm)
+ _sed := $(call __package_bin,$(__gnused),sed)
+ _sha256sum := $(call __package_bin,$(__coreutils),sha256sum)
+ _sort := $(call __package_bin,$(__coreutils),sort)
++_stat := $(call __package_bin,$(__coreutils),stat)
+ _tar := $(call __package_bin,$(__gnutar),tar)
+ _touch := $(call __package_bin,$(__coreutils),touch)
+ _t3 := $(call __package_bin,$(__t3),t3) --relative $(if $(NO_COLOR),,--forcecolor)
+@@ -133,9 +135,48 @@ TMPDIR ?= /tmp
+ # Record PWD once, to be used throughout the Makefile.
+ PWD := $(shell $(_pwd))
  
-+        if info.check_failed {
-+            return Ok((UpgradesStatus::NotChecked, None));
-+        }
++# The builder keeps its files in /tmp and $(TMPDIR), which other accounts on
++# the machine can write to, so it puts them in a directory of this name that
++# only the current user can enter.
++_uid := $(shell $(_id) -u)
++_user_dirname := flox-$(_uid)
 +
-         let checked_at = info
-             .last_checked
-             .format(&Rfc3339)
-@@ -968,8 +972,13 @@ mod tests {
-     };
-     use flox_manifest::test_helpers::with_latest_schema;
-     use flox_rust_sdk::flox::test_helpers::flox_instance;
--    use flox_rust_sdk::models::environment::path_environment::test_helpers::new_path_environment_in;
-+    use flox_rust_sdk::models::environment::path_environment::test_helpers::{
-+        new_path_environment_from_env_files,
-+        new_path_environment_in,
-+    };
-+    use flox_rust_sdk::providers::upgrade_checks::UpgradeInformation;
-     use flox_rust_sdk::utils::logging::test_helpers::test_subscriber_message_only;
-+    use flox_test_utils::GENERATED_DATA;
-     use flox_test_utils::manifests::FORMER_DEFAULT_SYSTEMS;
-     use indoc::indoc;
-     use pretty_assertions::assert_eq;
-@@ -1896,4 +1905,28 @@ mod tests {
-             "\n    version = 1\n\n    [options]\n"
-         );
-     }
++# $(call ensure_private_dir,<dir>) creates <dir> if it is missing, and stops
++# make unless <dir> is then a directory, not a symlink, that the current user
++# owns and that grants group and other no access. All three facts come from
++# one lstat: tests that each stat the path, some following symlinks, would let
++# another account swap the entry between them. After that lstat another
++# account can no longer replace <dir>, provided <dir>'s parent is sticky, as
++# /tmp is, or is itself closed to other accounts. The stat runs in the C locale
++# because %F prints a translated file type ("Verzeichnis") where the
++# coreutils on PATH have translations. Call it as make reads the
++# makefile and not from a recipe, because the clean targets remove files
++# beneath PROJECT_TMPDIR and depend on no recipe that could hold the check.
++define ensure_private_dir =
++$(if $(shell $(_mkdir) -m 0700 $(1) 2>/dev/null; \
++    [[ "$$(LC_ALL=C $(_stat) --format=%F:%u:%a $(1) 2>/dev/null)" =~ ^directory:$(_uid):[0-7]?700$$ ]] && echo ok),, \
++  $(error Could not use '$(1)' to hold build files. It must be a directory that you own, that is not a symlink, and that has mode 0700. Remove it, or have its owner remove it, and build again))
++endef
 +
-+    /// A failed background check knows nothing about upgrades, so it must not
-+    /// read as "none" or carry a check time.
-+    #[test]
-+    fn upgrades_status_of_failed_check_is_not_checked() {
-+        let (flox, _tempdir) = flox_instance();
-+        let environment =
-+            new_path_environment_from_env_files(&flox, GENERATED_DATA.join("envs/hello"));
-+        let mut environment = ConcreteEnvironment::Path(environment);
-+        let lockfile: Lockfile = environment.lockfile(&flox).unwrap().into();
++# Local manifest builds write their output beneath BUILD_OUT_DIR. It is in
++# /tmp whatever TMPDIR is, because an output's path has a fixed length (see
++# _out_hash_len) and must stay the same from one build to the next.
++BUILD_OUT_DIR := /tmp/$(_user_dirname)
++$(call ensure_private_dir,$(BUILD_OUT_DIR))
 +
-+        let guard = UpgradeInformationGuard::read_in(environment.cache_path().unwrap()).unwrap();
-+        let mut locked = guard.lock_if_unlocked().unwrap().unwrap();
-+        let _ = locked
-+            .info_mut()
-+            .insert(UpgradeInformation::failed_check(lockfile.clone()));
-+        locked.commit().unwrap();
++# A local manifest build's output path is "$(BUILD_OUT_DIR)/<hash>-<name>".
++# build-manifest.nix replaces that path with the package's store path,
++# "/nix/store/<32 chars>-<name>", inside compiled files, which requires the
++# two to have the same strlen, so the hash gives up the characters that
++# BUILD_OUT_DIR has over "/nix/store".
++_out_hash_len := $(shell \
++  store=/nix/store; dir=$(BUILD_OUT_DIR); echo $$((32 + $${#store} - $${#dir})))
 +
-+        let (status, checked_at) =
-+            List::get_upgrades_status(&flox, &mut environment, &lockfile).unwrap();
-+
-+        assert!(matches!(status, UpgradesStatus::NotChecked), "{status:?}");
-+        assert_eq!(checked_at, None);
-+    }
- }
-```
-
-**File**: `cli/tests/activate.bats` (modified, +21/-0)
-```diff
-@@ -5452,6 +5452,27 @@ Setting PATH from .bashrc"
-     assert_output false # lockfile content should differ due to upgrade
- }
+ # Create a project-specific TMPDIR variable so we don't have path clash
+ # between the same package name built from different project directories.
+-PROJECT_TMPDIR := $(TMPDIR)/$(shell echo $(PWD) | $(_sha256sum) | $(_head) -c8)
++_user_tmpdir := $(TMPDIR)/$(_user_dirname)
++$(call ensure_private_dir,$(_user_tmpdir))
++PROJECT_TMPDIR := $(_user_tmpdir)/$(shell echo $(PWD) | $(_sha256sum) | $(_head) -c8)
  
-+# bats test_tags=activate:upgrade-checks
-+@test "a failed background upgrade check is recorded" {
-+  skip_x86_64_darwin_replay
-+    project_setup_common
-+    unset _FLOX_TESTING_DISABLE_BG_SIDE_EFFECTS # allow background checks for this test
-+    "$FLOX_BIN" init
-+    _FLOX_USE_CATALOG_MOCK="$GENERATED_DATA/resolve/old_hello.yaml" "$FLOX_BIN" install hello
-+
-+    # This recording has no response for the check's resolve, so the check fails.
-+    _FLOX_USE_CATALOG_MOCK="$GENERATED_DATA/resolve/badpkg.yaml" "$FLOX_BIN" activate -c true
-+
-+    # The only check to run fails, so the file appears only if the detached
-+    # process records the failure; the wait is what fails otherwise.
-+    timeout 5s bash -c "while [ ! -f .flox/cache/upgrade-checks.json ]; do sleep 0.1; done"
-+
-+    # The record is a failure that reports no upgrades.
-+    run jq '.check_failed and .upgrade_result.new_lockfile == .upgrade_result.old_lockfile' .flox/cache/upgrade-checks.json
-+    assert_success
-+    assert_output true
-+}
-+
- # =============================================================================
- # Nested activation PATH/MANPATH tests and helpers
- # =============================================================================
+ # Use the wildcard operator to identify builds in the provided $FLOX_ENV.
+ MANIFEST_BUILDS := $(wildcard $(FLOX_ENV)/package-builds.d/*)
+@@ -274,10 +315,10 @@ define COMMON_BUILD_VARS_template =
+   $(eval _pvarname = $(call mkVarname,$(_pname)))
+   # Define build-specific result symlink basename.
+   $(eval $(_pvarname)_result = result-$(_pname))
+-  # Compute 32-character stable string for use in stable path generation
+-  # based on hash of pname, current working directory and FLOX_ENV.
++  # Compute stable string of _out_hash_len characters for use in stable path
++  # generation based on hash of pname, current working directory and FLOX_ENV.
+   $(eval $(_pvarname)_hash = $(shell ( \
+-    ( echo $(_pname) $(PWD) ) | $(_sha256sum) | $(_head) -c32)))
++    ( echo $(_pname) $(PWD) ) | $(_sha256sum) | $(_head) -c$(_out_hash_len))))
+   # And while we're at it, set a temporary basename in PROJECT_TMPDIR which
+   # is a directory based on hash of pwd.
+   $(eval $(_pvarname)_tmpBasename = $(PROJECT_TMPDIR)/$(_pname))
+@@ -429,7 +470,7 @@ define BUILD_local_template =
+   # Set temp outpath of same strlen as eventual package storePath using the
+   # 32-char hash previously derived from the package name, current working
+   # directory and FLOX_ENV.
+-  $(eval $(_pvarname)_out = /tmp/store_$($(_pvarname)_hash)-$(_name))
++  $(eval $(_p
 ```
 
 ---
 
-### Incident Patch 2: `bf2bd34e` (2026-12-10)
-**Commit Message**: fix(buildenv): also catch missing host locks for flakes and store-path packages (#4970)
+### Incident Patch 2: `56c63a19` (2026-12-10)
+**Commit Message**: fix(build): keep a build's temporary files in a per-user directory
 
-## Proposed Changes
+The package builder kept its files at two paths that another account on
+the machine could create first. One was the temporary output of a
+manifest build whose sandbox is not "pure", at
+`/tmp/store_<hash>-<name>`: when another account owned an entry at that
+path, the build could not remove it and went on to build into it. The
+other was the directory of working files that every build kept at
+`$TMPDIR/<8 hex digits>`, which is in `/tmp` when `TMPDIR` is unset. For
+a manifest build those files include the build script that the build
+then ran, so an account that created that directory first could replace
+the script before the build ran it.
 
-Error in buildenv when attempting to build a lock that has flakes or
-store-paths only locked for some other system. We previously errored for
-catalog packages only.
+The output now goes to `/tmp/flox-<uid>/<hash>-<name>` and the working
+files to `$TMPDIR/flox-<uid>/<8 hex digits>`. Make now stops, whatever
+the target, unless each `flox-<uid>` directory is a directory, not a
+symlink, that the current user owns with mode 0700. A cleanup of the
+output path that fails now stops the build, and a `$TMPDIR` that does
+not exist is now refused, where Flox used to create it.
 
-DEV-505 overstates the severity of not erroring on unsupported systems.
-We already errored appropriately for catalog packages. We don't need to
-error for an environment with no packages of any kind, because we don't
-need to be defensive on a platform we don't support
+Each package built with a sandbox other than "pure" gets a new store
+path on its 
 
-## Release Notes
-
-NA
-
-**File**: `cli/flox-rust-sdk/src/providers/buildenv.rs` (modified, +80/-9)
+**File**: `cli/flox-rust-sdk/src/providers/build.rs` (modified, +85/-1)
 ```diff
-@@ -1,4 +1,4 @@
--use std::collections::HashMap;
-+use std::collections::{BTreeSet, HashMap};
- use std::ffi::OsStr;
- use std::fmt::Display;
- use std::path::{Path, PathBuf};
-@@ -20,7 +20,7 @@ use flox_manifest::lockfile::{
-     PackageToList,
- };
- use flox_manifest::parsed::Inner;
--use flox_manifest::parsed::latest::SelectedOutputs;
-+use flox_manifest::parsed::latest::{ManifestPackageDescriptor, SelectedOutputs};
- use flox_manifest::raw::RETIRED_SYSTEM;
- use floxhub_client::{CatalogClientTrait, FloxhubClientError, ResolveAuthError, StoreInfo};
- use indoc::formatdoc;
-@@ -1568,17 +1568,33 @@ pub fn materialise_with_retry<T>(
- }
+@@ -1580,7 +1580,7 @@ mod license_tests {
+ #[cfg(test)]
+ mod tests {
+     use std::fs::{self, File};
+-    use std::os::unix::fs::PermissionsExt;
++    use std::os::unix::fs::{MetadataExt, PermissionsExt};
+     use std::os::unix::process::ExitStatusExt;
  
- /// Verify that a lockfile's inferred implicit systems include `system`.
--///
--/// [Lockfile::implicit_resolved_systems] returns no signal for explicitly
--/// scoped environments or packages, which don't participate in this check.
- fn check_lockfile_has_current_system(
-     lockfile: &Lockfile,
-     system: &str,
- ) -> Result<(), BuildEnvError> {
--    let Some(locked_systems) = lockfile.implicit_resolved_systems()? else {
-+    let manifest = lockfile.migrated_manifest()?;
-+    let manifest = manifest.as_latest_schema();
-+    if manifest.options.systems.is_some() {
-         return Ok(());
--    };
--    if locked_systems.contains(system) {
+     use anyhow::Context;
+@@ -3600,6 +3600,90 @@ mod tests {
+         assert_eq!(out_content, "Hello, World!\n");
+     }
+ 
++    /// The directory is in `/tmp`, which every account can write to, and
++    /// what the build leaves in `$out` becomes the package. The length
++    /// matters because the package builder replaces the `$out` path with the
++    /// store path inside compiled files.
++    #[test]
++    fn local_build_out_is_in_private_dir_and_as_long_as_store_path() {
++        let package_name = String::from("foo");
++
++        let manifest = formatdoc! {r#"
++            version = 1
++
++            [build.{package_name}]
++            sandbox = "off"
++            command = '''
++                mkdir -p $out/bin
++                echo "$out" > out-path
++            '''
++        "#};
++
++        let (flox, _temp_dir_handle) = flox_instance();
++        let mut env = new_path_environment(&flox, &manifest);
++        let env_path = env.parent_path().unwrap();
++
++        assert_build_status(&flox, &mut env, &package_name, None, true);
++        let out_path = fs::read_to_string(env_path.join("out-path")).unwrap();
++        let out_path = PathBuf::from(out_path.trim_end());
++        let out_dir = fs::symlink_metadata(out_path.parent().unwrap()).unwrap();
++        let store_path = result_dir(&env_path, &package_name).read_link().unwrap();
++        let current_uid = fs::metadata(&flox.temp_dir).unwrap().uid();
++
++        assert_eq!(
++            (
++                out_dir.is_dir(),
++                out_dir.uid(),
++                out_dir.mode() & 0o777,
++                out_path.as_os_str().len(),
++            ),
++            (true, current_uid, 0o700, store_path.as_os_str().len()),
++            "$out was {out_path:?}"
++        );
 +    }
 +
-+    let locked_systems: BTreeSet<_> = lockfile
-+        .packages
-+        .iter()
-+        .filter(
-+            |package| match manifest.install.inner().get(package.install_id()) {
-+                Some(ManifestPackageDescriptor::Catalog(pkg)) => pkg.systems.is_none(),
-+                Some(ManifestPackageDescriptor::FlakeRef(pkg)) => pkg.systems.is_none(),
-+                // We currently lock an unscoped store path for every environment system,
-+                // even if the path contains a platform-specific binary. If that changes,
-+                // revisit using store-path locks to infer the environment's systems.
-+                Some(ManifestPackageDescriptor::StorePath(pkg)) => pkg.systems.is_none(),
-+                None => false,
-+            },
-+        )
-+        .map(|package| package.system().clone())
-+        .collect();
-+    if locked_systems.is_empty() || locked_systems.contains(system) {
-         return Ok(());
-     }
-     Err(BuildEnvError::LockfileMissingCurrentSystem {
-@@ -3652,8 +3668,15 @@ mod join_realise_results_tests {
- mod current_system_check_tests {
-     use flox_core::Version;
-     use flox_manifest::interfaces::AsTypedOnlyManifest;
--    use flox_manifest::lockfile::test_helpers::fake_catalog_package_lock;
-+    use flox_manifest::lockfile::test_helpers::{
-+        fake_catalog_package_lock,
-+        fake_flake_installable_lock,
-+        fake_store_path_lock,
-+    };
-     use flox_manifest::parsed::latest::{ManifestLatest, ManifestPackageDescriptor};
-+    use flox_manifest::raw::test_helpers::mk_test_manifest_from_contents;
-+    use flox_manifest::test_helpers::with_latest_schema;
-+    use indoc::indoc;
- 
-     use super::*;
- 
-@@ -3714,6 +3737,54 @@ mod current_system_check_tests {
-         assert!(check_lockfile_has_current_system(&lockfile, "x86_64-linux").is_ok());
-     }
- 
++    /// The builder keeps the build script it runs in this directory, so a
++    /// symlink there would let whoever made it choose where the script is
++    /// read from.
 +    #[test]
-+    fn missing_host_lock_for_store_path_is_allowed_only_with_explicit_package_systems() {
-+        let (_, _, darwin_store_path) = fake_store_path_lock("probe");
-+        let manifest = mk_test_manifest_from_contents(with_latest_schema(indoc! {r#"
-+            [install.probe_install_id]
-+            store-path = "/nix/store/probe"
-+            systems = ["aarch64-darwin"]
-+        "#}));
-+        let lockfile = lockfile_with_packages(manifest.as_latest_schema(), vec![
-+            darwin_store_path.clone().into(),
++    fn build_refuses_temp_dir_that_is_a_symlink() {
++        let package_name = String::from("foo");
++
++        let manifest = formatdoc! {r#"
++            version = 1
++
++            [build.{package_name}]
++            sandbox = "off"
++            command = "mkdir -p $out/bin"
++        "#};
++
++        let (flox, _temp_dir_handle) = flox_instance();
++        let mut env = new_path_environment(&flox, &manifest);
++
++        let tmpdir = flox.temp_dir.join("tmpdir");
++        let symlink_target = flox.temp_dir.join("symlink-target");
++        fs::create_dir(&tmpdir).unwrap();
++        fs::create_dir(&symlink_target).unwrap();
++        fs::set_permissions(&symlink_target, fs::Permissions::from_mode(0o700)).unwrap();
++        let current_uid = fs::metadata(&tmpdir).unwrap().uid();
++        let user_tmpdir = tmpdir.join(format!("flox-{current_uid}"));
++        std::os::unix::fs::symlink(&symlink_target, &user_tmpdir).unwrap();
++
++        let output = temp_env::with_var("TMPDIR", Some(&tmpdir), || {
++            assert_build_status(&flox, &mut env, &package_name, None, false)
++        });
++
++        let expected_output = format!(
++            "Could not use '{}' to hold build files.",
++            user_tmpdir.display()
++        );
++        assert!(
++            output.stderr.contains(&expected_output),
++            "{}",
++            output.stderr
++        );
++    }
++
+     fn build_script_persisted(mode: &str, succeed: bool) {
+         let package_name = String::from("foo");
+ 
+```
+
+**File**: `cli/flox/src/utils/catalog_lock.rs` (modified, +1/-1)
+```diff
+@@ -92,7 +92,7 @@ impl BuildLockGuard {
+             // containing whitespace, and the ephemeral path reaches make's
+             // word-splitting positions. The system temp dir shares the
+             // whitespace-free assumption the makefile's own PROJECT_TMPDIR
+-            // (`$(TMPDIR)/<hash>`) already makes. This deliberately sits
++            // (`$(TMPDIR)/flox-<uid>/<hash>`) already makes. This deliberately sits
+             // outside flox's centralized per-process temp cleanup; the
+             // guard's drop removes the file instead, or keeps it when
+             // diagnostic retention is enabled.
+```
+
+**File**: `package-builder/flox-build.mk` (modified, +45/-6)
+```diff
+@@ -68,6 +68,7 @@ _find := $(call __package_bin,$(__findutils),find)
+ _git := $(call __package_bin,$(__gitMinimal),git)
+ _grep := $(call __package_bin,$(__gnugrep),grep)
+ _head := $(call __package_bin,$(__coreutils),head)
++_id := $(call __package_bin,$(__coreutils),id)
+ _jq := $(call __package_bin,$(__jq),jq)
+ _mkdir := $(call __package_bin,$(__coreutils),mkdir)
+ _mktemp := $(call __package_bin,$(__coreutils),mktemp)
+@@ -81,6 +82,7 @@ _rm := $(call __package_bin,$(__coreutils),rm)
+ _sed := $(call __package_bin,$(__gnused),sed)
+ _sha256sum := $(call __package_bin,$(__coreutils),sha256sum)
+ _sort := $(call __package_bin,$(__coreutils),sort)
++_stat := $(call __package_bin,$(__coreutils),stat)
+ _tar := $(call __package_bin,$(__gnutar),tar)
+ _touch := $(call __package_bin,$(__coreutils),touch)
+ _t3 := $(call __package_bin,$(__t3),t3) --relative $(if $(NO_COLOR),,--forcecolor)
+@@ -133,9 +135,46 @@ TMPDIR ?= /tmp
+ # Record PWD once, to be used throughout the Makefile.
+ PWD := $(shell $(_pwd))
+ 
++# The builder keeps its files in /tmp and $(TMPDIR), which other accounts on
++# the machine can write to, so it puts them in a directory of this name that
++# only the current user can enter.
++_uid := $(shell $(_id) -u)
++_user_dirname := flox-$(_uid)
++
++# $(call ensure_private_dir,<dir>) creates <dir> if it is missing, and stops
++# make unless <dir> is then a directory, not a symlink, that the current user
++# owns and that grants group and other no access. All three facts come from
++# one lstat: tests that each stat the path, some following symlinks, would let
++# another account swap the entry between them. After that lstat another
++# account can no longer replace <dir>, provided <dir>'s parent is sticky, as
++# /tmp is, or is itself closed to other accounts. Call it as make reads the
++# makefile and not from a recipe, because the clean targets remove files
++# beneath PROJECT_TMPDIR and depend on no recipe that could hold the check.
++define ensure_private_dir =
++$(if $(shell $(_mkdir) -m 0700 $(1) 2>/dev/null; \
++    [[ "$$($(_stat) --format=%F:%u:%a $(1) 2>/dev/null)" =~ ^directory:$(_uid):[0-7]?700$$ ]] && echo ok),, \
++  $(error Could not use '$(1)' to hold build files. It must be a directory that you own, that is not a symlink, and that has mode 0700. Remove it, or have its owner remove it, and build again))
++endef
++
++# Local manifest builds write their output beneath BUILD_OUT_DIR. It is in
++# /tmp whatever TMPDIR is, because an output's path has a fixed length (see
++# _out_hash_len) and must stay the same from one build to the next.
++BUILD_OUT_DIR := /tmp/$(_user_dirname)
++$(call ensure_private_dir,$(BUILD_OUT_DIR))
++
++# A local manifest build's output path is "$(BUILD_OUT_DIR)/<hash>-<name>".
++# build-manifest.nix replaces that path with the package's store path,
++# "/nix/store/<32 chars>-<name>", inside compiled files, which requires the
++# two to have the same strlen, so the hash gives up the characters that
++# BUILD_OUT_DIR has over "/nix/store".
++_out_hash_len := $(shell \
++  store=/nix/store; dir=$(BUILD_OUT_DIR); echo $$((32 + $${#store} - $${#dir})))
++
+ # Create a project-specific TMPDIR variable so we don't have path clash
+ # between the same package name built from different project directories.
+-PROJECT_TMPDIR := $(TMPDIR)/$(shell echo $(PWD) | $(_sha256sum) | $(_head) -c8)
++_user_tmpdir := $(TMPDIR)/$(_user_dirname)
++$(call ensure_private_dir,$(_user_tmpdir))
++PROJECT_TMPDIR := $(_user_tmpdir)/$(shell echo $(PWD) | $(_sha256sum) | $(_head) -c8)
+ 
+ # Use the wildcard operator to identify builds in the provided $FLOX_ENV.
+ MANIFEST_BUILDS := $(wildcard $(FLOX_ENV)/package-builds.d/*)
+@@ -274,10 +313,10 @@ define COMMON_BUILD_VARS_template =
+   $(eval _pvarname = $(call mkVarname,$(_pname)))
+   # Define build-specific result symlink basename.
+   $(eval $(_pvarname)_result = result-$(_pname))
+-  # Compute 32-character stable string for use in stable path generation
+-  # based on hash of pname, current working directory and FLOX_ENV.
++  # Compute stable string of _out_hash_len characters for use in stable path
++  # generation based on hash of pname, current working directory and FLOX_ENV.
+   $(eval $(_pvarname)_hash = $(shell ( \
+-    ( echo $(_pname) $(PWD) ) | $(_sha256sum) | $(_head) -c32)))
++    ( echo $(_pname) $(PWD) ) | $(_sha256sum) | $(_head) -c$(_out_hash_len))))
+   # And while we're at it, set a temporary basename in PROJECT_TMPDIR which
+   # is a directory based on hash of pwd.
+   $(eval $(_pvarname)_tmpBasename = $(PROJECT_TMPDIR)/$(_pname))
+@@ -429,7 +468,7 @@ define BUILD_local_template =
+   # Set temp outpath of same strlen as eventual package storePath using the
+   # 32-char hash previously derived from the package name, current working
+   # directory and FLOX_ENV.
+-  $(eval $(_pvarname)_out = /tmp/store_$($(_pvarname)_hash)-$(_name))
++  $(eval $(_pvarname)_out = $(BUILD_OUT_DIR)/$($(_pvarname)_hash)-$(_name))
+ 
+   # Our aim in performing a manifest build is to replicate as closely as
+   # possi
+```
+
+---
+
+### Incident Patch 3: `b69d7fe4` (2026-12-10)
+**Commit Message**: fix(lock): pass flake references to Nix as arguments, not expression text
+
+Flox placed a flake reference between double quotes in a Nix expression
+without escaping it, so a reference that contained `"`, `\` or `${`
+changed the expression that Nix evaluated. The flake locker and the two
+places in `nef-lock-catalog` that evaluate an expression over a
+reference now pass the reference to `nix eval` with `--argstr`, so the
+expression no longer contains the reference.
+
+Passing the reference as an argument was chosen over escaping it into a
+string literal. An escaping function has to reproduce the rules by which
+Nix reads a string literal, and a reference that uses a rule the
+function misses changes the expression again.
+
+Co-Authored-By: Claude Fable 5.2 <[REDACTED_EMAIL]>
+
+**File**: `cli/flox-rust-sdk/src/providers/flake_installable_locker.rs` (modified, +8/-1)
+```diff
+@@ -156,9 +156,16 @@ impl InstallableLocker for Nix {
+         command.arg("--no-write-lock-file");
+         command.arg("--json");
+         command.args(["--system", system.as_ref()]);
++        // Don't format the reference into the expression: Nix would read a `"`
++        // or a `${…}` inside it as syntax. The attrset and the `locked` selector
++        // are required, because `nix eval` calls a top-level function with its
++        // `--argstr` arguments only when it has an attribute to select from the
++        // result.
++        command.args(["--argstr", "flakeRef", &descriptor.flake]);
+         command.args([
+             "--expr",
+-            &format!(r#"builtins.lockFlakeInstallable "{}""#, descriptor.flake),
++            "{ flakeRef }: { locked = builtins.lockFlakeInstallable flakeRef; }",
++            "locked",
+         ]);
+ 
+         debug!(cmd=%command.display(), "running nix evaluation");
+```
+
+**File**: `cli/nef-lock-catalog/src/lock/flakeref.rs` (modified, +21/-8)
+```diff
+@@ -20,10 +20,19 @@ impl TryFrom<&str> for NixFlakeref {
+     type Error = anyhow::Error;
+ 
+     fn try_from(value: &str) -> std::result::Result<Self, Self::Error> {
+-        let expr = format!("builtins.parseFlakeRef \"{value}\"");
+-
+         let mut command = nix::nix_base_command();
+-        command.arg("eval").arg("--json").arg("--expr").arg(expr);
++        command.arg("eval").arg("--json");
++        // Don't format the reference into the expression: Nix would read a `"`
++        // or a `${…}` inside it as syntax. The attrset and the `parsed` selector
++        // are required, because `nix eval` calls a top-level function with its
++        // `--argstr` arguments only when it has an attribute to select from the
++        // result.
++        command.args(["--argstr", "flakeRef", value]);
++        command.args([
++            "--expr",
++            "{ flakeRef }: { parsed = builtins.parseFlakeRef flakeRef; }",
++            "parsed",
 +        ]);
-+        assert!(check_lockfile_has_current_system(&lockfile, "x86_64-linux").is_ok());
-+
-+        let manifest = mk_test_manifest_from_contents(with_latest_schema(
-+            "install.probe_install_id.store-path = '/nix/store/probe'",
-+        ));
-+        let lockfile =
-+            lockfile_with_packages(manifest.as_latest_schema(), vec![darwin_store_path.into()]);
-+        assert!(matches!(
-+            check_lockfile_has_current_system(&lockfile, "x86_64-linux"),
-+            Err(BuildEnvError::LockfileMissingCurrentSystem { .. })
-+        ));
-+    }
-+
-+    #[test]
-+    fn implicitly_scoped_flake_requires_a_host_lock() {
-+        let (_, _, darwin_flake) = fake_flake_installable_lock("flake");
-+        let manifest = mk_test_manifest_from_contents(with_latest_schema(
-+            "install.flake_install_id.flake = 'github:nowhere/exciting#flake'",
-+        ));
-+        let lockfile =
-+            lockfile_with_packages(manifest.as_latest_schema(), vec![darwin_flake.into()]);
-+
-+        assert!(check_lockfile_has_current_system(&lockfile, "aarch64-darwin").is_ok());
-+        let err = check_lockfile_has_current_system(&lockfile, "x86_64-linux").unwrap_err();
-+        let BuildEnvError::LockfileMissingCurrentSystem {
-+            system,
-+            locked_systems,
-+        } = err
-+        else {
-
-```
-
----
-
-### Incident Patch 3: `5abfb19d` (2026-12-09)
-**Commit Message**: fix(lock): keep include priority for former default systems (#4969)
-
-Since #4905, an earlier include's narrower `options.systems` silently
-wins over a later include that lists the four systems older `flox init`
-wrote. Includes now merge with `options.systems` as written, and a
-winning four-system value then counts as unset.
-
-The composer's own `options.systems` are left alone, so an edit that
-adds the four systems to the composer still errors. Included
-environments' files are untouched.
-
-Refs
-[DEV-499](https://linear.app/floxdotdev/issue/DEV-499/handle-x86-64-darwin-when-the-cli-locks),
-the ticket in the "Retire x86_64-darwin" project whose #4905 changed
-this include logic.
-
-<details>
-<summary>Details for reviewers</summary>
-
-**Behavior:** #4905 treated an included environment's four former
-default systems (`aarch64-darwin`, `aarch64-linux`, `x86_64-darwin`,
-`x86_64-linux`) as unset before the merge. With an earlier include
-setting `["aarch64-linux", "x86_64-linux"]` and a later include setting
-the four, the later include no longer won, and the lockfile covered only
-the two Linux systems. Now it locks the three defaults. A composer that
-sets `options.systems` itself still wins.
-
-**
-
-**File**: `cli/flox-rust-sdk/src/providers/lock_manifest.rs` (modified, +165/-20)
-```diff
-@@ -302,16 +302,28 @@ fn retired_system_message(setting: &RetiredSystemSetting, include: Option<&str>)
-     }
- }
  
--/// An included environment's `manifest` with `options.systems` removed if they
--/// are the systems `flox init` used to write into every manifest.
-+/// Drop `merged.options.systems` if it came from an included environment and
-+/// is the systems `flox init` used to write into every manifest.
- ///
--/// The composer can't rewrite an included environment's manifest, so its
-+/// This runs after the merge, on the merged value, so each include's
-+/// `options.systems` keeps the priority it was written with. The composer's
-+/// own systems are left alone: [CoreEnvironment::lock] removes those, and an
-+/// edit that adds them is an error.
-+///
-+/// [CoreEnvironment::lock]: crate::models::environment::CoreEnvironment::lock
-+///
-+/// The composer can't rewrite an included environment's manifest, so the
- /// former default systems are dropped only for the merge, with no message.
--fn include_without_former_default_systems(mut manifest: ManifestLatest) -> ManifestLatest {
--    if is_former_default_systems(manifest.options.systems.as_deref()) {
--        manifest.options.systems = None;
--    }
--    manifest
-+fn without_included_former_default_systems(
-+    mut merged: ManifestLatest,
-+    composer: &ManifestLatest,
-+) -> ManifestLatest {
-+    if composer.options.systems.is_none()
-+        && is_former_default_systems(merged.options.systems.as_deref())
-+    {
-+        merged.options.systems = None;
-+    }
-+    merged
- }
+         let output = command
+             .output()
+@@ -50,12 +59,16 @@ impl TryFrom<Value> for NixFlakeref {
+     fn try_from(value: Value) -> std::result::Result<Self, Self::Error> {
+         let catalog_json = serde_json::to_string(&value)?;
  
- /// Errors that occur during merging a manifest that flox edit can recover from
-@@ -958,11 +970,10 @@ impl LockManifest {
-         let deps = locked_includes
-             .iter()
-             .map(|include| {
--                include.manifest.migrate_typed_only(None).map(|manifest| {
--                    let manifest =
--                        include_without_former_default_systems(manifest.as_latest_schema().clone());
--                    (include.name.clone(), manifest)
--                })
-+                include
-+                    .manifest
-+                    .migrate_typed_only(None)
-+                    .map(|manifest| (include.name.clone(), manifest.as_latest_schema().clone()))
-             })
-             .collect::<Result<Vec<_>, _>>()
-             .map_err(RecoverableMergeError::Migration)?;
-@@ -976,6 +987,7 @@ impl LockManifest {
-         let (merged, warnings) = composite
-             .merge_all(merger)
-             .map_err(RecoverableMergeError::Merge)?;
-+        let merged = without_included_former_default_systems(merged, manifest);
+-        let expr = format!(
+-            "let flakeRef = builtins.fromJSON ''{catalog_json}''; in builtins.flakeRefToString flakeRef"
+-        );
+-
+         let mut command = nix::nix_base_command();
+-        command.arg("eval").arg("--raw").arg("--expr").arg(expr);
++        command.arg("eval").arg("--raw");
++        // Don't format the JSON into the expression, and keep the attrset and
++        // the `url` selector: the comment in `TryFrom<&str>` gives the reasons.
++        command.args(["--argstr", "json", &catalog_json]);
++        command.args([
++            "--expr",
++            "{ json }: { url = builtins.flakeRefToString (builtins.fromJSON json); }",
++            "url",
++        ]);
  
-         // Stitch everything together into a Compose object
-         let compose = Compose {
-@@ -1015,12 +1027,7 @@ impl LockManifest {
-                 include
-                     .manifest
-                     .migrate_typed_only(None)
--                    .is_ok_and(|manifest| {
--                        let manifest = include_without_former_default_systems(
--                            manifest.as_latest_schema().clone(),
--                        );
--                        setting.is_set_by(&manifest, merged)
--                    })
-+                    .is_ok_and(|manifest| setting.is_set_by(manifest.as_latest_schema(), merged))
-             })
-             .map(|include| include.name.clone());
-         Err(ResolveError::RetiredSystem { setting, include })
-@@ -2216,7 +2223,7 @@ mod tests {
-         fake_store_path_lock,
-     };
-     use flox_manifest::parsed::common::{DEFAULT_GROUP_NAME, Include, KnownSchemaVersion, Vars};
--    use flox_manifest::parsed::latest::{PackageDescriptorFlake, PkgGroup};
-+    use flox_manifest::parsed::latest::{Options, PackageDescriptorFlake, PkgGroup};
-     use flox_manifest::raw::test_helpers::{
-         empty_test_migrated_manifest,
-         mk_test_manifest_from_contents,
-@@ -5005,6 +5012,144 @@ mod tests {
-         )
-     }
- 
-+    /// The later include takes priority as written, so its former default
-+    /// systems replace the earlier include's narrower list and then count as
-+    /// unset.
-+    #[test]
-+    fn merge_manifest_later_include_with_former_default_systems_replaces_earlier_list() {
-+        let (flox, tempdir) = flox_instance();
-+        let manifest_contents = with_latest_schema(indoc! {r#"
-+        [include]
-+        environments = [
-+          { dir = "lowest_precedence" },
-+          { dir = "higher_precedence" }
-+        ]
-+        "#});
-+        let manifest = toml_edit::de::from_str::<ManifestLatest>(&manifest_contents).unwrap();
-+
-+        // Lock each included environment as it was before x86_64-darwin was
-+        // retired, since locking now removes the former default systems.
-+        let lowest_precedence_manifest_contents = with_latest_schema(indoc! {r#"
-+        [options]
-+        systems = ["aarch64-linux", "x86_64-linux"]
-+        "#});
-+        let lowest_precedence_path = tempdir.path().join("lowest_precedence");
-+        std::fs::create_dir(&lowest_precedence_path).u
+         let output = command
+             .output()
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #4978** (2026-12-10): docs(man): add meta descriptions to man pages (@Kaysahni)
-- **PR #4976** (2026-12-09): fix(auth): report Kerberos credentials in flox auth status (@gilmishal)
-- **PR #4970** (2026-12-10): fix(buildenv): also catch missing host locks for flakes and store-path packages (@mkenigs-agent[bot])
-- **PR #4969** (2026-12-09): fix(lock): keep include priority for former default systems (@mkenigs-agent[bot])
-- **PR #4968** (2026-12-08): chore(claude): run format hook from the project root (@ysndr)
-- **PR #4967** (closed): fix(buildenv): also catch missing host locks for flakes and store-path packages (@mkenigs-agent[bot])
+- **PR #4996** (2026-12-15): fix(auth): open environments only from the configured or public FloxHub (@nicklewis)
+- **PR #4995** (2026-12-15): fix(activate): refuse to store auto-activation answers for glob-character directories (@mkenigs-agent[bot])
+- **PR #4989** (2026-12-15): fix(build): keep a build's temporary files in a per-user directory (@nicklewis)
+- **PR #4988** (2026-12-15): fix(buildenv): stop nix reading lockfile and catalog values as options (@nicklewis)
+- **PR #4987** (2026-12-15): fix(lock): pass flake references to Nix as arguments, not expression text (@nicklewis)
+- **PR #4986** (closed): fix(activate): apply an auto-activation answer only to the directory it was given for (@nicklewis)
 
 ---
 
@@ -2204,61 +2082,62 @@ sets `options.systems` itself still wins.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. check-for-upgrades): DEV-484 start the cooldown when an upgrade check fails
+## X. build): keep a build's temporary files in a per-user directory
 
 **RULE**:
-When implementing operations in `cli/flox-rust-sdk/src/providers/upgrade_checks.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in flox/flox. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `cli/flox-rust-sdk/src/providers/build.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in flox/flox. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `30a24c58`: check-for-upgrades): DEV-484 start the cooldown when an upgrade check fails. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d56dcee4`: build): keep a build's temporary files in a per-user directory. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `cli/flox-rust-sdk/src/providers/upgrade_checks.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `cli/flox-rust-sdk/src/providers/build.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-use flox_manifest::lockfile::Lockfile;
-    /// Whether the last upgrade check failed.
-    ///
-    /// A failed check is still recorded so that the check is not retried
-    /// until `last_checked` has aged out.
-    /// Its `upgrade_result` is the current lockfile upgraded to itself,
-    /// so that it reports no upgrades.
-    /// CLI versions that predate this field ignore it and read the record as
-    /// a successful check that found no upgrades.
-    /// The field is omitted when `false`,
-    /// so that successful checks are written exactly as those versions write them.
-    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
-    pub check_failed: bool,
-}
+    use std::os::unix::fs::{MetadataExt, PermissionsExt};
+    /// A pure build reads its source only through the tarball's contents, so
+    /// the path of the tarball under `$TMPDIR` must stay out of the
+    /// derivation. The build cache is off because a new cache is stamped
+    /// with the time it was created and would change the path on its own.
+    #[test]
+    fn build_sandbox_pure_store_path_is_independent_of_tmpdir() {
+        let package_name = String::from("foo");
 
-impl UpgradeInformation {
-    /// Record a failed upgrade check of `lockfile`, checked now.
-    pub fn failed_check(lockfile: Lockfile) -> Self {
-        UpgradeInformation {
-            last_checked: OffsetDateTime::now_utc(),
-            upgrade_result: UpgradeResult {
-                old_lockfile: Some(lockfile.clone()),
-                new_lockfile: lockfile,
-                store_path: None,
-            },
-            check_failed: true,
-        }
-    }
-            check_failed: false,
-            check_failed: f
+        let manifest = formatdoc! {r#"
+            version = 1
+
+            [build.{package_name}]
+            sandbox = "pure"
+            command = '''
+                mkdir -p $out/bin
+                echo hello > $out/bin/foo
+            '''
+        "#};
+
+        let (flox, _temp_dir_handle) = flox_instance();
+        let mut env = new_path_environment(&flox, &manifest);
+        let env_path = env.parent_path().unwrap();
+
+        let _git = GitCommandProvider::init(&env_path, false).unwrap();
+
+        let tmpdir_a = flox.temp_dir.join("tmpdir-a");
+        let tmpdir_b = flox.temp_dir.join("tmpdir-b");
+        fs::create_dir(&tmpdir_a).unwrap();
+        fs::create_dir(&tmpdir_b).unwrap();
+
+        temp_env:
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-    use flox_manifest::lockfile::Lockfile;
-
+    use std::os::unix::fs::PermissionsExt;
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `30a24c58` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d56dcee4` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

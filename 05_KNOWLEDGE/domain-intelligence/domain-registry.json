@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-16T12:50:57.546Z",
+  "last_updated": "2026-12-16T13:19:54.948Z",
   "total_records": 4219,
   "domains": {
     "A": {
@@ -11744,8 +11744,8 @@
       "title": "Architecture Intelligence: dkhamsing/open-source-ios-apps Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dkhamsing-open-source-ios-apps-architecture-intelligence-dkhamsing-open-source-i.md",
       "repository": "dkhamsing/open-source-ios-apps",
-      "content_hash": "5c492895331b74bbb65b1940da2be0d52ce677d1e5e67ce1d8c27f485292e896",
-      "created_at": "2026-12-11T14:10:03.210Z"
+      "content_hash": "63905ffaceb1fb1e2fdd794a5325a13e58cac7459cd35e073e128df655774935",
+      "created_at": "2026-12-16T13:19:33.892Z"
     },
     "domain_intelligence-architecture-intelligence-weaviate-weaviate-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-weaviate-weaviate-core-invariants",
@@ -17298,8 +17298,8 @@
       "title": "Architecture Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nucleoidai-nucleoid-architecture-intelligence-nucleoidai-nucleoid-core-invariant.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "c9fe27be07e70b721a68efc460d0ddd2f2fb8ae7197cd30daf33cfb2a95b5b6e",
-      "created_at": "2026-12-16T11:36:50.023Z"
+      "content_hash": "c4c5dad4e09db28234ffbd9c4b5d38957dd2262e2b57927f24c120b256ab4f2c",
+      "created_at": "2026-12-16T13:19:45.696Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -19206,8 +19206,8 @@
       "title": "Architecture Intelligence: GreptimeTeam/greptimedb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-greptimeteam-greptimedb-architecture-intelligence-greptimeteam-greptimedb-core-i.md",
       "repository": "GreptimeTeam/greptimedb",
-      "content_hash": "6784ef2eb40344a61840cf83a4ed815347e069a132598c3119df4127b95ba19f",
-      "created_at": "2026-12-15T06:11:34.912Z"
+      "content_hash": "72ae6a36700ac7cf7ebf6c8341725623ec1ffa946dc2164c234ed50afc106a23",
+      "created_at": "2026-12-16T13:19:45.281Z"
     },
     "domain_intelligence-content-information-intelligence-apache-arrow-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-apache-arrow-learnings-core-invariants",
@@ -21487,8 +21487,8 @@
       "title": "Architecture Intelligence: flox/flox Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-flox-flox-architecture-intelligence-flox-flox-core-invariants.md",
       "repository": "flox/flox",
-      "content_hash": "ee0043bfc4df586f127122ae7e651b71d7d5b3042d9c3e1a45322e7378fc884e",
-      "created_at": "2026-12-11T05:30:29.954Z"
+      "content_hash": "312f6cbd500fb2bf533515e280338bf0275c352c10b47d775724036b652e9adf",
+      "created_at": "2026-12-16T13:19:30.243Z"
     },
     "domain_intelligence-architecture-intelligence-flox-flox-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-flox-flox-learnings-core-invariants",
@@ -21496,8 +21496,8 @@
       "title": "Architecture Intelligence: flox-flox-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-flox-flox-learnings-architecture-intelligence-flox-flox-learnings-core-invariant.md",
       "repository": "flox-flox-learnings",
-      "content_hash": "44d1bd4bd9d2bf65c17cea73107bbfaf67c0be69155f4a8c5cbd23f11306bc81",
-      "created_at": "2026-12-11T05:30:43.932Z"
+      "content_hash": "961999d0ce3b4d28f2ac2c65bec6e1f3f0a6fe88faf3ad0c469bed6862209627",
+      "created_at": "2026-12-16T13:19:50.568Z"
     },
     "DOM-D-8240E8AC": {
       "record_id": "DOM-D-8240E8AC",
@@ -30707,8 +30707,8 @@
       "title": "Research & Knowledge Intelligence: XHToken/Spark-X2.6-4B-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-xhtoken-spark-x2-6-4b-gguf-research-knowledge-intelligence-xhtoken-spark-x2-6.md",
       "repository": "XHToken/Spark-X2.6-4B-GGUF",
-      "content_hash": "214826bf7e4f8dff674ff599655c25f7c2a29ca47d616c3b6984d54154fc07b5",
-      "created_at": "2026-12-08T07:48:17.362Z"
+      "content_hash": "8fe321937e7a85b5744c125434729e31d28e98c5336a8848353e8522934e456e",
+      "created_at": "2026-12-16T13:19:25.281Z"
     },
     "domain_intelligence-technical-construction-intelligence-agent-of-empires-agent-of-empires-core-invar": {
       "record_id": "domain_intelligence-technical-construction-intelligence-agent-of-empires-agent-of-empires-core-invar",
@@ -30734,8 +30734,8 @@
       "title": "Research & Knowledge Intelligence: hf-xhtoken-spark-x2.6-4b-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-xhtoken-spark-x2-6-4b-gguf-learnings-research-knowledge-intelligence-hf-xhtok.md",
       "repository": "hf-xhtoken-spark-x2.6-4b-gguf-learnings",
-      "content_hash": "dd75412c9b19744f07fbe16f914e0078cd5d276327142148a9e0c65b17107709",
-      "created_at": "2026-12-08T07:48:38.110Z"
+      "content_hash": "ac515296dcc53d22a6191dd9c918d89f5651fb79abcbfabb97f8d702867ec618",
+      "created_at": "2026-12-16T13:19:51.810Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-bolt-e4b-4gb-core-inv": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-bolt-e4b-4gb-core-inv",
@@ -33111,8 +33111,8 @@
       "title": "Research & Knowledge Intelligence: dkhamsing-open-source-ios-apps-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-dkhamsing-open-source-ios-apps-learnings-research-knowledge-intelligence-dkhamsi.md",
       "repository": "dkhamsing-open-source-ios-apps-learnings",
-      "content_hash": "40d826e05d44ed8fcff6b38ef900580698d6c4e0bf52ab06e5fd7cd9aeeeed47",
-      "created_at": "2026-12-01T12:04:02.387Z"
+      "content_hash": "57da385cdf86f10cafc32b9de2ccf5f71a81ec263d9f2e25862bb8a48c81a24a",
+      "created_at": "2026-12-16T13:19:54.948Z"
     },
     "domain_intelligence-technical-construction-intelligence-eclipse-theia-theia-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-eclipse-theia-theia-core-invariants",

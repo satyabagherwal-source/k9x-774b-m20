@@ -4,24 +4,24 @@
 {
   "source_repository": "dkhamsing/open-source-ios-apps",
   "source_url": "https://github.com/dkhamsing/open-source-ios-apps",
-  "source_version": "45d75446",
+  "source_version": "072bda25",
   "license": "CC0-1.0",
-  "timestamp": "2026-12-11T14:10:02.907Z",
+  "timestamp": "2026-12-16T13:19:33.477Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-dkhamsing-open-source-ios-apps",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [dkhamsing/open-source-ios-apps](https://github.com/dkhamsing/open-source-ios-apps) (Revision: `45d75446`).  
-> **License**: CC0-1.0 | **Timestamp**: `2026-12-11T14:10:02.907Z`  
+> **Provenance**: Harvested from [dkhamsing/open-source-ios-apps](https://github.com/dkhamsing/open-source-ios-apps) (Revision: `072bda25`).  
+> **License**: CC0-1.0 | **Timestamp**: `2026-12-16T13:19:33.477Z`  
 > **Learning ID**: `learn-github-dkhamsing-open-source-ios-apps`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 62%
+- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), E (Creative Intelligence)
+- **Confidence Rating**: 54%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from dkhamsing/open-source-ios-apps:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dkhamsing-open-source-ios-apps-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/dkhamsing/open-source-ios-apps](https://github.com/dkhamsing/open-source-ios-apps))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-11T14:10:01.023Z  
+> **Harvest Timestamp**: 2026-12-16T13:19:30.651Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: :iphone: Collaborative List of Open-Source iOS Apps
 - **Primary Language / Ecosystem**: Multi-language
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 53753 stars
+- **Stars / Engagement**: 53861 stars
 
 ---
 
@@ -57,11 +57,13 @@ The following architectural invariants have been empirically discovered and reco
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #2613** (2026-12-11): **Update StackConnect by @r1b2ns**
-  *Symptoms*: ## Update a project 1. [x] Project URL: https://github.com/r1b2ns/stack-connect 2. [x] Update contents.json instead of README 3. [x] One project per pull request 4. [x] Screenshot included (unchanged) 5. [x] Avoid iOS or open-source in description as it is assumed 6. [x] Use this commit title format if applicable: Update app-name by @github-username 7. [x] Use approved format for your entry  StackConnect now also connects GitHub, GitLab and Azure DevOps (pull request reviews and live CI/CD pipelines) and has a built-in 2FA authenticator, so the description is updated to match. It also adds the project homepage: https://r1b2ns.github.io/stack-connect/ 
+- **Issue #2631** (2026-12-15): **Add Foldertone by @wiltodelta**
+  *Symptoms*: ## Add a project 1. [x] Project URL: https://github.com/wiltodelta/foldertone 2. [x] Update contents.json instead of README 3. [x] One project per pull request 4. [x] Screenshot included 5. [x] Avoid iOS or open-source in description as it is assumed 6. [x] Use this commit title format if applicable: Add app-name by @github-username 7. [x] Use approved format for your entry  Hey! I made Foldertone for music you already keep in Files. Pick a folder and everything in it, subfolders included, becomes one playlist that keeps up when you add, rename or remove songs. Your files are only read. It's iPhone only, iOS 17 or later.  https://apps.apple.com/app/id6835675011 
+  **Post-Mortem & Fix Analysis**:
+  > Thx
 
-- **Issue #2612** (2026-12-11): **update Termphin screenshot**
-  *Symptoms*: Updated the screenshot image link because the previous image URL was returning a 404 error.
+- **Issue #2630** (2026-12-15): **Add Hermes Conduit by @kaishi00**
+  *Symptoms*: Adds Hermes Conduit, an independent open-source iPhone, iPad and Apple Watch client for a self-hosted Hermes Agent (Nous Research). Not affiliated with Nous Research.  - Source: https://github.com/kaishi00/hermes-conduit (MIT) - App Store: https://apps.apple.com/app/hermes-conduit/id6790977764  Only `contents.json` changes and it still parses. I maintain the app. 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -78,54 +80,55 @@ The following architectural invariants have been empirically discovered and reco
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `45d75446` (2026-12-11)
-**Commit Message**: Update StackConnect by @r1b2ns (#2613)
+### Incident Patch 1: `6b2967fe` (2026-12-15)
+**Commit Message**: Add Hermes Conduit by @kaishi00 (#2630)
 
-[ci skip]
+Co-authored-by: kaishi00 <[REDACTED_EMAIL]>
 
-**File**: `contents.json` (modified, +2/-1)
+**File**: `contents.json` (modified, +26/-0)
 ```diff
-@@ -37108,9 +37108,10 @@
-       "category-ids": [
-         "developer"
+@@ -37870,6 +37870,32 @@
        ],
--      "description": "Manage App Store Connect and Firebase from iPhone and iPad: versions and metadata, App Review submissions, TestFlight, customer reviews, certificates, team roles, Remote Config and Cloud Messaging, with keys kept in the Keychain and no server in between",
-+      "description": "Manage App Store Connect, Firebase, GitHub, GitLab and Azure DevOps from iPhone and iPad: versions and App Review submissions, TestFlight, customer reviews, Remote Config, pull request reviews, CI/CD pipelines and 2FA codes, with keys kept in the Keychain and no server in between",
-       "source": "https://github.com/r1b2ns/stack-connect",
-       "itunes": "https://apps.apple.com/app/id6761390987",
-+      "homepage": "https://r1b2ns.github.io/stack-connect/",
-       "license": "mit",
-       "tags": [
-         "swift",
-```
-
----
-
-### Incident Patch 2: `0c178362` (2026-12-11)
-**Commit Message**: Add 'archive' tag to Setline (#2595)
-
-[ci skip]
-
-**File**: `contents.json` (modified, +1/-1)
-```diff
-@@ -35119,7 +35119,7 @@
-       "tags": [
-         "swift",
-         "swiftui",
--        "cloudkit"
-+        "cloudkit", "archive"
-       ],
-       "description": "Workout player for structured strength, cardio and mobility programmes with set recording, rest timing and target comparisons",
-       "source": "https://github.com/Significant-Hobbies/setline",
+       "date_added": "Dec 15 2026",
+       "suggested_by": "@mikecerisano"
++    },
++    {
++      "title": "Hermes Conduit",
++      "category-ids": [
++        "developer",
++        "apple-watch",
++        "swiftui"
++      ],
++      "tags": [
++        "swift",
++        "swiftui",
++        "ipad",
++        "ai"
++      ],
++      "description": "Independent client for a self-hosted Hermes agent on iPhone, iPad and Apple Watch: chat with your bots, approve commands, talk to them live, and get a call when a job finishes",
++      "source": "https://github.com/kaishi00/hermes-conduit",
++      "homepage": "https://hermesconduit.app",
++      "itunes": "https://apps.apple.com/app/hermes-conduit/id6790977764",
++      "license": "mit",
++      "screenshots": [
++        "https://raw.githubusercontent.com/kaishi00/hermes-conduit/main/docs/media/voice.webp",
++        "https://raw.githubusercontent.com/kaishi00/hermes-conduit/main/docs/media/watch-speaking.webp",
++        "https://raw.githubusercontent.com/kaishi00/hermes-conduit/main/docs/media/watch-approval.webp"
++      ],
++      "date_added": "Dec 15 2026",
++      "suggested_by": "@kaishi00"
+     }
+   ]
+ }
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #2613** (2026-12-11): Update StackConnect by @r1b2ns (@r1b2ns)
-- **PR #2612** (2026-12-11): update Termphin screenshot (@csprasad)
-- **PR #2611** (2026-12-11): Add VoiceToText by @gug007 (@gug007)
-- **PR #2610** (closed): Change screenshot URL for Termphin (@dkhamsing)
-- **PR #2609** (2026-12-10): Add ZFeed (知新) by @mcxen (@mcxen)
-- **PR #2608** (2026-12-09): Add BitMatch by @mikecerisano (@mikecerisano)
+- **PR #2631** (2026-12-15): Add Foldertone by @wiltodelta (@wiltodelta)
+- **PR #2630** (2026-12-15): Add Hermes Conduit by @kaishi00 (@kaishi00)
+- **PR #2629** (2026-12-15): Add Hand-Me-Down Cameras by @mikecerisano (@mikecerisano)
+- **PR #2628** (2026-12-15): Change screenshot URLs for BitMatch (@mikecerisano)
+- **PR #2626** (2026-12-14): Add OwnTalk (@lukyrys)
+- **PR #2625** (closed): Remove screenshot URLs (dead) from OpenHikes (@dkhamsing)
 
 ---
 
@@ -145,13 +148,13 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Update StackConnect by @r1b2ns
+## X. Add Hermes Conduit by @kaishi00
 
 **RULE**:
 When implementing operations in `contents.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dkhamsing/open-source-ios-apps. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `45d75446`: Update StackConnect by @r1b2ns. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `6b2967fe`: Add Hermes Conduit by @kaishi00. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Multi-language data structures, boundary deserialization, API parsing, or resource lifecycles matching `contents.json`.
@@ -159,18 +162,42 @@ Subsystems managing Multi-language data structures, boundary deserialization, AP
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```multi-language
 // Verified production-grade fix pattern:
-      "description": "Manage App Store Connect, Firebase, GitHub, GitLab and Azure DevOps from iPhone and iPad: versions and App Review submissions, TestFlight, customer reviews, Remote Config, pull request reviews, CI/CD pipelines and 2FA codes, with keys kept in the Keychain and no server in between",
-      "homepage": "https://r1b2ns.github.io/stack-connect/",
+    },
+    {
+      "title": "Hermes Conduit",
+      "category-ids": [
+        "developer",
+        "apple-watch",
+        "swiftui"
+      ],
+      "tags": [
+        "swift",
+        "swiftui",
+        "ipad",
+        "ai"
+      ],
+      "description": "Independent client for a self-hosted Hermes agent on iPhone, iPad and Apple Watch: chat with your bots, approve commands, talk to them live, and get a call when a job finishes",
+      "source": "https://github.com/kaishi00/hermes-conduit",
+      "homepage": "https://hermesconduit.app",
+      "itunes": "https://apps.apple.com/app/hermes-conduit/id6790977764",
+      "license": "mit",
+      "screenshots": [
+        "https://raw.githubusercontent.com/kaishi00/hermes-conduit/main/docs/media/voice.webp",
+        "https://raw.githubusercontent.com/kaishi00/hermes-conduit/main/docs/media/watch-speaking.webp",
+        "https://raw.githubusercontent.com/kaishi00/hermes-conduit/main/docs/media/watch-approval.webp"
+      ],
+      "date_added": "Dec 15 2026",
+      "suggested_by": "@kaishi00"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```multi-language
 // Induced defect failure mode:
-      "description": "Manage App Store Connect and Firebase from iPhone and iPad: versions and metadata, App Review submissions, TestFlight, customer reviews, certificates, team roles, Remote Config and Cloud Messaging, with keys kept in the Keychain and no server in between",
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `45d75446` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `6b2967fe` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

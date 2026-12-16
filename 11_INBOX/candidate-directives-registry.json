@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-16T12:50:57.239Z",
+  "last_updated": "2026-12-16T13:19:54.549Z",
   "directives": [
     {
       "id": "CD-001",
@@ -156425,6 +156425,59 @@
       "source_repo": "yugabyte-yugabyte-db",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-B5EEA9--35808-ysql-fix-crash-in-create-index-wi.md",
+      "staged_date": "2026-12-16"
+    },
+    {
+      "id": "CD-Q8FK",
+      "directive_title": "keep a build's temporary files in a per-user directory",
+      "source_repo": "flox/flox",
+      "source_commit": "37ae9c37",
+      "staged_file": "11_INBOX/candidate-directives/CD-Q8FK-keep-a-build-s-temporary-files-in-a-per-user-directory.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-16",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-QRHS",
+      "directive_title": "Add Hermes Conduit by @kaishi00",
+      "source_repo": "dkhamsing-open-source-ios-apps-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-QRHS-add-hermes-conduit-by-kaishi00.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-16",
+      "domain_letter": "D"
+    },
+    {
+      "id": "CD-QKCQ",
+      "directive_title": "Draft NUC 215 Standard Input Programs",
+      "source_repo": "NucleoidAI/Nucleoid",
+      "source_commit": "192c2006",
+      "staged_file": "11_INBOX/candidate-directives/CD-QKCQ-draft-nuc-215-standard-input-programs.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-16",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-QO4C",
+      "directive_title": "build): keep a build's temporary files in a per-user directory",
+      "source_repo": "flox-flox-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-QO4C-build-keep-a-build-s-temporary-files-in-a-per-user-directory.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-16",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-03415F",
+      "directive_title": "Add Hermes Conduit by @kaishi00",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "dkhamsing-open-source-ios-apps",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-03415F-add-hermes-conduit-by-kaishi00.md",
       "staged_date": "2026-12-16"
     }
   ]

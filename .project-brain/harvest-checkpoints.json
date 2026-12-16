@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-16T12:50:49.322Z",
+  "last_updated": "2026-12-16T13:19:44.796Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3291,14 +3291,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-dkhamsing-open-source-ios-apps",
-      "content_hash": "faa829fe3dd0dd8929c75032ae044a45eed0adc7a2fb4a9020fd5145d4ae065e",
-      "verified_at": "2026-12-13T08:11:12.589Z",
+      "content_hash": "2eca4fc7b3803983b9f8c6025671ca88f863c68325d851fddf07c11531f74b8f",
+      "verified_at": "2026-12-16T13:19:32.983Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-13T08:11:12.589Z"
+      "last_updated": "2026-12-16T13:19:32.983Z"
     },
     "moby/buildkit": {
       "repository": "moby/buildkit",
@@ -3486,14 +3486,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nucleoidai-nucleoid",
-      "content_hash": "3278560eb610c32931798c7fb229b79d910cfca7a2d111125a0ca0873dacfb2a",
-      "verified_at": "2026-12-16T11:36:49.693Z",
+      "content_hash": "a9b724fc686d95075bff8f7b808e326e9e1846ab7940c609d03408f53f3b9dde",
+      "verified_at": "2026-12-16T13:19:44.794Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T11:36:49.693Z"
+      "last_updated": "2026-12-16T13:19:44.794Z"
     },
     "tusen-ai/naive-ui": {
       "repository": "tusen-ai/naive-ui",
@@ -5001,14 +5001,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-flox-flox",
-      "content_hash": "ee8ebb0cd0a44d47038fd2aa4a330ad94d1a035a5bd36e1a8e7322811b362970",
-      "verified_at": "2026-12-14T23:33:57.087Z",
+      "content_hash": "d5051107d85879181536fe882d8ba3dad00e9497c134715312b0f125f613aac8",
+      "verified_at": "2026-12-16T13:19:29.368Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-14T23:33:57.087Z"
+      "last_updated": "2026-12-16T13:19:29.368Z"
     },
     "wix/react-native-navigation": {
       "repository": "wix/react-native-navigation",
@@ -8181,14 +8181,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-greptimeteam-greptimedb",
-      "content_hash": "6dc4bea77f186da4ce2ffc48204fc26d738bd53c0ef454f72101c0bcd2116bd1",
-      "verified_at": "2026-12-15T06:11:34.301Z",
+      "content_hash": "166c39defcd73a23fc11b1c9604ac9d257abbbcce7bcb45b6f2b585e489c0070",
+      "verified_at": "2026-12-16T13:19:44.781Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-15T06:11:34.301Z"
+      "last_updated": "2026-12-16T13:19:44.781Z"
     },
     "heroui-inc/heroui-native": {
       "repository": "heroui-inc/heroui-native",
@@ -16251,14 +16251,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-xhtoken-spark-x2-6-4b-gguf",
-      "content_hash": "7b988781c98b90a5237c2c23b639fc7e89e1f0187abbc10d2f887a31becffd4f",
-      "verified_at": "2026-12-08T07:48:17.076Z",
+      "content_hash": "7c04a526c7343ffdaabf43014fc7c046565fba5e70bfd52b142c9cb56cdb8971",
+      "verified_at": "2026-12-16T13:19:24.820Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T07:48:17.076Z"
+      "last_updated": "2026-12-16T13:19:24.820Z"
     },
     "nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB": {
       "repository": "nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB",

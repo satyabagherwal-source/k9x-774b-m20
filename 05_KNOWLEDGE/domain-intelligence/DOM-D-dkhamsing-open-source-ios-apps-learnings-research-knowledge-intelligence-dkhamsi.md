@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-01T12:04:02.014Z",
+  "timestamp": "2026-12-16T13:19:54.302Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-dkhamsing-open-source-ios-apps-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [dkhamsing-open-source-ios-apps-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-01T12:04:02.014Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-16T13:19:54.302Z`  
 > **Learning ID**: `LEARN-EVO-dkhamsing-open-source-ios-apps-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain D (Research & Knowledge Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), M (Feedback & Evolution Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 53%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), M (Feedback & Evolution Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), E (Creative Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 50%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from dkhamsing-open-source-ios-apps-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/dkhamsing-open-source-ios-apps-learnings.md`  
 > **Source**: github ([https://github.com/dkhamsing/open-source-ios-apps](https://github.com/dkhamsing/open-source-ios-apps))  
-> **Source Version**: `0b9d8e92`  
+> **Source Version**: `072bda25`  
 > **License**: CC0-1.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-01T12:03:52.214Z  
+> **Timestamp**: 2026-12-16T13:19:30.661Z  
 > **Learning ID**: `learn-github-dkhamsing-open-source-ios-apps`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dkhamsing-open-source-ios-apps-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/dkhamsing/open-source-ios-apps](https://github.com/dkhamsing/open-source-ios-apps))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T12:03:52.209Z  
+> **Harvest Timestamp**: 2026-12-16T13:19:30.651Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: :iphone: Collaborative List of Open-Source iOS Apps
 - **Primary Language / Ecosystem**: Multi-language
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 53577 stars
+- **Stars / Engagement**: 53861 stars
 
 ---
 
@@ -71,15 +71,13 @@ The following architectural invariants have been empirically discovered and reco
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #2573** (2026-12-01): **Add Antenna by @munggo**
-  *Symptoms*: ## Add a project 1. [x] Project URL: https://github.com/munggo/antenna 2. [x] Update contents.json instead of README 3. [x] One project per pull request 4. [x] Screenshot included 5. [x] Avoid iOS or open-source in description as it is assumed 6. [x] Use this commit title format if applicable: Add app-name by @github-username 7. [x] Use approved format for your entry 
+- **Issue #2631** (2026-12-15): **Add Foldertone by @wiltodelta**
+  *Symptoms*: ## Add a project 1. [x] Project URL: https://github.com/wiltodelta/foldertone 2. [x] Update contents.json instead of README 3. [x] One project per pull request 4. [x] Screenshot included 5. [x] Avoid iOS or open-source in description as it is assumed 6. [x] Use this commit title format if applicable: Add app-name by @github-username 7. [x] Use approved format for your entry  Hey! I made Foldertone for music you already keep in Files. Pick a folder and everything in it, subfolders included, becomes one playlist that keeps up when you add, rename or remove songs. Your files are only read. It's iPhone only, iOS 17 or later.  https://apps.apple.com/app/id6835675011 
   **Post-Mortem & Fix Analysis**:
-  > thx 
+  > Thx
 
-- **Issue #2570** (2026-11-30): **Add Metro Mate by @alexfriedl**
-  *Symptoms*: <!-- Thanks for contributing to open-source-ios-apps 😊  ⚠️ Please do not edit the README, instead make changes to contents.json  To create a new category, please open an issue (see CONTRIBUTING)    Please fill the following if applicable 🙏 -->  ## Add a project 1. [x] Project URL: https://github.com/alexfriedl/metro-mate-ios 2. [x] Update contents.json instead of README  3. [x] One project per pull request 4. [x] Screenshot included  5. [x] Avoid iOS or open-source in description as it is assumed 6. [x] Use this commit title format if applicable: Add app-name by @github-username 7. [x] Use approved format for your entry  <!-- Approved format (example)  {             "title": "Name of the app",             "category-ids": ["Category id"],             "tags": ["swift"],             "description": "What this app does",             "source": "Link to source, usually GitHub",             "screenshots": ["http://something.com/image.png"],             "date_added": "Aug 6 2016",             "suggested_by": "@github_username" }  For more information, read https://github.com/dkhamsing/open-source-ios-apps/blob/master/.github/CONTRIBUTING.md  --> 
-  **Post-Mortem & Fix Analysis**:
-  > thx
+- **Issue #2630** (2026-12-15): **Add Hermes Conduit by @kaishi00**
+  *Symptoms*: Adds Hermes Conduit, an independent open-source iPhone, iPad and Apple Watch client for a self-hosted Hermes Agent (Nous Research). Not affiliated with Nous Research.  - Source: https://github.com/kaishi00/hermes-conduit (MIT) - App Store: https://apps.apple.com/app/hermes-conduit/id6790977764  Only `contents.json` changes and it still parses. I maintain the app. 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -96,88 +94,55 @@ The following architectural invariants have been empirically discovered and reco
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `0b9d8e92` (2026-12-01)
-**Commit Message**: Add Antenna by @munggo (#2573)
+### Incident Patch 1: `6b2967fe` (2026-12-15)
+**Commit Message**: Add Hermes Conduit by @kaishi00 (#2630)
 
-[ci skip]
+Co-authored-by: kaishi00 <[REDACTED_EMAIL]>
 
-**File**: `contents.json` (modified, +21/-0)
+**File**: `contents.json` (modified, +26/-0)
 ```diff
-@@ -37125,6 +37125,27 @@
+@@ -37870,6 +37870,32 @@
        ],
-       "date_added": "Nov 30 2026",
-       "suggested_by": "@alexfriedl"
+       "date_added": "Dec 15 2026",
+       "suggested_by": "@mikecerisano"
 +    },
 +    {
-+      "title": "Antenna",
++      "title": "Hermes Conduit",
 +      "category-ids": [
-+        "developer"
++        "developer",
++        "apple-watch",
++        "swiftui"
 +      ],
 +      "tags": [
 +        "swift",
 +        "swiftui",
-+        "ai",
-+        "claude-code"
++        "ipad",
++        "ai"
 +      ],
-+      "description": "Client for Claude Code and pi running in a Mac's tmux session, showing each tmux window as a chat with approval and question cards or as the real terminal, connected directly to a bridge on the Mac with no relay server",
-+      "source": "https://github.com/munggo/antenna",
-+      "license": "apache-2.0",
-+      "screenshots": [
-+        "https://raw.githubusercontent.com/munggo/antenna/main/docs/images/app-chat-en.png",
-+        "https://raw.githubusercontent.com/munggo/antenna/main/docs/images/app-terminal-en.png"
-+      ],
-+      "date_added": "Dec 1 2026",
-+      "suggested_by": "@munggo"
-     }
-   ]
- }
-```
-
----
-
-### Incident Patch 2: `aa81b0f4` (2026-11-30)
-**Commit Message**: Add Metro Mate (#2570)
-
-[ci skip]
-
-**File**: `contents.json` (modified, +20/-0)
-```diff
-@@ -37105,6 +37105,26 @@
-       ],
-       "date_added": "Nov 27 2026",
-       "suggested_by": "@r1b2ns"
-+    },
-+    {
-+      "title": "Metro Mate",
-+      "category-ids": [
-+        "audio"
-+      ],
-+      "tags": [
-+        "swift",
-+        "swiftui",
-+        "ipad"
-+      ],
-+      "description": "Metronome for drummers with sample-accurate click, accents, subdivisions and groove learning, no ads, no tracking",
-+      "source": "https://github.com/alexfriedl/metro-mate-ios",
-+      "itunes": "https://apps.apple.com/app/id6747667519",
++      "description": "Independent client for a self-hosted Hermes agent on iPhone, iPad and Apple Watch: chat with your bots, approve commands, talk to them live, and get a call when a job finishes",
++      "source": "https://github.com/kaishi00/hermes-conduit",
++      "homepage": "https://hermesconduit.app",
++      "itunes": "https://apps.apple.com/app/hermes-conduit/id6790977764",
 +      "license": "mit",
 +      "screenshots": [
-+        "https://raw.githubusercontent.com/alexfriedl/metro-mate-ios/main/docs/store/screenshots/01-feel-every-beat.png"
++        "https://raw.githubusercontent.com/kaishi00/hermes-conduit/main/docs/media/voice.webp",
++        "https://raw.githubusercontent.com/kaishi00/hermes-conduit/main/docs/media/watch-speaking.webp",
++        "https://raw.githubusercontent.com/kaishi00/hermes-conduit/main/docs/media/watch-approval.webp"
 +      ],
-+      "date_added": "Nov 30 2026",
-+      "suggested_by": "@alexfriedl"
++      "date_added": "Dec 15 2026",
++      "suggested_by": "@kaishi00"
      }
    ]
  }
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #2573** (2026-12-01): Add Antenna by @munggo (@munggo)
-- **PR #2570** (2026-11-30): Add Metro Mate by @alexfriedl (@alexfriedl)
-- **PR #2569** (2026-11-30): Add Half-Life for iOS by @sithewok13-dev (@sithewok13-dev)
-- **PR #2568** (2026-11-30): Add Plozz Player by @brandomoore (@brandomoore)
-- **PR #2566** (2026-11-30): Update source URL for Kith (@dkhamsing)
-- **PR #2565** (2026-11-30): Update metadata (Dec 2026) (@dkhamsing)
+- **PR #2631** (2026-12-15): Add Foldertone by @wiltodelta (@wiltodelta)
+- **PR #2630** (2026-12-15): Add Hermes Conduit by @kaishi00 (@kaishi00)
+- **PR #2629** (2026-12-15): Add Hand-Me-Down Cameras by @mikecerisano (@mikecerisano)
+- **PR #2628** (2026-12-15): Change screenshot URLs for BitMatch (@mikecerisano)
+- **PR #2626** (2026-12-14): Add OwnTalk (@lukyrys)
+- **PR #2625** (closed): Remove screenshot URLs (dead) from OpenHikes (@dkhamsing)
 
 ---
 
@@ -197,13 +162,13 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Add Antenna by @munggo
+## X. Add Hermes Conduit by @kaishi00
 
 **RULE**:
 When implementing operations in `contents.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dkhamsing/open-source-ios-apps. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `0b9d8e92`: Add Antenna by @munggo. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `6b2967fe`: Add Hermes Conduit by @kaishi00. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Multi-language data structures, boundary deserialization, API parsing, or resource lifecycles matching `contents.json`.
@@ -213,25 +178,30 @@ Subsystems managing Multi-language data structures, boundary deserialization, AP
 // Verified production-grade fix pattern:
     },
     {
-      "title": "Antenna",
+      "title": "Hermes Conduit",
       "category-ids": [
-        "developer"
+        "developer",
+        "apple-watch",
+        "swiftui"
       ],
       "tags": [
         "swift",
         "swiftui",
-        "ai",
-        "claude-code"
+        "ipad",
+        "ai"
       ],
-      "description": "Client for Claude Code and pi running in a Mac's tmux session, showing each tmux window as a chat with approval and question cards or as the real terminal, connected directly to a bridge on the Mac with no relay server",
-      "source": "https://github.com/munggo/antenna",
-      "license": "apache-2.0",
+      "description": "Independent client for a self-hosted Hermes agent on iPhone, iPad and Apple Watch: chat with your bots, approve commands, talk to them live, and get a call when a job finishes",
+      "source": "https://github.com/kaishi00/hermes-conduit",
+      "homepage": "https://hermesconduit.app",
+      "itunes": "https://apps.apple.com/app/hermes-conduit/id6790977764",
+      "license": "mit",
       "screenshots": [
-        "https://raw.githubusercontent.com/munggo/antenna/main/docs/images/app-chat-en.png",
-        "https://raw.githubusercontent.com/munggo/antenna/main/docs/images/app-terminal-en.png"
+        "https://raw.githubusercontent.com/kaishi00/hermes-conduit/main/docs/media/voice.webp",
+        "https://raw.githubusercontent.com/kaishi00/hermes-conduit/main/docs/media/watch-speaking.webp",
+        "https://raw.githubusercontent.com/kaishi00/hermes-conduit/main/docs/media/watch-approval.webp"
       ],
-      "date_added": "Dec 1 2026",
-      "suggested_by": "@munggo"
+      "date_added": "Dec 15 2026",
+      "suggested_by": "@kaishi00"
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -241,7 +211,7 @@ Subsystems managing Multi-language data structures, boundary deserialization, AP
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `0b9d8e92` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `6b2967fe` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

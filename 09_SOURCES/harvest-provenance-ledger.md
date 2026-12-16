@@ -19457,3 +19457,8 @@ Every entry in this ledger must capture:
 | `learn-huggingface-briaai-fibo-2-0-dev` | `https://huggingface.co/briaai/Fibo-2.0-dev` | `hf-briaai-` | Multi-dimensional audit evidence | 2026-12-16T12:50:32.282Z |
 | `learn-github-expo-expo` | `https://github.com/expo/expo` | `9d0400c8` | Multi-dimensional audit evidence | 2026-12-16T12:50:41.489Z |
 | `learn-github-yugabyte-yugabyte-db` | `https://github.com/yugabyte/yugabyte-db` | `0075e7df` | Multi-dimensional audit evidence | 2026-12-16T12:50:49.310Z |
+| `learn-huggingface-xhtoken-spark-x2-6-4b-gguf` | `https://huggingface.co/XHToken/Spark-X2.6-4B-GGUF` | `hf-xhtoken` | Multi-dimensional audit evidence | 2026-12-16T13:19:24.799Z |
+| `learn-github-flox-flox` | `https://github.com/flox/flox` | `37ae9c37` | Multi-dimensional audit evidence | 2026-12-16T13:19:29.356Z |
+| `learn-github-dkhamsing-open-source-ios-apps` | `https://github.com/dkhamsing/open-source-ios-apps` | `072bda25` | Multi-dimensional audit evidence | 2026-12-16T13:19:32.970Z |
+| `learn-github-greptimeteam-greptimedb` | `https://github.com/GreptimeTeam/greptimedb` | `503451c4` | Multi-dimensional audit evidence | 2026-12-16T13:19:44.769Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `192c2006` | Multi-dimensional audit evidence | 2026-12-16T13:19:44.782Z |
