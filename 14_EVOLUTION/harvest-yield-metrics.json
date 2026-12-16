@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-16T18:14:21.149Z",
-  "total_cycles_completed": 18345,
-  "total_learnings_persisted": 18345,
-  "total_rules_promoted": 15653,
+  "last_updated": "2026-12-16T18:29:09.787Z",
+  "total_cycles_completed": 18348,
+  "total_learnings_persisted": 18348,
+  "total_rules_promoted": 15654,
   "history": [
-    {
-      "timestamp": "2026-12-16T02:18:01.249Z",
-      "repository": "mitmproxy/mitmproxy",
-      "learningId": "learn-github-mitmproxy-mitmproxy",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-16T02:18:06.523Z",
-      "repository": "matrixorigin/matrixone",
-      "learningId": "learn-github-matrixorigin-matrixone",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-16T02:30:04.025Z",
-      "repository": "tw93/Pake",
-      "learningId": "learn-github-tw93-pake",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-16T02:30:10.412Z",
       "repository": "gauthierpiarrette/highball",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-16T18:14:21.149Z",
       "repository": "NucleoidAI/Nucleoid",
       "learningId": "learn-github-nucleoidai-nucleoid",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-16T18:28:52.428Z",
+      "repository": "LiquidAI/LFM3-Audio-2B",
+      "learningId": "learn-huggingface-liquidai-lfm3-audio-2b",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-16T18:29:09.180Z",
+      "repository": "Bitterbot-AI/bitterbot-desktop",
+      "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-16T18:29:09.787Z",
+      "repository": "tursodatabase/libsql",
+      "learningId": "learn-github-tursodatabase-libsql",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-16T18:14:29.842Z",
+  "last_updated": "2026-12-16T18:29:58.720Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-16T16:08:55.663Z",
@@ -628,7 +628,7 @@
       "staged_for_review": 1
     },
     "hf-liquidai-lfm3-audio-2b-learnings.md": {
-      "processed_at": "2026-12-08T14:35:22.648Z",
+      "processed_at": "2026-12-16T18:29:14.248Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -2233,9 +2233,9 @@
       "staged_for_review": 1
     },
     "bitterbot-ai-bitterbot-desktop-learnings.md": {
-      "processed_at": "2026-12-15T22:30:10.001Z",
-      "promoted_canonical": 0,
-      "staged_for_review": 1
+      "processed_at": "2026-12-16T18:29:55.072Z",
+      "promoted_canonical": 1,
+      "staged_for_review": 0
     },
     "hf-timm-mobilenetv3_small_100.lamb_in1k-learnings.md": {
       "processed_at": "2026-12-13T19:30:45.479Z",
@@ -4508,7 +4508,7 @@
       "staged_for_review": 0
     },
     "libsql-libsql-learnings.md": {
-      "processed_at": "2026-12-07T00:18:41.330Z",
+      "processed_at": "2026-12-16T18:29:15.278Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4953,7 +4953,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 11355,
-  "total_canonical_promoted": 1017,
-  "total_staged_for_review": 8466
+  "total_dossiers_evaluated": 11358,
+  "total_canonical_promoted": 1018,
+  "total_staged_for_review": 8467
 }

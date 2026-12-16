@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-16T18:14:29.298Z",
-  "total_records": 4230,
+  "last_updated": "2026-12-16T18:29:57.947Z",
+  "total_records": 4232,
   "domains": {
     "A": {
       "total": 46,
@@ -2381,7 +2381,7 @@
       ]
     },
     "H": {
-      "total": 1137,
+      "total": 1139,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -3519,7 +3519,9 @@
         "domain_intelligence-technical-construction-intelligence-zeromicro-go-zero-core-invariants",
         "domain_intelligence-technical-construction-intelligence-trufflesecurity-trufflehog-core-invariants",
         "DOM-H-AB23455B",
-        "DOM-H-023A91E7"
+        "DOM-H-023A91E7",
+        "domain_intelligence-technical-construction-intelligence-libsql-libsql-learnings-core-invariants",
+        "DOM-H-9B4D2006"
       ]
     },
     "I": {
@@ -13525,8 +13527,8 @@
       "title": "Technical Construction Intelligence: Bitterbot-AI/bitterbot-desktop Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-bitterbot-ai-bitterbot-desktop-technical-construction-intelligence-bitterbot-ai-.md",
       "repository": "Bitterbot-AI/bitterbot-desktop",
-      "content_hash": "29a3de268d8bd856e019faa3bc24c047e233ed4d972e11d4ae724e7785fc3c8b",
-      "created_at": "2026-12-15T01:36:12.649Z"
+      "content_hash": "e4843874a0e57d2f4e2bc02da2595aaad671f3de1fb90e721587d432bf4d619f",
+      "created_at": "2026-12-16T18:29:10.145Z"
     },
     "domain_intelligence-architecture-intelligence-infiniflow-infinity-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-infiniflow-infinity-learnings-core-invariants",
@@ -13543,8 +13545,8 @@
       "title": "Technical Construction Intelligence: bitterbot-ai-bitterbot-desktop-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-bitterbot-ai-bitterbot-desktop-learnings-technical-construction-intelligence-bit.md",
       "repository": "bitterbot-ai-bitterbot-desktop-learnings",
-      "content_hash": "b04b5d84713f55a78352def43c1064aeaa8cc805a2cad7a4f8ac98f4667bcbbe",
-      "created_at": "2026-12-15T01:36:45.374Z"
+      "content_hash": "30235c57a43bca5950b427df6809cd5f2aea769776a17a14a120928e06fb5cc1",
+      "created_at": "2026-12-16T18:29:57.947Z"
     },
     "DOM-D-62BFCC58": {
       "record_id": "DOM-D-62BFCC58",
@@ -26338,8 +26340,8 @@
       "title": "Research & Knowledge Intelligence: LiquidAI/LFM3-Audio-2B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-liquidai-lfm3-audio-2b-research-knowledge-intelligence-liquidai-lfm3-audio-2b.md",
       "repository": "LiquidAI/LFM3-Audio-2B",
-      "content_hash": "1e63e8026a7eb31fcf0ac3821a791bd21919d72ddb6532dd0098c60ac160a94c",
-      "created_at": "2026-12-08T14:35:09.628Z"
+      "content_hash": "f893b89fe7beae23a502970c5b3beb0a40aea69c34614e1b740a733af4fe03f3",
+      "created_at": "2026-12-16T18:28:52.928Z"
     },
     "domain_intelligence-quality-verification-intelligence-rtk-ai-rtk-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-rtk-ai-rtk-core-invariants",
@@ -26365,8 +26367,8 @@
       "title": "Research & Knowledge Intelligence: hf-liquidai-lfm3-audio-2b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-liquidai-lfm3-audio-2b-learnings-research-knowledge-intelligence-hf-liquidai-.md",
       "repository": "hf-liquidai-lfm3-audio-2b-learnings",
-      "content_hash": "e1926490224e7aa0e11b1aa4e460237c9de29b15e081bbd65a5a5f26599e3906",
-      "created_at": "2026-12-08T14:35:23.111Z"
+      "content_hash": "7d969648fe098326c38f27518e3f00210bd7076255369711ececc5187b9be666",
+      "created_at": "2026-12-16T18:29:14.827Z"
     },
     "domain_intelligence-search-distribution-intelligence-archivebox-archivebox-core-invariants": {
       "record_id": "domain_intelligence-search-distribution-intelligence-archivebox-archivebox-core-invariants",
@@ -63590,8 +63592,8 @@
       "title": "Technical Construction Intelligence: tursodatabase/libsql Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-libsql-libsql-technical-construction-intelligence-tursodatabase-libsql-core-inva.md",
       "repository": "tursodatabase/libsql",
-      "content_hash": "fa074da2c8b8326d674ef4393952a41ff63c1d48685922400d381d31a53e09c5",
-      "created_at": "2026-12-08T04:38:38.422Z"
+      "content_hash": "f895e525bb7bd5759165c1034fa1028eb28989f3668b74d623e9009f5fe9587d",
+      "created_at": "2026-12-16T18:29:10.702Z"
     },
     "domain_intelligence-research-knowledge-intelligence-genspi-vidu-s3-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-genspi-vidu-s3-core-invariants",
@@ -75473,6 +75475,57 @@
       "confidence": 1,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-16T18:02:08.334Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-libsql-libsql-learnings-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-libsql-libsql-learnings-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: libsql-libsql-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-libsql-libsql-learnings-technical-construction-intelligence-libsql-libsql-learni.md",
+      "repository": "libsql-libsql-learnings",
+      "content_hash": "d30f32ea1b37cd05aedb31e4bce7c70f8291d6200fdd378cf4d745dc9d6d93a7",
+      "created_at": "2026-12-16T18:29:16.524Z"
+    },
+    "DOM-H-9B4D2006": {
+      "record_id": "DOM-H-9B4D2006",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "H",
+          "id": "technical_construction",
+          "name": "Technical Construction Intelligence"
+        }
+      ],
+      "title": "memory): stop asking the owner to confirm durable identity facts",
+      "content": "When implementing operations in `docs/memory/controls.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Bitterbot-AI/bitterbot-desktop. All inputs crossing module boundaries must be explicitly verified before state persistence.",
+      "content_hash": "681d7e11fd249475190326bed19d8892874fc2c60d62c728db4676d4f890f1c9",
+      "summary": "Prevents defects observed in production commit `e3046054`: memory): stop asking the owner to confirm durable identity facts. Unvalidated exe -> When implementing operations in `docs/memory/controls.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and ",
+      "provenance": {
+        "source_uri": "project://bitterbot-ai-bitterbot-desktop/bitterbot-ai-bitterbot-desktop-learnings.md",
+        "source_version": "e3046054",
+        "observed_at": "2026-12-16T18:29:07.963Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (bitterbot-ai-bitterbot-desktop)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of bitterbot-ai-bitterbot-desktop"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "H"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.75,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-16T18:29:54.990Z"
     }
   }
 }

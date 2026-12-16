@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-16T18:14:25.661Z",
+  "updated_at": "2026-12-16T18:29:15.526Z",
   "stats": {
-    "total_discovered": 19396,
-    "approved_pending_harvest": 18450,
+    "total_discovered": 19397,
+    "approved_pending_harvest": 18451,
     "harvested_count": 0,
     "rejected_count": 946,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 18409,
+      "COMMUNITY_AND_EXPERT": 18410,
       "OFFICIAL_DOCUMENTATION": 564,
       "STANDARDS_AND_SPECIFICATIONS": 238,
       "ENGINEERING_BLOGS": 11,
@@ -420120,6 +420120,28 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/gitoxidelabs-gitoxide-learnings.md",
         "fileName": "gitoxidelabs-gitoxide-learnings.md"
+      }
+    },
+    "SRC-65F1D69CB2CA": {
+      "id": "SRC-65F1D69CB2CA",
+      "url": "https://github.com/tianon/gosu/blob/master/INSTALL.md",
+      "title": "https://github.com/tianon/gosu/blob/master/INSTALL.md",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-16T18:29:15.525Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/libsql-libsql-learnings.md",
+        "fileName": "libsql-libsql-learnings.md"
       }
     }
   }

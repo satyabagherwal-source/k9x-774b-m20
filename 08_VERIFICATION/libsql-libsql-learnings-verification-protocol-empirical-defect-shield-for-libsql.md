@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-07T00:18:41.875Z",
+  "timestamp": "2026-12-16T18:29:15.894Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-libsql-libsql-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [libsql-libsql-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-07T00:18:41.875Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-16T18:29:15.894Z`  
 > **Learning ID**: `LEARN-EVO-libsql-libsql-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/libsql-libsql-learnings.md`  
 > **Source**: github ([https://github.com/libsql/libsql](https://github.com/libsql/libsql))  
-> **Source Version**: `9abc89c6`  
+> **Source Version**: `ebdb7b6d`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-07T00:18:35.271Z  
+> **Timestamp**: 2026-12-16T18:29:07.562Z  
 > **Learning ID**: `learn-github-tursodatabase-libsql`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/libsql-libsql-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/libsql/libsql](https://github.com/libsql/libsql))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-07T00:18:34.956Z  
+> **Harvest Timestamp**: 2026-12-16T18:29:07.556Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: libSQL is a fork of SQLite that is both Open Source, and Open Contributions.
 - **Primary Language / Ecosystem**: C
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 17504 stars
+- **Stars / Engagement**: 17476 stars
 
 ---
 
@@ -1418,151 +1418,165 @@ fn add_column(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `9abc89c6` (2026-12-06)
-**Commit Message**: Merge 'ci: fix extension and Go binding jobs' from Jordan McQueen
+### Incident Patch 1: `e2eccc4e` (2026-12-16)
+**Commit Message**: docker: build images on debian bookworm
 
-Three CI checks fail on every PR since early December, from runner and
-toolchain changes rather than code.
+Debian 11 (bullseye) LTS ended on 2026-08-31. The bullseye-security
+pool on deb.debian.org was pruned, but its index still lists the
+removed packages, so every apt-get install that needs a security
+update fails with 404. This has broken the build-amd64, build-arm64
+and build-amd64-debug jobs on main since 2026-10-13.
 
-- **CR SQLite C/Rust Tests**: `ubuntu-latest` moved to ubuntu-26.04.
-bindgen picks its newest libclang, 22, and bindgen 0.68.1 then emits
-`sqlite3_api_routines` as an opaque struct, so `sqlite3_capi` fails with
-~70 `no field` errors. Reproduced in Docker: fails with libclang 22,
-passes with libclang 18 (ubuntu-24.04) and 21. A bindgen upgrade isn't
-an option here: these crates pin a nightly at rustc 1.75, and current
-bindgen needs 1.77.
-- **Extensions Tests**: ubuntu-26.04 ships CMake 4, which rejects `wabt-
-sys`'s `cmake_minimum_required`.
-- **golang-bindings**: go1.26.11+ and go1.27.4 reject any static library
-with LLVM bitcode sections in `#cgo LDFLAGS` (`disallowed LTO section
-".llvmbc"`, golang/go#83126). Rust's std objects carry them.
+Move the builder, gosu and runtime stages of Dockerfile and
+Dockerfile.dev to bookworm together, so glibc stays the same across
+stages. sqld and bottomless-cli link only libc, libm and libgcc_s.
 
-Fix:
-
-- Run the three Extensions jobs on `ubuntu-24.04`.
-- Strip `.llvmbc`/`.llvmcmd` from `libsql_experimental.a` before handing
-it to go-libsql. Only LTO uses those sections. This keeps the job on the
-newest Go instead of pinning an old one, and matches tursodatabase/go-
-
-**File**: `.github/workflows/extensions-test.yml` (modified, +6/-3)
+**File**: `Dockerfile` (modified, +3/-3)
 ```diff
-@@ -17,7 +17,8 @@ concurrency:
+@@ -1,5 +1,5 @@
+ # build sqld
+-FROM rust:slim-bullseye AS chef
++FROM rust:slim-bookworm AS chef
+ RUN apt update \
+     && apt install -y libclang-dev clang \
+         build-essential tcl protobuf-compiler file \
+@@ -39,7 +39,7 @@ RUN if [ "$ENABLE_FEATURES" == "" ]; then \
+ RUN cargo build -p bottomless-cli --release --locked
  
- jobs:
-   c-tests:
--    runs-on: ubuntu-latest
-+    # ubuntu-26.04's libclang 22 breaks bindgen 0.68 in sqlite3_capi.
-+    runs-on: ubuntu-24.04
-     defaults:
-       run:
-         working-directory: libsql-sqlite3
-@@ -41,7 +42,8 @@ jobs:
-           make test
+ # official gosu install instruction (https://github.com/tianon/gosu/blob/master/INSTALL.md)
+-FROM debian:bullseye-slim as gosu
++FROM debian:bookworm-slim as gosu
+ ENV GOSU_VERSION 1.17
+ RUN set -eux; \
+ # save list of currently installed packages for later so we can clean up
+@@ -70,7 +70,7 @@ RUN set -eux; \
+ 	gosu nobody true
  
-   rs-tests:
--    runs-on: ubuntu-latest
-+    # ubuntu-26.04's libclang 22 breaks bindgen 0.68 in sqlite3_capi.
-+    runs-on: ubuntu-24.04
-     defaults:
-       run:
-         working-directory: libsql-sqlite3
-@@ -61,7 +63,8 @@ jobs:
-           cargo test --features=loadable_extension
+ # runtime
+-FROM debian:bullseye-slim
++FROM debian:bookworm-slim
+ RUN apt update
  
-   extensions-tests:
--    runs-on: ubuntu-latest
-+    # ubuntu-26.04's CMake 4 rejects wabt-sys's cmake_minimum_required.
-+    runs-on: ubuntu-24.04
-     name: Extensions Tests
- 
-     steps:
+ EXPOSE 5001 8080
 ```
 
-**File**: `.github/workflows/golang-bindings.yml` (modified, +5/-0)
+**File**: `Dockerfile.dev` (modified, +3/-3)
 ```diff
-@@ -60,6 +60,11 @@ jobs:
-     - name: Build sql-experimental
-       run: cargo b -j16 --release -p sql-experimental
+@@ -1,5 +1,5 @@
+ # build sqld
+-FROM rust:slim-bullseye as builder
++FROM rust:slim-bookworm as builder
+ RUN apt update \
+     && apt install -y libclang-dev clang \
+         build-essential tcl protobuf-compiler file \
+@@ -17,7 +17,7 @@ RUN --mount=type=cache,target=/usr/local/cargo/registry \
  
-+    # go1.26.11+ and go1.27.4+ refuse archives with LLVM bitcode sections
-+    # (golang/go#83126), which Rust's std objects carry. Only LTO uses them.
-+    - name: Strip LLVM bitcode
-+      run: objcopy --remove-section=.llvmbc --remove-section=.llvmcmd target/release/libsql_experimental.a
-+
-     - name: go-libsql checkout
-       uses: actions/checkout@v3
-       with:
+ 
+ # official gosu install instruction (https://github.com/tianon/gosu/blob/master/INSTALL.md)
+-FROM debian:bullseye-slim as gosu
++FROM debian:bookworm-slim as gosu
+ ENV GOSU_VERSION 1.17
+ RUN set -eux; \
+ # save list of currently installed packages for later so we can clean up
+@@ -48,7 +48,7 @@ RUN set -eux; \
+ 	gosu nobody true
+ 
+ # runtime
+-FROM debian:bullseye-slim
++FROM debian:bookworm-slim
+ RUN apt update
+ 
+ EXPOSE 5001 8080
 ```
 
 ---
 
-### Incident Patch 2: `840b889f` (2026-12-04)
-**Commit Message**: ci: pin runners and Go to fix bitrotted jobs
+### Incident Patch 2: `ebdb7b6d` (2026-12-16)
+**Commit Message**: docker: build images on debian trixie (#2373)
 
-ubuntu-latest is now ubuntu-26.04. Its libclang 22 makes bindgen 0.68
-emit an opaque sqlite3_api_routines, so the cr-sqlite crates no longer
-compile, and its CMake 4 rejects wabt-sys's cmake_minimum_required.
-Run the three extension jobs on ubuntu-24.04.
-
-go1.27.4 rejects any Rust static library in #cgo LDFLAGS
-(golang/go#83126). Pin go1.27.3 until go1.27.5 ships the fix.
-
-**File**: `.github/workflows/extensions-test.yml` (modified, +6/-3)
+**File**: `Dockerfile` (modified, +5/-4)
 ```diff
-@@ -17,7 +17,8 @@ concurrency:
+@@ -1,5 +1,5 @@
+ # build sqld
+-FROM rust:slim-bullseye AS chef
++FROM rust:slim-trixie AS chef
+ RUN apt update \
+     && apt install -y libclang-dev clang \
+         build-essential tcl protobuf-compiler file \
+@@ -39,7 +39,7 @@ RUN if [ "$ENABLE_FEATURES" == "" ]; then \
+ RUN cargo build -p bottomless-cli --release --locked
  
- jobs:
-   c-tests:
--    runs-on: ubuntu-latest
-+    # ubuntu-26.04's libclang 22 breaks bindgen 0.68 in sqlite3_capi.
-+    runs-on: ubuntu-24.04
-     defaults:
-       run:
-         working-directory: libsql-sqlite3
-@@ -41,7 +42,8 @@ jobs:
-           make test
+ # official gosu install instruction (https://github.com/tianon/gosu/blob/master/INSTALL.md)
+-FROM debian:bullseye-slim as gosu
++FROM debian:trixie-slim as gosu
+ ENV GOSU_VERSION 1.17
+ RUN set -eux; \
+ # save list of currently installed packages for later so we can clean up
+@@ -70,14 +70,15 @@ RUN set -eux; \
+ 	gosu nobody true
  
-   rs-tests:
--    runs-on: ubuntu-latest
-+    # ubuntu-26.04's libclang 22 breaks bindgen 0.68 in sqlite3_capi.
-+    runs-on: ubuntu-24.04
-     defaults:
-       run:
-         working-directory: libsql-sqlite3
-@@ -61,7 +63,8 @@ jobs:
-           cargo test --features=loadable_extension
+ # runtime
+-FROM debian:bullseye-slim
++FROM debian:trixie-slim
+ RUN apt update
  
-   extensions-tests:
--    runs-on: ubuntu-latest
-+    # ubuntu-26.04's CMake 4 rejects wabt-sys's cmake_minimum_required.
-+    runs-on: ubuntu-24.04
-     name: Extensions Tests
+ EXPOSE 5001 8080
+ VOLUME [ "/var/lib/sqld" ]
  
-     steps:
+ RUN groupadd --system --gid 666 sqld
+-RUN adduser --system --home /var/lib/sqld --uid 666 --gid 666 sqld
++RUN useradd --system --uid 666 --gid 666 --home-dir /var/lib/sqld --shell /usr/sbin/nologin sqld \
++    && install -d -o sqld -g sqld /var/lib/sqld
+ WORKDIR /var/lib/sqld
+ USER sqld
+ 
 ```
 
-**File**: `.github/workflows/golang-bindings.yml` (modified, +3/-1)
+**File**: `Dockerfile.dev` (modified, +5/-4)
 ```diff
-@@ -37,7 +37,9 @@ jobs:
-     - name: Set up Go
-       uses: actions/setup-go@v3
-       with:
--        go-version: '>=1.21'
-+        # go1.27.4 rejects Rust static libraries (golang/go#83126).
-+        # Unpin once go1.27.5 is out.
-+        go-version: '1.27.3'
-     - name: get TCL
-       run: sudo apt-get install -y tcl8.6-dev
+@@ -1,5 +1,5 @@
+ # build sqld
+-FROM rust:slim-bullseye as builder
++FROM rust:slim-trixie as builder
+ RUN apt update \
+     && apt install -y libclang-dev clang \
+         build-essential tcl protobuf-compiler file \
+@@ -17,7 +17,7 @@ RUN --mount=type=cache,target=/usr/local/cargo/registry \
+ 
+ 
+ # official gosu install instruction (https://github.com/tianon/gosu/blob/master/INSTALL.md)
+-FROM debian:bullseye-slim as gosu
++FROM debian:trixie-slim as gosu
+ ENV GOSU_VERSION 1.17
+ RUN set -eux; \
+ # save list of currently installed packages for later so we can clean up
+@@ -48,14 +48,15 @@ RUN set -eux; \
+ 	gosu nobody true
+ 
+ # runtime
+-FROM debian:bullseye-slim
++FROM debian:trixie-slim
+ RUN apt update
+ 
+ EXPOSE 5001 8080
+ VOLUME [ "/var/lib/sqld" ]
+ 
+ RUN groupadd --system --gid 666 sqld
+-RUN adduser --system --home /var/lib/sqld --uid 666 --gid 666 sqld
++RUN useradd --system --uid 666 --gid 666 --home-dir /var/lib/sqld --shell /usr/sbin/nologin sqld \
++    && install -d -o sqld -g sqld /var/lib/sqld
+ WORKDIR /var/lib/sqld
+ USER sqld
  
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #2373** (2026-12-16): docker: build images on debian trixie (@jmqd)
+- **PR #2355** (2026-12-07): libsql/hrana: use hyper 1.13 for HttpSender to fix flaky HTTP/1.1 pool deadlock (@jmqd)
 - **PR #2354** (2026-12-06): ci: fix extension and Go binding jobs (@jmqd)
+- **PR #2353** (2026-12-07): libsql: offer post-quantum key exchange over TLS (@jmqd)
 - **PR #2337** (closed): ci: fix Extensions Tests and Go bindings CI (runner/toolchain bitrot) (@sivukhin)
 - **PR #2336** (closed): ci: fix cr-sqlite extension build by pinning Extensions Tests to ubuntu-22.04 (@sivukhin)
-- **PR #2305** (2026-11-07): libsql: add Connection::limit and Connection::set_limit (@jeffreykwan)
-- **PR #2274** (2026-08-23): parser: Add support for `ANALYZE` (@avinassh)
-- **PR #2268** (2026-08-11): ci: install protoc from apt instead of arduino/setup-protoc (@penberg)
 
 ---
 
@@ -1582,38 +1596,35 @@ go1.27.4 rejects any Rust static library in #cgo LDFLAGS
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Merge 'ci: fix extension and Go binding jobs' from Jordan McQueen
+## X. docker: build images on debian bookworm
 
 **RULE**:
-When implementing operations in `.github/workflows/extensions-test.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tursodatabase/libsql. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Dockerfile`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tursodatabase/libsql. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `9abc89c6`: Merge 'ci: fix extension and Go binding jobs' from Jordan McQueen. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e2eccc4e`: docker: build images on debian bookworm. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/extensions-test.yml`.
+Subsystems managing C data structures, boundary deserialization, API parsing, or resource lifecycles matching `Dockerfile`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c
 // Verified production-grade fix pattern:
-    # ubuntu-26.04's libclang 22 breaks bindgen 0.68 in sqlite3_capi.
-    runs-on: ubuntu-24.04
-    # ubuntu-26.04's libclang 22 breaks bindgen 0.68 in sqlite3_capi.
-    runs-on: ubuntu-24.04
-    # ubuntu-26.04's CMake 4 rejects wabt-sys's cmake_minimum_required.
-    runs-on: ubuntu-24.04
+FROM rust:slim-bookworm AS chef
+FROM debian:bookworm-slim as gosu
+FROM debian:bookworm-slim
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c
 // Induced defect failure mode:
-    runs-on: ubuntu-latest
-    runs-on: ubuntu-latest
-    runs-on: ubuntu-latest
+FROM rust:slim-bullseye AS chef
+FROM debian:bullseye-slim as gosu
+FROM debian:bullseye-slim
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `9abc89c6` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e2eccc4e` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

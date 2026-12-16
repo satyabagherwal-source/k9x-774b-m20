@@ -19495,3 +19495,7 @@
 | `CYCLE-20261216-9A37` | `2026-12-16T18:14:14.611Z` | `nats-io/nats-server` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14462` | Yes (`d366f0f1...`) |
 | `CYCLE-20261216-9DRH` | `2026-12-16T18:14:19.373Z` | `ClickHouse/ClickHouse` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14463` | Yes (`ab26343c...`) |
 | `CYCLE-20261216-9F4G` | `2026-12-16T18:14:21.136Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14464` | Yes (`c694b85c...`) |
+| `CYCLE-20261216-S3EM` | `2026-12-16T18:28:52.414Z` | `LiquidAI/LFM3-Audio-2B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-liquidai-lfm3-audio-2b-learnings.md` | Yes (`e6389b85...`) |
+| `CYCLE-20261216-SG8C` | `2026-12-16T18:29:09.036Z` | `Bitterbot-AI/bitterbot-desktop` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/bitterbot-ai-bitterbot-desktop-learnings.md` | Yes (`55915f0e...`) |
+| `CYCLE-20261216-SGST` | `2026-12-16T18:29:09.773Z` | `tursodatabase/libsql` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14465` | Yes (`77d64bd4...`) |
+| `CYCLE-2026-12-16-PROJ-EVOLVE` | `2026-12-16T18:29:55.072Z` | `bitterbot-ai-bitterbot-desktop` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-9B4D2006` [Domain H] | Yes (`681d7e11...`) |

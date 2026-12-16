@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261214-7S69",
-    "timestamp": "2026-12-14T17:13:45.057Z",
-    "repository": "NeuralNomadsAI/CodeNomad",
-    "learningId": "learn-github-neuralnomadsai-codenomad",
-    "contentHash": "46812d497f4b1ba194cb89b1e1908b8ccea3d127612795f8e0c71a689b760411",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261214-822L",
-    "timestamp": "2026-12-14T17:13:57.885Z",
-    "repository": "paradedb/paradedb",
-    "learningId": "learn-github-paradedb-paradedb",
-    "contentHash": "a713c87040beb767bf61d0993183b7ebace5746588e4981826de3fd882248687",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261214-FBPS",
-    "timestamp": "2026-12-14T17:47:36.592Z",
-    "repository": "mesamirh/MovieBox-Tui",
-    "learningId": "learn-github-mesamirh-moviebox-tui",
-    "contentHash": "7cd565b4475cbe29bba62f8715eb3a54e90af9a467b5fa76eecbf968e99d93d2",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261214-ZKHD",
     "timestamp": "2026-12-14T18:03:21.073Z",
     "repository": "rtk-ai/rtk",
@@ -7490,6 +7445,51 @@
     "repository": "NucleoidAI/Nucleoid",
     "learningId": "learn-github-nucleoidai-nucleoid",
     "contentHash": "c694b85c19b7895c5d30b8b128ea445ee00d25172f4128afb15a8079598953c0",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261216-S3EM",
+    "timestamp": "2026-12-16T18:28:52.414Z",
+    "repository": "LiquidAI/LFM3-Audio-2B",
+    "learningId": "learn-huggingface-liquidai-lfm3-audio-2b",
+    "contentHash": "e6389b855b7fd31da52e667da2f9c945fb431529391c0472a5e42af5e5ac2cae",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261216-SG8C",
+    "timestamp": "2026-12-16T18:29:09.036Z",
+    "repository": "Bitterbot-AI/bitterbot-desktop",
+    "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
+    "contentHash": "55915f0e1ca1f9767b3ed721018eeaf303abced916220740a045b03b9b493237",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261216-SGST",
+    "timestamp": "2026-12-16T18:29:09.773Z",
+    "repository": "tursodatabase/libsql",
+    "learningId": "learn-github-tursodatabase-libsql",
+    "contentHash": "77d64bd41611600dc70a3c5e3ec71bcfd8290d900d387a8e01d98c3a99f86ee0",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

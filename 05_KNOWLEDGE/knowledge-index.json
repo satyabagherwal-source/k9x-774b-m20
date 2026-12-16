@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-16T18:14:29.589Z",
+  "last_updated": "2026-12-16T18:29:58.359Z",
   "total_verified_learnings": 9335,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 36842,
+  "total_items": 36848,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -221900,8 +221900,8 @@
       "slug": "bitterbot-ai-bitterbot-desktop",
       "platform": "github",
       "source_url": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-      "source_version": "32db4420",
-      "content_hash": "3479e5ce16a9d200480b0fc03326d09f550e262e0b8729067570b96cd79ef85f",
+      "source_version": "e3046054",
+      "content_hash": "55915f0e1ca1f9767b3ed721018eeaf303abced916220740a045b03b9b493237",
       "dossier_path": "07_PROJECT_LEARNING/bitterbot-ai-bitterbot-desktop-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/bitterbot-ai-bitterbot-desktop-learnings.md",
       "promoted_rules": [
@@ -222041,7 +222041,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-15T22:29:17.087Z",
+      "verified_at": "2026-12-16T18:29:08.584Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -222096,9 +222096,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for bitterbot-ai-bitterbot-desktop-learnings",
       "repository": "bitterbot-ai-bitterbot-desktop-learnings",
       "source_version": "HEAD",
-      "content_hash": "a149d281ac85688e69c5b3cea8fb50847776818e67f282aa4d8083ae9e571093",
+      "content_hash": "9971e3811a0ae22f5a7910990e52824f03c9beaea743f3841d2b8c15946b919d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T22:30:11.840Z"
+      "persisted_at": "2026-12-16T18:29:58.359Z"
     },
     "domain_intelligence-architecture-intelligence-infiniflow-infinity-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-infiniflow-infinity-learnings-core-invariants",
@@ -222144,9 +222144,9 @@
       "title": "Technical Construction Intelligence: bitterbot-ai-bitterbot-desktop-learnings Core Invariants",
       "repository": "bitterbot-ai-bitterbot-desktop-learnings",
       "source_version": "HEAD",
-      "content_hash": "b04b5d84713f55a78352def43c1064aeaa8cc805a2cad7a4f8ac98f4667bcbbe",
+      "content_hash": "30235c57a43bca5950b427df6809cd5f2aea769776a17a14a120928e06fb5cc1",
       "domain_letter": "H",
-      "persisted_at": "2026-12-15T01:36:45.374Z"
+      "persisted_at": "2026-12-16T18:29:57.947Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-timm-mobilenetv3_small_100-lamb_in1k-learning": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-timm-mobilenetv3_small_100-lamb_in1k-learning",
@@ -276183,7 +276183,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/LiquidAI/LFM3-Audio-2B",
       "source_version": "hf-liquidai-lfm3-audio-2b",
-      "content_hash": "452d86fa83adb6ef94b2c7fd8a4c84a33672553820ebb59614ecf7823afc525d",
+      "content_hash": "e6389b855b7fd31da52e667da2f9c945fb431529391c0472a5e42af5e5ac2cae",
       "dossier_path": "07_PROJECT_LEARNING/hf-liquidai-lfm3-audio-2b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-liquidai-lfm3-audio-2b-learnings.md",
       "promoted_rules": [],
@@ -276192,7 +276192,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-08T14:35:08.775Z",
+      "verified_at": "2026-12-16T18:28:51.973Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -276209,9 +276209,9 @@
       "title": "Research & Knowledge Intelligence: LiquidAI/LFM3-Audio-2B Core Invariants",
       "repository": "LiquidAI/LFM3-Audio-2B",
       "source_version": "hf-liquidai-lfm3-audio-2b",
-      "content_hash": "1e63e8026a7eb31fcf0ac3821a791bd21919d72ddb6532dd0098c60ac160a94c",
+      "content_hash": "f893b89fe7beae23a502970c5b3beb0a40aea69c34614e1b740a733af4fe03f3",
       "domain_letter": "D",
-      "persisted_at": "2026-12-08T14:35:09.628Z"
+      "persisted_at": "2026-12-16T18:28:52.928Z"
     },
     "learn-github-rtk-ai-rtk": {
       "learning_id": "learn-github-rtk-ai-rtk",
@@ -276459,9 +276459,9 @@
       "title": "Research & Knowledge Intelligence: hf-liquidai-lfm3-audio-2b-learnings Core Invariants",
       "repository": "hf-liquidai-lfm3-audio-2b-learnings",
       "source_version": "HEAD",
-      "content_hash": "e1926490224e7aa0e11b1aa4e460237c9de29b15e081bbd65a5a5f26599e3906",
+      "content_hash": "7d969648fe098326c38f27518e3f00210bd7076255369711ececc5187b9be666",
       "domain_letter": "D",
-      "persisted_at": "2026-12-08T14:35:23.111Z"
+      "persisted_at": "2026-12-16T18:29:14.827Z"
     },
     "candidate_directive-nuc-108-list-and-population-partitions": {
       "item_id": "candidate_directive-nuc-108-list-and-population-partitions",
@@ -448612,8 +448612,8 @@
       "slug": "libsql-libsql",
       "platform": "github",
       "source_url": "https://github.com/libsql/libsql",
-      "source_version": "bb96e508",
-      "content_hash": "8f410539e48f7d9dfd37add225ab1c8fb1cdeb483d45787b496c5419bdd95ac7",
+      "source_version": "ebdb7b6d",
+      "content_hash": "77d64bd41611600dc70a3c5e3ec71bcfd8290d900d387a8e01d98c3a99f86ee0",
       "dossier_path": "07_PROJECT_LEARNING/libsql-libsql-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/libsql-libsql-learnings.md",
       "promoted_rules": [
@@ -448626,6 +448626,11 @@
           "number": 12885,
           "title": "libsql/hrana: use hyper 1.13 for HttpSender to fix flaky HTTP/1.1 pool deadlock",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14465,
+          "title": "build images on debian bookworm",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -448633,7 +448638,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-08T04:38:37.552Z",
+      "verified_at": "2026-12-16T18:29:09.207Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -448687,10 +448692,10 @@
       "relative_path": "08_VERIFICATION/libsql-libsql-verification-protocol-empirical-defect-shield-for-tursodatabase-li.md",
       "title": "Verification Protocol: Empirical Defect Shield for tursodatabase/libsql",
       "repository": "tursodatabase/libsql",
-      "source_version": "bb96e508",
-      "content_hash": "e6d503801c90881e56701acfd1f80dd6ea4d2181f8650e893ea9db86bc3c0f23",
+      "source_version": "ebdb7b6d",
+      "content_hash": "4040372a53a048d8ad9c1d96887a665d11b1746af8a9ce9d22a2145e06a1a531",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T04:38:38.651Z"
+      "persisted_at": "2026-12-16T18:29:11.087Z"
     },
     "domain_intelligence-architecture-intelligence-libsql-libsql-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-libsql-libsql-learnings-core-invariants",
@@ -448712,9 +448717,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for libsql-libsql-learnings",
       "repository": "libsql-libsql-learnings",
       "source_version": "HEAD",
-      "content_hash": "494c82b78a8f598a4ff094ae54ae11738443a32213c2858c91ce9defdf341c68",
+      "content_hash": "c3514106e6203b2a1e16e79408c983ad1f5f475e42f845ecf792d5b650297010",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T00:18:42.737Z"
+      "persisted_at": "2026-12-16T18:29:16.891Z"
     },
     "rule-12677": {
       "learning_id": "rule-12677",
@@ -456812,10 +456817,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-libsql-libsql-technical-construction-intelligence-tursodatabase-libsql-core-inva.md",
       "title": "Technical Construction Intelligence: tursodatabase/libsql Core Invariants",
       "repository": "tursodatabase/libsql",
-      "source_version": "bb96e508",
-      "content_hash": "fa074da2c8b8326d674ef4393952a41ff63c1d48685922400d381d31a53e09c5",
+      "source_version": "ebdb7b6d",
+      "content_hash": "f895e525bb7bd5759165c1034fa1028eb28989f3668b74d623e9009f5fe9587d",
       "domain_letter": "H",
-      "persisted_at": "2026-12-08T04:38:38.422Z"
+      "persisted_at": "2026-12-16T18:29:10.702Z"
     },
     "candidate_directive-eval-accept-a-number-rounded-to-the-digits-it-shows-reward-v8": {
       "item_id": "candidate_directive-eval-accept-a-number-rounded-to-the-digits-it-shows-reward-v8",
@@ -516025,6 +516030,80 @@
       "content_hash": "8aae9efa86f62b3bc4436f1332298de11ad94ae7baedcf0a7f5fd3247737a13d",
       "domain_letter": "G",
       "persisted_at": "2026-12-16T18:14:26.136Z"
+    },
+    "rule-14465": {
+      "learning_id": "rule-14465",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14465,
+      "title": "build images on debian bookworm",
+      "source_url": "https://github.com/libsql/libsql",
+      "source_version": "ebdb7b6d",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-16T18:29:09.207Z"
+    },
+    "candidate_directive-stop-asking-the-owner-to-confirm-durable-identity-facts": {
+      "item_id": "candidate_directive-stop-asking-the-owner-to-confirm-durable-identity-facts",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-SGR5-stop-asking-the-owner-to-confirm-durable-identity-facts.md",
+      "title": "stop asking the owner to confirm durable identity facts",
+      "repository": "Bitterbot-AI/bitterbot-desktop",
+      "source_version": "e3046054",
+      "content_hash": "354713f49fc7fc982c50b8cd672b9a9a7bc95fe97de5fe476578b303f76a5385",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-16T18:29:09.715Z"
+    },
+    "candidate_directive-build-images-on-debian-bookworm": {
+      "item_id": "candidate_directive-build-images-on-debian-bookworm",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-SH75-build-images-on-debian-bookworm.md",
+      "title": "build images on debian bookworm",
+      "repository": "tursodatabase/libsql",
+      "source_version": "ebdb7b6d",
+      "content_hash": "a73e67aed501dfe2758dc68816ee356d2a7587aed63a802f4a6f29cc05b8f843",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-16T18:29:10.291Z"
+    },
+    "candidate_directive-docker-build-images-on-debian-bookworm": {
+      "item_id": "candidate_directive-docker-build-images-on-debian-bookworm",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-SLOB-docker-build-images-on-debian-bookworm.md",
+      "title": "docker: build images on debian bookworm",
+      "repository": "libsql-libsql-learnings",
+      "source_version": "HEAD",
+      "content_hash": "8318df2eb71f2e46ac4d81ed96475ac403903e24816bea086bcab343b2ebca91",
+      "domain_letter": "L",
+      "persisted_at": "2026-12-16T18:29:16.091Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-libsql-libsql-learnings-core-invariants": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-libsql-libsql-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-libsql-libsql-learnings-technical-construction-intelligence-libsql-libsql-learni.md",
+      "title": "Technical Construction Intelligence: libsql-libsql-learnings Core Invariants",
+      "repository": "libsql-libsql-learnings",
+      "source_version": "HEAD",
+      "content_hash": "d30f32ea1b37cd05aedb31e4bce7c70f8291d6200fdd378cf4d745dc9d6d93a7",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-16T18:29:16.524Z"
+    },
+    "candidate_directive-memory-stop-asking-the-owner-to-confirm-durable-identity-facts": {
+      "item_id": "candidate_directive-memory-stop-asking-the-owner-to-confirm-durable-identity-facts",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-TGJI-memory-stop-asking-the-owner-to-confirm-durable-identity-facts.md",
+      "title": "memory): stop asking the owner to confirm durable identity facts",
+      "repository": "bitterbot-ai-bitterbot-desktop-learnings",
+      "source_version": "HEAD",
+      "content_hash": "121def69090c0a983ee5fbef1cf0373d61c358a6ce0362e6b4b30bb246452639",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-16T18:29:56.096Z"
     }
   },
   "ai-builder-brain": {

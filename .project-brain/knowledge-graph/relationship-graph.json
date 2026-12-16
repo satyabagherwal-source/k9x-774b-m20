@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-16T18:02:08.387Z",
+  "updated_at": "2026-12-16T18:29:55.066Z",
   "statistics": {
-    "total_nodes": 1030,
+    "total_nodes": 1031,
     "total_edges": 366,
     "domain_distribution": {
       "D": 511,
       "M": 1,
-      "H": 270,
+      "H": 271,
       "J": 31,
       "K": 89,
       "L": 27,
@@ -22954,6 +22954,28 @@
       ],
       "created_at": "2026-12-16T18:02:08.387Z",
       "updated_at": "2026-12-16T18:02:08.387Z"
+    },
+    "DOM-H-9B4D2006": {
+      "id": "DOM-H-9B4D2006",
+      "domain": "H",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "memory): stop asking the owner to confirm durable identity facts",
+      "summary": "Prevents defects observed in production commit `e3046054`: memory): stop asking the owner to confirm durable identity facts. Unvalidated exe -> When implementing operations in `docs/memory/controls.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and ",
+      "confidence": 0.75,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://bitterbot-ai-bitterbot-desktop/bitterbot-ai-bitterbot-desktop-learnings.md",
+        "source_version": "e3046054",
+        "observed_at": "2026-12-16T18:29:07.963Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (bitterbot-ai-bitterbot-desktop)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "H",
+        "Technical Construction Intelligence"
+      ],
+      "created_at": "2026-12-16T18:29:55.065Z",
+      "updated_at": "2026-12-16T18:29:55.065Z"
     }
   },
   "edges": [

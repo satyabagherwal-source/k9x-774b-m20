@@ -2303,10 +2303,10 @@
     "repository": "Bitterbot-AI/bitterbot-desktop",
     "platform": "github",
     "sourceUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "sourceVersion": "32db4420",
+    "sourceVersion": "e3046054",
     "license": "MIT",
-    "contentHash": "3479e5ce16a9d200480b0fc03326d09f550e262e0b8729067570b96cd79ef85f",
-    "lastHarvestedAt": "2026-12-15T22:29:17.547Z",
+    "contentHash": "55915f0e1ca1f9767b3ed721018eeaf303abced916220740a045b03b9b493237",
+    "lastHarvestedAt": "2026-12-16T18:29:09.043Z",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop"
   },
   "adobe-react-spectrum": {
@@ -6223,10 +6223,10 @@
     "repository": "tursodatabase/libsql",
     "platform": "github",
     "sourceUrl": "https://github.com/libsql/libsql",
-    "sourceVersion": "bb96e508",
+    "sourceVersion": "ebdb7b6d",
     "license": "MIT",
-    "contentHash": "8f410539e48f7d9dfd37add225ab1c8fb1cdeb483d45787b496c5419bdd95ac7",
-    "lastHarvestedAt": "2026-12-08T04:38:37.889Z",
+    "contentHash": "77d64bd41611600dc70a3c5e3ec71bcfd8290d900d387a8e01d98c3a99f86ee0",
+    "lastHarvestedAt": "2026-12-16T18:29:09.779Z",
     "learningId": "learn-github-tursodatabase-libsql"
   },
   "yvgude-lean-ctx": {
@@ -11565,8 +11565,8 @@
     "sourceUrl": "https://huggingface.co/LiquidAI/LFM3-Audio-2B",
     "sourceVersion": "hf-liquidai-lfm3-audio-2b",
     "license": "Open-Source",
-    "contentHash": "452d86fa83adb6ef94b2c7fd8a4c84a33672553820ebb59614ecf7823afc525d",
-    "lastHarvestedAt": "2026-12-08T14:35:09.203Z",
+    "contentHash": "e6389b855b7fd31da52e667da2f9c945fb431529391c0472a5e42af5e5ac2cae",
+    "lastHarvestedAt": "2026-12-16T18:28:52.420Z",
     "learningId": "learn-huggingface-liquidai-lfm3-audio-2b"
   },
   "mobile-next-mobile-mcp": {

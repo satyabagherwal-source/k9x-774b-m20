@@ -17,30 +17,29 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "bitterbot-ai-bitterbot-desktop": {
-    "name": "bitterbot-desktop",
+    "name": "Bitterbot-AI/bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-16T17:30:51.453Z",
-    "lastVerified": "2026-12-16T17:30:51.453Z",
+    "lastChecked": "2026-12-16T18:29:07.956Z",
+    "lastVerified": "2026-12-16T18:29:07.956Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
-    "contentHash": "3479e5ce16a9d200480b0fc03326d09f550e262e0b8729067570b96cd79ef85f",
-    "promotedRulesCount": 1,
-    "recentFixesCount": 0,
+    "contentHash": "55915f0e1ca1f9767b3ed721018eeaf303abced916220740a045b03b9b493237",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "32db4420"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "ai-builder-brain": {
     "name": "AI-Builder-Brain",
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-16T18:14:24.940Z",
-    "lastVerified": "2026-12-16T18:14:24.940Z",
+    "lastChecked": "2026-12-16T18:29:13.985Z",
+    "lastVerified": "2026-12-16T18:29:13.985Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -1634,9 +1633,9 @@
   "kubesphere-kubesphere": {
     "name": "kubesphere",
     "officialUrl": "https://github.com/kubesphere/kubesphere",
-    "lastChecked": "2026-12-15T14:52:56.736Z",
+    "lastChecked": "2026-12-16T18:28:56.196Z",
     "revisionIdentifier": "04a29b5c",
-    "lastVerified": "2026-12-15T14:52:56.736Z"
+    "lastVerified": "2026-12-16T18:28:56.196Z"
   },
   "nexus-xyz-nexus-zkvm": {
     "name": "nexus-zkvm",
@@ -2121,9 +2120,9 @@
   "danilowoz-react-content-loader": {
     "name": "react-content-loader",
     "officialUrl": "https://github.com/danilowoz/react-content-loader",
-    "lastChecked": "2026-12-13T12:38:34.070Z",
+    "lastChecked": "2026-12-16T18:28:53.908Z",
     "revisionIdentifier": "c8a6b6c6",
-    "lastVerified": "2026-12-13T12:38:34.070Z"
+    "lastVerified": "2026-12-16T18:28:53.908Z"
   },
   "chaos-mesh-chaos-mesh": {
     "name": "chaos-mesh/chaos-mesh",
@@ -2394,9 +2393,9 @@
   "rosenpass-rosenpass": {
     "name": "rosenpass",
     "officialUrl": "https://github.com/rosenpass/rosenpass",
-    "lastChecked": "2026-12-16T09:09:40.231Z",
+    "lastChecked": "2026-12-16T18:28:58.664Z",
     "revisionIdentifier": "e8356f65",
-    "lastVerified": "2026-12-16T09:09:40.231Z"
+    "lastVerified": "2026-12-16T18:28:58.664Z"
   },
   "volcengine-minecontext": {
     "name": "MineContext",
@@ -3068,9 +3067,9 @@
   "imsnif-bandwhich": {
     "name": "bandwhich",
     "officialUrl": "https://github.com/imsnif/bandwhich",
-    "lastChecked": "2026-12-15T02:33:07.236Z",
+    "lastChecked": "2026-12-16T18:28:48.693Z",
     "revisionIdentifier": "1899870c",
-    "lastVerified": "2026-12-15T02:33:07.236Z"
+    "lastVerified": "2026-12-16T18:28:48.693Z"
   },
   "hf-ista-daslab-qwen3.8-flash-next-gsq-rco-coder-gguf": {
     "name": "ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-Coder-GGUF",
@@ -6915,11 +6914,21 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "libsql-libsql": {
-    "name": "libsql",
+    "name": "tursodatabase/libsql",
     "officialUrl": "https://github.com/libsql/libsql",
-    "lastChecked": "2026-12-15T10:59:21.411Z",
-    "revisionIdentifier": "bb96e508",
-    "lastVerified": "2026-12-15T10:59:21.411Z"
+    "sourceType": "github",
+    "technology": "C",
+    "lastChecked": "2026-12-16T18:29:07.556Z",
+    "lastVerified": "2026-12-16T18:29:07.556Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-tursodatabase-libsql",
+    "contentHash": "77d64bd41611600dc70a3c5e3ec71bcfd8290d900d387a8e01d98c3a99f86ee0",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 2,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "hf-autotrust-gev-26b-decide": {
     "name": "autotrust/GEV-26B-Decide",
@@ -12930,6 +12939,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-pika-labs-pika-h3-flex",
     "contentHash": "3e8f482178404868745c319f3202258d0a6a3ba31f36221fb3956ab68951d6db",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-liquidai-lfm3-audio-2b": {
+    "name": "LiquidAI/LFM3-Audio-2B",
+    "officialUrl": "https://huggingface.co/LiquidAI/LFM3-Audio-2B",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-16T18:28:51.279Z",
+    "lastVerified": "2026-12-16T18:28:51.279Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-liquidai-lfm3-audio-2b",
+    "contentHash": "e6389b855b7fd31da52e667da2f9c945fb431529391c0472a5e42af5e5ac2cae",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

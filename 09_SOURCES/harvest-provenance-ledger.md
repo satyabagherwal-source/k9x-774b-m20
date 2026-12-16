@@ -19528,3 +19528,7 @@ Every entry in this ledger must capture:
 | `learn-github-nats-io-nats-server` | `https://github.com/nats-io/nats-server` | `5bae4c0d` | Multi-dimensional audit evidence | 2026-12-16T18:14:14.617Z |
 | `learn-github-clickhouse-clickhouse` | `https://github.com/ClickHouse/ClickHouse` | `d6555ae3` | Multi-dimensional audit evidence | 2026-12-16T18:14:19.380Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `9787798e` | Multi-dimensional audit evidence | 2026-12-16T18:14:21.143Z |
+| `learn-huggingface-liquidai-lfm3-audio-2b` | `https://huggingface.co/LiquidAI/LFM3-Audio-2B` | `hf-liquida` | Multi-dimensional audit evidence | 2026-12-16T18:28:52.420Z |
+| `learn-github-bitterbot-ai-bitterbot-desktop` | `https://github.com/Bitterbot-AI/bitterbot-desktop` | `e3046054` | Multi-dimensional audit evidence | 2026-12-16T18:29:09.043Z |
+| `learn-github-tursodatabase-libsql` | `https://github.com/libsql/libsql` | `ebdb7b6d` | Multi-dimensional audit evidence | 2026-12-16T18:29:09.779Z |
+| `learn-dom-h-9b4d2006` | `project://bitterbot-ai-bitterbot-desktop` | `e3046054` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/bitterbot-ai-bitterbot-desktop-learnings.md` | 2026-12-16T18:29:55.072Z |

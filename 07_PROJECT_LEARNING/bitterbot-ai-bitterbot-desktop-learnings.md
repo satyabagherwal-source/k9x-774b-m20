@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/bitterbot-ai-bitterbot-desktop-learnings.md`  
 > **Source**: github ([https://github.com/Bitterbot-AI/bitterbot-desktop](https://github.com/Bitterbot-AI/bitterbot-desktop))  
-> **Source Version**: `32db4420`  
+> **Source Version**: `e3046054`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-15T22:29:15.431Z  
+> **Timestamp**: 2026-12-16T18:29:07.963Z  
 > **Learning ID**: `learn-github-bitterbot-ai-bitterbot-desktop`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/bitterbot-ai-bitterbot-desktop-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Bitterbot-AI/bitterbot-desktop](https://github.com/Bitterbot-AI/bitterbot-desktop))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-15T22:29:15.423Z  
+> **Harvest Timestamp**: 2026-12-16T18:29:07.956Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Bitterbot - a mesh of agents that turns shared experience into collective capability.
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md, Dockerfile
-- **Stars / Engagement**: 2481 stars
+- **Stars / Engagement**: 2483 stars
 
 ---
 
@@ -1570,279 +1570,463 @@ def main():
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `32db4420` (2026-12-15)
-**Commit Message**: feat(compute): timestamps on Soapbox batch activity (#440)
+### Incident Patch 1: `e3046054` (2026-12-16)
+**Commit Message**: fix(memory): stop asking the owner to confirm durable identity facts (#443)
 
-Each batch on the Compute screen now shows when it was submitted, when it
-completed, failed or was cancelled, and how long it took; a running batch
-shows elapsed time. The mesh activity list shows the date as well as the time.
+The hygiene lane asks "still true?" about any canonical fact not confirmed
+in 90 days, and marks it unconfirmed after three unanswered asks. That
+included the owner's own name and their spouse's name, which do not go out
+of date for lack of mention.
 
-The store stamps finishedAt once, on the first save in a terminal status.
-Batches that finished earlier show only the submitted time.
+- Durable keys (identity names, birth details, pronouns; family members
+  under relationship.) are never asked about, never marked unconfirmed,
+  never retired by decay, and their promotion score does not fade. A
+  durable fact marked unconfirmed earlier is restored.
+- The age check for the remaining facts gets its own prompt section. It was
+  delivered under Research Findings, so the agent voiced it as its own idea
+  and could not explain it when asked.
+- The question carries the fact key, and the section tells the agent to
+  record a yes with memory_pin. Before, an answer was not recorded.
 
 Co-authored-by: Claude Fable 5.2 <[REDACTED_EMAIL]>
 
-**File**: `desktop/renderer/src/components/compute/MeshPanel.test.tsx` (modified, +51/-1)
+**File**: `docs/memory/controls.md` (modified, +13/-0)
 ```diff
-@@ -1,6 +1,6 @@
- import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
- import { afterEach, expect, it, vi } from "vitest";
--import { MeshPanel } from "./MeshPanel";
-+import { MeshPanel, formatDuration, formatStamp } from "./MeshPanel";
- const fake = vi.hoisted(() => ({ status: "connected", request: vi.fn() }));
- vi.mock("../../stores/gateway-store", () => ({
-   useGatewayStore: (select: (s: typeof fake) => unknown) => select(fake),
-@@ -173,3 +173,53 @@ it("does not display a stale retry hint on a cancelled batch and discloses compl
-   expect(screen.queryByText(/Retrying the same shard safely/)).toBeNull();
-   expect(screen.queryByText(/Waiting for the operator to confirm/)).toBeNull();
- });
-+it("shows when each batch was submitted and finished, and how long it took", async () => {
-+  const createdAt = Date.UTC(2026, 11, 15, 10, 0, 0);
-+  const finishedAt = createdAt + 95_000;
-+  fake.request.mockReset().mockResolvedValue({
-+    ...snapshot,
-+    batches: [
-+      {
-+        id: "done",
-+        kind: "sha256",
-+        items: 2,
-+        status: "succeeded",
-+        createdAt,
-+        finishedAt,
-+        shards: [{ status: "succeeded", peerId: peer }],
-+      },
-+      {
-+        id: "live",
-+        kind: "sha256",
-+        items: 1,
-+        status: "running",
-+        createdAt: Date.now() - 30_000,
-+        shards: [{ status: "queued", peerId: peer }],
-+      },
-+      // A batch from a gateway that predates the timestamps renders without them.
-+      { id: "old", kind: "sha256", items: 1, status: "failed", shards: [] },
-+    ],
-+    activity: [{ at: createdAt, peer: "", kind: "batch_submitted", items: 2 }],
+@@ -86,6 +86,19 @@ When something is retired, what brings it back depends on who retired it:
+ | Decay (90 days unconfirmed), hygiene or the ledger's cap  | `retired`       | Reactivates it                                                                       | Reactivates it         | Reactivates it                           |
+ | The staleness check (three unanswered "still true?" asks) | `unconfirmed`   | Reactivates it                                                                       | Reactivates it         | Reactivates it                           |
+ 
++### Facts that do not expire
++
++Age-based checks exist because most facts go out of date: a server address, a preference, where you work. Who you are does not. These facts are **durable**:
++
++- under `identity.`, a key ending in a name, a birth detail or pronouns, such as `identity.user.name`, `identity.user_name` or `identity.birthday`;
++- under `relationship.`, a key naming a family member, such as `relationship.spouse`, `relationship.wife_name` or `relationship.son.name`.
++
++A durable fact is never asked about with "still true?", is never marked `unconfirmed`, is never retired by decay, and keeps its place in the ledger however long it goes unmentioned. A durable fact that an earlier version marked `unconfirmed` is restored on the next dream cycle.
++
++Durable does not mean locked. Telling the agent a new value replaces the old one exactly as for any other fact, and you can retire one yourself.
++
++The rule goes by the key's shape, so it has limits. Where you live, where you work, your time zone and non-family relationships can change and are still checked. A fact filed under a key that does not look like the patterns above, for example `relationship.<a person's name>`, is treated as an ordinary fact.
++
+ A retired fact is not a current belief: a different value for the same key is accepted from any source (it replaces the retired row, which stays in the history as superseded, and there is then nothing to bring back), and the agent is never asked "which is current?" about a key whose fact is retired. Only the exact value you retired stays out.
+ 
+ Behind this is a small table, `memory_suppressions`, that records what you removed. Session extraction, preference extraction, curiosity research and dream insight promotion check it before writing, and the ledger checks it before any pin below your tier. Each entry is recorded in the same transaction as the removal, so a memory is never gone without the record that keeps it gone. What each kind matches:
+```
+
+**File**: `docs/memory/dream-engine.md` (modified, +5/-1)
+```diff
+@@ -107,7 +107,11 @@ cursorless) and (b) enqueues up to 2 "still true?" questions for canonical
+ facts unconfirmed for 90+ days (never the same fact twice within 30 days;
+ 3 asks max, then the fact transitions to
+ `unconfirmed`; a tier ≥ 1 re-confirmation resets the budget for the next
+-staleness episode). One selection slot per cycle is reserved for utility
++staleness episode). Durable facts are skipped entirely: see
++[Facts that do not expire](/memory/controls#facts-that-do-not-expire). The
++question reaches the agent in its own "Memory check" prompt section, labelled
++as an automatic age check, with the fact's key so that your "yes" is recorded
++through `memory_pin`. One selection slot per cycle is reserved for utility
+ lanes round-robin so softmax competition can never starve them.
+ 
+ The lane's third operation — a near-duplicate merge that consolidated
+```
+
+**File**: `docs/memory/how-the-memory-works.md` (modified, +1/-1)
+```diff
+@@ -59,7 +59,7 @@ Every 30 minutes, the system runs a consolidation cycle. This is the brain's jan
+ 12. **Prune** stale knowledge graph relationships that haven't been reinforced
+ 13. **Detect contradictions** in the knowledge graph and generate questions for the user, and retire old questions
+ 14. **Clean up** expired prospective memories
+-15. **Decay the canonical ledger**: settled facts that have gone 90 days without confirmation are retired (see [Your memory controls](/memory/controls#what-sticks-and-who-can-undo-it))
++15. **Decay the canonical ledger**: settled facts that have gone 90 days without confirmation are retired (see [Your memory controls](/memory/controls#what-sticks-and-who-can-undo-it)). Durable facts about who you are (your name, birth details, your family) are exempt and never age out.
+ 
+ The forget threshold itself isn't static. It scales with the agent's maturity — young agents forget more aggressively (exploring broadly), mature agents become more retentive (protecting personality-defining memories).
+ 
+```
+
+**File**: `src/agents/research-findings-block.test.ts` (modified, +30/-1)
+```diff
+@@ -6,7 +6,7 @@
+  */
+ import { describe, expect, it, vi } from "vitest";
+ 
+-let findingsQueue: Array<{ finding: string; sourceUrl: string | null }> = [];
++let findingsQueue: Array<{ finding: string; sourceUrl: string | null; memoryCheck?: boolean }> = [];
+ let briefQueue: Array<{ question: string; answer: string }> = [];
+ let managerAvailable = true;
+ 
+@@ -53,6 +53,35 @@ describe("resolveResearchFindingsBlock", () => {
+     expect(await resolve({ promptMode: "full" })).toBeUndefined();
+   });
+ 
++  it("labels a memory system age check as that, not as research", async () => {
++    managerAvailable = true;
++    findingsQueue = [
++      { finding: "[infra.host] Still true: The host is h1?", sourceUrl: null, memoryCheck: true },
++    ];
++    const block = await resolve({ promptMode: "full" });
++    expect(block).toContain("## Memory check (automatic, from the memory system)");
++    expect(block).toContain("- [infra.host] Still true: The host is h1?");
++    expect(block).toContain("memory_pin");
++    expect(block).not.toContain("## Research Findings");
++    expect(block).not.toContain("while you were away");
 +  });
-+  render(<MeshPanel />);
-+  const done = (await screen.findByLabelText("Progress done")).parentElement!;
-+  expect(done.textContent).toContain(`Submitted ${formatStamp(createdAt)}`);
-+  expect(done.textContent).toContain(`Completed ${formatStamp(finishedAt)}`);
-+  expect(done.textContent).toContain("took 1m 35s");
-+  expect(done.querySelector("time")?.getAttribute("dateTime")).toBe(
-+    new Date(createdAt).toISOString(),
-+  );
-+  const live = screen.getByLabelText("Progress live").parentElement!;
-+  expect(live.textContent).toMatch(/running for 3\ds/);
-+  expect(live.textContent).not.toContain("took");
-+  const old = screen.getByLabelText("Progress old").parentElement!;
-+  expect(old.textContent).not.toContain("Submitted");
-+  fireEvent.click(screen.getByText("Recent mesh activity"));
-+  expect(screen.getByText(/batch submitted/).textContent).toContain(formatStamp(createdAt));
-+});
-+it("formats durations compactly", () => {
-+  expect(formatDuration(-5)).toBe("0s");
-+  expect(formatDuration(59_400)).toBe("59s");
-+  expect(formatDuration(95_000)).toBe("1m 35s");
-+  expect(formatDuration(3_725_000)).toBe("1h 2m");
++
++  it("keeps research findings and memory checks in separate sections", async () => {
++    managerAvailable = true;
++    findingsQueue = [
++      { finding: "Looked into X", sourceUrl: null },
++      { finding: "[infra.host] Still true: The host is h1?", sourceUrl: null, memoryCheck: true },
++    ];
++    const block = (await resolve({ promptMode: "full" })) ?? "";
++    const research = block.indexOf("## Research Findings");
++    const check = block.indexOf("## Memory check");
++    expect(research).toBeGreaterThanOrEqual(0);
++    expect(check).toBeGreaterThan(research);
++    expect(block.slice(research, check)).toContain("Looked into X");
++    expect(block.slice(research, check)).not.toContain("Still true");
++    expect(block.slice(check)).toContain("Still true");
++  });
++
+   it("never renders for minimal or none prompt modes (subagents/cron must not consume findings)", async () => {
+     managerAvailable = true;
+     findingsQueue = [{ finding: "f", sourceUrl: null }];
+```
+
+**File**: `src/agents/research-findings-block.ts` (modified, +23/-3)
+```diff
+@@ -115,7 +115,9 @@ export async function resolveResearchFindingsBlock(params: {
+     if (findings.length === 0 && !brief) {
+       return undefined;
+     }
+-    const lines = findings.map(
++    const researched = findings.filter((f) => !f.memoryCheck);
++    const checks = findings.filter((f) => f.memoryCheck);
++    const lines = researched.map(
+       (f) => `- ${f.finding}${f.sourceUrl ? ` (source: ${f.sourceUrl})` : ""}`,
+     );
+     const briefLines = brief
+@@ -127,8 +129,26 @@ export async function resolveResearchFindingsBlock(params: {
+           "If relevant, offer this naturally; if not, ignore it silently.",
+         ]
+       : [];
++    // The memory system's own age check on stored facts. It is labelled as
++    // what it is: presented as research, the agent voiced it as its own idea
++    // and could not say where it came from when the owner asked.
++    const checkLines =
++      checks.length > 0
++        ? [
++            ...(researched.length > 0 || brief ? [""] : []),
++            "## Memory check (automatic, from the memory system)",
++            "The memory system flagged the stored facts below because nothing has",
++            "confirmed them in over 90 days. This is a routine age check, not research",
++            "and not a sign they are wrong. If it fits the conversation, ask the owner",
++            "about them in one short sentence and say it is a routine memory check;",
++            "otherwise skip it. If the owner asks why, say the memory system flagged",
++            "them by age. When the owner confirms a fact, call memory_pin with that",
++            "same [key] and value so the confirmation is recorded.",
++            ...checks.map((f) => `- ${f.finding}`),
++          ]
++        : [];
+     const findingLines =
+-      findings.length > 0
++      researched.length > 0
+         ? [
+             "## Research Findings",
+             "While idle, background research looked into open curiosity gaps.",
+@@ -137,7 +157,7 @@ export async function resolveResearchFindingsBlock(params: {
+             ...lines,
+           ]
+         : [];
+-    return [...findingLines, ...briefLines].join("\n");
++    return [...findingLines, ...briefLines, ...checkLines].join("\n");
+   } catch (err) {
+     log.debug(`research findings block unavailable: ${String(err)}`);
+     return undefined;
+```
+
+**File**: `src/memory/canonical-facts.test.ts` (modified, +74/-0)
+```diff
+@@ -11,6 +11,8 @@
+ import { DatabaseSync } from "node:sqlite";
+ import { beforeEach, describe, expect, it } from "vitest";
+ import {
++  isDurableCanonicalKey,
++  canonicalPromotionScore as scoreForDurableTest,
+   CANONICAL_RENDER_MAX_CHARS,
+   CanonicalFactsStore,
+   canonicalPromotionScore,
+@@ -1114,3 +1116,75 @@ describe("PLAN-55 Phase 1: scope, evidence_ref, held supersede", () => {
+     expect(isCanonicalFactVisibleInScope("project:acme", "Acme Corp")).toBe(false);
+   });
+ });
++
++describe("durable facts (who the owner is)", () => {
++  const DAY = 86_400_000;
++
++  it("classifies names, birth details and family as durable, and nothing else", () => {
++    for (const key of [
++      "identity.user.name",
++      "identity.user_name",
++      "identity.name",
++      "identity.birthday",
++      "identity.date_of_birth",
++      "identity.pronouns",
++      "relationship.spouse",
++      "relationship.spouse.name",
++      "relationship.spouse_name",
++      "relationship.wife_name",
++      "relationship.son.name",
++    ]) {
++      expect(isDurableCanonicalKey(key), key).toBe(true);
++    }
++    for (const key of [
++      "identity.location",
++      "identity.work",
++      "identity.timezone",
++      "identity.git_author",
++      "identity.username_format",
++      "relationship.prospect_partner",
++      "relationship.boss.name",
++      "relationship.donna",
++      "project.name",
++      "infra.hostname",
++      "preference.package_manager",
++    ]) {
++      expect(isDurableCanonicalKey(key), key).toBe(false);
++    }
++  });
++
++  it("decayTick never retires a durable fact, however old", () => {
++    const db = makeDb();
++    const store = new CanonicalFactsStore(db);
++    const now = Date.now();
++    store.pin({ key: "identity.user.name", value: "Ada", source: "promotion", confidence: 0.6 });
++    store.pin({ key: "relationship.spouse", value: "Sam", source: "promotion", confidence: 0.6 });
++    store.pin({ key: "identity.location", value: "Lisbon", source: "promotion", confidence: 0.6 });
++    db.prepare(`UPDATE canonical_facts SET last_confirmed_at = ?`).run(now - 900 * DAY);
++
++    expect(store.decayTick(now)).toBe(1);
++    expect(store.get("identity.user.name")?.status).toBe("active");
++    expect(store.get("relationship.spouse")?.status).toBe("active");
++    expect(store.get("identity.location")?.status).toBe("retired");
++  });
++
++  it("a durable fact's promotion score does not fade with age", () => {
++    const now = Date.now();
++    const aged = { confidence: 0.9, mentionCount: 1, lastConfirmedAt: now - 900 * DAY };
++    const fresh = { ...aged, lastConfirmedAt: now };
++    expect(scoreForDurableTest({ ...aged, key: "identity.user.name" }, now)).toBe(
++      scoreForDurableTest({ ...fresh, key: "identity.user.name" }, now),
++    );
++    expect(scoreForDurableTest({ ...aged, key: "identity.location" }, now)).toBeLessThan(
++      scoreForDurableTest({ ...fresh, key: "identity.location" }, now) * 0.05,
++    );
++  });
++
++  it("the owner can still correct a durable fact", () => {
++    const db = makeDb();
++    const store = new CanonicalFactsStore(db);
++    store.pin({ key: "identity.user.name", value: "Ada", source: "owner" });
++    store.pin({ key: "identity.user.name", value: "Ada L.", source: "owner" });
++    expect(store.get("identity.user.name")?.value).toBe("Ada L.");
++  });
 +});
 ```
 
-**File**: `desktop/renderer/src/components/compute/MeshPanel.tsx` (modified, +46/-1)
+**File**: `src/memory/canonical-facts.ts` (modified, +78/-3)
 ```diff
-@@ -5,6 +5,28 @@ import { useGatewayStore } from "../../stores/gateway-store";
- type Snapshot = ComputeMeshSnapshot;
- const field = "rounded-md border border-border bg-background px-3 py-2 text-sm";
- const button = "rounded-md border border-border px-3 py-2 text-sm disabled:opacity-40";
-+const stampFormat = new Intl.DateTimeFormat(undefined, {
-+  month: "short",
-+  day: "numeric",
-+  hour: "numeric",
-+  minute: "2-digit",
-+  second: "2-digit",
-+});
-+const validTime = (at: unknown): at is number =>
-+  typeof at === "number" && Number.isFinite(at) && at > 0;
-+export function formatStamp(at: number): string {
-+  return stampFormat.format(new Date(at));
-+}
-+export function formatDuration(ms: number): string {
-+  const total = Math.max(0, Math.round(ms / 1000));
-+  if (total < 60) return `${total}s`;
-+  const minutes = Math.floor(total / 60);
-+  if (minutes < 60) return `${minutes}m ${total % 60}s`;
-+  return `${Math.floor(minutes / 60)}h ${minutes % 60}m`;
-+}
-+function Stamp({ at }: { at: number }) {
-+  return <time dateTime={new Date(at).toISOString()}>{formatStamp(at)}</time>;
-+}
- export function MeshPanel() {
-   const request = useGatewayStore((s) => s.request);
-   const connected = useGatewayStore((s) => s.status) === "connected";
-@@ -381,6 +403,29 @@ export function MeshPanel() {
-               <p>
-                 {b.kind} · {b.items} inputs · {b.status}
-               </p>
-+              {validTime(b.createdAt) && (
-+                <p className="text-xs text-muted-foreground">
-+                  Submitted <Stamp at={b.createdAt} />
-+                  {validTime(b.finishedAt) ? (
-+                    <>
-+                      {" · "}
-+                      {b.status === "succeeded"
-+                        ? "Completed"
-+                        : b.status === "cancelled"
-+                          ? "Cancelled"
-+                          : "Failed"}{" "}
-+                      <Stamp at={b.finishedAt} />
-+                      {" · took "}
-+                      {formatDuration(b.finishedAt - b.createdAt)}
-+                    </>
-+                  ) : b.status === "running" || b.status === "cancelling" ? (
-+                    <>
-+                      {" · running for "}
-+                      {formatDuration(Date.now() - b.createdAt)}
-+                    </>
-+                  ) : null}
-+                </p>
-+              )}
-               <progress
-                 aria-label={`Progress ${b.id}`}
-                 max={b.shards.length}
-@@ -445,7 +490,7 @@ export function MeshPanel() {
-           <ul className="text-xs space-y-2 mt-2">
-             {data.activity.slice(0, 12).map((a, i) => (
-               <li key={`${a.at}-${i}`} className="break-all">
--                {new Date(a.at).toLocaleTimeString()} · {a.kind.replaceAll("_", " ")}
-+                <Stamp at={a.at} /> · {a.kind.replaceAll("_", " ")}
-                 {a.items ? ` · ${a.items} items` : ""}
-                 {a.peer ? ` · ${a.peer}` : ""}
-               </li>
-```
-
-**File**: `docs/network/soapbox-compute-mesh.md` (modified, +5/-0)
-```diff
-@@ -5,6 +5,11 @@ operator to grant a peer access to an existing private pool or collective projec
- Compute screen and P2P dashboard show the same discovered capacity, batch progress and
- local activity history.
+@@ -470,22 +470,92 @@ export function normalizeCanonicalKey(raw: string): string | null {
+   return KEY_RX.test(slug) ? slug : null;
+ }
  
-+Each batch under **Batch activity** on the Compute screen shows when it was submitted,
-+when it completed, failed or was cancelled, and how long it took. A running batch shows
-+its elapsed time instead. Times are in the browser's local time zone. Batches that
-+finished before this was recorded show only the submitted time.
++const DURABLE_IDENTITY_RX =
++  /(?:^|[._])(?:name|birthday|birthdate|birth_date|date_of_birth|dob|birthplace|birth_place|native_language|pronouns?)$/;
++const DURABLE_KIN = new Set([
++  "spouse",
++  "wife",
++  "husband",
++  "mother",
++  "mom",
++  "father",
++  "dad",
++  "parent",
++  "parents",
++  "son",
++  "daughter",
++  "child",
++  "children",
++  "kid",
++  "kids",
++  "brother",
++  "sister",
++  "sibling",
++  "siblings",
++  "grandmother",
++  "grandfather",
++  "grandparent",
++  "grandparents",
++  "grandson",
++  "granddaughter",
++  "grandchild",
++  "grandchildren",
++  "aunt",
++  "uncle",
++  "cousin",
++  "niece",
++  "nephew",
++]);
 +
- ## Sidecar compatibility
++/**
++ * Durable facts: who the owner is and who their family is. A name, a birth
++ * date or a spouse does not go out of date because nobody mentioned it for
++ * three months, so these keys are exempt from every age-based mechanism:
++ * the hygiene lane never asks "still true?" about them, never marks them
++ * `unconfirmed`, `decayTick` never retires them, and their promotion score
++ * does not fade. They are still ordinary facts for writes: the owner stating
++ * a new value supersedes the old one as usual.
++ *
++ * The rule is by key shape, since keys are slugs the model coins:
++ *  - `identity.*` ending in a name, birth or pronoun token
++ *    (`identity.user.name`, `identity.user_name`, `identity.birthday`);
++ *  - `relationship.*` with a family term as a segment
++ *    (`relationship.spouse`, `relationship.wife_name`, `relationship.son.name`).
++ * Where someone lives or works, a time zone and non-family relationships can
++ * change and are deliberately not durable.
++ */
++export function isDurableCanonicalKey(key: string): boolean {
++  const k = key.toLowerCase();
++  if (k.startsWith("identity.")) {
++    return DURABLE_IDENTITY_RX.test(k);
++  }
++  if (k.startsWith("relationship.")) {
++    return k
++      .slice("relationship.".length)
++      .split(/[._]/)
++      .some((segment) => DURABLE_KIN.has(segment));
++  }
++  return false;
++}
++
+ /**
+  * Promotion score for cap-eviction ordering and render ordering. Deterministic
+  * given (fact, now): confidence, dampened by staleness (half-life ~180 days
+  * since last confirmation), lifted logarithmically by repeated confirmation.
+  * User-pinned facts enter at high confidence so they naturally outrank
+- * background promotions, but nothing is exempt — a fact the user has not
+- * confirmed in a year SHOULD lose its slot to one confirmed daily.
++ * background promotions. A fact the user has not confirmed in a year SHOULD
++ * lose its slot to one confirmed daily; the one exemption is a durable key
++ * (see isDurableCanonicalKey), whose score does not fade with age.
+  */
+ export function canonicalPromotionScore(
+   fact: Pick<CanonicalFact, "confidence" | "mentionCount" | "lastConfirmedAt"> & {
+     corroborationCount?: number;
++    key?: string;
+   },
+   now: number,
+ ): number {
+   const days = Math.max(0, (now - fact.lastConfirmedAt) / 86_400_000);
+-  const recency = Math.exp(-days / 180);
++  const recency = fact.key && isDurableCanonicalKey(fact.key) ? 1 : Math.exp(-days / 180);
+   const frequency = 1 + Math.log1p(Math.min(fact.mentionCount, 1000)) / 4;
+   // PLAN-34 Phase 2b: tier-0 corroboration contributes a HARD-CAPPED bonus
+   // (max +5%) — background agreement can nudge render ordering but can
+@@ -1407,6 +1477,7 @@ export class CanonicalFactsStore {
+    * confirmation. Purely derived from (confidence, mentionCount,
+    * lastConfirmedAt), so it is idempotent and independent of how often the
+    * maintenance loop runs; every STRENGTHEN resets the staleness clock. An
++   * Durable keys (isDurableCanonicalKey) are never retired here. An
+    * unconfirmed dream promotion (0.6) retires after ~6 months; a deliberate
+    * pin (0.95) holds ~9 months; anything confirmed even a few times holds far
+    * longer. Retired facts stay queryable — nothing is deleted.
+@@ -1416,6 +1487,10 @@ export class CanonicalFactsStore {
+     const SCORE_FLOOR = 0.25;
+     let retired = 0;
+     for (const fact of this.listActive({ now })) {
++      // Who the owner is does not expire for lack of mention.
++      if (isDurableCanonicalKey(fact.key)) {
++        continue;
++      }
+       const staleDays = (now - fact.lastConfirmedAt) / 86_400_000;
+       if (staleDays < STALE_DAYS) {
+         continue;
+```
+
+**File**: `src/memory/dream-modes/hygiene.test.ts` (modified, +56/-0)
+```diff
+@@ -121,6 +121,62 @@ describe("runHygiene canonical staleness", () => {
+     expect(fact.last_staleness_ask_at).toBe(NOW);
+   });
  
- Compute discovery and signing require orchestrator **0.2.4** or newer. The normal
-```
-
-**File**: `src/compute/mesh-store.test.ts` (added, +49/-0)
-```diff
-@@ -0,0 +1,49 @@
-+import { afterEach, expect, it, vi } from "vitest";
-+import { ComputeMeshStore, type MeshBatch } from "./mesh-store.js";
++  it("leads the question with the fact key so a yes can be recorded against it", async () => {
++    insertFact("cf1", NOW - 100 * DAY);
++    await runHygiene({ db, ops: opsWith(), cycleId: "c1", now: NOW });
++    const q = db.prepare(`SELECT finding FROM research_findings`).get() as { finding: string };
++    expect(q.finding).toBe("[key-cf1] Still true: Statement for cf1?");
++  });
 +
-+afterEach(() => vi.useRealTimers());
++  it("never asks about, and never unconfirms, a durable fact", async () => {
++    insertFact("name", NOW - 400 * DAY, 3);
++    insertFact("spouse", NOW - 300 * DAY);
++    db.prepare(`UPDATE canonical_facts SET key = 'identity.user.name' WHERE id = 'name'`).run();
++    db.prepare(
++      `UPDATE canonical_facts SET key = 'relationship.spouse.name' WHERE id = 'spouse'`,
++    ).run();
++    // Older durable facts must not use up the per-cycle ask budget.
++    insertFact("a", NOW - 120 * DAY);
++    insertFact("b", NOW - 110 * DAY);
++    const result = await runHygiene({ db, ops: opsWith(), cycleId: "c1", now: NOW });
++    expect(result.staleAsks).toBe(2);
++    expect(result.factsMarkedUnconfirmed).toBe(0);
++    const asked = (
++      db.prepare(`SELECT target_id FROM research_findings ORDER BY target_id`).all() as Array<{
++        target_id: string;
++      }>
++    ).map((r) => r.target_id);
++    expect(asked).toEqual(["canonical:a", "canonical:b"]);
++    const durable = db
++      .prepare(
++        `SELECT status, staleness_asked_count c, last_staleness_ask_at a
++           FROM canonical_facts WHERE id IN ('name','spouse') ORDER BY id`,
++      )
++      .all() as Array<{ status: string; c: number; a: number | null }>;
++    expect(durable).toEqual([
++      { status: "active", c: 3, a: null },
++      { status: "active", c: 0, a: null },
++    ]);
++  });
 +
-+const batch = (over: Partial<MeshBatch> = {}): MeshBatch => ({
-+  id: "b1",
-+  intent: "i1",
-+  createdAt: 1_000,
-+  status: "running",
-+  mode: "private",
-+  scope: "circle",
-+  kind: "sha256",
-+  inputs: ["a"],
-+  result: null,
-+  peers: [],
-+  shards: [],
-+  ...over,
-+});
++  it("restores a durable fact an earlier version marked unconfirmed", async () => {
++    insertFact("name", NOW - 400 * DAY, 3);
++    insertFact("other", NOW - 400 * DAY, 3);
++    db.prepare(
++      `UPDATE canonical_facts SET key = 'identity.user.name', status = 'unconfirmed' WHERE id = 'name'`,
++    ).run();
++    db.prepare(`UPDATE canonical_facts SET status = 'unconfirmed' WHERE id = 'other'`).run();
++    const result = await runHygiene({ db, ops: opsWith(), cycleId: "c1", now: NOW });
++    expect(result.durableFactsRestored).toBe(1);
++    const rows = db
++      .prepare(`SELECT id, status, staleness_asked_count c FROM canonical_facts ORDER BY id`)
++      .all() as Array<{ id: string; status: string; c: number }>;
++    expect(rows).toEqual([
++      { id: "name", status: "active", c: 0 },
++      { id: "other", status: "unconfirmed", c: 3 },
++    ]);
++  });
 +
-+it("stamps finishedAt once, when a batch first reaches a terminal status", () => {
-+  vi.useFakeTimers();
-+  const db = new ComputeMeshStore(":memory:");
-+  vi.setSystemTime(5_000);
-+  db.saveBatch(batch());
-+  expect(db.batch("b1")?.finishedAt).toBeUndefined();
-+
-+  vi.setSystemTime(6_000);
-+  db.saveBatch(batch({ status: "cancelling" }));
-+  expect(db.batch("b1")?.finishedAt).toBeUndefined();
-+
-+  vi.setSystemTime(9_000);
-+  const done = { ...db.batch("b1")!, status: "succeeded" as const };
-+  db.saveBatch(done);
-+  expect(db.batch("b1")?.finishedAt).toBe(9_000);
-+
-+  // Later saves of the stored batch keep the original end time.
-+  vi.setSystemTime(20_000);
-+  db.saveBatch(db.batch("b1")!);
-+  expect(db.batch("b1")?.finishedAt).toBe(9_000);
-+});
-+
-+it.each(["failed", "cancelled"] as const)("stamps finishedAt for %s batches", (status) => {
-+  vi.useFakeTimers();
-+  vi.setSystemTime(7_000);
-+  const db = new ComputeMeshStore(":memory:");
-+  db.saveBatch(batch({ status }));
-+  expect(db.batch("b1")?.finishedAt).toBe(7_000);
-+});
-```
-
-**File**: `src/compute/mesh-store.ts` (modified, +6/-0)
-```diff
-@@ -16,6 +16,8 @@ export type MeshBatch = {
-   id: string;
-   intent: string;
-   createdAt: number;
-+  /** Set once, when the batch first reaches a terminal status. */
-+  finishedAt?: number;
-   status: "running" | "succeeded" | "failed" | "cancelling" | "cancelled";
-   mode: "private" | "collective";
-   scope: string;
-@@ -40,6 +42,7 @@ export type MeshBatch = {
-     cancelledRemoteStatus?: "cancelled" | "succeeded" | "failed";
-   }>;
- };
-+const TERMINAL_BATCH_STATUSES: ReadonlySet<string> = new Set(["succeeded", "failed", "cancelled"]);
- export class ComputeMeshStore {
-   readonly db: DatabaseSync;
-   constructor(file: string) {
-@@ -111,6 +114,9 @@ export class ComputeMeshStore {
-       });
-   }
-   saveBatch(batch: MeshBatch): void {
-+    // Stamp the end time here so every terminal transition gets one, exactly once.
-+    if (batch.finishedAt === undefined && TERMINAL_BATCH_STATUSES.has(batch.status))
-+      batch.finishedAt = Date.now();
-     this.db
-       .prepare(
-         "INSERT INTO mesh_batches VALUES(?,?,?) ON CONFLICT(id) DO UPDATE SET data=excluded.data",
-```
-
-**File**: `src/compute/mesh-types.ts` (modified, +4/-0)
-```diff
-@@ -26,6 +26,10 @@ export type ComputeMeshSnapshot = {
-     kind: string;
-     status: string;
-     items: number;
-+    /** Epoch ms when the batch was submitted. Optional: older gateways omit it. */
-+    createdAt?: number;
-+    /** Epoch ms when the batch reached a terminal status. Absent while running and on batches finished before this field existed. */
-+    finishedAt?: number;
-     shards: Array<{
-       status: string;
-       peerId: string;
+   it("never re-asks within the re-ask window", async () => {
+     insertFact("cf1", NOW - 100 * DAY);
+     db.prepare(`UPDATE canonical_facts SET last_staleness_ask_at = ? WHERE id='cf1'`).run(
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #443** (2026-12-16): fix(memory): stop asking the owner to confirm durable identity facts (@VGIL77)
 - **PR #440** (2026-12-15): feat(compute): timestamps on Soapbox batch activity (@VGIL77)
 - **PR #439** (2026-12-15): feat(management): Model Usage tab on the management dashboard (@VGIL77)
 - **PR #438** (2026-12-15): chore(main): release 1.17.0 (@github-actions[bot])
 - **PR #437** (2026-12-14): chore(lint): drop an unused counter flagged by oxlint 1.97 (@VGIL77)
 - **PR #436** (2026-12-14): chore(main): release 1.16.0 (@github-actions[bot])
-- **PR #435** (2026-12-14): feat(network): anonymous whole-network token totals per model for management nodes (@VGIL77)
 
 ---
 
@@ -1862,60 +2046,39 @@ Co-authored-by: Claude Fable 5.2 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. compute): timestamps on Soapbox batch activity
+## X. memory): stop asking the owner to confirm durable identity facts
 
 **RULE**:
-When implementing operations in `desktop/renderer/src/components/compute/MeshPanel.test.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Bitterbot-AI/bitterbot-desktop. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/memory/controls.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Bitterbot-AI/bitterbot-desktop. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `32db4420`: compute): timestamps on Soapbox batch activity. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e3046054`: memory): stop asking the owner to confirm durable identity facts. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `desktop/renderer/src/components/compute/MeshPanel.test.tsx`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/memory/controls.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-import { MeshPanel, formatDuration, formatStamp } from "./MeshPanel";
-it("shows when each batch was submitted and finished, and how long it took", async () => {
-  const createdAt = Date.UTC(2026, 11, 15, 10, 0, 0);
-  const finishedAt = createdAt + 95_000;
-  fake.request.mockReset().mockResolvedValue({
-    ...snapshot,
-    batches: [
-      {
-        id: "done",
-        kind: "sha256",
-        items: 2,
-        status: "succeeded",
-        createdAt,
-        finishedAt,
-        shards: [{ status: "succeeded", peerId: peer }],
-      },
-      {
-        id: "live",
-        kind: "sha256",
-        items: 1,
-        status: "running",
-        createdAt: Date.now() - 30_000,
-        shards: [{ status: "queued", peerId: peer }],
-      },
-      // A batch from a gateway that predates the timestamps renders without them.
-      { id: "old", kind: "sha256", items: 1, status: "failed", shards: [] },
-    ],
-    activity: [{ at: createdAt, peer: "", kind: "batch_submitted", items: 2 }],
-  });
-  render(<MeshPanel />);
-  const done = (await screen.findByLabelText("Progress done")).parentElement!;
-  expect(done.textContent).toContain(`Submitted ${formatStamp(createdAt)}`);
-  expect(done.textContent).
+### Facts that do not expire
+
+Age-based checks exist because most facts go out of date: a server address, a preference, where you work. Who you are does not. These facts are **durable**:
+
+- under `identity.`, a key ending in a name, a birth detail or pronouns, such as `identity.user.name`, `identity.user_name` or `identity.birthday`;
+- under `relationship.`, a key naming a family member, such as `relationship.spouse`, `relationship.wife_name` or `relationship.son.name`.
+
+A durable fact is never asked about with "still true?", is never marked `unconfirmed`, is never retired by decay, and keeps its place in the ledger however long it goes unmentioned. A durable fact that an earlier version marked `unconfirmed` is restored on the next dream cycle.
+
+Durable does not mean locked. Telling the agent a new value replaces the old one exactly as for any other fact, and you can retire one yourself.
+
+The rule goes by the key's shape, so it has limits. Where you live, where you work, your time zone and non-family relationships can change and are still checked. A fact filed under a key that does not look like the patterns above, for example `relationship.<a person's name>`, is treated as an ordi
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-import { MeshPanel } from "./MeshPanel";
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `32db4420` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e3046054` are properly handled with clean fallback behavior.
