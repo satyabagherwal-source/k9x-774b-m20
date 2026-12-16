@@ -19564,3 +19564,7 @@ Every entry in this ledger must capture:
 | `learn-github-fujiapple852-trippy` | `https://github.com/fujiapple852/trippy` | `0a164711` | Multi-dimensional audit evidence | 2026-12-16T20:48:33.221Z |
 | `learn-github-nats-io-nats-go` | `https://github.com/nats-io/nats.go` | `b4857d05` | Multi-dimensional audit evidence | 2026-12-16T20:48:40.512Z |
 | `learn-github-datalevin-datalevin` | `https://github.com/datalevin/datalevin` | `bab63d28` | Multi-dimensional audit evidence | 2026-12-16T20:48:46.172Z |
+| `learn-huggingface-liquidai-d1-2b` | `https://huggingface.co/LiquidAI/d1-2B` | `hf-liquida` | Multi-dimensional audit evidence | 2026-12-16T21:00:58.315Z |
+| `learn-github-software-mansion-react-native-reanimated` | `https://github.com/software-mansion/react-native-reanimated` | `5e6ad4e3` | Multi-dimensional audit evidence | 2026-12-16T21:01:06.701Z |
+| `learn-github-rerun-io-rerun` | `https://github.com/rerun-io/rerun` | `bcf4c37f` | Multi-dimensional audit evidence | 2026-12-16T21:01:14.157Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `fee88759` | Multi-dimensional audit evidence | 2026-12-16T21:01:16.515Z |

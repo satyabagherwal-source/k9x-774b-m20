@@ -1,65 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261214-7SIE",
-    "timestamp": "2026-12-14T21:25:42.038Z",
-    "repository": "zama-ai/tfhe-rs",
-    "learningId": "learn-github-zama-ai-tfhe-rs",
-    "contentHash": "34e0cbc8573e1453b92ef90e47605e850f3c1fd57242b822dec44363f6c43b26",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261214-7UMR",
-    "timestamp": "2026-12-14T21:25:44.787Z",
-    "repository": "neuron-core/neuron-ai",
-    "learningId": "learn-github-neuron-core-neuron-ai",
-    "contentHash": "77b460bf6eee44677103951fbd79c75f6847ddb39194e6324b6c80482562032f",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261214-7WKM",
-    "timestamp": "2026-12-14T21:25:47.302Z",
-    "repository": "Bitterbot-AI/bitterbot-desktop",
-    "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
-    "contentHash": "ec89d6e310317e7baaa8ee8cfd70bf682766a816ff06084a46aa4489e5d3230d",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261214-NQFG",
-    "timestamp": "2026-12-14T21:38:05.836Z",
-    "repository": "matrixorigin/matrixone",
-    "learningId": "learn-github-matrixorigin-matrixone",
-    "contentHash": "864016870bf29d0a4aee811f8456a7fa0d74f8707b8c05861c09cf683daba380",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261214-3NSI",
     "timestamp": "2026-12-14T21:50:28.914Z",
     "repository": "cilium/cilium",
@@ -7490,6 +7430,66 @@
     "repository": "datalevin/datalevin",
     "learningId": "learn-github-datalevin-datalevin",
     "contentHash": "ec961fe3f469790b4c4da0e31337a9f5e56dc1e309840c79a352e8340ddc3eb5",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261216-7OZQ",
+    "timestamp": "2026-12-16T21:00:58.310Z",
+    "repository": "LiquidAI/d1-2B",
+    "learningId": "learn-huggingface-liquidai-d1-2b",
+    "contentHash": "8890348313242f23f6a6a4f67f03c09ec80113282df00ba34d6e45534f53e5e2",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261216-7VGO",
+    "timestamp": "2026-12-16T21:01:06.696Z",
+    "repository": "software-mansion/react-native-reanimated",
+    "learningId": "learn-github-software-mansion-react-native-reanimated",
+    "contentHash": "743949d9c27e8cffb9bd0774246220b8ce36b3aa80e39e65bb61ffb1142254b6",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261216-817R",
+    "timestamp": "2026-12-16T21:01:14.151Z",
+    "repository": "rerun-io/rerun",
+    "learningId": "learn-github-rerun-io-rerun",
+    "contentHash": "baeba7dfe443ab1b18b0388fadf570d95a5959f51e6b0f8a581ef29f6e23912b",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261216-831A",
+    "timestamp": "2026-12-16T21:01:16.510Z",
+    "repository": "NucleoidAI/Nucleoid",
+    "learningId": "learn-github-nucleoidai-nucleoid",
+    "contentHash": "dbc08559f498e021d6cb5a180660446d7f57fd05a6a0e136f0794a2605076bfc",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

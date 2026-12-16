@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-16T20:48:46.185Z",
+  "last_updated": "2026-12-16T21:01:16.526Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3486,14 +3486,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nucleoidai-nucleoid",
-      "content_hash": "c694b85c19b7895c5d30b8b128ea445ee00d25172f4128afb15a8079598953c0",
-      "verified_at": "2026-12-16T18:14:21.152Z",
+      "content_hash": "dbc08559f498e021d6cb5a180660446d7f57fd05a6a0e136f0794a2605076bfc",
+      "verified_at": "2026-12-16T21:01:16.525Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T18:14:21.152Z"
+      "last_updated": "2026-12-16T21:01:16.525Z"
     },
     "tusen-ai/naive-ui": {
       "repository": "tusen-ai/naive-ui",
@@ -5826,14 +5826,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-software-mansion-react-native-reanimated",
-      "content_hash": "8712285f52a16037a393782e4fdc69d48146bb13f433ba4f52396b8649183ff7",
-      "verified_at": "2026-12-13T15:21:20.710Z",
+      "content_hash": "743949d9c27e8cffb9bd0774246220b8ce36b3aa80e39e65bb61ffb1142254b6",
+      "verified_at": "2026-12-16T21:01:06.712Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-13T15:21:20.710Z"
+      "last_updated": "2026-12-16T21:01:06.712Z"
     },
     "liftbridge-io/liftbridge": {
       "repository": "liftbridge-io/liftbridge",
@@ -17661,14 +17661,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-liquidai-d1-2b",
-      "content_hash": "730b42fc4a301eff7779381bd7af76a0a978d90fa949166fc9a18676fea4233b",
-      "verified_at": "2026-12-08T17:06:16.719Z",
+      "content_hash": "8890348313242f23f6a6a4f67f03c09ec80113282df00ba34d6e45534f53e5e2",
+      "verified_at": "2026-12-16T21:00:58.334Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T17:06:16.719Z"
+      "last_updated": "2026-12-16T21:00:58.334Z"
     },
     "sensenova/SenseNova-Loop-9B-Preview": {
       "repository": "sensenova/SenseNova-Loop-9B-Preview",
@@ -21936,14 +21936,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-rerun-io-rerun",
-      "content_hash": "02181cce666f9598d3f7f3f9f66f78caa170acc2deb4af6c4df26edd19d5d11c",
-      "verified_at": "2026-12-15T14:53:09.347Z",
+      "content_hash": "baeba7dfe443ab1b18b0388fadf570d95a5959f51e6b0f8a581ef29f6e23912b",
+      "verified_at": "2026-12-16T21:01:14.168Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-15T14:53:09.347Z"
+      "last_updated": "2026-12-16T21:01:14.168Z"
     },
     "jesdga/Qwen4-35B-A3B-Basalt": {
       "repository": "jesdga/Qwen4-35B-A3B-Basalt",

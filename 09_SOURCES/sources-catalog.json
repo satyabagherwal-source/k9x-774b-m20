@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "9787798e",
+    "sourceVersion": "fee88759",
     "license": "Apache-2.0",
-    "contentHash": "c694b85c19b7895c5d30b8b128ea445ee00d25172f4128afb15a8079598953c0",
-    "lastHarvestedAt": "2026-12-16T18:14:21.143Z",
+    "contentHash": "dbc08559f498e021d6cb5a180660446d7f57fd05a6a0e136f0794a2605076bfc",
+    "lastHarvestedAt": "2026-12-16T21:01:16.515Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -3803,10 +3803,10 @@
     "repository": "software-mansion/react-native-reanimated",
     "platform": "github",
     "sourceUrl": "https://github.com/software-mansion/react-native-reanimated",
-    "sourceVersion": "deddf4f2",
+    "sourceVersion": "5e6ad4e3",
     "license": "MIT",
-    "contentHash": "8712285f52a16037a393782e4fdc69d48146bb13f433ba4f52396b8649183ff7",
-    "lastHarvestedAt": "2026-12-13T15:21:20.699Z",
+    "contentHash": "743949d9c27e8cffb9bd0774246220b8ce36b3aa80e39e65bb61ffb1142254b6",
+    "lastHarvestedAt": "2026-12-16T21:01:06.701Z",
     "learningId": "learn-github-software-mansion-react-native-reanimated"
   },
   "liftbridge-io-liftbridge": {
@@ -11735,8 +11735,8 @@
     "sourceUrl": "https://huggingface.co/LiquidAI/d1-2B",
     "sourceVersion": "hf-liquidai-d1-2b",
     "license": "Open-Source",
-    "contentHash": "730b42fc4a301eff7779381bd7af76a0a978d90fa949166fc9a18676fea4233b",
-    "lastHarvestedAt": "2026-12-08T17:06:16.707Z",
+    "contentHash": "8890348313242f23f6a6a4f67f03c09ec80113282df00ba34d6e45534f53e5e2",
+    "lastHarvestedAt": "2026-12-16T21:00:58.315Z",
     "learningId": "learn-huggingface-liquidai-d1-2b"
   },
   "hf-sensenova-sensenova-loop-9b-preview": {
@@ -14493,10 +14493,10 @@
     "repository": "rerun-io/rerun",
     "platform": "github",
     "sourceUrl": "https://github.com/rerun-io/rerun",
-    "sourceVersion": "1a67e810",
+    "sourceVersion": "bcf4c37f",
     "license": "Apache-2.0",
-    "contentHash": "02181cce666f9598d3f7f3f9f66f78caa170acc2deb4af6c4df26edd19d5d11c",
-    "lastHarvestedAt": "2026-12-15T14:53:09.336Z",
+    "contentHash": "baeba7dfe443ab1b18b0388fadf570d95a5959f51e6b0f8a581ef29f6e23912b",
+    "lastHarvestedAt": "2026-12-16T21:01:14.157Z",
     "learningId": "learn-github-rerun-io-rerun"
   },
   "hf-jesdga-qwen4-35b-a3b-basalt": {

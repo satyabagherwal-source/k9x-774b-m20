@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-16T20:48:52.180Z",
+  "updated_at": "2026-12-16T21:01:23.539Z",
   "stats": {
-    "total_discovered": 19449,
-    "approved_pending_harvest": 18499,
+    "total_discovered": 19450,
+    "approved_pending_harvest": 18500,
     "harvested_count": 0,
     "rejected_count": 950,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 18462,
+      "COMMUNITY_AND_EXPERT": 18463,
       "OFFICIAL_DOCUMENTATION": 564,
       "STANDARDS_AND_SPECIFICATIONS": 238,
       "ENGINEERING_BLOGS": 11,
@@ -421258,6 +421258,28 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/fujiapple852-trippy-learnings.md",
         "fileName": "fujiapple852-trippy-learnings.md"
+      }
+    },
+    "SRC-0DBC516A62D4": {
+      "id": "SRC-0DBC516A62D4",
+      "url": "https://github.com/rerun-io/rerun/pull/10810",
+      "title": "https://github.com/rerun-io/rerun/pull/10810",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-16T21:01:23.539Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rerun-io-rerun-learnings.md",
+        "fileName": "rerun-io-rerun-learnings.md"
       }
     }
   }

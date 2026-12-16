@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-16T20:48:56.304Z",
+  "last_updated": "2026-12-16T21:01:24.437Z",
   "total_records": 4237,
   "domains": {
     "A": {
@@ -18000,8 +18000,8 @@
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "51663a6b1c1f7f178959e34807ba83d285743d30f3a4032e875834984383d19f",
-      "created_at": "2026-12-16T16:08:49.286Z"
+      "content_hash": "88a533398d120237d019caf7565e551f94ba99eca4880e09aa475a0a9ea634a2",
+      "created_at": "2026-12-16T21:01:17.359Z"
     },
     "DOM-D-C603EFBB": {
       "record_id": "DOM-D-C603EFBB",
@@ -22819,8 +22819,8 @@
       "title": "Research & Knowledge Intelligence: LiquidAI/d1-2B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-liquidai-d1-2b-research-knowledge-intelligence-liquidai-d1-2b-core-invariants.md",
       "repository": "LiquidAI/d1-2B",
-      "content_hash": "ee806edcb9928ae0cd5c7ead0975f12a2319d3a5f5a847a876becb0cd2e2b5f2",
-      "created_at": "2026-12-08T17:06:17.115Z"
+      "content_hash": "bd6bb02d5c421d86c6762c8d2e68ccf0af82fc5439e81bbe139c5836980c1dd0",
+      "created_at": "2026-12-16T21:00:58.756Z"
     },
     "DOM-D-4EE8ADE1": {
       "record_id": "DOM-D-4EE8ADE1",
@@ -22870,8 +22870,8 @@
       "title": "Research & Knowledge Intelligence: hf-liquidai-d1-2b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-liquidai-d1-2b-learnings-research-knowledge-intelligence-hf-liquidai-d1-2b-le.md",
       "repository": "hf-liquidai-d1-2b-learnings",
-      "content_hash": "43b4b59b7de88dc94640af464225187efd5aa549be8d88f233c4c9d6888eee05",
-      "created_at": "2026-12-08T17:06:35.541Z"
+      "content_hash": "995ea8f310172e4ec7dcddc40050f7f154540de965716c813f506f539a179c6d",
+      "created_at": "2026-12-16T21:01:21.256Z"
     },
     "domain_intelligence-quality-verification-intelligence-thaw-app-thaw-learnings-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-thaw-app-thaw-learnings-core-invariants",
@@ -30055,8 +30055,8 @@
       "title": "Technical Construction Intelligence: software-mansion/react-native-reanimated Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-software-mansion-react-native-reanimated-technical-construction-intelligence-sof.md",
       "repository": "software-mansion/react-native-reanimated",
-      "content_hash": "7fbeff01002b307b5ee55825be786ab8b41aca863d15346055d284406da69885",
-      "created_at": "2026-12-13T15:21:21.563Z"
+      "content_hash": "a00ba771962992508f2841a0470e57de866e0221df05c783ed20725056b171a6",
+      "created_at": "2026-12-16T21:01:07.473Z"
     },
     "domain_intelligence-architecture-intelligence-dalance-procs-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-dalance-procs-learnings-core-invariants",
@@ -30082,8 +30082,8 @@
       "title": "Technical Construction Intelligence: software-mansion-react-native-reanimated-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-software-mansion-react-native-reanimated-learnings-technical-construction-intell.md",
       "repository": "software-mansion-react-native-reanimated-learnings",
-      "content_hash": "dd36861189abb280c3a3f72e1bd163dacc019df8bdece93e3c7c478c215062bd",
-      "created_at": "2026-12-13T15:21:27.230Z"
+      "content_hash": "40b7a4b35ed22718ecbbdd973b01b936c45d475449f3f4a11e0edfdb000da9a9",
+      "created_at": "2026-12-16T21:01:22.681Z"
     },
     "domain_intelligence-research-knowledge-intelligence-lodestones-moss-image-sft-8-steps-dmd-core-invar": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-lodestones-moss-image-sft-8-steps-dmd-core-invar",
@@ -66115,8 +66115,8 @@
       "title": "Research & Knowledge Intelligence: rerun-io/rerun Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-rerun-io-rerun-research-knowledge-intelligence-rerun-io-rerun-core-invariants.md",
       "repository": "rerun-io/rerun",
-      "content_hash": "b5830a7486c2f1360a737d7976e32ec4b47983eb1e6e4dd66f45dd79c2322d28",
-      "created_at": "2026-12-15T14:53:10.076Z"
+      "content_hash": "84354d18b3094325dd76483daba1d90889439dcb427fea6c5f809b35367b4118",
+      "created_at": "2026-12-16T21:01:15.025Z"
     },
     "domain_intelligence-research-knowledge-intelligence-rerun-io-rerun-learnings-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-rerun-io-rerun-learnings-core-invariants",
@@ -66124,8 +66124,8 @@
       "title": "Research & Knowledge Intelligence: rerun-io-rerun-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-rerun-io-rerun-learnings-research-knowledge-intelligence-rerun-io-rerun-learning.md",
       "repository": "rerun-io-rerun-learnings",
-      "content_hash": "cd1da53a0876700293c5257388fe319d4f7fdbc6727006a268f99e22d43abb63",
-      "created_at": "2026-12-15T14:53:15.165Z"
+      "content_hash": "23234cb92bf63dcc999022edf60dc3dd190d946093a65edf8454cc27cbb10175",
+      "created_at": "2026-12-16T21:01:24.437Z"
     },
     "DOM-D-72F2DA95": {
       "record_id": "DOM-D-72F2DA95",

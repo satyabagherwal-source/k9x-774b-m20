@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-16T20:48:50.475Z",
-    "lastVerified": "2026-12-16T20:48:50.475Z",
+    "lastChecked": "2026-12-16T21:01:20.535Z",
+    "lastVerified": "2026-12-16T21:01:20.535Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -319,22 +319,21 @@
     "lastVerified": "2026-12-15T16:05:21.462Z"
   },
   "nucleoidai-nucleoid": {
-    "name": "Nucleoid",
+    "name": "NucleoidAI/Nucleoid",
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-16T19:59:40.916Z",
-    "lastVerified": "2026-12-16T19:59:40.916Z",
+    "lastChecked": "2026-12-16T21:01:14.579Z",
+    "lastVerified": "2026-12-16T21:01:14.579Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "c694b85c19b7895c5d30b8b128ea445ee00d25172f4128afb15a8079598953c0",
+    "contentHash": "dbc08559f498e021d6cb5a180660446d7f57fd05a6a0e136f0794a2605076bfc",
     "promotedRulesCount": 1,
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "9787798e"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "lapce-lapce": {
     "name": "lapce/lapce",
@@ -984,8 +983,8 @@
     "officialUrl": "https://github.com/rustls/rustls",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-16T13:19:31.263Z",
-    "lastVerified": "2026-12-16T13:19:31.263Z",
+    "lastChecked": "2026-12-16T21:01:04.228Z",
+    "lastVerified": "2026-12-16T21:01:04.228Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-rustls-rustls",
@@ -2514,12 +2513,12 @@
     "lastVerified": "2026-12-16T19:32:27.591Z"
   },
   "goodrain-rainbond": {
-    "name": "goodrain/rainbond",
+    "name": "rainbond",
     "officialUrl": "https://github.com/goodrain/rainbond",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-15T17:56:06.919Z",
-    "lastVerified": "2026-12-15T17:56:06.919Z",
+    "lastChecked": "2026-12-16T21:01:01.693Z",
+    "lastVerified": "2026-12-16T21:01:01.693Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-goodrain-rainbond",
@@ -2528,7 +2527,8 @@
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "ff3302e3"
   },
   "caviraoss-longmemory": {
     "name": "LongMemory",
@@ -2885,14 +2885,14 @@
     "officialUrl": "https://github.com/software-mansion/react-native-reanimated",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-13T15:21:18.698Z",
-    "lastVerified": "2026-12-13T15:21:18.698Z",
+    "lastChecked": "2026-12-16T21:01:04.918Z",
+    "lastVerified": "2026-12-16T21:01:04.918Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-software-mansion-react-native-reanimated",
-    "contentHash": "8712285f52a16037a393782e4fdc69d48146bb13f433ba4f52396b8649183ff7",
+    "contentHash": "743949d9c27e8cffb9bd0774246220b8ce36b3aa80e39e65bb61ffb1142254b6",
     "promotedRulesCount": 1,
-    "recentFixesCount": 1,
+    "recentFixesCount": 15,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -3628,9 +3628,9 @@
   "svenstaro-miniserve": {
     "name": "miniserve",
     "officialUrl": "https://github.com/svenstaro/miniserve",
-    "lastChecked": "2026-12-15T04:53:17.700Z",
+    "lastChecked": "2026-12-16T21:00:54.122Z",
     "revisionIdentifier": "e62a928e",
-    "lastVerified": "2026-12-15T04:53:17.700Z"
+    "lastVerified": "2026-12-16T21:00:54.122Z"
   },
   "hf-baai-bge-m3": {
     "name": "BAAI/bge-m3",
@@ -7552,12 +7552,12 @@
     "officialUrl": "https://github.com/rerun-io/rerun",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-15T14:53:07.276Z",
-    "lastVerified": "2026-12-15T14:53:07.276Z",
+    "lastChecked": "2026-12-16T21:01:12.216Z",
+    "lastVerified": "2026-12-16T21:01:12.216Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-rerun-io-rerun",
-    "contentHash": "02181cce666f9598d3f7f3f9f66f78caa170acc2deb4af6c4df26edd19d5d11c",
+    "contentHash": "baeba7dfe443ab1b18b0388fadf570d95a5959f51e6b0f8a581ef29f6e23912b",
     "promotedRulesCount": 1,
     "recentFixesCount": 5,
     "closedIssuesCount": 2,
@@ -13182,5 +13182,12 @@
     "closedIssuesCount": 0,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-liquidai-d1-2b": {
+    "name": "d1-2B",
+    "officialUrl": "https://huggingface.co/LiquidAI/d1-2B",
+    "lastChecked": "2026-12-16T21:00:56.475Z",
+    "revisionIdentifier": "hf-liquidai-",
+    "lastVerified": "2026-12-16T21:00:56.475Z"
   }
 }

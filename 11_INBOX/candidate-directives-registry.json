@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-16T20:48:55.838Z",
+  "last_updated": "2026-12-16T21:01:24.016Z",
   "directives": [
     {
       "id": "CD-001",
@@ -157670,6 +157670,59 @@
       "source_repo": "nats-io-nats.go",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-5160CF--fixed-do-not-brick-ordered-consumer-aft.md",
+      "staged_date": "2026-12-16"
+    },
+    {
+      "id": "CD-7VSQ",
+      "directive_title": "start a layout animation at its first frame when a mount blocks the",
+      "source_repo": "software-mansion/react-native-reanimated",
+      "source_commit": "5e6ad4e3",
+      "staged_file": "11_INBOX/candidate-directives/CD-7VSQ-start-a-layout-animation-at-its-first-frame-when-a-mount-blocks-the.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-16",
+      "domain_letter": "F"
+    },
+    {
+      "id": "CD-88TR",
+      "directive_title": "flaky `test_sink_dependent_batcher_config`",
+      "source_repo": "rerun-io-rerun-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-88TR-flaky-test_sink_dependent_batcher_config.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-16",
+      "domain_letter": "D"
+    },
+    {
+      "id": "CD-83D6",
+      "directive_title": "Draft NUC 219 String Conversion Method Aliases",
+      "source_repo": "NucleoidAI/Nucleoid",
+      "source_commit": "fee88759",
+      "staged_file": "11_INBOX/candidate-directives/CD-83D6-draft-nuc-219-string-conversion-method-aliases.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-16",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-87HL",
+      "directive_title": "Reanimated): start a layout animation at its first frame when a mount blocks the",
+      "source_repo": "software-mansion-react-native-reanimated-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-87HL-reanimated-start-a-layout-animation-at-its-first-frame-when-a-mount-blocks-the.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-16",
+      "domain_letter": "F"
+    },
+    {
+      "id": "CD-REV-A87149",
+      "directive_title": "flaky `test_sink_dependent_batcher_config`",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "rerun-io-rerun",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-A87149-flaky-test-sink-dependent-batcher-config.md",
       "staged_date": "2026-12-16"
     }
   ]

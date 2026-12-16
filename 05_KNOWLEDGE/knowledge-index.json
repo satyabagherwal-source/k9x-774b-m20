@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-16T20:48:56.680Z",
+  "last_updated": "2026-12-16T21:01:24.797Z",
   "total_verified_learnings": 9336,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 36889,
+  "total_items": 36896,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -225888,8 +225888,8 @@
       "slug": "software-mansion-react-native-reanimated",
       "platform": "github",
       "source_url": "https://github.com/software-mansion/react-native-reanimated",
-      "source_version": "deddf4f2",
-      "content_hash": "8712285f52a16037a393782e4fdc69d48146bb13f433ba4f52396b8649183ff7",
+      "source_version": "5e6ad4e3",
+      "content_hash": "743949d9c27e8cffb9bd0774246220b8ce36b3aa80e39e65bb61ffb1142254b6",
       "dossier_path": "07_PROJECT_LEARNING/software-mansion-react-native-reanimated-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/software-mansion-react-native-reanimated-learnings.md",
       "promoted_rules": [
@@ -225957,6 +225957,11 @@
           "number": 13872,
           "title": "list the known Yoga race in the iOS sanitizer nightly",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14481,
+          "title": "start a layout animation at its first frame when a mount blocks the",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -225964,7 +225969,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-13T15:21:20.252Z",
+      "verified_at": "2026-12-16T21:01:06.299Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -226015,13 +226020,13 @@
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-software-mansion-react-native-",
       "artifact_type": "verification_contract",
       "target_folder": "08_VERIFICATION",
-      "relative_path": "08_VERIFICATION/software-mansion-react-native-screens-learnings-verification-protocol-empirical-.md",
-      "title": "Verification Protocol: Empirical Defect Shield for software-mansion-react-native-screens-learnings",
-      "repository": "software-mansion-react-native-screens-learnings",
+      "relative_path": "08_VERIFICATION/software-mansion-react-native-reanimated-learnings-verification-protocol-empiric.md",
+      "title": "Verification Protocol: Empirical Defect Shield for software-mansion-react-native-reanimated-learnings",
+      "repository": "software-mansion-react-native-reanimated-learnings",
       "source_version": "HEAD",
-      "content_hash": "4647936c73fbce811eea708b9e88761364ab939c712207c4a6f343ecb1770a98",
+      "content_hash": "545b1c8830462c147f03dbc2f66f68ca35dbda82d1a505e4cb759fc22321faf3",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T01:14:55.366Z"
+      "persisted_at": "2026-12-16T21:01:23.000Z"
     },
     "learn-github-zeromicro-go-zero": {
       "learning_id": "learn-github-zeromicro-go-zero",
@@ -237231,8 +237236,8 @@
       "slug": "nucleoidai-nucleoid",
       "platform": "github",
       "source_url": "https://github.com/NucleoidAI/Nucleoid",
-      "source_version": "9787798e",
-      "content_hash": "c694b85c19b7895c5d30b8b128ea445ee00d25172f4128afb15a8079598953c0",
+      "source_version": "fee88759",
+      "content_hash": "dbc08559f498e021d6cb5a180660446d7f57fd05a6a0e136f0794a2605076bfc",
       "dossier_path": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "promoted_rules": [
@@ -237845,6 +237850,11 @@
           "number": 14464,
           "title": "Draft NUC 218 Instances from Object Entries",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14483,
+          "title": "Draft NUC 219 String Conversion Method Aliases",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -237852,7 +237862,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-16T18:14:20.771Z",
+      "verified_at": "2026-12-16T21:01:16.060Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -237906,10 +237916,10 @@
       "relative_path": "08_VERIFICATION/nucleoidai-nucleoid-verification-protocol-empirical-defect-shield-for-nucleoidai.md",
       "title": "Verification Protocol: Empirical Defect Shield for NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "9787798e",
-      "content_hash": "32d1945be9422222837ee0b4f14348f9be49d32790dc54b84c74e9c2c2e97e7f",
+      "source_version": "fee88759",
+      "content_hash": "c76d8ec250495ed3d5023b0cb67c6182c67a80fa56f393f91c0e5d9ff3c9116d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T18:14:22.163Z"
+      "persisted_at": "2026-12-16T21:01:17.681Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -239985,10 +239995,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "0272daa9",
-      "content_hash": "51663a6b1c1f7f178959e34807ba83d285743d30f3a4032e875834984383d19f",
+      "source_version": "fee88759",
+      "content_hash": "88a533398d120237d019caf7565e551f94ba99eca4880e09aa475a0a9ea634a2",
       "domain_letter": "H",
-      "persisted_at": "2026-12-16T16:08:49.286Z"
+      "persisted_at": "2026-12-16T21:01:17.359Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian",
@@ -261236,7 +261246,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/LiquidAI/d1-2B",
       "source_version": "hf-liquidai-d1-2b",
-      "content_hash": "730b42fc4a301eff7779381bd7af76a0a978d90fa949166fc9a18676fea4233b",
+      "content_hash": "8890348313242f23f6a6a4f67f03c09ec80113282df00ba34d6e45534f53e5e2",
       "dossier_path": "07_PROJECT_LEARNING/hf-liquidai-d1-2b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-liquidai-d1-2b-learnings.md",
       "promoted_rules": [],
@@ -261245,7 +261255,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-08T17:06:16.281Z",
+      "verified_at": "2026-12-16T21:00:57.844Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -261262,9 +261272,9 @@
       "title": "Research & Knowledge Intelligence: LiquidAI/d1-2B Core Invariants",
       "repository": "LiquidAI/d1-2B",
       "source_version": "hf-liquidai-d1-2b",
-      "content_hash": "ee806edcb9928ae0cd5c7ead0975f12a2319d3a5f5a847a876becb0cd2e2b5f2",
+      "content_hash": "bd6bb02d5c421d86c6762c8d2e68ccf0af82fc5439e81bbe139c5836980c1dd0",
       "domain_letter": "D",
-      "persisted_at": "2026-12-08T17:06:17.115Z"
+      "persisted_at": "2026-12-16T21:00:58.756Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-liquidai-d1-2b-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-liquidai-d1-2b-learnings-core-invariants",
@@ -261274,9 +261284,9 @@
       "title": "Research & Knowledge Intelligence: hf-liquidai-d1-2b-learnings Core Invariants",
       "repository": "hf-liquidai-d1-2b-learnings",
       "source_version": "HEAD",
-      "content_hash": "43b4b59b7de88dc94640af464225187efd5aa549be8d88f233c4c9d6888eee05",
+      "content_hash": "995ea8f310172e4ec7dcddc40050f7f154540de965716c813f506f539a179c6d",
       "domain_letter": "D",
-      "persisted_at": "2026-12-08T17:06:35.541Z"
+      "persisted_at": "2026-12-16T21:01:21.256Z"
     },
     "candidate_directive-ci-cap-the-build-test-packages-only-when-they-change-key-the-compile-cache-on": {
       "item_id": "candidate_directive-ci-cap-the-build-test-packages-only-when-they-change-key-the-compile-cache-on",
@@ -295127,10 +295137,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-software-mansion-react-native-reanimated-technical-construction-intelligence-sof.md",
       "title": "Technical Construction Intelligence: software-mansion/react-native-reanimated Core Invariants",
       "repository": "software-mansion/react-native-reanimated",
-      "source_version": "deddf4f2",
-      "content_hash": "7fbeff01002b307b5ee55825be786ab8b41aca863d15346055d284406da69885",
+      "source_version": "5e6ad4e3",
+      "content_hash": "a00ba771962992508f2841a0470e57de866e0221df05c783ed20725056b171a6",
       "domain_letter": "H",
-      "persisted_at": "2026-12-13T15:21:21.563Z"
+      "persisted_at": "2026-12-16T21:01:07.473Z"
     },
     "rule-8990": {
       "learning_id": "rule-8990",
@@ -295214,9 +295224,9 @@
       "title": "Technical Construction Intelligence: software-mansion-react-native-reanimated-learnings Core Invariants",
       "repository": "software-mansion-react-native-reanimated-learnings",
       "source_version": "HEAD",
-      "content_hash": "dd36861189abb280c3a3f72e1bd163dacc019df8bdece93e3c7c478c215062bd",
+      "content_hash": "40b7a4b35ed22718ecbbdd973b01b936c45d475449f3f4a11e0edfdb000da9a9",
       "domain_letter": "H",
-      "persisted_at": "2026-12-13T15:21:27.230Z"
+      "persisted_at": "2026-12-16T21:01:22.681Z"
     },
     "learn-huggingface-lodestones-moss-image-sft-8-steps-dmd": {
       "learning_id": "learn-huggingface-lodestones-moss-image-sft-8-steps-dmd",
@@ -460325,8 +460335,8 @@
       "slug": "rerun-io-rerun",
       "platform": "github",
       "source_url": "https://github.com/rerun-io/rerun",
-      "source_version": "1a67e810",
-      "content_hash": "02181cce666f9598d3f7f3f9f66f78caa170acc2deb4af6c4df26edd19d5d11c",
+      "source_version": "bcf4c37f",
+      "content_hash": "baeba7dfe443ab1b18b0388fadf570d95a5959f51e6b0f8a581ef29f6e23912b",
       "dossier_path": "07_PROJECT_LEARNING/rerun-io-rerun-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/rerun-io-rerun-learnings.md",
       "promoted_rules": [
@@ -460369,6 +460379,11 @@
           "number": 14179,
           "title": "`TableEntry.append` hanging and dropping reader errors",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14482,
+          "title": "flaky `test_sink_dependent_batcher_config`",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -460376,7 +460391,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-15T14:53:08.809Z",
+      "verified_at": "2026-12-16T21:01:13.625Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -460430,10 +460445,10 @@
       "relative_path": "08_VERIFICATION/rerun-io-rerun-verification-protocol-empirical-defect-shield-for-rerun-io-rerun.md",
       "title": "Verification Protocol: Empirical Defect Shield for rerun-io/rerun",
       "repository": "rerun-io/rerun",
-      "source_version": "1a67e810",
-      "content_hash": "2b339a3dd6c4920a72cf1bd4d378dc667bfbe7bf9ec8493f3414b8be205ee9bd",
+      "source_version": "bcf4c37f",
+      "content_hash": "b0021938df05d728bcdf1410e626b721957e2ed8e68ebc06437629414bf2d053",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T14:53:10.368Z"
+      "persisted_at": "2026-12-16T21:01:15.359Z"
     },
     "rule-12979": {
       "learning_id": "rule-12979",
@@ -460481,9 +460496,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for rerun-io-rerun-learnings",
       "repository": "rerun-io-rerun-learnings",
       "source_version": "HEAD",
-      "content_hash": "7f929a09b03b7545d81a655e6d3c3f3fb3b06dd7a59100eb21e135b8479b8aef",
+      "content_hash": "3f7607188f869c7853d8051e8ab64fc3127d24b2261b8b6812c227c9acb050dc",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T14:53:15.451Z"
+      "persisted_at": "2026-12-16T21:01:24.797Z"
     },
     "candidate_directive-deps-dev-update-uvicorn-requirement": {
       "item_id": "candidate_directive-deps-dev-update-uvicorn-requirement",
@@ -469383,10 +469398,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-rerun-io-rerun-research-knowledge-intelligence-rerun-io-rerun-core-invariants.md",
       "title": "Research & Knowledge Intelligence: rerun-io/rerun Core Invariants",
       "repository": "rerun-io/rerun",
-      "source_version": "1a67e810",
-      "content_hash": "b5830a7486c2f1360a737d7976e32ec4b47983eb1e6e4dd66f45dd79c2322d28",
+      "source_version": "bcf4c37f",
+      "content_hash": "84354d18b3094325dd76483daba1d90889439dcb427fea6c5f809b35367b4118",
       "domain_letter": "D",
-      "persisted_at": "2026-12-15T14:53:10.076Z"
+      "persisted_at": "2026-12-16T21:01:15.025Z"
     },
     "candidate_directive-docs-fix-typos-in-installation-web-and-text-pages": {
       "item_id": "candidate_directive-docs-fix-typos-in-installation-web-and-text-pages",
@@ -469408,9 +469423,9 @@
       "title": "Research & Knowledge Intelligence: rerun-io-rerun-learnings Core Invariants",
       "repository": "rerun-io-rerun-learnings",
       "source_version": "HEAD",
-      "content_hash": "cd1da53a0876700293c5257388fe319d4f7fdbc6727006a268f99e22d43abb63",
+      "content_hash": "23234cb92bf63dcc999022edf60dc3dd190d946093a65edf8454cc27cbb10175",
       "domain_letter": "D",
-      "persisted_at": "2026-12-15T14:53:15.165Z"
+      "persisted_at": "2026-12-16T21:01:24.437Z"
     },
     "rule-13226": {
       "learning_id": "rule-13226",
@@ -516714,6 +516729,96 @@
       "content_hash": "44970513a7e519a37f5d0b325ca0f1066c1ec7fa711ec3875de4cdd621c59813",
       "domain_letter": "K",
       "persisted_at": "2026-12-16T20:48:46.667Z"
+    },
+    "rule-14481": {
+      "learning_id": "rule-14481",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14481,
+      "title": "start a layout animation at its first frame when a mount blocks the",
+      "source_url": "https://github.com/software-mansion/react-native-reanimated",
+      "source_version": "5e6ad4e3",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-16T21:01:06.299Z"
+    },
+    "candidate_directive-start-a-layout-animation-at-its-first-frame-when-a-mount-blocks-the": {
+      "item_id": "candidate_directive-start-a-layout-animation-at-its-first-frame-when-a-mount-blocks-the",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-7VSQ-start-a-layout-animation-at-its-first-frame-when-a-mount-blocks-the.md",
+      "title": "start a layout animation at its first frame when a mount blocks the",
+      "repository": "software-mansion/react-native-reanimated",
+      "source_version": "5e6ad4e3",
+      "content_hash": "c2545b84026a82a1e868fcd283bb89cac023c3260426396ec24ce0fa9470404c",
+      "domain_letter": "F",
+      "persisted_at": "2026-12-16T21:01:07.132Z"
+    },
+    "rule-14482": {
+      "learning_id": "rule-14482",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14482,
+      "title": "flaky `test_sink_dependent_batcher_config`",
+      "source_url": "https://github.com/rerun-io/rerun",
+      "source_version": "bcf4c37f",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-16T21:01:13.625Z"
+    },
+    "candidate_directive-flaky-test_sink_dependent_batcher_config": {
+      "item_id": "candidate_directive-flaky-test_sink_dependent_batcher_config",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-88TR-flaky-test_sink_dependent_batcher_config.md",
+      "title": "flaky `test_sink_dependent_batcher_config`",
+      "repository": "rerun-io-rerun-learnings",
+      "source_version": "HEAD",
+      "content_hash": "0f7069e6b6517539328c54cfc2d0a5f300438e3f48e6038863407a7435a13c90",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-16T21:01:24.016Z"
+    },
+    "rule-14483": {
+      "learning_id": "rule-14483",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14483,
+      "title": "Draft NUC 219 String Conversion Method Aliases",
+      "source_url": "https://github.com/NucleoidAI/Nucleoid",
+      "source_version": "fee88759",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-16T21:01:16.060Z"
+    },
+    "candidate_directive-draft-nuc-219-string-conversion-method-aliases": {
+      "item_id": "candidate_directive-draft-nuc-219-string-conversion-method-aliases",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-83D6-draft-nuc-219-string-conversion-method-aliases.md",
+      "title": "Draft NUC 219 String Conversion Method Aliases",
+      "repository": "NucleoidAI/Nucleoid",
+      "source_version": "fee88759",
+      "content_hash": "2e52f008ff56f31a6320157500a48cded3e8f6dbdbe6ab3faf5af58a0a088835",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-16T21:01:16.940Z"
+    },
+    "candidate_directive-reanimated-start-a-layout-animation-at-its-first-frame-when-a-mount-blocks-the": {
+      "item_id": "candidate_directive-reanimated-start-a-layout-animation-at-its-first-frame-when-a-mount-blocks-the",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-87HL-reanimated-start-a-layout-animation-at-its-first-frame-when-a-mount-blocks-the.md",
+      "title": "Reanimated): start a layout animation at its first frame when a mount blocks the",
+      "repository": "software-mansion-react-native-reanimated-learnings",
+      "source_version": "HEAD",
+      "content_hash": "eec2808ebd84a4de2ff4ef32ea064a95aaf8e112fc5bc1403427ce7de15ccefe",
+      "domain_letter": "F",
+      "persisted_at": "2026-12-16T21:01:22.281Z"
     }
   },
   "ai-builder-brain": {
