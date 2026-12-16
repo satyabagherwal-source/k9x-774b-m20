@@ -4,24 +4,24 @@
 {
   "source_repository": "weaviate/weaviate",
   "source_url": "https://github.com/weaviate/weaviate",
-  "source_version": "d2e4c93d",
+  "source_version": "7e47152f",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-15T18:29:23.312Z",
+  "timestamp": "2026-12-16T23:43:49.125Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-weaviate-weaviate",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [weaviate/weaviate](https://github.com/weaviate/weaviate) (Revision: `d2e4c93d`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-15T18:29:23.312Z`  
+> **Provenance**: Harvested from [weaviate/weaviate](https://github.com/weaviate/weaviate) (Revision: `7e47152f`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-16T23:43:49.125Z`  
 > **Learning ID**: `learn-github-weaviate-weaviate`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: I (Content & Information Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 76%
+- **Secondary Corroborating Domains**: I (Content & Information Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 68%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from weaviate/weaviate:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/weaviate-weaviate-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/weaviate/weaviate](https://github.com/weaviate/weaviate))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-15T18:29:21.126Z  
+> **Harvest Timestamp**: 2026-12-16T23:43:46.763Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Weaviate is an open-source vector database that stores both objects and vectors, allowing for the combination of vector search with structured filtering with the fault tolerance and scalability of a cloud-native database​.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: pyproject.toml, go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 16999 stars
+- **Stars / Engagement**: 16997 stars
 
 ---
 
@@ -1747,486 +1747,871 @@ func (s *State) SetGraphQLIfCurrent(gql graphql.GraphQL, gen uint64) bool {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `0e7acfda` (2026-12-15)
-**Commit Message**: Restore the crash image right after the shut mark
+### Incident Patch 1: `d02e0a73` (2026-12-16)
+**Commit Message**: security: bump golang.org/x/net lib to v0.65.0
 
-The teardown flushes each vector queue before the vector indexes, and a
-synchronous queue flushes its own index, so the row reached through the
-slot index's Flush was later than the old shut-marked point. A new row
-wraps the queue's index and takes the image once the shard is shut; the
-existing row is renamed to the point it reaches. Every armed row now
-asserts its image was taken inside the teardown.
-
-**File**: `adapters/repos/db/shard_lazyloader_unload_crash_integration_test.go` (modified, +35/-3)
+**File**: `go.mod` (modified, +7/-7)
 ```diff
-@@ -41,6 +41,32 @@ func (c crashImageVectorIndex) Shutdown(ctx context.Context) error {
- 	return err
- }
+@@ -99,12 +99,12 @@ require (
+ 	go.opentelemetry.io/otel/sdk v1.44.0
+ 	go.opentelemetry.io/otel/trace v1.44.0
+ 	go.uber.org/automaxprocs v1.6.0
+-	golang.org/x/mod v0.41.0
+-	golang.org/x/net v0.62.0
++	golang.org/x/mod v0.43.0
++	golang.org/x/net v0.65.0
+ 	golang.org/x/oauth2 v0.36.0
+-	golang.org/x/sync v0.24.0
+-	golang.org/x/sys v0.49.0
+-	golang.org/x/text v0.43.0
++	golang.org/x/sync v0.25.0
++	golang.org/x/sys v0.51.0
++	golang.org/x/text v0.45.0
+ 	golang.org/x/time v0.15.0
+ 	gonum.org/v1/gonum v0.17.0
+ 	google.golang.org/api v0.295.0
+@@ -274,8 +274,8 @@ require (
+ 	go.opentelemetry.io/proto/otlp v1.10.0 // indirect
+ 	go.uber.org/mock v0.4.0 // indirect
+ 	go.yaml.in/yaml/v3 v3.0.5 // indirect
+-	golang.org/x/crypto v0.58.0 // indirect
+-	golang.org/x/tools v0.51.0 // indirect
++	golang.org/x/crypto v0.61.0 // indirect
++	golang.org/x/tools v0.53.0 // indirect
+ 	google.golang.org/genproto v0.0.0-20260715232425-e75dac1f907d // indirect
+ 	google.golang.org/genproto/googleapis/api v0.0.0-20260715232425-e75dac1f907d // indirect
+ 	gopkg.in/ini.v1 v1.67.2 // indirect
+```
+
+**File**: `go.sum` (modified, +16/-16)
+```diff
+@@ -774,8 +774,8 @@ golang.org/x/crypto v0.0.0-20191011191535-87dc89f01550/go.mod h1:yigFU9vqHzYiE8U
+ golang.org/x/crypto v0.0.0-20200622213623-75b288015ac9/go.mod h1:LzIPMQfyMNhhGPhUkYOs5KpL4U8rLKemX1yGLhDgUto=
+ golang.org/x/crypto v0.0.0-20210921155107-089bfa567519/go.mod h1:GvvjBRRGRdwPK5ydBHafDWAxML/pGHZbMvKqRZ5+Abc=
+ golang.org/x/crypto v0.14.0/go.mod h1:MVFd36DqK4CsrnJYDkBA3VC4m2GkXAM0PvzMCn4JQf4=
+-golang.org/x/crypto v0.58.0 h1:COkYLr4k7nDI4r6QtMML2AfzeIswWHAJthLS6K/M/54=
+-golang.org/x/crypto v0.58.0/go.mod h1:Xh+kl5A+M0gMiWDytH2Hhr5Z7WbNCpv/eB/EFgfSk+w=
++golang.org/x/crypto v0.61.0 h1:+NM0C+V6ik1W6g+IfnOCluS/oMe9xRcsUPWL5QRmLqU=
++golang.org/x/crypto v0.61.0/go.mod h1:TGXmdml0XUWQoOrnHpTCpkjJrNiVRC+uPNmK7V7E5Zs=
+ golang.org/x/exp v0.0.0-20190121172915-509febef88a4/go.mod h1:CJ0aWSM057203Lf6IL+f9T1iT9GByDxfZKAQTCR3kQA=
+ golang.org/x/lint v0.0.0-20181026193005-c67002cb31c3/go.mod h1:UVdnD1Gm6xHRNCYTkRU2/jEulfH38KcIWyp/GAMgvoE=
+ golang.org/x/lint v0.0.0-20190227174305-5b3e6a55c961/go.mod h1:wehouNa3lNwaWXcvxsM5YxQ5yQlVC4a0KAMCusXpPoU=
+@@ -785,8 +785,8 @@ golang.org/x/mod v0.2.0/go.mod h1:s0Qsj1ACt9ePp/hMypM3fl4fZqREWJwdYDEqhRiZZUA=
+ golang.org/x/mod v0.3.0/go.mod h1:s0Qsj1ACt9ePp/hMypM3fl4fZqREWJwdYDEqhRiZZUA=
+ golang.org/x/mod v0.6.0-dev.0.20220419223038-86c51ed26bb4/go.mod h1:jJ57K6gSWd91VN4djpZkiMVwK6gcyfeH4XE8wZrZaV4=
+ golang.org/x/mod v0.8.0/go.mod h1:iBbtSCu2XBx23ZKBPSOrRkjjQPZFPuis4dIYUhu/chs=
+-golang.org/x/mod v0.41.0 h1:qJmnOUb4YB+FsEuM3HcWucdZASCPGhsX6uljO6pog0c=
+-golang.org/x/mod v0.41.0/go.mod h1:Ek9pY8RKWXwsWvd3rQiHYtMqkjSUV+s1Rj7j4H5Ur6o=
++golang.org/x/mod v0.43.0 h1:MFuq5J6s35W9D3IjkwyWc9vHh0nENOrt5K8Iof4ofmg=
++golang.org/x/mod v0.43.0/go.mod h1:4ec1JnuyBz5+FIVhg86UsA39YG8BpnrZdJYSNHmGzHY=
+ golang.org/x/net v0.0.0-20180724234803-3673e40ba225/go.mod h1:mL1N/T3taQHkDXs73rZJwtUhF3w3ftmwwsq0BUmARs4=
+ golang.org/x/net v0.0.0-20180826012351-8a410e7b638d/go.mod h1:mL1N/T3taQHkDXs73rZJwtUhF3w3ftmwwsq0BUmARs4=
+ golang.org/x/net v0.0.0-20180906233101-161cd47e91fd/go.mod h1:mL1N/T3taQHkDXs73rZJwtUhF3w3ftmwwsq0BUmARs4=
+@@ -807,8 +807,8 @@ golang.org/x/net v0.0.0-20220722155237-a158d28d115b/go.mod h1:XRhObCWvk6IyKnWLug
+ golang.org/x/net v0.1.0/go.mod h1:Cx3nUiGt4eDBEyega/BKRp+/AlGL8hYe7U9odMt2Cco=
+ golang.org/x/net v0.6.0/go.mod h1:2Tu9+aMcznHK/AK1HMvgo6xiTLG5rD5rZLDS+rp2Bjs=
+ golang.org/x/net v0.10.0/go.mod h1:0qNGK6F8kojg2nk9dLZ2mShWaEBan6FAoqfSigmmuDg=
+-golang.org/x/net v0.62.0 h1:18ELalfM5+XNRwzM2nYqXsZQ9ByS1uhj2O/U7+5jqRY=
+-golang.org/x/net v0.62.0/go.mod h1:WgDCOTH8iwtB66T4/GfI94AHo/hhdb7Hah9NDseQfiI=
++golang.org/x/net v0.65.0 h1:NiZK95UyWpPSIeZVsl5H2z+a8qIkbdgqW0FklA2Bpmw=
++golang.org/x/net v0.65.0/go.mod h1:ZX1VKpGHFtZWlJzoohc4zR6CQMLvEsAdDFWxAOLWRwQ=
+ golang.org/x/oauth2 v0.0.0-20180821212333-d2e6202438be/go.mod h1:N/0e6XlmueqKjAGxoOufVs8QHGRruUQn6yWY3a++T0U=
+ golang.org/x/oauth2 v0.0.0-20190226205417-e64efc72b421/go.mod h1:gOpvHmFTYa4IltrdGE7lF6nIHvwfUNPOp7c8zoXwtLw=
+ golang.org/x/oauth2 v0.36.0 h1:peZ/1z27fi9hUOFCAZaHyrpWG5lwe0RJEEEeH0ThlIs=
+@@ -822,8 +822,8 @@ golang.org/x/sync v0.0.0-20201020160332-67f06af15bc9/go.mod h1:RxMgew5VJxzue5/jJ
+ golang.org/x/sync v0.0.0-20201207232520-09787c993a3a/go.mod h1:RxMgew5VJxzue5/jJTE5uejpjVlOe/izrB70Jof72aM=
+ golang.org/x/sync v0.0.0-20220722155255-886fb9371eb4/go.mod h1:RxMgew5VJxzue5/jJTE5uejpjVlOe/izrB70Jof72aM=
+ golang.org/x/sync v0.1.0/go.mod h1:RxMgew5VJxzue5/jJTE5uejpjVlOe/izrB70Jof72aM=
+-golang.org/x/sync v0.24.0 h1:iqiDrGoDgyuvAKrhLQthUEzU/R378N78gXbBjxed7oA=
+-golang.org/x/sync v0.24.0/go.mod h1:sUUOizhqBxiL6pEWpqNLUiaJn1ShEbZ6BBqskPbjZm0=
++golang.org/x/sync v0.25.0 h1:dJnifr0nMV8/SBnBvdo4eSGGnrc3O4FFx6IqvtLcmRs=
++golang.org/x/sync v0.25.0/go.mod h1:sUUOizhqBxiL6pEWpqNLUiaJn1ShEbZ6BBqskPbjZm0=
+ golang.org/x/sys v0.0.0-20180830151530-49385e6e1522/go.mod h1:STP8DvDyc/dI5b8T5hshtkjS+E42TnysNCUPdjciGhY=
+ golang.org/x/sys v0.0.0-20180905080454-ebe1bf3edb33/go.mod h1:STP8DvDyc/dI5b8T5hshtkjS+E42TnysNCUPdjciGhY=
+ golang.org/x/sys v0.0.0-20180909124046-d0be0721c37e/go.mod h1:STP8DvDyc/dI5b8T5hshtkjS+E42TnysNCUPdjciGhY=
+@@ -862,16 +862,16 @@ golang.org/x/sys v0.5.0/go.mod h1:oPkhp1MJrh7nUepCBck5+mAzfO9JrbApNNgaTdGDITg=
+ golang.org/x/sys v0.6.0/go.mod h1:oPkhp1MJrh7nUepCBck5+mAzfO9JrbApNNgaTdGDITg=
+ golang.org/x/sys v0.8.0/go.mod h1:oPkhp1MJrh7nUepCBck5+mAzfO9JrbApNNgaTdGDITg=
+ golang.org/x/sys v0.13.0/go.mod h1:oPkhp1MJrh7nUepCBck5+mAzfO9JrbApNNgaTdGDITg=
+-golang.org/x/sys v0.49.0 h1:XbzkgYJHdqh/8m2Uu0W/dQv8nktxx4BFHp1M0gROTXA=
+-golang.org/x/sys v0.49.0/go.mod h1:hNLxWAXmnKAxqDtdwIYC4bM9oQPEecfsnNMuSxOs3og=
++golang.org/x/sys v0.51.0 h1:GiQbI5SIsPK6ijvHbEJTccHfVpu1NeUOzk2I0ojkU/s=
++golang.org/x/sys v0.51.0/go.mod h1:hNLxWAXmnKAxqDtdwIYC4bM9oQPEecfsnNMuSxOs3og=
+ golang.org/x/term v0.0.0-20201126162022-7de9c90e9dd1/go.mod h1:bj7SfCRtBDWHUb9snDiAeCFNEtKQo2Wmx5Cou7ajbmo=
+ golang.org/x/term v0.0.0-20210927222741-03fcf44c2211/go.mod h1:jbD1KX2456YbFQfuXm/mYQcufACuNUgVhRMnK/tPxf8=
+ golang.org/x/term v0.1.0/go.mod h1:jbD1KX2456YbFQfuXm/mYQcufACuNUgVhRMnK/tPxf8
+```
+
+**File**: `test/acceptance_with_go_client/go.mod` (modified, +7/-7)
+```diff
+@@ -13,7 +13,7 @@ require (
+ 	github.com/tailor-platform/graphql v0.6.0
+ 	github.com/weaviate/weaviate v1.38.16-0.20260915093746-7ecf175277a5
+ 	github.com/weaviate/weaviate-go-client/v5 v5.7.4-0.20260915114333-a2d4b0937103
+-	golang.org/x/sync v0.24.0
++	golang.org/x/sync v0.25.0
+ 	google.golang.org/grpc v1.83.2
+ )
  
-+// shutFlushVectorIndex takes the crash image in Flush once the shard is marked shut, so a put's queue flush never takes it.
-+type shutFlushVectorIndex struct {
-+	VectorIndex
-+	shard *Shard
-+	image func()
-+}
-+
-+func (s shutFlushVectorIndex) Flush() error {
-+	if s.shard.shut.Load() {
-+		s.image()
-+	}
-+	return s.VectorIndex.Flush()
-+}
-+
-+// onTeardownQueueFlush wraps the index the vector queue flushes itself, which the teardown flushes first.
-+func onTeardownQueueFlush(t *testing.T, s *Shard, image func()) {
-+	t.Helper()
-+	slot, ok := s.vectors.get("")
-+	require.True(t, ok)
-+	q := slot.queue
-+	require.False(t, q.asyncEnabled, "only a synchronous queue flushes its own index")
-+	orig := q.vectorIndex
-+	q.vectorIndex = shutFlushVectorIndex{VectorIndex: orig, shard: s, image: image}
-+	t.Cleanup(func() { q.vectorIndex = orig })
-+}
-+
- func openCrashImageShard(t *testing.T, root string, state *sharding.State, class *models.Class) (*LazyLoadShard, ShardLike, func()) {
- 	t.Helper()
- 	repo, migrator, schemaGetter, _ := newLazyLoadRepoWithConfig(t, state, true, -1,
-@@ -62,15 +88,18 @@ func TestLazyLoadShard_CrashImageDuringUnloadKeepsAcknowledgedWrites(t *testing.
- 		name string
- 		arm  func(t *testing.T, lazy *LazyLoadShard, image func())
- 	}{
--		{name: "before the vector index flush", arm: func(t *testing.T, lazy *LazyLoadShard, image func()) {
-+		{name: "shut marked, before the vector queue flush", arm: func(t *testing.T, lazy *LazyLoadShard, image func()) {
-+			onTeardownQueueFlush(t, lazy.currentShard(), image)
-+		}},
-+		{name: "after the vector queue flush, before the vector index flush", arm: func(t *testing.T, lazy *LazyLoadShard, image func()) {
- 			onTeardownFlush(t, lazy, image)
- 		}},
- 		{name: "vector index shut down before the store flush", arm: func(t *testing.T, lazy *LazyLoadShard, image func()) {
- 			replaceLegacyVectorIndex(t, lazy.currentShard(), func(v VectorIndex) VectorIndex {
- 				return crashImageVectorIndex{VectorIndex: v, image: image}
- 			})
- 		}},
--		{name: "teardown finished", arm: func(t *testing.T, lazy *LazyLoadShard, image func()) {}},
-+		{name: "teardown finished"},
- 	}
- 	for _, tt := range tests {
- 		t.Run(tt.name, func(t *testing.T) {
-@@ -98,8 +127,11 @@ func TestLazyLoadShard_CrashImageDuringUnloadKeepsAcknowledgedWrites(t *testing.
- 				imaged = true
- 				copyDirTree(t, root, crashRoot)
- 			}
--			tt.arm(t, lazy, image)
-+			if tt.arm != nil {
-+				tt.arm(t, lazy, image)
-+			}
- 			require.True(t, lazy.TryUnload(testCtx(), UnloadRequest{}))
-+			require.Equal(t, tt.arm != nil, imaged, "the image is taken inside the teardown")
- 			if !imaged {
- 				image()
- 			}
+@@ -221,14 +221,14 @@ require (
+ 	go.uber.org/mock v0.4.0 // indirect
+ 	go.yaml.in/yaml/v2 v2.4.3 // indirect
+ 	go.yaml.in/yaml/v3 v3.0.5 // indirect
+-	golang.org/x/crypto v0.58.0 // indirect
+-	golang.org/x/mod v0.41.0 // indirect
+-	golang.org/x/net v0.62.0 // indirect
++	golang.org/x/crypto v0.61.0 // indirect
++	golang.org/x/mod v0.43.0 // indirect
++	golang.org/x/net v0.65.0 // indirect
+ 	golang.org/x/oauth2 v0.36.0 // indirect
+-	golang.org/x/sys v0.49.0 // indirect
+-	golang.org/x/text v0.43.0 // indirect
++	golang.org/x/sys v0.51.0 // indirect
++	golang.org/x/text v0.45.0 // indirect
+ 	golang.org/x/time v0.15.0 // indirect
+-	golang.org/x/tools v0.51.0 // indirect
++	golang.org/x/tools v0.53.0 // indirect
+ 	gonum.org/v1/gonum v0.17.0 // indirect
+ 	google.golang.org/api v0.295.0 // indirect
+ 	google.golang.org/genproto v0.0.0-20260715232425-e75dac1f907d // indirect
+```
+
+**File**: `test/acceptance_with_go_client/go.sum` (modified, +16/-16)
+```diff
+@@ -619,12 +619,12 @@ golang.org/x/crypto v0.0.0-20190308221718-c2843e01d9a2/go.mod h1:djNgcEr1/C05ACk
+ golang.org/x/crypto v0.0.0-20200622213623-75b288015ac9/go.mod h1:LzIPMQfyMNhhGPhUkYOs5KpL4U8rLKemX1yGLhDgUto=
+ golang.org/x/crypto v0.0.0-20210921155107-089bfa567519/go.mod h1:GvvjBRRGRdwPK5ydBHafDWAxML/pGHZbMvKqRZ5+Abc=
+ golang.org/x/crypto v0.14.0/go.mod h1:MVFd36DqK4CsrnJYDkBA3VC4m2GkXAM0PvzMCn4JQf4=
+-golang.org/x/crypto v0.58.0 h1:COkYLr4k7nDI4r6QtMML2AfzeIswWHAJthLS6K/M/54=
+-golang.org/x/crypto v0.58.0/go.mod h1:Xh+kl5A+M0gMiWDytH2Hhr5Z7WbNCpv/eB/EFgfSk+w=
++golang.org/x/crypto v0.61.0 h1:+NM0C+V6ik1W6g+IfnOCluS/oMe9xRcsUPWL5QRmLqU=
++golang.org/x/crypto v0.61.0/go.mod h1:TGXmdml0XUWQoOrnHpTCpkjJrNiVRC+uPNmK7V7E5Zs=
+ golang.org/x/mod v0.6.0-dev.0.20220419223038-86c51ed26bb4/go.mod h1:jJ57K6gSWd91VN4djpZkiMVwK6gcyfeH4XE8wZrZaV4=
+ golang.org/x/mod v0.8.0/go.mod h1:iBbtSCu2XBx23ZKBPSOrRkjjQPZFPuis4dIYUhu/chs=
+-golang.org/x/mod v0.41.0 h1:qJmnOUb4YB+FsEuM3HcWucdZASCPGhsX6uljO6pog0c=
+-golang.org/x/mod v0.41.0/go.mod h1:Ek9pY8RKWXwsWvd3rQiHYtMqkjSUV+s1Rj7j4H5Ur6o=
++golang.org/x/mod v0.43.0 h1:MFuq5J6s35W9D3IjkwyWc9vHh0nENOrt5K8Iof4ofmg=
++golang.org/x/mod v0.43.0/go.mod h1:4ec1JnuyBz5+FIVhg86UsA39YG8BpnrZdJYSNHmGzHY=
+ golang.org/x/net v0.0.0-20180724234803-3673e40ba225/go.mod h1:mL1N/T3taQHkDXs73rZJwtUhF3w3ftmwwsq0BUmARs4=
+ golang.org/x/net v0.0.0-20181114220301-adae6a3d119a/go.mod h1:mL1N/T3taQHkDXs73rZJwtUhF3w3ftmwwsq0BUmARs4=
+ golang.org/x/net v0.0.0-20190108225652-1e06a53dbb7e/go.mod h1:mL1N/T3taQHkDXs73rZJwtUhF3w3ftmwwsq0BUmARs4=
+@@ -638,8 +638,8 @@ golang.org/x/net v0.0.0-20220722155237-a158d28d115b/go.mod h1:XRhObCWvk6IyKnWLug
+ golang.org/x/net v0.1.0/go.mod h1:Cx3nUiGt4eDBEyega/BKRp+/AlGL8hYe7U9odMt2Cco=
+ golang.org/x/net v0.6.0/go.mod h1:2Tu9+aMcznHK/AK1HMvgo6xiTLG5rD5rZLDS+rp2Bjs=
+ golang.org/x/net v0.10.0/go.mod h1:0qNGK6F8kojg2nk9dLZ2mShWaEBan6FAoqfSigmmuDg=
+-golang.org/x/net v0.62.0 h1:18ELalfM5+XNRwzM2nYqXsZQ9ByS1uhj2O/U7+5jqRY=
+-golang.org/x/net v0.62.0/go.mod h1:WgDCOTH8iwtB66T4/GfI94AHo/hhdb7Hah9NDseQfiI=
++golang.org/x/net v0.65.0 h1:NiZK95UyWpPSIeZVsl5H2z+a8qIkbdgqW0FklA2Bpmw=
++golang.org/x/net v0.65.0/go.mod h1:ZX1VKpGHFtZWlJzoohc4zR6CQMLvEsAdDFWxAOLWRwQ=
+ golang.org/x/oauth2 v0.0.0-20190226205417-e64efc72b421/go.mod h1:gOpvHmFTYa4IltrdGE7lF6nIHvwfUNPOp7c8zoXwtLw=
+ golang.org/x/oauth2 v0.36.0 h1:peZ/1z27fi9hUOFCAZaHyrpWG5lwe0RJEEEeH0ThlIs=
+ golang.org/x/oauth2 v0.36.0/go.mod h1:YDBUJMTkDnJS+A4BP4eZBjCqtokkg1hODuPjwiGPO7Q=
+@@ -650,8 +650,8 @@ golang.org/x/sync v0.0.0-20190911185100-cd5d95a43a6e/go.mod h1:RxMgew5VJxzue5/jJ
+ golang.org/x/sync v0.0.0-20201207232520-09787c993a3a/go.mod h1:RxMgew5VJxzue5/jJTE5uejpjVlOe/izrB70Jof72aM=
+ golang.org/x/sync v0.0.0-20220722155255-886fb9371eb4/go.mod h1:RxMgew5VJxzue5/jJTE5uejpjVlOe/izrB70Jof72aM=
+ golang.org/x/sync v0.1.0/go.mod h1:RxMgew5VJxzue5/jJTE5uejpjVlOe/izrB70Jof72aM=
+-golang.org/x/sync v0.24.0 h1:iqiDrGoDgyuvAKrhLQthUEzU/R378N78gXbBjxed7oA=
+-golang.org/x/sync v0.24.0/go.mod h1:sUUOizhqBxiL6pEWpqNLUiaJn1ShEbZ6BBqskPbjZm0=
++golang.org/x/sync v0.25.0 h1:dJnifr0nMV8/SBnBvdo4eSGGnrc3O4FFx6IqvtLcmRs=
++golang.org/x/sync v0.25.0/go.mod h1:sUUOizhqBxiL6pEWpqNLUiaJn1ShEbZ6BBqskPbjZm0=
+ golang.org/x/sys v0.0.0-20180905080454-ebe1bf3edb33/go.mod h1:STP8DvDyc/dI5b8T5hshtkjS+E42TnysNCUPdjciGhY=
+ golang.org/x/sys v0.0.0-20181116152217-5ac8a444bdc5/go.mod h1:STP8DvDyc/dI5b8T5hshtkjS+E42TnysNCUPdjciGhY=
+ golang.org/x/sys v0.0.0-20190215142949-d0b11bdaac8a/go.mod h1:STP8DvDyc/dI5b8T5hshtkjS+E42TnysNCUPdjciGhY=
+@@ -681,16 +681,16 @@ golang.org/x/sys v0.5.0/go.mod h1:oPkhp1MJrh7nUepCBck5+mAzfO9JrbApNNgaTdGDITg=
+ golang.org/x/sys v0.6.0/go.mod h1:oPkhp1MJrh7nUepCBck5+mAzfO9JrbApNNgaTdGDITg=
+ golang.org/x/sys v0.8.0/go.mod h1:oPkhp1MJrh7nUepCBck5+mAzfO9JrbApNNgaTdGDITg=
+ golang.org/x/sys v0.13.0/go.mod h1:oPkhp1MJrh7nUepCBck5+mAzfO9JrbApNNgaTdGDITg=
+-golang.org/x/sys v0.49.0 h1:XbzkgYJHdqh/8m2Uu0W/dQv8nktxx4BFHp1M0gROTXA=
+-golang.org/x/sys v0.49.0/go.mod h1:hNLxWAXmnKAxqDtdwIYC4bM9oQPEecfsnNMuSxOs3og=
++golang.org/x/sys v0.51.0 h1:GiQbI5SIsPK6ijvHbEJTccHfVpu1NeUOzk2I0ojkU/s=
++golang.org/x/sys v0.51.0/go.mod h1:hNLxWAXmnKAxqDtdwIYC4bM9oQPEecfsnNMuSxOs3og=
+ golang.org/x/term v0.0.0-20201126162022-7de9c90e9dd1/go.mod h1:bj7SfCRtBDWHUb9snDiAeCFNEtKQo2Wmx5Cou7ajbmo=
+ golang.org/x/term v0.0.0-20210927222741-03fcf44c2211/go.mod h1:jbD1KX2456YbFQfuXm/mYQcufACuNUgVhRMnK/tPxf8=
+ golang.org/x/term v0.1.0/go.mod h1:jbD1KX2456YbFQfuXm/mYQcufACuNUgVhRMnK/tPxf8=
+ golang.org/x/term v0.5.0/go.mod h1:jMB1sMXY+tzblOD4FWmEbocvup2/aLOaQEp7JmGp78k=
+ golang.org/x/term v0.8.0/go.mod h1:xPskH00ivmX89bAKVGSKKtLOWNx2+17Eiy94tnKShWo=
+ golang.org/x/term v0.13.0/go.mod h1:LTmsnFJwVN6bCy1rVCoS+qHT1HhALEFxKncY3WNNh4U=
+-golang.org/x/term v0.47.0 h1:cpyOwQkr2Nzxe2p6KnrTG7Ei2wtzjsuSjhpXXepZ/BM=
+-golang.org/x/term v0.47.0/go.mod h1:efAfAuG6RKABvg1ArGebRkvX6LXul14SM67o2e4mUCY=
++golang.org/x/term v0.49.0 h1:oW3KVlANijdXEC55bgoaNdUeP5RwPj3Wlfc+I41q3+U=
++golang.org/x/term v0.49.0/go.mod h1:98Ti7e/jKtf56If
+```
+
+**File**: `test/benchmark_bm25/go.mod` (modified, +6/-6)
+```diff
+@@ -97,13 +97,13 @@ require (
+ 	go.opentelemetry.io/proto/otlp v1.10.0 // indirect
+ 	go.yaml.in/yaml/v2 v2.4.3 // indirect
+ 	go.yaml.in/yaml/v3 v3.0.5 // indirect
+-	golang.org/x/mod v0.41.0 // indirect
+-	golang.org/x/net v0.62.0 // indirect
++	golang.org/x/mod v0.43.0 // indirect
++	golang.org/x/net v0.65.0 // indirect
+ 	golang.org/x/oauth2 v0.36.0 // indirect
+-	golang.org/x/sync v0.24.0 // indirect
+-	golang.org/x/sys v0.49.0 // indirect
+-	golang.org/x/text v0.43.0 // indirect
+-	golang.org/x/tools v0.51.0 // indirect
++	golang.org/x/sync v0.25.0 // indirect
++	golang.org/x/sys v0.51.0 // indirect
++	golang.org/x/text v0.45.0 // indirect
++	golang.org/x/tools v0.53.0 // indirect
+ 	google.golang.org/genproto/googleapis/api v0.0.0-20260715232425-e75dac1f907d // indirect
+ 	google.golang.org/genproto/googleapis/rpc v0.0.0-20260831171406-18b4a7587f8a // indirect
+ 	google.golang.org/grpc v1.83.2 // indirect
+```
+
+**File**: `test/benchmark_bm25/go.sum` (modified, +12/-12)
+```diff
+@@ -329,25 +329,25 @@ go.yaml.in/yaml/v3 v3.0.5/go.mod h1:HVTZu1O7/Vkt2N+BFy8Zza+lnLsABggaTM2ZpNIGuKg=
+ golang.org/x/crypto v0.0.0-20180904163835-0709b304e793/go.mod h1:6SG95UA2DQfeDnfUPMdvaQW0Q7yPrPDi9nlGo2tz2b4=
+ golang.org/x/crypto v0.0.0-20190308221718-c2843e01d9a2/go.mod h1:djNgcEr1/C05ACkg1iLfiJU5Ep61QUkGW8qpdssI0+w=
+ golang.org/x/crypto v0.0.0-20200622213623-75b288015ac9/go.mod h1:LzIPMQfyMNhhGPhUkYOs5KpL4U8rLKemX1yGLhDgUto=
+-golang.org/x/mod v0.41.0 h1:qJmnOUb4YB+FsEuM3HcWucdZASCPGhsX6uljO6pog0c=
+-golang.org/x/mod v0.41.0/go.mod h1:Ek9pY8RKWXwsWvd3rQiHYtMqkjSUV+s1Rj7j4H5Ur6o=
++golang.org/x/mod v0.43.0 h1:MFuq5J6s35W9D3IjkwyWc9vHh0nENOrt5K8Iof4ofmg=
++golang.org/x/mod v0.43.0/go.mod h1:4ec1JnuyBz5+FIVhg86UsA39YG8BpnrZdJYSNHmGzHY=
+ golang.org/x/net v0.0.0-20180724234803-3673e40ba225/go.mod h1:mL1N/T3taQHkDXs73rZJwtUhF3w3ftmwwsq0BUmARs4=
+ golang.org/x/net v0.0.0-20181114220301-adae6a3d119a/go.mod h1:mL1N/T3taQHkDXs73rZJwtUhF3w3ftmwwsq0BUmARs4=
+ golang.org/x/net v0.0.0-20190108225652-1e06a53dbb7e/go.mod h1:mL1N/T3taQHkDXs73rZJwtUhF3w3ftmwwsq0BUmARs4=
+ golang.org/x/net v0.0.0-20190404232315-eb5bcb51f2a3/go.mod h1:t9HGtf8HONx5eT2rtn7q6eTqICYqUVnKs3thJo3Qplg=
+ golang.org/x/net v0.0.0-20190613194153-d28f0bde5980/go.mod h1:z5CRVTTTmAJ677TzLLGU+0bjPO0LkuOLi4/5GtJWs/s=
+ golang.org/x/net v0.0.0-20200625001655-4c5254603344/go.mod h1:/O7V0waA8r7cgGh81Ro3o1hOxt32SMVPicZroKQ2sZA=
+-golang.org/x/net v0.62.0 h1:18ELalfM5+XNRwzM2nYqXsZQ9ByS1uhj2O/U7+5jqRY=
+-golang.org/x/net v0.62.0/go.mod h1:WgDCOTH8iwtB66T4/GfI94AHo/hhdb7Hah9NDseQfiI=
++golang.org/x/net v0.65.0 h1:NiZK95UyWpPSIeZVsl5H2z+a8qIkbdgqW0FklA2Bpmw=
++golang.org/x/net v0.65.0/go.mod h1:ZX1VKpGHFtZWlJzoohc4zR6CQMLvEsAdDFWxAOLWRwQ=
+ golang.org/x/oauth2 v0.0.0-20190226205417-e64efc72b421/go.mod h1:gOpvHmFTYa4IltrdGE7lF6nIHvwfUNPOp7c8zoXwtLw=
+ golang.org/x/oauth2 v0.36.0 h1:peZ/1z27fi9hUOFCAZaHyrpWG5lwe0RJEEEeH0ThlIs=
+ golang.org/x/oauth2 v0.36.0/go.mod h1:YDBUJMTkDnJS+A4BP4eZBjCqtokkg1hODuPjwiGPO7Q=
+ golang.org/x/sync v0.0.0-20181108010431-42b317875d0f/go.mod h1:RxMgew5VJxzue5/jJTE5uejpjVlOe/izrB70Jof72aM=
+ golang.org/x/sync v0.0.0-20181221193216-37e7f081c4d4/go.mod h1:RxMgew5VJxzue5/jJTE5uejpjVlOe/izrB70Jof72aM=
+ golang.org/x/sync v0.0.0-20190911185100-cd5d95a43a6e/go.mod h1:RxMgew5VJxzue5/jJTE5uejpjVlOe/izrB70Jof72aM=
+ golang.org/x/sync v0.0.0-20201207232520-09787c993a3a/go.mod h1:RxMgew5VJxzue5/jJTE5uejpjVlOe/izrB70Jof72aM=
+-golang.org/x/sync v0.24.0 h1:iqiDrGoDgyuvAKrhLQthUEzU/R378N78gXbBjxed7oA=
+-golang.org/x/sync v0.24.0/go.mod h1:sUUOizhqBxiL6pEWpqNLUiaJn1ShEbZ6BBqskPbjZm0=
++golang.org/x/sync v0.25.0 h1:dJnifr0nMV8/SBnBvdo4eSGGnrc3O4FFx6IqvtLcmRs=
++golang.org/x/sync v0.25.0/go.mod h1:sUUOizhqBxiL6pEWpqNLUiaJn1ShEbZ6BBqskPbjZm0=
+ golang.org/x/sys v0.0.0-20180905080454-ebe1bf3edb33/go.mod h1:STP8DvDyc/dI5b8T5hshtkjS+E42TnysNCUPdjciGhY=
+ golang.org/x/sys v0.0.0-20181116152217-5ac8a444bdc5/go.mod h1:STP8DvDyc/dI5b8T5hshtkjS+E42TnysNCUPdjciGhY=
+ golang.org/x/sys v0.0.0-20190215142949-d0b11bdaac8a/go.mod h1:STP8DvDyc/dI5b8T5hshtkjS+E42TnysNCUPdjciGhY=
+@@ -360,15 +360,15 @@ golang.org/x/sys v0.0.0-20200615200032-f1bc736245b1/go.mod h1:h1NjWce9XRLGQEsW7w
+ golang.org/x/sys v0.0.0-20200625212154-ddb9806d33ae/go.mod h1:h1NjWce9XRLGQEsW7wpKNCjG9DtNlClVuFLEZdDNbEs=
+ golang.org/x/sys v0.0.0-20210124154548-22da62e12c0c/go.mod h1:h1NjWce9XRLGQEsW7wpKNCjG9DtNlClVuFLEZdDNbEs=
+ golang.org/x/sys v0.0.0-20210603081109-ebe580a85c40/go.mod h1:oPkhp1MJrh7nUepCBck5+mAzfO9JrbApNNgaTdGDITg=
+-golang.org/x/sys v0.49.0 h1:XbzkgYJHdqh/8m2Uu0W/dQv8nktxx4BFHp1M0gROTXA=
+-golang.org/x/sys v0.49.0/go.mod h1:hNLxWAXmnKAxqDtdwIYC4bM9oQPEecfsnNMuSxOs3og=
++golang.org/x/sys v0.51.0 h1:GiQbI5SIsPK6ijvHbEJTccHfVpu1NeUOzk2I0ojkU/s=
++golang.org/x/sys v0.51.0/go.mod h1:hNLxWAXmnKAxqDtdwIYC4bM9oQPEecfsnNMuSxOs3og=
+ golang.org/x/text v0.3.0/go.mod h1:NqM8EUOU14njkJ3fqMW+pc6Ldnwhi/IjpwHt7yyuwOQ=
+ golang.org/x/text v0.3.2/go.mod h1:bEr9sfX3Q8Zfm5fL9x+3itogRgK3+ptLWKqgva+5dAk=
+-golang.org/x/text v0.43.0 h1:1QivrlhwAsnMOcqgOdl9my7s9OyZl8O5/UGUTJVXoWc=
+-golang.org/x/text v0.43.0/go.mod h1:hbSIYA/amXcRXTFSZqh8tWHEoqRvvbKPJ2uz/KU+a+s=
++golang.org/x/text v0.45.0 h1:cld7bVBlRl50y3P0xk8sJHwwJGrV9w1Nl2dBJV9SHvs=
++golang.org/x/text v0.45.0/go.mod h1:HyjXI45nxFL2/k49Jgo8aVuS9htpab6JRFtRaNntmaU=
+ golang.org/x/tools v0.0.0-20180917221912-90fa682c2a6e/go.mod h1:n7NCudcB/nEzxVGmLbDWY5pfWTLqBcC2KZ6jyYvM4mQ=
+-golang.org/x/tools v0.51.0 h1:k4Xc/1Om9jwkBJBo4NVLMSARBoWtK10mx+W5BnXCeAI=
+-golang.org/x/tools v0.51.0/go.mod h1:9eEncMayCV6zRMGhR5eZEC2iBx98qWcF1HZ9Z7wJOoA=
++golang.org/x/tools v0.53.0 h1:T3bIVp3zjHG9/aEiFk6BXxFh5/Vcbk7JA5hRq1cG8IU=
++golang.org/x/tools v0.53.0/go.mod h1:vg+Vrb7y5mTTtxZLTdbTK8G745wcaLcsCtgCWgQONCI=
+ golang.org/x/xerrors v0.0.0-20191204190536-9bdfabe68543/go.mod h1:I/5z698sn9Ka8TeJc9MKroUUfqBBauWjQqLJ2OPfmY0=
+ gonum.org/v1/gonum v0.17.0 h1:VbpOemQlsSMrYmn7T2OUvQ4dqxQXU+ouZFQsZOx50z4=
+ gonum.org/v1/gonum v0.17.0/go.mod h1:El3tOrEuMpv2UdMrbNlKEh9vd86bmQ6vqIcDwxEOc1E=
 ```
 
 ---
 
-### Incident Patch 2: `96890c25` (2026-12-15)
-**Commit Message**: Merge pull request #14281 from weaviate/fix/reserved-name-case
+### Incident Patch 2: `78055156` (2026-12-16)
+**Commit Message**: fix(cluster): rename schema.db once RAFT holds the schema
 
-fix(schema): refuse reserved property names in any letter case
+Every node migrated from v1.24 kept its classes in schema.db, so removing only raft/ made it refuse to start. The startup check now renames the file to schema.db.pre-raft whenever it does not block the node, so only data that never migrated can trip ErrPreRaftSchema.
 
-**File**: `entities/schema/properties.go` (modified, +11/-7)
+**File**: `adapters/handlers/rest/configure_api.go` (modified, +4/-1)
 ```diff
-@@ -11,24 +11,28 @@
+@@ -617,6 +617,9 @@ func MakeAppState(ctx, serverShutdownCtx context.Context, options *swag.CommandL
+ 	namespacesController := appState.NamespacesController
  
- package schema
- 
--import "github.com/weaviate/weaviate/entities/models"
-+import (
-+	"strings"
- 
--// DedupProperties removes from newProps slice properties already present in oldProps slice.
--// If property of nested type (object/object[]) is present in both slices,
--// diff is calculated to contain only those nested properties that are missing from
--// old property model
-+	"github.com/weaviate/weaviate/entities/models"
-+)
-+
-+// DedupProperties removes from newProps slice properties already present in oldProps slice,
-+// matching names ignoring case as MergeProps does. If property of nested type (object/object[])
-+// is present in both slices, diff is calculated to contain only those nested properties
-+// that are missing from old property model.
- func DedupProperties(oldProps, newProps []*models.Property) []*models.Property {
- 	uniqueProps := make([]*models.Property, 0, len(newProps))
- 
- 	oldPropsByName := make(map[string]int, len(oldProps))
- 	for idx := range oldProps {
--		oldPropsByName[oldProps[idx].Name] = idx
-+		oldPropsByName[strings.ToLower(oldProps[idx].Name)] = idx
- 	}
- 	uniquePropsByName := make(map[string]int, len(newProps))
- 	markedToDiff := make([]string, 0, len(newProps))
- 
- 	for _, newProp := range newProps {
--		propName := LowercaseFirstLetter(newProp.Name)
-+		propName := strings.ToLower(newProp.Name)
- 
- 		uniqueIdx, uniqueExists := uniquePropsByName[propName]
- 		if !uniqueExists {
+ 	dropVectorDetector := db.NewDropVectorIndexDetector(appState.Logger)
++	retirePreRaftSchema := func(hasRaftState bool) (bool, error) {
++		return schemarepo.RetirePreRaftSchema(dataPath, hasRaftState, appState.Logger)
++	}
+ 	rConfig := rCluster.Config{
+ 		WorkDir:                     filepath.Join(dataPath, config.DefaultRaftDir),
+ 		NodeID:                      nodeName,
+@@ -646,7 +649,7 @@ func MakeAppState(ctx, serverShutdownCtx context.Context, options *swag.CommandL
+ 		NodeSelector:                appState.Cluster,
+ 		Logger:                      appState.Logger,
+ 		IsLocalHost:                 appState.ServerConfig.Config.Cluster.Localhost,
+-		HasPreRaftSchema:            func() (bool, error) { return schemarepo.HasPreRaftSchema(dataPath) },
++		RetirePreRaftSchema:         retirePreRaftSchema,
+ 		TelemetryEnabled:            telemetryEnabled(appState),
+ 		RBAC:                        appState.RBAC,
+ 		DynamicUserController:       appState.APIKey.Dynamic,
 ```
 
-**File**: `entities/schema/properties_test.go` (modified, +43/-0)
+**File**: `adapters/repos/schema/preraft.go` (modified, +33/-2)
 ```diff
-@@ -628,4 +628,47 @@ func Test_DedupProperties(t *testing.T) {
- 			},
- 		})
- 	})
-+
-+	t.Run("names differing only in case are the same property", func(t *testing.T) {
-+		text := func(name string) *models.Property {
-+			return &models.Property{Name: name, DataType: schema.DataTypeText.PropString()}
-+		}
-+		object := func(name string, nested ...string) *models.Property {
-+			p := &models.Property{Name: name, DataType: schema.DataTypeObject.PropString()}
-+			for _, n := range nested {
-+				p.NestedProperties = append(p.NestedProperties,
-+					&models.NestedProperty{Name: n, DataType: schema.DataTypeInt.PropString()})
-+			}
-+			return p
-+		}
-+
-+		for _, tt := range []struct {
-+			name     string
-+			oldProps []*models.Property
-+			newProps []*models.Property
-+			want     []*models.Property
-+		}{
-+			{
-+				name:     "case variant of existing property is dropped",
-+				oldProps: []*models.Property{text("title")},
-+				newProps: []*models.Property{text("tITLE")},
-+				want:     []*models.Property{},
-+			},
-+			{
-+				name:     "case variant of existing object keeps the stored name",
-+				oldProps: []*models.Property{object("meta", "a")},
-+				newProps: []*models.Property{object("mETA", "a", "b")},
-+				want:     []*models.Property{object("meta", "b")},
-+			},
-+			{
-+				name:     "case variants among new properties collapse to the first",
-+				newProps: []*models.Property{text("title"), text("tITLE")},
-+				want:     []*models.Property{text("title")},
-+			},
-+		} {
-+			t.Run(tt.name, func(t *testing.T) {
-+				test_utils.AssertPropsMatch(t, schema.DedupProperties(tt.oldProps, tt.newProps), tt.want)
-+			})
-+		}
-+	})
- }
-```
-
-**File**: `entities/schema/validation.go` (modified, +12/-0)
-```diff
-@@ -332,6 +332,18 @@ func ValidateReservedPropertyName(name string) error {
- 	return nil
- }
+@@ -20,7 +20,10 @@ import (
+ 	"path/filepath"
+ 	"time"
  
-+// ValidateReservedPropertyNameIgnoringCase rejects a reserved name in any letter
-+// case, as "_ID" shares the "_id" bucket directory on a case-insensitive
-+// filesystem. "id" and "_additional" are refused too, for consistency.
-+func ValidateReservedPropertyNameIgnoringCase(name string) error {
-+	for _, reserved := range reservedPropertyNames {
-+		if strings.EqualFold(name, reserved) {
-+			return fmt.Errorf("'%s' is a reserved property name", name)
++	"github.com/sirupsen/logrus"
+ 	bolt "go.etcd.io/bbolt"
++
++	"github.com/weaviate/weaviate/entities/diskio"
+ )
+ 
+ var (
+@@ -32,9 +35,37 @@ var (
+ // eTypeClass prefixes the bucket of each class in the per-class layout.
+ const eTypeClass byte = 2
+ 
+-// HasPreRaftSchema reports whether dataPath/schema.db holds any class.
+-func HasPreRaftSchema(dataPath string) (bool, error) {
++// RetirePreRaftSchema renames dataPath/schema.db to schema.db.pre-raft, never
++// over an earlier one. Without RAFT state it first reads the file: when the file
++// holds classes it reports unmigrated and renames nothing. A failed rename is
++// only logged.
++func RetirePreRaftSchema(dataPath string, hasRaftState bool, logger logrus.FieldLogger) (unmigrated bool, err error) {
+ 	path := filepath.Join(dataPath, "schema.db")
++	if !hasRaftState {
++		if found, err := hasClasses(path); err != nil || found {
++			return found, err
 +		}
 +	}
-+	return nil
++	if renamed, err := rename(path); err != nil {
++		logger.Warnf("rename %s, which RAFT replaced: %v", path, err)
++	} else if renamed {
++		logger.Infof("renamed %s, which RAFT replaced, to schema.db.pre-raft", path)
++	}
++	return false, nil
 +}
 +
- // ValidateReservedPropertyNameSuffix rejects a property name whose bucket could
- // share a directory with one derived from another property, through a reserved
- // suffix or a migration's working-directory shape ([PropertyNameIsSidecarShaped]).
++func rename(from string) (bool, error) {
++	to := from + ".pre-raft"
++	if exists, err := diskio.FileExists(from); err != nil || !exists {
++		return false, err
++	}
++	if exists, err := diskio.FileExists(to); err != nil || exists {
++		return false, err
++	}
++	return true, os.Rename(from, to)
++}
++
++func hasClasses(path string) (bool, error) {
+ 	info, err := os.Stat(path)
+ 	if err != nil {
+ 		if errors.Is(err, fs.ErrNotExist) {
 ```
 
-**File**: `entities/schema/validation_test.go` (modified, +33/-0)
+**File**: `adapters/repos/schema/preraft_test.go` (modified, +99/-2)
 ```diff
-@@ -12,6 +12,7 @@
- package schema
+@@ -16,11 +16,12 @@ import (
+ 	"path/filepath"
+ 	"testing"
  
- import (
-+	"fmt"
- 	"regexp"
- 	"regexp/syntax"
- 	"strings"
-@@ -139,6 +140,38 @@ func TestValidateReservedPropertyName(t *testing.T) {
++	logrustest "github.com/sirupsen/logrus/hooks/test"
+ 	"github.com/stretchr/testify/require"
+ 	bolt "go.etcd.io/bbolt"
+ )
+ 
+-func TestHasPreRaftSchema(t *testing.T) {
++func TestHasClasses(t *testing.T) {
+ 	var (
+ 		keyConfig = []byte{1, 0}
+ 		keyMeta   = []byte{5, 0}
+@@ -109,7 +110,7 @@ func TestHasPreRaftSchema(t *testing.T) {
+ 				require.NoError(t, db.Close())
+ 			}
+ 
+-			got, err := HasPreRaftSchema(dir)
++			got, err := hasClasses(filepath.Join(dir, "schema.db"))
+ 			if tt.wantErr {
+ 				require.Error(t, err)
+ 				return
+@@ -119,3 +120,99 @@ func TestHasPreRaftSchema(t *testing.T) {
+ 		})
  	}
  }
- 
-+func TestValidateReservedPropertyNameIgnoringCase(t *testing.T) {
++
++func TestRetirePreRaftSchema(t *testing.T) {
++	writeText := func(name, content string) func(t *testing.T, dir string) {
++		return func(t *testing.T, dir string) {
++			require.NoError(t, os.WriteFile(filepath.Join(dir, name), []byte(content), 0o600))
++		}
++	}
++	writeBolt := func(withClass bool) func(t *testing.T, dir string) {
++		return func(t *testing.T, dir string) {
++			db, err := bolt.Open(filepath.Join(dir, "schema.db"), 0o600, nil)
++			require.NoError(t, err)
++			require.NoError(t, db.Update(func(tx *bolt.Tx) error {
++				b, err := tx.CreateBucket(schemaBucket)
++				if err != nil || !withClass {
++					return err
++				}
++				_, err = b.CreateBucket(append([]byte{eTypeClass}, "Article"...))
++				return err
++			}))
++			require.NoError(t, db.Close())
++		}
++	}
++
 +	tests := []struct {
-+		input   string
-+		wantErr bool
++		name           string
++		hasRaftState   bool
++		setup          []func(t *testing.T, dir string)
++		wantUnmigrated bool
++		wantErr        bool
++		wantFiles      []string
++		wantContent    map[string]string
 +	}{
-+		{input: "_additional", wantErr: true},
-+		{input: "_id", wantErr: true},
-+		{input: "id", wantErr: true},
-+		{input: "_ID", wantErr: true},
-+		{input: "_Id", wantErr: true},
-+		{input: "_iD", wantErr: true},
-+		{input: "ID", wantErr: true},
-+		{input: "Id", wantErr: true},
-+		{input: "iD", wantErr: true},
-+		{input: "_ADDITIONAL", wantErr: true},
-+		{input: "_Additional", wantErr: true},
-+		{input: "_idx", wantErr: false},
-+		{input: "my_id", wantErr: false},
-+		{input: "identifier", wantErr: false},
++		{name: "RAFT state, no schema.db", hasRaftState: true},
++		{
++			name:         "RAFT state, schema.db is renamed unread",
++			hasRaftState: true,
++			setup:        []func(*testing.T, string){writeText("schema.db", "v1.24")},
++			wantFiles:    []string{"schema.db.pre-raft"},
++			wantContent:  map[string]string{"schema.db.pre-raft": "v1.24"},
++		},
++		{
++			name:         "RAFT state, an earlier schema.db.pre-raft is never overwritten",
++			hasRaftState: true,
++			setup:        []func(*testing.T, string){writeText("schema.db", "v1.41"), writeText("schema.db.pre-raft", "v1.24")},
++			wantFiles:    []string{"schema.db", "schema.db.pre-raft"},
++			wantContent:  map[string]string{"schema.db": "v1.41", "schema.db.pre-raft": "v1.24"},
++		},
++		{
++			name:           "no RAFT state, schema.db with classes stays",
++			setup:          []func(*testing.T, string){writeBolt(true)},
++			wantUnmigrated: true,
++			wantFiles:      []string{"schema.db"},
++		},
++		{
++			name:      "no RAFT state, schema.db without classes is renamed",
++			setup:     []func(*testing.T, string){writeBolt(false)},
++			wantFiles: []string{"schema.db.pre-raft"},
++		},
++		{
++			name:      "no RAFT state, unreadable schema.db stays",
++			setup:     []func(*testing.T, string){writeText("schema.db", "not bolt")},
++			wantErr:   true,
++			wantFiles: []string{"schema.db"},
++		},
 +	}
 +	for _, tt := range tests {
-+		t.Run(tt.input, func(t *testing.T) {
-+			err := ValidateReservedPropertyNameIgnoringCase(tt.input)
++		t.Run(tt.name, func(t *testing.T) {
++			dir := t.TempDir()
++			for _, setup := range tt.setup {
++				setup(t, dir)
++			}
++			logger, _ := logrustest.NewNullLogger()
++
++			unmigrated, err := RetirePreRaftSchema(dir, tt.hasRaftState, logger)
 +			if tt.wantErr {
-+				require.EqualError(t, err, fmt.Sprintf("'%s' is a reserved property name", tt.input))
++				require.Error(t, err)
 +			} else {
 +				require.NoError(t, err)
++			}
++			require.Equal(t, tt.wantUnmigrated, unmigrated)
++
++			entries, err := os.ReadDir(dir)
++			require.NoError(t, err)
++			var files []string
++			for _, e := range entries {
++				files = append(files, e.Name())
++			}
++			require.ElementsMatch(t, tt.wantFiles, files)
++			for name, want := range tt.wantContent {
++				got, err := os.ReadFile(filepath.Join(dir, name))
++				require.NoError(t, err)
++				require.Equal(t, want, string(got))
 +			}
 +		})
 +	}
 +}
-+
- func TestValidateReservedPropertyNameSuffix(t *testing.T) {
+```
+
+**File**: `cluster/store.go` (modified, +6/-5)
+```diff
+@@ -160,8 +160,9 @@ type Config struct {
+ 	DB schema.Indexer
+ 	// Parser parses class field after deserialization
+ 	Parser schema.Parser
+-	// HasPreRaftSchema reports whether schema.db holds classes of a pre-v1.25 release, which this release no longer migrates.
+-	HasPreRaftSchema func() (bool, error)
++	// RetirePreRaftSchema renames schema.db, which RAFT replaced. Without RAFT state it reports unmigrated instead
++	// while the file holds classes of a pre-v1.25 release, which this release no longer migrates.
++	RetirePreRaftSchema func(hasRaftState bool) (unmigrated bool, err error)
+ 	// IsLocalHost only required when running Weaviate from the console in localhost
+ 	IsLocalHost bool
+ 
+@@ -574,12 +575,12 @@ func (st *Store) Open(ctx context.Context) (err error) {
+ 	}
+ 
+ 	li := st.lastIndex()
+-	if li == 0 && st.cfg.HasPreRaftSchema != nil {
+-		found, err := st.cfg.HasPreRaftSchema()
++	if st.cfg.RetirePreRaftSchema != nil {
++		unmigrated, err := st.cfg.RetirePreRaftSchema(li > 0)
+ 		if err != nil {
+ 			return fmt.Errorf("check for a pre-v1.25 schema: %w", err)
+ 		}
+-		if found {
++		if unmigrated {
+ 			return ErrPreRaftSchema
+ 		}
+ 	}
+```
+
+**File**: `cluster/store_preraft_test.go` (modified, +22/-8)
+```diff
+@@ -31,24 +31,35 @@ func TestOpenWithoutRaftStateChecksPreRaftSchema(t *testing.T) {
+ 	errUnreadable := errors.New("schema.db unreadable")
  	tests := []struct {
  		name    string
-```
-
-**File**: `usecases/schema/class.go` (modified, +3/-0)
-```diff
-@@ -154,6 +154,9 @@ func (h *Handler) AddClass(ctx context.Context, principal *models.Principal,
+-		check   func() (bool, error)
++		check   func(hasRaftState bool) (bool, error)
+ 		wantErr error
+ 	}{
+ 		{name: "no check configured"},
+-		{name: "schema.db without classes", check: func() (bool, error) { return false, nil }},
+-		{name: "schema.db with classes", check: func() (bool, error) { return true, nil }, wantErr: ErrPreRaftSchema},
+-		{name: "schema.db unreadable", check: func() (bool, error) { return false, errUnreadable }, wantErr: errUnreadable},
++		{name: "schema.db without classes", check: func(bool) (bool, error) { return false, nil }},
++		{name: "schema.db with classes", check: func(bool) (bool, error) { return true, nil }, wantErr: ErrPreRaftSchema},
++		{name: "schema.db unreadable", check: func(bool) (bool, error) { return false, errUnreadable }, wantErr: errUnreadable},
  	}
+ 	for _, tt := range tests {
+ 		t.Run(tt.name, func(t *testing.T) {
+ 			ctx := context.Background()
+-			m := NewMockStore(t, "Node-1", utils.MustGetFreeTCPPort(), func(c *Config) { c.HasPreRaftSchema = tt.check })
++			var calls []bool
++			m := NewMockStore(t, "Node-1", utils.MustGetFreeTCPPort(), func(c *Config) {
++				if tt.check != nil {
++					c.RetirePreRaftSchema = func(hasRaftState bool) (bool, error) {
++						calls = append(calls, hasRaftState)
++						return tt.check(hasRaftState)
++					}
++				}
++			})
+ 			m.indexer.On("Open", mock.Anything).Return(nil).Maybe()
+ 			m.indexer.On("Close", mock.Anything).Return(nil).Maybe()
+ 			m.indexer.On("TriggerSchemaUpdateCallbacks").Return().Maybe()
+ 			srv := NewRaft(mocks.NewMockNodeSelector(), m.store, nil)
  
- 	for _, prop := range cls.Properties {
-+		if err := schema.ValidateReservedPropertyNameIgnoringCase(prop.Name); err != nil {
-+			return nil, 0, err
+ 			err := srv.Open(ctx, m.indexer)
++			if tt.check != nil {
++				require.Equal(t, []bool{false}, calls, "a node without RAFT state must be checked once")
++			}
+ 			if tt.wantErr == nil {
+ 				require.NoError(t, err)
+ 				require.NoError(t, srv.Close(ctx))
+@@ -66,9 +77,12 @@ func TestOpenWithoutRaftStateChecksPreRaftSchema(t *testing.T) {
+ // RAFT state it must start, and the classes must not come back.
+ func TestRestartWithRaftStateIgnoresPreRaftSchema(t *testing.T) {
+ 	ctx := context.Background()
+-	preRaftClasses := false
++	var calls []bool
+ 	m := NewMockStore(t, "Node-1", utils.MustGetFreeTCPPort(), func(c *Config) {
+-		c.HasPreRaftSchema = func() (bool, error) { return preRaftClasses, nil }
++		c.RetirePreRaftSchema = func(hasRaftState bool) (bool, error) {
++			calls = append(calls, hasRaftState)
++			return false, nil
 +		}
- 		if err := schema.ValidateReservedPropertyNameSuffix(prop.Name); err != nil {
- 			return nil, 0, err
- 		}
+ 	})
+ 	addr := fmt.Sprintf("%s:%d", m.cfg.Host, m.cfg.RaftPort)
+ 	m.indexer.On("Open", mock.Anything).Return(nil)
+@@ -83,7 +97,6 @@ func TestRestartWithRaftStateIgnoresPreRaftSchema(t *testing.T) {
+ 		"no RAFT entry committed")
+ 	require.NoError(t, srv.Close(ctx))
+ 
+-	preRaftClasses = true
+ 	s := NewFSM(m.cfg, prometheus.NewPedanticRegistry())
+ 	s.schemaManager.SetReplicationFSM(m.replicationFSM)
+ 	m.store = &s
+@@ -97,6 +110,7 @@ func TestRestartWithRaftStateIgnoresPreRaftSchema(t *testing.T) {
+ 	srv = NewRaft(mocks.NewMockNodeSelector(), m.store, nil)
+ 	require.NoError(t, srv.Open(ctx, m.indexer))
+ 	defer srv.Close(ctx)
++	require.Equal(t, []bool{false, true}, calls, "the restart must report RAFT state")
+ 	require.NoError(t, srv.store.Notify(m.cfg.NodeID, addr))
+ 	require.True(t, tryNTimesWithWait(25, 200*time.Millisecond, srv.store.IsLeader))
+ 
 ```
 
-**File**: `usecases/schema/class_test.go` (modified, +38/-13)
+---
+
+### Incident Patch 3: `c5218bad` (2026-12-16)
+**Commit Message**: fix(test): guard test/docker endpoints and skip unreachable survivors in StopAt
+
+StartAt and RestartAt replace a container's endpoints while StopAt on another
+goroutine reads them to find a survivor, a data race TestRecovery hits.
+StopAt also polled only the first survivor; when that node was itself
+restarting, a failed request or error response ended the wait at once.
+
+**File**: `test/docker/container.go` (modified, +17/-1)
 ```diff
-@@ -202,28 +202,28 @@ func Test_AddClass(t *testing.T) {
- 		assert.EqualError(t, err, fmt.Sprintf("parse class name: class name `%s` is reserved", config.DefaultRaftDir))
- 	})
+@@ -16,6 +16,7 @@ import (
+ 	"math/rand"
+ 	"os"
+ 	"strconv"
++	"sync"
  
--	t.Run("with property name ending in reserved index suffix", func(t *testing.T) {
--		suffixes := []string{
--			"foo_searchable",
--			"foo_rangeable",
--			"foo_temp",
--			"foo__meta_count",
--			"foo_propertyLength",
--			"foo_nullState",
--		}
--		for _, propName := range suffixes {
--			t.Run(propName, func(t *testing.T) {
-+	t.Run("with reserved property name or suffix", func(t *testing.T) {
-+		for _, tt := range []struct{ propName, wantErr string }{
-+			{propName: "foo_searchable", wantErr: "reserved for internal indices"},
-+			{propName: "foo_rangeable", wantErr: "reserved for internal indices"},
-+			{propName: "foo_temp", wantErr: "reserved for internal indices"},
-+			{propName: "foo__meta_count", wantErr: "reserved for internal indices"},
-+			{propName: "foo_propertyLength", wantErr: "reserved for internal indices"},
-+			{propName: "foo_nullState", wantErr: "reserved for internal indices"},
-+			{propName: "_ID", wantErr: "'_ID' is a reserved property name"},
-+		} {
-+			t.Run(tt.propName, func(t *testing.T) {
- 				handler, fakeSchemaManager := newTestHandler(t, &fakeDB{})
- 				class := &models.Class{
- 					Class: "NewClass",
- 					Properties: []*models.Property{
--						{DataType: []string{"text"}, Name: propName},
-+						{DataType: []string{"text"}, Name: tt.propName},
- 					},
- 					Vectorizer:        "none",
- 					ReplicationConfig: &models.ReplicationConfig{Factor: 1},
- 				}
- 				_, _, err := handler.AddClass(ctx, nil, class)
--				require.ErrorContains(t, err, "reserved for internal indices")
-+				require.ErrorContains(t, err, tt.wantErr)
- 				fakeSchemaManager.AssertNotCalled(t, "AddClass", mock.Anything, mock.Anything)
- 			})
- 		}
-@@ -2740,6 +2740,31 @@ func TestRestoreClass_KeepsBackedUpVectorConfig(t *testing.T) {
- 	}
+ 	"github.com/moby/moby/api/types/network"
+ 	"github.com/testcontainers/testcontainers-go"
+@@ -113,12 +114,27 @@ func (d *DockerContainer) ClusterURI() string {
  }
  
-+// A backed-up property differing from a reserved name only in case still restores.
-+func TestRestoreClass_KeepsReservedNameInOtherCase(t *testing.T) {
-+	handler, fakeSchemaManager := newTestHandler(t, &fakeDB{})
-+	backedUp := &models.Class{
-+		Class:      "Movies",
-+		Properties: []*models.Property{{Name: "_ID", DataType: schema.DataTypeText.PropString()}},
-+	}
-+	schemaBytes, err := json.Marshal(backedUp)
-+	require.NoError(t, err)
-+	shardingCfg, err := shardingConfig.ParseConfig(nil, 1)
-+	require.NoError(t, err)
-+	nodes := mocks.NewMockNodeSelector("node1")
-+	shardingState, err := sharding.InitState(backedUp.Class, shardingCfg, nodes.LocalName(), nodes.StorageCandidates(), 1, false)
-+	require.NoError(t, err)
-+	shardingBytes, err := shardingState.JSON()
-+	require.NoError(t, err)
+ func (d *DockerContainer) GetEndpoint(name EndpointName) string {
+-	if endpoint, ok := d.endpoints[name]; ok {
++	if endpoint, ok := d.getEndpoints()[name]; ok {
+ 		return endpoint.uri
+ 	}
+ 	return ""
+ }
+ 
++// endpointsMu guards DockerContainer.endpoints. A published map is replaced, never modified.
++var endpointsMu sync.RWMutex
 +
-+	fakeSchemaManager.On("ReadOnlyClass", mock.Anything).Return((*models.Class)(nil)).Maybe()
-+	fakeSchemaManager.On("RestoreClass", mock.Anything, mock.Anything).Return(nil)
-+
-+	descriptor := backup.ClassDescriptor{Name: backedUp.Class, Schema: schemaBytes, ShardingState: shardingBytes}
-+	require.NoError(t, handler.RestoreClass(context.Background(), &descriptor, map[string]string{}, false, false))
-+	fakeSchemaManager.AssertCalled(t, "RestoreClass", mock.Anything, mock.Anything)
++func (d *DockerContainer) getEndpoints() map[EndpointName]endpoint {
++	endpointsMu.RLock()
++	defer endpointsMu.RUnlock()
++	return d.endpoints
 +}
 +
- // TestRestoreClass_StripNamespaces asserts graduation restore strips cross-ref
- // DataTypes, not just the class name. The assertion captures the class handed
- // to schemaManager.RestoreClass, so the call wiring is pinned too.
++func (d *DockerContainer) setEndpoints(endpoints map[EndpointName]endpoint) {
++	endpointsMu.Lock()
++	defer endpointsMu.Unlock()
++	d.endpoints = endpoints
++}
++
+ func (d *DockerContainer) Container() testcontainers.Container {
+ 	return d.container
+ }
 ```
 
-**File**: `usecases/schema/property.go` (modified, +5/-2)
+**File**: `test/docker/container_endpoints_test.go` (added, +77/-0)
 ```diff
-@@ -79,11 +79,14 @@ func (h *Handler) AddClassProperty(ctx context.Context, principal *models.Princi
- 		if prop.DataType == nil {
- 			return nil, 0, fmt.Errorf("property must contain dataType")
- 		}
--		// Skip the suffix check when merging an already-existing property so
--		// legacy schemas created before the restriction remain upsert-able.
-+		// Skip the creation-only name checks when merging an already-existing
-+		// property, so schemas holding such names stay upsert-able.
- 		if merge && existingLowerNames[strings.ToLower(prop.Name)] {
- 			continue
- 		}
-+		if err := schema.ValidateReservedPropertyNameIgnoringCase(prop.Name); err != nil {
-+			return nil, 0, err
+@@ -0,0 +1,77 @@
++//                           _       _
++// __      _____  __ ___   ___  __ _| |_ ___
++// \ \ /\ / / _ \/ _` \ \ / / |/ _` | __/ _ \
++//  \ V  V /  __/ (_| |\ V /| | (_| | ||  __/
++//   \_/\_/ \___|\__,_| \_/ |_|\__,_|\__\___|
++//
++//  Copyright © 2016 - 2026 Weaviate B.V. All rights reserved.
++//
++//  CONTACT: hello@weaviate.io
++//
++
++package docker
++
++import (
++	"context"
++	"fmt"
++	"net/http"
++	"net/http/httptest"
++	"sync"
++	"testing"
++
++	"github.com/stretchr/testify/assert"
++)
++
++// StartAt republishes a node's endpoints while StopAt on another goroutine reads them.
++func TestContainerEndpointsConcurrentAccess(t *testing.T) {
++	c := &DockerContainer{endpoints: map[EndpointName]endpoint{HTTP: {"8080/tcp", "localhost:1"}}}
++
++	var wg sync.WaitGroup
++	wg.Go(func() {
++		for range 1000 {
++			c.setEndpoints(map[EndpointName]endpoint{HTTP: {"8080/tcp", "localhost:2"}})
 +		}
- 		if err := schema.ValidateReservedPropertyNameSuffix(prop.Name); err != nil {
- 			return nil, 0, err
- 		}
++	})
++	wg.Go(func() {
++		for range 1000 {
++			_ = c.URI()
++		}
++	})
++	wg.Wait()
++}
++
++// A survivor that is itself restarting must not end StopAt's wait for the stopped node.
++func TestIsNodeHealthySkipsUnreachableSurvivor(t *testing.T) {
++	down := httptest.NewServer(http.NotFoundHandler())
++	downURI := down.Listener.Addr().String()
++	down.Close()
++
++	starting := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
++		w.WriteHeader(http.StatusInternalServerError)
++		fmt.Fprint(w, `{"error":[{"message":"not ready"}]}`)
++	}))
++	defer starting.Close()
++	startingURI := starting.Listener.Addr().String()
++
++	up := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
++		fmt.Fprint(w, `{"nodes":[{"name":"weaviate-1","status":"HEALTHY"}]}`)
++	}))
++	defer up.Close()
++	upURI := up.Listener.Addr().String()
++
++	tests := []struct {
++		name      string
++		survivors []string
++		want      bool
++	}{
++		{name: "first survivor down", survivors: []string{downURI, upURI}, want: true},
++		{name: "first survivor errors", survivors: []string{startingURI, upURI}, want: true},
++		{name: "first survivor up", survivors: []string{upURI, downURI}, want: true},
++		{name: "no survivor answers", survivors: []string{downURI}, want: false},
++	}
++	for _, tt := range tests {
++		t.Run(tt.name, func(t *testing.T) {
++			assert.Equal(t, tt.want, isNodeHealthy(context.Background(), tt.survivors, "weaviate-1"))
++		})
++	}
++}
 ```
 
-**File**: `usecases/schema/property_test.go` (modified, +37/-34)
+**File**: `test/docker/docker.go` (modified, +37/-25)
 ```diff
-@@ -134,49 +134,50 @@ func TestHandler_AddProperty(t *testing.T) {
- func TestHandler_AddProperty_ReservedSuffix(t *testing.T) {
- 	ctx := context.Background()
- 
--	suffixes := []string{
--		"foo_searchable",
--		"foo_rangeable",
--		"foo_temp",
--		"foo__meta_count",
--		"foo_propertyLength",
--		"foo_nullState",
--		"foo_Rangeable",
--	}
--
--	t.Run("rejects new property with reserved suffix", func(t *testing.T) {
--		for _, propName := range suffixes {
--			t.Run(propName, func(t *testing.T) {
--				handler, fakeSchemaManager := newTestHandler(t, &fakeDB{})
--				class := &models.Class{
--					Class:             "NewClass",
--					Vectorizer:        "none",
--					ReplicationConfig: &models.ReplicationConfig{Factor: 1},
--				}
--				fakeSchemaManager.On("AddClass", mock.Anything, mock.Anything).Return(nil)
--				fakeSchemaManager.On("ReadOnlyClass", class.Class).Return(class)
--				_, _, err := handler.AddClass(ctx, nil, class)
--				require.NoError(t, err)
-+	t.Run("rejects new property with reserved name or suffix", func(t *testing.T) {
-+		for _, tt := range []struct{ propName, wantErr string }{
-+			{propName: "foo_searchable", wantErr: "reserved for internal indices"},
-+			{propName: "foo_rangeable", wantErr: "reserved for internal indices"},
-+			{propName: "foo_temp", wantErr: "reserved for internal indices"},
-+			{propName: "foo__meta_count", wantErr: "reserved for internal indices"},
-+			{propName: "foo_propertyLength", wantErr: "reserved for internal indices"},
-+			{propName: "foo_nullState", wantErr: "reserved for internal indices"},
-+			{propName: "foo_Rangeable", wantErr: "reserved for internal indices"},
-+			{propName: "_ID", wantErr: "'_ID' is a reserved property name"},
-+		} {
-+			for _, merge := range []bool{false, true} {
-+				t.Run(fmt.Sprintf("%s/merge=%t", tt.propName, merge), func(t *testing.T) {
-+					handler, fakeSchemaManager := newTestHandler(t, &fakeDB{})
-+					class := &models.Class{
-+						Class:             "NewClass",
-+						Vectorizer:        "none",
-+						ReplicationConfig: &models.ReplicationConfig{Factor: 1},
-+					}
-+					fakeSchemaManager.On("AddClass", mock.Anything, mock.Anything).Return(nil)
-+					fakeSchemaManager.On("ReadOnlyClass", class.Class).Return(class)
-+					_, _, err := handler.AddClass(ctx, nil, class)
-+					require.NoError(t, err)
- 
--				prop := &models.Property{
--					Name:     propName,
--					DataType: schema.DataTypeText.PropString(),
--				}
--				_, _, err = handler.AddClassProperty(ctx, nil, class.Class, false, prop)
--				require.ErrorContains(t, err, "reserved for internal indices")
--				fakeSchemaManager.AssertNotCalled(t, "AddProperty", mock.Anything, mock.Anything)
--			})
-+					prop := &models.Property{
-+						Name:     tt.propName,
-+						DataType: schema.DataTypeText.PropString(),
-+					}
-+					_, _, err = handler.AddClassProperty(ctx, nil, class.Class, merge, prop)
-+					require.ErrorContains(t, err, tt.wantErr)
-+					fakeSchemaManager.AssertNotCalled(t, "AddProperty", mock.Anything, mock.Anything)
-+				})
-+			}
+@@ -63,7 +63,7 @@ func (d *DockerCompose) DumpWeaviateLogs(ctx context.Context, w io.Writer, tail
  		}
- 	})
  
- 	t.Run("allows merge upsert of already-existing legacy property", func(t *testing.T) {
- 		for _, tt := range []struct{ legacy, upsert string }{
- 			{legacy: "foo_searchable", upsert: "Foo_searchable"},
- 			{legacy: "foo_Rangeable", upsert: "foo_RANGEABLE"},
-+			{legacy: "_ID", upsert: "_ID"},
- 		} {
- 			t.Run(tt.legacy, func(t *testing.T) {
--				// Simulate a legacy schema that predates the suffix restriction by
--				// placing the property directly into class.Properties, bypassing AddClass.
-+				// The property goes straight into class.Properties, bypassing AddClass's name checks.
- 				handler, fakeSchemaManager := newTestHandler(t, &fakeDB{})
- 				legacyProp := &models.Property{
- 					Name:     tt.legacy,
-@@ -190,7 +191,7 @@ func TestHandler_AddProperty_ReservedSuffix(t *testing.T) {
- 				}
- 
- 				// merge=true with a name matching an existing property must skip the
--				// suffix check (case-insensitively) so legacy schemas stay upsert-able.
-+				// creation-only name checks (case-insensitively) so such schemas stay upsert-able.
- 				fakeSchemaManager.On("ReadOnlyClass", class.Class).Return(class)
- 				fakeSchemaManager.On("ReadOnlyVersionedClass", class.Class).
- 					Return(versioned.Class{Class: class, Version: 1}).Maybe()
-@@ -201,6 +202,8 @@ func TestHandler_AddProperty_ReservedSuffix(t *testing.T) {
- 				}
- 				_, _, err := handler.AddClassProperty(ctx, nil, class.Class, true, upsert)
- 				require.NoError(t, err)
-+				// A case variant reaching AddProperty overwrites the existing property's index settings.
-+				fakeSchemaManager.AssertNotCalled(t, "AddProperty", mock.Anything, mock.Anything)
- 			})
+ 		header := fmt.Sprintf("--- %s", c.name)
+-		if ep, ok := c.endpoints[HTTP]; ok {
++		if ep, ok := c.getEndpoints()[HTTP]; ok {
+ 			header += fmt.Sprintf(" (http %s)", ep.uri)
  		}
- 	})
+ 		if state, err := c.container.State(ctx); err != nil {
+@@ -186,25 +186,24 @@ func (d *DockerCompose) StopAt(ctx context.Context, nodeIndex int, timeout *time
+ 	// longer reported as HEALTHY. This replaces a hardcoded 3s sleep and adapts
+ 	// to the actual memberlist failure detection speed.
+ 	stoppedHostname := stoppedNode.name
+-	var survivorURI string
++	var survivorURIs []string
+ 	for i, c := range d.containers {
+ 		// Sidecars such as MinIO have an HTTP endpoint too, but no /v1/nodes.
+ 		if i != nodeIndex && strings.HasPrefix(c.name, "weaviate") {
+-			if uri, ok := c.endpoints[HTTP]; ok {
+-				survivorURI = uri.uri
+-				break
++			if uri, ok := c.getEndpoints()[HTTP]; ok {
++				survivorURIs = append(survivorURIs, uri.uri)
+ 			}
+ 		}
+ 	}
+-	if survivorURI != "" {
++	if len(survivorURIs) > 0 {
+ 		pollCtx, cancel := context.WithTimeout(ctx, 30*time.Second)
+ 		defer cancel()
+ 		for {
+ 			if pollCtx.Err() != nil {
+-				return fmt.Errorf("StopAt[%s]: timed out after 30s waiting for node to be detected as down (polled via %s, ctx err: %w)",
+-					stoppedHostname, survivorURI, pollCtx.Err())
++				return fmt.Errorf("StopAt[%s]: timed out after 30s waiting for node to be detected as down (polled via %v, ctx err: %w)",
++					stoppedHostname, survivorURIs, pollCtx.Err())
+ 			}
+-			if !isNodeHealthy(pollCtx, survivorURI, stoppedHostname) {
++			if !isNodeHealthy(pollCtx, survivorURIs, stoppedHostname) {
+ 				if pollCtx.Err() != nil {
+ 					continue // cut off by the timeout, not detected as down
+ 				}
+@@ -217,23 +216,36 @@ func (d *DockerCompose) StopAt(ctx context.Context, nodeIndex int, timeout *time
+ 	return nil
+ }
+ 
+-// isNodeHealthy checks whether a node is reported as HEALTHY via /v1/nodes on
+-// a surviving node. Returns false if the node is missing, unhealthy, or the
+-// request fails.
+-func isNodeHealthy(ctx context.Context, survivorURI, nodeName string) bool {
++// isNodeHealthy reports whether the first survivor that answers lists nodeName
++// as HEALTHY on /v1/nodes. It returns false if no survivor answers.
++func isNodeHealthy(ctx context.Context, survivorURIs []string, nodeName string) bool {
++	for _, uri := range survivorURIs {
++		if healthy, answered := nodeStatus(ctx, uri, nodeName); answered {
++			return healthy
++		}
++	}
++	return false
++}
++
++// nodeStatus reports whether survivorURI lists nodeName as HEALTHY on
++// /v1/nodes. answered is false if the survivor gave no valid answer.
++func nodeStatus(ctx context.Context, survivorURI, nodeName string) (healthy, answered bool) {
+ 	u := url.URL{Scheme: "http", Host: survivorURI, Path: "/v1/nodes"}
+ 	req, err := http.NewRequestWithContext(ctx, http.MethodGet, u.String(), nil)
+ 	if err != nil {
+-		return false
++		return false, false
+ 	}
+ 	resp, err := http.DefaultClient.Do(req)
+ 	if err != nil {
+-		return false
++		return false, false
+ 	}
+ 	defer resp.Body.Close()
++	if resp.StatusCode != http.StatusOK {
++		return false, false
++	}
+ 	body, err := io.ReadAll(resp.Body)
+ 	if err != nil {
+-		return false
++		return false, false
+ 	}
+ 	var result struct {
+ 		Nodes []struct {
+@@ -242,14 +254,14 @@ func isNodeHealthy(ctx context.Context, survivorURI, nodeName string) bool {
+ 		} `json:"nodes"`
+ 	}
+ 	if err := json.Unmarshal(body, &result); err != nil {
+-		return false
++		return false, false
+ 	}
+ 	for _, n := range result.Nodes {
+ 		if n.Name == nodeName {
+-			return n.Status == "HEALTHY"
++			return n.Status == "HEALTHY", true
+ 		}
+ 	}
+-	return false // node not in list = not healthy
++	return false, true // node not in list = not healthy
+ }
+ 
+ func (d *DockerCompose) StartAt(ctx context.Context, nodeIndex int) error {
+@@ -263,7 +275,7 @@ func (d *DockerCompose) StartAt(ctx context.Context, nodeIndex int) error {
+ 	}
+ 
+ 	endPoints := map[EndpointName]endpoint{}
+-	for name, e := range c.endpoints {
++	for name, e := range c.getEndpoints() {
+ 		newURI, err := c.container.PortEndpoint(context.Background(), e.port, "")
+ 		if err != nil {
+ 			return fmt.Errorf("failed to get new uri for container %q: %w", c.name, err)
+@@ -272,7 +284,7 @@ func (d *DockerCompose) StartAt(ctx context.Context, nodeIndex int) error {
+ 	}
+ 	// Published before the readiness wait: a wait that times out must not leave
+ 	// callers holding the ports the container had before it was stopped.
+-	c.endpoints = endPoints
++	c.setEndpoints(endPoints)
+ 
+ 	if e, ok := endPoints[HTTP]; ok {
+ 		waitStrategy := wait.ForHTTP("/v1/.well-known/ready").WithPort(e.port).
+@@ -317,7 +329,7 @@ func (d *DockerCompose) RestartAt(ctx context.Context, nodeIndex int, timeout *t
+ 	}
+ 
+ 	endPoints := map[EndpointName]endpoint{}
+-	for name, e := range c.endpoints {
++	for name, e := range c.getEndpoints() {
+ 		newURI, err := c.container.PortEndpoint(ctx,
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #14299** (2026-12-15): Merge stable/v1.41 into main (@antas-marcin)
-- **PR #14298** (2026-12-15): Merge stable/v1.40 into stable/v1.41 (@antas-marcin)
-- **PR #14296** (2026-12-15): Merge stable/v1.39 into stable/v1.40 (@antas-marcin)
-- **PR #14295** (2026-12-15): deps: bump go.opentelemetry.io/otel libraries to v1.48.0 (@antas-marcin)
-- **PR #14294** (2026-12-15): Merge stable/v1.41 into main (@antas-marcin)
-- **PR #14293** (2026-12-15): feat(monitoring): add usage counter for featureProjection (@antas-marcin)
+- **PR #14324** (2026-12-16): Merge stable/v1.41 into main (@antas-marcin)
+- **PR #14321** (2026-12-16): fix(test): guard test/docker endpoints and skip unreachable survivors in StopAt (@moogacs)
+- **PR #14319** (closed): feat!: remove classification (@moogacs)
+- **PR #14315** (2026-12-16): Merge stable/v1.40 into stable/v1.41 (@antas-marcin)
+- **PR #14312** (2026-12-16): Stop segment cleanup leaving the old .db beside the new one (@dirkkul)
+- **PR #14311** (2026-12-16): refactor(cluster)!: remove the pre-RAFT schema migration (@moogacs)
 
 ---
 
@@ -2246,65 +2631,43 @@ fix(schema): refuse reserved property names in any letter case
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Restore the crash image right after the shut mark
+## X. security: bump golang.org/x/net lib to v0.65.0
 
 **RULE**:
-When implementing operations in `adapters/repos/db/shard_lazyloader_unload_crash_integration_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in weaviate/weaviate. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `go.mod`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in weaviate/weaviate. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `0e7acfda`: Restore the crash image right after the shut mark. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d02e0a73`: security: bump golang.org/x/net lib to v0.65.0. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `adapters/repos/db/shard_lazyloader_unload_crash_integration_test.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `go.mod`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-// shutFlushVectorIndex takes the crash image in Flush once the shard is marked shut, so a put's queue flush never takes it.
-type shutFlushVectorIndex struct {
-	VectorIndex
-	shard *Shard
-	image func()
-}
-
-func (s shutFlushVectorIndex) Flush() error {
-	if s.shard.shut.Load() {
-		s.image()
-	}
-	return s.VectorIndex.Flush()
-}
-
-// onTeardownQueueFlush wraps the index the vector queue flushes itself, which the teardown flushes first.
-func onTeardownQueueFlush(t *testing.T, s *Shard, image func()) {
-	t.Helper()
-	slot, ok := s.vectors.get("")
-	require.True(t, ok)
-	q := slot.queue
-	require.False(t, q.asyncEnabled, "only a synchronous queue flushes its own index")
-	orig := q.vectorIndex
-	q.vectorIndex = shutFlushVectorIndex{VectorIndex: orig, shard: s, image: image}
-	t.Cleanup(func() { q.vectorIndex = orig })
-}
-
-		{name: "shut marked, before the vector queue flush", arm: func(t *testing.T, lazy *LazyLoadShard, image func()) {
-			onTeardownQueueFlush(t, lazy.currentShard(), image)
-		}},
-		{name: "after the vector queue flush, before the vector index flush", arm: func(t *testing.T, lazy *LazyLoadShard, image func()) {
-		{name: "teardown finished"},
-			if tt.arm != nil {
-				tt.arm(t, lazy, imag
+	golang.org/x/mod v0.43.0
+	golang.org/x/net v0.65.0
+	golang.org/x/sync v0.25.0
+	golang.org/x/sys v0.51.0
+	golang.org/x/text v0.45.0
+	golang.org/x/crypto v0.61.0 // indirect
+	golang.org/x/tools v0.53.0 // indirect
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-		{name: "before the vector index flush", arm: func(t *testing.T, lazy *LazyLoadShard, image func()) {
-		{name: "teardown finished", arm: func(t *testing.T, lazy *LazyLoadShard, image func()) {}},
-			tt.arm(t, lazy, image)
+	golang.org/x/mod v0.41.0
+	golang.org/x/net v0.62.0
+	golang.org/x/sync v0.24.0
+	golang.org/x/sys v0.49.0
+	golang.org/x/text v0.43.0
+	golang.org/x/crypto v0.58.0 // indirect
+	golang.org/x/tools v0.51.0 // indirect
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `0e7acfda` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d02e0a73` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

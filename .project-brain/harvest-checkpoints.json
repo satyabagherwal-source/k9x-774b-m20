@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-16T23:29:28.112Z",
+  "last_updated": "2026-12-16T23:43:48.742Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -5211,14 +5211,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-skyhook-io-radar",
-      "content_hash": "9d69757154c40d28bb34f27c7b208b0d5b022f82041b639ffaeac6395de3e402",
-      "verified_at": "2026-12-15T21:09:12.142Z",
+      "content_hash": "d5587fd522f60aa16746591674833808346fac588378c5c17084851e0e918f1b",
+      "verified_at": "2026-12-16T23:43:42.895Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-15T21:09:12.142Z"
+      "last_updated": "2026-12-16T23:43:42.895Z"
     },
     "mitmproxy/mitmproxy": {
       "repository": "mitmproxy/mitmproxy",
@@ -5586,14 +5586,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-trufflesecurity-trufflehog",
-      "content_hash": "3f11e8dcb15801fe5c9315847a8c09058b3985dc8f252b0002fd978c31a071ab",
-      "verified_at": "2026-12-16T17:30:54.379Z",
+      "content_hash": "daf649c03b35b6a54f7509df319602c20f498015bc42588263b6c48d70d19b0d",
+      "verified_at": "2026-12-16T23:43:45.462Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T17:30:54.379Z"
+      "last_updated": "2026-12-16T23:43:45.462Z"
     },
     "neural-maze/ava-whatsapp-agent-course": {
       "repository": "neural-maze/ava-whatsapp-agent-course",
@@ -8211,14 +8211,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-grpc-grpc-rust",
-      "content_hash": "5cc951845e6b3859f2a1cedf02684a6105b97b7641bbc0be0ccafb06703a3d55",
-      "verified_at": "2026-12-15T07:36:57.395Z",
+      "content_hash": "6d574e375a51e2d0009753f503de7f748cf4fd9830bb4e3453010eae251d5c0d",
+      "verified_at": "2026-12-16T23:43:36.007Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-15T07:36:57.395Z"
+      "last_updated": "2026-12-16T23:43:36.007Z"
     },
     "crazycodeboy/react-native-splash-screen": {
       "repository": "crazycodeboy/react-native-splash-screen",
@@ -10341,14 +10341,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-weaviate-weaviate",
-      "content_hash": "5ea7e5a780ebef1b035d4aebaa240bd50d24673c7a5d57207f3765bffbf54cfc",
-      "verified_at": "2026-12-15T18:29:22.983Z",
+      "content_hash": "ff9b7c4035099a2eb713cc4234060df70a9d64d537b57a9f79f3cc7e13f6812f",
+      "verified_at": "2026-12-16T23:43:48.742Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-15T18:29:22.983Z"
+      "last_updated": "2026-12-16T23:43:48.742Z"
     },
     "topgrade-rs/topgrade": {
       "repository": "topgrade-rs/topgrade",
@@ -17916,14 +17916,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-ista-daslab-deepseek-v4-1-flash-1017-gsq-rco-coder-gguf",
-      "content_hash": "007d390cc9c75168e2c3412a71dc68137664570486250478a6344397eeb33ea0",
-      "verified_at": "2026-12-08T20:12:58.880Z",
+      "content_hash": "e1e03ccbd779890c1cfb922b760726de6e682502eba3f1a40040f43c3712e9c8",
+      "verified_at": "2026-12-16T23:43:33.875Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T20:12:58.880Z"
+      "last_updated": "2026-12-16T23:43:33.875Z"
     },
     "matthart1983/netwatch": {
       "repository": "matthart1983/netwatch",

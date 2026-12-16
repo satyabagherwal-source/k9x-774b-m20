@@ -19567,3 +19567,8 @@
 | `CYCLE-20261216-IESQ` | `2026-12-16T23:29:16.394Z` | `nvidia/DeepSeek-V4.1-Flash-1017-NVFP4` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-nvidia-deepseek-v4.1-flash-1017-nvfp4-learnings.md` | Yes (`7adc731f...`) |
 | `CYCLE-20261216-INTU` | `2026-12-16T23:29:28.098Z` | `projectdiscovery/nuclei` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14497` | Yes (`c34dfd6f...`) |
 | `CYCLE-2026-12-16-PROJ-EVOLVE` | `2026-12-16T23:30:05.104Z` | `projectdiscovery-nuclei` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-1489B840` [Domain H] | Yes (`295da94b...`) |
+| `CYCLE-20261216-0SEW` | `2026-12-16T23:43:33.848Z` | `ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-Coder-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-ista-daslab-deepseek-v4.1-flash-1017-gsq-rco-coder-gguf-learnings.md` | Yes (`e1e03ccb...`) |
+| `CYCLE-20261216-0U2D` | `2026-12-16T23:43:35.989Z` | `grpc/grpc-rust` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14498` | Yes (`6d574e37...`) |
+| `CYCLE-20261216-0ZAN` | `2026-12-16T23:43:42.767Z` | `skyhook-io/radar` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/skyhook-io-radar-learnings.md` | Yes (`d5587fd5...`) |
+| `CYCLE-20261216-11D0` | `2026-12-16T23:43:45.444Z` | `trufflesecurity/trufflehog` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14499` | Yes (`daf649c0...`) |
+| `CYCLE-20261216-13W4` | `2026-12-16T23:43:48.724Z` | `weaviate/weaviate` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14500` | Yes (`ff9b7c40...`) |

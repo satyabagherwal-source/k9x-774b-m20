@@ -1,80 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261215-36HN",
-    "timestamp": "2026-12-15T00:10:04.571Z",
-    "repository": "pulumi/pulumi",
-    "learningId": "learn-github-pulumi-pulumi",
-    "contentHash": "3fb06f0b8c8f75327d92930bdec09c886e09a747484896b0e1620f28d96d3c64",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261215-37CF",
-    "timestamp": "2026-12-15T00:10:05.679Z",
-    "repository": "nolabs-ai/nono",
-    "learningId": "learn-github-nolabs-ai-nono",
-    "contentHash": "f682b4cc4f0b21197b155ee10afe9bc8dbb5687f1b07697b115dc9f708b72fc7",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261215-I27A",
-    "timestamp": "2026-12-15T00:21:38.854Z",
-    "repository": "jellyfin/Swiftfin",
-    "learningId": "learn-github-jellyfin-swiftfin",
-    "contentHash": "abe47017bce66b1c8d338b89407ee36d4dce55a2ff449d5d6ff013e080d7c5c9",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261215-I9DN",
-    "timestamp": "2026-12-15T00:21:48.155Z",
-    "repository": "MaterializeInc/materialize",
-    "learningId": "learn-github-materializeinc-materialize",
-    "contentHash": "88e2b237f966b72c89ee01e506db368d8029cc779b3041db9b6888085878e333",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261215-1B8B",
-    "timestamp": "2026-12-15T00:36:37.019Z",
-    "repository": "ratatui/ratatui",
-    "learningId": "learn-github-ratatui-ratatui",
-    "contentHash": "6ab00c60655197107b41985ef0d24bf8a09c72dc5f722740aba68a3042dc69f8",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261215-1GSE",
     "timestamp": "2026-12-15T00:36:44.222Z",
     "repository": "aws/aws-cdk",
@@ -7490,6 +7415,81 @@
     "repository": "projectdiscovery/nuclei",
     "learningId": "learn-github-projectdiscovery-nuclei",
     "contentHash": "c34dfd6f6e00228bbf9aeb289eb9ba7fea495b0535d499f676b3e9bbbd11a10f",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261216-0SEW",
+    "timestamp": "2026-12-16T23:43:33.848Z",
+    "repository": "ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-Coder-GGUF",
+    "learningId": "learn-huggingface-ista-daslab-deepseek-v4-1-flash-1017-gsq-rco-coder-gguf",
+    "contentHash": "e1e03ccbd779890c1cfb922b760726de6e682502eba3f1a40040f43c3712e9c8",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261216-0U2D",
+    "timestamp": "2026-12-16T23:43:35.989Z",
+    "repository": "grpc/grpc-rust",
+    "learningId": "learn-github-grpc-grpc-rust",
+    "contentHash": "6d574e375a51e2d0009753f503de7f748cf4fd9830bb4e3453010eae251d5c0d",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261216-0ZAN",
+    "timestamp": "2026-12-16T23:43:42.767Z",
+    "repository": "skyhook-io/radar",
+    "learningId": "learn-github-skyhook-io-radar",
+    "contentHash": "d5587fd522f60aa16746591674833808346fac588378c5c17084851e0e918f1b",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261216-11D0",
+    "timestamp": "2026-12-16T23:43:45.444Z",
+    "repository": "trufflesecurity/trufflehog",
+    "learningId": "learn-github-trufflesecurity-trufflehog",
+    "contentHash": "daf649c03b35b6a54f7509df319602c20f498015bc42588263b6c48d70d19b0d",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261216-13W4",
+    "timestamp": "2026-12-16T23:43:48.724Z",
+    "repository": "weaviate/weaviate",
+    "learningId": "learn-github-weaviate-weaviate",
+    "contentHash": "ff9b7c4035099a2eb713cc4234060df70a9d64d537b57a9f79f3cc7e13f6812f",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

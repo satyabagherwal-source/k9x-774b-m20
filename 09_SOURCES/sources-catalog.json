@@ -3393,10 +3393,10 @@
     "repository": "skyhook-io/radar",
     "platform": "github",
     "sourceUrl": "https://github.com/skyhook-io/radar",
-    "sourceVersion": "3905d800",
+    "sourceVersion": "359f13dc",
     "license": "Apache-2.0",
-    "contentHash": "9d69757154c40d28bb34f27c7b208b0d5b022f82041b639ffaeac6395de3e402",
-    "lastHarvestedAt": "2026-12-15T21:09:12.131Z",
+    "contentHash": "d5587fd522f60aa16746591674833808346fac588378c5c17084851e0e918f1b",
+    "lastHarvestedAt": "2026-12-16T23:43:42.776Z",
     "learningId": "learn-github-skyhook-io-radar"
   },
   "mitmproxy-mitmproxy": {
@@ -3643,10 +3643,10 @@
     "repository": "trufflesecurity/trufflehog",
     "platform": "github",
     "sourceUrl": "https://github.com/trufflesecurity/trufflehog",
-    "sourceVersion": "a887522f",
+    "sourceVersion": "1b6c76a7",
     "license": "AGPL-3.0",
-    "contentHash": "3f11e8dcb15801fe5c9315847a8c09058b3985dc8f252b0002fd978c31a071ab",
-    "lastHarvestedAt": "2026-12-16T17:30:54.367Z",
+    "contentHash": "daf649c03b35b6a54f7509df319602c20f498015bc42588263b6c48d70d19b0d",
+    "lastHarvestedAt": "2026-12-16T23:43:45.451Z",
     "learningId": "learn-github-trufflesecurity-trufflehog"
   },
   "neural-maze-ava-whatsapp-agent-course": {
@@ -5393,10 +5393,10 @@
     "repository": "grpc/grpc-rust",
     "platform": "github",
     "sourceUrl": "https://github.com/grpc/grpc-rust",
-    "sourceVersion": "b8ee4f11",
+    "sourceVersion": "a4ca215b",
     "license": "MIT",
-    "contentHash": "5cc951845e6b3859f2a1cedf02684a6105b97b7641bbc0be0ccafb06703a3d55",
-    "lastHarvestedAt": "2026-12-15T07:36:57.387Z",
+    "contentHash": "6d574e375a51e2d0009753f503de7f748cf4fd9830bb4e3453010eae251d5c0d",
+    "lastHarvestedAt": "2026-12-16T23:43:35.996Z",
     "learningId": "learn-github-grpc-grpc-rust"
   },
   "crazycodeboy-react-native-splash-screen": {
@@ -6853,10 +6853,10 @@
     "repository": "weaviate/weaviate",
     "platform": "github",
     "sourceUrl": "https://github.com/weaviate/weaviate",
-    "sourceVersion": "d2e4c93d",
+    "sourceVersion": "7e47152f",
     "license": "NOASSERTION",
-    "contentHash": "5ea7e5a780ebef1b035d4aebaa240bd50d24673c7a5d57207f3765bffbf54cfc",
-    "lastHarvestedAt": "2026-12-15T18:29:22.974Z",
+    "contentHash": "ff9b7c4035099a2eb713cc4234060df70a9d64d537b57a9f79f3cc7e13f6812f",
+    "lastHarvestedAt": "2026-12-16T23:43:48.731Z",
     "learningId": "learn-github-weaviate-weaviate"
   },
   "topgrade-rs-topgrade": {
@@ -11905,8 +11905,8 @@
     "sourceUrl": "https://huggingface.co/ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-Coder-GGUF",
     "sourceVersion": "hf-ista-daslab-deepseek-v4.1-flash-1017-gsq-rco-coder-gguf",
     "license": "Open-Source",
-    "contentHash": "007d390cc9c75168e2c3412a71dc68137664570486250478a6344397eeb33ea0",
-    "lastHarvestedAt": "2026-12-08T20:12:58.871Z",
+    "contentHash": "e1e03ccbd779890c1cfb922b760726de6e682502eba3f1a40040f43c3712e9c8",
+    "lastHarvestedAt": "2026-12-16T23:43:33.855Z",
     "learningId": "learn-huggingface-ista-daslab-deepseek-v4-1-flash-1017-gsq-rco-coder-gguf"
   },
   "matthart1983-netwatch": {

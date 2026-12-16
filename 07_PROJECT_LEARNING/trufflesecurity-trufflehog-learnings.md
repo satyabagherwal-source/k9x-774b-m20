@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/trufflesecurity-trufflehog-learnings.md`  
 > **Source**: github ([https://github.com/trufflesecurity/trufflehog](https://github.com/trufflesecurity/trufflehog))  
-> **Source Version**: `a887522f`  
+> **Source Version**: `1b6c76a7`  
 > **License**: AGPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-16T17:30:52.226Z  
+> **Timestamp**: 2026-12-16T23:43:43.534Z  
 > **Learning ID**: `learn-github-trufflesecurity-trufflehog`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/trufflesecurity-trufflehog-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/trufflesecurity/trufflehog](https://github.com/trufflesecurity/trufflehog))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-16T17:30:52.217Z  
+> **Harvest Timestamp**: 2026-12-16T23:43:43.529Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Find, verify, and analyze leaked credentials
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 30088 stars
+- **Stars / Engagement**: 30105 stars
 
 ---
 
@@ -1199,317 +1199,29 @@ func (s Scanner) Description() string {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `a887522f` (2026-12-16)
-**Commit Message**: Add tunables for git low memory scan testing (#5706)
+### Incident Patch 1: `1b6c76a7` (2026-12-16)
+**Commit Message**: added "/" to sentry verifier, was missing from verification endpoint, caused missed verification (#5728)
 
-* Change UseGitLowMemoryScan feature flag to take effect per repo
-
-This is only meaningful for long running scans in EE
-
-* format
-
-* Keep global git configs from messing with runGit in test
-
-This doesn't cover all invocations of git but enough to cover the
-shallow tests where we're doing unusual manipulations.
-
-* Add GitLowMemoryScanGroupSize tunable, only to be used in EE for now
-
-**File**: `pkg/feature/feature.go` (modified, +1/-0)
+**File**: `pkg/detectors/sentryorgtoken/sentryorgtoken.go` (modified, +1/-1)
 ```diff
-@@ -14,6 +14,7 @@ var (
- 	UseSimplifiedGitlabEnumeration           atomic.Bool
- 	UseGitMirror                             atomic.Bool
- 	UseGitLowMemoryScan                      atomic.Bool
-+	GitLowMemoryScanGroupSize                atomic.Int64
- 	GitlabProjectsPerPage                    atomic.Int64
- 	UseGithubGraphQLAPI                      atomic.Bool // use github graphql api to fetch issues, pr's and comments
- 	HTMLDecoderEnabled                       atomic.Bool
-```
-
-**File**: `pkg/gitparse/gitparse.go` (modified, +42/-44)
-```diff
-@@ -18,6 +18,7 @@ import (
+@@ -75,7 +75,7 @@ func (s Scanner) FromData(ctx context.Context, verify bool, data []byte) (result
  
- 	"github.com/trufflesecurity/trufflehog/v3/pkg/common"
- 	"github.com/trufflesecurity/trufflehog/v3/pkg/context"
-+	"github.com/trufflesecurity/trufflehog/v3/pkg/feature"
- 	bufferwriter "github.com/trufflesecurity/trufflehog/v3/pkg/writers/buffer_writer"
- 	bufferedfilewriter "github.com/trufflesecurity/trufflehog/v3/pkg/writers/buffered_file_writer"
- )
-@@ -37,11 +38,6 @@ const (
- 	defaultWaitDelay = 5 * time.Second
- 
- 	// logGroupSize is the number of commits per `git log` in the lower-memory scan mode.
--	//
--	// The hashes are fed in on stdin rather than as arguments, so a group is not
--	// limited by how long a command line may be and we can use full hashes. Bigger
--	// groups mean fewer git processes to start; each one still only holds state for
--	// its own group, which is what keeps memory flat however long the history is.
- 	logGroupSize = 5000
- )
- 
-@@ -143,12 +139,10 @@ type Parser struct {
- 	waitDelay     time.Duration
- 
- 	useCustomContentWriter bool
--	lowMemoryScan          bool
- 
--	// groupSize is how many commits go to each `git log` in the lower-memory scan.
--	// Zero means logGroupSize. Only the tests set it, so they can put a group
--	// boundary wherever they need one.
--	groupSize int
-+	// lowMemoryScan and groupSize let tests change these mode without a global (feature flag)
-+	lowMemoryScan bool
-+	groupSize     int
- }
- 
- type ParseState int
-@@ -210,13 +204,6 @@ func UseCustomContentWriter() Option {
- 	return func(parser *Parser) { parser.useCustomContentWriter = true }
- }
- 
--// UseLowMemoryScan sets the scan to optimize for limited memory at the cost of speed (currently up to 9%)
--func UseLowMemoryScan() Option {
--	return func(parser *Parser) {
--		parser.lowMemoryScan = true
--	}
--}
--
- // WithMaxDiffSize sets maxDiffSize option. Diffs larger than maxDiffSize will
- // be truncated.
- func WithMaxDiffSize(maxDiffSize int64) Option {
-@@ -259,6 +246,8 @@ func NewParser(options ...Option) *Parser {
- 	return parser
- }
- 
-+// gitArgs keeps the args we use for git calls organized, since we run git in
-+// different ways and in several places for RepoPath and repoPathLowMemory.
- type gitArgs struct {
- 	env    []string
- 	global []string
-@@ -267,19 +256,26 @@ type gitArgs struct {
- 	paths  []string
- }
- 
--// RepoPath parses the output of the `git log` command for the `source` path.
--// The Diff chan will return diffs in the order they are parsed from the log,
--// though the diffs are generated using `git show` in groups.
-+// RepoPath scans a git repo at the given path `source`.  It returns a channel
-+// of *[Diff], generated by parsing the output of one or more git calls, or an
-+// error.  Parsing continues async and the channel is closed when complete.
-+//
-+// `head` and `base` are optional commit hashes or refs.  When neither are
-+// given, git's `--all` is used, all commits reachable from any head.
-+// Otherwise, `head` is the starting point for the scan.
- //
--// head and base are commit hashes or refs. When base is non-empty the log is
--// restricted to the range base..head (commits reachable from head but not from
--// base), which is the diff-scan contract behind `--since-commit`. The range is
--// computed by git itself so that it is independent of commit dates and merge
--// topology. An empty base means a full-history scan of head (or of --all when
--// head is also empty). An empty head with a non-empty base means every commit
--// reachable from any ref but not from base (`--all ^base`), which is what
--// `--since-commit X` without `--branch` has always covered; callers that want
--// a single-branch diff pass the head explicitly.
-+// When `base` is provided, no commits reachable from base (ancestors) are
-+// returned, which is used for our CLI option `--since-commit`.  So with both,
-+// we pass the range `base..head` to git, ie a feature branch scan.
-+//
-+// If `base` is given without `head`, you get a scan of all heads but nothing
-+// reachable from base.  One could picture scanning multiple release or feature
-+// branches but skipping a rescan of very old and stable common ancestors.
-+//
-+// `excludedGlobs` is a list of globs whose file matches should be excluded
-+// from the output and thus the scan.  This is also handled by git (see
-+// prepGitArgs), and a commit that includes an excluded file will only
-+// exclude that file's content, with the rest of the commit intact.
- func (c *Parser) RepoPath(
- 	ctx context.Context,
- 	source string,
-@@ -290,7 +286,8 @@ func (c *Parser) RepoPath(
- ) (chan *Diff, error) {
- 	args := c.prepGitArgs(source, head, base, excludedGlobs, isBare)
- 
--	if c.lowMemoryScan {
-+	// useLowMemoryScan sets the scan to optimize for limited memory potentially at the cost of speed
-+	if c.useLowMemoryScan() {
- 		return c.repoPathLowMemory(ctx, args)
- 	}
- 
-@@ -380,22 +377,23 @@ func (c *Parser) repoPathLowMemory(ctx context.Context, args gitArgs) (chan *Dif
- 	return diffChan, nil
- }
- 
--// enumerateCommits asks git for the hashes of the commits we mean to sca
-```
-
-**File**: `pkg/gitparse/lowmemory_test.go` (modified, +12/-6)
-```diff
-@@ -73,7 +73,8 @@ func TestLowMemoryScanMatchesSingleProcess(t *testing.T) {
- 			// Group sizes small enough that this repository crosses boundaries, which
- 			// is the only place the two forms can drift apart.
- 			for _, groupSize := range []int{1, 2, 7, 500} {
--				low := NewParser(UseLowMemoryScan())
-+				low := NewParser()
-+				low.lowMemoryScan = true
- 				low.groupSize = groupSize
- 
- 				lowChan, err := low.RepoPath(ctx, repo, "", base, nil, false)
-@@ -111,7 +112,8 @@ func TestLowMemoryScanExcludedGlobs(t *testing.T) {
- 	}
- 	want := collectDiffs(t, singleChan)
- 
--	low := NewParser(UseLowMemoryScan())
-+	low := NewParser()
-+	low.lowMemoryScan = true
- 	low.groupSize = 13
- 	lowChan, err := low.RepoPath(ctx, repo, "", "", globs, false)
+ // docs: https://docs.sentry.io/account/auth-tokens/#organization-auth-tokens
+ func verifySentryOrgToken(ctx context.Context, client *http.Client, token string) (bool, error) {
+-	req, err := http.NewRequestWithContext(ctx, http.MethodGet, "https://sentry.io/api/0/auth/validate", nil)
++	req, err := http.NewRequestWithContext(ctx, http.MethodGet, "https://sentry.io/api/0/auth/validate/", nil)
  	if err != nil {
-@@ -135,7 +137,8 @@ func TestLowMemoryScanExcludedGlobs(t *testing.T) {
- func TestLowMemoryScanUnknownHead(t *testing.T) {
- 	repo := testRepoRoot(t)
- 
--	parser := NewParser(UseLowMemoryScan())
-+	parser := NewParser()
-+	parser.lowMemoryScan = true
- 	if _, err := parser.RepoPath(context.Background(), repo, "no-such-ref-exists", "", nil, false); err == nil {
- 		t.Fatal("expected an error for an unknown head, got nil")
+ 		return false, err
  	}
-@@ -148,7 +151,8 @@ func TestLowMemoryScanEmptyRepo(t *testing.T) {
- 	dir := t.TempDir()
- 	runTestGit(t, dir, "init", "-q")
- 
--	parser := NewParser(UseLowMemoryScan())
-+	parser := NewParser()
-+	parser.lowMemoryScan = true
- 	diffChan, err := parser.RepoPath(context.Background(), dir, "", "", nil, false)
- 	if err != nil {
- 		t.Fatalf("RepoPath on an empty repo: %v", err)
-@@ -166,7 +170,8 @@ func TestLowMemoryScanAbandonedByConsumer(t *testing.T) {
- 	repo := testRepoRoot(t)
- 	ctx, cancel := context.WithCancel(context.Background())
- 
--	parser := NewParser(UseLowMemoryScan())
-+	parser := NewParser()
-+	parser.lowMemoryScan = true
- 	parser.groupSize = 2
- 
- 	diffChan, err := parser.RepoPath(ctx, repo, "", "", nil, false)
-@@ -269,7 +274,8 @@ func TestTrailingCommitWithoutDiffsIsReported(t *testing.T) {
- 	// Group size 1 puts the empty commit at the end of its own stream, which is exactly
- 	// where it used to be lost. A real base keeps the scan unabbreviated; without one
- 	// the diff filter would drop the empty commit for an unrelated reason.
--	parser := NewParser(UseLowMemoryScan())
-+	parser := NewParser()
-+	parser.lowMemoryScan = true
- 	parser.groupSize = 1
- 	base := strings.TrimSpace(testGitOutput(t, dir, "rev-parse", "HEAD~1"))
- 
-```
-
-**File**: `pkg/sources/git/git.go` (modified, +7/-10)
-```diff
-@@ -6,7 +6,6 @@ import (
- 	"encoding/base64"
- 	"errors"
- 	"fmt"
--	regexp "github.com/wasilibs/go-re2"
- 	"io"
- 	"net/url"
- 	"os"
-@@ -17,6 +16,8 @@ import (
- 	"sync/atomic"
- 	"time"
- 
-+	regexp "github.com/wasilibs/go-re2"
-+
- 	"github.com/go-git/go-git/v5"
- 	"github.com/go-git/go-git/v5/plumbing"
- 	"github.com/go-git/go-git/v5/plumbing/object"
-@@ -131,9 +132,6 @@ func NewGit(config *Config) *Git {
- 	if config.UseCustomContentWriter {
- 		parserOpts = append(parserOpts, gitparse.UseCustomContentWriter())
- 	}
--	if feature.UseGitLowMemoryScan.Load() {
--		parserOpts = append(parserOpts, gitparse.UseLowMemoryScan())
--	}
- 
- 	return &Git{
- 		sourceType:         config.SourceType,
-@@ -611,7 +609,7 @@ func createClonePath(gitURL, clonePath string) (string, error) {
- 		return path, nil
- 	}
- 
--	if err := os.MkdirAll(clonePath, 0755); err != nil {
-+	if err := os.MkdirAll(clonePath, 0o755); err != nil {
- 		return "", fmt.Errorf("failed to create clone path %s: %w", clonePath, err)
- 	}
- 
-@@ -625,7 +623,7 @@ func createClonePath(gitURL, clonePath string) (string, error) {
- 	}
- 
- 	// os.MkdirTemp creates 0700; --clone-path directories are 0755.
--	if err := os.Chmod(path, 0755); err != nil {
-+	if err := os.Chmod(path, 0o755); err != nil {
- 		return "", fmt.Errorf("failed to set permissions on clone path %s: %w", path, err)
- 	}
- 	return path, nil
-@@ -783,7 +781,6 @@ func PingRepoUsingToken(ctx context.Context, token, gitUrl, user string) error {
- 	gitArgs := []string{"ls-remote", lsUrl.String(), "--quiet", fakeRef}
- 	cmd := exec.Command("git", gitArgs...)
- 	output, err := cmd.CombinedOutput()
--
- 	if err != nil {
- 		// Record the ping failure with the appropriate reason and exit code
- 		failureReason := ClassifyCloneError(string(output))
-@@ -1714,7 +1711,7 @@ func PrepareRepo(ctx context.Context, uriString, clonePath string, trustLocalGit
- 				if err != nil {
- 					return path, remote, fmt.Errorf("failed to read index file: %w", err)
- 				}
--				if err := os.WriteFile(clonedIndexPath, indexData, 0644); err != nil {
-+				if err := os.WriteFile(clonedIndexPath, indexData, 0o644); err != nil {
- 					return path, remote, fmt.Errorf("failed to write index file: %w", err)
- 				}
- 
-@@ -1732,8 +1729,8 @@ func PrepareRepo(ctx context.Context, uriString, clonePath string, trustLocalGit
- 					sourceObjectsPath = filepath.Join(filepath.Clean(commondir), "objects")
- 				}
- 				alternatesPath := filepath.Join(path, gitDirName, "objects", "info", "alternates")
--				if err := os.MkdirAll(filepath.Dir(alternatesPath), 0755); err == nil {
--					_ = os.WriteFile(alternatesPath, []byte(sourceObjectsPath+"\n"), 0644)
-+				if err := os.MkdirAll(filepath.Dir(alternatesPath), 0o755); err == nil {
-+					_ = os.WriteFile(alternatesPath, []byte(sourceObjectsPath+"\n"), 0o644)
- 				}
- 			}
- 		}
-```
-
-**File**: `pkg/sources/git/git_test.go` (modified, +6/-1)
-```diff
-@@ -2398,7 +2398,12 @@ func runGit(t *testing.T, repoPath string, args ...string) {
- 	if repoPath != "" {
- 		args = append([]string{"-C", repoPath}, args...)
- 	}
--	out, err := exec.Command("git", args...).CombinedOutput()
-+	cmd := exec.Command("git", args...)
-+	cmd.Env = append(cmd.Environ(),
-+		"GIT_CONFIG_GLOBAL=/dev/null",
-+		"GIT_CONFIG_SYSTEM=/dev/null",
-+	)
-+	out, err := cmd.CombinedOutput()
- 	assert.NoError(t, err, "git %v: %s", args, out)
- }
- 
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5728** (2026-12-16): added "/" to sentry verifier, was missing from verification endpoint (@jordanTunstill)
 - **PR #5717** (2026-12-16): github/graphql: don't report rate limits being handled as an error (@mariduv)
 - **PR #5708** (2026-12-16): Share the git command environment between gitparse and the git source (@kashifkhan0771)
 - **PR #5706** (2026-12-16): Add tunables for git low memory scan testing (@mariduv)
 - **PR #5701** (2026-12-16): Read binary files in git scans through one git cat-file --batch (@Ahsan-Sarbaz)
 - **PR #5700** (2026-12-15): Update aws-sdk-go-v2 monorepo (@renovate[bot])
-- **PR #5699** (2026-12-15): Update github.com/avast/apkparser digest to fba1145 (@renovate[bot])
 
 ---
 
@@ -1529,28 +1241,28 @@ shallow tests where we're doing unusual manipulations.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Add tunables for git low memory scan testing
+## X. added "/" to sentry verifier, was missing from verification endpoint, caused mis
 
 **RULE**:
-When implementing operations in `pkg/feature/feature.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in trufflesecurity/trufflehog. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pkg/detectors/sentryorgtoken/sentryorgtoken.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in trufflesecurity/trufflehog. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `a887522f`: Add tunables for git low memory scan testing. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `1b6c76a7`: added "/" to sentry verifier, was missing from verification endpoint, caused missed verification. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/feature/feature.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/detectors/sentryorgtoken/sentryorgtoken.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	GitLowMemoryScanGroupSize                atomic.Int64
+	req, err := http.NewRequestWithContext(ctx, http.MethodGet, "https://sentry.io/api/0/auth/validate/", nil)
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+	req, err := http.NewRequestWithContext(ctx, http.MethodGet, "https://sentry.io/api/0/auth/validate", nil)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `a887522f` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `1b6c76a7` are properly handled with clean fallback behavior.

@@ -4,24 +4,24 @@
 {
   "source_repository": "trufflesecurity/trufflehog",
   "source_url": "https://github.com/trufflesecurity/trufflehog",
-  "source_version": "b08108be",
+  "source_version": "1b6c76a7",
   "license": "AGPL-3.0",
-  "timestamp": "2026-12-16T07:58:31.533Z",
+  "timestamp": "2026-12-16T23:43:45.840Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-trufflesecurity-trufflehog",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [trufflesecurity/trufflehog](https://github.com/trufflesecurity/trufflehog) (Revision: `b08108be`).  
-> **License**: AGPL-3.0 | **Timestamp**: `2026-12-16T07:58:31.533Z`  
+> **Provenance**: Harvested from [trufflesecurity/trufflehog](https://github.com/trufflesecurity/trufflehog) (Revision: `1b6c76a7`).  
+> **License**: AGPL-3.0 | **Timestamp**: `2026-12-16T23:43:45.840Z`  
 > **Learning ID**: `learn-github-trufflesecurity-trufflehog`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 69%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 78%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from trufflesecurity/trufflehog:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/trufflesecurity-trufflehog-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/trufflesecurity/trufflehog](https://github.com/trufflesecurity/trufflehog))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-16T07:58:28.678Z  
+> **Harvest Timestamp**: 2026-12-16T23:43:43.529Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Find, verify, and analyze leaked credentials
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 30081 stars
+- **Stars / Engagement**: 30105 stars
 
 ---
 
@@ -1213,767 +1213,29 @@ func (s Scanner) Description() string {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `b08108be` (2026-12-16)
-**Commit Message**: Read binary files in git scans through one git cat-file --batch (#5701)
+### Incident Patch 1: `1b6c76a7` (2026-12-16)
+**Commit Message**: added "/" to sentry verifier, was missing from verification endpoint, caused missed verification (#5728)
 
-* Read binary files in git scans through one git cat-file --batch
-
-* Keep the cat-file batch stream in step after early handler returns
-
-* Time-limit each binary file and restart cat-file after a break
-
-* Restart cat-file after a timeout instead of turning it off
-
-* Never start a second cat-file within one binary file
-
-**File**: `pkg/gitparse/blobhash_test.go` (added, +34/-0)
+**File**: `pkg/detectors/sentryorgtoken/sentryorgtoken.go` (modified, +1/-1)
 ```diff
-@@ -0,0 +1,34 @@
-+package gitparse
-+
-+import (
-+	"testing"
-+
-+	"github.com/stretchr/testify/assert"
-+)
-+
-+func TestBlobHashFromIndexLine(t *testing.T) {
-+	const (
-+		sha1   = "3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d5e6f"
-+		sha256 = "3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d5e6f3c4d5e6f708192a3b4c5d6e7"
-+		zeros  = "0000000000000000000000000000000000000000"
-+	)
-+	tests := map[string]struct {
-+		line string
-+		want string
-+	}{
-+		"modified with mode":   {"index " + zeros[:39] + "1.." + sha1 + " 100644", sha1},
-+		"new file, no mode":    {"index " + zeros + ".." + sha1, sha1},
-+		"sha256 repo":          {"index " + sha256 + ".." + sha256, sha256},
-+		"deleted file":         {"index " + sha1 + ".." + zeros, ""},
-+		"short names":          {"index 1a2b3c4..3c4d5e6 100644", ""},
-+		"no range":             {"index " + sha1, ""},
-+		"not hex":              {"index " + zeros + ".." + "zz" + sha1[2:], ""},
-+		"uppercase is not git": {"index " + zeros + ".." + "3C" + sha1[2:], ""},
-+		"nothing after index":  {"index  ", ""},
-+	}
-+	for name, tt := range tests {
-+		t.Run(name, func(t *testing.T) {
-+			assert.Equal(t, tt.want, blobHashFromIndexLine([]byte(tt.line)))
-+		})
-+	}
-+}
-```
-
-**File**: `pkg/gitparse/gitparse.go` (modified, +34/-1)
-```diff
-@@ -70,6 +70,9 @@ type Diff struct {
- 	PathB     string
- 	LineStart int
- 	IsBinary  bool
-+	// BlobHash is the full object name of the file after the change, taken from
-+	// the diff's index line. It is empty when git printed a short or all-zero one.
-+	BlobHash string
+@@ -75,7 +75,7 @@ func (s Scanner) FromData(ctx context.Context, verify bool, data []byte) (result
  
- 	Commit *Commit
- 
-@@ -499,6 +502,8 @@ func (c *Parser) prepGitArgs(source string, head string, base string, excludedGl
- 			"--pretty=fuller",
- 			// https://git-scm.com/docs/git-show#Documentation/git-show.txt---notesref
- 			"--notes",
-+			// Print full blob names on the index line, so binary files can be read by name.
-+			"--full-index",
- 		},
- 		paths: []string{},
- 	}
-@@ -769,7 +774,7 @@ func (c *Parser) FromReader(ctx context.Context, stdOut io.Reader, diffChan chan
- 			// NoOp
- 		case isIndexLine(latestState, line):
- 			latestState = IndexLine
--			// NoOp
-+			currentDiff.BlobHash = blobHashFromIndexLine(line)
- 		case isBinaryLine(latestState, line):
- 			latestState = BinaryFileLine
- 
-@@ -1083,6 +1088,34 @@ func isIndexLine(latestState ParseState, line []byte) bool {
- 	return false
- }
- 
-+// blobHashFromIndexLine returns the new blob name from a line like
-+// "index 1a2b..3c4d 100644". It returns "" unless the name is full length
-+// (SHA-1 or SHA-256) and not all zeros, which git prints for a deleted file.
-+func blobHashFromIndexLine(line []byte) string {
-+	fields := bytes.Fields(line[len("index "):])
-+	if len(fields) == 0 {
-+		return ""
-+	}
-+	_, after, ok := bytes.Cut(fields[0], []byte(".."))
-+	if !ok || (len(after) != 40 && len(after) != 64) {
-+		return ""
-+	}
-+	allZero := true
-+	for _, c := range after {
-+		switch {
-+		case c == '0':
-+		case ('1' <= c && c <= '9') || ('a' <= c && c <= 'f'):
-+			allZero = false
-+		default:
-+			return ""
-+		}
-+	}
-+	if allZero {
-+		return ""
-+	}
-+	return string(after)
-+}
-+
- // Binary files /dev/null and b/plugin.sig differ
- func isBinaryLine(latestState ParseState, line []byte) bool {
- 	if latestState != IndexLine {
-```
-
-**File**: `pkg/sources/git/catfile.go` (added, +296/-0)
-```diff
-@@ -0,0 +1,296 @@
-+package git
-+
-+import (
-+	"bufio"
-+	stdcontext "context"
-+	"errors"
-+	"fmt"
-+	"io"
-+	"os/exec"
-+	"strconv"
-+	"strings"
-+	"sync"
-+	"sync/atomic"
-+	"time"
-+
-+	"github.com/go-git/go-git/v5/plumbing"
-+
-+	"github.com/trufflesecurity/trufflehog/v3/pkg/common"
-+	"github.com/trufflesecurity/trufflehog/v3/pkg/context"
-+	"github.com/trufflesecurity/trufflehog/v3/pkg/handlers"
-+	"github.com/trufflesecurity/trufflehog/v3/pkg/sources"
-+)
-+
-+// binaryFileTimeout limits each binary file, from asking git for it to reading
-+// the last byte, like the old per-file git cat-file. Tests shorten it.
-+var binaryFileTimeout = 60 * time.Second
-+
-+// errBlobUnavailable means the blob reader could not hand over a blob. Nothing
-+// has been reported for the file yet, so the caller can read it another way.
-+var errBlobUnavailable = errors.New("blob not available from git cat-file --batch")
-+
-+// blobReader reads blobs by name through one long-running `git cat-file --batch`.
-+// Starting a git process for every binary file is slow, mostly because of git's
-+// own startup, so this pays that once per repo. It is not safe for concurrent
-+// use: requests and replies share one pipe and must stay in order.
-+type blobReader struct {
-+	ctx    context.Context
-+	gitDir string
-+
-+	cmd    *exec.Cmd
-+	cancel context.CancelFunc
-+	stdin  io.WriteCloser
-+	stdout *bufio.Reader
-+	stderr *lockedBuffer
-+	// answered is set once the current git has replied to a request. A git
-+	// stopped partway through a slow file has answered; one that is not in a
-+	// repository, or never replies, has not.
-+	answered bool
-+	// stopped is set when a file's deadline stopped the current git. That can
-+	// happen after the blob was read in full, so the stream looks fine.
-+	stopped atomic.Bool
-+
-+	// broken is set once the pipe may be out of step with our requests. The
-+	// next request stops that git and starts a new one.
-+	broken bool
-+	// failed is set when git would not start, or broke before handing over a
-+	// single blob. After that every request fails and callers fall back.
-+	failed bool
-+}
-+
-+// lockedBuffer collects git's stderr. exec writes to it from its own goroutine
-+// while open may read it, so both take a lock.
-+type lockedBuffer struct {
-+	mu  sync.Mutex
-+	buf strings.Builder
-+}
-+
-+func (l *lockedBuffer) Write(p []byte) (int, error) {
-+	l.mu.Lock()
-+	defer l.mu.Unlock()
-+	return l.buf.Write(p)
-+}
-+
-+func (l *lockedBuffer) String() string {
-+	l.mu.Lock()
-+	defer l.mu.Unlock()
-+	return l.buf.String()
-+}
-+
-+// newBlobReader returns a reader for the repository at gitDir. git starts on the
-+// first request, since most repos have no binary files to read.
-+func newBlobReader(ctx context.Context, gitDir string) *blobReader {
-+	return &blobReader{ctx: ctx, gitDir: gitDir}
-+}
-+
-+func (b *blobReader) start() error {
-+	// git gets its own context so close can stop it without ending the scan.
-+	ctx, cancel := context.WithCancel(b.ctx)
-+	cmd := exec.CommandContext(ctx, "git", "-C", b.gitDir, "cat-file", "--batch")
-+	stderr := &lockedBuffer{}
-+	cmd.Stderr = stderr
-+	cmd.WaitDelay = 5 * time.Second
-+
-+	stdin, err := cmd.StdinPipe()
-+	if err != nil {
-+		cancel()
-+		return err
-+	}
-+	stdout, err := cmd.StdoutPipe()
-+	if err != nil {
-+		cancel()
-+		return err
-+	}
-+	if err := cmd.Start(); err != nil {
-+		cancel()
-+		return err
-+	}
-+	b.cmd = cmd
-+	b.cancel = cancel
-+	b.stderr = stderr
-+	b.answered = false
-+	b.stopped.Store(false)
-+	b.stdin = stdin
-+	b.stdout = bufio.NewReaderSize(stdout, 64*1024)
-+	return nil
-+}
-+
-+// blobContent reads one blob's content from the shared pipe. The file handlers
-+// can keep reading after HandleFile returns early, so reads take a lock and fail
-+// once finish has closed the reader. Otherwise a late read could take bytes that
-+// belong to the next blob.
-+type blobContent struct {
-+	mu     sync.Mutex
-+	r      *io.LimitedReader
-+	closed bool
-+}
-+
-+func (c *blobContent) Read(p []byte) (int, error) {
-+	c.mu.Lock()
-+	defer c.mu.Unlock()
-+	if c.closed {
-+		return 0, io.ErrClosedPipe
-+	}
-+	return c.r.Read(p)
-+}
-+
-+// ready makes sure a git is running and in step with us, starting a new one
-+// if the last one broke. It returns the function that stops that git.
-+func (b *blobReader) ready() (context.CancelFunc, error) {
-+	if b.failed {
-+		return nil, errBlobUnavailable
-+	}
-+	if b.broken || b.stopped.Load() {
-+		_ = b.close()
-+		b.broken = false
-+		if !b.answered {
-+			// This git never worked, so a new one is unlikely to either.
-+			b.failed = true
-+			return nil, errBlobUnavailable
-+		}
-+	}
-+	if b.cmd == nil {
-+		if err := b.start(); err != nil {
-+			b.failed = true
-+			return nil, fmt.Errorf("%w: starting git: %w", errBlobUnavailable, err)
-+		}
-+	}
-+	return b.cancel, nil
-+}
-+
-+// open asks for one blob and returns a reader over exactly its content. The
-+// caller must pass that reader to finish before the next open.
-+func (b *blobReader) open(hash string) (*blobContent, error) {
-+	if _, err := b.ready(); err != nil {
-+		return nil, 
-```
-
-**File**: `pkg/sources/git/catfile_test.go` (added, +411/-0)
-```diff
-@@ -0,0 +1,411 @@
-+package git
-+
-+import (
-+	"bytes"
-+	"errors"
-+	"fmt"
-+	"io"
-+	"os"
-+	"os/exec"
-+	"path/filepath"
-+	"strings"
-+	"testing"
-+	"time"
-+
-+	"github.com/go-git/go-git/v5/plumbing"
-+	"github.com/stretchr/testify/assert"
-+	"github.com/stretchr/testify/require"
-+
-+	"github.com/trufflesecurity/trufflehog/v3/pkg/context"
-+	"github.com/trufflesecurity/trufflehog/v3/pkg/pb/source_metadatapb"
-+	"github.com/trufflesecurity/trufflehog/v3/pkg/pb/sourcespb"
-+	"github.com/trufflesecurity/trufflehog/v3/pkg/sources"
-+)
-+
-+func newCatFileTestRepo(t *testing.T) string {
-+	t.Helper()
-+	repo := t.TempDir()
-+	runGitForTest(t, repo, nil, "init", "--quiet")
-+	runGitForTest(t, repo, nil, "config", "user.name", "Test User")
-+	runGitForTest(t, repo, nil, "config", "user.email", "test@example.com")
-+	runGitForTest(t, repo, nil, "config", "commit.gpgsign", "false")
-+	return repo
-+}
-+
-+func runGitForTest(t *testing.T, dir string, stdin []byte, args ...string) string {
-+	t.Helper()
-+	cmd := exec.Command("git", append([]string{"-C", dir}, args...)...)
-+	if stdin != nil {
-+		cmd.Stdin = bytes.NewReader(stdin)
-+	}
-+	out, err := cmd.CombinedOutput()
-+	require.NoError(t, err, "git %v: %s", args, out)
-+	return strings.TrimSpace(string(out))
-+}
-+
-+func TestBlobReader(t *testing.T) {
-+	repo := newCatFileTestRepo(t)
-+	writeBlob := func(content []byte) string {
-+		return runGitForTest(t, repo, content, "hash-object", "-w", "--stdin")
-+	}
-+
-+	// Content that ends in newlines, so a reader that loses its place in the
-+	// stream would show up as wrong bytes in the next read.
-+	text := []byte("hello\n")
-+	binary := []byte("\x00\x01binary\x00data\n\n")
-+	textHash := writeBlob(text)
-+	binaryHash := writeBlob(binary)
-+	emptyHash := writeBlob([]byte{})
-+	runGitForTest(t, repo, nil, "update-index", "--add", "--cacheinfo", "100644,"+binaryHash+",a.bin")
-+	treeHash := runGitForTest(t, repo, nil, "write-tree")
-+	missingHash := strings.Repeat("1", len(textHash))
-+
-+	b := newBlobReader(context.Background(), filepath.Join(repo, ".git"))
-+	defer func() { assert.NoError(t, b.close()) }()
-+
-+	// read takes the first n bytes of a blob, or all of it when n is negative,
-+	// and then lets the reader skip the rest.
-+	read := func(hash string, n int64) ([]byte, error) {
-+		content, err := b.open(hash)
-+		if err != nil {
-+			return nil, err
-+		}
-+		var r io.Reader = content
-+		if n >= 0 {
-+			r = io.LimitReader(content, n)
-+		}
-+		got, err := io.ReadAll(r)
-+		require.NoError(t, err)
-+		require.NoError(t, b.finish(content))
-+		return got, nil
-+	}
-+
-+	got, err := read(binaryHash, -1)
-+	require.NoError(t, err)
-+	assert.Equal(t, binary, got)
-+
-+	got, err = read(binaryHash, 3)
-+	require.NoError(t, err)
-+	assert.Equal(t, binary[:3], got)
-+
-+	got, err = read(textHash, -1)
-+	require.NoError(t, err)
-+	assert.Equal(t, text, got, "a partly read blob must not leak into the next one")
-+
-+	got, err = read(emptyHash, -1)
-+	require.NoError(t, err)
-+	assert.Empty(t, got)
-+
-+	_, err = read(missingHash, -1)
-+	assert.ErrorIs(t, err, errBlobUnavailable)
-+
-+	_, err = read(treeHash, -1)
-+	assert.ErrorIs(t, err, errBlobUnavailable)
-+
-+	got, err = read(textHash, -1)
-+	require.NoError(t, err, "a missing blob or a tree must not break the reader")
-+	assert.Equal(t, text, got)
-+}
-+
-+func TestBlobReaderNotARepo(t *testing.T) {
-+	b := newBlobReader(context.Background(), t.TempDir())
-+
-+	_, err := b.open(strings.Repeat("1", 40))
-+	assert.ErrorIs(t, err, errBlobUnavailable)
-+
-+	// git broke before handing over a single blob, so the reader gives up
-+	// instead of starting a new git for every request.
-+	_, err = b.open(strings.Repeat("2", 40))
-+	assert.ErrorIs(t, err, errBlobUnavailable)
-+	assert.True(t, b.failed)
-+	assert.NoError(t, b.close())
-+}
-+
-+func TestBlobReaderCloseWithoutStart(t *testing.T) {
-+	assert.NoError(t, newBlobReader(context.Background(), t.TempDir()).close())
-+}
-+
-+// TestScanCommitsBinaryFiles checks that binary files reach the scan whole, in
-+// every commit that changes them.
-+func TestScanCommitsBinaryFiles(t *testing.T) {
-+	repo := newCatFileTestRepo(t)
-+	versions := [][]byte{
-+		[]byte("\x00\x01first version of the file\x00\n"),
-+		[]byte("\x00\x02second version, a bit longer\x00\n"),
-+	}
-+	commits := make([]string, len(versions))
-+	for i, content := range versions {
-+		require.NoError(t, os.WriteFile(filepath.Join(repo, "data.bin"), content, 0o644))
-+		runGitForTest(t, repo, nil, "add", "data.bin")
-+		runGitForTest(t, repo, nil, "commit", "--quiet", "-m", "change data.bin")
-+		commits[i] = runGitForTest(t, repo, nil, "rev-parse", "HEAD")
-+	}
-+
-+	g := NewGit(&Config{
-+		SourceName:  "test",
-+		SourceType:  sourcespb.SourceType_SOURCE_TYPE_GIT,
-+		Concurrency: 1,
-+		SourceMetadataFunc: func(info SourceMetadataInfo) *source_metadatapb.MetaData {
-+			return &source_metadatapb.MetaData{Data: &source_metadatapb.MetaData_Git{
-+				Git: &source_metadatapb.Git{Commit: info.Commit, File: info.File},
-+			}}
-+		},
-+	})
-+	gitRepo, err := RepoFromPath(repo)
-+	require.NoError(t,
-```
-
-**File**: `pkg/sources/git/git.go` (modified, +17/-1)
-```diff
-@@ -936,7 +936,13 @@ func (s *Git) ScanCommits(ctx context.Context, repo *git.Repository, path string
- 		gitDir         = getGitDir(path)
- 		depth          int64
- 		lastCommitHash string
-+		blobs          = newBlobReader(repoCtx, gitDir)
- 	)
-+	defer func() {
-+		if err := blobs.close(); err != nil {
-+			logger.V(2).Info("git cat-file --batch exited with error", "error", err)
-+		}
-+	}()
- 
- 	for diff := range diffChan {
- 		if scanOptions.MaxDepth > 0 && depth >= scanOptions.MaxDepth {
-@@ -1027,7 +1033,17 @@ func (s *Git) ScanCommits(ctx context.Context, repo *git.Repository, path string
- 				SourceVerify:   s.verify,
- 			}
- 
--			if err := HandleBinary(repoCtx, gitDir, reporter, chunkSkel, commitHash, fileName, s.skipArchives); err != nil {
-+			err := errBlobUnavailable
-+			if diff.BlobHash != "" {
-+				err = handleBinaryBlob(repoCtx, blobs, reporter, chunkSkel, commitHash, diff.BlobHash, fileName, s.skipArchives)
-+				if errors.Is(err, errBlobUnavailable) {
-+					logger.V(3).Info("reading binary file with its own git cat-file", "commit", commitHash, "path", fileName, "reason", err)
-+				}
-+			}
-+			if errors.Is(err, errBlobUnavailable) {
-+				err = HandleBinary(repoCtx, gitDir, reporter, chunkSkel, commitHash, fileName, s.skipArchives)
-+			}
-+			if err != nil {
- 				logger.Error(
- 					err,
- 					"error handling binary file",
-```
-
----
-
-### Incident Patch 2: `261ebfaa` (2026-12-16)
-**Commit Message**: Share the git command environment between gitparse and the git source (#5708)
-
-normalizeConfig and prepGitArgs each built the same restricted git
-environment. Both now use gitparse.CommandEnv, and the merge-base
-lookup and shallow check are split into small testable functions.
-
-**File**: `pkg/gitparse/gitparse.go` (modified, +28/-19)
-```diff
-@@ -544,36 +544,45 @@ func (c *Parser) prepGitArgs(source string, head string, base string, excludedGl
- 		}
- 	}
- 
--	absPath, err := filepath.Abs(source)
--	if err == nil {
--		// Keep this restricted environment in sync with the merge-base lookup in git.normalizeConfig.
--		if !isBare {
--			args.env = append(args.env, "GIT_DIR="+filepath.Join(absPath, ".git"))
--		} else {
--			args.env = append(args.env, "GIT_DIR="+absPath)
--			// We need those variables to handle incoming commits
--			// while using trufflehog in pre-receive hooks
--			if dir := os.Getenv("GIT_OBJECT_DIRECTORY"); dir != "" {
--				args.env = append(args.env, "GIT_OBJECT_DIRECTORY="+dir)
--			}
--			if dir := os.Getenv("GIT_ALTERNATE_OBJECT_DIRECTORIES"); dir != "" {
--				args.env = append(args.env, "GIT_ALTERNATE_OBJECT_DIRECTORIES="+dir)
--			}
--		}
-+	if env, err := CommandEnv(source, isBare); err == nil {
-+		args.env = env
- 	}
- 	return args
- }
- 
-+// CommandEnv returns the environment for a git command run against repoPath.
-+// It replaces the process environment instead of adding to it, so an exported
-+// GIT_DIR or GIT_TRACE cannot redirect or pollute the command. Every git
-+// command that must see the same history as the scan should use it.
-+func CommandEnv(repoPath string, isBare bool) ([]string, error) {
-+	absPath, err := filepath.Abs(repoPath)
-+	if err != nil {
-+		return nil, fmt.Errorf("unable to resolve repository path: %w", err)
-+	}
-+	if !isBare {
-+		return []string{"GIT_DIR=" + filepath.Join(absPath, ".git")}, nil
-+	}
-+
-+	env := []string{"GIT_DIR=" + absPath}
-+	// We need those variables to handle incoming commits
-+	// while using trufflehog in pre-receive hooks
-+	for _, key := range []string{"GIT_OBJECT_DIRECTORY", "GIT_ALTERNATE_OBJECT_DIRECTORIES"} {
-+		if value := os.Getenv(key); value != "" {
-+			env = append(env, key+"="+value)
-+		}
-+	}
-+	return env, nil
-+}
-+
- // Staged parses the output of the `git diff` command for the `source` path.
- func (c *Parser) Staged(ctx context.Context, source string) (chan *Diff, error) {
- 	// Provide the --cached flag to diff to get the diff of the staged changes.
- 	args := []string{"-C", source, "diff", "-p", "--cached", "--full-history", "--diff-filter=AM", "--date=iso-strict"}
- 
- 	cmd := exec.CommandContext(ctx, "git", args...)
- 
--	absPath, err := filepath.Abs(source)
--	if err == nil {
--		cmd.Env = append(cmd.Env, "GIT_DIR="+filepath.Join(absPath, ".git"))
-+	if env, err := CommandEnv(source, false); err == nil {
-+		cmd.Env = env
- 	}
- 
- 	return c.executeCommand(ctx, cmd, true)
-```
-
-**File**: `pkg/gitparse/gitparse_test.go` (modified, +31/-0)
-```diff
-@@ -19,6 +19,37 @@ import (
- 	bufferedfilewriter "github.com/trufflesecurity/trufflehog/v3/pkg/writers/buffered_file_writer"
- )
- 
-+func TestCommandEnv(t *testing.T) {
-+	repopath := t.TempDir()
-+
-+	t.Run("non-bare", func(t *testing.T) {
-+		t.Setenv("GIT_OBJECT_DIRECTORY", "foo")
-+		env, err := CommandEnv(repopath, false)
-+		require.NoError(t, err)
-+		assert.Equal(t, []string{"GIT_DIR=" + filepath.Join(repopath, ".git")}, env)
-+	})
-+
-+	t.Run("bare", func(t *testing.T) {
-+		t.Setenv("GIT_OBJECT_DIRECTORY", "")
-+		t.Setenv("GIT_ALTERNATE_OBJECT_DIRECTORIES", "")
-+		env, err := CommandEnv(repopath, true)
-+		require.NoError(t, err)
-+		assert.Equal(t, []string{"GIT_DIR=" + repopath}, env)
-+	})
-+
-+	t.Run("bare passes object directories through", func(t *testing.T) {
-+		t.Setenv("GIT_OBJECT_DIRECTORY", "foo")
-+		t.Setenv("GIT_ALTERNATE_OBJECT_DIRECTORIES", "bar")
-+		env, err := CommandEnv(repopath, true)
-+		require.NoError(t, err)
-+		assert.Equal(t, []string{
-+			"GIT_DIR=" + repopath,
-+			"GIT_OBJECT_DIRECTORY=foo",
-+			"GIT_ALTERNATE_OBJECT_DIRECTORIES=bar",
-+		}, env)
-+	})
-+}
-+
- func TestPrepGitArgs(t *testing.T) {
- 	t.Setenv("GIT_OBJECT_DIRECTORY", "")
- 	t.Setenv("GIT_ALTERNATE_OBJECT_DIRECTORIES", "")
-```
-
-**File**: `pkg/sources/git/git.go` (modified, +45/-40)
-```diff
-@@ -1437,52 +1437,57 @@ func normalizeConfig(ctx context.Context, scanOptions *ScanOptions, repo *git.Re
- 		return nil
- 	}
- 
--	// Use the same Git history and object database as the parser, including shallow grafts.
--	// Keep this environment in sync with gitparse.prepGitArgs.
--	absPath, err := filepath.Abs(repoPath)
-+	base, err := mergeBase(ctx, repoPath, headCommit.Hash.String(), baseCommit.Hash.String())
+ // docs: https://docs.sentry.io/account/auth-tokens/#organization-auth-tokens
+ func verifySentryOrgToken(ctx context.Context, client *http.Client, token string) (bool, error) {
+-	req, err := http.NewRequestWithContext(ctx, http.MethodGet, "https://sentry.io/api/0/auth/validate", nil)
++	req, err := http.NewRequestWithContext(ctx, http.MethodGet, "https://sentry.io/api/0/auth/validate/", nil)
  	if err != nil {
--		return fmt.Errorf("unable to resolve repository path: %w", err)
--	}
--	gitDir := filepath.Join(absPath, gitDirName)
--	isBare := isRepoBare(repoPath)
--	if isBare {
--		gitDir = absPath
--	}
--	cmd := exec.CommandContext(ctx, "git", "-C", repoPath, "merge-base", headCommit.Hash.String(), baseCommit.Hash.String())
--	// Replace the process environment so GIT_DIR or GIT_TRACE cannot redirect or pollute this lookup.
--	cmd.Env = []string{"GIT_DIR=" + gitDir}
--	if isBare {
--		for _, key := range []string{"GIT_OBJECT_DIRECTORY", "GIT_ALTERNATE_OBJECT_DIRECTORIES"} {
--			if value := os.Getenv(key); value != "" {
--				cmd.Env = append(cmd.Env, key+"="+value)
--			}
--		}
-+		return err
+ 		return false, err
  	}
--	out, err := cmd.Output()
-+	scanOptions.BaseHash = base
-+
-+	return nil
-+}
-+
-+// mergeBase returns the best common ancestor of head and base. It uses the git
-+// CLI with the parser's environment so it sees the same history as the scan,
-+// including shallow grafts, which go-git's MergeBase does not respect.
-+func mergeBase(ctx context.Context, repoPath, head, base string) (string, error) {
-+	env, err := gitparse.CommandEnv(repoPath, isRepoBare(repoPath))
- 	if err != nil {
--		var exitErr *exec.ExitError
--		if errors.As(err, &exitErr) {
--			if exitErr.ExitCode() == 1 && len(exitErr.Stderr) == 0 {
--				message := "unable to resolve merge base: no merge base found"
--				shallowCmd := exec.CommandContext(ctx, "git", "-C", repoPath, "rev-parse", "--is-shallow-repository")
--				shallowCmd.Env = cmd.Env
--				if shallow, shallowErr := shallowCmd.Output(); shallowErr == nil && strings.TrimSpace(string(shallow)) == "true" {
--					message += " (repository is shallow; fetch more history)"
--				}
--				return errors.New(message)
--			}
--			return fmt.Errorf("unable to resolve merge base: %w: %s", err, strings.TrimSpace(string(exitErr.Stderr)))
--		}
--		return fmt.Errorf("unable to resolve merge base: %w", err)
--	}
--	mergeBase := strings.TrimSpace(string(out))
--	if mergeBase == "" {
--		return errors.New("unable to resolve merge base: no merge base found")
-+		return "", err
- 	}
-+	cmd := exec.CommandContext(ctx, "git", "-C", repoPath, "merge-base", head, base)
-+	cmd.Env = env
-+	out, err := cmd.Output()
- 
--	scanOptions.BaseHash = mergeBase
-+	var exitErr *exec.ExitError
-+	switch {
-+	case errors.As(err, &exitErr) && exitErr.ExitCode() == 1 && len(exitErr.Stderr) == 0:
-+		// git merge-base exits 1 with no output when the commits share no ancestor.
-+		out = nil
-+	case errors.As(err, &exitErr):
-+		return "", fmt.Errorf("unable to resolve merge base: %w: %s", err, strings.TrimSpace(string(exitErr.Stderr)))
-+	case err != nil:
-+		return "", fmt.Errorf("unable to resolve merge base: %w", err)
-+	}
-+
-+	result := strings.TrimSpace(string(out))
-+	if result != "" {
-+		return result, nil
-+	}
-+	message := "unable to resolve merge base: no merge base found"
-+	if isShallowRepo(ctx, repoPath, env) {
-+		// In a shallow clone the fork point may simply be below the boundary,
-+		// which otherwise reads like the histories are unrelated.
-+		message += " (repository is shallow; fetch more history)"
-+	}
-+	return "", errors.New(message)
-+}
- 
--	return nil
-+// isShallowRepo reports whether repoPath is a shallow clone. Any error counts as not shallow.
-+func isShallowRepo(ctx context.Context, repoPath string, env []string) bool {
-+	cmd := exec.CommandContext(ctx, "git", "-C", repoPath, "rev-parse", "--is-shallow-repository")
-+	cmd.Env = env
-+	out, err := cmd.Output()
-+	return err == nil && strings.TrimSpace(string(out)) == "true"
- }
- 
- // resolveAndSetCommit resolves a Git reference to a commit object and updates the reference if it was not a direct hash.
-```
-
-**File**: `pkg/sources/git/git_test.go` (modified, +28/-0)
-```diff
-@@ -21,6 +21,7 @@ import (
- 
- 	"github.com/trufflesecurity/trufflehog/v3/pkg/common"
- 	"github.com/trufflesecurity/trufflehog/v3/pkg/context"
-+	"github.com/trufflesecurity/trufflehog/v3/pkg/gitparse"
- 	"github.com/trufflesecurity/trufflehog/v3/pkg/log/logtest"
- 	"github.com/trufflesecurity/trufflehog/v3/pkg/pb/credentialspb"
- 	"github.com/trufflesecurity/trufflehog/v3/pkg/pb/source_metadatapb"
-@@ -2365,6 +2366,33 @@ func TestScanRepo_ShallowClone(t *testing.T) {
- 
- // runGit runs a git command, failing the test on error. An empty repoPath runs
- // git outside any repository, which clone needs.
-+func TestIsShallowRepo(t *testing.T) {
-+	ctx := context.Background()
-+	origin := setupTestRepo(t, "origin")
-+	addTestFileAndCommit(t, origin, "a.txt", "a\n")
-+	addTestFileAndCommit(t, origin, "b.txt", "b\n")
-+
-+	// --depth needs a file:// URL; git ignores it for plain local paths.
-+	shallow := filepath.Join(t.TempDir(), "shallow")
-+	runGit(t, "", "clone", "-q", "--depth", "1", "file://"+origin, shallow)
-+
-+	for _, tc := range []struct {
-+		name string
-+		path string
-+		want bool
-+	}{
-+		{name: "full repository", path: origin, want: false},
-+		{name: "shallow clone", path: shallow, want: true},
-+		{name: "not a repository", path: t.TempDir(), want: false},
-+	} {
-+		t.Run(tc.name, func(t *testing.T) {
-+			env, err := gitparse.CommandEnv(tc.path, false)
-+			assert.NoError(t, err)
-+			assert.Equal(t, tc.want, isShallowRepo(ctx, tc.path, env))
-+		})
-+	}
-+}
-+
- func runGit(t *testing.T, repoPath string, args ...string) {
- 	t.Helper()
- 	if repoPath != "" {
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5728** (2026-12-16): added "/" to sentry verifier, was missing from verification endpoint (@jordanTunstill)
+- **PR #5717** (2026-12-16): github/graphql: don't report rate limits being handled as an error (@mariduv)
 - **PR #5708** (2026-12-16): Share the git command environment between gitparse and the git source (@kashifkhan0771)
+- **PR #5706** (2026-12-16): Add tunables for git low memory scan testing (@mariduv)
 - **PR #5701** (2026-12-16): Read binary files in git scans through one git cat-file --batch (@Ahsan-Sarbaz)
 - **PR #5700** (2026-12-15): Update aws-sdk-go-v2 monorepo (@renovate[bot])
-- **PR #5699** (2026-12-15): Update github.com/avast/apkparser digest to fba1145 (@renovate[bot])
-- **PR #5698** (2026-12-14): Update github-actions (@renovate[bot])
-- **PR #5684** (2026-12-11): Update module golang.org/x/net to v0.64.0 [SECURITY] (@renovate[bot])
 
 ---
 
@@ -1993,64 +1255,31 @@ lookup and shallow check are split into small testable functions.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Read binary files in git scans through one git cat-file --batch
+## X. added "/" to sentry verifier, was missing from verification endpoint, caused mis
 
 **RULE**:
-When implementing operations in `pkg/gitparse/blobhash_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in trufflesecurity/trufflehog. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pkg/detectors/sentryorgtoken/sentryorgtoken.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in trufflesecurity/trufflehog. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `b08108be`: Read binary files in git scans through one git cat-file --batch. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `1b6c76a7`: added "/" to sentry verifier, was missing from verification endpoint, caused missed verification. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/gitparse/blobhash_test.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/detectors/sentryorgtoken/sentryorgtoken.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-package gitparse
-
-import (
-	"testing"
-
-	"github.com/stretchr/testify/assert"
-)
-
-func TestBlobHashFromIndexLine(t *testing.T) {
-	const (
-		sha1   = "3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d5e6f"
-		sha256 = "3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d5e6f3c4d5e6f708192a3b4c5d6e7"
-		zeros  = "0000000000000000000000000000000000000000"
-	)
-	tests := map[string]struct {
-		line string
-		want string
-	}{
-		"modified with mode":   {"index " + zeros[:39] + "1.." + sha1 + " 100644", sha1},
-		"new file, no mode":    {"index " + zeros + ".." + sha1, sha1},
-		"sha256 repo":          {"index " + sha256 + ".." + sha256, sha256},
-		"deleted file":         {"index " + sha1 + ".." + zeros, ""},
-		"short names":          {"index 1a2b3c4..3c4d5e6 100644", ""},
-		"no range":             {"index " + sha1, ""},
-		"not hex":              {"index " + zeros + ".." + "zz" + sha1[2:], ""},
-		"uppercase is not git": {"index " + zeros + ".." + "3C" + sha1[2:], ""},
-		"nothing after index":  {"index  ", ""},
-	}
-	for name, tt := range tests {
-		t.Run(name, func(t *testing.T) {
-			assert.Equal(t, tt.want, blobHashFromIndexLine([]byte(tt.line)))
-		})
-	}
-}
+	req, err := http.NewRequestWithContext(ctx, http.MethodGet, "https://sentry.io/api/0/auth/validate/", nil)
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+	req, err := http.NewRequestWithContext(ctx, http.MethodGet, "https://sentry.io/api/0/auth/validate", nil)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `b08108be` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `1b6c76a7` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

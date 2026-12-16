@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-16T23:30:07.688Z",
+  "last_updated": "2026-12-16T23:44:01.060Z",
   "total_records": 4242,
   "domains": {
     "A": {
@@ -11776,8 +11776,8 @@
       "title": "Architecture Intelligence: weaviate/weaviate Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-weaviate-weaviate-architecture-intelligence-weaviate-weaviate-core-invariants.md",
       "repository": "weaviate/weaviate",
-      "content_hash": "e9f9e54a24f1406c9864776bb66d3c3c9a0a32463e4f18e16d6b4eac1a6fb254",
-      "created_at": "2026-12-15T18:29:23.602Z"
+      "content_hash": "6d9a6d89eb04e308ee415407e1157bb76edcfad5912a5baf458eb2d3750db596",
+      "created_at": "2026-12-16T23:43:49.488Z"
     },
     "DOM-K-199063A7": {
       "record_id": "DOM-K-199063A7",
@@ -11992,8 +11992,8 @@
       "title": "Architecture Intelligence: grpc/grpc-rust Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-grpc-grpc-rust-architecture-intelligence-grpc-grpc-rust-core-invariants.md",
       "repository": "grpc/grpc-rust",
-      "content_hash": "397d8cd5bbec0dc7bb8883a1c019ae6bd78a88b28bbb8116f554bcd04e50ea37",
-      "created_at": "2026-12-15T07:36:58.031Z"
+      "content_hash": "876effc3d3cf2fb3e5bec1737a748480e2d828974597162f940dee6eb00cc1e1",
+      "created_at": "2026-12-16T23:43:36.777Z"
     },
     "domain_intelligence-content-information-intelligence-mattermost-mattermost-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-mattermost-mattermost-core-invariants",
@@ -12028,8 +12028,8 @@
       "title": "Architecture Intelligence: grpc-grpc-rust-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-grpc-grpc-rust-learnings-architecture-intelligence-grpc-grpc-rust-learnings-core.md",
       "repository": "grpc-grpc-rust-learnings",
-      "content_hash": "4c92f21cffca446e98aeca62322c057ac3a5ea7bd840dcb3d4d71153b7329db3",
-      "created_at": "2026-12-15T07:37:13.543Z"
+      "content_hash": "ad00809021c7ca09b475bfdcf3752ecc39b1bfab84e35b708f12e703c67ed787",
+      "created_at": "2026-12-16T23:43:55.921Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-ista-daslab-qwen3-8-flash-next-gsq-rco-coder-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-ista-daslab-qwen3-8-flash-next-gsq-rco-coder-",
@@ -14956,8 +14956,8 @@
       "title": "Architecture Intelligence: trufflesecurity/trufflehog Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-trufflesecurity-trufflehog-architecture-intelligence-trufflesecurity-trufflehog-.md",
       "repository": "trufflesecurity/trufflehog",
-      "content_hash": "2f622eb5748706868831345b7bff402e5be926df9f13948f4afeb598f2fbb515",
-      "created_at": "2026-12-16T07:58:31.924Z"
+      "content_hash": "523a021a2f4aa1d2db53e56ba577d8c5904a3bd9fdd0d6b6acb17b2283d85c37",
+      "created_at": "2026-12-16T23:43:46.240Z"
     },
     "domain_intelligence-technical-construction-intelligence-matrixorigin-matrixone-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-matrixorigin-matrixone-core-invariants",
@@ -30453,8 +30453,8 @@
       "title": "Research & Knowledge Intelligence: hf-ista-daslab-deepseek-v4.1-flash-1017-gsq-rco-coder-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ista-daslab-deepseek-v4-1-flash-1017-gsq-rco-coder-gguf-learnings-research-kn.md",
       "repository": "hf-ista-daslab-deepseek-v4.1-flash-1017-gsq-rco-coder-gguf-learnings",
-      "content_hash": "aabbc66b4292a3d99cbf306044d4c22856413b0b5996e866f524d9374788c736",
-      "created_at": "2026-12-08T20:13:12.181Z"
+      "content_hash": "088a1e5558ce82742e078f786ccbda7b11a8658698d01ede8fa6656e77068827",
+      "created_at": "2026-12-16T23:43:56.994Z"
     },
     "domain_intelligence-architecture-intelligence-weaviate-weaviate-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-weaviate-weaviate-learnings-core-invariants",
@@ -30507,8 +30507,8 @@
       "title": "Research & Knowledge Intelligence: ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-Coder-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ista-daslab-deepseek-v4-1-flash-1017-gsq-rco-coder-gguf-research-knowledge-in.md",
       "repository": "ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-Coder-GGUF",
-      "content_hash": "22651a3f3409eab88d20b03e2f238f68ca0c69e8a72214c38a2cb9252fb32e3c",
-      "created_at": "2026-12-08T20:12:59.178Z"
+      "content_hash": "862103ffb8718a3201c93777358ca0a1b0c4a4aa4fcb818fa228c9723d45a5d7",
+      "created_at": "2026-12-16T23:43:34.262Z"
     },
     "domain_intelligence-technical-construction-intelligence-clockworklabs-spacetimedb-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-clockworklabs-spacetimedb-core-invariants",
@@ -38797,8 +38797,8 @@
       "title": "Research & Knowledge Intelligence: skyhook-io/radar Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-skyhook-io-radar-research-knowledge-intelligence-skyhook-io-radar-core-invariant.md",
       "repository": "skyhook-io/radar",
-      "content_hash": "59af85afddf425ad1bc593a8ceedd6557b3d54ed5314982a72efd1b5600e6a42",
-      "created_at": "2026-12-02T13:01:24.607Z"
+      "content_hash": "253110a374afd5caf256d7df672c2988d5909c2b664b33d1e7cb80001aed9166",
+      "created_at": "2026-12-16T23:43:43.626Z"
     },
     "DOM-D-6E87E9F5": {
       "record_id": "DOM-D-6E87E9F5",
@@ -38848,8 +38848,8 @@
       "title": "Research & Knowledge Intelligence: skyhook-io-radar-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-skyhook-io-radar-learnings-research-knowledge-intelligence-skyhook-io-radar-lear.md",
       "repository": "skyhook-io-radar-learnings",
-      "content_hash": "7390a5e93e2ecabe3d43b4607f62853696a73e2fbb571eb923cc9434fdba5825",
-      "created_at": "2026-12-02T13:02:00.851Z"
+      "content_hash": "5118c408e582b0581bae572ecdfd2f852af7fabf86c619d38dfd49f1dac09ddc",
+      "created_at": "2026-12-16T23:44:01.060Z"
     },
     "domain_intelligence-quality-verification-intelligence-jhspetersson-fselect-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-jhspetersson-fselect-core-invariants",

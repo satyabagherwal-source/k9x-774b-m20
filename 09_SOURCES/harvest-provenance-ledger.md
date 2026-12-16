@@ -19600,3 +19600,8 @@ Every entry in this ledger must capture:
 | `learn-huggingface-nvidia-deepseek-v4-1-flash-1017-nvfp4` | `https://huggingface.co/nvidia/DeepSeek-V4.1-Flash-1017-NVFP4` | `hf-nvidia-` | Multi-dimensional audit evidence | 2026-12-16T23:29:16.399Z |
 | `learn-github-projectdiscovery-nuclei` | `https://github.com/projectdiscovery/nuclei` | `7d6d688e` | Multi-dimensional audit evidence | 2026-12-16T23:29:28.103Z |
 | `learn-dom-h-1489b840` | `project://projectdiscovery-nuclei` | `7d6d688e` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/projectdiscovery-nuclei-learnings.md` | 2026-12-16T23:30:05.104Z |
+| `learn-huggingface-ista-daslab-deepseek-v4-1-flash-1017-gsq-rco-coder-gguf` | `https://huggingface.co/ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-Coder-GGUF` | `hf-ista-da` | Multi-dimensional audit evidence | 2026-12-16T23:43:33.855Z |
+| `learn-github-grpc-grpc-rust` | `https://github.com/grpc/grpc-rust` | `a4ca215b` | Multi-dimensional audit evidence | 2026-12-16T23:43:35.996Z |
+| `learn-github-skyhook-io-radar` | `https://github.com/skyhook-io/radar` | `359f13dc` | Multi-dimensional audit evidence | 2026-12-16T23:43:42.776Z |
+| `learn-github-trufflesecurity-trufflehog` | `https://github.com/trufflesecurity/trufflehog` | `1b6c76a7` | Multi-dimensional audit evidence | 2026-12-16T23:43:45.451Z |
+| `learn-github-weaviate-weaviate` | `https://github.com/weaviate/weaviate` | `7e47152f` | Multi-dimensional audit evidence | 2026-12-16T23:43:48.731Z |

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-15T07:37:13.136Z",
+  "timestamp": "2026-12-16T23:43:55.373Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-grpc-grpc-rust-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [grpc-grpc-rust-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-15T07:37:13.136Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-16T23:43:55.373Z`  
 > **Learning ID**: `LEARN-EVO-grpc-grpc-rust-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/grpc-grpc-rust-learnings.md`  
 > **Source**: github ([https://github.com/grpc/grpc-rust](https://github.com/grpc/grpc-rust))  
-> **Source Version**: `b8ee4f11`  
+> **Source Version**: `a4ca215b`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-15T07:36:55.935Z  
+> **Timestamp**: 2026-12-16T23:43:34.045Z  
 > **Learning ID**: `learn-github-grpc-grpc-rust`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/grpc-grpc-rust-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/grpc/grpc-rust](https://github.com/grpc/grpc-rust))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-15T07:36:55.734Z  
+> **Harvest Timestamp**: 2026-12-16T23:43:34.037Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: A native gRPC client & server implementation with async/await support.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 12655 stars
+- **Stars / Engagement**: 12657 stars
 
 ---
 
@@ -1957,11 +1957,11 @@ pub(crate) mod base64 {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #3130** (2026-12-15): **grpc: register built-in LB policies, name resolvers, and transports during registry creation**
-  *Symptoms*: ## Motivation  Built-in LB policies, name resolvers, and transports were previously registered imperatively inside `ChannelBuilder::build` via `setup_registeries()` (with only `pick_first` and `round_robin` pre-registered in `GLOBAL_LB_REGISTRY`). Any code or test accessing `GLOBAL_LB_REGISTRY`, `global_registry()`, or `GLOBAL_TRANSPORT_REGISTRY` before building a `Channel`—such as standalone LB/service config parsing or unit tests—saw empty or incomplete registries and had to manually invoke registration helpers (`reg()`, `register_default_policies()`).  ## Solution  Initialize all three global registries lazily via `LazyLock` on first access, passing the registry being constructed into module-local `pub(super) fn reg(&Registry)` helpers so each implementation keeps its concrete builder/policy/config types private and avoids `LazyLock` re-entrancy.
+- **Issue #3143** (2026-12-16): **grpc: minor server-side renamings & doc/test improvements**
+  *Symptoms*: Rename:  - RecvStream::next -> recv to match the client's RecvStream  - ServerBuilder::interceptor -> with_interceptor to match normal naming conventions  Also, improve the docs on with_interceptor to be specific about the ordering of multiple calls, and assert the ordering in the existing tests that used chaining outside ServerBuilder (merged into one) and the ordering when ServerBuilder::with_interceptor is used. 
 
-- **Issue #3128** (2026-12-14): **grpc: make message downcasting sound**
-  *Symptoms*: ## Motivation  `downcast_mut` on `dyn RecvMessage` could be used to write a short-lived view into a long-lived message, causing a use-after-free in safe code (reproduced as a segfault). Both downcasts also had related holes: `_ptr_for` could be overridden by safe code to return an arbitrary pointer, and a downstream `MessageType` impl with `Target<'a> = View<'static>` could extend a borrow to `'static`, because matching used `TypeId::of::<Target<'static>>()`.  This implementation is inspired by std's [core::error::Request](https://doc.rust-lang.org/beta/core/error/struct.Request.html), which has a similar pattern.  ## Solution  - Replace the doc-hidden `unsafe fn _ptr_for` on `SendMessage` and `RecvMessage`   with safe `downcast_into` methods accepting `DowncastSlot`, defaulting to a   no-op. Implementations provide a view via `DowncastSlot::fill::<T>(view)`. The   slot stores the caller's storage as a private, type-erased trait object (like   `core::error::Request`); the only unsafe code is the cast back in `fill`,   after checking the marker's `TypeId`.  - `MessageType` is now a `'static` marker matched by its own `TypeId`, so   only the crate defining a marker controls what it downcasts to.  - `downcast_ref` and `downcast_mut` return `Option<T::Target<'_>>` by   value instead of a reference to the message's stored view.  - grpc-protobuf: add `ProtoView<M>` and `ProtoMut<M>` markers, replacing   the `MessageType` impls on `ProtoSendMessage` and `ProtoRecvMessage`.  - Add un
+- **Issue #3142** (2026-12-16): **chore: release v0.14.11**
+  *Symptoms*:    ## 🤖 New release  * `tonic`: 0.14.10 -> 0.14.11 (✓ API compatible changes) * `tonic-build`: 0.14.10 -> 0.14.11 (✓ API compatible changes) * `tonic-prost`: 0.14.10 -> 0.14.11 (✓ API compatible changes) * `tonic-health`: 0.14.10 -> 0.14.11 (✓ API compatible changes) * `tonic-types`: 0.14.10 -> 0.14.11 * `tonic-reflection`: 0.14.10 -> 0.14.11 (✓ API compatible changes) * `tonic-prost-build`: 0.14.10 -> 0.14.11 (✓ API compatible changes) * `tonic-web`: 0.14.10 -> 0.14.11  <details><summary><i><b>Changelog</b></i></summary><p>  ## `tonic`  <blockquote>  ## [0.14.11](https://github.com/grpc/grpc-rust/compare/tonic-v0.14.10...tonic-v0.14.11) - 2026-12-15  ### Other  - Add helpers to avoid certificate copies. ([#3056](https://github.com/grpc/grpc-rust/pull/3056)) - Add documentation aronud max en/decoding size. ([#3096](https://github.com/grpc/grpc-rust/pull/3096)) - Documentation fix for hyper window sizes. ([#3053](https://github.com/grpc/grpc-rust/pull/3053)) - stop using rustls APIs deprecated in 0.23.49 ([#3137](https://github.com/grpc/grpc-rust/pull/3137)) </blockquote>  ## `tonic-build`  <blockquote>  ## [0.14.11](https://github.com/grpc/grpc-rust/compare/tonic-build-v0.14.10...tonic-build-v0.14.11) - 2026-12-15  ### Other  - Exclude double_must_use check. ([#3006](https://github.com/grpc/grpc-rust/pull/3006)) </blockquote>  ## `tonic-prost`  <blockquote>  ## [0.14.11](https://github.com/grpc/grpc-rust/compare/tonic-prost-v0.14.10...tonic-prost-v0.14.11) - 2026-12-15  ### 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1978,548 +1978,213 @@ pub(crate) mod base64 {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `34e738c6` (2026-12-14)
-**Commit Message**: github: rebuild protoc-gen-grpc-rust when its dependencies change (#3123)
+### Incident Patch 1: `0d428c3c` (2026-12-15)
+**Commit Message**: tonic_build: Exclude double_must_use check. (#3006)
 
-The protoc binaries cache key only included the plugin's C++ sources and
-build.rs, so the cached binaries were reused even when the plugin's
-dependencies (notably the cmake crate, which drives the C++ build)
-changed, and those dependencies were only exercised when the C++ sources
-changed.
+## Motivation
 
-Move the logic for restoring and building the cached binaries into a
-local composite action, .github/actions/protoc-cache, which every job
-that needs them now uses in place of its copy of the cache and PATH
-steps. Its cache key adds protoc-gen-grpc-rust's resolved normal and
-build dependencies (versions and features) in the generated Cargo.lock
-to the existing hash of the C++ sources and build.rs. The
-build-protoc-plugin job uses it with `build: true`, which only checks
-whether the binaries are cached and builds and caches them if not. Other
-jobs restore them and add them to PATH, and now fail immediately with a
-cache miss error if they aren't cached, instead of failing later for
-lack of protoc.
+#2906 cites that clippy flags `double_must_use` violations. 
 
-The msrv, doc, doc-test and external-types jobs, which also restore the
-cache, now properly wait for build-protoc-plugin as well
+## Solution
 
-**File**: `.github/actions/protoc-cache/action.yml` (added, +84/-0)
+Exclude this from the list of clippy checks.
+
+There isn't really another clean way to do this. We can't remove
+`must_use` from the builder, which is sometimes wrapping another
+`must_use` but sometimes not - and the results here require the tag.
+Using reason strings is incomplete; it won't silence it on
+`#[async_trait]`. Bumping that dependency is also not a trivial option,
+since it forces a migration to `syn 3`. (That is also an incomplete
+option since it won't cover situations where users apply it to their own
+`client_attribute` or `server_attribute`. Thus, we are left with
+excluding that check in these places.
+
+**File**: `grpc/src/generated/grpc_examples_echo.rs` (modified, +2/-0)
 ```diff
-@@ -0,0 +1,84 @@
-+name: protoc cached binaries
-+description: >-
-+  Restores the protoc and protoc-gen-grpc-rust binaries from the cache and
-+  adds them to PATH, failing if they aren't cached.  With `build: true`,
-+  instead builds and caches them if they aren't cached yet, without restoring
-+  them.  Requires the repository to be checked out, the generated Cargo.lock
-+  to be present, and Rust to be installed.
-+inputs:
-+  build:
-+    description: >-
-+      Whether to build the binaries if they aren't cached.  If false and they
-+      aren't cached, the action fails.
-+    default: "false"
-+runs:
-+  using: composite
-+  steps:
-+    - name: List protoc-gen-grpc-rust's resolved dependencies
-+      # Part of the cache key, along with the C++ sources and build script, so
-+      # the binaries are rebuilt when the plugin's dependencies (e.g. the cmake
-+      # crate, which drives the C++ build) change.  Written under target/ (which
-+      # is gitignored) so that hashFiles() can include it in the key.
-+      shell: bash
-+      run: |
-+        mkdir -p target
-+        cargo tree --locked -p protoc-gen-grpc-rust -e normal,build \
-+          --prefix none --format '{p} {f}' | sed 's/ ([^)]*)//' | sort -u \
-+          | tee target/protoc-gen-grpc-rust-deps.txt
-+    - name: Compute cache key
-+      id: key
-+      shell: bash
-+      run: echo "key=protoc-binaries-${{ runner.os }}-${{ hashFiles('protoc-gen-grpc-rust/src/cpp_source/**', 'protoc-gen-grpc-rust/build.rs', 'target/protoc-gen-grpc-rust-deps.txt') }}" >> "$GITHUB_OUTPUT"
-+
-+    # Without `build: true`: restore only, and fail if the binaries aren't
-+    # cached (the build-protoc-plugin job should have cached them).
-+    - uses: actions/cache/restore@v4
-+      if: inputs.build != 'true'
-+      with:
-+        path: protoc-cache
-+        key: ${{ steps.key.outputs.key }}
-+        fail-on-cache-miss: true
-+    - name: Add cached binaries to PATH
-+      if: inputs.build != 'true'
-+      shell: bash
-+      run: echo "${{ github.workspace }}/protoc-cache/bin" >> "$GITHUB_PATH"
-+
-+    # With `build: true`: check whether the binaries are cached, and if not,
-+    # build them; they're then saved to the cache at the end of the job.
-+    - uses: actions/cache@v4
-+      if: inputs.build == 'true'
-+      id: cache
-+      with:
-+        path: protoc-cache
-+        key: ${{ steps.key.outputs.key }}
-+        lookup-only: true
-+    - uses: Swatinem/rust-cache@v2
-+      if: inputs.build == 'true' && steps.cache.outputs.cache-hit != 'true'
-+      with:
-+        cache-targets: "false"
-+    - name: Build protoc-gen-grpc-rust
-+      if: inputs.build == 'true' && steps.cache.outputs.cache-hit != 'true'
-+      shell: bash
-+      env:
-+        # CI skips building the plugin by default and uses these cached
-+        # binaries instead; this is the only step that actually builds it.
-+        PROTOC_GEN_GRPC_RUST_NO_BUILD: ""
-+      run: |
-+        cargo build -p protoc-gen-grpc-rust --release
-+        # An example binary in protoc-gen-grpc-rust prints the location of
-+        # output directory.  Copy the binaries we need from there.
-+        bin_dir=$(cargo run -q -p protoc-gen-grpc-rust --release --example print_bin_dir)
-+        # On Windows, this is a native path (e.g. D:\...); convert it.
-+        if command -v cygpath >/dev/null; then
-+          bin_dir=$(cygpath -u "$bin_dir")
-+        fi
-+        echo "protoc-gen-grpc-rust bin directory: $bin_dir"
-+        if [ ! -d "$bin_dir" ]; then
-+          echo "protoc-gen-grpc-rust bin directory does not exist"
-+          exit 1
-+        fi
-+        mkdir -p protoc-cache
-+        # Copy the whole install directory (bin/ and include/).
-+        cp -r "$bin_dir/../." protoc-cache/
-+        echo "Cached files:"
-+        find protoc-cache/ -type f -exec ls -lh {} +
+@@ -19,6 +19,7 @@ pub mod echo_client {
+         missing_docs,
+         clippy::wildcard_imports,
+         clippy::let_unit_value,
++        clippy::double_must_use,
+     )]
+     use tonic::codegen::*;
+     use tonic::codegen::http::Uri;
+@@ -205,6 +206,7 @@ pub mod echo_server {
+         missing_docs,
+         clippy::wildcard_imports,
+         clippy::let_unit_value,
++        clippy::double_must_use,
+     )]
+     use tonic::codegen::*;
+     /// Generated trait containing gRPC methods that should be implemented for use with EchoServer.
 ```
 
-**File**: `.github/workflows/CI.yml` (modified, +16/-111)
+**File**: `tonic-build/src/client.rs` (modified, +1/-0)
 ```diff
-@@ -81,50 +81,15 @@ jobs:
-     strategy:
-       matrix:
-         os: [ubuntu-latest, macOS-latest, windows-latest]
--    env:
--      # By default we skip building this plugin; this is the only rule that
--      # needs to actually build it.
--      PROTOC_GEN_GRPC_RUST_NO_BUILD: ""
-     steps:
-       - uses: actions/checkout@v6
-       - uses: actions/download-artifact@v4
-         with:
-           name: Cargo.lock
--      - uses: actions/cache@v4
--        id: protoc-binaries-cache
--        with:
--          path: protoc-cache
--          key: protoc-binaries-${{ runner.os }}-${{ hashFiles('protoc-gen-grpc-rust/src/cpp_source/**', 'protoc-gen-grpc-rust/build.rs') }}
-       - uses: hecrj/setup-rust-action@v2
--        if: steps.protoc-binaries-cache.outputs.cache-hit != 'true'
--      - uses: Swatinem/rust-cache@v2
--        if: steps.protoc-binaries-cache.outputs.cache-hit != 'true'
-+      - uses: ./.github/actions/protoc-cache
-         with:
--          cache-targets: "false"
--      - name: Build protoc-gen-grpc-rust
--        if: steps.protoc-binaries-cache.outputs.cache-hit != 'true'
--        run: cargo build -p protoc-gen-grpc-rust --release
--      - name: Populate cache directory if needed
--        if: steps.protoc-binaries-cache.outputs.cache-hit != 'true'
--        shell: bash
--        run: |
--          # An example binary in protoc-gen-grpc-rust prints the location of
--          # output directory.  Copy the binaries we need from there.
--          bin_dir=$(cargo run -q -p protoc-gen-grpc-rust --release --example print_bin_dir)
--          # On Windows, this is a native path (e.g. D:\...); convert it.
--          if command -v cygpath >/dev/null; then
--            bin_dir=$(cygpath -u "$bin_dir")
--          fi
--          echo "protoc-gen-grpc-rust bin directory: $bin_dir"
--          if [ ! -d "$bin_dir" ]; then
--            echo "protoc-gen-grpc-rust bin directory does not exist"
--            exit 1
--          fi
--          mkdir -p protoc-cache
--          # Copy the whole install directory (bin/ and include/).
--          cp -r "$bin_dir/../." protoc-cache/
--          echo "Cached files:"
--          find protoc-cache/ -type f -exec ls -lh {} +
-+          build: true
+@@ -76,6 +76,7 @@ pub(crate) fn generate_internal<T: Service>(
+                 clippy::wildcard_imports,
+                 // will trigger if compression is disabled
+                 clippy::let_unit_value,
++                clippy::double_must_use,
+             )]
+             use tonic::codegen::*;
+             use tonic::codegen::http::Uri;
+```
+
+**File**: `tonic-build/src/server.rs` (modified, +1/-0)
+```diff
+@@ -129,6 +129,7 @@ pub(crate) fn generate_internal<T: Service>(
+                 clippy::wildcard_imports,
+                 // will trigger if compression is disabled
+                 clippy::let_unit_value,
++                clippy::double_must_use,
+             )]
+             use tonic::codegen::*;
  
-   clippy:
-     runs-on: ubuntu-latest
-@@ -137,16 +102,10 @@ jobs:
-     - uses: hecrj/setup-rust-action@v2
-       with:
-         components: clippy
--    - uses: actions/cache@v4
--      with:
--        path: protoc-cache
--        key: protoc-binaries-${{ runner.os }}-${{ hashFiles('protoc-gen-grpc-rust/src/cpp_source/**', 'protoc-gen-grpc-rust/build.rs') }}
--    - name: Add cached binaries to PATH
--      shell: bash
--      run: echo "${{ github.workspace }}/protoc-cache/bin" >> $GITHUB_PATH
-     - uses: Swatinem/rust-cache@v2
-       with:
-         cache-targets: "false"
-+    - uses: ./.github/actions/protoc-cache
-     - run: cargo clippy --workspace --all-features --all-targets
- 
-   codegen:
-@@ -158,16 +117,10 @@ jobs:
-       with:
-         name: Cargo.lock
-     - uses: hecrj/setup-rust-action@v2
--    - uses: actions/cache@v4
--      with:
--        path: protoc-cache
--        key: protoc-binaries-${{ runner.os }}-${{ hashFiles('protoc-gen-grpc-rust/src/cpp_source/**', 'protoc-gen-grpc-rust/build.rs') }}
--    - name: Add cached binaries to PATH
--      shell: bash
--      run: echo "${{ github.workspace }}/protoc-cache/bin" >> $GITHUB_PATH
-     - uses: Swatinem/rust-cache@v2
-       with:
-         cache-targets: "false"
-+    - uses: ./.github/actions/protoc-cache
-     - run: cargo run --package codegen
-     - run: git diff --exit-code
- 
-@@ -184,16 +137,10 @@ jobs:
-         toolchain: nightly-2026-02-22
-     - uses: taiki-e/install-action@cargo-hack
-     - uses: taiki-e/install-action@cargo-udeps
--    - uses: actions/cache@v4
--      with:
--        path: protoc-cache
--        key: protoc-binaries-${{ runner.os }}-${{ hashFiles('protoc-gen-grpc-rust/src/cpp_source/**', 'protoc-gen-grpc-rust/build.rs') }}
--    - name: Add cached binaries to PATH
--      shell: bash
--      run: echo "${{ github.workspace }}/protoc-cache/bin" >> $GITHUB_PATH
-     - uses: Swatinem/rust-cache@v2
-       with:
-         cache-targets: "false"
-+    - uses: ./.github/actions/protoc-cache
-     - run: cargo hack udeps --workspace --exclude-features=_tls-any,_tonic-tls-any,tls,tls-aws-lc,tls-ring,tls-connect-info --each-feature
-     - run: cargo udeps --package tonic --features tls-ring,transport
-     - run: cargo udeps --package tonic --features tls-ring,server
-@@ -218,17 +165,11 @@ jobs:
-         name: Cargo.lock
-     - uses: hecrj/setup-rust-action@v2
-     - uses: taiki-e/install-action@cargo-hack
--    - uses: actions/cache@v4
--      with:
--        path: protoc-cache
--        key: protoc-binaries-${{ runner.os }}-${{ hashFiles('protoc-gen-grpc-rust/src/cpp_source/**', 'protoc-gen-grpc-rust/build.rs') }}
--    - name: Add cached binaries to PATH
--      shell: bash
--      run: echo "${{ github.workspace }}/protoc-cache/bin" >> $GITHUB_PATH
-     - uses: Swatinem/rust-cache@v2
-       with:
-   
+```
+
+**File**: `tonic-health/src/generated/grpc_health_v1.rs` (modified, +2/-0)
+```diff
+@@ -63,6 +63,7 @@ pub mod health_client {
+         missing_docs,
+         clippy::wildcard_imports,
+         clippy::let_unit_value,
++        clippy::double_must_use,
+     )]
+     use tonic::codegen::*;
+     use tonic::codegen::http::Uri;
+@@ -210,6 +211,7 @@ pub mod health_server {
+         missing_docs,
+         clippy::wildcard_imports,
+         clippy::let_unit_value,
++        clippy::double_must_use,
+     )]
+     use tonic::codegen::*;
+     /// Generated trait containing gRPC methods that should be implemented for use with HealthServer.
+```
+
+**File**: `tonic-reflection/src/generated/grpc_reflection_v1.rs` (modified, +2/-0)
+```diff
+@@ -152,6 +152,7 @@ pub mod server_reflection_client {
+         missing_docs,
+         clippy::wildcard_imports,
+         clippy::let_unit_value,
++        clippy::double_must_use,
+     )]
+     use tonic::codegen::*;
+     use tonic::codegen::http::Uri;
+@@ -267,6 +268,7 @@ pub mod server_reflection_server {
+         missing_docs,
+         clippy::wildcard_imports,
+         clippy::let_unit_value,
++        clippy::double_must_use,
+     )]
+     use tonic::codegen::*;
+     /// Generated trait containing gRPC methods that should be implemented for use with ServerReflectionServer.
+```
+
+**File**: `tonic-reflection/src/generated/grpc_reflection_v1alpha.rs` (modified, +2/-0)
+```diff
+@@ -152,6 +152,7 @@ pub mod server_reflection_client {
+         missing_docs,
+         clippy::wildcard_imports,
+         clippy::let_unit_value,
++        clippy::double_must_use,
+     )]
+     use tonic::codegen::*;
+     use tonic::codegen::http::Uri;
+@@ -267,6 +268,7 @@ pub mod server_reflection_server {
+         missing_docs,
+         clippy::wildcard_imports,
+         clippy::let_unit_value,
++        clippy::double_must_use,
+     )]
+     use tonic::codegen::*;
+     /// Generated trait containing gRPC methods that should be implemented for use with ServerReflectionServer.
 ```
 
 ---
 
-### Incident Patch 2: `b0e59d38` (2026-12-15)
-**Commit Message**: grpc: register built-in LB policies, name resolvers, and transports during registry creation (#3130)
+### Incident Patch 2: `37c6ece9` (2026-12-15)
+**Commit Message**: tonic: Documentation fix for hyper window sizes. (#3053)
 
 ## Motivation
 
-Built-in LB policies, name resolvers, and transports were previously
-registered imperatively inside `ChannelBuilder::build` via
-`setup_registeries()` (with only `pick_first` and `round_robin`
-pre-registered in `GLOBAL_LB_REGISTRY`). Any code or test accessing
-`GLOBAL_LB_REGISTRY`, `global_registry()`, or
-`GLOBAL_TRANSPORT_REGISTRY` before building a `Channel`—such as
-standalone LB/service config parsing or unit tests—saw empty or
-incomplete registries and had to manually invoke registration helpers
-(`reg()`, `register_default_policies()`).
+Fixes #1126. The default for window sizes is driven largely by `h2`. The
+current documentation is misleading.
 
 ## Solution
 
-Initialize all three global registries lazily via `LazyLock` on first
-access, passing the registry being constructed into module-local
-`pub(super) fn reg(&Registry)` helpers so each implementation keeps its
-concrete builder/policy/config types private and avoids `LazyLock`
-re-entrancy.
+Update the documentation to match where the defaults are actually
+derived from.
 
-**File**: `grpc-xds/src/load_balancing/wrr_locality.rs` (modified, +0/-1)
+**File**: `tonic/src/transport/channel/endpoint.rs` (modified, +4/-2)
 ```diff
-@@ -667,7 +667,6 @@ mod tests {
-     type RecordedUpdate = (ResolverUpdate, BTreeMap<String, u32>);
+@@ -372,7 +372,8 @@ impl Endpoint {
+     /// Sets the [`SETTINGS_INITIAL_WINDOW_SIZE`][spec] option for HTTP2
+     /// stream-level flow control.
+     ///
+-    /// Default is 65,535
++    /// If unset, hyper's default is used (currently 2 MiB). Has no effect when
++    /// [`Endpoint::http2_adaptive_window`] is enabled.
+     ///
+     /// [spec]: https://httpwg.org/specs/rfc9113.html#InitialWindowSize
+     pub fn initial_stream_window_size(self, sz: impl Into<Option<u32>>) -> Self {
+@@ -384,7 +385,8 @@ impl Endpoint {
  
-     fn new_env() -> TestEnv<WrrLocalityPolicy> {
--        test_utils::register_default_policies();
-         new_env_with_child(CHILD_POLICY_NAME)
+     /// Sets the max connection-level flow control for HTTP2
+     ///
+-    /// Default is 65,535
++    /// If unset, hyper's default is used (currently 5 MiB). Has no effect when
++    /// [`Endpoint::http2_adaptive_window`] is enabled.
+     pub fn initial_connection_window_size(self, sz: impl Into<Option<u32>>) -> Self {
+         Endpoint {
+             init_connection_window_size: sz.into(),
+```
+
+**File**: `tonic/src/transport/server/mod.rs` (modified, +7/-4)
+```diff
+@@ -300,7 +300,8 @@ impl<L> Server<L> {
+     /// Sets the [`SETTINGS_INITIAL_WINDOW_SIZE`][spec] option for HTTP2
+     /// stream-level flow control.
+     ///
+-    /// Default is 65,535
++    /// If unset, hyper's default is used (currently 1 MiB). Has no effect when
++    /// [`Server::http2_adaptive_window`] is enabled.
+     ///
+     /// [spec]: https://httpwg.org/specs/rfc9113.html#InitialWindowSize
+     #[must_use]
+@@ -313,7 +314,8 @@ impl<L> Server<L> {
+ 
+     /// Sets the max connection-level flow control for HTTP2
+     ///
+-    /// Default is 65,535
++    /// If unset, hyper's default is used (currently 1 MiB). Has no effect when
++    /// [`Server::http2_adaptive_window`] is enabled.
+     #[must_use]
+     pub fn initial_connection_window_size(self, sz: impl Into<Option<u32>>) -> Self {
+         Server {
+@@ -420,8 +422,9 @@ impl<L> Server<L> {
      }
  
-```
-
-**File**: `grpc/src/client/channel.rs` (modified, +0/-16)
-```diff
-@@ -77,7 +77,6 @@ use crate::client::name_resolution::config_selector::ConfigSelector;
- use crate::client::name_resolution::config_selector::DefaultConfigSelector;
- use crate::client::name_resolution::config_selector::RpcConfig;
- use crate::client::name_resolution::config_selector::SelectConfigOptions;
--use crate::client::name_resolution::dns;
- use crate::client::name_resolution::global_registry;
- use crate::client::name_resolution::proxy_resolver;
- use crate::client::name_resolution::{self};
-@@ -90,7 +89,6 @@ use crate::client::subchannel::NopBackoff;
- use crate::client::transport::GLOBAL_TRANSPORT_REGISTRY;
- use crate::client::transport::SecurityOpts;
- use crate::client::transport::TransportRegistry;
--use crate::client::transport::tonic as tonic_transport;
- use crate::core::Address;
- use crate::core::RecvMessage;
- use crate::core::SendMessage;
-@@ -276,8 +274,6 @@ impl ChannelBuilder {
-         // - error handling (inc. always-failing resolvers due to invalid targets))
-         // - testing (inc. credential and transport configuration)
- 
--        setup_registeries();
--
-         // TODO(nathanielford): Return errors here instead of panicking.
-         let target = Target::from_str(self.target.as_str()).unwrap();
-         let resolver_builder = global_registry().get(target.scheme()).unwrap();
-@@ -897,18 +893,6 @@ impl SharedConfigSelector {
-     }
- }
- 
--// Sets up the default registries for transports, name resolvers, and load
--// balancers.
--fn setup_registeries() {
--    load_balancing::register();
--    dns::reg();
--    #[cfg(unix)]
--    name_resolution::unix::reg();
--    #[cfg(target_os = "linux")]
--    name_resolution::unix_abstract::reg();
--    tonic_transport::reg();
--}
--
- #[cfg(test)]
- mod tests {
-     use std::sync::atomic::AtomicBool;
-```
-
-**File**: `grpc/src/client/load_balancing/least_request.rs` (modified, +6/-8)
-```diff
-@@ -41,7 +41,6 @@ use std::sync::Arc;
- use crate::client::ConnectivityState;
- use crate::client::load_balancing::ChannelController;
- use crate::client::load_balancing::FailingPicker;
--use crate::client::load_balancing::GLOBAL_LB_REGISTRY;
- use crate::client::load_balancing::LbConfigJson;
- use crate::client::load_balancing::LbPolicy;
- use crate::client::load_balancing::LbPolicyBuilder;
-@@ -55,6 +54,7 @@ use crate::client::load_balancing::child_manager::ChildManager;
- use crate::client::load_balancing::child_manager::ChildUpdate;
- use crate::client::load_balancing::pick_first::PickFirstBuilder;
- use crate::client::load_balancing::pick_first::PickFirstConfig;
-+use crate::client::load_balancing::registry::LbPolicyRegistry;
- use crate::client::name_resolution::Endpoint;
- use crate::client::name_resolution::ResolverUpdate;
- 
-@@ -80,7 +80,7 @@ struct LeastRequestConfigJson {
- 
- /// Validated configuration for `least_request_experimental`.
- #[derive(Debug, Clone)]
--pub(crate) struct LeastRequestConfig {
-+struct LeastRequestConfig {
-     /// Number of children randomly sampled per pick, in
-     /// `[MIN_CHOICE_COUNT, MAX_CHOICE_COUNT]`.
-     choice_count: u32,
-@@ -113,7 +113,7 @@ impl LeastRequestConfig {
- }
- 
- #[derive(Debug)]
--pub(crate) struct LeastRequestBuilder {}
-+struct LeastRequestBuilder {}
- 
- impl LbPolicyBuilder for LeastRequestBuilder {
-     type LbPolicy = LeastRequestPolicy;
-@@ -140,12 +140,11 @@ impl LbPolicyBuilder for LeastRequestBuilder {
-     }
- }
- 
--/// Register least request as an LbPolicy.
--pub(crate) fn reg() {
--    GLOBAL_LB_REGISTRY.add_builder(LeastRequestBuilder {});
-+pub(super) fn reg(registry: &LbPolicyRegistry) {
-+    registry.add_builder(LeastRequestBuilder {});
- }
- 
--pub(crate) struct LeastRequestPolicy {
-+struct LeastRequestPolicy {
-     child_manager: ChildManager<Endpoint, PickFirstBuilder>,
-     /// Outstanding request counters, one per endpoint (child).  Counters are
-     /// local to this policy instance and live as long as the endpoint remains
-@@ -561,7 +560,6 @@ mod test {
- 
-     #[test]
-     fn policy_is_registered() {
--        super::super::register();
-         let parsed =
-             ParsedLbConfig::parse(r#"[{"least_request_experimental": {"choiceCount": 3}}]"#)
-                 .unwrap();
-```
-
-**File**: `grpc/src/client/load_balancing/mod.rs` (modified, +0/-16)
-```diff
-@@ -28,7 +28,6 @@ use std::error::Error;
- use std::fmt::Debug;
- use std::fmt::Display;
- use std::sync::Arc;
--use std::sync::Once;
- 
- use crate::StatusCodeError;
- use crate::StatusError;
-@@ -62,21 +61,6 @@ pub use registry::GLOBAL_LB_REGISTRY;
- #[cfg(any(test, feature = "__internal-test-utils"))]
- pub mod test_utils;
- 
--static START: Once = Once::new();
--
--/// Registers the built-in load balancing policies into the global LB registry.
--///
--/// Only the first call has an effect; any additional ones are ignored.
--pub(crate) fn register() {
--    START.call_once(|| {
--        least_request::reg();
--        pick_first::reg();
--        priority::reg();
--        round_robin::reg();
--        weighted_target::reg();
--    });
--}
--
- /// An LB policy factory that produces LbPolicy instances used by the channel
- /// to manage connections and pick connections for RPCs.
- pub trait LbPolicyBuilder: Send + Sync + Debug + 'static {
-```
-
-**File**: `grpc/src/client/load_balancing/pick_first.rs` (modified, +3/-2)
-```diff
-@@ -49,6 +49,7 @@ use crate::client::load_balancing::Picker;
- use crate::client::load_balancing::QueuingPicker;
- use crate::client::load_balancing::WorkData;
- use crate::client::load_balancing::WorkScheduler;
-+use crate::client::load_balancing::registry::LbPolicyRegistry;
- use crate::client::load_balancing::subchannel::Subchannel;
- use crate::client::load_balancing::subchannel::SubchannelState;
- use crate::client::load_balancing::subchannel::SubchannelUpdate;
-@@ -108,8 +109,8 @@ impl LbPolicyBuilder for PickFirstBuilder {
-     }
- }
- 
--pub(crate) fn reg() {
--    super::GLOBAL_LB_REGISTRY.add_builder(PickFirstBuilder {});
-+pub(super) fn reg(registry: &LbPolicyRegistry) {
-+    registry.add_builder(PickFirstBuilder {});
- }
- 
- pub(crate) struct PickFirstPolicy {
-```
-
-**File**: `grpc/src/client/load_balancing/priority/mod.rs` (modified, +4/-5)
-```diff
-@@ -57,7 +57,6 @@ use std::time::Duration;
- use crate::client::ConnectivityState;
- use crate::client::load_balancing::ChannelController;
- use crate::client::load_balancing::FailingPicker;
--use crate::client::load_balancing::GLOBAL_LB_REGISTRY;
- use crate::client::load_balancing::LbConfigJson;
- use crate::client::load_balancing::LbPolicy;
- use crate::client::load_balancing::LbPolicyBuilder;
-@@ -70,6 +69,7 @@ use crate::client::load_balancing::child_manager::Child;
- use crate::client::load_balancing::endpoint_filtering;
- use crate::client::load_balancing::graceful_switch::GracefulSwitchLbConfig;
- use crate::client::load_balancing::graceful_switch::GracefulSwitchPolicy;
-+use crate::client::load_balancing::registry::LbPolicyRegistry;
- use crate::client::name_resolution::ResolverUpdate;
- use crate::rt::BoxedTaskHandle;
- use crate::rt::GrpcRuntime;
-@@ -83,10 +83,9 @@ const CONNECTING_TIMEOUT: Duration = Duration::from_secs(10);
- /// Retention timeout for deactivated lower-priority children (15 minutes).
- const DEACTIVATION_TIMEOUT: Duration = Duration::from_secs(15 * 60);
- 
--/// Registers the `priority_experimental` LB policy builder in the global LB
--/// registry.
--pub fn reg() {
--    GLOBAL_LB_REGISTRY.add_builder(Builder {});
-+/// Registers the `priority_experimental` LB policy builder in `registry`.
-+pub(super) fn reg(registry: &LbPolicyRegistry) {
-+    registry.add_builder(Builder {});
- }
- 
- /// Parsed configuration for the `priority_experimental` load balancing policy.
-```
-
-**File**: `grpc/src/client/load_balancing/registry.rs` (modified, +5/-2)
-```diff
-@@ -81,8 +81,11 @@ impl Default for LbPolicyRegistry {
- 
- pub static GLOBAL_LB_REGISTRY: LazyLock<LbPolicyRegistry> = LazyLock::new(|| {
-     let registry = LbPolicyRegistry::new();
--    registry.add_builder(super::pick_first::PickFirstBuilder {});
--    registry.add_builder(super::round_robin::RoundRobinBuilder {});
-+    super::least_request::reg(&registry);
-+    super::pick_first::reg(&registry);
-+    super::priority::reg(&registry);
-+    super::round_robin::reg(&registry);
-+    super::weighted_target::reg(&registry);
-     registry
- });
- 
-```
-
-**File**: `grpc/src/client/load_balancing/round_robin.rs` (modified, +4/-5)
-```diff
-@@ -30,7 +30,6 @@ use std::sync::atomic::Ordering;
- use crate::client::ConnectivityState;
- use crate::client::load_balancing::ChannelController;
- use crate::client::load_balancing::FailingPicker;
--use crate::client::load_balancing::GLOBAL_LB_REGISTRY;
- use crate::client::load_balancing::LbPolicy;
- use crate::client::load_balancing::LbPolicyBuilder;
- use crate::client::load_balancing::LbPolicyOptions;
-@@ -43,6 +42,7 @@ use crate::client::load_balancing::child_manager::ChildManager;
- use crate::client::load_balancing::child_manager::ChildUpdate;
- use crate::client::load_balancing::pick_first::PickFirstBuilder;
- use crate::client::load_balancing::pick_first::PickFirstConfig;
-+use crate::client::load_balancing::registry::LbPolicyRegistry;
- use crate::client::name_resolution::Endpoint;
- use crate::client::name_resolution::ResolverUpdate;
- 
-@@ -52,7 +52,7 @@ pub static POLICY_NAME: &str = "round_robin";
- pub(crate) struct RoundRobinConfig(PickFirstConfig);
- 
- #[derive(Debug)]
--pub(crate) struct RoundRobinBuilder {}
-+struct RoundRobinBuilder {}
- 
- impl LbPolicyBuilder for RoundRobinBuilder {
-     type LbPolicy = RoundRobinPolicy;
-@@ -196,9 +196,8 @@ impl LbPolicy for RoundRobinPolicy {
-     }
- }
- 
--/// Register round robin as a LbPolicy.
--pub(crate) fn reg() {
--    GLOBAL_LB_REGISTRY.add_builder(RoundRobinBuilder {});
-+pub(super) fn reg(registry: &LbPolicyRegistry) {
-+    registry.add_builder(RoundRobinBuilder {});
- }
- 
- #[derive(Debug)]
+     /// Sets whether to use an adaptive flow control. Defaults to false.
+-    /// Enabling this will override the limits set in http2_initial_stream_window_size and
+-    /// http2_initial_connection_window_size.
++    /// Enabling this will override the limits set in
++    /// [`Server::initial_stream_window_size`] and
++    /// [`Server::initial_connection_window_size`].
+     #[must_use]
+     pub fn http2_adaptive_window(self, enabled: Option<bool>) -> Self {
+         Server {
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #3130** (2026-12-15): grpc: register built-in LB policies, name resolvers, and transports during registry creation (@arjan-bal)
-- **PR #3128** (2026-12-14): grpc: make message downcasting sound (@dfawley)
-- **PR #3126** (2026-12-14): ci: add nightly workflow to test with the latest dependency versions (@dfawley)
-- **PR #3125** (closed): tonic: backport #3121 to v0.13.x and release 0.13.2 (@LucioFranco)
-- **PR #3123** (2026-12-14): github: rebuild protoc-gen-grpc-rust when its dependencies change (@dfawley)
-- **PR #3122** (2026-12-09): Remove unused features of grpc dependencies (@ejona86)
+- **PR #3143** (2026-12-16): grpc: minor server-side renamings & doc/test improvements (@dfawley)
+- **PR #3142** (2026-12-16): chore: release v0.14.11 (@github-actions[bot])
+- **PR #3140** (2026-12-15): grpc/rt: report real local addresses for accepted connections (@dfawley)
+- **PR #3139** (2026-12-15): grpc-alts: New crate and add protos (@ejona86)
+- **PR #3138** (2026-12-15): grpc/client: pass address attributes to the handshake (@dfawley)
+- **PR #3137** (2026-12-15): tonic: stop using rustls APIs deprecated in 0.23.49 (@paulmurhy123)
 
 ---
 
@@ -2539,47 +2204,22 @@ re-entrancy.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. github: rebuild protoc-gen-grpc-rust when its dependencies change
+## X. tonic_build: Exclude double_must_use check.
 
 **RULE**:
-When implementing operations in `.github/actions/protoc-cache/action.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in grpc/grpc-rust. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `grpc/src/generated/grpc_examples_echo.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in grpc/grpc-rust. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `34e738c6`: github: rebuild protoc-gen-grpc-rust when its dependencies change. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `0d428c3c`: tonic_build: Exclude double_must_use check.. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/actions/protoc-cache/action.yml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `grpc/src/generated/grpc_examples_echo.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-name: protoc cached binaries
-description: >-
-  Restores the protoc and protoc-gen-grpc-rust binaries from the cache and
-  adds them to PATH, failing if they aren't cached.  With `build: true`,
-  instead builds and caches them if they aren't cached yet, without restoring
-  them.  Requires the repository to be checked out, the generated Cargo.lock
-  to be present, and Rust to be installed.
-inputs:
-  build:
-    description: >-
-      Whether to build the binaries if they aren't cached.  If false and they
-      aren't cached, the action fails.
-    default: "false"
-runs:
-  using: composite
-  steps:
-    - name: List protoc-gen-grpc-rust's resolved dependencies
-      # Part of the cache key, along with the C++ sources and build script, so
-      # the binaries are rebuilt when the plugin's dependencies (e.g. the cmake
-      # crate, which drives the C++ build) change.  Written under target/ (which
-      # is gitignored) so that hashFiles() can include it in the key.
-      shell: bash
-      run: |
-        mkdir -p target
-        cargo tree --locked -p protoc-gen-grpc-rust -e normal,build \
-          --prefix none --format '{p} {f}' | sed 's/ ([^)]*)//' | sort -u \
-          | tee target/prot
+        clippy::double_must_use,
+        clippy::double_must_use,
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2589,7 +2229,7 @@ runs:
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `34e738c6` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `0d428c3c` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
