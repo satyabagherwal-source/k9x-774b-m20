@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261214-WSRP",
-    "timestamp": "2026-12-14T20:21:09.925Z",
-    "repository": "RustCrypto/hashes",
-    "learningId": "learn-github-rustcrypto-hashes",
-    "contentHash": "35eb6c9f51e84e27aac3b57d0d91a61a5c5c039cb5d9aa2ff3d99c73e38c20fd",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261214-WWX6",
-    "timestamp": "2026-12-14T20:21:15.306Z",
-    "repository": "lioensky/VCPToolBox",
-    "learningId": "learn-github-lioensky-vcptoolbox",
-    "contentHash": "b47e83a8d0a9c625ef685b97952242ddfbf2107f1835b169d229488f90fcd955",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261214-WXT6",
     "timestamp": "2026-12-14T20:21:16.458Z",
     "repository": "Bitterbot-AI/bitterbot-desktop",
@@ -7492,6 +7462,36 @@
     "contentHash": "717f9219c0ed15fd6b8f081993120f417fab1cf7b3315d027d5e6fe684a55290",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261216-L8O9",
+    "timestamp": "2026-12-16T20:15:31.113Z",
+    "repository": "burner22/numbat",
+    "learningId": "learn-huggingface-burner22-numbat",
+    "contentHash": "4ba1d3fde7d6f1f906f5fd51c1e8c7b6578dcf14d0e00e8f4d318f65c5956b2e",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261216-LKSR",
+    "timestamp": "2026-12-16T20:15:46.827Z",
+    "repository": "kividbio/kividb",
+    "learningId": "learn-github-kividbio-kividb",
+    "contentHash": "e3f716702ce83222dfa9e182c982584738c48273379f4cdb5c6bd437e6ce0ec4",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

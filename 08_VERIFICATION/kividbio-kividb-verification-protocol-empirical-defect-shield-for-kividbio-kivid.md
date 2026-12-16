@@ -4,22 +4,22 @@
 {
   "source_repository": "kividbio/kividb",
   "source_url": "https://github.com/kividbio/kividb",
-  "source_version": "cb78c223",
+  "source_version": "6fd25ad1",
   "license": "AGPL-3.0",
-  "timestamp": "2026-12-15T13:50:34.757Z",
+  "timestamp": "2026-12-16T20:15:47.289Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-kividbio-kividb",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [kividbio/kividb](https://github.com/kividbio/kividb) (Revision: `cb78c223`).  
-> **License**: AGPL-3.0 | **Timestamp**: `2026-12-15T13:50:34.757Z`  
+> **Provenance**: Harvested from [kividbio/kividb](https://github.com/kividbio/kividb) (Revision: `6fd25ad1`).  
+> **License**: AGPL-3.0 | **Timestamp**: `2026-12-16T20:15:47.289Z`  
 > **Learning ID**: `learn-github-kividbio-kividb`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `kividbio/kividb` (Commit: `cb78c223`)
+- **Target Repository**: `kividbio/kividb` (Commit: `6fd25ad1`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/kividbio-kividb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/kividbio/kividb](https://github.com/kividbio/kividb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-15T13:50:32.471Z  
+> **Harvest Timestamp**: 2026-12-16T20:15:45.964Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: A fast, multi-threaded Redis® and Valkey alternative written in Rust: drop-in compatible, with full-text and vector search built in
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 1806 stars
+- **Stars / Engagement**: 1809 stars
 
 ---
 
@@ -1541,461 +1541,918 @@ for size in SIZES:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `cb78c223` (2026-12-15)
-**Commit Message**: Version 1.3.0-rc8 (#1191)
+### Incident Patch 1: `1d3ffc62` (2026-12-16)
+**Commit Message**: Replication: repl-timeout also covers a replica receiving a full sync (#1177)
 
-**File**: `Cargo.lock` (modified, +1/-1)
+* Replication: repl-timeout also covers a replica receiving a full sync
+
+* CHANGELOG: the repl-timeout entry goes under Unreleased, above 1.3.0
+
+**File**: `CHANGELOG.md` (modified, +11/-0)
 ```diff
-@@ -419,7 +419,7 @@ dependencies = [
+@@ -7,6 +7,17 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
  
- [[package]]
- name = "kividb"
--version = "1.3.0-rc7"
-+version = "1.3.0-rc8"
- dependencies = [
-  "ahash",
-  "bitflags 2.11.0",
-```
-
-**File**: `Cargo.toml` (modified, +1/-1)
-```diff
-@@ -8,7 +8,7 @@ path = "src/main.rs"
+ ## [Unreleased]
  
- [package]
- name = "kividb"
--version = "1.3.0-rc7"
-+version = "1.3.0-rc8"
- edition = "2024"
- description = "A fast Redis®-compatible in-memory store written in Rust"
- license = "AGPL-3.0-only"
-```
-
----
-
-### Incident Patch 2: `0b4cc7f2` (2026-12-15)
-**Commit Message**: Slot migration: the source captures the slots in rounds of a few milliseconds (#1189)
-
-* Slot migration: the source captures the slots in rounds of a few milliseconds
-
-The first cut through the write stream attaches the tap and lists the
-names of the keys in the migrating slots. The values are then copied a
-round at a time, each round in a cut of its own (at most 1,024 keys, or
-4 ms of copying past the first key), and sent between rounds with writes
-going on.
-
-A key is pending until the destination has it as the source has it. A
-write of a pending key is left out of what is sent on: the copy its round
-takes has it. A write naming several keys, some pending, is left out, and
-the keys it names that are not pending are copied again in a later round;
-so is a SORT with a BY or GET pattern while any key is pending. A key
-copied again that is not there is deleted on the destination. A time
-series is copied in one round with the series its compaction rules link
-it to, and the rules are sent after them.
-
-capture_pause_ms is the longest single hold of the capture;
-write_pause_ms adds up every hold. 1 GB in one slot on an Azure
-Standard_D4s_v5, longest hold, 1.2.2 / master / this change: hash
-
-**File**: `CHANGELOG.md` (modified, +22/-0)
-```diff
-@@ -800,6 +800,28 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
- 
- ### Changed
- 
-+- **An atomic slot migration holds client writes on the source for a few
-+  milliseconds at a time while it captures the slots.** The first cut
-+  through the write stream attaches the tap and lists the keys' names: that
-+  hold grows with the number of keys (119 ms for 524,288 keys). The values
-+  are then copied in rounds of at most 1,024 keys or 4 ms, each with writes
-+  held, and sent between rounds. One large key, or a time series with the
-+  series its compaction rules link it to, is copied in one hold, and each
-+  round's cut waits for the writes in flight (a long script lengthens it).
-+  A write of a key not copied yet is in its copy; a write naming several
-+  keys, some not copied yet, is left out and the keys it names are copied
-+  again. Every round copies keys not copied yet, so they run out; once the
-+  keys left stop going down for 8 rounds, or the keys copied again outlast
-+  the others by 64 rounds, one last hold copies every key left.
-+  `capture_pause_ms` in `CLUSTER MIGRATION STATUS` is the longest single
-+  hold; `write_pause_ms` adds up every hold. 1 GB in one slot on an Azure
-+  `Standard_D4s_v5`, longest hold of client writes, 1.2.2 / now: hashes
-+  68 / 4 ms, sets 23 / 4, sorted sets 52 / 4, packed lists 36 / 4, plain
-+  lists 21 / 4, strings 662 / 119 ms;
-+  the source's peak RSS during the move stays within 80 MB of where it
-+  starts (1.2.2: about 1 GB more). Method and numbers in
-+  `benchmarks/1.3.0/migration-write-pause/`.
++### Changed
 +
- - **Lists of elements over 1 KB take their elements' blocks from the value
-   slabs.** An element a list keeps in a block of its own (any element of a
-   list that holds one over 1,024 bytes) takes a block of the slabs' list
++- **Replication: `repl-timeout` also covers a replica receiving a full
++  sync.** The master writes the payload in writes of at most 4 MB and notes
++  each time the replica takes part of it; a replica that takes no part of it
++  for `repl-timeout` is disconnected, with a line in the log, and the
++  payload and the writes queued for it are freed then. A replica that takes
++  the payload slowly but steadily is kept, however long the whole transfer
++  lasts. A replica that closes its connection during the transfer is
++  disconnected at once. Both I/O models.
++
+ ## [1.3.0] - 2026-12-16
+ 
+ See [docs/releases/v1.3.0.md](docs/releases/v1.3.0.md) for what to check before upgrading.
 ```
 
 **File**: `COMMANDS.md` (modified, +1/-1)
 ```diff
-@@ -1576,7 +1576,7 @@ run on the node that is to receive them:
- | Command | Syntax | Notes |
+@@ -1845,7 +1845,7 @@ Full resync sends a KDB snapshot followed by a live command stream.
+ | Option | Default | Purpose |
  |---|---|---|
- | `CLUSTER MIGRATION IMPORT` | `CLUSTER MIGRATION IMPORT start-slot end-slot [start-slot end-slot ...]` | Import the ranges from the node that owns them (one source per command). Returns a task ID at once; the migration runs in the background. |
--| `CLUSTER MIGRATION STATUS` | `CLUSTER MIGRATION STATUS [ID task-id \| ALL]` | The tasks this node knows of, as source or destination: `id`, `slots`, `source`, `dest`, `operation` (`import` / `migrate`), `state` (`in_progress`, `completed`, `failed`, `canceled`), `last_error`, `retries`, the three timestamps and `write_pause_ms`. |
-+| `CLUSTER MIGRATION STATUS` | `CLUSTER MIGRATION STATUS [ID task-id \| ALL]` | The tasks this node knows of, as source or destination: `id`, `slots`, `source`, `dest`, `operation` (`import` / `migrate`), `state` (`in_progress`, `completed`, `failed`, `canceled`), `last_error`, `retries`, the three timestamps, `write_pause_ms` (how long client writes were held on the source, all told) and `capture_pause_ms` (the longest single hold while the source captured the slots). The source holds writes first while it lists the slots' key names (this hold grows with the number of keys), then for rounds of at most 1,024 keys or 4 ms of copying; one large key, or a time series with the series its compaction rules link it to, is copied in one hold, and each hold waits for the writes in flight, a long script included. When writes keep naming keys copied and keys not copied yet, one last hold copies every key left. |
- | `CLUSTER MIGRATION CANCEL` | `CLUSTER MIGRATION CANCEL <ID task-id \| ALL>` | Cancel; returns the number of tasks cancelled. The source keeps the slots and the destination drops what it had received. |
+ | `--masterauth <password>` / `--masteruser <user>` | | Credentials the replica presents to a master with `requirepass` or ACLs |
+-| `--repl-timeout <seconds>` | `60` | A replica declares the link dead after this long without a byte from the master; also bounds each handshake step |
++| `--repl-timeout <seconds>` | `60` | A replica declares the link dead after this long without a byte from the master; also bounds each handshake step. A master drops a streaming replica after this long without a `REPLCONF ACK`, and a replica receiving a full sync after this long without taking any part of the payload (a replica that takes it slowly but steadily is kept) |
+ | `--repl-ping-replica-period <seconds>` | `10` | How often the master puts a `PING` on an idle replication stream |
+ | `--repl-replica-max-backlog-bytes <bytes>` | `256mb` | The most a master queues for a streaming replica that does not keep up; past it the replica is dropped and must full-sync. Settable at runtime |
+ | `--repl-replica-sync-max-backlog-bytes <bytes>` | `1gb` | The most a master queues for a replica during its full sync, from the cut until the replica has loaded the dataset and drained its queue to a quarter of `repl-replica-max-backlog-bytes`. The replica reads nothing of the stream while it loads, so it has to hold everything written meanwhile. The larger of the two applies. Settable at runtime |
+```
+
+**File**: `src/replication/mod.rs` (modified, +78/-4)
+```diff
+@@ -576,6 +576,10 @@ pub struct ReplicaProgress {
+     /// with the hub (`HubMsg::RegisterChannel::pending_bytes`). Set once the
+     /// hub feeds it.
+     queue: std::sync::OnceLock<Arc<ReplicaQueue>>,
++    /// While its full-sync payload is ready and not yet all written: when
++    /// the replica last took part of it ([`mono_ms`]); 0 otherwise. See
++    /// [`ReplState::replica_timed_out`].
++    sync_progress_ms: AtomicU64,
+ }
  
- The source sends a snapshot of the slots' keys and then the writes that arrive
+ impl ReplicaProgress {
+@@ -587,6 +591,28 @@ impl ReplicaProgress {
+             last_ack_ms: AtomicU64::new(unix_ms()),
+             state: AtomicU8::new(ReplicaState::WaitBgsave as u8),
+             queue: std::sync::OnceLock::new(),
++            sync_progress_ms: AtomicU64::new(0),
++        }
++    }
++
++    /// Its full-sync payload is ready to be written, or the replica has
++    /// just taken part of it: `repl-timeout` counts from now.
++    pub fn note_sync_progress(&self) {
++        self.sync_progress_ms.store(mono_ms(), Ordering::Relaxed);
++    }
++
++    /// Its full-sync payload is all written (or given up): `repl-timeout`
++    /// applies again only once it is online.
++    pub fn note_sync_written(&self) {
++        self.sync_progress_ms.store(0, Ordering::Relaxed);
++    }
++
++    /// Whether its full-sync payload is being written and the replica has
++    /// taken none of it for longer than `timeout_ms`.
++    fn sync_stalled(&self, timeout_ms: u64) -> bool {
++        match self.sync_progress_ms.load(Ordering::Relaxed) {
++            0 => false,
++            at => mono_ms().saturating_sub(at) > timeout_ms,
+         }
+     }
+ 
+@@ -646,6 +672,23 @@ pub fn unix_ms() -> u64 {
+         .unwrap_or(0)
+ }
+ 
++/// The most of a full sync's payload one write offers a replica's socket:
++/// the replica is timed out on its taking part of the payload, not all of it
++/// (`ReplState::replica_timed_out`).
++pub const SYNC_WRITE_MAX: usize = 4 * 1024 * 1024;
++
++/// Milliseconds on a clock that does not go backwards, from 1 at the first
++/// call: never 0, which [`ReplicaProgress::sync_progress_ms`] keeps for "no
++/// payload being written".
++fn mono_ms() -> u64 {
++    static START: std::sync::OnceLock<std::time::Instant> = std::sync::OnceLock::new();
++    START
++        .get_or_init(std::time::Instant::now)
++        .elapsed()
++        .as_millis() as u64
++        + 1
++}
++
+ impl ReplState {
+     /// Say what is queued for the replicas and not yet written to their
+     /// sockets, which is not counted against `maxmemory`
+@@ -1394,16 +1437,19 @@ impl ReplState {
+     }
+ 
+     /// Whether replica `replica_id`'s connection is to be closed: it is
+-    /// online and has sent no `REPLCONF ACK` for longer than `repl-timeout`
+-    /// (`Some(true)`), or the hub has let go of it (`Some(false)`).
++    /// online and has sent no `REPLCONF ACK` for longer than `repl-timeout`,
++    /// or its full-sync payload is being written and it has taken none of it
++    /// for that long (`Some(true)`); or the hub has let go of it
++    /// (`Some(false)`).
+     fn replica_is_done(&self, replica_id: u64) -> Option<bool> {
+         let timeout_ms = self.repl_timeout().as_millis() as u64;
+         match self.replica_progress.lock().get(&replica_id) {
+             None => Some(false),
+             Some(p)
+-                if p.state() == ReplicaState::Online
++                if (p.state() == ReplicaState::Online
+                     && unix_ms().saturating_sub(p.last_ack_ms.load(Ordering::Relaxed))
+-                        > timeout_ms =>
++                        > timeout_ms)
++                    || p.sync_stalled(timeout_ms) =>
+             {
+                 Some(true)
+             }
+@@ -1430,6 +1476,11 @@ impl ReplState {
+     /// `connected_slaves`, until the master restarted. Redis drops it after
+     /// `repl-timeout`, as this does. Only once online: a replica sends no ACK
+     /// while it loads the dataset.
++    ///
++    /// While its full-sync payload is written, the replica is timed out on
++    /// the payload instead: one that takes no part of it for `repl-timeout`
++    /// is let go of, and the payload and its queue with it. One that takes
++    /// it slowly, a little at a time, is not ([`ReplicaProgress::note_sync_progress`]).
+     pub async fn replica_timed_out(&self, replica_id: u64) -> bool {
+         loop {
+             tokio::time::sleep(std::time::Duration::from_secs(1)).await;
+@@ -9093,6 +9144,29 @@ mod replication_invariants_tests {
+         assert_eq!(ReplState::count_reached(&state.wait_targets()), 1);
+     }
+ 
++    /// A replica whose full-sync payload is being written is timed out on
++    /// its taking part of it: not before `repl-timeout` has passed since the
++    /// last part, and not once the payload is all written.
++    #[test]
++    fn a_replica_is_timed_out_on_its_full_sync_payload() {
++        let state = ReplState::new_master();
++        let progress = state.register_replica(7004, "127.0.0.1".into(), 7004, 0);
++        state.repl_timeout_secs.store(1, Ordering::Relaxed);
++        for
 ```
 
-**File**: `benchmarks/1.3.0/migration-write-pause/README.md` (added, +162/-0)
+**File**: `src/replication/replica_client.rs` (modified, +84/-46)
 ```diff
-@@ -0,0 +1,162 @@
-+# Client write pause of an atomic slot migration
-+
-+How long a client write waits on the source while `CLUSTER MIGRATION IMPORT`
-+moves a slot of about 1 GB, per data type.
-+
-+    bash run.sh v1.2.2=/path/v1.2.2/kividb master=/path/master/kividb \
-+        branch=target/release/kividb
-+    CHECK=branch bash run.sh branch=target/release/kividb   # with TYPES="" to skip the pauses
-+
-+Needs Python 3 with redis-py (`PYTHON`). `harness.py` starts two cluster
-+nodes on this host (ports 7101 and 7102, persistence off, default worker
-+count), gives every slot to the first, loads one slot through the hash tag
-+`{mig}`, and has the second import it while one client sends `SET`s to a key
-+of another slot on the first and records the slowest. Each run prints one
-+line: `capture_pause_ms` and `write_pause_ms` from `CLUSTER MIGRATION STATUS`
-+on the source, `worst_set_ms` (the slowest `SET`, as the client saw it),
-+`migration_s` (from `IMPORT` until the destination reports the task
-+completed), and the source's RSS before and at its peak during the move.
-+
-+Data (about 1 GB in each case):
-+
-+| type | keys | each |
-+|---|---:|---|
-+| hash | 5,242 | 100 fields, 2 KB values |
-+| set | 5,242 | 100 members of 2 KB |
-+| zset | 5,242 | 100 members of 2 KB |
-+| plist (packed list) | 5,242 | 200 elements of 1,000 bytes |
-+| list (plain list) | 5,242 | 100 elements of 2 KB |
-+| string | 524,288 | 2 KB |
-+
-+`check` (with `CHECK=`) loads 3,000 keys (strings, hashes of 40 fields and
-+lists of 40 elements, values of 16 to 4,000 bytes) into the slot, and four
-+clients write to keys of it from before the import to after it: `SET`,
-+`HSET` on existing hashes, `DEL`, `EXPIRE`, `LPUSH`, `LPOP`, and `RENAME`
-+between two of its keys, following `MOVED` to the destination. Each client
-+keeps a model of its acknowledged writes; afterwards every key on the
-+destination is compared with it (`GET`, `HGETALL`, `LRANGE`, and the key
-+count of the slot). Neither node is killed.
-+
-+## What the change does
-+
-+On master and in 1.2.2, the source copies every value of the slots while
-+client writes are held (one cut through the write stream). A value whose elements live in the
-+value slabs (hashes, sets, sorted sets, packed lists, and plain lists of
-+large elements) is copied byte by byte, so on master the hold grows with
-+the data: half a second and more for 1 GB.
-+
-+With this change the first cut only attaches the stream tap and lists the keys' names.
-+The values are then copied a round at a time, each round in a cut of its
-+own: at most 1,024 keys, or 4 ms of copying past the first key. A write of
-+a key not copied yet is left out of what is sent on (its round's copy has
-+it); a write naming several keys, some not copied yet, is left out and the
-+keys it names are copied again in a later round (likewise a `SORT` with a
-+`BY` or `GET` pattern); a time series is copied in one round with the
-+series its compaction rules link it to. See `Capture` in
-+`src/cluster/migration.rs`.
-+
-+`capture_pause_ms` is now the longest single hold of the capture (what a
-+client waits at most); `write_pause_ms` adds up every hold, the handoff's
-+included.
-+
-+What the holds are made of:
-+
-+- The first hold lists the slots' key names, so it grows with the number of
-+  keys: 115-119 ms for 524,288 keys here.
-+- One large key is copied in one hold, and so is a time series with the
-+  series its compaction rules link it to: such a hold grows with that key or
-+  chain.
-+- Each round's cut waits for the writes in flight, as any cut does: a long
-+  script or `MULTI`/`EXEC` running at the time lengthens that hold.
-+
-+Every round copies keys not copied yet first, then keys not copied yet and
-+keys to be copied again in turn, so the keys not copied yet run out however
-+many keys writes set to be copied again. Once the count of keys left has not
-+reached a new low for 8 rounds, or the keys copied again outlast the others
-+by 64 rounds, one last hold copies every key left (as 1.2.2 does in its one
-+cut), and `capture_pause_ms` reports it. Under the loads below the capture
-+needs 10 to 12 rounds and reaches a new low every round, so neither limit
-+comes near; they bound the capture when writes name keys copied already and
-+keys not copied yet faster than rounds take them.
-+
-+## Results (2026-12-15, Azure Standard_D4s_v5, rustc 1.99.1, release builds)
-+
-+Both nodes on one VM (4 vCPUs). v1.2.2 is the tag; master is `3718facc`
-+(with #1188, plain lists in slab blocks); the branch is this change on that
-+master. Three runs each; the ranges are the lowest and highest. The raw
-+lines are in `results/` (`pause-master-e82fb705.txt` is the master before
-+#1188, measured the same day).
-+
-+Longest hold of client writes on the source (`capture_pause_ms`, ms), and
-+the slowest `SET` the client saw:
-+
-+| data | v1.2.2 | master | **branch** | slowest SET: v1.2.2 / master / branch |
-+|---|---:|---:|---:|---|
-+| hashes | 66-68 | 562-575 | **4** | 68 / 576 / 8.8 ms |
-+| sets | 23 | 693-
+@@ -3261,55 +3261,20 @@ where
+         }
+     }
+     let full = frames.len() > 1;
+-    // Written here, as the io_uring loop writes them, not queued for the
+-    // writer task: the forwarder starts once the payload is written, so the
+-    // writes made meanwhile wait in the replica's own queue, which is not
+-    // counted against `maxmemory`, rather than in the writer's behind the
+-    // payload, which was; and the payload is let go of once it is written.
+-    // Nothing is queued for the writer task before these.
+-    //
+-    // Raced against the replica going silent or being let go of: one that
+-    // stops reading during its full sync is let go of once its queue passes
+-    // its limit, and the write is given up then, rather than waited on for
+-    // good with its queue and the payload held (#542).
+-    let sent = {
+-        use tokio::io::AsyncWriteExt;
+-        let mut out = writer.lock().await;
+-        let write_frames = async {
+-            for frame in frames {
+-                crate::stats::TOTAL_NET_OUTPUT_BYTES
+-                    .fetch_add(frame.len() as u64, Ordering::Relaxed);
+-                crate::stats::TOTAL_NET_REPL_OUTPUT_BYTES
+-                    .fetch_add(frame.len() as u64, Ordering::Relaxed);
+-                if out.write_all(&frame).await.is_err() {
+-                    return false;
+-                }
+-            }
+-            true
+-        };
+-        tokio::select! {
+-            sent = write_frames => sent,
+-            _ = repl_state.replica_timed_out(replica_id) => {
+-                log_warn!("Replication: replica {endpoint} let go of during its full sync");
+-                false
+-            }
+-        }
++    // A full sync's payload is ready: from here the replica is timed out on
++    // its taking it (`ReplState::replica_timed_out`).
++    let sync_progress = if full {
++        repl_state.replica(replica_id)
++    } else {
++        None
+     };
+-    if !sent {
+-        rollback_hub(&hub_tx, replica_id);
+-        drop(rdb_enqueued_tx);
+-        forward_task.abort();
+-        return Ok(());
++    if let Some(progress) = &sync_progress {
++        progress.note_sync_progress();
+     }
+-    drop(payload_not_counted);
+ 
+-    let _ = rdb_enqueued_tx.send(());
+-    if full {
+-        log_info!("Replication: Sent full RDB to replica; streaming queued writes from hub");
+-    }
+-
+-    // ── 4. NEW: spawn ACK reader ─────────────────────────────────────────
+-    // The replica sends REPLCONF ACK <offset> every second.
++    // ── 4. The ACK reader, started before the payload is written, so that a
++    // replica that closes its side during its full sync is let go of at once.
++    // The replica sends REPLCONF ACK <offset> every second once it streams.
+     // We must drain the socket or the kernel buffer fills and TCP stalls.
+     let hub_tx_ack = hub_tx.clone();
+     let mut ack_reader_task = tokio::spawn(async move {
+@@ -3349,6 +3314,79 @@ where
+         }
+     });
+ 
++    // Written here, as the io_uring loop writes them, not queued for the
++    // writer task: the forwarder starts once the payload is written, so the
++    // writes made meanwhile wait in the replica's own queue, which is not
++    // counted against `maxmemory`, rather than in the writer's behind the
++    // payload, which was; and the payload is let go of once it is written.
++    // Nothing is queued for the writer task before these.
++    //
++    // Raced against the replica going silent, being let go of, or closing its
++    // side. One that takes no part of the payload for `repl-timeout`, or
++    // that stops reading and whose queue passes its limit (#542), is let go
++    // of then, and the payload and its queue with it: the payload is written
++    // in parts of at most `SYNC_WRITE_MAX` bytes, each part the replica takes
++    // noted (`ReplicaProgress::note_sync_progress`).
++    let sent = {
++        use tokio::io::AsyncWriteExt;
++        let mut out = writer.lock().await;
++        let progress = sync_progress.as_deref();
++        let write_frames = async {
++            for frame in frames {
++                let mut at = 0;
++                while at < frame.len() {
++                    let end = frame.len().min(at + crate::replication::SYNC_WRITE_MAX);
++                    let n = match out.write(&frame[at..end]).await {
++                        Ok(0) | Err(_) => return false,
++                        Ok(n) => n,
++                    };
++                    at += n;
++                    crate::stats::TOTAL_NET_OUTPUT_BYTES.fetch_add(n as u64, Ordering::Relaxed);
++                    crate::stats::TOTAL_NET_REPL_OUTPUT_BYTES
++                        .fetch_add(n as u64, Ordering::Relaxed);
++                    if let Some(progress) = progress {
++                        progress.note_sync_progress();
++                    }
++                }
++            }
++            true
++        };
++        tokio::select! {
++            sent = write_frames => sent,
++            silent = repl_state.replica_timed_o
 ```
 
-**File**: `benchmarks/1.3.0/migration-write-pause/harness.py` (added, +496/-0)
+**File**: `src/server_uring.rs` (modified, +111/-35)
 ```diff
-@@ -0,0 +1,496 @@
-+#!/usr/bin/env python3
-+"""Client write pause of an atomic slot migration (CLUSTER MIGRATION IMPORT).
+@@ -162,6 +162,15 @@ pub async fn handle_replica_connection_uring(
+         }
+     };
+ 
++    // A full sync's payload is ready: from here the replica is timed out on
++    // its taking it (`ReplState::replica_timed_out`).
++    let sync_progress = full_sync
++        .as_ref()
++        .and_then(|_| repl_state.replica(replica_id));
++    if let Some(progress) = &sync_progress {
++        progress.note_sync_progress();
++    }
 +
-+Two nodes on one host. One slot is loaded with about 1 GB through a hash tag,
-+then moved from the first node to the second while a client sends SETs to an
-+unrelated key on the first node and records the slowest one. Printed as one
-+line of key=value pairs.
+     // ── 3. `+CONTINUE`, or `+FULLRESYNC` (omitted for legacy `SYNC`) ──────
+     let word = repl_state.psync_words(vset_quant_announced, slot_imports_announced);
+     let greeting = match &full_sync {
+@@ -247,45 +256,14 @@ pub async fn handle_replica_connection_uring(
+         }
+     });
+ 
+-    // ── 5. Send the RDB dump, if there is one, then release the forwarder ─
+-    if let Some(sync) = full_sync {
+-        if let Some(replica) = repl_state.replica(replica_id) {
+-            replica.set_state(crate::replication::ReplicaState::SendBulk);
+-        }
+-        let header = format!("${}\r\n", sync.payload.len()).into_bytes();
+-        for part in [header, sync.payload] {
+-            // A replica that stops reading during its full sync is let go of
+-            // once its queue passes its limit: the write is given up then,
+-            // rather than waited on for good with its queue held (#542).
+-            match write_unless_let_go(&stream, part, &repl_state, replica_id).await {
+-                Some(Ok(())) => {}
+-                Some(Err(e)) => {
+-                    let _ = hub_tx.send(crate::replication::HubMsg::Deregister(replica_id));
+-                    drop(rdb_enqueued_tx);
+-                    return Err(e.into());
+-                }
+-                None => {
+-                    log_warn!(
+-                        "Replication: uring: replica {endpoint} let go of during its full sync"
+-                    );
+-                    let _ = hub_tx.send(crate::replication::HubMsg::Deregister(replica_id));
+-                    drop(rdb_enqueued_tx);
+-                    forward_task.abort();
+-                    return Ok(());
+-                }
+-            }
+-        }
+-        log_info!("Replication: uring: sent full RDB; streaming queued writes from hub");
+-    }
+-
+-    let _ = rdb_enqueued_tx.send(());
+-
+-    // ── 6. Inbound ACK reader, racing the forwarder ───────────────────────
++    // ── 5. Inbound ACK reader, racing the payload's write, then the forwarder
+     // Exactly one `read()` in flight at a time, re-issued only after it actually
+     // completes. Whichever side ends first (peer gone, write failure, hub tx dropped)
+     // wins the select and tears the whole connection down; the loser's in-flight op
+     // (at most one, only at teardown) is cancelled once — not thousands of times a
+-    // second the way the old timeout-poll loop cancelled its reads.
++    // second the way the old timeout-poll loop cancelled its reads. Started
++    // before the payload is written, so that a replica that closes its side
++    // during its full sync is let go of at once.
+     let ack_reader = async {
+         let mut ack_buf = Vec::with_capacity(128);
+         let mut ack_parse_start = 0usize;
+@@ -324,6 +302,57 @@ pub async fn handle_replica_connection_uring(
+             }
+         }
+     };
++    let mut ack_reader = std::pin::pin!(ack_reader);
 +
-+  harness.py pause --bin PATH --type hash|set|zset|plist|list|string [--mb 1024]
++    // ── 6. Send the RDB dump, if there is one, then release the forwarder ─
++    if let Some(sync) = full_sync {
++        if let Some(replica) = &sync_progress {
++            replica.set_state(crate::replication::ReplicaState::SendBulk);
++        }
++        let header = format!("${}\r\n", sync.payload.len()).into_bytes();
++        // Given up on a replica that takes no part of it for `repl-timeout`,
++        // or that the hub lets go of (its queue past its limit, #542), or
++        // that closes its side: the payload and its queue are freed then.
++        let ended = tokio::select! {
++            sent = write_sync_payload(&stream, header, sync.payload, sync_progress.as_deref()) => {
++                sent.err().map(SyncEnd::Failed)
++            }
++            silent = repl_state.replica_timed_out(replica_id) => Some(if silent {
++                SyncEnd::Stalled
++            } else {
++                SyncEnd::LetGo
++            }),
++            _ = &mut ack_reader => Some(SyncEnd::Closed),
++        };
++        if let Some(progress) = &sync_progress {
++            progress.note_sync_written();
++        }
++        if let Some(ended) = ended {
++            match &ended {
++                SyncEnd::Stalled => log_warn!(
++                    "Replication: uring: disconnecting replica {endpoint}: it took no part of its full sync for {} s (repl-timeout)",
++                    repl_state.repl_timeout().as_secs()
++                ),
++                SyncEnd::LetGo => log_warn!(
++                    "Replication: uring: replica {endpoint} let go of during its full sync"
++                ),
++                SyncEnd::Closed => log_warn!(
 +
-+plist: packed lists (elements of 1000 bytes); list: plain lists (2 KB elements).
-+  harness.py check --bin PATH --seed N [--keys 3000]
-+  harness.py storm --bin PATH [--lists 256 --elements 1000 --element 1024 --rate 10000]
-+
-+`pause` measures. `check` writes to keys inside the migrating slot from several
-+clients during the move (SET, HSET, DEL, EXPIRE, LPUSH, LPOP), keeps a model of
-+every acknowledged write, and compares every key on the destination with it.
-+`storm` moves a slot of large lists while clients LMOVE elements between them
-+at --rate a second, and checks that the destination holds every element once.
-+"""
-+import argparse
-+import os
-+import random
-+import tempfile
-+import signal
-+import subprocess
-+import sys
-+import threading
-+import time
-+
-+import redis
-+
-+TAG = "{mig}"
-+FIELD_BYTES = 2048
-+
-+
-+def slot_of(key):
-+    # CRC16 (XMODEM) of the hash tag, as Redis Cluster computes it.
-+    s = key.find("{")
-+    if s != -1:
-+        e = key.find("}", s + 1)
-+        if e > s + 1:
-+            key = key[s + 1:e]
-+    crc = 0
-+    for b in key.encode():
-+        crc ^= b << 8
-+        for _ in range(8):
-+            crc = ((crc << 1) ^ 0x1021) if crc & 0x8000 else crc << 1
-+            crc &= 0xFFFF
-+    return crc % 16384
-+
-+
-+SLOT = slot_of(TAG)
-+
-+
-+class Node:
-+    def __init__(self, bin_path, port, base, extra):
-+        self.port = port
-+        self.dir = os.path.join(base, str(port))
-+        os.makedirs(self.dir)
-+        with open(os.path.join(self.dir, "kividb.conf"), "w") as f:
-+            f.write('save ""\nappendonly no\n')
-+        args = [bin_path, "--port", str(port), "--cluster-enabled", "yes",
-+                "--cluster-config-file", "nodes.conf", "--dir", self.dir,
-+                "--configfile", "kividb.conf", "--logfile", "node.log"] + extra
-+        self.proc = subprocess.Popen(args, cwd=self.dir, stdout=subprocess.DEVNULL,
-+                                     stderr=subprocess.DEVNULL)
-+        deadline = time.time() + 30
-+        while True:
-+            try:
-+                self.conn().ping()
-+                break
-+            except Exception:
-+                if time.time() > deadline:
-+                    raise
-+                time.sleep(0.1)
-+
-+    def conn(self, **kw):
-+        return redis.Redis(port=self.port, socket_timeout=120, **kw)
-+
-+    def rss_kb(self):
-+        if self.proc.poll() is not None:
-+            return 0
-+        with open(f"/proc/{self.proc.pid}/status") as f:
-+            for line in f:
-+                if line.startswith("VmRSS:"):
-+                    return int(line.split()[1])
-+        return 0
-+
-+    def stop(self):
-+        self.proc.send_signal(signal.SIGKILL)
-+        self.proc.wait()
-+
-+
-+def form(bin_path, base, extra):
-+    # A directory of its own for each run's nodes.
-+    os.makedirs(base, exist_ok=True)
-+    base = tempfile.mkdtemp(dir=base)
-+    a = Node(bin_path, 7101, base, extra)
-+    b = Node(bin_path, 7102, base, extra)
-+    a.conn().execute_command("CLUSTER", "ADDSLOTSRANGE", "0", "16383")
-+    a.conn().execute_command("CLUSTER", "MEET", "127.0.0.1", str(b.port))
-+    deadline = time.time() + 60
-+    while time.time() < deadline:
-+        ok = all(n.conn().execute_command("CLUSTER", "INFO").decode().find("cluster_state:ok") != -1
-+                 and len(n.conn().execute_command("CLUSTER", "NODES").decode().strip().splitlines()) == 2
-+                 for n in (a, b))
-+        if ok:
-+            return a, b
-+        time.sleep(0.2)
-+    raise SystemExit("the cluster did not form")
-+
-+
-+def load(node, kind, mb):
-+    r = node.conn()
-+    blob = os.urandom(FIELD_BYTES // 2).hex().encode()
-+    total = mb * 1024 * 1024
-+    members = 100
-+    pipe = r.pipeline(transaction=False)
-+    n = 0
-+    if kind == "string":
-+        keys = total // FIELD_BYTES
-+        for i in range(keys):
-+            pipe.set(f"{TAG}:s:{i}", blob)
-+            if i % 1000 == 999:
-+                pipe.execute()
-+        pipe.execute()
-+        return keys
-+    if kind == "plist":
-+        # A packed list holds elements of up to 1024 bytes.
-+        blob = os.urandom(500).hex().encode()
-+        members = 200
-+    keys = total // (len(blob) * members)
-+    for i in range(keys):
-+        key = f"{TAG}:{kind}:{i}"
-+        if kind == "hash":
-+            pipe.hset(key, mapping={f"f{j}": blob for j in range(members)})
-+        elif kind == "set":
-+            pipe.sadd(key, *[b"%d:" % j + blob for j in range(members)])
-+        elif kind == "zset":
-+            pipe.zadd(key, {b"%d:
 ```
 
-**File**: `benchmarks/1.3.0/migration-write-pause/results/check-branch-capture-log.txt` (added, +20/-0)
+**File**: `tests/eviction.rs` (modified, +185/-0)
 ```diff
-@@ -0,0 +1,20 @@
-+Slots 13513-13513 captured in 10 round(s), 101 key(s) taken again; writes held 4 ms at most, 36 ms in all
-+Slots 13513-13513 captured in 11 round(s), 99 key(s) taken again; writes held 4 ms at most, 38 ms in all
-+Slots 13513-13513 captured in 10 round(s), 108 key(s) taken again; writes held 4 ms at most, 36 ms in all
-+Slots 13513-13513 captured in 10 round(s), 98 key(s) taken again; writes held 4 ms at most, 37 ms in all
-+Slots 13513-13513 captured in 10 round(s), 92 key(s) taken again; writes held 4 ms at most, 37 ms in all
-+Slots 13513-13513 captured in 11 round(s), 105 key(s) taken again; writes held 4 ms at most, 37 ms in all
-+Slots 13513-13513 captured in 11 round(s), 117 key(s) taken again; writes held 4 ms at most, 37 ms in all
-+Slots 13513-13513 captured in 11 round(s), 100 key(s) taken again; writes held 4 ms at most, 39 ms in all
-+Slots 13513-13513 captured in 10 round(s), 96 key(s) taken again; writes held 4 ms at most, 36 ms in all
-+Slots 13513-13513 captured in 11 round(s), 81 key(s) taken again; writes held 4 ms at most, 37 ms in all
-+Slots 13513-13513 captured in 11 round(s), 96 key(s) taken again; writes held 4 ms at most, 38 ms in all
-+Slots 13513-13513 captured in 11 round(s), 119 key(s) taken again; writes held 4 ms at most, 40 ms in all
-+Slots 13513-13513 captured in 11 round(s), 94 key(s) taken again; writes held 4 ms at most, 39 ms in all
-+Slots 13513-13513 captured in 11 round(s), 96 key(s) taken again; writes held 4 ms at most, 37 ms in all
-+Slots 13513-13513 captured in 10 round(s), 93 key(s) taken again; writes held 4 ms at most, 36 ms in all
-+Slots 13513-13513 captured in 12 round(s), 77 key(s) taken again; writes held 4 ms at most, 40 ms in all
-+Slots 13513-13513 captured in 11 round(s), 94 key(s) taken again; writes held 4 ms at most, 37 ms in all
-+Slots 13513-13513 captured in 11 round(s), 84 key(s) taken again; writes held 4 ms at most, 37 ms in all
-+Slots 13513-13513 captured in 11 round(s), 107 key(s) taken again; writes held 4 ms at most, 38 ms in all
-+Slots 13513-13513 captured in 11 round(s), 97 key(s) taken again; writes held 4 ms at most, 39 ms in all
+@@ -2866,6 +2866,191 @@ fn a_replica_that_stops_reading_during_its_full_sync_is_let_go_of() {
+     }
+ }
+ 
++/// A replica made by hand that asks `port` for a full sync. Returns the
++/// connection and the offset its `+FULLRESYNC` announced; the rest of what
++/// the master sends is left unread.
++fn ask_for_a_full_sync(port: u16) -> (BufReader<TcpStream>, String) {
++    let mut replica = TcpStream::connect(("127.0.0.1", port)).unwrap();
++    replica
++        .write_all(b"*3\r\n$5\r\nPSYNC\r\n$1\r\n?\r\n$2\r\n-1\r\n")
++        .unwrap();
++    let mut reader = BufReader::with_capacity(1024, replica);
++    let mut line = String::new();
++    reader.read_line(&mut line).unwrap();
++    let offset = line
++        .trim_end()
++        .strip_prefix("+FULLRESYNC ")
++        .and_then(|rest| rest.split(' ').nth(1))
++        .unwrap_or_else(|| panic!("not a FULLRESYNC: {line:?}"))
++        .to_string();
++    (reader, offset)
++}
++
++/// Fill `s0 ..` with `n` keys of 8 KB values.
++fn fill_with_big_values(m: &mut Conn, n: usize) {
++    let value = big_value('a');
++    for i in 0..n {
++        assert!(m.cmd(&["SET", &format!("s{i}"), &value]).ok());
++    }
++}
++
++/// A replica that takes no part of its full sync's payload (its network
++/// gone, or a process that reads nothing) is let go of after
++/// `repl-timeout`, and says so in the log: the payload and its queue are
++/// freed then, and a replica synced beside it stays in step. On both I/O
++/// models where there are two.
++#[test]
++fn a_replica_that_takes_no_part_of_its_full_sync_is_let_go_of_after_repl_timeout() {
++    for &model in io_models() {
++        let master = Server::start(&["--io-model", model, "--repl-backlog-size", "1048576"]);
++        let mut m = master.conn();
++        // 48 MB of values: a payload no pair of socket buffers holds.
++        fill_with_big_values(&mut m, 6000);
++        let replica = Server::start(&["--io-model", model]);
++        let mut r = replica.conn();
++        assert!(
++            r.cmd(&["REPLICAOF", "127.0.0.1", &master.port.to_string()])
++                .ok()
++        );
++        r.wait_for("replication", "master_link_status", "up");
++        assert_eq!(m.cmd(&["WAIT", "1", "10000"]).i(), 1, "{model}");
++        let before = m.not_counted_besides_the_backlog();
++        assert!(m.cmd(&["CONFIG", "SET", "repl-timeout", "2"]).ok());
++
++        // A replica that asks for a full sync and then reads nothing.
++        let (mut stuck, _) = ask_for_a_full_sync(master.port);
++        let asked = Instant::now();
++        m.wait_for("replication", "connected_slaves", "2");
++        let deadline = Instant::now() + Duration::from_secs(10);
++        while m.not_counted_besides_the_backlog() <= before + 16 * MB {
++            assert!(
++                Instant::now() < deadline,
++                "{model}: the payload is not held"
++            );
++            std::thread::sleep(Duration::from_millis(20));
++        }
++        // Writes meanwhile, queued for it and streamed to the other.
++        for i in 0..100 {
++            assert!(m.cmd(&["SET", &format!("w{i}"), "v"]).ok());
++        }
++
++        // Let go of within about `repl-timeout`, and what it held freed.
++        let deadline = Instant::now() + Duration::from_secs(15);
++        loop {
++            let held = m.not_counted_besides_the_backlog();
++            let replicas = m.info("replication", "connected_slaves");
++            if held <= before && replicas == "1" {
++                break;
++            }
++            assert!(
++                Instant::now() < deadline,
++                "{model}: {held} bytes still not counted (before: {before}), {replicas} replica(s) connected"
++            );
++            std::thread::sleep(Duration::from_millis(50));
++        }
++        let took = asked.elapsed();
++        assert!(
++            took >= Duration::from_millis(1500) && took < Duration::from_secs(10),
++            "{model}: let go of after {took:?}, with repl-timeout 2 s"
++        );
++        let log = std::fs::read_to_string(master.dir.join("server.log")).unwrap();
++        assert!(
++            log.contains("it took no part of its full sync for 2 s (repl-timeout)"),
++            "{model}: not in the log:\n{log}"
++        );
++        // Its connection is closed.
++        stuck
++            .get_ref()
++            .set_read_timeout(Some(Duration::from_secs(5)))
++            .unwrap();
++        let mut buf = vec![0u8; 1 << 20];
++        let closed = loop {
++            match stuck.read(&mut buf) {
++                Ok(0) => break true,
++                Ok(_) => {}
++                Err(e) if e.kind() == std::io::ErrorKind::ConnectionReset => break true,
++                Err(_) => break false,
++            }
++        };
++        assert!(closed, "{model}: its connection is still open");
++
++        // The other replica is online and has every write.
++        assert!(m.cmd(&["SET", "last", "v"]).ok());
++        assert_eq!(m.cmd(&["WAIT", "1", "10000"]).i(), 1, "{model}");
++        assert!(
++      
 ```
 
-**File**: `benchmarks/1.3.0/migration-write-pause/results/check-branch.txt` (added, +20/-0)
+---
+
+### Incident Patch 2: `8ab0b5e5` (2026-12-16)
+**Commit Message**: Release gate: 8-CPU suites can be covered by several --only runs (#1196)
+
+A run made with --only counts when every suite it ran declares min_cpus
+and ran on a machine with that many CPUs, and then for those suites
+alone; every other condition of the gate applies to it. Any other run
+with --only stays refused as a partial run.
+
+Also adds the one-pass --min-cpus-only run of 1.3.0 (commit cb78c223) on
+a Standard_D8s_v5 to results/, as recorded.
+
+**File**: `.github/workflows/regression-suite.yml` (modified, +1/-1)
 ```diff
-@@ -0,0 +1,20 @@
-+build=branch seed=1 keys=3454 writes=13818 capture_pause_ms=4 mismatches=0
-+build=branch seed=2 keys=3470 writes=13668 capture_pause_ms=4 mismatches=0
-+build=branch seed=3 keys=3446 writes=13458 capture_pause_ms=4 mismatches=0
-+build=branch seed=4 keys=3497 writes=14146 capture_pause_ms=4 mismatches=0
-+build=branch seed=5 keys=3444 writes=13561 capture_pause_ms=4 mismatches=0
-+build=branch seed=6 keys=3457 writes=14141 capture_pause_ms=4 mismatches=0
-+build=branch seed=7 keys=3447 writes=13557 capture_pause_ms=4 mismatches=0
-+build=branch seed=8 keys=3462 writes=13350 capture_pause_ms=4 mismatches=0
-+build=branch seed=9 keys=3452 writes=14032 capture_pause_ms=4 mismatches=0
-+build=branch seed=10 keys=3462 writes=13467 capture_pause_ms=4 mismatches=0
-+build=branch seed=11 keys=3463 writes=13562 capture_pause_ms=4 mismatches=0
-+build=branch seed=12 keys=3444 writes=13634 capture_pause_ms=4 mismatches=0
-+build=branch seed=13 keys=3454 writes=13564 capture_pause_ms=4 mismatches=0
-+build=branch seed=14 keys=3461 writes=13924 capture_pause_ms=4 mismatches=0
-+build=branch seed=15 keys=3479 writes=13920 capture_pause_ms=4 mismatches=0
-+build=branch seed=16 keys=3452 writes=13541 capture_pause_ms=4 mismatches=0
-+build=branch seed=17 keys=3453 writes=13561 capture_pause_ms=4 mismatches=0
-+build=branch seed=18 keys=3463 writes=13668 capture_pause_ms=4 mismatches=0
-+build=branch seed=19 keys=3465 writes=13589 capture_pause_ms=4 mismatches=0
-+build=branch seed=20 keys=3434 writes=14100 capture_pause_ms=4 mismatches=0
+@@ -32,7 +32,7 @@ on:
+         required: false
+         default: ""
+       only:
+-        description: "Only these suites, comma separated (e.g. 01,04). A partial run is never accepted by the release gate."
++        description: "Only these suites, comma separated (e.g. 01,04). The release gate accepts a partial run only when every suite in it declares min_cpus and it ran on a machine that big."
+         required: false
+         default: ""
+       full:
 ```
 
-**File**: `benchmarks/1.3.0/migration-write-pause/results/check-final-capture-log.txt` (added, +20/-0)
+**File**: `benchmarks/1.3.0/regressions/results/release-1.3.0-cb78c223-d8s_v5-mc/env.json` (added, +639/-0)
 ```diff
-@@ -0,0 +1,20 @@
-+Slots 13513-13513 captured in 10 round(s), 80 key(s) taken again; writes held 4 ms at most, 35 ms in all
-+Slots 13513-13513 captured in 10 round(s), 100 key(s) taken again; writes held 4 ms at most, 35 ms in all
-+Slots 13513-13513 captured in 10 round(s), 86 key(s) taken again; writes held 4 ms at most, 36 ms in all
-+Slots 13513-13513 captured in 10 round(s), 79 key(s) taken again; writes held 4 ms at most, 36 ms in all
-+Slots 13513-13513 captured in 10 round(s), 69 key(s) taken again; writes held 4 ms at most, 36 ms in all
-+Slots 13513-13513 captured in 11 round(s), 75 key(s) taken again; writes held 4 ms at most, 34 ms in all
-+Slots 13513-13513 captured in 10 round(s), 84 key(s) taken again; writes held 4 ms at most, 36 ms in all
-+Slots 13513-13513 captured in 10 round(s), 74 key(s) taken again; writes held 4 ms at most, 36 ms in all
-+Slots 13513-13513 captured in 11 round(s), 101 key(s) taken again; writes held 4 ms at most, 38 ms in all
-+Slots 13513-13513 captured in 10 round(s), 86 key(s) taken again; writes held 4 ms at most, 38 ms in all
-+Slots 13513-13513 captured in 10 round(s), 92 key(s) taken again; writes held 4 ms at most, 35 ms in all
-+Slots 13513-13513 captured in 10 round(s), 94 key(s) taken again; writes held 4 ms at most, 36 ms in all
-+Slots 13513-13513 captured in 10 round(s), 95 key(s) taken again; writes held 4 ms at most, 36 ms in all
-+Slots 13513-13513 captured in 10 round(s), 78 key(s) taken again; writes held 4 ms at most, 36 ms in all
-+Slots 13513-13513 captured in 10 round(s), 74 key(s) taken again; writes held 4 ms at most, 35 ms in all
-+Slots 13513-13513 captured in 10 round(s), 75 key(s) taken again; writes held 4 ms at most, 36 ms in all
-+Slots 13513-13513 captured in 11 round(s), 103 key(s) taken again; writes held 4 ms at most, 37 ms in all
-+Slots 13513-13513 captured in 10 round(s), 82 key(s) taken again; writes held 4 ms at most, 36 ms in all
-+Slots 13513-13513 captured in 10 round(s), 88 key(s) taken again; writes held 4 ms at most, 36 ms in all
-+Slots 13513-13513 captured in 10 round(s), 94 key(s) taken again; writes held 4 ms at most, 36 ms in all
+@@ -0,0 +1,639 @@
++{
++ "label": "release-1.3.0-cb78c223-d8s_v5-mc",
++ "date": "2026-12-16",
++ "vm": "Standard_D8s_v5",
++ "cpu": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
++ "nproc": 8,
++ "cpu_count": 8,
++ "calib_ms": 91.7,
++ "kernel": "7.0.0-1017-azure",
++ "glibc": "2.39",
++ "python": "3.12.3",
++ "redis_py": "5.2.1",
++ "candidate_commit": "cb78c223",
++ "candidate_allocator": "glibc",
++ "suite_seconds": {
++  "47-bgsave-collections": 270,
++  "43-slab-churn": 2407,
++  "54-yii2-mutex": 109,
++  "20-envoy-ratelimit": 447,
++  "40-wp-object-cache": 337,
++  "44-vector-sets-hnsw": 2209,
++  "64-ft-and-small-large": 121,
++  "29-unpipelined-commands": 964,
++  "49-request-response": 1549,
++  "35-tokio-pipelined-reads": 118,
++  "34-kong-ratelimit": 3512,
++  "38-centrifuge-history": 724,
++  "63-scripts-one-key": 477,
++  "39-bgsave-strings": 114,
++  "42-alone-scripts-mix": 2470,
++  "04-long-commands": 346,
++  "50-keys-wildcard": 91,
++  "51-filtered-flat-knn": 465,
++  "19-hash-memory": 384,
++  "56-burst-between-commands": 23,
++  "36-litellm-ratelimit": 1599,
++  "31-zset-memory": 350,
++  "41-ft-hnsw-vs-redis": 361,
++  "46-values-near-slab-limits": 2112,
++  "18-mastodon-feed-fanout": 779
++ },
++ "scale": "1",
++ "full": "1",
++ "only": "",
++ "engines_selected": [
++  "v1_2_2",
++  "candidate",
++  "redis"
++ ],
++ "failures": [],
++ "expected": [
++  {
++   "suite": "04-long-commands",
++   "config": "tokio",
++   "engines": [
++    "v1_2_2",
++    "candidate",
++    "redis"
++   ]
++  },
++  {
++   "suite": "04-long-commands",
++   "config": "uring",
++   "engines": [
++    "v1_2_2",
++    "candidate"
++   ]
++  },
++  {
++   "suite": "04-long-commands",
++   "config": "uring1",
++   "engines": [
++    "v1_2_2",
++    "candidate"
++   ]
++  },
++  {
++   "suite": "18-mastodon-feed-fanout",
++   "config": "default",
++   "engines": [
++    "v1_2_2",
++    "candidate",
++    "redis"
++   ]
++  },
++  {
++   "suite": "19-hash-memory",
++   "config": "plain",
++   "engines": [
++    "v1_2_2",
++    "candidate",
++    "redis"
++   ]
++  },
++  {
++   "suite": "19-hash-memory",
++   "config": "ttl",
++   "engines": [
++    "v1_2_2",
++    "candidate",
++    "redis"
++   ]
++  },
++  {
++   "suite": "19-hash-memory",
++   "config": "small-table",
++   "engines": [
++    "v1_2_2",
++    "candidate",
++    "redis"
++   ]
++  },
++  {
++   "suite": "20-envoy-ratelimit",
++   "config": "default",
++   "engines": [
++    "v1_2_2",
++    "candidate",
++    "redis"
++   ]
++  },
++  {
++   "suite": "29-unpipelined-commands",
++   "config": "uring1",
++   "engines": [
++    "v1_2_2",
++    "candidate"
++   ]
++  },
++  {
++   "suite": "29-unpipelined-commands",
++   "config": "uring2",
++   "engines": [
++    "v1_2_2",
++    "candidate"
++   ]
++  },
++  {
++   "suite": "29-unpipelined-commands",
++   "config": "tokio1",
++   "engines": [
++    "v1_2_2",
++    "candidate"
++   ]
++  },
++  {
++   "suite": "29-unpipelined-commands",
++   "config": "tokio2",
++   "engines": [
++    "v1_2_2",
++    "candidate"
++   ]
++  },
++  {
++   "suite": "31-zset-memory",
++   "config": "int",
++   "engines": [
++    "v1_2_2",
++    "candidate",
++    "redis"
++   ]
++  },
++  {
++   "suite": "31-zset-memory",
++   "config": "float",
++   "engines": [
++    "v1_2_2",
++    "candidate",
++    "redis"
++   ]
++  },
++  {
++   "suite": "34-kong-ratelimit",
++   "config": "default",
++   "engines": [
++    "v1_2_2",
++    "candidate",
++    "redis"
++   ]
++  },
++  {
++   "suite": "34-kong-ratelimit",
++   "config": "serial",
++   "engines": [
++    "v1_2_2",
++    "candidate",
++    "redis"
++   ]
++  },
++  {
++   "suite": "35-tokio-pipelined-reads",
++   "config": "tokio",
++   "engines": [
++    "v1_2_2",
++    "candidate"
++   ]
++  },
++  {
++   "suite": "36-litellm-ratelimit",
++   "config": "default",
++   "engines": [
++    "v1_2_2",
++    "candidate",
++    "redis"
++   ]
++  },
++  {
++   "suite": "38-centrifuge-history",
++   "config": "threads4",
++   "engines": [
++    "v1_2_2",
++    "candidate",
++    "redis"
++   ]
++  },
++  {
++   "suite": "38-centrifuge-history",
++   "config": "default",
++   "engines": [
++    "v1_2_2",
++    "candidate",
++    "redis"
++   ]
++  },
++  {
++   "suite": "39-bgsave-strings",
++   "config": "small64",
++   "engines": [
++    "v1_2_2",
++    "candidate",
++    "redis"
++   ]
++  },
++  {
++   "suite": "39-bgsave-strings",
++   "config": "mixed",
++   "engines": [
++    "v1_2_2",
++    "candidate",
++    "redis"
++   ]
++  },
++  {
++   "suite": "40-wp-object-cache",
++   "config": "d512",
++   "engines": [
++    "v1_2_2",
++    "candidate",
++    "redis"
++   ]
++  },
++  {
++   "suite": "40-wp-object-cache",
++   "config": "d2048",
++   "engines": [
++    "v1_2_2",
++    "candidate",
++    "redis"
++   ]
++  },
++  {
++   "suite": "41-ft-hnsw-vs-redis",
++   "config": "d384",
++   "engines": [
++    "v1_2_2",
++    "candidate"
++   ]
++  },
++  {
++   "suite": "41-ft-hnsw-vs-redis",
++   "config": "d64",
++   "engines": [
++    "v1_2_2",
++    "candidate"
++   ]
++  },
++  {
++   "suite": "42-alone-scripts-mix",
++   "config": "default",
++   "engines": [
++    "v1_2_2",
++    "candidate",
++    "redis"
++   ]
++  },
++  {
++   "suite": "4
 ```
 
-**File**: `benchmarks/1.3.0/migration-write-pause/results/check-final.txt` (added, +20/-0)
+**File**: `docs/RELEASING.md` (modified, +5/-1)
 ```diff
-@@ -0,0 +1,20 @@
-+build=final seed=1 keys=3453 writes=13770 capture_pause_ms=4 mismatches=0
-+build=final seed=2 keys=3472 writes=13105 capture_pause_ms=4 mismatches=0
-+build=final seed=3 keys=3448 writes=13934 capture_pause_ms=4 mismatches=0
-+build=final seed=4 keys=3485 writes=13858 capture_pause_ms=4 mismatches=0
-+build=final seed=5 keys=3445 writes=13298 capture_pause_ms=4 mismatches=0
-+build=final seed=6 keys=3462 writes=13119 capture_pause_ms=4 mismatches=0
-+build=final seed=7 keys=3447 writes=13864 capture_pause_ms=4 mismatches=0
-+build=final seed=8 keys=3460 writes=13153 capture_pause_ms=4 mismatches=0
-+build=final seed=9 keys=3440 writes=13539 capture_pause_ms=4 mismatches=0
-+build=final seed=10 keys=3471 writes=13866 capture_pause_ms=4 mismatches=0
-+build=final seed=11 keys=3465 writes=13685 capture_pause_ms=4 mismatches=0
-+build=final seed=12 keys=3441 writes=13815 capture_pause_ms=4 mismatches=0
-+build=final seed=13 keys=3451 writes=13964 capture_pause_ms=4 mismatches=0
-+build=final seed=14 keys=3461 writes=13830 capture_pause_ms=4 mismatches=0
-+build=final seed=15 keys=3466 writes=13023 capture_pause_ms=4 mismatches=0
-+build=final seed=16 keys=3459 writes=13577 capture_pause_ms=4 mismatches=0
-+build=final seed=17 keys=3443 writes=13752 capture_pause_ms=4 mismatches=0
-+build=final seed=18 keys=3466 writes=13833 capture_pause_ms=4 mismatches=0
-+build=final seed=19 keys=3466 writes=13461 capture_pause_ms=4 mismatches=0
-+build=final seed=20 keys=3431 writes=13759 capture_pause_ms=4 mismatches=0
+@@ -87,7 +87,11 @@ The gate counts a run only when its verdict is `ok`, with no failed gate, at
+ full scale (no `SCALE`, no `only`), with `FULL=1`, no metric "not run", all suites
+ and all three engines, the `scale`, `only`, `engines_selected` and `full` keys
+ present in `env.json` (a run from an older `run-all.sh` is refused), and with a
+-candidate commit that exists. A minor release with no
++candidate commit that exists. One kind of run with `only` counts: one that ran
++nothing but suites that declare `min_cpus`, on a machine with that many CPUs.
++It counts for the suites it ran, under every other condition above, so the
++`min_cpus` suites can be covered by several such runs instead of one
++`--min-cpus-only` run. A minor release with no
+ `benchmarks/X.Y.0/regressions/` directory (every release before 1.3.0, and
+ their patch releases) is not checked; a tag with a `-` is never checked. A
+ patch release of a minor that has a suite needs a fresh run, because it changes
+```
+
+**File**: `scripts/release/check-regression-results.sh` (modified, +3/-1)
+```diff
+@@ -26,7 +26,9 @@
+ #     those suites only;
+ #   - for those suites, a `run-all.sh --min-cpus-only` run (FULL=1, full
+ #     scale, all engines) on a machine with at least N CPUs
+-#     (Standard_D8s_v5);
++#     (Standard_D8s_v5), or `--only` runs of them there: a run with --only
++#     counts when every suite it ran declares min_cpus and ran on a machine
++#     that big, and then for those suites alone;
+ #
+ # and every run counted has summary.json verdict "ok" (not REGRESSED, INVALID
+ # or SMOKE), no failed gate and no failure in env.json, no configuration
+```
+
+**File**: `scripts/release/regression_gate.py` (modified, +14/-6)
+```diff
+@@ -11,7 +11,10 @@
+   `needs_more_cpus`), and their metrics are "not run": allowed for those
+   suites only;
+ - for those suites, a `run-all.sh --min-cpus-only` run (FULL=1, full scale,
+-  all engines) on a machine with at least N CPUs (Standard_D8s_v5 for 8).
++  all engines) on a machine with at least N CPUs (Standard_D8s_v5 for 8), or
++  `--only` runs of them there: a run with `--only` counts when every suite it
++  ran declares min_cpus and ran on a machine that big, and then for those
++  suites alone. Any other run with `--only` is a partial run and is refused.
+ 
+ Every counted run is judged again from its raw.tar.gz against the judged
+ tree's baseline.json with its compare.py (the committed summary.json is not
+@@ -186,23 +189,28 @@ def judge(env, summ, suites, code_reasons=lambda env: [], baseline=None):
+     # cannot show it was a full run.
+     missing = [k for k in ("scale", "only", "engines_selected", "full") if k not in env]
+     min_only = bool(env.get("min_cpus_only"))
++    ran = set((env.get("suite_seconds") or {}).keys())
++    declared = dict(env.get("suite_min_cpus") or {})
++    nproc = int(env.get("nproc") or 0)
++    # A run with --only that ran nothing but suites declaring min_cpus, on a
++    # machine big enough for each, is a piece of the --min-cpus-only run and
++    # counts for the suites it ran. Every other condition applies to it.
++    only_min = bool(env.get("only")) and bool(ran) and all(
++        s in declared and int(declared[s]) <= nproc for s in ran)
+     if missing:
+         why.append("env.json lacks %s (run it again with the current run-all.sh)" % ", ".join(missing))
+     else:
+         if str(env["scale"]) not in ("1", "1.0"):
+             why.append("SCALE=%s: a smoke run" % env["scale"])
+-        if env["only"]:
++        if env["only"] and not only_min:
+             why.append("--only %s: a partial run" % env["only"])
+         if not {"v1_2_2", "candidate", "redis"} <= set(env["engines_selected"]):
+             why.append("not all three engines ran (%s)" % ",".join(env["engines_selected"]))
+         if str(env["full"]) not in ("1", "true"):
+             why.append("FULL=%s: the long configurations were not run" % env["full"])
+-    ran = set((env.get("suite_seconds") or {}).keys())
+     needs_more = env.get("needs_more_cpus") or {}
+-    declared = dict(env.get("suite_min_cpus") or {})
+-    nproc = int(env.get("nproc") or 0)
+     not_run = summ.get("not_run") or []
+-    if min_only:
++    if min_only or only_min:
+         # Only the suites that declare min_cpus, each on a machine that big.
+         covers = {s for s in ran if s in declared and int(declared[s]) <= nproc}
+     else:
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #1191** (2026-12-15): Version 1.3.0-rc8 (@murtazayusuf)
-- **PR #1190** (2026-12-15): Cluster test: two takeovers in the other order start once the config epochs are settled (@murtazayusuf)
-- **PR #1189** (2026-12-15): Slot migration: the source captures the slots in rounds of a few milliseconds (@murtazayusuf)
-- **PR #1188** (2026-12-15): Lists of large elements take their blocks from the value slabs (@murtazayusuf)
-- **PR #1187** (2026-12-15): Sorted sets: the order of up to 64 members in the large form is one array (@murtazayusuf)
-- **PR #1186** (2026-12-14): HNSW: a KNN walks through the nodes of documents that left the index; compaction finds graphs on its own (@murtazayusuf)
+- **PR #1203** (2026-12-16): Time series: compaction links a stopped thread leaves are made while the node runs (@murtazayusuf)
+- **PR #1201** (2026-12-16): Time series: promotion inside a transaction completes when the linking thread ends early (@murtazayusuf)
+- **PR #1197** (2026-12-16): TS: a master started on 1.1 data links its compaction rules (@murtazayusuf)
+- **PR #1196** (2026-12-16): Release gate: 8-CPU suites can be covered by several --only runs (@murtazayusuf)
+- **PR #1195** (2026-12-15): Docs: brought up to 1.3.0 (@murtazayusuf)
+- **PR #1194** (2026-12-15): README: 1.3.0 numbers, banner, benchmark video and charts (@murtazayusuf)
 
 ---
 
@@ -2015,31 +2472,41 @@ Standard_D4s_v5, longest hold, 1.2.2 / master / this change: hash
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Version 1.3.0-rc8
+## X. Replication: repl-timeout also covers a replica receiving a full sync
 
 **RULE**:
-When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kividbio/kividb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kividbio/kividb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `cb78c223`: Version 1.3.0-rc8. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `1d3ffc62`: Replication: repl-timeout also covers a replica receiving a full sync. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-version = "1.3.0-rc8"
+### Changed
+
+- **Replication: `repl-timeout` also covers a replica receiving a full
+  sync.** The master writes the payload in writes of at most 4 MB and notes
+  each time the replica takes part of it; a replica that takes no part of it
+  for `repl-timeout` is disconnected, with a line in the log, and the
+  payload and the writes queued for it are freed then. A replica that takes
+  the payload slowly but steadily is kept, however long the whole transfer
+  lasts. A replica that closes its connection during the transfer is
+  disconnected at once. Both I/O models.
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-version = "1.3.0-rc7"
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `cb78c223` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `1d3ffc62` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

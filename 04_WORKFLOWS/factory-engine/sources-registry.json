@@ -21,8 +21,8 @@
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-16T19:20:58.460Z",
-    "lastVerified": "2026-12-16T19:20:58.460Z",
+    "lastChecked": "2026-12-16T20:15:42.514Z",
+    "lastVerified": "2026-12-16T20:15:42.514Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-16T19:59:46.656Z",
-    "lastVerified": "2026-12-16T19:59:46.656Z",
+    "lastChecked": "2026-12-16T20:15:50.689Z",
+    "lastVerified": "2026-12-16T20:15:50.689Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -105,12 +105,12 @@
     "lastVerified": "2026-12-16T12:50:36.256Z"
   },
   "gravitl-netmaker": {
-    "name": "gravitl/netmaker",
+    "name": "netmaker",
     "officialUrl": "https://github.com/gravitl/netmaker",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-16T12:03:29.360Z",
-    "lastVerified": "2026-12-16T12:03:29.360Z",
+    "lastChecked": "2026-12-16T20:15:37.376Z",
+    "lastVerified": "2026-12-16T20:15:37.376Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-gravitl-netmaker",
@@ -119,7 +119,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "ed8627d1"
   },
   "mintplex-labs-anything-llm": {
     "name": "Mintplex-Labs/anything-llm",
@@ -2281,12 +2282,12 @@
     "lastVerified": "2026-12-16T18:55:50.882Z"
   },
   "alexellis-k3sup": {
-    "name": "alexellis/k3sup",
+    "name": "k3sup",
     "officialUrl": "https://github.com/alexellis/k3sup",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-15T16:53:53.459Z",
-    "lastVerified": "2026-12-15T16:53:53.459Z",
+    "lastChecked": "2026-12-16T20:15:34.809Z",
+    "lastVerified": "2026-12-16T20:15:34.809Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-alexellis-k3sup",
@@ -2295,7 +2296,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "2b748185"
   },
   "aleo-labs-protocol-snarkos": {
     "name": "snarkOS",
@@ -2703,9 +2705,9 @@
   "wix-detox": {
     "name": "Detox",
     "officialUrl": "https://github.com/wix/Detox",
-    "lastChecked": "2026-12-13T14:35:48.353Z",
+    "lastChecked": "2026-12-16T20:15:32.778Z",
     "revisionIdentifier": "667efcb6",
-    "lastVerified": "2026-12-13T14:35:48.353Z"
+    "lastVerified": "2026-12-16T20:15:32.778Z"
   },
   "karmada-io-karmada": {
     "name": "karmada",
@@ -3494,9 +3496,9 @@
   "pemistahl-grex": {
     "name": "grex",
     "officialUrl": "https://github.com/pemistahl/grex",
-    "lastChecked": "2026-12-15T04:14:15.201Z",
+    "lastChecked": "2026-12-16T20:15:27.430Z",
     "revisionIdentifier": "99cc3477",
-    "lastVerified": "2026-12-15T04:14:15.201Z"
+    "lastVerified": "2026-12-16T20:15:27.430Z"
   },
   "hf-google-electra-base-discriminator": {
     "name": "google/electra-base-discriminator",
@@ -7356,14 +7358,14 @@
     "officialUrl": "https://github.com/kividbio/kividb",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-15T13:50:32.471Z",
-    "lastVerified": "2026-12-15T13:50:32.471Z",
+    "lastChecked": "2026-12-16T20:15:45.964Z",
+    "lastVerified": "2026-12-16T20:15:45.964Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-kividbio-kividb",
-    "contentHash": "e76385de8d99c003e8445d117ab7f7dcaae58e01b6d908cada7f09357d79a7b3",
-    "promotedRulesCount": 1,
-    "recentFixesCount": 0,
+    "contentHash": "e3f716702ce83222dfa9e182c982584738c48273379f4cdb5c6bd437e6ce0ec4",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -13104,6 +13106,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-edge0-audio8-tts-realistic-0-6b",
     "contentHash": "e6ae58f48ebfca0da72fb195cbfaef3e2261769b1ca7e46686fb5cc6027721b9",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-burner22-numbat": {
+    "name": "burner22/numbat",
+    "officialUrl": "https://huggingface.co/burner22/numbat",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-16T20:15:30.191Z",
+    "lastVerified": "2026-12-16T20:15:30.191Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-burner22-numbat",
+    "contentHash": "4ba1d3fde7d6f1f906f5fd51c1e8c7b6578dcf14d0e00e8f4d318f65c5956b2e",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

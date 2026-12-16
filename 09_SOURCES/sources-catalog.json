@@ -11705,8 +11705,8 @@
     "sourceUrl": "https://huggingface.co/burner22/numbat",
     "sourceVersion": "hf-burner22-numbat",
     "license": "Open-Source",
-    "contentHash": "0e11c9cdb9f90a9a3b95f0b1ebc164f16894833f267d749655a752f2a27ec8f9",
-    "lastHarvestedAt": "2026-12-08T16:31:44.217Z",
+    "contentHash": "4ba1d3fde7d6f1f906f5fd51c1e8c7b6578dcf14d0e00e8f4d318f65c5956b2e",
+    "lastHarvestedAt": "2026-12-16T20:15:31.119Z",
     "learningId": "learn-huggingface-burner22-numbat"
   },
   "hf-fusioncow-sulphur-3": {
@@ -13523,10 +13523,10 @@
     "repository": "kividbio/kividb",
     "platform": "github",
     "sourceUrl": "https://github.com/kividbio/kividb",
-    "sourceVersion": "cb78c223",
+    "sourceVersion": "6fd25ad1",
     "license": "AGPL-3.0",
-    "contentHash": "e76385de8d99c003e8445d117ab7f7dcaae58e01b6d908cada7f09357d79a7b3",
-    "lastHarvestedAt": "2026-12-15T13:50:34.348Z",
+    "contentHash": "e3f716702ce83222dfa9e182c982584738c48273379f4cdb5c6bd437e6ce0ec4",
+    "lastHarvestedAt": "2026-12-16T20:15:46.835Z",
     "learningId": "learn-github-kividbio-kividb"
   },
   "yetone-magpie": {

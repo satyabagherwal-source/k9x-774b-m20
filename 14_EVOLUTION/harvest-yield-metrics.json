@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-16T19:59:42.429Z",
-  "total_cycles_completed": 18368,
-  "total_learnings_persisted": 18368,
+  "last_updated": "2026-12-16T20:15:46.926Z",
+  "total_cycles_completed": 18370,
+  "total_learnings_persisted": 18370,
   "total_rules_promoted": 15666,
   "history": [
-    {
-      "timestamp": "2026-12-16T04:16:11.068Z",
-      "repository": "a2ui-project/a2ui",
-      "learningId": "learn-github-a2ui-project-a2ui",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-16T04:16:14.985Z",
-      "repository": "xevrion/hatchzip",
-      "learningId": "learn-github-xevrion-hatchzip",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-16T04:28:26.315Z",
       "repository": "apache/maka",
@@ -1403,6 +1389,20 @@
       "repository": "DefGuard/defguard",
       "learningId": "learn-github-defguard-defguard",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-16T20:15:31.126Z",
+      "repository": "burner22/numbat",
+      "learningId": "learn-huggingface-burner22-numbat",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-16T20:15:46.926Z",
+      "repository": "kividbio/kividb",
+      "learningId": "learn-github-kividbio-kividb",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]

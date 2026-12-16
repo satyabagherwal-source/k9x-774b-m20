@@ -19554,3 +19554,5 @@ Every entry in this ledger must capture:
 | `learn-github-invertase-react-native-firebase` | `https://github.com/invertase/react-native-firebase` | `98e434ee` | Multi-dimensional audit evidence | 2026-12-16T19:59:38.182Z |
 | `learn-github-defguard-defguard` | `https://github.com/DefGuard/defguard` | `f1e8f744` | Multi-dimensional audit evidence | 2026-12-16T19:59:42.422Z |
 | `learn-dom-d-a1ea3236` | `project://hf-loyalai-loyal-6gb` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-loyalai-loyal-6gb-learnings.md` | 2026-12-16T20:00:25.847Z |
+| `learn-huggingface-burner22-numbat` | `https://huggingface.co/burner22/numbat` | `hf-burner2` | Multi-dimensional audit evidence | 2026-12-16T20:15:31.119Z |
+| `learn-github-kividbio-kividb` | `https://github.com/kividbio/kividb` | `6fd25ad1` | Multi-dimensional audit evidence | 2026-12-16T20:15:46.835Z |

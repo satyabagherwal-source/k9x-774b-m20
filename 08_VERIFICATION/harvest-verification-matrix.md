@@ -19521,3 +19521,5 @@
 | `CYCLE-20261216-0TDS` | `2026-12-16T19:59:38.176Z` | `invertase/react-native-firebase` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14475` | Yes (`d3bdc893...`) |
 | `CYCLE-20261216-0WNK` | `2026-12-16T19:59:42.416Z` | `DefGuard/defguard` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14476` | Yes (`717f9219...`) |
 | `CYCLE-2026-12-16-PROJ-EVOLVE` | `2026-12-16T20:00:25.847Z` | `hf-loyalai-loyal-6gb` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-A1EA3236` [Domain D] | Yes (`f08f7890...`) |
+| `CYCLE-20261216-L8O9` | `2026-12-16T20:15:31.113Z` | `burner22/numbat` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-burner22-numbat-learnings.md` | Yes (`4ba1d3fd...`) |
+| `CYCLE-20261216-LKSR` | `2026-12-16T20:15:46.827Z` | `kividbio/kividb` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/kividbio-kividb-learnings.md` | Yes (`e3f71670...`) |
