@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-16T16:39:06.043Z",
+  "last_updated": "2026-12-16T16:54:20.606Z",
   "total_verified_learnings": 9333,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 36783,
+  "total_items": 36787,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -111998,10 +111998,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-cilium-cilium-product-intelligence-cilium-cilium-core-invariants.md",
       "title": "Product Intelligence: cilium/cilium Core Invariants",
       "repository": "cilium/cilium",
-      "source_version": "2ce3490c",
-      "content_hash": "a8a2bc3d8eee259bd9f0c471d7ae0fe297a1fc11c4ce4ad5b6626276259e64ae",
+      "source_version": "3348d7c8",
+      "content_hash": "73908754aae455e05cc02efd59048cd05675397d30d19798292c0d12b1909a11",
       "domain_letter": "B",
-      "persisted_at": "2026-12-16T07:26:12.907Z"
+      "persisted_at": "2026-12-16T16:54:08.305Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-cilium-cilium": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-cilium-cilium",
@@ -112010,10 +112010,10 @@
       "relative_path": "08_VERIFICATION/cilium-cilium-verification-protocol-empirical-defect-shield-for-cilium-cilium.md",
       "title": "Verification Protocol: Empirical Defect Shield for cilium/cilium",
       "repository": "cilium/cilium",
-      "source_version": "2ce3490c",
-      "content_hash": "c168c8abe1ecb996d859d590e989e257e1acacea2de366e5f5fa2262d5bbe789",
+      "source_version": "3348d7c8",
+      "content_hash": "3c213a0eeda71990ad9cd6436e39c7d845985d07b90d4e32dbaeb486a458d292",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T07:26:13.312Z"
+      "persisted_at": "2026-12-16T16:54:08.626Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-",
@@ -112035,9 +112035,9 @@
       "title": "Product Intelligence: cilium-cilium-learnings Core Invariants",
       "repository": "cilium-cilium-learnings",
       "source_version": "HEAD",
-      "content_hash": "748ddae38a7654c4205f0dd0e21624048ad154cf35362f5f9c411ab8c30dcd6b",
+      "content_hash": "b28694357975798068a5a36c503800db46d82983a5dfac2f21e90bfcb5f835ee",
       "domain_letter": "B",
-      "persisted_at": "2026-12-15T19:12:52.683Z"
+      "persisted_at": "2026-12-16T16:54:20.207Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-cilium-cilium-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-cilium-cilium-learnings",
@@ -112047,9 +112047,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for cilium-cilium-learnings",
       "repository": "cilium-cilium-learnings",
       "source_version": "HEAD",
-      "content_hash": "18cc5fc6ed2561a8dd06fa3d2b628985e6b49a9a288fc48dd991b63da3625232",
+      "content_hash": "ce79e5f08b54528d8f14b2c9793ea55f52f9eeb77d05d86bacd27202b56a425e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T19:12:52.981Z"
+      "persisted_at": "2026-12-16T16:54:20.606Z"
     },
     "candidate_directive-engine-restore-text-fallback-for-unknown-file-extensions-394": {
       "item_id": "candidate_directive-engine-restore-text-fallback-for-unknown-file-extensions-394",
@@ -215319,8 +215319,8 @@
       "slug": "cilium-cilium",
       "platform": "github",
       "source_url": "https://github.com/cilium/cilium",
-      "source_version": "2ce3490c",
-      "content_hash": "5ebb0f28150ecfaa927397f7f5db2db41a8d3300f45c77d7819bc4a8b5e3cf5b",
+      "source_version": "3348d7c8",
+      "content_hash": "dd9a750b702a0b5941b39b2b35cfa48e6525f0a50e64053be5cc5eea99309d80",
       "dossier_path": "07_PROJECT_LEARNING/cilium-cilium-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/cilium-cilium-learnings.md",
       "promoted_rules": [
@@ -215703,6 +215703,11 @@
           "number": 14337,
           "title": "USERS.md: add TG Byte Software GmbH",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14447,
+          "title": "clustermesh-apiserver/mcsapi-coredns-cfg: use per-script timeouts",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -215710,7 +215715,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-16T07:26:11.595Z",
+      "verified_at": "2026-12-16T16:54:07.038Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -218522,8 +218527,8 @@
       "slug": "pubkey-rxdb",
       "platform": "github",
       "source_url": "https://github.com/pubkey/rxdb",
-      "source_version": "c3d9190e",
-      "content_hash": "4b241d0d4c8b42f7cf5ce01c12658124cef9b0fc1c2986c403769fdc0d2532f9",
+      "source_version": "f584e513",
+      "content_hash": "8f8a42c15cb1957b9cdb139ca492ca5b557bee30bd5dd64f0ceffa7b23c13466",
       "dossier_path": "07_PROJECT_LEARNING/pubkey-rxdb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/pubkey-rxdb-learnings.md",
       "promoted_rules": [
@@ -218591,6 +218596,11 @@
           "number": 13850,
           "title": "unhandled rejections when Google Drive or OneDrive signaling messages cannot be",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14446,
+          "title": "generated error messages file, unify SQLite trial messages and docs facts for de",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -218598,7 +218608,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-13T11:02:07.316Z",
+      "verified_at": "2026-12-16T16:54:00.156Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -218640,10 +218650,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-pubkey-rxdb-technical-construction-intelligence-pubkey-rxdb-core-invariants.md",
       "title": "Technical Construction Intelligence: pubkey/rxdb Core Invariants",
       "repository": "pubkey/rxdb",
-      "source_version": "c3d9190e",
-      "content_hash": "acf11256d5670c38db39f0a95b8805dfb12be67485390d23479ad19ba22a1c12",
+      "source_version": "f584e513",
+      "content_hash": "e8a68716fa2ddeec2b9fd86275dcd47b577ff17cfae2f97ec034c8943d2cfe80",
       "domain_letter": "H",
-      "persisted_at": "2026-12-13T11:02:08.582Z"
+      "persisted_at": "2026-12-16T16:54:01.354Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-pubkey-rxdb": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-pubkey-rxdb",
@@ -218652,10 +218662,10 @@
       "relative_path": "12_DECISIONS/ADR-pubkey-rxdb-adr-subsystem-boundary-modular-decoupling-in-pubkey-rxdb.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in pubkey/rxdb",
       "repository": "pubkey/rxdb",
-      "source_version": "c3d9190e",
-      "content_hash": "22ed5783380b185501b14d5e70f62aaf91b28c48b75be7103bac8b50e7413fc6",
+      "source_version": "f584e513",
+      "content_hash": "95382dea2577cbc7f63aafa3a3a4ba420f1d28133fdf538821c0128e21da6d84",
       "domain_letter": "H",
-      "persisted_at": "2026-12-13T11:02:08.895Z"
+      "persisted_at": "2026-12-16T16:54:01.761Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-pubkey-rxdb": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-pubkey-rxdb",
@@ -218664,10 +218674,10 @@
       "relative_path": "08_VERIFICATION/pubkey-rxdb-verification-protocol-empirical-defect-shield-for-pubkey-rxdb.md",
       "title": "Verification Protocol: Empirical Defect Shield for pubkey/rxdb",
       "repository": "pubkey/rxdb",
-      "source_version": "c3d9190e",
-      "content_hash": "58c61c78defe30f818995efb6075c8ef29c462be9b964f41a8e3fb3eb36bdf03",
+      "source_version": "f584e513",
+      "content_hash": "a38675066a5ca9d2bf815c23e1a7a732d8f1e6ccb751438287e966911af42d1b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-13T11:02:09.179Z"
+      "persisted_at": "2026-12-16T16:54:02.058Z"
     },
     "learn-github-k3s-io-k3s": {
       "learning_id": "learn-github-k3s-io-k3s",
@@ -218844,9 +218854,9 @@
       "title": "Technical Construction Intelligence: pubkey-rxdb-learnings Core Invariants",
       "repository": "pubkey-rxdb-learnings",
       "source_version": "HEAD",
-      "content_hash": "9999385084908a6710aa75f2903248ca14eb236c11e312fc3ddc4df9d606534a",
+      "content_hash": "7bfca0a15c8d7c359ce8db918450e7ca08e64d6d5a714290987269e282f6ba9e",
       "domain_letter": "H",
-      "persisted_at": "2026-12-13T11:07:13.266Z"
+      "persisted_at": "2026-12-16T16:54:17.846Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-pubkey-rxdb-learnings": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-pubkey-rxdb-learnings",
@@ -218856,9 +218866,9 @@
       "title": "ADR: Subsystem Boundary & Modular Decoupling in pubkey-rxdb-learnings",
       "repository": "pubkey-rxdb-learnings",
       "source_version": "HEAD",
-      "content_hash": "2270a39c01cd4ed7a8c7c857112a58206a7718c3822328fff393e4f88c9c0eaf",
+      "content_hash": "0e7ab577368d7573f87aa742254833f5047d104eb43175bdf67e062e14fe869e",
       "domain_letter": "H",
-      "persisted_at": "2026-12-13T11:07:13.592Z"
+      "persisted_at": "2026-12-16T16:54:18.293Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-pubkey-rxdb-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-pubkey-rxdb-learnings",
@@ -218868,9 +218878,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for pubkey-rxdb-learnings",
       "repository": "pubkey-rxdb-learnings",
       "source_version": "HEAD",
-      "content_hash": "3f7d6150d3b98abac11895fc4c09c996bd128c4d3d57034b1c8a9ffdc373ed7d",
+      "content_hash": "80db4af662336ec150fc4afa58b7e480c9e0953d30bc5f31ca63c0ddd7622d7c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-13T11:07:13.864Z"
+      "persisted_at": "2026-12-16T16:54:18.572Z"
     },
     "domain_intelligence-architecture-intelligence-k3s-io-k3s-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-k3s-io-k3s-learnings-core-invariants",
@@ -262304,7 +262314,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/LiquidAI/LFM3-VL-2B",
       "source_version": "hf-liquidai-lfm3-vl-2b",
-      "content_hash": "be2257147338c6f004a27694157d109151ec081a9ff131dd22da3d65c7c837b8",
+      "content_hash": "67eecb0bc5f52ace951ad401d60eaff8fe3d78698071f757b583d2e82a7ebb39",
       "dossier_path": "07_PROJECT_LEARNING/hf-liquidai-lfm3-vl-2b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-liquidai-lfm3-vl-2b-learnings.md",
       "promoted_rules": [],
@@ -262313,7 +262323,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-08T13:21:47.551Z",
+      "verified_at": "2026-12-16T16:53:52.238Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -262330,9 +262340,9 @@
       "title": "Research & Knowledge Intelligence: LiquidAI/LFM3-VL-2B Core Invariants",
       "repository": "LiquidAI/LFM3-VL-2B",
       "source_version": "hf-liquidai-lfm3-vl-2b",
-      "content_hash": "3ecb86290c7bf4c3db0a3eceb12f5acde1929b42f5d53b1ba58a88367c99132c",
+      "content_hash": "9784f7981d83e5ada61c81f6dff6fe94b2a8ae194447c8f12800befe702416a5",
       "domain_letter": "D",
-      "persisted_at": "2026-12-08T13:21:48.084Z"
+      "persisted_at": "2026-12-16T16:53:53.099Z"
     },
     "rule-8618": {
       "learning_id": "rule-8618",
@@ -262368,9 +262378,9 @@
       "title": "Research & Knowledge Intelligence: hf-liquidai-lfm3-vl-2b-learnings Core Invariants",
       "repository": "hf-liquidai-lfm3-vl-2b-learnings",
       "source_version": "HEAD",
-      "content_hash": "89482c7b3999d4465a6e54f90d5e4b50b53db9e3c4b32c1fbbf01cc08b4d33d0",
+      "content_hash": "a60e1245de5e2e13b36ffdfc7718abcec3ecfb6cdbb1199e1602b11299f66d64",
       "domain_letter": "D",
-      "persisted_at": "2026-12-08T13:22:04.314Z"
+      "persisted_at": "2026-12-16T16:54:12.183Z"
     },
     "candidate_directive-deps-bump-go-mongodb-org-mongo-driver-v2-from-2-9-2-to-2-10-0": {
       "item_id": "candidate_directive-deps-bump-go-mongodb-org-mongo-driver-v2-from-2-9-2-to-2-10-0",
@@ -515153,6 +515163,58 @@
       "content_hash": "b27646eb87e02921366bb5ace0dd3dcd5f2fe7ccb4ecb148b4c99b47b008cb22",
       "domain_letter": "D",
       "persisted_at": "2026-12-16T16:39:05.155Z"
+    },
+    "rule-14446": {
+      "learning_id": "rule-14446",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14446,
+      "title": "generated error messages file, unify SQLite trial messages and docs facts for de",
+      "source_url": "https://github.com/pubkey/rxdb",
+      "source_version": "f584e513",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-16T16:54:00.156Z"
+    },
+    "candidate_directive-generated-error-messages-file-unify-sqlite-trial-messages-and-docs-facts-for-de": {
+      "item_id": "candidate_directive-generated-error-messages-file-unify-sqlite-trial-messages-and-docs-facts-for-de",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-EGMI-generated-error-messages-file-unify-sqlite-trial-messages-and-docs-facts-for-de.md",
+      "title": "generated error messages file, unify SQLite trial messages and docs facts for de",
+      "repository": "pubkey-rxdb-learnings",
+      "source_version": "HEAD",
+      "content_hash": "ff879960f1d5553df5b917a1328c0da6aa70a113d6855fcc92bd4d22cbe18206",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-16T16:54:17.515Z"
+    },
+    "rule-14447": {
+      "learning_id": "rule-14447",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14447,
+      "title": "clustermesh-apiserver/mcsapi-coredns-cfg: use per-script timeouts",
+      "source_url": "https://github.com/cilium/cilium",
+      "source_version": "3348d7c8",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-16T16:54:07.038Z"
+    },
+    "candidate_directive-clustermesh-apiserver-mcsapi-coredns-cfg-use-per-script-timeouts": {
+      "item_id": "candidate_directive-clustermesh-apiserver-mcsapi-coredns-cfg-use-per-script-timeouts",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-EIAG-clustermesh-apiserver-mcsapi-coredns-cfg-use-per-script-timeouts.md",
+      "title": "clustermesh-apiserver/mcsapi-coredns-cfg: use per-script timeouts",
+      "repository": "cilium-cilium-learnings",
+      "source_version": "HEAD",
+      "content_hash": "176b2cb25336c1608882c5c604a90a9648e0deb5ee4af7d9de1277b8599e761a",
+      "domain_letter": "B",
+      "persisted_at": "2026-12-16T16:54:19.672Z"
     }
   },
   "ai-builder-brain": {

@@ -19499,3 +19499,6 @@ Every entry in this ledger must capture:
 | `learn-github-react-navigation-react-navigation` | `https://github.com/react-navigation/react-navigation` | `0b5a6f12` | Multi-dimensional audit evidence | 2026-12-16T16:38:18.536Z |
 | `learn-github-vespa-engine-vespa` | `https://github.com/vespa-engine/vespa` | `fbb10a4e` | Multi-dimensional audit evidence | 2026-12-16T16:38:30.719Z |
 | `learn-dom-h-5459fb86` | `project://react-navigation-react-navigation` | `0b5a6f12` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/react-navigation-react-navigation-learnings.md` | 2026-12-16T16:39:02.495Z |
+| `learn-huggingface-liquidai-lfm3-vl-2b` | `https://huggingface.co/LiquidAI/LFM3-VL-2B` | `hf-liquida` | Multi-dimensional audit evidence | 2026-12-16T16:53:52.666Z |
+| `learn-github-pubkey-rxdb` | `https://github.com/pubkey/rxdb` | `f584e513` | Multi-dimensional audit evidence | 2026-12-16T16:54:00.554Z |
+| `learn-github-cilium-cilium` | `https://github.com/cilium/cilium` | `3348d7c8` | Multi-dimensional audit evidence | 2026-12-16T16:54:07.505Z |

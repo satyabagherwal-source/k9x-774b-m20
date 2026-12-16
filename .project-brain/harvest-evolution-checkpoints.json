@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-16T16:39:06.309Z",
+  "last_updated": "2026-12-16T16:54:20.891Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-16T16:08:55.663Z",
@@ -398,7 +398,7 @@
       "staged_for_review": 1
     },
     "cilium-cilium-learnings.md": {
-      "processed_at": "2026-12-15T19:12:51.743Z",
+      "processed_at": "2026-12-16T16:54:19.027Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2173,7 +2173,7 @@
       "staged_for_review": 0
     },
     "pubkey-rxdb-learnings.md": {
-      "processed_at": "2026-12-13T11:07:07.273Z",
+      "processed_at": "2026-12-16T16:54:12.559Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2983,7 +2983,7 @@
       "staged_for_review": 1
     },
     "hf-liquidai-lfm3-vl-2b-learnings.md": {
-      "processed_at": "2026-12-08T13:22:04.022Z",
+      "processed_at": "2026-12-16T16:54:11.711Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -4943,7 +4943,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 11337,
+  "total_dossiers_evaluated": 11340,
   "total_canonical_promoted": 1015,
-  "total_staged_for_review": 8455
+  "total_staged_for_review": 8457
 }

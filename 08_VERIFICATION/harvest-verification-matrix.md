@@ -19466,3 +19466,6 @@
 | `CYCLE-20261216-TWO4` | `2026-12-16T16:38:18.532Z` | `react-navigation/react-navigation` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14444` | Yes (`6cad7bd6...`) |
 | `CYCLE-20261216-U62J` | `2026-12-16T16:38:30.715Z` | `vespa-engine/vespa` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14445` | Yes (`1d34555a...`) |
 | `CYCLE-2026-12-16-PROJ-EVOLVE` | `2026-12-16T16:39:02.495Z` | `react-navigation-react-navigation` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-5459FB86` [Domain H] | Yes (`c59e77c9...`) |
+| `CYCLE-20261216-DXG4` | `2026-12-16T16:53:52.660Z` | `LiquidAI/LFM3-VL-2B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-liquidai-lfm3-vl-2b-learnings.md` | Yes (`67eecb0b...`) |
+| `CYCLE-20261216-E3J8` | `2026-12-16T16:54:00.548Z` | `pubkey/rxdb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14446` | Yes (`8f8a42c1...`) |
+| `CYCLE-20261216-E8WB` | `2026-12-16T16:54:07.499Z` | `cilium/cilium` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14447` | Yes (`dd9a750b...`) |

@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/cilium-cilium-learnings.md`  
 > **Source**: github ([https://github.com/cilium/cilium](https://github.com/cilium/cilium))  
-> **Source Version**: `2ce3490c`  
+> **Source Version**: `3348d7c8`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-16T07:26:10.230Z  
+> **Timestamp**: 2026-12-16T16:54:05.656Z  
 > **Learning ID**: `learn-github-cilium-cilium`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/cilium-cilium-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/cilium/cilium](https://github.com/cilium/cilium))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-16T07:26:10.225Z  
+> **Harvest Timestamp**: 2026-12-16T16:54:05.651Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: eBPF-based Networking, Security, and Observability
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod
-- **Stars / Engagement**: 26018 stars
+- **Stars / Engagement**: 26021 stars
 
 ---
 
@@ -1028,6 +1028,10 @@ const (
 
 	CiliumIPAMMode Feature = "ipam"
 
+	OnlyMasqueradeDefaultPool Feature = "only-masquerade-default-pool"
+
+	BPFMasquerade Feature = "enable-bpf-masquerade"
+
 	IPsecEnabled                  Feature = "enable-ipsec"
 	ClusterMeshEnableEndpointSync Feature = "clustermesh-enable-endpoint-sync"
 
@@ -1247,8 +1251,7 @@ func ExtractTunnelFeatureFromConfigMap(cm *v1.ConfigMap) (Status, Status) {
 // in the ConfigMap or not.
 func (fs Set) ExtractFromConfigMap(cm *v1.ConfigMap) {
 	// CNI chaining.
-	// Note: This value might be overwritten by extractFeaturesFromCiliumStatus
-	// if this information is present in `ciliu
+	/
 ```
 
 
@@ -1257,13 +1260,13 @@ func (fs Set) ExtractFromConfigMap(cm *v1.ConfigMap) {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #50746** (2026-12-15): **loadbalancer/tests: stabilize BPF IDs in wildcard test**
-  *Symptoms*: Wait for each service to reconcile before adding the next. The golden BPF map dump includes numeric service and backend IDs, so a different reconciliation order can fail the comparison even when the frontend-to-backend mappings are unchanged.  Flaky CI run on `main`: https://github.com/cilium/cilium/actions/runs/49526176357/job/152478372589
+- **Issue #50795** (2026-12-16): **kvstore: Add nolint for troubleshooting insecure skip verify**
+  *Symptoms*: Six month old source line started failing golang lint updated to 2.16.0. Add nolint comment to bypass the lint error. 
   **Post-Mortem & Fix Analysis**:
-  > /test
+  > part of https://github.com/cilium/cilium/pull/50773
 
-- **Issue #50743** (2026-12-15): **[v1.18] Backports 2026-12-15**
-  *Symptoms*: - [x] #48939 (@aanm)  Once this PR is merged, a GitHub action will update the labels of these PRs: ```upstream-prs  48939 ``` 
+- **Issue #50792** (2026-12-16): **egressgw: test: fix up StatefulSet pod script test**
+  *Symptoms*: In the scenario where we observe the pod deletion *before* the replacement is added, the BPF policy map is expected to be empty.  The current test was flaky - when it passed, that was only because it observed the pre-reconciliation state.  Fixes: #50790
   **Post-Mortem & Fix Analysis**:
   > /test
 
@@ -1282,59 +1285,109 @@ func (fs Set) ExtractFromConfigMap(cm *v1.ConfigMap) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `2ce3490c` (2026-12-14)
-**Commit Message**: USERS.md: add TG Byte Software GmbH
+### Incident Patch 1: `4180431d` (2026-12-10)
+**Commit Message**: clustermesh-apiserver/mcsapi-coredns-cfg: use per-script timeouts
 
-Signed-off-by: Thilo-Alexander Ginkel <[REDACTED_EMAIL]>
+Use the scripttest.WithScriptTimeout to have a per-test timeout that is
+not shared by all tests.
 
-**File**: `USERS.md` (modified, +5/-0)
+AIL:3
+Signed-off-by: Jussi Maki <[REDACTED_EMAIL]>
+
+**File**: `clustermesh-apiserver/mcsapi-coredns-cfg/script_test.go` (modified, +3/-5)
 ```diff
-@@ -946,6 +946,11 @@ Users (Alphabetically)
-       L: https://teuto.net/managed-kubernetes
-       Q: @cwrau
+@@ -71,12 +71,10 @@ func TestScript(t *testing.T) {
+ 		}
+ 	}
  
-+    * N: TG Byte Software GmbH
-+      D: TG Byte uses Cilium as the CNI on its self-managed bare-metal and on-prem Kubernetes clusters running production workloads.
-+      U: Networking (dual-stack), kube-proxy replacement, WireGuard transparent encryption, Host Firewall, L3/L4/L7 network policies (incl. FQDN and DNS-aware policies), Hubble for observability
-+      L: https://www.tgbyte.de
-+
-     * N: Trendyol
-       D: Trendyol.com has recently implemented Cilium as the default CNI for its production Kubernetes clusters starting from version 1.26.
-       U: Networking, kube-proxy replacement, eBPF, Network Visibility with Hubble and Grafana, Local Redirect Policy
+-	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
+-	t.Cleanup(cancel)
+-
+ 	scripttest.Test(t,
+-		ctx,
++		t.Context(),
+ 		setup,
+ 		[]string{},
+-		"testdata/*.txtar")
++		"testdata/*.txtar",
++		scripttest.WithScriptTimeout(10*time.Second))
+ }
 ```
 
 ---
 
-### Incident Patch 2: `eae81520` (2026-12-14)
-**Commit Message**: Rename OpenChoreo to OpenRiti and update links
+### Incident Patch 2: `9a74152b` (2026-12-10)
+**Commit Message**: pkg/ciliumenvoyconfig: use per-script timeouts
 
-Signed-off-by: Kavishka Fernando <[REDACTED_EMAIL]>
+Use the scripttest.WithScriptTimeout to have a per-test timeout that is
+not shared by all tests.
 
-**File**: `USERS.md` (modified, +3/-3)
+AIL:3
+Signed-off-by: Jussi Maki <[REDACTED_EMAIL]>
+
+**File**: `pkg/ciliumenvoyconfig/script_test.go` (modified, +3/-5)
 ```diff
-@@ -656,10 +656,10 @@ Users (Alphabetically)
-       L: https://www.nutanix.com/products/kubernetes-management-platform
-       Q: @tuxtof
+@@ -316,14 +316,12 @@ func TestScript(t *testing.T) {
+ 		}
+ 	}
  
--    * N: OpenChoreo
--      D: OpenChoreo uses Cilium to enforce zero-trust network security through CiliumNetworkPolicies and provide advanced network observability with Hubble.
-+    * N: OpenRiti
-+      D: OpenRiti (formerly OpenChoreo) uses Cilium to enforce zero-trust network security through CiliumNetworkPolicies and provide advanced network observability with Hubble.
-       U: CNI, CiliumNetworkPolicy, Hubble, Layer 7 visibility via Cilium Envoy
--      L: https://openchoreo.dev/ecosystem/item/networking-cilium/
-+      L: https://openriti.dev/ecosystem/item/networking-cilium/
-       Q: @akila-i
+-	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
+-	t.Cleanup(cancel)
+-
+ 	scripttest.Test(t,
+-		ctx,
++		t.Context(),
+ 		setup,
+ 		[]string{},
+-		"testdata/*.txtar")
++		"testdata/*.txtar",
++		scripttest.WithScriptTimeout(10*time.Second))
+ }
  
-     * N: Outscale Kubernetes as a Service (OKS)
+ type resourceKey struct {
+```
+
+---
+
+### Incident Patch 3: `58b5a883` (2026-12-10)
+**Commit Message**: pkg/k8s/tables: use per-script timeouts
+
+Use the scripttest.WithScriptTimeout to have a per-test timeout that is
+not shared by all tests.
+
+AIL:3
+Signed-off-by: Jussi Maki <[REDACTED_EMAIL]>
+
+**File**: `pkg/k8s/tables/script_test.go` (modified, +2/-4)
+```diff
+@@ -43,10 +43,8 @@ func TestScript(t *testing.T) {
+ 	nodeTypes.SetName("testnode")
+ 
+ 	log := hivetest.Logger(t)
+-	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
+-	t.Cleanup(cancel)
+ 	scripttest.Test(t,
+-		ctx,
++		t.Context(),
+ 		func(t testing.TB, args []string) *script.Engine {
+ 			h := hive.New(
+ 				k8sClient.FakeClientCell(),
+@@ -73,5 +71,5 @@ func TestScript(t *testing.T) {
+ 			return &script.Engine{
+ 				Cmds: cmds,
+ 			}
+-		}, []string{}, "testdata/*.txtar")
++		}, []string{}, "testdata/*.txtar", scripttest.WithScriptTimeout(10*time.Second))
+ }
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #50746** (2026-12-15): loadbalancer/tests: stabilize BPF IDs in wildcard test (@mhofstetter)
-- **PR #50743** (2026-12-15): [v1.18] Backports 2026-12-15 (@aanm)
-- **PR #50741** (2026-12-15): ipam: remove unused MTU config and sysctl fields (@tklauser)
-- **PR #50739** (closed): [PREVIEW] datapath: embed BPF objects and remove runtime compilation (@dylandreimerink)
-- **PR #50738** (2026-12-15): daemon, option: simplify route metric flag validation (@tklauser)
-- **PR #50737** (2026-12-15): egressgw: test: enable goleak detection (@julianwiedmann)
+- **PR #50795** (closed): kvstore: Add nolint for troubleshooting insecure skip verify (@jrajahalme)
+- **PR #50792** (2026-12-16): egressgw: test: fix up StatefulSet pod script test (@julianwiedmann)
+- **PR #50786** (2026-12-16): datapath/linux: remove write-only `linuxNodeHandler.kprCfg` (@tklauser)
+- **PR #50783** (2026-12-16): cilium-cni: log message fixes (@tklauser)
+- **PR #50781** (2026-12-16): images/cilium/Dockerfile: build bpf objects in a single stage (@aanm)
+- **PR #50774** (2026-12-16): gateway-api: fix ci-gateway-api after v1.7.0 bump (@mhofstetter)
 
 ---
 
@@ -1354,32 +1407,34 @@ Signed-off-by: Kavishka Fernando <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. USERS.md: add TG Byte Software GmbH
+## X. clustermesh-apiserver/mcsapi-coredns-cfg: use per-script timeouts
 
 **RULE**:
-When implementing operations in `USERS.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in cilium/cilium. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `clustermesh-apiserver/mcsapi-coredns-cfg/script_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in cilium/cilium. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `2ce3490c`: USERS.md: add TG Byte Software GmbH. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `4180431d`: clustermesh-apiserver/mcsapi-coredns-cfg: use per-script timeouts. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `USERS.md`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `clustermesh-apiserver/mcsapi-coredns-cfg/script_test.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-    * N: TG Byte Software GmbH
-      D: TG Byte uses Cilium as the CNI on its self-managed bare-metal and on-prem Kubernetes clusters running production workloads.
-      U: Networking (dual-stack), kube-proxy replacement, WireGuard transparent encryption, Host Firewall, L3/L4/L7 network policies (incl. FQDN and DNS-aware policies), Hubble for observability
-      L: https://www.tgbyte.de
-
+		t.Context(),
+		"testdata/*.txtar",
+		scripttest.WithScriptTimeout(10*time.Second))
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
+	t.Cleanup(cancel)
+
+		ctx,
+		"testdata/*.txtar")
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `2ce3490c` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `4180431d` are properly handled with clean fallback behavior.

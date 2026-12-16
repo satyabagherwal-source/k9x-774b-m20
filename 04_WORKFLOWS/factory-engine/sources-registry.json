@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-16T16:38:34.606Z",
-    "lastVerified": "2026-12-16T16:38:34.606Z",
+    "lastChecked": "2026-12-16T16:54:11.472Z",
+    "lastVerified": "2026-12-16T16:54:11.472Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -231,9 +231,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-16T15:52:35.583Z",
+    "lastChecked": "2026-12-16T16:54:03.610Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-16T15:52:35.583Z"
+    "lastVerified": "2026-12-16T16:54:03.610Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -1120,9 +1120,9 @@
   "emberstack-kubernetes-reflector": {
     "name": "kubernetes-reflector",
     "officialUrl": "https://github.com/emberstack/kubernetes-reflector",
-    "lastChecked": "2026-12-15T12:42:03.807Z",
+    "lastChecked": "2026-12-16T16:53:56.075Z",
     "revisionIdentifier": "0bc04b2f",
-    "lastVerified": "2026-12-15T12:42:03.807Z"
+    "lastVerified": "2026-12-16T16:53:56.075Z"
   },
   "provablehq-snarkos": {
     "name": "snarkOS",
@@ -1619,14 +1619,14 @@
     "officialUrl": "https://github.com/pubkey/rxdb",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-13T11:02:05.840Z",
-    "lastVerified": "2026-12-13T11:02:05.840Z",
+    "lastChecked": "2026-12-16T16:53:58.752Z",
+    "lastVerified": "2026-12-16T16:53:58.752Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-pubkey-rxdb",
-    "contentHash": "4b241d0d4c8b42f7cf5ce01c12658124cef9b0fc1c2986c403769fdc0d2532f9",
+    "contentHash": "8f8a42c15cb1957b9cdb139ca492ca5b557bee30bd5dd64f0ceffa7b23c13466",
     "promotedRulesCount": 1,
-    "recentFixesCount": 6,
+    "recentFixesCount": 3,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -1900,14 +1900,14 @@
     "officialUrl": "https://github.com/cilium/cilium",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-16T07:26:10.225Z",
-    "lastVerified": "2026-12-16T07:26:10.225Z",
+    "lastChecked": "2026-12-16T16:54:05.651Z",
+    "lastVerified": "2026-12-16T16:54:05.651Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-cilium-cilium",
-    "contentHash": "5ebb0f28150ecfaa927397f7f5db2db41a8d3300f45c77d7819bc4a8b5e3cf5b",
+    "contentHash": "dd9a750b702a0b5941b39b2b35cfa48e6525f0a50e64053be5cc5eea99309d80",
     "promotedRulesCount": 1,
-    "recentFixesCount": 0,
+    "recentFixesCount": 11,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -2815,12 +2815,12 @@
     "lastVerified": "2026-12-16T00:11:45.984Z"
   },
   "clementtsang-bottom": {
-    "name": "ClementTsang/bottom",
+    "name": "bottom",
     "officialUrl": "https://github.com/ClementTsang/bottom",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-15T01:47:12.257Z",
-    "lastVerified": "2026-12-15T01:47:12.257Z",
+    "lastChecked": "2026-12-16T16:53:48.360Z",
+    "lastVerified": "2026-12-16T16:53:48.360Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-clementtsang-bottom",
@@ -2829,7 +2829,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "744d547c"
   },
   "hf-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf": {
     "name": "orcarouter/OrcaSAQ-2-Cyber-27B-Uncensored-GGUF",
@@ -6486,9 +6487,9 @@
   "postgresml-postgresml": {
     "name": "postgresml",
     "officialUrl": "https://github.com/postgresml/postgresml",
-    "lastChecked": "2026-12-15T08:46:48.199Z",
+    "lastChecked": "2026-12-16T16:54:01.071Z",
     "revisionIdentifier": "caf2b6cc",
-    "lastVerified": "2026-12-15T08:46:48.199Z"
+    "lastVerified": "2026-12-16T16:54:01.071Z"
   },
   "medialab-xan": {
     "name": "xan",
@@ -12773,6 +12774,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-liquidai-lfm3-omni-2b",
     "contentHash": "7994b25d593bbc37001c5ec092cde966f3a7886ae683b2bf6d5d03ee4e5adf3d",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-liquidai-lfm3-vl-2b": {
+    "name": "LiquidAI/LFM3-VL-2B",
+    "officialUrl": "https://huggingface.co/LiquidAI/LFM3-VL-2B",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-16T16:53:51.498Z",
+    "lastVerified": "2026-12-16T16:53:51.498Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-liquidai-lfm3-vl-2b",
+    "contentHash": "67eecb0bc5f52ace951ad401d60eaff8fe3d78698071f757b583d2e82a7ebb39",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

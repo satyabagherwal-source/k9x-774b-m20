@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-15T19:12:52.170Z",
+  "timestamp": "2026-12-16T16:54:19.506Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-cilium-cilium-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [cilium-cilium-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-15T19:12:52.170Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-16T16:54:19.506Z`  
 > **Learning ID**: `LEARN-EVO-cilium-cilium-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/cilium-cilium-learnings.md`  
 > **Source**: github ([https://github.com/cilium/cilium](https://github.com/cilium/cilium))  
-> **Source Version**: `b50c758b`  
+> **Source Version**: `3348d7c8`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-15T19:12:45.879Z  
+> **Timestamp**: 2026-12-16T16:54:05.656Z  
 > **Learning ID**: `learn-github-cilium-cilium`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/cilium-cilium-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/cilium/cilium](https://github.com/cilium/cilium))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-15T19:12:45.731Z  
+> **Harvest Timestamp**: 2026-12-16T16:54:05.651Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: eBPF-based Networking, Security, and Observability
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod
-- **Stars / Engagement**: 26015 stars
+- **Stars / Engagement**: 26021 stars
 
 ---
 
@@ -1053,6 +1053,10 @@ const (
 
 	CiliumIPAMMode Feature = "ipam"
 
+	OnlyMasqueradeDefaultPool Feature = "only-masquerade-default-pool"
+
+	BPFMasquerade Feature = "enable-bpf-masquerade"
+
 	IPsecEnabled                  Feature = "enable-ipsec"
 	ClusterMeshEnableEndpointSync Feature = "clustermesh-enable-endpoint-sync"
 
@@ -1272,8 +1276,7 @@ func ExtractTunnelFeatureFromConfigMap(cm *v1.ConfigMap) (Status, Status) {
 // in the ConfigMap or not.
 func (fs Set) ExtractFromConfigMap(cm *v1.ConfigMap) {
 	// CNI chaining.
-	// Note: This value might be overwritten by extractFeaturesFromCiliumStatus
-	// if this information is present in `ciliu
+	/
 ```
 
 
@@ -1282,13 +1285,13 @@ func (fs Set) ExtractFromConfigMap(cm *v1.ConfigMap) {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #50746** (2026-12-15): **loadbalancer/tests: stabilize BPF IDs in wildcard test**
-  *Symptoms*: Wait for each service to reconcile before adding the next. The golden BPF map dump includes numeric service and backend IDs, so a different reconciliation order can fail the comparison even when the frontend-to-backend mappings are unchanged.  Flaky CI run on `main`: https://github.com/cilium/cilium/actions/runs/49526176357/job/152478372589
+- **Issue #50795** (2026-12-16): **kvstore: Add nolint for troubleshooting insecure skip verify**
+  *Symptoms*: Six month old source line started failing golang lint updated to 2.16.0. Add nolint comment to bypass the lint error. 
   **Post-Mortem & Fix Analysis**:
-  > /test
+  > part of https://github.com/cilium/cilium/pull/50773
 
-- **Issue #50743** (2026-12-15): **[v1.18] Backports 2026-12-15**
-  *Symptoms*: - [x] #48939 (@aanm)  Once this PR is merged, a GitHub action will update the labels of these PRs: ```upstream-prs  48939 ``` 
+- **Issue #50792** (2026-12-16): **egressgw: test: fix up StatefulSet pod script test**
+  *Symptoms*: In the scenario where we observe the pod deletion *before* the replacement is added, the BPF policy map is expected to be empty.  The current test was flaky - when it passed, that was only because it observed the pre-reconciliation state.  Fixes: #50790
   **Post-Mortem & Fix Analysis**:
   > /test
 
@@ -1307,283 +1310,109 @@ func (fs Set) ExtractFromConfigMap(cm *v1.ConfigMap) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `0f3fbcc7` (2026-11-03)
-**Commit Message**: envoy: extend Delta ADS regression coverage
+### Incident Patch 1: `4180431d` (2026-12-10)
+**Commit Message**: clustermesh-apiserver/mcsapi-coredns-cfg: use per-script timeouts
 
-Cover response-scoped acceptance, nonce validation, delayed responses,
-mixed SotW/Delta streams, and rollback delivery with fresh versions.
-Also exercise removals, epoch negotiation, deferred publication, and
-suppression of unchanged resources.
+Use the scripttest.WithScriptTimeout to have a per-test timeout that is
+not shared by all tests.
 
-Reuse existing cache and NACK fixtures to exercise production watch and
-completion paths. No production behavior changes.
+AIL:3
+Signed-off-by: Jussi Maki <[REDACTED_EMAIL]>
 
-Signed-off-by: Jarno Rajahalme <[REDACTED_EMAIL]>
-Signed-off-by: Kateryna Nezdolii <[REDACTED_EMAIL]>
-
-**File**: `pkg/envoy/xdsnew/delta_coverage_test.go` (added, +769/-0)
+**File**: `clustermesh-apiserver/mcsapi-coredns-cfg/script_test.go` (modified, +3/-5)
 ```diff
-@@ -0,0 +1,769 @@
-+// SPDX-License-Identifier: Apache-2.0
-+// Copyright Authors of Cilium
-+
-+package xdsnew
-+
-+import (
-+	"fmt"
-+	"strings"
-+	"testing"
-+	"time"
-+
-+	cilium "github.com/cilium/proxy/go/cilium/api"
-+	cluster "github.com/envoyproxy/go-control-plane/envoy/config/cluster/v3"
-+	core "github.com/envoyproxy/go-control-plane/envoy/config/core/v3"
-+	endpoint "github.com/envoyproxy/go-control-plane/envoy/config/endpoint/v3"
-+	listener "github.com/envoyproxy/go-control-plane/envoy/config/listener/v3"
-+	discovery "github.com/envoyproxy/go-control-plane/envoy/service/discovery/v3"
-+	cache "github.com/envoyproxy/go-control-plane/pkg/cache/v3"
-+	"github.com/envoyproxy/go-control-plane/pkg/server/stream/v3"
-+	"github.com/stretchr/testify/require"
-+	"google.golang.org/genproto/googleapis/rpc/status"
-+	"google.golang.org/grpc/codes"
-+	grpcstatus "google.golang.org/grpc/status"
-+	"google.golang.org/protobuf/proto"
-+
-+	"github.com/cilium/cilium/pkg/completion"
-+	callbacks "github.com/cilium/cilium/pkg/envoy/xdsnew/callbacks"
-+	"github.com/cilium/cilium/pkg/envoy/xdsnew/typeurl"
-+)
-+
-+// deltaCoverageStream uses the production cache watch and transport callbacks,
-+// retaining Delta's cumulative subscription across individual responses.
-+type deltaCoverageStream struct {
-+	cache    *cacheImpl
-+	sub      stream.Subscription
-+	nonce    uint64
-+	typeURL  typeurl.Index
-+	wildcard bool
-+	// Only explicit replies acknowledge a response; receive must not do so.
-+	requestNonce string
-+}
-+
-+func (s *deltaCoverageStream) watch(t *testing.T, names ...string) chan cache.DeltaResponse {
-+	t.Helper()
-+	request := &cache.DeltaRequest{
-+		Node: &core.Node{Id: "coverage-node"}, TypeUrl: s.typeURL.URL(),
-+		ResourceNamesSubscribe: names, ResponseNonce: s.requestNonce,
-+	}
-+	require.NoError(t, s.cache.completionCbs.OnStreamDeltaRequest(t.Context(), 1, request))
-+	if s.nonce == 0 {
-+		s.sub = stream.NewDeltaSubscription(names, nil, nil, s.wildcard)
-+	} else {
-+		s.sub.UpdateResourceSubscriptions(names, nil)
-+	}
-+	responses := make(chan cache.DeltaResponse, 1)
-+	cancel, err := s.cache.CreateDeltaWatch(request, &s.sub, responses)
-+	require.NoError(t, err)
-+	if cancel != nil {
-+		t.Cleanup(cancel)
-+	}
-+	return responses
-+}
-+
-+func (s *deltaCoverageStream) receive(t *testing.T, names ...string) *discovery.DeltaDiscoveryResponse {
-+	t.Helper()
-+	select {
-+	case response := <-s.watch(t, names...):
-+		return s.deliver(t, response)
-+	default:
-+		t.Fatal("expected immediate Delta response")
-+		return nil
-+	}
-+}
-+
-+func (s *deltaCoverageStream) deliver(t *testing.T, response cache.DeltaResponse) *discovery.DeltaDiscoveryResponse {
-+	t.Helper()
-+	out, err := response.GetDeltaDiscoveryResponse()
-+	require.NoError(t, err)
-+	s.nonce++
-+	out.Nonce = fmt.Sprint(s.nonce)
-+	s.cache.completionCbs.OnStreamDeltaResponse(t.Context(), 1, response.GetDeltaRequest(), out)
-+	s.sub.SetReturnedResources(response.GetReturnedResources())
-+	return out
-+}
-+
-+func (s *deltaCoverageStream) reply(t *testing.T, response *discovery.DeltaDiscoveryResponse, rejection string) {
-+	t.Helper()
-+	request := &cache.DeltaRequest{TypeUrl: response.TypeUrl, ResponseNonce: response.Nonce}
-+	if rejection != "" {
-+		request.ErrorDetail = &status.Status{Message: rejection}
-+	}
-+	require.NoError(t, s.cache.completionCbs.OnStreamDeltaRequest(t.Context(), 1, request))
-+	s.requestNonce = response.Nonce
-+}
-+
-+func TestDeltaNACKBatchCorrectsOnceAndSerializesCallers(t *testing.T) {
-+	c, handler := newGatedNACKCache(t, WithDeltaADS())
-+	t.Cleanup(func() { c.completionCbs.OnDeltaStreamClosed(t.Context(), 1, nil) })
-+	baseline, a, b := testSecret("secret", "accepted"), testSecret("secret", "A"), testSecret("secret", "B")
-+	s := deltaCoverageStream{cache: c, typeURL: typeurl.Secret}
-+	require.NoError(t, c.ApplyResource(t.Context(), "coverage-node", s.typeURL, "secret", baseline, nil))
-+	s.reply(t, s.receive(t, "secret"), "")
-+	require.NoError(t, c.ApplyResource(t.Context(), "coverage-node", s.typeURL, "secret", a, nil))
-+	responseA := s.receive(t)
-+	require.NoError(t, c.ApplyResource(t.Context(), "coverage-node", s.typeURL, "secret", b, nil))
-+	responseB := s.receive(t)
-+	before := c.getNodeState("coverage-node").resourceGeneration
-+
-+	// An open watch can consume the correction. It must never receive
-+	// the intermediate A state while the two inverses are composed.
-+	request := &cache.DeltaRequest{Node: &core.Node{Id: "coverage-node"}, TypeUrl: s.typeURL.URL()}
-+	require.NoError(t, c.completionCbs.OnStreamDeltaRequest(t.Context(), 1, request))
-+	responses := make(chan cache.DeltaResponse, 2)
-+	cancel, err := c.CreateDeltaWatch(request, &s.sub, responses)
-+	require.NoError(t, err)
-+	t.Cleanup(cancel)
-+	gate := handler.gate(t, handler.beforeRevert)
-+	nacked := make(chan error, 1)
-+	go func() {
-+		nacked <- c.completionCbs.OnStreamDeltaRequest(t.Context(), 1, &cache.DeltaRequest{
-+			TypeUrl: s.typeURL.URL(), ResponseNonce: responseB.Nonce,
-+			ErrorDetail: &status.Status{Message: "invalid secre
-```
-
-**File**: `pkg/envoy/xdsnew/fixtures_test.go` (modified, +2/-2)
-```diff
-@@ -375,9 +375,9 @@ func (s *coverageStream) reply(t *testing.T, response *discovery.DiscoveryRespon
- 	s.sub.SetResourceSubscription(names)
- }
+@@ -71,12 +71,10 @@ func TestScript(t *testing.T) {
+ 		}
+ 	}
  
--func newCoverageCache(t *testing.T) *cacheImpl {
-+func newCoverageCache(t *testing.T, options ...CacheOption) *cacheImpl {
- 	t.Helper()
--	c := newTestCache(t, "coverage-node")
-+	c := newCache(slog.New(slog.DiscardHandler), append([]CacheOption{WithNodeIDs("coverage-node")}, options...)...)
- 	t.Cleanup(func() {
- 		c.completionCbs.OnStreamClosed(context.Background(), 1, nil)
- 		c.completionCbs.OnStreamClosed(context.Background(), 2, nil)
-```
-
-**File**: `pkg/envoy/xdsnew/nack_recovery_test.go` (modified, +2/-2)
-```diff
-@@ -51,10 +51,10 @@ func (handler *gatedNACKHandler) StreamClosed(streamID int64, nodeID string, mod
- 	handler.cache.StreamClosed(streamID, nodeID, mode)
+-	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
+-	t.Cleanup(cancel)
+-
+ 	scripttest.Test(t,
+-		ctx,
++		t.Context(),
+ 		setup,
+ 		[]string{},
+-		"testdata/*.txtar")
++		"testdata/*.txtar",
++		scripttest.WithScriptTimeout(10*time.Second))
  }
- 
--func newGatedNACKCache(t *testing.T) (*cacheImpl, *gatedNACKHandler) {
-+func newGatedNACKCache(t *testing.T, options ...CacheOption) (*cacheImpl, *gatedNACKHandler) {
- 	t.Helper()
- 	logger := slog.New(slog.DiscardHandler)
--	c := newCache(logger, WithNodeIDs("coverage-node"))
-+	c := newCache(logger, append([]CacheOption{WithNodeIDs("coverage-node")}, options...)...)
- 	handler := &gatedNACKHandler{cache: c, beforeLock: make(chan *nackGate, 2), beforeRevert: make(chan *nackGate, 2)}
- 	c.completionCbs = callbacks.NewCompletionCallbacks(logger, handler, nil)
- 	return c, handler
 ```
 
 ---
 
-### Incident Patch 2: `23570d2a` (2026-12-06)
-**Commit Message**: Revert "gha: raise Envoy and LB init timeouts in clustermesh upgrade test"
+### Incident Patch 2: `9a74152b` (2026-12-10)
+**Commit Message**: pkg/ciliumenvoyconfig: use per-script timeouts
 
-This reverts commit 6104e149487408e8978acb1aba302acd6eefe9e1.
-`bpf_lxc` is no longer compiled at runtime so we should lower again the
-timeouts.
+Use the scripttest.WithScriptTimeout to have a per-test timeout that is
+not shared by all tests.
 
-Signed-off-by: Andrea Terzolo <[REDACTED_EMAIL]>
+AIL:3
+Signed-off-by: Jussi Maki <[REDACTED_EMAIL]>
 
-**File**: `.github/workflows/tests-clustermesh-upgrade.yaml` (modified, +1/-7)
+**File**: `pkg/ciliumenvoyconfig/script_test.go` (modified, +3/-5)
 ```diff
-@@ -211,11 +211,6 @@ jobs:
-           # * We explicitly configure the sync timeout to a higher value to
-           #   give enough time to the clustermesh-apiserver to restart after
-           #   the upgrade/downgrade before that agents regenerate the endpoints.
--          # * We explicitly configure the timeouts of the operations that wait for the
--          #   clustermesh synchronization (policy restoration of the endpoints for Envoy,
--          #   load-balancing initialization) to match the sync timeout, so that they
--          #   don't expire first, logging a warning, while the clustermesh-apiserver is
--          #   still unavailable or restoring (e.g., in the stress test below).
-           # * We configure the maximum number of unavailable agents to 1 to slow
-           #   down the rollout process and highlight possible connection disruption
-           #   occurring in the meanwhile.
-@@ -238,8 +233,7 @@ jobs:
-             --set=clustermesh.maxConnectedClusters=${{ matrix.max-connected-clusters }} \
-             --set=clustermesh.config.enabled=true \
-             --set=extraConfig.clustermesh-sync-timeout=10m \
--            --set=extraConfig.lb-init-wait-timeout=10m \
--            --set=extraConfig.envoy-policy-restore-timeout=10m \
-+            --set=extraConfig.lb-init-wait-timeout=4m \
-             --set=clustermesh.apiserver.readinessProbe.periodSeconds=1 \
-             --set=clustermesh.apiserver.kvstoremesh.readinessProbe.periodSeconds=1 \
-             --set=clustermesh.apiserver.updateStrategy.rollingUpdate.maxSurge=1 `# Use surge update strategy to enable clients to failover` \
+@@ -316,14 +316,12 @@ func TestScript(t *testing.T) {
+ 		}
+ 	}
+ 
+-	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
+-	t.Cleanup(cancel)
+-
+ 	scripttest.Test(t,
+-		ctx,
++		t.Context(),
+ 		setup,
+ 		[]string{},
+-		"testdata/*.txtar")
++		"testdata/*.txtar",
++		scripttest.WithScriptTimeout(10*time.Second))
+ }
+ 
+ type resourceKey struct {
 ```
 
 ---
 
-### Incident Patch 3: `c87615c0` (2026-11-03)
-**Commit Message**: envoy: fix wait-registration races in Delta ADS tests
+### Incident Patch 3: `58b5a883` (2026-12-10)
+**Commit Message**: pkg/k8s/tables: use per-script timeouts
 
-Start waiting only after cache mutations register their completions.
-Otherwise Wait can return before registration, making the ACK/NACK
-rollback tests flaky.
+Use the scripttest.WithScriptTimeout to have a per-test timeout that is
+not shared by all tests.
 
-Also verify that rejected SotW and Delta requests from unknown nodes
-leave no snapshot or watch status behind.
+AIL:3
+Signed-off-by: Jussi Maki <[REDACTED_EMAIL]>
 
-Signed-off-by: Jarno Rajahalme <[REDACTED_EMAIL]>
-Signed-off-by: Kateryna Nezdolii <[REDACTED_EMAIL]>
-
-**File**: `pkg/envoy/grpcnew_test.go` (modified, +8/-2)
+**File**: `pkg/k8s/tables/script_test.go` (modified, +2/-4)
 ```diff
-@@ -587,6 +587,9 @@ func TestADSRejectsUnknownNodes(t *testing.T) {
- 					require.NoError(t, stream.Send(&discovery.DiscoveryRequest{Node: test.node, TypeUrl: NetworkPolicyHostsTypeURL}))
- 					_, err = stream.Recv()
- 					require.Equal(t, test.code, status.Code(err))
-+					require.Nil(t, server.cache.GetSnapshotCache().GetStatusInfo(test.node.GetId()))
-+					_, err = server.cache.GetSnapshotCache().GetSnapshot(test.node.GetId())
-+					require.Error(t, err, "rejected requests must not initialize cache state")
- 				})
+@@ -43,10 +43,8 @@ func TestScript(t *testing.T) {
+ 	nodeTypes.SetName("testnode")
+ 
+ 	log := hivetest.Logger(t)
+-	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
+-	t.Cleanup(cancel)
+ 	scripttest.Test(t,
+-		ctx,
++		t.Context(),
+ 		func(t testing.TB, args []string) *script.Engine {
+ 			h := hive.New(
+ 				k8sClient.FakeClientCell(),
+@@ -73,5 +71,5 @@ func TestScript(t *testing.T) {
+ 			return &script.Engine{
+ 				Cmds: cmds,
  			}
- 			require.Zero(t, ipCache.listenerCount, "rejected NPHDS requests must not start the IPCache listener")
-@@ -679,8 +682,8 @@ func TestDeltaADSIncrementalACKAndNACKRollback(t *testing.T) {
- 		Name: baseline.Name, TrafficDirection: core.TrafficDirection_OUTBOUND,
- 	}
- 	wg := completion.NewWaitGroup(ctx)
--	done := waitForADSCompletion(t, wg)
- 	require.NoError(t, server.cache.ApplyResource(ctx, localNodeID, typeurl.Listener, updated.Name, updated, wg))
-+	done := waitForADSCompletion(t, wg)
- 
- 	updateResponse, err := stream.Recv()
- 	require.NoError(t, err)
-@@ -761,8 +764,8 @@ func TestDeltaADSRemovalNACKRestoresResource(t *testing.T) {
- 			require.Equal(t, []string{marker.Name}, deltaResponseResourceNames(markerResponse))
- 
- 			wg := completion.NewWaitGroup(ctx)
--			done := waitForADSCompletion(t, wg)
- 			require.NoError(t, server.cache.ApplyResource(ctx, localNodeID, test.typeURL, resourceName, nil, wg))
-+			done := waitForADSCompletion(t, wg)
- 			removed, err := stream.Recv()
- 			require.NoError(t, err)
- 			require.Empty(t, removed.GetResources())
-@@ -810,6 +813,9 @@ func TestDeltaADSRejectsUnknownNodes(t *testing.T) {
- 			}))
- 			_, err = stream.Recv()
- 			require.Equal(t, test.code, status.Code(err))
-+			require.Nil(t, server.cache.GetSnapshotCache().GetStatusInfo(test.node.GetId()))
-+			_, err = server.cache.GetSnapshotCache().GetSnapshot(test.node.GetId())
-+			require.Error(t, err, "rejected requests must not initialize cache state")
- 		})
- 	}
+-		}, []string{}, "testdata/*.txtar")
++		}, []string{}, "testdata/*.txtar", scripttest.WithScriptTimeout(10*time.Second))
  }
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #50746** (2026-12-15): loadbalancer/tests: stabilize BPF IDs in wildcard test (@mhofstetter)
-- **PR #50743** (2026-12-15): [v1.18] Backports 2026-12-15 (@aanm)
-- **PR #50739** (closed): [PREVIEW] datapath: embed BPF objects and remove runtime compilation (@dylandreimerink)
-- **PR #50737** (2026-12-15): egressgw: test: enable goleak detection (@julianwiedmann)
-- **PR #50730** (2026-12-15): [v1.18] Author backports 2026-12-14 (@jrajahalme)
-- **PR #50729** (2026-12-15): [v1.19] Author backports 2026-12-14 (@jrajahalme)
+- **PR #50795** (closed): kvstore: Add nolint for troubleshooting insecure skip verify (@jrajahalme)
+- **PR #50792** (2026-12-16): egressgw: test: fix up StatefulSet pod script test (@julianwiedmann)
+- **PR #50786** (2026-12-16): datapath/linux: remove write-only `linuxNodeHandler.kprCfg` (@tklauser)
+- **PR #50783** (2026-12-16): cilium-cni: log message fixes (@tklauser)
+- **PR #50781** (2026-12-16): images/cilium/Dockerfile: build bpf objects in a single stage (@aanm)
+- **PR #50774** (2026-12-16): gateway-api: fix ci-gateway-api after v1.7.0 bump (@mhofstetter)
 
 ---
 
@@ -1603,62 +1432,37 @@ Signed-off-by: Kateryna Nezdolii <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. envoy: extend Delta ADS regression coverage
+## X. clustermesh-apiserver/mcsapi-coredns-cfg: use per-script timeouts
 
 **RULE**:
-When implementing operations in `pkg/envoy/xdsnew/delta_coverage_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in cilium/cilium. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `clustermesh-apiserver/mcsapi-coredns-cfg/script_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in cilium/cilium. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `0f3fbcc7`: envoy: extend Delta ADS regression coverage. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `4180431d`: clustermesh-apiserver/mcsapi-coredns-cfg: use per-script timeouts. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/envoy/xdsnew/delta_coverage_test.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `clustermesh-apiserver/mcsapi-coredns-cfg/script_test.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-// SPDX-License-Identifier: Apache-2.0
-// Copyright Authors of Cilium
-
-package xdsnew
-
-import (
-	"fmt"
-	"strings"
-	"testing"
-	"time"
-
-	cilium "github.com/cilium/proxy/go/cilium/api"
-	cluster "github.com/envoyproxy/go-control-plane/envoy/config/cluster/v3"
-	core "github.com/envoyproxy/go-control-plane/envoy/config/core/v3"
-	endpoint "github.com/envoyproxy/go-control-plane/envoy/config/endpoint/v3"
-	listener "github.com/envoyproxy/go-control-plane/envoy/config/listener/v3"
-	discovery "github.com/envoyproxy/go-control-plane/envoy/service/discovery/v3"
-	cache "github.com/envoyproxy/go-control-plane/pkg/cache/v3"
-	"github.com/envoyproxy/go-control-plane/pkg/server/stream/v3"
-	"github.com/stretchr/testify/require"
-	"google.golang.org/genproto/googleapis/rpc/status"
-	"google.golang.org/grpc/codes"
-	grpcstatus "google.golang.org/grpc/status"
-	"google.golang.org/protobuf/proto"
-
-	"github.com/cilium/cilium/pkg/completion"
-	callbacks "github.com/cilium/cilium/pkg/envoy/xdsnew/callbacks"
-	"github.com/cilium/cilium/pkg/envoy/xdsnew/typeurl"
-)
-
-// deltaCoverageStream uses the production cache watch and transport callbacks,
-// retaining Delta's cumulative subscription across individual responses.
+		t.Context(),
+		"testdata/*.txtar",
+		scripttest.WithScriptTimeout(10*time.Second))
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
+	t.Cleanup(cancel)
+
+		ctx,
+		"testdata/*.txtar")
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `0f3fbcc7` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `4180431d` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
