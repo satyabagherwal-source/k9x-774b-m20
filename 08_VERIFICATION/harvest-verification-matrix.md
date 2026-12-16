@@ -19288,3 +19288,9 @@
 | `CYCLE-20261216-XPRR` | `2026-12-16T03:09:27.351Z` | `fastapi/fastapi` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/tiangolo-fastapi-learnings.md` | Yes (`61284135...`) |
 | `CYCLE-20261216-CLZK` | `2026-12-16T03:21:02.288Z` | `yyjeqhc/webcodex` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14294` | Yes (`f42884bd...`) |
 | `CYCLE-20261216-CRQD` | `2026-12-16T03:21:09.733Z` | `encoredev/encore` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14295` | Yes (`d74a67fb...`) |
+| `CYCLE-20261216-YEWB` | `2026-12-16T03:37:59.531Z` | `fastify/fastify` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14296` | Yes (`726d5e37...`) |
+| `CYCLE-20261216-YHKT` | `2026-12-16T03:38:03.005Z` | `kirillzyusko/react-native-keyboard-controller` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14297` | Yes (`14004348...`) |
+| `CYCLE-20261216-YIAD` | `2026-12-16T03:38:03.925Z` | `crossplane/crossplane` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14298` | Yes (`30137ae2...`) |
+| `CYCLE-20261216-YJ9P` | `2026-12-16T03:38:05.197Z` | `smallstep/cli` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/smallstep-cli-learnings.md` | Yes (`2ec61358...`) |
+| `CYCLE-20261216-0NJK` | `2026-12-16T03:39:44.048Z` | `tuist/tuist` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14299, Rule 14300, Rule 14301` | Yes (`96213bb3...`) |
+| `CYCLE-2026-12-16-PROJ-EVOLVE` | `2026-12-16T03:40:25.770Z` | `fastify-fastify` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-AED44545` [Domain H] | Yes (`15088f1f...`) |

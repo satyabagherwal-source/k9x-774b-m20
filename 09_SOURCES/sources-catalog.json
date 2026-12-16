@@ -2003,10 +2003,10 @@
     "repository": "fastify/fastify",
     "platform": "github",
     "sourceUrl": "https://github.com/fastify/fastify",
-    "sourceVersion": "45a7975d",
+    "sourceVersion": "b7b06cf4",
     "license": "MIT",
-    "contentHash": "c66769eb02c80d468a673e9f9fb4b631de21939b8a60e7188ca5213b35c8f257",
-    "lastHarvestedAt": "2026-12-08T01:18:38.330Z",
+    "contentHash": "726d5e37878b398eb0acecd05038b36803051295a0772165efbf8d27299fe3bb",
+    "lastHarvestedAt": "2026-12-16T03:37:59.535Z",
     "learningId": "learn-github-fastify-fastify"
   },
   "expressjs-express": {
@@ -2283,10 +2283,10 @@
     "repository": "smallstep/cli",
     "platform": "github",
     "sourceUrl": "https://github.com/smallstep/cli",
-    "sourceVersion": "b685c866",
+    "sourceVersion": "af04dfbc",
     "license": "Apache-2.0",
-    "contentHash": "6b0300649c6f5612e996a3a60e7c8b5d9caa91953fb5e96859b5e63ac0b23fde",
-    "lastHarvestedAt": "2026-12-15T14:07:22.732Z",
+    "contentHash": "2ec61358f4a313009d3d15fba92d09839587db93502643e2763f5372435ec6c7",
+    "lastHarvestedAt": "2026-12-16T03:38:05.203Z",
     "learningId": "learn-github-smallstep-cli"
   },
   "ontos-ai-knowhere": {
@@ -4963,10 +4963,10 @@
     "repository": "crossplane/crossplane",
     "platform": "github",
     "sourceUrl": "https://github.com/crossplane/crossplane",
-    "sourceVersion": "89174cca",
+    "sourceVersion": "871d0314",
     "license": "Apache-2.0",
-    "contentHash": "dd74f14585e4b357cdd1ee998dc7ef2f43f6f4d770d41fed8fe661e33a495e2a",
-    "lastHarvestedAt": "2026-12-15T01:12:50.013Z",
+    "contentHash": "30137ae202d9c8afeb2887c59f8b9dc45a94e7055704026eed6a9c9a710b6540",
+    "lastHarvestedAt": "2026-12-16T03:38:03.932Z",
     "learningId": "learn-github-crossplane-crossplane"
   },
   "apple-foundationdb": {
@@ -11343,10 +11343,10 @@
     "repository": "kirillzyusko/react-native-keyboard-controller",
     "platform": "github",
     "sourceUrl": "https://github.com/kirillzyusko/react-native-keyboard-controller",
-    "sourceVersion": "41ff5e7b",
+    "sourceVersion": "ec441b79",
     "license": "MIT",
-    "contentHash": "9397eed73759a0094b1be9a5ab1891413b7dfefa0ba7c06f53644c30393f3dc3",
-    "lastHarvestedAt": "2026-12-09T05:06:23.396Z",
+    "contentHash": "14004348635cd40e071bd462518ceee7f7acf3b313c6bacc755cd62bd2d4c994",
+    "lastHarvestedAt": "2026-12-16T03:38:03.012Z",
     "learningId": "learn-github-kirillzyusko-react-native-keyboard-controller"
   },
   "margelo-react-native-blur": {
@@ -12453,10 +12453,10 @@
     "repository": "tuist/tuist",
     "platform": "github",
     "sourceUrl": "https://github.com/tuist/tuist",
-    "sourceVersion": "c8ca486a",
+    "sourceVersion": "dd8e51d0",
     "license": "NOASSERTION",
-    "contentHash": "fc54b7a1dc8358d1363075665866aa85c1df2211812513681f2c80ead19d7837",
-    "lastHarvestedAt": "2026-12-14T15:03:59.065Z",
+    "contentHash": "96213bb32dc668ffb07c36f26ce882ff3e655c9985ab4d05bfa38442c373c3bf",
+    "lastHarvestedAt": "2026-12-16T03:39:44.053Z",
     "learningId": "learn-github-tuist-tuist"
   },
   "mixelpixx-kicad-mcp-server": {

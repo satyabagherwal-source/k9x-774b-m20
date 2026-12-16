@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-16T03:21:14.490Z",
+  "updated_at": "2026-12-16T03:40:30.619Z",
   "stats": {
-    "total_discovered": 19076,
-    "approved_pending_harvest": 18147,
+    "total_discovered": 19080,
+    "approved_pending_harvest": 18150,
     "harvested_count": 0,
-    "rejected_count": 929,
+    "rejected_count": 930,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 18097,
+      "COMMUNITY_AND_EXPERT": 18101,
       "OFFICIAL_DOCUMENTATION": 558,
       "STANDARDS_AND_SPECIFICATIONS": 237,
       "ENGINEERING_BLOGS": 11,
@@ -413199,6 +413199,87 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/yyjeqhc-webcodex-learnings.md",
         "fileName": "yyjeqhc-webcodex-learnings.md"
+      }
+    },
+    "SRC-04AB83498343": {
+      "id": "SRC-04AB83498343",
+      "url": "https://tuist.internal/",
+      "title": "https://tuist.internal/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-16T03:39:49.434Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tuist-tuist-learnings.md",
+        "fileName": "tuist-tuist-learnings.md"
+      }
+    },
+    "SRC-26799932302A": {
+      "id": "SRC-26799932302A",
+      "url": "http://localhost:${fastify.server.address(",
+      "title": "http://localhost:${fastify.server.address(",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-16T03:40:26.477Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/fastify-fastify-learnings.md",
+        "fileName": "fastify-fastify-learnings.md"
+      }
+    },
+    "SRC-1F0E31389197": {
+      "id": "SRC-1F0E31389197",
+      "url": "https://github.com/kirillzyusko/react-native-keyboard-controller/blob/41ff5e7b30aceb4fa15cbb3476b10d704a59af5a/.github/workflows/label-sponsors.yml",
+      "title": "https://github.com/kirillzyusko/react-native-keyboard-controller/blob/41ff5e7b30aceb4fa15cbb3476b10d704a59af5a/.github/workflows/label-sponsors.yml",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-16T03:40:30.420Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kirillzyusko-react-native-keyboard-controller-learnings.md",
+        "fileName": "kirillzyusko-react-native-keyboard-controller-learnings.md"
+      }
+    },
+    "SRC-32EA56BACA68": {
+      "id": "SRC-32EA56BACA68",
+      "url": "https://github.blog/changelog/2026-12-02-github-actions-will-block-pull-request-target-by-default-in-affected-public-repo",
+      "title": "https://github.blog/changelog/2026-12-02-github-actions-will-block-pull-request-target-by-default-in-affected-public-repo",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-16T03:40:30.619Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kirillzyusko-react-native-keyboard-controller-learnings.md",
+        "fileName": "kirillzyusko-react-native-keyboard-controller-learnings.md"
       }
     }
   }

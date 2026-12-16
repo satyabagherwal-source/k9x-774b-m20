@@ -4,24 +4,24 @@
 {
   "source_repository": "kirillzyusko/react-native-keyboard-controller",
   "source_url": "https://github.com/kirillzyusko/react-native-keyboard-controller",
-  "source_version": "41ff5e7b",
+  "source_version": "ec441b79",
   "license": "MIT",
-  "timestamp": "2026-12-09T05:06:23.711Z",
+  "timestamp": "2026-12-16T03:38:03.515Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-kirillzyusko-react-native-keyboard-controller",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [kirillzyusko/react-native-keyboard-controller](https://github.com/kirillzyusko/react-native-keyboard-controller) (Revision: `41ff5e7b`).  
-> **License**: MIT | **Timestamp**: `2026-12-09T05:06:23.711Z`  
+> **Provenance**: Harvested from [kirillzyusko/react-native-keyboard-controller](https://github.com/kirillzyusko/react-native-keyboard-controller) (Revision: `ec441b79`).  
+> **License**: MIT | **Timestamp**: `2026-12-16T03:38:03.515Z`  
 > **Learning ID**: `learn-github-kirillzyusko-react-native-keyboard-controller`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), F (Design Intelligence), K (Quality & Verification Intelligence)
-- **Confidence Rating**: 68%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), K (Quality & Verification Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 63%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from kirillzyusko/react-native-keyboard-controller:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/kirillzyusko-react-native-keyboard-controller-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/kirillzyusko/react-native-keyboard-controller](https://github.com/kirillzyusko/react-native-keyboard-controller))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T05:06:22.030Z  
+> **Harvest Timestamp**: 2026-12-16T03:38:01.163Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: ⌨️ Keyboard manager which works in identical way on both iOS and Android
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 3770 stars
+- **Stars / Engagement**: 3771 stars
 
 ---
 
@@ -346,11 +346,17 @@ class KeyboardBackgroundViewComponentDescriptor final
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #1830** (2026-12-08): **fix(android): keep control of the keyboard when reversing a fling**
-  *Symptoms*: ## 📜 Description  On Android, reversing a keyboard fling now lets the second swipe decide where the keyboard settles. A spring that loses control of the keyboard can no longer crash the app on its next frame.  ## 💡 Motivation and Context  Open **Interactive keyboard 🤖** in the example app, leave the interpolator on `linear`, and tap the message field to show Gboard. Swipe down over the conversation, release, and immediately swipe back up while the keyboard is still moving. The keyboard should return to its fully shown position. For the crash recording, repeat that down/up pair before the keyboard settles. [Runnable example on the unfixed commit](https://github.com/kirillzyusko/react-native-keyboard-controller/blob/7f500dd3036b653ae8deddc3bea4aec544e5696a/example/src/screens/Examples/InteractiveKeyboard/index.tsx)  On a Pixel 8 emulator running Android 14, repeating the reversal crashed the original app with `IllegalStateException: Current WindowInsetsAnimationController is null` in `insetTo()`. With @avivkeller’s commit alone, the app stayed open, but even a single reversal left Gboard hidden. Canceling the first spring called its end listener synchronously and finished the controller before the second spring could move it. With this change, Gboard settled fully open after either reversal. A single downward swipe still dismissed it. [Review comment](https://github.com/kirillzyusko/react-native-keyboard-controller/pull/1663#issuecomment-7417068542)  Supersedes #1663. Use **
+- **Issue #1860** (2026-12-15): **refactor: move Newton-Raphson search from `KeyboardAnimation` to `SpringAnimation`**
+  *Symptoms*: ## 📜 Description  The Newton-Raphson search of `timingAt` moves from `KeyboardAnimation` to `SpringAnimation`, the only class that uses it. `KeyboardAnimation.timingAt` becomes an abstract method, as `valueAt` is, and `velocityAt` stays only in `SpringAnimation`.  ## 💡 Motivation and Context  The search was written inside `SpringAnimation` (#412) and moved to `KeyboardAnimation` when the base class appeared (#431): it needed only `valueAt` of a subclass, so `TimingAnimation` could use it too. Step by step both subclasses got their own `timingAt`:  |       | `SpringAnimation.timingAt`                                               | `TimingAnimation.timingAt`                     | | ----- | ------------------------------------------------------------------------ | ---------------------------------------------- | | #412  | bisection inside the class                                               | the class doesn't exist yet                    | | #431  | bisection of `KeyboardAnimation`                                         | the class doesn't exist yet                    | | #515  | bisection of `KeyboardAnimation`                                         | bisection of `KeyboardAnimation`               | | #780  | bisection of `KeyboardAnimation`                                         | own: Newton-Raphson method on the Bézier curve | | #1852 | own: equation of the keyboard spring, `super.timingAt` for other springs | own                                            |  So af
+  **Post-Mortem & Fix Analysis**:
+  > ### 📊 Package size report | Current size | Target Size | Difference | | ------------- | ------------- | ------------------------ | | 367413 bytes | 367513 bytes | -100 bytes 📉 | <!-- Sticky Pull Request Comment -->
+  > LGTM <!-- Sticky Pull Request Commentai-review -->
 
-- **Issue #1828** (2026-12-08): **fix: use dismiss padding for `KeyboardGestureArea` offset on iOS 26+**
-  *Symptoms*: ## 📜 Description  On iOS 26+ the `offset` of `KeyboardGestureArea` is applied with `keyboardLayoutGuide.keyboardDismissPadding` instead of an invisible `inputAccessoryView`. The keyboard frame is not changed any more, so the content that follows the keyboard doesn't end up behind it.  ## 💡 Motivation and Context  Fixes #1365. Closes #1765: the idea to use the native dismiss padding and the first two commits of this branch come from there. The commits on top keep the parts that the measurements below needed (compared at the end).  Replace `FabricExample/src/App.tsx` with the screen below.  <details> <summary>Chat with a <code>KeyboardGestureArea</code> offset</summary>  ```tsx import React, { useCallback, useRef, useState } from "react"; import {   Modal,   Pressable,   ScrollView,   StyleSheet,   Text,   TextInput,   View, } from "react-native"; import {   KeyboardGestureArea,   KeyboardProvider,   KeyboardStickyView,   useKeyboardHandler, } from "react-native-keyboard-controller"; import { runOnJS } from "react-native-reanimated";  const messages = Array.from({ length: 30 }, (_, i) => i);  function Chat({ onSheet }: { onSheet?: () => void }) {   const [start, setStart] = useState("-");   const [end, setEnd] = useState("-");   // the lowest keyboard height that `onInteractive` reported in every drag   const [lowest, setLowest] = useState<number[]>([]);   const [tall, setTall] = useState(false);   const drag = useRef<number | null>(null);   const offset = tall ? 100 : 60;   
+- **Issue #1859** (2026-12-14): **chore: check `1.x` docs in release pull requests**
+  *Symptoms*: ## 📜 Description  Added a check that fails on a pull request with the `release` label when `1.x` docs differ from `docs`.  ## 💡 Motivation and Context  Since #1822, `1.x` is a copy of `docs` that has to be refreshed by hand (`yarn release` in `docs`) on every release. After `1.25.1` it was forgotten, so `/docs` didn't show the released `KeyboardToolbar` API until #1858.  Every release pull request (#1854, #1817, #1795, ...) has the `release` label, so the copy can be checked there, before the release is merged. `verify-release.yml` runs `yarn release` on the pull request and fails if it changes anything in `versioned_docs/version-1.x` (changed, new and removed files). On #1854 it would have failed with the two files that #1858 copied.  To block the merge, the check (`📚 1.x docs`) has to be marked as required in the branch protection of `main`:  - the workflow has no `paths` filter: a required check that never reports blocks the pull request; - on pull requests without the label the job is skipped, and GitHub treats a skipped required check as passed; - `labeled` / `unlabeled` re-run it, so adding the label to an open pull request starts the check.  `1.x` is now deployed when the release pull request is merged, before the package is published (`1.25.1`: merged at 18:42, released at 21:01).  The first version of this PR copied `docs` to `1.x` and pushed it to `main` when a release was published. A check doesn't push to `main` and doesn't need write permissions or a separate 
+  **Post-Mortem & Fix Analysis**:
+  > ### 📊 Package size report | Current size | Target Size | Difference | | ------------- | ------------- | ------------------------ | | 367513 bytes | 367513 bytes | 0 bytes 📉 | <!-- Sticky Pull Request Comment -->
+  > [PR Preview Action](https://github.com/rossjrw/pr-preview-action) v1.8.2 :---: Preview removed because the pull request was closed. 2026-12-14 15:02 UTC <!-- Sticky Pull Request Commentpr-preview -->
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -367,190 +373,416 @@ class KeyboardBackgroundViewComponentDescriptor final
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d00a51cf` (2026-12-07)
-**Commit Message**: fix: recognize iOS scroll views with fractional widths (#1819)
+### Incident Patch 1: `1f65e671` (2026-12-10)
+**Commit Message**: fix(ios): animate views when an interactive keyboard dismissal is cancelled (#1836)
 
 ## 📜 Description
 
-Compare rounded iOS scroll view widths so `KeyboardAwareScrollView` can
-scroll a focused input into view when the scroll view has a fractional
-width.
+On iOS < 26 `KeyboardStickyView`, `useReanimatedKeyboardAnimation` and
+`useKeyboardAnimation` now return together with the keyboard when an
+interactive dismissal is cancelled. `onStart` of a released keyboard is
+dispatched from UIKit's own animation block instead of the notification
+that precedes it.
 
 ## 💡 Motivation and Context
 
-On the iPhone 17 Pro Max simulator with iOS 26.2 and React Native 0.87.1
-(Fabric), tap **Last field** in the 383⅓ pt form. UIKit gives the inner
-scroll view a frame width of `383.3333333333333` pt, while Yoga supplies
-a content width of `383.3333435058594` pt. The original comparison
-treats that difference as horizontal overflow. The focused input reports
-`parentScrollViewTarget: -1` and stays behind the keyboard.
+Fixes #1834.
 
-Rounding both widths before the comparison lets the responder walk find
-the scroll view: the two values differ by about `0.00001` pt and round
-to the same number. With the fix, the same tap brings the focused field
-above the keyboard. Tap the layout selector to switch to 383 pt and
-repeat. The whole-width form scrolls correctly on both builds. The
-earlier screenshots showed a separate example layout that also scrolled
-on both builds.
+**Steps** (`FabricExample` or `example`, the screen from the snippet
+below):
+
+1. Open **Interactive keyboard 🍏** and tap the red **Sticky** input.
+2. Drag the messages down across the keyboard until it is partly
+lowered.
+3. With the same finger move a little up and release, so the keyboard
+stays open.
+
+Observed: the first three bars (`KeyboardStickyView`,
+`useReanimatedKeyboardAnimation`, `useKeyboardAnimation`) jump to the
+open position in one frame while the keyboard is still returning.
+Expected: they return together with the keyboard.
 
 <details>
-<summary>Runnable reproduction for
-<code>FabricExample/src/App.tsx</
+<summary>Snippet: apply to
+<code>FabricExample/src/screens/Examples/InteractiveKeyboardIOS/index.tsx</code>
+(the <code>example/</code> copy is identical)</summary>
 
-**File**: `ios/extensions/UIResponder.swift` (modified, +3/-1)
 ```diff
-@@ -41,7 +41,9 @@ public extension Optional where Wrapped: UIResponder {
-       // If the current responder is a vertical, scrollable UIScrollView (excluding UITextView), return it
-       if let scrollView = currentView as? UIScrollView,
-          !(currentView is UITextView),
--         scrollView.frame.width >= scrollView.contentSize.width,
-+         // UIKit aligns the frame to the pixel grid, Yoga reports the content width as Float,
-+         // so equal widths can differ by a tiny fraction of a point
-+         round(scrollView.frame.width) >= round(scrollView.contentSize.width),
-          scrollView.isScrollEnabled
-       {
-         return scrollView
+diff --git a/FabricE
+
+**File**: `ios/observers/movement/observer/KeyboardMovementObserver+Interactive.swift` (modified, +14/-0)
+```diff
+@@ -21,10 +21,24 @@ extension KeyboardMovementObserver {
+     interactiveKeyboardObserver = nil
+   }
+ 
++  /// `true` when a gesture holds the keyboard below the position it's going to be shown at.
++  /// iOS 26+ is skipped: the `keyboardLayoutGuide` that we track there doesn't follow a released keyboard
++  var isKeyboardDragged: Bool {
++    guard !KeyboardControllerConfiguration.usesKeyboardLayoutGuideTracking,
++          interactiveKeyboardObserver != nil, let view = keyboardTrackingView.view
++    else { return false }
++
++    let position = keyboardTrackingView.interactive(point: view.center)
++
++    return position != KeyboardTrackingView.invalidPosition && round(position) < round(keyboardHeight)
++  }
++
+   private func keyboardDidMoveInteractively(changeValue: CGPoint) {
+     if UIResponder.isKeyboardPreloading {
+       return
+     }
++    // UIKit moves a released keyboard, i. e. we are in its animation block
++    pendingStart?()
+     // if we are currently animating keyboard -> we need to ignore values from KVO
+     if !displayLink.isPaused {
+       return
+```
+
+**File**: `ios/observers/movement/observer/KeyboardMovementObserver+Listeners.swift` (modified, +13/-1)
+```diff
+@@ -25,8 +25,19 @@ extension KeyboardMovementObserver {
+ 
+       // foldable devices can emit `keyboardWillShow` with a `0` keyboard height when the device is rotated
+       let progress: NSNumber = self.keyboardHeight > 0 ? 1 : 0
++      let onStart = { [self] in
++        pendingStart = nil
++        onEvent("onKeyboardMoveStart", Float(self.keyboardHeight) as NSNumber, progress, duration as NSNumber, tag)
++      }
+ 
+-      onEvent("onKeyboardMoveStart", Float(self.keyboardHeight) as NSNumber, progress, duration as NSNumber, tag)
++      if UIView.inheritedAnimationDuration == 0, isKeyboardDragged {
++        // UIKit posts this notification for a keyboard released by a gesture before it opens the
++        // animation block that moves the keyboard back. Values assigned in `onStart` are animated
++        // only within this block, so we dispatch the event from KVO, which fires inside of it
++        pendingStart = onStart
++      } else {
++        onStart()
++      }
+       onNotify("KeyboardController::keyboardWillShow", buildEventParams(self.keyboardHeight, duration, tag))
+ 
+       setupKeyboardWatcher()
+@@ -45,6 +56,7 @@ extension KeyboardMovementObserver {
+     self.notification?.userInfo?[UIResponder.keyboardFrameEndUserInfoKey] =
+       NSValue(cgRect: CGRect(x: 0, y: 0, width: 0, height: 0))
+     self.duration = duration
++    pendingStart = nil
+ 
+     onEvent("onKeyboardMoveStart", 0, 0, duration as NSNumber, tag)
+     onNotify("KeyboardController::keyboardWillHide", buildEventParams(0, duration, tag))
+```
+
+**File**: `ios/observers/movement/observer/KeyboardMovementObserver+Watcher.swift` (modified, +3/-0)
+```diff
+@@ -22,6 +22,9 @@ extension KeyboardMovementObserver {
+   }
+ 
+   @objc func updateKeyboardFrame(link: CADisplayLink) {
++    // UIKit didn't move a released keyboard, so `onStart` can't wait any longer
++    pendingStart?()
++
+     if keyboardTrackingView.view == nil {
+       return
+     }
+```
+
+**File**: `ios/observers/movement/observer/KeyboardMovementObserver.swift` (modified, +2/-0)
+```diff
+@@ -34,6 +34,8 @@ public class KeyboardMovementObserver: NSObject {
+   // manual did events
+   var notification: Notification?
+   var keyboardDidTask: DispatchWorkItem?
++  /// `onStart` of a keyboard released by a gesture, it's dispatched when UIKit moves the keyboard
++  var pendingStart: (() -> Void)?
+ 
+   @objc public init(
+     handler: @escaping (NSString, NSNumber, NSNumber, NSNumber, NSNumber) -> Void,
 ```
 
 ---
 
-### Incident Patch 2: `41ff5e7b` (2026-12-08)
-**Commit Message**: fix(android): keep control of the keyboard when reversing a fling (#1830)
+### Incident Patch 2: `39c8263e` (2026-12-09)
+**Commit Message**: fix: restore sponsor labeling on pull requests (#1837)
 
 ## 📜 Description
 
-On Android, reversing a keyboard fling now lets the second swipe decide
-where the keyboard settles. A spring that loses control of the keyboard
-can no longer crash the app on its next frame.
+Run sponsor labeling when a pull request is opened or reopened using a
+permissionless PR workflow and a `workflow_run` labeler on the default
+branch.
 
 ## 💡 Motivation and Context
 
-Open **Interactive keyboard 🤖** in the example app, leave the
-interpolator on `linear`, and tap the message field to show Gboard.
-Swipe down over the conversation, release, and immediately swipe back up
-while the keyboard is still moving. The keyboard should return to its
-fully shown position. For the crash recording, repeat that down/up pair
-before the keyboard settles. [Runnable example on the unfixed
-commit](https://github.com/kirillzyusko/react-native-keyboard-controller/blob/7f500dd3036b653ae8deddc3bea4aec544e5696a/example/src/screens/Examples/InteractiveKeyboard/index.tsx)
+Open or reopen a PR against `main` with the original workflow on the
+default branch and GitHub's default event policy. Starting December 2,
+GitHub blocks `pull_request_target` by default, so **Label sponsors**
+ends with `startup_failure` and creates zero jobs. This happened when
+opening #1835. [Original
+workflow](https://github.com/kirillzyusko/react-native-keyboard-controller/blob/41ff5e7b30aceb4fa15cbb3476b10d704a59af5a/.github/workflows/label-sponsors.yml)
+· [GitHub's enforcement
+announcement](https://github.blog/changelog/2026-12-02-github-actions-will-block-pull-request-target-by-default-in-affected-public-repo/)
 
-On a Pixel 8 emulator running Android 14, repeating the reversal crashed
-the original app with `IllegalStateException: Current
-WindowInsetsAnimationController is null` in `insetTo()`. With
-@avivkeller’s commit alone, the app stayed open, but even a single
-reversal left Gboard hidden. Canceling t
+Fork PRs have read-only tokens, so switching the existing labeler
+directly to `pull_request` would lose label writes for fork
+contributors. The PR workflow uses no repository permissions and runs a
+single no-op step. The labeler resolves open PRs from the run's source
+repository and branch via GitHub's API. It can h
 
-**File**: `android/src/main/java/com/reactnativekeyboardcontroller/interactive/KeyboardAnimationController.kt` (modified, +12/-5)
+**File**: `.github/workflows/label-sponsors.yml` (modified, +40/-16)
 ```diff
-@@ -362,9 +362,14 @@ internal class KeyboardAnimationController {
-       insetsAnimationController
-         ?: throw IllegalStateException("Controller should not be null")
- 
-+    currentSpringAnimation?.cancel()
+@@ -5,12 +5,9 @@ on:
+     types: [opened, reopened]
+   issue_comment:
+     types: [created]
+-  pull_request:
+-    types: [opened, reopened, synchronize]
+-    paths:
+-      - ".github/workflows/label-sponsors.yml"
+-  pull_request_target:
+-    types: [opened, reopened]
++  workflow_run:
++    workflows: ["Sponsor label PR trigger"]
++    types: [completed]
+   schedule:
+     - cron: "17 2 * * *"
+   workflow_dispatch:
+@@ -24,6 +21,10 @@ jobs:
+   label-sponsors:
+     name: 💎 Label sponsor issues and pull requests
+     runs-on: ubuntu-latest
++    if: >-
++      github.event_name != 'workflow_run' ||
++      (github.event.workflow_run.event == 'pull_request' &&
++       github.event.workflow_run.conclusion == 'success')
+     steps:
+       - name: Add sponsor label
+         uses: actions/github-script@v9
+@@ -35,8 +36,7 @@ jobs:
+             let issues;
+             if (
+               context.eventName === "schedule" ||
+-              context.eventName === "workflow_dispatch" ||
+-              context.eventName === "pull_request"
++              context.eventName === "workflow_dispatch"
+             ) {
+               issues = await github.paginate(
+                 github.rest.issues.listForRepo,
+@@ -46,10 +46,38 @@ jobs:
+                   per_page: 100,
+                 },
+               );
++            } else if (context.eventName === "workflow_run") {
++              const { head_repository: headRepo, head_branch: headBranch } =
++                context.payload.workflow_run;
++              if (!headRepo || !headBranch) {
++                return;
++              }
 +
-     currentSpringAnimation =
-       springAnimationOf(
-         setter = {
-+          if (insetsAnimationController == null) {
-+            return@springAnimationOf
-+          }
-           insetTo(it.roundToInt())
-         },
-         getter = { controller.currentInsets.bottom.toFloat() },
-@@ -384,12 +389,14 @@ internal class KeyboardAnimationController {
-         if (velocityY != null) {
-           setStartVelocity(velocityY)
-         }
--        addEndListener { anim, _, _, _ ->
--          if (anim == currentSpringAnimation) {
--            currentSpringAnimation = null
-+        addEndListener { anim, canceled, _, _ ->
-+          if (anim !== currentSpringAnimation) {
-+            return@addEndListener
-+          }
-+          currentSpringAnimation = null
-+          if (!canceled && insetsAnimationController === controller && controller.isReady) {
-+            finish()
-           }
--          // Once the animation has ended, finish the controller
--          finish()
-         }
-       }.also { it.start() }
-   }
++              // Runs from forks can omit workflow_run.pull_requests.
++              const pulls = await github.paginate(github.rest.pulls.list, {
++                ...context.repo,
++                head: `${headRepo.owner.login}:${headBranch}`,
++                state: "open",
++                per_page: 100,
++              });
++
++              issues = [];
++              for (const pull of pulls) {
++                if (pull.head.repo?.id !== headRepo.id || pull.head.ref !== headBranch) {
++                  continue;
++                }
++
++                const { data: issue } = await github.rest.issues.get({
++                  ...context.repo,
++                  issue_number: pull.number,
++                });
++                if (issue.state === "open") {
++                  issues.push(issue);
++                }
++              }
+             } else {
+-              const issueOrPullRequest =
+-                context.payload.issue ?? context.payload.pull_request;
+-              issues = issueOrPullRequest ? [issueOrPullRequest] : [];
++              const { issue } = context.payload;
++              issues = issue ? [issue] : [];
+             }
+ 
+             const sponsorQuery = `
+@@ -69,11 +97,7 @@ jobs:
+ 
+             const sponsorStatus = new Map();
+             for (const issue of issues) {
+-              const itemType =
+-                issue.pull_request ||
+-                context.payload.pull_request?.number === issue.number
+-                  ? "pull request"
+-                  : "issue";
++              const itemType = issue.pull_request ? "pull request" : "issue";
+               const author = issue.user?.login;
+ 
+               if (!author) {
+```
+
+**File**: `.github/workflows/sponsor-label-pr.yml` (added, +13/-0)
+```diff
+@@ -0,0 +1,13 @@
++name: Sponsor label PR trigger
++
++on:
++  pull_request:
++    types: [opened, reopened]
++
++permissions: {}
++
++jobs:
++  signal:
++    runs-on: ubuntu-latest
++    steps:
++      - run: "true"
 ```
 
 ---
 
-### Incident Patch 3: `e7384ffa` (2026-12-06)
-**Commit Message**: fix(android): register Kotlin source directories for AGP 9 built-in Kotlin (#1826)
+### Incident Patch 3: `3e12081d` (2026-12-12)
+**Commit Message**: perf: don't divide by `speed` in the bisection loop (#1846)
 
 ## 📜 Description
 
-### Problem
+`KeyboardAnimation.timingAt` divides the bounds of the bisection by
+`speed` once instead of dividing the guess on every iteration.
 
-#1602 (released in 1.22.4) stopped applying `kotlin-android` when
-Android Gradle Plugin 9's
-built-in Kotlin is active. That fixed the plugin collision. But with AGP
-9 defaults
-(`android.builtInKotlin=true`, `android.newDsl=true`, both mandatory in
-AGP 10) the app
-still fails to compile:
+## 💡 Motivation and Context
 
-```
-> Task :app:compileDebugJavaWithJavac FAILED
-.../app/build/generated/autolinking/src/main/java/com/facebook/react/PackageList.java:61: error: cannot find symbol
-      new com.reactnativekeyboardcontroller.KeyboardControllerPackage()
-                                           ^
-  symbol:   class KeyboardControllerPackage
-```
+The bisection looked for `tGuess` in `0...1` seconds of the animation's
+own time and converted it to real time on every step, `valueAt(time:
+tGuess / speed)`, and once more for the result. It's 17 iterations per
+call, and `updateKeyboardFrame` calls it on every frame of a spring
+animation (`TimingAnimation` overrides `timingAt`, so only
+`SpringAnimation` uses this method).
 
-`KeyboardControllerPackage.kt` and the view managers/modules live in the
-architecture-specific directories `src/base`, `src/turbo`, `src/fabric`
-and `src/paper`.
-`android/build.gradle` adds these only to `java.srcDirs`. AGP's `java`
-source directory
-set only includes `**/*.java`, and `.kt` files are taken from the
-`kotlin` source
-directory set. When the Kotlin Gradle plugin was applied, it added the
-java directories
-to the Kotlin source set. Built-in Kotlin do
+Now the upper bound and the tolerance are divided by `speed` before the
+loop, and the loop works in real time, which is what `valueAt(time:)`
+takes.
 
-**File**: `android/build.gradle` (modified, +6/-0)
+Optimized build (`swiftc -O`, MacBook Pro M1 Pro), one frame =
+`timingAt(value:)` + `valueAt(time:)` of the keyboard spring:
+
+|                            | Before   | After    |       |
+| -------------------------- | -------- | -------- | ----- |
+| Instructions per frame     | 1 564    | 1 516    | −3%   |
+| CPU cycles per frame       | 1 131    | 1 061    | −6%   |
+| 20M frames, Time Profiler  | 7 033 ms | 6 837 ms | −2.8% |
+
+
+**File**: `ios/KeyboardControllerNative/KeyboardControllerNative.xcodeproj/xcshareddata/xcbaselines/0873ED612BB6B7390004F3A4.xcbaseline/D5199330-AFF6-4C67-A368-DA66545865D7.plist` (modified, +8/-8)
 ```diff
-@@ -71,19 +71,25 @@ android {
+@@ -11,28 +11,28 @@
+ 				<key>com.apple.dt.XCTMetric_CPU.cycles</key>
+ 				<dict>
+ 					<key>baselineAverage</key>
+-					<real>577985.505350</real>
++					<real>550766.616900</real>
+ 					<key>baselineIntegrationDisplayName</key>
+ 					<string>Local Baseline</string>
+ 				</dict>
+ 				<key>com.apple.dt.XCTMetric_CPU.instructions_retired</key>
+ 				<dict>
+ 					<key>baselineAverage</key>
+-					<real>1728560.983650</real>
++					<real>1695072.035400</real>
+ 					<key>baselineIntegrationDisplayName</key>
+ 					<string>Local Baseline</string>
+ 				</dict>
+ 				<key>com.apple.dt.XCTMetric_CPU.time</key>
+ 				<dict>
+ 					<key>baselineAverage</key>
+-					<real>0.182376</real>
++					<real>0.173846</real>
+ 					<key>baselineIntegrationDisplayName</key>
+ 					<string>Local Baseline</string>
+ 				</dict>
+ 				<key>com.apple.dt.XCTMetric_Clock.time.monotonic</key>
+ 				<dict>
+ 					<key>baselineAverage</key>
+-					<real>0.181775</real>
++					<real>0.173329</real>
+ 					<key>baselineIntegrationDisplayName</key>
+ 					<string>Local Baseline</string>
+ 				</dict>
+@@ -73,28 +73,28 @@
+ 				<key>com.apple.dt.XCTMetric_CPU.cycles</key>
+ 				<dict>
+ 					<key>baselineAverage</key>
+-					<real>687551.410600</real>
++					<real>648917.756100</real>
+ 					<key>baselineIntegrationDisplayName</key>
+ 					<string>Local Baseline</string>
+ 				</dict>
+ 				<key>com.apple.dt.XCTMetric_CPU.instructions_retired</key>
+ 				<dict>
+ 					<key>baselineAverage</key>
+-					<real>2259597.893550</real>
++					<real>2224704.839000</real>
+ 					<key>baselineIntegrationDisplayName</key>
+ 					<string>Local Baseline</string>
+ 				</dict>
+ 				<key>com.apple.dt.XCTMetric_CPU.time</key>
+ 				<dict>
+ 					<key>baselineAverage</key>
+-					<real>0.216486</real>
++					<real>0.200177</real>
+ 					<key>baselineIntegrationDisplayName</key>
+ 					<string>Local Baseline</string>
+ 				</dict>
+ 				<key>com.apple.dt.XCTMetric_Clock.time.monotonic</key>
+ 				<dict>
+ 					<key>baselineAverage</key>
+-					<real>0.216117</real>
++					<real>0.199694</real>
+ 					<key>baselineIntegrationDisplayName</key>
+ 					<string>Local Baseline</string>
+ 				</dict>
+```
+
+**File**: `ios/animations/KeyboardAnimation.swift` (modified, +4/-4)
+```diff
+@@ -63,16 +63,16 @@ public class KeyboardAnimation: KeyboardAnimationProtocol {
  
-   sourceSets {
-     main {
-+      // AGP's built-in Kotlin (AGP 9+) only compiles `.kt` files from Kotlin source
-+      // directories, so the Kotlin sources have to be registered in `kotlin.srcDirs` too
-       if (isNewArchitectureEnabled()) {
-         java.srcDirs += [
-           'src/fabric',
-           'build/generated/source/codegen/java'
-         ]
-+        kotlin.srcDirs += ['src/fabric']
-       } else {
-         java.srcDirs += ['src/paper']
-+        kotlin.srcDirs += ['src/paper']
-       }
+   func timingAt(value: Double) -> Double {
+     var lowerBound = 0.0
+-    var upperBound = 1.0 // Assuming 1 second is the max duration for simplicity
+-    let tolerance = 0.00001 // Define how precise you want to be
++    var upperBound = 1.0 / speed // Assuming 1 second is the max duration for simplicity
++    let tolerance = 0.00001 / speed // Define how precise you want to be
+     var tGuess = 0.0
  
-       if (project.ext.shouldUseBaseReactPackage()) {
-         java.srcDirs += ['src/base']
-+        kotlin.srcDirs += ['src/base']
-       } else {
-         java.srcDirs += ['src/turbo']
-+        kotlin.srcDirs += ['src/turbo']
+     // Check the direction of the animation
+     let isIncreasing = isIncreasing
+ 
+     while (upperBound - lowerBound) > tolerance {
+       tGuess = (lowerBound + upperBound) / 2
+-      let currentValue = valueAt(time: tGuess / speed)
++      let currentValue = valueAt(time: tGuess)
+ 
+       // Adjust the condition to account for the direction of animation
+       if (currentValue < value && isIncreasing) || (currentValue > value && !isIncreasing) {
+@@ -82,6 +82,6 @@ public class KeyboardAnimation: KeyboardAnimationProtocol {
        }
      }
+ 
+-    return tGuess / speed
++    return tGuess
    }
+ }
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #1830** (2026-12-08): fix(android): keep control of the keyboard when reversing a fling (@kirillzyusko)
-- **PR #1828** (2026-12-08): fix: use dismiss padding for `KeyboardGestureArea` offset on iOS 26+ (@kirillzyusko)
-- **PR #1827** (2026-12-07): feat: export `KeyboardToolbar` height and add a11y props to its buttons (@jpudysz)
-- **PR #1826** (2026-12-06): fix(android): register Kotlin source directories for AGP 9 built-in Kotlin (@gabrieldonadel)
-- **PR #1823** (2026-12-03): chore: stop docs deploy failing on concurrent PR preview pushes (@kirillzyusko)
-- **PR #1822** (2026-12-03): docs: replace per-minor doc versions with `1.x` and version tags (@kirillzyusko)
+- **PR #1860** (2026-12-15): refactor: move Newton-Raphson search from `KeyboardAnimation` to `SpringAnimation` (@kirillzyusko)
+- **PR #1859** (2026-12-14): chore: check `1.x` docs in release pull requests (@kirillzyusko)
+- **PR #1858** (2026-12-13): docs: release `1.x` docs for `1.25.1` (@kirillzyusko)
+- **PR #1857** (2026-12-12): test: add tests for a spring that swings (@kirillzyusko)
+- **PR #1856** (2026-12-13): perf: compute Bézier curve of `TimingAnimation` as a polynomial (@kirillzyusko)
+- **PR #1854** (2026-12-12): chore: release 1.25.1 (@kirillzyusko)
 
 ---
 
@@ -570,33 +802,44 @@ to the Kotlin source set. Built-in Kotlin do
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. recognize iOS scroll views with fractional widths
+## X. ios): animate views when an interactive keyboard dismissal is cancelled
 
 **RULE**:
-When implementing operations in `ios/extensions/UIResponder.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kirillzyusko/react-native-keyboard-controller. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `ios/observers/movement/observer/KeyboardMovementObserver+Interactive.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kirillzyusko/react-native-keyboard-controller. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d00a51cf`: recognize iOS scroll views with fractional widths. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `1f65e671`: ios): animate views when an interactive keyboard dismissal is cancelled. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `ios/extensions/UIResponder.swift`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `ios/observers/movement/observer/KeyboardMovementObserver+Interactive.swift`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-         // UIKit aligns the frame to the pixel grid, Yoga reports the content width as Float,
-         // so equal widths can differ by a tiny fraction of a point
-         round(scrollView.frame.width) >= round(scrollView.contentSize.width),
+  /// `true` when a gesture holds the keyboard below the position it's going to be shown at.
+  /// iOS 26+ is skipped: the `keyboardLayoutGuide` that we track there doesn't follow a released keyboard
+  var isKeyboardDragged: Bool {
+    guard !KeyboardControllerConfiguration.usesKeyboardLayoutGuideTracking,
+          interactiveKeyboardObserver != nil, let view = keyboardTrackingView.view
+    else { return false }
+
+    let position = keyboardTrackingView.interactive(point: view.center)
+
+    return position != KeyboardTrackingView.invalidPosition && round(position) < round(keyboardHeight)
+  }
+
+    // UIKit moves a released keyboard, i. e. we are in its animation block
+    pendingStart?()
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-         scrollView.frame.width >= scrollView.contentSize.width,
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d00a51cf` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `1f65e671` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

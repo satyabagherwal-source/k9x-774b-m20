@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-16T03:21:09.748Z",
+  "last_updated": "2026-12-16T03:39:44.064Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3141,14 +3141,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-fastify-fastify",
-      "content_hash": "c66769eb02c80d468a673e9f9fb4b631de21939b8a60e7188ca5213b35c8f257",
-      "verified_at": "2026-12-08T01:18:38.338Z",
+      "content_hash": "726d5e37878b398eb0acecd05038b36803051295a0772165efbf8d27299fe3bb",
+      "verified_at": "2026-12-16T03:37:59.545Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T01:18:38.338Z"
+      "last_updated": "2026-12-16T03:37:59.545Z"
     },
     "expressjs/express": {
       "repository": "expressjs/express",
@@ -3561,14 +3561,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-smallstep-cli",
-      "content_hash": "6b0300649c6f5612e996a3a60e7c8b5d9caa91953fb5e96859b5e63ac0b23fde",
-      "verified_at": "2026-12-15T14:07:22.741Z",
+      "content_hash": "2ec61358f4a313009d3d15fba92d09839587db93502643e2763f5372435ec6c7",
+      "verified_at": "2026-12-16T03:38:05.214Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-15T14:07:22.741Z"
+      "last_updated": "2026-12-16T03:38:05.214Z"
     },
     "Ontos-AI/knowhere": {
       "repository": "Ontos-AI/knowhere",
@@ -7566,14 +7566,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-crossplane-crossplane",
-      "content_hash": "dd74f14585e4b357cdd1ee998dc7ef2f43f6f4d770d41fed8fe661e33a495e2a",
-      "verified_at": "2026-12-15T01:12:50.020Z",
+      "content_hash": "30137ae202d9c8afeb2887c59f8b9dc45a94e7055704026eed6a9c9a710b6540",
+      "verified_at": "2026-12-16T03:38:03.943Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-15T01:12:50.020Z"
+      "last_updated": "2026-12-16T03:38:03.943Z"
     },
     "apple/foundationdb": {
       "repository": "apple/foundationdb",
@@ -17046,14 +17046,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-kirillzyusko-react-native-keyboard-controller",
-      "content_hash": "9397eed73759a0094b1be9a5ab1891413b7dfefa0ba7c06f53644c30393f3dc3",
-      "verified_at": "2026-12-09T05:06:23.404Z",
+      "content_hash": "14004348635cd40e071bd462518ceee7f7acf3b313c6bacc755cd62bd2d4c994",
+      "verified_at": "2026-12-16T03:38:03.026Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T05:06:23.404Z"
+      "last_updated": "2026-12-16T03:38:03.026Z"
     },
     "margelo/react-native-blur": {
       "repository": "margelo/react-native-blur",
@@ -18741,14 +18741,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-tuist-tuist",
-      "content_hash": "fc54b7a1dc8358d1363075665866aa85c1df2211812513681f2c80ead19d7837",
-      "verified_at": "2026-12-14T15:03:59.074Z",
+      "content_hash": "96213bb32dc668ffb07c36f26ce882ff3e655c9985ab4d05bfa38442c373c3bf",
+      "verified_at": "2026-12-16T03:39:44.063Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-14T15:03:59.074Z"
+      "last_updated": "2026-12-16T03:39:44.063Z"
     },
     "mixelpixx/KiCAD-MCP-Server": {
       "repository": "mixelpixx/KiCAD-MCP-Server",

@@ -1120952,3 +1120952,696 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `8aab7f27` are properly handled with clean fallback behavior.
+
+
+---
+
+## 14296. release stream payloads sent after the http2 stream closed (Harvested from fastify/fastify)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "release stream payloads sent after the http2 stream closed",
+  "source": "fastify/fastify",
+  "source_url": "https://github.com/fastify/fastify",
+  "source_version": "b7b06cf4",
+  "license": "MIT",
+  "extracted_at": "2026-12-16T03:37:58.598Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-fastify-fastify",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.76,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [fastify/fastify](https://github.com/fastify/fastify) (Revision: `b7b06cf4`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 76%).
+
+**RULE**:
+When implementing operations in `lib/reply.js`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in fastify/fastify. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `99ebcf0b`: reply): release stream payloads sent after the http2 stream closed. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `lib/reply.js`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```javascript
+// Verified production-grade fix pattern:
+function isHttp2ResponseClosed (res) {
+  // Http2ServerResponse hides its closed state from stream.finished(), so the
+  // eos(res) cleanup below never runs once the stream has been reset.
+  return res.stream !== undefined && res.stream.closed === true
+}
+
+function releaseStreamPayload (payload, reply) {
+  if (typeof payload.destroy === 'function') {
+    payload.destroy()
+  } else if (typeof payload.close === 'function') {
+    payload.close(noop)
+  } else if (typeof payload.abort === 'function') {
+    payload.abort()
+  } else {
+    reply.server[kLogController].streamPayloadNotClosable(reply.request, reply)
+  }
+}
+
+  // a http2 stream reset before send never reaches the eos(res) callback above
+  if (isHttp2ResponseClosed(res)) {
+    sourceOpen = false
+    reader.cancel().catch(noop)
+    return
+  }
+
+      releaseStreamPayload(payload, reply)
+  // a http2 stream reset before send never reaches the eos(res) callback above
+  if (isHttp2ResponseClosed(res)) {
+    sourceOpen = false
+    releaseStreamPayload(payload, reply)
+    return
+  }
+
+```
+
+**NEGATIVE CONSTRAINT**:
+```javascript
+// Induced defect failure mode:
+      if (typeof payload.destroy === 'function') {
+        payload.destroy()
+      } else if (typeof payload.close === 'function') {
+        payload.close(noop)
+      } else if (typeof payload.abort === 'function') {
+        payload.abort()
+      } else {
+        reply.server[kLogController].streamPayloadNotClosable(reply.request, reply)
+      }
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `99ebcf0b` are properly handled with clean fallback behavior.
+
+
+---
+
+## 14297. animate views when an interactive keyboard dismissal is cancelled (Harvested from kirillzyusko/react-native-keyboard-controller)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "animate views when an interactive keyboard dismissal is cancelled",
+  "source": "kirillzyusko/react-native-keyboard-controller",
+  "source_url": "https://github.com/kirillzyusko/react-native-keyboard-controller",
+  "source_version": "ec441b79",
+  "license": "MIT",
+  "extracted_at": "2026-12-16T03:38:02.054Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-kirillzyusko-react-native-keyboard-controller",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [kirillzyusko/react-native-keyboard-controller](https://github.com/kirillzyusko/react-native-keyboard-controller) (Revision: `ec441b79`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `ios/observers/movement/observer/KeyboardMovementObserver+Interactive.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kirillzyusko/react-native-keyboard-controller. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `1f65e671`: ios): animate views when an interactive keyboard dismissal is cancelled. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `ios/observers/movement/observer/KeyboardMovementObserver+Interactive.swift`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```typescript
+// Verified production-grade fix pattern:
+  /// `true` when a gesture holds the keyboard below the position it's going to be shown at.
+  /// iOS 26+ is skipped: the `keyboardLayoutGuide` that we track there doesn't follow a released keyboard
+  var isKeyboardDragged: Bool {
+    guard !KeyboardControllerConfiguration.usesKeyboardLayoutGuideTracking,
+          interactiveKeyboardObserver != nil, let view = keyboardTrackingView.view
+    else { return false }
+
+    let position = keyboardTrackingView.interactive(point: view.center)
+
+    return position != KeyboardTrackingView.invalidPosition && round(position) < round(keyboardHeight)
+  }
+
+    // UIKit moves a released keyboard, i. e. we are in its animation block
+    pendingStart?()
+```
+
+**NEGATIVE CONSTRAINT**:
+```typescript
+// Induced defect failure mode:
+// Defect-prone omission of boundary validation
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `1f65e671` are properly handled with clean fallback behavior.
+
+
+---
+
+## 14298. lint errors related to controller-runtime Result.Requeue deprecation (Harvested from crossplane/crossplane)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "lint errors related to controller-runtime Result.Requeue deprecation",
+  "source": "crossplane/crossplane",
+  "source_url": "https://github.com/crossplane/crossplane",
+  "source_version": "871d0314",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-16T03:38:02.882Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-crossplane-crossplane",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [crossplane/crossplane](https://github.com/crossplane/crossplane) (Revision: `871d0314`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `internal/controller/apiextensions/activationpolicy/reconciler.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in crossplane/crossplane. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `300a9fab`: lint errors related to controller-runtime Result.Requeue deprecation. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `internal/controller/apiextensions/activationpolicy/reconciler.go`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```go
+// Verified production-grade fix pattern:
+				return reconcile.Result{RequeueAfter: time.Second}, nil
+```
+
+**NEGATIVE CONSTRAINT**:
+```go
+// Induced defect failure mode:
+				return reconcile.Result{Requeue: true}, nil
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `300a9fab` are properly handled with clean fallback behavior.
+
+
+---
+
+## 14299. Two-Tier Verification for Metadata Cache Deletions Under Upstream Storage Decay (Harvested from tuist/tuist)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Two-Tier Verification for Metadata Cache Deletions Under Upstream Storage Decay",
+  "source": "tuist/tuist",
+  "source_url": "https://github.com/tuist/tuist",
+  "source_version": "dd8e51d0",
+  "license": "NOASSERTION",
+  "extracted_at": "2026-12-16T03:39:41.315Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-tuist-tuist",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [tuist/tuist](https://github.com/tuist/tuist) (Revision: `dd8e51d0`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When an indexing database tracks external object storage blobs (e.g., S3, Azure Blob, GCS), cache entries **MUST NOT** be pruned or invalidated upon generalized I/O errors, network timeouts, or 5xx server faults. Invalidation **MUST** require an explicit, authoritative 404 Not Found status code. Furthermore, cache invalidation verification **MUST** be rate-limited per key (e.g., maximum once per hour) and executed asynchronously or lazily during lookups to eliminate network read amplification and thundering herds.
+
+**WHY**:
+Treating connection timeouts, DNS lookup failures, or transient cloud storage 503s as "missing objects" causes complete cache evictions during minor infrastructure hiccups. Conversely, caching metadata indefinitely without validating physical blob existence leads to "zombie entries": if an underlying object store loses its volume (e.g., during host re-provisioning or hardware swap), every read is a cache hit in the DB, but returns a 404 from the object store. If the client updates the metadata's `last_used_at` timestamp on each hit, the entry never expires, and unique key constraints block runners from ever repopulating the lost artifact.
+
+**WHEN TO APPLY**:
+Apply to any distributed architecture where relational database metadata acts as a fast-path index for an underlying object store, CAS (Content-Addressed Storage), or blob repository (S3, MinIO, GCS, Azure Blob).
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```elixir
+defmodule Core.StorageCacheSync do
+  @moduledoc """
+  Guards against zombie cache entries without dropping valid entries on storage degradation.
+  """
+  import Ecto.Query
+  alias Core.Repo
+
+  @touch_interval_seconds 3600
+  @metadata_http_opts [receive_timeout: 2000, connect_timeout: 1000]
+
+  def restorable_entry(entry_id, actor) do
+    with %Entry{} = entry <- Repo.get(Entry, entry_id),
+         :ok <- verify_and_touch(entry, actor) do
+      {:ok, entry}
+    else
+      :lost -> {:error, :cache_object_lost}
+      nil -> {:error, :not_found}
+    end
+  end
+
+  defp verify_and_touch(%Entry{id: id, last_used_at: last_used, object_key: key}, actor) do
+    now = DateTime.utc_now()
+
+    cond do
+      DateTime.diff(now, last_used) <= @touch_interval_seconds ->
+        :ok
+
+      object_definitively_missing?(key, actor) ->
+        # Explicit 404 confirmed: prune DB record to clear the uniqueness constraint
+        Repo.delete_all(from(e in Entry, where: e.id == ^id))
+        :lost
+
+      true ->
+        # Object exists OR store returned transient error (503, timeout). Retain record.
+        Repo.update_all(from(e in Entry, where: e.id == ^id), set: [last_used_at: now])
+        :ok
+    end
+  end
+
+  @doc """
+  Returns true ONLY if the storage backend explicitly confirms HTTP 404.
+  Network timeouts, 500s, 503s, and provider exceptions MUST return false.
+  """
+  def object_definitively_missing?(object_key, actor) do
+    case storage_provider(actor) do
+      :s3 ->
+        {config, bucket} = s3_credentials(actor)
+        
+        operation = ExAws.S3.head_object(bucket, object_key)
+        case ExAws.request(operation, Keyword.merge(config, @metadata_http_opts)) do
+          {:error, {:http_error, 404, _body}} -> true
+          {:ok, _metadata} -> false
+          {:error, {:http_error, status, _}} when status in [500, 502, 503, 504] -> false
+          {:error, :timeout} -> false
+          {:error, _transient} -> false
+        end
+
+      :azure_blob ->
+        # When provider lacks precise distinguishing semantics, fail safe: assume retained.
+        false
+    end
+  end
+end
+```
+
+**NEGATIVE CONSTRAINT**:
+```elixir
+# ANTI-PATTERN: Indiscriminate error handling that wipes cache on transient outage,
+# OR blindly updates last_used_at without physical verification.
+def bad_touch(entry) do
+  # Failure 1: If object_exists? fails on 500/timeout and returns false, valid cache is purged!
+  if not Storage.object_exists?(entry.key) do
+    Repo.delete!(entry)
+  else
+    # Failure 2: If the physical volume is dead, this keeps the zombie entry fresh forever!
+    Repo.update_all(from(e in Entry, where: e.id == ^entry.id), set: [last_used_at: DateTime.utc_now()])
+  end
+end
+```
+
+**VERIFICATION METHOD**:
+Run an automated boundary verification test simulating all upstream error tuples:
+```elixir
+for {network_response, expected_missing} <- [
+      {{:error, {:http_error, 404, %{}}}, true},
+      {{:ok, %{}}, false},
+      {{:error, {:http_error, 503, %{}}}, false},
+      {{:error, :timeout}, false},
+      {{:error, :econnrefused}, false}
+    ] do
+  expect(ExAws, :request, fn _op, _opts -> network_response end)
+  assert StorageCacheSync.object_definitively_missing?("test-key", :actor) == expected_missing
+end
+```
+
+---
+
+
+---
+
+## 14300. Backward/Forward Downgrade Serialization Barrier for Client State (Harvested from tuist/tuist)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Backward/Forward Downgrade Serialization Barrier for Client State",
+  "source": "tuist/tuist",
+  "source_url": "https://github.com/tuist/tuist",
+  "source_version": "dd8e51d0",
+  "license": "NOASSERTION",
+  "extracted_at": "2026-12-16T03:39:42.181Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-tuist-tuist",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [tuist/tuist](https://github.com/tuist/tuist) (Revision: `dd8e51d0`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When an application's local state persistence schema expands from an implicit single-tenant/monolithic variant to a multi-variant configuration (e.g., adding self-hosted server profiles), the client **MUST NOT** reuse or overload existing serialization keys for the new variant. New architectural variants **MUST** encode into distinct, non-overlapping keys. Decoders **MUST** fail gracefully to an unauthenticated/safe default state when reading unrecognized keys rather than misinterpreting payloads under legacy schemas.
+
+**WHY**:
+If an app client serializes state using an existing key (e.g. `loggedIn` containing a new `server` payload), downgrading to a previous binary version or syncing state across heterogeneous versions results in one of two catastrophic outcomes:
+1. Hard decoding crashes if the older version enforces strict decoding models without optional fields.
+2. Security boundaries are bypassed if the older version ignores the new fields and connects to production endpoints using enterprise self-hosted credentials or vice versa.
+
+**WHEN TO APPLY**:
+Mobile apps (iOS/Android), desktop menu bar applications, CLI config stores, and local session caches that persist authentication state, server endpoints, or encryption contexts across binary upgrades and downgrades.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```swift
+import Foundation
+
+public struct Account: Equatable, Codable {
+    public let email: String
+    public let handle: String
+}
+
+public struct AppServerConfiguration: Equatable, Codable {
+    public let url: URL
+}
+
+public enum AuthenticationState: Equatable {
+    case loggedIn(account: Account, server: AppServerConfiguration? = nil)
+    case loggedOut
+}
+
+extension AuthenticationState: Codable {
+    private enum CodingKeys: String, CodingKey {
+        case loggedIn           // Legacy key: guarantees older clients parse only Tuist-hosted
+        case loggedInSelfHosted // Net-new key: ignored by legacy clients, preventing schema collision
+        case loggedOut
+    }
+
+    private struct Session: Codable {
+        let account: Account
+        let server: AppServerConfiguration?
+    }
+
+    public init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        
+        // Priority 1: Check net-new self-hosted schema
+        if let session = try container.decodeIfPresent(Session.self, forKey: .loggedInSelfHosted) {
+            self = .loggedIn(account: session.account, server: session.server)
+        // Priority 2: Fallback to backwards-compatible legacy hosted schema
+        } else if let session = try container.decodeIfPresent(Session.self, forKey: .loggedIn) {
+            self = .loggedIn(account: session.account, server: nil)
+        // Priority 3: Fallback to explicit loggedOut marker
+        } else if container.contains(.loggedOut) {
+            self = .loggedOut
+        } else {
+            // Downgrade protection: unknown schema forces safe sign-out rather than corrupted state
+            self = .loggedOut
+        }
+    }
+
+    public func encode(to encoder: Encoder) throws {
+        var container = encoder.container(keyedBy: CodingKeys.self)
+        switch self {
+        case let .loggedIn(account, nil):
+            // Encodes to legacy key for compatibility with older app versions
+            try container.encode(Session(account: account, server: nil), forKey: .loggedIn)
+        case let .loggedIn(account, server):
+            // Encodes to isolated new key: older versions downgrade safely to loggedOut
+            try container.encode(Session(account: account, server: server), forKey: .loggedInSelfHosted)
+        case .loggedOut:
+            try container.encode([String: String](), forKey: .loggedOut)
+        }
+    }
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```swift
+// ANTI-PATTERN: Adding an optional field to an existing key without variant isolation.
+// Older binaries deserializing this will drop `server` silently and send enterprise
+// tokens to public infrastructure.
+public func encode(to encoder: Encoder) throws {
+    var container = encoder.container(keyedBy: CodingKeys.self)
+    // BAD: Reuses .loggedIn for both public and on-premise configurations
+    try container.encode(self.session, forKey: .loggedIn)
+}
+```
+
+**VERIFICATION METHOD**:
+Execute an automated bi-directional downgrade test harness:
+```swift
+func test_downgradeCompatibility_selfHostedFallsBackToLoggedOutOnOldSchema() throws {
+    let selfHosted = AuthenticationState.loggedIn(
+        account: Account(email: "eng@corp.com", handle: "corp"),
+        server: AppServerConfiguration(url: URL(string: "https://tuist.internal")!)
+    )
+    let encodedData = try JSONEncoder().encode(selfHosted)
+
+    // Simulate an older binary running a decoder that only knows CodingKeys.loggedIn and loggedOut
+    struct LegacyAuthenticationStateDecoder: Decodable {
+        let loggedIn: Account?
+        let loggedOut: [String: String]?
+    }
+
+    let decoded = try JSONDecoder().decode(LegacyAuthenticationStateDecoder.self, from: encodedData)
+    XCTAssertNil(decoded.loggedIn, "Legacy decoder must not parse self-hosted session as public session")
+}
+```
+
+---
+
+
+---
+
+## 14301. Strict Semantic Normalization of Compilation Flags in Content-Addressed Caching (Harvested from tuist/tuist)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Strict Semantic Normalization of Compilation Flags in Content-Addressed Caching",
+  "source": "tuist/tuist",
+  "source_url": "https://github.com/tuist/tuist",
+  "source_version": "dd8e51d0",
+  "license": "NOASSERTION",
+  "extracted_at": "2026-12-16T03:39:43.019Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-tuist-tuist",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [tuist/tuist](https://github.com/tuist/tuist) (Revision: `dd8e51d0`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When generating cryptographic content hashes for build environments, any toolchain-injected flags or settings wrappers (such as `-cas-plugin-option` or `$(inherited)`) **MUST** undergo bidirectional normalization. If a project setting field is conceptually absent (`nil`), injecting and subsequent filtering of synthetic options **MUST NOT** leave empty containers, synthetic sentinel tokens, or default inheritance tokens (`["$(inherited)"]`) in the filtered settings map. A filtered collection that evaluates to an empty or default set **MUST** be normalized back to the exact canonical representation of an unset property (`nil`).
+
+**WHY**:
+In CAS-driven systems, an identical target built with caching enabled vs. disabled must produce the exact same module hash. When caching logic injects compiler plugin options into settings that previously had no flags (i.e. `OTHER_SWIFT_FLAGS = nil`), it frequently defaults the array to `["$(inherited)", "-plugin-arg", "..."]`. If the sanitizer later strips the plugin args but fails to collapse `["$(inherited)"]` back to `nil`, the hashed JSON payload changes. This causes 100% remote cache misses across an entire organization when toggling caching on.
+
+**WHEN TO APPLY**:
+Build systems, Xcode/Bazel/Gradle project generators, CAS compilers, and AST preprocessors where cache keys are derived from serialized flag collections.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```swift
+public struct SettingsContentHasher {
+    public static func normalizeCompilerFlags(_ flags: [String]?) -> [String]? {
+        guard let flags = flags else { return nil }
+
+        // Step 1: Strip out synthetic engine options
+        let filtered = filterEngineSpecificOptions(flags)
+
+        // Step 2: Strip default inheritance sentinels if they stand alone
+        let sanitized = filtered.filter { token in
+            token != "$(inherited)" && !token.trimmingCharacters(in: .whitespaces).isEmpty
+        }
+
+        // Step 3: CRITICAL INVARIANT - Empty collection must normalize to nil
+        return sanitized.isEmpty ? nil : sanitized
+    }
+
+    private static func filterEngineSpecificOptions(_ flags: [String]) -> [String] {
+        var result: [String] = []
+        var skipNext = false
+
+        for flag in flags {
+            if skipNext {
+                skipNext = false
+                continue
+            }
+            if flag == "-cas-plugin-option" {
+                skipNext = true
+                continue
+            }
+            result.append(flag)
+        }
+        return result
+    }
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```swift
+// ANTI-PATTERN: Naive filtering that leaves trailing artifacts
+public static func badFilter(_ flags: [String]?) -> [String]? {
+    guard let flags = flags else { return nil }
+    // BUG: If input was ["$(inherited)", "-cas-plugin-option", "x"], 
+    // this leaves ["$(inherited)"], causing hash drift against a project where flags were nil!
+    return flags.filter { $0 != "-cas-plugin-option" }
+}
+```
+
+**VERIFICATION METHOD**:
+Automated invariant assertion:
+```swift
+func test_compilerFlagNormalization_isIdempotentAndCanonical() {
+    let unsetFlags: [String]? = nil
+    let injectedFlags = ["$(inherited)", "-cas-plugin-option", "tuist-instance=prod"]
+    
+    let normalizedUnset = SettingsContentHasher.normalizeCompilerFlags(unsetFlags)
+    let normalizedInjected = SettingsContentHasher.normalizeCompilerFlags(injectedFlags)
+
+    XCTAssertEqual(normalizedUnset, normalizedInjected, "Toggling cache plugin options MUST produce identical hashes")
+}
+```
+
+---

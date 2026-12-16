@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-08T01:18:54.161Z",
+  "timestamp": "2026-12-16T03:40:28.532Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-fastify-fastify-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [fastify-fastify-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-08T01:18:54.161Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-16T03:40:28.532Z`  
 > **Learning ID**: `LEARN-EVO-fastify-fastify-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: I (Content & Information Intelligence), G (Architecture Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence)
-- **Confidence Rating**: 71%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 85%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from fastify-fastify-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/fastify-fastify-learnings.md`  
 > **Source**: github ([https://github.com/fastify/fastify](https://github.com/fastify/fastify))  
-> **Source Version**: `45a7975d`  
+> **Source Version**: `b7b06cf4`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-08T01:18:37.029Z  
+> **Timestamp**: 2026-12-16T03:37:57.698Z  
 > **Learning ID**: `learn-github-fastify-fastify`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/fastify-fastify-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/fastify/fastify](https://github.com/fastify/fastify))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-08T01:18:36.855Z  
+> **Harvest Timestamp**: 2026-12-16T03:37:57.548Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Fast and low overhead web framework, for Node.js
 - **Primary Language / Ecosystem**: JavaScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 37512 stars
+- **Stars / Engagement**: 37523 stars
 
 ---
 
@@ -306,8 +306,11 @@ const {
   kChildren,
   kHooks,
   kRequestPayloadStream,
-  kLogController
+  kLogController,
+  kTimeoutTimer,
+  kReplyIsRunningOnErrorHook
 } = require('./symbols')
+const { discardPayload } = require('./discard-payload')
 
 function Hooks () {
   this.onRequest = []
@@ -550,7 +553,29 @@ const onRequestHookRunner = hookRunnerGenerator(hookIterator)
 function onSendHookRunner (functions, request, reply, payload, cb) {
   let i = 0
 
+  // The handler timeout clears its timer when it takes over the reply.
+  const timer = request[kTimeoutTimer]
+  if (timer === null) {
+    // These hooks run for the response of a handler timeout. Nothing else
+    // can be sent through the reply until they hand over to the error
+    // handler, so keep reply.send() closed as it is during the onError hooks.
+    reply[kReplyIsRunningOnErrorHook] = true
+  }
+
   function next (err, newPayload) {
+    // The handler timeout fired while these hooks were running and it is
+    // sending its own response: this one is stale and must not be written.
+    // The same goes for the hooks that started after the timeout took over
+    // the reply, once something else has answered or hijacked it: a second
+    // response would throw ERR_HTTP_HEADERS_SENT outside of any handler.
+    if (
+      request[kTimeoutTimer] !== timer ||
+      (timer === null && (reply.sent === true || reply.raw.headersSent === true))
+    ) {
+      discardPayload(newPayload !== undefined ? newPayload : payload)
+      return
+    }
+
     if (err) {
       cb(err, request, reply, payload)
       return
@@ -590,7 +615,7 @@ function onSendHookRunner (functions, request, reply, payload, cb) {
       err = new FST_ERR_SEND_UNDEFINED_ERR()
     }
 
-    cb(err, request, reply, payload)
+    next(err)
   }
 
   next()
@@ -685,24 +710,6 @@ function hookIterator (fn, request, reply, next) {
 }
 
 module.exports = {
-  Hooks,
-  buildHooks,
-  hookRunnerGenerator,
-  preParsingHookRunner,
-  onResponseHookRunner,
-  onSendHookRunner,
-  preSerializationHookRunner,
-  onRequestAbortHookRunner,
-  hookIterator,
-  hookRunnerApplication,
-  onListenHookRunner,
-  preHandlerHookRunner,
-  preValidationHookRunner,
-  onRequestHookRunner,
-  onTimeoutHookRunner,
-  lifecycleHooks,
-  supportedHooks
-}
 
 ```
 
@@ -1332,315 +1339,305 @@ fastify.listen({ port: 3000 }, (err, address) => {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `9af89077` (2026-12-06)
-**Commit Message**: docs: require return reply in async hooks unconditionally (#7271)
+### Incident Patch 1: `99ebcf0b` (2026-12-14)
+**Commit Message**: fix(reply): release stream payloads sent after the http2 stream closed (#7343)
 
-The section said `reply.send()` must be called before the async
-function returns, and introduced `return reply` only for sends from
-outside the promise chain. A bare `reply.send()` inside an async hook
-satisfies that reading and still fails: the hook settles on the next
-microtask tick, while the onSend chain is still running, so
-`reply.sent` is still false when the hook chain checks it and the
-route handler runs.
+With `http2: true`, a client that resets the stream (RST_STREAM) while
+the handler is still preparing its payload leaves `reply.send(stream)`
+holding an already closed response. `sendStream` and `sendWebStream`
+release the payload only from `eos(res, ...)`, and `finished()` from
+`node:stream` never calls back for an already closed
+`Http2ServerResponse`. It does fire for HTTP/1.1, with
+`ERR_STREAM_PREMATURE_CLOSE`. The payload is therefore never released: a
+`fs.ReadStream` body keeps its file descriptor until the process exits,
+which is how the leak shows up in `@fastify/static`.
 
-With zero or one async onSend hooks the bare form happens to work, so
-it can break later when an unrelated hook is added.
+`reply.send()` now releases the payload at send time when the HTTP/2
+response is already closed (`res.stream.closed`), reusing the same
+`destroy`/`close`/`abort` chain as the existing cleanup path, and it
+cancels web stream payloads. Errors emitted by the released payload are
+still logged by the existing `eos(payload)` handler. The HTTP/1.1 path
+is unchanged because `res.stream` does not exist on `ServerResponse`.
 
-Make `return reply` (or `await`) unconditional for async hooks and
-explain why the bare form is not equivalent.
+`test/http2/closed-response-payload.test.js` resets the stream from the
+client while the handler waits, then sends
 
-Refs: #7090
-Refs: #7129
-
-Co-authored-by: Antonio Tripodi <[REDACTED_EMAIL]>
-
-**File**: `docs/Reference/Hooks.md` (modified, +19/-5)
+**File**: `lib/reply.js` (modified, +33/-9)
 ```diff
-@@ -343,11 +343,25 @@ example when implementing an authentication hook. Replying from a hook implies
- that the hook chain is __stopped__ and the rest of the hooks and handlers are
- not executed. If the hook is using the callback approach, i.e. it is not an
- `async` function or it returns a `Promise`, it is as simple as calling
--`reply.send()` and avoiding calling the callback. If the hook is `async`,
--`reply.send()` __must__ be called _before_ the function returns or the promise
--resolves, otherwise, the request will proceed. When `reply.send()` is called
--outside of the promise chain, it is important to `return reply` otherwise the
--request will be executed twice.
-+`reply.send()` and avoiding calling the callback. If the hook is `async`, you
-+__must__ `return reply`, or `await` the `send()` call, every time. This is
-+required whether or not the response is sent from inside the promise chain:
-+
-+```js
-+fastify.addHook('preHandler', async (request, reply) => {
-+  return reply.code(401).send({ error: 'unauthorized' })
-+})
-+```
-+
-+Calling `reply.send()` and letting the `async` function return on its own is
-+__not__ sufficient. `Reply` is a thenable that settles when the response has
-+finished being written, so returning or awaiting it is what makes the hook wait
-+for that; a bare `reply.send()` lets the hook settle on the next microtask tick
-+instead, while the `onSend` chain is still running. The hook chain then sees a
-+response that has not ended yet and continues into the route handler. Whether
-+this happens depends on how many other `async` hooks are registered, so the
-+bare form can appear to work and then stop working when an unrelated hook is
-+added elsewhere.
+@@ -822,6 +822,24 @@ function logStreamError (err, reply, res) {
+   reply.server[kLogController].streamError(err, reply.request, reply)
+ }
  
- It is important to __not mix callbacks and `async`/`Promise`__, otherwise the
- hook chain will be executed twice.
++function isHttp2ResponseClosed (res) {
++  // Http2ServerResponse hides its closed state from stream.finished(), so the
++  // eos(res) cleanup below never runs once the stream has been reset.
++  return res.stream !== undefined && res.stream.closed === true
++}
++
++function releaseStreamPayload (payload, reply) {
++  if (typeof payload.destroy === 'function') {
++    payload.destroy()
++  } else if (typeof payload.close === 'function') {
++    payload.close(noop)
++  } else if (typeof payload.abort === 'function') {
++    payload.abort()
++  } else {
++    reply.server[kLogController].streamPayloadNotClosable(reply.request, reply)
++  }
++}
++
+ function sendWebStream (payload, res, reply) {
+   if (payload.locked) {
+     throw new FST_ERR_REP_READABLE_STREAM_LOCKED()
+@@ -842,6 +860,13 @@ function sendWebStream (payload, res, reply) {
+     }
+   })
+ 
++  // a http2 stream reset before send never reaches the eos(res) callback above
++  if (isHttp2ResponseClosed(res)) {
++    sourceOpen = false
++    reader.cancel().catch(noop)
++    return
++  }
++
+   if (!res.headersSent) {
+     for (const key in reply[kReplyHeaders]) {
+       res.setHeader(key, reply[kReplyHeaders][key])
+@@ -925,18 +950,17 @@ function sendStream (payload, res, reply) {
+         errorLogged = true
+         logStreamError(err, reply, res)
+       }
+-      if (typeof payload.destroy === 'function') {
+-        payload.destroy()
+-      } else if (typeof payload.close === 'function') {
+-        payload.close(noop)
+-      } else if (typeof payload.abort === 'function') {
+-        payload.abort()
+-      } else {
+-        reply.server[kLogController].streamPayloadNotClosable(reply.request, reply)
+-      }
++      releaseStreamPayload(payload, reply)
+     }
+   })
+ 
++  // a http2 stream reset before send never reaches the eos(res) callback above
++  if (isHttp2ResponseClosed(res)) {
++    sourceOpen = false
++    releaseStreamPayload(payload, reply)
++    return
++  }
++
+   // streams will error asynchronously, and we want to handle that error
+   // appropriately, e.g. a 404 for a missing file. So we cannot use
+   // writeHead, and we need to resort to setHeader, which will trigger
+```
+
+**File**: `test/http2/closed-response-payload.test.js` (added, +113/-0)
+```diff
+@@ -0,0 +1,113 @@
++'use strict'
++
++const { test } = require('node:test')
++const { once } = require('node:events')
++const http2 = require('node:http2')
++const { Readable } = require('node:stream')
++const Fastify = require('../..')
++
++// A client that resets the stream while the handler is still preparing the
++// payload leaves `reply.send()` with an already closed Http2ServerResponse.
++// `eos(res, ...)` never fires for that response, so the payload would be
++// released only when the process exits.
++
++const RELEASE_TIMEOUT = 2000
++
++function settlesWithin (promise) {
++  let timer = null
++  const timeout = new Promise((resolve) => {
++    timer = setTimeout(() => resolve(false), RELEASE_TIMEOUT)
++  })
++  return Promise.race([promise.then(() => true), timeout]).finally(() => clearTimeout(timer))
++}
++
++function connect (fastify, t) {
++  const client = http2.connect(`http://localhost:${fastify.server.address().port}`)
++  client.on('error', () => {})
++  t.after(() => client.destroy())
++  return client
++}
++
++// Serves a handler that waits until the client has reset the stream and only
++// then calls reply.send(payload).
++async function sendAfterReset (t, fastify, createPayload) {
++  let signalHandlerStarted
++  const handlerStarted = new Promise((resolve) => { signalHandlerStarted = resolve })
++  const payloads = []
++
++  fastify.get('/', async (request, reply) => {
++    const payload = createPayload()
++    payloads.push(payload)
++    signalHandlerStarted()
++    if (!reply.raw.stream.closed) {
++      await once(reply.raw.stream, 'close')
++    }
++    reply.send(payload)
++  })
++
++  await fastify.listen({ port: 0 })
++  const client = connect(fastify, t)
++
++  const req = client.request({ ':path': '/' })
++  req.on('error', () => {})
++  await handlerStarted
++  req.close(http2.constants.NGHTTP2_CANCEL)
++
++  return payloads
++}
++
++test('destroys a stream payload sent after the http2 stream was reset', async (t) => {
++  const fastify = Fastify({ http2: true })
++  t.after(() => fastify.close())
++
++  const payloads = await sendAfterReset(t, fastify, () => new Readable({ read () {} }))
++  const payload = payloads[0]
++
++  t.assert.strictEqual(await settlesWithin(once(payload, 'close')), true, 'stream payload was not released')
++  t.assert.strictEqual(payload.destroyed, true)
++})
++
++test('logs an error the released payload emits instead of crashing', async (t) => {
++  const errors = []
++  let signalLogged
++  const logged = new Promise((resolve) => { signalLogged = resolve })
++
++  class TestLogController extends Fastify.LogController {
++    streamError (error, request, reply) {
++      errors.push(error)
++      signalLogged()
++    }
++  }
++
++  const fastify = Fastify({ http2: true, logController: new TestLogController() })
++  t.after(() => fastify.close())
++
++  await sendAfterReset(t, fastify, () => {
++    const payload = new Readable({ read () {} })
++    payload._destroy = (error, done) => done(error || new Error('payload failed after release'))
++    return payload
++  })
++
++  t.assert.strictEqual(await settlesWithin(logged), true, 'payload error was not logged')
++  t.assert.strictEqual(errors.length, 1)
++  t.assert.strictEqual(errors[0].message, 'payload failed after release')
++})
++
++test('cancels a web stream payload sent after the http2 stream was reset', async (t) => {
++  const fastify = Fastify({ http2: true })
++  t.after(() => fastify.close())
++
++  let signalCancelled
++  const cancelled = new Promise((resolve) => { signalCancelled = resolve })
++
++  await sendAfterReset(t, fastify, () => new ReadableStream({
++    start (controller) {
++      controller.enqueue(new TextEncoder().encode('hello'))
++    },
++    cancel () {
++      signalCancelled()
++    }
++  }))
++
++  t.assert.strictEqual(await settlesWithin(cancelled), true, 'web stream payload was not cancelled')
++})
 ```
 
 ---
 
-### Incident Patch 2: `34402707` (2026-12-04)
-**Commit Message**: fix: key the serialization cache by httpStatus and contentType (#6990)
+### Incident Patch 2: `ac21a4c8` (2026-12-10)
+**Commit Message**: docs(security): clarify that headers forwarded from a Response are trusted (#7286)
 
-`compileSerializationSchema` forwards `httpStatus` and `contentType` to
-the serializer compiler, but the cache was keyed on the schema object
-alone, so a second call with the same schema and different metadata
-returned the serializer built for the first call.
+Clarify in the threat model that a web `Response` sent or returned by a
+handler is trusted application code, even when it wraps an upstream
+response such as `return fetch(url)`. The forwarding application acts as
+an intermediary and is responsible for removing hop-by-hop and framing
+headers that don't describe the body it sends. Response framing
+mismatches, HTTP/2 errors, or crashes caused by those forwarded headers
+are therefore application concerns rather than framework
+vulnerabilities, while issues reachable from a client request alone
+remain in scope.
 
-With a custom serializer compiler, the WeakMap now holds a per-schema
-toad-cache `FifoMap` keyed by the `httpStatus`/`contentType` pair, so
-each pair gets its own serializer and repeated calls with the same pair
-still hit the cache. The default compiler ignores both values, so it
-still compiles each schema once and every pair shares that function.
-`getSerializationFunction(schema)` has no metadata argument to look up
-with, so it keeps returning the function compiled first for that schema,
-which is what it returned before; the docs now say so.
+Refs: #7287
+Co-authored-by: Antonio Tripodi <[REDACTED_EMAIL]>
 
-Closes #6987
-
-**File**: `docs/Reference/Reply.md` (modified, +7/-0)
+**File**: `SECURITY.md` (modified, +13/-0)
 ```diff
-@@ -939,6 +939,10 @@ By calling this function using a provided `schema` or `httpStatus`,
- and the optional `contentType`, it will return a `serialization` function
- that can be used to serialize diverse inputs. It returns `undefined` if no
- serialization function was found using either of the provided inputs.
-+When a `schema` is given, the oldest function still cached for that schema is
-+returned, regardless of the `httpStatus` and `contentType` it was compiled with.
-+The cache holds 100 functions per schema, so after that the oldest ones are
-+evicted and a later one is returned.
- 
- This heavily depends of the `schema#responses` attached to the route, or
- the serialization functions compiled by using `compileSerializationSchema`.
-@@ -983,6 +987,9 @@ a `WeakMap` for reducing compilation calls.
- The optional parameters `httpStatus` and `contentType`, if provided,
- are forwarded directly to the `SerializerCompiler`, so it can be used
- to compile the serialization function if a custom `SerializerCompiler` is used.
-+With a custom `SerializerCompiler` they are part of the cache key too, so the
-+same `schema` compiled with different values gets its own serialization
-+function. The default compiler ignores them and compiles each `schema` once.
- 
- This heavily depends of the `schema#responses` attached to the route, or
- the serialization functions compiled by using `compileSerializationSchema`.
+@@ -69,6 +69,19 @@ vulnerability. A route that uses the canonical key keeps validating no matter
+ what casing, parameters, or whitespace the client sends in the
+ `Content-Type` header. Bypasses against canonical keys remain in scope (see
+ [Validation and Serialization](./docs/Reference/Validation-and-Serialization.md))
++- **Headers forwarded from a web `Response`**: When a handler sends or returns
++a `Response` object (for example, `return fetch(url)` to proxy an upstream),
++Fastify copies its status and headers onto the reply. The `Response` is part of
++trusted application code, even when its contents came from an upstream server.
++An application that forwards an upstream response is acting as an intermediary,
++and it is responsible for removing hop-by-hop and framing headers
++(`connection`, `keep-alive`, `transfer-encoding`, `content-length`,
++`content-encoding`, `upgrade`, `proxy-connection`, `te`, `trailer`) that do not
++describe the response it sends (see RFC 9110 §7.6.1 and RFC 9112 §6). Response
++framing mismatches, HTTP/2 errors, or process crashes caused by such forwarded
++headers are application concerns, not framework vulnerabilities. Issues where
++a client request alone, without such headers set by the application, makes
++Fastify emit an invalid response remain in scope
+ - **`insecureHTTPParser: true` deployments**: Reports that rely on enabling
+ Node.js `insecureHTTPParser` are out of scope; Fastify assumes this flag is
+ `false`
 ```
 
-**File**: `lib/reply.js` (modified, +23/-10)
-```diff
-@@ -59,6 +59,7 @@ const {
- } = require('./errors')
- const decorators = require('./decorate')
- const ContentType = require('./content-type.js')
-+const { FifoMap: Fifo } = require('toad-cache')
- 
- const toString = Object.prototype.toString
- const HTTP2_WRITE_CHUNK_SIZE = 64 * 1024
-@@ -369,7 +370,7 @@ Reply.prototype.getSerializationFunction = function (schemaOrStatus, contentType
-       serialize = this[kRouteContext][kSchemaResponse]?.[schemaOrStatus]
-     }
-   } else if (typeof schemaOrStatus === 'object') {
--    serialize = this[kRouteContext][kReplyCacheSerializeFns]?.get(schemaOrStatus)
-+    serialize = this[kRouteContext][kReplyCacheSerializeFns]?.get(schemaOrStatus)?.first.value
-   }
- 
-   return serialize
-@@ -379,9 +380,20 @@ Reply.prototype.compileSerializationSchema = function (schema, httpStatus, conte
-   const { request } = this
-   const { method, url } = request
- 
-+  // The default compiler ignores httpStatus and contentType, so one fn per
-+  // schema is enough. A custom compiler may use them, so they join the key.
-+  const cacheKey = this[kRouteContext].serializerCompiler != null ||
-+    this.server[kSchemaController].isCustomSerializerCompiler
-+    ? `${httpStatus}:${contentType}`
-+    : ''
-+
-   // Check if serialize function already compiled
--  if (this[kRouteContext][kReplyCacheSerializeFns]?.has(schema)) {
--    return this[kRouteContext][kReplyCacheSerializeFns].get(schema)
-+  let cachedFns = this[kRouteContext][kReplyCacheSerializeFns]?.get(schema)
-+  if (cachedFns != null) {
-+    const cachedFn = cachedFns.get(cacheKey)
-+    if (cachedFn != null) {
-+      return cachedFn
-+    }
-   }
- 
-   const serializerCompiler = this[kRouteContext].serializerCompiler ||
-@@ -410,7 +422,13 @@ Reply.prototype.compileSerializationSchema = function (schema, httpStatus, conte
-     this[kRouteContext][kReplyCacheSerializeFns] = new WeakMap()
-   }
- 
--  this[kRouteContext][kReplyCacheSerializeFns].set(schema, serializeFn)
-+  cachedFns = this[kRouteContext][kReplyCacheSerializeFns].get(schema)
-+  if (cachedFns == null) {
-+    cachedFns = new Fifo(100)
-+    this[kRouteContext][kReplyCacheSerializeFns].set(schema, cachedFns)
-+  }
-+
-+  cachedFns.set(cacheKey, serializeFn)
- 
-   return serializeFn
- }
-@@ -438,12 +456,7 @@ Reply.prototype.serializeInput = function (input, schema, httpStatus, contentTyp
-       throw new FST_ERR_MISSING_SERIALIZATION_FN(httpStatus)
-     }
-   } else {
--    // Check if serialize function already compiled
--    if (this[kRouteContext][kReplyCacheSerializeFns]?.has(schema)) {
--      serialize = this[kRouteContext][kReplyCacheSerializeFns].get(schema)
--    } else {
--      serialize = this.compileSerializationSchema(schema, httpStatus, contentType)
--    }
-+    serialize = this.compileSerializationSchema(schema, httpStatus, contentType)
-   }
- 
-   return serialize(input)
-```
+---
 
-**File**: `test/internals/reply-serialize.test.js` (modified, +107/-1)
+### Incident Patch 3: `9b5f08b5` (2026-12-13)
+**Commit Message**: docs(security): list decoded route params used as paths as out of scope (#7324)
+
+Add an entry to the threat model's "Examples of Non-Vulnerabilities" in
+SECURITY.md for route parameters used as filesystem paths.
+
+Route parameters and wildcards are percent-decoded, so `request.params`
+can contain `/` and `..`, as Routes.md and Request.md already document.
+Passing them to `path.join`, `fs` APIs or other filesystem sinks without
+validation or path containment is an application-level vulnerability,
+not a Fastify one.
+
+Bypasses of the path containment in official plugins such as
+`@fastify/static` stay in scope.
+
+Co-authored-by: Antonio Tripodi <[REDACTED_EMAIL]>
+
+**File**: `SECURITY.md` (modified, +9/-0)
 ```diff
-@@ -63,7 +63,7 @@ function getResponseSchema () {
- }
- 
- test('Reply#compileSerializationSchema', async t => {
--  t.plan(4)
-+  t.plan(7)
- 
-   await t.test('Should return a serialization function', async t => {
-     const fastify = Fastify()
-@@ -202,6 +202,112 @@ test('Reply#compileSerializationSchema', async t => {
-     }
-   )
- 
-+  await t.test('Should compile a new serialize fn when the metadata changes', async t => {
-+    const fastify = Fastify()
-+    const compiled = []
-+    let first, fromCache
-+
-+    t.plan(7)
-+
-+    const schemaObj = getDefaultSchema()
-+
-+    const custom = ({ httpStatus, contentType }) => {
-+      compiled.push({ httpStatus, contentType })
-+      return input => JSON.stringify({ httpStatus, contentType, ...input })
-+    }
-+
-+    fastify.get('/', { serializerCompiler: custom }, (req, reply) => {
-+      first = reply.compileSerializationSchema(schemaObj, '200', 'application/json')
-+      const second = reply.compileSerializationSchema(schemaObj, '201', 'application/json')
-+      const third = reply.compileSerializationSchema(schemaObj, '200', 'application/vnd.example+json')
-+
-+      t.assert.notStrictEqual(first, second)
-+      t.assert.notStrictEqual(first, third)
-+      t.assert.strictEqual(
-+        second({ hello: 'world' }),
-+        JSON.stringify({ httpStatus: '201', contentType: 'application/json', hello: 'world' })
-+      )
-+      t.assert.strictEqual(
-+        third({ hello: 'world' }),
-+        JSON.stringify({ httpStatus: '200', contentType: 'application/vnd.example+json', hello: 'world' })
-+      )
-+      t.assert.deepStrictEqual(compiled, [
-+        { httpStatus: '200', contentType: 'application/json' },
-+        { httpStatus: '201', contentType: 'application/json' },
-+        { httpStatus: '200', contentType: 'application/vnd.example+json' }
-+      ])
-+
-+      t.assert.strictEqual(reply.compileSerializationSchema(schemaObj, '200', 'application/json'), first)
-+
-+      fromCache = reply.getSerializationFunction(schemaObj)
-+
-+      reply.send({ hello: 'world' })
-+    })
-+
-+    await fastify.inject({
-+      path: '/',
-+      method: 'GET'
-+    })
-+
-+    t.assert.strictEqual(fromCache, first)
-+  })
-+
-+  await t.test('Should return the oldest remaining serialize fn once the cache evicts', async t => {
-+    const fastify = Fastify()
-+    const fns = []
-+    let fromCache
-+
-+    t.plan(1)
-+
-+    const schemaObj = getDefaultSchema()
-+
-+    const custom = ({ httpStatus }) => {
-+      return input => JSON.stringify({ httpStatus, ...input })
-+    }
-+
-+    fastify.get('/', { serializerCompiler: custom }, (req, reply) => {
-+      for (let i = 0; i < 101; i++) {
-+        fns.push(reply.compileSerializationSchema(schemaObj, String(i), 'application/json'))
-+      }
-+
-+      fromCache = reply.getSerializationFunction(schemaObj)
-+
-+      reply.send({ hello: 'world' })
-+    })
-+
-+    await fastify.inject({
-+      path: '/',
-+      method: 'GET'
-+    })
-+
-+    t.assert.strictEqual(fromCache, fns[1])
-+  })
-+
-+  await t.test('Should compile the schema once with the default compiler', async t => {
-+    const fastify = Fastify()
-+
-+    t.plan(3)
-+
-+    const schemaObj = getDefaultSchema()
-+
-+    fastify.get('/', (req, reply) => {
-+      const first = reply.compileSerializationSchema(schemaObj, '200', 'application/json')
-+      const second = reply.compileSerializationSchema(schemaObj, '201', 'application/json')
-+      const third = reply.compileSerializationSchema(schemaObj, '200', 'application/vnd.example+json')
-+
-+      t.assert.strictEqual(first, second)
-+      t.assert.strictEqual(first, third)
-+      t.assert.strictEqual(reply.getSerializationFunction(schemaObj), first)
-+
-+      reply.send({ hello: 'world' })
-+    })
-+
-+    await fastify.inject({
-+      path: '/',
-+      method: 'GET'
-+    })
-+  })
-+
-   await t.test('Should build a WeakMap for cache when called', async t => {
-     const fastify = Fastify()
- 
+@@ -36,6 +36,15 @@ validating or allowlisting it is an application-level vulnerability. A template
+ root used to resolve filenames is not a security sandbox unless the API
+ explicitly guarantees path containment. Bypasses of documented containment
+ or built-in path validation remain in scope.
++- **Decoded route parameters used as paths**: Route parameters and wildcards
++are percent-decoded, so `request.params` values may contain `/`, `.`, `..`, or
++other reserved characters (for example, `..%2f` becomes `../`), and a wildcard
++captures literal `/` as well. Passing them to `path.join`, `fs` APIs, or other
++filesystem sinks without validation or path containment is an
++application-level vulnerability (see
++[Routes](./docs/Reference/Routes.md#url-building) and
++[Request](./docs/Reference/Request.md#params)). Bypasses of the path
++containment in official plugins such as `@fastify/static` remain in scope.
+ - **Malicious application code**: Issues caused by intentionally malicious
+ plugins or handlers (application code is trusted)
+ - **Validation schema issues**: Weak or incorrect schemas provided by developers
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #7302** (2026-12-07): [Backport 5.x] docs: require return reply in async hooks unconditionally (backport #7271) (@Tony133)
-- **PR #7301** (2026-12-07): docs(ecosystem): remove archived and deleted plugins, update moved repo links (@goonerlabs)
-- **PR #7300** (closed): docs: add Fastify Security team section (@UlisesGascon)
-- **PR #7297** (2026-12-04): [Backport 5.x] fix: key the serialization cache by httpStatus and contentType (backport #6990) (@mcollina)
-- **PR #7283** (2026-11-30): [Backport 5.x] docs: mention @fastify/autoload in Getting Started (@github-actions[bot])
-- **PR #7282** (2026-11-29): [Backport 5.x] docs: explain favicon route matching pitfall with dynamic routes (@github-actions[bot])
+- **PR #7384** (2026-12-15): [Backport 5.x] perf: do not read req.headers in the route handler (backport #7380) (@gurgunday)
+- **PR #7380** (2026-12-15): perf: do not read req.headers in the route handler (@gurgunday)
+- **PR #7378** (2026-12-14): [Backport 5.x] fix(reply): release stream payloads sent after the http2 stream closed (backport #7343) (@mcollina)
+- **PR #7374** (2026-12-13): [Backport 5.x] docs(security): list decoded route params used as paths as out of scope (backport #7324) (@Tony133)
+- **PR #7373** (2026-12-13): [Backport 5.x] fix(schema): allow `false` as a body content type schema (@github-actions[bot])
+- **PR #7372** (2026-12-13): [Backport 5.x] docs: use an absolute URL in the style guide link example (@github-actions[bot])
 
 ---
 
@@ -1660,53 +1657,71 @@ Closes #6987
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. docs: require return reply in async hooks unconditionally
+## X. reply): release stream payloads sent after the http2 stream closed
 
 **RULE**:
-When implementing operations in `docs/Reference/Hooks.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in fastify/fastify. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `lib/reply.js`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in fastify/fastify. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `9af89077`: docs: require return reply in async hooks unconditionally. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `99ebcf0b`: reply): release stream payloads sent after the http2 stream closed. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/Reference/Hooks.md`.
+Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `lib/reply.js`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```javascript
 // Verified production-grade fix pattern:
-`reply.send()` and avoiding calling the callback. If the hook is `async`, you
-__must__ `return reply`, or `await` the `send()` call, every time. This is
-required whether or not the response is sent from inside the promise chain:
+function isHttp2ResponseClosed (res) {
+  // Http2ServerResponse hides its closed state from stream.finished(), so the
+  // eos(res) cleanup below never runs once the stream has been reset.
+  return res.stream !== undefined && res.stream.closed === true
+}
 
-```js
-fastify.addHook('preHandler', async (request, reply) => {
-  return reply.code(401).send({ error: 'unauthorized' })
-})
-```
+function releaseStreamPayload (payload, reply) {
+  if (typeof payload.destroy === 'function') {
+    payload.destroy()
+  } else if (typeof payload.close === 'function') {
+    payload.close(noop)
+  } else if (typeof payload.abort === 'function') {
+    payload.abort()
+  } else {
+    reply.server[kLogController].streamPayloadNotClosable(reply.request, reply)
+  }
+}
 
-Calling `reply.send()` and letting the `async` function return on its own is
-__not__ sufficient. `Reply` is a thenable that settles when the response has
-finished being written, so returning or awaiting it is what makes the hook wait
-for that; a bare `reply.send()` lets the hook settle on the next microtask tick
-instead, while the `onSend` chain is still running. The hook chain then sees a
-response that has not ended yet and continues into the route handler. Whether
-this happens depends on how many other `async` hooks are registered, so the
-bare form can appear to work and then stop working when an unrelated hook is
-added elsewhere.
+  // a http2 stream reset before send never reaches the eos(res) callback above
+  if (isHttp2ResponseClosed(res)) {
+    sourceOpen = false
+    reader.cancel().catch(noop)
+    return
+  }
+
+      releaseStreamPayload(payload, reply)
+  // a http2 stream reset before send never reaches the eos(res) callback above
+  if (isHttp2ResponseClosed(res)) {
+    sourceOpen = false
+    releaseStreamPayload(payload, reply)
+    return
+  }
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```javascript
 // Induced defect failure mode:
-`reply.send()` and avoiding calling the callback. If the hook is `async`,
-`reply.send()` __must__ be called _before_ the function returns or the promise
-resolves, otherwise, the request will proceed. When `reply.send()` is called
-outside of the promise chain, it is important to `return reply` otherwise the
-request will be executed twice.
+      if (typeof payload.destroy === 'function') {
+        payload.destroy()
+      } else if (typeof payload.close === 'function') {
+        payload.close(noop)
+      } else if (typeof payload.abort === 'function') {
+        payload.abort()
+      } else {
+        reply.server[kLogController].streamPayloadNotClosable(reply.request, reply)
+      }
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `9af89077` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `99ebcf0b` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
