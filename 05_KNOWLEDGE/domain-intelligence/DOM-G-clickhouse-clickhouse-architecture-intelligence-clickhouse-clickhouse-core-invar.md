@@ -4,24 +4,24 @@
 {
   "source_repository": "ClickHouse/ClickHouse",
   "source_url": "https://github.com/ClickHouse/ClickHouse",
-  "source_version": "5719ab85",
+  "source_version": "d6555ae3",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-14T05:15:40.849Z",
+  "timestamp": "2026-12-16T18:14:19.742Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-clickhouse-clickhouse",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [ClickHouse/ClickHouse](https://github.com/ClickHouse/ClickHouse) (Revision: `5719ab85`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-14T05:15:40.849Z`  
+> **Provenance**: Harvested from [ClickHouse/ClickHouse](https://github.com/ClickHouse/ClickHouse) (Revision: `d6555ae3`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-16T18:14:19.742Z`  
 > **Learning ID**: `learn-github-clickhouse-clickhouse`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), L (Deployment & Operations Intelligence), I (Content & Information Intelligence), C (Market & Business Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 61%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 66%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from ClickHouse/ClickHouse:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/clickhouse-clickhouse-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/ClickHouse/ClickHouse](https://github.com/ClickHouse/ClickHouse))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-14T05:15:38.469Z  
+> **Harvest Timestamp**: 2026-12-16T18:14:17.748Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: ClickHouse® is a real-time analytics database management system
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 51562 stars
+- **Stars / Engagement**: 51559 stars
 
 ---
 
@@ -1563,11 +1563,11 @@ namespace Util
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #140046** (2026-12-12): **Docker test `clickhouse-listen-localhost-without-password` fails with the OpenSSL FIPS image**
-  *Symptoms*: The protected-users case of `clickhouse-listen-localhost-without-password` cannot start its container with the OpenSSL FIPS image. Its `protected-users.xml` contains a fixed password-hash ciphertext encrypted with `AES_128_GCM_SIV`; the FIPS build cannot decrypt this fixture. The entrypoint reports `EVP_DecryptFinal_ex failed` (`OPENSSL_ERROR`) and refuses to start because `user 'default' cannot be checked, see the error above`.  Reproduce in the Docker test environment with its OpenSSL FIPS image:  ```bash bash ci/jobs/scripts/docker_server/tests/clickhouse-listen-localhost-without-password/run.sh "$FIPS_IMAGE" # Expected: the protected-users container starts and the authentication checks pass. # Actual: the protected-users container exits after the decryption exception. ```  The failure was reported in https://github.com/ClickHouse/ClickHouse/pull/138670#issuecomment-7608754781, with the failing private CI job at https://github.com/ClickHouse/clickhouse-private/actions/runs/48676518696/job/149631020411. This review did not run the FIPS image locally. The fixture is byte-identical on the reviewed PR head and its base, `f883eb68ab0b5826dba52e66a14c6f63fe948e19`, so the feature-gate refactor does not introduce it.  The fixture was added by the Docker authentication change below. The related FIPS fix skips only the stateless test `06006_extract_from_config_user_accepts_empty_password_encrypted`; it does not change this Docker fixture.  Caused by: https://github.com/ClickHouse/C
+- **Issue #142392** (2026-12-16): **`nonNegativeDerivative` loses sub-microsecond precision on `DateTime64(9)` by casting `Int64` ticks to `Float64` before subtracting**
+  *Symptoms*: ### Describe the bug  The `nonNegativeDerivative` window function converts `DateTime64(9)` timestamps (64-bit integer nanoseconds since epoch, `~1.7e18`, which exceeds `Float64`'s 53-bit significand) directly to `Float64` before computing `curr_t - prev_t`. As a result, sub-microsecond timestamp deltas are rounded to zero or quantized to multiples of 256 ns, producing wrong derivatives (`0` or `390625000` instead of `1000000000`).  ### How to reproduce  Tested with default settings on `v26.11.1.551` and `v26.12.1.2009-testing` (`70745e84f82916c54e1229f60a91988137c0a6b9`):  ```sql SELECT ts, v, nonNegativeDerivative(v, ts) OVER (ORDER BY ts) AS deriv FROM VALUES(     'ts DateTime64(9), v Float64',     ('2024-01-01 00:00:00.000000000', 100),     ('2024-01-01 00:00:00.000000100', 200),     ('2024-01-01 00:00:00.000000200', 300) ); ```  ### Actual behavior  ```text 2024-01-01 00:00:00.000000000	100	0 2024-01-01 00:00:00.000000100	200	0 2024-01-01 00:00:00.000000200	300	390625000 ```  ### Expected behavior  With `dv = 100` over `dt = 100 ns = 1e-7 s`, the derivative is `100 / 1e-7 = 1000000000` for both steps:  ```text 2024-01-01 00:00:00.000000000	100	0 2024-01-01 00:00:00.000000100	200	1000000000 2024-01-01 00:00:00.000000200	300	1000000000 ```  ### Root cause  In `src/Processors/Transforms/WindowFunctions/WindowFunctionNonNegativeDerivative.cpp` (lines 27–31 and 109–116), timestamps are read with `getFloat64` (losing the bottom ~11 bits of `DateTime64(9)` epoch nanoseconds) bef
 
-- **Issue #139911** (2026-12-10): **`DISTINCT ON` with standalone `OFFSET` and `LIMIT AFTER`/`UNTIL` aborts debug builds during AST validation**
-  *Symptoms*: Executing a `DISTINCT ON` query with a standalone `OFFSET` followed by `LIMIT AFTER` or `LIMIT UNTIL` terminates a debug build during AST consistency validation. Release builds reject the combination with a `NOT_IMPLEMENTED` exception, but the parser first creates an AST whose formatted SQL cannot be parsed back.  Reproducer:  ```sql SELECT DISTINCT ON (number) number FROM numbers(3) OFFSET 1 LIMIT AFTER 1; ```  Expected: the existing `NOT_IMPLEMENTED` exception, `OFFSET is not supported together with LIMIT AFTER/UNTIL`.  Actual on a debug build: the process aborts with `Inconsistent AST formatting` before planning.  The formatting defect can also be observed without executing the unsupported query:  ```sql SELECT formatQuerySingleLine(     'SELECT DISTINCT ON (number) number FROM numbers(3) OFFSET 1 LIMIT AFTER 1'); -- SELECT number FROM numbers(3) LIMIT 1 BY number LIMIT 1,   AFTER 1  SELECT formatQuerySingleLineOrNull(formatQuerySingleLine(     'SELECT DISTINCT ON (number) number FROM numbers(3) OFFSET 1 LIMIT AFTER 1')); -- NULL ```  Replacing `AFTER` with `UNTIL`, adding `ROWS` after the standalone offset, or adding `ORDER BY number` reaches the same malformed AST shape.  The parser's second `LIMIT` slot accepts a range while a query-level offset already exists. `ASTSelectQuery::formatImpl` then prints that offset as the first element of a comma-form `LIMIT` even though there is no limit length, producing an invalid `LIMIT 1, AFTER ...` clause.  Confirmed on the master `
+- **Issue #142081** (2026-12-15): **Silent wrong results: Text index `Exact` direct read on `Nullable(String)` turns `NULL` into `0`, making `NOT hasAnyTokens(...)` return `NULL` rows**
+  *Symptoms*: ### Describe what's wrong  Under default settings (`query_plan_direct_read_from_text_index = 1`), `Exact` direct read from a `text` index on a `Nullable(String)` (or `LowCardinality(Nullable(String))`) column silently converts `NULL` predicate results into non-null `0`. As a result, `WHERE NOT hasAnyTokens(s, 'hello')` evaluates `NOT 0 = 1` instead of `NOT NULL = NULL` and silently returns `NULL` rows.  Root cause: - `MergeTreeIndexConditionText::getDirectReadMode` (`src/Storages/MergeTree/MergeTreeIndexConditionText.cpp:467-490`) returns `TextIndexDirectReadMode::Exact` for `hasToken`, `hasAnyTokens`, `hasAllTokens`, `hasPhrase`, and `equals` (with `tokenizer = array`) without checking whether the indexed column is nullable. - In `optimizeDirectReadFromTextIndex` (`src/Processors/QueryPlan/Optimizations/optimizeDirectReadFromTextIndex.cpp:1023-1058`), `Hint` mode preserves `NULL`s via `nullIf(hint, 0)`, but `Exact` mode replaces the function with the `UInt8` virtual column and casts it to `Nullable(UInt8)`, turning `0` into non-null `0` rather than `NULL`.  Caused by: https://github.com/ClickHouse/ClickHouse/pull/88550  ### Does it reproduce on the most recent release?  Yes. Reproduced on both `master` (`70745e84f82`, `v26.12.1.2009-testing`) and `v26.11.1.551` (`e0ae5a4bbee`).  ### How to reproduce  ```sql CREATE TABLE t_txt (     id UInt64,     s Nullable(String),     INDEX idx s TYPE text(tokenizer = splitByNonAlpha) ) ENGINE = MergeTree ORDER BY id;  INSERT INTO t_txt VA
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1584,254 +1584,440 @@ namespace Util
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c324fc05` (2026-12-14)
-**Commit Message**: Merge pull request #140631 from groeneai/fix-04633-case5-retry-unqueued-break
+### Incident Patch 1: `6e02d07e` (2026-12-16)
+**Commit Message**: Merge pull request #142265 from ClickHouse/fix-rabbitmq-publisher-pool-cleanup-race
 
-Fix flaky `04633_async_insert_select_accounting` when a stall lets the `break` limit fire before the block is queued
+Do not open an extra RabbitMQ producer connection during the idle cleanup
 
-**File**: `tests/queries/0_stateless/04633_async_insert_select_accounting.sh` (modified, +29/-16)
+**File**: `src/Storages/RabbitMQ/RabbitMQPublisherPool.cpp` (modified, +65/-35)
 ```diff
-@@ -225,22 +225,35 @@ ${CLICKHOUSE_CLIENT} -q "DROP TABLE test_04633_quota"
- # 'break'. That is not asserted here, since it depends on machine speed.
- ${CLICKHOUSE_CLIENT} -q "DROP TABLE IF EXISTS test_04633_break"
- ${CLICKHOUSE_CLIENT} -q "CREATE TABLE test_04633_break (n UInt64) ENGINE = MergeTree ORDER BY n"
--BREAK_ID="test_04633_break_$RANDOM"
--${CLICKHOUSE_CLIENT} --query_id="$BREAK_ID" -q "
--    INSERT INTO test_04633_break SELECT number FROM numbers(3)
--    SETTINGS async_insert = 1, wait_for_async_insert = 1,
--             async_insert_use_adaptive_busy_timeout = 0,
--             async_insert_busy_timeout_min_ms = 2000, async_insert_busy_timeout_max_ms = 2000,
--             max_execution_time = 1, timeout_overflow_mode = 'break',
--             $PINNED_SETTINGS_SQL
--"
--wait_for_log_rows query_log 1 "
--    SELECT count()
--    FROM system.query_log
--    WHERE event_date >= yesterday() AND event_time >= now() - 600
--      AND current_database = currentDatabase() AND type = 'QueryFinish'
--      AND query_id = '$BREAK_ID'
--"
-+# A slow start can let the limit cut the query short before its block is queued, leaving no wait to
-+# check. Retry such a run; any other unqueued run is asserted below.
-+BREAK_PREFIX="test_04633_break_$RANDOM"
-+for attempt in 1 2 3 4 5; do
-+    BREAK_ID="${BREAK_PREFIX}_${attempt}"
-+    ${CLICKHOUSE_CLIENT} --query_id="$BREAK_ID" -q "
-+        INSERT INTO test_04633_break SELECT number FROM numbers(3)
-+        SETTINGS async_insert = 1, wait_for_async_insert = 1,
-+                 async_insert_use_adaptive_busy_timeout = 0,
-+                 async_insert_busy_timeout_min_ms = 2000, async_insert_busy_timeout_max_ms = 2000,
-+                 max_execution_time = 1, timeout_overflow_mode = 'break',
-+                 $PINNED_SETTINGS_SQL
-+    "
-+    wait_for_log_rows query_log 1 "
-+        SELECT count()
-+        FROM system.query_log
-+        WHERE event_date >= yesterday() AND event_time >= now() - 600
-+          AND current_database = currentDatabase() AND type = 'QueryFinish'
-+          AND query_id = '$BREAK_ID'
-+    "
-+    BREAK_STARTED_LATE=$(${CLICKHOUSE_CLIENT} -q "
-+        SELECT ProfileEvents['AsyncInsertQuery'] = 0 AND ProfileEvents['OverflowBreak'] > 0
-+        FROM system.query_log
-+        WHERE event_date >= yesterday() AND event_time >= now() - 600
-+          AND current_database = currentDatabase() AND type = 'QueryFinish'
-+          AND query_id = '$BREAK_ID'
-+    ")
-+    [ "$BREAK_STARTED_LATE" = 1 ] || break
-+done
- # Lower bound only, so a slow machine can't fail this: breaking out at 1000 ms ends the query
- # around there, while waiting for the flush can't end it before the 2000 ms busy timeout.
- ${CLICKHOUSE_CLIENT} -q "
-```
-
----
-
-### Incident Patch 2: `07d4dbff` (2026-12-14)
-**Commit Message**: Merge pull request #134267 from groeneai/groeneai/fix-keeper-read-pool-reload-phantom-batch
-
-Fix Keeper read workers added by a `parallel_read_threads` reload counting down a finished batch
-
-**File**: `src/Coordination/KeeperReadThreadPool.cpp` (modified, +3/-4)
-```diff
-@@ -60,9 +60,9 @@ void KeeperReadThreadPool::execute(size_t count, const CoordinationSettings & co
-         ++running_threads;
-         try
+@@ -1,9 +1,9 @@
+ #include <Storages/RabbitMQ/RabbitMQPublisherPool.h>
+ 
+ #include <Common/logger_useful.h>
++#include <base/scope_guard.h>
+ 
+ #include <algorithm>
+-#include <iterator>
+ 
+ 
+ namespace DB
+@@ -53,7 +53,10 @@ void RabbitMQPublisherPool::release(RabbitMQPublisherPtr publisher)
+         std::lock_guard lock(mutex);
+         if (!is_shutdown && idle_publishers.size() < max_idle_publishers)
          {
--            pool->scheduleOrThrowOnError(attachedJob(ThreadName::KEEPER_READ, [this]
-+            pool->scheduleOrThrowOnError(attachedJob(ThreadName::KEEPER_READ, [this, start_batch_idx = batch_idx]
-                 {
--                    threadFunction();
-+                    threadFunction(start_batch_idx);
-                 }));
+-            idle_publishers.push_back({std::move(publisher), std::chrono::steady_clock::now()});
++            idle_publishers.push_back({std::move(publisher), std::chrono::steady_clock::now(), {}});
++
++            /// `acquire` may be waiting for a publisher that is being checked, and can take this one instead.
++            pool_changed.notify_one();
+             return;
          }
-         catch (...)
-@@ -110,13 +110,12 @@ void KeeperReadThreadPool::execute(size_t count, const CoordinationSettings & co
-         std::rethrow_exception(std::exchange(first_exception, {}));
- }
+     }
+@@ -77,58 +80,85 @@ void RabbitMQPublisherPool::shutdown()
  
--void KeeperReadThreadPool::threadFunction()
-+void KeeperReadThreadPool::threadFunction(size_t seen_batch_idx)
+ void RabbitMQPublisherPool::cleanupIdlePublishers()
  {
-     try
-     {
-         std::unique_lock lock(mutex);
+-    std::vector<IdlePublisher> publishers_to_check;
+-    {
+-        std::lock_guard lock(mutex);
+-        publishers_to_check.swap(idle_publishers);
+-    }
++    /// The publishers released after this moment have just been used, so they are not checked.
++    const auto cleanup_start = std::chrono::steady_clock::now();
  
--        size_t seen_batch_idx = 0;
-         while (true)
+-    std::vector<IdlePublisher> usable_publishers;
++    /// Closing a connection may take a while, so it is done at the end.
++    std::vector<IdlePublisher> publishers_to_disconnect;
+     size_t num_discarded = 0;
+-    for (auto & idle : publishers_to_check)
++
++    while (true)
+     {
+-        if (!idle.publisher->isReusable())
++        /// Only one publisher at a time is taken out of the pool: an `INSERT` can use the other ones meanwhile,
++        /// and waits for this one only if there are no other ones.
++        std::optional<IdlePublisher> idle;
          {
-             if (running_threads > target_num_threads)
+-            idle.publisher->disconnect();
+-            ++num_discarded;
++            std::lock_guard lock(mutex);
++            auto it = std::find_if(idle_publishers.begin(), idle_publishers.end(), [&](const IdlePublisher & candidate)
++            {
++                return candidate.released_at < cleanup_start && candidate.checked_at < cleanup_start;
++            });
++            if (it == idle_publishers.end())
++                break;
++
++            idle.emplace(std::move(*it));
++            idle_publishers.erase(it);
++            ++num_publishers_being_checked;
+         }
+-        else
+-            usable_publishers.push_back(std::move(idle));
+-    }
+ 
+-    if (num_discarded)
+-        LOG_DEBUG(log, "Discarded {} idle producer connections, which are no longer usable", num_discarded);
++        /// `acquire` may be waiting for this publisher, so it must be told that the check is over,
++        /// also if it ends with an exception. The publisher is put back before that.
++        SCOPE_EXIT({
++            {
++                std::lock_guard lock(mutex);
++                --num_publishers_being_checked;
++            }
++            pool_changed.notify_all();
++        });
++
++        const bool is_usable = idle->publisher->isReusable();
+ 
+-    std::vector<IdlePublisher> excess_publishers;
+-    {
+         std::lock_guard lock(mutex);
+-        if (is_shutdown)
++        if (is_usable && !is_shutdown)
+         {
+-            excess_publishers.swap(usable_publishers);
+-        }
+-        else
+-        {
+-            /// Publishers released in the meantime are more recent, so the checked ones go to the front.
+-            idle_publishers.insert(
+-                idle_publishers.begin(), std::make_move_iterator(usable_publishers.begin()), std::make_move_iterator(usable_publishers.end()));
++            idle->checked_at = std::chrono::steady_clock::now();
++
++            /// The pool is ordered by the time of release, and publishers may have been released in the meantime.
++            auto position = std::upper_bound(
++                idle_publishers.begin(), idle_publishers.end(), idle->released_at,
++                [](const auto & released_at, const IdlePublisher & other) { return released_at < other.released_at; });
++            idle_publishers.insert(position, std::move(*idle));
+ 
+-            /// The released ones may have filled the pool while it was being checked, then the oldest ones are closed.
+-            if (idle_publishers.size() > max_idle_publishers)
++            /// They may also have filled the pool, then the oldest publisher is closed.
++            while (idle_publishers.size() > max_idle_publishers)
+             {
+-                const auto num_excess = idle_publishers.size() - max_idle_publishers;
+-                std::move(idle_publishers.begin(), idle_publishers.begin() + num_excess, std::back_inserter(excess_publishers));
+-                idle_publishers.erase(idle_publishers.begin(), idle_publishers.begin() + num_excess);
++                publishers_to_disconnect.push_back(std::move(idle_publishers.front()));
++                idle_publishers.erase(idle_publishers.begin());
+             }
+         }
++        else
++        
 ```
 
-**File**: `src/Coordination/KeeperReadThreadPool.h` (modified, +2/-1)
+**File**: `src/Storages/RabbitMQ/RabbitMQPublisherPool.h` (modified, +12/-0)
 ```diff
-@@ -49,7 +49,8 @@ class KeeperReadThreadPool
-     std::exception_ptr first_exception;
-     ExecuteRequestsFunction execute_requests;
+@@ -4,6 +4,7 @@
  
--    void threadFunction();
-+    /// `seen_batch_idx` is the value of `batch_idx` when the worker was scheduled: the batches up to it are not for this worker.
-+    void threadFunction(size_t seen_batch_idx);
+ #include <atomic>
+ #include <chrono>
++#include <condition_variable>
+ #include <mutex>
+ #include <optional>
+ #include <vector>
+@@ -41,6 +42,8 @@ class RabbitMQPublisherPool
+     {
+         RabbitMQPublisherPtr publisher;
+         std::chrono::steady_clock::time_point released_at;
++        /// When `cleanupIdlePublishers` has last found it usable.
++        std::chrono::steady_clock::time_point checked_at;
+     };
+ 
+     /// Pops the most recently released publisher.
+@@ -59,9 +62,18 @@ class RabbitMQPublisherPool
+ 
+     /// The network is only touched outside of the mutex. Therefore publishers are taken out of `idle_publishers`
+     /// before they are checked or disconnected, also in `cleanupIdlePublishers`.
++    /// The publishers are ordered by the time of release.
+     std::mutex mutex;
+     std::vector<IdlePublisher> idle_publishers;
+     bool is_shutdown = false;
++
++    /// A publisher that `cleanupIdlePublishers` has taken out is still idle and comes back as soon as it is checked.
++    /// If there are no other idle publishers, `acquire` waits for it: otherwise an `INSERT` that coincides with
++    /// the cleanup would find the pool empty and open one more connection.
++    size_t num_publishers_being_checked = 0;
++
++    /// Notified when a publisher comes into `idle_publishers` and when a check is over.
++    std::condition_variable pool_changed;
  };
  
- }
-```
-
-**File**: `src/Coordination/tests/gtest_keeper_read_thread_pool.cpp` (added, +67/-0)
-```diff
-@@ -0,0 +1,67 @@
-+#include "config.h"
-+
-+#if USE_NURAFT
-+
-+#include <Coordination/CoordinationSettings.h>
-+#include <Coordination/KeeperReadThreadPool.h>
-+#include <Common/CurrentMetrics.h>
-+
-+#include <gtest/gtest.h>
-+
-+#include <atomic>
-+#include <chrono>
-+#include <thread>
-+
-+namespace CurrentMetrics
-+{
-+    extern const Metric KeeperReadThreadsActive;
-+}
-+
-+namespace DB::CoordinationSetting
-+{
-+    extern const CoordinationSettingsUInt64 parallel_read_threads;
-+    extern const CoordinationSettingsUInt64 parallel_read_chunk_size;
-+    extern const CoordinationSettingsUInt64 parallel_read_min_batch;
-+}
-+
-+/// Workers added by a reload of `parallel_read_threads` on a batch that runs inline (fewer requests than
-+/// `parallel_read_min_batch`) must wait for the next batch, not take the finished one for a new one.
-+TEST(KeeperReadThreadPool, ThreadsIncreasedOnInlineBatch)
-+{
-+    using namespace std::chrono_literals;
-+
-+    DB::CoordinationSettings settings;
-+    settings[DB::CoordinationSetting::parallel_read_threads] = 2;
-+    settings[DB::CoordinationSetting::parallel_read_chunk_size] = 1;
-+    settings[DB::CoordinationSetting::parallel_read_min_batch] = 10;
-+
-+    std::atomic<size_t> processed = 0;
-+    auto func = [&](size_t begin, size_t end)
-+    {
-+        if (begin == 0)
-+            std::this_thread::sleep_for(5ms);
-+        processed += end - begin;
-+    };
-+
-+    const auto active_before = CurrentMetrics::get(CurrentMetrics::KeeperReadThreadsActive);
-+
-+    DB::KeeperReadThreadPool pool;
-+    pool.execute(16, settings, func);
-+    EXPECT_EQ(processed, 16);
-+
-+    settings[DB::CoordinationSetting::parallel_read_threads] = 6;
-+    pool.execute(1, settings, func);
-+    EXPECT_EQ(processed, 17);
-+
-+    /// Let the added workers start.
-+    while (CurrentMetrics::get(CurrentMetrics::KeeperReadThreadsActive) < active_before + 6)
-+        std::this_thread::sleep_for(1ms);
-+    std::this_thread::sleep_for(50ms);
-+
-+    pool.execute(24, settings, func);
-+    EXPECT_EQ(processed, 41);
-+
-+    pool.shutdown();
-+}
-+
-+#endif
+ using RabbitMQPublisherPoolPtr = std::shared_ptr<RabbitMQPublisherPool>;
 ```
 
 ---
 
-### Incident Patch 3: `a9198ba7` (2026-12-14)
-**Commit Message**: Merge pull request #140446 from groeneai/fix-02704-backup-bandwidth-clock-slew
+### Incident Patch 2: `753bb1a0` (2026-12-16)
+**Commit Message**: Merge pull request #142230 from groeneai/fix-quantile-tdigest-float64-ranks-139721
 
-Leave a margin for clock slew in the duration checks of `02704_max_backup_bandwidth` and `02703_max_local_write_bandwidth`
+Fix quantileTDigest returning nan or the maximum for tail levels past 2^24 total weight
 
-**File**: `tests/queries/0_stateless/02703_max_local_write_bandwidth.sh` (modified, +2/-1)
+**File**: `src/AggregateFunctions/QuantileTDigest.h` (modified, +18/-12)
 ```diff
-@@ -12,11 +12,12 @@ $CLICKHOUSE_CLIENT -m -q "
+@@ -101,7 +101,9 @@ class QuantileTDigest
+     size_t unmerged = 0;
  
- query_id=$(random_str 10)
- # writes 1e6*8 bytes with 1M bandwith it should take (8-1)/1=7 seconds
-+# The throttler counts them on CLOCK_MONOTONIC_RAW, query_duration_ms on CLOCK_MONOTONIC, which NTP slews (on macOS by up to ~4%).
- $CLICKHOUSE_CLIENT --query_id "$query_id" -q "insert into data select * from numbers(1e6) settings max_local_write_bandwidth='1M'"
- $CLICKHOUSE_CLIENT -m -q "
-     SYSTEM FLUSH LOGS query_log;
-     SELECT
--        query_duration_ms >= 7e3,
-+        query_duration_ms >= 6e3,
-         ProfileEvents['WriteBufferFromFileDescriptorWriteBytes'] > 8e6,
-         ProfileEvents['QueryLocalWriteThrottlerBytes'] > 8e6
-         /* LocalWriteThrottlerSleepMicroseconds is too unreliable in debug build, but query_duration_ms is enough */
+     /// Linear interpolation at the point x on the line (x1, y1)..(x2, y2)
+-    static Value interpolate(Value x, Value x1, Value y1, Value x2, Value y2)
++    /// `X` is `Float64` for ranks, which `Float32` cannot tell apart past 2^24.
++    template <typename X>
++    static Value interpolate(X x, X x1, Value y1, X x2, Value y2)
+     {
+         /// Symmetric interpolation for better results with infinities.
+         double k = static_cast<double>(x - x1) / static_cast<double>(x2 - x1);
+@@ -419,16 +421,20 @@ class QuantileTDigest
+ 
+         Float64 x = level * count;
+         Float64 prev_x = 0;
+-        Count sum = 0;
++        BetterFloat sum = 0;
+         Value prev_mean = centroids.front().mean;
+         Count prev_count = centroids.front().count;
+ 
+         for (const auto & c : centroids)
+         {
+-            Float64 current_x = static_cast<Float64>(sum) + static_cast<Float64>(c.count) * 0.5;
++            Float64 current_x = sum + static_cast<Float64>(c.count) * 0.5;
+ 
+             if (current_x >= x)
+             {
++                /// Level 1 is the last centroid: past 2^53 the rank of an earlier one can round up to `count`.
++                if (x >= count)
++                    return checkOverflow<ResultType>(centroids.back().mean);
++
+                 /// Special handling of singletons.
+                 Float64 left = prev_x + 0.5 * (prev_count == 1);
+                 Float64 right = current_x - 0.5 * (c.count == 1);
+@@ -437,11 +443,10 @@ class QuantileTDigest
+                     return checkOverflow<ResultType>(prev_mean);
+                 if (x >= right)
+                     return checkOverflow<ResultType>(c.mean);
+-                return checkOverflow<ResultType>(
+-                    interpolate(static_cast<Value>(x), static_cast<Value>(left), prev_mean, static_cast<Value>(right), c.mean));
++                return checkOverflow<ResultType>(interpolate(x, left, prev_mean, right, c.mean));
+             }
+ 
+-            sum += c.count;
++            sum += static_cast<BetterFloat>(c.count);
+             prev_mean = c.mean;
+             prev_count = c.count;
+             prev_x = current_x;
+@@ -481,14 +486,14 @@ class QuantileTDigest
+ 
+         Float64 x = levels[levels_permutation[0]] * count;
+         Float64 prev_x = 0;
+-        Count sum = 0;
++        BetterFloat sum = 0;
+         Value prev_mean = centroids.front().mean;
+         Count prev_count = centroids.front().count;
+ 
+         size_t result_num = 0;
+         for (const auto & c : centroids)
+         {
+-            Float64 current_x = static_cast<Float64>(sum) + static_cast<Float64>(c.count) * 0.5;
++            Float64 current_x = sum + static_cast<Float64>(c.count) * 0.5;
+ 
+             if (current_x >= x)
+             {
+@@ -498,13 +503,14 @@ class QuantileTDigest
+ 
+                 while (current_x >= x)
+                 {
+-                    if (x <= left)
++                    if (x >= count)
++                        result[levels_permutation[result_num]] = checkOverflow<ResultType>(centroids.back().mean);
++                    else if (x <= left)
+                         result[levels_permutation[result_num]] = checkOverflow<ResultType>(prev_mean);
+                     else if (x >= right)
+                         result[levels_permutation[result_num]] = checkOverflow<ResultType>(c.mean);
+                     else
+-                        result[levels_permutation[result_num]] = checkOverflow<ResultType>(interpolate(
+-                            static_cast<Value>(x), static_cast<Value>(left), prev_mean, static_cast<Value>(right), c.mean));
++                        result[levels_permutation[result_num]] = checkOverflow<ResultType>(interpolate(x, left, prev_mean, right, c.mean));
+ 
+                     ++result_num;
+                     if (result_num >= size)
+@@ -514,7 +520,7 @@ class QuantileTDigest
+                 }
+             }
+ 
+-            sum += c.count;
++            sum += static_cast<BetterFloat>(c.count);
+             prev_mean = c.mean;
+             prev_count = c.count;
+             prev_x = current_x;
 ```
 
-**File**: `tests/queries/0_stateless/02704_max_backup_bandwidth.reference` (modified, +1/-1)
+**File**: `tests/queries/0_stateless/06192_quantile_tdigest_large_total_weight.reference` (added, +6/-0)
 ```diff
-@@ -1 +1 @@
--1	1
-+1	1	1
+@@ -0,0 +1,6 @@
++1	[1]
++2020-01-01	['2020-01-01']
++2020-01-01 00:00:00	['2020-01-01 00:00:00']
++167	[167,184]
++150	[150]
++100	[100,0,100]	100
 ```
 
-**File**: `tests/queries/0_stateless/02704_max_backup_bandwidth.sh` (modified, +4/-2)
+**File**: `tests/queries/0_stateless/06192_quantile_tdigest_large_total_weight.sql` (added, +16/-0)
 ```diff
-@@ -11,15 +11,17 @@ $CLICKHOUSE_CLIENT -m -q "
- "
+@@ -0,0 +1,16 @@
++-- The quantile of a column holding one value is that value, also past 2^24 total weight (was nan; DECIMAL_OVERFLOW for Date/DateTime).
++SELECT quantileTDigestWeighted(0.9999999)(1, w), quantilesTDigestWeighted(0.9999999)(1, w) FROM values('w UInt64', 16777218, 2, 2);
++SELECT quantileTDigestWeighted(0.9999999)(toDate('2020-01-01'), w), quantilesTDigestWeighted(0.9999999)(toDate('2020-01-01'), w) FROM values('w UInt64', 16777218, 2, 2);
++SELECT quantileTDigestWeighted(0.9999999)(toDateTime('2020-01-01 00:00:00', 'UTC'), w), quantilesTDigestWeighted(0.9999999)(toDateTime('2020-01-01 00:00:00', 'UTC'), w) FROM values('w UInt64', 16777218, 2, 2);
++
++-- Tail ranks past 2^24: one value of weight 2^24, then 1..200 of weight 1. The tail quantiles are not the maximum.
++SELECT quantileTDigestWeighted(0.999998)(x, w), quantilesTDigestWeighted(0.999998, 0.999999)(x, w)
++FROM (SELECT arrayJoin(arrayConcat([(0, 16777216)], arrayMap(i -> (i, 1), range(1, 201)))) AS t, t.1 AS x, t.2 AS w);
++
++-- Interpolation between two distinct values past 2^24 total weight (was nan): the rank is halfway between 100 and 200.
++SELECT quantileTDigestWeighted(16777219.5 / 16777221)(x, w), quantilesTDigestWeighted(16777219.5 / 16777221)(x, w)
++FROM values('x UInt64, w UInt64', (0, 16777218), (100, 2), (200, 1));
++
++-- Level 1 past 2^53 total weight: the rank of the centroid at 2 rounds up to the total, the result is still the maximum.
++SELECT quantileTDigestWeighted(1)(x, w), quantilesTDigestWeighted(1, 0, 1)(x, w), max(x)
++FROM values('x UInt64, w UInt64', (0, 9007199254740992), (1, 4), (2, 1), (100, 1));
+```
+
+---
+
+### Incident Patch 3: `4d4a3cdb` (2026-12-16)
+**Commit Message**: Merge pull request #141453 from udiz/http-cancel-check-throttle
+
+Throttle the HTTP client-close check to once per `interactive_delay`
+
+**File**: `src/Server/HTTPHandler.cpp` (modified, +24/-1)
+```diff
+@@ -46,6 +46,7 @@
+ #include <Common/logger_useful.h>
+ #include <Common/maskSensitiveQueryParameters.h>
+ #include <Common/SettingsChanges.h>
++#include <Common/Stopwatch.h>
+ #include <Common/StringUtils.h>
+ #include <Common/scope_guard_safe.h>
+ #include <Common/setThreadName.h>
+@@ -71,6 +72,7 @@
+ #include <Poco/Util/LayeredConfiguration.h>
  
- # reading 1e6*8 bytes with 1M bandwith it should take (8-1)/1=7 seconds
-+# The throttler counts them on CLOCK_MONOTONIC_RAW, query_duration_ms on CLOCK_MONOTONIC, which NTP slews (on macOS by up to ~4%).
- $CLICKHOUSE_CLIENT -q "insert into data select * from numbers(1e6)"
- 
- query_id=$(random_str 10)
- $CLICKHOUSE_CLIENT --query_id "$query_id" -q "backup table data to Disk('backups', '$CLICKHOUSE_DATABASE/data/backup1') SETTINGS max_backup_bandwidth=1e6" > /dev/null
- $CLICKHOUSE_CLIENT -m -q "
-     SYSTEM FLUSH LOGS query_log;
-     SELECT
--        query_duration_ms >= 7e3,
--        ProfileEvents['ReadBufferFromFileDescriptorReadBytes'] > 8e6
-+        query_duration_ms >= 6e3,
-+        ProfileEvents['ReadBufferFromFileDescriptorReadBytes'] > 8e6,
-+        ProfileEvents['QueryBackupThrottlerBytes'] > 8e6
-     FROM system.query_log
-     WHERE event_date >= yesterday() AND event_time >= now() - 600 AND current_database = '$CLICKHOUSE_DATABASE' AND query_id = '$query_id' AND type != 'QueryStart'
- "
+ #include <algorithm>
++#include <atomic>
+ #include <boost/algorithm/string/predicate.hpp>
+ #include <boost/algorithm/string/trim.hpp>
+ #include <format>
+@@ -93,6 +95,7 @@ namespace Setting
+     extern const SettingsUInt64 http_max_request_param_data_size;
+     extern const SettingsBool http_native_compression_disable_checksumming_on_decompress;
+     extern const SettingsUInt64 http_response_buffer_size;
++    extern const SettingsUInt64 interactive_delay;
+     extern const SettingsBool http_wait_end_of_query;
+     extern const SettingsBool http_write_exception_in_output_format;
+     extern const SettingsInt64 http_zlib_compression_level;
+@@ -1279,8 +1282,28 @@ void HTTPHandler::processQuery(
+         /// should be true for read-only queries.
+         auto client_connected = [&request] { return request.checkPeerConnected(); };
+         context->setClientConnectedCallback(client_connected);
+-        append_callback([&context, client_connected](const Progress &)
++        /// Called for every block read: check the socket (a syscall) at most once per `interactive_delay`, like `TCPHandler`.
++        /// Read the setting at call time, so that the `SETTINGS` clause of the query (applied later in `executeQuery`) takes effect.
++        /// The first call always checks, so that a client that is already gone is noticed even if the query reads
++        /// all its data within the first interval and then spends a long time in processing without further callbacks.
++        struct PeerCheckThrottle
+         {
++            AtomicStopwatch last_check;
++            std::atomic<bool> checked_once{false};
++        };
++        auto peer_check_throttle = std::make_shared<PeerCheckThrottle>();
++        append_callback([&context, client_connected, peer_check_throttle](const Progress &)
++        {
++            if (peer_check_throttle->checked_once.exchange(true, std::memory_order_relaxed))
++            {
++                const double peer_check_interval_seconds = static_cast<double>(context->getSettingsRef()[Setting::interactive_delay]) / 1'000'000;
++                if (!peer_check_throttle->last_check.compareAndRestart(peer_check_interval_seconds))
++                    return;
++            }
++            else
++            {
++                peer_check_throttle->last_check.restart();
++            }
+             if (!client_connected())
+                 context->killCurrentQuery();
+         });
+```
+
+**File**: `tests/queries/0_stateless/06191_http_cancel_readonly_on_client_close_interval.reference` (added, +3/-0)
+```diff
+@@ -0,0 +1,3 @@
++1
++settings clause: cancelled
++first check: cancelled
+```
+
+**File**: `tests/queries/0_stateless/06191_http_cancel_readonly_on_client_close_interval.sh` (added, +50/-0)
+```diff
+@@ -0,0 +1,50 @@
++#!/usr/bin/env bash
++
++# With `cancel_http_readonly_queries_on_client_close = 1`, `HTTPHandler` checks the client connection
++# at most once per `interactive_delay`. Check that:
++# - the `interactive_delay` from the `SETTINGS` clause of the query is used, not only the one from the URL;
++# - a client that disconnects before the first read is noticed on the first check,
++#   even if the query has no further reads after it.
++
++CUR_DIR=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
++# shellcheck source=../shell_config.sh
++. "$CUR_DIR"/../shell_config.sh
++
++# Waits until the query is finished and prints its duration.
++function query_duration_ms()
++{
++    local query_id=$1
++    for _ in {1..600}
++    do
++        ${CLICKHOUSE_CURL} -sS "${CLICKHOUSE_URL}" --data-binary "SYSTEM FLUSH LOGS query_log"
++        local duration
++        duration=$(${CLICKHOUSE_CURL} -sS "${CLICKHOUSE_URL}" --data-binary "
++            SELECT query_duration_ms FROM system.query_log
++            WHERE event_date >= yesterday() AND current_database = currentDatabase() AND query_id = '${query_id}' AND type != 'QueryStart'")
++        [[ -n $duration ]] && echo "$duration" && return
++        sleep 0.2
++    done
++}
++
++# The URL sets a one minute interval, the query sets 1 ms. The client disconnects after one second.
++query_id_settings="${CLICKHOUSE_DATABASE}_settings_clause"
++${CLICKHOUSE_CURL} --max-time 1 -sS -G "${CLICKHOUSE_URL}&query_id=${query_id_settings}&log_queries=1&log_queries_min_query_duration_ms=0&readonly=2&cancel_http_readonly_queries_on_client_close=1&interactive_delay=60000000" \
++    --data-urlencode "query=SELECT count() FROM system.numbers SETTINGS interactive_delay = 1000, max_rows_to_read = 0, max_execution_time = 0" 2>&1 | grep -cF 'curl: (28)'
++duration=$(query_duration_ms "${query_id_settings}")
++[[ -n $duration && $duration -lt 30000 ]] && echo "settings clause: cancelled" || echo "settings clause: cancelled after ${duration} ms"
++
++# The client closes the connection right after sending the request. The query reads its only row
++# at the start and then sleeps for three seconds without further reads, so the first check must notice it.
++query_id_first="${CLICKHOUSE_DATABASE}_first_check"
++python3 - "${CLICKHOUSE_URL}&query_id=${query_id_first}&log_queries=1&log_queries_min_query_duration_ms=0&readonly=2&cancel_http_readonly_queries_on_client_close=1&interactive_delay=100000" <<'EOF'
++import socket
++import sys
++import urllib.parse
++
++url = urllib.parse.urlsplit(sys.argv[1])
++params = url.query + '&' + urllib.parse.urlencode({'query': 'SELECT sum(sleep(3)) FROM numbers(1) SETTINGS max_threads = 1'})
++with socket.create_connection((url.hostname, url.port)) as sock:
++    sock.sendall(f'GET {url.path or "/"}?{params} HTTP/1.1\r\nHost: {url.hostname}\r\nConnection: close\r\n\r\n'.encode())
++EOF
++duration=$(query_duration_ms "${query_id_first}")
++[[ -n $duration && $duration -lt 2500 ]] && echo "first check: cancelled" || echo "first check: cancelled after ${duration} ms"
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #141193** (2026-12-14): Backport #139739 to 26.11: Reserve the UUID of a temporary table before building its storage (@robot-ch-test-poll4)
-- **PR #141192** (2026-12-14): Backport #139739 to 26.10: Reserve the UUID of a temporary table before building its storage (@robot-ch-test-poll4)
-- **PR #141190** (2026-12-14): Backport #139739 to 26.8: Reserve the UUID of a temporary table before building its storage (@robot-ch-test-poll4)
-- **PR #141166** (2026-12-14): Backport #127255 to 26.9: Fix(Aggregate): Reject oversized groupArrayInsertAt states (@robot-clickhouse)
-- **PR #141165** (2026-12-14): Backport #127255 to 26.8: Fix(Aggregate): Reject oversized groupArrayInsertAt states (@robot-clickhouse)
-- **PR #141155** (2026-12-14): Backport #140866 to 26.11: Refuse a user name with a colon in HTTP Basic external authentication (@robot-clickhouse-ci-2)
+- **PR #142705** (2026-12-16): Backport #142093 to 26.3: Fix use-after-free, `BAD_GET` and lost rows in `PruneArrayJoinColumnsPass` (@robot-clickhouse-ci-2)
+- **PR #142696** (2026-12-16): Docs: regenerate reference documentation from source (@clickhouse-gh[bot])
+- **PR #142695** (2026-12-16): Backport #141433 to 26.9: Fix Azure native copy retried after timeout (@robot-ch-test-poll4)
+- **PR #142694** (2026-12-16): Backport #141433 to 26.8: Fix Azure native copy retried after timeout (@robot-ch-test-poll4)
+- **PR #142676** (2026-12-16): Backport #141433 to 26.10: Fix Azure native copy retried after timeout (@robot-ch-test-poll3)
+- **PR #142672** (2026-12-16): Backport #140693 to 26.11: Check the Read ACL in Keeper exists requests (@robot-clickhouse-ci-2)
 
 ---
 
@@ -1851,69 +2037,80 @@ Leave a margin for clock slew in the duration checks of `02704_max_backup_bandwi
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in 04633_async_insert_select_accounting.sh
+## X. Empirical Invariant Guard in RabbitMQPublisherPool.cpp
 
 **RULE**:
-When implementing operations in `tests/queries/0_stateless/04633_async_insert_select_accounting.sh`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ClickHouse/ClickHouse. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/Storages/RabbitMQ/RabbitMQPublisherPool.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ClickHouse/ClickHouse. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c324fc05`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `6e02d07e`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `tests/queries/0_stateless/04633_async_insert_select_accounting.sh`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/Storages/RabbitMQ/RabbitMQPublisherPool.cpp`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-# A slow start can let the limit cut the query short before its block is queued, leaving no wait to
-# check. Retry such a run; any other unqueued run is asserted below.
-BREAK_PREFIX="test_04633_break_$RANDOM"
-for attempt in 1 2 3 4 5; do
-    BREAK_ID="${BREAK_PREFIX}_${attempt}"
-    ${CLICKHOUSE_CLIENT} --query_id="$BREAK_ID" -q "
-        INSERT INTO test_04633_break SELECT number FROM numbers(3)
-        SETTINGS async_insert = 1, wait_for_async_insert = 1,
-                 async_insert_use_adaptive_busy_timeout = 0,
-                 async_insert_busy_timeout_min_ms = 2000, async_insert_busy_timeout_max_ms = 2000,
-                 max_execution_time = 1, timeout_overflow_mode = 'break',
-                 $PINNED_SETTINGS_SQL
-    "
-    wait_for_log_rows query_log 1 "
-        SELECT count()
-        FROM system.query_log
-        WHERE event_date >= yesterday() AND event_time >= now() - 600
-          AND current_database = currentDatabase() AND type = 'QueryFinish'
-          AND query_id = '$BREAK_ID'
-    "
-    BREAK_STARTED_LATE=$(${CLICKHOUSE_CLIENT} -q "
-        SELECT ProfileEvents['AsyncInsertQuery'] = 0 AND ProfileEvents['OverflowBreak'] > 0
-        FROM system.query_log
-        W
+#include <base/scope_guard.h>
+            idle_publishers.push_back({std::move(publisher), std::chrono::steady_clock::now(), {}});
+
+            /// `acquire` may be waiting for a publisher that is being checked, and can take this one instead.
+            pool_changed.notify_one();
+    /// The publishers released after this moment have just been used, so they are not checked.
+    const auto cleanup_start = std::chrono::steady_clock::now();
+    /// Closing a connection may take a while, so it is done at the end.
+    std::vector<IdlePublisher> publishers_to_disconnect;
+
+    while (true)
+        /// Only one publisher at a time is taken out of the pool: an `INSERT` can use the other ones meanwhile,
+        /// and waits for this one only if there are no other ones.
+        std::optional<IdlePublisher> idle;
+            std::lock_guard lock(mutex);
+            auto it = std::find_if(idle_publishers.begin(), idle_publishers.end(), [&](const IdlePublisher & candidate)
+            {
+                return candidate.released_at < cleanup_start && candidate.checked_at < cleanup_start;
+            });
+            if (it == idle_publishers.end())
+                break;
+
+            idle.emplac
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-BREAK_ID="test_04633_break_$RANDOM"
-${CLICKHOUSE_CLIENT} --query_id="$BREAK_ID" -q "
-    INSERT INTO test_04633_break SELECT number FROM numbers(3)
-    SETTINGS async_insert = 1, wait_for_async_insert = 1,
-             async_insert_use_adaptive_busy_timeout = 0,
-             async_insert_busy_timeout_min_ms = 2000, async_insert_busy_timeout_max_ms = 2000,
-             max_execution_time = 1, timeout_overflow_mode = 'break',
-             $PINNED_SETTINGS_SQL
-"
-wait_for_log_rows query_log 1 "
-    SELECT count()
-    FROM system.query_log
-    WHERE event_date >= yesterday() AND event_time >= now() - 600
-      AND current_database = currentDatabase() AND type = 'QueryFinish'
-      AND query_id = '$BREAK_ID'
-"
+#include <iterator>
+            idle_publishers.push_back({std::move(publisher), std::chrono::steady_clock::now()});
+    std::vector<IdlePublisher> publishers_to_check;
+    {
+        std::lock_guard lock(mutex);
+        publishers_to_check.swap(idle_publishers);
+    }
+    std::vector<IdlePublisher> usable_publishers;
+    for (auto & idle : publishers_to_check)
+        if (!idle.publisher->isReusable())
+            idle.publisher->disconnect();
+            ++num_discarded;
+        else
+            usable_publishers.push_back(std::move(idle));
+    }
+    if (num_discarded)
+        LOG_DEBUG(log, "Discarded {} idle producer connections, which are no longer usable", num_discarded);
+    std::vector<IdlePublisher> excess_publishers;
+    {
+        if (is_shutdown)
+            excess_publishers.swap(usable_publishers);
+        }
+        else
+        {
+            /// Publishers released in the meantime are more recent, so the checked ones go to the front.
+            idle_publishers.insert(
+                idle_publishers.begin(), std::make_move_iterator(usable_publishers.begin()), std::make_move_iterator(usable_publishers.end()));
+            /// The released ones may have filled the pool 
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c324fc05` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `6e02d07e` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

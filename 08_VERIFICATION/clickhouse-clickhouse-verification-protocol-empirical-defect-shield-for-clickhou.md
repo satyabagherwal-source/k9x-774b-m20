@@ -4,22 +4,22 @@
 {
   "source_repository": "ClickHouse/ClickHouse",
   "source_url": "https://github.com/ClickHouse/ClickHouse",
-  "source_version": "88ac4462",
+  "source_version": "d6555ae3",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-15T10:36:04.833Z",
+  "timestamp": "2026-12-16T18:14:19.742Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-clickhouse-clickhouse",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [ClickHouse/ClickHouse](https://github.com/ClickHouse/ClickHouse) (Revision: `88ac4462`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-15T10:36:04.833Z`  
+> **Provenance**: Harvested from [ClickHouse/ClickHouse](https://github.com/ClickHouse/ClickHouse) (Revision: `d6555ae3`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-16T18:14:19.742Z`  
 > **Learning ID**: `learn-github-clickhouse-clickhouse`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `ClickHouse/ClickHouse` (Commit: `88ac4462`)
+- **Target Repository**: `ClickHouse/ClickHouse` (Commit: `d6555ae3`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/clickhouse-clickhouse-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/ClickHouse/ClickHouse](https://github.com/ClickHouse/ClickHouse))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-15T10:36:02.317Z  
+> **Harvest Timestamp**: 2026-12-16T18:14:17.748Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: ClickHouse® is a real-time analytics database management system
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 51530 stars
+- **Stars / Engagement**: 51559 stars
 
 ---
 
@@ -1560,11 +1560,11 @@ namespace Util
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #140965** (2026-12-14): **Legacy `distributed_ddl_entry_format_version` 1/2 `CREATE ... ON CLUSTER ... AS other_table` skips source access checks**
-  *Symptoms*: ### Describe the situation  `CREATE TABLE ... ON CLUSTER ... AS other_table` still bypasses the source-definition checks when `distributed_ddl_entry_format_version` is `1` or `2`.  Confirmed on the base of https://github.com/ClickHouse/ClickHouse/pull/113073 while reviewing that PR.  With the default DDL entry format, a user without access to the source is denied on the initiator, matching the local path. With `SET distributed_ddl_entry_format_version = 2`, the same `ON CLUSTER` statement is accepted and stores the inherited engine definition.  ### Reproducer  ```sql -- Setup: `prot.rsrc` is a table whose stored definition reads a protected object, -- e.g. `ENGINE = Remote(..., prot, secret)`. The user has `CREATE TABLE` on `udb.*` -- and `CLUSTER`, but no privileges on `prot.rsrc`.  SET distributed_ddl_entry_format_version = 2;  CREATE TABLE udb.d ON CLUSTER c AS prot.rsrc; -- Actual: accepted, and the inherited definition is stored.  CREATE TABLE udb.local_d AS prot.rsrc; -- Actual local result: `ACCESS_DENIED`, requiring `SHOW COLUMNS ON prot.rsrc`. ```  ### Root cause  On this legacy serialization funnel, `executeQueryOnCluster` can still be reached before `setEngine` has resolved the inherited storage. The initiator therefore skips both the source `SHOW COLUMNS` check for `AS other_table` and any engine-specific preflight derived from the resolved engine. The queued query is then materialized on the worker under its default no-user context.  I could not determine which c
+- **Issue #142392** (2026-12-16): **`nonNegativeDerivative` loses sub-microsecond precision on `DateTime64(9)` by casting `Int64` ticks to `Float64` before subtracting**
+  *Symptoms*: ### Describe the bug  The `nonNegativeDerivative` window function converts `DateTime64(9)` timestamps (64-bit integer nanoseconds since epoch, `~1.7e18`, which exceeds `Float64`'s 53-bit significand) directly to `Float64` before computing `curr_t - prev_t`. As a result, sub-microsecond timestamp deltas are rounded to zero or quantized to multiples of 256 ns, producing wrong derivatives (`0` or `390625000` instead of `1000000000`).  ### How to reproduce  Tested with default settings on `v26.11.1.551` and `v26.12.1.2009-testing` (`70745e84f82916c54e1229f60a91988137c0a6b9`):  ```sql SELECT ts, v, nonNegativeDerivative(v, ts) OVER (ORDER BY ts) AS deriv FROM VALUES(     'ts DateTime64(9), v Float64',     ('2024-01-01 00:00:00.000000000', 100),     ('2024-01-01 00:00:00.000000100', 200),     ('2024-01-01 00:00:00.000000200', 300) ); ```  ### Actual behavior  ```text 2024-01-01 00:00:00.000000000	100	0 2024-01-01 00:00:00.000000100	200	0 2024-01-01 00:00:00.000000200	300	390625000 ```  ### Expected behavior  With `dv = 100` over `dt = 100 ns = 1e-7 s`, the derivative is `100 / 1e-7 = 1000000000` for both steps:  ```text 2024-01-01 00:00:00.000000000	100	0 2024-01-01 00:00:00.000000100	200	1000000000 2024-01-01 00:00:00.000000200	300	1000000000 ```  ### Root cause  In `src/Processors/Transforms/WindowFunctions/WindowFunctionNonNegativeDerivative.cpp` (lines 27–31 and 109–116), timestamps are read with `getFloat64` (losing the bottom ~11 bits of `DateTime64(9)` epoch nanoseconds) bef
 
-- **Issue #140675** (2026-12-15): **Silent wrong results: `tryPushDownLimit` pushes `LIMIT ... OFFSET` below stateful `ExpressionStep`**
-  *Symptoms*: ### Describe what's wrong  Under default settings, `tryPushDownLimit` (`src/Processors/QueryPlan/Optimizations/limitPushDown.cpp:156-165`) pushes a `LimitStep` with `offset > 0` below an `ExpressionStep` containing stateful functions (such as `rowNumberInAllBlocks`, `rowNumberInBlock`, `runningAccumulate`, `runningDifference`).  `ExpressionStep` (`src/Processors/QueryPlan/ExpressionStep.cpp:40`) sets `.preserves_number_of_rows = !actions.hasArrayJoin()` without considering `actions.hasStatefulFunctions()`, and `tryPushDownLimit` checks only `transform_traits.preserves_number_of_rows`. Moving `LimitStep(limit, offset)` below the stateful `ExpressionStep` discards the first `offset` rows before the stateful function sees them, silently corrupting the returned values.  Caused by: https://github.com/ClickHouse/ClickHouse/pull/19725  ### Does it reproduce on the most recent release?  Yes. Reproduced on both `master` (`70745e84f82`, `v26.12.1.2009-testing`) and `v26.11.1.551` (`e0ae5a4bbee`).  ### How to reproduce  ```sql -- Expected (query_plan_enable_optimizations = 0): rn = 10, 11, 12, 13, 14 SELECT x, rn FROM (SELECT number AS x, rowNumberInAllBlocks() AS rn FROM numbers(20)) LIMIT 5 OFFSET 10 SETTINGS query_plan_enable_optimizations = 0;  -- Actual (default settings): rn = 0, 1, 2, 3, 4 SELECT x, rn FROM (SELECT number AS x, rowNumberInAllBlocks() AS rn FROM numbers(20)) LIMIT 5 OFFSET 10; ```  ### Expected behavior  Returns `(10, 10), (11, 11), (12, 12), (13, 13), (14, 14)`, 
+- **Issue #142081** (2026-12-15): **Silent wrong results: Text index `Exact` direct read on `Nullable(String)` turns `NULL` into `0`, making `NOT hasAnyTokens(...)` return `NULL` rows**
+  *Symptoms*: ### Describe what's wrong  Under default settings (`query_plan_direct_read_from_text_index = 1`), `Exact` direct read from a `text` index on a `Nullable(String)` (or `LowCardinality(Nullable(String))`) column silently converts `NULL` predicate results into non-null `0`. As a result, `WHERE NOT hasAnyTokens(s, 'hello')` evaluates `NOT 0 = 1` instead of `NOT NULL = NULL` and silently returns `NULL` rows.  Root cause: - `MergeTreeIndexConditionText::getDirectReadMode` (`src/Storages/MergeTree/MergeTreeIndexConditionText.cpp:467-490`) returns `TextIndexDirectReadMode::Exact` for `hasToken`, `hasAnyTokens`, `hasAllTokens`, `hasPhrase`, and `equals` (with `tokenizer = array`) without checking whether the indexed column is nullable. - In `optimizeDirectReadFromTextIndex` (`src/Processors/QueryPlan/Optimizations/optimizeDirectReadFromTextIndex.cpp:1023-1058`), `Hint` mode preserves `NULL`s via `nullIf(hint, 0)`, but `Exact` mode replaces the function with the `UInt8` virtual column and casts it to `Nullable(UInt8)`, turning `0` into non-null `0` rather than `NULL`.  Caused by: https://github.com/ClickHouse/ClickHouse/pull/88550  ### Does it reproduce on the most recent release?  Yes. Reproduced on both `master` (`70745e84f82`, `v26.12.1.2009-testing`) and `v26.11.1.551` (`e0ae5a4bbee`).  ### How to reproduce  ```sql CREATE TABLE t_txt (     id UInt64,     s Nullable(String),     INDEX idx s TYPE text(tokenizer = splitByNonAlpha) ) ENGINE = MergeTree ORDER BY id;  INSERT INTO t_txt VA
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1581,625 +1581,440 @@ namespace Util
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `b0fd6fcf` (2026-12-14)
-**Commit Message**: Merge pull request #141433 from ClickHouse/azure-server-side-copy-adaptive-timeout
+### Incident Patch 1: `6e02d07e` (2026-12-16)
+**Commit Message**: Merge pull request #142265 from ClickHouse/fix-rabbitmq-publisher-pool-cleanup-race
 
-Fix Azure native copy retried after timeout
+Do not open an extra RabbitMQ producer connection during the idle cleanup
 
-**File**: `src/IO/AzureBlobStorage/PocoHTTPClient.cpp` (modified, +10/-5)
+**File**: `src/Storages/RabbitMQ/RabbitMQPublisherPool.cpp` (modified, +65/-35)
 ```diff
-@@ -303,12 +303,16 @@ PocoAzureHTTPClient::PocoAzureHTTPClient(const PocoAzureHTTPClientConfiguration
- {}
+@@ -1,9 +1,9 @@
+ #include <Storages/RabbitMQ/RabbitMQPublisherPool.h>
+ 
+ #include <Common/logger_useful.h>
++#include <base/scope_guard.h>
+ 
+ #include <algorithm>
+-#include <iterator>
  
  
--ConnectionTimeouts PocoAzureHTTPClient::getTimeouts(const std::string & method, bool first_attempt, bool first_byte) const
-+ConnectionTimeouts PocoAzureHTTPClient::getTimeouts(const std::string & method, bool first_attempt, bool first_byte, bool server_side_copy) const
- {
-     if (!use_adaptive_timeouts)
-         return timeouts;
- 
--    return timeouts.getAdaptiveTimeouts(method, first_attempt, first_byte);
-+    auto result = timeouts.getAdaptiveTimeouts(method, first_attempt, first_byte);
-+    /// Azure answers a synchronous server-side copy only after copying the data.
-+    if (server_side_copy && !first_byte)
-+        result.withReceiveTimeout(timeouts.receive_timeout);
-+    return result;
- }
- 
- PocoAzureHTTPClient::AzureLatencyType PocoAzureHTTPClient::getByteLatencyType(size_t sdk_attempt, size_t ch_attempt) const
-@@ -368,6 +372,7 @@ std::unique_ptr<Azure::Core::Http::RawResponse> PocoAzureHTTPClient::makeRequest
-     const auto & headers = request.GetHeaders();
-     const auto & method = request.GetMethod().ToString();
-     const auto url = request.GetUrl();
-+    const bool server_side_copy = headers.contains("x-ms-copy-source");
- 
-     /// Enforce remote_url_allow_hosts on the host actually used: only redirects
-     /// were re-checked before, but the request host can differ from the endpoint
-@@ -465,7 +470,7 @@ std::unique_ptr<Azure::Core::Http::RawResponse> PocoAzureHTTPClient::makeRequest
-         uri.setPort(url.GetPort());
-         uri.setPath("/");
- 
--        auto adaptive_timeouts = getTimeouts(method, first_attempt, true);
-+        auto adaptive_timeouts = getTimeouts(method, first_attempt, /*first_byte*/ true, server_side_copy);
- 
-         auto group = for_disk_azure ? HTTPConnectionGroupType::DISK : HTTPConnectionGroupType::STORAGE;
-         auto session = makeHTTPSession(
-@@ -491,7 +496,7 @@ std::unique_ptr<Azure::Core::Http::RawResponse> PocoAzureHTTPClient::makeRequest
- 
-         if (auto * body_stream = request.GetBodyStream(); body_stream != nullptr && body_stream->Length() > 0)
+ namespace DB
+@@ -53,7 +53,10 @@ void RabbitMQPublisherPool::release(RabbitMQPublisherPtr publisher)
+         std::lock_guard lock(mutex);
+         if (!is_shutdown && idle_publishers.size() < max_idle_publishers)
          {
--            setTimeouts(*session, getTimeouts(method, first_attempt, /*first_byte*/ false));
-+            setTimeouts(*session, getTimeouts(method, first_attempt, /*first_byte*/ false, server_side_copy));
-             body_stream->Rewind();
- 
-             /// The SDK writes into the memory of the request buffer, which is sent to the socket
-@@ -514,7 +519,7 @@ std::unique_ptr<Azure::Core::Http::RawResponse> PocoAzureHTTPClient::makeRequest
-         request_body->finalize();
- 
-         // Set timeouts for receiving response
--        setTimeouts(*session, getTimeouts(method, first_attempt, /*first_byte=*/false));
-+        setTimeouts(*session, getTimeouts(method, first_attempt, /*first_byte*/ false, server_side_copy));
- 
-         // Get response
-         Poco::Net::HTTPResponse poco_response;
-```
-
-**File**: `src/IO/AzureBlobStorage/PocoHTTPClient.h` (modified, +1/-1)
-```diff
-@@ -110,7 +110,7 @@ class PocoAzureHTTPClient : public Azure::Core::Http::HttpTransport
-         const Azure::Core::Context & context,
-         size_t redirects_left);
- 
--    [[nodiscard]] ConnectionTimeouts getTimeouts(const std::string & method, bool first_attempt, bool first_byte) const;
-+    [[nodiscard]] ConnectionTimeouts getTimeouts(const std::string & method, bool first_attempt, bool first_byte, bool server_side_copy) const;
- 
-     [[nodiscard]] AzureLatencyType getByteLatencyType(size_t sdk_attempt, size_t ch_attempt) const;
-     void addMetric(const std::string & method, AzureMetricType type, ProfileEvents::Count amount = 1) const;
-```
-
-**File**: `src/IO/tests/gtest_azure_server_side_copy_timeout.cpp` (added, +171/-0)
-```diff
-@@ -0,0 +1,171 @@
-+#include "config.h"
+-            idle_publishers.push_back({std::move(publisher), std::chrono::steady_clock::now()});
++            idle_publishers.push_back({std::move(publisher), std::chrono::steady_clock::now(), {}});
 +
-+#if USE_AZURE_BLOB_STORAGE
-+
-+#include <atomic>
-+#include <chrono>
-+#include <memory>
-+#include <thread>
-+
-+#include <Disks/DiskObjectStorage/ObjectStorages/AzureBlobStorage/AzureBlobStorageCommon.h>
-+#include <IO/AzureBlobStorage/PocoHTTPClient.h>
-+#include <IO/AzureBlobStorage/copyAzureBlobStorageFile.h>
-+#include <IO/ReadSettings.h>
-+#include <Server/tests/TestHTTPServer.h>
-+#include <Common/RemoteHostFilter.h>
-+#include <Common/Stopwatch.h>
-+
-+#include <Poco/Net/HTTPRequestHandler.h>
-+#include <Poco/Net/HTTPRequestHandlerFactory.h>
-+#include <Poco/Net/HTTPServerParams.h>
-+#include <Poco/Net/HTTPServerRequest.h>
-+#include <Poco/Net/HTTPServerResponse.h>
-+#include <Poco/Net/ServerSocket.h>
-+
-+#include <azure/storage/blobs/blob_container_client.hpp>
-+
-+#include <gtest/gtest.h>
-+
-+namespace
-+{
-+
-+constexpr size_t blob_size = 100;
-+
-+/// Longer than the 3 s first-attempt receive timeout of a `PUT`, far below the configured request timeout.
-+constexpr auto server_side_copy_delay = std::chrono::milliseconds(3500);
-+
-+/// An endpoint that, like Azure, answers a synchronous `Copy Blob From URL` only after `copy_delay`.
-+class ServerSideCopyStubServer
-+{
-+public:
-+    explicit ServerSideCopyStubServer(std::chrono::milliseconds copy_delay_)
-+        : server_socket(std::make_unique<Poco::Net::ServerSocket>(0))
-+        , factory(new Factory(*this))
-+        , server(std::make_unique<DB::TestHTTPServer>(factory, *server_socket, makeServerParams()))
-+        , copy_delay(copy_delay_)
-+    {
-+        server->start();
-+    }
-+
-+    ~ServerSideCopyStubServer() { server->stop(); }
-+
-+    String getUrl() const { return "http://" + server_socket->address().toString(); }
-+
-+    std::atomic<size_t> copy_requests = 0;
-+    std::atomic<size_t> other_requests = 0;
-+
-+private:
-+    /// Keep-alive is disabled so stopping the server does not wait for an idle connection.
-+    static Poco::AutoPtr<Poco::Net::HTTPServerParams> makeServerParams()
-+    {
-+        Poco::AutoPtr<Poco::Net::HTTPServerParams> params(new Poco::Net::HTTPServerParams());
-+        params->setKeepAlive(false);
-+        return params;
-+    }
-+
-+    class Handler : public Poco::Net::HTTPRequestHandler
-+    {
-+    public:
-+        explicit Handler(ServerSideCopyStubServer & stub_) : stub(stub_), copy_delay(stub_.copy_delay) {}
-+
-+        void handleRequest(Poco::Net::HTTPServerRequest & request, Poco::Net::HTTPServerResponse & response) override
-+        {
-+            const bool is_copy = request.getMethod() == Poco::Net::HTTPRequest::HTTP_PUT && request.has("x-ms-copy-source");
-+            if (!is_copy)
-+            {
-+                ++stub.other_requests;
-+                response.setStatus(Poco::Net::HTTPResponse::HTTP_NOT_FOUND);
-+                response.setContentLength(0);
-+                response.send();
-+                return;
-+            }
-+
-+            ++stub.copy_requests;
-+
-+            /// The stub is not touched after the delay: the client may have given up on this request already.
-+            std::this_thread::sleep_for(copy_delay);
-+
-+            response.setStatus(Poco::Net::HTTPResponse::HTTP_ACCEPTED);
-+            response.setContentLength(0);
-+            response.set("ETag", "\"0x8DA000000000001\"");
-+            response.set("Last-Modified", "Wed, 21 Oct 2015 07:28:00 GMT");
-+            response.set("x-ms-copy-id", "copy-id");
-+            response.set("x-ms-copy-status", "success");
-+            response.send();
-+        }
-+
-+    private:
-+        ServerSideCopyStubServer & stub;
-+        const std::chrono::milliseconds copy_delay;
-+    };
-+
-+    class Factory : public Poco::Net::HTTPRequestHandlerFactory
-+    {
-+    public:
-+        explicit Factory(ServerSideCopyStubServer & stub_) : stub(stub_) {}
-+
-+        Poco::Net::HTTPRequestHandler * createRequestHandler(const Poco::Net::HTTPServerRequest &) override
-+        {
-+            return new Handler(stub);
-+        }
-+
-+    private:
-+        ServerSideCopyStubServer & stub;
-+    };
-+
-+    std::unique_ptr<Poco::Net::ServerSocket> server_socket;
-+    Poco::SharedPtr<Factory> factory;
-+    std::unique_ptr<DB::TestHTTPServer> server;
-+    const std::chrono::milliseconds copy_delay;
-+};
-+
-+}
-+
-+TEST(AzureNativeCopy, SynchronousCopyIsNotRetriedAfterTheAdaptiveTimeout)
-+{
-+    ServerSideCopyStubServer server(server_side_copy_delay);
-+
-+    DB::RemoteHostFilter remote_host_filter;
-+    DB::PocoAzureHTTPClientConfiguration configuration{
-+        .remote_host_filter = remote_host_filter,
-+        .max_redirects = 0,
-+        .for_disk_azure = false,
-+        .request_throttler = {},
-+        .extra_headers = {},
-+        .request_timeout_ms = 30 * 1000,
-+        .use_adaptive_timeouts = true,
-+    };
-+
-+    Azure::Storage::Blobs::BlobClientOptions client_options;
-+    /// A cut attempt is resent, so it shows up as a second copy request.
-+    client_options.Retry.MaxRetries = 1;
-+    client_options.Transport.Transport = std::make_shared<DB::PocoA
-```
-
----
-
-### Incident Patch 2: `347f704a` (2026-12-14)
-**Commit Message**: Merge pull request #130227 from groeneai/fix-merge-nested-member-converted-from-non-array
-
-Fix data loss in merges of parts that store a `Nested` member as a non-array type
-
-**File**: `src/Storages/MergeTree/MergeTask.cpp` (modified, +87/-0)
-```diff
-@@ -42,6 +42,7 @@
- #include <Processors/QueryPlan/UnionStep.h>
- #include <Processors/Transforms/FilterTransform.h>
- #include <Processors/Transforms/MaterializingTransform.h>
-+#include <Processors/Transforms/NestedElementsValidationTransform.h>
- #include <Processors/Transforms/TTLTransform.h>
- #include <Processors/Transforms/ExpressionTransform.h>
- #include <QueryPipeline/QueryPipelineBuilder.h>
-@@ -261,6 +262,43 @@ class BuildStatisticsStep : public ITransformingStep
-     std::shared_ptr<BuildStatisticsTransform> transform;
- };
- 
-+class ValidateNestedArraySizesStep : public ITransformingStep
-+{
-+public:
-+    explicit ValidateNestedArraySizesStep(SharedHeader input_header_)
-+        : ITransformingStep(input_header_, input_header_, getTraits())
-+    {
-+    }
-+
-+    void transformPipeline(QueryPipelineBuilder & pipeline, const BuildQueryPipelineSettings &) override
-+    {
-+        pipeline.addSimpleTransform([](const SharedHeader & header) { return std::make_shared<NestedElementsValidationTransform>(header); });
-+    }
-+
-+    void updateOutputHeader() override
-+    {
-+        output_header = input_headers.front();
-+    }
-+
-+    [[nodiscard]] String getName() const override { return "ValidateNestedArraySizes"; }
-+
-+private:
-+    static Traits getTraits()
-+    {
-+        return Traits
-+        {
-+            {
-+                .returns_single_stream = true,
-+                .preserves_number_of_streams = true,
-+                .preserves_sorting = true,
-+            },
-+            {
-+                .preserves_number_of_rows = true,
-+            }
-+        };
-+    }
-+};
-+
- static void throwIfPipelineCancelled(const QueryPipeline & pipeline)
- {
-     const auto process_list_element = pipeline.getProcessListElement();
-@@ -299,6 +337,41 @@ static void addMissedColumnsToSerializationInfos(
-     }
- }
- 
-+/// Whether `part`, or a patch applied to it, stores a `Nested` array member as another type: its sizes after the conversion
-+/// on read are then not the sizes stored for the other members, which share one sizes stream with it in the merged part.
-+static bool storesNestedMemberAsNonArray(
-+    const MergeTreeDataPartPtr & part, const AlterConversions & conversions, const NamesAndTypesList & storage_columns)
-+{
-+    const auto & columns_in_part = part->getColumnsDescription();
-+    const auto patches = conversions.getAllPatches();
-+    for (const auto & column : storage_columns)
-+    {
-+        if (!isArray(column.type) || Nested::splitName(column.name).second.empty())
-+            continue;
-+
-+        String name_in_part = conversions.isColumnRenamed(column.name) ? conversions.getColumnOldName(column.name) : column.name;
-+        if (conversions.isColumnDropped(name_in_part, /*share_nested_offsets=*/ true))
-+            continue;
-+
-+        auto column_in_part = columns_in_part.tryGetPhysical(name_in_part);
-+        if (column_in_part && !isArray(column_in_part->type))
-+            return true;
-+
-+        for (const auto & patch : patches)
-+        {
-+            const auto & patch_conversions = patch.part->getAlterConversions();
-+            String name_in_patch = patch_conversions && patch_conversions->isColumnRenamed(column.name)
-+                ? patch_conversions->getColumnOldName(column.name)
-+                : column.name;
-+
-+            auto column_in_patch = patch.part->getColumnsDescription().tryGetPhysical(name_in_patch);
-+            if (column_in_patch && !isArray(column_in_patch->type))
-+                return true;
-+        }
-+    }
-+    return false;
-+}
-+
- bool MergeTask::GlobalRuntimeContext::isCancelled() const
- {
-     /// Once cancellation is detected, persist it so that subsequent checks still see it
-@@ -3998,6 +4071,10 @@ void MergeTask::ExecuteAndFinalizeHorizontalPart::createMergedStream() const
-             global_ctx->context,
-             ctx->log);
- 
-+        if ((*merge_tree_settings)[MergeTreeSetting::share_nested_offsets]
-+            && storesNestedMemberAsNonArray(part, *global_ctx->alter_conversions[i], global_ctx->storage_columns))
-+            plan_for_part->addStep(std::make_unique<ValidateNestedArraySizesStep>(plan_for_part->getCurrentHeader()));
-+
-         /// Add steps for building missed text indexes and statistics for single parts.
-         /// Otherwise they are rebuilt for the resulting part in the end of the pipeline.
-         if (!global_ctx->rebuild_text_indexes)
-@@ -4328,6 +4405,16 @@ MergeAlgorithm MergeTask::ExecuteAndFinalizeHorizontalPart::chooseMergeAlgorithm
- 
-     bool no_parts_overflow = global_ctx->future_part->parts.size() <= RowSourcePart::MAX_PARTS;
- 
-+    if ((*merge_tree_settings)[MergeTreeSetting::share_nested_offsets])
-+    {
-+        /// The array sizes of a Nested member converted on read are checked against the other members in one block.
-+        for (size_t i = 0; i < global_ctx->future_part->parts.size(); ++i)
-+        {
-+            if (storesNestedMemberAsNonArray(global_ctx->future_part->parts[i], *global_ctx->alter_conversions[i], global_ctx->
-```
-
-**File**: `tests/queries/0_stateless/05615_merge_nested_member_converted_from_non_array.reference` (added, +60/-0)
-```diff
-@@ -0,0 +1,60 @@
-+-- wide part, horizontal merge
-+0	[1,2]	['p','q']	[]
-+1	[3]	['r']	[]
-+2	[4]	['s']	[4]
-+-- wide part, vertical merge settings
-+0	[1,2]	['p','q']	[]
-+1	[3]	['r']	[]
-+2	[4]	['s']	[4]
-+-- compact parts, then a merge into a wide part
-+0	[1,2]	['p','q']	[]
-+1	[3]	['r']	[]
-+2	[4]	['s']	[4]
-+0	[1,2]	['p','q']	[]
-+1	[3]	['r']	[]
-+2	[4]	['s']	[4]
-+-- converted member declared after the other members
-+0	[1,2]	['p','q']	[]
-+1	[3]	['r']	[]
-+2	[4]	['s']	[4]
-+-- single part
-+0	[1,2]	['p','q']	[]
-+1	[3]	['r']	[]
-+-- projection
-+0	[1,2]	['p','q']	[]
-+1	[3]	['r']	[]
-+2	[4]	['s']	[4]
-+0	[1,2]	['p','q']	[]
-+1	[3]	['r']	[]
-+2	[4]	['s']	[4]
-+-- converted member stored only in a patch part
-+0	[1,2]	['p','q']	[7]
-+1	[3]	['r']	[7]
-+-- control: converted sizes match the other members
-+0	[1,2]	['p','q']	[7,8]
-+1	[3]	['r']	[9]
-+2	[4]	['s']	[4]
-+1	Array(UInt64)
-+-- control: share_nested_offsets = 0
-+0	[1,2]	['p','q']	[]
-+1	[3]	['r']	[]
-+2	[4]	['s']	[4]
-+-- recovery: MODIFY COLUMN back to the stored type
-+0	[1,2]	['p','q']	[]	String
-+1	[3]	['r']	[]	String
-+2	[4]	['s']	[4]	String
-+-- control: ordinary Nested table keeps the vertical merge
-+0	[1,2]	[3,4]
-+1	[5]	[6]
-+-- merge outcomes
-+t_compact	1	0	0
-+t_member_last	1	0	0
-+t_no_shared_offsets	0	1	0
-+t_patch	1	0	0
-+t_projection	1	0	0
-+t_recovery	1	1	0
-+t_single_part	1	0	0
-+t_sizes_match	0	1	0
-+t_vertical	1	0	0
-+t_vertical_normal	0	1	1
-+t_wide	1	0	0
-```
-
-**File**: `tests/queries/0_stateless/05615_merge_nested_member_converted_from_non_array.sql` (added, +187/-0)
-```diff
-@@ -0,0 +1,187 @@
-+-- A killed `MODIFY COLUMN` leaves parts that store a Nested member as `String` while the table says `Array`.
-+-- Merging such a part writes the converted member under the sizes shared by the group, so it must fail
-+-- instead of emptying or shifting the arrays of the other members.
-+
-+SET mutations_sync = 0, alter_sync = 0;
-+
-+SELECT '-- wide part, horizontal merge';
-+DROP TABLE IF EXISTS t_wide;
-+CREATE TABLE t_wide (id UInt64, `n.x` String, `n.a` Array(UInt64), `n.c` Array(String))
-+ENGINE = MergeTree ORDER BY id
-+SETTINGS share_nested_offsets = 1, min_bytes_for_wide_part = 0, min_rows_for_wide_part = 0, min_bytes_for_full_part_storage = 0;
-+INSERT INTO t_wide VALUES (0, '[]', [1, 2], ['p', 'q']), (1, '[]', [3], ['r']);
-+SYSTEM STOP MERGES t_wide;
-+ALTER TABLE t_wide MODIFY COLUMN `n.x` Array(UInt64);
-+KILL MUTATION WHERE database = currentDatabase() AND table = 't_wide' SYNC FORMAT Null;
-+INSERT INTO t_wide VALUES (2, [4], [4], ['s']);
-+SYSTEM START MERGES t_wide;
-+OPTIMIZE TABLE t_wide FINAL; -- { serverError SIZES_OF_ARRAYS_DONT_MATCH }
-+SELECT id, n.a, n.c, n.x FROM t_wide ORDER BY id;
-+
-+SELECT '-- wide part, vertical merge settings';
-+DROP TABLE IF EXISTS t_vertical;
-+CREATE TABLE t_vertical (id UInt64, `n.x` String, `n.a` Array(UInt64), `n.c` Array(String))
-+ENGINE = MergeTree ORDER BY id
-+SETTINGS share_nested_offsets = 1, min_bytes_for_wide_part = 0, min_rows_for_wide_part = 0, min_bytes_for_full_part_storage = 0,
-+    enable_vertical_merge_algorithm = 1, vertical_merge_algorithm_min_rows_to_activate = 1,
-+    vertical_merge_algorithm_min_columns_to_activate = 1, vertical_merge_algorithm_min_bytes_to_activate = 0;
-+INSERT INTO t_vertical VALUES (0, '[]', [1, 2], ['p', 'q']), (1, '[]', [3], ['r']);
-+SYSTEM STOP MERGES t_vertical;
-+ALTER TABLE t_vertical MODIFY COLUMN `n.x` Array(UInt64);
-+KILL MUTATION WHERE database = currentDatabase() AND table = 't_vertical' SYNC FORMAT Null;
-+INSERT INTO t_vertical VALUES (2, [4], [4], ['s']);
-+SYSTEM START MERGES t_vertical;
-+OPTIMIZE TABLE t_vertical FINAL; -- { serverError SIZES_OF_ARRAYS_DONT_MATCH }
-+SELECT id, n.a, n.c, n.x FROM t_vertical ORDER BY id;
-+
-+SELECT '-- compact parts, then a merge into a wide part';
-+DROP TABLE IF EXISTS t_compact;
-+CREATE TABLE t_compact (id UInt64, `n.x` String, `n.a` Array(UInt64), `n.c` Array(String))
-+ENGINE = MergeTree ORDER BY id
-+SETTINGS share_nested_offsets = 1, min_bytes_for_wide_part = '10G', min_rows_for_wide_part = 1000000, min_bytes_for_full_part_storage = 0;
-+INSERT INTO t_compact VALUES (0, '[]', [1, 2], ['p', 'q']), (1, '[]', [3], ['r']);
-+SYSTEM STOP MERGES t_compact;
-+ALTER TABLE t_compact MODIFY COLUMN `n.x` Array(UInt64);
-+KILL MUTATION WHERE database = currentDatabase() AND table = 't_compact' SYNC FORMAT Null;
-+INSERT INTO t_compact VALUES (2, [4], [4], ['s']);
-+SYSTEM START MERGES t_compact;
-+OPTIMIZE TABLE t_compact FINAL; -- { serverError SIZES_OF_ARRAYS_DONT_MATCH }
-+SELECT id, n.a, n.c, n.x FROM t_compact ORDER BY id;
-+ALTER TABLE t_compact MODIFY SETTING min_bytes_for_wide_part = 0, min_rows_for_wide_part = 0;
-+OPTIMIZE TABLE t_compact FINAL; -- { serverError SIZES_OF_ARRAYS_DONT_MATCH }
-+SELECT id, n.a, n.c, n.x FROM t_compact ORDER BY id;
-+
-+SELECT '-- converted member declared after the other members';
-+DROP TABLE IF EXISTS t_member_last;
-+CREATE TABLE t_member_last (id UInt64, `n.a` Array(UInt64), `n.c` Array(String), `n.x` String)
-+ENGINE = MergeTree ORDER BY id
-+SETTINGS share_nested_offsets = 1, min_bytes_for_wide_part = 0, min_rows_for_wide_part = 0, min_bytes_for_full_part_storage = 0;
-+INSERT INTO t_member_last (id, `n.x`, `n.a`, `n.c`) VALUES (0, '[]', [1, 2], ['p', 'q']), (1, '[]', [3], ['r']);
-+SYSTEM STOP MERGES t_member_last;
-+ALTER TABLE t_member_last MODIFY COLUMN `n.x` Array(UInt64);
-+KILL MUTATION WHERE database = currentDatabase() AND table = 't_member_last' SYNC FORMAT Null;
-+INSERT INTO t_member_last (id, `n.x`, `n.a`, `n.c`) VALUES (2, [4], [4], ['s']);
-+SYSTEM START MERGES t_member_last;
-+OPTIMIZE TABLE t_member_last FINAL; -- { serverError SIZES_OF_ARRAYS_DONT_MATCH }
-+SELECT id, n.a, n.c, n.x FROM t_member_last ORDER BY id;
-+
-+SELECT '-- single part';
-+DROP TABLE IF EXISTS t_single_part;
-+CREATE TABLE t_single_part (id UInt64, `n.x` String, `n.a` Array(UInt64), `n.c` Array(String))
-+ENGINE = MergeTree ORDER BY id
-+SETTINGS share_nested_offsets = 1, min_bytes_for_wide_part = 0, min_rows_for_wide_part = 0, min_bytes_for_full_part_storage = 0;
-+INSERT INTO t_single_part VALUES (0, '[]', [1, 2], ['p', 'q']), (1, '[]', [3], ['r']);
-+SYSTEM STOP MERGES t_single_part;
-+ALTER TABLE t_single_part MODIFY COLUMN `n.x` Array(UInt64);
-+KILL MUTATION WHERE database = currentDatabase() AND table = 't_single_part' SYNC FORMAT Null;
-+SYSTEM START MERGES t_single_part;
-+OPTIMIZE TABLE t_single_part FINAL; -- { serverError SIZES_OF_ARRAYS_DONT_MATCH }
-+SELECT id, n.a, n.c, n.x FROM t_single_part ORDER BY id;
-+
-+SELECT '-- projection';
-+DROP TABLE IF EXISTS t_projection
-```
-
----
-
-### Incident Patch 3: `94c0a506` (2026-12-14)
-**Commit Message**: Merge pull request #137295 from lazerg/fix/issue-137238-rename-text-index-argument
-
-Keep the names of the arguments of a `text` index in `RENAME COLUMN`
-
-**File**: `src/Storages/AlterCommands.cpp` (modified, +26/-1)
-```diff
-@@ -39,6 +39,7 @@
- #include <Parsers/ASTColumnDeclaration.h>
- #include <Parsers/ASTConstraintDeclaration.h>
- #include <Parsers/ASTExpressionList.h>
-+#include <Parsers/ASTFunction.h>
- #include <Parsers/ASTIdentifier.h>
- #include <Parsers/ASTIndexDeclaration.h>
- #include <Parsers/ASTProjectionDeclaration.h>
-@@ -1444,7 +1445,31 @@ void AlterCommand::apply(
-                     index.column_names = {rename_to};
-             }
-             else
--                rename_in(index.definition_ast, rename_data);
-+            {
-+                const auto & declaration = index.definition_ast->as<const ASTIndexDeclaration &>();
-+                ASTPtr expression = declaration.getExpression();
-+                rename_in(expression, rename_data);
-+
-+                /// Of the named arguments of a `text` index, only the values of `preprocessor` and `postprocessor` can reference columns.
-+                auto index_type = declaration.getType();
-+                if (index_type && index_type->arguments)
-+                {
-+                    for (auto argument : index_type->arguments->children)
-+                    {
-+                        const auto * function = argument->as<ASTFunction>();
-+                        if (function && function->name == "equals" && function->arguments && function->arguments->children.size() == 2)
-+                        {
-+                            if (const auto * key = function->arguments->children[0]->as<ASTIdentifier>())
-+                            {
-+                                if (key->name() != "preprocessor" && key->name() != "postprocessor")
-+                                    continue;
-+                                argument = function->arguments->children[1];
-+                            }
-+                        }
-+                        rename_in(argument, rename_data);
-+                    }
-+                }
-+            }
++            /// `acquire` may be waiting for a publisher that is being checked, and can take this one instead.
++            pool_changed.notify_one();
+             return;
          }
      }
-     else if (type == MODIFY_SQL_SECURITY)
+@@ -77,58 +80,85 @@ void RabbitMQPublisherPool::shutdown()
+ 
+ void RabbitMQPublisherPool::cleanupIdlePublishers()
+ {
+-    std::vector<IdlePublisher> publishers_to_check;
+-    {
+-        std::lock_guard lock(mutex);
+-        publishers_to_check.swap(idle_publishers);
+-    }
++    /// The publishers released after this moment have just been used, so they are not checked.
++    const auto cleanup_start = std::chrono::steady_clock::now();
+ 
+-    std::vector<IdlePublisher> usable_publishers;
++    /// Closing a connection may take a while, so it is done at the end.
++    std::vector<IdlePublisher> publishers_to_disconnect;
+     size_t num_discarded = 0;
+-    for (auto & idle : publishers_to_check)
++
++    while (true)
+     {
+-        if (!idle.publisher->isReusable())
++        /// Only one publisher at a time is taken out of the pool: an `INSERT` can use the other ones meanwhile,
++        /// and waits for this one only if there are no other ones.
++        std::optional<IdlePublisher> idle;
+         {
+-            idle.publisher->disconnect();
+-            ++num_discarded;
++            std::lock_guard lock(mutex);
++            auto it = std::find_if(idle_publishers.begin(), idle_publishers.end(), [&](const IdlePublisher & candidate)
++            {
++                return candidate.released_at < cleanup_start && candidate.checked_at < cleanup_start;
++            });
++            if (it == idle_publishers.end())
++                break;
++
++            idle.emplace(std::move(*it));
++            idle_publishers.erase(it);
++            ++num_publishers_being_checked;
+         }
+-        else
+-            usable_publishers.push_back(std::move(idle));
+-    }
+ 
+-    if (num_discarded)
+-        LOG_DEBUG(log, "Discarded {} idle producer connections, which are no longer usable", num_discarded);
++        /// `acquire` may be waiting for this publisher, so it must be told that the check is over,
++        /// also if it ends with an exception. The publisher is put back before that.
++        SCOPE_EXIT({
++            {
++                std::lock_guard lock(mutex);
++                --num_publishers_being_checked;
++            }
++            pool_changed.notify_all();
++        });
++
++        const bool is_usable = idle->publisher->isReusable();
+ 
+-    std::vector<IdlePublisher> excess_publishers;
+-    {
+         std::lock_guard lock(mutex);
+-        if (is_shutdown)
++        if (is_usable && !is_shutdown)
+         {
+-            excess_publishers.swap(usable_publishers);
+-        }
+-        else
+-        {
+-            /// Publishers released in the meantime are more recent, so the checked ones go to the front.
+-            idle_publishers.insert(
+-                idle_publishers.begin(), std::make_move_iterator(usable_publishers.begin()), std::make_move_iterator(usable_publishers.end()));
++            idle->checked_at = std::chrono::steady_clock::now();
++
++            /// The pool is ordered by the time of release, and publishers may have been released in the meantime.
++            auto position = std::upper_bound(
++                idle_publishers.begin(), idle_publishers.end(), idle->released_at,
++                [](const auto & released_at, const IdlePublisher & other) { return released_at < other.released_at; });
++            idle_publishers.insert(position, std::move(*idle));
+ 
+-            /// The released ones may have filled the pool while it was being checked, then the oldest ones are closed.
+-            if (idle_publishers.size() > max_idle_publishers)
++            /// They may also have filled the pool, then the oldest publisher is closed.
++            while (idle_publishers.size() > max_idle_publishers)
+             {
+-                const auto num_excess = idle_publishers.size() - max_idle_publishers;
+-                std::move(idle_publishers.begin(), idle_publishers.begin() + num_excess, std::back_inserter(excess_publishers));
+-                idle_publishers.erase(idle_publishers.begin(), idle_publishers.begin() + num_excess);
++                publishers_to_disconnect.push_back(std::move(idle_publishers.front()));
++                idle_publishers.erase(idle_publishers.begin());
+             }
+         }
++        else
++        
 ```
 
-**File**: `tests/queries/0_stateless/02346_text_index_bug137238.reference` (added, +8/-0)
+**File**: `src/Storages/RabbitMQ/RabbitMQPublisherPool.h` (modified, +12/-0)
 ```diff
-@@ -0,0 +1,8 @@
-+s	text(tokenizer = \'splitByNonAlpha\')
-+1	1
-+tokenizer	text(tokenizer = \'splitByNonAlpha\', preprocessor = lower(tokenizer), postprocessor = upper(tokenizer))
-+1	a
-+s	text(tokenizer = \'splitByNonAlpha\', preprocessor = p)
+@@ -4,6 +4,7 @@
+ 
+ #include <atomic>
+ #include <chrono>
++#include <condition_variable>
+ #include <mutex>
+ #include <optional>
+ #include <vector>
+@@ -41,6 +42,8 @@ class RabbitMQPublisherPool
+     {
+         RabbitMQPublisherPtr publisher;
+         std::chrono::steady_clock::time_point released_at;
++        /// When `cleanupIdlePublishers` has last found it usable.
++        std::chrono::steady_clock::time_point checked_at;
+     };
+ 
+     /// Pops the most recently released publisher.
+@@ -59,9 +62,18 @@ class RabbitMQPublisherPool
+ 
+     /// The network is only touched outside of the mutex. Therefore publishers are taken out of `idle_publishers`
+     /// before they are checked or disconnected, also in `cleanupIdlePublishers`.
++    /// The publishers are ordered by the time of release.
+     std::mutex mutex;
+     std::vector<IdlePublisher> idle_publishers;
+     bool is_shutdown = false;
++
++    /// A publisher that `cleanupIdlePublishers` has taken out is still idle and comes back as soon as it is checked.
++    /// If there are no other idle publishers, `acquire` waits for it: otherwise an `INSERT` that coincides with
++    /// the cleanup would find the pool empty and open one more connection.
++    size_t num_publishers_being_checked = 0;
++
++    /// Notified when a publisher comes into `idle_publishers` and when a check is over.
++    std::condition_variable pool_changed;
+ };
+ 
+ using RabbitMQPublisherPoolPtr = std::shared_ptr<RabbitMQPublisherPool>;
+```
+
+---
+
+### Incident Patch 2: `753bb1a0` (2026-12-16)
+**Commit Message**: Merge pull request #142230 from groeneai/fix-quantile-tdigest-float64-ranks-139721
+
+Fix quantileTDigest returning nan or the maximum for tail levels past 2^24 total weight
+
+**File**: `src/AggregateFunctions/QuantileTDigest.h` (modified, +18/-12)
+```diff
+@@ -101,7 +101,9 @@ class QuantileTDigest
+     size_t unmerged = 0;
+ 
+     /// Linear interpolation at the point x on the line (x1, y1)..(x2, y2)
+-    static Value interpolate(Value x, Value x1, Value y1, Value x2, Value y2)
++    /// `X` is `Float64` for ranks, which `Float32` cannot tell apart past 2^24.
++    template <typename X>
++    static Value interpolate(X x, X x1, Value y1, X x2, Value y2)
+     {
+         /// Symmetric interpolation for better results with infinities.
+         double k = static_cast<double>(x - x1) / static_cast<double>(x2 - x1);
+@@ -419,16 +421,20 @@ class QuantileTDigest
+ 
+         Float64 x = level * count;
+         Float64 prev_x = 0;
+-        Count sum = 0;
++        BetterFloat sum = 0;
+         Value prev_mean = centroids.front().mean;
+         Count prev_count = centroids.front().count;
+ 
+         for (const auto & c : centroids)
+         {
+-            Float64 current_x = static_cast<Float64>(sum) + static_cast<Float64>(c.count) * 0.5;
++            Float64 current_x = sum + static_cast<Float64>(c.count) * 0.5;
+ 
+             if (current_x >= x)
+             {
++                /// Level 1 is the last centroid: past 2^53 the rank of an earlier one can round up to `count`.
++                if (x >= count)
++                    return checkOverflow<ResultType>(centroids.back().mean);
++
+                 /// Special handling of singletons.
+                 Float64 left = prev_x + 0.5 * (prev_count == 1);
+                 Float64 right = current_x - 0.5 * (c.count == 1);
+@@ -437,11 +443,10 @@ class QuantileTDigest
+                     return checkOverflow<ResultType>(prev_mean);
+                 if (x >= right)
+                     return checkOverflow<ResultType>(c.mean);
+-                return checkOverflow<ResultType>(
+-                    interpolate(static_cast<Value>(x), static_cast<Value>(left), prev_mean, static_cast<Value>(right), c.mean));
++                return checkOverflow<ResultType>(interpolate(x, left, prev_mean, right, c.mean));
+             }
+ 
+-            sum += c.count;
++            sum += static_cast<BetterFloat>(c.count);
+             prev_mean = c.mean;
+             prev_count = c.count;
+             prev_x = current_x;
+@@ -481,14 +486,14 @@ class QuantileTDigest
+ 
+         Float64 x = levels[levels_permutation[0]] * count;
+         Float64 prev_x = 0;
+-        Count sum = 0;
++        BetterFloat sum = 0;
+         Value prev_mean = centroids.front().mean;
+         Count prev_count = centroids.front().count;
+ 
+         size_t result_num = 0;
+         for (const auto & c : centroids)
+         {
+-            Float64 current_x = static_cast<Float64>(sum) + static_cast<Float64>(c.count) * 0.5;
++            Float64 current_x = sum + static_cast<Float64>(c.count) * 0.5;
+ 
+             if (current_x >= x)
+             {
+@@ -498,13 +503,14 @@ class QuantileTDigest
+ 
+                 while (current_x >= x)
+                 {
+-                    if (x <= left)
++                    if (x >= count)
++                        result[levels_permutation[result_num]] = checkOverflow<ResultType>(centroids.back().mean);
++                    else if (x <= left)
+                         result[levels_permutation[result_num]] = checkOverflow<ResultType>(prev_mean);
+                     else if (x >= right)
+                         result[levels_permutation[result_num]] = checkOverflow<ResultType>(c.mean);
+                     else
+-                        result[levels_permutation[result_num]] = checkOverflow<ResultType>(interpolate(
+-                            static_cast<Value>(x), static_cast<Value>(left), prev_mean, static_cast<Value>(right), c.mean));
++                        result[levels_permutation[result_num]] = checkOverflow<ResultType>(interpolate(x, left, prev_mean, right, c.mean));
+ 
+                     ++result_num;
+                     if (result_num >= size)
+@@ -514,7 +520,7 @@ class QuantileTDigest
+                 }
+             }
+ 
+-            sum += c.count;
++            sum += static_cast<BetterFloat>(c.count);
+             prev_mean = c.mean;
+             prev_count = c.count;
+             prev_x = current_x;
+```
+
+**File**: `tests/queries/0_stateless/06192_quantile_tdigest_large_total_weight.reference` (added, +6/-0)
+```diff
+@@ -0,0 +1,6 @@
++1	[1]
++2020-01-01	['2020-01-01']
++2020-01-01 00:00:00	['2020-01-01 00:00:00']
++167	[167,184]
++150	[150]
++100	[100,0,100]	100
+```
+
+**File**: `tests/queries/0_stateless/06192_quantile_tdigest_large_total_weight.sql` (added, +16/-0)
+```diff
+@@ -0,0 +1,16 @@
++-- The quantile of a column holding one value is that value, also past 2^24 total weight (was nan; DECIMAL_OVERFLOW for Date/DateTime).
++SELECT quantileTDigestWeighted(0.9999999)(1, w), quantilesTDigestWeighted(0.9999999)(1, w) FROM values('w UInt64', 16777218, 2, 2);
++SELECT quantileTDigestWeighted(0.9999999)(toDate('2020-01-01'), w), quantilesTDigestWeighted(0.9999999)(toDate('2020-01-01'), w) FROM values('w UInt64', 16777218, 2, 2);
++SELECT quantileTDigestWeighted(0.9999999)(toDateTime('2020-01-01 00:00:00', 'UTC'), w), quantilesTDigestWeighted(0.9999999)(toDateTime('2020-01-01 00:00:00', 'UTC'), w) FROM values('w UInt64', 16777218, 2, 2);
++
++-- Tail ranks past 2^24: one value of weight 2^24, then 1..200 of weight 1. The tail quantiles are not the maximum.
++SELECT quantileTDigestWeighted(0.999998)(x, w), quantilesTDigestWeighted(0.999998, 0.999999)(x, w)
++FROM (SELECT arrayJoin(arrayConcat([(0, 16777216)], arrayMap(i -> (i, 1), range(1, 201)))) AS t, t.1 AS x, t.2 AS w);
++
++-- Interpolation between two distinct values past 2^24 total weight (was nan): the rank is halfway between 100 and 200.
++SELECT quantileTDigestWeighted(16777219.5 / 16777221)(x, w), quantilesTDigestWeighted(16777219.5 / 16777221)(x, w)
++FROM values('x UInt64, w UInt64', (0, 16777218), (100, 2), (200, 1));
++
++-- Level 1 past 2^53 total weight: the rank of the centroid at 2 rounds up to the total, the result is still the maximum.
++SELECT quantileTDigestWeighted(1)(x, w), quantilesTDigestWeighted(1, 0, 1)(x, w), max(x)
++FROM values('x UInt64, w UInt64', (0, 9007199254740992), (1, 4), (2, 1), (100, 1));
+```
+
+---
+
+### Incident Patch 3: `4d4a3cdb` (2026-12-16)
+**Commit Message**: Merge pull request #141453 from udiz/http-cancel-check-throttle
+
+Throttle the HTTP client-close check to once per `interactive_delay`
+
+**File**: `src/Server/HTTPHandler.cpp` (modified, +24/-1)
+```diff
+@@ -46,6 +46,7 @@
+ #include <Common/logger_useful.h>
+ #include <Common/maskSensitiveQueryParameters.h>
+ #include <Common/SettingsChanges.h>
++#include <Common/Stopwatch.h>
+ #include <Common/StringUtils.h>
+ #include <Common/scope_guard_safe.h>
+ #include <Common/setThreadName.h>
+@@ -71,6 +72,7 @@
+ #include <Poco/Util/LayeredConfiguration.h>
+ 
+ #include <algorithm>
++#include <atomic>
+ #include <boost/algorithm/string/predicate.hpp>
+ #include <boost/algorithm/string/trim.hpp>
+ #include <format>
+@@ -93,6 +95,7 @@ namespace Setting
+     extern const SettingsUInt64 http_max_request_param_data_size;
+     extern const SettingsBool http_native_compression_disable_checksumming_on_decompress;
+     extern const SettingsUInt64 http_response_buffer_size;
++    extern const SettingsUInt64 interactive_delay;
+     extern const SettingsBool http_wait_end_of_query;
+     extern const SettingsBool http_write_exception_in_output_format;
+     extern const SettingsInt64 http_zlib_compression_level;
+@@ -1279,8 +1282,28 @@ void HTTPHandler::processQuery(
+         /// should be true for read-only queries.
+         auto client_connected = [&request] { return request.checkPeerConnected(); };
+         context->setClientConnectedCallback(client_connected);
+-        append_callback([&context, client_connected](const Progress &)
++        /// Called for every block read: check the socket (a syscall) at most once per `interactive_delay`, like `TCPHandler`.
++        /// Read the setting at call time, so that the `SETTINGS` clause of the query (applied later in `executeQuery`) takes effect.
++        /// The first call always checks, so that a client that is already gone is noticed even if the query reads
++        /// all its data within the first interval and then spends a long time in processing without further callbacks.
++        struct PeerCheckThrottle
+         {
++            AtomicStopwatch last_check;
++            std::atomic<bool> checked_once{false};
++        };
++        auto peer_check_throttle = std::make_shared<PeerCheckThrottle>();
++        append_callback([&context, client_connected, peer_check_throttle](const Progress &)
++        {
++            if (peer_check_throttle->checked_once.exchange(true, std::memory_order_relaxed))
++            {
++                const double peer_check_interval_seconds = static_cast<double>(context->getSettingsRef()[Setting::interactive_delay]) / 1'000'000;
++                if (!peer_check_throttle->last_check.compareAndRestart(peer_check_interval_seconds))
++                    return;
++            }
++            else
++            {
++                peer_check_throttle->last_check.restart();
++            }
+             if (!client_connected())
+                 context->killCurrentQuery();
+         });
+```
+
+**File**: `tests/queries/0_stateless/06191_http_cancel_readonly_on_client_close_interval.reference` (added, +3/-0)
+```diff
+@@ -0,0 +1,3 @@
 +1
-+s	text(tokenizer = splitByNonAlpha)
-+1	1
++settings clause: cancelled
++first check: cancelled
 ```
 
-**File**: `tests/queries/0_stateless/02346_text_index_bug137238.sql` (added, +41/-0)
+**File**: `tests/queries/0_stateless/06191_http_cancel_readonly_on_client_close_interval.sh` (added, +50/-0)
 ```diff
-@@ -0,0 +1,41 @@
-+-- Regression test for https://github.com/ClickHouse/ClickHouse/issues/137238.
-+-- `RENAME COLUMN` renames the column in the values of the arguments of a `text` index, but not the names of the arguments.
+@@ -0,0 +1,50 @@
++#!/usr/bin/env bash
 +
-+SET enable_full_text_index = 1;
++# With `cancel_http_readonly_queries_on_client_close = 1`, `HTTPHandler` checks the client connection
++# at most once per `interactive_delay`. Check that:
++# - the `interactive_delay` from the `SETTINGS` clause of the query is used, not only the one from the URL;
++# - a client that disconnects before the first read is noticed on the first check,
++#   even if the query has no further reads after it.
 +
-+DROP TABLE IF EXISTS tab;
++CUR_DIR=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
++# shellcheck source=../shell_config.sh
++. "$CUR_DIR"/../shell_config.sh
 +
-+CREATE TABLE tab (id UInt64, s String, tokenizer UInt64, INDEX idx s TYPE text(tokenizer = 'splitByNonAlpha')) ENGINE = MergeTree ORDER BY id;
-+INSERT INTO tab VALUES (1, 'foo bar', 1), (2, 'baz', 2);
-+ALTER TABLE tab RENAME COLUMN tokenizer TO tk;
-+DETACH TABLE tab;
-+ATTACH TABLE tab;
-+SELECT expr, type_full FROM system.data_skipping_indices WHERE database = currentDatabase() AND table = 'tab';
-+SELECT id, tk FROM tab WHERE hasToken(s, 'foo');
-+DROP TABLE tab;
++# Waits until the query is finished and prints its duration.
++function query_duration_ms()
++{
++    local query_id=$1
++    for _ in {1..600}
++    do
++        ${CLICKHOUSE_CURL} -sS "${CLICKHOUSE_URL}" --data-binary "SYSTEM FLUSH LOGS query_log"
++        local duration
++        duration=$(${CLICKHOUSE_CURL} -sS "${CLICKHOUSE_URL}" --data-binary "
++            SELECT query_duration_ms FROM system.query_log
++            WHERE event_date >= yesterday() AND current_database = currentDatabase() AND query_id = '${query_id}' AND type != 'QueryStart'")
++        [[ -n $duration ]] && echo "$duration" && return
++        sleep 0.2
++    done
++}
 +
-+CREATE TABLE tab (id UInt64, s String, preprocessor String, INDEX idx s TYPE text(tokenizer = 'splitByNonAlpha', preprocessor = lower(s), postprocessor = upper(s))) ENGINE = MergeTree ORDER BY id;
-+INSERT INTO tab VALUES (1, 'Foo Bar', 'a'), (2, 'Baz', 'b');
-+ALTER TABLE tab RENAME COLUMN preprocessor TO p;
-+ALTER TABLE tab RENAME COLUMN s TO tokenizer;
-+DETACH TABLE tab;
-+ATTACH TABLE tab;
-+SELECT expr, type_full FROM system.data_skipping_indices WHERE database = currentDatabase() AND table = 'tab';
-+SELECT id, p FROM tab WHERE hasToken(tokenizer, 'Foo');
-+DROP TABLE tab;
++# The URL sets a one minute interval, the query sets 1 ms. The client disconnects after one second.
++query_id_settings="${CLICKHOUSE_DATABASE}_settings_clause"
++${CLICKHOUSE_CURL} --max-time 1 -sS -G "${CLICKHOUSE_URL}&query_id=${query_id_settings}&log_queries=1&log_queries_min_query_duration_ms=0&readonly=2&cancel_http_readonly_queries_on_client_close=1&interactive_delay=60000000" \
++    --data-urlencode "query=SELECT count() FROM system.numbers SETTINGS interactive_delay = 1000, max_rows_to_read = 0, max_execution_time = 0" 2>&1 | grep -cF 'curl: (28)'
++duration=$(query_duration_ms "${query_id_settings}")
++[[ -n $duration && $duration -lt 30000 ]] && echo "settings clause: cancelled" || echo "settings clause: cancelled after ${duration} ms"
 +
-+CREATE TABLE tab (id UInt64, s String, preprocessor String ALIAS lower(s), INDEX idx s TYPE text(tokenizer = 'splitByNonAlpha', preprocessor = preprocessor)) ENGINE = MergeTree ORDER BY id;
-+INSERT INTO tab VALUES (1, 'Foo Bar'), (2, 'Baz');
-+ALTER TABLE tab RENAME COLUMN preprocessor TO p;
-+SELECT expr, type_full FROM system.data_skipping_indices WHERE database = currentDatabase() AND table = 'tab';
-+SELECT id FROM tab WHERE hasToken(s, 'foo');
-+DROP TABLE tab;
++# The client closes the connection right after sending the request. The query reads its only row
++# at the start and then sleeps for three seconds without further reads, so the first check must notice it.
++query_id_first="${CLICKHOUSE_DATABASE}_first_check"
++python3 - "${CLICKHOUSE_URL}&query_id=${query_id_first}&log_queries=1&log_queries_min_query_duration_ms=0&readonly=2&cancel_http_readonly_queries_on_client_close=1&interactive_delay=100000" <<'EOF'
++import socket
++import sys
++import urllib.parse
 +
-+CREATE TABLE tab (id UInt64, s String, splitByNonAlpha UInt64, INDEX idx s TYPE text(tokenizer = splitByNonAlpha)) ENGINE = MergeTree ORDER BY id;
-+INSERT INTO tab VALUES (1, 'foo bar', 1), (2, 'baz', 2);
-+ALTER TABLE tab RENAME COLUMN splitByNonAlpha TO x;
-+DETACH TABLE tab;
-+ATTACH TABLE tab;
-+SELECT expr, type_full FROM system.data_skipping_indices WHERE database = currentDatabase() AND table = 'tab';
-+SELECT id, x FROM tab WHERE hasToken(s, 'foo');
-+DROP TABLE tab;
++url = urllib.parse.urlsplit(sys.argv[1])
++params = url.query + '&' + urllib.parse.urlencode({'query': 'SELECT sum(sleep(3)) FROM numbers(1) SETTINGS max_threads = 1'})
++with socket.create_connection((url.hostname, url.port)) as sock:
++    sock.sendall(f'GET {url.path or "/"}?{params} HTTP/1.1\r\nHost: {url.hostname}\r\nConnection: close\r\n\r\n'.encode())
++EOF
++duration=$(query_duration_ms "${query_id_first}")
++[[ -n $duration && $duration -lt 2500 ]] && echo "first check: cancelled" || echo "first check: cancelled after ${duration} ms"
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #141883** (2026-12-15): Backport #140649 to 26.11: Reject `TRUNCATE DICTIONARY` and `TEMPORARY` tables `ON CLUSTER` before queueing them (@robot-clickhouse)
-- **PR #141864** (2026-12-15): Backport #140890 to 26.11: Charge the reads of `INSERT ... SELECT` and refreshable views to the read quota (@robot-ch-test-poll3)
-- **PR #141857** (2026-12-15): Backport #135396 to 26.11: Reject bcrypt_password passwords that contain a zero byte (@robot-clickhouse)
-- **PR #141856** (2026-12-15): Backport #135396 to 26.10: Reject bcrypt_password passwords that contain a zero byte (@robot-clickhouse)
-- **PR #141849** (2026-12-15): Cherry pick #135396 to 26.11: Reject bcrypt_password passwords that contain a zero byte (@robot-clickhouse)
-- **PR #141848** (2026-12-15): Cherry pick #135396 to 26.10: Reject bcrypt_password passwords that contain a zero byte (@robot-clickhouse)
+- **PR #142705** (2026-12-16): Backport #142093 to 26.3: Fix use-after-free, `BAD_GET` and lost rows in `PruneArrayJoinColumnsPass` (@robot-clickhouse-ci-2)
+- **PR #142696** (2026-12-16): Docs: regenerate reference documentation from source (@clickhouse-gh[bot])
+- **PR #142695** (2026-12-16): Backport #141433 to 26.9: Fix Azure native copy retried after timeout (@robot-ch-test-poll4)
+- **PR #142694** (2026-12-16): Backport #141433 to 26.8: Fix Azure native copy retried after timeout (@robot-ch-test-poll4)
+- **PR #142676** (2026-12-16): Backport #141433 to 26.10: Fix Azure native copy retried after timeout (@robot-ch-test-poll3)
+- **PR #142672** (2026-12-16): Backport #140693 to 26.11: Check the Read ACL in Keeper exists requests (@robot-clickhouse-ci-2)
 
 ---
 
@@ -2219,44 +2034,80 @@ Keep the names of the arguments of a `text` index in `RENAME COLUMN`
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in PocoHTTPClient.cpp
+## X. Empirical Invariant Guard in RabbitMQPublisherPool.cpp
 
 **RULE**:
-When implementing operations in `src/IO/AzureBlobStorage/PocoHTTPClient.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ClickHouse/ClickHouse. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/Storages/RabbitMQ/RabbitMQPublisherPool.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ClickHouse/ClickHouse. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `b0fd6fcf`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `6e02d07e`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/IO/AzureBlobStorage/PocoHTTPClient.cpp`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/Storages/RabbitMQ/RabbitMQPublisherPool.cpp`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-ConnectionTimeouts PocoAzureHTTPClient::getTimeouts(const std::string & method, bool first_attempt, bool first_byte, bool server_side_copy) const
-    auto result = timeouts.getAdaptiveTimeouts(method, first_attempt, first_byte);
-    /// Azure answers a synchronous server-side copy only after copying the data.
-    if (server_side_copy && !first_byte)
-        result.withReceiveTimeout(timeouts.receive_timeout);
-    return result;
-    const bool server_side_copy = headers.contains("x-ms-copy-source");
-        auto adaptive_timeouts = getTimeouts(method, first_attempt, /*first_byte*/ true, server_side_copy);
-            setTimeouts(*session, getTimeouts(method, first_attempt, /*first_byte*/ false, server_side_copy));
-        setTimeouts(*session, getTimeouts(method, first_attempt, /*first_byte*/ false, server_side_copy));
+#include <base/scope_guard.h>
+            idle_publishers.push_back({std::move(publisher), std::chrono::steady_clock::now(), {}});
+
+            /// `acquire` may be waiting for a publisher that is being checked, and can take this one instead.
+            pool_changed.notify_one();
+    /// The publishers released after this moment have just been used, so they are not checked.
+    const auto cleanup_start = std::chrono::steady_clock::now();
+    /// Closing a connection may take a while, so it is done at the end.
+    std::vector<IdlePublisher> publishers_to_disconnect;
+
+    while (true)
+        /// Only one publisher at a time is taken out of the pool: an `INSERT` can use the other ones meanwhile,
+        /// and waits for this one only if there are no other ones.
+        std::optional<IdlePublisher> idle;
+            std::lock_guard lock(mutex);
+            auto it = std::find_if(idle_publishers.begin(), idle_publishers.end(), [&](const IdlePublisher & candidate)
+            {
+                return candidate.released_at < cleanup_start && candidate.checked_at < cleanup_start;
+            });
+            if (it == idle_publishers.end())
+                break;
+
+            idle.emplac
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-ConnectionTimeouts PocoAzureHTTPClient::getTimeouts(const std::string & method, bool first_attempt, bool first_byte) const
-    return timeouts.getAdaptiveTimeouts(method, first_attempt, first_byte);
-        auto adaptive_timeouts = getTimeouts(method, first_attempt, true);
-            setTimeouts(*session, getTimeouts(method, first_attempt, /*first_byte*/ false));
-        setTimeouts(*session, getTimeouts(method, first_attempt, /*first_byte=*/false));
+#include <iterator>
+            idle_publishers.push_back({std::move(publisher), std::chrono::steady_clock::now()});
+    std::vector<IdlePublisher> publishers_to_check;
+    {
+        std::lock_guard lock(mutex);
+        publishers_to_check.swap(idle_publishers);
+    }
+    std::vector<IdlePublisher> usable_publishers;
+    for (auto & idle : publishers_to_check)
+        if (!idle.publisher->isReusable())
+            idle.publisher->disconnect();
+            ++num_discarded;
+        else
+            usable_publishers.push_back(std::move(idle));
+    }
+    if (num_discarded)
+        LOG_DEBUG(log, "Discarded {} idle producer connections, which are no longer usable", num_discarded);
+    std::vector<IdlePublisher> excess_publishers;
+    {
+        if (is_shutdown)
+            excess_publishers.swap(usable_publishers);
+        }
+        else
+        {
+            /// Publishers released in the meantime are more recent, so the checked ones go to the front.
+            idle_publishers.insert(
+                idle_publishers.begin(), std::make_move_iterator(usable_publishers.begin()), std::make_move_iterator(usable_publishers.end()));
+            /// The released ones may have filled the pool 
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `b0fd6fcf` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `6e02d07e` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

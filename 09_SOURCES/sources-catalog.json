@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "0ec07a61",
+    "sourceVersion": "9787798e",
     "license": "Apache-2.0",
-    "contentHash": "dd7882d2c7442838b1b37a981776ee652ab2f43840b7edef8ee1dff8f20dce80",
-    "lastHarvestedAt": "2026-12-16T17:10:26.227Z",
+    "contentHash": "c694b85c19b7895c5d30b8b128ea445ee00d25172f4128afb15a8079598953c0",
+    "lastHarvestedAt": "2026-12-16T18:14:21.143Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -4043,10 +4043,10 @@
     "repository": "GitoxideLabs/gitoxide",
     "platform": "github",
     "sourceUrl": "https://github.com/GitoxideLabs/gitoxide",
-    "sourceVersion": "820cd827",
+    "sourceVersion": "e3659d8b",
     "license": "Apache-2.0",
-    "contentHash": "c5c428965dccb774e37a42d0263aabb25c5c58ad66fdf19ebbd489fb79220092",
-    "lastHarvestedAt": "2026-12-15T02:21:33.666Z",
+    "contentHash": "4e3cb4f126d32a47184510d48fe6980466e1f913f70499ba95fa08db975c31b8",
+    "lastHarvestedAt": "2026-12-16T18:14:06.537Z",
     "learningId": "learn-github-gitoxidelabs-gitoxide"
   },
   "devhubapp-devhub": {
@@ -6073,10 +6073,10 @@
     "repository": "ClickHouse/ClickHouse",
     "platform": "github",
     "sourceUrl": "https://github.com/ClickHouse/ClickHouse",
-    "sourceVersion": "88ac4462",
+    "sourceVersion": "d6555ae3",
     "license": "Apache-2.0",
-    "contentHash": "5b4c2510f808af48483f9093b8886c071ce530d6dc6f5e4b8b5947a1c48b2f47",
-    "lastHarvestedAt": "2026-12-15T10:36:04.368Z",
+    "contentHash": "ab26343cd07256d6dbf2b7a35aae6c72ead0a0c64d5aa164bae9ce8899e41dd8",
+    "lastHarvestedAt": "2026-12-16T18:14:19.380Z",
     "learningId": "learn-github-clickhouse-clickhouse"
   },
   "dockview-dockview": {
@@ -7263,10 +7263,10 @@
     "repository": "nats-io/nats-server",
     "platform": "github",
     "sourceUrl": "https://github.com/nats-io/nats-server",
-    "sourceVersion": "db1a5960",
+    "sourceVersion": "5bae4c0d",
     "license": "Apache-2.0",
-    "contentHash": "7ab2acccfada39cab2d4166a9272ea12864d0bf28a4978fa9c39c4b67482581c",
-    "lastHarvestedAt": "2026-12-15T14:35:58.930Z",
+    "contentHash": "d366f0f18ad061c25ac23218f6a76fc417133221c39581a4a977b480daa1183c",
+    "lastHarvestedAt": "2026-12-16T18:14:14.617Z",
     "learningId": "learn-github-nats-io-nats-server"
   },
   "str4d-rage": {
@@ -11555,8 +11555,8 @@
     "sourceUrl": "https://huggingface.co/Pika-Labs/Pika-H3-Flex",
     "sourceVersion": "hf-pika-labs-pika-h3-flex",
     "license": "Open-Source",
-    "contentHash": "5207098bca3b84a02efa158753e94c7a6c224a41ba2620de3aff11ecaa17a1db",
-    "lastHarvestedAt": "2026-12-08T14:23:03.640Z",
+    "contentHash": "3e8f482178404868745c319f3202258d0a6a3ba31f36221fb3956ab68951d6db",
+    "lastHarvestedAt": "2026-12-16T18:14:03.964Z",
     "learningId": "learn-huggingface-pika-labs-pika-h3-flex"
   },
   "hf-liquidai-lfm3-audio-2b": {

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-16T18:02:10.932Z",
+  "last_updated": "2026-12-16T18:14:29.298Z",
   "total_records": 4230,
   "domains": {
     "A": {
@@ -14644,8 +14644,8 @@
       "title": "Technical Construction Intelligence: nats-io/nats-server Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nats-io-nats-server-technical-construction-intelligence-nats-io-nats-server-core.md",
       "repository": "nats-io/nats-server",
-      "content_hash": "a52694c7dd17173d1cf74831dc642f8c89ddf75d7ad97257ca7703e5433dbfe7",
-      "created_at": "2026-12-15T14:35:59.596Z"
+      "content_hash": "0b3fd4df1b61c254f4af86623add5676797c545e78dec98eee612056e6cf874e",
+      "created_at": "2026-12-16T18:14:15.283Z"
     },
     "DOM-D-3A6226D8": {
       "record_id": "DOM-D-3A6226D8",
@@ -14755,8 +14755,8 @@
       "title": "Technical Construction Intelligence: nats-io-nats-server-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nats-io-nats-server-learnings-technical-construction-intelligence-nats-io-nats-s.md",
       "repository": "nats-io-nats-server-learnings",
-      "content_hash": "7071cb441e13f98f5d5dbf5e5525ed82f5f4ef209934b744bbd703e2a40e2d3c",
-      "created_at": "2026-12-15T14:36:07.731Z"
+      "content_hash": "c78f032c3c2dd438d79e94f92a576bcdb7ccb52659efde46cdb02516e90f0aed",
+      "created_at": "2026-12-16T18:14:29.298Z"
     },
     "domain_intelligence-research-knowledge-intelligence-meta-llama-meta-llama-3-8b-instruct-core-invaria": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-meta-llama-meta-llama-3-8b-instruct-core-invaria",
@@ -17309,8 +17309,8 @@
       "title": "Architecture Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nucleoidai-nucleoid-architecture-intelligence-nucleoidai-nucleoid-core-invariant.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "9bdb69c5b1a53f57e6cbf8117f5dc130325a85c91cb6134ffbbaa719c0449d8a",
-      "created_at": "2026-12-16T17:10:27.227Z"
+      "content_hash": "d2678d21b026ee6455e1c8cb170e0654b1b570a18584167b637b0a9b4f6aeda7",
+      "created_at": "2026-12-16T18:14:21.813Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -22620,8 +22620,8 @@
       "title": "Architecture Intelligence: GitoxideLabs/gitoxide Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-gitoxidelabs-gitoxide-architecture-intelligence-gitoxidelabs-gitoxide-core-invar.md",
       "repository": "GitoxideLabs/gitoxide",
-      "content_hash": "4ad9792f21ba9d0056517cc50c2441f4ba76c5249285dcb0fc2ff10329db45a8",
-      "created_at": "2026-12-15T02:21:34.601Z"
+      "content_hash": "1a7a699f5acff6810111e375e8998f9e7dae6ac6e177ae61049ab1888d0da172",
+      "created_at": "2026-12-16T18:14:07.212Z"
     },
     "domain_intelligence-technical-construction-intelligence-melnixdev-seo-crawl-audit-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-melnixdev-seo-crawl-audit-core-invariants",
@@ -22638,8 +22638,8 @@
       "title": "Architecture Intelligence: gitoxidelabs-gitoxide-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-gitoxidelabs-gitoxide-learnings-architecture-intelligence-gitoxidelabs-gitoxide-.md",
       "repository": "gitoxidelabs-gitoxide-learnings",
-      "content_hash": "854824fdb75b048a510d997458c87e580339da126ef13b90a5900b832726ed9f",
-      "created_at": "2026-12-15T02:21:50.159Z"
+      "content_hash": "24a523166243b2d14cf60ed9470bdbfa103d2952906788b3ad1bf84f9b93c425",
+      "created_at": "2026-12-16T18:14:26.462Z"
     },
     "DOM-J-C5E210D6": {
       "record_id": "DOM-J-C5E210D6",
@@ -25974,8 +25974,8 @@
       "title": "Research & Knowledge Intelligence: Pika-Labs/Pika-H3-Flex Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-pika-labs-pika-h3-flex-research-knowledge-intelligence-pika-labs-pika-h3-flex.md",
       "repository": "Pika-Labs/Pika-H3-Flex",
-      "content_hash": "c224d0aa94d58e5be22a83bf764b89a61b072ac2fae24be4afc238c3a55fcc97",
-      "created_at": "2026-12-08T14:23:03.948Z"
+      "content_hash": "fd097820a57e1a43f5642f4cfd347810ce603d115cab5be06eafa0f644f4681a",
+      "created_at": "2026-12-16T18:14:04.331Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-pika-labs-pika-h3-flex-learnings-core-invaria": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-pika-labs-pika-h3-flex-learnings-core-invaria",
@@ -25983,8 +25983,8 @@
       "title": "Research & Knowledge Intelligence: hf-pika-labs-pika-h3-flex-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-pika-labs-pika-h3-flex-learnings-research-knowledge-intelligence-hf-pika-labs.md",
       "repository": "hf-pika-labs-pika-h3-flex-learnings",
-      "content_hash": "75a42e379d8f9ed90805743a0742ca0b98c41d9ff444475cd8f2e385a5d041eb",
-      "created_at": "2026-12-08T14:23:22.415Z"
+      "content_hash": "a1eddd855f99f5679aeaab50067e6aa19c9b65beacf0a4fedbd2df3562eb163b",
+      "created_at": "2026-12-16T18:14:27.426Z"
     },
     "domain_intelligence-technical-construction-intelligence-scrapy-scrapy-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-scrapy-scrapy-core-invariants",
@@ -42905,8 +42905,8 @@
       "title": "Architecture Intelligence: ClickHouse/ClickHouse Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-clickhouse-clickhouse-architecture-intelligence-clickhouse-clickhouse-core-invar.md",
       "repository": "ClickHouse/ClickHouse",
-      "content_hash": "97e3355f25b6106fb684493c5025c05d6223eea67ef0c4076a39abb619aea24d",
-      "created_at": "2026-12-14T05:15:41.283Z"
+      "content_hash": "8e26427bd66bbec86bb76ae7796728ba89ca2e4a05d7106610285cde3b006dca",
+      "created_at": "2026-12-16T18:14:20.059Z"
     },
     "domain_intelligence-design-intelligence-zenbu-labs-terminal-browser-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-zenbu-labs-terminal-browser-core-invariants",

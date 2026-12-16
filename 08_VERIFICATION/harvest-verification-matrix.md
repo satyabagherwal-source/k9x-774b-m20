@@ -19490,3 +19490,8 @@
 | `CYCLE-20261216-SOC7` | `2026-12-16T18:01:19.927Z` | `callstack/react-native-paper` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14459` | Yes (`49b610e3...`) |
 | `CYCLE-20261216-SV9J` | `2026-12-16T18:01:28.903Z` | `duckdb/duckdb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14460` | Yes (`f5df0bdd...`) |
 | `CYCLE-2026-12-16-PROJ-EVOLVE` | `2026-12-16T18:02:08.394Z` | `callstack-react-native-paper` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-023A91E7` [Domain H] | Yes (`16b98e16...`) |
+| `CYCLE-20261216-91V9` | `2026-12-16T18:14:03.957Z` | `Pika-Labs/Pika-H3-Flex` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-pika-labs-pika-h3-flex-learnings.md` | Yes (`3e8f4821...`) |
+| `CYCLE-20261216-93UR` | `2026-12-16T18:14:06.531Z` | `GitoxideLabs/gitoxide` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14461` | Yes (`4e3cb4f1...`) |
+| `CYCLE-20261216-9A37` | `2026-12-16T18:14:14.611Z` | `nats-io/nats-server` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14462` | Yes (`d366f0f1...`) |
+| `CYCLE-20261216-9DRH` | `2026-12-16T18:14:19.373Z` | `ClickHouse/ClickHouse` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14463` | Yes (`ab26343c...`) |
+| `CYCLE-20261216-9F4G` | `2026-12-16T18:14:21.136Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14464` | Yes (`c694b85c...`) |

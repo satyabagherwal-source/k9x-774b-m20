@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-16T18:01:28.919Z",
+  "last_updated": "2026-12-16T18:14:21.152Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3486,14 +3486,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nucleoidai-nucleoid",
-      "content_hash": "dd7882d2c7442838b1b37a981776ee652ab2f43840b7edef8ee1dff8f20dce80",
-      "verified_at": "2026-12-16T17:10:26.348Z",
+      "content_hash": "c694b85c19b7895c5d30b8b128ea445ee00d25172f4128afb15a8079598953c0",
+      "verified_at": "2026-12-16T18:14:21.152Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T17:10:26.348Z"
+      "last_updated": "2026-12-16T18:14:21.152Z"
     },
     "tusen-ai/naive-ui": {
       "repository": "tusen-ai/naive-ui",
@@ -6186,14 +6186,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-gitoxidelabs-gitoxide",
-      "content_hash": "c5c428965dccb774e37a42d0263aabb25c5c58ad66fdf19ebbd489fb79220092",
-      "verified_at": "2026-12-15T02:21:33.678Z",
+      "content_hash": "4e3cb4f126d32a47184510d48fe6980466e1f913f70499ba95fa08db975c31b8",
+      "verified_at": "2026-12-16T18:14:06.546Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-15T02:21:33.678Z"
+      "last_updated": "2026-12-16T18:14:06.546Z"
     },
     "devhubapp/devhub": {
       "repository": "devhubapp/devhub",
@@ -9231,14 +9231,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-clickhouse-clickhouse",
-      "content_hash": "5b4c2510f808af48483f9093b8886c071ce530d6dc6f5e4b8b5947a1c48b2f47",
-      "verified_at": "2026-12-15T10:36:04.379Z",
+      "content_hash": "ab26343cd07256d6dbf2b7a35aae6c72ead0a0c64d5aa164bae9ce8899e41dd8",
+      "verified_at": "2026-12-16T18:14:19.389Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-15T10:36:04.379Z"
+      "last_updated": "2026-12-16T18:14:19.389Z"
     },
     "dockview/dockview": {
       "repository": "dockview/dockview",
@@ -10941,14 +10941,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nats-io-nats-server",
-      "content_hash": "7ab2acccfada39cab2d4166a9272ea12864d0bf28a4978fa9c39c4b67482581c",
-      "verified_at": "2026-12-15T14:35:58.939Z",
+      "content_hash": "d366f0f18ad061c25ac23218f6a76fc417133221c39581a4a977b480daa1183c",
+      "verified_at": "2026-12-16T18:14:14.626Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-15T14:35:58.939Z"
+      "last_updated": "2026-12-16T18:14:14.626Z"
     },
     "str4d/rage": {
       "repository": "str4d/rage",
@@ -17376,14 +17376,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-pika-labs-pika-h3-flex",
-      "content_hash": "5207098bca3b84a02efa158753e94c7a6c224a41ba2620de3aff11ecaa17a1db",
-      "verified_at": "2026-12-08T14:23:03.649Z",
+      "content_hash": "3e8f482178404868745c319f3202258d0a6a3ba31f36221fb3956ab68951d6db",
+      "verified_at": "2026-12-16T18:14:03.982Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T14:23:03.649Z"
+      "last_updated": "2026-12-16T18:14:03.982Z"
     },
     "LiquidAI/LFM3-Audio-2B": {
       "repository": "LiquidAI/LFM3-Audio-2B",

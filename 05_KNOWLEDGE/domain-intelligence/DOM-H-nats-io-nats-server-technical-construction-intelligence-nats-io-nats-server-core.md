@@ -4,24 +4,24 @@
 {
   "source_repository": "nats-io/nats-server",
   "source_url": "https://github.com/nats-io/nats-server",
-  "source_version": "db1a5960",
+  "source_version": "5bae4c0d",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-15T14:35:59.287Z",
+  "timestamp": "2026-12-16T18:14:14.965Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-nats-io-nats-server",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [nats-io/nats-server](https://github.com/nats-io/nats-server) (Revision: `db1a5960`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-15T14:35:59.287Z`  
+> **Provenance**: Harvested from [nats-io/nats-server](https://github.com/nats-io/nats-server) (Revision: `5bae4c0d`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-16T18:14:14.965Z`  
 > **Learning ID**: `learn-github-nats-io-nats-server`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 65%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 66%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from nats-io/nats-server:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nats-io-nats-server-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/nats-io/nats-server](https://github.com/nats-io/nats-server))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-15T14:35:57.192Z  
+> **Harvest Timestamp**: 2026-12-16T18:14:12.911Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: High-Performance server for NATS.io, the cloud and edge native messaging system.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 21358 stars
+- **Stars / Engagement**: 21369 stars
 
 ---
 
@@ -2740,505 +2740,920 @@ func (l *Logger) Tracef(format string, v ...any) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `db1a5960` (2026-12-14)
-**Commit Message**: [FIXED] `consumer.checkPending` panic on redelivery count overflow
+### Incident Patch 1: `5bae4c0d` (2026-12-16)
+**Commit Message**: [FIXED] Queue subscriber unsubscribing could lose messages through a stream import (#9017)
 
-Signed-off-by: Daniele Sciascia <[REDACTED_EMAIL]>
+When a client unsubscribes, `client.unsubscribe` closes the subscription
+and
+removes its shadow subscriptions from the exporting account's sublist,
+but
+does not mark the shadow subscriptions closed. A shadow subscription is
+a copy
+with its own `closed` flag, so a publisher that matched one just before
+it was
+removed still passes the `isClosed()` check in `deliverMsg` and queues
+the
+message to the leaving client. The message is lost, because the client
+has
+already dropped the subscription and the next member of the queue group
+is
+never tried. Without an import, the same race is caught by
+`sub.isClosed()`.
 
-**File**: `server/consumer.go` (modified, +1/-1)
+This closes the shadow subscriptions together with the subscription,
+under
+the same lock.
+
+Testing:
+- Added `TestAccountImportQueueSubUnsubscribeClosesShadowSubs`, which
+checks
+that the shadow subscription is closed once the client unsubscribes. It
+  fails without the change.
+- Ran the reproducer from the issue for 20 seconds against builds with
+and
+without the change. With the members in the importing account, the build
+without the change lost 4 messages and the build with the change lost
+
+
+**File**: `server/accounts_test.go` (modified, +45/-0)
 ```diff
-@@ -6361,7 +6361,7 @@ func (o *consumer) checkPending() {
- 			}
- 			// This will be the index for the next backoff, will set to last element if needed.
- 			nbi := dc + 1
--			if dc+1 >= len(o.cfg.BackOff) {
-+			if dc >= len(o.cfg.BackOff)-1 {
- 				dc = len(o.cfg.BackOff) - 1
- 				nbi = dc
- 			}
-```
-
-**File**: `server/jetstream_consumer_test.go` (modified, +13/-0)
-```diff
-@@ -23,6 +23,7 @@ import (
- 	"encoding/json"
- 	"errors"
- 	"fmt"
-+	"math"
- 	"math/rand/v2"
- 	"net/url"
- 	os "os"
-@@ -993,6 +994,18 @@ func TestJetStreamConsumerIsFilterSubsetOf(t *testing.T) {
- 	}
+@@ -4961,3 +4961,48 @@ func TestAccountUserPermissionsAccountFunctionsNotResolved(t *testing.T) {
+ 	require_False(t, c.perms.sub.deny.HasInterest("deny."+hash+".x"))
+ 	require_True(t, c.perms.sub.deny.HasInterest("deny.{{account-hash()}}.x"))
  }
- 
-+func TestJetStreamConsumerCheckPendingNoPanicOnRedeliveryCountOverflow(t *testing.T) {
-+	o := &consumer{
-+		mset:    &stream{store: &memStore{}},
-+		cfg:     ConsumerConfig{AckWait: time.Second, BackOff: []time.Duration{time.Second, time.Hour}},
-+		pending: map[uint64]*Pending{1: {Sequence: 1, Timestamp: time.Now().Add(-time.Minute).UnixNano()}},
-+		rdc:     map[uint64]uint64{1: math.MaxInt},
-+		ptmr:    time.NewTimer(time.Hour),
-+	}
-+	defer o.ptmr.Stop()
-+	o.checkPending()
-+}
 +
- func TestJetStreamConsumerBackOff(t *testing.T) {
- 	s := RunBasicJetStreamServer(t)
- 	defer s.Shutdown()
-```
-
----
-
-### Incident Patch 2: `49777e3b` (2026-12-07)
-**Commit Message**: Fix auth callouts with invalid sentinel
-
-Signed-off-by: Neil Twigg <[REDACTED_EMAIL]>
-
-**File**: `server/auth.go` (modified, +7/-1)
-```diff
-@@ -724,10 +724,16 @@ func (s *Server) processClientOrLeafAuthentication(c *client, opts *Options, isR
- 		// to the auth callout service.
- 		if juc != nil && !acc.hasExternalAuth() {
- 			if !authorized {
--				s.sendAccountAuthErrorEvent(c, c.acc, reason)
-+				s.sendAccountAuthErrorEvent(c, acc, reason)
- 			}
- 			return
- 		}
-+		// In operator mode, a JWT is a sentinel for the account's auth callout.
-+		// It must pass local validation before any credentials are delegated.
-+		if juc != nil && !authorized {
-+			s.sendAccountAuthErrorEvent(c, acc, reason)
-+			return
-+		}
- 		// Check config-mode. The global account is a condition since users that
- 		// are not found in the config are implicitly bound to the global account.
- 		// This means those users should be implicitly delegated to auth callout
-```
-
-**File**: `server/auth_callout.go` (modified, +5/-0)
-```diff
-@@ -61,6 +61,11 @@ func (s *Server) processClientOrLeafCallout(c *client, opts *Options, proxyRequi
- 		}
- 	} else {
- 		acc = c.acc
-+		if isOperatorMode && !acc.hasExternalAuth() {
-+			errStr = fmt.Sprintf("%s not mapped to an external authorization account", c.kindString())
-+			s.Warnf(errStr)
-+			return false, errStr
-+		}
- 	}
- 	if acc == nil {
- 		// FIX for https://github.com/nats-io/nats-server/issues/7841
-```
-
-**File**: `server/auth_callout_test.go` (modified, +66/-0)
-```diff
-@@ -1318,6 +1318,72 @@ func createBasicAccount(t *testing.T, name string, accKp nkeys.KeyPair, addDeny
- 	return genCredsFile(t, ujwt, seed)
- }
- 
-+func TestAuthCalloutOperatorModeInvalidSentinelDoesNotCallout(t *testing.T) {
-+	_, spub := createKey(t)
-+	sysClaim := jwt.NewAccountClaims(spub)
-+	sysJWT, err := sysClaim.Encode(oKp)
-+	require_NoError(t, err)
-+
-+	akp, apub := createKey(t)
-+	authUser, authCreds := createAuthServiceUser(t, akp)
-+	defer removeFile(t, authCreds)
-+	authClaim := jwt.NewAccountClaims(apub)
-+	authClaim.EnableExternalAuthorization(authUser)
-+	authJWT, err := authClaim.Encode(oKp)
-+	require_NoError(t, err)
-+
-+	sentinel, err := nkeys.CreateUser()
-+	require_NoError(t, err)
-+	sentinelPub, err := sentinel.PublicKey()
-+	require_NoError(t, err)
-+	sentinelClaim := jwt.NewUserClaims(sentinelPub)
-+	sentinelClaim.Pub.Deny.Add(">")
-+	sentinelClaim.Sub.Deny.Add(">")
-+	sentinelJWT, err := sentinelClaim.Encode(akp)
-+	require_NoError(t, err)
-+
-+	conf := fmt.Sprintf(`
++func TestAccountImportQueueSubUnsubscribeClosesShadowSubs(t *testing.T) {
++	conf := createConfFile(t, []byte(`
 +		listen: 127.0.0.1:-1
-+		operator: %s
-+		system_account: %s
-+		resolver: MEM
-+		resolver_preload: {
-+			%s: %s
-+			%s: %s
++		accounts {
++			A { users: [{user: a, password: a}], exports: [{stream: "out.>"}] }
++			B { users: [{user: b, password: b}], imports: [{stream: {account: A, subject: "out.>"}}] }
 +		}
-+	`, ojwt, spub, apub, authJWT, spub, sysJWT)
++	`))
++	s, opts := RunServerWithConfig(conf)
++	defer s.Shutdown()
 +
-+	var callouts atomic.Uint32
-+	at := NewAuthTest(t, conf, func(_ *nats.Msg) {
-+		callouts.Add(1)
-+	}, nats.UserCredentials(authCreds))
-+	defer at.Cleanup()
++	nc := natsConnect(t, fmt.Sprintf("nats://b:b@%s:%d", opts.Host, opts.Port))
++	defer nc.Close()
 +
-+	globalRequests := make(chan struct{}, 1)
-+	sub, err := at.srv.gacc.subscribeInternal(AuthCalloutSubject, func(_ *subscription, _ *client, _ *Account, _, _ string, _ []byte) {
-+		globalRequests <- struct{}{}
-+	})
++	sub, err := nc.QueueSubscribeSync("out.x", "g")
 +	require_NoError(t, err)
-+	defer at.srv.gacc.unsubscribeInternal(sub)
++	require_NoError(t, nc.Flush())
 +
-+	other, _ := createKey(t)
-+	_, err = at.NewClient(
-+		nats.UserJWT(
-+			func() (string, error) { return sentinelJWT, nil },
-+			func(nonce []byte) ([]byte, error) { return other.Sign(nonce) },
-+		),
-+		nats.UserInfo("victim", "password"),
-+		nats.Token("token"),
-+	)
-+	require_Error(t, err)
-+	require_Equal(t, callouts.Load(), uint32(0))
-+	select {
-+	case <-globalRequests:
-+		t.Fatal("Invalid sentinel triggered an auth callout in the global account")
-+	case <-time.After(250 * time.Millisecond):
++	accA, err := s.lookupAccount("A")
++	require_NoError(t, err)
++
++	shadows := func() []*subscription {
++		r := accA.sl.Match("out.x")
++		var subs []*subscription
++		for _, qsubs := range r.qsubs {
++			subs = append(subs, qsubs...)
++		}
++		return subs
 +	}
-+}
++	stale := shadows()
++	require_Len(t, len(stale), 1)
++	require_False(t, stale[0].isClosed())
 +
- func createScopedUser(t *testing.T, accKp nkeys.KeyPair, sk nkeys.KeyPair) (creds string) {
- 	t.Helper()
- 	ukp, _ := nkeys.CreatePairWithAlg(nkeys.PrefixByteUser, sk.Algorithm())
++	require_NoError(t, sub.Unsubscribe())
++	require_NoError(t, nc.Flush())
++
++	checkFor(t, time.Second, 10*time.Millisecond, func() error {
++		if n := len(shadows()); n != 0 {
++			return fmt.Errorf("expected no shadow subscription, got %d", n)
++		}
++		return nil
++	})
++	require_True(t, stale[0].isClosed())
++}
+```
+
+**File**: `server/client.go` (modified, +3/-0)
+```diff
+@@ -3611,6 +3611,9 @@ func (c *client) unsubscribe(acc *Account, sub *subscription, force, remove bool
+ 		updateRoute = !isSpokeLeaf && (c.kind == CLIENT || c.kind == SYSTEM || c.kind == LEAF || c.kind == JETSTREAM) && c.srv != nil
+ 	}
+ 	sub.close()
++	for _, nsub := range shadowSubs {
++		nsub.close()
++	}
+ 	c.mu.Unlock()
+ 
+ 	// Process shadow subs if we have them.
 ```
 
 ---
 
-### Incident Patch 3: `a8c64455` (2026-12-15)
-**Commit Message**: [FIXED] Post-quantum upgrade fixes for callout, deleted accounts, varz (#9038)
+### Incident Patch 2: `8b80fd75` (2026-12-16)
+**Commit Message**: [FIXED] Raft node leaks its transport, queues and WAL when init fails (#8776)
 
-- **Auth callout**: in operator mode, `processClientOrLeafCallout`
-required `issuer_account` whenever a response wasn't signed by the
-callout account itself. Callout services that sign with a signing key
-and leave it unset worked on 2.14 and 2.15.3, so every user of one was
-refused after an upgrade; the Go (`synadia-io/callout.go`), Java
-(`jwt-utils`) and .NET (`NATS.Jwt`, `Synadia.AuthCallout`) helpers all
-leave `issuer_account` to the caller. Ed25519 signing keys may leave it
-unset again; PQ signers still have to name the account, and the error
-now says so.
-- **Deleted accounts**: `removeCb` only disables a deleted account and
-keeps its `claimJWT`, so an operator reload reapplied it and the account
-accepted connections again, and an `allowed_algorithms` reload
-re-enabled it through `checkExpiration`. Accounts the resolver deleted
-are now marked `removed`, which both reload paths skip until new claims
-arrive.
-- **Resolver tombstones**: after an upgrade, `.jwt.deleted` files
-written by 2.14/2.15 hold the account JWT, not a delete proof.
-`packWalk` sent them as tombstones on every sync and peers logged
-`
+When initRaftNode failed after building the node it only marked the node
+closed, and after a failure restoring the peer state not even that. The
+transport's internal client, its subscriptions and the WAL in cfg.Log
+stayed open, the node's six ipQueues stayed registered, and neither
+setupMetaGroup nor createRaftGroup stopped the WAL when startRaftNode
+returned an error. With the subscriptions still live, the append entries
+and vote requests sent to the group kept piling up in queues that
+nothing drained.
 
-**File**: `server/accounts.go` (modified, +11/-2)
+initRaftNode now takes ownership of cfg.Log. On an error after the node
+is built it shuts the node down and releases it as the run goroutine
+does on exit, which stops the WAL. If it fails earlier, for lack of a
+system account, it stops cfg.Log itself. initRaftNode and startRaftNode
+document this, so callers need no cleanup of their own once they have
+called startRaftNode.
+
+Depends on #8722
+
+**File**: `server/raft.go` (modified, +1/-0)
 ```diff
-@@ -98,7 +98,9 @@ type Account struct {
- 	jsLimits     map[string]JetStreamAccountLimits
- 	nrgAccount   string
- 	limits
--	expired        atomic.Bool
-+	expired atomic.Bool
-+	// Set when the resolver deleted the account, until a claims update applies new claims.
-+	removed        atomic.Bool
- 	incomplete     bool
- 	signingKeys    map[string]jwt.Scope
- 	signingKeyPubs map[string]string
-@@ -3787,7 +3789,8 @@ func (s *Server) updateAccountClaimsWithRefresh(a *Account, ac *jwt.AccountClaim
- 		a.mu.RLock()
- 		replaced := a.claimJWT != rawClaimJWT
- 		a.mu.RUnlock()
--		if replaced {
-+		// The claims of an account the resolver deleted aren't reapplied.
-+		if replaced || a.removed.Load() {
- 			a.cmu.Unlock()
- 			return nil
- 		}
-@@ -3847,6 +3850,8 @@ func (s *Server) updateAccountClaimsWithRefresh(a *Account, ac *jwt.AccountClaim
- 		// Stored before cmu is released below, so claims reapplied meanwhile aren't older ones.
- 		a.claimJWT = rawClaimJWT
+@@ -500,6 +500,7 @@ func (s *Server) initRaftNode(accName string, cfg *RaftConfig, labels pprofLabel
+ 	s.mu.RLock()
+ 	if s.sys == nil {
+ 		s.mu.RUnlock()
++		cfg.Log.Stop()
+ 		return nil, ErrNoSysAccount
  	}
-+	// New claims bring back an account the resolver deleted.
-+	a.removed.Store(false)
- 	// Clone to update, only select certain fields.
- 	old := &Account{
- 		Name:        a.Name,
-@@ -5064,6 +5069,10 @@ func removeCb(s *Server, pubKey string) {
- 	}
- 	a := v.(*Account)
- 	s.Debugf("Disable account %s due to remove", pubKey)
-+	// Under the claim-update lock, so a reload reapplying the old claims either finishes first or sees it.
-+	a.cmu.Lock()
-+	a.removed.Store(true)
-+	a.cmu.Unlock()
- 	a.mu.Lock()
- 	// lock out new clients
- 	a.msubs = 0
+ 	hash := s.sys.shash
 ```
 
-**File**: `server/auth_callout.go` (modified, +9/-4)
+**File**: `server/raft_helpers_test.go` (modified, +18/-2)
 ```diff
-@@ -206,13 +206,18 @@ func (s *Server) processClientOrLeafCallout(c *client, opts *Options, proxyRequi
- 			return nil, _EMPTY_, errors.New("auth callout violation: auth callout response is not for server")
- 		}
- 
--		// Always verify outer response issuer authorization (even when encrypted),
--		// enforcing the unified 2-step rule in operator mode.
-+		// Always verify outer response issuer authorization (even when encrypted).
- 		if isOperatorMode {
--			if (cr.IssuerAccount == _EMPTY_ && cr.Issuer != account) ||
--				(cr.IssuerAccount != _EMPTY_ && cr.IssuerAccount != account) {
-+			// A key other than the account must name the account as issuer account.
-+			// Ed25519 signing keys may leave it unset, as callout services did before PQ support.
-+			if cr.IssuerAccount == _EMPTY_ {
-+				if cr.Issuer != account && nkeys.Algorithm(cr.Issuer) != nkeys.AlgEd25519 {
-+					return nil, _EMPTY_, fmt.Errorf("auth callout response signed by %q must set issuer_account to the callout account %q", cr.Issuer, account)
-+				}
-+			} else if cr.IssuerAccount != account {
- 				return nil, _EMPTY_, fmt.Errorf("auth callout response issuer account %q is not the callout account", cr.IssuerAccount)
- 			}
-+			// The signer must be the callout account or one of its unscoped signing keys.
- 			if scope, ok, gen := acc.hasIssuerWithGen(cr.Issuer); !ok || scope != nil {
- 				return nil, _EMPTY_, errors.New("auth callout signing key is unknown")
- 			} else {
-```
-
-**File**: `server/auth_callout_test.go` (modified, +25/-6)
-```diff
-@@ -4223,10 +4223,12 @@ func TestAuthCalloutOperatorModeResponseIssuerAccountRequiresKnownSigner(t *test
- 	`, ojwt, spub, apub, authJwt, spub, sysJwt)
- 
- 	const (
--		accountToken      = "--ACCOUNT--"
--		signingKeyToken   = "--SK--"
--		forgedToken       = "--FORGED--"
--		wrongAccountToken = "--WRONG-ACCOUNT--"
-+		accountToken                   = "--ACCOUNT--"
-+		signingKeyToken                = "--SK--"
-+		signingKeyNoIssuerAccountToken = "--SK-NO-ISSUER-ACCOUNT--"
-+		forgedToken                    = "--FORGED--"
-+		forgedNoIssuerAccountToken     = "--FORGED-NO-ISSUER-ACCOUNT--"
-+		wrongAccountToken              = "--WRONG-ACCOUNT--"
- 	)
- 
- 	// A key that is neither the AUTH account nor one of its signing keys.
-@@ -4245,10 +4247,15 @@ func TestAuthCalloutOperatorModeResponseIssuerAccountRequiresKnownSigner(t *test
- 		case signingKeyToken:
- 			cr.IssuerAccount = apub
- 			signer = skKp
-+		case signingKeyNoIssuerAccountToken:
-+			// Services built before PQ support sign with a signing key without setting the issuer account.
-+			signer = skKp
- 		case forgedToken:
- 			// Asserts the AUTH account as issuer but is signed by an unknown key.
- 			cr.IssuerAccount = apub
- 			signer = forgedKp
-+		case forgedNoIssuerAccountToken:
-+			signer = forgedKp
- 		case wrongAccountToken:
- 			// Signed by the AUTH account but asserts another account as issuer.
- 			cr.IssuerAccount = otherPub
-@@ -4264,9 +4271,10 @@ func TestAuthCalloutOperatorModeResponseIssuerAccountRequiresKnownSigner(t *test
- 	ucreds := createBasicAccountUser(t, akp)
- 	defer removeFile(t, ucreds)
- 
--	// Responses signed by the account or its signing key are accepted.
-+	// Responses signed by the account or its signing key are accepted, with or without the issuer account.
- 	ac.Connect(nats.UserCredentials(ucreds), nats.Token(accountToken)).Close()
- 	ac.Connect(nats.UserCredentials(ucreds), nats.Token(signingKeyToken)).Close()
-+	ac.Connect(nats.UserCredentials(ucreds), nats.Token(signingKeyNoIssuerAccountToken)).Close()
- 
- 	l := &captureWarnLogger{warn: make(chan string, 10)}
- 	ac.srv.SetLogger(l, false, false)
-@@ -4276,6 +4284,7 @@ func TestAuthCalloutOperatorModeResponseIssuerAccountRequiresKnownSigner(t *test
- 	}{
- 		// A response signed by an unknown key must be rejected, even if it asserts the AUTH account.
- 		{forgedToken, "signing key is unknown"},
-+		{forgedNoIssuerAccountToken, "signing key is unknown"},
- 		// A response asserting another account as issuer must be rejected.
- 		{wrongAccountToken, fmt.Sprintf("issuer account %q is not the callout account", otherPub)},
- 	} {
-@@ -5462,16 +5471,26 @@ func TestAuthCalloutPQDualXKeyAndCutover(t *testing.T) {
- 	require_NoError(t, err)
- 	nc2.Close()
- 
--	// Outer response signed by P1 without IssuerAccount = A_old must be rejected.
-+	// Outer response signed by P1 without IssuerAccount = A_old must be rejected, saying what to set.
- 	mu.Lock()
- 	respSigner = accP1
- 	respIssAccount = ""
- 	mu.Unlock()
-+	l := &captureWarnLogger{warn: make(chan string, 10)}
-+	s.SetLogger(l, false, false)
- 	ncBad, err := nats.Connect(s.ClientURL(), nats.NoReconnect())
- 	if ncBad != nil {
- 		ncBad.Close()
- 	}
- 	require_Error(t, err)
-+	accP1ID, err := accP1.ID()
-+	require_NoError(t, err)
-+	select {
-+	case w := <-l.warn:
-+		require_Contains(t, w, fmt.Sprintf("signed by %q must set issuer_account to the callout account %q", accP1ID, accOldPub))
-+	case <-time.After(time.Second):
-+		t.Fatal("Expected a warning for the missing issuer account")
-+	}
- 
- 	// Outer response signed by a scoped UserScope signing key must be rejected.
- 	mu.Lock()
-```
-
-**File**: `server/dirstore.go` (modified, +7/-0)
-```diff
-@@ -296,6 +296,7 @@ func (store *DirJWTStore) packWalk(maxJWTs int, tombstones bool, cb func(partial
- 	store.Lock()
- 	dir := store.directory
- 	exp := store.expiration
-+	verifyDelete := store.verifyDelete
- 	store.Unlock()
- 	add := func(line string) {
- 		packMsg = append(packMsg, line)
-@@ -338,6 +339,12 @@ func (store *DirJWTStore) packWalk(maxJWTs int, tombstones bool, cb func(partial
- 				return err
- 			}
- 			pubKey := strings.TrimSuffix(filepath.Base(path), fileExtension+deletedSuffix)
-+			// Peers refuse a tombstone that isn't a valid delete proof, like the deleted JWT older versions kept.
-+			if verifyDelete != nil {
-+				if _, err := verifyDelete(pubKey, string(jwtBytes)); err != nil {
-+					return nil
-+				}
-+			}
- 			add(fmt.Sprintf("%s%s|%s", packTombstonePrefix, pubKey, string(jwtBytes)))
- 		}
- 		return nil
-```
-
-**File**: `server/jwt_test.go` (modified, +14/-0)
-```diff
-@@ -9446,12 +9446,18 @@ func TestJWTAccountNATSResolverSyncKeepsDeletedAccount(t *testing.T) {
- 	accKp, accPub := createKey(t)
- 	accJwt := encodeClaim(t, jwt.NewAccountClaims(accPub), accPub)
- 	accCreds := newUser(t, accKp)
-+	_, oldPub := createKey(t)
-+	oldJwt := encodeClaim(t, jwt.NewAccountClaims(oldPub), oldPub)
- 
- 	dirs := []string{t.TempDir(), t.TempDir(), t.TempDir()}
- 	for _, dir := range dirs {
- 		writeJWT(t, dir, syspub, sysJwt)
- 		writeJWT(t, dir, accPub, accJwt)
- 	}
-+	// An older version deleted this account on S1 and S2 by renaming its JWT, which isn't a delete proof.
-+	for _, dir := range dirs[:2] {
-+		require_NoError(t, os.WriteFile(filepath.Join(dir, oldPub+fileExtension+deletedSuffix), []byte(oldJwt), 0600))
-+	}
- 	conf := func(name, dir, routes string) string {
- 		return createConfFile(t, []byte(fmt.Sprintf(`
- 			listen: 127.0.0.1:-1
-@@ -9510,6 +9516,8 @@ func TestJWTAccountNATSResolverSyncKeepsDeletedAccount(t *testing.T) {
- 	// S3 comes back with the deleted account still on disk.
- 	s3, _ = RunServerWithConfig(conf3)
- 	defer s3.Shutdown()
-+	l := &captureErrorLogger{errCh: make(chan string, 100)}
-+	s3.SetLogger(l, false, false)
- 	checkClusterFormed(t, s1, s2, s3)
- 
- 	// Sync must apply the delete on S3, and not bring the account back on S1 and S2.
-@@ -9525,6 +9533,12 @@ func TestJWTAccountNATSResolverSyncKeepsDeletedAccount(t *testing.T) {
- 		_, err = nats.Connect(s.ClientURL(), nats.UserCredentials(accCreds), nats.NoReconnect())
- 		require_Error(t, err)
- 	}
-+	// The sync that applied the delete didn't send the older version's tombstone, which S3 would refuse.
-+	for len(l.errCh) > 0 {
-+		if e := <-l.errCh; strings.Contains(e, "Merging resulted in error") {
-+			t.Fatalf("Unexpected error: %s", e)
-+		}
-+	}
+@@ -500,13 +500,29 @@ func runServerWaitingForRouting(t *testing.T) *Server {
+ 	return RunServer(&o)
  }
  
- func TestJWTAccountLimitsMaxPayloadAsyncInfo(t *testing.T) {
-```
-
-**File**: `server/monitor.go` (modified, +0/-1)
-```diff
-@@ -1854,7 +1854,6 @@ func (s *Server) updateVarzConfigReloadableFields(v *Varz) {
- 	v.TrustedOperatorsClaim = opts.TrustedOperators
- 	v.AllowedAlgorithms = nil
- 	// Shown as accepted, with "ed25519" expanded to also include "ed25519-nkey".
--	// Read from the policy, since a reload sorts opts.AllowedAlgorithms in place to compare it.
- 	var expandedAlgs []string
- 	if p := s.allowedPolicy.Load(); p != nil {
- 		expandedAlgs = p.algs
-```
-
-**File**: `server/monitor_test.go` (modified, +4/-3)
-```diff
-@@ -394,13 +394,14 @@ func TestMonitorVarzAlgorithms(t *testing.T) {
- 
- 		changeCurrentConfigContentWithNewContent(t, conf, []byte(`
- 			listen: 127.0.0.1:-1
--			allowed_algorithms: ["ML-DSA-65", "ed25519-nkey"]
-+			allowed_algorithms: ["ed25519-nkey", "ML-DSA-65"]
- 		`))
- 		require_NoError(t, s.Reload())
- 		v, err = s.Varz(nil)
- 		require_NoError(t, err)
--		// A reload sorts list options to compare them.
--		require_Equal(t, strings.Join(v.AllowedAlgorithms, ","), "ML-DSA-65,ed25519-nkey")
-+		// Shown in the configured order, though a reload sorts list options to compare them.
-+		require_Equal(t, strings.Join(v.AllowedAlgorithms, ","), "ed25519-nkey,ML-DSA-65")
-+		require_Equal(t, strings.Join(s.getOpts().AllowedAlgorithms, ","), "ed25519-nkey,ML-DSA-65")
- 		// The server's own key is kept through a reload.
- 		require_Equal(t, strings.Join(v.KeyAlgorithms, ","), "ed25519")
- 	})
-```
-
-**File**: `server/reload.go` (modified, +8/-2)
-```diff
-@@ -798,7 +798,8 @@ func (s *Server) enforceAllowedAlgorithmsAfterReload() {
- 					acc.mu.RLock()
- 					unchanged := acc.claimJWT == claimJWT
- 					acc.mu.RUnlock()
--					if unchanged {
-+					// An account the resolver deleted stays expired.
-+					if unchanged && !acc.removed.Load() {
- 						acc.checkExpiration(&ac.ClaimsData)
- 					}
- 					acc.cmu.Unlock()
-@@ -2286,6 +2287,11 @@ func diffOptions(s *Server, oldOpts, newOpts *Options) ([]option, error) {
- 			oldValue = oldConfig.Field(i).Interface()
- 			newValue = newConfig.Field(i).Interface()
- 		)
-+		// Compared sorted, but kept in the configured order, which varz shows.
-+		if optName == "allowedalgorithms" {
-+			oldValue = slices.Clone(oldValue.([]string))
-+			newValue = slices.Clone(newValue.([]string))
+-// requireRaftNodeReleased checks that a stopped node closed its WAL and its
+-// commit file, if it had one, and is no longer registered with the server.
++// requireRaftNodeReleased checks that a stopped node closed its transport, WAL
++// and commit file, if it had one, and is no longer registered with the server,
++// nor are its queues.
+ func requireRaftNodeReleased(t *testing.T, s *Server, n *raft) {
+ 	t.Helper()
+ 	n.RLock()
++	tr := n.t.(*defaultTransport)
++	c, acc := tr.c, tr.acc
+ 	fs, cf := n.wal.(*fileStore), n.cf
++	subjects := []string{n.vsubj, n.vreply, n.asubj, n.areply}
++	queues := []string{n.reqs.name, n.votes.name, n.prop.name, n.entry.name, n.resp.name, n.apply.name}
+ 	n.RUnlock()
++	require_True(t, c == nil)
++	// Subscriptions are only removed while the server isn't shutting down.
++	if acc != nil && !s.isShuttingDown() {
++		for _, subject := range subjects {
++			require_Len(t, len(acc.sl.Match(subject).psubs), 0)
 +		}
- 		if err := imposeOrder(oldValue); err != nil {
- 			return nil, err
++	}
++	for _, name := range queues {
++		_, ok := s.ipQueues.Load(name)
++		require_False(t, ok)
++	}
+ 	require_True(t, fs.isClosed())
+ 	if cf != nil {
+ 		_, err := cf.Stat()
+```
+
+**File**: `server/raft_test.go` (modified, +16/-0)
+```diff
+@@ -11280,6 +11280,22 @@ func TestNRGReleasesWALWhenRunNotStarted(t *testing.T) {
+ 	requireRaftNodeReleased(t, s, n)
+ }
+ 
++func TestNRGReleasesWALOnInitNoSystemAccount(t *testing.T) {
++	o := DefaultTestOptions
++	o.Port = -1
++	o.NoSystemAccount = true
++	s := RunServer(&o)
++	defer s.Shutdown()
++
++	fs, err := newFileStore(FileStoreConfig{StoreDir: t.TempDir(), srv: s}, StreamConfig{Name: "RAFT", Storage: FileStorage})
++	require_NoError(t, err)
++	cfg := &RaftConfig{Name: "TEST", Store: t.TempDir(), Log: fs}
++
++	_, err = s.initRaftNode(globalAccountName, cfg, pprofLabels{})
++	require_Error(t, err, ErrNoSysAccount)
++	require_True(t, fs.isClosed())
++}
++
+ // createClusterWithoutJetStream creates a routed cluster without a meta group, which would be slow to elect under long election timeouts.
+ func createClusterWithoutJetStream(t *testing.T) *cluster {
+ 	modify := func(_, _, _, conf string) string { return strings.Replace(conf, "jetstream:", "#jetstream:", 1) }
+```
+
+---
+
+### Incident Patch 3: `87e5bab3` (2026-12-16)
+**Commit Message**: (2.16) [FIXED] Routing: possible duplicate delivery to plain subscriptions (#9048)
+
+This could happen in the following scenario:
+- Server A and B are routed
+- A plain subscription on "foo" and a queue subscription for group "bar"
+exist on A
+- A queue subscription on "foo" group "bar" exists on B
+- A message is published on "foo" with a client connected on server A
+- The message is delivered to the plain subscription, and the remote
+queue is picked as the queue subscriber for the queue group
+- While the message is routed, the queue subscription on server B
+unregisters
+- The server B, when receiving the message on "foo" for the queue "bar"
+doesn't find a queue subscriber on that group, but finds a routed
+interest for that queue group on server A, so it resends the message to
+server A
+- Server A receives this message and delivers to both the plain
+subscriber (causing a duplicate) and the queue subscriber
+
+This fix ensures that when server A receives the resent message, it
+skips processing of plain subscribers and deal only with queue
+subscribers.
+
+Note that if a server with the fix needs to resend a message because
+local interest no longer exists, if the only other servers are from an
+
+**File**: `server/client.go` (modified, +41/-8)
+```diff
+@@ -3734,7 +3734,7 @@ func (s *subscription) importTargetSubject(subj []byte) []byte {
+ }
+ 
+ // Create a message header for routes or leafnodes. Header and origin cluster aware.
+-func (c *client) msgHeaderForRouteOrLeaf(subj, reply []byte, rt *routeTarget, acc *Account, noOrigin bool) []byte {
++func (c *client) msgHeaderForRouteOrLeaf(subj, reply []byte, rt *routeTarget, acc *Account, noOrigin, allowSendFromRouteToRoute bool) []byte {
+ 	hasHeader := c.pa.hdr > 0
+ 	subclient := rt.sub.client
+ 	canReceiveHeader := subclient.headers
+@@ -3782,12 +3782,32 @@ func (c *client) msgHeaderForRouteOrLeaf(subj, reply []byte, rt *routeTarget, ac
+ 	mh = append(mh, ' ')
+ 
+ 	if len(rt.qs) > 0 {
++		// Unless allowSendFromRouteToRoute is true, if we come from a route and are
++		// sending to another route, it means that we are re-routing a failed delivery
++		// to queue subscribers. Therefore we need to make sure that the remote will
++		// skip processing of plain subscribers (otherwise it would result in duplicate
++		// deliveries) using a special marker.
++		// Connections that do not know about these markers should have been already
++		// excluded by the caller, but just make sure by checking the remote's
++		// protocol version.
++		skipPS := !allowSendFromRouteToRoute && c.kind == ROUTER && kind == ROUTER &&
++			subclient.opts.Protocol >= RouteProtoSkipPlainSubs
+ 		if len(reply) > 0 {
+-			mh = append(mh, "+ "...) // Signal that there is a reply.
++			// Signal that there is a reply.
++			if skipPS {
++				mh = append(mh, "- "...)
++			} else {
++				mh = append(mh, "+ "...)
++			}
+ 			mh = append(mh, reply...)
+ 			mh = append(mh, ' ')
+ 		} else {
+-			mh = append(mh, "| "...) // Only queues
++			// Only queues names, no reply.
++			if skipPS {
++				mh = append(mh, "/ "...)
++			} else {
++				mh = append(mh, "| "...)
++			}
  		}
-@@ -2423,7 +2429,7 @@ func diffOptions(s *Server, oldOpts, newOpts *Options) ([]option, error) {
+ 		mh = append(mh, rt.qs...)
+ 	} else if len(reply) > 0 {
+@@ -5648,14 +5668,19 @@ func (c *client) processMsgResults(acc *Account, r *SublistResult, msg, deliver,
+ 
+ 	mt, traceOnly := c.isMsgTraceEnabled()
+ 	importedFromService := flags&pmrMsgImportedFromService != 0
++	allowSendFromRouteToRoute := flags&pmrAllowSendFromRouteToRoute != 0
+ 
++	// If we are told to skip processing of plain subscribers, jump to queues.
++	if c.pa.skipPS {
++		goto processQueues
++	}
+ 	// Loop over all normal subscriptions that match.
+ 	for _, sub := range r.psubs {
+ 		// Check if this is a send to a ROUTER. We now process
+ 		// these after everything else.
+ 		switch sub.client.kind {
+ 		case ROUTER:
+-			if (c.kind != ROUTER && !c.isSpokeLeafNode()) || (flags&pmrAllowSendFromRouteToRoute != 0) {
++			if (c.kind != ROUTER && !c.isSpokeLeafNode()) || allowSendFromRouteToRoute {
+ 				c.addSubToRouteTargets(sub)
  			}
- 			diffOpts = append(diffOpts, &trustedOperatorsOption{})
- 		case "allowedalgorithms":
--			diffOpts = append(diffOpts, &allowedAlgorithmsOption{newValue: newValue.([]string)})
-+			diffOpts = append(diffOpts, &allowedAlgorithmsOption{newValue: newOpts.AllowedAlgorithms})
- 		case "maxpayload":
- 			diffOpts = append(diffOpts, &maxPayloadOption{newValue: newValue.(int32)})
- 		case "pinginterval":
+ 			continue
+@@ -5750,6 +5775,7 @@ func (c *client) processMsgResults(acc *Account, r *SublistResult, msg, deliver,
+ 		}
+ 	}
+ 
++processQueues:
+ 	// Set these up to optionally filter based on the queue lists.
+ 	// This is for messages received from routes which will have directed
+ 	// guidance on which queue groups we should deliver to.
+@@ -5800,7 +5826,7 @@ func (c *client) processMsgResults(acc *Account, r *SublistResult, msg, deliver,
+ 		}
+ 
+ 	selectQSub:
+-		// We will hold onto remote or lead qsubs when we are coming from
++		// We will hold onto route or leaf qsubs when we are coming from
+ 		// a route or a leaf node just in case we can no longer do local delivery.
+ 		var rsub, sub *subscription
+ 		var _ql [32]*subscription
+@@ -5822,6 +5848,13 @@ func (c *client) processMsgResults(acc *Account, r *SublistResult, msg, deliver,
+ 			for i := 0; i < len(qsubs); i++ {
+ 				sub = qsubs[i]
+ 				if dst := sub.client.kind; dst == LEAF || dst == ROUTER {
++					// Unless we are explicitly instructed to allow a send from a route to
++					// route, if we come from a route and about to select a route, make sure
++					// that the selected route understands the protocol that knows how to skip
++					// processing of plain subscribers.
++					if !allowSendFromRouteToRoute && dst == ROUTER && sub.client.opts.Protocol < RouteProtoSkipPlainSubs {
++						continue
++					}
+ 					if dst == LEAF && c.isIsolatedLeafDelivery(sub, leafOrigin, importedFromService) {
+ 						continue
+ 					}
+@@ -5874,7 +5907,7 @@ func (c *client) processMsgResults(acc *Account, r *SublistResult, msg, deliver,
+ 
+ 			// If we are a spoke leaf node make sure to not forward across routes.
+ 			// This mimics same behavior for normal subs above.
+-			if c.kind == LEAF && c.isSpokeLeafNode() && sub.client.kind == ROUTER {
++			if src == LEAF && c.isSpokeLeafNode() && sub.client.kind == ROUTER {
+ 				continue
+ 			}
+ 
+@@ -5959,7 +5992,7 @@ func (c *client) processMsgResults(acc *Account, r *SublistResult, msg, deliver,
+ 				}
+ 
+ 				// Make sure deliver is set if inbound from a route.
+-				if remapped && (c.kind == GATEWAY || c.kind == ROUTER || c.kind == LEAF) {
++				if remapped && (src == GATEWAY || src == ROUTER || src == LEAF) {
+ 					deliver = subj
+ 				}
+ 				// If we are mappi
+```
+
+**File**: `server/gateway_test.go` (modified, +228/-0)
+```diff
+@@ -8174,3 +8174,231 @@ func TestGatewayNoAccountUnsubWhileSwitchingToInterestOnlyMode(t *testing.T) {
+ 	require_NotNil(t, e)
+ 	checkGWInterestOnlyMode(t, sb, "A", globalAccountName)
+ }
++
++func TestGatewaySvcImportResponseNotDroppedDueToRouteToRoutePlainSubSuppression(t *testing.T) {
++	for _, test := range []struct {
++		name    string
++		s1IsOld bool
++		s2IsOld bool
++	}{
++		{"all new", false, false},
++		{"s1 is old", true, false},
++		{"s2 is old", false, true},
++		{"all old", true, true},
++	} {
++		t.Run(test.name, func(t *testing.T) {
++			gwconf := createConfFile(t, []byte(`
++				server_name: GW
++				listen: 127.0.0.1:-1
++				accounts: {
++					SERVICE {
++						users [{user: "svc", password: "pwd"}]
++						exports = [
++							{service: "req.*"}
++						]
++					}
++					REQUESTOR {
++						users [{user: "req", password: "pwd"}]
++						imports = [
++							{service: {account: "SERVICE", subject: "req.echo"}, to: "request"}
++						]
++					}
++				}
++				gateway {
++					listen: 127.0.0.1:-1
++					name: "GW"
++				}
++			`))
++			gw, gwo := RunServerWithConfig(gwconf)
++			defer gw.Shutdown()
++
++			tmpl := `
++				server_name: %s
++				listen: 127.0.0.1:-1
++				cluster {
++					name: LOCAL
++					listen: 127.0.0.1:-1
++					%s
++				}
++				accounts: {
++					SERVICE {
++						users [{user: "svc", password: "pwd"}]
++						exports = [
++							{service: "req.*"}
++						]
++					}
++					REQUESTOR {
++						users [{user: "req", password: "pwd"}]
++						imports = [
++							{service: {account: "SERVICE", subject: "req.echo"}, to: "request"}
++						]
++					}
++				}
++				gateway {
++					name: "LOCAL"
++					listen: 127.0.0.1:-1
++					gateways: [
++						{ name: GW, url: nats://svc:pwd@127.0.0.1:%d }
++					]
++				}
++			`
++			conf := createConfFile(t, fmt.Appendf(nil, tmpl, "S1", _EMPTY_, gwo.Gateway.Port))
++			o1 := LoadConfig(conf)
++			if test.s1IsOld {
++				o1.overrideProto = setServerProtoForTest(RouteProtoSkipPlainSubs - 1)
++			}
++			s1 := RunServer(o1)
++			defer s1.Shutdown()
++
++			waitForInboundGateways(t, s1, 1, time.Second)
++			waitForOutboundGateways(t, s1, 1, time.Second)
++			waitForInboundGateways(t, gw, 1, time.Second)
++			waitForOutboundGateways(t, gw, 1, time.Second)
++
++			routes := fmt.Sprintf("routes: [nats://127.0.0.1:%d]", o1.Cluster.Port)
++			conf = createConfFile(t, fmt.Appendf(nil, tmpl, "S2", routes, gwo.Gateway.Port))
++			o2 := LoadConfig(conf)
++			if test.s2IsOld {
++				o2.overrideProto = setServerProtoForTest(RouteProtoSkipPlainSubs - 1)
++			}
++			s2 := RunServer(o2)
++			defer s2.Shutdown()
++			checkClusterFormed(t, s1, s2)
++			waitForInboundGateways(t, gw, 2, time.Second)
++			waitForOutboundGateways(t, s2, 1, time.Second)
++
++			responder := natsConnect(t, gw.ClientURL(), nats.UserInfo("svc", "pwd"))
++			defer responder.Close()
++			natsSub(t, responder, "req.echo", func(m *nats.Msg) { m.Respond(m.Data) })
++			natsFlush(t, responder)
++
++			checkGWInterestOnlyModeInterestOn(t, s1, "GW", "SERVICE", "req.echo")
++			checkGWInterestOnlyModeInterestOn(t, s2, "GW", "SERVICE", "req.echo")
++
++			reqOnS1 := natsConnect(t, s1.ClientURL(), nats.UserInfo("req", "pwd"))
++			defer reqOnS1.Close()
++			qsub := natsQueueSubSync(t, reqOnS1, "my.replies", "queue")
++			sub := natsSubSync(t, reqOnS1, "my.replies")
++			natsFlush(t, reqOnS1)
++			checkSubInterest(t, s2, "REQUESTOR", "my.replies", time.Second)
++
++			requestor := natsConnect(t, s2.ClientURL(), nats.UserInfo("req", "pwd"))
++			defer requestor.Close()
++			rsub := natsSubSync(t, requestor, "my.replies")
++			// Do not flush, do not check interest. We want the case where the
++			// reply is mapped because the subscription is recent.
++
++			natsPubReq(t, requestor, "request", "my.replies", []byte("hello"))
++
++			for i, sub := range []*nats.Subscription{rsub, sub, qsub} {
++				resp, err := sub.NextMsg(time.Second)
++				if err != nil {
++					t.Logf("Failed to get message for sub[%d]", i)
++				}
++				require_NoError(t, err)
++				require_Equal(t, "hello", string(resp.Data))
++			}
++		})
++	}
++}
++
++func TestGatewayResponseNotDroppedDueToRouteToRoutePlainSubSuppression(t *testing.T) {
++	for _, test := range []struct {
++		name    string
++		s1IsOld bool
++		s2IsOld bool
++	}{
++		{"all new", false, false},
++		{"s1 is old", true, false},
++		{"s2 is old", false, true},
++		{"all old", true, true},
++	} {
++		t.Run(test.name, func(t *testing.T) {
++			gwconf := createConfFile(t, []byte(`
++				server_name: GW
++				listen: 127.0.0.1:-1
++				gateway {
++					listen: 127.0.0.1:-1
++					name: "GW"
++				}
++			`))
++			gw, gwo := RunServerWithConfig(gwconf)
++			defer gw.Shutdown()
++
++			tmpl := `
++				server_name: %s
++				listen: 127.0.0.1:-1
++				cluster {
++					name: LOCAL
++					listen: 127.0.0.1:-1
++					%s
++				}
++				gateway {
++					name: "LOCAL"
++					listen: 127.0.0.1:-1
++					gateways: [
++						{ name: GW, url: nats://127.0.0.1:%d }
++					]
++				}
++			`
++			conf := createConfFile(t, fmt.Appendf(nil, tmpl, "S1", _EMPTY_, gwo.Gateway.Port))
++			o1 := LoadConfig(conf)
++			if test.s1IsOld {
++				o1.overrideProt
+```
+
+**File**: `server/norace_2_test.go` (modified, +169/-0)
+```diff
+@@ -4066,3 +4066,172 @@ func TestNoRaceNoDroppedMsgOnSubCloseForRouteOrLeafDelivery(t *testing.T) {
+ 	check(&qs2Count)
+ 	check(&qs3Count)
+ }
++
++func TestNoRaceNoDuplicateForPlainSubDueToFailedRoutedDeliveryToQSub(t *testing.T) {
++	tmpl := `
++		listen: "127.0.0.1:-1"
++		server_name: "%s"
++		cluster {
++			name: "local"
++			listen: "127.0.0.1:-1"
++			%s
++		}
++	`
++	for _, test := range []struct {
++		name      string
++		oldServer bool
++	}{
++		{"same protocol", false},
++		{"different protocol", true},
++	} {
++		t.Run(test.name, func(t *testing.T) {
++			for _, msgsType := range []struct {
++				name    string
++				headers bool
++			}{
++				{"no headers", false},
++				{"with headers", true},
++			} {
++				t.Run(msgsType.name, func(t *testing.T) {
++					conf1 := createConfFile(t, fmt.Appendf(nil, tmpl, "A", _EMPTY_))
++					o1 := LoadConfig(conf1)
++					if test.oldServer {
++						o1.overrideProto = setServerProtoForTest(RouteProtoSkipPlainSubs - 1)
++					}
++					s1 := RunServer(o1)
++					defer s1.Shutdown()
++
++					conf2 := createConfFile(t, fmt.Appendf(nil, tmpl, "B",
++						fmt.Sprintf(`routes: ["nats://127.0.0.1:%d"]`, o1.Cluster.Port)))
++					s2, _ := RunServerWithConfig(conf2)
++					defer s2.Shutdown()
++
++					checkClusterFormed(t, s1, s2)
++					nc2 := natsConnect(t, s2.ClientURL())
++					defer nc2.Close()
++
++					var recvdLast atomic.Int32
++					keepTab := func(m *nats.Msg, count *atomic.Int64) {
++						if m.Subject == "foo.last" {
++							recvdLast.Add(1)
++						} else {
++							count.Add(1)
++						}
++					}
++
++					var q2SubCount atomic.Int64
++					qs2 := natsQueueSub(t, nc2, "foo.>", "queue2", func(m *nats.Msg) {
++						keepTab(m, &q2SubCount)
++					})
++					qs2.SetPendingLimits(-1, -1)
++					natsSubSync(t, nc2, "s2.interest.check")
++					natsFlush(t, nc2)
++
++					checkSubInterest(t, s1, globalAccountName, "s2.interest.check", time.Second)
++
++					nc1 := natsConnect(t, s1.ClientURL())
++					defer nc1.Close()
++
++					var q1SubCount atomic.Int64
++					qs1 := natsQueueSub(t, nc1, "foo.>", "queue1", func(m *nats.Msg) {
++						keepTab(m, &q1SubCount)
++					})
++					qs1.SetPendingLimits(-1, -1)
++					var q3SubCount atomic.Int64
++					qs3 := natsQueueSub(t, nc1, "foo.>", "queue3", func(m *nats.Msg) {
++						keepTab(m, &q3SubCount)
++					})
++					qs3.SetPendingLimits(-1, -1)
++					var plainSubCount atomic.Int64
++					ps := natsSub(t, nc1, "foo.>", func(m *nats.Msg) {
++						keepTab(m, &plainSubCount)
++					})
++					ps.SetPendingLimits(-1, -1)
++					natsSubSync(t, nc1, "s1.interest.check")
++					natsFlush(t, nc1)
++
++					checkSubInterest(t, s2, globalAccountName, "s1.interest.check", time.Second)
++
++					wg := sync.WaitGroup{}
++					wg.Add(1)
++					done := make(chan struct{})
++					go func() {
++						defer wg.Done()
++						for {
++							select {
++							case <-done:
++								nc2.Flush()
++								return
++							default:
++								qs := natsQueueSub(t, nc2, "foo.>", "queue1", func(_ *nats.Msg) {
++									q1SubCount.Add(1)
++								})
++								qs.Drain()
++							}
++						}
++					}()
++
++					var payload = []byte("hello")
++					var total = 10000
++
++					for i := 1; i <= total; i++ {
++						msg := nats.NewMsg(fmt.Sprintf("foo.%d", i))
++						msg.Data = payload
++						if msgsType.headers {
++							msg.Header.Set("SomeHeader", "SomeValue")
++						}
++						err := nc1.PublishMsg(msg)
++						require_NoError(t, err)
++						natsFlush(t, nc1)
++						// Message count received by plain sub should never be greater than "i"
++						if n := int(plainSubCount.Load()); n > i {
++							total = i
++							break
++						}
++					}
++
++					// Stop creation of queue subs on server B.
++					close(done)
++					wg.Wait()
++
++					// We want to make sure that the remote queue subscriber is fully
++					// unregistered from S1 before checking the counts.
++					acc := s1.globalAccount()
++					checkFor(t, time.Second, 15*time.Millisecond, func() error {
++						r := acc.sl.Match("foo.1")
++						for _, qsubs := range r.qsubs {
++							if string(qsubs[0].queue) == "queue1" && len(qsubs) > 1 {
++								return errors.New("remote queue still registered")
++							}
++						}
++						return nil
++					})
++
++					natsPub(t, nc1, "foo.last", []byte("last"))
++					checkFor(t, time.Second, 15*time.Millisecond, func() error {
++						if n := int(recvdLast.Load()); n != 4 {
++							return fmt.Errorf("Only %v out of 4 subscriptions have received the last message", n)
++						}
++						return nil
++					})
++
++					checkCount := func(count *atomic.Int64) {
++						t.Helper()
++						require_Equal(t, int(count.Load()), total)
++					}
++					checkCount(&plainSubCount)
++					checkCount(&q2SubCount)
++					checkCount(&q3SubCount)
++					// For q1SubCount, it is possible that we don't get the exact total
++					// because when a message was assigned to the queue sub on server B
++					// our test may have called Drain() after the server "picked" the
++					// queue subscription but before it was enqueued to the connection.
++					// So just make sure that we get at least 1/2 of the total and that
+
+```
+
+**File**: `server/parser.go` (modified, +2/-1)
+```diff
+@@ -55,6 +55,7 @@ type pubArg struct {
+ 	delivered bool // Only used for service imports
+ 	jsReply   bool // Only used for service imports, the original reply was a JetStream subject
+ 	respGrant bool // Only used for service imports, only allowed as a response by allow_responses
++	skipPS    bool // Skip delivery to plain subscribers
+ }
+ 
+ // Parser constants
+@@ -545,7 +546,7 @@ func (c *client) parse(buf []byte) error {
+ 			c.pa.arg, c.pa.pacache, c.pa.origin, c.pa.account, c.pa.subject, c.pa.mapped = nil, nil, nil, nil, nil, nil
+ 			c.pa.reply, c.pa.hdr, c.pa.size, c.pa.szb, c.pa.hdb, c.pa.queues = nil, -1, 0, nil, nil, nil
+ 			c.pa.trace = nil
+-			c.pa.delivered, c.pa.jsReply, c.pa.respGrant = false, false, false
++			c.pa.delivered, c.pa.jsReply, c.pa.respGrant, c.pa.skipPS = false, false, false, false
+ 			lmsg = false
+ 		case OP_A:
+ 			switch b {
+```
+
+**File**: `server/route.go` (modified, +13/-1)
+```diff
+@@ -231,7 +231,7 @@ func (c *client) processRoutedOriginClusterMsgArgs(arg []byte) error {
+ 		c.pa.szb = args[5]
+ 		c.pa.size = parseSize(args[5])
+ 	default:
+-		// args[2] is our reply indicator. Should be + or | normally.
++		// args[3] is our reply indicator. Should be + or | normally.
+ 		if len(args[3]) != 1 {
+ 			return fmt.Errorf("processRoutedOriginClusterMsgArgs Bad or Missing Reply Indicator: '%s'", args[3])
+ 		}
+@@ -240,6 +240,10 @@ func (c *client) processRoutedOriginClusterMsgArgs(arg []byte) error {
+ 			c.pa.reply = args[4]
+ 		case '|':
+ 			c.pa.reply = nil
++		case '-':
++			c.pa.reply, c.pa.skipPS = args[4], true
++		case '/':
++			c.pa.reply, c.pa.skipPS = nil, true
+ 		default:
+ 			return fmt.Errorf("processRoutedOriginClusterMsgArgs Bad or Missing Reply Indicator: '%s'", args[3])
+ 		}
+@@ -339,6 +343,10 @@ func (c *client) processRoutedHeaderMsgArgs(arg []byte) error {
+ 			c.pa.reply = args[3]
+ 		case '|':
+ 			c.pa.reply = nil
++		case '-':
++			c.pa.reply, c.pa.skipPS = args[3], true
++		case '/':
++			c.pa.reply, c.pa.skipPS = nil, true
+ 		default:
+ 			return fmt.Errorf("processRoutedHeaderMsgArgs Bad or Missing Reply Indicator: '%s'", args[2])
+ 		}
+@@ -433,6 +441,10 @@ func (c *client) processRoutedMsgArgs(arg []byte) error {
+ 			c.pa.reply = args[3]
+ 		case '|':
+ 			c.pa.reply = nil
++		case '-':
++			c.pa.reply, c.pa.skipPS = args[3], true
++		case '/':
++			c.pa.reply, c.pa.skipPS = nil, true
+ 		default:
+ 			return fmt.Errorf("processRoutedMsgArgs Bad or Missing Reply Indicator: '%s'", args[2])
+ 		}
+```
+
+**File**: `server/routes_test.go` (modified, +108/-27)
+```diff
+@@ -3596,16 +3596,21 @@ func TestRouteParseOriginClusterMsgArgs(t *testing.T) {
+ 		pacache string
+ 		reply   string
+ 		queues  [][]byte
++		skipPS  bool
+ 	}{
+-		{true, "ORIGIN foo 12 345\r\n", "MY_ACCOUNT foo", _EMPTY_, nil},
+-		{true, "ORIGIN foo bar 12 345\r\n", "MY_ACCOUNT foo", "bar", nil},
+-		{true, "ORIGIN foo + bar queue1 queue2 12 345\r\n", "MY_ACCOUNT foo", "bar", [][]byte{[]byte("queue1"), []byte("queue2")}},
+-		{true, "ORIGIN foo | queue1 queue2 12 345\r\n", "MY_ACCOUNT foo", _EMPTY_, [][]byte{[]byte("queue1"), []byte("queue2")}},
+-
+-		{false, "ORIGIN MY_ACCOUNT foo 12 345\r\n", "MY_ACCOUNT foo", _EMPTY_, nil},
+-		{false, "ORIGIN MY_ACCOUNT foo bar 12 345\r\n", "MY_ACCOUNT foo", "bar", nil},
+-		{false, "ORIGIN MY_ACCOUNT foo + bar queue1 queue2 12 345\r\n", "MY_ACCOUNT foo", "bar", [][]byte{[]byte("queue1"), []byte("queue2")}},
+-		{false, "ORIGIN MY_ACCOUNT foo | queue1 queue2 12 345\r\n", "MY_ACCOUNT foo", _EMPTY_, [][]byte{[]byte("queue1"), []byte("queue2")}},
++		{true, "ORIGIN foo 12 345\r\n", "MY_ACCOUNT foo", _EMPTY_, nil, false},
++		{true, "ORIGIN foo bar 12 345\r\n", "MY_ACCOUNT foo", "bar", nil, false},
++		{true, "ORIGIN foo + bar queue1 queue2 12 345\r\n", "MY_ACCOUNT foo", "bar", [][]byte{[]byte("queue1"), []byte("queue2")}, false},
++		{true, "ORIGIN foo - bar queue1 queue2 12 345\r\n", "MY_ACCOUNT foo", "bar", [][]byte{[]byte("queue1"), []byte("queue2")}, true},
++		{true, "ORIGIN foo | queue1 queue2 12 345\r\n", "MY_ACCOUNT foo", _EMPTY_, [][]byte{[]byte("queue1"), []byte("queue2")}, false},
++		{true, "ORIGIN foo / queue1 queue2 12 345\r\n", "MY_ACCOUNT foo", _EMPTY_, [][]byte{[]byte("queue1"), []byte("queue2")}, true},
++
++		{false, "ORIGIN MY_ACCOUNT foo 12 345\r\n", "MY_ACCOUNT foo", _EMPTY_, nil, false},
++		{false, "ORIGIN MY_ACCOUNT foo bar 12 345\r\n", "MY_ACCOUNT foo", "bar", nil, false},
++		{false, "ORIGIN MY_ACCOUNT foo + bar queue1 queue2 12 345\r\n", "MY_ACCOUNT foo", "bar", [][]byte{[]byte("queue1"), []byte("queue2")}, false},
++		{false, "ORIGIN MY_ACCOUNT foo - bar queue1 queue2 12 345\r\n", "MY_ACCOUNT foo", "bar", [][]byte{[]byte("queue1"), []byte("queue2")}, true},
++		{false, "ORIGIN MY_ACCOUNT foo | queue1 queue2 12 345\r\n", "MY_ACCOUNT foo", _EMPTY_, [][]byte{[]byte("queue1"), []byte("queue2")}, false},
++		{false, "ORIGIN MY_ACCOUNT foo / queue1 queue2 12 345\r\n", "MY_ACCOUNT foo", _EMPTY_, [][]byte{[]byte("queue1"), []byte("queue2")}, true},
+ 	} {
+ 		t.Run(test.args, func(t *testing.T) {
+ 			c := &client{kind: ROUTER, route: &route{}}
+@@ -3615,27 +3620,16 @@ func TestRouteParseOriginClusterMsgArgs(t *testing.T) {
+ 			if err := c.processRoutedOriginClusterMsgArgs([]byte(test.args)); err != nil {
+ 				t.Fatalf("Error processing: %v", err)
+ 			}
+-			if string(c.pa.origin) != "ORIGIN" {
+-				t.Fatalf("Invalid origin: %q", c.pa.origin)
+-			}
+-			if string(c.pa.account) != "MY_ACCOUNT" {
+-				t.Fatalf("Invalid account: %q", c.pa.account)
+-			}
+-			if string(c.pa.subject) != "foo" {
+-				t.Fatalf("Invalid subject: %q", c.pa.subject)
+-			}
+-			if string(c.pa.reply) != test.reply {
+-				t.Fatalf("Invalid reply: %q", c.pa.reply)
+-			}
++			require_Equal(t, string(c.pa.origin), "ORIGIN")
++			require_Equal(t, string(c.pa.account), "MY_ACCOUNT")
++			require_Equal(t, string(c.pa.subject), "foo")
++			require_Equal(t, string(c.pa.reply), test.reply)
+ 			if !reflect.DeepEqual(c.pa.queues, test.queues) {
+ 				t.Fatalf("Invalid queues: %v", c.pa.queues)
+ 			}
+-			if c.pa.hdr != 12 {
+-				t.Fatalf("Invalid header size: %v", c.pa.hdr)
+-			}
+-			if c.pa.size != 345 {
+-				t.Fatalf("Invalid size: %v", c.pa.size)
+-			}
++			require_Equal(t, c.pa.hdr, 12)
++			require_Equal(t, c.pa.size, 345)
++			require_Equal(t, c.pa.skipPS, test.skipPS)
+ 		})
+ 	}
+ }
+@@ -6083,3 +6077,90 @@ func TestRouteCompressionReconnectAfterWriteError(t *testing.T) {
+ 		})
+ 	}
+ }
++
++func TestRouteSvcImportResponseNotDroppedDueToRouteToRoutePlainSubSuppression(t *testing.T) {
++	tmpl := `
++		server_name: %s
++		listen: 127.0.0.1:-1
++		cluster {
++			name: local
++			listen: 127.0.0.1:-1
++			%s
++		}
++		accounts: {
++			SERVICE {
++				users [{user: "svc", password: "pwd"}]
++				exports = [
++					{service: "req.*"}
++				]
++			}
++			REQUESTOR {
++				users [{user: "req", password: "pwd"}]
++				imports = [
++					{service: {account: "SERVICE", subject: "req.echo"}, to: "request"}
++				]
++			}
++		}
++	`
++	for _, test := range []struct {
++		name    string
++		s1IsOld bool
++		s2IsOld bool
++	}{
++		{"all new", false, false},
++		{"s1 is old", true, false},
++		{"s2 is old", false, true},
++		{"all old", true, true},
++	} {
++		t.Run(test.name, func(t *testing.T) {
++			conf := createConfFile(t, fmt.Appendf(nil, tmpl, "S1", _EMPTY_))
++			o1 := LoadConfig(conf)
++			if test.s1IsOld {
++				o1.overrideProto = setServerProtoForTest(RouteProtoSkipPlainSubs - 1)
++			}
++			s1 := RunServer(o1)
++			defer s1.Shutdown()
++
++			routes := fmt.Sprintf("routes: [nats://127.0.0.1:%d]", o1.Cluster.Port)
++			conf = createConfFile(t, fmt.Appendf(nil, tmpl, "S2", routes)
+```
+
+**File**: `server/server.go` (modified, +5/-1)
+```diff
+@@ -77,14 +77,18 @@ const (
+ 	RouteProtoV2
+ 	// MsgTraceProto indicates that this server understands distributed message tracing.
+ 	MsgTraceProto
++	// RouteProtoSkipPlainSubs signals that the (route) connection knows how to
++	// handle an incoming message protocol with marker indicating that the server
++	// must skip processing of the plain subscribers.
++	RouteProtoSkipPlainSubs
+ )
+ 
+ // Will return the latest server-to-server protocol versions, unless the
+ // option to override it is set.
+ func (s *Server) getServerProto() int {
+ 	opts := s.getOpts()
+ 	// Initialize with the latest protocol version.
+-	proto := MsgTraceProto
++	proto := RouteProtoSkipPlainSubs
+ 	// For tests, we want to be able to make this server behave
+ 	// as an older server so check this option to see if we should override.
+ 	if opts.overrideProto < 0 {
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #9048** (2026-12-16): (2.16) [FIXED] Routing: possible duplicate delivery to plain subscriptions (@kozlovic)
+- **PR #9043** (2026-12-15): Update RELEASES.md for N-1 patch release changes (@bruth)
+- **PR #9042** (2026-12-16): De-flake TestMQTTClusterRetainedMsg (@ananyasaras)
 - **PR #9041** (2026-12-15): Update dependencies (@neilalexander)
+- **PR #9040** (2026-12-16): Replay purges that keep messages instead of skipping them while recovering (@marios-50)
 - **PR #9038** (2026-12-15): [FIXED] Post-quantum upgrade fixes for callout, deleted accounts, varz (@MauriceVanVeen)
-- **PR #9036** (2026-12-15): [TEST] Overlapping claims updates with the older one ending first (@MauriceVanVeen)
-- **PR #9031** (2026-12-13): Refuse older account claim updates in memory and serialize overlapping updates (#9029) (@derekcollison)
-- **PR #9024** (2026-12-11): [FIXED] Post-quantum follow-ups for reload, imports, resolvers and auth callout (@MauriceVanVeen)
-- **PR #9023** (2026-12-11): [FIXED] Stream imports and reloads racing an account claims update (@MauriceVanVeen)
 
 ---
 
@@ -3258,31 +3673,74 @@ written by 2.14/2.15 hold the account JWT, not a delete proof.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. [FIXED] `consumer.checkPending` panic on redelivery count overflow
+## X. [FIXED] Queue subscriber unsubscribing could lose messages through a stream impo
 
 **RULE**:
-When implementing operations in `server/consumer.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in nats-io/nats-server. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `server/accounts_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in nats-io/nats-server. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `db1a5960`: [FIXED] `consumer.checkPending` panic on redelivery count overflow. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `5bae4c0d`: [FIXED] Queue subscriber unsubscribing could lose messages through a stream import. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `server/consumer.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `server/accounts_test.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-			if dc >= len(o.cfg.BackOff)-1 {
+
+func TestAccountImportQueueSubUnsubscribeClosesShadowSubs(t *testing.T) {
+	conf := createConfFile(t, []byte(`
+		listen: 127.0.0.1:-1
+		accounts {
+			A { users: [{user: a, password: a}], exports: [{stream: "out.>"}] }
+			B { users: [{user: b, password: b}], imports: [{stream: {account: A, subject: "out.>"}}] }
+		}
+	`))
+	s, opts := RunServerWithConfig(conf)
+	defer s.Shutdown()
+
+	nc := natsConnect(t, fmt.Sprintf("nats://b:b@%s:%d", opts.Host, opts.Port))
+	defer nc.Close()
+
+	sub, err := nc.QueueSubscribeSync("out.x", "g")
+	require_NoError(t, err)
+	require_NoError(t, nc.Flush())
+
+	accA, err := s.lookupAccount("A")
+	require_NoError(t, err)
+
+	shadows := func() []*subscription {
+		r := accA.sl.Match("out.x")
+		var subs []*subscription
+		for _, qsubs := range r.qsubs {
+			subs = append(subs, qsubs...)
+		}
+		return subs
+	}
+	stale := shadows()
+	require_Len(t, len(stale), 1)
+	require_False(t, stale[0].isClosed())
+
+	require_NoError(t, sub.Unsubscribe())
+	require_NoError(t, nc.Flush())
+
+	checkFor(t, time.Second, 10*time.Millisecond, func() error {
+		if n := len(shadows()); n != 0 {
+			return fmt.Errorf("expected no shadow subscription, got %d", n)
+		}
+		return nil
+	})
+	require_True(t, stale[0].
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-			if dc+1 >= len(o.cfg.BackOff) {
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `db1a5960` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `5bae4c0d` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

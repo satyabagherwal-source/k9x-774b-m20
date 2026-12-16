@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-15T02:21:49.477Z",
+  "timestamp": "2026-12-16T18:14:25.965Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-gitoxidelabs-gitoxide-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [gitoxidelabs-gitoxide-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-15T02:21:49.477Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-16T18:14:25.965Z`  
 > **Learning ID**: `LEARN-EVO-gitoxidelabs-gitoxide-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/gitoxidelabs-gitoxide-learnings.md`  
 > **Source**: github ([https://github.com/GitoxideLabs/gitoxide](https://github.com/GitoxideLabs/gitoxide))  
-> **Source Version**: `820cd827`  
+> **Source Version**: `e3659d8b`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-15T02:21:31.566Z  
+> **Timestamp**: 2026-12-16T18:14:04.861Z  
 > **Learning ID**: `learn-github-gitoxidelabs-gitoxide`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/gitoxidelabs-gitoxide-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/GitoxideLabs/gitoxide](https://github.com/GitoxideLabs/gitoxide))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-15T02:21:31.424Z  
+> **Harvest Timestamp**: 2026-12-16T18:14:04.856Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: A tasteful, lean, fast & safe pure Rust implementation of Git
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 12249 stars
+- **Stars / Engagement**: 12253 stars
 
 ---
 
@@ -1661,11 +1661,14 @@ where
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #3338** (2026-12-14): **perf(gix-odb): avoid quadratic multi-pack index filtering**
-  *Symptoms*: I was using `jj` in a large monorepo with roughly **17,000 packs**. I measured **11.1 s on upstream and 3.8 ms with this patch**, roughly **2,920× faster** on that workload. It makes `jj status` and other commands not nearly as grating.  When refreshing the object database, `gix-odb` checks each pack index against the filenames already covered by the multi-pack index (MIDX). With 17,000 covered packs, searching a vector once per pack takes about 145 million filename comparisons. Collecting the borrowed filenames into a `HashSet<&Path>` makes filtering linear in the number of packs on average. Standalone indices still go through the existing size sort.  ### How filtering scales with pack count  I benchmarked the filename filtering separately on my M1 Max MBP with Rust 1.98.1 and `rustc -O`. Each pass builds the collection and checks every filename. All packs are covered by the MIDX. The table gives median time per pass across nine batches after warm-up, with directory I/O and MIDX parsing excluded.  | Stored packs | Upstream vector | Patched hash set | Speedup | | ---: | ---: | ---: | ---: | | 1 | 0.045 µs | 0.130 µs | 0.35× | | 10 | 2.92 µs | 1.16 µs | 2.52× | | 16 | 7.22 µs | 1.80 µs | 4.00× | | 32 | 28.4 µs | 3.65 µs | 7.78× | | 64 | 117 µs | 7.56 µs | 15.5× | | 256 | 1.82 ms | 29.1 µs | 62.5× | | 1,024 | 28.7 ms | 117 µs | 245× |  <details> <summary>Reproduce the filename-filter benchmark</summary>  Save as `filter.rs` and run `rustc --edition 2024 -O 
+- **Issue #3358** (2026-12-16): **fix(gix-fsmonitor): declare Rust 1.95 as the minimum supported version**
+  *Symptoms*:  > [!NOTE] > This PR was written by Claude Opus 5.5 in Claude Code, at Eliah Kagan's direction. The AI researched the history, made the change, and wrote the commit message and this description.  `gix-fsmonitor` and `gix-fsmonitor-daemon` both declare `rust-version = "1.88"`, but both need Rust 1.95. Even with default features, `gix-fsmonitor` depends on `gix-packetline` 0.24.2, which needs 1.95, as does `faster-hex` 2.1.0, which `gix-packetline` pulls in. `gix-fsmonitor-daemon` needs 1.95 through `gix` and many of its plumbing dependencies. This PR raises both declarations to 1.95.  **Motivation:** #3350 fixed the same mistake in `gix-notify`, found while reviewing #3349. Checking every workspace crate that declares less than 1.95 revealed that these two are wrong the same way. Neither crate's declared version is checked in CI.  **How it happened:** 945b52aa300665c69f0be80f8ae941505f2128b3 (#3211) raised `gix-packetline`'s `rust-version` to 1.95. Then 9a84a31eb6 and 2a13881fd3 (#3191) added `gix-fsmonitor` and `gix-fsmonitor-daemon` with 1.88, on top of #3211. `gix-fsmonitor` 0.1.0 was published with 1.88 in the release in 541b4db0a59644b617a8b706b83af23e0b17f7f3, alongside `gix-packetline` 0.24.2. `gix-fsmonitor-daemon` hasn't been released, so the commit is scoped to `gix-fsmonitor` alone.  **Verification** (aarch64 macOS): - With Rust 1.88, `cargo check --locked` fails before compiling anything for both crates. For `gix-fsmonitor` with default features it names
 
-- **Issue #3337** (2026-12-14): **fix(gix-glob)!: honor Git's case folding for brackets and escapes**
-  *Symptoms*: ## Tasks  This section is for Byron only. Models continuing this PR must not add, remove, check, uncheck, rename, or reorder checkboxes here.  - [ ] refackiew  ----  Everything below this line was generated by `Codex GPT-6`.  Created by Codex on behalf of Byron. Byron will review before this is ready to merge.  ## Supersedes  This is an independent fix for the pattern-matching differences reported through @Meloneat’s account. Supersedes https://github.com/GitoxideLabs/gitoxide/pull/3336  ## Problem  With `core.ignorecase=true`, Gitoxide could select different paths than Git when applying `.gitignore` or `.gitattributes` patterns. For example, `[d-b]` incorrectly ignored `c`, and `[B-y]` missed `[` even though it falls between the written ASCII endpoints. An uppercase escaped literal such as `pre\Q` also incorrectly matched `preQ`.  ## Relationship to Git  Git’s wildcard matcher folds ASCII input and ordinary pattern literals. It reads bracket members, range bounds, and escaped literals as written. A range tries the folded input and its uppercase form against the same ordered bounds. The fix restores agreement with `git check-ignore` and also applies to Git pathspecs, the patterns passed to commands such as `git ls-files`.  ## Solution  Keep pattern bytes intact while parsing, and fold ordinary literals when comparing them, including when scanning ahead after `*`. Compare ranges in their written order. The Git-backed fixtures now cover escapes, bracket members, and ranges, and
+- **Issue #3357** (2026-12-16): **Stabilize macOS fsmonitor and diff tests**
+  *Symptoms*: ## Tasks  This section is for Byron only. Models continuing this PR must not add, remove, check, uncheck, rename, or reorder checkboxes here.  - [x] refackiew  ----  Everything below this line was generated by `Codex GPT-6`.  Created by Codex on behalf of Byron. Byron will review before this is ready to merge.  ## Changes  - Let the linked-worktree, async, and symlink configuration interoperability tests follow a full-scan reply during startup. They still require an incremental reply, and the async test verifies that each frontend reports the unique file written for that attempt. [Main-branch macOS failure](https://github.com/GitoxideLabs/gitoxide/actions/runs/49773914063/job/153339820274) - Accept macOS's disconnected-socket error from the mock server when a test client times out before the next reply fragment. The client must still report a timeout. [macOS IPC failure](https://github.com/GitoxideLabs/gitoxide/actions/runs/49745613255/job/153245315245) - Give the recorded MyersMinimal regression input a ten-second completion deadline. The test now reports a timeout if the replay hangs. The instrumented CI run completed the replay in 3.001 seconds and failed the previous three-second assertion. [macOS diff failure](https://github.com/GitoxideLabs/gitoxide/actions/runs/49645617005/job/152904759709) - List `discard` and `clean` next to `reset` in the README's feature list.  ## Validation  - The original linked-worktree assertion failed in 1 of 96 local macOS attempts. The origi
+  **Post-Mortem & Fix Analysis**:
+  > <!-- codex-pull-request-review-summary --> <!-- codex-review-state:v1 {"code_review":{"commit_sha":"02b41763e7e00a75508ebcd61f0c25c6d6309044","has_any_findings":false,"has_unresolved_findings":false,"status":"completed"},"security_review":{"commit_sha":null,"has_any_findings":null,"has_unresolved_findings":null,"status":null}} -->  <details> <summary><strong>Codex Review Summary</strong>: ✅ Completed</summary>  This comment shows the latest Codex review activity on this pull request.  | Review | Status | Commit | Review trigger | | --- | --- | --- | --- | | 📝 **Code Review** | ✅ **Completed** <relative-time datetime="2026-12-16T11:53:02.308125Z">2026-12-16T11:53:02.308125Z</relative-time> | `02b4176` | PR opened |    <details> <summary>ℹ️ About Codex in GitHub</summary> <br/>  [Your team has set up Codex to review pull requests in this repo](https://chatgpt.com/codex/cloud/settings/general). Reviews are triggered when you - Open a pull request for review - Mark a draft as ready - Comm
+  > Merged forcefully as I only reorganized commits, with the tree staying as is which passed CI before.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1682,820 +1685,250 @@ where
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `3a37e639` (2026-12-14)
-**Commit Message**: fix(gix-status): keep scanning after worktree entry access errors (#3333)
+### Incident Patch 1: `fe35dfc7` (2026-12-16)
+**Commit Message**: fix(gix-fsmonitor): declare Rust 1.95 as the minimum supported version
 
-<!-- agent -->
-An inaccessible tracked file used to hide changes to readable siblings,
-including changes already queued in the same worker chunk. Let visitors handle
-a path-specific error while strict visitors continue to propagate it. The status
-iterator delivers these errors in both threading configurations, and the CLI
-prints their causes alongside the available status.
+`gix-fsmonitor` declared `rust-version = "1.88"`, but it needs Rust
+1.95, even with default features. Its `gix-packetline` 0.24.2
+dependency requires 1.95, as does `faster-hex` 2.1.0, which
+`gix-packetline` pulls in. With Rust 1.88,
+`cargo check --locked -p gix-fsmonitor` fails before compiling
+anything, naming those two packages. With `--all-features` the list
+grows to include `gix-notify`, `gix-parallel`, `gix-lock`, `gix-fs`,
+`gix-tempfile` and `parking_lot`. With Rust 1.95.0 it succeeds with
+default features and with `server`, `daemon` and `--all-features`.
 
-Preserve the index timestamp after an incomplete comparison so that refreshing
-an unrelated entry cannot hide a racily clean file. A dirty check can still use
-a known change, but requires a complete comparison to report a clean tree.
+`gix-fsmonitor-daemon` declared 1.88 too, and needs 1.95 through `gix`
+and many of its plumbing dependencies. It is raised here as well. It
+has not yet been released, so only `gix-fsmonitor` gets a changelog
+entry.
 
-Assisted-by: GPT 6.2 Astra
-Co-authored-by: GPT 6.2 Astra <[REDACTED_EMAIL]>
+Both crates were added with 1.88 in 9a84a31eb6 and 2a13881fd3 (#3191),
+on top of 945b52aa30 (#3211), which had already raised
+`gix-packetline` to 1.95. `gix-notify` came from the same PR with the
+same mismatch, fixed in a842ab96ca (#3350).
 
-**File**: `gitoxide-core/src/repository/status.rs` (modified, +8/-1)
+The mismatch shipped: `gix-fsmonitor` 0.1.0 was released in 541b4db0a5
+with `rust-version = "1.88"`, a
+
+**File**: `gix-fsmonitor-daemon/Cargo.toml` (modified, +1/-1)
 ```diff
-@@ -134,7 +134,14 @@ pub fn show(
-         .into_iter(pathspecs)?;
- 
-     for item in iter.by_ref() {
--        let item = item?;
-+        let item = match item {
-+            Ok(item) => item,
-+            Err(error) if error.error().is::<status::plumbing::EntryError>() => {
-+                writeln!(err, "warning: {}: {}", error.error(), error.probable_cause()).or_error()?;
-+                continue;
-+            }
-+            Err(error) => return Err(error),
-+        };
-         match item {
-             status::Item::TreeIndex(change) => {
-                 let location = change.location();
+@@ -4,7 +4,7 @@ lints.workspace = true
+ name = "gix-fsmonitor-daemon"
+ version = "0.1.0"
+ edition = "2024"
+-rust-version = "1.88"
++rust-version = "1.95"
+ license = "MIT OR Apache-2.0"
+ description = "A filesystem monitor daemon implementing Git hook v2 and native IPC"
+ repository = "https://github.com/GitoxideLabs/gitoxide"
 ```
 
-**File**: `gix-status/src/index_as_worktree/function.rs` (modified, +35/-13)
+**File**: `gix-fsmonitor/Cargo.toml` (modified, +1/-1)
 ```diff
-@@ -41,7 +41,8 @@ use crate::{
- ///
- /// `objects` is used to access the version of an object in the object database for direct comparison.
- /// `should_interrupt` requests cancellation when it returns `true`. The outcome counts the entries
--/// processed so far.
-+/// processed so far. Worktree access failures go to [`VisitEntry::visit_entry_error`]. A collector
-+/// that continues after a failure must preserve the index timestamp to keep racy entries detectable.
- ///
- /// **It's important to note that the `index` should have its [timestamp updated](gix_index::State::set_timestamp()) with a timestamp
- /// from just before making this call *if* [entries were updated](Outcome::entries_to_update)**
-@@ -384,14 +385,16 @@ impl<'index> State<'_, 'index> {
-     where
-         Find: gix_object::Find,
-     {
--        let worktree_path = match self.path_stack.verified_path(gix_path::from_bstr(rela_path)?.as_ref()) {
-+        let relative = gix_path::from_byte_slice(rela_path)?;
-+        let worktree_path = match self.path_stack.verified_path(relative) {
-             Ok(path) => path,
-             Err(err) if crate::stack::is_symlink_step_error(&err) => return Ok(Some(Change::Removed.into())),
-             Err(err) if gix_fs::io_err::is_not_found(err.kind(), err.raw_os_error()) => {
-                 return Ok(Some(Change::Removed.into()));
-             }
-             Err(err) => {
--                return Err(err.and_raise(message!("Could not access worktree path {rela_path:?}")));
-+                let path = self.path_stack.inner.root().join(relative);
-+                return Err(err.and_raise(crate::EntryError::new(&path, "access worktree path")));
-             }
-         };
- 
-@@ -513,7 +516,15 @@ impl<'index> State<'_, 'index> {
-             odb_reads: self.odb_reads,
-             odb_bytes: self.odb_bytes,
-         };
--        let content_change = diff.compare_blobs(entry, file_size_bytes, fetch_data, &mut self.buf2)?;
-+        let content_change = diff
-+            .compare_blobs(entry, file_size_bytes, fetch_data, &mut self.buf2)
-+            .map_err(|err| {
-+                if !err.is_cancelled() && err.downcast_any_ref::<super::traits::read_data::ReadError>().is_some() {
-+                    err.and_raise(crate::EntryError::new(worktree_path, "read worktree file"))
-+                } else {
-+                    err
-+                }
-+            })?;
-         // This file is racy clean! Set the size to 0 so we keep detecting this as the file is updated.
-         if content_change.is_some() || executable_bit_changed {
-             let set_entry_stat_size_zero = content_change.is_some() && racy_clean;
-@@ -550,7 +561,14 @@ impl<'index, T, U, C: VisitEntry<'index, ContentChange = T, SubmoduleStatus = U>
- 
-     fn feed(&mut self, items: Self::Input) -> Result<Self::FeedProduce> {
-         for item in items {
--            let (entry, entry_index, path, status) = item?;
-+            let (entry, entry_index, path, status) = match item {
-+                Ok(record) => record,
-+                Err(err) if err.error().is::<crate::EntryError>() => {
-+                    self.collector.visit_entry_error(err)?;
-+                    continue;
-+                }
-+                Err(err) => return Err(err),
-+            };
-             self.collector
-                 .visit_entry(self.entries, entry, entry_index, path, status);
-         }
-@@ -606,7 +624,7 @@ where
-         // TODO: what to do about precompose unicode and ignore_case for symlinks
-         let out = if is_symlink && self.core_symlinks {
-             let symlink_path = gix_path::to_unix_separators_on_windows(gix_path::into_bstr(
--                std::fs::read_link(self.path).map_err(gix_hash::io::from_std_io)?,
-+                std::fs::read_link(self.path).or_raise(|| crate::EntryError::new(self.path, "read symbolic link"))?,
-             )?);
-             self.buf.extend_from_slice(&symlink_path);
-             self.worktree_bytes.fetch_add(self.buf.len() as u64, Ordering::Relaxed);
-@@ -620,12 +638,19 @@ where
-             let platform = self
-                 .attr_stack
-                 .at_entry(self.rela_path, Some(self.entry.mode), &self.objects)
--                .map_err(gix_hash::io::from_std_io)?;
--            let file = std::fs::File::open(self.path).map_err(gix_hash::io::from_std_io)?;
-+                .map_err(|err| {
-+                    if err.raw_os_error().is_some() {
-+                        err.and_raise(crate::EntryError::new(self.path, "load attributes for worktree file"))
-+                    } else {
-+                        err.raise()
-+                    }
-+                })?;
-+            let file =
-+                std::fs::File::open(self.path).or_raise(|| crate::EntryError::new(self.path, "open worktree file"))?;
-             let out = self
-                 .filter
-                 .convert_to_git(
--                    file,
-+                    super::traits::read_data::WorktreeFile(file),
-                     gix_path::from_bstr(s
+@@ -4,7 +4,7 @@ lints.workspace = true
+ name = "gix-fsmonitor"
+ version = "0.1.0"
+ edition = "2024"
+-rust-version = "1.88"
++rust-version = "1.95"
+ license = "MIT OR Apache-2.0"
+ description = "Git filesystem monitor clients and an embeddable server"
+ repository = "https://github.com/GitoxideLabs/gitoxide"
 ```
 
-**File**: `gix-status/src/index_as_worktree/traits.rs` (modified, +57/-1)
+---
+
+### Incident Patch 2: `a842ab96` (2026-12-16)
+**Commit Message**: fix(gix-notify): declare Rust 1.95 as the minimum supported version
+
+`gix-notify` declared `rust-version = "1.88"`, but it needs Rust 1.95 on
+every platform. It always depends on `gix-parallel` 0.50.2, which
+requires 1.95, as do `parking_lot` 0.13.0, `parking_lot_core` 0.10.0
+and `lock_api` 0.5.0, which `gix-parallel` pulls in. With Rust 1.88,
+`cargo check --locked -p gix-notify` fails before compiling anything,
+naming those four packages. With Rust 1.95.0 it succeeds, natively and
+for `x86_64-unknown-freebsd`, with and without the `async` feature.
+
+The mismatch came from two changes landing close together:
+
+- 945b52aa30 (#3211) upgraded `parking_lot` to 0.13.0 and raised
+  `rust-version` to 1.95 in 48 workspace packages, including
+  `gix-parallel`. `gix-notify` was not yet in the workspace there.
+- 1ac8fe18d7 (#3191) added `gix-notify` with `rust-version = "1.88"`
+  and a `gix-parallel` dependency. Its branch was rebased onto the
+  merge of #3211 before being merged, but its `rust-version` was kept.
+
+The mismatch shipped: `gix-notify` 0.1.0 was released in 541b4db0a5
+with `rust-version = "1.88"`, alongside `gix-parallel` 0.50.2, which
+requires 1.95.
+
+No check caught this because `
+
+**File**: `gix-notify/Cargo.toml` (modified, +1/-1)
 ```diff
-@@ -55,9 +55,35 @@ pub mod read_data {
+@@ -8,7 +8,7 @@ license = "MIT OR Apache-2.0"
+ description = "Bounded filesystem notifications for long-running applications"
+ authors = ["Sebastian Thiel <sebastian.thiel@icloud.com>"]
+ edition = "2024"
+-rust-version = "1.88"
++rust-version = "1.95"
+ include = ["/src/**/*", "/examples/**/*", "/LICENSE-*"]
  
-     use crate::AtomicU64;
- 
-+    // Keep errors from reading the input distinguishable from filter-process and object database errors.
-+    pub(crate) struct WorktreeFile(pub std::fs::File);
-+
-+    #[derive(Debug)]
-+    pub(crate) struct ReadError(std::io::Error);
-+
-+    impl std::fmt::Display for ReadError {
-+        fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-+            self.0.fmt(f)
-+        }
-+    }
-+
-+    impl std::error::Error for ReadError {
-+        fn source(&self) -> Option<&(dyn std::error::Error + 'static)> {
-+            Some(&self.0)
-+        }
-+    }
-+
-+    impl Read for WorktreeFile {
-+        fn read(&mut self, buf: &mut [u8]) -> std::io::Result<usize> {
-+            self.0
-+                .read(buf)
-+                .map_err(|err| std::io::Error::new(err.kind(), ReadError(err)))
-+        }
-+    }
-+
-     /// A stream with worktree file data.
-     pub struct Stream<'a> {
--        pub(crate) inner: ToGitOutcome<'a, std::fs::File>,
-+        pub(crate) inner: ToGitOutcome<'a, WorktreeFile>,
-         /// Counter of consumed worktree bytes.
-         pub(crate) bytes: Option<&'a AtomicU64>,
-         /// Expected length of an unconverted file, from metadata that may already be stale.
-@@ -122,6 +148,36 @@ pub mod read_data {
-             Ok(n)
-         }
-     }
-+
-+    #[cfg(all(test, unix))]
-+    mod tests {
-+        use std::io::ErrorKind;
-+
-+        use super::{ReadError, Stream, ToGitOutcome, WorktreeFile};
-+
-+        #[test]
-+        fn a_worktree_read_failure_retains_its_origin_through_hashing() -> gix_error::TestResult {
-+            let dir = gix_testtools::tempfile::tempdir()?;
-+            // A directory can be opened on Unix, but reading it as a regular file fails.
-+            let mut stream = Stream {
-+                inner: ToGitOutcome::Unchanged(WorktreeFile(std::fs::File::open(dir.path())?)),
-+                bytes: None,
-+                len: Some(1),
-+            };
-+            let err = stream
-+                .hash(gix_testtools::object_hash(), &mut Vec::new())
-+                .expect_err("a native read failure is not treated as a short read");
-+            let source = err
-+                .downcast_any_ref::<ReadError>()
-+                .expect("the hashing error still identifies the worktree input as its origin");
-+            assert_eq!(
-+                source.0.kind(),
-+                ErrorKind::IsADirectory,
-+                "the native I/O cause is retained"
-+            );
-+            Ok(())
-+        }
-+    }
- }
- 
- /// Compares to blobs by comparing their size and oid, and only looks at the file if
+ [package.metadata.qa]
 ```
 
-**File**: `gix-status/src/index_as_worktree/types.rs` (modified, +7/-0)
-```diff
-@@ -1,4 +1,5 @@
- use bstr::BStr;
-+use gix_error::Result;
- use gix_index::entry;
- 
- /// Options that control how the index status with a worktree is computed.
-@@ -235,6 +236,12 @@ pub trait VisitEntry<'index> {
-     type ContentChange;
-     /// Data obtained when checking the submodule status.
-     type SubmoduleStatus;
-+    /// Handle a failure local to one worktree entry. Return `Ok(())` to continue without a
-+    /// status or index update for that entry. The default propagates the error.
-+    fn visit_entry_error(&mut self, error: gix_error::Error) -> Result<()> {
-+        Err(error)
-+    }
-+
-     /// Observe the `status` of `entry` at the repository-relative `rela_path` at `entry_index`
-     /// (for accessing `entry` and surrounding in the complete list of `entries`).
-     fn visit_entry(
-```
+---
 
-**File**: `gix-status/src/index_as_worktree_with_renames/mod.rs` (modified, +19/-5)
-```diff
-@@ -73,7 +73,7 @@ pub(super) mod function {
-     {
-         let collector_stopped = AtomicBool::new(false);
-         let interrupted = || collector_stopped.load(Ordering::Relaxed) || should_interrupt();
--        let mut visit_entry = |entry| {
-+        let visit_entry = |collector: &mut dyn VisitEntry<'index, ContentChange = T, SubmoduleStatus = U>, entry| {
-             let action = collector.visit_entry(entry);
-             if action.is_break() {
-                 collector_stopped.store(true, Ordering::Relaxed);
-@@ -219,6 +219,10 @@ pub(super) mod function {
-                             return Ok(ControlFlow::Break(()));
-                         }
-                         let (change, location) = match event {
-+                            Event::EntryError(err) => {
-+                                collector.visit_entry_error(err)?;
-+                                continue;
-+                            }
-                             Event::IndexEntry(record) => {
-                                 let location = Cow::Borrowed(record.relative_path);
-                                 (ModificationOrDirwalkEntry::Modification(record), location)
-@@ -248,7 +252,7 @@ pub(super) mod function {
-                         if let Some(v) = entries_for_sorting.as_mut() {
-                             v.push((change, location));
-                         } else if let Some(change) = tracker.try_push_change(change, location.as_ref())
--                            && visit_entry(rewrite::change_to_entry(change, entries)).is_break()
-+                            && visit_entry(collector, rewrite::change_to_entry(change, entries)).is_break()
-                         {
-                             break;
-                         }
-@@ -321,7 +325,7 @@ pub(super) mod function {
-                                     v.push(entry);
-                                     ControlFlow::Continue(())
-                                 } else {
--                                    visit_entry(entry)
-+                                    visit_entry(collector, entry)
-                                 }
-                             },
-                             &mut ctx.resource_cache,
-@@ -344,6 +348,10 @@ pub(super) mod function {
-                     let mut entries_for_sorting = options.sorting.map(|_| Vec::new());
-                     for event in rx {
-                         let entry = match event {
-+                            Event::EntryError(err) => {
-+                                collector.visit_entry_error(err)?;
-+                                continue;
-+                            }
-                             Event::IndexEntry(record) => Entry::Modification {
-                                 entries,
-                                 entry: record.entry,
-@@ -359,7 +367,7 @@ pub(super) mod function {
- 
-                         if let Some(v) = entries_for_sorting.as_mut() {
-                             v.push(entry);
--                        } else if visit_entry(entry).is_break() {
-+                        } else if visit_entry(collector, entry).is_break() {
-                             break;
-                         }
-                     }
-@@ -391,7 +399,7 @@ pub(super) mod function {
-             if let Some(mut entries) = entries_for_sorting {
-                 entries.sort_by(|a, b| a.destination_rela_path().cmp(b.destination_rela_path()));
-                 for entry in entries {
--                    if visit_entry(entry).is_break() {
-+                    if visit_entry(collector, entry).is_break() {
-                         bail!(cancelled("Interrupted"));
-                     }
-                 }
-@@ -406,6 +414,7 @@ pub(super) mod function {
-     }
- 
-     enum Event<'index, T, U> {
-+        EntryError(gix_error::Error),
-         IndexEntry(crate::index_as_worktree::Record<'index, T, U>),
-         DirEntry(gix_dir::Entry, Option<gix_dir::entry::Status>),
-     }
-@@ -427,6 +436,11 @@ pub(super) mod function {
-             type ContentChange = T;
-             type SubmoduleStatus = U;
- 
-+            fn visit_entry_error(&mut self, error: gix_error::Error) -> gix_error::Result<()> {
-+                self.tx.send(Event::EntryError(error)).ok();
-+                Ok(())
-+            }
-+
-             fn visit_entry(
-                 &mut self,
-                 _entries: &'index [Entry],
-```
+### Incident Patch 3: `2db9dd96` (2026-12-16)
+**Commit Message**: fix(gix-notify): preserve restart requests during watch replacement
 
-**File**: `gix-status/src/index_as_worktree_with_renames/types.rs` (modified, +7/-0)
+A kqueue root rename can arrive while a caller is adding another
+watch. The retained registration can lose coverage after the reuse
+decision but before `replace()` clears its restart flag. The caller
+then sees a coverage error, but retrying the same set silently keeps
+the old registration and misses changes to the recreated root.
+
+Decide reuse and transition queue state under the same lock. Consume a
+restart request when retiring its registration so callbacks from a
+retained registration can still request recovery. Keep wakeups and
+native operations outside the lock.
+
+Co-authored-by: Codex <[REDACTED_EMAIL]>
+
+**File**: `gix-notify/src/lib.rs` (modified, +10/-9)
 ```diff
-@@ -1,6 +1,7 @@
- use std::ops::ControlFlow;
+@@ -98,6 +98,8 @@ use gix_parallel::{Mutable, OwnShared, lock};
  
- use bstr::{BStr, ByteSlice};
-+use gix_error::Result;
+ mod backend;
+ mod queue;
++#[cfg(test)]
++mod tests;
  
- use crate::index_as_worktree::{Change, EntryStatus};
+ /// Runtime-independent asynchronous operations using the same native backends and bounded queue.
+ #[cfg(feature = "async")]
+@@ -344,7 +346,8 @@ impl Watcher {
  
-@@ -346,6 +347,12 @@ pub trait VisitEntry<'a> {
-     type ContentChange;
-     /// Data obtained when checking the submodule status.
-     type SubmoduleStatus;
-+    /// Handle a failure local to one worktree entry. Return `Ok(())` to continue without a
-+    /// status or index update for that entry. The default propagates the error.
-+    fn visit_entry_error(&mut self, error: gix_error::Error) -> Result<()> {
-+        Err(error)
-+    }
-+
-     /// Observe the `status` of `entry` at the repository-relative `rela_path` at `entry_index`
-     /// (for accessing `entry` and surrounding in the complete list of `entries`).
+     /// Replace the desired watch set, reporting any registration failure with its cause.
      ///
-```
-
-**File**: `gix-status/src/lib.rs` (modified, +31/-0)
-```diff
-@@ -56,3 +56,34 @@ pub struct SymlinkCheck {
- }
- 
- mod stack;
-+
-+/// The native path and operation for a worktree entry whose status could not be determined.
-+/// The underlying cause is retained in the enclosing [`gix_error::Error`].
-+#[derive(Debug)]
-+pub struct EntryError {
-+    /// The on-disk path, including the worktree root.
-+    pub path: std::path::PathBuf,
-+    /// The operation that could not be completed.
-+    pub operation: &'static str,
-+}
-+
-+impl EntryError {
-+    pub(crate) fn new(path: &std::path::Path, operation: &'static str) -> Self {
-+        Self {
-+            path: path.to_owned(),
-+            operation,
-+        }
-+    }
-+}
-+
-+impl std::fmt::Display for EntryError {
-+    #[expect(
-+        clippy::unnecessary_debug_formatting,
-+        reason = "escape native names that cannot be displayed losslessly"
-+    )]
-+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-+        write!(f, "Could not {} at {:?}", self.operation, self.path)
-+    }
-+}
-+
-+impl std::error::Error for EntryError {}
-```
-
-**File**: `gix-status/tests/fixtures/generated-archives/.gitignore` (modified, +3/-0)
-```diff
-@@ -22,3 +22,6 @@ status_unchanged_filter_sha256.tar
- # Uses `chmod 000` on a tracked file; the unreadable mode is not portable.
- unreadable_untracked.tar
- unreadable_untracked_sha256.tar
-+# Contains a mode-000 file and directories that cannot be archived.
-+status_inaccessible.tar
-+status_inaccessible_sha256.tar
-```
-
----
-
-### Incident Patch 2: `7e8e3dec` (2026-12-14)
-**Commit Message**: fix(gix-glob)!: honor Git's case folding for brackets and escapes
-
-A strange fix that actually introduces the buggy Git behaviour when
-it comes to ignore case and character classes. However, let's just
-go with it for now for compatibilities sake - it seems nobody ever
-cared about it enough to fix it anyway, and... I want the bots to stop.
-
-<!-- agent -->
-Case-insensitive ignore and attribute lookups could disagree with Git
-because `wildmatch` lowercased the entire pattern. For example, with
-`core.ignorecase=true`, `[d-b]` wrongly matched `c`, `[B-y]` missed `[`,
-and `pre\Q` wrongly matched `preQ`.
-
-Git's `wildmatch.c` at `566b6997dd` folds input bytes and unescaped
-literals. It reads bracket members, escapes, and ordered range bounds
-as written, then tries the uppercase form of an ASCII letter within
-the same bounds. Fold ordinary literals at comparison sites, including
-the scan after `*`, so other pattern bytes retain their spelling.
-
-`gix config` offers case-insensitive section and subsection filters.
-Give it the previous matching mode so uppercase bracket members and
-mixed ranges such as `[A-_]` keep matching, while a malformed class
-name such as `[:ALPHA:]` stays invalid.
-
-Appl
-
-**File**: `gix-glob/src/wildmatch.rs` (modified, +19/-26)
-```diff
-@@ -6,7 +6,14 @@ bitflags! {
-     pub struct Mode: u8 {
-         /// Let globs like `*` and `?` not match the slash `/` literal, which is useful when matching paths.
-         const NO_MATCH_SLASH_LITERAL = 1 << 0;
--        /// Match case insensitively for ascii characters only.
-+        /// Fold ASCII case using Git's `wildmatch` rules.
-+        ///
-+        /// Git lowercases the input and unescaped literals outside brackets, but reads bracket
-+        /// members and escaped literals as written. As a result, `[O]` matches neither `o` nor `O`,
-+        /// while `[o]` matches both. This quirk is preserved for Git compatibility.
-+        ///
-+        /// Ranges keep their endpoints as written but also try the uppercase form of an input
-+        /// letter, so `[O-O]` matches both `o` and `O`.
-         const IGNORE_CASE = 1 << 1;
-     }
- }
-@@ -63,15 +70,10 @@ pub(crate) mod function {
-             return RecursionLimitReached;
-         }
-         use self::Result::*;
--        let possibly_lowercase = |c: &u8| {
--            if mode.contains(Mode::IGNORE_CASE) {
--                c.to_ascii_lowercase()
--            } else {
--                *c
--            }
--        };
--        let mut p = pattern.iter().map(possibly_lowercase).enumerate().peekable();
--        let mut t = text.iter().map(possibly_lowercase).enumerate();
-+        let ignore_case = mode.contains(Mode::IGNORE_CASE);
-+        let fold_case = |c: u8| if ignore_case { c.to_ascii_lowercase() } else { c };
-+        let mut p = pattern.iter().copied().enumerate().peekable();
-+        let mut t = text.iter().copied().map(fold_case).enumerate();
- 
-         while let Some((mut p_idx, mut p_ch)) = p.next() {
-             let (mut t_idx, mut t_ch) = match t.next() {
-@@ -161,7 +163,7 @@ pub(crate) mod function {
-                                 }
-                                 Some((next_p_idx, next_p_ch)) => {
-                                     p_idx = next_p_idx;
--                                    p_ch = next_p_ch;
-+                                    p_ch = fold_case(next_p_ch);
-                                     if !match_slash && p_ch == SLASH {
-                                         match text[t_idx..].find_byte(SLASH) {
-                                             Some(distance_to_slash) => {
-@@ -211,7 +213,7 @@ pub(crate) mod function {
-                             return AbortAll;
-                         };
-                         let (star, end) = text.split_at(star_len);
--                        let is_match = if mode.contains(Mode::IGNORE_CASE) {
-+                        let is_match = if ignore_case {
-                             rest.eq_ignore_ascii_case(end)
-                         } else {
-                             rest == end
-@@ -317,17 +319,10 @@ pub(crate) mod function {
-                                         None => return AbortAll,
-                                     };
-                                 }
--                                if t_ch <= p_ch && t_ch >= prev_p_ch {
-+                                if (prev_p_ch..=p_ch).contains(&t_ch) {
-                                     matched = true;
--                                } else if mode.contains(Mode::IGNORE_CASE) && t_ch.is_ascii_lowercase() {
--                                    let t_ch_upper = t_ch.to_ascii_uppercase();
--                                    if (t_ch_upper <= p_ch.to_ascii_uppercase()
--                                        && t_ch_upper >= prev_p_ch.to_ascii_uppercase())
--                                        || (t_ch_upper <= prev_p_ch.to_ascii_uppercase()
--                                            && t_ch_upper >= p_ch.to_ascii_uppercase())
--                                    {
--                                        matched = true;
--                                    }
-+                                } else if ignore_case && t_ch.is_ascii_lowercase() {
-+                                    matched |= (prev_p_ch..=p_ch).contains(&t_ch.to_ascii_uppercase());
-                                 }
-                                 prev_p_ch = 0;
-                             }
-@@ -400,9 +395,7 @@ pub(crate) mod function {
-                                             }
-                                         }
-                                         b"upper" => {
--                                            if t_ch.is_ascii_uppercase()
--                                                || mode.contains(Mode::IGNORE_CASE) && t_ch.is_ascii_lowercase()
--                                            {
-+                                            if t_ch.is_ascii_uppercase() || ignore_case && t_ch.is_ascii_lowercase() {
-                                                 matched = true;
-                                             }
-                                         }
-@@ -434,7 +427,7 @@ pub(crate) mod function {
-                     continue;
-                 }
-                 non_glob_ch => {
--                    if non_glob_ch != t_ch {
-
-```
-
-**File**: `gix-glob/tests/fixtures/make_baseline.sh` (modified, +17/-4)
-```diff
-@@ -168,17 +168,30 @@ foo**/bar foox/bar
- EOF
- 
- git config core.ignorecase true
-+# Git folds ASCII literals outside bracket expressions and escapes, and uses the written range endpoints.
- while read -r pattern value; do
--  echo "$pattern" "$value"
--  echo "$pattern" > .gitignore
--  echo "$value" | git check-ignore -vn --stdin 2>&1 || :
--done <<EOF >git-baseline.match-icase
-+  printf '%s %s\n' "$pattern" "$value"
-+  printf '%s\n' "$pattern" > .gitignore
-+  printf '%s\n' "$value" | git check-ignore -vn --stdin || test "$?" = 1
-+done <<'EOF' >git-baseline.icase
- aBcDeFg  aBcDeFg
- aBcDeFg  abcdefg
- aBcDeFg  ABCDEFG
- aBcDeFg  AbCdEfG
- **/*.C a/b/x.c
- A/*.c a/X.C
-+[d-b] c
-+[b-Y] m
-+[B-y] [
-+[--b] x
-+[A-\C] b
-+[G] G
-+[\G] G
-+[!G] G
-+pre\Q preQ
-+pre\q PREQ
-+*Q[A-C] xxqB
-+**/Q[A-C].txt dir/qB.TXT
- EOF
- 
- # Preserve whitespace-only paths, including newline, with NUL-delimited input and output.
-```
-
-**File**: `gix-glob/tests/glob/pattern/matching.rs` (modified, +14/-11)
-```diff
-@@ -42,16 +42,16 @@ impl<'a> Baseline<'a> {
- }
- 
- #[test]
--fn compare_baseline_with_ours() {
--    let dir = gix_testtools::scripted_fixture_read_only("make_baseline.sh").unwrap();
-+fn compare_baseline_with_ours() -> gix_testtools::TestResult {
-+    let dir = gix_testtools::scripted_fixture_read_only("make_baseline.sh")?;
-     let (mut total_matches, mut total_correct, mut panics) = (0, 0, 0);
-     let mut mismatches = Vec::new();
-     for (input_file, expected_matches, case) in &[
--        ("git-baseline.match", true, pattern::Case::Sensitive),
--        ("git-baseline.nmatch", false, pattern::Case::Sensitive),
--        ("git-baseline.match-icase", true, pattern::Case::Fold),
-+        ("git-baseline.match", Some(true), pattern::Case::Sensitive),
-+        ("git-baseline.nmatch", Some(false), pattern::Case::Sensitive),
-+        ("git-baseline.icase", None, pattern::Case::Fold),
-     ] {
--        let input = std::fs::read(dir.join(*input_file)).unwrap();
-+        let input = std::fs::read(dir.join(*input_file))?;
-         let mut seen = BTreeSet::default();
- 
-         for m @ GitMatch {
-@@ -62,10 +62,12 @@ fn compare_baseline_with_ours() {
-         {
-             total_matches += 1;
-             assert!(seen.insert(m), "duplicate match entry: {m:?}");
--            assert_eq!(
--                is_match, *expected_matches,
--                "baseline for matches must be {expected_matches} - check baseline and git version: {m:?}"
--            );
-+            if let Some(expected_matches) = expected_matches {
-+                assert_eq!(
-+                    is_match, *expected_matches,
-+                    "Git's baseline must agree with the fixture's expected result: {m:?}"
-+                );
-+            }
-             let actual = std::panic::catch_unwind(|| {
-                 let pattern = pat(pattern);
-                 pattern.matches_repo_relative_path(
-@@ -81,7 +83,7 @@ fn compare_baseline_with_ours() {
-                     if actual_match == is_match {
-                         total_correct += 1;
-                     } else {
--                        mismatches.push((pattern.to_owned(), value.to_owned(), is_match, expected_matches));
-+                        mismatches.push((pattern.to_owned(), value.to_owned(), actual_match, is_match));
-                     }
-                 }
-                 Err(_) => {
-@@ -99,6 +101,7 @@ fn compare_baseline_with_ours() {
-         "We perfectly agree with git here"
-     );
-     assert_eq!(panics, 0);
-+    Ok(())
- }
- 
- #[test]
-```
-
-**File**: `gix-pathspec/src/lib.rs` (modified, +5/-1)
-```diff
-@@ -140,7 +140,11 @@ bitflags! {
-     pub struct MagicSignature: u32 {
-         /// Matches patterns from the root of the repository
-         const TOP = 1 << 0;
--        /// Matches patterns in case insensitive mode
-+        /// Request ASCII case-insensitive matching (`:(icase)`).
-+        ///
-+        /// Globs retain [Git's case-folding quirks][gix_glob::wildmatch::Mode::IGNORE_CASE]. An exact
-+        /// path match can still succeed even when the pathspec contains glob characters. For example,
-+        /// `:(icase)G[O][o]` matches a path literally named `g[o][o]`, but not `goo`.
-         const ICASE = 1 << 1;
-         /// Excludes the matching patterns from the previous results
-         const EXCLUDE = 1 << 2;
-```
-
-**File**: `gix-pathspec/tests/fixtures/match_baseline_files.sh` (modified, +3/-4)
-```diff
-@@ -62,13 +62,12 @@ baseline ':(exclude,literal)?*'
- baseline '?*'
- baseline ':(exclude)?*'
- baseline 'g[o][o]'
--# ["g[o][o]", "goo"] == ["g[o][o]"]
--baseline ':(icase)G[O][o]' git-inconsistency
-+# These icase pathspecs match the literal `g[o][o]`. An uppercase bracket member does not match the `o` in `goo`.
-+baseline ':(icase)G[O][o]'
- baseline ':(literal)g[o][o]'
- baseline ':(literal,icase)G[o][O]'
- baseline ':(glob)g[o][o]'
--# ["g[o][o]", "goo"] == ["g[o][o]"]
--baseline ':(glob,icase)g[o][O]' git-inconsistency
-+baseline ':(glob,icase)g[o][O]'
- baseline ':(glob)**/bar'
- baseline ':(literal)**/bar'
- baseline '**/bar'
-```
-
-**File**: `src/plumbing/options/mod.rs` (modified, +3/-2)
-```diff
-@@ -1098,8 +1098,9 @@ pub mod config {
-     pub struct Platform {
-         /// The filter terms to limit the output to matching sections and subsections only.
-         ///
--        /// Typical filters are `branch` or `remote.origin` or `remote.or*` - git-style globs are supported
--        /// and comparisons are case-insensitive.
-+        /// Typical filters are `branch`, `remote.origin`, or `remote.or*`. They use Git-style globs
-+        /// with ASCII case folding: ordinary literals ignore case, but bracket members, range
-+        /// endpoints, and escaped literals are read as written.
-         #[clap(value_parser = crate::shared::AsBString)]
-         pub filter: Vec<BString>,
- 
-```
-
----
-
-### Incident Patch 3: `b62a38a8` (2026-12-14)
-**Commit Message**: fix(gix-status): keep unreadable files out of rename scoring
-
-<!-- agent -->
-An unreadable untracked file was correctly left without a content ID. With a
-deleted file in the same scan, similarity scoring then reopened the unavailable
-content and aborted status. Forward the known directory entry directly in both
-sorted and streaming mode so the deletion and untracked file remain observable.
-
-Assisted-by: GPT 6.2 Astra
-Co-authored-by: GPT 6.2 Astra <[REDACTED_EMAIL]>
-
-**File**: `gix-status/src/index_as_worktree_with_renames/mod.rs` (modified, +19/-2)
-```diff
-@@ -251,7 +251,7 @@ pub(super) mod function {
-                         };
-                         if let Some(v) = entries_for_sorting.as_mut() {
-                             v.push((change, location));
--                        } else if let Some(change) = tracker.try_push_change(change, location.as_ref())
-+                        } else if let Some(change) = change.try_track(&mut tracker, location.as_ref())
-                             && visit_entry(collector, rewrite::change_to_entry(change, entries)).is_break()
-                         {
-                             break;
-@@ -266,7 +266,7 @@ pub(super) mod function {
-                         v.sort_by(|a, b| a.1.cmp(&b.1));
-                         let mut remaining = Vec::new();
-                         for (change, location) in v {
--                            if let Some(change) = tracker.try_push_change(change, location.as_ref()) {
-+                            if let Some(change) = change.try_track(&mut tracker, location.as_ref()) {
-                                 remaining.push(rewrite::change_to_entry(change, entries));
-                             }
-                         }
-@@ -537,12 +537,29 @@ pub(super) mod function {
-         {
-             Modification(crate::index_as_worktree::Record<'index, T, U>),
-             DirwalkEntry {
-+                /// The blob ID of the file's filtered contents or the symlink target. The blob need not exist
-+                /// in the object database. If hashing is inapplicable or a file-open failure can be skipped,
-+                /// this is `None` and the entry is reported without rewrite tracking.
-                 id: Option<gix_hash::ObjectId>,
-                 entry: gix_dir::Entry,
-                 collapsed_directory_status: Option<gix_dir::entry::Status>,
-             },
-         }
- 
-+        impl<T: Clone, U: Clone> ModificationOrDirwalkEntry<'_, T, U> {
-+            pub(super) fn try_track(
-+                self,
-+                tracker: &mut gix_diff::rewrites::Tracker<Self>,
-+                location: &BStr,
-+            ) -> Option<Self> {
-+                if matches!(self, Self::DirwalkEntry { id: None, .. }) {
-+                    // Similarity scoring would reopen a file we could not hash.
-+                    return Some(self);
-+                }
-+                tracker.try_push_change(self, location)
-+            }
-+        }
-+
-         impl<T, U> gix_diff::rewrites::tracker::Change for ModificationOrDirwalkEntry<'_, T, U>
-         where
-             T: Clone,
-```
-
-**File**: `gix/tests/fixtures/status-inaccessible.sh` (modified, +6/-2)
-```diff
-@@ -10,18 +10,22 @@ echo '*.txt text' >attrs/.gitattributes
- echo old >attrs/file.txt
- echo old >top
- echo unchanged >refresh
-+echo candidate-content >removed
- git add . && git commit -qm baseline
- echo edit >same
--# Force a content check even on filesystems with coarse timestamps.
--touch -t 200001010000 same attrs/file.txt refresh
- if [[ ${1:-} != only-inaccessible ]]; then
-     echo new >attrs/file.txt
-     echo longer >top
-+    # Similarity scoring must not reopen a candidate whose content was inaccessible during hashing.
-+    mv removed candidate
-+    chmod 000 candidate
- fi
- echo new >untracked
- # No classification is possible for this candidate if its ignore rules cannot be read.
- mkdir rules
- echo candidate >rules/.gitignore
- echo contents >rules/candidate
-+# Force content checks even on filesystems with coarse timestamps.
-+touch -t 200001010000 same attrs/.gitattributes attrs/file.txt refresh
- chmod 000 secret same attrs/.gitattributes rules/.gitignore
- git --no-optional-locks status --porcelain -uall >.git/status 2>.git/warnings
-```
-
-**File**: `gix/tests/gix/status.rs` (modified, +7/-2)
-```diff
-@@ -57,13 +57,18 @@ mod into_iter {
-             repo.is_dirty()?,
-             "a known change establishes dirtiness despite unreadable siblings"
-         );
--        for rewrites in [None, Some(Rewrites::default())] {
-+        for (rewrites, sorting) in [
-+            (None, None),
-+            (Some(Rewrites::default()), None),
-+            (Some(Rewrites::default()), Some(Default::default())),
-+        ] {
-             let mut changes = Vec::new();
-             let mut failures = Vec::new();
-             let mut iter = repo
-                 .status(gix::progress::Discard)?
-                 .untracked_files(gix::status::UntrackedFiles::Files)
-                 .index_worktree_rewrites(rewrites)
-+                .index_worktree_options_mut(|opts| opts.sorting = sorting)
-                 .into_index_worktree_iter(None)?;
-             for item in iter.by_ref() {
-                 match item {
-@@ -78,7 +83,7 @@ mod into_iter {
-                     }
-                 }
+-    /// Repeating a healthy set is a no-op; repeating a failed set retries it. Duplicates are
++    /// Repeating a healthy set is a no-op; repeating a failed set retries it. Coverage loss
++    /// reported by a retained backend during replacement still requires a retry. Duplicates are
+     /// combined, preferring recursive coverage; descendants of recursive roots are redundant.
+     /// A change invalidates the previous generation
+     /// before any native registration changes. Success requires a new baseline scan; it does not
+@@ -369,21 +372,19 @@ impl Watcher {
+                 recursive: *recursive,
+             })
+             .collect();
+-        let reuse_backend = {
+-            let state = lock(&self.state);
++        let (reuse_backend, registration) = {
++            // A callback cannot request a restart between the reuse decision and this transition.
++            let mut state = lock(&self.state);
+             if desired == self.desired && !state.needs_restart {
+                 return Ok(());
              }
--            for name in ["attrs/file.txt", "top", "untracked"] {
-+            for name in ["attrs/file.txt", "candidate", "removed", "top", "untracked"] {
-                 assert!(
-                     baseline.lines().any(|l| l.ends_with(name)) && changes.iter().any(|c| c == name),
-                     "both Git and gix report {name}: {changes:?}"
+-            self.backend.is_some() && !state.needs_restart && !desired.is_empty()
+-        };
+-        let registration = {
+-            let mut state = lock(&self.state);
++            let reuse_backend = self.backend.is_some() && !state.needs_restart && !desired.is_empty();
+             if !reuse_backend {
+                 state.registration = state.registration.wrapping_add(1);
++                state.needs_restart = false;
+             }
+             state.invalidate(Loss::WatchSetChanged);
+-            state.needs_restart = false;
+-            state.registration
++            (reuse_backend, state.registration)
+         };
+         self.desired = desired;
+         if !reuse_backend {
+```
+
+**File**: `gix-notify/src/tests.rs` (added, +70/-0)
+```diff
+@@ -0,0 +1,70 @@
++use std::sync::atomic::{AtomicBool, Ordering};
++
++use gix_error::{TestResult, conflict};
++
++use super::*;
++
++#[test]
++fn loss_reported_by_a_reused_registration_requires_a_same_set_retry() -> TestResult {
++    let first = tempfile::tempdir()?;
++    let second = tempfile::tempdir()?;
++    let watch = |dir: &tempfile::TempDir| Watch {
++        path: dir.path().to_owned(),
++        recursive: false,
++    };
++    let mut watcher = Watcher::new(Options::default())?;
++    watcher.replace([watch(&first)])?;
++    let _ = watcher.drain(Budget::default());
++
++    let registration = lock(&watcher.state).registration;
++    let sender = OwnShared::new(queue::Sender::new(watcher.state.clone(), registration));
++    let weak_sender = OwnShared::downgrade(&sender);
++    let report_loss = AtomicBool::new(true);
++    // Publish through the retained registration at the first wake after the transition, before
++    // native replacement starts. The flag prevents the publication's own wake from recursing.
++    lock(&watcher.state).waker = Some(OwnShared::new(move || {
++        if report_loss.swap(false, Ordering::Relaxed)
++            && let Some(sender) = weak_sender.upgrade()
++        {
++            sender.publish(
++                Vec::new(),
++                Some(Loss::BackendError),
++                Some(conflict("retained watch lost coverage").raise()),
++            );
++        }
++    }));
++
++    let desired = [watch(&first), watch(&second)];
++    watcher.replace(desired.clone())?;
++    let lost = watcher.drain(Budget::default());
++    assert_eq!(
++        lost.loss,
++        Some(Loss::BackendError),
++        "the retained registration can still report coverage loss during replacement"
++    );
++    assert!(
++        lost.error.is_some_and(|error| error.is_conflict()),
++        "loss explains the need to retry"
++    );
++
++    watcher.replace(desired.clone())?;
++    assert_eq!(
++        watcher.drain(Budget::default()).loss,
++        Some(Loss::WatchSetChanged),
++        "retrying the same set must re-register after a loss"
++    );
++
++    sender.publish(
++        Vec::new(),
++        Some(Loss::BackendError),
++        Some(conflict("stale registration").raise()),
++    );
++    drop(sender);
++    watcher.replace(desired)?;
++    let healthy = watcher.drain(Budget::default());
++    assert!(
++        healthy.loss.is_none() && healthy.error.is_none(),
++        "callbacks and shutdown from the old registration leave the recovered set healthy"
++    );
++    Ok(())
++}
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #3338** (2026-12-14): perf(gix-odb): avoid quadratic multi-pack index filtering (@chrisvander)
-- **PR #3337** (2026-12-14): fix(gix-glob)!: honor Git's case folding for brackets and escapes (@Byron)
-- **PR #3336** (closed): fix(gix-glob): match Git for case-insensitive bracket expressions and escapes (@Meloneat)
-- **PR #3335** (2026-12-14): Keep gix status running when worktree entries cannot be inspected (@Byron)
-- **PR #3332** (2026-12-14): fix(gix-status): handle Windows junctions during status (@Byron)
-- **PR #3331** (closed): fix(gix-status): traverse Windows junctions like Git for Windows (@yonmy)
+- **PR #3358** (2026-12-16): fix(gix-fsmonitor): declare Rust 1.95 as the minimum supported version (@EliahKagan)
+- **PR #3357** (2026-12-16): Stabilize macOS fsmonitor and diff tests (@Byron)
+- **PR #3356** (2026-12-16): ci: cache Cargo artifacts in gix-reqwest unstable and wasm jobs (@JaviCKP)
+- **PR #3355** (2026-12-16): fix(gix-notify): preserve restart requests during watch replacement (@EliahKagan)
+- **PR #3354** (2026-12-16): fix(gix-notify): recover lost kqueue watch roots on iOS (@EliahKagan)
+- **PR #3353** (closed): fix(gix-notify): reconcile regular file creates incrementally on FreeBSD (@EliahKagan)
 
 ---
 
@@ -2515,38 +1948,31 @@ Co-authored-by: GPT 6.2 Astra <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. gix-status): keep scanning after worktree entry access errors
+## X. gix-fsmonitor): declare Rust 1.95 as the minimum supported version
 
 **RULE**:
-When implementing operations in `gitoxide-core/src/repository/status.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in GitoxideLabs/gitoxide. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `gix-fsmonitor-daemon/Cargo.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in GitoxideLabs/gitoxide. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `3a37e639`: gix-status): keep scanning after worktree entry access errors. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `fe35dfc7`: gix-fsmonitor): declare Rust 1.95 as the minimum supported version. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `gitoxide-core/src/repository/status.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `gix-fsmonitor-daemon/Cargo.toml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-        let item = match item {
-            Ok(item) => item,
-            Err(error) if error.error().is::<status::plumbing::EntryError>() => {
-                writeln!(err, "warning: {}: {}", error.error(), error.probable_cause()).or_error()?;
-                continue;
-            }
-            Err(error) => return Err(error),
-        };
+rust-version = "1.95"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-        let item = item?;
+rust-version = "1.88"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `3a37e639` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `fe35dfc7` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-16T18:02:09.447Z",
+  "last_updated": "2026-12-16T18:14:28.996Z",
   "directives": [
     {
       "id": "CD-001",
@@ -157195,6 +157195,70 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-16",
       "domain_letter": "I"
+    },
+    {
+      "id": "CD-944U",
+      "directive_title": "declare Rust 1.95 as the minimum supported version",
+      "source_repo": "GitoxideLabs/gitoxide",
+      "source_commit": "e3659d8b",
+      "staged_file": "11_INBOX/candidate-directives/CD-944U-declare-rust-1-95-as-the-minimum-supported-version.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-16",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-9L6R",
+      "directive_title": "[FIXED] Queue subscriber unsubscribing could lose messages through a stream impo",
+      "source_repo": "nats-io-nats-server-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-9L6R-fixed-queue-subscriber-unsubscribing-could-lose-messages-through-a-stream-impo.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-16",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-9E1P",
+      "directive_title": "Empirical Invariant Guard in RabbitMQPublisherPool.cpp",
+      "source_repo": "ClickHouse/ClickHouse",
+      "source_commit": "d6555ae3",
+      "staged_file": "11_INBOX/candidate-directives/CD-9E1P-empirical-invariant-guard-in-rabbitmqpublisherpool-cpp.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-16",
+      "domain_letter": "D"
+    },
+    {
+      "id": "CD-9FEJ",
+      "directive_title": "Draft NUC 218 Instances from Object Entries",
+      "source_repo": "NucleoidAI/Nucleoid",
+      "source_commit": "9787798e",
+      "staged_file": "11_INBOX/candidate-directives/CD-9FEJ-draft-nuc-218-instances-from-object-entries.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-16",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-9IZB",
+      "directive_title": "gix-fsmonitor): declare Rust 1.95 as the minimum supported version",
+      "source_repo": "gitoxidelabs-gitoxide-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-9IZB-gix-fsmonitor-declare-rust-1-95-as-the-minimum-supported-version.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-16",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-000B20",
+      "directive_title": "[FIXED] Queue subscriber unsubscribing could lose messages through a stream impo",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "nats-io-nats-server",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-000B20--fixed-queue-subscriber-unsubscribing-co.md",
+      "staged_date": "2026-12-16"
     }
   ]
 }
