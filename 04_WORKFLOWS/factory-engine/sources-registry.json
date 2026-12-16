@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-16T19:20:58.469Z",
-    "lastVerified": "2026-12-16T19:20:58.469Z",
+    "lastChecked": "2026-12-16T19:32:45.797Z",
+    "lastVerified": "2026-12-16T19:32:45.797Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -143,8 +143,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-16T18:41:49.981Z",
-    "lastVerified": "2026-12-16T18:41:49.981Z",
+    "lastChecked": "2026-12-16T19:32:37.469Z",
+    "lastVerified": "2026-12-16T19:32:37.469Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -563,14 +563,14 @@
     "officialUrl": "https://github.com/nolabs-ai/nono",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-16T10:58:51.578Z",
-    "lastVerified": "2026-12-16T10:58:51.578Z",
+    "lastChecked": "2026-12-16T19:32:37.972Z",
+    "lastVerified": "2026-12-16T19:32:37.972Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nolabs-ai-nono",
-    "contentHash": "a995b5cfc0786ac2d14ee2b0715aee208c6df75752e36cd6b8d6b9941d4f1e7f",
+    "contentHash": "972df5aec91991b08892b33c51a0150a4d47a68403006408a3aca0a62dbf7a9d",
     "promotedRulesCount": 1,
-    "recentFixesCount": 0,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -2056,9 +2056,9 @@
   "fission-fission": {
     "name": "fission",
     "officialUrl": "https://github.com/fission/fission",
-    "lastChecked": "2026-12-15T16:05:16.299Z",
+    "lastChecked": "2026-12-16T19:32:29.957Z",
     "revisionIdentifier": "8152c961",
-    "lastVerified": "2026-12-15T16:05:16.299Z"
+    "lastVerified": "2026-12-16T19:32:29.957Z"
   },
   "trufflesecurity-trufflehog": {
     "name": "trufflesecurity/trufflehog",
@@ -2507,9 +2507,9 @@
   "welldone-software-why-did-you-render": {
     "name": "why-did-you-render",
     "officialUrl": "https://github.com/welldone-software/why-did-you-render",
-    "lastChecked": "2026-12-13T13:48:39.065Z",
+    "lastChecked": "2026-12-16T19:32:27.591Z",
     "revisionIdentifier": "3ec3512d",
-    "lastVerified": "2026-12-13T13:48:39.065Z"
+    "lastVerified": "2026-12-16T19:32:27.591Z"
   },
   "goodrain-rainbond": {
     "name": "goodrain/rainbond",
@@ -3364,9 +3364,9 @@
   "mfontanini-presenterm": {
     "name": "presenterm",
     "officialUrl": "https://github.com/mfontanini/presenterm",
-    "lastChecked": "2026-12-15T03:49:19.396Z",
+    "lastChecked": "2026-12-16T19:32:22.430Z",
     "revisionIdentifier": "aa667f91",
-    "lastVerified": "2026-12-15T03:49:19.396Z"
+    "lastVerified": "2026-12-16T19:32:22.430Z"
   },
   "hf-cloudflare-clef-flash": {
     "name": "Cloudflare/clef-flash",
@@ -7202,14 +7202,14 @@
     "officialUrl": "https://github.com/volcengine/OpenViking",
     "sourceType": "github",
     "technology": "Python",
-    "lastChecked": "2026-12-15T12:42:13.928Z",
-    "lastVerified": "2026-12-15T12:42:13.928Z",
+    "lastChecked": "2026-12-16T19:32:40.323Z",
+    "lastVerified": "2026-12-16T19:32:40.323Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-volcengine-openviking",
-    "contentHash": "19c68138ecc54592ed346862481569bdee97df4cc92aca5a1c9a41b92bfecb4b",
+    "contentHash": "83f68c6bf35e4c231b4286f54c5edfab49134a993735bfe67f7d334ed99ac048",
     "promotedRulesCount": 1,
-    "recentFixesCount": 18,
+    "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -13026,6 +13026,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-comfy-org-wan-2-2",
     "contentHash": "6c5aed04dcef40aca818ad439c34ba6fb19a1112fdaf8c7db672e4d935962876",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-efficient-large-model-open-h3-regenerate-2k": {
+    "name": "Efficient-Large-Model/Open-H3-Regenerate-2K",
+    "officialUrl": "https://huggingface.co/Efficient-Large-Model/Open-H3-Regenerate-2K",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-16T19:32:25.319Z",
+    "lastVerified": "2026-12-16T19:32:25.319Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-efficient-large-model-open-h3-regenerate-2k",
+    "contentHash": "ede99e111ccb3a146faf6a9f8a91a1e1dcc5587f5ba5110aaab6ed5ba05dec83",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

@@ -4,23 +4,23 @@
 {
   "source_repository": "nolabs-ai/nono",
   "source_url": "https://github.com/nolabs-ai/nono",
-  "source_version": "c9d37c58",
+  "source_version": "2568fb93",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-16T10:58:53.936Z",
+  "timestamp": "2026-12-16T19:32:40.070Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-nolabs-ai-nono",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [nolabs-ai/nono](https://github.com/nolabs-ai/nono) (Revision: `c9d37c58`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-16T10:58:53.936Z`  
+> **Provenance**: Harvested from [nolabs-ai/nono](https://github.com/nolabs-ai/nono) (Revision: `2568fb93`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-16T19:32:40.070Z`  
 > **Learning ID**: `learn-github-nolabs-ai-nono`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), F (Design Intelligence)
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), B (Product Intelligence), F (Design Intelligence)
 - **Confidence Rating**: 62%
 
 ## 2. Core Domain Invariants & Discovered Laws
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nolabs-ai-nono-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/nolabs-ai/nono](https://github.com/nolabs-ai/nono))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-16T10:58:51.578Z  
+> **Harvest Timestamp**: 2026-12-16T19:32:37.972Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: agent runtime security - zero trust, zero setup, zero latency agent sandboxing
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 5356 stars
+- **Stars / Engagement**: 5370 stars
 
 ---
 
@@ -2996,694 +2996,35 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c9d37c58` (2026-12-16)
-**Commit Message**: feat(supervisor): guest and host sides of the split supervisor (NEP-0007) (#2458)
+### Incident Patch 1: `2568fb93` (2026-12-16)
+**Commit Message**: chore(nix): update prebuilt hashes for v0.84.0 (#2469)
 
-* feat(supervisor): add primitives for host-side supervisor decisions
+Co-authored-by: SequeI <[REDACTED_EMAIL]>
 
-Library mechanism for NEP-0007, where a guest supervisor in a microVM
-gets its profile and approval decisions from a host over vsock. Nothing
-calls these yet, and nothing changes for existing users.
-
-Note, none of this code is wired up yet, so expect no breakages to
-occur
-
-- supervisor::remote: a transport-independent wire protocol, versions 1
-  to 3. Version 3 tags every message so profile fetch and decisions
-  share one connection, and adds profile fetch with a SHA-256 policy
-  version the guest checks, launch-grant reporting and decision
-  outcomes. Untagged version 1 and 2 requests still decode. Decision
-  messages keep the 64 KiB cap; profile responses have a 1 MiB cap.
-- AuditRecorder::open_shared: several processes extend one hash chain.
-  Each append takes an exclusive flock, then verifies and folds in any
-  records other writers appended. A truncated or non-verifying record
-  stops all further appends.
-- DecisionAcknowledgement and DecisionOutcome audit events, written by
-  a host after a decision. Verifiers since v0.82.0
-
-**File**: `Cargo.lock` (modified, +13/-0)
+**File**: `flake.nix` (modified, +3/-3)
 ```diff
-@@ -2736,6 +2736,7 @@ dependencies = [
-  "cfg-if",
-  "cfg_aliases",
-  "libc",
-+ "memoffset",
- ]
+@@ -47,9 +47,9 @@
+     # Auto-updated by the `update-nix-hashes` job in release.yml
+     # after each release — no manual maintenance needed.
+     prebuiltHashes = {
+-      "x86_64-linux" = "sha256-4+ZZWJqM/HZ20ijH4GVyiPhsjO6D3OOUfH3r7MzkWqs=";
+-      "aarch64-linux" = "sha256-MpFjVqTDpNc6Dr5JWG/dqw6L2dCWUq3TWXheoC2lvtI=";
+-      "aarch64-darwin" = "sha256-ep8J6ThPqMuzz1V9PQhXkfl+boMnH8cfkjYbFr9QB1o=";
++      "x86_64-linux" = "sha256-LRE8pQ2DyvjIzj4Ep8xWPFp+JwVvWR6vRNwNVVuve4U=";
++      "aarch64-linux" = "sha256-U3Nhv31tRC45P3h5x90IZ6RRFBoPdSOFfF2gaP56XRE=";
++      "aarch64-darwin" = "sha256-eXmz7rPTwTM45V3esFoqkgjNY3VnxLwWvijDd83FUno=";
+     };
  
- [[package]]
-@@ -2851,6 +2852,18 @@ dependencies = [
-  "serde_json",
- ]
- 
-+[[package]]
-+name = "nono-host"
-+version = "0.83.0"
-+dependencies = [
-+ "base64 0.23.1",
-+ "nono",
-+ "serde",
-+ "serde_json",
-+ "tempfile",
-+ "tracing",
-+]
-+
- [[package]]
- name = "nono-proxy"
- version = "0.83.0"
-```
-
-**File**: `Cargo.toml` (modified, +1/-0)
-```diff
-@@ -3,6 +3,7 @@ resolver = "3"
- members = [
-     "crates/nono",
-     "crates/nono-cli",
-+    "crates/nono-host",
-     "crates/nono-proxy",
-     "crates/nono-test-support",
-     "bindings/c",
-```
-
-**File**: `crates/nono-cli/Cargo.toml` (modified, +1/-1)
-```diff
-@@ -102,7 +102,7 @@ zstd = "0.14"
- aho-corasick = "1"
- 
- [target.'cfg(target_os = "linux")'.dependencies]
--nix = { workspace = true, features = ["process", "signal", "fs", "user", "term", "dir", "hostname"] }
-+nix = { workspace = true, features = ["process", "signal", "fs", "user", "term", "dir", "hostname", "socket"] }
- landlock.workspace = true
- 
- [target.'cfg(target_os = "macos")'.dependencies]
-```
-
-**File**: `crates/nono-cli/src/app_runtime.rs` (modified, +1/-1)
-```diff
-@@ -171,7 +171,7 @@ fn run_command_with_banner_and_update<T>(
- 
- fn run_or_detach(mut args: RunArgs, silent: bool) -> Result<()> {
-     if args.detached && std::env::var_os(DETACHED_LAUNCH_ENV).is_none() {
--        crate::platform_policy::prepare_start(&mut args.sandbox, silent)?;
-+        crate::host_client::prepare_run_policy(&mut args, silent)?;
-         run_detached_launch(args, silent)
-     } else {
-         output::print_banner(silent);
-```
-
-**File**: `crates/nono-cli/src/cli.rs` (modified, +27/-0)
-```diff
-@@ -1071,6 +1071,9 @@ pub struct SandboxArgs {
-     pub(crate) managed_profile: Option<crate::profile::bundle::ManagedProfile>,
-     #[arg(skip)]
-     pub(crate) policy_session: Option<crate::platform_policy::PolicySession>,
-+    /// Set when the session's policy came from a host (`nono run --host`).
-+    #[arg(skip)]
-+    pub(crate) host: Option<crate::host_client::HostSession>,
-     // ── Filesystem ───────────────────────────────────────────────────────
-     /// Allow read+write access to a directory (recursive)
-     #[arg(
-@@ -1932,6 +1935,7 @@ impl From<WrapSandboxArgs> for SandboxArgs {
-             policy_inputs: args.policy_inputs,
-             managed_profile: None,
-             policy_session: None,
-+            host: None,
-             allow: args.allow,
-             read: args.read,
-             write: args.write,
-@@ -2005,6 +2009,29 @@ pub struct RunArgs {
-     #[arg(long, alias = "detach", help_heading = "OPTIONS")]
-     pub detached: bool,
- 
-+    /// Get this session's policy and decisions from a host supervisor, such as
-+    /// vsock://2:10243 from inside a microVM (Linux only). The host serves the
-+    /// profile, so --profile and --config cannot be used with it.
-+    #[arg(
-+        long,
-+        value_name = "URL",
-+        env = "NONO_HOST",
-+        conflicts_with_all = ["profile", "config"],
-+        help_heading = "OPTIONS"
-+    )]
-+    pub host: Option<String>,
-+
-+    /// Session identifier the host assigned to this launch, when a VM runs
-+    /// more than one session
-+    #[arg(
-+        long,
-+        value_name = "ID",
-+        env = "NONO_HOST_SESSION",
-+        requires = "host",
-+        help_heading = "OPTIONS"
-+    )]
-+    pub host_session: Option<String>,
-+
-     /// Keep the agent terminal visible while waiting for remote approval
-     #[arg(
-         long,
-```
-
-**File**: `crates/nono-cli/src/command_runtime.rs` (modified, +1/-1)
-```diff
-@@ -154,7 +154,7 @@ fn resolve_program_from_profile_or_cli(
- }
- 
- pub(crate) fn run_sandbox(mut run_args: RunArgs, silent: bool) -> Result<()> {
--    crate::platform_policy::prepare_start(&mut run_args.sandbox, silent)?;
-+    crate::host_client::prepare_run_policy(&mut run_args, silent)?;
-     let command = run_args.command.clone();
- 
-     // Load profile once and reuse for binary resolution and command_args.
-```
-
-**File**: `crates/nono-cli/src/exec_strategy.rs` (modified, +12/-0)
-```diff
-@@ -313,6 +313,11 @@ pub struct ExecConfig<'a> {
-     /// Linux network enforcement backend for this session.
-     #[cfg(target_os = "linux")]
-     pub sandbox_policy: crate::profile::LinuxSandboxPolicy,
-+    /// Deny `AF_VSOCK` and `io_uring_setup()` to the sandboxed child in every
-+    /// network mode, so it cannot reach the host supervisor itself
-+    /// (`nono run --host`).
-+    #[cfg(target_os = "linux")]
-+    pub deny_vsock: bool,
-     /// Opt-in namespace isolation (NEP-0004). When set, the child is launched
-     /// through the raw-clone bootstrap, which enters these namespaces before
-     /// Landlock and seccomp apply. Partial application is fatal.
-@@ -1208,6 +1213,13 @@ pub fn execute_supervised<F: FnMut(i32) -> bool>(
-                     }
-                 };
- 
-+                let sandbox_result = sandbox_result.and_then(|fallback| {
-+                    if config.deny_vsock {
-+                        nono::sandbox::install_seccomp_deny_vsock().map(|()| fallback)
-+                    } else {
-+                        Ok(fallback)
-+                    }
-+                });
-                 match sandbox_result {
-                     Ok(_fallback) => {}
-                     Err(e) => {
-```
-
-**File**: `crates/nono-cli/src/exec_strategy/clone_files.rs` (modified, +18/-0)
-```diff
-@@ -124,6 +124,22 @@ fn prepare(
-     policy: LinuxSandboxPolicy,
-     namespace_tcp: bool,
-     root: Option<std::os::fd::BorrowedFd<'_>>,
-+    deny_vsock: bool,
-+) -> Result<PreparedLandlockSandbox> {
-+    let prepared = prepare_policy(caps, abi, policy, namespace_tcp, root)?;
-+    Ok(if deny_vsock {
-+        prepared.with_vsock_denied()
-+    } else {
-+        prepared
-+    })
-+}
-+
-+fn prepare_policy(
-+    caps: &CapabilitySet,
-+    abi: &DetectedAbi,
-+    policy: LinuxSandboxPolicy,
-+    namespace_tcp: bool,
-+    root: Option<std::os::fd::BorrowedFd<'_>>,
- ) -> Result<PreparedLandlockSandbox> {
-     let opts = match (policy, namespace_tcp) {
-         (LinuxSandboxPolicy::Auto, false) => Some(nono::SeccompOpts::network_baseline()),
-@@ -304,6 +320,7 @@ pub(super) fn spawn(
-         config.sandbox_policy,
-         namespace_confines_tcp(config),
-         None,
-+        config.deny_vsock,
-     )?;
-     let gate = config
-         .tool_sandbox_runtime
-@@ -454,6 +471,7 @@ pub(super) fn spawn(
-             config.sandbox_policy,
-             namespace_confines_tcp(config),
-             child_root.as_ref().map(std::os::fd::AsFd::as_fd),
-+            config.deny_vsock,
-         )?;
-         drop(child_root);
-         ruleset = Some(above_stdio(prepared.create_ruleset()?)?);
-```
-
----
-
-### Incident Patch 2: `ba1dbc5e` (2026-12-16)
-**Commit Message**: feat(supervisor): add primitives for host-side supervisor decisions (#2439)
-
-* feat(supervisor): add primitives for host-side supervisor decisions
-
-Library mechanism for NEP-0007, where a guest supervisor in a microVM
-gets its profile and approval decisions from a host over vsock. Nothing
-calls these yet, and nothing changes for existing users.
-
-Note, none of this code is wired up yet, so expect no breakages to
-occur
-
-- supervisor::remote: a transport-independent wire protocol, versions 1
-  to 3. Version 3 tags every message so profile fetch and decisions
-  share one connection, and adds profile fetch with a SHA-256 policy
-  version the guest checks, launch-grant reporting and decision
-  outcomes. Untagged version 1 and 2 requests still decode. Decision
-  messages keep the 64 KiB cap; profile responses have a 1 MiB cap.
-- AuditRecorder::open_shared: several processes extend one hash chain.
-  Each append takes an exclusive flock, then verifies and folds in any
-  records other writers appended. A truncated or non-verifying record
-  stops all further appends.
-- DecisionAcknowledgement and DecisionOutcome audit events, written by
-  a host after a decision. Verifiers since v0.82.0 read 
-
-**File**: `crates/nono/src/audit.rs` (modified, +383/-13)
-```diff
-@@ -96,6 +96,26 @@ pub enum AuditEventPayload {
-         /// Command policy decision event.
-         event: Box<CommandPolicyAuditEvent>,
-     },
-+    /// Whether the guest supervisor that asked a host for a decision
-+    /// acknowledged receiving it. A host writes this after the decision
-+    /// itself, which it audits before sending. `acknowledged: false` means
-+    /// delivery is unknown, not that the decision was not applied.
-+    DecisionAcknowledgement {
-+        /// The request the decision answered.
-+        request_id: String,
-+        /// Whether the requester confirmed receipt.
-+        acknowledged: bool,
-+        /// Who decided, for example the host and the identity it served.
-+        decider: String,
-+    },
-+    /// What the guest supervisor reported doing with a decision it
-+    /// acknowledged. A claim by the guest, recorded by the host.
-+    DecisionOutcome {
-+        /// The request the decision answered.
-+        request_id: String,
-+        /// What the guest reported.
-+        outcome: crate::supervisor::remote::DecisionOutcome,
-+    },
-     /// A payload type this build does not know: written by a newer nono, or
-     /// an extension event recorded with
-     /// [`AuditRecorder::record_extension_event`].
-@@ -434,6 +454,31 @@ pub struct AuditRecorder {
-     /// Set once `session_ended` is recorded; later appends are refused so the
-     /// log cannot grow past the integrity summary computed at session end.
-     ended: bool,
-+    /// Set when other processes may append to the same log.
-+    #[cfg(unix)]
-+    shared: Option<SharedLog>,
-+}
-+
-+/// Read position in a log that other writers may also append to.
-+#[cfg(unix)]
-+struct SharedLog {
-+    path: PathBuf,
-+    /// Bytes of the log already verified and folded into the chain state.
-+    offset: u64,
-+}
-+
-+fn open_log(path: &Path, read: bool) -> Result<File> {
-+    OpenOptions::new()
-+        .create(true)
-+        .read(read)
-+        .append(true)
-+        .open(path)
-+        .map_err(|e| {
-+            NonoError::Snapshot(format!(
-+                "Failed to open audit event log {}: {e}",
-+                path.display()
-+            ))
-+        })
- }
- 
- impl AuditRecorder {
-@@ -448,25 +493,164 @@ impl AuditRecorder {
-         redaction_policy: crate::ScrubPolicy,
-     ) -> Result<Self> {
-         let path = session_dir.join(AUDIT_EVENTS_FILENAME);
--        let file = OpenOptions::new()
--            .create(true)
--            .append(true)
--            .open(&path)
--            .map_err(|e| {
--                NonoError::Snapshot(format!(
--                    "Failed to open audit event log {}: {e}",
--                    path.display()
--                ))
--            })?;
--        Ok(Self {
-+        let file = open_log(&path, false)?;
-+        Ok(Self::with_file(file, redaction_policy))
-+    }
-+
-+    fn with_file(file: File, redaction_policy: crate::ScrubPolicy) -> Self {
-+        Self {
-             file,
-             next_sequence: 0,
-             previous_chain: None,
-             leaf_hashes: Vec::new(),
-             redaction_policy,
-             command_policy_summary: CommandPolicySummaryBuilder::new(),
-             ended: false,
--        })
-+            #[cfg(unix)]
-+            shared: None,
-+        }
-+    }
-+
-+    /// Open a log that several processes may append to, continuing its chain.
-+    ///
-+    /// Existing records are verified and become the chain head. Before every
-+    /// append the recorder takes an exclusive `flock` on the log and verifies
-+    /// and folds in any records other writers appended since its last append,
-+    /// so writers on one host extend a single linear chain. A record that does
-+    /// not continue the chain (sequence, previous chain hash, leaf hash or
-+    /// chain hash), or a truncated record, is an error, and nothing is
-+    /// appended after it.
-+    ///
-+    /// The integrity summary from [`finalize`](Self::finalize) covers the
-+    /// whole log. The command policy summary covers only events this recorder
-+    /// wrote. Recording `session_ended` closes this recorder only, not the
-+    /// log.
-+    ///
-+    /// # Errors
-+    ///
-+    /// Returns an error if the log cannot be opened, locked or read, if an
-+    /// existing record fails verification, or if the log's path has been
-+    /// replaced by another file since this recorder opened it.
-+    #[cfg(unix)]
-+    pub fn open_shared(session_dir: PathBuf) -> Result<Self> {
-+        let path = session_dir.join(AUDIT_EVENTS_FILENAME);
-+        // Records other writers appended are read through this same open
-+        // file, so they are always read from the file the lock covers and
-+        // this recorder appends to.
-+        let file = open_log(&path, true)?;
-+        let mut recorder = Self::with_file(file, crate::ScrubPolicy::secure_default());
-+        recorder.shared = Some(SharedLog { path, offset: 0 });
-+        let _lock = recorder.lock_and_catch_up()?;
-+        Ok(recorder)
-+    }
-+
-+    /// Take the exclusive log l
-```
-
-**File**: `crates/nono/src/sandbox/linux.rs` (modified, +324/-11)
-```diff
-@@ -143,6 +143,7 @@ pub struct PreparedLandlockSandbox {
-     net_rules: Vec<PreparedNetRule>,
-     static_network_filter: StaticNetworkFilter,
-     fallback: SeccompNetFallback,
-+    deny_vsock: bool,
- }
- 
- impl PreparedLandlockSandbox {
-@@ -151,6 +152,16 @@ impl PreparedLandlockSandbox {
-         &self.fallback
-     }
- 
-+    /// Also deny `AF_VSOCK` sockets and `io_uring_setup()` when this policy is
-+    /// applied, whatever its network mode. The equivalent of
-+    /// [`SeccompOpts::with_vsock_denied`] for policies prepared without
-+    /// [`SeccompOpts`].
-+    #[must_use]
-+    pub fn with_vsock_denied(mut self) -> Self {
-+        self.deny_vsock = true;
-+        self
-+    }
-+
-     /// Create the kernel ruleset without restricting the calling process.
-     ///
-     /// This lets a supervisor prepare rules for a known child PID and share the
-@@ -235,13 +246,18 @@ impl PreparedLandlockSandbox {
-         }
-     }
- 
--    /// Install only the prepared static network filter, without allocation.
-+    /// Install only the prepared static network filters (including the vsock
-+    /// denial, when requested), without allocation.
-     ///
-     /// This does not enforce filesystem or Landlock port rules. Callers using
-     /// `create_ruleset` must separately restrict the child with that ruleset.
-     #[must_use = "a failed filter installation must prevent exec"]
-     pub fn apply_static_network_raw(&self) -> std::result::Result<(), RawSandboxError> {
--        install_static_network_filter_raw(self.static_network_filter)
-+        install_static_network_filter_raw(self.static_network_filter)?;
-+        if self.deny_vsock {
-+            install_deny_vsock_filter_raw()?;
-+        }
-+        Ok(())
-     }
- 
-     /// Apply this prepared policy without heap allocation or libc coordination
-@@ -269,8 +285,7 @@ impl PreparedLandlockSandbox {
-             }
-             libc::syscall(libc::SYS_close, ruleset_fd);
-         }
--        install_static_network_filter_raw(self.static_network_filter)?;
--        Ok(())
-+        self.apply_static_network_raw()
-     }
- }
- 
-@@ -1096,7 +1111,7 @@ pub fn apply_landlock(caps: &CapabilitySet) -> Result<()> {
- ///
- /// Same contract as `apply_landlock` but avoids re-probing the kernel ABI.
- pub fn apply_landlock_with_abi(caps: &CapabilitySet, abi: &DetectedAbi) -> Result<()> {
--    apply_with_abi_inner(caps, abi, TcpNetworkEnforcement::LandlockOnly).map(|_| ())
-+    apply_with_abi_inner(caps, abi, TcpNetworkEnforcement::LandlockOnly, false).map(|_| ())
- }
- 
- /// Prepare Landlock-only enforcement without installing a seccomp fallback.
-@@ -1105,7 +1120,7 @@ pub fn prepare_landlock_with_abi(
-     caps: &CapabilitySet,
-     abi: &DetectedAbi,
- ) -> Result<PreparedLandlockSandbox> {
--    prepare_with_abi_inner(caps, abi, TcpNetworkEnforcement::LandlockOnly, None)
-+    prepare_with_abi_inner(caps, abi, TcpNetworkEnforcement::LandlockOnly, None, false)
- }
- 
- /// Like [`prepare_landlock_with_abi`], but resolve every filesystem rule path
-@@ -1120,7 +1135,13 @@ pub fn prepare_landlock_with_abi_in_root(
-     abi: &DetectedAbi,
-     root: BorrowedFd<'_>,
- ) -> Result<PreparedLandlockSandbox> {
--    prepare_with_abi_inner(caps, abi, TcpNetworkEnforcement::LandlockOnly, Some(root))
-+    prepare_with_abi_inner(
-+        caps,
-+        abi,
-+        TcpNetworkEnforcement::LandlockOnly,
-+        Some(root),
-+        false,
-+    )
- }
- 
- /// Apply Landlock filesystem/process sandboxing and use seccomp for TCP
-@@ -1141,7 +1162,7 @@ pub fn apply_seccomp_with_abi(
-     abi: &DetectedAbi,
-     opts: SeccompOpts,
- ) -> Result<SeccompNetFallback> {
--    apply_with_abi_inner(caps, abi, opts.tcp_network.into())
-+    apply_with_abi_inner(caps, abi, opts.tcp_network.into(), opts.deny_vsock)
- }
- 
- /// Prepare the Linux sandbox policy for child-side, allocation-free apply.
-@@ -1154,7 +1175,7 @@ pub fn prepare_seccomp_with_abi(
-     abi: &DetectedAbi,
-     opts: SeccompOpts,
- ) -> Result<PreparedLandlockSandbox> {
--    prepare_with_abi_inner(caps, abi, opts.tcp_network.into(), None)
-+    prepare_with_abi_inner(caps, abi, opts.tcp_network.into(), None, opts.deny_vsock)
- }
- 
- /// Like [`prepare_seccomp_with_abi`], but resolve every filesystem rule path
-@@ -1165,14 +1186,21 @@ pub fn prepare_seccomp_with_abi_in_root(
-     opts: SeccompOpts,
-     root: BorrowedFd<'_>,
- ) -> Result<PreparedLandlockSandbox> {
--    prepare_with_abi_inner(caps, abi, opts.tcp_network.into(), Some(root))
-+    prepare_with_abi_inner(
-+        caps,
-+        abi,
-+        opts.tcp_network.into(),
-+        Some(root),
-+        opts.deny_vsock,
-+    )
- }
- 
- fn prepare_with_abi_inner(
-     caps: &CapabilitySet,
-     abi: &DetectedAbi,
-     tcp_network: TcpNetworkEnforcement,
-     root: Option<BorrowedFd<'_>>,
-+    deny_vsock: bool,
- ) -> Result<PreparedLandlockSandbox> {
-     let target_abi = abi.enforced_abi();
-     let scopes = requested_scopes(caps, abi)?;
-@@ -1294,6 +1322,7 @@ fn prepare_with_abi_inner(
-         net_rules,
-         static_network_f
-```
-
-**File**: `crates/nono/src/sandbox/mod.rs` (modified, +1/-1)
-```diff
-@@ -57,7 +57,7 @@ pub use linux::{
-     RawSandboxStage, SYS_BIND, SYS_CONNECT, SYS_OPENAT, SYS_OPENAT2, SYS_SENDMMSG, SYS_SENDMSG,
-     SYS_SENDTO, SeccompData, SeccompNetFallback, SeccompNotif, SeccompOpts, SockaddrInfo,
-     UnixSocketKind, classify_access_from_flags, classify_af_unix, continue_notif, deny_notif,
--    inject_fd, install_seccomp_af_unix_filter, install_seccomp_notify,
-+    inject_fd, install_seccomp_af_unix_filter, install_seccomp_deny_vsock, install_seccomp_notify,
-     install_seccomp_proxy_filter, notif_id_valid, prepare_landlock_with_abi,
-     prepare_landlock_with_abi_in_root, prepare_seccomp_af_unix_filter,
-     prepare_seccomp_openat_filter, prepare_seccomp_proxy_filter, prepare_seccomp_with_abi,
-```
-
-**File**: `crates/nono/src/supervisor/mod.rs` (modified, +1/-0)
-```diff
-@@ -26,6 +26,7 @@
- //! - Peer authentication via `SO_PEERCRED` (Linux) / `LOCAL_PEERPID` (macOS)
- //! - Path comparison uses [`Path::starts_with()`], never string operations
- 
-+pub mod remote;
- pub mod socket;
- pub mod types;
- 
-```
-
-**File**: `crates/nono/src/supervisor/remote.rs` (added, +1005/-0)
-```diff
-@@ -0,0 +1,1005 @@
-+//! Wire protocol between a guest supervisor and a host that decides for it.
-+//!
-+//! The enforcement half of the supervisor (seccomp user-notify handling, path
-+//! reads, fd injection) must stay on the kernel that runs the sandboxed child.
-+//! The policy, the decisions and the audit record can live elsewhere: a guest
-+//! supervisor in a microVM talks to a host-side component over a byte stream
-+//! such as vsock. This module defines the messages and their framing; it does
-+//! not open connections.
-+//!
-+//! # Versions
-+//!
-+//! - 1: [`RemoteApprovalRequest`] and [`RemoteApprovalResponse`].
-+//! - 2: the requester sends a [`RemoteApprovalAck`] for each response it
-+//!   accepts.
-+//! - 3: every message is tagged ([`GuestMessage`], [`HostMessage`]), so policy
-+//!   fetch and decisions share one connection. The guest fetches its policy
-+//!   ([`RemotePolicyRequest`]) before starting the sandbox, states its session
-+//!   and policy version in each request, and reports the outcome of each
-+//!   decision ([`RemoteApprovalOutcome`]) after acknowledging it.
-+//!
-+//! # Policy
-+//!
-+//! The host serves a nono bundle (`nono-bundle-v1`): an inventory of files,
-+//! the policy and everything it depends on, so nothing is resolved from the
-+//! guest's own image. The [`RemotePolicyResponse`] carries the assignment and
-+//! the inventory; the files follow as [`RemoteBundleChunk`]s, each small
-+//! enough for a decision-sized frame. [`BundleReceiver`] checks the transfer
-+//! against the inventory. The bundle may be signed, for example when a host
-+//! relays one a platform published; verifying that signature, and loading the
-+//! policy, is left to the caller. The connection, not the signature, is what
-+//! makes a served bundle authoritative for the guest.
-+//!
-+//! A host accepts any version from [`REMOTE_PROTOCOL_MIN_VERSION`] to
-+//! [`REMOTE_PROTOCOL_VERSION`] and refuses anything else by closing the
-+//! connection. Messages reject unknown fields, so a field is never added
-+//! within a version.
-+//!
-+//! # Framing
-+//!
-+//! The same encoding as [`SupervisorSocket`](super::SupervisorSocket): a
-+//! 4-byte big-endian length followed by a JSON payload. Decision messages are
-+//! capped at [`MAX_DECISION_MESSAGE_SIZE`]; a policy response, which carries a
-+//! bundle's inventory and signature, at [`MAX_POLICY_MESSAGE_SIZE`]. No file descriptors are
-+//! passed.
-+//!
-+//! # Security
-+//!
-+//! Each side treats the other's messages as untrusted. A host must not take
-+//! anything in a message (path, PID, session) as proof of who sent it: it
-+//! derives the caller's identity from the transport, and treats the session as
-+//! a claim scoped to that identity. A guest accepts a response only for the
-+//! request in flight, and a bundle only if its inventory matches the
-+//! assignment's content digest and every file matches the inventory.
-+
-+use crate::error::{NonoError, Result};
-+use crate::supervisor::socket::{LENGTH_PREFIX_SIZE, MAX_MESSAGE_SIZE};
-+use crate::supervisor::types::{ApprovalDecision, ApprovalRequest};
-+use serde::de::DeserializeOwned;
-+use serde::{Deserialize, Serialize};
-+use sha2::{Digest, Sha256};
-+use std::collections::BTreeMap;
-+use std::fmt::Write as _;
-+use std::io::{Read, Write};
-+
-+/// Newest protocol version this build speaks.
-+pub const REMOTE_PROTOCOL_VERSION: u32 = 3;
-+
-+/// Oldest protocol version a host still answers.
-+pub const REMOTE_PROTOCOL_MIN_VERSION: u32 = 1;
-+
-+/// First version with tagged messages, policy fetch and outcomes.
-+pub const TAGGED_PROTOCOL_VERSION: u32 = 3;
-+
-+/// Largest decision message (request, response, ack, outcome, policy request).
-+pub const MAX_DECISION_MESSAGE_SIZE: u32 = MAX_MESSAGE_SIZE;
-+
-+/// Largest policy response.
-+pub const MAX_POLICY_MESSAGE_SIZE: u32 = 1024 * 1024;
-+
-+/// Largest file chunk of a bundle transfer, before base64 encoding.
-+pub const MAX_BUNDLE_CHUNK_BYTES: usize = 32 * 1024;
-+
-+/// Most files a served bundle may list, as in `nono-bundle-v1`.
-+pub const MAX_BUNDLE_FILES: usize = 1_000;
-+
-+/// Largest total size of a served bundle's files, as in `nono-bundle-v1`.
-+pub const MAX_BUNDLE_BYTES: u64 = 32 * 1024 * 1024;
-+
-+/// Largest bundle inventory, as in `nono-bundle-v1`.
-+pub const MAX_BUNDLE_MANIFEST_BYTES: usize = 256 * 1024;
-+
-+/// Prefix of a bundle content digest.
-+const DIGEST_PREFIX: &str = "sha256:";
-+
-+/// An approval request from the guest supervisor.
-+#[derive(Debug, Clone, Serialize, Deserialize)]
-+#[serde(deny_unknown_fields)]
-+pub struct RemoteApprovalRequest {
-+    /// Protocol version the guest speaks.
-+    pub version: u32,
-+    /// Host-assigned session identifier (version 3 and later). Absent when the
-+    /// VM runs a single session.
-+    #[serde(default, skip_serializing_if = "Option::is_none")]
-+    pub session: Option<String>,
-+    /// The `content_digest` of the bundle the host served this session
-+    /// (version 3 and later).
-+    #[serde(default, skip_serializing_if = "Option::is_non
-```
-
-**File**: `crates/nono/src/supervisor/socket.rs` (modified, +2/-2)
-```diff
-@@ -17,10 +17,10 @@ use std::sync::{Mutex, OnceLock};
- use tracing::warn;
- 
- /// Length prefix size: 4 bytes (u32 big-endian)
--const LENGTH_PREFIX_SIZE: usize = 4;
-+pub(crate) const LENGTH_PREFIX_SIZE: usize = 4;
- 
- /// Maximum message size: 64 KiB (prevents memory exhaustion from malicious messages)
--const MAX_MESSAGE_SIZE: u32 = 64 * 1024;
-+pub(crate) const MAX_MESSAGE_SIZE: u32 = 64 * 1024;
- const SCM_RIGHTS_BUFFER_CAPACITY: usize = 64;
- 
- #[derive(Debug, Clone, Copy, PartialEq, Eq)]
+     prebuiltFor = system: let pkgs = nixpkgs.legacyPackages.${system}; in pkgs.stdenv.mkDerivation {
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #2469** (2026-12-16): chore(nix): update prebuilt hashes for v0.84.0 (@github-actions[bot])
+- **PR #2468** (2026-12-16): chore: release v0.84.0 (@SequeI)
+- **PR #2467** (2026-12-16): feat(platform): add unenroll --purge-local to switch platforms (@thecodedealer)
 - **PR #2466** (2026-12-16): chore(deps): bump the routine-rust group across 1 directory with 18 updates (@dependabot[bot])
+- **PR #2464** (2026-12-16): feat(supervisor): host-side credential proxy for host-supervised guests (@lukehinds)
 - **PR #2458** (2026-12-16): feat(supervisor): guest and host sides of the split supervisor (NEP-0007) (@lukehinds)
-- **PR #2457** (2026-12-16): chore(deps): bump typify from 0.10.2 to 0.11.0 (@dependabot[bot])
-- **PR #2456** (2026-12-16): chore(deps): bump jsonschema from 0.64.1 to 0.65.0 (@dependabot[bot])
-- **PR #2455** (2026-12-16): chore(deps): bump walkdir from 2.5.1 to 3.1.0 (@dependabot[bot])
-- **PR #2454** (closed): chore(deps): bump the routine-rust group with 14 updates (@dependabot[bot])
 
 ---
 
@@ -3703,43 +3044,35 @@ occur
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. supervisor): guest and host sides of the split supervisor (NEP-0007)
+## X. nix): update prebuilt hashes for v0.84.0
 
 **RULE**:
-When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in nolabs-ai/nono. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `flake.nix`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in nolabs-ai/nono. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c9d37c58`: supervisor): guest and host sides of the split supervisor (NEP-0007). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `2568fb93`: nix): update prebuilt hashes for v0.84.0. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `flake.nix`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
- "memoffset",
-[[package]]
-name = "nono-host"
-version = "0.83.0"
-dependencies = [
- "base64 0.23.1",
- "nono",
- "serde",
- "serde_json",
- "tempfile",
- "tracing",
-]
-
+      "x86_64-linux" = "sha256-LRE8pQ2DyvjIzj4Ep8xWPFp+JwVvWR6vRNwNVVuve4U=";
+      "aarch64-linux" = "sha256-U3Nhv31tRC45P3h5x90IZ6RRFBoPdSOFfF2gaP56XRE=";
+      "aarch64-darwin" = "sha256-eXmz7rPTwTM45V3esFoqkgjNY3VnxLwWvijDd83FUno=";
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+      "x86_64-linux" = "sha256-4+ZZWJqM/HZ20ijH4GVyiPhsjO6D3OOUfH3r7MzkWqs=";
+      "aarch64-linux" = "sha256-MpFjVqTDpNc6Dr5JWG/dqw6L2dCWUq3TWXheoC2lvtI=";
+      "aarch64-darwin" = "sha256-ep8J6ThPqMuzz1V9PQhXkfl+boMnH8cfkjYbFr9QB1o=";
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c9d37c58` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `2568fb93` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

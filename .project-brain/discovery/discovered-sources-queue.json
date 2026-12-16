@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-16T19:09:46.419Z",
+  "updated_at": "2026-12-16T19:32:48.777Z",
   "stats": {
-    "total_discovered": 19434,
+    "total_discovered": 19435,
     "approved_pending_harvest": 18488,
     "harvested_count": 0,
-    "rejected_count": 946,
+    "rejected_count": 947,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 18447,
+      "COMMUNITY_AND_EXPERT": 18448,
       "OFFICIAL_DOCUMENTATION": 564,
       "STANDARDS_AND_SPECIFICATIONS": 238,
       "ENGINEERING_BLOGS": 11,
@@ -420956,6 +420956,21 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/moby-buildkit-learnings.md",
         "fileName": "moby-buildkit-learnings.md"
+      }
+    },
+    "SRC-AC76B95F672D": {
+      "id": "SRC-AC76B95F672D",
+      "url": "http://runtime.invalid/",
+      "title": "http://runtime.invalid/",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-16T19:32:48.777Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/volcengine-openviking-learnings.md",
+        "fileName": "volcengine-openviking-learnings.md"
       }
     }
   }

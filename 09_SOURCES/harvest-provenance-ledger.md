@@ -19543,3 +19543,6 @@ Every entry in this ledger must capture:
 | `learn-github-moby-buildkit` | `https://github.com/moby/buildkit` | `6dd4487d` | Multi-dimensional audit evidence | 2026-12-16T19:09:36.535Z |
 | `learn-github-tickernelz-opencode-mem` | `https://github.com/tickernelz/opencode-mem` | `f97c5f3a` | Multi-dimensional audit evidence | 2026-12-16T19:09:41.159Z |
 | `learn-huggingface-comfy-org-wan-2-2` | `https://huggingface.co/Comfy-Org/Wan-2.2` | `hf-comfy-o` | Multi-dimensional audit evidence | 2026-12-16T19:20:46.831Z |
+| `learn-huggingface-efficient-large-model-open-h3-regenerate-2k` | `https://huggingface.co/Efficient-Large-Model/Open-H3-Regenerate-2K` | `hf-efficie` | Multi-dimensional audit evidence | 2026-12-16T19:32:26.297Z |
+| `learn-github-nolabs-ai-nono` | `https://github.com/nolabs-ai/nono` | `2568fb93` | Multi-dimensional audit evidence | 2026-12-16T19:32:39.716Z |
+| `learn-github-volcengine-openviking` | `https://github.com/volcengine/OpenViking` | `b745f526` | Multi-dimensional audit evidence | 2026-12-16T19:32:42.031Z |

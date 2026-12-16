@@ -1603,10 +1603,10 @@
     "repository": "volcengine/OpenViking",
     "platform": "github",
     "sourceUrl": "https://github.com/volcengine/OpenViking",
-    "sourceVersion": "b047cdd0",
+    "sourceVersion": "b745f526",
     "license": "AGPL-3.0",
-    "contentHash": "19c68138ecc54592ed346862481569bdee97df4cc92aca5a1c9a41b92bfecb4b",
-    "lastHarvestedAt": "2026-12-15T12:42:15.689Z",
+    "contentHash": "83f68c6bf35e4c231b4286f54c5edfab49134a993735bfe67f7d334ed99ac048",
+    "lastHarvestedAt": "2026-12-16T19:32:42.031Z",
     "learningId": "learn-github-volcengine-openviking"
   },
   "saffsanity-sill": {
@@ -2353,10 +2353,10 @@
     "repository": "nolabs-ai/nono",
     "platform": "github",
     "sourceUrl": "https://github.com/nolabs-ai/nono",
-    "sourceVersion": "c9d37c58",
+    "sourceVersion": "2568fb93",
     "license": "Apache-2.0",
-    "contentHash": "a995b5cfc0786ac2d14ee2b0715aee208c6df75752e36cd6b8d6b9941d4f1e7f",
-    "lastHarvestedAt": "2026-12-16T10:58:53.482Z",
+    "contentHash": "972df5aec91991b08892b33c51a0150a4d47a68403006408a3aca0a62dbf7a9d",
+    "lastHarvestedAt": "2026-12-16T19:32:39.716Z",
     "learningId": "learn-github-nolabs-ai-nono"
   },
   "dathere-qsv": {
@@ -11645,8 +11645,8 @@
     "sourceUrl": "https://huggingface.co/Efficient-Large-Model/Open-H3-Regenerate-2K",
     "sourceVersion": "hf-efficient-large-model-open-h3-regenerate-2k",
     "license": "Open-Source",
-    "contentHash": "3f0c1551160a7f395cd6ccf5a2d953cd1ca087c11a4fbebb591661c455c777db",
-    "lastHarvestedAt": "2026-12-08T15:31:56.726Z",
+    "contentHash": "ede99e111ccb3a146faf6a9f8a91a1e1dcc5587f5ba5110aaab6ed5ba05dec83",
+    "lastHarvestedAt": "2026-12-16T19:32:26.297Z",
     "learningId": "learn-huggingface-efficient-large-model-open-h3-regenerate-2k"
   },
   "hf-atomicchat-lfm3-1.7b-uncensored-gguf": {

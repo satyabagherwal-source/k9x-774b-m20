@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-16T19:21:02.126Z",
+  "last_updated": "2026-12-16T19:32:49.796Z",
   "total_verified_learnings": 9335,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 36861,
+  "total_items": 36867,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113546,10 +113546,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-volcengine-openviking-technical-construction-intelligence-volcengine-openviking-.md",
       "title": "Technical Construction Intelligence: volcengine/OpenViking Core Invariants",
       "repository": "volcengine/OpenViking",
-      "source_version": "b047cdd0",
-      "content_hash": "2dc3700152577b3d30d2bd527f4df542c43f44e597ae2f64c57828d82642fd3c",
+      "source_version": "b745f526",
+      "content_hash": "a6d1ee58d8d784b7ae9f0c370687c91cfa68f2034a793c2391b9482d71dab0cd",
       "domain_letter": "H",
-      "persisted_at": "2026-12-15T12:42:16.369Z"
+      "persisted_at": "2026-12-16T19:32:42.692Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-volcengine-openviking": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-volcengine-openviking",
@@ -113558,10 +113558,10 @@
       "relative_path": "08_VERIFICATION/volcengine-openviking-verification-protocol-empirical-defect-shield-for-volcengi.md",
       "title": "Verification Protocol: Empirical Defect Shield for volcengine/OpenViking",
       "repository": "volcengine/OpenViking",
-      "source_version": "b047cdd0",
-      "content_hash": "239335b293a594c272cf9eac13182c7c2845a8045b33dead598b2e4d7b5e1f42",
+      "source_version": "b745f526",
+      "content_hash": "d9bcdd0b3c3d9bf2c868407c5ae6d8d67539e7f11ccd067f719adb7552b26d68",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T12:42:16.668Z"
+      "persisted_at": "2026-12-16T19:32:43.028Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-comfy-org-qwen-image-2-1-learnings-core-invar": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-comfy-org-qwen-image-2-1-learnings-core-invar",
@@ -113607,9 +113607,9 @@
       "title": "Technical Construction Intelligence: volcengine-openviking-learnings Core Invariants",
       "repository": "volcengine-openviking-learnings",
       "source_version": "HEAD",
-      "content_hash": "7026c566f516e47e1f19613a6b0b63654e23a76a2c11ad00ba1c099c5c7b1106",
+      "content_hash": "2046d0f57095b6e4e5f6de83b5d753f826fae3add89a55ffdcf1ca8f7056b134",
       "domain_letter": "H",
-      "persisted_at": "2026-12-15T12:42:23.956Z"
+      "persisted_at": "2026-12-16T19:32:49.516Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-volcengine-openviking-learning": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-volcengine-openviking-learning",
@@ -113619,9 +113619,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for volcengine-openviking-learnings",
       "repository": "volcengine-openviking-learnings",
       "source_version": "HEAD",
-      "content_hash": "e8008e88d1d97bcc2c1fba14fde6e413ada41ac6b2f1cdc2e12bb2cd3b99ca26",
+      "content_hash": "bca096086e15da790dd18b0b3c4b74b205a1f8bda55a20c7111442918754ca2c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T12:42:24.244Z"
+      "persisted_at": "2026-12-16T19:32:49.796Z"
     },
     "domain_intelligence-research-knowledge-intelligence-akhilaaa3-jev-omni-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-akhilaaa3-jev-omni-core-invariants",
@@ -113774,10 +113774,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nolabs-ai-nono-architecture-intelligence-nolabs-ai-nono-core-invariants.md",
       "title": "Architecture Intelligence: nolabs-ai/nono Core Invariants",
       "repository": "nolabs-ai/nono",
-      "source_version": "c9d37c58",
-      "content_hash": "486c59dc8ff3024a0384bb4cd5347424efa82b37e5d2479de27f152f56d08002",
+      "source_version": "2568fb93",
+      "content_hash": "9f8bbf4c3a3bf454bffb0925f856c88f7e4b1c9984b6dc186bec5166c3fc9a0b",
       "domain_letter": "G",
-      "persisted_at": "2026-12-16T10:58:54.338Z"
+      "persisted_at": "2026-12-16T19:32:40.384Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-nolabs-ai-nono": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-nolabs-ai-nono",
@@ -113786,10 +113786,10 @@
       "relative_path": "12_DECISIONS/ADR-nolabs-ai-nono-adr-subsystem-boundary-modular-decoupling-in-nolabs-ai-nono.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in nolabs-ai/nono",
       "repository": "nolabs-ai/nono",
-      "source_version": "c9d37c58",
-      "content_hash": "12286c24b2b44541bb2ec5d34dc8e28fb19bae60392d6faac9939392255851ed",
+      "source_version": "2568fb93",
+      "content_hash": "7aabf62bbc42f5a19c83ded52d7d15b8660f3b441ac086e6ac57904e85de8ca2",
       "domain_letter": "G",
-      "persisted_at": "2026-12-16T10:58:54.732Z"
+      "persisted_at": "2026-12-16T19:32:40.747Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nolabs-ai-nono": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nolabs-ai-nono",
@@ -113798,10 +113798,10 @@
       "relative_path": "08_VERIFICATION/nolabs-ai-nono-verification-protocol-empirical-defect-shield-for-nolabs-ai-nono.md",
       "title": "Verification Protocol: Empirical Defect Shield for nolabs-ai/nono",
       "repository": "nolabs-ai/nono",
-      "source_version": "c9d37c58",
-      "content_hash": "1262a77064b6c22bcce108a793f5a518f4a569eddf23d8cdfd1ae992b60cf8b7",
+      "source_version": "2568fb93",
+      "content_hash": "aa5e344674e65fe41d76e11bf8ae153cee7310e039bcfe8d47cff8ea672367cf",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T10:58:55.020Z"
+      "persisted_at": "2026-12-16T19:32:40.998Z"
     },
     "candidate_directive-merge-pull-request-6734-from-meilisearch-switch-macos-runner": {
       "item_id": "candidate_directive-merge-pull-request-6734-from-meilisearch-switch-macos-runner",
@@ -113859,9 +113859,9 @@
       "title": "Architecture Intelligence: nolabs-ai-nono-learnings Core Invariants",
       "repository": "nolabs-ai-nono-learnings",
       "source_version": "HEAD",
-      "content_hash": "c46313387afbcb8e57e0e578f707884b2aa849bc6f73315f5c1180f75bf42f42",
+      "content_hash": "f2ce1f43795678e1ab9654dc8edd2f899d8c51ac45bb1d4035a9cdb82eaf54ca",
       "domain_letter": "G",
-      "persisted_at": "2026-12-15T00:10:15.282Z"
+      "persisted_at": "2026-12-16T19:32:47.776Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-nolabs-ai-nono-learnings": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-nolabs-ai-nono-learnings",
@@ -113871,9 +113871,9 @@
       "title": "ADR: Subsystem Boundary & Modular Decoupling in nolabs-ai-nono-learnings",
       "repository": "nolabs-ai-nono-learnings",
       "source_version": "HEAD",
-      "content_hash": "79767977a7e5d48b0d4e9147682a663f8a6a4589a711f3cecd969d04cadd40b2",
+      "content_hash": "ecdc75e8b454dbd32cb5bded2b95281ecf86275124de051e65a1121625c6d4bc",
       "domain_letter": "G",
-      "persisted_at": "2026-12-15T00:10:15.554Z"
+      "persisted_at": "2026-12-16T19:32:48.065Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nolabs-ai-nono-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nolabs-ai-nono-learnings",
@@ -113883,9 +113883,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for nolabs-ai-nono-learnings",
       "repository": "nolabs-ai-nono-learnings",
       "source_version": "HEAD",
-      "content_hash": "e85f54fad32f8ed5449bc25896568343d7d653ea522bd461688406874cf1d952",
+      "content_hash": "cdfa1a49c81154c28916d85fe54db76ec2bb3581f8af191797a2216de520a35f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T00:10:15.799Z"
+      "persisted_at": "2026-12-16T19:32:48.319Z"
     },
     "domain_intelligence-technical-construction-intelligence-meilisearch-meilisearch-learnings-core-invar": {
       "item_id": "domain_intelligence-technical-construction-intelligence-meilisearch-meilisearch-learnings-core-invar",
@@ -114159,9 +114159,9 @@
       "title": "Research & Knowledge Intelligence: Efficient-Large-Model/Open-H3-Regenerate-2K Core Invariants",
       "repository": "Efficient-Large-Model/Open-H3-Regenerate-2K",
       "source_version": "hf-efficient-large-model-open-h3-regenerate-2k",
-      "content_hash": "81cbe4ef8f7e37ee64028f9ee3b2c80830b81ebbeef831f23afa8ea1a261cca5",
+      "content_hash": "0e656f952977ac330a59b97a68cf1de22a10d310e58defa879e73cf985eee89e",
       "domain_letter": "D",
-      "persisted_at": "2026-12-08T15:31:57.126Z"
+      "persisted_at": "2026-12-16T19:32:26.661Z"
     },
     "candidate_directive-resolve-azure-germany-regions-and-explicit-storage-authorities-55484": {
       "item_id": "candidate_directive-resolve-azure-germany-regions-and-explicit-storage-authorities-55484",
@@ -114207,9 +114207,9 @@
       "title": "Research & Knowledge Intelligence: hf-efficient-large-model-open-h3-regenerate-2k-learnings Core Invariants",
       "repository": "hf-efficient-large-model-open-h3-regenerate-2k-learnings",
       "source_version": "HEAD",
-      "content_hash": "42a884e7b3d90b6350ca46e3363ec06941e0f70cf73decef34f1352bebeff0f3",
+      "content_hash": "bf2fd993714ee7d9e01d2fda14b301395da325ede2b6405f2f10715a897d7e6e",
       "domain_letter": "D",
-      "persisted_at": "2026-12-08T15:32:16.566Z"
+      "persisted_at": "2026-12-16T19:32:46.408Z"
     },
     "domain_intelligence-technical-construction-intelligence-milvus-io-milvus-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-milvus-io-milvus-learnings-core-invariants",
@@ -252898,8 +252898,8 @@
       "slug": "nolabs-ai-nono",
       "platform": "github",
       "source_url": "https://github.com/nolabs-ai/nono",
-      "source_version": "c9d37c58",
-      "content_hash": "a995b5cfc0786ac2d14ee2b0715aee208c6df75752e36cd6b8d6b9941d4f1e7f",
+      "source_version": "2568fb93",
+      "content_hash": "972df5aec91991b08892b33c51a0150a4d47a68403006408a3aca0a62dbf7a9d",
       "dossier_path": "07_PROJECT_LEARNING/nolabs-ai-nono-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nolabs-ai-nono-learnings.md",
       "promoted_rules": [
@@ -253032,6 +253032,11 @@
           "number": 14397,
           "title": "guest and host sides of the split supervisor (NEP-0007)",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14471,
+          "title": "update prebuilt hashes for v0.84.0",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -253039,7 +253044,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-16T10:58:53.034Z",
+      "verified_at": "2026-12-16T19:32:39.344Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -253489,8 +253494,8 @@
       "slug": "volcengine-openviking",
       "platform": "github",
       "source_url": "https://github.com/volcengine/OpenViking",
-      "source_version": "b047cdd0",
-      "content_hash": "19c68138ecc54592ed346862481569bdee97df4cc92aca5a1c9a41b92bfecb4b",
+      "source_version": "b745f526",
+      "content_hash": "83f68c6bf35e4c231b4286f54c5edfab49134a993735bfe67f7d334ed99ac048",
       "dossier_path": "07_PROJECT_LEARNING/volcengine-openviking-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/volcengine-openviking-learnings.md",
       "promoted_rules": [
@@ -253603,6 +253608,11 @@
           "number": 14168,
           "title": "keep late path-lock release idempotent after expiry cleanup",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14472,
+          "title": "settle runs after Runtime authentication rejection",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -253610,7 +253620,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-15T12:42:15.263Z",
+      "verified_at": "2026-12-16T19:32:41.667Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -304672,7 +304682,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Efficient-Large-Model/Open-H3-Regenerate-2K",
       "source_version": "hf-efficient-large-model-open-h3-regenerate-2k",
-      "content_hash": "3f0c1551160a7f395cd6ccf5a2d953cd1ca087c11a4fbebb591661c455c777db",
+      "content_hash": "ede99e111ccb3a146faf6a9f8a91a1e1dcc5587f5ba5110aaab6ed5ba05dec83",
       "dossier_path": "07_PROJECT_LEARNING/hf-efficient-large-model-open-h3-regenerate-2k-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-efficient-large-model-open-h3-regenerate-2k-learnings.md",
       "promoted_rules": [],
@@ -304681,7 +304691,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-08T15:31:56.307Z",
+      "verified_at": "2026-12-16T19:32:25.940Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -516293,6 +516303,82 @@
       "content_hash": "cdede59004af87ecb98a3e7852ad90b681d865ff55a195e51b7295bae141ae24",
       "domain_letter": "H",
       "persisted_at": "2026-12-16T19:09:48.880Z"
+    },
+    "rule-14471": {
+      "learning_id": "rule-14471",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14471,
+      "title": "update prebuilt hashes for v0.84.0",
+      "source_url": "https://github.com/nolabs-ai/nono",
+      "source_version": "2568fb93",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-16T19:32:39.344Z"
+    },
+    "candidate_directive-update-prebuilt-hashes-for-v0-84-0": {
+      "item_id": "candidate_directive-update-prebuilt-hashes-for-v0-84-0",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-24UD-update-prebuilt-hashes-for-v0-84-0.md",
+      "title": "update prebuilt hashes for v0.84.0",
+      "repository": "nolabs-ai/nono",
+      "source_version": "2568fb93",
+      "content_hash": "33db3a6f1c2375c3a7cf7e73b1f7a08938bcb873cd31eb1f6d4f04f351f28bef",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-16T19:32:40.071Z"
+    },
+    "rule-14472": {
+      "learning_id": "rule-14472",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14472,
+      "title": "settle runs after Runtime authentication rejection",
+      "source_url": "https://github.com/volcengine/OpenViking",
+      "source_version": "b745f526",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-16T19:32:41.667Z"
+    },
+    "candidate_directive-settle-runs-after-runtime-authentication-rejection": {
+      "item_id": "candidate_directive-settle-runs-after-runtime-authentication-rejection",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-26MS-settle-runs-after-runtime-authentication-rejection.md",
+      "title": "settle runs after Runtime authentication rejection",
+      "repository": "volcengine/OpenViking",
+      "source_version": "b745f526",
+      "content_hash": "ad62a54ee2210f0fb4ed4e8e684c238f0e842fb667cbc3282dd938805e43b88d",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-16T19:32:42.390Z"
+    },
+    "candidate_directive-nix-update-prebuilt-hashes-for-v0-84-0": {
+      "item_id": "candidate_directive-nix-update-prebuilt-hashes-for-v0-84-0",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-2AJ9-nix-update-prebuilt-hashes-for-v0-84-0.md",
+      "title": "nix): update prebuilt hashes for v0.84.0",
+      "repository": "nolabs-ai-nono-learnings",
+      "source_version": "HEAD",
+      "content_hash": "7bd5c6e105cd79f1f4c6253afe394100b1dd71a1a740ab5abab0ec30ad0589c2",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-16T19:32:47.446Z"
+    },
+    "candidate_directive-compile-settle-runs-after-runtime-authentication-rejection": {
+      "item_id": "candidate_directive-compile-settle-runs-after-runtime-authentication-rejection",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-2BWD-compile-settle-runs-after-runtime-authentication-rejection.md",
+      "title": "compile): settle runs after Runtime authentication rejection",
+      "repository": "volcengine-openviking-learnings",
+      "source_version": "HEAD",
+      "content_hash": "0d2918ee0e2f63e811782f4f53f20f548619e3e155ef324dbe7f234512d1f822",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-16T19:32:49.213Z"
     }
   },
   "ai-builder-brain": {

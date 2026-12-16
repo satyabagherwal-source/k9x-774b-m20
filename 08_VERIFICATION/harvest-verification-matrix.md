@@ -19510,3 +19510,6 @@
 | `CYCLE-20261216-8HAS` | `2026-12-16T19:09:36.532Z` | `moby/buildkit` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14470` | Yes (`b5eb226c...`) |
 | `CYCLE-20261216-8KV6` | `2026-12-16T19:09:41.154Z` | `tickernelz/opencode-mem` | Commit diff / Patch analysis | `VERIFIED` | `Rule 9092` | Yes (`a0bea487...`) |
 | `CYCLE-20261216-MUI2` | `2026-12-16T19:20:46.826Z` | `Comfy-Org/Wan-2.2` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-comfy-org-wan-2.2-learnings.md` | Yes (`6c5aed04...`) |
+| `CYCLE-20261216-1U7M` | `2026-12-16T19:32:26.290Z` | `Efficient-Large-Model/Open-H3-Regenerate-2K` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-efficient-large-model-open-h3-regenerate-2k-learnings.md` | Yes (`ede99e11...`) |
+| `CYCLE-20261216-24KD` | `2026-12-16T19:32:39.709Z` | `nolabs-ai/nono` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14471` | Yes (`972df5ae...`) |
+| `CYCLE-20261216-26CP` | `2026-12-16T19:32:42.025Z` | `volcengine/OpenViking` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14472` | Yes (`83f68c6b...`) |

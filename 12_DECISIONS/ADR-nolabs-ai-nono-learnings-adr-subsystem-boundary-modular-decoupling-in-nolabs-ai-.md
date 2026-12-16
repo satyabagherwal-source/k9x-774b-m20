@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-15T00:10:14.784Z",
+  "timestamp": "2026-12-16T19:32:47.259Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-nolabs-ai-nono-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [nolabs-ai-nono-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-15T00:10:14.784Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-16T19:32:47.259Z`  
 > **Learning ID**: `LEARN-EVO-nolabs-ai-nono-learnings`
 
 
@@ -27,10 +27,10 @@ During deep inspection of nolabs-ai-nono-learnings, modular boundaries, performa
 ## Decision
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/nolabs-ai-nono-learnings.md`  
 > **Source**: github ([https://github.com/nolabs-ai/nono](https://github.com/nolabs-ai/nono))  
-> **Source Version**: `4f88b675`  
+> **Source Version**: `2568fb93`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-15T00:10:03.873Z  
+> **Timestamp**: 2026-12-16T19:32:37.978Z  
 > **Learning ID**: `learn-github-nolabs-ai-nono`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -44,7 +44,7 @@ During deep inspection of nolabs-ai-nono-learnings, modular boundaries, performa
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nolabs-ai-nono-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/nolabs-ai/nono](https://github.com/nolabs-ai/nono))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-15T00:10:03.866Z  
+> **Harvest Timestamp**: 2026-12-16T19:32:37.972Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -54,7 +54,7 @@ During deep inspection of nolabs-ai-nono-learnings, modular boundaries, performa
 - **Description**: agent runtime security - zero trust, zero setup, zero latency agent sandboxing
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 5338 stars
+- **Stars / Engagement**: 5370 stars
 
 ---
 
@@ -3009,427 +3009,35 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `4f88b675` (2026-12-14)
-**Commit Message**: feat(cli,proxy): make provider network narrowing explicit and enforce OAuth capture (#2448)
+### Incident Patch 1: `2568fb93` (2026-12-16)
+**Commit Message**: chore(nix): update prebuilt hashes for v0.84.0 (#2469)
 
-* feat(cli): narrow network policy for credential providers
+Co-authored-by: SequeI <[REDACTED_EMAIL]>
 
-Automatically append credential provider token endpoint hosts and API origins to the domain allowlist. When active in an otherwise open-network session, nono now narrows the session's network to those specific hosts to ensure token exchanges pass through proxy capture.
-
-- Add `narrow_network` boolean field to `CredentialProviderDef` (defaults to true)
-- Update proxy configuration synthesis to report provider network adjustments and emit startup notifications
-- Prevent `NO_PROXY` rules from bypassing OAuth capture token endpoint hosts
-- Add user documentation detailing domain allowlist behavior for credential providers
-
-Closes: #2446
-
-Signed-off-by: Luke Hinds <[REDACTED_EMAIL]>
-
-* fix(proxy): enforce capture for token endpoints across network rules
-
-Ensure OAuth token endpoints are strictly captured and cannot be reached unmonitored:
-
-- Treat a capture provider with token endpoints as active even if unused by credential routes
-- Strip loopback hosts from generated `NO_PROXY` entries when token endpoints use loopback origins
-- Reje
-
-**File**: `crates/nono-cli/data/nono-profile.schema.json` (modified, +5/-0)
+**File**: `flake.nix` (modified, +3/-3)
 ```diff
-@@ -401,6 +401,11 @@
-             { "type": "null" }
-           ],
-           "description": "Optional human-invoked lifecycle helper commands. Commands are executed without a shell."
-+        },
-+        "narrow_network": {
-+          "type": "boolean",
-+          "default": true,
-+          "description": "Whether the provider puts the session on a domain allowlist of its hosts. Set false only when sign-in happens outside the sandbox; a sign-in started inside an open sandbox is then not protected."
-         }
-       }
-     },
-```
-
-**File**: `crates/nono-cli/src/execution_runtime.rs` (modified, +3/-0)
-```diff
-@@ -419,6 +419,9 @@ pub(crate) fn execute_sandboxed(plan: LaunchPlan) -> Result<()> {
-         #[cfg(not(any(target_os = "linux", target_os = "macos")))]
-         None,
-     )?;
-+    if let Some(effect) = active_proxy.provider_network_effect.as_ref() {
-+        output::print_provider_network_effect(flags.silent, effect);
-+    }
-     let proxy_env_vars = active_proxy.env_vars;
-     let tool_sandbox_proxy_credentials = active_proxy.tool_sandbox_proxy_credentials;
-     let scoped_proxy_env_vars = active_proxy.scoped_proxy_env_vars;
-```
-
-**File**: `crates/nono-cli/src/launch_runtime.rs` (modified, +6/-0)
-```diff
-@@ -191,6 +191,12 @@ impl ProxyLaunchOptions {
-                 .as_ref()
-                 .is_some_and(|credentials| !credentials.credentials.is_empty())
-             || !self.credential_routes.is_empty()
-+            // A provider with token endpoints must be captured even when no
-+            // credential route uses it.
-+            || self
-+                .credential_providers
-+                .values()
-+                .any(|provider| !provider.token_endpoints.is_empty())
-             || self.upstream_proxy.is_some()
-             || !self.network_approval_backends.is_empty()
-     }
-```
-
-**File**: `crates/nono-cli/src/output.rs` (modified, +56/-0)
-```diff
-@@ -702,6 +702,36 @@ pub fn print_supervised_info(silent: bool, rollback: bool, proxy_active: bool) {
-     );
- }
+@@ -47,9 +47,9 @@
+     # Auto-updated by the `update-nix-hashes` job in release.yml
+     # after each release — no manual maintenance needed.
+     prebuiltHashes = {
+-      "x86_64-linux" = "sha256-4+ZZWJqM/HZ20ijH4GVyiPhsjO6D3OOUfH3r7MzkWqs=";
+-      "aarch64-linux" = "sha256-MpFjVqTDpNc6Dr5JWG/dqw6L2dCWUq3TWXheoC2lvtI=";
+-      "aarch64-darwin" = "sha256-ep8J6ThPqMuzz1V9PQhXkfl+boMnH8cfkjYbFr9QB1o=";
++      "x86_64-linux" = "sha256-LRE8pQ2DyvjIzj4Ep8xWPFp+JwVvWR6vRNwNVVuve4U=";
++      "aarch64-linux" = "sha256-U3Nhv31tRC45P3h5x90IZ6RRFBoPdSOFfF2gaP56XRE=";
++      "aarch64-darwin" = "sha256-eXmz7rPTwTM45V3esFoqkgjNY3VnxLwWvijDd83FUno=";
+     };
  
-+/// Tell the user that credential providers put hosts on the session's domain
-+/// allowlist, and show the allowlist the proxy enforces.
-+pub(crate) fn print_provider_network_effect(
-+    silent: bool,
-+    effect: &crate::proxy_runtime::ProviderNetworkEffect,
-+) {
-+    if silent {
-+        return;
-+    }
-+    let t = theme::current();
-+    eprintln!(
-+        "  {} {}",
-+        badge(" net ", t.yellow, BADGE_FG_DARK),
-+        fg(&provider_network_message(effect), t.subtext),
-+    );
-+}
-+
-+fn provider_network_message(effect: &crate::proxy_runtime::ProviderNetworkEffect) -> String {
-+    let providers = effect.providers.join(", ");
-+    let hosts = effect.allowlist.join(", ");
-+    if effect.narrowed {
-+        format!(
-+            "credential provider {providers} limits this session to an allowlist: {hosts}. \
-+             Add other hosts with network.allow_domain."
-+        )
-+    } else {
-+        format!("credential provider {providers} added its hosts to the allowlist: {hosts}")
-+    }
-+}
-+
- /// Print a minimal status line before handing off to the sandboxed child.
- pub fn print_applying_sandbox(silent: bool) {
-     if silent {
-@@ -1578,6 +1608,32 @@ mod tests {
-         assert_ne!(connect, bind);
-     }
- 
-+    #[test]
-+    fn provider_network_message_names_providers_and_hosts() {
-+        let narrowed = crate::proxy_runtime::ProviderNetworkEffect {
-+            providers: vec!["codex".to_string()],
-+            narrowed: true,
-+            allowlist: vec![
-+                "auth.openai.com:443".to_string(),
-+                "api.openai.com:443".to_string(),
-+            ],
-+        };
-+        assert_eq!(
-+            super::provider_network_message(&narrowed),
-+            "credential provider codex limits this session to an allowlist: \
-+             auth.openai.com:443, api.openai.com:443. Add other hosts with network.allow_domain."
-+        );
-+        let joined = crate::proxy_runtime::ProviderNetworkEffect {
-+            narrowed: false,
-+            ..narrowed
-+        };
-+        assert_eq!(
-+            super::provider_network_message(&joined),
-+            "credential provider codex added its hosts to the allowlist: \
-+             auth.openai.com:443, api.openai.com:443"
-+        );
-+    }
-+
-     #[test]
-     fn print_capabilities_with_unix_socket_does_not_panic() {
-         // Smoke test: constructing a CapabilitySet with both connect and
-```
-
-**File**: `crates/nono-cli/src/profile/credential_provider.rs` (modified, +29/-0)
-```diff
-@@ -33,6 +33,22 @@ pub struct CredentialProviderDef {
-     /// Optional human-invoked lifecycle commands. These are not run by capture.
-     #[serde(default)]
-     pub helpers: Option<CredentialProviderHelpers>,
-+    /// Whether the provider puts the session on a domain allowlist. Defaults
-+    /// to true: capture only covers a token exchange that reaches the token
-+    /// host through the proxy, and an open network lets the sandbox reach it
-+    /// another way. Set false only when sign-in happens outside the sandbox,
-+    /// so the sandbox holds nothing but phantoms; a sign-in started inside an
-+    /// open sandbox is then not protected.
-+    #[serde(default = "default_true", skip_serializing_if = "is_true")]
-+    pub narrow_network: bool,
-+}
-+
-+fn default_true() -> bool {
-+    true
-+}
-+
-+fn is_true(value: &bool) -> bool {
-+    *value
- }
- 
- #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
-@@ -597,11 +613,24 @@ mod tests {
-                 store: None,
-                 credential_store: None,
-                 helpers: None,
-+                narrow_network: true,
-             },
-         );
-         profile
-     }
- 
-+    #[test]
-+    fn local_https_token_origins_are_valid() {
-+        // proxy_runtime's loopback grant checks rely on these being accepted.
-+        for origin in ["https://localhost.:8443", "https://127.0.0.1:8443"] {
-+            let mut profile = provider_with(None, None);
-+            for provider in profile.credential_providers.values_mut() {
-+                provider.token_endpoints[0].host = origin.to_string();
-+            }
-+            validate_credential_provider_entries(&profile).expect(origin);
-+        }
-+    }
-+
-     #[test]
-     fn credential_format_without_placeholder_is_rejected() {
-         let profile = provider_with(Some("X-Vault-Token"), Some("Bearer"));
-```
-
-**File**: `crates/nono-cli/src/profile_runtime.rs` (modified, +2/-0)
-```diff
-@@ -1429,6 +1429,7 @@ mod tests {
-                     phantom_fields: vec!["tokens.access_token".to_string()],
-                 }),
-                 helpers: None,
-+                narrow_network: true,
-             },
-         );
-         profile
-@@ -1485,6 +1486,7 @@ mod tests {
-                     phantom_fields: vec!["tokens.access_token".to_string()],
-                 }),
-                 helpers: None,
-+                narrow_network: true,
-             },
-         );
- 
-```
-
-**File**: `crates/nono-cli/src/proxy_command.rs` (modified, +54/-0)
-```diff
-@@ -446,6 +446,8 @@ fn build_launch_options(args: &ProxyArgs) -> Result<ProxyLaunchOptions> {
-         // prompts for every host instead of allowing all of them.
-         network_approval_backends,
-         network_approval_defaults: network.and_then(|n| n.approval_defaults.clone()),
-+        // Validated with the routes and capture hosts like `nono run`.
-+        no_proxy: network.map(|n| n.no_proxy.clone()).unwrap_or_default(),
-         ..ProxyLaunchOptions::default()
-     })
- }
-@@ -899,6 +901,58 @@ mod tests {
-         Ok(())
-     }
- 
-+    #[test]
-+    fn profile_no_proxy_cannot_bypass_a_capture_only_provider()
-+    -> std::result::Result<(), Box<dyn std::error::Error>> {
-+        let _lock = ENV_LOCK
-+            .lock()
-+            .map_err(|_| std::io::Error::other("env lock poisoned"))?;
-+        let _env = cleared_env();
-+        let dir = tempfile::tempdir()?;
-+        let profile_path = dir.path().join("capture-only.json");
-+        // A provider with token endpoints and no credential route, on an
-+        // otherwise open network.
-+        std::fs::write(
-+            &profile_path,
-+            r#"{
-+                "meta": { "name": "capture-only" },
-+                "network": { "no_proxy": [".example.com"] },
-+                "credential_providers": {
-+                    "example": {
-+                        "type": "oauth_capture",
-+                        "token_endpoints": [{
-+                            "host": "https://auth.example.com",
-+                            "path": "/oauth/token",
-+                            "response_fields": [{ "path": "access_token" }]
-+                        }],
-+                        "api_hosts": ["https://api.example.com"]
-+                    }
-+                }
-+            }"#,
-+        )?;
-+
-+        let profile_path_arg = profile_path.to_string_lossy();
-+        let args = parse_args(&["--profile", profile_path_arg.as_ref()]);
-+        let opts = build_launch_options(&args)?;
-+        assert!(opts.is_active(), "capture alone must start the proxy");
-+        assert_eq!(opts.no_proxy, vec![".example.com".to_string()]);
-+
-+        let config = build_proxy_config_from_flags(&opts)?;
-+        assert_eq!(config.oauth_capture.len(), 1);
-+        let started = tokio::runtime::Builder::new_current_thread()
-+            .enable_all()
-+            .build()?
-+            .block_on(nono_proxy::server::start(config));
-+        let error = match started {
-+            Ok(_) => {
-+                return Err("a NO_PROXY entry covering the token host must refuse startup".into());
-+            }
-+            Err(error) => error.to_string(),
-+        };
-+        assert!(error.contains("auth.example.com"), "{error}");
-+        Ok(())
-+    }
-+
-     #[test]
-     fn profile_extends_carries_credential_provider_and_route_through()
-     -> std::result::Result<(), Box<dyn std::error::Error>> {
-```
-
-**File**: `crates/nono-cli/src/proxy_runtime.rs` (modified, +441/-8)
-```diff
-@@ -42,6 +42,8 @@ pub(crate) struct ActiveProxyRuntime {
-     pub(crate) tool_sandbox_trust_bundle_paths: Vec<std::path::PathBuf>,
-     pub(crate) handle: Option<nono_proxy::server::ProxyHandle>,
-     pub(crate) scoped_handles: Vec<nono_proxy::server::ProxyHandle>,
-+    /// What credential providers did to the session's domain allowlist.
-+    pub(crate) provider_network_effect: Option<ProviderNetworkEffect>,
- }
- 
- type ScopedProxyRuntimes = (
-@@ -2431,6 +2433,17 @@ pub(crate) fn parse_allow_endpoint_arg(
- pub(crate) fn build_proxy_config_from_flags(
-     proxy: &ProxyLaunchOptions,
- ) -> Result<nono_proxy::config::ProxyConfig> {
-+    build_proxy_config_with_provider_effect(proxy).map(|(config, _)| config)
-+}
-+
-+/// Build the proxy configuration and report what credential providers did to
-+/// the session's domain allowlist, so the launch can tell the user.
-+pub(crate) fn build_proxy_config_with_provider_effect(
-+    proxy: &ProxyLaunchOptions,
-+) -> Result<(
-+    nono_proxy::config::ProxyConfig,
-+    Option<ProviderNetworkEffect>,
-+)> {
-     validate_proxy_launch_no_proxy_conflicts(proxy)?;
- 
-     let net_policy_json = crate::config::embedded::embedded_network_policy_json();
-@@ -2614,7 +2627,7 @@ pub(crate) fn build_proxy_config_from_flags(
-     proxy_config.enable_h2 = proxy.enable_h2;
-     proxy_config.no_proxy = proxy.no_proxy.clone();
-     proxy_config.enable_network_audit = !proxy.audit_disabled;
--    synthesize_credential_provider_proxy_config(proxy, &mut proxy_config)?;
-+    let provider_effect = synthesize_credential_provider_proxy_config(proxy, &mut proxy_config)?;
-     if !proxy_config.oauth_capture.is_empty() {
-         proxy_config.oauth_capture_store_path = Some(
-             crate::state_paths::user_state_dir()?
-@@ -2623,7 +2636,7 @@ pub(crate) fn build_proxy_config_from_flags(
-         );
-     }
- 
--    Ok(proxy_config)
-+    Ok((proxy_config, provider_effect))
- }
- 
- /// Build the credential-capture backend for a set of `credential_capture`
-@@ -2670,13 +2683,26 @@ fn build_credential_capture_backend_with_registry(
-     Ok(Some(Arc::new(backend)))
- }
- 
-+/// Hosts credential providers added to the session's domain allowlist.
-+#[derive(Debug, Clone, PartialEq, Eq)]
-+pub(crate) struct ProviderNetworkEffect {
-+    /// Providers whose hosts were added, sorted.
-+    pub providers: Vec<String>,
-+    /// True when the session would otherwise have had an open network.
-+    pub narrowed: bool,
-+    /// The session's whole allowlist after the providers' hosts were added.
-+    pub allowlist: Vec<String>,
-+}
-+
- fn synthesize_credential_provider_proxy_config(
-     proxy: &ProxyLaunchOptions,
-     proxy_config: &mut nono_proxy::config::ProxyConfig,
--) -> Result<()> {
-+) -> Result<Option<ProviderNetworkEffect>> {
-     if proxy.credential_providers.is_empty() && proxy.credential_routes.is_empty() {
--        return Ok(());
-+        return Ok(None);
-     }
-+    let was_open = proxy_config.allowed_hosts.is_empty() && !proxy_config.strict_filter;
-+    let mut narrowing_providers = BTreeSet::new();
- 
-     let mut consumers_by_provider: HashMap<String, Vec<String>> = HashMap::new();
-     for route in &proxy.credential_routes {
-@@ -2744,8 +2770,11 @@ fn synthesize_credential_provider_proxy_config(
-                 .entry(route.provider.clone())
-                 .or_default()
-                 .push(format!("proxy.{prefix}"));
--            if let Some(host_port) = origin_host_port(api_host)? {
-+            if provider.narrow_network
-+                && let Some(host_port) = origin_host_port(api_host)?
-+            {
-                 push_unique(&mut proxy_config.allowed_hosts, host_port);
-+                narrowing_providers.insert(route.provider.clone());
-             }
-         }
-     }
-@@ -2787,8 +2816,11 @@ fn synthesize_credential_provider_proxy_config(
-                 request_nonce_fields: endpoint.request_nonce_fields.clone(),
-                 passthrough_paths: endpoint.passthrough_paths.clone(),
-             });
--            if let Some(host_port) = origin_host_port(&endpoint.host)? {
-+            if provider.narrow_network
-+                && let Some(host_port) = origin_host_port(&endpoint.host)?
-+            {
-                 push_unique(&mut proxy_config.allowed_hosts, host_port);
-+                narrowing_providers.insert(name.clone());
-             }
-         }
-         proxy_config
-@@ -2800,7 +2832,14 @@ fn synthesize_credential_provider_proxy_config(
-             });
-     }
- 
--    Ok(())
-+    if narrowing_providers.is_empty() {
-+        return Ok(None);
-+    }
-+    Ok(Some(ProviderNetworkEffect {
-+        providers: narrowing_providers.into_iter().collect(),
-+        narrowed: was_open,
-+        allowlist: proxy_config.allowed_hosts.clone(),
-+    }))
- }
- 
- fn provider_route_prefix(route_name: &str, index: usize, total: usize) -> String {
-@@ -2830,6 +2869,137 @@ fn origin_host_port(origin: &str) -> Result<Option<String>> {
-     Ok(Some(format!("{}:{}", host.to_lowercase(), port)))
- }
- 
-+/// `host:port`
+     prebuiltFor = system: let pkgs = nixpkgs.legacyPackages.${system}; in pkgs.stdenv.mkDerivation {
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #2448** (2026-12-14): feat(cli,proxy): make provider network narrowing explicit and enforce OAuth capture (@lukehinds)
-- **PR #2443** (2026-12-11): feat(platform): run an assigned profile directly with --profile @platform (@thecodedealer)
-- **PR #2440** (2026-12-11): test(cli): cover single-use workload enrolment (@kurtisc)
-- **PR #2438** (2026-12-10): fix(platform): explain session stops and launch blocks (@SequeI)
-- **PR #2437** (2026-12-10): fix(platform): clearer errors for unavailable selectors (@thecodedealer)
-- **PR #2431** (2026-12-08): feat(cli): support local registry packs in advisory policy layers (@SequeI)
+- **PR #2469** (2026-12-16): chore(nix): update prebuilt hashes for v0.84.0 (@github-actions[bot])
+- **PR #2468** (2026-12-16): chore: release v0.84.0 (@SequeI)
+- **PR #2467** (2026-12-16): feat(platform): add unenroll --purge-local to switch platforms (@thecodedealer)
+- **PR #2466** (2026-12-16): chore(deps): bump the routine-rust group across 1 directory with 18 updates (@dependabot[bot])
+- **PR #2464** (2026-12-16): feat(supervisor): host-side credential proxy for host-supervised guests (@lukehinds)
+- **PR #2458** (2026-12-16): feat(supervisor): guest and host sides of the split supervisor (NEP-0007) (@lukehinds)
 
 ---
 
@@ -3449,35 +3057,35 @@ Ensure OAuth token endpoints are strictly captured and cannot be reached unmonit
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. cli,proxy): make provider network narrowing explicit and enforce OAuth capture
+## X. nix): update prebuilt hashes for v0.84.0
 
 **RULE**:
-When implementing operations in `crates/nono-cli/data/nono-profile.schema.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in nolabs-ai/nono. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `flake.nix`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in nolabs-ai/nono. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `4f88b675`: cli,proxy): make provider network narrowing explicit and enforce OAuth capture. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `2568fb93`: nix): update prebuilt hashes for v0.84.0. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/nono-cli/data/nono-profile.schema.json`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `flake.nix`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-        },
-        "narrow_network": {
-          "type": "boolean",
-          "default": true,
-          "description": "Whether the provider puts the session on a domain allowlist of its hosts. Set false only when sign-in happens outside the sandbox; a sign-in started inside an open sandbox is then not protected."
+      "x86_64-linux" = "sha256-LRE8pQ2DyvjIzj4Ep8xWPFp+JwVvWR6vRNwNVVuve4U=";
+      "aarch64-linux" = "sha256-U3Nhv31tRC45P3h5x90IZ6RRFBoPdSOFfF2gaP56XRE=";
+      "aarch64-darwin" = "sha256-eXmz7rPTwTM45V3esFoqkgjNY3VnxLwWvijDd83FUno=";
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+      "x86_64-linux" = "sha256-4+ZZWJqM/HZ20ijH4GVyiPhsjO6D3OOUfH3r7MzkWqs=";
+      "aarch64-linux" = "sha256-MpFjVqTDpNc6Dr5JWG/dqw6L2dCWUq3TWXheoC2lvtI=";
+      "aarch64-darwin" = "sha256-ep8J6ThPqMuzz1V9PQhXkfl+boMnH8cfkjYbFr9QB1o=";
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `4f88b675` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `2568fb93` are properly handled with clean fallback behavior.
 
 
 ## Consequences

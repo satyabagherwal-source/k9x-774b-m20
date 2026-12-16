@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-15T12:42:23.449Z",
+  "timestamp": "2026-12-16T19:32:49.028Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-volcengine-openviking-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [volcengine-openviking-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-15T12:42:23.449Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-16T19:32:49.028Z`  
 > **Learning ID**: `LEARN-EVO-volcengine-openviking-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), G (Architecture Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 61%
+- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), G (Architecture Intelligence), F (Design Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 71%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from volcengine-openviking-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/volcengine-openviking-learnings.md`  
 > **Source**: github ([https://github.com/volcengine/OpenViking](https://github.com/volcengine/OpenViking))  
-> **Source Version**: `b047cdd0`  
+> **Source Version**: `b745f526`  
 > **License**: AGPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-15T12:42:13.934Z  
+> **Timestamp**: 2026-12-16T19:32:40.328Z  
 > **Learning ID**: `learn-github-volcengine-openviking`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/volcengine-openviking-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/volcengine/OpenViking](https://github.com/volcengine/OpenViking))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-15T12:42:13.928Z  
+> **Harvest Timestamp**: 2026-12-16T19:32:40.323Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Self-evolving Context Database for AI Agents. Unify Agent Memory, Knowledge RAG and Skills.
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: pyproject.toml, Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 43680 stars
+- **Stars / Engagement**: 43746 stars
 
 ---
 
@@ -1327,564 +1327,347 @@ async def run_cached_scenario(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `8f0d9b62` (2026-12-14)
-**Commit Message**: fix(ragfs): keep late path-lock release idempotent after expiry cleanup (#9308)
+### Incident Patch 1: `e1c55014` (2026-12-16)
+**Commit Message**: fix(compile): settle runs after Runtime authentication rejection (#9419)
 
-Signed-off-by: wangshun <[REDACTED_EMAIL]>
+* fix(compile): settle runs after Runtime authentication rejection
 
-**File**: `crates/ragfs-python/src/binding/client/coordination.rs` (modified, +16/-14)
-```diff
-@@ -454,15 +454,16 @@ impl RAGFSBindingClient {
-             let lr = lease_ref.clone();
-             let ownership = ownership_ref.clone();
-             async move {
--                let lease = mgr
-+                match mgr
-                     .get_releasable_lease_by_capability(&lr, &ownership)
-                     .await
--                    .ok_or_else(|| {
--                        PathLockError::InvalidRequest(format!(
--                            "owned lease capability does not match ref '{lr}'"
--                        ))
--                    })?;
--                mgr.release(&lease).await
-+                {
-+                    Some(lease) => mgr.release(&lease).await,
-+                    None if mgr.is_retired_lease_capability(&lr, &ownership) => Ok(()),
-+                    None => Err(PathLockError::InvalidRequest(format!(
-+                        "owned lease capability does not match ref '{lr}'"
-+                    ))),
-+                }
-             }
-         })
-         .map_err(pathlock_err_to_py)?;
-@@ -487,15 +488,16 @@ impl RAGFSBindingClient {
-             let ownership = ownership_ref.clone();
-             let paths = lock_paths.clone();
-             async move {
--                let lease = mgr
-+                match mgr
-                     .get_releasable_lease_by_capability(&lr, &ownership)
-                     .await
--                    .ok_or_else(|| {
--                        PathLockError::InvalidRequest(format!(
--                            "owned lease capability does not match ref '{lr}'"
--                        ))
--                    })?;
--                mgr.release_selected(&lease, &paths).await
-+                {
-+                    Some(lease) => mgr.release_selected(&lease, &paths).await,
-+                    None if mgr.is_retired_lease_capability(&lr, &ownership) => Ok(()),
-+                    None => Err(PathLockError::InvalidRequest(format!(
-+                        "owned lease capability does not match ref '{lr}'"
-+                    ))),
-+                }
-             }
-         })
-         .map_err(pathlock_err_to_py)?;
-```
+Co-authored-by: TRAE CLI <[REDACTED_EMAIL]>
 
-**File**: `crates/ragfs/src/lock/manager/lease.rs` (modified, +36/-1)
-```diff
-@@ -93,8 +93,27 @@ impl PathLockManager {
-         Ok(result.to_string())
-     }
- 
-+    /// Recognize a retired capability after an invalidated lease was cleaned up.
-+    ///
-+    /// The binding still resolves a release capability before calling
-+    /// [`PathLockManager::release`], so expose the same idempotent transition for
-+    /// callers that hold only the lease reference.
-+    pub fn is_retired_lease_capability(&self, lease_ref: &str, ownership_ref: &str) -> bool {
-+        self.lease_registry
-+            .retired_matches(lease_ref, ownership_ref)
-+    }
-+
-     /// Release an owned lease.
-     pub async fn release(&self, lease: &OwnedPathLockLease) -> PathLockResult<()> {
-+        // A lease invalidated at its confirmation deadline may already have been
-+        // cleaned up by the heartbeat. Its late release is a no-op, not a new
-+        // capability mismatch.
-+        if self
-+            .lease_registry
-+            .retired_matches(&lease.lease.lease_ref, &lease.ownership_ref)
-+        {
-+            return Ok(());
-+        }
-         let owner = self
-             .lease_registry
-             .resolve(&lease.lease.lease_ref)
-@@ -135,6 +154,12 @@ impl PathLockManager {
-         lease: &OwnedPathLockLease,
-         lock_paths: &[String],
-     ) -> PathLockResult<()> {
-+        if self
-+            .lease_registry
-+            .retired_matches(&lease.lease.lease_ref, &lease.ownership_ref)
-+        {
-+            return Ok(());
-+        }
-         let owner = self
-             .lease_registry
-             .resolve(&lease.lease.lease_ref)
-@@ -186,6 +211,9 @@ impl PathLockManager {
-                 )));
-             }
-         }
-+        // Once an invalidated entry is cleaned up, retain only enough identity to
-+        // make a later release from the original owner idempotent.
-+        let retired_ownership = entry.invalidation.map(|_| entry.ownership_ref.clone());
-         if let Some(window) = cleanup_window {
-             let Some(invalidation) = entry.invalidation else {
-                 return Ok(false);
-@@ -197,6 +225,9 @@ impl PathLockManager {
-                     "pathlock cleanup retry window exhausted; forgetting local lease");
-                 lease_registry.unpublish(lease_ref, &owner)?;
-                 owner_registry.rollback_insert(lease_ref);
-+                if let Some(ownership_ref) = retired_ownership {
-+                    lease_registry.retire(lease_ref, &ownership_ref);
-+                }
-                 return Ok(true);
-             }
-         }
-@@ -263,12 +294,16 @@ impl PathLockManager {
-         }
- 
-         let removed = !owner_registry.entries.contains_key(lease_ref);
-+        if removed {
-+            if let Some(ownership_ref) = retired_ownership {
-+                lease_registry.retire(lease_ref, &ownership_ref);
-+            }
-+        }
-         if let Some(error) = first_error {
-             if ownership_ref.is_some() || !removed {
-                 return Err(error);
-             }
-         }
-         Ok(removed)
-     }
--
- }
-```
+* fix(compile): preserve HTTP status across cleanup recovery
 
-**File**: `crates/ragfs/src/lock/manager/registry.rs` (modified, +50/-0)
-```diff
-@@ -326,11 +326,27 @@ impl OwnerState {
-     }
- }
- 
-+/// Retain a bounded tombstone for leases cleaned up after invalidation.
-+///
-+/// The original caller can still hold the capability and release it after the
-+/// background cleanup has removed its local entry. Retiring the capability lets
-+/// that late release succeed without resurrecting authorization.
-+#[derive(Debug)]
-+struct RetiredLease {
-+    ownership_ref: String,
-+    at: Instant,
-+}
-+
-+/// Keep late-release idempotence bounded in long-running processes.
-+const RETIRED_LEASE_LIMIT: usize = 4096;
-+const RETIRED_LEASE_RETENTION: Duration = Duration::from_secs(3600);
-+
- #[derive(Debug, Default)]
- struct LeaseIndex {
-     by_lease: HashMap<String, Arc<OwnerState>>,
-     account_by_lease: HashMap<String, String>,
-     by_owner: HashMap<String, Weak<OwnerState>>,
-+    retired: HashMap<String, RetiredLease>,
- }
- 
- #[derive(Debug, Default)]
-@@ -416,6 +432,40 @@ impl LeaseRegistry {
-         Ok(())
-     }
- 
-+    /// Remember an invalidated capability whose local entry was already cleaned up.
-+    pub(super) fn retire(&self, lease_ref: &str, ownership_ref: &str) {
-+        let now = Instant::now();
-+        let mut index = self.lock();
-+        index.retired.retain(|_, retired| {
-+            now.saturating_duration_since(retired.at) < RETIRED_LEASE_RETENTION
-+        });
-+        if index.retired.len() >= RETIRED_LEASE_LIMIT {
-+            if let Some(oldest) = index
-+                .retired
-+                .iter()
-+                .min_by_key(|(_, retired)| retired.at)
-+                .map(|(lease_ref, _)| lease_ref.clone())
-+            {
-+                index.retired.remove(&oldest);
-+            }
-+        }
-+        index.retired.insert(
-+            lease_ref.to_string(),
-+            RetiredLease {
-+                ownership_ref: ownership_ref.to_string(),
-+                at: now,
-+            },
-+        );
-+    }
-+
-+    /// Recognize a retired capability so repeated releases remain no-ops.
-+    pub(super) fn retired_matches(&self, lease_ref: &str, ownership_ref: &str) -> bool {
-+        self.lock()
-+            .retired
-+            .get(lease_ref)
-+            .is_some_and(|retired| retired.ownership_ref == ownership_ref)
-+    }
-+
-     /// Atomically move one published lease reference to a fresh key.
-     /// Snapshot published leases without holding the index across async work.
-     pub(super) fn snapshot(&self) -> Vec<(String, Arc<OwnerState>)> {
-```
-
-**File**: `crates/ragfs/src/lock/tests/test_lease.rs` (modified, +49/-0)
-```diff
-@@ -499,6 +499,55 @@ async fn bounded_cleanup_forgets_only_local_refs_and_preserves_valid_shared_toke
-     manager.release(&valid).await.unwrap();
- }
- 
-+#[tokio::test]
-+async fn expired_lease_cleanup_keeps_late_release_idempotent() {
-+    let (manager, _provider) = fixture().await;
-+    let lease = manager
-+        .acquire_tree("/data", Duration::ZERO, None)
-+        .await
-+        .unwrap();
-+    age_token(
-+        &manager,
-+        &lease,
-+        &lease.lease.lock_paths[0],
-+        Duration::from_secs(25),
-+    )
-+    .await;
-+    assert!(manager
-+        .require_covered_lease_ref(&lease.lease.lease_ref, &lease.lease.covered_paths)
-+        .await
-+        .is_err());
-+    assert_eq!(
-+        lease_invalidation(&manager, &lease).await.reason,
-+        InvalidationReason::ConfirmationDeadlineExceeded
-+    );
-+
-+    // Model the heartbeat cleaning an invalidated lease before its caller
-+    // reaches the release in a finally block.
-+    let owner = manager
-+        .lease_registry
-+        .resolve(&lease.lease.lease_ref)
-+        .unwrap();
-+    assert!(PathLockManager::release_lease_paths_with(
-+        &manager.provider,
-+        &manager.lease_registry,
-+        owner,
-+        &lease.lease.lease_ref,
-+        None,
-+        None,
-+        None,
-+    )
-+    .await
-+    .unwrap());
-+    assert!(manager
-+        .lease_registry
-+        .resolve(&lease.lease.lease_ref)
-+        .is_none());
-+
-+    manager.release(&lease).await.unwrap();
-+    manager.release(&lease).await.unwrap();
-+}
-+
- #[tokio::test]
- async fn late_refresh_success_does_not_resurrect_an_expired_lease() {
-     let fs = Arc::new(MemFileSystem::new());
-```
-
----
-
-### Incident Patch 2: `1cc72dc9` (2026-12-15)
-**Commit Message**: fix(ingest): keep replay reconcile stable across commits (#8694)
-
-* fix(ingest): keep replay reconcile stable across commits
-
-append_batch persists the server's live message count as the pending
-baseline, and reconcile() decides whether a crashed batch landed by
-comparing the current count against baseline + pending_count. A commit
-between the crash and the restart (a client, the idle auto-commit
-scheduler, or another replay process) moves the appended messages out of
-the live window, so message_count drops back and reconcile concludes the
-batch never landed. It then re-reads from the confirmed cursor and appends
-the same messages again.
-
-Session metadata already exposes a monotonic total_message_count that a
-commit does not reset. Prefer it when the server reports it, and keep the
-live message_count only for sessions written before that field existed.
-
-* test(ingest): prune redundant replay reconcile tests
-
-* test(ingest): revert all test changes in replay reconcile PR
+Co-authored-by: TRAE CLI <[REDACTED_EMAIL]>
 
 ---------
 
-Co-authored-by: Kiko0301 <[REDACTED_EMAIL]>
-Co-authored-by: qin-ctx <[REDACTED_EMAIL]>
+Co-authored-by: TRAE CLI <[REDACTED_EMAIL]>
 
-**File**: `openviking/ingest/replay.py` (modified, +8/-0)
+**File**: `openviking/service/compile_service.py` (modified, +12/-8)
 ```diff
-@@ -95,6 +95,14 @@ async def pending_tokens(self, ov_session_id: str) -> int:
+@@ -464,6 +464,7 @@ async def _request(
+             code,
+             message,
+             transient=response.status_code in {408, 425, 429} or response.status_code >= 500,
++            http_status=status,
+         )
  
-     async def message_count(self, ov_session_id: str) -> int:
-         info = await self._session_info(ov_session_id)
-+        # ``message_count`` only covers live messages: a commit (client, idle
-+        # auto-commit or another replay process) moves them out of the session
-+        # window and the count drops back even though the append landed.
-+        # Prefer the server's monotonic total so crash recovery cannot mistake
-+        # an already-landed batch for a missing one and append it again.
-+        total = info.get("total_message_count")
-+        if isinstance(total, int) and not isinstance(total, bool):
-+            return total
-         return int(info.get("message_count", 0) or 0)
- 
-     async def delete(self, ov_session_id: str) -> None:
+     @staticmethod
+@@ -1014,14 +1015,17 @@ async def on_cancel(
+             and isinstance(failure, ExternalTaskError)
+             and not isinstance(failure, ExternalTaskRetryExhaustedError)
+             and not failure.transient
+-            and failure.code
+-            in {
+-                "INVALID_ARGUMENT",
+-                "NOT_FOUND",
+-                "PERMISSION_DENIED",
+-                "UNAUTHENTICATED",
+-                "OperationConflict",
+-            }
++            and (
++                failure.http_status in {401, 403}
++                or failure.code
++                in {
++                    "INVALID_ARGUMENT",
++                    "NOT_FOUND",
++                    "PERMISSION_DENIED",
++                    "UNAUTHENTICATED",
++                    "OperationConflict",
++                }
++            )
+         )
+         if external_task_id is None and (task.stage in {None, "queued"} or rejected):
+             return ExternalTaskCancellation(None, outcome)
 ```
 
----
-
-### Incident Patch 3: `db7a4c84` (2026-12-15)
-**Commit Message**: fix(ragfs): bound LocalFS reads to the requested byte range (#8698)
-
-* fix(ragfs): bound LocalFS reads to the requested byte range
-
-* fix(ragfs): preserve LocalFS path errors and stream reads
-
-Restore the metadata error mapping for Python callers. Skip the prefix sequentially on non-seekable inputs and collect the requested range.
-
-* fix(ragfs): drain non-seekable LocalFS reads to EOF
-
-Retain the requested range and consume the remaining stream so FIFO writers can finish. Cover 4 MiB writes with zero and nonzero read offsets through the Python mount.
-
-* test(ragfs): pass the FIFO writer script explicitly
-
----------
-
-Co-authored-by: Leeminjing <[REDACTED_EMAIL]>
-
-**File**: `crates/ragfs/src/plugins/localfs/mod.rs` (modified, +113/-23)
+**File**: `openviking/service/external_task_service.py` (modified, +10/-2)
 ```diff
-@@ -11,7 +11,7 @@ use std::sync::atomic::{AtomicUsize, Ordering};
- use std::sync::{Arc, LazyLock, Mutex};
- use tokio::sync::Semaphore;
+@@ -58,10 +58,13 @@ def get_external_task_service() -> ExternalTaskService:
+ class ExternalTaskError(RuntimeError):
+     """A classified provider failure used by the durable retry loop."""
  
--use std::io::{self, ErrorKind};
-+use std::io::{self, ErrorKind, Read, Seek, SeekFrom};
+-    def __init__(self, code: str, message: str, *, transient: bool) -> None:
++    def __init__(
++        self, code: str, message: str, *, transient: bool, http_status: int | None = None
++    ) -> None:
+         super().__init__(message)
+         self.code = code
+         self.transient = transient
++        self.http_status = http_status
  
- use grep_regex::RegexMatcher;
- use grep_searcher::{
-@@ -382,6 +382,44 @@ impl LocalFileSystem {
-         )))
-     }
  
-+    fn read_file_range(path: &Path, offset: u64, size: u64) -> io::Result<Vec<u8>> {
-+        let mut file = fs::File::open(path)?;
-+        let is_stream = match file.seek(SeekFrom::Start(offset)) {
-+            Ok(_) => false,
-+            Err(error) if offset == 0 || error.kind() == ErrorKind::NotSeekable => true,
-+            Err(error) => {
-+                // A filesystem may reject positions beyond its maximum file offset.
-+                let invalid_offset =
-+                    offset > i64::MAX as u64 || error.kind() == ErrorKind::InvalidInput;
-+                if invalid_offset {
-+                    let metadata = file.metadata()?;
-+                    if metadata.is_file() && offset >= metadata.len() {
-+                        return Ok(Vec::new());
-+                    }
-+                }
-+                return Err(error);
-+            }
-+        };
-+        if is_stream && offset != 0 {
-+            // Discard the prefix of the stream without storing it in memory.
-+            let skipped = io::copy(&mut (&mut file).take(offset), &mut io::sink())?;
-+            if skipped < offset {
-+                return Ok(Vec::new());
-+            }
-+        }
-+
-+        let limit = if size == 0 { u64::MAX } else { size };
-+        let mut data = Vec::new();
-+        let mut reader = (&mut file).take(limit);
-+        reader.read_to_end(&mut data)?;
-+
-+        if is_stream && size != 0 && reader.limit() == 0 {
-+            // Keep the read end open through EOF so stream writers can finish.
-+            io::copy(&mut file, &mut io::sink())?;
-+        }
-+        Ok(data)
-+    }
-+
-     /// Map local file failures into stable filesystem error categories.
-     fn map_error(path: &str, error: std::io::Error) -> Error {
-         if matches!(error.kind(), ErrorKind::NotFound | ErrorKind::NotADirectory) {
-@@ -1055,34 +1093,29 @@ impl FileSystem for LocalFileSystem {
-     async fn read(&self, path: &str, offset: u64, size: u64) -> Result<Vec<u8>> {
-         let local_path = self.resolve_path(path)?;
- 
--        // Read file
--        let data = fs::read(&local_path).map_err(|e| {
--            if matches!(e.kind(), ErrorKind::NotFound | ErrorKind::IsADirectory | ErrorKind::NotADirectory) {
--                return Self::map_error(path, e);
-+        let data = if offset == 0 && size == 0 {
-+            fs::read(&local_path)
-+        } else {
-+            Self::read_file_range(&local_path, offset, size)
-+        };
-+
-+        data.map_err(|error| {
-+            if matches!(
-+                error.kind(),
-+                ErrorKind::NotFound | ErrorKind::IsADirectory | ErrorKind::NotADirectory
-+            ) {
-+                return Self::map_error(path, error);
-             }
-             match fs::metadata(&local_path) {
--                Err(error) if error.kind() == ErrorKind::NotFound => Error::NotFound(path.to_string()),
-+                Err(metadata_error) if metadata_error.kind() == ErrorKind::NotFound => {
-+                    Error::NotFound(path.to_string())
-+                }
-                 Ok(metadata) if metadata.is_dir() => {
-                     Error::plugin(format!("is a directory: {}", path))
+ class ExternalTaskRetryExhaustedError(ExternalTaskError):
+@@ -680,7 +683,10 @@ async def cancel_recovered(
+                             )
+             elif saved_failure:
+                 failure = ExternalTaskError(
+-                    saved_failure["code"], saved_failure["message"], transient=False
++                    saved_failure["code"],
++                    saved_failure["message"],
++                    transient=False,
++                    http_status=saved_failure.get("http_status"),
+                 )
+             elif failure is not None:
+                 await run_to_completion(
+@@ -693,6 +699,7 @@ async def cancel_recovered(
+                                     "message": sanitize_error(
+                                         str(failure) or type(failure).__name__
+                                     ),
++                                    "http_status": getattr(failure, "http_status", None),
+                                 }
+                             }
+                         ),
+@@ -979,6 +986,7 @@ async def _apply_snapshot(
+                 cleanup_failure = {
+                     "code": snapshot.error_code or "UNKNOWN",
+                     "message": sanitize_error(snapshot.error_message or "External task failed"),
++                    "http_status": (auth.get("external_cleanup_failure") or {}).get("http_status"),
                  }
--                _ => Self::map_error(path, e),
-+                _ => Self::map_error(path, error),
-             }
--        })?;
--
--        // Apply offset and size
--        let file_size = data.len() as u64;
--        let start = offset.min(file_size) as usize;
--        let end = if size == 0 {
--            data.len()
--        } else {
--            (offset + size).min(file_size) as usize
--        };
--
--        if start >= data.len() {
--            Ok(vec![])
--        } else {
--            Ok(data[start..end].to_vec())
--        }
-+        })
-     }
- 
-     async fn write(&self, path: &str, data: &[u8], offset: u64, flags: WriteFlag) -> Result<u64> {
-@@ -1627,6 +1660,63 @@ mod tests {
-         }
-     }
- 
-+    #[tokio::test]
-+    async fn test_localfs_read_range() {
-+        let (dir, fs) = localfs();
-+        write_file(dir.path(), "file", "0123456789");
-+        write_file(dir.path(), "empty", "");
-+
-+        let cases: &[(u64, u64, &[u8])] = &[
-+            (3, 4, b"3456"),
-+            (8, 5, b"89"),
-+            (4, 0, b"456789"),
-+            (0, 0, b"0123456789"),
-+            (10, 1, b""),
-+            (11, 0, b""),
-+            (u64::MAX, 1, b""),
-+            (u64::MAX, 0, b""),
-+            (3, u64::MAX, b"3456789"),
-+        ];
-+        for &(offset, size, expected) in cases {
-+            assert_eq!(
-+                fs.read("/file", offset, size).await.unwrap(),
-+                expected,
-+                "offset={offset}, size={size}"
-+     
+                 if auth.get("external_cleanup_failure") != cleanup_failure:
+                     result = await run_to_completion(
 ```
 
-**File**: `tests/agfs/test_localfs_read.py` (added, +67/-0)
+**File**: `tests/service/test_compile_configuration_lifecycle.py` (modified, +122/-1)
 ```diff
-@@ -0,0 +1,67 @@
-+# Copyright (c) 2026 Beijing Volcano Engine Technology Co., Ltd.
-+# SPDX-License-Identifier: AGPL-3.0
-+
-+import os
-+import subprocess
-+import sys
-+
-+import pytest
-+
-+from openviking.pyagfs import AGFSNotFoundError, AGFSPluginError
-+
-+
-+@pytest.fixture
-+def localfs_client(ragfs_client_type, tmp_path):
-+    client = ragfs_client_type()
-+    try:
-+        client.mount("localfs", "/local", {"local_dir": str(tmp_path)})
-+        yield client
-+    finally:
-+        client.close()
-+
-+
-+@pytest.mark.parametrize("path", ["/local/missing", "/local/file/child"])
-+def test_read_missing_path(localfs_client, tmp_path, path):
-+    (tmp_path / "file").write_bytes(b"0123456789")
-+
-+    with pytest.raises(AGFSNotFoundError):
-+        localfs_client.read(path, offset=0, size=1)
-+
-+
-+def test_read_directory(localfs_client, tmp_path):
-+    (tmp_path / "dir").mkdir()
-+
-+    with pytest.raises(AGFSPluginError, match="is a directory"):
-+        localfs_client.read("/local/dir", offset=0, size=1)
-+
-+
-+@pytest.mark.skipif(not hasattr(os, "mkfifo"), reason="requires a POSIX FIFO")
+@@ -8,9 +8,10 @@
+ from unittest.mock import AsyncMock, Mock, call
+ from uuid import uuid4
+ 
++import httpx
+ import pytest
+ 
+-from openviking.service.compile_service import CompileService
++from openviking.service.compile_service import CompileAPIClient, CompileService, _CompileEndpoint
+ from openviking.service.compile_store_sqlite import SQLiteCompileStore
+ from openviking.service.compile_targets import (
+     CompileLifecycle,
+@@ -1223,6 +1224,126 @@ async def test_unsuccessful_runs_preserve_baseline_and_redact_persisted_errors(
+     assert compile_metric_events == []
+ 
+ 
 +@pytest.mark.parametrize(
-+    ("offset", "size", "expected", "payload_size"),
++    ("http_status", "code"),
 +    [
-+        (3, 4, b"3456", 10),
-+        (4, -1, b"456789", 10),
-+        (12, 4, b"", 10),
-+        (3, 4, b"3456", 4 * 1024 * 1024),
-+        (0, 4, b"0123", 4 * 1024 * 1024),
++        (401, "AuthenticationError"),
++        (401, "GatewayApiKeyExpired"),
++        (403, "AccessDenied"),
++        (None, "UNAUTHENTICATED"),
 +    ],
 +)
-+def test_read_fifo_range(localfs_client, tmp_path, offset, size, expected, payload_size):
-+    fifo = tmp_path / "fifo"
-+    os.mkfifo(fifo)
-+    writer_script = (
-+        "from pathlib import Path; import sys; "
-+        "payload = b'0123456789'.ljust(int(sys.argv[2]), b'x'); "
-+        "sys.exit(Path(sys.argv[1]).write_bytes(payload) != len(payload))"
++@pytest.mark.parametrize("reentry", ["none", "before_cancel", "during_finish"])
++async def test_runtime_auth_rejection_finishes_run_without_resubmission(
++    setup, registered, monkeypatch, tmp_path, http_status, code, reentry
++):
++    _, name, template = registered
++    message = "The API key in the request is missing or invalid"
++    response_status = http_status or 401
++    request = AsyncMock(
++        return_value=httpx.Response(
++            response_status, json={"error": {"code": code, "message": message}}
++        )
 +    )
-+    with subprocess.Popen(
-+        [sys.executable, "-c", writer_script, str(fifo), str(payload_size)]
-+    ) as writer:
-+        try:
-+            data = localfs_client.read("/local/fifo", offset=offset, size=size)
-+            assert writer.wait(timeout=5) == 0
-+        finally:
-+            if writer.poll() is None:
-+                writer.kill()
++    monkeypatch.setattr(httpx.AsyncClient, "request", request)
++    client = CompileAPIClient(_CompileEndpoint("http://runtime.invalid", "", 1, 100))
++    with pytest.raises(ExternalTaskError) as exc:
++        await client.create({}, connection={}, idempotency_key=template.task_id)
++    assert exc.value.code == code and exc.value.http_status == response_status
 +
-+    assert data == expected
++    owner = {"account_id": template.account_id, "user_id": template.user_id}
++    params: dict[str, object] = {"path": str(tmp_path / "tasks.db")}
++    tracker = TaskTracker(SQLiteTaskWorkStore(params=params))
++    await tracker.load()
++    for module in ("task_tracker", "external_task_service"):
++        monkeypatch.setattr(f"openviking.service.{module}.get_task_tracker", lambda: tracker)
++    external = ExternalTaskService()
++    provider = CompileService(CompileApiConfig(), external, setup.fs)
++    provider.configure_lifecycle(setup.lifecycle)
++    submit, cancel = AsyncMock(), AsyncMock()
++    monkeypatch.setattr(provider, "submit", submit)
++    monkeypatch.setattr(provider, "cancel", cancel)
++    external.register(provider)
++    try:
++        task = await tracker.create(
++            "compile", task_id=template.task_id, meta=template.meta, **owner
++        )
++        await tracker.start(task.task_id, **owner)
++        assert await setup.lifecycle.on_start(task) == "proceed"
++        await tracker.patch_task(task.task_id, TaskPatch(stage="submitting"), **owner)
++        failure: Exception | None = exc.value
++        if http_status is None:
++            await tracker.patch_task(
++                task.task_id,
++                TaskPatch(auth={"external_cleanup_failure": {"code": code, "message": message}}),
++                **owner,
++            )
++            failure = None
++        if reentry != "none":
++            method = "on_cancel" if reentry == "before_cancel" else "on_finish"
++            with monkeypatch.context() as interruption:
++                interruption.setattr(
++                    provider, method, AsyncMock(side_effect=OSError("cleanup interrupted"))
++                )
++                with pytest.raises(OSError, match="cleanup interrupted"):
++                    await external.cancel_recovered(task.task_id, failure=failure, **owner)
++            auth = await tracker.get_task_auth(task.task_id, **owner)
++            assert auth["external_cleanup_failure"].get("http_status") == http_status
++            if http_status is None:
++                saved = auth["external_cleanup_failure"]
++                saved.pop("http_status", None)
++                await tracker.patch_task(
++                    task.task_id, TaskPatch(auth={"external_cleanup_failure": saved}), **owner
++                )
++            await tracker.close()
++            tracker = TaskTracker(SQLiteTaskWorkStore(params=params))
++            await tracker.load()
++            external = ExternalTaskService()
++            restarted = CompileService(CompileApiConfig(), external, setup.fs)
++            restarted.configure_lifecycle(CompileLifecycle(setup.store, setup.fs))
++            monkeypatch.setattr(restarted, "submit", submit)
++            monkeypatch.setattr(restarted, "cancel", cancel)
++            provider = restarted
++            external.register(provider)
++            failure = None
++        await external.cancel_recovered(task.task_id, failure=failure, **owner)
++        submit.assert_not_awaited()
++        cancel.assert_not_awaited()
++        assert request.await_count == 1
++        durable = await tracker.get(task.task_id, **owner)
++        run = await setup.store.get_run("acme", "alice", name, task.task_id)
++        assert durable is not None
+```
+
+---
+
+### Incident Patch 2: `04b54e86` (2026-12-16)
+**Commit Message**: fix(plugins): no URI guard notice for a viking:// URI passed to ov (#9440)
+
+* fix(plugins): no URI guard notice for a viking:// URI passed to ov
+
+A shell command that carries a viking:// URI runs and gets a notice for the
+model, including when the URI is an argument of the `ov` CLI — OpenViking's own
+client, which already says where the URI goes. Decide by the command the URI
+belongs to, the innermost one, since `sh -c '…'` and `$(…)` each run a command
+line of their own: `ov status && cat viking://x` and `ov privacy run … -- sh -c
+'cat viking://x'` still get the notice, and a line whose every URI is an ov
+argument gets none.
+
+The command word is whatever the platform installs — `ov` on PATH, `ov.cmd` or
+`ov.exe` on Windows, a path such as `/usr/local/bin/ov` or a quoted
+`"C:\Program Files\nodejs\ov.cmd"` — after `env VAR=…` / `sudo` / `xargs`-style
+wrappers, or with an ov command word in the last 80 characters of the same
+command.
+
+The sweep now yields every URI with its offset in the string it was found in,
+so a shell command reports the first URI that is not an ov argument instead of
+the first one in the text. A command given as an argv array is scanned as the
+command line it st
+
+**File**: `examples/agent-hook-plugin/.claude-plugin/plugin.json` (modified, +1/-1)
+```diff
+@@ -1,6 +1,6 @@
+ {
+   "name": "openviking-memory",
+-  "version": "1.0.5",
++  "version": "1.0.6",
+   "description": "Persistent context for Claude Code, powered by OpenViking. Auto-recall relevant context (memories, resources and skills) at session start and capture important information during conversations.",
+   "author": {
+     "name": "OpenViking",
+```
+
+**File**: `examples/agent-hook-plugin/.codex-plugin/plugin.json` (modified, +1/-1)
+```diff
+@@ -1,6 +1,6 @@
+ {
+   "name": "openviking-memory",
+-  "version": "1.0.5",
++  "version": "1.0.6",
+   "description": "Persistent context for Codex, powered by OpenViking. Recall on UserPromptSubmit, incremental add_message on Stop (per turn), commit on SessionEnd (Codex >= 0.145) and on PreCompact; the server's session policy commits by threshold and idle time. Includes a local stdio MCP proxy that reads OpenViking credentials from env/ovcli.conf.",
+   "author": {
+     "name": "OpenViking",
+```
+
+**File**: `examples/agent-hook-plugin/hosts/codebuddy/plugin.json` (modified, +1/-1)
+```diff
+@@ -1,6 +1,6 @@
+ {
+   "name": "openviking-memory",
+-  "version": "1.0.5",
++  "version": "1.0.6",
+   "description": "Persistent context for the CodeBuddy Code CLI, powered by OpenViking. Injects relevant context at session start and on each prompt, and captures the conversation back into OpenViking.",
+   "author": {
+     "name": "OpenViking",
+```
+
+**File**: `examples/agent-hook-plugin/hosts/copilot/openviking.integration.json` (modified, +1/-1)
+```diff
+@@ -1,7 +1,7 @@
+ {
+   "schemaVersion": 1,
+   "id": "openviking-memory",
+-  "version": "1.0.5",
++  "version": "1.0.6",
+   "clients": [
+     "copilot"
+   ],
+```
+
+**File**: `examples/agent-hook-plugin/hosts/cursor/openviking.integration.json` (modified, +1/-1)
+```diff
+@@ -1,7 +1,7 @@
+ {
+   "schemaVersion": 1,
+   "id": "openviking-memory",
+-  "version": "1.0.5",
++  "version": "1.0.6",
+   "clients": [
+     "cursor"
+   ],
+```
+
+**File**: `examples/agent-hook-plugin/hosts/kimicode/kimi.plugin.json` (modified, +1/-1)
+```diff
+@@ -1,6 +1,6 @@
+ {
+   "name": "openviking-memory",
+-  "version": "1.0.5",
++  "version": "1.0.6",
+   "description": "Persistent context for Kimi Code CLI, powered by OpenViking.",
+   "author": {
+     "name": "OpenViking",
+```
+
+**File**: `examples/agent-hook-plugin/hosts/kimicode/openviking.integration.json` (modified, +1/-1)
+```diff
+@@ -1,7 +1,7 @@
+ {
+   "schemaVersion": 1,
+   "id": "openviking-memory",
+-  "version": "1.0.5",
++  "version": "1.0.6",
+   "clients": [
+     "kimicode"
+   ],
+```
+
+**File**: `examples/agent-hook-plugin/hosts/qoder/plugin.json` (modified, +1/-1)
+```diff
+@@ -1,6 +1,6 @@
+ {
+   "name": "openviking-memory",
+-  "version": "1.0.5",
++  "version": "1.0.6",
+   "description": "Persistent context for the Qoder CLI, powered by OpenViking. Injects relevant context at session start and on each prompt, and captures the conversation back into OpenViking.",
+   "author": {
+     "name": "OpenViking",
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #9415** (closed): fix(web-studio): keep header scope switcher on one line (@LIEGU0317)
-- **PR #9412** (2026-12-15): Backport/0.5.9 http store observer isolation (@runyunzhou)
-- **PR #9409** (2026-12-15): feat(superagent): add 10s activity auto-refresh and redesign task session tool-call UI (@yufeng201)
-- **PR #9408** (closed): fix(grep): 索引加速结果使用索引中的文件大小 (@hezhang-1216)
-- **PR #9407** (2026-12-15): perf(ovpack): 向量快照恢复改用分批 upsert_many (@qin-ctx)
-- **PR #9400** (closed): fix(resources): keep the parse mode on queued watch refreshes (@ChaoDiDiaoAA)
+- **PR #9480** (2026-12-16): style(superagent): polish background task detail drawer layout and readability (@yufeng201)
+- **PR #9473** (2026-12-16): refactor(ttl)!: remove directory TTL feature (@MaojiaSheng)
+- **PR #9472** (2026-12-16): feat(superagent): differentiate activity decision statuses and add 60s auto-refresh for tasks & sessions (@yufeng201)
+- **PR #9470** (2026-12-16): fix(superagent): stop offering hosted OV user creation and guide owners to the console (@krsish)
+- **PR #9461** (closed): feat(observer): add read-only directory TTL status (@MaojiaSheng)
+- **PR #9457** (2026-12-16): feat(ovpack): add asynchronous full backup (@zhanglistar)
 
 ---
 
@@ -1904,59 +1687,49 @@ Co-authored-by: Leeminjing <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ragfs): keep late path-lock release idempotent after expiry cleanup
+## X. compile): settle runs after Runtime authentication rejection
 
 **RULE**:
-When implementing operations in `crates/ragfs-python/src/binding/client/coordination.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in volcengine/OpenViking. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `openviking/service/compile_service.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in volcengine/OpenViking. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `8f0d9b62`: ragfs): keep late path-lock release idempotent after expiry cleanup. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e1c55014`: compile): settle runs after Runtime authentication rejection. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/ragfs-python/src/binding/client/coordination.rs`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `openviking/service/compile_service.py`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-                match mgr
-                {
-                    Some(lease) => mgr.release(&lease).await,
-                    None if mgr.is_retired_lease_capability(&lr, &ownership) => Ok(()),
-                    None => Err(PathLockError::InvalidRequest(format!(
-                        "owned lease capability does not match ref '{lr}'"
-                    ))),
+            http_status=status,
+            and (
+                failure.http_status in {401, 403}
+                or failure.code
+                in {
+                    "INVALID_ARGUMENT",
+                    "NOT_FOUND",
+                    "PERMISSION_DENIED",
+                    "UNAUTHENTICATED",
+                    "OperationConflict",
                 }
-                match mgr
-                {
-                    Some(lease) => mgr.release_selected(&lease, &paths).await,
-                    None if mgr.is_retired_lease_capability(&lr, &ownership) => Ok(()),
-                    None => Err(PathLockError::InvalidRequest(format!(
-                        "owned lease capability does not match ref '{lr}'"
-                    ))),
-                }
+            )
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-                let lease = mgr
-                    .ok_or_else(|| {
-                        PathLockError::InvalidRequest(format!(
-                            "owned lease capability does not match ref '{lr}'"
-                        ))
-                    })?;
-                mgr.release(&lease).await
-                let lease = mgr
-                    .ok_or_else(|| {
-                        PathLockError::InvalidRequest(format!(
-                            "owned lease capability does not match ref '{lr}'"
-                        ))
-                    })?;
-                mgr.release_selected(&lease, &paths).await
+            and failure.code
+            in {
+                "INVALID_ARGUMENT",
+                "NOT_FOUND",
+                "PERMISSION_DENIED",
+                "UNAUTHENTICATED",
+                "OperationConflict",
+            }
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `8f0d9b62` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e1c55014` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

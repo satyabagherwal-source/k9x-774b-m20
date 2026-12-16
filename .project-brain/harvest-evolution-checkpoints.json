@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-16T19:21:02.349Z",
+  "last_updated": "2026-12-16T19:32:50.043Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-16T19:21:01.019Z",
@@ -543,7 +543,7 @@
       "staged_for_review": 1
     },
     "nolabs-ai-nono-learnings.md": {
-      "processed_at": "2026-12-15T00:10:13.999Z",
+      "processed_at": "2026-12-16T19:32:46.774Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -1043,7 +1043,7 @@
       "staged_for_review": 1
     },
     "volcengine-openviking-learnings.md": {
-      "processed_at": "2026-12-15T12:42:23.240Z",
+      "processed_at": "2026-12-16T19:32:48.647Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2023,7 +2023,7 @@
       "staged_for_review": 1
     },
     "hf-efficient-large-model-open-h3-regenerate-2k-learnings.md": {
-      "processed_at": "2026-12-08T15:32:16.113Z",
+      "processed_at": "2026-12-16T19:32:45.996Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -4953,7 +4953,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 11370,
+  "total_dossiers_evaluated": 11373,
   "total_canonical_promoted": 1019,
-  "total_staged_for_review": 8475
+  "total_staged_for_review": 8477
 }
