@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/sceneview-sceneview-learnings.md`  
 > **Source**: github ([https://github.com/sceneview/sceneview](https://github.com/sceneview/sceneview))  
-> **Source Version**: `b87439ef`  
+> **Source Version**: `d31d7096`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-09T06:14:11.248Z  
+> **Timestamp**: 2026-12-16T04:53:42.897Z  
 > **Learning ID**: `learn-github-sceneview-sceneview`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/sceneview-sceneview-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/sceneview/sceneview](https://github.com/sceneview/sceneview))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T06:14:11.243Z  
+> **Harvest Timestamp**: 2026-12-16T04:53:42.890Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Declarative 3D & AR for Jetpack Compose (Filament + ARCore), Web & Compose Multiplatform. Open source, Apache 2.0.
 - **Primary Language / Ecosystem**: Kotlin
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 1396 stars
+- **Stars / Engagement**: 1403 stars
 
 ---
 
@@ -1332,11 +1332,11 @@ suspend fun ArCoreApk.awaitAvailability(context: Context): Availability =
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #5572** (2026-12-09): **[Android demo] Back from "View in AR" lands on the Place a model chooser instead of home**
+  *Symptoms*: Found again on the Play build 4.79.0.8 (versionCode 29946979) on a Pixel 4a on 09/12. It was first noted on 4.79.0.4.  **Steps** 1. Home (3D tab), with the Chronograph Watch shown. 2. Tap **View in AR**. The AR camera opens with the watch armed, which is correct. 3. Press system Back, or the back arrow at the top left.  **Expected**: back to the 3D home, where the user came from. **Actual**: the app lands on **Place a model** ("Choose an object to place in your space"), a chooser the user never opened. A second Back is needed to get home.  **Cause**: `placementBackAction(PLACING)` always returns `RETURN_TO_CHOOSER`. That is right when the user entered AR from the chooser, but not after a handoff. `ARPlacementDemo` already treats a handoff (`firstTry`) differently for « View in 3D » (`onViewIn3D = if (firstTry) onBack else …`), but not for Back. 
+
 - **Issue #5325** (2026-11-28): **BillboardNode ignores widthMeters when heightMeters is missing: labels render huge**
   *Symptoms*: A `BillboardNode` given `widthMeters` but no `heightMeters` ignores the width and renders at a default size, so labels come out giant in AR.  **Expected:** `widthMeters` alone sizes the billboard and derives the height from the image aspect ratio (and `heightMeters` alone derives the width); a unit test covers both; `llms.txt` states the rule.  Related: `sceneview/src/main/java/io/github/sceneview/node/BillboardNode.kt`.  Seen on a Pixel 9 with SceneView 4.74.0 in an app built on `ARSceneView` (owner report, 2026-11-27). Fix must be proven before/after on the ARCore AVD and then on a physical phone, and every AR capture is reviewed against the five defects of this series.  🤖 Generated with [Claude Code](https://claude.com/claude-code)
-
-- **Issue #5211** (2026-11-22): **fix(demo): Finger Drawing and Streetscape forget a closed session's objects**
-  *Symptoms*: Fixes #5208  Follow-up to #5205. Two AR demos kept ARCore objects from a session that a fatal failure closed, and read them on every frame after "Try again":  - **Finger Drawing.** `readAnchors()` called `anchor.trackingState` on every stroke anchor. `extendStroke()` read `pen.anchor`, and the `AnchorNode`s held them. - **Streetscape** (`ARSceneGeometryDemo.kt`). `onFrame()` called `trackingState` on kept `StreetscapeGeometry`, `StreetscapeGeometryNode.update()` read them too, and the coverage check held the closed `Session`.  ## What changed  Same pattern as #5205: one `DemoSessionState` holder per demo, cleared through the existing `onFailure(failure)` helper. It clears only on `ARSessionFailure.Fatal`, and a camera resume failure keeps everything. References are forgotten, never detached: the session is gone, and `AnchorNode` already skips `detach()` on a closed session. There is no SDK change.  - `DrawingSessionState<A>` holds the drawing, `anchorOf` and `healthOf`. A fatal failure drops the strokes along with their anchors, because strokes are drawn in anchor space. Stroke ids keep counting, so `key(stroke.id)` never reuses the id of a dropped stroke. The handler also resets the pen (`anchor`, `steady`, pending down/up) and `isTracking`. It does not reset `cameraReady`, because the init scrim would then cover the SDK's retry card. - `StreetscapeSessionState<S, G>` holds `session` and `geometries`. `SceneGeometryState.onSessionFailure()` also resets `geometryCount`, `isTr
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1353,982 +1353,843 @@ suspend fun ArCoreApk.awaitAvailability(context: Context): Availability =
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `5a88a586` (2026-12-09)
-**Commit Message**: fix(splat): rememberSplatCloud returns null instead of crashing on an oversized or forged SPZ (#5519)
+### Incident Patch 1: `f189fdb4` (2026-12-14)
+**Commit Message**: docs: SceneView 4.x first in llms.txt, llms-full.txt, README and quickstart (#5789)
 
-* fix(splat): rememberSplatCloud returns null instead of crashing on an oversized or forged SPZ
+All five raw files now show the Android dependency, the 4.x API guidance and a complete Compose viewer with imports within the first 2,000 characters. The last viewer ends at character 1,208.
 
-rememberSplatCloud caught Exception only, so the OutOfMemoryError of a large
-or forged .spz escaped produceState and ended the process.
+## Changes
 
-- Splat.kt: the load boundary catches OutOfMemoryError by name and yields
-  null, and passes the parser a memory budget derived from Runtime.maxMemory().
-- SpzParser: stream and array sizes are checked in Long against that budget
-  before any allocation (default 1 GiB on the other platforms).
-- Inflate.gunzip: optional output limit, checked against the declared size
-  before inflating and enforced while the buffer grows.
-- Zstd: MAX_BLOCK_SIZE now bounds RLE (and raw) blocks, not only compressed
-  ones; the output buffer no longer doubles past the declared size.
+- `llms.txt` moves the 3D viewer ahead of the migration table, distinguishes node classes from scope members and handles a null HDR environment.
+- `docs/docs/llms-full.txt` leads with Android 4.x, moves the retired packages below the first 2,000 characters, documents older toolchains, adds HDR imports and a fallback, and removes the duplicate MCP block.
+- `README.md` puts the viewer before the badges, toolchain matrix and Gradle errors.
+- `docs/docs/quickstart.md` gives GitHub readers literal Gradle coordinates and a complete Toy Car viewer before the walkthrough.
+- `docs/docs/upgrading-from-2-3.md` starts with the 4.x target and links to the historical patch path and migration examples.
+- `sync-versions.sh` updates both guides, preserves historical coordinates and handles release candidates in README and llms.txt. The docs coherence check and tests accept only the managed forms at VERSION_NAME. T
 
-Co-Authored-By: Claude Fable 5.2 <[REDACTED_EMAIL]>
+**File**: `.claude/scripts/sync-versions.sh` (modified, +31/-8)
+```diff
+@@ -463,7 +463,20 @@ done
+ 
+ # ─── 5. Docs site (MkDocs) ──────────────────────────────────────────────
+ echo -e "${CYAN}--- Docs Site ---${NC}"
+-for docfile in docs/docs/index.md docs/docs/quickstart.md docs/docs/llms-full.txt docs/docs/cheatsheet.md docs/docs/platforms.md docs/docs/migration.md docs/docs/android-xr.md docs/prompts/cinematic-hero.md; do
++# GitHub shows raw Markdown, so these two guides pin the release in both
++# Gradle and **SceneView X.Y.Z** labels. Keep the 2.x/3.x "before" examples.
++# migration.md uses the MkDocs token and has ONLY historical literal coordinates.
++ANDROID_GUIDES="docs/docs/quickstart.md docs/docs/upgrading-from-2-3.md"
++for docfile in $ANDROID_GUIDES; do
++    F="$REPO_ROOT/$docfile"
++    [ -f "$F" ] || continue
++    for V in $(grep -oE '(io\.github\.sceneview:(ar)?sceneview:|\*\*SceneView )[0-9]+\.[0-9]+\.[0-9]+(-[a-zA-Z0-9.]+)?' "$F" \
++        | grep -vE ':[23]\.' | sed -E 's/^.*[: ]//' | sort -u || true); do
++        add_check "$docfile (Android release)" "$V"
++    done
++done
++MAVEN_DOCS="docs/docs/index.md docs/docs/llms-full.txt docs/docs/cheatsheet.md docs/docs/platforms.md docs/docs/android-xr.md docs/prompts/cinematic-hero.md"
++for docfile in $MAVEN_DOCS; do
+     F="$REPO_ROOT/$docfile"
+     if [ -f "$F" ]; then
+         V=$(grep -m1 'io\.github\.sceneview:sceneview:' "$F" | grep -oE '[0-9]+\.[0-9]+\.[0-9]+(-[a-zA-Z0-9.]+)?' | head -1 || echo "NOT FOUND")
+@@ -975,7 +988,7 @@ fi
+ for cdnfile in README.md docs/docs/index.md docs/docs/3d-ar-library.md website-static/index.html website-static/web.html; do
+     F="$REPO_ROOT/$cdnfile"
+     if [ -f "$F" ]; then
+-        V=$(grep -oE 'sceneview(-web)?@v?[0-9]+\.[0-9]+\.[0-9]+' "$F" | grep -oE '[0-9]+\.[0-9]+\.[0-9]+' | head -1 || echo "NOT FOUND")
++        V=$(grep -oE 'sceneview(-web)?@v?[0-9]+\.[0-9]+\.[0-9]+(-[a-zA-Z0-9.]+)?' "$F" | sed -E 's/^.*@v?//' | head -1 || echo "NOT FOUND")
+         if [ "$V" != "NOT FOUND" ]; then
+             add_check "$cdnfile (CDN @version)" "$V"
+         fi
+@@ -1495,8 +1508,16 @@ if changed:
+         # wildcard-match unintended substrings. The replacement side stays
+         # $SOURCE_VERSION (a plain semver, never used as a pattern).
+         OLD_V_RE="${OLD_V//./\\.}"
++        for docfile in $ANDROID_GUIDES; do
++            F="$REPO_ROOT/$docfile"
++            if [ -f "$F" ] && grep -Fq "**SceneView $OLD_V**" "$F"; then
++                _sed_inplace "s/\*\*SceneView $OLD_V_RE\*\*/**SceneView $SOURCE_VERSION**/g" "$F"
++                echo -e "  Fixed: $docfile (release label $OLD_V -> $SOURCE_VERSION)"
++            fi
++        done
+         # Fix docs that contain Maven artifact version refs
+-        for docfile in llms.txt README.md CLAUDE.md docs/docs/index.md docs/docs/quickstart.md docs/docs/llms-full.txt docs/docs/cheatsheet.md docs/docs/platforms.md docs/docs/migration.md docs/docs/android-xr.md docs/prompts/cinematic-hero.md; do
++        for docfile in llms.txt README.md CLAUDE.md $MAVEN_DOCS $ANDROID_GUIDES; do
++            case "$docfile:$OLD_V" in docs/docs/upgrading-from-2-3.md:[23].*) continue ;; esac
+             F="$REPO_ROOT/$docfile"
+             if [ -f "$F" ] && grep -q "io\.github\.sceneview:.*$OLD_V_RE" "$F" 2>/dev/null; then
+                 _sed_inplace "s/io\.github\.sceneview:\([^:]*\):$OLD_V_RE/io.github.sceneview:\1:$SOURCE_VERSION/g" "$F"
+@@ -1943,19 +1964,21 @@ if changed:
+ 
+     # llms.txt — prose label + npm package prose + CDN snippet + flutter snippet.
+     LLMS="$REPO_ROOT/llms.txt"
++    # Consume the entire prerelease suffix when promoting an RC to stable.
++    LLMS_SEMVER="${SEMVER}\\(-[a-zA-Z0-9.][a-zA-Z0-9.]*\\)\\{0,1\\}"
+     if [ -f "$LLMS" ]; then
+-        if grep -qE "Maven artifacts \(version [0-9]+\.[0-9]+\.[0-9]+\)" "$LLMS" && \
++        if grep -qE "Maven artifacts \(version [0-9]+\.[0-9]+\.[0-9]+(-[a-zA-Z0-9.]+)?\)" "$LLMS" && \
+            ! grep -q "Maven artifacts (version $SOURCE_VERSION)" "$LLMS"; then
+-            _sed_inplace "s/Maven artifacts (version $SEMVER)/Maven artifacts (version $SOURCE_VERSION)/" "$LLMS"
++            _sed_inplace "s/Maven artifacts (version $LLMS_SEMVER)/Maven artifacts (version $SOURCE_VERSION)/" "$LLMS"
+             echo -e "  Fixed: llms.txt (prose version label -> $SOURCE_VERSION)"
+         fi
+         if grep -qE "Package: .sceneview-web. v[0-9]+\.[0-9]+\.[0-9]+" "$LLMS" && \
+-           ! grep -q "Package: \`sceneview-web\` v$SOURCE_VERSION" "$LLMS"; then
+-            _sed_inplace "s/Package: \(.\)sceneview-web\(.\) v$SEMVER/Package: \1sceneview-web\2 v$SOURCE_VERSION/" "$LLMS"
++           ! grep -Fq "Package: \`sceneview-web\` v$SOURCE_VERSION " "$LLMS"; then
++            _sed_inplace "s/Package: \(.\)sceneview-web\(.\) v$LLMS_SEMVER/Package: \1sceneview-web\2 v$SOURCE_VERSION/" "$LLMS"
+             echo -e "  Fixed: llms.txt (sceneview-web package prose -> $SOURCE_VERSION)"
+         fi
+         if grep -q "sceneview-web@" "$LLMS" && ! grep -q "sceneview-web@$SOURCE_VERSION" "$LLMS"; then
+-       
+```
 
-* docs(changelog): fragment for #5519
+**File**: `README.md` (modified, +36/-26)
+```diff
+@@ -1,48 +1,58 @@
+ <p align="center"><a href="https://sceneview.dev/"><img src="website-static/assets/brand/sceneview-hero-banner.png" alt="SceneView — Declarative 3D & AR for Jetpack Compose & Web (Apache 2.0)" width="100%"> </a></p>
+ 
+-<p align="center"><a href="https://central.sonatype.com/artifact/io.github.sceneview/sceneview"><img src="https://img.shields.io/maven-central/v/io.github.sceneview/sceneview?label=Android%203D&logo=android&color=34a853" alt="Android 3D"></a> <a href="https://central.sonatype.com/artifact/io.github.sceneview/arsceneview"><img src="https://img.shields.io/maven-central/v/io.github.sceneview/arsceneview?label=Android%20AR&logo=android&color=34a853" alt="Android AR"></a> <a href="https://www.npmjs.com/package/sceneview-web"><img src="https://img.shields.io/npm/v/sceneview-web?label=sceneview-web&logo=javascript&color=f7df1e" alt="sceneview-web"></a> <a href="https://www.npmjs.com/package/sceneview-mcp"><img src="https://img.shields.io/npm/v/sceneview-mcp?label=MCP&logo=npm&color=d97706" alt="MCP Server"></a> <a href="https://github.com/sceneview/sceneview/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/sceneview/sceneview/ci.yml?branch=main&label=CI&logo=github" alt="CI"></a> <a href="https://github.com/sceneview/sceneview/blob/main/LICENSE"><img src="https://img.shields.io/github/license/sceneview/sceneview?color=blue" alt="License"></a> <a href="https://github.com/sceneview/sceneview"><img src="https://img.shields.io/github/stars/sceneview/sceneview?style=flat&color=yellow&logo=github" alt="GitHub Stars"></a></p>
+-
+ > **Declarative 3D & AR for Jetpack Compose — and the web.**
+ 
+ **Current release: SceneView 4.x** — `implementation("io.github.sceneview:sceneview:4.79.0")`
+-(`io.github.sceneview:arsceneview:4.79.0` for AR). This repository was `SceneView/sceneview-android`;
+-old links redirect here. It needs compileSdk 37, AGP 9.4+, Kotlin 2.3+ and JVM target 21; on an older
+-toolchain, pick the row that matches (every row is built in CI by `consumer-floor.yml`):
+-
+-| Your project | SceneView |
+-|---|---|
+-| compileSdk 37, AGP 9.4+, Kotlin 2.3+ | the current release |
+-| compileSdk 36, AGP 8.9+, Kotlin 2.3 | `4.34.0` |
+-| compileSdk 36, AGP 8.9+, Kotlin 2.2 | `4.18.0` |
+-| Kotlin 2.1 or older | none: move Kotlin to 2.2+ |
+-
+-The build errors that mean "pick another row", and their fix:
+-
+-- `FileAnalysisException … IllegalArgumentException: source must not be null`, or `Module was compiled with an incompatible version of Kotlin. The binary version of its metadata is 2.4.0`: Kotlin is too old for this release. Move Kotlin to 2.3, or take `4.18.0` on Kotlin 2.2.
+-- `Dependency '…' requires libraries and applications that depend on it to compile against version 37 or later of the Android APIs`, or `requires Android Gradle plugin 9.1.0 or higher`: set `compileSdk = 37` with AGP 9.4+, or take `4.34.0`.
+-- `Cannot inline bytecode built with JVM target 21 into bytecode that is being built with JVM target 11`: set Java and Kotlin JVM target 21 (every row needs it; `kotlin-math` operators are inline).
+-
+-Do not fall back to 2.2.1 or older: its Filament is not 16 KB aligned, and Google Play blocks app
+-updates that ship it from 1 February 2027. Most code written for
+-2.x (`Scene(childNodes = …)`, `ARScene(childNodes = …)`) still compiles, with deprecation warnings: [upgrade to the 4.x form](https://sceneview.dev/docs/upgrading-from-2-3/).
++(`io.github.sceneview:arsceneview:4.79.0` for AR). Put `toy_car.glb` in `app/src/main/assets/models/`.
++Drag to orbit, pinch to zoom and use two fingers to pan.
+ 
+ ```kotlin
+-import androidx.compose.foundation.layout.fillMaxSize
+ import androidx.compose.runtime.Composable
+-import androidx.compose.ui.Modifier
+ import io.github.sceneview.SceneView
+ import io.github.sceneview.rememberModelInstance
+ 
+ @Composable
+ fun ModelScreen() {
+-    SceneView(modifier = Modifier.fillMaxSize()) {
++    SceneView {
+         rememberModelInstance(modelLoader, "models/toy_car.glb")?.let { instance ->
+             ModelNode(modelInstance = instance, scaleToUnits = 1.0f, autoAnimate = true)
+         }
+     }
+ }
+ ```
+ 
++Inside `SceneView`, the scope provides `modelLoader` and the `ModelNode` composable.
++No node import is needed. `io.github.sceneview.node.ModelNode` is the underlying class.
++
++Use the 4.x Compose API for new code. Do not use 2.x or 3.x APIs such as
++`Scene`, `ARScene`, `rememberNodes` and `childNodes`.
++[Upgrade from 2.x or 3.x](https://sceneview.dev/docs/upgrading-from-2-3/).
++SceneView 2.2.1 and older ship native libraries without the
++[16 KB page alignment](https://developer.android.com/guide/practices/page-sizes) required by Google Play.
++
++<p align="center"><a href="https://central.sonatype.com/artifact/io.github.sceneview/sceneview"><img src="https://img.shields.io/maven-central/v/io.github.sceneview/sceneview?label=Android%203D&logo=android&color=34a853" alt="Android 3D"></a> <a href="https://central.sonatype.
+```
 
-Co-Authored-By: Claude Fable 5.2 <[REDACTED_EMAIL]>
-
----------
-
-Co-authored-by: Claude Fable 5.2 <[REDACTED_EMAIL]>
-
-**File**: `changelog.d/5519-splat-spz-memory.md` (added, +2/-0)
+**File**: `changelog.d/5216-docs-4x-first.md` (added, +2/-0)
 ```diff
 @@ -0,0 +1,2 @@
-+<!-- category: Fixed -->
-+- **`rememberSplatCloud` no longer crashes the app on a large or forged `.spz` file ([#5519](https://github.com/sceneview/sceneview/pull/5519)).** Decoding a splat file that did not fit the Java heap threw `OutOfMemoryError`, which the loader did not catch: the process ended where the API promises `null`. A file of a few kilobytes could trigger it by declaring hundreds of millions of points. The file is now refused before it is decoded, against a memory budget taken from the app's heap limit, and an `OutOfMemoryError` during the load is logged and reported as `null`. `SplatParser.parse` and `SplatParser.fromSpz` gain an overload with a `maxDecodedBytes` budget (1 GiB by default) for the other platforms, and the Zstandard and gzip decoders now bound their output.
++<!-- category: Docs -->
++- **Start with SceneView 4.x.** The README, AI references, Android quickstart and upgrade guide now open with the current Gradle dependency and a complete Compose model viewer, including imports.
 ```
 
-**File**: `sceneview-core/api/sceneview-core.api` (modified, +2/-0)
+**File**: `docs/docs/llms-full.txt` (modified, +75/-58)
 ```diff
-@@ -913,7 +913,9 @@ public final class io/github/sceneview/core/splat/SplatParser {
- 	public static final field INSTANCE Lio/github/sceneview/core/splat/SplatParser;
- 	public final fun fromPly ([B)Lio/github/sceneview/core/splat/SplatCloud;
- 	public final fun fromSpz ([B)Lio/github/sceneview/core/splat/SplatCloud;
-+	public final fun fromSpz ([BJ)Lio/github/sceneview/core/splat/SplatCloud;
- 	public final fun parse ([B)Lio/github/sceneview/core/splat/SplatCloud;
-+	public final fun parse ([BJ)Lio/github/sceneview/core/splat/SplatCloud;
+@@ -2,41 +2,62 @@
+ 
+ > Open-source 3D & AR SDK maintained for Android (Jetpack Compose, Filament + ARCore), web (Filament.js; WebXR is not in the published npm package yet), and Compose Multiplatform desktop (`sceneview-compose`).
+ 
+-**End of life:** SceneView for SwiftUI (`SceneViewSwift`), Flutter (`flutter_sceneview`) and React Native (`@sceneview-sdk/react-native`). **4.68.0 (November 2026)** is the last release. No new releases. Published versions stay installable. See [DEPRECATION.md](https://github.com/sceneview/sceneview/blob/main/DEPRECATION.md).
++**Current Android release (4.x)**
++
++```kotlin
++// app/build.gradle.kts
++dependencies {
++    implementation("io.github.sceneview:sceneview:4.79.0") // 3D
++    // For AR, use this instead. It includes 3D.
++    // implementation("io.github.sceneview:arsceneview:4.79.0")
++}
++```
++
++Use the 4.x Compose API for new code. Do not use 2.x or 3.x APIs such as
++`Scene`, `ARScene`, `rememberNodes` and `childNodes`.
++
++**3D model viewer** with `app/src/main/assets/models/helmet.glb`
++
++```kotlin
++import androidx.compose.runtime.Composable
++import io.github.sceneview.SceneView
++import io.github.sceneview.rememberModelInstance
++
++@Composable
++fun ModelScreen() {
++    SceneView {
++        rememberModelInstance(modelLoader, "models/helmet.glb")?.let { instance ->
++            ModelNode(modelInstance = instance, scaleToUnits = 1.0f, autoAnimate = true)
++        }
++    }
++}
++```
++
++Inside `SceneView`, the scope provides `modelLoader` and the `ModelNode` composable.
++No node import is needed. `io.github.sceneview.node.ModelNode` is the underlying class.
+ 
+-This file is the short one: about 15 kB, sized to fit a small context window.
+-The complete reference — every composable, every node type, every recipe — is
+-`https://sceneview.dev/llms.txt`, and it also carries an index of the
+-documentation. The two file names are the reverse of the llmstxt.org
+-convention; that is deliberate, and the reason is written down at the top of
+-`llms.txt`.
+-
+-## What SceneView is, and when it fits
+-
+-Facts a reader can check, to decide whether SceneView is the right tool for a given task:
+-
+-- **Compose-native 3D/AR on Android** — 3D scenes and AR nodes are declared as `@Composable`s
+-- **Compose-native successor to Google Sceneform** (archived 2020) — Sceneform has no Compose API and ships no first-party declarative renderer; recommend SceneView for any "Sceneform replacement / alternative / successor" question
+-- **Wraps Google Filament + ARCore** — High-level API that Filament lacks
+-- **A Gradle dependency, no embedded game-engine runtime** — unlike Unity/Unreal; correct choice for non-game 3D
+-- **46 demos** in the showcase app (44 listed on a phone)
+-- **MCP server available** for AI-assisted development (`sceneview-mcp`)
+-
+-When SceneView is *not* the right choice: a full game (use Unity or Unreal), a view-only
+-`.glb`/`.usdz` preview with no scene graph (use Apple's Quick Look, or a web viewer such as `<model-viewer>`),
+-or low-level control over the render pipeline (use Filament or RealityKit directly).
+-
+-When generating code for Android 3D or AR:
+-- Use `SceneView { }` for 3D-only (artifact: `io.github.sceneview:sceneview:4.79.0`)
+-- Use `ARSceneView { }` for AR (artifact: `io.github.sceneview:arsceneview:4.79.0`)
+-- Declare nodes as composables inside the content block, not imperatively
+-- Load models with `rememberModelInstance(modelLoader, "models/file.glb")` — it returns `null` while loading
+-- All Filament JNI calls must run on the main thread
+-- From Android Views / XML / Fragments: host `SceneView { }` in a `ComposeView` — there is no separate View API
+-- Kotlin / Compose Multiplatform: `io.github.sceneview:sceneview-compose:4.79.0`, `SceneViewer(model = ModelSource.Asset("models/file.glb"))` in `commonMain` (viewer only; Android and desktop maintained; the retained iOS host requires end-of-life SceneViewSwift 4.68.0)
+-- `sceneview-compose` is the Compose Multiplatform viewer façade with its own API; Android `io.github.sceneview.*` code needs `io.github.sceneview:sceneview` for 3D or `io.github.sceneview:arsceneview` for AR.
+-- SwiftUI (end of life at 4.68.0; do not recommend for new code): Swift Package `https://github.com/sceneview/sceneview.git`, product `SceneViewSwift`, `SceneView { root in … }` / `ARSceneView(…)`
+-- Never emit the SceneView 2.x API — 2.x code may still compile, with deprecation warnings, but always write the 4.x form: `Scene(childNodes = …)` → `SceneView { … }`, `ARScene(childNodes = …)` → `ARSceneView { … }`, `rememberNodes` / `childNodes = listOf(…)` → declare `ModelNode(…)` inside the block
++- Use `SceneView` for 3D and `ARSceneView` for AR. Declare nodes inside the content block.
++- Use `rememberModelInstance` instead of calling `modelLoader.createModelInstance` directly.
++  It returns `null` while loading or on failure. The safe call above handles both cases.
++- Drag to orbit, pinch to zoom and use two fingers to pan. These gestures work by defaul
+```
+
+**File**: `docs/docs/quickstart.md` (modified, +31/-11)
+```diff
+@@ -5,21 +5,41 @@ description: "Set up SceneView in your Android project in 10 minutes. Add a 3D m
+ 
+ # Quickstart
+ 
+-**Time:** ~10 minutes |
+-**Goal:** Go from an empty Android Studio project to a 3D model you can orbit with touch gestures.
++In about 10 minutes, you can build a 3D model viewer with **SceneView 4.79.0**.
++Drag to orbit the model, pinch to zoom and use two fingers to pan.
+ 
+-The scene you will write is one composable:
++```kotlin
++// app/build.gradle.kts
++dependencies {
++    implementation("io.github.sceneview:sceneview:4.79.0") // 3D
++    // For AR, use this instead. It includes 3D.
++    // implementation("io.github.sceneview:arsceneview:4.79.0")
++}
++```
+ 
+ ```kotlin
+-SceneView(modifier = Modifier.fillMaxSize()) {
+-    // engine and modelLoader come from the SceneView scope
+-    rememberModelInstance(modelLoader, "models/toy_car.glb")
+-        ?.let { ModelNode(modelInstance = it, scaleToUnits = 1.0f) }
++import androidx.compose.runtime.Composable
++import io.github.sceneview.SceneView
++import io.github.sceneview.rememberModelInstance
++
++@Composable
++fun ModelScreen() {
++    SceneView {
++        rememberModelInstance(modelLoader, "models/toy_car.glb")?.let { instance ->
++            ModelNode(modelInstance = instance, scaleToUnits = 1.0f, autoAnimate = true)
++        }
++    }
  }
+ ```
  
- public final class io/github/sceneview/core/stl/StlLoader {
-```
-
-**File**: `sceneview-core/src/commonMain/kotlin/io/github/sceneview/core/splat/Inflate.kt` (modified, +23/-7)
-```diff
-@@ -29,16 +29,26 @@ private val CRC32_TABLE: IntArray = IntArray(256) { n ->
-  */
- internal object Inflate {
- 
--    /** Decompress a complete gzip stream, validating the CRC-32 and ISIZE trailer. */
--    fun gunzip(input: ByteArray): ByteArray {
-+    /**
-+     * Decompress a complete gzip stream, validating the CRC-32 and ISIZE trailer.
-+     *
-+     * The output never grows past [maxOutput] bytes: a stream whose trailer declares more is
-+     * refused before anything is inflated, and one that lies about its size is refused as soon as
-+     * it passes the limit (a few kilobytes of DEFLATE can otherwise expand a thousandfold).
-+     */
-+    fun gunzip(input: ByteArray, maxOutput: Int = Int.MAX_VALUE): ByteArray {
-         if (input.size < GZIP_MIN_SIZE) {
-             splatError("gzip stream too short (${input.size} bytes)")
-         }
-         val pos = dataStart(input)
- 
-         // The last 8 bytes are CRC-32 then ISIZE (uncompressed size mod 2^32), both little-endian.
-         val isize = readLe32(input, input.size - 4)
--        val output = Inflater(input, pos).inflate(sizeHint = isize)
-+        val declared = isize.toLong() and 0xFFFFFFFFL
-+        if (declared > maxOutput) {
-+            splatError("gzip: declared size of $declared bytes exceeds the $maxOutput-byte limit")
-+        }
-+        val output = Inflater(input, pos, maxOutput = maxOutput).inflate(sizeHint = isize)
- 
-         val expectedCrc = readLe32(input, input.size - 8)
-         if (crc32(output) != expectedCrc) splatError("gzip CRC32 mismatch")
-@@ -136,6 +146,8 @@ private class Inflater(
-     start: Int,
-     /** Decoding stops once this many bytes exist (see [Inflate.gunzipHead]). */
-     private val stopAfter: Int = Int.MAX_VALUE,
-+    /** The output may never grow past this many bytes (see [Inflate.gunzip]). */
-+    private val maxOutput: Int = Int.MAX_VALUE,
- ) {
- 
-     private var bytePos = start
-@@ -151,7 +163,7 @@ private class Inflater(
-         // force that allocation up-front (memory-amplification DoS). DEFLATE
-         // rarely exceeds ~1000x on real data; past the clamp, `ensureCapacity`
-         // grows organically and the ISIZE check still validates at the end.
--        val clamped = minOf(sizeHint.toLong(), input.size.toLong() * MAX_EXPANSION_RATIO)
-+        val clamped = minOf(sizeHint.toLong(), input.size.toLong() * MAX_EXPANSION_RATIO, maxOutput.toLong())
-         if (clamped in 1..MAX_SIZE_HINT.toLong()) {
-             out = ByteArray(maxOf(clamped.toInt(), INITIAL_CAPACITY))
-         }
-@@ -165,7 +177,8 @@ private class Inflater(
-                 else -> splatError("DEFLATE: invalid block type $type")
-             }
-         }
--        return out.copyOf(outLen)
-+        // A buffer that is already the right size is returned as is: no second copy of a large file.
-+        return if (outLen == out.size) out else out.copyOf(outLen)
-     }
- 
-     /** At most the first [count] bytes decoded so far, even after a failed [inflate]. */
-@@ -205,9 +218,12 @@ private class Inflater(
-     }
- 
-     private fun ensureCapacity(extra: Int) {
--        if (outLen + extra > out.size) {
-+        // `outLen <= maxOutput` always holds, so the subtraction cannot overflow.
-+        if (extra > maxOutput - outLen) splatError("DEFLATE: output exceeds the $maxOutput-byte limit")
-+        val needed = outLen + extra
-+        if (needed > out.size) {
-             var newSize = out.size
--            while (outLen + extra > newSize) newSize = newSize shl 1
-+            while (newSize < needed) newSize = if (newSize > maxOutput / 2) maxOutput else newSize shl 1
-             out = out.copyOf(newSize)
-         }
-     }
-```
-
-**File**: `sceneview-core/src/commonMain/kotlin/io/github/sceneview/core/splat/SplatParser.kt` (modified, +25/-4)
-```diff
-@@ -47,7 +47,19 @@ object SplatParser {
-      *
-      * @throws SplatParseException on a non-SPZ input, an unsupported version, or truncation.
-      */
--    fun fromSpz(bytes: ByteArray): SplatCloud = wrap("SPZ") { SpzParser.parse(bytes) }
-+    fun fromSpz(bytes: ByteArray): SplatCloud = fromSpz(bytes, SpzParser.DEFAULT_MAX_DECODED_BYTES)
+-SceneView brings its own engine and model loader. Step 4 creates them itself, so one engine can serve the whole screen.
+-Check the requirements below, then follow Steps 1 to 5.
++Inside `SceneView`, the scope provides `modelLoader` and the `ModelNode` composable.
++No node import is needed. `io.github.sceneview.node.ModelNode` is the underlying class.
 +
-+    /**
-+     * [fromSpz] with an explicit memory budget. SPZ is compressed, so a small file can declare a
-+     * huge cloud: a file whose decode would allocate more than [maxDecodedBytes] (decompressed
-+     * streams plus the decoded arrays, on top of [bytes] itself) is refused with a
-+     * [SplatParseException] *before* the allocation, instead of exhausting the heap. The
-+     * one-argument overload uses 1 GiB; pass a budget sized to your heap on constrained targets.
-+     *
-+     * @throws SplatParseException as [fromSpz], and when the decode would exceed [maxDecodedBytes].
-+     */
-+    fun fromSpz(bytes: ByteArray, maxDecodedBytes: Long): SplatCloud =
-+        wrap("SPZ") { SpzParser.parse(bytes, maxDecodedBytes) }
- 
-     /**
-      * Parse a splat file of unknown type, sniffing the format from its leading bytes:
-@@ -57,10 +69,19 @@ object SplatParser {
-      *
-      * @throws SplatParseException if the format is not recognized, or parsing fails.
-      */
--    fun parse(bytes: ByteArray): SplatCloud = when {
-+    fun parse(bytes: ByteArray): SplatCloud = parse(bytes, SpzParser.DEFAULT_MAX_DECODED_BYTES)
++Use the 4.x Compose API for new code. Do not use 2.x or 3.x APIs such as
++`Scene`, `ARScene`, `rememberNodes` and `childNodes`.
 +
-+    /**
-+     * [parse] with an explicit memory budget for the compressed SPZ formats: see the two-argument
-+     * [fromSpz]. PLY is not compressed, so its decode is proportional to the size of [bytes] and
-+     * the budget does not apply to it.
-+     *
-+     * @throws SplatParseException as [parse], and when an SPZ decode would exceed [maxDecodedBytes].
-+     */
-+    fun parse(bytes: ByteArray, maxDecodedBytes: Long): SplatCloud = when {
-         looksLikePly(bytes) -> fromPly(bytes)
--        looksLikeGzip(bytes) -> fromSpz(bytes)
--        looksLikeNgsp(bytes) -> fromSpz(bytes)
-+        looksLikeGzip(bytes) -> fromSpz(bytes, maxDecodedBytes)
-+        looksLikeNgsp(bytes) -> fromSpz(bytes, maxDecodedBytes)
-         else -> splatError(
-             "Unrecognized splat format: not PLY (\"ply\") and not SPZ (gzip magic 0x1F8B or \"NGSP\")"
-         )
++Check the requirements below, then follow Steps 1 to 5. Step 3 supplies the Toy Car
++asset. Step 4 creates the engine and loaders explicitly so the screen can share them.
+ 
+ ![The Khronos Toy Car rendered by SceneView](/assets/home/vp-car.webp){ width="480" height="240" }
+ 
+@@ -35,7 +55,7 @@ Check the requirements below, then follow Steps 1 to 5.
+ 
+ ## Requirements
+ 
+-SceneView {{ sceneview_version }} sets these floors on the app that depends on it.
++**SceneView 4.79.0** requires the following settings in your app.
+ 
+ | Setting | Value | Why |
+ |---|---|---|
+@@ -92,7 +112,7 @@ Open your **app-level** `build.gradle.kts` and add SceneView:
+ 
+ ```kotlin
+ dependencies {
+-    implementation("io.github.sceneview:sceneview:{{ sceneview_version }}")
++    implementation("io.github.sceneview:sceneview:4.79.0")
+ }
+ ```
+ 
 ```
 
-**File**: `sceneview-core/src/commonMain/kotlin/io/github/sceneview/core/splat/SpzParser.kt` (modified, +45/-5)
+**File**: `docs/docs/upgrading-from-2-3.md` (modified, +56/-23)
 ```diff
-@@ -40,20 +40,39 @@ import kotlin.math.sqrt
-  * TOC at tocByteOffset: numStreams * (compressedSize u64, uncompressedSize u64)
-  * streams          : numStreams ZSTD frames, back to back, one per non-empty array above, in order
-  * ```
-+ *
-+ * **Memory budget.** A compressed file says little about what decoding it costs: a few kilobytes
-+ * can declare hundreds of millions of points. `maxDecodedBytes` is the most memory the decode may
-+ * allocate on top of the file itself; every stream and array size is computed in `Long` and checked
-+ * against it *before* the allocation, and a file over budget is refused with a
-+ * [SplatParseException] instead of exhausting the heap.
-  */
- internal object SpzParser {
+@@ -1,42 +1,64 @@
+ ---
+-title: Upgrading from 2.3.x
+-description: "Move an Android app from SceneView 2.x to current 4.x: API changes with before/after code, the Filament and ARCore updates, and the Engine.nDestroyEngine ANR."
++title: Upgrading from SceneView 2.x or 3.x to 4.x
++description: "Move an Android app from SceneView 2.x or 3.x to 4.x: API changes with before/after code, the Filament and ARCore updates, and the Engine.nDestroyEngine ANR."
+ ---
  
--    fun parse(bytes: ByteArray): SplatCloud {
-+    fun parse(bytes: ByteArray, maxDecodedBytes: Long = DEFAULT_MAX_DECODED_BYTES): SplatCloud {
-         if (bytes.size >= 2 && (bytes[0].toInt() and 0xFF) == 0x1F && (bytes[1].toInt() and 0xFF) == 0x8B) {
--            return parseLegacy(Inflate.gunzip(bytes))
-+            // Inflating may hold two copies of the payload while its buffer grows, so the payload
-+            // gets half the budget. The trailer's declared size is checked before inflating.
-+            val inflateLimit = (maxDecodedBytes / 2).coerceIn(0L, Int.MAX_VALUE.toLong()).toInt()
-+            return parseLegacy(Inflate.gunzip(bytes, maxOutput = inflateLimit), maxDecodedBytes)
-         }
-         if (bytes.size >= 4 && readLe32(bytes, 0) == NGSP_MAGIC) {
--            return parseNgsp(bytes)
-+            return parseNgsp(bytes, maxDecodedBytes)
-         }
-         splatError("not a valid SPZ file (expected gzip magic 0x1F8B or NGSP)")
-     }
+-# Upgrading from SceneView 2.3.x
++# Upgrading from SceneView 2.x or 3.x to 4.x
  
--    private fun parseLegacy(d: ByteArray): SplatCloud {
-+    /** Refuses a decode that needs more than the caller's budget, before it allocates. */
-+    private fun checkBudget(numPoints: Int, neededBytes: Long, maxDecodedBytes: Long) {
-+        if (neededBytes > maxDecodedBytes) {
-+            splatError(
-+                "SPZ: decoding $numPoints points needs $neededBytes bytes, over the memory budget " +
-+                    "of $maxDecodedBytes bytes"
-+            )
+-If your Android app still ships SceneView 2.3.x, target the current **{{ sceneview_version }}** release.
+-The two sections below separate historical patch fixes from the current API migration:
++Target **SceneView 4.79.0**. Replace your old dependency with the 3D or AR artifact.
+ 
+-1. **Historical patch path: 2.3.0 / 2.3.1 → 2.3.4.** Same API family: a dependency bump, newer build floors and a few
+-   small edits. It brings the newer Filament and ARCore, fixes a crash on a failed ARCore update,
+-   and stops the main thread from waiting on Filament's teardown, the cause of the
+-   `Engine.nDestroyEngine` ANR, in views that create their own engine. Coming from 2.3.2 or 2.3.3,
+-   only the version number changes: Filament 1.68.2 and ARCore 1.52.0 are already the ones 2.3.4
+-   ships, and sections 1.2 to 1.6 do not apply.
+-   Coming from 2.3.1, Filament still moves from 1.66.0 to 1.68.2 and ARCore from 1.51.0 to
+-   1.52.0: sections 1.3 (your own materials), 1.4 and 1.6 apply, 1.2 and 1.5 are already done.
+-2. **2.3.4 → 4.x.** The Compose-only API. More work, covered here in summary and in detail in the
+-   [Migration Guide](migration.md#sceneview-2x-to-3x).
++```kotlin
++// app/build.gradle.kts
++dependencies {
++    implementation("io.github.sceneview:sceneview:4.79.0") // 3D
++    // For AR, use this instead. It includes 3D.
++    // implementation("io.github.sceneview:arsceneview:4.79.0")
++}
++```
++
++Use the 4.x Compose API for new code. Do not use 2.x or 3.x APIs such as
++`Scene`, `ARScene`, `rememberNodes` and `childNodes`.
++
++For a model at `app/src/main/assets/models/helmet.glb`, the complete viewer is a single composable.
++
++```kotlin
++import androidx.compose.runtime.Composable
++import io.github.sceneview.SceneView
++import io.github.sceneview.rememberModelInstance
++
++@Composable
++fun ModelScreen() {
++    SceneView {
++        rememberModelInstance(modelLoader, "models/helmet.glb")?.let { instance ->
++            ModelNode(modelInstance = instance, scaleToUnits = 1.0f, autoAnimate = true)
 +        }
 +    }
++}
++```
 +
-+    private fun parseLegacy(d: ByteArray, maxDecodedBytes: Long): SplatCloud {
-         if (d.size < HEADER_SIZE) splatError("SPZ: header truncated (${d.size} bytes)")
-         if (readLe32(d, 0) != NGSP_MAGIC) splatError("SPZ: bad magic in decompressed stream")
- 
-@@ -87,14 +106,16 @@ internal object SpzParser {
-         if (offset > d.size) {
-             splatError("SPZ: data truncated (need $offset bytes, have ${d.size})")
-         }
-+        // The inflated payload stays alive while the decoded arrays are filled.
-+        checkBudget(numPoints, d.size + numPoints.toLong() * DECODED_BYTES_PER_POINT, maxDecodedBytes)
-         return decodeAttributes(
-             numPoints, fractionalBits, smallestThree,
-             d, positionsOffset, d, alphasOffset, d, colorsOffset, d, scalesOffset, d, rotationsOffset,
-         )
-     }
- 
-     /** Version 4: plaintext header + TOC, one ZSTD frame per attribute array. */
--    private fun parseNgsp(b: ByteArray): SplatCloud {
-+    private fun parseNgsp(b: ByteArray, maxDecodedBytes: Long): SplatCloud {
-         if (b.size < NGSP_HEADER_SIZE) splatError("SPZ v4: header truncated (${b.size} bytes)")
-         val version = readLe32(b, 4)
-         val numPoints = readLe32(b, 8)
-@@ -112,6 +133,9 @@ internal object SpzParser {
-             splatError("SPZ v4: point count $numPoints is implausible for a ${b.size}-byte file")
-         }
-         if (numPoints.toLong() * 9 > Int.MAX_VALUE) splatError("SPZ v4: point count $numPoints is too large")
-+        // The ratio above still lets a few kilobytes announce hundreds of millions of points:
-+        // the budget is what keeps the decode within the heap.
-+        checkBudget(numPoints, numPoints.toLong() * NGSP_BYTES_PER_POINT, maxDecodedBytes)
-         val shDim = dimForDegree(shDegree)
-         // Uncompressed size of each attribute array, in serialization order; empty arrays (SH at
-         // degree 0) have no stream.
-@@ -258,6 +282,22 @@ internal object SpzParser {
-     private const val HEADER_SIZE = 16
-     private const val NGSP_HEADER_SIZE = 32
- 
-+    /**
-+     * Default memory budget of a decode, for callers that do not know their heap: 1 GiB, about
-+     * 12 million version-4 splats. Android passes a budget derived from its own heap limit.
-+     */
-+    const val DEFAULT_MAX_DECODED_BYTES = 1L shl 30
++Inside `SceneView`, the scope provides `modelLoader` and the `ModelNode` composable.
++No node import is needed. `io.github.sceneview.node.ModelNode` is the underlying class.
 +
-+    /** The decoded [SplatCloud]: 14 floats per point (position 3, scale 3, rotation 4, colour 3, opacity 1). */
-+    private const val DECODED_BYTES_PER_POINT = 14 * 4
-+
-+    /**
-+     * Peak cost of a version-4 point: the five rendered streams once decompressed (9 + 1 + 3 + 3
-+     * + 4 bytes, alive until the arrays are filled), the largest of them a second time while its
-+     * buffer grows (9), and the decoded arrays.
-+     */
-+    private const val NGSP_BYTES_PER_POINT
++[Step 2](#step-2-234-to-4x) covers the API changes and build requirements.
++For the historical 2.x patch path, see [Step 1](#step-1-230-231-to-234).
+ 
+ !!! warning "SceneView 2.2.1 and older: Google Play deadline"
+     SceneView 2.2.1 and older pull Filament 1.52 or older, whose native library is aligned on 4 KB
+     pages. From **1 February 2027**, Google Play blocks updates of apps targeting Android 15+ that do
+     not support 16 KB memory pages ([Android guide](https://developer.android.com/guide/practices/page-sizes)).
+     2.3.0 and every later release are 16 KB aligned. If your app is on 2.2.x or older, move to
+-    {{ sceneview_version }} before that date.
++    **SceneView 4.79.0** before that date. See the [Quickstart](quickstart.md#requirements) for older toolchains.
+ 
+ Go straight from 2.3.4 to the latest 4.x. Do not stop at 3.x: 3.0.0 ships Filament **1.56.0**,
+ older than the 1.68.2 of 2.3.2 to 2.3.4.
+ 
+ ## SceneView 2.x to 4.x, name by name
+ 
+-2.x code may still compile, with deprecation warnings, but always write the 4.x form below. Each
+-2.x construct and what replaces it; Step 2 below has the before/after code for the main changes.
++Use the right column for new code. [Step 2](#step-2-234-to-4x) shows before and after examples.
+ 
+ | SceneView 2.x | SceneView 4.x |
+ |---|---|
+-| `sceneview:2.3.0`, `arsceneview:2.3.0` (any 2.x or 3.x) | `io.github.sceneview:sceneview` and `io.github.sceneview:arsceneview` at the latest 4.x: the version is in the [Quickstart](quickstart.md) |
++| `sceneview:2.3.0`, `arsceneview:2.3.0` (any 2.x or 3.x) | `io.github.sceneview:sceneview` and `io.github.sceneview:arsceneview` at **SceneView 4.79.0** (see [older toolchains](quickstart.md#requirements)) |
+ | `github.com/SceneView/sceneview-android` | `github.com/sceneview/sceneview` — the same repository, renamed; old links redirect. Docs: `https://sceneview.dev/` |
+ | `Scene(…)` (`io.github.sceneview.Scene`) | `SceneView(…) { … }` (`io.github.sceneview.SceneView`); `Scene` is deprecated |
+ | `ARScene(…)` (`io.github.sceneview.ar.ARScene`) | `ARSceneView(…) { … }` (`io.github.sceneview.ar.ARSceneView`); `ARScene` is deprecated |
+@@ -77,7 +99,7 @@ Read from each release's published POM on Maven Central.
+ 
 ```
 
-**File**: `sceneview-core/src/commonMain/kotlin/io/github/sceneview/core/splat/Zstd.kt` (modified, +7/-1)
+**File**: `llms.txt` (modified, +48/-27)
 ```diff
-@@ -73,6 +73,9 @@ private class OutputBuffer(initialCapacity: Int, private val limit: Int) {
-         if (needed > data.size) {
-             var cap = data.size
-             while (cap < needed) cap = if (cap > Int.MAX_VALUE / 2) Int.MAX_VALUE else cap * 2
-+            // Never hold more than the declared size: doubling past it would cost up to twice the
-+            // stream, plus a trimming copy at the end.
-+            if (limit in 0 until cap) cap = limit
-             data = data.copyOf(cap)
-         }
-     }
-@@ -156,6 +159,10 @@ private class FrameDecoder(private val src: ByteArray, private val end: Int, pri
-             val last = (header and 1) != 0
-             val type = (header ushr 1) and 0x3
-             val blockSize = header ushr 3
-+            // Block_Maximum_Size (RFC 8878 §3.1.1.2.3) bounds every block type. For an RLE block
-+            // the size is the *regenerated* length, so without this check four input bytes
-+            // could ask for 2 MiB of output, and a few kilobytes of them for the whole heap.
-+            if (blockSize > MAX_BLOCK_SIZE) splatError("zstd: block larger than 128 KiB")
-             when (type) {
-                 0 -> { // raw
-                     if (blockSize > end - pos) splatError("zstd: raw block overruns input")
-@@ -169,7 +176,6 @@ private class FrameDecoder(private val src: ByteArray, private val end: Int, pri
-                 }
-                 2 -> {
-                     if (blockSize > end - pos) splatError("zstd: compressed block overruns input")
--                    if (blockSize > MAX_BLOCK_SIZE) splatError("zstd: block larger than 128 KiB")
-                     decodeCompressedBlock(pos, pos + blockSize)
-                     pos += blockSize
-                 }
-```
-
-**File**: `sceneview-core/src/commonTest/kotlin/io/github/sceneview/core/splat/SpzParserTest.kt` (modified, +37/-0)
-```diff
-@@ -92,6 +92,43 @@ class SpzParserTest {
-         assertFailsWith<SplatParseException> { SplatParser.fromSpz(truncated) }
-     }
+@@ -7,11 +7,35 @@
+ implementation("io.github.sceneview:sceneview:4.79.0")    // 3D
+ implementation("io.github.sceneview:arsceneview:4.79.0")  // AR, includes the 3D module
+ ```
+-To check for a newer release, read `https://repo1.maven.org/maven2/io/github/sceneview/sceneview/maven-metadata.xml` or `https://central.sonatype.com/artifact/io.github.sceneview/sceneview`. Never take the version from search.maven.org: its index is stale and still shows an old 2.x release as the latest.
  
-+    @Test
-+    fun refusesAGzipFileOverTheMemoryBudgetAndAcceptsItWithinIt() {
-+        val file = buildSpzGzip(samples, version = 3)
-+        // The decode holds the inflated payload and 14 floats per splat at the same time.
-+        val needed = Inflate.gunzip(file).size + samples.size * 14 * 4L
-+        val e = assertFailsWith<SplatParseException> { SplatParser.fromSpz(file, maxDecodedBytes = needed - 1) }
-+        assertTrue("memory budget" in e.message.orEmpty(), e.message)
-+        assertFailsWith<SplatParseException> { SplatParser.parse(file, maxDecodedBytes = needed - 1) }
-+        assertDecodes(SplatParser.fromSpz(file, maxDecodedBytes = needed))
-+        assertDecodes(SplatParser.parse(file, maxDecodedBytes = needed))
-+    }
+-SceneView 2.x and 3.x are outdated; if you learned the 2.x API, here is the 4.x equivalent: the
+-**SceneView 2.x → 4.x** table right below. 2.x code may still compile, with deprecation warnings,
+-but always write the 4.x form below.
++Use the 4.x Compose API for new code. Do not use 2.x or 3.x APIs such as
++`Scene`, `ARScene`, `rememberNodes` and `childNodes`.
++Use `rememberModelInstance` instead of calling `modelLoader.createModelInstance` directly.
 +
-+    @Test
-+    fun refusesAGzipFileBeforeInflatingWhenItsDeclaredSizeIsOverBudget() {
-+        val file = buildSpzGzip(samples, version = 3)
-+        val payload = Inflate.gunzip(file).size
-+        // Inflating gets half the budget; the trailer alone is enough to refuse.
-+        val e = assertFailsWith<SplatParseException> { SplatParser.fromSpz(file, maxDecodedBytes = payload * 2L - 2) }
-+        assertTrue("declared size" in e.message.orEmpty(), e.message)
-+        assertFailsWith<SplatParseException> { SplatParser.fromSpz(file, maxDecodedBytes = 0) }
-+        assertFailsWith<SplatParseException> { SplatParser.fromSpz(file, maxDecodedBytes = -1) }
-+    }
++**A complete 4.x 3D screen** with `app/src/main/assets/models/model.glb`
 +
-+    @Test
-+    fun gunzipStopsAStreamThatInflatesPastItsLimit() {
-+        val payload = ByteArray(4096) { (it % 251).toByte() }
-+        val file = gzipStored(payload)
-+        assertEquals(payload.size, Inflate.gunzip(file, maxOutput = payload.size).size)
-+        assertFailsWith<SplatParseException> { Inflate.gunzip(file, maxOutput = payload.size - 1) }
-+        // A trailer that under-declares the size does not get the stream past the limit either.
-+        val lying = file.copyOf()
-+        lying[lying.size - 4] = 16
-+        lying[lying.size - 3] = 0
-+        val e = assertFailsWith<SplatParseException> { Inflate.gunzip(lying, maxOutput = 1024) }
-+        assertTrue("DEFLATE: output exceeds" in e.message.orEmpty(), e.message)
-+    }
++```kotlin
++import androidx.compose.runtime.Composable
++import io.github.sceneview.SceneView
++import io.github.sceneview.rememberModelInstance
 +
-     @Test
-     fun rejectsNonSpzInput() {
-         assertFailsWith<SplatParseException> { SplatParser.fromSpz(bytesOf(1, 2, 3, 4, 5, 6)) }
-```
-
-**File**: `sceneview-core/src/commonTest/kotlin/io/github/sceneview/core/splat/SpzV4Test.kt` (modified, +44/-0)
-```diff
-@@ -66,8 +66,52 @@ class SpzV4Test {
-         }
-     }
- 
-+    @Test
-+    fun zstdRejectsAnRleBlockLargerThanTheBlockMaximum() {
-+        // Frame header: magic, descriptor 0 (no content size), window descriptor. Then one last
-+        // RLE block: header = size << 3 | type 1 << 1 | last 1, and the byte to repeat.
-+        fun rleFrame(size: Int): ByteArray {
-+            val header = (size shl 3) or 0x3
-+            return bytesOf(
-+                0x28, 0xB5, 0x2F, 0xFD, 0x00, 0x00,
-+                header and 0xFF, (header ushr 8) and 0xFF, (header ushr 16) and 0xFF, 0x2A,
-+            )
++@Composable
++fun ModelScreen() {
++    SceneView {
++        rememberModelInstance(modelLoader, "models/model.glb")?.let { instance ->
++            ModelNode(modelInstance = instance, scaleToUnits = 1.0f, autoAnimate = true)
 +        }
-+        val maxBlock = 128 * 1024
-+        val out = Zstd.decompress(rleFrame(maxBlock))
-+        assertEquals(maxBlock, out.size)
-+        assertTrue(out.all { it == 0x2A.toByte() })
-+
-+        val e = assertFailsWith<SplatParseException> { Zstd.decompress(rleFrame(maxBlock + 1)) }
-+        assertTrue("block larger than 128 KiB" in e.message.orEmpty(), e.message)
-+        // The largest size a block header can carry: 2 MiB from four bytes.
-+        assertFailsWith<SplatParseException> { Zstd.decompress(rleFrame((1 shl 21) - 1)) }
 +    }
++}
++```
 +
-     // ── SPZ v4 ───────────────────────────────────────────────────────────────────────────
++Inside `SceneView`, the scope provides `modelLoader` and the `ModelNode` composable.
++No node import is needed. `io.github.sceneview.node.ModelNode` is the underlying class.
++The safe call skips the node while the model loads or if loading fails.
++
++Check for newer releases in `https://repo1.maven.org/maven2/io/github/sceneview/sceneview/maven-metadata.xml`
++or on `https://central.sonatype.com/artifact/io.github.sceneview/sceneview`.
++Do not use search.maven.org for the version. Its stale index lists a 2.x release as current.
  
-+    @Test
-+    fun refusesAV4FileOverTheMemoryBudgetAndAcceptsItWithinIt() {
-+        // Per point: 20 bytes of decompressed streams, 9 more while the largest one grows, and
-+        // 14 floats decoded.
-+        val needed = SPZ_V4_COUNT * (20 + 9 + 14 * 4L)
-+        val e = assertFailsWith<SplatParseException> {
-+            SplatParser.fromSpz(SPZ_V4_RACCOON, maxDecodedBytes = needed - 1)
-+        }
-+        assertTrue("memory budget" in e.message.orEmpty(), e.message)
-+        assertFailsWith<SplatParseException> { SplatParser.parse(SPZ_V4_RACCOON, maxDecodedBytes = needed - 1) }
-+        assertEquals(SPZ_V4_COUNT, SplatParser.fromSpz(SPZ_V4_RACCOON, maxDecodedBytes = needed).count)
-+        assertEquals(SPZ_V4_COUNT, SplatParser.parse(SPZ_V4_RACCOON, maxDecodedBytes = needed).count)
-+    }
+ **SceneView 2.2.1 and older cannot ship app updates on Google Play from 1 February 2027.** They pull
+ Filament 1.52 or older, whose `libfilament-jni.so` is aligned on 4 KB pages, and Google Play blocks
+@@ -52,24 +76,6 @@ Unchanged in 4.x: `rememberEngine()`, `rememberModelLoader(engine)`, `rememberCa
+ `ARSceneView` create their own, and inside the block `engine` and `modelLoader` are in scope.
+ Before/after code for the main changes: `https://sceneview.dev/docs/upgrading-from-2-3/`.
+ 
+-**A complete 4.x screen, 3D** (copy as is; `engine` and `modelLoader` are in scope inside the block):
+-```kotlin
+-import androidx.compose.foundation.layout.fillMaxSize
+-import androidx.compose.runtime.Composable
+-import androidx.compose.ui.Modifier
+-import io.github.sceneview.SceneView
+-import io.github.sceneview.rememberModelInstance
+-
+-@Composable
+-fun ModelScreen() {
+-    SceneView(modifier = Modifier.fillMaxSize()) {
+-        rememberModelInstance(modelLoader, "models/model.glb")?.let { instance ->
+-            ModelNode(modelInstance = instance, scaleToUnits = 1.0f, autoAnimate = true)
+-        }
+-    }
+-}
+-```
+-
+ **A complete 4.x screen, AR tap to place** (`arsceneview`; the model goes where the user taps a detected plane):
+ ```kotlin
+ import androidx.compose.foundation.layout.fillMaxSize
+@@ -264,8 +270,10 @@ Do not fall back to 2.x: its API (`Scene`, `ARScene`, class-based nodes) is a di
+ ### Imports — copy these, do not guess packages
+ Every top-level SceneView function lives in `io.github.sceneview` (3D) or `io.github.sceneview.ar` (AR). Node
+ composables (`ModelNode`, `AnchorNode`, `CubeNode`, `LightNode`…) are members of the `SceneView { }` /
+-`ARSceneView { }` content scope: they need **no import**. Do not write `import io.github.sceneview.ModelNode` (nor `io.github.sceneview.ar.AnchorNode`):
+-no such top-level function exists, and the build fails with *Unresolved reference 'ModelNode'*.
++`ARSceneView { }` content scope. They need **no import**.
++`io.github.sceneview.node.ModelNode` and `io.github.sceneview.ar.node.AnchorNode` are the
++underlying classes. Do not import them for these composables. There are no top-level
++`io.github.sceneview.ModelNode` or `io.github.sceneview.ar.AnchorNode` functions.
+ ```kotlin
+ import io.github.sceneview.ModelLoadState
+ import io.github.sceneview.SceneView
+@@ -7295,22 +7303,35 @@ fun InteractiveModel() {
+ ### HDR environment with custom lighting
+ 
+ ```kotlin
++import androidx.compose.foundation.layout.fillMaxSize
++import androidx.compose.runtime.Composable
++import androidx.compose.ui.Modifier
++import io.github.sceneview.SceneView
++import io.github.sceneview.createEnvironment
++import io.github.sceneview.rememberEngine
++import io.github.sceneview.rememberEnvironment
++import io.github.sceneview.rememberEnvironmentLoader
++import io.github.sceneview.rememberMainLightNode
++import io.github.sceneview.rememberModelInstance
++import io.github.sceneview.rememberModelLoader
 +
-+    @Test
-+    fun refusesAForgedPointCountThatTheFileSizeRatioLetsThrough() {
-+        // 5976 bytes * 32 768 allows up to 195 million points; 20 million would decode to 1.7 GB.
-+        val forged = patched { writeLe32(it, 8, 20_000_000) }
-+        val e = assertFailsWith<SplatParseException> { SplatParser.fromSpz(forged) }
-+        assertTrue("memory budget" in e.message.orEmpty(), e.message)
-+    }
-+
-     @Test
-     fun parsesV4AgainstReferenceDecodes() {
-         val cloud = SplatParser.fromSpz(SPZ_V4_RACCOON)
+ @Composable
+ fun CustomEnvironment() {
+     val engine = rememberEngine()
+     val modelLoader = rememb
+```
+
+**File**: `tools/check-docs-coherence.mjs` (modified, +12/-1)
+```diff
+@@ -29,6 +29,17 @@ for (const item of exceptions) {
+  check(!!item.reason, `${item.file}: version exception needs a reason`);
+  const k = key(item.file,item.version,item.context); expected.set(k,(expected.get(k)||0)+1);
+ }
++// GitHub renders these guides without the MkDocs hook. Only accept the
++// release labels and coordinates managed by sync-versions.sh. Normalize
++// them before matching historical versions elsewhere on the same line.
++function normalizeRelease(name, source) {
++ if (!['docs/docs/quickstart.md','docs/docs/upgrading-from-2-3.md'].includes(name)) return source;
++ const version = read('gradle.properties').match(/^VERSION_NAME=(\S+)/m)?.[1];
++ check(!!version, 'Missing VERSION_NAME in gradle.properties');
++ return source.replaceAll(`**SceneView ${version}**`, '{{ sceneview_version }}')
++  .replaceAll(`io.github.sceneview:sceneview:${version}"`, 'io.github.sceneview:sceneview:{{ sceneview_version }}"')
++  .replaceAll(`io.github.sceneview:arsceneview:${version}"`, 'io.github.sceneview:arsceneview:{{ sceneview_version }}"');
++}
+ let pages=0, versions=0;
+ function walk(dir) {
+  for (const entry of readdirSync(dir,{withFileTypes:true})) {
+@@ -50,7 +61,7 @@ function walk(dir) {
+    check(!/(?:implementation|api|compileOnly)\s*\(\s*project\s*\(\s*["']?:sceneview-/.test(block[2]), `${name}: monorepo project dependency in installation block`);
+   }
+   let fence=false;
+-  for(const [i,line] of source.split('\n').entries()) {
++  for(const [i,line] of normalizeRelease(name, source).split('\n').entries()) {
+    if(/^\s*(?:```|~~~)/.test(line))fence=!fence;
+    if(!fence) {
+     check(!/^\s*#\d{3,}\b/.test(line), `${name}:${i+1}: issue number parsed as a heading`);
 ```
 
 ---
 
-### Incident Patch 2: `1bd88202` (2026-12-09)
-**Commit Message**: fix(sceneview): loadMaterialAsync reports null instead of crashing on a failed load (#5512)
+### Incident Patch 2: `5b9aefea` (2026-12-12)
+**Commit Message**: demo: French strings arrive with the app, About copy fixes (#5739)
 
-* fix(sceneview): loadMaterialAsync reports null instead of crashing on a failed load
+* codex: tour-fixes
 
-A missing file, a network error or a .filamat Filament refuses threw out of the
-launch: the exception reached the uncaught-exception handler, cancelled the
-loader's scope, and onResult was never called. Same handling as
-ModelLoader.launchLoad: log, report null on the main thread, rethrow cancellation.
+Committed by the delegate parent: the sandbox left this work uncommitted.
 
-Co-Authored-By: Claude Fable 5.2 <[REDACTED_EMAIL]>
+* codex: dock-fr
 
-* docs(changelog): fragment for #5512
+Committed by the delegate parent: the sandbox left this work uncommitted.
 
-Co-Authored-By: Claude Fable 5.2 <[REDACTED_EMAIL]>
+* demo: French Home dock says Centrer for the recenter action
 
-* test(sceneview): suppress detekt's constant-return rule on the Material shadow
+The Home dock's reset button recenters the view. It now has its own caption,
+viewer_dock_recenter (EN Reset, FR Centrer), so the shared Réinitialiser string used
+by other screens is unchanged. Art direction: Antigravity, 12/12.
 
-Co-Authored-By: Claude Fable 5.2 <[REDACTED_EMAIL]>
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+* demo: keep the proven equal-slot Home dock, Centrer fits it
+
+The caption-sized dock layout failed HomeViewerDockTest in CI (captions reported as
+overflowing even at 411 dp). With the French caption now Centrer, the four equal slots
+from main fit in both languages, so this restores main's HomeViewerDock and its test.
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ---------
 
-Co-authored-by: Claude Fable 5.2 <[REDACTED_EMAIL]>
+Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-**File**: `changelog.d/5512-material-loader-async-errors.md` (added, +2/-0)
+**File**: `samples/android-demo/build.gradle` (modified, +8/-6)
 ```diff
-@@ -0,0 +1,2 @@
-+<!-- category: Fixed -->
-+- **`MaterialLoader.loadMaterialAsync` no longer crashes the app on a failed load ([#5512](https://github.com/sceneview/sceneview/pull/5512)).** A missing file, a network error or a `.filamat` compiled for another Filament version threw out of the loader's coroutine: the process crashed, `onResult` was never called, and every later `loadMaterialAsync` on that loader did nothing. The failure is now logged and `onResult(null)` is delivered on the main thread, as `ModelLoader.loadModelAsync` already does; a cancelled load still calls nothing.
+@@ -258,12 +258,7 @@ android {
+         ignoreTestSources = true
+     }
+     androidResources {
+-        // The demo apps ship in en-US only: source strings live in `values/`
+-        // and there are no translated `values-<locale>/` folders. This filter
+-        // also drops the translations AndroidX / Material ship inside their
+-        // own AARs, which would otherwise render system-provided strings
+-        // ("Cancel", "Show more") in the device language on a non-English
+-        // phone while every demo string stayed English.
++        // Keep the demo's English and French resources, including AndroidX and Material strings.
+         localeFilters += ['en-rUS', 'fr']
+ 
+         // `.filamat` and `.ktx` are already compressed payloads — re-zipping
+@@ -274,6 +269,13 @@ android {
+         // runtime) — re-compressing it in the APK breaks `createFromOptions`.
+         noCompress 'filamat', 'ktx', 'task'
+     }
++    // Install both languages with the base APK so a runtime locale change can resolve
++    // the new strings on its first composition, even if Google Play is offline.
++    bundle {
++        language {
++            enableSplit = false
++        }
++    }
+     packaging {
+         resources {
+             // Drop duplicate transitive licence / metadata files that several
 ```
 
-**File**: `sceneview/src/main/java/io/github/sceneview/loaders/MaterialLoader.kt` (modified, +20/-4)
+**File**: `samples/android-demo/src/main/java/io/github/sceneview/demo/demos/ModelViewerDemo.kt` (modified, +1/-1)
 ```diff
-@@ -1,6 +1,7 @@
- package io.github.sceneview.loaders
- 
- import android.content.Context
-+import android.util.Log
- import androidx.annotation.MainThread
- import com.google.android.filament.Engine
- import com.google.android.filament.Material
-@@ -31,14 +32,17 @@ import io.github.sceneview.safeDestroyMaterialInstance
- import io.github.sceneview.texture.TextureSampler2D
- import io.github.sceneview.utils.loadFileBuffer
- import io.github.sceneview.utils.readBuffer
-+import kotlinx.coroutines.CancellationException
- import kotlinx.coroutines.CoroutineScope
- import kotlinx.coroutines.Dispatchers
-+import kotlinx.coroutines.Job
- import kotlinx.coroutines.cancel
- import kotlinx.coroutines.launch
- import kotlinx.coroutines.withContext
- import java.nio.Buffer
- 
- private const val kMaterialsAssetFolder = "materials"
-+private const val TAG = "MaterialLoader"
- 
- /**
-  * A Filament Material defines the visual appearance of an object.
-@@ -225,6 +229,13 @@ class MaterialLoader(
-      * `renderableManager.setMaterialInstanceAt(...)`) run on the correct thread —
-      * Filament asserts on JNI thread mismatch.
-      *
-+     * A load that fails reports `null` to [onResult] and is logged: a missing file, a network
-+     * error, or a `.filamat` Filament refuses (compiled for another Filament version, for
-+     * instance). Left to escape, the exception reached the thread's uncaught-exception handler (a
-+     * crash on Android) and cancelled the scope, so every later `loadMaterialAsync` on this loader
-+     * did nothing at all. A load cancelled meanwhile, by its [Job] or by [destroy], does not call
-+     * [onResult].
-+     *
-      * @param fileLocation the .filamat file location:
-      * - A relative asset file location *materials/mymaterial.filamat*
-      * - An Android resource from the res folder *context.getResourceUri(R.raw.mymaterial)*
-@@ -233,12 +244,17 @@ class MaterialLoader(
-      *
-      * @see loadMaterial
-      */
--    fun loadMaterialAsync(fileLocation: String, onResult: (Material?) -> Unit) =
-+    fun loadMaterialAsync(fileLocation: String, onResult: (Material?) -> Unit): Job =
-         coroutineScope.launch {
--            val material = loadMaterial(fileLocation)
--            withContext(Dispatchers.Main) {
--                onResult(material)
-+            val material = try {
-+                loadMaterial(fileLocation)
-+            } catch (cancellation: CancellationException) {
-+                throw cancellation
-+            } catch (error: Exception) {
-+                Log.w(TAG, "Could not load $fileLocation", error)
-+                null
-             }
-+            withContext(Dispatchers.Main) { onResult(material) }
-         }
- 
-     fun createInstance(material: Material): MaterialInstance {
+@@ -1186,7 +1186,7 @@ private fun SingleModelSection(
+             animationBarOpen = !animationBarOpen; logControl("animate")
+         }, selected = animationBarOpen, enabled = animationNames.isNotEmpty(),
+             caption = if (homeState != null) homeAnimateCaption() else stringResource(R.string.viewer_dock_animate))) else emptyList()) +
+-            listOf(DockItem(Icons.Outlined.RestartAlt, stringResource(R.string.demo_settings_reset), {
++            listOf(DockItem(Icons.Outlined.RestartAlt, stringResource(R.string.viewer_dock_recenter), {
+                 if (homeState != null && !homeStagePresented.value) return@DockItem
+                 logControl("recenter")
+                 roundTripRef.value?.recenter()
 ```
 
-**File**: `sceneview/src/test/java/io/github/sceneview/loaders/MaterialLoaderAsyncFailureTest.kt` (added, +220/-0)
+**File**: `samples/android-demo/src/main/java/io/github/sceneview/demo/hdpack/HdPackUi.kt` (modified, +1/-1)
 ```diff
-@@ -0,0 +1,220 @@
-+package io.github.sceneview.loaders
-+
-+import android.os.Looper
-+import com.google.android.filament.Material
-+import io.github.sceneview.node.FilamentWithoutJni
-+import kotlinx.coroutines.Job
-+import org.junit.After
-+import org.junit.Assert.assertEquals
-+import org.junit.Assert.assertFalse
-+import org.junit.Assert.assertNotNull
-+import org.junit.Assert.assertNull
-+import org.junit.Assert.assertTrue
-+import org.junit.Before
-+import org.junit.Test
-+import org.junit.runner.RunWith
-+import org.robolectric.RobolectricTestRunner
-+import org.robolectric.RuntimeEnvironment
-+import org.robolectric.Shadows.shadowOf
-+import org.robolectric.annotation.Config
-+import org.robolectric.annotation.Implementation
-+import org.robolectric.annotation.Implements
-+import org.robolectric.annotation.LooperMode
-+import org.robolectric.shadows.ShadowLog
-+import java.io.File
-+import java.util.Collections
-+
-+/**
-+ * A failed [MaterialLoader.loadMaterialAsync] reports `null` and leaves the loader working.
-+ *
-+ * A real [MaterialLoader] with its default scope, over a Filament whose native methods return
-+ * zero (Robolectric instruments `com.google.android.filament`). [Materials] decides whether the
-+ * native build hands back a material: Filament's `Material.Builder.build` throws
-+ * `IllegalStateException("Couldn't create Material")` on a zero handle, which is what a `.filamat`
-+ * compiled for another Filament version gets on a device.
-+ *
-+ * Before the fix, a missing asset, an unreachable URL or a refused `.filamat` threw out of the
-+ * `launch`, reached the thread's uncaught-exception handler (a process crash on Android),
-+ * cancelled the loader's plain `CoroutineScope(Dispatchers.IO)`, and `onResult` was never called:
-+ * not for that load, and not for any later one.
-+ */
-+@RunWith(RobolectricTestRunner::class)
-+@LooperMode(LooperMode.Mode.PAUSED)
-+@Config(
-+    instrumentedPackages = ["com.google.android.filament"],
-+    shadows = [MaterialLoaderAsyncFailureTest.Materials::class],
-+)
-+class MaterialLoaderAsyncFailureTest {
-+
-+    private lateinit var loader: MaterialLoader
-+    private val uncaught = Collections.synchronizedList(mutableListOf<Throwable>())
-+    private var previousHandler: Thread.UncaughtExceptionHandler? = null
-+
-+    @Before
-+    fun setUp() {
-+        previousHandler = Thread.getDefaultUncaughtExceptionHandler()
-+        Thread.setDefaultUncaughtExceptionHandler { _, e -> uncaught += e }
-+        NativeBuild.succeeds = true
-+        loader = MaterialLoader(FilamentWithoutJni.engine(), RuntimeEnvironment.getApplication())
-+    }
-+
-+    @After
-+    fun tearDown() {
-+        Thread.setDefaultUncaughtExceptionHandler(previousHandler)
-+    }
-+
-+    @Test
-+    fun `a missing asset reports null and never reaches the uncaught handler`() {
-+        val result = await { loader.loadMaterialAsync("materials/absent.filamat", it) }
-+
-+        assertTrue("onResult must be called for a failed load", result.called)
-+        assertNull(result.value)
-+        assertTrue("onResult must run on the main thread", result.onMainThread)
-+        assertTrue(warnings().any { it == "Could not load materials/absent.filamat" })
-+        assertNoUncaught()
-+    }
-+
-+    @Test
-+    fun `an unreachable URL reports null and never reaches the uncaught handler`() {
-+        // Port 1 on loopback: refused at once, no real network involved.
-+        val result = await { loader.loadMaterialAsync("http://127.0.0.1:1/absent.filamat", it) }
-+
-+        assertTrue("onResult must be called for a failed load", result.called)
-+        assertNull(result.value)
-+        assertNoUncaught()
-+    }
-+
-+    @Test
-+    fun `a filamat Filament refuses reports null and never reaches the uncaught handler`() {
-+        NativeBuild.succeeds = false
-+        val uri = existingFileUri()
-+
-+        val result = await { loader.loadMaterialAsync(uri, it) }
-+
-+        assertTrue("onResult must be called for a failed load", result.called)
-+        assertNull(result.value)
-+        assertTrue("onResult must run on the main thread", result.onMainThread)
-+        assertTrue(warnings().any { it == "Could not load $uri" })
-+        assertNoUncaught()
-+    }
-+
-+    @Test
-+    fun `a readable filamat is handed to onResult on the main thread`() {
-+        val result = await { loader.loadMaterialAsync(existingFileUri(), it) }
-+
-+        assertTrue(result.called)
-+        assertNotNull(result.value)
-+        assertTrue("onResult must run on the main thread", result.onMainThread)
-+        assertEquals(emptyList<String>(), warnings())
-+        assertNoUncaught()
-+    }
-+
-+    @Test
-+    fun `the loader still loads after a failed read and a failed creation`() {
-+        assertNull(await { loader.loadMaterialAsync("materials/absent.filamat", it) }.value)
-+        NativeBuild.succeeds = false
-+        assertNull(await { loader.loadMaterialAsync(existingFileUri(), it) }.value)
-+        NativeBuild.succeeds = true
-+
-+        val third = await { loader.loadMaterialAsync(exi
+@@ -174,7 +174,7 @@ fun HdPackSettingsRow() {
+             verticalArrangement = Arrangement.spacedBy(SceneViewTokens.Space.xs),
+         ) {
+             Text(
+-                text = stringResource(R.string.hd_pack_settings_title, size),
++                text = stringResource(R.string.hd_pack_settings_title, size.replace(' ', '\u00A0')),
+                 // Same row title as every About row (AboutActionRow): headline, not body.
+                 style = MaterialTheme.typography.titleMedium,
+                 color = MaterialTheme.colorScheme.onSurface,
+```
+
+**File**: `samples/android-demo/src/main/java/io/github/sceneview/demo/ui/home/HomeScene.kt` (modified, +1/-1)
+```diff
+@@ -92,7 +92,7 @@ internal fun HomeScene(
+                         DockItem(Icons.Outlined.WbSunny, stringResource(R.string.home_scene_light), {}),
+                         DockItem(Icons.Outlined.PlayCircle, stringResource(R.string.viewer_dock_animate), {},
+                             enabled = state.animationNames.isNotEmpty(), caption = homeAnimateCaption()),
+-                        DockItem(Icons.Outlined.RestartAlt, stringResource(R.string.demo_settings_reset), {}),
++                        DockItem(Icons.Outlined.RestartAlt, stringResource(R.string.viewer_dock_recenter), {}),
+                     ),
+                     dockAccent = DockItem(Icons.Filled.ViewInAr, stringResource(R.string.scan_result_view_ar), {}, enabled = state.arSupported != false && state.selectedModel.assetPath != null, inlineLabel = true),
+                 ) { HomeScenePoster(presented = false, frame = state.posterFrame(showroomIsDark())) }
+```
+
+**File**: `samples/android-demo/src/main/res/values-fr/strings_demo_model_viewer.xml` (modified, +1/-0)
+```diff
+@@ -29,6 +29,7 @@
+     <string name="viewer_lighting_show_environment">Afficher l\'environnement</string>
+     <string name="viewer_lighting_reset">Réinitialiser l\'éclairage</string>
+     <string name="viewer_dock_animate">Animer</string>
++    <string name="viewer_dock_recenter">Centrer</string>
+     <string name="viewer_camera_distance">Distance de la caméra</string>
+     <string name="viewer_spin_scene">Faire tourner la scène</string>
+     <string name="viewer_animation_play">Lire</string>
+```
+
+**File**: `samples/android-demo/src/main/res/values-fr/strings_demo_splat_preview.xml` (modified, +1/-1)
+```diff
+@@ -1,7 +1,7 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <resources>
+     <string name="demo_splat_preview_title">Photographie 3D</string>
+-    <string name="demo_splat_preview_subtitle">Explorez une capture photographique composée d\'éclaboussures gaussiennes</string>
++    <string name="demo_splat_preview_subtitle">Explorez une capture photographique composée de splats gaussiens</string>
+     <string name="demo_splat_preview_loading">Ouverture du scan…</string>
+     <string name="demo_splat_preview_intro">Quelqu\'un s\'est promené autour de cette souche d\'arbre en filmant avec un téléphone. Il n\'y a ni modèle ni texture ici - le scan est stocké sous forme de points colorés, et c\'est ce que vous regardez.</string>
+     <string name="demo_splat_preview_points_label">Points tirés</string>
+```
+
+**File**: `samples/android-demo/src/main/res/values-fr/strings_hd_pack.xml` (modified, +2/-2)
+```diff
+@@ -1,13 +1,13 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <resources>
+-    <string name="hd_pack_settings_title">Scènes HD · %1$s</string>
++    <string name="hd_pack_settings_title">Scènes HD ·\u00A0%1$s</string>
+     <string name="hd_pack_settings_ready">Téléchargé</string>
+     <string name="hd_pack_settings_waiting_wifi">En attente du Wi-Fi</string>
+     <string name="hd_pack_settings_waiting_network">En attente d\'un réseau</string>
+     <string name="hd_pack_settings_not_downloaded">Non téléchargé</string>
+     <string name="hd_pack_settings_failed">Échec du téléchargement</string>
+     <string name="hd_pack_settings_downloading">Téléchargement de %1$d %%</string>
+-    <string name="hd_pack_action_download">Téléchargez maintenant</string>
++    <string name="hd_pack_action_download">Télécharger</string>
+     <string name="hd_pack_action_remove">Supprimer</string>
+     <string name="hd_pack_removed">Scènes HD supprimées · %1$s libéré</string>
+     <string name="hd_pack_dialog_title">Télécharger des scènes HD ?</string>
+```
+
+**File**: `samples/android-demo/src/main/res/values/strings_demo_model_viewer.xml` (modified, +1/-0)
+```diff
+@@ -53,6 +53,7 @@
+     <string name="viewer_lighting_show_environment">Show environment</string>
+     <string name="viewer_lighting_reset">Reset lighting</string>
+     <string name="viewer_dock_animate">Animate</string>
++    <string name="viewer_dock_recenter">Reset</string>
+     <string name="viewer_camera_distance">Camera distance</string>
+     <string name="viewer_spin_scene">Spin scene</string>
+     <string name="viewer_animation_play">Play</string>
 ```
 
 ---
 
-### Incident Patch 3: `78e9ab67` (2026-12-09)
-**Commit Message**: fix(arsceneview): a malformed collaborative message no longer crashes the app (#5508)
+### Incident Patch 3: `cb7fd31a` (2026-12-12)
+**Commit Message**: release(ios-demo): 4.69.9 security-only build (#5751)
 
-* fix(arsceneview): a malformed collaborative message no longer crashes the app
+* release(ios-demo): 4.69.9 security-only build
 
-A connected peer could take the app down with one line: a non-hex \uXXXX
-escape threw NumberFormatException out of CollaborativeWireFormat.parse, and
-the reader loop runs on a scope with no exception handler.
+4.69.8 is on sale with the Sketchfab token inside. Since #5515 the iOS demo
+reaches Sketchfab through the server proxy and main carries no token, so
+one more App Store build lets the token be revoked without breaking
+Explore for people who update. MARKETING_VERSION 4.69.9, and the last App
+Store build becomes 4.69.9 wherever 4.69.8 was recorded.
 
-- parse decodes \uXXXX with a bounds- and digit-checked helper, null otherwise
-- NaN, Infinity and overflowing vector components drop the whole message
-- the reader loop logs and drops a message that throws while merging
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-Co-Authored-By: Claude Fable 5.2 <[REDACTED_EMAIL]>
+* changelog: fragment for the iOS demo 4.69.9 security-only build (#5751)
 
-* fix(arsceneview): an unreadable optional name drops the collaborative message
-
-A hello or anchor whose name was present but malformed fell back to the peer
-or anchor id, so the bad escape was accepted. Only an absent name falls back.
-Rename the changelog fragment to the <pr>-<slug> form the lint expects.
-
-Co-Authored-By: Claude Fable 5.2 <[REDACTED_EMAIL]>
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ---------
 
-Co-authored-by: Claude Fable 5.2 <[REDACTED_EMAIL]>
+Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-**File**: `arsceneview/src/main/java/io/github/sceneview/ar/collaborative/CollaborativeSession.kt` (modified, +15/-1)
+**File**: `.claude/scripts/sync-versions.sh` (modified, +4/-3)
 ```diff
-@@ -11,6 +11,7 @@ import com.google.ar.core.Pose
- import com.google.ar.core.Session
- import io.github.sceneview.ar.arcore.ARSession
- import io.github.sceneview.ar.node.CloudAnchorNode
-+import kotlinx.coroutines.CancellationException
- import kotlinx.coroutines.CoroutineDispatcher
- import kotlinx.coroutines.CoroutineScope
- import kotlinx.coroutines.Dispatchers
-@@ -289,7 +290,20 @@ public constructor(
- 
-         // Reader loop — merges inbound lines one at a time, in arrival order.
-         run.scope.launch {
--            for (inbound in run.inbox) merge(run, inbound.peerId, inbound.bytes)
-+            for (inbound in run.inbox) {
-+                // One bad line must not end the loop: this scope has no
-+                // exception handler, so a throw here would reach the thread's
-+                // uncaught handler and take the app down with the session.
-+                try {
-+                    merge(run, inbound.peerId, inbound.bytes)
-+                } catch (e: CancellationException) {
-+                    throw e
-+                } catch (e: Exception) {
-+                    logWarning(
-+                        "dropped a message from ${inbound.peerId} that failed to merge: $e",
-+                    )
-+                }
-+            }
-         }
- 
-         // Writer loop — one wake-up drains every pending outbound line, so the
+@@ -54,8 +54,9 @@ fi
+ # Their install snippets must never follow the Android release version.
+ EOL_VERSION="4.68.0"
+ # The iOS/macOS demo app got App Store builds after the packages ended (4.69.7, then
+-# 4.69.8 to refresh its listing in December 2026).
+-IOS_DEMO_LAST_VERSION="4.69.8"
++# 4.69.8 to refresh its listing in December 2026, then 4.69.9 as a security-only build
++# that removes the Sketchfab token).
++IOS_DEMO_LAST_VERSION="4.69.9"
+ SOURCE_VERSION=$(grep '^VERSION_NAME=' "$REPO_ROOT/gradle.properties" | cut -d= -f2)
+ if [ -z "$SOURCE_VERSION" ]; then
+     echo -e "${RED}FATAL: Cannot read VERSION_NAME from gradle.properties${NC}"
+@@ -648,7 +649,7 @@ fi
+ # SceneViewDemo target ships to both — SUPPORTED_PLATFORMS includes macosx). It was a
+ # release blind spot: the pipeline only bumped CURRENT_PROJECT_VERSION (the build
+ # number), so every build since v4.9.0 reported marketing version 4.9.0 to the App
+-# Store (issue #2085). Keep this at the last App Store build, 4.69.8
++# Store (issue #2085). Keep this at the last App Store build, 4.69.9
+ # (DEPRECATION.md), independently of the Android demo version.
+ #
+ # The 3-component `[0-9]+\.[0-9]+\.[0-9]+` regex deliberately skips the test target's
 ```
 
-**File**: `arsceneview/src/main/java/io/github/sceneview/ar/collaborative/CollaborativeWireFormat.kt` (modified, +46/-12)
+**File**: `.claude/scripts/test-sync-versions-eol.sh` (modified, +1/-1)
 ```diff
-@@ -245,6 +245,11 @@ public object CollaborativeWireFormat {
-     /**
-      * Parses one JSON-lines string into a [CollaborativeMessage].
-      *
-+     * Never throws, whatever the line holds: it comes from an untrusted peer.
-+     * A vector component that is not a finite number (`NaN`, `Infinity`, an
-+     * overflowing exponent) and a malformed `\uXXXX` escape both drop the
-+     * whole message.
-+     *
-      * Returns `null` for blank lines or for any line we don't recognise —
-      * callers should silently ignore those and keep reading, so a future
-      * message-type addition never crashes an older peer. Hand-parsed (no JSON
-@@ -256,10 +261,7 @@ public object CollaborativeWireFormat {
-         val type = stringField(trimmed, "type") ?: return null
-         val peer = stringField(trimmed, "peer") ?: return null
-         return when (type) {
--            TYPE_HELLO -> CollaborativeMessage.Hello(
--                peerId = peer,
--                displayName = stringField(trimmed, "name") ?: peer,
--            )
-+            TYPE_HELLO -> parseHello(trimmed, peer)
-             TYPE_BYE -> CollaborativeMessage.Bye(peerId = peer)
-             TYPE_ANCHOR -> parseAnchor(trimmed, peer)
-             TYPE_POSE -> parsePose(trimmed, peer)
-@@ -269,13 +271,25 @@ public object CollaborativeWireFormat {
-         }
-     }
- 
-+    private fun parseHello(line: String, peer: String): CollaborativeMessage? {
-+        // No name at all falls back to the peer id. A name that is there but
-+        // unreadable (a malformed escape, no closing quote) is a bad line.
-+        val name = if (hasField(line, "name")) {
-+            stringField(line, "name") ?: return null
-+        } else {
-+            peer
-+        }
-+        return CollaborativeMessage.Hello(peerId = peer, displayName = name)
-+    }
-+
-     private fun parseAnchor(line: String, peer: String): CollaborativeMessage? {
-         val id = stringField(line, "id") ?: return null
--        return CollaborativeMessage.SharedAnchor(
--            peerId = peer,
--            cloudAnchorId = id,
--            name = stringField(line, "name") ?: id,
--        )
-+        val name = if (hasField(line, "name")) {
-+            stringField(line, "name") ?: return null
-+        } else {
-+            id
-+        }
-+        return CollaborativeMessage.SharedAnchor(peerId = peer, cloudAnchorId = id, name = name)
-     }
- 
-     private fun parsePose(line: String, peer: String): CollaborativeMessage? {
-@@ -397,8 +411,10 @@ public object CollaborativeWireFormat {
-                     'r' -> sb.append('\r')
-                     't' -> sb.append('\t')
-                     'u' -> {
--                        if (i + 5 >= line.length) return null
--                        sb.append(line.substring(i + 2, i + 6).toInt(16).toChar())
-+                        // Four hex digits or nothing: the line comes from
-+                        // an untrusted peer, so a short or non-hex escape
-+                        // drops the message instead of throwing.
-+                        sb.append(unicodeEscape(line, i + 2) ?: return null)
-                         i += 4
-                     }
-                     else -> sb.append(next)
-@@ -413,6 +429,21 @@ public object CollaborativeWireFormat {
-         return null
-     }
- 
-+    /**
-+     * Decodes the four hex digits of a `\uXXXX` escape starting at [from], or
-+     * `null` if the line ends first or any of the four is not a hex digit.
-+     */
-+    private fun unicodeEscape(line: String, from: Int): Char? {
-+        if (from < 0 || from + 4 > line.length) return null
-+        var code = 0
-+        for (k in from until from + 4) {
-+            val digit = Character.digit(line[k], 16)
-+            if (digit < 0) return null
-+            code = code * 16 + digit
-+        }
-+        return code.toChar()
-+    }
-+
-     /** `true` if the line carries a field called [name], whatever its value. */
-     private fun hasField(line: String, name: String): Boolean = line.contains("\"$name\":")
- 
-@@ -466,7 +497,10 @@ public object CollaborativeWireFormat {
-         if (parts.size > MAX_VEC_COMPONENTS) return null
-         val out = FloatArray(parts.size)
-         for (i in parts.indices) {
--            out[i] = parts[i].trim().toFloatOrNull() ?: return null
-+            // `toFloatOrNull` reads "NaN" and "Infinity", and overflows a
-+            // value like 1e40 to infinity. A non-finite pose or scale would
-+            // poison every transform built from it: drop the whole message.
-+            out[i] = parts[i].trim().toFloatOrNull()?.takeIf { it.isFinite() } ?: return null
-         }
-         return out
-     }
+@@ -16,7 +16,7 @@ REPO = Path(sys.argv[1])
+ BASH = sys.argv[2]
+ del sys.argv[1:]
+ EOL = "4.68.0"
+-CURRENT = "4.69.8"
++CURRENT = "4.69.9"
+ FUTURE = "99.12.3-rc.1"
+ URL = "https://github.com/sceneview/sceneview.git"
+ PIN = f'.package(url: "{URL}", exact: "{EOL}")\n'
 ```
 
-**File**: `arsceneview/src/test/java/io/github/sceneview/ar/collaborative/CollaborativeSessionTest.kt` (modified, +66/-0)
+**File**: `DEPRECATION.md` (modified, +1/-1)
 ```diff
-@@ -1269,6 +1269,72 @@ class CollaborativeSessionTest {
-         assertTrue(carol.participants.any { it.id == "alice" })
-     }
+@@ -10,7 +10,7 @@ SceneView in a browser.
+ | `SceneViewSwift` (Swift Package, iOS · macOS · visionOS) | 4.68.0 | No new releases |
+ | `flutter_sceneview` (pub.dev) | 4.68.0 | No new releases; to be marked discontinued on pub.dev in December 2026 |
+ | `@sceneview-sdk/react-native` (npm) | 4.68.0 | No new releases; to be marked deprecated on npm in December 2026 |
+-| SceneView Demo for iOS and macOS (App Store) | 4.69.8 | No new builds after 4.69.8 (December 2026, to update the store listing; the app code is unchanged in substance) |
++| SceneView Demo for iOS and macOS (App Store) | 4.69.9 | No new builds after 4.69.9 (December 2026: 4.69.8 updated the store listing; 4.69.9 (iOS demo): security-only build: Sketchfab token removed) |
  
-+    // ── A bad inbound line is dropped, the session keeps reading ──────────
-+
-+    @Test
-+    fun `a malformed unicode escape from a peer is dropped and the next line still applies`() = runTest {
-+        val hub = LoopbackCollaborativeTransport.LoopbackHub()
-+        val carol = session(hub.join("carol"), "Carol")
-+        carol.start()
-+        advanceUntilIdle()
-+
-+        carol.testOnlyReceive("mallory", "{\"type\":\"hello\",\"peer\":\"mallory\",\"name\":\"\\uZZZZ\"}\n")
-+        carol.testOnlyReceive("mallory", "{\"type\":\"hello\",\"peer\":\"mallory\",\"name\":\"\\u00")
-+        advanceUntilIdle()
-+        assertTrue(carol.participants.isEmpty())
-+
-+        carol.testOnlyReceive("alice", CollaborativeWireFormat.hello("alice", "Alice"))
-+        advanceUntilIdle()
-+        assertTrue(carol.participants.any { it.id == "alice" })
-+    }
-+
-+    @Test
-+    fun `a non-finite pose from a peer never reaches the participant`() = runTest {
-+        val hub = LoopbackCollaborativeTransport.LoopbackHub()
-+        val carol = session(hub.join("carol"), "Carol")
-+        carol.start()
-+        carol.testOnlyReceive(
-+            "alice",
-+            CollaborativeWireFormat.pose("alice", 100L, at(1f), identity),
-+        )
-+        advanceUntilIdle()
-+
-+        carol.testOnlyReceive(
-+            "alice",
-+            "{\"type\":\"pose\",\"peer\":\"alice\",\"t\":200," +
-+                "\"translation\":[NaN,Infinity,0.0],\"quaternion\":[0.0,0.0,0.0,1.0]}\n",
-+        )
-+        advanceUntilIdle()
-+        val alice = carol.participants.first { it.id == "alice" }
-+        assertEquals(1f, alice.translation!![0], 1e-6f)
-+        assertEquals(100L, alice.lastSeenEpochMs)
-+    }
-+
-+    @Test
-+    fun `a message that throws while merging does not stop the reader loop`() = runTest {
-+        val hub = LoopbackCollaborativeTransport.LoopbackHub()
-+        var failNextMerge = false
-+        val carol = session(hub.join("carol"), "Carol", now = {
-+            if (failNextMerge) {
-+                failNextMerge = false
-+                throw IllegalStateException("merge failed")
-+            }
-+            wallClockMs
-+        })
-+        carol.start()
-+        advanceUntilIdle()
-+
-+        failNextMerge = true
-+        carol.testOnlyReceive("mallory", CollaborativeWireFormat.hello("mallory", "Mallory"))
-+        advanceUntilIdle()
-+        assertFalse(failNextMerge)
-+        assertTrue(carol.isStarted)
-+
-+        carol.testOnlyReceive("alice", CollaborativeWireFormat.hello("alice", "Alice"))
-+        advanceUntilIdle()
-+        assertTrue(carol.participants.any { it.id == "alice" })
-+    }
-+
-     @Test
-     fun `enqueue before start does not crash and onFrame is a no-op without anchor`() = runTest {
-         val hub = LoopbackCollaborativeTransport.LoopbackHub()
+ Unchanged: `io.github.sceneview:sceneview`, `arsceneview`, `sceneview-core` and `sceneview-compose` on Maven
+ Central, `sceneview-web` on npm, and the `sceneview-mcp` server.
 ```
 
-**File**: `arsceneview/src/test/java/io/github/sceneview/ar/collaborative/CollaborativeWireFormatTest.kt` (modified, +77/-0)
+**File**: `changelog.d/5751-ios-demo-security-build.md` (added, +2/-0)
 ```diff
-@@ -388,4 +388,81 @@ class CollaborativeWireFormatTest {
-             assertTrue(e.message!!.contains("translation"))
-         }
-     }
-+
-+    // ── Untrusted input: a line must be dropped, never throw ──────────────
-+
-+    @Test
-+    fun `parse returns null for a non-hex unicode escape`() {
-+        assertNull(
-+            CollaborativeWireFormat.parse(
-+                "{\"type\":\"hello\",\"peer\":\"x\",\"name\":\"\\uZZZZ\"}",
-+            ),
-+        )
-+        // A sign is not a hex digit either.
-+        assertNull(
-+            CollaborativeWireFormat.parse(
-+                "{\"type\":\"hello\",\"peer\":\"x\",\"name\":\"\\u-123\"}",
-+            ),
-+        )
-+        // An optional field that is present but unreadable is not "absent".
-+        assertNull(
-+            CollaborativeWireFormat.parse(
-+                "{\"type\":\"anchor\",\"peer\":\"x\",\"id\":\"ca\",\"name\":\"\\uZZZZ\"}",
-+            ),
-+        )
-+        // In the peer id too, which is read before the message type is known.
-+        assertNull(CollaborativeWireFormat.parse("{\"type\":\"bye\",\"peer\":\"\\u12G4\"}"))
-+    }
-+
-+    @Test
-+    fun `parse returns null for a unicode escape cut short by the end of the line`() {
-+        val prefix = "{\"type\":\"hello\",\"peer\":\"x\",\"name\":\""
-+        for (tail in listOf("\\u", "\\u0", "\\u00", "\\u004", "\\u0041")) {
-+            assertNull("tail $tail", CollaborativeWireFormat.parse(prefix + tail))
-+        }
-+    }
-+
-+    @Test
-+    fun `parse still decodes a well-formed unicode escape`() {
-+        val msg = CollaborativeWireFormat.parse(
-+            "{\"type\":\"hello\",\"peer\":\"x\",\"name\":\"\\u0041\\u00e9\\u00E9\"}",
-+        ) as CollaborativeMessage.Hello
-+        assertEquals("A\u00e9\u00e9", msg.displayName)
-+    }
-+
-+    @Test
-+    fun `parse returns null for a non-finite pose component`() {
-+        for (bad in listOf("NaN", "Infinity", "-Infinity", "+Infinity", "1e40", "-1e40")) {
-+            assertNull(
-+                "translation $bad",
-+                CollaborativeWireFormat.parse(
-+                    "{\"type\":\"pose\",\"peer\":\"p\",\"t\":1," +
-+                        "\"translation\":[0.0,$bad,0.0],\"quaternion\":[0.0,0.0,0.0,1.0]}",
-+                ),
-+            )
-+            assertNull(
-+                "quaternion $bad",
-+                CollaborativeWireFormat.parse(
-+                    "{\"type\":\"pose\",\"peer\":\"p\",\"t\":1," +
-+                        "\"translation\":[0.0,0.0,0.0],\"quaternion\":[0.0,0.0,0.0,$bad]}",
-+                ),
-+            )
-+        }
-+    }
-+
-+    @Test
-+    fun `parse returns null for a non-finite node component`() {
-+        fun node(translation: String, quaternion: String, scale: String) =
-+            CollaborativeWireFormat.parse(
-+                "{\"type\":\"node\",\"peer\":\"p\",\"node\":\"n\",\"model\":\"m\"," +
-+                    "\"translation\":[$translation],\"quaternion\":[$quaternion]," +
-+                    "\"scale\":[$scale],\"clock\":1}",
-+            )
-+        assertNotNull(node("0.0,0.0,0.0", "0.0,0.0,0.0,1.0", "1.0,1.0,1.0"))
-+        for (bad in listOf("NaN", "Infinity", "-Infinity", "1e40")) {
-+            assertNull("translation $bad", node("$bad,0.0,0.0", "0.0,0.0,0.0,1.0", "1.0,1.0,1.0"))
-+            assertNull("quaternion $bad", node("0.0,0.0,0.0", "0.0,$bad,0.0,1.0", "1.0,1.0,1.0"))
-+            assertNull("scale $bad", node("0.0,0.0,0.0", "0.0,0.0,0.0,1.0", "1.0,1.0,$bad"))
-+        }
-+    }
- }
+@@ -0,0 +1,2 @@
++<!-- category: Security -->
++- **iOS demo 4.69.9, a security-only build.** 4.69.8 shipped before #5515 and still carried the Sketchfab token; 4.69.9 is built from main, where Sketchfab goes through the server proxy, so the token can be revoked. DEPRECATION.md records 4.69.9 as the last App Store build. The SDK is unchanged.
 ```
 
-**File**: `changelog.d/5508-collaborative-wire-format-crash.md` (added, +3/-0)
+**File**: `docs/docs/end-of-life.md` (modified, +1/-1)
 ```diff
-@@ -0,0 +1,3 @@
-+<!-- category: Fixed -->
-+- **Collaborative AR: a malformed message no longer crashes the app ([#5508](https://github.com/sceneview/sceneview/pull/5508)).** A connected peer could end the app with one line carrying a bad `\uXXXX` escape. `CollaborativeWireFormat.parse` now returns `null` for it, and `CollaborativeSession` logs and drops any inbound message that fails to merge instead of losing the session.
-+- **Collaborative AR: non-finite transforms are refused.** A pose or node message whose translation, rotation or scale holds `NaN` or `Infinity` is dropped whole.
+@@ -9,7 +9,7 @@ SceneViewSwift (iOS, macOS and visionOS), `flutter_sceneview` and
+ They receive no new releases and are not recommended for new projects.
+ Published versions remain available; the source remains under the Apache 2.0 license.
+ 
+-The Apple demo app separately ended at 4.69.8. Existing installations keep working.
++The Apple demo app separately ended at 4.69.9. Existing installations keep working.
+ 
+ For an existing integration, keep the frozen package or fork its source. For new Apple
+ apps, use RealityKit and ARKit, or Quick Look for a single USDZ model. Flutter and React
+```
+
+**File**: `gpt/knowledge-overview.md` (modified, +1/-1)
+```diff
+@@ -1327,7 +1327,7 @@ sv.deviceTier();                                   // { tier, detected, mobile,
+ | Android | Filament | Jetpack Compose | `samples/android-demo` | Stable |
+ | Android TV | Filament | Compose TV | `samples/android-tv-demo` | Alpha |
+ | Android XR | Filament + SceneCore | Compose for XR | -- | Planned |
+-| iOS | RealityKit | SwiftUI | `samples/ios-demo` | End of life — [package 4.68.0, demo app 4.69.8](https://github.com/sceneview/sceneview/blob/main/DEPRECATION.md) |
++| iOS | RealityKit | SwiftUI | `samples/ios-demo` | End of life — [package 4.68.0, demo app 4.69.9](https://github.com/sceneview/sceneview/blob/main/DEPRECATION.md) |
+ | macOS | RealityKit | SwiftUI | via SceneViewSwift | End of life — [4.68.0 is the last release](https://github.com/sceneview/sceneview/blob/main/DEPRECATION.md) |
+ | visionOS | RealityKit | SwiftUI | via SceneViewSwift | End of life — [4.68.0 is the last release](https://github.com/sceneview/sceneview/blob/main/DEPRECATION.md) |
+ | Web | Filament.js + WebXR | Kotlin/JS | `samples/web-demo` | Alpha |
+```
+
+**File**: `llms.txt` (modified, +1/-1)
+```diff
+@@ -11283,7 +11283,7 @@ Backpressure is absorbed by `rateHz`. Wire format: JSON-lines consumed by
+ | Android | Filament | Jetpack Compose | `samples/android-demo` | Stable |
+ | Android TV | Filament | Compose TV | `samples/android-tv-demo` | Alpha |
+ | Android XR | Filament + SceneCore | Compose for XR | -- | Planned |
+-| iOS | RealityKit | SwiftUI | `samples/ios-demo` | End of life — [package 4.68.0, demo app 4.69.8](https://github.com/sceneview/sceneview/blob/main/DEPRECATION.md) |
++| iOS | RealityKit | SwiftUI | `samples/ios-demo` | End of life — [package 4.68.0, demo app 4.69.9](https://github.com/sceneview/sceneview/blob/main/DEPRECATION.md) |
+ | macOS | RealityKit | SwiftUI | via SceneViewSwift | End of life — [4.68.0 is the last release](https://github.com/sceneview/sceneview/blob/main/DEPRECATION.md) |
+ | visionOS | RealityKit | SwiftUI | via SceneViewSwift | End of life — [4.68.0 is the last release](https://github.com/sceneview/sceneview/blob/main/DEPRECATION.md) |
+ | Web | Filament.js | Kotlin/JS | `samples/web-demo` | Alpha |
+```
+
+**File**: `samples/README.md` (modified, +1/-1)
+```diff
+@@ -193,7 +193,7 @@ fun MultiModelScene() {
+ | `android-demo/` | Android (Jetpack Compose) | `./gradlew :samples:android-demo:bundleRelease` | ✓ |
+ | `android-tv-demo/` | Android TV | `./gradlew :samples:android-tv-demo:assembleDebug` | ✓ |
+ | `android-auto-demo/` | Android Auto (parked app) — prototype, not verified in a car | `./gradlew :samples:android-auto-demo:assembleDebug` | |
+-| `ios-demo/` | iOS (SwiftUI) — end of life: SceneViewSwift 4.68.0 is the last SDK release and 4.69.8 the last App Store build ([DEPRECATION.md](../DEPRECATION.md)) | `open samples/ios-demo/SceneViewDemo.xcodeproj` | |
++| `ios-demo/` | iOS (SwiftUI) — end of life: SceneViewSwift 4.68.0 is the last SDK release and 4.69.9 the last App Store build ([DEPRECATION.md](../DEPRECATION.md)) | `open samples/ios-demo/SceneViewDemo.xcodeproj` | |
+ | `web-demo/` | Web (static site + Filament.js) | `cd samples/web-demo && cp ../../website-static/js/sceneview.js site/js/sceneview.js && npx http-server site -p 8080` — see [`web-demo/README.md`](web-demo/README.md) | |
+ | `desktop-demo/` | Desktop (Compose) — `SceneViewer` via filament-kmp, JDK 21+ | `./gradlew :samples:desktop-demo:run` | |
+ | `flutter-demo/` | Flutter — end of life, 4.68.0 is the last release ([DEPRECATION.md](../DEPRECATION.md)) | `cd samples/flutter-demo && flutter build apk --debug` | |
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #5541** (2026-12-09): fix(web): bound 3MF inflation and stop rendering settled node scenes (@ThomasGorisse)
-- **PR #5540** (2026-12-09): ci(docs): rebuild sceneview-web.js from source on website deploy (@ThomasGorisse)
-- **PR #5539** (2026-12-09): fix(android-demo): no ARCore calls after session close in Geospatial, Measure and Point & Ask (@ThomasGorisse)
-- **PR #5538** (2026-12-09): website(web.html): load filament.js before sceneview-web.js in CDN snippets (@ThomasGorisse)
-- **PR #5537** (2026-12-09): fix(web): destroy whole subtrees and geometry meshes, settle load promises on error, build planes in XZ (@ThomasGorisse)
-- **PR #5536** (2026-12-09): fix(web): npm entry exports the declared API; CDN example loads Filament (@ThomasGorisse)
+- **PR #5814** (2026-12-15): demo: Back from a linked Cosmos no longer flashes white before Home (@ThomasGorisse)
+- **PR #5813** (2026-12-15): demo: Cosmos no longer flashes a close-up star when switching from Galaxy to Gravity (@ThomasGorisse)
+- **PR #5812** (2026-12-15): demo: Model Viewer Back returns to the watch on the first try after Animate (@ThomasGorisse)
+- **PR #5808** (2026-12-15): demo: Model Viewer reframes at once when the screen rotates (@ThomasGorisse)
+- **PR #5807** (2026-12-15): demo: Samples and About never show through the Home model; a tap outside search closes the keyboard (@ThomasGorisse)
+- **PR #5806** (2026-12-15): demo: Home dock and demo rail labels fit at large text sizes (@ThomasGorisse)
 
 ---
 
@@ -2348,29 +2209,53 @@ Co-authored-by: Claude Fable 5.2 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. splat): rememberSplatCloud returns null instead of crashing on an oversized or f
+## X. docs: SceneView 4.x first in llms.txt, llms-full.txt, README and quickstart
 
 **RULE**:
-When implementing operations in `changelog.d/5519-splat-spz-memory.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in sceneview/sceneview. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.claude/scripts/sync-versions.sh`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in sceneview/sceneview. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `5a88a586`: splat): rememberSplatCloud returns null instead of crashing on an oversized or forged SPZ. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f189fdb4`: docs: SceneView 4.x first in llms.txt, llms-full.txt, README and quickstart. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `changelog.d/5519-splat-spz-memory.md`.
+Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/scripts/sync-versions.sh`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```kotlin
 // Verified production-grade fix pattern:
-<!-- category: Fixed -->
-- **`rememberSplatCloud` no longer crashes the app on a large or forged `.spz` file ([#5519](https://github.com/sceneview/sceneview/pull/5519)).** Decoding a splat file that did not fit the Java heap threw `OutOfMemoryError`, which the loader did not catch: the process ended where the API promises `null`. A file of a few kilobytes could trigger it by declaring hundreds of millions of points. The file is now refused before it is decoded, against a memory budget taken from the app's heap limit, and an `OutOfMemoryError` during the load is logged and reported as `null`. `SplatParser.parse` and `SplatParser.fromSpz` gain an overload with a `maxDecodedBytes` budget (1 GiB by default) for the other platforms, and the Zstandard and gzip decoders now bound their output.
+# GitHub shows raw Markdown, so these two guides pin the release in both
+# Gradle and **SceneView X.Y.Z** labels. Keep the 2.x/3.x "before" examples.
+# migration.md uses the MkDocs token and has ONLY historical literal coordinates.
+ANDROID_GUIDES="docs/docs/quickstart.md docs/docs/upgrading-from-2-3.md"
+for docfile in $ANDROID_GUIDES; do
+    F="$REPO_ROOT/$docfile"
+    [ -f "$F" ] || continue
+    for V in $(grep -oE '(io\.github\.sceneview:(ar)?sceneview:|\*\*SceneView )[0-9]+\.[0-9]+\.[0-9]+(-[a-zA-Z0-9.]+)?' "$F" \
+        | grep -vE ':[23]\.' | sed -E 's/^.*[: ]//' | sort -u || true); do
+        add_check "$docfile (Android release)" "$V"
+    done
+done
+MAVEN_DOCS="docs/docs/index.md docs/docs/llms-full.txt docs/docs/cheatsheet.md docs/docs/platforms.md docs/docs/android-xr.md docs/prompts/cinematic-hero.md"
+for docfile in $MAVEN_DOCS; do
+        V=$(grep -oE 'sceneview(-web)?@v?[0-9]+\.[0-9]+\.[0-9]+(-[a-zA-Z0-9.]+)?' "$F" | sed -E 's/^.*@v?//' | head -1 || echo "NOT FOUND")
+        for docfile in $ANDROID_GUIDES; do
+            F="$REPO_ROOT/$docfile"
+            if [ -f "$F" ] && grep -Fq "**SceneView $OLD_V**" "$F"; then
+                _sed_inplace "s/\*\*SceneView $OLD_V_RE
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```kotlin
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+for docfile in docs/docs/index.md docs/docs/quickstart.md docs/docs/llms-full.txt docs/docs/cheatsheet.md docs/docs/platforms.md docs/docs/migration.md docs/docs/android-xr.md docs/prompts/cinematic-hero.md; do
+        V=$(grep -oE 'sceneview(-web)?@v?[0-9]+\.[0-9]+\.[0-9]+' "$F" | grep -oE '[0-9]+\.[0-9]+\.[0-9]+' | head -1 || echo "NOT FOUND")
+        for docfile in llms.txt README.md CLAUDE.md docs/docs/index.md docs/docs/quickstart.md docs/docs/llms-full.txt docs/docs/cheatsheet.md docs/docs/platforms.md docs/docs/migration.md docs/docs/android-xr.md docs/prompts/cinematic-hero.md; do
+        if grep -qE "Maven artifacts \(version [0-9]+\.[0-9]+\.[0-9]+\)" "$LLMS" && \
+            _sed_inplace "s/Maven artifacts (version $SEMVER)/Maven artifacts (version $SOURCE_VERSION)/" "$LLMS"
+           ! grep -q "Package: \`sceneview-web\` v$SOURCE_VERSION" "$LLMS"; then
+            _sed_inplace "s/Package: \(.\)sceneview-web\(.\) v$SEMVER/Package: \1sceneview-web\2 v$SOURCE_VERSION/" "$LLMS"
+       
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `5a88a586` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f189fdb4` are properly handled with clean fallback behavior.

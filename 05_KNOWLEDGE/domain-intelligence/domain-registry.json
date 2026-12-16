@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-16T04:42:19.604Z",
-  "total_records": 4165,
+  "last_updated": "2026-12-16T04:53:59.334Z",
+  "total_records": 4167,
   "domains": {
     "A": {
       "total": 45,
@@ -2367,7 +2367,7 @@
       ]
     },
     "H": {
-      "total": 1097,
+      "total": 1099,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -3465,7 +3465,9 @@
         "DOM-H-39C427B7",
         "DOM-H-AED44545",
         "domain_intelligence-technical-construction-intelligence-h3js-h3-core-invariants",
-        "domain_intelligence-technical-construction-intelligence-unjs-h3-learnings-core-invariants"
+        "domain_intelligence-technical-construction-intelligence-unjs-h3-learnings-core-invariants",
+        "domain_intelligence-technical-construction-intelligence-sceneview-sceneview-core-invariants",
+        "domain_intelligence-technical-construction-intelligence-sceneview-sceneview-learnings-core-invariant"
       ]
     },
     "I": {
@@ -29689,8 +29691,8 @@
       "title": "Technical Construction Intelligence: meta/docusaurus Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-facebook-docusaurus-technical-construction-intelligence-meta-docusaurus-core-inv.md",
       "repository": "meta/docusaurus",
-      "content_hash": "0c1a9bb3d3847938cf193978cb9870304d7fb09c11768137c43a7a5e1bbfb0ed",
-      "created_at": "2026-12-08T02:22:51.920Z"
+      "content_hash": "7ae8ba27799f16b3c41c0702474b419ad15e63ca46ad8304534d90e1ec038c93",
+      "created_at": "2026-12-16T04:53:43.844Z"
     },
     "domain_intelligence-technical-construction-intelligence-facebook-docusaurus-learnings-core-invariant": {
       "record_id": "domain_intelligence-technical-construction-intelligence-facebook-docusaurus-learnings-core-invariant",
@@ -29698,8 +29700,8 @@
       "title": "Technical Construction Intelligence: facebook-docusaurus-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-facebook-docusaurus-learnings-technical-construction-intelligence-facebook-docus.md",
       "repository": "facebook-docusaurus-learnings",
-      "content_hash": "ced25eb008d5fef43f9405e726cdbda7e9098311ddd31e645479f1249978fa52",
-      "created_at": "2026-12-08T02:23:10.337Z"
+      "content_hash": "f838f02092562a6f01660672ce8b202ba445c29fc02e1380f191ee6c46c1c52b",
+      "created_at": "2026-12-16T04:53:54.528Z"
     },
     "domain_intelligence-product-intelligence-kcl-lang-kcl-core-invariants": {
       "record_id": "domain_intelligence-product-intelligence-kcl-lang-kcl-core-invariants",
@@ -44382,8 +44384,8 @@
       "title": "Quality & Verification Intelligence: indexable-inc/blaze Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-indexable-inc-blaze-quality-verification-intelligence-indexable-inc-blaze-core-i.md",
       "repository": "indexable-inc/blaze",
-      "content_hash": "b14fd73103b97cf3fbed2550d5fe50b2d6f03f2f6f8cecc701168adafa29d25a",
-      "created_at": "2026-12-12T20:22:46.026Z"
+      "content_hash": "7090608f9536626680113ae82e9762772b008f674b83137ff4b597b5c6021867",
+      "created_at": "2026-12-16T04:53:40.635Z"
     },
     "domain_intelligence-quality-verification-intelligence-indexable-inc-blaze-learnings-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-indexable-inc-blaze-learnings-core-invariants",
@@ -44391,8 +44393,8 @@
       "title": "Quality & Verification Intelligence: indexable-inc-blaze-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-indexable-inc-blaze-learnings-quality-verification-intelligence-indexable-inc-bl.md",
       "repository": "indexable-inc-blaze-learnings",
-      "content_hash": "dc5389df81502ae7d30f9ce3238aea80e116d4f25957e5392a0e0b569b20d659",
-      "created_at": "2026-12-12T20:22:58.014Z"
+      "content_hash": "caeb42f3d18f38ca138b64116cb486c809d8575893a320442a3ada31525c84f6",
+      "created_at": "2026-12-16T04:53:49.699Z"
     },
     "domain_intelligence-quality-verification-intelligence-higress-group-higress-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-higress-group-higress-core-invariants",
@@ -74266,6 +74268,24 @@
       "repository": "unjs-h3-learnings",
       "content_hash": "56bc1c7b2690959d05b991d28cf5b8f55b8d582b45fa22c724a8f04022a6ecdc",
       "created_at": "2026-12-16T04:16:22.382Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-sceneview-sceneview-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-sceneview-sceneview-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: sceneview/sceneview Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-sceneview-sceneview-technical-construction-intelligence-sceneview-sceneview-core.md",
+      "repository": "sceneview/sceneview",
+      "content_hash": "aaeee159a5c62b3ba396f4fae04011a8a0c1f4670986b88d07ef24e5356e8264",
+      "created_at": "2026-12-16T04:53:45.338Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-sceneview-sceneview-learnings-core-invariant": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-sceneview-sceneview-learnings-core-invariant",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: sceneview-sceneview-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-sceneview-sceneview-learnings-technical-construction-intelligence-sceneview-scen.md",
+      "repository": "sceneview-sceneview-learnings",
+      "content_hash": "673326892c097f55664adfbbf336be87a24c330a65e629801011f33fe108a720",
+      "created_at": "2026-12-16T04:53:59.334Z"
     }
   }
 }

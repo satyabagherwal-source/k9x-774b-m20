@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-08T02:23:09.910Z",
+  "timestamp": "2026-12-16T04:53:54.046Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-facebook-docusaurus-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [facebook-docusaurus-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-08T02:23:09.910Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-16T04:53:54.046Z`  
 > **Learning ID**: `LEARN-EVO-facebook-docusaurus-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), G (Architecture Intelligence), J (Search & Distribution Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 56%
+- **Secondary Corroborating Domains**: I (Content & Information Intelligence), D (Research & Knowledge Intelligence), G (Architecture Intelligence), J (Search & Distribution Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 85%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from facebook-docusaurus-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/facebook-docusaurus-learnings.md`  
 > **Source**: github ([https://github.com/facebook/docusaurus](https://github.com/facebook/docusaurus))  
-> **Source Version**: `1223ca77`  
+> **Source Version**: `30c5a951`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-08T02:22:50.253Z  
+> **Timestamp**: 2026-12-16T04:53:41.402Z  
 > **Learning ID**: `learn-github-meta-docusaurus`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/facebook-docusaurus-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/facebook/docusaurus](https://github.com/facebook/docusaurus))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-08T02:22:50.121Z  
+> **Harvest Timestamp**: 2026-12-16T04:53:41.397Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Easy to maintain open source documentation websites.
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 66868 stars
+- **Stars / Engagement**: 66917 stars
 
 ---
 
@@ -186,17 +186,50 @@ export function siteNameToPackageName(siteName: string): string {
   return siteName;
 }
 
+type PackageJson = {[key: string]: unknown};
+type Dependencies = {[name: string]: string};
+
 export async function updatePkg(
   pkgPath: string,
-  obj: {[key: string]: unknown},
+  update: (pkg: PackageJson) => PackageJson,
 ): Promise<void> {
-  const pkg = JSON.parse(await fs.readFile(pkgPath, 'utf8')) as {
-    [key: string]: unknown;
-  };
-  const newPkg = Object.assign(pkg, obj);
+  const pkg = JSON.parse(await fs.readFile(pkgPath, 'utf8')) as PackageJson;
+  const newPkg = update(pkg);
 
   await fs.mkdir(path.dirname(pkgPath), {recursive: true});
   await fs.writeFile(pkgPath, `${JSON.stringify(newPkg, null, 2)}\n`);
+}
+
+const DependencyFields = [
+  'dependencies',
+  'devDependencies',
+  'peerDependencies',
+  'optionalDependencies',
+];
+
+export function pinWorkspaceDependencies(
+  pkg: PackageJson,
+  version: string,
+): PackageJson {
+  const pinnedFields = DependencyFields.filter((field) => field in pkg).map(
+    (field) => [
+      field,
+      pinWorkspaceSpecifiers(pkg[field] as Dependencies, version),
+    ],
+  );
+  return {...pkg, ...Object.fromEntries(pinnedFields)};
+}
+
+function pinWorkspaceSpecifiers(
+  dependencies: Dependencies,
+  version: string,
+): Dependencies {
+  return Object.fromEntries(
+    Object.entries(dependencies).map(([name, specifier]) => [
+      name,
+      specifier === 'workspace:*' ? version : specifier,
+    ]),
+  );
 }
 
 export function printPackageManagerHelp({
@@ -1056,686 +1089,714 @@ export function formatNodePositionExtraMessage(node: Node): string {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `1223ca77` (2026-12-04)
-**Commit Message**: fix(blog): make the media and iframe urls of feed items absolute (#13242)
+### Incident Patch 1: `defa1782` (2026-12-10)
+**Commit Message**: fix(mdx-loader): report invalid Markdown link and image URLs instead of crashing (#13251)
 
-* fix(blog): make the media and iframe urls of feed items absolute
+* fix(mdx-loader): don't crash on invalid URLs in Markdown links and images
+
+GFM autolink literals can produce URLs that `URL.parse()` rejects, for example
+when CJK text or a full-width colon follows a domain. `parseLocalURLPath()`
+threw on them and crashed the build. Such URLs always have a protocol or host,
+so they're now treated as non-local and rendered as regular links.
+
+Fixes #8641
 
 Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-* fix(blog): don't crash on feed item elements named like object properties
+* test(mdx-loader): cover invalid URLs in resolveMarkdownLinks
+
+Docs and blog run this plugin on every link, so it's another place that
+crashed on invalid URLs.
 
 Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+* fix(mdx-loader): report invalid Markdown link and image URLs through hooks
+
+Instead of silently rendering invalid URLs, report them like empty URLs:
+through `onBrokenMarkdownLinks` (warns by default) and
+`onBrokenMarkdownImages` (throws by default), with the file and position.
+
+GFM autolink literals are plain text turned into links, so invalid ones
+render as-is like on GitHub, without being reported.
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_E
+
+**File**: `packages/docusaurus-mdx-loader/src/remark/resolveMarkdownLinks/__tests__/index.test.ts` (modified, +10/-0)
+```diff
+@@ -135,6 +135,16 @@ describe('resolveMarkdownLinks remark plugin', () => {
+     `);
+   });
+ 
++  it('skips invalid URL', async () => {
++    /* language=markdown */
++    const content = `[link](http://www.example.com：/README.md)`;
++    const result = await process(content);
++    expect(result).toMatchInlineSnapshot(`
++      "[link](http://www.example.com：/README.md)
++      "
++    `);
++  });
++
+   it('keeps regular Markdown unmodified', async () => {
+     /* language=markdown */
+     const content = `# Title
+```
+
+**File**: `packages/docusaurus-mdx-loader/src/remark/transformImage/__tests__/index.test.ts` (modified, +26/-0)
+```diff
+@@ -91,6 +91,7 @@ describe('transformImage plugin', () => {
+       doesNotExistRelative: `![img](./doesNotExist.png)`,
+       doesNotExistSiteAlias: `![img](@site/doesNotExist.png)`,
+       urlEmpty: `![img]()`,
++      urlInvalid: `![img](http://www.example.com：/img.png)`,
+     };
+ 
+     describe('throws', () => {
+@@ -125,6 +126,14 @@ describe('transformImage plugin', () => {
+           To ignore this error, use the \`siteConfig.markdown.hooks.onBrokenMarkdownImages\` option, or apply the \`pathname://\` protocol to the broken image URLs.]
+         `);
+       });
++
++      it('if image url invalid', async () => {
++        await expect(processContent(fixtures.urlInvalid)).rejects
++          .toThrowErrorMatchingInlineSnapshot(`
++          [Error: Markdown image with invalid URL \`http://www.example.com：/img.png\` found in source file "packages/docusaurus-mdx-loader/src/remark/transformImage/__tests__/__fixtures__/docs/myFile.mdx" (1:1).
++          To ignore this error, use the \`siteConfig.markdown.hooks.onBrokenMarkdownImages\` option, or apply the \`pathname://\` protocol to the broken image URLs.]
++        `);
++      });
+     });
+ 
+     describe('warns', () => {
+@@ -199,6 +208,23 @@ describe('transformImage plugin', () => {
+           ]
+         `);
+       });
++
++      it('if image url invalid', async () => {
++        using warn = vi.spyOn(console, 'warn');
++        const result = await processWarn(fixtures.urlInvalid);
++        expect(result).toMatchInlineSnapshot(`
++          "![img](http://www.example.com：/img.png)
++          "
++        `);
++        expect(warn).toHaveBeenCalledTimes(1);
++        expect(warn.mock.calls).toMatchInlineSnapshot(`
++          [
++            [
++              "[WARNING] Markdown image with invalid URL \`http://www.example.com：/img.png\` found in source file "packages/docusaurus-mdx-loader/src/remark/transformImage/__tests__/__fixtures__/docs/myFile.mdx" (1:1).",
++            ],
++          ]
++        `);
++      });
+     });
+ 
+     describe('function form', () => {
+```
+
+**File**: `packages/docusaurus-mdx-loader/src/remark/transformImage/index.ts` (modified, +9/-2)
+```diff
+@@ -14,6 +14,7 @@ import {
+   findAsyncSequential,
+   createAssetRequest,
+   parseURLOrPath,
++  canParseURLOrPath,
+   parseLocalURLPath,
+ } from '@docusaurus/utils';
+ import {imageSizeFromFile} from 'image-size/fromFile';
+@@ -56,7 +57,13 @@ function asFunction(
+         : '';
+     return ({sourceFilePath, url: imageUrl, node}) => {
+       const relativePath = toMessageRelativeFilePath(sourceFilePath);
+-      if (imageUrl) {
++      if (!canParseURLOrPath(imageUrl)) {
++        logger.report(
++          onBrokenMarkdownImages,
++        )`Markdown image with invalid URL code=${imageUrl} found in source file path=${relativePath}${formatNodePositionExtraMessage(
++          node,
++        )}.${extraHelp}`;
++      } else if (imageUrl) {
+         logger.report(
+           onBrokenMarkdownImages,
+         )`Markdown image with URL code=${imageUrl} in source file path=${relativePath}${formatNodePositionExtraMessage(
+@@ -195,7 +202,7 @@ async function getLocalImageAbsolutePath(
+ async function processImageNode(target: Target, context: Context) {
+   const [node] = target;
+ 
+-  if (!node.url) {
++  if (!node.url || !canParseURLOrPath(node.url)) {
+     node.url =
+       context.onBrokenMarkdownImages({
+         url: node.url,
+```
+
+**File**: `packages/docusaurus-mdx-loader/src/remark/transformLinks/__tests__/index.test.ts` (modified, +61/-0)
+```diff
+@@ -9,9 +9,11 @@ import {describe, expect, it, vi} from 'vitest';
+ import * as path from 'node:path';
+ import {remark} from 'remark';
+ import mdx from 'remark-mdx';
++import gfm from 'remark-gfm';
+ import {read} from 'to-vfile';
+ import plugin, {type PluginOptions} from '..';
+ import transformImage from '../../transformImage';
++import type {OnBrokenMarkdownLinksFunction} from '@docusaurus/types';
+ 
+ const siteDir = path.join(__dirname, `__fixtures__`);
+ 
+@@ -107,9 +109,42 @@ describe('transformLinks plugin', () => {
+     );
+   });
+ 
++  describe('with invalid URLs and GFM', () => {
++    async function getReportedURLs(content: string, format: 'md' | 'mdx') {
++      const onBrokenMarkdownLinks = vi.fn<OnBrokenMarkdownLinksFunction>();
++      await remark()
++        .use(format === 'mdx' ? [mdx] : [])
++        .use(gfm)
++        .use(plugin, {siteDir, staticDirs, onBrokenMarkdownLinks})
++        .process({value: content, path: `${siteDir}/docs/myFile.${format}`});
++      return onBrokenMarkdownLinks.mock.calls.map(([params]) => params.url);
++    }
++
++    it.each(['md', 'mdx'] as const)(
++      'reports Markdown links and GFM autolink literals in %s',
++      async (format) => {
++        const content = `www.example.com下开启控制台，然后写入Cookie：
++
++See http://www.example.com：literal and [link](http://www.example.com：link)`;
++        await expect(getReportedURLs(content, format)).resolves.toEqual([
++          'http://www.example.com下开启控制台，然后写入Cookie：',
++          'http://www.example.com：literal',
++          'http://www.example.com：link',
++        ]);
++      },
++    );
++
++    it('reports CommonMark autolinks in md', async () => {
++      await expect(
++        getReportedURLs(`<http://www.example.com：autolink>`, 'md'),
++      ).resolves.toEqual(['http://www.example.com：autolink']);
++    });
++  });
++
+   describe('onBrokenMarkdownLinks', () => {
+     const fixtures = {
+       urlEmpty: `[empty]()`,
++      urlInvalid: `[link](http://www.example.com：)`,
+       fileDoesNotExistSiteAlias: `[file](@site/file.zip)`,
+       directoryWithDotSiteAlias: `[dir](@site/dotted-directory.whatever)`,
+     };
+@@ -123,6 +158,15 @@ describe('transformLinks plugin', () => {
+         `);
+       });
+ 
++      it('if url is invalid', async () => {
++        await expect(processContent(fixtures.urlInvalid)).rejects
++          .toThrowErrorMatchingInlineSnapshot(`
++          [Error: Markdown link with invalid URL \`http://www.example.com：\` found in source file "packages/docusaurus-mdx-loader/src/remark/transformLinks/__tests__/__fixtures__/docs/myFile.mdx" (1:1).
++          If it comes from plain text, note that GFM autolinks extend until the next whitespace: add a space after the URL or use an explicit \`[label](url)\` link.
++          To ignore this error, use the \`siteConfig.markdown.hooks.onBrokenMarkdownLinks\` option, or apply the \`pathname://\` protocol to the broken link URLs.]
++        `);
++      });
++
+       it('if file with site alias does not exist', async () => {
+         await expect(processContent(fixtures.fileDoesNotExistSiteAlias)).rejects
+           .toThrowErrorMatchingInlineSnapshot(`
+@@ -161,6 +205,23 @@ describe('transformLinks plugin', () => {
+         `);
+       });
+ 
++      it('if url is invalid', async () => {
++        using warn = vi.spyOn(console, 'warn');
++        const result = await processWarn(fixtures.urlInvalid);
++        expect(result).toMatchInlineSnapshot(
++          `"[link](http://www.example.com：)"`,
++        );
++        expect(warn).toHaveBeenCalledTimes(1);
++        expect(warn.mock.calls).toMatchInlineSnapshot(`
++          [
++            [
++              "[WARNING] Markdown link with invalid URL \`http://www.example.com：\` found in source file "packages/docusaurus-mdx-loader/src/remark/transformLinks/__tests__/__fixtures__/docs/myFile.mdx" (1:1).
++          If it comes from plain text, note that GFM autolinks extend until the next whitespace: add a space after the URL or use an explicit \`[label](url)\` link.",
++            ],
++          ]
++        `);
++      });
++
+       it('if file with site alias does not exist', async () => {
+         using warn = vi.spyOn(console, 'warn');
+         const result = await processWarn(fixtures.fileDoesNotExistSiteAlias);
+```
+
+**File**: `packages/docusaurus-mdx-loader/src/remark/transformLinks/index.ts` (modified, +10/-2)
+```diff
+@@ -14,6 +14,7 @@ import {
+   findAsyncSequential,
+   createAssetRequest,
+   parseURLOrPath,
++  canParseURLOrPath,
+   parseLocalURLPath,
+ } from '@docusaurus/utils';
+ import logger from '@docusaurus/logger';
+@@ -58,7 +59,14 @@ function asFunction(
+ 
+     return ({sourceFilePath, url: linkUrl, node}) => {
+       const relativePath = toMessageRelativeFilePath(sourceFilePath);
+-      if (linkUrl) {
++      if (!canParseURLOrPath(linkUrl)) {
++        logger.report(
++          onBrokenMarkdownLinks,
++        )`Markdown link with invalid URL code=${linkUrl} found in source file path=${relativePath}${formatNodePositionExtraMessage(
++          node,
++        )}.
++If it comes from plain text, note that GFM autolinks extend until the next whitespace: add a space after the URL or use an explicit code=${'[label](url)'} link.${extraHelp}`;
++      } else if (linkUrl) {
+         logger.report(
+           onBrokenMarkdownLinks,
+         )`Markdown link with URL code=${linkUrl} in source file path=${relativePath}${formatNodePositionExtraMessage(
+@@ -207,7 +215,7 @@ async function getLocalFileAbsolutePath(
+ 
+ async function processLinkNode(target: Target, context: Context) {
+   const [node] = target;
+-  if (!node.url) {
++  if (!node.url || !canParseURLOrPath(node.url)) {
+     node.url =
+       context.onBrokenMarkdownLinks({
+         url: node.url,
+```
+
+**File**: `packages/docusaurus-utils/src/__tests__/urlUtils.test.ts` (modified, +7/-0)
+```diff
+@@ -298,6 +298,13 @@ describe('parseLocalURLPath', () => {
+     expect(parseLocalURLPath('https://u:p@example:80/xyz?qs#hash')).toBeNull();
+   });
+ 
++  it('returns null for invalid URLs', () => {
++    expect(parseLocalURLPath('http://www.example.com：')).toBeNull();
++    expect(
++      parseLocalURLPath('http://www.example.com下开启控制台，然后写入Cookie：'),
++    ).toBeNull();
++  });
++
+   it('parses pathname', () => {
+     expect(parseLocalURLPath('/pathname')).toEqual({
+       pathname: '/pathname',
+```
+
+**File**: `packages/docusaurus-utils/src/index.ts` (modified, +1/-0)
+```diff
+@@ -41,6 +41,7 @@ export {
+   parseURLPath,
+   parseLocalURLPath,
+   parseURLOrPath,
++  canParseURLOrPath,
+   toURLPath,
+   serializeURLPath,
+   hasSSHProtocol,
+```
+
+**File**: `packages/docusaurus-utils/src/urlUtils.ts` (modified, +8/-1)
+```diff
+@@ -172,6 +172,10 @@ export function parseURLOrPath(str: string, base?: string | URL): URL {
+   throw new Error(`Can't parse URL ${str}${base ? ` with base ${base}` : ''}`);
+ }
+ 
++export function canParseURLOrPath(str: string): boolean {
++  return URL.canParse(str, 'https://example.com');
++}
++
+ export type URLPath = {pathname: string; search?: string; hash?: string};
+ 
+ export function toURLPath(url: URL): URLPath {
+@@ -229,10 +233,13 @@ export function parseLocalURLPath(urlPath: string): URLPath | null {
+   // Workaround because URL("") requires a protocol
+   const unspecifiedProtocol = 'unspecified:';
+ 
+-  const url = parseURLOrPath(urlPath, `${unspecifiedProtocol}//`);
++  // Only URLs with a protocol or host can fail to parse, so they're not local
++  // See https://github.com/meta/docusaurus/issues/8641
++  const url = URL.parse(urlPath, `${unspecifiedProtocol}//`);
+   // Ignore links with specified protocol / host
+   // (usually fully qualified links starting with https://)
+   if (
++    !url ||
+     url.protocol !== unspecifiedProtocol ||
+     url.host !== '' ||
+     url.username !== '' ||
+```
+
+---
+
+### Incident Patch 2: `a81a1815` (2026-12-10)
+**Commit Message**: fix(core): don't crash the CLI when the update notifier can't find Yarn (#13263)
+
+Co-authored-by: Claude Fable 5.2 <[REDACTED_EMAIL]>
+
+**File**: `packages/docusaurus/src/commands/utils/updateNotifier.ts` (modified, +12/-2)
+```diff
+@@ -120,9 +120,9 @@ async function getYarnVersion(): Promise<number | undefined> {
+     return undefined;
+   }
+ 
+-  const yarnVersionResult = await x('yarn', ['--version']);
++  const yarnVersionOutput = await getYarnVersionOutput();
+   const majorVersion = parseInt(
+-    yarnVersionResult.stdout?.trim().split('.')[0] ?? '',
++    yarnVersionOutput?.trim().split('.')[0] ?? '',
+     10,
+   );
+   if (!Number.isNaN(majorVersion)) {
+@@ -131,3 +131,13 @@ async function getYarnVersion(): Promise<number | undefined> {
+ 
+   return undefined;
+ }
++
++async function getYarnVersionOutput(): Promise<string | undefined> {
++  try {
++    const yarnVersionResult = await x('yarn', ['--version']);
++    return yarnVersionResult.stdout;
++  } catch {
++    // Yarn can be missing, even with a yarn.lock file
++    return undefined;
++  }
++}
+```
+
+---
+
+### Incident Patch 3: `d77c0e76` (2026-12-14)
+**Commit Message**: chore(deps): bump @types/react from 19.3.0 to 19.3.3, fix the react-types group lint (#13289)
+
+* chore(deps): bump @types/react
+
+Bumps the react-types group with 1 update: [@types/react](https://github.com/DefinitelyTyped/DefinitelyTyped/tree/HEAD/types/react).
+
+
+Updates `@types/react` from 19.3.0 to 19.3.3
+- [Release notes](https://github.com/DefinitelyTyped/DefinitelyTyped/releases)
+- [Commits](https://github.com/DefinitelyTyped/DefinitelyTyped/commits/HEAD/types/react)
+
+---
+updated-dependencies:
+- dependency-name: "@types/react"
+  dependency-version: 19.3.3
+  dependency-type: direct:production
+  update-type: version-update:semver-patch
+  dependency-group: react-types
+...
+
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+
+* refactor: apply lint autofix
+
+* chore(lint): only compare the major versions of the react-types group
+
+DefinitelyTyped publishes @types/react and @types/react-dom separately:
+their patch versions differ, so the exact version check can't pass.
+
+Co-Authored-By: Claude Fable 5.2 <[REDACTED_EMAIL]>
 
 ---------
 
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+Co-authored-by: Claud
 
-**File**: `packages/docusaurus-plugin-content-blog/src/__tests__/feed.test.ts` (modified, +29/-6)
+**File**: `.agents/skills/dependencies/SKILL.md` (modified, +2/-2)
 ```diff
-@@ -613,15 +613,38 @@ describe('getFeedItemContent', () => {
-     );
-   });
+@@ -52,12 +52,12 @@ Two checks enforce it:
+ Some packages must always be upgraded together. They are declared as `groups` in `.github/dependabot.yml`:
  
--  // TODO make the urls of other elements absolute too
--  it('keeps the urls of other elements as they are', () => {
--    const postHtml =
--      '<video src="/video.mp4" poster="/poster.png"></video><picture><source srcset="/img/a.webp"><img src="/img/a.png"></picture>';
--    expect(getPostContent(postHtml)).toBe(
--      '<video src="/video.mp4" poster="/poster.png"></video><picture><source srcset="/img/a.webp"><img src="https://example.com/img/a.png"></picture>',
-+  it('makes the media urls absolute', () => {
-+    expect(
-+      getPostContent(
-+        [
-+          '<video src="/video.mp4" poster="/poster.png"><track src="captions.vtt"></video>',
-+          '<video><source src="/video.webm" type="video/webm"></video>',
-+          '<audio src="/audio.mp3"></audio>',
-+          '<picture><source srcset="/img/a.webp 1x, b.webp 2x"><img src="/img/a.png"></picture>',
-+        ].join(''),
-+      ),
-+    ).toBe(
-+      [
-+        '<video src="https://example.com/video.mp4" poster="https://example.com/poster.png"><track src="https://example.com/blog/post/captions.vtt"></video>',
-+        '<video><source src="https://example.com/video.webm" type="video/webm"></video>',
-+        '<audio src="https://example.com/audio.mp3"></audio>',
-+        '<picture><source srcset="https://example.com/img/a.webp 1x, https://example.com/blog/post/b.webp 2x"><img src="https://example.com/img/a.png"></picture>',
-+      ].join(''),
-+    );
-+  });
-+
-+  it('makes the iframe urls absolute', () => {
-+    expect(getPostContent('<iframe src="/docs/?theme=dark"></iframe>')).toBe(
-+      '<iframe src="https://example.com/docs/?theme=dark"></iframe>',
-     );
-   });
+ - Dependabot upgrades them atomically in a single PR, instead of opening broken intermediate PRs.
+-- `pnpm lint:catalogs` fails if their catalog versions differ (only their major versions for the `babel` group, see `admin/scripts/lintCatalogs.js`).
++- `pnpm lint:catalogs` fails if their catalog versions differ (only their major versions for the `babel` and `react-types` groups, see `admin/scripts/lintCatalogs.js`).
  
-+  it('keeps the elements named like object properties as they are', () => {
-+    const postHtml =
-+      '<constructor src="/a"></constructor><tostring></tostring>';
-+    expect(getPostContent(postHtml)).toBe(postHtml);
-+  });
-+
-   it('makes the urls absolute when the post container is not a div', () => {
-     const html = `<html><body><article id="${blogPostContainerID}"><a href="/docs">Docs</a></article></body></html>`;
-     expect(getFeedItemContent({html, baseUrl})).toBe(
+ Packages belong to a group when, for example:
+ 
+ - One package pins an exact version of the other (`@svgr/webpack` pins `@svgr/core` and `@svgr/plugin-*`).
+-- One package has a peer dependency on the exact same version of the other (`@types/react-dom` and `@types/react`).
++- One package has a peer dependency on a matching version of the other (`@types/react-dom` needs the same `@types/react` minor version).
+ - The packages check at runtime that their versions match (`react` and `react-dom`).
+ - Mixing versions duplicates a singleton package (`react-router` and `react-router-dom`).
+ - The packages are released in lockstep and mixing versions breaks typechecking (`typescript-eslint`).
 ```
 
-**File**: `packages/docusaurus-plugin-content-blog/src/feed.ts` (modified, +16/-7)
+**File**: `.github/dependabot.yml` (modified, +2/-1)
 ```diff
-@@ -189,23 +189,32 @@ export function getFeedItemContent({
-     return null;
-   }
- 
--  // Make links and image urls absolute
-+  // Make the urls of links, images, media and iframes absolute
-   // See https://github.com/meta/docusaurus/issues/9136
-   visitElements(container, (element) => makeUrlsAbsolute(element, baseUrl));
- 
-   return serializeInnerHtml(container);
- }
- 
-+const urlAttributesByTagName = new Map<string, string[]>([
-+  ['a', ['href']],
-+  ['img', ['src', 'srcset']],
-+  ['source', ['src', 'srcset']],
-+  ['video', ['src', 'poster']],
-+  ['audio', ['src']],
-+  ['track', ['src']],
-+  ['iframe', ['src']],
-+]);
-+
- function makeUrlsAbsolute(element: HtmlElement, baseUrl: string): void {
-   // Invalid urls are kept as they are, instead of failing the build
-   const toAbsoluteUrl = (url: string) => URL.parse(url, baseUrl)?.href ?? url;
- 
--  if (element.tagName === 'a') {
--    updateAttribute(element, 'href', toAbsoluteUrl);
--  } else if (element.tagName === 'img') {
--    updateAttribute(element, 'src', toAbsoluteUrl);
--    updateAttribute(element, 'srcset', (srcset) =>
--      updateSrcsetUrls(srcset, toAbsoluteUrl),
-+  for (const name of urlAttributesByTagName.get(element.tagName) ?? []) {
-+    updateAttribute(element, name, (value) =>
-+      name === 'srcset'
-+        ? updateSrcsetUrls(value, toAbsoluteUrl)
-+        : toAbsoluteUrl(value),
-     );
-   }
- }
+@@ -56,7 +56,8 @@ updates:
+         patterns:
+           - 'react'
+           - 'react-dom'
+-      # @types/react-dom has a peer dependency on the same @types/react version
++      # @types/react-dom has a peer dependency on the same @types/react minor
++      # Their patch versions differ: DefinitelyTyped publishes them separately
+       react-types:
+         patterns:
+           - '@types/react'
 ```
 
----
-
-### Incident Patch 2: `de5e183a` (2026-12-04)
-**Commit Message**: refactor(core): replace update-notifier and boxen with a built-in update check (#13204)
-
-* refactor(core): replace update-notifier and boxen with a built-in update check
-
-update-notifier pulls in a large dependency tree (boxen, configstore,
-latest-version, package-json, ky, rc...) for a "new version available"
-message. Replace it with a small implementation:
-
-- Spawns a detached process that fetches the npm registry dist-tags and
-  caches the latest version for a day. An in-process fetch() can't be
-  used: when a firewall drops packets, the pending connection keeps the
-  CLI alive until the 10s connect timeout, even once aborted.
-- Prints the cached result with @docusaurus/logger instead of a boxen box.
-- Keeps the skip rules: NO_UPDATE_NOTIFIER, NODE_ENV=test, CI (same rules
-  as is-in-ci), canary versions, and now also non-TTY output.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-* fix(core): handle an empty XDG_CONFIG_HOME and invalid registry answers in the update check
-
-- Fall back to ~/.config when XDG_CONFIG_HOME is empty, like the XDG spec.
-- Keep the previous cache when the registry doesn't return a valid version.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-
-**File**: `admin/template-dependency-trees/dependencies.txt` (modified, +1/-75)
+**File**: `admin/scripts/lintCatalogs.js` (modified, +2/-1)
 ```diff
-@@ -1521,24 +1521,6 @@ docusaurus-2-classic-typescript-template@4.0.0 packages/create-docusaurus/templa
- │ │ ├── react-dom@19.3.0 peer [deduped]
- │ │ ├── react-fast-compare@3.2.2
- │ │ └── shallowequal@1.1.0
--│ ├─┬ boxen@9.0.0
--│ │ ├── chalk@6.0.1
--│ │ ├── cli-boxes@4.0.1
--│ │ ├─┬ slice-ansi@9.0.1
--│ │ │ ├── ansi-styles@6.2.3
--│ │ │ └─┬ is-fullwidth-code-point@5.1.0
--│ │ │   └── get-east-asian-width@1.6.0
--│ │ ├─┬ string-width@8.2.2
--│ │ │ ├── get-east-asian-width@1.6.0
--│ │ │ └─┬ strip-ansi@7.2.0
--│ │ │   └── ansi-regex@6.3.0
--│ │ ├─┬ type-fest@5.10.0
--│ │ │ └── tagged-tag@1.0.0
--│ │ ├─┬ widest-line@6.0.0
--│ │ │ └── string-width@8.2.2 [deduped]
--│ │ └─┬ wrap-ansi@10.0.2
--│ │   ├── ansi-styles@6.2.3
--│ │   └── string-width@8.2.2 [deduped]
- │ ├─┬ cli-table3@0.6.5
- │ │ ├── @colors/colors@1.5.0
- │ │ └─┬ string-width@4.2.3
-@@ -1627,62 +1609,6 @@ docusaurus-2-classic-typescript-template@4.0.0 packages/create-docusaurus/templa
- │ │ └── range-parser@1.2.0
- │ ├── tinypool@2.2.0
- │ ├── tslib@2.8.1
--│ ├─┬ update-notifier@7.3.1
--│ │ ├─┬ boxen@8.0.1
--│ │ │ ├─┬ ansi-align@3.0.1
--│ │ │ │ └── string-width@4.2.3 [deduped]
--│ │ │ ├── camelcase@8.0.0
--│ │ │ ├── chalk@5.6.2
--│ │ │ ├── cli-boxes@3.0.0
--│ │ │ ├─┬ string-width@7.2.0
--│ │ │ │ ├── emoji-regex@10.6.0
--│ │ │ │ ├── get-east-asian-width@1.6.0
--│ │ │ │ └── strip-ansi@7.2.0 [deduped]
--│ │ │ ├── type-fest@4.41.0
--│ │ │ ├─┬ widest-line@5.0.0
--│ │ │ │ └── string-width@7.2.0 [deduped]
--│ │ │ └─┬ wrap-ansi@9.0.2
--│ │ │   ├── ansi-styles@6.2.3
--│ │ │   ├── string-width@7.2.0 [deduped]
--│ │ │   └── strip-ansi@7.2.0 [deduped]
--│ │ ├── chalk@5.6.2
--│ │ ├─┬ configstore@7.1.0
--│ │ │ ├─┬ atomically@2.1.1
--│ │ │ │ ├─┬ stubborn-fs@2.0.0
--│ │ │ │ │ └── stubborn-utils@1.0.2
--│ │ │ │ └── when-exit@2.1.5
--│ │ │ ├─┬ dot-prop@9.0.0
--│ │ │ │ └── type-fest@4.41.0
--│ │ │ ├── graceful-fs@4.2.11
--│ │ │ └── xdg-basedir@5.1.0
--│ │ ├── is-in-ci@1.0.0
--│ │ ├─┬ is-installed-globally@1.0.0
--│ │ │ ├─┬ global-directory@4.0.1
--│ │ │ │ └── ini@4.1.1
--│ │ │ └── is-path-inside@4.0.0
--│ │ ├── is-npm@6.1.0
--│ │ ├─┬ latest-version@9.0.0
--│ │ │ └─┬ package-json@10.0.1
--│ │ │   ├── ky@1.14.3
--│ │ │   ├─┬ registry-auth-token@5.1.1
--│ │ │   │ └─┬ @pnpm/npm-conf@3.0.3
--│ │ │   │   ├── @pnpm/config.env-replace@1.1.0
--│ │ │   │   ├─┬ @pnpm/network.ca-file@1.0.2
--│ │ │   │   │ └── graceful-fs@4.2.10
--│ │ │   │   └─┬ config-chain@1.1.13
--│ │ │   │     ├── ini@1.3.8
--│ │ │   │     └── proto-list@1.2.4
--│ │ │   ├─┬ registry-url@6.0.1
--│ │ │   │ └─┬ rc@1.2.8
--│ │ │   │   ├── deep-extend@0.6.0
--│ │ │   │   ├── ini@1.3.8
--│ │ │   │   ├── minimist@1.2.8
--│ │ │   │   └── strip-json-comments@2.0.1
--│ │ │   └── semver@7.8.5
--│ │ ├─┬ pupa@3.3.0
--│ │ │ └── escape-goat@4.0.0
--│ │ ├── semver@7.8.5
--│ │ └── xdg-basedir@5.1.0
- │ ├── webpack@5.111.0 [deduped]
- │ └── webpack-merge@6.0.1 [deduped]
- ├─┬ @docusaurus/preset-classic@link:../../../docusaurus-preset-classic
-@@ -2063,4 +1989,4 @@ docusaurus-2-classic-typescript-template@4.0.0 packages/create-docusaurus/templa
- ├── react@19.3.0
- └── react-dom@19.3.0 [deduped]
+@@ -26,7 +26,8 @@ const RuntimeDependencyTypes = [
+ const AllDependencyTypes = [...RuntimeDependencyTypes, 'devDependencies'];
  
--2059 packages
-+1985 packages
+ // Babel only publishes the packages that changed: their versions differ
+-const SameMajorVersionDependencyGroups = ['babel'];
++// DefinitelyTyped publishes each @types package on its own: their patches differ
++const SameMajorVersionDependencyGroups = ['babel', 'react-types'];
+ 
+ async function main() {
+   const monorepo = await loadMonorepo();
 ```
 
-**File**: `knip.config.ts` (modified, +1/-0)
+**File**: `admin/template-dependency-trees/dependencies.txt` (modified, +9/-9)
 ```diff
-@@ -122,6 +122,7 @@ const config: KnipConfig = ({
-         'src/client/serverEntry.tsx!',
-         'src/client/exports/*.{ts,tsx}!',
-         'src/client/theme-fallback/**/*.tsx!',
-+        'src/commands/utils/updateNotifierCheck.ts!',
-         'src/ssg/ssgWorkerThread.ts!',
-         // Ambient declarations with triple-slash directives
-         'src/**/*.d.ts!',
+@@ -774,7 +774,7 @@ docusaurus-classic-typescript-template@4.0.0 packages/create-docusaurus/template
+ │ │ │ │ │ │ └── vfile@6.0.3 [deduped]
+ │ │ │ │ │ ├── @types/history@4.7.11
+ │ │ │ │ │ ├── @types/mdast@4.0.4 [deduped]
+-│ │ │ │ │ ├─┬ @types/react@19.3.0
++│ │ │ │ │ ├─┬ @types/react@19.3.3
+ │ │ │ │ │ │ └── csstype@3.2.3
+ │ │ │ │ │ ├── commander@15.1.0
+ │ │ │ │ │ ├─┬ joi@18.3.2
+@@ -1435,14 +1435,14 @@ docusaurus-classic-typescript-template@4.0.0 packages/create-docusaurus/template
+ │ │ ├── vfile@6.0.3 [deduped]
+ │ │ └── webpack@5.111.0 [deduped]
+ │ ├─┬ react-loadable@npm:@docusaurus/react-loadable@6.0.0
+-│ │ ├── @types/react@19.3.0 [deduped]
++│ │ ├── @types/react@19.3.3 [deduped]
+ │ │ └── react@19.3.1 peer
+ │ ├── @docusaurus/utils@link:../../../docusaurus-utils [deduped]
+ │ ├── @docusaurus/utils-common@link:../../../docusaurus-utils-common [deduped]
+ │ ├── @docusaurus/utils-validation@link:../../../docusaurus-utils-validation [deduped]
+ │ ├─┬ @mdx-js/react@3.1.1
+ │ │ ├── @types/mdx@2.0.14
+-│ │ ├── @types/react@19.3.0 peer [deduped]
++│ │ ├── @types/react@19.3.3 peer [deduped]
+ │ │ └── react@19.3.1 peer
+ │ ├── @rspack/core@2.3.0 [deduped]
+ │ ├── @rspack/dev-server@2.2.2 [deduped]
+@@ -1555,18 +1555,18 @@ docusaurus-classic-typescript-template@4.0.0 packages/create-docusaurus/template
+ │ │ │ ├── @docusaurus/types@link:../../../docusaurus-types [deduped]
+ │ │ │ ├── react-helmet-async@npm:@slorber/react-helmet-async@1.3.0 [deduped]
+ │ │ │ ├── @types/history@4.7.11
+-│ │ │ ├── @types/react@19.3.0 [deduped]
++│ │ │ ├── @types/react@19.3.3 [deduped]
+ │ │ │ ├─┬ @types/react-dom@19.3.0
+-│ │ │ │ └── @types/react@19.3.0 peer [deduped]
++│ │ │ │ └── @types/react@19.3.3 peer [deduped]
+ │ │ │ ├─┬ @types/react-router-config@5.0.11
+ │ │ │ │ ├── @types/history@4.7.11
+-│ │ │ │ ├── @types/react@19.3.0 [deduped]
++│ │ │ │ ├── @types/react@19.3.3 [deduped]
+ │ │ │ │ └─┬ @types/react-router@5.1.20
+ │ │ │ │   ├── @types/history@4.7.11
+-│ │ │ │   └── @types/react@19.3.0 [deduped]
++│ │ │ │   └── @types/react@19.3.3 [deduped]
+ │ │ │ ├─┬ @types/react-router-dom@5.3.3
+ │ │ │ │ ├── @types/history@4.7.11
+-│ │ │ │ ├── @types/react@19.3.0 [deduped]
++│ │ │ │ ├── @types/react@19.3.3 [deduped]
+ │ │ │ │ └── @types/react-router@5.1.20 [deduped]
+ │ │ │ ├── react@19.3.1
+ │ │ │ └── react-dom@19.3.1 [deduped]
+@@ -1576,7 +1576,7 @@ docusaurus-classic-typescript-template@4.0.0 packages/create-docusaurus/template
+ │ │ │ ├── @docusaurus/utils@link:../../../docusaurus-utils [deduped]
+ │ │ │ ├── @docusaurus/utils-common@link:../../../docusaurus-utils-common [deduped]
+ │ │ │ ├── @types/history@4.7.11
+-│ │ │ ├── @types/react@19.3.0 [deduped]
++│ │ │ ├── @types/react@19.3.3 [deduped]
+ │ │ │ ├── @types/react-router-config@5.0.11 [deduped]
+ │ │ │ ├── clsx@2.1.1
+ │ │ │ ├── parse-numeric-range@1.3.0
 ```
 
-**File**: `packages/docusaurus/package.json` (modified, +0/-3)
+**File**: `admin/template-dependency-trees/devDependencies.txt` (modified, +1/-1)
 ```diff
-@@ -44,7 +44,6 @@
-     "@docusaurus/utils-validation": "workspace:*",
-     "@rspack/core": "catalog:",
-     "@rspack/dev-server": "catalog:",
--    "boxen": "catalog:",
-     "cli-table3": "catalog:",
-     "combine-promises": "catalog:",
-     "commander": "catalog:",
-@@ -68,7 +67,6 @@
-     "serve-handler": "catalog:",
-     "tinypool": "catalog:",
-     "tslib": "catalog:",
--    "update-notifier": "catalog:",
-     "webpack": "catalog:",
-     "webpack-merge": "catalog:"
+@@ -8,7 +8,7 @@ docusaurus-classic-typescript-template@4.0.0 packages/create-docusaurus/template
+ ├── @docusaurus/types@link:../../../docusaurus-types
+ ├─┬ @types/node@26.6.1
+ │ └── undici-types@8.9.0
+-├─┬ @types/react@19.3.0
++├─┬ @types/react@19.3.3
+ │ └── csstype@3.2.3
+ └─┬ typescript@7.0.2
+   ├── @typescript/typescript-aix-ppc64@7.0.2
+```
+
+**File**: `packages/create-docusaurus/templates/classic-typescript/package.json` (modified, +1/-1)
+```diff
+@@ -28,7 +28,7 @@
+     "@docusaurus/tsconfig": "workspace:*",
+     "@docusaurus/types": "workspace:*",
+     "@types/node": "^26.6.1",
+-    "@types/react": "^19.3.0",
++    "@types/react": "^19.3.3",
+     "typescript": "~7.0.2"
    },
-@@ -82,7 +80,6 @@
-     "@types/react-router-config": "catalog:",
-     "@types/react-router-dom": "catalog:",
-     "@types/serve-handler": "catalog:dev",
--    "@types/update-notifier": "catalog:dev",
-     "@types/webpack-env": "catalog:dev",
-     "tree-node-cli": "catalog:dev",
-     "utility-types": "catalog:",
+   "browserslist": [
 ```
 
-**File**: `packages/docusaurus/src/commands/utils/updateNotifier.ts` (modified, +43/-72)
+**File**: `pnpm-lock.yaml` (modified, +40/-40)
 ```diff
-@@ -6,19 +6,28 @@
-  */
- 
- import path from 'node:path';
-+import {spawn} from 'node:child_process';
- import {execa} from 'execa';
- import semver from 'semver';
--import updateNotifier from 'update-notifier';
--import boxen, {type Options as BoxenOptions} from 'boxen';
- import {logger} from '@docusaurus/logger';
--import {pathExists} from '@docusaurus/fs';
-+import {pathExists, readJSON} from '@docusaurus/fs';
- import {DOCUSAURUS_VERSION} from '@docusaurus/utils';
- 
- type SitePackageJson = {
-   dependencies?: Record<string, string>;
-   devDependencies?: Record<string, string>;
- };
- 
-+export type UpdateCheckCache = {lastCheck: number; latestVersion: string};
-+
-+const CheckIntervalMs = 24 * 60 * 60 * 1000;
-+
-+// Next to the bundler cache, so that `docusaurus clear` removes it
-+const CacheFilePath = path.resolve(
-+  process.versions.pnp ? '.yarn/.cache' : 'node_modules/.cache',
-+  'docusaurus/update-notifier.json',
-+);
-+
- /**
-  * Notify user if `@docusaurus` packages are outdated
-  */
-@@ -30,46 +39,26 @@ export async function notifyUpdate(sitePkg: SitePackageJson): Promise<void> {
-   const latestVersion = await getLatestVersion();
-   if (latestVersion && semver.gt(latestVersion, DOCUSAURUS_VERSION)) {
-     const upgradeCommand = await getUpgradeCommand(sitePkg);
-+    logger.info`Update available ${logger.dim(
-+      DOCUSAURUS_VERSION,
-+    )} → ${logger.green(latestVersion)}
- 
--    const boxenOptions: BoxenOptions = {
--      padding: 1,
--      margin: 1,
--      align: 'center',
--      borderColor: 'yellow',
--      borderStyle: {
--        topLeft: ' ',
--        topRight: ' ',
--        bottomLeft: ' ',
--        bottomRight: ' ',
--        top: '-',
--        bottom: '-',
--        left: ' ',
--        right: ' ',
--      },
--    };
--
--    const docusaurusUpdateMessage = boxen(
--      `Update available ${logger.dim(DOCUSAURUS_VERSION)} → ${logger.green(
--        latestVersion,
--      )}
--
--  To upgrade Docusaurus packages with the latest version, run the following command:
--  ${logger.code(upgradeCommand)}`,
--      boxenOptions,
--    );
--
--    console.log(docusaurusUpdateMessage);
-+To upgrade Docusaurus packages with the latest version, run the following command:
-+code=${upgradeCommand}`;
-+    logger.newLine();
-   }
- }
- 
- function isUpdateNotifierDisabled(): boolean {
-   // We don't want to display update message for canary releases.
-   // See https://github.com/meta/docusaurus/issues/5378
--  const isCanary = DOCUSAURUS_VERSION.startsWith('0.0.0');
-+  const isCanary = DOCUSAURUS_VERSION.includes('-canary-');
-   return (
-     isCanary ||
-     'NO_UPDATE_NOTIFIER' in process.env ||
--    process.env.NODE_ENV === 'test'
-+    process.env.NODE_ENV === 'test' ||
-+    Boolean(process.env.CI) ||
-+    !process.stdout.isTTY
-   );
- }
- 
-@@ -79,51 +68,33 @@ function isUpdateNotifierDisabled(): boolean {
-  * - 1st run: trigger background job to check releases + store result
-  * - 2nd run: display potential update to users
-  *
-- * cache data is stored in `~/.config/configstore/update-notifier-@docusaurus`
-+ * cache data is stored in `node_modules/.cache/docusaurus/update-notifier.json`
-  */
- async function getLatestVersion(): Promise<string | undefined> {
--  const notifier = updateNotifier({
--    pkg: {
--      name: '@docusaurus/core',
--      version: DOCUSAURUS_VERSION,
--    },
--    // Check is in background so it's fine to use a small value like 1h
--    // Use 0 for debugging
--    updateCheckInterval: 1000 * 60 * 60,
--  });
--
--  // Hacky way to ensure we check for updates on first run
--  // Note: the notification will only happen in the 2nd run
--  // See https://github.com/yeoman/update-notifier/issues/209
--  try {
--    // Note: notifier.config is undefined when the notifier is disabled
--    const lastUpdateCheck = notifier.config?.get('lastUpdateCheck');
--    if (
--      notifier.config &&
--      typeof lastUpdateCheck === 'number' &&
--      Date.now() - lastUpdateCheck < 50
--    ) {
--      notifier.config.set('lastUpdateCheck', 0);
--      notifier.check();
--    }
--  } catch (err) {
--    // Do not stop cli if this fails, see https://github.com/meta/docusaurus/issues/5400
--    logger.error(err);
-+  const cache = await readCache();
-+  if (!cache || Date.now() - cache.lastCheck > CheckIntervalMs) {
-+    checkLatestVersionInBackground();
-   }
-+  return cache?.latestVersion;
-+}
- 
--  if (
--    notifier.config &&
--    notifier.update &&
--    semver.lt(notifier.update.current, notifier.update.latest)
--  ) {
--    // Because notifier clears cached data after reading it, leading to notifier
--    // not consistently displaying the update.
--    // See https://github.com/yeoman/update-notifier/issues/209
--    notifier.config.set('update', notifier.update);
--    return notifier.update.latest;
-+async function readCache(): Promise<UpdateCheckCache | undefined> {
-+  try {
-+    const cache = (await readJSON(CacheFilePath)) as UpdateCheckCache;
-+    return semver.valid(cache.latestVersion) ? cache : undefined;
-+  } catch {
-+    return undefined;
-   }
-+}
- 
-```
-
-**File**: `packages/docusaurus/src/commands/utils/updateNotifierCheck.ts` (added, +36/-0)
-```diff
-@@ -0,0 +1,36 @@
-+/**
-+ * Copyright (c) Facebook, Inc. and its affiliates.
-+ *
-+ * This source code is licensed under the MIT license found in the
-+ * LICENSE file in the root directory of this source tree.
-+ */
-+
-+// Detached process spawned by updateNotifier.ts, the CLI doesn't wait for it
-+
-+import semver from 'semver';
-+import {outputFile} from '@docusaurus/fs';
-+import type {UpdateCheckCache} from './updateNotifier';
-+
-+const FetchTimeoutMs = 10_000;
-+
-+async function main(cacheFilePath: string): Promise<void> {
-+  const latestVersion = await fetchLatestVersion();
-+  const cache: UpdateCheckCache = {lastCheck: Date.now(), latestVersion};
-+  await outputFile(cacheFilePath, JSON.stringify(cache));
-+}
-+
-+async function fetchLatestVersion(): Promise<string> {
-+  const response = await fetch(
-+    'https://registry.npmjs.org/-/package/@docusaurus/core/dist-tags',
-+    {signal: AbortSignal.timeout(FetchTimeoutMs)},
-+  );
-+  const {latest} = (await response.json()) as {latest?: string};
-+  const latestVersion = semver.valid(latest);
-+  // Keep the previous cache when the registry returns an error
-+  if (!latestVersion) {
-+    throw new Error(`Unexpected latest version: ${latest}`);
-+  }
-+  return latestVersion;
-+}
-+
-+void main(process.argv[2]!);
-```
-
-**File**: `pnpm-lock.yaml` (modified, +0/-424)
-```diff
-@@ -303,9 +303,6 @@ catalogs:
-     babel-plugin-dynamic-import-node:
-       specifier: ^2.3.3
-       version: 2.3.3
--    boxen:
--      specifier: ^9.0.0
--      version: 9.0.0
-     browserslist:
-       specifier: ^4.29.0
-       version: 4.29.0
-@@ -552,9 +549,6 @@ catalogs:
-     unist-util-visit:
-       specifier: ^5.1.0
-       version: 5.1.0
--    update-notifier:
--      specifier: ^7.3.1
--      version: 7.3.1
-     utility-types:
-       specifier: ^3.11.0
-       version: 3.11.0
-@@ -673,9 +667,6 @@ catalogs:
-     '@types/unist':
-       specifier: ^3.0.3
-       version: 3.0.3
--    '@types/update-notifier':
--      specifier: ^6.0.8
--      version: 6.0.8
-     '@types/webpack-env':
-       specifier: ^1.18.8
-       version: 1.18.8
-@@ -1186,9 +1177,6 @@ importers:
-       '@rspack/dev-server':
-         specifier: 'catalog:'
-         version: 2.2.2(@rspack/core@2.3.0)(selfsigned@5.5.0)
--      boxen:
--        specifier: 'catalog:'
--        version: 9.0.0
-       cli-table3:
-         specifier: 'catalog:'
-         version: 0.6.5
-@@ -1264,9 +1252,6 @@ importers:
-       tslib:
-         specifier: 'catalog:'
-         version: 2.8.1
--      update-notifier:
--        specifier: 'catalog:'
--        version: 7.3.1
-       webpack:
-         specifier: 'catalog:'
-         version: 5.111.0(@swc/core@1.16.2)(@swc/html@1.16.2)(csso@5.0.5)(lightningcss@1.33.0)(postcss@8.5.28)(sharp@0.35.5(@types/node@26.6.1))(svgo@3.3.5)(uglify-js@3.19.3)
-@@ -1301,9 +1286,6 @@ importers:
-       '@types/serve-handler':
+@@ -268,8 +268,8 @@ catalogs:
+       specifier: ^4.0.4
+       version: 4.0.4
+     '@types/react':
+-      specifier: ^19.3.0
+-      version: 19.3.0
++      specifier: ^19.3.3
++      version: 19.3.3
+     '@types/react-dom':
+       specifier: ^19.3.0
+       version: 19.3.0
+@@ -825,7 +825,7 @@ importers:
+         version: 7.0.1(@testing-library/dom@10.4.1)(vitest@5.1.2(@types/node@26.6.1)(jsdom@30.1.3)(vite@8.2.4(@types/node@26.6.1)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1)))
+       '@testing-library/react':
          specifier: catalog:dev
-         version: 6.1.4
--      '@types/update-notifier':
--        specifier: catalog:dev
--        version: 6.0.8
-       '@types/webpack-env':
+-        version: 16.3.3(@testing-library/dom@10.4.1)(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
++        version: 16.3.3(@testing-library/dom@10.4.1)(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+       '@types/lodash':
          specifier: catalog:dev
-         version: 1.18.8
-@@ -5451,18 +5433,6 @@ packages:
-     engines: {node: '>=20'}
-     hasBin: true
+         version: 4.17.25
+@@ -837,7 +837,7 @@ importers:
+         version: 2.4.9
+       '@types/react':
+         specifier: 'catalog:'
+-        version: 19.3.0
++        version: 19.3.3
+       '@types/semver':
+         specifier: catalog:dev
+         version: 7.8.0
+@@ -1065,7 +1065,7 @@ importers:
+         version: link:../../../docusaurus-preset-classic
+       '@mdx-js/react':
+         specifier: ^3.1.1
+-        version: 3.1.1(@types/react@19.3.0)(react@19.3.1)
++        version: 3.1.1(@types/react@19.3.3)(react@19.3.1)
+       clsx:
+         specifier: ^2.1.1
+         version: 2.1.1
+@@ -1096,7 +1096,7 @@ importers:
+         version: link:../../../docusaurus-preset-classic
+       '@mdx-js/react':
+         specifier: ^3.1.1
+-        version: 3.1.1(@types/react@19.3.0)(react@19.3.1)
++        version: 3.1.1(@types/react@19.3.3)(react@19.3.1)
+       clsx:
+         specifier: ^2.1.1
+         version: 2.1.1
+@@ -1123,8 +1123,8 @@ importers:
+         specifier: ^26.6.1
+         version: 26.6.1
+       '@types/react':
+-        specifier: ^19.3.0
+-        version: 19.3.0
++        specifier: ^19.3.3
++        version: 19.3.3
+       typescript:
+         specifier: ~7.0.2
+         version: 7.0.2
+@@ -1160,7 +1160,7 @@ importers:
+         version: link:../docusaurus-utils-validation
+       '@mdx-js/react':
+         specifier: 'catalog:'
+-        version: 3.1.1(@types/react@19.3.0)(react@19.3.1)
++        version: 3.1.1(@types/react@19.3.3)(react@19.3.1)
+       '@rspack/core':
+         specifier: 'catalog:'
+         version: 2.3.0
+@@ -1263,7 +1263,7 @@ importers:
+         version: 4.7.11
+       '@types/react-dom':
+         specifier: 'catalog:'
+-        version: 19.3.0(@types/react@19.3.0)
++        version: 19.3.0(@types/react@19.3.3)
+       '@types/react-router-config':
+         specifier: 'catalog:'
+         version: 5.0.11
+@@ -1542,7 +1542,7 @@ importers:
+         version: 4.0.4
+       '@types/react-dom':
+         specifier: 'catalog:'
+-        version: 19.3.0(@types/react@19.3.0)
++        version: 19.3.0(@types/react@19.3.3)
+       '@types/unist':
+         specifier: catalog:dev
+         version: 3.0.3
+@@ -1581,10 +1581,10 @@ importers:
+         version: 4.7.11
+       '@types/react':
+         specifier: 'catalog:'
+-        version: 19.3.0
++        version: 19.3.3
+       '@types/react-dom':
+         specifier: 'catalog:'
+-        version: 19.3.0(@types/react@19.3.0)
++        version: 19.3.0(@types/react@19.3.3)
+       '@types/react-router-config':
+         specifier: 'catalog:'
+         version: 5.0.11
+@@ -2063,7 +2063,7 @@ importers:
+         version: link:../docusaurus-module-type-aliases
+       '@types/react-dom':
+         specifier: 'catalog:'
+-        version: 19.3.0(@types/react@19.3.0)
++        version: 19.3.0(@types/react@19.3.3)
  
--  '@pnpm/config.env-replace@1.1.0':
--    resolution: {integrity: sha512-htyl8TWnKL7K/ESFa1oW2UB5lVDxuF5DpM7tBi6Hu2LNL3mWkIzNLG6N4zoCUP1lCKNxWy/3iu8mS8MvToGd6w==}
--    engines: {node: '>=12.22.0'}
--
--  '@pnpm/network.ca-file@1.0.2':
--    resolution: {integrity: sha512-YcPQ8a0jwYU9bTdJDpXjMi7Brhkr1mXsXrUJvjqM2mQDgkRiz8jFaQGOdaLxgjtUfQgZhKy/O3cG/YwmgKaxLA==}
--    engines: {node: '>=12.22.0'}
--
--  '@pnpm/npm-conf@3.0.3':
--    resolution: {integrity: sha512-//0sR/cow/s4ICQaYoAobOl4aU8cjU6x/V24V7XkKotb9+O+3zySIYp146vpaobYHnxa4pZX8NkV54Z5AwbDKA==}
--    engines: {node: '>=12'}
--
-   '@polka/url@1.0.0-next.29':
-     resolution: {integrity: sha512-wwQAWhWSuHaag8c4q/KN/vCoeOJYshAIvMQwD4GpSb3OiZklFfvAgmj0VCBBImRpuF/aFgIRzllXlVX93Jevww==}
- 
-@@ -6394,9 +6364,6 @@ packages:
-   '@types/color@3.0.7':
-     resolution: {integrity: sha512-e/ecxz2EGJhUEaoeFa9Xx6ayIkBFQ5bwKgOWzmrEtP+ApYB5ou+eOB71DasFsn3qCKzIPrbi/NKdM8lI0tnGUQ==}
- 
--  '@types/configstore@6.0.2':
--    resolution: {integrity: sha512-OS//b51j9uyR3zvwD04Kfs5kHpve2qalQ18JhY/ho3voGYUTPLEG90/ocfKPI48hyHH8T04f7KEEbK6Ue60oZQ==}
--
-   '@types/connect-history-api-fallback@1.5.4':
-     resolution: {integrity: sha512-n6Cr2xS1h4uAulPRdlw6Jl6s1oG8KrVilPN2yUITEs+K48EzMJJ3W1xy8K5eWuFvjp3R74AOIGSmp2UfBJ8HFw==}
- 
-@@ -6636,9 +6603,6 @@ packages:
-   '@types/unist@3.0.3':
-     resolution: {integrity: sha512-ko/gIFJRv177XgZsZcBwnqJN5x/Gien8qNOn0D5bQU/zAzVf9Zt3BlcUiLqhV9y4ARk0GbT3tnUiPNgnTXzc/Q==}
- 
--  '@types/update-notifier@6.0.8':
--    resolution: {integrity: sha512-IlDFnfSVfYQD+cKIg63DEXn3RFmd7W1iYtKQsJodcHK9R1yr8aKbKaPKfBxzPpcHCq2DU8zUq4PIPmy19Thjfg==}
--
-   '@types/webpack-env@1.18.8':
-     resolution: {integrity: sha512-G9eAoJRMLjcvN4I08wB5I7YofOb/kaJNd5uoCMX+LbKXTPCF+ZIHuqTnFaK9Jz1rgs035f9JUPUhNFtqgucy/A==}
- 
-@@ -7075,9 +7039,6 @@ packages:
-     resolution: {integrity: sha512-HpND7MBGctOAkd1GoQoDZCGoCpqNTS5NG1LuhElFet3RdLJkwnyTYZXZhXwtpAQPrI36fqQ3eT6KQrdKDTKu3A==}
-     engines: {node: '>= 14.0.0'}
- 
--  ansi-align@3.0.1:
--    resolution: {integrity: sha512-IOfwwBF5iczOjp/WeY4YxyjqAFMQoZufdQWDd19SEExbVLNXqvpzSJ/M7Za4/sCPmQ0+GRquoA7bGcINcxew6w==}
--
-   ansi-html-community@0.0.8:
-     resolution: {integrity: sha512-1APHAyr3+PCamwNw3bXCPp4HFLONZt/yIH0sZp0/469KWNTEy+qN5jQ3GVX6DMZ1UXAi34yVwtTeaG/HpBuuzw==}
-     hasBin: true
-@@ -7198,9 +7159,6 @@ packages:
-     resolution: {integrity: sha512-+q/t7Ekv1EDY2l6Gda6LLiX14rU9TV20Wa3ofeQmwPFZbOMo9DXrLbOjFaaclkXKWidIaopwAObQDqwWtGUjqg==}
-     engines: {node: '>= 4.0.0'}
- 
--  atomically@2.1.1:
--    resolution: {integrity: sha512-P4w9o2dqARji6P7MHprklbfiArZAWvo07yW7qs3pdljb3BWr12FIB7W+p0zJiuiVsUpRO0iZn1kFFcpPegg0tQ==}
--
-   available-typed-arrays@1.0.7:
-     resolution: {integrity: sha512-wvUjBtSGN7+7SjNpq/9M2Tg350UZD3q62IFZLbRAR1bSMlCo1ZaeW+BJ+D090e4hIIZLBcTDWe4Mh4jvUDajzQ==}
-     engines: {node: '>= 0.4'}
-@@ -7307,18 +7265,6 @@ packages:
-   boolbase@1.0.0:
-     resolution: {integrity: sha512-JZOSA7Mo9sNGB8+UjSgzdLtokWAky1zbztM3WRLCbZ70/3cTANmQmOdR7y2g+J0e2WXywy1yS468tY+IruqEww==}
- 
--  boxen@7.1.1:
--    resolution: {integrity: sha512-2hCgjEmP8YLWQ130n2FerGv7rYpfBmnmp9Uy2Le1vge6X3gZIfSmEzP5QTDElFxcvVcXlEn8Aq6MU/PZygIOog==}
--    engines: {node: '>=14.16'}
--
--  boxen@8.0.1:
-- 
+   packages/docusaurus-plugin-rsdoctor:
+     dependencies:
+@@ -2349,7 +2349,7 @@ importers:
+         version: link:../docusaurus-utils-validation
+       '@mdx-js/react':
+         specifier: 'catalog:'
+-        version: 3.1.1(@types/react@19.3.0)(react@19.3.1)
++        version: 3.1.1(@types/react@19.3.3)(react@19.3.1)
+       clsx:
+         specifier: 'catalog:'
+         version: 2.1.1
+@@ -2422,7 +2422,7 @@ importers:
+         version: 4.7.11
+       '@types/react':
+         specifier: 'catalog:'
+-        version: 19.3.0
++        version: 19.3.3
+       '@types/react-router-config':
+         specifier: 'catalog:'
+         version: 5.0.11
+@@ -2544,7 +2544,7 @@ importers:
+         version: 1.19.10(@algolia/client-search@5.57.0)(algoliasearch@5.57.0)(search-insights@2.17.3)
+       '@docsearch/react':
+         specifier: 'catalog:'
+-        version: 4.7.0(@algolia/client-search@5.57.0)(@types/react@19.3.0)(algoliasearch@5.57.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(search-insights@2.17.3)
++        version: 4.7.0(@algolia/client-search@5.57.0)(@types/react@19.3.3)(algoliasearch@5.57.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(search-insights@2.17.3)
+       '@docusaurus/core':
+         specifier: workspace:*
+         version: link:../docusaurus
+@@ -2605,7 +2605,7 @@ importers:
 ```
 
-**File**: `pnpm-workspace.yaml` (modified, +0/-3)
+**File**: `pnpm-workspace.yaml` (modified, +1/-1)
 ```diff
-@@ -61,7 +61,6 @@ catalog:
-   astring: ^1.9.0
-   babel-loader: ^10.1.1
-   babel-plugin-dynamic-import-node: ^2.3.3
--  boxen: ^9.0.0
-   browserslist: ^4.29.0
-   cheerio: ^1.2.0
-   chokidar: ^3.6.0
-@@ -145,7 +144,6 @@ catalog:
-   tslib: ^2.8.1
-   unified: ^11.0.5
-   unist-util-visit: ^5.1.0
--  update-notifier: ^7.3.1
-   utility-types: ^3.11.0
-   vfile: ^6.0.3
-   webpack: ^5.111.0
-@@ -189,7 +187,6 @@ catalogs:
-     '@types/semver': ^7.8.0
-     '@types/serve-handler': ^6.1.4
-     '@types/unist': ^3.0.3
--    '@types/update-notifier': ^6.0.8
-     '@types/webpack-env': ^1.18.8
-     '@typescript-eslint/rule-tester': ^8.71.0
-     '@vitejs/plugin-react': ^6.1.1
-```
-
----
-
-### Incident Patch 3: `8915da72` (2026-12-04)
-**Commit Message**: fix(blog): keep invalid urls of feed items instead of failing the build (#13238)
-
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `packages/docusaurus-plugin-content-blog/src/__tests__/feed.test.ts` (modified, +10/-0)
-```diff
-@@ -603,6 +603,16 @@ describe('getFeedItemContent', () => {
-     );
-   });
- 
-+  it('keeps invalid urls as they are', () => {
-+    expect(
-+      getPostContent(
-+        '<a href="http://[">invalid</a><img src="http://[" srcset="http://[ 1x, /img/b.png 2x">',
-+      ),
-+    ).toBe(
-+      '<a href="http://[">invalid</a><img src="http://[" srcset="http://[ 1x, https://example.com/img/b.png 2x">',
-+    );
-+  });
-+
-   // TODO make the urls of other elements absolute too
-   it('keeps the urls of other elements as they are', () => {
-     const postHtml =
-```
-
-**File**: `packages/docusaurus-plugin-content-blog/src/feed.ts` (modified, +2/-1)
-```diff
-@@ -197,7 +197,8 @@ export function getFeedItemContent({
- }
- 
- function makeUrlsAbsolute(element: HtmlElement, baseUrl: string): void {
--  const toAbsoluteUrl = (url: string) => String(new URL(url, baseUrl));
-+  // Invalid urls are kept as they are, instead of failing the build
-+  const toAbsoluteUrl = (url: string) => URL.parse(url, baseUrl)?.href ?? url;
- 
-   if (element.tagName === 'a') {
-     updateAttribute(element, 'href', toAbsoluteUrl);
+@@ -49,7 +49,7 @@ catalog:
+   '@swc/html': ^1.16.2
+   '@types/history': ^4.7.11
+   '@types/mdast': ^4.0.4
+-  '@types/react': ^19.3.0
++  '@types/react': ^19.3.3
+   '@types/react-dom': ^19.3.0
+   '@types/react-router-config': ^5.0.11
+   '@types/react-router-dom': ^5.3.3
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #13242** (2026-12-04): fix(blog): make the media and iframe urls of feed items absolute (@slorber)
-- **PR #13239** (2026-12-04): test(blog): extract getFeedItemContent and add unit tests (@slorber)
-- **PR #13238** (2026-12-04): fix(blog): keep invalid urls of feed items instead of failing the build (@slorber)
-- **PR #13236** (2026-12-04): fix(blog): make feed item urls absolute whatever the post container tag is (@slorber)
-- **PR #13234** (2026-12-04): test(blog): add unit tests for the HTML utils of feeds (@slorber)
-- **PR #13233** (2026-12-04): refactor(blog): extract the HTML utils of feeds to their own module (@slorber)
+- **PR #13294** (2026-12-15): chore(deps): bump @testing-library/dom from 10.4.1 to 10.4.2 (@dependabot[bot])
+- **PR #13293** (2026-12-15): chore(deps): bump react-live from 5.0.0 to 5.0.1 (@dependabot[bot])
+- **PR #13292** (2026-12-15): chore(deps): bump @swc/html from 1.16.2 to 1.16.30 (@dependabot[bot])
+- **PR #13291** (2026-12-15): chore(deps): bump eslint-config-prettier from 10.1.8 to 10.1.9 (@dependabot[bot])
+- **PR #13290** (2026-12-15): chore(deps): bump lint-staged from 17.5.0 to 17.7.0 (@dependabot[bot])
+- **PR #13289** (2026-12-14): chore(deps): bump @types/react from 19.3.0 to 19.3.3, fix the react-types group lint (@slorber)
 
 ---
 
@@ -1755,59 +1816,40 @@ Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. blog): make the media and iframe urls of feed items absolute
+## X. mdx-loader): report invalid Markdown link and image URLs instead of crashing
 
 **RULE**:
-When implementing operations in `packages/docusaurus-plugin-content-blog/src/__tests__/feed.test.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in meta/docusaurus. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `packages/docusaurus-mdx-loader/src/remark/resolveMarkdownLinks/__tests__/index.test.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in meta/docusaurus. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `1223ca77`: blog): make the media and iframe urls of feed items absolute. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `defa1782`: mdx-loader): report invalid Markdown link and image URLs instead of crashing. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/docusaurus-plugin-content-blog/src/__tests__/feed.test.ts`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/docusaurus-mdx-loader/src/remark/resolveMarkdownLinks/__tests__/index.test.ts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-  it('makes the media urls absolute', () => {
-    expect(
-      getPostContent(
-        [
-          '<video src="/video.mp4" poster="/poster.png"><track src="captions.vtt"></video>',
-          '<video><source src="/video.webm" type="video/webm"></video>',
-          '<audio src="/audio.mp3"></audio>',
-          '<picture><source srcset="/img/a.webp 1x, b.webp 2x"><img src="/img/a.png"></picture>',
-        ].join(''),
-      ),
-    ).toBe(
-      [
-        '<video src="https://example.com/video.mp4" poster="https://example.com/poster.png"><track src="https://example.com/blog/post/captions.vtt"></video>',
-        '<video><source src="https://example.com/video.webm" type="video/webm"></video>',
-        '<audio src="https://example.com/audio.mp3"></audio>',
-        '<picture><source srcset="https://example.com/img/a.webp 1x, https://example.com/blog/post/b.webp 2x"><img src="https://example.com/img/a.png"></picture>',
-      ].join(''),
-    );
+  it('skips invalid URL', async () => {
+    /* language=markdown */
+    const content = `[link](http://www.example.com：/README.md)`;
+    const result = await process(content);
+    expect(result).toMatchInlineSnapshot(`
+      "[link](http://www.example.com：/README.md)
+      "
+    `);
   });
 
-  it('makes the iframe urls absolute', () => {
-    expect(getPostContent('<iframe src="/docs/?theme=dark"></iframe>')).toBe(
-      '<iframe src="https://example.com/docs/?theme=dark"></iframe>',
-  it('keeps the elements named like object prope
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-  // TODO make the urls of other elements absolute too
-  it('keeps the urls of other elements as they are', () => {
-    const postHtml =
-      '<video src="/video.mp4" poster="/poster.png"></video><picture><source srcset="/img/a.webp"><img src="/img/a.png"></picture>';
-    expect(getPostContent(postHtml)).toBe(
-      '<video src="/video.mp4" poster="/poster.png"></video><picture><source srcset="/img/a.webp"><img src="https://example.com/img/a.png"></picture>',
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `1223ca77` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `defa1782` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

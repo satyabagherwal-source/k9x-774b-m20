@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-16T04:28:49.008Z",
+  "updated_at": "2026-12-16T04:53:58.540Z",
   "stats": {
-    "total_discovered": 19085,
-    "approved_pending_harvest": 18155,
+    "total_discovered": 19119,
+    "approved_pending_harvest": 18180,
     "harvested_count": 0,
-    "rejected_count": 930,
+    "rejected_count": 939,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 18105,
+      "COMMUNITY_AND_EXPERT": 18139,
       "OFFICIAL_DOCUMENTATION": 559,
       "STANDARDS_AND_SPECIFICATIONS": 237,
       "ENGINEERING_BLOGS": 11,
@@ -413390,6 +413390,691 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/risingwavelabs-risingwave-learnings.md",
         "fileName": "risingwavelabs-risingwave-learnings.md"
+      }
+    },
+    "SRC-639BEB91FBA0": {
+      "id": "SRC-639BEB91FBA0",
+      "url": "http://www.example.com：/README.md",
+      "title": "http://www.example.com：/README.md",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-16T04:53:51.801Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/facebook-docusaurus-learnings.md",
+        "fileName": "facebook-docusaurus-learnings.md"
+      }
+    },
+    "SRC-5DF66E8E11C6": {
+      "id": "SRC-5DF66E8E11C6",
+      "url": "http://www.example.com：/img.png",
+      "title": "http://www.example.com：/img.png",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-16T04:53:51.961Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/facebook-docusaurus-learnings.md",
+        "fileName": "facebook-docusaurus-learnings.md"
+      }
+    },
+    "SRC-C8DCEBEB8DB3": {
+      "id": "SRC-C8DCEBEB8DB3",
+      "url": "http://www.example.com：/img.png\\`",
+      "title": "http://www.example.com：/img.png\\`",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-16T04:53:52.135Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/facebook-docusaurus-learnings.md",
+        "fileName": "facebook-docusaurus-learnings.md"
+      }
+    },
+    "SRC-96269756306B": {
+      "id": "SRC-96269756306B",
+      "url": "http://www.example.com：literal",
+      "title": "http://www.example.com：literal",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-16T04:53:52.279Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/facebook-docusaurus-learnings.md",
+        "fileName": "facebook-docusaurus-learnings.md"
+      }
+    },
+    "SRC-5586028634A5": {
+      "id": "SRC-5586028634A5",
+      "url": "http://www.example.com：link",
+      "title": "http://www.example.com：link",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-16T04:53:52.420Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/facebook-docusaurus-learnings.md",
+        "fileName": "facebook-docusaurus-learnings.md"
+      }
+    },
+    "SRC-2AA907D723BA": {
+      "id": "SRC-2AA907D723BA",
+      "url": "http://www.example.com下开启控制台，然后写入Cookie：",
+      "title": "http://www.example.com下开启控制台，然后写入Cookie：",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-16T04:53:52.582Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/facebook-docusaurus-learnings.md",
+        "fileName": "facebook-docusaurus-learnings.md"
+      }
+    },
+    "SRC-78F1FC4E604B": {
+      "id": "SRC-78F1FC4E604B",
+      "url": "http://www.example.com：autolink",
+      "title": "http://www.example.com：autolink",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-16T04:53:52.753Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/facebook-docusaurus-learnings.md",
+        "fileName": "facebook-docusaurus-learnings.md"
+      }
+    },
+    "SRC-AC94D917DBDB": {
+      "id": "SRC-AC94D917DBDB",
+      "url": "http://www.example.com：",
+      "title": "http://www.example.com：",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-16T04:53:52.896Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/facebook-docusaurus-learnings.md",
+        "fileName": "facebook-docusaurus-learnings.md"
+      }
+    },
+    "SRC-B2FF67D7EEE8": {
+      "id": "SRC-B2FF67D7EEE8",
+      "url": "http://www.example.com：\\`",
+      "title": "http://www.example.com：\\`",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-16T04:53:53.037Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/facebook-docusaurus-learnings.md",
+        "fileName": "facebook-docusaurus-learnings.md"
+      }
+    },
+    "SRC-412861519FF2": {
+      "id": "SRC-412861519FF2",
+      "url": "https://u:p@example:80/xyz?qs=",
+      "title": "https://u:p@example:80/xyz?qs=",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-16T04:53:53.193Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/facebook-docusaurus-learnings.md",
+        "fileName": "facebook-docusaurus-learnings.md"
+      }
+    },
+    "SRC-918180B89488": {
+      "id": "SRC-918180B89488",
+      "url": "https://github.com/meta/docusaurus/issues/8641",
+      "title": "https://github.com/meta/docusaurus/issues/8641",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-16T04:53:53.421Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/facebook-docusaurus-learnings.md",
+        "fileName": "facebook-docusaurus-learnings.md"
+      }
+    },
+    "SRC-8BCA6529EC06": {
+      "id": "SRC-8BCA6529EC06",
+      "url": "https://github.com/DefinitelyTyped/DefinitelyTyped/commits/HEAD/types/react",
+      "title": "https://github.com/DefinitelyTyped/DefinitelyTyped/commits/HEAD/types/react",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-16T04:53:53.685Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/facebook-docusaurus-learnings.md",
+        "fileName": "facebook-docusaurus-learnings.md"
+      }
+    },
+    "SRC-C0DC1947646D": {
+      "id": "SRC-C0DC1947646D",
+      "url": "https://central.sonatype.com/artifact/io.github.sceneview/sceneview",
+      "title": "https://central.sonatype.com/artifact/io.github.sceneview/sceneview",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-16T04:53:55.348Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/sceneview-sceneview-learnings.md",
+        "fileName": "sceneview-sceneview-learnings.md"
+      }
+    },
+    "SRC-035687AA4C20": {
+      "id": "SRC-035687AA4C20",
+      "url": "https://img.shields.io/maven-central/v/io.github.sceneview/sceneview?label=Android+3D&logo=android&color=34a853",
+      "title": "https://img.shields.io/maven-central/v/io.github.sceneview/sceneview?label=Android+3D&logo=android&color=34a853",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-16T04:53:55.499Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/sceneview-sceneview-learnings.md",
+        "fileName": "sceneview-sceneview-learnings.md"
+      }
+    },
+    "SRC-FB47484E612F": {
+      "id": "SRC-FB47484E612F",
+      "url": "https://central.sonatype.com/artifact/io.github.sceneview/arsceneview",
+      "title": "https://central.sonatype.com/artifact/io.github.sceneview/arsceneview",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-16T04:53:55.672Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/sceneview-sceneview-learnings.md",
+        "fileName": "sceneview-sceneview-learnings.md"
+      }
+    },
+    "SRC-2D8F1E8DEA4E": {
+      "id": "SRC-2D8F1E8DEA4E",
+      "url": "https://img.shields.io/maven-central/v/io.github.sceneview/arsceneview?label=Android+AR&logo=android&color=34a853",
+      "title": "https://img.shields.io/maven-central/v/io.github.sceneview/arsceneview?label=Android+AR&logo=android&color=34a853",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-16T04:53:55.819Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/sceneview-sceneview-learnings.md",
+        "fileName": "sceneview-sceneview-learnings.md"
+      }
+    },
+    "SRC-F1A2D1C47810": {
+      "id": "SRC-F1A2D1C47810",
+      "url": "https://www.npmjs.com/package/sceneview-web",
+      "title": "https://www.npmjs.com/package/sceneview-web",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-16T04:53:55.972Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/sceneview-sceneview-learnings.md",
+        "fileName": "sceneview-sceneview-learnings.md"
+      }
+    },
+    "SRC-17EEFACE6BDD": {
+      "id": "SRC-17EEFACE6BDD",
+      "url": "https://img.shields.io/npm/v/sceneview-web?label=sceneview-web&logo=javascript&color=f7df1e",
+      "title": "https://img.shields.io/npm/v/sceneview-web?label=sceneview-web&logo=javascript&color=f7df1e",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-16T04:53:56.112Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/sceneview-sceneview-learnings.md",
+        "fileName": "sceneview-sceneview-learnings.md"
+      }
+    },
+    "SRC-82BB63880BB8": {
+      "id": "SRC-82BB63880BB8",
+      "url": "https://www.npmjs.com/package/sceneview-mcp",
+      "title": "https://www.npmjs.com/package/sceneview-mcp",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-16T04:53:56.254Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/sceneview-sceneview-learnings.md",
+        "fileName": "sceneview-sceneview-learnings.md"
+      }
+    },
+    "SRC-FB478B7B3CCD": {
+      "id": "SRC-FB478B7B3CCD",
+      "url": "https://img.shields.io/npm/v/sceneview-mcp?label=MCP&logo=npm&color=d97706",
+      "title": "https://img.shields.io/npm/v/sceneview-mcp?label=MCP&logo=npm&color=d97706",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-16T04:53:56.420Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/sceneview-sceneview-learnings.md",
+        "fileName": "sceneview-sceneview-learnings.md"
+      }
+    },
+    "SRC-7E87A1166106": {
+      "id": "SRC-7E87A1166106",
+      "url": "https://github.com/sceneview/sceneview/actions/workflows/ci.yml",
+      "title": "https://github.com/sceneview/sceneview/actions/workflows/ci.yml",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-16T04:53:56.558Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/sceneview-sceneview-learnings.md",
+        "fileName": "sceneview-sceneview-learnings.md"
+      }
+    },
+    "SRC-7BE79542139E": {
+      "id": "SRC-7BE79542139E",
+      "url": "https://img.shields.io/github/actions/workflow/status/sceneview/sceneview/ci.yml?branch=main&label=CI&logo=github",
+      "title": "https://img.shields.io/github/actions/workflow/status/sceneview/sceneview/ci.yml?branch=main&label=CI&logo=github",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-16T04:53:56.716Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/sceneview-sceneview-learnings.md",
+        "fileName": "sceneview-sceneview-learnings.md"
+      }
+    },
+    "SRC-6797BD200D66": {
+      "id": "SRC-6797BD200D66",
+      "url": "https://img.shields.io/github/license/sceneview/sceneview?color=blue",
+      "title": "https://img.shields.io/github/license/sceneview/sceneview?color=blue",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-16T04:53:56.916Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/sceneview-sceneview-learnings.md",
+        "fileName": "sceneview-sceneview-learnings.md"
+      }
+    },
+    "SRC-534CA6F5A5CD": {
+      "id": "SRC-534CA6F5A5CD",
+      "url": "https://img.shields.io/github/stars/sceneview/sceneview?style=flat&color=yellow&logo=github",
+      "title": "https://img.shields.io/github/stars/sceneview/sceneview?style=flat&color=yellow&logo=github",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-16T04:53:57.078Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/sceneview-sceneview-learnings.md",
+        "fileName": "sceneview-sceneview-learnings.md"
+      }
+    },
+    "SRC-9F1FC09333B2": {
+      "id": "SRC-9F1FC09333B2",
+      "url": "https://sceneview.dev/docs/upgrading-from-2-3",
+      "title": "https://sceneview.dev/docs/upgrading-from-2-3",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-16T04:53:57.215Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/sceneview-sceneview-learnings.md",
+        "fileName": "sceneview-sceneview-learnings.md"
+      }
+    },
+    "SRC-54DFEE69F2A0": {
+      "id": "SRC-54DFEE69F2A0",
+      "url": "https://developer.android.com/guide/practices/page-sizes",
+      "title": "https://developer.android.com/guide/practices/page-sizes",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-16T04:53:57.366Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/sceneview-sceneview-learnings.md",
+        "fileName": "sceneview-sceneview-learnings.md"
+      }
+    },
+    "SRC-0E5B41475B92": {
+      "id": "SRC-0E5B41475B92",
+      "url": "https://central.sonatype/",
+      "title": "https://central.sonatype/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-16T04:53:57.505Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/sceneview-sceneview-learnings.md",
+        "fileName": "sceneview-sceneview-learnings.md"
+      }
+    },
+    "SRC-6D642D206973": {
+      "id": "SRC-6D642D206973",
+      "url": "https://github.com/sceneview/sceneview/blob/main/DEPRECATION.md",
+      "title": "https://github.com/sceneview/sceneview/blob/main/DEPRECATION.md",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-16T04:53:57.646Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/sceneview-sceneview-learnings.md",
+        "fileName": "sceneview-sceneview-learnings.md"
+      }
+    },
+    "SRC-7253B0359F2B": {
+      "id": "SRC-7253B0359F2B",
+      "url": "https://sceneview.dev/llms.txt%60",
+      "title": "https://sceneview.dev/llms.txt%60",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-16T04:53:57.806Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/sceneview-sceneview-learnings.md",
+        "fileName": "sceneview-sceneview-learnings.md"
+      }
+    },
+    "SRC-1858E89C6A03": {
+      "id": "SRC-1858E89C6A03",
+      "url": "https://github.com/sceneview/sceneview.git%60",
+      "title": "https://github.com/sceneview/sceneview.git%60",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-16T04:53:57.944Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/sceneview-sceneview-learnings.md",
+        "fileName": "sceneview-sceneview-learnings.md"
+      }
+    },
+    "SRC-A08FD7C9ACE4": {
+      "id": "SRC-A08FD7C9ACE4",
+      "url": "https://sceneview.dev/%60",
+      "title": "https://sceneview.dev/%60",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-16T04:53:58.095Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/sceneview-sceneview-learnings.md",
+        "fileName": "sceneview-sceneview-learnings.md"
+      }
+    },
+    "SRC-A8BC2A412626": {
+      "id": "SRC-A8BC2A412626",
+      "url": "https://repo1.maven.org/maven2/io/github/sceneview/sceneview/maven-metadata.xml%60",
+      "title": "https://repo1.maven.org/maven2/io/github/sceneview/sceneview/maven-metadata.xml%60",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-16T04:53:58.235Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/sceneview-sceneview-learnings.md",
+        "fileName": "sceneview-sceneview-learnings.md"
+      }
+    },
+    "SRC-83E2E4A500C8": {
+      "id": "SRC-83E2E4A500C8",
+      "url": "https://central.sonatype.com/artifact/io.github.sceneview/sceneview%60",
+      "title": "https://central.sonatype.com/artifact/io.github.sceneview/sceneview%60",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-16T04:53:58.376Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/sceneview-sceneview-learnings.md",
+        "fileName": "sceneview-sceneview-learnings.md"
+      }
+    },
+    "SRC-17CD1F5BD8B3": {
+      "id": "SRC-17CD1F5BD8B3",
+      "url": "https://sceneview.dev/docs/upgrading-from-2-3/%60",
+      "title": "https://sceneview.dev/docs/upgrading-from-2-3/%60",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-16T04:53:58.540Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/sceneview-sceneview-learnings.md",
+        "fileName": "sceneview-sceneview-learnings.md"
       }
     }
   }

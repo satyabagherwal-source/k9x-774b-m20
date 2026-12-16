@@ -19338,3 +19338,6 @@ Every entry in this ledger must capture:
 | `learn-github-gocd-gocd` | `https://github.com/gocd/gocd` | `635f7a86` | Multi-dimensional audit evidence | 2026-12-16T04:28:34.027Z |
 | `learn-github-risingwavelabs-risingwave` | `https://github.com/risingwavelabs/risingwave` | `50817c24` | Multi-dimensional audit evidence | 2026-12-16T04:28:39.397Z |
 | `learn-github-wquguru-cicada` | `https://github.com/wquguru/cicada` | `31c64423` | Multi-dimensional audit evidence | 2026-12-16T04:42:09.153Z |
+| `learn-github-indexable-inc-blaze` | `https://github.com/indexable-inc/blaze` | `7e63f4ed` | Multi-dimensional audit evidence | 2026-12-16T04:53:39.965Z |
+| `learn-github-meta-docusaurus` | `https://github.com/facebook/docusaurus` | `30c5a951` | Multi-dimensional audit evidence | 2026-12-16T04:53:43.087Z |
+| `learn-github-sceneview-sceneview` | `https://github.com/sceneview/sceneview` | `d31d7096` | Multi-dimensional audit evidence | 2026-12-16T04:53:44.676Z |

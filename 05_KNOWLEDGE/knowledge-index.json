@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-16T04:42:20.300Z",
+  "last_updated": "2026-12-16T04:53:59.617Z",
   "total_verified_learnings": 9330,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 36398,
+  "total_items": 36408,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -229312,8 +229312,8 @@
       "slug": "sceneview-sceneview",
       "platform": "github",
       "source_url": "https://github.com/sceneview/sceneview",
-      "source_version": "b87439ef",
-      "content_hash": "69fd4750fc2ce421d956ccdd40996ed536461eccf3b5603d1d304e61bdfdfe06",
+      "source_version": "d31d7096",
+      "content_hash": "94beb5c6a6d8bec42865a66db64418b5d9c230fd0140bdabe2b652b3306c64b0",
       "dossier_path": "07_PROJECT_LEARNING/sceneview-sceneview-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/sceneview-sceneview-learnings.md",
       "promoted_rules": [
@@ -229361,6 +229361,11 @@
           "number": 13065,
           "title": "rememberSplatCloud returns null instead of crashing on an oversized or f",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14315,
+          "title": "SceneView 4.x first in llms.txt, llms-full.txt, README and quickstart",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -229368,7 +229373,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T06:14:12.440Z",
+      "verified_at": "2026-12-16T04:53:44.288Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -229422,10 +229427,10 @@
       "relative_path": "08_VERIFICATION/sceneview-sceneview-verification-protocol-empirical-defect-shield-for-sceneview-.md",
       "title": "Verification Protocol: Empirical Defect Shield for sceneview/sceneview",
       "repository": "sceneview/sceneview",
-      "source_version": "b87439ef",
-      "content_hash": "28233563ba56e3eac65f6d2f05d428831d9fcfc566cb04e136c577a028c06208",
+      "source_version": "d31d7096",
+      "content_hash": "3a958402357daa76305905da78687038de7988fe6f8aba36854a479a9deaf8f4",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T06:14:13.625Z"
+      "persisted_at": "2026-12-16T04:53:45.679Z"
     },
     "learn-github-higress-group-higress": {
       "learning_id": "learn-github-higress-group-higress",
@@ -229978,9 +229983,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for sceneview-sceneview-learnings",
       "repository": "sceneview-sceneview-learnings",
       "source_version": "HEAD",
-      "content_hash": "fdbfac227400c86f758ee070b03ed9efab05fb0ade3d752dd3e7c989497ad53d",
+      "content_hash": "6eaa2de66674c2f0ec8082c6f960fbff416c9349733cbcbb2c0de0a61324554c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T06:14:22.716Z"
+      "persisted_at": "2026-12-16T04:53:59.617Z"
     },
     "candidate_directive-mcp-server-preserve-proxy-tool-input-schemas": {
       "item_id": "candidate_directive-mcp-server-preserve-proxy-tool-input-schemas",
@@ -293159,8 +293164,8 @@
       "slug": "facebook-docusaurus",
       "platform": "github",
       "source_url": "https://github.com/facebook/docusaurus",
-      "source_version": "1223ca77",
-      "content_hash": "a596410e768cf7fc580fbe5d13a8835de97c5c55c32b97302265394a48f005b6",
+      "source_version": "30c5a951",
+      "content_hash": "3c55b93b0c8f9b5f1f826ca8d1bff3b618e8e42acce2000e4984616f59c4a88c",
       "dossier_path": "07_PROJECT_LEARNING/facebook-docusaurus-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/facebook-docusaurus-learnings.md",
       "promoted_rules": [
@@ -293183,6 +293188,11 @@
           "number": 12031,
           "title": "drop webpackbar, use webpack's built-in ProgressPlugin bar",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14314,
+          "title": "report invalid Markdown link and image URLs instead of crashing",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -293190,7 +293200,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-08T02:22:50.967Z",
+      "verified_at": "2026-12-16T04:53:42.712Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -293269,9 +293279,9 @@
       "title": "Technical Construction Intelligence: facebook-docusaurus-learnings Core Invariants",
       "repository": "facebook-docusaurus-learnings",
       "source_version": "HEAD",
-      "content_hash": "ced25eb008d5fef43f9405e726cdbda7e9098311ddd31e645479f1249978fa52",
+      "content_hash": "f838f02092562a6f01660672ce8b202ba445c29fc02e1380f191ee6c46c1c52b",
       "domain_letter": "H",
-      "persisted_at": "2026-12-08T02:23:10.337Z"
+      "persisted_at": "2026-12-16T04:53:54.528Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-facebook-docusaurus-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-facebook-docusaurus-learnings",
@@ -293281,9 +293291,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for facebook-docusaurus-learnings",
       "repository": "facebook-docusaurus-learnings",
       "source_version": "HEAD",
-      "content_hash": "23ddca9a60cdbf4d6a05cf10fe50b273d9c9fbb2edf671dc1f6fb93dfdc6d2d5",
+      "content_hash": "5854e79ff34ac3b1edcd824960b3ec401f0f2c19494dab8720470fcd41466e1c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T02:23:10.589Z"
+      "persisted_at": "2026-12-16T04:53:54.802Z"
     },
     "rule-8973": {
       "learning_id": "rule-8973",
@@ -356791,8 +356801,8 @@
       "slug": "indexable-inc-blaze",
       "platform": "github",
       "source_url": "https://github.com/indexable-inc/blaze",
-      "source_version": "c7335c71",
-      "content_hash": "c72d0de7ea7453ad0081f79f386f530f93969b788eeb5c62e5bd412375362562",
+      "source_version": "7e63f4ed",
+      "content_hash": "2e247c10e30d98807fcd0486e01bf3c3d97552505181c605d088353187262f04",
       "dossier_path": "07_PROJECT_LEARNING/indexable-inc-blaze-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/indexable-inc-blaze-learnings.md",
       "promoted_rules": [
@@ -356870,6 +356880,11 @@
           "number": 14017,
           "title": "cli,emit,air): eliminate all 3 Top-1k crashes (chrono-tz, metrics, castaway) & T",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14313,
+          "title": "lir,mem,unit-graph): unroll/bce/resolve/thp bugfixes, pure intrinsics, and float",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -356877,7 +356892,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-14T16:50:46.096Z",
+      "verified_at": "2026-12-16T04:53:39.562Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -356919,10 +356934,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-indexable-inc-blaze-quality-verification-intelligence-indexable-inc-blaze-core-i.md",
       "title": "Quality & Verification Intelligence: indexable-inc/blaze Core Invariants",
       "repository": "indexable-inc/blaze",
-      "source_version": "f4ea70bd",
-      "content_hash": "b14fd73103b97cf3fbed2550d5fe50b2d6f03f2f6f8cecc701168adafa29d25a",
+      "source_version": "7e63f4ed",
+      "content_hash": "7090608f9536626680113ae82e9762772b008f674b83137ff4b597b5c6021867",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T20:22:46.026Z"
+      "persisted_at": "2026-12-16T04:53:40.635Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-indexable-inc-blaze": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-indexable-inc-blaze",
@@ -356943,10 +356958,10 @@
       "relative_path": "08_VERIFICATION/indexable-inc-blaze-verification-protocol-empirical-defect-shield-for-indexable-.md",
       "title": "Verification Protocol: Empirical Defect Shield for indexable-inc/blaze",
       "repository": "indexable-inc/blaze",
-      "source_version": "c7335c71",
-      "content_hash": "49b667069541af981a68ce312dc82ba2f5b2c129ba28e32b07df0c5c840ed412",
+      "source_version": "7e63f4ed",
+      "content_hash": "5fa2d207b838148745843c41c7bc3e489c31beb0fd2703b044931ea2b919932b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-14T16:50:47.814Z"
+      "persisted_at": "2026-12-16T04:53:40.925Z"
     },
     "rule-10309": {
       "learning_id": "rule-10309",
@@ -356982,9 +356997,9 @@
       "title": "Quality & Verification Intelligence: indexable-inc-blaze-learnings Core Invariants",
       "repository": "indexable-inc-blaze-learnings",
       "source_version": "HEAD",
-      "content_hash": "dc5389df81502ae7d30f9ce3238aea80e116d4f25957e5392a0e0b569b20d659",
+      "content_hash": "caeb42f3d18f38ca138b64116cb486c809d8575893a320442a3ada31525c84f6",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T20:22:58.014Z"
+      "persisted_at": "2026-12-16T04:53:49.699Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-indexable-inc-blaze-learnings": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-indexable-inc-blaze-learnings",
@@ -357006,9 +357021,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for indexable-inc-blaze-learnings",
       "repository": "indexable-inc-blaze-learnings",
       "source_version": "HEAD",
-      "content_hash": "cfeb1918520579985f7e23d12451fd53f6ba1b2acd2d4a3f1f5265989ca6ee5d",
+      "content_hash": "55d0d4b98ae8abb075b50bcf87b02a8bf0ba43e0e2f8e0f64f5b8287476a2107",
       "domain_letter": "K",
-      "persisted_at": "2026-12-14T16:51:04.844Z"
+      "persisted_at": "2026-12-16T04:53:49.978Z"
     },
     "candidate_directive-media-default-openai-transcription-to-gpt-transcribe-ahead-of-the-model-shutdo": {
       "item_id": "candidate_directive-media-default-openai-transcription-to-gpt-transcribe-ahead-of-the-model-shutdo",
@@ -509547,6 +509562,132 @@
       "content_hash": "8bdcd45c167e17c9f3f356be645c1d6c147574cc9b731a683e9a00d21752782d",
       "domain_letter": "G",
       "persisted_at": "2026-12-16T04:42:14.950Z"
+    },
+    "rule-14313": {
+      "learning_id": "rule-14313",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14313,
+      "title": "lir,mem,unit-graph): unroll/bce/resolve/thp bugfixes, pure intrinsics, and float",
+      "source_url": "https://github.com/indexable-inc/blaze",
+      "source_version": "7e63f4ed",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-16T04:53:39.563Z"
+    },
+    "candidate_directive-lir-mem-unit-graph-unroll-bce-resolve-thp-bugfixes-pure-intrinsics-and-float": {
+      "item_id": "candidate_directive-lir-mem-unit-graph-unroll-bce-resolve-thp-bugfixes-pure-intrinsics-and-float",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-NXKY-lir-mem-unit-graph-unroll-bce-resolve-thp-bugfixes-pure-intrinsics-and-float.md",
+      "title": "lir,mem,unit-graph): unroll/bce/resolve/thp bugfixes, pure intrinsics, and float",
+      "repository": "indexable-inc-blaze-learnings",
+      "source_version": "HEAD",
+      "content_hash": "b37a206f8a8eafd21eb11fd28661534a6d253190e03a3b3b44f0a9506f799efc",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-16T04:53:49.379Z"
+    },
+    "rule-14314": {
+      "learning_id": "rule-14314",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14314,
+      "title": "report invalid Markdown link and image URLs instead of crashing",
+      "source_url": "https://github.com/facebook/docusaurus",
+      "source_version": "30c5a951",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-16T04:53:42.712Z"
+    },
+    "candidate_directive-report-invalid-markdown-link-and-image-urls-instead-of-crashing": {
+      "item_id": "candidate_directive-report-invalid-markdown-link-and-image-urls-instead-of-crashing",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-NT0P-report-invalid-markdown-link-and-image-urls-instead-of-crashing.md",
+      "title": "report invalid Markdown link and image URLs instead of crashing",
+      "repository": "meta/docusaurus",
+      "source_version": "30c5a951",
+      "content_hash": "5055971f2eaf2b5ce80cc15eb179c9c98679cf248b1bddeb9ae6d6dcb408640c",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-16T04:53:43.467Z"
+    },
+    "rule-14315": {
+      "learning_id": "rule-14315",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14315,
+      "title": "SceneView 4.x first in llms.txt, llms-full.txt, README and quickstart",
+      "source_url": "https://github.com/sceneview/sceneview",
+      "source_version": "d31d7096",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-16T04:53:44.288Z"
+    },
+    "candidate_directive-sceneview-4-x-first-in-llms-txt-llms-full-txt-readme-and-quickstart": {
+      "item_id": "candidate_directive-sceneview-4-x-first-in-llms-txt-llms-full-txt-readme-and-quickstart",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-NU89-sceneview-4-x-first-in-llms-txt-llms-full-txt-readme-and-quickstart.md",
+      "title": "SceneView 4.x first in llms.txt, llms-full.txt, README and quickstart",
+      "repository": "sceneview/sceneview",
+      "source_version": "d31d7096",
+      "content_hash": "112b25c79653068f0fc96a6ec8a64d19083d46067bef87b1ac3fcb50a8988ce9",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-16T04:53:45.034Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-sceneview-sceneview-core-invariants": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-sceneview-sceneview-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-sceneview-sceneview-technical-construction-intelligence-sceneview-sceneview-core.md",
+      "title": "Technical Construction Intelligence: sceneview/sceneview Core Invariants",
+      "repository": "sceneview/sceneview",
+      "source_version": "d31d7096",
+      "content_hash": "aaeee159a5c62b3ba396f4fae04011a8a0c1f4670986b88d07ef24e5356e8264",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-16T04:53:45.338Z"
+    },
+    "candidate_directive-mdx-loader-report-invalid-markdown-link-and-image-urls-instead-of-crashing": {
+      "item_id": "candidate_directive-mdx-loader-report-invalid-markdown-link-and-image-urls-instead-of-crashing",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-O1BU-mdx-loader-report-invalid-markdown-link-and-image-urls-instead-of-crashing.md",
+      "title": "mdx-loader): report invalid Markdown link and image URLs instead of crashing",
+      "repository": "facebook-docusaurus-learnings",
+      "source_version": "HEAD",
+      "content_hash": "9272eb2c20dd5d5c40dccf6cf07b7c90c5f8ef5ddb7c17c992903779f671aaa2",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-16T04:53:54.235Z"
+    },
+    "candidate_directive-docs-sceneview-4-x-first-in-llms-txt-llms-full-txt-readme-and-quickstart": {
+      "item_id": "candidate_directive-docs-sceneview-4-x-first-in-llms-txt-llms-full-txt-readme-and-quickstart",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-O50P-docs-sceneview-4-x-first-in-llms-txt-llms-full-txt-readme-and-quickstart.md",
+      "title": "docs: SceneView 4.x first in llms.txt, llms-full.txt, README and quickstart",
+      "repository": "sceneview-sceneview-learnings",
+      "source_version": "HEAD",
+      "content_hash": "d968c18956920c61bc7d5550452dc7867e0169083fd7de951f90b468908b2886",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-16T04:53:59.018Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-sceneview-sceneview-learnings-core-invariant": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-sceneview-sceneview-learnings-core-invariant",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-sceneview-sceneview-learnings-technical-construction-intelligence-sceneview-scen.md",
+      "title": "Technical Construction Intelligence: sceneview-sceneview-learnings Core Invariants",
+      "repository": "sceneview-sceneview-learnings",
+      "source_version": "HEAD",
+      "content_hash": "673326892c097f55664adfbbf336be87a24c330a65e629801011f33fe108a720",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-16T04:53:59.334Z"
     }
   },
   "ai-builder-brain": {

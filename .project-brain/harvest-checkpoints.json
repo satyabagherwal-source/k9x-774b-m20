@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-16T04:42:09.165Z",
+  "last_updated": "2026-12-16T04:53:44.686Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -17466,14 +17466,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-meta-docusaurus",
-      "content_hash": "a596410e768cf7fc580fbe5d13a8835de97c5c55c32b97302265394a48f005b6",
-      "verified_at": "2026-12-08T02:22:51.368Z",
+      "content_hash": "3c55b93b0c8f9b5f1f826ca8d1bff3b618e8e42acce2000e4984616f59c4a88c",
+      "verified_at": "2026-12-16T04:53:43.096Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T02:22:51.368Z"
+      "last_updated": "2026-12-16T04:53:43.096Z"
     },
     "krishhgg/Insomnia": {
       "repository": "krishhgg/Insomnia",
@@ -18441,14 +18441,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-sceneview-sceneview",
-      "content_hash": "69fd4750fc2ce421d956ccdd40996ed536461eccf3b5603d1d304e61bdfdfe06",
-      "verified_at": "2026-12-09T06:14:12.769Z",
+      "content_hash": "94beb5c6a6d8bec42865a66db64418b5d9c230fd0140bdabe2b652b3306c64b0",
+      "verified_at": "2026-12-16T04:53:44.685Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T06:14:12.769Z"
+      "last_updated": "2026-12-16T04:53:44.685Z"
     },
     "tencent/Qwen3.8-27B-DSpine-b16": {
       "repository": "tencent/Qwen3.8-27B-DSpine-b16",
@@ -20151,14 +20151,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-indexable-inc-blaze",
-      "content_hash": "c72d0de7ea7453ad0081f79f386f530f93969b788eeb5c62e5bd412375362562",
-      "verified_at": "2026-12-14T16:50:46.566Z",
+      "content_hash": "2e247c10e30d98807fcd0486e01bf3c3d97552505181c605d088353187262f04",
+      "verified_at": "2026-12-16T04:53:39.974Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-14T16:50:46.566Z"
+      "last_updated": "2026-12-16T04:53:39.974Z"
     },
     "Aleph-Alpha/Kolibri-1.1": {
       "repository": "Aleph-Alpha/Kolibri-1.1",

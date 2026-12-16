@@ -2143,10 +2143,10 @@
     "repository": "meta/docusaurus",
     "platform": "github",
     "sourceUrl": "https://github.com/facebook/docusaurus",
-    "sourceVersion": "1223ca77",
+    "sourceVersion": "30c5a951",
     "license": "MIT",
-    "contentHash": "a596410e768cf7fc580fbe5d13a8835de97c5c55c32b97302265394a48f005b6",
-    "lastHarvestedAt": "2026-12-08T02:22:51.287Z",
+    "contentHash": "3c55b93b0c8f9b5f1f826ca8d1bff3b618e8e42acce2000e4984616f59c4a88c",
+    "lastHarvestedAt": "2026-12-16T04:53:43.087Z",
     "learningId": "learn-github-meta-docusaurus"
   },
   "tabbyml-tabby": {
@@ -12253,10 +12253,10 @@
     "repository": "sceneview/sceneview",
     "platform": "github",
     "sourceUrl": "https://github.com/sceneview/sceneview",
-    "sourceVersion": "b87439ef",
+    "sourceVersion": "d31d7096",
     "license": "Apache-2.0",
-    "contentHash": "69fd4750fc2ce421d956ccdd40996ed536461eccf3b5603d1d304e61bdfdfe06",
-    "lastHarvestedAt": "2026-12-09T06:14:12.760Z",
+    "contentHash": "94beb5c6a6d8bec42865a66db64418b5d9c230fd0140bdabe2b652b3306c64b0",
+    "lastHarvestedAt": "2026-12-16T04:53:44.676Z",
     "learningId": "learn-github-sceneview-sceneview"
   },
   "hf-tencent-qwen3.8-27b-dspine-b16": {
@@ -13353,10 +13353,10 @@
     "repository": "indexable-inc/blaze",
     "platform": "github",
     "sourceUrl": "https://github.com/indexable-inc/blaze",
-    "sourceVersion": "c7335c71",
+    "sourceVersion": "7e63f4ed",
     "license": "Apache-2.0",
-    "contentHash": "c72d0de7ea7453ad0081f79f386f530f93969b788eeb5c62e5bd412375362562",
-    "lastHarvestedAt": "2026-12-14T16:50:46.549Z",
+    "contentHash": "2e247c10e30d98807fcd0486e01bf3c3d97552505181c605d088353187262f04",
+    "lastHarvestedAt": "2026-12-16T04:53:39.965Z",
     "learningId": "learn-github-indexable-inc-blaze"
   },
   "hf-aleph-alpha-kolibri-1.1": {

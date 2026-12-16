@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-16T04:42:09.160Z",
-  "total_cycles_completed": 18174,
-  "total_learnings_persisted": 18174,
-  "total_rules_promoted": 15493,
+  "last_updated": "2026-12-16T04:53:44.683Z",
+  "total_cycles_completed": 18177,
+  "total_learnings_persisted": 18177,
+  "total_rules_promoted": 15496,
   "history": [
-    {
-      "timestamp": "2026-12-15T08:20:02.615Z",
-      "repository": "vespa-engine/vespa",
-      "learningId": "learn-github-vespa-engine-vespa",
-      "promotedRulesCount": 3,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-15T08:50:20.237Z",
-      "repository": "oblador/hush",
-      "learningId": "learn-github-oblador-hush",
-      "promotedRulesCount": 3,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-15T09:11:21.291Z",
-      "repository": "genkit-ai/genkit",
-      "learningId": "learn-github-genkit-ai-genkit",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-15T09:11:28.513Z",
       "repository": "actions/actions-runner-controller",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-16T04:42:09.160Z",
       "repository": "wquguru/cicada",
       "learningId": "learn-github-wquguru-cicada",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-16T04:53:39.972Z",
+      "repository": "indexable-inc/blaze",
+      "learningId": "learn-github-indexable-inc-blaze",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-16T04:53:43.093Z",
+      "repository": "meta/docusaurus",
+      "learningId": "learn-github-meta-docusaurus",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-16T04:53:44.683Z",
+      "repository": "sceneview/sceneview",
+      "learningId": "learn-github-sceneview-sceneview",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

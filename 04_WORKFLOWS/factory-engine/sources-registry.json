@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-16T04:42:13.694Z",
-    "lastVerified": "2026-12-16T04:42:13.694Z",
+    "lastChecked": "2026-12-16T04:53:48.666Z",
+    "lastVerified": "2026-12-16T04:53:48.666Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -232,9 +232,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-16T04:04:40.697Z",
+    "lastChecked": "2026-12-16T04:53:48.658Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-16T04:04:40.697Z"
+    "lastVerified": "2026-12-16T04:53:48.658Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -892,9 +892,9 @@
   "bee-san-ciphey": {
     "name": "Ciphey",
     "officialUrl": "https://github.com/bee-san/Ciphey",
-    "lastChecked": "2026-12-15T22:54:07.640Z",
+    "lastChecked": "2026-12-16T04:53:43.906Z",
     "revisionIdentifier": "c500baff",
-    "lastVerified": "2026-12-15T22:54:07.640Z"
+    "lastVerified": "2026-12-16T04:53:43.906Z"
   },
   "weaviate-weaviate": {
     "name": "weaviate/weaviate",
@@ -4017,9 +4017,9 @@
   "erikgrinaker-toydb": {
     "name": "toydb",
     "officialUrl": "https://github.com/erikgrinaker/toydb",
-    "lastChecked": "2026-12-15T00:10:01.755Z",
+    "lastChecked": "2026-12-16T04:53:46.414Z",
     "revisionIdentifier": "2d7cd32e",
-    "lastVerified": "2026-12-15T00:10:01.755Z"
+    "lastVerified": "2026-12-16T04:53:46.414Z"
   },
   "kucherenko-jscpd": {
     "name": "jscpd",
@@ -5321,12 +5321,12 @@
     "lastVerified": "2026-12-14T00:36:14.746Z"
   },
   "goss-org-goss": {
-    "name": "goss-org/goss",
+    "name": "goss",
     "officialUrl": "https://github.com/goss-org/goss",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-15T02:21:39.100Z",
-    "lastVerified": "2026-12-15T02:21:39.100Z",
+    "lastChecked": "2026-12-16T04:53:41.620Z",
+    "lastVerified": "2026-12-16T04:53:41.620Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-goss-org-goss",
@@ -5335,7 +5335,8 @@
     "recentFixesCount": 3,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "2862c50c"
   },
   "apple-foundationdb": {
     "name": "apple/foundationdb",
@@ -8550,14 +8551,14 @@
     "officialUrl": "https://github.com/indexable-inc/blaze",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-14T16:50:44.515Z",
-    "lastVerified": "2026-12-14T16:50:44.515Z",
+    "lastChecked": "2026-12-16T04:53:38.106Z",
+    "lastVerified": "2026-12-16T04:53:38.106Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-indexable-inc-blaze",
-    "contentHash": "c72d0de7ea7453ad0081f79f386f530f93969b788eeb5c62e5bd412375362562",
+    "contentHash": "2e247c10e30d98807fcd0486e01bf3c3d97552505181c605d088353187262f04",
     "promotedRulesCount": 1,
-    "recentFixesCount": 15,
+    "recentFixesCount": 14,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -11630,6 +11631,40 @@
     "contentHash": "16ab2818bd74569316f745f91f3f26b2c649a20d356f9b269e32b3f14fab5be7",
     "promotedRulesCount": 1,
     "recentFixesCount": 0,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "facebook-docusaurus": {
+    "name": "meta/docusaurus",
+    "officialUrl": "https://github.com/facebook/docusaurus",
+    "sourceType": "github",
+    "technology": "TypeScript",
+    "lastChecked": "2026-12-16T04:53:41.397Z",
+    "lastVerified": "2026-12-16T04:53:41.397Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-meta-docusaurus",
+    "contentHash": "3c55b93b0c8f9b5f1f826ca8d1bff3b618e8e42acce2000e4984616f59c4a88c",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 4,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "sceneview-sceneview": {
+    "name": "sceneview/sceneview",
+    "officialUrl": "https://github.com/sceneview/sceneview",
+    "sourceType": "github",
+    "technology": "Kotlin",
+    "lastChecked": "2026-12-16T04:53:42.890Z",
+    "lastVerified": "2026-12-16T04:53:42.890Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-sceneview-sceneview",
+    "contentHash": "94beb5c6a6d8bec42865a66db64418b5d9c230fd0140bdabe2b652b3306c64b0",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 6,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"

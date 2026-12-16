@@ -19305,3 +19305,6 @@
 | `CYCLE-20261216-RGBQ` | `2026-12-16T04:28:34.022Z` | `gocd/gocd` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14310` | Yes (`72e3e191...`) |
 | `CYCLE-20261216-RKGW` | `2026-12-16T04:28:39.392Z` | `risingwavelabs/risingwave` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14311` | Yes (`b39f6815...`) |
 | `CYCLE-20261216-8XA3` | `2026-12-16T04:42:09.147Z` | `wquguru/cicada` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14312` | Yes (`16ab2818...`) |
+| `CYCLE-20261216-NQBB` | `2026-12-16T04:53:39.959Z` | `indexable-inc/blaze` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14313` | Yes (`2e247c10...`) |
+| `CYCLE-20261216-NSQ1` | `2026-12-16T04:53:43.081Z` | `meta/docusaurus` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14314` | Yes (`3c55b93b...`) |
+| `CYCLE-20261216-NTY6` | `2026-12-16T04:53:44.670Z` | `sceneview/sceneview` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14315` | Yes (`94beb5c6...`) |

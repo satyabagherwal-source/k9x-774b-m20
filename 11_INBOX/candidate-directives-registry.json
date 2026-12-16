@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-16T04:42:19.215Z",
+  "last_updated": "2026-12-16T04:53:59.018Z",
   "directives": [
     {
       "id": "CD-001",
@@ -52098,15 +52098,15 @@
       "staged_date": "2026-11-24"
     },
     {
-      "id": "CD-NQL9",
-      "directive_title": "skip decoding rows of tables outside the pipe",
-      "source_repo": "PeerDB-io/peerdb",
-      "source_commit": "73bf425f",
-      "staged_file": "11_INBOX/candidate-directives/CD-NQL9-skip-decoding-rows-of-tables-outside-the-pipe.md",
-      "status": "STAGED_FOR_REVIEW",
-      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
-      "date_staged": "2026-11-24",
-      "domain_letter": "G"
+      "id": "CD-NXKY",
+      "directive_title": "lir,mem,unit-graph): unroll/bce/resolve/thp bugfixes, pure intrinsics, and float",
+      "source_repo": "indexable-inc-blaze-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-NXKY-lir-mem-unit-graph-unroll-bce-resolve-thp-bugfixes-pure-intrinsics-and-float.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-16",
+      "domain_letter": "K"
     },
     {
       "id": "CD-NV8U",
@@ -154745,6 +154745,59 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-5696DD-stream-popover-fix-missing-archive-icon-.md",
       "staged_date": "2026-12-16"
+    },
+    {
+      "id": "CD-NT0P",
+      "directive_title": "report invalid Markdown link and image URLs instead of crashing",
+      "source_repo": "meta/docusaurus",
+      "source_commit": "30c5a951",
+      "staged_file": "11_INBOX/candidate-directives/CD-NT0P-report-invalid-markdown-link-and-image-urls-instead-of-crashing.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-16",
+      "domain_letter": "I"
+    },
+    {
+      "id": "CD-NU89",
+      "directive_title": "SceneView 4.x first in llms.txt, llms-full.txt, README and quickstart",
+      "source_repo": "sceneview/sceneview",
+      "source_commit": "d31d7096",
+      "staged_file": "11_INBOX/candidate-directives/CD-NU89-sceneview-4-x-first-in-llms-txt-llms-full-txt-readme-and-quickstart.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-16",
+      "domain_letter": "I"
+    },
+    {
+      "id": "CD-REV-218831",
+      "directive_title": "lir,mem,unit-graph): unroll/bce/resolve/thp bugfixes, pure intrinsics, and float",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "indexable-inc-blaze",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-218831-lir-mem-unit-graph-unroll-bce-resolve-th.md",
+      "staged_date": "2026-12-16"
+    },
+    {
+      "id": "CD-O1BU",
+      "directive_title": "mdx-loader): report invalid Markdown link and image URLs instead of crashing",
+      "source_repo": "facebook-docusaurus-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-O1BU-mdx-loader-report-invalid-markdown-link-and-image-urls-instead-of-crashing.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-16",
+      "domain_letter": "I"
+    },
+    {
+      "id": "CD-O50P",
+      "directive_title": "docs: SceneView 4.x first in llms.txt, llms-full.txt, README and quickstart",
+      "source_repo": "sceneview-sceneview-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-O50P-docs-sceneview-4-x-first-in-llms-txt-llms-full-txt-readme-and-quickstart.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-16",
+      "domain_letter": "I"
     }
   ]
 }
