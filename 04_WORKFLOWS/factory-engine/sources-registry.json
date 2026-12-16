@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-16T12:25:51.300Z",
-    "lastVerified": "2026-12-16T12:25:51.300Z",
+    "lastChecked": "2026-12-16T12:50:53.000Z",
+    "lastVerified": "2026-12-16T12:50:53.001Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -100,9 +100,9 @@
   "stakater-reloader": {
     "name": "Reloader",
     "officialUrl": "https://github.com/stakater/Reloader",
-    "lastChecked": "2026-12-15T08:17:53.335Z",
+    "lastChecked": "2026-12-16T12:50:36.256Z",
     "revisionIdentifier": "627abc28",
-    "lastVerified": "2026-12-15T08:17:53.335Z"
+    "lastVerified": "2026-12-16T12:50:36.256Z"
   },
   "gravitl-netmaker": {
     "name": "gravitl/netmaker",
@@ -230,9 +230,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-16T11:13:10.014Z",
+    "lastChecked": "2026-12-16T12:50:43.603Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-16T11:13:10.014Z"
+    "lastVerified": "2026-12-16T12:50:43.603Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -630,14 +630,14 @@
     "officialUrl": "https://github.com/expo/expo",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-13T07:56:43.813Z",
-    "lastVerified": "2026-12-13T07:56:43.813Z",
+    "lastChecked": "2026-12-16T12:50:39.805Z",
+    "lastVerified": "2026-12-16T12:50:39.805Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-expo-expo",
-    "contentHash": "4aaa80bc8354e4b8b719a6478e9345087acbe6857fef6149473604f3a381b5ef",
+    "contentHash": "8762bfda1fc7bd6cfea686ef58db2c1d25161c9fc84e7b5293c462e4e03608a0",
     "promotedRulesCount": 1,
-    "recentFixesCount": 8,
+    "recentFixesCount": 11,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -898,9 +898,9 @@
   "bee-san-ciphey": {
     "name": "Ciphey",
     "officialUrl": "https://github.com/bee-san/Ciphey",
-    "lastChecked": "2026-12-16T04:53:43.906Z",
+    "lastChecked": "2026-12-16T12:50:38.447Z",
     "revisionIdentifier": "c500baff",
-    "lastVerified": "2026-12-16T04:53:43.906Z"
+    "lastVerified": "2026-12-16T12:50:38.447Z"
   },
   "weaviate-weaviate": {
     "name": "weaviate/weaviate",
@@ -1995,9 +1995,9 @@
   "sayanarijit-xplr": {
     "name": "xplr",
     "officialUrl": "https://github.com/sayanarijit/xplr",
-    "lastChecked": "2026-12-14T23:21:36.365Z",
+    "lastChecked": "2026-12-16T12:50:28.423Z",
     "revisionIdentifier": "e91f74b1",
-    "lastVerified": "2026-12-14T23:21:36.365Z"
+    "lastVerified": "2026-12-16T12:50:28.423Z"
   },
   "hf-altworld-hemmingway-1": {
     "name": "HemmingwayAI/Hemmingway-1",
@@ -5774,14 +5774,14 @@
     "officialUrl": "https://github.com/yugabyte/yugabyte-db",
     "sourceType": "github",
     "technology": "C",
-    "lastChecked": "2026-12-15T06:01:22.149Z",
-    "lastVerified": "2026-12-15T06:01:22.149Z",
+    "lastChecked": "2026-12-16T12:50:47.615Z",
+    "lastVerified": "2026-12-16T12:50:47.615Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-yugabyte-yugabyte-db",
-    "contentHash": "9b022762dbfe130d71d7b844e25331b6ba3352c3a096c3238428f69d573199f2",
+    "contentHash": "36b6c801f078b54fd8966661a7a81b3571078b18331fbc8d6111a515104a9274",
     "promotedRulesCount": 1,
-    "recentFixesCount": 0,
+    "recentFixesCount": 3,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -12547,6 +12547,23 @@
     "learningId": "learn-huggingface-nanbeige-nanbeige4-3-33b",
     "contentHash": "715a59f77a080de3f819cee05957b9b00b0342b1388909e0e0861fbe4dc761f5",
     "promotedRulesCount": 3,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-briaai-fibo-2.0-dev": {
+    "name": "briaai/Fibo-2.0-dev",
+    "officialUrl": "https://huggingface.co/briaai/Fibo-2.0-dev",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-16T12:50:31.367Z",
+    "lastVerified": "2026-12-16T12:50:31.367Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-briaai-fibo-2-0-dev",
+    "contentHash": "117fac8dbb7c736eaaae2bd6988b5389a9b93bbd9c08957953e98aaf5c59c893",
+    "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
     "verificationMethod": "public-api-audit",

@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-16T12:26:27.325Z",
+  "last_updated": "2026-12-16T12:50:57.819Z",
   "total_verified_learnings": 9333,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 36719,
+  "total_items": 36723,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -114842,10 +114842,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-expo-expo-technical-construction-intelligence-expo-expo-core-invariants.md",
       "title": "Technical Construction Intelligence: expo/expo Core Invariants",
       "repository": "expo/expo",
-      "source_version": "ff75b191",
-      "content_hash": "3db5f1ffe882eff80e5805c3b331ce9fb5e02cca98eb4b767700e05d78fcc60c",
+      "source_version": "9d0400c8",
+      "content_hash": "ebf67f0fa7abec54e1dff35c644c0adfb1687a2f527f621a1caeca6ae1403383",
       "domain_letter": "H",
-      "persisted_at": "2026-12-13T07:56:46.010Z"
+      "persisted_at": "2026-12-16T12:50:42.135Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-expo-expo": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-expo-expo",
@@ -114854,10 +114854,10 @@
       "relative_path": "08_VERIFICATION/expo-expo-verification-protocol-empirical-defect-shield-for-expo-expo.md",
       "title": "Verification Protocol: Empirical Defect Shield for expo/expo",
       "repository": "expo/expo",
-      "source_version": "ff75b191",
-      "content_hash": "081a2c61e1d0140df36f3559d7841f895647beed7f7ba1274bf983ccf8db4769",
+      "source_version": "9d0400c8",
+      "content_hash": "cb21bfcef583e3bd46afd8987bc11a0e63ecd06813d1a5edf50c55161e2ca1bd",
       "domain_letter": "K",
-      "persisted_at": "2026-12-13T07:56:46.280Z"
+      "persisted_at": "2026-12-16T12:50:42.411Z"
     },
     "domain_intelligence-technical-construction-intelligence-kucherenko-jscpd-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-kucherenko-jscpd-learnings-core-invariants",
@@ -114903,9 +114903,9 @@
       "title": "Technical Construction Intelligence: expo-expo-learnings Core Invariants",
       "repository": "expo-expo-learnings",
       "source_version": "HEAD",
-      "content_hash": "92857f28a07f0a8d886be816d79bd2012ca2bd26f783de5d1587e55da90d6fed",
+      "content_hash": "144c9986253e641deb04b8c799ec69478a10e38a7fe1d93486238fcca4d3958e",
       "domain_letter": "H",
-      "persisted_at": "2026-12-13T07:56:51.242Z"
+      "persisted_at": "2026-12-16T12:50:55.499Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-expo-expo-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-expo-expo-learnings",
@@ -114915,9 +114915,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for expo-expo-learnings",
       "repository": "expo-expo-learnings",
       "source_version": "HEAD",
-      "content_hash": "35c000db1f457a3029e25f5c983c36c0bb5b3f61d84801ebe5aa7ad49add93a3",
+      "content_hash": "e5ce89cf962a58c71871bfa5a2609d732bc7c02979b28b91e0245bfd2bce2fc7",
       "domain_letter": "K",
-      "persisted_at": "2026-12-13T07:56:51.521Z"
+      "persisted_at": "2026-12-16T12:50:55.769Z"
     },
     "domain_intelligence-research-knowledge-intelligence-alissonerdx-bfs-best-face-swap-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-alissonerdx-bfs-best-face-swap-core-invariants",
@@ -244792,8 +244792,8 @@
       "slug": "yugabyte-yugabyte-db",
       "platform": "github",
       "source_url": "https://github.com/yugabyte/yugabyte-db",
-      "source_version": "f1b6c13d",
-      "content_hash": "9b022762dbfe130d71d7b844e25331b6ba3352c3a096c3238428f69d573199f2",
+      "source_version": "0075e7df",
+      "content_hash": "36b6c801f078b54fd8966661a7a81b3571078b18331fbc8d6111a515104a9274",
       "dossier_path": "07_PROJECT_LEARNING/yugabyte-yugabyte-db-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/yugabyte-yugabyte-db-learnings.md",
       "promoted_rules": [
@@ -244921,6 +244921,11 @@
           "number": 14112,
           "title": "[PLAT-24427] YBA: Keep federated IAM cloud pairs in one list",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14419,
+          "title": "[#35808] YSQL: Fix crash in CREATE INDEX with a whole-row reference in its predi",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -244928,7 +244933,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-15T06:01:23.333Z",
+      "verified_at": "2026-12-16T12:50:48.905Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -244994,10 +244999,10 @@
       "relative_path": "08_VERIFICATION/yugabyte-yugabyte-db-verification-protocol-empirical-defect-shield-for-yugabyte-.md",
       "title": "Verification Protocol: Empirical Defect Shield for yugabyte/yugabyte-db",
       "repository": "yugabyte/yugabyte-db",
-      "source_version": "f1b6c13d",
-      "content_hash": "cf6aedbd785b9f52001cb4bfd8464aa0c492810d959f536fdbc7daea81a31e88",
+      "source_version": "0075e7df",
+      "content_hash": "6d79489e3762dc046312bbd1f70b9b51a2decb29e8c6c35280e4531c665f3890",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T06:01:24.570Z"
+      "persisted_at": "2026-12-16T12:50:50.222Z"
     },
     "domain_intelligence-architecture-intelligence-pola-rs-polars-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-pola-rs-polars-learnings-core-invariants",
@@ -245067,9 +245072,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for yugabyte-yugabyte-db-learnings",
       "repository": "yugabyte-yugabyte-db-learnings",
       "source_version": "HEAD",
-      "content_hash": "fcf333fc2f07445a97912694f4341e1ee64ef1fca7b7d1442c3a1dd9878dc6ba",
+      "content_hash": "a79cb92876b7434e51aedc6a26e9af0c89dbb8414ee6f7b9ef348bee9647be79",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T06:01:30.788Z"
+      "persisted_at": "2026-12-16T12:50:57.819Z"
     },
     "learn-huggingface-unsloth-embeddinggemma-2-gguf": {
       "learning_id": "learn-huggingface-unsloth-embeddinggemma-2-gguf",
@@ -289564,8 +289569,8 @@
       "slug": "expo-expo",
       "platform": "github",
       "source_url": "https://github.com/expo/expo",
-      "source_version": "ff75b191",
-      "content_hash": "4aaa80bc8354e4b8b719a6478e9345087acbe6857fef6149473604f3a381b5ef",
+      "source_version": "9d0400c8",
+      "content_hash": "8762bfda1fc7bd6cfea686ef58db2c1d25161c9fc84e7b5293c462e4e03608a0",
       "dossier_path": "07_PROJECT_LEARNING/expo-expo-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/expo-expo-learnings.md",
       "promoted_rules": [
@@ -289633,6 +289638,11 @@
           "number": 13805,
           "title": "[expo-observe] Exclude background SIGKILL exits from the crash rate",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14418,
+          "title": "[test-suite] Fall back to en in the Localization i18n-js spec",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -289640,7 +289650,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-13T07:56:45.057Z",
+      "verified_at": "2026-12-16T12:50:41.076Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -298170,7 +298180,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/briaai/Fibo-2.0-dev",
       "source_version": "hf-briaai-fibo-2.0-dev",
-      "content_hash": "f0ffa09981283d6339e94f3a8d493d0cc4672d5a4765a3cefdbdc96ce6fef8e9",
+      "content_hash": "117fac8dbb7c736eaaae2bd6988b5389a9b93bbd9c08957953e98aaf5c59c893",
       "dossier_path": "07_PROJECT_LEARNING/hf-briaai-fibo-2.0-dev-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-briaai-fibo-2.0-dev-learnings.md",
       "promoted_rules": [],
@@ -298179,7 +298189,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-08T07:38:38.472Z",
+      "verified_at": "2026-12-16T12:50:31.932Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -298196,9 +298206,9 @@
       "title": "Research & Knowledge Intelligence: briaai/Fibo-2.0-dev Core Invariants",
       "repository": "briaai/Fibo-2.0-dev",
       "source_version": "hf-briaai-fibo-2.0-dev",
-      "content_hash": "4e9f319bd1558f15d38eac31e38c004fa1f3a66d75aabfd921c1ee99757e9576",
+      "content_hash": "93190e047b29040251e78c4fa9b033e5d784e1f42795f148e1c7edb773a6e08c",
       "domain_letter": "D",
-      "persisted_at": "2026-12-08T07:38:39.099Z"
+      "persisted_at": "2026-12-16T12:50:32.632Z"
     },
     "rule-9034": {
       "learning_id": "rule-9034",
@@ -298234,9 +298244,9 @@
       "title": "Research & Knowledge Intelligence: hf-briaai-fibo-2.0-dev-learnings Core Invariants",
       "repository": "hf-briaai-fibo-2.0-dev-learnings",
       "source_version": "HEAD",
-      "content_hash": "33c09bde2ebba5f05372fe6fd4f9649def93e2706e0b8d4c98499599a5e94a06",
+      "content_hash": "de1feed1b1072a684dc3670ab1e766676b0bab654ed03843f5d56a1540253221",
       "domain_letter": "D",
-      "persisted_at": "2026-12-08T07:38:59.196Z"
+      "persisted_at": "2026-12-16T12:50:53.607Z"
     },
     "candidate_directive-session-prevent-killed-memory-tracker-panics-during-commit-cleanup": {
       "item_id": "candidate_directive-session-prevent-killed-memory-tracker-panics-during-commit-cleanup",
@@ -356636,10 +356646,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-yugabyte-yugabyte-db-architecture-intelligence-yugabyte-yugabyte-db-core-invaria.md",
       "title": "Architecture Intelligence: yugabyte/yugabyte-db Core Invariants",
       "repository": "yugabyte/yugabyte-db",
-      "source_version": "ee11d26c",
-      "content_hash": "c2c51cf520ef56bb3c159d88de55c1aaea6f0d85b71c06fea335ecebceb85332",
+      "source_version": "0075e7df",
+      "content_hash": "2aad10c0db8541241ffee8072e4b3e4f7eefd1309bbede9ddfee516dae4aea4c",
       "domain_letter": "G",
-      "persisted_at": "2026-12-08T01:18:50.531Z"
+      "persisted_at": "2026-12-16T12:50:49.951Z"
     },
     "domain_intelligence-architecture-intelligence-yugabyte-yugabyte-db-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-yugabyte-yugabyte-db-learnings-core-invariants",
@@ -356649,9 +356659,9 @@
       "title": "Architecture Intelligence: yugabyte-yugabyte-db-learnings Core Invariants",
       "repository": "yugabyte-yugabyte-db-learnings",
       "source_version": "HEAD",
-      "content_hash": "c94c1108ae8701563e61633642d345314f15ad28c7ae6f54151cd6a8fd15bf92",
+      "content_hash": "4ff76113c6f7122c8b9f50fbeb2cdb7db72527f7fb0cc1d92ca3cd7b971a359e",
       "domain_letter": "G",
-      "persisted_at": "2026-12-08T01:18:57.998Z"
+      "persisted_at": "2026-12-16T12:50:57.546Z"
     },
     "rule-10291": {
       "learning_id": "rule-10291",
@@ -514196,6 +514206,58 @@
       "content_hash": "ff71a7694bb922bdb5bc4e26c6664fbe823b2be8a9fa9d0935b9654831397fe1",
       "domain_letter": "H",
       "persisted_at": "2026-12-16T12:26:26.673Z"
+    },
+    "rule-14418": {
+      "learning_id": "rule-14418",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14418,
+      "title": "[test-suite] Fall back to en in the Localization i18n-js spec",
+      "source_url": "https://github.com/expo/expo",
+      "source_version": "9d0400c8",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-16T12:50:41.076Z"
+    },
+    "candidate_directive-test-suite-fall-back-to-en-in-the-localization-i18n-js-spec": {
+      "item_id": "candidate_directive-test-suite-fall-back-to-en-in-the-localization-i18n-js-spec",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-PHF0-test-suite-fall-back-to-en-in-the-localization-i18n-js-spec.md",
+      "title": "[test-suite] Fall back to en in the Localization i18n-js spec",
+      "repository": "expo-expo-learnings",
+      "source_version": "HEAD",
+      "content_hash": "5b25e0537d57fc513a9bff1c94480d216957b6d23c10eb482446e4c58529e2ca",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-16T12:50:55.215Z"
+    },
+    "rule-14419": {
+      "learning_id": "rule-14419",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14419,
+      "title": "[#35808] YSQL: Fix crash in CREATE INDEX with a whole-row reference in its predi",
+      "source_url": "https://github.com/yugabyte/yugabyte-db",
+      "source_version": "0075e7df",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-16T12:50:48.905Z"
+    },
+    "candidate_directive-35808-ysql-fix-crash-in-create-index-with-a-whole-row-reference-in-its-predi": {
+      "item_id": "candidate_directive-35808-ysql-fix-crash-in-create-index-with-a-whole-row-reference-in-its-predi",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-PIZA-35808-ysql-fix-crash-in-create-index-with-a-whole-row-reference-in-its-predi.md",
+      "title": "[#35808] YSQL: Fix crash in CREATE INDEX with a whole-row reference in its predi",
+      "repository": "yugabyte-yugabyte-db-learnings",
+      "source_version": "HEAD",
+      "content_hash": "e1b984562d6a066ef6e5e22f4b73b961b8810024b6d3ac6c0cdedd43f8056af5",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-16T12:50:57.239Z"
     }
   },
   "ai-builder-brain": {

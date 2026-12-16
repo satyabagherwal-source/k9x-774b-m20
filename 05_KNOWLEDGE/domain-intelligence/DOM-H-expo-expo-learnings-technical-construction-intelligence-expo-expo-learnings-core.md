@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-13T07:56:50.804Z",
+  "timestamp": "2026-12-16T12:50:55.035Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-expo-expo-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [expo-expo-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-13T07:56:50.804Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-16T12:50:55.035Z`  
 > **Learning ID**: `LEARN-EVO-expo-expo-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), F (Design Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 62%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 67%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from expo-expo-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/expo-expo-learnings.md`  
 > **Source**: github ([https://github.com/expo/expo](https://github.com/expo/expo))  
-> **Source Version**: `ff75b191`  
+> **Source Version**: `9d0400c8`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-13T07:56:43.818Z  
+> **Timestamp**: 2026-12-16T12:50:39.810Z  
 > **Learning ID**: `learn-github-expo-expo`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/expo-expo-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/expo/expo](https://github.com/expo/expo))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-13T07:56:43.813Z  
+> **Harvest Timestamp**: 2026-12-16T12:50:39.805Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: An open-source framework for making universal native apps with React. Expo runs on Android, iOS, and the web.
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 54072 stars
+- **Stars / Engagement**: 54130 stars
 
 ---
 
@@ -702,259 +702,788 @@ object AsyncCondition {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `064cdba5` (2026-12-11)
-**Commit Message**: [expo-observe] Exclude background SIGKILL exits from the crash rate (#55379)
-
-## Why
-
-Fixes #53460.
-
-Observe counts Android background SIGKILL exits as fatal crashes. This
-inflates the crash rate. The exit processor accepts every
-`REASON_SIGNALED` record.
-
-## How
-
-Skip standalone SIGKILL exits when Android reports that the process was
-outside the foreground or visible states. Foreground and visible SIGKILL
-exits still count. A foreground service with hidden UI is outside those
-states.
-
-Use the same check on all devices because Android can report signal 9
-for a system kill regardless of whether the device supports explicit
-low-memory kill reports. A bare SIGKILL does not identify a low-memory
-kill. Android exits explicitly reported as `REASON_LOW_MEMORY` still use
-the existing low-memory telemetry path.
-
-The check adds a signal comparison and, for SIGKILL, an importance
-check. Other signals, ANRs, and JVM crash files retain their existing
-handling.
-
-Codex implemented and tested the change. Claude Fable and GPT Astra
-reviewed the diff.
-
-## Test Plan
-
-- Ran `et native-unit-tests -p android --packages expo-observe` 
-- Ran `et check-packages expo-observe` from the repository root
-- E2E 
-
-**File**: `.changeset/quiet-android-sessions.md` (added, +5/-0)
-```diff
-@@ -0,0 +1,5 @@
-+---
-+"expo-observe": patch
-+---
-+
-+[Android] Exclude background SIGKILL exits from the crash rate. Foreground and visible SIGKILL exits still count.
-```
-
-**File**: `packages/expo-observe/android/src/main/java/expo/modules/observe/shared/crashreporting/ExitInfoProvider.kt` (modified, +4/-6)
-```diff
-@@ -31,18 +31,16 @@ internal data class ExitRecord(
-     get() = "$timestampMillis:$pid:$reason"
- 
-   /**
--   * Crashes: managed (`REASON_CRASH`), native (`REASON_CRASH_NATIVE`), and signal
--   * kills (`REASON_SIGNALED`, e.g. a SIGSEGV the OS records as a bare signal
--   * rather than a native crash). Also ANRs and low-memory kills. Every other
--   * reason, such as a user-requested stop, is ignored.
-+   * Includes managed crashes, native crashes, signal deaths, ANRs, and low-memory kills.
-+   * A bare SIGKILL only counts if the app was in the foreground or visible.
-    */
-   val isCrashOrSystemKill: Boolean
-     get() = reason == ApplicationExitInfo.REASON_CRASH ||
-       reason == ApplicationExitInfo.REASON_CRASH_NATIVE ||
--      reason == ApplicationExitInfo.REASON_SIGNALED ||
-+      (reason == ApplicationExitInfo.REASON_SIGNALED && (status != SIGKILL || isForeground)) ||
-       exitKind != null
- 
--  // Without low-memory kill reports, the system records a low-memory kill as a plain SIGKILL.
-+  // On devices without low-memory kill reporting, a bare SIGKILL can represent a low-memory kill.
-   val mayBeUnreportedLowMemoryKill: Boolean
-     get() = !isLowMemoryKillReportSupported && reason == ApplicationExitInfo.REASON_SIGNALED && status == SIGKILL
- 
-```
-
-**File**: `packages/expo-observe/android/src/test/java/expo/modules/observe/shared/crashreporting/CrashReportProcessorTest.kt` (modified, +24/-1)
-```diff
-@@ -381,6 +381,7 @@ class CrashReportProcessorTest {
-       exitRecords += exitRecord(
-         reason = ApplicationExitInfo.REASON_SIGNALED,
-         status = 9,
-+        importance = ActivityManager.RunningAppProcessInfo.IMPORTANCE_FOREGROUND,
-         isLowMemoryKillReportSupported = false
-       )
-       exitRecords += exitRecord(
-@@ -397,6 +398,7 @@ class CrashReportProcessorTest {
-       exitRecords += exitRecord(
-         reason = ApplicationExitInfo.REASON_SIGNALED,
-         status = 9,
-+        importance = ActivityManager.RunningAppProcessInfo.IMPORTANCE_VISIBLE,
-         timestampMillis = 1_700_000_003_000
-       )
- 
-@@ -442,13 +444,34 @@ class CrashReportProcessorTest {
-     }
- 
-   @Test
--  fun `sets the foreground flag on a crash`() =
-+  fun `ignores background SIGKILL regardless of low-memory kill reporting support`() =
-     runTest {
-       exitRecords += exitRecord(
-         reason = ApplicationExitInfo.REASON_SIGNALED,
-         status = 9,
-         importance = ActivityManager.RunningAppProcessInfo.IMPORTANCE_CACHED
-       )
-+      exitRecords += exitRecord(
-+        reason = ApplicationExitInfo.REASON_SIGNALED,
-+        status = 9,
-+        timestampMillis = 1_700_000_001_000,
-+        importance = ActivityManager.RunningAppProcessInfo.IMPORTANCE_CACHED,
-+        isLowMemoryKillReportSupported = false
-+      )
-+
-+      processor().process()
-+
-+      assertTrue(storeCalls.isEmpty())
-+    }
-+
-+  @Test
-+  fun `sets the foreground flag on a crash`() =
-+    runTest {
-+      exitRecords += exitRecord(
-+        reason = ApplicationExitInfo.REASON_SIGNALED,
-+        status = 11,
-+        importance = ActivityManager.RunningAppProcessInfo.IMPORTANCE_CACHED
-+      )
- 
-       processor().process()
- 
-```
-
----
-
-### Incident Patch 2: `7f080b9a` (2026-12-12)
-**Commit Message**: [expo-router] Fix the typecheck of the resolveNavigationDestination tests (#55406)
+### Incident Patch 1: `7fd9d1c7` (2026-12-16)
+**Commit Message**: [test-suite] Fall back to en in the Localization i18n-js spec (#55474)
 
 # Why
 
-`check-packages` fails on `main`. `expo-router#typecheck` reports
-`TS18048: 'action' is possibly 'undefined'` in
-`resolveNavigationDestination.test.ios.ts`.
+Fixes ENG-30165.
 
-#54559 changed `resolveNavigationDestination` to return
-`DestinationAction | undefined`. #54990 and #55018 added two tests that
-use the result without a check. The pull requests merged close together,
-so no CI run saw them together.
+The `Localization works with i18n-js` spec fails with `TypeError: Cannot
+convert undefined value to object` when the device language is not `en`,
+`fr`, or `pl`. The QA device used Portuguese (Brazil).
+
+Root cause: the spec reads `i18n.translations[languageCode]` to get the
+expected string. For `pt`, that value is `undefined`. The spec then
+reads `translation['good']` and throws. `expo-localization` is not the
+cause.
 
 # How
 
-Add the non-null assertion to the two calls. #54559 made the same change
-to the other calls in this file. The diff changes test code only.
+The spec now uses the `en` translations when the device language has no
+translations. The spec sets `i18n.fallbacks = true`, and the i18n-js
+default locale is `en`. So `i18n.t()` also returns the `en` string for
+an unsupported language. The assertion stays the same.
+
+This change is in `apps/test-suite` only, so it has no changeset.
 
 # Test Plan
 
-In `packages/expo-router` on macOS:
+I ran the spec logic in Node with `i18n-js@3.9.2` (the version in the
+lockfile):
 
-- `pnpm typecheck` before the change: 5 `TS18048` errors, at lines 348
-to 350 and 410 to 411.
-- `pnpm typecheck` after the change: no errors.
-- `pnpm jest
-src/global-state/__tests__/resolveNavigationDestination.test.ios.ts`: 18
-tests passed.
+- `pt` before the fix: `TypeError`. After the fix: expected `good`,
+`i18n.t()` returns `good`. Pass.
+- `fr`: `bien` equals `bien`. Pass.
+- `en`: `good` equals `good`. Pass.
 
-# Screenshots
+I did not run test-suite on an Android device or in Expo Go.
 
-No UI change.
+# Screens
 
-# Checklist
-
-- [ ] I added a changeset and followed [this short
-guide](https://github.com/expo/expo/blob/main/CONTRIBUTING.md#-before-submitting)
-- [ ] This diff will work correctly for `npx expo prebuild` & EAS Build
-(eg: updated a module plugin)
-
-**File**: `packages/expo-router/src/global-state/__tests__/resolveNavigationDestination.test.ios.ts` (modified, +2/-2)
+**File**: `apps/test-suite/tests/Localization.js` (modified, +1/-1)
 ```diff
-@@ -343,7 +343,7 @@ test('preloads a separate layout when its configured ID differs', () => {
-     routeNode,
-     registry,
-     action: { type: 'PRELOAD', payload: {} },
--  });
-+  })!;
+@@ -88,7 +88,7 @@ export function test(t) {
+       i18n.locale = Localization.getLocales()[0].languageCode;
  
-   expect(action.target).toBe('root-stack');
-   expect(action.payload.name).toBe('settings');
-@@ -405,7 +405,7 @@ test('preloads into a covered matching layout in an untyped stack', () => {
-     routeNode,
-     registry,
-     action: { type: 'PRELOAD', payload: {} },
--  });
-+  })!;
+       const expoPredictedLangTag = Localization.getLocales()[0].languageCode;
+-      const translation = i18n.translations[expoPredictedLangTag];
++      const translation = i18n.translations[expoPredictedLangTag] ?? en;
  
-   expect(action.target).toBe('settings-stack');
-   expect(action.payload.name).toBe('details');
+       t.expect(translation[target]).toBe(i18n.t(target));
+     });
 ```
 
 ---
 
-### Incident Patch 3: `9b2339af` (2026-12-11)
-**Commit Message**: [docs] Update Linux runner specs (#55327)
+### Incident Patch 2: `0bd8761d` (2026-12-16)
+**Commit Message**: [ui][Android] Expose Jetpack Compose BackHandler (#55620)
 
 ## Why
 
-Update Linux runner specs to reflect current configurations.
+Fixes #55618. This PR proposes an API for discussion in the issue.
+
+In the
+[reproduction](https://github.com/hakilee/expo/blob/ad1587c6bfefc455e897697a88cfde2d6cad1747/apps/native-component-list/src/screens/UI/BackHandlerScreen.android.tsx),
+tap **Open settings**, then **Notifications**. System Back closes the
+sheet instead of returning to Settings.
+
+Material 3 presents `ModalBottomSheet` in a dialog window. React
+Native's activity listener does not receive that Back event.
+`shouldDismissOnBackPress` controls dismissal but does not give the app
+a callback.
 
 ## How
 
-Correct CPU and memory for the nested virtualization classes and list 28
-GiB of disk for all four Linux classes.
+Expose AndroidX
+[`BackHandler`](https://developer.android.com/reference/kotlin/androidx/activity/compose/BackHandler.composable)
+from `@expo/ui/jetpack-compose`. Keep it mounted inside the sheet:
 
-## Test Plan
+```tsx
+<BackHandler enabled={page === 'notifications'} onBack={() => setPage('settings')} />
+```
 
-- Verified all four Linux rows.
-- Docs lint, prose lint, and worker tests passed. Three docs snapshots
-also fail on unchanged `main`.
+`enabled` defaults to `true`. Compose selects the last enabled handler
+and handles cleanup. JS receives `onBack()` without a native event
+argument.
 
-## Screenshots
+A sheet-specific callback would duplicate this logic. Only apps that
+render `BackHandler` register a callback. It add
 
-No UI change.
-
-## Checklist
-
-- [ ] I added a changeset and followed [this short
-guide](https://github.com/expo/expo/blob/main/CONTRIBUTING.md#-before-submitting)
-- [ ] This diff will work correctly for `npx expo prebuild` & EAS Build
-(eg: updated a module plugin).
-- [x] Conforms with the [Documentation Writing Style
-Guide](https://github.com/expo/expo/blob/main/guides/Expo%20Documentation%20Writing%20Style%20Guide.md)
-
-**File**: `docs/pages/eas/workflows/syntax.mdx` (modified, +3/-3)
+**File**: `.changeset/ui-compose-back-handler.md` (added, +5/-0)
 ```diff
-@@ -2354,10 +2354,10 @@ jobs:
+@@ -0,0 +1,5 @@
++---
++'@expo/ui': patch
++---
++
++[Android] Add `BackHandler` to `@expo/ui/jetpack-compose` to handle system Back inside a `ModalBottomSheet` or other Compose content.
+```
+
+**File**: `apps/bare-expo/e2e/expo-ui/back-handler.android.yaml` (added, +19/-0)
+```diff
+@@ -0,0 +1,19 @@
++appId: dev.expo.payments
++jsEngine: graaljs
++---
++- openLink: bareexpo://components/ui/back-handler
++- extendedWaitUntil:
++    visible: 'Open settings'
++    timeout: 30000
++
++- tapOn: 'Open settings'
++- tapOn: 'Notifications'
++- assertVisible: 'Notification settings'
++
++- back
++- assertVisible: 'Notifications'
++- back
++- extendedWaitUntil:
++    notVisible: 'Notifications'
++    timeout: 10000
++- assertVisible: 'Open settings'
+```
+
+**File**: `apps/native-component-list/src/screens/UI/BackHandlerScreen.android.tsx` (added, +47/-0)
+```diff
+@@ -0,0 +1,47 @@
++import {
++  BackHandler,
++  Button,
++  Column,
++  Host,
++  ModalBottomSheet,
++  Text,
++} from '@expo/ui/jetpack-compose';
++import { fillMaxWidth, paddingAll } from '@expo/ui/jetpack-compose/modifiers';
++import { useState } from 'react';
++
++export default function BackHandlerScreen() {
++  const [page, setPage] = useState<'closed' | 'settings' | 'notifications'>('closed');
++
++  return (
++    <Host style={{ flex: 1 }}>
++      <Column modifiers={[paddingAll(16)]} verticalArrangement={{ spacedBy: 12 }}>
++        <Text>Open the sheet and select Notifications. Press Back twice.</Text>
++        <Button onClick={() => setPage('settings')}>
++          <Text>Open settings</Text>
++        </Button>
++      </Column>
++      {page !== 'closed' && (
++        <ModalBottomSheet skipPartiallyExpanded onDismissRequest={() => setPage('closed')}>
++          <BackHandler enabled={page === 'notifications'} onBack={() => setPage('settings')} />
++          <Column
++            modifiers={[fillMaxWidth(), paddingAll(24)]}
++            verticalArrangement={{ spacedBy: 12 }}>
++            {page === 'settings' ? (
++              <>
++                <Text style={{ typography: 'titleLarge' }}>Settings</Text>
++                <Button onClick={() => setPage('notifications')}>
++                  <Text>Notifications</Text>
++                </Button>
++              </>
++            ) : (
++              <>
++                <Text style={{ typography: 'titleLarge' }}>Notification settings</Text>
++                <Text>Press Back to return to settings.</Text>
++              </>
++            )}
++          </Column>
++        </ModalBottomSheet>
++      )}
++    </Host>
++  );
++}
+```
+
+**File**: `apps/native-component-list/src/screens/UI/UIScreen.android.tsx` (modified, +8/-0)
+```diff
+@@ -10,6 +10,14 @@ export const UIScreens = [
+       return optionalRequire(() => require('./AnimatedVisibilityScreen'));
+     },
+   },
++  {
++    name: 'BackHandler component',
++    route: 'ui/back-handler',
++    options: {},
++    getComponent() {
++      return optionalRequire(() => require('./BackHandlerScreen'));
++    },
++  },
+   {
+     name: 'Badge component',
+     route: 'ui/badge',
+```
+
+**File**: `docs/pages/versions/unversioned/sdk/ui/jetpack-compose/backhandler.mdx` (added, +89/-0)
+```diff
+@@ -0,0 +1,89 @@
++---
++title: BackHandler
++description: A Jetpack Compose component that handles system Back on Android.
++sourceCodeUrl: 'https://github.com/expo/expo/tree/main/packages/expo-ui'
++packageName: '@expo/ui'
++platforms: ['android', 'expo-go']
++---
++
++import APISection from '~/components/plugins/APISection';
++import { APIInstallSection } from '~/components/plugins/InstallSection';
++
++`BackHandler` wraps AndroidX's [`BackHandler`](https://developer.android.com/reference/kotlin/androidx/activity/compose/BackHandler.composable). It calls `onBack` when the user presses the system Back button or completes a Back gesture. It doesn't display any UI.
++
++## Installation
++
++<APIInstallSection />
++
++## Usage
++
++### Handle Back inside a bottom sheet
++
++[`ModalBottomSheet`](./bottomsheet) opens in a separate window, so React Native's [`BackHandler`](https://reactnative.dev/docs/backhandler) listeners don't receive Back while the sheet is open. Place `BackHandler` inside the sheet to handle Back in that window. Unlike React Native's `BackHandler`, the Compose component uses `enabled` instead of a boolean return value to decide whether to handle Back.
++
++In this example, open the sheet and select **Notifications**. The first Back returns to **Settings** and disables the handler. The next Back dismisses the sheet.
++
++```tsx BackHandlerExample.tsx
++import {
++  BackHandler,
++  Button,
++  Column,
++  Host,
++  ModalBottomSheet,
++  Text,
++} from '@expo/ui/jetpack-compose';
++import { useState } from 'react';
++
++export default function BackHandlerExample() {
++  const [page, setPage] = useState<
++    'settings' | 'notifications' | null
++  >(null);
++
++  return (
++    <Host style={{ flex: 1 }}>
++      <Button onClick={() => setPage('settings')}>
++        <Text>Open settings</Text>
++      </Button>
++      {page !== null && (
++        <ModalBottomSheet
++          skipPartiallyExpanded
++          onDismissRequest={() => setPage(null)}>
++          <BackHandler
++            enabled={page === 'notifications'}
++            onBack={() => setPage('settings')}
++          />
++          {page === 'settings' ? (
++            <Column>
++              <Text>Settings</Text>
++              <Button onClick={() => setPage('notifications')}>
++                <Text>Notifications</Text>
++              </Button>
++            </Column>
++          ) : (
++            <Text>Notification settings</Text>
++          )}
++        </ModalBottomSheet>
++      )}
++    </Host>
++  );
++}
++```
++
++If several handlers are enabled in the same window, Compose calls the one it composed last. Keep each handler mounted and change `enabled` to preserve that order.
++
++### Handle Back outside a bottom sheet
++
++`enabled` defaults to `true`. Set it to `false` whenever you don't need to intercept Back.
++
++On Android 16 (API level 36) and later, `ReactActivity` registers its Back callback in `onCreate` if your app targets API level 36 or later. An enabled `BackHandler` composed later in the same activity runs first. React Native's `BackHandler` listeners, including Expo Router's, don't receive that Back event.
++
++## API
++
++```tsx
++import { BackHandler } from '@expo/ui/jetpack-compose';
++```
++
++<APISection
++  packageName="expo-ui/jetpack-compose/backhandler"
++  apiName="BackHandler"
++/>
+```
+
+**File**: `docs/pages/versions/unversioned/sdk/ui/jetpack-compose/bottomsheet.mdx` (modified, +1/-1)
+```diff
+@@ -596,7 +596,7 @@ export default function ScrollableContentBottomSheetExample() {
  
- | Worker                             | vCPU | Memory (GiB RAM) | SSD (GiB) | Notes                             |
- | ---------------------------------- | ---- | ---------------- | --------- | --------------------------------- |
--| linux-medium                       | 4    | 16               | 14        | Default worker.                   |
-+| linux-medium                       | 4    | 16               | 28        | Default worker.                   |
- | linux-large                        | 8    | 32               | 28        |                                   |
--| linux-medium-nested-virtualization | 4    | 16               | 14        | Allows running Android Emulators. |
--| linux-large-nested-virtualization  | 4    | 32               | 28        | Allows running Android Emulators. |
-+| linux-medium-nested-virtualization | 8    | 16               | 28        | Allows running Android Emulators. |
-+| linux-large-nested-virtualization  | 22   | 44               | 28        | Allows running Android Emulators. |
+ ### Non-dismissible sheet
  
- | Worker       | Efficiency cores | Unified memory (GiB RAM) | SSD (GiB) | Notes                                |
- | ------------ | ---------------- | ------------------------ | --------- | ------------------------------------ |
+-Combine `properties`, `sheetGesturesEnabled` to create a sheet that can only be closed programmatically.
++Combine `properties` and `sheetGesturesEnabled` to create a sheet that can only be closed programmatically. To handle system Back instead of ignoring it, place a [`BackHandler`](./backhandler) inside the sheet.
+ 
+ <ComponentExample
+   title="NonDismissibleExample.tsx"
+```
+
+**File**: `docs/pages/versions/v58.0.0/sdk/ui/index.mdx` (modified, +1/-1)
+```diff
+@@ -51,7 +51,7 @@ If you use an AI agent, install [Expo Skills](/skills/) to teach it how to build
+ 
+ ### Jetpack Compose
+ 
+-<JetpackComposeCards />
++<JetpackComposeCards hideBackHandler />
+ 
+ ### SwiftUI
+ 
+```
+
+**File**: `docs/pages/versions/v58.0.0/sdk/ui/jetpack-compose/index.mdx` (modified, +1/-1)
+```diff
+@@ -45,7 +45,7 @@ export function SaveButton() {
+ 
+ ## Available components
+ 
+-<JetpackComposeCards />
++<JetpackComposeCards hideBackHandler />
+ 
+ ## Examples
+ 
+```
+
+---
+
+### Incident Patch 3: `f7036af3` (2026-12-16)
+**Commit Message**: [ui][android] Add animationSpec, expandFrom, shrinkTowards, and clip to AnimatedVisibility transitions (#55589)
+
+## Why
+
+Fixes https://github.com/expo/expo/issues/55563.
+
+On Android, `AnimatedVisibility` cuts off content that comes in with
+`EnterTransition.expandHorizontally()`. In the issue repro, a Back
+button comes in to the left of a Next button. Back slides in from behind
+the left edge of the row, and only its right part shows. The exit has
+the same problem. The app cannot change this.
+
+`AnimatedVisibilityView.kt` calls the Compose expand and shrink
+transitions with no arguments. So they always use the Compose defaults:
+they expand from and shrink towards the end (`End`, `Bottom`, or
+`BottomEnd`), and they clip the content. Also, no transition takes an
+animation spec, so an app cannot set the duration or the curve to match
+iOS. The JS factories for the expand and shrink transitions take no
+parameters. Their docs say "from the center", but the Compose default is
+the end.
+
+## How
+
+The transition factories now take the parameters of the Compose
+transitions, with the Compose names:
+
+- All 14 transitions take `animationSpec`.
+- `fadeIn`, `fadeOut`, `scaleIn`, and `scaleOut` take `s
+
+**File**: `.changeset/expo-ui-android-animated-visibility-transition-params.md` (added, +5/-0)
+```diff
+@@ -0,0 +1,5 @@
++---
++'@expo/ui': patch
++---
++
++[Android] Add `animationSpec` to all `AnimatedVisibility` transitions, and add `expandFrom`, `shrinkTowards`, and `clip` to the expand and shrink transitions. They match the parameters of the Compose transitions.
+```
+
+**File**: `packages/expo-ui/android/src/main/java/expo/modules/ui/AnimatedVisibilityView.kt` (modified, +154/-59)
+```diff
+@@ -18,13 +18,20 @@ import androidx.compose.animation.slideInVertically
+ import androidx.compose.animation.slideOutHorizontally
+ import androidx.compose.animation.slideOutVertically
+ import androidx.compose.runtime.Composable
++import androidx.compose.ui.Alignment
++import androidx.compose.ui.unit.IntOffset
++import androidx.compose.ui.unit.IntSize
+ import expo.modules.kotlin.records.Field
+ import expo.modules.kotlin.records.Record
++import expo.modules.kotlin.types.ConverterContext
+ import expo.modules.kotlin.types.Enumerable
+ import expo.modules.kotlin.views.ComposeProps
+ import expo.modules.kotlin.views.FunctionalComposableScope
+ import expo.modules.kotlin.types.OptimizedRecord
+ import expo.modules.kotlin.views.OptimizedComposeProps
++import expo.modules.ui.convertibles.AlignmentType
++import expo.modules.ui.convertibles.parseAnimationSpec
++import expo.modules.ui.convertibles.parseFiniteAnimationSpec
+ 
+ // region Transition types
+ 
+@@ -54,7 +61,10 @@ data class EnterTransitionRecord(
+   @Field val initialAlpha: Float? = null,
+   @Field val initialOffsetX: Float? = null,
+   @Field val initialOffsetY: Float? = null,
+-  @Field val initialScale: Float? = null
++  @Field val initialScale: Float? = null,
++  @Field val expandFrom: AlignmentType? = null,
++  @Field val clip: Boolean? = null,
++  @Field val animationSpec: Map<String, Any?>? = null
+ ) : Record
+ 
+ @OptimizedRecord
+@@ -63,81 +73,166 @@ data class ExitTransitionRecord(
+   @Field val targetAlpha: Float? = null,
+   @Field val targetOffsetX: Float? = null,
+   @Field val targetOffsetY: Float? = null,
+-  @Field val targetScale: Float? = null
++  @Field val targetScale: Float? = null,
++  @Field val shrinkTowards: AlignmentType? = null,
++  @Field val clip: Boolean? = null,
++  @Field val animationSpec: Map<String, Any?>? = null
+ ) : Record
+ 
+ // endregion
+ 
+ // region Transition conversion
+ 
+-// TODO(@ubax): expose animationSpec parameter (tween, spring, duration) for all transitions
+-private fun EnterTransitionRecord.toComposeTransition(): EnterTransition = when (type) {
+-  EnterTransitionType.FADE_IN ->
+-    if (initialAlpha != null) {
+-      fadeIn(initialAlpha = initialAlpha)
+-    } else {
+-      fadeIn()
++// TODO(@ubax): expose initialSize and targetSize parameters for expand and shrink transitions
++
++// Each branch omits animationSpec when JS does not set it, so that Compose keeps its own default spring.
++private fun EnterTransitionRecord.toComposeTransition(converterContext: ConverterContext): EnterTransition {
++  val clip = clip ?: true
++  return when (type) {
++    EnterTransitionType.FADE_IN -> {
++      val spec = parseAnimationSpec(animationSpec, converterContext)
++      val alpha = initialAlpha ?: 0f
++      if (spec != null) {
++        fadeIn(spec, alpha)
++      } else {
++        fadeIn(initialAlpha = alpha)
++      }
++    }
++    EnterTransitionType.SLIDE_IN_HORIZONTALLY -> {
++      val spec = parseFiniteAnimationSpec<IntOffset>(animationSpec, converterContext)
++      val fraction = initialOffsetX
++      val offset: (Int) -> Int = { size -> fraction?.let { (size * it).toInt() } ?: (-size / 2) }
++      if (spec != null) {
++        slideInHorizontally(spec, offset)
++      } else {
++        slideInHorizontally(initialOffsetX = offset)
++      }
++    }
++    EnterTransitionType.SLIDE_IN_VERTICALLY -> {
++      val spec = parseFiniteAnimationSpec<IntOffset>(animationSpec, converterContext)
++      val fraction = initialOffsetY
++      val offset: (Int) -> Int = { size -> fraction?.let { (size * it).toInt() } ?: (-size / 2) }
++      if (spec != null) {
++        slideInVertically(spec, offset)
++      } else {
++        slideInVertically(initialOffsetY = offset)
++      }
+     }
+-  EnterTransitionType.SLIDE_IN_HORIZONTALLY ->
+-    if (initialOffsetX != null) {
+-      slideInHorizontally { (it * initialOffsetX).toInt() }
+-    } else {
+-      slideInHorizontally()
++    EnterTransitionType.EXPAND_IN -> {
++      val spec = parseFiniteAnimationSpec<IntSize>(animationSpec, converterContext)
++      val from = expandFrom?.toAlignment() ?: Alignment.BottomEnd
++      if (spec != null) {
++        expandIn(spec, from, clip)
++      } else {
++        expandIn(expandFrom = from, clip = clip)
++      }
+     }
+-  EnterTransitionType.SLIDE_IN_VERTICALLY ->
+-    if (initialOffsetY != null) {
+-      slideInVertically { (it * initialOffsetY).toInt() }
+-    } else {
+-      slideInVertically()
++    EnterTransitionType.EXPAND_HORIZONTALLY -> {
++      val spec = parseFiniteAnimationSpec<IntSize>(animationSpec, converterContext)
++      val from = expandFrom?.toHorizontalAlignment() ?: Alignment.End
++      if (spec != null) {
++        expandHorizontally(spec, from, clip)
++      } else {
++        expandHorizontally(expandFrom = from, clip = clip)
++      }
+     }
+-  // TODO(@ubax): expose expandFrom (Alignment) and initialSize parameters for expand transitions
+-  EnterTransitionType.EXPAND_IN -> expandIn()
+-  EnterTransitionType.EXPAND_HORIZONTALLY -> expandHorizontally()
+-  EnterTransitionType.EXPAND_
+```
+
+**File**: `packages/expo-ui/android/src/main/java/expo/modules/ui/convertibles/AnimationSpecParams.kt` (modified, +31/-6)
+```diff
+@@ -1,9 +1,9 @@
+ package expo.modules.ui.convertibles
+ 
+-import androidx.compose.animation.core.AnimationSpec
+ import androidx.compose.animation.core.EaseInOut
+ import androidx.compose.animation.core.FastOutLinearInEasing
+ import androidx.compose.animation.core.FastOutSlowInEasing
++import androidx.compose.animation.core.FiniteAnimationSpec
+ import androidx.compose.animation.core.LinearEasing
+ import androidx.compose.animation.core.LinearOutSlowInEasing
+ import androidx.compose.animation.core.Spring
+@@ -40,11 +40,17 @@ internal data class SpringSpecParams(
+   @Field val stiffness: Float = Spring.StiffnessMedium,
+   @Field val visibilityThreshold: Float? = null
+ ) : Record {
+-  fun toAnimationSpec(): AnimationSpec<Float> = spring(
++  fun toAnimationSpec(): FiniteAnimationSpec<Float> = spring(
+     dampingRatio = dampingRatio,
+     stiffness = stiffness,
+     visibilityThreshold = visibilityThreshold
+   )
++
++  // visibilityThreshold is a Float, so it applies only to Float animations.
++  fun <T> toFiniteAnimationSpec(): FiniteAnimationSpec<T> = spring(
++    dampingRatio = dampingRatio,
++    stiffness = stiffness
++  )
+ }
+ 
+ @OptimizedRecord
+@@ -53,7 +59,9 @@ internal data class TweenSpecParams(
+   @Field val delayMillis: Int = 0,
+   @Field val easing: EasingType? = null
+ ) : Record {
+-  fun toAnimationSpec(): AnimationSpec<Float> = tween(
++  fun toAnimationSpec(): FiniteAnimationSpec<Float> = toFiniteAnimationSpec()
++
++  fun <T> toFiniteAnimationSpec(): FiniteAnimationSpec<T> = tween(
+     durationMillis = durationMillis,
+     delayMillis = delayMillis,
+     easing = easing?.toEasing() ?: FastOutSlowInEasing
+@@ -64,7 +72,9 @@ internal data class TweenSpecParams(
+ internal data class SnapSpecParams(
+   @Field val delayMillis: Int = 0
+ ) : Record {
+-  fun toAnimationSpec(): AnimationSpec<Float> = snap(delayMillis = delayMillis)
++  fun toAnimationSpec(): FiniteAnimationSpec<Float> = toFiniteAnimationSpec()
++
++  fun <T> toFiniteAnimationSpec(): FiniteAnimationSpec<T> = snap(delayMillis = delayMillis)
+ }
+ 
+ @OptimizedRecord
+@@ -73,7 +83,7 @@ internal data class KeyframesSpecParams(
+   @Field val delayMillis: Int = 0
+ ) : Record {
+   @Suppress("UNCHECKED_CAST")
+-  fun toAnimationSpec(raw: Map<*, *>): AnimationSpec<Float> {
++  fun toAnimationSpec(raw: Map<*, *>): FiniteAnimationSpec<Float> {
+     val kf = raw["keyframes"] as? Map<String, Number> ?: emptyMap()
+     return keyframes {
+       this.durationMillis = this@KeyframesSpecParams.durationMillis
+@@ -86,7 +96,7 @@ internal data class KeyframesSpecParams(
+ }
+ 
+ @Suppress("UNCHECKED_CAST")
+-internal fun parseAnimationSpec(raw: Any?, converterContext: ConverterContext): AnimationSpec<Float>? {
++internal fun parseAnimationSpec(raw: Any?, converterContext: ConverterContext): FiniteAnimationSpec<Float>? {
+   if (raw !is Map<*, *>) {
+     return null
+   }
+@@ -99,3 +109,18 @@ internal fun parseAnimationSpec(raw: Any?, converterContext: ConverterContext):
+     else -> null
+   }
+ }
++
++// Returns null for keyframes, because its keyframe values are Float values.
++@Suppress("UNCHECKED_CAST")
++internal fun <T> parseFiniteAnimationSpec(raw: Any?, converterContext: ConverterContext): FiniteAnimationSpec<T>? {
++  if (raw !is Map<*, *>) {
++    return null
++  }
++  val map = raw as Map<String, Any?>
++  return when (raw["\$type"]) {
++    "spring" -> recordFromMap<SpringSpecParams>(map, converterContext).toFiniteAnimationSpec()
++    "tween" -> recordFromMap<TweenSpecParams>(map, converterContext).toFiniteAnimationSpec()
++    "snap" -> recordFromMap<SnapSpecParams>(map, converterContext).toFiniteAnimationSpec()
++    else -> null
++  }
++}
+```
+
+**File**: `packages/expo-ui/src/jetpack-compose/AnimatedVisibility/__tests__/index.test.android.tsx` (modified, +25/-0)
+```diff
+@@ -2,6 +2,7 @@ import { render } from '@testing-library/react-native';
+ import { View } from 'react-native';
+ 
+ import { AnimatedVisibility, EnterTransition, ExitTransition } from '..';
++import { spring, tween } from '../../modifiers/animation';
+ import { ENTER_TRANSITION_SYMBOL, EXIT_TRANSITION_SYMBOL } from '../symbols';
+ 
+ const mockNativeViewFn = jest.fn();
+@@ -62,6 +63,18 @@ describe('EnterTransition', () => {
+     const t = EnterTransition.scaleIn({ initialScale: 0.5 });
+     expect(t[ENTER_TRANSITION_SYMBOL]()).toEqual([{ type: 'scaleIn', initialScale: 0.5 }]);
+   });
++
++  it.each([
++    ['expandIn', 'topStart'],
++    ['expandHorizontally', 'start'],
++    ['expandVertically', 'top'],
++  ] as const)('%s accepts animationSpec, expandFrom, and clip', (method, expandFrom) => {
++    const animationSpec = tween({ durationMillis: 200 });
++    const t = (EnterTransition[method] as Function)({ animationSpec, expandFrom, clip: false });
++    expect(t[ENTER_TRANSITION_SYMBOL]()).toEqual([
++      { type: method, animationSpec, expandFrom, clip: false },
++    ]);
++  });
+ });
+ 
+ describe('ExitTransition', () => {
+@@ -101,6 +114,18 @@ describe('ExitTransition', () => {
+     const t = ExitTransition.scaleOut({ targetScale: 0.8 });
+     expect(t[EXIT_TRANSITION_SYMBOL]()).toEqual([{ type: 'scaleOut', targetScale: 0.8 }]);
+   });
++
++  it.each([
++    ['shrinkOut', 'topStart'],
++    ['shrinkHorizontally', 'start'],
++    ['shrinkVertically', 'top'],
++  ] as const)('%s accepts animationSpec, shrinkTowards, and clip', (method, shrinkTowards) => {
++    const animationSpec = spring({ stiffness: 200 });
++    const t = (ExitTransition[method] as Function)({ animationSpec, shrinkTowards, clip: false });
++    expect(t[EXIT_TRANSITION_SYMBOL]()).toEqual([
++      { type: method, animationSpec, shrinkTowards, clip: false },
++    ]);
++  });
+ });
+ 
+ describe('plus() chaining', () => {
+```
+
+**File**: `packages/expo-ui/src/jetpack-compose/AnimatedVisibility/index.tsx` (modified, +127/-20)
+```diff
+@@ -25,8 +25,61 @@
+ import { requireNativeView } from 'expo';
+ 
+ import { type PrimitiveBaseProps, transformProps } from '../layout-types';
++import type { Alignment } from '../modifiers';
++import type { AnimationSpec } from '../modifiers/animation';
+ import { ENTER_TRANSITION_SYMBOL, EXIT_TRANSITION_SYMBOL } from './symbols';
+ 
++/**
++ * An animation spec for a transition that animates a size or an offset.
++ * Use `spring()`, `tween()`, or `snap()` from `@expo/ui/jetpack-compose/modifiers`.
++ * `keyframes()` is not supported, because its keyframe values are numbers.
++ */
++export type SizeOrOffsetAnimationSpec = Exclude<AnimationSpec, { $type: 'keyframes' }>;
++
++/**
++ * An alignment on the horizontal axis, as in Compose's `Alignment.Horizontal`.
++ */
++export type HorizontalTransitionAlignment = Extract<
++  Alignment,
++  'start' | 'centerHorizontally' | 'end'
++>;
++
++/**
++ * An alignment on the vertical axis, as in Compose's `Alignment.Vertical`.
++ */
++export type VerticalTransitionAlignment = Extract<Alignment, 'top' | 'centerVertically' | 'bottom'>;
++
++/**
++ * An alignment on both axes, as in Compose's `Alignment`.
++ */
++export type TransitionAlignment = Exclude<
++  Alignment,
++  HorizontalTransitionAlignment | VerticalTransitionAlignment
++>;
++
++type FloatTransitionParams = {
++  /**
++   * The animation of the transition. Without it, the transition uses the Compose default spring.
++   */
++  animationSpec?: AnimationSpec;
++};
++
++type OffsetTransitionParams = {
++  /**
++   * The animation of the transition. Without it, the transition uses the Compose default spring.
++   */
++  animationSpec?: SizeOrOffsetAnimationSpec;
++};
++
++type SizeTransitionParams = OffsetTransitionParams & {
++  /**
++   * Whether to clip the content to the animated size. When `false`, the content draws at its
++   * full size during the transition.
++   * @default true
++   */
++  clip?: boolean;
++};
++
+ type EnterTransitionRecord = {
+   type:
+     | 'fadeIn'
+@@ -42,6 +95,9 @@ type EnterTransitionRecord = {
+   /** Fraction of height: -1.0 = full height top, 1.0 = full height bottom */
+   initialOffsetY?: number;
+   initialScale?: number;
++  expandFrom?: Alignment;
++  clip?: boolean;
++  animationSpec?: AnimationSpec;
+ };
+ 
+ type ExitTransitionRecord = {
+@@ -59,6 +115,9 @@ type ExitTransitionRecord = {
+   /** Fraction of height: -1.0 = full height top, 1.0 = full height bottom */
+   targetOffsetY?: number;
+   targetScale?: number;
++  shrinkTowards?: Alignment;
++  clip?: boolean;
++  animationSpec?: AnimationSpec;
+ };
+ 
+ /**
+@@ -109,22 +168,46 @@ function createExitTransition(records: ExitTransitionRecord[]): ExitTransitionTy
+  */
+ export const EnterTransition = {
+   /** Fades the content in. */
+-  fadeIn: (params?: { initialAlpha?: number }) =>
++  fadeIn: (params?: FloatTransitionParams & { initialAlpha?: number }) =>
+     createEnterTransition([{ type: 'fadeIn', ...params }]),
+   /** Slides the content in horizontally. */
+-  slideInHorizontally: (params?: { initialOffsetX?: number }) =>
++  slideInHorizontally: (params?: OffsetTransitionParams & { initialOffsetX?: number }) =>
+     createEnterTransition([{ type: 'slideInHorizontally', ...params }]),
+   /** Slides the content in vertically. */
+-  slideInVertically: (params?: { initialOffsetY?: number }) =>
++  slideInVertically: (params?: OffsetTransitionParams & { initialOffsetY?: number }) =>
+     createEnterTransition([{ type: 'slideInVertically', ...params }]),
+-  /** Expands the content from the center. */
+-  expandIn: () => createEnterTransition([{ type: 'expandIn' }]),
+-  /** Expands the content horizontally from the center. */
+-  expandHorizontally: () => createEnterTransition([{ type: 'expandHorizontally' }]),
+-  /** Expands the content vertically from the center. */
+-  expandVertically: () => createEnterTransition([{ type: 'expandVertically' }]),
++  /** Expands the content from `expandFrom`, which is the bottom end by default. */
++  expandIn: (
++    params?: SizeTransitionParams & {
++      /**
++       * The point of the content that shows first.
++       * @default 'bottomEnd'
++       */
++      expandFrom?: TransitionAlignment;
++    }
++  ) => createEnterTransition([{ type: 'expandIn', ...params }]),
++  /** Expands the content horizontally from `expandFrom`, which is the end by default. */
++  expandHorizontally: (
++    params?: SizeTransitionParams & {
++      /**
++       * The edge of the content that shows first.
++       * @default 'end'
++       */
++      expandFrom?: HorizontalTransitionAlignment;
++    }
++  ) => createEnterTransition([{ type: 'expandHorizontally', ...params }]),
++  /** Expands the content vertically from `expandFrom`, which is the bottom by default. */
++  expandVertically: (
++    params?: SizeTransitionParams & {
++      /**
++       * The edge of the content that shows first.
++       * @default 'bottom'
++       */
++      expandFrom?: VerticalTransitionAlignment;
++    }
++  ) => createEnterTransition([{ type: 'expandVertically', ...params }]),
+   /** Scales the content in from a 
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #55419** (2026-12-12): [media-session] Rename the Android manager interface and name closure parameters (@alanjhughes)
-- **PR #55412** (2026-12-12): [docs] Sync upstream reference content (EAS CLI reference, other) (@expo-bot)
-- **PR #55408** (2026-12-12): [docs] Add the Expo Observe walkthrough and chapter links (@rami-maalouf)
-- **PR #55407** (2026-12-12): [@expo/ui] Use patch bumps for the changesets during the SDK 59 beta (@gabrieldonadel)
-- **PR #55406** (2026-12-12): [expo-router] Fix the typecheck of the resolveNavigationDestination tests (@gabrieldonadel)
-- **PR #55399** (closed): [router][ios] Remove the preloaded screen when a link preview closes unopened (@adamhari)
+- **PR #55655** (2026-12-16): [docs][file-system] Create the destination directory in the `move` example (@barthap)
+- **PR #55651** (2026-12-16): [packages] Remove broken declaration files and unreachable modules (@huntie)
+- **PR #55649** (2026-12-16): [docs] Sync upstream reference content (EAS CLI reference, other) (@expo-bot)
+- **PR #55648** (2026-12-16): [expo-ui] Fix Spotless formatting in TooltipView (@gabrieldonadel)
+- **PR #55644** (2026-12-16): [docs] Sync released SDK 59 changes to the v59.0.0 docs (@amandeepmittal)
+- **PR #55623** (2026-12-16): Use patch for the @expo/ui minor changesets during the SDK 59 beta (@gabrieldonadel)
 
 ---
 
@@ -974,35 +1503,31 @@ Guide](https://github.com/expo/expo/blob/main/guides/Expo%20Documentation%20Writ
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. [expo-observe] Exclude background SIGKILL exits from the crash rate
+## X. [test-suite] Fall back to en in the Localization i18n-js spec
 
 **RULE**:
-When implementing operations in `.changeset/quiet-android-sessions.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in expo/expo. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `apps/test-suite/tests/Localization.js`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in expo/expo. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `064cdba5`: [expo-observe] Exclude background SIGKILL exits from the crash rate. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `7fd9d1c7`: [test-suite] Fall back to en in the Localization i18n-js spec. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `.changeset/quiet-android-sessions.md`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `apps/test-suite/tests/Localization.js`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
----
-"expo-observe": patch
----
-
-[Android] Exclude background SIGKILL exits from the crash rate. Foreground and visible SIGKILL exits still count.
+      const translation = i18n.translations[expoPredictedLangTag] ?? en;
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+      const translation = i18n.translations[expoPredictedLangTag];
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `064cdba5` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `7fd9d1c7` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

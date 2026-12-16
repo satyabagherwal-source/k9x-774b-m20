@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-15T06:01:30.116Z",
+  "timestamp": "2026-12-16T12:50:57.054Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-yugabyte-yugabyte-db-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [yugabyte-yugabyte-db-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-15T06:01:30.116Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-16T12:50:57.054Z`  
 > **Learning ID**: `LEARN-EVO-yugabyte-yugabyte-db-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/yugabyte-yugabyte-db-learnings.md`  
 > **Source**: github ([https://github.com/yugabyte/yugabyte-db](https://github.com/yugabyte/yugabyte-db))  
-> **Source Version**: `f1b6c13d`  
+> **Source Version**: `0075e7df`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-15T06:01:22.154Z  
+> **Timestamp**: 2026-12-16T12:50:47.621Z  
 > **Learning ID**: `learn-github-yugabyte-yugabyte-db`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/yugabyte-yugabyte-db-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/yugabyte/yugabyte-db](https://github.com/yugabyte/yugabyte-db))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-15T06:01:22.149Z  
+> **Harvest Timestamp**: 2026-12-16T12:50:47.615Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: YugabyteDB - the cloud native distributed SQL database for mission-critical applications.
 - **Primary Language / Ecosystem**: C
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 10695 stars
+- **Stars / Engagement**: 10697 stars
 
 ---
 
@@ -2268,14 +2268,14 @@ class _SshRemoteShell(object):
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #40958** (2026-12-14): **[#40866] Agents: Add an AutoFlag timing rule to REVIEW.md**
-  *Symptoms*: ## Summary  REVIEW.md asks for an AutoFlag in front of new disk and wire formats, but says nothing about when the AutoFlag should land. An AutoFlag that a release promotes while its feature is still off by default gates nothing on upgrades from that release. The later release that turns the feature on then starts it before upgrade finalization, while rollback is still allowed. #40866 is an example: `enable_quiescent_tablets` was promoted in 2026.2 while quiescent tablets were off there.  This adds one rule under "Persisted data and metadata": - A feature that is off by default keeps a plain or preview flag, and gets its AutoFlag in the release that turns it on. - Reviewers flag a change that turns a feature on behind an AutoFlag already listed in `src/yb/previous_auto_flags.json`, since an earlier release has promoted it.  ## Test plan  Review-guide change only (one line in REVIEW.md); no code or tests affected.  🤖 Generated with [Claude Code](https://claude.com/claude-code) 
+- **Issue #41091** (2026-12-16): **[PLAT-24365] YBA: Allow entering the GCS federated IAM audience directly**
+  *Symptoms*: ## Summary  The GCS card under "Access to other clouds" only offered a credential configuration file upload, although the file is read in the browser solely to extract the audience and only the audience is sent to YBA (and is all the API requires). Unlike the S3 card, users who already had the audience (API-created or copied provider) had to re-download the file.  - Add an Audience input to the GCS card, prefilled from the saved provider; the file upload stays as an optional way to fill it in. - Validation now says "Audience is required." instead of asking for a file. - A bad or removed file no longer clobbers a typed audience; added a "Remove file" button.  UI only; the API payload is unchanged. Not changed (per ticket, needs a team decision): the browser-only `service_account_impersonation_url` check on uploaded files, and the placeholder setup-guide link.  ## Upgrade/Rollback safety  UI-only change, no API, schema or payload changes; safe to upgrade and roll back.  ## Test plan  - [x] `npx vitest run CrossCloudFederatedIamFields` (16 tests pass, including new typed-audience and required-audience cases) - [x] `prettier --check` on changed files 
   **Post-Mortem & Fix Analysis**:
-  >   <!-- Reviewable:start --> This change is [<img src="https://reviewable.io/review_button.svg" height="34" align="absmiddle" alt="Reviewable"/>](https://reviewable.io/reviews/yugabyte/yugabyte-db/40958) <!-- Reviewable:end --> 
-  > This is actually by design. `enable_quiescent_tablets` gates the infra of the feature. When its enabled it means the infra to use the feature is available.  The feature can still be unused or turned on/off on demand in later release or even with gFlag updates.  Also, an FYI `yb/previous_auto_flags.json` by itself is not sufficient since it does not track backports.
+  >   <!-- Reviewable:start --> This change is [<img src="https://reviewable.io/review_button.svg" height="34" align="absmiddle" alt="Reviewable"/>](https://reviewable.io/reviews/yugabyte/yugabyte-db/41091) <!-- Reviewable:end --> 
+  > Closing: UI changes are handled by the UI team; PLAT-24365 is being reassigned.
 
-- **Issue #40946** (2026-12-14): **[YSQL] count(*) filtered by a jsonb expression index fetches every matching document from the main table**
-  *Symptoms*: Jira Link: [DB-27696](https://yugabyte.atlassian.net/browse/DB-27696) ### Description  **Summary**  On a document table `(id bigint PRIMARY KEY, document jsonb)`, a `count(*)` filtered by an expression that an index covers still fetches every matching row from the main table. The index finds the rows in milliseconds; fetching the documents, which are only counted, takes 95% of the time. On a hash-distributed table that fetch touches every tablet, so the cost is much higher than the same plan in PostgreSQL.  Related: #23446 (index-only scan not used for index expressions), #34460 (same, for join keys). This issue is the `count(*)` / aggregate case on jsonb, with measurements.  **Version:** 2026.1.3.2, 4 tservers, RF 3.  **Schema**  ```sql CREATE TABLE docs (id bigint NOT NULL, document jsonb NOT NULL, PRIMARY KEY (id HASH)); CREATE UNIQUE INDEX docs_parent_key ON docs (((document->>'parentId')::bigint) HASH, (document->>'key') ASC); CREATE INDEX docs_parent_ts ON docs (((document->>'parentId')::bigint) HASH, (document->>'ts') DESC NULLS LAST, id DESC); ```  About 20 M rows, documents about 1.6 KB, parents with 1 to about 90 k documents each.  **Query**  ```sql SELECT count(*) FROM docs WHERE ((document->>'parentId')::bigint) = $1; ```  **Plan (parent with 6233 documents, cold)**  ``` Aggregate (actual time=266.368..266.369 rows=1 loops=1)   ->  YB Bitmap Table Scan on docs (actual time=50.077..265.487 rows=6233 loops=1)         Storage Table Read Requests: 7         Storage T
+- **Issue #41086** (2026-12-16): **[BACKPORT 2026.1][#40954] DocDB: yb_thin_client: stamp every continuation of a batch with the batch's read time (#40955)**
+  *Symptoms*: Fixes #40954.  ## Bug  Take a `ybthin_read_async` read request (one RPC) with two read ops, A and B, each reading a key range. An op returns at most its row limit per reply; if rows remain, the reply carries a paging state that the caller sends back to read the rest. The request carries no read time, and both ops are served by the same tablet:  - The tserver picks no request-wide read time for a single-tablet request, so the tablet picks its own, say 100, and reads both ops at it. - A reads to the end of the tablet. Its paging state in the reply points at the next tablet and has **no** read time (`Tablet::CreatePagingStateForRead`). - B stops at its row limit inside the tablet. Its paging state in the reply has read time **100**.  Before returning the reply to the caller, `FinishRead` (in the thin client) adds a header to each op's paging state, holding the read time that op's next read must use. It took that time from the paging states it had processed *so far*. A was processed first, before any read time had been seen, so its header got **0**, and B's got **100**. The caller then sends both paging states back, in a new request, to read the rest of each op, and `ybthin_read_async` rejects it because the two headers have different read times:  ``` YBTHIN_INVALID: all continuation ops in a batch must share the paging session ```  Restarting the read sends the same ops to the same tablet, so it fails the same way every time.  This happens only when a request without a read time
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2292,809 +2292,1112 @@ class _SshRemoteShell(object):
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f1b6c13d` (2026-12-15)
-**Commit Message**: [PLAT-24427] YBA: Keep federated IAM cloud pairs in one list (#40713)
+### Incident Patch 1: `fdac1dd3` (2026-12-16)
+**Commit Message**: [#35808] YSQL: Fix crash in CREATE INDEX with a whole-row reference in its predicate or expressions (#40262)
 
 ## Summary
 
-Cross-cloud federated IAM decides in several places which node cloud can
-reach which storage cloud. Each place hard-coded "AWS or GCP". This
-change keeps the supported (node cloud → storage cloud) pairs in one
-list, `CrossCloudFederationDirections`, and makes every one of those
-places read it:
+Fixes #35808.
 
-- Provider save: a cloud provider may name only targets its own cloud
-can reach (plus its own cloud, which only YBA reads); an on-prem
-provider may name any target.
-- Universe tasks: which providers get the federation subtask.
-- `ManageCloudFederation`: which target each node takes (`selectTarget`,
-now static and unit-tested).
-- `NodeAgentRpcPayload`: refuses to send node-agent an unsupported pair.
-- Backup preflight: which nodes need federation for a bucket, and which
-recorded node clouds to trust.
+CREATE INDEX crashes the backend during the build scan when the index
+predicate or an index expression references the whole row, for example
+`CREATE INDEX ON t (k) WHERE t IS NOT NULL`. Debug builds fail
+`Assert(attnum > 0)` in `ybcBuildScanPlanForIndexBuild`; release builds
+read before the start of the tuple descriptor. The crash leaves the
+index invalid.
 
-Node-agent gets the same list (`validateFederationDirection`) and
-refuses a pair it has no credentials for before writing anything.
+The index-build column projection (95e47f1c055, on by default through
+`yb_enable_index_backfill_scan_optimization`) turns every attno the
+index's keys, expressions and predicate reference into a scan target,
+and assumes each one is a user column. A whole-row reference is attno 0.
+PostgreSQL allows it in index predicates and expressions, and
+`DefineIndex` doesn't reject it. With the optimization off, the build
+reads whole rows and isn't affected.
 
-The supported pairs are unchanged: AWS → GCS and GCP → S3. The list
-opens the checks; it does not carry a pair alone. A new node cloud also
-needs its `CloudProvider` value in node-ag
+The fix maps attno 0 to a whole-row Var (varattno 0, the relation's row
+type). `ybcBuildRequiredAttrs` already expands such a target to every
+non-dropped column, as it does for a planner-built scan that selects the
+whole row, so the build fetches the f
 
-**File**: `managed/node-agent/app/task/configure_cloud_federation.go` (modified, +30/-1)
+**File**: `src/postgres/src/backend/access/yb_scan/yb_scan_core.c` (modified, +38/-20)
 ```diff
-@@ -185,6 +185,9 @@ func (h *ConfigureCloudFederation) restartYbc(ctx context.Context) error {
- // Templates are deterministic, so identical inputs render identical files; comparing the hash to
- // the applied stamp is equivalent to comparing rendered content, without re-rendering here.
- func (h *ConfigureCloudFederation) desiredStateHash(ybHome string) (string, error) {
-+	if err := validateFederationDirection(h.param.GetSourceCloud(), h.param.GetTargetCloud()); err != nil {
-+		return "", err
-+	}
- 	var canonical string
- 	switch h.param.GetTargetCloud() {
- 	case pb.ConfigureCloudFederationInput_GCP:
-@@ -483,7 +486,33 @@ func (h *ConfigureCloudFederation) dropInDir() (string, bool, error) {
- 	return filepath.Join(systemSystemdUnitDir, ybcServiceDropInDirName), false, nil
- }
+@@ -4024,27 +4024,45 @@ ybcBuildScanPlanForIndexBuild(Relation relation, IndexInfo *indexInfo)
+ 		TargetEntry *tle;
+ 		Form_pg_attribute attr;
  
--// Audience allowlist for GCS-on-AWS: interpolated into the external_account JSON
-+type federationDirection struct {
-+	source, target pb.ConfigureCloudFederationInput_CloudProvider
-+}
-+
-+// federationDirections lists the (node cloud -> storage cloud) pairs this node-agent can
-+// configure. Keep in step with YBA's CrossCloudFederationDirections.
-+var federationDirections = map[federationDirection]bool{
-+	// GCS-on-AWS: the node presents its AWS identity to GCP Workload Identity Federation.
-+	{pb.ConfigureCloudFederationInput_AWS, pb.ConfigureCloudFederationInput_GCP}: true,
-+	// S3-on-GCP: the node exchanges its GCE token for AWS credentials.
-+	{pb.ConfigureCloudFederationInput_GCP, pb.ConfigureCloudFederationInput_AWS}: true,
-+}
-+
-+// validateFederationDirection rejects a pair this node-agent has no artifacts for, rather than
-+// writing credentials that cannot work. A YBA that predates the source field sends none, and
-+// the target alone decides.
-+func validateFederationDirection(source, target pb.ConfigureCloudFederationInput_CloudProvider) error {
-+	if source == pb.ConfigureCloudFederationInput_CLOUD_PROVIDER_UNSPECIFIED {
-+		return nil
-+	}
-+	if !federationDirections[federationDirection{source, target}] {
-+		return fmt.Errorf("federation from %s to %s is not supported", source, target)
-+	}
-+	return nil
-+}
-+
-+// Audience allowlist for GCS federation: interpolated into the external_account JSON
- // template, so the charset excludes quotes/backslashes/whitespace (JSON-safe).
- var gcpAudienceRegex = regexp.MustCompile(`^[A-Za-z0-9._:/-]{1,512}$`)
- 
-```
-
-**File**: `managed/node-agent/app/task/configure_cloud_federation_test.go` (modified, +21/-0)
-```diff
-@@ -134,3 +134,24 @@ func TestValidateS3Inputs(t *testing.T) {
- 		}
- 	}
- }
-+
-+// Every (source, target) pair: a node configured for any other would get credentials that cannot
-+// work.
-+func TestValidateFederationDirection(t *testing.T) {
-+	const none, aws, gcp = pb.ConfigureCloudFederationInput_CLOUD_PROVIDER_UNSPECIFIED,
-+		pb.ConfigureCloudFederationInput_AWS, pb.ConfigureCloudFederationInput_GCP
-+	for pair, ok := range map[[2]pb.ConfigureCloudFederationInput_CloudProvider]bool{
-+		{aws, gcp}: true, {gcp, aws}: true, {none, gcp}: true, {none, aws}: true,
-+		{aws, aws}: false, {gcp, gcp}: false, {aws, none}: false, {gcp, none}: false,
-+	} {
-+		if err := validateFederationDirection(pair[0], pair[1]); (err == nil) != ok {
-+			t.Errorf("%s -> %s: want supported=%t, got %v", pair[0], pair[1], ok, err)
+-		/*
+-		 * Only non-system columns should be in required_attrs. ybctid is
+-		 * handled separately above, and other system columns cannot be indexed.
+-		 */
+-		Assert(attnum > 0);
++		if (attnum == InvalidAttrNumber)
++		{
++			/*
++			 * A whole-row reference in the index expressions or predicate.
++			 * ybcBuildRequiredAttrs fetches every column for a varattno 0
++			 * target.
++			 */
++			var = makeVar(varno,
++						  InvalidAttrNumber,
++						  RelationGetForm(relation)->reltype,
++						  -1,		/* typmod */
++						  InvalidOid,	/* collation */
++						  0);		/* varlevelsup */
 +		}
-+	}
-+	// The check runs before any artifact is rendered.
-+	h := gcsHandler("//iam.googleapis.com/projects/1/providers/a")
-+	h.param.SourceCloud = gcp
-+	if _, err := h.desiredStateHash("/home/yugabyte"); err == nil {
-+		t.Error("GCP -> GCS hashed, want an unsupported-direction error")
-+	}
-+}
-```
-
-**File**: `managed/src/main/java/com/yugabyte/yw/commissioner/tasks/UniverseDefinitionTaskBase.java` (modified, +4/-3)
-```diff
-@@ -134,6 +134,7 @@
- import com.yugabyte.yw.models.configs.CustomerConfig;
- import com.yugabyte.yw.models.helpers.CloudInfoInterface;
- import com.yugabyte.yw.models.helpers.CloudSpecificInfo;
-+import com.yugabyte.yw.models.helpers.CrossCloudFederationDirections;
- import com.yugabyte.yw.models.helpers.CrossCloudFederationTarget;
- import com.yugabyte.yw.models.helpers.DeviceInfo;
- import com.yugabyte.yw.models.helpers.ManagedLoadBalancer;
-@@ -1584,9 +1585,9 @@ protected void createConfigureCloudFederationTasks(
-       return;
-     }
-     Common.CloudType providerCloud = userIntent.providerType;
--    if ((providerCloud != Common.CloudType.aws
--            && providerCloud != Common.CloudType.onprem
--            && providerCloud != Common.CloudType.gcp)
-+    // On-prem nodes may run on any cloud; other providers must be a federation source.
-+    if ((providerCloud != Common.CloudType.onprem
-+            && !CrossCloudFederationDirections.isSource(providerCloud))
-         || !NodeAgentClient.isCloudTypeSupported(providerCloud)) {
-       return;
-     }
-```
-
-**File**: `managed/src/main/java/com/yugabyte/yw/commissioner/tasks/payload/NodeAgentRpcPayload.java` (modified, +7/-0)
-```diff
-@@ -48,6 +48,7 @@
- import com.yugabyte.yw.models.TelemetryProvider;
- import com.yugabyte.yw.models.Universe;
- import com.yugabyte.yw.models.helpers.CloudInfoInterface;
-+import com.yugabyte.yw.models.helpers.CrossCloudFederationDirections;
- import com.yugabyte.yw.models.helpers.CrossCloudFederationTarget;
- import com.yugabyte.yw.models.helpers.DeviceInfo;
- import com.yugabyte.yw.models.helpers.NodeDetails;
-@@ -746,6 +747,12 @@ public ConfigureCloudFederationInput setupConfigureCloudFederationBits(
-       throw new RuntimeException(
-           "Source and target cloud are required to configure cross-cloud federation");
-     }
-+    if (!CrossCloudFederationDirections.isSupported(sourceCloud, target.targetCloud)) {
-+      throw new RuntimeException(
-+          String.format(
-+              "Cross-cloud federation from %s to %s is not supported",
-+              sourceCloud, target.targetCloud));
-+    }
-     builder.setSourceCloud(toProto(sourceCloud));
-     builder.setTargetCloud(toProto(target.targetCloud));
++		else
++		{
++			/*
++			 * Only non-system columns should be in required_attrs. ybctid is
++			 * handled separately above, and other system columns cannot be
++			 * indexed.
++			 */
++			Assert(attnum > 0);
  
-```
-
-**File**: `managed/src/main/java/com/yugabyte/yw/commissioner/tasks/subtasks/ManageCloudFederation.java` (modified, +66/-29)
-```diff
-@@ -12,6 +12,7 @@
- import com.yugabyte.yw.forms.UniverseDefinitionTaskParams.Cluster;
- import com.yugabyte.yw.models.NodeAgent;
- import com.yugabyte.yw.models.Universe;
-+import com.yugabyte.yw.models.helpers.CrossCloudFederationDirections;
- import com.yugabyte.yw.models.helpers.CrossCloudFederationTarget;
- import com.yugabyte.yw.models.helpers.NodeDetails;
- import java.util.Collections;
-@@ -89,22 +90,28 @@ universe, node, taskParams(), null, null, nodeAgent),
-       return;
-     }
- 
--    // For aws/gcp the provider already names the cloud every node runs on. For on-prem it does
-+    // A cloud provider already names the cloud every node runs on. For on-prem it does
-     // not, so the node's own metadata service is what decides.
-     CloudType sourceCloud =
-         providerCloud == CloudType.onprem
-             ? detectAndPersistPhysicalCloud(universe, node)
-             : providerCloud;
--    CrossCloudFederationTarget target = resolveTarget(sourceCloud);
-+    CrossCloudFederationTarget target =
-+        selectTarget(
-+            taskParams().nodeName,
-+            sourceCloud,
-+            providerCloud != CloudType.onprem,
-+            taskParams().targets);
-     if (target == null) {
-       // Nothing for this node to do: every cloud its provider configures is one it reaches
-       // natively, or it is not a cloud VM at all. Skipping keeps a provider that carries a single
--      // target usable by a universe whose nodes span both clouds.
-+      // target usable by a universe whose nodes span several clouds.
-       log.info(
--          "Skipping cloud federation on {}: it runs on {} and its provider configures only {}",
-+          "Skipping cloud federation on {}: it runs on {} and none of what its provider"
-+              + " configures ({}) needs federation from there",
-           taskParams().nodeName,
-           sourceCloud,
--          configuredTargetClouds());
-+          configuredTargetClouds(taskParams().targets));
-       return;
-     }
- 
-@@ -121,57 +128,87 @@ universe, node, taskParams(), sourceCloud, target, nodeAgent),
-   }
- 
-   /**
--   * The one target this node needs, or null when it needs none.
-+   * The one target a node on {@code sourceCloud} needs, or null when it needs none.
-    *
--   * <p>Fails only when the node's cloud could not be determined - configuring a guess would write
--   * credentials that cannot work, and would hide a node that should have been federated. A node
--   * whose cloud IS known but has no foreign target simply has nothing to do: it reaches every cloud
--   * its provider configures natively, or it is not a cloud VM at all. That is a legitimate
--   * configuration, not an error, and skipping it is what lets one provider carry a single target
--   * while its universe spans both clouds.
-+   * <p>Fails when the node's cloud could not be determined - configuring a guess would write
-+   * credentials that cannot work, and would hide a node that should have been federated. Also fails
-+   * when the provider names the node's cloud ({@code sourceFixedByProvider}) yet configures a
-+   * target that cloud cannot federate to. A node whose cloud is known but has no reachable foreign
-+   * target simply has nothing to do: it reaches every cloud its provider configures natively, or it
-+   * is not a cloud VM at all. Skipping it is what lets one provider carry a single target while its
-+   * universe spans several clouds.
-    */
-   @Nullable
--  private CrossCloudFederationTarget resolveTarget(@Nullable CloudType sourceCloud) {
-+  static CrossCloudFederationTarget selectTarget(
-+      String nodeName,
-+      @Nullable CloudType sourceCloud,
-+      boolean sourceFixedByProvider,
-+      @Nullable List<CrossCloudFederationTarget> targets) {
-     if (sourceCloud == null) {
-       throw new IllegalStateException(
-           String.format(
-               "Cannot configure federated IAM on %s: the cloud it runs on could not be determined,"
-                   + " so any direction chosen for it would be a guess. Check that the node can"
-                   + " reach its instance metadata service.",
--              taskParams().nodeName));
-+              nodeName));
-     }
-     // Real hardware cannot present a cloud identity, so there is no federation to set up.
--    if (sourceCloud != CloudType.aws && sourceCloud != CloudType.gcp) {
-+    if (!CrossCloudFederationDirections.isSource(sourceCloud)) {
-       return null;
-     }
-     // A node needs federation only for the clouds it is not running on; same-cloud access is
-     // native and must not be replaced with federated credentials.
-     List<CrossCloudFederationTarget> foreign =
--        taskParams().targets == null
-+        targets == null
-             ? Collections.emptyList()
--            : taskParams().targets.stream()
-+            : targets.stream()
-                 .filter(t -> t != null && t.isUsable() && t.targetCloud != sourceCloud)
-                 .collect(Collectors.toList());
--    if (foreign.isEmpty()) {
-+    List<CrossCl
-```
-
-**File**: `managed/src/main/java/com/yugabyte/yw/common/backuprestore/BackupHelper.java` (modified, +17/-13)
-```diff
-@@ -80,6 +80,7 @@
- import com.yugabyte.yw.models.configs.data.CustomerConfigStorageS3Data;
- import com.yugabyte.yw.models.helpers.CloudInfoInterface;
- import com.yugabyte.yw.models.helpers.CommonUtils;
-+import com.yugabyte.yw.models.helpers.CrossCloudFederationDirections;
- import com.yugabyte.yw.models.helpers.CrossCloudFederationTarget;
- import com.yugabyte.yw.models.helpers.CustomerConfigConsts;
- import com.yugabyte.yw.models.helpers.NodeDetails;
-@@ -106,6 +107,7 @@
- import org.apache.commons.collections4.CollectionUtils;
- import org.apache.commons.collections4.MapUtils;
- import org.apache.commons.collections4.Predicate;
-+import org.apache.commons.lang3.EnumUtils;
- import org.apache.commons.lang3.StringUtils;
- import org.apache.pekko.Done;
- import org.apache.pekko.actor.CoordinatedShutdown;
-@@ -1409,10 +1411,11 @@ private void validateCrossCloudFederationConfigured(
-       }
-       for (NodeDetails node : universe.getRunningTserversinCluster(cluster.uuid)) {
-         CloudType nodeCloud = nodeCloud(universe, cluster, node, probeNodes);
--        // Only a VM on the other cloud can be federated; a node on the bucket's cloud reaches it
--        // natively, and one whose cloud is unknown is left to the YBC check.
--        if ((nodeCloud == CloudType.aws || nodeCloud == CloudType.gcp)
--            && nodeCloud != bucketCloud) {
-+        // Only a node whose cloud can federate to the bucket's cloud needs it; a node on the
-+        // bucket's cloud reaches it natively, and one whose cloud is unknown is left to the YBC
-+        // check.
-+        if (nodeCloud != null
-+            && CrossCloudFederationDirections.isSupported(nodeCloud, bucketCloud)) {
-           throw new PlatformServiceException(
-               BAD_REQUEST,
-               String.format(
-@@ -1435,12 +1438,12 @@ private void validateCrossCloudFederationConfigured(
- 
-   /**
-    * The cloud a node runs on, or null when it cannot be told. An on-prem node's cloud is recorded
--   * when federation is configured on it; until then it is probed here. An AWS or GCP answer is
--   * recorded the same way, so later prechecks do not probe that node again. Any other answer is
--   * not: a metadata service that was only slow to answer looks the same as a physical machine. For
--   * the same reason a recorded {@code onprem} is not trusted and the node is probed again: {@code
--   * ManageCloudFederation} records whatever its probe answered. Without {@code probe}, a node that
--   * would need a probe is unknown.
-+   * when federation is configured on it; until then it is probed here. An answer naming a cloud
-+   * that can federate is recorded the same way, so later prechecks do not probe that node again.
-+   * Any other answer is not: a metadata service that was only slow to answer looks the same as a
-+   * physical machine. For the same reason a recorded {@code onprem} is not trusted and the node is
-+   * probed again: {@code ManageCloudFederation} records whatever its probe answered. Without {@code
-+   * probe}, a node that would need a probe is unknown.
-    */
-   @Nullable
-   private CloudType nodeCloud(Universe universe, Cluster cluster, NodeDetails node, boolean probe) {
-@@ -1449,8 +1452,9 @@ private CloudType nodeCloud(Universe universe, Cluster cluster, NodeDetails node
-       return providerCloud;
-     }
-     String physicalCloud = node.cloudInfo == null ? null : node.cloudInfo.physicalCloud;
--    if (CloudType.aws.name().equals(physicalCloud) || CloudType.gcp.name().equals(physicalCloud)) {
--      return CloudType.valueOf(physicalCloud);
-+    CloudType recorded = EnumUtils.getEnum(CloudType.class, physicalCloud);
-+    if (recorded != null && CrossCloudFederationDirections.isSource(recorded)) {
-+      return recorded;
-     }
-     if (!probe) {
-       return null;
-@@ -1460,7 +1464,7 @@ private CloudType nodeCloud(Universe universe, Cluster cluster, NodeDetails node
-             universe,
-             node,
-             confGetter.getConfForScope(universe, UniverseConfKeys.nodeCloudDetectionTimeout));
--    if (detected == CloudType.aws || detected == CloudType.gcp) {
-+    if (detected != null && CrossCloudFederationDirections.isSource(detected)) {
-       String nodeName = node.nodeName;
-       String probedIp = node.cloudInfo.private_ip;
-       Universe.saveDetails(
-```
-
-**File**: `managed/src/main/java/com/yugabyte/yw/models/configs/validators/ProviderFieldsValidator.java` (modified, +11/-11)
-```diff
-@@ -6,7 +6,6 @@
- 
- import com.fasterxml.jackson.databind.JsonNode;
- import com.fasterxml.jackson.databind.node.ArrayNode;
--import com.google.common.collect.ImmutableSet;
- import com.google.common.collect.SetMultimap;
- import com.google.inject.Inject;
- import com.yugabyte.yw.commissioner.Common.CloudType;
-@@ -19,6 +18,7 @@
- import com.yugabyte.yw.models.Provider;
- import com.yugabyte.yw.models.helpers.BaseBeanValidator;
- import com.yugabyte.yw.models.helpers.CloudInfoInterface;
-+import com.yugabyte.yw.models.helpers.CrossCloudFederationDirections;
- import com.yugabyte.yw.models.helpers.CrossCloudFederationTarget;
- import java.util.HashSet;
- import java.util.List;
-@@ -55,16 +55,12 @@ protected void throwMultipleProviderValidatorError(
-     throwMultipleBeanValidatorError(errorsMap, VALIDATION_ERROR_SOURCE, requestJson);
-   }
- 
--  /** Storage clouds federation can currently reach. */
--  private static final Set<CloudType> SUPPORTED_TARGET_CLOUDS =
--      ImmutableSet.of(CloudType.aws, CloudType.gcp);
+-		/*
+-		 * Verify the column exists and is not dropped. The parser should have
+-		 * already rejected any attempt to create an index on a dropped or
+-		 * non-existent column, so this is just a sanity check.
+-		 */
+-		Assert(attnum <= tupdesc->natts);
+-		attr = TupleDescAttr(tupdesc, attnum - 1);
+-		Assert(!attr->attisdropped);
 -
-   /**
-    * Validates every configured cross-cloud federation target on its own: a provider may carry
-    * several, and having one usable entry does not excuse a malformed other. Shared by every
--   * provider type so the same payload is accepted or rejected identically whichever cloud it is
--   * attached to. Validating at save keeps a malformed value from failing later on every node in
--   * ManageCloudFederation.
-+   * provider type, so an entry's format is judged the same on each; its target cloud must be one
-+   * the provider's cloud can reach. Validating at save keeps a bad value from failing later on
-+   * every node in ManageCloudFederation.
-    *
-    * <p>Reads the raw configured targets rather than {@link
-    * CloudInfoInterface#getCrossCloudFederationTargets}, which filters unusable entries out - that
-@@ -83,14 +79,18 @@ protected void validateCrossCloudFederationTargets(Provider provider) {
-               + " entry per storage cloud this provider's nodes must reach.",
-           null);
-     }
-+    CloudType providerCloud = provider.getCloudCode();
-+    Set<CloudType> supportedTargets =
-+        CrossCloudFederationDirections.configurableTargets(providerCloud);
-     Set<CloudType> seen = new HashSet<>();
-     for (CrossCloudFederationTarget target : targets) {
--      if (target.targetCloud == null || !SUPPORTED_TARGET_CLOUDS.contains(target.targetCloud)) {
-+      if (target.targetCloud == null || !supportedTargets.contains(target.targetCloud)) {
-         throwBeanProviderValidatorError(
-             "FEDERATED_IAM_TARGET_CLOUD",
-             String.format(
--                "Unsupported federated IAM target cloud %s. Supported: %s.",
--                target.targetCloud, SUPPORTED_TARGET_CLOUDS),
-+                "Unsupported federated IAM target cloud %s on a provider for cloud %s. Supported:"
-+                    + " %s.",
-+                target.targetCloud, providerCloud, supportedTargets),
-             null);
-       }
-       // One entry per cloud: two would make "the settings for reaching S3" ambiguous, and the
+-		var = makeVar(varno,
+-					  attnum,
+-					  attr->atttypid,
+-					  attr->atttypmod,
+-					  attr->attcollation,
+-					  0);	/* varlevelsup */
++			/*
++			 * Verify the column exists and is not dropped. The parser should
++			 * have already rejected any attempt to create an index on a
++			 * dropped or non-existent column, so this is just a sanity check.
++			 */
++			Assert(attnum <= tupdesc->natts);
++			attr = TupleDescAttr(tupdesc, attnum - 1);
++			Assert(!attr->attisdropped);
++
++			var = makeVar(varno,
++						  attnum,
++						  attr->atttypid,
++						  attr->atttypmod,
++						  attr->attcollation,
++						  0);	/* varlevelsup */
++		}
+ 
+ 		tle = makeTargetEntry((Expr *) var,
+ 							  resno++,
 ```
 
-**File**: `managed/src/main/java/com/yugabyte/yw/models/helpers/CrossCloudFederationDirections.java` (added, +74/-0)
+**File**: `src/postgres/src/test/regress/expected/yb.orig.alter_table_typmod_index.out` (modified, +17/-2)
 ```diff
-@@ -0,0 +1,74 @@
-+// Copyright (c) YugabyteDB, Inc.
+@@ -320,12 +320,15 @@ TRUNCATE typmod_idx_info;
+ DROP TABLE guc_test;
+ -- Only indexes that reference the altered column, including through INCLUDE, are checked.
+ -- Reuse is turned off to show which.
+--- Indexes with whole-row references cannot be built yet (#35808).
+ CREATE TABLE dep_test (k int PRIMARY KEY, a varchar(10), b varchar(10));
+ CREATE INDEX NONCONCURRENTLY idx_dep_expr_a ON dep_test (lower(a));
+ CREATE INDEX NONCONCURRENTLY idx_dep_part_a ON dep_test (k) WHERE a <> '';
+ CREATE INDEX NONCONCURRENTLY idx_dep_expr_incl_b ON dep_test (lower(a)) INCLUDE (b);
+ CREATE INDEX NONCONCURRENTLY idx_dep_part_incl_b ON dep_test (k) INCLUDE (b) WHERE a <> '';
++-- A whole-row reference depends on no single column, so a typmod change to any
++-- column doesn't rebuild these.
++CREATE INDEX NONCONCURRENTLY idx_dep_row_expr ON dep_test ((dep_test IS NOT NULL));
++CREATE INDEX NONCONCURRENTLY idx_dep_row_part ON dep_test (k) WHERE dep_test IS NOT NULL;
+ -- expressions are not allowed in INCLUDE.
+ CREATE INDEX NONCONCURRENTLY idx_dep_incl_expr ON dep_test (k) INCLUDE (lower(b));
+ ERROR:  expressions are not supported in included columns
+@@ -336,34 +339,46 @@ CALL typmod_idx_snapshot('alter b, reuse off', 'idx_dep_expr_a');
+ CALL typmod_idx_snapshot('alter b, reuse off', 'idx_dep_part_a');
+ CALL typmod_idx_snapshot('alter b, reuse off', 'idx_dep_expr_incl_b');
+ CALL typmod_idx_snapshot('alter b, reuse off', 'idx_dep_part_incl_b');
++CALL typmod_idx_snapshot('alter b, reuse off', 'idx_dep_row_expr');
++CALL typmod_idx_snapshot('alter b, reuse off', 'idx_dep_row_part');
+ SET yb_alter_type_reuse_expr_and_partial_indexes = off;
+ ALTER TABLE dep_test ALTER COLUMN b TYPE varchar(20);
+ RESET yb_alter_type_reuse_expr_and_partial_indexes;
+ CALL typmod_idx_record('alter b, reuse off', 'idx_dep_expr_a');
+ CALL typmod_idx_record('alter b, reuse off', 'idx_dep_part_a');
+ CALL typmod_idx_record('alter b, reuse off', 'idx_dep_expr_incl_b');
+ CALL typmod_idx_record('alter b, reuse off', 'idx_dep_part_incl_b');
++CALL typmod_idx_record('alter b, reuse off', 'idx_dep_row_expr');
++CALL typmod_idx_record('alter b, reuse off', 'idx_dep_row_part');
+ CALL typmod_idx_snapshot('alter b, reuse on', 'idx_dep_expr_a');
+ CALL typmod_idx_snapshot('alter b, reuse on', 'idx_dep_part_a');
+ CALL typmod_idx_snapshot('alter b, reuse on', 'idx_dep_expr_incl_b');
+ CALL typmod_idx_snapshot('alter b, reuse on', 'idx_dep_part_incl_b');
++CALL typmod_idx_snapshot('alter b, reuse on', 'idx_dep_row_expr');
++CALL typmod_idx_snapshot('alter b, reuse on', 'idx_dep_row_part');
+ ALTER TABLE dep_test ALTER COLUMN b TYPE varchar(30);
+ CALL typmod_idx_record('alter b, reuse on', 'idx_dep_expr_a');
+ CALL typmod_idx_record('alter b, reuse on', 'idx_dep_part_a');
+ CALL typmod_idx_record('alter b, reuse on', 'idx_dep_expr_incl_b');
+ CALL typmod_idx_record('alter b, reuse on', 'idx_dep_part_incl_b');
++CALL typmod_idx_record('alter b, reuse on', 'idx_dep_row_expr');
++CALL typmod_idx_record('alter b, reuse on', 'idx_dep_row_part');
+ SELECT * FROM typmod_idx_results ORDER BY description, relname;
+     description     |       relname       |   oid   | relfilenode 
+ --------------------+---------------------+---------+-------------
+  alter b, reuse off | idx_dep_expr_a      | reused  | reused
+  alter b, reuse off | idx_dep_expr_incl_b | changed | changed
+  alter b, reuse off | idx_dep_part_a      | reused  | reused
+  alter b, reuse off | idx_dep_part_incl_b | changed | changed
++ alter b, reuse off | idx_dep_row_expr    | reused  | reused
++ alter b, reuse off | idx_dep_row_part    | reused  | reused
+  alter b, reuse on  | idx_dep_expr_a      | reused  | reused
+  alter b, reuse on  | idx_dep_expr_incl_b | reused  | reused
+  alter b, reuse on  | idx_dep_part_a      | reused  | reused
+  alter b, reuse on  | idx_dep_part_incl_b | reused  | reused
+-(8 rows)
++ alter b, reuse on  | idx_dep_row_expr    | reused  | reused
++ alter b, reuse on  | idx_dep_row_part    | reused  | reused
++(12 rows)
+ 
+ SELECT k, b FROM dep_test WHERE lower(a) = 'abc';
+  k |  b  
+```
+
+**File**: `src/postgres/src/test/regress/expected/yb.orig.create_index.out` (modified, +99/-0)
+```diff
+@@ -1799,3 +1799,102 @@ Index "public.Test_"_index_WITH_""_different'_'quotes' and spaces"
+  col2   | integer | yes  | col2
+ lsm, for table "public.Test Table"
+ 
++-- Index builds with a whole-row reference in the predicate or expressions
++-- (#35808). The dropped column must not be read.
++CREATE TABLE wholerow_tbl (k int PRIMARY KEY, v text, d int);
++ALTER TABLE wholerow_tbl DROP COLUMN d;
++INSERT INTO wholerow_tbl VALUES (1, 'a'), (2, NULL);
++CREATE INDEX wholerow_pred_idx ON wholerow_tbl (k) WHERE wholerow_tbl IS NOT NULL;
++CREATE INDEX wholerow_expr_idx ON wholerow_tbl ((wholerow_tbl IS NOT NULL));
++CREATE INDEX NONCONCURRENTLY wholerow_pred_nc_idx ON wholerow_tbl (v)
++    WHERE wholerow_tbl IS NOT NULL;
++-- The build pushes k > 0 down to DocDB as a scan filter and evaluates the
++-- whole predicate in the backend, which has to leave out k = 2.
++CREATE INDEX wholerow_mixed_idx ON wholerow_tbl (k)
++    WHERE k > 0 AND wholerow_tbl IS NOT NULL;
++SELECT indexrelid::regclass, indisvalid FROM pg_index
++    WHERE indrelid = 'wholerow_tbl'::regclass ORDER BY 1;
++      indexrelid      | indisvalid 
++----------------------+------------
++ wholerow_tbl_pkey    | t
++ wholerow_pred_idx    | t
++ wholerow_expr_idx    | t
++ wholerow_pred_nc_idx | t
++ wholerow_mixed_idx   | t
++(5 rows)
 +
-+package com.yugabyte.yw.models.helpers;
++-- Rows inserted after the build.
++INSERT INTO wholerow_tbl VALUES (3, 'c'), (4, NULL);
++SELECT yb_index_check('wholerow_pred_idx'::regclass);
++ yb_index_check 
++----------------
++(0 rows)
 +
-+import com.google.common.collect.ImmutableMap;
-+import com.google.common.collect.ImmutableSet;
-+import com.google.common.collect.Sets;
-+import com.yugabyte.yw.commissioner.Common.CloudType;
-+import java.util.Collection;
-+import java.util.Collections;
-+import java.util.Map;
-+import java.util.Set;
++SELECT yb_index_check('wholerow_expr_idx'::regclass);
++ yb_index_check 
++----------------
++(0 rows)
 +
-+/**
-+ * The (node cloud -> storage cloud) pairs cross-cloud federated IAM can serve on DB nodes. Every
-+ * node-side check of which clouds can federate reads this; node-agent mirrors it in
-+ * validateFederationDirection. YBA's own access to a bucket (its host cloud to the bucket's cloud,
-+ * BackupHelper.canPresentFederatedIdentity) is a separate check that this list does not cover.
-+ *
-+ * <p>An entry here only opens the checks. A new node cloud also needs its CloudProvider value in
-+ * node-agent's yb.proto and NodeAgentRpcPayload.toProto, and detection in NodeCloudDetector for
-+ * on-prem nodes. A new storage cloud also needs its credential cases in NodeAgentRpcPayload and in
-+ * node-agent's configure_cloud_federation.go, and BackupHelper's checks for YBA's own access.
-+ */
-+public final class CrossCloudFederationDirections {
++SELECT yb_index_check('wholerow_pred_nc_idx'::regclass);
++ yb_index_check 
++----------------
++(0 rows)
 +
-+  private static final Map<CloudType, Set<CloudType>> DIRECTIONS =
-+      ImmutableMap.of(
-+          // GCS-on-AWS: the node presents its AWS identity to GCP Workload Identity Federation.
-+          CloudType.aws, ImmutableSet.of(CloudType.gcp),
-+          // S3-on-GCP: the node exchanges its GCE token for AWS credentials.
-+          CloudType.gcp, ImmutableSet.of(CloudType.aws));
++SELECT yb_index_check('wholerow_mixed_idx'::regclass);
++ yb_index_check 
++----------------
++(0 rows)
 +
-+  private static final Set<CloudType> ALL_TARGETS =
-+      DIRECTIONS.values().stream()
-+          .flatMap(Collection::stream)
-+          .collect(ImmutableSet.toImmutableSet());
++EXPLAIN (COSTS OFF) /*+ IndexScan(wholerow_tbl wholerow_pred_idx) */
++SELECT k FROM wholerow_tbl WHERE wholerow_tbl IS NOT NULL ORDER BY k;
++                        QUERY PLAN                        
++----------------------------------------------------------
++ Sort
++   Sort Key: k
++   ->  Index Scan using wholerow_pred_idx on wholerow_tbl
++(3 rows)
 +
-+  private CrossCloudFederationDirections() {}
++/*+ IndexScan(wholerow_tbl wholerow_pred_idx) */
++SELECT k FROM wholerow_tbl WHERE wholerow_tbl IS NOT NULL ORDER BY k;
++ k 
++---
++ 1
++ 3
++(2 rows)
 +
-+  /** Whether a node on {@code source} can federate to a bucket on {@code target}. */
-+  public static boolean isSupported(CloudType source, CloudType target) {
-+    return supportedTargets(source).contains(target);
-+  }
++EXPLAIN (COSTS OFF) /*+ IndexScan(wholerow_tbl wholerow_expr_idx) */
++SELECT k FROM wholerow_tbl WHERE (wholerow_tbl IS NOT NULL) = false ORDER BY k;
++                         QUERY PLAN                         
++------------------------------------------------------------
++ Sort
++   Sort Key: k
++   ->  Index Scan using wholerow_expr_idx on wholerow_tbl
++         Index Cond: ((wholerow_tbl.* IS NOT NULL) = false)
++(4 rows)
 +
-+  /** Whether {@code cloud} can be the source of any federation direction. */
-+  public static boolean isSource(CloudType cloud) {
-+    return DIRECTIONS.containsKey(cloud);
-+  }
++/*+ IndexScan(wholerow_tbl wholerow_expr_idx) */
++SELECT k FROM wholerow_tbl WHERE (wholerow_tbl IS NOT NULL) = false ORDER BY k;
++ k 
++---
++ 2
++ 4
++(2 rows)
 +
-+  /** The storage clouds a node on {@code source} can reach by federation; empty when none. */
-+  public static Set<CloudType> supportedTargets(CloudType source) {
-+    return DIRECTIONS.getOrDefault(source, Collections.emptySet());
-+  }
++EXPLAIN (COSTS OFF) /*+ IndexScan(wholerow_tbl wholerow_pred_nc_idx) */
++SELECT k, v FROM wholerow_tbl WHERE wholerow_tbl IS NOT NULL ORDER BY v;
++                         QUERY PLAN                          
++-------------------------------------------------------------
++ Sort
++   Sort Key: v
++   ->  Index Scan using wholerow_pred_nc_idx on wholerow_tbl
++(3 rows)
 +
-+  /** Every storage cloud some node cloud can reach by federation. */
-+  public static Set<CloudType> allTargets() {
-+    return ALL_TARGETS;
-+  }
++/*+ IndexScan(wholerow_tbl wholerow_pred_nc_idx) */
++SELECT k, v FROM wholerow_tbl WHERE wholerow_tbl IS NOT NULL ORDER BY v;
++ k | v 
++---+---
++ 1 | a
++ 3 | c
++(2 rows)
 +
-+  /**
-+   * The target clouds a provider of {@code providerCloud} may configure. An on-prem provider's
-+   * nodes may run on any cloud, so it may name any target. A cloud provider's nodes run on its own
-+   * cloud, so it may name only what that cloud reaches, plus its own cloud, whose entry only YBA
-+   * reads.
-+   */
-+  public static Set<CloudType> configurableTargets(CloudType providerCloud) {
-+    if (providerCloud == CloudType.onprem) {
-+      return ALL_TARGETS;
-+    }
-+    return Sets.union(supportedTargets(providerCloud), ImmutableSet.of(providerCloud))
-+        .immutableCopy();
-+  }
-+}
++DROP TABLE wholerow_tbl;
+```
+
+**File**: `src/postgres/src/test/regress/sql/yb.orig.alter_table_typmod_index.sql` (modified, +12/-1)
+```diff
+@@ -228,35 +228,46 @@ DROP TABLE guc_test;
+ 
+ -- Only indexes that reference the altered column, including through INCLUDE, are checked.
+ -- Reuse is turned off to show which.
+--- Indexes with whole-row references cannot be built yet (#35808).
+ CREATE TABLE dep_test (k int PRIMARY KEY, a varchar(10), b varchar(10));
+ CREATE INDEX NONCONCURRENTLY idx_dep_expr_a ON dep_test (lower(a));
+ CREATE INDEX NONCONCURRENTLY idx_dep_part_a ON dep_test (k) WHERE a <> '';
+ CREATE INDEX NONCONCURRENTLY idx_dep_expr_incl_b ON dep_test (lower(a)) INCLUDE (b);
+ CREATE INDEX NONCONCURRENTLY idx_dep_part_incl_b ON dep_test (k) INCLUDE (b) WHERE a <> '';
++-- A whole-row reference depends on no single column, so a typmod change to any
++-- column doesn't rebuild these.
++CREATE INDEX NONCONCURRENTLY idx_dep_row_expr ON dep_test ((dep_test IS NOT NULL));
++CREATE INDEX NONCONCURRENTLY idx_dep_row_part ON dep_test (k) WHERE dep_test IS NOT NULL;
+ -- expressions are not allowed in INCLUDE.
+ CREATE INDEX NONCONCURRENTLY idx_dep_incl_expr ON dep_test (k) INCLUDE (lower(b));
+ INSERT INTO dep_test VALUES (1, 'Abc', 'Def');
+ CALL typmod_idx_snapshot('alter b, reuse off', 'idx_dep_expr_a');
+ CALL typmod_idx_snapshot('alter b, reuse off', 'idx_dep_part_a');
+ CALL typmod_idx_snapshot('alter b, reuse off', 'idx_dep_expr_incl_b');
+ CALL typmod_idx_snapshot('alter b, reuse off', 'idx_dep_part_incl_b');
++CALL typmod_idx_snapshot('alter b, reuse off', 'idx_dep_row_expr');
++CALL typmod_idx_snapshot('alter b, reuse off', 'idx_dep_row_part');
+ SET yb_alter_type_reuse_expr_and_partial_indexes = off;
+ ALTER TABLE dep_test ALTER COLUMN b TYPE varchar(20);
+ RESET yb_alter_type_reuse_expr_and_partial_indexes;
+ CALL typmod_idx_record('alter b, reuse off', 'idx_dep_expr_a');
+ CALL typmod_idx_record('alter b, reuse off', 'idx_dep_part_a');
+ CALL typmod_idx_record('alter b, reuse off', 'idx_dep_expr_incl_b');
+ CALL typmod_idx_record('alter b, reuse off', 'idx_dep_part_incl_b');
++CALL typmod_idx_record('alter b, reuse off', 'idx_dep_row_expr');
++CALL typmod_idx_record('alter b, reuse off', 'idx_dep_row_part');
+ CALL typmod_idx_snapshot('alter b, reuse on', 'idx_dep_expr_a');
+ CALL typmod_idx_snapshot('alter b, reuse on', 'idx_dep_part_a');
+ CALL typmod_idx_snapshot('alter b, reuse on', 'idx_dep_expr_incl_b');
+ CALL typmod_idx_snapshot('alter b, reuse on', 'idx_dep_part_incl_b');
++CALL typmod_idx_snapshot('alter b, reuse on', 'idx_dep_row_expr');
++CALL typmod_idx_snapshot('alter b, reuse on', 'idx_dep_row_part');
+ ALTER TABLE dep_test ALTER COLUMN b TYPE varchar(30);
+ CALL typmod_idx_record('alter b, reuse on', 'idx_dep_expr_a');
+ CALL typmod_idx_record('alter b, reuse on', 'idx_dep_part_a');
+ CALL typmod_idx_record('alter b, reuse on', 'idx_dep_expr_incl_b');
+ CALL typmod_idx_record('alter b, reuse on', 'idx_dep_part_incl_b');
++CALL typmod_idx_record('alter b, reuse on', 'idx_dep_row_expr');
++CALL typmod_idx_record('alter b, reuse on', 'idx_dep_row_part');
+ SELECT * FROM typmod_idx_results ORDER BY description, relname;
+ SELECT k, b FROM dep_test WHERE lower(a) = 'abc';
+ TRUNCATE typmod_idx_info;
+```
+
+**File**: `src/postgres/src/test/regress/sql/yb.orig.create_index.sql` (modified, +35/-0)
+```diff
+@@ -537,3 +537,38 @@ CREATE INDEX "Test_""_index_WITH_""""_different'_'quotes' and spaces" ON "Test T
+ \d "Test Index """
+ \d "Test ""Index"""
+ \d "Test_""_index_WITH_""""_different'_'quotes' and spaces"
++
++-- Index builds with a whole-row reference in the predicate or expressions
++-- (#35808). The dropped column must not be read.
++CREATE TABLE wholerow_tbl (k int PRIMARY KEY, v text, d int);
++ALTER TABLE wholerow_tbl DROP COLUMN d;
++INSERT INTO wholerow_tbl VALUES (1, 'a'), (2, NULL);
++CREATE INDEX wholerow_pred_idx ON wholerow_tbl (k) WHERE wholerow_tbl IS NOT NULL;
++CREATE INDEX wholerow_expr_idx ON wholerow_tbl ((wholerow_tbl IS NOT NULL));
++CREATE INDEX NONCONCURRENTLY wholerow_pred_nc_idx ON wholerow_tbl (v)
++    WHERE wholerow_tbl IS NOT NULL;
++-- The build pushes k > 0 down to DocDB as a scan filter and evaluates the
++-- whole predicate in the backend, which has to leave out k = 2.
++CREATE INDEX wholerow_mixed_idx ON wholerow_tbl (k)
++    WHERE k > 0 AND wholerow_tbl IS NOT NULL;
++SELECT indexrelid::regclass, indisvalid FROM pg_index
++    WHERE indrelid = 'wholerow_tbl'::regclass ORDER BY 1;
++-- Rows inserted after the build.
++INSERT INTO wholerow_tbl VALUES (3, 'c'), (4, NULL);
++SELECT yb_index_check('wholerow_pred_idx'::regclass);
++SELECT yb_index_check('wholerow_expr_idx'::regclass);
++SELECT yb_index_check('wholerow_pred_nc_idx'::regclass);
++SELECT yb_index_check('wholerow_mixed_idx'::regclass);
++EXPLAIN (COSTS OFF) /*+ IndexScan(wholerow_tbl wholerow_pred_idx) */
++SELECT k FROM wholerow_tbl WHERE wholerow_tbl IS NOT NULL ORDER BY k;
++/*+ IndexScan(wholerow_tbl wholerow_pred_idx) */
++SELECT k FROM wholerow_tbl WHERE wholerow_tbl IS NOT NULL ORDER BY k;
++EXPLAIN (COSTS OFF) /*+ IndexScan(wholerow_tbl wholerow_expr_idx) */
++SELECT k FROM wholerow_tbl WHERE (wholerow_tbl IS NOT NULL) = false ORDER BY k;
++/*+ IndexScan(wholerow_tbl wholerow_expr_idx) */
++SELECT k FROM wholerow_tbl WHERE (wholerow_tbl IS NOT NULL) = false ORDER BY k;
++EXPLAIN (COSTS OFF) /*+ IndexScan(wholerow_tbl wholerow_pred_nc_idx) */
++SELECT k, v FROM wholerow_tbl WHERE wholerow_tbl IS NOT NULL ORDER BY v;
++/*+ IndexScan(wholerow_tbl wholerow_pred_nc_idx) */
++SELECT k, v FROM wholerow_tbl WHERE wholerow_tbl IS NOT NULL ORDER BY v;
++DROP TABLE wholerow_tbl;
 ```
 
 ---
 
-### Incident Patch 2: `0cc19ee2` (2026-12-14)
-**Commit Message**: [PLAT-24313] YBA: Moved instance-type disk limits fetches to the background (#40463)
+### Incident Patch 2: `c38bf65f` (2026-12-16)
+**Commit Message**: [#40470] DocDB: Enter the quiescent mode only once every peer fsynced the last op (#40846)
 
 ## Summary
-When `yb.provider.store_instance_type_disk_limits` is on (default off
-for now), YBA stores baseline disk IOPS and throughput on each instance
-type. AWS/Azure use cloud APIs and GCP uses bundled
-`gcp_disk_limits.json`. The flag is provider-scoped and public. It can
-be turned off to skip lookups if refresh fails.
 
-Universe creation queues a deduplicated per-provider backfill on a
-single background thread so create tasks are not blocked on AWS/Azure
-calls. Backfill runs only for `READY` providers, honors
-`allow_unsupported_instances`, and never throws to the caller.
+Fixes #40470.
 
-AWS pricing refresh runs limit fetches synchronously at the end of
-`AWSInitializer.initialize` via updateAws`. If a region errors and some
-types still don't have limits, refresh fails (PlatformServiceException /
-HTTP 500) so operators are not left with a successful refresh and
-missing limits. After three consecutive failed attempts per provider
-(refresh or backfill), further lookups for that provider are skipped
-until YBA restarts, so obsolete or broken providers are not hammered.
+A replica could enter the quiescent mode, and delete its WAL segments, once every peer had received its last op L.
+With `durable_wal_write=false` the leader could still lose L in a power loss.
+On restart the old leader lacked L, the quiescent follower won the election, and with 2 voters its NoOp could never commit: the leader could neither evict the stale peer nor add another, and the tablet stayed unavailable until `unsafe_config_change`.
 
-AWS/Azure save logic walks regions until each
+Now a replica enters the mode only once every peer, the leader included, fsynced L:
+- Each follower reports its last fsynced op in the new `ConsensusStatusPB.last_durable`.
+  The leader keeps it per peer, counting it only when the peer's log is a prefix of its own.
+- The leader sends the minimum over the peers and its own log in the new `ConsensusRequestPB.all_durable_op_id`, an op id rather than an index, since only a committed index identifies an op.
+  `all_replicated_op_id` is no longer sent.
+- An idle leader never fsynced its WAL tail, so leaders now start the overdue background fsync (`enable_wal_sync_on_consensus_update`) 
 
-**File**: `managed/RUNTIME-FLAGS.md` (modified, +1/-1)
+**File**: `architecture/design/docdb-quiescent-tablets.md` (modified, +3/-4)
 ```diff
-@@ -66,7 +66,7 @@
- | "YNP provisioning timeout" | "yb.node_agent.ynp_provision_timeout" | "PROVIDER" | "Maximum time the YNP provisioning command may run on a node before it is aborted. Without a bound, a provisioning step that hangs on the node (a package manager waiting on a lock, an unanswered metadata request) holds the whole universe task open indefinitely. Raise it for slow images or air-gapped repositories." | "Duration" |
- | "YNP setup timeout" | "yb.node_agent.ynp_setup_timeout" | "PROVIDER" | "Maximum time the YNP setup step (uploading and extracting the node-agent package) may run on a node before it is aborted." | "Duration" |
- | "Use Universe Certificates in Node Agent Installation" | "yb.node_agent.use_universe_certificates_on_install" | "PROVIDER" | "Use universe certificates in new node agent installation instead of the default certificates. Existing node agents will not be affected until they are reinstalled during tasks like OS Image Upgrade, Reprovisioning node etc" | "Boolean" |
--| "Store Disk Limits of Instance Types" | "yb.provider.store_instance_type_disk_limits" | "PROVIDER" | "Store the baseline disk IOPS and throughput of each instance type. They are looked up when instance types are refreshed, and again on universe creation for types that have none. On AWS and Azure this makes extra cloud API calls, which can slow down refresh and universe creation. GCP makes no API calls." | "Boolean" |
-+| "Store Disk Limits of Instance Types" | "yb.provider.store_instance_type_disk_limits" | "PROVIDER" | "Store the baseline disk IOPS and throughput of each instance type. They are looked up when instance types are refreshed, and again on universe creation for types that have none. On AWS and Azure this makes extra cloud API calls, which can slow down refresh. On AWS a refresh fails if the lookup fails, turn this off to skip it. On universe creation they run in the background. GCP makes no API calls." | "Boolean" |
- | "Max Number of Parallel Node Checks" | "yb.health.max_num_parallel_node_checks" | "GLOBAL" | "Number of parallel node checks, spawned as part of universes health check process" | "Integer" |
- | "Log Script Output For YBA HA Feature" | "yb.ha.logScriptOutput" | "GLOBAL" | "To log backup restore script output for debugging issues" | "Boolean" |
- | "Use Kubectl" | "yb.use_kubectl" | "GLOBAL" | "Use java library instead of spinning up kubectl process." | "Boolean" |
+@@ -56,14 +56,14 @@ The file is `quiescent_marker` in the WAL directory, next to the bootstrap state
+ 
+ ## Entering the mode
+ 
+-A replica enters the mode after nothing was appended to its log for `quiescent_tablet_idle_sec` (default 86400, 24 hours). `TSTabletManager` keeps a priority queue of tablets ordered by when each could enter the mode: its last append time plus the idle period. A background task wakes for the earliest one, and at least once a minute, or once per idle period if that is shorter, to pick up new tablets and `quiescent_tablet_idle_sec` raised from 0. It starts only after the tserver has processed a master heartbeat response: until then xCluster reports no WAL retention, so a producer tablet could delete WAL that its consumer still needs. Queued check times are not recomputed when a flag changes, so lowering `quiescent_tablet_idle_sec` or enabling `enable_quiescent_tablets` reaches an existing tablet at its next queued check, up to one old idle period later. It calls `TabletPeer::MaybeEnterQuiescentMode` for each due tablet, which tries to enter and returns the tablet's next check time. A failed attempt is retried after another idle period.
++A replica enters the mode after nothing was appended to its log for `quiescent_tablet_idle_sec` (default 86400, 24 hours). `TSTabletManager` keeps a priority queue of tablets ordered by when each could enter the mode: its last append time plus the idle period. A background task wakes for the earliest one, and at least once a minute, or once per idle period if that is shorter, to pick up new tablets and `quiescent_tablet_idle_sec` raised from 0. It starts only after the tserver has processed a master heartbeat response: until then xCluster reports no WAL retention, so a producer tablet could delete WAL that its consumer still needs. Queued check times are not recomputed when a flag changes, so lowering `quiescent_tablet_idle_sec` or enabling `enable_quiescent_tablets` reaches an existing tablet at its next queued check, up to one old idle period later. It calls `TabletPeer::MaybeEnterQuiescentMode` for each due tablet, which tries to enter and returns the tablet's next check time. A failed attempt is retried after another idle period, except a failed precondition 4, which is retried after at most 5 seconds: the replica asks its own log to sync L, and peers report their fsyncs within a few heartbeats. An idle log is synced only on request, for example after bootstrap replayed it. Leaders, like followers, start a background fsync of an overdue WAL with each request they prepare (`enable_wal_sync_on_consensus_update`).
+ 
+ **Preconditions**, all checked on the replica in `TabletPeer::EnterQuiescentMode`:
+ 
+ 1. The tablet is neither the sys catalog nor a transaction status tablet (see [Scope](#scope-and-open-questions)).
+ 2. Committed op id and last received op id are both L, and no operations are pending. An operation stays in the operation tracker until it is applied, so this also means L was applied.
+ 3. No Raft config change is pending.
+-4. Every peer has L. The leader tracks this as `all_replicated_op_id` in `PeerMessageQueue` and, while the AutoFlag is on, sends it in `ConsensusRequestPB.all_replicated_op_id`. A peer behind L could otherwise only catch up through remote bootstrap. So a peer that stays down keeps the tablet out of the mode until it is removed from the config, after `follower_unavailable_considered_failed_sec`.
++4. Every peer, the leader included, fsynced L. A peer behind L could otherwise only catch up through remote bootstrap, and with 2 voters not even that: the leader cannot commit the NoOp of its term, so it can neither evict the peer nor add another (#40470). Having received L is not enough, since with `durable_wal_write=false` a peer acks L before fsync and loses it in a power loss. While the AutoFlag is on, each follower reports its last fsynced op in `ConsensusStatusPB.last_durable`. The leader counts it only when the peer's log is a prefix of its own, and sends the minimum over the peers and its own log in `ConsensusRequestPB.all_durable_op_id`. Since L is committed, that op covers L when it is not earlier than L in term or index. `all_replicated_op_id` is no longer sent. A peer that stays down keeps the tablet out of the mode until it is removed from the config, after `follower_unavailable_considered_failed_sec`.
+ 5. The transaction participant has loaded the transactions from the intents DB after start, and has none, including applied ones still waiting for intent cleanup.
+ 6. No CDC or xCluster streams on the tablet: the xCluster and CDC retention index (`Log::GetXReplMinReplicatedIndex`) is unset, and there is no table-level WAL retention (`wal_retention_secs`, which CDC stream setup sets).
+ 7. No log anchors: remote bootstrap sessions and split parents anchor the segments.
+@@ -106,7 +106,7 @@ If the WAL directory has a marker, bootstrap treats the tablet as existing even
+ 
+ ## Running with no segments
+ 
+-`Log::Init` loads
 ```
 
-**File**: `managed/src/main/java/com/yugabyte/yw/cloud/InstanceTypeDiskLimitsUpdater.java` (modified, +245/-80)
+**File**: `src/yb/consensus/consensus.proto` (modified, +11/-2)
 ```diff
-@@ -1,183 +1,348 @@
- // Copyright (c) YugabyteDB, Inc.
- package com.yugabyte.yw.cloud;
+@@ -215,6 +215,10 @@ message ConsensusStatusPB {
+   // The last operation applied by the peer.
+   optional OpIdPB last_applied = 5;
  
-+import static play.mvc.Http.Status.INTERNAL_SERVER_ERROR;
++  // The last operation that the peer fsynced, with all operations before it in its log. Set while
++  // quiescent tablets are enabled.
++  optional OpIdPB last_durable = 6;
 +
-+import com.google.common.annotations.VisibleForTesting;
-+import com.google.common.util.concurrent.ThreadFactoryBuilder;
- import com.yugabyte.yw.cloud.aws.AWSCloudImpl;
- import com.yugabyte.yw.cloud.azu.AZUCloudImpl;
- import com.yugabyte.yw.cloud.gcp.GCPDiskLimits;
- import com.yugabyte.yw.commissioner.Common.CloudType;
-+import com.yugabyte.yw.common.PlatformExecutorFactory;
-+import com.yugabyte.yw.common.PlatformServiceException;
-+import com.yugabyte.yw.common.config.ProviderConfKeys;
- import com.yugabyte.yw.common.config.RuntimeConfGetter;
- import com.yugabyte.yw.models.InstanceType;
- import com.yugabyte.yw.models.InstanceType.BaselineDiskLimit;
- import com.yugabyte.yw.models.InstanceType.InstanceTypeDetails;
- import com.yugabyte.yw.models.Provider;
- import com.yugabyte.yw.models.Region;
- import java.util.Collections;
--import java.util.HashMap;
- import java.util.HashSet;
- import java.util.List;
- import java.util.Map;
- import java.util.Set;
- import java.util.UUID;
- import java.util.concurrent.ConcurrentHashMap;
-+import java.util.concurrent.ExecutorService;
-+import java.util.concurrent.RejectedExecutionException;
-+import java.util.concurrent.TimeUnit;
- import java.util.stream.Collectors;
- import javax.inject.Inject;
- import javax.inject.Singleton;
- import lombok.extern.slf4j.Slf4j;
--import org.apache.commons.collections4.CollectionUtils;
+   // When the last request failed for some consensus related (internal) reason.
+   // In some cases the error will have a specific code that the caller will
+   // have to handle in certain ways.
+@@ -358,8 +362,13 @@ message ConsensusRequestPB {
+   // If enabled, a trace will be collected for this RPC and returned in the response.
+   optional bool trace_requested = 12;
  
--/** Fetches baseline disk limits of instance types and saves them. Never throws. */
-+/**
-+ * Fetches baseline disk limits of instance types and saves them. {@link #updateAws} throws when it
-+ * could not look up every type; the backfill never throws.
-+ */
- @Slf4j
- @Singleton
- public class InstanceTypeDiskLimitsUpdater {
- 
-+  // Failed lookups in a row after which a provider is skipped until YBA restarts, whatever
-+  // triggered them, so obsolete providers are not queried forever.
-+  @VisibleForTesting static final int MAX_FAILED_ATTEMPTS = 3;
+-  // The last op replicated to all peers tracked by the leader.
+-  optional OpIdPB all_replicated_op_id = 13;
++  // No longer sent: a peer that received an op can still lose it in a power loss. Followers of an
++  // older leader that sends it do not enter the quiescent mode.
++  reserved 13;
++  reserved "all_replicated_op_id";
 +
-   private final RuntimeConfGetter confGetter;
-   private final AZUCloudImpl azuCloudImpl;
-   private final AWSCloudImpl awsCloudImpl;
- 
--  // Providers whose backfill finished. A failed cloud call is not recorded, so the next universe
--  // creation tries again. A type with no published limits still counts as finished.
-+  // One thread, so backfills for several providers do not hit the cloud APIs at the same time.
-+  private final ExecutorService executor;
-+
-+  // Providers whose backfill finished. A backfill that left types unanswered because a region
-+  // failed
-+  // is not recorded, so the next universe creation tries again for those types.
-   private final Set<UUID> backfillAttempted = ConcurrentHashMap.newKeySet();
- 
-+  // Providers with a backfill waiting or running, so a burst of creates queues only one.
-+  private final Set<UUID> backfillQueued = ConcurrentHashMap.newKeySet();
-+
-+  // Failed lookups in a row per provider. A lookup that answers for every type resets it.
-+  private final Map<UUID, Integer> failedAttempts = new ConcurrentHashMap<>();
-+
-   @Inject
-   public InstanceTypeDiskLimitsUpdater(
--      RuntimeConfGetter confGetter, AZUCloudImpl azuCloudImpl, AWSCloudImpl awsCloudImpl) {
-+      RuntimeConfGetter confGetter,
-+      AZUCloudImpl azuCloudImpl,
-+      AWSCloudImpl awsCloudImpl,
-+      PlatformExecutorFactory platformExecutorFactory) {
-     this.confGetter = confGetter;
-     this.azuCloudImpl = azuCloudImpl;
-     this.awsCloudImpl = awsCloudImpl;
-+    this.executor =
-+        platformExecutorFactory.createFixedExecutor(
-+            "InstanceTypeDiskLimits",
-+            1,
-+            new ThreadFactoryBuilder().setNameFormat("InstanceTypeDiskLimits-%d").build());
-   }
- 
-+  /**
-+   * Fetches and saves the limits of the given AWS instance types. Throws if a region failed and
-+   * some types are still unanswered, unless the provider failed too many times in a row. Callers
-+   * check {@link ProviderConfKeys#storeInstanceTypeDiskLimits} first.
-+   */
-   public void updateAws(Provider provider, Set<String> instanceTypeCodes) {
-+    UUID providerUuid = provider.getUuid();
-+    if (instanceTypeCodes.isEmpty()
-+        || failedAttempts.getOrDefault(providerUuid, 0) >= MAX_FAILED_ATTEMPTS) {
-+      return;
-+    }
-+    boolean fetchCompleted;
-     try {
--      saveAwsLimits(provider, InstanceType.getInstanceTypes(provider.getUuid(), instanceTypeCodes));
--    } catch (Exception e) {
--      log.warn(
--          "Failed to fetch disk limits of instance types for provider {}", provider.getUuid(), e);
-+      fetchCompleted =
-+          saveAwsLimits(provider, InstanceType.getInstanceTypes(providerUuid, instanceTypeCodes));
-+    } catch (RuntimeException e) {
-+      recordFailure(providerUuid);
-+      throw e;
-     }
-+    if (!fetchCompleted) {
-+      recordFailure(providerUuid);
-+      throw new PlatformServiceException(
-+          INTERNAL_SERVER_ERROR,
-+          "F
-```
-
-**File**: `managed/src/main/java/com/yugabyte/yw/cloud/aws/AWSInitializer.java` (modified, +6/-12)
-```diff
-@@ -159,18 +159,12 @@ public void initialize(UUID customerUUID, UUID providerUUID) {
-     }
-     LOG.info("Successfully finished parsing pricing info.");
- 
--    try {
--      if (runtimeConfGetter.getConfForScope(
--          provider, ProviderConfKeys.storeInstanceTypeDiskLimits)) {
--        instanceTypeDiskLimitsUpdater.updateAws(
--            provider,
--            context.getAvailableInstances().stream()
--                .map(productAttrs -> productAttrs.get("instanceType"))
--                .collect(Collectors.toSet()));
--      }
--    } catch (Exception e) {
--      LOG.warn(
--          "Failed to update disk limits of instance types for provider {}", provider.getUuid(), e);
-+    if (runtimeConfGetter.getConfForScope(provider, ProviderConfKeys.storeInstanceTypeDiskLimits)) {
-+      instanceTypeDiskLimitsUpdater.updateAws(
-+          provider,
-+          context.getAvailableInstances().stream()
-+              .map(productAttrs -> productAttrs.get("instanceType"))
-+              .collect(Collectors.toSet()));
-     }
-   }
- 
-```
-
-**File**: `managed/src/main/java/com/yugabyte/yw/cloud/gcp/GCPDiskLimits.java` (modified, +5/-4)
-```diff
-@@ -90,12 +90,13 @@ public final class GCPDiskLimits {
- 
-   private GCPDiskLimits() {}
- 
--  public static List<BaselineDiskLimit> forAllStorageTypes(String instanceTypeCode, int numCores) {
--    return forAllStorageTypes(TABLES, instanceTypeCode, numCores);
-+  public static List<BaselineDiskLimit> getBaselineDiskLimits(
-+      String instanceTypeCode, int numCores) {
-+    return getBaselineDiskLimits(TABLES, instanceTypeCode, numCores);
-   }
- 
-   @VisibleForTesting
--  static List<BaselineDiskLimit> forAllStorageTypes(
-+  static List<BaselineDiskLimit> getBaselineDiskLimits(
-       Tables tables, String instanceTypeCode, int numCores) {
-     List<BaselineDiskLimit> result = new ArrayList<>();
-     if (StringUtils.isBlank(instanceTypeCode)) {
-@@ -150,7 +151,7 @@ private static Limit inRow(NavigableMap<Integer, Tier> rows, int numCores) {
-   public static boolean setLimits(
-       InstanceTypeDetails details, String instanceTypeCode, int numCores) {
-     try {
--      List<BaselineDiskLimit> limits = forAllStorageTypes(instanceTypeCode, numCores);
-+      List<BaselineDiskLimit> limits = getBaselineDiskLimits(instanceTypeCode, numCores);
-       details.baselineDiskLimits = limits.isEmpty() ? null : limits;
-       return !limits.isEmpty();
-     } catch (Exception e) {
-```
-
-**File**: `managed/src/main/java/com/yugabyte/yw/commissioner/tasks/CreateUniverse.java` (modified, +1/-1)
-```diff
-@@ -138,7 +138,7 @@ private void backfillInstanceTypeDiskLimits() {
-                 provider ->
-                     confGetter.getConfForScope(
-                         provider, ProviderConfKeys.storeInstanceTypeDiskLimits))
--            .ifPresent(instanceTypeDiskLimitsUpdater::backfillMissing);
-+            .ifPresent(instanceTypeDiskLimitsUpdater::backfillMissingInBackground);
-       }
-     } catch (Exception e) {
-       log.warn("Failed to backfill disk limits of instance types", e);
-```
-
-**File**: `managed/src/main/java/com/yugabyte/yw/common/config/ProviderConfKeys.java` (modified, +2/-1)
-```diff
-@@ -674,7 +674,8 @@ public class ProviderConfKeys extends RuntimeConfigKeysModule {
-           "Store the baseline disk IOPS and throughput of each instance type. They are looked up"
-               + " when instance types are refreshed, and again on universe creation for types that"
-               + " have none. On AWS and Azure this makes extra cloud API calls, which can slow down"
--              + " refresh and universe creation. GCP makes no API calls.",
-+              + " refresh. On AWS a refresh fails if the lookup fails, turn this off to skip it. On"
-+              + " universe creation they run in the background. GCP makes no API calls.",
-           ConfDataType.BooleanType,
-           ImmutableList.of(ConfKeyTags.PUBLIC));
++  // The leader and all peers it tracks fsynced this operation, with all operations before it.
++  optional OpIdPB all_durable_op_id = 14;
  }
+ 
+ message ConsensusResponsePB {
 ```
 
-**File**: `managed/src/main/java/com/yugabyte/yw/models/InstanceType.java` (modified, +30/-3)
+**File**: `src/yb/consensus/consensus_queue.cc` (modified, +36/-4)
 ```diff
-@@ -17,6 +17,7 @@
- import com.yugabyte.yw.common.PlatformServiceException;
- import com.yugabyte.yw.common.config.CustomerConfKeys;
- import com.yugabyte.yw.common.config.RuntimeConfGetter;
-+import io.ebean.DB;
- import io.ebean.ExpressionList;
- import io.ebean.Finder;
- import io.ebean.Junction;
-@@ -224,6 +225,30 @@ public static InstanceType upsert(
-     return instanceType;
+@@ -45,6 +45,7 @@
+ #include "yb/common/tablespace_parser.h"
+ #include "yb/consensus/consensus.messages.h"
+ #include "yb/consensus/consensus_context.h"
++#include "yb/consensus/log.h"
+ #include "yb/consensus/log_util.h"
+ #include "yb/consensus/opid_util.h"
+ #include "yb/consensus/quorum_util.h"
+@@ -80,6 +81,7 @@ DECLARE_uint64(rpc_max_message_size);
+ 
+ DECLARE_uint64(consensus_max_batch_size_bytes);
+ DECLARE_bool(enable_quiescent_tablets);
++DECLARE_bool(enable_wal_sync_on_consensus_update);
+ DECLARE_int32(raft_heartbeat_interval_ms);
+ DECLARE_double(leader_failure_max_missed_heartbeat_periods);
+ 
+@@ -226,6 +228,7 @@ PeerMessageQueue::PeerMessageQueue(const scoped_refptr<MetricEntity>& metric_ent
+       local_peer_uuid_(local_peer_pb_.has_permanent_uuid() ? local_peer_pb_.permanent_uuid()
+                                                            : string()),
+       tablet_id_(tablet_id),
++      log_(log),
+       log_cache_(metric_entity, log, server_tracker, local_peer_pb.permanent_uuid(), tablet_id),
+       operations_mem_tracker_(
+           MemTracker::FindOrCreateTracker("OperationsFromDisk", parent_tracker)),
+@@ -517,6 +520,12 @@ Status PeerMessageQueue::RequestForPeer(const string& uuid,
+     propagated_safe_time = VERIFY_RESULT(context_->PreparePeerRequest());
    }
  
-+  /**
-+   * Sets baselineDiskLimits in the stored details without writing the rest of the details, so a
-+   * change made to the row by another writer is kept. The read and the write happen in one
-+   * statement.
-+   *
-+   * @return false if no row was updated: the row is gone or has no details
-+   */
-+  public static boolean updateBaselineDiskLimits(
-+      UUID providerUuid, String instanceTypeCode, List<BaselineDiskLimit> limits) {
-+    // instance_type_details is json, and jsonb_set needs jsonb.
-+    String sql =
-+        "UPDATE instance_type SET instance_type_details = cast(jsonb_set("
-+            + "cast(instance_type_details as jsonb), '{baselineDiskLimits}',"
-+            + " cast(:limits as jsonb)) as json)"
-+            + " WHERE provider_uuid = :providerUuid AND instance_type_code = :code"
-+            + " AND jsonb_typeof(cast(instance_type_details as jsonb)) = 'object'";
-+    return DB.sqlUpdate(sql)
-+            .setParameter("limits", Json.toJson(limits).toString())
-+            .setParameter("providerUuid", providerUuid)
-+            .setParameter("code", instanceTypeCode)
-+            .execute()
-+        > 0;
++  // Followers do the same on each request they get. Without it the last ops of an idle leader stay
++  // unsynced until the next append.
++  if (FLAGS_enable_wal_sync_on_consensus_update) {
++    log_->MaybeSyncInBackground();
 +  }
 +
-   /**
-    * Reset the 'instance_type_details_json' of all rows belonging to a specific provider in this
-    * table.
-@@ -545,15 +570,17 @@ public static class InstanceTypeDetails {
-     @ApiModelProperty(value = "Architecture for the instance.")
-     public Architecture arch;
+   int64 current_term;
+   RaftConfigPB active_config;
+   {
+@@ -600,7 +609,7 @@ Status PeerMessageQueue::RequestForPeer(const string& uuid,
  
--    // Empty when unknown, e.g. the cloud lookup failed or the instance type has no published limit.
-+    // Null when not looked up yet or the lookup failed, so the backfill tries again. Empty when an
-+    // AWS or Azure lookup found no published limits, or no region of the provider offers the type,
-+    // so the backfill does not call the cloud again; a refresh of the instance types clears it.
-     // AWS and Azure store one entry with no storage type. GCP limits also depend on the disk type,
-     // so GCP stores one entry per storage type that has published limits for the instance, and
-     // none for the rest.
-     @ApiModelProperty(
-         value =
-             "Baseline disk limits of the instance. An entry with no storage type applies to every"
--                + " storage type.")
--    @JsonInclude(Include.NON_EMPTY)
-+                + " storage type. Empty when the cloud publishes no limits for the instance type.")
-+    @JsonInclude(Include.NON_NULL)
-     public List<BaselineDiskLimit> baselineDiskLimits;
+     request->set_caller_term(queue_state_.current_term);
+     if (FLAGS_enable_quiescent_tablets) {
+-      queue_state_.all_replicated_op_id.ToPB(request->mutable_all_replicated_op_id());
++      CalcAllDurableOpIdOnLeaderUnlocked().ToPB(request->mutable_all_durable_op_id());
+     }
+     unreachable_time =
+         MonoTime::Now().GetDeltaSince(peer->last_successful_communication_time);
+@@ -1666,6 +1675,9 @@ bool PeerMessageQueue::ResponseFromPeer(const std::string& peer_uuid,
+       // log, which is guaranteed by the Raft protocol to be a valid op.
  
-     public void setVolumeDetailsList(int volumeCount, int volumeSizeGB, VolumeType volumeType) {
+       bool peer_has_prefix_of_log = IsOpInLog(OpId::FromPB(status.last_received()));
++      // The peer's durable op is in its log, so in ours too when the peer has a prefix of our log.
++      peer->last_durable = peer_has_prefix_of_log && status.has_last_durable()
++          ? OpId::FromPB(status.last_durable()) : OpId::Min();
+       if (peer_has_prefix_of_log) {
+         // If the latest thing in their log is in our log, we are in sync.
+         peer->last_received = OpId::FromPB(status.last_received());
+@@ -1803,9 +1815,29 @@ OpId PeerMessageQueue::TEST_GetAllReplicatedIndex() const {
+   return queue_state_.all_replicated_op_id;
+ }
+ 
+-OpId PeerMessageQueue::GetAllReplicatedOpId() const {
+-  LockGuard lock(queue_lock_);
+-  return queue_state_.mode == Mode::LEADER ? queue_state_.all_replicated_op_id : OpId::Min();
++OpId PeerMessageQueue::GetAllDurableOpId() const {
++  {
++    LockGuard lock(queue_lock_);
++    if (queue_state_.mode == Mode::LEADER) {
++      return CalcAllDurableOpIdOnLeaderUnlocked();
++    }
++  }
++  return all_durable_op_id_from_leader_.load(std::memory_order_acquire);
++}
++
++void PeerMessageQueue::SetAllDurableOpIdFromLeader(const OpId& op_id) {
++  all_durable_op_id_from_leader_.store(op_id, std::memory_order_release);
++}
++
++OpId PeerMessageQueue::CalcAllDurableOpIdOnLeaderUnlocked() const {
++  // All these ops are in our log, where ordering by op id matches ordering by index.
++  auto result = log_->GetLatestDurableOpId();
++  for (const auto& [uuid, peer] : peers_map_) {
++    if (peer != local_peer_) {
++      result = std::min(result, peer->last_durable);
++    }
++  }
++  return result;
+ }
+ 
+ OpId PeerMessageQueue::GetAllAppliedOpId() const {
 ```
 
-**File**: `managed/src/main/resources/swagger-strict.json` (modified, +1/-1)
+**File**: `src/yb/consensus/consensus_queue.h` (modified, +16/-2)
 ```diff
-@@ -10871,7 +10871,7 @@
-           "type" : "string"
-         },
-         "baselineDiskLimits" : {
--          "description" : "Baseline disk limits of the instance. An entry with no storage type applies to every storage type.",
-+          "description" : "Baseline disk limits of the instance. An entry with no storage type applies to every storage type. Empty when the cloud publishes no limits for the instance type.",
-           "items" : {
-             "$ref" : "#/definitions/BaselineDiskLimit"
-           },
+@@ -32,6 +32,7 @@
+ 
+ #pragma once
+ 
++#include <atomic>
+ #include <iosfwd>
+ #include <string>
+ #include <unordered_map>
+@@ -179,6 +180,9 @@ class PeerMessageQueue {
+     // The ID of the operation last applied by this peer.
+     OpId last_applied;
+ 
++    // The last operation that the peer fsynced, if it is in the leader's log.
++    OpId last_durable;
++
+     // Whether the last exchange with this peer was successful.
+     bool is_last_exchange_successful = false;
+ 
+@@ -374,8 +378,11 @@ class PeerMessageQueue {
+ 
+   OpId TEST_GetCommittedIndex() const;
+ 
+-  // Returns the last op replicated to all tracked peers, or OpId::Min() if not in leader mode.
+-  OpId GetAllReplicatedOpId() const;
++  // Returns the last operation that all peers, the leader included, fsynced. Outside of leader
++  // mode returns the value most recently sent by a leader.
++  OpId GetAllDurableOpId() const;
++
++  void SetAllDurableOpIdFromLeader(const OpId& op_id);
+ 
+   OpId GetAllAppliedOpId() const;
+ 
+@@ -620,6 +627,8 @@ class PeerMessageQueue {
+   // Updates op id replicated on each node.
+   void UpdateAllReplicatedOpId(OpId* result) REQUIRES(queue_lock_);
+ 
++  OpId CalcAllDurableOpIdOnLeaderUnlocked() const REQUIRES(queue_lock_);
++
+   // Updates op ID applied on each node.
+   void UpdateAllAppliedOpId(OpId* result) REQUIRES(queue_lock_);
+ 
+@@ -686,6 +695,11 @@ class PeerMessageQueue {
+   // adds some extra assurance that this implementation property doesn't change.
+   DFAKE_MUTEX(append_fake_lock_);
+ 
++  const scoped_refptr<log::Log> log_;
++
++  // A value from an earlier leader stays true: an op that every peer fsynced is never overwritten.
++  std::atomic<OpId> all_durable_op_id_from_leader_{OpId()};
++
+   LogCache log_cache_;
+ 
+   std::shared_ptr<MemTracker> operations_mem_tracker_;
+```
+
+**File**: `src/yb/consensus/log.cc` (modified, +5/-0)
+```diff
+@@ -1849,6 +1849,10 @@ OpId Log::GetLatestEntryOpId() const {
+   return last_synced_entry_op_id_.load(boost::memory_order_acquire);
+ }
+ 
++OpId Log::GetLatestDurableOpId() const {
++  return last_durable_entry_op_id_.load(std::memory_order_acquire);
++}
++
+ WalEntryState Log::WalState(const OpId& op_id) {
+   if (op_id > GetLatestEntryOpId()) {
+     // Still queued, a fsync now would not cover it.
+@@ -2421,6 +2425,7 @@ Status Log::LoadQuiescentMarker(const std::vector<std::string>& wal_dir_files) {
+   quiescent_marker_op_id_.store(op_id, boost::memory_order_release);
+   last_appended_entry_op_id_ = op_id;
+   last_synced_entry_op_id_.store(op_id, boost::memory_order_release);
++  last_durable_entry_op_id_.store(op_id, std::memory_order_release);
+   last_appended_entry_hybrid_time_ = HybridTime(marker.hybrid_time());
+   last_appended_entry_time_ = marker.entry_time();
+   // Segments are numbered after the ones that the marker replaced.
+```
+
+**File**: `src/yb/consensus/log.h` (modified, +3/-0)
+```diff
+@@ -261,6 +261,9 @@ class Log : public RefCountedThreadSafe<Log> {
+   // returns (0, 0)
+   OpId GetLatestEntryOpId() const;
+ 
++  // Returns the last op that is fsynced, with all ops before it.
++  OpId GetLatestDurableOpId() const;
++
+   // Returns the state of the entry with op_id.
+   // Starts a background fsync when it is kAppended and already written.
+   WalEntryState WalState(const OpId& op_id) EXCLUDES(background_sync_token_mutex_);
+```
+
+**File**: `src/yb/consensus/raft_consensus.cc` (modified, +16/-18)
+```diff
+@@ -195,6 +195,7 @@ DEFINE_UNKNOWN_int32(after_stepdown_delay_election_multiplier, 5,
+ TAG_FLAG(after_stepdown_delay_election_multiplier, advanced);
+ TAG_FLAG(after_stepdown_delay_election_multiplier, hidden);
+ 
++DECLARE_bool(enable_quiescent_tablets);
+ DECLARE_int32(memory_limit_warn_threshold_percentage);
+ 
+ DEFINE_test_flag(int32, inject_delay_leader_change_role_append_secs, 0,
+@@ -313,17 +314,14 @@ DEFINE_test_flag(bool, pause_replica_start_before_triggering_pending_operations,
+                  "Whether to pause before triggering pending operations in RaftConsensus::Start");
+ 
+ DEFINE_RUNTIME_bool(enable_wal_sync_on_consensus_update, true,
+-    "Whether every UpdateConsensus RPC a replica receives, including a heartbeat carrying no "
+-    "operations, re-checks this tablet's WAL against --interval_durable_wal_write_ms and starts "
+-    "a background fsync if the oldest unsynced entry is older than that. Without it the interval "
+-    "is only ever evaluated when the next append arrives, so a tablet that takes one write and "
+-    "then goes quiet can leave that write in the page cache indefinitely. The fsync always runs "
+-    "in the background, never on the RPC thread. Scope: UpdateConsensus is received by "
+-    "followers, not sent by the leader, so this bounds follower WALs only, and it stops firing "
+-    "exactly when heartbeats stop arriving. It does not by itself make an acknowledged write "
+-    "majority-durable: at RF=3 a commit needs 2 of 3 acks and the leader is normally one of "
+-    "them, so a committed entry can have exactly one bounded copy while the leader's stays "
+-    "unsynced. The leader's own WAL, RF=1, and a partitioned node get no bound from this flag.");
++    "Whether every UpdateConsensus RPC a follower receives, and every request a leader prepares "
++    "for a peer, including heartbeats carrying no operations, re-checks this tablet's WAL "
++    "against --interval_durable_wal_write_ms and starts a background fsync if the oldest "
++    "unsynced entry is older than that. Without it the interval is only ever evaluated when the "
++    "next append arrives, so a tablet that takes one write and then goes quiet can leave that "
++    "write in the page cache indefinitely. The fsync always runs in the background, never on the "
++    "RPC thread. It stops firing when heartbeats stop, so RF=1 and a partitioned node get no "
++    "bound from this flag.");
+ 
+ namespace yb::consensus {
+ 
+@@ -2335,9 +2333,8 @@ Result<RaftConsensus::UpdateReplicaResult> RaftConsensus::UpdateReplica(
+   // 4 - Mark operations as committed
+   RETURN_NOT_OK(MarkOperationsAsCommittedUnlocked(request, deduped_req, last_from_leader));
+ 
+-  if (request.has_all_replicated_op_id()) {
+-    all_replicated_index_from_leader_.store(
+-        request.all_replicated_op_id().index(), std::memory_order_release);
++  if (request.has_all_durable_op_id()) {
++    queue_->SetAllDurableOpIdFromLeader(OpId::FromPB(request.all_durable_op_id()));
+   }
+ 
+   // Fill the response with the current state. We will not mutate anymore state until
+@@ -2608,6 +2605,9 @@ void RaftConsensus::FillConsensusResponseOKUnlocked(LWConsensusResponsePB* respo
+       response->mutable_status()->mutable_last_received_current_leader());
+   response->mutable_status()->set_last_committed_idx(state_->GetCommittedOpIdUnlocked().index);
+   state_->GetLastAppliedOpIdUnlocked().ToPB(response->mutable_status()->mutable_last_applied());
++  if (FLAGS_enable_quiescent_tablets) {
++    log_->GetLatestDurableOpId().ToPB(response->mutable_status()->mutable_last_durable());
++  }
+ }
+ 
+ void RaftConsensus::FillConsensusResponseError(LWConsensusResponsePB* response,
+@@ -3946,10 +3946,8 @@ OpId RaftConsensus::GetAllAppliedOpId() {
+   return queue_->GetAllAppliedOpId();
+ }
+ 
+-int64_t RaftConsensus::GetAllReplicatedIndex() const {
+-  return std::max(
+-      queue_->GetAllReplicatedOpId().index,
+-      all_replicated_index_from_leader_.load(std::memory_order_acquire));
++OpId RaftConsensus::GetAllDurableOpId() const {
++  return queue_->GetAllDurableOpId();
+ }
+ 
+ Status RaftConsensus::CheckReadyAsRbsSource() {
+```
+
+**File**: `src/yb/consensus/raft_consensus.h` (modified, +3/-5)
+```diff
+@@ -264,9 +264,9 @@ class RaftConsensus : public std::enable_shared_from_this<RaftConsensus>,
+ 
+   OpId GetAllAppliedOpId();
+ 
+-  // Index of the last op replicated to all peers, as known by the leader. On a follower it is the
+-  // value most recently sent by a leader.
+-  int64_t GetAllReplicatedIndex() const;
++  // The last op that all peers, the leader included, fsynced, as known by the leader. On a
++  // follower it is the value most recently sent by a leader.
++  OpId GetAllDurableOpId() const;
+ 
+   struct WalGcRetentionOpIdInfo {
+     OpId committed_op_id = OpId::Max();
+@@ -794,8 +794,6 @@ class RaftConsensus : public std::enable_shared_from_this<RaftConsensus>,
+   // nodes from disturbing the healthy leader.
+   std::atomic<MonoTime> withhold_votes_until_;
+ 
+-  std::atomic<int64_t> all_replicated_index_from_leader_{0};
+-
+   // UUID of new desired leader during stepdown.
+   TabletServerId protege_leader_uuid_;
+ 
+```
+
+---
+
+### Incident Patch 3: `721f6483` (2026-12-16)
+**Commit Message**: [#36896] YSQL: Fix UPDATE OF triggers on routed partitions by aligning with PG (#39354)
+
+Fixes #36896
+
+This bug was found on the PG 15 code. There, INSERT ... ON CONFLICT DO UPDATE on a partitioned
+table could fire the UPDATE OF trigger of the wrong column, if the partition's columns were in a
+different order than the root's.
+
+After the PG 19 merge, the triggers fire correctly even without this change. In PG 19,
+ExecGetUpdatedCols always reads the updated columns from the root's range table entry when the
+relation has a root, and maps them to the partition's column numbers. It no longer looks at
+ri_RangeTableIndex.
+
+The real problem is still there. ri_RangeTableIndex should point to the relation's own range table
+entry. A routed partition has no entry of its own, so PG sets it to 0. YB sets it to the root's
+entry instead, which is wrong. PG 19 only stopped one function from reading it. This change
+removes the YB override and the YB code that depended on it. On PG 15, the same change also fixes
+the triggers.
+
+The ModifyTable node keeps a ResultRelInfo for each result relation in the plan, and each one
+points to its own range table entry through ri_RangeTableIndex. For an INSERT into
+
+**File**: `src/postgres/src/backend/executor/execPartition.c` (modified, +1/-12)
+```diff
+@@ -526,21 +526,10 @@ ExecInitPartitionInfo(ModifyTableState *mtstate, EState *estate,
+ 
+ 	partrel = table_open(partOid, RowExclusiveLock);
+ 
+-	/*
+-	 * YB: The result relation's range table index passed into
+-	 * InitResultRelInfo later gets used in the YB code-path to fetch range
+-	 * table entry during YBExecUpdateAct(). The actual nominalRelation value
+-	 * needs to be passed on in order to correctly fetch the entry.
+-	 */
+-	int			resultRelationIndex = ((!IsYBRelation(firstResultRel) ||
+-										partrel->rd_rel->relkind == RELKIND_FOREIGN_TABLE) ?
+-									   0 :
+-									   (node ? node->nominalRelation : 1));
+-
+ 	leaf_part_rri = makeNode(ResultRelInfo);
+ 	InitResultRelInfo(leaf_part_rri,
+ 					  partrel,
+-					  resultRelationIndex,
++					  0,
+ 					  rootResultRelInfo,
+ 					  estate->es_instrument);
+ 
+```
+
+**File**: `src/postgres/src/backend/executor/nodeModifyTable.c` (modified, +2/-60)
+```diff
+@@ -99,8 +99,6 @@
+ #include "executor/ybModifyTable.h"
+ #include "executor/ybOptimizeModifyTable.h"
+ #include "optimizer/ybplan.h"
+-#include "parser/parse_relation.h"
+-#include "parser/parsetree.h"
+ #include "pg_yb_utils.h"
+ #include "utils/typcache.h"
+ 
+@@ -276,8 +274,6 @@ static TupleTableSlot *YbExecInsertAct(ModifyTableContext *context,
+ static void YbFreeInsertOnConflictBatchState(YbInsertOnConflictBatchState *state);
+ static void YbDropInsertOnConflictReadSlots(YbInsertOnConflictBatchState *state);
+ 
+-static Bitmapset *YbFetchColumnsMarkedForUpdate(ModifyTableContext *context,
+-												ResultRelInfo *resultRelInfo);
+ static bool ybCanSkipFetchingTargetTuple(ModifyTable *modifyTable,
+ 										 Relation targetRel);
+ 
+@@ -2772,22 +2768,8 @@ ExecUpdateAct(ModifyTableContext *context, ResultRelInfo *resultRelInfo,
+ 		 * This guardrail may be removed in the future. This also helps avoid
+ 		 * having a dependency on row locking.
+ 		 */
+-		*yb_cols_marked_for_update = YbFetchColumnsMarkedForUpdate(context,
+-																   resultRelInfo);
+-
+-		if (resultRelInfo->ri_NumGeneratedNeededU > 0)
+-		{
+-			/*
+-			 * Include any affected generated columns. Note that generated columns
+-			 * are, conceptually, updated after BEFORE triggers have run.
+-			 */
+-			Bitmapset  *generatedCols = ExecGetExtraUpdatedCols(resultRelInfo,
+-																estate);
+-
+-			Assert(!bms_is_empty(generatedCols));
+-			*yb_cols_marked_for_update = bms_union(*yb_cols_marked_for_update,
+-												   generatedCols);
+-		}
++		*yb_cols_marked_for_update =
++			bms_copy(ExecGetAllUpdatedCols(resultRelInfo, estate));
+ 
+ 		ModifyTable *plan = (ModifyTable *) context->mtstate->ps.plan;
+ 
+@@ -6988,46 +6970,6 @@ yb_check_constr_cleanup:;
+ 	return retval;
+ }
+ 
+-/*
+- * Function to return a bitmapset of columns that are marked for update by the
+- * planner.
+- */
+-Bitmapset *
+-YbFetchColumnsMarkedForUpdate(ModifyTableContext *context,
+-							  ResultRelInfo *partitionRelInfo)
+-{
+-	/*
+-	 * ExecGetUpdatedCols() returns the columns marked for update, mapped to
+-	 * partitionRelInfo's own attribute numbers.  It handles both shapes:
+-	 * - If partitionRelInfo is the root target relation, its updatedCols are
+-	 *   read directly from its RTEPermissionInfo.
+-	 * - If partitionRelInfo is a child partition, its RTE has perminfoindex == 0
+-	 *   (only the root target relation carries an RTEPermissionInfo), so
+-	 *   ExecGetUpdatedCols() fetches the root's updated columns and remaps them
+-	 *   via the root-to-child attribute map, taking care of column order
+-	 *   differences in the process.
+-	 *
+-	 * The remap matters for e.g. an ON CONFLICT .. DO UPDATE query on a
+-	 * partitioned table. In such cases, the plan state may not hold details of
+-	 * the correct partition whose tuple is to be updated, as the tuple may not
+-	 * have been routed at planning time. Moreover, the partition has defined its
+-	 * columns in an order that is different to that of the root table. In such
+-	 * cases, it is essential to re-map the attribute numbers in the updated
+-	 * columns bitmapset to that of the partition's.
+-	 * For example:
+-	 * A parent table 'base' has columns in the order [a, b, c] while one of its
+-	 * partitions 'p1' has columns in the order [b, c, a].
+-	 * Suppose columns 'a' and 'b' are marked for update.
+-	 * The planner will produce the following bitmapset: {a -> 10, b -> 11}
+-	 * based on 'base' while the correct mapping for 'p1' is as follows:
+-	 * {b -> 10, a -> 12}.
+-	 *
+-	 * The caller takes ownership of and frees the returned set, so return a
+-	 * copy rather than an RTEPermissionInfo's own bitmap.
+-	 */
+-	return bms_copy(ExecGetUpdatedCols(partitionRelInfo, context->estate));
+-}
+-
+ /*
+  * YB: Returns true if this ModifyTable can be executed by a single RPC,
+  * without an initial table scan fetching a target tuple.
+```
+
+**File**: `src/postgres/src/test/regress/expected/yb.orig.partition_out_of_order.out` (modified, +253/-0)
+```diff
+@@ -277,3 +277,256 @@ SELECT * FROM base ORDER BY a;
+  32 | bazzyyx | t
+ (3 rows)
+ 
++-- GH-36896: ON CONFLICT DO UPDATE on a routed partition must fire the
++-- UPDATE OF <col> triggers of the updated column, using the partition's
++-- attribute numbers. A plain UPDATE is the control.
++CREATE FUNCTION gh36896_say() RETURNS trigger LANGUAGE plpgsql AS
++  $$BEGIN RAISE NOTICE 'fired %', TG_NAME; RETURN NEW; END$$;
++-- Partition with reordered columns.
++CREATE TABLE t (a int, b int, c int, PRIMARY KEY (a)) PARTITION BY RANGE (a);
++CREATE TABLE t_p (c int, b int, a int NOT NULL, PRIMARY KEY (a));
++ALTER TABLE t ATTACH PARTITION t_p FOR VALUES FROM (0) TO (100);
++CREATE TRIGGER upd_c AFTER UPDATE OF c ON t FOR EACH ROW EXECUTE FUNCTION gh36896_say();
++CREATE TRIGGER upd_a BEFORE UPDATE OF a ON t FOR EACH ROW EXECUTE FUNCTION gh36896_say();
++INSERT INTO t VALUES (1, 1, 1);
++INSERT INTO t VALUES (1, 5, 5) ON CONFLICT (a) DO UPDATE SET c = EXCLUDED.c;
++NOTICE:  fired upd_c
++UPDATE t SET c = 9 WHERE a = 1;
++NOTICE:  fired upd_c
++SELECT * FROM t;
++ a | b | c 
++---+---+---
++ 1 | 1 | 9
++(1 row)
++
++DROP TABLE t;
++-- Partition with a dropped column, so attribute numbers shift without a
++-- visible reorder.
++CREATE TABLE t (a int, b int, c int, PRIMARY KEY (a)) PARTITION BY RANGE (a);
++CREATE TABLE t_p (x int, a int NOT NULL, b int, c int, PRIMARY KEY (a));
++ALTER TABLE t_p DROP COLUMN x;
++ALTER TABLE t ATTACH PARTITION t_p FOR VALUES FROM (0) TO (100);
++CREATE TRIGGER upd_b AFTER UPDATE OF b ON t FOR EACH ROW EXECUTE FUNCTION gh36896_say();
++INSERT INTO t VALUES (1, 1, 1);
++INSERT INTO t VALUES (1, 5, 5) ON CONFLICT (a) DO UPDATE SET b = EXCLUDED.b;
++NOTICE:  fired upd_b
++UPDATE t SET b = 9 WHERE a = 1;
++NOTICE:  fired upd_b
++SELECT * FROM t;
++ a | b | c 
++---+---+---
++ 1 | 9 | 1
++(1 row)
++
++DROP TABLE t;
++-- Two levels: only the sub-partition is reordered.
++CREATE TABLE t (a int, b int, c int, PRIMARY KEY (a)) PARTITION BY RANGE (a);
++CREATE TABLE t_mid PARTITION OF t FOR VALUES FROM (0) TO (100) PARTITION BY RANGE (a);
++CREATE TABLE t_leaf (c int, b int, a int NOT NULL, PRIMARY KEY (a));
++ALTER TABLE t_mid ATTACH PARTITION t_leaf FOR VALUES FROM (0) TO (50);
++CREATE TRIGGER upd_c AFTER UPDATE OF c ON t FOR EACH ROW EXECUTE FUNCTION gh36896_say();
++INSERT INTO t VALUES (1, 1, 1);
++INSERT INTO t VALUES (1, 5, 5) ON CONFLICT (a) DO UPDATE SET c = EXCLUDED.c;
++NOTICE:  fired upd_c
++UPDATE t SET c = 9 WHERE a = 1;
++NOTICE:  fired upd_c
++SELECT * FROM t;
++ a | b | c 
++---+---+---
++ 1 | 1 | 9
++(1 row)
++
++DROP TABLE t;
++-- Trigger defined on the reordered partition itself. ON CONFLICT through the
++-- parent routes the row; ON CONFLICT on the partition does not.
++CREATE TABLE t (a int, b int, c int, PRIMARY KEY (a)) PARTITION BY RANGE (a);
++CREATE TABLE t_p (c int, b int, a int NOT NULL, PRIMARY KEY (a));
++ALTER TABLE t ATTACH PARTITION t_p FOR VALUES FROM (0) TO (100);
++CREATE TRIGGER p_upd_c AFTER UPDATE OF c ON t_p FOR EACH ROW EXECUTE FUNCTION gh36896_say();
++INSERT INTO t VALUES (1, 1, 1);
++INSERT INTO t VALUES (1, 5, 5) ON CONFLICT (a) DO UPDATE SET c = EXCLUDED.c;
++NOTICE:  fired p_upd_c
++INSERT INTO t_p (a, b, c) VALUES (1, 6, 6) ON CONFLICT (a) DO UPDATE SET c = EXCLUDED.c;
++NOTICE:  fired p_upd_c
++SELECT * FROM t;
++ a | b | c 
++---+---+---
++ 1 | 1 | 6
++(1 row)
++
++DROP TABLE t;
++DROP FUNCTION gh36896_say;
++-- GH-36896: more cases where the routed partition's attribute numbers differ
++-- from the root's.
++CREATE FUNCTION gh36896_log() RETURNS trigger LANGUAGE plpgsql AS $$
++BEGIN
++  IF TG_OP = 'DELETE' THEN
++    RAISE NOTICE '% (% %) on %: %', TG_NAME, TG_WHEN, TG_OP, TG_TABLE_NAME, OLD;
++    RETURN OLD;
++  END IF;
++  RAISE NOTICE '% (% %) on %: %', TG_NAME, TG_WHEN, TG_OP, TG_TABLE_NAME, NEW;
++  RETURN NEW;
++END$$;
++-- Multi-row ON CONFLICT DO UPDATE across a partition with the root's layout
++-- and a reordered partition.
++CREATE TABLE t (a int, b int, c int, PRIMARY KEY (a)) PARTITION BY RANGE (a);
++CREATE TABLE t_1 PARTITION OF t FOR VALUES FROM (0) TO (10);
++CREATE TABLE t_2 (c int, b int, a int NOT NULL, PRIMARY KEY (a));
++ALTER TABLE t ATTACH PARTITION t_2 FOR VALUES FROM (10) TO (20);
++CREATE TRIGGER upd_c AFTER UPDATE OF c ON t FOR EACH ROW EXECUTE FUNCTION gh36896_log();
++CREATE TRIGGER upd_a AFTER UPDATE OF a ON t FOR EACH ROW EXECUTE FUNCTION gh36896_log();
++INSERT INTO t VALUES (1, 1, 1), (11, 11, 11);
++INSERT INTO t VALUES (1, 2, 2), (11, 12, 12)
++  ON CONFLICT (a) DO UPDATE SET c = EXCLUDED.c RETURNING *;
++NOTICE:  upd_c (AFTER UPDATE) on t_1: (1,1,2)
++NOTICE:  upd_c (AFTER UPDATE) on t_2: (12,11,11)
++ a  | b  | c  
++----+----+----
++  1 |  1 |  2
++ 11 | 11 | 12
++(2 rows)
++
++SELECT * FROM t ORDER BY a;
++ a  | b  | c  
++----+----+----
++  1 |  1 |  2
++ 11 | 11 | 12
++(2 rows)
++
++DROP TABLE t;
++-- Cross-partition UPDATE (row movement) into and out of a reordered
++-- partition fires DELETE and INSERT triggers with the right row layout.
++CREATE TABLE t (a int, b text, c int, PRIMARY KEY (a)) PARTITION BY RANGE (a);
+```
+
+**File**: `src/postgres/src/test/regress/sql/yb.orig.partition_out_of_order.sql` (modified, +136/-0)
+```diff
+@@ -120,3 +120,139 @@ UPDATE base SET (b, c, a) = (SELECT base.b || 'y', base.c, base.a + 1);
+ INSERT INTO base (a, b) VALUES (12, 'foo'), (32, 'baz') ON CONFLICT(a) DO UPDATE SET (a, b) = (SELECT EXCLUDED.a, base.b || 'x');
+ 
+ SELECT * FROM base ORDER BY a;
++
++-- GH-36896: ON CONFLICT DO UPDATE on a routed partition must fire the
++-- UPDATE OF <col> triggers of the updated column, using the partition's
++-- attribute numbers. A plain UPDATE is the control.
++CREATE FUNCTION gh36896_say() RETURNS trigger LANGUAGE plpgsql AS
++  $$BEGIN RAISE NOTICE 'fired %', TG_NAME; RETURN NEW; END$$;
++-- Partition with reordered columns.
++CREATE TABLE t (a int, b int, c int, PRIMARY KEY (a)) PARTITION BY RANGE (a);
++CREATE TABLE t_p (c int, b int, a int NOT NULL, PRIMARY KEY (a));
++ALTER TABLE t ATTACH PARTITION t_p FOR VALUES FROM (0) TO (100);
++CREATE TRIGGER upd_c AFTER UPDATE OF c ON t FOR EACH ROW EXECUTE FUNCTION gh36896_say();
++CREATE TRIGGER upd_a BEFORE UPDATE OF a ON t FOR EACH ROW EXECUTE FUNCTION gh36896_say();
++INSERT INTO t VALUES (1, 1, 1);
++INSERT INTO t VALUES (1, 5, 5) ON CONFLICT (a) DO UPDATE SET c = EXCLUDED.c;
++UPDATE t SET c = 9 WHERE a = 1;
++SELECT * FROM t;
++DROP TABLE t;
++-- Partition with a dropped column, so attribute numbers shift without a
++-- visible reorder.
++CREATE TABLE t (a int, b int, c int, PRIMARY KEY (a)) PARTITION BY RANGE (a);
++CREATE TABLE t_p (x int, a int NOT NULL, b int, c int, PRIMARY KEY (a));
++ALTER TABLE t_p DROP COLUMN x;
++ALTER TABLE t ATTACH PARTITION t_p FOR VALUES FROM (0) TO (100);
++CREATE TRIGGER upd_b AFTER UPDATE OF b ON t FOR EACH ROW EXECUTE FUNCTION gh36896_say();
++INSERT INTO t VALUES (1, 1, 1);
++INSERT INTO t VALUES (1, 5, 5) ON CONFLICT (a) DO UPDATE SET b = EXCLUDED.b;
++UPDATE t SET b = 9 WHERE a = 1;
++SELECT * FROM t;
++DROP TABLE t;
++-- Two levels: only the sub-partition is reordered.
++CREATE TABLE t (a int, b int, c int, PRIMARY KEY (a)) PARTITION BY RANGE (a);
++CREATE TABLE t_mid PARTITION OF t FOR VALUES FROM (0) TO (100) PARTITION BY RANGE (a);
++CREATE TABLE t_leaf (c int, b int, a int NOT NULL, PRIMARY KEY (a));
++ALTER TABLE t_mid ATTACH PARTITION t_leaf FOR VALUES FROM (0) TO (50);
++CREATE TRIGGER upd_c AFTER UPDATE OF c ON t FOR EACH ROW EXECUTE FUNCTION gh36896_say();
++INSERT INTO t VALUES (1, 1, 1);
++INSERT INTO t VALUES (1, 5, 5) ON CONFLICT (a) DO UPDATE SET c = EXCLUDED.c;
++UPDATE t SET c = 9 WHERE a = 1;
++SELECT * FROM t;
++DROP TABLE t;
++-- Trigger defined on the reordered partition itself. ON CONFLICT through the
++-- parent routes the row; ON CONFLICT on the partition does not.
++CREATE TABLE t (a int, b int, c int, PRIMARY KEY (a)) PARTITION BY RANGE (a);
++CREATE TABLE t_p (c int, b int, a int NOT NULL, PRIMARY KEY (a));
++ALTER TABLE t ATTACH PARTITION t_p FOR VALUES FROM (0) TO (100);
++CREATE TRIGGER p_upd_c AFTER UPDATE OF c ON t_p FOR EACH ROW EXECUTE FUNCTION gh36896_say();
++INSERT INTO t VALUES (1, 1, 1);
++INSERT INTO t VALUES (1, 5, 5) ON CONFLICT (a) DO UPDATE SET c = EXCLUDED.c;
++INSERT INTO t_p (a, b, c) VALUES (1, 6, 6) ON CONFLICT (a) DO UPDATE SET c = EXCLUDED.c;
++SELECT * FROM t;
++DROP TABLE t;
++DROP FUNCTION gh36896_say;
++
++-- GH-36896: more cases where the routed partition's attribute numbers differ
++-- from the root's.
++CREATE FUNCTION gh36896_log() RETURNS trigger LANGUAGE plpgsql AS $$
++BEGIN
++  IF TG_OP = 'DELETE' THEN
++    RAISE NOTICE '% (% %) on %: %', TG_NAME, TG_WHEN, TG_OP, TG_TABLE_NAME, OLD;
++    RETURN OLD;
++  END IF;
++  RAISE NOTICE '% (% %) on %: %', TG_NAME, TG_WHEN, TG_OP, TG_TABLE_NAME, NEW;
++  RETURN NEW;
++END$$;
++-- Multi-row ON CONFLICT DO UPDATE across a partition with the root's layout
++-- and a reordered partition.
++CREATE TABLE t (a int, b int, c int, PRIMARY KEY (a)) PARTITION BY RANGE (a);
++CREATE TABLE t_1 PARTITION OF t FOR VALUES FROM (0) TO (10);
++CREATE TABLE t_2 (c int, b int, a int NOT NULL, PRIMARY KEY (a));
++ALTER TABLE t ATTACH PARTITION t_2 FOR VALUES FROM (10) TO (20);
++CREATE TRIGGER upd_c AFTER UPDATE OF c ON t FOR EACH ROW EXECUTE FUNCTION gh36896_log();
++CREATE TRIGGER upd_a AFTER UPDATE OF a ON t FOR EACH ROW EXECUTE FUNCTION gh36896_log();
++INSERT INTO t VALUES (1, 1, 1), (11, 11, 11);
++INSERT INTO t VALUES (1, 2, 2), (11, 12, 12)
++  ON CONFLICT (a) DO UPDATE SET c = EXCLUDED.c RETURNING *;
++SELECT * FROM t ORDER BY a;
++DROP TABLE t;
++-- Cross-partition UPDATE (row movement) into and out of a reordered
++-- partition fires DELETE and INSERT triggers with the right row layout.
++CREATE TABLE t (a int, b text, c int, PRIMARY KEY (a)) PARTITION BY RANGE (a);
++CREATE TABLE t_1 PARTITION OF t FOR VALUES FROM (0) TO (10);
++CREATE TABLE t_2 (c int, b text, a int NOT NULL, PRIMARY KEY (a));
++ALTER TABLE t ATTACH PARTITION t_2 FOR VALUES FROM (10) TO (20);
++CREATE TRIGGER bef_ins BEFORE INSERT ON t FOR EACH ROW EXECUTE FUNCTION gh36896_log();
++CREATE TRIGGER aft_ins AFTER INSERT ON t FOR EACH ROW EXECUTE FUNCTION gh36896_log();
++CREATE TRIGGER bef_del BEFORE DELETE ON t FOR EACH ROW EXECUTE FUNCTI
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #40958** (closed): [#40866] Agents: Add an AutoFlag timing rule to REVIEW.md (@shamanthchandra-yb)
-- **PR #40926** (closed): [DOC-1616] Docs: YBA DR on-demand snapshot failover without PITR schedules (@ddhodge)
-- **PR #40864** (closed): [#30737] YSQL: Estimate the rows that a ybgin index scan fetches for a text search prefix (@mtakahar)
-- **PR #40837** (2026-12-10): [DOC-1612] Docs: Correct yb_parallel_range_size default to 16MB in stable docs (@ddhodge)
-- **PR #40824** (2026-12-11): [#37096,#39376] Docs: Revert AES-256 encryption at rest docs not yet in a release (@ddhodge)
-- **PR #40817** (2026-12-11): [BACKPORT 2026.2][PLAT-24356] YBA: Persist per-process disk size on Kubernetes disk-only resize (#40790) (@kv83821-yb)
+- **PR #41091** (closed): [PLAT-24365] YBA: Allow entering the GCS federated IAM audience directly (@shashwat-yb)
+- **PR #41086** (2026-12-16): [BACKPORT 2026.1][#40954] DocDB: yb_thin_client: stamp every continuation of a batch with the batch's read time (#40955) (@arpang)
+- **PR #41085** (2026-12-16): [BACKPORT 2026.2][#40954] DocDB: yb_thin_client: stamp every continuation of a batch with the batch's read time (#40955) (@arpang)
+- **PR #41079** (2026-12-16): [BACKPORT 2.31.0.7521][PLAT-22944] YBA: Non-restart gflags upgrade drops yb_enable_cbo=on in ysql_pg_conf_csv on VM universes (@asc-073-yb)
+- **PR #41077** (closed): [#37958] Docs: Add online schema changes to the DDL correctness page (@pao214)
+- **PR #41076** (closed): [#37958] Docs: Add a DDL correctness and concurrency troubleshooting page (@pao214)
 
 ---
 
@@ -3114,54 +3417,87 @@ AWS/Azure save logic walks regions until each
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. [PLAT-24427] YBA: Keep federated IAM cloud pairs in one list
+## X. [#35808] YSQL: Fix crash in CREATE INDEX with a whole-row reference in its predi
 
 **RULE**:
-When implementing operations in `managed/node-agent/app/task/configure_cloud_federation.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in yugabyte/yugabyte-db. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/postgres/src/backend/access/yb_scan/yb_scan_core.c`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in yugabyte/yugabyte-db. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `f1b6c13d`: [PLAT-24427] YBA: Keep federated IAM cloud pairs in one list. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `fdac1dd3`: [#35808] YSQL: Fix crash in CREATE INDEX with a whole-row reference in its predicate or expressions. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C data structures, boundary deserialization, API parsing, or resource lifecycles matching `managed/node-agent/app/task/configure_cloud_federation.go`.
+Subsystems managing C data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/postgres/src/backend/access/yb_scan/yb_scan_core.c`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c
 // Verified production-grade fix pattern:
-	if err := validateFederationDirection(h.param.GetSourceCloud(), h.param.GetTargetCloud()); err != nil {
-		return "", err
-	}
-type federationDirection struct {
-	source, target pb.ConfigureCloudFederationInput_CloudProvider
-}
+		if (attnum == InvalidAttrNumber)
+		{
+			/*
+			 * A whole-row reference in the index expressions or predicate.
+			 * ybcBuildRequiredAttrs fetches every column for a varattno 0
+			 * target.
+			 */
+			var = makeVar(varno,
+						  InvalidAttrNumber,
+						  RelationGetForm(relation)->reltype,
+						  -1,		/* typmod */
+						  InvalidOid,	/* collation */
+						  0);		/* varlevelsup */
+		}
+		else
+		{
+			/*
+			 * Only non-system columns should be in required_attrs. ybctid is
+			 * handled separately above, and other system columns cannot be
+			 * indexed.
+			 */
+			Assert(attnum > 0);
+			/*
+			 * Verify the column exists and is not dropped. The parser should
+			 * have already rejected any attempt to create an index on a
+			 * dropped or non-existent column, so this is just a sanity check.
+			 */
+			Assert(attnum <= tupdesc->natts);
+			attr = TupleDescAttr(tupdesc, attnum - 1);
+			Assert(!attr->attisdropped);
 
-// federationDirections lists the (node cloud -> storage cloud) pairs this node-agent can
-// configure. Keep in step with YBA's CrossCloudFederationDirections.
-var federationDirections = map[federationDirection]bool{
-	// GCS-on-AWS: the node presents its AWS identity to GCP Workload Identity Federation.
-	{pb.ConfigureCloudFederationInput_AWS, pb.ConfigureCloudFederationInput_GCP}: true,
-	// S3-on-GCP: the node exchanges its GCE token for AWS credentials.
-	{pb.ConfigureCloudFederationInput_GCP, pb.ConfigureCloudFederationInput_AWS}: true,
-}
-
-// validateFederationDirection rejects a pair this node-agent has no artifacts for, rather than
-// writing credentials that cannot work. A YBA that predates the source field sends none, and
-// the target alone decides.
-func validateFederationDirection(source, target pb.ConfigureCloudFederationInput_CloudProvider) error {
-	if source == pb.ConfigureCloudFederationInput_CLOUD_PROVIDER_UNSPECIFIED {
-		return nil
-	}
-	if !federati
+			var = makeVar(varno,
+						  attnum,
+						  attr->atttypid,
+						  attr->atttypmod,
+						  attr->attcollation,
+						  0);	/* varlevelsup */
+		}
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c
 // Induced defect failure mode:
-// Audience allowlist for GCS-on-AWS: interpolated into the external_account JSON
+		/*
+		 * Only non-system columns should be in required_attrs. ybctid is
+		 * handled separately above, and other system columns cannot be indexed.
+		 */
+		Assert(attnum > 0);
+		/*
+		 * Verify the column exists and is not dropped. The parser should have
+		 * already rejected any attempt to create an index on a dropped or
+		 * non-existent column, so this is just a sanity check.
+		 */
+		Assert(attnum <= tupdesc->natts);
+		attr = TupleDescAttr(tupdesc, attnum - 1);
+		Assert(!attr->attisdropped);
+
+		var = makeVar(varno,
+					  attnum,
+					  attr->atttypid,
+					  attr->atttypmod,
+					  attr->attcollation,
+					  0);	/* varlevelsup */
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f1b6c13d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `fdac1dd3` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

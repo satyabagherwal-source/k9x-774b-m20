@@ -5323,10 +5323,10 @@
     "repository": "yugabyte/yugabyte-db",
     "platform": "github",
     "sourceUrl": "https://github.com/yugabyte/yugabyte-db",
-    "sourceVersion": "f1b6c13d",
+    "sourceVersion": "0075e7df",
     "license": "NOASSERTION",
-    "contentHash": "9b022762dbfe130d71d7b844e25331b6ba3352c3a096c3238428f69d573199f2",
-    "lastHarvestedAt": "2026-12-15T06:01:23.654Z",
+    "contentHash": "36b6c801f078b54fd8966661a7a81b3571078b18331fbc8d6111a515104a9274",
+    "lastHarvestedAt": "2026-12-16T12:50:49.310Z",
     "learningId": "learn-github-yugabyte-yugabyte-db"
   },
   "react95-react95": {
@@ -10333,10 +10333,10 @@
     "repository": "expo/expo",
     "platform": "github",
     "sourceUrl": "https://github.com/expo/expo",
-    "sourceVersion": "ff75b191",
+    "sourceVersion": "9d0400c8",
     "license": "MIT",
-    "contentHash": "4aaa80bc8354e4b8b719a6478e9345087acbe6857fef6149473604f3a381b5ef",
-    "lastHarvestedAt": "2026-12-13T07:56:45.398Z",
+    "contentHash": "8762bfda1fc7bd6cfea686ef58db2c1d25161c9fc84e7b5293c462e4e03608a0",
+    "lastHarvestedAt": "2026-12-16T12:50:41.489Z",
     "learningId": "learn-github-expo-expo"
   },
   "vercel-swr": {
@@ -10765,8 +10765,8 @@
     "sourceUrl": "https://huggingface.co/briaai/Fibo-2.0-dev",
     "sourceVersion": "hf-briaai-fibo-2.0-dev",
     "license": "Open-Source",
-    "contentHash": "f0ffa09981283d6339e94f3a8d493d0cc4672d5a4765a3cefdbdc96ce6fef8e9",
-    "lastHarvestedAt": "2026-12-08T07:38:38.814Z",
+    "contentHash": "117fac8dbb7c736eaaae2bd6988b5389a9b93bbd9c08957953e98aaf5c59c893",
+    "lastHarvestedAt": "2026-12-16T12:50:32.282Z",
     "learningId": "learn-huggingface-briaai-fibo-2-0-dev"
   },
   "vincentwei1021-video-shotcraft": {

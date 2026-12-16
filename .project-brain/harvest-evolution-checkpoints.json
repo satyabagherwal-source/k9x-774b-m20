@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-16T12:26:27.608Z",
+  "last_updated": "2026-12-16T12:50:58.057Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-16T06:38:01.603Z",
@@ -823,7 +823,7 @@
       "staged_for_review": 1
     },
     "yugabyte-yugabyte-db-learnings.md": {
-      "processed_at": "2026-12-15T06:01:29.038Z",
+      "processed_at": "2026-12-16T12:50:56.058Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -1638,7 +1638,7 @@
       "staged_for_review": 1
     },
     "hf-briaai-fibo-2.0-dev-learnings.md": {
-      "processed_at": "2026-12-08T07:38:58.860Z",
+      "processed_at": "2026-12-16T12:50:53.203Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -2078,7 +2078,7 @@
       "staged_for_review": 1
     },
     "expo-expo-learnings.md": {
-      "processed_at": "2026-12-13T07:56:50.296Z",
+      "processed_at": "2026-12-16T12:50:53.951Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4943,7 +4943,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 11301,
+  "total_dossiers_evaluated": 11304,
   "total_canonical_promoted": 1013,
-  "total_staged_for_review": 8432
+  "total_staged_for_review": 8434
 }

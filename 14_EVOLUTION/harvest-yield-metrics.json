@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-16T12:25:46.770Z",
-  "total_cycles_completed": 18275,
-  "total_learnings_persisted": 18275,
-  "total_rules_promoted": 15605,
+  "last_updated": "2026-12-16T12:50:49.318Z",
+  "total_cycles_completed": 18278,
+  "total_learnings_persisted": 18278,
+  "total_rules_promoted": 15607,
   "history": [
-    {
-      "timestamp": "2026-12-15T20:36:14.563Z",
-      "repository": "wzh4869/AppPorts",
-      "learningId": "learn-github-wzh4869-appports",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-15T20:51:42.211Z",
-      "repository": "sveltejs/svelte",
-      "learningId": "learn-github-sveltejs-svelte",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-15T20:51:42.657Z",
-      "repository": "mikelikesdesign/SwiftUI-experiments",
-      "learningId": "learn-github-mikelikesdesign-swiftui-experiments",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-15T20:51:44.769Z",
       "repository": "kumahq/kuma",
@@ -1403,6 +1382,27 @@
       "repository": "Nanbeige/Nanbeige4.3-33B",
       "learningId": "learn-huggingface-nanbeige-nanbeige4-3-33b",
       "promotedRulesCount": 3,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-16T12:50:32.289Z",
+      "repository": "briaai/Fibo-2.0-dev",
+      "learningId": "learn-huggingface-briaai-fibo-2-0-dev",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-16T12:50:41.497Z",
+      "repository": "expo/expo",
+      "learningId": "learn-github-expo-expo",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-16T12:50:49.318Z",
+      "repository": "yugabyte/yugabyte-db",
+      "learningId": "learn-github-yugabyte-yugabyte-db",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

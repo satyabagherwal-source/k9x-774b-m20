@@ -19421,3 +19421,6 @@
 | `CYCLE-20261216-OKEQ` | `2026-12-16T12:22:12.818Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule EXISTING` | Yes (`a331cbcd...`) |
 | `CYCLE-20261216-T5HJ` | `2026-12-16T12:25:46.759Z` | `Nanbeige/Nanbeige4.3-33B` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14415, Rule 14416, Rule 14417` | Yes (`715a59f7...`) |
 | `CYCLE-2026-12-16-PROJ-EVOLVE` | `2026-12-16T12:26:23.029Z` | `hf-nanbeige-nanbeige4.3-33b` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-58B76FB0` [Domain H] | Yes (`21137d5c...`) |
+| `CYCLE-20261216-OZPW` | `2026-12-16T12:50:32.276Z` | `briaai/Fibo-2.0-dev` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-briaai-fibo-2.0-dev-learnings.md` | Yes (`117fac8d...`) |
+| `CYCLE-20261216-P6TM` | `2026-12-16T12:50:41.482Z` | `expo/expo` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14418` | Yes (`8762bfda...`) |
+| `CYCLE-20261216-PCUV` | `2026-12-16T12:50:49.303Z` | `yugabyte/yugabyte-db` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14419` | Yes (`36b6c801...`) |

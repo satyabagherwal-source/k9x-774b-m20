@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-16T12:26:27.005Z",
+  "last_updated": "2026-12-16T12:50:57.546Z",
   "total_records": 4219,
   "domains": {
     "A": {
@@ -11690,8 +11690,8 @@
       "title": "Technical Construction Intelligence: expo/expo Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-expo-expo-technical-construction-intelligence-expo-expo-core-invariants.md",
       "repository": "expo/expo",
-      "content_hash": "3db5f1ffe882eff80e5805c3b331ce9fb5e02cca98eb4b767700e05d78fcc60c",
-      "created_at": "2026-12-13T07:56:46.010Z"
+      "content_hash": "ebf67f0fa7abec54e1dff35c644c0adfb1687a2f527f621a1caeca6ae1403383",
+      "created_at": "2026-12-16T12:50:42.135Z"
     },
     "domain_intelligence-technical-construction-intelligence-kucherenko-jscpd-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-kucherenko-jscpd-learnings-core-invariants",
@@ -11717,8 +11717,8 @@
       "title": "Technical Construction Intelligence: expo-expo-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-expo-expo-learnings-technical-construction-intelligence-expo-expo-learnings-core.md",
       "repository": "expo-expo-learnings",
-      "content_hash": "92857f28a07f0a8d886be816d79bd2012ca2bd26f783de5d1587e55da90d6fed",
-      "created_at": "2026-12-13T07:56:51.242Z"
+      "content_hash": "144c9986253e641deb04b8c799ec69478a10e38a7fe1d93486238fcca4d3958e",
+      "created_at": "2026-12-16T12:50:55.499Z"
     },
     "domain_intelligence-research-knowledge-intelligence-alissonerdx-bfs-best-face-swap-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-alissonerdx-bfs-best-face-swap-core-invariants",
@@ -30689,8 +30689,8 @@
       "title": "Research & Knowledge Intelligence: briaai/Fibo-2.0-dev Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-briaai-fibo-2-0-dev-research-knowledge-intelligence-briaai-fibo-2-0-dev-core-.md",
       "repository": "briaai/Fibo-2.0-dev",
-      "content_hash": "4e9f319bd1558f15d38eac31e38c004fa1f3a66d75aabfd921c1ee99757e9576",
-      "created_at": "2026-12-08T07:38:39.099Z"
+      "content_hash": "93190e047b29040251e78c4fa9b033e5d784e1f42795f148e1c7edb773a6e08c",
+      "created_at": "2026-12-16T12:50:32.632Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-briaai-fibo-2-0-dev-learnings-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-briaai-fibo-2-0-dev-learnings-core-invariants",
@@ -30698,8 +30698,8 @@
       "title": "Research & Knowledge Intelligence: hf-briaai-fibo-2.0-dev-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-briaai-fibo-2-0-dev-learnings-research-knowledge-intelligence-hf-briaai-fibo-.md",
       "repository": "hf-briaai-fibo-2.0-dev-learnings",
-      "content_hash": "33c09bde2ebba5f05372fe6fd4f9649def93e2706e0b8d4c98499599a5e94a06",
-      "created_at": "2026-12-08T07:38:59.196Z"
+      "content_hash": "de1feed1b1072a684dc3670ab1e766676b0bab654ed03843f5d56a1540253221",
+      "created_at": "2026-12-16T12:50:53.607Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xhtoken-spark-x2-6-4b-gguf-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xhtoken-spark-x2-6-4b-gguf-core-invariants",
@@ -44340,8 +44340,8 @@
       "title": "Architecture Intelligence: yugabyte/yugabyte-db Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-yugabyte-yugabyte-db-architecture-intelligence-yugabyte-yugabyte-db-core-invaria.md",
       "repository": "yugabyte/yugabyte-db",
-      "content_hash": "c2c51cf520ef56bb3c159d88de55c1aaea6f0d85b71c06fea335ecebceb85332",
-      "created_at": "2026-12-08T01:18:50.531Z"
+      "content_hash": "2aad10c0db8541241ffee8072e4b3e4f7eefd1309bbede9ddfee516dae4aea4c",
+      "created_at": "2026-12-16T12:50:49.951Z"
     },
     "domain_intelligence-architecture-intelligence-yugabyte-yugabyte-db-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-yugabyte-yugabyte-db-learnings-core-invariants",
@@ -44349,8 +44349,8 @@
       "title": "Architecture Intelligence: yugabyte-yugabyte-db-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-yugabyte-yugabyte-db-learnings-architecture-intelligence-yugabyte-yugabyte-db-le.md",
       "repository": "yugabyte-yugabyte-db-learnings",
-      "content_hash": "c94c1108ae8701563e61633642d345314f15ad28c7ae6f54151cd6a8fd15bf92",
-      "created_at": "2026-12-08T01:18:57.998Z"
+      "content_hash": "4ff76113c6f7122c8b9f50fbeb2cdb7db72527f7fb0cc1d92ca3cd7b971a359e",
+      "created_at": "2026-12-16T12:50:57.546Z"
     },
     "domain_intelligence-research-knowledge-intelligence-sentinel7-h3-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-sentinel7-h3-core-invariants",

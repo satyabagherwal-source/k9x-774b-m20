@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-16T12:25:46.774Z",
+  "last_updated": "2026-12-16T12:50:49.322Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -8106,14 +8106,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-yugabyte-yugabyte-db",
-      "content_hash": "9b022762dbfe130d71d7b844e25331b6ba3352c3a096c3238428f69d573199f2",
-      "verified_at": "2026-12-15T06:01:23.663Z",
+      "content_hash": "36b6c801f078b54fd8966661a7a81b3571078b18331fbc8d6111a515104a9274",
+      "verified_at": "2026-12-16T12:50:49.321Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-15T06:01:23.663Z"
+      "last_updated": "2026-12-16T12:50:49.321Z"
     },
     "React95/React95": {
       "repository": "React95/React95",
@@ -15516,14 +15516,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-expo-expo",
-      "content_hash": "4aaa80bc8354e4b8b719a6478e9345087acbe6857fef6149473604f3a381b5ef",
-      "verified_at": "2026-12-13T07:56:45.407Z",
+      "content_hash": "8762bfda1fc7bd6cfea686ef58db2c1d25161c9fc84e7b5293c462e4e03608a0",
+      "verified_at": "2026-12-16T12:50:41.501Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-13T07:56:45.407Z"
+      "last_updated": "2026-12-16T12:50:41.501Z"
     },
     "vercel/swr": {
       "repository": "vercel/swr",
@@ -16176,14 +16176,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-briaai-fibo-2-0-dev",
-      "content_hash": "f0ffa09981283d6339e94f3a8d493d0cc4672d5a4765a3cefdbdc96ce6fef8e9",
-      "verified_at": "2026-12-08T07:38:38.823Z",
+      "content_hash": "117fac8dbb7c736eaaae2bd6988b5389a9b93bbd9c08957953e98aaf5c59c893",
+      "verified_at": "2026-12-16T12:50:32.299Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T07:38:38.823Z"
+      "last_updated": "2026-12-16T12:50:32.299Z"
     },
     "Vincentwei1021/video-shotcraft": {
       "repository": "Vincentwei1021/video-shotcraft",

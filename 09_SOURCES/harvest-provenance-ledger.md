@@ -19454,3 +19454,6 @@ Every entry in this ledger must capture:
 | `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `1dcf87c4` | Multi-dimensional audit evidence | 2026-12-16T12:22:12.824Z |
 | `learn-huggingface-nanbeige-nanbeige4-3-33b` | `https://huggingface.co/Nanbeige/Nanbeige4.3-33B` | `hf-nanbeig` | Multi-dimensional audit evidence | 2026-12-16T12:25:46.764Z |
 | `learn-dom-h-58b76fb0` | `project://hf-nanbeige-nanbeige4.3-33b` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-nanbeige-nanbeige4.3-33b-learnings.md` | 2026-12-16T12:26:23.029Z |
+| `learn-huggingface-briaai-fibo-2-0-dev` | `https://huggingface.co/briaai/Fibo-2.0-dev` | `hf-briaai-` | Multi-dimensional audit evidence | 2026-12-16T12:50:32.282Z |
+| `learn-github-expo-expo` | `https://github.com/expo/expo` | `9d0400c8` | Multi-dimensional audit evidence | 2026-12-16T12:50:41.489Z |
+| `learn-github-yugabyte-yugabyte-db` | `https://github.com/yugabyte/yugabyte-db` | `0075e7df` | Multi-dimensional audit evidence | 2026-12-16T12:50:49.310Z |
