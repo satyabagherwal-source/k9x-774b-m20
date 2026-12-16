@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-16T17:31:05.812Z",
-  "total_verified_learnings": 9333,
+  "last_updated": "2026-12-16T17:44:14.097Z",
+  "total_verified_learnings": 9334,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 36804,
+  "total_items": 36825,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112250,10 +112250,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-dragonflydb-dragonfly-technical-construction-intelligence-dragonflydb-dragonfly-.md",
       "title": "Technical Construction Intelligence: dragonflydb/dragonfly Core Invariants",
       "repository": "dragonflydb/dragonfly",
-      "source_version": "4296cee5",
-      "content_hash": "f95959778f315c011f8c398d299420e233b62f677413f13c592c09ac590a1883",
+      "source_version": "17e7cfaa",
+      "content_hash": "fa1ecd74c784bd5a5ffa9ad654fc26adb6c28bda1795b66161421fe639211809",
       "domain_letter": "H",
-      "persisted_at": "2026-12-14T04:51:13.561Z"
+      "persisted_at": "2026-12-16T17:43:35.973Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-dragonflydb-dragonfly": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-dragonflydb-dragonfly",
@@ -112262,10 +112262,10 @@
       "relative_path": "08_VERIFICATION/dragonflydb-dragonfly-verification-protocol-empirical-defect-shield-for-dragonfl.md",
       "title": "Verification Protocol: Empirical Defect Shield for dragonflydb/dragonfly",
       "repository": "dragonflydb/dragonfly",
-      "source_version": "4296cee5",
-      "content_hash": "d6412304d33859248b773f03a893569a099827caffda717a2a7feb4974135e73",
+      "source_version": "17e7cfaa",
+      "content_hash": "b7091d4e02f54231e4ab9f34cd0f3bbe105d8abf581910d7dcb7085a13bac42e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-14T04:51:13.969Z"
+      "persisted_at": "2026-12-16T17:43:36.304Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-supersoniclabs-julia-1-learnings-core-invaria": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-supersoniclabs-julia-1-learnings-core-invaria",
@@ -112430,10 +112430,10 @@
       "relative_path": "08_VERIFICATION/tailscale-tailscale-verification-protocol-empirical-defect-shield-for-tailscale-.md",
       "title": "Verification Protocol: Empirical Defect Shield for tailscale/tailscale",
       "repository": "tailscale/tailscale",
-      "source_version": "60bedf42",
-      "content_hash": "33069a29c4ebb79efb8aeb6e576e536443b0c3e45a36be46c2fbd30bd5a2e6bb",
+      "source_version": "913b5165",
+      "content_hash": "0c07446459848192f7eb9a4eb4c8560c44705bc6a0fc07f04427a9351fa3074c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T02:06:05.230Z"
+      "persisted_at": "2026-12-16T17:43:33.430Z"
     },
     "candidate_directive-order-small-runtime-filter-builds-before-filtered-and-nested-scans-28768": {
       "item_id": "candidate_directive-order-small-runtime-filter-builds-before-filtered-and-nested-scans-28768",
@@ -219837,8 +219837,8 @@
       "slug": "streetwriters-notesnook",
       "platform": "github",
       "source_url": "https://github.com/streetwriters/notesnook",
-      "source_version": "3acd8f70",
-      "content_hash": "50b1e57ef9ad48ee145b9b5ba623e34afaf101f1043fb2deed883b288057df73",
+      "source_version": "3950391c",
+      "content_hash": "a62793b688be41ef39450e0c3c1a09ebfa540a9361fd9887a4daddfe20083ff5",
       "dossier_path": "07_PROJECT_LEARNING/streetwriters-notesnook-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/streetwriters-notesnook-learnings.md",
       "promoted_rules": [
@@ -219881,6 +219881,11 @@
           "number": 13859,
           "title": "bump version to 3.4.15",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14455,
+          "title": "fix crash on delete at the end of a list item followed by a paragraph",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -219888,7 +219893,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-13T11:53:13.145Z",
+      "verified_at": "2026-12-16T17:43:27.909Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -219930,10 +219935,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-streetwriters-notesnook-architecture-intelligence-streetwriters-notesnook-core-i.md",
       "title": "Architecture Intelligence: streetwriters/notesnook Core Invariants",
       "repository": "streetwriters/notesnook",
-      "source_version": "3acd8f70",
-      "content_hash": "1083fa4dc78a65c74af5eaa3460e4838cf8084a20c4596c61f23c15c1558ae05",
+      "source_version": "3950391c",
+      "content_hash": "89c5b6f068d0be961a41c542842e63f04823cdabad8c5bd032107841869094a3",
       "domain_letter": "G",
-      "persisted_at": "2026-12-13T11:53:14.108Z"
+      "persisted_at": "2026-12-16T17:43:28.905Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-streetwriters-notesnook": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-streetwriters-notesnook",
@@ -219942,10 +219947,10 @@
       "relative_path": "08_VERIFICATION/streetwriters-notesnook-verification-protocol-empirical-defect-shield-for-street.md",
       "title": "Verification Protocol: Empirical Defect Shield for streetwriters/notesnook",
       "repository": "streetwriters/notesnook",
-      "source_version": "3acd8f70",
-      "content_hash": "b00afbde93536e51835fdc99f3a3370562741088423933c385ecba95fc403732",
+      "source_version": "3950391c",
+      "content_hash": "753adbeeb1e01bb980ada29f167181ee909226cf702eed7701956f2c83c8ce44",
       "domain_letter": "K",
-      "persisted_at": "2026-12-13T11:53:14.387Z"
+      "persisted_at": "2026-12-16T17:43:29.283Z"
     },
     "learn-github-microsoft-agent-governance-toolkit": {
       "learning_id": "learn-github-microsoft-agent-governance-toolkit",
@@ -220076,9 +220081,9 @@
       "title": "Architecture Intelligence: streetwriters-notesnook-learnings Core Invariants",
       "repository": "streetwriters-notesnook-learnings",
       "source_version": "HEAD",
-      "content_hash": "72162c4a90113919c2b43076dca4ea51bbc397b36bbca7e73d8ef8e29c3aa287",
+      "content_hash": "e16a30eec3fff19a330dd28fe8ab51979702147971f32b6cea1a057da6a4702e",
       "domain_letter": "G",
-      "persisted_at": "2026-12-13T11:53:24.926Z"
+      "persisted_at": "2026-12-16T17:44:13.788Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-streetwriters-notesnook-learni": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-streetwriters-notesnook-learni",
@@ -220088,9 +220093,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for streetwriters-notesnook-learnings",
       "repository": "streetwriters-notesnook-learnings",
       "source_version": "HEAD",
-      "content_hash": "e7fa5600c9f8c60c809883a790654d49d53f6035e590bbf3dabd5a2f599d7020",
+      "content_hash": "9ce46eb37e97b7fe740eadbb8ea9ad17b18020a14a460f5dc6bd75ba863c1f10",
       "domain_letter": "K",
-      "persisted_at": "2026-12-13T11:53:25.197Z"
+      "persisted_at": "2026-12-16T17:44:14.097Z"
     },
     "learn-github-ntex-rs-ntex": {
       "learning_id": "learn-github-ntex-rs-ntex",
@@ -226348,8 +226353,8 @@
       "slug": "goharbor-harbor",
       "platform": "github",
       "source_url": "https://github.com/goharbor/harbor",
-      "source_version": "854dbca6",
-      "content_hash": "b78084264ce6a109ae736ff7bee0caf47e284e6c5eb860454d6ef9c65cf69eb7",
+      "source_version": "4d508560",
+      "content_hash": "ee7cdb055bbb2a4157eaf8b675cb4eac950d8ba0d26bcca6a18fd7a08ca296da",
       "dossier_path": "07_PROJECT_LEARNING/goharbor-harbor-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/goharbor-harbor-learnings.md",
       "promoted_rules": [
@@ -226427,6 +226432,11 @@
           "number": 14174,
           "title": "Remove broken documentation link from scanner alert",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14456,
+          "title": "Add missing PII redaction to gdpr redaction job",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -226434,7 +226444,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-15T13:50:28.128Z",
+      "verified_at": "2026-12-16T17:43:29.869Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -226488,10 +226498,10 @@
       "relative_path": "08_VERIFICATION/goharbor-harbor-verification-protocol-empirical-defect-shield-for-goharbor-harbo.md",
       "title": "Verification Protocol: Empirical Defect Shield for goharbor/harbor",
       "repository": "goharbor/harbor",
-      "source_version": "854dbca6",
-      "content_hash": "f454b619aa48146650c7034347025186c06f8fa01aafc235e1446ee6fc49166c",
+      "source_version": "4d508560",
+      "content_hash": "8d0fc346e89a676497e1b74a04e2ff82c1c2935ce70c65b8586e6b547e87f92f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T13:50:29.877Z"
+      "persisted_at": "2026-12-16T17:43:31.264Z"
     },
     "learn-github-lioensky-vcptoolbox": {
       "learning_id": "learn-github-lioensky-vcptoolbox",
@@ -228857,8 +228867,8 @@
       "slug": "tailscale-tailscale",
       "platform": "github",
       "source_url": "https://github.com/tailscale/tailscale",
-      "source_version": "60bedf42",
-      "content_hash": "6ff4ca8e8606384e0043bad1fcd6cebc4c4f1fdd6694675a1838dcc950228479",
+      "source_version": "913b5165",
+      "content_hash": "2b644642a9c8b7681f27b7f9b315ad6aab86fa8557ece27c15f5231840f6d398",
       "dossier_path": "07_PROJECT_LEARNING/tailscale-tailscale-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/tailscale-tailscale-learnings.md",
       "promoted_rules": [
@@ -229286,6 +229296,11 @@
           "number": 14282,
           "title": "tsnet,tstest/integration/testcontrol: test Funnel on single-stack nodes",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14457,
+          "title": "wgengine/magicsock: add clientmetrics for disco & wg DERP drops",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -229293,7 +229308,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-16T02:06:03.826Z",
+      "verified_at": "2026-12-16T17:43:32.092Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -250785,8 +250800,8 @@
       "slug": "dragonflydb-dragonfly",
       "platform": "github",
       "source_url": "https://github.com/dragonflydb/dragonfly",
-      "source_version": "4296cee5",
-      "content_hash": "2643447a658e289528cdc0506ecc3680e62219de7eab14dcf71e3460499bd8f5",
+      "source_version": "17e7cfaa",
+      "content_hash": "a074640c56e504f9dd928af51a6b87131b2f403335f5548c83460766f4154e6d",
       "dossier_path": "07_PROJECT_LEARNING/dragonflydb-dragonfly-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/dragonflydb-dragonfly-learnings.md",
       "promoted_rules": [
@@ -250904,6 +250919,11 @@
           "number": 13919,
           "title": "sync local snapshots before SAVE replies",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14458,
+          "title": "preserve runnable hops and yield during buffered serialization",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -250911,7 +250931,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-14T04:51:12.228Z",
+      "verified_at": "2026-12-16T17:43:34.890Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -265110,7 +265130,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Diffuspace/Clover-35B-A3B-Preview",
       "source_version": "hf-diffuspace-clover-35b-a3b-preview",
-      "content_hash": "66b152c44f69530fc53e44df1b4848b5fed2bcf6bfaae05631d0413a206c7e37",
+      "content_hash": "ed516045a23ae8de679d0e38adcbf6eeb5035d2c681e244cfdee132b9fa1d60c",
       "dossier_path": "07_PROJECT_LEARNING/hf-diffuspace-clover-35b-a3b-preview-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-diffuspace-clover-35b-a3b-preview-learnings.md",
       "promoted_rules": [
@@ -265135,7 +265155,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-08T13:56:22.797Z",
+      "verified_at": "2026-12-16T17:43:19.685Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -265164,9 +265184,9 @@
       "title": "Research & Knowledge Intelligence: hf-diffuspace-clover-35b-a3b-preview-learnings Core Invariants",
       "repository": "hf-diffuspace-clover-35b-a3b-preview-learnings",
       "source_version": "HEAD",
-      "content_hash": "4f19d6842a683c62004a981951f37d18d1238c9b83ecc06689528233f0005820",
+      "content_hash": "9838ce7ad644ef51dc2bd3dad92b09e19bb8f2546e4e69d97c56501fe34eb99e",
       "domain_letter": "D",
-      "persisted_at": "2026-12-08T13:56:42.212Z"
+      "persisted_at": "2026-12-16T17:44:11.919Z"
     },
     "learn-huggingface-pyannote-speaker-diarization-3-1": {
       "learning_id": "learn-huggingface-pyannote-speaker-diarization-3-1",
@@ -311772,10 +311792,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tailscale-tailscale-technical-construction-intelligence-tailscale-tailscale-core.md",
       "title": "Technical Construction Intelligence: tailscale/tailscale Core Invariants",
       "repository": "tailscale/tailscale",
-      "source_version": "3970a748",
-      "content_hash": "9f73a2052ff987f9315e6e9bcf124727b868a6c6222798530660c79e919dd641",
+      "source_version": "913b5165",
+      "content_hash": "34f7092f343a3d71f334b365c6c94e7b162b05c102cfde8a2b9914aa204b35cc",
       "domain_letter": "H",
-      "persisted_at": "2026-12-13T05:04:39.213Z"
+      "persisted_at": "2026-12-16T17:43:33.035Z"
     },
     "rule-9268": {
       "learning_id": "rule-9268",
@@ -515461,6 +515481,289 @@
       "content_hash": "bd015ac6ee0a21ee3f3cc33483f6d41836e008084b20998b6a1d04d1d4683675",
       "domain_letter": "H",
       "persisted_at": "2026-12-16T17:31:05.054Z"
+    },
+    "learn-github-future-agi-omega": {
+      "learning_id": "learn-github-future-agi-omega",
+      "category": "HARVESTED_INTELLIGENCE_DOSSIER",
+      "source": "future-agi/omega",
+      "repository": "future-agi/omega",
+      "slug": "future-agi-omega",
+      "platform": "github",
+      "source_url": "https://github.com/future-agi/omega",
+      "source_version": "f8d3e2e1",
+      "content_hash": "c6ac9d6f2508e7637662f4006b8412d213c328eb5fdf99b6d0929cc4b056d022",
+      "dossier_path": "07_PROJECT_LEARNING/future-agi-omega-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/future-agi-omega-learnings.md",
+      "promoted_rules": [
+        {
+          "number": 14454,
+          "title": "core,cli,memory,agent-server,docs): Linux Landlock confinement, managed settings",
+          "status": "PROMOTED_AND_VERIFIED"
+        }
+      ],
+      "status": "VERIFIED_LEARNING",
+      "verification_status": "VERIFIED_LEARNING",
+      "brain_readback": true,
+      "historical_duplicate_count": 1,
+      "historical_learning_ids": [],
+      "verified_at": "2026-12-16T17:43:20.451Z",
+      "verification_barriers": {
+        "storage_written": true,
+        "read_back_verified": true,
+        "content_hash_verified": true,
+        "rules_verified": true,
+        "index_read_back_verified": true
+      }
+    },
+    "rule-14454": {
+      "learning_id": "rule-14454",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14454,
+      "title": "core,cli,memory,agent-server,docs): Linux Landlock confinement, managed settings",
+      "source_url": "https://github.com/future-agi/omega",
+      "source_version": "f8d3e2e1",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-16T17:43:20.451Z"
+    },
+    "candidate_directive-core-cli-memory-agent-server-docs-linux-landlock-confinement-managed-settings": {
+      "item_id": "candidate_directive-core-cli-memory-agent-server-docs-linux-landlock-confinement-managed-settings",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-6LP3-core-cli-memory-agent-server-docs-linux-landlock-confinement-managed-settings.md",
+      "title": "core,cli,memory,agent-server,docs): Linux Landlock confinement, managed settings",
+      "repository": "future-agi-omega-learnings",
+      "source_version": "HEAD",
+      "content_hash": "b2be37bdac852264f3e11e67c0f5679b34365da35ab805e3ff9b7568ddc5a70c",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-16T17:44:10.073Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-future-agi-omega-core-invariants": {
+      "item_id": "domain_intelligence-quality-verification-intelligence-future-agi-omega-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-future-agi-omega-quality-verification-intelligence-future-agi-omega-core-invaria.md",
+      "title": "Quality & Verification Intelligence: future-agi/omega Core Invariants",
+      "repository": "future-agi/omega",
+      "source_version": "f8d3e2e1",
+      "content_hash": "2f0902104d96165660229bc238298d7eb23190e8f2b0b848f8487b41bff608cf",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-16T17:43:21.575Z"
+    },
+    "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-future-agi-omega": {
+      "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-future-agi-omega",
+      "artifact_type": "architecture_decision",
+      "target_folder": "12_DECISIONS",
+      "relative_path": "12_DECISIONS/ADR-future-agi-omega-adr-subsystem-boundary-modular-decoupling-in-future-agi-omega.md",
+      "title": "ADR: Subsystem Boundary & Modular Decoupling in future-agi/omega",
+      "repository": "future-agi/omega",
+      "source_version": "f8d3e2e1",
+      "content_hash": "70bf4953a07c9649f6d368801c36af6023265888b149c5235924bb1d6d5227ca",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-16T17:43:21.965Z"
+    },
+    "agent_contract-agent-contract-future-agi-omega-autonomous-specialist-persona": {
+      "item_id": "agent_contract-agent-contract-future-agi-omega-autonomous-specialist-persona",
+      "artifact_type": "agent_contract",
+      "target_folder": "02_AGENT_INTELLIGENCE",
+      "relative_path": "02_AGENT_INTELLIGENCE/future-agi-omega-agent-contract-future-agi-omega-autonomous-specialist-persona.md",
+      "title": "Agent Contract: future-agi/omega Autonomous Specialist Persona",
+      "repository": "future-agi/omega",
+      "source_version": "f8d3e2e1",
+      "content_hash": "a7bd526112d480ec28fa092f0d05242788b7c67dde75a1c82ac31124962724c2",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-16T17:43:22.204Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-future-agi-omega": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-future-agi-omega",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/future-agi-omega-verification-protocol-empirical-defect-shield-for-future-agi-om.md",
+      "title": "Verification Protocol: Empirical Defect Shield for future-agi/omega",
+      "repository": "future-agi/omega",
+      "source_version": "f8d3e2e1",
+      "content_hash": "1b925ed5944a1ab6bf875922f079ac292e53c3b61c26dc9c0767bbb0fffe3634",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-16T17:43:22.441Z"
+    },
+    "rule-14455": {
+      "learning_id": "rule-14455",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14455,
+      "title": "fix crash on delete at the end of a list item followed by a paragraph",
+      "source_url": "https://github.com/streetwriters/notesnook",
+      "source_version": "3950391c",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-16T17:43:27.909Z"
+    },
+    "candidate_directive-fix-crash-on-delete-at-the-end-of-a-list-item-followed-by-a-paragraph": {
+      "item_id": "candidate_directive-fix-crash-on-delete-at-the-end-of-a-list-item-followed-by-a-paragraph",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-5POO-fix-crash-on-delete-at-the-end-of-a-list-item-followed-by-a-paragraph.md",
+      "title": "fix crash on delete at the end of a list item followed by a paragraph",
+      "repository": "streetwriters/notesnook",
+      "source_version": "3950391c",
+      "content_hash": "5fdbdbe845cea9055b2924a749ca7a5fe71c756d989bb2a445fa0df80ef75754",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-16T17:43:28.585Z"
+    },
+    "rule-14456": {
+      "learning_id": "rule-14456",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14456,
+      "title": "Add missing PII redaction to gdpr redaction job",
+      "source_url": "https://github.com/goharbor/harbor",
+      "source_version": "4d508560",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-16T17:43:29.869Z"
+    },
+    "candidate_directive-add-missing-pii-redaction-to-gdpr-redaction-job": {
+      "item_id": "candidate_directive-add-missing-pii-redaction-to-gdpr-redaction-job",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-5R7U-add-missing-pii-redaction-to-gdpr-redaction-job.md",
+      "title": "Add missing PII redaction to gdpr redaction job",
+      "repository": "goharbor/harbor",
+      "source_version": "4d508560",
+      "content_hash": "4f8b931d3b1417af229f9064e1723ae62bf0213ef65b6c90c95fc8862585a3ae",
+      "domain_letter": "A",
+      "persisted_at": "2026-12-16T17:43:30.572Z"
+    },
+    "domain_intelligence-human-need-intelligence-goharbor-harbor-core-invariants": {
+      "item_id": "domain_intelligence-human-need-intelligence-goharbor-harbor-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-A-goharbor-harbor-human-need-intelligence-goharbor-harbor-core-invariants.md",
+      "title": "Human & Need Intelligence: goharbor/harbor Core Invariants",
+      "repository": "goharbor/harbor",
+      "source_version": "4d508560",
+      "content_hash": "53257486e29e01c000ebc730e8169539097ede9307870538dd383e1ab9e2488c",
+      "domain_letter": "A",
+      "persisted_at": "2026-12-16T17:43:30.893Z"
+    },
+    "rule-14457": {
+      "learning_id": "rule-14457",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14457,
+      "title": "wgengine/magicsock: add clientmetrics for disco & wg DERP drops",
+      "source_url": "https://github.com/tailscale/tailscale",
+      "source_version": "913b5165",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-16T17:43:32.092Z"
+    },
+    "candidate_directive-wgengine-magicsock-add-clientmetrics-for-disco-wg-derp-drops": {
+      "item_id": "candidate_directive-wgengine-magicsock-add-clientmetrics-for-disco-wg-derp-drops",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-5SWK-wgengine-magicsock-add-clientmetrics-for-disco-wg-derp-drops.md",
+      "title": "wgengine/magicsock: add clientmetrics for disco & wg DERP drops",
+      "repository": "tailscale/tailscale",
+      "source_version": "913b5165",
+      "content_hash": "28301cbdc586c0d4e1bd6ae74b84bafbc4372ad62193bf4e9f184c5b39143053",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-16T17:43:32.757Z"
+    },
+    "rule-14458": {
+      "learning_id": "rule-14458",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14458,
+      "title": "preserve runnable hops and yield during buffered serialization",
+      "source_url": "https://github.com/dragonflydb/dragonfly",
+      "source_version": "17e7cfaa",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-16T17:43:34.890Z"
+    },
+    "candidate_directive-preserve-runnable-hops-and-yield-during-buffered-serialization": {
+      "item_id": "candidate_directive-preserve-runnable-hops-and-yield-during-buffered-serialization",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-5V42-preserve-runnable-hops-and-yield-during-buffered-serialization.md",
+      "title": "preserve runnable hops and yield during buffered serialization",
+      "repository": "dragonflydb/dragonfly",
+      "source_version": "17e7cfaa",
+      "content_hash": "779ed548ec9d2f775f9803da095708a305a918ccf08826cb06c6a6a34c91f7ef",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-16T17:43:35.620Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-future-agi-omega-learnings-core-invariants": {
+      "item_id": "domain_intelligence-quality-verification-intelligence-future-agi-omega-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-future-agi-omega-learnings-quality-verification-intelligence-future-agi-omega-le.md",
+      "title": "Quality & Verification Intelligence: future-agi-omega-learnings Core Invariants",
+      "repository": "future-agi-omega-learnings",
+      "source_version": "HEAD",
+      "content_hash": "49c960380f8424fcc6ebd100afb35642718460f406b2bb9ac7b246fa95e530b2",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-16T17:44:10.381Z"
+    },
+    "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-future-agi-omega-learnings": {
+      "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-future-agi-omega-learnings",
+      "artifact_type": "architecture_decision",
+      "target_folder": "12_DECISIONS",
+      "relative_path": "12_DECISIONS/ADR-future-agi-omega-learnings-adr-subsystem-boundary-modular-decoupling-in-future-a.md",
+      "title": "ADR: Subsystem Boundary & Modular Decoupling in future-agi-omega-learnings",
+      "repository": "future-agi-omega-learnings",
+      "source_version": "HEAD",
+      "content_hash": "b060b8ccf1f822f3a0240e489bbde9a25cd8976cecb56e9d34a072bcde2aedf7",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-16T17:44:10.661Z"
+    },
+    "agent_contract-agent-contract-future-agi-omega-learnings-autonomous-specialist-persona": {
+      "item_id": "agent_contract-agent-contract-future-agi-omega-learnings-autonomous-specialist-persona",
+      "artifact_type": "agent_contract",
+      "target_folder": "02_AGENT_INTELLIGENCE",
+      "relative_path": "02_AGENT_INTELLIGENCE/future-agi-omega-learnings-agent-contract-future-agi-omega-learnings-autonomous-.md",
+      "title": "Agent Contract: future-agi-omega-learnings Autonomous Specialist Persona",
+      "repository": "future-agi-omega-learnings",
+      "source_version": "HEAD",
+      "content_hash": "bf15837e1a9c8eb40b9ba3f7517f3619b9d2c4114ca4e0dfe3580892a4d64616",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-16T17:44:10.952Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-future-agi-omega-learnings": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-future-agi-omega-learnings",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/future-agi-omega-learnings-verification-protocol-empirical-defect-shield-for-fut.md",
+      "title": "Verification Protocol: Empirical Defect Shield for future-agi-omega-learnings",
+      "repository": "future-agi-omega-learnings",
+      "source_version": "HEAD",
+      "content_hash": "39ab506b6b352a0318984c0d2fd3b44dee257907ebab5bc8eaa36a2e453ab3e5",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-16T17:44:11.209Z"
+    },
+    "candidate_directive-editor-fix-crash-on-delete-at-the-end-of-a-list-item-followed-by-a-paragraph": {
+      "item_id": "candidate_directive-editor-fix-crash-on-delete-at-the-end-of-a-list-item-followed-by-a-paragraph",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-6OC0-editor-fix-crash-on-delete-at-the-end-of-a-list-item-followed-by-a-paragraph.md",
+      "title": "editor: fix crash on delete at the end of a list item followed by a paragraph",
+      "repository": "streetwriters-notesnook-learnings",
+      "source_version": "HEAD",
+      "content_hash": "c8069e6bb0d35a32fd13f178ca01f62071cccdcbde6e236c223545d61910ceb3",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-16T17:44:13.488Z"
     }
   },
   "ai-builder-brain": {

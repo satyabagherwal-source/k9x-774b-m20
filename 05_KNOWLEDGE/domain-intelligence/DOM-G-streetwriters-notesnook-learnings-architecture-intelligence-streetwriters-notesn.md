@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-13T11:53:24.425Z",
+  "timestamp": "2026-12-16T17:44:13.350Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-streetwriters-notesnook-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [streetwriters-notesnook-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-13T11:53:24.425Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-16T17:44:13.350Z`  
 > **Learning ID**: `LEARN-EVO-streetwriters-notesnook-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence), A (Human & Need Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 58%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), L (Deployment & Operations Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence), B (Product Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 56%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from streetwriters-notesnook-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/streetwriters-notesnook-learnings.md`  
 > **Source**: github ([https://github.com/streetwriters/notesnook](https://github.com/streetwriters/notesnook))  
-> **Source Version**: `3acd8f70`  
+> **Source Version**: `3950391c`  
 > **License**: GPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-13T11:53:11.790Z  
+> **Timestamp**: 2026-12-16T17:43:26.774Z  
 > **Learning ID**: `learn-github-streetwriters-notesnook`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/streetwriters-notesnook-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/streetwriters/notesnook](https://github.com/streetwriters/notesnook))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-13T11:53:11.785Z  
+> **Harvest Timestamp**: 2026-12-16T17:43:26.770Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A fully open source & end-to-end encrypted note taking alternative to Evernote.
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 15051 stars
+- **Stars / Engagement**: 15075 stars
 
 ---
 
@@ -781,11 +781,11 @@ export { JSONStorage };
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #10829** (2026-12-15): **web: reload synced sidebar, vault lock and toolbar settings after sync**
+  *Symptoms*: ## Description The hidden sidebar items (colors and routes) were synced but the app only read them once, in `init()`, which runs before the first sync. On a fresh install the sidebar showed every color until the app was restarted, so users had to hide them again on every reinstall.  `refresh()`, which runs on every completed sync, now also reloads: - the hidden sidebar colors and routes - the vault lock timeout (the vault itself already used the synced value; only the Vault settings screen was stale) - the editor toolbar preset (an editor that was already open kept the old toolbar until it was reopened)  ### QA steps Use a Pro account (hiding sidebar items is a Pro feature) on two clients, A and B, e.g. two browser profiles of the web app, or desktop + web. Run each case on `master` first to confirm it fails, then on this branch.  **1. Fresh install (the reported bug)** 1. On A, right-click a color in the sidebar and uncheck two colors, then right-click again and uncheck one route (e.g. Favorites). Wait for sync to finish. 2. On B, use a fresh profile/incognito window (or a fresh desktop install), log in and wait for the first sync to finish. Do not reload. 3. Expected: the hidden colors and route are not shown in B's sidebar.    On master: they are all visible until B is reloaded.  **2. Hidden sidebar items, live sync** 1. With A and B both logged in and open, hide or unhide a color on A. 2. Expected: B's sidebar updates after it syncs, without a reload.  **3. Vault lock tim
+
 - **Issue #10815** (2026-12-12): **web: bump version to 3.4.15**
   *Symptoms*:  ## Description <!-- Add a detailed summary of what this feature/bugfix does -->  ## Type of Change - [ ] Bug fix - [ ] Feature  ## Visuals - [ ] Attached relevant screenshots / screen recording / GIF - [ ] N/A (not a feature or no UI changes)  ## Testing - [ ] Ran all E2E tests - [ ] Ran all integration tests - [ ] Added/updated tests for this change (if needed) - [ ] N/A (tests not needed — explanation provided below)  ### If tests were not added, explain why <!-- explanation -->  ## Platform <!-- Describe which platforms this PR is related to -->  - [ ] Web - [ ] Mobile - [ ] Desktop  ## Sign-off - [ ] QA passed - [ ] UI/UX passed 
-
-- **Issue #10814** (2026-12-11): **web: update wa-sqlite to fix crash when SQL uses 'now'**
-  *Symptoms*: ## Description On web, any SQL using SQLite's `'now'` crashed with `RuntimeError: null function`, so the Reminders list failed to load once at least one reminder existed. The root cause was fixed in wa-sqlite (streetwriters/wa-sqlite#1); this updates web to that commit.  ### QA Scope - Open Reminders with at least one reminder → list loads, no "null function" error - One-time reminder in the future → shown as active; one-time reminder in the past → shown as inactive - Daily repeating reminder → shows the correct next date and sorts by due date - Reload the app → Reminders still loads  ## Type of Change - [x] Bug fix - [ ] Feature  ## Visuals - [ ] Attached relevant screenshots / screen recording / GIF - [x] N/A (not a feature or no UI changes)  ## Testing - [ ] Ran all E2E tests - [ ] Ran all integration tests - [ ] Added/updated tests for this change (if needed) - [x] N/A (tests not needed — explanation provided below)  ### If tests were not added, explain why  ## Platform - [x] Web - [ ] Mobile - [ ] Desktop  ## Sign-off - [ ] QA passed - [ ] UI/UX passed 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -802,82 +802,215 @@ export { JSONStorage };
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `3acd8f70` (2026-12-12)
-**Commit Message**: web: bump version to 3.4.15 (#10815)
+### Incident Patch 1: `a73a2ca6` (2026-12-15)
+**Commit Message**: editor: fix crash on delete at the end of a list item followed by a paragraph (#10785)
 
-Signed-off-by: 01zulfi <[REDACTED_EMAIL]>
+* editor: fix crash on delete at the end of a list item followed by a paragraph
 
-**File**: `apps/desktop/package-lock.json` (modified, +2/-2)
+Signed-off-by: Kashaf Ansari <[REDACTED_EMAIL]>
+
+* editor: add test for backspace crash after a blockquote (#10630)
+
+Signed-off-by: Kashaf Ansari <[REDACTED_EMAIL]>
+
+---------
+
+Signed-off-by: Kashaf Ansari <[REDACTED_EMAIL]>
+
+**File**: `packages/editor/package-lock.json` (modified, +6/-4)
 ```diff
-@@ -1,12 +1,12 @@
- {
-   "name": "@notesnook/desktop",
--  "version": "3.4.14",
-+  "version": "3.4.15",
-   "lockfileVersion": 3,
-   "requires": true,
-   "packages": {
-     "": {
-       "name": "@notesnook/desktop",
--      "version": "3.4.14",
-+      "version": "3.4.15",
-       "hasInstallScript": true,
-       "license": "GPL-3.0-or-later",
+@@ -53,6 +53,7 @@
+         "papaparse": "^5.5.3",
+         "prism-themes": "^1.9.0",
+         "prosemirror-codemark": "^0.4.2",
++        "prosemirror-commands": "1.7.2",
+         "prosemirror-model": "1.25.11",
+         "prosemirror-state": "1.4.4",
+         "prosemirror-transform": "1.12.0",
+@@ -4813,13 +4814,14 @@
+       }
+     },
+     "node_modules/prosemirror-commands": {
+-      "version": "1.5.2",
+-      "resolved": "https://registry.npmjs.org/prosemirror-commands/-/prosemirror-commands-1.5.2.tgz",
+-      "integrity": "sha512-hgLcPaakxH8tu6YvVAaILV2tXYsW3rAdDR8WNkeKGcgeMVQg3/TMhPdVoh7iAmfgVjZGtcOSjKiQaoeKjzd2mQ==",
++      "version": "1.7.2",
++      "resolved": "https://registry.npmjs.org/prosemirror-commands/-/prosemirror-commands-1.7.2.tgz",
++      "integrity": "sha512-q6Q6szxqdu9Xd6EcdKsqXghu5nQdZTpB4Q9yd04WRc7/jt763e/rT60Owh0L1GYY+T46o5rD+9lEN36dZS43tw==",
++      "license": "MIT",
        "dependencies": {
+         "prosemirror-model": "^1.0.0",
+         "prosemirror-state": "^1.0.0",
+-        "prosemirror-transform": "^1.0.0"
++        "prosemirror-transform": "^1.10.2"
+       }
+     },
+     "node_modules/prosemirror-dropcursor": {
 ```
 
-**File**: `apps/desktop/package.json` (modified, +1/-1)
+**File**: `packages/editor/package.json` (modified, +1/-0)
 ```diff
-@@ -2,7 +2,7 @@
-   "name": "@notesnook/desktop",
-   "productName": "Notesnook",
-   "description": "Your private note taking space",
--  "version": "3.4.14",
-+  "version": "3.4.15",
-   "appAppleId": "1544027013",
-   "private": true,
-   "main": "./dist/cjs/index.js",
+@@ -73,6 +73,7 @@
+     "papaparse": "^5.5.3",
+     "prism-themes": "^1.9.0",
+     "prosemirror-codemark": "^0.4.2",
++    "prosemirror-commands": "1.7.2",
+     "prosemirror-model": "1.25.11",
+     "prosemirror-state": "1.4.4",
+     "prosemirror-transform": "1.12.0",
 ```
 
-**File**: `apps/web/package-lock.json` (modified, +2/-2)
+**File**: `packages/editor/src/extensions/blockquote/__tests__/blockquote.test.ts` (added, +49/-0)
 ```diff
-@@ -1,12 +1,12 @@
- {
-   "name": "@notesnook/web",
--  "version": "3.4.14",
-+  "version": "3.4.15",
-   "lockfileVersion": 3,
-   "requires": true,
-   "packages": {
-     "": {
-       "name": "@notesnook/web",
--      "version": "3.4.14",
-+      "version": "3.4.15",
-       "hasInstallScript": true,
-       "license": "GPL-3.0-or-later",
-       "dependencies": {
+@@ -0,0 +1,49 @@
++/*
++This file is part of the Notesnook project (https://notesnook.com/)
++
++Copyright (C) 2023 Streetwriters (Private) Limited
++
++This program is free software: you can redistribute it and/or modify
++it under the terms of the GNU General Public License as published by
++the Free Software Foundation, either version 3 of the License, or
++(at your option) any later version.
++
++This program is distributed in the hope that it will be useful,
++but WITHOUT ANY WARRANTY; without even the implied warranty of
++MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
++GNU General Public License for more details.
++
++You should have received a copy of the GNU General Public License
++along with this program.  If not, see <http://www.gnu.org/licenses/>.
++*/
++
++import { expect, test } from "vitest";
++import { createEditor, h } from "../../../../test-utils/index.js";
++import { Paragraph } from "../../paragraph/paragraph.js";
++import { Blockquote } from "../blockquote.js";
++
++test("hitting backspace at the start of a paragraph after a blockquote and before a horizontal rule", () => {
++  const el = h("div", [
++    h("blockquote", [h("p", ["foo"])]),
++    h("p", ["bar"]),
++    h("hr"),
++    h("p", ["qux1"])
++  ]);
++  const { editor } = createEditor({
++    initialContent: el.innerHTML,
++    extensions: {
++      paragraph: Paragraph,
++      blockquote: Blockquote
++    }
++  });
++  // start of "bar"
++  editor.commands.setTextSelection(8);
++
++  editor.view.someProp("handleKeyDown", (f) =>
++    f(editor.view, new KeyboardEvent("keydown", { key: "Backspace" }))
++  );
++
++  expect(editor.state.doc.toString()).toBe(
++    'doc(blockquote(paragraph("foo"), paragraph("bar")), horizontalRule, paragraph("qux1"))'
++  );
++});
 ```
 
-**File**: `apps/web/package.json` (modified, +1/-1)
+**File**: `packages/editor/src/extensions/list-item/tests/list-item.test.ts` (modified, +35/-0)
 ```diff
-@@ -1,7 +1,7 @@
- {
-   "name": "@notesnook/web",
-   "description": "Your private note taking space",
--  "version": "3.4.14",
-+  "version": "3.4.15",
-   "private": true,
-   "main": "./src/app.js",
-   "homepage": "https://notesnook.com/",
+@@ -120,3 +120,38 @@ test("inline image as first child in list item", async () => {
+ 
+   expect(editor.getHTML()).toMatchSnapshot();
+ });
++
++test("hitting delete at the end of the last list item followed by a paragraph and an empty paragraph", () => {
++  const el = h("div", [
++    h("ol", [h("li", [h("p", ["Outside"])])]),
++    h("p", ["Match"]),
++    h("p")
++  ]);
++  const { editor } = createEditor({
++    initialContent: el.innerHTML,
++    extensions: {
++      paragraph: Paragraph,
++      orderedList: OrderedList,
++      bulletList: BulletList,
++      listItem: ListItem,
++      listKeymap: ListKeymap.configure({
++        listTypes: [
++          {
++            itemName: ListItem.name,
++            wrapperNames: [BulletList.name, OrderedList.name]
++          }
++        ]
++      })
++    }
++  });
++  // end of "Outside"
++  editor.commands.setTextSelection(10);
++
++  editor.view.someProp("handleKeyDown", (f) =>
++    f(editor.view, new KeyboardEvent("keydown", { key: "Delete" }))
++  );
++
++  expect(editor.state.doc.toString()).toBe(
++    'doc(orderedList(listItem(paragraph("Outside")), listItem(paragraph("Match"))), paragraph)'
++  );
++});
+```
+
+---
+
+### Incident Patch 2: `3950391c` (2026-12-15)
+**Commit Message**: core: fix crash when searching trash with untitled notes (#10799)
+
+Signed-off-by: Kashaf Ansari <[REDACTED_EMAIL]>
+
+**File**: `packages/core/__tests__/lookup.test.js` (modified, +16/-0)
+```diff
+@@ -168,6 +168,22 @@ test("search should return restored notes", () =>
+     expect(filtered).toHaveLength(1);
+   }));
+ 
++test("search trash should not throw for a trashed note without a title", () =>
++  databaseTest().then(async (db) => {
++    const untitledId = await db.notes.add({ title: "will lose its title" });
++    const titledId = await db.notes.add({ title: "world is a heavy tune" });
++    await db.notes.moveToTrash(untitledId);
++    await db.notes.moveToTrash(titledId);
++    await db
++      .sql()
++      .updateTable("notes")
++      .set({ title: null })
++      .where("id", "=", untitledId)
++      .execute();
++
++    expect(await db.lookup.trash("heavy tune").ids()).toStrictEqual([titledId]);
++  }));
++
+ test("search reminders", () =>
+   databaseTest().then(async (db) => {
+     await db.reminders.add({
+```
+
+**File**: `packages/core/src/api/lookup.ts` (modified, +1/-1)
+```diff
+@@ -687,7 +687,7 @@ export default class Lookup {
+     for (const item of items) {
+       if (limit !== undefined && results.size === limit) break;
+ 
+-      const result = match(query, item.title);
++      const result = match(query, item.title ?? "");
+       if (result.match) {
+         results.set(item.id, { rank: result.score, item });
+       }
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #10829** (2026-12-15): web: reload synced sidebar, vault lock and toolbar settings after sync (@thecodrr)
 - **PR #10815** (2026-12-12): web: bump version to 3.4.15 (@01zulfi)
 - **PR #10814** (2026-12-11): web: update wa-sqlite to fix crash when SQL uses 'now' (@kashaf-ansari-dev)
 - **PR #10813** (2026-12-11): core: fix repeating reminders skipping their first occurrence (NN-1357) (@01zulfi)
 - **PR #10811** (2026-12-11): editor: block javascript: links and isolate tweet embeds (@thecodrr)
 - **PR #10810** (2026-12-11): web: remove redirect query param from auth & plans (@thecodrr)
-- **PR #10796** (2026-12-11): editor: fix crash on delete at end of list before a horizontal rule (@thecodrr)
 
 ---
 
@@ -897,33 +1030,39 @@ Signed-off-by: 01zulfi <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. web: bump version to 3.4.15
+## X. editor: fix crash on delete at the end of a list item followed by a paragraph
 
 **RULE**:
-When implementing operations in `apps/desktop/package-lock.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in streetwriters/notesnook. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `packages/editor/package-lock.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in streetwriters/notesnook. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `3acd8f70`: web: bump version to 3.4.15. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `a73a2ca6`: editor: fix crash on delete at the end of a list item followed by a paragraph. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `apps/desktop/package-lock.json`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/editor/package-lock.json`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-  "version": "3.4.15",
-      "version": "3.4.15",
+        "prosemirror-commands": "1.7.2",
+      "version": "1.7.2",
+      "resolved": "https://registry.npmjs.org/prosemirror-commands/-/prosemirror-commands-1.7.2.tgz",
+      "integrity": "sha512-q6Q6szxqdu9Xd6EcdKsqXghu5nQdZTpB4Q9yd04WRc7/jt763e/rT60Owh0L1GYY+T46o5rD+9lEN36dZS43tw==",
+      "license": "MIT",
+        "prosemirror-transform": "^1.10.2"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-  "version": "3.4.14",
-      "version": "3.4.14",
+      "version": "1.5.2",
+      "resolved": "https://registry.npmjs.org/prosemirror-commands/-/prosemirror-commands-1.5.2.tgz",
+      "integrity": "sha512-hgLcPaakxH8tu6YvVAaILV2tXYsW3rAdDR8WNkeKGcgeMVQg3/TMhPdVoh7iAmfgVjZGtcOSjKiQaoeKjzd2mQ==",
+        "prosemirror-transform": "^1.0.0"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `3acd8f70` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `a73a2ca6` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

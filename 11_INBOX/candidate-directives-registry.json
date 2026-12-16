@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-16T17:31:05.054Z",
+  "last_updated": "2026-12-16T17:44:13.488Z",
   "directives": [
     {
       "id": "CD-001",
@@ -157087,6 +157087,72 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-16",
       "domain_letter": "H"
+    },
+    {
+      "id": "CD-6LP3",
+      "directive_title": "core,cli,memory,agent-server,docs): Linux Landlock confinement, managed settings",
+      "source_repo": "future-agi-omega-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-6LP3-core-cli-memory-agent-server-docs-linux-landlock-confinement-managed-settings.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-16",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-5POO",
+      "directive_title": "fix crash on delete at the end of a list item followed by a paragraph",
+      "source_repo": "streetwriters/notesnook",
+      "source_commit": "3950391c",
+      "staged_file": "11_INBOX/candidate-directives/CD-5POO-fix-crash-on-delete-at-the-end-of-a-list-item-followed-by-a-paragraph.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-16",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-5R7U",
+      "directive_title": "Add missing PII redaction to gdpr redaction job",
+      "source_repo": "goharbor/harbor",
+      "source_commit": "4d508560",
+      "staged_file": "11_INBOX/candidate-directives/CD-5R7U-add-missing-pii-redaction-to-gdpr-redaction-job.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-16",
+      "domain_letter": "A"
+    },
+    {
+      "id": "CD-5SWK",
+      "directive_title": "wgengine/magicsock: add clientmetrics for disco & wg DERP drops",
+      "source_repo": "tailscale/tailscale",
+      "source_commit": "913b5165",
+      "staged_file": "11_INBOX/candidate-directives/CD-5SWK-wgengine-magicsock-add-clientmetrics-for-disco-wg-derp-drops.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-16",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-5V42",
+      "directive_title": "preserve runnable hops and yield during buffered serialization",
+      "source_repo": "dragonflydb/dragonfly",
+      "source_commit": "17e7cfaa",
+      "staged_file": "11_INBOX/candidate-directives/CD-5V42-preserve-runnable-hops-and-yield-during-buffered-serialization.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-16",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-6OC0",
+      "directive_title": "editor: fix crash on delete at the end of a list item followed by a paragraph",
+      "source_repo": "streetwriters-notesnook-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-6OC0-editor-fix-crash-on-delete-at-the-end-of-a-list-item-followed-by-a-paragraph.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-16",
+      "domain_letter": "G"
     }
   ]
 }

@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-16T17:31:05.443Z",
-  "total_records": 4223,
+  "last_updated": "2026-12-16T17:44:13.788Z",
+  "total_records": 4227,
   "domains": {
     "A": {
-      "total": 45,
+      "total": 46,
       "record_ids": [
         "DOM-A-DD59FA01",
         "domain_intelligence-human-need-intelligence-foreactlabs-openexecutive-core-invariants",
@@ -51,7 +51,8 @@
         "domain_intelligence-human-need-intelligence-alexellis-k3sup-learnings-core-invariants",
         "domain_intelligence-human-need-intelligence-authzed-spicedb-core-invariants",
         "domain_intelligence-human-need-intelligence-authzed-spicedb-learnings-core-invariants",
-        "domain_intelligence-human-need-intelligence-neuron-core-neuron-ai-core-invariants"
+        "domain_intelligence-human-need-intelligence-neuron-core-neuron-ai-core-invariants",
+        "domain_intelligence-human-need-intelligence-goharbor-harbor-core-invariants"
       ]
     },
     "B": {
@@ -2378,7 +2379,7 @@
       ]
     },
     "H": {
-      "total": 1135,
+      "total": 1136,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -3514,7 +3515,8 @@
         "DOM-H-A5D7CEA9",
         "DOM-H-5459FB86",
         "domain_intelligence-technical-construction-intelligence-zeromicro-go-zero-core-invariants",
-        "domain_intelligence-technical-construction-intelligence-trufflesecurity-trufflehog-core-invariants"
+        "domain_intelligence-technical-construction-intelligence-trufflesecurity-trufflehog-core-invariants",
+        "DOM-H-AB23455B"
       ]
     },
     "I": {
@@ -3864,7 +3866,7 @@
       ]
     },
     "K": {
-      "total": 343,
+      "total": 345,
       "record_ids": [
         "DOM-K-353B93D6",
         "DOM-K-76C43650",
@@ -4208,7 +4210,9 @@
         "DOM-K-A4D4A26B",
         "DOM-K-DD611727",
         "domain_intelligence-quality-verification-intelligence-nanbeige-nanbeige4-3-33b-core-invariants",
-        "domain_intelligence-quality-verification-intelligence-hf-nanbeige-nanbeige4-3-33b-learnings-core-inv"
+        "domain_intelligence-quality-verification-intelligence-hf-nanbeige-nanbeige4-3-33b-learnings-core-inv",
+        "domain_intelligence-quality-verification-intelligence-future-agi-omega-core-invariants",
+        "domain_intelligence-quality-verification-intelligence-future-agi-omega-learnings-core-invariants"
       ]
     },
     "L": {
@@ -10056,8 +10060,8 @@
       "title": "Technical Construction Intelligence: dragonflydb/dragonfly Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-dragonflydb-dragonfly-technical-construction-intelligence-dragonflydb-dragonfly-.md",
       "repository": "dragonflydb/dragonfly",
-      "content_hash": "070d8132326e601a060ec75af0b5d8fbaa081bea93245f501c0c7b5130273881",
-      "created_at": "2026-12-15T09:56:29.819Z"
+      "content_hash": "fa1ecd74c784bd5a5ffa9ad654fc26adb6c28bda1795b66161421fe639211809",
+      "created_at": "2026-12-16T17:43:35.973Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-supersoniclabs-julia-1-learnings-core-invaria": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-supersoniclabs-julia-1-learnings-core-invaria",
@@ -13125,8 +13129,8 @@
       "title": "Architecture Intelligence: streetwriters/notesnook Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-streetwriters-notesnook-architecture-intelligence-streetwriters-notesnook-core-i.md",
       "repository": "streetwriters/notesnook",
-      "content_hash": "1083fa4dc78a65c74af5eaa3460e4838cf8084a20c4596c61f23c15c1558ae05",
-      "created_at": "2026-12-13T11:53:14.108Z"
+      "content_hash": "89c5b6f068d0be961a41c542842e63f04823cdabad8c5bd032107841869094a3",
+      "created_at": "2026-12-16T17:43:28.905Z"
     },
     "DOM-D-B0D103E9": {
       "record_id": "DOM-D-B0D103E9",
@@ -13185,8 +13189,8 @@
       "title": "Architecture Intelligence: streetwriters-notesnook-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-streetwriters-notesnook-learnings-architecture-intelligence-streetwriters-notesn.md",
       "repository": "streetwriters-notesnook-learnings",
-      "content_hash": "72162c4a90113919c2b43076dca4ea51bbc397b36bbca7e73d8ef8e29c3aa287",
-      "created_at": "2026-12-13T11:53:24.926Z"
+      "content_hash": "e16a30eec3fff19a330dd28fe8ab51979702147971f32b6cea1a057da6a4702e",
+      "created_at": "2026-12-16T17:44:13.788Z"
     },
     "domain_intelligence-architecture-intelligence-ntex-rs-ntex-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-ntex-rs-ntex-core-invariants",
@@ -24012,8 +24016,8 @@
       "title": "Research & Knowledge Intelligence: Diffuspace/Clover-35B-A3B-Preview Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-diffuspace-clover-35b-a3b-preview-research-knowledge-intelligence-diffuspace-.md",
       "repository": "Diffuspace/Clover-35B-A3B-Preview",
-      "content_hash": "c0584a369ae5b129e899458053e0d5e08232f206b445a2bb5e5e707b92fd3d59",
-      "created_at": "2026-12-08T13:56:23.466Z"
+      "content_hash": "b294fbc90a0bd8028665a3b1592a8e7289f5635c4cd375b079d31659eea35431",
+      "created_at": "2026-12-16T17:43:20.391Z"
     },
     "DOM-D-CBBB279C": {
       "record_id": "DOM-D-CBBB279C",
@@ -24063,8 +24067,8 @@
       "title": "Research & Knowledge Intelligence: hf-diffuspace-clover-35b-a3b-preview-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-diffuspace-clover-35b-a3b-preview-learnings-research-knowledge-intelligence-h.md",
       "repository": "hf-diffuspace-clover-35b-a3b-preview-learnings",
-      "content_hash": "4f19d6842a683c62004a981951f37d18d1238c9b83ecc06689528233f0005820",
-      "created_at": "2026-12-08T13:56:42.212Z"
+      "content_hash": "9838ce7ad644ef51dc2bd3dad92b09e19bb8f2546e4e69d97c56501fe34eb99e",
+      "created_at": "2026-12-16T17:44:11.919Z"
     },
     "domain_intelligence-research-knowledge-intelligence-pyannote-speaker-diarization-3-1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-pyannote-speaker-diarization-3-1-core-invariants",
@@ -33865,8 +33869,8 @@
       "title": "Technical Construction Intelligence: tailscale/tailscale Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tailscale-tailscale-technical-construction-intelligence-tailscale-tailscale-core.md",
       "repository": "tailscale/tailscale",
-      "content_hash": "9f73a2052ff987f9315e6e9bcf124727b868a6c6222798530660c79e919dd641",
-      "created_at": "2026-12-13T05:04:39.213Z"
+      "content_hash": "34f7092f343a3d71f334b365c6c94e7b162b05c102cfde8a2b9914aa204b35cc",
+      "created_at": "2026-12-16T17:43:33.035Z"
     },
     "DOM-D-714854BB": {
       "record_id": "DOM-D-714854BB",
@@ -75339,6 +75343,81 @@
       "repository": "trufflesecurity/trufflehog",
       "content_hash": "97049b1c92a0762868c496cbdbc25c43cc4bf5bd7ec98dce6e7b83e92398e3af",
       "created_at": "2026-12-16T17:30:55.274Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-future-agi-omega-core-invariants": {
+      "record_id": "domain_intelligence-quality-verification-intelligence-future-agi-omega-core-invariants",
+      "domain_letter": "K",
+      "title": "Quality & Verification Intelligence: future-agi/omega Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-future-agi-omega-quality-verification-intelligence-future-agi-omega-core-invaria.md",
+      "repository": "future-agi/omega",
+      "content_hash": "2f0902104d96165660229bc238298d7eb23190e8f2b0b848f8487b41bff608cf",
+      "created_at": "2026-12-16T17:43:21.575Z"
+    },
+    "domain_intelligence-human-need-intelligence-goharbor-harbor-core-invariants": {
+      "record_id": "domain_intelligence-human-need-intelligence-goharbor-harbor-core-invariants",
+      "domain_letter": "A",
+      "title": "Human & Need Intelligence: goharbor/harbor Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-A-goharbor-harbor-human-need-intelligence-goharbor-harbor-core-invariants.md",
+      "repository": "goharbor/harbor",
+      "content_hash": "53257486e29e01c000ebc730e8169539097ede9307870538dd383e1ab9e2488c",
+      "created_at": "2026-12-16T17:43:30.893Z"
+    },
+    "DOM-H-AB23455B": {
+      "record_id": "DOM-H-AB23455B",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "H",
+          "id": "technical_construction",
+          "name": "Technical Construction Intelligence"
+        },
+        {
+          "letter": "M",
+          "id": "feedback_evolution",
+          "name": "Feedback & Evolution Intelligence"
+        }
+      ],
+      "title": "core,cli,memory,agent-server,docs): Linux Landlock confinement, managed settings",
+      "content": "When implementing operations in `.changeset/confinement-managed-policy-telemetry-memory-ci.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in future-agi/omega. All inputs crossing module boundaries must be explicitly verified before state persistence.",
+      "content_hash": "f1bc581cab261c015bd15c7c97c68e015fa64ba830121950603672088bbbb499",
+      "summary": "Prevents defects observed in production commit `20940378`: core,cli,memory,agent-server,docs): Linux Landlock confinement, managed settings  -> When implementing operations in `.changeset/confinement-managed-policy-telemetry-memory-ci.md`, engineers MUST enforce rigorous boundary val",
+      "provenance": {
+        "source_uri": "project://future-agi-omega/future-agi-omega-learnings.md",
+        "source_version": "f8d3e2e1",
+        "observed_at": "2026-12-16T17:43:19.275Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (future-agi-omega)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of future-agi-omega"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "H",
+          "M"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.7,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-16T17:44:06.338Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-future-agi-omega-learnings-core-invariants": {
+      "record_id": "domain_intelligence-quality-verification-intelligence-future-agi-omega-learnings-core-invariants",
+      "domain_letter": "K",
+      "title": "Quality & Verification Intelligence: future-agi-omega-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-future-agi-omega-learnings-quality-verification-intelligence-future-agi-omega-le.md",
+      "repository": "future-agi-omega-learnings",
+      "content_hash": "49c960380f8424fcc6ebd100afb35642718460f406b2bb9ac7b246fa95e530b2",
+      "created_at": "2026-12-16T17:44:10.381Z"
     }
   }
 }

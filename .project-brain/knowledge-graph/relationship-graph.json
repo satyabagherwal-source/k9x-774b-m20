@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-16T16:39:02.491Z",
+  "updated_at": "2026-12-16T17:44:06.387Z",
   "statistics": {
-    "total_nodes": 1028,
-    "total_edges": 365,
+    "total_nodes": 1029,
+    "total_edges": 366,
     "domain_distribution": {
       "D": 511,
       "M": 1,
-      "H": 268,
+      "H": 269,
       "J": 31,
       "K": 89,
       "L": 27,
@@ -22,7 +22,7 @@
       "A": 1
     },
     "relation_distribution": {
-      "CONSTRAINED_BY_ARCHITECTURE": 353,
+      "CONSTRAINED_BY_ARCHITECTURE": 354,
       "VERIFIED_BY_TEST": 8,
       "STYLED_BY_DESIGN": 4
     }
@@ -22909,6 +22909,29 @@
       ],
       "created_at": "2026-12-16T16:39:02.491Z",
       "updated_at": "2026-12-16T16:39:02.491Z"
+    },
+    "DOM-H-AB23455B": {
+      "id": "DOM-H-AB23455B",
+      "domain": "H",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "core,cli,memory,agent-server,docs): Linux Landlock confinement, managed settings",
+      "summary": "Prevents defects observed in production commit `20940378`: core,cli,memory,agent-server,docs): Linux Landlock confinement, managed settings  -> When implementing operations in `.changeset/confinement-managed-policy-telemetry-memory-ci.md`, engineers MUST enforce rigorous boundary val",
+      "confidence": 0.7,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://future-agi-omega/future-agi-omega-learnings.md",
+        "source_version": "f8d3e2e1",
+        "observed_at": "2026-12-16T17:43:19.275Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (future-agi-omega)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "H",
+        "Technical Construction Intelligence",
+        "M"
+      ],
+      "created_at": "2026-12-16T17:44:06.387Z",
+      "updated_at": "2026-12-16T17:44:06.387Z"
     }
   },
   "edges": [
@@ -26561,6 +26584,16 @@
       "evidenceProvenance": null,
       "rationale": "Cross-domain classification links DOM-K-DD611727 [K] with Domain D",
       "created_at": "2026-12-16T11:13:49.873Z"
+    },
+    {
+      "id": "EDGE-1DB819E73361",
+      "sourceId": "DOM-H-AB23455B",
+      "targetId": "NODE-M-domain-bridge-m",
+      "relationType": "CONSTRAINED_BY_ARCHITECTURE",
+      "weight": 0.9,
+      "evidenceProvenance": null,
+      "rationale": "Cross-domain classification links DOM-H-AB23455B [H] with Domain M",
+      "created_at": "2026-12-16T17:44:06.387Z"
     }
   ]
 }

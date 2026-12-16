@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/goharbor-harbor-learnings.md`  
 > **Source**: github ([https://github.com/goharbor/harbor](https://github.com/goharbor/harbor))  
-> **Source Version**: `854dbca6`  
+> **Source Version**: `4d508560`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-15T13:50:26.778Z  
+> **Timestamp**: 2026-12-16T17:43:28.651Z  
 > **Learning ID**: `learn-github-goharbor-harbor`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/goharbor-harbor-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/goharbor/harbor](https://github.com/goharbor/harbor))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-15T13:50:26.635Z  
+> **Harvest Timestamp**: 2026-12-16T17:43:28.646Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Harbor is a CNCF graduated open-source container registry to manage container images and other OCI artifacts securely with policies, role-based access control, vulnerability scans and signing.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 30198 stars
+- **Stars / Engagement**: 30208 stars
 
 ---
 
@@ -676,140 +676,222 @@ def prepare_job_service(config_dict):
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `854dbca6` (2026-12-15)
-**Commit Message**: Remove broken documentation link from scanner alert (#24574)
+### Incident Patch 1: `4d508560` (2026-12-16)
+**Commit Message**: fix: Add missing PII redaction to gdpr redaction job (#23660)
 
-Fixes goharbor/harbor#24573
+Add missing PII redaction to gdpr redaction job
 
-Signed-off-by: stonezdj <[REDACTED_EMAIL]>
+Signed-off-by: Yannick Müller <[REDACTED_EMAIL]>
+Co-authored-by: Prasanth Baskar <[REDACTED_EMAIL]>
 
-**File**: `src/portal/src/app/shared/components/app-level-alerts/app-level-alerts.component.html` (modified, +2/-9)
+**File**: `src/jobservice/job/impl/gdpr/audit_logs_data_masking.go` (modified, +8/-3)
 ```diff
-@@ -70,15 +70,8 @@
-         (clrAlertClosedChange)="closeInfo()">
-         <clr-alert-item>
-             <span class="alert-text">
--                {{ 'SCANNER.HELP_INFO_1' | translate }}
--                <a
--                    class="alert-action"
--                    rel="noopener noreferrer"
--                    target="_blank"
--                    href="{{ scannerDocUrl }}"
--                    >{{ 'SCANNER.HELP_INFO_2' | translate }}</a
--                ></span
--            >
-+                {{ 'SCANNER.DEFAULT_SCANNER_INSTALLED' | translate }}
-+            </span>
-             <div class="alert-actions last">
-                 <a
-                     class="alert-action"
+@@ -73,12 +73,17 @@ func (a AuditLogsDataMasking) Run(ctx job.Context, params job.Parameters) error
+ 	if err != nil {
+ 		return err
+ 	}
+-	logger.Infof("Masking log entries for a user: %s", username)
+-	err = a.manager.UpdateUsername(ctx.SystemContext(), username, a.userManager.GenerateCheckSum(username))
++	maskedUsername := a.userManager.GenerateCheckSum(username)
++	logger.Infof("Masking log entries deleted user replacing the username with: %s", maskedUsername)
++	err = a.manager.UpdateUsername(ctx.SystemContext(), username, maskedUsername)
+ 	if err != nil {
+ 		return err
+ 	}
+-	return a.extManager.UpdateUsername(ctx.SystemContext(), username, a.userManager.GenerateCheckSum(username))
++	err = a.extManager.UpdateUsername(ctx.SystemContext(), username, maskedUsername)
++	if err != nil {
++		return err
++	}
++	return a.extManager.UpdateUsernameForUserResource(ctx.SystemContext(), username, maskedUsername)
+ }
+ 
+ func (a AuditLogsDataMasking) parseParams(params job.Parameters) (string, error) {
 ```
 
-**File**: `src/portal/src/i18n/lang/de-de-lang.json` (modified, +1/-2)
+**File**: `src/jobservice/job/impl/gdpr/audit_logs_data_masking_test.go` (modified, +1/-0)
 ```diff
-@@ -1476,8 +1476,7 @@
-         "SCANNED_BY": "Gescannt von:",
-         "IMAGE_SCANNERS": "Image Scanner",
-         "ALL_SCANNERS": "Alle Scanner",
--        "HELP_INFO_1": "Der Standardscanner wurde installiert. Um andere Scanner zu installieren, siehe ",
--        "HELP_INFO_2": "Dokumentation.",
-+        "DEFAULT_SCANNER_INSTALLED": "Der Standardscanner wurde installiert.",
-         "NO_DEFAULT_SCANNER": "Kein Standardscanner"
-     },
-     "DISTRIBUTION": {
+@@ -65,6 +65,7 @@ func TestAuditLogsCleanupJobValidateParams(t *testing.T) {
+ 	userManager.On("GenerateCheckSum", validUsername).Return("hash")
+ 	manager.On("UpdateUsername", context.TODO(), validUsername, "hash").Return(nil)
+ 	extManger.On("UpdateUsername", context.TODO(), validUsername, "hash").Return(nil)
++	extManger.On("UpdateUsernameForUserResource", context.TODO(), validUsername, "hash").Return(nil)
+ 
+ 	err = rep.Run(ctx, validParams)
+ 	assert.Nil(t, err)
 ```
 
-**File**: `src/portal/src/i18n/lang/en-us-lang.json` (modified, +1/-2)
+**File**: `src/pkg/auditext/dao/dao.go` (modified, +17/-0)
 ```diff
-@@ -1475,8 +1475,7 @@
-         "SCANNED_BY": "Scanned by:",
-         "IMAGE_SCANNERS": "Image Scanners",
-         "ALL_SCANNERS": "All scanners",
--        "HELP_INFO_1": "The default scanner has been installed. To install other scanners refer to the ",
--        "HELP_INFO_2": "documentation.",
-+        "DEFAULT_SCANNER_INSTALLED": "The default scanner has been installed.",
-         "NO_DEFAULT_SCANNER": "No default scanner"
-     },
-     "DISTRIBUTION": {
+@@ -21,6 +21,7 @@ import (
+ 
+ 	beegorm "github.com/beego/beego/v2/client/orm"
+ 
++	"github.com/goharbor/harbor/src/common/rbac"
+ 	"github.com/goharbor/harbor/src/lib/errors"
+ 	"github.com/goharbor/harbor/src/lib/log"
+ 	"github.com/goharbor/harbor/src/lib/orm"
+@@ -44,6 +45,8 @@ type DAO interface {
+ 	Purge(ctx context.Context, retentionHour int, includeOperations []string, dryRun bool) (int64, error)
+ 	// UpdateUsername replaces username in matched records
+ 	UpdateUsername(ctx context.Context, username string, usernameReplace string) error
++	// UpdateUsernameForUserResource replaces the username in the resource and op_desc columns of user related records
++	UpdateUsernameForUserResource(ctx context.Context, username string, usernameReplace string) error
+ }
+ 
+ // New returns an instance of the default DAO
+@@ -62,6 +65,20 @@ func (d *dao) UpdateUsername(ctx context.Context, username string, usernameRepla
+ 	return err
+ }
+ 
++func (d *dao) UpdateUsernameForUserResource(ctx context.Context, username string, usernameReplace string) error {
++	o, err := orm.FromContext(ctx)
++	if err != nil {
++		return err
++	}
++	// replace the name only where op_desc names the user, so a project named like the user keeps its name
++	_, err = o.Raw(`UPDATE audit_log_ext SET resource = ?,
++		op_desc = left(replace(replace(op_desc, 'user with name: ' || ?, 'user with name: ' || ?), 'user member ' || ?, 'user member ' || ?), 1024)
++		WHERE resource = ? AND (resource_type = ? OR (resource_type = ? AND op_desc LIKE '% user member %'))`,
++		usernameReplace, username, usernameReplace, username, usernameReplace, username,
++		rbac.ResourceUser.String(), rbac.ResourceMember.String()).Exec()
++	return err
++}
++
+ // Count ...
+ func (d *dao) Count(ctx context.Context, query *q.Query) (int64, error) {
+ 	qs, err := orm.QuerySetterForCount(ctx, &model.AuditLogExt{}, query)
 ```
 
-**File**: `src/portal/src/i18n/lang/es-es-lang.json` (modified, +1/-2)
+**File**: `src/pkg/auditext/dao/dao_test.go` (modified, +29/-0)
 ```diff
-@@ -1480,8 +1480,7 @@
-         "SCANNED_BY": "Escaneado por:",
-         "IMAGE_SCANNERS": "Imágenes Escaners",
-         "ALL_SCANNERS": "Todos los escaners",
--        "HELP_INFO_1": "El default escaner ha sido instalado. Para instalar otros escaners refierase a la ",
--        "HELP_INFO_2": "documentación.",
-+        "DEFAULT_SCANNER_INSTALLED": "El default escaner ha sido instalado.",
-         "NO_DEFAULT_SCANNER": "No default escaner"
-     },
-     "DISTRIBUTION": {
+@@ -158,6 +158,35 @@ func (d *daoTestSuite) TestCreate() {
+ 	d.Require().Nil(err)
+ }
+ 
++func (d *daoTestSuite) TestUpdateUsernameForUserResource() {
++	create := func(resourceType, desc string) int64 {
++		id, err := d.dao.Create(d.ctx, &model.AuditLogExt{
++			Operation: "create", ResourceType: resourceType, Resource: "carol",
++			Username: "admin", OperationDescription: desc, IsSuccessful: true, OpTime: time.Now(),
++		})
++		d.Require().Nil(err)
++		return id
++	}
++	user := create("user", "update user with name: carol, change user password")
++	member := create("member", "create user member carol in project carol")
++	group := create("member", "create group member carol in project carol")
++	d.Require().Nil(d.dao.UpdateUsernameForUserResource(d.ctx, "carol", "5ac0176b"))
++
++	for _, c := range []struct {
++		id             int64
++		resource, desc string
++	}{
++		{user, "5ac0176b", "update user with name: 5ac0176b, change user password"},
++		{member, "5ac0176b", "create user member 5ac0176b in project carol"},
++		{group, "carol", "create group member carol in project carol"},
++	} {
++		audit, err := d.dao.Get(d.ctx, c.id)
++		d.Require().Nil(err)
++		d.Equal(c.resource, audit.Resource)
++		d.Equal(c.desc, audit.OperationDescription)
++	}
++}
++
+ func (d *daoTestSuite) TestPurge() {
+ 	// try to purge the audit log ext with the time range of 30 days, false
+ 	result, err := d.dao.Purge(d.ctx, 24*30, []string{"create_user"}, true)
 ```
 
-**File**: `src/portal/src/i18n/lang/fr-fr-lang.json` (modified, +1/-2)
+**File**: `src/pkg/auditext/manager.go` (modified, +6/-0)
 ```diff
-@@ -1478,8 +1478,7 @@
-         "SCANNED_BY": "Scanné par :",
-         "IMAGE_SCANNERS": "Scanneurs d'images",
-         "ALL_SCANNERS": "Tous les scanneurs",
--        "HELP_INFO_1": "Le scanneur par défaut a été installé. Pour installer d'autres scanneurs,",
--        "HELP_INFO_2": "référez-vous à la documentation.",
-+        "DEFAULT_SCANNER_INSTALLED": "Le scanneur par défaut a été installé.",
-         "NO_DEFAULT_SCANNER": "Pas de scanneur par défaut"
-     },
-     "DISTRIBUTION": {
+@@ -43,6 +43,8 @@ type Manager interface {
+ 	Purge(ctx context.Context, retentionHour int, includeOperations []string, dryRun bool) (int64, error)
+ 	// UpdateUsername Replace all log records username with its hash
+ 	UpdateUsername(ctx context.Context, username string, replaceWith string) error
++	// UpdateUsernameForUserResource Replace the username with its hash in the resource and op_desc of user related records
++	UpdateUsernameForUserResource(ctx context.Context, username string, replaceWith string) error
+ }
+ 
+ // New returns a default implementation of Manager
+@@ -60,6 +62,10 @@ func (m *manager) UpdateUsername(ctx context.Context, username string, replaceWi
+ 	return m.dao.UpdateUsername(ctx, username, replaceWith)
+ }
+ 
++func (m *manager) UpdateUsernameForUserResource(ctx context.Context, username string, replaceWith string) error {
++	return m.dao.UpdateUsernameForUserResource(ctx, username, replaceWith)
++}
++
+ // Count ...
+ func (m *manager) Count(ctx context.Context, query *q.Query) (int64, error) {
+ 	return m.dao.Count(ctx, query)
 ```
 
-**File**: `src/portal/src/i18n/lang/ko-kr-lang.json` (modified, +1/-2)
+**File**: `src/testing/pkg/auditext/dao/dao.go` (modified, +18/-0)
 ```diff
-@@ -1476,8 +1476,7 @@
-         "SCANNED_BY": "스캔한 사람:",
-         "IMAGE_SCANNERS": "이미지 스캐너",
-         "ALL_SCANNERS": "모든 스캐너",
--        "HELP_INFO_1": "기본 스캐너가 설치되었습니다. 다른 스캐너를 설치하려면 다음을 참조하십시오",
--        "HELP_INFO_2": "문서.",
-+        "DEFAULT_SCANNER_INSTALLED": "기본 스캐너가 설치되었습니다.",
-         "NO_DEFAULT_SCANNER": "기본 스캐너 없음"
-     },
-     "DISTRIBUTION": {
+@@ -197,6 +197,24 @@ func (_m *DAO) UpdateUsername(ctx context.Context, username string, usernameRepl
+ 	return r0
+ }
+ 
++// UpdateUsernameForUserResource provides a mock function with given fields: ctx, username, usernameReplace
++func (_m *DAO) UpdateUsernameForUserResource(ctx context.Context, username string, usernameReplace string) error {
++	ret := _m.Called(ctx, username, usernameReplace)
++
++	if len(ret) == 0 {
++		panic("no return value specified for UpdateUsernameForUserResource")
++	}
++
++	var r0 error
++	if rf, ok := ret.Get(0).(func(context.Context, string, string) error); ok {
++		r0 = rf(ctx, username, usernameReplace)
++	} else {
++		r0 = ret.Error(0)
++	}
++
++	return r0
++}
++
+ // NewDAO creates a new instance of DAO. It also registers a testing interface on the mock and a cleanup function to assert the mocks expectations.
+ // The first argument is typically a *testing.T value.
+ func NewDAO(t interface {
 ```
 
-**File**: `src/portal/src/i18n/lang/pt-br-lang.json` (modified, +1/-2)
+**File**: `src/testing/pkg/auditext/manager.go` (modified, +18/-0)
 ```diff
-@@ -1485,8 +1485,7 @@
-         "SCANNED_BY": "Analisado por:",
-         "IMAGE_SCANNERS": "Examinadores de Imagens",
-         "ALL_SCANNERS": "Todos os examinadores",
--        "HELP_INFO_1": "O examinador padrão foi instalado. Para incluir outros, confira a ",
--        "HELP_INFO_2": "documentação.",
-+        "DEFAULT_SCANNER_INSTALLED": "O examinador padrão foi instalado.",
-         "NO_DEFAULT_SCANNER": "Nenhum examinador padrão definido"
-     },
-     "DISTRIBUTION": {
-```
-
-**File**: `src/portal/src/i18n/lang/ru-ru-lang.json` (modified, +1/-2)
-```diff
-@@ -2717,8 +2717,7 @@
-     "SCANNED_BY": "Сканирован:",
-     "IMAGE_SCANNERS": "Сканеры образов",
-     "ALL_SCANNERS": "Все сканеры",
--    "HELP_INFO_1": "Установлен сканер по умолчанию. Для установки других сканеров обратитесь к ",
--    "HELP_INFO_2": "документации.",
-+    "DEFAULT_SCANNER_INSTALLED": "Установлен сканер по умолчанию.",
-     "NO_DEFAULT_SCANNER": "Нет сканера по умолчанию"
-   },
-   "DISTRIBUTION": {
+@@ -196,6 +196,24 @@ func (_m *Manager) UpdateUsername(ctx context.Context, username string, replaceW
+ 	return r0
+ }
+ 
++// UpdateUsernameForUserResource provides a mock function with given fields: ctx, username, replaceWith
++func (_m *Manager) UpdateUsernameForUserResource(ctx context.Context, username string, replaceWith string) error {
++	ret := _m.Called(ctx, username, replaceWith)
++
++	if len(ret) == 0 {
++		panic("no return value specified for UpdateUsernameForUserResource")
++	}
++
++	var r0 error
++	if rf, ok := ret.Get(0).(func(context.Context, string, string) error); ok {
++		r0 = rf(ctx, username, replaceWith)
++	} else {
++		r0 = ret.Error(0)
++	}
++
++	return r0
++}
++
+ // NewManager creates a new instance of Manager. It also registers a testing interface on the mock and a cleanup function to assert the mocks expectations.
+ // The first argument is typically a *testing.T value.
+ func NewManager(t interface {
 ```
 
 #### Recent Merged Pull Requests:
 - **PR #24574** (2026-12-15): Remove broken documentation link from scanner alert (@stonezdj)
+- **PR #24558** (closed): chore(deps-dev): bump systeminformation from 5.33.1 to 5.33.33 in /src/portal (@dependabot[bot])
+- **PR #24557** (closed): chore(deps): bump hono from 4.13.13 to 4.13.24 in /src/portal (@dependabot[bot])
 - **PR #24551** (2026-12-09): Bump Harbor to v2.15.6 and refresh the base image (@stonezdj)
 - **PR #24536** (closed): chore(deps-dev): bump systeminformation from 5.33.1 to 5.33.32 in /src/portal (@dependabot[bot])
 - **PR #24528** (closed): fix: do not treat cosign v3 attestations as signatures (@pingxin403)
-- **PR #24522** (2026-12-07): [cherry-pick] Preserve private dockerd options on restart (@fiona-xie)
-- **PR #24521** (2026-12-07): Fix log level restoration in Robot Framework helpers (@stonezdj)
 
 ---
 
@@ -829,37 +911,37 @@ Signed-off-by: stonezdj <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Remove broken documentation link from scanner alert
+## X. Add missing PII redaction to gdpr redaction job
 
 **RULE**:
-When implementing operations in `src/portal/src/app/shared/components/app-level-alerts/app-level-alerts.component.html`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in goharbor/harbor. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/jobservice/job/impl/gdpr/audit_logs_data_masking.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in goharbor/harbor. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `854dbca6`: Remove broken documentation link from scanner alert. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `4d508560`: Add missing PII redaction to gdpr redaction job. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/portal/src/app/shared/components/app-level-alerts/app-level-alerts.component.html`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/jobservice/job/impl/gdpr/audit_logs_data_masking.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-                {{ 'SCANNER.DEFAULT_SCANNER_INSTALLED' | translate }}
-            </span>
+	maskedUsername := a.userManager.GenerateCheckSum(username)
+	logger.Infof("Masking log entries deleted user replacing the username with: %s", maskedUsername)
+	err = a.manager.UpdateUsername(ctx.SystemContext(), username, maskedUsername)
+	err = a.extManager.UpdateUsername(ctx.SystemContext(), username, maskedUsername)
+	if err != nil {
+		return err
+	}
+	return a.extManager.UpdateUsernameForUserResource(ctx.SystemContext(), username, maskedUsername)
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-                {{ 'SCANNER.HELP_INFO_1' | translate }}
-                <a
-                    class="alert-action"
-                    rel="noopener noreferrer"
-                    target="_blank"
-                    href="{{ scannerDocUrl }}"
-                    >{{ 'SCANNER.HELP_INFO_2' | translate }}</a
-                ></span
-            >
+	logger.Infof("Masking log entries for a user: %s", username)
+	err = a.manager.UpdateUsername(ctx.SystemContext(), username, a.userManager.GenerateCheckSum(username))
+	return a.extManager.UpdateUsername(ctx.SystemContext(), username, a.userManager.GenerateCheckSum(username))
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `854dbca6` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `4d508560` are properly handled with clean fallback behavior.

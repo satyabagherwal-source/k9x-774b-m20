@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/tailscale-tailscale-learnings.md`  
 > **Source**: github ([https://github.com/tailscale/tailscale](https://github.com/tailscale/tailscale))  
-> **Source Version**: `60bedf42`  
+> **Source Version**: `913b5165`  
 > **License**: BSD-3-Clause  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-16T02:06:02.473Z  
+> **Timestamp**: 2026-12-16T17:43:30.949Z  
 > **Learning ID**: `learn-github-tailscale-tailscale`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tailscale-tailscale-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tailscale/tailscale](https://github.com/tailscale/tailscale))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-16T02:06:02.468Z  
+> **Harvest Timestamp**: 2026-12-16T17:43:30.943Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: The easiest, most secure way to use WireGuard and 2FA.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 40860 stars
+- **Stars / Engagement**: 40926 stars
 
 ---
 
@@ -800,11 +800,11 @@ export const sessionStateStorage: IPNStateStorage = {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #23192** (2026-12-15): **cmd/tailscale/cli: typo in tailnet lock revoke-keys help text**
-  *Symptoms*: ### What is the issue?  Steps in `tailscale lock` `LongHelp` text uses the subcommand incorrectly.  https://github.com/tailscale/tailscale/blob/1a8bbadc8c07d0156b7f69e250ec8bf3591b24cb/cmd/tailscale/cli/tailnet-lock.go#L817  This subcommand is not valid.  ``` tailscale revoke-keys 1234 tailscale: unknown subcommand: revoke-keys ```  Expected output:  ``` 1. To start, run `tailscale lock revoke-keys <tlpub-keys>` with the tailnet lock keys to revoke. ```  ### Steps to reproduce  Check the long help text for `tailscale lock revoke-keys`:  ``` tailscale lock revoke-keys --help ```  ### Are there any recent changes that introduced the issue?  _No response_  ### OS  _No response_  ### OS version  _No response_  ### Tailscale version  _No response_  ### Other software  _No response_  ### Bug report  _No response_
+- **Issue #23231** (2026-12-16): **tvOS: can't register an Apple TV with a custom coordination server (Headscale) by any method**
+  *Symptoms*: ### What is the issue?  Fresh install of Tailscale on an Apple TV, trying to join a Headscale server (v0.29.8, `https://<coordination server>`). Every login path fails, and the server never sees a single request from the Apple TV, so it looks like the app gives up before it talks to the control server. iPhone, iPad and Mac clients on the same Headscale server sign in fine, including the same person's iPhone.  What we tried, in order:  1. Opened the app, Install VPN configuration -> Allow, then set `https://connect.playerof.games` under Settings > Apps > Tailscale > Alternate coordination server URL. The QR code still points at login.tailscale.com (the Google sign-in page), same as #16083. 2. Reset Keychain on, restarted the Apple TV, reopened. Still login.tailscale.com. 3. Deleted the app, reinstalled, set the URL *before* first launch. Install VPN configuration now does nothing, same as #20844. 4. Cleared the URL, installed the VPN configuration, set the URL again, Reset Keychain, restart. Requesting the QR code just shows a spinner forever (looks like #23196). 5. Auth key (Headscale pre-auth key, single use), with the URL still set in Settings. Entering the URL in the auth key screen's server field too gives "custom coordination servers are not allowed on this device". Leaving that field empty: a spinner for about a second, then nothing. The key was never used and Headscale logged nothing.  The address was double checked. #16083 says this was fixed in 1.102.1, but this is a
 
-- **Issue #23170** (2026-12-13): **Unstable image tag isn't being updated on dockerhub**
-  *Symptoms*: ### What is the issue?  For some reason the unstable image tag on docker hub stopped getting new versions. https://hub.docker.com/r/tailscale/tailscale/tags it hasn't been updated in 21 days so it hasn't received any of the 1.106 and forward updates. `latest` and `stable` tags are also a month behind but it looks like from https://github.com/tailscale/tailscale/issues/23167 that that was intentional, but that issue does not call out the unstable tag.  ### Steps to reproduce  Look at the tags here https://hub.docker.com/r/tailscale/tailscale/tags  ### Are there any recent changes that introduced the issue?  _No response_  ### OS  _No response_  ### OS version  _No response_  ### Tailscale version  _No response_  ### Other software  _No response_  ### Bug report  _No response_
+- **Issue #23213** (2026-12-16): **version 1.106.6 crashing on android**
+  *Symptoms*: ### What is the issue?  My devices just updated to 1.106.6 and it started crashing immediately. I uninstalled and reinstalled the app with the same effect. I back-dated to 1.106.5 and the app runs just fine. This is on both a Samsung tablet running Android 16 and a Google phone running Android 17.   ### Steps to reproduce  Upgrade the Android version. The app immediately crashes.   ### Are there any recent changes that introduced the issue?  Upgraded from 1.106.5 to 1.106.6.   ### OS  Android  ### OS version  16 & 17  ### Tailscale version  1.106.6  ### Other software  _No response_  ### Bug report  _No response_
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -821,254 +821,319 @@ export const sessionStateStorage: IPNStateStorage = {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `60bedf42` (2026-12-15)
-**Commit Message**: tsnet,tstest/integration/testcontrol: test Funnel on single-stack nodes (#23184)
+### Incident Patch 1: `913b5165` (2026-12-11)
+**Commit Message**: wgengine/magicsock: add clientmetrics for disco & wg DERP drops
 
-Add a test that sends Funnel connections through the PeerAPI ingress
-handler to a tsnet node. The node has only an IPv4 or only an IPv6
-Tailscale address, and the connections come from both an IPv4 and an
-IPv6 client.
+Updates tailscale/corp#53293
 
-Add testcontrol.Server.SetSingleStack so a test can give a node only
-one of the two addresses.
+Signed-off-by: Jordan Whited <[REDACTED_EMAIL]>
 
-The fix for #23075 came with a unit test that calls
-getTCPHandlerForFunnelFlow directly. It did not send a connection
-through the ingress handler.
-
-Updates #23075
-
-Signed-off-by: Brendan Creane <[REDACTED_EMAIL]>
-
-**File**: `tsnet/tsnet_test.go` (modified, +123/-4)
+**File**: `wgengine/magicsock/magicsock.go` (modified, +30/-10)
 ```diff
-@@ -1066,6 +1066,114 @@ func TestFunnel(t *testing.T) {
+@@ -1818,14 +1818,24 @@ func (c *Conn) sendAddr(addr netip.AddrPort, pubKey key.NodePublic, b []byte, is
+ 			return true, nil
+ 		default:
+ 			select {
+-			case <-ch:
++			case headDroppedPkt := <-ch:
+ 				metricSendDERPDropped.Add(1)
++				if headDroppedPkt.isDisco {
++					metricSendDERPDroppedDisco.Add(1)
++				} else if looksLikeHandshakeMsg(headDroppedPkt.b) {
++					metricSendDERPDroppedWGHandshake.Add(1)
++				}
+ 			default:
+ 			}
+ 		}
+ 	}
+ 	// gave up after 3 write attempts
+ 	metricSendDERPErrorQueue.Add(1)
++	if isDisco {
++		metricSendDERPErrorQueueDisco.Add(1)
++	} else if looksLikeHandshakeMsg(pkt) {
++		metricSendDERPErrorQueueWGHandshake.Add(1)
++	}
+ 	// Too many writes queued. Drop packet.
+ 	return false, errDropDerpPacket
+ }
+@@ -1936,6 +1946,12 @@ func (c *Conn) mkReceiveFunc(cfg udpReceiveConfig) conn.ReceiveFunc {
  	}
  }
  
-+// TestFunnelSingleStackNode tests that a node with a Tailscale address of
-+// only one IP version accepts Funnel connections from both IPv4 and IPv6
-+// clients.
-+func TestFunnelSingleStackNode(t *testing.T) {
-+	if !buildfeatures.HasServe {
-+		t.Skip("requires Serve")
++// looksLikeHandshakeMsg returns true if b looks like a WireGuard initiation
++// or response message, otherwise it returns false.
++func looksLikeHandshakeMsg(b []byte) bool {
++	return looksLikeInitiationMsg(b) || looksLikeResponseMsg(b)
++}
++
+ // looksLikeInitiationMsg returns true if b looks like a WireGuard initiation
+ // message, otherwise it returns false.
+ func looksLikeInitiationMsg(b []byte) bool {
+@@ -2008,7 +2024,7 @@ func (c *Conn) receiveIP(b []byte, ipp netip.AddrPort, cache *epAddrEndpointCach
+ 		if isGeneveEncap {
+ 			offset = packet.GeneveFixedHeaderLength
+ 		}
+-		if looksLikeInitiationMsg(b[offset:]) || looksLikeResponseMsg(b[offset:]) {
++		if looksLikeHandshakeMsg(b[offset:]) {
+ 			return false, false
+ 		}
+ 	}
+@@ -4545,14 +4561,18 @@ var (
+ 	metricUpdateEndpoints = clientmetric.NewCounter("magicsock_update_endpoints")
+ 
+ 	// Sends (data or disco)
+-	metricSendDERPQueued      = clientmetric.NewCounter("magicsock_send_derp_queued")
+-	metricSendDERPErrorChan   = clientmetric.NewCounter("magicsock_send_derp_error_chan")
+-	metricSendDERPErrorClosed = clientmetric.NewCounter("magicsock_send_derp_error_closed")
+-	metricSendDERPErrorQueue  = clientmetric.NewCounter("magicsock_send_derp_error_queue")
+-	metricSendDERPDropped     = clientmetric.NewCounter("magicsock_send_derp_dropped")
+-	metricSendUDPError        = clientmetric.NewCounter("magicsock_send_udp_error")
+-	metricSendPeerRelayError  = clientmetric.NewCounter("magicsock_send_peer_relay_error")
+-	metricSendDERPError       = clientmetric.NewCounter("magicsock_send_derp_error")
++	metricSendDERPQueued                = clientmetric.NewCounter("magicsock_send_derp_queued")
++	metricSendDERPErrorChan             = clientmetric.NewCounter("magicsock_send_derp_error_chan")
++	metricSendDERPErrorClosed           = clientmetric.NewCounter("magicsock_send_derp_error_closed")
++	metricSendDERPErrorQueue            = clientmetric.NewCounter("magicsock_send_derp_error_queue")
++	metricSendDERPErrorQueueDisco       = clientmetric.NewCounter("magicsock_send_derp_error_queue_disco")
++	metricSendDERPErrorQueueWGHandshake = clientmetric.NewCounter("magicsock_send_derp_error_queue_wg_handshake")
++	metricSendDERPDropped               = clientmetric.NewCounter("magicsock_send_derp_dropped")
++	metricSendDERPDroppedDisco          = clientmetric.NewCounter("magicsock_send_derp_dropped_disco")
++	metricSendDERPDroppedWGHandshake    = clientmetric.NewCounter("magicsock_send_derp_dropped_wg_handshake")
++	metricSendUDPError                  = clientmetric.NewCounter("magicsock_send_udp_error")
++	metricSendPeerRelayError            = clientmetric.NewCounter("magicsock_send_peer_relay_error")
++	metricSendDERPError                 = clientmetric.NewCounter("magicsock_send_derp_error")
+ 
+ 	// Total UDP read errors.
+ 	metricRecvUDPError = clientmetric.NewCounter("magicsock_recv_udp_error")
+```
+
+---
+
+### Incident Patch 2: `b9dd394a` (2026-12-16)
+**Commit Message**: ipn/localapi: stream watch notification JSON (#23221)
+
+Encode watch notifications directly to the response writer instead of
+buffering each complete JSON message. Preserve v1 JSON options and
+newline framing, and stop the watch on encoding or write errors.
+
+For 5,000-peer initial status notifications on darwin/arm64, encoding
+allocations fall from 3.12 MB to 1.01 MB with ordinary buffer reuse,
+and from 22.12 MB to 1.02 MB with cold pools.
+
+Updates tailscale/corp#53470
+
+Change-Id: I9af0e39b5b8d7b77aa558ff7b46b7d0691ac5a12
+
+Signed-off-by: Taylor <[REDACTED_EMAIL]>
+
+**File**: `ipn/localapi/localapi.go` (modified, +13/-2)
+```diff
+@@ -10,6 +10,7 @@ import (
+ 	"context"
+ 	"crypto/subtle"
+ 	"encoding/json"
++	jsonv2 "encoding/json/v2"
+ 	"errors"
+ 	"fmt"
+ 	"io"
+@@ -915,9 +916,8 @@ func (h *Handler) serveWatchIPNBus(w http.ResponseWriter, r *http.Request) {
+ 
+ 	w.Header().Set("Content-Type", "application/json")
+ 	ctx := r.Context()
+-	enc := json.NewEncoder(w)
+ 	h.b.WatchNotificationsAs(ctx, h.Actor, mask, f.Flush, func(roNotify *ipn.Notify) (keepGoing bool) {
+-		err := enc.Encode(roNotify)
++		err := encodeWatchNotification(w, roNotify)
+ 		if err != nil {
+ 			if !neterror.IsClosedPipeError(err) {
+ 				h.logf("json.Encode: %v", err)
+@@ -929,6 +929,17 @@ func (h *Handler) serveWatchIPNBus(w http.ResponseWriter, r *http.Request) {
+ 	})
+ }
+ 
++// encodeWatchNotification streams a newline-delimited notification without
++// buffering the entire peer list as JSON. Preserve the existing v1 wire format.
++// On error the caller must close the watch: a partial record may have been sent.
++func encodeWatchNotification(w io.Writer, n *ipn.Notify) error {
++	if err := jsonv2.MarshalWrite(w, n, json.DefaultOptionsV1()); err != nil {
++		return err
 +	}
-+	for _, ipVersion := range []int{4, 6} {
-+		t.Run(fmt.Sprintf("node-ipv%d-only", ipVersion), func(t *testing.T) {
-+			ctx, cancel := context.WithTimeout(context.Background(), 60*time.Second)
-+			defer cancel()
++	_, err := io.WriteString(w, "\n")
++	return err
++}
 +
-+			controlURL, control := startControl(t)
-+			s1, _, s1key := startServer(t, ctx, controlURL, "s1")
-+			s2, s2ip, s2key := startServer(t, ctx, controlURL, "s2")
+ // serveResumeIPNBus resumes a suspended watch-ipn-bus session.
+ // See [ipn.NotifySuspendWhenBehind].
+ func (h *Handler) serveResumeIPNBus(w http.ResponseWriter, r *http.Request) {
+```
+
+**File**: `ipn/localapi/watch_encode_test.go` (added, +176/-0)
+```diff
+@@ -0,0 +1,176 @@
++// Copyright (c) Tailscale Inc & contributors
++// SPDX-License-Identifier: BSD-3-Clause
 +
-+			control.SetSingleStack(s1key, ipVersion)
-+			control.SetUnsignedPeerAPIOnly(s2key, true)
-+			lc1 := must.Get(s1.LocalClient())
-+			lc2 := must.Get(s2.LocalClient())
-+			isWantVersion := func(ip netip.Addr) bool {
-+				return ip.Is4() == (ipVersion == 4)
++package localapi
++
++import (
++	"bytes"
++	"encoding/json"
++	"errors"
++	"fmt"
++	"net/netip"
++	"runtime"
++	"testing"
++	"time"
++
++	"tailscale.com/ipn"
++	"tailscale.com/ipn/ipnstate"
++	"tailscale.com/tailcfg"
++	"tailscale.com/tstest/largetailnet"
++	"tailscale.com/types/key"
++)
++
++func memoryNotifyFixtures(count int) map[string]*ipn.Notify {
++	peers := make([]*tailcfg.Node, 0, count)
++	status := &ipnstate.Status{Peer: make(map[key.NodePublic]*ipnstate.PeerStatus)}
++	for i := range count {
++		n := largetailnet.MakePeer(tailcfg.NodeID(i+2), largetailnet.SelfUserID)
++		n.LastSeen = new(time.Unix(1700000000, 0).UTC())
++		peers = append(peers, n)
++		status.Peer[n.Key] = &ipnstate.PeerStatus{
++			ID: n.StableID, NodeID: n.ID, PublicKey: n.Key,
++			HostName: fmt.Sprintf("peer-%d<&>\u2028", i), DNSName: n.Name,
++			UserID: n.User, LastSeen: *n.LastSeen,
++			TailscaleIPs: []netip.Addr{n.Addresses[0].Addr()},
++		}
++	}
++	return map[string]*ipn.Notify{
++		"initial":      {InitialStatus: status},
++		"changed":      {PeersChanged: peers},
++		"empty":        {},
++		"empty-slices": {PeersChanged: []*tailcfg.Node{}, PeersRemoved: []tailcfg.NodeID{}},
++	}
++}
++
++func TestMemoryNotifyStreamingCompatibility(t *testing.T) {
++	for name, n := range memoryNotifyFixtures(3500) {
++		t.Run(name, func(t *testing.T) {
++			var baseline, candidate bytes.Buffer
++			// Two records check newline framing as well as exact wire bytes.
++			for range 2 {
++				if err := json.NewEncoder(&baseline).Encode(n); err != nil {
++					t.Fatal(err)
++				}
++				if err := encodeWatchNotification(&candidate, n); err != nil {
++					t.Fatal(err)
++				}
 +			}
-+			if err := tstest.WaitFor(30*time.Second, func() error {
-+				// s1 replaces its PeerAPI listeners, on new ports, when
-+				// its addresses change. Wait for that, so that the
-+				// PeerAPI URL that dialIngressConnFrom reads is final.
-+				st1, err := lc1.StatusWithoutPeers(ctx)
-+				if err != nil {
-+					return err
-+				}
-+				if ips := st1.Self.TailscaleIPs; len(ips) != 1 || !isWantVersion(ips[0]) {
-+					return fmt.Errorf("s1 has addresses %v; want IPv%d only", ips, ipVersion)
-+				}
-+				if urls := st1.Self.PeerAPIURL; len(urls) != 1 {
-+					return fmt.Errorf("s1 has PeerAPI URLs %v; want one", urls)
-+				} else if ap, err := netip.ParseAddrPort(strings.TrimPrefix(urls[0], "http://")); err != nil || !isWantVersion(ap.Addr()) {
-+					return fmt.Errorf("s1 has PeerAPI URL %q; want an IPv%d one", urls[0], ipVersion)
-+				}
-+				st2, err := lc2.Status(ctx)
-+				if err != nil {
-+					return err
-+				}
-+				ps := st2.Peer[s1key]
-+				if ps == nil {
-+					return errors.New("s2 does not yet see s1")
-+				}
-+				if ips := ps.TailscaleIPs; len(ips) != 1 || !isWantVersion(ips[0]) {
-+					return fmt.Errorf("s2 sees s1 with addresses %v; want IPv%d only", ips, ipVersion)
-+				}
-+				res, err := lc1.WhoIs(ctx, s2ip.String())
-+				if err != nil {
-+					return err
-+				}
-+				if !res.Node.UnsignedPeerAPIOnly {
-+					return errors.New("s1 does not yet see s2 as UnsignedPeerAPIOnly")
-+				}
-+				return nil
-+			}); err != nil {
-+				t.Fatal(err)
-+			}
-+
-+			ln := must.Get(s1.ListenFunnel("tcp", ":443"))
-+			defer ln.Close()
-+			srv := &http.Server{
-+				Handler: http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-+					fmt.Fprintf(w, "hello")
-+				}),
-+			}
-+			go srv.Serve(ln)
-+
-+			for _, client := range []struct {
-+				name string
-+				src  string
-+			}{
-+				{"client-ipv4", "192.0.2.1:1234"},
-+				{"client-ipv6", "[2001:db8::1]:1234"},
-+			} {
-+				t.Run(client.name, func(t *testing.T) {
-+					c := &http.Client{
-+						Transport: &http.Transport{
-+							DialContext: func(ctx context.Context, network, addr string) (net.Conn, error) {
-+								return dialIngressConnFrom(s2, s1, addr, client.src)
-+							},
-+							TLSClientConfig: &tls.Config{
-+								RootCAs: testCertRoot.Pool(),
-+							},
-+						},
-+					}
-+					req := must.Get(http.NewRequestWithContext(ctx, "GET", "https://s1.tail-scale.ts.net:443", nil))
-+					resp, err := c.Do(req)
-+					if err != nil {
-+						t.Fatal(err)
-+					}
-+					defer resp.Body.Close()
-+					body, err := io.ReadAll(resp.Body)
-+					if err != nil {
-+						t.Fatal(err)
-+					}
-+					if resp.StatusCode != 200 || string(body) != "hello" {
-+						t.Errorf("got status %v, body %q; want 200, %q", resp.StatusCode, body, "hello")
-+					}
-+				})
++			if !bytes.Equal(baseline.Bytes(), candidate.Bytes()) {
++				t.Fatalf("wire bytes differ: baseline=%d candidate=%d", baseline.Len(), candidate.Len())
 +			}
 +		})
 +	}
 +}
 +
- // TestFunnelClose ensures that the listener returned by ListenFunnel cleans up
- // after itself when closed. Specifically, changes made to the serve config
- // should be cleared.
-@@ -1867,12 +1975,23 @@ func TestListenerClose(t *testing.T) {
- }
- 
- func dialIngressConn(from, to *Server, target string) (net.Conn, error) {
-+	return dialIngressConnFrom(from, to, target, "127.0.0.1:1234")
++type memoryFailWriter struct {
++	err error
 +}
 +
-+// dialIngressConnFrom is like dialIngressConn, but reports src as the
-+// address of the original Funnel client.
-+func dialIngressConnFrom(from, to *Server, target, src string) (net.Conn, error) {
- 	toLC := must.Get(to.LocalClient())
- 	toStatus := must.Get(toLC.StatusWithoutPeers(context.Background()))
--	peer6 := toStatus.Self.PeerAPIURL[1] // IPv6
--	toPeerAPI, ok := strings.CutPrefix(peer6, "http://")
-+	urls := toStatus.Self.PeerAPIURL
-+	if len(urls) == 0 {
-+		return nil, errors.New("no PeerAPIURL")
-+	}
-+	// The IPv6 URL is last when the node has both address families.
-+	peerURL := urls[len(urls)-1]
-+	toPeerAPI, ok := strings.CutPrefix(peerURL, "http://")
- 	if !ok {
--		return nil, fmt.Errorf("unexpected PeerAPIURL %q", peer6)
-+		return nil, fmt.Errorf("unexpected PeerAPIURL %q", peerURL)
- 	}
- 
- 	dialCtx, dialCancel := context.WithTimeout(context.Background(), 30*tim
-```
-
-**File**: `tstest/integration/testcontrol/testcontrol.go` (modified, +37/-0)
-```diff
-@@ -172,6 +172,10 @@ type Server struct {
- 	// Tailscale Funnel ingress nodes do.
- 	nodeUnsignedPeerAPIOnly map[key.NodePublic]bool
- 
-+	// nodeSingleStack maps a node to the only IP version (4 or 6) of
-+	// Tailscale address that it has. Nodes not in the map have both.
-+	nodeSingleStack map[key.NodePublic]int
++func (w memoryFailWriter) Write([]byte) (int, error) { return 0, w.err }
 +
- 	// masquerades is the set of masquerades that should be applied to
- 	// MapResponses sent to clients. It is keyed by the requesting nodes
- 	// public key, and then the peer node's public key. The value is the
-@@ -764,6 +768,35 @@ func (s *Server) SetJailed(a, b key.NodePublic, jailed bool) {
- 	s.updateLocked("SetJailed", s.nodeIDsLocked(0))
- }
- 
-+// SetSingleStack gives the node with the given key only an IPv4
-+// Tailscale address (ipVersion 4) or only an IPv6 one (ipVersion 6).
-+// The node and its peers then see only that address for the node.
-+// An ipVersion of 0 restores both addresses.
-+func (s *Server) SetSingleStack(k key.NodePublic, ipVersion int) {
-+	if ipVersion != 0 && ipVersion != 4 && ipVersion != 6 {
-+		panic(fmt.Sprintf("invalid ipVersion %d", ipVersion))
++func TestMemoryNotifyStreamingWriteError(t *testing.T) {
++	want := errors.New("disconnected consumer")
++	if err := encodeWatchNotification(memoryFailWriter{want}, &ipn.Notify{}); !errors.Is(err, want) {
++		t.Fatalf("got %v, want %v", err, want)
 +	}
-+	s.mu.Lock()
-+	defer s.mu.Unlock()
-+	if ipVersion == 0 {
-+		delete(s.nodeSingleStack, k)
-+	} else {
-+		mak.Set(&s.nodeSingleStack, k, ipVersion)
-+	}
-+	s.updateLocked("SetSingleStack", s.nodeIDsLocked(0))
 +}
 +
-+// singleStackAddrs returns addrs without the addresses that are not of
-+// the given IP version (4 or 6). An ipVersion of 0 keeps all addresses.
-+func singleStackAddrs(addrs []netip.Prefix, ipVersion int) []netip.Prefix {
-+	if ipVersion == 0 {
-+		return addrs
++type memoryWriteFunc func([]byte) (int, error)
++
++func (f memoryWriteFunc) Write(p []byte) (int, error) { return f(p) }
++
++func TestMemoryNotifyStreamingPartialWrite(t *testing.T) {
++	n := memoryNotifyFixtures(3500)["changed"]
++	var baseline bytes.Buffer
++	if err := json.NewEncoder(&baseline).Encode(n); err != nil {
++		t.Fatal(err)
 +	}
-+	return slices.DeleteFunc(slices.Clone(addrs), func(p netip.Prefix) bool {
-+		return p.Addr().Is4() != (ipVersion == 4)
-+	})
++	for _, limit := range []int{8192, baseline.Len() - 1} {
++		t.Run(fmt.Sprint(limit), func(t *testing.T) {
++			var accepted bytes.Buffer
++			want := errors.New("consumer disconnected mid-record")
++			failed := false
++			writer := memoryWriteFunc(func(p []byte) (int, error) {
++				if failed {
++					t.Fatal("attempted write after failure")
++				}
++				remaining := limit - accepted.Len()
++				if len(p) > remaining {
++					accepted.Write(p[:remaining])
++					failed = true
++					return remaining, want
++				}
++				return accepted.Write(p)
++			})
++			if err := encodeWatchNotification(writer, n); !errors.Is(err, want) {
++				t.Fatalf("got %v, want %v", err, want)
++			}
++			if !bytes.Equal(accepted.Bytes(), baseline.Bytes()[:limit]) {
++				t.Fatal("partial record differs from expected prefix")
++			}
++			if bytes.ContainsRune(accepted.Bytes(), '\n') {
++				t.Fatal("failed record must not have a newline terminator")
++			}
++		})
++	}
 +}
 +
- // SetUnsignedPeerAPIOnly sets whether the node with the given key
- // appears in other nodes' netmaps with UnsignedPeerAPIOnly set, as
- // Tailscale Funnel ingress nodes do.
-@@ -1796,6 +1829,7 @@ func (s *Server) MapResponse(req *tailcfg.MapRequest) (res *tailcfg.MapResponse,
- 		peerAddress := s.masquerades[p.Key][node.Key]
- 		routes := s.nodeSubnetRoutes[p.Key]
- 		peerCapMap := maps.Clone(s.nodeCapMaps[p.Key])
-+		peerIPVersion := s.nodeSingleStack[p.Key]
- 		s.mu.Unlock()
- 		if peerCapMap != nil {
- 			p.CapMap = peerCapMap
-@@ -1809,6 +1843,8 @@ func (s *Server) MapResponse(req *tailcfg.MapRequest) (res *tailcfg.MapResponse,
- 				p.AllowedIPs[0] = netip.PrefixFrom(peerAddress, peerAddress.BitLen())
- 			}
- 		}
-+		p.Addresses = singleStackAddrs(p.Addresses, peerIPVersion)
-+		p.AllowedIPs = singleStackAddrs(p.AllowedIPs, peerIPVersion)
- 		if len(routes) > 0 {
- 			p.PrimaryRoutes = routes
- 			p.AllowedIPs = append(p.AllowedIPs, routes...)
-@@ -1861,6 +1897,7 @@ func (s *Server) MapResponse(req *tailcfg.MapRequest) (res *tailcfg.MapResponse,
- 
- 	s.mu.Lock()
- 	defer s.mu.Unlock()
-+	res.Node.Addresses = singleStackAddrs(res.Node.Addresses, s.nodeSingleStack[nk])
- 	res.Node.PrimaryRoutes = s.nodeSubnetRoutes[nk]
- 	res.Node.AllowedIPs = append(res.Node.Addresses, s.nodeSubnetRoutes[nk]...)
- 
++// This sink retains no output. maxWrite measures write granularity, NOT peak
++// memory; B/op measures total allocations, NOT retained heap or device footprint.
++type memoryEncodingSink struct {
++	bytes, writes, maxWrite int64
++}
++
++func (w *memoryEncodingSink) Write(p []byte) (int, error) {
++	w.bytes += int64(len(p))
++	w.writes++
++	w.maxWrite = max(w.maxWrite, int64(len(p)))
++	return len(p), nil
++}
++
++func BenchmarkMemoryNotifyEncoding(b *testing.B) {
++	benchmarkMemoryNotifyEncoding(b, false)
++}
++
++// Clear sync.Pool's current and victim caches outside the measured operation.
++// This isolates allocation cost without buffer reuse. It does not simulate
++// device footprint, concurrent map work, or GC during encoding.
++func BenchmarkMemoryNotifyEncodingCold(b *testing.B) {
++	benchmarkMemoryNotifyEncoding(b, true)
++}
++
++func benchmarkMemoryNotifyEncoding(b *testing.B, cold bool) {
++	for _, count := range []int{3500, 5000} {
++		fixtures := memoryNotifyFixtures(count)
++		for _, kind := range []string{"initial", "changed"} {
++			n := fixtures[kind]
++			for _, mode := range []string{"buffered", "streaming"} {
++				b.Run(fmt.Sprintf("%d/%s/%s", count, kind, mode), func(b *testing.B) {
++					var sink memoryEncodingSink
++					enc := json.NewEncoder(&sink)
++					encode := enc.Encode
++					if mode == "streaming" {
++						encode = func(v any) error { return encodeWatchNotification(&sink, v.(*ipn.Notify)) }
++					}
++			
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #23257** (closed): tsnet,ipn/ipnlocal,net/memnet: keep ListenService listeners off the host network (@bcreane)
 - **PR #23229** (closed): cmd/k8s-operator: advertise sole-owner HTTPS-only HA Ingress without a cert (@chrisjhchung)
+- **PR #23222** (2026-12-16): wgengine/magicsock: store single discovery-key owners inline (@hiimtmac)
+- **PR #23221** (2026-12-16): ipn/localapi: stream watch notification JSON (@hiimtmac)
 - **PR #23220** (closed): ipn: avoid temporary peer status allocations during merging (@hiimtmac)
-- **PR #23212** (2026-12-15): cmd/proxy-to-grafana: allow tagged nodes with explicit ACL grants (@bradfitz)
-- **PR #23211** (2026-12-15): wgengine,wgengine/magicsock: read DERPs inside getStatus's AsOf critical section (@raggi)
-- **PR #23200** (2026-12-15): cmd/tailscale/cli: fix lock revoke-keys help text (@intertermux-code)
-- **PR #23195** (2026-12-14): go.mod: latest version of github.com/creack/pty (@nickoneill)
+- **PR #23217** (2026-12-16): wgengine/magicsock: allocate endpoint state map lazily (@hiimtmac)
 
 ---
 
@@ -1088,59 +1153,60 @@ Signed-off-by: Brendan Creane <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. tsnet,tstest/integration/testcontrol: test Funnel on single-stack nodes
+## X. wgengine/magicsock: add clientmetrics for disco & wg DERP drops
 
 **RULE**:
-When implementing operations in `tsnet/tsnet_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tailscale/tailscale. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `wgengine/magicsock/magicsock.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tailscale/tailscale. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `60bedf42`: tsnet,tstest/integration/testcontrol: test Funnel on single-stack nodes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `913b5165`: wgengine/magicsock: add clientmetrics for disco & wg DERP drops. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `tsnet/tsnet_test.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `wgengine/magicsock/magicsock.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-// TestFunnelSingleStackNode tests that a node with a Tailscale address of
-// only one IP version accepts Funnel connections from both IPv4 and IPv6
-// clients.
-func TestFunnelSingleStackNode(t *testing.T) {
-	if !buildfeatures.HasServe {
-		t.Skip("requires Serve")
+			case headDroppedPkt := <-ch:
+				if headDroppedPkt.isDisco {
+					metricSendDERPDroppedDisco.Add(1)
+				} else if looksLikeHandshakeMsg(headDroppedPkt.b) {
+					metricSendDERPDroppedWGHandshake.Add(1)
+				}
+	if isDisco {
+		metricSendDERPErrorQueueDisco.Add(1)
+	} else if looksLikeHandshakeMsg(pkt) {
+		metricSendDERPErrorQueueWGHandshake.Add(1)
 	}
-	for _, ipVersion := range []int{4, 6} {
-		t.Run(fmt.Sprintf("node-ipv%d-only", ipVersion), func(t *testing.T) {
-			ctx, cancel := context.WithTimeout(context.Background(), 60*time.Second)
-			defer cancel()
+// looksLikeHandshakeMsg returns true if b looks like a WireGuard initiation
+// or response message, otherwise it returns false.
+func looksLikeHandshakeMsg(b []byte) bool {
+	return looksLikeInitiationMsg(b) || looksLikeResponseMsg(b)
+}
 
-			controlURL, control := startControl(t)
-			s1, _, s1key := startServer(t, ctx, controlURL, "s1")
-			s2, s2ip, s2key := startServer(t, ctx, controlURL, "s2")
-
-			control.SetSingleStack(s1key, ipVersion)
-			control.SetUnsignedPeerAPIOnly(s2key, true)
-			lc1 := must.Get(s1.LocalClient())
-			lc2 := must.Get(s2.LocalClient())
-			isWantVersion := func(ip netip.Addr) bool {
-				return ip.Is4() == (ipVersion == 4)
-			}
-			if err := tstest.WaitFor(30*time.Second, func() error {
-				// s1 replaces its PeerAPI listeners, on new ports, when
-				// its addresses change. Wait for that, so that the
-				// PeerAPI URL that dialIngressConnFrom reads is final.
-				st1, err := lc1.StatusWithoutPeers(ctx)
-				if err != nil {
-					re
+		if looksLikeHandshakeMsg(b[offset:]) {
+	metricSendDERPQueued                = clientmetric.NewCounter("magicsock_send_derp_queued")
+	metricSendDERPErrorChan             = clientmetric.NewCounter("magicsock_send_derp_error_chan")
+	metricSendDERPErrorClosed           = clientmetric.NewCounter("magicsock_send_derp_error_closed")
+	metricSendDERPErrorQueue            = clientmetric.NewCounter("magicsock_send_derp_error_queue")
+	metricSendDERPErrorQueueDisco       = clientmetric.NewCounter("magicsock_send_derp_error_queue_disco")
+	metricSendDERPErrorQueueWGHandshake = clientmetric.NewCounter("magicsock_send_d
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	peer6 := toStatus.Self.PeerAPIURL[1] // IPv6
-	toPeerAPI, ok := strings.CutPrefix(peer6, "http://")
-		return nil, fmt.Errorf("unexpected PeerAPIURL %q", peer6)
+			case <-ch:
+		if looksLikeInitiationMsg(b[offset:]) || looksLikeResponseMsg(b[offset:]) {
+	metricSendDERPQueued      = clientmetric.NewCounter("magicsock_send_derp_queued")
+	metricSendDERPErrorChan   = clientmetric.NewCounter("magicsock_send_derp_error_chan")
+	metricSendDERPErrorClosed = clientmetric.NewCounter("magicsock_send_derp_error_closed")
+	metricSendDERPErrorQueue  = clientmetric.NewCounter("magicsock_send_derp_error_queue")
+	metricSendDERPDropped     = clientmetric.NewCounter("magicsock_send_derp_dropped")
+	metricSendUDPError        = clientmetric.NewCounter("magicsock_send_udp_error")
+	metricSendPeerRelayError  = clientmetric.NewCounter("magicsock_send_peer_relay_error")
+	metricSendDERPError       = clientmetric.NewCounter("magicsock_send_derp_error")
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `60bedf42` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `913b5165` are properly handled with clean fallback behavior.

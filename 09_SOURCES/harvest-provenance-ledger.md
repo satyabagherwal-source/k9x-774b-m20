@@ -19511,3 +19511,10 @@ Every entry in this ledger must capture:
 | `learn-github-feathersjs-feathers` | `https://github.com/feathersjs/feathers` | `d46fa911` | Multi-dimensional audit evidence | 2026-12-16T17:30:48.957Z |
 | `learn-github-zeromicro-go-zero` | `https://github.com/zeromicro/go-zero` | `44c669d5` | Multi-dimensional audit evidence | 2026-12-16T17:30:53.280Z |
 | `learn-github-trufflesecurity-trufflehog` | `https://github.com/trufflesecurity/trufflehog` | `a887522f` | Multi-dimensional audit evidence | 2026-12-16T17:30:54.367Z |
+| `learn-huggingface-diffuspace-clover-35b-a3b-preview` | `https://huggingface.co/Diffuspace/Clover-35B-A3B-Preview` | `hf-diffusp` | Multi-dimensional audit evidence | 2026-12-16T17:43:20.031Z |
+| `learn-github-future-agi-omega` | `https://github.com/future-agi/omega` | `f8d3e2e1` | Multi-dimensional audit evidence | 2026-12-16T17:43:20.919Z |
+| `learn-github-streetwriters-notesnook` | `https://github.com/streetwriters/notesnook` | `3950391c` | Multi-dimensional audit evidence | 2026-12-16T17:43:28.232Z |
+| `learn-github-goharbor-harbor` | `https://github.com/goharbor/harbor` | `4d508560` | Multi-dimensional audit evidence | 2026-12-16T17:43:30.246Z |
+| `learn-github-tailscale-tailscale` | `https://github.com/tailscale/tailscale` | `913b5165` | Multi-dimensional audit evidence | 2026-12-16T17:43:32.414Z |
+| `learn-github-dragonflydb-dragonfly` | `https://github.com/dragonflydb/dragonfly` | `17e7cfaa` | Multi-dimensional audit evidence | 2026-12-16T17:43:35.270Z |
+| `learn-dom-h-ab23455b` | `project://future-agi-omega` | `f8d3e2e1` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/future-agi-omega-learnings.md` | 2026-12-16T17:44:06.391Z |

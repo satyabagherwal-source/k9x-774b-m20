@@ -5992,3 +5992,7 @@ https://huggingface.co/AtomicChat/DeepSeek-V4.1-Flash-1214-Uncensored-GSQ-RCO-GG
 # --- Automatically Discovered by AI Scout Engine [2026-12-16T09:46:48.133Z] ---
 # [HUGGINGFACE-AI-MODELS] fishaudio/realtime1-mini-thinker (2898 score) - Verified Hugging Face Model: fishaudio/realtime1-mini-thinker (226 likes, 638 do
 https://huggingface.co/fishaudio/realtime1-mini-thinker
+
+# --- Automatically Discovered by AI Scout Engine [2026-12-16T17:43:10.378Z] ---
+# [AI-AGENTS] future-agi/omega (1130 score) - Next-generation open-source framework for long-running, self-improving autonomou
+https://github.com/future-agi/omega

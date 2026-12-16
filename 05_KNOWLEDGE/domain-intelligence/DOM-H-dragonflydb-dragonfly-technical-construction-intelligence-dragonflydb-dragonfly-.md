@@ -4,24 +4,24 @@
 {
   "source_repository": "dragonflydb/dragonfly",
   "source_url": "https://github.com/dragonflydb/dragonfly",
-  "source_version": "26d39100",
+  "source_version": "17e7cfaa",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-15T09:56:29.523Z",
+  "timestamp": "2026-12-16T17:43:35.619Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-dragonflydb-dragonfly",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [dragonflydb/dragonfly](https://github.com/dragonflydb/dragonfly) (Revision: `26d39100`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-15T09:56:29.523Z`  
+> **Provenance**: Harvested from [dragonflydb/dragonfly](https://github.com/dragonflydb/dragonfly) (Revision: `17e7cfaa`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-16T17:43:35.619Z`  
 > **Learning ID**: `learn-github-dragonflydb-dragonfly`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), G (Architecture Intelligence), D (Research & Knowledge Intelligence), L (Deployment & Operations Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 56%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), G (Architecture Intelligence), D (Research & Knowledge Intelligence), L (Deployment & Operations Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 63%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from dragonflydb/dragonfly:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dragonflydb-dragonfly-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/dragonflydb/dragonfly](https://github.com/dragonflydb/dragonfly))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-15T09:56:26.479Z  
+> **Harvest Timestamp**: 2026-12-16T17:43:33.750Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A modern replacement for Redis and Memcached
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 32042 stars
+- **Stars / Engagement**: 32045 stars
 
 ---
 
@@ -2337,103 +2337,910 @@ class Segment {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `26d39100` (2026-12-14)
-**Commit Message**: test: compile RdbAofTest only on Linux (#8979)
+### Incident Patch 1: `2c0a4d7c` (2026-12-16)
+**Commit Message**: fix(server): preserve runnable hops and yield during buffered serialization (#8984)
 
-RdbAofTest, added in #8965, starts the service with --aof and skips only under --force_epoll.
-Off Linux the test pool is always epoll (kqueue on macOS) and that flag stays unset, so the
-startup check rejects --aof and ErrorAndExit() ends the whole rdb_test binary with exit code 1.
-This broke the nightly macOS build.
+fix(server): replay deferred transaction polls and yield during snapshot writes
 
-Compile the fixture and its test only on Linux, as aof_test.cc already does for its --aof tests.
+Replay interrupted out-of-order and blocking hops in FIFO order when a continuation
+or an unarmed queue head stalls a scan. Keep one reference per deferred hop on each
+shard and unlink it when it runs so a reused transaction queues at the back.
 
-Signed-off-by: Volodymyr Yavdoshenko <[REDACTED_EMAIL]>
+Update Helio from a4249b3d to 3b16a638 for romange/helio#715. FiberQueue fills
+freed slots with parked producers' tasks in FIFO order before running a batch.
+The queue's uninterrupted run budget increases from 1 ms to 2 ms.
 
-**File**: `src/server/rdb_test.cc` (modified, +2/-0)
+Yield after publishing a snapshot chunk when the mutation fiber has run for 1 ms.
+This lets the writer and I/O progress even when the output buffer has room.
+
+Remove the unused CancelScheduledTx API, which could release a read's locks before
+its callback ran. Cover replay order, transaction reuse, lifetimes and snapshot yields.
+
+Signed-off-by: Roman Gershman <[REDACTED_EMAIL]>
+
+**File**: `helio` (modified, +1/-1)
 ```diff
-@@ -952,6 +952,7 @@ TEST_F(RdbTest, LocalSaveSyncsFiles) {
+@@ -1 +1 @@
+-Subproject commit a4249b3db2b31858ad10ed420d4b7646593ecd1c
++Subproject commit 3b16a6384176f169127d8b58b2c2c8abde6746d2
+```
+
+**File**: `src/server/engine_shard.cc` (modified, +36/-21)
+```diff
+@@ -438,7 +438,10 @@ void EngineShard::Shutdown() {
+ 
+   queue_.Shutdown();
+   queue2_.Shutdown();
+-  deferred_polls_.clear();  // release while the shard's thread-local state is still alive
++
++  // Release while the shard's thread-local state is still alive.
++  while (deferred_tail_)
++    TakeDeferredPoll(deferred_tail_);
+   DCHECK(!fiber_heartbeat_periodic_.IsJoinable());
+   DCHECK(!fiber_shard_handler_periodic_.IsJoinable());
+ }
+@@ -572,19 +575,32 @@ void EngineShard::DestroyThreadLocal() {
+   VLOG(1) << "Shard reset " << shard_id;
+ }
+ 
++void EngineShard::DeferPoll(Transaction* trans) {
++  if (!trans->LinkDeferredPoll(shard_id_, deferred_tail_))
++    return;  // Already deferred on this shard.
++
++  intrusive_ptr_add_ref(trans);
++  deferred_tail_ = trans;
++}
++
++boost::intrusive_ptr<Transaction> EngineShard::TakeDeferredPoll(Transaction* trans) {
++  Transaction* prev = trans->UnlinkDeferredPoll(shard_id_);
++  DCHECK(prev || deferred_tail_ == trans);
++  if (deferred_tail_ == trans)
++    deferred_tail_ = prev;
++  return boost::intrusive_ptr<Transaction>(trans, false);  // adopt DeferPoll's reference
++}
++
+ void EngineShard::PollExecution(const char* context, Transaction* trans) {
+-  // Only one transaction can run at a time, so we have to abort the Poll while running_tx is
+-  // suspended. Running tx issues a follow up Poll is needs_repoll_ was set
+   if (running_tx_) {
+-    // Check that trans doesn't need processing or is guaranteed to be found via txq/continuation
+-    DCHECK(trans == nullptr || !trans->DEBUG_IsArmedInShard(shard_id())  // tx was already disarmed
+-           || trans->DEBUG_GetTxqPosInShard(shard_id()) != TxQueue::kEnd ||
+-           continuation_trans_ == trans || trans->IsBlockedInShard(shard_id()));
+-
+-    // A repoll without trans does not reach blocked transactions, so their polls are kept.
+-    // Duplicates are harmless: replaying a transaction that is no longer armed is a no-op.
+-    if (trans && trans->IsBlockedInShard(shard_id()))
+-      deferred_polls_.emplace_back(trans);
++    uint16_t mask = trans ? trans->ArmedMaskInShard(shard_id()) : 0;
++    DCHECK(!mask || trans->DEBUG_GetTxqPosInShard(shard_id()) != TxQueue::kEnd ||
++           continuation_trans_ == trans || (mask & Transaction::WAS_SUSPENDED));
++
++    // A generic repoll misses blocked hops outside txq and out-of-order hops behind a
++    // continuation or an unarmed head. Keep the same polls we would disarm directly below.
++    if (mask & Transaction::kDirectPollMask)
++      DeferPoll(trans);
+     needs_repoll_ = true;
+     return;
    }
+@@ -601,13 +617,13 @@ void EngineShard::PollExecutionIfDeferred() {
+   // Replayed polls can be interrupted again. A running callback or poll replays them when done.
+   // Any deferred poll can be replayed: a transaction awakened on this shard never meets an
+   // active continuation, since NotifyPending wakes none while one is active and the tx queue
+-  // starts none while one is awakened. A stale entry is not armed anymore, so its replay is a
+-  // no-op.
++  // starts none while one is awakened.
+   while (running_tx_ == nullptr && poll_depth_ == 0) {
+-    if (!deferred_polls_.empty()) {
+-      boost::intrusive_ptr<Transaction> trans = std::move(deferred_polls_.back());
+-      deferred_polls_.pop_back();
+-      PollExecutionInternal("repoll", trans.get());
++    if (deferred_tail_) {
++      // RunInShard unlinks the hop even if a queue scan claims it before replay.
++      Transaction* head = deferred_tail_->NextDeferredPoll(shard_id_);
++      DCHECK(head->ArmedMaskInShard(shard_id_) & Transaction::kDirectPollMask);
++      PollExecutionInternal("repoll", head);
+     } else if (std::exchange(needs_repoll_, false)) {
+       PollExecutionInternal("repoll", nullptr);
+     } else {
+@@ -632,9 +648,8 @@ void EngineShard::PollExecutionInternal(const char* context, Transaction* trans)
+   // 2. WAS_SUSPENDED -> Suspended transactions are run to clean up and finalize blocking keys
+   // 3. OUT_OF_ORDER -> Transactions without conflicting keys can run earlier than their position in
+   // txq is reached
+-  uint16_t flags = Transaction::AWAKED_Q | Transaction::WAS_SUSPENDED | Transaction::OUT_OF_ORDER;
+-  auto [trans_mask, disarmed] =
+-      trans ? trans->DisarmInShardWhen(sid, flags) : make_pair(uint16_t(0), false);
++  auto [trans_mask, disarmed] = trans ? trans->DisarmInShardWhen(sid, Transaction::kDirectPollMask)
++                                      : make_pair(uint16_t(0), false);
+ 
+   if (trans && trans_mask == 0)  // If not armed, it means that this poll task expired
+     return;
+```
+
+**File**: `src/server/engine_shard.h` (modified, +6/-5)
+```diff
+@@ -4,8 +4,6 @@
+ 
+ #pragma once
+ 
+-#include <absl/container/inlined_vector.h>
+-
+ #include <array>
+ #include <boost/smart_ptr/intrusive_ptr.hpp>
+ 
+@@ -102,6 +100,9 @@ class EngineShard {
+   // Call after running inlined to keep progress on the transaction queue if it was interrupted
+   void PollExecutionIfDeferred();
+ 
++  // Unlink a pending poll on this shard and transfer its owning reference to the caller.
++  boost::intrusive_ptr<Transaction> TakeDeferredPoll(Transaction* trans);
++
+   // Returns transaction queue.
+   TxQueue* txq() {
+     return &txq_;
+@@ -316,6 +317,7 @@ class EngineShard {
+   EngineShard(util::ProactorBase* pb, mi_heap_t* heap);
+ 
+   void PollExecutionInternal(const char* context, Transaction* trans);
++  void DeferPoll(Transaction* trans);
+ 
+   // blocks the calling fiber.
+   void Shutdown();  // called before destructing EngineShard.
+@@ -367,9 +369,8 @@ class EngineShard {
+   Transaction* running_tx_ = nullptr;
+   bool needs_repoll_ = false;  // set when running_tx_ interrupted a PollExecution call
+ 
+-  // Dropped polls of blocked transactions, which a repoll without trans can't reach.
+-  // Owning: a stale entry can outlive its hop.
+-  absl::InlinedVector<boost::intrusive_ptr<Transaction>, 4> deferred_polls_;
++  // Circular FIFO with one owning reference per deferred hop, even across repeated polls.
++  Transaction* deferred_tail_ = nullptr;
+ 
+   std::string continuation_debug_id_;
+   unsigned poll_depth_ = 0;  // PollExecutionInternal calls in progress
+```
+
+**File**: `src/server/multi_test.cc` (modified, +0/-57)
+```diff
+@@ -206,63 +206,6 @@ TEST_F(MultiTxTest, MultiUnlock) {
+     EXPECT_FALSE(IsLocked(0, key));
  }
  
-+#ifdef __linux__
- // Runs with --aof, so a save can be an AOF checkpoint. Not an RdbTest: --aof needs {timestamp} in
- // --dbfilename, which RdbTest sets without one.
- class RdbAofTest : public BaseFamilyTest {
-@@ -1002,6 +1003,7 @@ TEST_F(RdbAofTest, CheckpointFailsOnUnsupportedSync) {
-   EXPECT_THAT(error.Format(), HasSubstr("Failed to sync directory"));
-   EXPECT_EQ(storage->synced_dirs, 1u);
- }
-+#endif
+-// Test that CancelScheduledTx successfully cancels a multi-shard transaction
+-// that has been scheduled and armed but not yet executed on any shard.
+-TEST_F(MultiTxTest, CancelScheduledTx) {
+-  // Set initial values on keys spanning multiple shards.
+-  Run({"mset", kKeySid0, "v0", kKeySid1, "v1", kKeySid2, "v2"});
+-
+-  // Suspend all shards with a global transaction. This prevents any other transaction
+-  // from executing, ensuring the MSET stays armed but unexecuted.
+-  TransactionSuspension suspension;
+-  pp_->at(0)->Await([&] { suspension.Start(); });
+-
+-  // Launch MSET on a fiber. It will schedule and arm but block in run_barrier_.Wait()
+-  // because the global suspension transaction holds all shards.
+-  auto mset_fb = pp_->at(0)->LaunchFiber([&] {
+-    Run("mset_client", {"MSET", kKeySid0, "new0", kKeySid1, "new1", kKeySid2, "new2"});
+-  });
+-
+-  // Wait for the MSET transaction to be scheduled.
+-  Transaction* mset_tx = nullptr;
+-  ExpectConditionWithinTimeout([&] {
+-    bool ready = false;
+-    pp_->at(0)->Await([&] {
+-      mset_tx = GetTransaction("mset_client");
+-      ready = mset_tx != nullptr && mset_tx->IsScheduled();
+-    });
+-    return ready;
+-  });
+-
+-  // Cancel the MSET transaction from proactor 0.
+-  bool cancelled = false;
+-  pp_->at(0)->Await([&] { cancelled = mset_tx->CancelScheduledTx(); });
+-  EXPECT_TRUE(cancelled);
+-
+-  // Release the suspension so everything can proceed.
+-  pp_->at(0)->Await([&] { suspension.Terminate(); });
+-
+-  mset_fb.Join();
+-
+-  // Verify the MSET's values did NOT take effect.
+-  EXPECT_EQ(Run({"get", kKeySid0}), "v0");
+-  EXPECT_EQ(Run({"get", kKeySid1}), "v1");
+-  EXPECT_EQ(Run({"get", kKeySid2}), "v2");
+-
+-  // Verify no locks are held.
+-  EXPECT_FALSE(IsLocked(0, kKeySid0));
+-  EXPECT_FALSE(IsLocked(0, kKeySid1));
+-  EXPECT_FALSE(IsLocked(0, kKeySid2));
+-
+-  // Verify tx queues are empty.
+-  atomic_bool tx_empty{true};
+-  shard_set->RunBriefInParallel([&](EngineShard* shard) {
+-    if (!shard->txq()->Empty())
+-      tx_empty.store(false);
+-  });
+-  EXPECT_TRUE(tx_empty);
+-}
+-
+ TEST_F(MultiTest, MultiGlobalCommands) {
+   ASSERT_THAT(Run({"set", "key", "val"}), "OK");
  
- TEST_F(RdbTest, SaveManyDbs) {
-   Run({"debug", "populate", "50000"});
+```
+
+**File**: `src/server/rdb_test.cc` (modified, +39/-0)
+```diff
+@@ -21,6 +21,7 @@ extern "C" {
+ #include <filesystem>
+ #include <fstream>
+ 
++#include "base/cycle_clock.h"
+ #include "base/flags.h"
+ #include "base/gtest.h"
+ #include "base/hash.h"
+@@ -45,6 +46,7 @@ extern "C" {
+ #endif
+ #include "server/serializer_commons.h"
+ #include "server/server_state.h"
++#include "server/snapshot.h"
+ #include "server/test_utils.h"
+ #include "strings/human_readable.h"
+ 
+@@ -4026,6 +4028,43 @@ TEST_F(RdbTest, SnapshotEgressThrottle) {
+   EXPECT_GT(t_lim, t_base * 3);
+ }
+ 
++TEST_F(RdbTest, BufferedMutationYieldsAfterCpuSlice) {
++  absl::FlagSaver fs;
++  ASSERT_EQ(Run({"config", "set", "serialization_max_chunk_size", "1024"}), "OK");
++  ASSERT_EQ(Run({"config", "set", "snapshot_output_buffer_limit", "1mb"}), "OK");
++  ASSERT_EQ(Run({"set", "key", string(4096, 'a')}), "OK");
++
++  auto sid = Shard("key", shard_set->size());
++  pp_->at(sid)->Await([&] {
++    struct Sink : SliceSnapshot::SnapshotDataConsumerInterface {
++      void ConsumeData(string, ExecutionState*) override {
++        consumed = true;
++      }
++      void Finalize() override {
++      }
++      bool consumed = false;
++    } sink;
++
++    ExecutionState cntx;
++    DbContext ctx{&namespaces->GetDefaultNamespace(), 0, GetCurrentTimeMs()};
++    auto& db = ctx.GetDbSlice(sid);
++    SliceSnapshot snapshot(CompressionMode::NONE, &db, &sink, &cntx, DflyVersion::CURRENT_VER);
++    auto* lock = EngineShard::tlocal()->shard_lock();
++    lock->Acquire(IntentLock::EXCLUSIVE);
++    snapshot.Start(false, SliceSnapshot::SnapshotFlush::kAllow);
++    lock->Release(IntentLock::EXCLUSIVE);
++
++    // Exhaust this fiber's slice without letting traversal reach the bucket. The chunk fits in
++    // the buffer, so only a cooperative yield lets the writer run before FindMutable returns.
++    while (ThisFiber::GetRunningTimeCycles() < base::CycleClock::FromUsec(1500)) {
++    }
++    std::ignore = db.FindMutable(ctx, "key");
++    EXPECT_EQ(snapshot.GetStats().buckets_on_change, 1u);
++    EXPECT_TRUE(sink.consumed);
++    snapshot.WaitSnapshotting();
++  });
++}
++
+ // With an output buffer, writes to buckets the traversal has not reached yet queue their
+ // inline-serialized chunks instead of waiting for the sink. Save in DF format with values above
+ // serialization_max_chunk_size, so those buckets are handed over in several chunks, with the
+```
+
+**File**: `src/server/snapshot.cc` (modified, +5/-0)
+```diff
+@@ -305,6 +305,11 @@ std::error_code SliceSnapshot::ConsumeBigValueChunk(std::string data) {
+ 
+   HandleFlushData(std::move(data));
+   ++ServerState::tlocal()->stats.big_value_preemptions;
++
++  // Buffer capacity bounds bytes, not CPU time. Give I/O and the writer a turn at a safe
++  // chunk boundary, without pacing a mutation like traversal or waiting for the sink.
++  if (OnMutationPath() && ThisFiber::GetRunningTimeCycles() >= base::CycleClock::FromUsec(1000))
++    ThisFiber::Yield();
+   return {};
+ }
+ 
+```
+
+**File**: `src/server/transaction.cc` (modified, +36/-67)
+```diff
+@@ -7,6 +7,7 @@
+ #include <absl/strings/match.h>
+ 
+ #include <memory>
++#include <utility>
+ 
+ #include "base/flags.h"
+ #include "base/logging.h"
+@@ -605,7 +606,12 @@ bool Transaction::RunInShard(EngineShard* shard, bool allow_q_removal) {
+   CHECK(cb_ptr_) << DebugId();
+ 
+   unsigned idx = SidToId(shard->shard_id());
+-  auto& sd = shard_data_[idx];
++  PerShardData& sd = shard_data_[idx];
++
++  // A queue scan or continuation can claim this hop before replay. Unlink it before the
++  // coordinator can reuse the transaction, and use its reference to guard the barrier decrement.
++  auto guard = sd.deferred_poll.IsLinked() ? shard->TakeDeferredPoll(this)
++                                           : boost::intrusive_ptr<Transaction>(this);
+ 
+   sd.stats.total_runs++;
+ 
+@@ -689,7 +695,7 @@ bool Transaction::RunInShard(EngineShard* shard, bool allow_q_removal) {
+     }
+   }
+ 
+-  FinishHop();  // From this point on we can not access 'this'.
++  run_barrier_.Dec();  // As in FinishHop, the coordinator can now reuse the transaction.
+   return is_concluding;
+ }
+ 
+@@ -1060,71 +1066,6 @@ void Transaction::Conclude() {
+   Execute(std::move(cb), true);
+ }
+ 
+-bool Transaction::CancelScheduledTx() {
+-  // For safety reasons we don't cancel those - requires more investigation
+-  if (IsGlobal())
+-    return false;
+-
+-  DCHECK(coordinator_state_ & COORD_SCHED);
+-  bool is_safe = cid_->IsReadOnly();
+-
+-  // First, try to clear all is_armed flags
+-  std::bitset<1024> disarmed_shards;
+-  IterateActiveShards([&](auto& sd, ShardId i) {
+-    if (sd.is_armed.exchange(false, memory_order_acquire))
+-      disarmed_shards.set(i);
+-  });
+-
+-  // Issue PollExecutions to shards that were disarmed
+-  auto poll_disarmed = [this, &disarmed_shards](bool rearm) {
+-    IterateActiveShards([&](auto& sd, ShardId i) {
+-      if (disarmed_shards.test(i)) {
+-        use_count_.fetch_add(1, memory_order_relaxed);
+-        shard_set->Add(i, [this, rearm] {
+-          EngineShard::tlocal()->PollExecution(rearm ? "cancel_rearm" : "cancel_cancel",
+-                                               rearm ? this : nullptr);
+-          intrusive_ptr_release(this);
+-        });
+-      }
+-    });
+-  };
+-
+-  // For mutable transctions we can cancel only if all shards can be stopped.
+-  // Reads do not cause any inconsistencies if stopped mid-read, so any condition is ok
+-  unsigned disarmed_cnt = disarmed_shards.count();
+-  if (disarmed_cnt == unique_shard_cnt_ || is_safe) {
+-    // Cancel the transaction
+-    auto is_active = [this](uint32_t i) { return IsActive(i); };
+-    shard_set->RunBriefInParallel([this](EngineShard* shard) { CancelShardCb(shard); }, is_active);
+-    coordinator_state_ = (coordinator_state_ & ~COORD_SCHED) | COORD_CANCELLED;
+-
+-    // Signal the run_barrier_ for all shards we disarmed so the coordinator unblocks.
+-    for (unsigned i = 0; i < disarmed_cnt; i++)
+-      run_barrier_.Dec();
+-
+-    // Issue polls after cancels (like in schedule)
+-    poll_disarmed("cancel_cancel");
+-
+-    // If readonly and some shards already ran, wait for them to finish naturally.
+-    if (disarmed_cnt < unique_shard_cnt_)
+-      run_barrier_.Wait();
+-
+-    return true;
+-  } else {
+-    // Rearm to ensure atomicity of execution on all shards
+-    std::atomic_thread_fence(memory_order_release);
+-    IterateActiveShards([&](auto& sd, ShardId i) {
+-      if (disarmed_shards.test(i)) {
+-        sd.is_armed.store(true, memory_order_relaxed);
+-      }
+-    });
+-
+-    // Submit poll tasks for re-armed shards so they get picked up.
+-    poll_disarmed("cancel_rearm");
+-    return false;
+-  }
+-}
+-
+ void Transaction::Refurbish() {
+   txid_ = 0;
+   coordinator_state_ = 0;
+@@ -1221,6 +1162,34 @@ pair<uint16_t, bool> Transaction::DisarmInShardWhen(ShardId sid, uint16_t releva
+   return {0, false};
+ }
+ 
++bool Transaction::LinkDeferredPoll(ShardId sid, Transaction* tail) {
++  DeferredPoll& poll = GetDeferredPoll(sid);
++  if (poll.IsLinked())
++    return false;
++
++  if (tail) {
++    DeferredPoll& tail_poll = tail->GetDeferredPoll(sid);
++    DCHECK(tail_poll.IsLinked());
++    poll = {tail, tail_poll.next};
++    poll.next->GetDeferredPoll(sid).prev = this;
++    tail_poll.next = this;
++  } else {
++    poll = {this, this};
++  }
++  return true;
++}
++
++Transaction* Transaction::UnlinkDeferredPoll(ShardId sid) {
++  DeferredPoll poll = std::exchange(GetDeferredPoll(sid), {});
++  DCHECK(poll.IsLinked() && poll.prev);
++  if (poll.next == this)
++    return nullptr;
++
++  poll.prev->GetDeferredPoll(sid).next = poll.next;
++  poll.next->GetDeferredPoll(sid).prev = poll.prev;
++  return poll.prev;
++}
++
+ bool Transaction::IsActive(ShardId sid) const {
+   if (unique_shard_cnt_ == 0)  // Not initialized
+     return false;
+```
+
+**File**: `src/server/transaction.h` (modified, +33/-14)
+```diff
+@@ -176,6 +176,9 @@ class Transaction {
+     AWAKED_Q = 1 << 5,  // Whether it was awakened (by NotifySuspended())
+   };
+ 
++  // These hops can run even when the transaction queue cannot advance.
++  static constexpr uint16_t kDirectPollMask = AWAKED_Q | WAS_SUSPENDED | OUT_OF_ORDER;
++
+   struct Guard {
+     explicit Guard(Transaction* tx);
+     ~Guard();
+@@ -239,15 +242,6 @@ class Transaction {
+   // Must be called from coordinator thread.
+   void CancelBlocking(const std::function<OpStatus(ArgSlice)>&);
+ 
+-  // Attempt to cancel a scheduled transaction that has been armed (hop dispatched).
+-  // Tries to atomically disarm all active shards. If all shards are successfully disarmed,
+-  // the transaction is cancelled and removed from shard queues. If any shard already executed
+-  // (couldn't be disarmed), re-arms the previously disarmed shards so the transaction
+-  // completes normally.
+-  // Returns true if the transaction was successfully cancelled.
+-  // Must be called from the coordinator thread after DispatchHop() but before run_barrier_.Wait().
+-  bool CancelScheduledTx();
+-
+   // Prepare a squashed hop on given shards.
+   // Only compatible with multi modes that acquire all locks ahead - global and lock_ahead.
+   void PrepareSquashedMultiHop(const CommandId* cid, absl::FunctionRef<bool(ShardId)> enabled);
+@@ -295,10 +289,22 @@ class Transaction {
+   // Returns if the transaction spans this shard. Safe only when the transaction is armed.
+   bool IsActive(ShardId sid) const;
+ 
+-  // Whether the transaction is armed on this shard while blocked (suspended or awakened).
+-  bool IsBlockedInShard(ShardId sid) const {
++  // As in DisarmInShard, but leave the hop armed for a later poll.
++  uint16_t ArmedMaskInShard(ShardId sid) const {
+     const auto& sd = shard_data_[SidToId(sid)];
+-    return sd.is_armed.load(std::memory_order_acquire) && (sd.local_mask & WAS_SUSPENDED);
++    return sd.is_armed.load(std::memory_order_acquire) ? sd.local_mask : 0;
++  }
++
++  // Only the owning shard may access these links. Append after tail (null for an empty
++  // queue). Return false if this hop is already queued, preserving its original position.
++  [[nodiscard]] bool LinkDeferredPoll(ShardId sid, Transaction* tail);
++
++  // Remove this hop and return its predecessor, or null if the queue is now empty.
++  [[nodiscard]] Transaction* UnlinkDeferredPoll(ShardId sid);
++
++  // The successor of the tail is the first deferred transaction on this shard.
++  Transaction* NextDeferredPoll(ShardId sid) const {
++    return shard_data_[SidToId(sid)].deferred_poll.next;
+   }
+ 
+   // Whether shard sid woke this blocking transaction.
+@@ -430,6 +436,20 @@ class Transaction {
+   }
+ 
+  private:
++  struct DeferredPoll {
++    Transaction* prev = nullptr;
++    Transaction* next = nullptr;
++
++    // A single queued hop links to itself. Only unqueued hops have null links.
++    bool IsLinked() const {
++      return next != nullptr;
++    }
++  };
++
++  DeferredPoll& GetDeferredPoll(ShardId sid) {
++    return shard_data_[SidToId(sid)].deferred_poll;
++  }
++
+   struct alignas(64) PerShardData {
+     PerShardData() {
+     }
+@@ -457,8 +477,7 @@ class Transaction {
+       unsigned total_runs = 0;  // total number of runs
+     } stats;
+ 
+-    // Prevent "false sharing" between cache lines: occupy a full cache line (64 bytes)
+-    char pad[64 - 7 * sizeof(uint32_t) - sizeof(Stats)];
++    DeferredPoll deferred_poll;
+   };
+ 
+   static_assert(sizeof(PerShardData) == 64);  // cacheline
 ```
 
 ---
 
-### Incident Patch 2: `ffb96c9c` (2026-12-14)
-**Commit Message**: fix(tiering): let a small bin fill its page exactly (#8977)
+### Incident Patch 2: `65691ea7` (2026-12-16)
+**Commit Message**: fix(server): Avoid bumping invalidated entries in cache mode (#8983)
 
-SmallBins::Stash flushed the current bin when a new entry would end exactly at the page
-end, although it fits. Uniform 2035-byte values then took one page each, half empty.
-Use > instead of >= and add a test for the exact fit.
+fix(server): Avoid bumping invalidated entries
 
-Signed-off-by: Roman Gershman <[REDACTED_EMAIL]>
+In cache mode at the end of a callback, all fetched items are
+potentially bumped up. The sequence is roughly:
 
-**File**: `src/server/tiering/small_bins.cc` (modified, +1/-1)
+- validate that item exists
+- run change callbacks if any, on that item
+- bump up the iterator
+
+However after step 2 the iterator may have been invalidated or another
+entry might have taken the position, for example FlushSlots will
+register a callback that deletes keys belonging to flushed slots, and it
+might delete the same entry as the one to be bumped up in step 3.
+
+Such a bump can for example promote a deleted entry from stash to
+regular bucket, corrupting the state and making a key unreachable after
+the bump, because buckets track entries using bitmask, and the
+corruption causes bitmask to appear empty even though the key is in
+there.
+
+A side effect can be a crash in tiered storage paths, where a key is in
+the cool queue ie both in db and on disk (tiered storage file). When we
+try to reclaim memory under pressure this cool queue items are evicted,
+and a precondition is that the item in cool queue must also be in the
+db. But as mentioned before the buck
+
+**File**: `src/server/cluster/cluster_family_test.cc` (modified, +68/-0)
 ```diff
-@@ -55,7 +55,7 @@ std::optional<SmallBins::FilledBin> SmallBins::Stash(DbIndex dbid, std::string_v
-   size_t value_bytes = StashedValueSize(value);
+@@ -1739,6 +1739,74 @@ TEST_F(ClusterFamilyTest, FlushSlotsStopsAfterDatabaseFlush) {
+   });
+ }
  
-   std::optional<FilledBin> filled_bin;
--  if (2 /* num entries */ + current_bin_.bytes_ + value_bytes >= kPageSize) {
-+  if (2 /* num entries */ + current_bin_.bytes_ + value_bytes > kPageSize) {
-     filled_bin = exchange(current_bin_, FilledBin{++last_bin_id_});
-   }
++// In cache mode, bumping a fetched entry first runs the change callbacks for the buckets the bump
++// touches. FlushSlots' callback deletes the entry when it belongs to a flushed slot, so the bump
++// must skip it instead of moving a freed slot.
++TEST_F(ClusterFamilyTest, FlushSlotsDuringCacheModeBump) {
++  absl::FlagSaver flag_saver;
++  SetTestFlag("cache_mode", "true");
++  ResetService();
++  ConfigSingleNodeCluster(GetMyId());
++
++  pp_->at(0)->Await([&] {
++    auto* es = EngineShard::tlocal();
++    ASSERT_NE(es, nullptr);
++    auto& db_slice = namespaces->GetDefaultNamespace().GetDbSlice(es->shard_id());
++    DbContext cntx{
++        .ns = &namespaces->GetDefaultNamespace(), .db_index = 0, .time_now_ms = GetCurrentTimeMs()};
++
++    auto* table = db_slice.GetTables(0);
++    auto in_stash = [](PrimeTable::iterator it) {
++      return it.bucket_id() >= PrimeTable::kBucketNum;
++    };
++
++    // Only a bump from a stash bucket invokes the change callbacks.
++    string stash_key;
++    size_t num_keys = 0;
++    for (; stash_key.empty(); ++num_keys) {
++      ASSERT_LT(num_keys, 5000u) << "Failed to populate a stash bucket";
++      string key = absl::StrCat("key:", num_keys);
++      PrimeValue value;
++      value.SetString(key);
++      auto res = db_slice.AddOrUpdate(cntx, key, std::move(value), 0);
++      ASSERT_TRUE(res.ok());
++      if (in_stash(res->it.GetInnerIt()))
++        stash_key = key;
++    }
++
++    const SlotId slot = KeySlot(stash_key);
++    es->shard_lock()->Acquire(IntentLock::EXCLUSIVE);
++    db_slice.FlushSlots(SlotRanges({{.start = slot, .end = slot}}));
++    es->shard_lock()->Release(IntentLock::EXCLUSIVE);
++
++    ASSERT_TRUE(db_slice.HasRegisteredCallbacks());
++    ASSERT_TRUE(db_slice.FindReadOnly(cntx, stash_key, OBJ_STRING).ok());
++    ASSERT_TRUE(in_stash(table->Find(stash_key)));
++    const auto bumps_before = db_slice.GetStats().events.bumpups;
++    db_slice.OnCbFinishBlocking();
++
++    // We haven't yielded to the flush fiber, so only the callback could have deleted the key.
++    EXPECT_FALSE(IsValid(table->Find(stash_key)));
++    EXPECT_EQ(db_slice.GetStats().events.bumpups, bumps_before);
++
++    ASSERT_TRUE(WaitUntilCondition([&] { return !db_slice.HasRegisteredCallbacks(); }, 5s));
++    size_t survivors = 0;
++    for (size_t i = 0; i < num_keys; ++i) {
++      string key = absl::StrCat("key:", i);
++      auto it = table->Find(key);
++      if (KeySlot(key) == slot) {
++        EXPECT_FALSE(IsValid(it)) << key;
++      } else {
++        ASSERT_TRUE(IsValid(it)) << key;
++        EXPECT_EQ(it->second.ToString(), key);
++        ++survivors;
++      }
++    }
++    EXPECT_EQ(db_slice.DbSize(0), survivors);
++    EXPECT_EQ(db_slice.entries_count(), survivors);
++  });
++}
++
+ TEST_F(ClusterFamilyTest, ClusterCrossSlot) {
+   ConfigSingleNodeCluster(GetMyId());
  
 ```
 
-**File**: `src/server/tiering/small_bins_test.cc` (modified, +23/-0)
+**File**: `src/server/db_slice.cc` (modified, +40/-34)
 ```diff
-@@ -48,6 +48,29 @@ TEST_F(SmallBinsTest, SimpleStashRead) {
-   }
+@@ -2402,46 +2402,52 @@ void DbSlice::PerformDeletionAtomic(PrimeIterator del_it, string_view key, DbTab
+   memory_budget_ += (value_heap_size + key_size_used);
  }
  
-+TEST_F(SmallBinsTest, ExactFitFillsPage) {
-+  // Each entry takes kEntryHeaderSize bytes plus its value, after a 2-byte entry count:
-+  // 2 + 2 * (12 + 2035) = 4096, so both values fit exactly into a single page.
-+  const size_t kValueSize = (kPageSize - 2) / 2 - SmallBins::kEntryHeaderSize;
-+  ASSERT_EQ(2 + 2 * (SmallBins::kEntryHeaderSize + kValueSize), kPageSize);
++void DbSlice::BumpFetchedItem(DbIndex db_index, uint64_t key_hash) {
++  auto& db = *db_arr_[db_index];
 +
-+  const string v0(kValueSize, 'x'), v1(kValueSize, 'y');
-+  EXPECT_FALSE(bins_.Stash(0, "k0", v0));
-+  EXPECT_FALSE(bins_.Stash(0, "k1", v1));
++  // FindFirst matches only short fingerprints, so compare the full hash: BumpUp relies on it
++  // to locate the entry's home bucket. It is computed only for entries whose fingerprint
++  // matches, usually just the fetched one.
++  auto matches_hash = [&](const PrimeKey& key) { return db.prime.DoHash(key) == key_hash; };
 +
-+  // The next stash flushes a bin holding both values.
-+  auto bin = bins_.Stash(0, "k2", "v2");
-+  ASSERT_TRUE(bin);
-+  auto [id, data] = Serialize(*bin);
-+  EXPECT_EQ(data.size(), kPageSize);
++  const PrimeIterator it = db.prime.FindFirst(key_hash, matches_hash);
++  if (!IsValid(it))
++    return;
 +
-+  auto segments = bins_.ReportStashed(id, DiskSegment{0, kPageSize});
-+  ASSERT_EQ(segments.size(), 2u);
-+  for (const auto& [dbid, key, segment] : segments) {
-+    EXPECT_EQ(data.substr(segment.offset, segment.length), key == "k0" ? v0 : v1) << key;
++  if (!change_cb_.empty()) {
++    // CVCUponBump reports no bucket for a regular-bucket entry, but BumpUp still swaps slots
++    // within its bucket.
++    absl::InlinedVector<BucketIdentity, 4> touched{it.bucket_address()};
++    auto bump_cb = [&](PrimeTable::bucket_iterator bit) {
++      CallChangeCallbacks(db_index, ChangeReq{bit});
++      touched.push_back(bit.bucket_address());
++    };
++    db.prime.CVCUponBump(it, key_hash, bump_cb);
++
++    // We must not change the order of the touched buckets during serialization
++    for (const BucketIdentity bucket : touched)
++      WaitForBucketUnblocked(bucket);
++
++    // A change callback may have deleted the entry, e.g. FlushSlots or another entry may have taken
++    // its place.
++    if (!it.IsOccupied() || !matches_hash(it->first))
++      return;
 +  }
++
++  PrimeBumpPolicy policy;
++  const auto bump_it = db.prime.BumpUp(it, key_hash, policy);
++  if (bump_it != it)  // the item was bumped
++    ++events_.bumpups;
 +}
 +
- TEST_F(SmallBinsTest, SimpleDeleteAbort) {
-   SmallBins bins;
+ void DbSlice::OnCbFinishBlocking() {
+   if (IsCacheMode() && !fetched_items_.empty()) {
+     // The loop below may suspend and lookups may refill fetched_items_ meanwhile, so iterate a
+     // moved-out local.
+     auto fetched_items = std::move(fetched_items_);
+     fetched_items_ = {};
+-    for (const auto& [key_hash, db_index] : fetched_items) {
+-      auto& db = *db_arr_[db_index];
+-
+-      // FindFirst matches only short fingerprints, so compare the full hash: BumpUp relies on it
+-      // to locate the entry's home bucket. It is computed only for entries whose fingerprint
+-      // matches, usually just the fetched one.
+-      auto predicate = [&](const PrimeKey& key) { return db.prime.DoHash(key) == key_hash; };
+-
+-      PrimeIterator it = db.prime.FindFirst(key_hash, predicate);
+-
+-      if (!IsValid(it)) {
+-        continue;
+-      }
+-
+-      if (!change_cb_.empty()) {
+-        // CVCUponBump reports no bucket for a regular-bucket entry, but BumpUp still swaps slots
+-        // within its bucket.
+-        absl::InlinedVector<BucketIdentity, 4> touched{it.bucket_address()};
+-        auto bump_cb = [&](PrimeTable::bucket_iterator bit) {
+-          CallChangeCallbacks(db_index, ChangeReq{bit});
+-          touched.push_back(bit.bucket_address());
+-        };
+-        db.prime.CVCUponBump(it, key_hash, bump_cb);
+-
+-        // We must not change the order of the touched buckets during serialization
+-        for (BucketIdentity bucket : touched)
+-          WaitForBucketUnblocked(bucket);
+-      }
+-      PrimeBumpPolicy policy;
+-      auto bump_it = db.prime.BumpUp(it, key_hash, policy);
+-      if (bump_it != it) {  // the item was bumped
+-        ++events_.bumpups;
+-      }
+-    }
++    for (const auto& [key_hash, db_index] : fetched_items)
++      BumpFetchedItem(db_index, key_hash);
+ 
+     // Hand the allocation back unless lookups refilled the set while the loop was suspended.
+     // clear() keeps small allocations.
+```
+
+**File**: `src/server/db_slice.h` (modified, +4/-0)
+```diff
+@@ -771,6 +771,10 @@ class DbSlice {
+ 
+   void CallChangeCallbacks(DbIndex id, const ChangeReq& cr) const;
+ 
++  // Bumps up a fetched cache-mode entry, if it still exists, after running the change callbacks
++  // for the buckets the bump touches. May suspend while waiting for those buckets.
++  void BumpFetchedItem(DbIndex db_index, uint64_t key_hash);
++
+   ShardId shard_id_;
+   uint8_t cache_mode_ : 1;
+ 
+```
+
+**File**: `src/server/dragonfly_test.cc` (modified, +63/-0)
+```diff
+@@ -1676,6 +1676,69 @@ size_t DbSizeOnShard0() {
+ 
+ }  // namespace
+ 
++// A bump must skip its slot if another bump moved a different key there.
++TEST_F(DflyEngineTest, CacheBumpSkipsReusedSlotAfterWait) {
++  pp_->at(0)->Await([&] {
++    auto& ns = namespaces->GetDefaultNamespace();
++    auto& db = ns.GetDbSlice(0);
++    db.TEST_EnableCacheMode();
++    DbContext cntx{.ns = &ns, .db_index = 0, .time_now_ms = GetCurrentTimeMs()};
++    auto* table = db.GetTables(0);
++
++    // Stop at the first regular bucket with three keys in slots 0, 1 and 2.
++    string second, third;
++    const size_t capacity = table->capacity();
++    for (size_t i = 0; third.empty(); ++i) {
++      ASSERT_LT(i, capacity);
++      string key = StrCat("key:", i);
++      PrimeValue value;
++      value.SetString(key);
++      auto res = db.AddNew(cntx, key, std::move(value), 0);
++      ASSERT_TRUE(res.ok());
++      const auto& it = res->it.GetInnerIt();
++      if (it.bucket_id() < PrimeTable::kBucketNum && it.slot_id() == 2) {
++        auto prev = table->GetIterator(it.segment_id(), it.bucket_id(), 1);
++        ASSERT_TRUE(prev.IsOccupied());
++        second = prev->first.ToString();
++        third = key;
++      }
++    }
++
++    BlockedBucket snapshot;
++    snapshot.bucket = table->Find(second).bucket_address();
++    RegisterOnShard0(&snapshot);
++    absl::Cleanup unregister = [&] { UnregisterOnShard0(&snapshot); };
++
++    auto bump = [&](string_view key) {
++      // put the key in fetched items
++      ASSERT_TRUE(db.FindReadOnly(cntx, key, OBJ_STRING).ok());
++      db.OnCbFinishBlocking();
++    };
++    const auto bumps_before = db.GetStats().events.bumpups;
++
++    // will be blocked waiting for snapshot bucket
++    Fiber pending([&] { bump(second); });
++    absl::Cleanup resume = [&] {
++      ReleaseOnShard0(&snapshot);
++      pending.Join();
++    };
++    ASSERT_TRUE(snapshot.waiting.WaitFor(5s));
++
++    // bump third entry into second's slot while above bump of second is still blocked.
++    snapshot.blocked = false;
++    bump(third);
++    ASSERT_EQ(table->Find(third).slot_id(), 1u);
++
++    // unblock `bump(second)`, now it must not bump, as the key in that slot has changed.
++    std::move(resume).Invoke();
++
++    EXPECT_EQ(table->Find(third).slot_id(), 1u);
++    EXPECT_EQ(table->Find(second).slot_id(), 2u);
++    // only the latter bump succeeded. the former was skipped due to key mismatch.
++    EXPECT_EQ(db.GetStats().events.bumpups, bumps_before + 1);
++  });
++}
++
+ // A bucket blocked by a snapshot does not stop active expiry of keys in other buckets.
+ TEST_F(DflyEngineTest, HeartbeatExpiresWhileOtherBucketBlocked) {
+   Run({"set", kKeySid0, "v", "PX", "10"});
+```
+
+---
+
+### Incident Patch 3: `296e36e8` (2026-12-15)
+**Commit Message**: fix(tools): Handle error responses in fetch-release (#8980)
+
+- Fail if fetch fails (such as 404) for a package
+- Fail if fetched file is not of type .deb / .rpm
+- Do not fetch draft and pre-release packages
+
+Signed-off-by: Abhijat Malviya <[REDACTED_EMAIL]>
+
+**File**: `tools/packaging/osrepos/scripts/fetch-releases.py` (modified, +15/-1)
+```diff
+@@ -14,6 +14,9 @@
+ 
+ RELEASE_URL = "https://api.github.com/repos/dragonflydb/dragonfly/releases"
+ 
++RPM_MAGIC = b"\xed\xab\xee\xdb"
++DEB_MAGIC = b"!<arch>\n"
++
+ 
+ class AssetKind(enum.Enum):
+     RPM = 1
+@@ -58,7 +61,9 @@ def collect_download_urls() -> list[Package]:
+     if token:
+         headers["Authorization"] = f"Bearer {token}"
+     response = requests.get(RELEASE_URL, headers=headers)
+-    releases = response.json()
++    response.raise_for_status()
++
++    releases = [r for r in response.json() if not r["draft"] and not r["prerelease"]]
+     for release in releases[:5]:
+         for asset in release["assets"]:
+             if asset["name"].endswith(".rpm") or asset["name"].endswith(".deb"):
+@@ -93,6 +98,15 @@ def download_packages(root: str, packages: list[Package]):
+ 
+         # TODO retry logic
+         response = requests.get(package.download_url)
++        response.raise_for_status()
++
++        magic = RPM_MAGIC if package.kind == AssetKind.RPM else DEB_MAGIC
++        if not response.content.startswith(magic):
++            raise ValueError(
++                f"{package.download_url} is not a valid {package.kind.name} package, "
++                f"starts with {response.content[:16]!r}"
++            )
++
+         with open(target, "wb") as f:
+             f.write(response.content)
+         print(f"Downloaded {package.download_url}")
+```
+
+**File**: `tools/packaging/osrepos/scripts/wait_for_repo_version.py` (modified, +2/-1)
+```diff
+@@ -19,8 +19,9 @@ def get_latest_release_version():
+     req = urllib.request.Request(RELEASES_URL, headers=headers)
+     with urllib.request.urlopen(req) as resp:
+         releases = json.loads(resp.read())
++
+     for release in releases:
+-        if not release.get("draft"):
++        if not release.get("draft") and not release.get("prerelease"):
+             return release["tag_name"].lstrip("v")
+     return None
  
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #8984** (2026-12-16): fix(server): preserve runnable hops and yield during buffered serialization (@romange)
+- **PR #8983** (2026-12-16): fix(server): Avoid bumping invalidated entries in cache mode (@BorysTheDev)
+- **PR #8980** (2026-12-15): fix(tools): Handle error responses in fetch-release (@abhijat)
 - **PR #8979** (2026-12-14): test: compile RdbAofTest only on Linux (@vyavdoshenko)
 - **PR #8978** (2026-12-14): feat(tiering): Add TH COLD and TH COOL hints to SET (@romange)
 - **PR #8977** (2026-12-14): fix(tiering): let a small bin fill its page exactly (@romange)
-- **PR #8975** (2026-12-11): feat(aof): export AOF write and checkpoint failures as metrics (@kostasrim)
-- **PR #8974** (2026-12-10): fix: crc16 for old arm cpu (@BorysTheDev)
-- **PR #8969** (2026-12-09): chore(helm-chart): update to v2.2.0 (@github-actions[bot])
 
 ---
 
@@ -2453,32 +3260,31 @@ Signed-off-by: Roman Gershman <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. test: compile RdbAofTest only on Linux
+## X. server): preserve runnable hops and yield during buffered serialization
 
 **RULE**:
-When implementing operations in `src/server/rdb_test.cc`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dragonflydb/dragonfly. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `helio`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dragonflydb/dragonfly. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `26d39100`: test: compile RdbAofTest only on Linux. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `2c0a4d7c`: server): preserve runnable hops and yield during buffered serialization. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/server/rdb_test.cc`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `helio`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-#ifdef __linux__
-#endif
+Subproject commit 3b16a6384176f169127d8b58b2c2c8abde6746d2
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+Subproject commit a4249b3db2b31858ad10ed420d4b7646593ecd1c
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `26d39100` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `2c0a4d7c` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

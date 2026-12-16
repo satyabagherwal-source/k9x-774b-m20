@@ -24283,5 +24283,20 @@
     "downloads": 638,
     "qualityScore": 2898,
     "discoveredAt": "2026-12-16T09:44:39.377Z"
+  },
+  {
+    "name": "omega",
+    "fullName": "future-agi/omega",
+    "url": "https://github.com/future-agi/omega",
+    "type": "github",
+    "domain": "ai-agents",
+    "description": "Next-generation open-source framework for long-running, self-improving autonomous AI agents and agent teams (Apache-2.0)",
+    "stars": 1332,
+    "forks": 48,
+    "openIssues": 131,
+    "language": "TypeScript",
+    "qualityScore": 1130,
+    "verifiedOrg": false,
+    "discoveredAt": "2026-12-16T17:39:28.367Z"
   }
 ]

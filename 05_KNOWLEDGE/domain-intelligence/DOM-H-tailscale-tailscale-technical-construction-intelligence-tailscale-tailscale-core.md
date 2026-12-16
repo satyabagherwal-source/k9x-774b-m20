@@ -4,24 +4,24 @@
 {
   "source_repository": "tailscale/tailscale",
   "source_url": "https://github.com/tailscale/tailscale",
-  "source_version": "3970a748",
+  "source_version": "913b5165",
   "license": "BSD-3-Clause",
-  "timestamp": "2026-12-13T05:04:38.916Z",
+  "timestamp": "2026-12-16T17:43:32.756Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-tailscale-tailscale",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [tailscale/tailscale](https://github.com/tailscale/tailscale) (Revision: `3970a748`).  
-> **License**: BSD-3-Clause | **Timestamp**: `2026-12-13T05:04:38.916Z`  
+> **Provenance**: Harvested from [tailscale/tailscale](https://github.com/tailscale/tailscale) (Revision: `913b5165`).  
+> **License**: BSD-3-Clause | **Timestamp**: `2026-12-16T17:43:32.756Z`  
 > **Learning ID**: `learn-github-tailscale-tailscale`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), B (Product Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 58%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 61%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from tailscale/tailscale:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tailscale-tailscale-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tailscale/tailscale](https://github.com/tailscale/tailscale))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-13T05:04:36.956Z  
+> **Harvest Timestamp**: 2026-12-16T17:43:30.943Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: The easiest, most secure way to use WireGuard and 2FA.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 40733 stars
+- **Stars / Engagement**: 40926 stars
 
 ---
 
@@ -814,11 +814,11 @@ export const sessionStateStorage: IPNStateStorage = {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #23147** (2026-12-13): **Exit node killswitch blocks IPv6 Router Advertisements on Windows**
-  *Symptoms*: With an exit node in use on Windows, inbound Router Advertisements (and Redirects) from the LAN router are dropped, so IPv6 default routes and SLAAC addresses stop being refreshed.  `permitNDP` in `wf/firewall.go` ignores the remote address it is passed and always matches `ff02::2`. For RAs and Redirects that should be a source in `fe80::/10`, so those two rules never match. It has been like this since 7027fa06c3 (#1751).  It only shows when no link-local prefix is among the permitted local routes; with "allow LAN access" and a `fe80::/64` route, the local-route permits hide it.
+- **Issue #23231** (2026-12-16): **tvOS: can't register an Apple TV with a custom coordination server (Headscale) by any method**
+  *Symptoms*: ### What is the issue?  Fresh install of Tailscale on an Apple TV, trying to join a Headscale server (v0.29.8, `https://<coordination server>`). Every login path fails, and the server never sees a single request from the Apple TV, so it looks like the app gives up before it talks to the control server. iPhone, iPad and Mac clients on the same Headscale server sign in fine, including the same person's iPhone.  What we tried, in order:  1. Opened the app, Install VPN configuration -> Allow, then set `https://connect.playerof.games` under Settings > Apps > Tailscale > Alternate coordination server URL. The QR code still points at login.tailscale.com (the Google sign-in page), same as #16083. 2. Reset Keychain on, restarted the Apple TV, reopened. Still login.tailscale.com. 3. Deleted the app, reinstalled, set the URL *before* first launch. Install VPN configuration now does nothing, same as #20844. 4. Cleared the URL, installed the VPN configuration, set the URL again, Reset Keychain, restart. Requesting the QR code just shows a spinner forever (looks like #23196). 5. Auth key (Headscale pre-auth key, single use), with the URL still set in Settings. Entering the URL in the auth key screen's server field too gives "custom coordination servers are not allowed on this device". Leaving that field empty: a spinner for about a second, then nothing. The key was never used and Headscale logged nothing.  The address was double checked. #16083 says this was fixed in 1.102.1, but this is a
 
-- **Issue #23120** (2026-12-12): **VC 299393140 of the `arm64_v8a` APK `SigAbrt`’d, via `Si_tKill`, on `FP5:15/AQ3A.240912.001/VT34`.**
-  *Symptoms*: ### What is the issue?  ~~~ASM 2026-12-07 18:35:01.192 10415 26764 26764 com.tailscale.ipn DEBUG: *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** 2026-12-07 18:35:01.192 10415 26764 26764 com.tailscale.ipn DEBUG: Build fingerprint: 'Fairphone/FP5/FP5:15/AQ3A.240912.001/VT34:user/release-keys' 2026-12-07 18:35:01.192 10415 26764 26764 com.tailscale.ipn DEBUG: Revision: '0' 2026-12-07 18:35:01.192 10415 26764 26764 com.tailscale.ipn DEBUG: ABI: 'arm64' 2026-12-07 18:35:01.192 10415 26764 26764 com.tailscale.ipn DEBUG: Timestamp: 2026-12-07 18:35:00.113316468+0000 2026-12-07 18:35:01.192 10415 26764 26764 com.tailscale.ipn DEBUG: Process uptime: 18716s 2026-12-07 18:35:01.192 10415 26764 26764 com.tailscale.ipn DEBUG: Cmdline: com.tailscale.ipn 2026-12-07 18:35:01.192 10415 26764 26764 com.tailscale.ipn DEBUG: pid: 9567, tid: 9614, name: Thread-21  >>> com.tailscale.ipn <<< 2026-12-07 18:35:01.192 10415 26764 26764 com.tailscale.ipn DEBUG: uid: 10415 2026-12-07 18:35:01.192 10415 26764 26764 com.tailscale.ipn DEBUG: signal 6 (SIGABRT), code -6 (SI_TKILL), fault addr -------- 2026-12-07 18:35:01.192 10415 26764 26764 com.tailscale.ipn DEBUG:     x0  0000000000000000  x1  000000000000258e  x2  0000000000000006  x3  0000000000000008 2026-12-07 18:35:01.192 10415 26764 26764 com.tailscale.ipn DEBUG:     x4  0000000000000001  x5  0000000000000001  x6  0000000000000000  x7  0000000000000000 2026-12-07 18:35:01.192 10415 26764 26764 com.tailscale.ipn DEBUG:     x8  0000
+- **Issue #23213** (2026-12-16): **version 1.106.6 crashing on android**
+  *Symptoms*: ### What is the issue?  My devices just updated to 1.106.6 and it started crashing immediately. I uninstalled and reinstalled the app with the same effect. I back-dated to 1.106.5 and the app runs just fine. This is on both a Samsung tablet running Android 16 and a Google phone running Android 17.   ### Steps to reproduce  Upgrade the Android version. The app immediately crashes.   ### Are there any recent changes that introduced the issue?  Upgraded from 1.106.5 to 1.106.6.   ### OS  Android  ### OS version  16 & 17  ### Tailscale version  1.106.6  ### Other software  _No response_  ### Bug report  _No response_
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -835,214 +835,319 @@ export const sessionStateStorage: IPNStateStorage = {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d9790ed3` (2026-07-20)
-**Commit Message**: safeweb: fix misspelled Referrer-Policy response header
+### Incident Patch 1: `913b5165` (2026-12-11)
+**Commit Message**: wgengine/magicsock: add clientmetrics for disco & wg DERP drops
 
-serveBrowser set the header under the name Referer-Policy, but the
-response header browsers honor is Referrer-Policy; the single-r
-spelling only exists as the legacy request header. Browsers ignored
-the misspelled name and fell back to their default policy, so the
-same-origin policy the package documents never took effect. Fix the
-name in serveBrowser and the doc comments, and update the test to
-assert the correct header so it fails without the code change.
+Updates tailscale/corp#53293
 
-Updates #cleanup
+Signed-off-by: Jordan Whited <[REDACTED_EMAIL]>
 
-Signed-off-by: basavaraj-sm05 <[REDACTED_EMAIL]>
-
-**File**: `safeweb/http.go` (modified, +3/-3)
+**File**: `wgengine/magicsock/magicsock.go` (modified, +30/-10)
 ```diff
-@@ -6,7 +6,7 @@
- // used in place of an http.Server. A safeweb.Server adds mitigations for
- // Cross-Site Request Forgery (CSRF) attacks, and annotates requests with
- // appropriate Cross-Origin Resource Sharing (CORS), Content-Security-Policy,
--// X-Content-Type-Options, and Referer-Policy headers.
-+// X-Content-Type-Options, and Referrer-Policy headers.
- //
- // To use safeweb, the application must separate its "browser" routes from "API"
- // routes, with each on its own http.ServeMux. When serving requests, the
-@@ -24,7 +24,7 @@
- // In addition, browser routes will also have the following applied:
- //   - Content-Security-Policy header that disallows inline scripts, framing, and third party resources.
- //   - X-Content-Type-Options header on responses set to "nosniff" to prevent MIME type sniffing attacks.
--//   - Referer-Policy header set to "same-origin" to prevent leaking referrer information to third parties.
-+//   - Referrer-Policy header set to "same-origin" to prevent leaking referrer information to third parties.
- //
- // By default the Content-Security-Policy header will disallow inline styles.
- // This can be overridden by setting the CSPAllowInlineStyles field to true in
-@@ -376,7 +376,7 @@ func (s *Server) serveAPI(w http.ResponseWriter, r *http.Request) {
- func (s *Server) serveBrowser(w http.ResponseWriter, r *http.Request) {
- 	w.Header().Set("Content-Security-Policy", s.csp)
- 	w.Header().Set("X-Content-Type-Options", "nosniff")
--	w.Header().Set("Referer-Policy", "same-origin")
-+	w.Header().Set("Referrer-Policy", "same-origin")
- 	w.Header().Set("Cross-Origin-Opener-Policy", "same-origin")
- 	if s.SecureContext {
- 		w.Header().Set("Strict-Transport-Security", cmp.Or(s.StrictTransportSecurityOptions, DefaultStrictTransportSecurityOptions))
-```
-
-**File**: `safeweb/http_test.go` (modified, +12/-12)
-```diff
-@@ -336,21 +336,21 @@ func TestCSRFCookieSecureMode(t *testing.T) {
+@@ -1818,14 +1818,24 @@ func (c *Conn) sendAddr(addr netip.AddrPort, pubKey key.NodePublic, b []byte, is
+ 			return true, nil
+ 		default:
+ 			select {
+-			case <-ch:
++			case headDroppedPkt := <-ch:
+ 				metricSendDERPDropped.Add(1)
++				if headDroppedPkt.isDisco {
++					metricSendDERPDroppedDisco.Add(1)
++				} else if looksLikeHandshakeMsg(headDroppedPkt.b) {
++					metricSendDERPDroppedWGHandshake.Add(1)
++				}
+ 			default:
+ 			}
+ 		}
+ 	}
+ 	// gave up after 3 write attempts
+ 	metricSendDERPErrorQueue.Add(1)
++	if isDisco {
++		metricSendDERPErrorQueueDisco.Add(1)
++	} else if looksLikeHandshakeMsg(pkt) {
++		metricSendDERPErrorQueueWGHandshake.Add(1)
++	}
+ 	// Too many writes queued. Drop packet.
+ 	return false, errDropDerpPacket
+ }
+@@ -1936,6 +1946,12 @@ func (c *Conn) mkReceiveFunc(cfg udpReceiveConfig) conn.ReceiveFunc {
  	}
  }
  
--func TestRefererPolicy(t *testing.T) {
-+func TestReferrerPolicy(t *testing.T) {
- 	tests := []struct {
--		name              string
--		browserRoute      bool
--		wantRefererPolicy bool
-+		name               string
-+		browserRoute       bool
-+		wantReferrerPolicy bool
- 	}{
- 		{
--			name:              "BrowserMux-gets-Referer-Policy",
--			browserRoute:      true,
--			wantRefererPolicy: true,
-+			name:               "BrowserMux-gets-Referrer-Policy",
-+			browserRoute:       true,
-+			wantReferrerPolicy: true,
- 		},
- 		{
--			name:              "APIMux-no-Referer-Policy",
--			browserRoute:      false,
--			wantRefererPolicy: false,
-+			name:               "APIMux-no-Referrer-Policy",
-+			browserRoute:       false,
-+			wantReferrerPolicy: false,
- 		},
++// looksLikeHandshakeMsg returns true if b looks like a WireGuard initiation
++// or response message, otherwise it returns false.
++func looksLikeHandshakeMsg(b []byte) bool {
++	return looksLikeInitiationMsg(b) || looksLikeResponseMsg(b)
++}
++
+ // looksLikeInitiationMsg returns true if b looks like a WireGuard initiation
+ // message, otherwise it returns false.
+ func looksLikeInitiationMsg(b []byte) bool {
+@@ -2008,7 +2024,7 @@ func (c *Conn) receiveIP(b []byte, ipp netip.AddrPort, cache *epAddrEndpointCach
+ 		if isGeneveEncap {
+ 			offset = packet.GeneveFixedHeaderLength
+ 		}
+-		if looksLikeInitiationMsg(b[offset:]) || looksLikeResponseMsg(b[offset:]) {
++		if looksLikeHandshakeMsg(b[offset:]) {
+ 			return false, false
+ 		}
  	}
+@@ -4545,14 +4561,18 @@ var (
+ 	metricUpdateEndpoints = clientmetric.NewCounter("magicsock_update_endpoints")
  
-@@ -377,8 +377,8 @@ func TestRefererPolicy(t *testing.T) {
- 			s.h.Handler.ServeHTTP(w, req)
- 			resp := w.Result()
+ 	// Sends (data or disco)
+-	metricSendDERPQueued      = clientmetric.NewCounter("magicsock_send_derp_queued")
+-	metricSendDERPErrorChan   = clientmetric.NewCounter("magicsock_send_derp_error_chan")
+-	metricSendDERPErrorClosed = clientmetric.NewCounter("magicsock_send_derp_error_closed")
+-	metricSendDERPErrorQueue  = clientmetric.NewCounter("magicsock_send_derp_error_queue")
+-	metricSendDERPDropped     = clientmetric.NewCounter("magicsock_send_derp_dropped")
+-	metricSendUDPError        = clientmetric.NewCounter("magicsock_send_udp_error")
+-	metricSendPeerRelayError  = clientmetric.NewCounter("magicsock_send_peer_relay_error")
+-	metricSendDERPError       = clientmetric.NewCounter("magicsock_send_derp_error")
++	metricSendDERPQueued                = clientmetric.NewCounter("magicsock_send_derp_queued")
++	metricSendDERPErrorChan             = clientmetric.NewCounter("magicsock_send_derp_error_chan")
++	metricSendDERPErrorClosed           = clientmetric.NewCounter("magicsock_send_derp_error_closed")
++	metricSendDERPErrorQueue            = clientmetric.NewCounter("magicsock_send_derp_error_queue")
++	metricSendDERPErrorQueueDisco       = clientmetric.NewCounter("magicsock_send_derp_error_queue_disco")
++	metricSendDERPErrorQueueWGHandshake = clientmetric.NewCounter("magicsock_send_derp_error_queue_wg_handshake")
++	metricSendDERPDropped               = clientmetric.NewCounter("magicsock_send_derp_dropped")
++	metricSendDERPDroppedDisco          = clientmetric.NewCounter("magicsock_send_derp_dropped_disco")
++	metricSendDERPDroppedWGHandshake    = clientmetric.NewCounter("magicsock_send_derp_dropped_wg_handshake")
++	metricSendUDPError                  = clientmetric.NewCounter("magicsock_send_udp_error")
++	metricSendPeerRelayError            = clientmetric.NewCounter("magicsock_send_peer_relay_error")
++	metricSendDERPError                 = clientmetric.NewCounter("magicsock_send_derp_error")
  
--			if (resp.Header.Get("Referer-Policy") == "") == tt.wantRefererPolicy {
--				t.Fatalf("referer policy want: %v; got: %v", tt.wantRefererPolicy, resp.Header.Get("Referer-Policy"))
-+			if (resp.Header.Get("Referrer-Policy") == "") == tt.wantReferrerPolicy {
-+				t.Fatalf("referrer policy want: %v; got: %v", tt.wantReferrerPolicy, resp.Header.Get("Referrer-Policy"))
- 			}
- 		})
- 	}
+ 	// Total UDP read errors.
+ 	metricRecvUDPError = clientmetric.NewCounter("magicsock_recv_udp_error")
 ```
 
 ---
 
-### Incident Patch 2: `34e0ff94` (2026-11-11)
-**Commit Message**: cmd/tailscale/cli: honor --socket in debug local-creds
+### Incident Patch 2: `b9dd394a` (2026-12-16)
+**Commit Message**: ipn/localapi: stream watch notification JSON (#23221)
 
-Use the configured local client socket in the generated curl command.
-Add a Linux regression test covering default and custom socket paths.
+Encode watch notifications directly to the response writer instead of
+buffering each complete JSON message. Preserve v1 JSON options and
+newline framing, and stop the watch on encoding or write errors.
 
-Fixes #14613
+For 5,000-peer initial status notifications on darwin/arm64, encoding
+allocations fall from 3.12 MB to 1.01 MB with ordinary buffer reuse,
+and from 22.12 MB to 1.02 MB with cold pools.
 
-Change-Id: I089b1cf98b223ceba8f5f08f54b1f5981c76d5b6
-Signed-off-by: Alex Castillo <[REDACTED_EMAIL]>
+Updates tailscale/corp#53470
 
-**File**: `cmd/tailscale/cli/debug.go` (modified, +1/-2)
+Change-Id: I9af0e39b5b8d7b77aa558ff7b46b7d0691ac5a12
+
+Signed-off-by: Taylor <[REDACTED_EMAIL]>
+
+**File**: `ipn/localapi/localapi.go` (modified, +13/-2)
 ```diff
-@@ -44,7 +44,6 @@ import (
- 	"tailscale.com/net/netutil"
- 	"tailscale.com/net/tsaddr"
- 	"tailscale.com/net/tsdial"
--	"tailscale.com/paths"
- 	"tailscale.com/safesocket"
- 	"tailscale.com/tailcfg"
- 	"tailscale.com/types/key"
-@@ -520,7 +519,7 @@ func runLocalCreds(ctx context.Context, args []string) error {
- 		runLocalAPIProxy()
- 		return nil
- 	}
--	printf("curl --unix-socket %s http://local-tailscaled.sock/localapi/v0/status\n", paths.DefaultTailscaledSocket())
-+	printf("curl --unix-socket %s http://local-tailscaled.sock/localapi/v0/status\n", localClient.Socket)
- 	return nil
+@@ -10,6 +10,7 @@ import (
+ 	"context"
+ 	"crypto/subtle"
+ 	"encoding/json"
++	jsonv2 "encoding/json/v2"
+ 	"errors"
+ 	"fmt"
+ 	"io"
+@@ -915,9 +916,8 @@ func (h *Handler) serveWatchIPNBus(w http.ResponseWriter, r *http.Request) {
+ 
+ 	w.Header().Set("Content-Type", "application/json")
+ 	ctx := r.Context()
+-	enc := json.NewEncoder(w)
+ 	h.b.WatchNotificationsAs(ctx, h.Actor, mask, f.Flush, func(roNotify *ipn.Notify) (keepGoing bool) {
+-		err := enc.Encode(roNotify)
++		err := encodeWatchNotification(w, roNotify)
+ 		if err != nil {
+ 			if !neterror.IsClosedPipeError(err) {
+ 				h.logf("json.Encode: %v", err)
+@@ -929,6 +929,17 @@ func (h *Handler) serveWatchIPNBus(w http.ResponseWriter, r *http.Request) {
+ 	})
  }
  
++// encodeWatchNotification streams a newline-delimited notification without
++// buffering the entire peer list as JSON. Preserve the existing v1 wire format.
++// On error the caller must close the watch: a partial record may have been sent.
++func encodeWatchNotification(w io.Writer, n *ipn.Notify) error {
++	if err := jsonv2.MarshalWrite(w, n, json.DefaultOptionsV1()); err != nil {
++		return err
++	}
++	_, err := io.WriteString(w, "\n")
++	return err
++}
++
+ // serveResumeIPNBus resumes a suspended watch-ipn-bus session.
+ // See [ipn.NotifySuspendWhenBehind].
+ func (h *Handler) serveResumeIPNBus(w http.ResponseWriter, r *http.Request) {
 ```
 
-**File**: `cmd/tailscale/cli/debug_test.go` (added, +36/-0)
+**File**: `ipn/localapi/watch_encode_test.go` (added, +176/-0)
 ```diff
-@@ -0,0 +1,36 @@
+@@ -0,0 +1,176 @@
 +// Copyright (c) Tailscale Inc & contributors
 +// SPDX-License-Identifier: BSD-3-Clause
 +
-+package cli
++package localapi
 +
 +import (
 +	"bytes"
-+	"context"
-+	"io"
++	"encoding/json"
++	"errors"
++	"fmt"
++	"net/netip"
 +	"runtime"
 +	"testing"
++	"time"
 +
-+	"tailscale.com/paths"
-+	"tailscale.com/tstest"
++	"tailscale.com/ipn"
++	"tailscale.com/ipn/ipnstate"
++	"tailscale.com/tailcfg"
++	"tailscale.com/tstest/largetailnet"
++	"tailscale.com/types/key"
 +)
 +
-+func TestLocalCredsSocket(t *testing.T) {
-+	if runtime.GOOS != "linux" {
-+		t.Skip("tests the Linux Unix socket output")
++func memoryNotifyFixtures(count int) map[string]*ipn.Notify {
++	peers := make([]*tailcfg.Node, 0, count)
++	status := &ipnstate.Status{Peer: make(map[key.NodePublic]*ipnstate.PeerStatus)}
++	for i := range count {
++		n := largetailnet.MakePeer(tailcfg.NodeID(i+2), largetailnet.SelfUserID)
++		n.LastSeen = new(time.Unix(1700000000, 0).UTC())
++		peers = append(peers, n)
++		status.Peer[n.Key] = &ipnstate.PeerStatus{
++			ID: n.StableID, NodeID: n.ID, PublicKey: n.Key,
++			HostName: fmt.Sprintf("peer-%d<&>\u2028", i), DNSName: n.Name,
++			UserID: n.User, LastSeen: *n.LastSeen,
++			TailscaleIPs: []netip.Addr{n.Addresses[0].Addr()},
++		}
 +	}
-+	for _, socket := range []string{paths.DefaultTailscaledSocket(), "local/foo.sock"} {
-+		t.Run(socket, func(t *testing.T) {
-+			var out bytes.Buffer
-+			tstest.Replace[io.Writer](t, &Stdout, &out)
-+			tstest.Replace(t, &localClient.Socket, paths.DefaultTailscaledSocket())
-+			tstest.Replace(t, &localClient.UseSocketOnly, false)
-+			if err := newRootCmd().ParseAndRun(context.Background(), []string{"--socket", socket, "debug", "local-creds"}); err != nil {
-+				t.Fatal(err)
++	return map[string]*ipn.Notify{
++		"initial":      {InitialStatus: status},
++		"changed":      {PeersChanged: peers},
++		"empty":        {},
++		"empty-slices": {PeersChanged: []*tailcfg.Node{}, PeersRemoved: []tailcfg.NodeID{}},
++	}
++}
++
++func TestMemoryNotifyStreamingCompatibility(t *testing.T) {
++	for name, n := range memoryNotifyFixtures(3500) {
++		t.Run(name, func(t *testing.T) {
++			var baseline, candidate bytes.Buffer
++			// Two records check newline framing as well as exact wire bytes.
++			for range 2 {
++				if err := json.NewEncoder(&baseline).Encode(n); err != nil {
++					t.Fatal(err)
++				}
++				if err := encodeWatchNotification(&candidate, n); err != nil {
++					t.Fatal(err)
++				}
 +			}
-+			want := "curl --unix-socket " + socket + " http://local-tailscaled.sock/localapi/v0/status\n"
-+			if got := out.String(); got != want {
-+				t.Errorf("output = %q; want %q", got, want)
++			if !bytes.Equal(baseline.Bytes(), candidate.Bytes()) {
++				t.Fatalf("wire bytes differ: baseline=%d candidate=%d", baseline.Len(), candidate.Len())
 +			}
 +		})
 +	}
 +}
-```
-
----
-
-### Incident Patch 3: `0f90d6bd` (2026-06-06)
-**Commit Message**: cmd/tailscale/tailscaled: fix linux panic on install-system-daemon
-
-`subCommands[sub]` returns a pointer variable, which will never be `nil`
-here; in order to check if the requested subcommand has been defined, we
-must dereference the returned pointer variable to see whether the value it
-points to is `nil`.
-
-On Linux `tailscaled install-system-daemon` panics when it subsequently
-attempts to execute the `nil` function instead of returning an error
-message saying the command is not available, e.g.:
-```
-panic: runtime error: invalid memory address or nil pointer dereference
-[signal SIGSEGV: segmentation violation code=0x1 addr=0x0 pc=0xffaa1f]
-```
-
-Signed-off-by: Seth Milliken <[REDACTED_EMAIL]>
-
-**File**: `cmd/tailscaled/tailscaled.go` (modified, +1/-1)
-```diff
-@@ -253,7 +253,7 @@ store state on filesystem.`)
- 	if len(os.Args) > 1 {
- 		sub := os.Args[1]
- 		if fp, ok := subCommands[sub]; ok {
--			if fp == nil {
-+			if *fp == nil {
- 				log.SetFlags(0)
- 				log.Fatalf("%s not available on %v", sub, runtime.GOOS)
- 			}
++
++type memoryFailWriter struct {
++	err error
++}
++
++func (w memoryFailWriter) Write([]byte) (int, error) { return 0, w.err }
++
++func TestMemoryNotifyStreamingWriteError(t *testing.T) {
++	want := errors.New("disconnected consumer")
++	if err := encodeWatchNotification(memoryFailWriter{want}, &ipn.Notify{}); !errors.Is(err, want) {
++		t.Fatalf("got %v, want %v", err, want)
++	}
++}
++
++type memoryWriteFunc func([]byte) (int, error)
++
++func (f memoryWriteFunc) Write(p []byte) (int, error) { return f(p) }
++
++func TestMemoryNotifyStreamingPartialWrite(t *testing.T) {
++	n := memoryNotifyFixtures(3500)["changed"]
++	var baseline bytes.Buffer
++	if err := json.NewEncoder(&baseline).Encode(n); err != nil {
++		t.Fatal(err)
++	}
++	for _, limit := range []int{8192, baseline.Len() - 1} {
++		t.Run(fmt.Sprint(limit), func(t *testing.T) {
++			var accepted bytes.Buffer
++			want := errors.New("consumer disconnected mid-record")
++			failed := false
++			writer := memoryWriteFunc(func(p []byte) (int, error) {
++				if failed {
++					t.Fatal("attempted write after failure")
++				}
++				remaining := limit - accepted.Len()
++				if len(p) > remaining {
++					accepted.Write(p[:remaining])
++					failed = true
++					return remaining, want
++				}
++				return accepted.Write(p)
++			})
++			if err := encodeWatchNotification(writer, n); !errors.Is(err, want) {
++				t.Fatalf("got %v, want %v", err, want)
++			}
++			if !bytes.Equal(accepted.Bytes(), baseline.Bytes()[:limit]) {
++				t.Fatal("partial record differs from expected prefix")
++			}
++			if bytes.ContainsRune(accepted.Bytes(), '\n') {
++				t.Fatal("failed record must not have a newline terminator")
++			}
++		})
++	}
++}
++
++// This sink retains no output. maxWrite measures write granularity, NOT peak
++// memory; B/op measures total allocations, NOT retained heap or device footprint.
++type memoryEncodingSink struct {
++	bytes, writes, maxWrite int64
++}
++
++func (w *memoryEncodingSink) Write(p []byte) (int, error) {
++	w.bytes += int64(len(p))
++	w.writes++
++	w.maxWrite = max(w.maxWrite, int64(len(p)))
++	return len(p), nil
++}
++
++func BenchmarkMemoryNotifyEncoding(b *testing.B) {
++	benchmarkMemoryNotifyEncoding(b, false)
++}
++
++// Clear sync.Pool's current and victim caches outside the measured operation.
++// This isolates allocation cost without buffer reuse. It does not simulate
++// device footprint, concurrent map work, or GC during encoding.
++func BenchmarkMemoryNotifyEncodingCold(b *testing.B) {
++	benchmarkMemoryNotifyEncoding(b, true)
++}
++
++func benchmarkMemoryNotifyEncoding(b *testing.B, cold bool) {
++	for _, count := range []int{3500, 5000} {
++		fixtures := memoryNotifyFixtures(count)
++		for _, kind := range []string{"initial", "changed"} {
++			n := fixtures[kind]
++			for _, mode := range []string{"buffered", "streaming"} {
++				b.Run(fmt.Sprintf("%d/%s/%s", count, kind, mode), func(b *testing.B) {
++					var sink memoryEncodingSink
++					enc := json.NewEncoder(&sink)
++					encode := enc.Encode
++					if mode == "streaming" {
++						encode = func(v any) error { return encodeWatchNotification(&sink, v.(*ipn.Notify)) }
++					}
++			
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #23163** (2026-12-13): util/eventbus/eventbuscheck: speed up whole-module type checking (@bradfitz)
-- **PR #23155** (2026-12-12): tool/listpkgs: fix --affected-by-tag for external test packages (@bradfitz)
-- **PR #23150** (2026-12-13): clientupdate: fall back to the tarball on QNAP outside the App Center (@misal1337)
-- **PR #23149** (2026-12-12): ipn/ipnlocal: expose tailscaled build version in user metrics (@eth2353)
-- **PR #23148** (2026-12-13): wf: permit inbound router advertisements and redirects from link-local addresses (@nickkhyl)
-- **PR #23146** (2026-12-12): go.mod: bump github.com/tailscale/wf (@tailscale-code-updater[bot])
+- **PR #23257** (closed): tsnet,ipn/ipnlocal,net/memnet: keep ListenService listeners off the host network (@bcreane)
+- **PR #23229** (closed): cmd/k8s-operator: advertise sole-owner HTTPS-only HA Ingress without a cert (@chrisjhchung)
+- **PR #23222** (2026-12-16): wgengine/magicsock: store single discovery-key owners inline (@hiimtmac)
+- **PR #23221** (2026-12-16): ipn/localapi: stream watch notification JSON (@hiimtmac)
+- **PR #23220** (closed): ipn: avoid temporary peer status allocations during merging (@hiimtmac)
+- **PR #23217** (2026-12-16): wgengine/magicsock: allocate endpoint state map lazily (@hiimtmac)
 
 ---
 
@@ -1062,35 +1167,63 @@ Signed-off-by: Seth Milliken <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. safeweb: fix misspelled Referrer-Policy response header
+## X. wgengine/magicsock: add clientmetrics for disco & wg DERP drops
 
 **RULE**:
-When implementing operations in `safeweb/http.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tailscale/tailscale. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `wgengine/magicsock/magicsock.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tailscale/tailscale. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d9790ed3`: safeweb: fix misspelled Referrer-Policy response header. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `913b5165`: wgengine/magicsock: add clientmetrics for disco & wg DERP drops. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `safeweb/http.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `wgengine/magicsock/magicsock.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-// X-Content-Type-Options, and Referrer-Policy headers.
-//   - Referrer-Policy header set to "same-origin" to prevent leaking referrer information to third parties.
-	w.Header().Set("Referrer-Policy", "same-origin")
+			case headDroppedPkt := <-ch:
+				if headDroppedPkt.isDisco {
+					metricSendDERPDroppedDisco.Add(1)
+				} else if looksLikeHandshakeMsg(headDroppedPkt.b) {
+					metricSendDERPDroppedWGHandshake.Add(1)
+				}
+	if isDisco {
+		metricSendDERPErrorQueueDisco.Add(1)
+	} else if looksLikeHandshakeMsg(pkt) {
+		metricSendDERPErrorQueueWGHandshake.Add(1)
+	}
+// looksLikeHandshakeMsg returns true if b looks like a WireGuard initiation
+// or response message, otherwise it returns false.
+func looksLikeHandshakeMsg(b []byte) bool {
+	return looksLikeInitiationMsg(b) || looksLikeResponseMsg(b)
+}
+
+		if looksLikeHandshakeMsg(b[offset:]) {
+	metricSendDERPQueued                = clientmetric.NewCounter("magicsock_send_derp_queued")
+	metricSendDERPErrorChan             = clientmetric.NewCounter("magicsock_send_derp_error_chan")
+	metricSendDERPErrorClosed           = clientmetric.NewCounter("magicsock_send_derp_error_closed")
+	metricSendDERPErrorQueue            = clientmetric.NewCounter("magicsock_send_derp_error_queue")
+	metricSendDERPErrorQueueDisco       = clientmetric.NewCounter("magicsock_send_derp_error_queue_disco")
+	metricSendDERPErrorQueueWGHandshake = clientmetric.NewCounter("magicsock_send_d
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// X-Content-Type-Options, and Referer-Policy headers.
-//   - Referer-Policy header set to "same-origin" to prevent leaking referrer information to third parties.
-	w.Header().Set("Referer-Policy", "same-origin")
+			case <-ch:
+		if looksLikeInitiationMsg(b[offset:]) || looksLikeResponseMsg(b[offset:]) {
+	metricSendDERPQueued      = clientmetric.NewCounter("magicsock_send_derp_queued")
+	metricSendDERPErrorChan   = clientmetric.NewCounter("magicsock_send_derp_error_chan")
+	metricSendDERPErrorClosed = clientmetric.NewCounter("magicsock_send_derp_error_closed")
+	metricSendDERPErrorQueue  = clientmetric.NewCounter("magicsock_send_derp_error_queue")
+	metricSendDERPDropped     = clientmetric.NewCounter("magicsock_send_derp_dropped")
+	metricSendUDPError        = clientmetric.NewCounter("magicsock_send_udp_error")
+	metricSendPeerRelayError  = clientmetric.NewCounter("magicsock_send_peer_relay_error")
+	metricSendDERPError       = clientmetric.NewCounter("magicsock_send_derp_error")
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d9790ed3` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `913b5165` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

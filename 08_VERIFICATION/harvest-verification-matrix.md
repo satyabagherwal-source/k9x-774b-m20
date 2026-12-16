@@ -19478,3 +19478,10 @@
 | `CYCLE-20261216-PFJR` | `2026-12-16T17:30:48.951Z` | `feathersjs/feathers` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14451` | Yes (`b71f505d...`) |
 | `CYCLE-20261216-PIVU` | `2026-12-16T17:30:53.274Z` | `zeromicro/go-zero` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14452` | Yes (`2f64e993...`) |
 | `CYCLE-20261216-PJQ1` | `2026-12-16T17:30:54.361Z` | `trufflesecurity/trufflehog` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14453` | Yes (`3f11e8dc...`) |
+| `CYCLE-20261216-5J2Z` | `2026-12-16T17:43:20.027Z` | `Diffuspace/Clover-35B-A3B-Preview` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-diffuspace-clover-35b-a3b-preview-learnings.md` | Yes (`ed516045...`) |
+| `CYCLE-20261216-5JRN` | `2026-12-16T17:43:20.915Z` | `future-agi/omega` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14454` | Yes (`c6ac9d6f...`) |
+| `CYCLE-20261216-5PES` | `2026-12-16T17:43:28.228Z` | `streetwriters/notesnook` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14455` | Yes (`a62793b6...`) |
+| `CYCLE-20261216-5QYQ` | `2026-12-16T17:43:30.242Z` | `goharbor/harbor` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14456` | Yes (`ee7cdb05...`) |
+| `CYCLE-20261216-5SMW` | `2026-12-16T17:43:32.408Z` | `tailscale/tailscale` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14457` | Yes (`2b644642...`) |
+| `CYCLE-20261216-5UUA` | `2026-12-16T17:43:35.266Z` | `dragonflydb/dragonfly` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14458` | Yes (`a074640c...`) |
+| `CYCLE-2026-12-16-PROJ-EVOLVE` | `2026-12-16T17:44:06.391Z` | `future-agi-omega` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-AB23455B` [Domain H] | Yes (`f1bc581c...`) |

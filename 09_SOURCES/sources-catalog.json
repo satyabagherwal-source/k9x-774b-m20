@@ -2833,10 +2833,10 @@
     "repository": "streetwriters/notesnook",
     "platform": "github",
     "sourceUrl": "https://github.com/streetwriters/notesnook",
-    "sourceVersion": "3acd8f70",
+    "sourceVersion": "3950391c",
     "license": "GPL-3.0",
-    "contentHash": "50b1e57ef9ad48ee145b9b5ba623e34afaf101f1043fb2deed883b288057df73",
-    "lastHarvestedAt": "2026-12-13T11:53:13.485Z",
+    "contentHash": "a62793b688be41ef39450e0c3c1a09ebfa540a9361fd9887a4daddfe20083ff5",
+    "lastHarvestedAt": "2026-12-16T17:43:28.232Z",
     "learningId": "learn-github-streetwriters-notesnook"
   },
   "kgateway-dev-kgateway": {
@@ -3583,10 +3583,10 @@
     "repository": "tailscale/tailscale",
     "platform": "github",
     "sourceUrl": "https://github.com/tailscale/tailscale",
-    "sourceVersion": "60bedf42",
+    "sourceVersion": "913b5165",
     "license": "BSD-3-Clause",
-    "contentHash": "6ff4ca8e8606384e0043bad1fcd6cebc4c4f1fdd6694675a1838dcc950228479",
-    "lastHarvestedAt": "2026-12-16T02:06:04.211Z",
+    "contentHash": "2b644642a9c8b7681f27b7f9b315ad6aab86fa8557ece27c15f5231840f6d398",
+    "lastHarvestedAt": "2026-12-16T17:43:32.414Z",
     "learningId": "learn-github-tailscale-tailscale"
   },
   "dingodb-dingo": {
@@ -6123,10 +6123,10 @@
     "repository": "dragonflydb/dragonfly",
     "platform": "github",
     "sourceUrl": "https://github.com/dragonflydb/dragonfly",
-    "sourceVersion": "26d39100",
+    "sourceVersion": "17e7cfaa",
     "license": "NOASSERTION",
-    "contentHash": "4d4b817ae779a27fa42eef3409082ada3a1b36a0deae01921701ee58976cd3ba",
-    "lastHarvestedAt": "2026-12-15T09:56:29.164Z",
+    "contentHash": "a074640c56e504f9dd928af51a6b87131b2f403335f5548c83460766f4154e6d",
+    "lastHarvestedAt": "2026-12-16T17:43:35.270Z",
     "learningId": "learn-github-dragonflydb-dragonfly"
   },
   "danielpetho-fancy": {
@@ -7183,10 +7183,10 @@
     "repository": "goharbor/harbor",
     "platform": "github",
     "sourceUrl": "https://github.com/goharbor/harbor",
-    "sourceVersion": "854dbca6",
+    "sourceVersion": "4d508560",
     "license": "Apache-2.0",
-    "contentHash": "b78084264ce6a109ae736ff7bee0caf47e284e6c5eb860454d6ef9c65cf69eb7",
-    "lastHarvestedAt": "2026-12-15T13:50:28.593Z",
+    "contentHash": "ee7cdb055bbb2a4157eaf8b675cb4eac950d8ba0d26bcca6a18fd7a08ca296da",
+    "lastHarvestedAt": "2026-12-16T17:43:30.246Z",
     "learningId": "learn-github-goharbor-harbor"
   },
   "joreilly-peopleinspace": {
@@ -11505,8 +11505,8 @@
     "sourceUrl": "https://huggingface.co/Diffuspace/Clover-35B-A3B-Preview",
     "sourceVersion": "hf-diffuspace-clover-35b-a3b-preview",
     "license": "Open-Source",
-    "contentHash": "66b152c44f69530fc53e44df1b4848b5fed2bcf6bfaae05631d0413a206c7e37",
-    "lastHarvestedAt": "2026-12-08T13:56:23.158Z",
+    "contentHash": "ed516045a23ae8de679d0e38adcbf6eeb5035d2c681e244cfdee132b9fa1d60c",
+    "lastHarvestedAt": "2026-12-16T17:43:20.031Z",
     "learningId": "learn-huggingface-diffuspace-clover-35b-a3b-preview"
   },
   "cherryhq-cherry-studio": {
@@ -14948,5 +14948,15 @@
     "contentHash": "89e04bf780d9c591b988213a69c9ab1279a2931e3c87314765835f2ba5facf52",
     "lastHarvestedAt": "2026-12-16T09:51:02.302Z",
     "learningId": "learn-huggingface-fishaudio-realtime1-mini-thinker"
+  },
+  "future-agi-omega": {
+    "repository": "future-agi/omega",
+    "platform": "github",
+    "sourceUrl": "https://github.com/future-agi/omega",
+    "sourceVersion": "f8d3e2e1",
+    "license": "Apache-2.0",
+    "contentHash": "c6ac9d6f2508e7637662f4006b8412d213c328eb5fdf99b6d0929cc4b056d022",
+    "lastHarvestedAt": "2026-12-16T17:43:20.919Z",
+    "learningId": "learn-github-future-agi-omega"
   }
 }

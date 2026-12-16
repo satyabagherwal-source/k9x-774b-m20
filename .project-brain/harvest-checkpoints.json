@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-16T17:30:54.380Z",
+  "last_updated": "2026-12-16T17:43:35.280Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -4386,14 +4386,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-streetwriters-notesnook",
-      "content_hash": "50b1e57ef9ad48ee145b9b5ba623e34afaf101f1043fb2deed883b288057df73",
-      "verified_at": "2026-12-13T11:53:13.494Z",
+      "content_hash": "a62793b688be41ef39450e0c3c1a09ebfa540a9361fd9887a4daddfe20083ff5",
+      "verified_at": "2026-12-16T17:43:28.242Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-13T11:53:13.494Z"
+      "last_updated": "2026-12-16T17:43:28.242Z"
     },
     "kgateway-dev/kgateway": {
       "repository": "kgateway-dev/kgateway",
@@ -5496,14 +5496,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-tailscale-tailscale",
-      "content_hash": "6ff4ca8e8606384e0043bad1fcd6cebc4c4f1fdd6694675a1838dcc950228479",
-      "verified_at": "2026-12-16T02:06:04.220Z",
+      "content_hash": "2b644642a9c8b7681f27b7f9b315ad6aab86fa8557ece27c15f5231840f6d398",
+      "verified_at": "2026-12-16T17:43:32.423Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T02:06:04.220Z"
+      "last_updated": "2026-12-16T17:43:32.423Z"
     },
     "dingodb/dingo": {
       "repository": "dingodb/dingo",
@@ -9306,14 +9306,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-dragonflydb-dragonfly",
-      "content_hash": "4d4b817ae779a27fa42eef3409082ada3a1b36a0deae01921701ee58976cd3ba",
-      "verified_at": "2026-12-15T09:56:29.173Z",
+      "content_hash": "a074640c56e504f9dd928af51a6b87131b2f403335f5548c83460766f4154e6d",
+      "verified_at": "2026-12-16T17:43:35.279Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-15T09:56:29.173Z"
+      "last_updated": "2026-12-16T17:43:35.279Z"
     },
     "danielpetho/fancy": {
       "repository": "danielpetho/fancy",
@@ -10821,14 +10821,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-goharbor-harbor",
-      "content_hash": "b78084264ce6a109ae736ff7bee0caf47e284e6c5eb860454d6ef9c65cf69eb7",
-      "verified_at": "2026-12-15T13:50:28.603Z",
+      "content_hash": "ee7cdb055bbb2a4157eaf8b675cb4eac950d8ba0d26bcca6a18fd7a08ca296da",
+      "verified_at": "2026-12-16T17:43:30.255Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-15T13:50:28.603Z"
+      "last_updated": "2026-12-16T17:43:30.255Z"
     },
     "joreilly/PeopleInSpace": {
       "repository": "joreilly/PeopleInSpace",
@@ -17301,14 +17301,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-diffuspace-clover-35b-a3b-preview",
-      "content_hash": "66b152c44f69530fc53e44df1b4848b5fed2bcf6bfaae05631d0413a206c7e37",
-      "verified_at": "2026-12-08T13:56:23.167Z",
+      "content_hash": "ed516045a23ae8de679d0e38adcbf6eeb5035d2c681e244cfdee132b9fa1d60c",
+      "verified_at": "2026-12-16T17:43:20.049Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T13:56:23.167Z"
+      "last_updated": "2026-12-16T17:43:20.049Z"
     },
     "CherryHQ/cherry-studio": {
       "repository": "CherryHQ/cherry-studio",
@@ -22634,6 +22634,21 @@
       "brain_readback": true,
       "knowledge_index_updated": true,
       "last_updated": "2026-12-16T09:51:02.312Z"
+    },
+    "future-agi/omega": {
+      "repository": "future-agi/omega",
+      "pipeline_mode": "CLOUD_HARVEST",
+      "stage": "VERIFIED",
+      "status": "VERIFIED_LEARNING",
+      "learning_id": "learn-github-future-agi-omega",
+      "content_hash": "c6ac9d6f2508e7637662f4006b8412d213c328eb5fdf99b6d0929cc4b056d022",
+      "verified_at": "2026-12-16T17:43:20.930Z",
+      "extracted": true,
+      "validated": true,
+      "brain_write": true,
+      "brain_readback": true,
+      "knowledge_index_updated": true,
+      "last_updated": "2026-12-16T17:43:20.930Z"
     }
   },
   "repos": {

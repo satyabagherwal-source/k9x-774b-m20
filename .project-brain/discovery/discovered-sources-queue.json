@@ -2,15 +2,15 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-16T17:31:04.469Z",
+  "updated_at": "2026-12-16T17:44:13.038Z",
   "stats": {
-    "total_discovered": 19376,
-    "approved_pending_harvest": 18431,
+    "total_discovered": 19390,
+    "approved_pending_harvest": 18444,
     "harvested_count": 0,
-    "rejected_count": 945,
+    "rejected_count": 946,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 18392,
-      "OFFICIAL_DOCUMENTATION": 561,
+      "COMMUNITY_AND_EXPERT": 18403,
+      "OFFICIAL_DOCUMENTATION": 564,
       "STANDARDS_AND_SPECIFICATIONS": 238,
       "ENGINEERING_BLOGS": 11,
       "SECURITY_ADVISORIES": 154,
@@ -419687,6 +419687,307 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/feathersjs-feathers-learnings.md",
         "fileName": "feathersjs-feathers-learnings.md"
+      }
+    },
+    "SRC-A9910425A545": {
+      "id": "SRC-A9910425A545",
+      "url": "https://github.com/future-agi/omega",
+      "title": "https://github.com/future-agi/omega",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-16T17:44:06.463Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/future-agi-omega-learnings.md",
+        "fileName": "future-agi-omega-learnings.md"
+      }
+    },
+    "SRC-A0E0F79C5599": {
+      "id": "SRC-A0E0F79C5599",
+      "url": "https://github.com/$REPOSITORY",
+      "title": "https://github.com/$REPOSITORY",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-16T17:44:06.654Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/future-agi-omega-learnings.md",
+        "fileName": "future-agi-omega-learnings.md"
+      }
+    },
+    "SRC-89DA94AB71C2": {
+      "id": "SRC-89DA94AB71C2",
+      "url": "https://docs.futureagi.com/docs/omega",
+      "title": "https://docs.futureagi.com/docs/omega",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "OFFICIAL_DOCUMENTATION",
+      "authorityTier": "AUTHORITATIVE_DOC",
+      "trustScore": 0.92,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-16T17:44:06.818Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/future-agi-omega-learnings.md",
+        "fileName": "future-agi-omega-learnings.md"
+      }
+    },
+    "SRC-E05F5D358226": {
+      "id": "SRC-E05F5D358226",
+      "url": "https://raw.githubusercontent.com/future-agi/omega/main/scripts/install-remote.sh",
+      "title": "https://raw.githubusercontent.com/future-agi/omega/main/scripts/install-remote.sh",
+      "status": "REJECTED_BINARY_EXECUTABLE_REJECTED",
+      "rejection_reasons": [
+        "BINARY_EXECUTABLE_REJECTED"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-16T17:44:06.976Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/future-agi-omega-learnings.md",
+        "fileName": "future-agi-omega-learnings.md"
+      }
+    },
+    "SRC-D5D65B3E0541": {
+      "id": "SRC-D5D65B3E0541",
+      "url": "https://github.com/future-agi/omega%60",
+      "title": "https://github.com/future-agi/omega%60",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-16T17:44:07.135Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/future-agi-omega-learnings.md",
+        "fileName": "future-agi-omega-learnings.md"
+      }
+    },
+    "SRC-50846CD1FF36": {
+      "id": "SRC-50846CD1FF36",
+      "url": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "title": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-16T17:44:07.771Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/future-agi-omega-learnings.md",
+        "fileName": "future-agi-omega-learnings.md"
+      }
+    },
+    "SRC-D9BB7B7D5D5F": {
+      "id": "SRC-D9BB7B7D5D5F",
+      "url": "https://developers.openai.com/api/docs/models/gpt-6.3-astra",
+      "title": "https://developers.openai.com/api/docs/models/gpt-6.3-astra",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-16T17:44:08.721Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/future-agi-omega-learnings.md",
+        "fileName": "future-agi-omega-learnings.md"
+      }
+    },
+    "SRC-B88C4950BBF3": {
+      "id": "SRC-B88C4950BBF3",
+      "url": "https://ai.google.dev/gemini-api/docs/pricing",
+      "title": "https://ai.google.dev/gemini-api/docs/pricing",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-16T17:44:08.937Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/future-agi-omega-learnings.md",
+        "fileName": "future-agi-omega-learnings.md"
+      }
+    },
+    "SRC-4A19F1597081": {
+      "id": "SRC-4A19F1597081",
+      "url": "https://api-docs.deepseek.com/quick_start/pricing.md",
+      "title": "https://api-docs.deepseek.com/quick_start/pricing.md",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "OFFICIAL_DOCUMENTATION",
+      "authorityTier": "AUTHORITATIVE_DOC",
+      "trustScore": 0.92,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-16T17:44:09.102Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/future-agi-omega-learnings.md",
+        "fileName": "future-agi-omega-learnings.md"
+      }
+    },
+    "SRC-8EB12065B934": {
+      "id": "SRC-8EB12065B934",
+      "url": "https://api-docs.deepseek.com/quick_start/pricing",
+      "title": "https://api-docs.deepseek.com/quick_start/pricing",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "OFFICIAL_DOCUMENTATION",
+      "authorityTier": "AUTHORITATIVE_DOC",
+      "trustScore": 0.92,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-16T17:44:09.264Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/future-agi-omega-learnings.md",
+        "fileName": "future-agi-omega-learnings.md"
+      }
+    },
+    "SRC-02C464EFF1DA": {
+      "id": "SRC-02C464EFF1DA",
+      "url": "https://openrouter.ai/openai/gpt-6.3-astra",
+      "title": "https://openrouter.ai/openai/gpt-6.3-astra",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-16T17:44:09.423Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/future-agi-omega-learnings.md",
+        "fileName": "future-agi-omega-learnings.md"
+      }
+    },
+    "SRC-B3D3480734D0": {
+      "id": "SRC-B3D3480734D0",
+      "url": "https://openrouter.ai/models",
+      "title": "https://openrouter.ai/models",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-16T17:44:09.584Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/future-agi-omega-learnings.md",
+        "fileName": "future-agi-omega-learnings.md"
+      }
+    },
+    "SRC-EAA14860BF32": {
+      "id": "SRC-EAA14860BF32",
+      "url": "https://registry.npmjs.org/prosemirror-commands/-/prosemirror-commands-1.5.2.tgz",
+      "title": "https://registry.npmjs.org/prosemirror-commands/-/prosemirror-commands-1.5.2.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-16T17:44:12.883Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/streetwriters-notesnook-learnings.md",
+        "fileName": "streetwriters-notesnook-learnings.md"
+      }
+    },
+    "SRC-85F205545047": {
+      "id": "SRC-85F205545047",
+      "url": "https://registry.npmjs.org/prosemirror-commands/-/prosemirror-commands-1.7.2.tgz",
+      "title": "https://registry.npmjs.org/prosemirror-commands/-/prosemirror-commands-1.7.2.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-16T17:44:13.038Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/streetwriters-notesnook-learnings.md",
+        "fileName": "streetwriters-notesnook-learnings.md"
       }
     }
   }
