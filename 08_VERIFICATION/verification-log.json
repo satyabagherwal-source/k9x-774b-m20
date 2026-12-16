@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261214-TDJ6",
-    "timestamp": "2026-12-14T01:10:45.954Z",
-    "repository": "sentence-transformers/all-mpnet-base-v2",
-    "learningId": "learn-huggingface-sentence-transformers-all-mpnet-base-v2",
-    "contentHash": "76eaefb8dd131b11620c1645d6b19c4fa3ecc60d013a611b3bc0f16696d44c42",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261214-TJR1",
-    "timestamp": "2026-12-14T01:10:54.013Z",
-    "repository": "callstack/agent-device",
-    "learningId": "learn-github-callstack-agent-device",
-    "contentHash": "9aec740463e6306dd3e860e449b81cbc6e73461ae2344b4ed815ff697591cf25",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261214-TLEU",
     "timestamp": "2026-12-14T01:10:56.166Z",
     "repository": "DNSControl/dnscontrol",
@@ -7490,6 +7460,36 @@
     "repository": "MaterializeInc/materialize",
     "learningId": "learn-github-materializeinc-materialize",
     "contentHash": "0441c26bac1d282a60b17bc13e79181b22ed188ef37814c57c5dd1c0329f6d96",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261216-I6ZQ",
+    "timestamp": "2026-12-16T05:17:21.254Z",
+    "repository": "Comfy-Org/MOSS-Image",
+    "learningId": "learn-huggingface-comfy-org-moss-image",
+    "contentHash": "a48b221c15411da2de1ba6e599e05ace4f0af28f7111e38ad9d6b9c2b39b1689",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261216-IC6B",
+    "timestamp": "2026-12-16T05:17:27.971Z",
+    "repository": "jithin-sabu/purge-app",
+    "learningId": "learn-github-jithin-sabu-purge-app",
+    "contentHash": "c9d5b3c7b2041c8b1565cf36c338fa81acd25e37a340f9ea991d4cd39ac48eb9",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

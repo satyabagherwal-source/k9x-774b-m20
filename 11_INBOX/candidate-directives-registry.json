@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-16T05:05:55.450Z",
+  "last_updated": "2026-12-16T05:18:03.035Z",
   "directives": [
     {
       "id": "CD-001",
@@ -134382,14 +134382,14 @@
       "domain_letter": "I"
     },
     {
-      "id": "CD-TQRO",
+      "id": "CD-J38A",
       "directive_title": "docs: fix typos in README",
       "source_repo": "zoontek-react-native-permissions-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-TQRO-docs-fix-typos-in-readme.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-J38A-docs-fix-typos-in-readme.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
-      "date_staged": "2026-12-15",
+      "date_staged": "2026-12-16",
       "domain_letter": "I"
     },
     {
@@ -154851,6 +154851,26 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-16",
       "domain_letter": "H"
+    },
+    {
+      "id": "CD-J229",
+      "directive_title": "skip build folders in Time Machine and show Spotlight counts",
+      "source_repo": "jithin-sabu-purge-app-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-J229-skip-build-folders-in-time-machine-and-show-spotlight-counts.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-16",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-5CF10D",
+      "directive_title": "docs: fix typos in README",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zoontek-react-native-permissions",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-5CF10D-docs-fix-typos-in-readme.md",
+      "staged_date": "2026-12-16"
     }
   ]
 }

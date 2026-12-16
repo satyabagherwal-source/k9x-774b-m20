@@ -2085,8 +2085,8 @@
     "sourceUrl": "https://huggingface.co/Comfy-Org/MOSS-Image",
     "sourceVersion": "hf-comfy-org-moss-image",
     "license": "Open-Source",
-    "contentHash": "89d88e1c4ffe91bd5958d759c052fefdb949284e3575859613d6cfd6f1fab589",
-    "lastHarvestedAt": "2026-12-08T02:45:29.957Z",
+    "contentHash": "a48b221c15411da2de1ba6e599e05ace4f0af28f7111e38ad9d6b9c2b39b1689",
+    "lastHarvestedAt": "2026-12-16T05:17:21.259Z",
     "learningId": "learn-huggingface-comfy-org-moss-image"
   },
   "bvaughn-react-virtualized": {
@@ -12583,10 +12583,10 @@
     "repository": "jithin-sabu/purge-app",
     "platform": "github",
     "sourceUrl": "https://github.com/jithin-sabu/purge-app",
-    "sourceVersion": "00812470",
+    "sourceVersion": "546fe217",
     "license": "MIT",
-    "contentHash": "229fd74d0c197915a63930398f6685dedb9b37b7ed41fd457a79ec7ffc8c7da6",
-    "lastHarvestedAt": "2026-12-09T06:36:58.158Z",
+    "contentHash": "c9d5b3c7b2041c8b1565cf36c338fa81acd25e37a340f9ea991d4cd39ac48eb9",
+    "lastHarvestedAt": "2026-12-16T05:17:27.977Z",
     "learningId": "learn-github-jithin-sabu-purge-app"
   },
   "hf-conceptcountry-qwen-concept-27b": {

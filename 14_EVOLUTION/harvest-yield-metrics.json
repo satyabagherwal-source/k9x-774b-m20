@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-16T05:05:48.629Z",
-  "total_cycles_completed": 18181,
-  "total_learnings_persisted": 18181,
-  "total_rules_promoted": 15499,
+  "last_updated": "2026-12-16T05:17:27.984Z",
+  "total_cycles_completed": 18183,
+  "total_learnings_persisted": 18183,
+  "total_rules_promoted": 15500,
   "history": [
-    {
-      "timestamp": "2026-12-15T09:32:04.550Z",
-      "repository": "NucleoidAI/Nucleoid",
-      "learningId": "learn-github-nucleoidai-nucleoid",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-15T09:56:29.170Z",
-      "repository": "dragonflydb/dragonfly",
-      "learningId": "learn-github-dragonflydb-dragonfly",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-15T09:56:29.228Z",
       "repository": "zama-ai/tfhe-rs",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-16T05:05:48.629Z",
       "repository": "MaterializeInc/materialize",
       "learningId": "learn-github-materializeinc-materialize",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-16T05:17:21.265Z",
+      "repository": "Comfy-Org/MOSS-Image",
+      "learningId": "learn-huggingface-comfy-org-moss-image",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-16T05:17:27.984Z",
+      "repository": "jithin-sabu/purge-app",
+      "learningId": "learn-github-jithin-sabu-purge-app",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

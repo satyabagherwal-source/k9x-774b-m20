@@ -21,8 +21,8 @@
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-16T04:28:33.614Z",
-    "lastVerified": "2026-12-16T04:28:33.614Z",
+    "lastChecked": "2026-12-16T05:17:32.523Z",
+    "lastVerified": "2026-12-16T05:17:32.523Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-16T05:05:52.597Z",
-    "lastVerified": "2026-12-16T05:05:52.597Z",
+    "lastChecked": "2026-12-16T05:17:32.530Z",
+    "lastVerified": "2026-12-16T05:17:32.530Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -1057,9 +1057,9 @@
   "mimblewimble-grin": {
     "name": "grin",
     "officialUrl": "https://github.com/mimblewimble/grin",
-    "lastChecked": "2026-12-15T23:23:48.922Z",
+    "lastChecked": "2026-12-16T05:17:27.542Z",
     "revisionIdentifier": "dbaff34f",
-    "lastVerified": "2026-12-15T23:23:48.922Z"
+    "lastVerified": "2026-12-16T05:17:27.542Z"
   },
   "chroma-core-chroma": {
     "name": "chroma",
@@ -4129,8 +4129,8 @@
     "officialUrl": "https://github.com/HelixDB/helix-db",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-15T00:36:41.426Z",
-    "lastVerified": "2026-12-15T00:36:41.426Z",
+    "lastChecked": "2026-12-16T05:17:30.188Z",
+    "lastVerified": "2026-12-16T05:17:30.188Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-helixdb-helix-db",
@@ -5444,9 +5444,9 @@
   "decodingai-magazine-llm-twin-course": {
     "name": "llm-twin-course",
     "officialUrl": "https://github.com/decodingai-magazine/llm-twin-course",
-    "lastChecked": "2026-12-15T02:48:18.315Z",
+    "lastChecked": "2026-12-16T05:17:25.029Z",
     "revisionIdentifier": "04e12f37",
-    "lastVerified": "2026-12-15T02:48:18.315Z"
+    "lastVerified": "2026-12-16T05:17:25.029Z"
   },
   "trinodb-trino": {
     "name": "trinodb/trino",
@@ -8641,9 +8641,9 @@
   "1password-typeshare": {
     "name": "typeshare",
     "officialUrl": "https://github.com/1Password/typeshare",
-    "lastChecked": "2026-12-14T17:27:39.685Z",
+    "lastChecked": "2026-12-16T05:17:17.531Z",
     "revisionIdentifier": "7d3189c9",
-    "lastVerified": "2026-12-14T17:27:39.685Z"
+    "lastVerified": "2026-12-16T05:17:17.531Z"
   },
   "addy0-com-free-open-technical-seo-crawler": {
     "name": "free-open-technical-SEO-crawler",
@@ -11699,6 +11699,40 @@
     "contentHash": "37c21509ecd31edba870d6a612a3e9162a23345999a33adda6bcc602015a5d30",
     "promotedRulesCount": 1,
     "recentFixesCount": 15,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-comfy-org-moss-image": {
+    "name": "Comfy-Org/MOSS-Image",
+    "officialUrl": "https://huggingface.co/Comfy-Org/MOSS-Image",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-16T05:17:20.386Z",
+    "lastVerified": "2026-12-16T05:17:20.386Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-comfy-org-moss-image",
+    "contentHash": "a48b221c15411da2de1ba6e599e05ace4f0af28f7111e38ad9d6b9c2b39b1689",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "jithin-sabu-purge-app": {
+    "name": "jithin-sabu/purge-app",
+    "officialUrl": "https://github.com/jithin-sabu/purge-app",
+    "sourceType": "github",
+    "technology": "Swift",
+    "lastChecked": "2026-12-16T05:17:26.407Z",
+    "lastVerified": "2026-12-16T05:17:26.407Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-jithin-sabu-purge-app",
+    "contentHash": "c9d5b3c7b2041c8b1565cf36c338fa81acd25e37a340f9ea991d4cd39ac48eb9",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 5,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"

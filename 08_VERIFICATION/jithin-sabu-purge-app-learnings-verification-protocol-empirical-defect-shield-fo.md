@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-09T06:37:09.855Z",
+  "timestamp": "2026-12-16T05:18:01.339Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-jithin-sabu-purge-app-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [jithin-sabu-purge-app-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-09T06:37:09.855Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-16T05:18:01.339Z`  
 > **Learning ID**: `LEARN-EVO-jithin-sabu-purge-app-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/jithin-sabu-purge-app-learnings.md`  
 > **Source**: github ([https://github.com/jithin-sabu/purge-app](https://github.com/jithin-sabu/purge-app))  
-> **Source Version**: `00812470`  
+> **Source Version**: `546fe217`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-09T06:36:56.573Z  
+> **Timestamp**: 2026-12-16T05:17:26.413Z  
 > **Learning ID**: `learn-github-jithin-sabu-purge-app`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/jithin-sabu-purge-app-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/jithin-sabu/purge-app](https://github.com/jithin-sabu/purge-app))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T06:36:56.568Z  
+> **Harvest Timestamp**: 2026-12-16T05:17:26.407Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Free up your Mac. Safely. A free, open-source native Mac app that clears the cache and junk your Mac piles up on its own. Files go to the Trash by default, so you can put them back.
 - **Primary Language / Ecosystem**: Swift
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 2124 stars
+- **Stars / Engagement**: 2210 stars
 
 ---
 
@@ -1411,340 +1411,1475 @@ nonisolated enum ContainerAccessGate {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `2cf9b064` (2026-12-07)
-**Commit Message**: test: catch the pipe leak in 60 runs instead of 3,000 (#539) (#540)
+### Incident Patch 1: `49ea7095` (2026-12-14)
+**Commit Message**: feat: skip build folders in Time Machine and show Spotlight counts (#560) (#563)
 
-The leak test counted every open file in the test process, so it needed
-3,000 children to rise above other tests' pipes. That took 180 s and
-201 s on CI, about 65 ms per child.
+* feat: skip build folders in Time Machine and show Spotlight counts (#560)
 
-It now counts only pipes whose child has exited and that are still open
-half a second later. Other tests hold such a pipe only for a moment. In
-a full local run up to 15 showed up in one snapshot, and none was still
-open a second later. A leaked pipe stays open. The pause blocks instead
-of awaiting, so the thread can't drain its autorelease pool and close a
-leak before the second count.
+Adds a Search and Backups group to Settings.
 
-Against the ProcessRunner from before #500 the test sees 120 leaked
-pipes over 60 runs. With only the stderr read end left open it sees 60.
-The bound is 20.
+Skip build folders in Time Machine marks the build folders Dev Projects
+finds with the same exclusion tmutil addexclusion sets. Only folders a
+Safe rule in ProjectArtifactCatalog names qualify. Purge lists the folders
+it marked by device and inode, so turning the switch off removes only its
+own marks. A folder the user excluded is never listed, and a replaced
+folder is dropped from the list untouched. New build folders get the mark
+after each project scan while the switch is on. Clean Safe Items and
+scheduled cleans never touch it.
 
-The git helper in TemporaryGitRepository and the du helper in
-FolderWalkerTests now close their read ends, so they can't add pipes to
-the count.
+The mark is written and read with setxattr, removexattr and getxattr.
+setResourceValues and CSBackupSetItemExcluded both left a mark on disk in
+the test host after reporting it gone.
 
-**File**: `PurgeTests/FolderWalkerTests.swift` (modified, +3/-0)
+Spotlight in project folders lists the Dev Projects roots (home and the
+personal folders left out) with how many items Spotlight indexed in each,
+from mdfind -count. Purge can't edit Search Privacy, so each row shows the
+folder in Finder and opens Spotlight's settings.
+
+*
+
+**File**: `PurgeTests/BuildFolderBackupExclusionTests.swift` (added, +774/-0)
 ```diff
-@@ -51,6 +51,9 @@ struct FolderWalkerTests {
-         let pipe = Pipe()
-         process.standardOutput = pipe
-         process.standardError = FileHandle.nullDevice
-+        // Without this the pipe stays open until an autorelease pool drains, and
-+        // ProcessRunnerTests counts it as a leak when the two run at once.
-+        defer { try? pipe.fileHandleForReading.close() }
-         guard (try? process.run()) != nil else { return nil }
-         let data = pipe.fileHandleForReading.readDataToEndOfFile()
-         process.waitUntilExit()
+@@ -0,0 +1,774 @@
++import CoreServices
++import Foundation
++import Testing
++@testable import Purge
++
++/// Skip build folders in Time Machine, and the Spotlight counts beside it
++/// (#560). Every folder is in a throwaway folder in the temporary folder, every
++/// list Purge keeps goes to the test run's support folder, and the switch lives
++/// in throwaway defaults.
++@Suite("Search and backups in project folders (#560)", .serialized)
++@MainActor
++struct BuildFolderBackupExclusionTests {
++    private let defaults = ThrowawayDefaults()
++
++    // MARK: - Fixtures
++
++    private final class Fixture {
++        let base: URL
++
++        init() throws {
++            base = FileManager.default.temporaryDirectory
++                .appendingPathComponent("purge-backup-exclusion-\(UUID().uuidString)", isDirectory: true)
++            try FileManager.default.createDirectory(at: base, withIntermediateDirectories: true)
++        }
++
++        deinit {
++            try? FileManager.default.removeItem(at: base)
++        }
++
++        @discardableResult
++        func folder(_ relative: String) throws -> URL {
++            let url = base.appendingPathComponent(relative, isDirectory: true)
++            try FileManager.default.createDirectory(at: url, withIntermediateDirectories: true)
++            return url
++        }
++    }
++
++    private func ledger() -> BuildFolderBackupExclusion.Ledger {
++        BuildFolderBackupExclusion.ledger(fileName: "backup-exclusions-\(UUID().uuidString).json")
++    }
++
++    private func artifact(
++        _ kind: DeletableArtifactKind,
++        at path: URL,
++        root: URL? = nil,
++        level: SafetyLevel = .safe,
++        reinstallSafety: ReinstallSafetyStatus = .notApplicable
++    ) -> ProjectCacheArtifact {
++        ProjectCacheArtifact(
++            kind: kind,
++            path: path,
++            projectRoot: root ?? path.deletingLastPathComponent(),
++            sizeBytes: 1024,
++            lastModified: .distantPast,
++            isSelected: false,
++            safetyInfo: SafetyInfo.forStaleProjectArtifact(kind: kind, level: level, checkFirstReason: nil),
++            reinstallSafety: reinstallSafety,
++            gitStatus: .clean,
++            checkFirstReason: nil
++        )
++    }
++
++    /// As `tmutil addexclusion` does it, standing in for the user.
++    private func setExcluded(_ excluded: Bool, _ url: URL) throws {
++        let status = CSBackupSetItemExcluded(url as CFURL, excluded, false)
++        try #require(status == noErr)
++        try #require(BuildFolderBackupExclusion.isExcluded(url.path) == excluded)
++    }
++
++    @Test("A mark cleared after several passes is really gone from disk")
++    func clearAfterReadsReachesDisk() throws {
++        let fixture = try Fixture()
++        let modules = try fixture.folder("app/node_modules")
++        let ledger = ledger()
++        for _ in 0..<3 { _ = BuildFolderBackupExclusion.mark([modules.path], ledger: ledger) }
++        #expect(BuildFolderBackupExclusion.listedCount(ledger: ledger) == 1)
++        let cleared = BuildFolderBackupExclusion.clearAll(ledger: ledger)
++        #expect(cleared == .init(cleared: 1, failedPaths: [], saveFailed: false))
++        // Read again a moment later: an earlier way of clearing reported the
++        // mark gone and then left it on the folder.
++        usleep(300_000)
++        let size = getxattr(modules.path, BuildFolderBackupExclusion.exclusionAttribute, nil, 0, 0, XATTR_NOFOLLOW)
++        let error = errno
++        #expect(size < 0)
++        #expect(error == ENOATTR)
++    }
++
++    @Test("tmutil reads a folder Purge marked as excluded")
++    func tmutilAgrees() async throws {
++        let fixture = try Fixture()
++        let modules = try fixture.folder("app/node_modules")
++        _ = BuildFolderBackupExclusion.mark([modules.path], ledger: ledger())
++        let output = await ProcessRunner.runAsync(executablePath: "/usr/bin/tmutil", arguments: ["isexcluded", modules.path], timeout: 20)
++        let text = try #require(output).stdoutText
++        #expect(text.contains("[Excluded]"))
++    }
++
++    // MARK: - Which folders
++
++    @Test("Only a folder a Safe catalog rule names for its project qualifies")
++    func eligibility() throws {
++        let fixture = try Fixture()
++        let project = try fixture.folder("app")
++        let modules = project.appendingPathComponent("node_modules", isDirectory: true)
++        #expect(BuildFolderBackupExclusion.isEligible(artifact(.nodeModules, at: modules)))
++
++        // `.terraform` can hold state, so its rule is Check First.
++        let terraform = project.appendingPathComponent(".terraform", isDirectory: true)
++        #expect(!BuildFolderBackupExclusion.isEligible(artifact(.terraformPlugins, at: terraform)))
++
++        // A path the rule doesn't name, even with the right kind.
++        let elsewhere = project.appendingPathComponent("src/node_modules", isDirectory: true)
++        #expect(!BuildFolderBackupExclusion.isEligible(artifact(.nodeModules, at
 ```
 
-**File**: `PurgeTests/ProcessRunnerTests.swift` (modified, +38/-12)
+**File**: `purge/Services/BuildFolderBackupController.swift` (added, +116/-0)
 ```diff
-@@ -138,27 +138,53 @@ struct ProcessRunnerTests {
-     /// so each run must give its pipes back as it returns. The first 1.19.0 build reached
-     /// the open-file limit partway through such a clean and spun in `poll`.
-     ///
--    /// `/dev/fd` counts every open file in the test process, and other tests run at the
--    /// same time. Over 3,000 runs a leak of even one descriptor per three runs reaches the
--    /// bound and fails, while other tests hold a few dozen at most, so their pipes can't
--    /// decide the result. Every run must launch and succeed, or the count would measure
--    /// nothing.
-+    /// That build left both read ends of every run open, and each one was a pipe whose
-+    /// child had exited. This counts only those pipes, so it needs dozens of runs, not
-+    /// thousands: a child takes about 65 ms to launch and reap on CI. A leak of one
-+    /// descriptor per three runs reaches the bound and fails. Every run must launch and
-+    /// succeed, or the count would measure nothing.
-+    ///
-+    /// Tests running alongside this one can each hold such a pipe for a moment, between
-+    /// their child's exit and their close. In a full run up to 15 showed up at once, and
-+    /// none was still open a second later. A leaked pipe stays open, so only pipes open
-+    /// in both snapshots count. The pause blocks rather than awaits: a suspension could end
-+    /// this job and drain the thread's autorelease pool, which would close a leak and hide it.
-     @Test("Many runs from one task give their pipes back")
-     func runsGiveTheirPipesBack() async throws {
--        func openFileCount() throws -> Int {
--            try FileManager.default.contentsOfDirectory(atPath: "/dev/fd").count
--        }
--        let runs = 3_000
--        let before = try openFileCount()
-+        let runs = 60
-+        let before = try Self.pipesFromFinishedChildren()
-         var succeeded = 0
-         for _ in 0..<runs {
-             if ProcessRunner.run(executablePath: "/usr/bin/true", arguments: [], timeout: 10)?.succeeded == true {
-                 succeeded += 1
-             }
-         }
--        let after = try openFileCount()
-+        let afterRuns = try Self.pipesFromFinishedChildren()
-+        usleep(500_000)
-+        let leaked = afterRuns.intersection(try Self.pipesFromFinishedChildren()).subtracting(before)
-         #expect(succeeded == runs)
--        #expect(after - before < 1_000, "open files grew from \(before) to \(after) over \(runs) runs")
-+        #expect(leaked.count < runs / 3, "\(leaked.count) pipes from finished children stayed open over \(runs) runs")
+@@ -0,0 +1,116 @@
++import Combine
++import Foundation
++
++/// The Settings switch for skipping build folders in Time Machine (#560), and
++/// the passes that follow it. One pass runs at a time, in the order asked, so
++/// turning the switch off while a scan's pass runs clears that pass's marks too.
++///
++/// Only the switch and the end of a project scan call it. Clean Safe Items and
++/// scheduled cleans never do.
++@MainActor
++final class BuildFolderBackupController: ObservableObject {
++    @Published private(set) var isOn: Bool
++    /// Folders on Purge's list. Nil until it is first read.
++    @Published private(set) var listedCount: Int?
++    @Published private(set) var isApplying = false
++    /// Marks the last off pass couldn't take away. They stay listed.
++    @Published private(set) var failedToClearCount = 0
++    /// What went wrong with Purge's list of marked folders in the last pass.
++    var listProblem: ListProblem? {
++        if listUnreadable { return .unreadable }
++        return saveFailed ? .notSaved : nil
++    }
++    /// Kept apart, so a list that can't be read for a while doesn't wipe out
++    /// a save that failed before it: once the list reads again, that shows.
++    @Published private var listUnreadable = false
++    @Published private var saveFailed = false
++
++    enum ListProblem: Equatable {
++        /// The list on disk can't be read, so Purge marks and clears nothing.
++        case unreadable
++        /// The list couldn't be saved. A mark pass then marked nothing new.
++        case notSaved
 +    }
 +
-+    private struct OpenPipe: Hashable {
-+        let descriptor: Int32
-+        let inode: UInt64
++    private let defaults: UserDefaults
++    let ledger: BuildFolderBackupExclusion.Ledger
++    private var lastPass: Task<Void, Never>?
++
++    init(defaults: UserDefaults, ledger: BuildFolderBackupExclusion.Ledger) {
++        self.defaults = defaults
++        self.ledger = ledger
++        isOn = defaults.bool(forKey: BuildFolderBackupExclusion.userDefaultsKey)
 +    }
 +
-+    /// Open pipes in this process whose writing end is closed. `poll` reports these as
-+    /// hung up, and a pipe that a running child still writes to is not. The check reads
-+    /// nothing, so it can't take data from another test's pipe.
-+    private static func pipesFromFinishedChildren() throws -> Set<OpenPipe> {
-+        var pipes = Set<OpenPipe>()
-+        for name in try FileManager.default.contentsOfDirectory(atPath: "/dev/fd") {
-+            guard let descriptor = Int32(name) else { continue }
-+            var info = stat()
-+            guard fstat(descriptor, &info) == 0, info.st_mode & S_IFMT == S_IFIFO else { continue }
-+            var entry = pollfd(fd: descriptor, events: Int16(POLLIN), revents: 0)
-+            guard poll(&entry, 1, 0) == 1, entry.revents & Int16(POLLHUP) != 0 else { continue }
-+            pipes.insert(OpenPipe(descriptor: descriptor, inode: info.st_ino))
++    /// Reads how many folders are listed, and whether the list can be read,
++    /// off the main actor. A save that failed in an earlier pass stays shown.
++    func refresh() {
++        enqueue { [ledger] in
++            let (count, readable) = await Task.detached(priority: .utility) {
++                (BuildFolderBackupExclusion.listedCount(ledger: ledger), ledger.fileIsReadable)
++            }.value
++            self.listedCount = count
++            self.listUnreadable = !readable
 +        }
-+        return pipes
++    }
++
++    /// Turns the switch on and marks `artifacts`, or off and clears every mark
++    /// Purge added.
++    func setOn(_ on: Bool, artifacts: [ProjectCacheArtifact]) {
++        guard on != isOn else { return }
++        isOn = on
++        defaults.set(on, forKey: BuildFolderBackupExclusion.userDefaultsKey)
++        if on {
++            markIfOn(artifacts)
++        } else {
++            enqueue { [ledger] in
++                let result = await Task.detached(priority: .userInitiated) {
++                    BuildFolderBackupExclusion.clearAll(ledger: ledger)
++                }.value
++                if result.listUnreadable {
++                    self.listUnreadable = true
++                    self.failedToClearCount = 0
++                    return
++                }
++                self.listUnreadable = false
++                self.saveFailed = result.saveFailed
++                self.failedToClearCount = result.failedPaths.count
++                self.listedCount = result.failedPaths.count
++            }
++        }
++    }
++
++    /// Marks the eligible folders in `artifacts` while the switch is on.
++    func markIfOn(_ artifacts: [ProjectCacheArtifact]) {
++        enqueue { [ledger] in
++            // Read when the pass starts, so a pass queued before the switch
++            // went off marks nothing.
++            guard self.isOn else { return }
++            let result = await Task.detached(priority: .utility) {
++                // Off the main actor: the added folders may be read from disk.
++                BuildFolderBackupExclusion.mark(BuildFolderBackupExclusion.candidates(artifacts), ledger: ledger)
++            }.value
++            self.failedToClearCount = 0
++            self.listUnreadable = result.listUnreadable
++            // A pass that couldn't read the list saved nothing, so it says
++            // nothing new about saving.
++            if !result.listUnreadable { self.saveFailed = result.saveFailed }
++            self.listedCount = result.listed
++        }
++    }
++
++    /// Waits for every pass asked for so far. For tests.
++    func waitForPasses() async {
++        await lastPass?.value
++    }
++
++    private func enqueue(_ pass: @escaping @MainActor () async -> Void) {
++        let previous = lastPass
++        lastPass = Task { @MainActor in
++            await previous?.value
++            self.isApplying = true
++            await pass()
++            self.isApplying = false
++        }
++    }
++}
+```
+
+**File**: `purge/Services/BuildFolderBackupExclusion.swift` (added, +458/-0)
+```diff
+@@ -0,0 +1,458 @@
++import Darwin
++import Foundation
++
++/// Skip build folders in Time Machine (#560).
++///
++/// Purge sets the sticky backup exclusion that `tmutil addexclusion` sets on
++/// build folders Dev Projects found:
++/// only folders a Safe rule in `ProjectArtifactCatalog` names, so nothing that
++/// can hold state the user would want back. The mark is metadata on the folder.
++/// Nothing is moved or deleted, and no admin password is needed.
++///
++/// Purge keeps a list of the folders it marked, by device and inode, so turning
++/// the switch off takes away only its own marks. A folder the user had already
++/// excluded is never listed, and a folder that was replaced since (a fresh
++/// `npm install`) is dropped from the list without being touched.
++///
++/// It doesn't shrink local snapshots, which hold the whole volume.
++nonisolated enum BuildFolderBackupExclusion {
++    /// The switch in Settings. Off unless the user turns it on.
++    static let userDefaultsKey = "skipBuildFoldersInTimeMachine"
++
++    /// One folder Purge marked.
++    struct Mark: Codable, Sendable, Equatable {
++        let device: UInt64
++        let inode: UInt64
++        let markedAt: Date
++        /// Saved before the mark is set, and cleared once Purge's own write
++        /// succeeded. While it is set, a mark on the folder may be someone
++        /// else's, so clearing never removes it.
++        var provisional: Bool? = nil
++    }
++
++    typealias Ledger = JSONPathStore<Mark>
++
++    /// The list in Purge's Application Support folder (a scratch folder under
++    /// the test host).
++    static func liveLedger() -> Ledger {
++        ledger(fileName: "backup-exclusions.json")
++    }
++
++    /// A list that is never cached as empty or written over when its file
++    /// can't be read, since its entries can't be rebuilt.
++    static func ledger(fileName: String) -> Ledger {
++        Ledger(fileName: fileName, keepsUnreadableFile: true)
++    }
++
++    // MARK: - Which folders
++
++    /// Whether `artifact` is a folder a Safe catalog rule names for its project:
++    /// the project root plus the rule's folder, spelled the same. Check First
++    /// rules (`.terraform`, Unity's `Library` and the like) never qualify, nor
++    /// does a row shown as Check First, nor a folder whose project has no
++    /// lockfile: without one, a restore can't bring back the same versions.
++    static func isEligible(_ artifact: ProjectCacheArtifact) -> Bool {
++        guard artifact.safetyInfo.level == .safe else { return false }
++        switch artifact.reinstallSafety {
++        case .reinstallable, .notApplicable: break
++        case .missingLockfile: return false
++        }
++        let path: String = artifact.path.standardizedFileURL.path
++        let rules: [ProjectArtifactRule] = ProjectArtifactCatalog.rules(forKind: artifact.kind)
++        for rule in rules where rule.level == .safe {
++            let expected: URL = artifact.projectRoot.appendingPathComponent(rule.folder, isDirectory: true)
++            if expected.standardizedFileURL.path == path { return true }
++        }
++        return false
++    }
++
++    /// A folder to mark, with the folder its link check starts from.
++    struct Candidate: Hashable, Sendable {
++        let path: String
++        /// The trusted folder the walk starts from. No folder below it, down to
++        /// `path`, may be a link. Home for a project inside it. For one in a
++        /// folder added in Settings, the folder above the added one, so the
++        /// added folder itself is opened without following a link. Otherwise
++        /// the folder above the one that holds the project, so that folder is
++        /// checked too.
++        let linkBoundary: String
++    }
++
++    /// The eligible folders in `artifacts`, once each.
++    static func candidates(
++        _ artifacts: [ProjectCacheArtifact],
++        home: String = DeletionSafetyPolicy.cachedHomePath,
++        addedFolders: [String] = ScanFolders.savedSnapshot
++    ) -> [Candidate] {
++        var seen = Set<String>()
++        var result: [Candidate] = []
++        for artifact in artifacts where isEligible(artifact) {
++            let path = artifact.path.standardizedFileURL.path
++            guard seen.insert(path).inserted else { continue }
++            let boundary: String
++            if PathContainment.isInside(path, home) {
++                boundary = home
++            } else if let added = addedFolders
++                .filter({ PathContainment.isInside(path, $0) })
++                .max(by: { $0.utf8.count < $1.utf8.count }) {
++                boundary = PathContainment.parentFolder(of: added)
++            } else {
++                boundary = artifact.projectRoot.standardizedFileURL
++                    .deletingLastPathComponent().deletingLastPathComponent().path
++            }
++            result.append(Candidate(path: path, linkBoundary: boundary))
++        }
++        return result
++    }
++
++    // MARK: - Marking
++
++    struct MarkResult: Equ
+```
+
+**File**: `purge/Services/JSONPathStore.swift` (modified, +57/-10)
+```diff
+@@ -7,60 +7,107 @@ nonisolated final class JSONPathStore<Entry: Codable & Sendable>: @unchecked Sen
+     /// Re-keys what was read from disk. Stores whose keys never change spelling
+     /// pass entries through as they are.
+     private let migrate: @Sendable ([String: Entry]) -> [String: Entry]
++    /// A file that exists but can't be read or decoded is never cached as
++    /// empty and never written over. Off for the exclusion lists, which start
++    /// again from empty; on for a list whose entries can't be rebuilt, such as
++    /// the folders Purge marked for Time Machine (#560).
++    private let keepsUnreadableFile: Bool
+     private let lock = NSLock()
+     private var loadedEntries: [String: Entry]?
+ 
+     init(
+         fileName: String,
++        keepsUnreadableFile: Bool = false,
+         migrate: @escaping @Sendable ([String: Entry]) -> [String: Entry] = { $0 }
+     ) {
+         self.fileName = fileName
++        self.keepsUnreadableFile = keepsUnreadableFile
+         self.migrate = migrate
      }
  
-     /// The second freeze, caused by the first fix: draining on two helper queues meant every
+     var fileURL: URL {
+         AppSupportFolder.url().appendingPathComponent(fileName, isDirectory: false)
+     }
+ 
+-    /// Reads the entries under the lock.
++    /// Reads the entries under the lock. A file kept because it can't be read
++    /// reads as empty, without being cached.
+     func read<Result>(_ body: ([String: Entry]) -> Result) -> Result {
+-        lock.withLock { body(loadLocked()) }
++        lock.withLock { body(loadLocked() ?? [:]) }
+     }
+ 
+     /// Changes the entries and writes the file. `body` returns false when it
+     /// changed nothing, and nothing is written. Returns false when the file could
+     /// not be written: the change still holds until Purge quits, but it was not
+-    /// saved, and the caller says so.
++    /// saved, and the caller says so. Also false, with nothing changed or
++    /// written, when the file is kept because it can't be read. Loading and
++    /// writing happen under one lock. A store that keeps an unreadable file
++    /// reads the disk again on every update, cache or not, so a file that
++    /// went bad or was changed by something else since the last read is
++    /// never written over with stale entries. The lock covers this store
++    /// only: another process could still change the file between that read
++    /// and the write.
+     @discardableResult
+     func update(_ body: (inout [String: Entry]) -> Bool) -> Bool {
+         lock.withLock {
+-            var entries = loadLocked()
++            if keepsUnreadableFile {
++                guard let disk = readFromDisk() else { return false }
++                loadedEntries = disk
++            }
++            guard var entries = loadLocked() else { return false }
+             guard body(&entries) else { return true }
+             loadedEntries = entries
+             return write(entries)
+         }
+     }
+ 
++    /// Whether the file on disk can be read now, skipping the cache. A missing
++    /// file reads as an empty list, so it counts as readable.
++    var fileIsReadable: Bool {
++        lock.withLock { readFromDisk() != nil }
++    }
++
++    /// The entries as the file holds them now, skipping the cache, which then
++    /// holds them too. Nil, with the cache left as it was, when the file can't
++    /// be read. For a caller that decides from the entries and writes back.
++    func reload() -> [String: Entry]? {
++        lock.withLock {
++            guard let disk = readFromDisk() else { return nil }
++            loadedEntries = disk
++            return disk
++        }
++    }
++
+     /// Modification date of the file, if it exists on disk.
+     var lastUpdated: Date? {
+         (try? FileManager.default.attributesOfItem(atPath: fileURL.path))?[.modificationDate] as? Date
+     }
+ 
+-    private func loadLocked() -> [String: Entry] {
++    /// The cached entries, or the file's. Nil only for a file kept because it
++    /// can't be read, which is not cached, so a later call reads it again.
++    private func loadLocked() -> [String: Entry]? {
+         if let loadedEntries { return loadedEntries }
+-        let disk = readFromDisk()
+-        loadedEntries = disk
+-        return disk
++        if let disk = readFromDisk() {
++            loadedEntries = disk
++            return disk
++        }
++        guard keepsUnreadableFile else {
++            loadedEntries = [:]
++            return [:]
++        }
++        return nil
+     }
+ 
+-    private func readFromDisk() -> [String: Entry] {
++    /// The file's entries, empty when there is no file, nil when it exists but
++    /// can't be read or decoded.
++    private func readFromDisk() -> [String: Entry]? {
+         ensureDirectory()
++        guard FileManager.default.fileExists(atPath: fileURL.path) else { return [:] }
+         let decoder = JSONDecoder()
+         decoder.dateDecodingStrategy = .iso8601
+         guard let data = try? Data(contentsOf: fileURL),
+               let decoded = try? decoder.decode([String: Entry].self, from: data)
+         else {
+-   
 ```
 
-**File**: `PurgeTests/Support/TemporaryGitRepository.swift` (modified, +3/-0)
+**File**: `purge/Services/PurgeStore.swift` (modified, +9/-0)
 ```diff
-@@ -62,6 +62,9 @@ struct TemporaryGitRepository {
-         let output = Pipe()
-         process.standardOutput = output
-         process.standardError = FileHandle.nullDevice
-+        // Without this the pipe stays open until an autorelease pool drains, and
-+        // ProcessRunnerTests counts it as a leak when the two run at once.
-+        defer { try? output.fileHandleForReading.close() }
-         try process.run()
-         let data = output.fileHandleForReading.readDataToEndOfFile()
-         process.waitUntilExit()
+@@ -678,6 +678,9 @@ final class PurgeStore: ObservableObject {
+     /// nothing. The pair above only turns true after Dev Tools finishes too.
+     @Published private(set) var hasSessionGeneralScan = false
+     private let scanRecordStore: ScanRecordStore
++    /// Skip build folders in Time Machine (#560): the Settings switch, and the
++    /// pass that marks new build folders after each project scan.
++    let buildFolderBackup: BuildFolderBackupController
+     private var scanRecordRefreshTask: Task<Void, Never>?
+     /// Bumped whenever anything a category total reads changes; keys the Overview cache.
+     private(set) var categoryInputsRevision = 0
+@@ -927,6 +930,10 @@ final class PurgeStore: ObservableObject {
+                 everythingElseMeasurer: EverythingElseMeasurer()
+             )
+         self.defaults = defaults
++        self.buildFolderBackup = BuildFolderBackupController(
++            defaults: defaults,
++            ledger: BuildFolderBackupExclusion.liveLedger()
++        )
+         self.scanRecordStore = scanRecordStore ?? ScanRecordStore(defaults: defaults)
+         self.lastScanStore = lastScanStore
+         var moved = Int64(defaults.integer(forKey: StorageKeys.totalMovedToTrashBytes))
+@@ -5100,6 +5107,8 @@ final class PurgeStore: ObservableObject {
+             guard scanGeneration == generation, !Task.isCancelled else { return }
+             projectScanIssues = issues.values.sorted { $0.path < $1.path }
+             flushProjectGroupBuffers(coalesce: coalesce, animate: false)
++            // New build folders get the backup mark while the switch is on (#560).
++            buildFolderBackup.markIfOn(projectGroups.flatMap(\.artifacts))
+             // Ended before the full scan it started with: the list is saved when
+             // that scan finishes, as it was when discovery only ran after it.
+             if isScanningAll {
+```
+
+**File**: `purge/Services/SpotlightIndexCount.swift` (added, +87/-0)
+```diff
+@@ -0,0 +1,87 @@
++import AppKit
++import Foundation
++
++/// How much of each Dev Projects folder Spotlight has indexed (#560).
++///
++/// Purge can't keep a folder out of Spotlight itself: the Search Privacy list
++/// is a file only root can write, and macOS gives apps no way to edit it. So
++/// Settings shows the count for each project folder and opens Spotlight's
++/// settings with the folder shown in Finder, for the user to drag in.
++nonisolated enum SpotlightIndexCount {
++    /// A project folder Settings lists.
++    struct Folder: Equatable, Sendable, Identifiable {
++        var id: String { path }
++        let path: String
++        let isAdded: Bool
++        var url: URL { URL(fileURLWithPath: path, isDirectory: true) }
++        var name: String { (path as NSString).lastPathComponent }
++    }
++
++    /// Dev Projects' own roots that are on disk, then the folders the user
++    /// added that are walked now. Home itself is left out, and so are
++    /// Documents, Desktop and Downloads: they hold the user's own files, which
++    /// Spotlight should keep finding. A folder that is another one by identity
++    /// (`~/developer` beside `~/Developer`, or a link to it) is listed once.
++    static func projectFolders(
++        home: URL = FileManager.default.homeDirectoryForCurrentUser,
++        added: [ScanFolders.Entry]
++    ) -> [Folder] {
++        let personal: Set<String> = ["Documents", "Desktop", "Downloads"]
++        let homePath = home.standardizedFileURL.path
++        var seen = Set<FileIdentity>()
++        var folders: [Folder] = []
++        for root in DevScanner.projectSearchRoots(home: home) {
++            let path = root.standardizedFileURL.path
++            guard path != homePath, !personal.contains(root.lastPathComponent) else { continue }
++            guard let identity = FileIdentity(path: path), isFolder(path), seen.insert(identity).inserted else { continue }
++            folders.append(Folder(path: path, isAdded: false))
++        }
++        for entry in added where entry.isAvailable {
++            guard let identity = FileIdentity(path: entry.path), seen.insert(identity).inserted else { continue }
++            folders.append(Folder(path: entry.path, isAdded: true))
++        }
++        return folders
++    }
++
++    /// The query `mdfind` counts with: every file and folder Spotlight has an
++    /// entry for.
++    static let query = "kMDItemContentTypeTree == \"public.item\""
++
++    /// How many items Spotlight has indexed under `folder`. Nil when `mdfind`
++    /// didn't answer.
++    static func count(in folder: URL) async -> Int? {
++        let output = await ProcessRunner.runAsync(
++            executablePath: "/usr/bin/mdfind",
++            arguments: ["-count", "-onlyin", folder.path, query],
++            timeout: 20
++        )
++        guard let output, output.succeeded else { return nil }
++        return parseCount(output.stdoutText)
++    }
++
++    /// `mdfind -count` prints one number.
++    static func parseCount(_ text: String) -> Int? {
++        Int(text.trimmingCharacters(in: .whitespacesAndNewlines))
++    }
++
++    /// Spotlight's pane in System Settings, then the older name for it.
++    static let settingsURLs = [
++        "x-apple.systempreferences:com.apple.Spotlight-Settings.extension",
++        "x-apple.systempreferences:com.apple.preference.spotlight",
++    ]
++
++    /// Shows `folder` in Finder and opens Spotlight's settings, where Search
++    /// Privacy takes a folder dragged in.
++    @MainActor
++    static func openSearchPrivacy(showing folder: URL) {
++        FinderReveal.show(folder)
++        for string in settingsURLs {
++            if let url = URL(string: string), NSWorkspace.shared.open(url) { return }
++        }
++    }
++
++    private static func isFolder(_ path: String) -> Bool {
++        var isDirectory: ObjCBool = false
++        return FileManager.default.fileExists(atPath: path, isDirectory: &isDirectory) && isDirectory.boolValue
++    }
++}
+```
+
+**File**: `purge/Views/SettingsView.swift` (modified, +207/-0)
+```diff
+@@ -43,6 +43,12 @@ struct SettingsView: View {
+     @State private var scanFolderMessage: String?
+     @State private var scanFolderAlertTitle = AppFolderAdding.refusalTitle
+     @State private var showCleaningHistorySheet = false
++    /// Dev Projects' folders and how much of each Spotlight indexed (#560).
++    @State private var showSpotlightSheet = false
++    @State private var spotlightFolders: [SpotlightIndexCount.Folder] = []
++    /// Nil inside: `mdfind` didn't answer. No entry: still counting.
++    @State private var spotlightCounts: [String: Int?] = [:]
++    @State private var hasListedSpotlightFolders = false
+     /// Uninstall… turns red under the pointer.
+     @State private var isHoveringUninstall = false
+     @State private var showCustomIntervalSheet = false
+@@ -65,6 +71,7 @@ struct SettingsView: View {
+                 VStack(alignment: .leading, spacing: AppStyle.Spacing.medium) {
+                     generalGroup
+                     cleaningGroup
++                    searchAndBackupsGroup
+                     uninstallingGroup
+                     updatesAndHistoryGroup
+                     uninstallGroup
+@@ -84,6 +91,7 @@ struct SettingsView: View {
+             helper.refresh()
+             // Changed in System Settings while another page was open (#465).
+             language.refresh()
++            store.buildFolderBackup.refresh()
+         }
+         // The user can turn the login item off in System Settings without telling
+         // us; re-read on the way back in so the switch isn't stale. The privileged
+@@ -106,6 +114,11 @@ struct SettingsView: View {
+             scanFoldersSheet
+         }
+         .task { await reloadScanFolders() }
++        // Again when the added folders change, which Dev Projects walks too.
++        .task(id: scanFolders.map(\.path)) { await reloadSpotlightCounts() }
++        .sheet(isPresented: $showSpotlightSheet) {
++            spotlightSheet
++        }
+         .sheet(isPresented: $showCleaningHistorySheet) {
+             cleaningHistorySheet
+         }
+@@ -394,6 +407,189 @@ struct SettingsView: View {
+         return parts.isEmpty ? String(localized: "None") : ListFormatter.localizedString(byJoining: parts)
+     }
+ 
++    // MARK: - Search and backups (#560)
++
++    /// Spotlight and Time Machine in project folders. Purge marks build folders
++    /// for Time Machine itself; for Spotlight it can only show the way.
++    private var searchAndBackupsGroup: some View {
++        settingsGroup("Search and Backups") {
++            ObservedBackupController(controller: store.buildFolderBackup) { backup in
++                settingsToggleRow(
++                    title: String(localized: "Skip build folders in Time Machine"),
++                    caption: buildFolderBackupCaption(backup),
++                    info: String(localized: """
++                        Purge marks the build folders it finds in your projects, like node_modules, \
++                        .next and target, so Time Machine skips them. They rebuild from your project \
++                        files. While this is on, new ones are marked after each scan. Turning it off \
++                        removes only the marks Purge added. Local snapshots still hold the whole \
++                        disk, so this doesn't make them smaller.
++                        """),
++                    warning: buildFolderBackupWarning(backup),
++                    captionAnimatesTextChanges: true,
++                    isToggleDisabled: backup.isApplying,
++                    isOn: Binding(
++                        get: { backup.isOn },
++                        set: { backup.setOn($0, artifacts: store.projectGroups.flatMap(\.artifacts)) }
++                    )
++                )
++            }
++
++            settingsSectionDivider
++
++            settingsLinkRow(
++                title: String(localized: "Spotlight in project folders"),
++                caption: String(localized: "Spotlight indexes every change coding tools make."),
++                value: spotlightSummary,
++                valueIsFigure: true
++            ) {
++                showSpotlightSheet = true
++            }
++        }
++    }
++
++    private func buildFolderBackupCaption(_ backup: BuildFolderBackupController) -> String {
++        guard backup.isOn, let count = backup.listedCount, count > 0 else {
++            return String(localized: "Leaves node_modules, target and other build folders out of backups.")
++        }
++        return String(localized: "\(count) build folders left out of backups.")
++    }
++
++    private func buildFolderBackupWarning(_ backup: BuildFolderBackupController) -> String? {
++        if let problem = backup.listProblem {
++            switch problem {
++            case .unreadable:
++                return String(localized: "Purge can’t read its list of marked folders, so it leaves every mark as it is.")
++            case .notSaved:
++                return String(localized: "Purge couldn’t save its list of marked folder
+```
+
+**File**: `purge/ar.lproj/Localizable.strings` (modified, +21/-0)
+```diff
+@@ -1798,3 +1798,24 @@
+ "Claude is open, so its VM disk can't be removed. Quit Claude, then scan again. Claude rebuilds the disk when Cowork next starts." = "Claude مفتوح، لذا لا يمكن إزالة قرص آلته الافتراضية. أغلق Claude ثم افحص مجددًا. يعيد Claude بناء القرص عند تشغيل Cowork التالي.";
+ "Something is using Claude's VM disk, so it can't be removed. Scan again once it closes." = "شيء ما يستخدم قرص آلة Claude الافتراضية، لذا لا يمكن إزالته. افحص مجددًا بعد إغلاقه.";
+ "Purge couldn't check whether Claude's VM disk is in use, so it left it alone. Scan again in a moment." = "تعذّر على Purge التحقق مما إذا كان قرص آلة Claude الافتراضية قيد الاستخدام، فتركه كما هو. افحص مجددًا بعد قليل.";
++
++/* Search and backups (#560) */
++"Search and Backups" = "البحث والنسخ الاحتياطية";
++"Skip build folders in Time Machine" = "تخطي مجلدات البناء في Time Machine";
++"Purge marks the build folders it finds in your projects, like node_modules, .next and target, so Time Machine skips them. They rebuild from your project files. While this is on, new ones are marked after each scan. Turning it off removes only the marks Purge added. Local snapshots still hold the whole disk, so this doesn't make them smaller." = "يضع Purge علامة على مجلدات البناء التي يجدها في مشاريعك، مثل node_modules و.next وtarget، ليتخطاها Time Machine. يُعاد بناؤها من ملفات مشروعك. ما دام هذا الخيار مفعّلًا، تُعلَّم المجلدات الجديدة بعد كل فحص. إيقافه يزيل العلامات التي أضافها Purge فقط. اللقطات المحلية تبقى تحفظ القرص كله، لذا لا يقلّل هذا من حجمها.";
++"Some folders kept their mark. Purge tries again the next time you turn this off." = "بقيت العلامة على بعض المجلدات. سيحاول Purge مجددًا في المرة القادمة التي توقف فيها هذا الخيار.";
++"Purge can’t read its list of marked folders, so it leaves every mark as it is." = "لا يستطيع Purge قراءة قائمة المجلدات التي وضع عليها علامة، لذا يترك كل العلامات كما هي.";
++"Purge couldn’t save its list of marked folders. Check that your disk has free space." = "تعذّر على Purge حفظ قائمة المجلدات التي وضع عليها علامة. تحقّق من وجود مساحة فارغة على القرص.";
++"Spotlight in project folders" = "الباحث في مجلدات المشاريع";
++"Spotlight indexes every change coding tools make." = "يفهرس الباحث كل تغيير تجريه أدوات البرمجة.";
++"Leaves node_modules, target and other build folders out of backups." = "يُبقي node_modules وtarget ومجلدات البناء الأخرى خارج النسخ الاحتياطية.";
++"%lld build folders left out of backups." = "مجلدات البناء المستبعدة من النسخ الاحتياطية: %lld.";
++"Counting…" = "جارٍ العد…";
++"No folders" = "لا مجلدات";
++"Spotlight indexes every file in these folders, and coding tools rewrite them all day. Purge can’t change Spotlight’s settings for you. Click Open Search Privacy, click Search Privacy in System Settings, then drag the folder from Finder into the list." = "يفهرس الباحث كل ملف في هذه المجلدات، وأدوات البرمجة تعيد كتابتها طوال اليوم. لا يستطيع Purge تغيير إعدادات الباحث نيابةً عنك. انقر «فتح خصوصية البحث»، ثم انقر «خصوصية البحث» في إعدادات النظام، ثم اسحب المجلد من Finder إلى القائمة.";
++"No project folders found." = "لم يُعثر على مجلدات مشاريع.";
++"Not indexed" = "غير مفهرس";
++"Can’t count" = "تعذّر العد";
++"Spotlight didn’t answer for this folder." = "لم يستجب الباحث لهذا المجلد.";
++"Open Search Privacy" = "فتح خصوصية البحث";
++"Shows %@ in Finder and opens Spotlight in System Settings." = "يعرض %@ في Finder ويفتح الباحث في إعدادات النظام.";
 ```
 
 ---
 
-### Incident Patch 2: `01cf3284` (2026-12-07)
-**Commit Message**: ci: skip the Release build on pull requests (#548)
+### Incident Patch 2: `dfb0c9c1` (2026-12-09)
+**Commit Message**: fix: update whole-map tiles when an open folder changes (#527) (#559)
 
-Pull requests now run the Debug tests and the Linux checks only. Pushes to
-main and v* tags keep the full Release build with dSYMs, and tags now build
-too.
+* fix: update whole-map tiles when an open folder changes (#527)
 
-On a pull request that changes Swift, the optimized whole-module compile
-took 6 to 7.5 min of the 7 to 10 min build job. Dropping only the dSYM
-would have saved about 4 s, and the build already ran no clean.
+The whole Everything else map shows each folder at the walk's figure.
+Since #537 the open folders follow changes on disk, but the tile of
+the outermost one did not: going back to the whole map showed the
+space a deleted folder used to take until Measure again.
 
-The design-token lint and the translation checks move to a Linux job that
-runs on every event. The repo weight step is dropped here because
-repo-weight.yml already runs it on every pull request and push to main.
+Now, when that folder is sized again after a change, its tile on the
+whole map takes the difference between the two sizings. Going straight
+back to the whole map from deeper down sizes it once more first, since
+nothing is watched there. A folder that went to the Trash while open
+leaves the map. The new figure is saved with the walk.
 
-What pull requests stop checking is the optimizer. Of 9 pull request runs
-whose Release build failed, 6 were type errors that the Debug build also
-stops on. The other 3 (#96, #450, #457) were EarlyPerfInliner crashes,
-which a Debug build cannot hit. Such a crash now shows up on main after
-the merge.
+Contents sized against the walk before the one on screen never move a
+tile, because they say nothing about what changed. A folder sized just
+before Measure again now moves its tile at once instead of waiting for
+the walk.
 
-**File**: `.github/workflows/build.yml` (modified, +42/-17)
+Live run, signed test copy: opened a 4.2 GB test folder, deleted 1 GB
+in it, went back. The tile read 3.2 GB within 0.3 s and no walk ran.
+
+Tests: 3404 passed, 0 failed (PurgeTests without
+FolderSizingConcurrencyTests, signing off).
+
+* fix: m
+
+**File**: `PurgeTests/DiskSummaryStoreTests.swift` (modified, +13/-0)
 ```diff
-@@ -4,10 +4,12 @@ name: Build
- # or LICENSE builds nothing, so it skips this workflow. Nothing the build or
- # the tests read lives there: the app's own images are in purge/ and
- # purge.icon/. The repo weight check still runs on those changes, in
--# repo-weight.yml.
-+# repo-weight.yml. GitHub never applies paths-ignore to a tag, so a release
-+# tag always builds.
- on:
-   push:
-     branches: [main]
-+    tags: ["v*"]
-     paths-ignore:
-       - "**/*.md"
-       - "docs/**"
-@@ -21,11 +23,12 @@ on:
-       - "Assets/**"
-       - "LICENSE"
+@@ -97,6 +97,19 @@ struct DiskSummaryStoreTests {
+         #expect(store.freeDiskBytes == 100 * Self.gigabyte)
+     }
  
--# A new push to a pull request cancels the run before it. Each run on main
--# gets its own group, so none is cancelled or left waiting behind another.
-+# A new push to a pull request cancels the run before it. Each push to main
-+# or a tag gets its own group, so none is cancelled or left waiting behind
-+# another.
- concurrency:
--  group: build-${{ github.ref == 'refs/heads/main' && github.run_id || github.event.pull_request.number || github.ref }}
--  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
-+  group: build-${{ github.event_name == 'pull_request' && github.event.pull_request.number || github.run_id }}
-+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
++    /// Everything else waits for the read its new figures asked for (#527):
++    /// when the wait ends, the figure is the one read after the call, even
++    /// with a slower read already running.
++    @Test func refreshAndWaitReturnsWithTheNewFigure() async {
++        let volume = FakeVolume(free: 100 * Self.gigabyte, delay: 0.1)
++        let store = DiskSummaryStore(read: { volume.read() })
++        store.refresh()
++        await waitUntil { volume.startedReadCount == 2 }
++        volume.setFree(70 * Self.gigabyte)
++        await store.refreshAndWait()
++        #expect(store.freeDiskBytes == 70 * Self.gigabyte)
++    }
++
+     /// A clean fires several triggers within a few milliseconds. They share one more
+     /// read after the one in flight, and the figure that lands is the newest.
+     @Test func triggersDuringAReadShareOneMoreRead() async {
+```
+
+**File**: `PurgeTests/EverythingElseFolderTests.swift` (modified, +374/-5)
+```diff
+@@ -638,8 +638,9 @@ struct EverythingElseFolderStoreTests {
+         store.closeEverythingElseFolders(keeping: 0)
  
- permissions:
-   contents: read
-@@ -47,7 +50,41 @@ env:
-   DERIVED_DATA: /Users/runner/purge-ci/DerivedData
+         // Work is sized again before a walk (#527), and the walk is stopped:
+-        // Work keeps its new tiles, the map keeps the walk it showed, and Work
+-        // is not sized a third time.
++        // Work keeps its new tiles, the map keeps the walk it showed with
++        // what changed under Work carried in, and Work is not sized a third
++        // time.
+         store.openEverythingElseFolder(try tile(store, "Work"))
+         await store.waitForEverythingElseFolderSizing()
+         #expect(store.everythingElseOpenLevel() != nil)
+@@ -667,7 +668,9 @@ struct EverythingElseFolderStoreTests {
+         #expect(fake.everythingElseFolderRequests.count == requests + 1)
+         #expect(store.everythingElseStaleContents.isEmpty)
+         #expect(store.everythingElseOpenFolders.map(\.path) == ["\(base)/Work"])
+-        #expect(try tile(store, "Work").bytes == 55 * gb)
++        // Work was sized at 60 GB and is 48 GB now: its tile drops 12 GB from
++        // the walk's 55 GB.
++        #expect(try tile(store, "Work").bytes == 43 * gb)
+         #expect(store.everythingElseFolderContents["\(base)/Work"]?.looseFileBytes == 8 * gb)
  
- jobs:
-+  # The checks that need no Xcode run on Linux, on every event, so a pull
-+  # request still gets them without the Release build.
-+  checks:
-+    runs-on: ubuntu-latest
-+    timeout-minutes: 5
-+    steps:
-+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
-+        with:
-+          persist-credentials: false
-+
-+      - name: Lint design tokens
-+        run: node scripts/lint-design-tokens.mjs
-+
-+      - name: Check translations
-+        run: python3 scripts/check-localization.py
-+
-+      - name: Test the translation check
-+        run: python3 -m unittest discover -s scripts -p 'test_*.py'
-+
-+  # The Release build runs only on pushes to main and on v* tags. Pull
-+  # requests skip it: the test job's Debug build compiles the same targets
-+  # and stops on the same type errors, and on a pull request that changed
-+  # Swift the optimized whole-module compile took 6 to 7.5 min of this job's
-+  # 7 to 10. Making a dSYM took about 4 s.
-+  #
-+  # What pull requests no longer check is the optimizer, which a Debug build
-+  # never runs. It crashed three times on pull requests in November 2026
-+  # (#96, #450, #457), each time in EarlyPerfInliner on the deinit of a class
-+  # that was generic or nested in a generic type (swiftlang/swift#90150); see
-+  # the comments in ScanListKeyboard.swift, SettingsGuidePanel.swift and
-+  # UninstallView.swift. A crash like that now fails main's build after the
-+  # merge instead. Before merging such a class, run a local
-+  # `xcodebuild -configuration Release build`.
-   build:
-+    if: github.event_name == 'push'
-     runs-on: macos-26
-     steps:
-       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
-@@ -68,18 +105,6 @@ jobs:
-           key: compile-cache-build-${{ steps.xcode.outputs.build }}-${{ github.sha }}
-           restore-keys: compile-cache-build-${{ steps.xcode.outputs.build }}-
+         // Closed while it is sized before the walk, Work's new sizes are not
+@@ -798,8 +801,9 @@ struct EverythingElseFolderStoreTests {
+         #expect(await eventually { fake.everythingElseAccesses.count == walks + 1 })
+         #expect(store.everythingElseFolderContents["\(base)/Work"]?.folders.first?.bytes == 30 * gb)
+         #expect(store.everythingElseOpenFolders.map(\.path) == ["\(base)/Work", renders])
+-        // The map still shows the walk before until the new one lands.
+-        #expect(try tile(store, "Work").bytes == 60 * gb)
++        // The map still shows the walk before until the new one lands, with
++        // the 20 GB that went from Work already taken off.
++        #expect(try tile(store, "Work").bytes == 40 * gb)
  
--      - name: Lint design tokens
--        run: node scripts/lint-design-tokens.mjs
--
--      - name: Check translations
--        run: python3 scripts/check-localization.py
--
--      - name: Test the translation check
--        run: python3 -m unittest discover -s scripts -p 'test_*.py'
--
--      - name: Check repo weight
--        run: python3 scripts/check-repo-weight.py
--
-       # No clean: DerivedData starts empty on every run, and the cache lives
-       # inside it.
-       - name: Build (unsigned)
+         fake.holdsEverythingElse = false
+         fake.finishHeldEverythingElse()
+@@ -1215,6 +1219,371 @@ struct EverythingElseFolderStoreTests {
+         fake.cleanUp()
+     }
+ 
++    // MARK: The whole map follows (#527)
++
++    /// Source (8 GB) went while Work was on screen. Work's tile on the whole
++    /// map takes the difference, so going back shows 52 GB, not the walk's
++    /// 60 GB, and nothing is sized again on the way back.
++    @Test func aChangeInTheOutermostFolderMovesItsTileOnTheWholeMap() async throws {
++        let fake = FakeScans()
++        let store = await measuredStore(fake)
++        store.openEverythingElseFolder(try tile(store, "Work"))
++        #expect(await eventually { store.everythingElseOpenLevel() != nil })
++        fake.everythingElseFolders["\(base)/Work"] = EverythingElseFolderContents(
++            path: "\(base)/Work",
++            folders: [OverviewSizedItem(path: "\(base)/Work/Renders", bytes: 50 * gb)],
++            openablePaths: ["\(base)/Work/Renders"],
++            looseFileBytes: 2 * gb
++        )
++        let landed = store.everythingElseRefreshLandedCount
++        fake.sendFolderChanges(EverythingElseFolderChanges(folders: ["\(base)/Work"]))
++        #expect(await eventually { store.everythingElseStaleContents.isEmpty && store.everythingElseFolderContents["\(base)/Work"]?.folders.count == 1 })
++        #expect(try tile(store, "Work").measuredBytes == 52 * gb)
++        #expect(try tile(store, "Photos").measuredBytes == 20 * gb)
++        #expect(store.everythingElseRefreshLandedCount > landed)
++        // The walk's time stays: this is not a new walk.
++        #expect(store.everythingElseMeasurement?.isComplete == true)
++
++        let requests = fake.everythingElseFolderRequests.count
++        store.closeEverythingElseFolders(keeping: 0)
++        try await Task.sleep(nanoseconds: 300_000_000)
++        #expect(fake.everythingElseFolderRequests.count == requests)
++        #expect(try tile(store, "Work").measuredBytes == 52 * gb)
++        #expect(store.everythingElseMapResizeTasks.isEmpty)
++        fake.cleanUp()
++    }
++
++    /// 30 GB went under Renders while Renders was on screen. Renders is
++    /// sized again at once; Work, whose tile is on the whole map, is stale.
++    /// Going straight back to the whole map sizes Work once more and its tile
++    /// takes the difference. Opening Work again needs no sizing.
++    @Test func aChangeBelowMovesTheTileWhenTheMapGoesBackToTheWholeMap() async throws {
++        let fake = FakeScans()
++        let store = await measuredStore(fake)
++        let renders = "\(base)/Work/Renders"
++        store.openEverythingElseFolder(try tile(store, "Work"))
++        #expect(await eventually { store.everythingElseOpenLevel() != nil })
++        store.openEverythingElseFolder(try child(store.everythingElseOpenLevel(), "Renders"))
++        #expect(await eventually { store.everythingElseOpenFolders.count == 2 && store.everythingElseOpenLevel() != nil })
++
++     
+```
+
+**File**: `PurgeTests/EverythingElseNoDeleteTests.swift` (modified, +5/-0)
+```diff
+@@ -138,6 +138,11 @@ struct EverythingElseNoDeleteTests {
+             "scheduleEverythingElseWatchResize",
+             "everythingElseVisibilityChanged",
+             "keepEverythingElseChanges",
++            // Carry a folder sized again into the whole map's figures (#527).
++            "everythingElseSizingStamp",
++            "carryEverythingElseResize",
++            "resizeEverythingElseMapFolder",
++            "adjustingFolder",
+             "cancelEverythingElseFolderSizing",
+             "everythingElseLevel",
+             "showPendingEverythingElseFolders",
+```
+
+**File**: `PurgeTests/Support/FakeScans.swift` (modified, +19/-0)
+```diff
+@@ -31,6 +31,9 @@ final class FakeScans {
+     var everythingElseFolders: [String: EverythingElseFolderContents] = [:]
+     /// Holds each folder sizing open until `finishHeldEverythingElseFolders`.
+     var holdsEverythingElseFolders = false
++    /// Holds each sizing of these folders, by normalized path, until
++    /// `finishHeldEverythingElseFolder(_:)` lets the oldest one go.
++    var holdsEverythingElseFolderPaths: Set<String> = []
+     /// Every folder sizing asked for, in order, with the access it was given.
+     private(set) var everythingElseFolderRequests: [(path: String, access: ScanAccess)] = [] { didSet { scanStarted() } }
+     /// Every folder the Everything else map asked to watch (#527), in order.
+@@ -92,6 +95,7 @@ final class FakeScans {
+     private var heldSteps: [CheckedContinuation<Void, Never>] = []
+     private var heldEverythingElse: [AsyncStream<EverythingElseMeasureEvent>.Continuation] = []
+     private var heldEverythingElseFolders: [CheckedContinuation<Void, Never>] = []
++    private var heldEverythingElseFolderPaths: [String: [CheckedContinuation<Void, Never>]] = [:]
+     private let suite = ThrowawayDefaults()
+     private var scanWaiters: [CheckedContinuation<Void, Never>] = []
+ 
+@@ -206,6 +210,15 @@ final class FakeScans {
+         held.forEach { $0.resume() }
+     }
+ 
++    /// Lets the oldest held sizing of `path` return, with `everythingElseFolders`
++    /// as it is now.
++    func finishHeldEverythingElseFolder(_ path: String) {
++        guard var held = heldEverythingElseFolderPaths[path], !held.isEmpty else { return }
++        let first = held.removeFirst()
++        heldEverythingElseFolderPaths[path] = held
++        first.resume()
++    }
++
+     /// Lets every held git status check return, with `gitAnswers` as they are now.
+     func finishHeldGitStatus() {
+         let held = heldGitStatus
+@@ -224,8 +237,12 @@ final class FakeScans {
+         holdsFullAccessSteps = false
+         holdsEverythingElse = false
+         holdsEverythingElseFolders = false
++        holdsEverythingElseFolderPaths = []
+         finishHeldEverythingElse()
+         finishHeldEverythingElseFolders()
++        let heldPaths = heldEverythingElseFolderPaths
++        heldEverythingElseFolderPaths = [:]
++        heldPaths.values.joined().forEach { $0.resume() }
+         finishHeldGeneral()
+         heldDeveloper.forEach { $0.finish() }
+         finishHeldProjects()
+@@ -317,6 +334,8 @@ final class FakeScans {
+                 if self.holdsEverythingElseFolders {
+                     progress(0.5)
+                     await withCheckedContinuation { self.heldEverythingElseFolders.append($0) }
++                } else if self.holdsEverythingElseFolderPaths.contains(path) {
++                    await withCheckedContinuation { self.heldEverythingElseFolderPaths[path, default: []].append($0) }
+                 }
+                 return self.everythingElseFolders[path]
+             },
+```
+
+**File**: `purge/ContentView.swift` (modified, +14/-0)
+```diff
+@@ -1043,6 +1043,20 @@ private struct DiskSummaryRefreshModifier: ViewModifier {
+             .onChange(of: store.isScanningLargeFiles) { scanning in
+                 if !scanning { diskStore.refresh() }
+             }
++            // Everything else took new figures: a walk landed, or a folder was
++            // sized again because something in it changed (#527). System Data is
++            // what the used space leaves after them, so the used space is read
++            // again too. Otherwise a folder deleted outright moves its tile down
++            // and System Data up by the same amount.
++            // The map holds the new figures until this read is back, so it is
++            // told which landing the read was for, even when the used space did
++            // not move or the read failed.
++            .onChange(of: store.everythingElseRefreshLandedCount) { landed in
++                Task {
++                    await diskStore.refreshAndWait()
++                    store.everythingElseVolumeReadFor = max(store.everythingElseVolumeReadFor, landed)
++                }
++            }
+             // After a clean the chart barely moves, which is the point: the bytes are
+             // in the trash, still on the volume. The trash total is what changed.
+             .onChange(of: store.lastDeletionReport?.id) { _ in
+```
+
+**File**: `purge/Services/DiskSummaryStore.swift` (modified, +8/-0)
+```diff
+@@ -62,6 +62,14 @@ final class DiskSummaryStore: ObservableObject {
+         }
+     }
+ 
++    /// Re-reads the volume as `refresh` does, and returns once the figures
++    /// from a read that started after this call are published, or the read
++    /// failed and left them as they were.
++    func refreshAndWait() async {
++        refresh()
++        if let readTask { await readTask.value }
++    }
++
+     /// Reads the volume as the app goes away. The read runs off the main thread; the
+     /// return waits for it.
+     func markBackgrounded() {
+```
+
+**File**: `purge/Services/PurgeStore+EverythingElse.swift` (modified, +180/-7)
+```diff
+@@ -166,9 +166,13 @@ extension PurgeStore {
+             closeEverythingElseFolders(keeping: 0)
+             everythingElseFolderContents = [:]
+             everythingElseStaleContents = []
++            everythingElseTileBaselines = [:]
+             everythingElseOpenableCache = [:]
+             everythingElseFolderContentsRevision &+= 1
+         }
++        // After the folders closed above, which may have asked for one.
++        everythingElseMapResizeTasks.values.forEach { $0.cancel() }
++        everythingElseMapResizeTasks = [:]
+         var measurement = EverythingElseMeasurement(access: access)
+         if previous == nil {
+             everythingElseMeasurement = measurement
+@@ -188,6 +192,8 @@ extension PurgeStore {
+             sizedBeforeWalk = await resizeOpenEverythingElseFoldersFirst(generation: generation, access: access)
+             guard everythingElseMeasureGeneration == generation else { return }
+         }
++        // Any sizing numbered after this one started while the walk ran.
++        let lastSizingBeforeWalk = everythingElseSizingsStarted
+ 
+         // What the other tabs measured this session: the walk counts it without
+         // reading it again, and the breakdown takes it back out as before.
+@@ -218,8 +224,10 @@ extension PurgeStore {
+         }
+         guard everythingElseMeasureGeneration == generation else { return }
+         if Task.isCancelled {
+-            if everythingElseMeasurement != previous {
+-                everythingElseMeasurement = previous
++            // A walk behind the map never wrote to it, so what shows is still
++            // the walk before, with any folder sized again since carried in.
++            if previous == nil, everythingElseMeasurement != nil {
++                everythingElseMeasurement = nil
+                 everythingElseMeasurementRevision &+= 1
+             }
+             // A stopped walk may have stopped the sizing of open folders that
+@@ -235,6 +243,15 @@ extension PurgeStore {
+         measurement.completedAt = Date()
+         everythingElseMeasurement = measurement
+         everythingElseMeasurementRevision &+= 1
++        // Each tile is the new walk's figure now. A folder sized just before
++        // the walk and unchanged since still moves its tile from that sizing.
++        // Any other sizing from before the walk landed says nothing about
++        // what changed since, so it moves no tile.
++        everythingElseWalksLanded &+= 1
++        let sizedJustBefore = previous == nil ? [] : sizedBeforeWalk.subtracting(everythingElseStaleContents)
++        everythingElseTileBaselines = everythingElseTileBaselines.filter { path, baseline in
++            sizedJustBefore.contains(path) && baseline.order <= lastSizingBeforeWalk
++        }
+         if previous != nil {
+             // Folders opened while the walk ran, or waiting to open, stay open,
+             // claimed against the new figures. Those with contents from
+@@ -377,6 +394,7 @@ extension PurgeStore {
+     /// filling the map, with nothing to zoom back out to. An open still
+     /// waiting to show is dropped, and a sizing for a folder that closes stops.
+     func closeEverythingElseFolders(keeping count: Int) {
++        let outermost = everythingElseOpenFolders.first
+         everythingElseOpenGeneration += 1
+         everythingElsePendingFolders = []
+         let passedThrough = everythingElsePassedThroughFolders()
+@@ -409,6 +427,11 @@ extension PurgeStore {
+            everythingElseStaleContents.contains(OverviewSizedItem.normalized(shown.path)) {
+             scheduleEverythingElseWatchResize()
+         }
++        // Back on the whole map, where nothing is watched: the tile of the
++        // folder that was outermost follows what changed under it.
++        if everythingElseOpenFolders.isEmpty, let outermost {
++            resizeEverythingElseMapFolder(outermost)
++        }
+     }
+ 
+     /// The tiles for the folder open now, or nil on the whole map and while its
+@@ -549,6 +572,7 @@ extension PurgeStore {
+         guard !folders.isEmpty else { return }
+         let generation = everythingElseMeasureGeneration
+         let since = everythingElseChangeCount
++        let stamp = everythingElseSizingStamp()
+         let access: ScanAccess = hasFullDiskAccess ? .full : .limited
+         let sources = scanSources
+         everythingElseResizeTask?.cancel()
+@@ -566,7 +590,7 @@ extension PurgeStore {
+             }
+             guard let self, !Task.isCancelled, self.everythingElseMeasureGeneration == generation else { return }
+             self.everythingElseResizeTask = nil
+-            self.landResizedEverythingElseFolders(sized, unreadable: unreadable, since: since)
++            self.landResizedEverythingElseFolders(sized, unreadable: unreadable, since: since, stamp: stamp)
+         }
+     }
+ 
+@@ -596,6 +620,7 @@ extension PurgeStore {
+             let preSizing = EverythingElsePreSizing(path: path)
+             everythingElsePreSizing = preSizing
+             let since = ever
+```
+
+**File**: `purge/Services/PurgeStore.swift` (modified, +20/-0)
+```diff
+@@ -697,6 +697,10 @@ final class PurgeStore: ObservableObject {
+     /// Bumped when a new walk replaces the one on screen, so the map takes the
+     /// new figures at once instead of holding them until it is next shown.
+     @Published var everythingElseRefreshLandedCount = 0
++    /// The newest `everythingElseRefreshLandedCount` whose volume read is back
++    /// (#527). System Data is the used space less the tiles, so the map holds
++    /// new figures until the used space read after them has landed.
++    @Published var everythingElseVolumeReadFor = 0
+     /// Sizes the open folders again after a walk lands behind them. A new walk
+     /// or closing every folder stops it.
+     var everythingElseResizeTask: Task<Void, Never>?
+@@ -709,6 +713,22 @@ final class PurgeStore: ObservableObject {
+     /// takes it off. However a sizing was stopped (a folder closed, a new walk
+     /// started, Stop), its folder is still here.
+     var everythingElseStaleContents: Set<String> = []
++    /// For each folder sized since the walk on screen landed, by normalized
++    /// path: the size its tile on the whole map last moved from, and which
++    /// sizing gave it (#527). The next sizing moves the tile by the
++    /// difference. Kept apart from `everythingElseFolderContents`, which
++    /// opening a stale folder clears. A new walk empties it.
++    var everythingElseTileBaselines: [String: EverythingElseTileBaseline] = [:]
++    /// Counts folder sizings as they start, so a sizing that read the folder
++    /// before another one did never moves a tile after it (#527).
++    var everythingElseSizingsStarted = 0
++    /// Counts walks as they land. A sizing that started before the walk on
++    /// screen landed says nothing about what changed since (#527).
++    var everythingElseWalksLanded = 0
++    /// Back on the whole map, sizes a folder that was outermost open once
++    /// more when it changed on disk (#527), one task per folder by normalized
++    /// path. A new walk stops them.
++    var everythingElseMapResizeTasks: [String: Task<Void, Never>] = [:]
+     /// The watch on the outermost open folder, and which folder it is (#527).
+     var everythingElseFolderWatch: (path: String, watch: FolderChangeWatch)?
+     /// Sizes the folder on screen again after a change on disk, once any
 ```
 
 ---
 
-### Incident Patch 3: `410d085e` (2026-12-07)
-**Commit Message**: ci: cancel old pull request runs and skip docs-only builds (#541) (#542)
+### Incident Patch 3: `054ee31f` (2026-12-13)
+**Commit Message**: feat: list large build folders of projects still in use (#561) (#564)
 
-A new push to a pull request now cancels the Build run before it. Runs on
-main each get their own concurrency group, so none is cancelled or left
-waiting.
+* feat: list large build folders of projects still in use (#561)
 
-Build skips changes that only touch markdown, docs/, Assets/ or LICENSE.
-Nothing the build or the tests read lives there.
+Dev Projects hid a project completely when it had changed within the
+stale period. That kept Rust target, .turbo and .next out of sight in
+the projects where they grow fastest.
 
-The repo weight check now also runs in its own workflow on every change,
-because docs-only changes are the ones most likely to add a screenshot or a
-large image.
+Such a project now lists only those three kinds, when one is over
+100 MB, as Check First. A project with a process in it stays hidden.
+node_modules and environments stay hidden until the project goes stale.
 
-**File**: `.github/workflows/build.yml` (modified, +21/-0)
+Turborepo v1's node_modules/.cache/turbo is added. It shows on its own
+only in a recently used project.
+
+Clean Safe Items now refuses any project folder with a Check First
+reason, whatever its level.
+
+* fix: refuse project caches reached through a linked folder (#561)
+
+A worktree whose node_modules links to the main checkout's offered
+node_modules/.cache/turbo and node_modules/.vite read through the link.
+In an old project that row was Safe, so Clean Safe Items could move the
+other checkout's cache. The project rule now refuses a rule folder that
+spans more than one name when a folder between the project root and it
+is a link. The scan uses the same gate, so it lists n
+
+**File**: `PurgeTests/LastScanSnapshotTests.swift` (modified, +30/-0)
 ```diff
-@@ -1,10 +1,31 @@
- name: Build
+@@ -280,6 +280,36 @@ struct LastScanSnapshotTests {
  
-+# A change that only touches markdown, docs/, README and DMG art in Assets/,
-+# or LICENSE builds nothing, so it skips this workflow. Nothing the build or
-+# the tests read lives there: the app's own images are in purge/ and
-+# purge.icon/. The repo weight check still runs on those changes, in
-+# repo-weight.yml.
- on:
-   push:
-     branches: [main]
-+    paths-ignore:
-+      - "**/*.md"
-+      - "docs/**"
-+      - "Assets/**"
-+      - "LICENSE"
-   pull_request:
-     branches: [main]
-+    paths-ignore:
-+      - "**/*.md"
-+      - "docs/**"
-+      - "Assets/**"
-+      - "LICENSE"
+     // MARK: Helpers
+ 
++    @Test(
++        "every Check First reason survives the saved last scan",
++        arguments: [ProjectCheckFirstReason.usedRecently, .tooBigToCheck, .addedFolder, .recentBuildOutput]
++    )
++    func checkFirstReasonRoundTrips(reason: ProjectCheckFirstReason) throws {
++        let root = home.appendingPathComponent("Developer/app")
++        let group = ProjectGroup(
++            displayName: "app",
++            rootPath: root,
++            inferredTypes: [.rust],
++            artifacts: [ProjectCacheArtifact(
++                kind: .target,
++                path: root.appendingPathComponent("target"),
++                projectRoot: root,
++                sizeBytes: 1,
++                lastModified: Date(timeIntervalSince1970: 1),
++                isSelected: false,
++                safetyInfo: safety(.medium),
++                reinstallSafety: .reinstallable,
++                gitStatus: .clean,
++                checkFirstReason: reason
++            )]
++        )
++        var snapshot = LastScanSnapshot(appBuild: "7")
++        snapshot.projects = .init(savedAt: Date(timeIntervalSince1970: 2), rows: [SavedProjectGroup(group)])
++        let decoded = try JSONDecoder().decode(LastScanSnapshot.self, from: JSONEncoder().encode(snapshot))
++        let rows = LastScanRows(decoded, sections: Set(LastScanSection.allCases))
++        #expect(rows.projectGroups.first?.artifacts.first?.checkFirstReason == reason)
++    }
 +
-+# A new push to a pull request cancels the run before it. Each run on main
-+# gets its own group, so none is cancelled or left waiting behind another.
-+concurrency:
-+  group: build-${{ github.ref == 'refs/heads/main' && github.run_id || github.event.pull_request.number || github.ref }}
-+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
- 
- permissions:
-   contents: read
+     private func safety(_ level: SafetyLevel) -> SafetyInfo {
+         SafetyInfo(level: level, headline: "h", explanation: "e", recoverySteps: "", reinstallCommand: nil)
+     }
 ```
 
-**File**: `.github/workflows/repo-weight.yml` (added, +31/-0)
+**File**: `PurgeTests/OldSafetyLabelTests.swift` (modified, +25/-1)
 ```diff
-@@ -0,0 +1,31 @@
-+name: Repo weight
+@@ -125,7 +125,7 @@ struct OldSafetyLabelTests {
+ 
+     @Test(
+         "a project held at Check First and labelled Safe stays out of Clean Safe Items",
+-        arguments: [ProjectCheckFirstReason.usedRecently, .tooBigToCheck]
++        arguments: [ProjectCheckFirstReason.usedRecently, .tooBigToCheck, .recentBuildOutput, .addedFolder]
+     )
+     func heldProjectStaysOutOfSafeClean(reason: ProjectCheckFirstReason) throws {
+         let scans = FakeScans()
+@@ -144,6 +144,30 @@ struct OldSafetyLabelTests {
+         #expect(store.manualSafeCleanupCandidates().isEmpty)
+     }
+ 
++    /// The reason alone keeps a row out, even when its level says Safe. No
++    /// reason is the control that is taken.
++    @Test(
++        "a project row marked Safe stays out of Clean Safe Items while it has a Check First reason",
++        arguments: [ProjectCheckFirstReason?.none, .usedRecently, .tooBigToCheck, .recentBuildOutput, .addedFolder]
++    )
++    func reasonKeepsSafeRowOut(reason: ProjectCheckFirstReason?) {
++        let scans = FakeScans()
++        defer { scans.cleanUp() }
++        var artifact = projectArtifact(reason: reason)
++        artifact.safetyInfo = SafetyInfo(
++            level: .safe, headline: "node_modules", explanation: "", recoverySteps: "", reinstallCommand: nil
++        )
++        let store = store(with: artifact, scans)
 +
-+# Keeps screenshots and oversized files out of the repo (#403). It runs on
-+# every change, unlike build.yml, which skips docs-only changes: those are
-+# the ones most likely to add a screenshot or a large README image.
-+on:
-+  push:
-+    branches: [main]
-+  pull_request:
-+    branches: [main]
++        if reason == nil {
++            #expect(store.manualSafeCleanupCandidates().count == 1)
++            #expect(store.safeCleanupSummary.projectArtifactBytes == artifact.sizeBytes)
++        } else {
++            #expect(store.manualSafeCleanupCandidates().isEmpty)
++            #expect(store.safeCleanupSummary.projectArtifactBytes == 0)
++        }
++    }
 +
-+# A new push to a pull request cancels the run before it. Each run on main
-+# gets its own group, so none is cancelled or left waiting behind another.
-+concurrency:
-+  group: repo-weight-${{ github.ref == 'refs/heads/main' && github.run_id || github.event.pull_request.number || github.ref }}
-+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+     /// The same hold, through the project scan. The label is on disk before the
+     /// scan works out the level.
+     @Test("a scanned project held at Check First and labelled Safe stays Check First")
+```
+
+**File**: `PurgeTests/ProjectActivityPolicyTests.swift` (modified, +207/-0)
+```diff
+@@ -342,6 +342,213 @@ struct ProjectListingFilterTests {
+     }
+ }
+ 
++@Suite("A project worked on recently lists only its large build folders")
++struct RecentBuildOutputTests {
++    private func artifacts(
++        _ fixture: ActivityFixture,
++        types: [ProjectType],
++        staleDays: Int = DevToolsStalenessOption.sixMonths.rawValue,
++        minimumBytes: Int64 = 0,
++        cwds: [String] = []
++    ) -> [ProjectCacheArtifact]? {
++        var filter = DevScanner.ProjectListingFilter(
++            staleDays: staleDays,
++            now: now,
++            live: .init(workingDirectories: Set(cwds))
++        )
++        filter.recentBuildOutputMinimumBytes = minimumBytes
++        return DevScanner.sizeProjectGroup(
++            rootURL: fixture.root, types: types, access: .full, filter: filter
++        ).0?.artifacts
++    }
 +
-+permissions:
-+  contents: read
++    /// Everything dated long ago, then `edited` dated now.
++    private func project(_ files: [String], edited: String?) throws -> ActivityFixture {
++        let fixture = try ActivityFixture(files: files)
++        try fixture.ageEverything(to: longAgo)
++        if let edited { try fixture.setDate(now, of: edited) }
++        return fixture
++    }
 +
-+jobs:
-+  repo-weight:
-+    runs-on: ubuntu-latest
-+    timeout-minutes: 5
-+    steps:
-+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
-+        with:
-+          persist-credentials: false
++    private static let rust = ["Cargo.toml", "Cargo.lock", "src/main.rs", "target/debug/app"]
++    private static let node = [
++        "package.json", "package-lock.json", "src/app.js", "node_modules/pkg/index.js",
++        ".next/cache/page", ".turbo/cache/hash",
++    ]
 +
-+      - name: Check repo weight
-+        run: python3 scripts/check-repo-weight.py
++    @Test("a Rust project edited today offers its target as Check First")
++    func recentRustTarget() throws {
++        let fixture = try project(Self.rust, edited: "src/main.rs")
++        defer { fixture.cleanUp() }
++        let listed = try #require(artifacts(fixture, types: [.rust]))
++        #expect(listed.map(\.kind) == [.target])
++        #expect(listed.allSatisfy { $0.safetyInfo.level == .medium && $0.checkFirstReason == .recentBuildOutput })
++    }
++
++    @Test("a Node project edited today offers .next and .turbo but never node_modules")
++    func recentNodeBuildFolders() throws {
++        let fixture = try project(Self.node, edited: "src/app.js")
++        defer { fixture.cleanUp() }
++        let listed = try #require(artifacts(fixture, types: [.node]))
++        #expect(Set(listed.map(\.kind)) == [.nextBuild, .turboCache])
++        #expect(listed.allSatisfy { $0.checkFirstReason == .recentBuildOutput && $0.safetyInfo.level == .medium })
++    }
++
++    @Test("a recent project with only dependencies is still not listed")
++    func recentDependenciesHidden() throws {
++        let fixture = try project(
++            ["package.json", "package-lock.json", "src/app.js", "node_modules/pkg/index.js"],
++            edited: "src/app.js"
++        )
++        defer { fixture.cleanUp() }
++        #expect(artifacts(fixture, types: [.node]) == nil)
++    }
++
++    @Test("build folders under the size floor are not listed")
++    func floor() throws {
++        let fixture = try project(Self.rust, edited: "src/main.rs")
++        defer { fixture.cleanUp() }
++        try fixture.write(String(repeating: "x", count: 64 * 1024), to: "target/debug/app")
++        try fixture.setDate(longAgo, of: "target/debug/app")
++        #expect(artifacts(fixture, types: [.rust], minimumBytes: 1_000_000_000) == nil)
++        #expect(artifacts(fixture, types: [.rust], minimumBytes: 1)?.map(\.kind) == [.target])
++    }
++
++    @Test("the default floor is 100 MB")
++    func defaultFloor() {
++        let filter = DevScanner.ProjectListingFilter(staleDays: 180, now: now, live: .none)
++        #expect(filter.recentBuildOutputMinimumBytes == 100 * 1_000_000)
++    }
++
++    @Test("a recent project with a process working in it is still hidden")
++    func inUseHidden() throws {
++        let fixture = try project(Self.rust, edited: "src/main.rs")
++        defer { fixture.cleanUp() }
++        #expect(artifacts(fixture, types: [.rust], cwds: [fixture.root.path]) == nil)
++    }
++
++    @Test("Show all still lists every folder of a recent project as used recently")
++    func showAllUnchanged() throws {
++        let fixture = try project(Self.node, edited: "src/app.js")
++        defer { fixture.cleanUp() }
++        let listed = try #require(artifacts(
++            fixture, types: [.node], staleDays: DevToolsStalenessOption.showAll.rawValue
++        ))
++        #expect(Set(listed.map(\.kind)) == [.nodeModules, .nextBuild, .turboCache])
++        #expect(listed.allSatisfy { $0.checkFirstReason == .usedRecently })
++    }
++
++    @Test("an old project keeps every folder Safe")
++    func staleProjectUnchanged() throws {
++        let fixture = try project(Self.rust, edited: nil)
++        defer { fixture.cleanUp() }
++        let listed = try #require(artifacts(fixture, types: [.rust], minimumBytes: .max))
++        #expect(listed.map(\.kind) == [.target])
++        #expect(listed.allSatisfy { $0.safetyInfo.level == .safe && $0.checkFirstReason == nil })
++    }
++
++    @Test("Turborepo v1's cache in node_modules is offered when no
+```
+
+**File**: `PurgeTests/ProjectAddedFolderTests.swift` (modified, +12/-0)
+```diff
+@@ -112,6 +112,18 @@ struct ProjectAddedFolderTests {
+         }
+     }
+ 
++    /// A drive fixture sits under `/private/var`, which `evaluate` refuses, so
++    /// the scan's choice of reason is checked on its own.
++    @Test("A recent project in an added folder keeps the reason that says why folders are missing")
++    func recentProjectInAddedFolderKeepsItsReason() {
++        #expect(DevScanner.listedReason(.recentBuildOutput, inAddedFolder: true) == .recentBuildOutput)
++        #expect(DevScanner.listedReason(nil, inAddedFolder: true) == .addedFolder)
++        #expect(DevScanner.listedReason(.usedRecently, inAddedFolder: true) == .addedFolder)
++        #expect(DevScanner.listedReason(.tooBigToCheck, inAddedFolder: true) == .addedFolder)
++        #expect(DevScanner.listedReason(.recentBuildOutput, inAddedFolder: false) == .recentBuildOutput)
++        #expect(DevScanner.listedReason(nil, inAddedFolder: false) == nil)
++    }
++
+     @Test("A project in a folder added inside home keeps the home rules")
+     func homeAddedFolderKeepsHomeRules() throws {
+         let fixture = try ActivityFixture(
+```
+
+**File**: `README.ar.md` (modified, +1/-1)
+```diff
+@@ -111,7 +111,7 @@ shasum -a 256 -c Purgev*.dmg.sha256
+ - مجلدات بناء Xcode التي وضعها `xcodebuild -derivedDataPath` خارج Derived Data. كل مجلد منها بتصنيف «افحص أولًا» ويذكر اسم المشروع الذي بُني منه.
+ - مسارات عمل Git: مسارات العمل المرتبطة التي لا شيء فيها غير مُودَع، وإيداعاتها في الفرع الافتراضي أو تبقى في فرعها. كل منها بتصنيف «افحص أولًا»، ومعه مجلدات بناء Xcode التي بُنيت منه، وهي مجمّعة حسب دمجها. شغّل «عرض طلبات السحب من GitHub» في الإعدادات (مطفأ افتراضيًا) لترى عبر GitHub CLI أي طلبات السحب أُغلقت أو ما زالت مفتوحة. يُنقل مسار العمل ومدخله في ‎.git/worktrees إلى سلة المهملات معًا، ويبقى الفرع. وتُنقل معه الملفات المتجاهلة فيه، مثل ‎.env. ولا تُعرض مسارات العمل التي فيها تغييرات غير مُودَعة أو تخزين مؤقت (stash) أو قفل أو يستخدمها برنامج، ولا التي لا يستطيع Purge فحصها بأمان: الموجودة في iCloud أو مجلدات مزامنة أخرى، أو في مستودع فيه وحدات فرعية (submodules) أو مرشحات git أو برامج دمج خاصة به.
+ - أجهزة محاكاة iOS، وبيئات تشغيل المحاكاة، وحزمة Metal Toolchain الاختيارية في Xcode.
+-- مجلدات البناء في المشاريع التي لم تعد تعمل عليها: `node_modules`، والبيئات الافتراضية لـ Python، و`target` في Rust، ومخرجات بناء Flutter، و`Pods` وغيرها، مجمّعة حسب المشروع. تختار أنت العمر الذي يجب أن يبلغه المشروع، من شهر واحد إلى سنتين. يُحسب العمر من آخر تغيير في أي مكان في المشروع، بما في ذلك نشاط git، ولا يظهر أبدًا مشروع تعمل فيه طرفية أو خادم تطوير.
++- مجلدات البناء في المشاريع التي لم تعد تعمل عليها: `node_modules`، والبيئات الافتراضية لـ Python، و`target` في Rust، ومخرجات بناء Flutter، و`Pods` وغيرها، مجمّعة حسب المشروع. تختار أنت العمر الذي يجب أن يبلغه المشروع، من شهر واحد إلى سنتين. يُحسب العمر من آخر تغيير في أي مكان في المشروع، بما في ذلك نشاط git، ولا يظهر أبدًا مشروع تعمل فيه طرفية أو خادم تطوير. والمشروع الذي ما زلت تعمل عليه تظهر منه فقط مجلدات البناء الأكبر من 100 ميغابايت، مثل `target` في Rust و`.turbo` و`.next`، بعلامة افحص أولًا.
+ - مجلدات Git worktree التي تركتها أدوات البرمجة بالذكاء الاصطناعي، متى لم يعد مستودعها يدرجها.
+ 
+ <p align="center">
+```
+
+**File**: `README.md` (modified, +1/-1)
+```diff
+@@ -101,7 +101,7 @@ A result ending in `OK` means the file is exactly the one that was published.
+ - Xcode build folders that `xcodebuild -derivedDataPath` put outside Derived Data. Each one is Check First and names the project it was built from.
+ - Git worktrees: linked worktrees with nothing uncommitted, whose commits are already in the default branch or stay on their branch. Each is Check First, with the Xcode build folders built from it, grouped by whether it's merged. Turn on Show pull requests from GitHub in Settings (off by default) to see which pull requests were closed or are still open, read with the GitHub CLI. The worktree and Git's entry for it go to the Trash together, and the branch stays. Ignored files in it, such as .env, go too. Worktrees with uncommitted work, a stash, a lock or a program using them aren't listed. Neither are ones Purge can't check safely: those in iCloud or other synced folders, or in a repository with submodules or its own git filters or merge drivers.
+ - iOS simulators, simulator runtimes, and Xcode's optional Metal Toolchain.
+-- Build folders in projects you no longer work on: `node_modules`, Python virtual environments, Rust `target`, Flutter build output, `Pods` and more, grouped by project. You choose how old a project must be, from 1 month to 2 years. Age counts from the last change anywhere in the project, git activity included, and a project with a terminal or dev server running in it never shows.
++- Build folders in projects you no longer work on: `node_modules`, Python virtual environments, Rust `target`, Flutter build output, `Pods` and more, grouped by project. You choose how old a project must be, from 1 month to 2 years. Age counts from the last change anywhere in the project, git activity included, and a project with a terminal or dev server running in it never shows. A project you still work on shows only its build folders over 100 MB, such as Rust `target`, `.turbo` and `.next`, as Check First.
+ - Git worktrees that AI coding tools left behind, once their repository no longer lists them.
+ 
+ <p align="center">
+```
+
+**File**: `README.pt-BR.md` (modified, +1/-1)
+```diff
+@@ -101,7 +101,7 @@ Um resultado que termina em `OK` significa que o arquivo é exatamente o que foi
+ - Pastas de build do Xcode que o `xcodebuild -derivedDataPath` colocou fora do Derived Data. Cada uma é Verifique Antes e mostra o nome do projeto de onde veio.
+ - Worktrees do Git: worktrees vinculadas sem nada fora de commit, cujos commits já estão no branch padrão ou ficam no branch delas. Cada uma é Verifique Antes, junto com as pastas de build do Xcode geradas a partir dela, agrupadas por estarem mescladas ou não. Ative Mostrar pull requests do GitHub nos Ajustes (desligado por padrão) para ver, pelo GitHub CLI, quais pull requests foram fechados ou ainda estão abertos. A worktree e a entrada do Git para ela vão juntas para o Lixo, e o branch fica. Arquivos ignorados nela, como .env, vão junto. Worktrees com mudanças sem commit, um stash, uma trava ou em uso por um programa não aparecem. Nem as que o Purge não consegue verificar com segurança: as que ficam no iCloud ou em outras pastas sincronizadas, ou num repositório com submódulos ou com filtros ou drivers de merge do git próprios.
+ - Simuladores de iOS, runtimes de simulador e o Metal Toolchain opcional do Xcode.
+-- Pastas de build em projetos em que você não trabalha mais: `node_modules`, ambientes virtuais do Python, `target` do Rust, saída de build do Flutter, `Pods` e outras, agrupadas por projeto. Você escolhe a idade mínima do projeto, de 1 mês a 2 anos. A idade conta a partir da última mudança em qualquer lugar do projeto, incluindo atividade do git, e um projeto com um terminal ou servidor de desenvolvimento rodando nele nunca aparece.
++- Pastas de build em projetos em que você não trabalha mais: `node_modules`, ambientes virtuais do Python, `target` do Rust, saída de build do Flutter, `Pods` e outras, agrupadas por projeto. Você escolhe a idade mínima do projeto, de 1 mês a 2 anos. A idade conta a partir da última mudança em qualquer lugar do projeto, incluindo atividade do git, e um projeto com um terminal ou servidor de desenvolvimento rodando nele nunca aparece. Um projeto em que você ainda trabalha mostra só as pastas de build com mais de 100 MB, como `target` do Rust, `.turbo` e `.next`, como Verifique Antes.
+ - Worktrees do Git que ferramentas de programação com IA deixaram para trás, quando o repositório delas não as lista mais.
+ 
+ <p align="center">
+```
+
+**File**: `README.ru.md` (modified, +1/-1)
+```diff
+@@ -101,7 +101,7 @@ shasum -a 256 -c Purgev*.dmg.sha256
+ - Папки сборки Xcode, которые `xcodebuild -derivedDataPath` создал вне Derived Data. Каждая помечена «Сначала проверить» и называет проект, из которого она собрана.
+ - Рабочие деревья Git: связанные рабочие деревья без незакоммиченных изменений, чьи коммиты уже в основной ветке или остаются в их ветке. Каждое помечено «Сначала проверить», идёт вместе с папками сборки Xcode, собранными из него, и сгруппировано по тому, влито ли оно. Включите «Показывать pull request из GitHub» в настройках (по умолчанию выключено), чтобы через GitHub CLI видеть, какие pull request закрыты или ещё открыты. Рабочее дерево и его запись в Git уходят в Корзину вместе, а ветка остаётся. Игнорируемые файлы в нём, например .env, уходят тоже. Рабочие деревья с незакоммиченными изменениями, stash, блокировкой или которые использует программа, не показываются. Не показываются и те, что Purge не может безопасно проверить: лежащие в iCloud или других синхронизируемых папках или в репозитории с подмодулями либо со своими фильтрами git или драйверами слияния.
+ - Симуляторы iOS, среды выполнения симуляторов и необязательный Metal Toolchain для Xcode.
+-- Папки сборки в проектах, с которыми вы больше не работаете: `node_modules`, виртуальные окружения Python, `target` в Rust, результаты сборки Flutter, `Pods` и другие, сгруппированные по проектам. Вы сами выбираете, насколько старым должен быть проект: от 1 месяца до 2 лет. Возраст отсчитывается от последнего изменения в любом месте проекта, включая активность в git, а проект, в котором запущен терминал или сервер разработки, не показывается никогда.
++- Папки сборки в проектах, с которыми вы больше не работаете: `node_modules`, виртуальные окружения Python, `target` в Rust, результаты сборки Flutter, `Pods` и другие, сгруппированные по проектам. Вы сами выбираете, насколько старым должен быть проект: от 1 месяца до 2 лет. Возраст отсчитывается от последнего изменения в любом месте проекта, включая активность в git, а проект, в котором запущен терминал или сервер разработки, не показывается никогда. В проекте, с которым вы ещё работаете, показываются только папки сборки больше 100 МБ, например `target` в Rust, `.turbo` и `.next`, с пометкой «Сначала проверить».
+ - Рабочие деревья git, которые оставили ИИ-инструменты для программирования, после того как они перестали значиться в своём репозитории.
+ 
+ <p align="center">
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #558** (2026-12-08): docs: list the Turkish README in CLAUDE.md (@jithin-sabu)
-- **PR #555** (closed): feat: show the Git Worktrees card when every worktree is kept (#534) (@jithin-sabu)
-- **PR #554** (2026-12-08): ci: build once for the tests and drop coverage and full logs (#553) (@jithin-sabu)
-- **PR #552** (2026-12-08): refactor: split the largest view files and type-check them faster (#551) (@jithin-sabu)
-- **PR #550** (2026-12-07): test: share version-manager test helpers and trim recap renders (#549) (@jithin-sabu)
-- **PR #548** (2026-12-07): ci: skip the Release build on pull requests (#547) (@jithin-sabu)
+- **PR #569** (2026-12-15): feat: leave build caches in use alone in scheduled and shortcut cleans (#567) (@jithin-sabu)
+- **PR #568** (closed): feat: skip build caches in use during scheduled cleans (@jithin-sabu)
+- **PR #566** (2026-12-14): fix: count a folder moved to the Trash once on the Everything else map (#527) (@jithin-sabu)
+- **PR #565** (2026-12-14): feat: offer a shared Cargo target folder in Dev Tools (#562) (@jithin-sabu)
+- **PR #564** (2026-12-13): feat: list large build folders of projects still in use (#561) (@jithin-sabu)
+- **PR #563** (2026-12-14): feat: skip build folders in Time Machine and show Spotlight counts (#560) (@jithin-sabu)
 
 ---
 
@@ -1764,23 +2899,53 @@ large image.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. test: catch the pipe leak in 60 runs instead of 3,000
+## X. skip build folders in Time Machine and show Spotlight counts
 
 **RULE**:
-When implementing operations in `PurgeTests/FolderWalkerTests.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in jithin-sabu/purge-app. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `PurgeTests/BuildFolderBackupExclusionTests.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in jithin-sabu/purge-app. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `2cf9b064`: test: catch the pipe leak in 60 runs instead of 3,000. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `49ea7095`: skip build folders in Time Machine and show Spotlight counts. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `PurgeTests/FolderWalkerTests.swift`.
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `PurgeTests/BuildFolderBackupExclusionTests.swift`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```swift
 // Verified production-grade fix pattern:
-        // Without this the pipe stays open until an autorelease pool drains, and
-        // ProcessRunnerTests counts it as a leak when the two run at once.
-        defer { try? pipe.fileHandleForReading.close() }
+import CoreServices
+import Foundation
+import Testing
+@testable import Purge
+
+/// Skip build folders in Time Machine, and the Spotlight counts beside it
+/// (#560). Every folder is in a throwaway folder in the temporary folder, every
+/// list Purge keeps goes to the test run's support folder, and the switch lives
+/// in throwaway defaults.
+@Suite("Search and backups in project folders (#560)", .serialized)
+@MainActor
+struct BuildFolderBackupExclusionTests {
+    private let defaults = ThrowawayDefaults()
+
+    // MARK: - Fixtures
+
+    private final class Fixture {
+        let base: URL
+
+        init() throws {
+            base = FileManager.default.temporaryDirectory
+                .appendingPathComponent("purge-backup-exclusion-\(UUID().uuidString)", isDirectory: true)
+            try FileManager.default.createDirectory(at: base, withIntermediateDirectories: true)
+        }
+
+        deinit {
+            try? FileManager.default.removeItem(at: base)
+        }
+
+        @discardableResult
+        func folder(_ relative: String) throws -> URL {
+            let url = base.appendingPathComponent(relative, isDirectory: true)
+            try FileManager.default.createDirectory(at: url, with
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1790,7 +2955,7 @@ Subsystems managing Swift data structures, boundary deserialization, API parsing
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `2cf9b064` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `49ea7095` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

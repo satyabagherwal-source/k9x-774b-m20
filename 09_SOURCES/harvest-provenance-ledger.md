@@ -19345,3 +19345,6 @@ Every entry in this ledger must capture:
 | `learn-github-neuralnomadsai-codenomad` | `https://github.com/NeuralNomadsAI/CodeNomad` | `2c332aa1` | Multi-dimensional audit evidence | 2026-12-16T05:05:31.255Z |
 | `learn-github-lingyired-status-trio` | `https://github.com/lingyired/status-trio` | `066c15c4` | Multi-dimensional audit evidence | 2026-12-16T05:05:36.499Z |
 | `learn-github-materializeinc-materialize` | `https://github.com/MaterializeInc/materialize` | `4bdf9436` | Multi-dimensional audit evidence | 2026-12-16T05:05:48.623Z |
+| `learn-huggingface-comfy-org-moss-image` | `https://huggingface.co/Comfy-Org/MOSS-Image` | `hf-comfy-o` | Multi-dimensional audit evidence | 2026-12-16T05:17:21.259Z |
+| `learn-github-jithin-sabu-purge-app` | `https://github.com/jithin-sabu/purge-app` | `546fe217` | Multi-dimensional audit evidence | 2026-12-16T05:17:27.977Z |
+| `learn-dom-l-a5dbb6b6` | `project://jithin-sabu-purge-app` | `546fe217` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/jithin-sabu-purge-app-learnings.md` | 2026-12-16T05:18:00.971Z |

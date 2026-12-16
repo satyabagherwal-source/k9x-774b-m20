@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-16T05:05:55.746Z",
-  "total_records": 4167,
+  "last_updated": "2026-12-16T05:18:03.341Z",
+  "total_records": 4168,
   "domains": {
     "A": {
       "total": 45,
@@ -4157,7 +4157,7 @@
       ]
     },
     "L": {
-      "total": 69,
+      "total": 70,
       "record_ids": [
         "DOM-L-1B851132",
         "DOM-L-80D1F65C",
@@ -4227,7 +4227,8 @@
         "DOM-L-B126C6F4",
         "DOM-L-4CAFE6E5",
         "domain_intelligence-deployment-operations-intelligence-nitrictech-nitric-core-invariants",
-        "DOM-L-91B822D3"
+        "DOM-L-91B822D3",
+        "DOM-L-A5DBB6B6"
       ]
     },
     "M": {
@@ -13558,8 +13559,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-permissions-learnings-technical-construction-intelligence-z.md",
       "repository": "zoontek-react-native-permissions-learnings",
-      "content_hash": "f9cbab291cb9beecc9302173d16fd6ca8b981ee4b38a10f0f41e56ae2b975fb0",
-      "created_at": "2026-12-15T22:54:25.786Z"
+      "content_hash": "6070937b2cb7ec6046cd04d1207984d04afe308e97f3ce20d73790286d8c70d9",
+      "created_at": "2026-12-16T05:18:03.341Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants",
@@ -18311,8 +18312,8 @@
       "title": "Architecture Intelligence: jithin-sabu/purge-app Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-jithin-sabu-purge-app-architecture-intelligence-jithin-sabu-purge-app-core-invar.md",
       "repository": "jithin-sabu/purge-app",
-      "content_hash": "94931fa4db31dae8e831dc2247ea6c218803b3452f42d060c9689652175fcd17",
-      "created_at": "2026-12-09T06:36:58.789Z"
+      "content_hash": "d5e77da06762a82fdaa601ae881980d46cafb851ed06b6b26671d0c43dba535c",
+      "created_at": "2026-12-16T05:17:28.603Z"
     },
     "domain_intelligence-technical-construction-intelligence-arangodb-arangodb-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-arangodb-arangodb-core-invariants",
@@ -18329,8 +18330,8 @@
       "title": "Architecture Intelligence: jithin-sabu-purge-app-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-jithin-sabu-purge-app-learnings-architecture-intelligence-jithin-sabu-purge-app-.md",
       "repository": "jithin-sabu-purge-app-learnings",
-      "content_hash": "e1b5e35e78e5fecfbf33d5fb40735ff269a89d689cdfc67d97d2eb9b1611bc5b",
-      "created_at": "2026-12-09T06:37:10.300Z"
+      "content_hash": "3ea52a003c46f549af9d49366f82286750571a35e4b55bc912d10f12473324ce",
+      "created_at": "2026-12-16T05:18:01.826Z"
     },
     "DOM-D-4EDAAC12": {
       "record_id": "DOM-D-4EDAAC12",
@@ -29745,8 +29746,8 @@
       "title": "Research & Knowledge Intelligence: Comfy-Org/MOSS-Image Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-comfy-org-moss-image-research-knowledge-intelligence-comfy-org-moss-image-cor.md",
       "repository": "Comfy-Org/MOSS-Image",
-      "content_hash": "36cadc425186dab80d2925d7245b66ccf6fea026f7deba964f28877d84a7773b",
-      "created_at": "2026-12-08T02:45:30.351Z"
+      "content_hash": "6668b8f875bf832699197cc7ce54b65693030e6c90498d8771e2921c8ae98a3f",
+      "created_at": "2026-12-16T05:17:21.579Z"
     },
     "domain_intelligence-search-distribution-intelligence-dragonflydb-dragonfly-core-invariants": {
       "record_id": "domain_intelligence-search-distribution-intelligence-dragonflydb-dragonfly-core-invariants",
@@ -29763,8 +29764,8 @@
       "title": "Research & Knowledge Intelligence: hf-comfy-org-moss-image-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-comfy-org-moss-image-learnings-research-knowledge-intelligence-hf-comfy-org-m.md",
       "repository": "hf-comfy-org-moss-image-learnings",
-      "content_hash": "8863d24af04cd6e636c3616784ac09029428095ba002286967343918552e8bc6",
-      "created_at": "2026-12-08T02:45:51.846Z"
+      "content_hash": "db5749f615be4296b74c24a5fce3eed5d166df32da5e8bdb4179a7331e1e51c7",
+      "created_at": "2026-12-16T05:17:33.097Z"
     },
     "domain_intelligence-search-distribution-intelligence-dragonflydb-dragonfly-learnings-core-invariants": {
       "record_id": "domain_intelligence-search-distribution-intelligence-dragonflydb-dragonfly-learnings-core-invariants",
@@ -74286,6 +74287,48 @@
       "repository": "sceneview-sceneview-learnings",
       "content_hash": "673326892c097f55664adfbbf336be87a24c330a65e629801011f33fe108a720",
       "created_at": "2026-12-16T04:53:59.334Z"
+    },
+    "DOM-L-A5DBB6B6": {
+      "record_id": "DOM-L-A5DBB6B6",
+      "domain_letter": "L",
+      "domain_id": "deployment_operations",
+      "domain_name": "Deployment & Operations Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "G",
+          "id": "architecture",
+          "name": "Architecture Intelligence"
+        }
+      ],
+      "title": "skip build folders in Time Machine and show Spotlight counts",
+      "content": "When implementing operations in `PurgeTests/BuildFolderBackupExclusionTests.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in jithin-sabu/purge-app. All inputs crossing module boundaries must be explicitly verified before state persistence.",
+      "content_hash": "62d80bbf6cecb40a1f7c029f7e5a3da1aaa5f6bb71a95d5d295ce84be8e18835",
+      "summary": "Prevents defects observed in production commit `49ea7095`: skip build folders in Time Machine and show Spotlight counts. Unvalidated executi -> When implementing operations in `PurgeTests/BuildFolderBackupExclusionTests.swift`, engineers MUST enforce rigorous boundary validation, saf",
+      "provenance": {
+        "source_uri": "project://jithin-sabu-purge-app/jithin-sabu-purge-app-learnings.md",
+        "source_version": "546fe217",
+        "observed_at": "2026-12-16T05:17:26.413Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (jithin-sabu-purge-app)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of jithin-sabu-purge-app"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "G"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.75,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-16T05:18:00.915Z"
     }
   }
 }

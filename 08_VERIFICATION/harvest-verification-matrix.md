@@ -19312,3 +19312,6 @@
 | `CYCLE-20261216-2Z5C` | `2026-12-16T05:05:31.248Z` | `NeuralNomadsAI/CodeNomad` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14316` | Yes (`a20ae41c...`) |
 | `CYCLE-20261216-3371` | `2026-12-16T05:05:36.493Z` | `lingyired/status-trio` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14317` | Yes (`37c21509...`) |
 | `CYCLE-20261216-3CJS` | `2026-12-16T05:05:48.616Z` | `MaterializeInc/materialize` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14318` | Yes (`0441c26b...`) |
+| `CYCLE-20261216-I6ZQ` | `2026-12-16T05:17:21.254Z` | `Comfy-Org/MOSS-Image` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-comfy-org-moss-image-learnings.md` | Yes (`a48b221c...`) |
+| `CYCLE-20261216-IC6B` | `2026-12-16T05:17:27.971Z` | `jithin-sabu/purge-app` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14319` | Yes (`c9d5b3c7...`) |
+| `CYCLE-2026-12-16-PROJ-EVOLVE` | `2026-12-16T05:18:00.971Z` | `jithin-sabu-purge-app` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-L-A5DBB6B6` [Domain L] | Yes (`62d80bbf...`) |

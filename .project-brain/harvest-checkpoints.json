@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-16T05:05:48.633Z",
+  "last_updated": "2026-12-16T05:17:27.987Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3261,14 +3261,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-comfy-org-moss-image",
-      "content_hash": "89d88e1c4ffe91bd5958d759c052fefdb949284e3575859613d6cfd6f1fab589",
-      "verified_at": "2026-12-08T02:45:29.968Z",
+      "content_hash": "a48b221c15411da2de1ba6e599e05ace4f0af28f7111e38ad9d6b9c2b39b1689",
+      "verified_at": "2026-12-16T05:17:21.268Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T02:45:29.968Z"
+      "last_updated": "2026-12-16T05:17:21.268Z"
     },
     "bvaughn/react-virtualized": {
       "repository": "bvaughn/react-virtualized",
@@ -18936,14 +18936,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-jithin-sabu-purge-app",
-      "content_hash": "229fd74d0c197915a63930398f6685dedb9b37b7ed41fd457a79ec7ffc8c7da6",
-      "verified_at": "2026-12-09T06:36:58.167Z",
+      "content_hash": "c9d5b3c7b2041c8b1565cf36c338fa81acd25e37a340f9ea991d4cd39ac48eb9",
+      "verified_at": "2026-12-16T05:17:27.986Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T06:36:58.167Z"
+      "last_updated": "2026-12-16T05:17:27.987Z"
     },
     "autotrust/AutoTrust-Decider-Pro-Vision-27B": {
       "repository": "autotrust/AutoTrust-Decider-Pro-Vision-27B",

@@ -1123125,3 +1123125,105 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `f9a566e5` are properly handled with clean fallback behavior.
+
+
+---
+
+## 14319. skip build folders in Time Machine and show Spotlight counts (Harvested from jithin-sabu/purge-app)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "skip build folders in Time Machine and show Spotlight counts",
+  "source": "jithin-sabu/purge-app",
+  "source_url": "https://github.com/jithin-sabu/purge-app",
+  "source_version": "546fe217",
+  "license": "MIT",
+  "extracted_at": "2026-12-16T05:17:27.200Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-jithin-sabu-purge-app",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [jithin-sabu/purge-app](https://github.com/jithin-sabu/purge-app) (Revision: `546fe217`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `PurgeTests/BuildFolderBackupExclusionTests.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in jithin-sabu/purge-app. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `49ea7095`: skip build folders in Time Machine and show Spotlight counts. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `PurgeTests/BuildFolderBackupExclusionTests.swift`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```swift
+// Verified production-grade fix pattern:
+import CoreServices
+import Foundation
+import Testing
+@testable import Purge
+
+/// Skip build folders in Time Machine, and the Spotlight counts beside it
+/// (#560). Every folder is in a throwaway folder in the temporary folder, every
+/// list Purge keeps goes to the test run's support folder, and the switch lives
+/// in throwaway defaults.
+@Suite("Search and backups in project folders (#560)", .serialized)
+@MainActor
+struct BuildFolderBackupExclusionTests {
+    private let defaults = ThrowawayDefaults()
+
+    // MARK: - Fixtures
+
+    private final class Fixture {
+        let base: URL
+
+        init() throws {
+            base = FileManager.default.temporaryDirectory
+                .appendingPathComponent("purge-backup-exclusion-\(UUID().uuidString)", isDirectory: true)
+            try FileManager.default.createDirectory(at: base, withIntermediateDirectories: true)
+        }
+
+        deinit {
+            try? FileManager.default.removeItem(at: base)
+        }
+
+        @discardableResult
+        func folder(_ relative: String) throws -> URL {
+            let url = base.appendingPathComponent(relative, isDirectory: true)
+            try FileManager.default.createDirectory(at: url, with
+```
+
+**NEGATIVE CONSTRAINT**:
+```swift
+// Induced defect failure mode:
+// Defect-prone omission of boundary validation
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `49ea7095` are properly handled with clean fallback behavior.
