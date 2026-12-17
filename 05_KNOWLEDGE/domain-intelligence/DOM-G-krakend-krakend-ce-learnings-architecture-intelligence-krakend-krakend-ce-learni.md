@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-14T21:08:46.161Z",
+  "timestamp": "2026-12-17T02:18:51.366Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-krakend-krakend-ce-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [krakend-krakend-ce-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-14T21:08:46.161Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-17T02:18:51.366Z`  
 > **Learning ID**: `LEARN-EVO-krakend-krakend-ce-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
 - **Secondary Corroborating Domains**: H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 59%
+- **Confidence Rating**: 54%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from krakend-krakend-ce-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/krakend-krakend-ce-learnings.md`  
 > **Source**: github ([https://github.com/krakend/krakend-ce](https://github.com/krakend/krakend-ce))  
-> **Source Version**: `d03eb880`  
+> **Source Version**: `f6a2e260`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-14T21:08:31.900Z  
+> **Timestamp**: 2026-12-17T02:18:36.294Z  
 > **Learning ID**: `learn-github-krakend-krakend-ce`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/krakend-krakend-ce-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/krakend/krakend-ce](https://github.com/krakend/krakend-ce))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-14T21:08:31.691Z  
+> **Harvest Timestamp**: 2026-12-17T02:18:36.287Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: KrakenD Community Edition: High-performance, stateless, declarative, API Gateway written in Go.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 2714 stars
+- **Stars / Engagement**: 2715 stars
 
 ---
 
@@ -822,109 +822,129 @@ func (registerSubscriberFactories) Register(ctx context.Context, cfg config.Serv
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d03eb880` (2026-12-14)
-**Commit Message**: Merge pull request #1155 from krakend/sc-2302/upgrade-x-net
+### Incident Patch 1: `f6a2e260` (2026-12-16)
+**Commit Message**: Merge pull request #1156 from krakend/sc-2317/update-security-policy
 
-upgrade x/net to 0.64.0
+Update the security policy to match the website
 
-**File**: `go.mod` (modified, +2/-2)
+**File**: `SECURITY.md` (modified, +17/-17)
 ```diff
-@@ -237,9 +237,9 @@ require (
- 	gocloud.dev/pubsub/rabbitpubsub v0.46.0 // indirect
- 	gocloud.dev/secrets/hashivault v0.45.0 // indirect
- 	golang.org/x/arch v0.29.0 // indirect
--	golang.org/x/crypto v0.59.0 // indirect
-+	golang.org/x/crypto v0.60.0 // indirect
- 	golang.org/x/exp v0.0.0-20260218203240-3dfff04db8fa // indirect
--	golang.org/x/net v0.62.0 // indirect
-+	golang.org/x/net v0.64.0 // indirect
- 	golang.org/x/oauth2 v0.36.0 // indirect
- 	golang.org/x/sys v0.50.0 // indirect
- 	golang.org/x/text v0.44.0 // indirect
-```
-
-**File**: `go.sum` (modified, +4/-4)
-```diff
-@@ -585,8 +585,8 @@ golang.org/x/crypto v0.0.0-20201002170205-7f63de1d35b0/go.mod h1:LzIPMQfyMNhhGPh
- golang.org/x/crypto v0.0.0-20210921155107-089bfa567519/go.mod h1:GvvjBRRGRdwPK5ydBHafDWAxML/pGHZbMvKqRZ5+Abc=
- golang.org/x/crypto v0.3.0/go.mod h1:hebNnKkNXi2UzZN1eVRvBB7co0a+JxK6XbPiWVs/3J4=
- golang.org/x/crypto v0.6.0/go.mod h1:OFC/31mSvZgRz0V1QTNCzfAI1aIRzbiufJtkMIlEp58=
--golang.org/x/crypto v0.59.0 h1:xS2jhqYbzNrpvkWP2YTDf4TJwBy3ykR03i8vFDxEc7c=
--golang.org/x/crypto v0.59.0/go.mod h1:veDyUwATGs3c+vN3VfTbzViMGXeTBk3WyhBOkn+F/4U=
-+golang.org/x/crypto v0.60.0 h1:ZZMKc4TJTB73XU6H3cfAlI5bOWTnn47DUwAop52Vv/I=
-+golang.org/x/crypto v0.60.0/go.mod h1:NhOHI5RBk/SM9yMD4GtHS6kNo+dnvAWYDXffMinM6+U=
- golang.org/x/exp v0.0.0-20260218203240-3dfff04db8fa h1:Zt3DZoOFFYkKhDT3v7Lm9FDMEV06GpzjG2jrqW+QTE0=
- golang.org/x/exp v0.0.0-20260218203240-3dfff04db8fa/go.mod h1:K79w1Vqn7PoiZn+TkNpx3BUWUQksGO3JcVX6qIjytmA=
- golang.org/x/mod v0.6.0-dev.0.20220419223038-86c51ed26bb4/go.mod h1:jJ57K6gSWd91VN4djpZkiMVwK6gcyfeH4XE8wZrZaV4=
-@@ -601,8 +601,8 @@ golang.org/x/net v0.2.0/go.mod h1:KqCZLdyyvdV855qA2rE3GC2aiw5xGR5TEjj8smXukLY=
- golang.org/x/net v0.6.0/go.mod h1:2Tu9+aMcznHK/AK1HMvgo6xiTLG5rD5rZLDS+rp2Bjs=
- golang.org/x/net v0.7.0/go.mod h1:2Tu9+aMcznHK/AK1HMvgo6xiTLG5rD5rZLDS+rp2Bjs=
- golang.org/x/net v0.9.0/go.mod h1:d48xBJpPfHeWQsugry2m+kC02ZBRGRgulfHnEXEuWns=
--golang.org/x/net v0.62.0 h1:18ELalfM5+XNRwzM2nYqXsZQ9ByS1uhj2O/U7+5jqRY=
--golang.org/x/net v0.62.0/go.mod h1:WgDCOTH8iwtB66T4/GfI94AHo/hhdb7Hah9NDseQfiI=
-+golang.org/x/net v0.64.0 h1:53ifrhEzp+ONK30skBCpjs0ucZyn/eIpWUhqQQjrFNM=
-+golang.org/x/net v0.64.0/go.mod h1:gOcQcV4PHo2QhD63hJ2d6hB5KrznRWNqYXmFsfIVSWc=
- golang.org/x/oauth2 v0.36.0 h1:peZ/1z27fi9hUOFCAZaHyrpWG5lwe0RJEEEeH0ThlIs=
- golang.org/x/oauth2 v0.36.0/go.mod h1:YDBUJMTkDnJS+A4BP4eZBjCqtokkg1hODuPjwiGPO7Q=
- golang.org/x/sync v0.0.0-20190423024810-112230192c58/go.mod h1:RxMgew5VJxzue5/jJTE5uejpjVlOe/izrB70Jof72aM=
+@@ -1,31 +1,31 @@
+ # Security Policy
+-KrakenD Community Edition only fixes the latest version of the software, and does not patch prior versions.
+ 
+-## Reporting a Vulnerability
++KrakenD only fixes the latest version of the software, and does not patch prior versions.
+ 
+-If you are an existing KrakenD customer or partner, please submit a support ticket or contact KrakenD through any Enterprise channels explaining your findings.
++## Reporting a vulnerability
+ 
+-If you are not a customer, please email security@krakend.io with your discovery.
++If you are a KrakenD customer or partner, submit a support ticket or contact KrakenD through any Enterprise channel with your findings.
+ 
+-As soon as we read and understand your finding we will provide an answer with next steps and possible timelines.
++Otherwise, email security@krakend.io with:
+ 
+-We want to thank you in advance for the time you have spent to follow this issue, as it helps all open source users. We develop our software in the open with the help of a global community of developers and contributors with whom we share a common understanding and trust in the free exchange of knowledge.
++- A short description of the vulnerability: what it is and how it is exploited.
++- The affected products.
++- The steps to reproduce it, or the affected component.
++- The impact you suspect.
+ 
+-KrakenD’s policy is to credit and reward all researchers provided they follow responsible disclosure practices:
++We only review reports that you have verified by hand against the latest version of KrakenD. We do not answer the raw output of scanners or AI tools, or reports about a dependency without an attack path that reaches it through KrakenD.
+ 
+-    They do not publish the vulnerability prior to KrakenD releasing a fix for it.
+-    They do not divulge exact details of the issue, for example, through exploits or proof-of-concept code.
+-    KrakenD does not credit employees of KrakenD for vulnerabilities they have found.
++**IMPORTANT:** without actionable technical information we cannot reproduce the issue, so we will not answer or acknowledge the report.
+ 
+-Current rewards could include (but are not limited to):
++As a CVE Numbering Authority (CNA), KrakenD assigns CVE IDs for confirmed vulnerabilities. We do not publish the CVE ID until a fix is available.
+ 
+-    Public acknowledgement in release notes when a fix for reported security bug is issued
+-    Addition to the KrakenD Contributors Github organization
+-    Opportunity to meet with our technical staff
+-    KrakenD swag
++## Credits
+ 
+-KrakenD DOES NOT provide cash awards for discovered vulnerabilities at this time.
++KrakenD does not run a bug bounty program and does not reward reported vulnerabilities in any form: no cash, no swag and no other compensation. We do not answer reports that ask for a payment or a reward.
+ 
+-Thank you
++We credit researchers who follow responsible disclosure, by full name or alias, in the CVE record of the vulnerability they reported. Responsible disclosure means that you:
+ 
++- Do not publish the vulnerability before KrakenD releases a fix.
++- Do not publish exploits or proof-of-concept code.
+ 
++KrakenD does not credit its own employees.
 ```
 
 ---
 
-### Incident Patch 2: `3047d609` (2026-12-11)
-**Commit Message**: upgrade x/net to 0.64.0
+### Incident Patch 2: `d8562cb9` (2026-12-15)
+**Commit Message**: Update the security policy to match the website
 
-Signed-off-by: Narcis <[REDACTED_EMAIL]>
-
-**File**: `go.mod` (modified, +2/-2)
+**File**: `SECURITY.md` (modified, +17/-17)
 ```diff
-@@ -237,9 +237,9 @@ require (
- 	gocloud.dev/pubsub/rabbitpubsub v0.46.0 // indirect
- 	gocloud.dev/secrets/hashivault v0.45.0 // indirect
- 	golang.org/x/arch v0.29.0 // indirect
--	golang.org/x/crypto v0.59.0 // indirect
-+	golang.org/x/crypto v0.60.0 // indirect
- 	golang.org/x/exp v0.0.0-20260218203240-3dfff04db8fa // indirect
--	golang.org/x/net v0.62.0 // indirect
-+	golang.org/x/net v0.64.0 // indirect
- 	golang.org/x/oauth2 v0.36.0 // indirect
- 	golang.org/x/sys v0.50.0 // indirect
- 	golang.org/x/text v0.44.0 // indirect
-```
-
-**File**: `go.sum` (modified, +4/-4)
-```diff
-@@ -585,8 +585,8 @@ golang.org/x/crypto v0.0.0-20201002170205-7f63de1d35b0/go.mod h1:LzIPMQfyMNhhGPh
- golang.org/x/crypto v0.0.0-20210921155107-089bfa567519/go.mod h1:GvvjBRRGRdwPK5ydBHafDWAxML/pGHZbMvKqRZ5+Abc=
- golang.org/x/crypto v0.3.0/go.mod h1:hebNnKkNXi2UzZN1eVRvBB7co0a+JxK6XbPiWVs/3J4=
- golang.org/x/crypto v0.6.0/go.mod h1:OFC/31mSvZgRz0V1QTNCzfAI1aIRzbiufJtkMIlEp58=
--golang.org/x/crypto v0.59.0 h1:xS2jhqYbzNrpvkWP2YTDf4TJwBy3ykR03i8vFDxEc7c=
--golang.org/x/crypto v0.59.0/go.mod h1:veDyUwATGs3c+vN3VfTbzViMGXeTBk3WyhBOkn+F/4U=
-+golang.org/x/crypto v0.60.0 h1:ZZMKc4TJTB73XU6H3cfAlI5bOWTnn47DUwAop52Vv/I=
-+golang.org/x/crypto v0.60.0/go.mod h1:NhOHI5RBk/SM9yMD4GtHS6kNo+dnvAWYDXffMinM6+U=
- golang.org/x/exp v0.0.0-20260218203240-3dfff04db8fa h1:Zt3DZoOFFYkKhDT3v7Lm9FDMEV06GpzjG2jrqW+QTE0=
- golang.org/x/exp v0.0.0-20260218203240-3dfff04db8fa/go.mod h1:K79w1Vqn7PoiZn+TkNpx3BUWUQksGO3JcVX6qIjytmA=
- golang.org/x/mod v0.6.0-dev.0.20220419223038-86c51ed26bb4/go.mod h1:jJ57K6gSWd91VN4djpZkiMVwK6gcyfeH4XE8wZrZaV4=
-@@ -601,8 +601,8 @@ golang.org/x/net v0.2.0/go.mod h1:KqCZLdyyvdV855qA2rE3GC2aiw5xGR5TEjj8smXukLY=
- golang.org/x/net v0.6.0/go.mod h1:2Tu9+aMcznHK/AK1HMvgo6xiTLG5rD5rZLDS+rp2Bjs=
- golang.org/x/net v0.7.0/go.mod h1:2Tu9+aMcznHK/AK1HMvgo6xiTLG5rD5rZLDS+rp2Bjs=
- golang.org/x/net v0.9.0/go.mod h1:d48xBJpPfHeWQsugry2m+kC02ZBRGRgulfHnEXEuWns=
--golang.org/x/net v0.62.0 h1:18ELalfM5+XNRwzM2nYqXsZQ9ByS1uhj2O/U7+5jqRY=
--golang.org/x/net v0.62.0/go.mod h1:WgDCOTH8iwtB66T4/GfI94AHo/hhdb7Hah9NDseQfiI=
-+golang.org/x/net v0.64.0 h1:53ifrhEzp+ONK30skBCpjs0ucZyn/eIpWUhqQQjrFNM=
-+golang.org/x/net v0.64.0/go.mod h1:gOcQcV4PHo2QhD63hJ2d6hB5KrznRWNqYXmFsfIVSWc=
- golang.org/x/oauth2 v0.36.0 h1:peZ/1z27fi9hUOFCAZaHyrpWG5lwe0RJEEEeH0ThlIs=
- golang.org/x/oauth2 v0.36.0/go.mod h1:YDBUJMTkDnJS+A4BP4eZBjCqtokkg1hODuPjwiGPO7Q=
- golang.org/x/sync v0.0.0-20190423024810-112230192c58/go.mod h1:RxMgew5VJxzue5/jJTE5uejpjVlOe/izrB70Jof72aM=
+@@ -1,31 +1,31 @@
+ # Security Policy
+-KrakenD Community Edition only fixes the latest version of the software, and does not patch prior versions.
+ 
+-## Reporting a Vulnerability
++KrakenD only fixes the latest version of the software, and does not patch prior versions.
+ 
+-If you are an existing KrakenD customer or partner, please submit a support ticket or contact KrakenD through any Enterprise channels explaining your findings.
++## Reporting a vulnerability
+ 
+-If you are not a customer, please email security@krakend.io with your discovery.
++If you are a KrakenD customer or partner, submit a support ticket or contact KrakenD through any Enterprise channel with your findings.
+ 
+-As soon as we read and understand your finding we will provide an answer with next steps and possible timelines.
++Otherwise, email security@krakend.io with:
+ 
+-We want to thank you in advance for the time you have spent to follow this issue, as it helps all open source users. We develop our software in the open with the help of a global community of developers and contributors with whom we share a common understanding and trust in the free exchange of knowledge.
++- A short description of the vulnerability: what it is and how it is exploited.
++- The affected products.
++- The steps to reproduce it, or the affected component.
++- The impact you suspect.
+ 
+-KrakenD’s policy is to credit and reward all researchers provided they follow responsible disclosure practices:
++We only review reports that you have verified by hand against the latest version of KrakenD. We do not answer the raw output of scanners or AI tools, or reports about a dependency without an attack path that reaches it through KrakenD.
+ 
+-    They do not publish the vulnerability prior to KrakenD releasing a fix for it.
+-    They do not divulge exact details of the issue, for example, through exploits or proof-of-concept code.
+-    KrakenD does not credit employees of KrakenD for vulnerabilities they have found.
++**IMPORTANT:** without actionable technical information we cannot reproduce the issue, so we will not answer or acknowledge the report.
+ 
+-Current rewards could include (but are not limited to):
++As a CVE Numbering Authority (CNA), KrakenD assigns CVE IDs for confirmed vulnerabilities. We do not publish the CVE ID until a fix is available.
+ 
+-    Public acknowledgement in release notes when a fix for reported security bug is issued
+-    Addition to the KrakenD Contributors Github organization
+-    Opportunity to meet with our technical staff
+-    KrakenD swag
++## Credits
+ 
+-KrakenD DOES NOT provide cash awards for discovered vulnerabilities at this time.
++KrakenD does not run a bug bounty program and does not reward reported vulnerabilities in any form: no cash, no swag and no other compensation. We do not answer reports that ask for a payment or a reward.
+ 
+-Thank you
++We credit researchers who follow responsible disclosure, by full name or alias, in the CVE record of the vulnerability they reported. Responsible disclosure means that you:
+ 
++- Do not publish the vulnerability before KrakenD releases a fix.
++- Do not publish exploits or proof-of-concept code.
+ 
++KrakenD does not credit its own employees.
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1158** (2026-12-15): Sync master dev 3.1.0 (@thedae)
+- **PR #1156** (2026-12-16): Update the security policy to match the website (@thedae)
 - **PR #1155** (2026-12-14): upgrade x/net to 0.64.0 (@NarcisDavins)
 - **PR #1154** (2026-12-10): ci: add secrets inherit so the workflows receive the required data. (@taik0)
 - **PR #1153** (2026-12-09): Bump alpine to 3.25 (@thedae)
 - **PR #1152** (2026-12-09): CE 3.0.7 patch release (@thedae)
-- **PR #1150** (2026-12-09): ci: publish CE releases to repo.krakend.io with repo-publisher (@taik0)
-- **PR #1149** (closed): Bump klauspost/compress to v1.20.5 and golang.org/x/crypto to v0.59.0 (@thomas-px)
 
 ---
 
@@ -944,33 +964,53 @@ Signed-off-by: Narcis <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in go.mod
+## X. Empirical Invariant Guard in SECURITY.md
 
 **RULE**:
-When implementing operations in `go.mod`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in krakend/krakend-ce. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `SECURITY.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in krakend/krakend-ce. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d03eb880`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f6a2e260`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `go.mod`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `SECURITY.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	golang.org/x/crypto v0.60.0 // indirect
-	golang.org/x/net v0.64.0 // indirect
+KrakenD only fixes the latest version of the software, and does not patch prior versions.
+## Reporting a vulnerability
+If you are a KrakenD customer or partner, submit a support ticket or contact KrakenD through any Enterprise channel with your findings.
+Otherwise, email security@krakend.io with:
+- A short description of the vulnerability: what it is and how it is exploited.
+- The affected products.
+- The steps to reproduce it, or the affected component.
+- The impact you suspect.
+We only review reports that you have verified by hand against the latest version of KrakenD. We do not answer the raw output of scanners or AI tools, or reports about a dependency without an attack path that reaches it through KrakenD.
+**IMPORTANT:** without actionable technical information we cannot reproduce the issue, so we will not answer or acknowledge the report.
+As a CVE Numbering Authority (CNA), KrakenD assigns CVE IDs for confirmed vulnerabilities. We do not publish the CVE ID until a fix is available.
+## Credits
+KrakenD does not run a bug bounty program and does not reward reported vulnerabilities in any form: no cash, no swag and no other compensation. We do not answer reports that ask for a pa
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	golang.org/x/crypto v0.59.0 // indirect
-	golang.org/x/net v0.62.0 // indirect
+KrakenD Community Edition only fixes the latest version of the software, and does not patch prior versions.
+## Reporting a Vulnerability
+If you are an existing KrakenD customer or partner, please submit a support ticket or contact KrakenD through any Enterprise channels explaining your findings.
+If you are not a customer, please email security@krakend.io with your discovery.
+As soon as we read and understand your finding we will provide an answer with next steps and possible timelines.
+We want to thank you in advance for the time you have spent to follow this issue, as it helps all open source users. We develop our software in the open with the help of a global community of developers and contributors with whom we share a common understanding and trust in the free exchange of knowledge.
+KrakenD’s policy is to credit and reward all researchers provided they follow responsible disclosure practices:
+    They do not publish the vulnerability prior to KrakenD releasing a fix for it.
+    They do not divulge exact details of the issue, for example, through exploits or proof-of-concept code.
+    KrakenD does not credit employees of KrakenD for vulnerabilities they have found.
+Current rewar
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d03eb880` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f6a2e260` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

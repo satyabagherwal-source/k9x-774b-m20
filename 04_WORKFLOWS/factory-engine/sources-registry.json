@@ -38,8 +38,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-17T02:05:04.593Z",
-    "lastVerified": "2026-12-17T02:05:04.593Z",
+    "lastChecked": "2026-12-17T02:18:49.672Z",
+    "lastVerified": "2026-12-17T02:18:49.672Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -322,13 +322,13 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-17T01:22:31.355Z",
-    "lastVerified": "2026-12-17T01:22:31.355Z",
+    "lastChecked": "2026-12-17T02:18:43.313Z",
+    "lastVerified": "2026-12-17T02:18:43.313Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "a679564ca1edcea5c1f7b2344451339d2ad91307a6be6d493efaaac1d88d80ce",
-    "promotedRulesCount": 0,
+    "contentHash": "713e1759c99c1865ef26fadfd54ad7af353c4a41a17cf6ebd76397f97ef6eebd",
+    "promotedRulesCount": 1,
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
@@ -746,12 +746,12 @@
     "lastVerified": "2026-12-16T15:36:10.234Z"
   },
   "defguard-defguard": {
-    "name": "DefGuard/defguard",
+    "name": "defguard",
     "officialUrl": "https://github.com/DefGuard/defguard",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-16T19:59:40.312Z",
-    "lastVerified": "2026-12-16T19:59:40.312Z",
+    "lastChecked": "2026-12-17T02:18:33.107Z",
+    "lastVerified": "2026-12-17T02:18:33.107Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-defguard-defguard",
@@ -760,7 +760,8 @@
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "f1e8f744"
   },
   "topoteretes-cognee": {
     "name": "topoteretes/cognee",
@@ -1840,14 +1841,14 @@
     "officialUrl": "https://github.com/langchain4j/langchain4j",
     "sourceType": "github",
     "technology": "Java",
-    "lastChecked": "2026-12-15T21:09:15.520Z",
-    "lastVerified": "2026-12-15T21:09:15.520Z",
+    "lastChecked": "2026-12-17T02:18:40.083Z",
+    "lastVerified": "2026-12-17T02:18:40.083Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-langchain4j-langchain4j",
-    "contentHash": "e0c4b8ae55037bd7eda2601317fd17513d75d973b857e94f9e72962bd929e074",
+    "contentHash": "6572937d037bd3629ac843b18cc5704ce34bce8e1b693aa552e95f7af1069487",
     "promotedRulesCount": 1,
-    "recentFixesCount": 3,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -3960,22 +3961,21 @@
     "lastVerified": "2026-12-17T00:53:25.610Z"
   },
   "krakend-krakend-ce": {
-    "name": "krakend-ce",
+    "name": "krakend/krakend-ce",
     "officialUrl": "https://github.com/krakend/krakend-ce",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-15T23:35:36.771Z",
-    "lastVerified": "2026-12-15T23:35:36.771Z",
+    "lastChecked": "2026-12-17T02:18:36.287Z",
+    "lastVerified": "2026-12-17T02:18:36.287Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-krakend-krakend-ce",
-    "contentHash": "3002fdb1d4115d12644c3e701f77c184c56ae5d6bdbc07f6ccec2aec30f1b33b",
-    "promotedRulesCount": 1,
-    "recentFixesCount": 0,
+    "contentHash": "fa4c47ff17c7031cb90f03502260987786676672ed557c0d4d7d96066d0e03ad",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "d03eb880"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "pixeltable-pixeltable": {
     "name": "pixeltable",
@@ -4330,9 +4330,9 @@
   "ptomasroos-react-native-scrollable-tab-view": {
     "name": "react-native-scrollable-tab-view",
     "officialUrl": "https://github.com/ptomasroos/react-native-scrollable-tab-view",
-    "lastChecked": "2026-12-13T20:43:22.641Z",
+    "lastChecked": "2026-12-17T02:18:28.257Z",
     "revisionIdentifier": "583a66f7",
-    "lastVerified": "2026-12-13T20:43:22.641Z"
+    "lastVerified": "2026-12-17T02:18:28.257Z"
   },
   "zarf-dev-zarf": {
     "name": "zarf-dev/zarf",
@@ -5139,9 +5139,9 @@
   "mlua-rs-mlua": {
     "name": "mlua",
     "officialUrl": "https://github.com/mlua-rs/mlua",
-    "lastChecked": "2026-12-15T11:22:43.115Z",
+    "lastChecked": "2026-12-17T02:18:23.090Z",
     "revisionIdentifier": "cbd45a79",
-    "lastVerified": "2026-12-15T11:22:43.115Z"
+    "lastVerified": "2026-12-17T02:18:23.090Z"
   },
   "hf-baidu-unlimited-ocr": {
     "name": "baidu/Unlimited-OCR",
@@ -13646,6 +13646,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-nousresearch-arete-27b",
     "contentHash": "e882a8500fa39640e7809eae9ab067658032ed758d331aca6bd290bf5c75f9fa",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-prunaai-p-h3-image": {
+    "name": "PrunaAI/P-Image-OSS",
+    "officialUrl": "https://huggingface.co/PrunaAI/P-H3-Image",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-17T02:18:26.107Z",
+    "lastVerified": "2026-12-17T02:18:26.107Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-prunaai-p-h3-image",
+    "contentHash": "e010e11d8eccc9c820aa7f5bc5643f657270d4504ac751d8876511da70713025",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

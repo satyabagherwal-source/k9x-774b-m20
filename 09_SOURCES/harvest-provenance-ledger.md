@@ -19632,3 +19632,7 @@ Every entry in this ledger must capture:
 | `learn-huggingface-nousresearch-arete-27b` | `https://huggingface.co/NousResearch/Arete-27B` | `hf-nousres` | Multi-dimensional audit evidence | 2026-12-17T02:04:46.465Z |
 | `learn-github-argoproj-argo-events` | `https://github.com/argoproj/argo-events` | `e860af89` | Multi-dimensional audit evidence | 2026-12-17T02:04:56.142Z |
 | `learn-github-alibaba-zvec` | `https://github.com/alibaba/zvec` | `f3adc04d` | Multi-dimensional audit evidence | 2026-12-17T02:05:00.832Z |
+| `learn-huggingface-prunaai-p-h3-image` | `https://huggingface.co/PrunaAI/P-H3-Image` | `hf-prunaai` | Multi-dimensional audit evidence | 2026-12-17T02:18:27.264Z |
+| `learn-github-krakend-krakend-ce` | `https://github.com/krakend/krakend-ce` | `f6a2e260` | Multi-dimensional audit evidence | 2026-12-17T02:18:37.356Z |
+| `learn-github-langchain4j-langchain4j` | `https://github.com/langchain4j/langchain4j` | `8cbf8545` | Multi-dimensional audit evidence | 2026-12-17T02:18:42.138Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `d9aa1d6a` | Multi-dimensional audit evidence | 2026-12-17T02:18:45.409Z |

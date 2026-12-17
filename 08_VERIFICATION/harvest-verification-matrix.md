@@ -19599,3 +19599,7 @@
 | `CYCLE-20261217-2DX8` | `2026-12-17T02:04:46.460Z` | `NousResearch/Arete-27B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-nousresearch-arete-27b-learnings.md` | Yes (`e882a850...`) |
 | `CYCLE-20261217-2LE2` | `2026-12-17T02:04:56.138Z` | `argoproj/argo-events` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14515` | Yes (`33dd2aee...`) |
 | `CYCLE-20261217-2P0B` | `2026-12-17T02:05:00.827Z` | `alibaba/zvec` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14516` | Yes (`8a40ac18...`) |
+| `CYCLE-20261217-JZ95` | `2026-12-17T02:18:27.257Z` | `PrunaAI/P-Image-OSS` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-prunaai-p-h3-image-learnings.md` | Yes (`e010e11d...`) |
+| `CYCLE-20261217-K71I` | `2026-12-17T02:18:37.350Z` | `krakend/krakend-ce` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/krakend-krakend-ce-learnings.md` | Yes (`fa4c47ff...`) |
+| `CYCLE-20261217-KAQC` | `2026-12-17T02:18:42.132Z` | `langchain4j/langchain4j` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14517` | Yes (`6572937d...`) |
+| `CYCLE-20261217-KD97` | `2026-12-17T02:18:45.403Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14518` | Yes (`713e1759...`) |

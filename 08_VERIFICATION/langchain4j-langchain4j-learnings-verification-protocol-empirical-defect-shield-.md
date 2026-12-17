@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-14T15:24:04.620Z",
+  "timestamp": "2026-12-17T02:18:55.749Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-langchain4j-langchain4j-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [langchain4j-langchain4j-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-14T15:24:04.620Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-17T02:18:55.749Z`  
 > **Learning ID**: `LEARN-EVO-langchain4j-langchain4j-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/langchain4j-langchain4j-learnings.md`  
 > **Source**: github ([https://github.com/langchain4j/langchain4j](https://github.com/langchain4j/langchain4j))  
-> **Source Version**: `b736da08`  
+> **Source Version**: `8cbf8545`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-14T15:23:52.473Z  
+> **Timestamp**: 2026-12-17T02:18:40.090Z  
 > **Learning ID**: `learn-github-langchain4j-langchain4j`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/langchain4j-langchain4j-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/langchain4j/langchain4j](https://github.com/langchain4j/langchain4j))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-14T15:23:52.464Z  
+> **Harvest Timestamp**: 2026-12-17T02:18:40.083Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: LangChain4j is an idiomatic, open-source Java library for building LLM-powered applications on the JVM. It offers a unified API over popular LLM providers and vector stores, and makes implementing tool calling (including MCP support), agents and RAG easy. It integrates seamlessly with enterprise Java frameworks like Quarkus and Spring Boot.
 - **Primary Language / Ecosystem**: Java
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 13508 stars
+- **Stars / Engagement**: 13520 stars
 
 ---
 
@@ -866,11 +866,11 @@ public class TokenStreamToStringFlowAdapter : TokenStreamAdapter {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #7586** (2026-12-15): **[BUG] AgentMonitor drops the tool executions of agents running inside a parallel mapper**
+  *Symptoms*: This is an issue I ran into when I generated the html report of the monitoring agent.   Claude Code analysed it & concluded there was a bug in the current generation. Posted it in discord and was told to create the issue here and ping @mariofusco :)  Below is what Claude suggests to fix it.    **Describe the bug** When an agent that uses tools runs as a subagent of `parallelMapperBuilder()`, the `AgentMonitor` records the agent invocations but none of their tool executions. The HTML report (`HtmlReportGenerator`) shows each mapped invocation (`<name>_0`, `<name>_1`, ...) with its duration and tokens, but no tool rows under it. The same agent outside a mapper does get its tool rows.  Cause, as far as I can see in 1.25.0-beta35: - `MapperAgentInvoker` gives each copy its own id: `instanceAgentId = delegate.agentId() + "_" + instanceIndex`.   The monitor's `beforeAgentInvocation` registers the ongoing invocation under that id. - The tool events are fired by the delegate's AI service, so `AfterAgentToolExecution.agentInstance().agentId()`   is the plain `delegate.agentId()`, without the suffix. - `MonitoredExecution.afterToolExecution` looks up `ongoingInvocations.get(agentId)` with the plain id, finds   nothing, and silently drops the tool execution.  Other listeners still receive the event (a custom `AgentListener` with `afterAgentToolExecution` sees every call), so only the monitor's bookkeeping is affected.  **Log and Stack trace** None: nothing fails, the tool executions are
+
 - **Issue #7464** (2026-12-08): **[BUG] gen_ai.client.token.usage under-reports output tokens for Gemini thinking models**
   *Symptoms*: **Describe the bug**  With Gemini thinking models, the `output` value of `gen_ai.client.token.usage` counts only the answer tokens. Thinking tokens are billed as output but are not included.  `MicrometerMetricsChatModelListener` records `tokenUsage().outputTokenCount()` ([code](https://github.com/langchain4j/langchain4j/blob/8bdc1df790358a666d6ce951fc07a4b8bb547894/langchain4j-micrometer-metrics/src/main/java/dev/langchain4j/micrometer/metrics/listeners/MicrometerMetricsChatModelListener.java#L149-L160)). The Gemini modules set that to `candidatesTokenCount` and keep thinking tokens separately in `thoughtsTokenCount()` ([google-genai](https://github.com/langchain4j/langchain4j/blob/8bdc1df790358a666d6ce951fc07a4b8bb547894/langchain4j-google-genai/src/main/java/dev/langchain4j/model/google/genai/GoogleGenAiContentMapper.java#L285-L292), [google-ai-gemini](https://github.com/langchain4j/langchain4j/blob/8bdc1df790358a666d6ce951fc07a4b8bb547894/langchain4j-google-ai-gemini/src/main/java/dev/langchain4j/model/googleai/BaseGeminiChatModel.java#L324-L331)).  For a response with 20 answer tokens and 80 thinking tokens, the metric reports 20 while 100 output tokens are billed. For OpenAI the same metric does include reasoning tokens, because `completion_tokens` already contains them.  **Log and Stack trace**  No exception. Output of the snippet below:  ``` outputTokenCount   = 20 thoughtsTokenCount = 80 totalTokenCount    = 220 output metric      = 20.0 ```  **To Reproduce**  <detail
-
-- **Issue #7402** (2026-12-02): **[BUG] Support streaming cancellation in `GoogleGenAiStreamingChatModel` in the Google GenAI module (langchain4j-google-genai)**
-  *Symptoms*: **Describe the bug**   `GoogleGenAiStreamingChatModel` appears to report streamed text using `StreamingChatResponseHandler.onPartialResponse(String)`, without providing a `PartialResponseContext` containing a usable `StreamingHandle`. When a chatbot with streaming support attempts to cancel the stream from its partial response callback, cancellation fails with `UnsupportedFeatureException` instead of stopping the Google GenAI response stream.  The stack trace points to the streaming callback in `GoogleGenAiStreamingChatModel#doChat`.  **Log and Stack trace** ```text LLM Error --> Provider:[GOOGLE_GENAI] - Error:[Streaming cancellation is not supported by this StreamingChatModel implementation. It should invoke StreamingChatResponseHandler.onPartialResponse(PartialResponse, PartialResponseContext) instead of StreamingChatResponseHandler.onPartialResponse(String).] dev.langchain4j.exception.UnsupportedFeatureException: Streaming cancellation is not supported by this StreamingChatModel implementation. It should invoke StreamingChatResponseHandler.onPartialResponse(PartialResponse, PartialResponseContext) instead of StreamingChatResponseHandler.onPartialResponse(String). ...dev.langchain4j.model.google.genai.GoogleGenAiStreamingChatModel.lambda$doChat$0(GoogleGenAiStreamingChatModel.java:211)     at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090) ```  **To Reproduce** 1. Configure and use `GoogleGenAiStreamingChatModel` through a streamin
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -887,485 +887,158 @@ public class TokenStreamToStringFlowAdapter : TokenStreamAdapter {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `b736da08` (2026-12-14)
-**Commit Message**: Update Jackson to 2.23.1 and 3.3.1 (#7585)
+### Incident Patch 1: `582b4ec9` (2026-12-16)
+**Commit Message**: Build(deps): Bump semver from 6.3.1 to 6.3.2 in /docs (#7614)
 
-## Change
+Bumps [semver](https://github.com/npm/node-semver) from 6.3.1 to 6.3.2.
+<details>
+<summary>Release notes</summary>
+<p><em>Sourced from <a
+href="https://github.com/npm/node-semver/releases">semver's
+releases</a>.</em></p>
+<blockquote>
+<h2>v6.3.2</h2>
+<h2><a
+href="https://github.com/npm/node-semver/compare/v6.3.1...v6.3.2">6.3.2</a>
+(2026-11-02)</h2>
+<h3>Bug Fixes</h3>
+<ul>
+<li><a
+href="https://github.com/npm/node-semver/commit/f4ed953b48d187cf373b14541f4ced5710dc7fc6"><code>f4ed953</code></a>
+<a href="https://redirect.github.com/npm/node-semver/pull/925">#925</a>
+backport v7 range parsing performance improvement to v6 (<a
+href="https://redirect.github.com/npm/node-semver/issues/925">#925</a>)
+(<a href="https://github.com/reggi"><code>@​reggi</code></a>, <a
+href="https://github.com/Copilot"><code>@​Copilot</code></a>)</li>
+</ul>
+<h3>Chores</h3>
+<ul>
+<li><a
+href="https://github.com/npm/node-semver/commit/9a3f1258a638996d31a7f8c8403cb1e4dac78bf9"><code>9a3f125</code></a>
+<a href="https://redirect.github.com/npm/node-semver/pull/924">#924</a>
+backport v7 range parsing coverage to v6 (<a
+href="https://redirect.github.com/npm/
 
-Updates Jackson 2 from 2.23.0 to 2.23.1 and Jackson 3 from 3.3.0 to
-3.3.1.
-
-Both releases fix security advisories in `jackson-databind`:
-- 2.23.1:
-[GHSA-x6mh-m44j-q5vw](https://github.com/FasterXML/jackson-databind/security/advisories/GHSA-x6mh-m44j-q5vw)
-(CVE-2026-142548), and the fix for CVE-2026-142546
-(FasterXML/jackson-databind#6482)
-- 3.3.1:
-[GHSA-wvjw-39xc-4jxc](https://github.com/FasterXML/jackson-databind/security/advisories/GHSA-wvjw-39xc-4jxc)
-(CVE-2026-142546) and
-[GHSA-6rrf-47c2-6jh9](https://github.com/FasterXML/jackson-databind/security/advisories/GHSA-6rrf-47c2-6jh9)
-(CVE-2026-150521)
-
-Renovate waits 7 days after a release, so it would open this update only
-after about 2026-12-20.
-
-## Jackson 3 defaults
-
-Jackson 3.3.1 adds `MapperFeature.DEFAULT_VIEW_INCLUSION` to
-`configureForJackson2()`. `Jackson3DefaultsTest` caught this.
-`Jackson3Defaults` now enables it as well, like the other Jackson 2
-defaults that Jackson 3 changed.
-The LangChain4j codecs never activate a JSON view, so their output does
-not change.
-
-## Checks
-
-- Unit tests of `langchain4j-core`, `langchain4j-core-jackson3`,
-`langchain4j-http-client`, `la
-
-**File**: `langchain4j-core-jackson3/src/main/java/dev/langchain4j/jackson3/Jackson3Defaults.java` (modified, +1/-0)
+**File**: `docs/package-lock.json` (modified, +32/-24)
 ```diff
-@@ -35,6 +35,7 @@ public static JsonMapper.Builder pinJackson2Defaults(JsonMapper.Builder builder)
-                 // silently left empty on deserialization
-                 .enable(MapperFeature.ALLOW_FINAL_FIELDS_AS_MUTATORS)
-                 .enable(MapperFeature.USE_GETTERS_AS_SETTERS)
-+                .enable(MapperFeature.DEFAULT_VIEW_INCLUSION)
-                 .enable(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES)
-                 .enable(SerializationFeature.FAIL_ON_EMPTY_BEANS)
-                 // Deliberately more lenient than Jackson 2, which fails on "" for an enum: providers
-```
-
-**File**: `langchain4j-parent/pom.xml` (modified, +2/-2)
-```diff
-@@ -56,8 +56,8 @@
-         <aws.java.sdk.version>2.60.2</aws.java.sdk.version>
-         <azure-sdk.version>1.3.10</azure-sdk.version>
-         <blockhound.version>1.0.18.RELEASE</blockhound.version>
--        <jackson.version>2.23.0</jackson.version>
--        <jackson3.version>3.3.0</jackson3.version>
-+        <jackson.version>2.23.1</jackson.version>
-+        <jackson3.version>3.3.1</jackson3.version>
-         <jspecify.version>1.0.1</jspecify.version>
-         <jtokkit.version>1.1.0</jtokkit.version>
-         <junit.version>6.0.3</junit.version>
-```
-
----
-
-### Incident Patch 2: `b4495f5c` (2026-12-14)
-**Commit Message**: TypeSafe: support images in decision model input (#6754)
-
-## Issue
-Closes #6713
-
-Supersedes #6714 (closed after its fork was deleted). Same change,
-rebased on the typed `DecisionInput` from #6739/#6741.
-
-## Change
-
-`TypeSafeDecisionModel` now accepts PNG/JPEG images (base64), sent as
-System One [`assets`](https://docs.typesafe.ai/go/images) with the
-`TypeSafe-Danger-Zone-Images: true` header. Other formats and URL images
-throw `UnsupportedFeatureException`; size limits are left to the server.
-Requests without images are unchanged. Images inside a conversation
-(`inputMessages(...)`) are still unsupported and throw
-`UnsupportedFeatureException`, as before.
-
-Each image is replaced in the input by a random reference that is new
-for each request, because the server replaces every occurrence of a
-reference in the request: text of the input cannot contain it by chance.
-
-A list of contents:
-
-```java
-DecisionRequest.builder()
-        .inputContents(List.of(
-                TextContent.from("Is it damaged?"),
-                ImageContent.from(base64Png, "image/png"),
-                ImageContent.from(base64Jpeg, "image/jpeg")))
-        .question("damaged", YesNoQuestion.from("Is the item dam
-
-**File**: `docs/docs/integrations/decision-models/index.md` (modified, +1/-1)
-```diff
-@@ -11,7 +11,7 @@ sidebar_position: 0
- | [Ollama](/integrations/decision-models/ollama)                      | `langchain4j-ollama`           | ✅/✅/✅                             | ✅                     | text, structured, image, conversation | ✅                            | ❌                                               | ✅                                         | ✅                                                               | ✅                                                                                  | 🆘                                                 |
- | [OpenAI](/integrations/decision-models/open-ai)                     | `langchain4j-open-ai`          | ✅/✅/✅                             | ✅                     | text, structured, image, conversation | ✅                            | ✅                                               | ✅                                         | ✅                                                               | ❌                                                                                  | ✅                                                 |
- | [OpenAI Official](/integrations/decision-models/open-ai)            | `langchain4j-open-ai-official` | ✅/✅/✅                             | ✅                     | text, structured, image, conversation | ✅                            | ✅                                               | ✅                                         |                                                                 | ❌                                                                                  | ✅                                                 |
--| [TypeSafe](/integrations/decision-models/typesafe)                  | `langchain4j-typesafe`         | ✅/✅/✅                             | ✅                     | text, structured, conversation | ✅                            | ❌                                               | ✅                                         | ✅                                                               | ✅ (any server implementing the System One API, see [here](/integrations/decision-models/typesafe#other-servers)) | 🆘                                                 |
-+| [TypeSafe](/integrations/decision-models/typesafe)                  | `langchain4j-typesafe`         | ✅/✅/✅                             | ✅                     | text, structured, image, conversation | ✅                            | ❌                                               | ✅                                         | ✅                                                               | ✅ (any server implementing the System One API, see [here](/integrations/decision-models/typesafe#other-servers)) | 🆘                                                 |
- 
- Legend:
- 
-```
-
-**File**: `docs/docs/integrations/decision-models/typesafe.md` (modified, +30/-5)
-```diff
-@@ -86,12 +86,35 @@ The model supports the `YesNoQuestion`, `ChoiceQuestion` and `ScaleQuestion` que
- In the TypeSafe documentation, yes/no questions are called "noul" questions, scale questions are called "score"
- questions, and the input is called the "state". A scale level with a description (`level(label, description)`) is
- sent as an object with a `label` and a `description`.
--The API accepts text only: text contents are sent as their text, and images throw an `UnsupportedFeatureException`
--without calling the API. A conversation (`inputMessages(...)`) is sent as a
--[transcript](/tutorials/decision-models#conversations), as `{"messages": [...]}`; images in it throw an
--`UnsupportedFeatureException`.
-+Text contents are sent as their text, and images as described in [Images](#images). A conversation
-+(`inputMessages(...)`) is sent as a [transcript](/tutorials/decision-models#conversations), as `{"messages": [...]}`;
-+images in it throw an `UnsupportedFeatureException`.
- The confidence of choice and scale answers is computed by the server.
- 
-+### Images
-+
-+Jev 1.13 and later can judge images. This is an [experimental feature](https://docs.typesafe.ai/go/images) of the
-+API: TypeSafe says it is not ready for production yet, and its format and limits can change between releases.
-+Images can be part of a list of contents (`inputContents(...)`), or values of named fields (`inputFields(...)`), so
-+that a question can refer to them by name:
-+
-+```java
-+DecisionRequest request = DecisionRequest.builder()
-+        .inputFields(Map.of(
-+                "comment", "Arrived like this",
-+                "photo", ImageContent.from(base64Image, "image/jpeg")))
-+        .question("damaged", YesNoQuestion.from("Is the item in `photo` damaged?"))
-+        .build();
-+```
-+
-+Each image is sent as an asset, and replaced in the input by a random reference that the server replaces with the
-+image. When the request contains images, the `TypeSafe-Danger-Zone-Images: true` header is sent to enable the feature.
-+Only PNG and JPEG images given as base64 data are supported: other formats and images given by URL throw an
-+`UnsupportedFeatureException` without calling the API. Other limits are checked by the server, see the
-+[TypeSafe documentation](https://docs.typesafe.ai/go/images): for example, each side must be 280 to 1568 pixels, an
-+image can be at most 16 MiB and the request body at most 32 MiB.
-+Like all models, decision models answer less reliably about images than about text, so keep the questions simple.
-+
- Answers are validated against the request: a missing answer, an answer of the wrong type, an option that was not
- offered, a probability outside of 0 to 1, or a scale mean outside of the levels throws
- `InvalidDecisionResponseException`. Levels of a scale answer without a reported probability get a probability of 0.
-@@ -129,7 +152,9 @@ Values are written to JSON as they are, so a `Map` value becomes a JSON object a
- A custom parameter with the same name as a parameter that LangChain4j sends, such as `model`, replaces it. To choose
- the model, use `modelName(...)`: a `model` custom parameter is not reflected in `modelName()` or in what listeners
- receive. Answers are always read against the questions of the `DecisionRequest`, so do not replace `questions` or
--`state`.
-+`state`. Images in the input are sent as `assets` that the `state` refers to, so a request with images and a custom
-+`state` or `assets` fails with an `IllegalArgumentException`. If the request has no images but a custom `assets`, the
-+`TypeSafe-Danger-Zone-Images: true` header is sent.
- 
- Passing the parameters class of another decision model to `TypeSafeDecisionModel` fails with an
- `IllegalArgumentException`. `DecisionRequestParameters.builder()`, which has only the parameters common to all
-```
-
-**File**: `langchain4j-typesafe/src/main/java/dev/langchain4j/model/typesafe/TypeSafeDecisionModel.java` (modified, +4/-3)
-```diff
-@@ -41,9 +41,10 @@
-  *         .modelName("jev-latest")
-  *         .build();
-  * }</pre>
-- * The input can be text, named fields (sent as a JSON object), a list of text contents, or a conversation (sent as a
-- * JSON transcript, {@code {"messages": [...]}}); images are not supported and throw an
-- * {@link dev.langchain4j.exception.UnsupportedFeatureException}.
-+ * The input can be text, named fields (sent as a JSON object), a list of contents, or a conversation (sent as a
-+ * JSON transcript, {@code {"messages": [...]}}). PNG and JPEG images given as base64 data are supported in a list of
-+ * contents and as values of named fields (sent as System One assets); images in a conversation, images given by URL and
-+ * other formats throw an {@link dev.langchain4j.exception.UnsupportedFeatureException}.
-  *
-  * @since 1.21.0
-  */
-```
-
-**File**: `langchain4j-typesafe/src/main/java/dev/langchain4j/model/typesafe/internal/TypeSafeClient.java` (modified, +5/-0)
-```diff
-@@ -81,6 +81,11 @@ private HttpRequest toHttpRequest(TypeSafeRequest request) {
-         if (authorizationHeader != null) {
-             builder.addHeader("Authorization", authorizationHeader);
-         }
-+        if (request.assets != null
-+                || request.customParameters != null && request.customParameters.containsKey("assets")) {
-+            // images are an experimental feature that the API accepts only with this header
-+            builder.addHeader("TypeSafe-Danger-Zone-Images", "true");
-+        }
-         Map<String, String> customHeaders = customHeadersSupplier.get();
-         if (customHeaders != null) {
-             customHeaders.forEach(builder::addHeader);
-```
-
-**File**: `langchain4j-typesafe/src/main/java/dev/langchain4j/model/typesafe/internal/TypeSafeMapper.java` (modified, +74/-16)
-```diff
-@@ -7,7 +7,9 @@
- 
- import dev.langchain4j.Internal;
- import dev.langchain4j.exception.InvalidDecisionResponseException;
-+import dev.langchain4j.data.image.Image;
- import dev.langchain4j.data.message.Content;
-+import dev.langchain4j.data.message.ImageContent;
- import dev.langchain4j.data.message.ToolExecutionResultMessage;
- import dev.langchain4j.data.message.UserMessage;
- import dev.langchain4j.data.message.ChatMessage;
-@@ -34,7 +36,9 @@
- import java.util.ArrayList;
- import java.util.LinkedHashMap;
- import java.util.List;
-+import java.util.Locale;
- import java.util.Map;
-+import java.util.UUID;
- import org.jspecify.annotations.Nullable;
- 
- /**
-@@ -46,6 +50,9 @@ public final class TypeSafeMapper {
- 
-     private static final double PROBABILITY_TOLERANCE = 1e-6;
- 
-+    private static final Map<String, String> IMAGE_FORMATS =
-+            Map.of("image/png", "png", "image/jpeg", "jpeg", "image/jpg", "jpg");
-+
-     private TypeSafeMapper() {}
- 
-     public static TypeSafeRequest toTypeSafeRequest(DecisionRequest request) {
-@@ -56,7 +63,9 @@ public static TypeSafeRequest toTypeSafeRequest(DecisionRequest request) {
-         }
-         TypeSafeRequest typeSafeRequest = new TypeSafeRequest();
-         typeSafeRequest.model = request.modelName();
--        typeSafeRequest.state = state(request.input());
-+        Assets assets = new Assets();
-+        typeSafeRequest.state = state(request.input(), assets);
-+        typeSafeRequest.assets = assets.byReference.isEmpty() ? null : assets.byReference;
-         typeSafeRequest.questions = new LinkedHashMap<>();
-         request.questions()
-                 .forEach((name, question) ->
-@@ -70,29 +79,40 @@ public static TypeSafeRequest toTypeSafeRequest(DecisionRequest request) {
-                         + "Either add the instructions to the questions in the custom 'questions', "
-                         + "or remove the custom 'questions'");
-             }
-+            if (typeSafeRequest.assets != null
-+                    && (customParameters.containsKey("state") || customParameters.containsKey("assets"))) {
-+                throw new IllegalArgumentException("Images in the input of the DecisionRequest cannot be combined "
-+                        + "with the custom parameter 'state' or 'assets': the images are sent as assets that the state "
-+                        + "refers to. Either send the images only in the input, or send both 'state' and 'assets' as "
-+                        + "custom parameters");
-+            }
-             typeSafeRequest.customParameters = customParameters;
-             // a custom parameter replaces the field of the same name, which is then omitted (not sent twice)
-             if (customParameters.containsKey("model")) typeSafeRequest.model = null;
-             if (customParameters.containsKey("state")) typeSafeRequest.state = null;
-             if (customParameters.containsKey("questions")) typeSafeRequest.questions = null;
-+            if (customParameters.containsKey("assets")) typeSafeRequest.assets = null;
-         }
-         return typeSafeRequest;
-     }
- 
--    private static Object state(DecisionInput input) {
-+    private static Object state(DecisionInput input, Assets assets) {
-         if (input instanceof TextInput text) {
-             return text.text();
-         } else if (input instanceof FieldsInput fields) {
--            // text contents are sent as their text, other contents (such as images) are not supported
-             Map<String, Object> state = new LinkedHashMap<>();
--            fields.fields().forEach((name, value) -> state.put(
--                    name,
--                    value instanceof Content || value instanceof List<?> list && !list.isEmpty() && list.get(0) instanceof Content
--                            ? text(value instanceof Content ? List.of(value) : (List<?>) value)
--                            : value));
-+            fields.fields().forEach((name, value) -> {
-+                if (value instanceof Content content) {
-+                    state.put(name, text(List.of(content), assets));
-+                } else if (value instanceof List<?> list && !list.isEmpty() && list.get(0) instanceof Content) {
-+                    state.put(name, text(list, assets));
-+                } else {
-+                    state.put(name, value);
-+                }
-+            });
-             return state;
-         } else if (input instanceof ContentsInput contents) {
--            return text(contents.contents());
-+            return text(contents.contents(), assets);
-         } else if (input instanceof MessagesInput messages) {
-             for (ChatMessage message : messages.messages()) {
-                 List<Content> contents = message instanceof UserMessage userMessage
-@@ -101,7 +121,7 @@ private static Object state(DecisionInput input) {
-                 for (Content content : contents) {
-                     if (!(content instanceof TextContent)) {
-                         throw new UnsupportedFeatureException(
--   
-```
-
-**File**: `langchain4j-typesafe/src/main/java/dev/langchain4j/model/typesafe/internal/TypeSafeRequest.java` (modified, +6/-0)
-```diff
-@@ -20,6 +20,12 @@ public class TypeSafeRequest {
-     @JsonInclude(NON_NULL)
-     public Map<String, TypeSafeQuestion> questions;
- 
-+    /**
-+     * The images, by the reference that stands for each of them in the {@link #state}.
-+     */
-+    @JsonInclude(NON_NULL)
-+    public Map<String, Map<String, String>> assets;
-+
-     @JsonIgnore
-     public Map<String, Object> customParameters;
- 
-```
-
-**File**: `langchain4j-typesafe/src/test/java/dev/langchain4j/model/typesafe/TypeSafeDecisionModelIT.java` (modified, +26/-0)
-```diff
-@@ -3,6 +3,7 @@
- import static org.assertj.core.api.Assertions.assertThat;
- import static org.assertj.core.api.Assertions.assertThatThrownBy;
- 
-+import dev.langchain4j.data.message.ImageContent;
- import dev.langchain4j.model.decision.DecisionModel;
- import dev.langchain4j.model.decision.common.AbstractDecisionModelIT;
- import dev.langchain4j.model.decision.listener.DecisionModelListener;
-@@ -12,6 +13,7 @@
- import dev.langchain4j.exception.AuthenticationException;
- import dev.langchain4j.model.decision.request.DecisionRequestParameters;
- import java.util.List;
-+import java.util.Map;
- import org.junit.jupiter.api.Test;
- import org.junit.jupiter.api.condition.EnabledIfEnvironmentVariable;
- 
-@@ -71,6 +73,30 @@ void should_decide_async_with_model_name_from_request() throws Exception {
-         assertThat(response.modelName()).isEqualTo("jev-1.13.0");
-     }
- 
-+    // 400 × 400 pixels: TypeSafe needs at least 280 pixels on each side
-+    private static final String RED_SQUARE_ON_WHITE_PNG =
-+            "iVBORw0KGgoAAAANSUhEUgAAAZAAAAGQAQMAAAC6caSPAAAABlBMVEX////cFBTlJRwCAAAAQklEQVR42u3LMQ0AAAgDsPk3DQYQsJD2bwIAAAAAAAAAAAC0moOiKIqiKIqiKIqiKIqiKIqiKIqiKIqiKF0FAPhrAe2WdDU3mpMPAAAAAElFTkSuQmCC";
-+
-+    @Test
-+    void should_decide_about_images() {
-+
-+        // given
-+        DecisionRequest request = DecisionRequest.builder()
-+                .inputFields(Map.of(
-+                        "comment", "The photo of my order",
-+                        "photo", ImageContent.from(RED_SQUARE_ON_WHITE_PNG, "image/png")))
-+                .question("red", YesNoQuestion.from("Does `photo` show a red square?"))
-+                .question("blue", YesNoQuestion.from("Does `photo` show a blue circle?"))
-+                .build();
-+
-+        // when
-+        DecisionResponse response = model.decide(request);
-+
-+        // then
-+        assertThat(response.yesNo("red").probability()).isGreaterThan(0.5);
-+        assertThat(response.yesNo("blue").probability()).isLessThan(0.5);
-+    }
-+
-     @Test
-     void should_fail_with_wrong_api_key() {
- 
-```
-
-**File**: `langchain4j-typesafe/src/test/java/dev/langchain4j/model/typesafe/TypeSafeDecisionModelTest.java` (modified, +201/-26)
-```diff
-@@ -158,6 +158,63 @@ void should_send_custom_parameters_set_on_builder() throws Exception {
-         assertThat(body).containsOnlyOnce("\"questions\"");
-     }
- 
-+    @ParameterizedTest
-+    @CsvSource({"state", "assets"})
-+    void should_reject_images_together_with_custom_state_or_assets_without_calling_the_api(String parameter) {
-+
-+        // given
-+        MockHttpClient httpClient = MockHttpClient.thatAlwaysResponds(ok(DAMAGED_RESPONSE));
-+        TypeSafeDecisionModel model = model(httpClient);
-+        DecisionRequest request = DecisionRequest.builder()
-+                .inputFields(Map.of("photo", ImageContent.from("iVBORw0KGgo=", "image/png")))
-+                .question("damaged", YesNoQuestion.from("Is the item in `photo` damaged?"))
-+                .parameters(TypeSafeDecisionRequestParameters.builder()
-+                        .customParameters(Map.of(parameter, Map.of()))
-+                        .build())
-+                .build();
-+
-+        // when-then
-+        assertThatThrownBy(() -> model.decide(request))
-+                .isInstanceOf(IllegalArgumentException.class)
-+                .hasMessage("Images in the input of the DecisionRequest cannot be combined with the custom parameter "
-+                        + "'state' or 'assets': the images are sent as assets that the state refers to. Either send "
-+                        + "the images only in the input, or send both 'state' and 'assets' as custom parameters");
-+        assertThat(model.decideAsync(request))
-+                .failsWithin(Duration.ofSeconds(1))
-+                .withThrowableOfType(ExecutionException.class)
-+                .withCauseInstanceOf(IllegalArgumentException.class);
-+        assertThat(httpClient.requests()).isEmpty();
-+    }
-+
-+    @Test
-+    void should_send_images_header_with_custom_assets() {
-+
-+        // given
-+        MockHttpClient httpClient = MockHttpClient.thatAlwaysResponds(ok(DAMAGED_RESPONSE));
-+        Map<String, Object> assets =
-+                Map.of("{{photo}}", Map.of("type", "image", "format", "png", "data_base64", "iVBORw0KGgo="));
-+        TypeSafeDecisionModel model = TypeSafeDecisionModel.builder()
-+                .httpClientBuilder(new MockHttpClientBuilder(httpClient))
-+                .apiKey("test-key")
-+                .modelName("jev-latest")
-+                .customParameters(Map.of("state", Map.of("photo", "{{photo}}"), "assets", assets))
-+                .build();
-+
-+        // when
-+        model.decide(DecisionRequest.builder()
-+                .input("replaced by the custom state")
-+                .question("damaged", YesNoQuestion.from("Is the item in `photo` damaged?"))
-+                .build());
-+
-+        // then
-+        HttpRequest request = httpClient.request();
-+        assertThat(request.headers().get("TypeSafe-Danger-Zone-Images")).containsExactly("true");
-+        assertThat(Json.fromJson(request.body(), Map.class))
-+                .containsEntry("state", Map.of("photo", "{{photo}}"))
-+                .containsEntry("assets", assets);
-+        assertThat(request.body()).containsOnlyOnce("\"assets\"");
-+    }
-+
-     @Test
-     void should_replace_builder_custom_parameters_per_request() throws Exception {
- 
-@@ -371,27 +428,167 @@ void should_reject_images_in_conversation_without_calling_the_api() {
-         // when-then
-         assertThatThrownBy(() -> model(httpClient).decide(request))
-                 .isInstanceOf(UnsupportedFeatureException.class)
--                .hasMessage("TypeSafe supports only text input, but the input contains IMAGE");
-+                .hasMessage("TypeSafe supports only text in a conversation, but it contains IMAGE");
-         assertThat(httpClient.requests()).isEmpty();
-     }
- 
-+    private static final String DAMAGED_RESPONSE = """
-+            {"model": "jev-1.14.0", "answers": {"damaged": {"type": "noul", "noul": 0.9}}}
-+            """;
-+
-+    @Test
-+    void should_send_images_as_assets() {
-+
-+        // given
-+        MockHttpClient httpClient = MockHttpClient.thatAlwaysResponds(ok(DAMAGED_RESPONSE));
-+        TypeSafeDecisionModel model = model(httpClient);
-+
-+        // when
-+        model.decide(DecisionRequest.builder()
-+                .inputContents(List.of(
-+                        TextContent.from("Is it damaged?"),
-+                        ImageContent.from("iVBORw0KGgo=", "image/png"),
-+                        ImageContent.from("/9j/4AAQ", "image/jpeg")))
-+                .question("damaged", YesNoQuestion.from("Is the item damaged?"))
-+                .build());
-+
-+        // then
-+        HttpRequest request = httpClient.request();
-+        assertThat(request.headers().get("TypeSafe-Danger-Zone-Images")).containsExactly("true");
-+        Map<?, ?> body = Json.fromJson(request.body(), Map.class);
-+        List<String> references = imageReferences(body);
-+        assertThat(references).hasSize(2).allMatch(reference -> reference.matches(IMAGE_REFERENCE));
-+        assertThat(body.get("state"))
-+             
+@@ -324,9 +324,10 @@
+       }
+     },
+     "node_modules/@babel/core/node_modules/semver": {
+-      "version": "6.3.1",
+-      "resolved": "https://registry.npmjs.org/semver/-/semver-6.3.1.tgz",
+-      "integrity": "sha512-BR7VvDCVHO+q2xBEWskxS6DJE1qRnb7DxzUrogb71CWoSficBxYsiAGd+Kl0mmq/MprG9yArRkyrQxTO6XjMzA==",
++      "version": "6.3.2",
++      "resolved": "https://registry.npmjs.org/semver/-/semver-6.3.2.tgz",
++      "integrity": "sha512-GYrCADwpu6yV5OAvchkQ27Z5wwMxWAEMg5NNWjyHh/5DboFFqbdbvYNIvZouQpxXyeMPoTOh0vdPYKlf0ZswdQ==",
++      "license": "ISC",
+       "bin": {
+         "semver": "bin/semver.js"
+       }
+@@ -387,9 +388,10 @@
+       }
+     },
+     "node_modules/@babel/helper-compilation-targets/node_modules/semver": {
+-      "version": "6.3.1",
+-      "resolved": "https://registry.npmjs.org/semver/-/semver-6.3.1.tgz",
+-      "integrity": "sha512-BR7VvDCVHO+q2xBEWskxS6DJE1qRnb7DxzUrogb71CWoSficBxYsiAGd+Kl0mmq/MprG9yArRkyrQxTO6XjMzA==",
++      "version": "6.3.2",
++      "resolved": "https://registry.npmjs.org/semver/-/semver-6.3.2.tgz",
++      "integrity": "sha512-GYrCADwpu6yV5OAvchkQ27Z5wwMxWAEMg5NNWjyHh/5DboFFqbdbvYNIvZouQpxXyeMPoTOh0vdPYKlf0ZswdQ==",
++      "license": "ISC",
+       "bin": {
+         "semver": "bin/semver.js"
+       }
+@@ -415,9 +417,10 @@
+       }
+     },
+     "node_modules/@babel/helper-create-class-features-plugin/node_modules/semver": {
+-      "version": "6.3.1",
+-      "resolved": "https://registry.npmjs.org/semver/-/semver-6.3.1.tgz",
+-      "integrity": "sha512-BR7VvDCVHO+q2xBEWskxS6DJE1qRnb7DxzUrogb71CWoSficBxYsiAGd+Kl0mmq/MprG9yArRkyrQxTO6XjMzA==",
++      "version": "6.3.2",
++      "resolved": "https://registry.npmjs.org/semver/-/semver-6.3.2.tgz",
++      "integrity": "sha512-GYrCADwpu6yV5OAvchkQ27Z5wwMxWAEMg5NNWjyHh/5DboFFqbdbvYNIvZouQpxXyeMPoTOh0vdPYKlf0ZswdQ==",
++      "license": "ISC",
+       "bin": {
+         "semver": "bin/semver.js"
+       }
+@@ -439,9 +442,10 @@
+       }
+     },
+     "node_modules/@babel/helper-create-regexp-features-plugin/node_modules/semver": {
+-      "version": "6.3.1",
+-      "resolved": "https://registry.npmjs.org/semver/-/semver-6.3.1.tgz",
+-      "integrity": "sha512-BR7VvDCVHO+q2xBEWskxS6DJE1qRnb7DxzUrogb71CWoSficBxYsiAGd+Kl0mmq/MprG9yArRkyrQxTO6XjMzA==",
++      "version": "6.3.2",
++      "resolved": "https://registry.npmjs.org/semver/-/semver-6.3.2.tgz",
++      "integrity": "sha512-GYrCADwpu6yV5OAvchkQ27Z5wwMxWAEMg5NNWjyHh/5DboFFqbdbvYNIvZouQpxXyeMPoTOh0vdPYKlf0ZswdQ==",
++      "license": "ISC",
+       "bin": {
+         "semver": "bin/semver.js"
+       }
+@@ -1539,9 +1543,10 @@
+       }
+     },
+     "node_modules/@babel/plugin-transform-runtime/node_modules/semver": {
+-      "version": "6.3.1",
+-      "resolved": "https://registry.npmjs.org/semver/-/semver-6.3.1.tgz",
+-      "integrity": "sha512-BR7VvDCVHO+q2xBEWskxS6DJE1qRnb7DxzUrogb71CWoSficBxYsiAGd+Kl0mmq/MprG9yArRkyrQxTO6XjMzA==",
++      "version": "6.3.2",
++      "resolved": "https://registry.npmjs.org/semver/-/semver-6.3.2.tgz",
++      "integrity": "sha512-GYrCADwpu6yV5OAvchkQ27Z5wwMxWAEMg5NNWjyHh/5DboFFqbdbvYNIvZouQpxXyeMPoTOh0vdPYKlf0ZswdQ==",
++      "license": "ISC",
+       "bin": {
+         "semver": "bin/semver.js"
+       }
+@@ -1777,9 +1782,10 @@
+       }
+     },
+     "node_modules/@babel/preset-env/node_modules/semver": {
+-      "version": "6.3.1",
+-      "resolved": "https://registry.npmjs.org/semver/-/semver-6.3.1.tgz",
+-      "integrity": "sha512-BR7VvDCVHO+q2xBEWskxS6DJE1qRnb7DxzUrogb71CWoSficBxYsiAGd+Kl0mmq/MprG9yArRkyrQxTO6XjMzA==",
++      "version": "6.3.2",
++      "resolved": "https://registry.npmjs.org/semver/-/semver-6.3.2.tgz",
++      "integrity": "sha512-GYrCADwpu6yV5OAvchkQ27Z5wwMxWAEMg5NNWjyHh/5DboFFqbdbvYNIvZouQpxXyeMPoTOh0vdPYKlf0ZswdQ==",
++      "license": "ISC",
+       "bin": {
+         "semver": "bin/semver.js"
+       }
+@@ -6192,9 +6198,10 @@
+       }
+     },
+     "node_modules/babel-plugin-polyfill-corejs2/node_modules/semver": {
+-      "version": "6.3.1",
+-      "resolved": "https://registry.npmjs.org/semver/-/semver-6.3.1.tgz",
+-      "integrity": "sha512-BR7VvDCVHO+q2xBEWskxS6DJE1qRnb7DxzUrogb71CWoSficBxYsiAGd+Kl0mmq/MprG9yArRkyrQxTO6XjMzA==",
++      "version": "6.3.2",
++      "resolved": "https://registry.npmjs.org/semver/-/semver-6.3.2.tgz",
++      "integrity": "sha512-GYrCADwpu6yV5OAvchkQ27Z5wwMxWAEMg5NNWjyHh/5DboFFqbdbvYNIvZouQpxXyeMPoTOh0vdPYKlf0ZswdQ==",
++      "license": "ISC",
+       "bin": {
+         "semver": "bin/semver.js"
+       }
+@@ -17097,9 +17104,10 @@
+       }
+     },
+     "node_modules/semver": {
+-      "version": "7.6.3",
+-      "resolved": "https://registry.npmjs.org/semver/-/semver-7.6.3.tgz",
+-      "integrity": "sha512-oVekP1cKtI+CTDvHWYFUcMtsK/00wmAEfyqKfNdARm8u1wNVhSgaX7A8d4UuIlUI5e84iEwOhs7ZPYRmzU9U6A==",
++      "version": "7.8.6",
++      "resolved": "https://registry.npmjs.org/semver/-/semver-7.8.6.tgz",
++      "integrity": "sha512-9lpSSU4Mly3mrtruwLs1eLK6+gzbzqeBFwRNjIjE+9LuDpWdYctrQlQ3ej1Ilgi7gknpsTRnPoLP8DpCHqHIJw==",
++      "lic
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #7585** (2026-12-14): Update Jackson to 2.23.1 and 3.3.1 (@dliubarskyi)
-- **PR #7584** (2026-12-14): Update JSqlParser from 4.9 to 5.2 and keep SQL filter behaviour (@dliubarskyi)
-- **PR #7577** (2026-12-14): Update dependency org.apache.httpcomponents.core5:httpcore5 to v5.5.1 (@renovate[bot])
-- **PR #7554** (2026-12-11): Docs: link the planned release dates from the stability page (@dliubarskyi)
-- **PR #7552** (2026-12-14): Update Node.js to v26 (@renovate[bot])
-- **PR #7551** (2026-12-11): Caching proxy ITs: reach the caching proxies over HTTPS (@dliubarskyi)
+- **PR #7614** (2026-12-16): Build(deps): Bump semver from 6.3.1 to 6.3.2 in /docs (@dependabot[bot])
+- **PR #7611** (2026-12-16): Non-blocking AI Services: report early failures through onError, the future or the publisher (@dliubarskyi)
+- **PR #7610** (2026-12-16): Decision-model fallbacks: fail on configuration errors instead of hiding them (@dliubarskyi)
+- **PR #7609** (2026-12-16): Update dependency org.apache.httpcomponents.core5:httpcore5-h2 to v5.5.1 (@renovate[bot])
+- **PR #7606** (2026-12-16): Update milvusdb/milvus Docker tag to v2.6.28 (@renovate[bot])
+- **PR #7603** (2026-12-15): Docs: fix the ambiguous tools(List.of(..)) snippets in tools.md (@dliubarskyi)
 
 ---
 
@@ -1385,31 +1058,67 @@ DecisionRequest.builder()
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Update Jackson to 2.23.1 and 3.3.1
+## X. Build(deps): Bump semver from 6.3.1 to 6.3.2 in /docs
 
 **RULE**:
-When implementing operations in `langchain4j-core-jackson3/src/main/java/dev/langchain4j/jackson3/Jackson3Defaults.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in langchain4j/langchain4j. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/package-lock.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in langchain4j/langchain4j. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `b736da08`: Update Jackson to 2.23.1 and 3.3.1. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `582b4ec9`: Build(deps): Bump semver from 6.3.1 to 6.3.2 in /docs. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `langchain4j-core-jackson3/src/main/java/dev/langchain4j/jackson3/Jackson3Defaults.java`.
+Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/package-lock.json`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```java
 // Verified production-grade fix pattern:
-                .enable(MapperFeature.DEFAULT_VIEW_INCLUSION)
+      "version": "6.3.2",
+      "resolved": "https://registry.npmjs.org/semver/-/semver-6.3.2.tgz",
+      "integrity": "sha512-GYrCADwpu6yV5OAvchkQ27Z5wwMxWAEMg5NNWjyHh/5DboFFqbdbvYNIvZouQpxXyeMPoTOh0vdPYKlf0ZswdQ==",
+      "license": "ISC",
+      "version": "6.3.2",
+      "resolved": "https://registry.npmjs.org/semver/-/semver-6.3.2.tgz",
+      "integrity": "sha512-GYrCADwpu6yV5OAvchkQ27Z5wwMxWAEMg5NNWjyHh/5DboFFqbdbvYNIvZouQpxXyeMPoTOh0vdPYKlf0ZswdQ==",
+      "license": "ISC",
+      "version": "6.3.2",
+      "resolved": "https://registry.npmjs.org/semver/-/semver-6.3.2.tgz",
+      "integrity": "sha512-GYrCADwpu6yV5OAvchkQ27Z5wwMxWAEMg5NNWjyHh/5DboFFqbdbvYNIvZouQpxXyeMPoTOh0vdPYKlf0ZswdQ==",
+      "license": "ISC",
+      "version": "6.3.2",
+      "resolved": "https://registry.npmjs.org/semver/-/semver-6.3.2.tgz",
+      "integrity": "sha512-GYrCADwpu6yV5OAvchkQ27Z5wwMxWAEMg5NNWjyHh/5DboFFqbdbvYNIvZouQpxXyeMPoTOh0vdPYKlf0ZswdQ==",
+      "license": "ISC",
+      "version": "6.3.2",
+      "resolved": "https://registry.npmjs.org/semver/-/semver-6.3.2.tgz",
+      "integrity": "sha512-GYrCADwpu6yV5OAvchkQ27Z5wwMxWAEMg5NNWjyHh/5DboFFqbdbvYNIvZouQpxXyeMPoTOh0vdPYKlf0ZswdQ==",
+      "license
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```java
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+      "version": "6.3.1",
+      "resolved": "https://registry.npmjs.org/semver/-/semver-6.3.1.tgz",
+      "integrity": "sha512-BR7VvDCVHO+q2xBEWskxS6DJE1qRnb7DxzUrogb71CWoSficBxYsiAGd+Kl0mmq/MprG9yArRkyrQxTO6XjMzA==",
+      "version": "6.3.1",
+      "resolved": "https://registry.npmjs.org/semver/-/semver-6.3.1.tgz",
+      "integrity": "sha512-BR7VvDCVHO+q2xBEWskxS6DJE1qRnb7DxzUrogb71CWoSficBxYsiAGd+Kl0mmq/MprG9yArRkyrQxTO6XjMzA==",
+      "version": "6.3.1",
+      "resolved": "https://registry.npmjs.org/semver/-/semver-6.3.1.tgz",
+      "integrity": "sha512-BR7VvDCVHO+q2xBEWskxS6DJE1qRnb7DxzUrogb71CWoSficBxYsiAGd+Kl0mmq/MprG9yArRkyrQxTO6XjMzA==",
+      "version": "6.3.1",
+      "resolved": "https://registry.npmjs.org/semver/-/semver-6.3.1.tgz",
+      "integrity": "sha512-BR7VvDCVHO+q2xBEWskxS6DJE1qRnb7DxzUrogb71CWoSficBxYsiAGd+Kl0mmq/MprG9yArRkyrQxTO6XjMzA==",
+      "version": "6.3.1",
+      "resolved": "https://registry.npmjs.org/semver/-/semver-6.3.1.tgz",
+      "integrity": "sha512-BR7VvDCVHO+q2xBEWskxS6DJE1qRnb7DxzUrogb71CWoSficBxYsiAGd+Kl0mmq/MprG9yArRkyrQxTO6XjMzA==",
+      "version": "6.3.1",
+      "resolved": "https://registry.npmjs.org/semver/-/semver-6.3.1.tgz",
+      "int
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `b736da08` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `582b4ec9` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

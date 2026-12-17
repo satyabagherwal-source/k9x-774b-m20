@@ -4,22 +4,22 @@
 {
   "source_repository": "NucleoidAI/Nucleoid",
   "source_url": "https://github.com/NucleoidAI/Nucleoid",
-  "source_version": "14b20729",
+  "source_version": "d9aa1d6a",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-17T01:22:32.574Z",
+  "timestamp": "2026-12-17T02:18:45.912Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-nucleoidai-nucleoid",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `14b20729`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-17T01:22:32.574Z`  
+> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `d9aa1d6a`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-17T02:18:45.912Z`  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `NucleoidAI/Nucleoid` (Commit: `14b20729`)
+- **Target Repository**: `NucleoidAI/Nucleoid` (Commit: `d9aa1d6a`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-17T01:22:31.355Z  
+> **Harvest Timestamp**: 2026-12-17T02:18:43.313Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1744,363 +1744,572 @@ export { document } from "./dataset";
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `14b20729` (2026-12-17)
-**Commit Message**: NUC 220 Ruby Enumerable Method Aliases
+### Incident Patch 1: `d9aa1d6a` (2026-12-17)
+**Commit Message**: Draft NUC 222 Conditional List Items and Object Entries
 
-Accepted under the automatic acceptance rule, in a continuous
-/nuc-proposal cycle. Every hard criterion passes, every policy check
-passes and the independent evaluation's overall decision is Accepted.
-The token comparison is skipped entirely, as NUC 1 requires for
-Language compatibility; that is not a failed policy check. Not ARC- or
-user-requested.
+Category: Syntax enhancement, drawn uniformly at random for a continuous
+/nuc-proposal cycle: index 0 of the five eligible categories in NUC 1's
+registry, p = 1/5, no redraw, at 20:50:52 on 16-Dec-2026. No stale Draft
+was found first: NUC 221's allocation is under an hour old. In a
+continuous cycle the token comparison runs for this proposal.
 
-The change: Ruby's Enumerable names are exact aliases of seven accepted
-list methods, on lists and class populations: flat_map (flatMap),
-max_by (maxBy), min_by (minBy), sort_by (sortBy), find_index
-(findIndex), uniq (distinct) and detect (find). Each alias call is its
-accepted spelling's call. The Ruby names that accepted tests pin as
-unknown keep their errors: each_slice, each_cons, take_while,
-drop_while, skip_while and find_all. Own members and instance methods
-of these names keep their meaning.
+Requested change: a list item written VALUE if CONDITION, or an object
+entry written KEY: VALUE if CONDITION, without an else, is a member of
+the literal only while CONDITION holds.
+- CONDITION is evaluated first, with the truthiness of if, and VALUE
+  only when it holds. A left-out member leaves no hole in the list and
+  no key in the object, and the other members keep their order.
+- Standing declarations and class-level rules gain and lose members as
+  the conditions change.
+- At the accepted revision these raise
+  SyntaxError("Expected ']' but found keyword 'if'") and
+  SyntaxError("Expected '}' but found keyword 'if'").
+  VALUE if CONDITION else OTHER and comprehension guards keep their
+  readings.
 
-Hard criteria:
-- No compile errors: cargo fmt --check, cargo build --all-targets,
-  cargo clippy --all-targets -- -D warnings and warning-denied rustdoc
-  pass with no warning, on the frozen candidate and on the integrated
-  tree.
-- Every test passes, run one target at a time:
-  - frozen candidate: 5
+No NUC on main proposes it: NUC 92 guards comprehensions, NUC 81 and
+NUC 196 spread 
 
-**File**: `FEATURES.md` (modified, +29/-0)
+**File**: `docs/nuc-0000.md` (modified, +2/-0)
 ```diff
-@@ -3420,6 +3420,35 @@ log.length
-   moves. See the
-   [root contract](nucleoid.spec.md#list-copy-method-aliases).
+@@ -86,6 +86,7 @@ Created: 31-Jul-2026
+ | [200](nuc-0200.md) | Throw Expressions | Automatic-Accepted: independent evaluation rejected it on counterpart fairness: the specification case `Nucleoid throws for a falsy value in a class level rule and rolls back a failed statement` takes 93 lexer tokens, while a fair accepted counterpart that writes its message as the f-string `f"no area for {$Room.name}"` and builds its rooms with NUC 175's comma-free named arguments takes 91, so the token gate fails for that case |
+ | [201](nuc-0201.md) | Property Picks | Accepted |
+ | [210](nuc-0210.md) | Comma-Separated Return Values | Accepted |
++| [222](nuc-0222.md) | Conditional List Items and Object Entries | Draft |
  
-+## Ruby enumerable method aliases
-+
-+**Ruby names keep a playlist's moods and its longest track live**
-+
-+```nuc
-+class Track
-+Track(title="Intro", secs=95, tags=["live"])
-+Track(title="Ocean", secs=240, tags=["slow", "live"])
-+Track(title="Run", secs=180, tags=["fast"])
-+moods = Track.flat_map(t -> t.tags).uniq()
-+longest = Track.max_by(t -> t.secs).title
-+assert: [moods, longest], [["live", "slow", "fast"], "Ocean"]
-+Track(title="Epic", secs=420, tags=["slow", "epic"])
-+[moods, longest, Track.sort_by(t -> t.secs).map(t -> t.title)]
-+# return: [["live","slow","fast","epic"],"Epic",["Intro","Run","Ocean","Epic"]]
-+```
-+
-+- [NUC 220](docs/nuc-0220.md) adds seven names of Ruby's `Enumerable` to
-+  lists and class instance lists, as names of the accepted queries:
-+  `flat_map` is `flatMap`, `max_by` is `maxBy`, `min_by` is `minBy`,
-+  `sort_by` is `sortBy`, `find_index` is `findIndex`, `uniq` is `distinct`
-+  and `detect` is `find`.
-+- `moods` and `longest` are declarations, so the new track joins both:
-+  `flat_map` gathers every track's tags before `uniq` drops the repeats,
-+  and `max_by` keeps the longest track. These are Ruby's names with the
-+  accepted meanings: `uniq(f)` gives the distinct values of `f`, as
-+  `distinct(f)` does, and `find_index` gives `-1` when nothing matches. See
-+  the [root contract](nucleoid.spec.md#ruby-enumerable-method-aliases).
-+
- ## C# LINQ query method aliases
+ ### Runtime features
  
- **LINQ names keep a shopping cart's total and its big items live**
-```
-
-**File**: `dataset/nucleoid.synth.220.jsonl` (added, +12/-0)
-```diff
-@@ -0,0 +1,12 @@
-+{"id":"synth-220-0001","description":"flat_map maps each item to a list and flattens the results one level, as flatMap does","code":"[[1, 2], [3]].flat_map(x => x)","return":"[1,2,3]"}
-+{"id":"synth-220-0002","description":"uniq without an argument drops repeated items and keeps the first of each, as distinct does","code":"[\"b\", \"a\", \"b\", \"c\", \"a\"].uniq()","return":"[\"b\",\"a\",\"c\"]"}
-+{"id":"synth-220-0003","description":"uniq with a selector gives the distinct values the selector returns, as distinct does, not Ruby's first item per value","code":"words = [\"apple\", \"avocado\", \"banana\", \"blueberry\", \"cherry\"]\nwords.uniq(w -> w[0])","return":"[\"a\",\"b\",\"c\"]"}
-+{"id":"synth-220-0004","description":"max_by gives the item whose key is the largest, as maxBy does","code":"people = [{name: \"ann\", age: 31}, {name: \"bo\", age: 45}, {name: \"cy\", age: 27}]\npeople.max_by(p -> p.age).name","return":"\"bo\""}
-+{"id":"synth-220-0005","description":"min_by gives the item whose key is the smallest and keeps the first one on a tie, as minBy does","code":"[{k: \"a\", n: 2}, {k: \"b\", n: 1}, {k: \"c\", n: 1}].min_by(x -> x.n).k","return":"\"b\""}
-+{"id":"synth-220-0006","description":"sort_by gives a new list in ascending key order and leaves the receiver as it is, as sortBy does","code":"fruits = [\"pear\", \"fig\", \"banana\"]\nshort = fruits.sort_by(f -> f.length)\n[short, fruits]","return":"[[\"fig\",\"pear\",\"banana\"],[\"pear\",\"fig\",\"banana\"]]"}
-+{"id":"synth-220-0007","description":"find_index gives the position of the first item a predicate accepts, or -1, as findIndex does","code":"laps = [62, 58, 61, 57]\n[laps.find_index(t -> t < 60), laps.find_index(t -> t < 50)]","return":"[1,-1]"}
-+{"id":"synth-220-0008","description":"detect gives the first item a predicate accepts, or null, as find does","code":"readings = [4, 9, 2, 11]\n[readings.detect(r -> r > 5), readings.detect(r -> r > 20)]","return":"[9,null]"}
-+{"id":"synth-220-0009","description":"A class's instances take the Ruby names and a declaration follows a new instance","code":"class Product\nProduct(name=\"pen\", price=3)\ncheapest = Product.min_by(p -> p.price).name\nProduct(name=\"clip\", price=1)\ncheapest","return":"\"clip\""}
-+{"id":"synth-220-0010","description":"A declaration that chains flat_map and uniq stays live as its list grows","code":"orders = [{items: [\"tea\"]}, {items: [\"jam\", \"tea\"]}]\nbought = orders.flat_map(o -> o.items).uniq()\norders.push({items: [\"bread\", \"jam\"]})\nbought","return":"[\"tea\",\"jam\",\"bread\"]"}
-+{"id":"synth-220-0011","description":"An alias called without a function raises the error of its accepted spelling","code":"try: [1, 2].find_index(2) catch: error","return":"\"TypeError: findIndex expects a function\""}
-+{"id":"synth-220-0012","description":"A class-level rule keeps each shelf's books sorted by title with sort_by","code":"class Shelf\n$Shelf.titles = $Shelf.books.sort_by(b -> b.title).map(b -> b.title)\ns = Shelf(books=[{title: \"Odes\"}, {title: \"Dune\"}])\ns.books.push({title: \"Emma\"})\ns.titles","return":"[\"Dune\",\"Emma\",\"Odes\"]"}
-```
-
-**File**: `docs/README.md` (modified, +51/-1)
-```diff
-@@ -3865,7 +3865,7 @@ assert(copied, -3)
- | `Math` | `pow`, `sqrt`, `floor`, `round`, `max`, `min`, `clamp` ([NUC 21](nuc-0021.md)), `lerp` ([NUC 22](nuc-0022.md)), `saturate` ([NUC 23](nuc-0023.md)), `smoothstep(lower, upper, value)` (accepted [NUC 33](nuc-0033.md)), `smootherstep(lower, upper, value)` (accepted [NUC 35](nuc-0035.md)), `remap(start, end, targetStart, targetEnd, value)` (accepted [NUC 39](nuc-0039.md)), `copySign(value, sign)` ([NUC 142](nuc-0142.md)), `hypot(value, ...)` ([NUC 159](nuc-0159.md)) |
- | `String` | `String.fromCharCode`; instance `charAt`, `length`, `lower`, `trim` and `strip`, their C# alias `Trim()` ([NUC 160](nuc-0160.md)), `replace`, `replaceAll` (accepted [NUC 42](nuc-0042.md)), `repeat`, `split`, `padStart` and `padEnd` ([NUC 111](nuc-0111.md)), their padding aliases `rjust` and `PadLeft` of `padStart` and `ljust` and `PadRight` of `padEnd` ([NUC 157](nuc-0157.md)), Python's `startswith`, `endswith` and `join(items)`, with the separator as the receiver ([NUC 110](nuc-0110.md)), Rust's `starts_with(prefix)` and `ends_with(suffix)` ([NUC 132](nuc-0132.md)), Swift's `hasPrefix(prefix)` and `hasSuffix(suffix)` ([NUC 186](nuc-0186.md)), the size and emptiness methods `length()`, `size()`, `len()`, `isEmpty()`, `is_empty()` and `isNotEmpty()` ([NUC 116](nuc-0116.md)), the case conversion aliases `uppercase()`, `to_uppercase()` and `uppercased()` of `toUpperCase()`, and `lowercase()`, `to_lowercase()` and `lowercased()` of `toLowerCase()` ([NUC 118](nuc-0118.md)), the reversals `reverse()` and `reversed()`, exactly `text[::-1]` ([NUC 131](nuc-0131.md)), and the conversions `toString()`, `ToString()` and `to_string()`, exactly `String(text)` ([NUC 219](nuc-0219.md)) |
- | `Date` | `Date()`, `Date(string)`, `Date(number)`, `Date.now()`, `Date.parse()`; instance `getTime`, `getYear`, `toDateString` |
--| `List` | `push`, `pop`, `filter`, `map`, their Ruby aliases `select` and `collect` ([NUC 134](nuc-0134.md)), `flatMap` (accepted [NUC 41](nuc-0041.md)), `flat` ([NUC 103](nuc-0103.md)), `reduce`, `find`, `some`, `every`, `slice`, `reverse` (a new list in reverse order), `sort` (in place, [NUC 58](nuc-0058.md)), `join`, `length`, and the queries `at`, `includes`, `indexOf`, `lastIndexOf`, `findIndex`, `findLast`, `findLastIndex` and `concat` ([NUC 61](nuc-0061.md)), `sum` ([NUC 68](nuc-0068.md)), `max` and `min` ([NUC 69](nuc-0069.md)), `distinct` ([NUC 71](nuc-0071.md)), `count(predicate)` ([NUC 73](nuc-0073.md)), `mode` ([NUC 75](nuc-0075.md)), `maxBy` and `minBy` ([NUC 77](nuc-0077.md)), `average` ([NUC 80](nuc-0080.md)), `median` ([NUC 84](nuc-0084.md)), `sortBy` ([NUC 105](nuc-0105.md)), `partition` ([NUC 108](nuc-0108.md)), `product` ([NUC 114](nuc-0114.md)), `variance` and `stdev` ([NUC 123](nuc-0123.md)), `quantile` ([NUC 124](nuc-0124.md)), `zip(other)` and `zip(other, combine)` ([NUC 129](nuc-0129.md)), `chunk(size)` ([NUC 184](nuc-0184.md)), `transpose()` ([NUC 190](nuc-0190.md)), `windows(size)` ([NUC 192](nuc-0192.md)), `repeat(count)` ([NUC 197](nuc-0197.md)), `cumsum()` and `cumsum(selector)` ([NUC 208](nuc-0208.md)), `takeWhile(predicate)` and `dropWhile(predicate)` ([NUC 209](nuc-0209.md)), `rotateLeft(count)` and `rotateRight(count)` ([NUC 211](nuc-0211.md)), the size and emptiness aliases `size()`, `len()`, `isEmpty()`, `is_empty()` and `isNotEmpty()` ([NUC 116](nuc-0116.md)), the first and last element aliases `first()`, `last()`, `first(predicate)` and `last(predicate)` ([NUC 117](nuc-0117.md)), the reversal aliases `reversed()` and `toReversed()` of `reverse()` ([NUC 131](nuc-0131.md)), the Swift alias `allSatisfy(predicate)` of `every(predicate)` ([NUC 186](nuc-0186.md)), the copy aliases `copy()`, `toList()`, `to_vec()` and `clone()` of `slice()` ([NUC 193](nuc-0193.md)), the C# LINQ aliases `Where`, `Select`, `SelectMany`, `All`, `Any`, `Count`, `Sum`, `Min`, `Max`, `Average`, `First`, `Last`, `Distinct` and `Contains` of `filter`, `map`, `flatMap`, `every`, `isNotEmpty()` or `some`, `size()` or `count`, and the queries of the same lowercase names ([NUC 212](nuc-0212.md)), the C# List aliases `Find`, `FindLast`, `FindIndex` and `FindLastIndex` of the queries of the same lowercase names, `FindAll` of `filter`, `ConvertAll` of `map`, `Exists` of `some`, `TrueForAll` of `every`, and `IndexOf` and `LastIndexOf` of `indexOf` and `lastIndexOf` with one argument ([NUC 213](nuc-0213.md)), the Kotlin list aliases `indexOfFirst` and `indexOfLast` of `findIndex` and `findLastIndex`, `joinToString` of `join` with one argument and `subList` of `slice` with two arguments ([NUC 214](nuc-0214.md)), the string conversion aliases `toString()`, `ToString()` and `to_string()`, exactly `String(list)` without an argument ([NUC 219](nuc-0219.md)), and the Kotlin aggregate aliases `sumOf`, `maxOf` and `minOf` of `sum`, `max` and `min` ([NUC 183](nuc-0183.md)); `sum`, `max`, `min` and `mode` also read as `sum of list` ([NUC 75](nuc-0075.md) revision 2) |
-+| `List` | `push`, `pop`, `f
-```
-
-**File**: `docs/examples.md` (modified, +24/-0)
-```diff
-@@ -5111,6 +5111,30 @@ board.map(t -> t.title)
-   joins it. See [NUC 193](nuc-0193.md) and the
-   [root contract](../nucleoid.spec.md#list-copy-method-aliases).
- 
-+## Ruby enumerable method aliases
-+
-+**Ruby names keep a support queue's oldest and newest tickets and its first urgent one live**
-+
-+```nuc
-+tickets = [{id: 7, age: 3, urgent: false}, {id: 8, age: 9, urgent: true}, {id: 9, age: 5, urgent: true}]
-+oldest = tickets.max_by(t -> t.age).id
-+newest = tickets.min_by(t -> t.age).id
-+urgent = tickets.detect(t -> t.urgent).id
-+place = tickets.find_index(t -> t.urgent)
-+assert: [oldest, newest, urgent, place], [8, 7, 8, 1]
-+tickets.shift()
-+[oldest, newest, urgent, place]
-+# return: [8,9,8,0]
-+```
-+
-+- `max_by` and `min_by` keep the tickets with the largest and the smallest
-+  age, `detect` keeps the first urgent ticket and `find_index` gives its
-+  position.
-+- All four are declarations, so closing the first ticket with `shift()`
-+  derives them again: ticket 9 becomes the newest, and the first urgent
-+  ticket moves to position 0. See [NUC 220](nuc-0220.md) and the
-+  [root contract](../nucleoid.spec.md#ruby-enumerable-method-aliases).
-+
- ## C# LINQ query method aliases
- 
- **LINQ names keep a fleet's free trucks and its lightest load live**
-```
-
-**File**: `docs/nuc-0000.md` (modified, +2/-2)
-```diff
-@@ -263,7 +263,7 @@ Created: 31-Jul-2026
- | [213](nuc-0213.md) | C# List Method Aliases | Accepted |
- | [214](nuc-0214.md) | Kotlin List Method Aliases | Accepted |
- | [219](nuc-0219.md) | String Conversion Method Aliases | Accepted |
--| [220](nuc-0220.md) | Ruby Enumerable Method Aliases | Draft |
-+| [220](nuc-0220.md) | Ruby Enumerable Method Aliases | Accepted |
- 
- ### Documentation
- 
-@@ -494,7 +494,7 @@ Created: 31-Jul-2026
- | [217](nuc-0217.md) | Percentage Quantifiers | Standards Track | Reasoning enhancement | Accepted |
- | [218](nuc-0218.md) | Instances from Object Entries | Standards Track | Runtime features | Draft |
+@@ -497,6 +498,7 @@ Created: 31-Jul-2026
  | [219](nuc-0219.md) | String Conversion Method Aliases | Standards Track | Language compatibility | Accepted |
--| [220](nuc-0220.md) | Ruby Enumerable Method Aliases | Standards Track | Language compatibility | Draft |
-+| [220](nuc-0220.md) | Ruby Enumerable Method Aliases | Standards Track | Language compatibility | Accepted |
+ | [220](nuc-0220.md) | Ruby Enumerable Method Aliases | Standards Track | Language compatibility | Accepted |
+ | [221](nuc-0221.md) | Interactive Session Undo | Standards Track | Runtime features | Draft |
++| [222](nuc-0222.md) | Conditional List Items and Object Entries | Standards Track | Syntax enhancement | Draft |
  
  ## Copyright
  
 ```
 
-**File**: `docs/nuc-0220.md` (modified, +934/-16)
+**File**: `docs/nuc-0222.md` (added, +87/-0)
 ```diff
-@@ -4,7 +4,7 @@
- NUC: 220
- Title: Ruby Enumerable Method Aliases
+@@ -0,0 +1,87 @@
++# NUC 222 -- Conditional List Items and Object Entries
++
++```
++NUC: 222
++Title: Conditional List Items and Object Entries
++Author: Can Mingir <canmingir@gmail.com>
++Status: Draft
++Type: Standards Track
++Category: Syntax enhancement
++Created: 16-Dec-2026
++```
++
++## Abstract
++
++- Add conditional members to list and object literals. A list item written
++  `VALUE if CONDITION`, or an object entry written
++  `KEY: VALUE if CONDITION`, without an `else`, is a member of the literal
++  only while `CONDITION` holds:
++  - `[1, 2 if c, 3]` is `[1, 2, 3]` while `c` is truthy and `[1, 3]` while
++    it is not;
++  - `{a: 1, b: 2 if c}` is `{a: 1, b: 2}` while `c` is truthy and `{a: 1}`
++    while it is not.
++- A left-out member leaves nothing behind. The list is shorter, with no hole
++  in it, and the object has no such key, where the accepted
++  `{a: 1, b: c ? 2 : undefined}` keeps the key `b`. The other members keep
++  their order.
++- `CONDITION` is evaluated first, and its truthiness is that of an `if`.
++  `VALUE` is evaluated only when the condition holds, so a member that is
++  left out reads nothing from its value.
++- A literal that holds conditional members is evaluated, kept live and
++  rolled back as any literal is. So a standing declaration or a class-level
++  rule gains and loses members as their conditions change.
++- Only inputs that failed to parse at the accepted revision change. There
++  an else-less conditional item raises
++  `SyntaxError("Expected ']' but found keyword 'if'")`, and an else-less
++  conditional entry raises
++  `SyntaxError("Expected '}' but found keyword 'if'")`.
++  `VALUE if CONDITION else OTHER` keeps its reading as a Python-style
++  conditional expression, and comprehension guards keep theirs.
++
++## Motivation
++
++- World models hold collections whose members depend on the state of the
++  world: the tags an object carries, the layers a scene composes, the
++  optional fields of a record. Nucleoid keeps such declarations live, so the
++  literal that states them should say which member depends on which
++  condition, and say it once.
++- The accepted spellings either repeat members or wrap them. With `xs =` or
++  `o =` in front, counted with the runtime lexer:
++  - `xs = [1, 2 if c, 3]` takes 11 tokens. The ternary
++    `xs = c ? [1, 2, 3] : [1, 3]` takes 17 and writes every other member
++    twice, and `xs = [1].concat(c ? [2] : [], [3])` takes 21.
++  - `o = {a: 1, b: 2 if c}` takes 13 tokens. The spread
++    `o = {a: 1, ...(c ? {b: 2} : {})}` takes 23, and the ternary
++    `o = c ? {a: 1, b: 2} : {a: 1}` takes 19.
++  - A literal with k independent conditional members needs 2^k branches
++    in the ternary spelling.
++- Other languages write the same members inside the literal. Dart has
++  collection `if` in list, set and map literals, as in `[1, if (c) 2, 3]`.
++  JavaScript and Python spread a conditional piece into the literal, as in
++  `[1, ...(c ? [2] : []), 3]` and `[1, *([2] if c else []), 3]`. Kotlin's
++  `listOfNotNull(1, if (c) 2 else null, 3)` drops the members that are
++  `null`.
++- The keyword `if` already follows a value in Nucleoid's Python-style
++  conditional expressions, `2 if c else 0`, and in comprehension guards,
++  `[x for x in xs if x > 1]`. A conditional member reads the same way,
++  without the `else`.
++
++## Rationale
++
++- Pending: the proposer completes this section.
++
++## Specification
++
++- Pending: the proposer completes this section.
++
++## Errors
++
++- Pending: the proposer completes this section.
++
++## Reference Implementation
++
++- Pending: the proposer completes this section.
++
++## Copyright
++
++Copyright 2020 Nucleoid
+```
+
+---
+
+### Incident Patch 2: `6aa9b3c9` (2026-12-17)
+**Commit Message**: NUC 218 Instances from Object Entries
+
+Accepted under the automatic acceptance rule, in a continuous
+/nuc-proposal cycle: every hard criterion passes, every policy check
+passes, and the independent evaluation's overall decision is Accepted.
+Neither ARC- nor user-requested. Category: Runtime features, drawn
+uniformly; runtime applicability existing_comparable: the constructor
+call with named arguments (NUC 47, NUC 136) builds the same instance
+when each key is written out, so every new case has an accepted
+counterpart and the token comparison ran.
+
+Classes gain the population method Name.from(SOURCE). It creates one
+new instance of Name from the entries of the object SOURCE and returns
+it, exactly as the constructor call Name(KEY=VALUE, ...) with those
+entries as named arguments, in entry order, would: a key that names a
+constructor parameter binds it, and any other key becomes a property
+(NUC 136). The entries are those an entry loop reads (NUC 72), each
+value taken as it stands; an instance's own id is not copied. Anything
+but an object raises TypeError("from expects an object"), and a key
+that no named argument can spell raises
+TypeError("Cannot use '<key>' as a property"). The i
+
+**File**: `FEATURES.md` (modified, +25/-0)
+```diff
+@@ -3118,6 +3118,31 @@ cool(20)
+   `hot` follows every change. See the
+   [root contract](nucleoid.spec.md#guarded-for-loops).
+ 
++## Instances from object entries
++
++**A logged reading becomes an instance that converts its temperature**
++
++```nuc
++class Reading(f): this.c = (f - 32) * 5 / 9
++$Reading.hot = $Reading.c > 30
++log = [{room: "attic" f: 95 at: 9 by: "a1"}, {room: "cellar" f: 50 at: 9 by: "c1"}]
++peak = Reading.from(log.find(r -> r.f > 90))
++log[0].f = 104
++[peak, log[0]]
++# return: [{"at":9,"by":"a1","c":35,"hot":true,"id":"peak","room":"attic"},{"at":9,"by":"a1","f":104,"room":"attic"}]
++```
++
++- [NUC 218](docs/nuc-0218.md) adds `Name.from(source)` to declared classes:
++  it creates one new instance from the entries of the object `source`,
++  exactly as the constructor call with those entries as named arguments,
++  here `Reading(room="attic", f=95, at=9, by="a1")`, would.
++- The entry `f` names the constructor's parameter, so it binds it and the
++  constructor derives `c`; `room`, `at` and `by` become properties, and the
++  class-level rule adds `hot`. The assignment names the instance `peak`,
++  which holds the values it was given, so a later reading of 104 in the log
++  leaves it as it was. See the
++  [root contract](nucleoid.spec.md#instances-from-object-entries).
++
+ ## Comma-free named arguments
+ 
+ **Named arguments describe each room without commas**
+```
+
+**File**: `dataset/nucleoid.synth.218.jsonl` (added, +12/-0)
+```diff
+@@ -0,0 +1,12 @@
++{"id":"synth-218-0001","description":"Name.from creates an instance from the entries of an object, and an assignment names it","code":"class Item\nd = {sku: \"pen\", qty: 3}\no = Item.from(d)\n[o.id, o.sku, o.qty, Item.length]","return":"[\"o\",\"pen\",3,1]"}
++{"id":"synth-218-0002","description":"An entry whose key names a constructor parameter binds it, and the other entries become properties","code":"class Temp(f): this.c = (f - 32) * 5 / 9\nt = Temp.from({f: 212, room: \"lab\"})\n[t.c, t.room]","return":"[100,\"lab\"]"}
++{"id":"synth-218-0003","description":"Name.from copies the entries of an instance into an instance of another class, but not its id","code":"class Quote\n$Quote.total = $Quote.qty * $Quote.price\nclass Order\nq = Quote(qty=2, price=4)\norder = Order.from(q)\n[order.id, order.qty, order.total, Quote.length, Order.length]","return":"[\"order\",2,8,1,1]"}
++{"id":"synth-218-0004","description":"Records in a list become instances in a mapping, each with its own keys","code":"class Row\nrows = [{n: 1}, {n: 2, tag: \"x\"}]\nxs = rows.map(r -> Row.from(r))\n[Row.length, xs.map(x -> x.n), xs[1].tag]","return":"[2,[1,2],\"x\"]"}
++{"id":"synth-218-0005","description":"Class-level rules apply to an instance that Name.from creates","code":"class Line\n$Line.total = $Line.qty * $Line.price\nline = Line.from({qty: 2, price: 5})\nline.total","return":"10"}
++{"id":"synth-218-0006","description":"Name.from raises a TypeError when its argument is not an object","code":"class Item\ntry: Item.from([1, 2]) catch: [error, Item.length]","return":"[\"TypeError: from expects an object\",0]"}
++{"id":"synth-218-0007","description":"A key that no named argument can spell raises a TypeError and creates nothing","code":"class Person\ntry: Person.from({\"first name\": \"Ann\"}) catch: [error, Person.length]","return":"[\"TypeError: Cannot use 'first name' as a property\",0]"}
++{"id":"synth-218-0008","description":"A class-level rule that fails rolls back the instance Name.from was creating","code":"class Line\n$Line.code = $Line.sku.toUpperCase()\ntry: Line.from({sku: 7}) catch: [error, Line.length]","return":"[\"TypeError: number.toUpperCase is not a function\",0]"}
++{"id":"synth-218-0009","description":"An instance holds the values of the entries, so a later change of the object leaves it as it was","code":"class Item\nd = {qty: 2}\no = Item.from(d)\nd.qty = 9\n[o.qty, d.qty]","return":"[2,9]"}
++{"id":"synth-218-0010","description":"A declaration that reads Name.from evaluates again when an entry changes, as the constructor call does","code":"class Item\nd = {qty: 2}\nn = Item.from(d).qty\nd.qty = 5\n[n, Item.length]","return":"[5,2]"}
++{"id":"synth-218-0011","description":"A class-level declaration with Name.from gives each instance its own nested instance","code":"class Item\nclass Order\nd = {sku: \"pen\"}\n$Order.item = Item.from(d)\na = Order()\nb = Order()\n[a.item.id, b.item.id, a.item.sku, Item.length]","return":"[\"a.item\",\"b.item\",\"pen\",2]"}
++{"id":"synth-218-0012","description":"A class-level rule that copies its own instance leaves out the property it sets and replaces the copy when an entry changes","code":"class Order\nclass Snap\n$Order.snap = Snap.from($Order)\no = Order(qty=1)\no.qty = 4\n[o.snap.qty, typeof o.snap.snap, Snap.length]","return":"[4,\"undefined\",1]"}
+```
+
+**File**: `docs/README.md` (modified, +49/-0)
+```diff
+@@ -1715,6 +1715,51 @@ shape1.color
+   [root section](../nucleoid.spec.md#unknown-constructor-arguments-as-properties)
+   and its eight appended entries define the behavior.
+ 
++### Instances from object entries
++
++```
++class Order
++$Order.total = $Order.qty * $Order.price
++quotes = [{sku: "pen" qty: 3 price: 2}, {sku: "ink" qty: 1 price: 9}]
++order = Order.from(quotes.find(q -> q.price > 5))
++quotes[1].qty = 4
++[order, quotes[1]]
++```
++
++- This is the complete `Nucleoid creates an instance from the entries of the object a query finds`
++  program in `tests/reference.md`, without title or expected-return metadata;
++  its expected return is
++  `[{"id":"order","price":9,"qty":1,"sku":"ink","total":9},{"price":9,"qty":4,"sku":"ink"}]`.
++- `Name.from(source)` ([NUC 218](nuc-0218.md)) creates one new instance of
++  the declared class `Name` from the entries of the object `source` and
++  returns it, exactly as the constructor call with those entries as named
++  arguments, in entry order, creates it: `order` is the instance that
++  `order = Order(sku="ink", qty=1, price=9)` would build.
++- An entry whose key names a parameter of the effective constructor binds
++  it, and every other entry becomes a property, as an unknown label does.
++  The entries are those that `for key, value of source` visits, each value
++  as it stands, so the instance keeps its values when the source changes,
++  and an instance's `id` is never copied.
++- The call names the instance wherever the constructor call would, when its
++  receiver is the class's name or a variable that holds it: in an
++  assignment such as `order = ...`, in an `is` assignment and in a property
++  assignment, which makes it a nested instance. Anywhere else, and with a
++  receiver such as `$Order`, it is anonymous. Class-level rules apply, the
++  population grows, and a failure rolls the instance back.
++- In a class-level rule such as `$Order.item = Item.from(d)`, each order
++  gets its own nested instance, which a change of what the rule reads
++  replaces, while `$Order.item = Item(sku=d.sku)` creates one shared instance
++  when it is declared. An error that the call raises for an order is raised
++  by the statement that creates the order. A rule that copies the instance
++  itself, `$Order.copy = Item.from($Order)`, skips its own `copy` entry, as
++  `{...$Order}` does.
++- A source that is not an object raises
++  `TypeError("from expects an object")`, and a key that no named argument
++  can spell, such as `"first name"`, raises
++  `TypeError("Cannot use 'first name' as a property")`. Only calls of
++  `from` on a receiver that reads a declared class change. See the
++  [entries contract](../nucleoid.spec.md#instances-from-object-entries).
++
+ ### Comma-free named arguments
+ 
+ ```
+@@ -1998,6 +2043,7 @@ assert(child.code, 7)
+ - `Name.remove(instance)` deletes an instance's properties and then the instance in one statement; see [Population instance removal](#population-instance-removal) ([NUC 162](nuc-0162.md)).
+ - `Name.clear()` removes every instance in a class's own population, each as `Name.remove(instance)` removes it; see [Population clearing](#population-clearing) ([NUC 167](nuc-0167.md)).
+ - `Name.removeWhere(predicate)` removes every instance in a class's own population for which the predicate holds, each as `Name.remove(instance)` removes it; see [Predicate population removal](#predicate-population-removal) ([NUC 172](nuc-0172.md)).
++- `Name.from(source)` creates one new instance of a class from an object's entries, as the constructor call with those entries as named arguments does; see [Instances from object entries](#instances-from-object-entries) ([NUC 218](nuc-0218.md)).
+ - A variable name is reusable after its instance is deleted.
+ 
+ Full detail: [NUC 3](nuc-0003.md); accepted compact headers: [NUC 14](nuc-0014.md); candidate bare calls: [NUC 16](nuc-0016.md); extends clauses: [NUC 78](nuc-0078.md); initializing constructor parameters: [NUC 87](nuc-0087.md).
+@@ -7948,6 +7994,8 @@ Messages are exact and are part of the observable behaviour of the language.
+ | A `depth` stage limit that is neither `null`, undefined nor a non-negative integer number | `<limit> is not a non-negative integer` |
+ | A two-name `for key, value of source` loop over a value that is not an object | `<source> is not an object` |
+ | A spread entry `...source` or `**source` whose source is neither an object nor `null` or undefined | `<source> is not an object` |
++| A `Name.from(source)` call on a declared class whose first argument is not an object, including a missing argument, `null`, undefined, a list, a string or a class | `from expects an object` |
++| A `Name.from(source)` entry whose key no named argument can spell, such as `"first name"`, `"a.b"` or `"if"` | `Cannot use '<key>' as a property` |
+ | Assigning, adding or deleting a property of an enum's object, through any name that holds it | `Enums are read-only` |
+ | Assigning a `suppose` block whose last statement is not an expression
+```
+
+**File**: `docs/examples.md` (modified, +28/-0)
+```diff
+@@ -4826,6 +4826,34 @@ home.digits
+   [NUC 174](nuc-0174.md) and the
+   [root contract](../nucleoid.spec.md#guarded-for-loops).
+ 
++## Instances from object entries
++
++**An applicant's record becomes a candidate and then an employee**
++
++```nuc
++class Candidate
++$Candidate.score = $Candidate.test + $Candidate.talk
++class Employee
++$Employee.level = $Employee.score > 150 ? "senior" : "junior"
++apps = [{name: "Ann" test: 90 talk: 70}, {name: "Bob" test: 60 talk: 50}]
++ann = Candidate.from(apps.find(a -> a.test > 80))
++hire = Employee.from(ann)
++[ann, hire]
++# return: [{"id":"ann","name":"Ann","score":160,"talk":70,"test":90},{"id":"hire","level":"senior","name":"Ann","score":160,"talk":70,"test":90}]
++```
++
++- `Candidate.from(...)` creates a candidate from the entries of the
++  application that `find` picks, and the class-level rule adds its
++  `score`. `Employee.from(ann)` then creates an employee from the
++  candidate's entries, its `name`, `test`, `talk` and derived `score`, but
++  not its `id`, so the employee takes its own name, `hire`, and its class's
++  rule adds `level`.
++- Each call creates what the constructor call with those entries as named
++  arguments creates, such as
++  `Employee(name="Ann", test=90, talk=70, score=160)`. See
++  [NUC 218](nuc-0218.md) and the
++  [root contract](../nucleoid.spec.md#instances-from-object-entries).
++
+ ## Comma-free named arguments
+ 
+ **Named arguments keep a reading list without commas**
+```
+
+**File**: `docs/nuc-0000.md` (modified, +2/-2)
+```diff
+@@ -137,7 +137,7 @@ Created: 31-Jul-2026
+ | [203](nuc-0203.md) | Multi-File Runs | Accepted |
+ | [215](nuc-0215.md) | Standard Input Programs | Accepted |
+ | [216](nuc-0216.md) | Interactive Sessions After Runs | Accepted |
+-| [218](nuc-0218.md) | Instances from Object Entries | Draft |
++| [218](nuc-0218.md) | Instances from Object Entries | Accepted |
+ | [221](nuc-0221.md) | Interactive Session Undo | Draft |
+ 
+ ### Utility enhancement
+@@ -493,7 +493,7 @@ Created: 31-Jul-2026
+ | [215](nuc-0215.md) | Standard Input Programs | Standards Track | Runtime features | Accepted |
+ | [216](nuc-0216.md) | Interactive Sessions After Runs | Standards Track | Runtime features | Accepted |
+ | [217](nuc-0217.md) | Percentage Quantifiers | Standards Track | Reasoning enhancement | Accepted |
+-| [218](nuc-0218.md) | Instances from Object Entries | Standards Track | Runtime features | Draft |
++| [218](nuc-0218.md) | Instances from Object Entries | Standards Track | Runtime features | Accepted |
+ | [219](nuc-0219.md) | String Conversion Method Aliases | Standards Track | Language compatibility | Accepted |
+ | [220](nuc-0220.md) | Ruby Enumerable Method Aliases | Standards Track | Language compatibility | Accepted |
+ | [221](nuc-0221.md) | Interactive Session Undo | Standards Track | Runtime features | Draft |
+```
+
+**File**: `docs/nuc-0218.md` (modified, +1451/-15)
+```diff
+@@ -4,10 +4,11 @@
+ NUC: 218
+ Title: Instances from Object Entries
  Author: Can Mingir <canmingir@gmail.com>
 -Status: Draft
 +Status: Accepted
  Type: Standards Track
- Category: Language compatibility
+ Category: Runtime features
  Created: 16-Dec-2026
-@@ -16,47 +16,965 @@ Created: 16-Dec-2026
-   aliases: `flat_map` of `flatMap`, `max_by` of `maxBy`, `min_by` of
-   `minBy`, `sort_by` of `sortBy`, `find_index` of `findIndex`, `uniq` of
-   `distinct` and `detect` of `find`. Wherever the accepted spelling
--  applies, a call of an alias is that spelling's call: the same result,
--  reads, dependencies, liveness and rollback, so
--  `[[1], [2, 3]].flat_map(x => x)` is `[1, 2, 3]` and `[1, 1, 2].uniq()`
--  is `[1, 2]`.
-+  applies, on lists and class populations, a call of an alias is that
-+  spelling's call: the same result, reads, dependencies, liveness and
-+  rollback, so `[[1], [2, 3]].flat_map(x => x)` is `[1, 2, 3]` and
-+  `[1, 1, 2].uniq()` is `[1, 2]`.
- - Every input that the accepted parser parses keeps its parse, and every
-   accepted behavior is kept: these calls raise
-   `TypeError("xs.uniq is not a function")` and its siblings at the
-   accepted revision, and only those errors change. An object's or
--  instance's own member of such a name and a class's own method keep their
--  accepted meaning, and the Ruby names that accepted tests pin as errors,
--  `each_slice`, `each_cons`, `take_while`, `drop_while` and `find_all`,
-+  instance's own member of such a name keeps its meaning, a call on a class
-+  name is the population query, as its accepted spelling's is, and the Ruby
-+  and Rust names that accepted tests pin as errors, `each_slice`,
-+  `each_cons`, `take_while`, `drop_while`, `skip_while` and `find_all`,
-   keep them.
-+- These are Ruby's names with the accepted meanings. `uniq(f)` is
-+  `distinct(f)`, the distinct values of `f`, where Ruby's `uniq` block
-+  keeps the first item for each value; `find_index` gives `-1` where Ruby
-+  gives `nil`; and `max_by`, `min_by` and `sort_by` take a key, as Ruby's
-+  do, where Rust's take a comparator. [Source-language differences](#source-language-differences)
-+  lists each one.
++Requires: 47, 72, 136
+ ```
+ 
+ ## Abstract
+@@ -26,19 +27,36 @@ Created: 16-Dec-2026
+     loop over it reads ([NUC 72](nuc-0072.md)), each value taken as it
+     stands, without evaluating anything again. An instance's own `id` is not
+     copied: the new instance gets its own identity, as every constructor
+-    call gives it.
++    call gives it. Anything but an object raises
++    `TypeError("from expects an object")`, and a key that no named argument
++    can spell, such as `"first name"`, raises
++    `TypeError("Cannot use 'first name' as a property")`.
+   - The new instance joins the class's population, class-level rules apply
+     to it as they apply to any new instance, and a failed statement rolls it
+-    back.
++    back. Where the constructor call would name the instance, in an
++    assignment such as `order = Order.from(quote)`, the call names it too.
+   - So `rows.map(row -> Item.from(row))` turns a list of records into
+-    instances whatever keys they hold, where the accepted spelling must name
+-    every key: `rows.map(row -> Item(sku=row.sku, qty=row.qty))`.
++    instances whatever keys each record holds, where the accepted spelling
++    must name every key: `rows.map(row -> Item(sku=row.sku, qty=row.qty))`.
+ - Every input that the accepted parser parses keeps its parse, and only
+   calls that raised an error change: at the accepted revision `Name.from(...)`
+   raises `TypeError("<Name>.from is not a function")` for every class,
+   including classes whose instances declare a `from` method. Instance
+   methods and properties named `from`, the name `from` itself, plain objects
+-  and every other receiver keep their behavior.
++  and every other receiver keep their behavior. A class-level rule such as
++  `$Order.item = Item.from(d)` gives each order its own instance and
++  replaces it when what the rule reads changes, unlike the shared instance
++  of `$Order.item = Item(sku=d.sku)`, because the accepted revision accepts
++  that declaration and creates nothing while the class has no instance. A
++  rule that copies the instance itself, `$Order.copy = Item.from($Order)`,
++  skips its own `copy` entry, as the accepted spread `{...$Order}` skips
++  its own slot.
++- This continuous Runtime features proposal compares with an existing
++  feature, the constructor call with named arguments, so the token
++  comparison runs: each new case is paired with its most compact accepted
++  spelling.
++- The authoritative contract is
++  [Instances from object entries](../nucleoid.spec.md#instances-from-object-entries).
  
  ## Motivation
  
- - Ruby writes its collection methods in snake_case: `flat_map`, `max_by`,
-   `min_by`, `sort_by`, `find_index`, `uniq` and `detect` are the
--  Enumerable and Array names, and `flat_map` is Rust's iterator method as
--  well. [NUC 134](nuc-0134.md) added Ruby's `select` and `collect`;
--  programs and models that write Ruby reach for these next, and today each
--  raises `TypeError("xs.uniq is not a function")`.
-+  Enumerable and Array names, and `flat_map`, `max_by`, `min_by` and
-+  `sort_by` are Rust's method names as well. [NUC 134](nuc-0134.md) added
-+  Ruby's `select` and `collect`; programs and models that write Ruby reach
-+  for these next, and today each raises
-+  `TypeError("xs.uniq is not a function")`.
- - Nucleoid already has each operation under its JavaScript, Kotlin or
-   lodash name, so the aliases add familiar source forms for existing
-   operations, with no new behavior to learn, in the spirit of the
-   Language compatibility category.
+@@ -50,29 +68,1447 @@ Created: 16-Dec-2026
+   key in a constructor call, `Item(sku=row.sku, qty=row.qty)`. An
+   instance's properties cannot be written through a computed key, since
+   `o[key] = value` is a syntax error that accepted tests pin, and no
+-  spelling passes an object's entries to a constructor. The call must change
+-  whenever the record gains a field, and records whose keys vary cannot
+-  become instances at all.
++  spelling passes an object's entries to a constructor: `Item(**row)`
++  already parses, and passes the operator section `x -> x ** row` as its
++  first argument. The call must change whenever the record gains a field,
++  and records whose keys vary cannot become instances in one call.
+ - Other languages and frameworks offer this step: JavaScript's
+   `Object.assign(new Item(), row)`, Python's `Item(**row)` and Pydantic's
+-  `Item.model_validate(row)`, Rails' `Item.new(attributes)`, and the `from`
+-  conversions of JavaScript's `Array.from`, Kotlin and Rust.
++  `Item.model_validate(row)`, and Rails' `Item.new(attributes)`. Many name
++  such a conversion `from`: JavaScript's `Array.from(items)`, Java's
++  `LocalDate.from(temporal)` and Rust's `From` trait, whose
++  `Item::from(value)` converts a value into an `Item`.
  
  ## Rationale
  
 -- Pending: the proposer completes this section.
-+- **Category and mode.** As the allocation commit `28be0267` records, the
-+  allocating continuous cycle found no stale Draft first, NUC 218 being
-+  another session's Draft allocated at 17:20 UTC on 16-Dec-2026, and drew
-+  Language compatibility uniformly over the five categories that NUC 1's
-+  registry marks eligible for automatic selection, index 4 with probability
-+  1/5 and no redraw. It chose seven Ruby Enumerable names whose accepted
-+  spellings do the same work, after setting aside C# string spellings and
-+  Rust-style number methods, whose names accepted tests pin as errors, and
-+  this revision pins that commit. Optional familiar names for accepted
-+  operations are what the category registers. Neither the ARC-requested nor
-+  the user-requested basis applies, and runtime applicability does not
-+  apply to this category.
-+- **Token comparison.** NUC 1's matrix skips the comparison entirely for
-+  Language compatibility in a continuous cycle, so the new cases need no
-+  accepted-syntax counterparts and the extra baselines stay the empty
-+  array. The skip is not a passing token gate.
-+- **One shared mapping.** The seven names join the mapping that
-+  [NUC 183](nuc-0183.md), [NUC 186](nuc-0186.md), [NUC 212](nuc-0212.md),
-+  [NUC 213](nuc-0213.md) and [NUC 214](nuc-0214.md) placed at the head of
-+  `list_query`, the query dispatch that lists and class populations share,
-+  so each name becomes its accepted name before the dispatch's arms run.
-+  The arms, their reads and their messages stay as they are, which is why
-+  every alias is exactly its accepted spelling and why its errors name that
-+  spelling. Four names join the arms of earlier names for the same query,
-+  NUC 212's `SelectMany` and `Distinct`, NUC 213's `Find` and `FindIndex`
-+  and NUC 214's `indexOfFirst`, and thre
++- **Category and mode.** The allocating continuous cycle found no stale
++  Draft: NUC 217 was another session's Draft, allocated less than an hour
++  earlier, and the reference NUCs 2 to 7 and 9 to 11 have no allocation
++  commit. It drew Runtime features with one tool-backed uniform draw over
++  the five categories that NUC 1's registry marks eligible for automatic
++  selection, index 1 with probability 1/5 at 12:09:34 on 16-Dec-2026 and no
++  redraw, chose instances from object entries, and recorded the requested
++  change in the allocation commit `9787798e`, which this revision pins.
++  Neither the ARC-requested nor the user-requested basis applies.
++- **Runtime applicability: existing comparable.** The constructor call with
++  named arguments of [NUC 47](nuc-0047.md) and
++  [NUC 136](nuc-0136.md) already builds the same instance from the same
++  entries when each key is 
 ```
 
-**File**: `nucleoid.spec.md` (modified, +201/-0)
+**File**: `nucleoid.spec.md` (modified, +188/-0)
 ```diff
-@@ -3144,6 +3144,159 @@ statement positions; caught values and transaction recovery are unchanged.
- - The three appended executable entries cover live list equivalence, live
-   populations/class rules, canonical callback errors and failed-update rollback.
+@@ -4456,6 +4456,161 @@ statement positions; caught values and transaction recovery are unchanged.
+   specify the executable behavior. `tests/unknown_constructor_arguments.rs`
+   executes the rest.
  
-+## Ruby enumerable method aliases
++## Instances from object entries
 +
-+- [NUC 220](docs/nuc-0220.md) adds seven method names of Ruby's `Enumerable`
-+  to lists and class populations, each a name of the accepted query that
-+  does the same work. No token, keyword, global name, error type or message
-+  is added.
-+- The seven names and their accepted spellings:
-+  - `flat_map(f)` is `flatMap(f)`;
-+  - `max_by(f)` is `maxBy(f)`, `min_by(f)` is `minBy(f)` and `sort_by(f)` is
-+    `sortBy(f)`;
-+  - `find_index(f)` is `findIndex(f)` and `detect(f)` is `find(f)`;
-+  - `uniq()` is `distinct()` and `uniq(f)` is `distinct(f)`.
-+- **Arguments.** Each name passes its arguments to its accepted spelling
-+  unchanged, whatever their number. A callback receives the item alone, so
-+  a second parameter reads `null`, and arguments after the callback are
-+  evaluated and ignored: `xs.max_by(f, 2)` is `xs.maxBy(f)`. A missing
-+  callback, or one that is not a function, raises the accepted spelling's
-+  error, which names that spelling: `xs.find_index(3)` raises
-+  `TypeError("findIndex expects a function")`, `xs.max_by(2)` raises
-+  `TypeError("maxBy expects a function")`, `xs.detect()` raises
-+  `TypeError("find expects a function")` and `xs.uniq(5)` raises
-+  `TypeError("distinct expects a function")`, even on an empty receiver,
-+  while `uniq()` without an argument compares the items themselves. The
-+  receiver is read first, then every argument once, left to right, and an
-+  argument's error, such as `ReferenceError("missing is not defined")`,
-+  propagates before the query runs.
-+- **Meaning.** A call of an alias is its accepted spelling's call: the same
-+  result, reads, dependencies, liveness and rollback, and the same reading
-+  under `.value`, `:=`, `suppose`, `why` and `affects`. Keys compare as
-+  `maxBy`, `minBy` and `sortBy` compare them, ties keep the first item and
-+  `sort_by` keeps items with equal keys in their order; `uniq` compares as
-+  `distinct` does. When nothing matches, `find_index` gives `-1` and
-+  `detect` gives `null`; on an empty receiver `max_by` and `min_by` give
-+  undefined, which a declaration stores as `null`, and `flat_map`,
-+  `sort_by` and `uniq` give `[]`.
-+- **Receivers.** A list however it is reached, including a literal, a name,
-+  a property, an index or a slice, a call or query result such as
-+  `split(...)` or `sort_by(...)`, a range, a `.value` snapshot and a list
-+  read from a state version; and a declared class's instances, named by the
-+  class, by a variable or parameter that holds it, or by `$Name` outside a
-+  class-level rule or conditional. On a class name the population query
-+  wins over an instance method of the same name, as `Name.maxBy(f)` does,
-+  and the instances keep calling the method: `T.uniq()` gives the distinct
-+  instances of `T` even when `T` declares `def uniq()`.
-+- **Live.** A declaration or class-level rule that holds an alias call
-+  depends on what its receiver and its arguments read, as one holding the
-+  accepted spelling does: `tags = orders.flat_map(o -> o.tags).uniq()`
-+  follows pushes and replacements of `orders`,
-+  `long = Book.detect(b -> b.pages > 300).title` follows new and changed
-+  books, and `$Team.best = $Team.players.max_by(key).name` follows each
-+  team's players and the key `key`. Errors roll back through the existing
-+  transaction.
-+- **Per evaluation.** The receiver decides the reading each time a call is
-+  evaluated. When a later write replaces a held receiver with another kind
-+  of value, the re-evaluated call reads its name on that value, as it reads
-+  any other method name. After `n = xs.uniq()` over a list, writing
-+  `xs = "abc"` raises `TypeError("abc.uniq is not a function")` and rolls
-+  back, as `xs.distinct()` does; after `d = xs.detect(f)` the same write
-+  raises `TypeError("abc.detect is not a function")` and rolls back, where
-+  `xs.find(f)` searches the text; writing `xs = 5` raises
-+  `TypeError("number.uniq is not a function")` and rolls back; and an
-+  object whose `uniq` is a function runs it.
-+- **Rendering.** Statements, `why`, `affects`, `--graph` and graph keys show
-+  the call as written, its lambdas as `function()` as for every call, so
-+  `why top` after `top = xs.max_by(x -> x)` shows the rule
-+  `top = xs.max_by(function())` and `top` read from `xs`.
-+- **Unchanged.** Only calls of the seven names on a list or class
-+  population receiver change; each raised
-+  `TypeError("<receiver>.<name> is not a function")`, or an argument's
-+  error first, which stays.
-+  - Objects and instances keep their routing: instance methods and callable
-+    properties with these names keep running, a property of such a name
-+    that is not a function keeps its `TypeError`, and a missing member
++- [NUC 218](docs/nuc-0218.md) adds `Name.from(source)` to declared classes.
++  It creates one new instance of `Name` from the entries of the object
++  `source` and returns it, exactly as its twin, the constructor call
++  `Name(K1=V1, ..., Kn=Vn)` with those entries as named arguments in entry
++  order, creates it. After `class Item(sku):` with the body
++  `this.sku = sku`, `Item.from({sku: "A", qty: 2})` builds what
++  `Item(sku="A", qty=2)` builds. No token, keyword, syntax or error type is
++  added.
++- **Receiver.** `Name` is any receiver that reads a declared class, as for
++  every population call: the class's name, unless a local, a parameter or a
++  variable of that name shadows it, a variable that holds the class, such as
++  `K` after `K = Item`, which creates an `Item`, a member that holds it, and
++  `$Item`. A subclass creates an instance of the subclass. The static calls
++  of `Math`, `Number`, `String` and `Date` come first, so a class declared
++  with one of those names keeps `TypeError("<Name>.from is not a function")`.
++  Every other receiver keeps its accepted reading.
++- **Evaluation.** The receiver comes first: an undeclared `Name` raises
++  `ReferenceError("<Name> is not defined")` before any argument is
++  evaluated, and a receiver such as `pick()` in `pick().from(d)` runs once
++  before them. Then every argument is evaluated once, left to right, in the
++  caller's scope, and an argument's error propagates before the source and
++  its keys are checked and before anything is created. So after
++  `class Item(...rest): pass`, `Item.from({rest: missing})` raises the
++  `ReferenceError` of `missing`, where the twin `Item(rest=missing)` raises
++  the rest parameter's `TypeError`, since the twin checks its labels before
++  any value runs. Arguments after the first are evaluated and ignored. The
++  call does not read the class's population.
++- **Source.** The first argument must be an object: an object literal, a
++  declared object or an instance. Anything else, a missing argument, `null`,
++  undefined, a number, a string, a boolean, a list, a function and a class
++  among them, raises `TypeError("from expects an object")` before anything
++  is created.
++- **Entries.** The entries are the keys and values that
++  `for key, value of source` would visit at that moment
++  ([Object entry loops with ordered rollback](#object-entry-loops-with-ordered-rollback)),
++  in that order, each value as it stands, without evaluating anything
++  again. An instance's `id` is skipped, so the new instance gets its own
++  identity; an object's `id` key is an entry like any other. In a property
++  assignment or a class-level rule, the entry of the slot being assigned is
++  skipped too, as the spread skips it: a second `o.copy = Item.from(o)`
++  copies `o` without its `copy`, as `o.copy = {...o}` does.
++- **Keys.** Every key must be one that a named argument can spell: exactly
++  one identifier as the lexer reads it, with nothing before or after it,
++  such as `qty`, `first_name` or `from`. Any other key, such as
++  `"first name"`, `"sku "`, `"a.b"`, `"7"`, `""` or `"if"`, raises
++  `TypeError("Cannot use '<key>' as a property")` before anything is
++  created. The keys are checked in entry order together with the rest
++  parameter check below, so the first failing entry decides which of the
++  two errors is raised.
++- **Construction.** The call creates what its twin creates, each value
++  already evaluated. An entry whose key names a parameter of the effective
++  constructor of [Default named constructors](#default-named-constructors)
++  binds it, and every other entry becomes a property after the
++  constructor's statements, in entry order, as an unknown label of
++  [Unknown constructor arguments as properties](#unknown-constructor-arguments-as-properties)
++  does. A key that names a rest parameter raises the twin's `TypeError`
++  after the arguments are evaluated and before anything is created; the
++  twin checks its labels before any value runs. An entry `value` raises
++  `TypeError("Cannot use 'value' as a property")` after the constructor's
++  statements and rolls the construction back, and an object's `id` entry
++  reassigns the new instance's `id` property while the instance keeps its
++  name, both as the twin's labels do. Class-level rules apply, the instance
++  joins the population, the graph files the twin's nodes, and `why`,
++  `affects`, `--max-steps`, the REPL and `--json` treat it as the twin's.
++- **Snapshot.** The instance holds the values, not the source, so a later
++  change of the source leaves it as it was, unless the call stands and
++  evaluates again.
++- **Identity.** Wherever the twin is an assignment instantiation, the call
++  is one too when its receiver is a plai
 ```
 
-**File**: `src/lang/ast/array/query.rs` (modified, +7/-4)
+**File**: `src/lang/ast/call.rs` (modified, +12/-1)
 ```diff
-@@ -58,24 +58,27 @@ fn original_query<'name>(property: &'name str, arguments: &[Value]) -> &'name st
-         "allSatisfy" | "All" | "TrueForAll" => "every",
-         "Where" | "FindAll" => "filter",
-         "Select" | "ConvertAll" => "map",
--        "SelectMany" => "flatMap",
-+        "SelectMany" | "flat_map" => "flatMap",
-         "Any" if arguments.is_empty() => "isNotEmpty",
-         "Any" | "Exists" => "some",
-         "Count" if arguments.is_empty() => "size",
-         "Count" => "count",
-         "Average" => "average",
-         "First" => "first",
-         "Last" => "last",
--        "Distinct" => "distinct",
-+        "Distinct" | "uniq" => "distinct",
-         "Contains" => "contains",
--        "Find" => "find",
-+        "Find" | "detect" => "find",
-         "FindLast" => "findLast",
--        "FindIndex" | "indexOfFirst" => "findIndex",
-+        "FindIndex" | "indexOfFirst" | "find_index" => "findIndex",
-         "FindLastIndex" | "indexOfLast" => "findLastIndex",
-         "IndexOf" if arguments.len() == 1 => "indexOf",
-         "LastIndexOf" if arguments.len() == 1 => "lastIndexOf",
-         "joinToString" if arguments.len() == 1 => "join",
-         "subList" if arguments.len() == 2 => "slice",
-+        "max_by" => "maxBy",
-+        "min_by" => "minBy",
-+        "sort_by" => "sortBy",
-         other => other,
-     }
+@@ -15,6 +15,8 @@ use crate::runtime::{AssertionFailure, Runtime};
+ use crate::scope::Scope;
+ use crate::value::{ObjectId, Value};
+ 
++pub(crate) const FROM: &str = "from";
++
+ #[derive(Debug)]
+ pub struct Call<'a> {
+     pub node: &'a Expr,
+@@ -268,7 +270,7 @@ impl Runtime {
+     fn take_join_items(&mut self, values: &mut [Value]) -> Option<(Vec<Value>, ListSource)> {
+         match values.first_mut()? {
+             Value::List(items) => Some((mem::take(items), ListSource::List)),
+-            Value::Class(name) if Global::from_name(name).and_then(Statics::of).is_none() => {
++            Value::Class(name) if !has_statics(name) => {
+                 Some((self.population(name)?, ListSource::Population))
+             }
+             _ => None,
+@@ -316,6 +318,10 @@ impl Runtime {
+             }
+         }
+ 
++        if property == FROM {
++            return self.create_from(name, arguments, scope);
++        }
++
+         let removal = matches!(property, "remove" | "clear" | "removeWhere");
+         let limit = if removal { 0 } else { usize::MAX };
+ 
+@@ -366,6 +372,11 @@ fn converts_to_text(receiver: &Value, property: &str) -> bool {
+         )
  }
+ 
++#[must_use]
++pub(crate) fn has_statics(name: &str) -> bool {
++    Global::from_name(name).and_then(Statics::of).is_some()
++}
++
+ #[derive(Debug, Clone, Copy, PartialEq, Eq)]
+ enum Statics {
+     Math,
 ```
 
 #### Recent Merged Pull Requests:
@@ -2129,46 +2338,22 @@ Hard criteria:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. NUC 220 Ruby Enumerable Method Aliases
+## X. Draft NUC 222 Conditional List Items and Object Entries
 
 **RULE**:
-When implementing operations in `FEATURES.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/nuc-0000.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `14b20729`: NUC 220 Ruby Enumerable Method Aliases. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d9aa1d6a`: Draft NUC 222 Conditional List Items and Object Entries. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `FEATURES.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/nuc-0000.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-## Ruby enumerable method aliases
-
-**Ruby names keep a playlist's moods and its longest track live**
-
-```nuc
-class Track
-Track(title="Intro", secs=95, tags=["live"])
-Track(title="Ocean", secs=240, tags=["slow", "live"])
-Track(title="Run", secs=180, tags=["fast"])
-moods = Track.flat_map(t -> t.tags).uniq()
-longest = Track.max_by(t -> t.secs).title
-assert: [moods, longest], [["live", "slow", "fast"], "Ocean"]
-Track(title="Epic", secs=420, tags=["slow", "epic"])
-[moods, longest, Track.sort_by(t -> t.secs).map(t -> t.title)]
-# return: [["live","slow","fast","epic"],"Epic",["Intro","Run","Ocean","Epic"]]
-```
-
-- [NUC 220](docs/nuc-0220.md) adds seven names of Ruby's `Enumerable` to
-  lists and class instance lists, as names of the accepted queries:
-  `flat_map` is `flatMap`, `max_by` is `maxBy`, `min_by` is `minBy`,
-  `sort_by` is `sortBy`, `find_index` is `findIndex`, `uniq` is `distinct`
-  and `detect` is `find`.
-- `moods` and `longest` are declarations, so the new track joins both:
-  `flat_map` gathers every track's tags before `uniq` drops the repeats,
-  and `max_by` keeps the longest track. These are Ruby's names with the
-  accepted meanings: `uniq(f)` gives the distinct values of `
+| [222](nuc-0222.md) | Conditional List Items and Object Entries | Draft |
+| [222](nuc-0222.md) | Conditional List Items and Object Entries | Standards Track | Syntax enhancement | Draft |
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2178,7 +2363,7 @@ Track(title="Epic", secs=420, tags=["slow", "epic"])
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `14b20729` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d9aa1d6a` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

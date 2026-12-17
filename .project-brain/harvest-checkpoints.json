@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-17T02:05:00.843Z",
+  "last_updated": "2026-12-17T02:18:45.421Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3486,14 +3486,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nucleoidai-nucleoid",
-      "content_hash": "a679564ca1edcea5c1f7b2344451339d2ad91307a6be6d493efaaac1d88d80ce",
-      "verified_at": "2026-12-17T01:22:32.232Z",
+      "content_hash": "713e1759c99c1865ef26fadfd54ad7af353c4a41a17cf6ebd76397f97ef6eebd",
+      "verified_at": "2026-12-17T02:18:45.420Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T01:22:32.232Z"
+      "last_updated": "2026-12-17T02:18:45.420Z"
     },
     "tusen-ai/naive-ui": {
       "repository": "tusen-ai/naive-ui",
@@ -6141,14 +6141,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-krakend-krakend-ce",
-      "content_hash": "3002fdb1d4115d12644c3e701f77c184c56ae5d6bdbc07f6ccec2aec30f1b33b",
-      "verified_at": "2026-12-14T21:08:33.341Z",
+      "content_hash": "fa4c47ff17c7031cb90f03502260987786676672ed557c0d4d7d96066d0e03ad",
+      "verified_at": "2026-12-17T02:18:37.484Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-14T21:08:33.341Z"
+      "last_updated": "2026-12-17T02:18:37.484Z"
     },
     "trailbaseio/trailbase": {
       "repository": "trailbaseio/trailbase",
@@ -11076,14 +11076,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-langchain4j-langchain4j",
-      "content_hash": "e0c4b8ae55037bd7eda2601317fd17513d75d973b857e94f9e72962bd929e074",
-      "verified_at": "2026-12-15T21:09:17.638Z",
+      "content_hash": "6572937d037bd3629ac843b18cc5704ce34bce8e1b693aa552e95f7af1069487",
+      "verified_at": "2026-12-17T02:18:42.151Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-15T21:09:17.638Z"
+      "last_updated": "2026-12-17T02:18:42.151Z"
     },
     "railwayapp/nixpacks": {
       "repository": "railwayapp/nixpacks",
@@ -19851,14 +19851,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-prunaai-p-h3-image",
-      "content_hash": "98559652157297e08998c520511bb5dc823644cee03237ef8ec4738aebc2a1d3",
-      "verified_at": "2026-12-08T22:22:04.356Z",
+      "content_hash": "e010e11d8eccc9c820aa7f5bc5643f657270d4504ac751d8876511da70713025",
+      "verified_at": "2026-12-17T02:18:27.285Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T22:22:04.356Z"
+      "last_updated": "2026-12-17T02:18:27.285Z"
     },
     "apache/maka": {
       "repository": "apache/maka",

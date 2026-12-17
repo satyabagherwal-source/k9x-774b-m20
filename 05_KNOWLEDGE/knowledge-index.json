@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-17T02:05:08.366Z",
+  "last_updated": "2026-12-17T02:18:56.724Z",
   "total_verified_learnings": 9337,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 36999,
+  "total_items": 37003,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -218282,8 +218282,8 @@
       "slug": "langchain4j-langchain4j",
       "platform": "github",
       "source_url": "https://github.com/langchain4j/langchain4j",
-      "source_version": "f73fb3d6",
-      "content_hash": "e0c4b8ae55037bd7eda2601317fd17513d75d973b857e94f9e72962bd929e074",
+      "source_version": "8cbf8545",
+      "content_hash": "6572937d037bd3629ac843b18cc5704ce34bce8e1b693aa552e95f7af1069487",
       "dossier_path": "07_PROJECT_LEARNING/langchain4j-langchain4j-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/langchain4j-langchain4j-learnings.md",
       "promoted_rules": [
@@ -218401,6 +218401,11 @@
           "number": 14229,
           "title": "Record tool executions of parallel mapper copies in AgentMonitor",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14517,
+          "title": "Build(deps): Bump semver from 6.3.1 to 6.3.2 in /docs",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -218408,7 +218413,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-15T21:09:17.170Z",
+      "verified_at": "2026-12-17T02:18:41.683Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -218450,10 +218455,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-langchain4j-langchain4j-technical-construction-intelligence-langchain4j-langchai.md",
       "title": "Technical Construction Intelligence: langchain4j/langchain4j Core Invariants",
       "repository": "langchain4j/langchain4j",
-      "source_version": "f73fb3d6",
-      "content_hash": "e536afa2706b3f433934626bc7c0a4a977bc1f867cb64bf51b4db96171b5c843",
+      "source_version": "8cbf8545",
+      "content_hash": "1e02a494fada92928d191403c3d79b8e3db7140421fd2c57322769e3751010d0",
       "domain_letter": "H",
-      "persisted_at": "2026-12-15T21:09:18.513Z"
+      "persisted_at": "2026-12-17T02:18:43.018Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-langchain4j-langchain4j": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-langchain4j-langchain4j",
@@ -218462,10 +218467,10 @@
       "relative_path": "08_VERIFICATION/langchain4j-langchain4j-verification-protocol-empirical-defect-shield-for-langch.md",
       "title": "Verification Protocol: Empirical Defect Shield for langchain4j/langchain4j",
       "repository": "langchain4j/langchain4j",
-      "source_version": "f73fb3d6",
-      "content_hash": "0aa179c9f9f33138372ede9825af8f2ba8672ddb0aa08c5e10d4acc31f05cf0c",
+      "source_version": "8cbf8545",
+      "content_hash": "f75fcd084ba285d08863a1a32b5478d644beb849a7e0bc9b6ce16388f9dcd990",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T21:09:18.972Z"
+      "persisted_at": "2026-12-17T02:18:43.492Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-google-electra-base-discriminator-learnings-c": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-google-electra-base-discriminator-learnings-c",
@@ -237327,8 +237332,8 @@
       "slug": "nucleoidai-nucleoid",
       "platform": "github",
       "source_url": "https://github.com/NucleoidAI/Nucleoid",
-      "source_version": "14b20729",
-      "content_hash": "a679564ca1edcea5c1f7b2344451339d2ad91307a6be6d493efaaac1d88d80ce",
+      "source_version": "d9aa1d6a",
+      "content_hash": "713e1759c99c1865ef26fadfd54ad7af353c4a41a17cf6ebd76397f97ef6eebd",
       "dossier_path": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "promoted_rules": [
@@ -237951,6 +237956,11 @@
           "number": 14490,
           "title": "Draft NUC 220 Ruby Enumerable Method Aliases",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14518,
+          "title": "Draft NUC 222 Conditional List Items and Object Entries",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -237958,7 +237968,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-17T01:22:31.805Z",
+      "verified_at": "2026-12-17T02:18:44.949Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -238012,10 +238022,10 @@
       "relative_path": "08_VERIFICATION/nucleoidai-nucleoid-verification-protocol-empirical-defect-shield-for-nucleoidai.md",
       "title": "Verification Protocol: Empirical Defect Shield for NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "14b20729",
-      "content_hash": "740a8c74442ec68cd410994f11e1f334ebd5a1800c05206fbee2962dd648704e",
+      "source_version": "d9aa1d6a",
+      "content_hash": "ad4396a911c25f528cc1613e2b873b5b4100f7d8a9d6a05d7ca2ce5fccece1c8",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T01:22:33.358Z"
+      "persisted_at": "2026-12-17T02:18:46.789Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -240101,10 +240111,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "28be0267",
-      "content_hash": "23bd3d651a946aed75fc43e9398cdc292fbd7f12921e343777f7248853756f5d",
+      "source_version": "d9aa1d6a",
+      "content_hash": "e76d4636f17873f5dd62c3f57290171688d6332bfce879e4f9e9c7b0fc80c92c",
       "domain_letter": "H",
-      "persisted_at": "2026-12-16T22:41:03.052Z"
+      "persisted_at": "2026-12-17T02:18:46.314Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian",
@@ -282301,7 +282311,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/PrunaAI/P-H3-Image",
       "source_version": "hf-prunaai-p-h3-image",
-      "content_hash": "98559652157297e08998c520511bb5dc823644cee03237ef8ec4738aebc2a1d3",
+      "content_hash": "e010e11d8eccc9c820aa7f5bc5643f657270d4504ac751d8876511da70713025",
       "dossier_path": "07_PROJECT_LEARNING/hf-prunaai-p-h3-image-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-prunaai-p-h3-image-learnings.md",
       "promoted_rules": [],
@@ -282310,7 +282320,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-08T22:22:04.019Z",
+      "verified_at": "2026-12-17T02:18:26.808Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -282585,9 +282595,9 @@
       "title": "Research & Knowledge Intelligence: hf-prunaai-p-h3-image-learnings Core Invariants",
       "repository": "hf-prunaai-p-h3-image-learnings",
       "source_version": "HEAD",
-      "content_hash": "c50ab2061b1c900648b2d0369e07ad4b023d34a2a2157e0611bf56561bf0f85c",
+      "content_hash": "46ffa8183e4012f4c00201b1fcf5d4905c307da09941fd712e819f5cca8b2981",
       "domain_letter": "D",
-      "persisted_at": "2026-12-08T22:22:23.157Z"
+      "persisted_at": "2026-12-17T02:18:50.512Z"
     },
     "candidate_directive-ci-persist-ui-and-console-image-caches-across-runners": {
       "item_id": "candidate_directive-ci-persist-ui-and-console-image-caches-across-runners",
@@ -287049,8 +287059,8 @@
       "slug": "krakend-krakend-ce",
       "platform": "github",
       "source_url": "https://github.com/krakend/krakend-ce",
-      "source_version": "d03eb880",
-      "content_hash": "3002fdb1d4115d12644c3e701f77c184c56ae5d6bdbc07f6ccec2aec30f1b33b",
+      "source_version": "f6a2e260",
+      "content_hash": "fa4c47ff17c7031cb90f03502260987786676672ed557c0d4d7d96066d0e03ad",
       "dossier_path": "07_PROJECT_LEARNING/krakend-krakend-ce-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/krakend-krakend-ce-learnings.md",
       "promoted_rules": [
@@ -287075,7 +287085,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-14T21:08:32.876Z",
+      "verified_at": "2026-12-17T02:18:36.877Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -287117,10 +287127,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-krakend-krakend-ce-architecture-intelligence-krakend-krakend-ce-core-invariants.md",
       "title": "Architecture Intelligence: krakend/krakend-ce Core Invariants",
       "repository": "krakend/krakend-ce",
-      "source_version": "d03eb880",
-      "content_hash": "ae08ce037bca0a679befb6bd6dd6ea903eb70e141602caac77099093c85ab893",
+      "source_version": "f6a2e260",
+      "content_hash": "2b6e6881b26f3f1e00b215f594a5b48b477680dfc57efb4d47bbe5542e1ef516",
       "domain_letter": "G",
-      "persisted_at": "2026-12-14T21:08:34.236Z"
+      "persisted_at": "2026-12-17T02:18:38.414Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-krakend-krakend-ce": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-krakend-krakend-ce",
@@ -287129,10 +287139,10 @@
       "relative_path": "08_VERIFICATION/krakend-krakend-ce-verification-protocol-empirical-defect-shield-for-krakend-kra.md",
       "title": "Verification Protocol: Empirical Defect Shield for krakend/krakend-ce",
       "repository": "krakend/krakend-ce",
-      "source_version": "d03eb880",
-      "content_hash": "71a317602a257ec48d4f8e36f9280776caa4d18d706836222ff0842a85b5ea95",
+      "source_version": "f6a2e260",
+      "content_hash": "8b30ef80c1e172295dd233d37a0d07387eb3e2c3c37182bcebe451bd830c03d6",
       "domain_letter": "K",
-      "persisted_at": "2026-12-14T21:08:34.614Z"
+      "persisted_at": "2026-12-17T02:18:38.845Z"
     },
     "rule-8880": {
       "learning_id": "rule-8880",
@@ -287192,9 +287202,9 @@
       "title": "Architecture Intelligence: krakend-krakend-ce-learnings Core Invariants",
       "repository": "krakend-krakend-ce-learnings",
       "source_version": "HEAD",
-      "content_hash": "b55894e5f4c3767198070e94389586b0d9c8d2e7d0928bb61b16f0a4b55063d0",
+      "content_hash": "e5d3cd937e1fa1fd62ccf887717a32d26f47c7a6ff3679e24af9afe80ec10d67",
       "domain_letter": "G",
-      "persisted_at": "2026-12-14T21:08:46.764Z"
+      "persisted_at": "2026-12-17T02:18:51.966Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-krakend-krakend-ce-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-krakend-krakend-ce-learnings",
@@ -287204,9 +287214,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for krakend-krakend-ce-learnings",
       "repository": "krakend-krakend-ce-learnings",
       "source_version": "HEAD",
-      "content_hash": "03e6b272007fe633ad5bbc2cadbc235c7fd09c3c1e765a6225e58e6cc8d68b22",
+      "content_hash": "7ad6fd0cee0b8ed201d81700ed307d364b96a0806a7785937ad29d5c75169987",
       "domain_letter": "K",
-      "persisted_at": "2026-12-14T21:08:47.120Z"
+      "persisted_at": "2026-12-17T02:18:52.399Z"
     },
     "learn-github-makecindy-cindy": {
       "learning_id": "learn-github-makecindy-cindy",
@@ -298870,9 +298880,9 @@
       "title": "Technical Construction Intelligence: langchain4j-langchain4j-learnings Core Invariants",
       "repository": "langchain4j-langchain4j-learnings",
       "source_version": "HEAD",
-      "content_hash": "afad38ebe9232976a10221f087558b7174030114fd64377c3a6d32d5214fd748",
+      "content_hash": "d3e71aec76227e00640077677665f67b43bc1f528f4f7e996fd5501f4421c096",
       "domain_letter": "H",
-      "persisted_at": "2026-12-12T17:48:02.126Z"
+      "persisted_at": "2026-12-17T02:18:56.350Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-langchain4j-langchain4j-learni": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-langchain4j-langchain4j-learni",
@@ -298882,9 +298892,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for langchain4j-langchain4j-learnings",
       "repository": "langchain4j-langchain4j-learnings",
       "source_version": "HEAD",
-      "content_hash": "dd905bad25528b0b98deac326fe224bffdd99e062763eb3da96188c2b1ad69d5",
+      "content_hash": "048b96c1638e183d583ddcf6cd04035ec0037bb2119fd10322194b2fcb20248e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-14T15:24:05.628Z"
+      "persisted_at": "2026-12-17T02:18:56.724Z"
     },
     "learn-huggingface-fastvideo-fasth3-omni-comfy": {
       "learning_id": "learn-huggingface-fastvideo-fasth3-omni-comfy",
@@ -340340,9 +340350,9 @@
       "title": "Research & Knowledge Intelligence: PrunaAI/P-Image-OSS Core Invariants",
       "repository": "PrunaAI/P-Image-OSS",
       "source_version": "hf-prunaai-p-h3-image",
-      "content_hash": "e0ce12095a24d1668a5b83e63b5ee22b5496d59f3121e7fd1ab95db4dd2802b2",
+      "content_hash": "c9c6c4b89bf96d173d4b208e417259e01b569113b06c9aa18179a5992f6328aa",
       "domain_letter": "D",
-      "persisted_at": "2026-12-08T22:22:04.647Z"
+      "persisted_at": "2026-12-17T02:18:27.800Z"
     },
     "rule-9895": {
       "learning_id": "rule-9895",
@@ -484841,13 +484851,13 @@
       "item_id": "candidate_directive-empirical-invariant-guard-in-security-md",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-JA10-empirical-invariant-guard-in-security-md.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-KI0E-empirical-invariant-guard-in-security-md.md",
       "title": "Empirical Invariant Guard in SECURITY.md",
-      "repository": "rook-rook-learnings",
+      "repository": "krakend-krakend-ce-learnings",
       "source_version": "HEAD",
-      "content_hash": "f41381d1218c8af3bb8c8c1dd9e615f658de75e66f65505ebcc8b7bd9b840e06",
+      "content_hash": "57ae1e94f80f35cd3b9384a68cbc3d5aabdf92c7c75cb2d7853c80381144a47c",
       "domain_letter": "D",
-      "persisted_at": "2026-12-12T07:31:29.036Z"
+      "persisted_at": "2026-12-17T02:18:51.567Z"
     },
     "learn-github-kuratlielia-uiarc": {
       "learning_id": "learn-github-kuratlielia-uiarc",
@@ -518306,6 +518316,58 @@
       "content_hash": "51932b7b32276d040d5a40afa8a4bac905a3e1655b984135fa09d066532b8bc9",
       "domain_letter": "H",
       "persisted_at": "2026-12-17T02:05:07.753Z"
+    },
+    "rule-14517": {
+      "learning_id": "rule-14517",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14517,
+      "title": "Build(deps): Bump semver from 6.3.1 to 6.3.2 in /docs",
+      "source_url": "https://github.com/langchain4j/langchain4j",
+      "source_version": "8cbf8545",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-17T02:18:41.683Z"
+    },
+    "candidate_directive-build-deps-bump-semver-from-6-3-1-to-6-3-2-in-docs": {
+      "item_id": "candidate_directive-build-deps-bump-semver-from-6-3-1-to-6-3-2-in-docs",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-KLEC-build-deps-bump-semver-from-6-3-1-to-6-3-2-in-docs.md",
+      "title": "Build(deps): Bump semver from 6.3.1 to 6.3.2 in /docs",
+      "repository": "langchain4j-langchain4j-learnings",
+      "source_version": "HEAD",
+      "content_hash": "e396889952aa50c2416e73a1ede29d28eaceed9f1c495d13fda1a7f3f1993a8f",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-17T02:18:55.957Z"
+    },
+    "rule-14518": {
+      "learning_id": "rule-14518",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14518,
+      "title": "Draft NUC 222 Conditional List Items and Object Entries",
+      "source_url": "https://github.com/NucleoidAI/Nucleoid",
+      "source_version": "d9aa1d6a",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-17T02:18:44.949Z"
+    },
+    "candidate_directive-draft-nuc-222-conditional-list-items-and-object-entries": {
+      "item_id": "candidate_directive-draft-nuc-222-conditional-list-items-and-object-entries",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-KDNB-draft-nuc-222-conditional-list-items-and-object-entries.md",
+      "title": "Draft NUC 222 Conditional List Items and Object Entries",
+      "repository": "NucleoidAI/Nucleoid",
+      "source_version": "d9aa1d6a",
+      "content_hash": "d1e092e2626357b5253036d57434bfee058c99d28e7a5cf5eded6db360c0e1b1",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-17T02:18:45.913Z"
     }
   },
   "ai-builder-brain": {

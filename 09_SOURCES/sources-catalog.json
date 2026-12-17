@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "14b20729",
+    "sourceVersion": "d9aa1d6a",
     "license": "Apache-2.0",
-    "contentHash": "a679564ca1edcea5c1f7b2344451339d2ad91307a6be6d493efaaac1d88d80ce",
-    "lastHarvestedAt": "2026-12-17T01:22:32.137Z",
+    "contentHash": "713e1759c99c1865ef26fadfd54ad7af353c4a41a17cf6ebd76397f97ef6eebd",
+    "lastHarvestedAt": "2026-12-17T02:18:45.409Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -4013,10 +4013,10 @@
     "repository": "krakend/krakend-ce",
     "platform": "github",
     "sourceUrl": "https://github.com/krakend/krakend-ce",
-    "sourceVersion": "d03eb880",
+    "sourceVersion": "f6a2e260",
     "license": "Apache-2.0",
-    "contentHash": "3002fdb1d4115d12644c3e701f77c184c56ae5d6bdbc07f6ccec2aec30f1b33b",
-    "lastHarvestedAt": "2026-12-14T21:08:33.326Z",
+    "contentHash": "fa4c47ff17c7031cb90f03502260987786676672ed557c0d4d7d96066d0e03ad",
+    "lastHarvestedAt": "2026-12-17T02:18:37.356Z",
     "learningId": "learn-github-krakend-krakend-ce"
   },
   "trailbaseio-trailbase": {
@@ -7353,10 +7353,10 @@
     "repository": "langchain4j/langchain4j",
     "platform": "github",
     "sourceUrl": "https://github.com/langchain4j/langchain4j",
-    "sourceVersion": "f73fb3d6",
+    "sourceVersion": "8cbf8545",
     "license": "Apache-2.0",
-    "contentHash": "e0c4b8ae55037bd7eda2601317fd17513d75d973b857e94f9e72962bd929e074",
-    "lastHarvestedAt": "2026-12-15T21:09:17.626Z",
+    "contentHash": "6572937d037bd3629ac843b18cc5704ce34bce8e1b693aa552e95f7af1069487",
+    "lastHarvestedAt": "2026-12-17T02:18:42.138Z",
     "learningId": "learn-github-langchain4j-langchain4j"
   },
   "railwayapp-nixpacks": {
@@ -12125,8 +12125,8 @@
     "sourceUrl": "https://huggingface.co/PrunaAI/P-H3-Image",
     "sourceVersion": "hf-prunaai-p-h3-image",
     "license": "Open-Source",
-    "contentHash": "98559652157297e08998c520511bb5dc823644cee03237ef8ec4738aebc2a1d3",
-    "lastHarvestedAt": "2026-12-08T22:22:04.346Z",
+    "contentHash": "e010e11d8eccc9c820aa7f5bc5643f657270d4504ac751d8876511da70713025",
+    "lastHarvestedAt": "2026-12-17T02:18:27.264Z",
     "learningId": "learn-huggingface-prunaai-p-h3-image"
   },
   "hf-nousresearch-arete-27b": {

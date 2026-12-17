@@ -1,65 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261215-CTPP",
-    "timestamp": "2026-12-15T04:29:31.117Z",
-    "repository": "rqlite/rqlite",
-    "learningId": "learn-github-rqlite-rqlite",
-    "contentHash": "78694f082703e3fbad88531221f242d015afdf242727ca22a545e0f04b055ac2",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261215-SOT1",
-    "timestamp": "2026-12-15T04:41:51.253Z",
-    "repository": "prof18/feed-flow",
-    "learningId": "learn-github-prof18-feed-flow",
-    "contentHash": "df7fbd6340fcd0939d7e39e662ea6c84c952745d300179c0aad9ed727f01de90",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261215-SUQ9",
-    "timestamp": "2026-12-15T04:41:58.929Z",
-    "repository": "apple/foundationdb",
-    "learningId": "learn-github-apple-foundationdb",
-    "contentHash": "d287c24f1067eb6cc80082281e2aaf0b96081d14ae7d46c96ad2bb584f9fc55d",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261215-7U4O",
-    "timestamp": "2026-12-15T04:53:37.992Z",
-    "repository": "arangodb/arangodb",
-    "learningId": "learn-github-arangodb-arangodb",
-    "contentHash": "81492b5023d4fb0d39fbe90a081ce0ff356174c7bd86e35e85c18a9e66d9a672",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261215-SG6O",
     "timestamp": "2026-12-15T05:09:39.696Z",
     "repository": "argoproj/argo-workflows",
@@ -7490,6 +7430,66 @@
     "repository": "alibaba/zvec",
     "learningId": "learn-github-alibaba-zvec",
     "contentHash": "8a40ac189f272c8bf4539fc9f08497125c41ea18df434f2a4f4fb7c4cc98e6f1",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261217-JZ95",
+    "timestamp": "2026-12-17T02:18:27.257Z",
+    "repository": "PrunaAI/P-Image-OSS",
+    "learningId": "learn-huggingface-prunaai-p-h3-image",
+    "contentHash": "e010e11d8eccc9c820aa7f5bc5643f657270d4504ac751d8876511da70713025",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261217-K71I",
+    "timestamp": "2026-12-17T02:18:37.350Z",
+    "repository": "krakend/krakend-ce",
+    "learningId": "learn-github-krakend-krakend-ce",
+    "contentHash": "fa4c47ff17c7031cb90f03502260987786676672ed557c0d4d7d96066d0e03ad",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261217-KAQC",
+    "timestamp": "2026-12-17T02:18:42.132Z",
+    "repository": "langchain4j/langchain4j",
+    "learningId": "learn-github-langchain4j-langchain4j",
+    "contentHash": "6572937d037bd3629ac843b18cc5704ce34bce8e1b693aa552e95f7af1069487",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261217-KD97",
+    "timestamp": "2026-12-17T02:18:45.403Z",
+    "repository": "NucleoidAI/Nucleoid",
+    "learningId": "learn-github-nucleoidai-nucleoid",
+    "contentHash": "713e1759c99c1865ef26fadfd54ad7af353c4a41a17cf6ebd76397f97ef6eebd",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {
