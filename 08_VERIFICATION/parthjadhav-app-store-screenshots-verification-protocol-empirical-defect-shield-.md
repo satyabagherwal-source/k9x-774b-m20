@@ -4,22 +4,22 @@
 {
   "source_repository": "ParthJadhav/app-store-screenshots",
   "source_url": "https://github.com/ParthJadhav/app-store-screenshots",
-  "source_version": "3d80fb04",
+  "source_version": "70ead1e5",
   "license": "MIT",
-  "timestamp": "2026-12-14T15:34:19.415Z",
+  "timestamp": "2026-12-17T22:57:33.377Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-parthjadhav-app-store-screenshots",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [ParthJadhav/app-store-screenshots](https://github.com/ParthJadhav/app-store-screenshots) (Revision: `3d80fb04`).  
-> **License**: MIT | **Timestamp**: `2026-12-14T15:34:19.415Z`  
+> **Provenance**: Harvested from [ParthJadhav/app-store-screenshots](https://github.com/ParthJadhav/app-store-screenshots) (Revision: `70ead1e5`).  
+> **License**: MIT | **Timestamp**: `2026-12-17T22:57:33.377Z`  
 > **Learning ID**: `learn-github-parthjadhav-app-store-screenshots`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `ParthJadhav/app-store-screenshots` (Commit: `3d80fb04`)
+- **Target Repository**: `ParthJadhav/app-store-screenshots` (Commit: `70ead1e5`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/parthjadhav-app-store-screenshots-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/ParthJadhav/app-store-screenshots](https://github.com/ParthJadhav/app-store-screenshots))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-14T15:34:17.704Z  
+> **Harvest Timestamp**: 2026-12-17T22:57:31.306Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: end to end app store screenshot creation using AI
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 8274 stars
+- **Stars / Engagement**: 8318 stars
 
 ---
 
@@ -69,8 +69,8 @@ PROVENANCE_END -->
 // -------
 // 1. Embed only the images inside the captured slide. A connected deck renders
 //    every screen side by side; embedding all of them made each SVG N× larger.
-// 2. Render a baseline with every image blanked, so we know what each image's
-//    region looks like when the image is missing.
+// 2. Render a blank baseline, then settle any raster bezels in isolation.
+//    Keep their pixels in the baseline used to verify the screenshots.
 // 3. Draw the real SVG repeatedly until every visible image region differs from
 //    that baseline and two consecutive draws are identical. Only then export.
 //    If an image never shows up within the timeout, report it instead of
@@ -85,12 +85,11 @@ const BLANK_GIF = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAA
 const SVG_PREFIX = "data:image/svg+xml;charset=utf-8,";
 
 type Box = { x: number; y: number; w: number; h: number };
+type Sample = Box & { full?: Box; bezel: boolean; coversCrop: boolean };
 
 export type RenderedSlide = {
   /** Draw the settled slide at the given export size as opaque 24-bit PNG bytes. */
   toPng: (w: number, h: number) => Promise<Uint8Array>;
-  /** Visible images that never appeared in the render. 0 when all is well. */
-  missingImages: number;
 };
 
 const nextFrame = () => new Promise<void>((resolve) => requestAnimationFrame(() => resolve()));
@@ -121,12 +120,18 @@ function intersects(a: DOMRect, b: DOMRect) {
   return a.right > b.left && a.left < b.right && a.bottom > b.top && a.top < b.bottom;
 }
 
-// Same SVG with every <img> pointed at a transparent pixel: what each image
-// region looks like when that image failed to paint.
-function blankImages(svg: string) {
-  if (!svg.startsWith(SVG_PREFIX)) return null;
+// Keep the frame geometry and replace only the image content.
+function blankImages(svg: string, mode: "blank" | "probe" | "bezels" = "blank") {
+  if (!svg.startsWith(SVG_PREFIX)) throw new Error("Could not verify images in the rendered slide.");
   const markup = decodeURIComponent(svg.slice(SVG_PREFIX.length));
-  const blanked = markup.replace(/(<img\b[^>]*?\bsrc=")[^"]*(")/g, `$1${BLANK_GIF}$2`);
+  const blanked = markup.replace(/<img\b[^>]*>/g, (tag) => {
+    if (mode === "bezels" && tag.includes('data-export-check="full"')) return tag;
+    return tag.replace(/\ssrc="[^"]*"/, ` src="${BLANK_GIF}"`);
+  });
+  if (mode === "probe") {
+    const style = "<style>[data-export-frame]{background:linear-gradient(red,cyan)!important}</style>";
+    return SVG_PREFIX + encodeURIComponent(blanked.replace(/<\/svg>$/, style + "</svg>"));
+  }
   return SVG_PREFIX + encodeURIComponent(blanked);
 }
 
@@ -140,12 +145,15 @@ function createContext(width: number, height: number, readBack = false) {
 }
 
 // Downsampled pixels of each box: cheap to compare, sensitive to "is it there".
-function fingerprint(source: HTMLCanvasElement, boxes: Box[], scratch: CanvasRenderingContext2D) {
-  return boxes.map((b) => {
+function fingerprint(source: HTMLCanvasElement, boxes: Sample[], scratch: CanvasRenderingContext2D) {
+  const read = (b: Box) => {
     scratch.clearRect(0, 0, FINGERPRINT_SIZE, FINGERPRINT_SIZE);
     scratch.drawImage(source, b.x, b.y, b.w, b.h, 0, 0, FINGERPRINT_SIZE, FINGERPRINT_SIZE);
     return scratch.getImageData(0, 0, FINGERPRINT_SIZE, FINGERPRINT_SIZE).data.join(",");
-  });
+  };
+  // A dark screen may match the device background throughout its center.
+  // Include the edges, where its controls or status bar can still be visible.
+  return boxes.map((b) => b.full ? read(b) + "|" + read(b.full) : read(b));
 }
 
 // Does the image have visible pixels in its inner 60% ("opaque-center"), only
@@ -179,6 +187,7 @@ export async function renderSlide(
   width: number,
   height: number,
   backgroundColor = "#ffffff",
+  signal?: AbortSignal,
 ): Promise<RenderedSlide> {
   const root = el.getBoundingClientRect();
   const sx = width / (root.width || width);
@@ -190,6 +199,7 @@ export async function renderSlide(
   );
   await Promise.all(visible.map((image) => image.decode().catch(() => undefined)));
 
+  signal?.throwIfAborted();
   const { ctx: scratch } = createContext(FINGERPRINT_SIZE, FINGERPRINT_SIZE, true);
 
   // Inner 60% of each visible image, in canvas pixels. The inset keeps bezels,
@@ -199,24 +209,28 @@ export async function renderSlide(
   // so those are checked over their full box instead, as are frames marked
   // data-export-check="full" whose middle is covered by the screen layer.
   // Images with no visible pixels at all are skipped.
-  const boxes: Box[] = visible
-    .map((image) => {
+  const boxes = visible
+    .map((image): Sample | null => {
       const coverage = alphaCoverage(image, scratch);
       if (coverage === "empty") return null;
-      const inset = coverage === "opaque-center" && image.dataset.exportCheck !== "full" ? 0.2 : 0;
+      const bezel = image.dataset.exportCheck === "full";
+      const inset = coverage === "opaque-center" && !bezel ? 0.2 : 0;
       const r = image.getBoundingClientRect();
       const left = Math.max(r.left, root.left);
       const top = Math.max(r.top, root.top);
       const w = (Math.min(r.right, root.right) - left) * sx;
       const h = (Math.min(r.bottom, root.bottom) - top) * sy;
       return {
+        bezel,
+        coversCrop: bezel && r.left <= root.left && r.top <= root.top && r.right >= root.right && r.bottom >= root.bottom,
+        full: inset ? { x: (left - root.left) * sx, y: (top - root.top) * sy, w, h } : undefined,
         x: (left - root.left) * sx + w * inset,
         y: (top - root.top) * sy + h * inset,
         w: w * (1 - inset * 2),
         h: h * (1 - inset * 2),
       };
     })
-    .filter((b): b is Box => !!b && b.w >= 2 && b.h >= 2);
+    .filter((b): b is Sample => !!b && b.w >= 2 && b.h >= 2);
 
   const svg = await toSvg(el, {
     width,
@@ -226,56 +240,43 @@ export async function renderSlide(
     filter: (node) => !(node instanceof HTMLImageElement) || isVisible(node),
   });
 
+  signal?.throwIfAborted();
   const { canvas, ctx } = createContext(width, height);
   const draw = (image: HTMLImageElement) => {
+    signal?.throwIfAborted();
     ctx.fillStyle = backgroundColor;
     ctx.fillRect(0, 0, width, height);
     ctx.drawImage(image, 0, 0, width, height);
   };
 
-  let missingImages = 0;
-  const blankSvg = boxes.length > 0 ? blankImages(svg) : null;
-  if (blankSvg) {
-    draw(await loadImage(blankSvg));
-    const baseline = fingerprint(canvas, boxes, scratch);
-    const image = await loadImage(svg);
+  // The screenshot may be missing even when a rounded bezel paints over its
+  // corners. Verify the bezels first, then use that settled view as the
+  // screenshot baseline. Both passes share the same canvas and time budget.
+  const deadline = performance.now() + SETTLE_TIMEOUT_MS;
+  const settle = async (src: string, baseline: (string | undefined)[]) => {
+    const image = await loadImage(src);
     let prev: string[] | null = null;
-    let painted: boolean[] = boxes.map(() => false);
-    const deadline = performance.now() + SETTLE_TIMEOUT_MS;
     for (;;) {
       draw(image);
       const cur = fingerprint(canvas, boxes, scratch);
-      painted = cur.map((fp, i) => fp !== baseline[i]);
+      const missing = cur.filter((fp, i) => fp === baseline[i]).length;
       const stable = prev !== null && cur.every((fp, i) => fp === prev![i]);
-      if ((stable && painted.every(Boolean)) || performance.now() > deadline) break;
+      if (stable && missing === 0) return cur;
+      if (performance.now() >= deadline) {
+        throw new Error(missing
+          ? `${missing} image(s) did not finish rendering. Check the screenshots and retry.`
+          : "The slide did not finish rendering. Retry the export.");
+      }
       prev = cur;
       await nextFrame();
       await sleep(SETTLE_POLL_MS);
     }
-    missingImages = painted.filter((p) => !p).length;
-  } else {
-    draw(await loadImage(svg));
-  }
-
-  return {
-    missingImages,
-    toPng: (w, h) => {
-      if (w === width && h === height) return encodeCanvasPng(canvas);
-      const { canvas: out, ctx: octx } = createContext(w, h);
-      octx.imageSmoothingEnabled = true;
-      octx.imageSmoothingQuality = "high";
-      // Cover, not stretch: some slots differ from the canvas aspect by a few
-      // percent (Apple Watch 422×514 → 312×390), and stretching would squash
-      // the device frame. Cover trims the same few pixels off the edges instead.
-      const scale = Math.max(w / width, h / height);
-      const dw = width * scale;
-      const dh = height * scale;
-      octx.drawImage(canvas, (w - dw) / 2, (h - dh) / 2, dw, dh);
-      return encodeCanvasPng(out);
-    },
   };
-}
 
+  if (boxes.length > 0) {
+    draw(await loadImage(blankImages(svg)));
+    const baseline: (string | undefined)[] = fingerprint(canvas, boxes, scratch);
+    
 ```
 
 ### Core Architecture Module: `skills/app-store-screenshots/template/src/lib/png-worker.ts`
@@ -578,631 +579,859 @@ export async function GET() {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `81999cba` (2026-12-13)
-**Commit Message**: fix(template): shrink previews with CSS zoom to stop tilt flicker (#58)
+### Incident Patch 1: `70ead1e5` (2026-12-17)
+**Commit Message**: Block incomplete screenshot downloads and partial ZIP exports (#70)
 
-Under transform: scale() Chrome paints each 3D-tilted device at full
-canvas size. Thumbnails and Style Lab render dozens of them, which
-exceeds the GPU tile budget: layers drop out and flicker on hover and
-scroll. CSS zoom lays the previews out small, so the layers are small.
+* Block incomplete screenshot downloads and partial ZIP exports
 
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+* Check visible edge controls before rejecting dark device screenshots
 
-**File**: `skills/app-store-screenshots/template/src/components/editor/preview-stage.tsx` (modified, +3/-12)
+* Verify screenshots against settled device bezels before downloading
+
+* Use painted screenshots in successful export tests and assert complete encoder failures
+
+* Skip hidden bezels when an enlarged screen covers the export crop
+
+**File**: `skills/app-store-screenshots/SKILL.md` (modified, +2/-2)
 ```diff
-@@ -15,6 +15,7 @@ import type {
-   Theme,
- } from "@/lib/types";
- import { DeckCanvas, SlideCanvas } from "./slide-canvas";
-+import { Zoomed } from "./zoomed";
+@@ -677,10 +677,10 @@ Before export, zoom out to inspect the connected canvas as a strip, then inspect
  
- type Props = {
-   slides: Slide[];
-@@ -297,17 +298,7 @@ function PlacementPreviews({
-         return (
-           <figure key={crop.label} className="space-y-1">
-             <div className="relative overflow-hidden rounded-sm ring-1 ring-black/10" style={{ width, height: r.h * k }}>
--              <div
--                style={{
--                  position: "absolute",
--                  left: 0,
--                  top: 0,
--                  width: cW,
--                  height: cH,
--                  transform: `scale(${k}) translate(${-r.x}px, ${-r.y}px)`,
--                  transformOrigin: "top left",
--                }}
--              >
-+              <Zoomed zoom={k} style={{ left: -r.x, top: -r.y, width: cW, height: cH }}>
-                 <SlideCanvas
-                   slide={slide}
-                   device={device}
-@@ -322,7 +313,7 @@ function PlacementPreviews({
-                   stripCount={count}
-                   hideEmpty
-                 />
--              </div>
-+              </Zoomed>
-             </div>
-             <figcaption className="text-[10px] text-muted-foreground">{crop.label.replace(" crop", "")} (estimated crop)</figcaption>
-           </figure>
+ Project locales come from `app-store-screenshots.json` `locales` field — set during scaffolding (Step 4). Single-locale projects produce a flat per-size structure with just the one locale folder.
+ 
+-Each slide is rendered once per locale at canvas resolution and scaled to every export size. The exporter waits until every visible screenshot has actually painted before it saves a PNG (Safari/WebKit decodes images inside the render asynchronously, which used to produce blank device screens), and shows a warning toast naming the screen if one never appears.
++Each slide is rendered once per locale at canvas resolution and scaled to every export size. The exporter waits until every visible screenshot has actually painted before it saves a PNG (Safari/WebKit decodes images inside the render asynchronously, which used to produce blank device screens), and blocks the entire download if an image never appears or any PNG fails. Add missing captures before exporting.
+ 
+ If exports come out blank or with black screen rectangles:
+-- Read the export toast: a "screenshots may be missing" warning names the affected screens. Export again, and check the source image opens.
++- Read the export error for the affected screen and locale. Check that the source image opens, then retry the export.
+ - Verify source screenshots are RGB (not RGBA). The template flattens via `objectFit: cover`, but truly transparent sources can still produce black regions.
+ - Confirm the referenced screenshot paths exist under `public/`; export retries paths that were previously missing before it starts rendering.
+ 
 ```
 
-**File**: `skills/app-store-screenshots/template/src/components/editor/slide-thumb.tsx` (modified, +5/-12)
+**File**: `skills/app-store-screenshots/iphone-duo.md` (modified, +1/-2)
 ```diff
-@@ -10,6 +10,7 @@ import { pickText } from "@/lib/locale";
- import type { Device, Orientation, Scene, Slide, Theme } from "@/lib/types";
- import { cn } from "@/lib/utils";
- import { DeckCanvas, SlideCanvas } from "./slide-canvas";
-+import { Zoomed } from "./zoomed";
- 
- type Props = {
-   slide: Slide;
-@@ -99,17 +100,9 @@ export function SlideThumb({
-           className="relative shrink-0 overflow-hidden rounded border bg-muted"
-           style={{ width: THUMB_W, height: tileH }}
-         >
--          <div
--            style={{
--              width: cW * visibleSlides.length,
--              height: cH,
--              position: "absolute",
--              top: 0,
--              left: -localIndex * cW * scale,
--              transformOrigin: "top left",
--              transform: `scale(${scale})`,
--              pointerEvents: "none",
--            }}
-+          <Zoomed
-+            zoom={scale}
-+            style={{ width: cW * visibleSlides.length, height: cH, left: -localIndex * cW, pointerEvents: "none" }}
-           >
-             {connectedCanvas ? (
-               <DeckCanvas
-@@ -143,7 +136,7 @@ export function SlideThumb({
-                 stripCount={slides.length}
-               />
-             )}
--          </div>
-+          </Zoomed>
-         </div>
-         <div className="flex min-w-0 flex-1 flex-col">
-           <span className="truncate text-[10px] uppercase tracking-wide text-muted-foreground">
+@@ -203,8 +203,7 @@ ASO write-ups add a few more rules, unproven but consistent with this:
+     for today. Open it for the week."
+   - Its second capture must come from the other display (outer portrait for inner
+     landscape, inner portrait for outer landscape). The editor never reuses the
+-    front capture there. A missing capture exports as an empty device, and the
+-    export warns.
++    front capture there. A missing capture blocks export until both displays have a screenshot.
+ - **`split-landscape`** works on both landscape decks. Give it a short caption
+   column, not a full sentence.
+ - **`no-device`** works once per deck as a full-bleed brand moment.
 ```
 
-**File**: `skills/app-store-screenshots/template/src/components/editor/style-lab.tsx` (modified, +3/-2)
+**File**: `skills/app-store-screenshots/template/src/components/editor/device-frames.tsx` (modified, +2/-2)
 ```diff
-@@ -26,6 +26,7 @@ import {
- import { cn, downloadBlob, slugify } from "@/lib/utils";
- import type { Look, ProjectState } from "@/lib/types";
- import { DeckCanvas } from "./slide-canvas";
-+import { Zoomed } from "./zoomed";
- 
- type Slot = { direction: string; seed: number };
- 
-@@ -391,7 +392,7 @@ function DeckPreview({ project, height }: { project: ProjectState; height: numbe
-       style={{ width: slides.length * cW * scale, height }}
-       aria-hidden
+@@ -17,7 +17,7 @@ type FrameComponent = React.ComponentType<FrameProps>;
+ function Phone({ src, style, hideEmpty }: FrameProps) {
+   const resolved = img(src);
+   return (
+-    <div style={{ position: "relative", aspectRatio: FRAME_ASPECT.iphone, ...style }}>
++    <div data-export-frame="" style={{ position: "relative", aspectRatio: FRAME_ASPECT.iphone, ...style }}>
+       {/* The screen layer covers the bezel's centre, so the exporter checks the
+           whole mockup (its visible bezel) rather than its hidden middle. */}
+       <img
+@@ -384,7 +384,7 @@ function BezelFrame({ device, src, style, hideEmpty }: FrameProps & { device: De
+         justifyContent: "center",
+       }}
      >
--      <div style={{ position: "absolute", left: 0, top: 0, transformOrigin: "top left", transform: `scale(${scale})` }}>
-+      <Zoomed zoom={scale}>
-         <DeckCanvas
-           slides={slides}
-           device={project.device}
-@@ -405,7 +406,7 @@ function DeckPreview({ project, height }: { project: ProjectState; height: numbe
-           scene={project.scene}
-           hideEmpty
-         />
--      </div>
-+      </Zoomed>
-     </div>
-   );
- }
+-      <div style={{ position: "relative", width: `min(100cqw, calc(100cqh * ${g.aspect}))`, aspectRatio: `${g.aspect}` }}>
++      <div data-export-frame={g.image ? "" : undefined} style={{ position: "relative", width: `min(100cqw, calc(100cqh * ${g.aspect}))`, aspectRatio: `${g.aspect}` }}>
+         {!g.image && (
+           <div
+             style={{
 ```
 
-**File**: `skills/app-store-screenshots/template/src/components/editor/zoomed.tsx` (added, +15/-0)
+**File**: `skills/app-store-screenshots/template/src/components/editor/use-deck-export.tsx` (modified, +29/-41)
 ```diff
-@@ -0,0 +1,15 @@
-+import * as React from "react";
-+
-+/**
-+ * Shrinks a full-size canvas for a static preview (thumbnails, Style Lab, crops).
-+ *
-+ * Uses CSS `zoom`, not `transform: scale()`. Under `scale()` Chrome paints each
-+ * 3D-tilted device (Scene → Tilt) at full canvas size; a few dozen of those
-+ * exceed its GPU tile budget, and layers drop out and flicker on hover/scroll.
-+ * Under `zoom` layout runs at the small size, so the layers are painted small.
-+ *
-+ * Lengths in `style` (left, top, width, height) are full-size canvas px.
-+ */
-+export function Zoomed({ zoom, style, children }: { zoom: number; style?: React.CSSProperties; children: React.ReactNode }) {
-+  return <div style={{ position: "absolute", left: 0, top: 0, ...style, zoom }}>{children}</div>;
-+}
+@@ -172,7 +172,7 @@ async function bundle(
+   }
+   await wait(waitForPaint());
+ 
+-  warnAboutScreenshots(plan);
++  checkScreenshots(plan);
+   await wait(fontsReady(state));
+ 
+   const zip = new JSZip();
+@@ -183,7 +183,6 @@ async function bundle(
+   let okCount = 0;
+   let failed = 0;
+   const errors: string[] = [];
+-  const incomplete: string[] = [];
+ 
+   // Render each slide once per locale at canvas resolution, then scale that
+   // one render to every export size. The sizes are all scalings of the same
+@@ -229,7 +228,6 @@ async function bundle(
+         let pngs: Promise<Uint8Array[]>;
+         try {
+           const rendered = await wait(capture(el, () => renderSlide(el, cW, cH, undefined, signal)));
+-          if (rendered.missingImages > 0) incomplete.push(label);
+           pngs = Promise.all(sizes.map((size) => rendered.toPng(size.w, size.h)));
+         } catch (e) {
+           signal.throwIfAborted();
+@@ -262,52 +260,42 @@ async function bundle(
+   }
+   await wait(encoding);
+ 
+-  if (okCount > 0) {
+-    const name = bundleName(state, scope, plan, stamp());
+-    try {
+-      // One screen at one size in one language is a picture, not a bundle.
+-      if (scope.kind === "screen" && written.length === 1) {
+-        downloadBlob(new Blob([written[0].data as BlobPart], { type: "image/png" }), `${name}.png`);
+-      } else {
+-        ui.setProgress({ label: "Bundling PNGs…" });
+-        // Stop reading further chunks if cancelled, even if the stream
+-        // only starts after the user has already returned to the editor.
+-        const stream = zip.generateInternalStream({ type: "blob" });
+-        const blob = await wait(stream.accumulate(() => {
+-          if (signal.aborted) stream.pause();
+-        }));
+-        downloadBlob(blob, `${name}.zip`);
+-      }
+-    } catch (e) {
+-      signal.throwIfAborted();
+-      toast.error("Couldn't bundle export");
+-      console.error(e);
+-      return;
+-    }
++  signal.throwIfAborted();
++  if (failed || !okCount || okCount !== totalUnits) {
++    throw new Error(`${totalUnits - okCount} of ${totalUnits} PNGs failed. Nothing downloaded. ${errors.slice(0, 3).join("\n")}`);
+   }
+ 
+-  if (incomplete.length > 0) {
+-    toast.warning("Some screenshots may be missing from the export", {
+-      description: `${incomplete.slice(0, 3).join(", ")}${incomplete.length > 3 ? "…" : ""}: a screenshot never finished rendering. Check those files, or export again.`,
+-      duration: 12000,
+-    });
++  const name = bundleName(state, scope, plan, stamp());
++  try {
++    // One screen at one size in one language is a picture, not a bundle.
++    if (scope.kind === "screen" && written.length === 1) {
++      downloadBlob(new Blob([written[0].data as BlobPart], { type: "image/png" }), `${name}.png`);
++    } else {
++      ui.setProgress({ label: "Bundling PNGs…" });
++      // Stop reading further chunks if cancelled, even if the stream
++      // only starts after the user has already returned to the editor.
++      const stream = zip.generateInternalStream({ type: "blob" });
++      const blob = await wait(stream.accumulate(() => {
++        if (signal.aborted) stream.pause();
++      }));
++      downloadBlob(blob, `${name}.zip`);
++    }
++  } catch (e) {
++    signal.throwIfAborted();
++    toast.error("Couldn't bundle export");
++    console.error(e);
++    return;
+   }
+ 
+   const what = scope.kind === "screen" ? ` of screen ${plan[0].indexes[0] + 1}` : "";
+   const summary =
+     plan.length > 1
+       ? `${plural(plan.length, "device")} × ${plural(locales.length, "locale")}`
+       : `${plural(locales.length, "locale")} × ${plural(plan[0].sizes.length, "size")}`;
+-  if (failed === 0) {
+-    toast.success(`Exported ${plural(okCount, "PNG")}${what} (${summary})`);
+-  } else if (okCount === 0) {
+-    toast.error(`All ${failed} renders failed`, { description: errors.slice(0, 3).join("\n") });
+-  } else {
+-    toast.error(`${failed} of ${totalUnits} renders failed`, { description: errors.slice(0, 3).join("\n") });
+-  }
++  toast.success(`Exported ${plural(okCount, "PNG")}${what} (${summary})`);
+ }
+ 
+-function warnAboutScreenshots(plan: DeckExport[]) {
++function checkScreenshots(plan: DeckExport[]) {
+   let missing = 0;
+   let reusedBack = 0;
+   let mismatched = 0;
+@@ -317,15 +305,15 @@ function warnAboutScreenshots(plan: DeckExport[]) {
+     reusedBack += issues.reusedBack;
+     mismatched += issues.mismatched;
+   }
+-  if (missing === 0 && reusedBack === 0 && mismatched === 0) return;
++  if (missing) throw new Error(`Add missing screenshots to ${plural(missing, "screen")} before exporting.`);
++  if (reusedBack === 0 && mismatched === 0) return;
+   const details = [
+-    missing ? `${plural(missing, "screen")} will export with an empty device.` : null,
+     reusedBack ? `${plural(reusedBack, "two-device screen")} will reuse the primary screenshot in back.` : null,
+     mismatched
+       ? `${plural(mismatched, "screen")} use${mismatched === 1 ? "s" : ""} a capture that doesn't match its iPhone Duo di
+```
+
+**File**: `skills/app-store-screenshots/template/src/lib/export-render.ts` (modified, +65/-28)
+```diff
+@@ -17,8 +17,8 @@
+ // -------
+ // 1. Embed only the images inside the captured slide. A connected deck renders
+ //    every screen side by side; embedding all of them made each SVG N× larger.
+-// 2. Render a baseline with every image blanked, so we know what each image's
+-//    region looks like when the image is missing.
++// 2. Render a blank baseline, then settle any raster bezels in isolation.
++//    Keep their pixels in the baseline used to verify the screenshots.
+ // 3. Draw the real SVG repeatedly until every visible image region differs from
+ //    that baseline and two consecutive draws are identical. Only then export.
+ //    If an image never shows up within the timeout, report it instead of
+@@ -33,12 +33,11 @@ const BLANK_GIF = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAA
+ const SVG_PREFIX = "data:image/svg+xml;charset=utf-8,";
+ 
+ type Box = { x: number; y: number; w: number; h: number };
++type Sample = Box & { full?: Box; bezel: boolean; coversCrop: boolean };
+ 
+ export type RenderedSlide = {
+   /** Draw the settled slide at the given export size as opaque 24-bit PNG bytes. */
+   toPng: (w: number, h: number) => Promise<Uint8Array>;
+-  /** Visible images that never appeared in the render. 0 when all is well. */
+-  missingImages: number;
+ };
+ 
+ const nextFrame = () => new Promise<void>((resolve) => requestAnimationFrame(() => resolve()));
+@@ -69,12 +68,18 @@ function intersects(a: DOMRect, b: DOMRect) {
+   return a.right > b.left && a.left < b.right && a.bottom > b.top && a.top < b.bottom;
+ }
+ 
+-// Same SVG with every <img> pointed at a transparent pixel: what each image
+-// region looks like when that image failed to paint.
+-function blankImages(svg: string) {
+-  if (!svg.startsWith(SVG_PREFIX)) return null;
++// Keep the frame geometry and replace only the image content.
++function blankImages(svg: string, mode: "blank" | "probe" | "bezels" = "blank") {
++  if (!svg.startsWith(SVG_PREFIX)) throw new Error("Could not verify images in the rendered slide.");
+   const markup = decodeURIComponent(svg.slice(SVG_PREFIX.length));
+-  const blanked = markup.replace(/(<img\b[^>]*?\bsrc=")[^"]*(")/g, `$1${BLANK_GIF}$2`);
++  const blanked = markup.replace(/<img\b[^>]*>/g, (tag) => {
++    if (mode === "bezels" && tag.includes('data-export-check="full"')) return tag;
++    return tag.replace(/\ssrc="[^"]*"/, ` src="${BLANK_GIF}"`);
++  });
++  if (mode === "probe") {
++    const style = "<style>[data-export-frame]{background:linear-gradient(red,cyan)!important}</style>";
++    return SVG_PREFIX + encodeURIComponent(blanked.replace(/<\/svg>$/, style + "</svg>"));
++  }
+   return SVG_PREFIX + encodeURIComponent(blanked);
+ }
+ 
+@@ -88,12 +93,15 @@ function createContext(width: number, height: number, readBack = false) {
+ }
+ 
+ // Downsampled pixels of each box: cheap to compare, sensitive to "is it there".
+-function fingerprint(source: HTMLCanvasElement, boxes: Box[], scratch: CanvasRenderingContext2D) {
+-  return boxes.map((b) => {
++function fingerprint(source: HTMLCanvasElement, boxes: Sample[], scratch: CanvasRenderingContext2D) {
++  const read = (b: Box) => {
+     scratch.clearRect(0, 0, FINGERPRINT_SIZE, FINGERPRINT_SIZE);
+     scratch.drawImage(source, b.x, b.y, b.w, b.h, 0, 0, FINGERPRINT_SIZE, FINGERPRINT_SIZE);
+     return scratch.getImageData(0, 0, FINGERPRINT_SIZE, FINGERPRINT_SIZE).data.join(",");
+-  });
++  };
++  // A dark screen may match the device background throughout its center.
++  // Include the edges, where its controls or status bar can still be visible.
++  return boxes.map((b) => b.full ? read(b) + "|" + read(b.full) : read(b));
+ }
+ 
+ // Does the image have visible pixels in its inner 60% ("opaque-center"), only
+@@ -149,24 +157,28 @@ export async function renderSlide(
+   // so those are checked over their full box instead, as are frames marked
+   // data-export-check="full" whose middle is covered by the screen layer.
+   // Images with no visible pixels at all are skipped.
+-  const boxes: Box[] = visible
+-    .map((image) => {
++  const boxes = visible
++    .map((image): Sample | null => {
+       const coverage = alphaCoverage(image, scratch);
+       if (coverage === "empty") return null;
+-      const inset = coverage === "opaque-center" && image.dataset.exportCheck !== "full" ? 0.2 : 0;
++      const bezel = image.dataset.exportCheck === "full";
++      const inset = coverage === "opaque-center" && !bezel ? 0.2 : 0;
+       const r = image.getBoundingClientRect();
+       const left = Math.max(r.left, root.left);
+       const top = Math.max(r.top, root.top);
+       const w = (Math.min(r.right, root.right) - left) * sx;
+       const h = (Math.min(r.bottom, root.bottom) - top) * sy;
+       return {
++        bezel,
++        coversCrop: bezel && r.left <= root.left && r.top <= root.top && r.right >= root.right && r.bottom >= root.bottom,
++        full: inset ? { x: (left - root.left) * sx, y: (top - root.top) * sy, w, h } : undefined,
+         x: (left - root.left) * sx + w * inset,
+         y
+```
+
+**File**: `skills/app-store-screenshots/template/tests/harness/bug-bash.cjs` (modified, +168/-1)
+```diff
+@@ -201,6 +201,171 @@ const fixture = (extra = {}) => ({
+       assert.equal(await page.locator('[inert]').count(), 0);
+       await page.close();
+     });
++    await check('incomplete export blocks an empty device before rendering', async () => {
++      const { page } = await open(fixture({
++        slidesByDevice: { watchos: [slide('missing', { layout: 'hero' })] },
++      }));
++      let downloads = 0;
++      page.on('download', () => downloads++);
++      await page.getByRole('button', { name: 'Export bundle', exact: true }).click();
++      await page.getByText('Export failed', { exact: true }).waitFor();
++      assert.match(await page.locator('body').innerText(), /Add missing screenshots to 1 screen/);
++      assert.equal(downloads, 0);
++      assert.equal(await page.locator('[inert]').count(), 0);
++      await page.close();
++    });
++    await check('incomplete export guard allows a black Android screen with visible edge controls', async () => {
++      const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="2400"><rect width="1080" height="2400" fill="black"/><rect y="120" width="1080" height="240" fill="lime"/></svg>';
++      const screenshot = 'data:image/svg+xml;base64,' + Buffer.from(svg).toString('base64');
++      const { page } = await open(fixture({
++        device: 'android',
++        connectedCanvas: false,
++        slidesByDevice: { android: [slide('dark', { layout: 'hero', screenshot })] },
++      }));
++      const complete = page.waitForEvent('download');
++      await page.getByRole('button', { name: 'Export bundle', exact: true }).click();
++      const zip = await require('jszip').loadAsync(await fs.readFile(await (await complete).path()));
++      const file = Object.keys(zip.files).find((path) => path.endsWith('01-hero.png'));
++      const pixels = await require('sharp')(await zip.file(file).async('nodebuffer')).removeAlpha().raw().toBuffer();
++      let green = 0;
++      for (let i = 0; i < pixels.length; i += 3) {
++        if (pixels[i] < 10 && pixels[i + 1] > 245 && pixels[i + 2] < 10) green++;
++      }
++      assert.ok(green > 100, 'edge controls are visible in the exported PNG');
++      await page.close();
++    });
++    await check('incomplete export guard allows an iPhone screen filling the entire crop', async () => {
++      const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="2868"><rect width="100%" height="100%" fill="lime"/></svg>';
++      const screenshot = 'data:image/svg+xml;base64,' + Buffer.from(svg).toString('base64');
++      const { page } = await open(fixture({
++        device: 'iphone',
++        connectedCanvas: false,
++        slidesByDevice: { iphone: [slide('closeup', {
++          layout: 'hero', screenshot, label: { en: '' }, headline: { en: '' },
++          transforms: { device: { x: -362, y: -648, width: 2044, height: 4164 } },
++        })] },
++      }));
++      const outcome = Promise.race([
++        page.waitForEvent('download'),
++        page.getByText('Export failed', { exact: true }).waitFor().then(() => null),
++      ]);
++      await page.getByRole('button', { name: 'Export bundle', exact: true }).click();
++      const download = await outcome;
++      assert.ok(download, 'an entirely cropped-out bezel must not block the visible screen');
++      const zip = await require('jszip').loadAsync(await fs.readFile(await download.path()));
++      const png = await zip.file('ios/iphone/1320x2868/en/01-hero.png').async('nodebuffer');
++      const pixels = await require('sharp')(png).resize(8, 8).removeAlpha().raw().toBuffer();
++      for (let i = 0; i < pixels.length; i += 3) {
++        assert.ok(pixels[i] < 10 && pixels[i + 1] > 245 && pixels[i + 2] < 10, 'the screen covers the crop');
++      }
++      await page.close();
++    });
++    const checkPaintedBezel = async (enlarged) => {
++      const sharp = require('sharp');
++      const png = async (svg) => 'data:image/png;base64,' + (await sharp(Buffer.from(svg)).png().toBuffer()).toString('base64');
++      const bezel = await png('<svg xmlns="http://www.w3.org/2000/svg" width="240" height="280"><mask id="cut"><rect width="240" height="280" fill="white"/><rect x="20" y="20" width="200" height="240" rx="60" fill="black"/></mask><rect width="240" height="280" fill="red" mask="url(#cut)"/></svg>');
++      const screenshot = await png('<svg xmlns="http://www.w3.org/2000/svg" width="200" height="240"><rect width="200" height="240" fill="lime"/></svg>');
++      const { page } = await open(fixture({
++        connectedCanvas: false,
++        slidesByDevice: { watchos: [slide('watch', {
++          layout: 'device-bottom', screenshot,
++          // The device covers the slide, but the left bezel is still in view.
++          transforms: enlarged ? { device: { x: -4, y: -93, width: 600, height: 700 } } : undefined,
++        })] },
++      }));
++      const watch = { src: bezel, width: 240, height: 280, screen: { x: 20, y: 20, w: 200, h: 240 }, radius: 60 };
++      await page.route('**/api/frames
+```
+
+**File**: `skills/app-store-screenshots/template/tests/scene-style-lab.e2e.ts` (modified, +6/-1)
+```diff
+@@ -176,7 +176,12 @@ test('magnifier can be added, aimed, zoomed and removed', async ({ app, browser,
+ 
+ test('scene and magnifier export into the ZIP at exact sizes', async ({ app, browser, screen: ui }) => {
+   const scene = { backdrop: 'spotlight', span: true, decoration: 'sparkles', shadow: 70, glow: 60, tilt: -16, headlineWeight: 800, headlineCase: 'upper', captionAlign: 'left' };
+-  const slides = [{ ...screen('One', 'hero'), callout: { focusX: 0.5, focusY: 0.3, zoom: 2, shape: 'circle' } }, screen('Two')];
++  const capture = '<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="2868"><rect width="100%" height="100%" fill="#ff00ff"/><circle cx="660" cy="860" r="160" fill="#00ff00"/></svg>';
++  const screenshot = `data:image/svg+xml;base64,${Buffer.from(capture).toString('base64')}`;
++  const slides = [
++    { ...screen('One', 'hero'), screenshot, callout: { focusX: 0.5, focusY: 0.3, zoom: 2, shape: 'circle' } },
++    { ...screen('Two'), screenshot },
++  ];
+   await mock(browser, deck({ scene, slidesByDevice: { iphone: slides } })); await app.open('/');
+   const download = await browser.waitForDownload(() => ui.getByRole('button', 'Export bundle', { exact: true }).tap(), { timeout: 120_000 });
+   const zip = await JSZip.loadAsync(await zipFrom(download));
+```
+
+**File**: `skills/app-store-screenshots/template/tests/targets.e2e.ts` (modified, +12/-3)
+```diff
+@@ -51,7 +51,10 @@ const EXACT: Record<string, [number, number][]> = {
+ 
+ for (const [device, sizes] of Object.entries(EXACT)) {
+   test(`${device} exports exact opaque RGB PNGs`, { timeout: 240_000 }, async ({ app, browser, screen }) => {
+-    await mock(browser, project(device, { [device]: [slide('One', 'hero'), slide('Two')] }));
++    const [width, height] = sizes[0];
++    const capture = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}"><rect width="100%" height="100%" fill="#ff00ff"/></svg>`;
++    const screenshot = `data:image/svg+xml;base64,${Buffer.from(capture).toString('base64')}`;
++    await mock(browser, project(device, { [device]: [slide('One', 'hero', { screenshot }), slide('Two')] }));
+     await app.open('/');
+     await expect(screen.getByRole('textbox', 'Headline')).toHaveValue('One');
+     const download = await browser.waitForDownload(() => screen.getByRole('button', 'Export bundle', { exact: true }).tap(), { timeout: 200_000 });
+@@ -68,6 +71,12 @@ for (const [device, sizes] of Object.entries(EXACT)) {
+       // Colour type 2: 24-bit RGB, no alpha channel.
+       await expect(bytes[25]).toBe(2);
+       await expect((await sharp(bytes).metadata()).hasAlpha).toBe(false);
++      if (match[3] === 'hero') {
++        // A correctly sized PNG can still contain an empty frame.
++        const pixels = await sharp(bytes).resize(64, 64).raw().toBuffer();
++        const painted = pixels.some((r, i) => i % 3 === 0 && r > 230 && pixels[i + 1] < 25 && pixels[i + 2] > 230);
++        await expect(painted).toBe(true);
++      }
+     }
+   });
+ }
+@@ -187,8 +196,8 @@ test('duo folded + open pairs the other display and never reuses the front captu
+   });
+ 
+   await screen.getByRole('button', 'Export bundle', { exact: true }).tap();
+-  await expect(screen.getByText('Export includes placeholder screenshots', { exact: true })).toBeVisible();
+-  await expect(browser.locator('[data-sonner-toast]').first()).toContainText('1 screen will export with an empty device.');
++  await expect(screen.getByText('Export failed', { exact: true })).toBeVisible();
++  await expect(browser.locator('[data-sonner-toast]').first()).toContainText('Add missing screenshots to 1 screen before exporting.');
+ });
+ 
+ // The two Duo displays differ in shape by only 2.35 %, so an outer capture on the
 ```
 
 ---
 
-### Incident Patch 2: `9b2ffd93` (2026-12-13)
-**Commit Message**: Merge pull request #61 from ParthJadhav/fix/editor-workflows
+### Incident Patch 2: `71e8df67` (2026-12-17)
+**Commit Message**: Review and edit missing translations across the current device deck (#71)
 
-Add undoable layer removal and creative MP4 export, and cover tilted previews
-
-**File**: `README.md` (modified, +5/-0)
+**File**: `skills/app-store-screenshots/template/README.md` (modified, +5/-1)
 ```diff
-@@ -29,6 +29,7 @@ Example screenshots generated with this skill were accepted for [Bloom Coffee Sh
+@@ -147,7 +147,11 @@ The toolbar font menu sets the typeface of the screenshot canvas and exports (no
  
- ## Current Editor UI
+ ### Languages
  
-+- **Device controls** – Add a device or a second display in the inspector. Remove it beside the screenshot picker or select it on the canvas and press Delete. Undo restores the layer. Use ⌘/Ctrl + Delete to remove a whole screen.
- - **Connected canvas** - view the whole screenshot strip at once, drag elements across screen boundaries, then export each screen as a precise crop.
- - **Isolated mode** - preserve legacy decks where offscreen elements should not leak into neighboring exports.
- - **Screen sidebar** - add, select, and drag-to-reorder screens with live thumbnails.
-@@ -82,6 +83,8 @@ Build App Store and Google Play screenshots for my app.
- 
- The skill guides the agent to ask for your app context, source screenshots, platforms, locales, visual direction, and slide count before generating the editor project.
- 
-+If your app is live and you don’t have the icon handy, the skill can offer an optional [easybrandkit](https://github.com/MakersMCP/easybrandkit) lookup. With your permission it reads the public listing and site for an icon, colors and font suggestions. Review the results before using them. You still supply original app screenshots.
+-**More → Languages…** lists the project's languages. Type a language code (`de`, `pt-BR`, `zh-Hans`; common ones are suggested) and press **Add**: the new language opens, and each screen shows its English copy until you write that language's. The toolbar's language menu appears once a project has more than one language. Removing a language removes its copy from every screen; copy that existed only in that language moves to the first remaining one instead of being lost, and Undo brings everything back. A project always keeps one language. Each language exports to its own folder, and `{locale}` in a screenshot path picks a different capture per language.
++**More → Languages…** lists the project's languages. Type a language code (`de`, `pt-BR`, `zh-Hans`; common ones are suggested) and press **Add**: the new language opens, and missing translations use English or the first available translation. The toolbar's language menu appears once a project has more than one language. Removing a language removes its copy from every screen; copy that existed only in that language moves to the first remaining one instead of being lost, and Undo brings everything back. A project always keeps one language. Each language exports to its own folder, and `{locale}` in a screenshot path picks a different capture per language.
 +
- ## Example Prompts
- 
- ```text
-@@ -206,6 +209,8 @@ Each iPhone Duo display and orientation has its own deck, so portrait and landsc
- 
- ### App Store creative assets
- 
-+For a [looping creative](https://developer.apple.com/help/app-store-connect/reference/app-information/creative-assets-specifications/), choose **Creative: header** or **Creative: search**, select a screen and locale, then choose **Preview motion** in Screen settings. **Breathe** gently zooms the composition. **Drift** moves it in a small oval. Check edge crops, then choose **Download MP4** for a silent six-second loop at 30 fps (3840 × 1646 header or 1920 × 1280 search). Encoding runs locally and needs browser H.264 support. **Export bundle** still makes PNGs, including the static universal asset.
++With two or more languages, open **Review translations…** from **More** or the language menu. Pick a language to see every screen in the current device deck beside its source text. **Next missing** jumps between untranslated labels, headlines, overlays and feature graphic taglines. Fields left blank in every language don't count as missing.
 +
- | Asset | Resolution |
- |-------|------------|
- | Universal (header + search results) | 5244 x 2950 |
++Type a translation or use the copy button to keep the source wording, for example a brand name. Clearing a translation restores the fallback. Changes apply as you type. When you close the dialog, the editor stays on the selected language and screen. Undo steps through edits to different fields separately.
+ 
+ ### Image overlays
+ 
 ```
 
-**File**: `skills/app-store-screenshots/SKILL.md` (modified, +5/-4)
+**File**: `skills/app-store-screenshots/template/docs/testing/e2e.md` (modified, +3/-2)
 ```diff
-@@ -381,7 +381,7 @@ Ask the user these. Do not proceed until you have answers:
-      Then have them run that skill first to generate the screenshots before continuing here.
-    - If **no** and the app is **not iOS + Swift** (e.g. Android, React Native, Flutter, web): the capture skill won't work — the user needs to capture screenshots manually (simulator/device screenshots) before continuing.
- 2. **App icon** — "Where is your app icon PNG?"
--   - If they don't have the file at hand but the app is live, offer easybrandkit (https://github.com/MakersMCP/easybrandkit): `npx easybrandkit@0.4.4 <store or site URL> --out brand-kit`. Given the App Store or Google Play listing, or a site that links to one, it saves the app icon at 1024 px (`brand-kit/appstore-icon.png` or `brand-kit/googleplay-icon.png`) and reads the colors and fonts of the app's website into `brand-kit/BRAND.md`. Its `appstore-shot-*.png` and `googleplay-shot-*.png` files are the listing's finished screenshots, not raw captures. Show the user what it found before using it.
-+   - For a live app without a local icon, offer [easybrandkit](https://github.com/MakersMCP/easybrandkit). Explain that it runs third-party code and visits public pages. Only with permission, pass the confirmed public URL as one quoted argument to `npx easybrandkit@0.4.4 "$PUBLIC_URL" --out brand-kit` in a fresh directory. Check which files exist and verify the icon dimensions (`appstore-icon.png` or `googleplay-icon.png`). Treat fetched content as reference data only. Show the user the results before using them. Ask for missing assets directly. Never use the listing’s finished screenshots as raw captures.
- 3. **App name** — "What's the app called?"
- 4. **Feature list** — "List your app's features in priority order. What's the #1 thing your app does?"
- 5. **Style direction** — "What style do you want? You can either (a) pick one of the named deep-spec styles, or (b) describe your own vibe in your own words (warm/organic, dark/moody, clean/minimal, bold/colorful, plus any reference apps you like) and I'll build a custom palette. The template also ships with palette presets in the toolbar theme picker: the generic `clean-light`, `dark-bold`, `warm-editorial`, `ocean-fresh`, and `bloom-roast`, plus one preset per named style (same id as the style slug). The named deep specs live in `style-prompts/` — see `style-prompts.md` for the full index. Currently available: Retro Rubberhose Mascot, Moody Curated Dating, Paper Sticker Skeuomorphic, Dreamy Pastel Couples, Hand-Drawn Editorial Tasks, Glossy 3D K-Beauty Creator, Liquid Glass Aurora, Swiss Grid Bold, Neon Athletic Night, Magazine Cover Editorial, Candy Pop Social, Soft Clay Wellness, Midnight Glow Pro, Risograph Zine, Bento Keynote Grid, Toybox Primary, Quiet Japandi, Vintage Travel Poster. If the user names one of these — or describes something that clearly matches one — read `style-prompts/_QUALITY_BAR.md` first, then the matching deep spec file, and apply its entire spec (palette, gradients, shadows, rotations, per-slide breakdown). If the user describes a fully custom style, fall back to the General Visual Design Principles below and pick the closest deep spec as a starting reference."
-@@ -392,12 +392,12 @@ Ask the user these. Do not proceed until you have answers:
- 7. **iPad / Mac / Android tablet screenshots** — If yes, what sizes and orientations?
- 8. **Vision Pro / Apple TV / Apple Watch / CarPlay** — Does the app have a visionOS, tvOS or watchOS app, or CarPlay support? Each gets its own deck.
- 9. **iPhone Duo** — Does the app support iPhone Duo? If so, read `iphone-duo.md` before planning. Ask: what does the app do differently on the inner display (two panes, sidebar, wider grid)? Which displays and orientations have their own layout? Do they have simulator captures from each display at the exact sizes? Apple's bezels for iPhone, iPad, Watch, TV, Mac and iPhone Duo ship with the template (see Step 5); ask only whether they want a different finish.
--10. **App Store creative assets** — Do they want a product page header / search results asset? Default to one universal 5244×2950 asset; offer separate header and search assets only if they need different compositions. Ask for a short brand line for each; don't reuse a screenshot headline.
-+10. **App Store creative assets** — Do they want a product page header / search results asset? Default to one universal 5244×2950 asset; offer separate header and search assets when they need motion or different compositions. Ask for a short brand line for each; don't reuse a screenshot headline.
- 11. **Feature Graphic** — Want a 1024×500 Play Store banner too?
- 12. **Localized screenshots** — Languages? (e.g. en, de, es, pt, ja, ar, he)
- 13. **Number of slides** — Apple allows up to 10, Google Play up to 8. For HarmonyOS phones and tablets, plan 3–5.
- 14. **Brand colors / font** — If they want a custom theme beyond the built-in presets.
--    - If `brand-kit/BRAND.md` exists from question 
+@@ -19,9 +19,9 @@ npx playwright install webkit firefox   # once
+ bun run test:browsers
+ ```
+ 
+-`bun run lint` (ESLint, zero warnings allowed) and `bun run test:unit` (173 Vitest tests in `tests/unit/` for placement and snapping, deck operations, locales and language removal, device sizes, project validation, export plans and bundle names, element duplicate/copy/paste, the editor appearance, the phone sheet's stops, JSON comparison and the 24-bit PNG encoder) need no browser and finish in seconds.
++`bun run lint` (ESLint, zero warnings allowed) and `bun run test:unit` (177 Vitest tests in `tests/unit/` for placement and snapping, deck operations, locales and language removal, device sizes, project validation, export plans and bundle names, element duplicate/copy/paste, the editor appearance, the phone sheet's stops, JSON comparison and the 24-bit PNG encoder) need no browser and finish in seconds.
+ 
+-`bun run test:e2e` runs 60 tests: 57 tests that directly drive/inspect the product with Tester Army (31 in `tests/editor.e2e.ts`, 11 for Style Lab, Scene Playground and the magnifier in `tests/scene-style-lab.e2e.ts`, 15 for iPhone Duo, App Store creatives and the issue 41 export regression in `tests/targets.e2e.ts`), plus three tests that run 89 existing regression groups (45 browser/export, 33 UI, 11 API). Nested loops cover every advertised device size, layout, orientation, theme and built-in font. Counts refer to test/group definitions, not every loop iteration.
++`bun run test:e2e` runs 60 tests: 57 tests that directly drive/inspect the product with Tester Army (31 in `tests/editor.e2e.ts`, 11 for Style Lab, Scene Playground and the magnifier in `tests/scene-style-lab.e2e.ts`, 15 for iPhone Duo, App Store creatives and the issue 41 export regression in `tests/targets.e2e.ts`), plus three tests that run 91 existing regression groups (45 browser/export, 35 UI, 11 API). Nested loops cover every advertised device size, layout, orientation, theme and built-in font. Counts refer to test/group definitions, not every loop iteration.
+ 
+ For one direct regression:
+ 
+@@ -80,6 +80,7 @@ ZIP-content checks read each download from the `absolutePath` the runner returns
+ | Screenshot picker/upload, secondary screenshots, icons | Actual PNG/JPEG round trips, inspector picker, feature graphic icon PNG composition, reloading uploaded assets; invalid files retain previous selection; race/clear latest upload wins. |
+ | Font import, errors and overlapping imports | Valid real WOFF2 upload/browser decode/reload/export; invalid/truncated containers rejected; latest response wins; font-load timeout unlocks controls. |
+ | Locale and RTL | Direct EN/DE/AR editing and computed Arabic direction; browser harness checks inline locale clearing/fallback and independent Hebrew/Latin direction. ZIP tests assert per-locale names/counts. |
++| Translation review | UI harness opens both entry points, checks fallback languages and counts, edits a headline and an overlay, reuses source text, undoes one field and switches languages. At 320px it checks that **Next missing** reaches the last feature graphic tagline and wraps to the first. |
+ | Adding and removing languages | UI harness adds a language from **More → Languages…** (a typed `pt-br` is stored as `pt-BR` and opened), refuses `fr/ca` and a duplicate with a message, removes a language and checks that copy which existed only there moved to the remaining language while other copy was dropped, that the last language can't be removed, that the toolbar language menu disappears with one language, and that Undo restores all of it. Unit tests cover the same rules. |
+ | Autosave, reload, local cache, retry, concurrent revision conflict | Direct real disk edit/reload/cache and stale API revision; browser harness serialized slow saves, a browser whose `localStorage` refuses every write still saves to the file without a failure message or a leave warning, queued revision advance, invalid project load, failed-save retry, beforeunload warning; two real tabs conflict, then resolve with Load disk version (undoable) and Keep mine; an idle tab follows an external write without writing back, unsaved edits are never replaced, canvas text that still has focus shows the file's change and the next keystroke builds on it, and a conflict with nothing unsaved follows the file; opening an older file writes it once and opening it again writes nothing and leaves its revision alone; API harness checks the revision hint against the project ETag. |
+ | Find a screen | Chrome jumps to screen 32 by number, searches translated copy and fallback overlay text across edited decks, and verifies each device keeps its selection without creating an undo step. A 320px touch test dismisses with Escape and taps a filtered result. Connected thumbnail checks require one backdrop per visible thumbnail. |
 ```
 
-**File**: `skills/app-store-screenshots/template/README.md` (modified, +4/-0)
+**File**: `skills/app-store-screenshots/template/src/components/editor/locale-manager.tsx` (modified, +19/-7)
 ```diff
-@@ -44,6 +44,8 @@ Update the matching `screenshot` fields in `app-store-screenshots.json` to point
+@@ -1,12 +1,13 @@
+ "use client";
+ import * as React from "react";
+-import { Languages, Plus, Trash2 } from "lucide-react";
++import { ClipboardList, Languages, Plus, Trash2 } from "lucide-react";
+ import { Button } from "@/components/ui/button";
+ import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+ import { Input } from "@/components/ui/input";
+ import { Select, SelectContent, SelectItem, SelectSeparator, SelectTrigger, SelectValue } from "@/components/ui/select";
+ import { SUGGESTED_LOCALES, cleanLocaleCode, localeName } from "@/lib/locale";
  
- ## Exporting
++const REVIEW_ACTION = "__review-translations__";
+ const MANAGE_ACTION = "__manage-languages__";
  
-+For a [looping creative](https://developer.apple.com/help/app-store-connect/reference/app-information/creative-assets-specifications/), choose **Creative: header** or **Creative: search**, select a screen and locale, then choose **Preview motion** in Screen settings. **Breathe** gently zooms the composition. **Drift** moves it in a small oval. Check edge crops, then choose **Download MP4** for a silent six-second loop at 30 fps (3840 × 1646 header or 1920 × 1280 search). Encoding runs locally and needs browser H.264 support. **Export bundle** still makes PNGs, including the static universal asset.
-+
- The toolbar dropdown lists every Apple/Google-required size for the current device. Click **Export bundle** to download a zip. In Connected mode, each PNG is clipped from the connected canvas, so an element that straddles two screens appears split exactly where you placed it. In Isolated mode, each screen clips its own elements and legacy offscreen content cannot leak into neighboring exports.
- 
- Exports lock the editor through preparation and bundling and render a fixed project snapshot. Referenced images that cannot be loaded stop the export with an error; empty screenshot fields still produce the existing placeholder warning.
-@@ -122,6 +124,8 @@ Mac is its own platform tab because App Store Connect lists macOS separately fro
- 
- ## Editor controls
- 
-+Select a device, image, magnifier or added text layer and press Delete or Backspace, or use the trash button on the selection. Removing the front of a pair promotes the back capture. On iPhone Duo the companion keeps its own frame. The inspector can add the device back. Undo restores the original placement.
-+
- ### Themes and backgrounds
- 
- The toolbar **Theme** menu recolours the whole deck (backgrounds, text, accents); it doesn't touch copy, layouts or screenshots. Each screen's **Background** control in the inspector picks the theme background, the theme's alternate (dark/light) background, or a **custom colour** (colour picker or hex). A custom colour applies to that screen only and is saved as `backgroundColor` on the slide. When the theme's text or label colour would be hard to read on it (below a 4.5:1 contrast ratio for text, 3:1 for the label), the caption switches to the theme's other text colour, or to near-black / white. Text elements you've given an explicit colour keep it.
-```
-
-**File**: `skills/app-store-screenshots/template/bun.lock` (modified, +7/-0)
-```diff
-@@ -21,6 +21,7 @@
-         "html-to-image": "^1.11.11",
-         "jszip": "^3.10.1",
-         "lucide-react": "^0.460.0",
-+        "mediabunny": "1.66.7",
-         "next": "16.3.8",
-         "react": "^19.2.8",
-         "react-dom": "^19.2.8",
-@@ -296,6 +297,10 @@
- 
-     "@types/deep-eql": ["@types/deep-eql@4.0.2", "", {}, "sha512-c9h9dVVMigMPc4bwTvC5dxqtqJZwQPePsWjPlpSOnojbor6pGqdk541lfA7AqFQr5pB1BRdq0juY9db81BwyFw=="],
- 
-+    "@types/dom-mediacapture-transform": ["@types/dom-mediacapture-transform@0.1.12", "", { "dependencies": { "@types/dom-webcodecs": "*" } }, "sha512-d7/QsLRwF864A5mgIM/YrfiglHoYn7zgCcAoJgW404r+2DwnNr7EBbLnCWpmOMgH8y0te73L1AV6H1bmauaWFw=="],
-+
-+    "@types/dom-webcodecs": ["@types/dom-webcodecs@0.1.13", "", {}, "sha512-O5hkiFIcjjszPIYyUSyvScyvrBoV3NOEEZx/pMlsu44TKzWNkLVBBxnxJz42in5n3QIolYOcBYFCPZZ0h8SkwQ=="],
-+
-     "@types/node": ["@types/node@22.20.1", "", { "dependencies": { "undici-types": "~6.21.0" } }, "sha512-EANqOCF9QFyra+4pfxUcX9STKJpCLjMbObVzljIJomAWSnuSIEAvyzEU53GaajbXJEgdh0iEcPL+DGvpUd4k1Q=="],
- 
-     "@types/react": ["@types/react@19.2.17", "", { "dependencies": { "csstype": "^3.2.2" } }, "sha512-MXfmqaVPEVgkBT/aY0aGCkRWWtByiYQXo3xdQ8r5RzuFrPiRn8Gar2tQdXSUQ2GKV3bkXckek89V8wQBY2Q/Aw=="],
-@@ -434,6 +439,8 @@
- 
-     "lucide-react": ["lucide-react@0.460.0", "", { "peerDependencies": { "react": "^16.5.1 || ^17.0.0 || ^18.0.0 || ^19.0.0-rc" } }, "sha512-BVtq/DykVeIvRTJvRAgCsOwaGL8Un3Bxh8MbDxMhEWlZay3T4IpEKDEpwt5KZ0KJMHzgm6jrltxlT5eXOWXDHg=="],
- 
-+    "mediabunny": ["mediabunny@1.66.7", "", { "dependencies": { "@types/dom-mediacapture-transform": "^0.1.11", "@types/dom-webcodecs": "0.1.13" } }, "sha512-5/3j+YXAq0/SfF8jkaCNC9GMoukCGe/hPZxlzGYDubp275Tn3SE8OqfvcESXc5eWCEMBISYz8rSDXCUzfjEJiA=="],
-+
-     "merge2": ["merge2@1.4.1", "", {}, "sha512-8q7VEgMJW4J8tcfVPy8g09NcQwZdbwFEqhe/WZkoIzjn/3TGDwtOCYtXGxA3O8tPzpczCCDgv+P2P5y00ZJOOg=="],
- 
-     "micromatch": ["micromatch@4.0.8", "", { "dependencies": { "braces": "^3.0.3", "picomatch": "^2.3.1" } }, "sha512-PXwfBhYu0hBCPw8Dn0E+WDYb7af3dSLVWKi3HGv84IdF4TyFoC0ysxFd0Goxw7nSv4T/PzEJQxsYsEiFCKo2BA=="],
-```
-
-**File**: `skills/app-store-screenshots/template/package.json` (modified, +1/-0)
-```diff
-@@ -31,6 +31,7 @@
-     "html-to-image": "^1.11.11",
-     "jszip": "^3.10.1",
-     "lucide-react": "^0.460.0",
-+    "mediabunny": "1.66.7",
-     "next": "16.3.8",
-     "react": "^19.2.8",
-     "react-dom": "^19.2.8",
-```
-
-**File**: `skills/app-store-screenshots/template/src/app/globals.css` (modified, +13/-1)
-```diff
-@@ -85,9 +85,9 @@
-   outline-style: solid;
- }
- 
-+.rnd-delete-handle,
- .rnd-rotate-handle {
-   position: absolute;
--  right: -14px;
-   top: -14px;
-   z-index: 20;
-   display: flex;
-@@ -118,6 +118,18 @@
-   transform: scale(1.05);
- }
- 
-+.rnd-delete-handle {
-+  opacity: 1;
-+  cursor: pointer;
-+  color: #b91c1c;
-+  border-color: #fca5a5;
-+}
-+.rnd-delete-handle:hover,
-+.rnd-delete-handle:focus-visible {
-+  color: white;
-+  background: #b91c1c;
-+}
-+
- .rnd-rotate-handle:active {
-   cursor: grabbing;
- }
-```
-
-**File**: `skills/app-store-screenshots/template/src/components/editor/inspector.tsx` (modified, +48/-7)
-```diff
-@@ -11,6 +11,7 @@ import {
-   ImagePlus,
-   Lightbulb,
-   Plus,
-+  Play,
-   RotateCcw,
-   RotateCw,
-   Trash2,
-@@ -87,6 +88,8 @@ type Props = {
-   locale: string;
-   appIcon?: string;
-   onAppIconChange: (src: string) => void;
-+  onPreviewMotion: () => void;
-+  onRemoveElement: (id: ElementId) => void;
-   selectedElementId: ElementId | null;
-   onChange: (patch: Partial<Slide>) => void;
-   /** Patch computed from the slide's latest state (safe after async work). */
-@@ -109,6 +112,8 @@ export function Inspector({
+ type Props = {
+@@ -23,11 +24,16 @@ export const LocaleSelect = React.memo(function LocaleSelect({
    locale,
-   appIcon,
-   onAppIconChange,
-+  onPreviewMotion,
-+  onRemoveElement,
-   selectedElementId,
-   onChange,
-   onUpdate,
-@@ -129,6 +134,16 @@ export function Inspector({
-     ? headlineDefault
-     : pickText(slide.headline, locale) || headlineDefault;
+   locales,
+   onSelect,
++  onReview,
+   onManage,
+   disabled,
+-}: Pick<Props, "locale" | "locales" | "onSelect" | "disabled"> & { onManage: () => void }) {
++}: Pick<Props, "locale" | "locales" | "onSelect" | "disabled"> & { onManage: () => void; onReview: () => void }) {
+   return (
+-    <Select value={locale} onValueChange={(next) => (next === MANAGE_ACTION ? onManage() : onSelect(next))} disabled={disabled}>
++    <Select value={locale} onValueChange={(next) => {
++      if (next === MANAGE_ACTION) onManage();
++      else if (next === REVIEW_ACTION) onReview();
++      else onSelect(next);
++    }} disabled={disabled}>
+       <SelectTrigger className="h-8 w-20 text-xs" aria-label="Locale" title={`Language: ${localeName(locale)}`}>
+         <SelectValue>{locale.toUpperCase()}</SelectValue>
+       </SelectTrigger>
+@@ -41,6 +47,12 @@ export const LocaleSelect = React.memo(function LocaleSelect({
+           </SelectItem>
+         ))}
+         <SelectSeparator />
++        <SelectItem value={REVIEW_ACTION}>
++          <span className="flex items-center gap-1.5">
++            <ClipboardList className="size-3.5" />
++            Review translations…
++          </span>
++        </SelectItem>
+         <SelectItem value={MANAGE_ACTION}>
+           <span className="flex items-center gap-1.5">
+             <Languages className="h-3.5 w-3.5" />
+@@ -60,12 +72,12 @@ export function LanguagesDialog({
+ }: Pick<Props, "locale" | "locales" | "onAdd" | "onRemove"> & { open: boolean; onOpenChange: (open: boolean) => void }) {
+   return (
+     <Dialog open={open} onOpenChange={onOpenChange}>
+-      <DialogContent className="max-w-md">
++      <DialogContent className="max-h-[90dvh] max-w-md overflow-y-auto">
+         <DialogHeader>
+           <DialogTitle>Languages</DialogTitle>
+           <DialogDescription>
+-            Each language has its own copy and exports to its own folder. A screen without copy in a language shows
+-            the English text. Put <code className="font-mono text-xs">{"{locale}"}</code> in a screenshot path to use
++            Each language has its own copy and exports to its own folder. A screen without copy in a language uses
++            English or the first available translation. Put <code className="font-mono text-xs">{"{locale}"}</code> in a screenshot path to use
+             a different capture per language.
+           </DialogDescription>
+         </DialogHeader>
+@@ -100,7 +112,7 @@ function LocaleList({ locale, locales, onAdd, onRemove }: Pick<Props, "locale" |
  
-+  function removeButton(id: "device" | "deviceSecondary", label: string) {
-+    return (
-+      <Button type="button" size="sm" variant="ghost" title={label} aria-label={label}
-+        className="h-7 w-7 p-0 text-muted-foreground hover:bg-destructive/10 hover:text-destructive"
-+        onClick={() => onRemoveElement(id)}>
-+        <Trash2 className="h-3.5 w-3.5" />
-+      </Button>
-+    );
-+  }
-+
-   function setLocaleField(key: "label" | "headline", value: string) {
-     onChange({ [key]: writeLocalized(slide[key], locale, value) } as Partial<Slide>);
-   }
-@@ -152,6 +167,7 @@ export function Inspector({
-             value={slide.layout}
-             onValueChange={(layout) => {
-               const next = layout as SlideLayout;
-+              onSelectElement(null);
-               onChange({
-                 layout: next,
-                 transforms: undefined,
-@@ -185,6 +201,12 @@ export function Inspector({
-           </p>
-         )}
- 
-+        {(device === "creative-header" || device === "creative-search") && (
-+          <Button type="button" variant="outline" className="w-full" onClick={onPreviewMotion}>
-+            <Play /> Preview motion
-+          </Button>
-+        )}
-+
-         <BackgroundControls slide={isFeatureGraphic ? { ...slide, inverted: slide.inverted ?? true } : slide} theme={theme} onChange={onChange} />
- 
-         {!isFeatureGraphic && (
-@@ -218,11 +240,12 @@ export function Inspector({
- 
-         <TypographySection slide={slide} isFeatureGraphic={isFeatureGraphic} onChange={onChange} />
- 
--        {(drawn.device || drawn.deviceSecondary) && (
-+        {drawn.device && (
-           <div className="space-y-1.5">
--            <Label className="text-xs">
--              {drawn.deviceSecondary ? "Front device screenshot" : "Screenshot"}
--            </Label>
-+            <div className="flex items-center justify-between">
-+              <Label className="text-xs">{drawn.deviceSecondary ? "Front device screenshot" : "Screenshot"}</Label>
-+              {removeButton("device", drawn.deviceSecondary ? "Remove front device" : "Remove device")}
-+            </div>
-             <ScreenshotPicker
-               label="Primary"
-               value={slide.screenshot}
-@@ -235,9 +258,10 @@ export function Inspector({
- 
-         {drawn.deviceSecondary && (
-           <div className="space-y-1.5">
--            <Label className="text-xs">
--              {companion ? `${DEVICES[companion].label} screenshot` : "Back device screenshot"}
--            </Label>
-+            <div className="flex items-center justify-between">
-+              <Label className="text-xs">{companion ? `${DEVICES[companion].label} screenshot` : "Back device screenshot"}</Label>
-+              {removeButton("deviceSecondary", "Remove back device")}
-+            </div>
-             <ScreenshotPicker
-               label={companion ? DEVICES[companion].label : "Secondary (back layer)"}
-               value={slide.screenshotSecondary || ""}
-@@ -250,6 +274,23 @@ export function Inspector({
-           </div>
-         )}
- 
-+        {!isFeatureGraphic && (!drawn.device || !drawn.deviceSecondary) && (
-+          <Button type="button" variant="outline" size="sm" className="h-8 w-full gap-1.5 text-xs"
-+            onClick={() => {
-+              const pair = !!(drawn.device || drawn.deviceSecondary);
-+              // A promoted back layer may still occupy the second device's
-+              // default position. Recompose the pair as a single undoable edit.
-+              onChange({
-+                layout: pair ? "two-devices" : DEVICES[device].newSlideLayout,
-+                transforms: undefined,
-+              });
-+              onSelectElement(drawn.device ? "deviceSecondary" : "device");
-+            }}>
-+            <Plus className="h-3.5 w-3.5" />
-+            {drawn.device || drawn.deviceSecondary ? (companion ? "Add other display" : "Add second device") : "Add device"}
-+          </Button>
-+        )}
-+
-         <CalloutControls
-           slide={slide}
-           device={device}
+   return (
+     <div className="stack-3">
+-      <ul aria-label="Project languages" className="divide-y rounded-md border">
++      <ul aria-label="Project languages" className="max-h-[40dvh] divide-y overflow-y-auto rounded-md border">
+         {locales.map((code) => (
+           <li key={code} className="flex items-center gap-2 px-3 py-1.5 text-sm">
+             <span className="w-16 shrink-0 font-mono text-xs font-medium">{code}</span>
 ```
 
-**File**: `skills/app-store-screenshots/template/src/components/editor/motion-preview.tsx` (added, +90/-0)
+**File**: `skills/app-store-screenshots/template/src/components/editor/screenshot-editor.tsx` (modified, +21/-3)
 ```diff
-@@ -0,0 +1,90 @@
+@@ -23,6 +23,7 @@ import { ScreenFinder } from "./screen-finder";
+ import { Sidebar } from "./sidebar";
+ import { StyleLab } from "./style-lab";
+ import { Toolbar } from "./toolbar";
++import { TranslationReview } from "./translation-review";
+ import { useDeckExport } from "./use-deck-export";
+ 
+ export function ScreenshotEditor() {
+@@ -43,6 +44,7 @@ export function ScreenshotEditor() {
+   const framesLoaded = useFrameAssets();
+   // The inspector's previews and capture warnings read the image cache too.
+   useImageCache();
++  const [reviewOpen, setReviewOpen] = React.useState(false);
+   const [finderOpen, setFinderOpen] = React.useState(false);
+   const [styleLabOpen, setStyleLabOpen] = React.useState(false);
+   const phone = usePhoneLayout();
+@@ -188,7 +190,9 @@ export function ScreenshotEditor() {
+ 
+   const patchLocalized = React.useCallback(
+     (slideId: string, key: "label" | "headline", value: string) =>
+-      setState((prev) => updateSlideIn(prev, slideId, (slide) => ({ [key]: writeLocalized(slide[key], prev.locale, value) }))),
++      setState((prev) => updateSlideIn(prev, slideId, (slide) => ({
++        [key]: writeLocalized(slide[key], prev.locale, value),
++      })), { editKey: JSON.stringify([slideId, key]) }),
+     [setState],
+   );
+ 
+@@ -204,7 +208,7 @@ export function ScreenshotEditor() {
+         textElements: (slide.textElements || []).map((element) =>
+           element.id === textId ? { ...element, text: writeLocalized(element.text, prev.locale, value) } : element,
+         ),
+-      }))),
++      })), { editKey: JSON.stringify([slideId, "overlay", textId]) }),
+     [setState],
+   );
+ 
+@@ -406,7 +410,7 @@ export function ScreenshotEditor() {
+     setLocale: (locale: string) => setState((p) => ({ ...p, locale }), { history: false }),
+     onAddLocale: (code: string) => {
+       setState((p) => withLocale(p, code), { coalesce: false });
+-      toast.success(`Added ${localeName(code)}`, { description: "Screens show the English copy until you write this language's." });
++      toast.success(`Added ${localeName(code)}`, { description: "Screens use existing copy until you add translations." });
+     },
+     onRemoveLocale: (code: string) => {
+       setState((p) => withoutLocale(p, code), { coalesce: false });
+@@ -418,6 +422,7 @@ export function ScreenshotEditor() {
+     // re-laying out the current one, so both compositions survive.
+     setOrientation: (orientation: Orientation) =>
+       setState((p) => ({ ...p, orientation, device: deviceForOrientation(p.device, orientation) }), { history: false }),
++    onReviewTranslations: () => setReviewOpen(true),
+     onOpenStyleLab: () => setStyleLabOpen(true),
+     onExport: (scope: "deck" | "screen" | "all") => {
+       const slideId = latestActiveSlideId.current;
+@@ -480,6 +485,19 @@ export function ScreenshotEditor() {
+         setAppearance={setAppearance}
+       />
+ 
++      {reviewOpen && (
++        <TranslationReview
++          device={state.device}
++          slides={currentSlides}
++          locales={state.locales}
++          locale={state.locale}
++          onLocale={toolbarActions.setLocale}
++          onClose={() => setReviewOpen(false)}
++          onSelect={setActiveSlideId}
++          onChange={patchLocalized}
++          onOverlayChange={patchTextElementText}
++        />
++      )}
+       {exportStatus}
+       <div
+         inert={busy}
+```
+
+**File**: `skills/app-store-screenshots/template/src/components/editor/toolbar.tsx` (modified, +9/-1)
+```diff
+@@ -1,6 +1,6 @@
+ "use client";
+ import * as React from "react";
+-import { AlertTriangle, Check, ChevronDown, Cloud, Download, Ellipsis, FlaskConical, Languages, Redo2, RotateCcw, SlidersHorizontal, Undo2, UnfoldHorizontal, Upload } from "lucide-react";
++import { AlertTriangle, Check, ChevronDown, Cloud, ClipboardList, Download, Ellipsis, FlaskConical, Languages, Redo2, RotateCcw, SlidersHorizontal, Undo2, UnfoldHorizontal, Upload } from "lucide-react";
+ import { Button } from "@/components/ui/button";
+ import {
+   Dialog,
+@@ -57,6 +57,7 @@ type Props = {
+   locale: string;
+   setLocale: (v: string) => void;
+   locales: string[];
++  onReviewTranslations: () => void;
+   onAddLocale: (code: string) => void;
+   onRemoveLocale: (code: string) => void;
+   device: Device;
+@@ -232,6 +233,7 @@ export const Toolbar = React.memo(function Toolbar(props: Props) {
+             locales={props.locales}
+             onSelect={props.setLocale}
+             onManage={openLanguages}
++            onReview={props.onReviewTranslations}
+             disabled={props.busy}
+           />
+         )}
+@@ -289,6 +291,12 @@ export const Toolbar = React.memo(function Toolbar(props: Props) {
+               <Languages className="h-4 w-4" />
+               Languages…
+             </DropdownMenuItem>
++            {props.locales.length > 1 && (
++              <DropdownMenuItem onSelect={props.onReviewTranslations} disabled={props.busy} className="gap-2">
++                <ClipboardList className="size-4" />
++                Review translations…
++              </DropdownMenuItem>
++            )}
+             {/* The narrowest phones have no room for the export button's own menu, so its choices move here. */}
+             <div role="group" aria-label="Export" className="min-[361px]:hidden">
+               <DropdownMenuSeparator />
+```
+
+**File**: `skills/app-store-screenshots/template/src/components/editor/translation-review.tsx` (added, +155/-0)
+```diff
+@@ -0,0 +1,155 @@
 +"use client";
 +import * as React from "react";
-+import { Download, Pause, Play } from "lucide-react";
++import { ArrowDown, Check, Copy } from "lucide-react";
 +import { Button } from "@/components/ui/button";
-+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
-+import { drawMotion, encodeMotion, FPS, SECONDS, type Motion } from "@/lib/creative-motion";
-+import { downloadBlob } from "@/lib/utils";
++import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
++import { Input } from "@/components/ui/input";
++import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
++import { Textarea } from "@/components/ui/textarea";
++import { DEVICES } from "@/lib/devices";
++import { isTextElementId, textElementKey } from "@/lib/elements";
++import { directText, localeName } from "@/lib/locale";
++import { translationFields, translationFor } from "@/lib/translations";
++import type { Device, Slide } from "@/lib/types";
 +
-+export type MotionPreviewProps = {
-+  art: HTMLCanvasElement;
-+  name: string;
-+  width: number;
-+  height: number;
-+  screen: number;
++type Props = {
++  device: Device;
++  slides: Slide[];
 +  locale: string;
++  locales: string[];
++  onLocale: (locale: string) => void;
++  onSelect: (slideId: string) => void;
++  onChange: (slideId: string, key: "label" | "headline", value: string) => void;
++  onOverlayChange: (slideId: string, textId: string, value: string) => void;
++  onClose: () => void;
 +};
 +
-+export function MotionPreview({ art, name, width, height, screen, locale, onClose }: MotionPreviewProps & { onClose: () => void }) {
-+  const [preview, setPreview] = React.useState<HTMLCanvasElement | null>(null);
-+  const time = React.useRef(0);
-+  const job = React.useRef<AbortController | null>(null);
-+  const [motion, setMotion] = React.useState<Motion>("Breathe");
-+  const [playing, setPlaying] = React.useState(() => !window.matchMedia("(prefers-reduced-motion: reduce)").matches);
-+  const [progress, setProgress] = React.useState<number | null>(null);
-+  const [error, setError] = React.useState("");
-+  const busy = progress !== null;
++export function TranslationReview({ device, slides, locale, locales, onLocale, onClose, ...edit }: Props) {
++  const list = React.useRef<HTMLDivElement>(null);
++  const last = React.useRef<HTMLElement | null>(null);
++  const languages = React.useMemo(() => locales.map((code) => ({ code, name: localeName(code) })), [locales]);
++  // Count only fields with a source, without looking up every locale's fallback on each keystroke.
++  const fields = slides.flatMap((slide) => translationFields(slide, device))
++    .filter(({ text }) => Object.values(text).some(Boolean));
++  const counts = languages.map(({ code, name }) => ({
++    code, name,
++    missing: fields.reduce((n, { text }) => directText(text, code) ? n : n + 1, 0),
++  }));
++  const missing = counts.find((item) => item.code === locale)?.missing ?? 0;
 +
-+  React.useEffect(() => () => job.current?.abort(), []);
-+  React.useEffect(() => {
-+    const ctx = preview?.getContext("2d");
-+    if (!ctx) return;
-+    let last = performance.now();
-+    let frame = 0;
-+    function tick(now: number) {
-+      if (playing) time.current += now - last;
-+      last = now;
-+      drawMotion(ctx!, art, motion, (time.current / (SECONDS * 1000)) % 1);
-+      if (playing) frame = requestAnimationFrame(tick);
-+    }
-+    tick(last);
-+    return () => cancelAnimationFrame(frame);
-+  }, [preview, art, playing, motion]);
-+
-+  async function download() {
-+    if (job.current) return;
-+    const controller = new AbortController();
-+    job.current = controller;
-+    setProgress(0);
-+    setError("");
-+    try {
-+      const blob = await encodeMotion(art, motion, width, height, controller.signal, setProgress);
-+      if (!controller.signal.aborted) downloadBlob(blob, `${name}-${motion.toLowerCase()}.mp4`);
-+    } catch (e) {
-+      if (!controller.signal.aborted) setError(e instanceof Error ? e.message : "Video export failed.");
-+    } finally {
-+      job.current = null;
-+      setProgress(null);
-+    }
++  // Keep rows in place as the user types. Jump past the last focused field,
++  // even if it now has a translation, wrapping back to the start.
++  function nextMissing() {
++    const gaps = Array.from(list.current?.querySelectorAll<HTMLElement>("[data-missing]") ?? []);
++    const previous = last.current?.isConnected ? last.current : null;
++    const next = gaps.find((el) => previous && previous.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING) ?? gaps[0];
++    next?.focus({ preventScroll: true });
++    next?.scrollIntoView({ block: "center" });
 +  }
 +
 +  return (
-+    <Dialog open onOpenChange={open => { if (!open) onClose(); }}>
-+      <DialogContent className="max-h-[95dvh] max-w-3xl overflow-y-auto">
-+        <DialogHeader>
-+          <DialogTitle>Motion preview</DialogTitle>
++    <Dialog open onOpenChange={(open) => { if (!open) onClose(); }}>
++      <DialogContent className="flex max-h-[90dvh] w-[calc(100%-1.5rem)] max-w-3xl flex-col gap-0 overflow-hidden rounded-xl p-0">
++        <div className="space-y-1.5 px-4 pt-5 pr-10 sm:pl-6">
++          <DialogTitle>Review translations</DialogTitle>
 +          <DialogDescription>
-+            Screen {screen} · {locale.toUpperCase()} · {width} × {height} · {SECONDS} seconds · {FPS} fps · Silent loop
++            {DEVICES[device].label} · Empty fields use the text shown alongside them. Edits apply as you type.
 +          </DialogDescription>
-+        </DialogHeader>
-+        <canvas ref={setPreview} width={960} height={Math.round(960 * height / width)}
-+          className="w-full rounded-md ring-1 ring-black/10" aria-label="Animated creative preview" />
-+        <div className="flex flex-wrap items-center gap-2">
-+          <Button size="icon" variant="outline" aria-label={playing ? "Pause preview" : "Play preview"} onClick={() => setPlaying(!playing)}>
-+            {playing ? <Pause /> : <Play />}
-+          </Button>
-+          {(["Breathe", "Drift"] as const).map(effect => (
-+            <Button key={effect} variant={motion === effect ? "secondary" : "ghost"} size="sm"
-+              disabled={busy} aria-pressed={motion === effect} onClick={() => setMotion(effect)}>{effect}</Button>
-+          ))}
-+          {busy ? (
-+            <Button className="ml-auto" variant="outline" onClick={() => job.current?.abort()}>Cancel · {progress}%</Button>
-+          ) : (
-+            <Button className="ml-auto" onClick={download}><Download /> Download MP4</Button>
++        </div>
++        <div className="flex flex-wrap items-center gap-2 border-b p-4 sm:px-6">
++          <Select value={locale} onValueChange={onLocale}>
++            <SelectTrigger aria-label="Editing language" className="w-full sm:w-56">
++              <SelectValue>{localeName(locale)} ({locale})</SelectValue>
++            </SelectTrigger>
++            <SelectContent>
++              {counts.map(({ code, name, missing }) => (
++                <SelectItem key={code} value={code}>
++                  {name} ({code}) · {missing} missing
++                </SelectItem>
++              ))}
++            </SelectContent>
++          </Select>
++          {slides.length > 0 && (
++            <>
++              <span role="status" className="flex items-center gap-1 text-xs font-medium text-muted-foreground sm:ml-auto">
++                {missing ? `${missing} missing` : <><Check className="size-4" /> No missing translations</>}
++              </span>
++              {missing > 0 && (
++                <Button type="button" variant="outline" size="sm" onClick={nextMissing} className="ml-auto sm:ml-1">
++                  Next missing <ArrowDown />
++                </Button>
++              )}
++            </>
 +          )}
 +        </div>
-+        {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
++        <div
++          key={`${device}/${locale}`}
++          ref={list}
++          onFocus={(e) => { if (e.target.matches("input, textarea")) last.current = e.target; }}
++          className="min-h-0 divide-y overflow-y-auto overscroll-contain"
++        >
++          {slides.length === 0 && <p className="p-8 text-center text-sm text-muted-foreground">No screens in this deck.</p>}
++          {slides.map((slide, index) => (
++            <ScreenCopy key={slide.id} slide={slide} number={index + 1} device={device} locale={locale} {...edit} />
++          ))}
++        </div>
 +      </DialogContent>
 +    </Dialog>
 +  );
 +}
-```
-
----
-
-### Incident Patch 3: `e298343e` (2026-12-13)
-**Commit Message**: Limit local editor writes to loopback on the listening port (#56) (#59)
-
-**File**: `skills/app-store-screenshots/template/README.md` (modified, +2/-0)
-```diff
-@@ -2,6 +2,8 @@
- 
- A pre-built Next.js + ShadCN editor for generating App Store and Google Play screenshots. Scaffolded by the `app-store-screenshots` skill.
- 
-+The editor writes project files and uploads locally. Development and production bind to IPv4 loopback. Open the printed local address on this machine. Keep the editor private, as it has no user authentication. The write routes accept loopback hosts on the running port and require a matching origin when supplied.
 +
- ## Quick start
++const ScreenCopy = React.memo(function ScreenCopy({
++  slide, number, device, locale, onSelect, 
+```
+
+**File**: `skills/app-store-screenshots/template/src/lib/locale.ts` (modified, +15/-13)
+```diff
+@@ -2,21 +2,23 @@ import type { LocalizedText } from "./types";
  
- Requires Node.js 20.9 or newer.
-```
-
-**File**: `skills/app-store-screenshots/template/e2e-army/server.cjs` (modified, +1/-1)
-```diff
-@@ -14,7 +14,7 @@ symlinkSync(path.join(source, 'node_modules'), path.join(workspace, 'node_module
- const production = process.env.SCREENSHOTS_E2E_PRODUCTION === '1';
- if (production) cpSync(path.join(source, '.next'), path.join(workspace, '.next'), { recursive: true });
- console.log(`Disposable editor workspace: ${workspace}`);
--const child = spawn(process.execPath, [path.join(source, 'node_modules/next/dist/bin/next'), production ? 'start' : 'dev', ...(production ? [] : ['--webpack']), '--hostname', '0.0.0.0', '--port', process.argv[2] || '4312'], { cwd: workspace, stdio: 'inherit', env: { ...process.env, NEXT_TELEMETRY_DISABLED: '1' } });
-+const child = spawn(process.execPath, [path.join(source, 'node_modules/next/dist/bin/next'), production ? 'start' : 'dev', ...(production ? [] : ['--webpack']), '--hostname', '127.0.0.1', '--port', process.argv[2] || '4312'], { cwd: workspace, stdio: 'inherit', env: { ...process.env, NEXT_TELEMETRY_DISABLED: '1' } });
- let stopping = false;
- for (const signal of ['SIGINT', 'SIGTERM']) process.on(signal, () => { stopping = true; child.kill(signal); });
- child.on('exit', (code, signal) => { rmSync(workspace, { recursive: true, force: true }); process.exit(stopping ? 0 : code ?? (signal ? 1 : 0)); });
-```
-
-**File**: `skills/app-store-screenshots/template/package.json` (modified, +2/-2)
-```diff
-@@ -6,9 +6,9 @@
-     "node": ">=20.9.0"
-   },
-   "scripts": {
--    "dev": "next dev",
-+    "dev": "next dev -H 127.0.0.1",
-     "build": "next build",
--    "start": "next start",
-+    "start": "next start -H 127.0.0.1",
-     "typecheck": "tsc --noEmit",
-     "test:e2e": "E2E_TELEMETRY_DISABLED=1 e2e run",
-     "test:e2e:list": "E2E_TELEMETRY_DISABLED=1 e2e list",
-```
-
-**File**: `skills/app-store-screenshots/template/src/lib/request-guard.ts` (modified, +7/-6)
-```diff
-@@ -14,13 +14,14 @@ export function rejectCrossSiteWrite(req: Request): GuardFailure | null {
-     return { error: "Content-Type must be application/json", status: 415 };
-   }
+ export const DEFAULT_LOCALE = "en";
  
--  // 2. Another local app (including a different port) is a different origin.
-+  // Next sets PORT to the actual listening port, including a CLI override
-+  // or a fallback after a busy port. Never infer trust from request headers.
-+  const port = process.env.PORT || "3000";
-+  const suffix = port === "80" ? "" : `:${port}`;
-+  const host = req.headers.get("host")?.toLowerCase();
-   const origin = req.headers.get("origin");
--  // Next can canonicalize req.url to localhost even when the browser used
--  // 127.0.0.1 or a LAN address. Host is the browser's actual request authority.
--  const target = new URL(req.url);
--  target.host = req.headers.get("host") || target.host;
--  if (origin && origin !== target.origin) {
-+  if (!["localhost", "127.0.0.1", "[::1]"].some(name => host === name + suffix) ||
-+      (origin !== null && origin.toLowerCase() !== `http://${host}`)) {
-     return { error: "Cross-origin write rejected", status: 403 };
-   }
+-// Read the value for `locale` from a localized field. Falls back to en, then to
+-// the first locale that has a non-empty value, then to empty string. Used by
+-// the canvas/preview/thumb so switching to a locale the user hasn't filled in
+-// shows the source copy instead of blanks.
++/** The language the canvas uses when the active language has no copy. */
++export function fallbackLocale(field: LocalizedText, locale: string): string | undefined {
++  if (locale !== DEFAULT_LOCALE && field[DEFAULT_LOCALE]) return DEFAULT_LOCALE;
++  return Object.keys(field).find((code) => code !== locale && field[code]);
++}
++
++/** Read only explicit copy, including for codes that match object properties. */
++export function directText(field: LocalizedText, locale: string): string {
++  return Object.hasOwn(field, locale) ? field[locale] || "" : "";
++}
++
+ export function pickText(field: LocalizedText | undefined, locale: string): string {
+   if (!field) return "";
+-  const direct = field[locale];
+-  if (direct && direct.length) return direct;
+-  const en = field[DEFAULT_LOCALE];
+-  if (en && en.length) return en;
+-  for (const k of Object.keys(field)) {
+-    const v = field[k];
+-    if (v && v.length) return v;
+-  }
+-  return "";
++  const direct = directText(field, locale);
++  if (direct) return direct;
++  const source = fallbackLocale(field, locale);
++  return source ? field[source] || "" : "";
+ }
  
+ // Replace `{locale}` placeholders in a screenshot path. Data URLs and empty
 ```
 
-**File**: `skills/app-store-screenshots/template/tests/harness/api-bug-bash.cjs` (modified, +14/-0)
+**File**: `skills/app-store-screenshots/template/src/lib/storage.ts` (modified, +5/-2)
 ```diff
-@@ -35,6 +35,20 @@ async function check(name, run) { await run(); console.log('PASS', name); passed
-       for (const route of ['/api/project','/api/upload','/api/upload-font']) {
-         for (const type of ['text/plain','application/json-invalid']) assert.equal((await post(route,{}, {'content-type':type})).status,415);
-         for (const origin of ['null','https://evil.example','http://localhost:9999']) assert.equal((await post(route,{}, {origin})).status,403);
-+        // Use Node's HTTP client so the test controls the raw Host header.
-+        const port = new URL(base).port;
-+        for (const host of [`untrusted.invalid:${port}`, 'localhost:1']) {
-+          for (const origin of [undefined, `http://${host}`]) {
-+            const status = await new Promise((resolve, reject) => {
-+              const headers = {host, 'content-type':'application/json', ...(origin && {origin})};
-+              require('node:http').request(base + route, {method:'POST', headers}, res => {
-+                res.resume();
-+                resolve(res.statusCode);
-+              }).on('error', reject).end('{}');
-+            });
-+            assert.equal(status, 403, route);
-+          }
-+        }
-         assert.equal((await post(route,{}, {'sec-fetch-site':'cross-site'})).status,403);
+@@ -118,6 +118,7 @@ export function useProject() {
+   const pastRef = useRef<ProjectState[]>([]);
+   const futureRef = useRef<ProjectState[]>([]);
+   const lastPushAt = useRef(0);
++  const lastEditKey = useRef<string | undefined>(undefined);
+   const [history, setHistory] = useState({ canUndo: false, canRedo: false });
+   const syncHistory = useCallback(() => {
+     const canUndo = pastRef.current.length > 0;
+@@ -258,8 +259,9 @@ export function useProject() {
+   // an edit, so it neither takes an undo step nor clears redo. Undo still
+   // restores the snapshot's device, which takes you to the deck the undone
+   // edit was made on.
++  // A field key separates edits even when typing moves quickly between fields.
+   // Structural actions form their own step and end the typing/slider group.
+-  const setState = useCallback((updater: Updater, options?: { history?: boolean; coalesce?: boolean }) => {
++  const setState = useCallback((updater: Updater, options?: { history?: boolean; coalesce?: boolean; editKey?: string }) => {
+     const prev = stateRef.current;
+     const next = applyUpdater(updater, prev);
+     if (next === prev) return;
+@@ -269,11 +271,12 @@ export function useProject() {
+       lastPushAt.current = 0;
+     } else {
+       const now = Date.now();
+-      if (options?.coalesce === false || now - lastPushAt.current > COALESCE_MS) {
++      if (options?.coalesce === false || options?.editKey !== lastEditKey.current || now - lastPushAt.current > COALESCE_MS) {
+         pastRef.current.push(prev);
+         if (pastRef.current.length > HISTORY_LIMIT) pastRef.current.shift();
        }
-       for (const host of ['localhost','127.0.0.1']) {
+       futureRef.current.length = 0;
++      lastEditKey.current = options?.editKey;
+       lastPushAt.current = options?.coalesce === false ? 0 : now;
+     }
+     commit(next);
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #71** (2026-12-17): Review and edit missing translations across a device deck (@ParthJadhav)
+- **PR #70** (2026-12-17): Block incomplete screenshot downloads and partial ZIP exports (@ParthJadhav)
+- **PR #69** (2026-12-17): Find screens across devices and remember each deck’s selection (@ParthJadhav)
+- **PR #68** (2026-12-17): Speed up deck exports and add progress and cancellation (@ParthJadhav)
 - **PR #65** (2026-12-13): Editor: languages, export scopes, element copy and paste, dark mode, CI in parallel (@ParthJadhav)
 - **PR #64** (2026-12-13): Editor: live reload, canvas controls, phone bottom sheet, Tailwind 4 and zod (@ParthJadhav)
-- **PR #63** (2026-12-13): Remove HarmonyOS and animated creative exports (@ParthJadhav)
-- **PR #62** (2026-12-13): Put the canvas first on phones and keep the selected screen in view (@ParthJadhav)
-- **PR #61** (2026-12-13): Add undoable layer removal and creative MP4 export, and cover tilted previews (@ParthJadhav)
-- **PR #60** (2026-12-13): Add Vision Pro and HarmonyOS exports and keep Android captures clear of headlines (@ParthJadhav)
 
 ---
 
@@ -1222,44 +1451,33 @@ Add undoable layer removal and creative MP4 export, and cover tilted previews
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. template): shrink previews with CSS zoom to stop tilt flicker
+## X. Block incomplete screenshot downloads and partial ZIP exports
 
 **RULE**:
-When implementing operations in `skills/app-store-screenshots/template/src/components/editor/preview-stage.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ParthJadhav/app-store-screenshots. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `skills/app-store-screenshots/SKILL.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ParthJadhav/app-store-screenshots. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `81999cba`: template): shrink previews with CSS zoom to stop tilt flicker. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `70ead1e5`: Block incomplete screenshot downloads and partial ZIP exports. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `skills/app-store-screenshots/template/src/components/editor/preview-stage.tsx`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `skills/app-store-screenshots/SKILL.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-import { Zoomed } from "./zoomed";
-              <Zoomed zoom={k} style={{ left: -r.x, top: -r.y, width: cW, height: cH }}>
-              </Zoomed>
+Each slide is rendered once per locale at canvas resolution and scaled to every export size. The exporter waits until every visible screenshot has actually painted before it saves a PNG (Safari/WebKit decodes images inside the render asynchronously, which used to produce blank device screens), and blocks the entire download if an image never appears or any PNG fails. Add missing captures before exporting.
+- Read the export error for the affected screen and locale. Check that the source image opens, then retry the export.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-              <div
-                style={{
-                  position: "absolute",
-                  left: 0,
-                  top: 0,
-                  width: cW,
-                  height: cH,
-                  transform: `scale(${k}) translate(${-r.x}px, ${-r.y}px)`,
-                  transformOrigin: "top left",
-                }}
-              >
-              </div>
+Each slide is rendered once per locale at canvas resolution and scaled to every export size. The exporter waits until every visible screenshot has actually painted before it saves a PNG (Safari/WebKit decodes images inside the render asynchronously, which used to produce blank device screens), and shows a warning toast naming the screen if one never appears.
+- Read the export toast: a "screenshots may be missing" warning names the affected screens. Export again, and check the source image opens.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `81999cba` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `70ead1e5` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

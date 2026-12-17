@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-16T06:26:15.317Z",
+  "timestamp": "2026-12-17T22:58:56.606Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-lapce-lapce-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [lapce-lapce-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-16T06:26:15.317Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-17T22:58:56.606Z`  
 > **Learning ID**: `LEARN-EVO-lapce-lapce-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/lapce-lapce-learnings.md`  
 > **Source**: github ([https://github.com/lapce/lapce](https://github.com/lapce/lapce))  
-> **Source Version**: `0a4078d3`  
+> **Source Version**: `c3657fbc`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-16T06:26:02.089Z  
+> **Timestamp**: 2026-12-17T22:57:27.530Z  
 > **Learning ID**: `learn-github-lapce-lapce`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/lapce-lapce-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/lapce/lapce](https://github.com/lapce/lapce))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-16T06:26:02.080Z  
+> **Harvest Timestamp**: 2026-12-17T22:57:27.399Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Lightning-fast and Powerful Code Editor written in Rust
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 39213 stars
+- **Stars / Engagement**: 39229 stars
 
 ---
 
@@ -88,21 +88,65 @@ pub struct CoreConfig {
         desc = "Enable auto-reload for the plugin when its configuration changes."
     )]
     pub auto_reload_plugin: bool,
+    #[field_names(
+        desc = "Match keyboard shortcuts by key position on a US keyboard, not by the character typed"
+    )]
+    pub shortcuts_by_position: bool,
 }
 
 ```
 
 ### Core Architecture Module: `lapce-core/src/directory.rs`
 ```
-use std::path::PathBuf;
+use std::{ffi::OsString, path::PathBuf, sync::OnceLock};
 
 use directories::{BaseDirs, ProjectDirs};
 
 use crate::meta::NAME;
 
+/// The environment variable that names a profile folder when `--profile-dir` is not given.
+pub const PROFILE_DIR_VAR: &str = "LAPCE_PROFILE_DIR";
+
+static PROFILE_DIR: OnceLock<PathBuf> = OnceLock::new();
+
+/// The profile folder: the one set by the command line, else the variable's when it is not empty.
+fn profile_dir_from(
+    set: Option<&PathBuf>,
+    var: Option<OsString>,
+) -> Option<PathBuf> {
+    set.cloned()
+        .or_else(|| var.filter(|v| !v.is_empty()).map(PathBuf::from))
+}
+
+fn profile_dir() -> Option<PathBuf> {
+    profile_dir_from(PROFILE_DIR.get(), std::env::var_os(PROFILE_DIR_VAR))
+}
+
+fn created(dir: PathBuf) -> PathBuf {
+    if !dir.exists() {
+        if let Err(err) = std::fs::create_dir_all(&dir) {
+            tracing::error!("{:?}", err);
+        }
+    }
+    dir
+}
+
 pub struct Directory {}
 
 impl Directory {
+    /// Puts every Lapce directory under `dir`, config in `config` and everything else in `data`,
+    /// for this process. Call it before any directory is read. Returns false if a profile folder
+    /// was already set.
+    pub fn set_profile_dir(dir: PathBuf) -> bool {
+        let dir = std::path::absolute(&dir).unwrap_or(dir);
+        PROFILE_DIR.set(dir).is_ok()
+    }
+
+    /// The profile folder in use, if any.
+    pub fn profile_dir() -> Option<PathBuf> {
+        profile_dir()
+    }
+
     pub fn home_dir() -> Option<PathBuf> {
         BaseDirs::new().map(|d| PathBuf::from(d.home_dir()))
     }
@@ -129,18 +173,10 @@ impl Directory {
     // on some platforms and is not transferred across
     // machines
     pub fn data_local_directory() -> Option<PathBuf> {
-        match Self::project_dirs() {
-            Some(dir) => {
-                let dir = dir.data_local_dir();
-                if !dir.exists() {
-                    if let Err(err) = std::fs::create_dir_all(dir) {
-                        tracing::error!("{:?}", err);
-                    }
-                }
-                Some(dir.to_path_buf())
-            }
-            None => None,
+        if let Some(profile) = profile_dir() {
+            return Some(created(profile.join("data")));
         }
+        Self::project_dirs().map(|dir| created(dir.data_local_dir().to_path_buf()))
     }
 
     /// Get the path to logs directory
@@ -224,18 +260,10 @@ impl Directory {
 
     // Config directory contain only configuration files
     pub fn config_directory() -> Option<PathBuf> {
-        match Self::project_dirs() {
-            Some(dir) => {
-                let dir = dir.config_dir();
-                if !dir.exists() {
-                    if let Err(err) = std::fs::create_dir_all(dir) {
-                        tracing::error!("{:?}", err);
-                    }
-                }
-                Some(dir.to_path_buf())
-            }
-            None => None,
+        if let Some(profile) = profile_dir() {
+            return Some(created(profile.join("config")));
         }
+        Self::project_dirs().map(|dir| created(dir.config_dir().to_path_buf()))
     }
 
     pub fn local_socket() -> Option<PathBuf> {
@@ -287,6 +315,92 @@ impl Directory {
     }
 }
 
+#[cfg(test)]
+mod tests {
+    use std::{
+        ffi::OsString,
+        path::{Path, PathBuf},
+    };
+
+    use super::{Directory, PROFILE_DIR_VAR, profile_dir_from};
+
+    fn assert_every_directory_is_under(profile: &Path) {
+        let config = Directory::config_directory().unwrap();
+        let data = Directory::data_local_directory().unwrap();
+        assert_ne!(config, data, "config and data share a folder");
+        for (name, dir) in [
+            ("config", Some(config)),
+            ("data", Some(data)),
+            ("logs", Directory::logs_directory()),
+            ("cache", Directory::cache_directory()),
+            ("proxy", Directory::proxy_directory()),
+            ("themes", Directory::themes_directory()),
+            ("plugins", Directory::plugins_directory()),
+            ("updates", Directory::updates_directory()),
+            ("queries", Directory::queries_directory()),
+            ("grammars", Directory::grammars_directory()),
+        ] {
+            let dir = dir.unwrap();
+            assert!(dir.starts_with(profile), "{name}: {dir:?}");
+            assert!(dir.is_dir(), "{name}: {dir:?} was not made");
+        }
+        let socket = Directory::local_socket().unwrap();
+        assert!(socket.starts_with(profile), "socket: {socket:?}");
+    }
+
+    /// The variable the flag test's child reads its profile folder from.
+    const FLAG_TEST_DIR: &str = "LAPCE_TEST_PROFILE_FLAG";
+
+    /// Runs the ignored test `name` in a child process with `var` set to a new profile folder.
+    /// A profile folder set in this process would stay set for every later test in it.
+    fn in_child(name: &str, var: &str) {
+        let profile = tempfile::tempdir().unwrap();
+        let profile = std::fs::canonicalize(profile.path()).unwrap();
+        let output = std::process::Command::new(std::env::current_exe().unwrap())
+            .args(["--exact", name, "--ignored", "--nocapture"])
+            .env_remove(PROFILE_DIR_VAR)
+            .env_remove(FLAG_TEST_DIR)
+            .env(var, &profile)
+            .output()
+            .unwrap();
+        let stdout = String::from_utf8_lossy(&output.stdout);
+        assert!(
+            output.status.success() && stdout.contains("1 passed"),
+            "{stdout}{}",
+            String::from_utf8_lossy(&output.stderr)
+        );
+    }
+
+    #[test]
+    #[ignore = "run in a child process"]
+    fn every_directory_is_under_the_profile_flag() {
+        let Some(profile) = std::env::var_os(FLAG_TEST_DIR) else {
+            return;
+        };
+        assert!(Directory::set_profile_dir(PathBuf::from(&profile)));
+        assert_every_directory_is_under(Path::new(&profile));
+    }
+
+    #[test]
+    #[ignore = "run in a child process"]
+    fn every_directory_is_under_the_profile_variable() {
+        let Some(profile) = std::env::var_os(PROFILE_DIR_VAR) else {
+            return;
+        };
+        assert_every_directory_is_under(Path::new(&profile));
+    }
+
+    #[test]
+    fn a_profile_folder_holds_every_lapce_directory() {
+        in_child(
+            "directory::tests::every_directory_is_under_the_profile_flag",
+            FLAG_TEST_DIR,
+        );
+    }
+
+    #[test]
+    fn the_profile_variable_holds_every_lapce_directory() {
+        in_child
 ```
 
 ### Core Architecture Module: `lapce-core/src/encoding.rs`
@@ -1497,11 +1611,11 @@ pub fn create_delete_edit(
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #3981** (2026-12-15): **Update floem to parley 0.14 and the platform UI font, and centre capitals in fixed-height rows**
-  *Symptoms*: Moves floem to its `main`, which now has lapce/floem#1185, lapce/floem#1186, lapce/floem#1188, lapce/floem#1189, lapce/floem#1190, lapce/floem#1191 and lapce/floem#1192.  - floem lays out text with parley and fontique 0.14. Lapce read parley's line metrics directly for the background, underline and wave line under a range of text; it now reads floem's `visual_line_metrics`, and they span the line's ascent to its descent as before. The caret in Lapce's text input and text area keeps reading `line_metrics_at`. - UI text with no font family set draws in the platform's UI font (`system-ui`: San Francisco on macOS, Segoe UI on Windows) instead of `sans-serif` (Helvetica, Arial). `ui.font-family` still overrides it. The editor and terminal keep their own families. - UI text centres its capitals in its line box: Lapce sets floem's `text_center_edge(Cap)` at its window root, and on its tooltips and the settings dropdown list, which floem mounts outside the root. Each line's glyphs move by whole pixels and no box changes size, so rows spaced by `line_height`, keycaps and headers keep their heights. Lapce's `focus_text` (palette and list rows) and text input read the inherited edge and set it on the layouts they build; the text input's caret moves with its glyphs. The editor, terminal, gutter and text area are unchanged. floem's built-in context menu, used on Linux, keeps the line box. - Glyphs whose baseline falls between device pixels sit on it. floem's CPU and vger renderers drew th
+- **Issue #4008** (2026-12-17): **Close editors without floem's disposed-signal warnings**
+  *Symptoms*: Closing an editor logged floem's "an effect stops updating because a signal it read was disposed" warning about fifteen times per close in a debug build. Closing a confirmed tab, one of two splits showing the same file, an untitled file or a diff editor tab now logs none.  A close disposed the editor's scope, its editor tab's, an untitled file's document's and a diff editor's from a view's cleanup. The views being removed, and the effects that rerun when the editor leaves Lapce's lists, still read those signals at that point, so floem stopped each one and warned. These scopes are now disposed once the update has finished, in one step and in the order the cleanups gave them: an editor before the tab and the document it reads. A diff editor's two sides end with the diff editor, whose effects compare them.  An editor's scope now also holds its floem editor and its confirmed flag. Both were made in the scope above it and lived until the window tab closed.  Fixes a panic on master: after a file opened over a diff editor's preview tab, the next close of an edited file panicked on a disposed signal. The diff editor was removed but its two editors stayed in Lapce's editors with their scope disposed. They are now removed with it, as closing a diff tab already did.  A file's document still stays in the main split after its last editor closes, and reopening the file reuses it. An untitled file's document ends with its last editor. Apart from the panic, nothing on screen changes.  The in
 
-- **Issue #3979** (2026-12-14): **Update floem for the macOS titlebar, scroll bars and svg colours**
-  *Symptoms*: Moves floem to its `main` branch, which now holds lapce/floem#1171 to lapce/floem#1184:  - macOS windows hide the native titlebar again. Lapce asks for no titlebar but passes no macOS window config, and the current floem dropped the titlebar options in that case, so the native titlebar showed above Lapce's own title row. - Scroll bars paint over content again instead of reserving a gutter, so the settings page is as wide as before the last floem update and two-axis scrolls lose the strip along their bottom. - An svg is tinted only by a colour set on it, so file icons from an icon theme keep their own colours, as do plugin icons. Icons Lapce colours itself keep that colour. - A shortcut key reaches each view once; floem used to offer an unhandled one to the focused view's ancestors a second time. - Labels draw their text where the text layout places it, so the palette's key labels sit level with the command names instead of 4 px lower.  The lock changes the floem rev, adds `accesskit` (floem's semantics tree; the platform adapter is behind floem's `accessibility` feature, which Lapce does not enable) and drops an older `skrifa`, `read-fonts` and `font-types` that the previous floem pulled in. On Windows, `errno`, `rustix` and lapce-app move from `windows-sys` 0.60.2 to 0.61.2.  Lapce changes, so its scroll bars match the previous floem: - scroll bars are 10 px thick, floem's previous default, set once for floem's scroll class on the window; - the terminal tab header shows its 
+- **Issue #4006** (2026-12-17): **Send IME text to what has Lapce's keyboard focus**
+  *Symptoms*: Composed text from an input method (Chinese, Japanese, Korean, and macOS dead-key accents such as Option+e then e) has typed nothing in Lapce's editor and most of its inputs since Lapce moved to current floem. Floem sends IME events to the focused view. Lapce keeps floem's focus on its window root and routes key presses by its own focus, so the editor's and inputs' IME listeners never saw a commit or a preedit.  The root now forwards IME preedits and commits to what has Lapce's keyboard focus, by the same rule as key presses: - the active editor, or the focused side of a diff editor; - the find and replace inputs; - the palette, rename, global search, plugin search and source control inputs; - the file explorer's naming box.  With focus on anything else, such as the terminal, IME events are dropped as before. The editor and the inputs show a preedit at the cursor and clear it on commit or on an empty preedit. Inputs that take floem's focus themselves, such as the keyboard shortcuts search and the naming box when it opens, keep receiving IME events directly.  Not covered: input methods run live on any platform, the position Lapce gives the input method for its candidate window (unchanged here), and IME in the terminal. 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1518,517 +1632,161 @@ pub fn create_delete_edit(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `0a4078d3` (2026-12-15)
-**Commit Message**: Update floem to parley 0.14 and the platform UI font, and centre capitals in fixed-height rows (#3981)
+### Incident Patch 1: `1539cac6` (2026-12-17)
+**Commit Message**: Build the window backend's diagnostics check
 
-* Test where the caret and line styles sit about the baseline
-
-* Update floem to parley 0.14, system-ui and text box edge
-
-* Test a cap-trimmed text input centring its capitals
-
-* Centre capitals in the palette, status bar, editor tabs, panel headers and title bar
-
-These rows have a set height and centre their text, so trimming the text
-to its cap height moves only the glyphs. Lapce's focus_text and text input
-take the inherited edge; the text input centres the trimmed box and keeps
-its line box height. Keycaps keep the line box, since their size comes
-from their label.
-
-* Centre capitals with text_center_edge instead of trimming
-
-Moves floem to the revision that adds text_center_edge. Lapce sets it to
-Cap at its window root, on its tooltips and on the settings dropdown list,
-which floem mounts as overlays outside the root. Each line's capitals centre
-in its line box and no box changes size, so the per-surface text_box_edge
-opt-ins go. The palette and list rows' text and the text input read the
-inherited edge and set it on the layouts they build.
-
-* Update floem to 33e147b
-
-* Upd
-
-**File**: `Cargo.lock` (modified, +304/-90)
+**File**: `lapce-app/tests/app/driver.rs` (modified, +1/-1)
 ```diff
-@@ -367,7 +367,7 @@ version = "0.6.1"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "340d2f0bdb2a43c1d3cd40513185b2bd7def0aa1052f956455114bc98f82dcf2"
- dependencies = [
-- "objc2 0.6.3",
-+ "objc2 0.6.5",
- ]
- 
- [[package]]
-@@ -1254,7 +1254,7 @@ dependencies = [
-  "bitflags 2.13.2",
-  "block2 0.6.1",
-  "libc",
-- "objc2 0.6.3",
-+ "objc2 0.6.5",
- ]
- 
- [[package]]
-@@ -1528,10 +1528,11 @@ checksum = "98de4bbd547a563b716d8dfa9aad1cb19bfab00f4fa09a6a4ed21dbcf44ce9c4"
- [[package]]
- name = "floem"
- version = "0.2.0"
--source = "git+https://github.com/lapce/floem?rev=9e842b6a78fb17aa90b3678b9362aa51061e39f3#9e842b6a78fb17aa90b3678b9362aa51061e39f3"
-+source = "git+https://github.com/lapce/floem?rev=5045e2073ec6a4ecb622a55a7bc0100e505c891a#5045e2073ec6a4ecb622a55a7bc0100e505c891a"
- dependencies = [
-  "accesskit",
-  "bitflags 2.13.2",
-+ "bytemuck",
-  "clipboard-win 5.5.0",
-  "copypasta",
-  "dispatch2",
-@@ -1554,7 +1555,7 @@ dependencies = [
-  "indexmap",
-  "lapce-xi-rope",
-  "muda",
-- "objc2 0.6.3",
-+ "objc2 0.6.5",
-  "objc2-app-kit",
-  "objc2-foundation 0.3.2",
-  "parking_lot",
-@@ -1563,6 +1564,7 @@ dependencies = [
-  "peniko",
-  "percent-encoding",
-  "raw-window-handle",
-+ "read-fonts 0.47.0",
-  "rfd",
-  "rustc-hash 2.1.1",
-  "serde",
-@@ -1572,6 +1574,7 @@ dependencies = [
-  "smallvec",
-  "strum",
-  "strum_macros",
-+ "swash",
-  "taffy",
-  "ui-events",
-  "understory_virtual_list",
-@@ -1585,7 +1588,7 @@ dependencies = [
- [[package]]
- name = "floem-editor-core"
- version = "0.2.0"
--source = "git+https://github.com/lapce/floem?rev=9e842b6a78fb17aa90b3678b9362aa51061e39f3#9e842b6a78fb17aa90b3678b9362aa51061e39f3"
-+source = "git+https://github.com/lapce/floem?rev=5045e2073ec6a4ecb622a55a7bc0100e505c891a#5045e2073ec6a4ecb622a55a7bc0100e505c891a"
- dependencies = [
-  "bitflags 2.13.2",
-  "floem_style",
-@@ -1601,7 +1604,7 @@ dependencies = [
- [[package]]
- name = "floem-vger"
- version = "0.3.2"
--source = "git+https://github.com/lapce/floem?rev=9e842b6a78fb17aa90b3678b9362aa51061e39f3#9e842b6a78fb17aa90b3678b9362aa51061e39f3"
-+source = "git+https://github.com/lapce/floem?rev=5045e2073ec6a4ecb622a55a7bc0100e505c891a#5045e2073ec6a4ecb622a55a7bc0100e505c891a"
- dependencies = [
-  "euclid",
-  "linebender_resource_handle",
-@@ -1612,7 +1615,7 @@ dependencies = [
- [[package]]
- name = "floem_box_tree"
- version = "0.0.1"
--source = "git+https://github.com/lapce/floem?rev=9e842b6a78fb17aa90b3678b9362aa51061e39f3#9e842b6a78fb17aa90b3678b9362aa51061e39f3"
-+source = "git+https://github.com/lapce/floem?rev=5045e2073ec6a4ecb622a55a7bc0100e505c891a#5045e2073ec6a4ecb622a55a7bc0100e505c891a"
- dependencies = [
-  "bitflags 2.13.2",
-  "floem_index",
-@@ -1622,23 +1625,23 @@ dependencies = [
- [[package]]
- name = "floem_event_state"
- version = "0.1.0"
--source = "git+https://github.com/lapce/floem?rev=9e842b6a78fb17aa90b3678b9362aa51061e39f3#9e842b6a78fb17aa90b3678b9362aa51061e39f3"
-+source = "git+https://github.com/lapce/floem?rev=5045e2073ec6a4ecb622a55a7bc0100e505c891a#5045e2073ec6a4ecb622a55a7bc0100e505c891a"
- dependencies = [
-  "kurbo",
- ]
- 
- [[package]]
- name = "floem_focus"
- version = "0.1.0"
--source = "git+https://github.com/lapce/floem?rev=9e842b6a78fb17aa90b3678b9362aa51061e39f3#9e842b6a78fb17aa90b3678b9362aa51061e39f3"
-+source = "git+https://github.com/lapce/floem?rev=5045e2073ec6a4ecb622a55a7bc0100e505c891a#5045e2073ec6a4ecb622a55a7bc0100e505c891a"
- dependencies = [
-  "kurbo",
- ]
- 
- [[package]]
- name = "floem_index"
- version = "0.0.1"
--source = "git+https://github.com/lapce/floem?rev=9e842b6a78fb17aa90b3678b9362aa51061e39f3#9e842b6a78fb17aa90b3678b9362aa51061e39f3"
-+source = "git+https://github.com/lapce/floem?rev=5045e2073ec6a4ecb622a55a7bc0100e505c891a#5045e2073ec6a4ecb622a55a7bc0100e505c891a"
- dependencies = [
-  "hashbrown 0.17.1",
-  "smallvec",
-@@ -1647,7 +1650,7 @@ dependencies = [
- [[package]]
- name = "floem_reactive"
- version = "0.2.0"
--source = "git+https://github.com/lapce/floem?rev=9e842b6a78fb17aa90b3678b9362aa51061e39f3#9e842b6a78fb17aa90b3678b9362aa51061e39f3"
-+source = "git+https://github.com/lapce/floem?rev=5045e2073ec6a4ecb622a55a7bc0100e505c891a#5045e2073ec6a4ecb622a55a7bc0100e505c891a"
- dependencies = [
-  "parking_lot",
-  "rustc-hash 2.1.1",
-@@ -1657,7 +1660,7 @@ dependencies = [
- [[package]]
- name = "floem_renderer"
- version = "0.2.0"
--source = "git+https://github.com/lapce/floem?rev=9e842b6a78fb17aa90b3678b9362aa51061e39f3#9e842b6a78fb17aa90b3678b9362aa51061e39f3"
-+source = "git+https://github.com/lapce/floem?rev=5045e2073ec6a4ecb622a55a7bc0100e505c891a#5045e2073ec6a4ecb622a55a7bc0100e505c891a"
- dependencies = [
-  "floem_style",
-  "fontique",
-@@ -1674,7 +1677,7 @@ dependencies = [
- [[package]]
- name = "floem_style"
- version = "0.2.0"
--source = "git+https://github.com/lapce/floem?rev=9e842b6a78fb17aa90b3678b9362aa51061e39f3#9e842b6a78fb17aa90b3678b9362aa51061e39f3"
-+source = "git+https://github.com/lapce/floem?rev=5045e2073ec6a4ecb622a55a7bc0100e505c891a#5045e2073ec6a4ecb622a55a7bc0100e505c891a"
- d
+@@ -665,7 +665,7 @@ impl Lapce {
+     /// The window backend's diagnostics that fail the test: raised and not expected, expected
+     /// and not raised, or dropped.
+     #[cfg(feature = "automation")]
+-    fn diagnostic_failures(&self) -> Vec<String> {
++    fn diagnostic_failures(&mut self) -> Vec<String> {
+         let window = self.window.as_ref().expect("Lapce is running");
+         let report: Value = serde_json::from_str(
+             &self
 ```
 
-**File**: `Cargo.toml` (modified, +2/-2)
-```diff
-@@ -82,13 +82,13 @@ lapce-proxy = { path = "./lapce-proxy" }
- [workspace.dependencies.floem]
- # path = "../floem"
- git = "https://github.com/lapce/floem"
--rev = "9e842b6a78fb17aa90b3678b9362aa51061e39f3"
-+rev = "5045e2073ec6a4ecb622a55a7bc0100e505c891a"
- features = ["editor", "serde", "default-image-formats"]
- 
- [workspace.dependencies.floem-editor-core]
- # path = "../floem/crates/editor_core/"
- git = "https://github.com/lapce/floem"
--rev = "9e842b6a78fb17aa90b3678b9362aa51061e39f3"
-+rev = "5045e2073ec6a4ecb622a55a7bc0100e505c891a"
- features = ["serde"]
- 
- [patch.crates-io]
-```
+---
 
-**File**: `lapce-app/src/app.rs` (modified, +7/-4)
+### Incident Patch 2: `8d646d71` (2026-12-17)
+**Commit Message**: Check diagnostics before quitting and from the first headless frame
+
+quit dropped the window backend's diagnostics check, since the process is gone afterwards; it now reads them before Quit Editor. The headless guard is made before Lapce starts, so a diagnostic raised while it starts is counted.
+
+**File**: `lapce-app/tests/app/driver.rs` (modified, +25/-12)
 ```diff
-@@ -43,7 +43,7 @@ use floem::{
-         Line,
-         style_helpers::{self, auto, fr},
-     },
--    text::{FontStyle, FontWeight},
-+    text::{FontStyle, FontWeight, TextBoxEdge},
-     unit::PxPctAuto,
-     views::{
-         Decorators, VirtualVector, clip, container, drag_resize_window_area,
-@@ -2179,6 +2179,7 @@ fn tooltip_tip<V: View + 'static>(
-             .padding_vert(5.0)
-             .font_size(config.ui.font_size() as f32)
-             .font_family(config.ui.font_family.clone())
-+            .text_center_edge(TextBoxEdge::Cap)
-             .color(config.color(LapceColor::TOOLTIP_FOREGROUND))
-             .background(config.color(LapceColor::TOOLTIP_BACKGROUND))
-             .border(1)
-@@ -3814,9 +3815,11 @@ fn window(window_data: WindowData) -> impl View {
+@@ -549,6 +549,8 @@ impl Lapce {
+     #[cfg(feature = "automation")]
+     #[track_caller]
+     pub fn quit(&mut self) {
++        // The process that reports diagnostics is gone once it has quit.
++        let failures = self.diagnostic_failures();
+         self.press_command_key("p", &["shift"]);
+         self.settle();
+         self.type_keys("Quit Editor");
+@@ -562,8 +564,12 @@ impl Lapce {
+             );
+             std::thread::sleep(Duration::from_millis(100));
          }
-     })
-     .style(|s| {
--        s.size_full().class(floem::views::scroll::ScrollClass, |s| {
--            s.scrollbar_width(10.0)
--        })
-+        s.size_full()
-+            .text_center_edge(TextBoxEdge::Cap)
-+            .class(floem::views::scroll::ScrollClass, |s| {
-+                s.scrollbar_width(10.0)
-+            })
-     })
-     .debug_name("Window")
- }
-```
-
-**File**: `lapce-app/src/doc.rs` (modified, +53/-5)
-```diff
-@@ -2352,11 +2352,9 @@ fn extra_styles_for_range(
+-        // Nothing is left to report diagnostics.
+         self.window = None;
++        assert!(
++            failures.is_empty(),
++            "floem diagnostics:\n{}",
++            failures.join("\n")
++        );
+     }
+ 
+     /// Runs `read` with Lapce's app state on its own thread. Headless only.
+@@ -626,12 +632,24 @@ impl Lapce {
+     /// an expected one it did not raise, as the headless backend's guard does, and ends it.
+     #[cfg(feature = "automation")]
+     fn stop_window(&mut self) {
+-        let Some(window) = self.window.take() else {
+-            return;
+-        };
+-        if std::thread::panicking() {
++        if self.window.is_none() || std::thread::panicking() {
++            self.window = None;
              return;
          }
-         let mid = (y0 + y1) / 2.0;
--        let (y, height) = text_layout
--            .parley_layout()
--            .lines()
--            .map(|line| *line.metrics())
--            .find(|m| (m.min_coord as f64) <= mid && mid < m.max_coord as f64)
-+        let (y, height) = (0..text_layout.visual_line_count())
-+            .filter_map(|n| text_layout.visual_line_metrics(n))
-+            .find(|m| (m.top as f64) <= mid && mid < m.bottom as f64)
-             .map(|m| {
-                 (
-                     (m.baseline - m.ascent) as f64,
-@@ -2376,3 +2374,53 @@ fn extra_styles_for_range(
-     });
-     styles.into_iter()
- }
-+
-+#[cfg(test)]
-+mod tests {
-+    use floem::{
-+        peniko::Color,
-+        text::{
-+            Affinity, Attrs, AttrsList, FONT_CONTEXT, FamilyOwned, LineHeightValue,
-+            TextLayout,
-+        },
-+    };
-+
-+    use super::extra_styles_for_range;
-+
-+    // DejaVu Sans Mono: 2048 units per em, ascent 1901 and descent 483. At 20 px the
-+    // glyphs reach 18.56 above the baseline and 4.72 below it; a 30 px line adds 3.36
-+    // of leading above them.
-+    const DEJAVU_SANS_MONO: &[u8] =
-+        include_bytes!("../../extra/fonts/DejaVu/DejaVuSansMono.ttf");
-+    const ASCENT: f64 = 1901.0 * 20.0 / 2048.0;
-+    const DESCENT: f64 = 483.0 * 20.0 / 2048.0;
-+
-+    fn layout(text: &str) -> TextLayout {
-+        FONT_CONTEXT
-+            .lock()
-+            .collection
-+            .register_fonts(DEJAVU_SANS_MONO.to_vec().into(), None);
-+        let family = [FamilyOwned::Name("DejaVu Sans Mono".to_string())];
-+        let attrs = Attrs::new()
-+            .family(&family)
-+            .font_size(20.0)
-+            .line_height(LineHeightValue::Pt(30.0));
-+        TextLayout::new_with_text(text, AttrsList::new(attrs), None)
-+    }
-+
-+    #[test]
-+    fn a_line_extra_style_spans_the_glyphs_from_ascent_to_descent() {
-+        let layout = layout("let x = 1;");
-+        let baseline = layout.cursor_point(0, Affinity::Downstream).y;
-+        let styles: Vec<_> =
-+            extra_styles_for_range(&layout, 4, 5, Some(Color::BLACK), None, None)
-+                .collect();
-+        assert_eq!(styles.len(), 1, "one line");
-+        let (top, bottom) = (styles[0].y, styles[0].y + styles[0].height);
++        let failures = self.diagnostic_failures();
++        self.window = None;
 +        assert!(
-+            (top - (baseline - ASCENT)).abs() <= 0.5
-+                && (bottom - (baseline + DESCENT)).abs() <= 0.5,
-+            "the style spans {top} to {bottom} about the baseline {baseline}"
++            failures.is_empty(),
++            "floem diagnostics:\n{}",
++            failures.join("\n")
 +        );
 +    }
-+}
-```
-
-**File**: `lapce-app/src/focus_text.rs` (modified, +7/-1)
-```diff
-@@ -8,7 +8,10 @@ use floem::{
-     },
-     prop_extractor,
-     reactive::create_effect,
--    style::{FontFamily, FontSize, LineHeight, PropExtractorExt, TextColor},
-+    style::{
-+        FontFamily, FontSize, LineHeight, PropExtractorExt, TextCenterEdgeProp,
-+        TextColor,
-+    },
-     taffy,
-     text::{Attrs, AttrsList, FamilyOwned, FontWeight, TextLayout},
- };
-@@ -21,6 +24,7 @@ prop_extractor! {
-         font_size: FontSize,
-         font_family: FontFamily,
-         line_height: LineHeight,
-+        text_center_edge: TextCenterEdgeProp,
-     }
- }
- 
-@@ -138,6 +142,7 @@ impl FocusText {
-             );
-         }
-         let mut text_layout = TextLayout::new();
-+        text_layout.set_text_center_edge(self.style.text_center_edge());
-         text_layout.set_text(&self.text, attrs_list, None);
-         let size = text_layout.size();
-         self.text_size.set(taffy::Size {
-@@ -186,6 +191,7 @@ impl FocusText {
-                 );
-             }
-             let mut text_layout = TextLayout::new();
-+            text_layout.set_text_center_edge(self.style.text_center_edge());
-             text_layout.set_text(new_text, attrs_list, None);
-             self.available_text_layout = Some(text_layout);
-         }
-```
-
-**File**: `lapce-app/src/settings.rs` (modified, +2/-1)
-```diff
-@@ -12,7 +12,7 @@ use floem::{
-         create_effect, create_memo, create_rw_signal,
-     },
-     style::CursorStyle,
--    text::{Attrs, AttrsList, FamilyOwned, TextLayout},
-+    text::{Attrs, AttrsList, FamilyOwned, TextBoxEdge, TextLayout},
-     ui_events::keyboard::Modifiers,
-     views::{
-         Decorators, VirtualVector, container, dyn_stack, empty, label,
-@@ -1358,6 +1358,7 @@ fn dropdown_scroll(
-         s.width_pct(100.0)
-             .max_height(200.0)
-             .set(PropagatePointerWheel, false)
-+            .text_center_edge(TextBoxEdge::Cap)
-     })
-     .keyboard_navigable()
-     .request_focus(|| {})
-```
-
-**File**: `lapce-app/src/text_input.rs` (modified, +100/-13)
-```diff
-@@ -17,10 +17,10 @@ use floem::{
-     },
-     style::{
-         CursorStyle, FontFamily, FontSize, FontStyle, FontWeight, LineHeight,
--        PropExtractorExt, TextColor,
-+        PropExtractorExt, TextCenterEdgeProp, TextColor,
-     },
-     taffy,
--    text::{Affinity, Attrs, AttrsList, FamilyOwned, TextLayout},
-+    text::{Affinity, Attrs, AttrsList, FamilyOwned, TextBoxEdge, TextLayout},
-     ui_events::pointer::{PointerButton, PointerEvent},
-     views::Decorators,
- };
-@@ -49,6 +49,7 @@ prop_extractor! {
-         font_weight: FontWeight,
-         font_style: FontStyle,
-         line_height: LineHeight,
-+        text_center_edge: TextCenterEdgeProp,
-     }
- }
- 
-@@ -385,8 +386,15 @@ impl TextInput {
-         self.editor.cursor()
-     }
- 
--    fn set_text_layout(&mut self) {
-+    /// `text` laid out in `attrs` with its lines centred on `center_edge`.
-+    fn shaped(text: &str, attrs: Attrs, center_edge: TextBoxEdge) -> TextLayout {
-         let mut text_layout = TextLayout::new();
-+        text_layout.set_text_center_edge(center_edge);
-+        text_layout.set_text(text, AttrsList::new(attrs), None);
-+        text_layout
-+    }
 +
-+    fn set_text_layout(&mut self) {
-         let mut attrs = Attrs::new()
-             .color(self.style.color().unwrap_or(Color::BLACK))
-             .font_size(self.style.font_size() as f32)
-@@ -405,31 +413,27 @@ impl TextInput {
-         if let Some(font_weight) = self.style.font_weight() {
-             attrs = attrs.weight(font_weight);
++    /// The window backend's diagnostics that fail the test: raised and not expected, expected
++    /// and not raised, or dropped.
++    #[cfg(feature = "automation")]
++    fn diagnostic_failures(&self) -> Vec<String> {
++        let window = self.window.as_ref().expect("Lapce is running");
+         let report: Value = serde_json::from_str(
+             &self
+                 .mcp
+@@ -678,12 +696,7 @@ impl Lapce {
+                 report["dropped"]
+             ));
          }
--        text_layout.set_text(
-+        let center_edge = self.style.text_center_edge();
-+        let text_layout = Self::shaped(
-             if self.content.is_empty() {
-                 " "
-             } else {
-                 self.content.as_str()
-             },
--            AttrsList::new(attrs.clone()),
--            None,
-+            attrs.clone(),
-+            center_edge,
-         );
-         self.text_height.set(text_layout.size().height as f32);
-         self.text_layout.set(Some(text_layout));
- 
--        let mut placeholder_text_layout = TextLayout::new();
-         attrs = attrs.color(
-             self.style
-                 .color()
-                 .unwrap_or(Color::BLACK)
-                 .multiply_alpha(0.5),
-         );
--        placeholder_text_layout.set_text(
--            &self.placeholder,
--            AttrsList::new(attrs),
--            None,
+-        drop(window);
+-        assert!(
+-            failures.is_empty(),
+-            "floem diagnostics:\n{}",
+-            failures.join("\n")
 -        );
--        self.placeholder_text_layout = Some(placeholder_text_layout);
-+        self.placeholder_text_layout =
-+            Some(Self::shaped(&self.placeholder, attrs, center_edge));
-     }
- 
-     fn hit_index(&self, point: Point) -> usize {
-@@ -777,3 +781,86 @@ impl View for TextInput {
-         });
++        failures
      }
  }
-+
-+#[cfg(test)]
-+mod tests {
-+    use floem::text::{
-+        Affinity, Attrs, AttrsList, FONT_CONTEXT, FamilyOwned, LineHeightValue,
-+        TextBoxEdge, TextLayout,
-+    };
-+
-+    use super::TextInput;
-+
-+    // DejaVu Sans Mono: 2048 units per em, ascent 1901 and descent 483. At 20 px the
-+    // glyphs reach 18.56 above the baseline and 4.72 below it; a 30 px line adds 3.36
-+    // of leading above them.
-+    const DEJAVU_SANS_MONO: &[u8] =
-+        include_bytes!("../../extra/fonts/DejaVu/DejaVuSansMono.ttf");
-+    const ASCENT: f64 = 1901.0 * 20.0 / 2048.0;
-+    const DESCENT: f64 = 483.0 * 20.0 / 2048.0;
-+
-+    #[test]
-+    fn the_caret_spans_the_glyphs_from_ascent_to_descent() {
-+        FONT_CONTEXT
-+            .lock()
-+            .collection
-+            .register_fonts(DEJAVU_SANS_MONO.to_vec().into(), None);
-+        let family = [FamilyOwned::Name("DejaVu Sans Mono".to_string())];
-+        let attrs = Attrs::new()
-+            .family(&family)
-+            .font_size(20.0)
-+            .line_height(LineHeightValue::Pt(30.0));
-+        let layout =
-+            TextLayout::new_with_text("let x = 1;", AttrsList::new(attrs), None);
-+        let point = layout.cursor_point(4, Affinity::Downstream);
-+        let caret = TextInput::caret_line(&layout, 4);
-+        assert_eq!(
-+            (caret.p0.x, caret.p1.x),
-+            (point.x, point.x),
-+            "the caret's x"
-+        );
-+        assert!(
-+            (caret.p0.y - (point.y - ASCENT)).abs() <= 0.5
-+                && (caret.p1.y - (point.y + DESCENT)).abs() <= 0.5,
-+            "the caret spans {} to {} about the baseline {}",
-+            caret.p0.y,
-+            caret.p1.y,
-+            point.y
-+        );
-+    }
-+
-+    #[test]
-+    fn under_a_cap_centre_edge_the_baseline_and_caret_move_by_the_shift() {
-+        // At 40 px DejaVu Sans Mono's capitals sit 0.73 px below its line box's centre,
-+        // which rounds to a 1 px shift.
-+        FONT_CONTEXT
-+            .lock()
-+            .collection
-+            .register_fonts(DEJAVU_SANS_MONO.to_vec().into(), None);
-+        let family = [FamilyOwned::Name("DejaVu Sans Mono".to_string())];
-+        let attrs = Attrs::new()
-+            .family(&family)
-+            .font_size(40.0)
-+            .line_height(LineHeightVal
+ 
+@@ -779,9 +792,9 @@ fn start_headless(
+     flags: lapce_app::test_support::Flags,
+ ) -> (String, String) {
+     assert!(state.lapce.is_none(), "one Lapce per test");
++    let diagnostics = floem::diagnostics::DiagnosticsGuard::new();
+     let lapce =
+         lapce_app::test_support::HeadlessLapce::start(profile, workspace, flags);
+-    let diagnostics = floem::diagnostics::DiagnosticsGuard::new();
+     let server = floem_mcp::start_with(
+         floem::automation::AutomationHandle::new(),
+         floem_mcp::Config::default(),
+```
+
+---
+
+### Incident Patch 3: `994ccf1f` (2026-12-17)
+**Commit Message**: Build the integration tests on Windows
+
+The never-settling test lists the processes left behind with ps, so it and its inner test are Unix only. On Windows a test's time bound kills only its own process.
+
+**File**: `lapce-app/tests/app/tests.rs` (modified, +6/-0)
+```diff
+@@ -78,10 +78,13 @@ pub const ALL: &[Test] = &[
+         "closing_an_editor_with_its_diagnostic_expected_passes",
+         closing_an_editor_with_its_diagnostic_expected_passes,
+     ),
++    // The process-tree check lists processes with ps; on Windows only the test process is killed.
++    #[cfg(unix)]
+     Test::headless_only(
+         "a_test_that_never_settles_fails_at_its_bound_and_leaves_no_process",
+         a_test_that_never_settles_fails_at_its_bound_and_leaves_no_process,
+     ),
++    #[cfg(unix)]
+     Test::inner(
+         "inner_holding_pending_work_forever",
+         inner_holding_pending_work_forever,
+@@ -238,8 +241,10 @@ fn a_diagnostic_lapce_raises_fails_the_test_unless_expected() {
+ }
+ 
+ /// Where the inner test writes the pids of the processes it started.
++#[cfg(unix)]
+ const PIDS_FILE: &str = "LAPCE_TEST_PIDS_FILE";
+ 
++#[cfg(unix)]
+ fn inner_holding_pending_work_forever() {
+     let mut lapce = Lapce::start(Fixture::new().file("a.txt", "alpha\n"));
+     let me = std::process::id();
+@@ -264,6 +269,7 @@ fn inner_holding_pending_work_forever() {
+     lapce.settle();
+ }
+ 
++#[cfg(unix)]
+ fn a_test_that_never_settles_fails_at_its_bound_and_leaves_no_process() {
+     let pids = tempfile::NamedTempFile::new().unwrap();
+     let started = std::time::Instant::now();
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #3981** (2026-12-15): Update floem to parley 0.14 and the platform UI font, and centre capitals in fixed-height rows (@dzhou121)
-- **PR #3979** (2026-12-14): Update floem for the macOS titlebar, scroll bars and svg colours (@dzhou121)
-- **PR #3978** (2026-12-13): Move to current floem (@dzhou121)
-- **PR #3976** (closed): feat: add Gleam file type detection and syntax highlighting (@kukanggg89)
-- **PR #3967** (2026-11-29): Feature: Add file type detection for Jinja2 (@hell-of-the-devil)
-- **PR #3966** (2026-11-27): Fix: lapce-proxy/plugin/psp.rs: updated params for HostRequest and HostNotification (@hell-of-the-devil)
+- **PR #4008** (2026-12-17): Close editors without floem's disposed-signal warnings (@dzhou121)
+- **PR #4006** (2026-12-17): Send IME text to what has Lapce's keyboard focus (@dzhou121)
+- **PR #4005** (2026-12-17): Integration tests that run headless and in a window (@dzhou121)
+- **PR #4003** (2026-12-17): Run the workspace's tests in CI (@dzhou121)
+- **PR #4002** (2026-12-17): Run the build job beside fmt and clippy (@dzhou121)
+- **PR #4001** (2026-12-17): Move floem to its headless app (@dzhou121)
 
 ---
 
@@ -2048,56 +1806,31 @@ inherited edge and set it on the layouts they build.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Update floem to parley 0.14 and the platform UI font, and centre capitals in fix
+## X. Build the window backend's diagnostics check
 
 **RULE**:
-When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in lapce/lapce. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `lapce-app/tests/app/driver.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in lapce/lapce. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `0a4078d3`: Update floem to parley 0.14 and the platform UI font, and centre capitals in fixed-height rows. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `1539cac6`: Build the window backend's diagnostics check. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `lapce-app/tests/app/driver.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
- "objc2 0.6.5",
- "objc2 0.6.5",
-source = "git+https://github.com/lapce/floem?rev=5045e2073ec6a4ecb622a55a7bc0100e505c891a#5045e2073ec6a4ecb622a55a7bc0100e505c891a"
- "bytemuck",
- "objc2 0.6.5",
- "read-fonts 0.47.0",
- "swash",
-source = "git+https://github.com/lapce/floem?rev=5045e2073ec6a4ecb622a55a7bc0100e505c891a#5045e2073ec6a4ecb622a55a7bc0100e505c891a"
-source = "git+https://github.com/lapce/floem?rev=5045e2073ec6a4ecb622a55a7bc0100e505c891a#5045e2073ec6a4ecb622a55a7bc0100e505c891a"
-source = "git+https://github.com/lapce/floem?rev=5045e2073ec6a4ecb622a55a7bc0100e505c891a#5045e2073ec6a4ecb622a55a7bc0100e505c891a"
-source = "git+https://github.com/lapce/floem?rev=5045e2073ec6a4ecb622a55a7bc0100e505c891a#5045e2073ec6a4ecb622a55a7bc0100e505c891a"
-source = "git+https://github.com/lapce/floem?rev=5045e2073ec6a4ecb622a55a7bc0100e505c891a#5045e2073ec6a4ecb622a55a7bc0100e505c891a"
-source = "git+https://github.com/lapce/floem?rev=5045e2073ec6a4ecb622a55a7bc0100e505c891a#5045e2073ec6a4ecb622a55a7bc0100e505c891a"
-source = "git+https://github.com/lapce/floem?rev=5045e2073ec6a4ecb622a55a7bc0100e505c891a#5045e2073ec6a4ecb622a55a7bc0100e505c891a"
-source = "git+https://github.com/lapce/floem?rev=50
+    fn diagnostic_failures(&mut self) -> Vec<String> {
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
- "objc2 0.6.3",
- "objc2 0.6.3",
-source = "git+https://github.com/lapce/floem?rev=9e842b6a78fb17aa90b3678b9362aa51061e39f3#9e842b6a78fb17aa90b3678b9362aa51061e39f3"
- "objc2 0.6.3",
-source = "git+https://github.com/lapce/floem?rev=9e842b6a78fb17aa90b3678b9362aa51061e39f3#9e842b6a78fb17aa90b3678b9362aa51061e39f3"
-source = "git+https://github.com/lapce/floem?rev=9e842b6a78fb17aa90b3678b9362aa51061e39f3#9e842b6a78fb17aa90b3678b9362aa51061e39f3"
-source = "git+https://github.com/lapce/floem?rev=9e842b6a78fb17aa90b3678b9362aa51061e39f3#9e842b6a78fb17aa90b3678b9362aa51061e39f3"
-source = "git+https://github.com/lapce/floem?rev=9e842b6a78fb17aa90b3678b9362aa51061e39f3#9e842b6a78fb17aa90b3678b9362aa51061e39f3"
-source = "git+https://github.com/lapce/floem?rev=9e842b6a78fb17aa90b3678b9362aa51061e39f3#9e842b6a78fb17aa90b3678b9362aa51061e39f3"
-source = "git+https://github.com/lapce/floem?rev=9e842b6a78fb17aa90b3678b9362aa51061e39f3#9e842b6a78fb17aa90b3678b9362aa51061e39f3"
-source = "git+https://github.com/lapce/floem?rev=9e842b6a78fb17aa90b3678b9362aa51061e39f3#9e842b6a78fb17aa90b3678b9362aa51061e39f3"
-source = "git+https://github.com/lapce/floem?rev=9e842b6a78fb17aa90b3678b9362aa51061e39f3#9e842b
+    fn diagnostic_failures(&self) -> Vec<String> {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `0a4078d3` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `1539cac6` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

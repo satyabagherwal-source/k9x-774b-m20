@@ -1,38 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-17T22:44:48.999Z",
-  "total_cycles_completed": 18688,
-  "total_learnings_persisted": 18688,
-  "total_rules_promoted": 15891,
+  "last_updated": "2026-12-17T22:58:51.750Z",
+  "total_cycles_completed": 18692,
+  "total_learnings_persisted": 18692,
+  "total_rules_promoted": 15897,
   "history": [
-    {
-      "timestamp": "2026-12-17T05:55:22.457Z",
-      "repository": "aws/aws-cdk",
-      "learningId": "learn-github-aws-aws-cdk",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-17T05:55:23.870Z",
-      "repository": "projectdiscovery/nuclei",
-      "learningId": "learn-github-projectdiscovery-nuclei",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-17T06:07:02.245Z",
-      "repository": "huihui-ai/Huihui-Qwen3.8-27B-abliterated-GGUF",
-      "learningId": "learn-huggingface-huihui-ai-huihui-qwen3-8-27b-abliterated-gguf",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-17T06:07:12.426Z",
-      "repository": "infracost/infracost",
-      "learningId": "learn-github-infracost-infracost",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-17T06:19:19.509Z",
       "repository": "thinkingmachines/Inkling-2-Small",
@@ -1403,6 +1375,34 @@
       "repository": "RediSearch/RediSearch",
       "learningId": "learn-github-redisearch-redisearch",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-17T22:57:29.269Z",
+      "repository": "lapce/lapce",
+      "learningId": "learn-github-lapce-lapce",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-17T22:57:32.995Z",
+      "repository": "ParthJadhav/app-store-screenshots",
+      "learningId": "learn-github-parthjadhav-app-store-screenshots",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-17T22:57:41.235Z",
+      "repository": "dragonflydb/dragonfly",
+      "learningId": "learn-github-dragonflydb-dragonfly",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-17T22:58:51.750Z",
+      "repository": "inclusionAI/LingSante-3.1-air-VL",
+      "learningId": "learn-huggingface-inclusionai-lingsante-3-1-air-vl",
+      "promotedRulesCount": 3,
       "status": "PROMOTED"
     }
   ]

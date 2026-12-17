@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-17T22:44:57.832Z",
-  "total_records": 4334,
+  "last_updated": "2026-12-17T22:59:31.053Z",
+  "total_records": 4340,
   "domains": {
     "A": {
       "total": 47,
@@ -1553,7 +1553,7 @@
       ]
     },
     "F": {
-      "total": 198,
+      "total": 201,
       "record_ids": [
         "DOM-F-C060CCE1",
         "DOM-F-83D565C2",
@@ -1752,7 +1752,10 @@
         "DOM-F-F0BE80AF",
         "DOM-F-51F59368",
         "domain_intelligence-design-intelligence-touchlab-kampkit-core-invariants",
-        "domain_intelligence-design-intelligence-touchlab-kampkit-learnings-core-invariants"
+        "domain_intelligence-design-intelligence-touchlab-kampkit-learnings-core-invariants",
+        "domain_intelligence-design-intelligence-inclusionai-lingsante-3-1-air-vl-core-invariants",
+        "DOM-F-B2512E73",
+        "domain_intelligence-design-intelligence-hf-inclusionai-lingsante-3-1-air-vl-learnings-core-invariant"
       ]
     },
     "G": {
@@ -3961,7 +3964,7 @@
       ]
     },
     "K": {
-      "total": 353,
+      "total": 356,
       "record_ids": [
         "DOM-K-353B93D6",
         "DOM-K-76C43650",
@@ -4315,7 +4318,10 @@
         "domain_intelligence-quality-verification-intelligence-ouch-org-ouch-core-invariants",
         "domain_intelligence-quality-verification-intelligence-ouch-org-ouch-learnings-core-invariants",
         "domain_intelligence-quality-verification-intelligence-fission-fission-core-invariants",
-        "domain_intelligence-quality-verification-intelligence-fission-fission-learnings-core-invariants"
+        "domain_intelligence-quality-verification-intelligence-fission-fission-learnings-core-invariants",
+        "domain_intelligence-quality-verification-intelligence-lapce-lapce-core-invariants",
+        "domain_intelligence-quality-verification-intelligence-dragonflydb-dragonfly-core-invariants",
+        "domain_intelligence-quality-verification-intelligence-lapce-lapce-learnings-core-invariants"
       ]
     },
     "L": {
@@ -72714,8 +72720,8 @@
       "title": "Technical Construction Intelligence: ParthJadhav/app-store-screenshots Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-parthjadhav-app-store-screenshots-technical-construction-intelligence-parthjadha.md",
       "repository": "ParthJadhav/app-store-screenshots",
-      "content_hash": "bdea4c831185043955fd2a3149285cbd47d9e468a301316472600edeb5bad37e",
-      "created_at": "2026-12-14T15:34:19.680Z"
+      "content_hash": "7423845582c0434caf439460b62b1cc6b87bb63007bec950c449285596ff5b6d",
+      "created_at": "2026-12-17T22:57:33.695Z"
     },
     "domain_intelligence-technical-construction-intelligence-parthjadhav-app-store-screenshots-learnings-": {
       "record_id": "domain_intelligence-technical-construction-intelligence-parthjadhav-app-store-screenshots-learnings-",
@@ -72723,8 +72729,8 @@
       "title": "Technical Construction Intelligence: parthjadhav-app-store-screenshots-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-parthjadhav-app-store-screenshots-learnings-technical-construction-intelligence-.md",
       "repository": "parthjadhav-app-store-screenshots-learnings",
-      "content_hash": "830dceba39fd3b8edd982f5496bddf424c136c03c0f1332a6dfc901890cad788",
-      "created_at": "2026-12-14T15:34:31.562Z"
+      "content_hash": "cfeae6fae00582f7192ad1bdd5e2a58a53eaaa4ba71733524f7bb4d77a3133d8",
+      "created_at": "2026-12-17T22:59:31.053Z"
     },
     "DOM-K-5F7F04B9": {
       "record_id": "DOM-K-5F7F04B9",
@@ -77443,6 +77449,85 @@
       "repository": "sxyazi-yazi-learnings",
       "content_hash": "82f4d497c987dc63a51561602026edfe556e602afd3d41054a109bd6456d98be",
       "created_at": "2026-12-17T22:30:46.501Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-lapce-lapce-core-invariants": {
+      "record_id": "domain_intelligence-quality-verification-intelligence-lapce-lapce-core-invariants",
+      "domain_letter": "K",
+      "title": "Quality & Verification Intelligence: lapce/lapce Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-lapce-lapce-quality-verification-intelligence-lapce-lapce-core-invariants.md",
+      "repository": "lapce/lapce",
+      "content_hash": "227ecc0c1ea43f56bf366b964023565d0bdbb841cae509048bdd606c32edec2b",
+      "created_at": "2026-12-17T22:57:29.933Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-dragonflydb-dragonfly-core-invariants": {
+      "record_id": "domain_intelligence-quality-verification-intelligence-dragonflydb-dragonfly-core-invariants",
+      "domain_letter": "K",
+      "title": "Quality & Verification Intelligence: dragonflydb/dragonfly Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-dragonflydb-dragonfly-quality-verification-intelligence-dragonflydb-dragonfly-co.md",
+      "repository": "dragonflydb/dragonfly",
+      "content_hash": "4df22c0e4c59abd79efd4a6c0b5081eaf834ecdfec66e9ce93266445d5727893",
+      "created_at": "2026-12-17T22:57:41.892Z"
+    },
+    "domain_intelligence-design-intelligence-inclusionai-lingsante-3-1-air-vl-core-invariants": {
+      "record_id": "domain_intelligence-design-intelligence-inclusionai-lingsante-3-1-air-vl-core-invariants",
+      "domain_letter": "F",
+      "title": "Design Intelligence: inclusionAI/LingSante-3.1-air-VL Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-hf-inclusionai-lingsante-3-1-air-vl-design-intelligence-inclusionai-lingsante-3-.md",
+      "repository": "inclusionAI/LingSante-3.1-air-VL",
+      "content_hash": "01917f4320b0a78455a5e80933a983594b2410deba159c051dde2b579cadddd2",
+      "created_at": "2026-12-17T22:58:52.514Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-lapce-lapce-learnings-core-invariants": {
+      "record_id": "domain_intelligence-quality-verification-intelligence-lapce-lapce-learnings-core-invariants",
+      "domain_letter": "K",
+      "title": "Quality & Verification Intelligence: lapce-lapce-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-lapce-lapce-learnings-quality-verification-intelligence-lapce-lapce-learnings-co.md",
+      "repository": "lapce-lapce-learnings",
+      "content_hash": "d6d068f9dc32718b592e47da98f26bc213dc1c17642444a1833329641ad60e3a",
+      "created_at": "2026-12-17T22:58:57.093Z"
+    },
+    "DOM-F-B2512E73": {
+      "record_id": "DOM-F-B2512E73",
+      "domain_letter": "F",
+      "domain_id": "design",
+      "domain_name": "Design Intelligence",
+      "secondary_domains": [],
+      "title": "Late-Stage SwiGLU Gradient Explosion in Deep Hybrid Layers (BUG-LING-02)",
+      "content": "Do not rely solely on RMSNorm to restrain activation drift in ultra-deep MoE backbones; apply explicit activation ceilings in late layers.",
+      "content_hash": "10b5c01e6bc4c8e6079af4c988df809e2bec3edbe1dd4d76a3f180c60ff721ee",
+      "summary": "Unconstrained SwiGLU acts as a cubic-like polynomial amplifier for high-magnitude tokens. In deeper MoE layers, activation scale accelerates -> Do not rely solely on RMSNorm to restrain activation drift in ultra-deep MoE backbones; apply explicit activation ceilings in late layers.",
+      "provenance": {
+        "source_uri": "project://hf-inclusionai-lingsante-3.1-air-vl/hf-inclusionai-lingsante-3.1-air-vl-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-17T22:58:57.643Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-inclusionai-lingsante-3.1-air-vl)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "`config.json`: `\"expert_swiglu_limit_list\": [0, ..., 0, 4, 4, 4, 4, 4, 4, 4]`, `\"share_expert_swiglu_limit_list\": [0, ..., 0, 5, 5, 5, 5, 5, 5, 7, 7]`."
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.75,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-17T22:59:26.848Z"
+    },
+    "domain_intelligence-design-intelligence-hf-inclusionai-lingsante-3-1-air-vl-learnings-core-invariant": {
+      "record_id": "domain_intelligence-design-intelligence-hf-inclusionai-lingsante-3-1-air-vl-learnings-core-invariant",
+      "domain_letter": "F",
+      "title": "Design Intelligence: hf-inclusionai-lingsante-3.1-air-vl-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-hf-inclusionai-lingsante-3-1-air-vl-learnings-design-intelligence-hf-inclusionai.md",
+      "repository": "hf-inclusionai-lingsante-3.1-air-vl-learnings",
+      "content_hash": "f1842e0d2428a239b378346d8f6c1780bf193e176b15f318edaf1e38328d0352",
+      "created_at": "2026-12-17T22:59:28.328Z"
     }
   }
 }

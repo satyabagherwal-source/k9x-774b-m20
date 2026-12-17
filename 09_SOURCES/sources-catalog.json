@@ -6123,10 +6123,10 @@
     "repository": "dragonflydb/dragonfly",
     "platform": "github",
     "sourceUrl": "https://github.com/dragonflydb/dragonfly",
-    "sourceVersion": "17e7cfaa",
+    "sourceVersion": "36773a14",
     "license": "NOASSERTION",
-    "contentHash": "a074640c56e504f9dd928af51a6b87131b2f403335f5548c83460766f4154e6d",
-    "lastHarvestedAt": "2026-12-16T17:43:35.270Z",
+    "contentHash": "294e932de352c888b726d9ab20940ee55aa647f22509e28a0b9f4d8069889461",
+    "lastHarvestedAt": "2026-12-17T22:57:41.228Z",
     "learningId": "learn-github-dragonflydb-dragonfly"
   },
   "danielpetho-fancy": {
@@ -7913,10 +7913,10 @@
     "repository": "lapce/lapce",
     "platform": "github",
     "sourceUrl": "https://github.com/lapce/lapce",
-    "sourceVersion": "0a4078d3",
+    "sourceVersion": "c3657fbc",
     "license": "Apache-2.0",
-    "contentHash": "2ad307cdf50180ba12e77f63c5c553e9ec85963215ff8ea8e63a06724e3f7b44",
-    "lastHarvestedAt": "2026-12-16T06:26:04.277Z",
+    "contentHash": "b2d813c7be8bff1ac31d43a5978fe5a17b54408d20e120057138bd7a1599599c",
+    "lastHarvestedAt": "2026-12-17T22:57:29.262Z",
     "learningId": "learn-github-lapce-lapce"
   },
   "sindresorhus-gifski": {
@@ -7963,10 +7963,10 @@
     "repository": "ParthJadhav/app-store-screenshots",
     "platform": "github",
     "sourceUrl": "https://github.com/ParthJadhav/app-store-screenshots",
-    "sourceVersion": "3d80fb04",
+    "sourceVersion": "70ead1e5",
     "license": "MIT",
-    "contentHash": "c4b6ff08e111dcaf146bbee39766b26fd49a74425467aba767e573ca31216ffa",
-    "lastHarvestedAt": "2026-12-14T15:34:19.101Z",
+    "contentHash": "f8da3196f104b3d94e42a46381cf2d53d2974377431e595ae65f2c7b33163520",
+    "lastHarvestedAt": "2026-12-17T22:57:32.989Z",
     "learningId": "learn-github-parthjadhav-app-store-screenshots"
   },
   "juanpe-about-swiftui": {
@@ -13445,8 +13445,8 @@
     "sourceUrl": "https://huggingface.co/inclusionAI/LingSante-3.1-air-VL",
     "sourceVersion": "hf-inclusionai-lingsante-3.1-air-vl",
     "license": "Open-Source",
-    "contentHash": "d0f0083e2e4c2325865826c349cd7dbb8382ea52a1c223b66062daab7ece5489",
-    "lastHarvestedAt": "2026-12-09T17:07:51.836Z",
+    "contentHash": "e090a9b7372f52eb8bcce370011aff26ac5d3a4dfe06ae36ba51e72e74bced6d",
+    "lastHarvestedAt": "2026-12-17T22:58:51.744Z",
     "learningId": "learn-huggingface-inclusionai-lingsante-3-1-air-vl"
   },
   "hf-thinkingmachines-tml-d24-varloop-research": {

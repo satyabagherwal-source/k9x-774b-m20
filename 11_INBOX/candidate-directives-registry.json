@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-17T22:44:57.405Z",
+  "last_updated": "2026-12-17T22:59:30.731Z",
   "directives": [
     {
       "id": "CD-001",
@@ -162001,6 +162001,88 @@
       "source_repo": "zulip-zulip",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-2C5AA3-email-mirror-fix-the-text-of-attached-em.md",
+      "staged_date": "2026-12-17"
+    },
+    {
+      "id": "CD-V9G0",
+      "directive_title": "Build the window backend's diagnostics check",
+      "source_repo": "lapce-lapce-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-V9G0-build-the-window-backend-s-diagnostics-check.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-17",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-VZMY",
+      "directive_title": "Block incomplete screenshot downloads and partial ZIP exports",
+      "source_repo": "parthjadhav-app-store-screenshots-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-VZMY-block-incomplete-screenshot-downloads-and-partial-zip-exports.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-17",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-TNFC",
+      "directive_title": "bound negative COUNT in HRANDFIELD/ZRANDMEMBER/SRANDMEMBER",
+      "source_repo": "dragonflydb/dragonfly",
+      "source_commit": "36773a14",
+      "staged_file": "11_INBOX/candidate-directives/CD-TNFC-bound-negative-count-in-hrandfield-zrandmember-srandmember.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-17",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-REV-8DBCAE",
+      "directive_title": "Build the window backend's diagnostics check",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "lapce-lapce",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-8DBCAE-build-the-window-backend-s-diagnostics-c.md",
+      "staged_date": "2026-12-17"
+    },
+    {
+      "id": "CD-REV-AD53C8",
+      "directive_title": "Top-K Group Bias Overflow Under Extreme Sigmoidal Logit Variance (BUG-LING-01)",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "hf-inclusionai-lingsante-3.1-air-vl",
+      "domain_letter": "M",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-AD53C8-top-k-group-bias-overflow-under-extreme-.md",
+      "staged_date": "2026-12-17"
+    },
+    {
+      "id": "CD-VX0O",
+      "directive_title": "Upper-Layer SwiGLU Activation Clamping for Deep MoE Networks",
+      "source_repo": "hf-inclusionai-lingsante-3.1-air-vl-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-VX0O-upper-layer-swiglu-activation-clamping-for-deep-moe-networks.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-17",
+      "domain_letter": "F"
+    },
+    {
+      "id": "CD-VX0P",
+      "directive_title": "Modality-Isolated MRoPE Dimension-Packing Invariant",
+      "source_repo": "hf-inclusionai-lingsante-3.1-air-vl-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-VX0P-modality-isolated-mrope-dimension-packing-invariant.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-17",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-REV-198D63",
+      "directive_title": "Block incomplete screenshot downloads and partial ZIP exports",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "parthjadhav-app-store-screenshots",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-198D63-block-incomplete-screenshot-downloads-an.md",
       "staged_date": "2026-12-17"
     }
   ]

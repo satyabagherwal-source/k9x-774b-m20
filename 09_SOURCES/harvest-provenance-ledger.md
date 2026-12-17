@@ -19901,3 +19901,8 @@ Every entry in this ledger must capture:
 | `learn-github-genkit-ai-genkit` | `https://github.com/genkit-ai/genkit` | `d0a2883e` | Multi-dimensional audit evidence | 2026-12-17T22:30:41.290Z |
 | `learn-huggingface-memtensor-memt-1-0-pro` | `https://huggingface.co/MemTensor/MemT-1.0-Pro` | `hf-memtens` | Multi-dimensional audit evidence | 2026-12-17T22:44:34.368Z |
 | `learn-github-redisearch-redisearch` | `https://github.com/RediSearch/RediSearch` | `d4caeed0` | Multi-dimensional audit evidence | 2026-12-17T22:44:48.991Z |
+| `learn-github-lapce-lapce` | `https://github.com/lapce/lapce` | `c3657fbc` | Multi-dimensional audit evidence | 2026-12-17T22:57:29.262Z |
+| `learn-github-parthjadhav-app-store-screenshots` | `https://github.com/ParthJadhav/app-store-screenshots` | `70ead1e5` | Multi-dimensional audit evidence | 2026-12-17T22:57:32.989Z |
+| `learn-github-dragonflydb-dragonfly` | `https://github.com/dragonflydb/dragonfly` | `36773a14` | Multi-dimensional audit evidence | 2026-12-17T22:57:41.228Z |
+| `learn-huggingface-inclusionai-lingsante-3-1-air-vl` | `https://huggingface.co/inclusionAI/LingSante-3.1-air-VL` | `hf-inclusi` | Multi-dimensional audit evidence | 2026-12-17T22:58:51.744Z |
+| `learn-dom-f-b2512e73` | `project://hf-inclusionai-lingsante-3.1-air-vl` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-inclusionai-lingsante-3.1-air-vl-learnings.md` | 2026-12-17T22:59:26.903Z |

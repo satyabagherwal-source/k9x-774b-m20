@@ -2,9 +2,9 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-17T21:36:22.793Z",
+  "updated_at": "2026-12-17T22:59:26.898Z",
   "statistics": {
-    "total_nodes": 1060,
+    "total_nodes": 1061,
     "total_edges": 379,
     "domain_distribution": {
       "D": 519,
@@ -14,7 +14,7 @@
       "K": 91,
       "L": 29,
       "G": 1,
-      "F": 66,
+      "F": 67,
       "B": 12,
       "E": 3,
       "I": 22,
@@ -23627,6 +23627,28 @@
       ],
       "created_at": "2026-12-17T21:36:22.793Z",
       "updated_at": "2026-12-17T21:36:22.793Z"
+    },
+    "DOM-F-B2512E73": {
+      "id": "DOM-F-B2512E73",
+      "domain": "F",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Late-Stage SwiGLU Gradient Explosion in Deep Hybrid Layers (BUG-LING-02)",
+      "summary": "Unconstrained SwiGLU acts as a cubic-like polynomial amplifier for high-magnitude tokens. In deeper MoE layers, activation scale accelerates -> Do not rely solely on RMSNorm to restrain activation drift in ultra-deep MoE backbones; apply explicit activation ceilings in late layers.",
+      "confidence": 0.75,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://hf-inclusionai-lingsante-3.1-air-vl/hf-inclusionai-lingsante-3.1-air-vl-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-17T22:58:57.643Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-inclusionai-lingsante-3.1-air-vl)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "F",
+        "Design Intelligence"
+      ],
+      "created_at": "2026-12-17T22:59:26.898Z",
+      "updated_at": "2026-12-17T22:59:26.898Z"
     }
   },
   "edges": [

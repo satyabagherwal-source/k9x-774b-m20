@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-17T22:44:49.003Z",
+  "last_updated": "2026-12-17T22:58:51.754Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -9306,14 +9306,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-dragonflydb-dragonfly",
-      "content_hash": "a074640c56e504f9dd928af51a6b87131b2f403335f5548c83460766f4154e6d",
-      "verified_at": "2026-12-16T17:43:35.279Z",
+      "content_hash": "294e932de352c888b726d9ab20940ee55aa647f22509e28a0b9f4d8069889461",
+      "verified_at": "2026-12-17T22:57:41.238Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T17:43:35.279Z"
+      "last_updated": "2026-12-17T22:57:41.238Z"
     },
     "danielpetho/fancy": {
       "repository": "danielpetho/fancy",
@@ -11901,14 +11901,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-lapce-lapce",
-      "content_hash": "2ad307cdf50180ba12e77f63c5c553e9ec85963215ff8ea8e63a06724e3f7b44",
-      "verified_at": "2026-12-16T06:26:04.295Z",
+      "content_hash": "b2d813c7be8bff1ac31d43a5978fe5a17b54408d20e120057138bd7a1599599c",
+      "verified_at": "2026-12-17T22:57:29.271Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T06:26:04.295Z"
+      "last_updated": "2026-12-17T22:57:29.271Z"
     },
     "sindresorhus/Gifski": {
       "repository": "sindresorhus/Gifski",
@@ -11976,14 +11976,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-parthjadhav-app-store-screenshots",
-      "content_hash": "c4b6ff08e111dcaf146bbee39766b26fd49a74425467aba767e573ca31216ffa",
-      "verified_at": "2026-12-14T15:34:19.109Z",
+      "content_hash": "f8da3196f104b3d94e42a46381cf2d53d2974377431e595ae65f2c7b33163520",
+      "verified_at": "2026-12-17T22:57:32.997Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-14T15:34:19.109Z"
+      "last_updated": "2026-12-17T22:57:32.997Z"
     },
     "Juanpe/About-SwiftUI": {
       "repository": "Juanpe/About-SwiftUI",
@@ -20286,14 +20286,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-inclusionai-lingsante-3-1-air-vl",
-      "content_hash": "d0f0083e2e4c2325865826c349cd7dbb8382ea52a1c223b66062daab7ece5489",
-      "verified_at": "2026-12-09T17:07:51.848Z",
+      "content_hash": "e090a9b7372f52eb8bcce370011aff26ac5d3a4dfe06ae36ba51e72e74bced6d",
+      "verified_at": "2026-12-17T22:58:51.753Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T17:07:51.848Z"
+      "last_updated": "2026-12-17T22:58:51.753Z"
     },
     "thinkingmachines/TML-d24-varloop-research": {
       "repository": "thinkingmachines/TML-d24-varloop-research",

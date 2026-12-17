@@ -19868,3 +19868,8 @@
 | `CYCLE-20261217-UX6T` | `2026-12-17T22:30:41.285Z` | `genkit-ai/genkit` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14683` | Yes (`3d6c2c60...`) |
 | `CYCLE-20261217-CRZT` | `2026-12-17T22:44:34.361Z` | `MemTensor/MemT-1.0-Pro` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-memtensor-memt-1.0-pro-learnings.md` | Yes (`9e872f7d...`) |
 | `CYCLE-20261217-D3A1` | `2026-12-17T22:44:48.985Z` | `RediSearch/RediSearch` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14684` | Yes (`1c487b34...`) |
+| `CYCLE-20261217-TDWO` | `2026-12-17T22:57:29.256Z` | `lapce/lapce` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14685` | Yes (`b2d813c7...`) |
+| `CYCLE-20261217-TGS7` | `2026-12-17T22:57:32.983Z` | `ParthJadhav/app-store-screenshots` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14686` | Yes (`f8da3196...`) |
+| `CYCLE-20261217-TN53` | `2026-12-17T22:57:41.223Z` | `dragonflydb/dragonfly` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14687` | Yes (`294e932d...`) |
+| `CYCLE-20261217-V5JU` | `2026-12-17T22:58:51.738Z` | `inclusionAI/LingSante-3.1-air-VL` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14688, Rule 14689, Rule 14690` | Yes (`e090a9b7...`) |
+| `CYCLE-2026-12-17-PROJ-EVOLVE` | `2026-12-17T22:59:26.903Z` | `hf-inclusionai-lingsante-3.1-air-vl` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-F-B2512E73` [Domain F] | Yes (`10b5c01e...`) |

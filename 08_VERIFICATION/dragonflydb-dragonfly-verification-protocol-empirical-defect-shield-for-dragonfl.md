@@ -4,22 +4,22 @@
 {
   "source_repository": "dragonflydb/dragonfly",
   "source_url": "https://github.com/dragonflydb/dragonfly",
-  "source_version": "17e7cfaa",
+  "source_version": "36773a14",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-16T17:43:35.619Z",
+  "timestamp": "2026-12-17T22:57:41.593Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-dragonflydb-dragonfly",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [dragonflydb/dragonfly](https://github.com/dragonflydb/dragonfly) (Revision: `17e7cfaa`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-16T17:43:35.619Z`  
+> **Provenance**: Harvested from [dragonflydb/dragonfly](https://github.com/dragonflydb/dragonfly) (Revision: `36773a14`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-17T22:57:41.593Z`  
 > **Learning ID**: `learn-github-dragonflydb-dragonfly`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `dragonflydb/dragonfly` (Commit: `17e7cfaa`)
+- **Target Repository**: `dragonflydb/dragonfly` (Commit: `36773a14`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dragonflydb-dragonfly-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/dragonflydb/dragonfly](https://github.com/dragonflydb/dragonfly))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-16T17:43:33.750Z  
+> **Harvest Timestamp**: 2026-12-17T22:57:39.523Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: A modern replacement for Redis and Memcached
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 32045 stars
+- **Stars / Engagement**: 32047 stars
 
 ---
 
@@ -2334,910 +2334,1030 @@ class Segment {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `2c0a4d7c` (2026-12-16)
-**Commit Message**: fix(server): preserve runnable hops and yield during buffered serialization (#8984)
+### Incident Patch 1: `e56ec2f5` (2026-12-17)
+**Commit Message**: fix(server): bound negative COUNT in HRANDFIELD/ZRANDMEMBER/SRANDMEMBER (#8653)
 
-fix(server): replay deferred transaction polls and yield during snapshot writes
+A negative COUNT (with-duplicates mode) sized an allocation/result directly from
+its magnitude with no upper bound, so a tiny command against a one-element
+collection could force a multi-GB allocation and OOM the instance. The MPOP
+COUNT bound from #8130 was never applied to the RAND family.
 
-Replay interrupted out-of-order and blocking hops in FIFO order when a continuation
-or an unarmed queue head stalls a scan. Keep one reference per deferred hop on each
-shard and unlink it when it runs so a reused transaction queues at the back.
+- Reject COUNT below -kMaxRandCount (64K) in all three commands; the
+  positive/unique path stays clamped to the collection size. This also rejects
+  INT_MIN before abs()/std::abs() can overflow on it.
+- Add a regression test per family: over-limit negative -> error, INT_MIN ->
+  error (not crash), at-limit allowed, positive still clamped to size.
 
-Update Helio from a4249b3d to 3b16a638 for romange/helio#715. FiberQueue fills
-freed slots with parked producers' tasks in FIFO order before running a batch.
-The queue's uninterrupted run budget increases from 1 ms to 2 ms.
+Signed-off-by: Josip Stanesic <[REDACTED_EMAIL]>
+Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-Yield after publishing a snapshot chunk when the mutation fiber has run for 1 ms.
-This lets the writer and I/O progress even when the output buffer has room.
-
-Remove the unused CancelScheduledTx API, which could release a read's locks before
-its callback ran. Cover replay order, transaction reuse, lifetimes and snapshot yields.
-
-Signed-off-by: Roman Gershman <[REDACTED_EMAIL]>
-
-**File**: `helio` (modified, +1/-1)
+**File**: `src/server/family_utils.h` (modified, +6/-0)
 ```diff
-@@ -1 +1 @@
--Subproject commit a4249b3db2b31858ad10ed420d4b7646593ecd1c
-+Subproject commit 3b16a6384176f169127d8b58b2c2c8abde6746d2
+@@ -30,6 +30,12 @@ typedef struct streamCG streamCG;
+ 
+ namespace dfly {
+ 
++// Upper bound on a negative COUNT (with-duplicates mode) for the RAND-family commands
++// (HRANDFIELD/ZRANDMEMBER/SRANDMEMBER). The magnitude otherwise sizes an allocation directly, so
++// an unbounded value is a memory-amplification DoS; 64K selections is well beyond any reasonable
++// use. Larger magnitudes are rejected with an error.
++inline constexpr int kMaxRandCount = 1 << 16;
++
+ struct ExpiryOption {
+   ExpT type = ExpT::EX;
+   std::optional<int64_t> value;
 ```
 
-**File**: `src/server/engine_shard.cc` (modified, +36/-21)
+**File**: `src/server/hset_family.cc` (modified, +4/-0)
 ```diff
-@@ -438,7 +438,10 @@ void EngineShard::Shutdown() {
+@@ -1614,6 +1614,10 @@ void CmdHRandField(CmdArgParser parser, CommandContext* cmd_cntx) {
+   if (!parser.Finalize())
+     return rb->SendError(parser.TakeError().MakeReply());
  
-   queue_.Shutdown();
-   queue2_.Shutdown();
--  deferred_polls_.clear();  // release while the shard's thread-local state is still alive
++  if (count < -kMaxRandCount) {
++    return rb->SendError(absl::StrCat("COUNT magnitude exceeds the maximum of ", kMaxRandCount));
++  }
 +
-+  // Release while the shard's thread-local state is still alive.
-+  while (deferred_tail_)
-+    TakeDeferredPoll(deferred_tail_);
-   DCHECK(!fiber_heartbeat_periodic_.IsJoinable());
-   DCHECK(!fiber_shard_handler_periodic_.IsJoinable());
- }
-@@ -572,19 +575,32 @@ void EngineShard::DestroyThreadLocal() {
-   VLOG(1) << "Shard reset " << shard_id;
- }
- 
-+void EngineShard::DeferPoll(Transaction* trans) {
-+  if (!trans->LinkDeferredPoll(shard_id_, deferred_tail_))
-+    return;  // Already deferred on this shard.
-+
-+  intrusive_ptr_add_ref(trans);
-+  deferred_tail_ = trans;
-+}
-+
-+boost::intrusive_ptr<Transaction> EngineShard::TakeDeferredPoll(Transaction* trans) {
-+  Transaction* prev = trans->UnlinkDeferredPoll(shard_id_);
-+  DCHECK(prev || deferred_tail_ == trans);
-+  if (deferred_tail_ == trans)
-+    deferred_tail_ = prev;
-+  return boost::intrusive_ptr<Transaction>(trans, false);  // adopt DeferPoll's reference
-+}
-+
- void EngineShard::PollExecution(const char* context, Transaction* trans) {
--  // Only one transaction can run at a time, so we have to abort the Poll while running_tx is
--  // suspended. Running tx issues a follow up Poll is needs_repoll_ was set
-   if (running_tx_) {
--    // Check that trans doesn't need processing or is guaranteed to be found via txq/continuation
--    DCHECK(trans == nullptr || !trans->DEBUG_IsArmedInShard(shard_id())  // tx was already disarmed
--           || trans->DEBUG_GetTxqPosInShard(shard_id()) != TxQueue::kEnd ||
--           continuation_trans_ == trans || trans->IsBlockedInShard(shard_id()));
--
--    // A repoll without trans does not reach blocked transactions, so their polls are kept.
--    // Duplicates are harmless: replaying a transaction that is no longer armed is a no-op.
--    if (trans && trans->IsBlockedInShard(shard_id()))
--      deferred_polls_.emplace_back(trans);
-+    uint16_t mask = trans ? trans->ArmedMaskInShard(shard_id()) : 0;
-+    DCHECK(!mask || trans->DEBUG_GetTxqPosInShard(shard_id()) != TxQueue::kEnd ||
-+           continuation_trans_ == trans || (mask & Transaction::WAS_SUSPENDED));
-+
-+    // A generic repoll misses blocked hops outside txq and out-of-order hops behind a
-+    // continuation or an unarmed head. Keep the same polls we would disarm directly below.
-+    if (mask & Transaction::kDirectPollMask)
-+      DeferPoll(trans);
-     needs_repoll_ = true;
-     return;
-   }
-@@ -601,13 +617,13 @@ void EngineShard::PollExecutionIfDeferred() {
-   // Replayed polls can be interrupted again. A running callback or poll replays them when done.
-   // Any deferred poll can be replayed: a transaction awakened on this shard never meets an
-   // active continuation, since NotifyPending wakes none while one is active and the tx queue
--  // starts none while one is awakened. A stale entry is not armed anymore, so its replay is a
--  // no-op.
-+  // starts none while one is awakened.
-   while (running_tx_ == nullptr && poll_depth_ == 0) {
--    if (!deferred_polls_.empty()) {
--      boost::intrusive_ptr<Transaction> trans = std::move(deferred_polls_.back());
--      deferred_polls_.pop_back();
--      PollExecutionInternal("repoll", trans.get());
-+    if (deferred_tail_) {
-+      // RunInShard unlinks the hop even if a queue scan claims it before replay.
-+      Transaction* head = deferred_tail_->NextDeferredPoll(shard_id_);
-+      DCHECK(head->ArmedMaskInShard(shard_id_) & Transaction::kDirectPollMask);
-+      PollExecutionInternal("repoll", head);
-     } else if (std::exchange(needs_repoll_, false)) {
-       PollExecutionInternal("repoll", nullptr);
-     } else {
-@@ -632,9 +648,8 @@ void EngineShard::PollExecutionInternal(const char* context, Transaction* trans)
-   // 2. WAS_SUSPENDED -> Suspended transactions are run to clean up and finalize blocking keys
-   // 3. OUT_OF_ORDER -> Transactions without conflicting keys can run earlier than their position in
-   // txq is reached
--  uint16_t flags = Transaction::AWAKED_Q | Transaction::WAS_SUSPENDED | Transaction::OUT_OF_ORDER;
--  auto [trans_mask, disarmed] =
--      trans ? trans->DisarmInShardWhen(sid, flags) : make_pair(uint16_t(0), false);
-+  auto [trans_mask, disarmed] = trans ? trans->DisarmInShardWhen(sid, Transaction::kDirectPollMask)
-+                                      : make_pair(uint16_t(0), false);
- 
-   if (trans && trans_mask == 0)  // If not armed, it means that this poll task expired
-     return;
+   auto cb = [&](Transaction* t, EngineShard* shard) -> OpResult<StringVec> {
+     auto& db_slice = t->GetDbSlice(shard->shard_id());
+     DbContext db_context = t->GetDbContext();
 ```
 
-**File**: `src/server/engine_shard.h` (modified, +6/-5)
-```diff
-@@ -4,8 +4,6 @@
- 
- #pragma once
- 
--#include <absl/container/inlined_vector.h>
--
- #include <array>
- #include <boost/smart_ptr/intrusive_ptr.hpp>
- 
-@@ -102,6 +100,9 @@ class EngineShard {
-   // Call after running inlined to keep progress on the transaction queue if it was interrupted
-   void PollExecutionIfDeferred();
- 
-+  // Unlink a pending poll on this shard and transfer its owning reference to the caller.
-+  boost::intrusive_ptr<Transaction> TakeDeferredPoll(Transaction* trans);
-+
-   // Returns transaction queue.
-   TxQueue* txq() {
-     return &txq_;
-@@ -316,6 +317,7 @@ class EngineShard {
-   EngineShard(util::ProactorBase* pb, mi_heap_t* heap);
- 
-   void PollExecutionInternal(const char* context, Transaction* trans);
-+  void DeferPoll(Transaction* trans);
- 
-   // blocks the calling fiber.
-   void Shutdown();  // called before destructing EngineShard.
-@@ -367,9 +369,8 @@ class EngineShard {
-   Transaction* running_tx_ = nullptr;
-   bool needs_repoll_ = false;  // set when running_tx_ interrupted a PollExecution call
- 
--  // Dropped polls of blocked transactions, which a repoll without trans can't reach.
--  // Owning: a stale entry can outlive its hop.
--  absl::InlinedVector<boost::intrusive_ptr<Transaction>, 4> deferred_polls_;
-+  // Circular FIFO with one owning reference per deferred hop, even across repeated polls.
-+  Transaction* deferred_tail_ = nullptr;
- 
-   std::string continuation_debug_id_;
-   unsigned poll_depth_ = 0;  // PollExecutionInternal calls in progress
-```
-
-**File**: `src/server/multi_test.cc` (modified, +0/-57)
-```diff
-@@ -206,63 +206,6 @@ TEST_F(MultiTxTest, MultiUnlock) {
-     EXPECT_FALSE(IsLocked(0, key));
- }
- 
--// Test that CancelScheduledTx successfully cancels a multi-shard transaction
--// that has been scheduled and armed but not yet executed on any shard.
--TEST_F(MultiTxTest, CancelScheduledTx) {
--  // Set initial values on keys spanning multiple shards.
--  Run({"mset", kKeySid0, "v0", kKeySid1, "v1", kKeySid2, "v2"});
--
--  // Suspend all shards with a global transaction. This prevents any other transaction
--  // from executing, ensuring the MSET stays armed but unexecuted.
--  TransactionSuspension suspension;
--  pp_->at(0)->Await([&] { suspension.Start(); });
--
--  // Launch MSET on a fiber. It will schedule and arm but block in run_barrier_.Wait()
--  // because the global suspension transaction holds all shards.
--  auto mset_fb = pp_->at(0)->LaunchFiber([&] {
--    Run("mset_client", {"MSET", kKeySid0, "new0", kKeySid1, "new1", kKeySid2, "new2"});
--  });
--
--  // Wait for the MSET transaction to be scheduled.
--  Transaction* mset_tx = nullptr;
--  ExpectConditionWithinTimeout([&] {
--    bool ready = false;
--    pp_->at(0)->Await([&] {
--      mset_tx = GetTransaction("mset_client");
--      ready = mset_tx != nullptr && mset_tx->IsScheduled();
--    });
--    return ready;
--  });
--
--  // Cancel the MSET transaction from proactor 0.
--  bool cancelled = false;
--  pp_->at(0)->Await([&] { cancelled = mset_tx->CancelScheduledTx(); });
--  EXPECT_TRUE(cancelled);
--
--  // Release the suspension so everything can proceed.
--  pp_->at(0)->Await([&] { suspension.Terminate(); });
--
--  mset_fb.Join();
--
--  // Verify the MSET's values did NOT take effect.
--  EXPECT_EQ(Run({"get", kKeySid0}), "v0");
--  EXPECT_EQ(Run({"get", kKeySid1}), "v1");
--  EXPECT_EQ(Run({"get", kKeySid2}), "v2");
--
--  // Verify no locks are held.
--  EXPECT_FALSE(IsLocked(0, kKeySid0));
--  EXPECT_FALSE(IsLocked(0, kKeySid1));
--  EXPECT_FALSE(IsLocked(0, kKeySid2));
--
--  // Verify tx queues are empty.
--  atomic_bool tx_empty{true};
--  shard_set->RunBriefInParallel([&](EngineShard* shard) {
--    if (!shard->txq()->Empty())
--      tx_empty.store(false);
--  });
--  EXPECT_TRUE(tx_empty);
--}
--
- TEST_F(MultiTest, MultiGlobalCommands) {
-   ASSERT_THAT(Run({"set", "key", "val"}), "OK");
- 
-```
-
-**File**: `src/server/rdb_test.cc` (modified, +39/-0)
+**File**: `src/server/hset_family_test.cc` (modified, +24/-0)
 ```diff
 @@ -21,6 +21,7 @@ extern "C" {
- #include <filesystem>
- #include <fstream>
- 
-+#include "base/cycle_clock.h"
- #include "base/flags.h"
- #include "base/gtest.h"
- #include "base/hash.h"
-@@ -45,6 +46,7 @@ extern "C" {
- #endif
- #include "server/serializer_commons.h"
- #include "server/server_state.h"
-+#include "server/snapshot.h"
+ #include "core/oah_map.h"
+ #include "facade/facade_test.h"
+ #include "server/dflycmd.h"
++#include "server/family_utils.h"
+ #include "server/journal/journal.h"
+ #include "server/journal/serializer.h"
  #include "server/test_utils.h"
- #include "strings/human_readable.h"
- 
-@@ -4026,6 +4028,43 @@ TEST_F(RdbTest, SnapshotEgressThrottle) {
-   EXPECT_GT(t_lim, t_base * 3);
+@@ -1216,6 +1217,29 @@ TEST_F(HSetFamilyTest, HGetExErrors) {
+   EXPECT_THAT(Run({"HGETEX", "strkey", "FIELDS", "1", "f"}), ErrArg("WRONGTYPE"));
  }
  
-+TEST_F(RdbTest, BufferedMutationYieldsAfterCpuSlice) {
-+  absl::FlagSaver fs;
-+  ASSERT_EQ(Run({"config", "set", "serialization_max_chunk_size", "1024"}), "OK");
-+  ASSERT_EQ(Run({"config", "set", "snapshot_output_buffer_limit", "1mb"}), "OK");
-+  ASSERT_EQ(Run({"set", "key", string(4096, 'a')}), "OK");
++TEST_F(HSetFamilyTest, HRandFieldNegativeCountBound) {
++  // Regression: a negative COUNT (with-duplicates) must not size an allocation by its unbounded
++  // magnitude. Magnitudes above kMaxRandCount are rejected at parse time, before any allocation;
++  // valid magnitudes and positive counts are unaffected.
++  Run({"HSET", "k", "a", "0"});
 +
-+  auto sid = Shard("key", shard_set->size());
-+  pp_->at(sid)->Await([&] {
-+    struct Sink : SliceSnapshot::SnapshotDataConsumerInterface {
-+      void ConsumeData(string, ExecutionState*) override {
-+        consumed = true;
-+      }
-+      void Finalize() override {
-+      }
-+      bool consumed = false;
-+    } sink;
-+
-+    ExecutionState cntx;
-+    DbContext ctx{&namespaces->GetDefaultNamespace(), 0, GetCurrentTimeMs()};
-+    auto& db = ctx.GetDbSlice(sid);
-+    SliceSnapshot snapshot(CompressionMode::NONE, &db, &sink, &cntx, DflyVersion::CURRENT_VER);
-+    auto* lock = EngineShard::tlocal()->shard_lock();
-+    lock->Acquire(IntentLock::EXCLUSIVE);
-+    snapshot.Start(false, SliceSnapshot::SnapshotFlush::kAllow);
-+    lock->Release(IntentLock::EXCLUSIVE);
-+
-+    // Exhaust this fiber's slice without letting traversal reach the bucket. The chunk fits in
-+    // the buffer, so only a cooperative yield lets the writer run before FindMutable returns.
-+    while (ThisFiber::GetRunningTimeCycles() < base::CycleClock::FromUsec(1500)) {
-+    }
-+    std::ignore = db.FindMutable(ctx, "key");
-+    EXPECT_EQ(snapshot.GetStats().buckets_on_change, 1u);
-+    EXPECT_TRUE(sink.consumed);
-+    snapshot.WaitSnapshotting();
-+  });
++  // Over the bound -> rejected (no allocation, no OOM).
++  EXPECT_THAT(Run({"hrandfield", "k", "-200000000"}),
++              ErrArg("COUNT magnitude exceeds the maximum"));
++  EXPECT_THAT(Run({"hrandfield", "k", "-" + std::to_string(dfly::kMaxRandCount + 1)}),
++              ErrArg("COUNT magnitude exceeds the maximum"));
++  // INT32_MIN previously hit abs() signed-overflow UB; now rejected, never a crash.
++  EXPECT_THAT(Run({"hrandfield", "k", "-2147483648"}),
++              ErrArg("COUNT magnitude exceeds the maximum"));
++  // At the bound -> allowed (duplicates).
++  EXPECT_THAT(Run({"hrandfield", "k", "-" + std::to_string(dfly::kMaxRandCount)}).GetVec(),
++              SizeIs(dfly::kMaxRandCount));
++  // A small negative COUNT still returns duplicates.
++  EXPECT_THAT(Run({"hrandfield", "k", "-4"}).GetVec(), ElementsAre("a", "a", "a", "a"));
++  // Positive COUNT stays clamped to the hash size and is never rejected.
++  EXPECT_THAT(Run({"hrandfield", "k", "1000000"}).GetVec(), ElementsAre("a"));
 +}
 +
- // With an output buffer, writes to buckets the traversal has not reached yet queue their
- // inline-serialized chunks instead of waiting for the sink. Save in DF format with values above
- // serialization_max_chunk_size, so those buckets are handed over in several chunks, with the
+ TEST_F(HSetFamilyTest, RandomFieldAllExpired) {
+   TEST_current_time_ms = kMemberExpiryBase * 1000;
+   for (int i = 0; i < 10; ++i) {
 ```
 
-**File**: `src/server/snapshot.cc` (modified, +5/-0)
+**File**: `src/server/set_family.cc` (modified, +5/-0)
 ```diff
-@@ -305,6 +305,11 @@ std::error_code SliceSnapshot::ConsumeBigValueChunk(std::string data) {
+@@ -1382,6 +1382,11 @@ void CmdSRandMember(CmdArgParser parser, CommandContext* cmd_cntx) {
+   if (!parser.Finalize())
+     return cmd_cntx->SendError(parser.TakeError().MakeReply());
  
-   HandleFlushData(std::move(data));
-   ++ServerState::tlocal()->stats.big_value_preemptions;
++  if (count < -kMaxRandCount) {
++    return cmd_cntx->SendError(
++        absl::StrCat("COUNT magnitude exceeds the maximum of ", kMaxRandCount));
++  }
 +
-+  // Buffer capacity bounds bytes, not CPU time. Give I/O and the writer a turn at a safe
-+  // chunk boundary, without pacing a mutation like traversal or waiting for the sink.
-+  if (OnMutationPath() && ThisFiber::GetRunningTimeCycles() >= base::CycleClock::FromUsec(1000))
-+    ThisFiber::Yield();
-   return {};
- }
- 
+   cmn::BackedArguments vals;
+   auto cb = [&](Transaction* t, EngineShard* shard) {
+     return OpRandMember(t->GetOpArgs(shard), key, count, &vals);
 ```
 
-**File**: `src/server/transaction.cc` (modified, +36/-67)
+**File**: `src/server/set_family_test.cc` (modified, +18/-0)
 ```diff
-@@ -7,6 +7,7 @@
- #include <absl/strings/match.h>
- 
- #include <memory>
-+#include <utility>
- 
- #include "base/flags.h"
+@@ -9,6 +9,7 @@
  #include "base/logging.h"
-@@ -605,7 +606,12 @@ bool Transaction::RunInShard(EngineShard* shard, bool allow_q_removal) {
-   CHECK(cb_ptr_) << DebugId();
+ #include "core/oah_set.h"
+ #include "facade/facade_test.h"
++#include "server/family_utils.h"
+ #include "server/test_utils.h"
  
-   unsigned idx = SidToId(shard->shard_id());
--  auto& sd = shard_data_[idx];
-+  PerShardData& sd = shard_data_[idx];
+ extern "C" {
+@@ -260,6 +261,23 @@ TEST_F(SetFamilyTest, SRandMemberRestoredEmptySet) {
+   EXPECT_THAT(Run({"srandmember", "es"}), ArgType(RespExpr::NIL));
+ }
+ 
++TEST_F(SetFamilyTest, SRandMemberNegativeCountBound) {
++  // Regression: an unbounded negative COUNT must not drive the result allocation.
++  Run({"SADD", "s", "a"});
 +
-+  // A queue scan or continuation can claim this hop before replay. Unlink it before the
-+  // coordinator can reuse the transaction, and use its reference to guard the barrier decrement.
-+  auto guard = sd.deferred_poll.IsLinked() ? shard->TakeDeferredPoll(this)
-+                                           : boost::intrusive_ptr<Transaction>(this);
- 
-   sd.stats.total_runs++;
- 
-@@ -689,7 +695,7 @@ bool Transaction::RunInShard(EngineShard* shard, bool allow_q_removal) {
-     }
-   }
- 
--  FinishHop();  // From this point on we can not access 'this'.
-+  run_barrier_.Dec();  // As in FinishHop, the coordinator can now reuse the transaction.
-   return is_concluding;
- }
- 
-@@ -1060,71 +1066,6 @@ void Transaction::Conclude() {
-   Execute(std::move(cb), true);
- }
- 
--bool Transaction::CancelScheduledTx() {
--  // For safety reasons we don't cancel those - requires more investigation
--  if (IsGlobal())
--    return false;
--
--  DCHECK(coordinator_state_ & COORD_SCHED);
--  bool is_safe = cid_->IsReadOnly();
--
--  // First, try to clear all is_armed flags
--  std::bitset<1024> disarmed_shards;
--  IterateActiveShards([&](auto& sd, ShardId i) {
--    if (sd.is_armed.exchange(false, memory_order_acquire))
--      disarmed_shards.set(i);
--  });
--
--  // Issue PollExecutions to shards that were disarmed
--  auto poll_disarmed = [this, &disarmed_shards](bool rearm) {
--    IterateActiveShards([&](auto& sd, ShardId i) {
--      if (disarmed_shards.test(i)) {
--        use_count_.fetch_add(1, memory_order_relaxed);
--        shard_set->Add(i, [this, rearm] {
--          EngineShard::tlocal()->PollExecution(rearm ? "cancel_rearm" : "cancel_cancel",
--                                               rearm ? this : nullptr);
--          intrusive_ptr_release(this);
--        });
--      }
--    });
--  };
--
--  // For mutable transctions we can cancel only if all shards can be stopped.
--  // Reads do not cause any inconsistencies if stopped mid-read, so any condition is ok
--  unsigned disarmed_cnt = disarmed_shards.count();
--  if (disarmed_cnt == unique_shard_cnt_ || is_safe) {
--    // Cancel the transaction
--    auto is_active = [this](uint32_t i) { return IsActive(i); };
--    shard_set->RunBriefInParallel([this](EngineShard* shard) { CancelShardCb(shard); }, is_active);
--    coordinator_state_ = (coordinator_state_ & ~COORD_SCHED) | COORD_CANCELLED;
--
--    // Signal the run_barrier_ for all shards we disarmed so the coordinator unblocks.
--    for (unsigned i = 0; i < disarmed_cnt; i++)
--      run_barrier_.Dec();
--
--    // Issue polls after cancels (like in schedule)
--    poll_disarmed("cancel_cancel");
--
--    // If readonly and some shards already ran, wait for them to finish naturally.
--    if (disarmed_cnt < unique_shard_cnt_)
--      run_barrier_.Wait();
--
--    return true;
--  } else {
--    // Rearm to ensure atomicity of execution on all shards
--    std::atomic_thread_fence(memory_order_release);
--    IterateActiveShards([&](auto& sd, ShardId i) {
--      if (disarmed_shards.test(i)) {
--        sd.is_armed.store(true, memory_order_relaxed);
--      }
--    });
--
--    // Submit poll tasks for re-armed shards so they get picked up.
--    poll_disarmed("cancel_rearm");
--    return false;
--  }
--}
--
- void Transaction::Refurbish() {
-   txid_ = 0;
-   coordinator_state_ = 0;
-@@ -1221,6 +1162,34 @@ pair<uint16_t, bool> Transaction::DisarmInShardWhen(ShardId sid, uint16_t releva
-   return {0, false};
- }
- 
-+bool Transaction::LinkDeferredPoll(ShardId sid, Transaction* tail) {
-+  DeferredPoll& poll = GetDeferredPoll(sid);
-+  if (poll.IsLinked())
-+    return false;
-+
-+  if (tail) {
-+    DeferredPoll& tail_poll = tail->GetDeferredPoll(sid);
-+    DCHECK(tail_poll.IsLinked());
-+    poll = {tail, tail_poll.next};
-+    poll.next->GetDeferredPoll(sid).prev = this;
-+    tail_poll.next = this;
-+  } else {
-+    poll = {this, this};
-+  }
-+  return true;
++  EXPECT_THAT(Run({"srandmember", "s", "-200000000"}),
++              ErrArg("COUNT magnitude exceeds the maximum"));
++  EXPECT_THAT(Run({"srandmember", "s", "-" + std::to_string(dfly::kMaxRandCount + 1)}),
++              ErrArg("COUNT magnitude exceeds the maximum"));
++  EXPECT_THAT(Run({"srandmember", "s", "-2147483648"}),
++              ErrArg("COUNT magnitude exceeds the maximum"));
++  EXPECT_THAT(Run({"srandmember", "s", "-" + std::to_string(dfly::kMaxRandCount)}).GetVec(),
++              SizeIs(dfly::kMaxRandCount));
++  EXPECT_THAT(Run({"srandmember", "s", "-4"}).GetVec(), ElementsAre("a", "a", "a", "a"));
++  // Positive COUNT stays clamped to the set size.
++  EXPECT_THAT(Run({"srandmember", "s", "1000000"}).GetVec(), ElementsAre("a"));
 +}
 +
-+Transaction* Transaction::UnlinkDeferredPoll(ShardId sid) {
-+  DeferredPoll poll = std::exchange(GetDeferredPoll(sid), {});
-+  DCHECK(poll.IsLinked() && poll.prev);
-+  if (poll.next == this)
-+    return nullptr;
-+
-+  poll.prev->GetDeferredPoll(sid).next = poll.next;
-+  poll.next->GetDeferredPoll(sid).prev = poll.prev;
-+  return poll.prev;
-+}
-+
- bool Transaction::IsActive(ShardId sid) const {
-   if (unique_shard_cnt_ == 0)  // Not initialized
-     return false;
+ TEST_F(SetFamilyTest, SRandMember) {
+   // Test IntSet
+   Run({"sadd", "x", "1", "2", "3"});
 ```
 
-**File**: `src/server/transaction.h` (modified, +33/-14)
+**File**: `src/server/zset_family.cc` (modified, +4/-0)
 ```diff
-@@ -176,6 +176,9 @@ class Transaction {
-     AWAKED_Q = 1 << 5,  // Whether it was awakened (by NotifySuspended())
-   };
+@@ -2733,6 +2733,10 @@ void CmdZRandMember(CmdArgParser parser, CommandContext* cmd_cntx) {
  
-+  // These hops can run even when the transaction queue cannot advance.
-+  static constexpr uint16_t kDirectPollMask = AWAKED_Q | WAS_SUSPENDED | OUT_OF_ORDER;
-+
-   struct Guard {
-     explicit Guard(Transaction* tx);
-     ~Guard();
-@@ -239,15 +242,6 @@ class Transaction {
-   // Must be called from coordinator thread.
-   void CancelBlocking(const std::function<OpStatus(ArgSlice)>&);
+   RETURN_ON_PARSE_ERROR(parser, cmd_cntx);
  
--  // Attempt to cancel a scheduled transaction that has been armed (hop dispatched).
--  // Tries to atomically disarm all active shards. If all shards are successfully disarmed,
--  // the transaction is cancelled and removed from shard queues. If any shard already executed
--  // (couldn't be disarmed), re-arms the previously disarmed shards so the transaction
--  // completes normally.
--  // Returns true if the transaction was successfully cancelled.
--  // Must be called from the coordinator thread after DispatchHop() but before run_barrier_.Wait().
--  bool CancelScheduledTx();
--
-   // Prepare a squashed hop on given shards.
-   // Only compatible with multi modes that acquire all locks ahead - global and lock_ahead.
-   void PrepareSquashedMultiHop(const CommandId* cid, absl::FunctionRef<bool(ShardId)> enabled);
-@@ -295,10 +289,22 @@ class Transaction {
-   // Returns if the transaction spans this shard. Safe only when the transaction is armed.
-   bool IsActive(ShardId sid) const;
- 
--  // Whether the transaction is armed on this shard while blocked (suspended or awakened).
--  bool IsBlockedInShard(ShardId sid) const {
-+  // As in DisarmInShard, but leave the hop armed for a later poll.
-+  uint16_t ArmedMaskInShard(ShardId sid) const {
-     const auto& sd = shard_data_[SidToId(sid)];
--    return sd.is_armed.load(std::memory_order_acquire) && (sd.local_mask & WAS_SUSPENDED);
-+    return sd.is_armed.load(std::memory_order_acquire) ? sd.local_mask : 0;
++  if (count < -kMaxRandCount) {
++    return rb->SendError(absl::StrCat("COUNT magnitude exceeds the maximum of ", kMaxRandCount));
 +  }
 +
-+  // Only the owning shard may access these links. Append after tail (null for an empty
-+  // queue). Return false if this hop is already queued, preserving its original position.
-+  [[nodiscard]] bool LinkDeferredPoll(ShardId sid, Transaction* tail);
-+
-+  // Remove this hop and return its predecessor, or null if the queue is now empty.
-+  [[nodiscard]] Transaction* UnlinkDeferredPoll(ShardId sid);
-+
-+  // The successor of the tail is the first deferred transaction on this shard.
-+  Transaction* NextDeferredPoll(ShardId sid) const {
-+    return shard_data_[SidToId(sid)].deferred_poll.next;
-   }
- 
-   // Whether shard sid woke this blocking transaction.
-@@ -430,6 +436,20 @@ class Transaction {
-   }
- 
-  private:
-+  struct DeferredPoll {
-+    Transaction* prev = nullptr;
-+    Transaction* next = nullptr;
-+
-+    // A single queued hop links to itself. Only unqueued hops have null links.
-+    bool IsLinked() const {
-+      return next != nullptr;
-+    }
-+  };
-+
-+  DeferredPoll& GetDeferredPoll(ShardId sid) {
-+    return shard_data_[SidToId(sid)].deferred_poll;
-+  }
-+
-   struct alignas(64) PerShardData {
-     PerShardData() {
-     }
-@@ -457,8 +477,7 @@ class Transaction {
-       unsigned total_runs = 0;  // total number of runs
-     } stats;
- 
--    // Prevent "false sharing" between cache lines: occupy a full cache line (64 bytes)
--    char pad[64 - 7 * sizeof(uint32_t) - sizeof(Stats)];
-+    DeferredPoll deferred_poll;
+   const auto cb = [&](Transaction* t, EngineShard* shard) {
+     return OpRandMember(count, params, t->GetOpArgs(shard), key);
    };
+```
+
+**File**: `src/server/zset_family_test.cc` (modified, +19/-0)
+```diff
+@@ -9,6 +9,7 @@
+ #include "base/gtest.h"
+ #include "base/logging.h"
+ #include "facade/facade_test.h"
++#include "server/family_utils.h"
+ #include "server/test_utils.h"
  
-   static_assert(sizeof(PerShardData) == 64);  // cacheline
+ using namespace testing;
+@@ -241,6 +242,24 @@ TEST_F(ZSetFamilyTest, ZRem) {
+   EXPECT_THAT(Run({"zrange", "x", "(-inf", "(+inf", "byscore"}), RespElementsAre("a"));
+ }
+ 
++TEST_F(ZSetFamilyTest, ZRandMemberNegativeCountBound) {
++  // Regression: an unbounded negative COUNT must not drive the result allocation.
++  Run({"ZADD", "z", "1", "a"});
++
++  EXPECT_THAT(Run({"zrandmember", "z", "-200000000"}),
++              ErrArg("COUNT magnitude exceeds the maximum"));
++  EXPECT_THAT(Run({"zrandmember", "z", "-" + std::to_string(dfly::kMaxRandCount + 1)}),
++              ErrArg("COUNT magnitude exceeds the maximum"));
++  // INT_MIN previously hit std::abs() signed-overflow UB; now rejected, never a crash.
++  EXPECT_THAT(Run({"zrandmember", "z", "-2147483648"}),
++              ErrArg("COUNT magnitude exceeds the maximum"));
++  EXPECT_THAT(Run({"zrandmember", "z", "-" + std::to_string(dfly::kMaxRandCount)}).GetVec(),
++              SizeIs(dfly::kMaxRandCount));
++  EXPECT_THAT(Run({"zrandmember", "z", "-4"}).GetVec(), ElementsAre("a", "a", "a", "a"));
++  // Positive COUNT stays clamped to the set size.
++  EXPECT_THAT(Run({"zrandmember", "z", "1000000"}).GetVec(), ElementsAre("a"));
++}
++
+ TEST_F(ZSetFamilyTest, ZRandMember) {
+   auto resp = Run({"ZAdd", "x", "1", "a", "2", "b", "3", "c"});
+   EXPECT_THAT(resp, IntArg(3));
 ```
 
 ---
 
-### Incident Patch 2: `65691ea7` (2026-12-16)
-**Commit Message**: fix(server): Avoid bumping invalidated entries in cache mode (#8983)
+### Incident Patch 2: `96a505f3` (2026-12-16)
+**Commit Message**: test(fakeredis): sync the fakeredis test suite with fakeredis-py v2.41.0 (#8961)
 
-fix(server): Avoid bumping invalidated entries
+Copy the tests from fakeredis-py v2.41.0 and bump fakeredis to ^2.41.0, redis-py to >=8.1 and
+jsonpath-ng to 1.8.0 (fakeredis 2.41 reads Index.indices, which jsonpath-ng 1.7.0 lacks). Move
+the dragonfly-only tests to test_dragonfly_local/ and document how to update the suite.
 
-In cache mode at the end of a callback, all fetched items are
-potentially bumped up. The sequence is roughly:
+Add a dragonfly_skips.py pytest plugin next to test/, where CI can import it, that skips the
+listed real-server variants, each with its reason, only once the server turns out to be
+dragonfly. It fails the run on an entry whose test no longer exists and matches the listed ids
+against each part of a parametrized id. It skips:
+- tests where dragonfly main already differs from what fakeredis emulates, including the SORT
+  divergence tests that #8900 made obsolete;
+- test_dragonfly/ tests that pin the last release, where main now keeps shard channels apart
+  (#8906), flattens ZPOPMIN/ZPOPMAX without COUNT and pairs ZUNION/ZINTER WITHSCORES under
+  RESP3 (#8841, #8861), replies to INCRBYFLOAT/HINCRBYFLOAT with a bulk string (#8861) and no
+  longer checks the SMOVE destination of a missing source (#8875), all as Redis does;
+- the RESP3
 
-- validate that item exists
-- run change callbacks if any, on that item
-- bump up the iterator
-
-However after step 2 the iterator may have been invalidated or another
-entry might have taken the position, for example FlushSlots will
-register a callback that deletes keys belonging to flushed slots, and it
-might delete the same entry as the one to be bumped up in step 3.
-
-Such a bump can for example promote a deleted entry from stash to
-regular bucket, corrupting the state and making a key unreachable after
-the bump, because buckets track entries using bitmask, and the
-corruption causes bitmask to appear empty even though the key is in
-there.
-
-A side effect can be a crash in tiered storage paths, where a key is in
-the cool queue ie both in db and on disk (tiered storage file). When we
-try to reclaim memory under pressure this cool queue items are evicted,
-and a precondition is that the item in cool queue must also be in the
-db. But as mentioned before the buck
-
-**File**: `src/server/cluster/cluster_family_test.cc` (modified, +68/-0)
+**File**: `.github/workflows/test-fakeredis.yml` (modified, +2/-3)
 ```diff
-@@ -1739,6 +1739,74 @@ TEST_F(ClusterFamilyTest, FlushSlotsStopsAfterDatabaseFlush) {
-   });
- }
+@@ -55,16 +55,15 @@ jobs:
  
-+// In cache mode, bumping a fetched entry first runs the change callbacks for the buckets the bump
-+// touches. FlushSlots' callback deletes the entry when it belongs to a flushed slot, so the bump
-+// must skip it instead of moving a freed slot.
-+TEST_F(ClusterFamilyTest, FlushSlotsDuringCacheModeBump) {
-+  absl::FlagSaver flag_saver;
-+  SetTestFlag("cache_mode", "true");
-+  ResetService();
-+  ConfigSingleNodeCluster(GetMyId());
-+
-+  pp_->at(0)->Await([&] {
-+    auto* es = EngineShard::tlocal();
-+    ASSERT_NE(es, nullptr);
-+    auto& db_slice = namespaces->GetDefaultNamespace().GetDbSlice(es->shard_id());
-+    DbContext cntx{
-+        .ns = &namespaces->GetDefaultNamespace(), .db_index = 0, .time_now_ms = GetCurrentTimeMs()};
-+
-+    auto* table = db_slice.GetTables(0);
-+    auto in_stash = [](PrimeTable::iterator it) {
-+      return it.bucket_id() >= PrimeTable::kBucketNum;
-+    };
-+
-+    // Only a bump from a stash bucket invokes the change callbacks.
-+    string stash_key;
-+    size_t num_keys = 0;
-+    for (; stash_key.empty(); ++num_keys) {
-+      ASSERT_LT(num_keys, 5000u) << "Failed to populate a stash bucket";
-+      string key = absl::StrCat("key:", num_keys);
-+      PrimeValue value;
-+      value.SetString(key);
-+      auto res = db_slice.AddOrUpdate(cntx, key, std::move(value), 0);
-+      ASSERT_TRUE(res.ok());
-+      if (in_stash(res->it.GetInnerIt()))
-+        stash_key = key;
-+    }
-+
-+    const SlotId slot = KeySlot(stash_key);
-+    es->shard_lock()->Acquire(IntentLock::EXCLUSIVE);
-+    db_slice.FlushSlots(SlotRanges({{.start = slot, .end = slot}}));
-+    es->shard_lock()->Release(IntentLock::EXCLUSIVE);
-+
-+    ASSERT_TRUE(db_slice.HasRegisteredCallbacks());
-+    ASSERT_TRUE(db_slice.FindReadOnly(cntx, stash_key, OBJ_STRING).ok());
-+    ASSERT_TRUE(in_stash(table->Find(stash_key)));
-+    const auto bumps_before = db_slice.GetStats().events.bumpups;
-+    db_slice.OnCbFinishBlocking();
-+
-+    // We haven't yielded to the flush fiber, so only the callback could have deleted the key.
-+    EXPECT_FALSE(IsValid(table->Find(stash_key)));
-+    EXPECT_EQ(db_slice.GetStats().events.bumpups, bumps_before);
-+
-+    ASSERT_TRUE(WaitUntilCondition([&] { return !db_slice.HasRegisteredCallbacks(); }, 5s));
-+    size_t survivors = 0;
-+    for (size_t i = 0; i < num_keys; ++i) {
-+      string key = absl::StrCat("key:", i);
-+      auto it = table->Find(key);
-+      if (KeySlot(key) == slot) {
-+        EXPECT_FALSE(IsValid(it)) << key;
-+      } else {
-+        ASSERT_TRUE(IsValid(it)) << key;
-+        EXPECT_EQ(it->second.ToString(), key);
-+        ++survivors;
-+      }
-+    }
-+    EXPECT_EQ(db_slice.DbSize(0), survivors);
-+    EXPECT_EQ(db_slice.entries_count(), survivors);
-+  });
-+}
-+
- TEST_F(ClusterFamilyTest, ClusterCrossSlot) {
-   ConfigSingleNodeCluster(GetMyId());
+           # The order of redirect is important
+           ./dragonfly --proactor_threads=4  --noversion_check --port=6380  \
+-           --lua_resp2_legacy_float 1> /tmp/dragonfly.log 2>&1 &
++           1> /tmp/dragonfly.log 2>&1 &
+ 
+       - name: Run tests
+         working-directory: tests/fakeredis
+         run: |
+           # Some tests are pending on #5383
+           poetry run pytest test/ \
+           --ignore test/test_hypothesis/test_transaction.py \
+-          --ignore test/test_hypothesis/test_zset.py \
+-          --ignore test/test_hypotesis_joint/test_joint.py \
++          --ignore test/test_hypothesis/test_joint.py \
+           --junit-xml=results-tests.xml  --html=report-tests.html -v
+         continue-on-error: false  # Fail the job if tests fail
  
 ```
 
-**File**: `src/server/db_slice.cc` (modified, +40/-34)
+**File**: `tests/fakeredis/README.md` (modified, +38/-9)
 ```diff
-@@ -2402,46 +2402,52 @@ void DbSlice::PerformDeletionAtomic(PrimeIterator del_it, string_view key, DbTab
-   memory_budget_ += (value_heap_size + key_size_used);
- }
+@@ -24,20 +24,49 @@ The results are then compared to ensure that the two implementations are consist
  
-+void DbSlice::BumpFetchedItem(DbIndex db_index, uint64_t key_hash) {
-+  auto& db = *db_arr_[db_index];
-+
-+  // FindFirst matches only short fingerprints, so compare the full hash: BumpUp relies on it
-+  // to locate the entry's home bucket. It is computed only for entries whose fingerprint
-+  // matches, usually just the fetched one.
-+  auto matches_hash = [&](const PrimeKey& key) { return db.prime.DoHash(key) == key_hash; };
-+
-+  const PrimeIterator it = db.prime.FindFirst(key_hash, matches_hash);
-+  if (!IsValid(it))
-+    return;
-+
-+  if (!change_cb_.empty()) {
-+    // CVCUponBump reports no bucket for a regular-bucket entry, but BumpUp still swaps slots
-+    // within its bucket.
-+    absl::InlinedVector<BucketIdentity, 4> touched{it.bucket_address()};
-+    auto bump_cb = [&](PrimeTable::bucket_iterator bit) {
-+      CallChangeCallbacks(db_index, ChangeReq{bit});
-+      touched.push_back(bit.bucket_address());
-+    };
-+    db.prime.CVCUponBump(it, key_hash, bump_cb);
-+
-+    // We must not change the order of the touched buckets during serialization
-+    for (const BucketIdentity bucket : touched)
-+      WaitForBucketUnblocked(bucket);
-+
-+    // A change callback may have deleted the entry, e.g. FlushSlots or another entry may have taken
-+    // its place.
-+    if (!it.IsOccupied() || !matches_hash(it->first))
-+      return;
-+  }
-+
-+  PrimeBumpPolicy policy;
-+  const auto bump_it = db.prime.BumpUp(it, key_hash, policy);
-+  if (bump_it != it)  // the item was bumped
-+    ++events_.bumpups;
-+}
-+
- void DbSlice::OnCbFinishBlocking() {
-   if (IsCacheMode() && !fetched_items_.empty()) {
-     // The loop below may suspend and lookups may refill fetched_items_ meanwhile, so iterate a
-     // moved-out local.
-     auto fetched_items = std::move(fetched_items_);
-     fetched_items_ = {};
--    for (const auto& [key_hash, db_index] : fetched_items) {
--      auto& db = *db_arr_[db_index];
--
--      // FindFirst matches only short fingerprints, so compare the full hash: BumpUp relies on it
--      // to locate the entry's home bucket. It is computed only for entries whose fingerprint
--      // matches, usually just the fetched one.
--      auto predicate = [&](const PrimeKey& key) { return db.prime.DoHash(key) == key_hash; };
--
--      PrimeIterator it = db.prime.FindFirst(key_hash, predicate);
--
--      if (!IsValid(it)) {
--        continue;
--      }
--
--      if (!change_cb_.empty()) {
--        // CVCUponBump reports no bucket for a regular-bucket entry, but BumpUp still swaps slots
--        // within its bucket.
--        absl::InlinedVector<BucketIdentity, 4> touched{it.bucket_address()};
--        auto bump_cb = [&](PrimeTable::bucket_iterator bit) {
--          CallChangeCallbacks(db_index, ChangeReq{bit});
--          touched.push_back(bit.bucket_address());
--        };
--        db.prime.CVCUponBump(it, key_hash, bump_cb);
--
--        // We must not change the order of the touched buckets during serialization
--        for (BucketIdentity bucket : touched)
--          WaitForBucketUnblocked(bucket);
--      }
--      PrimeBumpPolicy policy;
--      auto bump_it = db.prime.BumpUp(it, key_hash, policy);
--      if (bump_it != it) {  // the item was bumped
--        ++events_.bumpups;
--      }
--    }
-+    for (const auto& [key_hash, db_index] : fetched_items)
-+      BumpFetchedItem(db_index, key_hash);
+ ## Tests
  
-     // Hand the allocation back unless lookups refilled the set while the loop was suspended.
-     // clear() keeps small allocations.
+-- `test_connection.py`: Tests for the connection parameters to the Dragonfly server.
+-- `test_zadd.py`: Considering the various options for the ZADD command, it has its own set of tests.
+-- `test_json/*.py`: Tests for the JSON commands.
+-- `test_stack/*.py`: Tests for the stack commands, bloom filter, cuckoo filter, CMS, TDigest, time-series, top-k.
+-- `test_mixins/*.py`: Tests for various generic commands: bitmap, geospacial, hash, list, pubsub, scripting, streams,
+-  string, etc.
+-- `test_hypothesis.py`: Hypothesis tests for the mixins commands. These tests are using [hypothesis][1] and generate
++The tests under `test/` are copied from the [fakeredis-py][2] repository at the tag matching the `fakeredis` version
++pinned in `pyproject.toml` (currently `v2.41.0`). Every test runs against both fakeredis and dragonfly, with RESP2 and
++RESP3 connections.
++
++- `test_mixins/*.py`: Tests for generic commands: bitmap, geo, hash, list, pubsub, scripting, streams, string, etc.
++  `test_mixins/test_specific_redis_versions/` holds tests for commands added in specific Redis versions.
++- `test_stack/*.py`: Tests for the stack commands: JSON, bloom filter, cuckoo filter, CMS, TDigest, time-series, top-k.
++- `test_dragonfly/*.py`: Tests for dragonfly-specific commands and behaviors (`CL.THROTTLE`, `SADDEX`, ...).
++- `test_async/*.py`: Tests using the asyncio clients.
++- `test_hypothesis/*.py`: Hypothesis tests for the mixins commands. These tests are using [hypothesis][1] and generate
+   random tests with edge cases. Note these tests take significantly more time to run.
++- `test_dragonfly_local/*.py`: Tests that exist only in dragonfly and are not part of fakeredis-py. Some keep
++  fakeredis-py tests running against dragonfly where a whole test or module is excluded from it: `test_cms.py` runs the
++  CMS tests with one assertion adapted, `test_hypothesis_hash.py` the hash machine without the HPERSIST dragonfly
++  lacks, and `test_hypothesis_zset.py` the zset machine with a COUNT on every ZPOPMIN/ZPOPMAX.
++
++`dragonfly_skips.py`, next to `test/`, is a pytest plugin skipping, when the real server is dragonfly, the real-server
++variants of tests where dragonfly main already behaves differently than fakeredis, which emulates the latest dragonfly
++release. Each entry gives the reason. The run fails if an entry names a test that no longer exists.
++
++### Updating to a newer fakeredis version
++
++1. Bump `fakeredis` in `pyproject.toml` and run `poetry lock`.
++2. Replace `test/` (except `test_dragonfly_local/`) with the `test/` directory of fakeredis-py at the matching tag,
++   leaving out `test_internals/`, `test_kividb/`, `test_valkey/` and `test_tcp_server/`, which do not run against a
++   real server, and `CLAUDE.md`, which holds notes for fakeredis-py contributors.
++3. Change the real server port from `6390` to `6380`: `grep -rl 6390 test | xargs sed -i 's/\b6390\b/6380/g'`.
++4. Reapply the local fixes, unless fakeredis-py already has them: `conftest.py` must accept the `df-dev` version a
++   dragonfly built from source reports, and `testtools.py` must not import `lupa` just to probe for it (pyflakes).
++5. Format the files with black, from the repository root:
++   `pre-commit run --files $(git ls-files -co --exclude-standard tests/fakeredis/test)`.
++6. Run the tests against a dragonfly built from main with the skips turned off,
++   `poetry run pytest -p no:dragonfly_skips test/`, and remove the entries of `dragonfly_skips.py` whose variants
++   pass. Then run the tests again as usual: they must all pass or be skipped.
+ 
+ ## General info
+ 
+ - `@pytest.mark.unsupported_server_types("dragonfly")` decorator indicates to pytest that the test should not run on
+   dragonfly.
+-  - Some tests are skipped the commands are CURRENTLY not supported (e.g., `GEORARIUS`).
+-  - Others are skipped because they cause an expected behavior, and usually marked with TODO comment as well.
++  - Some tests are skipped because the commands are CURRENTLY not supported (e.g., `GEORADIUS`).
++  - Others are skipped because dragonfly intentionally behaves differently, usually with a comment explaining why.
++- `@pytest.mark.supported_server_versions(min_redis_ver=..., max_redis_ver=...)` skips tests for Redis versions other
++  than the `redis_version` dragonfly reports.
+ 
+ [1]: https://hypothesis.readthedocs.io/en/latest/
++[2]: https://github.com/cunla/fakeredis-py
 ```
 
-**File**: `src/server/db_slice.h` (modified, +4/-0)
+**File**: `tests/fakeredis/dragonfly_skips.py` (added, +217/-0)
 ```diff
-@@ -771,6 +771,10 @@ class DbSlice {
- 
-   void CallChangeCallbacks(DbIndex id, const ChangeReq& cr) const;
- 
-+  // Bumps up a fetched cache-mode entry, if it still exists, after running the change callbacks
-+  // for the buckets the bump touches. May suspend while waiting for those buckets.
-+  void BumpFetchedItem(DbIndex db_index, uint64_t key_hash);
+@@ -0,0 +1,217 @@
++"""Skips for fakeredis-py tests that dragonfly main no longer agrees with.
 +
-   ShardId shard_id_;
-   uint8_t cache_mode_ : 1;
- 
++The tests under `test/` are copied verbatim from fakeredis-py, which emulates the behavior of the
++latest dragonfly *release*. When dragonfly main changes a behavior (usually to match Redis) before
++fakeredis catches up, the real-server variant of the test fails while the fakeredis variant still
++passes. Such variants are listed here instead of being edited in the copied files, so that the
++next fakeredis update can drop the entries it fixes.
++
++Only the listed real-server parameter ids are skipped, and only when the real server is dragonfly;
++the fakeredis variants keep running. An entry without parameter ids skips a differential
++hypothesis machine, which has no fakeredis variant, as a whole.
++
++Run with `-p no:dragonfly_skips` to run the listed variants too, e.g. to find the entries a
++fakeredis update made obsolete. An entry whose test no longer exists fails the run.
++"""
++
++import pytest
++
++_RESP3_NULL = (
++    "dragonfly now replies with RESP3 nil for a null array and with a map for XREAD (#8085); "
++    "fakeredis still emulates the RESP2-style replies under RESP3"
++)
++_MULTI = (
++    "dragonfly now keeps a transaction open after a refused command and aborts its EXEC, as Redis "
++    "does; fakeredis still emulates ending the transaction"
++)
++_EXPIRY = "dragonfly now caps absolute expiry times beyond its horizon and words option conflicts as Redis does"
++_MPOP_COUNT = "dragonfly now rejects a non-positive LMPOP/ZMPOP COUNT, as Redis does"
++_GEOSEARCH = "dragonfly now sorts GEOSEARCH ... COUNT results ascending, as Redis does"
++_HPERSIST = "dragonfly does not implement HPERSIST, which fakeredis accepts in dragonfly mode"
++_SORT = (
++    "dragonfly now returns nil for a SORT GET pattern without '*' and reads a hash field for "
++    "'->field' (#8900), as Redis does"
++)
++_SHARD_CHANNELS = (
++    "dragonfly now keeps shard channels apart from regular channels and serves PUBSUB "
++    "SHARDCHANNELS and SHARDNUMSUB outside cluster mode (#8906), as Redis does"
++)
++_ZSET_REPLIES = (
++    "dragonfly now replies to ZPOPMIN/ZPOPMAX without COUNT with a flat pair in both protocols, "
++    "and to ZUNION/ZINTER WITHSCORES with pairs under RESP3 (#8841, #8861), as Redis does"
++)
++_FLOAT_INCR = (
++    "dragonfly now replies to INCRBYFLOAT/HINCRBYFLOAT with a bulk string, also to Lua (#8861), "
++    "as Redis does"
++)
++_SMOVE = (
++    "dragonfly now replies 0 to SMOVE from a missing source without checking the destination "
++    "(#8875), as Redis does"
++)
++
++_JSON_RESP3 = (
++    "dragonfly now answers a JSON legacy path with the bare value and wraps the whole JSON.TYPE "
++    "reply in one array under RESP3 (#8845), as Redis does"
++)
++
++_RESP2 = ("Strict2",)
++_RESP3 = ("Strict3",)
++_BOTH = ("Strict2", "Strict3")
++_ASYNC_RESP3 = ("real_resp3",)
++
++# test node id (without parameters) -> (real-server parameter ids to skip, reason).
++# Parameter ids of None skip an unparametrized test (a hypothesis machine) altogether.
++DIVERGENCES: dict[str, tuple[tuple[str, ...] | None, str]] = {
++    "test/test_async/test_asyncredis.py::test_async_xread": (_ASYNC_RESP3, _RESP3_NULL),
++    "test/test_async/test_blocking.py::test_blocking_timeout": (_ASYNC_RESP3, _RESP3_NULL),
++    "test/test_dragonfly/test_dragonfly_divergences.py::"
++    "test_xinfo_stream_reports_the_entries_of_an_empty_stream_as_a_null_array": (
++        _RESP3,
++        _RESP3_NULL,
++    ),
++    "test/test_mixins/test_list_commands.py::test_blocking_operations_when_empty": (
++        _RESP3,
++        _RESP3_NULL,
++    ),
++    "test/test_mixins/test_list_commands.py::test_blpop_transaction": (_RESP3, _RESP3_NULL),
++    "test/test_mixins/test_streams_commands.py::test_xinfo_stream_redis7": (_RESP3, _RESP3_NULL),
++    "test/test_mixins/test_streams_commands.py::test_xread": (_RESP3, _RESP3_NULL),
++    "test/test_mixins/test_streams_commands.py::test_xread_blocking": (_RESP3, _RESP3_NULL),
++    "test/test_mixins/test_streams_commands.py::test_xreadgroup": (_RESP3, _RESP3_NULL),
++    "test/test_mixins/test_streams_commands.py::test_xreadgroup_pel_read": (_RESP3, _RESP3_NULL),
++    "test/test_dragonfly/test_dragonfly_divergences.py::test_watch_inside_multi_ends_the_transaction": (
++        _BOTH,
++        _MULTI,
++    ),
++    "test/test_dragonfly/test_dragonfly_divergences.py::test_a_command_that_cannot_be_queued_ends_the_transaction": (
++        _BOTH,
++        _MULTI,
++    ),
++    "test/test_dragonfly/test_dragonfly_divergences.py::test_an_unknown_command_leaves_the_transaction_alone": (
++        _BOTH,
++        _MULTI,
++    ),
++    "test/test_dragonfly/test_dragonfly_divergences.py::test_a_stopped_transaction_keeps_its_queue_for_the_next_multi": (
++        _BOTH,
++        _MULTI,
++    ),
++    "test/test_dragonfly/test_dragonfly_divergences.py::test_discard_throws_the_kept_queue_away": (
++        _BOTH,
++        _MULTI,
++    ),
++    "test/test_dragonfly/test_dragonfly_di
 ```
 
-**File**: `src/server/dragonfly_test.cc` (modified, +63/-0)
+**File**: `tests/fakeredis/poetry.lock` (modified, +56/-45)
 ```diff
-@@ -1676,6 +1676,69 @@ size_t DbSizeOnShard0() {
+@@ -1,4 +1,4 @@
+-# This file is automatically @generated by Poetry 2.1.1 and should not be changed by hand.
++# This file is automatically @generated by Poetry 2.5.1 and should not be changed by hand.
  
- }  // namespace
+ [[package]]
+ name = "async-timeout"
+@@ -40,7 +40,7 @@ description = "Backport of asyncio.Runner, a context manager that controls event
+ optional = false
+ python-versions = "<3.11,>=3.8"
+ groups = ["main"]
+-markers = "python_version < \"3.11\""
++markers = "python_version == \"3.10\""
+ files = [
+     {file = "backports_asyncio_runner-1.2.0-py3-none-any.whl", hash = "sha256:0da0a936a8aeb554eccb426dc55af3ba63bcdc69fa1a600b5bb305413a4477b5"},
+     {file = "backports_asyncio_runner-1.2.0.tar.gz", hash = "sha256:a5aa7b2b7d8f8bfcaa2b57313f70792df84e32a2a746f585213373f900b42162"},
+@@ -145,7 +145,7 @@ description = "Backport of PEP 654 (exception groups)"
+ optional = false
+ python-versions = ">=3.7"
+ groups = ["main"]
+-markers = "python_version < \"3.11\""
++markers = "python_version == \"3.10\""
+ files = [
+     {file = "exceptiongroup-1.2.2-py3-none-any.whl", hash = "sha256:3111b9d131c238bec2f8f516e123e14ba243563fb135d3fe885990585aa7795b"},
+     {file = "exceptiongroup-1.2.2.tar.gz", hash = "sha256:47c2edf7c6738fafb49fd34290706d1a1a2f4d1c6df275526b62cbb4aa5393cc"},
+@@ -156,30 +156,34 @@ test = ["pytest (>=6)"]
  
-+// A bump must skip its slot if another bump moved a different key there.
-+TEST_F(DflyEngineTest, CacheBumpSkipsReusedSlotAfterWait) {
-+  pp_->at(0)->Await([&] {
-+    auto& ns = namespaces->GetDefaultNamespace();
-+    auto& db = ns.GetDbSlice(0);
-+    db.TEST_EnableCacheMode();
-+    DbContext cntx{.ns = &ns, .db_index = 0, .time_now_ms = GetCurrentTimeMs()};
-+    auto* table = db.GetTables(0);
+ [[package]]
+ name = "fakeredis"
+-version = "2.28.1"
++version = "2.41.0"
+ description = "Python implementation of redis API, can be used for testing purposes."
+ optional = false
+-python-versions = "<4.0,>=3.7"
++python-versions = ">=3.8"
+ groups = ["main"]
+ files = [
+-    {file = "fakeredis-2.28.1-py3-none-any.whl", hash = "sha256:38c7c17fba5d5522af9d980a8f74a4da9900a3441e8f25c0fe93ea4205d695d1"},
+-    {file = "fakeredis-2.28.1.tar.gz", hash = "sha256:5e542200b945aa0a7afdc0396efefe3cdabab61bc0f41736cc45f68960255964"},
++    {file = "fakeredis-2.41.0-py3-none-any.whl", hash = "sha256:9a2bb58889e8bf646b991324ac4d226a3ae74a3bdde7b6e533c7072c853f236e"},
++    {file = "fakeredis-2.41.0.tar.gz", hash = "sha256:a10d97197e6c6e9e98affc10abba9fb0efa9bc5671bbc425dca7f47063c2c577"},
+ ]
+ 
+ [package.dependencies]
+-jsonpath-ng = {version = ">=1.6,<2.0", optional = true, markers = "extra == \"json\""}
+-lupa = {version = ">=2.1,<3.0", optional = true, markers = "extra == \"lua\""}
+-pyprobables = {version = ">=0.6,<0.7", optional = true, markers = "extra == \"bf\" or extra == \"cf\" or extra == \"probabilistic\""}
+-redis = {version = ">=4.3", markers = "python_full_version > \"3.8.0\""}
+-sortedcontainers = ">=2,<3"
+-typing-extensions = {version = ">=4.7,<5.0", markers = "python_version < \"3.11\""}
++jsonpath-ng = {version = ">=1.6", optional = true, markers = "extra == \"json\""}
++lupa = {version = ">=2.1", optional = true, markers = "extra == \"lua\""}
++pyprobables = {version = ">=0.6", optional = true, markers = "extra == \"bf\" or extra == \"cf\" or extra == \"probabilistic\""}
++redis = ">=4.3"
++sortedcontainers = ">=2"
++typing-extensions = {version = ">=4.7", markers = "python_version < \"3.11\""}
++valkey = {version = ">=6", optional = true, markers = "extra == \"valkey\""}
+ 
+ [package.extras]
+-bf = ["pyprobables (>=0.6,<0.7)"]
+-cf = ["pyprobables (>=0.6,<0.7)"]
+-json = ["jsonpath-ng (>=1.6,<2.0)"]
+-lua = ["lupa (>=2.1,<3.0)"]
+-probabilistic = ["pyprobables (>=0.6,<0.7)"]
++bf = ["pyprobables (>=0.6)"]
++cf = ["pyprobables (>=0.6)"]
++digest = ["xxhash (>=3)"]
++json = ["jsonpath-ng (>=1.6)"]
++lua = ["lupa (>=2.1)"]
++probabilistic = ["pyprobables (>=0.6)"]
++valkey = ["valkey (>=6)"]
++vectorset = ["jsonpath-ng (>=1.6) ; python_version >= \"3.11\"", "numpy (>=2.4.0) ; python_version >= \"3.11\""]
+ 
+ [[package]]
+ name = "hypothesis"
+@@ -248,20 +252,16 @@ i18n = ["Babel (>=2.7)"]
+ 
+ [[package]]
+ name = "jsonpath-ng"
+-version = "1.7.0"
++version = "1.8.0"
+ description = "A final implementation of JSONPath for Python that aims to be standard compliant, including arithmetic and binary comparison operators and providing clear AST for metaprogramming."
+ optional = false
+ python-versions = "*"
+ groups = ["main"]
+ files = [
+-    {file = "jsonpath-ng-1.7.0.tar.gz", hash = "sha256:f6f5f7fd4e5ff79c785f1573b394043b39849fb2bb47bcead935d12b00beab3c"},
+-    {file = "jsonpath_ng-1.7.0-py2-none-any.whl", hash = "sha256:898c93fc173f0c336784a3fa63d7434297544b7198124a68f9a3ef9597b0ae6e"},
+-    {file = "jsonpath_ng-1.7.0-py3-none-any.whl", hash = "sha256:f3d7f9e848cba1b6da28c55b1c26ff915dc9e0b1ba7e752a53d6da8d5cbd00b6"},
++    {file = "jsonpath_ng-1.8.0-py3-none-any.whl", hash = "sha256:b8dde192f8af58d646fc031fac9c99fe4d00326afc4148f1f043c601a8cfe138"},
++    {file = "jsonpath_ng-1.8.0.tar.gz", hash = "sha256:54252968134b5e549ea5b872f1df1168bd7defe1a52fed5a358c194e1943ddc3"},
+ ]
+ 
+-[package.dependencies]
+-ply = "*"
+-
+ [[package]]
+ name = "lupa"
+ version = "2.4"
+@@ -466,18 +466,6 @@ files = [
+ dev = ["pre-commit", "tox"]
+ testing = ["pytest", "pytest-benchmark"]
+ 
+-[[package]]
+-name = "ply"
+-version = "3.11"
+-description = "Python Lex & Yacc"
+-optional = fal
+```
+
+**File**: `tests/fakeredis/pyproject.toml` (modified, +13/-6)
+```diff
+@@ -18,8 +18,8 @@ maintainers = [
+ 
+ [tool.poetry.dependencies]
+ python = "^3.10"
+-redis = ">=5"
+-fakeredis = { version = "^2.26.1", extras = ["json", "bf", "cf", "lua"] }
++redis = ">=8.1"
++fakeredis = { version = "^2.41.0", extras = ["json", "bf", "cf", "lua", "probabilistic", "valkey"] }
+ hypothesis = "^6.111"
+ pytest = "^9.0.3"
+ pytest-timeout = "^2.3.1"
+@@ -32,18 +32,25 @@ pytest-html = "^4.1"
+ asyncio_default_fixture_loop_scope = "function"
+ markers = [
+     "slow: marks tests as slow (deselect with '-m \"not slow\"')",
+-    "fake: run tests only with fake redis",
+-    "real: run tests with a locally running real Redis server",
++    "fake: select the fakeredis fixture variants",
++    "fake_only: restrict a single test to the fakeredis fixture variants, skipping its real-server params",
++    "real: select the real-server fixture variants (requires a server on localhost:6380)",
+     "disconnected",
+-    "min_server",
+-    "max_server",
++    "supported_server_versions",
+     "decode_responses",
+     "unsupported_server_types",
++    "resp2_only: run tests only with RESP2",
++    "resp3_only: run tests only with RESP3",
++    "load_lua_modules: run tests that load Lua modules",
++    "tcp_server: run tests against a TCP server",
+ ]
+ asyncio_mode = "strict"
+ generate_report_on_test = true
+ render_collapsed = "failed,error"
+ addopts = [
+     "--self-contained-html",
+     "--import-mode=importlib",
++    # Not under test/: Ubuntu's Python ships a stdlib `test` package, which hides ours when pytest
++    # loads a -p plugin, before it collects anything.
++    "-p", "dragonfly_skips",
+ ]
+```
+
+**File**: `tests/fakeredis/test/conftest.py` (modified, +224/-66)
+```diff
+@@ -1,10 +1,38 @@
+-from typing import Callable, Tuple, Union, Optional
++import time
++from collections.abc import Generator
++from dataclasses import dataclass
++from threading import Thread
++from typing import Any, Callable
+ 
+-import fakeredis
+ import pytest
+ import pytest_asyncio
+ import redis
+-from fakeredis._server import _create_version
++import valkey
 +
-+    // Stop at the first regular bucket with three keys in slots 0, 1 and 2.
-+    string second, third;
-+    const size_t capacity = table->capacity();
-+    for (size_t i = 0; third.empty(); ++i) {
-+      ASSERT_LT(i, capacity);
-+      string key = StrCat("key:", i);
-+      PrimeValue value;
-+      value.SetString(key);
-+      auto res = db.AddNew(cntx, key, std::move(value), 0);
-+      ASSERT_TRUE(res.ok());
-+      const auto& it = res->it.GetInnerIt();
-+      if (it.bucket_id() < PrimeTable::kBucketNum && it.slot_id() == 2) {
-+        auto prev = table->GetIterator(it.segment_id(), it.bucket_id(), 1);
-+        ASSERT_TRUE(prev.IsOccupied());
-+        second = prev->first.ToString();
-+        third = key;
-+      }
-+    }
++import fakeredis
++from fakeredis._clients._tcp_server import TCP_SERVER_TEST_PORT, TcpFakeServer
++from fakeredis._core._server import _create_version
++from fakeredis._typing import AsyncClientType, ClientType, ServerType, VersionType
++from test.testtools import REDIS_PY_VERSION
 +
-+    BlockedBucket snapshot;
-+    snapshot.bucket = table->Find(second).bucket_address();
-+    RegisterOnShard0(&snapshot);
-+    absl::Cleanup unregister = [&] { UnregisterOnShard0(&snapshot); };
 +
-+    auto bump = [&](string_view key) {
-+      // put the key in fetched items
-+      ASSERT_TRUE(db.FindReadOnly(cntx, key, OBJ_STRING).ok());
-+      db.OnCbFinishBlocking();
-+    };
-+    const auto bumps_before = db.GetStats().events.bumpups;
++@dataclass
++class ServerDetails:
++    server_type: ServerType
++    redis_version: VersionType
++    valkey_version: VersionType | None
++    dragonfly_version: VersionType | None
++    kividb_version: VersionType | None
 +
-+    // will be blocked waiting for snapshot bucket
-+    Fiber pending([&] { bump(second); });
-+    absl::Cleanup resume = [&] {
-+      ReleaseOnShard0(&snapshot);
-+      pending.Join();
-+    };
-+    ASSERT_TRUE(snapshot.waiting.WaitFor(5s));
++    @property
++    def server_version(self) -> VersionType:
++        if self.server_type in ("dragonfly", "kividb"):
++            # Dragonfly and KiviDB number their own releases (1.x) unrelated to the Redis version they emulate, so
++            # FakeServer must be built with the Redis-compatible version they report rather than their own.
++            return self.redis_version
++        elif self.server_type == "valkey":
++            return self.valkey_version or self.redis_version
++        return self.redis_version
+ 
+ 
+ def _check_lua_module_supported() -> bool:
+@@ -17,36 +45,84 @@ def _check_lua_module_supported() -> bool:
+ 
+ 
+ @pytest.fixture(scope="session")
+-def real_redis_version() -> Tuple[str, Union[None, Tuple[int, ...]]]:
+-    """Returns server's version or None if server is not running"""
++def real_server_address() -> tuple[str, int]:
++    """Returns real server address"""
++    return "localhost", 6380
 +
-+    // bump third entry into second's slot while above bump of second is still blocked.
-+    snapshot.blocked = false;
-+    bump(third);
-+    ASSERT_EQ(table->Find(third).slot_id(), 1u);
 +
-+    // unblock `bump(second)`, now it must not bump, as the key in that slot has changed.
-+    std::move(resume).Invoke();
++@pytest.fixture(scope="session")
++def real_server_details(real_server_address: tuple[str, int]) -> ServerDetails:
++    """Returns server's version or exit if server is not running"""
+     client = None
+     try:
+-        client = redis.StrictRedis("localhost", port=6380, db=2)
++        client = redis.Redis(real_server_address[0], port=real_server_address[1], db=2)
+         client_info = client.info()
+-        server_type = "dragonfly" if "dragonfly_version" in client_info else "redis"
+-        server_version = client_info["redis_version"] if server_type != "dragonfly" else (7, 0)
+-        server_version = _create_version(server_version) or (7,)
+-        return server_type, server_version
+-    except redis.ConnectionError:
+-        pytest.exit("Redis is not running")
++        server_type: ServerType = "redis"
++        if "dragonfly_version" in client_info:
++            server_type = "dragonfly"
++        elif "kividb_version" in client_info:
++            # KiviDB reports both redis_version and its own kividb_version, and no server_name.
++            server_type = "kividb"
++        if "server_name" in client_info:
++            server_type = client_info["server_name"]
++        redis_version = _create_version(client_info["redis_version"]) or (7,)
++        valkey_version = (
++            _create_version(client_info["valkey_version"])
++            if "valkey_version" in client_info
++            else None
++        )
++        # A dragonfly built from source reports `df-dev` rather than a release such as `df-v1.40.2`.
++        df_version = client_info.get("dragonfly_version", "")[4:]
++        dragonfly_version = _create_version(df_version) if df_version[:1].isdigit() else None
++        kividb_version = (
++            _create_version(client_info["kividb_version"])
++            if "kividb_version" in client_info
++            else None
++        )
++        return ServerDetails(
++            server_type, redis_version, valkey_version, dragonfly_version, kividb_version
++        )
++    except redis.ConnectionError as e:
++        pytest.exit(f"Real server is not running {e}")
+         return "redis", (6,)
+     finally:
+         if hasattr(client, "close"):
+             client.close()  # Absent in older versions of redis-py
+ 
+ 
+ @pytest_asyncio.fixture(name="fake_server")
+-def _fake_server(request) -> fakeredis.FakeServer:
+-    min_server_marker = request.node.get_closest_marker("min_server")
+-    server_version = min_server_marker.args[0] if min_server_marker else "7"
+-    server = fakeredis.FakeServer(version=server_version)
++def _fake_server(
++    request: pytest.FixtureRequest, real_server_details: ServerDetails
++) -> fakeredis.FakeServer:
++    server = fakeredis.FakeServer(
++        server_type=real_server_details.server_type, version=real_server_details.server_version
++    )
+     server.connected = request.node.get_closest_marker("disconnected") is None
+     return server
+ 
+ 
++@pytest_asyncio.fixture(name="tcp_server_address")
++def _tcp_fake_server(real_server_details: ServerDetails) -> Generator[tuple[str, int], Any, None]:
++    server_address = ("127.0.0.1", TCP_SERVER_TEST_PORT)
++    server = TcpFakeServer(
++        server_address,
++        server_type=real
+```
+
+**File**: `tests/fakeredis/test/test_async/test_asyncredis.py` (added, +348/-0)
+```diff
+@@ -0,0 +1,348 @@
++import asyncio
++import sys
++import threading
++import time
++from unittest import mock
 +
-+    EXPECT_EQ(table->Find(third).slot_id(), 1u);
-+    EXPECT_EQ(table->Find(second).slot_id(), 2u);
-+    // only the latter bump succeeded. the former was skipped due to key mismatch.
-+    EXPECT_EQ(db.GetStats().events.bumpups, bumps_before + 1);
-+  });
-+}
++import pytest
++import redis
++import redis.asyncio
++import redis.asyncio.client
++import valkey
 +
- // A bucket blocked by a snapshot does not stop active expiry of keys in other buckets.
- TEST_F(DflyEngineTest, HeartbeatExpiresWhileOtherBucketBlocked) {
-   Run({"set", kKeySid0, "v", "PX", "10"});
++import fakeredis
++from fakeredis import FakeServer, aioredis
++from fakeredis._typing import AsyncClientType, async_timeout
++from test import testtools
++from test.conftest import ServerDetails
++from test.testtools import resp_conversion
++
++pytestmark = []
++pytestmark.extend(
++    [
++        pytest.mark.asyncio,
++    ]
++)
++
++
++async def test_ping(async_redis: AsyncClientType):
++    pong = await async_redis.ping()
++    assert pong is True
++
++
++async def test_types(async_redis: AsyncClientType):
++    await async_redis.hset("hash", mapping={"key1": "value1", "key2": "value2", "key3": 123})
++    result = await async_redis.hgetall("hash")
++    assert result == {b"key1": b"value1", b"key2": b"value2", b"key3": b"123"}
++
++
++async def test_transaction(async_redis: AsyncClientType):
++    async with async_redis.pipeline(transaction=True) as tr:
++        tr.set("key1", "value1")
++        tr.set("key2", "value2")
++        ok1, ok2 = await tr.execute()
++    assert ok1
++    assert ok2
++    result = await async_redis.get("key1")
++    assert result == b"value1"
++
++
++async def test_transaction_fail(async_redis: AsyncClientType):
++    await async_redis.set("foo", "1")
++    async with async_redis.pipeline(transaction=True) as tr:
++        await tr.watch("foo")
++        await async_redis.set("foo", "2")  # Different connection
++        tr.multi()
++        tr.get("foo")
++        with pytest.raises(Exception) as exc_info:
++            await tr.execute()
++        assert isinstance(exc_info.value, (redis.asyncio.WatchError, valkey.asyncio.WatchError))
++
++
++async def test_pubsub(async_redis: AsyncClientType):
++    queue = asyncio.Queue()
++
++    async def reader(ps: redis.asyncio.client.PubSub):
++        while True:
++            message = await ps.get_message(ignore_subscribe_messages=True, timeout=5)
++            if message is not None:
++                if message.get("data") == b"stop":
++                    break
++                queue.put_nowait(message)
++
++    async with async_timeout(5), async_redis.pubsub() as ps:
++        await ps.subscribe("channel")
++        task = asyncio.get_running_loop().create_task(reader(ps))
++        await async_redis.publish("channel", "message1")
++        await async_redis.publish("channel", "message2")
++        result1 = await queue.get()
++        result2 = await queue.get()
++        assert result1 == {
++            "channel": b"channel",
++            "pattern": None,
++            "type": "message",
++            "data": b"message1",
++        }
++        assert result2 == {
++            "channel": b"channel",
++            "pattern": None,
++            "type": "message",
++            "data": b"message2",
++        }
++        await async_redis.publish("channel", "stop")
++        await task
++
++
++@pytest.mark.slow
++async def test_pubsub_timeout(async_redis: AsyncClientType):
++    async with async_redis.pubsub() as ps:
++        await ps.subscribe("channel")
++        await ps.get_message(timeout=0.5)  # Subscription message
++        message = await ps.get_message(timeout=0.5)
++        assert message is None
++
++
++@pytest.mark.slow
++async def test_pubsub_disconnect(async_redis: AsyncClientType):
++    async with async_redis.pubsub() as ps:
++        await ps.subscribe("channel")
++        await ps.connection.disconnect()
++        message = await ps.get_message(timeout=0.5)  # Subscription message
++        assert message is not None
++        message = await ps.get_message(timeout=0.5)
++        assert message is None
++
++
++async def test_get_message_timeout_does_not_busy_poll(async_redis: AsyncClientType):
++    """Waiting for a response must be event-driven, not a poll loop.
++
++    ``can_read`` used to wait for the response queue to become non-empty by
++    looping over ``asyncio.sleep(0.01)``, waking the event loop 100 times a
++    second for every idle reader. Waiting out a ``get_message`` timeout must
++    not call ``asyncio.sleep`` at all.
++    """
++    async with async_redis.pubsub() as ps:
++        await ps.subscribe("channel")
++        message = await ps.get_message(timeout=5)
++        assert message["type"] == "subscribe"
++
++        with mock.patch("asyncio.sleep", wraps=asyncio.sleep) as sleep_spy:
++            message = await ps.get_message(timeout=0.3)
++        assert message is None
++        assert sleep_spy.call_count == 0
++
++
++async def test_pubsub_publish_from_another_thread(
++    async_redis: AsyncClientType, request: pytest.FixtureRequest, real_server_details: ServerDetails
++):
++    """Regression: a sync client publishing from another thread must wake an
++    async subscriber promptly. ``can_read`` waits on an ``asyncio.Event`` set
++    by ``put_response``, which runs on the publisher's thread here, so the
++    wakeup must go through ``call_soon_threadsafe`` -- otherwise the
++    subscriber's event 
+```
+
+**File**: `tests/fakeredis/test/test_async/test_blocking.py` (added, +116/-0)
+```diff
+@@ -0,0 +1,116 @@
++import asyncio
++
++import pytest
++import pytest_asyncio
++import redis
++import valkey
++
++from fakeredis._typing import AsyncClientType
++from test.conftest import ServerDetails
++from test.testtools import empty_blocking_reply, resp_conversion
++
++pytestmark = []
++pytestmark.extend(
++    [
++        pytest.mark.asyncio,
++    ]
++)
++
++
++@pytest_asyncio.fixture
++async def conn(async_redis: AsyncClientType):
++    """A single connection, rather than a pool."""
++    async with async_redis.client() as conn:
++        yield conn
++
++
++async def test_blocking_ready(async_redis: AsyncClientType, conn: AsyncClientType):
++    """Blocking command which does not need to block."""
++    await async_redis.rpush("list", "x")
++    result = await conn.blpop("list", timeout=1)
++    assert result == resp_conversion(async_redis, [b"list", b"x"], (b"list", b"x"))
++
++
++@pytest.mark.slow
++async def test_blocking_timeout(conn: AsyncClientType, real_server_details: ServerDetails):
++    """Blocking command that times out without completing."""
++    result = await conn.blpop("missing", timeout=1)
++    assert result == empty_blocking_reply(conn, real_server_details.server_type)
++
++
++@pytest.mark.slow
++async def test_blocking_unblock(async_redis: AsyncClientType, conn: AsyncClientType):
++    """Blocking command that gets unblocked after some time."""
++
++    async def unblock():
++        await asyncio.sleep(0.1)
++        await async_redis.rpush("list", "y")
++
++    task = asyncio.get_running_loop().create_task(unblock())
++    result = await conn.blpop("list", timeout=1)
++    assert result == resp_conversion(async_redis, [b"list", b"y"], (b"list", b"y"))
++    await task
++
++
++async def _block_on_blpop(conn: AsyncClientType) -> asyncio.Task:
++    task = asyncio.get_running_loop().create_task(conn.blpop("missing", timeout=5))
++    # Give the client time to actually park in the blocking command.
++    await asyncio.sleep(0.3)
++    return task
++
++
++@pytest.mark.slow
++@pytest.mark.unsupported_server_types("dragonfly")
++@pytest.mark.supported_server_versions(min_redis_ver="6")
++async def test_blocking_client_unblock_timeout(async_redis: AsyncClientType, conn: AsyncClientType):
++    """CLIENT UNBLOCK wakes a blocked client as though the command had timed out."""
++    client_id = await conn.client_id()
++    task = await _block_on_blpop(conn)
++    try:
++        assert await async_redis.execute_command("CLIENT", "UNBLOCK", str(client_id)) == 1
++        assert await asyncio.wait_for(task, timeout=3) is None
++    finally:
++        if not task.done():
++            task.cancel()
++
++
++@pytest.mark.slow
++@pytest.mark.unsupported_server_types("dragonfly")
++@pytest.mark.supported_server_versions(min_redis_ver="6")
++async def test_blocking_client_unblock_error(async_redis: AsyncClientType, conn: AsyncClientType):
++    """CLIENT UNBLOCK ... ERROR makes the blocked command fail instead."""
++    client_id = await conn.client_id()
++    task = await _block_on_blpop(conn)
++    try:
++        assert await async_redis.execute_command("CLIENT", "UNBLOCK", str(client_id), "ERROR") == 1
++        with pytest.raises((redis.ResponseError, valkey.ResponseError), match="UNBLOCKED"):
++            await asyncio.wait_for(task, timeout=3)
++    finally:
++        if not task.done():
++            task.cancel()
++
++
++@pytest.mark.unsupported_server_types("dragonfly")
++@pytest.mark.supported_server_versions(min_redis_ver="6")
++async def test_client_unblock_not_blocked(async_redis: AsyncClientType, conn: AsyncClientType):
++    assert await async_redis.execute_command("CLIENT", "UNBLOCK", str(await conn.client_id())) == 0
++
++
++@pytest.mark.slow
++@pytest.mark.unsupported_server_types("dragonfly", "valkey", "kividb")
++@pytest.mark.supported_server_versions(min_redis_ver="8.10")
++async def test_ts_read_timeout_returns_samples_added_while_blocked(
++    async_redis: AsyncClientType, conn: AsyncClientType
++):
++    """A TS.READ that times out short of min_count answers with the samples there are by then."""
++    pytest.importorskip("probables")
++    await async_redis.execute_command("TS.CREATE", "ts")
++
++    async def add():
++        await asyncio.sleep(0.1)
++        await async_redis.execute_command("TS.ADD", "ts", 1000, 1)
++
++    task = asyncio.get_running_loop().create_task(add())
++    result = await conn.execute_command("TS.READ", "ts", 0, "BLOCK", 500, 5)
++    await task
++    assert [[t, float(v)] for t, v in result] == [[1000, 1.0]]
 ```
 
 ---
 
-### Incident Patch 3: `296e36e8` (2026-12-15)
-**Commit Message**: fix(tools): Handle error responses in fetch-release (#8980)
+### Incident Patch 3: `76a0677b` (2026-12-17)
+**Commit Message**: chore(CI): Fix issues with OS repo workflow (#8990)
 
-- Fail if fetch fails (such as 404) for a package
-- Fail if fetched file is not of type .deb / .rpm
-- Do not fetch draft and pre-release packages
+- Add retry config to apt system
+- apt update in a 5 count loop to handle mirror sync issues
+- extract step to do apt update,install which is unconditional
+- use token to fetch releases, used to fetch un-authenticated
+- after setting up repos for dragonfly, only update our own repos
+
+fixes intermittent issues due to mirror sync which broke apt-update
 
 Signed-off-by: Abhijat Malviya <[REDACTED_EMAIL]>
 
-**File**: `tools/packaging/osrepos/scripts/fetch-releases.py` (modified, +15/-1)
+**File**: `.github/workflows/package-install.yml` (modified, +14/-4)
 ```diff
-@@ -14,6 +14,9 @@
+@@ -18,6 +18,8 @@ jobs:
+       - uses: actions/checkout@v7
+       - name: Wait for repo version
+         if: github.event_name == 'workflow_run'
++        env:
++          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+         run: python3 tools/packaging/osrepos/scripts/wait_for_repo_version.py
+       - name: Install on fedora
+         run: |
+@@ -41,18 +43,26 @@ jobs:
+       image: ghcr.io/romange/ubuntu:noble
+     steps:
+       - uses: actions/checkout@v7
++      - name: Install prerequisites
++        run: |
++          printf 'Acquire::Retries "5";\nAcquire::http::Timeout "30";\n' > /etc/apt/apt.conf.d/80-retries
++          for i in 1 2 3 4 5; do
++            apt-get update && break
++            [ "$i" = 5 ] && exit 1
++            sleep $((i * 20))
++          done
++          apt-get install -y python3 curl
+       - name: Wait for repo version
+         if: github.event_name == 'workflow_run'
++        env:
++          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+         run: |
+-          apt update && apt install -y python3
+           python3 tools/packaging/osrepos/scripts/wait_for_repo_version.py
+       - name: Install on ubuntu
+         run: |
+-          apt update
+-          apt install -y curl
+           curl -Lo /usr/share/keyrings/dragonfly-keyring.public https://packages.dragonflydb.io/pgp-key.public
+           curl -Lo /etc/apt/sources.list.d/dragonfly.sources https://packages.dragonflydb.io/dragonfly.sources
+-          apt update
++          apt-get update -o Dir::Etc::sourcelist=/etc/apt/sources.list.d/dragonfly.sources -o Dir::Etc::sourceparts=- -o APT::Get::List-Cleanup=0
  
- RELEASE_URL = "https://api.github.com/repos/dragonflydb/dragonfly/releases"
- 
-+RPM_MAGIC = b"\xed\xab\xee\xdb"
-+DEB_MAGIC = b"!<arch>\n"
-+
- 
- class AssetKind(enum.Enum):
-     RPM = 1
-@@ -58,7 +61,9 @@ def collect_download_urls() -> list[Package]:
-     if token:
-         headers["Authorization"] = f"Bearer {token}"
-     response = requests.get(RELEASE_URL, headers=headers)
--    releases = response.json()
-+    response.raise_for_status()
-+
-+    releases = [r for r in response.json() if not r["draft"] and not r["prerelease"]]
-     for release in releases[:5]:
-         for asset in release["assets"]:
-             if asset["name"].endswith(".rpm") or asset["name"].endswith(".deb"):
-@@ -93,6 +98,15 @@ def download_packages(root: str, packages: list[Package]):
- 
-         # TODO retry logic
-         response = requests.get(package.download_url)
-+        response.raise_for_status()
-+
-+        magic = RPM_MAGIC if package.kind == AssetKind.RPM else DEB_MAGIC
-+        if not response.content.startswith(magic):
-+            raise ValueError(
-+                f"{package.download_url} is not a valid {package.kind.name} package, "
-+                f"starts with {response.content[:16]!r}"
-+            )
-+
-         with open(target, "wb") as f:
-             f.write(response.content)
-         print(f"Downloaded {package.download_url}")
-```
-
-**File**: `tools/packaging/osrepos/scripts/wait_for_repo_version.py` (modified, +2/-1)
-```diff
-@@ -19,8 +19,9 @@ def get_latest_release_version():
-     req = urllib.request.Request(RELEASES_URL, headers=headers)
-     with urllib.request.urlopen(req) as resp:
-         releases = json.loads(resp.read())
-+
-     for release in releases:
--        if not release.get("draft"):
-+        if not release.get("draft") and not release.get("prerelease"):
-             return release["tag_name"].lstrip("v")
-     return None
- 
+           echo "=== Packages index ==="
+           curl -s https://packages.dragonflydb.io/deb/dists/noble/main/binary-amd64/Packages
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #8991** (closed): chore(helm-chart): update to v2.0.9 (@github-actions[bot])
+- **PR #8990** (2026-12-17): chore(CI): Fix issues with OS repo workflow (@abhijat)
+- **PR #8989** (2026-12-17): chore(helm-chart): update to v2.2.1 (@github-actions[bot])
+- **PR #8988** (2026-12-16): chore(helm-chart): update to v2.0.9 (@github-actions[bot])
+- **PR #8987** (2026-12-17): perf(server): Run the known Lua unlock script as DELEX IFEQ (@romange)
 - **PR #8984** (2026-12-16): fix(server): preserve runnable hops and yield during buffered serialization (@romange)
-- **PR #8983** (2026-12-16): fix(server): Avoid bumping invalidated entries in cache mode (@BorysTheDev)
-- **PR #8980** (2026-12-15): fix(tools): Handle error responses in fetch-release (@abhijat)
-- **PR #8979** (2026-12-14): test: compile RdbAofTest only on Linux (@vyavdoshenko)
-- **PR #8978** (2026-12-14): feat(tiering): Add TH COLD and TH COOL hints to SET (@romange)
-- **PR #8977** (2026-12-14): fix(tiering): let a small bin fill its page exactly (@romange)
 
 ---
 
@@ -3257,31 +3377,36 @@ Signed-off-by: Abhijat Malviya <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. server): preserve runnable hops and yield during buffered serialization
+## X. server): bound negative COUNT in HRANDFIELD/ZRANDMEMBER/SRANDMEMBER
 
 **RULE**:
-When implementing operations in `helio`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dragonflydb/dragonfly. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/server/family_utils.h`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dragonflydb/dragonfly. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `2c0a4d7c`: server): preserve runnable hops and yield during buffered serialization. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e56ec2f5`: server): bound negative COUNT in HRANDFIELD/ZRANDMEMBER/SRANDMEMBER. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `helio`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/server/family_utils.h`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-Subproject commit 3b16a6384176f169127d8b58b2c2c8abde6746d2
+// Upper bound on a negative COUNT (with-duplicates mode) for the RAND-family commands
+// (HRANDFIELD/ZRANDMEMBER/SRANDMEMBER). The magnitude otherwise sizes an allocation directly, so
+// an unbounded value is a memory-amplification DoS; 64K selections is well beyond any reasonable
+// use. Larger magnitudes are rejected with an error.
+inline constexpr int kMaxRandCount = 1 << 16;
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-Subproject commit a4249b3db2b31858ad10ed420d4b7646593ecd1c
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `2c0a4d7c` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e56ec2f5` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
