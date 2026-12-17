@@ -5873,10 +5873,10 @@
     "repository": "vespa-engine/vespa",
     "platform": "github",
     "sourceUrl": "https://github.com/vespa-engine/vespa",
-    "sourceVersion": "fbb10a4e",
+    "sourceVersion": "23b99435",
     "license": "Apache-2.0",
-    "contentHash": "1d34555ae1797945c9ab8d25f9715f7b2d7ca5096836ae01ff9cb37b3abb97d2",
-    "lastHarvestedAt": "2026-12-16T16:38:30.719Z",
+    "contentHash": "8163f945e48021b7b53bbded78f41e342ab0bcdf21e6184fa2d9cb124806e2a6",
+    "lastHarvestedAt": "2026-12-17T22:02:57.477Z",
     "learningId": "learn-github-vespa-engine-vespa"
   },
   "radix-ui-themes": {
@@ -13385,8 +13385,8 @@
     "sourceUrl": "https://huggingface.co/AtomicChat/Inkling-2-Mini-GGUF",
     "sourceVersion": "hf-atomicchat-inkling-2-mini-gguf",
     "license": "Open-Source",
-    "contentHash": "99f4cb1ba6dcfaf625b547f879afa549b842c3c29d52f4362f4947ec69a850d0",
-    "lastHarvestedAt": "2026-12-09T15:59:17.094Z",
+    "contentHash": "812797bca8e99d650edd675c7eafded30fb7b89afe08731152ce3a2abd4b46b9",
+    "lastHarvestedAt": "2026-12-17T22:02:40.411Z",
     "learningId": "learn-huggingface-atomicchat-inkling-2-mini-gguf"
   },
   "hf-orcarouter-inkling-2-mini-abliterated-gguf": {

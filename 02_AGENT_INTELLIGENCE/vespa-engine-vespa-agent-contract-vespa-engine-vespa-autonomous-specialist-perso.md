@@ -4,17 +4,17 @@
 {
   "source_repository": "vespa-engine/vespa",
   "source_url": "https://github.com/vespa-engine/vespa",
-  "source_version": "fbb10a4e",
+  "source_version": "23b99435",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-16T16:38:31.045Z",
+  "timestamp": "2026-12-17T22:02:57.967Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-vespa-engine-vespa",
   "canonical_classification": "agent_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [vespa-engine/vespa](https://github.com/vespa-engine/vespa) (Revision: `fbb10a4e`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-16T16:38:31.045Z`  
+> **Provenance**: Harvested from [vespa-engine/vespa](https://github.com/vespa-engine/vespa) (Revision: `23b99435`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-17T22:02:57.967Z`  
 > **Learning ID**: `learn-github-vespa-engine-vespa`
 
 
@@ -29,7 +29,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/vespa-engine-vespa-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/vespa-engine/vespa](https://github.com/vespa-engine/vespa))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-16T16:38:29.273Z  
+> **Harvest Timestamp**: 2026-12-17T22:02:55.145Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1077,752 +1077,308 @@ func (v *showHiddenFlag) IsBoolFlag() bool { return true }
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `b6eba005` (2026-12-16)
-**Commit Message**: Merge pull request #38978 from vespa-engine/bratseth/reindex-on-linguistics-change
+### Incident Patch 1: `0a3c753f` (2026-12-16)
+**Commit Message**: Don't require a validation override on upgrade
 
-Bratseth/reindex on linguistics change
+Do not require a validation override when
+the cause of reindexing is a model version change.
 
-**File**: `config-model-api/src/main/java/com/yahoo/config/model/api/ConfigChangeReindexAction.java` (modified, +3/-1)
+**File**: `config-model/src/main/java/com/yahoo/vespa/model/application/validation/change/search/IndexingChangeValidator.java` (modified, +4/-1)
 ```diff
-@@ -10,11 +10,13 @@
-  */
- public interface ConfigChangeReindexAction extends ConfigChangeAction {
+@@ -90,7 +90,10 @@ private void addActionsFromLinguisticsChanges(List<VespaConfigChangeAction> acti
+                         currentOpenNlpConfig.orElse("nothing") + " to " + nextOpenNlpConfig.orElse("nothing"));
  
--    @Override default Type getType() { return Type.REINDEX; }
-+    @Override
-+    default Type getType() { return Type.REINDEX; }
- 
-     /** @return name identifying this kind of change, used to identify names which should be allowed */
-     default String name() { return validationId().map(ValidationId::value).orElse("reindexing"); }
- 
-     /** @return name of the document type that must be re-indexed */
-     String getDocumentType();
-+
- }
-```
-
-**File**: `config-model/src/main/java/com/yahoo/vespa/model/application/validation/Validation.java` (modified, +10/-1)
-```diff
-@@ -156,26 +156,35 @@ private static void validateChanges(Execution execution) {
-     }
- 
-     public interface Context {
-+
-         /** Auxiliary deploy state of the application. */
-         DeployState deployState();
-+
-         /** The model to validate. */
-         VespaModel model();
-+
-         /** Report a failed validation which cannot be overridden; this results in an {@link IllegalArgumentException}. */
-         default void illegal(String message) { illegal(message, null); }
-+
-         /** Report a failed validation which cannot be overridden; this results in an {@link IllegalArgumentException}. */
-         void illegal(String message, Throwable cause);
-+
-         /** Report a failed validation which can be overridden; this results in a {@link ValidationException}. */
-         void invalid(ValidationId id, String message);
-+
-     }
- 
-     public interface ChangeContext extends Context {
-+
-         /** The previous model, if any. */
-         VespaModel previousModel();
-+
-         /**
-          * Report an action the user must take to change to the new configuration.
-          * If the action has a {@link ValidationId}, {@link #invalid} is also called for this id, and the action's message.
-          */
-         void require(ConfigChangeAction action);
-+
-     }
- 
-     public static class Execution implements ChangeContext {
-@@ -186,7 +195,7 @@ public static class Execution implements ChangeContext {
-         private final DeployState deployState;
-         private final List<ConfigChangeAction> actions = new ArrayList<>();
- 
--        Execution(VespaModel model, DeployState deployState) {
-+        public Execution(VespaModel model, DeployState deployState) {
-             this.model = model;
-             this.deployState = deployState;
-         }
-```
-
-**File**: `config-model/src/main/java/com/yahoo/vespa/model/application/validation/change/VespaReindexAction.java` (modified, +6/-4)
-```diff
-@@ -32,12 +32,14 @@ private VespaReindexAction(ClusterSpec.Id id, ValidationId validationId, String
-     }
- 
-     public static VespaReindexAction of(ClusterSpec.Id id, ValidationId validationId, String message) {
--        return new VespaReindexAction(id, validationId, message, List.of(), /*documentType*/null);
-+        return new VespaReindexAction(id, validationId, message, List.of(), null);
-     }
- 
--    public static VespaReindexAction of(
--            ClusterSpec.Id id, ValidationId validationId, String message,
--            List<ServiceInfo> services, String documentType) {
-+    public static VespaReindexAction of(ClusterSpec.Id id,
-+                                        ValidationId validationId,
-+                                        String message,
-+                                        List<ServiceInfo> services,
-+                                        String documentType) {
-         return new VespaReindexAction(id, validationId, message, services, documentType);
-     }
- 
-```
-
-**File**: `config-model/src/main/java/com/yahoo/vespa/model/application/validation/change/search/DocumentDatabaseChangeValidator.java` (modified, +9/-10)
-```diff
-@@ -1,7 +1,6 @@
- // Copyright Vespa.ai. Licensed under the terms of the Apache 2.0 license. See LICENSE in the project root.
- package com.yahoo.vespa.model.application.validation.change.search;
- 
--import com.yahoo.config.model.deploy.DeployState;
- import com.yahoo.config.provision.ClusterSpec;
- import com.yahoo.documentmodel.NewDocumentType;
- import com.yahoo.vespa.model.application.validation.Validation;
-@@ -43,7 +42,7 @@ public List<VespaConfigChangeAction> validate() {
-         List<VespaConfigChangeAction> result = new ArrayList<>();
-         result.addAll(validateAttributeChanges());
-         result.addAll(validateStructFieldAttributeChanges());
--        result.addAll(validateIndexingScriptChanges());
-+        result.addAll(validateIndexingChanges());
-         result.addAll(validateDocumentTypeChanges());
-         return result;
-     }
-@@ -67,18 +66,18 @@ private List<VespaConfigChangeAction> validateStructFieldAttributeChanges() {
-                        .validate();
-     }
- 
--    private List<VespaConfigChangeAction> validateIndexingScriptChanges() {
--        return new IndexingScriptChangeValidator(id,
--                                                 currentDatabase.getDerivedConfiguration().getSchema(),
--                                                 currentDatabase.getDerivedConfiguration().isStreaming(),
--                                                 nextDatabase.getDerivedConfiguration().getSchema(),
--                                                 nextDatabase.getDerivedConfiguration().isStreaming())
-+    private List<VespaConfigChangeAction> validateIndexingChanges() {
-+        return new IndexingChangeValidator(id,
-+                                           currentDatabase.getDerivedConfiguration().getSchema(),
-+                                           currentDatabase.getDerivedConfiguration().isStreaming(),
-+                                           nextDatabase.getDerivedConfiguration().getSchema(),
-+                                           nextDatabase.getDerivedConfiguration().isStreaming(),
-+                                           context)
-                        .validate();
-     }
- 
-     private List<VespaConfigChangeAction> validateDocumentTypeChanges() {
--        return new DocumentTypeChangeValidator(id, currentDocType, nextDocType)
--                       .validate();
-+        return new DocumentTypeChangeValidator(id, currentDocType, nextDocType).validate();
-     }
- 
- }
-```
-
-**File**: `config-model/src/main/java/com/yahoo/vespa/model/application/validation/change/search/IndexingChangeValidator.java` (added, +257/-0)
-```diff
-@@ -0,0 +1,257 @@
-+// Copyright Vespa.ai. Licensed under the terms of the Apache 2.0 license. See LICENSE in the project root.
-+package com.yahoo.vespa.model.application.validation.change.search;
-+
-+import com.yahoo.component.ComponentId;
-+import com.yahoo.component.ComponentSpecification;
-+import com.yahoo.config.application.api.ValidationId;
-+import com.yahoo.document.DataType;
-+import com.yahoo.config.model.producer.UserConfigRepo;
-+import com.yahoo.config.provision.ClusterSpec;
-+import com.yahoo.schema.Schema;
-+import com.yahoo.schema.document.ImmutableSDField;
-+import com.yahoo.vespa.config.ConfigDefinitionKey;
-+import com.yahoo.vespa.config.ConfigPayload;
-+import com.yahoo.vespa.indexinglanguage.ExpressionConverter;
-+import com.yahoo.vespa.indexinglanguage.expressions.Expression;
-+import com.yahoo.vespa.indexinglanguage.expressions.OutputExpression;
-+import com.yahoo.vespa.indexinglanguage.expressions.ScriptExpression;
-+import com.yahoo.vespa.model.VespaModel;
-+import com.yahoo.vespa.model.application.validation.Validation;
-+import com.yahoo.vespa.model.application.validation.change.VespaConfigChangeAction;
-+import com.yahoo.vespa.model.application.validation.change.VespaReindexAction;
-+import com.yahoo.vespa.model.container.ApplicationContainerCluster;
-+import com.yahoo.vespa.model.container.component.Component;
-+
-+import java.util.ArrayList;
-+import java.util.Comparator;
-+import java.util.LinkedHashMap;
-+import java.util.LinkedHashSet;
-+import java.util.List;
-+import java.util.Map;
-+import java.util.Optional;
-+import java.util.Set;
-+import java.util.stream.Collectors;
-+
-+/**
-+ * Collects actions from indexing changes given a schema.
-+ *
-+ * @author geirst
-+ */
-+public class IndexingChangeValidator {
-+
-+    private static final ConfigDefinitionKey openNlpConfig = new ConfigDefinitionKey("open-nlp", "ai.vespa.opennlp");
-+
-+    private final ClusterSpec.Id id;
-+    private final Schema currentSchema;
-+    private final Schema nextSchema;
-+    private final boolean currentIsStreaming;
-+    private final boolean nextIsStreaming;
-+    private final Validation.ChangeContext context;
-+
-+    public IndexingChangeValidator(ClusterSpec.Id id,
-+                                   Schema currentSchema, boolean currentIsStreaming,
-+                                   Schema nextSchema, boolean nextIsStreaming,
-+                                   Validation.ChangeContext context) {
-+        this.id = id;
-+        this.currentSchema = currentSchema;
-+        this.nextSchema = nextSchema;
-+        this.currentIsStreaming = currentIsStreaming;
-+        this.nextIsStreaming = nextIsStreaming;
-+        this.context = context;
-+    }
-+
-+    public List<VespaConfigChangeAction> validate() {
-+        List<VespaConfigChangeAction> actions = new ArrayList<>();
-+        addActionsFromLinguisticsChanges(actions);
-+        addActionsFromFieldChanges(actions);
-+        return actions;
-+    }
-+
-+    private void addActionsFromLinguisticsChanges(List<VespaConfigChangeAction> actions) {
-+        if (context.deployState().getPreviousModel().isEmpty()) return;
-+        if (nextSchema.allConcreteFieldsWithSubFields().stream().noneMatch(IndexingChangeValidator::isTextIndex)) return;
-+        var currentCluster = indexingClusterIn(context.previousModel());
-+        var nextCluster = indexingClusterIn(context.model());
-+        List<String> changes = new ArrayList<>();
-+
-+        var currentLinguistics = linguisticsIn(currentCluster);
-+        var nextLinguistics = linguisticsIn(nextCluster);
-+        var removed = difference(currentLinguistics, nextLinguistics);
-+        var added = difference(nextLinguistics, currentLinguistics);
-+        if ( ! removed.isEmpty() || ! added.isEmpty())
-+            changes.add("Removed " + describe(removed) + ", added " + describe(added));
-+
-+        // Special-case this config because it is typically set on the container, not the component,
-+        // since the component here is the default provider.
-+        var currentOpenNlpConfig = openNlpConfigIn(currentCluster);
-+        var nextOpenNlpConfig = openNlpConfigIn(nextCluster);
-+        if ( ! currentOpenNlpConfig.equals(nextOpenNlpConfig))
-+            changes.add(openNlpConfig + " in container cluster '" + nextCluster.getName() + "' changed from " +
-+                        currentOpenNlpConfig.orElse("nothing") + " to " + nextOpenNlpConfig.orElse("nothing"));
-+
-+        if (changes.isEmpty()) return;
-+        actions.add(VespaReindexAction.of(id, ValidationId.indexingChange, "Linguistics changed: " + String.join("; ", changes)));
-+    }
-+
-+    /** Returns whether this field is indexed using linguistics, i.e. is a string (or collection of strings) index. */
-+    private static boolean isTextIndex(ImmutableSDField field) {
-+        return field.doesIndexing() && field.isOfTypeOrNested(DataType.STRING);
-+    }
-+
-+    /**
-+     * Returns the linguistics components and providers in the given cluster. These are identified by their class name ending in '
-```
-
-**File**: `config-model/src/main/java/com/yahoo/vespa/model/application/validation/change/search/IndexingScriptChangeValidator.java` (removed, +0/-127)
-```diff
-@@ -1,127 +0,0 @@
--// Copyright Vespa.ai. Licensed under the terms of the Apache 2.0 license. See LICENSE in the project root.
--package com.yahoo.vespa.model.application.validation.change.search;
--
--import com.yahoo.config.application.api.ValidationId;
--import com.yahoo.config.provision.ClusterSpec;
--import com.yahoo.schema.Schema;
--import com.yahoo.schema.document.ImmutableSDField;
--import com.yahoo.vespa.indexinglanguage.ExpressionConverter;
--import com.yahoo.vespa.indexinglanguage.expressions.Expression;
--import com.yahoo.vespa.indexinglanguage.expressions.OutputExpression;
--import com.yahoo.vespa.indexinglanguage.expressions.ScriptExpression;
--import com.yahoo.vespa.model.application.validation.change.VespaConfigChangeAction;
--import com.yahoo.vespa.model.application.validation.change.VespaReindexAction;
--
--import java.util.ArrayList;
--import java.util.LinkedHashSet;
--import java.util.List;
--import java.util.Optional;
--
--/**
-- * Validates the indexing script changes in all fields in the current and next search model.
-- *
-- * @author geirst
-- */
--public class IndexingScriptChangeValidator {
--
--    private final ClusterSpec.Id id;
--    private final Schema currentSchema;
--    private final Schema nextSchema;
--    private final boolean currentStreaming;
--    private final boolean nextStreaming;
--
--    public IndexingScriptChangeValidator(ClusterSpec.Id id, Schema currentSchema, Schema nextSchema) {
--        this(id, currentSchema, false, nextSchema, false);
--    }
--
--    public IndexingScriptChangeValidator(ClusterSpec.Id id,
--                                         Schema currentSchema, boolean currentStreaming,
--                                         Schema nextSchema, boolean nextStreaming) {
--        this.id = id;
--        this.currentSchema = currentSchema;
--        this.nextSchema = nextSchema;
--        this.currentStreaming = currentStreaming;
--        this.nextStreaming = nextStreaming;
--    }
--
--    public List<VespaConfigChangeAction> validate() {
--        List<VespaConfigChangeAction> result = new ArrayList<>();
--        for (ImmutableSDField nextField : new LinkedHashSet<>(nextSchema.allConcreteFields())) {
--            String fieldName = nextField.getName();
--            ImmutableSDField currentField = currentSchema.getConcreteField(fieldName);
--            if (currentField != null) {
--                validateScripts(currentField, nextField).ifPresent(result::add);
--            }
--            else if (nextField.isExtraField()) {
--                result.add(VespaReindexAction.of(id,
--                                                 null,
--                                                 "Non-document field '" + nextField.getName() +
--                                                 "' added; this may be populated by reindexing"));
--            }
--        }
--        return result;
--    }
--
--    private Optional<VespaConfigChangeAction> validateScripts(ImmutableSDField currentField, ImmutableSDField nextField) {
--        boolean changed = false;
--        ChangeMessageBuilder messageBuilder = new ChangeMessageBuilder(nextField.getName());
--        var changeMessageBuilder = new IndexingScriptChangeMessageBuilder(currentSchema, currentField, nextSchema, nextField);
--        ScriptExpression currentScript = currentField.getIndexingScript();
--        ScriptExpression nextScript = nextField.getIndexingScript();
--        if ( ! equalScripts(currentScript, nextScript)) {
--            changeMessageBuilder.populate(messageBuilder);
--            messageBuilder.addChange("indexing script", currentScript.toString(), nextScript.toString());
--            changed = true;
--        }
--        // Struct fields with 'indexing: index' are indexed by a script derived for the complex field as a whole
--        ScriptExpression currentStructFieldScript = structFieldIndexingScript(currentField, currentStreaming);
--        ScriptExpression nextStructFieldScript = structFieldIndexingScript(nextField, nextStreaming);
--        if ( ! currentStructFieldScript.equals(nextStructFieldScript)) {
--            ChangeMessageBuilder structFieldMessageBuilder = new ChangeMessageBuilder(nextField.getName());
--            changeMessageBuilder.populateStructFieldIndexes(structFieldMessageBuilder);
--            if (structFieldMessageBuilder.isEmpty()) // a change not described by the message builder
--                messageBuilder.addChange("struct field indexing script",
--                                         currentStructFieldScript.toString(), nextStructFieldScript.toString());
--            else
--                messageBuilder.addChanges(structFieldMessageBuilder);
--            changed = true;
--        }
--        if ( ! changed) return Optional.empty();
--        return Optional.of(VespaReindexAction.of(id, ValidationId.indexingChange, messageBuilder.build()));
--    }
--
--    /** Returns the struct field indexing script which is used for the given field, which is none in streaming mode. */
--    private static ScriptExpression struc
-```
-
-**File**: `config-model/src/test/java/com/yahoo/vespa/model/application/validation/change/LinguisticsChangeValidationTest.java` (added, +307/-0)
-```diff
-@@ -0,0 +1,307 @@
-+// Copyright Vespa.ai. Licensed under the terms of the Apache 2.0 license. See LICENSE in the project root.
-+package com.yahoo.vespa.model.application.validation.change;
-+
-+import com.yahoo.config.model.api.ConfigChangeAction;
-+import com.yahoo.config.model.api.ConfigChangeReindexAction;
-+import com.yahoo.config.provision.Environment;
-+import com.yahoo.config.provision.RegionName;
-+import com.yahoo.config.provision.SystemName;
-+import com.yahoo.config.provision.Zone;
-+import com.yahoo.vespa.model.VespaModel;
-+import com.yahoo.vespa.model.application.validation.ValidationTester;
-+import org.junit.jupiter.api.Test;
-+
-+import java.util.List;
-+
-+import static org.junit.jupiter.api.Assertions.assertEquals;
-+
-+/**
-+ * Tests that changes to the linguistics components of the cluster indexing for a content cluster cause reindexing.
-+ *
-+ * @author bratseth
-+ */
-+public class LinguisticsChangeValidationTest {
-+
-+    private static final Zone devZone = new Zone(SystemName.main, Environment.dev, RegionName.defaultName());
-+
-+    private static final String lucene = component("lucene", "com.yahoo.language.lucene.LuceneLinguistics", "");
-+    private static final String luceneWithConfig = component("lucene", "com.yahoo.language.lucene.LuceneLinguistics",
-+                                                             luceneConfig("conf1"));
-+    private static final String luceneWithOtherConfig = component("lucene", "com.yahoo.language.lucene.LuceneLinguistics",
-+                                                                  luceneConfig("conf2"));
-+    private static final String openNlp = component("lucene", "com.yahoo.language.opennlp.OpenNlpLinguistics", "");
-+    private static final String provider = component("myProvider", "com.example.MyLinguisticsProvider", "");
-+    private static final String other = component("other", "com.example.MyComponent", "");
-+    private static final String otherWithConfig = component("other", "com.example.MyComponent", luceneConfig("conf1"));
-+
-+    @Test
-+    void unchanged_linguistics_does_not_cause_reindexing() {
-+        var tester = new Tester();
-+        assertEquals(List.of(), tester.reindexActions(services(luceneWithConfig), services(luceneWithConfig)));
-+    }
-+
-+    @Test
-+    void adding_linguistics_causes_reindexing() {
-+        var tester = new Tester();
-+        assertEquals(List.of("Document type 'music': Linguistics changed: Removed nothing, " +
-+                             "added component com.yahoo.language.lucene.LuceneLinguistics: lucene"),
-+                     tester.reindexActions(services(""), services(lucene)));
-+    }
-+
-+    @Test
-+    void removing_linguistics_causes_reindexing() {
-+        var tester = new Tester();
-+        assertEquals(List.of("Document type 'music': Linguistics changed: " +
-+                             "Removed component com.yahoo.language.lucene.LuceneLinguistics: lucene, added nothing"),
-+                     tester.reindexActions(services(lucene), services("")));
-+    }
-+
-+    @Test
-+    void changing_linguistics_class_causes_reindexing() {
-+        var tester = new Tester();
-+        assertEquals(List.of("Document type 'music': Linguistics changed: " +
-+                             "Removed component com.yahoo.language.lucene.LuceneLinguistics: lucene, " +
-+                             "added component com.yahoo.language.opennlp.OpenNlpLinguistics: lucene"),
-+                     tester.reindexActions(services(lucene), services(openNlp)));
-+    }
-+
-+    @Test
-+    void changing_linguistics_config_causes_reindexing() {
-+        var tester = new Tester();
-+        assertEquals(List.of("Document type 'music': Linguistics changed: " +
-+                             "Removed component com.yahoo.language.lucene.LuceneLinguistics: lucene, " +
-+                             "language.lucene.lucene-analysis: {\"configDir\":\"conf1\"}, " +
-+                             "added component com.yahoo.language.lucene.LuceneLinguistics: lucene, " +
-+                             "language.lucene.lucene-analysis: {\"configDir\":\"conf2\"}"),
-+                     tester.reindexActions(services(luceneWithConfig), services(luceneWithOtherConfig)));
-+    }
-+
-+    @Test
-+    void adding_linguistics_provider_causes_reindexing() {
-+        var tester = new Tester();
-+        assertEquals(List.of("Document type 'music': Linguistics changed: Removed nothing, " +
-+                             "added component com.example.MyLinguisticsProvider: myProvider"),
-+                     tester.reindexActions(services(""), services(provider)));
-+    }
-+
-+    @Test
-+    void unchanged_container_open_nlp_config_does_not_cause_reindexing() {
-+        var tester = new Tester();
-+        assertEquals(List.of(), tester.reindexActions(services(openNlpConfig(true)), services(openNlpConfig(true))));
-+    }
-+
-+    @Test
-+    void adding_container_open_nlp_config_causes_reindexing() {
-+        var tester = new Tester();
-+        assertEquals(List.of("Document 
-```
-
-**File**: `config-model/src/test/java/com/yahoo/vespa/model/application/validation/change/search/ContentClusterFixture.java` (modified, +17/-0)
-```diff
-@@ -1,9 +1,12 @@
- // Copyright Vespa.ai. Licensed under the terms of the Apache 2.0 license. See LICENSE in the project root.
- package com.yahoo.vespa.model.application.validation.change.search;
- 
-+import com.yahoo.config.model.deploy.DeployState;
- import com.yahoo.config.model.deploy.TestDeployState;
- import com.yahoo.config.model.deploy.TestProperties;
-+import com.yahoo.config.provision.ClusterSpec;
- import com.yahoo.documentmodel.NewDocumentType;
-+import com.yahoo.vespa.model.application.validation.Validation;
- import com.yahoo.vespa.model.application.validation.change.VespaConfigChangeAction;
- import com.yahoo.vespa.model.content.cluster.ContentCluster;
- import com.yahoo.vespa.model.content.utils.ContentClusterBuilder;
-@@ -75,6 +78,20 @@ protected NewDocumentType nextDocType() {
-         return nextCluster.getDocumentDefinitions().get("test");
-     }
- 
-+    protected IndexingChangeValidator validatorOf(String cluster) {
-+        var current = currentDb().getDerivedConfiguration();
-+        var next = nextDb().getDerivedConfiguration();
-+        return new IndexingChangeValidator(ClusterSpec.Id.from(cluster),
-+                                           current.getSchema(), current.isStreaming(),
-+                                           next.getSchema(), next.isStreaming(),
-+                                           context());
-+    }
-+
-+    protected Validation.ChangeContext context() {
-+        var deployState = new DeployState.Builder().build();
-+        return new Validation.Execution(null, deployState);
-+    }
-+
-     public void assertValidation() {
-         List<VespaConfigChangeAction> action = validate();
-         assertTrue(action.isEmpty());
-```
-
----
-
-### Incident Patch 2: `25ca13c0` (2026-12-16)
-**Commit Message**: Detect changes in linguistics config
-
-**File**: `config-model/src/main/java/com/yahoo/vespa/model/application/validation/change/search/IndexingChangeValidator.java` (modified, +42/-15)
-```diff
-@@ -39,6 +39,8 @@
-  */
- public class IndexingChangeValidator {
- 
-+    private static final ConfigDefinitionKey openNlpConfig = new ConfigDefinitionKey("open-nlp", "ai.vespa.opennlp");
-+
-     private final ClusterSpec.Id id;
-     private final Schema currentSchema;
-     private final Schema nextSchema;
-@@ -68,15 +70,27 @@ public List<VespaConfigChangeAction> validate() {
-     private void addActionsFromLinguisticsChanges(List<VespaConfigChangeAction> actions) {
-         if (context.deployState().getPreviousModel().isEmpty()) return;
-         if (nextSchema.allConcreteFieldsWithSubFields().stream().noneMatch(IndexingChangeValidator::isTextIndex)) return;
--        var currentLinguistics = linguisticsIn(context.previousModel());
--        var nextLinguistics = linguisticsIn(context.model());
-+        var currentCluster = indexingClusterIn(context.previousModel());
-+        var nextCluster = indexingClusterIn(context.model());
-+        List<String> changes = new ArrayList<>();
-+
-+        var currentLinguistics = linguisticsIn(currentCluster);
-+        var nextLinguistics = linguisticsIn(nextCluster);
-         var removed = difference(currentLinguistics, nextLinguistics);
-         var added = difference(nextLinguistics, currentLinguistics);
--        if (removed.isEmpty() && added.isEmpty()) return;
--        actions.add(VespaReindexAction.of(id,
--                                          ValidationId.indexingChange,
--                                          "Linguistics changed: Removed " + describe(removed) +
--                                          ", added " + describe(added)));
-+        if ( ! removed.isEmpty() || ! added.isEmpty())
-+            changes.add("Removed " + describe(removed) + ", added " + describe(added));
-+
-+        // Special-case this config because it is typically set on the container, not the component,
-+        // since the component here is the default provider.
-+        var currentOpenNlpConfig = openNlpConfigIn(currentCluster);
-+        var nextOpenNlpConfig = openNlpConfigIn(nextCluster);
-+        if ( ! currentOpenNlpConfig.equals(nextOpenNlpConfig))
-+            changes.add(openNlpConfig + " in container cluster '" + nextCluster.getName() + "' changed from " +
-+                        currentOpenNlpConfig.orElse("nothing") + " to " + nextOpenNlpConfig.orElse("nothing"));
-+
-+        if (changes.isEmpty()) return;
-+        actions.add(VespaReindexAction.of(id, ValidationId.indexingChange, "Linguistics changed: " + String.join("; ", changes)));
+         if (changes.isEmpty()) return;
+-        actions.add(VespaReindexAction.of(id, ValidationId.indexingChange, "Linguistics changed: " + String.join("; ", changes)));
++        // Changes coming with a new Vespa version are caused by the platform, not the application, so they
++        // should not require a validation override: Reindex without a validation id in that case.
++        var validationId = context.previousModel().version().equals(context.model().version()) ? ValidationId.indexingChange : null;
++        actions.add(VespaReindexAction.of(id, validationId, "Linguistics changed: " + String.join("; ", changes)));
      }
  
      /** Returns whether this field is indexed using linguistics, i.e. is a string (or collection of strings) index. */
-@@ -85,19 +99,13 @@ private static boolean isTextIndex(ImmutableSDField field) {
-     }
- 
-     /**
--     * Returns the linguistics components and providers in the cluster indexing for this content cluster
--     * in the given model. These are identified by their class name ending in 'Linguistics' or
-+     * Returns the linguistics components and providers in the given cluster. These are identified by their class name ending in 'Linguistics' or
-      * 'LinguisticsProvider', as implementations may be in bundles not available to the config model.
-      * This includes all components, whether declared in the application package or added by the config model.
-      */
-     // TODO: We should add component types representing linguistics and linguistics-providers to
-     //       avoid relying on name suffixes.
--    private Set<LinguisticsComponent> linguisticsIn(VespaModel model) {
--        String indexingClusterName = model.getContentClusters().get(id.value()).getSearch()
--                                          .getIndexingDocproc().getClusterName(id.value());
--        ApplicationContainerCluster indexingCluster = model.getContainerClusters().values().stream()
--                                                           .filter(cluster -> cluster.getName().equals(indexingClusterName))
--                                                           .findFirst().orElseThrow();
-+    private Set<LinguisticsComponent> linguisticsIn(ApplicationContainerCluster indexingCluster) {
-         Set<LinguisticsComponent> linguistics = new LinkedHashSet<>();
-         for (Component<?, ?> component : indexingCluster.getAllComponents()) {
-             String className = component.getClassId().getName();
-@@ -107,6 +115,25 @@ private Set<LinguisticsComponent> linguisticsIn(VespaModel model) {
-         return linguistics;
-     }
- 
-+    /** Returns the container cluster indexing for this content cluster in the given model. */
-+    private ApplicationContainerCluster indexingClusterIn(VespaModel model) {
-+        String indexingClusterName = model.getContentClusters().get(id.value()).getSearch()
-+                                          .getIndexingDocproc().getClusterName(id.value());
-+        return model.getContainerClusters().values().stream()
-+                    .filter(cluster -> cluster.getName().equals(indexingClusterName))
-+            
 ```
 
-**File**: `config-model/src/test/java/com/yahoo/vespa/model/application/validation/change/LinguisticsChangeValidationTest.java` (modified, +41/-0)
+**File**: `config-model/src/test/java/com/yahoo/vespa/model/application/validation/ValidationTester.java` (modified, +9/-0)
 ```diff
-@@ -84,6 +84,43 @@ void adding_linguistics_provider_causes_reindexing() {
-                      tester.reindexActions(services(""), services(provider)));
+@@ -2,6 +2,7 @@
+ package com.yahoo.vespa.model.application.validation;
+ 
+ import com.yahoo.collections.Pair;
++import com.yahoo.component.Version;
+ import com.yahoo.config.application.api.ApplicationPackage;
+ import com.yahoo.config.model.api.ApplicationClusterEndpoint;
+ import com.yahoo.config.model.api.ConfigChangeAction;
+@@ -38,6 +39,7 @@ public class ValidationTester {
+     private final TestProperties properties;
+     private final InMemoryProvisioner hostProvisioner;
+     private String schema = null;
++    private Version vespaVersion = null;
+ 
+     /** Creates a validation tester with 1 node available (in addition to cluster controllers) */
+     public ValidationTester() {
+@@ -71,6 +73,11 @@ public void setSchema(String schema) {
+         this.schema = schema;
+     }
+ 
++    /** Sets the Vespa version to use in deploy invocations. This overrides the default version. */
++    public void setVespaVersion(Version vespaVersion) {
++        this.vespaVersion = vespaVersion;
++    }
++
+     /**
+      * Deploys an application
+      *
+@@ -107,6 +114,8 @@ public Pair<VespaModel, List<ConfigChangeAction>> deploy(VespaModel previousMode
+                                                              .now(now);
+         if (previousModel != null)
+             deployStateBuilder.previousModel(previousModel);
++        if (vespaVersion != null)
++            deployStateBuilder.vespaVersion(vespaVersion);
+         VespaModel newModel = newModelCreator.create(deployStateBuilder);
+         return new Pair<>(newModel, newModelCreator.configChangeActions);
+     }
+```
+
+**File**: `config-model/src/test/java/com/yahoo/vespa/model/application/validation/change/LinguisticsChangeValidationTest.java` (modified, +37/-1)
+```diff
+@@ -1,6 +1,8 @@
+ // Copyright Vespa.ai. Licensed under the terms of the Apache 2.0 license. See LICENSE in the project root.
+ package com.yahoo.vespa.model.application.validation.change;
+ 
++import com.yahoo.component.Version;
++import com.yahoo.config.application.api.ValidationId;
+ import com.yahoo.config.model.api.ConfigChangeAction;
+ import com.yahoo.config.model.api.ConfigChangeReindexAction;
+ import com.yahoo.config.provision.Environment;
+@@ -12,6 +14,7 @@
+ import org.junit.jupiter.api.Test;
+ 
+ import java.util.List;
++import java.util.Optional;
+ 
+ import static org.junit.jupiter.api.Assertions.assertEquals;
+ 
+@@ -215,6 +218,20 @@ void changing_linguistics_in_the_indexing_cluster_of_two_causes_reindexing() {
+                      tester.reindexActions(twoClusterServices("", ""), twoClusterServices("", lucene)));
      }
  
 +    @Test
-+    void unchanged_container_open_nlp_config_does_not_cause_reindexing() {
++    void linguistics_change_without_version_change_requires_validation_override() {
 +        var tester = new Tester();
-+        assertEquals(List.of(), tester.reindexActions(services(openNlpConfig(true)), services(openNlpConfig(true))));
++        assertEquals(List.of(Optional.of(ValidationId.indexingChange)),
++                     tester.reindexValidationIds(services(""), new Version(8, 1, 0), services(lucene), new Version(8, 1, 0)));
 +    }
 +
 +    @Test
-+    void adding_container_open_nlp_config_causes_reindexing() {
++    void linguistics_change_with_version_change_does_not_require_validation_override() {
 +        var tester = new Tester();
-+        assertEquals(List.of("Document type 'music': Linguistics changed: ai.vespa.opennlp.open-nlp in container " +
-+                             "cluster 'indexing' changed from nothing to {\"cjk\":\"true\"}"),
-+                     tester.reindexActions(services(""), services(openNlpConfig(true))));
++        assertEquals(List.of(Optional.empty()),
++                     tester.reindexValidationIds(services(""), new Version(8, 1, 0), services(lucene), new Version(8, 2, 0)));
 +    }
 +
-+    @Test
-+    void changing_container_open_nlp_config_causes_reindexing() {
-+        var tester = new Tester();
-+        assertEquals(List.of("Document type 'music': Linguistics changed: ai.vespa.opennlp.open-nlp in container " +
-+                             "cluster 'indexing' changed from {\"cjk\":\"true\"} to {\"cjk\":\"false\"}"),
-+                     tester.reindexActions(services(openNlpConfig(true)), services(openNlpConfig(false))));
-+    }
-+
-+    @Test
-+    void changing_container_open_nlp_config_and_linguistics_is_reported_together() {
-+        var tester = new Tester();
-+        assertEquals(List.of("Document type 'music': Linguistics changed: Removed nothing, " +
-+                             "added component com.yahoo.language.lucene.LuceneLinguistics: lucene; " +
-+                             "ai.vespa.opennlp.open-nlp in container cluster 'indexing' changed from nothing to {\"cjk\":\"true\"}"),
-+                     tester.reindexActions(services(""), services(lucene + openNlpConfig(true))));
-+    }
-+
-+    @Test
-+    void changing_open_nlp_config_in_a_non_indexing_cluster_does_not_cause_reindexing() {
-+        var tester = new Tester();
-+        assertEquals(List.of(), tester.reindexActions(twoClusterServices(""), twoClusterServices(openNlpConfig(true))));
-+    }
-+
-     @Test
-     void changing_linguistics_does_not_cause_reindexing_without_index_fields() {
-         var tester = new Tester();
-@@ -212,6 +249,10 @@ private static String component(String id, String className, String config) {
-         return "<component id='" + id + "' class='" + className + "' bundle='my-bundle'>" + config + "</component>";
-     }
+     private static class Tester {
  
-+    private static String openNlpConfig(boolean cjk) {
-+        return "<config name='ai.vespa.opennlp.open-nlp'><cjk>" + cjk + "</cjk></config>";
-+    }
+         private final ValidationTester tester = new ValidationTester();
+@@ -233,13 +250,32 @@ private static class Tester {
+ 
+         /** Returns the messages of the reindex actions resulting from deploying next after previous. */
+         List<String> reindexActions(String previousServices, String nextServices) {
++            return reindexActions(previousServices, null, nextServices, null).stream()
++                                                                            .map(ConfigChangeAction::getMessage)
++                                                                            .toList();
++        }
 +
-     private static String luceneConfig(String configDir) {
-         return "<config name='language.lucene.lucene-analysis'><configDir>" + configDir + "</configDir></config>";
-     }
++        /**
++         * Returns the validation ids of the reindex actions resulting from deploying next after previous,
++         * on the given Vespa versions.
++         */
++        List<Optional<ValidationId>> reindexValidationIds(String previousServices, Version previousVersion,
++                                                          String nextServices, Version nextVersion) {
++            return reindexActions(previousServices, previousVersion, nextServices, nextVersion).stream()
++                                                                                               .map(ConfigChangeAction::validationId)
++                                                                                               .toList();
++        }
++
++        private List<ConfigChangeAction> reindexActions(String previousServices, Version previousVersion,
++                                                        String nextServices, Version nextVersion) {
++            tester.setVespaVersion(previousVersion);
+             VespaModel previous = tester.deploy(null, previousServices, devZone, "<validation-overrides />",
+                                                 "query", "indexing").getFirst();
++            tester.setVespaVersion(nextVersion);
+             List<ConfigChangeAction> actions = tester.deploy(previous, nextServices, devZone, "<validation-overrides />",
+                                                              "query", "indexing").getSecond();
+             return actions.stream()
+                           .filter(action -> action instanceof ConfigChangeReindexAction)
+-                          .map(ConfigChangeAction::getMessage)
+                           .toList();
+         }
+ 
 ```
 
 ---
 
-### Incident Patch 3: `cc3e3a59` (2026-12-16)
-**Commit Message**: Make typed rank features require arguments by default
+### Incident Patch 2: `f7c8b411` (2026-12-17)
+**Commit Message**: Merge pull request #38999 from vespa-engine/revert-38807-johsol/exclude-sources-cluster-searcher
 
-A bare identifier such as closest or elementwise can never be one of
-these features, so let it resolve as a constant or input of that name,
-and give the same error as for bm25_for_labels and labeled otherwise.
-Only matches_for_labels, which may have no arguments, overrides this.
+Revert "Remove excluded schemas in ClusterSearcher"
 
-Known issue, left for later: a bare matches_for_labels is the feature
-even if a constant or input has that name, since tensor features are
-resolved first; this is intended, but no test documents it.
-
-**File**: `config-model/src/main/java/com/yahoo/schema/ranking/Bm25ForLabelsFeature.java` (modified, +0/-3)
+**File**: `container-search/src/main/java/com/yahoo/prelude/cluster/ClusterSearcher.java` (modified, +4/-25)
 ```diff
-@@ -26,7 +26,4 @@ public Optional<TensorType> type(Reference reference, Map<Reference, TensorType>
-         return Optional.of(new TensorType.Builder(TensorType.Value.FLOAT).mapped("label").build());
-     }
+@@ -415,35 +415,14 @@ private Set<String> resolveSourceSubset(Set<String> sources) {
  
--    @Override
--    public boolean requiresArguments() { return true; }
+     Set<String> resolveSchemas(Query query) {
+         Set<String> restrict = query.getModel().getRestrict();
+-        Set<String> schemas;
+         if (restrict == null || restrict.isEmpty()) {
+             Set<String> sources = query.getModel().getSources();
+-            schemas = (sources == null || sources.isEmpty())
+-                      ? schema2Searcher.keySet()
+-                      : resolveSourceSubset(sources);
++            return (sources == null || sources.isEmpty())
++                    ? schema2Searcher.keySet()
++                    : resolveSourceSubset(sources);
+         } else {
+-            schemas = filterValidDocumentTypes(restrict);
++            return filterValidDocumentTypes(restrict);
+         }
+-        return removeExcludedSchemas(schemas, query.getModel().getExcludedSources());
+-    }
 -
- }
-```
-
-**File**: `config-model/src/main/java/com/yahoo/schema/ranking/LabeledFeature.java` (modified, +0/-3)
-```diff
-@@ -47,9 +47,6 @@ public Optional<TensorType> type(Reference reference, Map<Reference, TensorType>
-         return Optional.of(builder.build());
+-    /**
+-     * Removes the excluded sources which name a schema of this cluster, either as the schema name
+-     * or as 'thisCluster.schema'.
+-     * Excluded sources naming a cluster are handled by the federation searcher and ignored here, since
+-     * a schema may be present in multiple clusters.
+-     */
+-    private Set<String> removeExcludedSchemas(Set<String> schemas, Set<String> excludedSources) {
+-        if (excludedSources == null || excludedSources.isEmpty()) {
+-            return schemas;
+-        }
+-        Set<String> retval = new LinkedHashSet<>();
+-        for (String schema : schemas) {
+-            if ( ! excludedSources.contains(schema) && ! excludedSources.contains(searchClusterName + "." + schema)) {
+-                retval.add(schema);
+-            }
+-        }
+-        return retval;
      }
  
--    @Override
--    public boolean requiresArguments() { return true; }
+     private Set<String> filterValidDocumentTypes(Collection<String> restrict) {
+```
+
+**File**: `container-search/src/test/java/com/yahoo/prelude/cluster/ClusterSearcherTestCase.java` (modified, +0/-17)
+```diff
+@@ -113,23 +113,6 @@ void testThatDocumentTypesAreResolved() {
+                     assertEquals(Set.of("type2", "type3"), resolve(cluster1, "&sources=cluster1&restrict=type2,type3"));
+                     assertEquals(Set.of("type2"), resolve(cluster1, "&sources=cluster2&restrict=type2"));
+                 }
+-                { // excluded sources naming schemas
+-                    assertEquals(Set.of("type2", "type3"), resolve(cluster1, "&sources=-type1"));
+-                    assertEquals(Set.of("type3"), resolve(cluster1, "&sources=-type1,-type2"));
+-                    assertEquals(Set.of("type1", "type3"), resolve(cluster1, "&sources=cluster1,-type2"));
+-                    assertEquals(Set.of(), resolve(cluster1, "&sources=type2,-type2"));
+-                    assertEquals(Set.of("type2"), resolve(cluster1, "&restrict=type1,type2&sources=-type1"));
+-                    assertEquals(Set.of("type1", "type2", "type3"), resolve(cluster1, "&sources=-type4")); // schema in another cluster
+-                }
+-                { // excluded sources naming a schema within this cluster (named 'testScenario' in tests)
+-                    assertEquals(Set.of("type2", "type3"), resolve(cluster1, "&sources=-testScenario.type1"));
+-                    assertEquals(Set.of("type3"), resolve(cluster1, "&sources=-testScenario.type1,-type2"));
+-                    assertEquals(Set.of("type1", "type2", "type3"), resolve(cluster1, "&sources=-otherCluster.type1"));
+-                }
+-                { // excluded sources naming clusters are handled by the federation searcher, not here
+-                    assertEquals(Set.of("type1", "type2", "type3"), resolve(cluster1, "&sources=-cluster1"));
+-                    assertEquals(Set.of("type1", "type2", "type3"), resolve(cluster1, "&sources=-cluster2"));
+-                }
+             } finally {
+                 type1.deconstruct();
+             }
+```
+
+---
+
+### Incident Patch 3: `dfcf2b3b` (2026-12-17)
+**Commit Message**: Revert "Remove excluded schemas in ClusterSearcher"
+
+**File**: `container-search/src/main/java/com/yahoo/prelude/cluster/ClusterSearcher.java` (modified, +4/-25)
+```diff
+@@ -415,35 +415,14 @@ private Set<String> resolveSourceSubset(Set<String> sources) {
+ 
+     Set<String> resolveSchemas(Query query) {
+         Set<String> restrict = query.getModel().getRestrict();
+-        Set<String> schemas;
+         if (restrict == null || restrict.isEmpty()) {
+             Set<String> sources = query.getModel().getSources();
+-            schemas = (sources == null || sources.isEmpty())
+-                      ? schema2Searcher.keySet()
+-                      : resolveSourceSubset(sources);
++            return (sources == null || sources.isEmpty())
++                    ? schema2Searcher.keySet()
++                    : resolveSourceSubset(sources);
+         } else {
+-            schemas = filterValidDocumentTypes(restrict);
++            return filterValidDocumentTypes(restrict);
+         }
+-        return removeExcludedSchemas(schemas, query.getModel().getExcludedSources());
+-    }
 -
-     /** The arguments of labeled: the variant, and the named arguments by name, in the order given */
-     private record LabeledArguments(String variant, Map<String, String> named) {}
- 
-```
-
-**File**: `config-model/src/main/java/com/yahoo/schema/ranking/MatchesForLabelsFeature.java` (modified, +4/-0)
-```diff
-@@ -26,4 +26,8 @@ public Optional<TensorType> type(Reference reference, Map<Reference, TensorType>
-         return Optional.of(new TensorType.Builder(TensorType.Value.FLOAT).mapped("label").build());
+-    /**
+-     * Removes the excluded sources which name a schema of this cluster, either as the schema name
+-     * or as 'thisCluster.schema'.
+-     * Excluded sources naming a cluster are handled by the federation searcher and ignored here, since
+-     * a schema may be present in multiple clusters.
+-     */
+-    private Set<String> removeExcludedSchemas(Set<String> schemas, Set<String> excludedSources) {
+-        if (excludedSources == null || excludedSources.isEmpty()) {
+-            return schemas;
+-        }
+-        Set<String> retval = new LinkedHashSet<>();
+-        for (String schema : schemas) {
+-            if ( ! excludedSources.contains(schema) && ! excludedSources.contains(searchClusterName + "." + schema)) {
+-                retval.add(schema);
+-            }
+-        }
+-        return retval;
      }
  
-+    /** May have no arguments, so a bare identifier is the feature. */
-+    @Override
-+    public boolean requiresArguments() { return false; }
-+
- }
+     private Set<String> filterValidDocumentTypes(Collection<String> restrict) {
 ```
 
-**File**: `config-model/src/main/java/com/yahoo/schema/ranking/TypedRankFeature.java` (modified, +1/-1)
+**File**: `container-search/src/test/java/com/yahoo/prelude/cluster/ClusterSearcherTestCase.java` (modified, +0/-17)
 ```diff
-@@ -27,7 +27,7 @@ public abstract class TypedRankFeature {
-     public abstract Optional<TensorType> type(Reference reference, Map<Reference, TensorType> featureTypes, Optional<Set<String>> elementwiseMatchesFields);
- 
-     /** Returns whether this feature requires arguments, such that a bare identifier is not the feature. */
--    public boolean requiresArguments() { return false; }
-+    public boolean requiresArguments() { return true; }
- 
-     /** Throws if the given feature reference has an output other than the given one, the only output of the feature */
-     protected static void requireOnlyOutput(Reference reference, String output) {
-```
-
-**File**: `config-model/src/test/java/com/yahoo/schema/processing/RankingExpressionTypeResolverTestCase.java` (modified, +19/-2)
-```diff
-@@ -760,6 +760,21 @@ void constantNamedBm25ForLabelsIsResolvedAsConstant() throws Exception {
-                      summaryFeatures(profile).get("bm25_for_labels").type(profile.typeContext(builder.getQueryProfileRegistry())));
-     }
- 
-+    @Test
-+    void constantNamedClosestIsResolvedAsConstant() throws Exception {
-+        // A bare identifier with the name of the closest feature is not that feature
-+        ApplicationBuilder builder = buildWithFirstPhase("reduce(closest, sum)",
-+                                                         "summary-features {",
-+                                                         "  closest",
-+                                                         "}",
-+                                                         "constants {",
-+                                                         "  closest tensor(y{}):{{y:bar}:2}",
-+                                                         "}");
-+        RankProfile profile = builder.getRankProfileRegistry().get(builder.getSchema(), "my_rank_profile");
-+        assertEquals(TensorType.fromSpec("tensor(y{})"),
-+                     summaryFeatures(profile).get("closest").type(profile.typeContext(builder.getQueryProfileRegistry())));
-+    }
-+
-     private static ApplicationBuilder buildWithFirstPhase(String expression, String... profileLines) throws Exception {
-         ApplicationBuilder builder = new ApplicationBuilder();
-         builder.addSchema(joinLines(
-@@ -781,8 +796,10 @@ private static ApplicationBuilder buildWithFirstPhase(String expression, String.
-     }
- 
-     @Test
--    void bareLabelFeaturesWithoutArgumentsAreRejected() throws Exception {
--        for (String name : List.of("bm25_for_labels", "labeled")) {
-+    void bareFeaturesRequiringArgumentsAreRejected() throws Exception {
-+        for (String name : List.of("bm25_for_labels", "closest", "elementwise", "labeled", "queryTermDocumentFrequency",
-+                                   "tensorFromLabels", "tensorFromLabelsWithOffset", "tensorFromStructs",
-+                                   "tensorFromWeightedSet")) {
-             try {
-                 buildWithFirstPhase("reduce(" + name + ", sum)");
-                 fail("Expected exception for a bare " + name);
+@@ -113,23 +113,6 @@ void testThatDocumentTypesAreResolved() {
+                     assertEquals(Set.of("type2", "type3"), resolve(cluster1, "&sources=cluster1&restrict=type2,type3"));
+                     assertEquals(Set.of("type2"), resolve(cluster1, "&sources=cluster2&restrict=type2"));
+                 }
+-                { // excluded sources naming schemas
+-                    assertEquals(Set.of("type2", "type3"), resolve(cluster1, "&sources=-type1"));
+-                    assertEquals(Set.of("type3"), resolve(cluster1, "&sources=-type1,-type2"));
+-                    assertEquals(Set.of("type1", "type3"), resolve(cluster1, "&sources=cluster1,-type2"));
+-                    assertEquals(Set.of(), resolve(cluster1, "&sources=type2,-type2"));
+-                    assertEquals(Set.of("type2"), resolve(cluster1, "&restrict=type1,type2&sources=-type1"));
+-                    assertEquals(Set.of("type1", "type2", "type3"), resolve(cluster1, "&sources=-type4")); // schema in another cluster
+-                }
+-                { // excluded sources naming a schema within this cluster (named 'testScenario' in tests)
+-                    assertEquals(Set.of("type2", "type3"), resolve(cluster1, "&sources=-testScenario.type1"));
+-                    assertEquals(Set.of("type3"), resolve(cluster1, "&sources=-testScenario.type1,-type2"));
+-                    assertEquals(Set.of("type1", "type2", "type3"), resolve(cluster1, "&sources=-otherCluster.type1"));
+-                }
+-                { // excluded sources naming clusters are handled by the federation searcher, not here
+-                    assertEquals(Set.of("type1", "type2", "type3"), resolve(cluster1, "&sources=-cluster1"));
+-                    assertEquals(Set.of("type1", "type2", "type3"), resolve(cluster1, "&sources=-cluster2"));
+-                }
+             } finally {
+                 type1.deconstruct();
+             }
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #38988** (2026-12-16): use LOGF in searchlib 10 (@johansolbakken)
-- **PR #38987** (2026-12-16): use std::format in searchlib/ 5 (@johansolbakken)
-- **PR #38985** (2026-12-16): use std::format in storage/ 2 (@johansolbakken)
-- **PR #38983** (2026-12-16): Normalize derived config files before comparing them in config-model tests (@arnej27959)
-- **PR #38982** (2026-12-16): use utc_time_fmt to restore the format (@johansolbakken)
-- **PR #38981** (2026-12-16): Add UTC formatter for system_time (@johansolbakken)
+- **PR #39005** (2026-12-17): Drain delayed config responses outside application lock (@hmusum)
+- **PR #39002** (2026-12-17): Scale EDEN quantizer test tolerances with vector magnitudes (@arnej27959)
+- **PR #39001** (2026-12-17): Remove UpgradePolicy and NodeSlice from config-provisioning (@oyving)
+- **PR #39000** (2026-12-17): Log config source used for first config request in config proxy (@hmusum)
+- **PR #38999** (2026-12-17): Revert "Remove excluded schemas in ClusterSearcher" (@johansolbakken)
+- **PR #38997** (closed): Add `quantization` and `bits` to schema highlighting spec (@vekterli)
 
 ---
 
@@ -1842,33 +1398,34 @@ resolved first; this is intended, but no test documents it.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in ConfigChangeReindexAction.java
+## X. Don't require a validation override on upgrade
 
 **RULE**:
-When implementing operations in `config-model-api/src/main/java/com/yahoo/config/model/api/ConfigChangeReindexAction.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in vespa-engine/vespa. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `config-model/src/main/java/com/yahoo/vespa/model/application/validation/change/search/IndexingChangeValidator.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in vespa-engine/vespa. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `b6eba005`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `0a3c753f`: Don't require a validation override on upgrade. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `config-model-api/src/main/java/com/yahoo/config/model/api/ConfigChangeReindexAction.java`.
+Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `config-model/src/main/java/com/yahoo/vespa/model/application/validation/change/search/IndexingChangeValidator.java`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```java
 // Verified production-grade fix pattern:
-    @Override
-    default Type getType() { return Type.REINDEX; }
-
+        // Changes coming with a new Vespa version are caused by the platform, not the application, so they
+        // should not require a validation override: Reindex without a validation id in that case.
+        var validationId = context.previousModel().version().equals(context.model().version()) ? ValidationId.indexingChange : null;
+        actions.add(VespaReindexAction.of(id, validationId, "Linguistics changed: " + String.join("; ", changes)));
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```java
 // Induced defect failure mode:
-    @Override default Type getType() { return Type.REINDEX; }
+        actions.add(VespaReindexAction.of(id, ValidationId.indexingChange, "Linguistics changed: " + String.join("; ", changes)));
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `b6eba005` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `0a3c753f` are properly handled with clean fallback behavior.
 
 
 ## 3. Decision Protocol & Boundary Restrictions

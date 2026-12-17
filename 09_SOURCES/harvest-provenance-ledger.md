@@ -19889,3 +19889,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-baidu-ernie-5-5-flash-preview` | `https://huggingface.co/baidu/ERNIE-5.5-Flash-Preview` | `hf-baidu-e` | Multi-dimensional audit evidence | 2026-12-17T21:46:57.995Z |
 | `learn-github-moby-buildkit` | `https://github.com/moby/buildkit` | `7c4d1d28` | Multi-dimensional audit evidence | 2026-12-17T21:47:10.193Z |
 | `learn-github-tailscale-tailscale` | `https://github.com/tailscale/tailscale` | `c3c5be12` | Multi-dimensional audit evidence | 2026-12-17T21:47:11.079Z |
+| `learn-huggingface-atomicchat-inkling-2-mini-gguf` | `https://huggingface.co/AtomicChat/Inkling-2-Mini-GGUF` | `hf-atomicc` | Multi-dimensional audit evidence | 2026-12-17T22:02:40.411Z |
+| `learn-github-vespa-engine-vespa` | `https://github.com/vespa-engine/vespa` | `23b99435` | Multi-dimensional audit evidence | 2026-12-17T22:02:57.477Z |

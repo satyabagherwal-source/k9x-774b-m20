@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-17T21:47:20.219Z",
+  "last_updated": "2026-12-17T22:03:08.988Z",
   "total_verified_learnings": 9349,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 37475,
+  "total_items": 37477,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "35d517ad7215fe686b8986dee226e0522cccc4ab4424a49010d4a5ed3921a496",
+      "content_hash": "aeb4b21124e3376679560b1b500f7fd16177ef9b9793ad8681cd9321571ac58c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T19:14:03.103Z"
+      "persisted_at": "2026-12-17T22:03:08.988Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -249172,8 +249172,8 @@
       "slug": "vespa-engine-vespa",
       "platform": "github",
       "source_url": "https://github.com/vespa-engine/vespa",
-      "source_version": "fbb10a4e",
-      "content_hash": "1d34555ae1797945c9ab8d25f9715f7b2d7ca5096836ae01ff9cb37b3abb97d2",
+      "source_version": "23b99435",
+      "content_hash": "8163f945e48021b7b53bbded78f41e342ab0bcdf21e6184fa2d9cb124806e2a6",
       "dossier_path": "07_PROJECT_LEARNING/vespa-engine-vespa-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/vespa-engine-vespa-learnings.md",
       "promoted_rules": [
@@ -249301,6 +249301,11 @@
           "number": 14445,
           "title": "Empirical Invariant Guard in ConfigChangeReindexAction.java",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14678,
+          "title": "Don't require a validation override on upgrade",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -249308,7 +249313,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-16T16:38:30.349Z",
+      "verified_at": "2026-12-17T22:02:56.897Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -249350,10 +249355,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-vespa-engine-vespa-architecture-intelligence-vespa-engine-vespa-core-invariants.md",
       "title": "Architecture Intelligence: vespa-engine/vespa Core Invariants",
       "repository": "vespa-engine/vespa",
-      "source_version": "fbb10a4e",
-      "content_hash": "65cdccbac9bd95a3c92babf0b28e581d48e97be6389143b3b1f0802f82d85650",
+      "source_version": "23b99435",
+      "content_hash": "fc4a9dc7a4974bbcd1760bf3ebef79be5f5e0f687f4fffa3b5589f485885d714",
       "domain_letter": "G",
-      "persisted_at": "2026-12-16T16:38:31.307Z"
+      "persisted_at": "2026-12-17T22:02:58.515Z"
     },
     "agent_contract-agent-contract-vespa-engine-vespa-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-vespa-engine-vespa-autonomous-specialist-persona",
@@ -249362,10 +249367,10 @@
       "relative_path": "02_AGENT_INTELLIGENCE/vespa-engine-vespa-agent-contract-vespa-engine-vespa-autonomous-specialist-perso.md",
       "title": "Agent Contract: vespa-engine/vespa Autonomous Specialist Persona",
       "repository": "vespa-engine/vespa",
-      "source_version": "fbb10a4e",
-      "content_hash": "dfa592550e239cb2cd6eb150262dd850b5e1f8ffdc4cfc07117f781f298d8f4a",
+      "source_version": "23b99435",
+      "content_hash": "2d1a641d8a7378c099f735c7daf2af7addb5212338ef402a12f1704532f4bd12",
       "domain_letter": "G",
-      "persisted_at": "2026-12-16T16:38:31.629Z"
+      "persisted_at": "2026-12-17T22:02:59.074Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-vespa-engine-vespa": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-vespa-engine-vespa",
@@ -249374,10 +249379,10 @@
       "relative_path": "08_VERIFICATION/vespa-engine-vespa-verification-protocol-empirical-defect-shield-for-vespa-engin.md",
       "title": "Verification Protocol: Empirical Defect Shield for vespa-engine/vespa",
       "repository": "vespa-engine/vespa",
-      "source_version": "fbb10a4e",
-      "content_hash": "f20d0afa6bb4f4fa6ad394512d2944d3f959e25b9fe3491a926282083b401aa9",
+      "source_version": "23b99435",
+      "content_hash": "25889676ee4bde9b35420a2ce969dc8a631a4135a4eb77fa3cad0d840519c6f2",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T16:38:31.846Z"
+      "persisted_at": "2026-12-17T22:02:59.515Z"
     },
     "candidate_directive-update-lock-file": {
       "item_id": "candidate_directive-update-lock-file",
@@ -249610,9 +249615,9 @@
       "title": "Architecture Intelligence: vespa-engine-vespa-learnings Core Invariants",
       "repository": "vespa-engine-vespa-learnings",
       "source_version": "HEAD",
-      "content_hash": "e574dbc5c7966cfef9f74b33e7d4873b443e45ed93f629ac10be91db27640b90",
+      "content_hash": "beef26df587c6d83a95741f1363494a1eb57fcb7b9bdd3b98cadb12b20972d90",
       "domain_letter": "G",
-      "persisted_at": "2026-12-16T16:39:05.474Z"
+      "persisted_at": "2026-12-17T22:03:05.305Z"
     },
     "agent_contract-agent-contract-vespa-engine-vespa-learnings-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-vespa-engine-vespa-learnings-autonomous-specialist-persona",
@@ -249622,9 +249627,9 @@
       "title": "Agent Contract: vespa-engine-vespa-learnings Autonomous Specialist Persona",
       "repository": "vespa-engine-vespa-learnings",
       "source_version": "HEAD",
-      "content_hash": "f45235feb1992b46a574fc0ae576f54abd0f5bd57ed8c17e86607c6111d41d27",
+      "content_hash": "59a21ebead237cf6041f27d3ef306f7c6ce658dbe68cfbfebd20e1b6635fa179",
       "domain_letter": "G",
-      "persisted_at": "2026-12-16T16:39:05.771Z"
+      "persisted_at": "2026-12-17T22:03:05.769Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-vespa-engine-vespa-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-vespa-engine-vespa-learnings",
@@ -249634,9 +249639,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for vespa-engine-vespa-learnings",
       "repository": "vespa-engine-vespa-learnings",
       "source_version": "HEAD",
-      "content_hash": "5b752b45181c587a8dc009562a9d98790ca417c867cf4cd42882b7a3f9734ee7",
+      "content_hash": "6655587ad6d7328994da8b4579b01fb88c7674f77f086f10a144a8d0f969f78d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T16:39:06.043Z"
+      "persisted_at": "2026-12-17T22:03:06.201Z"
     },
     "learn-huggingface-autotrust-qwen3-8-flash-next-e384-fp4-v2": {
       "learning_id": "learn-huggingface-autotrust-qwen3-8-flash-next-e384-fp4-v2",
@@ -359405,7 +359410,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/AtomicChat/Inkling-2-Mini-GGUF",
       "source_version": "hf-atomicchat-inkling-2-mini-gguf",
-      "content_hash": "99f4cb1ba6dcfaf625b547f879afa549b842c3c29d52f4362f4947ec69a850d0",
+      "content_hash": "812797bca8e99d650edd675c7eafded30fb7b89afe08731152ce3a2abd4b46b9",
       "dossier_path": "07_PROJECT_LEARNING/hf-atomicchat-inkling-2-mini-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-atomicchat-inkling-2-mini-gguf-learnings.md",
       "promoted_rules": [],
@@ -359414,7 +359419,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T15:59:16.680Z",
+      "verified_at": "2026-12-17T22:02:39.804Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -359431,9 +359436,9 @@
       "title": "Research & Knowledge Intelligence: AtomicChat/Inkling-2-Mini-GGUF Core Invariants",
       "repository": "AtomicChat/Inkling-2-Mini-GGUF",
       "source_version": "hf-atomicchat-inkling-2-mini-gguf",
-      "content_hash": "19e55261ccccd8300bdb7798e690b4cf6939203dd9ea258f44161514da2b1e4b",
+      "content_hash": "aa9f52d9ab5b4658c62802ae4f8011fda095e1622d1dbad76c64b3f278379cbd",
       "domain_letter": "D",
-      "persisted_at": "2026-12-09T15:59:17.455Z"
+      "persisted_at": "2026-12-17T22:02:40.920Z"
     },
     "rule-10329": {
       "learning_id": "rule-10329",
@@ -359495,9 +359500,9 @@
       "title": "Research & Knowledge Intelligence: hf-atomicchat-inkling-2-mini-gguf-learnings Core Invariants",
       "repository": "hf-atomicchat-inkling-2-mini-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "383877a94622c7992b627179df86f02331fa7e6c9f2bc731ef07a441c242ab49",
+      "content_hash": "02692a7b86968a582659f5ecc39f42338db2dee36505ae2e90ed88b88ce8a628",
       "domain_letter": "D",
-      "persisted_at": "2026-12-09T15:59:29.416Z"
+      "persisted_at": "2026-12-17T22:03:03.358Z"
     },
     "candidate_directive-integer-make-encrypted-rotations-behavior-consistent": {
       "item_id": "candidate_directive-integer-make-encrypted-rotations-behavior-consistent",
@@ -519329,13 +519334,13 @@
       "item_id": "candidate_directive-variables-keep-overflowing-variant-columns-reachable-in-the-variables-panel",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-U129-variables-keep-overflowing-variant-columns-reachable-in-the-variables-panel.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-VHHS-variables-keep-overflowing-variant-columns-reachable-in-the-variables-panel.md",
       "title": "variables): keep overflowing variant columns reachable in the variables panel",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "4c866b9b0f58da574f82c232cb379ff844140a92289c63c82dc404ec44d0304c",
+      "content_hash": "3602943cafe6a9887bb8afc0df2a4f4d2370676782a6c78993d9e6e17d68997f",
       "domain_letter": "G",
-      "persisted_at": "2026-12-17T19:14:02.338Z"
+      "persisted_at": "2026-12-17T22:03:07.985Z"
     },
     "domain_intelligence-architecture-intelligence-zseven-w-openpencil-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zseven-w-openpencil-learnings-core-invariants",
@@ -519345,9 +519350,9 @@
       "title": "Architecture Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "779de35a8bf85dc990f869aa17ee3b8ab31f283f2e4b6114c765566e599dcf66",
+      "content_hash": "afb3624c3139b7036213134712c1477f7c10b5ac20b28012133d9dcbc30e2425",
       "domain_letter": "G",
-      "persisted_at": "2026-12-17T19:14:02.778Z"
+      "persisted_at": "2026-12-17T22:03:08.484Z"
     },
     "rule-14526": {
       "learning_id": "rule-14526",
@@ -525320,6 +525325,32 @@
       "content_hash": "f65eb4ed8cf31fba801faaff4ecafee82cee1ba4c2428b8b3ae6cf589d4dca97",
       "domain_letter": "K",
       "persisted_at": "2026-12-17T21:47:19.654Z"
+    },
+    "rule-14678": {
+      "learning_id": "rule-14678",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14678,
+      "title": "Don't require a validation override on upgrade",
+      "source_url": "https://github.com/vespa-engine/vespa",
+      "source_version": "23b99435",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-17T22:02:56.898Z"
+    },
+    "candidate_directive-don-t-require-a-validation-override-on-upgrade": {
+      "item_id": "candidate_directive-don-t-require-a-validation-override-on-upgrade",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-VF0U-don-t-require-a-validation-override-on-upgrade.md",
+      "title": "Don't require a validation override on upgrade",
+      "repository": "vespa-engine-vespa-learnings",
+      "source_version": "HEAD",
+      "content_hash": "0540d73b735bca8044109e1eff2539cdd8fffda9401f5ed6fe8fc5c6ca825728",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-17T22:03:04.783Z"
     }
   },
   "ai-builder-brain": {

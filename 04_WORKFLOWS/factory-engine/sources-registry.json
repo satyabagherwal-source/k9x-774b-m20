@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-17T21:47:14.766Z",
-    "lastVerified": "2026-12-17T21:47:14.766Z",
+    "lastChecked": "2026-12-17T22:03:02.487Z",
+    "lastVerified": "2026-12-17T22:03:02.487Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -231,9 +231,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-17T21:07:19.253Z",
+    "lastChecked": "2026-12-17T22:02:51.203Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-17T21:07:19.253Z"
+    "lastVerified": "2026-12-17T22:02:51.203Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -2010,9 +2010,9 @@
   "higress-group-higress": {
     "name": "higress",
     "officialUrl": "https://github.com/higress-group/higress",
-    "lastChecked": "2026-12-16T19:20:51.003Z",
+    "lastChecked": "2026-12-17T22:02:44.027Z",
     "revisionIdentifier": "6bfed3cc",
-    "lastVerified": "2026-12-16T19:20:51.003Z"
+    "lastVerified": "2026-12-17T22:02:44.027Z"
   },
   "projectdiscovery-nuclei": {
     "name": "projectdiscovery/nuclei",
@@ -2236,8 +2236,8 @@
     "officialUrl": "https://github.com/mitmproxy/mitmproxy",
     "sourceType": "github",
     "technology": "Python",
-    "lastChecked": "2026-12-17T15:07:51.691Z",
-    "lastVerified": "2026-12-17T15:07:51.691Z",
+    "lastChecked": "2026-12-17T22:02:46.345Z",
+    "lastVerified": "2026-12-17T22:02:46.345Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-mitmproxy-mitmproxy",
@@ -6649,14 +6649,14 @@
     "officialUrl": "https://github.com/vespa-engine/vespa",
     "sourceType": "github",
     "technology": "Java",
-    "lastChecked": "2026-12-16T16:38:29.273Z",
-    "lastVerified": "2026-12-16T16:38:29.273Z",
+    "lastChecked": "2026-12-17T22:02:55.145Z",
+    "lastVerified": "2026-12-17T22:02:55.145Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-vespa-engine-vespa",
-    "contentHash": "1d34555ae1797945c9ab8d25f9715f7b2d7ca5096836ae01ff9cb37b3abb97d2",
+    "contentHash": "8163f945e48021b7b53bbded78f41e342ab0bcdf21e6184fa2d9cb124806e2a6",
     "promotedRulesCount": 1,
-    "recentFixesCount": 4,
+    "recentFixesCount": 5,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -8746,9 +8746,9 @@
   "sindresorhus-gifski": {
     "name": "Gifski",
     "officialUrl": "https://github.com/sindresorhus/Gifski",
-    "lastChecked": "2026-12-14T14:27:17.442Z",
+    "lastChecked": "2026-12-17T22:02:41.491Z",
     "revisionIdentifier": "e184b284",
-    "lastVerified": "2026-12-14T14:27:17.442Z"
+    "lastVerified": "2026-12-17T22:02:41.491Z"
   },
   "yyjeqhc-webcodex": {
     "name": "yyjeqhc/webcodex",
@@ -9156,8 +9156,8 @@
     "officialUrl": "https://github.com/mesamirh/MovieBox-Tui",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-16T05:31:20.267Z",
-    "lastVerified": "2026-12-16T05:31:20.267Z",
+    "lastChecked": "2026-12-17T22:02:36.206Z",
+    "lastVerified": "2026-12-17T22:02:36.206Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-mesamirh-moviebox-tui",
@@ -15268,6 +15268,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-baidu-ernie-5-5-flash-preview",
     "contentHash": "0401722e0ae264b3f6e1600322e9472e8e2026db4142b4f80e0e74bf8f16298a",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-atomicchat-inkling-2-mini-gguf": {
+    "name": "AtomicChat/Inkling-2-Mini-GGUF",
+    "officialUrl": "https://huggingface.co/AtomicChat/Inkling-2-Mini-GGUF",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-17T22:02:39.086Z",
+    "lastVerified": "2026-12-17T22:02:39.086Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-atomicchat-inkling-2-mini-gguf",
+    "contentHash": "812797bca8e99d650edd675c7eafded30fb7b89afe08731152ce3a2abd4b46b9",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

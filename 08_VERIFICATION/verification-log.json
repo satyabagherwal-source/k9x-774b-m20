@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261216-NTY6",
-    "timestamp": "2026-12-16T04:53:44.670Z",
-    "repository": "sceneview/sceneview",
-    "learningId": "learn-github-sceneview-sceneview",
-    "contentHash": "94beb5c6a6d8bec42865a66db64418b5d9c230fd0140bdabe2b652b3306c64b0",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261216-2WIX",
-    "timestamp": "2026-12-16T05:05:27.849Z",
-    "repository": "autogluon/chronos-2",
-    "learningId": "learn-huggingface-autogluon-chronos-2",
-    "contentHash": "5f273958c7eb852c80eef0577097b22cec3af0b3083dd77a0b8b5bc4c1eeb62b",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261216-2Z5C",
     "timestamp": "2026-12-16T05:05:31.248Z",
     "repository": "NeuralNomadsAI/CodeNomad",
@@ -7490,6 +7460,36 @@
     "repository": "tailscale/tailscale",
     "learningId": "learn-github-tailscale-tailscale",
     "contentHash": "7962d250f6d6ca23557ce6b1621a0370a85bc8b6b4f00edd37e151b73217f48f",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261217-UW7O",
+    "timestamp": "2026-12-17T22:02:40.404Z",
+    "repository": "AtomicChat/Inkling-2-Mini-GGUF",
+    "learningId": "learn-huggingface-atomicchat-inkling-2-mini-gguf",
+    "contentHash": "812797bca8e99d650edd675c7eafded30fb7b89afe08731152ce3a2abd4b46b9",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261217-V9DP",
+    "timestamp": "2026-12-17T22:02:57.469Z",
+    "repository": "vespa-engine/vespa",
+    "learningId": "learn-github-vespa-engine-vespa",
+    "contentHash": "8163f945e48021b7b53bbded78f41e342ab0bcdf21e6184fa2d9cb124806e2a6",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

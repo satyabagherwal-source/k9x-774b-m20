@@ -19856,3 +19856,5 @@
 | `CYCLE-20261217-AP1J` | `2026-12-17T21:46:57.991Z` | `baidu/ERNIE-5.5-Flash-Preview` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-baidu-ernie-5.5-flash-preview-learnings.md` | Yes (`0401722e...`) |
 | `CYCLE-20261217-AYGD` | `2026-12-17T21:47:10.189Z` | `moby/buildkit` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14676` | Yes (`4a79a52a...`) |
 | `CYCLE-20261217-AZ4Z` | `2026-12-17T21:47:11.075Z` | `tailscale/tailscale` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14677` | Yes (`7962d250...`) |
+| `CYCLE-20261217-UW7O` | `2026-12-17T22:02:40.404Z` | `AtomicChat/Inkling-2-Mini-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-atomicchat-inkling-2-mini-gguf-learnings.md` | Yes (`812797bc...`) |
+| `CYCLE-20261217-V9DP` | `2026-12-17T22:02:57.469Z` | `vespa-engine/vespa` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14678` | Yes (`8163f945...`) |

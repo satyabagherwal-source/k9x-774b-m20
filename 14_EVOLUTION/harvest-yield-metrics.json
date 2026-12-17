@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-17T21:47:11.085Z",
-  "total_cycles_completed": 18676,
-  "total_learnings_persisted": 18676,
-  "total_rules_promoted": 15883,
+  "last_updated": "2026-12-17T22:02:57.486Z",
+  "total_cycles_completed": 18678,
+  "total_learnings_persisted": 18678,
+  "total_rules_promoted": 15884,
   "history": [
-    {
-      "timestamp": "2026-12-17T04:45:18.110Z",
-      "repository": "LoyalAI/Underdog-Woof",
-      "learningId": "learn-huggingface-conwayresearch-underdog-woof",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-17T04:45:32.638Z",
-      "repository": "Ontos-AI/knowhere",
-      "learningId": "learn-github-ontos-ai-knowhere",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-17T04:59:05.709Z",
       "repository": "Cactus-Compute/mirage",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-17T21:47:11.085Z",
       "repository": "tailscale/tailscale",
       "learningId": "learn-github-tailscale-tailscale",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-17T22:02:40.421Z",
+      "repository": "AtomicChat/Inkling-2-Mini-GGUF",
+      "learningId": "learn-huggingface-atomicchat-inkling-2-mini-gguf",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-17T22:02:57.486Z",
+      "repository": "vespa-engine/vespa",
+      "learningId": "learn-github-vespa-engine-vespa",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-17T21:47:19.971Z",
+  "last_updated": "2026-12-17T22:03:08.484Z",
   "total_records": 4330,
   "domains": {
     "A": {
@@ -20016,8 +20016,8 @@
       "title": "Architecture Intelligence: vespa-engine/vespa Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-vespa-engine-vespa-architecture-intelligence-vespa-engine-vespa-core-invariants.md",
       "repository": "vespa-engine/vespa",
-      "content_hash": "65cdccbac9bd95a3c92babf0b28e581d48e97be6389143b3b1f0802f82d85650",
-      "created_at": "2026-12-16T16:38:31.307Z"
+      "content_hash": "fc4a9dc7a4974bbcd1760bf3ebef79be5f5e0f687f4fffa3b5589f485885d714",
+      "created_at": "2026-12-17T22:02:58.515Z"
     },
     "domain_intelligence-technical-construction-intelligence-qwen-qwen-image-2-1-turbo-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-qwen-qwen-image-2-1-turbo-core-invariants",
@@ -20086,8 +20086,8 @@
       "title": "Architecture Intelligence: vespa-engine-vespa-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-vespa-engine-vespa-learnings-architecture-intelligence-vespa-engine-vespa-learni.md",
       "repository": "vespa-engine-vespa-learnings",
-      "content_hash": "e574dbc5c7966cfef9f74b33e7d4873b443e45ed93f629ac10be91db27640b90",
-      "created_at": "2026-12-16T16:39:05.474Z"
+      "content_hash": "beef26df587c6d83a95741f1363494a1eb57fcb7b9bdd3b98cadb12b20972d90",
+      "created_at": "2026-12-17T22:03:05.305Z"
     },
     "domain_intelligence-research-knowledge-intelligence-autotrust-qwen3-8-flash-next-e384-fp4-v2-core-in": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-autotrust-qwen3-8-flash-next-e384-fp4-v2-core-in",
@@ -44772,8 +44772,8 @@
       "title": "Research & Knowledge Intelligence: AtomicChat/Inkling-2-Mini-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-atomicchat-inkling-2-mini-gguf-research-knowledge-intelligence-atomicchat-ink.md",
       "repository": "AtomicChat/Inkling-2-Mini-GGUF",
-      "content_hash": "19e55261ccccd8300bdb7798e690b4cf6939203dd9ea258f44161514da2b1e4b",
-      "created_at": "2026-12-09T15:59:17.455Z"
+      "content_hash": "aa9f52d9ab5b4658c62802ae4f8011fda095e1622d1dbad76c64b3f278379cbd",
+      "created_at": "2026-12-17T22:02:40.920Z"
     },
     "DOM-D-EBA58F46": {
       "record_id": "DOM-D-EBA58F46",
@@ -44823,8 +44823,8 @@
       "title": "Research & Knowledge Intelligence: hf-atomicchat-inkling-2-mini-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-atomicchat-inkling-2-mini-gguf-learnings-research-knowledge-intelligence-hf-a.md",
       "repository": "hf-atomicchat-inkling-2-mini-gguf-learnings",
-      "content_hash": "383877a94622c7992b627179df86f02331fa7e6c9f2bc731ef07a441c242ab49",
-      "created_at": "2026-12-09T15:59:29.416Z"
+      "content_hash": "02692a7b86968a582659f5ecc39f42338db2dee36505ae2e90ed88b88ce8a628",
+      "created_at": "2026-12-17T22:03:03.358Z"
     },
     "domain_intelligence-architecture-intelligence-kgateway-dev-kgateway-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-kgateway-dev-kgateway-core-invariants",
@@ -76114,8 +76114,8 @@
       "title": "Architecture Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zseven-w-openpencil-learnings-architecture-intelligence-zseven-w-openpencil-lear.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "779de35a8bf85dc990f869aa17ee3b8ab31f283f2e4b6114c765566e599dcf66",
-      "created_at": "2026-12-17T19:14:02.778Z"
+      "content_hash": "afb3624c3139b7036213134712c1477f7c10b5ac20b28012133d9dcbc30e2425",
+      "created_at": "2026-12-17T22:03:08.484Z"
     },
     "domain_intelligence-technical-construction-intelligence-crazycodeboy-react-native-splash-screen-core": {
       "record_id": "domain_intelligence-technical-construction-intelligence-crazycodeboy-react-native-splash-screen-core",
