@@ -3283,10 +3283,10 @@
     "repository": "zama-ai/tfhe-rs",
     "platform": "github",
     "sourceUrl": "https://github.com/zama-ai/tfhe-rs",
-    "sourceVersion": "b0beaf55",
+    "sourceVersion": "1f4dbcf1",
     "license": "NOASSERTION",
-    "contentHash": "c2a05e48e72b5f11895c86a0aac1f1547fcf420fe15b3e0a65c672c2ee6e3ff8",
-    "lastHarvestedAt": "2026-12-16T16:23:34.236Z",
+    "contentHash": "52c3bcf7577dd028fa605c44e17de5fc2e5b41cacdce99e882036799495f7963",
+    "lastHarvestedAt": "2026-12-17T13:13:36.419Z",
     "learningId": "learn-github-zama-ai-tfhe-rs"
   },
   "doobidoo-mcp-memory-service": {
@@ -7503,10 +7503,10 @@
     "repository": "atanunq/viu",
     "platform": "github",
     "sourceUrl": "https://github.com/atanunq/viu",
-    "sourceVersion": "5733be5f",
+    "sourceVersion": "3a1be37a",
     "license": "MIT",
-    "contentHash": "316ba11dbdd3b149f5f993fc196e23613494d83f5885d1b325348b66007034e5",
-    "lastHarvestedAt": "2026-10-19T09:19:02.112Z",
+    "contentHash": "1b06fe3644f06d517e742ce55f6521f32cd329f97a5c6539e447f27a3f514bd2",
+    "lastHarvestedAt": "2026-12-17T13:13:26.102Z",
     "learningId": "learn-github-atanunq-viu"
   },
   "oblador-react-native-vector-icons": {
@@ -12825,8 +12825,8 @@
     "sourceUrl": "https://huggingface.co/harness-hub/Qwen3.8-27B-pi-adapted",
     "sourceVersion": "hf-harness-hub-qwen3.8-27b-pi-adapted",
     "license": "Open-Source",
-    "contentHash": "1626c505ff1b71721cfab327c851fdf0ed5f29bf1192b9cf69f971f1f7273996",
-    "lastHarvestedAt": "2026-12-09T06:26:05.134Z",
+    "contentHash": "64d17ee59794f9452d4633a5aeef1c856591cb281dd4bed3d9b82d0d0707f38e",
+    "lastHarvestedAt": "2026-12-17T13:13:23.626Z",
     "learningId": "learn-huggingface-harness-hub-qwen3-8-27b-pi-adapted"
   },
   "hf-apple-fastframes-l": {

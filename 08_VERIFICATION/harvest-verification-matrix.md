@@ -19729,3 +19729,6 @@
 | `CYCLE-2026-12-17-PROJ-EVOLVE` | `2026-12-17T12:30:23.328Z` | `onejs-one` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-31CF0B6B` [Domain D] | Yes (`ca55c975...`) |
 | `CYCLE-20261217-7LE0` | `2026-12-17T12:52:40.584Z` | `MoonMath-ai/DeepSeek-V4.1-Flash-1017-uncensored` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-moonmath-ai-deepseek-v4.1-flash-1017-uncensored-learnings.md` | Yes (`d330af43...`) |
 | `CYCLE-20261217-7UL0` | `2026-12-17T12:52:52.500Z` | `rook/rook` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14600` | Yes (`f89d99f5...`) |
+| `CYCLE-20261217-Y8IR` | `2026-12-17T13:13:23.619Z` | `harness-hub/Qwen3.8-27B-pi-adapted` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-harness-hub-qwen3.8-27b-pi-adapted-learnings.md` | Yes (`64d17ee5...`) |
+| `CYCLE-20261217-YAFK` | `2026-12-17T13:13:26.096Z` | `atanunq/viu` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14601` | Yes (`1b06fe36...`) |
+| `CYCLE-20261217-YIE5` | `2026-12-17T13:13:36.413Z` | `zama-ai/tfhe-rs` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14602` | Yes (`52c3bcf7...`) |

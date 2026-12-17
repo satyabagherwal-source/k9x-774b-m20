@@ -19762,3 +19762,6 @@ Every entry in this ledger must capture:
 | `learn-dom-d-31cf0b6b` | `project://onejs-one` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/onejs-one-learnings.md` | 2026-12-17T12:30:23.328Z |
 | `learn-huggingface-moonmath-ai-deepseek-v4-1-flash-1017-uncensored` | `https://huggingface.co/MoonMath-ai/DeepSeek-V4.1-Flash-1017-uncensored` | `hf-moonmat` | Multi-dimensional audit evidence | 2026-12-17T12:52:40.590Z |
 | `learn-github-rook-rook` | `https://github.com/rook/rook` | `962e1f95` | Multi-dimensional audit evidence | 2026-12-17T12:52:52.506Z |
+| `learn-huggingface-harness-hub-qwen3-8-27b-pi-adapted` | `https://huggingface.co/harness-hub/Qwen3.8-27B-pi-adapted` | `hf-harness` | Multi-dimensional audit evidence | 2026-12-17T13:13:23.626Z |
+| `learn-github-atanunq-viu` | `https://github.com/atanunq/viu` | `3a1be37a` | Multi-dimensional audit evidence | 2026-12-17T13:13:26.102Z |
+| `learn-github-zama-ai-tfhe-rs` | `https://github.com/zama-ai/tfhe-rs` | `1f4dbcf1` | Multi-dimensional audit evidence | 2026-12-17T13:13:36.419Z |

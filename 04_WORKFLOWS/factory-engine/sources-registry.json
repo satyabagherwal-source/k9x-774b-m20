@@ -21,8 +21,8 @@
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-17T11:58:34.775Z",
-    "lastVerified": "2026-12-17T11:58:34.775Z",
+    "lastChecked": "2026-12-17T13:13:34.587Z",
+    "lastVerified": "2026-12-17T13:13:34.587Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-17T12:52:57.065Z",
-    "lastVerified": "2026-12-17T12:52:57.065Z",
+    "lastChecked": "2026-12-17T13:13:40.660Z",
+    "lastVerified": "2026-12-17T13:13:40.660Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -1718,22 +1718,21 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "zama-ai-tfhe-rs": {
-    "name": "tfhe-rs",
+    "name": "zama-ai/tfhe-rs",
     "officialUrl": "https://github.com/zama-ai/tfhe-rs",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-17T05:11:14.204Z",
-    "lastVerified": "2026-12-17T05:11:14.204Z",
+    "lastChecked": "2026-12-17T13:13:34.356Z",
+    "lastVerified": "2026-12-17T13:13:34.356Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-zama-ai-tfhe-rs",
-    "contentHash": "c2a05e48e72b5f11895c86a0aac1f1547fcf420fe15b3e0a65c672c2ee6e3ff8",
+    "contentHash": "52c3bcf7577dd028fa605c44e17de5fc2e5b41cacdce99e882036799495f7963",
     "promotedRulesCount": 1,
-    "recentFixesCount": 2,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "b0beaf55"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "alibaba-zvec": {
     "name": "alibaba/zvec",
@@ -4493,9 +4492,9 @@
   "typedb-typedb": {
     "name": "typedb",
     "officialUrl": "https://github.com/typedb/typedb",
-    "lastChecked": "2026-12-16T05:56:51.410Z",
+    "lastChecked": "2026-12-17T13:13:32.180Z",
     "revisionIdentifier": "9a82d4eb",
-    "lastVerified": "2026-12-16T05:56:51.410Z"
+    "lastVerified": "2026-12-17T13:13:32.180Z"
   },
   "grpc-grpc-rust": {
     "name": "grpc/grpc-rust",
@@ -6541,9 +6540,9 @@
   "databricks-click": {
     "name": "click",
     "officialUrl": "https://github.com/databricks/click",
-    "lastChecked": "2026-12-16T08:32:29.381Z",
+    "lastChecked": "2026-12-17T13:13:27.493Z",
     "revisionIdentifier": "47ff7d1b",
-    "lastVerified": "2026-12-16T08:32:29.381Z"
+    "lastVerified": "2026-12-17T13:13:27.493Z"
   },
   "mariadb-server": {
     "name": "server",
@@ -6955,12 +6954,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "mikepenz-aboutlibraries": {
-    "name": "mikepenz/AboutLibraries",
+    "name": "AboutLibraries",
     "officialUrl": "https://github.com/mikepenz/AboutLibraries",
     "sourceType": "github",
     "technology": "Kotlin",
-    "lastChecked": "2026-12-14T05:02:26.150Z",
-    "lastVerified": "2026-12-14T05:02:26.150Z",
+    "lastChecked": "2026-12-17T13:13:24.971Z",
+    "lastVerified": "2026-12-17T13:13:24.971Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-mikepenz-aboutlibraries",
@@ -6969,7 +6968,8 @@
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "f7dca7bf"
   },
   "envoyproxy-envoy": {
     "name": "envoyproxy/envoy",
@@ -7767,11 +7767,21 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "atanunq-viu": {
-    "name": "viu",
+    "name": "atanunq/viu",
     "officialUrl": "https://github.com/atanunq/viu",
-    "lastChecked": "2026-12-15T23:08:14.494Z",
-    "revisionIdentifier": "5733be5f",
-    "lastVerified": "2026-12-15T23:08:14.494Z"
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-17T13:13:23.691Z",
+    "lastVerified": "2026-12-17T13:13:23.691Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-atanunq-viu",
+    "contentHash": "1b06fe3644f06d517e742ce55f6521f32cd329f97a5c6539e447f27a3f514bd2",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "hf-conwayresearch-underdog-saluki-27b-1.0": {
     "name": "LoyalAI/Underdog-Saluki-27B-1.0",
@@ -14508,6 +14518,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-moonmath-ai-deepseek-v4-1-flash-1017-uncensored",
     "contentHash": "d330af433fe29870234b5d206ed3168d360120ddc4ea6baed957f4289fc86f2f",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-harness-hub-qwen3.8-27b-pi-adapted": {
+    "name": "harness-hub/Qwen3.8-27B-pi-adapted",
+    "officialUrl": "https://huggingface.co/harness-hub/Qwen3.8-27B-pi-adapted",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-17T13:13:22.309Z",
+    "lastVerified": "2026-12-17T13:13:22.309Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-harness-hub-qwen3-8-27b-pi-adapted",
+    "contentHash": "64d17ee59794f9452d4633a5aeef1c856591cb281dd4bed3d9b82d0d0707f38e",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

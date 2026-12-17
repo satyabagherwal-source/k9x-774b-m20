@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-17T12:53:02.434Z",
-  "total_records": 4298,
+  "last_updated": "2026-12-17T13:13:47.015Z",
+  "total_records": 4300,
   "domains": {
     "A": {
       "total": 46,
@@ -120,7 +120,7 @@
       ]
     },
     "D": {
-      "total": 1405,
+      "total": 1407,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1526,7 +1526,9 @@
         "domain_intelligence-research-knowledge-intelligence-sandflow-dust-research-v1-9b-core-invariants",
         "DOM-D-797CAD5D",
         "domain_intelligence-research-knowledge-intelligence-hf-sandflow-dust-research-v1-9b-learnings-core-i",
-        "DOM-D-31CF0B6B"
+        "DOM-D-31CF0B6B",
+        "domain_intelligence-research-knowledge-intelligence-atanunq-viu-core-invariants",
+        "domain_intelligence-research-knowledge-intelligence-atanunq-viu-learnings-core-invariants"
       ]
     },
     "E": {
@@ -12147,8 +12149,8 @@
       "title": "Technical Construction Intelligence: zama-ai/tfhe-rs Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zama-ai-tfhe-rs-technical-construction-intelligence-zama-ai-tfhe-rs-core-invaria.md",
       "repository": "zama-ai/tfhe-rs",
-      "content_hash": "ef217cabffb91105df042f4fd60bb2a41fef555c622be6d61c1a828b800f9c79",
-      "created_at": "2026-12-16T16:23:35.114Z"
+      "content_hash": "9756c29f36dffe133d9a93a5d84fa79a3e3007003d3906ac558ed18b86879126",
+      "created_at": "2026-12-17T13:13:37.316Z"
     },
     "domain_intelligence-architecture-intelligence-embassy-rs-embassy-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-embassy-rs-embassy-learnings-core-invariants",
@@ -29294,8 +29296,8 @@
       "title": "Technical Construction Intelligence: zama-ai-tfhe-rs-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zama-ai-tfhe-rs-learnings-technical-construction-intelligence-zama-ai-tfhe-rs-le.md",
       "repository": "zama-ai-tfhe-rs-learnings",
-      "content_hash": "e5f2b5c98ad3a1ab6ad87c87ec983d68c0ac407ad98f552e221a753e8359bb56",
-      "created_at": "2026-12-16T16:23:43.974Z"
+      "content_hash": "a504a0cc0356296ad620e88689dce0f512b438f7f00a8fed747ad412180e6308",
+      "created_at": "2026-12-17T13:13:47.015Z"
     },
     "domain_intelligence-research-knowledge-intelligence-meituan-longcat-longcat-video-avatar-1-6-core-in": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-meituan-longcat-longcat-video-avatar-1-6-core-in",
@@ -31188,8 +31190,8 @@
       "title": "Research & Knowledge Intelligence: harness-hub/Qwen3.8-27B-pi-adapted Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-harness-hub-qwen3-8-27b-pi-adapted-research-knowledge-intelligence-harness-hu.md",
       "repository": "harness-hub/Qwen3.8-27B-pi-adapted",
-      "content_hash": "0f1ee455fdbc25af8ad38dcdf4a60cde13e6ddce1a6e07ede9a9119a1f4c3586",
-      "created_at": "2026-12-09T06:26:05.562Z"
+      "content_hash": "58c9858dddba47f3f48644e99441bd81319899f4e554a5699c8715e30e9c9875",
+      "created_at": "2026-12-17T13:13:24.221Z"
     },
     "domain_intelligence-research-knowledge-intelligence-tencent-hy-simulmt-30b-a3b-fp8-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-tencent-hy-simulmt-30b-a3b-fp8-core-invariants",
@@ -31248,8 +31250,8 @@
       "title": "Research & Knowledge Intelligence: hf-harness-hub-qwen3.8-27b-pi-adapted-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-harness-hub-qwen3-8-27b-pi-adapted-learnings-research-knowledge-intelligence-.md",
       "repository": "hf-harness-hub-qwen3.8-27b-pi-adapted-learnings",
-      "content_hash": "f25569a5522f7b30ac7e7a1cd7fec1b0d401b3460a7ed55700f7afc47555f033",
-      "created_at": "2026-12-09T06:26:29.086Z"
+      "content_hash": "b6689cd298c86956ca6c303a129745f07f282e473b5a6a8a2cd59a9bd3e0ea48",
+      "created_at": "2026-12-17T13:13:45.421Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-tencent-hy-simulmt-30b-a3b-fp8-learnings-core": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-tencent-hy-simulmt-30b-a3b-fp8-learnings-core",
@@ -76926,6 +76928,24 @@
       "confidence": 0.6,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-17T12:30:23.266Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-atanunq-viu-core-invariants": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-atanunq-viu-core-invariants",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: atanunq/viu Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-atanunq-viu-research-knowledge-intelligence-atanunq-viu-core-invariants.md",
+      "repository": "atanunq/viu",
+      "content_hash": "7a6a4d3f3fadac89486f9033312375b03e08b4fb7be7ac93e7ef7c3c34936353",
+      "created_at": "2026-12-17T13:13:27.247Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-atanunq-viu-learnings-core-invariants": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-atanunq-viu-learnings-core-invariants",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: atanunq-viu-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-atanunq-viu-learnings-research-knowledge-intelligence-atanunq-viu-learnings-core.md",
+      "repository": "atanunq-viu-learnings",
+      "content_hash": "558d4535f21327a947467acc36d94a12d1a39ffe7012a5e160a1adec2e5711f1",
+      "created_at": "2026-12-17T13:13:44.167Z"
     }
   }
 }

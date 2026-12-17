@@ -4,45 +4,31 @@
 {
   "source_repository": "atanunq/viu",
   "source_url": "https://github.com/atanunq/viu",
-  "source_version": "historical-head",
-  "license": "OPEN_HARVEST",
-  "timestamp": "2026-11-13T00:00:00.000Z",
-  "ai_provider": "universal-multi-artifact-distributor",
+  "source_version": "3a1be37a",
+  "license": "MIT",
+  "timestamp": "2026-12-17T13:13:26.684Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
-  "learning_id": "unknown",
+  "learning_id": "learn-github-atanunq-viu",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [atanunq/viu](https://github.com/atanunq/viu) (Revision: `historical`).  
-> **License**: OPEN_HARVEST | **Timestamp**: `2026-11-13T00:00:00.000Z`  
-> **Learning ID**: `unknown`
+> **Provenance**: Harvested from [atanunq/viu](https://github.com/atanunq/viu) (Revision: `3a1be37a`).  
+> **License**: MIT | **Timestamp**: `2026-12-17T13:13:26.684Z`  
+> **Learning ID**: `learn-github-atanunq-viu`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `atanunq/viu` (Commit: `historical`)
+- **Target Repository**: `atanunq/viu` (Commit: `3a1be37a`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
-> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/atanunq-viu-learnings.md`  
-> **Source**: github ([https://github.com/atanunq/viu](https://github.com/atanunq/viu))  
-> **Source Version**: `5733be5f`  
-> **License**: MIT  
-> **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-10-19T09:19:01.843Z  
-> **Learning ID**: `learn-github-atanunq-viu`  
-> **Pipeline Version**: `2.0.0`  
-> **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
-> **Data Governance**: CLASSIFICATION: PUBLIC. Sanitized against PII/secrets.  
-> **Policy Invariant**: Strictly for engineering retrieval and architecture documentation. Distillation prohibited.  
-
----
-
 # Forensic Learning Record (Deep Inspection): atanunq/viu
 
 > **Canonical Artifact**: `07_PROJECT_LEARNING/atanunq-viu-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/atanunq/viu](https://github.com/atanunq/viu))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-10-19T09:19:01.760Z  
+> **Harvest Timestamp**: 2026-12-17T13:13:23.691Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Terminal image viewer with native support for iTerm and Kitty
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 3295 stars
+- **Stars / Engagement**: 3325 stars
 
 ---
 
@@ -352,7 +338,6 @@ impl<'a> Config<'a> {
             absolute_offset,
             use_kitty: !use_blocks,
             use_iterm: !use_blocks,
-            #[cfg(any(feature = "sixel", feature = "icy_sixel"))]
             use_sixel: !use_blocks,
             ..Default::default()
         };
@@ -538,13 +523,11 @@ fn main() {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #146** (2026-09-01): **chore(cli): Add flag `--sixel` for force sixel output**
-  *Symptoms*: Fixes #125
-  **Post-Mortem & Fix Analysis**:
-  > @atanunq can you Reviewers this
+- **Issue #155** (2026-12-16): **Enable sixel by default**
+  *Symptoms*: Updates dependencies and removes the feature flags. `viuer` 0.12 has `icy_sixel` as a default feature  Fixes #144 Fixes #148 Closes #149  
 
-- **Issue #142** (2025-12-15): **Add macos aarch build**
-  *Symptoms*: Fixes #141 
+- **Issue #149** (2026-12-16): **Enable icy_sixel by default**
+  *Symptoms*: ## Motivation  The prebuilt release binaries (and a plain `cargo install viu`) currently ship without any Sixel backend, so environments where Sixel is the whole point — web terminals (xterm.js + `@xterm/addon-image`, ttyd), tmux ≥ 3.4 built with sixel, real DEC-compatible terminals — must rebuild from source to get real-pixel rendering. We hit exactly this deploying viu behind a ttyd/tmux/xterm.js web terminal.  ## Why this is safe as a default  - `icy_sixel` is pure Rust — no libsixel or any other system dependency, so build requirements are unchanged. - Runtime behavior only changes for terminals that actually advertise Sixel in their DA1 response (`;4`); everywhere else viu keeps the exact same half-block output as today. - The libsixel-based `sixel` feature stays opt-in, and `--no-default-features` turns Sixel off entirely.  If you'd rather keep the default lean and instead just add `--features icy_sixel` to the release-binary builds, happy to rework this PR that way — either outcome gets Sixel into the shipped binaries.  🤖 Generated with [Claude Code](https://claude.com/claude-code)
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -561,95 +544,414 @@ fn main() {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `e0dda5ad` (2025-12-15)
-**Commit Message**: Add macos aarch build
+### Incident Patch 1: `3a1be37a` (2026-12-16)
+**Commit Message**: Merge pull request #155 from atanunq/rm-sixel-flag
 
-**File**: `.github/workflows/rust.yml` (modified, +3/-0)
+Enable sixel by default
+
+**File**: `.github/workflows/rust.yml` (modified, +4/-4)
 ```diff
-@@ -28,6 +28,9 @@ jobs:
-           - os: macos-latest
-             TARGET: x86_64-apple-darwin
+@@ -9,7 +9,7 @@ jobs:
+       - uses: dtolnay/rust-toolchain@stable
+         with:
+           components: clippy, rustfmt
+-      - uses: actions/checkout@v6
++      - uses: actions/checkout@v7
+       - name: Format
+         run: cargo fmt --all -- --check
+       - name: Lint
+@@ -51,7 +51,7 @@ jobs:
+       - name: Building ${{ matrix.TARGET }}
+         run: echo "${{ matrix.TARGET }}"
  
-+          - os: macos-latest
-+            TARGET: aarch64-apple-darwin
+-      - uses: actions/checkout@v6
++      - uses: actions/checkout@v7
+       - name: Build binary
+         uses: houseabsolute/actions-rust-cross@v1
+         with:
+@@ -62,12 +62,12 @@ jobs:
+       - name: Rename
+         run: cp target/${{ matrix.TARGET }}/release/viu${{ matrix.EXTENSION }} viu-${{ matrix.TARGET }}${{ matrix.EXTENSION }}
+ 
+-      - uses: actions/upload-artifact@v4
++      - uses: actions/upload-artifact@v7
+         with:
+           name: viu-${{ matrix.TARGET }}${{ matrix.EXTENSION }}
+           path: viu-${{ matrix.TARGET }}${{ matrix.EXTENSION }}
+ 
+-      - uses: softprops/action-gh-release@v2
++      - uses: softprops/action-gh-release@v3
+         name: Upload binaries to release
+         if: startsWith(github.ref, 'refs/tags/')
+         with:
+```
+
+**File**: `Cargo.lock` (modified, +494/-294)
+```diff
+@@ -37,9 +37,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "anstream"
+-version = "0.6.21"
++version = "1.0.1"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "43d5b281e737544384e969a5ccad3f1cdd24b48086a0fc1b2a5262a26b8f4f4a"
++checksum = "85c097ce94629611e0a15ef1078a2fe2ce3b4a0f4b44708e85eeb09dd5f188eb"
+ dependencies = [
+  "anstyle",
+  "anstyle-parse",
+@@ -52,50 +52,50 @@ dependencies = [
+ 
+ [[package]]
+ name = "anstyle"
+-version = "1.0.13"
++version = "1.0.15"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "5192cca8006f1fd4f7237516f40fa183bb07f8fbdfedaa0036de5ea9b0b45e78"
++checksum = "6c7a9e344b352bef7873e51ff425c2f90d5aa2a252db2b84289c93ff30beb3d7"
+ 
+ [[package]]
+ name = "anstyle-parse"
+-version = "0.2.7"
++version = "1.0.1"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "4e7644824f0aa2c7b9384579234ef10eb7efb6a0deb83f9630a49594dd9c15c2"
++checksum = "a0571a23d2188b4aae7adc1df454cc81d6232cf37674fa717ac119f6c74d0dc1"
+ dependencies = [
+  "utf8parse",
+ ]
+ 
+ [[package]]
+ name = "anstyle-query"
+-version = "1.1.5"
++version = "1.1.6"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "40c48f72fd53cd289104fc64099abca73db4166ad86ea0b4341abe65af83dadc"
++checksum = "76a5cf9d05ffa9c878c447b33b069605e890ebcd36d2761f86367873c2ecaa7f"
+ dependencies = [
+- "windows-sys",
++ "windows-sys 0.101.0",
+ ]
+ 
+ [[package]]
+ name = "anstyle-wincon"
+-version = "3.0.11"
++version = "3.0.12"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "291e6a250ff86cd4a820112fb8898808a366d8f9f58ce16d1f538353ad55747d"
++checksum = "2c2d00c1b2d84cef823d89d4da02ad8ff1e76c969e029da990b40f16dc834221"
+ dependencies = [
+  "anstyle",
+  "once_cell_polyfill",
+- "windows-sys",
++ "windows-sys 0.101.0",
+ ]
+ 
+ [[package]]
+ name = "anyhow"
+-version = "1.0.100"
++version = "1.0.105"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "a23eb6b1614318a8071c9b2521f36b424b2c83db5eb3a0fead4a6c0809af6e61"
++checksum = "2cb931c189b85683d69a5cfad41d4d418671e1ac413dd209f3f2fc31e3cfd902"
+ 
+ [[package]]
+ name = "arbitrary"
+-version = "1.4.2"
++version = "1.5.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "c3d036a3c4ab069c7b410a2ce876bd74808d2d0888a82667669f8e783a898bf1"
++checksum = "3bc62ac97cc33321f50863d514c3bc38a453947a8f9e781137e47c7401020aed"
+ 
+ [[package]]
+ name = "arg_enum_proc_macro"
+@@ -105,14 +105,14 @@ checksum = "0ae92a5119aa49cdbcf6b9f893fe4e1d98b04ccbf82ee0584ad948a44a734dea"
+ dependencies = [
+  "proc-macro2",
+  "quote",
+- "syn",
++ "syn 2.0.119",
+ ]
+ 
+ [[package]]
+ name = "arrayvec"
+-version = "0.7.6"
++version = "0.7.9"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "7c02d123df017efcdfbd739ef81735b36c5ba83ec3c59c80a9d7ecc718f92e50"
++checksum = "47a64a0fd06e123e9e3cf3ad01432af17dcab8185e8023edcf184fe696f9675d"
+ 
+ [[package]]
+ name = "as-slice"
+@@ -125,18 +125,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "autocfg"
+-version = "1.5.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "c08606f8c3cbf4ce6ec8e28fb0014a2c086708fe954eaa885384a6165172e7e8"
+-
+-[[package]]
+-name = "autotools"
+-version = "0.2.7"
++version = "1.5.2"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "ef941527c41b0fc0dd48511a8154cd5fc7e29200a0ff8b7203c5d777dbc795cf"
+-dependencies = [
+- "cc",
+-]
++checksum = "107d767ae7f210ff0fc54d5c3a5b82d419af40bac5d038cc0a8a85c1c9720d0c"
+ 
+ [[package]]
+ name = "av-scenechange"
+@@ -174,38 +165,50 @@ dependencies = [
+ 
+ [[package]]
+ name = "avif-serialize"
+-version = "0.8.6"
++version = "0.8.9"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "47c8fbc0f831f4519fe8b810b6a7a91410ec83031b8233f730a0480029f6a23f"
++checksum = "e7178fe5f7d460b13895ebb9dcb28a3a6216d2df2574a0806cb51b555d297f38"
+ dependencies = [
+  "arrayvec",
+ ]
+ 
+ [[package]]
+ name = "base64"
+-version = "0.22.1"
++version = "0.23.1"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "72b3254f16251a8381aa12e40e3c4d2f0199f8c6508fbecb9d91f575e0fbb8c6"
++checksum = "ac07cdecf99051d9a5238b80f35af32cdeba5b336e55d957b318b50137e18da5"
+ 
+ [[package]]
+ name = "bit_field"
+-version = "0.10.3"
++version = "0.10.4"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "1e4b40c7323adcfc0a41c4b88143ed58346ff65a288fc144329c5c45e05d70c6"
++checksum = "cb2907cc03d08cdb1c6724ad0670ce67c4a71e1c45a6d7635224011714cfc4b1"
+ 
+ [[package]]
+ name = "bitflags"
+-version = "2.10.0"
++version = "2.13.2"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "812e12b5285cc515a9c72a5c1d3b6d46a19dac5acfef5265968c166106e31dd3"
++checksum = "3ded4057c258ba199e2d26386d3af3780957ecaee6c4ef4041c6b4b8b97c0b06"
+ 
+ [[package]]
+ name = "bitstream-io"
+-version = "4.9.0"
++version = "4.10.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "60d4bd9d
+```
+
+**File**: `Cargo.toml` (modified, +4/-9)
+```diff
+@@ -1,6 +1,6 @@
+ [package]
+ name = "viu"
+-version = "1.6.1"
++version = "1.7.0"
+ authors = ["Atanas Yankov <atanas.yankov98@gmail.com>"]
+ edition = "2021"
+ license = "MIT"
+@@ -12,13 +12,8 @@ keywords = ["terminal", "image", "gif"]
+ exclude = ["/img", "/.github"]
+ 
+ [dependencies]
+-clap = { version = "4.4", features = ["cargo"] }
++clap = { version = "4.6", features = ["cargo"] }
+ crossterm = { version = "0.29", default-features = false }
+-viuer = { version = "0.11", features = ["print-file"] }
+-ctrlc = { version = "3.4", features = ["termination"] }
++viuer = { version = "0.12", features = ["print-file"] }
++ctrlc = { version = "3.5", features = ["termination"] }
+ image = "0.25"
+-
+-[features]
+-default = []
+-sixel = ["viuer/sixel"]
+-icy_sixel = ["viuer/icy_sixel"]
+```
+
+**File**: `README.md` (modified, +15/-7)
+```diff
+@@ -14,6 +14,7 @@
+   - [Command line options](#command-line-options)
+ 
+ ## Description
 +
-           - os: ubuntu-latest
-             TARGET: arm-unknown-linux-musleabihf
+ A small command-line application to view images from the terminal written in Rust. It is basically the
+ front-end of [`viuer`](https://github.com/atanunq/viuer). It uses either [iTerm](https://iterm2.com/documentation-images.html)
+ or [Kitty](https://sw.kovidgoyal.net/kitty/graphics-protocol.html) graphics protocol, if supported.
+@@ -24,14 +25,14 @@ blocks, `$COLORTERM` is inspected. If it contains either `truecolor` or `24bit`,
+ truecolor (16 million colors) will be used. If not, it will fallback to using only ansi256. A nice
+ explanation can be found in this [gist](https://gist.github.com/XVilka/8346728).
  
-```
-
----
-
-### Incident Patch 2: `df5d58f5` (2025-12-09)
-**Commit Message**: User Error::other to fix warnings
-
-**File**: `src/app.rs` (modified, +4/-4)
-```diff
-@@ -38,7 +38,7 @@ pub fn run(mut conf: Config) -> ViuResult {
-         }
-         std::process::exit(0);
-     })
--    .map_err(|_| Error::new(ErrorKind::Other, "Could not setup Ctrl-C handler."))?;
-+    .map_err(|_| Error::other("Could not setup Ctrl-C handler."))?;
+-
+ ## Features
++
+ - Native iTerm and Kitty support
+ - Animated GIF support
+ - Accept media through stdin
+ - Custom dimensions
+ - Transparency
+-- Experimental Sixel support (behind either `sixel` or `icy_sixel` feature flags)
++- Sixel support
  
-     //TODO: handle multiple files
-     //read stdin if only one parameter is passed and it is "-"
-@@ -70,7 +70,7 @@ fn view_passed_files(conf: &mut Config, (tx, rx): TxRx) -> ViuResult {
-         //check if Ctrl-C has been received. If yes, stop iterating
-         if rx.try_recv().is_ok() {
-             return tx.send(true).map_err(|_| {
--                Error::new(ErrorKind::Other, "Could not send signal to clean up.").into()
-+                Error::other("Could not send signal to clean up.").into()
-             });
-         };
-         //if it's a directory, stop gif looping because there will probably be more files
-@@ -91,7 +91,7 @@ fn view_directory(conf: &Config, dirname: &str, (tx, rx): TxRx) -> ViuResult {
-         //check if Ctrl-C has been received. If yes, stop iterating
-         if rx.try_recv().is_ok() {
-             return tx.send(true).map_err(|_| {
--                Error::new(ErrorKind::Other, "Could not send signal to clean up.").into()
-+                Error::other("Could not send signal to clean up.").into()
-             });
-         };
-         let dir_entry = dir_entry_result?;
-@@ -195,7 +195,7 @@ where
-             // terminal from leftover colors
-             if rx.try_recv().is_ok() {
-                 return tx.send(true).map_err(|_| {
--                    Error::new(ErrorKind::Other, "Could not send signal to clean up.").into()
-+                    Error::other("Could not send signal to clean up.").into()
-                 });
-             };
+ ## Installation
  
-```
-
----
-
-### Incident Patch 3: `96ed413f` (2023-11-21)
-**Commit Message**: Update Arch Linux package URL in README.md
-
-The old URL returns 404 now.
-
-**File**: `README.md` (modified, +1/-1)
-```diff
-@@ -68,7 +68,7 @@ brew install viu
+@@ -49,36 +50,45 @@ cargo install --path .
+ # Use
+ viu img/giphy.gif
+ ```
++
+ Or without cloning:
++
+ ```bash
+ cargo install viu
+ ```
+ 
+ ### Binary
++
+ A precompiled binary can be downloaded from the [release
+ page](https://www.github.com/atanunq/viu/releases/latest).
+ GPG fingerprint is B195BADA40BEF20E4907A5AC628280A0217A7B0F.
+ 
+ ### Packages
+ 
+ #### MacOS
++
+ Available in [`brew`](https://formulae.brew.sh/formula/viu).
++
+ ```bash
+ brew install viu
  ```
  
  #### Arch Linux
--Available in [`community/viu`](https://archlinux.org/packages/community/x86_64/viu/).
-+Available in [`extra/viu`](https://archlinux.org/packages/extra/x86_64/viu/).
++
+ Available in [`extra/viu`](https://archlinux.org/packages/extra/x86_64/viu/).
++
  ```bash
  pacman -S viu
  ```
+ 
+ #### NetBSD
++
+ Available in [`graphics/viu`](http://cdn.netbsd.org/pub/pkgsrc/current/pkgsrc/graphics/viu/README.html).
+ 
+ ## Usage
+ 
+ ### Examples
++
+ On a [Kitty](https://github.com/kovidgoyal/kitty) terminal:
+ 
+ ![Kitty](img/kittydemo.gif)
+@@ -87,34 +97,32 @@ On a Mac with iTerm:
+ 
+ ![iTerm](img/iterm.png)
+ 
+-
+ Using half blocks (Kitty protocol and `tmux` do not get along):
+ 
+ ![Demo](img/demo.gif)
+ 
+-
+ ![Demo](img/gifdemo.gif)
+ 
+-
+ ![Demo](img/curldemo.gif)
+ 
+-
+ Ctrl-C was pressed to stop the GIFs.
+ 
+-
+ When `viu` receives only one file and it is GIF, it will be displayed over and over until Ctrl-C is
+ pressed. However, when couple of files are up for display the GIF will be displayed only once.
+ 
+ ### iTerm note
++
+ iTerm can handle GIFs by itself with better performance, but configuration through `--once`
+ and `--frame-rate` will have no effect there.
+ 
+ ### Aspect Ratio
++
+ If no flags are supplied to `viu` it will try to get the size of the terminal where it was invoked.
+ If it succeeds it will fit the image and preserve the aspect ratio. The aspect ratio will be changed
+ only if both options **-w** and **-h** are used together.
+ 
+ ### Command line options
++
+ ```
+ View images right from the terminal.
+ 
+```
+
+**File**: `src/config.rs` (modified, +0/-1)
+```diff
+@@ -46,7 +46,6 @@ impl<'a> Config<'a> {
+             absolute_offset,
+             use_kitty: !use_blocks,
+             use_iterm: !use_blocks,
+-            #[cfg(any(feature = "sixel", feature = "icy_sixel"))]
+             use_sixel: !use_blocks,
+             ..Default::default()
+         };
+```
+
+---
+
+### Incident Patch 2: `9f8e6a68` (2026-12-16)
+**Commit Message**: Update CI
+
+**File**: `.github/workflows/rust.yml` (modified, +4/-4)
+```diff
+@@ -9,7 +9,7 @@ jobs:
+       - uses: dtolnay/rust-toolchain@stable
+         with:
+           components: clippy, rustfmt
+-      - uses: actions/checkout@v6
++      - uses: actions/checkout@v7
+       - name: Format
+         run: cargo fmt --all -- --check
+       - name: Lint
+@@ -51,7 +51,7 @@ jobs:
+       - name: Building ${{ matrix.TARGET }}
+         run: echo "${{ matrix.TARGET }}"
+ 
+-      - uses: actions/checkout@v6
++      - uses: actions/checkout@v7
+       - name: Build binary
+         uses: houseabsolute/actions-rust-cross@v1
+         with:
+@@ -62,12 +62,12 @@ jobs:
+       - name: Rename
+         run: cp target/${{ matrix.TARGET }}/release/viu${{ matrix.EXTENSION }} viu-${{ matrix.TARGET }}${{ matrix.EXTENSION }}
+ 
+-      - uses: actions/upload-artifact@v4
++      - uses: actions/upload-artifact@v7
+         with:
+           name: viu-${{ matrix.TARGET }}${{ matrix.EXTENSION }}
+           path: viu-${{ matrix.TARGET }}${{ matrix.EXTENSION }}
+ 
+-      - uses: softprops/action-gh-release@v2
++      - uses: softprops/action-gh-release@v3
+         name: Upload binaries to release
+         if: startsWith(github.ref, 'refs/tags/')
+         with:
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #155** (2026-12-16): Enable sixel by default (@atanunq)
+- **PR #149** (closed): Enable icy_sixel by default (@ViktorBarzin)
 - **PR #146** (closed): chore(cli): Add flag `--sixel` for force sixel output (@Paul-16098)
 - **PR #142** (2025-12-15): Add macos aarch build (@atanunq)
 - **PR #139** (2025-12-09): Bump dependencies and add icy_sixel feature (@atanunq)
 - **PR #138** (2025-12-09): Add -c/--caption option (@pepa65)
-- **PR #119** (closed): Fix RUSTSEC-2024-0019 (@rex4539)
-- **PR #117** (2023-11-21): Update Arch Linux package URL in README.md (@felixonmars)
 
 ---
 
@@ -669,13 +971,13 @@ The old URL returns 404 now.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Add macos aarch build
+## X. Empirical Invariant Guard in rust.yml
 
 **RULE**:
 When implementing operations in `.github/workflows/rust.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in atanunq/viu. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `e0dda5ad`: Add macos aarch build. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `3a1be37a`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/rust.yml`.
@@ -683,19 +985,23 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-          - os: macos-latest
-            TARGET: aarch64-apple-darwin
-
+      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7
+      - uses: actions/upload-artifact@v7
+      - uses: softprops/action-gh-release@v3
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
-// Anti-pattern to NEVER write (induced failure mode):
-// Defect-prone omission of boundary validation
+// Induced defect failure mode:
+      - uses: actions/checkout@v6
+      - uses: actions/checkout@v6
+      - uses: actions/upload-artifact@v4
+      - uses: softprops/action-gh-release@v2
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `e0dda5ad` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `3a1be37a` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-17T12:53:03.136Z",
+  "last_updated": "2026-12-17T13:13:47.723Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-17T09:43:52.722Z",
@@ -73,7 +73,7 @@
       "staged_for_review": 1
     },
     "zama-ai-tfhe-rs-learnings.md": {
-      "processed_at": "2026-12-16T16:23:42.810Z",
+      "processed_at": "2026-12-17T13:13:45.911Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -3358,7 +3358,7 @@
       "staged_for_review": 1
     },
     "hf-harness-hub-qwen3.8-27b-pi-adapted-learnings.md": {
-      "processed_at": "2026-12-09T06:26:28.628Z",
+      "processed_at": "2026-12-17T13:13:44.903Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -4981,9 +4981,14 @@
       "processed_at": "2026-12-17T10:48:22.421Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
+    },
+    "atanunq-viu-learnings.md": {
+      "processed_at": "2026-12-17T13:13:40.968Z",
+      "promoted_canonical": 0,
+      "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 11583,
+  "total_dossiers_evaluated": 11586,
   "total_canonical_promoted": 1042,
-  "total_staged_for_review": 8605
+  "total_staged_for_review": 8607
 }

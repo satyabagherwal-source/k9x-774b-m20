@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-17T12:52:52.514Z",
-  "total_cycles_completed": 18554,
-  "total_learnings_persisted": 18554,
-  "total_rules_promoted": 15799,
+  "last_updated": "2026-12-17T13:13:36.426Z",
+  "total_cycles_completed": 18557,
+  "total_learnings_persisted": 18557,
+  "total_rules_promoted": 15801,
   "history": [
-    {
-      "timestamp": "2026-12-16T19:09:25.957Z",
-      "repository": "speridlabs/idol",
-      "learningId": "learn-huggingface-speridlabs-idol",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-16T19:09:36.540Z",
-      "repository": "moby/buildkit",
-      "learningId": "learn-github-moby-buildkit",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-16T19:09:41.163Z",
-      "repository": "tickernelz/opencode-mem",
-      "learningId": "learn-github-tickernelz-opencode-mem",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-16T19:20:46.836Z",
       "repository": "Comfy-Org/Wan-2.2",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-17T12:52:52.514Z",
       "repository": "rook/rook",
       "learningId": "learn-github-rook-rook",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-17T13:13:23.634Z",
+      "repository": "harness-hub/Qwen3.8-27B-pi-adapted",
+      "learningId": "learn-huggingface-harness-hub-qwen3-8-27b-pi-adapted",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-17T13:13:26.110Z",
+      "repository": "atanunq/viu",
+      "learningId": "learn-github-atanunq-viu",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-17T13:13:36.426Z",
+      "repository": "zama-ai/tfhe-rs",
+      "learningId": "learn-github-zama-ai-tfhe-rs",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

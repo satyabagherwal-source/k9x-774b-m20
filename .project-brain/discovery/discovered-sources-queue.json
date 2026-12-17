@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-17T12:29:52.566Z",
+  "updated_at": "2026-12-17T13:13:43.158Z",
   "stats": {
-    "total_discovered": 19693,
-    "approved_pending_harvest": 18737,
+    "total_discovered": 19703,
+    "approved_pending_harvest": 18746,
     "harvested_count": 0,
-    "rejected_count": 956,
+    "rejected_count": 957,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 18688,
+      "COMMUNITY_AND_EXPERT": 18698,
       "OFFICIAL_DOCUMENTATION": 581,
       "STANDARDS_AND_SPECIFICATIONS": 239,
       "ENGINEERING_BLOGS": 11,
@@ -426584,6 +426584,219 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/agent-of-empires-agent-of-empires-learnings.md",
         "fileName": "agent-of-empires-agent-of-empires-learnings.md"
+      }
+    },
+    "SRC-205109810305": {
+      "id": "SRC-205109810305",
+      "url": "https://github.com/atanunq/viu",
+      "title": "https://github.com/atanunq/viu",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-17T13:13:41.082Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/atanunq-viu-learnings.md",
+        "fileName": "atanunq-viu-learnings.md"
+      }
+    },
+    "SRC-5F9BFDF7D36C": {
+      "id": "SRC-5F9BFDF7D36C",
+      "url": "https://github.com/atanunq/viuer",
+      "title": "https://github.com/atanunq/viuer",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-17T13:13:41.440Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/atanunq-viu-learnings.md",
+        "fileName": "atanunq-viu-learnings.md"
+      }
+    },
+    "SRC-C3DD96466068": {
+      "id": "SRC-C3DD96466068",
+      "url": "https://iterm2.com/documentation-images.html",
+      "title": "https://iterm2.com/documentation-images.html",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-17T13:13:41.655Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/atanunq-viu-learnings.md",
+        "fileName": "atanunq-viu-learnings.md"
+      }
+    },
+    "SRC-069CBFA47975": {
+      "id": "SRC-069CBFA47975",
+      "url": "https://sw.kovidgoyal.net/kitty/graphics-protocol.html",
+      "title": "https://sw.kovidgoyal.net/kitty/graphics-protocol.html",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-17T13:13:41.871Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/atanunq-viu-learnings.md",
+        "fileName": "atanunq-viu-learnings.md"
+      }
+    },
+    "SRC-4F69C0E20B95": {
+      "id": "SRC-4F69C0E20B95",
+      "url": "https://gist.github.com/XVilka/8346728",
+      "title": "https://gist.github.com/XVilka/8346728",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-17T13:13:42.104Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/atanunq-viu-learnings.md",
+        "fileName": "atanunq-viu-learnings.md"
+      }
+    },
+    "SRC-F1C170B7F136": {
+      "id": "SRC-F1C170B7F136",
+      "url": "https://www.github.com/atanunq/viu/releases/latest",
+      "title": "https://www.github.com/atanunq/viu/releases/latest",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-17T13:13:42.312Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/atanunq-viu-learnings.md",
+        "fileName": "atanunq-viu-learnings.md"
+      }
+    },
+    "SRC-58DE2E7B6513": {
+      "id": "SRC-58DE2E7B6513",
+      "url": "https://formulae.brew.sh/formula/viu",
+      "title": "https://formulae.brew.sh/formula/viu",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-17T13:13:42.525Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/atanunq-viu-learnings.md",
+        "fileName": "atanunq-viu-learnings.md"
+      }
+    },
+    "SRC-BF4EC3039F9C": {
+      "id": "SRC-BF4EC3039F9C",
+      "url": "https://archlinux.org/packages/extra/x86_64/viu",
+      "title": "https://archlinux.org/packages/extra/x86_64/viu",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-17T13:13:42.736Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/atanunq-viu-learnings.md",
+        "fileName": "atanunq-viu-learnings.md"
+      }
+    },
+    "SRC-C1C11882AE33": {
+      "id": "SRC-C1C11882AE33",
+      "url": "http://cdn.netbsd.org/pub/pkgsrc/current/pkgsrc/graphics/viu/README.html",
+      "title": "http://cdn.netbsd.org/pub/pkgsrc/current/pkgsrc/graphics/viu/README.html",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-17T13:13:42.946Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/atanunq-viu-learnings.md",
+        "fileName": "atanunq-viu-learnings.md"
+      }
+    },
+    "SRC-7E7B78E1E2A8": {
+      "id": "SRC-7E7B78E1E2A8",
+      "url": "https://github.com/kovidgoyal/kitty",
+      "title": "https://github.com/kovidgoyal/kitty",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-17T13:13:43.158Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/atanunq-viu-learnings.md",
+        "fileName": "atanunq-viu-learnings.md"
       }
     }
   }

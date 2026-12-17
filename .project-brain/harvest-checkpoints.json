@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-17T12:52:52.518Z",
+  "last_updated": "2026-12-17T13:13:36.431Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -5046,14 +5046,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-zama-ai-tfhe-rs",
-      "content_hash": "c2a05e48e72b5f11895c86a0aac1f1547fcf420fe15b3e0a65c672c2ee6e3ff8",
-      "verified_at": "2026-12-16T16:23:34.248Z",
+      "content_hash": "52c3bcf7577dd028fa605c44e17de5fc2e5b41cacdce99e882036799495f7963",
+      "verified_at": "2026-12-17T13:13:36.430Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T16:23:34.248Z"
+      "last_updated": "2026-12-17T13:13:36.430Z"
     },
     "doobidoo/mcp-memory-service": {
       "repository": "doobidoo/mcp-memory-service",
@@ -11301,14 +11301,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-atanunq-viu",
-      "content_hash": "316ba11dbdd3b149f5f993fc196e23613494d83f5885d1b325348b66007034e5",
-      "verified_at": "2026-10-19T09:19:02.118Z",
+      "content_hash": "1b06fe3644f06d517e742ce55f6521f32cd329f97a5c6539e447f27a3f514bd2",
+      "verified_at": "2026-12-17T13:13:26.114Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-10-19T09:19:02.118Z"
+      "last_updated": "2026-12-17T13:13:26.114Z"
     },
     "oblador/react-native-vector-icons": {
       "repository": "oblador/react-native-vector-icons",
@@ -19326,14 +19326,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-harness-hub-qwen3-8-27b-pi-adapted",
-      "content_hash": "1626c505ff1b71721cfab327c851fdf0ed5f29bf1192b9cf69f971f1f7273996",
-      "verified_at": "2026-12-09T06:26:05.146Z",
+      "content_hash": "64d17ee59794f9452d4633a5aeef1c856591cb281dd4bed3d9b82d0d0707f38e",
+      "verified_at": "2026-12-17T13:13:23.646Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T06:26:05.146Z"
+      "last_updated": "2026-12-17T13:13:23.646Z"
     },
     "apple/FastFrames-L": {
       "repository": "apple/FastFrames-L",
