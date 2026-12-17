@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-17T17:54:50.286Z",
+  "last_updated": "2026-12-17T18:14:22.699Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -7641,14 +7641,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-arangodb-arangodb",
-      "content_hash": "0396d87f4665ca86043b5964dad3f7a940ac8cd404999bb84842d9794bef5933",
-      "verified_at": "2026-12-16T10:58:56.848Z",
+      "content_hash": "c7017fb9583d16501bcb357c01506045f3e77374a728f6d2d0f9ec2f9592238e",
+      "verified_at": "2026-12-17T18:14:22.698Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T10:58:56.848Z"
+      "last_updated": "2026-12-17T18:14:22.698Z"
     },
     "chakra-ui/ark": {
       "repository": "chakra-ui/ark",
@@ -10251,14 +10251,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-projectcontour-contour",
-      "content_hash": "f67152bdb440c83e426b9a67c0bf74d4f5ea68942afbf87ca08671185edd5e5d",
-      "verified_at": "2026-12-16T15:13:08.972Z",
+      "content_hash": "08940f036c3026c6a646a1e37429f0f04765a7c3deb8194d997833cc46ff0b4d",
+      "verified_at": "2026-12-17T18:14:17.085Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T15:13:08.972Z"
+      "last_updated": "2026-12-17T18:14:17.085Z"
     },
     "topoteretes/cognee": {
       "repository": "topoteretes/cognee",
@@ -19731,14 +19731,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-ovhaillm-olala-v1-0-mini-7a1b",
-      "content_hash": "c25fd9e1dbd1daf623e8406b5d4e39fe5075b8d2b03cc973db05277bd329284b",
-      "verified_at": "2026-12-09T12:26:52.117Z",
+      "content_hash": "7ddcf4261a5fc381f24ea831a3ffc6a4b94bc3547bc103126330ba79f41e95d8",
+      "verified_at": "2026-12-17T18:14:05.349Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T12:26:52.117Z"
+      "last_updated": "2026-12-17T18:14:05.349Z"
     },
     "thinkingmachines/Inkling-2-Mini": {
       "repository": "thinkingmachines/Inkling-2-Mini",
@@ -22724,6 +22724,21 @@
       "brain_readback": true,
       "knowledge_index_updated": true,
       "last_updated": "2026-12-17T16:44:41.727Z"
+    },
+    "mistralai/NemoChonk-Nano-95B-A7B-Preview": {
+      "repository": "mistralai/NemoChonk-Nano-95B-A7B-Preview",
+      "pipeline_mode": "CLOUD_HARVEST",
+      "stage": "VERIFIED",
+      "status": "VERIFIED_LEARNING",
+      "learning_id": "learn-huggingface-mistralai-nemochonk-nano-95b-a7b-preview",
+      "content_hash": "cddfed278c1fbab2ebc3c8cc6d519af25d814926f9b8ba7963f3a48879ca9244",
+      "verified_at": "2026-12-17T18:14:02.855Z",
+      "extracted": true,
+      "validated": true,
+      "brain_write": true,
+      "brain_readback": true,
+      "knowledge_index_updated": true,
+      "last_updated": "2026-12-17T18:14:02.855Z"
     }
   },
   "repos": {

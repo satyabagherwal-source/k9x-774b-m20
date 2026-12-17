@@ -24358,5 +24358,17 @@
     "downloads": 185718,
     "qualityScore": 5170,
     "discoveredAt": "2026-12-17T16:42:26.400Z"
+  },
+  {
+    "name": "mistralai/NemoChonk-Nano-95B-A7B-Preview",
+    "fullName": "mistralai/NemoChonk-Nano-95B-A7B-Preview",
+    "url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview",
+    "type": "huggingface",
+    "domain": "huggingface-ai-models",
+    "description": "Verified Hugging Face Model: mistralai/NemoChonk-Nano-95B-A7B-Preview (266 likes, 0 downloads)",
+    "likes": 266,
+    "downloads": 0,
+    "qualityScore": 2660,
+    "discoveredAt": "2026-12-17T18:11:47.627Z"
   }
 ]

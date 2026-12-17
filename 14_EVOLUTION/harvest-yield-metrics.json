@@ -1,38 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-17T17:54:50.281Z",
-  "total_cycles_completed": 18614,
-  "total_learnings_persisted": 18614,
-  "total_rules_promoted": 15841,
+  "last_updated": "2026-12-17T18:14:22.695Z",
+  "total_cycles_completed": 18618,
+  "total_learnings_persisted": 18618,
+  "total_rules_promoted": 15843,
   "history": [
-    {
-      "timestamp": "2026-12-16T23:43:48.738Z",
-      "repository": "weaviate/weaviate",
-      "learningId": "learn-github-weaviate-weaviate",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-16T23:57:18.626Z",
-      "repository": "PrunaAI/P-Image-OSS-Comfy",
-      "learningId": "learn-huggingface-prunaai-p-h3-image-comfy",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-16T23:57:21.849Z",
-      "repository": "embassy-rs/embassy",
-      "learningId": "learn-github-embassy-rs-embassy",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-16T23:57:29.996Z",
-      "repository": "okteto/okteto",
-      "learningId": "learn-github-okteto-okteto",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-16T23:57:30.402Z",
       "repository": "tailscale/tailscale",
@@ -1402,6 +1374,34 @@
       "timestamp": "2026-12-17T17:54:50.281Z",
       "repository": "dathere/qsv",
       "learningId": "learn-github-dathere-qsv",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-17T18:14:02.844Z",
+      "repository": "mistralai/NemoChonk-Nano-95B-A7B-Preview",
+      "learningId": "learn-huggingface-mistralai-nemochonk-nano-95b-a7b-preview",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-17T18:14:05.339Z",
+      "repository": "OVHaiLLM/Olala-v1.0-mini-7A1B",
+      "learningId": "learn-huggingface-ovhaillm-olala-v1-0-mini-7a1b",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-17T18:14:17.082Z",
+      "repository": "projectcontour/contour",
+      "learningId": "learn-github-projectcontour-contour",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-17T18:14:22.695Z",
+      "repository": "arangodb/arangodb",
+      "learningId": "learn-github-arangodb-arangodb",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

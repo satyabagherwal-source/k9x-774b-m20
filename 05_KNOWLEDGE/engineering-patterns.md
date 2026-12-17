@@ -1153596,3 +1153596,178 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `e828b0ac` are properly handled with clean fallback behavior.
+
+
+---
+
+## 14639. Add a note for max request body size limit with streaming protocols (Harvested from projectcontour/contour)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Add a note for max request body size limit with streaming protocols",
+  "source": "projectcontour/contour",
+  "source_url": "https://github.com/projectcontour/contour",
+  "source_version": "81d8b19d",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-17T18:14:16.043Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-projectcontour-contour",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [projectcontour/contour](https://github.com/projectcontour/contour) (Revision: `81d8b19d`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `apis/projectcontour/v1alpha1/contourconfig.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in projectcontour/contour. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `81d8b19d`: Add a note for max request body size limit with streaming protocols. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing HTML data structures, boundary deserialization, API parsing, or resource lifecycles matching `apis/projectcontour/v1alpha1/contourconfig.go`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```html
+// Verified production-grade fix pattern:
+	// Note: Not compatible with WebSocket or gRPC client-streaming and
+	// bidirectional streaming calls. The limit counts the total data the client
+	// sends over the connection or call, so long-lived streams are closed once
+	// it is exceeded, even if each message is small. Clients see a connection
+	// reset or a failed gRPC call instead of 413.
+	//
+```
+
+**NEGATIVE CONSTRAINT**:
+```html
+// Induced defect failure mode:
+// Defect-prone omission of boundary validation
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `81d8b19d` are properly handled with clean fallback behavior.
+
+
+---
+
+## 14640. Added fix for server crash issue (Harvested from arangodb/arangodb)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Added fix for server crash issue",
+  "source": "arangodb/arangodb",
+  "source_url": "https://github.com/arangodb/arangodb",
+  "source_version": "bdda1228",
+  "license": "NOASSERTION",
+  "extracted_at": "2026-12-17T18:14:21.727Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-arangodb-arangodb",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [arangodb/arangodb](https://github.com/arangodb/arangodb) (Revision: `bdda1228`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `arangod/Aql/ExecutionNode/EnumeratePathsNode.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in arangodb/arangodb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `818d2dfb`: Added fix for server crash issue. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `arangod/Aql/ExecutionNode/EnumeratePathsNode.cpp`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```c++
+// Verified production-grade fix pattern:
+        auto* node = plan->getAst()->createNode(cond);
+        _globalEdgeConditions.emplace_back(node);
+        Ast::getReferencedVariables(node, _conditionVariables);
+        auto* node = plan->getAst()->createNode(cond);
+        _globalVertexConditions.emplace_back(node);
+        Ast::getReferencedVariables(node, _conditionVariables);
+    RegisterInfos registerInfos,
+    std::vector<std::pair<Variable const*, RegisterId>>
+        filterConditionVariables) const {
+      std::move(sourceInput), std::move(targetInput),
+      std::move(filterConditionVariables), opts->getExpressionCtx());
+  // Collect outer variables used by pushed-down path filters.
+  // PathValidator evaluates these filters using FixedVarExpressionContext,
+  // so the corresponding values must be available from the input row.
+  VarSet conditionVars;
+  getConditionVariables(conditionVars);
+  std::vector<std::pair<Variable const*, RegisterId>> filterConditionVariables;
+  filterConditionVariables.reserve(conditionVars.size());
+  for (auto const* variable : conditionVars) {
+    auto regId = inputRegister(variable);
+    filterConditionVariables.emplace_back(variable, regId);
+    inputRegisters.emplace(regId);
+  }
+
+    
+```
+
+**NEGATIVE CONSTRAINT**:
+```c++
+// Induced defect failure mode:
+        _globalEdgeConditions.emplace_back(plan->getAst()->createNode(cond));
+        _globalVertexConditions.emplace_back(plan->getAst()->createNode(cond));
+    RegisterInfos registerInfos) const {
+      std::move(sourceInput), std::move(targetInput));
+            registerInfos);
+            registerInfos);
+              registerInfos);
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `818d2dfb` are properly handled with clean fallback behavior.

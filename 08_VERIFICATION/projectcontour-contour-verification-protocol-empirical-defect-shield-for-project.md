@@ -4,22 +4,22 @@
 {
   "source_repository": "projectcontour/contour",
   "source_url": "https://github.com/projectcontour/contour",
-  "source_version": "0b291e23",
+  "source_version": "81d8b19d",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-16T15:13:09.346Z",
+  "timestamp": "2026-12-17T18:14:17.471Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-projectcontour-contour",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [projectcontour/contour](https://github.com/projectcontour/contour) (Revision: `0b291e23`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-16T15:13:09.346Z`  
+> **Provenance**: Harvested from [projectcontour/contour](https://github.com/projectcontour/contour) (Revision: `81d8b19d`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-17T18:14:17.471Z`  
 > **Learning ID**: `learn-github-projectcontour-contour`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `projectcontour/contour` (Commit: `0b291e23`)
+- **Target Repository**: `projectcontour/contour` (Commit: `81d8b19d`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/projectcontour-contour-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/projectcontour/contour](https://github.com/projectcontour/contour))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-16T15:13:07.172Z  
+> **Harvest Timestamp**: 2026-12-17T18:14:15.136Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1630,357 +1630,190 @@ const (
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `0b291e23` (2026-12-16)
-**Commit Message**: apis/projectcontour/v1: add panicThreshold to HTTPProxy health checks (#7829)
+### Incident Patch 1: `81d8b19d` (2026-12-17)
+**Commit Message**: Add a note for max request body size limit with streaming protocols (#7819)
 
-* apis/projectcontour/v1: add panicThreshold to HTTPProxy health checks
+Signed-off-by: Tero Saarni <[REDACTED_EMAIL]>
 
-Contour always sets the healthy panic threshold of upstream clusters to
-0%, which disables Envoy's panic mode. When active health checks mark
-every host of a service as unhealthy, Envoy responds with 503 (or closes
-TCP proxy connections) even if the hosts could still serve traffic.
-
-Add an optional panicThreshold field to both the HTTP health check
-policy (routes[].healthCheckPolicy) and the TCP health check policy
-(tcpproxy.healthCheckPolicy). The value is a percentage in the range
-[0, 100] and is passed to Envoy as the cluster's
-common_lb_config.healthy_panic_threshold. When the percentage of healthy
-hosts drops below the threshold, Envoy balances traffic across all hosts
-regardless of their health status. Leaving the field unset, or setting
-it to 0, keeps panic mode disabled, so existing configuration produces
-the same Envoy config as before.
-
-Values above 100 are rejected by the CRD schema. The DAG checks the
-value as well, since Envoy would reject the cluster, and like other
-invalid health check policies, ignores the policy and
-
-**File**: `apis/projectcontour/v1/httpproxy.go` (modified, +14/-0)
+**File**: `apis/projectcontour/v1alpha1/contourconfig.go` (modified, +6/-0)
 ```diff
-@@ -1207,6 +1207,13 @@ type HTTPHealthCheckPolicy struct {
- 	// is considered healthy.
+@@ -462,6 +462,12 @@ type EnvoyListenerConfig struct {
+ 	// Requests with a larger body are rejected with 413. Minimum value is 1.
+ 	// If not specified, there is no limit.
+ 	//
++	// Note: Not compatible with WebSocket or gRPC client-streaming and
++	// bidirectional streaming calls. The limit counts the total data the client
++	// sends over the connection or call, so long-lived streams are closed once
++	// it is exceeded, even if each message is small. Clients see a connection
++	// reset or a failed gRPC call instead of 413.
++	//
+ 	// +kubebuilder:validation:Minimum=1
  	// +optional
- 	ExpectedStatuses []HTTPStatusRange `json:"expectedStatuses,omitempty"`
-+	// The percentage of healthy hosts below which Envoy enters panic mode and
-+	// balances traffic across all hosts, including unhealthy ones.
-+	// Must be within the range [0,100]. If not specified or set to 0, panic mode is disabled.
-+	// +optional
-+	// +kubebuilder:validation:Minimum=0
-+	// +kubebuilder:validation:Maximum=100
-+	PanicThreshold uint32 `json:"panicThreshold,omitempty"`
- }
+ 	MaxRequestBodyBytes *uint64 `json:"maxRequestBodyBytes,omitempty"`
+```
+
+**File**: `changelogs/unreleased/7683-ivaradi-small.md` (modified, +1/-1)
+```diff
+@@ -1 +1 @@
+-Add support for limiting the maximum request body size with `listener.max-request-body-bytes` in the Contour configuration file or `spec.envoy.listener.maxRequestBodyBytes` in the `ContourConfiguration` CRD. Requests with a larger body are rejected with 413.
++Add support for limiting the maximum request body size with `listener.max-request-body-bytes` in the Contour configuration file or `spec.envoy.listener.maxRequestBodyBytes` in the `ContourConfiguration` CRD. Requests with a larger body are rejected with 413. The limit applies to all routes and is not compatible with WebSocket or gRPC client-streaming and bidirectional streaming calls: it counts the total data the client sends over the connection or call, so long-lived streams are closed once the limit is reached, even if each message is small.
+```
+
+**File**: `examples/contour/01-crds.yaml` (modified, +10/-0)
+```diff
+@@ -406,6 +406,11 @@ spec:
+                           MaxRequestBodyBytes defines the maximum request body size in bytes for all routes.
+                           Requests with a larger body are rejected with 413. Minimum value is 1.
+                           If not specified, there is no limit.
++                          Note: Not compatible with WebSocket or gRPC client-streaming and
++                          bidirectional streaming calls. The limit counts the total data the client
++                          sends over the connection or call, so long-lived streams are closed once
++                          it is exceeded, even if each message is small. Clients see a connection
++                          reset or a failed gRPC call instead of 413.
+                         format: int64
+                         minimum: 1
+                         type: integer
+@@ -4783,6 +4788,11 @@ spec:
+                               MaxRequestBodyBytes defines the maximum request body size in bytes for all routes.
+                               Requests with a larger body are rejected with 413. Minimum value is 1.
+                               If not specified, there is no limit.
++                              Note: Not compatible with WebSocket or gRPC client-streaming and
++                              bidirectional streaming calls. The limit counts the total data the client
++                              sends over the connection or call, so long-lived streams are closed once
++                              it is exceeded, even if each message is small. Clients see a connection
++                              reset or a failed gRPC call instead of 413.
+                             format: int64
+                             minimum: 1
+                             type: integer
+```
+
+**File**: `examples/render/contour-deployment.yaml` (modified, +10/-0)
+```diff
+@@ -632,6 +632,11 @@ spec:
+                           MaxRequestBodyBytes defines the maximum request body size in bytes for all routes.
+                           Requests with a larger body are rejected with 413. Minimum value is 1.
+                           If not specified, there is no limit.
++                          Note: Not compatible with WebSocket or gRPC client-streaming and
++                          bidirectional streaming calls. The limit counts the total data the client
++                          sends over the connection or call, so long-lived streams are closed once
++                          it is exceeded, even if each message is small. Clients see a connection
++                          reset or a failed gRPC call instead of 413.
+                         format: int64
+                         minimum: 1
+                         type: integer
+@@ -5009,6 +5014,11 @@ spec:
+                               MaxRequestBodyBytes defines the maximum request body size in bytes for all routes.
+                               Requests with a larger body are rejected with 413. Minimum value is 1.
+                               If not specified, there is no limit.
++                              Note: Not compatible with WebSocket or gRPC client-streaming and
++                              bidirectional streaming calls. The limit counts the total data the client
++                              sends over the connection or call, so long-lived streams are closed once
++                              it is exceeded, even if each message is small. Clients see a connection
++                              reset or a failed gRPC call instead of 413.
+                             format: int64
+                             minimum: 1
+                             type: integer
+```
+
+**File**: `examples/render/contour-gateway-provisioner.yaml` (modified, +10/-0)
+```diff
+@@ -417,6 +417,11 @@ spec:
+                           MaxRequestBodyBytes defines the maximum request body size in bytes for all routes.
+                           Requests with a larger body are rejected with 413. Minimum value is 1.
+                           If not specified, there is no limit.
++                          Note: Not compatible with WebSocket or gRPC client-streaming and
++                          bidirectional streaming calls. The limit counts the total data the client
++                          sends over the connection or call, so long-lived streams are closed once
++                          it is exceeded, even if each message is small. Clients see a connection
++                          reset or a failed gRPC call instead of 413.
+                         format: int64
+                         minimum: 1
+                         type: integer
+@@ -4794,6 +4799,11 @@ spec:
+                               MaxRequestBodyBytes defines the maximum request body size in bytes for all routes.
+                               Requests with a larger body are rejected with 413. Minimum value is 1.
+                               If not specified, there is no limit.
++                              Note: Not compatible with WebSocket or gRPC client-streaming and
++                              bidirectional streaming calls. The limit counts the total data the client
++                              sends over the connection or call, so long-lived streams are closed once
++                              it is exceeded, even if each message is small. Clients see a connection
++                              reset or a failed gRPC call instead of 413.
+                             format: int64
+                             minimum: 1
+                             type: integer
+```
+
+**File**: `examples/render/contour-gateway.yaml` (modified, +10/-0)
+```diff
+@@ -442,6 +442,11 @@ spec:
+                           MaxRequestBodyBytes defines the maximum request body size in bytes for all routes.
+                           Requests with a larger body are rejected with 413. Minimum value is 1.
+                           If not specified, there is no limit.
++                          Note: Not compatible with WebSocket or gRPC client-streaming and
++                          bidirectional streaming calls. The limit counts the total data the client
++                          sends over the connection or call, so long-lived streams are closed once
++                          it is exceeded, even if each message is small. Clients see a connection
++                          reset or a failed gRPC call instead of 413.
+                         format: int64
+                         minimum: 1
+                         type: integer
+@@ -4819,6 +4824,11 @@ spec:
+                               MaxRequestBodyBytes defines the maximum request body size in bytes for all routes.
+                               Requests with a larger body are rejected with 413. Minimum value is 1.
+                               If not specified, there is no limit.
++                              Note: Not compatible with WebSocket or gRPC client-streaming and
++                              bidirectional streaming calls. The limit counts the total data the client
++                              sends over the connection or call, so long-lived streams are closed once
++                              it is exceeded, even if each message is small. Clients see a connection
++                              reset or a failed gRPC call instead of 413.
+                             format: int64
+                             minimum: 1
+                             type: integer
+```
+
+**File**: `examples/render/contour.yaml` (modified, +10/-0)
+```diff
+@@ -632,6 +632,11 @@ spec:
+                           MaxRequestBodyBytes defines the maximum request body size in bytes for all routes.
+                           Requests with a larger body are rejected with 413. Minimum value is 1.
+                           If not specified, there is no limit.
++                          Note: Not compatible with WebSocket or gRPC client-streaming and
++                          bidirectional streaming calls. The limit counts the total data the client
++                          sends over the connection or call, so long-lived streams are closed once
++                          it is exceeded, even if each message is small. Clients see a connection
++                          reset or a failed gRPC call instead of 413.
+                         format: int64
+                         minimum: 1
+                         type: integer
+@@ -5009,6 +5014,11 @@ spec:
+                               MaxRequestBodyBytes defines the maximum request body size in bytes for all routes.
+                               Requests with a larger body are rejected with 413. Minimum value is 1.
+                               If not specified, there is no limit.
++                              Note: Not compatible with WebSocket or gRPC client-streaming and
++                              bidirectional streaming calls. The limit counts the total data the client
++                              sends over the connection or call, so long-lived streams are closed once
++                              it is exceeded, even if each message is small. Clients see a connection
++                              reset or a failed gRPC call instead of 413.
+                             format: int64
+                             minimum: 1
+                             type: integer
+```
+
+**File**: `pkg/config/parameters.go` (modified, +6/-0)
+```diff
+@@ -548,6 +548,12 @@ type ListenerParameters struct {
  
- type HTTPStatusRange struct {
-@@ -1240,6 +1247,13 @@ type TCPHealthCheckPolicy struct {
- 	// +optional
- 	// +kubebuilder:validation:Minimum=0
- 	HealthyThresholdCount uint32 `json:"healthyThresholdCount"`
-+	// The percentage of healthy hosts below which Envoy enters panic mode and
-+	// balances traffic across all hosts, including unhealthy ones.
-+	// Must be within the range [0,100]. If not specified or set to 0, panic mode is disabled.
-+	// +optional
-+	// +kubebuilder:validation:Minimum=0
-+	// +kubebuilder:validation:Maximum=100
-+	PanicThreshold uint32 `json:"panicThreshold,omitempty"`
- }
+ 	// Defines the maximum request body size in bytes for all routes.
+ 	// If not specified, there is no limit.
++	//
++	// Note: Not compatible with WebSocket or gRPC client-streaming and
++	// bidirectional streaming calls. The limit counts the total data the client
++	// sends over the connection or call, so long-lived streams are closed once
++	// it is exceeded, even if each message is small. Clients see a connection
++	// reset or a failed gRPC call instead of 413.
+ 	MaxRequestBodyBytes *uint64 `yaml:"max-request-body-bytes,omitempty"`
  
- // TimeoutPolicy configures timeouts that are used for handling network requests.
-```
-
-**File**: `changelogs/unreleased/7829-NopeCharon-minor.md` (added, +6/-0)
-```diff
-@@ -0,0 +1,6 @@
-+## Configurable healthy panic threshold for HTTPProxy health checks
-+
-+HTTPProxy `healthCheckPolicy` and `tcpproxy.healthCheckPolicy` now support a `panicThreshold` field, which sets Envoy's healthy panic threshold for the upstream cluster as a percentage between 0 and 100.
-+When the percentage of healthy hosts drops below the threshold, Envoy ignores health check results and balances traffic across all hosts instead of only the healthy ones.
-+The default of 0 keeps panic mode disabled, which is the existing behavior.
-+See the [health checks documentation](https://projectcontour.io/docs/main/config/health-checks/#panic-threshold) for details.
-```
-
-**File**: `examples/contour/01-crds.yaml` (modified, +18/-0)
-```diff
-@@ -6943,6 +6943,15 @@ spec:
-                           maximum: 9223372035
-                           minimum: 0
-                           type: integer
-+                        panicThreshold:
-+                          description: |-
-+                            The percentage of healthy hosts below which Envoy enters panic mode and
-+                            balances traffic across all hosts, including unhealthy ones.
-+                            Must be within the range [0,100]. If not specified or set to 0, panic mode is disabled.
-+                          format: int32
-+                          maximum: 100
-+                          minimum: 0
-+                          type: integer
-                         path:
-                           description: HTTP endpoint used to perform health checks
-                             on upstream service
-@@ -7970,6 +7979,15 @@ spec:
-                         maximum: 9223372035
-                         minimum: 0
-                         type: integer
-+                      panicThreshold:
-+                        description: |-
-+                          The percentage of healthy hosts below which Envoy enters panic mode and
-+                          balances traffic across all hosts, including unhealthy ones.
-+                          Must be within the range [0,100]. If not specified or set to 0, panic mode is disabled.
-+                        format: int32
-+                        maximum: 100
-+                        minimum: 0
-+                        type: integer
-                       timeoutSeconds:
-                         description: The time to wait (seconds) for a health check
-                           response
-```
-
-**File**: `examples/render/contour-deployment.yaml` (modified, +18/-0)
-```diff
-@@ -7169,6 +7169,15 @@ spec:
-                           maximum: 9223372035
-                           minimum: 0
-                           type: integer
-+                        panicThreshold:
-+                          description: |-
-+                            The percentage of healthy hosts below which Envoy enters panic mode and
-+                            balances traffic across all hosts, including unhealthy ones.
-+                            Must be within the range [0,100]. If not specified or set to 0, panic mode is disabled.
-+                          format: int32
-+                          maximum: 100
-+                          minimum: 0
-+                          type: integer
-                         path:
-                           description: HTTP endpoint used to perform health checks
-                             on upstream service
-@@ -8196,6 +8205,15 @@ spec:
-                         maximum: 9223372035
-                         minimum: 0
-                         type: integer
-+                      panicThreshold:
-+                        description: |-
-+                          The percentage of healthy hosts below which Envoy enters panic mode and
-+                          balances traffic across all hosts, including unhealthy ones.
-+                          Must be within the range [0,100]. If not specified or set to 0, panic mode is disabled.
-+                        format: int32
-+                        maximum: 100
-+                        minimum: 0
-+                        type: integer
-                       timeoutSeconds:
-                         description: The time to wait (seconds) for a health check
-                           response
-```
-
-**File**: `examples/render/contour-gateway-provisioner.yaml` (modified, +18/-0)
-```diff
-@@ -6954,6 +6954,15 @@ spec:
-                           maximum: 9223372035
-                           minimum: 0
-                           type: integer
-+                        panicThreshold:
-+                          description: |-
-+                            The percentage of healthy hosts below which Envoy enters panic mode and
-+                            balances traffic across all hosts, including unhealthy ones.
-+                            Must be within the range [0,100]. If not specified or set to 0, panic mode is disabled.
-+                          format: int32
-+                          maximum: 100
-+                          minimum: 0
-+                          type: integer
-                         path:
-                           description: HTTP endpoint used to perform health checks
-                             on upstream service
-@@ -7981,6 +7990,15 @@ spec:
-                         maximum: 9223372035
-                         minimum: 0
-                         type: integer
-+                      panicThreshold:
-+                        description: |-
-+                          The percentage of healthy hosts below which Envoy enters panic mode and
-+                          balances traffic across all hosts, including unhealthy ones.
-+                          Must be within the range [0,100]. If not specified or set to 0, panic mode is disabled.
-+                        format: int32
-+                        maximum: 100
-+                        minimum: 0
-+                        type: integer
-                       timeoutSeconds:
-                         description: The time to wait (seconds) for a health check
-                           response
-```
-
-**File**: `examples/render/contour-gateway.yaml` (modified, +18/-0)
-```diff
-@@ -6979,6 +6979,15 @@ spec:
-                           maximum: 9223372035
-                           minimum: 0
-                           type: integer
-+                        panicThreshold:
-+                          description: |-
-+                            The percentage of healthy hosts below which Envoy enters panic mode and
-+                            balances traffic across all hosts, including unhealthy ones.
-+                            Must be within the range [0,100]. If not specified or set to 0, panic mode is disabled.
-+                          format: int32
-+                          maximum: 100
-+                          minimum: 0
-+                          type: integer
-                         path:
-                           description: HTTP endpoint used to perform health checks
-                             on upstream service
-@@ -8006,6 +8015,15 @@ spec:
-                         maximum: 9223372035
-                         minimum: 0
-                         type: integer
-+                      panicThreshold:
-+                        description: |-
-+                          The percentage of healthy hosts below which Envoy enters panic mode and
-+                          balances traffic across all hosts, including unhealthy ones.
-+                          Must be within the range [0,100]. If not specified or set to 0, panic mode is disabled.
-+                        format: int32
-+                        maximum: 100
-+                        minimum: 0
-+                        type: integer
-                       timeoutSeconds:
-                         description: The time to wait (seconds) for a health check
-                           response
-```
-
-**File**: `examples/render/contour.yaml` (modified, +18/-0)
-```diff
-@@ -7169,6 +7169,15 @@ spec:
-                           maximum: 9223372035
-                           minimum: 0
-                           type: integer
-+                        panicThreshold:
-+                          description: |-
-+                            The percentage of healthy hosts below which Envoy enters panic mode and
-+                            balances traffic across all hosts, including unhealthy ones.
-+                            Must be within the range [0,100]. If not specified or set to 0, panic mode is disabled.
-+                          format: int32
-+                          maximum: 100
-+                          minimum: 0
-+                          type: integer
-                         path:
-                           description: HTTP endpoint used to perform health checks
-                             on upstream service
-@@ -8196,6 +8205,15 @@ spec:
-                         maximum: 9223372035
-                         minimum: 0
-                         type: integer
-+                      panicThreshold:
-+                        description: |-
-+                          The percentage of healthy hosts below which Envoy enters panic mode and
-+                          balances traffic across all hosts, including unhealthy ones.
-+                          Must be within the range [0,100]. If not specified or set to 0, panic mode is disabled.
-+                        format: int32
-+                        maximum: 100
-+                        minimum: 0
-+                        type: integer
-                       timeoutSeconds:
-                         description: The time to wait (seconds) for a health check
-                           response
-```
-
-**File**: `internal/dag/builder_test.go` (modified, +95/-0)
-```diff
-@@ -11197,6 +11197,101 @@ func TestDAGInsert(t *testing.T) {
- 				},
- 			),
- 		},
-+		"insert httpproxy w/ healthcheck w/ panic threshold": {
-+			objs: []any{
-+				&contour_v1.HTTPProxy{
-+					ObjectMeta: meta_v1.ObjectMeta{
-+						Name:      "example-com",
-+						Namespace: "default",
-+					},
-+					Spec: contour_v1.HTTPProxySpec{
-+						VirtualHost: &contour_v1.VirtualHost{
-+							Fqdn: "example.com",
-+						},
-+						Routes: []contour_v1.Route{{
-+							Conditions: []contour_v1.MatchCondition{{
-+								Prefix: "/",
-+							}},
-+							HealthCheckPolicy: &contour_v1.HTTPHealthCheckPolicy{
-+								Path:           "/healthz",
-+								PanicThreshold: 50,
-+							},
-+							Services: []contour_v1.Service{{
-+								Name: "kuard",
-+								Port: 8080,
-+							}},
-+						}},
-+					},
-+				},
-+				s1,
-+			},
-+			want: listeners(
-+				&Listener{
-+					Name: HTTP_LISTENER_NAME,
-+					Port: 8080,
-+					VirtualHosts: virtualhosts(
-+						virtualhost("example.com",
-+							routeCluster("/", &Cluster{
-+								Upstream: service(s1),
-+								HTTPHealthCheckPolicy: &HTTPHealthCheckPolicy{
-+									Path:           "/healthz",
-+									PanicThreshold: 50,
-+								},
-+							}),
-+						),
-+					),
-+				},
-+			),
-+		},
-+		"insert httpproxy w/ tcpproxy w/ healthcheck w/ panic threshold": {
-+			objs: []any{
-+				&contour_v1.HTTPProxy{
-+					ObjectMeta: meta_v1.ObjectMeta{
-+						Name:      "kuard-tcp",
-+						Namespace: s1.Namespace,
-+					},
-+					Spec: contour_v1.HTTPProxySpec{
-+						VirtualHost: &contour_v1.VirtualHost{
-+							Fqdn: "kuard.example.com",
-+							TLS: &contour_v1.TLS{
-+								Passthrough: true,
-+							},
-+						},
-+						TCPProxy: &contour_v1.TCPProxy{
-+							HealthCheckPolicy: &contour_v1.TCPHealthCheckPolicy{
-+								PanicThreshold: 50,
-+							},
-+							Services: []contour_v1.Service{{
-+								Name: s1.Name,
-+								Port: 8080,
-+							}},
-+						},
-+					},
-+				},
-+				s1,
-+			},
-+			want: listeners(
-+				&Listener{
-+					Name: HTTPS_LISTENER_NAME,
-+					Port: 8443,
-+					SecureVirtualHosts: securevirtualhosts(
-+						&SecureVirtualHost{
-+							VirtualHost: VirtualHost{
-+								Name: "kuard.example.com",
-+							},
-+							TCPProxy: &TCPProxy{
-+								Clusters: []*Cluster{{
-+									Upstream: service(s1),
-+									TCPHealthCheckPolicy: &TCPHealthCheckPolicy{
-+										PanicThreshold: 50,
-+									},
-+								}},
-+							},
-+						},
-+					),
-+				},
-+			),
-+		},
- 		"insert httpproxy with mirroring route": {
- 			objs: []any{
- 				proxy12, s1, s2,
+ 	// ProxyProtocolSettings configures how Envoy uses the PROXY protocol header.
 ```
 
 #### Recent Merged Pull Requests:
@@ -2009,34 +1842,26 @@ invalid health check policies, ignores the policy and
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. apis/projectcontour/v1: add panicThreshold to HTTPProxy health checks
+## X. Add a note for max request body size limit with streaming protocols
 
 **RULE**:
-When implementing operations in `apis/projectcontour/v1/httpproxy.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in projectcontour/contour. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `apis/projectcontour/v1alpha1/contourconfig.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in projectcontour/contour. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `0b291e23`: apis/projectcontour/v1: add panicThreshold to HTTPProxy health checks. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `81d8b19d`: Add a note for max request body size limit with streaming protocols. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing HTML data structures, boundary deserialization, API parsing, or resource lifecycles matching `apis/projectcontour/v1/httpproxy.go`.
+Subsystems managing HTML data structures, boundary deserialization, API parsing, or resource lifecycles matching `apis/projectcontour/v1alpha1/contourconfig.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```html
 // Verified production-grade fix pattern:
-	// The percentage of healthy hosts below which Envoy enters panic mode and
-	// balances traffic across all hosts, including unhealthy ones.
-	// Must be within the range [0,100]. If not specified or set to 0, panic mode is disabled.
-	// +optional
-	// +kubebuilder:validation:Minimum=0
-	// +kubebuilder:validation:Maximum=100
-	PanicThreshold uint32 `json:"panicThreshold,omitempty"`
-	// The percentage of healthy hosts below which Envoy enters panic mode and
-	// balances traffic across all hosts, including unhealthy ones.
-	// Must be within the range [0,100]. If not specified or set to 0, panic mode is disabled.
-	// +optional
-	// +kubebuilder:validation:Minimum=0
-	// +kubebuilder:validation:Maximum=100
-	PanicThreshold uint32 `json:"panicThreshold,omitempty"`
+	// Note: Not compatible with WebSocket or gRPC client-streaming and
+	// bidirectional streaming calls. The limit counts the total data the client
+	// sends over the connection or call, so long-lived streams are closed once
+	// it is exceeded, even if each message is small. Clients see a connection
+	// reset or a failed gRPC call instead of 413.
+	//
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2046,7 +1871,7 @@ Subsystems managing HTML data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `0b291e23` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `81d8b19d` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

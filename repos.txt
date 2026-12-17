@@ -6016,3 +6016,7 @@ https://huggingface.co/Sandflow/dust-research-v1-9b
 # --- Automatically Discovered by AI Scout Engine [2026-12-17T16:44:34.858Z] ---
 # [HUGGINGFACE-AI-MODELS] ego-ai/Gemma-4-31B-Persona-Voice-GGUF (5170 score) - Verified Hugging Face Model: ego-ai/Gemma-4-31B-Persona-Voice-GGUF (317 likes, 1
 https://huggingface.co/ego-ai/Gemma-4-31B-Persona-Voice-GGUF
+
+# --- Automatically Discovered by AI Scout Engine [2026-12-17T18:13:55.911Z] ---
+# [HUGGINGFACE-AI-MODELS] mistralai/NemoChonk-Nano-95B-A7B-Preview (2660 score) - Verified Hugging Face Model: mistralai/NemoChonk-Nano-95B-A7B-Preview (266 likes
+https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview

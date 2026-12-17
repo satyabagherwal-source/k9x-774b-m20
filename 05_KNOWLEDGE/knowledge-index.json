@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-17T17:54:59.657Z",
-  "total_verified_learnings": 9344,
+  "last_updated": "2026-12-17T18:15:03.174Z",
+  "total_verified_learnings": 9345,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 37361,
+  "total_items": 37368,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -242034,8 +242034,8 @@
       "slug": "arangodb-arangodb",
       "platform": "github",
       "source_url": "https://github.com/arangodb/arangodb",
-      "source_version": "1465f8ea",
-      "content_hash": "0396d87f4665ca86043b5964dad3f7a940ac8cd404999bb84842d9794bef5933",
+      "source_version": "bdda1228",
+      "content_hash": "c7017fb9583d16501bcb357c01506045f3e77374a728f6d2d0f9ec2f9592238e",
       "dossier_path": "07_PROJECT_LEARNING/arangodb-arangodb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/arangodb-arangodb-learnings.md",
       "promoted_rules": [
@@ -242163,6 +242163,11 @@
           "number": 14105,
           "title": "Empirical Invariant Guard in ResignShardLeadership.cpp",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14640,
+          "title": "Added fix for server crash issue",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -242170,7 +242175,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-16T10:58:56.397Z",
+      "verified_at": "2026-12-17T18:14:22.218Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -242212,10 +242217,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-arangodb-arangodb-technical-construction-intelligence-arangodb-arangodb-core-inv.md",
       "title": "Technical Construction Intelligence: arangodb/arangodb Core Invariants",
       "repository": "arangodb/arangodb",
-      "source_version": "1465f8ea",
-      "content_hash": "72aafda8697855f8ab75570742b82d5ba6821b28adce6cf3ce4fec2ab1473969",
+      "source_version": "bdda1228",
+      "content_hash": "a75a6fede05a4aa0797489c39ff286086c5e4d0be5959fe0377b9914b2fc5bd1",
       "domain_letter": "H",
-      "persisted_at": "2026-12-16T10:58:57.650Z"
+      "persisted_at": "2026-12-17T18:14:23.496Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-arangodb-arangodb": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-arangodb-arangodb",
@@ -242224,10 +242229,10 @@
       "relative_path": "08_VERIFICATION/arangodb-arangodb-verification-protocol-empirical-defect-shield-for-arangodb-ara.md",
       "title": "Verification Protocol: Empirical Defect Shield for arangodb/arangodb",
       "repository": "arangodb/arangodb",
-      "source_version": "1465f8ea",
-      "content_hash": "5a52edab0b41422a25bb8c84806604553d8eac003e980106e0aa34c193712d19",
+      "source_version": "bdda1228",
+      "content_hash": "89a7fd37e1e02b9bdd2b5a4859d7fde82114cad4b1aab040d58665e5a9bf6755",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T10:58:58.020Z"
+      "persisted_at": "2026-12-17T18:14:23.853Z"
     },
     "domain_intelligence-architecture-intelligence-jithin-sabu-purge-app-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-jithin-sabu-purge-app-learnings-core-invariants",
@@ -309202,8 +309207,8 @@
       "slug": "projectcontour-contour",
       "platform": "github",
       "source_url": "https://github.com/projectcontour/contour",
-      "source_version": "0b291e23",
-      "content_hash": "f67152bdb440c83e426b9a67c0bf74d4f5ea68942afbf87ca08671185edd5e5d",
+      "source_version": "81d8b19d",
+      "content_hash": "08940f036c3026c6a646a1e37429f0f04765a7c3deb8194d997833cc46ff0b4d",
       "dossier_path": "07_PROJECT_LEARNING/projectcontour-contour-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/projectcontour-contour-learnings.md",
       "promoted_rules": [
@@ -309246,6 +309251,11 @@
           "number": 14433,
           "title": "apis/projectcontour/v1: add panicThreshold to HTTPProxy health checks",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14639,
+          "title": "Add a note for max request body size limit with streaming protocols",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -309253,7 +309263,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-16T15:13:08.521Z",
+      "verified_at": "2026-12-17T18:14:16.541Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -309295,10 +309305,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-projectcontour-contour-content-information-intelligence-projectcontour-contour-c.md",
       "title": "Content & Information Intelligence: projectcontour/contour Core Invariants",
       "repository": "projectcontour/contour",
-      "source_version": "0b291e23",
-      "content_hash": "6a468be314d278cfdff60b581b7bb33b28cb28fa35a3774cd2468ff198648a1c",
+      "source_version": "81d8b19d",
+      "content_hash": "2fa9a9f807806c4c30a94ffbbe45ef31b77bc2d4091b8bce8768c3974a0d2cfe",
       "domain_letter": "I",
-      "persisted_at": "2026-12-16T15:13:09.740Z"
+      "persisted_at": "2026-12-17T18:14:17.833Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-projectcontour-contour": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-projectcontour-contour",
@@ -309307,10 +309317,10 @@
       "relative_path": "08_VERIFICATION/projectcontour-contour-verification-protocol-empirical-defect-shield-for-project.md",
       "title": "Verification Protocol: Empirical Defect Shield for projectcontour/contour",
       "repository": "projectcontour/contour",
-      "source_version": "8cd8c20e",
-      "content_hash": "5e576b9979256401dd4d99a1b5d0452c6d9e4f8bea6bb8dc5ed6c428598cc46b",
+      "source_version": "81d8b19d",
+      "content_hash": "1a5ecb22d5dd1e40e39f1ad133d9747b67909231c5beaedbfb26060596a824a1",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T10:36:00.277Z"
+      "persisted_at": "2026-12-17T18:14:18.131Z"
     },
     "domain_intelligence-content-information-intelligence-projectcontour-contour-learnings-core-invariant": {
       "item_id": "domain_intelligence-content-information-intelligence-projectcontour-contour-learnings-core-invariant",
@@ -309320,9 +309330,9 @@
       "title": "Content & Information Intelligence: projectcontour-contour-learnings Core Invariants",
       "repository": "projectcontour-contour-learnings",
       "source_version": "HEAD",
-      "content_hash": "d2c5530376b3da9f71efc12e21e6a4574b2af4c266f59045cc71a97f531949de",
+      "content_hash": "d4a65f056f8215e6c44f9d1b35f171d06bc88067796b4c5d1e3cfe1f25ba1676",
       "domain_letter": "I",
-      "persisted_at": "2026-12-16T15:13:24.625Z"
+      "persisted_at": "2026-12-17T18:15:02.799Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-projectcontour-contour-learnin": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-projectcontour-contour-learnin",
@@ -309332,9 +309342,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for projectcontour-contour-learnings",
       "repository": "projectcontour-contour-learnings",
       "source_version": "HEAD",
-      "content_hash": "359bcd52048768cbc1cc46fa5a8c9de5367e28c74e1d80f47346acf326f911d8",
+      "content_hash": "c8bf123812a233b0933fd24272b305620e7a2cdec6a04db58d31b55cf9c51da1",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T15:13:24.914Z"
+      "persisted_at": "2026-12-17T18:15:03.174Z"
     },
     "rule-9202": {
       "learning_id": "rule-9202",
@@ -328040,7 +328050,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/OVHaiLLM/Olala-v1.0-mini-7A1B",
       "source_version": "hf-ovhaillm-olala-v1.0-mini-7a1b",
-      "content_hash": "c25fd9e1dbd1daf623e8406b5d4e39fe5075b8d2b03cc973db05277bd329284b",
+      "content_hash": "7ddcf4261a5fc381f24ea831a3ffc6a4b94bc3547bc103126330ba79f41e95d8",
       "dossier_path": "07_PROJECT_LEARNING/hf-ovhaillm-olala-v1.0-mini-7a1b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-ovhaillm-olala-v1.0-mini-7a1b-learnings.md",
       "promoted_rules": [],
@@ -328049,7 +328059,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T12:26:51.782Z",
+      "verified_at": "2026-12-17T18:14:04.935Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -328066,9 +328076,9 @@
       "title": "Research & Knowledge Intelligence: OVHaiLLM/Olala-v1.0-mini-7A1B Core Invariants",
       "repository": "OVHaiLLM/Olala-v1.0-mini-7A1B",
       "source_version": "hf-ovhaillm-olala-v1.0-mini-7a1b",
-      "content_hash": "cb24b51f42a0d0a7dc392c7d5eada6b8ba46db319e848fd4fbac854a2372c5a4",
+      "content_hash": "2d52fb01852083ee25d2be29031ba30ad014a9d16f58174ee28ded3958744082",
       "domain_letter": "D",
-      "persisted_at": "2026-12-09T12:26:52.402Z"
+      "persisted_at": "2026-12-17T18:14:05.708Z"
     },
     "rule-9601": {
       "learning_id": "rule-9601",
@@ -328142,9 +328152,9 @@
       "title": "Research & Knowledge Intelligence: hf-ovhaillm-olala-v1.0-mini-7a1b-learnings Core Invariants",
       "repository": "hf-ovhaillm-olala-v1.0-mini-7a1b-learnings",
       "source_version": "HEAD",
-      "content_hash": "0dfb726b57b6c0bea2dd1ad69535ae9b358b0c6b32b07c6f7c93931bae39b5aa",
+      "content_hash": "d96c3cde39cfc76d83ca71b98e3ec4fd373ba7c18d20c3cf83ba5428890c1bdd",
       "domain_letter": "D",
-      "persisted_at": "2026-12-09T12:27:12.627Z"
+      "persisted_at": "2026-12-17T18:15:00.176Z"
     },
     "candidate_directive-filters-remove-the-allowlists-and-rerun-the-4-0-upgrade-once": {
       "item_id": "candidate_directive-filters-remove-the-allowlists-and-rerun-the-4-0-upgrade-once",
@@ -523620,6 +523630,109 @@
       "content_hash": "12480c6ce3f27e584c6cc6fe71c7641f8a46f5daddd2e27d76900b94eadcb5bd",
       "domain_letter": "H",
       "persisted_at": "2026-12-17T17:54:56.103Z"
+    },
+    "learn-huggingface-mistralai-nemochonk-nano-95b-a7b-preview": {
+      "learning_id": "learn-huggingface-mistralai-nemochonk-nano-95b-a7b-preview",
+      "category": "HARVESTED_INTELLIGENCE_DOSSIER",
+      "source": "mistralai/NemoChonk-Nano-95B-A7B-Preview",
+      "repository": "mistralai/NemoChonk-Nano-95B-A7B-Preview",
+      "slug": "hf-mistralai-nemochonk-nano-95b-a7b-preview",
+      "platform": "huggingface",
+      "source_url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview",
+      "source_version": "hf-mistralai-nemochonk-nano-95b-a7b-preview",
+      "content_hash": "cddfed278c1fbab2ebc3c8cc6d519af25d814926f9b8ba7963f3a48879ca9244",
+      "dossier_path": "07_PROJECT_LEARNING/hf-mistralai-nemochonk-nano-95b-a7b-preview-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/hf-mistralai-nemochonk-nano-95b-a7b-preview-learnings.md",
+      "promoted_rules": [],
+      "status": "VERIFIED_LEARNING",
+      "verification_status": "VERIFIED_LEARNING",
+      "brain_readback": true,
+      "historical_duplicate_count": 1,
+      "historical_learning_ids": [],
+      "verified_at": "2026-12-17T18:14:02.429Z",
+      "verification_barriers": {
+        "storage_written": true,
+        "read_back_verified": true,
+        "content_hash_verified": true,
+        "rules_verified": true,
+        "index_read_back_verified": true
+      }
+    },
+    "domain_intelligence-research-knowledge-intelligence-mistralai-nemochonk-nano-95b-a7b-preview-core-in": {
+      "item_id": "domain_intelligence-research-knowledge-intelligence-mistralai-nemochonk-nano-95b-a7b-preview-core-in",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-mistralai-nemochonk-nano-95b-a7b-preview-research-knowledge-intelligence-mist.md",
+      "title": "Research & Knowledge Intelligence: mistralai/NemoChonk-Nano-95B-A7B-Preview Core Invariants",
+      "repository": "mistralai/NemoChonk-Nano-95B-A7B-Preview",
+      "source_version": "hf-mistralai-nemochonk-nano-95b-a7b-preview",
+      "content_hash": "47b2b94378b1de5fc721f3de630d971c767df4a2f5e23c651d5ee8f36551a18b",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-17T18:14:03.234Z"
+    },
+    "rule-14639": {
+      "learning_id": "rule-14639",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14639,
+      "title": "Add a note for max request body size limit with streaming protocols",
+      "source_url": "https://github.com/projectcontour/contour",
+      "source_version": "81d8b19d",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-17T18:14:16.541Z"
+    },
+    "candidate_directive-add-a-note-for-max-request-body-size-limit-with-streaming-protocols": {
+      "item_id": "candidate_directive-add-a-note-for-max-request-body-size-limit-with-streaming-protocols",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-Q5LQ-add-a-note-for-max-request-body-size-limit-with-streaming-protocols.md",
+      "title": "Add a note for max request body size limit with streaming protocols",
+      "repository": "projectcontour-contour-learnings",
+      "source_version": "HEAD",
+      "content_hash": "036abfe206b6a3ed53d889a8ce1802c0471ea26c2bd818aa1367e8b5df9d3dd2",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-17T18:15:02.367Z"
+    },
+    "rule-14640": {
+      "learning_id": "rule-14640",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14640,
+      "title": "Added fix for server crash issue",
+      "source_url": "https://github.com/arangodb/arangodb",
+      "source_version": "bdda1228",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-17T18:14:22.218Z"
+    },
+    "candidate_directive-added-fix-for-server-crash-issue": {
+      "item_id": "candidate_directive-added-fix-for-server-crash-issue",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-PBAP-added-fix-for-server-crash-issue.md",
+      "title": "Added fix for server crash issue",
+      "repository": "arangodb/arangodb",
+      "source_version": "bdda1228",
+      "content_hash": "a600326f293f84b028b8e0ab6c3caee4a960c2da2cf8eb1e1bf49b54988bb9d8",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-17T18:14:23.091Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-hf-mistralai-nemochonk-nano-95b-a7b-preview-lear": {
+      "item_id": "domain_intelligence-research-knowledge-intelligence-hf-mistralai-nemochonk-nano-95b-a7b-preview-lear",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-mistralai-nemochonk-nano-95b-a7b-preview-learnings-research-knowledge-intelli.md",
+      "title": "Research & Knowledge Intelligence: hf-mistralai-nemochonk-nano-95b-a7b-preview-learnings Core Invariants",
+      "repository": "hf-mistralai-nemochonk-nano-95b-a7b-preview-learnings",
+      "source_version": "HEAD",
+      "content_hash": "0bc82d588eeca6c4cc4a4b6167c96afd0c94c3a2d8229af1e75f3947364df209",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-17T18:14:58.251Z"
     }
   },
   "ai-builder-brain": {

@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-17T17:54:59.208Z",
-  "total_records": 4311,
+  "last_updated": "2026-12-17T18:15:02.799Z",
+  "total_records": 4314,
   "domains": {
     "A": {
       "total": 47,
@@ -122,7 +122,7 @@
       ]
     },
     "D": {
-      "total": 1409,
+      "total": 1412,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1532,7 +1532,10 @@
         "domain_intelligence-research-knowledge-intelligence-atanunq-viu-core-invariants",
         "domain_intelligence-research-knowledge-intelligence-atanunq-viu-learnings-core-invariants",
         "domain_intelligence-research-knowledge-intelligence-ego-ai-gemma-4-31b-persona-voice-gguf-core-invar",
-        "domain_intelligence-research-knowledge-intelligence-hf-ego-ai-gemma-4-31b-persona-voice-gguf-learnin"
+        "domain_intelligence-research-knowledge-intelligence-hf-ego-ai-gemma-4-31b-persona-voice-gguf-learnin",
+        "domain_intelligence-research-knowledge-intelligence-mistralai-nemochonk-nano-95b-a7b-preview-core-in",
+        "DOM-D-AC8B8D93",
+        "domain_intelligence-research-knowledge-intelligence-hf-mistralai-nemochonk-nano-95b-a7b-preview-lear"
       ]
     },
     "E": {
@@ -18464,8 +18467,8 @@
       "title": "Technical Construction Intelligence: arangodb/arangodb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-arangodb-arangodb-technical-construction-intelligence-arangodb-arangodb-core-inv.md",
       "repository": "arangodb/arangodb",
-      "content_hash": "72aafda8697855f8ab75570742b82d5ba6821b28adce6cf3ce4fec2ab1473969",
-      "created_at": "2026-12-16T10:58:57.650Z"
+      "content_hash": "a75a6fede05a4aa0797489c39ff286086c5e4d0be5959fe0377b9914b2fc5bd1",
+      "created_at": "2026-12-17T18:14:23.496Z"
     },
     "domain_intelligence-architecture-intelligence-jithin-sabu-purge-app-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-jithin-sabu-purge-app-learnings-core-invariants",
@@ -33158,8 +33161,8 @@
       "title": "Content & Information Intelligence: projectcontour/contour Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-projectcontour-contour-content-information-intelligence-projectcontour-contour-c.md",
       "repository": "projectcontour/contour",
-      "content_hash": "6a468be314d278cfdff60b581b7bb33b28cb28fa35a3774cd2468ff198648a1c",
-      "created_at": "2026-12-16T15:13:09.740Z"
+      "content_hash": "2fa9a9f807806c4c30a94ffbbe45ef31b77bc2d4091b8bce8768c3974a0d2cfe",
+      "created_at": "2026-12-17T18:14:17.833Z"
     },
     "domain_intelligence-content-information-intelligence-projectcontour-contour-learnings-core-invariant": {
       "record_id": "domain_intelligence-content-information-intelligence-projectcontour-contour-learnings-core-invariant",
@@ -33167,8 +33170,8 @@
       "title": "Content & Information Intelligence: projectcontour-contour-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-projectcontour-contour-learnings-content-information-intelligence-projectcontour.md",
       "repository": "projectcontour-contour-learnings",
-      "content_hash": "d2c5530376b3da9f71efc12e21e6a4574b2af4c266f59045cc71a97f531949de",
-      "created_at": "2026-12-16T15:13:24.625Z"
+      "content_hash": "d4a65f056f8215e6c44f9d1b35f171d06bc88067796b4c5d1e3cfe1f25ba1676",
+      "created_at": "2026-12-17T18:15:02.799Z"
     },
     "domain_intelligence-research-knowledge-intelligence-automattic-harper-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-automattic-harper-core-invariants",
@@ -38371,8 +38374,8 @@
       "title": "Research & Knowledge Intelligence: OVHaiLLM/Olala-v1.0-mini-7A1B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ovhaillm-olala-v1-0-mini-7a1b-research-knowledge-intelligence-ovhaillm-olala-.md",
       "repository": "OVHaiLLM/Olala-v1.0-mini-7A1B",
-      "content_hash": "cb24b51f42a0d0a7dc392c7d5eada6b8ba46db319e848fd4fbac854a2372c5a4",
-      "created_at": "2026-12-09T12:26:52.402Z"
+      "content_hash": "2d52fb01852083ee25d2be29031ba30ad014a9d16f58174ee28ded3958744082",
+      "created_at": "2026-12-17T18:14:05.708Z"
     },
     "DOM-D-F2660B55": {
       "record_id": "DOM-D-F2660B55",
@@ -38473,8 +38476,8 @@
       "title": "Research & Knowledge Intelligence: hf-ovhaillm-olala-v1.0-mini-7a1b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ovhaillm-olala-v1-0-mini-7a1b-learnings-research-knowledge-intelligence-hf-ov.md",
       "repository": "hf-ovhaillm-olala-v1.0-mini-7a1b-learnings",
-      "content_hash": "0dfb726b57b6c0bea2dd1ad69535ae9b358b0c6b32b07c6f7c93931bae39b5aa",
-      "created_at": "2026-12-09T12:27:12.627Z"
+      "content_hash": "d96c3cde39cfc76d83ca71b98e3ec4fd373ba7c18d20c3cf83ba5428890c1bdd",
+      "created_at": "2026-12-17T18:15:00.176Z"
     },
     "DOM-I-74EC8661": {
       "record_id": "DOM-I-74EC8661",
@@ -77114,6 +77117,66 @@
       "repository": "gravitl-netmaker-learnings",
       "content_hash": "83828cded9bcd277b728052d496e267d15b6227a3f5e0c656f4bc3e7e01e35d8",
       "created_at": "2026-12-17T17:40:54.322Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-mistralai-nemochonk-nano-95b-a7b-preview-core-in": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-mistralai-nemochonk-nano-95b-a7b-preview-core-in",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: mistralai/NemoChonk-Nano-95B-A7B-Preview Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-mistralai-nemochonk-nano-95b-a7b-preview-research-knowledge-intelligence-mist.md",
+      "repository": "mistralai/NemoChonk-Nano-95B-A7B-Preview",
+      "content_hash": "47b2b94378b1de5fc721f3de630d971c767df4a2f5e23c651d5ee8f36551a18b",
+      "created_at": "2026-12-17T18:14:03.234Z"
+    },
+    "DOM-D-AC8B8D93": {
+      "record_id": "DOM-D-AC8B8D93",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "D",
+          "id": "research_knowledge",
+          "name": "Research & Knowledge Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): mistralai/NemoChonk-Nano-95B-A7B-Preview",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-mistralai-nemochonk-nano-95b-a7b-preview-learnings.md`  \n> **Source**: huggingface ([https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview](https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview))  \n> **Source Version**: `",
+      "content_hash": "b8dad50a4ba353c511f8e5d6b9487e6145ad8c25f23c47dfb5fe8a02141e6ad2",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-mistralai-nemochonk-nano-95b-a7b-preview-learnings.md`  \n> **Source**: huggingfac -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-mistralai-nemochonk-nano-95b-a7b-preview-learnings.md`  \n> **Source**: huggingfac",
+      "provenance": {
+        "source_uri": "project://hf-mistralai-nemochonk-nano-95b-a7b-preview/hf-mistralai-nemochonk-nano-95b-a7b-preview-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-17T18:14:26.831Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-mistralai-nemochonk-nano-95b-a7b-preview)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of hf-mistralai-nemochonk-nano-95b-a7b-preview"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "D"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.6,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-17T18:14:57.485Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-hf-mistralai-nemochonk-nano-95b-a7b-preview-lear": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-hf-mistralai-nemochonk-nano-95b-a7b-preview-lear",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: hf-mistralai-nemochonk-nano-95b-a7b-preview-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-mistralai-nemochonk-nano-95b-a7b-preview-learnings-research-knowledge-intelli.md",
+      "repository": "hf-mistralai-nemochonk-nano-95b-a7b-preview-learnings",
+      "content_hash": "0bc82d588eeca6c4cc4a4b6167c96afd0c94c3a2d8229af1e75f3947364df209",
+      "created_at": "2026-12-17T18:14:58.251Z"
     }
   }
 }

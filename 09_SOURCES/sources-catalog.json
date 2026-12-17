@@ -5013,10 +5013,10 @@
     "repository": "arangodb/arangodb",
     "platform": "github",
     "sourceUrl": "https://github.com/arangodb/arangodb",
-    "sourceVersion": "1465f8ea",
+    "sourceVersion": "bdda1228",
     "license": "NOASSERTION",
-    "contentHash": "0396d87f4665ca86043b5964dad3f7a940ac8cd404999bb84842d9794bef5933",
-    "lastHarvestedAt": "2026-12-16T10:58:56.838Z",
+    "contentHash": "c7017fb9583d16501bcb357c01506045f3e77374a728f6d2d0f9ec2f9592238e",
+    "lastHarvestedAt": "2026-12-17T18:14:22.688Z",
     "learningId": "learn-github-arangodb-arangodb"
   },
   "chakra-ui-ark": {
@@ -6793,10 +6793,10 @@
     "repository": "projectcontour/contour",
     "platform": "github",
     "sourceUrl": "https://github.com/projectcontour/contour",
-    "sourceVersion": "0b291e23",
+    "sourceVersion": "81d8b19d",
     "license": "Apache-2.0",
-    "contentHash": "f67152bdb440c83e426b9a67c0bf74d4f5ea68942afbf87ca08671185edd5e5d",
-    "lastHarvestedAt": "2026-12-16T15:13:08.963Z",
+    "contentHash": "08940f036c3026c6a646a1e37429f0f04765a7c3deb8194d997833cc46ff0b4d",
+    "lastHarvestedAt": "2026-12-17T18:14:17.075Z",
     "learningId": "learn-github-projectcontour-contour"
   },
   "topoteretes-cognee": {
@@ -13095,8 +13095,8 @@
     "sourceUrl": "https://huggingface.co/OVHaiLLM/Olala-v1.0-mini-7A1B",
     "sourceVersion": "hf-ovhaillm-olala-v1.0-mini-7a1b",
     "license": "Open-Source",
-    "contentHash": "c25fd9e1dbd1daf623e8406b5d4e39fe5075b8d2b03cc973db05277bd329284b",
-    "lastHarvestedAt": "2026-12-09T12:26:52.108Z",
+    "contentHash": "7ddcf4261a5fc381f24ea831a3ffc6a4b94bc3547bc103126330ba79f41e95d8",
+    "lastHarvestedAt": "2026-12-17T18:14:05.332Z",
     "learningId": "learn-huggingface-ovhaillm-olala-v1-0-mini-7a1b"
   },
   "hf-thinkingmachines-inkling-2-mini": {
@@ -15008,5 +15008,15 @@
     "contentHash": "3203b5f601626a65496ea167f2217d568095def0e9b55ad2614d71862ac2b806",
     "lastHarvestedAt": "2026-12-17T16:44:41.709Z",
     "learningId": "learn-huggingface-ego-ai-gemma-4-31b-persona-voice-gguf"
+  },
+  "hf-mistralai-nemochonk-nano-95b-a7b-preview": {
+    "repository": "mistralai/NemoChonk-Nano-95B-A7B-Preview",
+    "platform": "huggingface",
+    "sourceUrl": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview",
+    "sourceVersion": "hf-mistralai-nemochonk-nano-95b-a7b-preview",
+    "license": "Open-Source",
+    "contentHash": "cddfed278c1fbab2ebc3c8cc6d519af25d814926f9b8ba7963f3a48879ca9244",
+    "lastHarvestedAt": "2026-12-17T18:14:02.834Z",
+    "learningId": "learn-huggingface-mistralai-nemochonk-nano-95b-a7b-preview"
   }
 }

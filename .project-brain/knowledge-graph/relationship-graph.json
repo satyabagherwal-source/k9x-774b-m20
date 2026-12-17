@@ -2,12 +2,12 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-17T16:32:43.556Z",
+  "updated_at": "2026-12-17T18:14:57.552Z",
   "statistics": {
-    "total_nodes": 1057,
+    "total_nodes": 1058,
     "total_edges": 379,
     "domain_distribution": {
-      "D": 517,
+      "D": 518,
       "M": 1,
       "H": 280,
       "J": 33,
@@ -23561,6 +23561,28 @@
       ],
       "created_at": "2026-12-17T16:32:43.556Z",
       "updated_at": "2026-12-17T16:32:43.556Z"
+    },
+    "DOM-D-AC8B8D93": {
+      "id": "DOM-D-AC8B8D93",
+      "domain": "D",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Forensic Learning Record (Deep Inspection): mistralai/NemoChonk-Nano-95B-A7B-Preview",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-mistralai-nemochonk-nano-95b-a7b-preview-learnings.md`  \n> **Source**: huggingfac -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-mistralai-nemochonk-nano-95b-a7b-preview-learnings.md`  \n> **Source**: huggingfac",
+      "confidence": 0.6,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://hf-mistralai-nemochonk-nano-95b-a7b-preview/hf-mistralai-nemochonk-nano-95b-a7b-preview-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-17T18:14:26.831Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-mistralai-nemochonk-nano-95b-a7b-preview)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "D",
+        "Research & Knowledge Intelligence"
+      ],
+      "created_at": "2026-12-17T18:14:57.552Z",
+      "updated_at": "2026-12-17T18:14:57.552Z"
     }
   },
   "edges": [

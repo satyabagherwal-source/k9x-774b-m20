@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-17T17:54:54.534Z",
-    "lastVerified": "2026-12-17T17:54:54.534Z",
+    "lastChecked": "2026-12-17T18:14:26.635Z",
+    "lastVerified": "2026-12-17T18:14:26.635Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -230,9 +230,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-17T17:09:37.072Z",
+    "lastChecked": "2026-12-17T18:14:16.572Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-17T17:09:37.072Z"
+    "lastVerified": "2026-12-17T18:14:16.572Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -651,14 +651,14 @@
     "officialUrl": "https://github.com/projectcontour/contour",
     "sourceType": "github",
     "technology": "HTML",
-    "lastChecked": "2026-12-16T15:13:07.172Z",
-    "lastVerified": "2026-12-16T15:13:07.172Z",
+    "lastChecked": "2026-12-17T18:14:15.136Z",
+    "lastVerified": "2026-12-17T18:14:15.136Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-projectcontour-contour",
-    "contentHash": "f67152bdb440c83e426b9a67c0bf74d4f5ea68942afbf87ca08671185edd5e5d",
+    "contentHash": "08940f036c3026c6a646a1e37429f0f04765a7c3deb8194d997833cc46ff0b4d",
     "promotedRulesCount": 1,
-    "recentFixesCount": 1,
+    "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -903,9 +903,9 @@
   "bee-san-ciphey": {
     "name": "Ciphey",
     "officialUrl": "https://github.com/bee-san/Ciphey",
-    "lastChecked": "2026-12-17T10:04:58.211Z",
+    "lastChecked": "2026-12-17T18:14:11.628Z",
     "revisionIdentifier": "c500baff",
-    "lastVerified": "2026-12-17T10:04:58.211Z"
+    "lastVerified": "2026-12-17T18:14:11.628Z"
   },
   "weaviate-weaviate": {
     "name": "weaviate/weaviate",
@@ -5623,14 +5623,14 @@
     "officialUrl": "https://github.com/arangodb/arangodb",
     "sourceType": "github",
     "technology": "C++",
-    "lastChecked": "2026-12-16T10:58:55.553Z",
-    "lastVerified": "2026-12-16T10:58:55.553Z",
+    "lastChecked": "2026-12-17T18:14:20.799Z",
+    "lastVerified": "2026-12-17T18:14:20.799Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-arangodb-arangodb",
-    "contentHash": "0396d87f4665ca86043b5964dad3f7a940ac8cd404999bb84842d9794bef5933",
+    "contentHash": "c7017fb9583d16501bcb357c01506045f3e77374a728f6d2d0f9ec2f9592238e",
     "promotedRulesCount": 1,
-    "recentFixesCount": 6,
+    "recentFixesCount": 7,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -8019,9 +8019,9 @@
   "louiscad-splitties": {
     "name": "Splitties",
     "officialUrl": "https://github.com/LouisCAD/Splitties",
-    "lastChecked": "2026-12-14T09:24:00.672Z",
+    "lastChecked": "2026-12-17T18:14:06.768Z",
     "revisionIdentifier": "1ed56ba2",
-    "lastVerified": "2026-12-14T09:24:00.672Z"
+    "lastVerified": "2026-12-17T18:14:06.768Z"
   },
   "oxc-project-oxc": {
     "name": "oxc-project/oxc",
@@ -14886,6 +14886,40 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-apple-depthpro2",
     "contentHash": "314f827eda2f6c5c9490838404a5bb0b15580da325178a33b0682b396f9bb8b9",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-mistralai-nemochonk-nano-95b-a7b-preview": {
+    "name": "mistralai/NemoChonk-Nano-95B-A7B-Preview",
+    "officialUrl": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-17T18:14:01.686Z",
+    "lastVerified": "2026-12-17T18:14:01.686Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-mistralai-nemochonk-nano-95b-a7b-preview",
+    "contentHash": "cddfed278c1fbab2ebc3c8cc6d519af25d814926f9b8ba7963f3a48879ca9244",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-ovhaillm-olala-v1.0-mini-7a1b": {
+    "name": "OVHaiLLM/Olala-v1.0-mini-7A1B",
+    "officialUrl": "https://huggingface.co/OVHaiLLM/Olala-v1.0-mini-7A1B",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-17T18:14:04.423Z",
+    "lastVerified": "2026-12-17T18:14:04.423Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-ovhaillm-olala-v1-0-mini-7a1b",
+    "contentHash": "7ddcf4261a5fc381f24ea831a3ffc6a4b94bc3547bc103126330ba79f41e95d8",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

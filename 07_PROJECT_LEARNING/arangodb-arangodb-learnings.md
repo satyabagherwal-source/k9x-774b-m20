@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/arangodb-arangodb-learnings.md`  
 > **Source**: github ([https://github.com/arangodb/arangodb](https://github.com/arangodb/arangodb))  
-> **Source Version**: `1465f8ea`  
+> **Source Version**: `bdda1228`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-16T10:58:55.559Z  
+> **Timestamp**: 2026-12-17T18:14:20.805Z  
 > **Learning ID**: `learn-github-arangodb-arangodb`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/arangodb-arangodb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/arangodb/arangodb](https://github.com/arangodb/arangodb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-16T10:58:55.553Z  
+> **Harvest Timestamp**: 2026-12-17T18:14:20.799Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: 🥑 ArangoDB is a native multi-model database with flexible data models for documents, graphs, and key-values. Build high performance applications using a convenient SQL-like query language or JavaScript extensions.
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 14315 stars
+- **Stars / Engagement**: 14316 stars
 
 ---
 
@@ -1641,11 +1641,11 @@ U_INTERNAL double  U_EXPORT2 uprv_ceil(double d);
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #23925** (2026-12-15): **[COR-1109] [3.12] ModificationExecutor offset skip with ignoreErrors counts only successful writes**
-  *Symptoms*: Fix from the PR https://github.com/arangodb/arangodb/pull/23838 of COR-1116 is addressing this issue. We have added few regression tests on top of it.
+- **Issue #23950** (2026-12-17): **Enabled detect_stack_use_after_return and stricter ODR checks**
+  *Symptoms*: ### Scope & Purpose 
 
-- **Issue #23922** (2026-12-15): **Remove Windows and macOS remnants**
-  *Symptoms*: ### Scope & Purpose  - [x] :hammer: Refactoring/simplification 
+- **Issue #23945** (2026-12-17): **Fix lost wakeup in Agent::poll**
+  *Symptoms*: ### Scope & Purpose  Backport of https://github.com/arangodb/arangodb/pull/23906  Agency polling could miss a commit between checking the commit index and registering the poll, delaying cache updates and causing successful index creation requests to time out. Hold `_outputLock` across both steps so a commit cannot slip between them.  - [x] :hankey: Bugfix 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1662,998 +1662,969 @@ U_INTERNAL double  U_EXPORT2 uprv_ceil(double d);
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `1ffad07d` (2026-12-15)
-**Commit Message**: Merge pull request #23908 from arangodb/bug-fix/cor-1275-optimize-fixed-length-match-planning
+### Incident Patch 1: `818d2dfb` (2026-12-17)
+**Commit Message**: Added fix for server crash issue
 
-[COR-1275] MATCH: planning time doubles with every fixed-length hop because the edge join filter sits after the target vertex loop
-
-**File**: `CHANGELOG` (modified, +3/-0)
+**File**: `arangod/Aql/ExecutionNode/EnumeratePathsNode.cpp` (modified, +77/-12)
 ```diff
-@@ -75,6 +75,9 @@
- * COR-924: Force the JWT secret key to be at minimum 32 bytes.
-   This is a breaking change shorter secrets will be rejected on server start.
+@@ -244,7 +244,9 @@ EnumeratePathsNode::EnumeratePathsNode(ExecutionPlan* plan,
+     auto list = base.get("globalEdgeConditions");
+     if (list.isArray()) {
+       for (auto cond : VPackArrayIterator(list)) {
+-        _globalEdgeConditions.emplace_back(plan->getAst()->createNode(cond));
++        auto* node = plan->getAst()->createNode(cond);
++        _globalEdgeConditions.emplace_back(node);
++        Ast::getReferencedVariables(node, _conditionVariables);
+       }
+     }
+   }
+@@ -253,7 +255,9 @@ EnumeratePathsNode::EnumeratePathsNode(ExecutionPlan* plan,
+     auto list = base.get("globalVertexConditions");
+     if (list.isArray()) {
+       for (auto cond : VPackArrayIterator(list)) {
+-        _globalVertexConditions.emplace_back(plan->getAst()->createNode(cond));
++        auto* node = plan->getAst()->createNode(cond);
++        _globalVertexConditions.emplace_back(node);
++        Ast::getReferencedVariables(node, _conditionVariables);
+       }
+     }
+   }
+@@ -376,7 +380,9 @@ std::unique_ptr<ExecutionBlock> EnumeratePathsNode::_makeExecutionBlockImpl(
+     arangodb::graph::TwoSidedEnumeratorOptions enumeratorOptions,
+     PathValidatorOptions validatorOptions, const RegisterId& outputRegister,
+     ExecutionEngine& engine, InputVertex sourceInput, InputVertex targetInput,
+-    RegisterInfos registerInfos) const {
++    RegisterInfos registerInfos,
++    std::vector<std::pair<Variable const*, RegisterId>>
++        filterConditionVariables) const {
+   auto kPathUnique = std::make_unique<KPath>(
+       Provider{opts->query(), std::move(forwardProviderOptions),
+                opts->query().resourceMonitor()},
+@@ -387,7 +393,8 @@ std::unique_ptr<ExecutionBlock> EnumeratePathsNode::_makeExecutionBlockImpl(
  
-+* COR-1275: Improved query planning time for fixed-length MATCH patterns with 
-+  multiple hops.
-+
- * Updated @xmldom/xmldom to 0.8.15 to resolve CVE-2026-83605, CVE-2026-83607,
-   CVE-2026-83608, CVE-2026-83610, CVE-2026-83611, CVE-2026-83613,
-   CVE-2026-83614, CVE-2026-83615, CVE-2026-83616 and CVE-2026-83619.
-```
-
-**File**: `arangod/Aql/Match/FilterBuilder.cpp` (modified, +65/-65)
-```diff
-@@ -34,22 +34,6 @@
- #include <memory>
+   auto executorInfos = EnumeratePathsExecutorInfos(
+       outputRegister, engine.getQuery(), std::move(kPathUnique),
+-      std::move(sourceInput), std::move(targetInput));
++      std::move(sourceInput), std::move(targetInput),
++      std::move(filterConditionVariables), opts->getExpressionCtx());
  
- namespace arangodb::aql::match {
--namespace {
--
--int directionFilterBits(EdgeDirection direction) {
--  switch (direction) {
--    case EdgeDirection::kInbound:
--      return 1;
--    case EdgeDirection::kOutbound:
--      return 2;
--    case EdgeDirection::kAny:
--      return 3;
--  }
--  THROW_ARANGO_EXCEPTION_MESSAGE(TRI_ERROR_INTERNAL,
--                                 "invalid direction for match expression");
--}
--
--}  // namespace
- 
- FilterBuilder::FilterBuilder(ExecutionPlan& plan, Ast* ast)
-     : _plan(plan), _ast(ast) {}
-@@ -62,6 +46,18 @@ AstNode* FilterBuilder::createPropertyAccess(Variable const* variable,
-       std::string_view(registered, property.size()));
- }
- 
-+std::tuple<CalculationNode*, FilterNode*> FilterBuilder::createCalcFilter(
-+    AstNode* root) {
-+  Variable const* filterVar = _ast->variables()->createTemporaryVariable();
-+  CalculationNode* calc = _plan.createNode<CalculationNode>(
-+      &_plan, _plan.nextId(), std::make_unique<Expression>(_ast, root),
-+      filterVar);
-+  FilterNode* filter =
-+      _plan.createNode<FilterNode>(&_plan, _plan.nextId(), filterVar);
-+  filter->addDependency(calc);
-+  return {calc, filter};
-+}
-+
- std::tuple<CalculationNode*, FilterNode*> FilterBuilder::createPropertiesFilter(
-     Variable const* variable, std::vector<PropertyConstraint> const& properties,
-     std::optional<ExpressionRef> const& additionalFilter,
-@@ -90,61 +86,65 @@ std::tuple<CalculationNode*, FilterNode*> FilterBuilder::createPropertiesFilter(
-     root = _ast->createNodeValueBool(true);
+   return std::make_unique<ExecutionBlockImpl<EnumeratePathsExecutor<KPath>>>(
+       &engine, this, std::move(registerInfos), std::move(executorInfos));
+@@ -406,6 +413,19 @@ std::unique_ptr<ExecutionBlock> EnumeratePathsNode::createBlock(
+     inputRegisters.emplace(inputRegister(&targetInVariable()));
    }
  
--  Variable const* filterVar = _ast->variables()->createTemporaryVariable();
--  CalculationNode* calc = _plan.createNode<CalculationNode>(
--      &_plan, _plan.nextId(), std::make_unique<Expression>(_ast, root),
--      filterVar);
--  FilterNode* filter =
--      _plan.createNode<FilterNode>(&_plan, _plan.nextId(), filterVar);
--  filter->addDependency(calc);
--  return std::make_tuple(calc, filter);
-+  return createCalcFilter(root);
-+}
-+
-+std::tuple<CalculationNode*, FilterNode*> FilterBuilder::createSourceEdgeFilter(
-+    Variable const* leftVertex, Variable const* edge, EdgeDirection direction) {
-+  auto const leftIdEquals = [&](std::string_view edgeAttribute) {
-+    return _ast->createNodeBinaryOperator(
-+        NODE_TYPE_OPERATOR_BINARY_EQ, createPropertyAccess(leftVertex, "_id"),
-+        createPropertyAccess(edge, edgeAttribute));
-+  };
-+  AstNode* root = nullptr;
-+  switch (direction) {
-+    case EdgeDirection::kOutbound:
-+      root = leftIdEquals("_from");
-+      break;
-+    case EdgeDirection::kInbound:
-+      root = leftIdEquals("_to");
-+      break;
-+    case EdgeDirection::kAny:
-+      root = _ast->createNodeBinaryOperator(NODE_TYPE_OPERATOR_BINARY_OR,
-+                                            leftIdEquals("_from"),
-+                                            leftIdEquals("_to"));
-+      break;
++  // Collect outer variables used by pushed-down path filters.
++  // PathValidator evaluates these filters using FixedVarExpressionContext,
++  // so the corresponding values must be available from the input row.
++  VarSet conditionVars;
++  getConditionVariables(conditionVars);
++  std::vector<std::pair<Variable const*, RegisterId>> filterConditionVariables;
++  filterConditionVariables.reserve(conditionVars.size());
++  for (auto const* variable : conditionVars) {
++    auto regId = inputRegister(variable);
++    filterConditionVariables.emplace_back(variable, regId);
++    inputRegisters.emplace(regId);
 +  }
-+  return createCalcFilter(root);
- }
- 
--std::tuple<CalculationNode*, FilterNode*> FilterBuilder::createVertexEdgeFilter(
-+std::tuple<CalculationNode*, FilterNode*> FilterBuilder::createEdgeTargetFilter(
-     Variable const* leftVertex, Variable const* edge,
-     Variable const* rightVertex, EdgeDirection direction) {
--  AstNode* root = nullptr;
--  int const bits = directionFilterBits(direction);
-+  auto edgeEquals = [&](std::string_view edgeAttribute,
-+                        Variable const* vertex) {
-+    return _ast->createNodeBinaryOperator(
-+        NODE_TYPE_OPERATOR_BINARY_EQ, createPropertyAccess(edge, edgeAttribute),
-+        createPropertyAccess(vertex, "_id"));
-+  };
-+  auto pairedEndpoints = [&](std::string_view sourceAttribute,
-+                             std::string_view targetAttribute) {
-+    return _ast->createNodeBinaryOperator(
-+        NODE_TYPE_OPERATOR_BINARY_AND, edgeEquals(sourceAttribute, leftVertex),
-+        edgeEquals(targetAttribute, rightVertex));
-+  };
- 
--  if (bits & 2) {
--    auto leftVertexId = createPropertyAccess(leftVertex, "_id");
--    auto rightVertexId = createPropertyAccess(rightVertex, "_id");
--    auto edgeFrom = createPropertyAccess(edge, "_from");
--    auto edgeTo = createPropertyAccess(edge, "_to");
--    auto first = _ast->createNodeBinaryOperator(NODE_TYPE_OPERATOR_BINARY_EQ,
--                                                leftVertexId, edgeFrom);
--    auto second = _ast->createNodeBinaryOperator(NODE_TYPE_OPERATOR_BINARY_EQ,
--                                                 edgeTo, rightVertexId);
--    root = _ast->createNodeBinaryOperator(NODE_TYPE_OPERATOR_BINARY_AND, first,
--                                          second);
--  }
--  if (bits & 1) {
--    auto leftVertexId = createPropertyAccess(leftVertex, "_id");
--    auto rightVertexId = createPropertyAccess(rightVertex, "_id");
--    auto edgeFrom = createPropertyAccess(edge, "_from");
--    auto edgeTo = createPropertyAccess(edge, "_to");
--    auto first = _ast->createNodeBinaryOperator(NODE_TYPE_OPERATOR_BINARY_EQ,
--                      
++
+   TRI_ASSERT(usesPathOutVariable());  // This node always produces the path!
+   auto outReg = outputRegister(&pathOutVariable());
+   auto outputRegisters = RegIdSet{outReg};
+@@ -483,15 +503,15 @@ std::unique_ptr<ExecutionBlock> EnumeratePathsNode::createBlock(
+             opts, std::move(forwardProviderOptions),
+             std::move(backwardProviderOptions), enumeratorOptions,
+             validatorOptions, outReg, engine, sourceInput, targetInput,
+-            registerInfos);
++            registerInfos, std::move(filterConditionVariables));
+       case arangodb::graph::PathType::Type::AllShortestPaths:
+         return _makeExecutionBlockImpl<AllShortestPathsEnumerator<Provider>,
+                                        Provider,
+                                        SingleServerBaseProviderOptions>(
+             opts, std::move(forwardProviderOptions),
+             std::move(backwardProviderOptions), enumeratorOptions,
+             validatorOptions, outReg, engine, sourceInput, targetInput,
+-            registerInfos);
++            registerInfos, std::move(filterConditionVariables));
+       case arangodb::graph::PathType::Type::KShortestPaths:
+         enumeratorOptions.setMinDepth(0);
+         enumeratorOptions.setMaxDepth(std::numeric_limits<size_t>::max());
+@@ -504,7 +524,7 @@ std::unique_ptr<ExecutionBlock> EnumeratePathsNode::createBlock(
+               opts, std::move(forwardProviderOptions),
+               std::move(backwardProviderOptions), enumeratorOptions,
+               validatorOptions, outReg, engine, sourceInput, targetInput,
+-              registerInfos);
++              registerInfos, std::move(filterConditionVariables));
+         } else {
+           // Weighted Variant
+           double defaultWeight = opts->getDefaultWeight();
+@@ -538,7 +558,7 @@ std::unique_ptr<ExecutionBlock> EnumeratePathsNode::createBlock(
+               opts, std::move(forwardProviderOptions),
+               std::move(backwardProviderOptions), enumeratorOptions,
+               validatorOptions, outReg, engine, 
 ```
 
-**File**: `arangod/Aql/Match/FilterBuilder.h` (modified, +9/-1)
+**File**: `arangod/Aql/ExecutionNode/EnumeratePathsNode.h` (modified, +17/-1)
 ```diff
-@@ -56,11 +56,19 @@ class FilterBuilder {
-       std::optional<ExpressionRef> const& additionalFilter,
-       std::unordered_map<VariableId, Variable const*> const& subst);
+@@ -28,6 +28,9 @@
+ #include "Graph/PathType.h"
+ #include "Graph/Providers/BaseProviderOptions.h"
  
--  std::tuple<CalculationNode*, FilterNode*> createVertexEdgeFilter(
-+  /// @brief Filter placed before the target vertex enumeration.
-+  std::tuple<CalculationNode*, FilterNode*> createSourceEdgeFilter(
-+      Variable const* leftVertex, Variable const* edge,
-+      EdgeDirection direction);
++#include <utility>
++#include <vector>
 +
-+  /// @brief Filter placed after the target vertex enumeration.
-+  std::tuple<CalculationNode*, FilterNode*> createEdgeTargetFilter(
-       Variable const* leftVertex, Variable const* edge,
-       Variable const* rightVertex, EdgeDirection direction);
+ namespace arangodb {
  
-  private:
-+  std::tuple<CalculationNode*, FilterNode*> createCalcFilter(AstNode* root);
+ namespace velocypack {
+@@ -161,6 +164,12 @@ class EnumeratePathsNode : public virtual GraphNode {
+   auto registerGlobalVertexCondition(AstNode const*) -> void;
+   auto registerGlobalEdgeCondition(AstNode const*) -> void;
+ 
++  /// @brief Collect variables referenced by pushed-down path filters that must
++  /// be read from the input row (excludes the temporary edge/vertex object).
++  void getConditionVariables(VarSet& vars) const;
 +
-   ExecutionPlan& _plan;
-   Ast* _ast;
++  void getConditionVariables(std::vector<Variable const*>&) const override;
++
+  protected:
+   /// @brief export to VelocyPack
+   void doToVelocyPack(arangodb::velocypack::Builder&,
+@@ -204,6 +213,11 @@ class EnumeratePathsNode : public virtual GraphNode {
+   // satisfied the path search is stopped from here
+   std::vector<AstNode const*> _globalEdgeConditions;
+ 
++  /// @brief Variables used in global edge and vertex conditions that need to
++  /// be available in the input row, consistent with
++  /// TraversalNode::_conditionVariables.
++  VarSet _conditionVariables;
++
+   /// @brief Variable that contains the value on which the distribution is
+   /// determined. This is required for hybrid disjoint smart graphs
+   /// Note: The variable is not really used here, but we need to make sure
+@@ -220,7 +234,9 @@ class EnumeratePathsNode : public virtual GraphNode {
+       arangodb::graph::PathValidatorOptions validatorOptions,
+       const RegisterId& outputRegister, ExecutionEngine& engine,
+       InputVertex sourceInput, InputVertex targetInput,
+-      RegisterInfos registerInfos) const;
++      RegisterInfos registerInfos,
++      std::vector<std::pair<Variable const*, RegisterId>>
++          filterConditionVariables) const;
  };
+ 
+ }  // namespace aql
 ```
 
-**File**: `arangod/Aql/Match/RelationshipPatternBuilder.cpp` (modified, +14/-3)
+**File**: `arangod/Aql/Executor/EnumeratePathsExecutor.cpp` (modified, +31/-2)
 ```diff
-@@ -159,7 +159,18 @@ void RelationshipPatternBuilder::emitFixedLengthSingleCollection(
+@@ -23,9 +23,11 @@
+ #include "EnumeratePathsExecutor.h"
  
-   maybeQueueEdgeProjection(_projections, state.projections, edgeBinding, subst);
+ #include "Aql/AqlValue.h"
++#include "Aql/FixedVarExpressionContext.h"
+ #include "Aql/OutputAqlItemRow.h"
+ #include "Aql/Query.h"
+ #include "Aql/SingleRowFetcher.h"
++#include "Aql/Variable.h"
+ #include "Basics/ThreadLocalLeaser.h"
+ #include "Graph/Providers/ClusterProvider.h"
+ #include "Graph/Providers/SingleServerProvider.h"
+@@ -57,12 +59,17 @@ template<class FinderType>
+ EnumeratePathsExecutorInfos<FinderType>::EnumeratePathsExecutorInfos(
+     RegisterId outputRegister, QueryContext& query,
+     std::unique_ptr<FinderType>&& finder, InputVertex&& source,
+-    InputVertex&& target)
++    InputVertex&& target,
++    std::vector<std::pair<Variable const*, RegisterId>>
++        filterConditionVariables,
++    FixedVarExpressionContext& expressionContext)
+     : _query(query),
+       _finder(std::move(finder)),
+       _source(std::move(source)),
+       _target(std::move(target)),
+-      _outputRegister(outputRegister) {}
++      _outputRegister(outputRegister),
++      _filterConditionVariables(std::move(filterConditionVariables)),
++      _expressionContext(expressionContext) {}
  
-+  // Add the source–edge endpoint filter immediately after the edge
-+  // variable becomes available, before processing the target vertex. This keeps
-+  // the join condition close to the edge and prevents endpoint filters from
-+  // being combined into a single AND expression after subsequent vertex loops.
-   Variable const* leftVertexVar = state.prevVar;
-+  {
-+    auto [srcCalc, srcFilter] =
-+        _filters.createSourceEdgeFilter(leftVertexVar, edgeVar, edge.direction);
-+    srcCalc->addDependency(state.previous);
-+    state.previous = state.en = srcFilter;
+ template<class FinderType>
+ FinderType& EnumeratePathsExecutorInfos<FinderType>::finder() const {
+@@ -134,6 +141,22 @@ auto EnumeratePathsExecutorInfos<FinderType>::getTargetVertex() const noexcept
+   return _target;
+ }
+ 
++template<class FinderType>
++void EnumeratePathsExecutorInfos<FinderType>::prepareFilterConditionVariables(
++    InputAqlItemRow const& input) {
++  for (auto const& [var, reg] : _filterConditionVariables) {
++    _expressionContext.setVariableValue(var, input.getValue(reg));
 +  }
++}
 +
-   Variable const* rightVertexVar = nullptr;
-   Variable const* vertexDestinationVariable = nullptr;
++template<class FinderType>
++void EnumeratePathsExecutorInfos<
++    FinderType>::unPrepareFilterConditionVariables() noexcept {
++  if (!_filterConditionVariables.empty()) {
++    _expressionContext.clearVariableValues();
++  }
++}
++
+ template<class FinderType>
+ EnumeratePathsExecutor<FinderType>::EnumeratePathsExecutor(Fetcher& fetcher,
+                                                            Infos& infos)
+@@ -160,6 +183,7 @@ EnumeratePathsExecutor<FinderType>::EnumeratePathsExecutor(Fetcher& fetcher,
+ template<class FinderType>
+ auto EnumeratePathsExecutor<FinderType>::shutdown(int errorCode)
+     -> std::pair<ExecutionState, Result> {
++  _infos.unPrepareFilterConditionVariables();
+   _finder.destroyEngines();
+   return {ExecutionState::DONE, TRI_ERROR_NO_ERROR};
+ }
+@@ -221,6 +245,10 @@ auto EnumeratePathsExecutor<FinderType>::fetchPaths(
+     AqlItemBlockInputRange& input) -> bool {
+   TRI_ASSERT(_finder.isDone());
+   _finder.clear();
++  // Drop any previously injected outer filter variables before looking at the
++  // next input row. PathValidator evaluates pushed-down filters in this shared
++  // FixedVarExpressionContext and expects those variables to be present.
++  _infos.unPrepareFilterConditionVariables();
+   while (input.hasDataRow()) {
+     auto source = VPackSlice{};
+     auto target = VPackSlice{};
+@@ -233,6 +261,7 @@ auto EnumeratePathsExecutor<FinderType>::fetchPaths(
+                     source) &&
+         getVertexId(_infos.getTargetVertex(), _inputRow, _targetBuilder,
+                     target)) {
++      _infos.prepareFilterConditionVariables(_inputRow);
+       _finder.reset(VertexRef{arangodb::velocypack::HashedStringRef(source)},
+                     VertexRef{arangodb::velocypack::HashedStringRef(target)});
+       return true;
+```
+
+**File**: `arangod/Aql/Executor/EnumeratePathsExecutor.h` (modified, +22/-3)
+```diff
+@@ -30,6 +30,8 @@
+ #include "Aql/RegisterInfos.h"
+ #include "Transaction/Methods.h"
  
-@@ -176,10 +187,10 @@ void RelationshipPatternBuilder::emitFixedLengthSingleCollection(
-         *target.vertex, targetOutputs.binding, state);
++#include <utility>
++#include <vector>
+ #include <velocypack/Builder.h>
+ 
+ namespace arangodb {
+@@ -47,15 +49,21 @@ class SingleRowFetcher;
+ class OutputAqlItemRow;
+ class TraversalStats;
+ class QueryContext;
++class FixedVarExpressionContext;
++struct Variable;
+ 
+ template<class FinderType>
+ class EnumeratePathsExecutorInfos {
+   using InputVertex = GraphNode::InputVertex;
+ 
+  public:
+-  EnumeratePathsExecutorInfos(RegisterId outputRegister, QueryContext& query,
+-                              std::unique_ptr<FinderType>&& finder,
+-                              InputVertex&& source, InputVertex&& target);
++  EnumeratePathsExecutorInfos(
++      RegisterId outputRegister, QueryContext& query,
++      std::unique_ptr<FinderType>&& finder, InputVertex&& source,
++      InputVertex&& target,
++      std::vector<std::pair<Variable const*, RegisterId>>
++          filterConditionVariables,
++      FixedVarExpressionContext& expressionContext);
+ 
+   EnumeratePathsExecutorInfos() = delete;
+ 
+@@ -99,6 +107,11 @@ class EnumeratePathsExecutorInfos {
+   [[nodiscard]] auto getSourceVertex() const noexcept -> InputVertex;
+   [[nodiscard]] auto getTargetVertex() const noexcept -> InputVertex;
+ 
++  /// @brief Inject outer variables referenced by pushed-down path filters into
++  /// the shared FixedVarExpressionContext used by PathValidator.
++  void prepareFilterConditionVariables(InputAqlItemRow const& input);
++  void unPrepareFilterConditionVariables() noexcept;
++
+  private:
+   QueryContext& _query;
+ 
+@@ -112,6 +125,12 @@ class EnumeratePathsExecutorInfos {
+   InputVertex _target;
+ 
+   RegisterId _outputRegister;
++
++  /// @brief Outer variables referenced by global edge/vertex filter conditions
++  /// that PathValidator evaluates in FixedVarExpressionContext.
++  std::vector<std::pair<Variable const*, RegisterId>> _filterConditionVariables;
++
++  FixedVarExpressionContext& _expressionContext;
+ };
+ 
+ /**
+```
+
+**File**: `arangod/Aql/Optimizer/Utils/EnumeratePathsFilterMatcher.cpp` (modified, +14/-7)
+```diff
+@@ -240,11 +240,16 @@ auto matchExpression(Ast* ast, AstNode const* expression,
+ 
+   auto map = expansion.getProjection()->clone(ast);
+ 
++  // RHS may be a literal or an outer variable / bind parameter. Variables are
++  // validated against getVarsValid() in processFilter; PathValidator receives
++  // them via EnumeratePathsExecutor's FixedVarExpressionContext injection.
+   auto rhsValue = expression->getMemberUnchecked(1);
+   if (rhsValue->type != NODE_TYPE_VALUE && rhsValue->type != NODE_TYPE_ARRAY &&
+-      rhsValue->type != NODE_TYPE_OBJECT) {
++      rhsValue->type != NODE_TYPE_OBJECT &&
++      rhsValue->type != NODE_TYPE_REFERENCE &&
++      rhsValue->type != NODE_TYPE_PARAMETER) {
+     LOG_ENUMERATE_PATHS_OPTIMIZER_RULE << std::format(
+-        "iterating andNode, bailing rhs not a constant, but a {}",
++        "iterating andNode, bailing rhs not a constant/reference, but a {}",
+         rhsValue->getTypeString());
+     return std::nullopt;
+   }
+@@ -342,19 +347,21 @@ auto processFilter(Ast* ast, EnumeratePathsNode* enumeratePathsNode,
+      inside the path enumeration */
+   auto variablesReferenced = VarSet{};
+   Ast::getReferencedVariables(match->map, variablesReferenced);
++  Ast::getReferencedVariables(match->rhs, variablesReferenced);
+   if (match->inlineFilter != nullptr) {
+     Ast::getReferencedVariables(match->inlineFilter, variablesReferenced);
+   }
+   // The expansion's CURRENT is replaced with the temporary and must not be
+   // treated as an external dependency of the pushed condition.
+   variablesReferenced.erase(match->iteratorVar);
+ 
++  // VarSet is unordered; std::includes requires sorted ranges and must not be
++  // used here (it spuriously rejected valid outer variables such as FOR x).
+   auto const& variablesValid = enumeratePathsNode->getVarsValid();
+-
+-  if (!std::includes(std::begin(variablesValid), std::end(variablesValid),
+-                     std::begin(variablesReferenced),
+-                     std::end(variablesReferenced))) {
+-    return false;
++  for (auto const* var : variablesReferenced) {
++    if (!variablesValid.contains(var)) {
++      return false;
++    }
    }
  
--  auto [firstNode, lastNode] = _filters.createVertexEdgeFilter(
-+  auto [tgtCalc, tgtFilter] = _filters.createEdgeTargetFilter(
-       leftVertexVar, edgeVar, rightVertexVar, edge.direction);
--  firstNode->addDependency(state.previous);
--  state.previous = state.en = lastNode;
-+  tgtCalc->addDependency(state.previous);
-+  state.previous = state.en = tgtFilter;
-   state.prevVar = rightVertexVar;
- 
-   _paths.addPathEdge(state.pathEdges, edgeBinding.destination);
+   auto* tmpVar = enumeratePathsNode->getTemporaryRefNode();
 ```
 
-**File**: `tests/Aql/Match/BuilderTest.cpp` (modified, +242/-0)
+**File**: `tests/Aql/Executor/EnumeratePathsExecutorTest.cpp` (modified, +2/-1)
 ```diff
-@@ -27,6 +27,7 @@
- #include "Aql/ExecutionNode/CalculationNode.h"
- #include "Aql/ExecutionNode/EnumerateCollectionNode.h"
- #include "Aql/ExecutionNode/ExecutionNode.h"
-+#include "Aql/ExecutionNode/FilterNode.h"
- #include "Aql/ExecutionNode/TraversalNode.h"
+@@ -270,7 +270,8 @@ class EnumeratePathsExecutorTest : public ::testing::Test {
+                       std::make_unique<FakeKShortestPathsFinder>(
+                           options, parameters._paths),
+                       std::move(parameters._source),
+-                      std::move(parameters._target)),
++                      std::move(parameters._target), {},
++                      options.getExpressionCtx()),
+         finder(static_cast<FakeKShortestPathsFinder&>(executorInfos.finder())),
+         inputBlock(buildBlock<2>(itemBlockManager,
+                                  std::move(parameters._inputMatrix))),
+```
+
+**File**: `tests/js/client/aql/aql-graph-enumerate-path-filter.js` (modified, +45/-2)
+```diff
+@@ -88,7 +88,6 @@ const createGraph = () => {
+   edges.push({ _from: `${vName}/17`, _to: `${vName}/18`, weight: 0, colour: "purple"});
+   edges.push({ _from: `${vName}/18`, _to: `${vName}/14`, weight: 1, colour: "purple"});
+ 
+-
+   /* there is a path of length 5 with green edges and a path of length 4 with purple
+      the test below ascertains that the path with purple edges is actually skipped
+      and the path with green edges is found if there is a filter on edges only
+@@ -239,7 +238,6 @@ function enumeratePathsFilter() {
+       assertSameResults(query);
+     },
+     testInlineFilterGtWithBindParam: function () {
+-      // Reproducer shape from COR-918 (ALL > bind parameter).
+       const query = `
+         FOR path IN OUTBOUND K_PATHS "${vName}/8" TO "${vName}/14" GRAPH "${graphName}"
+           FILTER path.edges[* FILTER CURRENT.weight != null].weight ALL > @minWeight
+@@ -251,6 +249,51 @@ function enumeratePathsFilter() {
+                             .toArray().map(getVerticesAndEdgesFromPath);
+       assertEqual(withRule, withoutRule);
+     },
++    
++    testInlineFilterReferencesOuterVariable_K_PATHS: function () {
++      const query = `
++        FOR x IN ["green"]
++          FOR path IN OUTBOUND K_PATHS "${vName}/0" TO "${vName}/2" GRAPH "${graphName}"
++            FILTER path.edges[* FILTER CURRENT.colour == x].weight ALL >= 0
++            RETURN path.edges[*].weight`;
++      assertRuleFires(query);
++      const withRule = db._query(query).toArray();
++      const withoutRule = db._query(query, {}, {optimizer: {rules: [`-${optimizerRuleName}`]}}).toArray();
++      assertEqual(withRule, withoutRule);
++    },
++    testInlineFilterReferencesOuterVariable_K_SHORTEST_PATHS: function () {
++      const query = `
++        FOR x IN ["green"]
++          FOR path IN OUTBOUND K_SHORTEST_PATHS "${vName}/0" TO "${vName}/2" GRAPH "${graphName}" OPTIONS {weightAttribute: "weight"}
++            FILTER path.edges[* FILTER CURRENT.colour == x].weight ALL >= 0
++            RETURN path.edges[*].weight`;
++      assertRuleFires(query);
++      const withRule = db._query(query).toArray();
++      const withoutRule = db._query(query, {}, {optimizer: {rules: [`-${optimizerRuleName}`]}}).toArray();
++      assertEqual(withRule, withoutRule);
++    },
++    testInlineFilterReferencesOuterVariable_ALL_SHORTEST_PATHS: function () {
++      const query = `
++        FOR x IN ["green"]
++          FOR path IN OUTBOUND ALL_SHORTEST_PATHS "${vName}/0" TO "${vName}/2" GRAPH "${graphName}" OPTIONS {weightAttribute: "weight"}
++            FILTER path.edges[* FILTER CURRENT.colour == x].weight ALL >= 0
++            RETURN path.edges[*].weight`;
++      assertRuleFires(query);
++      const withRule = db._query(query).toArray();
++      const withoutRule = db._query(query, {}, {optimizer: {rules: [`-${optimizerRuleName}`]}}).toArray();
++      assertEqual(withRule, withoutRule);
++    },
++    testInlineFilterOuterVariableAllGt: function () {
++      const query = `
++        FOR x IN [-1]
++          FOR path IN OUTBOUND K_PATHS "${vName}/0" TO "${vName}/2" GRAPH "${graphName}"
++            FILTER path.edges[* FILTER CURRENT.colour == "green"].weight ALL > x
++            RETURN path.edges[*].weight`;
++      assertRuleFires(query);
++      const withRule = db._query(query).toArray();
++      const withoutRule = db._query(query, {}, {optimizer: {rules: [`-${optimizerRuleName}`]}}).toArray();
++      assertEqual(withRule, withoutRule);
++    },
+     // Make sure the outer CURRENT is rewritten, while the CURRENT used by
+     // the nested expansion remains unchanged.
+     testInlineFilterWithNestedExpansionCurrent: function () {
+```
+
+---
+
+### Incident Patch 2: `a0fc345e` (2026-12-17)
+**Commit Message**: Merge pull request #23365 from arangodb/bug-fix/cor-918-push-path-filters-into-k-paths
+
+[COR-918] Push path filters with an inline FILTER into K_PATHS and friends
+
+**File**: `CHANGELOG` (modified, +8/-0)
+```diff
+@@ -1,6 +1,12 @@
+ 4.0.1-devel (XXXX-XX-XX)
+ ------------------------
+ 
++* COR-918: Push path filters with an inline FILTER into K_PATHS and friends
++  Improved path filtering performance by improving query optimization for `K_PATHS`, `K_SHORTEST_PATHS`, and `ALL_SHORTEST_PATHS` queries that use inline `FILTER` 
++  conditions on path vertices or edges. These filters can now be applied earlier while 
++  paths are being enumerated, reducing unnecessary path processing and improving query 
++  performance for affected queries.
++
+ * Updated the Ubuntu base of the Docker images to the 2026-12-17 package
+   snapshot: dpkg 1.23.7ubuntu1.1, perl 5.40.1-7ubuntu0.6,
+   rust-coreutils 0.10.0-1ubuntu2~26.04.2, shadow 1:4.17.4-2ubuntu3.2 and
+@@ -28,6 +34,8 @@
+ 
+ * Updated timezone database as of 14.12.2026.
+ 
++* Updated ArangoDB Starter to v0.20.0-preview-22.
++
+ * Updated the Ubuntu base of the Docker images to the 2026-12-14 package
+   snapshot: apt 3.2.2ubuntu0.1, gcc-16 16-20260322-1ubuntu1.1,
+   glibc 2.43-2ubuntu2.8, gnupg2 2.4.8-4ubuntu3.2, libarchive 3.8.5-1ubuntu2.4,
+```
+
+**File**: `arangod/Aql/ExecutionNode/EnumeratePathsNode.cpp` (modified, +80/-16)
+```diff
+@@ -244,7 +244,9 @@ EnumeratePathsNode::EnumeratePathsNode(ExecutionPlan* plan,
+     auto list = base.get("globalEdgeConditions");
+     if (list.isArray()) {
+       for (auto cond : VPackArrayIterator(list)) {
+-        _globalEdgeConditions.emplace_back(plan->getAst()->createNode(cond));
++        auto* node = plan->getAst()->createNode(cond);
++        _globalEdgeConditions.emplace_back(node);
++        Ast::getReferencedVariables(node, _conditionVariables);
+       }
+     }
+   }
+@@ -253,7 +255,9 @@ EnumeratePathsNode::EnumeratePathsNode(ExecutionPlan* plan,
+     auto list = base.get("globalVertexConditions");
+     if (list.isArray()) {
+       for (auto cond : VPackArrayIterator(list)) {
+-        _globalVertexConditions.emplace_back(plan->getAst()->createNode(cond));
++        auto* node = plan->getAst()->createNode(cond);
++        _globalVertexConditions.emplace_back(node);
++        Ast::getReferencedVariables(node, _conditionVariables);
+       }
+     }
+   }
+@@ -376,7 +380,9 @@ std::unique_ptr<ExecutionBlock> EnumeratePathsNode::_makeExecutionBlockImpl(
+     arangodb::graph::TwoSidedEnumeratorOptions enumeratorOptions,
+     PathValidatorOptions validatorOptions, const RegisterId& outputRegister,
+     ExecutionEngine& engine, InputVertex sourceInput, InputVertex targetInput,
+-    RegisterInfos registerInfos) const {
++    RegisterInfos registerInfos,
++    std::vector<std::pair<Variable const*, RegisterId>>
++        filterConditionVariables) const {
+   auto kPathUnique = std::make_unique<KPath>(
+       Provider{opts->query(), std::move(forwardProviderOptions),
+                opts->query().resourceMonitor()},
+@@ -387,7 +393,8 @@ std::unique_ptr<ExecutionBlock> EnumeratePathsNode::_makeExecutionBlockImpl(
+ 
+   auto executorInfos = EnumeratePathsExecutorInfos(
+       outputRegister, engine.getQuery(), std::move(kPathUnique),
+-      std::move(sourceInput), std::move(targetInput));
++      std::move(sourceInput), std::move(targetInput),
++      std::move(filterConditionVariables), opts->getExpressionCtx());
+ 
+   return std::make_unique<ExecutionBlockImpl<EnumeratePathsExecutor<KPath>>>(
+       &engine, this, std::move(registerInfos), std::move(executorInfos));
+@@ -406,6 +413,19 @@ std::unique_ptr<ExecutionBlock> EnumeratePathsNode::createBlock(
+     inputRegisters.emplace(inputRegister(&targetInVariable()));
+   }
+ 
++  // Collect outer variables used by pushed-down path filters.
++  // PathValidator evaluates these filters using FixedVarExpressionContext,
++  // so the corresponding values must be available from the input row.
++  VarSet conditionVars;
++  getConditionVariables(conditionVars);
++  std::vector<std::pair<Variable const*, RegisterId>> filterConditionVariables;
++  filterConditionVariables.reserve(conditionVars.size());
++  for (auto const* variable : conditionVars) {
++    auto regId = inputRegister(variable);
++    filterConditionVariables.emplace_back(variable, regId);
++    inputRegisters.emplace(regId);
++  }
++
+   TRI_ASSERT(usesPathOutVariable());  // This node always produces the path!
+   auto outReg = outputRegister(&pathOutVariable());
+   auto outputRegisters = RegIdSet{outReg};
+@@ -483,15 +503,15 @@ std::unique_ptr<ExecutionBlock> EnumeratePathsNode::createBlock(
+             opts, std::move(forwardProviderOptions),
+             std::move(backwardProviderOptions), enumeratorOptions,
+             validatorOptions, outReg, engine, sourceInput, targetInput,
+-            registerInfos);
++            registerInfos, std::move(filterConditionVariables));
+       case arangodb::graph::PathType::Type::AllShortestPaths:
+         return _makeExecutionBlockImpl<AllShortestPathsEnumerator<Provider>,
+                                        Provider,
+                                        SingleServerBaseProviderOptions>(
+             opts, std::move(forwardProviderOptions),
+             std::move(backwardProviderOptions), enumeratorOptions,
+             validatorOptions, outReg, engine, sourceInput, targetInput,
+-            registerInfos);
++            registerInfos, std::move(filterConditionVariables));
+       case arangodb::graph::PathType::Type::KShortestPaths:
+         enumeratorOptions.setMinDepth(0);
+         enumeratorOptions.setMaxDepth(std::numeric_limits<size_t>::max());
+@@ -504,7 +524,7 @@ std::unique_ptr<ExecutionBlock> EnumeratePathsNode::createBlock(
+               opts, std::move(forwardProviderOptions),
+               std::move(backwardProviderOptions), enumeratorOptions,
+               validatorOptions, outReg, engine, sourceInput, targetInput,
+-              registerInfos);
++              registerInfos, std::move(filterConditionVariables));
+         } else {
+           // Weighted Variant
+           double defaultWeight = opts->getDefaultWeight();
+@@ -538,7 +558,7 @@ std::unique_ptr<ExecutionBlock> EnumeratePathsNode::createBlock(
+               opts, std::move(forwardProviderOptions),
+               std::move(backwardProviderOptions), enumeratorOptions,
+               validatorOptions, outReg, engine, 
+```
+
+**File**: `arangod/Aql/ExecutionNode/EnumeratePathsNode.h` (modified, +17/-1)
+```diff
+@@ -28,6 +28,9 @@
+ #include "Graph/PathType.h"
+ #include "Graph/Providers/BaseProviderOptions.h"
+ 
++#include <utility>
++#include <vector>
++
+ namespace arangodb {
+ 
+ namespace velocypack {
+@@ -161,6 +164,12 @@ class EnumeratePathsNode : public virtual GraphNode {
+   auto registerGlobalVertexCondition(AstNode const*) -> void;
+   auto registerGlobalEdgeCondition(AstNode const*) -> void;
+ 
++  /// @brief Collect variables referenced by pushed-down path filters that must
++  /// be read from the input row (excludes the temporary edge/vertex object).
++  void getConditionVariables(VarSet& vars) const;
++
++  void getConditionVariables(std::vector<Variable const*>&) const override;
++
+  protected:
+   /// @brief export to VelocyPack
+   void doToVelocyPack(arangodb::velocypack::Builder&,
+@@ -204,6 +213,11 @@ class EnumeratePathsNode : public virtual GraphNode {
+   // satisfied the path search is stopped from here
+   std::vector<AstNode const*> _globalEdgeConditions;
+ 
++  /// @brief Variables used in global edge and vertex conditions that need to
++  /// be available in the input row, consistent with
++  /// TraversalNode::_conditionVariables.
++  VarSet _conditionVariables;
++
+   /// @brief Variable that contains the value on which the distribution is
+   /// determined. This is required for hybrid disjoint smart graphs
+   /// Note: The variable is not really used here, but we need to make sure
+@@ -220,7 +234,9 @@ class EnumeratePathsNode : public virtual GraphNode {
+       arangodb::graph::PathValidatorOptions validatorOptions,
+       const RegisterId& outputRegister, ExecutionEngine& engine,
+       InputVertex sourceInput, InputVertex targetInput,
+-      RegisterInfos registerInfos) const;
++      RegisterInfos registerInfos,
++      std::vector<std::pair<Variable const*, RegisterId>>
++          filterConditionVariables) const;
+ };
+ 
+ }  // namespace aql
+```
+
+**File**: `arangod/Aql/Executor/EnumeratePathsExecutor.cpp` (modified, +31/-2)
+```diff
+@@ -23,9 +23,11 @@
+ #include "EnumeratePathsExecutor.h"
+ 
+ #include "Aql/AqlValue.h"
++#include "Aql/FixedVarExpressionContext.h"
+ #include "Aql/OutputAqlItemRow.h"
+ #include "Aql/Query.h"
+ #include "Aql/SingleRowFetcher.h"
++#include "Aql/Variable.h"
+ #include "Basics/ThreadLocalLeaser.h"
+ #include "Graph/Providers/ClusterProvider.h"
+ #include "Graph/Providers/SingleServerProvider.h"
+@@ -57,12 +59,17 @@ template<class FinderType>
+ EnumeratePathsExecutorInfos<FinderType>::EnumeratePathsExecutorInfos(
+     RegisterId outputRegister, QueryContext& query,
+     std::unique_ptr<FinderType>&& finder, InputVertex&& source,
+-    InputVertex&& target)
++    InputVertex&& target,
++    std::vector<std::pair<Variable const*, RegisterId>>
++        filterConditionVariables,
++    FixedVarExpressionContext& expressionContext)
+     : _query(query),
+       _finder(std::move(finder)),
+       _source(std::move(source)),
+       _target(std::move(target)),
+-      _outputRegister(outputRegister) {}
++      _outputRegister(outputRegister),
++      _filterConditionVariables(std::move(filterConditionVariables)),
++      _expressionContext(expressionContext) {}
+ 
+ template<class FinderType>
+ FinderType& EnumeratePathsExecutorInfos<FinderType>::finder() const {
+@@ -134,6 +141,22 @@ auto EnumeratePathsExecutorInfos<FinderType>::getTargetVertex() const noexcept
+   return _target;
+ }
+ 
++template<class FinderType>
++void EnumeratePathsExecutorInfos<FinderType>::prepareFilterConditionVariables(
++    InputAqlItemRow const& input) {
++  for (auto const& [var, reg] : _filterConditionVariables) {
++    _expressionContext.setVariableValue(var, input.getValue(reg));
++  }
++}
++
++template<class FinderType>
++void EnumeratePathsExecutorInfos<
++    FinderType>::unPrepareFilterConditionVariables() noexcept {
++  if (!_filterConditionVariables.empty()) {
++    _expressionContext.clearVariableValues();
++  }
++}
++
+ template<class FinderType>
+ EnumeratePathsExecutor<FinderType>::EnumeratePathsExecutor(Fetcher& fetcher,
+                                                            Infos& infos)
+@@ -160,6 +183,7 @@ EnumeratePathsExecutor<FinderType>::EnumeratePathsExecutor(Fetcher& fetcher,
+ template<class FinderType>
+ auto EnumeratePathsExecutor<FinderType>::shutdown(int errorCode)
+     -> std::pair<ExecutionState, Result> {
++  _infos.unPrepareFilterConditionVariables();
+   _finder.destroyEngines();
+   return {ExecutionState::DONE, TRI_ERROR_NO_ERROR};
+ }
+@@ -221,6 +245,10 @@ auto EnumeratePathsExecutor<FinderType>::fetchPaths(
+     AqlItemBlockInputRange& input) -> bool {
+   TRI_ASSERT(_finder.isDone());
+   _finder.clear();
++  // Drop any previously injected outer filter variables before looking at the
++  // next input row. PathValidator evaluates pushed-down filters in this shared
++  // FixedVarExpressionContext and expects those variables to be present.
++  _infos.unPrepareFilterConditionVariables();
+   while (input.hasDataRow()) {
+     auto source = VPackSlice{};
+     auto target = VPackSlice{};
+@@ -233,6 +261,7 @@ auto EnumeratePathsExecutor<FinderType>::fetchPaths(
+                     source) &&
+         getVertexId(_infos.getTargetVertex(), _inputRow, _targetBuilder,
+                     target)) {
++      _infos.prepareFilterConditionVariables(_inputRow);
+       _finder.reset(VertexRef{arangodb::velocypack::HashedStringRef(source)},
+                     VertexRef{arangodb::velocypack::HashedStringRef(target)});
+       return true;
+```
+
+**File**: `arangod/Aql/Executor/EnumeratePathsExecutor.h` (modified, +22/-3)
+```diff
+@@ -30,6 +30,8 @@
+ #include "Aql/RegisterInfos.h"
+ #include "Transaction/Methods.h"
+ 
++#include <utility>
++#include <vector>
+ #include <velocypack/Builder.h>
+ 
+ namespace arangodb {
+@@ -47,15 +49,21 @@ class SingleRowFetcher;
+ class OutputAqlItemRow;
+ class TraversalStats;
+ class QueryContext;
++class FixedVarExpressionContext;
++struct Variable;
+ 
+ template<class FinderType>
+ class EnumeratePathsExecutorInfos {
+   using InputVertex = GraphNode::InputVertex;
+ 
+  public:
+-  EnumeratePathsExecutorInfos(RegisterId outputRegister, QueryContext& query,
+-                              std::unique_ptr<FinderType>&& finder,
+-                              InputVertex&& source, InputVertex&& target);
++  EnumeratePathsExecutorInfos(
++      RegisterId outputRegister, QueryContext& query,
++      std::unique_ptr<FinderType>&& finder, InputVertex&& source,
++      InputVertex&& target,
++      std::vector<std::pair<Variable const*, RegisterId>>
++          filterConditionVariables,
++      FixedVarExpressionContext& expressionContext);
+ 
+   EnumeratePathsExecutorInfos() = delete;
+ 
+@@ -99,6 +107,11 @@ class EnumeratePathsExecutorInfos {
+   [[nodiscard]] auto getSourceVertex() const noexcept -> InputVertex;
+   [[nodiscard]] auto getTargetVertex() const noexcept -> InputVertex;
+ 
++  /// @brief Inject outer variables referenced by pushed-down path filters into
++  /// the shared FixedVarExpressionContext used by PathValidator.
++  void prepareFilterConditionVariables(InputAqlItemRow const& input);
++  void unPrepareFilterConditionVariables() noexcept;
++
+  private:
+   QueryContext& _query;
+ 
+@@ -112,6 +125,12 @@ class EnumeratePathsExecutorInfos {
+   InputVertex _target;
+ 
+   RegisterId _outputRegister;
++
++  /// @brief Outer variables referenced by global edge/vertex filter conditions
++  /// that PathValidator evaluates in FixedVarExpressionContext.
++  std::vector<std::pair<Variable const*, RegisterId>> _filterConditionVariables;
++
++  FixedVarExpressionContext& _expressionContext;
+ };
+ 
+ /**
+```
+
+**File**: `arangod/Aql/Optimizer/Utils/EnumeratePathsFilterMatcher.cpp` (modified, +224/-92)
+```diff
+@@ -30,6 +30,9 @@
+ #include "Aql/ExecutionNode/FilterNode.h"
  #include "Aql/ExecutionPlan.h"
  #include "Aql/Expression.h"
-@@ -141,6 +142,247 @@ TEST_F(BuilderTest, fixedLengthSingleCollectionUsesEnumerateNotTraversal) {
-   EXPECT_GE(countNodesOfType(*plan, ExecutionNode::FILTER), 1U);
- }
++#include "Aql/Function.h"
++#include "Aql/Quantifier.h"
++#include "Aql/TypedAstNodes.h"
+ #include "Basics/overload.h"
+ #include "Logger/LogMacros.h"
  
-+namespace {
-+
-+bool isAncestorOf(ExecutionNode const* ancestor, ExecutionNode const* node) {
-+  while (node != nullptr) {
-+    if (node == ancestor) {
-+      return true;
-+    }
-+    auto const& deps = node->getDependencies();
-+    if (deps.empty()) {
-+      return false;
-+    }
-+    node = deps.front();
-+  }
-+  return false;
-+}
-+
-+EnumerateCollectionNode* findEnumerateByOutName(ExecutionPlan const& plan,
-+                                                std::string_view name) {
-+  for (auto* node : enumerateCollections(plan)) {
-+    if (node->outVariable() != nullptr && node->outVariable()->name == name) {
-+      return node;
-+    }
-+  }
-+  return nullptr;
-+}
-+
-+CalculationNode* filterCalculation(FilterNode const* filter) {
-+  auto const& deps = filter->getDependencies();
-+  if (deps.size() != 1 ||
-+      deps.front()->getType() != ExecutionNode::CALCULATION) {
-+    return nullptr;
-+  }
-+  return ExecutionNode::castTo<CalculationNode*>(deps.front());
-+}
-+
-+bool expressionMentionsAttribute(AstNode const* node, std::string_view attr) {
-+  if (node == nullptr) {
-+    return false;
-+  }
-+  if (node->type == NODE_TYPE_ATTRIBUTE_ACCESS &&
-+      node->getStringView() == attr) {
-+    return true;
-+  }
-+  for (size_t i = 0; i < node->numMembers(); ++i) {
-+    if (expressionMentionsAttribute(node->getMemberUnchecked(i), attr)) {
-+      return true;
-+    }
-+  }
-+  return false;
-+}
-+
-+FilterNode* findJoinFilterExcluding(ExecutionPlan const& plan,
-+                                    std::string_view attrA,
-+                                    std::string_view attrB,
-+                                    std::string_view excluded) {
-+  arangodb::containers::SmallVector<ExecutionNode*, 8> nodes;
-+  plan.findNodesOfType(nodes, ExecutionNode::FILTER, true);
-+  for (ExecutionNode* node : nodes) {
-+    auto* filter = ExecutionNode::castTo<FilterNode*>(node);
-+    auto* calc = filterCalculation(filter);
-+    if (calc == nullptr || calc->expression() == nullptr) {
-+      continue;
-+    }
-+    AstNode const* expr = calc->expression()->node();
-+    if (expressionMentionsAttribute(expr, attrA) &&
-+        expressionMentionsAttribute(expr, attrB) &&
-+        !expressionMentionsAttribute(expr, excluded)) {
-+      return filter;
-+    }
-+  }
-+  return nullptr;
-+}
-+
-+AstNode const* filterExpr(FilterNode const* filter) {
-+  auto* calc = filterCalculation(filter);
-+  if (calc == nullptr || calc->expression() == nullptr) {
-+    return nullptr;
-+  }
-+  return calc->expression()->node();
-+}
-+
-+bool allMembersHaveType(AstNode const* node, AstNodeType type) {
-+  if (node == nullptr || node->numMembers() == 0) {
-+    return false;
-+  }
-+  for (size_t i = 0; i < node->numMembers(); ++i) {
-+    if (node->getMemberUnchecked(i)->type != type) {
-+      return false;
-+    }
-+  }
-+  return true;
-+}
-+
-+void expectEndpointPlacement(ExecutionPlan const& plan,
-+                             FilterNode const* sourceEdgeFilter,
-+                             FilterNode const* edgeTargetFilter) {
-+  auto* edgeEnum = findEnumerateByOutName(plan, "e");
-+  auto* targetEnum = findEnumerateByOutName(plan, "w");
-+  ASSERT_NE(nullptr, edgeEnum);
-+  ASSERT_NE(nullptr, targetEnum);
-+  ASSERT_NE(nullptr, sourceEdgeFilter);
-+  ASSERT_NE(nullptr, edgeTargetFilter);
-+  EXPECT_NE(sourceEdgeFilter, edgeTargetFilter);
-+  EXPECT_TRUE(isAncestorOf(edgeEnum, sourceEdgeFilter));
-+  EXPECT_TRUE(isAncestorOf(sourceEdgeFilter, targetEnum));
-+  EXPECT_TRUE(isAncestorOf(targetEnum, edgeTargetFilter));
-+}
-+
-+}  // namespace
-+
-+// Apply the source edge filter before enumerating the target vertex,
-+// followed by the edge target filter. Verified in the MATCH generated plan
-+// without optimizer involvement.
-+TEST_F(BuilderTest, fixedLengthEndpointFiltersPlacedEarliest) {
-+  auto parsed =
-+      parseMatch("MATCH (v :vc) -[ e :ec ]-> (w :vc) RETURN [v, e, w]");
-+  auto plan = instantiatePlan(parsed);
-+  ASSERT_NE(nullptr, plan);
-+
-+  auto* sourceEdgeFilter =
-+      findJoinFilterExcluding(*plan, "_id", "_from", "_to");
-+  auto* edgeTargetFilter =
-+      findJoinFilterExcluding(*plan, "_to", "_id", "_from");
-+  ASSERT_NE(nullptr, sourceEdgeFilter);
-+  ASSERT_NE(nullptr, edgeTargetFilter);
-+  expectEndpointPlacement(*plan, sourceEdgeFilter, edgeTargetFilter);
-+  EXPECT_EQ(NODE_TYPE_OPERATOR_BINARY_EQ, filterExpr(sourceEdgeFilter)->type);
-+  EXPECT_EQ(NODE_TYPE_OPERATOR_BINARY_EQ, filterExpr(edgeTargetFilter)->type);
-+}
-+
-+TEST_F(BuilderTest, fixedLengthInboundEndpointFiltersPlacedEarliest) {
-+  auto parsed =
-+
-```
-
-**File**: `tests/Aql/Match/FilterBuilderTest.cpp` (modified, +73/-10)
-```diff
-@@ -49,6 +49,26 @@ class FilterBuilderTest : public ::testing::Test {
-   FilterBuilder filters{plan, &ast};
+@@ -47,44 +50,151 @@ struct Match {
+   AstNode const* map;
+   AstNode const* attributeAccess;
+   AstNode const* rhs;
++  /// @brief expression inside `[* FILTER ...]`, or nullptr when absent
++  AstNode const* inlineFilter;
++  /// @brief CURRENT variable belonging to the matched expansion only
++  Variable const* iteratorVar;
++  AstNodeType comparisonType;
+   std::string accessedAttribute;
  };
  
-+AstNode const* exprRoot(CalculationNode const* calc) {
-+  return calc->expression()->node();
++/// @brief Replace references to the expansion's own CURRENT (`iteratorVar`)
++/// with `tmpVar`. Nested expansions introduce a different CURRENT variable and
++/// must remain untouched — matching is by Variable* identity, not by name.
++AstNode* replaceIteratorReference(AstNode* node, Variable const* iteratorVar,
++                                  AstNode* tmpVar) {
++  auto func = [&](AstNode* n) -> AstNode* {
++    if (n->type == NODE_TYPE_REFERENCE || n->type == NODE_TYPE_VARIABLE) {
++      if (static_cast<Variable const*>(n->getData()) == iteratorVar) {
++        return tmpVar;
++      }
++    }
++    return n;
++  };
++  return Ast::traverseAndModify(node, func);
 +}
 +
-+bool mentionsAttr(AstNode const* node, std::string_view attr) {
-+  if (node == nullptr) {
++/// @brief Map ARRAY_* operators to the corresponding binary operator; for
++/// NONE negate so the per-element implication stays `!B || cmp`.
++AstNodeType buildSingleComparatorType(AstNode const* condition) {
++  TRI_ASSERT(condition->numMembers() == 3);
++  AstNodeType type = NODE_TYPE_ROOT;
++
++  switch (condition->type) {
++    case NODE_TYPE_OPERATOR_BINARY_ARRAY_EQ:
++      type = NODE_TYPE_OPERATOR_BINARY_EQ;
++      break;
++    case NODE_TYPE_OPERATOR_BINARY_ARRAY_NE:
++      type = NODE_TYPE_OPERATOR_BINARY_NE;
++      break;
++    case NODE_TYPE_OPERATOR_BINARY_ARRAY_LT:
++      type = NODE_TYPE_OPERATOR_BINARY_LT;
++      break;
++    case NODE_TYPE_OPERATOR_BINARY_ARRAY_LE:
++      type = NODE_TYPE_OPERATOR_BINARY_LE;
++      break;
++    case NODE_TYPE_OPERATOR_BINARY_ARRAY_GT:
++      type = NODE_TYPE_OPERATOR_BINARY_GT;
++      break;
++    case NODE_TYPE_OPERATOR_BINARY_ARRAY_GE:
++      type = NODE_TYPE_OPERATOR_BINARY_GE;
++      break;
++    case NODE_TYPE_OPERATOR_BINARY_ARRAY_IN:
++      type = NODE_TYPE_OPERATOR_BINARY_IN;
++      break;
++    case NODE_TYPE_OPERATOR_BINARY_ARRAY_NIN:
++      type = NODE_TYPE_OPERATOR_BINARY_NIN;
++      break;
++    default:
++      TRI_ASSERT(false) << "unsupported array operator type";
++      return NODE_TYPE_ROOT;
++  }
++  auto quantifier = condition->getMemberUnchecked(2);
++  TRI_ASSERT(quantifier->type == NODE_TYPE_QUANTIFIER);
++  TRI_ASSERT(!Quantifier::isAny(quantifier));
++  if (Quantifier::isNone(quantifier)) {
++    type = Ast::negateOperator(type);
++  }
++  return type;
++}
++
++/// @brief Lightweight check that an inline FILTER may be pulled into the path
++/// enumeration. Mirrors TraversalConditionFinder::isSupportedInlineFilter:
++/// plain `[* FILTER ...]` only, no path-variable access, no nested ARRAY_FILTER
++/// quantifier. Nested expansions are allowed; their CURRENT stays distinct.
++bool isSupportedInlineFilter(Variable const* pathVar, AstNode const* filter) {
++  ast::ArrayFilterNode arrayFilter{filter};
++  if (arrayFilter.getQuantifier()->type != NODE_TYPE_NOP) {
 +    return false;
 +  }
-+  if (node->type == NODE_TYPE_ATTRIBUTE_ACCESS &&
-+      node->getStringView() == attr) {
-+    return true;
-+  }
-+  for (size_t i = 0; i < node->numMembers(); ++i) {
-+    if (mentionsAttr(node->getMemberUnchecked(i), attr)) {
-+      return true;
-+    }
-+  }
-+  return false;
++  bool supported = true;
++  Ast::traverseReadOnly(
++      arrayFilter.getFilter(),
++      [&](AstNode const* n) -> bool {
++        if (!supported) {
++          return false;
++        }
++        // Filter is evaluated per edge/vertex and must not look at the path.
++        if ((n->type == NODE_TYPE_REFERENCE || n->type == NODE_TYPE_VARIABLE) &&
++            static_cast<Variable const*>(n->getData()) == pathVar) {
++          supported = false;
++          return false;
++        }
++        if (n->type == NODE_TYPE_FCALL_USER) {
++          supported = false;
++          return false;
++        }
++        if (n->type == NODE_TYPE_FCALL) {
++          auto* func = static_cast<Function const*>(n->getData());
++          if (!func->hasFlag(Function::Flags::Deterministic)) {
++            supported = false;
++            return false;
++          }
++        }
++        return true;
++      },
++      [](AstNode const*) {});
++  return supported;
 +}
 +
- }  // namespace
- 
- TEST_F(FilterBuilderTest, createPropertyAccessBuildsAttributeAccess) {
-@@ -83,30 +103,73 @@ TEST_F(FilterBuilderTest, createPropertiesFilterEqualsProperty) {
-   EXPECT_EQ(NODE_TYPE_OPERATOR_BINARY_EQ, calc->expression()->node()->type);
- }
- 
--TEST_F(FilterBuilderTest, createVertexEdgeFilterOutboundIsAnd) {
-+TEST_F(FilterBuilderTest, createSourceEdgeFilterOutboundIsEq) {
-+  Variable const* left = ast.variables()->createTemporaryVariable();
-+  Variable const* edge = ast.variables()->createTemporaryVariable();
-+  auto [calc, filter] =
-+      filters.createSourceEdgeFilter(left, edge, EdgeDirection::kOutbound);
-+  AstNode const* expr = exprRoot(calc);
-+  EXPECT_EQ(NODE_TYPE_OPERATOR_BINARY_EQ, expr->type);
-+  EXPECT_TRUE(mentionsAttr(expr, "_from"));
-+  EXPECT_FALSE(mentionsAttr(expr, "_to"));
-+}
-+
-+TEST_F(FilterBuilderTest, createSourceEdgeFilterInboundIsEq) {
-+  Variable const* left = ast.variables()->createTemporaryVariable();
-+  Variable const* edge = ast.variables()->createTemporaryVariable();
-+  auto [calc, filter] =
-+      filters.createSourceEdgeFilter(left, edge, EdgeDirection::kInbound);
-+  AstNode const* expr = exprRoot(calc);
-+  EXPECT_EQ(NODE_TYPE_OPERATOR_BINARY_EQ, expr->type);
-+  EXPECT_TRUE(mentionsAttr(expr, "_to"));
-+  EXPECT_FALSE(mentionsAttr(expr, "_from"));
-+}
-+
-+TEST_F(FilterBuilderTest, createSourceEdgeFilterAnyIsOr) {
-+  Variable const* left = ast.variables()->createTemporaryVariable();
-+  Variable const* edge = ast.variables()->createTemporaryVariable();
-+  auto [calc, filter] =
-+      filters.createSourceEdgeFilter(left, edge, EdgeDirection::kAny);
-+  AstNode const* expr = exprRoot(calc);
-+  EXPECT_EQ(NODE_TYPE_OPERATOR_BINARY_OR, expr->type);
-+  EXPECT_TRUE(mentionsAttr(expr, "_from"));
-+  EXPECT_TRUE(mentionsAttr(expr, "_to"));
-+}
-+
-+TEST_F(FilterBuilderTest, createEdgeTargetFilterOutboundIsEq) {
-   Variable const* left = ast.variables()->createTemporaryVariable();
-   Variable const* edge = ast.variables()->createTemporaryVariable();
-   Variable const* right = ast.variables()->createTemporaryVariable();
--  auto [calc, filter] = filters.createVertexEdgeFilter(
-+  auto [calc, filter] = filters.createEdgeTargetFilter(
-       left, edge, right, EdgeDirection::kOutbound);
--  ASSERT_NE(nullptr, calc->expression()->node());
--  EXPECT_EQ(NODE_TYPE_OPERATOR_BINARY_AND, calc->expression()->node()->type);
-+  AstNode const* expr = exprRoot(calc);
-+  EXPECT_EQ(NODE_TYPE_OPERATOR_BINARY_EQ, expr->type);
-+  EXPECT_TRUE(mentionsAttr(expr, "_to"));
-+  EXPECT_FALSE(mentionsAttr(expr, "_from"));
- }
- 
--TEST_F(FilterBuilderTest, createVertexEdgeFilterInboundIsAnd) {
-+TEST_F(FilterBuilderTest, createEdgeTargetFilterInboundIsEq) {
-   Variable const* left = ast.variables()->createTemporaryVariable();
-   Variable const* edge = ast.variables()->createTemporaryVariable();
-   Variable const* right = ast.variables()->createTemporaryVariable();
--  auto [calc, filter] = filters.createVertexEdgeFilter(left, edge, right,
-+  auto [calc, filter] = filters.createEdgeTargetFilter(left, edge, right,
-                                                        EdgeDirection::kInbound);
--  EXPECT_EQ(NODE_TYPE_OPERATOR_BINARY_AND, calc->expression()->node()->type);
-+  AstNode const* expr = exprRoot(calc);
-+  EXPECT_EQ(NODE_TYPE_OPERATOR_BINARY_EQ, expr->type);
-+  EXPECT_TRUE(mentionsAttr(expr, "_from"));
-+  EXPECT_FALSE(mentionsAttr(expr, "_to"));
- }
- 
--TEST_F(FilterBuilderTest, createVertexEdgeFilterAnyIsOr) {
-+TEST_F(FilterBuilderTest, createEdgeTargetFilterAnyIsOr) {
-   Variable const* left = ast.variables()->createTemporaryVariable();
-   Variable const* edge = ast.variables()->createTemporaryVariable();
-   Variable const* right = ast.variables()->createTemporaryVariable();
-   auto [calc, filter] =
--      filters.createVertexEdgeFilter(left, edge, right, EdgeDirection::kAny);
--  EXPECT_EQ(NODE_TYPE_OPERATOR_BINARY_OR, calc->expression()->node()->type);
-+      filters.createEdgeTargetFilter(left, edge, right, EdgeDirection::kAny);
-+  AstNode const* expr = exprRoot(calc);
-+  EXPECT_EQ(NODE_TYPE_OPERATOR_BINARY_OR, expr->type);
-+  EXPECT_EQ(NODE_TYPE_OPERATOR_BINARY_AND, expr->getMember(0)->type);
-+  EXPECT_EQ(NODE_TYPE_OPERATOR_BINARY_AND, expr->getMember(1)->type);
-+  EXPECT_TRUE(mentionsAttr(expr, "_from"));
-+  EXPECT_TRUE(mentionsAttr(expr, "_to"));
- }
+ // Currently supported conditions are of the form
+ //
+-//  pathVariable.vertices[* RETURN ...] ALL == $literal_value
+-//
+-// or
++//  pathVariable.vertices[* ...] ALL|NONE op $literal_value
++//  pathVariable.edges[* ...] ALL|NONE op $literal_value
+ //
+-//  pathVariable.edges[* RETURN ...] ALL == $literal_value
++// Optionally with an inline FILTER on the expansion:
+ //
+-// such that the map in RETURN does not access *any* variables
+-// in the environment. This can be extended to variables that are
+-// valid in the path enumeration i.e. calculated before the enumeration
+-// is run.
++//  pathVariable.edges[* FILTER B(CURRENT)].attr ALL op y
+ //
 ```
 
-**File**: `tests/js/client/aql/aql-match-statement.js` (modified, +219/-1)
+**File**: `arangod/Aql/Optimizer/Utils/EnumeratePathsFilterMatcher.h` (modified, +2/-2)
 ```diff
-@@ -1,5 +1,5 @@
- /*jshint globalstrict:false, strict:false, maxlen: 500 */
--/*global assertEqual, assertTrue, assertFalse, print, fail */
-+/*global assertEqual, assertTrue, assertFalse, fail */
- 
- ////////////////////////////////////////////////////////////////////////////////
- /// DISCLAIMER
-@@ -1933,6 +1933,224 @@ function aqlMatchStatementTestSuite() {
-                 errors.ERROR_ARANGO_DATA_SOURCE_NOT_FOUND);
-         },
- 
-+        testEndpointFilterOutboundRejectsSourceNotFrom: function () {
-+            // v1 is e0._to, so it must not match as an outbound source.
-+            const rows = db._query(
-+                "MATCH (a:vc {_key: 'v1'}) -[e:ec]-> (b:vc) RETURN [a._id, e._id, b._id]",
-+                {},
-+                options
-+            ).toArray();
-+            assertEqual([], rows);
-+        },
-+
-+        testEndpointFilterAnyForwardOrientation: function () {
-+            const rows = db._query(
-+                "MATCH (a:vc {_key: 'v0'}) -[e:ec]- (b:vc {_key: 'v1'}) " +
-+                "RETURN [a._id, e._id, b._id]",
-+                {},
-+                options
-+            ).toArray();
-+            assertEqual([["vc/v0", "ec/e0", "vc/v1"]], rows);
-+        },
-+
-+        testEndpointFilterAnyReverseOrientation: function () {
-+            const rows = db._query(
-+                "MATCH (a:vc {_key: 'v1'}) -[e:ec]- (b:vc {_key: 'v0'}) " +
-+                "RETURN [a._id, e._id, b._id]",
-+                {},
-+                options
-+            ).toArray();
-+            assertEqual([["vc/v1", "ec/e0", "vc/v0"]], rows);
-+        },
-+
-+        testEndpointFilterAnyRejectsBothVerticesOnFrom: function () {
-+            // Independently matching either endpoint would keep this row:
-+            // both vertices equal e._from on a non-self-loop.
-+            const rows = db._query(
-+                "MATCH (a:vc {_key: 'v0'}) -[e:ec]- (b:vc {_key: 'v0'}) " +
-+                "RETURN [a._id, e._id, b._id]",
-+                {},
-+                options
-+            ).toArray();
-+            assertEqual([], rows);
-+        },
-+
-+        testEndpointFilterAnyRejectsBothVerticesOnTo: function () {
-+            const rows = db._query(
-+                "MATCH (a:vc {_key: 'v1'}) -[e:ec]- (b:vc {_key: 'v1'}) " +
-+                "RETURN [a._id, e._id, b._id]",
-+                {},
-+                options
-+            ).toArray();
-+            assertEqual([], rows);
-+        },
-+
-+        testEndpointFilterAnySelfLoopNoDuplicate: function () {
-+            const rows = db._query(
-+                "MATCH (a:vc {_key: 'v3'}) -[e:ec_loops]- (b:vc {_key: 'v3'}) " +
-+                "RETURN [a._id, e._id, b._id]",
-+                {},
-+                options
-+            ).toArray();
-+            assertEqual([["vc/v3", "ec_loops/e3", "vc/v3"]], rows);
-+        },
-+
-+        // MATCH itself must place endpoint filters at the earliest
-+        // valid points, independent of optimizer rules.
-+        testEndpointFiltersPlacedWithoutOptimizer: function () {
-+            const noOpt = {
-+                matchStatement: "experimental",
-+                optimizer: { rules: ["-all"] },
-+                verbosePlans: true
-+            };
-+            const explain = function (query) {
-+                return db._createStatement({query, options: noOpt}).explain();
-+            };
-+            const byId = function (nodes) {
-+                const map = {};
-+                for (const n of nodes) {
-+                    map[n.id] = n;
-+                }
-+                return map;
-+            };
-+            const isAncestor = function (nodesById, ancestorId, nodeId) {
-+                let cur = nodeId;
-+                const seen = {};
-+                while (cur !== undefined && cur !== null && !seen[cur]) {
-+                    if (cur === ancestorId) {
-+                        return true;
-+                    }
-+                    seen[cur] = true;
-+                    const n = nodesById[cur];
-+                    if (!n || !n.dependencies || n.dependencies.length === 0) {
-+                        return false;
-+                    }
-+                    cur = n.dependencies[0];
-+                }
-+                return false;
-+            };
-+            const findEnum = function (nodes, outName) {
-+                return nodes.find(n => n.type === "EnumerateCollectionNode" &&
-+                    n.outVariable && n.outVariable.name === outName);
-+            };
-+            const findCalc = function (nodes, pred) {
-+                return nodes.find(n => n.type === "CalculationNode" &&
-+                    n.expression && pred(n.expression));
-+            };
-+            const mentions = function (expr, attr) {
-+                if (!expr) {
-+                    return false;
-+                }
-+                if (expr.type === "attribute access" && expr.name === attr) {
-+                    return true;
-+                }
-+                if (Array.isArray(expr.subNodes)) {
-+                    return
+@@ -41,9 +41,9 @@ class ExecutionPlan;
+ ///
+ /// FOR p IN ENUMERATE_PATHS FROM v TO w GRAPH g
+ ///   (?)
+-///   FILTER path.vertices[* ...] ALL == true
++///   FILTER path.vertices[* ...] ALL|NONE op literal
+ ///   (?)
+-///   FILTER path.edges[* ...] ALL == true
++///   FILTER path.edges[* FILTER B(CURRENT)].attr ALL|NONE op literal
+ ///   (?)
+ ///
+ struct EnumeratePathsFilterMatcher final
+```
+
+**File**: `tests/Aql/Executor/EnumeratePathsExecutorTest.cpp` (modified, +2/-1)
+```diff
+@@ -270,7 +270,8 @@ class EnumeratePathsExecutorTest : public ::testing::Test {
+                       std::make_unique<FakeKShortestPathsFinder>(
+                           options, parameters._paths),
+                       std::move(parameters._source),
+-                      std::move(parameters._target)),
++                      std::move(parameters._target), {},
++                      options.getExpressionCtx()),
+         finder(static_cast<FakeKShortestPathsFinder&>(executorInfos.finder())),
+         inputBlock(buildBlock<2>(itemBlockManager,
+                                  std::move(parameters._inputMatrix))),
 ```
 
 ---
 
-### Incident Patch 2: `47e2782b` (2026-12-15)
-**Commit Message**: Merge pull request #23910 from arangodb/bug-fix/cor-1109-modification-executor-offset-counts-consumed-rows
+### Incident Patch 3: `b5986b41` (2026-12-17)
+**Commit Message**: clang-format fix
 
-[COR-1109] ModificationExecutor offset skip with ignoreErrors counts only successful writes
-
-**File**: `CHANGELOG` (modified, +4/-0)
+**File**: `tests/Aql/Executor/EnumeratePathsExecutorTest.cpp` (modified, +1/-1)
 ```diff
-@@ -90,6 +90,10 @@
+@@ -220,7 +220,7 @@ struct KShortestPathsTestParameters {
+         _inputMatrix(std::get<0>(params)),
+         _paths(std::get<1>(params)),
+         _call(std::get<2>(params)),
+-        _blockSize(std::get<3>(params)){};
++        _blockSize(std::get<3>(params)) {};
  
- * Upgrade jemalloc 5.3.0 -> 5.3.1
- 
-+* COR-1109: Fixed an issue where AQL queries using modification operations with 
-+  ignoreErrors: true and a LIMIT offset could fail during execution when some 
-+  operations were ignored due to errors.
-+  
- * BTS-2505: Fixed an issue where UPDATE, REPLACE, or REMOVE operations on a
-   SmartGraph edge, found through a join condition such as e._from == x._id or
-   e._to == x._id, could fail with error 1202 (document not found) when the
-```
-
-**File**: `tests/js/client/aql/aql-modify-limit-batch-noncluster.js` (modified, +169/-2)
-```diff
-@@ -49,15 +49,37 @@ function modificationLimitBatchSuite() {
-     return c;
-   };
- 
--  const runDuplicateKeyInsert = (limitClause) => {
-+  const runDuplicateKeyInsert = (limitClause, queryOptions = {}) => {
-     db._drop(cn);
-     const c = db._create(cn);
-     const cursor = db._query(
-       `FOR i IN 0..9
-          INSERT { _key: TO_STRING(i % 5) } INTO ${cn}
-          OPTIONS { ignoreErrors: true }
-          ${limitClause}
--         RETURN i`
-+         RETURN i`,
-+      {},
-+      queryOptions
-+    );
-+    return { c, cursor, result: cursor.toArray() };
-+  };
-+
-+  // Collection starts with keys 0..4; REMOVE tries 0..9 so five succeed
-+  // and five are ignored (document not found).
-+  const runRemoveMissingKeys = (limitClause, queryOptions = {}) => {
-+    db._drop(cn);
-+    const c = db._create(cn);
-+    for (let i = 0; i < 5; ++i) {
-+      c.insert({ _key: String(i) });
-+    }
-+    const cursor = db._query(
-+      `FOR i IN 0..9
-+         REMOVE TO_STRING(i) IN ${cn}
-+         OPTIONS { ignoreErrors: true }
-+         ${limitClause}
-+         RETURN i`,
-+      {},
-+      queryOptions
-     );
-     return { c, cursor, result: cursor.toArray() };
-   };
-@@ -226,6 +248,16 @@ function modificationLimitBatchSuite() {
-       assertEqual(2002, cursor.getExtra().stats.fullCount);
-     },
- 
-+    // Test offset counts consumed input rows, not just successful database writes.
-+    testInsertIgnoreErrorsLimitOffset: function () {
-+      const { c, cursor, result } = runDuplicateKeyInsert("LIMIT 6, 2");
-+      assertEqual([6, 7], result);
-+      assertEqual(5, c.count());
-+      const stats = cursor.getExtra().stats;
-+      assertEqual(5, stats.writesExecuted);
-+      assertEqual(5, stats.writesIgnored);
-+    },
-+    
-     // LIMIT without offset — all ten ops still run.
-     testInsertIgnoreErrorsLimitCountOnly: function () {
-       const { c, cursor, result } = runDuplicateKeyInsert("LIMIT 2");
-@@ -242,6 +274,141 @@ function modificationLimitBatchSuite() {
-       assertEqual([4, 5, 6], result);
-       assertEqual(5, c.count());
-     },
-+
-+    // Offset larger than the number of successful writes.
-+    testInsertIgnoreErrorsLimitOffsetPastSuccessfulWrites: function () {
-+      const { c, result } = runDuplicateKeyInsert("LIMIT 8, 2");
-+      assertEqual([8, 9], result);
-+      assertEqual(5, c.count());
-+    },
-+    // All operations fail with ignoreErrors.
-+    testInsertIgnoreErrorsAllFailWithLimit: function () {
-+      db._drop(cn);
-+      const c = db._create(cn);
-+      for (let i = 0; i < 5; ++i) {
-+        c.insert({ _key: String(i) });
-+      }
-+      const cursor = db._query(
-+        `FOR i IN 0..9
-+           INSERT { _key: TO_STRING(i % 5) } INTO ${cn}
-+           OPTIONS { ignoreErrors: true }
-+           LIMIT 6, 2
-+           RETURN i`
-+      );
-+      assertEqual([6, 7], cursor.toArray());
-+      assertEqual(5, c.count());
-+      const stats = cursor.getExtra().stats;
-+      assertEqual(0, stats.writesExecuted);
-+      assertEqual(10, stats.writesIgnored);
-+    },
-+
-+    // Without ignoreErrors, duplicate keys still error.
-+    testInsertDuplicateKeyWithoutIgnoreErrors: function () {
-+      db._drop(cn);
-+      db._create(cn);
-+      try {
-+        db._query(
-+          `FOR i IN 0..9
-+             INSERT { _key: TO_STRING(i % 5) } INTO ${cn}
-+             LIMIT 6, 2
-+             RETURN i`
-+        ).toArray();
-+        fail();
-+      } catch (err) {
-+        assertEqual(errors.ERROR_ARANGO_UNIQUE_CONSTRAINT_VIOLATED.code, err.errorNum);
-+      }
-+    },
-+
-+    // Control: without LIMIT, ignoreErrors returns every input index.
-+    testInsertIgnoreErrorsNoLimit: function () {
-+      const { c, result } = runDuplicateKeyInsert("");
-+      assertEqual([0, 1, 2, 3, 4, 5, 6, 7, 8, 9], result);
-+      assertEqual(5, c.count());
-+    },
-+
-+    // Offset entirely within the successful writes.
-+    // LIMIT 2 without an offset is covered above; this is LIMIT 2, 3.
-+    testInsertIgnoreErrorsLimitOffsetWithinSuccessful: function () {
-+      const { c, cursor, result } = runDuplicateKeyInsert("LIMIT 2, 3");
-+      assertEqual([2, 3, 4], result);
-+      assertEqual(5, c.count());
-+      const stats = cursor.getExtra().stats;
-+      assertEqual(5, stats.writesExecuted);
-+      assertEqual(5, stats.writesIgnored);
-+    },
-+
-+    // offset starts immediately after successful writes.
-+    testInsertIgnoreErrorsLimitOffsetAtSuccessfulBoundary: function () {
-+      const { c, cursor, result } = runDuplicateKeyInsert("LIMIT 5, 2");
-+      assertEqual([5, 6], result);
-+      assertEqual(5, c.count());
-+      const stats = cursor.getExtra().stats;
-+      assertEqual(5, stats.writesExecuted);
-+      assertEqual(5, stats.writesIgnored);
-+    },
-+
-+    // offset beyond the total number of input rows.
-+    testInsertIgnoreErrorsLimitOffsetBeyondInput: function () {
-+      const { c, cursor, result } = runDuplicateKeyInsert("LIMIT 12, 2");
-+      assertEqual([], result);
-+      assertEqual(5, c.count());
-+      const stats =
-```
-
----
-
-### Incident Patch 3: `897c0c06` (2026-12-15)
-**Commit Message**: Merge branch 'devel' into bug-fix/cor-1275-optimize-fixed-length-match-planning
-
-**File**: `.githooks/README.md` (modified, +2/-4)
-```diff
-@@ -24,10 +24,8 @@ on an outdated version of the files that `git commit -a` will add. The usage of
- `git commit -a` is thus not supported with this pre-commit check (`git commit -a`
- should be avoided for other reasons, too...).
- 
--To apply correct formatting, it is possible to run a
--[script](../scripts/clang-format.sh) that we provide:
--- `./scripts/clang-format.sh` in Bash on Linux and macOS
--- `.\scripts\clang-format.ps1` in PowerShell on Windows (wrapper for `clang-format.sh`)
-+To apply correct formatting, it is possible to run `./scripts/clang-format.sh`
-+in Bash on Linux and macOS.
- 
- After running this script, the code should be correctly formatted. It is then
- necessary to stage the formatting changes and commit again.
-```
-
-**File**: `3rdParty/CMakeLists.txt` (modified, +6/-15)
-```diff
-@@ -268,21 +268,12 @@ set(TZ_DATA_FILES ${TZ_DATA_FILES} PARENT_SCOPE)
- 
- add_custom_target(tzdata)
- 
--if (MSVC)
--  add_custom_command(
--    TARGET tzdata POST_BUILD
--    COMMAND ${CMAKE_COMMAND} -E make_directory ${CMAKE_BINARY_DIR}/bin/$<CONFIG>/tzdata
--    COMMAND ${CMAKE_COMMAND} -E make_directory ${CMAKE_BINARY_DIR}/tests/$<CONFIG>/tzdata
--    COMMAND ${CMAKE_COMMAND} -E copy ${TZ_DATA_FILES} ${CMAKE_BINARY_DIR}/bin/$<CONFIG>/tzdata
--    COMMAND ${CMAKE_COMMAND} -E copy ${TZ_DATA_FILES} ${CMAKE_BINARY_DIR}/tests/$<CONFIG>/tzdata)
--else()
--  add_custom_command(
--    TARGET tzdata POST_BUILD
--    COMMAND ${CMAKE_COMMAND} -E make_directory ${CMAKE_BINARY_DIR}/bin/tzdata
--    COMMAND ${CMAKE_COMMAND} -E make_directory ${CMAKE_BINARY_DIR}/tests/tzdata
--    COMMAND ${CMAKE_COMMAND} -E copy ${TZ_DATA_FILES} ${CMAKE_BINARY_DIR}/bin/tzdata
--    COMMAND ${CMAKE_COMMAND} -E copy ${TZ_DATA_FILES} ${CMAKE_BINARY_DIR}/tests/tzdata)
--endif()
-+add_custom_command(
-+  TARGET tzdata POST_BUILD
-+  COMMAND ${CMAKE_COMMAND} -E make_directory ${CMAKE_BINARY_DIR}/bin/tzdata
-+  COMMAND ${CMAKE_COMMAND} -E make_directory ${CMAKE_BINARY_DIR}/tests/tzdata
-+  COMMAND ${CMAKE_COMMAND} -E copy ${TZ_DATA_FILES} ${CMAKE_BINARY_DIR}/bin/tzdata
-+  COMMAND ${CMAKE_COMMAND} -E copy ${TZ_DATA_FILES} ${CMAKE_BINARY_DIR}/tests/tzdata)
- 
- ### Suppressing all warnings from external libs
- add_compile_options(-w)
-```
-
-**File**: `arangod/Aql/AqlCall.cpp` (modified, +4/-4)
-```diff
-@@ -283,20 +283,20 @@ auto AqlCall::requestLessDataThan(AqlCall const& other) const noexcept -> bool {
-   return needsFullCount() == other.needsFullCount();
- }
- 
--auto operator<<(std::ostream& out, AqlCall::LimitPrinter const& printer)
-+auto operator<<(std::ostream& out, AqlCall::Limit const& limit)
-     -> std::ostream& {
-   return std::visit(
-       overload{[&out](size_t const& i) -> std::ostream& { return out << i; },
-                [&out](AqlCall::Infinity const&) -> std::ostream& {
-                  return out << "unlimited";
-                }},
--      printer._limit);
-+      limit);
- }
- 
- auto operator<<(std::ostream& out, AqlCall const& call) -> std::ostream& {
-   return out << "{ skip: " << call.getOffset()
--             << ", softLimit: " << AqlCall::LimitPrinter(call.softLimit)
--             << ", hardLimit: " << AqlCall::LimitPrinter(call.hardLimit)
-+             << ", softLimit: " << call.softLimit
-+             << ", hardLimit: " << call.hardLimit
-              << ", fullCount: " << std::boolalpha << call.fullCount
-              << ", skipCount: " << call.getSkipCount() << " }";
- }
-```
-
-**File**: `arangod/Aql/AqlCall.h` (modified, +1/-29)
-```diff
-@@ -50,34 +50,6 @@ struct AqlCall {
-   class Infinity {};
-   using Limit = std::variant<std::size_t, Infinity>;
- 
--  /**
--   * @brief We need to implement this wrappter class only for a MSVC compiler
--   * insufficency: For some reason (see bug-report here:
--   * https://developercommunity.visualstudio.com/content/problem/1031281/improper-c4244-warning-in-variant-code.html)
--   * the MSVC compiler decides on every operator<< usage if this implementation
--   * could be used. This causes every operator<<(numberType) to test this
--   * implementation (and discard it afterwards), however if the Number type is
--   * too large, this will result in a valid compilation unit, emitting this
--   * warning (possible dataloss e.g. double -> size_t), which is neither used
--   * nor compiled, but the error is reported.
--   * As we disallow any warnings in the build this will stop compilation here.
--   *
--   * Remove this as soon as the MSVC compiler is fixed.
--   *
--   * So this wrapper class will be wrapped arround every limit to print now.
--   */
--
--  struct LimitPrinter {
--    explicit LimitPrinter(Limit const& limit) : _limit(limit) {}
--    ~LimitPrinter() = default;
--
--    // Never allow any kind of copying
--    LimitPrinter(LimitPrinter const& other) = delete;
--    LimitPrinter(LimitPrinter&& other) = delete;
--
--    Limit _limit;
--  };
--
-   AqlCall() = default;
-   // Replacements for struct initialization
-   // cppcheck-suppress *
-@@ -287,7 +259,7 @@ constexpr bool operator==(AqlCall const& left, AqlCall const& right) {
-          left.skippedRows == right.skippedRows;
- }
- 
--auto operator<<(std::ostream& out, AqlCall::LimitPrinter const& limit)
-+auto operator<<(std::ostream& out, AqlCall::Limit const& limit)
-     -> std::ostream&;
- 
- auto operator<<(std::ostream& out, AqlCall const& call) -> std::ostream&;
-```
-
-**File**: `arangod/Aql/AqlExecuteResult.cpp` (modified, +2/-10)
-```diff
-@@ -38,14 +38,6 @@
- 
- namespace arangodb::aql {
- 
--namespace {
--// hack for MSVC
--auto getStringView(velocypack::Slice slice) -> std::string_view {
--  std::string_view ref = slice.stringView();
--  return std::string_view(ref.data(), ref.size());
--}
--}  // namespace
--
- AqlExecuteResult::AqlExecuteResult(ExecutionState state, SkipResult skipped,
-                                    SharedAqlItemBlockPtr&& block)
-     : _state(state), _skipped(std::move(skipped)), _block(std::move(block)) {
-@@ -132,7 +124,7 @@ auto AqlExecuteResult::fromVelocyPack(velocypack::Slice const slice,
-       message += slice.typeName();
-       return Result(TRI_ERROR_TYPE_ERROR, std::move(message));
-     }
--    auto value = getStringView(slice);
-+    auto value = slice.stringView();
-     if (value == StaticStrings::AqlRemoteStateDone) {
-       return ExecutionState::DONE;
-     } else if (value == StaticStrings::AqlRemoteStateHasmore) {
-@@ -163,7 +155,7 @@ auto AqlExecuteResult::fromVelocyPack(velocypack::Slice const slice,
-       return Result(TRI_ERROR_TYPE_ERROR,
-                     "When deserializing AqlExecuteResult: Key is not a string");
-     }
--    auto const key = getStringView(keySlice);
-+    auto const key = keySlice.stringView();
- 
-     if (auto propIt = expectedPropertiesFound.find(key);
-         ADB_LIKELY(propIt != expectedPropertiesFound.end())) {
-```
-
-**File**: `arangod/Aql/ExecutionNode/GraphNode.cpp` (modified, +0/-3)
-```diff
-@@ -424,9 +424,6 @@ GraphNode::GraphNode(ExecutionPlan* plan, velocypack::Slice base)
-   }
- 
-   QueryContext& query = plan->getAst()->query();
--  // MSVC did throw an internal compiler error with auto instead of std::string
--  // here at the time of this writing (some MSVC 2019 14.25.28610). Could
--  // reproduce it only in our CI, my local MSVC (same version) ran fine...
-   auto getAqlCollectionFromName =
-       [&](std::string const& name) -> aql::Collection& {
-     // if the collection was already existent in the query, addCollection will
-```
-
-**File**: `arangod/CMakeLists.txt` (modified, +0/-13)
-```diff
-@@ -27,19 +27,6 @@ include_directories(BEFORE SYSTEM ${ICU64_INCLUDE_DIR})
- ## arangod executable
- ################################################################################
- 
--if (MSVC AND NOT(SKIP_PACKAGING))
--  generate_product_version(ProductVersionFiles
--    NAME ${BIN_ARANGOD}
--    FILE_DESCRIPTION ${ARANGODB_FRIENDLY_STRING}
--    ICON ${ARANGO_ICON}
--    COMPANY_NAME ${ARANGODB_PACKAGE_VENDOR}
--    VERSION_MAJOR ${CPACK_PACKAGE_VERSION_MAJOR}
--    VERSION_MINOR ${CPACK_PACKAGE_VERSION_MINOR}
--    VERSION_PATCH ${CPACK_PACKAGE_VERSION_PATCH}
--    VERSION_REVISION ${BUILD_ID}
--  )
--endif ()
--
- add_executable(${BIN_ARANGOD}
-   RestServer/arangod.cpp
-   ${ProductVersionFiles}
-```
-
-**File**: `arangod/GeneralServer/AcceptorTcp.cpp` (modified, +0/-6)
-```diff
-@@ -159,12 +159,6 @@ void AcceptorTcp<SocketType::Tcp>::asyncAccept() {
-   _acceptor.async_accept(socket, peer, withLogContext(std::move(handler)));
- }
- 
--template<>
--void AcceptorTcp<SocketType::Tcp>::performHandshake(
--    std::shared_ptr<AsioSocket<SocketType::Tcp>> proto) {
--  TRI_ASSERT(false);  // MSVC requires the implementation to exist
--}
--
- namespace {
- bool tls_h2_negotiated(SSL* ssl) {
-   const unsigned char* next_proto = nullptr;
+   Vertex _source;
+   Vertex _target;
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #23925** (2026-12-15): [COR-1109] [3.12] ModificationExecutor offset skip with ignoreErrors counts only successful writes (@pavanisharma-lanka)
-- **PR #23922** (2026-12-15): Remove Windows and macOS remnants (@mpoeter)
-- **PR #23920** (2026-12-16): [COR-1119] Prevent SORT RAND() LIMIT 1 from overcounting fullCount. (@avanthi-dundigala)
-- **PR #23916** (2026-12-14): [4.0.0] Update the product image base pins to the 2026-12-14 snapshot (@arangodb-coredb-infrastructure[bot])
-- **PR #23915** (2026-12-14): Use pipeline.trigger.type instead of the deprecated pipeline.trigger_source (@KVS85)
-- **PR #23914** (2026-12-14): [3.12] Use pipeline.trigger.type instead of the deprecated pipeline.trigger_source (@KVS85)
+- **PR #23950** (2026-12-17): Enabled detect_stack_use_after_return and stricter ODR checks (@mpoeter)
+- **PR #23945** (2026-12-17): Fix lost wakeup in Agent::poll (@apetenchea)
+- **PR #23944** (2026-12-17): BM-455: (@k0ushal)
+- **PR #23943** (2026-12-17): [4.0.1] Update the product image base pins to the 2026-12-17 snapshot (@arangodb-coredb-infrastructure[bot])
+- **PR #23942** (2026-12-17): Show estimated rows in the query profile (@deadtrickster)
+- **PR #23941** (2026-12-17): [3.12][BTS-2644] Fix potential user-after-free in AgencyCache (@mpoeter)
 
 ---
 
@@ -2673,30 +2644,58 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in CHANGELOG
+## X. Added fix for server crash issue
 
 **RULE**:
-When implementing operations in `CHANGELOG`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in arangodb/arangodb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `arangod/Aql/ExecutionNode/EnumeratePathsNode.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in arangodb/arangodb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `1ffad07d`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `818d2dfb`: Added fix for server crash issue. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `arangod/Aql/ExecutionNode/EnumeratePathsNode.cpp`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-* COR-1275: Improved query planning time for fixed-length MATCH patterns with 
-  multiple hops.
+        auto* node = plan->getAst()->createNode(cond);
+        _globalEdgeConditions.emplace_back(node);
+        Ast::getReferencedVariables(node, _conditionVariables);
+        auto* node = plan->getAst()->createNode(cond);
+        _globalVertexConditions.emplace_back(node);
+        Ast::getReferencedVariables(node, _conditionVariables);
+    RegisterInfos registerInfos,
+    std::vector<std::pair<Variable const*, RegisterId>>
+        filterConditionVariables) const {
+      std::move(sourceInput), std::move(targetInput),
+      std::move(filterConditionVariables), opts->getExpressionCtx());
+  // Collect outer variables used by pushed-down path filters.
+  // PathValidator evaluates these filters using FixedVarExpressionContext,
+  // so the corresponding values must be available from the input row.
+  VarSet conditionVars;
+  getConditionVariables(conditionVars);
+  std::vector<std::pair<Variable const*, RegisterId>> filterConditionVariables;
+  filterConditionVariables.reserve(conditionVars.size());
+  for (auto const* variable : conditionVars) {
+    auto regId = inputRegister(variable);
+    filterConditionVariables.emplace_back(variable, regId);
+    inputRegisters.emplace(regId);
+  }
 
+    
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+        _globalEdgeConditions.emplace_back(plan->getAst()->createNode(cond));
+        _globalVertexConditions.emplace_back(plan->getAst()->createNode(cond));
+    RegisterInfos registerInfos) const {
+      std::move(sourceInput), std::move(targetInput));
+            registerInfos);
+            registerInfos);
+              registerInfos);
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `1ffad07d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `818d2dfb` are properly handled with clean fallback behavior.

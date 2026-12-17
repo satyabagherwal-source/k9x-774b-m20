@@ -19824,3 +19824,8 @@ Every entry in this ledger must capture:
 | `learn-github-crosspaste-crosspaste-desktop` | `https://github.com/CrossPaste/crosspaste-desktop` | `8ce08a76` | Multi-dimensional audit evidence | 2026-12-17T17:54:41.688Z |
 | `learn-github-apple-foundationdb` | `https://github.com/apple/foundationdb` | `196a943a` | Multi-dimensional audit evidence | 2026-12-17T17:54:47.751Z |
 | `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `e828b0ac` | Multi-dimensional audit evidence | 2026-12-17T17:54:50.274Z |
+| `learn-huggingface-mistralai-nemochonk-nano-95b-a7b-preview` | `https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview` | `hf-mistral` | Multi-dimensional audit evidence | 2026-12-17T18:14:02.834Z |
+| `learn-huggingface-ovhaillm-olala-v1-0-mini-7a1b` | `https://huggingface.co/OVHaiLLM/Olala-v1.0-mini-7A1B` | `hf-ovhaill` | Multi-dimensional audit evidence | 2026-12-17T18:14:05.332Z |
+| `learn-github-projectcontour-contour` | `https://github.com/projectcontour/contour` | `81d8b19d` | Multi-dimensional audit evidence | 2026-12-17T18:14:17.075Z |
+| `learn-github-arangodb-arangodb` | `https://github.com/arangodb/arangodb` | `bdda1228` | Multi-dimensional audit evidence | 2026-12-17T18:14:22.688Z |
+| `learn-dom-d-ac8b8d93` | `project://hf-mistralai-nemochonk-nano-95b-a7b-preview` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-mistralai-nemochonk-nano-95b-a7b-preview-learnings.md` | 2026-12-17T18:14:57.558Z |

@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-17T17:54:55.459Z",
+  "updated_at": "2026-12-17T18:14:57.660Z",
   "stats": {
-    "total_discovered": 19770,
-    "approved_pending_harvest": 18809,
+    "total_discovered": 19771,
+    "approved_pending_harvest": 18810,
     "harvested_count": 0,
     "rejected_count": 961,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 18765,
+      "COMMUNITY_AND_EXPERT": 18766,
       "OFFICIAL_DOCUMENTATION": 581,
       "STANDARDS_AND_SPECIFICATIONS": 239,
       "ENGINEERING_BLOGS": 11,
@@ -428243,6 +428243,28 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tw93-pake-learnings.md",
         "fileName": "tw93-pake-learnings.md"
+      }
+    },
+    "SRC-ECFE77BC5040": {
+      "id": "SRC-ECFE77BC5040",
+      "url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview",
+      "title": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-17T18:14:57.660Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-mistralai-nemochonk-nano-95b-a7b-preview-learnings.md",
+        "fileName": "hf-mistralai-nemochonk-nano-95b-a7b-preview-learnings.md"
       }
     }
   }

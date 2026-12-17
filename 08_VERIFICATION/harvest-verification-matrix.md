@@ -19791,3 +19791,8 @@
 | `CYCLE-20261217-ZZPU` | `2026-12-17T17:54:41.682Z` | `CrossPaste/crosspaste-desktop` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14636` | Yes (`4fea7392...`) |
 | `CYCLE-20261217-04E9` | `2026-12-17T17:54:47.745Z` | `apple/foundationdb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14637` | Yes (`6bc14170...`) |
 | `CYCLE-20261217-06CC` | `2026-12-17T17:54:50.268Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14638` | Yes (`843284eb...`) |
+| `CYCLE-20261217-OVNV` | `2026-12-17T18:14:02.827Z` | `mistralai/NemoChonk-Nano-95B-A7B-Preview` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-mistralai-nemochonk-nano-95b-a7b-preview-learnings.md` | Yes (`cddfed27...`) |
+| `CYCLE-20261217-OXLB` | `2026-12-17T18:14:05.327Z` | `OVHaiLLM/Olala-v1.0-mini-7A1B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-ovhaillm-olala-v1.0-mini-7a1b-learnings.md` | Yes (`7ddcf426...`) |
+| `CYCLE-20261217-P6NH` | `2026-12-17T18:14:17.069Z` | `projectcontour/contour` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14639` | Yes (`08940f03...`) |
+| `CYCLE-20261217-PAZE` | `2026-12-17T18:14:22.682Z` | `arangodb/arangodb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14640` | Yes (`c7017fb9...`) |
+| `CYCLE-2026-12-17-PROJ-EVOLVE` | `2026-12-17T18:14:57.558Z` | `hf-mistralai-nemochonk-nano-95b-a7b-preview` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-AC8B8D93` [Domain D] | Yes (`b8dad50a...`) |

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-17T17:54:59.995Z",
+  "last_updated": "2026-12-17T18:15:03.467Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-17T09:43:52.722Z",
@@ -333,7 +333,7 @@
       "staged_for_review": 1
     },
     "projectcontour-contour-learnings.md": {
-      "processed_at": "2026-12-16T15:13:22.723Z",
+      "processed_at": "2026-12-17T18:15:00.607Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -3603,7 +3603,7 @@
       "staged_for_review": 0
     },
     "hf-ovhaillm-olala-v1.0-mini-7a1b-learnings.md": {
-      "processed_at": "2026-12-09T12:27:12.286Z",
+      "processed_at": "2026-12-17T18:14:59.677Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -4996,9 +4996,14 @@
       "processed_at": "2026-12-17T17:24:45.552Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
+    },
+    "hf-mistralai-nemochonk-nano-95b-a7b-preview-learnings.md": {
+      "processed_at": "2026-12-17T18:14:57.558Z",
+      "promoted_canonical": 1,
+      "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 11637,
-  "total_canonical_promoted": 1044,
-  "total_staged_for_review": 8640
+  "total_dossiers_evaluated": 11640,
+  "total_canonical_promoted": 1045,
+  "total_staged_for_review": 8641
 }
