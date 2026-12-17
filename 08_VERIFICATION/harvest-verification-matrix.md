@@ -19848,3 +19848,8 @@
 | `CYCLE-20261217-BGSY` | `2026-12-17T21:19:34.354Z` | `loft-sh/vcluster` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14670` | Yes (`4f59a9cb...`) |
 | `CYCLE-20261217-BJH6` | `2026-12-17T21:19:37.818Z` | `projectdiscovery/nuclei` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14671` | Yes (`42019a28...`) |
 | `CYCLE-20261217-BL95` | `2026-12-17T21:19:40.121Z` | `StarTrail-org/LEANN` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14672` | Yes (`66acf910...`) |
+| `CYCLE-20261217-VVFP` | `2026-12-17T21:35:26.437Z` | `Aleph-Alpha/Bienenelfe-1.1` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-aleph-alpha-kolibri-1.1-learnings.md` | Yes (`c49ec5af...`) |
+| `CYCLE-20261217-VWRI` | `2026-12-17T21:35:28.158Z` | `NeuralNomadsAI/CodeNomad` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14673` | Yes (`03e1f673...`) |
+| `CYCLE-20261217-W1JK` | `2026-12-17T21:35:34.352Z` | `darrylmorley/whatcable` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14674` | Yes (`4834998f...`) |
+| `CYCLE-20261217-W3N6` | `2026-12-17T21:35:37.074Z` | `siderolabs/talos` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14675` | Yes (`4c4940a5...`) |
+| `CYCLE-2026-12-17-PROJ-EVOLVE` | `2026-12-17T21:36:22.799Z` | `neuralnomadsai-codenomad` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-ACCBD432` [Domain H] | Yes (`e16194f1...`) |

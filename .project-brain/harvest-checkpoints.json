@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-17T21:19:40.136Z",
+  "last_updated": "2026-12-17T21:35:37.093Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -11121,14 +11121,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-siderolabs-talos",
-      "content_hash": "9d833a782ff89af17b2153f4867fdb5c57c3b2feb9f1db60192cf46444165deb",
-      "verified_at": "2026-12-16T18:56:00.451Z",
+      "content_hash": "4c4940a5142ed8d7cf4991c147be119ea2753c0fbdb938c0405007be7926ed9f",
+      "verified_at": "2026-12-17T21:35:37.093Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T18:56:00.451Z"
+      "last_updated": "2026-12-17T21:35:37.093Z"
     },
     "zilliztech/claude-context": {
       "repository": "zilliztech/claude-context",
@@ -11871,14 +11871,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-darrylmorley-whatcable",
-      "content_hash": "8afde6d97106500827d5f4aab0c8aca9e78244c00f642c8a4c641c4cb4166d5f",
-      "verified_at": "2026-12-12T16:54:11.929Z",
+      "content_hash": "4834998facdaa7b69173845e55997b9c45162b25ad0b6fb0ef8bdd66a9be1eac",
+      "verified_at": "2026-12-17T21:35:34.371Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-12T16:54:11.929Z"
+      "last_updated": "2026-12-17T21:35:34.371Z"
     },
     "XcodesOrg/XcodesApp": {
       "repository": "XcodesOrg/XcodesApp",
@@ -21456,14 +21456,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-aleph-alpha-kolibri-1-1",
-      "content_hash": "b53a46f61ec9985f1f9bf484cd372404047e987d462a73b0f68ab439edc30406",
-      "verified_at": "2026-12-09T15:29:14.837Z",
+      "content_hash": "c49ec5aff71fba458ea233a28033ae846e5ac60a17c5d283e9e6347c430e8f79",
+      "verified_at": "2026-12-17T21:35:26.467Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T15:29:14.837Z"
+      "last_updated": "2026-12-17T21:35:26.467Z"
     },
     "ai-coustics/quail-voice-focus": {
       "repository": "ai-coustics/quail-voice-focus",
@@ -21486,14 +21486,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-neuralnomadsai-codenomad",
-      "content_hash": "a20ae41c225776f887dc65461bdd566711d39279450d65deaec1959f1911d6ca",
-      "verified_at": "2026-12-16T05:05:31.265Z",
+      "content_hash": "03e1f67328b4c74c29829b3b4b8d3d7c1aecf35d0b913fa076b3b5bab8a2f71e",
+      "verified_at": "2026-12-17T21:35:28.185Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T05:05:31.265Z"
+      "last_updated": "2026-12-17T21:35:28.185Z"
     },
     "black-forest-labs/flung-8b": {
       "repository": "black-forest-labs/flung-8b",

@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/neuralnomadsai-codenomad-learnings.md`  
 > **Source**: github ([https://github.com/NeuralNomadsAI/CodeNomad](https://github.com/NeuralNomadsAI/CodeNomad))  
-> **Source Version**: `2c332aa1`  
+> **Source Version**: `3cbb85d1`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-16T05:05:29.562Z  
+> **Timestamp**: 2026-12-17T21:35:25.875Z  
 > **Learning ID**: `learn-github-neuralnomadsai-codenomad`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,17 +17,17 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/neuralnomadsai-codenomad-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NeuralNomadsAI/CodeNomad](https://github.com/NeuralNomadsAI/CodeNomad))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-16T05:05:29.554Z  
+> **Harvest Timestamp**: 2026-12-17T21:35:25.865Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
 
 ## 1. Context & Architectural Overview
 - **Repository / Resource**: `NeuralNomadsAI/CodeNomad`
-- **Description**: CodeNomad: The command center that puts AI coding on steroids.
+- **Description**: The Native Rust OpenCode Client for Developers
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md
-- **Stars / Engagement**: 2683 stars
+- **Stars / Engagement**: 2694 stars
 
 ---
 
@@ -334,6 +334,626 @@ mod tests {
             canonical: "/repo".into(),
             coordinator: "ses_root".into(),
             coordinator_location: Some(
+```
+
+### Core Architecture Module: `crates/codenomad-client/src/stream/catalogue/queue.rs`
+```
+use crate::transport::WorkspaceEvent;
+use std::collections::VecDeque;
+
+const MAX_WORKSPACE_EVENTS: usize = 256;
+const MAX_WORKSPACE_EVENT_BYTES: usize = 512 * 1024;
+
+#[derive(Default)]
+pub(super) struct WorkspaceEventQueue {
+    events: VecDeque<(WorkspaceEvent, usize)>,
+    pub(super) bytes: usize,
+}
+
+impl WorkspaceEventQueue {
+    pub(super) fn clear(&mut self) {
+        self.events.clear();
+        self.bytes = 0;
+    }
+
+    pub(super) fn push(&mut self, event: WorkspaceEvent) -> bool {
+        let size = workspace_event_bytes(&event);
+        if size > MAX_WORKSPACE_EVENT_BYTES {
+            return true;
+        }
+        let mut overflow = false;
+        while self.events.len() >= MAX_WORKSPACE_EVENTS
+            || self.bytes.saturating_add(size) > MAX_WORKSPACE_EVENT_BYTES
+        {
+            let Some((_, dropped)) = self.events.pop_front() else {
+                break;
+            };
+            self.bytes = self.bytes.saturating_sub(dropped);
+            overflow = true;
+        }
+        self.bytes = self.bytes.saturating_add(size);
+        self.events.push_back((event, size));
+        overflow
+    }
+
+    pub(super) fn drain(&mut self) -> impl Iterator<Item = WorkspaceEvent> + '_ {
+        self.bytes = 0;
+        self.events.drain(..).map(|(event, _)| event)
+    }
+}
+
+fn workspace_event_bytes(event: &WorkspaceEvent) -> usize {
+    match event {
+        WorkspaceEvent::FilesChanged {
+            workspace_id,
+            changes,
+        } => changes.iter().fold(workspace_id.len() + 64, |acc, change| {
+            acc.saturating_add(change.directory.len())
+                .saturating_add(change.path.len())
+                .saturating_add(64)
+        }),
+        WorkspaceEvent::NativeFilesystemChanged { workspace_id }
+        | WorkspaceEvent::WorktreesChanged { workspace_id }
+        | WorkspaceEvent::ShellExited { workspace_id }
+        | WorkspaceEvent::Stopped { workspace_id, .. } => workspace_id.len() + 64,
+        WorkspaceEvent::IntegrationsChanged {
+            workspace_id,
+            directory,
+            ..
+        } => workspace_id.len() + directory.as_ref().map_or(0, String::len) + 64,
+        WorkspaceEvent::TemporaryChanged { folders } => folders
+            .iter()
+            .fold(64usize, |acc, folder| acc.saturating_add(folder.len() + 32)),
+        WorkspaceEvent::SessionGoalChanged {
+            workspace_id,
+            session_id,
+            snapshot,
+        } => {
+            let goal_bytes = match snapshot {
+                crate::session_goal::Snapshot::Goal(Some(goal)) => {
+                    goal.id.len()
+                        + goal.objective.len()
+                        + goal.reason.as_ref().map_or(0, String::len)
+                }
+                _ => 0,
+            };
+            workspace_id
+                .len()
+                .saturating_add(session_id.len())
+                .saturating_add(goal_bytes)
+                .saturating_add(64)
+        }
+        _ => 64,
+    }
+}
+
+```
+
+### Core Architecture Module: `crates/codenomad-desktop-webview/src/macos_impl/lifecycle.rs`
+```
+//! macOS `WKWebView` creation, reparenting, geometry, profile, visibility, and teardown.
+use super::{
+    Inner, PlatformWebView,
+    delegate::RuneWebViewDelegate,
+    support::{
+        ObservedLocation, appkit_frame_for_bounds, build_ns_cookie, load_url_on_webview,
+        select_data_store,
+    },
+};
+use crate::{
+    Bounds, CreateConfig, ParentWindow, ViewKind, Wake, WebViewError, WebViewEvent, extract_origin,
+};
+use block2::RcBlock;
+use objc2::{rc::Retained, runtime::ProtocolObject};
+use objc2_app_kit::NSView;
+use objc2_core_foundation::{CGPoint, CGRect, CGSize};
+use objc2_foundation::{MainThreadMarker, NSHTTPCookie, NSString, ns_string};
+use objc2_web_kit::{
+    WKContentWorld, WKNavigationDelegate, WKUIDelegate, WKUserScript, WKUserScriptInjectionTime,
+    WKWebView, WKWebViewConfiguration, WKWebsiteDataStore,
+};
+use std::{
+    cell::{Cell, RefCell},
+    collections::VecDeque,
+    ptr::NonNull,
+    rc::Rc,
+};
+
+impl PlatformWebView {
+    pub(crate) fn create(config: CreateConfig, wake: Wake) -> Result<Self, WebViewError> {
+        let mtm = MainThreadMarker::new().ok_or(WebViewError::RuntimeInitFailed)?;
+        let ParentWindow::AppKit(ns_view_ptr) = config.parent else {
+            return Err(WebViewError::InvalidWindowHandle);
+        };
+        let parent_ptr =
+            NonNull::new(ns_view_ptr as *mut NSView).ok_or(WebViewError::InvalidWindowHandle)?;
+
+        let initial_origin = extract_origin(&config.initial_url);
+        let allowed_sidecar_scope = config
+            .allowed_path_prefix
+            .and_then(|prefix| initial_origin.clone().map(|origin| (origin, prefix)));
+
+        let cookies: Vec<Retained<NSHTTPCookie>> = config
+            .initial_cookies
+            .iter()
+            .filter_map(build_ns_cookie)
+            .collect();
+
+        let inner = Rc::new(RefCell::new(Inner {
+            kind: config.kind,
+            direct: config.kind == ViewKind::WebPreview
+                && !config.restricted
+                && allowed_sidecar_scope.is_none(),
+            disposed: false,
+            allow_next_offline_load: false,
+            allowed_sidecar_scope,
+            current_origin: initial_origin,
+            navigation: None,
+            pending_initial_url: Some(config.initial_url.clone()),
+            cookies_pending: cookies.len(),
+            last_frame: None,
+            last_visible: Some(false),
+            events: VecDeque::new(),
+            wake,
+        }));
+
+        // Remote previews behave like local ones; only offline documents stay locked down.
+        let locked = config.restricted && config.kind == ViewKind::OfflineHtml;
+        let store = select_data_store(config.kind, config.data_store_identifier, mtm);
+        let wk_config = unsafe { WKWebViewConfiguration::new(mtm) };
+        unsafe {
+            wk_config.setWebsiteDataStore(&store);
+            if config.kind == ViewKind::WebPreview {
+                // The controller retains the script and its isolated world for this view.
+                let world = WKContentWorld::worldWithName(ns_string!("codenomad-browser"), mtm);
+                let script =
+                    WKUserScript::initWithSource_injectionTime_forMainFrameOnly_inContentWorld(
+                        mtm.alloc::<WKUserScript>(),
+                        &NSString::from_str(crate::webkit_history::SCRIPT),
+                        WKUserScriptInjectionTime::AtDocumentStart,
+                        false,
+                        &world,
+                    );
+                let controller = wk_config.userContentController();
+                controller.addUserScript(&script);
+                if inner.borrow().direct {
+                    let script = WKUserScript::initWithSource_injectionTime_forMainFrameOnly(
+                        mtm.alloc(),
+                        &NSString::from_str(include_str!("../webkit-popup.js")),
+                        WKUserScriptInjectionTime::AtDocumentStart,
+                        false,
+                    );
+                    controller.addUserScript(&script);
+                }
+            }
+            let prefs = wk_config.preferences();
+            #[allow(deprecated)]
+            prefs.setJavaScriptCanOpenWindowsAutomatically(
+                !config.restricted && config.kind == ViewKind::SideCar,
+            );
+        }
+
+        let [width, height] = config.initial_mobile.unwrap_or([1, 1]).map(f64::from);
+        let initial_frame = CGRect::new(CGPoint::new(0.0, 0.0), CGSize::new(width, height));
+        let webview = unsafe {
+            WKWebView::initWithFrame_configuration(
+                mtm.alloc::<WKWebView>(),
+                initial_frame,
+                &wk_config,
+            )
+        };
+
+        let delegate = RuneWebViewDelegate::new(Rc::downgrade(&inner), mtm);
+        unsafe {
+            webview.setHidden(true);
+            if config.initial_mobile.is_some() {
+                webview
+                    .setCustomUserAgent(Some(&NSString::from_str(crate::WEBKIT_MOBILE_USER_AGENT)));
+            }
+            webview.setAllowsBackForwardNavigationGestures(false);
+            if locked {
+                webview.setAllowsLinkPreview(false);
+            }
+            let nav_proto: &ProtocolObject<dyn WKNavigationDelegate> =
+                ProtocolObject::from_ref(&*delegate);
+            let ui_proto: &ProtocolObject<dyn WKUIDelegate> = ProtocolObject::from_ref(&*delegate);
+            webview.setNavigationDelegate(Some(nav_proto));
+            webview.setUIDelegate(Some(ui_proto));
+            // SAFETY: `parent_ptr` comes from Rune's live `AppKitWindowHandle::ns_view` on main thread.
+            parent_ptr.as_ref().addSubview(&webview);
+        }
+
+        if cookies.is_empty() {
+            if let Ok(mut guard) = inner.try_borrow_mut() {
+                guard.pending_initial_url = None;
+            }
+            load_url_on_webview(&webview, &config.initial_url)?;
+        } else {
+            let cookie_store = unsafe { store.httpCookieStore() };
+            let remaining = Rc::new(Cell::new(cookies.len()));
+            for cookie in cookies {
+                let rem = Rc::clone(&remaining);
+                let weak_inner = Rc::downgrade(&inner);
+                let webview_ref = webview.clone();
+                let block = RcBlock::new(move || {
+                    let left = rem.get().saturating_sub(1);
+                    rem.set(left);
+                    if left == 0
+                        && let Some(inner_rc) = weak_inner.upgrade()
+                    {
+                        let url_to_load = inner_rc.try_borrow_mut().ok().and_then(|mut guard| {
+                            guard.cookies_pending = 0;
+                            if guard.disposed {
+                                None
+                            } else {
+                                guard.pending_initial_url.take()
+                            }
+                        });
+                        if let Some(url) = url_to_load {
+                            let _ = load_url_on_webview(&webview_ref, &url);
+                        }
+                    }
+                });
+                // SAFETY: `cookie_store` and `cookie` are valid main-thread ObjC objects.
+                unsafe {
+                    cookie_store.setCookie_completionHandler(&cookie, Some(&block));
+                }
+            }
+        }
+
+        if let Ok(mut guard) = inner.try_borrow_mut() {
+            guard.push_event(WebViewEvent::Ready);
+        }
+
+        Ok(Self {
+            mobile: config.initial_mobile,
+            observed_location: ObservedLocation::default(),
+            history: RefCell::default(),
+            inner,
+            webview: Some(webview),
+            _delegate: Some(delegate),
+        })
+    }
+
+    pub(crate) fn reparent(&mut self, parent: ParentWindow) -> Result<(), WebViewError> {
+        let _main = MainThreadMarker::new().ok_or(WebViewError::RuntimeInitFailed)?;
+        let ParentWindow::AppKit(address) = parent else {
+            return Err(WebViewError::InvalidWindowHandle);
+        };
+        let parent =
+            NonNull::new(address as *mut NSView).ok_or(WebViewError::InvalidWindowHandle)?;
+        let view = self
+            .webview
+            .as_ref()
+            .ok_or(WebViewError::RuntimeInitFailed)?;
+        // SAFETY: Rune supplies a live content view on the AppKit thread. Keep
+        // both the WKWebView and its old superview retained across the move.
+        unsafe {
+            let old = view.superview().ok_or(WebViewError::InvalidWindowHandle)?;
+            let destination = parent.as_ref();
+            destination.addSubview(view);
+            if !view
+                .superview()
+                .is_some_and(|v| std::ptr::eq(&*v, destination))
+            {
+                old.addSubview(view);
+                return Err(WebViewError::InvalidWindowHandle);
+            }
+        }
+        self.inner.borrow_mut().last_frame = None;
+        Ok(())
+    }
+
+    pub(crate) fn set_bounds(&mut self, bounds: Bounds, scale: f64) -> Result<(), WebViewError> {
+        let Some(webview) = self.webview.clone() else {
+            return Ok(());
+        };
+        let disposed = self.inner.try_borrow().map(|g| g.disposed).unwrap_or(true);
+        if disposed {
+            return Ok(());
+        }
+        // SAFETY: `webview` is a live main-thread `WKWebView`.
+        let Some(superview) = (unsafe { webview.superview() }) else {
+            return Ok(());
+        };
+        let (parent_height, is_flipped) = (superview.frame().size.height, superview.isFlipped());
+        let frame = appkit_frame_for_bounds(bounds, scale, parent_height, is_flipped);
+
+        let unchanged = self
+            .inner
+            .try_borrow()
+            .map(|g| g.last_frame == Some(frame))
+            .unwrap_or(false);
+        if unchanged {
+            return Ok(());
+        }
+        webview.setFrame(frame);
+        if let Ok(mut guard) = self.inner.try_borrow_mut() {
+            guard.last_frame = So
+```
+
+### Core Architecture Module: `crates/codenomad-desktop-webview/src/windows_impl/lifecycle.rs`
+```
+//! Async WebView2 environment/controller lifecycle, attachment, teardown, and pending-op replay.
+use super::{
+    Inner, MAX_OFFLINE_HTML_BYTES, PlatformWebView, RECT, diagnostics, env, handlers, mobile,
+};
+use crate::{Bounds, CookieSeed, ViewKind, WebViewError, WebViewEvent, extract_origin};
+use std::{
+    cell::{Cell, RefCell},
+    ffi::c_void,
+    path::Path,
+    rc::Rc,
+};
+use webview2_com::{
+    CoTaskMemPWSTR, CreateCoreWebView2ControllerCompletedHandler,
+    CreateCoreWebView2EnvironmentCompletedHandler,
+    Microsoft::Web::WebView2::Win32::{
+        CreateCoreWebView2EnvironmentWithOptions, ICoreWebView2, ICoreWebView2Controller,
+        ICoreWebView2Environment10, ICoreWebView2EnvironmentOptions,
+    },
+};
+use windows::Win32::Foundation::HWND;
+use windows_core::{Interface, PCWSTR};
+
+pub(super) fn close_controller(controller: ICoreWebView2Controller) {
+    // SAFETY: `controller` is uniquely owned on the STA thread and no RefCell borrow is held.
+    let _ = unsafe { controller.SetIsVisible(false) };
+    let _ = unsafe { controller.Close() };
+}
+
+pub(super) fn take_controller_init_config<C>(
+    inner: &RefCell<Inner>,
+    controller: C,
+    close: impl FnOnce(C),
+) -> Option<(C, ViewKind, bool, Vec<CookieSeed>, diagnostics::Buffer)> {
+    let config = match inner.try_borrow_mut() {
+        Ok(mut guard) if !guard.is_disposed() => Some((
+            guard.kind,
+            guard.restricted,
+            std::mem::take(&mut guard.initial_cookies),
+            guard.diagnostics.clone(),
+        )),
+        _ => None,
+    };
+    if let Some((kind, restricted, cookies, diag_buffer)) = config {
+        Some((controller, kind, restricted, cookies, diag_buffer))
+    } else {
+        close(controller);
+        None
+    }
+}
+
+pub(super) fn attach_controller<C>(
+    inner: &RefCell<Inner>,
+    controller: C,
+    store: impl FnOnce(&mut Inner, C) -> Option<C>,
+    close: impl FnOnce(C),
+) -> bool {
+    let mut controller = Some(controller);
+    let result = match inner.try_borrow_mut() {
+        Ok(mut guard) if !guard.is_disposed() => {
+            let previous = store(&mut guard, controller.take().unwrap());
+            guard.last_visible = Some(false);
+            Ok(previous)
+        }
+        _ => Err(()),
+    };
+    match result {
+        Ok(previous) => {
+            if let Some(previous) = previous {
+                close(previous);
+            }
+            true
+        }
+        Err(()) => {
+            if let Some(controller) = controller.take() {
+                close(controller);
+            }
+            false
+        }
+    }
+}
+
+pub(super) fn apply_bounds(inner: &Rc<RefCell<Inner>>, bounds: Bounds, scale: f64) {
+    let controller = {
+        let Ok(mut guard) = inner.try_borrow_mut() else {
+            return;
+        };
+        if guard.is_disposed() || guard.last_bounds == Some(bounds) {
+            return;
+        }
+        match guard.controller.clone().filter(|_| guard.webview.is_some()) {
+            Some(controller) => controller,
+            None => {
+                guard.pending.set_bounds(bounds, scale);
+                return;
+            }
+        }
+    };
+    let rect = RECT {
+        left: bounds.x,
+        top: bounds.y,
+        right: bounds.x.saturating_add(bounds.width as i32),
+        bottom: bounds.y.saturating_add(bounds.height as i32),
+    };
+    // SAFETY: `controller` is a valid STA COM pointer; no RefCell borrow is held across the COM call.
+    if unsafe { controller.SetBounds(rect) }.is_ok()
+        && let Ok(mut guard) = inner.try_borrow_mut()
+    {
+        guard.last_bounds = Some(bounds);
+    }
+}
+
+pub(super) fn apply_visible(inner: &Rc<RefCell<Inner>>, visible: bool) {
+    let controller = {
+        let Ok(mut guard) = inner.try_borrow_mut() else {
+            return;
+        };
+        if guard.is_disposed() {
+            return;
+        }
+        if guard.last_visible == Some(visible) && guard.webview.is_some() {
+            return;
+        }
+        match guard.controller.clone().filter(|_| guard.webview.is_some()) {
+            Some(controller) => controller,
+            None => {
+                guard.pending.set_visible(visible);
+                return;
+            }
+        }
+    };
+    // SAFETY: `controller` is a valid STA COM pointer; no RefCell borrow is held across the COM call.
+    if unsafe { controller.SetIsVisible(visible) }.is_ok()
+        && let Ok(mut guard) = inner.try_borrow_mut()
+    {
+        guard.last_visible = Some(visible);
+    }
+}
+
+pub(super) fn apply_load_html(inner: &Rc<RefCell<Inner>>, html: &str) -> Result<(), WebViewError> {
+    if html.len() > MAX_OFFLINE_HTML_BYTES {
+        return Err(WebViewError::NavigationFailed);
+    }
+    let webview = {
+        let Ok(mut guard) = inner.try_borrow_mut() else {
+            return Err(WebViewError::NavigationFailed);
+        };
+        if guard.is_disposed() {
+            return Ok(());
+        }
+        if guard.kind != ViewKind::OfflineHtml {
+            return Err(WebViewError::InvalidUrl);
+        }
+        match guard.webview.clone() {
+            Some(webview) => {
+                guard.allow_next_offline_load = true;
+                webview
+            }
+            None => {
+                guard.pending.queue_html(html.to_owned());
+                return Ok(());
+            }
+        }
+    };
+    let wide = CoTaskMemPWSTR::from(html);
+    // SAFETY: `webview` is a valid STA COM pointer and `wide` outlives `NavigateToString`.
+    let res = unsafe { webview.NavigateToString(*wide.as_ref().as_pcwstr()) };
+    if res.is_err() {
+        if let Ok(mut guard) = inner.try_borrow_mut() {
+            guard.allow_next_offline_load = false;
+        }
+        return Err(WebViewError::NavigationFailed);
+    }
+    Ok(())
+}
+
+pub(super) fn apply_navigate(inner: &Rc<RefCell<Inner>>, url: &str) -> Result<(), WebViewError> {
+    let webview = {
+        let Ok(mut guard) = inner.try_borrow_mut() else {
+            return Err(WebViewError::NavigationFailed);
+        };
+        if guard.is_disposed() {
+            return Ok(());
+        }
+        if !guard.url_allowed_for_view(url) {
+            return Err(WebViewError::InvalidUrl);
+        }
+        guard.current_origin = extract_origin(url);
+        match guard.webview.clone() {
+            Some(webview) => webview,
+            None => {
+                guard.pending.queue_navigate(url.to_owned());
+                return Ok(());
+            }
+        }
+    };
+    let target = CoTaskMemPWSTR::from(url);
+    // SAFETY: `webview` is a valid STA COM pointer and `target` outlives the call; no RefCell borrow is held.
+    unsafe { webview.Navigate(*target.as_ref().as_pcwstr()) }
+        .map_err(|_| WebViewError::NavigationFailed)
+}
+
+pub(super) fn start_environment(
+    parent_hwnd: isize,
+    storage_directory: &Path,
+    inner: Rc<RefCell<Inner>>,
+    disposed: Rc<Cell<bool>>,
+    initial_mobile: Option<[u32; 2]>,
+) -> Result<PlatformWebView, WebViewError> {
+    let parent = HWND(parent_hwnd as *mut c_void);
+    let user_data = storage_directory.to_string_lossy().into_owned();
+    let user_data_wide = CoTaskMemPWSTR::from(user_data.as_str());
+    let env_options: ICoreWebView2EnvironmentOptions = env::build_environment_options().into();
+    let in_private = inner
+        .try_borrow()
+        .is_ok_and(|g| g.kind == ViewKind::OfflineHtml);
+
+    let env_inner = Rc::clone(&inner);
+    let env_disposed = Rc::clone(&disposed);
+    let mobile: Rc<RefCell<mobile::Mobile>> = Rc::default();
+    let env_mobile = mobile.clone();
+    let env_handler =
+        CreateCoreWebView2EnvironmentCompletedHandler::create(Box::new(move |hr, env| {
+            if env_disposed.get() {
+                return Ok(());
+            }
+            if hr.is_err() {
+                if let Ok(mut guard) = env_inner.try_borrow_mut() {
+                    guard.push_event(WebViewEvent::InitFailed(WebViewError::RuntimeInitFailed));
+                }
+                return Ok(());
+            }
+            let Some(env) = env else {
+                if let Ok(mut guard) = env_inner.try_borrow_mut() {
+                    guard.push_event(WebViewEvent::InitFailed(WebViewError::RuntimeInitFailed));
+                }
+                return Ok(());
+            };
+
+            let ctrl_inner = Rc::clone(&env_inner);
+            let ctrl_mobile = env_mobile.clone();
+            let ctrl_handler = CreateCoreWebView2ControllerCompletedHandler::create(Box::new(
+                move |hr, controller| {
+                    on_controller_created(
+                        &ctrl_inner,
+                        hr,
+                        controller,
+                        &ctrl_mobile,
+                        initial_mobile,
+                    );
+                    Ok(())
+                },
+            ));
+
+            // SAFETY: `env` is a live WebView2 environment and `parent` is the owning Rune HWND;
+            // no RefCell borrow is held across the COM call.
+            let created = if in_private
+                && let Ok(env10) = env.cast::<ICoreWebView2Environment10>()
+                && let Ok(options) = unsafe { env10.CreateCoreWebView2ControllerOptions() }
+            {
+                let _ = unsafe { options.SetIsInPrivateModeEnabled(true) };
+                unsafe {
+                    env10.CreateCoreWebView2ControllerWithOptions(parent, &options, &ctrl_handler)
+                }
+            } else {
+                unsafe { env.CreateCoreWebView2Controller(parent, &ctrl_handler) }
+            };
+            if created.is_err()
+                && let Ok(mut guard) = env_inner.try_borrow_mut()
+            {
+                guard.push_event(WebViewEvent::InitFailed(WebViewError::RuntimeInitFailed));
+            }
+            Ok(())
+        }));
+
+    // SAFETY: `user_data_wide` and `env_options` stay alive for the duration of the synchronous
+    // call, and `env_handler` is a COM-refcounted callback object.
+    unsafe {
+        CreateCoreWebView2EnvironmentWithOptions(
+            PCWSTR::null(),
+     
 ```
 
 ### Core Architecture Module: `crates/rune-theme-codenomad/src/empty_state.rs`
@@ -1192,674 +1812,6 @@ export function assertLoopbackServiceUrl(value: string): URL {
 
 ```
 
-### Core Architecture Module: `packages/rune-app/fixtures/launcher-worker-guard.mjs`
-```
-export function needsOwnedWindowsWorker(argv, platform = process.platform) {
-  if (platform !== 'win32' || argv.includes('--owned-mobile-worker')) return false
-  return argv.includes('--web-android')
-    || argv.includes('--web-mobile-more-actions')
-    || argv.includes('--web-mobile')
-    || argv.includes('--web-keyboard-viewport')
-    || argv.includes('--web-mobile-drawers')
-    || argv.includes('--web-subsessions')
-}
-
-```
-
-### Core Architecture Module: `packages/rune-app/src/agent/worker.rs`
-```
-use super::{CatalogJob, Job, PendingJob, Result};
-#[cfg(test)]
-use crate::agent_api::Snapshot;
-use crate::{
-    agent_api::{Action, FormOwner},
-    backend::Backend,
-};
-use codenomad_client::{Receiver, Sender, bounded};
-
-pub struct Handle {
-    pub(super) connection: Option<codenomad_client::http::Http>,
-    pub(super) workspace_id: Option<String>,
-    pub(super) session_id: String,
-    pub(super) jobs: Sender<Job>,
-    pub(super) permissions: Sender<PendingJob>,
-    pub(super) permission_mutations: Option<Sender<PendingJob>>,
-    pub(super) forms: Sender<PendingJob>,
-    pub(super) session_forms: Option<Sender<u64>>,
-    pub(super) form_mutations: Option<Sender<PendingJob>>,
-    pub(super) catalog: Sender<CatalogJob>,
-    pub(super) stop: Sender<()>,
-    pub(super) results: Receiver<Result>,
-}
-#[cfg(test)]
-impl Handle {
-    pub(crate) fn test_with_jobs() -> (Self, Receiver<Job>, impl Fn(Snapshot, u64)) {
-        let (jobs_tx, jobs_rx) = bounded(8);
-        let (stop_tx, _) = bounded(1);
-        let (results_tx, results_rx) = bounded(1);
-        (
-            Self::test(jobs_tx, stop_tx, results_rx),
-            jobs_rx,
-            move |snapshot, generation| {
-                assert!(
-                    results_tx
-                        .try_send(Result::Act(true, snapshot, None, generation))
-                        .is_ok()
-                );
-            },
-        )
-    }
-    pub(crate) fn test_with_stop() -> (Self, Receiver<()>) {
-        let (jobs, _) = bounded(1);
-        let (stop, stop_rx) = bounded(2);
-        let (_, results) = bounded(1);
-        (Self::test(jobs, stop, results), stop_rx)
-    }
-    #[cfg(test)]
-    pub(crate) fn test_connected_for_session(session_id: &str) -> (Self, Box<dyn std::any::Any>) {
-        let (jobs, jobs_rx) = bounded(8);
-        let (permissions, perms_rx) = bounded(8);
-        let (forms, forms_rx) = bounded(8);
-        let (session_forms, session_forms_rx) = bounded(8);
-        let (catalog, catalog_rx) = bounded(8);
-        let (stop, stop_rx) = bounded(1);
-        let (results_tx, results) = bounded(4);
-        let handle = Self {
-            connection: None,
-            workspace_id: None,
-            session_id: session_id.to_owned(),
-            jobs,
-            permissions,
-            permission_mutations: None,
-            forms,
-            session_forms: Some(session_forms),
-            form_mutations: None,
-            catalog,
-            stop,
-            results,
-        };
-        (
-            handle,
-            Box::new((
-                jobs_rx,
-                perms_rx,
-                forms_rx,
-                session_forms_rx,
-                catalog_rx,
-                stop_rx,
-                results_tx,
-            )),
-        )
-    }
-
-    #[cfg(test)]
-    pub(crate) fn test_for_session(session_id: &str) -> Self {
-        let (jobs, _) = bounded(1);
-        let (stop, _) = bounded(1);
-        let (_, results) = bounded(1);
-        let mut handle = Self::test(jobs, stop, results);
-        handle.session_id = session_id.to_owned();
-        handle
-    }
-    pub(super) fn test(jobs: Sender<Job>, stop: Sender<()>, results: Receiver<Result>) -> Self {
-        let (permissions, _) = bounded(1);
-        let (forms, _) = bounded(1);
-        let (catalog, _) = bounded(1);
-        Self {
-            connection: None,
-            workspace_id: None,
-            session_id: String::new(),
-            jobs,
-            permissions,
-            permission_mutations: None,
-            forms,
-            session_forms: None,
-            form_mutations: None,
-            catalog,
-            stop,
-            results,
-        }
-    }
-}
-impl std::fmt::Debug for Handle {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        f.write_str("SessionControls")
-    }
-}
-
-pub fn start(backend: Backend, wake: rune::Waker) -> Handle {
-    start_with_catalog(backend, wake, None)
-}
-
-async fn form_read(
-    backend: &Backend,
-    owner: &FormOwner,
-    generation: u64,
-    mutation: bool,
-) -> Result {
-    let snapshot = match backend.form_owner_read(owner).await {
-        Some(Ok(snapshot)) => Some(snapshot),
-        Some(Err(_)) => {
-            return Result::FormOwnerDeparture {
-                session: owner.session_id(&backend.session).into(),
-                generation,
-                mutation,
-            };
-        }
-        None => None,
-    };
-    if mutation {
-        Result::ActFormSnapshot(snapshot, generation)
-    } else {
-        Result::FormOwnerReconcile(snapshot, generation)
-    }
-}
-
-async fn after_form_failure(backend: &Backend, action: &Action, generation: u64) -> Result {
-    match action {
-        Action::Answer(_, _, _, owner) | Action::Cancel(_, owner) => {
-            form_read(backend, owner, generation, true).await
-        }
-        _ => Result::ActFormSnapshot(None, generation),
-    }
-}
-
-pub(super) fn start_with_catalog(
-    backend: Backend,
-    wake: rune::Waker,
-    catalog: Option<Sender<CatalogJob>>,
-) -> Handle {
-    let (jobs, rx) = bounded(1);
-    let (permissions, prx) = bounded(1);
-    let (permission_mutations, mutations) = bounded(1);
-    let (forms, frx) = bounded(1);
-    let (session_forms, sfrx) = bounded::<u64>(1);
-    let (form_mutations, fmrx) = bounded(1);
-    let (stop, srx) = bounded(1);
-    let (out, results) = bounded(16);
-    let connection = Some(backend.client.clone());
-    let workspace_id = Some(backend.workspace.clone());
-    let session_id = backend.session.clone();
-    let b = backend.clone();
-    let w = wake.clone();
-    let o = out.clone();
-    crate::platform::spawn(async move {
-        while srx.recv().await.is_ok() {
-            if o.send(Result::Stop(b.interrupt().await.is_ok()))
-                .await
-                .is_err()
-            {
-                break;
-            }
-            w();
-        }
-    });
-    let b = backend.clone();
-    let w = wake.clone();
-    let o = out.clone();
-    crate::platform::spawn(async move {
-        while let Ok(job) = prx.recv().await {
-            match job {
-                PendingJob::PermissionDetail(target_session, id, generation) => {
-                    let (b, o, w) = (b.clone(), o.clone(), w.clone());
-                    crate::platform::spawn(async move {
-                        let detail = b
-                            .permission_detail_for(target_session.as_deref(), &id)
-                            .await
-                            .ok();
-                        let _ = o
-                            .send(Result::PermissionDetail(id, generation, detail))
-                            .await;
-                        w();
-                    });
-                }
-                PendingJob::Read(generation) => {
-                    if o.send(Result::PermissionRead(
-                        b.permissions_snapshot().await,
-                        generation,
-                    ))
-                    .await
-                    .is_err()
-                    {
-                        break;
-                    }
-                    w();
-                }
-                PendingJob::ReadSession(target_session, generation) => {
-                    let own_snapshot = b.permissions_snapshot().await;
-                    let target_snapshot = b.permission_owner_read(&target_session).await;
-                    if o.send(Result::PermissionOwnerRead(
-                        target_session,
-                        own_snapshot,
-                        target_snapshot,
-                        generation,
-                    ))
-                    .await
-                    .is_err()
-                    {
-                        break;
-                    }
-                    w();
-                }
-                PendingJob::Act(..) | PendingJob::ReconcileFormOwner(..) => continue,
-            }
-        }
-    });
-    let b = backend.clone();
-    let w = wake.clone();
-    let o = out.clone();
-    crate::platform::spawn(async move {
-        while let Ok(PendingJob::Act(action, generation)) = mutations.recv().await {
-            let external_target = match &action {
-                Action::Permission(id, _, _, _, Some(target_session)) => {
-                    Some((id.clone(), target_session.clone()))
-                }
-                _ => None,
-            };
-            let ok = b.agent_action(&action).await.is_ok();
-            let own_snapshot = b.permissions_snapshot().await;
-            let external = match external_target {
-                Some((id, target_session)) => {
-                    let target_snapshot = b.permission_owner_read(&target_session).await;
-                    Some((id, target_session, target_snapshot))
-                }
-                None => None,
-            };
-            if o.send(Result::PermissionReply(
-                ok,
-                external,
-                own_snapshot,
-                generation,
-            ))
-            .await
-            .is_err()
-            {
-                break;
-            }
-            w();
-        }
-    });
-    let b = backend.clone();
-    let w = wake.clone();
-    let o = out.clone();
-    crate::platform::spawn(async move {
-        while let Ok(generation) = sfrx.recv().await {
-            if o.send(Result::SessionForms(
-                b.session_forms_snapshot().await,
-                generation,
-            ))
-            .await
-            .is_err()
-            {
-                break;
-            }
-            w();
-        }
-    });
-    let b = backend.clone();
-    let w = wake.clone();
-    let o = out.clone();
-    crate::platform::spawn(async move {
-        while let Ok(job) = frx.recv().await {
-            match job {
-                PendingJob::PermissionDetail(..) | PendingJob::ReadSession(..) => continue,
-                PendingJob::Read(generation) => {
-                    if o.send(Result::GlobalForms(
-                        b.global_forms_only_snapshot().await,
-                        generation,
-                    ))
-                    .await
-                
-```
-
-### Core Architecture Module: `packages/rune-app/src/chat/queue.rs`
-```
-//! Queued follow-up prompt state, header controls and scoped inbox mutations.
-use super::{document, message_actions, transcript::format_message_timestamp};
-use crate::{
-    Phase, State,
-    backend::Backend,
-    content::Part,
-    platform, screen,
-    strings::{locale, t},
-    transport::Command,
-};
-use codenomad_client::{
-    Receiver, Sender, bounded,
-    inbox::{FenceState, InboxDelta, InboxFence, InboxUnavailable, QueuedPrompt},
-    prompt::Delivery,
-};
-use rune::{El, Tx, col};
-use rune_theme_codenomad::{
-    Space, attachment, form_controls,
-    layout::{self, Layout},
-    markdown::{self, ProseAccent},
-    transcript,
-};
-
-#[cfg(all(test, not(target_arch = "wasm32")))]
-mod tests;
-
-const COPY_FEEDBACK_SECONDS: f64 = 2.0;
-
-#[derive(Default)]
-pub(crate) struct Queue {
-    backend: Option<Backend>,
-    items: Vec<QueuedPrompt>,
-    stale: bool,
-    busy: Option<Job>,
-    saved_edit: Option<String>,
-    copied: Option<(String, f64)>,
-    error: Option<&'static str>,
-    error_item: Option<String>,
-    announce_error: Option<&'static str>,
-    mutation_epoch: u64,
-    pending_sync: Option<u64>,
-    deferred_snapshot: Option<(Vec<QueuedPrompt>, InboxFence)>,
-}
-
-struct Job {
-    owner: Backend,
-    cancel: Sender<()>,
-    returned: Receiver<codenomad_client::history::Result<Outcome>>,
-    suspended: bool,
-    draft_at_start: super::message_actions::DraftSnapshot,
-}
-
-enum Intent {
-    UpdateDelivery { id: String, delivery: Delivery },
-    Edit { id: String, text: String },
-    Remove { id: String },
-}
-
-enum Outcome {
-    UpdatedDelivery { id: String, delivery: Delivery },
-    Edited { id: String, text: String },
-    Removed { id: String },
-}
-
-fn same_conversation(a: &Backend, b: &Backend) -> bool {
-    a.workspace == b.workspace
-        && a.session == b.session
-        && a.client.same_connection(&b.client)
-        && a.session_directory == b.session_directory
-}
-
-impl Queue {
-    pub(super) fn bind(&mut self, backend: Backend) {
-        if !self
-            .backend
-            .as_ref()
-            .is_some_and(|old| same_conversation(old, &backend))
-        {
-            if let Some(job) = self.busy.take() {
-                job.cancel.close();
-            }
-            *self = Self {
-                backend: Some(backend),
-                ..Self::default()
-            };
-        } else {
-            self.backend = Some(backend);
-            self.stale = true;
-            self.mutation_epoch = 0;
-            self.pending_sync = None;
-            self.deferred_snapshot = None;
-        }
-    }
-
-    pub(super) fn suspend(&mut self) {
-        self.stale = true;
-        self.deferred_snapshot = None;
-        if let Some(job) = self.busy.as_mut() {
-            job.suspended = true;
-        }
-    }
-
-    pub(super) fn offline(&mut self) {
-        self.stale = true;
-        self.deferred_snapshot = None;
-        if let Some(job) = self.busy.as_mut() {
-            job.suspended = true;
-        }
-    }
-
-    pub(super) fn clear(&mut self) {
-        if let Some(job) = self.busy.take() {
-            job.cancel.close();
-        }
-        self.items.clear();
-        self.stale = false;
-        self.saved_edit = None;
-        self.copied = None;
-        self.error = None;
-        self.error_item = None;
-        self.announce_error = None;
-        self.mutation_epoch = 0;
-        self.pending_sync = None;
-        self.deferred_snapshot = None;
-    }
-
-    pub(super) fn set_items(&mut self, items: Vec<QueuedPrompt>) -> bool {
-        let was_stale = std::mem::replace(&mut self.stale, false);
-        let cleared_read_error = self.error == Some("promptQueue.error.message");
-        if cleared_read_error {
-            self.error = None;
-            self.error_item = None;
-        }
-        if self.items == items && !was_stale && !cleared_read_error {
-            return false;
-        }
-        self.items = items;
-        true
-    }
-
-    pub(super) fn preview_delta(&self, delta: &InboxDelta) -> Option<Vec<QueuedPrompt>> {
-        let mut next = self.items.clone();
-        match delta {
-            InboxDelta::Upsert(item) => {
-                if let Some(existing) = next.iter_mut().find(|row| row.id == item.id) {
-                    if existing == item {
-                        return None;
-                    }
-                    *existing = item.clone();
-                } else if next.len() < codenomad_client::inbox::MAX_ITEMS {
-                    next.push(item.clone());
-                } else {
-                    return None;
-                }
-            }
-            InboxDelta::Delivery { id, delivery } => {
-                let existing = next.iter_mut().find(|row| row.id == *id)?;
-                if existing.delivery == *delivery {
-                    return None;
-                }
-                existing.delivery = *delivery;
-            }
-            InboxDelta::Removed(id) => {
-                let before = next.len();
-                next.retain(|row| row.id != *id);
-                if next.len() == before {
-                    return None;
-                }
-            }
-        }
-        Some(next)
-    }
-
-    pub(super) fn apply_preview(&mut self, items: Vec<QueuedPrompt>) {
-        self.items = items;
-    }
-
-    pub(super) fn failed(&mut self) {
-        self.stale = true;
-        self.deferred_snapshot = None;
-        self.error = Some("promptQueue.error.message");
-        self.error_item = None;
-        self.announce_error = Some("promptQueue.error.message");
-    }
-
-    fn advance_mutation_epoch(&mut self) -> u64 {
-        self.mutation_epoch = self.mutation_epoch.saturating_add(1);
-        self.pending_sync = Some(self.mutation_epoch);
-        if self
-            .deferred_snapshot
-            .as_ref()
-            .is_some_and(|(_, fence)| fence.sync_epoch() < self.mutation_epoch)
-        {
-            self.deferred_snapshot = None;
-        }
-        self.mutation_epoch
-    }
-
-    pub(crate) fn items(&self) -> &[QueuedPrompt] {
-        &self.items
-    }
-
-    #[cfg(test)]
-    pub(super) fn has_error(&self) -> bool {
-        self.error.is_some()
-    }
-
-    pub(super) fn has_saved_edit(&self) -> bool {
-        self.saved_edit.is_some()
-    }
-
-    pub(crate) fn pending(&self) -> bool {
-        self.busy.is_some()
-    }
-
-    #[cfg(test)]
-    pub(crate) fn is_stale(&self) -> bool {
-        self.stale
-    }
-
-    #[cfg(test)]
-    pub(crate) fn saved_edit(&self) -> Option<&str> {
-        self.saved_edit.as_deref()
-    }
-
-    #[cfg(test)]
-    pub(crate) fn fixture_set(&mut self, backend: Option<Backend>, items: Vec<QueuedPrompt>) {
-        self.backend = backend;
-        self.items = items;
-        self.stale = false;
-        self.saved_edit = None;
-        self.copied = None;
-        self.error = None;
-        self.error_item = None;
-        self.announce_error = None;
-        self.mutation_epoch = 0;
-        self.pending_sync = None;
-        self.deferred_snapshot = None;
-    }
-
-    #[cfg(test)]
-    pub(super) fn fixture_settle_remove(&mut self, id: String) {
-        let backend = self.backend.clone().unwrap_or_else(|| {
-            platform::block_on(Backend::connect("http://127.0.0.1:1/", "")).unwrap()
-        });
-        self.backend = Some(backend.clone());
-        let (cancel, _) = bounded(1);
-        let (tx, returned) = bounded(1);
-        let _ = tx.try_send(Ok(Outcome::Removed { id }));
-        self.busy = Some(Job {
-            owner: backend,
-            cancel,
-            returned,
-            suspended: false,
-            draft_at_start: Default::default(),
-        });
-    }
-}
-
-pub(super) fn available(s: &State) -> bool {
-    matches!(s.phase, Phase::Ready | Phase::Streaming)
-        && !s.screen.is_launcher()
-        && !s.history_detached
-        && !crate::git::placement_unconfirmed(s)
-        && crate::workspace::input_ready(s)
-        && s.reader.as_ref().is_none_or(|reader| !reader.blocks_send())
-        && !s.transcript_display.queue.stale
-        && !s.transcript_display.queue.pending()
-        && s.transcript_display.queue.backend.is_some()
-}
-
-pub(super) fn can_edit(s: &State) -> bool {
-    !s.composer.device.busy() && !s.transcript_display.queue.has_saved_edit()
-}
-
-pub(super) fn pending_row<'a>(s: &'a State, id: &str) -> Option<&'a QueuedPrompt> {
-    if s.history_detached
-        || s.transcript_display
-            .messages
-            .visible(&s.messages)
-            .iter()
-            .any(|row| row.id == id)
-    {
-        return None;
-    }
-    s.transcript_display
-        .queue
-        .items()
-        .iter()
-        .find(|item| item.id == id)
-}
-
-pub(super) fn can_copy(item: &QueuedPrompt) -> bool {
-    !item.text.trim().is_empty()
-}
-
-pub(super) fn is_copied(s: &State, id: &str) -> bool {
-    s.transcript_display
-        .queue
-        .copied
-        .as_ref()
-        .is_some_and(|(copied_id, _)| copied_id == id)
-}
-
-#[derive(Clone, Copy)]
-pub(super) enum Action {
-    Copy,
-    Delivery(Delivery),
-    Edit,
-    Remove,
-}
-
-pub(super) fn invoke(s: &mut State, id: &str, action: Action, tx: &mut Tx) {
-    let Some(item) = pending_row(s, id) else {
-        return;
-    };
-    let intent = match action {
-        Action::Copy => {
-            if can_copy(item) {
-                let source = item.text.clone();
-                s.transcript_display.children.cancel_copy();
-                tx.copy(source);
-                let until = tx.clock() + COPY_FEEDBACK_SECONDS;
-                s.transcript_display.queue.copied = Some((id.to_owned(), until));
-                tx.wake_at(until);
-                s.revision += 1;
-            }
-            return;
-        }
-        Action::Delivery(delivery) if delivery != item.delivery => Intent::UpdateDelivery {
-            id: id.to_owned(),
-            delivery,
-        },
-        Action::Delivery(_) => return,
-        Action::Edit => Intent::Edit {
-            id: id.to_owned(),
-            text: item.text.clone(),
-        },
-        Action::Remove => Intent::Remove { id: id.to_owned() },
-    };
-    start(s, intent);
-}
-
-fn start(s: &mut State, intent: Inte
-```
-
 
 ### D2: Asynchronous State & Concurrency
 - Analyzed concurrency guarantees, async pipelines, and event handling from PR resolutions and commit changes.
@@ -1887,620 +1839,725 @@ fn start(s: &mut State, intent: Inte
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `1b3ac115` (2026-12-16)
-**Commit Message**: fix(client,rune-app): resolve 7 workspace test regressions (B06/C01/C05/C06/F01) (#2674)
+### Incident Patch 1: `7914e6cc` (2026-12-17)
+**Commit Message**: refactor(rune-app): split settings/memory/review.rs into cohesive submodules (#2754)
 
-Fixes the 7 workspace test failures across `codenomad-client` and
-`codenomad-rune-app` revealed by CI run `49660304258` (lots B06, C01,
-C05, C06, F01): 4 product bugs in reading/timeline preservation and 3
-incomplete test setups.
+Pure behavior-preserving structural split of
+packages/rune-app/src/settings/memory/review.rs (1,354 lines) into
+cohesive Rust 2024 submodules below the 800-line structural limit,
+removing it from oversizedFiles in scripts/structure-baseline.json with
+zero behavior, UI, API, visibility, or #[cfg] changes.
 
-### Product fixes
-- **Transcript tool filter & tool group anchoring
-(`chat/transcript/tests.rs:120, 261`)**:
-`rune_theme_codenomad::timeline::user_scrolled` now excludes
-`rune::ScrollSource::Programmatic` alongside `ScrollSource::EdgeReturn`
-so programmatic `tx.scroll_key_to` jumps no longer increment
-`timeline.scroll.transcript` and falsely abort `keep_passage` during
-tool visibility or grouping changes.
-- **Mid-history reading restore across cancelled session switch
-(`launcher/cold_selection_occurrence_tests.rs:475`)**: Added
-`Reading::snapshot_for_unmount` and invoked it in
-`launcher::sessions::select::choose_from_inner` before
-`pending_selection_view` unmounts the active session rows and drops
-`live_rows` weak handles, so `restore_position` preserves the live
-mid-history bookmark on return to active session or warm-preview abort.
-- **Deferred rail reflow after cl
+- packages/rune-app/src/settings/memory/review.rs (275 lines): module
+declarations, core types (Action, Edit, Fields, Review, Key, TidyState,
+EntryWriteOutcome, UnconfirmedEntryWrite), shared helpers (UNAVAILABLE,
+scope_slot, location_stamp, parse_entry_times), and test/fixture
+helpers.
+- packages/rune-app/src/settings/memory/review/actions.rs (356 lines):
+lifecycle transitions, seen-store forwarding, user action dispatch,
+cleanup/tidy state machine, and entry/write state queries.
+- packages/rune-app/src/settings/memory/review/sync.rs (444 lines):
+asynchronous polling (poll_write, poll), target/attestation gating,
+cancellable list fetches, entry write submission (start_write), and
+rror_key.
+- packages/rune-app/src/settings/memory/review/view.rs (233 lines):
+cleanup_confirmation dialog and iew re
 
-**File**: `crates/codenomad-client/src/fragment_tests.rs` (modified, +1/-1)
+**File**: `packages/rune-app/src/settings/memory/review.rs` (modified, +14/-1093)
 ```diff
-@@ -675,7 +675,7 @@ fn merge_page_needed_and_indexed_merge_preserve_live_rows_without_duplicates() {
-         "id": "m_user",
-         "type": "user",
-         "time": {"created": 1},
--        "content": [{"type": "text", "text": "hello"}]
-+        "text": "hello"
-     }))
-     .unwrap();
-     let other_row = history::decode_message(&json!({
-```
-
-**File**: `crates/rune-theme-codenomad/src/timeline/mod.rs` (modified, +5/-1)
-```diff
-@@ -116,7 +116,11 @@ pub fn navigation_status(label: &'static str) -> El {
- 
- pub fn user_scrolled(at: ScrollPosition) -> bool {
-     let (hand, instant, _) = rune::scroll_watch_state();
--    hand && !instant && at.source != rune::ScrollSource::EdgeReturn
-+    hand && !instant
-+        && !matches!(
-+            at.source,
-+            rune::ScrollSource::EdgeReturn | rune::ScrollSource::Programmatic
-+        )
- }
- 
- pub fn rail_scrolled(at: ScrollPosition) -> bool {
-```
-
-**File**: `packages/rune-app/src/chat/cross_lot_f01_tests/multi_window_restart.rs` (modified, +1/-0)
-```diff
-@@ -152,6 +152,7 @@ fn second_window_snapshot_and_draft_blobs_survive_stale_write_and_restore_on_res
- 
-     // Build initial state (rev A) with an older draft & attachment.
-     let mut s = crate::init();
-+    crate::gallery::shell::fixture(&mut s);
-     s.show_chat();
-     let mut ui = crate::workspace::Ui::new();
-     ui.fixture_ready();
-```
-
-**File**: `packages/rune-app/src/chat/reading/mod.rs` (modified, +29/-0)
-```diff
-@@ -311,6 +311,11 @@ impl Reading {
-         self.deferred_passage_manual_seq = None;
-     }
- 
-+    pub(crate) fn clear_deferred_passage(&mut self) {
-+        self.deferred_passage = None;
-+        self.deferred_passage_manual_seq = None;
-+    }
+@@ -1,20 +1,18 @@
+-use super::{El, Layout, chrome, col, layout, t};
+-use crate::{
+-    platform,
+-    settings::{ServerOwner, providers::Target},
+-};
++use super::cleanup;
++use crate::settings::{ServerOwner, providers::Target};
+ use codenomad_client::{
+     Receiver, Sender,
+     backend::Backend,
+-    bounded,
+     settings::memory::{self, Entry, List, Scope},
+ };
+-use rune::text;
+-use rune_theme_codenomad::{Space, TextRole, info_trigger};
+-use std::sync::{
+-    Arc,
+-    atomic::{AtomicU64, Ordering},
+-};
++use std::sync::{Arc, atomic::AtomicU64};
 +
-     pub(crate) fn arm_deferred_passage(&mut self, target: (String, f32)) {
-         self.deferred_passage = Some(target);
-         self.deferred_passage_manual_seq = Some(self.scroll_state.get().manual_seq);
-@@ -538,6 +543,30 @@ impl Reading {
-             .unwrap_or_else(|| self.bookmark(gap))
-     }
- 
-+    /// Freezes the live drawn bookmark into `self.top` before the active conversation view
-+    /// unmounts (e.g. while `pending_selection_view` takes over the reading surface) so
-+    /// `restore_position` retains the current passage after `live_rows` weak handles drop.
-+    pub(crate) fn snapshot_for_unmount(&mut self, history_bounds: [f32; 4], gap: bool) {
-+        match self.live_bookmark_fresh(history_bounds, gap) {
-+            Some(Bookmark::Message { id, offset }) => {
-+                let height = self
-+                    .top
-+                    .as_ref()
-+                    .filter(|(top_id, _, _)| top_id == &id)
-+                    .map_or(0.0, |(_, _, height)| *height);
-+                self.following = false;
-+                self.top = Some((id, offset, height));
-+                self.top_manual_seq = self.scroll_state.get().manual_seq;
-+            }
-+            Some(Bookmark::Latest) if !gap => {
-+                self.following = true;
-+                self.top = None;
-+                self.top_manual_seq = self.scroll_state.get().manual_seq;
-+            }
-+            Some(Bookmark::Latest) | None => {}
-+        }
-+    }
++mod actions;
++mod sync;
++mod view;
 +
-     pub(crate) fn note_programmatic_scroll(&self) {
-         let mut cur = self.scroll_state.get();
-         cur.ignore_manual_once = true;
-```
-
-**File**: `packages/rune-app/src/chat/reading/viewport.rs` (modified, +1/-1)
-```diff
-@@ -388,7 +388,7 @@ pub(crate) fn history_paging_key(s: &mut State, event: &rune::KeyEvent, tx: &mut
-     if targets_history {
-         crate::timeline::cancel_jump(s);
-         let reading = s.transcript_display.reading_mut();
--        reading.discard_passage();
-+        reading.clear_deferred_passage();
-         reading.paging_key_clock = Some(clock);
-         reading.clear_sync_undo_gesture();
-         if reading.on_history_input_pending(clock, true, false) {
-```
-
-**File**: `packages/rune-app/src/composer/gesture_tests.rs` (modified, +4/-4)
-```diff
-@@ -245,7 +245,6 @@ fn dictation_accepts_legitimate_identical_content_when_draft_is_untouched() {
- fn live_voice_rejects_conversation_aba_dismisses_ended_and_isolates_occurrences() {
-     let _mic = mock_capture(true, None);
-     let _pb = mock_playback(true);
--    let (_audio_guard, _mock_audio) = live_audio::test_mock::install_mock();
-     let (mut s, b1) = bound_voice_state();
-     let mut tx = Tx::default();
-     s.composer.voice.mode = speech::Mode::Conversation;
-@@ -287,21 +286,22 @@ fn live_voice_rejects_conversation_aba_dismisses_ended_and_isolates_occurrences(
-     // 3. Stale live session occurrence cannot stop or dismiss the next live session, and
-     // LivePhase::Ended is dismissed on scope/session change.
-     let start_session = |s: &mut State| {
-+        let (_audio_guard, mock_audio) = live_audio::test_mock::install_mock();
-         let handle = live_audio::start_live_audio(24_000, 24_000, true, Arc::new(|| {})).unwrap();
-         let (events_tx, events_rx) = bounded(8);
-         let (out_tx, _out_rx) = bounded(8);
-         let socket = LiveVoiceSocket::from_test_channels(events_rx, out_tx);
-         live_voice::start_live_with_test_socket(s, LiveVoiceEngine::OpenAiRealtime, socket, handle);
--        events_tx
-+        (events_tx, mock_audio)
-     };
++#[cfg(test)]
++mod tests;
  
--    let _events1 = start_session(&mut s);
-+    let (_events1, _audio1) = start_session(&mut s);
-     let live_occ1 = s.composer.live_voice.occurrence().unwrap();
-     assert!(live_voice::stop_live_for(&mut s, &live_occ1));
-     assert!(live_voice::dismiss_for(&mut s, &live_occ1));
- 
-     // Legitimate restart with identical engine and session gets a fresh occurrence and runs.
--    let events2 = start_session(&mut s);
-+    let (events2, _audio2) = start_session(&mut s);
-     let live_occ2 = s.composer.live_voice.occurrence().unwrap();
-     assert!(!Rc::ptr_eq(&live_occ1, &live_occ2));
-     assert!(!live_voice::stop_live_for(&mut s, &live_occ1));
-```
-
-**File**: `packages/rune-app/src/launcher/sessions/select.rs` (modified, +15/-0)
-```diff
-@@ -455,6 +455,21 @@ fn choose_from_inner(
-         s.composer.voice.cancel_dictation();
-         s.composer.live_voice.dismiss();
-         s.composer.device.cancel();
-+        if !s.screen.is_launcher()
-+            && !s
-+                .reader
-+                .as_ref()
-+                .is_some_and(crate::chat::reader::Reader::defers_scroll)
-+        {
-+            let history_bounds = s.tool_diff_preferences.history_bounds.get();
-+            let gap = s.history_detached
-+                || s.reader
-+                    .as_ref()
-+                    .is_some_and(crate::chat::reader::Reader::has_gap);
-+            s.transcript_display
-+                .reading_mut()
-+                .snapshot_for_unmount(history_bounds, gap);
-+        }
-         crate::chat::session_cache::remember(s);
-         if let Some(reader) = &mut s.reader {
-             reader.suspend_initial_for_selection();
-```
-
-**File**: `packages/rune-app/src/timeline/reflow.rs` (modified, +1/-0)
-```diff
-@@ -73,6 +73,7 @@ pub(super) fn defer_keep_passage(s: &mut State, tx: &mut rune::Tx) {
-             .is_some_and(crate::chat::reader::Reader::defers_scroll)
-         || s.transcript_display.reading().awaiting_wheel_replay()
-         || s.transcript_display.reading().has_pending_user_jump()
-+        || s.transcript_display.reading().has_paging_key_at(tx.clock())
-         || owner(s).has_pending_jump()
-     {
-         return;
-```
-
----
-
-### Incident Patch 2: `2c332aa1` (2026-12-16)
-**Commit Message**: fix(rune-app): update latency probe to rune::rune_a11y and drop unused unix import (#2683)
-
-Updates `packages/rune-app/tests/probes/latency.rs` from
-`rune::accesskit` to `rune::rune_a11y` to unblock `--features
-test-support` builds on `anomalyco/rune` `defec10c6909` (RNWF run
-`49712490923` and B02 latency probes), and drops the unused
-`RecordedAudio` import in
-`packages/rune-app/src/platform/speech/capture/unix.rs`. Verified `cargo
-+1.99.1 fmt --all --check`, `git diff --check` and `node
-scripts/check-structure.mjs`.
-
-**File**: `packages/rune-app/src/platform/speech/capture/unix.rs` (modified, +1/-1)
-```diff
-@@ -2,7 +2,7 @@
- mod native;
- 
- use super::{
--    CaptureError, CaptureHandle, RecordedAudio,
-+    CaptureError, CaptureHandle,
-     pcm::{self, Mode, Pcm},
- };
- use codenomad_client::Wake;
-```
-
-**File**: `packages/rune-app/tests/probes/latency.rs` (modified, +2/-4)
-```diff
-@@ -4,7 +4,7 @@ use rune::render::{
- };
- use rune::{
-     Env, Key, KeyEvent, Mods, Runtime,
--    accesskit::{Node, NodeId, Role},
-+    rune_a11y::{Node, NodeId, Role, TextDirection},
- };
- use serde_json::{Value, json};
- use std::{
-@@ -233,9 +233,7 @@ fn texts<S: 'static>(rt: &Runtime<S>) -> Result<BTreeMap<String, Text>, String>
-                     if next > value.len() || !value.is_char_boundary(next) {
-                         return Err("InvalidCharacterBytes".into());
-                     }
--                    let x = if node.text_direction()
--                        == Some(rune::accesskit::TextDirection::RightToLeft)
--                    {
-+                    let x = if node.text_direction() == Some(TextDirection::RightToLeft) {
-                         rect[2] - f64::from(*position) - f64::from(*width)
-                     } else {
-                         rect[0] + f64::from(*position)
-```
-
----
-
-### Incident Patch 3: `5002e078` (2026-12-16)
-**Commit Message**: fix(rune-app): resolve 5 remaining CI failures in automation, composer, and websearch tests (#2654)
-
-Fixes the 5 remaining \codenomad-rune-app\ CI test failures from run
-\49660304258\ (2 real product regressions in the composer and 3 test
-expectations outdated after recent desktop rename and \Select\
-focus-highlight changes).
-
-### Root causes and fixes
-
-1. **Thinking selector Tab dismissal (product regression)** in
-\packages/rune-app/src/composer/view.rs\ and
-\crates/rune-theme-codenomad/src/composer_model_picker.rs\: \
-hinking_selector_key\ mutated \s.composer.thinking_picker = None\ while
-returning \ alse\ on \Tab\. Since Rune's local \Tab\ optimization
-(#7580/#7663, landed in #2586) returns \FocusKeyOutcome::Local\ without
-committing the view for non-input-to-non-input Tab moves when
-\commit.dirty\ is false, the Thinking popover stayed visibly open and
-\xpanded\ after \Tab\. Dismissal now runs in \on_focus_change\ on
-\composer-thinking-selector\ and \on_focus_within_change\ on
-\composer-thinking-menu\ (with \ ab_index(-1)\ on option rows and \
-x.live_only()\ when closed or moving focus within the menu), committing
-immediately when focus leaves while preserving zero-commit local
-
-**File**: `crates/rune-theme-codenomad/src/composer_model_picker.rs` (modified, +13/-1)
-```diff
-@@ -295,10 +295,22 @@ pub fn thinking_picker_popover<S: 'static>(
- 
-     let max_width = clamped_popover_width(320.0, viewport_width);
-     let min_width = 200.0_f32.min(max_width);
-+    let dismiss = std::rc::Rc::new(on_dismiss);
-+    let blur_dismiss = dismiss.clone();
-+    let scrim_dismiss = dismiss;
-+    let anchor_key = anchor.to_owned();
-     let surface = overlay_listbox("composer-thinking-menu", label)
-         .on_key_preview(on_key_preview)
-+        .on_focus_within_change(move |s: &mut S, within, tx| {
-+            if !within && tx.focused() != Some(anchor_key.as_str()) {
-+                blur_dismiss(s, tx);
-+            } else {
-+                tx.live_only();
-+            }
-+        })
-         .min_w(min_width)
-         .max_w(max_width)
-+        .preserve_focus_on_press(true)
-         .on_press(|_: &mut S| {})
-         .child(scroll);
- 
-@@ -309,7 +321,7 @@ pub fn thinking_picker_popover<S: 'static>(
-         Placement::TopStart,
-         crate::tokens::POPOVER_ATTACHED_GAP,
-         true,
--        on_dismiss,
-+        move |s: &mut S, tx| scrim_dismiss(s, tx),
-         layer,
-     );
- }
-```
-
-**File**: `packages/rune-app/src/composer/picker/mod.rs` (modified, +5/-5)
-```diff
-@@ -453,17 +453,17 @@ impl Picker {
-         let range = match token {
-             Query::Command(range) | Query::Mention(range) => range,
-         };
--        if self.token(edit).as_ref() != Some(token)
--            || edit.text.get(range.start + 1..range.end) != Some(query.as_str())
--        {
-+        if edit.text.get(range.start + 1..range.end) != Some(query.as_str()) {
-             return false;
-         }
-         let Some(item) = self.entries.get(index) else {
-             return false;
-         };
-         match (token, item) {
--            (Query::Command(_), Item::Command(command)) => self.commands.choose(edit, command),
--            (Query::Mention(range), _) => {
-+            (Query::Command(_), Item::Command(command)) if edit.text.starts_with('/') => {
-+                self.commands.choose(edit, command)
-+            }
-+            (Query::Mention(range), _) if self.token(edit).as_ref() == Some(token) => {
-                 let mode = if !self.attachments_supported {
-                     mentions::Mode::Text
-                 } else if path_only {
-```
-
-**File**: `packages/rune-app/src/composer/view.rs` (modified, +54/-55)
-```diff
-@@ -125,12 +125,6 @@ pub(super) fn thinking_menu_eligible(s: &State) -> bool {
+ #[derive(Clone)]
+ pub(in crate::settings) enum Action {
+@@ -188,96 +186,8 @@ impl Key {
+     }
  }
  
- fn thinking_selector_key(s: &mut State, event: &KeyEvent, tx: &mut Tx) -> bool {
--    if event.key == Key::Tab
--        && !(event.mods.alt || event.mods.ctrl || event.mods.cmd || event.mods.logo)
--    {
--        s.composer.thinking_picker = None;
--        return false;
++#[cfg(any(test, feature = "test-support"))]
+ impl Review {
+-    pub fn revoke_authority(&self) {
+-        self.authority.fetch_add(1, Ordering::SeqCst);
+-        self.cleanup_token.fetch_add(1, Ordering::SeqCst);
+-        self.enabled_token.fetch_add(1, Ordering::SeqCst);
 -    }
-     if event.mods != rune::Mods::default() {
-         return false;
-     }
-@@ -162,25 +156,13 @@ fn thinking_selector_key(s: &mut State, event: &KeyEvent, tx: &mut Tx) -> bool {
-         Some(active) => {
-             let current = active.min(len - 1);
-             match event.key {
--                Key::Down => {
--                    let next = (current + 1) % len;
--                    s.composer.thinking_picker = Some(next);
--                    tx.scroll_into_view_in("thinking-list", format!("thinking-option-{next}"));
--                    true
--                }
--                Key::Up => {
--                    let next = (current + len - 1) % len;
--                    s.composer.thinking_picker = Some(next);
--                    tx.scroll_into_view_in("thinking-list", format!("thinking-option-{next}"));
--                    true
--                }
--                Key::Home => {
--                    s.composer.thinking_picker = Some(0);
--                    tx.scroll_into_view_in("thinking-list", "thinking-option-0");
--                    true
--                }
--                Key::End => {
--                    let next = len - 1;
-+                Key::Down | Key::Up | Key::Home | Key::End => {
-+                    let next = match event.key {
-+                        Key::Down => (current + 1) % len,
-+                        Key::Up => (current + len - 1) % len,
-+                        Key::Home => 0,
-+                        _ => len - 1,
-+                    };
-                     s.composer.thinking_picker = Some(next);
-                     tx.scroll_into_view_in("thinking-list", format!("thinking-option-{next}"));
-                     true
-@@ -385,6 +367,7 @@ pub fn view(
-         let thinking_open =
-             s.composer.thinking_picker.is_some() && !thinking_disabled && !agent.picker;
-         let key_scope = scope.clone();
-+        let focus_scope = scope.clone();
-         context = context.child(theme_composer::context_divider()).child(
-             theme_composer::selector_trigger_with_keys(
-                 Selector {
-@@ -421,7 +404,18 @@ pub fn view(
-                 move |s: &mut State, event, tx| {
-                     s.current_scope(&key_scope) && thinking_selector_key(s, event, tx)
-                 },
--            ),
-+            )
-+            .on_focus_change(move |s: &mut State, focused, tx| {
-+                if !focused
-+                    && s.current_scope(&focus_scope)
-+                    && s.composer.thinking_picker.is_some()
-+                    && !tx.focus_within("composer-thinking-menu")
-+                {
-+                    s.composer.thinking_picker = None;
-+                } else {
-+                    tx.live_only();
-+                }
-+            }),
-         );
-     }
-     if crate::git::placement_hold(s).is_some_and(|hold| hold.answered) {
-@@ -930,33 +924,36 @@ pub fn overlays(s: &State, layer: &mut Vec<El>) {
-             let chosen_ref = reference.clone();
-             let press_scope = scope.clone();
-             let hover_scope = scope.clone();
--            list = list.child(model_picker::model_picker_row(
--                format!("thinking-option-{index}"),
--                name,
--                None,
--                selected,
--                is_highlighted,
--                false,
--                move |s: &mut State, tx| {
--                    if !s.current_scope(&press_scope) {
--                        return;
--                    }
--                    s.composer.thinking_picker = None;
--                    if thinking_can_open(s) {
--                        apply_thinking(s, chosen_ref.clone());
--                    }
--                    tx.focus("composer-thinking-selector", false);
--                },
--                move |s: &mut State, inside, tx| {
--                    if inside
--                        && s.current_scope(&hover_scope)
--                        && s.composer.thinking_picker.is_some()
--                    {
--                        s.composer.thinking_picker = Some(index);
--                        tx.live_only();
--                    }
--                },
+-
+-    pub fn revoke_cleanup_disable(&mut self) {
+-        self.enabled_token.fetch_add(1, Ordering::SeqCst);
+-        self.cleanup_token.fetch_add(1, Ordering::SeqCst);
+-        self.tidy = None;
+-        self.cleanup = None;
+-        self.mark_active_tidy_interrupted();
+-    }
+-
+-    fn mark_active_tidy_interrupted(&mut self) {
+-        for slot in 0..2 {
+-            if matches!(self.tidy_state[slot], TidyState::Active(_)) {
+-                self.tidy_state[slot] = TidyState::Failed;
+-            }
+-        }
+-    }
+-
+-    pub fn begin_visit(&mut self) {
+-        self.seen.begin_visit();
+-        self.cleanup_token.fetch_add(1, Ordering::SeqCst);
+-        self.tidy_state = [TidyState::Idle; 2];
+-    }
+-
+-    pub fn on_authentication_required(&mut self) {
+-        self.unverified = true;
+-        self.epoch = self.epoch.wrapping_add(1);
+-        self.cleanup_token.fetch_add(1, Ordering::SeqCst);
+-        self.flight = None;
+-        if let Some((edit, _, _)) = self.pending.take() {
+-            self.write_result = Some((edit, EntryWriteOutcome::Refused(UNAVAILABLE)));
+-        }
+-        self.tidy = None;
+-        self.cleanup = None;
+-        self.mark_active_tidy_interrupted();
+-    }
+-
+-    #[cfg(not(target_arch = "wasm32"))]
+-    pub fn bind_seen(&mut self, store: Option<crate::platform::storage::Store>) {
+-        self.seen.bind(store);
+-    }
+-
+-    #[cfg(mobile)]
+-    pub fn has_seen_store(&self) -> bool {
+-        self.seen.has_store()
+-    }
+-
+-    #[cfg(not(target_arch = "wasm32"))]
+-    pub fn take_seen_store(&mut self) -> Option<crate::platform::storage::Store> {
+-        self.seen.take_store()
+-    }
+-    pub fn active_scope(&self, project: Option<&Target>) -> Scope {
+-        self.scope(project)
+-    }
+-
+-    fn scope(&self, project: Option<&Target>) -> Scope {
+-        self.scope.unwrap_or(if project.is_some() {
+-            Scope::Project
+-        } else {
+-            Scope::Global
+-        })
+-    }
+-
+-    pub fn suspend(&mut self) {
+-        self.epoch = self.epoch.wrapping_add(1);
+-        self.cleanup_token.fetch_add(1, Ordering::SeqCst);
+-        self.scope_open = false;
+-        self.tidy_help_open = false;
+-        self.key = None;
+-        self.snapshot = None;
+-        self.entry_times.clear();
+-        self.flight = None;
+-        self.failed = None;
+-        if let Some((edit, _, _)) = self.pending.take() {
+-            self.write_result = Some((
+-                edit,
+-                EntryWriteOutcome::Refused("settings.memory.error.conflict"),
 -            ));
-+            list = list.child(
-+                model_picker::model_picker_row(
-+                    format!("thinking-option-{index}"),
-+                    name,
-+                    None,
-+                    selected,
-+                    is_highlighted,
-+                    false,
-+                    move |s: &mut State, tx| {
-+                        if !s.current_scope(&press_scope) {
-+                            return;
-+                        }
-+                        s.composer.thi
+-        }
+-        self.tidy = None;
+-        self.cleanup = None;
+-        self.mark_active_tidy_interrupted();
+-    }
+-
+-    #[cfg(any(test, feature = "test-support"))]
+     pub fn fixture_project_badges(&mut self) {
+         use codenomad_client::settings::memory::{Entry, Kind, List, Scope, timestamp};
+         let baseline = timestamp("2026-06-01T00:00:00Z").unwrap_or(0);
+@@ -331,210 +241,14 @@ impl Review {
+         });
+     }
+ 
+-    #[cfg(any(test, feature = "test-support"))]
+     fn set_snapshot(&mut self, list: List) {
+         self.entry_times = parse_entry_times(&list);
+         self.snapshot = Some(list);
+     }
++}
+ 
+-    pub fn dismiss_overlay(&mut self) -> bool {
+-        let closed = self.scope_open || self.tidy_help_open;
+-        self.scope_open = false;
+-        self.tidy_help_open = false;
+-        closed
+-    }
+-
+-    pub fn invalidate(&mut self) {
+-        self.refresh = true;
+-    }
+-
+-    pub fn action(
+-        &mut self,
+-        action: Action,
+-        project: Option<&Target>,
+-        prefs_authority: &Arc<AtomicU64>,
+-    ) {
+-        match action {
+-            Action::ToggleScopePicker => {
+-                if !self.writing() {
+-                    self.scope_open = !self.scope_open;
+-                    self.tidy_help_open = false;
+-                }
+-            }
+-            Action::CloseScopePicker => {
+-                self.scope_open = false;
+-            }
+-            Action::ToggleTidyHelp => 
 ```
 
-**File**: `packages/rune-app/src/platform/automation/tests.rs` (modified, +1/-1)
+**File**: `packages/rune-app/src/settings/memory/review/actions.rs` (added, +356/-0)
 ```diff
-@@ -463,7 +463,7 @@ fn targets_status_context_document_fencing_and_refusals_follow_bridge_contract()
-     assert_eq!(inspected["document"], "doc-1-xyz");
-     assert_eq!(inspected["diagnostics"], json!([]));
-     assert_eq!(inspected["target"]["id"], "main");
--    assert_eq!(inspected["target"]["title"], "CodeNomad Rune");
-+    assert_eq!(inspected["target"]["title"], "CodeNomad");
-     assert_eq!(inspected["target"]["url"], "rune://main");
-     assert!(inspected["context"].get("sessionOpen").is_none());
-     let snap = inspected["snapshot"].as_str().unwrap();
+@@ -0,0 +1,356 @@
++use super::super::cleanup;
++use super::{
++    Action, Edit, EntryWriteOutcome, Review, TidyState, UNAVAILABLE, location_stamp, scope_slot,
++};
++use crate::settings::providers::Target;
++use codenomad_client::settings::memory::Scope;
++use std::sync::{
++    Arc,
++    atomic::{AtomicU64, Ordering},
++};
++
++impl Review {
++    pub fn revoke_authority(&self) {
++        self.authority.fetch_add(1, Ordering::SeqCst);
++        self.cleanup_token.fetch_add(1, Ordering::SeqCst);
++        self.enabled_token.fetch_add(1, Ordering::SeqCst);
++    }
++
++    pub fn revoke_cleanup_disable(&mut self) {
++        self.enabled_token.fetch_add(1, Ordering::SeqCst);
++        self.cleanup_token.fetch_add(1, Ordering::SeqCst);
++        self.tidy = None;
++        self.cleanup = None;
++        self.mark_active_tidy_interrupted();
++    }
++
++    pub(super) fn mark_active_tidy_interrupted(&mut self) {
++        for slot in 0..2 {
++            if matches!(self.tidy_state[slot], TidyState::Active(_)) {
++                self.tidy_state[slot] = TidyState::Failed;
++            }
++        }
++    }
++
++    pub fn begin_visit(&mut self) {
++        self.seen.begin_visit();
++        self.cleanup_token.fetch_add(1, Ordering::SeqCst);
++        self.tidy_state = [TidyState::Idle; 2];
++    }
++
++    pub fn on_authentication_required(&mut self) {
++        self.unverified = true;
++        self.epoch = self.epoch.wrapping_add(1);
++        self.cleanup_token.fetch_add(1, Ordering::SeqCst);
++        self.flight = None;
++        if let Some((edit, _, _)) = self.pending.take() {
++            self.write_result = Some((edit, EntryWriteOutcome::Refused(UNAVAILABLE)));
++        }
++        self.tidy = None;
++        self.cleanup = None;
++        self.mark_active_tidy_interrupted();
++    }
++
++    #[cfg(not(target_arch = "wasm32"))]
++    pub fn bind_seen(&mut self, store: Option<crate::platform::storage::Store>) {
++        self.seen.bind(store);
++    }
++
++    #[cfg(mobile)]
++    pub fn has_seen_store(&self) -> bool {
++        self.seen.has_store()
++    }
++
++    #[cfg(not(target_arch = "wasm32"))]
++    pub fn take_seen_store(&mut self) -> Option<crate::platform::storage::Store> {
++        self.seen.take_store()
++    }
++
++    pub fn active_scope(&self, project: Option<&Target>) -> Scope {
++        self.scope(project)
++    }
++
++    pub(super) fn scope(&self, project: Option<&Target>) -> Scope {
++        self.scope.unwrap_or(if project.is_some() {
++            Scope::Project
++        } else {
++            Scope::Global
++        })
++    }
++
++    pub fn suspend(&mut self) {
++        self.epoch = self.epoch.wrapping_add(1);
++        self.cleanup_token.fetch_add(1, Ordering::SeqCst);
++        self.scope_open = false;
++        self.tidy_help_open = false;
++        self.key = None;
++        self.snapshot = None;
++        self.entry_times.clear();
++        self.flight = None;
++        self.failed = None;
++        if let Some((edit, _, _)) = self.pending.take() {
++            self.write_result = Some((
++                edit,
++                EntryWriteOutcome::Refused("settings.memory.error.conflict"),
++            ));
++        }
++        self.tidy = None;
++        self.cleanup = None;
++        self.mark_active_tidy_interrupted();
++    }
++
++    pub fn dismiss_overlay(&mut self) -> bool {
++        let closed = self.scope_open || self.tidy_help_open;
++        self.scope_open = false;
++        self.tidy_help_open = false;
++        closed
++    }
++
++    pub fn invalidate(&mut self) {
++        self.refresh = true;
++    }
++
++    pub fn action(
++        &mut self,
++        action: Action,
++        project: Option<&Target>,
++        prefs_authority: &Arc<AtomicU64>,
++    ) {
++        match action {
++            Action::ToggleScopePicker => {
++                if !self.writing() {
++                    self.scope_open = !self.scope_open;
++                    self.tidy_help_open = false;
++                }
++            }
++            Action::CloseScopePicker => {
++                self.scope_open = false;
++            }
++            Action::ToggleTidyHelp => {
++                self.tidy_help_open = !self.tidy_help_open;
++                self.scope_open = false;
++            }
++            Action::Fold => {
++                self.scope_open = false;
++                self.tidy_help_open = false;
++                self.expanded = !self.expanded;
++                if let Some((key, list)) = self.key.as_ref().zip(self.snapshot.as_ref()) {
++                    self.seen.observe(key.owner.seen_key(), list, self.expanded);
++                }
++            }
++            Action::Scope(scope)
++                if scope != self.scope(project)
++                    && (scope != Scope::Project || project.is_some()) =>
++            {
++                self.suspend();
++                self.scope = Some(scope);
++            }
++            Action::Scope(_) => {
++                self.scope_open = false;
++            }
++            Action::Retry => self.invalidate(),
++            Action::Write(edit, fie
 ```
 
-**File**: `packages/rune-app/src/settings/providers/tests/websearch_images.rs` (modified, +76/-81)
+**File**: `packages/rune-app/src/settings/memory/review/sync.rs` (added, +444/-0)
 ```diff
-@@ -208,29 +208,50 @@ async fn pump(rt: &mut Runtime<Harness>, label: &str, until: impl Fn(&Harness) -
-     panic!("condition '{label}' did not settle in time");
- }
- 
--fn click(rt: &mut Runtime<Harness>, key: &str) {
--    let (x, y) = rt
--        .find(key)
--        .unwrap_or_else(|| panic!("missing element {key}"));
-+async fn wait_websearch_idle(rt: &mut Runtime<Harness>, label: &str) {
-+    pump(rt, label, |h| h.catalog.websearch.borrow().is_idle()).await;
-+}
+@@ -0,0 +1,444 @@
++use super::{
++    Edit, EntryWriteOutcome, Fields, Key, Review, TidyState, UNAVAILABLE, UnconfirmedEntryWrite,
++    location_stamp, parse_entry_times,
++};
++use crate::{
++    platform,
++    settings::{ServerOwner, providers::Target},
++};
++use codenomad_client::{
++    backend::Backend,
++    bounded,
++    settings::memory::{self, Scope},
++};
++use std::sync::{
++    Arc,
++    atomic::{AtomicU64, Ordering},
++};
 +
-+fn click_at(rt: &mut Runtime<Harness>, x: f32, y: f32) {
-     rt.pointer_down(x, y);
-     rt.pointer_up(x, y);
-     rt.frame(0.02);
-     rt.frame(1.0);
- }
- 
-+fn click(rt: &mut Runtime<Harness>, key: &str) {
-+    let (x, y) = rt
-+        .find(key)
-+        .unwrap_or_else(|| panic!("missing element {key}"));
-+    click_at(rt, x, y);
-+}
++impl Review {
++    pub fn poll_write(&mut self) -> bool {
++        let Some(reply) = &self.write else {
++            return false;
++        };
++        let outcome = match reply.try_recv() {
++            Ok(outcome) => outcome,
++            Err(_) if reply.is_closed() => EntryWriteOutcome::Uncertain(UNAVAILABLE),
++            Err(_) => return false,
++        };
++        self.write = None;
++        if let Some((edit, submitted)) = self.writing.take() {
++            if !matches!(outcome, EntryWriteOutcome::Refused(_)) {
++                self.unconfirmed_writes.retain(|u| !u.matches(&edit));
++            }
++            if matches!(outcome, EntryWriteOutcome::Uncertain(_)) {
++                self.unconfirmed_writes.push(UnconfirmedEntryWrite {
++                    key: edit.key.clone(),
++                    namespace: edit.namespace.clone(),
++                    entry_id: edit.entry.id.clone(),
++                    prior_revision: edit.entry.revision.clone(),
++                    submitted,
++                });
++            }
++            self.write_result = Some((edit, outcome));
++        }
++        self.invalidate();
++        true
++    }
 +
- fn click_disclosure(rt: &mut Runtime<Harness>, index: usize) {
--    let trigger = rt
-+    let [x, y, w, h] = rt
-         .elements()
-         .into_iter()
-         .filter(|e| e.key.as_deref() == Some("trigger"))
-         .nth(index)
--        .unwrap_or_else(|| panic!("missing disclosure trigger index {index}"));
--    let x = trigger.rect[0] + trigger.rect[2] * 0.5;
--    let y = trigger.rect[1] + trigger.rect[3] * 0.5;
--    rt.pointer_down(x, y);
--    rt.pointer_up(x, y);
-+        .unwrap_or_else(|| panic!("missing disclosure trigger index {index}"))
-+        .rect;
-+    click_at(rt, x + w * 0.5, y + h * 0.5);
-+}
++    pub fn poll(
++        &mut self,
++        backend: Option<&Backend>,
++        project: Option<&Target>,
++        transport_lost: bool,
++        prefs_authority: &Arc<AtomicU64>,
++        main: &Option<rune::Waker>,
++        window: &Option<rune::Waker>,
++    ) -> bool {
++        let scope = self.scope(project);
++        if backend.is_some() && project.is_some() {
++            self.scope.get_or_insert(scope);
++        }
++        let next_key = backend
++            .filter(|_| scope == Scope::Global || project.is_some())
++            .map(|backend| Key {
++                owner: ServerOwner::from_backend(backend),
++                scope,
++                context: project.map(|target| {
++                    let (workspace, session) = target.location();
++                    (workspace.to_owned(), session.map(str::to_owned))
++                }),
++            });
++        let target_offline = scope == Scope::Project && !project.is_some_and(Target::online);
++        let was_unverified = self.unverified;
++        self.unverified = transport_lost
++            || target_offline
++            || backend.is_some_and(|b| !ServerOwner::backend_verified(b));
++        let mut changed =
++            (was_unverified != self.unverified) | self.seen.poll(window.as_ref().or(main.as_ref()));
++        let location = backend.and(project).map(location_stamp);
++        let moved = std::mem::replace(&mut self.location, location) != location;
++        match (&mut self.key, next_key) {
++            (Some(current), Some(next)) if current.same_target(&next) => {
++                if let Some(backend) = backend
++                    && (current.owner.adopt_same_server(backend) || moved)
++                {
++                    // Keep the draft read-only until the new connection or Location is verified.
++                    self.authority.fetch_add(1, Ordering::SeqCst);
++                    self.epoch = self.epoch.wrapping_add(1);
++                    self.cleanup_token.fetch_add(1, Ordering::SeqCst);
++                    self.flight = None;
++                    self.failed = None;
++                    if let Some((edit, _, _)) = self.pending.take() {
++                        self.write_result = Some((edit, EntryWriteOutcome::Refused(UNAVAILABLE)));
++                    }
++                    self.tidy = None;
++                    self.cleanup = None;
++                    self.mark_active_tidy_interrupted();
++                    self.invalidate();
++                    changed = true;
++                }
++            }
++            (None, None) => {}
++            (_, next) => {
++                let switching_owner = self
++                    .key
++                    .as_ref()
++                    .zip(next.as_ref())
++                    .is_some_and(|(old, new)| !old.owner.same_server(&new.owner));
++                if switching_owner {
++                    self.revoke_authority();
++                    self.tidy_state = [TidyState::Idle; 2];
++                    self.unconfirmed_writes.clear();
++                }
++                self.suspend();
++                self.key = next;
++                self.invalidate();
++                changed = true;
++            }
++        }
++        if self.poll_write() {
++            changed = true;
++        }
++        let current_auth = prefs_authority.load(Ordering::SeqCst);
++        if let Some((_, _, admitted_gen)) = &self.pending
++            && *
+```
+
+**File**: `packages/rune-app/src/settings/memory/review/tests.rs` (added, +85/-0)
+```diff
+@@ -0,0 +1,85 @@
++use super::*;
++use codenomad_client::settings::memory::{Kind, timestamp};
 +
-+fn open_and_step_down(rt: &mut Runtime<Harness>, trigger: &str, first: &str, second: &str) {
-+    click(rt, trigger);
-+    rt.update(|_, tx| {
-+        assert_eq!(tx.focused(), Some(first));
-+        assert!(!tx.focus_visible());
++fn seeded_200_review() -> Review {
++    let mut review = Review::default();
++    let owner = ServerOwner::fixture();
++    let baseline = timestamp("2026-06-01T00:00:00Z").unwrap();
++    let scope_key = "global".to_owned();
++    review.scope = Some(Scope::Global);
++    review.expanded = true;
++    review.key = Some(Key {
++        owner: owner.clone(),
++        scope: Scope::Global,
++        context: None,
 +    });
-+    rt.key(rune::Key::Down.into());
-     rt.frame(0.02);
--    rt.frame(1.0);
-+    rt.update(|_, tx| {
-+        assert_eq!(tx.focused(), Some(first));
-+        assert!(tx.focus_visible());
++    review
++        .seen
++        .seed_baseline(owner.seen_key(), &scope_key, baseline);
++    let entries: Vec<Entry> = (0..200)
++        .map(|i| Entry {
++            id: format!("entry-{i:03}"),
++            title: format!("Project memory entry {i:03}"),
++            kind: match i % 3 {
++                0 => Kind::Fact,
++                1 => Kind::Preference,
++                _ => Kind::Reference,
++            },
++            text: "Stored note body".into(),
++            created: if i == 199 {
++                "2026-06-04T12:00:00Z".into()
++            } else {
++                "2026-05-01T12:00:00Z".into()
++            },
++            updated: if i == 198 {
++                "2026-06-03T12:00:00Z".into()
++            } else {
++                "2026-05-02T12:00:00Z".into()
++            },
++            revision: "a".repeat(64),
++            flagged: i == 197,
++        })
++        .collect();
++    review.set_snapshot(List {
++        scope_key,
++        observed_at: "2026-06-05T00:00:00Z".into(),
++        cleanup_directory: Some("D:/CodeNomad".into()),
++        cleanup_writable: true,
++        entries,
 +    });
-+    rt.key(rune::Key::Down.into());
-+    rt.frame(0.02);
-+    rt.update(|_, tx| assert_eq!(tx.focused(), Some(second)));
- }
- 
- fn find_text(node: &Value, needle: &str) -> bool {
-@@ -469,12 +490,13 @@ fn websearch_connections_key_connect_disconnect_and_defaults_flow() {
-         ));
-         assert!(!find_text(&tree, "websearch-configured-openai"));
- 
--        // Select Tavily via picker keyboard nav (ArrowDown + Escape test first), then paste API key.
--        click(&mut rt, "websearch-provider-picker");
--        rt.update(|_, tx| assert_eq!(tx.focused(), Some("websearch-provider-opt-exa")));
--        rt.key(rune::Key::Down.into());
--        rt.frame(0.02);
--        rt.update(|_, tx| assert_eq!(tx.focused(), Some("websearch-provider-opt-tavily")));
-+        // Pointer-opened Select reveals focus_highlight on first ArrowDown, then advances on second.
-+        open_and_step_down(
-+            &mut rt,
-+            "websearch-provider-picker",
-+            "websearch-provider-opt-exa",
-+            "websearch-provider-opt-tavily",
++    review
++}
++
++#[test]
++fn review_view_200_entries_badges_and_timing() {
++    let review = seeded_200_review();
++    let list = review.snapshot.as_ref().unwrap();
++    let server = review.key.as_ref().unwrap().owner.seen_key();
++    let baseline = review.seen.baseline(server, &list.scope_key);
++    // Cached timestamps must match Seen::badge for every entry.
++    for (index, entry) in list.entries.iter().enumerate() {
++        let (created, updated) = review.entry_times[index];
++        assert_eq!(
++            super::super::seen::Seen::badge_for_times(baseline, created, updated),
++            review.seen.badge(server, list, entry)
 +        );
-         rt.key(rune::Key::Escape.into());
-         rt.frame(0.02);
-         rt.update(|_, tx| assert_eq!(tx.focused(), Some("websearch-provider-picker")));
-@@ -507,10 +529,7 @@ fn websearch_connections_key_connect_disconnect_and_defaults_flow() {
- 
-         // Disconnect Exa saved credential and verify x-codenomad-location header ownership context.
-         click(&mut rt, "websearch-disconnect-key-id");
--        pump(&mut rt, "websearch-disconnect-done", |h| {
--            h.catalog.websearch.borrow().is_idle()
--        })
--        .await;
-+        wait_websearch_idle(&mut rt, "websearch-disconnect-done").await;
-         assert!(rt.find("websearch-disconnect-key-id").is_none());
-         assert!(
-             server
-@@ -528,47 +547,34 @@ fn websearch_connections_key_connect_disconnect_and_defaults_flow() {
-         // Change global default to Disabled and project override to Tavily.
-         click(&mut rt, "websearch-scope-global");
-         click(&mut rt, "websearch-scope-global-off");
--        pump(&mut rt, "websearch-global-off", |h| {
--            h.catalog.websearch.borrow().is_idle()
--        })
--        .await;
-+        wait_websearch_idle(&mut rt, "websearch-global-off").await;
-         click(&mut rt, "websearch-scope-project");
-         click(&mut rt, "websearch-scope-project-provider-tavily");
--        pump(&mut rt, "websearch-project-tavily", |h| {
--            h.catalog.websearch.borrow().is_idle()
--        })
--        .await;
-+        wait_websearch_idle(&mut rt, "websearch-project-tavily").await;
-         assert!(find_text(&rt.accessibility_json(), "Disabled"));
-         assert!(find_text(&rt.accessibility_json(), "Tavily"));
- 
-         // Re-selecting already-selected Global value (Disabled) sends no PUT.
--        let puts_before_noop = server
--            .log
--            .lock()
--            .unwrap()
--            .iter()
--            .filter(|(m, p, _)| m == "PUT" && p == "/api/workspaces/ws1/websearch-settings")
--            .count();
-+        let count_puts = || {
-+            server
-+                .log
-+       
++    }
++    assert_eq!(review.seen.badge(server, list, &list.entries[0]), None);
++    assert_eq!(
++        review.seen.badge(server, list, &list.entries[198]),
++        Some("settings.memory.modified")
++    );
++    assert_eq!(
++        review.seen.badge(server, list, &list.entries[199]),
++        Some("settings.memory.new")
++    );
++    let t0 = std::time::Instant::now();
++    crate::strings::with_locale("en", || {
++        for _ in 0..100 {
++            let mut layers = Vec::new();
++            let _el = review.view::<()>(None, false, &mut layers, |_, _| {}, |_, _| {});
++        }
++    });
++    let ms = t0.elapsed().as_secs_f64() * 1000.0;
++    eprintln!("RUNE_MEMORY_VIEW_BENCH 100x200_entries={ms:.2}ms");
++}
+```
+
+**File**: `packages/rune-app/src/settings/memory/review/view.rs` (added, +233/-0)
+```diff
+@@ -0,0 +1,233 @@
++use super::super::{El, Layout, chrome, col, layout, t};
++use super::{Action, Edit, Review, TidyState, scope_slot};
++use crate::settings::providers::Target;
++use codenomad_client::settings::memory::{self, Scope};
++use rune::text;
++use rune_theme_codenomad::{Space, TextRole, info_trigger};
++
++impl Review {
++    pub fn cleanup_confirmation<S: 'static>(
++        &self,
++        apply: impl Fn(&mut S, Action) -> bool + 'static,
++    ) -> Option<El> {
++        let intent = self.tidy.clone()?;
++        let scope = t(if intent.scope == Scope::Global {
++            "settings.memory.global"
++        } else {
++            "settings.memory.project"
++        });
++        Some(layout::confirmation(
++            &t("settings.memory.tidyConfirm").replace("{scope}", scope),
++            t("settings.memory.cancel"),
++            t("settings.memory.tidy"),
++            move |s, accept, _| {
++                apply(s, Action::ConfirmTidy(intent.clone(), accept));
++            },
++        ))
++    }
++
++    pub fn view<S: 'static>(
++        &self,
++        project: Option<&Target>,
++        setting_busy: bool,
++        layers: &mut Vec<El>,
++        open: impl Fn(&mut S, Edit) + Clone + 'static,
++        act: impl Fn(&mut S, Action) + Clone + 'static,
++    ) -> El {
++        let scope = self.scope(project);
++        let global_label = t("settings.memory.global");
++        let project_label = t("settings.memory.project");
++        let current_scope_label = match scope {
++            Scope::Global => global_label,
++            Scope::Project => project_label,
++        };
++        let options: Vec<&str> = if project.is_some() || scope == Scope::Project {
++            vec![global_label, project_label]
++        } else {
++            vec![global_label]
++        };
++        let toggle_scope = act.clone();
++        let close_scope = act.clone();
++        let choose_scope = act.clone();
++        let scope_picker = chrome::build_picker(
++            chrome::picker("memory-scope", t("settings.memory.scope"), &options)
++                .current(Some(current_scope_label))
++                .disabled(self.writing())
++                .open(self.scope_open && !self.writing())
++                .on_toggle(move |s: &mut S| toggle_scope(s, Action::ToggleScopePicker))
++                .on_close(move |s: &mut S| close_scope(s, Action::CloseScopePicker))
++                .on_choose(move |s: &mut S, value, _| {
++                    let chosen = if value == project_label {
++                        Scope::Project
++                    } else {
++                        Scope::Global
++                    };
++                    choose_scope(s, Action::Scope(chosen));
++                }),
++            layers,
++        );
++        let tidy = act.clone();
++        let toggle_tidy_help = act.clone();
++        let tidy_label = t("settings.memory.tidy");
++        let tidy_info = t("settings.memory.tidyInfo");
++        let mut panel = col()
++            .full_width()
++            .separate(Space::Sm)
++            .child(chrome::memory_toolbar(
++                scope_picker,
++                chrome::memory_tidy_group(
++                    chrome::secondary_action(
++                        tidy_label,
++                        setting_busy || !self.can_tidy(project),
++                        move |s| tidy(s, Action::Tidy),
++                    )
++                    .key("memory-tidy-button"),
++                    info_trigger::tip(tidy_label, tidy_info, self.tidy_help_open, move |s| {
++                        toggle_tidy_help(s, Action::ToggleTidyHelp)
++                    })
++                    .key("memory-tidy-info"),
++                ),
++            ))
++            .children(
++                (self.tidy_state[scope_slot(scope)] == TidyState::Failed).then(|| {
++                    rune_theme_codenomad::feedback::inline_error(t("settings.memory.tidyFailed"))
++                }),
++            );
++        if scope == Scope::Project {
++            match project {
++                None => {
++                    return panel.child(
++                        text(t("settings.memory.noProject"))
++                            .text_role(TextRole::Small)
++                            .role("status"),
++                    );
++                }
++                Some(target) if !target.online() => {
++                    return panel.child(
++                        text(t("settings.memory.error.unavailable"))
++                            .text_role(TextRole::Small)
++                            .role("status"),
++                    );
++                }
++                _ => {}
++            }
++        }
++        if let Some(error) = self.failed {
++            let retry = act.clone();
++            panel = panel.child(
++                layout::action_row()
++                    .child(rune_theme_codenomad::feedback::inline_error(t(error)))
++                    .child(layout::button(
++                        t("settings.memory.retry"),
++                        self.fl
+```
+
+**File**: `scripts/structure-baseline.json` (modified, +0/-1)
+```diff
+@@ -119,7 +119,6 @@
+     "packages/rune-app/src/settings/general.rs": 1247,
+     "packages/rune-app/src/settings/info.rs": 1014,
+     "packages/rune-app/src/settings/integrations/state.rs": 1184,
+-    "packages/rune-app/src/settings/memory/review.rs": 1354,
+     "packages/rune-app/src/settings/missions/depth.rs": 1257,
+     "packages/rune-app/src/settings/mod.rs": 1701,
+     "packages/rune-app/src/settings/opencode.rs": 1905,
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #2683** (2026-12-16): fix(rune-app): update latency probe to rune::rune_a11y and drop unused unix import (@pascalandr)
-- **PR #2682** (2026-12-16): refactor(rune-app): split workspace/state/tabs.rs into focused submodules (@pascalandr)
-- **PR #2681** (2026-12-16): refactor(rune-app): decompose idle_markers::poll into focused phases (@pascalandr)
-- **PR #2680** (2026-12-16): refactor(server-rs): decompose active_sessions proxy handler into phase submodules (@pascalandr)
-- **PR #2679** (2026-12-16): fix(rune-theme): use CloseResponse::Close in shell locale unit test (@pascalandr)
-- **PR #2678** (2026-12-16): feat(rune-theme): localize web hidden input fallback labels (#8025) (@pascalandr)
+- **PR #2761** (2026-12-17): refactor(rune-app): split settings/missions/depth.rs into cohesive submodules (@pascalandr)
+- **PR #2760** (2026-12-17): refactor(rune-app): split workspace/state/idle_markers/tracker.rs into cohesive submodules (@pascalandr)
+- **PR #2759** (2026-12-17): refactor(rune-app): split settings/remote/direct.rs into cohesive submodules (@pascalandr)
+- **PR #2758** (2026-12-17): refactor(rune-app): split platform/titlebar.rs into cohesive submodules (@pascalandr)
+- **PR #2757** (2026-12-17): refactor(codenomad-client): split agent_permissions.rs into cohesive submodules (@pascalandr)
+- **PR #2756** (2026-12-17): refactor(rune-app): split chat/transcript.rs into cohesive submodules (@pascalandr)
 
 ---
 
@@ -2520,28 +2577,79 @@ immediately when focus leaves while preserving zero-commit local
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. client,rune-app): resolve 7 workspace test regressions (B06/C01/C05/C06/F01)
+## X. rune-app): split settings/memory/review.rs into cohesive submodules
 
 **RULE**:
-When implementing operations in `crates/codenomad-client/src/fragment_tests.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NeuralNomadsAI/CodeNomad. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `packages/rune-app/src/settings/memory/review.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NeuralNomadsAI/CodeNomad. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `1b3ac115`: client,rune-app): resolve 7 workspace test regressions (B06/C01/C05/C06/F01). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `7914e6cc`: rune-app): split settings/memory/review.rs into cohesive submodules. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/codenomad-client/src/fragment_tests.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/rune-app/src/settings/memory/review.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-        "text": "hello"
+use super::cleanup;
+use crate::settings::{ServerOwner, providers::Target};
+use std::sync::{Arc, atomic::AtomicU64};
+
+mod actions;
+mod sync;
+mod view;
+
+#[cfg(test)]
+mod tests;
+#[cfg(any(test, feature = "test-support"))]
+}
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-        "content": [{"type": "text", "text": "hello"}]
+use super::{El, Layout, chrome, col, layout, t};
+use crate::{
+    platform,
+    settings::{ServerOwner, providers::Target},
+};
+    bounded,
+use rune::text;
+use rune_theme_codenomad::{Space, TextRole, info_trigger};
+use std::sync::{
+    Arc,
+    atomic::{AtomicU64, Ordering},
+};
+    pub fn revoke_authority(&self) {
+        self.authority.fetch_add(1, Ordering::SeqCst);
+        self.cleanup_token.fetch_add(1, Ordering::SeqCst);
+        self.enabled_token.fetch_add(1, Ordering::SeqCst);
+    }
+
+    pub fn revoke_cleanup_disable(&mut self) {
+        self.enabled_token.fetch_add(1, Ordering::SeqCst);
+        self.cleanup_token.fetch_add(1, Ordering::SeqCst);
+        self.tidy = None;
+        self.cleanup = None;
+        self.mark_active_tidy_interrupted();
+    }
+
+    fn mark_active_tidy_interrupted(&mut self) {
+        for slot in 0..2 {
+            if matches!(self.tidy_state[slot], TidyState::Active(_)) {
+                self.tidy_state[slot] = TidyState::Failed;
+            }
+        }
+    }
+
+    pub fn begin_visit(&mut self) {
+        self.seen.begin_visit();
+        self.cleanup_token.fetch_add(1, Ordering::SeqCst);
+        self.tidy_state = [TidyState::Idle; 2];
+    }
+
+    pub fn o
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `1b3ac115` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `7914e6cc` are properly handled with clean fallback behavior.

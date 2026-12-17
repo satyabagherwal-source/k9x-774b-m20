@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-17T21:19:47.325Z",
-  "total_records": 4327,
+  "last_updated": "2026-12-17T21:36:27.553Z",
+  "total_records": 4330,
   "domains": {
     "A": {
       "total": 47,
@@ -57,7 +57,7 @@
       ]
     },
     "B": {
-      "total": 51,
+      "total": 53,
       "record_ids": [
         "DOM-B-44DC921B",
         "DOM-B-1CC83E41",
@@ -109,7 +109,9 @@
         "domain_intelligence-product-intelligence-timvisee-ffsend-core-invariants",
         "domain_intelligence-product-intelligence-timvisee-ffsend-learnings-core-invariants",
         "DOM-B-39C1E639",
-        "DOM-B-485E4449"
+        "DOM-B-485E4449",
+        "domain_intelligence-product-intelligence-neuralnomadsai-codenomad-core-invariants",
+        "domain_intelligence-product-intelligence-neuralnomadsai-codenomad-learnings-core-invariants"
       ]
     },
     "C": {
@@ -2424,7 +2426,7 @@
       ]
     },
     "H": {
-      "total": 1168,
+      "total": 1169,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -3593,7 +3595,8 @@
         "domain_intelligence-technical-construction-intelligence-akhaliq-minimax-h3-image-character-swap-core",
         "domain_intelligence-technical-construction-intelligence-hf-akhaliq-minimax-h3-image-character-swap-l",
         "domain_intelligence-technical-construction-intelligence-kubai087-kubai-icons-core-invariants",
-        "domain_intelligence-technical-construction-intelligence-kubai087-kubai-icons-learnings-core-invarian"
+        "domain_intelligence-technical-construction-intelligence-kubai087-kubai-icons-learnings-core-invarian",
+        "DOM-H-ACCBD432"
       ]
     },
     "I": {
@@ -15032,8 +15035,8 @@
       "title": "Technical Construction Intelligence: siderolabs/talos Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-siderolabs-talos-technical-construction-intelligence-siderolabs-talos-core-invar.md",
       "repository": "siderolabs/talos",
-      "content_hash": "812f5090e659d1797fe8fd3265bfbdf03aa366b61eb2c1dbdf627d5e63cc99db",
-      "created_at": "2026-12-16T18:56:01.336Z"
+      "content_hash": "0bba0d31f1478a3e1a320c79143d1edc6373213817e4baca28093f76419d7601",
+      "created_at": "2026-12-17T21:35:38.008Z"
     },
     "domain_intelligence-architecture-intelligence-trufflesecurity-trufflehog-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-trufflesecurity-trufflehog-core-invariants",
@@ -23134,8 +23137,8 @@
       "title": "Research & Knowledge Intelligence: darrylmorley/whatcable Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-darrylmorley-whatcable-research-knowledge-intelligence-darrylmorley-whatcable-co.md",
       "repository": "darrylmorley/whatcable",
-      "content_hash": "49f700878047a021ad5a78eea4fdfb1d9195f277ebe4c15d57861e91ff621f92",
-      "created_at": "2026-12-12T16:54:12.642Z"
+      "content_hash": "5cdd69d40fb688544ef1282e5b23d49eab20b070052fbfd41d19501a61e2aae1",
+      "created_at": "2026-12-17T21:35:35.436Z"
     },
     "domain_intelligence-architecture-intelligence-paradedb-paradedb-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-paradedb-paradedb-core-invariants",
@@ -23296,8 +23299,8 @@
       "title": "Research & Knowledge Intelligence: darrylmorley-whatcable-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-darrylmorley-whatcable-learnings-research-knowledge-intelligence-darrylmorley-wh.md",
       "repository": "darrylmorley-whatcable-learnings",
-      "content_hash": "ed3dad65d19c2cf42c87ce64397d6b0d3308e30388eb8bb0767cab268111d386",
-      "created_at": "2026-12-12T16:54:19.791Z"
+      "content_hash": "089d82f7870a56d108ff925844225a3cd908805fedcc115c76b5e7bf254d39b4",
+      "created_at": "2026-12-17T21:36:27.553Z"
     },
     "domain_intelligence-architecture-intelligence-nasiko-labs-nasiko-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-nasiko-labs-nasiko-core-invariants",
@@ -44631,8 +44634,8 @@
       "title": "Research & Knowledge Intelligence: hf-aleph-alpha-kolibri-1.1-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-aleph-alpha-kolibri-1-1-learnings-research-knowledge-intelligence-hf-aleph-al.md",
       "repository": "hf-aleph-alpha-kolibri-1.1-learnings",
-      "content_hash": "72afda7f2ca171bfa9084c7b7304f239aeb6e75087bd9ba16bf0150dadf10d25",
-      "created_at": "2026-12-09T15:29:35.639Z"
+      "content_hash": "1d4fd9ac93a72b3f4ac1c27699a9e374cc9d849b5cdd2acca7de8b6bbc67783b",
+      "created_at": "2026-12-17T21:36:25.575Z"
     },
     "domain_intelligence-search-distribution-intelligence-kubeedge-kubeedge-core-invariants": {
       "record_id": "domain_intelligence-search-distribution-intelligence-kubeedge-kubeedge-core-invariants",
@@ -59124,8 +59127,8 @@
       "title": "Research & Knowledge Intelligence: Aleph-Alpha/Bienenelfe-1.1 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-aleph-alpha-kolibri-1-1-research-knowledge-intelligence-aleph-alpha-bienenelf.md",
       "repository": "Aleph-Alpha/Bienenelfe-1.1",
-      "content_hash": "b20e28ff3dacf8ac6f13aec0d2e829b1a8f71c8ef67751ff8a0d8f62bcb66339",
-      "created_at": "2026-12-09T15:29:15.150Z"
+      "content_hash": "121256da41831d9ffba860179537172624e5e339dfb389531054cce339057dd2",
+      "created_at": "2026-12-17T21:35:26.974Z"
     },
     "DOM-D-3283F486": {
       "record_id": "DOM-D-3283F486",
@@ -77340,6 +77343,66 @@
       "repository": "indexable-inc-blaze-learnings",
       "content_hash": "9cb82d9117834f735d66920caf51195fe62e8068ec4bd0bc68357950b62ff55b",
       "created_at": "2026-12-17T21:19:44.906Z"
+    },
+    "domain_intelligence-product-intelligence-neuralnomadsai-codenomad-core-invariants": {
+      "record_id": "domain_intelligence-product-intelligence-neuralnomadsai-codenomad-core-invariants",
+      "domain_letter": "B",
+      "title": "Product Intelligence: NeuralNomadsAI/CodeNomad Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-neuralnomadsai-codenomad-product-intelligence-neuralnomadsai-codenomad-core-inva.md",
+      "repository": "NeuralNomadsAI/CodeNomad",
+      "content_hash": "96d2ae64e3ed77d2fad0ee8a5831590eb949175134174555ab0e4984844b4bb1",
+      "created_at": "2026-12-17T21:35:29.127Z"
+    },
+    "DOM-H-ACCBD432": {
+      "record_id": "DOM-H-ACCBD432",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "H",
+          "id": "technical_construction",
+          "name": "Technical Construction Intelligence"
+        }
+      ],
+      "title": "rune-app): split settings/memory/review.rs into cohesive submodules",
+      "content": "When implementing operations in `packages/rune-app/src/settings/memory/review.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NeuralNomadsAI/CodeNomad. All inputs crossing module boundaries must be explicitly verified before state persistence.",
+      "content_hash": "e16194f106fa45a07c0ea54887940e3835681673335e51ac88f7eb232368edbf",
+      "summary": "Prevents defects observed in production commit `7914e6cc`: rune-app): split settings/memory/review.rs into cohesive submodules. Unvalidated  -> When implementing operations in `packages/rune-app/src/settings/memory/review.rs`, engineers MUST enforce rigorous boundary validation, safe",
+      "provenance": {
+        "source_uri": "project://neuralnomadsai-codenomad/neuralnomadsai-codenomad-learnings.md",
+        "source_version": "3cbb85d1",
+        "observed_at": "2026-12-17T21:35:25.875Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (neuralnomadsai-codenomad)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of neuralnomadsai-codenomad"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "H"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.75,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-17T21:36:22.713Z"
+    },
+    "domain_intelligence-product-intelligence-neuralnomadsai-codenomad-learnings-core-invariants": {
+      "record_id": "domain_intelligence-product-intelligence-neuralnomadsai-codenomad-learnings-core-invariants",
+      "domain_letter": "B",
+      "title": "Product Intelligence: neuralnomadsai-codenomad-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-neuralnomadsai-codenomad-learnings-product-intelligence-neuralnomadsai-codenomad.md",
+      "repository": "neuralnomadsai-codenomad-learnings",
+      "content_hash": "ec8a7e44f8f728ea239170357169947c29cf3fa7db3f1944dc61cdc90555fdad",
+      "created_at": "2026-12-17T21:36:24.105Z"
     }
   }
 }

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-17T21:19:48.070Z",
+  "last_updated": "2026-12-17T21:36:28.368Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-17T09:43:52.722Z",
@@ -623,7 +623,7 @@
       "staged_for_review": 1
     },
     "darrylmorley-whatcable-learnings.md": {
-      "processed_at": "2026-12-12T16:54:18.701Z",
+      "processed_at": "2026-12-17T21:36:26.065Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -3838,7 +3838,7 @@
       "staged_for_review": 1
     },
     "hf-aleph-alpha-kolibri-1.1-learnings.md": {
-      "processed_at": "2026-12-09T15:29:35.266Z",
+      "processed_at": "2026-12-17T21:36:24.956Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -4418,9 +4418,9 @@
       "staged_for_review": 1
     },
     "neuralnomadsai-codenomad-learnings.md": {
-      "processed_at": "2026-12-16T05:05:52.852Z",
-      "promoted_canonical": 0,
-      "staged_for_review": 1
+      "processed_at": "2026-12-17T21:36:22.800Z",
+      "promoted_canonical": 1,
+      "staged_for_review": 0
     },
     "hf-black-forest-labs-flung-8b-learnings.md": {
       "processed_at": "2026-12-09T23:25:23.218Z",
@@ -5023,7 +5023,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 11679,
-  "total_canonical_promoted": 1046,
-  "total_staged_for_review": 8666
+  "total_dossiers_evaluated": 11682,
+  "total_canonical_promoted": 1047,
+  "total_staged_for_review": 8667
 }

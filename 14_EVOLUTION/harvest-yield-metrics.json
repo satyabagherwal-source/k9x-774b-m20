@@ -1,38 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-17T21:19:40.133Z",
-  "total_cycles_completed": 18669,
-  "total_learnings_persisted": 18669,
-  "total_rules_promoted": 15878,
+  "last_updated": "2026-12-17T21:35:37.089Z",
+  "total_cycles_completed": 18673,
+  "total_learnings_persisted": 18673,
+  "total_rules_promoted": 15881,
   "history": [
-    {
-      "timestamp": "2026-12-17T04:08:41.705Z",
-      "repository": "infiniflow/infinity",
-      "learningId": "learn-github-infiniflow-infinity",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-17T04:18:43.266Z",
-      "repository": "Comfy-Org/MiniMax-H3-Image",
-      "learningId": "learn-huggingface-comfy-org-minimax-h3-image",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-17T04:18:59.224Z",
-      "repository": "Bitterbot-AI/bitterbot-desktop",
-      "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-17T04:33:17.228Z",
-      "repository": "mradermacher/gemma-4-31B-it-ARA-heretic-GGUF",
-      "learningId": "learn-huggingface-mradermacher-gemma-4-31b-it-ara-heretic-gguf",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-17T04:33:19.024Z",
       "repository": "yvgude/lean-ctx",
@@ -1402,6 +1374,34 @@
       "timestamp": "2026-12-17T21:19:40.133Z",
       "repository": "StarTrail-org/LEANN",
       "learningId": "learn-github-startrail-org-leann",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-17T21:35:26.452Z",
+      "repository": "Aleph-Alpha/Bienenelfe-1.1",
+      "learningId": "learn-huggingface-aleph-alpha-kolibri-1-1",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-17T21:35:28.178Z",
+      "repository": "NeuralNomadsAI/CodeNomad",
+      "learningId": "learn-github-neuralnomadsai-codenomad",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-17T21:35:34.367Z",
+      "repository": "darrylmorley/whatcable",
+      "learningId": "learn-github-darrylmorley-whatcable",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-17T21:35:37.089Z",
+      "repository": "siderolabs/talos",
+      "learningId": "learn-github-siderolabs-talos",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

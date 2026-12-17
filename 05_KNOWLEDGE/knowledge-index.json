@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-17T21:19:47.836Z",
+  "last_updated": "2026-12-17T21:36:27.981Z",
   "total_verified_learnings": 9349,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 37463,
+  "total_items": 37472,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -228026,8 +228026,8 @@
       "slug": "siderolabs-talos",
       "platform": "github",
       "source_url": "https://github.com/siderolabs/talos",
-      "source_version": "1e37270b",
-      "content_hash": "9d833a782ff89af17b2153f4867fdb5c57c3b2feb9f1db60192cf46444165deb",
+      "source_version": "c0f65e43",
+      "content_hash": "4c4940a5142ed8d7cf4991c147be119ea2753c0fbdb938c0405007be7926ed9f",
       "dossier_path": "07_PROJECT_LEARNING/siderolabs-talos-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/siderolabs-talos-learnings.md",
       "promoted_rules": [
@@ -228170,6 +228170,11 @@
           "number": 14468,
           "title": "seed disk image GUIDs with the UKI digest",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14675,
+          "title": "label /dev/kvm and restrict it to the hypervisor stack",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -228177,7 +228182,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-16T18:55:59.907Z",
+      "verified_at": "2026-12-17T21:35:36.619Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -228219,10 +228224,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-siderolabs-talos-technical-construction-intelligence-siderolabs-talos-core-invar.md",
       "title": "Technical Construction Intelligence: siderolabs/talos Core Invariants",
       "repository": "siderolabs/talos",
-      "source_version": "1e37270b",
-      "content_hash": "812f5090e659d1797fe8fd3265bfbdf03aa366b61eb2c1dbdf627d5e63cc99db",
+      "source_version": "c0f65e43",
+      "content_hash": "0bba0d31f1478a3e1a320c79143d1edc6373213817e4baca28093f76419d7601",
       "domain_letter": "H",
-      "persisted_at": "2026-12-16T18:56:01.336Z"
+      "persisted_at": "2026-12-17T21:35:38.008Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-siderolabs-talos": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-siderolabs-talos",
@@ -228231,10 +228236,10 @@
       "relative_path": "08_VERIFICATION/siderolabs-talos-verification-protocol-empirical-defect-shield-for-siderolabs-ta.md",
       "title": "Verification Protocol: Empirical Defect Shield for siderolabs/talos",
       "repository": "siderolabs/talos",
-      "source_version": "1e37270b",
-      "content_hash": "feb7238b06d80852fd64e0d9d7778a865a27bee26afb7f6e27cfc603f23439aa",
+      "source_version": "c0f65e43",
+      "content_hash": "a0cdd0e6194bd31c1d2e2e280ac10032b1a4bcbaeeba67140094eaee6a20304b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T18:56:01.843Z"
+      "persisted_at": "2026-12-17T21:35:38.483Z"
     },
     "learn-github-trufflesecurity-trufflehog": {
       "learning_id": "learn-github-trufflesecurity-trufflehog",
@@ -262287,8 +262292,8 @@
       "slug": "darrylmorley-whatcable",
       "platform": "github",
       "source_url": "https://github.com/darrylmorley/whatcable",
-      "source_version": "0b4ecddb",
-      "content_hash": "8afde6d97106500827d5f4aab0c8aca9e78244c00f642c8a4c641c4cb4166d5f",
+      "source_version": "02b42083",
+      "content_hash": "4834998facdaa7b69173845e55997b9c45162b25ad0b6fb0ef8bdd66a9be1eac",
       "dossier_path": "07_PROJECT_LEARNING/darrylmorley-whatcable-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/darrylmorley-whatcable-learnings.md",
       "promoted_rules": [
@@ -262331,6 +262336,11 @@
           "number": 13727,
           "title": "Mirror from private (6795e28d)",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14674,
+          "title": "Mirror from private (324ec11a)",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -262338,7 +262348,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-12T16:54:11.464Z",
+      "verified_at": "2026-12-17T21:35:33.817Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -262354,10 +262364,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-darrylmorley-whatcable-research-knowledge-intelligence-darrylmorley-whatcable-co.md",
       "title": "Research & Knowledge Intelligence: darrylmorley/whatcable Core Invariants",
       "repository": "darrylmorley/whatcable",
-      "source_version": "0b4ecddb",
-      "content_hash": "49f700878047a021ad5a78eea4fdfb1d9195f277ebe4c15d57861e91ff621f92",
+      "source_version": "02b42083",
+      "content_hash": "5cdd69d40fb688544ef1282e5b23d49eab20b070052fbfd41d19501a61e2aae1",
       "domain_letter": "D",
-      "persisted_at": "2026-12-12T16:54:12.642Z"
+      "persisted_at": "2026-12-17T21:35:35.436Z"
     },
     "rule-8609": {
       "learning_id": "rule-8609",
@@ -262455,9 +262465,9 @@
       "title": "Research & Knowledge Intelligence: darrylmorley-whatcable-learnings Core Invariants",
       "repository": "darrylmorley-whatcable-learnings",
       "source_version": "HEAD",
-      "content_hash": "ed3dad65d19c2cf42c87ce64397d6b0d3308e30388eb8bb0767cab268111d386",
+      "content_hash": "089d82f7870a56d108ff925844225a3cd908805fedcc115c76b5e7bf254d39b4",
       "domain_letter": "D",
-      "persisted_at": "2026-12-12T16:54:19.791Z"
+      "persisted_at": "2026-12-17T21:36:27.553Z"
     },
     "learn-github-nasiko-labs-nasiko": {
       "learning_id": "learn-github-nasiko-labs-nasiko",
@@ -319201,10 +319211,10 @@
       "relative_path": "08_VERIFICATION/darrylmorley-whatcable-verification-protocol-empirical-defect-shield-for-darrylm.md",
       "title": "Verification Protocol: Empirical Defect Shield for darrylmorley/whatcable",
       "repository": "darrylmorley/whatcable",
-      "source_version": "0b4ecddb",
-      "content_hash": "8fa65e531afee5a091fe9d7ab63441cd27edfef5e38ff323a90b1ad567971a2d",
+      "source_version": "02b42083",
+      "content_hash": "3d491e8a0d84f53fdb7c583786a583f582c8832bded8025f2a5e2f723016a8d4",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T16:54:13.020Z"
+      "persisted_at": "2026-12-17T21:35:35.825Z"
     },
     "rule-9410": {
       "learning_id": "rule-9410",
@@ -319304,9 +319314,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for darrylmorley-whatcable-learnings",
       "repository": "darrylmorley-whatcable-learnings",
       "source_version": "HEAD",
-      "content_hash": "9d1e1d2ee37120cc6beb2a0cf7f8d4dad6312fe5dc6c6b13e7988df660e3e99c",
+      "content_hash": "a593c55a90a7cf8c9c163b00377bc22d16f3fe76884bc67a21700ea3a0561038",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T16:54:20.090Z"
+      "persisted_at": "2026-12-17T21:36:27.981Z"
     },
     "rule-9413": {
       "learning_id": "rule-9413",
@@ -358750,7 +358760,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Aleph-Alpha/Kolibri-1.1",
       "source_version": "hf-aleph-alpha-kolibri-1.1",
-      "content_hash": "b53a46f61ec9985f1f9bf484cd372404047e987d462a73b0f68ab439edc30406",
+      "content_hash": "c49ec5aff71fba458ea233a28033ae846e5ac60a17c5d283e9e6347c430e8f79",
       "dossier_path": "07_PROJECT_LEARNING/hf-aleph-alpha-kolibri-1.1-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-aleph-alpha-kolibri-1.1-learnings.md",
       "promoted_rules": [],
@@ -358759,7 +358769,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T15:29:14.396Z",
+      "verified_at": "2026-12-17T21:35:25.968Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -358866,9 +358876,9 @@
       "title": "Research & Knowledge Intelligence: hf-aleph-alpha-kolibri-1.1-learnings Core Invariants",
       "repository": "hf-aleph-alpha-kolibri-1.1-learnings",
       "source_version": "HEAD",
-      "content_hash": "72afda7f2ca171bfa9084c7b7304f239aeb6e75087bd9ba16bf0150dadf10d25",
+      "content_hash": "1d4fd9ac93a72b3f4ac1c27699a9e374cc9d849b5cdd2acca7de8b6bbc67783b",
       "domain_letter": "D",
-      "persisted_at": "2026-12-09T15:29:35.639Z"
+      "persisted_at": "2026-12-17T21:36:25.575Z"
     },
     "candidate_directive-deps-bump-url-to-2-5-9-and-heapless-to-0-9-4": {
       "item_id": "candidate_directive-deps-bump-url-to-2-5-9-and-heapless-to-0-9-4",
@@ -435849,9 +435859,9 @@
       "title": "Research & Knowledge Intelligence: Aleph-Alpha/Bienenelfe-1.1 Core Invariants",
       "repository": "Aleph-Alpha/Bienenelfe-1.1",
       "source_version": "hf-aleph-alpha-kolibri-1.1",
-      "content_hash": "b20e28ff3dacf8ac6f13aec0d2e829b1a8f71c8ef67751ff8a0d8f62bcb66339",
+      "content_hash": "121256da41831d9ffba860179537172624e5e339dfb389531054cce339057dd2",
       "domain_letter": "D",
-      "persisted_at": "2026-12-09T15:29:15.150Z"
+      "persisted_at": "2026-12-17T21:35:26.974Z"
     },
     "rule-12326": {
       "learning_id": "rule-12326",
@@ -437324,8 +437334,8 @@
       "slug": "neuralnomadsai-codenomad",
       "platform": "github",
       "source_url": "https://github.com/NeuralNomadsAI/CodeNomad",
-      "source_version": "2c332aa1",
-      "content_hash": "a20ae41c225776f887dc65461bdd566711d39279450d65deaec1959f1911d6ca",
+      "source_version": "3cbb85d1",
+      "content_hash": "03e1f67328b4c74c29829b3b4b8d3d7c1aecf35d0b913fa076b3b5bab8a2f71e",
       "dossier_path": "07_PROJECT_LEARNING/neuralnomadsai-codenomad-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/neuralnomadsai-codenomad-learnings.md",
       "promoted_rules": [
@@ -437363,6 +437373,11 @@
           "number": 14316,
           "title": "client,rune-app): resolve 7 workspace test regressions (B06/C01/C05/C06/F01)",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14673,
+          "title": "split settings/memory/review.rs into cohesive submodules",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -437370,7 +437385,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-16T05:05:30.866Z",
+      "verified_at": "2026-12-17T21:35:27.677Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -447291,9 +447306,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for neuralnomadsai-codenomad-learnings",
       "repository": "neuralnomadsai-codenomad-learnings",
       "source_version": "HEAD",
-      "content_hash": "2adb2dd7b36d6a4bc83e8489644b725052d7fc46114dd0ee8dc5a9cb83dbf299",
+      "content_hash": "8389da50e6e10a76e19ad2dee9dd53b446fd3128d98168c8adf98ee658e45298",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T05:05:54.000Z"
+      "persisted_at": "2026-12-17T21:36:24.531Z"
     },
     "domain_intelligence-technical-construction-intelligence-addy0-com-free-open-technical-seo-crawler-le": {
       "item_id": "domain_intelligence-technical-construction-intelligence-addy0-com-free-open-technical-seo-crawler-le",
@@ -457086,10 +457101,10 @@
       "relative_path": "08_VERIFICATION/neuralnomadsai-codenomad-verification-protocol-empirical-defect-shield-for-neura.md",
       "title": "Verification Protocol: Empirical Defect Shield for NeuralNomadsAI/CodeNomad",
       "repository": "NeuralNomadsAI/CodeNomad",
-      "source_version": "2c332aa1",
-      "content_hash": "581ec7efbc7e1721ef14361840d2854c0c5c70e730b84ab654b2662f60eb46f7",
+      "source_version": "3cbb85d1",
+      "content_hash": "ec0b96815ff03ad38da64d47ffebc5c2bfde953e8082400001a99f197038e9c1",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T05:05:32.272Z"
+      "persisted_at": "2026-12-17T21:35:29.605Z"
     },
     "rule-12869": {
       "learning_id": "rule-12869",
@@ -525148,6 +525163,120 @@
       "content_hash": "9cb82d9117834f735d66920caf51195fe62e8068ec4bd0bc68357950b62ff55b",
       "domain_letter": "I",
       "persisted_at": "2026-12-17T21:19:44.906Z"
+    },
+    "rule-14673": {
+      "learning_id": "rule-14673",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14673,
+      "title": "split settings/memory/review.rs into cohesive submodules",
+      "source_url": "https://github.com/NeuralNomadsAI/CodeNomad",
+      "source_version": "3cbb85d1",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-17T21:35:27.677Z"
+    },
+    "candidate_directive-split-settings-memory-review-rs-into-cohesive-submodules": {
+      "item_id": "candidate_directive-split-settings-memory-review-rs-into-cohesive-submodules",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-VX6P-split-settings-memory-review-rs-into-cohesive-submodules.md",
+      "title": "split settings/memory/review.rs into cohesive submodules",
+      "repository": "NeuralNomadsAI/CodeNomad",
+      "source_version": "3cbb85d1",
+      "content_hash": "c52635e290c669da2bdcecff218f0757ec55e92cd34d097cc095984d154d6b0e",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-17T21:35:28.707Z"
+    },
+    "domain_intelligence-product-intelligence-neuralnomadsai-codenomad-core-invariants": {
+      "item_id": "domain_intelligence-product-intelligence-neuralnomadsai-codenomad-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-neuralnomadsai-codenomad-product-intelligence-neuralnomadsai-codenomad-core-inva.md",
+      "title": "Product Intelligence: NeuralNomadsAI/CodeNomad Core Invariants",
+      "repository": "NeuralNomadsAI/CodeNomad",
+      "source_version": "3cbb85d1",
+      "content_hash": "96d2ae64e3ed77d2fad0ee8a5831590eb949175134174555ab0e4984844b4bb1",
+      "domain_letter": "B",
+      "persisted_at": "2026-12-17T21:35:29.127Z"
+    },
+    "rule-14674": {
+      "learning_id": "rule-14674",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14674,
+      "title": "Mirror from private (324ec11a)",
+      "source_url": "https://github.com/darrylmorley/whatcable",
+      "source_version": "02b42083",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-17T21:35:33.817Z"
+    },
+    "candidate_directive-mirror-from-private-324ec11a": {
+      "item_id": "candidate_directive-mirror-from-private-324ec11a",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-X68R-mirror-from-private-324ec11a.md",
+      "title": "Mirror from private (324ec11a)",
+      "repository": "darrylmorley-whatcable-learnings",
+      "source_version": "HEAD",
+      "content_hash": "642b42c82d839adcd697f6c16d0f56898565ad013a69dc4e459b5b97e9f6268a",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-17T21:36:27.100Z"
+    },
+    "rule-14675": {
+      "learning_id": "rule-14675",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14675,
+      "title": "label /dev/kvm and restrict it to the hypervisor stack",
+      "source_url": "https://github.com/siderolabs/talos",
+      "source_version": "c0f65e43",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-17T21:35:36.619Z"
+    },
+    "candidate_directive-label-dev-kvm-and-restrict-it-to-the-hypervisor-stack": {
+      "item_id": "candidate_directive-label-dev-kvm-and-restrict-it-to-the-hypervisor-stack",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-W41J-label-dev-kvm-and-restrict-it-to-the-hypervisor-stack.md",
+      "title": "label /dev/kvm and restrict it to the hypervisor stack",
+      "repository": "siderolabs/talos",
+      "source_version": "c0f65e43",
+      "content_hash": "baa6c7a81062cba13803390e7662093977a96ececf2a8a1c32274da1325c0f42",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-17T21:35:37.593Z"
+    },
+    "candidate_directive-rune-app-split-settings-memory-review-rs-into-cohesive-submodules": {
+      "item_id": "candidate_directive-rune-app-split-settings-memory-review-rs-into-cohesive-submodules",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-X3KY-rune-app-split-settings-memory-review-rs-into-cohesive-submodules.md",
+      "title": "rune-app): split settings/memory/review.rs into cohesive submodules",
+      "repository": "neuralnomadsai-codenomad-learnings",
+      "source_version": "HEAD",
+      "content_hash": "dc90b0f02f3bd7ad141beeb4f3fa40232583721d135bc48e6f0bb5986fa9c750",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-17T21:36:23.652Z"
+    },
+    "domain_intelligence-product-intelligence-neuralnomadsai-codenomad-learnings-core-invariants": {
+      "item_id": "domain_intelligence-product-intelligence-neuralnomadsai-codenomad-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-neuralnomadsai-codenomad-learnings-product-intelligence-neuralnomadsai-codenomad.md",
+      "title": "Product Intelligence: neuralnomadsai-codenomad-learnings Core Invariants",
+      "repository": "neuralnomadsai-codenomad-learnings",
+      "source_version": "HEAD",
+      "content_hash": "ec8a7e44f8f728ea239170357169947c29cf3fa7db3f1944dc61cdc90555fdad",
+      "domain_letter": "B",
+      "persisted_at": "2026-12-17T21:36:24.105Z"
     }
   },
   "ai-builder-brain": {

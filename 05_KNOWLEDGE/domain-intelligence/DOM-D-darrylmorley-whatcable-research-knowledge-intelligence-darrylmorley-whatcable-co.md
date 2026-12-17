@@ -4,24 +4,24 @@
 {
   "source_repository": "darrylmorley/whatcable",
   "source_url": "https://github.com/darrylmorley/whatcable",
-  "source_version": "0b4ecddb",
+  "source_version": "02b42083",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-12T16:54:12.313Z",
+  "timestamp": "2026-12-17T21:35:34.906Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-darrylmorley-whatcable",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [darrylmorley/whatcable](https://github.com/darrylmorley/whatcable) (Revision: `0b4ecddb`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-12T16:54:12.313Z`  
+> **Provenance**: Harvested from [darrylmorley/whatcable](https://github.com/darrylmorley/whatcable) (Revision: `02b42083`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-17T21:35:34.906Z`  
 > **Learning ID**: `learn-github-darrylmorley-whatcable`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain D (Research & Knowledge Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), E (Creative Intelligence), A (Human & Need Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 62%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), F (Design Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), E (Creative Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 63%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from darrylmorley/whatcable:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/darrylmorley-whatcable-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/darrylmorley/whatcable](https://github.com/darrylmorley/whatcable))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-12T16:54:10.103Z  
+> **Harvest Timestamp**: 2026-12-17T21:35:32.158Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: macOS menu bar app that tells you, in plain English, what each USB-C cable plugged into your Mac can actually do
 - **Primary Language / Ecosystem**: Swift
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 9529 stars
+- **Stars / Engagement**: 9547 stars
 
 ---
 
@@ -50,6 +50,450 @@ The following architectural invariants have been empirically discovered and reco
 ### D1: Architecture & Structural Boundaries
 - Entry configurations inspected via direct stream: package.json, README.md.
 - Evaluated system abstractions and modular contracts.
+
+### Core Architecture Module: `Sources/WhatCableCore/Automation/DeviceEvent.swift`
+```
+import Foundation
+
+/// One device or charger connecting or disconnecting, as handed to the
+/// device-event extension point (`PluginRegistry.register(deviceEvent:)`).
+/// Its JSON encoding is the event JSON, version 1: every field is always
+/// present, and an unknown value is written as `null`, never left out.
+/// Hardware identifiers (serial, vendor and product ID, port key) are passed
+/// in full.
+public struct DeviceEvent: Codable, Equatable, Sendable {
+    public enum Event: String, Codable, Sendable { case connected, disconnected }
+    public enum Kind: String, Codable, Sendable { case device, charger }
+
+    public static let currentVersion = 1
+
+    public let version: Int
+    public let event: Event
+    public let kind: Kind
+    /// Device product name, or the charger's power source name.
+    public let name: String?
+    /// Four-digit lowercase hex. Nil for chargers.
+    public let vendorID: String?
+    public let productID: String?
+    public let serial: String?
+    /// The sidebar's short port name, e.g. "USB-C 2".
+    public let port: String?
+    /// The canonical port key (`AppleHPMInterface.portKey`).
+    public let portKey: String?
+    /// The port's link-speed badge ("480M", "5G" ... "80G").
+    public let speed: String?
+    /// Chargers only: the winning contract's watts, rounded down.
+    public let watts: Int?
+    /// Chargers only: the highest power the charger offers, in watts,
+    /// rounded down. Set even when the Mac draws from another charger and
+    /// this one has no winning contract.
+    public let maxWatts: Int?
+    public let timestamp: Date
+
+    public init(
+        event: Event, kind: Kind, name: String?, vendorID: String?, productID: String?,
+        serial: String?, port: String?, portKey: String?, speed: String?, watts: Int?,
+        maxWatts: Int? = nil, timestamp: Date
+    ) {
+        self.version = Self.currentVersion
+        self.event = event
+        self.kind = kind
+        self.name = name
+        self.vendorID = vendorID
+        self.productID = productID
+        self.serial = Self.normalisedSerial(serial)
+        self.port = port
+        self.portKey = portKey
+        self.speed = speed
+        self.watts = watts
+        self.maxWatts = maxWatts
+        self.timestamp = timestamp
+    }
+
+    enum CodingKeys: String, CodingKey {
+        case version, event, kind, name, vendorID, productID, serial, port, portKey, speed, watts, maxWatts, timestamp
+    }
+
+    public init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        version = try c.decode(Int.self, forKey: .version)
+        event = try c.decode(Event.self, forKey: .event)
+        kind = try c.decode(Kind.self, forKey: .kind)
+        name = try c.decodeIfPresent(String.self, forKey: .name)
+        vendorID = try c.decodeIfPresent(String.self, forKey: .vendorID)
+        productID = try c.decodeIfPresent(String.self, forKey: .productID)
+        serial = try c.decodeIfPresent(String.self, forKey: .serial)
+        port = try c.decodeIfPresent(String.self, forKey: .port)
+        portKey = try c.decodeIfPresent(String.self, forKey: .portKey)
+        speed = try c.decodeIfPresent(String.self, forKey: .speed)
+        watts = try c.decodeIfPresent(Int.self, forKey: .watts)
+        maxWatts = try c.decodeIfPresent(Int.self, forKey: .maxWatts)
+        timestamp = try c.decode(Date.self, forKey: .timestamp)
+    }
+
+    /// `encode`, not `encodeIfPresent`, so a nil field writes JSON null.
+    public func encode(to encoder: Encoder) throws {
+        var c = encoder.container(keyedBy: CodingKeys.self)
+        try c.encode(version, forKey: .version)
+        try c.encode(event, forKey: .event)
+        try c.encode(kind, forKey: .kind)
+        try c.encode(name, forKey: .name)
+        try c.encode(vendorID, forKey: .vendorID)
+        try c.encode(productID, forKey: .productID)
+        try c.encode(serial, forKey: .serial)
+        try c.encode(port, forKey: .port)
+        try c.encode(portKey, forKey: .portKey)
+        try c.encode(speed, forKey: .speed)
+        try c.encode(watts, forKey: .watts)
+        try c.encode(maxWatts, forKey: .maxWatts)
+        try c.encode(timestamp, forKey: .timestamp)
+    }
+
+    /// An empty serial, or one made only of zeros, counts as none.
+    public static func normalisedSerial(_ raw: String?) -> String? {
+        guard let s = raw?.trimmingCharacters(in: .whitespacesAndNewlines), !s.isEmpty else { return nil }
+        if s.allSatisfy({ $0 == "0" }) { return nil }
+        return s
+    }
+
+    /// Four-digit lowercase hex, e.g. 0x04E8 -> "04e8".
+    public static func hex4(_ value: UInt16) -> String {
+        String(format: "%04x", value)
+    }
+
+    /// The encoder that produces the event JSON: ISO 8601 UTC timestamps
+    /// with no fractional seconds, sorted keys, slashes left unescaped.
+    public static func makeEncoder() -> JSONEncoder {
+        let e = JSONEncoder()
+        e.dateEncodingStrategy = .iso8601
+        e.outputFormatting = [.sortedKeys, .withoutEscapingSlashes]
+        return e
+    }
+
+    public static func makeDecoder() -> JSONDecoder {
+        let d = JSONDecoder()
+        d.dateDecodingStrategy = .iso8601
+        return d
+    }
+
+    /// The event JSON as UTF-8 data.
+    public func jsonData() -> Data {
+        // Encoding a value of plain strings, ints and a date can't fail.
+        (try? Self.makeEncoder().encode(self)) ?? Data("{}".utf8)
+    }
+
+    public var jsonString: String { String(decoding: jsonData(), as: UTF8.self) }
+}
+
+/// A Mac port, as the event JSON names it.
+public struct PortRef: Equatable, Sendable {
+    public let name: String
+    public let key: String
+    public let speed: String?
+
+    public init(name: String, key: String, speed: String?) {
+        self.name = name
+        self.key = key
+        self.speed = speed
+    }
+}
+
+/// What `DeviceDiffSequencer` hands its `onSettle` callback at each settle
+/// point: the settled device list, or the current charger sources.
+public enum SettledInput {
+    case devices([USBDevice])
+    case chargers([PowerSource])
+}
+
+```
+
+### Core Architecture Module: `Sources/WhatCableCore/Automation/DeviceEventDiff.swift`
+```
+import Foundation
+
+/// The event source's record of one known device: the fields its
+/// disconnected event will carry (the device is gone from the registry by
+/// then), plus the location ID used to spot a reconnect.
+public struct RecordedDevice: Equatable, Sendable {
+    public let locationID: UInt32
+    public let fields: DeviceEvent
+
+    public init(locationID: UInt32, fields: DeviceEvent) {
+        self.locationID = locationID
+        self.fields = fields
+    }
+}
+
+/// Pure diffs that turn one settle into device and charger events. Plain
+/// values in, events and the next record out; no live hardware reads.
+public enum DeviceEventDiff {
+
+    /// The connected-event fields for a device, built from already-fetched
+    /// values.
+    public static func connectedEvent(for device: USBDevice, port: PortRef?, now: Date) -> DeviceEvent {
+        DeviceEvent(
+            event: .connected, kind: .device,
+            name: device.productName,
+            vendorID: DeviceEvent.hex4(device.vendorID),
+            productID: DeviceEvent.hex4(device.productID),
+            serial: device.serialNumber,
+            port: port?.name, portKey: port?.key, speed: port?.speed,
+            watts: nil, timestamp: now
+        )
+    }
+
+    /// Same fields, flipped to a disconnected event at `now`.
+    public static func disconnected(_ e: DeviceEvent, now: Date) -> DeviceEvent {
+        DeviceEvent(
+            event: .disconnected, kind: e.kind, name: e.name, vendorID: e.vendorID,
+            productID: e.productID, serial: e.serial, port: e.port, portKey: e.portKey,
+            speed: e.speed, watts: e.watts, maxWatts: e.maxWatts, timestamp: now
+        )
+    }
+
+    /// The record for a device list, with no events (the launch baseline).
+    public static func record(_ devices: [USBDevice], portFor: (USBDevice) -> PortRef?, now: Date) -> [UInt64: RecordedDevice] {
+        var out: [UInt64: RecordedDevice] = [:]
+        for d in devices where out[d.id] == nil {
+            out[d.id] = RecordedDevice(locationID: d.locationID, fields: connectedEvent(for: d, port: portFor(d), now: now))
+        }
+        return out
+    }
+
+    /// One event per device added or removed since `known`. Within this one
+    /// settle, a removed device and an added device with the same location
+    /// ID and the same product name are a reconnect: neither gives an event,
+    /// and the record moves to the new registry id.
+    public static func devices(
+        known: [UInt64: RecordedDevice],
+        current: [USBDevice],
+        portFor: (USBDevice) -> PortRef?,
+        now: Date
+    ) -> (events: [DeviceEvent], next: [UInt64: RecordedDevice]) {
+        var seen = Set<UInt64>()
+        let unique = current.filter { seen.insert($0.id).inserted }
+        let currentIDs = Set(unique.map(\.id))
+
+        var removed = known.filter { !currentIDs.contains($0.key) }
+        var added: [USBDevice] = []
+        var next: [UInt64: RecordedDevice] = [:]
+
+        for d in unique {
+            if let rec = known[d.id] {
+                next[d.id] = refreshed(rec, port: portFor(d))
+            } else if let hit = removed
+                        .filter({ isReconnect($0.value, d) })
+                        .min(by: { $0.key < $1.key }) {
+                // Reconnect: no events, record re-keyed under the new id.
+                removed[hit.key] = nil
+                next[d.id] = RecordedDevice(locationID: d.locationID, fields: connectedEvent(for: d, port: portFor(d), now: now))
+            } else {
+                added.append(d)
+            }
+        }
+
+        var events: [DeviceEvent] = []
+        for (_, rec) in removed.sorted(by: { $0.key < $1.key }) {
+            events.append(disconnected(rec.fields, now: now))
+        }
+        for d in added {
+            let e = connectedEvent(for: d, port: portFor(d), now: now)
+            next[d.id] = RecordedDevice(locationID: d.locationID, fields: e)
+            events.append(e)
+        }
+        return (events, next)
+    }
+
+    /// Same location and name, and the same identity: a different unit of
+    /// the same model swapped in is a disconnect plus a connect.
+    static func isReconnect(_ rec: RecordedDevice, _ d: USBDevice) -> Bool {
+        rec.locationID == d.locationID
+            && rec.fields.name == d.productName
+            && rec.fields.vendorID == DeviceEvent.hex4(d.vendorID)
+            && rec.fields.productID == DeviceEvent.hex4(d.productID)
+            && rec.fields.serial == DeviceEvent.normalisedSerial(d.serialNumber)
+    }
+
+    /// Port fields can resolve after a device is first seen (link speed
+    /// lands later). Keep the record current so a disconnect carries them.
+    static func refreshed(_ rec: RecordedDevice, port: PortRef?) -> RecordedDevice {
+        guard let port else { return rec }
+        let f = rec.fields
+        return RecordedDevice(locationID: rec.locationID, fields: DeviceEvent(
+            event: f.event, kind: f.kind, name: f.name, vendorID: f.vendorID, productID: f.productID,
+            serial: f.serial, port: port.name, portKey: port.key, speed: port.speed ?? f.speed,
+            watts: f.watts, maxWatts: f.maxWatts, timestamp: f.timestamp))
+    }
+
+    /// The connected-event fields for the charger on one port.
+    public static func chargerEvent(portKey: String, sources: [PowerSource], port: PortRef?, now: Date) -> DeviceEvent {
+        let preferred = PowerSource.preferredChargingSource(in: sources) ?? sources.first
+        let watts = preferred?.winning.map { $0.maxPowerMW / 1000 }
+        let maxMW = sources.flatMap(\.options).map(\.maxPowerMW).max()
+        return DeviceEvent(
+            event: .connected, kind: .charger,
+            name: preferred?.name, vendorID: nil, productID: nil, serial: nil,
+            port: port?.name, portKey: port?.key ?? portKey, speed: port?.speed,
+            watts: watts, maxWatts: maxMW.map { $0 / 1000 }, timestamp: now
+        )
+    }
+
+    /// The sources for a fresh read at a charger's deadline: the raw
+    /// registry read, plus the watcher's source for any port the raw read
+    /// has none for (M1 Pro/Max publish no node; the watcher synthesizes one).
+    public static func freshChargerSources(raw: [PowerSource], watcher: [PowerSource]) -> [PowerSource] {
+        let rawKeys = Set(raw.map(\.portKey))
+        return raw + watcher.filter { !rawKeys.contains($0.portKey) }
+    }
+
+    public static func recordChargers(_ sources: [PowerSource], portForKey: (String) -> PortRef?, now: Date) -> [String: DeviceEvent] {
+        Dictionary(grouping: sources, by: \.portKey).reduce(into: [:]) { out, pair in
+            out[pair.key] = chargerEvent(portKey: pair.key, sources: pair.value, port: portForKey(pair.key), now: now)
+        }
+    }
+
+    /// One event per port key that gained or lost a charger power source.
+    public static func chargers(
+        known: [String: DeviceEvent],
+        current: [PowerSource],
+        portForKey: (String) -> PortRef?,
+        now: Date
+    ) -> (events: [DeviceEvent], next: [String: DeviceEvent]) {
+        let grouped = Dictionary(grouping: current, by: \.portKey)
+        var events: [DeviceEvent] = []
+        var next: [String: DeviceEvent] = [:]
+        for key in known.keys.sorted() where grouped[key] == nil {
+            events.append(disconnected(known[key]!, now: now))
+        }
+        for key in grouped.keys.sorted() {
+            if let rec = known[key] {
+                let fresh = chargerEvent(portKey: key, sources: grouped[key]!, port: portForKey(key), now: rec.timestamp)
+                next[key] = DeviceEvent(event: rec.event, kind: rec.kind, name: fresh.name ?? rec.name, vendorID: nil, productID: nil,
+                                        serial: nil, port: fresh.port ?? rec.port, portKey: fresh.portKey ?? rec.portKey,
+                                        speed: fresh.speed ?? rec.speed, watts: fresh.watts ?? rec.watts, maxWatts: fresh.maxWatts ?? rec.maxWatts, timestamp: rec.timestamp)
+            } else {
+                let e = chargerEvent(portKey: key, sources: grouped[key]!, port: portForKey(key), now: now)
+                next[key] = e
+                events.append(e)
+            }
+        }
+        return (events, next)
+    }
+}
+
+```
+
+### Core Architecture Module: `Sources/WhatCableCore/Automation/DeviceEventSource.swift`
+```
+import Foundation
+
+/// Turns the sequencer's settles into device and charger events. It keeps
+/// its own known devices and charger ports, separate from the sequencer's,
+/// and diffs each settle against them, so a settle that runs twice for one
+/// physical change emits nothing the second time. Lives in memory for the
+/// app session.
+public final class DeviceEventSource {
+    public private(set) var knownDevices: [UInt64: RecordedDevice] = [:]
+    public private(set) var knownChargers: [String: DeviceEvent] = [:]
+    /// Charger connects held back because the charger had no agreed power
+    /// level (no watts) yet, by port key, with the time each must go out by.
+    /// The contract lands about 2 s after the charger first appears.
+    public private(set) var pendingChargers: [String: Date] = [:]
+
+    /// How long a charger connect waits for its watts before it goes out
+    /// with null.
+    public static let chargerWattsWait: TimeInterval = 3
+
+    public init() {}
+
+    /// The earliest time a held charger connect must go out, if any is held.
+    public var nextChargerDeadline: Date? { pendingChargers.values.min() }
+
+    /// Seeds the record from the launch baseline. Emits nothing.
+    public func prime(
+        devices: [USBDevice], chargerSources: [PowerSource],
+        portFor: (USBDevice) -> PortRef?, portForKey: (String) -> PortRef?, now: Date
+    ) {
+        knownDevices = DeviceEventDiff.record(devices, portFor: portFor, now: now)
+        knownChargers = DeviceEventDiff.recordChargers(chargerSources, portForKey: portForKey, now: now)
+        pendingChargers = [:]
+    }
+
+    /// Drops every held charger connect without sending it.
+    public func dropPendingChargers() { pendingChargers = [:] }
+
+    public func ingest(
+        _ input: SettledInput,
+        portFor: (USBDevice) -> PortRef?, portForKey: (String) -> PortRef?, now: Date
+    ) -> [DeviceEvent] {
+        switch input {
+        case .devices(let current):
+            let r = DeviceEventDiff.devices(known: knownDevices, current: current, portFor: portFor, now: now)
+            knownDevices = r.next
+            return r.events
+        case .chargers(let current):
+            let before = knownChargers
+            let r = DeviceEventDiff.chargers(known: knownChargers, current: current, portForKey: portForKey, now: now)
+            knownChargers = r.next
+            var out: [DeviceEvent] = []
+            var released: Set<String> = []
+            for e in r.events {
+                guard let key = e.portKey else { out.append(e); continue }
+                if e.event == .connected {
+                    if e.watts == nil {
+                        pendingChargers[key] = now.addingTimeInterval(Self.chargerWattsWait)
+                    } else {
+                        out.append(e)
+                    }
+                } else if e.event == .disconnected {
+                    // Gone before its watts arrived: the held connect still
+                    // goes out, ahead of the disconnect.
+                    if pendingChargers.removeValue(forKey: key) != nil {
+                        out.append(DeviceEvent(
+                            event: .connected, kind: e.kind, name: e.name, vendorID: e.vendorID,
+                            productID: e.productID, serial: e.serial, port: e.port, portKey: e.portKey,
+                            speed: e.speed, watts: e.watts, maxWatts: e.maxWatts,
+                            timestamp: before[key]?.timestamp ?? e.timestamp))
+                        released.insert(key)
+                    }
+                    out.append(e)
+                }
+            }
+            // A held charger whose watts this settle brought in.
+            for key in pendingChargers.keys.sorted() where !released.contains(key) {
+                if let rec = knownChargers[key], rec.watts != nil {
+                    pendingChargers[key] = nil
+                    out.append(rec)
+                }
+            }
+            return out
+        }
+    }
+
+    /// Sends every held charger connect whose wait is over, with the watts
+    /// from `current` (a fresh read) when they are there by now, else null.
+    public func releaseDueChargers(
+        current: [PowerSource], portForKey: (String) -> PortRef?, now: Date
+    ) -> [DeviceEvent] {
+        var out: [DeviceEvent] = []
+        for (key, deadline) in pendingChargers.sorted(by: { $0.key < $1.key }) where deadline <= now {
+            pendingChargers[key] = nil
+            guard let rec = knownChargers[key] else { continue }
+            let sources = current.filter { $0.portKey == key }
+            let fresh = sources.isEmpty ? nil
+                : DeviceEventDiff.chargerEvent(portKey: key, sources: sources, port: portForKey(key), now: now)
+            let e = DeviceEvent(
+                event: rec.event, kind: rec.kind, name: fresh?.name ?? rec.name, vendorID: nil, productID: nil, serial: nil,
+                port: fresh?.port ?? rec.port, portKey: rec.portKey, speed: fresh?.speed ?? rec.speed,
+                watts: rec.watts ?? fresh?.watts, maxWatts: fresh?.maxWatts ?? rec.maxWatts, timestamp: rec.timestamp)
+            knownChargers[key] = e
+            out.append(e)
+        }
+        return out
+    }
+}
+
+```
 
 ### Core Architecture Module: `Sources/WhatCableCore/Cable/CableClassification.swift`
 ```
@@ -1234,486 +1678,6 @@ public enum EmarkerSilicon {
 
 ```
 
-### Core Architecture Module: `Sources/WhatCableCore/Devices/BuiltInPortGrouping.swift`
-```
-import Foundation
-
-/// Groups a desktop Mac's built-in plain-USB devices by the physical port
-/// they are plugged into, so the "Built-in USB ports" section can say which
-/// connector each device is on ("Built-in USB-A port 1") and render one tree
-/// per port instead of one big mixed tree (issue #490).
-///
-/// The port identity comes from `USBDevice.controllerPortName`, the
-/// `Port-USB-A@N` / `Port-USB-C@N` board node macOS 26+ publishes on the
-/// device's ancestor chain (`UsbIOPort`). Corpus-verified: 21 desktop
-/// machines publish distinct `Port-USB-A@N` per physical port, and devices
-/// behind a user's external hub still resolve to the right port node (32
-/// hub-nested chains, up to two hubs deep). On macOS 15 the node is absent
-/// (0/16 machines), so every device lands in the unattributed fallback group
-/// and the section renders exactly as before.
-///
-/// Pure logic, no IOKit. Shared by the menu bar app and the CLI text output
-/// so the two group identically.
-public enum BuiltInPortGrouping {
-    public struct Group: Equatable {
-        /// The raw port node name (e.g. "Port-USB-A@1"), or `nil` for the
-        /// fallback group of devices with no recognisable port node.
-        public let portNodeName: String?
-        /// Connector type parsed from the node name ("USB-A", "USB-C").
-        /// `nil` for the fallback group.
-        public let connector: String?
-        /// Port number parsed from the `@N` suffix. `nil` for the fallback.
-        public let portNumber: Int?
-        /// The devices on this port, in input order. Hubs are kept so the
-        /// tree renderer can nest their children (same rule as
-        /// `TunnelledDeviceGrouping`).
-        public let devices: [USBDevice]
-
-        public init(portNodeName: String?, connector: String?, portNumber: Int?, devices: [USBDevice]) {
-            self.portNodeName = portNodeName
-            self.connector = connector
-            self.portNumber = portNumber
-            self.devices = devices
-        }
-    }
-
-    /// Parses "Port-USB-A@1" into ("USB-A", 1). `nil` when the name doesn't
-    /// have the `Port-<connector>@<number>` shape.
-    static func parse(portNodeName: String) -> (connector: String, portNumber: Int)? {
-        guard portNodeName.hasPrefix("Port-") else { return nil }
-        let trimmed = portNodeName.dropFirst("Port-".count)
-        let parts = trimmed.split(separator: "@", maxSplits: 1)
-        guard parts.count == 2, let number = Int(parts[1]), !parts[0].isEmpty else { return nil }
-        return (String(parts[0]), number)
-    }
-
-    /// Splits the built-in section's devices into one group per physical
-    /// port, sorted by connector then port number, with an unattributed
-    /// fallback group last for devices whose port node is missing (macOS 15)
-    /// or unparsable. Returns a single fallback group when nothing is
-    /// attributable, so callers can render the pre-#490 combined list
-    /// unchanged in that case.
-    public static func groups(from devices: [USBDevice]) -> [Group] {
-        // Parse each name once, keyed by node name, so the group build below
-        // needs no second parse and no force-unwraps (review findings on the
-        // first cut of this function: the `!`s were correct only by
-        // call-order, and parse ran twice per group).
-        var parsedByName: [String: (connector: String, portNumber: Int)] = [:]
-        var devicesByName: [String: [USBDevice]] = [:]
-        var namedOrder: [String] = []
-        var unattributed: [USBDevice] = []
-        for device in devices {
-            if let name = device.controllerPortName, let parsed = parse(portNodeName: name) {
-                if devicesByName[name] == nil {
-                    namedOrder.append(name)
-                    parsedByName[name] = parsed
-                }
-                devicesByName[name, default: []].append(device)
-            } else {
-                unattributed.append(device)
-            }
-        }
-        var result: [Group] = namedOrder.compactMap { name in
-            guard let parsed = parsedByName[name], let devices = devicesByName[name] else { return nil }
-            return Group(
-                portNodeName: name,
-                connector: parsed.connector,
-                portNumber: parsed.portNumber,
-                devices: devices
-            )
-        }
-        // Named groups only at this point; the nil-coalescing keeps the sort
-        // total even if a nil-field group ever ends up here.
-        result.sort {
-            ($0.connector ?? "", $0.portNumber ?? 0) < ($1.connector ?? "", $1.portNumber ?? 0)
-        }
-        if !unattributed.isEmpty || result.isEmpty {
-            result.append(Group(portNodeName: nil, connector: nil, portNumber: nil, devices: unattributed))
-        }
-        return result
-    }
-
-    /// True when every device in the section sits on a named USB-A port, in
-    /// which case the section title itself can say "Built-in USB-A ports"
-    /// (issue #490's headline ask). False as soon as any device is on a
-    /// USB-C node or unattributed, where the generic title stays.
-    public static func allOnUSBA(_ groups: [Group]) -> Bool {
-        !groups.isEmpty && groups.allSatisfy { $0.connector == "USB-A" }
-    }
-}
-
-```
-
-### Core Architecture Module: `Sources/WhatCableCore/Devices/ChainDeviceAttribution.swift`
-```
-import Foundation
-
-/// Works out which Thunderbolt chain device each USB device sits inside.
-///
-/// The problem it solves: on a daisy chain (Mac -> display -> dock) macOS
-/// publishes the USB devices as one flat forest per host controller with no
-/// record of which downstream Thunderbolt device each one is physically plugged
-/// into. The Thunderbolt fabric knows the chain exactly, and the USB tree knows
-/// the hub cascade exactly, but nothing joins the two. Without a join, a dock's
-/// Ethernet adapter renders five hub levels deep under the display the dock is
-/// chained behind, which is where "12 rows, and you cannot tell what is plugged
-/// into what" comes from.
-///
-/// No published technique exists for this on macOS. Apple's own USB report
-/// (`system_profiler SPUSBHostDataType`) shows each USB controller's hub tree
-/// but never which Thunderbolt box a hub is inside, so there is no ground truth
-/// to copy. What follows is inference, and every step of it is
-/// built to fail closed: **when the evidence does not single out one chain
-/// device, the device stays unattributed and renders exactly where it does
-/// today.** A wrong parent is worse than a flat list.
-///
-/// Evidence only. A device is grouped under a box when one of these places it,
-/// and never otherwise:
-///
-/// 1. **Thunderbolt position.** The TB5 tunnel-hub map (route rule), the
-///    USB-tunnel depth join and the PCIe Stage A and B joins.
-/// 2. **USB2 pairing.** Each box's top USB2 hub, by position and a Container
-///    ID only that box's structurally placed USB3 side carries.
-/// 3. **The box's own identity device.** A USB device whose name equals the
-///    box's model name exactly, or whose idVendor/idProduct equal the box's
-///    DROM vendor/model numbers (the numbers win when the two disagree).
-///
-/// Identity evidence places only the identity device itself (`identityMark`
-/// in `resolve`). It never passes the box on to a parent hub, and an identity
-/// device that is itself a hub is not marked unless position evidence already
-/// places that hub in the same box. Hubs, and everything under them, are
-/// grouped by position evidence alone. A device whose own position and own
-/// identity disagree is placed by neither and renders at port level.
-///
-/// Below a marked node, devices inherit its box down the forest, stopping at
-/// the next mark. Anything nothing places stays unattributed and
-/// `ConnectedDeviceTree` draws it in the port's separate "other devices"
-/// section. Partial name matches and vendor IDs group nothing: in the corpus
-/// they were behind most wrong groupings.
-///
-/// Pure logic, no IOKit. `ConnectedDeviceTree` is the only caller.
-public struct ChainDeviceAttribution: Equatable {
-    /// USB device id -> chain switch id: every device the evidence places,
-    /// hubs included. Both view modes read this, so they cannot disagree
-    /// about which chain device something is inside.
-    public let regionOwner: [UInt64: Int64]
-
-    /// The marked nodes: USB device id -> the chain switch id whose region
-    /// starts there. The expanded view renders one nested subtree per entry.
-    public let regionRoots: [UInt64: Int64]
-
-    /// Devices that ARE a chain device (their own USB identity endpoint).
-    /// Rendering both them and the chain row would duplicate the device, which
-    /// is a good part of why the tree reads as a tangle today.
-    public let absorbed: Set<UInt64>
-
-    /// True when every chain device holds at least one region. Reported for
-    /// the corpus sweep; it gates nothing.
-    public let allAnchored: Bool
-
-    /// Stage B v2 (PCI Path prefix join): USB device ids the join resolved to
-    /// `forcedPortLevel` (valid-but-no-match, a tie between switches, a stale
-    /// `pciEntryID`, or a contradiction with exact-name/numeric evidence). A
-    /// TERMINAL, explicit port-level boundary root (plan step 8/9): excluded
-    /// from every chain-attribution mechanism (never a `regionOwner`, never a
-    /// `regionRoots` target, never `absorbed`), and it blocks every kind of
-    /// evidence from crossing it, in both directions: inheritance stops here,
-    /// vendor continuity cannot traverse it or create marks below it,
-    /// redundant-root removal cannot let a mark above it cover a root below
-    /// it, and nobody else's claim may redirect onto it as a hub. Only a
-    /// self-anchoring claim (exact/affiliate on its own subtree, or an
-    /// independent structural match) can restart ownership below one.
-    /// `ConnectedDeviceTree` reads this to render the boundary explicitly in
-    /// both view modes, rather than relying on the unowned-forest-root pass
-    /// (which only looks at forest roots and would silently drop a
-    /// mid-tree boundary).
-    public let portLevelBoundaries: Set<UInt64>
-
-    public static let none = ChainDeviceAttribution(
-        regionOwner: [:], regionRoots: [:], absorbed: [], allAnchored: false, portLevelBoundaries: []
-    )
-
-    /// Nothing was attributed and nothing absorbed, so the caller can render
-    /// its existing layout unchanged.
-    public var isEmpty: Bool { regionOwner.isEmpty && absorbed.isEmpty }
-
-    // MARK: - Stage B v2: PCI Path prefix join
-
-    /// Per-device outcome of the PCI-Path-prefix join for one PCIe-carried
-    /// (`carrier == .pcieTunnel`) device against one port's downstream chain.
-    /// Plan: the private design note "PCIe-tunnelled USB attribution", "Stage B v2:
-    /// PCI Path prefix join", resolution steps 1-7.
-    enum PCIeStageBOutcome: Equatable {
-        /// Some input needed for the join was missing or unusable (a
-        /// downstream switch with no usable up-adapter candidate, the
-        /// controller's own path/entry-ID list missing): the join does not
-        /// run at all for this device, and the caller falls back to the
-        /// Stage A single-switch shortcut. NOT the same as "ran and found
-        /// nothing" (`.portLevel`): a missing input must never let a
-        /// shallower switch win by default (completeness gate, step 2).
-        case fallbackToStageA
-        /// Exactly one switch's PCIe up-adapter is both entry-ID-verified
-        /// (the switch's `pciEntryID` is a member of the controller's
-        /// ancestor entry IDs) and the deepest matching path prefix.
-        case matched(Int64)
-        /// The join ran with complete, usable inputs but found no valid
-        /// match (contradictory evidence: a path/entry-ID pair that once
-        /// matched a switch since replaced, a tie between two DIFFERENT
-        /// switches at the same depth), or found nothing at all. This is a
-        /// STRUCTURAL finding, not an absence of evidence, so the caller
-        /// must NOT fall back to the shortcut (step 4/12): it is stronger,
-        /// terminal evidence that the device is not inside any switch on
-        /// this port's chain.
-        case portLevel
-    }
-
-    /// Resolves one PCIe-carried device against one port's downstream chain,
-    /// implementing resolution steps 1-7 of the Stage B v2 plan. Pure: no
-    /// IOKit, callable from unit tests and the corpus-replay sweep alike.
-    ///
-    /// - Parameters:
-    ///   - device: the PCIe-carried USB device (`tunnelCarrier == .pcieTunnel`).
-    ///     Callers are expected to have already checked this; the function
-    ///     itself does not branch on `tunnelCarrier`.
-    ///   - chainNodes: the port's downstream Thunderbolt switches, flattened
-    ///     (`ThunderboltTopology.flatten(chain)`). The host root is never a
-    ///     member of this list by construction (`ThunderboltTopology.tree`
-    ///     returns the root's CHILDREN), so step 1's "host-root adapters are
-    ///     never candidates" rule holds automatically; nothing here needs to
-    ///     filter depth 0 explicitly.
-    static func resolvePCIeTunnelCandidate(
-        device: USBDevice,
-        chainNodes: [IOThunderboltSwitchNode]
-    ) -> PCIeStageBOutcome {
-        // Review fix (HIGH, round 2026-08-13): a device with no `tunnelRootName`
-        // at all (the walk never reached an `apciecN` root, the Stage A
-        // failure invariant) must never be evaluated by Stage B, matched OR
-        // forced to port level. Stage B's own port-scope gate (step 7,
-        // `rootIsTrusted` in `resolve()`) only refuses a WRONG root; a nil
-        // root skips that check entirely (nothing to compare) and would
-        // otherwise reach the completeness/path/entry-ID gates below on
-        // controller data that has no port to belong to. Checked first, so
-        // a no-root device always falls back to the Stage A shortcut path
-        // (itself gated on `tunnelRootName != nil` in `resolve()`, so a
-        // nil-root device stays fully unattributed there too).
-        guard device.tunnelRootName != nil else { return .fallbackToStageA }
-
-        // Path hygiene (step 6): nonempty, starts "IOService:/". Anything
-        // else (nil, empty, whitespace, a truncated capture) is "not usable"
-        // and trips the completeness gate below, never treated as a ""
-        // prefix that would match everything.
-        // Review fix (MEDIUM, round 2026-08-13): the old version validated
-        // the TRIMMED string but returned the untrimmed `raw` value, so a
-        // value carrying leading/trailing whitespace (" IOService:/..." or a
-        // trailing newline from a truncated capture) passed hygiene while
-        // still comparing UNEQUAL to a clean string at the same logical
-        // path: two candidates that should tie (or match) would silently
-        // disagree, and a device whose only "problem" was one-sided
-        // whitespace landed in `forcedPortLevel` (a structural finding)
-        // instead of `fallbackToStageA` (a missing/unusable-input finding).
-        // Reject rather than normalise: a value that isn't ALREADY exactly
-        // its own trimmed form is unusable, full stop, same bucket as
-        // empty/malformed.
-        func usablePath(_ raw: String?) 
-```
-
-### Core Architecture Module: `Sources/WhatCableCore/Devices/ConnectedDeviceTree.swift`
-```
-import Foundation
-
-/// Builds the "Connected devices" rows for one port.
-///
-/// When the port has a Thunderbolt device downstream (a dock or display),
-/// every USB device on the port is physically behind it: the port's one
-/// connector is occupied by that device's cable. The tree therefore roots
-/// at the Thunderbolt device, labelled with the live link speed, so the
-/// section reads as the physical story (one 40 Gbps pipe with the USB hubs
-/// inside it) instead of two bare USB hub roots that make a TB5 dock look
-/// like a 480 Mbps + 10 Gbps device.
-///
-/// Monitors reach the Mac through the same Thunderbolt link (a DisplayPort
-/// tunnel), so each connected monitor gets a row directly under the root,
-/// before the USB branch.
-///
-/// A USB device sits under a box only when `ChainDeviceAttribution` has
-/// evidence for it. Every other device on the port goes in a separate
-/// section headed "Other USB devices on this port", never under the first box.
-///
-/// Pure logic, no IOKit. Shared by the menu bar app and the CLI text output
-/// so both render identical rows. JSON output is deliberately unchanged: it
-/// already carries the Thunderbolt fabric and the USB device tree as
-/// separate structured sections, and reshaping it would break consumers for
-/// no information gain.
-public enum ConnectedDeviceTree {
-    /// One rendered row: a complete display label plus its indent depth.
-    /// The renderers add only their own bullet/arrow prefix and indentation.
-    ///
-    /// `device` carries the node a device row was built from, so a renderer
-    /// that can show more than a label (the app's expandable row) has the
-    /// model to hand. It is `nil` on rows that describe something other than a
-    /// USB device: the Thunderbolt root, a display, a bus header. Text
-    /// renderers ignore it and draw `label` exactly as before.
-    public struct Row: Equatable {
-        public let label: String
-        public let depth: Int
-        public let device: USBDeviceNode?
-
-        public init(label: String, depth: Int, device: USBDeviceNode? = nil) {
-            self.label = label
-            self.depth = depth
-            self.device = device
-        }
-
-        /// Equality covers everything the row carries, `device` included, as a
-        /// full value comparison.
-        ///
-        /// It deliberately used to compare label and depth only, on the
-        /// reasoning that those are what a row draws. That was a trap: a row
-        /// with the wrong device attached, or none at all, compared equal to a
-        /// correct one, so an assertion of the form
-        /// `#expect(rows == [Row(label:depth:device:)])` silently passed on
-        /// broken device routing. Nothing in the app compares rows, so this
-        /// only ever cost test strength, but that is the whole point of the
-        /// type.
-        ///
-        /// Comparing the node by value rather than by its IOKit entry ID
-        /// matters because the expandable row renders fields the ID does not
-        /// pin down: two snapshots sharing an entry ID can still differ in
-        /// vendor, serial, USB version or hub depth, and those are exactly
-        /// what the detail panel shows.
-        public static func == (lhs: Row, rhs: Row) -> Bool {
-            lhs.label == rhs.label
-                && lhs.depth == rhs.depth
-                && lhs.device == rhs.device
-        }
-    }
-
-    /// Build the rows for one port's "Connected devices" section.
-    ///
-    /// - Parameters:
-    ///   - devices: USB devices attributed to this port.
-    ///   - port: the port, used to resolve its Thunderbolt host root. The
-    ///     `ThunderboltTopology.socketID(for:)` gate keeps power-only ports
-    ///     (MagSafe) from borrowing a neighbouring port's fabric.
-    ///   - thunderboltSwitches: the live switch list from the TB watcher.
-    ///   - displayPorts: connected monitors on this port, one entry each.
-    /// - Returns: rows ready to render, or an empty array when there is
-    ///   nothing to show (no devices and no Thunderbolt device downstream).
-    /// Whether to render every device or only the ones a user has a decision
-    /// to make about.
-    public enum HubDisplay: Sendable {
-        /// Every device, hubs included. The CLI's shape, and what the app shows
-        /// once the user asks to see everything.
-        case all
-        /// Hubs collapsed. Only non-hub devices are listed, each annotated with
-        /// how many hubs sit between it and the port. A hub with no non-hub
-        /// descendants is still shown, because dropping it would make a device
-        /// disappear with nothing to explain the gap.
-        case endpointsOnly
-    }
-
-    /// - Parameters:
-    ///   - devices: USB devices already attributed to this port by the
-    ///     ordinary (non-tunnel) join, as before.
-    ///   - tunnelledDevices: tunnelled USB devices STRUCTURALLY scoped to
-    ///     this specific port (`TunnelledDeviceGrouping
-    ///     .structurallyScopedTunnelledDevices(for:in:thunderboltSwitches:)`),
-    ///     merged into the SAME forest as `devices` so a tunnelled device
-    ///     nests under its chain device in this port's tree instead of
-    ///     rendering in a separate flat section. Empty by default so every
-    ///     existing caller is unaffected until it opts in. A device with no
-    ///     structural root data at all never appears here (the scoping
-    ///     helper can't place it); it keeps flowing through
-    ///     `TunnelledDeviceGrouping.group`'s single-active-port fallback,
-    ///     unchanged.
-    ///   - cioCapability: this port's CIO row, so a Mac on the far end can be
-    ///     told from a USB peripheral. Nil means no host-to-host check.
-    public static func rows(
-        devices: [USBDevice],
-        tunnelledDevices: [USBDevice] = [],
-        port: AppleHPMInterface,
-        thunderboltSwitches: [IOThunderboltSwitch],
-        displayPorts: [IOPortTransportStateDisplayPort],
-        cioCapability: CIOCableCapability? = nil,
-        hubs: HubDisplay = .all
-    ) -> [Row] {
-        let allDevices = mergeDevices(devices, tunnelledDevices)
-        let rows = layoutRows(
-            allDevices: allDevices,
-            port: port,
-            thunderboltSwitches: thunderboltSwitches,
-            displayPorts: displayPorts,
-            hubs: hubs
-        )
-        // A peer Mac enumerates as a USB 2.0 device, so its row would read as
-        // a 480 Mbps peripheral. The suffix says why: the Thunderbolt link is
-        // up but only USB crosses it. A post-pass keyed on the device id
-        // covers every layout path without each one knowing about it.
-        guard HostToHostLink.isHostToHost(
-            port: port, devices: allDevices, cio: cioCapability, thunderboltSwitches: thunderboltSwitches),
-            let peerID = HostToHostLink.peerMac(in: allDevices)?.id
-        else { return rows }
-        let suffix = String(localized: "USB link only", bundle: _coreLocalizedBundle)
-        return rows.map { row in
-            guard row.device?.device.id == peerID else { return row }
-            return Row(label: "\(row.label) \u{00B7} \(suffix)", depth: row.depth, device: row.device)
-        }
-    }
-
-    /// `devices` plus `tunnelledDevices`, deduplicated by id.
-    ///
-    /// Merged once, at the top: every layout path (the no-Thunderbolt
-    /// fallback included, though `tunnelledDevices` should be empty there by
-    /// construction) reads the merged list, never the bare `devices`
-    /// parameter, so a tunnelled device can never be silently dropped by a
-    /// path that forgot about it.
-    /// Defence in depth (plan pcie-tunnelled-usb-attribution): the wiring
-    /// rule is that callers pass native matches in `devices` and
-    /// structurally scoped devices in `tunnelledDevices`, never the union
-    /// in both; dedup by id here so a miswired caller renders a device
-    /// once instead of twice.
-    private static func mergeDevices(_ devices: [USBDevice], _ tunnelledDevices: [USBDevice]) -> [USBDevice] {
-        guard !tunnelledDevices.isEmpty else { return devices }
-        var seen = Set<UInt64>()
-        return (devices + tunnelledDevices).filter { seen.insert($0.id).inserted }
-    }
-
-    private static func layoutRows(
-        allDevices: [USBDevice],
-        port: AppleHPMInterface,
-        thunderboltSwitches: [IOThunderboltSwitch],
-        displayPorts: [IOPortTransportStateDisplayPort],
-        hubs: HubDisplay
-    ) -> [Row] {
-        guard let hostRoot = thunderboltHostRoot(port: port, switches: thunderboltSwitches)
-        else {
-            // No Thunderbolt device downstream: the plain USB tree, unchanged.
-            // Directly-attached monitors (USB-C DisplayPort Alt Mode, no TB
-            // tunnel) keep their existing display banner; without a root to
-            // hang them under, a bare display row here would just repeat it.
-            return deviceRowsGroupedByBus(allDevices, hubs: hubs)
-        }
-
-        let chain = ThunderboltTopology.tree(from: hostRoot, in: thunderboltSwitches)
-        let chainNodes = ThunderboltTopology.flatten(chain)
-        guard !chainNodes.isEmpty else { return deviceRowsGroupedByBus(allDevices, hubs: hubs) }
-
-        let displays = displayRows(
-            displayPorts: displayPorts,
-            hostRoot: hostRoot,
-            switches: thunderboltSwitches
-        )
-        let forest = USBDeviceNode.buildTree(from: allDevices)
-        // The structural tunnel join's two safety inputs:
-        // which switches this port's OWN fabric confirms carry a USB tunnel
-        // (the shared, strict derivation: cross-cable, downstream terminal,
-        // and the terminal's OWN adapter is a USB type, not just `kind`), and
-        // this port's own apciecN root name, so a device whose tunnelRootName
-        // names a different port fails closed rather than being trusted just
-        // because it ended up in this call's `devices`.
-        let usbTunnelSwitchUIDs = Thun
-```
-
 
 ### D2: Asynchronous State & Concurrency
 - Analyzed concurrency guarantees, async pipelines, and event handling from PR resolutions and commit changes.
@@ -1746,404 +1710,466 @@ public enum ConnectedDeviceTree {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `0b4ecddb` (2026-12-11)
-**Commit Message**: Mirror from private (6795e28d)
+### Incident Patch 1: `02b42083` (2026-12-17)
+**Commit Message**: Mirror from private (324ec11a)
 
-**File**: `src/index.njk` (modified, +4/-4)
+**File**: `Sources/WhatCable/Services/NotificationManager.swift` (modified, +1/-0)
 ```diff
-@@ -700,7 +700,7 @@ extraHead: |
-       </div>
-     </div>
-     <div class="hero-shot">
--      <img src="/screenshot.webp?v={{ site.softwareVersion }}" width="632" height="832" alt="WhatCable menu bar popover showing one USB-C port running a Thunderbolt link to a Studio Display and a Ugreen dock. Three verdicts sit at the top: the battery is full so nothing is charging, this Mac port limits data speed to 40 Gbps while the cable and device can both do 80, and the display is running at full quality. Below that the cable is identified as an Apple Thunderbolt 5 cable, and the connected devices are listed nested underneath the display they are plugged into.">
-+      <img src="/screenshot.webp?v={{ site.softwareVersion }}" width="632" height="686" alt="WhatCable menu bar popover showing one USB-C port running a Thunderbolt link through a Ugreen dock to a Studio Display, on a 96W charger. The verdicts read: the battery is full so nothing is charging; this Mac port limits data speed to 40 Gbps while the cable and device can both do 80, shown side by side; and the display is running compressed (DSC), which is normal for Apple displays.">
-     </div>
-   </div>
- </header>
-@@ -735,12 +735,12 @@ extraHead: |
-           <span class="story-kicker">Charging</span>
-           <h3>Why is this Mac charging slowly?</h3>
-           <p>See what the charger offers, what the cable supports, and whether the Mac is drawing all the power it needs. WhatCable explains the result instead of leaving you to swap components at random.</p>
--          <div class="story-result">Charger and cable are fine. The Mac will draw up to 94W when it needs to.</div>
-+          <div class="story-result">Charger and cable are fine. The Mac will draw up to 96W when it needs to.</div>
-         </div>
--        <div class="story-media"><img src="/screenshot.webp" width="632" height="832" alt="WhatCable showing that the charger and cable are fine while the Mac battery is full" loading="lazy"></div>
-+        <div class="story-media"><img src="/screenshot.webp" width="632" height="686" alt="WhatCable showing that the charger and cable are fine while the Mac battery is full" loading="lazy"></div>
-       </article>
-       <article class="story">
--        <div class="story-media"><img src="/screenshot-engineer.webp" width="632" height="832" alt="WhatCable showing a cable's e-marker identity, speed, power rating and connected device" loading="lazy"></div>
-+        <div class="story-media"><img src="/screenshot-cable-identity.webp" width="632" height="832" alt="WhatCable showing a cable's e-marker readings (80 Gbps, 240W, passive), what the Mac measured, and the cable identified by model" loading="lazy"></div>
-         <div class="story-copy">
-           <span class="story-kicker">Cable identity</span>
-           <h3>What kind of cable is this?</h3>
+@@ -213,6 +213,7 @@ final class NotificationManager {
+             log: { message in
+                 NotificationManager.log.info("\(message, privacy: .public)")
+             },
++            plugInGlance: { groups in PlugInGlanceSource.notificationLookup(groups) },
+             launchToken: Self.launchToken,
+             onSettle: { input in
+                 NotificationManager.shared.handleSettle(input)
 ```
 
-**File**: `src/instructions.njk` (modified, +4/-4)
+**File**: `Sources/WhatCable/Services/PlugInGlanceSource.swift` (added, +46/-0)
 ```diff
-@@ -294,7 +294,7 @@ extraHead: |
- </ul>
- 
- <figure>
--  <img src="/screenshot.webp?v={{ site.softwareVersion }}" alt="WhatCable popover showing one USB-C port running a Thunderbolt link to a Studio Display and a Ugreen dock. Three verdicts sit at the top: the battery is full so nothing is charging, this Mac port limits data speed to 40 Gbps while the cable and device can both do 80, and the display is running at full quality. Below that the cable is identified as an Apple Thunderbolt 5 cable, and the connected devices are listed nested underneath the display they are plugged into." width="480">
-+  <img src="/screenshot.webp?v={{ site.softwareVersion }}" alt="WhatCable popover showing one USB-C port running a Thunderbolt link through a Ugreen dock to a Studio Display, on a 96W charger. The verdicts read: the battery is full so nothing is charging; this Mac port limits data speed to 40 Gbps while the cable and device can both do 80, shown side by side; and the display is running compressed (DSC), which is normal for Apple displays." width="480">
-   <figcaption>The main panel. One card per port, showing what's connected and how well it's working.</figcaption>
- </figure>
- </section>
-@@ -484,7 +484,7 @@ extraHead: |
- <details class="plain-detail"><summary>Technical detail</summary><p>Resolution describes picture detail; refresh rate is how often the picture updates. Display Diagnostics compares these with the monitor’s reported modes and the DisplayPort connection’s lanes and rate. It accounts for Display Stream Compression (DSC), which fits the picture into less bandwidth, and adapter information when available. A lower link rate can be appropriate for the selected picture setting.</p></details>
- 
- <figure>
--  <img src="/screenshot-display-diagnostics.webp" alt="Display Diagnostics screen showing a monitor's top mode against what the DisplayPort link is carrying, with the adapter named and the shortfall highlighted" loading="lazy" width="480">
-+  <img src="/screenshot-display-diagnostics.webp" alt="Display Diagnostics screen showing a Studio Display running compressed (DSC) as intended, with what its top mode needs against what the link carries, the lanes and the link rate" loading="lazy" width="480">
-   <figcaption>Display Diagnostics: what your monitor can do vs what the link is carrying, with the limiting factor named.</figcaption>
- </figure>
- 
-@@ -510,7 +510,7 @@ extraHead: |
- </p>
- 
- <figure>
--  <img src="/screenshot-cable-history.webp" alt="Saved Cables screen showing a named Anker Thunderbolt cable with a Performing verdict, last seen one second ago, and History, Rename, and Delete actions" loading="lazy" width="480">
-+  <img src="/screenshot-cable-history.webp" alt="Saved Cables screen showing two saved cables, an Apple MagSafe cable and a Thunderbolt 5 cable, each with a Performing verdict and History, Rename and Delete actions" loading="lazy" width="480">
-   <figcaption>The Saved Cables list: each cable you've added, with a verdict, when it was last seen, and quick actions.</figcaption>
- </figure>
- 
-@@ -536,7 +536,7 @@ extraHead: |
- <details class="plain-detail"><summary>Technical detail</summary><p>The chart shows the available per-port readings. Where the Mac does not provide live power draw, the displayed negotiated maximum is the agreed limit, not measured consumption.</p></details>
- 
- <figure>
--  <img src="/screenshot-power-monitor.webp" alt="Power Monitor window showing USB-C port 1 drawing 5.9W on a live chart of watts, volts, and amps, with the System Power Input panel below" loading="lazy">
-+  <img src="/screenshot-power-monitor.webp" alt="Power Monitor showing the 96 W contract on USB-C 2, a Performing as Expected verdict, and the System Power Input chart with live voltage, current and power" loading="lazy">
-   <figcaption>Power Monitor in its own window, with live per-port watts, volts, and amps. On Macs without live per-port draw, the value shown is the negotiated maximum instead.</figcaption>
- </figure>
- 
+@@ -0,0 +1,46 @@
++import AppKit
++import Combine
++import Foundation
++import SwiftUI
++import WhatCableAppKit
++import WhatCableCore
++import WhatCableNotifications
++import WhatCableDarwinBackend
++
++/// The app side of the plug-in glance. Joins live devices to Mac ports
++/// and supplies settled verdicts; the decisions themselves are the pure
++/// `PlugInGlance` functions.
++@MainActor
++enum PlugInGlanceSource {
++    /// A port's identity for the glance: its canonical key, or its entry id.
++    static func portIdentity(_ port: AppleHPMInterface) -> String {
++        port.portKey ?? "id:\(port.id)"
++    }
++
++    /// The Mac port a device sits on, using the same attribution the port
++    /// cards use (`matchingDevices`). Nil when no port claims it.
++    static func portIdentity(ofDevice id: UInt64, ports: [AppleHPMInterface], devices: [USBDevice]) -> String? {
++        let claiming = ports.filter { port in port.matchingDevices(from: devices).contains { $0.id == id } }
++        guard claiming.count == 1, let port = claiming.first else { return nil }
++        return portIdentity(port)
++    }
++
++    /// The notification sequencer's lookup for one batch's added groups.
++    static func notificationLookup(_ groups: [USBDeviceChangeGrouper.ChangeGroup]) -> PlugInGlance.Lookup {
++        let hub = WatcherHub.shared
++        let ports = hub.portWatcher.ports
++        let devices = hub.deviceWatcher.devices
++        let key = PlugInGlance.portForBatch(groups) { portIdentity(ofDevice: $0, ports: ports, devices: devices) }
++        let port = key.flatMap { k in ports.first { portIdentity($0) == k } }
++        return PlugInGlance.lookup(
++            portKey: key,
++            connectionAge: port.flatMap { hub.portWatcher.connectionAge(for: $0.id) },
++            occupied: port?.connectionActive == true
++        ) {
++            guard let port, let summary = WidgetDataWriter.shared.liveSummary(forPortID: port.id),
++                  summary.status != .empty else { return nil }
++            return PlugInGlance.verdict(headline: summary.headline, linkSpeed: summary.linkSpeed)
++        }
++    }
++}
++
 ```
 
-**File**: `src/pro.njk` (modified, +3/-3)
+**File**: `Sources/WhatCable/Services/WidgetDataWriter.swift` (modified, +122/-69)
 ```diff
-@@ -574,7 +574,7 @@ extraHead: |
-         <h2 class="story-feature-setup">Is the power steady, or does it keep dropping?</h2>
-         <p class="story-feature-explainer">Watch the available power readings over time, rather than relying on a single number. Power Monitor shows watts, voltage and current for the selected port, alongside your Mac’s overall power input, so changes are easier to spot.</p>
-       </div>
--      <div class="story-feature-img"><img src="/screenshot-power-monitor.webp" alt="Power Monitor showing 5.9 W at the selected USB-C port, a graph of power, voltage and current, and 42.1 W of overall system power input" loading="lazy"></div>
-+      <div class="story-feature-img"><img src="/screenshot-power-monitor.webp" alt="Power Monitor showing the 96 W contract on USB-C 2 (20 V at 4.8 A), a Performing as Expected verdict, and a live chart of system power input" loading="lazy"></div>
-     </div>
+@@ -441,6 +441,117 @@ final class WidgetDataWriter {
+     }
  
-     <div class="story-feature">
-@@ -584,7 +584,7 @@ extraHead: |
-         <p class="story-feature-explainer">Compare what your monitor supports with what the display connection can carry. This example identifies an HDMI adapter and shows that the available connection bandwidth falls short of the monitor’s top mode—giving you a useful place to investigate.</p>
-       </div>
-       <div class="story-feature-img">
--        <img src="/screenshot-display-diagnostics.webp" alt="Display Diagnostics screen showing a monitor's top mode against what the DisplayPort link is carrying, with the adapter named and the shortfall highlighted" loading="lazy">
-+        <img src="/screenshot-display-diagnostics.webp" alt="Display Diagnostics screen showing a Studio Display running compressed (DSC) as intended, with what its top mode needs against what the link carries, the lanes and the link rate" loading="lazy">
-       </div>
-     </div>
  
-@@ -595,7 +595,7 @@ extraHead: |
-         <p class="story-feature-explainer">See the connection events and errors reported by each port. Open the technical details to inspect charging agreements, event messages, individual signal paths and liquid-detection information.</p>
-       </div>
-       <div class="story-feature-img">
--        <img src="/screenshot-diagnostics.webp" alt="Port Diagnostics screen showing port health counters with 27 attaches and 40 VDO failures flagged, liquid detection state, and the live power contract with its active request and the charger's source PDOs" loading="lazy">
-+        <img src="/screenshot-diagnostics.webp" alt="Port Diagnostics screen showing port health counters (23 attaches, no hard resets or shorts), liquid detection state, and the live power contract with its active request and the charger's source power offers" loading="lazy">
-       </div>
-     </div>
++    /// The system-wide inputs every port's `PortSummary` shares, read once per
++    /// build. Split out of `buildSnapshot` so the plug-in glance builds its
++    /// verdict from exactly the same inputs as the widget (and the card).
++    struct SummaryContext {
++        let batteryResult: AppleSmartBatteryReader.Result
++        let chargeState: BatteryChargeState?
++        let batteryFull: Bool?
++        let batteryCharging: Bool?
++        let adapter: AdapterInfo?
++        let chargerAttached: Bool
++        let activePortCount: Int
++        let chargerSourceCount: Int
++        let liveContractKeys: Set<String>
++        let macPublishesUSBCNodes: Bool
++    }
++
++    /// One port's summary plus the by-products the widget entry also needs.
++    struct LivePortSummary {
++        let summary: PortSummary
++        let attributed: [USBDevice]
++        let wattageSource: ChargerWattageSource
++        let connectionAge: TimeInterval?
++    }
++
++    func makeSummaryContext() -> SummaryContext {
++        let batteryResult = AppleSmartBatteryReader.read()
++        let chargeState = powerWatcher.batteryChargeState
++        let batteryFlags = BatteryChargeState.resolvedFlags(
++            state: chargeState,
++            isCharging: batteryResult.battery?.isCharging,
++            fullyCharged: batteryResult.battery?.fullyCharged)
++        let adapter = SystemPower.currentAdapter()
++        return SummaryContext(
++            batteryResult: batteryResult,
++            chargeState: chargeState,
++            batteryFull: batteryFlags.fullyCharged,
++            batteryCharging: batteryFlags.isCharging,
++            adapter: adapter,
++            chargerAttached: (adapter?.watts ?? 0) > 0,
++            activePortCount: portWatcher.ports.filter { $0.connectionActive == true }.count,
++            chargerSourceCount: ChargerWattageSource.chargerSourceCount(
++                ports: portWatcher.ports, sources: powerWatcher.sources),
++            liveContractKeys: PowerSource.portKeysWithLiveContract(
++                ports: portWatcher.ports, sources: powerWatcher.sources),
++            macPublishesUSBCNodes: PowerSource.macPublishesUSBCNodes(in: powerWatcher.sources)
++        )
++    }
++
++    /// The live `PortSummary` for one port id, built exactly as the widget
++    /// entry is. `nil` when no such port is currently known.
++    func liveSummary(forPortID id: UInt64) -> PortSummary? {
++        guard let port = portWatcher.ports.first(where: { $0.id == id }) else { return nil }
++        return liveSummary(for: port, context: makeSummaryContext()).summary
++    }
++
++    func liveSummary(for port: AppleHPMInterface, context ctx: SummaryContext) -> LivePortSummary {
++        let (attributed, devices) = Self.deviceInputs(
++            for: port, devices: deviceWatcher.devices, thunderboltSwitches: tbWatcher.switches
++        )
++        let sources = powerWatcher.sources(for: port)
++        let identities = pdWatcher.identities(for: port)
++        // Live age from the same session tracker the menu bar card uses,
++        // so the widget cache never freezes a premature no-e-marker
++        // verdict for a connection still inside the read window (spec
++        // section 4). `WidgetDataWriter` runs in the host app with
++        // `WatcherHub` access, unlike the widget extension's own
++        // one-shot live read, which stays nil.
++        let connectionAge = portWatcher.connectionAge(for: port.id)
++
++        let isLive = WhatCableCore.isPortLive(
++            port: port,
++            powerSources: sources,
++            identities: identities,
++            matchingDevices: attributed,
++            chargerAttached: ctx.chargerAttached
++        )
++
++        let wattageSource = ChargerWattageSource.resolve(
++            portSources: sources,
++            portIsActive: port.connectionActive == true,
++            activePortCount: ctx.activePortCount,
++            chargerSourceCount: ctx.chargerSourceCount,
++            adapter: ctx.adapter
++        )
++
++        let summary = PortSummary(
++            port: port,
++            sources: sources,
++            identities: identities,
++            devices: devices,
++            thunderboltSwitches: tbWatcher.switches,
++            federatedIdentities: ctx.batteryResult.federatedIdentities,
++            usb3Transports: usb3Watcher.transports(for: port),
++            trmTransports: trmWatcher.transports.filter { $0.canonicallyMatches(port: port) },
++            cioCapability: trmWatcher.cioCapabilities.first { $0.canonicallyMatches(port: port) },
++            accessoryIdentity: uvdmWatcher.identities.first { $0.canonicallyMatches(port: port) },
++            isConnectedOverride: isLive,
++            chargerWattageSource: wattageSource,
++            batteryFullyCharged: ctx.batteryFull,
++            batteryIsCharging: ctx.batteryCharging,
++            batteryChargeState: ctx.chargeState,
++            adapter: ctx.adapter,
++            
+```
+
+**File**: `Sources/WhatCable/Views/ContentView.swift` (modified, +61/-26)
+```diff
+@@ -1563,32 +1563,17 @@ struct PortCard: View {
+     var body: some View {
+         let summary = self.summary
+         return VStack(alignment: .leading, spacing: 10) {
+-            HStack(alignment: .top, spacing: 12) {
+-                WXIconTile(tint: summary.iconColor, fill: summary.iconFill) {
+-                    Image(systemName: summary.icon)
+-                        .scaledFont(.title3)
+-                }
+-                // Split into three rows instead of one HStack (issue #584):
+-                // trailing labels (the Diagnostics button, cable-tracking
+-                // control) used to share a row with the headline/subtitle,
+-                // so a long trailing label (worst case, the no-e-marker
+-                // tracking message) squeezed the title into a mid-phrase
+-                // wrap. Putting the port name + trailing controls on their
+-                // own row means they can never constrain the headline or
+-                // subtitle width, which now each get the full card width.
+-                VStack(alignment: .leading, spacing: 2) {
+-                    Text(verbatim: portName ?? port.portDescription ?? port.serviceName)
+-                        .wxFont(.detail)
+-                        .foregroundStyle(Color.wxText2)
+-                    Text(summary.headline)
+-                        .wxFont(.title)
+-                    if !summary.subtitle.isEmpty {
+-                        Text(summary.subtitle)
+-                            .wxFont(.detail)
+-                            .foregroundStyle(Color.wxText2)
+-                    }
+-                }
+-            }
++            // Plugin controls (Pro: eject) go on the port-name row, so they
++            // never take width from the headline or subtitle (issue #584).
++            let portDevices = devices + structuralTunnelledDevices
++            let headerTrailing = PluginRegistry.shared.portCardHeaderTrailingBuilders.compactMap { $0(portDevices) }
++            PortVerdictHeader(
++                portName: portName ?? port.portDescription ?? port.serviceName,
++                summary: summary,
++                trailing: headerTrailing.isEmpty ? nil : AnyView(HStack(spacing: 6) {
++                    ForEach(Array(headerTrailing.enumerated()), id: \.offset) { _, view in view }
++                })
++            )
  
+             // A mid-session fault (overcurrent trip, repeated drops) is the
+             // most urgent thing on the card, so it leads the callout group.
+@@ -2473,3 +2458,53 @@ private struct TrustFlagsCard: View {
+         .calloutChrome(role: role)
+     }
+ }
++
++/// The port card's verdict header: icon tile, port name, headline and
++/// subtitle.
++struct PortVerdictHeader: View {
++    let portName: String
++    let summary: PortSummary
++    /// Controls on the port-name row's trailing edge (Pro: eject). The
++    /// port name truncates before they do; the headline is never squeezed.
++    var trailing: AnyView? = nil
++
++    var body: some View {
++        HStack(alignment: .top, spacing: 12) {
++            WXIconTile(tint: summary.iconColor, fill: summary.iconFill) {
++                Image(systemName: summary.icon)
++                    .scaledFont(.title3)
++            }
++            // Split into three rows instead of one HStack (issue #584):
++            // trailing labels (the Diagnostics button, cable-tracking
++            // control) used to share a row with the headline/subtitle,
++            // so a long trailing label (worst case, the no-e-marker
++            // tracking message) squeezed the title into a mid-phrase
++            // wrap. Putting the port name + trailing controls on their
++            // own row means they can never constrain the headline or
++            // subtitle width, which now each get the full card width.
++            VStack(alignment: .leading, spacing: 2) {
++                HStack(alignment: .center, spacing: 6) {
++                    Text(verbatim: portName)
++                        .wxFont(.detail)
++                        .foregroundStyle(Color.wxText2)
++                        .lineLimit(1)
++                    if let trailing {
++                        Spacer(minLength: 8)
++                        // Wins width over the port name; fixed height so
++                        // the row doesn't grow when ⏏ or the spinner shows.
++                        trailing
++                            .layoutPriority(1)
++                            .frame(height: 16)
++                    }
++                }
++                Text(summary.headline)
++                    .wxFont(.title)
++                if !summary.subtitle.isEmpty {
++                    Text(summary.subtitle)
++                        .wxFont(.detail)
++                        .foregroundStyle(Color.wxText2)
++                }
++            }
++        }
++    }
++}
+```
+
+**File**: `Sources/WhatCableAppKit/PluginRegistry.swift` (modified, +12/-0)
+```diff
+@@ -145,6 +145,17 @@ public final class PluginRegistry {
+         deviceEventHandlers.append(deviceEvent)
+     }
+ 
++    // MARK: Plug-in glance
++
++    /// Controls at the top-right of a port card's header, given the USB
++    /// devices on that port. Return nil for nothing.
++    /// (`portCardTrailing` is the card's bottom action row; this is the header.)
++    public typealias PortCardHeaderTrailingBuilder = ([USBDevice]) -> AnyView?
++    public private(set) var portCardHeaderTrailingBuilders: [PortCardHeaderTrailingBuilder] = []
++    public func register(portCardHeaderTrailing: @escaping PortCardHeaderTrailingBuilder) {
++        portCardHeaderTrailingBuilders.append(portCardHeaderTrailing)
++    }
++
+     public private(set) var settingsProSectionBuilders: [() -> AnyView] = []
+     public func register(settingsProSection: @escaping () -> AnyView) {
+         settingsProSectionBuilders.append(settingsProSection)
+@@ -205,3 +216,4 @@ public final class ProStatus: ObservableObject {
+     @Published public var isUnlocked: Bool = false
+     public init() {}
+ }
++
+```
+
+**File**: `Sources/WhatCableCore/Port/CopyTime.swift` (added, +54/-0)
+```diff
+@@ -0,0 +1,54 @@
++import Foundation
++
++/// How long 100 GB (decimal, 8×10^11 bits) takes at a link tier's nominal
++/// rate. A translation of the badge for non-experts, not a measurement: no
++/// efficiency factor, and the wording always says "at this link speed".
++public enum CopyTime {
++    static let bits100GB: Double = 8e11
++
++    public static func bitsPerSecond(_ tier: LinkSpeed.Tier) -> Double {
++        switch tier {
++        case .usb2: 480e6
++        case .usb5g: 5e9
++        case .usb10g: 10e9
++        case .usb20g: 20e9
++        case .tb40: 40e9
++        case .tb80: 80e9
++        }
++    }
++
++    public static func seconds(per100GBAt tier: LinkSpeed.Tier) -> Double {
++        bits100GB / bitsPerSecond(tier)
++    }
++
++    /// "≈28 min", "≈2.7 min", "≈40 s" ...
++    public static func per100GB(_ tier: LinkSpeed.Tier, locale: Locale = .current) -> String {
++        format(seconds: seconds(per100GBAt: tier), locale: locale)
++    }
++
++    /// Spec rules, rounding half-up: under 59.5 s whole seconds; otherwise
++    /// minutes, one decimal while the 1-dp value is under 10.0, else whole.
++    public static func format(seconds t: Double, locale: Locale = .current) -> String {
++        if t < 59.5 {
++            let s = Int(halfUp(t))
++            return String(localized: "≈\(s) s", bundle: _coreLocalizedBundle, comment: "Copy time in whole seconds, e.g. ≈40 s")
++        }
++        let m = t / 60
++        let m1 = halfUp(m * 10) / 10
++        if m1 < 10 {
++            let text = m1.formatted(.number.precision(.fractionLength(1)).locale(locale))
++            return String(localized: "≈\(text) min", bundle: _coreLocalizedBundle, comment: "Copy time in minutes, e.g. ≈1.3 min or ≈28 min")
++        }
++        let whole = halfUp(m).formatted(.number.precision(.fractionLength(0)).locale(locale))
++        return String(localized: "≈\(whole) min", bundle: _coreLocalizedBundle, comment: "Copy time in minutes, e.g. ≈1.3 min or ≈28 min")
++    }
++
++    /// "≈1.3 min per 100 GB at this link speed"
++    public static func line(_ tier: LinkSpeed.Tier, locale: Locale = .current) -> String {
++        let time = per100GB(tier, locale: locale)
++        return String(localized: "\(time) per 100 GB at this link speed", bundle: _coreLocalizedBundle, comment: "Plug-in glance copy-time line. %@ is a copy time like ≈1.3 min")
++    }
++
++    /// Half-up with a small epsilon so 9.95 × 10 (99.49999…) still rounds up.
++    static func halfUp(_ x: Double) -> Double { (x + 1e-9).rounded(.toNearestOrAwayFromZero) }
++}
+```
+
+**File**: `Sources/WhatCableCore/Resources/ca.lproj/Localizable.strings` (modified, +18/-0)
+```diff
+@@ -992,3 +992,21 @@
+ "Automation failed" = "Ha fallat l’automatització";
+ "“%@” timed out after 30 s. See the automations log." = "«%@» ha superat el límit de 30 s. Consulta el registre d’automatitzacions.";
+ "“%@” failed. See the automations log." = "«%@» ha fallat. Consulta el registre d’automatitzacions.";
++
++/* Plug-in glance and eject. */
++/* Plug-in glance: copy time in whole seconds, e.g. ≈40 s. */
++"≈%lld s" = "≈%lld s";
++/* Plug-in glance: copy time in minutes, e.g. ≈1.3 min or ≈28 min. %@ is the number. */
++"≈%@ min" = "≈%@ min";
++/* Plug-in glance: copy-time line. %@ is a copy time such as ≈1.3 min. Keep the hedge 'at this link speed'. */
++"%@ per 100 GB at this link speed" = "%@ per cada 100 GB a aquesta velocitat d'enllaç";
++/* Eject error when a disk is busy. */
++"Couldn't eject: a volume is in use" = "No s'ha pogut expulsar: hi ha un volum en ús";
++/* Eject error for any other failure. */
++"Couldn't eject this drive" = "No s'ha pogut expulsar aquesta unitat";
++/* Plug-in glance: shown on a port card once its drive was ejected. */
++"Safe to unplug" = "Ja es pot desconnectar";
++/* Plug-in glance: VoiceOver label for the eject spinner. */
++"Ejecting" = "S'està expulsant";
++/* Eject button tooltip and VoiceOver action for a USB drive. */
++"Eject" = "Expulsa";
+```
+
+**File**: `Sources/WhatCableCore/Resources/de.lproj/Localizable.strings` (modified, +18/-0)
+```diff
+@@ -988,3 +988,21 @@
+ "Automation failed" = "Automation fehlgeschlagen";
+ "“%@” timed out after 30 s. See the automations log." = "„%@“ hat nach 30 s das Zeitlimit überschritten. Siehe Automationsprotokoll.";
+ "“%@” failed. See the automations log." = "„%@“ ist fehlgeschlagen. Siehe Automationsprotokoll.";
++
++/* Plug-in glance and eject. */
++/* Plug-in glance: copy time in whole seconds, e.g. ≈40 s. */
++"≈%lld s" = "≈%lld s";
++/* Plug-in glance: copy time in minutes, e.g. ≈1.3 min or ≈28 min. %@ is the number. */
++"≈%@ min" = "≈%@ min";
++/* Plug-in glance: copy-time line. %@ is a copy time such as ≈1.3 min. Keep the hedge 'at this link speed'. */
++"%@ per 100 GB at this link speed" = "%@ pro 100 GB bei dieser Verbindungsgeschwindigkeit";
++/* Eject error when a disk is busy. */
++"Couldn't eject: a volume is in use" = "Auswerfen nicht möglich: Ein Volume wird verwendet";
++/* Eject error for any other failure. */
++"Couldn't eject this drive" = "Dieses Laufwerk konnte nicht ausgeworfen werden";
++/* Plug-in glance: shown on a port card once its drive was ejected. */
++"Safe to unplug" = "Kann getrennt werden";
++/* Plug-in glance: VoiceOver label for the eject spinner. */
++"Ejecting" = "Wird ausgeworfen";
++/* Eject button tooltip and VoiceOver action for a USB drive. */
++"Eject" = "Auswerfen";
 ```
 
 ---
 
-### Incident Patch 2: `11989182` (2026-12-11)
-**Commit Message**: Mirror from private (d1bbf623)
+### Incident Patch 2: `2c41adc1` (2026-12-17)
+**Commit Message**: Mirror from private (52178d3a)
 
-**File**: `Sources/WhatCableCore/Resources/ca.lproj/Localizable.strings` (modified, +39/-0)
+**File**: `Tests/WhatCableDarwinTests/NetworkAdapterReaderTests.swift` (modified, +10/-10)
 ```diff
-@@ -925,3 +925,42 @@
- "All ports" = "Tots els ports";
- "Open %@" = "Obre %@";
- "Details" = "Detalls";
-+
-+/* Network screen (Pro). */
-+"Network" = "Xarxa";
-+"Wired network adapters on your USB-C ports." = "Adaptadors de xarxa per cable als teus ports USB-C.";
-+"No Network Adapters" = "Cap adaptador de xarxa";
-+"Plug in a USB-C or Thunderbolt Ethernet adapter to see its link here." = "Connecta un adaptador Ethernet USB-C o Thunderbolt per veure’n aquí l’enllaç.";
-+"Thunderbolt Bridge" = "Pont Thunderbolt";
-+"Interface" = "Interfície";
-+"Driver" = "Controlador";
-+"Chip ID" = "ID del xip";
-+"USB link" = "Enllaç USB";
-+/* Network screen: %@ = an Ethernet chip name, e.g. Intel I210. */
-+"%@ Ethernet" = "Ethernet %@";
-+"Dock Ethernet" = "Ethernet del dock";
-+"Ethernet adapter" = "Adaptador Ethernet";
-+"Port unknown" = "Port desconegut";
-+/* Network screen: %@ = the USB-C port's name. */
-+"%@ · in a Thunderbolt dock" = "%@ · en un dock Thunderbolt";
-+"Connected at %@, full duplex" = "Connectat a %@, dúplex complet";
-+"Connected at %@, half duplex" = "Connectat a %@, semidúplex";
-+"Connected at %@" = "Connectat a %@";
-+"No network link" = "Sense enllaç de xarxa";
-+"Link state unknown" = "Estat de l’enllaç desconegut";
-+"Adapter top speed: %@" = "Velocitat màxima de l’adaptador: %@";
-+"Adapter top speed: unknown" = "Velocitat màxima de l’adaptador: desconeguda";
-+"No network link. Check the network cable, and that the switch or router at the other end is on." = "Sense enllaç de xarxa. Comprova el cable de xarxa i que el commutador o l’encaminador de l’altre extrem estigui encès.";
-+"Half duplex at %@ is unusual. A damaged network cable or a setting on the switch can cause it." = "El semidúplex a %@ és poc habitual. Pot ser per un cable de xarxa malmès o per un ajust del commutador.";
-+/* Network screen, hedged: %1$@ = USB link speed, %2$@ = Ethernet speed (e.g. 480 Mb/s, 1 Gb/s). Never say the USB link IS the cause. */
-+"The USB connection (%@) may be limiting this %@ link. A faster USB-C cable or port, or no hub in between, may help." = "Pot ser que la connexió USB (%1$@) limiti aquest enllaç de %2$@. Pot ajudar un cable o un port USB-C més ràpid, o no tenir cap concentrador entremig.";
-+/* Network screen, hedged: %1$@ = current Ethernet speed, %2$@ = the adapter's top speed. */
-+"Connected at %@; this adapter can do %@. The network cable, the switch or the router may be the slower part." = "Connectat a %1$@; aquest adaptador pot arribar a %2$@. El cable de xarxa, el commutador o l’encaminador poden ser la part més lenta.";
-+"Running at this adapter's top speed." = "Funciona a la velocitat màxima d’aquest adaptador.";
-+"In %@ · Out %@" = "Entrada %1$@ · Sortida %2$@";
-+/* Network screen: %1$@ = incoming rate, %2$@ = outgoing rate, %3$@ = "1%". */
-+"In %@ · Out %@ · under %@ of the link" = "Entrada %1$@ · Sortida %2$@ · menys del %3$@ de l’enllaç";
-+/* Network screen: %1$@ = incoming rate, %2$@ = outgoing rate, %3$@ = a percentage, e.g. "4%". */
-+"In %@ · Out %@ · %@ of the link" = "Entrada %1$@ · Sortida %2$@ · %3$@ de l’enllaç";
-+"AppleUserECM (Apple's standard USB Ethernet driver)" = "AppleUserECM (controlador Ethernet USB estàndard d’Apple)";
-+"AppleUSBNCMData (Apple's standard USB networking driver)" = "AppleUSBNCMData (controlador de xarxa USB estàndard d’Apple)";
-```
-
-**File**: `Sources/WhatCableCore/Resources/ca.lproj/Localizable.stringsdict` (modified, +16/-0)
-```diff
-@@ -83,5 +83,21 @@
- 			<string>%lld ports inactius</string>
- 		</dict>
- 	</dict>
-+	<key>The link dropped at least %lld times while this screen was open.</key>
-+	<dict>
-+		<key>NSStringLocalizedFormatKey</key>
-+		<string>%#@count@</string>
-+		<key>count</key>
-+		<dict>
-+			<key>NSStringFormatSpecTypeKey</key>
-+			<string>NSStringPluralRuleType</string>
-+			<key>NSStringFormatValueTypeKey</key>
-+			<string>lld</string>
-+			<key>one</key>
-+			<string>L’enllaç s’ha tallat almenys una vegada mentre aquesta finestra era oberta.</string>
-+			<key>other</key>
-+			<string>L’enllaç s’ha tallat almenys %lld vegades mentre aquesta finestra era oberta.</string>
-+		</dict>
-+	</dict>
- </dict>
- </plist>
-```
-
-**File**: `Sources/WhatCableCore/Resources/de.lproj/Localizable.strings` (modified, +39/-0)
-```diff
-@@ -921,3 +921,42 @@
- "All ports" = "Alle Anschlüsse";
- "Open %@" = "%@ öffnen";
- "Details" = "Details";
-+
-+/* Network screen (Pro). */
-+"Network" = "Netzwerk";
-+"Wired network adapters on your USB-C ports." = "Kabelgebundene Netzwerkadapter an deinen USB-C-Anschlüssen.";
-+"No Network Adapters" = "Keine Netzwerkadapter";
-+"Plug in a USB-C or Thunderbolt Ethernet adapter to see its link here." = "Schließe einen USB-C- oder Thunderbolt-Ethernet-Adapter an, um seine Verbindung hier zu sehen.";
-+"Thunderbolt Bridge" = "Thunderbolt-Bridge";
-+"Interface" = "Schnittstelle";
-+"Driver" = "Treiber";
-+"Chip ID" = "Chip-ID";
-+"USB link" = "USB-Verbindung";
-+/* Network screen: %@ = an Ethernet chip name, e.g. Intel I210. */
-+"%@ Ethernet" = "%@-Ethernet";
-+"Dock Ethernet" = "Dock-Ethernet";
-+"Ethernet adapter" = "Ethernet-Adapter";
-+"Port unknown" = "Anschluss unbekannt";
-+/* Network screen: %@ = the USB-C port's name. */
-+"%@ · in a Thunderbolt dock" = "%@ · in einem Thunderbolt-Dock";
-+"Connected at %@, full duplex" = "Verbunden mit %@, Vollduplex";
-+"Connected at %@, half duplex" = "Verbunden mit %@, Halbduplex";
-+"Connected at %@" = "Verbunden mit %@";
-+"No network link" = "Keine Netzwerkverbindung";
-+"Link state unknown" = "Verbindungsstatus unbekannt";
-+"Adapter top speed: %@" = "Höchstgeschwindigkeit des Adapters: %@";
-+"Adapter top speed: unknown" = "Höchstgeschwindigkeit des Adapters: unbekannt";
-+"No network link. Check the network cable, and that the switch or router at the other end is on." = "Keine Netzwerkverbindung. Prüfe das Netzwerkkabel und ob der Switch oder Router am anderen Ende eingeschaltet ist.";
-+"Half duplex at %@ is unusual. A damaged network cable or a setting on the switch can cause it." = "Halbduplex bei %@ ist ungewöhnlich. Ein beschädigtes Netzwerkkabel oder eine Einstellung am Switch kann das verursachen.";
-+/* Network screen, hedged: %1$@ = USB link speed, %2$@ = Ethernet speed (e.g. 480 Mb/s, 1 Gb/s). Never say the USB link IS the cause. */
-+"The USB connection (%@) may be limiting this %@ link. A faster USB-C cable or port, or no hub in between, may help." = "Die USB-Verbindung (%1$@) bremst diese %2$@-Verbindung möglicherweise aus. Ein schnelleres USB-C-Kabel, ein schnellerer Anschluss oder kein Hub dazwischen kann helfen.";
-+/* Network screen, hedged: %1$@ = current Ethernet speed, %2$@ = the adapter's top speed. */
-+"Connected at %@; this adapter can do %@. The network cable, the switch or the router may be the slower part." = "Verbunden mit %1$@; dieser Adapter schafft %2$@. Das Netzwerkkabel, der Switch oder der Router ist möglicherweise der langsamere Teil.";
-+"Running at this adapter's top speed." = "Läuft mit der Höchstgeschwindigkeit dieses Adapters.";
-+"In %@ · Out %@" = "Eingehend %1$@ · Ausgehend %2$@";
-+/* Network screen: %1$@ = incoming rate, %2$@ = outgoing rate, %3$@ = "1%". */
-+"In %@ · Out %@ · under %@ of the link" = "Eingehend %1$@ · Ausgehend %2$@ · unter %3$@ der Verbindung";
-+/* Network screen: %1$@ = incoming rate, %2$@ = outgoing rate, %3$@ = a percentage, e.g. "4%". */
-+"In %@ · Out %@ · %@ of the link" = "Eingehend %1$@ · Ausgehend %2$@ · %3$@ der Verbindung";
-+"AppleUserECM (Apple's standard USB Ethernet driver)" = "AppleUserECM (Apples Standard-USB-Ethernet-Treiber)";
-+"AppleUSBNCMData (Apple's standard USB networking driver)" = "AppleUSBNCMData (Apples Standard-USB-Netzwerktreiber)";
-```
-
-**File**: `Sources/WhatCableCore/Resources/de.lproj/Localizable.stringsdict` (modified, +16/-0)
-```diff
-@@ -83,5 +83,21 @@
- 			<string>%lld Anschlüsse inaktiv</string>
- 		</dict>
- 	</dict>
-+	<key>The link dropped at least %lld times while this screen was open.</key>
-+	<dict>
-+		<key>NSStringLocalizedFormatKey</key>
-+		<string>%#@count@</string>
-+		<key>count</key>
-+		<dict>
-+			<key>NSStringFormatSpecTypeKey</key>
-+			<string>NSStringPluralRuleType</string>
-+			<key>NSStringFormatValueTypeKey</key>
-+			<string>lld</string>
-+			<key>one</key>
-+			<string>Die Verbindung ist mindestens einmal abgebrochen, während dieses Fenster offen war.</string>
-+			<key>other</key>
-+			<string>Die Verbindung ist mindestens %lld-mal abgebrochen, während dieses Fenster offen war.</string>
-+		</dict>
-+	</dict>
- </dict>
- </plist>
-```
-
-**File**: `Sources/WhatCableCore/Resources/en.lproj/Localizable.strings` (modified, +39/-0)
-```diff
-@@ -927,3 +927,42 @@
- "All ports" = "All Ports";
- "Open %@" = "Open %@";
- "Details" = "Details";
-+
-+/* Network screen (Pro). */
-+"Network" = "Network";
-+"Wired network adapters on your USB-C ports." = "Wired network adapters on your USB-C ports.";
-+"No Network Adapters" = "No Network Adapters";
-+"Plug in a USB-C or Thunderbolt Ethernet adapter to see its link here." = "Plug in a USB-C or Thunderbolt Ethernet adapter to see its link here.";
-+"Thunderbolt Bridge" = "Thunderbolt Bridge";
-+"Interface" = "Interface";
-+"Driver" = "Driver";
-+"Chip ID" = "Chip ID";
-+"USB link" = "USB link";
-+/* Network screen: %@ = an Ethernet chip name, e.g. Intel I210. */
-+"%@ Ethernet" = "%@ Ethernet";
-+"Dock Ethernet" = "Dock Ethernet";
-+"Ethernet adapter" = "Ethernet adapter";
-+"Port unknown" = "Port unknown";
-+/* Network screen: %@ = the USB-C port's name. */
-+"%@ · in a Thunderbolt dock" = "%@ · in a Thunderbolt dock";
-+"Connected at %@, full duplex" = "Connected at %@, full duplex";
-+"Connected at %@, half duplex" = "Connected at %@, half duplex";
-+"Connected at %@" = "Connected at %@";
-+"No network link" = "No network link";
-+"Link state unknown" = "Link state unknown";
-+"Adapter top speed: %@" = "Adapter top speed: %@";
-+"Adapter top speed: unknown" = "Adapter top speed: unknown";
-+"No network link. Check the network cable, and that the switch or router at the other end is on." = "No network link. Check the network cable, and that the switch or router at the other end is on.";
-+"Half duplex at %@ is unusual. A damaged network cable or a setting on the switch can cause it." = "Half duplex at %@ is unusual. A damaged network cable or a setting on the switch can cause it.";
-+/* Network screen, hedged: %1$@ = USB link speed, %2$@ = Ethernet speed (e.g. 480 Mb/s, 1 Gb/s). Never say the USB link IS the cause. */
-+"The USB connection (%@) may be limiting this %@ link. A faster USB-C cable or port, or no hub in between, may help." = "The USB connection (%@) may be limiting this %@ link. A faster USB-C cable or port, or no hub in between, may help.";
-+/* Network screen, hedged: %1$@ = current Ethernet speed, %2$@ = the adapter's top speed. */
-+"Connected at %@; this adapter can do %@. The network cable, the switch or the router may be the slower part." = "Connected at %@; this adapter can do %@. The network cable, the switch or the router may be the slower part.";
-+"Running at this adapter's top speed." = "Running at this adapter's top speed.";
-+"In %@ · Out %@" = "In %@ · Out %@";
-+/* Network screen: %1$@ = incoming rate, %2$@ = outgoing rate, %3$@ = "1%". */
-+"In %@ · Out %@ · under %@ of the link" = "In %@ · Out %@ · under %@ of the link";
-+/* Network screen: %1$@ = incoming rate, %2$@ = outgoing rate, %3$@ = a percentage, e.g. "4%". */
-+"In %@ · Out %@ · %@ of the link" = "In %@ · Out %@ · %@ of the link";
-+"AppleUserECM (Apple's standard USB Ethernet driver)" = "AppleUserECM (Apple's standard USB Ethernet driver)";
-+"AppleUSBNCMData (Apple's standard USB networking driver)" = "AppleUSBNCMData (Apple's standard USB networking driver)";
-```
-
-**File**: `Sources/WhatCableCore/Resources/en.lproj/Localizable.stringsdict` (modified, +16/-0)
-```diff
-@@ -83,5 +83,21 @@
- 			<string>%lld Ports Idle</string>
- 		</dict>
- 	</dict>
-+	<key>The link dropped at least %lld times while this screen was open.</key>
-+	<dict>
-+		<key>NSStringLocalizedFormatKey</key>
-+		<string>%#@count@</string>
-+		<key>count</key>
-+		<dict>
-+			<key>NSStringFormatSpecTypeKey</key>
-+			<string>NSStringPluralRuleType</string>
-+			<key>NSStringFormatValueTypeKey</key>
-+			<string>lld</string>
-+			<key>one</key>
-+			<string>The link dropped at least once while this screen was open.</string>
-+			<key>other</key>
-+			<string>The link dropped at least %lld times while this screen was open.</string>
-+		</dict>
-+	</dict>
- </dict>
- </plist>
-```
-
-**File**: `Sources/WhatCableCore/Resources/es.lproj/Localizable.strings` (modified, +39/-0)
-```diff
-@@ -921,3 +921,42 @@
- "All ports" = "Todos los puertos";
- "Open %@" = "Abrir %@";
- "Details" = "Detalles";
-+
-+/* Network screen (Pro). */
-+"Network" = "Red";
-+"Wired network adapters on your USB-C ports." = "Adaptadores de red por cable en tus puertos USB-C.";
-+"No Network Adapters" = "Ningún adaptador de red";
-+"Plug in a USB-C or Thunderbolt Ethernet adapter to see its link here." = "Conecta un adaptador Ethernet USB-C o Thunderbolt para ver aquí su enlace.";
-+"Thunderbolt Bridge" = "Puente Thunderbolt";
-+"Interface" = "Interfaz";
-+"Driver" = "Controlador";
-+"Chip ID" = "ID del chip";
-+"USB link" = "Enlace USB";
-+/* Network screen: %@ = an Ethernet chip name, e.g. Intel I210. */
-+"%@ Ethernet" = "Ethernet %@";
-+"Dock Ethernet" = "Ethernet del dock";
-+"Ethernet adapter" = "Adaptador Ethernet";
-+"Port unknown" = "Puerto desconocido";
-+/* Network screen: %@ = the USB-C port's name. */
-+"%@ · in a Thunderbolt dock" = "%@ · en un dock Thunderbolt";
-+"Connected at %@, full duplex" = "Conectado a %@, dúplex completo";
-+"Connected at %@, half duplex" = "Conectado a %@, semidúplex";
-+"Connected at %@" = "Conectado a %@";
-+"No network link" = "Sin enlace de red";
-+"Link state unknown" = "Estado del enlace desconocido";
-+"Adapter top speed: %@" = "Velocidad máxima del adaptador: %@";
-+"Adapter top speed: unknown" = "Velocidad máxima del adaptador: desconocida";
-+"No network link. Check the network cable, and that the switch or router at the other end is on." = "Sin enlace de red. Comprueba el cable de red y que el switch o el router del otro extremo esté encendido.";
-+"Half duplex at %@ is unusual. A damaged network cable or a setting on the switch can cause it." = "El semidúplex a %@ es poco habitual. Puede deberse a un cable de red dañado o a un ajuste del switch.";
-+/* Network screen, hedged: %1$@ = USB link speed, %2$@ = Ethernet speed (e.g. 480 Mb/s, 1 Gb/s). Never say the USB link IS the cause. */
-+"The USB connection (%@) may be limiting this %@ link. A faster USB-C cable or port, or no hub in between, may help." = "Es posible que la conexión USB (%1$@) esté limitando este enlace de %2$@. Puede ayudar un cable o puerto USB-C más rápido, o no usar un hub entre medias.";
-+/* Network screen, hedged: %1$@ = current Ethernet speed, %2$@ = the adapter's top speed. */
-+"Connected at %@; this adapter can do %@. The network cable, the switch or the router may be the slower part." = "Conectado a %1$@; este adaptador admite %2$@. El cable de red, el switch o el router pueden ser la parte más lenta.";
-+"Running at this adapter's top speed." = "Funciona a la velocidad máxima de este adaptador.";
-+"In %@ · Out %@" = "Entrada %1$@ · Salida %2$@";
-+/* Network screen: %1$@ = incoming rate, %2$@ = outgoing rate, %3$@ = "1%". */
-+"In %@ · Out %@ · under %@ of the link" = "Entrada %1$@ · Salida %2$@ · menos del %3$@ del enlace";
-+/* Network screen: %1$@ = incoming rate, %2$@ = outgoing rate, %3$@ = a percentage, e.g. "4%". */
-+"In %@ · Out %@ · %@ of the link" = "Entrada %1$@ · Salida %2$@ · %3$@ del enlace";
-+"AppleUserECM (Apple's standard USB Ethernet driver)" = "AppleUserECM (controlador Ethernet USB estándar de Apple)";
-+"AppleUSBNCMData (Apple's standard USB networking driver)" = "AppleUSBNCMData (controlador de red USB estándar de Apple)";
-```
-
-**File**: `Sources/WhatCableCore/Resources/es.lproj/Localizable.stringsdict` (modified, +16/-0)
-```diff
-@@ -83,5 +83,21 @@
- 			<string>%lld puertos inactivos</string>
- 		</dict>
- 	</dict>
-+	<key>The link dropped at least %lld times while this screen was open.</key>
-+	<dict>
-+		<key>NSStringLocalizedFormatKey</key>
-+		<string>%#@count@</string>
-+		<key>count</key>
-+		<dict>
-+			<key>NSStringFormatSpecTypeKey</key>
-+			<string>NSStringPluralRuleType</string>
-+			<key>NSStringFormatValueTypeKey</key>
-+			<string>lld</string>
-+			<key>one</key>
-+			<string>El enlace se cortó al menos una vez mientras esta ventana estaba abierta.</string>
-+			<key>other</key>
-+			<string>El enlace se cortó al menos %lld veces mientras esta ventana estaba abierta.</string>
-+		</dict>
-+	</dict>
- </dict>
- </plist>
+@@ -74,7 +74,7 @@ struct NetworkAdapterReaderTests {
+     }
+ }
+ 
+-@MainActor @Suite("Network adapter watcher", .serialized)
++@MainActor @Suite("Network adapter watcher", .serialized, .timeLimit(.minutes(1)))
+ struct NetworkAdapterWatcherTests {
+ 
+     final class FakeRead: @unchecked Sendable {
+@@ -86,17 +86,17 @@ struct NetworkAdapterWatcherTests {
+         var count: Int { lock.lock(); defer { lock.unlock() }; return calls }
+     }
+ 
+-    /// Returns as soon as `condition` holds. The 10 s limit is for the full
+-    /// parallel suite, where the main actor can be busy for seconds; 2 s
+-    /// once timed out there (pre-push run, 2026-12-07).
+-    func waitFor(_ timeout: Duration = .seconds(10), _ condition: () -> Bool) async -> Bool {
+-        let clock = ContinuousClock()
+-        let end = clock.now + timeout
+-        while clock.now < end {
+-            if condition() { return true }
++    /// Returns once `condition` holds. No stopwatch of its own: the watcher
++    /// and this loop both run on the main actor, which the full parallel
++    /// suite can keep busy for well over 10 s, so any fixed limit here
++    /// fails a correct watcher (2 s failed on 2026-12-07, 10 s on
++    /// 2026-12-17). A watcher that never gets there is caught by the
++    /// suite's `.timeLimit`.
++    func waitFor(_ condition: () -> Bool) async -> Bool {
++        while !condition() {
+             try? await Task.sleep(for: .milliseconds(5))
+         }
+-        return condition()
++        return true
+     }
+ 
+     func watcher(_ fake: FakeRead, interval: Duration = .seconds(60)) -> NetworkAdapterWatcher {
 ```
 
 #### Recent Merged Pull Requests:
@@ -2172,37 +2198,31 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Mirror from private (6795e28d)
+## X. Mirror from private (324ec11a)
 
 **RULE**:
-When implementing operations in `src/index.njk`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in darrylmorley/whatcable. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Sources/WhatCable/Services/NotificationManager.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in darrylmorley/whatcable. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `0b4ecddb`: Mirror from private (6795e28d). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `02b42083`: Mirror from private (324ec11a). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/index.njk`.
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `Sources/WhatCable/Services/NotificationManager.swift`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```swift
 // Verified production-grade fix pattern:
-      <img src="/screenshot.webp?v={{ site.softwareVersion }}" width="632" height="686" alt="WhatCable menu bar popover showing one USB-C port running a Thunderbolt link through a Ugreen dock to a Studio Display, on a 96W charger. The verdicts read: the battery is full so nothing is charging; this Mac port limits data speed to 40 Gbps while the cable and device can both do 80, shown side by side; and the display is running compressed (DSC), which is normal for Apple displays.">
-          <div class="story-result">Charger and cable are fine. The Mac will draw up to 96W when it needs to.</div>
-        <div class="story-media"><img src="/screenshot.webp" width="632" height="686" alt="WhatCable showing that the charger and cable are fine while the Mac battery is full" loading="lazy"></div>
-        <div class="story-media"><img src="/screenshot-cable-identity.webp" width="632" height="832" alt="WhatCable showing a cable's e-marker readings (80 Gbps, 240W, passive), what the Mac measured, and the cable identified by model" loading="lazy"></div>
+            plugInGlance: { groups in PlugInGlanceSource.notificationLookup(groups) },
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```swift
 // Induced defect failure mode:
-      <img src="/screenshot.webp?v={{ site.softwareVersion }}" width="632" height="832" alt="WhatCable menu bar popover showing one USB-C port running a Thunderbolt link to a Studio Display and a Ugreen dock. Three verdicts sit at the top: the battery is full so nothing is charging, this Mac port limits data speed to 40 Gbps while the cable and device can both do 80, and the display is running at full quality. Below that the cable is identified as an Apple Thunderbolt 5 cable, and the connected devices are listed nested underneath the display they are plugged into.">
-          <div class="story-result">Charger and cable are fine. The Mac will draw up to 94W when it needs to.</div>
-        <div class="story-media"><img src="/screenshot.webp" width="632" height="832" alt="WhatCable showing that the charger and cable are fine while the Mac battery is full" loading="lazy"></div>
-        <div class="story-media"><img src="/screenshot-engineer.webp" width="632" height="832" alt="WhatCable showing a cable's e-marker identity, speed, power rating and connected device" loading="lazy"></div>
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `0b4ecddb` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `02b42083` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

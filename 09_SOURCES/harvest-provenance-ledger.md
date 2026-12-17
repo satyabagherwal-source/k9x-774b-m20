@@ -19881,3 +19881,8 @@ Every entry in this ledger must capture:
 | `learn-github-loft-sh-vcluster` | `https://github.com/loft-sh/vcluster` | `fab60b36` | Multi-dimensional audit evidence | 2026-12-17T21:19:34.360Z |
 | `learn-github-projectdiscovery-nuclei` | `https://github.com/projectdiscovery/nuclei` | `560a0919` | Multi-dimensional audit evidence | 2026-12-17T21:19:37.824Z |
 | `learn-github-startrail-org-leann` | `https://github.com/StarTrail-org/LEANN` | `ccc3510b` | Multi-dimensional audit evidence | 2026-12-17T21:19:40.127Z |
+| `learn-huggingface-aleph-alpha-kolibri-1-1` | `https://huggingface.co/Aleph-Alpha/Kolibri-1.1` | `hf-aleph-a` | Multi-dimensional audit evidence | 2026-12-17T21:35:26.443Z |
+| `learn-github-neuralnomadsai-codenomad` | `https://github.com/NeuralNomadsAI/CodeNomad` | `3cbb85d1` | Multi-dimensional audit evidence | 2026-12-17T21:35:28.166Z |
+| `learn-github-darrylmorley-whatcable` | `https://github.com/darrylmorley/whatcable` | `02b42083` | Multi-dimensional audit evidence | 2026-12-17T21:35:34.358Z |
+| `learn-github-siderolabs-talos` | `https://github.com/siderolabs/talos` | `c0f65e43` | Multi-dimensional audit evidence | 2026-12-17T21:35:37.081Z |
+| `learn-dom-h-accbd432` | `project://neuralnomadsai-codenomad` | `3cbb85d1` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/neuralnomadsai-codenomad-learnings.md` | 2026-12-17T21:36:22.799Z |

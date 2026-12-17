@@ -7383,10 +7383,10 @@
     "repository": "siderolabs/talos",
     "platform": "github",
     "sourceUrl": "https://github.com/siderolabs/talos",
-    "sourceVersion": "1e37270b",
+    "sourceVersion": "c0f65e43",
     "license": "MPL-2.0",
-    "contentHash": "9d833a782ff89af17b2153f4867fdb5c57c3b2feb9f1db60192cf46444165deb",
-    "lastHarvestedAt": "2026-12-16T18:56:00.442Z",
+    "contentHash": "4c4940a5142ed8d7cf4991c147be119ea2753c0fbdb938c0405007be7926ed9f",
+    "lastHarvestedAt": "2026-12-17T21:35:37.081Z",
     "learningId": "learn-github-siderolabs-talos"
   },
   "zilliztech-claude-context": {
@@ -7893,10 +7893,10 @@
     "repository": "darrylmorley/whatcable",
     "platform": "github",
     "sourceUrl": "https://github.com/darrylmorley/whatcable",
-    "sourceVersion": "0b4ecddb",
+    "sourceVersion": "02b42083",
     "license": "NOASSERTION",
-    "contentHash": "8afde6d97106500827d5f4aab0c8aca9e78244c00f642c8a4c641c4cb4166d5f",
-    "lastHarvestedAt": "2026-12-12T16:54:11.919Z",
+    "contentHash": "4834998facdaa7b69173845e55997b9c45162b25ad0b6fb0ef8bdd66a9be1eac",
+    "lastHarvestedAt": "2026-12-17T21:35:34.358Z",
     "learningId": "learn-github-darrylmorley-whatcable"
   },
   "xcodesorg-xcodesapp": {
@@ -13365,8 +13365,8 @@
     "sourceUrl": "https://huggingface.co/Aleph-Alpha/Kolibri-1.1",
     "sourceVersion": "hf-aleph-alpha-kolibri-1.1",
     "license": "Open-Source",
-    "contentHash": "b53a46f61ec9985f1f9bf484cd372404047e987d462a73b0f68ab439edc30406",
-    "lastHarvestedAt": "2026-12-09T15:29:14.828Z",
+    "contentHash": "c49ec5aff71fba458ea233a28033ae846e5ac60a17c5d283e9e6347c430e8f79",
+    "lastHarvestedAt": "2026-12-17T21:35:26.443Z",
     "learningId": "learn-huggingface-aleph-alpha-kolibri-1-1"
   },
   "hf-baidu-ernie-5.5-flash-preview": {
@@ -14203,10 +14203,10 @@
     "repository": "NeuralNomadsAI/CodeNomad",
     "platform": "github",
     "sourceUrl": "https://github.com/NeuralNomadsAI/CodeNomad",
-    "sourceVersion": "2c332aa1",
+    "sourceVersion": "3cbb85d1",
     "license": "MIT",
-    "contentHash": "a20ae41c225776f887dc65461bdd566711d39279450d65deaec1959f1911d6ca",
-    "lastHarvestedAt": "2026-12-16T05:05:31.255Z",
+    "contentHash": "03e1f67328b4c74c29829b3b4b8d3d7c1aecf35d0b913fa076b3b5bab8a2f71e",
+    "lastHarvestedAt": "2026-12-17T21:35:28.166Z",
     "learningId": "learn-github-neuralnomadsai-codenomad"
   },
   "hf-black-forest-labs-flung-8b": {
