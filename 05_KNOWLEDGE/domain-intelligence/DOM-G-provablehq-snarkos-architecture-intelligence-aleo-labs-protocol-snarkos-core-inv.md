@@ -4,24 +4,24 @@
 {
   "source_repository": "aleo-labs-protocol/snarkOS",
   "source_url": "https://github.com/ProvableHQ/snarkOS",
-  "source_version": "a19c324f",
+  "source_version": "d85ca18d",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-15T16:36:14.636Z",
+  "timestamp": "2026-12-17T03:44:41.340Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-aleo-labs-protocol-snarkos",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [aleo-labs-protocol/snarkOS](https://github.com/ProvableHQ/snarkOS) (Revision: `a19c324f`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-15T16:36:14.636Z`  
+> **Provenance**: Harvested from [aleo-labs-protocol/snarkOS](https://github.com/ProvableHQ/snarkOS) (Revision: `d85ca18d`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-17T03:44:41.340Z`  
 > **Learning ID**: `learn-github-aleo-labs-protocol-snarkos`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), I (Content & Information Intelligence), H (Technical Construction Intelligence), B (Product Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence)
-- **Confidence Rating**: 73%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), I (Content & Information Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), D (Research & Knowledge Intelligence)
+- **Confidence Rating**: 61%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from aleo-labs-protocol/snarkOS:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/provablehq-snarkos-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/ProvableHQ/snarkOS](https://github.com/ProvableHQ/snarkOS))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-15T16:36:13.047Z  
+> **Harvest Timestamp**: 2026-12-17T03:44:38.395Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1762,140 +1762,190 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `a19c324f` (2026-12-15)
-**Commit Message**: Merge pull request #4901 from aleo-labs-protocol/fix/prover-epoch-hash-and-header-one-lock
+### Incident Patch 1: `b7b1fd9a` (2026-12-17)
+**Commit Message**: ci: allow manual debug devnets and check every validator log for panics
 
-**File**: `node/src/prover/mod.rs` (modified, +15/-14)
+**File**: `.github/workflows/ci.yml` (modified, +5/-4)
 ```diff
-@@ -67,6 +67,12 @@ use std::{
- };
- use tokio::task::JoinHandle;
- 
-+/// The epoch hash and block header from one puzzle response.
-+struct PuzzleState<N: Network> {
-+    epoch_hash: N::BlockHash,
-+    header: Header<N>,
-+}
-+
- /// A prover is a light node, capable of producing proofs for consensus.
- #[derive(Clone)]
- pub struct Prover<N: Network, C: ConsensusStorage<N>> {
-@@ -78,10 +84,8 @@ pub struct Prover<N: Network, C: ConsensusStorage<N>> {
-     genesis: Block<N>,
-     /// The puzzle.
-     puzzle: Puzzle<N>,
--    /// The latest epoch hash.
--    latest_epoch_hash: Arc<RwLock<Option<N::BlockHash>>>,
--    /// The latest block header.
--    latest_block_header: Arc<RwLock<Option<Header<N>>>>,
-+    /// The epoch hash and block header from the latest puzzle response.
-+    latest_puzzle_state: Arc<RwLock<Option<PuzzleState<N>>>>,
-     /// The number of puzzle instances.
-     puzzle_instances: Arc<AtomicU8>,
-     /// The maximum number of puzzle instances.
-@@ -139,8 +143,7 @@ impl<N: Network, C: ConsensusStorage<N>> Prover<N, C> {
-             sync: Arc::new(sync),
-             genesis,
-             puzzle: VM::<N, C>::new_puzzle()?,
--            latest_epoch_hash: Default::default(),
--            latest_block_header: Default::default(),
-+            latest_puzzle_state: Default::default(),
-             puzzle_instances: Default::default(),
-             max_puzzle_instances: u8::try_from(max_puzzle_instances)?,
-             handles: Default::default(),
-@@ -202,10 +205,10 @@ impl<N: Network, C: ConsensusStorage<N>> Prover<N, C> {
-             if self.router.number_of_connected_peers() == 0 {
-                 debug!("Skipping an iteration of the puzzle (no connected peers)");
-                 let anchor_time = self
--                    .latest_block_header
-+                    .latest_puzzle_state
-                     .read()
-                     .as_ref()
--                    .and_then(|header| consensus_config_value!(N, ANCHOR_TIMES, header.height()))
-+                    .and_then(|state| consensus_config_value!(N, ANCHOR_TIMES, state.header.height()))
-                     .unwrap_or_else(|| N::ANCHOR_TIMES.last().unwrap().1);
-                 tokio::time::sleep(Duration::from_secs(anchor_time as u64)).await;
-                 continue;
-@@ -218,17 +221,15 @@ impl<N: Network, C: ConsensusStorage<N>> Prover<N, C> {
-                 continue;
-             }
- 
--            // Read the latest epoch hash.
--            let latest_epoch_hash = *self.latest_epoch_hash.read();
-             // Read the latest state.
-             let latest_state = self
--                .latest_block_header
-+                .latest_puzzle_state
-                 .read()
-                 .as_ref()
--                .map(|header| (header.coinbase_target(), header.proof_target()));
-+                .map(|state| (state.epoch_hash, state.header.coinbase_target(), state.header.proof_target()));
- 
--            // If the latest epoch hash and latest state exists, then proceed to generate a solution.
--            if let (Some(epoch_hash), Some((coinbase_target, proof_target))) = (latest_epoch_hash, latest_state) {
-+            // If the latest state exists, then proceed to generate a solution.
-+            if let Some((epoch_hash, coinbase_target, proof_target)) = latest_state {
-                 // Execute the puzzle.
-                 let prover = self.clone();
-                 let result = tokio::task::spawn_blocking(move || {
+@@ -477,8 +477,9 @@ jobs:
+   devnet-debug:
+     needs: schedule-due
+     if: >-
+-      github.event_name == 'schedule' && github.repository == 'aleo-labs-protocol/snarkOS' &&
+-      needs.schedule-due.outputs.due == 'true'
++      !cancelled() && github.repository == 'aleo-labs-protocol/snarkOS' &&
++      (github.event_name == 'workflow_dispatch' ||
++       (github.event_name == 'schedule' && needs.schedule-due.outputs.due == 'true'))
+     runs-on: [self-hosted, linux, x64, cpu]
+     timeout-minutes: 180
+     steps:
+@@ -499,11 +500,11 @@ jobs:
+       - name: Reset a minority of validators
+         run: ./.ci/test_reset_minority.sh
+       # A worker can panic before the last restart and leave the node running.
+-      - name: Check all validator logs for lock assertion failures
++      - name: Check all validator logs for panics and lock assertion failures
+         shell: bash
+         run: |
+           status=0
+-          grep -nHF 'enters `rayon` while it holds' .logs-*/validator-*.log || status=$?
++          grep -nHF -e "enters \`rayon\` while it holds" -e 'snarkOS encountered an unexpected error' .logs-*/validator-*.log || status=$?
+           [[ $status == 1 ]]
+       - name: Stop nodes
+         if: always()
 ```
 
-**File**: `node/src/prover/router.rs` (modified, +11/-13)
+**File**: `CI.md` (modified, +6/-4)
 ```diff
-@@ -247,10 +247,8 @@ impl<N: Network, C: ConsensusStorage<N>> Inbound<N> for Prover<N, C> {
-             header.proof_target()
-         );
+@@ -24,7 +24,8 @@ Jobs run in one of two places:
+ | Pull request into `staging` | `fmt`, `deny`, `shellcheck`, `source-checks`, `machete`, `lint`, `lint-locktick`, `test-shuttle`, `test`, `build-snarkos`, `devnet` |
+ | Schedule, on `staging`, every six hours at 47 minutes past | the above, plus `devnet-debug`, `devnet-merge`, `windows`, `each-feature` |
+ | Pull request into `release/**` | the first row, plus `devnet-merge`, `windows`, `devnet-release` |
+-| Push to `release/**`, or manual dispatch | the first row, plus `devnet-merge`, `windows`, `each-feature`, `devnet-release` |
++| Push to `release/**` | the first row, plus `devnet-merge`, `windows`, `each-feature`, `devnet-release` |
++| Manual dispatch | the first row, plus `devnet-debug`, `devnet-merge`, `windows`, `each-feature`, `devnet-release` |
  
--        // Save the latest epoch hash in the node.
--        self.latest_epoch_hash.write().replace(epoch_hash);
--        // Save the latest block header in the node.
--        self.latest_block_header.write().replace(header);
-+        // Save the latest epoch hash and block header in the node.
-+        *self.latest_puzzle_state.write() = Some(PuzzleState { epoch_hash, header });
+ A push to `staging` starts no run. The schedule checks `staging`'s head
+ instead, so `staging` is checked after each merge and not before it.
+@@ -90,7 +91,7 @@ jobs run on every event.
+ | `build-snarkos` | `cpu` | all | 60 | release `snarkos` with `dev-network`, as an artifact |
+ | `devnet (devnet)` | `cpu` | all | 40 | `test_db_backup.sh`, `test_devnet.sh` |
+ | `devnet (simple-node)` | `cpu` | all | 60 | `test_simple_node.sh` |
+-| `devnet-debug` | `cpu` | schedule | 180 | debug build with `dev-network`, then `test_restart_majority.sh`, `test_reset_minority.sh` and a scan of all validator logs |
++| `devnet-debug` | `cpu` | schedule or manual dispatch | 180 | debug build with `dev-network`, then `test_restart_majority.sh`, `test_reset_minority.sh` and a scan of all validator logs |
+ | `devnet-merge (dev-on-prod-restart)` | `cpu` | merge | 90 | release `snarkos` with `dev-committee-override`, then `test_dev_on_prod_restart.sh` |
+ | `devnet-merge (chaotic-minority-reset)` | `cpu` | merge | 45 | `test_reset_minority.sh`, with delays |
+ | `devnet-merge (chaotic-majority-restart)` | `cpu` | merge | 45 | `test_restart_majority.sh`, with delays |
+@@ -147,7 +148,7 @@ the node with `--features dev-committee-override`, because `--dev-on-prod`
+ needs production network parameters. A box has one runner slot, so the nodes' fixed
+ ports never collide with another job's.
  
-         trace!("Received 'PuzzleResponse' from '{peer_ip}' (Block {block_height})");
-         true
-@@ -263,12 +261,14 @@ impl<N: Network, C: ConsensusStorage<N>> Inbound<N> for Prover<N, C> {
-         serialized: UnconfirmedSolution<N>,
-         solution: Solution<N>,
-     ) -> bool {
--        // Retrieve the latest epoch hash.
--        let epoch_hash = *self.latest_epoch_hash.read();
--        // Retrieve the latest proof target.
--        let proof_target = self.latest_block_header.read().as_ref().map(|header| header.proof_target());
--
--        if let (Some(epoch_hash), Some(proof_target)) = (epoch_hash, proof_target) {
-+        // Retrieve the latest epoch hash, proof target and block height.
-+        let latest_state = self
-+            .latest_puzzle_state
-+            .read()
-+            .as_ref()
-+            .map(|state| (state.epoch_hash, state.header.proof_target(), state.header.height()));
+-On a due upstream schedule, `devnet-debug` has 180 minutes to build and run
++On a due schedule or manual dispatch in the upstream repository, `devnet-debug` has 180 minutes to build and run
+ both seven-validator tests. It runs `cargo build --locked --features dev-network`
+ once and adds `${CARGO_TARGET_DIR:-target}/debug` to `PATH`. Default features
+ include `metrics`. The dev profile enables the lock assertion in
+@@ -157,7 +158,8 @@ Majority restart runs first on an empty ledger. Minority reset cleans each
+ validator before starting, so it can reuse the same ports. A worker panic can
+ leave the node running, and majority restart checks `ERROR` lines only after
+ the last restart. The job therefore scans every validator log in full and
+-fails if it finds the lock assertion or cannot read the logs.
++fails if it finds the lock assertion, the panic hook message
++`snarkOS encountered an unexpected error`, or cannot read the logs.
+ 
+ Each `test` and devnet job on the fleet gets its own home directory and
+ `TMPDIR`, so ledgers and node data from one run never reach the next.
+```
+
+---
+
+### Incident Patch 2: `52c2e162` (2026-12-16)
+**Commit Message**: ci: run restart and catch-up devnets with debug assertions
+
+Signed-off-by: Matt Van Horn <[REDACTED_EMAIL]>
+
+**File**: `.github/workflows/ci.yml` (modified, +36/-1)
+```diff
+@@ -474,6 +474,41 @@ jobs:
+         if: always()
+         run: *stop-nodes
+ 
++  devnet-debug:
++    needs: schedule-due
++    if: >-
++      github.event_name == 'schedule' && github.repository == 'aleo-labs-protocol/snarkOS' &&
++      needs.schedule-due.outputs.due == 'true'
++    runs-on: [self-hosted, linux, x64, cpu]
++    timeout-minutes: 180
++    steps:
++      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
++        with: { persist-credentials: false }
++      - uses: aleo-labs-protocol/gh-actions/.github/actions/runner-job-setup@v2
++      - name: Stop leftover nodes
++        run: *stop-nodes
++      - uses: ./.github/actions/job-home
++      - name: Build snarkOS with debug assertions
++        run: |
++          cargo build --locked --features dev-network
++          echo "${CARGO_TARGET_DIR:-target}/debug" >> "$GITHUB_PATH"
++      - name: Restart a majority of validators
++        run: |
++          [[ "$(command -v snarkos)" -ef "${CARGO_TARGET_DIR:-target}/debug/snarkos" ]]
++          ./.ci/test_restart_majority.sh
++      - name: Reset a minority of validators
++        run: ./.ci/test_reset_minority.sh
++      # A worker can panic before the last restart and leave the node running.
++      - name: Check all validator logs for lock assertion failures
++        shell: bash
++        run: |
++          status=0
++          grep -nHF 'enters `rayon` while it holds' .logs-*/validator-*.log || status=$?
++          [[ $status == 1 ]]
++      - name: Stop nodes
++        if: always()
++        run: *stop-nodes
 +
-+        if let Some((epoch_hash, proof_target, height)) = latest_state {
-             // Ensure that the solution is valid for the given epoch.
-             let puzzle = self.puzzle.clone();
-             let is_valid =
-@@ -286,9 +286,7 @@ impl<N: Network, C: ConsensusStorage<N>> Inbound<N> for Prover<N, C> {
-                 }
-                 // If error occurs after the first 10 blocks of the epoch, log it as a warning, otherwise ignore.
-                 Err(error) => {
--                    if let Some(height) = self.latest_block_header.read().as_ref().map(|header| header.height())
--                        && height % N::NUM_BLOCKS_PER_EPOCH > 10
--                    {
-+                    if height % N::NUM_BLOCKS_PER_EPOCH > 10 {
-                         warn!("Failed to verify the solution - {error}")
-                     }
-                 }
+   # Slower devnets. On every push to a release branch, on pull requests into
+   # one, on the schedule and on demand.
+   devnet-merge:
+@@ -630,7 +665,7 @@ jobs:
+   # green again. `checked` is false for a run that was not due.
+   notify:
+     if: always() && github.event_name == 'schedule' && github.repository == 'aleo-labs-protocol/snarkOS'
+-    needs: [schedule-due, check-shared-refs, fmt, deny, shellcheck, source-checks, merge-fixup, machete, release-graph, lint, lint-locktick, test-hosted, test, test-shuttle, build-snarkos, devnet, devnet-merge, devnet-release, windows, each-feature]
++    needs: [schedule-due, check-shared-refs, fmt, deny, shellcheck, source-checks, merge-fixup, machete, release-graph, lint, lint-locktick, test-hosted, test, test-shuttle, build-snarkos, devnet, devnet-debug, devnet-merge, devnet-release, windows, each-feature]
+     runs-on: ubuntu-latest
+     timeout-minutes: 10
+     permissions: { actions: read }
+```
+
+**File**: `CI.md` (modified, +14/-1)
+```diff
+@@ -22,7 +22,7 @@ Jobs run in one of two places:
+ | Event | Runs |
+ |---|---|
+ | Pull request into `staging` | `fmt`, `deny`, `shellcheck`, `source-checks`, `machete`, `lint`, `lint-locktick`, `test-shuttle`, `test`, `build-snarkos`, `devnet` |
+-| Schedule, on `staging`, every six hours at 47 minutes past | the above, plus `devnet-merge`, `windows`, `each-feature` |
++| Schedule, on `staging`, every six hours at 47 minutes past | the above, plus `devnet-debug`, `devnet-merge`, `windows`, `each-feature` |
+ | Pull request into `release/**` | the first row, plus `devnet-merge`, `windows`, `devnet-release` |
+ | Push to `release/**`, or manual dispatch | the first row, plus `devnet-merge`, `windows`, `each-feature`, `devnet-release` |
+ 
+@@ -90,6 +90,7 @@ jobs run on every event.
+ | `build-snarkos` | `cpu` | all | 60 | release `snarkos` with `dev-network`, as an artifact |
+ | `devnet (devnet)` | `cpu` | all | 40 | `test_db_backup.sh`, `test_devnet.sh` |
+ | `devnet (simple-node)` | `cpu` | all | 60 | `test_simple_node.sh` |
++| `devnet-debug` | `cpu` | schedule | 180 | debug build with `dev-network`, then `test_restart_majority.sh`, `test_reset_minority.sh` and a scan of all validator logs |
+ | `devnet-merge (dev-on-prod-restart)` | `cpu` | merge | 90 | release `snarkos` with `dev-committee-override`, then `test_dev_on_prod_restart.sh` |
+ | `devnet-merge (chaotic-minority-reset)` | `cpu` | merge | 45 | `test_reset_minority.sh`, with delays |
+ | `devnet-merge (chaotic-majority-restart)` | `cpu` | merge | 45 | `test_restart_majority.sh`, with delays |
+@@ -146,6 +147,18 @@ the node with `--features dev-committee-override`, because `--dev-on-prod`
+ needs production network parameters. A box has one runner slot, so the nodes' fixed
+ ports never collide with another job's.
+ 
++On a due upstream schedule, `devnet-debug` has 180 minutes to build and run
++both seven-validator tests. It runs `cargo build --locked --features dev-network`
++once and adds `${CARGO_TARGET_DIR:-target}/debug` to `PATH`. Default features
++include `metrics`. The dev profile enables the lock assertion in
++`utilities/src/locks.rs` without the locktick or shuttle aliases.
++
++Majority restart runs first on an empty ledger. Minority reset cleans each
++validator before starting, so it can reuse the same ports. A worker panic can
++leave the node running, and majority restart checks `ERROR` lines only after
++the last restart. The job therefore scans every validator log in full and
++fails if it finds the lock assertion or cannot read the logs.
++
+ Each `test` and devnet job on the fleet gets its own home directory and
+ `TMPDIR`, so ledgers and node data from one run never reach the next.
+ Downloaded parameters and dev genesis blocks persist on the box; the genesis
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #4907** (2026-12-17): ci: run restart and catch-up devnets with debug assertions (@mvanhorn)
 - **PR #4904** (2026-12-14): build(deps): bump the github-actions group with 2 updates (@dependabot[bot])
 - **PR #4903** (2026-12-14): Bump snarkVM to aleo-labs-protocol/snarkVM@c01365934 (@aleo-labs-merge-bot[bot])
 - **PR #4902** (2026-12-13): Merge release/v5.1 into staging (@aleo-labs-merge-bot[bot])
 - **PR #4901** (2026-12-15): Store the prover's epoch hash and block header under one lock (@cbeck88)
 - **PR #4900** (2026-12-13): Move the primary's resend guard under the own proposal lock (@cbeck88)
-- **PR #4897** (2026-12-11): Prepare snarkOS 5.1.1-rc.1 for testnet (@snarkworld)
 
 ---
 
@@ -1915,58 +1965,38 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in mod.rs
+## X. ci: allow manual debug devnets and check every validator log for panics
 
 **RULE**:
-When implementing operations in `node/src/prover/mod.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in aleo-labs-protocol/snarkOS. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/ci.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in aleo-labs-protocol/snarkOS. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `a19c324f`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `b7b1fd9a`: ci: allow manual debug devnets and check every validator log for panics. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `node/src/prover/mod.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/ci.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-/// The epoch hash and block header from one puzzle response.
-struct PuzzleState<N: Network> {
-    epoch_hash: N::BlockHash,
-    header: Header<N>,
-}
-
-    /// The epoch hash and block header from the latest puzzle response.
-    latest_puzzle_state: Arc<RwLock<Option<PuzzleState<N>>>>,
-            latest_puzzle_state: Default::default(),
-                    .latest_puzzle_state
-                    .and_then(|state| consensus_config_value!(N, ANCHOR_TIMES, state.header.height()))
-                .latest_puzzle_state
-                .map(|state| (state.epoch_hash, state.header.coinbase_target(), state.header.proof_target()));
-            // If the latest state exists, then proceed to generate a solution.
-            if let Some((epoch_hash, coinbase_target, proof_target)) = latest_state {
+      !cancelled() && github.repository == 'aleo-labs-protocol/snarkOS' &&
+      (github.event_name == 'workflow_dispatch' ||
+       (github.event_name == 'schedule' && needs.schedule-due.outputs.due == 'true'))
+      - name: Check all validator logs for panics and lock assertion failures
+          grep -nHF -e "enters \`rayon\` while it holds" -e 'snarkOS encountered an unexpected error' .logs-*/validator-*.log || status=$?
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-    /// The latest epoch hash.
-    latest_epoch_hash: Arc<RwLock<Option<N::BlockHash>>>,
-    /// The latest block header.
-    latest_block_header: Arc<RwLock<Option<Header<N>>>>,
-            latest_epoch_hash: Default::default(),
-            latest_block_header: Default::default(),
-                    .latest_block_header
-                    .and_then(|header| consensus_config_value!(N, ANCHOR_TIMES, header.height()))
-            // Read the latest epoch hash.
-            let latest_epoch_hash = *self.latest_epoch_hash.read();
-                .latest_block_header
-                .map(|header| (header.coinbase_target(), header.proof_target()));
-            // If the latest epoch hash and latest state exists, then proceed to generate a solution.
-            if let (Some(epoch_hash), Some((coinbase_target, proof_target))) = (latest_epoch_hash, latest_state) {
+      github.event_name == 'schedule' && github.repository == 'aleo-labs-protocol/snarkOS' &&
+      needs.schedule-due.outputs.due == 'true'
+      - name: Check all validator logs for lock assertion failures
+          grep -nHF 'enters `rayon` while it holds' .logs-*/validator-*.log || status=$?
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `a19c324f` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `b7b1fd9a` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

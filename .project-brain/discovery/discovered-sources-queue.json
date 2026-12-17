@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-17T03:29:10.711Z",
+  "updated_at": "2026-12-17T03:44:47.772Z",
   "stats": {
-    "total_discovered": 19562,
-    "approved_pending_harvest": 18609,
+    "total_discovered": 19566,
+    "approved_pending_harvest": 18613,
     "harvested_count": 0,
     "rejected_count": 953,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 18573,
+      "COMMUNITY_AND_EXPERT": 18577,
       "OFFICIAL_DOCUMENTATION": 566,
       "STANDARDS_AND_SPECIFICATIONS": 238,
       "ENGINEERING_BLOGS": 11,
@@ -423723,6 +423723,94 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/zseven-w-openpencil-learnings.md",
         "fileName": "zseven-w-openpencil-learnings.md"
+      }
+    },
+    "SRC-398E5D9ABBB5": {
+      "id": "SRC-398E5D9ABBB5",
+      "url": "https://github.com/pkg/sftp/security/advisories/new",
+      "title": "https://github.com/pkg/sftp/security/advisories/new",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-17T03:44:47.033Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/u-root-u-root-learnings.md",
+        "fileName": "u-root-u-root-learnings.md"
+      }
+    },
+    "SRC-E7D6094D06E8": {
+      "id": "SRC-E7D6094D06E8",
+      "url": "https://filezilla-project.org/specs/draft-ietf-secsh-filexfer-02.txt",
+      "title": "https://filezilla-project.org/specs/draft-ietf-secsh-filexfer-02.txt",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-17T03:44:47.283Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/u-root-u-root-learnings.md",
+        "fileName": "u-root-u-root-learnings.md"
+      }
+    },
+    "SRC-7B18C8A749CB": {
+      "id": "SRC-7B18C8A749CB",
+      "url": "https://datatracker.ietf.org/doc/html/draft-ietf-secsh-filexfer-02",
+      "title": "https://datatracker.ietf.org/doc/html/draft-ietf-secsh-filexfer-02",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-17T03:44:47.551Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/u-root-u-root-learnings.md",
+        "fileName": "u-root-u-root-learnings.md"
+      }
+    },
+    "SRC-568DDE3ECC21": {
+      "id": "SRC-568DDE3ECC21",
+      "url": "https://github.com/golang/go/issues/35025",
+      "title": "https://github.com/golang/go/issues/35025",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-17T03:44:47.772Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/u-root-u-root-learnings.md",
+        "fileName": "u-root-u-root-learnings.md"
       }
     }
   }

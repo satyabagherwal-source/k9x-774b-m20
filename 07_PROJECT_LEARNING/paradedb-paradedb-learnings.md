@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/paradedb-paradedb-learnings.md`  
 > **Source**: github ([https://github.com/paradedb/paradedb](https://github.com/paradedb/paradedb))  
-> **Source Version**: `46900454`  
+> **Source Version**: `91f732a5`  
 > **License**: AGPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-15T22:29:13.015Z  
+> **Timestamp**: 2026-12-17T03:44:39.611Z  
 > **Learning ID**: `learn-github-paradedb-paradedb`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/paradedb-paradedb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/paradedb/paradedb](https://github.com/paradedb/paradedb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-15T22:29:13.007Z  
+> **Harvest Timestamp**: 2026-12-17T03:44:39.600Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: One Postgres for your application data, full-text search, vector retrieval, and aggregations. Home of the pg_search extension.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 9617 stars
+- **Stars / Engagement**: 9619 stars
 
 ---
 
@@ -2355,11 +2355,11 @@ impl ChannelResolver for DsmGrpcChannelResolver {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #7994** (2026-12-16): **SanityCheckPlan failure: deferred fetch/decode loses join-key tie-breaker ordering after ProjectionPushdown**
+  *Symptoms*: ### What happens?  A three-way join that is ordered by a vector distance with a primary-key tie-breaker fails at planning time instead of running:  ``` ERROR:  Failed to create execution plan: Context("SanityCheckPlan: order and distribution requirements stopped holding after physical optimizer rule 'ProjectionPushdown'", ... does not satisfy order requirements: [pdb.vector_score(users)@2 DESC NULLS LAST, id@1 ASC NULLS LAST]. Child-0 order: [[pdb.vector_score(users)@2 DESC NULLS LAST]] ```  The plan's output really is in the required order. The probe-side scan is sorted by `(vector_score DESC, users.id ASC)` and both hash joins keep that order, but the planner loses track of the `users.id` tie-breaker. This came up as a qgen proptest failure (`generated_rank_join`). It is in the baseline HashJoin path, not RankJoin: it fails with `paradedb.enable_rank_join = off` as well.  ### To Reproduce  ```sql CREATE EXTENSION IF NOT EXISTS vector; CREATE EXTENSION IF NOT EXISTS pg_search;  DROP TABLE IF EXISTS users, products, orders; CREATE TABLE users    (id BIGINT PRIMARY KEY, name TEXT, age INT, embedding vector(3)); CREATE TABLE products (id BIGINT PRIMARY KEY, age INT); CREATE TABLE orders   (id BIGINT PRIMARY KEY);  INSERT INTO users    SELECT i, 'bob', i, format('[1,1,%s]', i)::vector FROM generate_series(1, 10) i; INSERT INTO products SELECT i, i + 1 FROM generate_series(1, 10) i; INSERT INTO orders   SELECT i FROM generate_series(1, 10) i;  CREATE INDEX ON users    USING parad
+
 - **Issue #7773** (2026-12-12): **A vector Top K scan with a large `LIMIT` takes minutes, ignores cancels, and ends a rank join early**
   *Symptoms*: # What happens?  A vector `ORDER BY ... LIMIT n` scan has three problems when `n` is in the thousands. I found them with the Stack Overflow vector benchmark (#7742) on real embeddings. The single-table part of all three reproduces on synthetic data. The rank join part needs the benchmark data.  1. The time grows with about `n` squared. On 100,000 rows of 1,024 dimensions, `LIMIT 2000` takes 0.8 s and `LIMIT 40000` takes 195 s. 2. The scan does not check for interrupts. With `statement_timeout = '10s'`, a scan that takes 33 s stops after 33 s. 3. The scan reaches only the rows of the clusters that the `paradedb.vector_cluster_max_probe` budget pays for, and then it returns fewer rows than `LIMIT`. A rank join takes the short window as the end of the index, so a join with a selective filter on the other table returns too few rows.  For a single-table scan, the third point may be the documented approximation. For a rank join it is a wrong result. The `SA` side has no filter, so the budget does not grow. Then `execute_sa_window` (`scan/src/scan/lazy_sort.rs`) marks the scan exhausted when `results.len() < limit`.  ## To Reproduce  Setup (about 90 s on a debug build):  ```sql CREATE EXTENSION IF NOT EXISTS vector; CREATE EXTENSION IF NOT EXISTS pg_search;  SELECT setseed(0.42); CREATE TABLE centers AS SELECT c, array_agg(random() - 0.5) AS v FROM generate_series(1, 300) c, generate_series(1, 1024) d GROUP BY c;  -- Each vector is one of 300 centers plus noise. CREATE TABLE items (
-
-- **Issue #7769** (2026-12-09): **Allow bounded merges during CREATE INDEX CONCURRENTLY (validate_index) to prevent unbounded segment accumulation**
-  *Symptoms*: ## Problem  During `CREATE INDEX CONCURRENTLY` (and `REINDEX INDEX CONCURRENTLY`), Phase 2 sets `indisready = true, indisvalid = false` while Postgres runs `validate_index()` over the full heap. On large tables (e.g. ~2.95 TB / 564M rows in #7763), `validate_index()` can run for hours while the table continues receiving live writes.  Today, **all LSM merging is completely paused whenever `!index.is_valid()`**: - `do_merge()` (`index_write/src/postgres/merge.rs:333`) returns early if `!index.is_valid()`. - `mutable_sweep` (`index_write/src/postgres/mutable_sweep.rs:248, 290`) skips any index where `!index.is_valid()`.  As a result, throughout the entire `validate_index()` phase: 1. Every `1,000` live writes via `aminsert` freezes another unindexed mutable segment on disk with zero compaction (accumulating 1,000+ mutable segments). 2. `validate_index()` itself replays rows missed during Phase 1 (`ambuild`), switching to `InsertMode::Immutable` after 1,000 rows and flushing unmerged, flat (unclustered) immutable segments. 3. Once `indisvalid` flips to `true`, `LayeredMergePolicy::compute_merge_candidates_inner` (`index_write/src/index/merge_policy.rs:277-296`) bundles **all** accumulated mutable segments into a single unbounded `MergeCandidate` on `MUTABLE_SEGMENT_LAYER`, and `SearchIndexMerger::merge_segments_with_progress` (`storage/src/index/writer/index.rs:999-1001`) eagerly materializes all of them into `RamDirectory`s upfront — making the post-build catch-up merge slow, me
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2376,1280 +2376,1003 @@ impl ChannelResolver for DsmGrpcChannelResolver {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `9746aa26` (2026-12-14)
-**Commit Message**: fix: discard mutable segment log entries past max_doc before appending (#7127)
+### Incident Patch 1: `91f732a5` (2026-12-17)
+**Commit Message**: fix: declare only the ORDER BY pathkeys that Aggregate Scan sorts by (#8074)
 
-# Ticket(s) Closed
+## Ticket(s) Closed
 
-- Closes #7123
-
-## What
-
-Stops a crash from permanently removing committed rows from a BM25
-index, by discarding stale mutable segment log entries before each
-append.
-
-This doesn't restore rows that are already lost, so affected indexes
-still need a `REINDEX`. `verify_index` can't detect those indexes today.
-
-## Why
-
-A mutable segment's ctid log append and its `max_doc` update reach WAL
-as separate records. A crash between them leaves an orphan entry past
-the prefix that `mutable_snapshot` reads. Each later row shifts along by
-one and the newest falls outside the prefix, until the row that fills
-the segment is lost for good.
-
-#7123 has the full analysis and reproduction.
-
-## How
-
-- Adds `LinkedItemList::truncate_and_add_items(keep, items)`, which
-removes every item after the first `keep`, and starts adding `items` at
-that point.
-- `mutable_add_items` now truncates the log to `max_doc +
-num_deleted_docs` just before appending, while holding the metadata
-page's exclusive lock.
-
-A few properties this relies on:
-
-- **Concurrent readers:** they only read up to their own `max_doc`, so
-they
-
-**File**: `storage/src/postgres/storage/block.rs` (modified, +41/-1)
-```diff
-@@ -528,7 +528,17 @@ impl SegmentMetaEntry {
-         let new_max_doc = self.header.max_doc + items_len;
-         match &mut self.content {
-             SegmentMetaEntryContent::Mutable(content) if !content.frozen => {
--                unsafe { content.open(indexrel).add_items(items, None) };
-+                // The log append and the `max_doc` update below reach WAL as separate records, so a
-+                // crash between them leaves entries past the prefix that readers consume. Any new
-+                // entry appended after those would fall outside that prefix and be lost, so drop
-+                // them first. We hold the metadata page's exclusive lock, so no other writer can
-+                // be mid-append, and readers never look beyond their own prefix.
-+                let mut log = content.open(indexrel);
-+                let valid_entries =
-+                    self.header.max_doc as usize + content.num_deleted_docs as usize;
-+                unsafe {
-+                    log.truncate_and_add_items(valid_entries, items);
-+                }
-                 let row_limit = indexrel
-                     .mutable_segment_rows()
-                     .map(|v| v.get())
-@@ -1187,6 +1197,36 @@ mod tests {
-         PgItem(bytes.as_ptr() as Item, bytes.len()).into()
-     }
- 
-+    /// A crash between the log append and the `max_doc` update leaves an entry past the prefix
-+    /// that readers consume. Rows inserted afterwards must still land inside that prefix.
-+    #[pg_test]
-+    unsafe fn mutable_add_items_discards_entries_past_max_doc() {
-+        Spi::run("CREATE TABLE orphan_log (id SERIAL PRIMARY KEY, body TEXT);").unwrap();
-+        Spi::run("CREATE INDEX orphan_log_idx ON orphan_log USING paradedb (id, body);").unwrap();
-+        let oid = Spi::get_one::<pg_sys::Oid>("SELECT 'orphan_log_idx'::regclass::oid")
-+            .unwrap()
-+            .unwrap();
-+        let indexrel = PgSearchRelation::open(oid);
-+
-+        let (content, mut log) = SegmentMetaEntryMutable::create(&indexrel);
-+        log.add_items(&[MutableSegmentEntry::Add(1)], None);
-+        let mut entry = SegmentMetaEntry::new_mutable(
-+            SegmentId::generate_random(),
-+            1,
-+            pg_sys::InvalidTransactionId,
-+            content,
-+        );
-+
-+        // What a crash leaves behind: the append survived, the metadata update didn't.
-+        log.add_items(&[MutableSegmentEntry::Add(99)], None);
-+        assert_eq!(entry.mutable_snapshot(&indexrel).unwrap(), vec![1]);
-+
-+        entry
-+            .mutable_add_items(&indexrel, &[MutableSegmentEntry::Add(2)])
-+            .unwrap();
-+        assert_eq!(entry.mutable_snapshot(&indexrel).unwrap(), vec![1, 2]);
-+    }
-+
-     /// Entries written before a trailing component existed are shorter by that component's
-     /// `None` marker. Each generation must decode to `None` for what it never wrote.
-     #[pg_test]
-```
-
-**File**: `storage/src/postgres/storage/linked_items.rs` (modified, +107/-1)
-```diff
-@@ -362,6 +362,75 @@ impl<T: From<PgItem> + Into<PgItem> + Debug + Clone> LinkedItemList<T> {
-         }
-     }
- 
-+    /// Removes every item after the first `keep` items, returning how many were removed.
-+    /// Afterwards, it adds items, beginning after `keep` items, reusing any truncated pages.
-+    ///
-+    /// Only a suffix is removed, so the offsets of the items that remain don't move. The caller
-+    /// must prevent concurrent appends to this list.
-+    pub unsafe fn truncate_and_add_items(&mut self, keep: usize, items: &[T]) -> usize {
-+        let mut seen = 0;
-+        let mut removed = 0;
-+        // Hold header lock for iteration safety. See comment in `list()`.
-+        let (_header_lock, mut blockno) = self.get_header_and_start_blockno();
-+        let mut blockno_to_start_add_items = None;
-+
-+        // traverse to 'keep'
-+        while blockno != pg_sys::InvalidBlockNumber {
-+            let buffer = self.bman.get_buffer(blockno);
-+            let page = buffer.page();
-+            let max_offset = page.max_offset_number();
-+            let next_blockno = page.next_blockno();
-+            drop(buffer);
-+
-+            // truncate that page
-+            if seen + max_offset as usize > keep {
-+                let first_stale = keep.saturating_sub(seen) as pg_sys::OffsetNumber + 1;
-+                let mut stale = (first_stale..=max_offset).collect::<Vec<_>>();
-+                if !stale.is_empty() {
-+                    let mut buffer = self.bman.get_buffer_mut(blockno);
-+                    buffer.page_mut().delete_items(&mut stale);
-+                }
-+                removed += stale.len();
-+                blockno_to_start_add_items = Some(blockno);
-+            } else if seen + max_offset as usize == keep {
-+                blockno_to_start_add_items = Some(blockno);
-+            }
-+
-+            seen += max_offset as usize;
-+            blockno = next_blockno;
-+            if blockno_to_start_add_items.is_some() {
-+                break;
-+            }
-+        }
-+        assert!(
-+            blockno_to_start_add_items.is_some(),
-+            "we should always reach `keep` before running out of blocks. Otherwise `keep` is likely incorrect"
-+        );
-+
-+        // clear all pages after
-+        while blockno != pg_sys::InvalidBlockNumber {
-+            let mut buffer = self.bman.get_buffer_mut(blockno);
-+            let mut page = buffer.page_mut();
-+            let max_offset = page.max_offset_number();
-+            let next_blockno = page.next_blockno();
-+
-+            let mut stale = (pg_sys::FirstOffsetNumber..=max_offset).collect::<Vec<_>>();
-+            if !stale.is_empty() {
-+                page.delete_items(&mut stale);
-+                removed += stale.len();
-+            }
-+
-+            blockno = next_blockno;
-+        }
-+
-+        // add items, starting at the first truncated buffer
-+        let write_at_blockno = blockno_to_start_add_items.expect("should always exist by now");
-+        let buffer = self.bman.get_buffer_mut(write_at_blockno);
-+        self.add_items(items, Some(buffer));
-+
-+        removed
-+    }
-+
-     /// Adds the given items to the list.
-     pub unsafe fn add_items(&mut self, items: &[T], buffer: Option<BufferMut>) {
-         let mut buffer = if let Some(buffer) = buffer {
-@@ -762,7 +831,9 @@ mod tests {
-     use tantivy::index::SegmentId;
- 
-     use crate::postgres::rel::PgSearchRelation;
--    use crate::postgres::storage::block::{FileEntry, SegmentMetaEntry, SegmentMetaEntryImmutable};
-+    use crate::postgres::storage::block::{
-+        FileEntry, MutableSegmentEntry, SegmentMetaEntry, SegmentMetaEntryImmutable,
-+    };
- 
-     fn random_segment_id() -> SegmentId {
-         SegmentId::generate_random()
-@@ -784,6 +855,41 @@ mod tests {
-         block_numbers
-     }
- 
-+    #[pg_test]
-+    unsafe fn test_linked_items_truncate_across_pages() {
-+        let relation_oid = init_paradedb_index();
-+        let indexrel = PgSearchRelation::open(relation_oid);
-+
-+        let ctids =
-+            |range: std::ops::Range<u64>| range.map(MutableSegmentEntry::Add).collect::<Vec<_>>();
-+        let listed = |list: &LinkedItemList<MutableSegmentEntry>| {
-+            list.list(None)
-+                .into_iter()
-+                .map(|entry| match entry {
-+                    MutableSegmentEntry::Add(ctid) => ctid,
-+                    MutableSegmentEntry::Remove(_) => panic!("expected only adds"),
-+                })
-+                .collect::<Vec<_>>()
-+        };
-+
-+        // Enough items to need several pages, cut in the middle of one of them.
-+        let mut list = LinkedItemList::<MutableSegmentEntry>::create_with_fsm(&indexrel);
-+        list.add_items(&ctids(0..5000), None);
-+        assert_eq!(list.truncate_and_add_items(5000, &[]), 0);
-+        assert_eq!(list.truncate_and_add_items(1234, &[]), 3766);
-+        assert_eq!(listed(&list), (0..1234).collect::<Vec<_>>());
-+        assert_eq!(list.truncate_and_add_items(1234, &[]), 0);
-+
-+        // New item
-```
-
----
-
-### Incident Patch 2: `e762d3df` (2026-12-14)
-**Commit Message**: perf(vector): fold distinct-key IS NOT NULL into admission (#7981)
-
-## Changes
-
-- Pin the Tantivy changes in
-[#477](https://github.com/paradedb/tantivy/pull/477), including deferred
-decoding for dictionary-encoded text and UUID group keys.
-- Use Tantivy's `distinct_by` collector, which skips null keys at heap
-admission. Elide a required `IS NOT NULL` predicate on the same key.
-- Preserve SQL grouping semantics by using the ordinary aggregate when
-the distinct key can be null.
-
-## Stack Overflow embedding
-
-Warm p50 for grouped `top_k_vector_chunked`, in milliseconds. The
-follow-up benchmark ran before the collector API cleanup. The benchmark
-query has a required `post_id IS NOT NULL` predicate.
-
-| Dataset | #7941 baseline | This change |
-| --- | ---: | ---: |
-| 100K | 2.96 | 6.01 |
-| 1M | 2.98 | 5.79 |
-| 20M | 13.19 | 7.89 |
-
-At 20M both plans probed 100 clusters and scored 45,329 vectors in the
-first layer. Second-layer scoring fell from 30,061 to 446 vectors. At
-100K and 1M the match-all query used 99 probes, up from 10 and 11 under
-the prefilter. Each query returned 100 posts. The runs did not measure
-recall.
-
-[Baseline
-run](https://github.com/paradedb/paradedb/actions/runs/48763
-
-**File**: `Cargo.lock` (modified, +10/-10)
-```diff
-@@ -5099,7 +5099,7 @@ dependencies = [
- [[package]]
- name = "ownedbytes"
- version = "0.9.0"
--source = "git+https://github.com/paradedb/tantivy.git?rev=be36b0eb267367d2c137dfc08ab33f20755787a0#be36b0eb267367d2c137dfc08ab33f20755787a0"
-+source = "git+https://github.com/paradedb/tantivy.git?rev=25dadaae6ab339c922e9f888ae48e49f61c7a5a4#25dadaae6ab339c922e9f888ae48e49f61c7a5a4"
- dependencies = [
-  "stable_deref_trait",
- ]
-@@ -7333,7 +7333,7 @@ checksum = "7b2093cf4c8eb1e67749a6762251bc9cd836b6fc171623bd0a9d324d37af2417"
- [[package]]
- name = "tantivy"
- version = "0.27.0"
--source = "git+https://github.com/paradedb/tantivy.git?rev=be36b0eb267367d2c137dfc08ab33f20755787a0#be36b0eb267367d2c137dfc08ab33f20755787a0"
-+source = "git+https://github.com/paradedb/tantivy.git?rev=25dadaae6ab339c922e9f888ae48e49f61c7a5a4#25dadaae6ab339c922e9f888ae48e49f61c7a5a4"
- dependencies = [
-  "aho-corasick",
-  "arc-swap",
-@@ -7393,15 +7393,15 @@ dependencies = [
- [[package]]
- name = "tantivy-bitpacker"
- version = "0.27.0"
--source = "git+https://github.com/paradedb/tantivy.git?rev=be36b0eb267367d2c137dfc08ab33f20755787a0#be36b0eb267367d2c137dfc08ab33f20755787a0"
-+source = "git+https://github.com/paradedb/tantivy.git?rev=25dadaae6ab339c922e9f888ae48e49f61c7a5a4#25dadaae6ab339c922e9f888ae48e49f61c7a5a4"
- dependencies = [
-  "bitpacking",
- ]
- 
- [[package]]
- name = "tantivy-columnar"
- version = "0.27.0"
--source = "git+https://github.com/paradedb/tantivy.git?rev=be36b0eb267367d2c137dfc08ab33f20755787a0#be36b0eb267367d2c137dfc08ab33f20755787a0"
-+source = "git+https://github.com/paradedb/tantivy.git?rev=25dadaae6ab339c922e9f888ae48e49f61c7a5a4#25dadaae6ab339c922e9f888ae48e49f61c7a5a4"
- dependencies = [
-  "downcast-rs",
-  "fastdivide",
-@@ -7417,7 +7417,7 @@ dependencies = [
- [[package]]
- name = "tantivy-common"
- version = "0.27.0"
--source = "git+https://github.com/paradedb/tantivy.git?rev=be36b0eb267367d2c137dfc08ab33f20755787a0#be36b0eb267367d2c137dfc08ab33f20755787a0"
-+source = "git+https://github.com/paradedb/tantivy.git?rev=25dadaae6ab339c922e9f888ae48e49f61c7a5a4#25dadaae6ab339c922e9f888ae48e49f61c7a5a4"
- dependencies = [
-  "async-trait",
-  "byteorder",
-@@ -7451,7 +7451,7 @@ dependencies = [
- [[package]]
- name = "tantivy-quant"
- version = "0.1.0"
--source = "git+https://github.com/paradedb/tantivy.git?rev=be36b0eb267367d2c137dfc08ab33f20755787a0#be36b0eb267367d2c137dfc08ab33f20755787a0"
-+source = "git+https://github.com/paradedb/tantivy.git?rev=25dadaae6ab339c922e9f888ae48e49f61c7a5a4#25dadaae6ab339c922e9f888ae48e49f61c7a5a4"
- dependencies = [
-  "rand_chacha 0.3.1",
-  "rand_core 0.6.4",
-@@ -7460,7 +7460,7 @@ dependencies = [
- [[package]]
- name = "tantivy-query-grammar"
- version = "0.27.0"
--source = "git+https://github.com/paradedb/tantivy.git?rev=be36b0eb267367d2c137dfc08ab33f20755787a0#be36b0eb267367d2c137dfc08ab33f20755787a0"
-+source = "git+https://github.com/paradedb/tantivy.git?rev=25dadaae6ab339c922e9f888ae48e49f61c7a5a4#25dadaae6ab339c922e9f888ae48e49f61c7a5a4"
- dependencies = [
-  "fnv",
-  "nom 7.1.3",
-@@ -7472,7 +7472,7 @@ dependencies = [
- [[package]]
- name = "tantivy-sstable"
- version = "0.27.0"
--source = "git+https://github.com/paradedb/tantivy.git?rev=be36b0eb267367d2c137dfc08ab33f20755787a0#be36b0eb267367d2c137dfc08ab33f20755787a0"
-+source = "git+https://github.com/paradedb/tantivy.git?rev=25dadaae6ab339c922e9f888ae48e49f61c7a5a4#25dadaae6ab339c922e9f888ae48e49f61c7a5a4"
- dependencies = [
-  "futures-util",
-  "itertools 0.14.0",
-@@ -7485,7 +7485,7 @@ dependencies = [
- [[package]]
- name = "tantivy-stacker"
- version = "0.27.0"
--source = "git+https://github.com/paradedb/tantivy.git?rev=be36b0eb267367d2c137dfc08ab33f20755787a0#be36b0eb267367d2c137dfc08ab33f20755787a0"
-+source = "git+https://github.com/paradedb/tantivy.git?rev=25dadaae6ab339c922e9f888ae48e49f61c7a5a4#25dadaae6ab339c922e9f888ae48e49f61c7a5a4"
- dependencies = [
-  "fixedbitset",
-  "murmurhash32",
-@@ -7521,7 +7521,7 @@ dependencies = [
- [[package]]
- name = "tantivy-tokenizer-api"
- version = "0.7.0"
--source = "git+https://github.com/paradedb/tantivy.git?rev=be36b0eb267367d2c137dfc08ab33f20755787a0#be36b0eb267367d2c137dfc08ab33f20755787a0"
-+source = "git+https://github.com/paradedb/tantivy.git?rev=25dadaae6ab339c922e9f888ae48e49f61c7a5a4#25dadaae6ab339c922e9f888ae48e49f61c7a5a4"
- dependencies = [
-  "serde",
- ]
-```
-
-**File**: `Cargo.toml` (modified, +4/-4)
-```diff
-@@ -95,7 +95,7 @@ pgrx-tests = "=0.20.1"
- 
- # Keep the Git revisions for `tantivy`, `tantivy-common`, and the crates.io
- # patches in sync.
--tantivy = { git = "https://github.com/paradedb/tantivy.git", package = "tantivy", rev = "be36b0eb267367d2c137dfc08ab33f20755787a0", features = [
-+tantivy = { git = "https://github.com/paradedb/tantivy.git", package = "tantivy", rev = "25dadaae6ab339c922e9f888ae48e49f61c7a5a4", features = [
-   "columnar-zstd-compression",
-   "lz4-compression",
-   "paradedb",
-@@ -104,7 +104,7 @@ tantivy = { git = "https://github.com/paradedb/tantivy.git", package = "tantivy"
-   "stemmer",
-   "stopwords",
- ], default-features = false }
--tantivy-common = { git = "https://github.com/paradedb/tantivy.git", package = "tantivy-common", rev = "be36b0eb267367d2c137dfc08ab33f20755787a0" }
-+tantivy-common = { git = "https://github.com/paradedb/tantivy.git", package = "tantivy-common", rev = "25dadaae6ab339c922e9f888ae48e49f61c7a5a4" }
- tantivy-jieba = "0.21.0"
- 
- async-trait = "0.1.92"
-@@ -190,8 +190,8 @@ rstest = "0.29.0"
- postgres = "0.19.14"
- 
- [patch.crates-io]
--tantivy-common = { git = "https://github.com/paradedb/tantivy.git", package = "tantivy-common", rev = "be36b0eb267367d2c137dfc08ab33f20755787a0" }
--tantivy-tokenizer-api = { git = "https://github.com/paradedb/tantivy.git", package = "tantivy-tokenizer-api", rev = "be36b0eb267367d2c137dfc08ab33f20755787a0" }
-+tantivy-common = { git = "https://github.com/paradedb/tantivy.git", package = "tantivy-common", rev = "25dadaae6ab339c922e9f888ae48e49f61c7a5a4" }
-+tantivy-tokenizer-api = { git = "https://github.com/paradedb/tantivy.git", package = "tantivy-tokenizer-api", rev = "25dadaae6ab339c922e9f888ae48e49f61c7a5a4" }
- 
- [workspace.lints.cargo]
- missing_lints_inheritance = "deny"
-```
-
-**File**: `common/src/api/mod.rs` (modified, +8/-1)
-```diff
-@@ -39,6 +39,7 @@ use std::ffi::CStr;
- use std::fmt::{Debug, Display, Formatter};
- use std::ops::Deref;
- use tantivy::json_utils::split_json_path;
-+use tantivy::vector::Nulls;
- 
- use crate::postgres::customscan::expr_eval::PreparedPgExpr;
- use crate::postgres::customscan::parameterized_value::fetch_extern_param;
-@@ -468,6 +469,12 @@ impl ScoreOrderExpr {
-     }
- }
- 
-+#[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
-+pub struct VectorDistinctKey {
-+    pub field: FieldName,
-+    pub nulls: Nulls,
-+}
-+
- #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
- pub enum OrderByFeature {
-     Score {
-@@ -497,7 +504,7 @@ pub enum OrderByFeature {
-         metric: VectorMetric,
-         /// A fast field the search keeps one hit per value of: each value's nearest document.
-         /// `LIMIT` and `OFFSET` then count values.
--        distinct_by: Option<FieldName>,
-+        distinct_by: Option<VectorDistinctKey>,
-     },
- }
- 
-```
-
-**File**: `index_read/src/index/reader/index.rs` (modified, +4/-4)
-```diff
-@@ -2742,12 +2742,12 @@ impl SearchIndexReader {
-                     .with_probe_params(probe_params(self))
-                     .with_max_scan_levels(max_scan_levels);
-                 if let Some(key) = distinct_by {
--                    let key = self
-+                    let field = self
-                         .schema
-                         .tantivy_schema()
--                        .get_field(&key.root())
-+                        .get_field(&key.field.root())
-                         .expect("distinct key should exist in index schema");
--                    collector = collector.distinct_by(key);
-+                    collector = collector.distinct_by(field, key.nulls);
-                 }
-                 if let Some(state) = parallel_state_holding_shared_threshold {
-                     collector = collector.with_shared_threshold(std::sync::Arc::new(
-@@ -3669,7 +3669,7 @@ impl SearchIndexReader {
-         });
-         (
-             collector
--                .merge_fruits(fruits)
-+                .merge_segments(fruits, on_segment)
-                 .expect("vector results should merge"),
-             aggregation,
-         )
-```
-
-**File**: `joinscan/src/postgres/customscan/aggregatescan/datafusion_exec.rs` (modified, +1/-1)
-```diff
-@@ -1558,7 +1558,7 @@ async fn build_source_df(
-         .as_ref()
-         .map(|ob| &ob.feature)
-     {
--        required_early.insert(key.to_string());
-+        required_early.insert(key.field.to_string());
-     }
-     provider.set_score_alias(&ScoreColumn::new(&display_alias).to_string());
-     provider.set_vector_score_alias(&VectorScoreColumn::new(&display_alias).to_string());
-```
-
-**File**: `joinscan/src/postgres/customscan/aggregatescan/vector_distinct.rs` (modified, +89/-5)
-```diff
-@@ -26,20 +26,24 @@ use super::join_targetlist::{
-     extract_aggregate_targetlist,
- };
- use super::privdat::{DataFusionTopK, TopKSortTarget};
--use crate::api::{FieldName, OrderByFeature, SortDirection};
-+use crate::api::{FieldName, OrderByFeature, SortDirection, VectorDistinctKey};
- use crate::postgres::customscan::CreateUpperPathsHookArgs;
- use crate::postgres::customscan::joinscan::build::RelNode;
- use crate::postgres::customscan::pullup::SourceContext;
-+use crate::query::SearchQueryInput;
-+use crate::query::pdb_query::pdb;
-+use crate::scan::info::ScanMode;
- use pgrx::pg_sys;
-+use std::sync::Arc;
-+use tantivy::vector::Nulls;
- 
- /// Extracts the query for the pushdown, returning its target list and the distinct key, when the
--/// setting is on and the query has the shape the pushdown takes. `None` leaves the query to the
--/// extraction without the pushdown, which plans it as if the setting were off.
-+/// query has the shape the pushdown takes. `None` leaves the query to ordinary aggregation.
- ///
- /// The shape: one group column, a fast field of the table that owns the vector; a
- /// `MIN(vec <op> query)` as the only aggregate, with no `FILTER`; no `HAVING`; ordered by the
- /// aggregate ascending, optionally then the key; a constant `LIMIT` and `OFFSET`. Under a join the
--/// key is that table's join key and nothing filters the table's rows after its scan.
-+/// key must be the vector table's equality join key, and nothing filters its rows after its scan.
- ///
- /// # Safety
- ///
-@@ -164,11 +168,91 @@ pub(super) fn attach_distinct_key(
-         .expect("the vector distance aggregate's source is in the plan");
-     let mut order_by = order_by.clone();
-     if let OrderByFeature::VectorDistance { distinct_by, .. } = &mut order_by.feature {
--        *distinct_by = Some(key);
-+        let nulls = if let ScanMode::Standard { query } = &mut source.scan_info.mode
-+            && let Some(query_without_exists) = query.without_required_exists(&key)
-+        {
-+            *query = Arc::new(query_without_exists);
-+            Nulls::Exclude
-+        } else {
-+            Nulls::Group
-+        };
-+        *distinct_by = Some(VectorDistinctKey { field: key, nulls });
-     }
-     source.scan_info.vector_order_by = Some(order_by);
- }
- 
-+trait VectorDistinctQueryExt {
-+    /// Returns the filter with required `Exists(field)` clauses removed, or `None` if no such
-+    /// clause exists. The caller must enforce field existence separately.
-+    fn without_required_exists(&self, field: &FieldName) -> Option<SearchQueryInput>;
-+}
-+
-+impl VectorDistinctQueryExt for SearchQueryInput {
-+    fn without_required_exists(&self, field: &FieldName) -> Option<Self> {
-+        match self {
-+            Self::FieldedQuery {
-+                field: query_field,
-+                query: pdb::Query::Exists,
-+            } if query_field == field => Some(Self::All),
-+            Self::WithIndex { oid, query } => Some(Self::WithIndex {
-+                oid: *oid,
-+                query: Box::new(query.without_required_exists(field)?),
-+            }),
-+            Self::HeapFilter {
-+                indexed_query,
-+                always_filters,
-+                recheck_filters,
-+                uses_tid_bitmap,
-+                bitmap_consumer_id,
-+                bitmap_cell,
-+            } => Some(Self::HeapFilter {
-+                indexed_query: Box::new(indexed_query.without_required_exists(field)?),
-+                always_filters: always_filters.clone(),
-+                recheck_filters: recheck_filters.clone(),
-+                uses_tid_bitmap: *uses_tid_bitmap,
-+                bitmap_consumer_id: *bitmap_consumer_id,
-+                bitmap_cell: bitmap_cell.clone(),
-+            }),
-+            Self::Boolean {
-+                must,
-+                should,
-+                must_not,
-+                minimum_should_match,
-+            } => {
-+                let mut clauses = must.iter().enumerate();
-+                let (first_changed, replacement) = clauses.find_map(|(index, clause)| {
-+                    clause
-+                        .without_required_exists(field)
-+                        .map(|query| (index, query))
-+                })?;
-+                let mut rewritten = must[..first_changed].to_vec();
-+                rewritten.push(replacement);
-+                rewritten.extend(clauses.map(|(_, clause)| {
-+                    clause
-+                        .without_required_exists(field)
-+                        .unwrap_or_else(|| clause.clone())
-+                }));
-+
-+                if should.is_empty() && must_not.is_empty() && minimum_should_match.is_none() {
-+                    rewritten.retain(|clause| !matches!(clause, Self::All));
-+                    match rewritten.len() {
-+                        0 => return Some(Self::All),
-+                        1 => return rewritten.pop(),
-+                        _ => {}
-+                    }
-+                }
-+                Some(Self::Boolean {
-+         
-```
-
-**File**: `pg_search/tests/pg_regress/expected/vector_distinct_pushdown.out` (modified, +252/-84)
-```diff
-@@ -82,8 +82,7 @@ $$;
- -- ============================================================
- CREATE INDEX vdp_idx ON vdp
-     USING paradedb (id, doc_id, (doc_name::pdb.literal), doc_uuid, tags, vec vector_l2_ops);
---- An integer key. Key 1's nearest chunk is the query vector: its distance is 0, not NaN. The
---- NULL keys are one group.
-+-- The collector includes a single NULL group by default.
- \set q 'SELECT doc_id, MIN(vec <-> ''[1,0,0]'') AS d FROM vdp GROUP BY doc_id ORDER BY d, doc_id LIMIT 5'
- EXPLAIN (COSTS OFF) :q;
-                                                          QUERY PLAN                                                          
-@@ -108,6 +107,56 @@ SELECT * FROM vdp_compare(:'q');
-  1:0.00000, NULL:0.01414, 2:0.07071, 6:0.50990, 4:0.76158 | 1:0.00000, NULL:0.01414, 2:0.07071, 6:0.50990, 4:0.76158 | t
- (1 row)
- 
-+-- An optional IS NOT NULL also permits a NULL group.
-+\set q 'SELECT doc_id, MIN(vec <-> ''[1,0,0]'') AS d FROM vdp WHERE doc_id IS NOT NULL OR id = 10 GROUP BY doc_id ORDER BY d, doc_id LIMIT 5'
-+EXPLAIN (COSTS OFF) :q;
-+                                                                                                  QUERY PLAN                                                                                                  
-+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-+ Limit
-+   ->  Custom Scan (ParadeDB Aggregate Scan)
-+         Backend: DataFusion
-+         Indexes: vdp_idx (vdp)
-+         Group By: doc_id
-+         Aggregates: MIN(<-> distance)(pdb.vector_score(vdp))
-+         DataFusion Physical Plan: 
-+           : SortExec: TopK(fetch=5), expr=[agg_0@1 DESC NULLS LAST, doc_id@0 ASC NULLS LAST], preserve_partitioning=[false]
-+           :   AggregateExec: mode=Single, gby=[doc_id@0 as doc_id], aggr=[max(vdp_0.pdb.vector_score(vdp)) as agg_0]
-+           :     DistinctKeyLimitExec: key=doc_id@0, keys=5
-+           :       CooperativeExec
-+           :         PgSearchScan: table=vdp, segments=1, lazy_sort=10, distinct_by=doc_id, visibility=eager, query={"boolean":{"should":[{"exists":{"field":"doc_id"}},{"term":{"field":"id","value":10}}]}}
-+(12 rows)
-+
-+SELECT * FROM vdp_compare(:'q');
-+                          pushed                          |                        reference                         | same 
-+----------------------------------------------------------+----------------------------------------------------------+------
-+ 1:0.00000, NULL:0.01414, 2:0.07071, 6:0.50990, 4:0.76158 | 1:0.00000, NULL:0.01414, 2:0.07071, 6:0.50990, 4:0.76158 | t
-+(1 row)
-+
-+-- The closest NULL key can be skipped by the collector when the query excludes it.
-+\set q 'SELECT doc_id, MIN(vec <-> ''[1,0,0]'') AS d FROM vdp WHERE doc_id IS NOT NULL GROUP BY doc_id ORDER BY d, doc_id LIMIT 5'
-+EXPLAIN (COSTS OFF) :q;
-+                                                                QUERY PLAN                                                                 
-+-------------------------------------------------------------------------------------------------------------------------------------------
-+ Limit
-+   ->  Custom Scan (ParadeDB Aggregate Scan)
-+         Backend: DataFusion
-+         Indexes: vdp_idx (vdp)
-+         Group By: doc_id
-+         Aggregates: MIN(<-> distance)(pdb.vector_score(vdp))
-+         DataFusion Physical Plan: 
-+           : SortExec: TopK(fetch=5), expr=[agg_0@1 DESC NULLS LAST, doc_id@0 ASC NULLS LAST], preserve_partitioning=[false]
-+           :   AggregateExec: mode=Single, gby=[doc_id@0 as doc_id], aggr=[max(vdp_0.pdb.vector_score(vdp)) as agg_0]
-+           :     DistinctKeyLimitExec: key=doc_id@0, keys=5
-+           :       CooperativeExec
-+           :         PgSearchScan: table=vdp, segments=1, lazy_sort=10, distinct_by=doc_id (excludes nulls), visibility=eager, query="all"
-+(12 rows)
-+
-+SELECT * FROM vdp_compare(:'q');
-+                        pushed                         |                       reference                       | same 
-+-------------------------------------------------------+-------------------------------------------------------+------
-+ 1:0.00000, 2:0.07071, 6:0.50990, 4:0.76158, 3:1.13137 | 1:0.00000, 2:0.07071, 6:0.50990, 4:0.76158, 3:1.13137 | t
-+(1 row)
-+
- SELECT * FROM vdp_vector_search(:'q');
-                vdp_vector_search                
- ------------------------------------------------
-@@ -120,15 +169,80 @@ SELECT * FROM vdp_vector_search(:'q');
-  Rows Visited: total=0 filter=0 deleted=0
-  Access: routed=0 located=0
-  Work: charged=0.0 budget=0.0
-- Distinct: groups=7 key_reads=13 term_decodes=0
-+ Distinct: groups=6 key_reads=13 term_decodes=0
-  Windows: 1
- (11 rows)
- 
-+-- Move the null check into the collector while retaining the heap filter.
-+\set q 'SELECT doc_id, MIN(vec <-> ''[1,0,0]'') AS d FROM vdp WHERE doc_id IS NOT NULL AND id % 2 = 1 GROUP BY doc_id ORDER BY d
-```
-
-**File**: `pg_search/tests/pg_regress/sql/vector_distinct_pushdown.sql` (modified, +74/-23)
-```diff
-@@ -90,40 +90,82 @@ $$;
- CREATE INDEX vdp_idx ON vdp
-     USING paradedb (id, doc_id, (doc_name::pdb.literal), doc_uuid, tags, vec vector_l2_ops);
- 
---- An integer key. Key 1's nearest chunk is the query vector: its distance is 0, not NaN. The
---- NULL keys are one group.
-+-- The collector includes a single NULL group by default.
- \set q 'SELECT doc_id, MIN(vec <-> ''[1,0,0]'') AS d FROM vdp GROUP BY doc_id ORDER BY d, doc_id LIMIT 5'
- EXPLAIN (COSTS OFF) :q;
- SELECT * FROM vdp_compare(:'q');
-+
-+-- An optional IS NOT NULL also permits a NULL group.
-+\set q 'SELECT doc_id, MIN(vec <-> ''[1,0,0]'') AS d FROM vdp WHERE doc_id IS NOT NULL OR id = 10 GROUP BY doc_id ORDER BY d, doc_id LIMIT 5'
-+EXPLAIN (COSTS OFF) :q;
-+SELECT * FROM vdp_compare(:'q');
-+
-+-- The closest NULL key can be skipped by the collector when the query excludes it.
-+\set q 'SELECT doc_id, MIN(vec <-> ''[1,0,0]'') AS d FROM vdp WHERE doc_id IS NOT NULL GROUP BY doc_id ORDER BY d, doc_id LIMIT 5'
-+EXPLAIN (COSTS OFF) :q;
-+SELECT * FROM vdp_compare(:'q');
- SELECT * FROM vdp_vector_search(:'q');
- 
-+-- Move the null check into the collector while retaining the heap filter.
-+\set q 'SELECT doc_id, MIN(vec <-> ''[1,0,0]'') AS d FROM vdp WHERE doc_id IS NOT NULL AND id % 2 = 1 GROUP BY doc_id ORDER BY d, doc_id LIMIT 5'
-+EXPLAIN (COSTS OFF) :q;
-+SELECT * FROM vdp_compare(:'q');
-+
-+-- A non-nullable key needs no predicate.
-+EXPLAIN (COSTS OFF)
-+SELECT id, MIN(vec <-> '[1,0,0]') AS d FROM vdp GROUP BY id ORDER BY d, id LIMIT 5;
-+
-+-- An unvalidated NOT NULL constraint still allows old rows to form a NULL group.
-+DO $$
-+BEGIN
-+    IF current_setting('server_version_num')::int >= 180000 THEN
-+        PERFORM set_config('paradedb.planner_warnings', 'off', true);
-+        EXECUTE 'ALTER TABLE vdp ADD CONSTRAINT vdp_doc_id_nn NOT NULL doc_id NOT VALID';
-+        IF NOT EXISTS (
-+            SELECT FROM (
-+                SELECT doc_id, MIN(vec <-> '[1,0,0]') AS d
-+                FROM vdp GROUP BY doc_id ORDER BY d, doc_id LIMIT 5
-+            ) AS nearest
-+            WHERE doc_id IS NULL
-+        ) THEN
-+            RAISE EXCEPTION 'the unvalidated NOT NULL constraint hid the NULL group';
-+        END IF;
-+        ALTER TABLE vdp DROP CONSTRAINT vdp_doc_id_nn;
-+    END IF;
-+END
-+$$;
-+
- -- OFFSET, a search predicate, and the distance as the only sort key.
--\set q 'SELECT doc_id, MIN(vec <-> ''[0,0,1]'') AS d FROM vdp WHERE id @@@ pdb.all() GROUP BY doc_id ORDER BY d LIMIT 3 OFFSET 1'
-+\set q 'SELECT doc_id, MIN(vec <-> ''[0,0,1]'') AS d FROM vdp WHERE id @@@ pdb.all() AND doc_id IS NOT NULL GROUP BY doc_id ORDER BY d LIMIT 3 OFFSET 1'
- EXPLAIN (COSTS OFF) :q;
- SELECT * FROM vdp_compare(:'q');
- 
- -- A query vector bound as a parameter.
- PREPARE vdp_prep(vector) AS
--SELECT doc_id, MIN(vec <-> $1) AS d FROM vdp GROUP BY doc_id ORDER BY d, doc_id LIMIT 4;
-+SELECT doc_id, MIN(vec <-> $1) AS d FROM vdp WHERE doc_id IS NOT NULL GROUP BY doc_id ORDER BY d, doc_id LIMIT 4;
- SET plan_cache_mode = force_generic_plan;
- EXPLAIN (COSTS OFF) EXECUTE vdp_prep('[0,1,0]');
- CREATE TEMP TABLE vdp_prepared AS EXECUTE vdp_prep('[0,1,0]');
- RESET plan_cache_mode;
- DEALLOCATE vdp_prep;
- SELECT string_agg(format('%s:%s', coalesce(doc_id::text, 'NULL'), round(d::numeric, 5)), ', ') AS prepared
- FROM vdp_prepared;
--\set q 'SELECT doc_id, MIN(vec <-> ''[0,1,0]'') AS d FROM vdp GROUP BY doc_id ORDER BY d, doc_id LIMIT 4'
-+\set q 'SELECT doc_id, MIN(vec <-> ''[0,1,0]'') AS d FROM vdp WHERE doc_id IS NOT NULL GROUP BY doc_id ORDER BY d, doc_id LIMIT 4'
- SELECT * FROM vdp_compare(:'q');
- DROP TABLE vdp_prepared;
- 
---- A text key.
-+-- A missing text key forms a group without decoding a dictionary term.
- \set q 'SELECT doc_name, MIN(vec <-> ''[1,0,0]'') AS d FROM vdp GROUP BY doc_name ORDER BY d, doc_name LIMIT 5'
-+SELECT * FROM vdp_compare(:'q');
-+
-+-- Exclude the missing text key.
-+\set q 'SELECT doc_name, MIN(vec <-> ''[1,0,0]'') AS d FROM vdp WHERE doc_name IS NOT NULL GROUP BY doc_name ORDER BY d, doc_name LIMIT 5'
- EXPLAIN (COSTS OFF) :q;
- SELECT * FROM vdp_compare(:'q');
- SELECT * FROM vdp_vector_search(:'q');
- 
- -- A uuid key.
--\set q 'SELECT doc_uuid, MIN(vec <-> ''[1,0,0]'') AS d FROM vdp GROUP BY doc_uuid ORDER BY d, doc_uuid LIMIT 5'
-+\set q 'SELECT doc_uuid, MIN(vec <-> ''[1,0,0]'') AS d FROM vdp WHERE doc_uuid IS NOT NULL GROUP BY doc_uuid ORDER BY d, doc_uuid LIMIT 5'
- EXPLAIN (COSTS OFF) :q;
- SELECT * FROM vdp_compare(:'q');
- SELECT * FROM vdp_vector_search(:'q');
-@@ -139,8 +181,12 @@ CREATE TABLE vdj (
- );
- CREATE INDEX vdj_idx ON vdj USING paradedb (id, doc_id, vec vector_l2_ops);
- SET paradedb.global_mutable_segment_rows = 0;
--INSERT INTO vdj SELECT k, k, format('[1,%s,0]', k / 100.0)::vector FROM generate_series(1, 30) k;
--INSERT INTO vdj SELECT 100 + k, k, format('[1,%s,0.5]', k / 100.0)::vector FROM generate_series(1, 30) k;
-+INSERT INTO vdj
-+SELECT k, k, format('[1,%s,0]', k / 100.0)::vector FROM generate_series(1, 30) k
-+UNION ALL SELECT 0, NULL, '[1,0,0]'::vecto
-```
-
----
-
-### Incident Patch 3: `67b7d7d4` (2026-12-15)
-**Commit Message**: fix: preserve indexed expression values across scans (#7531)
-
-# Ticket(s) Closed
-
-- Closes #7054
-- Supersedes #7423 and addresses its review feedback.
+- Closes #6616
 
 ## What
 
-Preserve PostgreSQL's computed values when reading indexed text
-expressions. New indexes on `lower(text)` keep the PostgreSQL result
-unchanged. Existing or explicitly normalized computed-expression indexes
-fall back to PostgreSQL evaluation across Base, Join, and Aggregate
-scans. Text range pushdown also declines fields whose columnar
-normalizer changes their values.
+Aggregate Scan no longer declares the `GROUP BY` order on its path, so
+`INTERSECT`, merge joins, merge full joins and an `ORDER BY` outside a
+grouped subquery no longer read its groups as if they were sorted.
+
+To be clear from the outset, this PR used a lot of AI to dive into the
+codebase to try to understand, reproduce and resolve the problem. I
+found the problem in work involving my own private repo for a project I
+work on, and this solution addresses that issue and other related
+issues, and CI passes. However I totally understand if maintainers
+prefer not to use this PR and instead use it as a point of reference for
+a better/more appropriate fix than what AI has provided here.
 
 ## Why
 
-Under C collation, PostgreSQL leaves `Å` unchanged in `lower(text)`,
-while Unicode lowercasing changes it to `å`. Applying both
-transformations reverses the expected order of `Å` and `ä`, can select
-the wrong row with `LIMIT 1`, can merge the distinct `Å` and `å` groups,
-and can return incorrect range-filter matches.
+`OrderByClause::add_to_custom_path` declared every pathkey in
+`root->query_pathkeys`. With a `GROUP BY` and no `ORDER BY` of its own,
+those are the order that the `GROUP BY`, a set operation, a merge join
+or an outer `ORDER BY` wants, but the scan returns its groups in
+doc-count order. PostgreSQL added no Sort above the scan. Repro:
+https://github.com/BenA-SA/paradedb-groupby
 
-## How
-
-- Remove the inferred lowercase columnar normalizer and reject
-value-changing normalization in the shared computed-expression resolver.
-Explicit normalizer settings are retained.
-- Match plain columns by their heap identity, rather than confusing a
-computed expression's name with its source column.
-- In the planner hook, only matc
-
-**File**: `docs/project/changelog/unreleased/7531.breaking.mdx` (added, +5/-0)
-```diff
-@@ -0,0 +1,5 @@
-+---
-+header: breaking
-+---
-+
-+- Indexes on unaliased `lower(text)` expressions no longer infer a Unicode lowercase columnar normalizer. Existing indexes with the inferred normalizer fall back to PostgreSQL evaluation and lose Top K, join, and aggregate optimizations on these expressions until rebuilt with `REINDEX`. Inspect `SELECT name, normalizer FROM paradedb.schema('<index>');` for `lowercase` fields and check the index definition for `lower(text)` expressions to identify affected indexes. Explicitly configured normalizers are retained; changing them requires recreating the index (#7054).
-```
-
-**File**: `docs/project/changelog/unreleased/7531.stability.mdx` (added, +5/-0)
+**File**: `docs/project/changelog/unreleased/8074.stability.mdx` (added, +5/-0)
 ```diff
 @@ -0,0 +1,5 @@
 +---
 +header: stability
 +---
 +
-+- Fixed incorrect sorting, grouping, and range filtering of indexed text expressions when their columnar values apply additional normalization. Base, join, and aggregate scans now fall back to PostgreSQL evaluation for these expressions, including indexes created before the upgrade (#7054).
++Fixed wrong results from Aggregate Scan for a `GROUP BY` without a matching `ORDER BY` under a node that needs sorted input, such as `INTERSECT`, a merge join, a window function, or an `ORDER BY` outside a grouped subquery. The scan declared `GROUP BY` pathkeys on its path instead of matching `sort_pathkeys`, so PostgreSQL omitted a needed Sort (#6616).
 ```
 
-**File**: `pg_search/tests/pg_regress/expected/issue_4028.out` (modified, +1/-1)
+**File**: `pg_search/tests/pg_regress/expected/aggregate_group_key_cast.out` (modified, +9/-11)
 ```diff
-@@ -15,7 +15,7 @@ SELECT * FROM pdb.schema('test_bm25');
-     name     | field_type | stored | indexed | fast | fieldnorms | expand_dots |               tokenizer                | record | normalizer 
- -------------+------------+--------+---------+------+------------+-------------+----------------------------------------+--------+------------
-  ctid        | U64        | f      | t       | t    | f          |             |                                        |        | 
-- description | Str        | f      | t       | t    | f          |             | literal_normalized[ascii_folding=true] | basic  | lowercase
-+ description | Str        | f      | t       | t    | f          |             | literal_normalized[ascii_folding=true] | basic  | raw
-  id          | I64        | f      | t       | t    | f          |             |                                        |        | 
- (3 rows)
+@@ -412,17 +412,15 @@ ANALYZE cast_indexed;
+ EXPLAIN (COSTS OFF)
+ SELECT label::int AS n, COUNT(*) FROM cast_indexed
+ WHERE id @@@ pdb.all() GROUP BY label::int ORDER BY 1;
+-                                                  QUERY PLAN                                                   
+----------------------------------------------------------------------------------------------------------------
+- Sort
+-   Sort Key: ((label)::integer)
+-   ->  Custom Scan (ParadeDB Aggregate Scan) on cast_indexed
+-         Index: cast_indexed_idx
+-         Tantivy Query: {"with_index":{"query":{"all":{"field":"id"}}}}
+-           Applies to Aggregates: COUNT(*)
+-           Group By: label_int
+-           Aggregate Definition: {"grouped":{"terms":{"field":"label_int","segment_size":65000,"size":65000}}}
+-(8 rows)
++                                                           QUERY PLAN                                                           
++--------------------------------------------------------------------------------------------------------------------------------
++ Custom Scan (ParadeDB Aggregate Scan) on cast_indexed
++   Index: cast_indexed_idx
++   Tantivy Query: {"with_index":{"query":{"all":{"field":"id"}}}}
++     Applies to Aggregates: COUNT(*)
++     Group By: label_int
++     Aggregate Definition: {"grouped":{"terms":{"field":"label_int","order":{"_key":"asc"},"segment_size":65000,"size":65000}}}
++(6 rows)
  
+ SELECT label::int AS n, COUNT(*) FROM cast_indexed
+ WHERE id @@@ pdb.all() GROUP BY label::int ORDER BY 1;
 ```
 
-**File**: `pg_search/tests/pg_regress/expected/issue_7054.out` (added, +802/-0)
+**File**: `pg_search/tests/pg_regress/expected/aggregate_groupby_pathkeys.out` (added, +401/-0)
 ```diff
-@@ -0,0 +1,802 @@
+@@ -0,0 +1,401 @@
++-- A GROUP BY without a matching ORDER BY, below a node that needs sorted input.
++-- The Aggregate Scan returns un-ordered grouping levels in doc-count order, so
++-- it must only declare pathkeys from `sort_pathkeys` that it actually sorts by.
++-- When it declared `group_pathkeys`, PostgreSQL added no Sort, and INTERSECT,
++-- merge joins, window functions, and outer ORDER BY returned wrong results (#6616).
 +\i common/common_setup.sql
 +CREATE EXTENSION IF NOT EXISTS pg_search;
 +-- Disable parallel workers to avoid differences in plans
 +SET max_parallel_workers_per_gather = 0;
 +SET enable_indexscan to OFF;
 +SET paradedb.enable_columnar_exec = true;
-+SET paradedb.planner_warnings = 'off';
-+CREATE TABLE issue_7054 (
-+    id integer PRIMARY KEY,
-+    body text,
-+    category text COLLATE "C"
++CREATE TABLE groupby_pathkeys_items (
++    id INTEGER PRIMARY KEY,
++    group_id INTEGER NOT NULL,
++    sub_id INTEGER NOT NULL,
++    alias_col TEXT NOT NULL,
++    tag TEXT NOT NULL
 +);
-+INSERT INTO issue_7054 VALUES (1, 'wireless', 'ä'), (2, 'wireless', 'Å');
-+CREATE FUNCTION pg_temp.check_7054_order(sort_by text, k integer)
-+RETURNS TABLE (custom_ids integer[], postgres_ids integer[], topk boolean)
-+LANGUAGE plpgsql AS $$
-+DECLARE
-+    query text := format(
-+        'SELECT id FROM issue_7054 WHERE body ||| %L ORDER BY %s LIMIT %s',
-+        'wireless', sort_by, k
-+    );
-+    plan json;
-+BEGIN
-+    PERFORM set_config('paradedb.enable_custom_scan', 'on', true);
-+    EXECUTE 'EXPLAIN (FORMAT JSON, COSTS OFF) ' || query INTO plan;
-+    topk := plan::text LIKE '%TopKScanExecState%';
-+    EXECUTE 'SELECT ARRAY(' || query || ')' INTO custom_ids;
-+    PERFORM set_config('paradedb.enable_custom_scan', 'off', true);
-+    EXECUTE 'SELECT ARRAY(' || query || ')' INTO postgres_ids;
-+    IF custom_ids IS DISTINCT FROM postgres_ids THEN
-+        RAISE EXCEPTION 'custom scan returned %, PostgreSQL returned %', custom_ids, postgres_ids;
-+    END IF;
-+    PERFORM set_config('paradedb.enable_custom_scan', 'on', true);
-+    RETURN NEXT;
-+END;
-+$$;
-+CREATE FUNCTION pg_temp.check_7054_query(query text)
-+RETURNS jsonb LANGUAGE plpgsql AS $$
-+DECLARE
-+    custom_rows jsonb;
-+    postgres_rows jsonb;
-+BEGIN
-+    PERFORM set_config('paradedb.enable_custom_scan', 'on', true);
-+    PERFORM set_config('paradedb.enable_join_custom_scan', 'on', true);
-+    PERFORM set_config('paradedb.enable_aggregate_custom_scan', 'on', true);
-+    EXECUTE 'SELECT jsonb_agg(to_jsonb(q)) FROM (' || query || ') q' INTO custom_rows;
-+    PERFORM set_config('paradedb.enable_custom_scan', 'off', true);
-+    PERFORM set_config('paradedb.enable_join_custom_scan', 'off', true);
-+    PERFORM set_config('paradedb.enable_aggregate_custom_scan', 'off', true);
-+    EXECUTE 'SELECT jsonb_agg(to_jsonb(q)) FROM (' || query || ') q' INTO postgres_rows;
-+    IF custom_rows IS DISTINCT FROM postgres_rows THEN
-+        RAISE EXCEPTION 'custom scans returned %, PostgreSQL returned %', custom_rows, postgres_rows;
-+    END IF;
-+    PERFORM set_config('paradedb.enable_custom_scan', 'on', true);
-+    PERFORM set_config('paradedb.enable_join_custom_scan', 'on', true);
-+    PERFORM set_config('paradedb.enable_aggregate_custom_scan', 'on', true);
-+    RETURN custom_rows;
-+END;
-+$$;
-+CREATE TABLE issue_7054_other (id integer PRIMARY KEY, bug_id integer, note text);
-+INSERT INTO issue_7054_other VALUES (1, 1, 'wireless'), (2, 2, 'wireless'), (3, 3, 'wireless');
-+CREATE INDEX issue_7054_other_idx ON issue_7054_other USING paradedb (id, bug_id, note);
-+CREATE INDEX issue_7054_idx ON issue_7054 USING paradedb (
-+    id, body, (lower(category)::pdb.literal)
++-- 'red' has doc-count order group_id 1 (3), 2 (1).
++-- 'blue' has inverted doc-count order:
++--   - group_id: 2 (3), 1 (1)
++--   - within group_id = 2, sub_id: 20 (2), 10 (1)
++--   - alias_col: 'b' (3), 'a' (1)
++INSERT INTO groupby_pathkeys_items (id, group_id, sub_id, alias_col, tag) VALUES
++    (1, 1, 10, 'a', 'red'),
++    (2, 1, 20, 'b', 'red'),
++    (3, 1, 20, 'b', 'red'),
++    (4, 2, 10, 'a', 'red'),
++    (5, 1, 10, 'a', 'blue'),
++    (6, 2, 10, 'b', 'blue'),
++    (7, 2, 20, 'b', 'blue'),
++    (8, 2, 20, 'b', 'blue');
++CREATE INDEX groupby_pathkeys_items_idx ON groupby_pathkeys_items
++USING paradedb (
++    id,
++    group_id,
++    sub_id,
++    (alias_col::pdb.literal('alias=alias_lit')),
++    (tag::pdb.literal)
 +);
-+EXPLAIN (COSTS OFF)
-+SELECT id FROM issue_7054 WHERE body ||| 'wireless'
-+ORDER BY lower(category) COLLATE "C", id LIMIT 2;
-+                                                                                             QUERY PLAN                                                                                              
-+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-+ Limit
-+   ->  Custom Scan (ParadeDB Base Scan) on issue_7054
-+         Table: issue_7054
-+         Index: issue_7054_idx
-+         Exec Method: TopKScanExecState
-+         Scores: false
-+            TopK Order By: category asc, id asc
-+            TopK Limit: 2
-+         Tantivy Query: {"with_index":{"query":{"match":{"field":"body","value":"wireless","tokenizer":null,"distance":null,"transposition_cost_one":null,"prefix":null,"conjunction_mode":false}}}}
-+(9 rows)
++VACUUM ANALYZE groupby_pathkeys_items;
++SET paradedb.enable_aggregate_custom_scan TO on;
++\echo 'Test 1: INTERSECT -> groups 1 and 2'
++Test 1: INTERSECT -> groups 1 and 2
++EXPLAIN (COSTS OFF, VERBOSE, TIMING OFF)
++SELECT group_id FROM groupby_pathkeys_items WHERE tag === 'red' GROUP BY group_id
++INTERSECT
++SELECT group_id FROM groupby_pathkeys_items WHERE tag === 'blue' GROUP BY group_id;
++                                                  QUERY PLAN                                                  
++--------------------------------------------------------------------------------------------------------------
++ HashSetOp Intersect
++   Output: groupby_pathkeys_items.group_id
++   ->  Custom Scan (ParadeDB Aggregate Scan) on public.groupby_pathkeys_items
++         Output: groupby_pathkeys_items.group_id
++         Index: groupby_pathkeys_items_idx
++         Tantivy Query: {"with_index":{"query":{"term":{"field":"tag","value":"red"}}}}
++           Applies to Aggregates: 
++           Group By: group_id
++           Aggregate Definition: {"grouped":{"terms":{"field":"group_id","segment_size":65000,"size":65000}}}
++   ->  Custom Scan (ParadeDB Aggregate Scan) on public.groupby_pathkeys_items groupby_pathkeys_items_1
++         Output: groupby_pathkeys_items_1.group_id
++         Index: groupby_pathkeys_items_idx
++         Tantivy Query: {"with_index":{"query":{"term":{"field":"tag","value":"blue"}}}}
++           Applies to Aggregates: 
++           Group By: group_id
++           Aggregate Definition: {"grouped":{"terms":{"field":"group_id","segment_size":65000,"size":65000}}}
++(16 rows)
 +
-+SELECT * FROM pg_temp.check_7054_order('lower(category) COLLATE "C", id', 2);
-+ custom_ids | postgres_ids | topk 
-+------------+--------------+------
-+ {2,1}      | {2,1}        | t
-+(1 row)
++SELECT group_id FROM groupby_pathkeys_items WHERE tag === 'red' GROUP BY group_id
++INTERSECT
++SELECT group_id FROM groupby_pathkeys_items WHERE tag === 'blue' GROUP BY group_id
++ORDER BY group_id;
++ group_id 
++----------
++        1
++        2
++(2 rows)
 +
-+SELECT * FROM pg_temp.check_7054_order('lower(category) COLLATE "C", id', 1);
-+ custom_ids | postgres_ids | topk 
-+------------+--------------+------
-+ {2}        | {2}          | t
-+(1 row)
-+
-+SELECT * FROM pg_temp.check_7054_order('lower(category) COLLATE "C" DESC, id', 2);
-+ custom_ids | postgres_ids | topk 
-+------------+--------------+------
-+ {1,2}      | {1,2}        | t
-+(1 row)
-+
-+EXPLAIN (COSTS OFF)
-+SELECT id FROM issue_7054
-+WHERE body ||| 'wireless' AND lower(category) >= 'ä' ORDER BY id;
-+                                                                                                                                                 QUERY PLAN                                                                                    
++\echo 'Test 2: FULL JOIN -> groups 1 and 2 on both sides'
++Test 2: FULL JOIN -> groups 1 and 2 on both sides
++EXPLAIN (COSTS OFF, VERBOSE, TIMING OFF)
++SELECT red.group_id AS red_group, blue.group_id AS blue_group
++FROM (SELECT group_id FROM groupby_pathkeys_items WHERE tag === 'red' GROUP BY group_id) red
++FULL JOIN (SELECT group_id FROM groupby_pathkeys_items WHERE tag === 'blue' GROUP BY group_id) blue
++    USING (group_id);
++                                                     QUERY PLAN                                                     
++--------------------------------------------------------------------------------------------------------------------
++ Hash Full Join
++   Output: groupby_pathkeys_items.group_id, groupby_pathkeys_items_1.group_id
++   Inner Unique: true
++   Hash Cond: (groupby_pathkeys_items.group_id = groupby_pathkeys_items_1.group_id)
++   ->  Custom Scan (ParadeDB Aggregate Scan) on public.groupby_pathkeys_items
++         Output: groupby_pathkeys_items.group_id
++         Index: groupby_pathkeys_items_idx
++         Tantivy Query: {"with_index":{"query":{"term":{"field":"tag","value":"red"}}}}
++           Applies to Aggregates: 
++           Group By: group_id
++           Aggregate Definition: {"grouped":{"terms":{"field":"group_id","segment_size":65000,"size":65000}}}
++   ->  Hash
++         Output: groupby_pathkeys_items_1.group_id
++         ->  Custom Scan (ParadeDB Aggregate Scan) on public.groupby_pathkeys_items groupby_pathkeys_items_1
++               Output: groupby_pathkeys_items_1.group_id
++ 
 ```
 
-**File**: `pg_search/tests/pg_regress/expected/tokenizer-indexed-expressions-require-tokenizer.out` (modified, +1/-1)
+**File**: `pg_search/tests/pg_regress/expected/aggregate_having_moved_to_where.out` (modified, +26/-20)
 ```diff
-@@ -25,7 +25,7 @@ SELECT * FROM pdb.schema('idxexpr') ORDER BY name;
- ------+------------+--------+---------+------+------------+-------------+--------------------------+--------+------------
-  ctid | U64        | f      | t       | t    | f          |             |                          |        | 
-  id   | I64        | f      | t       | t    | f          |             |                          |        | 
-- t    | Str        | f      | t       | t    | f          |             | keyword[lowercase=false] | basic  | lowercase
-+ t    | Str        | f      | t       | t    | f          |             | keyword[lowercase=false] | basic  | raw
- (3 rows)
+@@ -68,16 +68,19 @@ FROM (
+ ) AS grouped
+ WHERE account_id > 1
+ ORDER BY account_id, kind;
+-                                                                                        QUERY PLAN                                                                                        
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+- Custom Scan (ParadeDB Aggregate Scan) on public.having_items
+-   Output: having_items.account_id, having_items.kind, pdb.agg_fn('COUNT(*)'::text)
+-   Index: having_items_idx
+-   Tantivy Query: {"boolean":{"must":[{"with_index":{"query":{"all":{"field":"id"}}}},{"range":{"field":"account_id","lower_bound":{"excluded":1},"upper_bound":null}}]}}
+-     Applies to Aggregates: COUNT(*)
+-     Group By: account_id, kind
+-     Aggregate Definition: {"grouped":{"aggs":{"grouped":{"terms":{"field":"kind","segment_size":65000,"size":65000}}},"terms":{"field":"account_id","segment_size":65000,"size":65000}}}
+-(7 rows)
++                                                                                           QUERY PLAN                                                                                           
++------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
++ Sort
++   Output: having_items.account_id, having_items.kind, (pdb.agg_fn('COUNT(*)'::text))
++   Sort Key: having_items.account_id, having_items.kind
++   ->  Custom Scan (ParadeDB Aggregate Scan) on public.having_items
++         Output: having_items.account_id, having_items.kind, pdb.agg_fn('COUNT(*)'::text)
++         Index: having_items_idx
++         Tantivy Query: {"boolean":{"must":[{"with_index":{"query":{"all":{"field":"id"}}}},{"range":{"field":"account_id","lower_bound":{"excluded":1},"upper_bound":null}}]}}
++           Applies to Aggregates: COUNT(*)
++           Group By: account_id, kind
++           Aggregate Definition: {"grouped":{"aggs":{"grouped":{"terms":{"field":"kind","segment_size":65000,"size":65000}}},"terms":{"field":"account_id","segment_size":65000,"size":65000}}}
++(10 rows)
  
- SELECT * FROM expr WHERE lower(t) &&& 'This is a TEST';
+ SELECT *
+ FROM (
+@@ -110,16 +113,19 @@ WITH grouped AS (
+     GROUP BY account_id, kind
+ )
+ SELECT * FROM grouped WHERE kind >= 'c' ORDER BY account_id, kind;
+-                                                                                        QUERY PLAN                                                                                        
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+- Custom Scan (ParadeDB Aggregate Scan) on public.having_items
+-   Output: having_items.account_id, having_items.kind, pdb.agg_fn('COUNT(*)'::text)
+-   Index: having_items_idx
+-   Tantivy Query: {"boolean":{"must":[{"with_index":{"query":{"all":{"field":"id"}}}},{"range":{"field":"kind","lower_bound":{"included":"c"},"upper_bound":null}}]}}
+-     Applies to Aggregates: COUNT(*)
+-     Group By: account_id, kind
+-     Aggregate Definition: {"grouped":{"aggs":{"grouped":{"terms":{"field":"kind","segment_size":65000,"size":65000}}},"terms":{"field":"account_id","segment_size":65000,"size":65000}}}
+-(7 rows)
++                                                                                           QUERY PLAN                                                                                           
++------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
++ Sort
++   Output: having_items.account_id, having_items.kind, (pdb.agg_fn('COUNT(*)'::text))
++   Sort Key: having_items.account_id, having_items.kind
++   ->  Custom Scan (ParadeDB Aggregate Scan) on public.having_items
++         Output: having_items.account_id, having_items.kind, pdb.agg_fn('COUNT(*)'::text)
++         Index: having_items_idx
++         Tantivy Query: {"boolean":{"must":[{"with_index":{"query":{"all":{"field":"id"}}}},{"range":{"field":"kind","lower_bound":{"included":"c"},"upper_bound":null}}]}}
++           Applies to Aggregates: COUNT(*)
++           Group By: account_id, kind
++           Aggregate Definition: {"grouped":{"aggs":{"grouped":{"terms":{"field":"kind","segment_size":65000,"size":65000}}},"terms":{"field":"account_id","segment_size":65000,"size":65000}}}
++(10 rows)
+ 
+ WITH grouped AS (
+     SELECT account_id, kind, COUNT(*) AS n
 ```
 
-**File**: `pg_search/tests/pg_regress/sql/issue_7054.sql` (added, +355/-0)
+**File**: `pg_search/tests/pg_regress/expected/aggregate_pinned_group_key.out` (modified, +6/-3)
 ```diff
-@@ -0,0 +1,355 @@
+@@ -1526,9 +1526,9 @@ WITH grouped AS MATERIALIZED (
+ SELECT * FROM grouped WHERE account_id = 2 ORDER BY kind;
+                                                                                             QUERY PLAN                                                                                            
+ --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+- CTE Scan on grouped
++ Sort
+    Output: grouped.account_id, grouped.kind, grouped.n
+-   Filter: (grouped.account_id = 2)
++   Sort Key: grouped.kind
+    CTE grouped
+      ->  Custom Scan (ParadeDB Aggregate Scan) on public.pinned_key_items
+            Output: account_id, kind, pdb.agg_fn('COUNT(*)'::text)
+@@ -1537,7 +1537,10 @@ SELECT * FROM grouped WHERE account_id = 2 ORDER BY kind;
+              Applies to Aggregates: COUNT(*)
+              Group By: account_id, kind
+              Aggregate Definition: {"grouped":{"aggs":{"grouped":{"terms":{"field":"kind","segment_size":65000,"size":65000}}},"terms":{"field":"account_id","segment_size":65000,"size":65000}}}
+-(11 rows)
++   ->  CTE Scan on grouped
++         Output: grouped.account_id, grouped.kind, grouped.n
++         Filter: (grouped.account_id = 2)
++(14 rows)
+ 
+ WITH grouped AS MATERIALIZED (
+     SELECT account_id, kind, COUNT(*) AS n
+```
+
+**File**: `pg_search/tests/pg_regress/expected/issue_7028.out` (modified, +11/-14)
+```diff
+@@ -148,22 +148,19 @@ EXPLAIN (COSTS OFF, VERBOSE)
+ SELECT 'x', score, COUNT(*)
+ FROM issue_7028_logs WHERE description @@@ 'error'
+ GROUP BY score ORDER BY 1, score LIMIT 2;
+-                                                                            QUERY PLAN                                                                            
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------
++                                                                         QUERY PLAN                                                                         
++------------------------------------------------------------------------------------------------------------------------------------------------------------
+  Limit
+    Output: 'x'::text, score, (pdb.agg_fn('COUNT(*)'::text))
+-   ->  Sort
+-         Output: 'x'::text, score, (pdb.agg_fn('COUNT(*)'::text))
+-         Sort Key: issue_7028_logs.score
+-         ->  Custom Scan (ParadeDB Aggregate Scan) on public.issue_7028_logs
+-               Output: 'x'::text, score, pdb.agg_fn('COUNT(*)'::text)
+-               Index: issue_7028_logs_idx
+-               Tantivy Query: {"with_index":{"query":{"parse_with_field":{"field":"description","query_string":"error","lenient":null,"conjunction_mode":null}}}}
+-                 Applies to Aggregates: COUNT(*)
+-                 Group By: score
+-                 Limit: 2
+-                 Aggregate Definition: {"grouped":{"terms":{"field":"score","segment_size":65000,"size":65000}}}
+-(13 rows)
++   ->  Custom Scan (ParadeDB Aggregate Scan) on public.issue_7028_logs
++         Output: 'x'::text, score, pdb.agg_fn('COUNT(*)'::text)
++         Index: issue_7028_logs_idx
++         Tantivy Query: {"with_index":{"query":{"parse_with_field":{"field":"description","query_string":"error","lenient":null,"conjunction_mode":null}}}}
++           Applies to Aggregates: COUNT(*)
++           Group By: score
++           Limit: 2
++           Aggregate Definition: {"grouped":{"terms":{"field":"score","order":{"_key":"asc"},"segment_size":65000,"size":65000}}}
++(10 rows)
+ 
+ SELECT 'x', score, COUNT(*)
+ FROM issue_7028_logs WHERE description @@@ 'error'
+```
+
+**File**: `pg_search/tests/pg_regress/expected/order_by_collation.out` (modified, +3/-3)
+```diff
+@@ -275,16 +275,16 @@ SELECT name_c, COUNT(*) FROM collation_test
+ WHERE id @@@ pdb.all()
+ GROUP BY name_c
+ ORDER BY name_c COLLATE "test_icu";
+-                                                            QUERY PLAN                                                             
+------------------------------------------------------------------------------------------------------------------------------------
++                                                 QUERY PLAN                                                 
++------------------------------------------------------------------------------------------------------------
+  Sort
+    Sort Key: name_c COLLATE test_icu
+    ->  Custom Scan (ParadeDB Aggregate Scan) on collation_test
+          Index: collation_test_idx
+          Tantivy Query: {"with_index":{"query":{"all":{"field":"id"}}}}
+            Applies to Aggregates: COUNT(*)
+            Group By: name_c
+-           Aggregate Definition: {"grouped":{"terms":{"field":"name_c","order":{"_key":"asc"},"segment_size":65000,"size":65000}}}
++           Aggregate Definition: {"grouped":{"terms":{"field":"name_c","segment_size":65000,"size":65000}}}
+ (8 rows)
+ 
+ \echo 'Test 2.5: nondeterministic ICU GROUP BY -> PostgreSQL combines equivalent values'
+```
+
+**File**: `pg_search/tests/pg_regress/sql/aggregate_groupby_pathkeys.sql` (added, +203/-0)
+```diff
+@@ -0,0 +1,203 @@
++-- A GROUP BY without a matching ORDER BY, below a node that needs sorted input.
++-- The Aggregate Scan returns un-ordered grouping levels in doc-count order, so
++-- it must only declare pathkeys from `sort_pathkeys` that it actually sorts by.
++-- When it declared `group_pathkeys`, PostgreSQL added no Sort, and INTERSECT,
++-- merge joins, window functions, and outer ORDER BY returned wrong results (#6616).
++
 +\i common/common_setup.sql
 +
-+SET paradedb.planner_warnings = 'off';
-+
-+CREATE TABLE issue_7054 (
-+    id integer PRIMARY KEY,
-+    body text,
-+    category text COLLATE "C"
++CREATE TABLE groupby_pathkeys_items (
++    id INTEGER PRIMARY KEY,
++    group_id INTEGER NOT NULL,
++    sub_id INTEGER NOT NULL,
++    alias_col TEXT NOT NULL,
++    tag TEXT NOT NULL
 +);
-+INSERT INTO issue_7054 VALUES (1, 'wireless', 'ä'), (2, 'wireless', 'Å');
 +
-+CREATE FUNCTION pg_temp.check_7054_order(sort_by text, k integer)
-+RETURNS TABLE (custom_ids integer[], postgres_ids integer[], topk boolean)
-+LANGUAGE plpgsql AS $$
-+DECLARE
-+    query text := format(
-+        'SELECT id FROM issue_7054 WHERE body ||| %L ORDER BY %s LIMIT %s',
-+        'wireless', sort_by, k
-+    );
-+    plan json;
-+BEGIN
-+    PERFORM set_config('paradedb.enable_custom_scan', 'on', true);
-+    EXECUTE 'EXPLAIN (FORMAT JSON, COSTS OFF) ' || query INTO plan;
-+    topk := plan::text LIKE '%TopKScanExecState%';
-+    EXECUTE 'SELECT ARRAY(' || query || ')' INTO custom_ids;
-+    PERFORM set_config('paradedb.enable_custom_scan', 'off', true);
-+    EXECUTE 'SELECT ARRAY(' || query || ')' INTO postgres_ids;
-+    IF custom_ids IS DISTINCT FROM postgres_ids THEN
-+        RAISE EXCEPTION 'custom scan returned %, PostgreSQL returned %', custom_ids, postgres_ids;
-+    END IF;
-+    PERFORM set_config('paradedb.enable_custom_scan', 'on', true);
-+    RETURN NEXT;
-+END;
-+$$;
++-- 'red' has doc-count order group_id 1 (3), 2 (1).
++-- 'blue' has inverted doc-count order:
++--   - group_id: 2 (3), 1 (1)
++--   - within group_id = 2, sub_id: 20 (2), 10 (1)
++--   - alias_col: 'b' (3), 'a' (1)
++INSERT INTO groupby_pathkeys_items (id, group_id, sub_id, alias_col, tag) VALUES
++    (1, 1, 10, 'a', 'red'),
++    (2, 1, 20, 'b', 'red'),
++    (3, 1, 20, 'b', 'red'),
++    (4, 2, 10, 'a', 'red'),
++    (5, 1, 10, 'a', 'blue'),
++    (6, 2, 10, 'b', 'blue'),
++    (7, 2, 20, 'b', 'blue'),
++    (8, 2, 20, 'b', 'blue');
 +
-+CREATE FUNCTION pg_temp.check_7054_query(query text)
-+RETURNS jsonb LANGUAGE plpgsql AS $$
-+DECLARE
-+    custom_rows jsonb;
-+    postgres_rows jsonb;
-+BEGIN
-+    PERFORM set_config('paradedb.enable_custom_scan', 'on', true);
-+    PERFORM set_config('paradedb.enable_join_custom_scan', 'on', true);
-+    PERFORM set_config('paradedb.enable_aggregate_custom_scan', 'on', true);
-+    EXECUTE 'SELECT jsonb_agg(to_jsonb(q)) FROM (' || query || ') q' INTO custom_rows;
-+    PERFORM set_config('paradedb.enable_custom_scan', 'off', true);
-+    PERFORM set_config('paradedb.enable_join_custom_scan', 'off', true);
-+    PERFORM set_config('paradedb.enable_aggregate_custom_scan', 'off', true);
-+    EXECUTE 'SELECT jsonb_agg(to_jsonb(q)) FROM (' || query || ') q' INTO postgres_rows;
-+    IF custom_rows IS DISTINCT FROM postgres_rows THEN
-+        RAISE EXCEPTION 'custom scans returned %, PostgreSQL returned %', custom_rows, postgres_rows;
-+    END IF;
-+    PERFORM set_config('paradedb.enable_custom_scan', 'on', true);
-+    PERFORM set_config('paradedb.enable_join_custom_scan', 'on', true);
-+    PERFORM set_config('paradedb.enable_aggregate_custom_scan', 'on', true);
-+    RETURN custom_rows;
-+END;
-+$$;
-+
-+CREATE TABLE issue_7054_other (id integer PRIMARY KEY, bug_id integer, note text);
-+INSERT INTO issue_7054_other VALUES (1, 1, 'wireless'), (2, 2, 'wireless'), (3, 3, 'wireless');
-+CREATE INDEX issue_7054_other_idx ON issue_7054_other USING paradedb (id, bug_id, note);
-+
-+CREATE INDEX issue_7054_idx ON issue_7054 USING paradedb (
-+    id, body, (lower(category)::pdb.literal)
++CREATE INDEX groupby_pathkeys_items_idx ON groupby_pathkeys_items
++USING paradedb (
++    id,
++    group_id,
++    sub_id,
++    (alias_col::pdb.literal('alias=alias_lit')),
++    (tag::pdb.literal)
 +);
-+EXPLAIN (COSTS OFF)
-+SELECT id FROM issue_7054 WHERE body ||| 'wireless'
-+ORDER BY lower(category) COLLATE "C", id LIMIT 2;
-+SELECT * FROM pg_temp.check_7054_order('lower(category) COLLATE "C", id', 2);
-+SELECT * FROM pg_temp.check_7054_order('lower(category) COLLATE "C", id', 1);
-+SELECT * FROM pg_temp.check_7054_order('lower(category) COLLATE "C" DESC, id', 2);
-+EXPLAIN (COSTS OFF)
-+SELECT id FROM issue_7054
-+WHERE body ||| 'wireless' AND lower(category) >= 'ä' ORDER BY id;
-+SELECT pg_temp.check_7054_query($q$
-+    SELECT id FROM issue_7054
-+    WHERE body ||| 'wireless' AND lower(category) >= 'ä' ORDER BY id
-+$q$);
 +
++VACUUM ANALYZE groupby_pathkeys_items;
 +
-+EXPLAIN (COSTS OFF)
-+SELECT id, count(*) OVER () AS total
-+FROM issue_7054
-+WHERE body ||| 'wireless'
-+ORDER BY lower(category), id
-+LIMIT 1;
-+SELECT id, count(*) OVER () AS total
-+FROM issue_7054
-+WHERE body ||| 'wireless'
-+ORDER BY lower(category), id
-+LIMIT 1;
++SET paradedb.enable_aggregate_custom_scan TO on;
 +
-+INSERT INTO issue_7054 VALUES (3, 'wireless', 'a'), (4, 'wireless', 'Z');
-+SELECT * FROM pg_temp.check_7054_order('category COLLATE "C", id', 4);
-+SELECT pg_temp.check_7054_query($q$
-+    SELECT id FROM issue_7054
-+    WHERE body ||| 'wireless' AND category >= 'a' ORDER BY id
-+$q$);
-+DELETE FROM issue_7054 WHERE id > 2;
-+INSERT INTO issue_7054 VALUES (3, 'wireless', 'å');
-+DROP INDEX issue_7054_idx;
++\echo 'Test 1: INTERSECT -> groups 1 and 2'
++EXPLAIN (COSTS OFF, VERBOSE, TIMING OFF)
++SELECT group_id FROM groupby_pathkeys_items WHERE tag === 'red' GROUP BY group_id
++INTERSECT
++SELECT group_id FROM groupby_pathkeys_items WHERE tag === 'blue' GROUP BY group_id;
 +
-+CREATE INDEX issue_7054_idx ON issue_7054 USING paradedb (
-+    id, body, (lower(category)::pdb.literal('alias=lower_category'))
-+);
-+EXPLAIN (COSTS OFF)
-+SELECT id FROM issue_7054 WHERE body ||| 'wireless'
-+ORDER BY lower(category) COLLATE "C", id LIMIT 2;
-+SELECT * FROM pg_temp.check_7054_order('lower(category) COLLATE "C", id', 2);
-+INSERT INTO issue_7054 VALUES (4, 'wireless', 'Z');
-+SELECT pg_temp.check_7054_query($q$
-+    SELECT id FROM issue_7054
-+    WHERE body ||| 'wireless' AND category = 'Z' ORDER BY id
-+$q$);
-+DELETE FROM issue_7054 WHERE id = 4;
-+SELECT pg_temp.check_7054_query($q$
-+    SELECT a.id, lower(a.category) AS lc
-+    FROM issue_7054 a JOIN issue_7054_other b ON a.id = b.bug_id
-+    WHERE a.body ||| 'wireless' AND b.note ||| 'wireless'
-+    ORDER BY lower(a.category) COLLATE "C", a.id LIMIT 2
-+$q$);
-+SELE
++SELECT group_id FROM groupby_pathkeys_items WHERE tag === 'red' GROUP BY group_id
++INTERSECT
++SELECT group_id FROM groupby_pathkeys_items WHERE tag === 'blue' GROUP BY group_id
++ORDER BY group_id;
++
++\echo 'Test 2: FULL JOIN -> groups 1 and 2 on both sides'
++EXPLAIN (COSTS OFF, VERBOSE, TIMING OFF)
++SELECT red.group_id AS red_group, blue.group_id AS blue_group
++FROM (SELECT group_id FROM groupby_pathkeys_items WHERE tag === 'red' GROUP BY group_id) red
++FULL JOIN (SELECT group_id FROM groupby_pathkeys_items WHERE tag === 'blue' GROUP BY group_id) blue
++    USING (group_id);
++
++SELECT red.group_id AS red_group, blue.group_id AS blue_group
++FROM (SELECT group_id FROM groupby_pathkeys_items WHERE tag === 'red' GROUP BY group_id) red
++FULL JOIN (SELECT group_id FROM groupby_pathkeys_items WHERE tag === 'blue' GROUP BY group_id) blue
++    USING (group_id)
++ORDER BY 1, 2;
++
++\echo 'Test 3: merge join -> Sort below Merge Join, groups 1 and 2'
++SET enable_hashjoin TO off;
++SET enable_nestloop TO off;
++
++EXPLAIN (COSTS OFF, VERBOSE, TIMING OFF)
++SELECT group_id
++FROM (SELECT group_id FROM groupby_pathkeys_items WHERE tag === 'red' GROUP BY group_id) red
++JOIN (SELECT group_id FROM groupby_pathkeys_items WHERE tag === 'blue' GROUP BY group_id) blue
++    USING (group_id);
++
++SELECT group_id
++FROM (SELECT group_id FROM groupby_pathkeys_items WHERE tag === 'red' GROUP BY group_id) red
++JOIN (SELECT group_id FROM groupby_pathkeys_items WHERE tag === 'blue' GROUP BY group_id) blue
++    USING (group_id)
++ORDER BY group_id;
++
++RESET enable_hashjoin;
++RESET enable_nestloop;
++
++\echo 'Test 4: window function over GROUP BY without ORDER BY -> Sort before WindowAgg'
++EXPLAIN (COSTS OFF, VERBOSE, TIMING OFF)
++SELECT group_id, COUNT(*), row_number() OVER (ORDER BY group_id)
++FROM groupby_pathkeys_items
++WHERE tag === 'blue'
++GROUP BY group_id;
++
++SELECT group_id, COUNT(*), row_number() OVER (ORDER BY group_id)
++FROM groupby_pathkeys_items
++WHERE tag === 'blue'
++GROUP BY group_id;
++
++\echo 'Test 5: an ORDER BY outside a grouped subquery -> groups 1 then 2'
++EXPLAIN (COSTS OFF, VERBOSE, TIMING OFF)
++SELECT *
++FROM (
++    SELECT group_id, COUNT(*) AS n
++    FROM groupby_pathkeys_items
++    WHERE tag === 'blue'
++    GROUP BY group_id
++) AS grouped
++ORDER BY group_id;
++
++SELECT *
++FROM (
++    SELECT group_id, COUNT(*) AS n
++    FROM groupby_pathkeys_items
++    WHERE tag === 'blue'
++    GROUP BY group_id
++) AS grouped
++ORDER BY group_id;
++
++\echo 'Test 6: partial ORDER BY declares only the pushed prefix, so outer ORDER BY sorts sub_id'
++EXPLAIN (COSTS OFF, VERBOSE, TIMING OFF)
++SELECT *
++FROM (
++    SELECT group_id, sub_id, COUNT(*) AS n
++    FROM groupby_pathkeys_items
++    WHERE tag === 'blue'
++    GROUP BY group_id, sub_id
++    ORDER BY group_id
++    OFFSET 0
++) AS grouped
++ORDER BY group_id, sub_id;
++
++SELECT *
++FROM (
++    SELECT group_id, sub_id, COUNT(*) AS n
++    FROM groupby_pathkeys_items
++    WHERE tag === 'blue'
++    GROUP BY group_id, sub_id
++    ORDER BY group_id
++    OFFSET 0
++) AS grouped
++ORDER BY group_id, sub_id;
++
++\echo 'Test 7: an ORDER BY pushed down to Tantivy reorders inverted doc-count groups with no Sort above it'
++EXPLAIN (COSTS OFF, VERBOSE, TIMING OFF)
++SELECT group_id, COUNT(*)
++FROM groupby
 ```
 
-**File**: `planner/src/postgres/customscan/orderby.rs` (modified, +43/-61)
+---
+
+### Incident Patch 2: `1b3afbcd` (2026-12-16)
+**Commit Message**: fix: treat a NULL LIMIT parameter as no limit in generic TopK plans (#8043)
+
+# Ticket(s) Closed
+
+- Closes #7534
+
+## What
+
+In a generic plan, a TopK Base Scan whose `LIMIT` parameter is NULL now
+returns every matching row, as PostgreSQL does for `LIMIT NULL`. Before,
+`EXECUTE p(NULL)` raised `LIMIT must be resolvable from EState (param
+missing or NULL)`. A NULL `OFFSET` parameter with a non-NULL `LIMIT` no
+longer fails with `TopK limit must be resolved before query execution`.
+
+## Why
+
+`TopKScanExecState::init` resolves `K = LIMIT + OFFSET` from the
+executor's parameters and called `.expect(...)` on the result.
+`ParameterizedValue::resolve` returns `None` for a NULL parameter, so
+`LIMIT NULL` hit the `expect`. A NULL `OFFSET` left the offset as a
+`Param`, so `static_fetch()` returned `None` and `limit()` panicked
+later. PostgreSQL's `recompute_limits` treats `LIMIT NULL` as no limit
+and `OFFSET NULL` as 0.
+
+## How
+
+When `K` can't be resolved because a parameter is NULL, `init` sets it
+to `usize::MAX`. The scan then reads every match, and PostgreSQL's
+`Limit` node above it applies the actual bounds.
+`compute_initial_window` already clamps the window to
+`paradedb.max_topk_chunk_size`,
+
+**File**: `basescan/src/postgres/customscan/basescan/exec_methods/top_k.rs` (modified, +7/-4)
 ```diff
-@@ -42,6 +42,7 @@ use crate::postgres::index::is_partitioned_index;
- use crate::postgres::node::{NodeExt, WalkControl};
- use crate::postgres::rel::PgSearchRelation;
- use crate::postgres::rel_get_paradedb_index;
-+use crate::postgres::search_operator_relations::translate_ancestor_expression;
- use crate::postgres::var::{
-     VarContext, fieldname_from_var, find_one_fieldname, find_one_var, strip_identity_wrappers,
- };
-@@ -384,34 +385,6 @@ fn extract_funcexpr_from_placeholder(
-     None
+@@ -392,10 +392,13 @@ impl ExecMethod for TopKScanExecState {
+                 ..
+             } = state.exec_method_type
+         {
+-            self.limit = limit_offset
+-                .resolve_mut(estate)
+-                .expect("LIMIT must be resolvable from EState (param missing or NULL)")
+-                .static_fetch();
++            // LIMIT NULL is unbounded. The outer Limit node still applies OFFSET.
++            self.limit = Some(
++                limit_offset
++                    .resolve_mut(estate)
++                    .and_then(|lo| lo.static_fetch())
++                    .unwrap_or(usize::MAX),
++            );
+         }
+ 
+         let planstate = unsafe { &raw mut (*cstate).ss.ps };
+```
+
+**File**: `common/src/postgres/customscan/limit_offset.rs` (modified, +5/-2)
+```diff
+@@ -221,8 +221,11 @@ impl LimitOffset {
+     /// the now-static sum.
+     pub fn resolve_mut(&mut self, estate: *mut pg_sys::EState) -> Option<&mut Self> {
+         self.limit.resolve_mut(estate)?;
+-        if let Some(ref mut o) = self.offset {
+-            o.resolve_mut(estate);
++        // OFFSET NULL is equivalent to OFFSET 0, as in resolve().
++        if let Some(offset) = &mut self.offset
++            && offset.resolve_mut(estate).is_none()
++        {
++            *offset = ParameterizedValue::Static(0);
+         }
+         Some(self)
+     }
+```
+
+**File**: `docs/project/changelog/unreleased/8043.bugfix.mdx` (added, +5/-0)
+```diff
+@@ -0,0 +1,5 @@
++---
++header: stability
++---
++
++- A prepared search query with a `NULL` `LIMIT` parameter now returns all matching rows in a generic plan instead of raising `LIMIT must be resolvable from EState`.
+```
+
+**File**: `pg_search/tests/pg_regress/expected/issue_7534.out` (added, +94/-0)
+```diff
+@@ -0,0 +1,94 @@
++-- In a generic plan, a NULL LIMIT parameter means no limit, as it does in
++-- PostgreSQL. A TopK scan must return every match instead of raising an error.
++-- https://github.com/paradedb/paradedb/issues/7534
++CREATE EXTENSION IF NOT EXISTS pg_search;
++CREATE TABLE issue_7534 (id int PRIMARY KEY, body text);
++INSERT INTO issue_7534 VALUES (1, 'hello'), (2, 'hello other'), (3, 'goodbye');
++CREATE INDEX issue_7534_idx ON issue_7534 USING paradedb (id, body);
++ANALYZE issue_7534;
++PREPARE null_limit(int) AS
++SELECT id, pdb.score(id) AS score
++FROM issue_7534
++WHERE body ||| 'hello'
++ORDER BY score DESC
++LIMIT $1;
++PREPARE null_offset(int, int) AS
++SELECT id, pdb.score(id) AS score
++FROM issue_7534
++WHERE body ||| 'hello'
++ORDER BY score DESC
++LIMIT $1 OFFSET $2;
++SET plan_cache_mode = force_generic_plan;
++EXPLAIN (COSTS OFF) EXECUTE null_limit(NULL);
++                                                                                            QUERY PLAN                                                                                            
++--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
++ Limit
++   ->  Custom Scan (ParadeDB Base Scan) on issue_7534
++         Table: issue_7534
++         Index: issue_7534_idx
++         Exec Method: TopKScanExecState
++         Scores: true
++            TopK Order By: pdb.score() desc
++         Tantivy Query: {"with_index":{"query":{"match":{"field":"body","value":"hello","tokenizer":null,"distance":null,"transposition_cost_one":null,"prefix":null,"conjunction_mode":false}}}}
++(8 rows)
++
++EXECUTE null_limit(20);
++ id |   score    
++----+------------
++  1 | 0.52354836
++  2 | 0.39019167
++(2 rows)
++
++EXECUTE null_limit(1);
++ id |   score    
++----+------------
++  1 | 0.52354836
++(1 row)
++
++-- An unbounded scan must read past the first chunk.
++SET paradedb.max_topk_chunk_size = 1;
++EXECUTE null_limit(NULL);
++ id |   score    
++----+------------
++  1 | 0.52354836
++  2 | 0.39019167
++(2 rows)
++
++EXECUTE null_offset(NULL, 1);
++ id |   score    
++----+------------
++  2 | 0.39019167
++(1 row)
++
++RESET paradedb.max_topk_chunk_size;
++EXECUTE null_offset(1, NULL);
++ id |   score    
++----+------------
++  1 | 0.52354836
++(1 row)
++
++-- A NULL offset must preserve the finite TopK bound.
++DO $$
++DECLARE
++    plan_line text;
++BEGIN
++    FOR plan_line IN EXECUTE 'EXPLAIN (ANALYZE, COSTS OFF, TIMING OFF) EXECUTE null_offset(1, NULL)' LOOP
++        IF trim(plan_line) = 'TopK Limit: 1' THEN
++            RETURN;
++        END IF;
++    END LOOP;
++    RAISE EXCEPTION 'expected TopK Limit: 1 for LIMIT 1 OFFSET NULL';
++END;
++$$;
++SET plan_cache_mode = force_custom_plan;
++EXECUTE null_limit(NULL);
++ id |   score    
++----+------------
++  1 | 0.52354836
++  2 | 0.39019167
++(2 rows)
++
++RESET plan_cache_mode;
++DEALLOCATE null_limit;
++DEALLOCATE null_offset;
++DROP TABLE issue_7534;
+```
+
+**File**: `pg_search/tests/pg_regress/sql/issue_7534.sql` (added, +57/-0)
+```diff
+@@ -0,0 +1,57 @@
++-- In a generic plan, a NULL LIMIT parameter means no limit, as it does in
++-- PostgreSQL. A TopK scan must return every match instead of raising an error.
++-- https://github.com/paradedb/paradedb/issues/7534
++
++CREATE EXTENSION IF NOT EXISTS pg_search;
++
++CREATE TABLE issue_7534 (id int PRIMARY KEY, body text);
++INSERT INTO issue_7534 VALUES (1, 'hello'), (2, 'hello other'), (3, 'goodbye');
++CREATE INDEX issue_7534_idx ON issue_7534 USING paradedb (id, body);
++ANALYZE issue_7534;
++
++PREPARE null_limit(int) AS
++SELECT id, pdb.score(id) AS score
++FROM issue_7534
++WHERE body ||| 'hello'
++ORDER BY score DESC
++LIMIT $1;
++
++PREPARE null_offset(int, int) AS
++SELECT id, pdb.score(id) AS score
++FROM issue_7534
++WHERE body ||| 'hello'
++ORDER BY score DESC
++LIMIT $1 OFFSET $2;
++
++SET plan_cache_mode = force_generic_plan;
++
++EXPLAIN (COSTS OFF) EXECUTE null_limit(NULL);
++EXECUTE null_limit(20);
++EXECUTE null_limit(1);
++-- An unbounded scan must read past the first chunk.
++SET paradedb.max_topk_chunk_size = 1;
++EXECUTE null_limit(NULL);
++EXECUTE null_offset(NULL, 1);
++RESET paradedb.max_topk_chunk_size;
++EXECUTE null_offset(1, NULL);
++
++-- A NULL offset must preserve the finite TopK bound.
++DO $$
++DECLARE
++    plan_line text;
++BEGIN
++    FOR plan_line IN EXECUTE 'EXPLAIN (ANALYZE, COSTS OFF, TIMING OFF) EXECUTE null_offset(1, NULL)' LOOP
++        IF trim(plan_line) = 'TopK Limit: 1' THEN
++            RETURN;
++        END IF;
++    END LOOP;
++    RAISE EXCEPTION 'expected TopK Limit: 1 for LIMIT 1 OFFSET NULL';
++END;
++$$;
++SET plan_cache_mode = force_custom_plan;
++EXECUTE null_limit(NULL);
++
++RESET plan_cache_mode;
++DEALLOCATE null_limit;
++DEALLOCATE null_offset;
++DROP TABLE issue_7534;
+```
+
+---
+
+### Incident Patch 3: `d1f02bcd` (2026-12-16)
+**Commit Message**: fix: keep equivalent join-key orderings through `preserved_order` (#8084)
+
+# Ticket(s) Closed
+
+- Closes #7994 
+
+## What
+In `preserved_order`, add additional equivalence properties for
+alternative but equivalent keys used.
+
+## Why
+`preserved_order` currently only gives a single, normalized ordering,
+which can drop equivalent keys from the other side of a join. The keys
+in that ordering can later be dropped by a projection. We need to pass
+on valid orderings for any set of equivalent keys.
+
+## How
+- Refactor the "can carry ordering" logic into its own function,
+removing a bunch of cloning as all it does is check that the original
+ordering is valid for all expressions in it.
+- Switch from the use of `output_ordering()`, which gives a single,
+normalized ordering, to iterating over the `oeq_class()`, and building
+the full combanitoric set of equivalent orderings derived from each
+carryable ordering (with `with_equal_columns`), limited by
+`MAX_EQUIVALENT_ORDERINGS`.
+
+## Tests
+New regress test `issue_7994`
+
+**File**: `scan/src/scan/deferred_lookup.rs` (modified, +96/-42)
+```diff
+@@ -39,11 +39,10 @@ use crate::scan::late_materialization::DeferredLookupRebuild;
+ 
+ use arrow_schema::{DataType, SchemaRef};
+ use datafusion::common::{DataFusionError, Result};
++use datafusion::physical_expr::equivalence::EquivalenceGroup;
+ use datafusion::physical_expr::expressions::Column;
+-use datafusion::physical_expr::{
+-    EquivalenceProperties, LexOrdering, PhysicalExpr, PhysicalSortExpr,
+-};
+-use datafusion::physical_plan::ExecutionPlan;
++use datafusion::physical_expr::{EquivalenceProperties, LexOrdering, PhysicalSortExpr};
++use datafusion::physical_plan::{ExecutionPlan, ExecutionPlanProperties};
+ 
+ /// Where inside an input batch column a deferred `UInt64` array sits.
+ #[derive(
+@@ -251,56 +250,111 @@ pub fn rebuild_missing_ffhelpers(
+     Ok(())
  }
  
--/// Check if a varno is valid for the current relation (rti).
--///
--/// Returns true if:
--/// 1. varno matches rti (exact match)
--/// 2. varno is the parent of rti (partitioned/inheritance case)
--unsafe fn is_varno_valid_for_relation(
--    root: *mut pg_sys::PlannerInfo,
--    varno: pg_sys::Index,
--    current_rti: pg_sys::Index,
--) -> bool {
--    // 1. Exact match
--    if varno == current_rti {
--        return true;
--    }
--
--    // 2. Check if varno is parent of current_rti
--    if !(*root).append_rel_list.is_null() {
--        let append_rels = PgList::<pg_sys::AppendRelInfo>::from_pg((*root).append_rel_list);
--        for appinfo in append_rels.iter_ptr() {
--            if (*appinfo).parent_relid == varno && (*appinfo).child_relid == current_rti {
--                return true;
--            }
--        }
--    }
--
--    false
--}
--
- /// Find TargetEntry by ressortgroupref
- unsafe fn find_target_entry_by_ref(
-     target_list: &PgList<pg_sys::TargetEntry>,
-@@ -475,21 +448,26 @@ where
-                 expr_to_analyze = funcexpr.cast();
-             }
- 
--            if let Some((sort_type, var, field_name_opt)) = analyze_sort_expression(
-+            let Some(var) = extract_any_var_from_expr(expr_to_analyze.cast()) else {
-+                continue;
-+            };
-+            let varno = (*var).varno as pg_sys::Index;
-+            let Some(translated) = translate_ancestor_expression(
-+                root,
-+                expr_to_analyze.cast(),
-+                varno,
-+                context.heap_rti,
-+            ) else {
-+                continue;
-+            };
-+            expr_to_analyze = translated.cast();
++/// The maximum number of equivalent orderings that can be added to the equivalence properties
++/// returned by `preservered_ordering`
++const MAX_EQUIVALENT_ORDERINGS: usize = 32;
 +
-+            if let Some((sort_type, _, field_name_opt)) = analyze_sort_expression(
-                 expr_to_analyze.cast(),
-                 VarContext::from_planner(root),
-                 Some(context),
-                 true,
-             ) {
--                // Verify the var belongs to the correct relation (either the relation itself or its parent)
--                if !is_varno_valid_for_relation(
--                    root,
--                    (*var).varno as pg_sys::Index,
--                    context.heap_rti,
--                ) {
--                    continue;
--                }
+ /// Carries the input's output ordering onto `output_schema` for a node that keeps row order
+ /// and only changes column types, so DataFusion does not add a sort above it.
+ pub fn preserved_ordering(
+     input: &Arc<dyn ExecutionPlan>,
+     output_schema: SchemaRef,
+ ) -> EquivalenceProperties {
+-    use datafusion::common::tree_node::{TreeNode, TreeNodeRecursion};
 -
-                 match sort_type {
-                     SortExpressionType::Score => {
-                         if matches!(
-@@ -507,8 +485,7 @@ where
-                     }
-                     SortExpressionType::Lower => {
-                         if let Some(field_name) = field_name_opt
--                            && let Some(hf) =
--                                context.resolve_heap_field(ResTarget::Field(&field_name))
-+                            && let Some(hf) = context.resolve_column_field(&field_name)
-                             && lower_sortability_check(&hf.field)
-                             && sortable_at_position(&hf.field.field_type(), pathkey_styles.len())
-                         {
-@@ -523,8 +500,7 @@ where
-                     }
-                     SortExpressionType::Raw => {
-                         if let Some(field_name) = field_name_opt
--                            && let Some(hf) =
--                                context.resolve_heap_field(ResTarget::Field(&field_name))
-+                            && let Some(hf) = context.resolve_column_field(&field_name)
-                             && regular_sortability_check(&hf.field)
-                             && sortable_at_position(&hf.field.field_type(), pathkey_styles.len())
-                         {
-@@ -539,10 +515,10 @@ where
-                     }
-                     SortExpressionType::IndexedExpression => {
-                         if let Some(field_name) = field_name_opt
--                            && let Some(resolved) = context
--                                .resolve_fast_field(ResTarget::Field(&field_name), Access::Any)
--                            && let Some(field_type) = resolved.field.field_type()
--                            && sortable_at_position(field_type, pathkey_styles.len())
-+                            && let Some(hf) =
-+                                context.resolve_heap_field(ResTarget::Field(&field_name))
-+                            && hf.field.is_raw_sortable()
-+                            && sortable_at_position(&hf.field.field_type(), pathkey_styles.len())
-                         {
-                             pathkey_styles.push(OrderByStyle::Field {
-                                 pathkey,
-@@ -655,16 +631,7 @@ 
+     let input_schema = input.schema();
+     let mut eq_props = EquivalenceProperties::new(output_schema.clone());
+-    if let Some(input_ordering) = input.properties().output_ordering() {
+-        let rewritten: Vec<_> = input_ordering
++    let input_eq = input.equivalence_properties();
++    for ordering in input_eq.oeq_class().iter() {
++        if !can_carry_ordering(ordering, &input_schema, &output_schema) {
++            continue;
++        }
++        eq_props.add_orderings(with_equal_columns(
++            ordering,
++            input_eq.eq_group(),
++            &input_schema,
++            &output_schema,
++        ));
++    }
++    eq_props
++}
++
++/// `ordering`, plus a copy for each column that an equivalence class makes equal to one of its
++/// keys.
++fn with_equal_columns(
++    ordering: &LexOrdering,
++    eq_group: &EquivalenceGroup,
++    input_schema: &SchemaRef,
++    output_schema: &SchemaRef,
++) -> Vec<LexOrdering> {
++    let mut orderings = vec![ordering.to_vec()];
++    for (i, sort_expr) in ordering.iter().enumerate() {
++        let Some(class) = eq_group.get_equivalence_class(&sort_expr.expr) else {
++            continue;
++        };
++        let eq_members = class
+             .iter()
+-            .filter_map(|sort_expr| {
+-                if let Some(col) = sort_expr.expr.downcast_ref::<Column>() {
+-                    if col.index() >= output_schema.fields().len() {
+-                        return None;
+-                    }
+-                    return Some(PhysicalSortExpr {
+-                        expr: Arc::new(Column::new(col.name(), col.index()))
+-                            as Arc<dyn PhysicalExpr>,
+-                        options: sort_expr.options,
+-                    });
++            // get class member column expressions that are not `sort_expr` and are the same type in both
++            // the input and output schemas
++            .filter(|m| {
++                *m != &sort_expr.expr
++                    && m.downcast_ref::<Column>().is_some_and(|c| {
++                        c.index() < output_schema.fields().len()
++                            && c.index() < input_schema.fields().len()
++                            && output_schema.field(c.index()).data_type()
++                                == input_schema.field(c.index()).data_type()
++                    })
++            });
++
++        let mut grow = Vec::new();
++        'members: for member in eq_members {
++            for base in orderings.iter() {
++                if orderings.len() + grow.len() >= MAX_EQUIVALENT_ORDERINGS {
++                    break 'members;
+                 }
+-                // For composite sort expressions (such as `score_a + score_b` from
+-                // `RankJoinExec`), preserve the expression when every referenced column
+-                // remains in bounds and keeps the same `DataType` in `output_schema`.
+-                let mut valid = true;
+-                let _ = sort_expr.expr.apply(|node| {
+-                    if let Some(col) = node.downcast_ref::<Column>()
+-                        && (col.index() >= output_schema.fields().len()
+-                            || col.index() >= input_schema.fields().len()
+-                            || output_schema.field(col.index()).data_type()
+-                                != input_schema.field(col.index()).data_type())
+-                    {
+-                        valid = false;
+-                        return Ok(TreeNodeRecursion::Stop);
+-                    }
+-                    Ok(TreeNodeRecursion::Continue)
+-                });
+-                valid.then(|| sort_expr.clone())
+-            })
+-            .collect();
+-        if rewritt
 ```
 
-**File**: `planner/src/postgres/customscan/pullup.rs` (modified, +26/-13)
+**File**: `tests/tests/joins.rs` (modified, +145/-0)
 ```diff
-@@ -171,6 +171,13 @@ impl SourceContext {
-         }
-     }
+@@ -670,3 +670,148 @@ fn joinscan_nullable_numeric_composite_sort_matches_fallback(
  
-+    // An unaliased computed expression can share a column's name without holding its value.
-+    pub fn resolve_column_field(&self, name: &str) -> Option<ResolvedHeapField> {
-+        let field = self.resolve_heap_field(ResTarget::Field(name))?;
-+        let heap_name = self.get_attname(field.attno?)?;
-+        (heap_name.into_inner() == field.name.root()).then_some(field)
-+    }
+     Ok(())
+ }
 +
-     /// The zero-based heap attribute a composite field reads. A `ROW(...)` argument
-     /// that is a column, plain or under a tokenizer cast, keeps the column's value.
-     fn composite_field_heap_attno(&self, source: FieldSource) -> Option<usize> {
-@@ -314,17 +321,23 @@ fn find_matching_fast_field(
-         }
-     };
- 
--    let to_fast_field = |search_field: &SearchField, is_array: bool| -> Option<WhichFastField> {
--        if search_field.is_fast() {
--            return Some(WhichFastField::named(
--                search_field.field_name().to_string(),
--                search_field.field_type(),
--                FieldCardinality::from_arrayness(is_array),
--                FieldDelivery::Eager,
--            ));
--        }
--        None
--    };
-+    let to_fast_field =
-+        |search_field: &SearchField, data: &CategorizedFieldData| -> Option<WhichFastField> {
-+            // A computed field must preserve PostgreSQL's value; a normalizer can change it.
-+            if search_field.is_fast()
-+                && (data.source.heap_attno().is_some()
-+                    || !search_field.is_text()
-+                    || search_field.is_raw_sortable())
-+            {
-+                return Some(WhichFastField::named(
-+                    search_field.field_name().to_string(),
-+                    search_field.field_type(),
-+                    FieldCardinality::from_arrayness(data.is_array),
-+                    FieldDelivery::Eager,
-+                ));
-+            }
-+            None
-+        };
- 
-     for (i, expr) in index.index_expressions().iter_ptr().enumerate() {
-         if let Some(row_expr) = unsafe { row_expr_from_indexed_expr(expr) } {
-@@ -351,15 +364,15 @@ fn find_matching_fast_field(
-                         } if expression_idx == i && idx == field_idx
-                     )
-                 }) && matches_node(arg)
--                    && let Some(ff) = to_fast_field(search_field, data.is_array)
-+                    && let Some(ff) = to_fast_field(search_field, data)
-                 {
-                     return Some((ff, data.is_json));
-                 }
-             }
-         } else if let Some((search_field, data)) = categorized_fields.iter().find(
-             |(_, data)| matches!(data.source, FieldSource::Expression { att_idx, .. } if att_idx == i),
-         ) && matches_node(expr as *mut pg_sys::Node)
--            && let Some(ff) = to_fast_field(search_field, data.is_array)
-+            && let Some(ff) = to_fast_field(search_field, data)
-         {
-             return Some((ff, data.is_json));
-         }
++/// Runs `query` through the join custom scan with `rank_join` on and off, and through PostgreSQL
++/// with custom scans off, and asserts all three return the same rows.
++fn assert_joinscan_matches_postgres<T>(conn: &mut PgConnection, query: &str) -> Vec<T>
++where
++    T: for<'r> sqlx::FromRow<'r, sqlx::postgres::PgRow>
++        + Send
++        + Unpin
++        + PartialEq
++        + std::fmt::Debug,
++{
++    "SET paradedb.enable_custom_scan = on; SET paradedb.enable_rank_join = on; DISCARD PLANS;"
++        .execute(conn);
++    let rank_join = query
++        .fetch_result::<T>(conn)
++        .unwrap_or_else(|e| panic!("rank_join on: {e}\n{query}"));
++    "SET paradedb.enable_rank_join = off; DISCARD PLANS;".execute(conn);
++    let hash_join = query
++        .fetch_result::<T>(conn)
++        .unwrap_or_else(|e| panic!("rank_join off: {e}\n{query}"));
++    "SET paradedb.enable_custom_scan = off; DISCARD PLANS;".execute(conn);
++    let postgres = query.fetch::<T>(conn);
++    "RESET paradedb.enable_custom_scan; RESET paradedb.enable_rank_join; DISCARD PLANS;"
++        .execute(conn);
++
++    assert_eq!(rank_join, postgres, "rank_join on\n{query}");
++    assert_eq!(hash_join, postgres, "rank_join off\n{query}");
++    postgres
++}
++
++/// Sets up the shape from https://github.com/paradedb/paradedb/issues/7994: a multi-segment
++/// `{prefix}_users` with a deferred `name` column and a vector, joined to `{prefix}_products` on
++/// `keys` plus a non-equi `age` condition, and to `{prefix}_orders` on the `products` side of
++/// `keys`. Embeddings repeat every `period` rows, so rows tie on distance.
++fn setup_deferred_tie_breaker_join(conn: &mut PgConnection, prefix: &str, rows: i32, period: i32) {
++    format!(
++        r#"
++        CREATE TABLE {prefix}_users (
++            id BIGINT PRIMARY KEY, tenant INT, name TEXT, age INT, embedding vector(3)
++        );
++        CREATE TABLE {prefix}_products (id BIGINT PRIMARY KEY, tenant INT, age INT);
++        CREATE TABLE {prefix}_orders   (id BIGINT PRIMARY KEY, tenant INT);
++
++        INSERT INTO {prefix}_users
++        SELECT i, i % 3, 'bob', i, format('[1,1,%s]', i % {period} + 1)::vector
++        FROM generate_series(1, {rows}) i;
++        INSERT INTO {prefix}_products SELECT i, i % 3, i + 1 FROM generate_series(1, {rows}) i;
++        INSERT INTO {prefix}_orders   SELECT i, i % 3 FROM generate_series(1, {rows}) i;
++
++        CREATE INDEX {prefix}_users_idx ON {prefix}_users
++        USING paradedb (id, tenant, (name::pdb.literal), age, embedding vector_cosine_ops)
++        WITH (target_segment_count = 2);
++        CREATE INDEX {prefix}_products_idx ON {prefix}_products USING paradedb (id, tenant, age);
++        CREATE INDEX {prefix}_orders_idx   ON {prefix}_orders   USING paradedb (id, tenant);
++        "#
++    )
++    .execute(conn);
++
++    let (segments,) =
++        format!("SELECT count(*) FROM pdb.index_segments('{prefix}_users_idx'::regclass)")
++            .fetch_one::<(i64,)>(conn);
++    assert!(
++        segments > 1,
++        "the repro needs more than one segment, got {segments}"
++    );
++}
++
++/// The plan of `query` must have the shape that lost the tie-breaker: deferred fetch and decode
++/// between the two joins, under a merge of more than one partition, with the vector Top-K still on
++/// the probe-side `users` scan.
++fn assert_deferred_tie_breaker_plan(conn: &mut PgConnection, query: &str) {
++    let explain = format!("EXPLAIN (COSTS OFF, TIMING OFF) {query}")
++        .fetch_scalar::<String>(conn)
++        .join("\n");
++    for expected in [
++        "Custom Scan (ParadeDB Join Scan)",
++        "SortPreservingMergeExec",
++        "TantivyDecodeExec: decode=[name]",
++        "TantivyFetchExec: fetch=[name]",
++        "table=u, segments=2, lazy_sort=",
++    ] {
++        assert!(
++            explain.contains(expected),
++            "missing {expected:?}:\n{explain}"
++        );
++    }
++}
++
++/// https://github.com/paradedb/paradedb/issues/7994: a three-way join ordered by a vector distance
++/// with a `users.id` tie-breaker failed with "SanityCheckPlan: order and distribution requirements
++/// stopped holding after physical optimizer rule 'ProjectionPushdown'". After ProjectionPushdown the
++/// deferred fetch and decode reported the tie-breaker as `products.id`, which the outer join's
++/// projection drops. Caught by `qgen::generated_rank_join`.
++///
++/// The failure needs all of: `mpp_min_rows = 0`, parallel workers, more than one `users` segment,
++/// a LIMIT, a deferred `users` column used above the inner join, the outer join keyed on
++/// `products.id`, and the non-equi `age` condition on the inner join.
++#[rstest]
++fn joinscan_vector_tie_breaker_through_deferred_fetch(mut conn: PgConnection) {
++    setup_deferred_tie_breaker_join(&mut conn, "dtb", 10, 10);
++    "SET max_parallel_workers_per_gather = 2; SET paradedb.mpp_min_rows = 0;".execute(&mut conn);
++
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #8053** (2026-12-15): test: Display final dynamic filter values in `EXPLAIN ANALYZE` output (@paradedb-github-bot[bot])
-- **PR #8052** (2026-12-15): test: Display maximum score pushed down in explain analyze output (@paradedb-github-bot[bot])
-- **PR #8050** (2026-12-15): perf(vector): cost parallel standalone grouped queries (@rebasedming)
-- **PR #8049** (2026-12-15): chore: bump df-d snapshot and remove `HTTP2_CONNECTION_WINDOW_SIZE` (@paradedb-github-bot[bot])
-- **PR #8045** (2026-12-15): fix: preserve scores under join filter pushdown (@rebasedming)
-- **PR #8044** (2026-12-15): fix(vector): gate a scalar partition_by behind a GUC (@paradedb-github-bot[bot])
+- **PR #8090** (2026-12-17): fix: keep equivalent join-key orderings through `preserved_order` (@paradedb-github-bot[bot])
+- **PR #8088** (2026-12-16): chore: Revert "docs: add SQL guidance to the Mintlify documentation index" (@philippemnoel)
+- **PR #8087** (2026-12-16): docs: Announce ParadeDB Cloud public preview (@philippemnoel)
+- **PR #8086** (closed): docs: Link to ParadeDB Cloud pricing and clarify private preview availability (@philippemnoel)
+- **PR #8084** (2026-12-16): fix: keep equivalent join-key orderings through `preserved_order` (@barbarj)
+- **PR #8081** (closed): chore: Integrate upstream df-d enterprise (@stuhood)
 
 ---
 
@@ -3669,44 +3392,32 @@ computed expression's name with its source column.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. discard mutable segment log entries past max_doc before appending
+## X. declare only the ORDER BY pathkeys that Aggregate Scan sorts by
 
 **RULE**:
-When implementing operations in `storage/src/postgres/storage/block.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in paradedb/paradedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/project/changelog/unreleased/8074.stability.mdx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in paradedb/paradedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `9746aa26`: discard mutable segment log entries past max_doc before appending. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `91f732a5`: declare only the ORDER BY pathkeys that Aggregate Scan sorts by. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `storage/src/postgres/storage/block.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/project/changelog/unreleased/8074.stability.mdx`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-                // The log append and the `max_doc` update below reach WAL as separate records, so a
-                // crash between them leaves entries past the prefix that readers consume. Any new
-                // entry appended after those would fall outside that prefix and be lost, so drop
-                // them first. We hold the metadata page's exclusive lock, so no other writer can
-                // be mid-append, and readers never look beyond their own prefix.
-                let mut log = content.open(indexrel);
-                let valid_entries =
-                    self.header.max_doc as usize + content.num_deleted_docs as usize;
-                unsafe {
-                    log.truncate_and_add_items(valid_entries, items);
-                }
-    /// A crash between the log append and the `max_doc` update leaves an entry past the prefix
-    /// that readers consume. Rows inserted afterwards must still land inside that prefix.
-    #[pg_test]
-    unsafe fn mutable_add_items_discards_entries_past_max_doc() {
-        Spi::run("CREATE TABLE orphan_log (id SERIAL PRIMARY KEY, body TEXT);").unwrap();
-        Spi::run("CREATE INDEX orphan_log_idx ON orphan_log USING paradedb 
+---
+header: stability
+---
+
+Fixed wrong results from Aggregate Scan for a `GROUP BY` without a matching `ORDER BY` under a node that needs sorted input, such as `INTERSECT`, a merge join, a window function, or an `ORDER BY` outside a grouped subquery. The scan declared `GROUP BY` pathkeys on its path instead of matching `sort_pathkeys`, so PostgreSQL omitted a needed Sort (#6616).
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-                unsafe { content.open(indexrel).add_items(items, None) };
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `9746aa26` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `91f732a5` are properly handled with clean fallback behavior.

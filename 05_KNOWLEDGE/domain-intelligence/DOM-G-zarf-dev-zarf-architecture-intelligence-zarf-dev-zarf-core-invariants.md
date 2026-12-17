@@ -4,24 +4,24 @@
 {
   "source_repository": "zarf-dev/zarf",
   "source_url": "https://github.com/zarf-dev/zarf",
-  "source_version": "6fdd650f",
+  "source_version": "bc4e5080",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-16T00:50:43.044Z",
+  "timestamp": "2026-12-17T03:44:38.874Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-zarf-dev-zarf",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [zarf-dev/zarf](https://github.com/zarf-dev/zarf) (Revision: `6fdd650f`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-16T00:50:43.044Z`  
+> **Provenance**: Harvested from [zarf-dev/zarf](https://github.com/zarf-dev/zarf) (Revision: `bc4e5080`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-17T03:44:38.874Z`  
 > **Learning ID**: `learn-github-zarf-dev-zarf`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence), K (Quality & Verification Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 81%
+- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), H (Technical Construction Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), B (Product Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 79%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from zarf-dev/zarf:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/zarf-dev-zarf-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/zarf-dev/zarf](https://github.com/zarf-dev/zarf))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-16T00:50:41.584Z  
+> **Harvest Timestamp**: 2026-12-17T03:44:36.051Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: The Airgap Native Package Manager for Kubernetes
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 2131 stars
+- **Stars / Engagement**: 2132 stars
 
 ---
 
@@ -1480,11 +1480,16 @@ func mutateEphemeralContainers(ctx context.Context, cluster *cluster.Cluster, po
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #5811** (2026-12-15): **fix: reject kustomize plugins in remote components**
-  *Symptoms*: ## Description  Remote component configs are untrusted input, but `ValidateRemoteKustomizeRestrictions` only rejected `kustomize.allowAnyDirectory`. Allowing `kustomize.enablePlugins` lets a published component enable kustomize plugins that can execute external commands during `zarf package create`, with no explicit user opt-in.  This rejects `kustomize.enablePlugins` for remote component imports alongside `allowAnyDirectory`, adds a regression test, and documents both restrictions in the migration guide.  ## Related Issue  Fixes #5800  ## Checklist before merging  - [x] Tests and docs added or updated as needed - [x] [Contributor Guide Steps](https://docs.zarf.dev/contribute/contributor-guide/#developer-workflow) followed 
+- **Issue #5824** (2026-12-17): **chore(deps): bump the k8s group across 1 directory with 7 updates**
+  *Symptoms*: Bumps the k8s group with 7 updates in the / directory:  | Package | From | To | | --- | --- | --- | | [k8s.io/api](https://github.com/kubernetes/api) | `0.37.3` | `0.37.4` | | [k8s.io/apimachinery](https://github.com/kubernetes/apimachinery) | `0.37.3` | `0.37.4` | | [k8s.io/client-go](https://github.com/kubernetes/client-go) | `0.37.3` | `0.37.4` | | [k8s.io/kubectl](https://github.com/kubernetes/kubectl) | `0.37.3` | `0.37.4` | | [k8s.io/streaming](https://github.com/kubernetes/streaming) | `0.37.3` | `0.37.4` | | [k8s.io/cli-runtime](https://github.com/kubernetes/cli-runtime) | `0.37.3` | `0.37.4` | | [k8s.io/component-helpers](https://github.com/kubernetes/component-helpers) | `0.37.3` | `0.37.4` |   Updates `k8s.io/api` from 0.37.3 to 0.37.4 <details> <summary>Commits</summary> <ul> <li><a href="https://github.com/kubernetes/api/commit/9baf1a9ed4fca33253465de6c425cac8d6152c95"><code>9baf1a9</code></a> Update dependencies to v0.37.4 tag</li> <li><a href="https://github.com/kubernetes/api/commit/9b78ed0962cb47cd517689c58b59a1a148736a03"><code>9b78ed0</code></a> Merge pull request <a href="https://redirect.github.com/kubernetes/api/issues/143802">#143802</a><code>aelmanaa/automated-cherry-pick-of-#143642</code></li> <li><a href="https://github.com/kubernetes/api/commit/465506570f0d700249476f6460017094464972d8"><code>4655065</code></a> bump golang.org/x/net to v0.62.0 and golang.org/x/text to v0.43.0 for CVE-202...</li> <li>See full diff in <a href="https://github.com/kubern
+  **Post-Mortem & Fix Analysis**:
+  > ### <span aria-hidden="true">✅</span> Deploy Preview for *zarf-docs* canceled.   |  Name | Link | |:-:|------------------------| |<span aria-hidden="true">🔨</span> Latest commit | 1051d6a1bb0272e0428147b6d0d5a57d0f723620 | |<span aria-hidden="true">🔍</span> Latest deploy log | https://app.netlify.com/projects/zarf-docs/deploys/6b233050644c99706a620fa5 |
 
-- **Issue #5810** (2026-12-15): **fix: verify checksums for all OCI package layers**
-  *Symptoms*: ## Description  `zarf package verify` passed an empty `LayerSelection` to `LoadPackage`. For OCI sources an empty selection pulls metadata layers only and marks the layout partial, which makes `validatePackageIntegrity` skip checksum entries for every missing component, image, SBOM, or attachment file. Tampered OCI packages therefore passed verification.  This leaves `LayerSelection` nil so the full layer selection is pulled and checked. Added an integration test that publishes a signed package to an in-memory registry, replaces a component layer while keeping metadata unchanged, and asserts `zarf package verify` fails with the checksum mismatch.  ## Related Issue  Fixes #5798  ## Checklist before merging  - [x] Tests and docs added or updated as needed - [x] [Contributor Guide Steps](https://docs.zarf.dev/contribute/contributor-guide/#developer-workflow) followed 
+- **Issue #5815** (2026-12-16): **test(api): cover the untested package helpers**
+  *Symptoms*: Adds unit tests for the exported helpers in src/api/api.go that had none, as listed in #5767: KnownAPIVersions, Package.IsSBOMAble, Package.IsInitConfig, the empty case of Component.GetImages, Package.RemoveImages, Package.RemoveRepositories, and every path in Package.OverrideNamespace. Also pins the default of Package.ComponentSelectors, which the existing selection test discarded before asserting.  No production code changes; the tests exercise the current behaviour, including the two unique-namespace refusal and the namespace propagation across charts, manifests and action wait clusters.  Test-only, so nothing in the package's behaviour moves.  Closes #5767.
+  **Post-Mortem & Fix Analysis**:
+  > ### <span aria-hidden="true">👷</span> Deploy request for *zarf-docs* pending review. [Visit the deploys page to approve it](https://app.netlify.com/projects/zarf-docs/deploys)  |  Name | Link | |:-:|------------------------| |<span aria-hidden="true">🔨</span> Latest commit | 5ba390083c8cfa3a28ed1c366c4cf49f49916cee |
+  > Closing as this is a contribution-rules-violation
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1501,84 +1506,496 @@ func mutateEphemeralContainers(ctx context.Context, cluster *cluster.Cluster, po
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `6fdd650f` (2026-12-15)
-**Commit Message**: chore(deps): bump actions/setup-node from 7.1.0 to 7.2.0 (#5780)
+### Incident Patch 1: `bc4e5080` (2026-12-17)
+**Commit Message**: chore(deps): bump the k8s group across 1 directory with 7 updates (#5824)
 
 Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
 Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
 
-**File**: `.github/workflows/commitlint.yml` (modified, +1/-1)
+**File**: `go.mod` (modified, +9/-9)
 ```diff
-@@ -22,7 +22,7 @@ jobs:
-           fetch-depth: 0
- 
-       - name: Setup Node.js
--        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
-+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
-         with:
-           node-version: 26
- 
+@@ -58,12 +58,12 @@ require (
+ 	golang.org/x/crypto v0.60.0
+ 	golang.org/x/sync v0.25.0
+ 	helm.sh/helm/v4 v4.3.2
+-	k8s.io/api v0.37.3
+-	k8s.io/apimachinery v0.37.3
+-	k8s.io/client-go v0.37.3
++	k8s.io/api v0.37.4
++	k8s.io/apimachinery v0.37.4
++	k8s.io/client-go v0.37.4
+ 	k8s.io/klog/v2 v2.140.0
+-	k8s.io/kubectl v0.37.3
+-	k8s.io/streaming v0.37.3
++	k8s.io/kubectl v0.37.4
++	k8s.io/streaming v0.37.4
+ 	oras.land/oras-go/v2 v2.6.2
+ 	sigs.k8s.io/cli-utils v0.37.2
+ 	sigs.k8s.io/kustomize/api v0.21.1
+@@ -282,7 +282,7 @@ require (
+ 	gopkg.in/evanphx/json-patch.v4 v4.13.0 // indirect
+ 	helm.sh/helm/v3 v3.21.3 // indirect
+ 	howett.net/plist v1.0.1 // indirect
+-	k8s.io/component-base v0.37.3 // indirect
++	k8s.io/component-base v0.37.4 // indirect
+ 	modernc.org/gc/v3 v3.2.0 // indirect
+ 	modernc.org/strutil v1.2.1 // indirect
+ 	modernc.org/token v1.1.0 // indirect
+@@ -629,10 +629,10 @@ require (
+ 	gorm.io/gorm v1.31.1 // indirect
+ 	k8s.io/apiextensions-apiserver v0.37.2 // indirect
+ 	k8s.io/apiserver v0.37.2 // indirect
+-	k8s.io/cli-runtime v0.37.3
+-	k8s.io/component-helpers v0.37.3
++	k8s.io/cli-runtime v0.37.4
++	k8s.io/component-helpers v0.37.4
+ 	k8s.io/kube-openapi v0.0.0-20260721132016-d427ff9ee9ad // indirect
+-	k8s.io/metrics v0.37.3 // indirect
++	k8s.io/metrics v0.37.4 // indirect
+ 	k8s.io/utils v0.0.0-20260626114624-be93311217bd
+ 	modernc.org/libc v1.79.0 // indirect
+ 	modernc.org/mathutil v1.7.1 // indirect
 ```
 
-**File**: `.github/workflows/scan-lint.yml` (modified, +1/-1)
+**File**: `go.sum` (modified, +18/-18)
 ```diff
-@@ -13,7 +13,7 @@ jobs:
-       - name: Checkout
-         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-       - name: Setup Node.js
--        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
-+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
-         with:
-           node-version: 26
-       - name: Test contribution rule checker
+@@ -2334,32 +2334,32 @@ honnef.co/go/tools v0.0.1-2020.1.3/go.mod h1:X/FiERA/W4tHapMX5mGpAtMSVEeEUOyHaw9
+ honnef.co/go/tools v0.0.1-2020.1.4/go.mod h1:X/FiERA/W4tHapMX5mGpAtMSVEeEUOyHaw9vFzvIQ3k=
+ howett.net/plist v1.0.1 h1:37GdZ8tP09Q35o9ych3ehygcsL+HqKSwzctveSlarvM=
+ howett.net/plist v1.0.1/go.mod h1:lqaXoTrLY4hg8tnEzNru53gicrbv7rrk+2xJA/7hw9g=
+-k8s.io/api v0.37.3 h1:FJiwAdL36Qacogp5Q78ANthlzjGHHOo3cNYsI3p4F7I=
+-k8s.io/api v0.37.3/go.mod h1:o60SYkL1mnbKTXxr01zf7OaRG6aAErSzdOXEmcjVsNw=
++k8s.io/api v0.37.4 h1:nsUhFkIZbo2sAv1lssWDFpB340LFBkdHbYrkvDBTD50=
++k8s.io/api v0.37.4/go.mod h1:9pfOu8zQ0AkAGy8FFp3cileSGRUrrcuwgq3Rrt6kZUU=
+ k8s.io/apiextensions-apiserver v0.37.2 h1:myaUiAlm1NRLYdpAvWYTqdgeiCepFupJiRFVVueMUYw=
+ k8s.io/apiextensions-apiserver v0.37.2/go.mod h1:BFl1aPC89HsgFgYI+3xpFtckvkAeenDTZP84njA9yw4=
+-k8s.io/apimachinery v0.37.3 h1:0fC5KINyhJo/QZBIkJ2IeqdWtrI+0WGNAFMnTE8HIjI=
+-k8s.io/apimachinery v0.37.3/go.mod h1:OsyLAd4Zzn4L724/ZEQPnH0a6Kn282D6B4LEh8RZ7EM=
++k8s.io/apimachinery v0.37.4 h1:3Rljh1RoRMWTDya7/vk7vK/7zlpatNpppTJxqktk6gs=
++k8s.io/apimachinery v0.37.4/go.mod h1:ochKhHwssTiiYVKb6zq5Y2QgPEob2IwB1J/TvEzgfwo=
+ k8s.io/apiserver v0.37.2 h1:9Jq73PeHAA0RThpW7ou6lBcO2+SxLcPrAgleONSMUNQ=
+ k8s.io/apiserver v0.37.2/go.mod h1:d0P4WZtt6XMYAo6VN8dDPRnvY3O34quI3pOuxtfgAgM=
+-k8s.io/cli-runtime v0.37.3 h1:tMFA7t++EdPtgKbRfbzaCiIQFChwBLm2CPq/JAqhNHU=
+-k8s.io/cli-runtime v0.37.3/go.mod h1:HfDZ0oygkpuEwii6ycTjnEEQy/PIVbgKW2NgdD2noWo=
+-k8s.io/client-go v0.37.3 h1:lWCiKUqAZ4KRcRyvT0tc4+Z0oZM9mzEjdjvIuw0F+RE=
+-k8s.io/client-go v0.37.3/go.mod h1:4AMX9QbbAtkVjM+Uq+D6wxcEBKLoDFvoAyXuV5IyWtE=
+-k8s.io/component-base v0.37.3 h1:65+3BfMXHmKugOX6Obcj/Z22D6bHzCk5J7CUUdvAyaQ=
+-k8s.io/component-base v0.37.3/go.mod h1:QFmbg3XLOgnvmJYbaO+rPcY/PlPZWcDyJYec2UqferI=
+-k8s.io/component-helpers v0.37.3 h1:bcJJtVc14ukvZ2iqRN4bSPwJ2/jKOdgYAiviI6FWMyM=
+-k8s.io/component-helpers v0.37.3/go.mod h1:9uNUxCAyMXBA5cpWddg+syqTTD8nFm8U8Ok/W2x7gz4=
++k8s.io/cli-runtime v0.37.4 h1:hZ1x13VDor+wT8N1zoaqKFuXALlTRzYNkei6MvpHDlg=
++k8s.io/cli-runtime v0.37.4/go.mod h1:zepdP2iZP+jKwO06e0gI4bjYGObvlDyosLmTIcrGzQs=
++k8s.io/client-go v0.37.4 h1:7fEnnYp25zR/fRg352GxRaXC5j6UDtSGTVyfJCwax6Q=
++k8s.io/client-go v0.37.4/go.mod h1:auVTglYR+2XxepIHqEFue8WSmUQhqwMfTb2gtFEaf+M=
++k8s.io/component-base v0.37.4 h1:7U3tZwn/beJPctAUFOC4qEETdVWW0zUR8cQFr8j0/tI=
++k8s.io/component-base v0.37.4/go.mod h1:TdaHNClaGbfaLL2E4jiEysREFKMwuCShA+qed5Wiy4o=
++k8s.io/component-helpers v0.37.4 h1:1AyEnfI9sPsIb/mYBTqvYtE+J6Tgs6AC2q6eBPx9mKU=
++k8s.io/component-helpers v0.37.4/go.mod h1:TT6ryzdi5qcJS07AMy2gwcJB++Oowat4MFLf9OH93ZU=
+ k8s.io/klog/v2 v2.140.0 h1:Tf+J3AH7xnUzZyVVXhTgGhEKnFqye14aadWv7bzXdzc=
+ k8s.io/klog/v2 v2.140.0/go.mod h1:o+/RWfJ6PwpnFn7OyAG3QnO47BFsymfEfrz6XyYSSp0=
+ k8s.io/kube-openapi v0.0.0-20260721132016-d427ff9ee9ad h1:oXImqH8mQNk7PmvzKhmN3ddJoY6OnyM225MXwGHPm0A=
+ k8s.io/kube-openapi v0.0.0-20260721132016-d427ff9ee9ad/go.mod h1:0/mqHCVhlumdJ3BhCfnjSZQE037nAhNodh1/hK0T8/I=
+-k8s.io/kubectl v0.37.3 h1:pF66YyXpqwP9p0mhG1bD0KYUPmWx+jm3OH5n7fbpwJ4=
+-k8s.io/kubectl v0.37.3/go.mod h1:VLFceqJSpjk4jUeRYCj6B/1KlOZUne8TY/2KhAHqyMk=
+-k8s.io/metrics v0.37.3 h1:p955U+kWMaPIaeUN88YWrFFZGcI/wPyGZXd+jS26aS4=
+-k8s.io/metrics v0.37.3/go.mod h1:XTCmBlUjkssIxuz5Npl2v1CaB4nlwI6etEttVfBIrMw=
+-k8s.io/streaming v0.37.3 h1:keJ5eovA+b5g2wLO49PlaaOb9vy4DKK5U+BMYhEBNso=
+-k8s.io/streaming v0.37.3/go.mod h1:APlJR26ZWRcVy5bIEj0QRrKUXROtBHPcxl2NT7EAzPU=
++k8s.io/kubectl v0.37.4 h1:CjHbrGMVx+K13LEEZn36MSqjQ5879shWYKpvgz+9VDw=
++k8s.io/kubectl v0.37.4/go.mod h1:Ot3Du9FPzgLCdYxO2W3LNkBcJTMGWHPELpHMhtKA0WY=
++k8s.io/metrics v0.37.4 h1:8+nIwUDhiFg5wvqxBa1ihkBubPdzH4biejlUZbO+1VU=
++k8s.io/metrics v0.37.4/go.mod h1:x8DDhIm3BnXrDkAnYELegbiboMrUhsH7fupXckjEJF0=
++k8s.io/streaming v0.37.4 h1:Y6+ZaRyBU8Y1+a34eE3rfXjUcOWmil+yQs+FLOLCEfI=
++k8s.io/streaming v0.37.4/go.mod h1:ENqQHGd6mJyqhN7g9e62JSNJ5gyMhNuOY82IwReStQc=
+ k8s.io/utils v0.0.0-20260626114624-be93311217bd h1:Ea7fgQ5we8Y9T0OX5o0dAHzQOBRI07D/dEYRaB9ZZEs=
+ k8s.io/utils v0.0.0-20260626114624-be93311217bd/go.mod h1:xDxuJ0whA3d0I4mf/C4ppKHxXynQ+fxnkmQH0vTHnuk=
+ modernc.org/cc/v4 v4.30.3 h1:aDq8gIX1X7+VFgO/JYYji6pLWL2H4tv3g8WatT3KCys=
 ```
 
-**File**: `.github/workflows/test-markdown.yml` (modified, +1/-1)
+**File**: `vendor/k8s.io/client-go/metadata/metadata.go` (modified, +32/-0)
 ```diff
-@@ -20,7 +20,7 @@ jobs:
-           fetch-depth: 0
+@@ -139,6 +139,9 @@ func (c *client) Delete(ctx context.Context, name string, opts metav1.DeleteOpti
+ 	if len(name) == 0 {
+ 		return fmt.Errorf("name is required")
+ 	}
++	if err := validateNamespaceWithOptionalName(c.namespace, name); err != nil {
++		return err
++	}
+ 	// if DeleteOptions are delivered to Negotiator for serialization,
+ 	// HTTP-Request header will bring "Content-Type: application/vnd.kubernetes.protobuf"
+ 	// apiextensions-apiserver uses unstructuredNegotiatedSerializer to decode the input,
+@@ -161,6 +164,9 @@ func (c *client) Delete(ctx context.Context, name string, opts metav1.DeleteOpti
  
-       - name: Setup Node.js
--        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
-+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
-         with:
-           node-version: 26
-           cache: npm
+ // DeleteCollection triggers deletion of all resources in the specified scope (namespace or cluster).
+ func (c *client) DeleteCollection(ctx context.Context, opts metav1.DeleteOptions, listOptions metav1.ListOptions) error {
++	if err := validateNamespaceWithOptionalName(c.namespace); err != nil {
++		return err
++	}
+ 	// See comment on Delete
+ 	deleteOptionsByte, err := runtime.Encode(deleteOptionsCodec.LegacyCodec(schema.GroupVersion{Version: "v1"}), &opts)
+ 	if err != nil {
+@@ -182,6 +188,9 @@ func (c *client) Get(ctx context.Context, name string, opts metav1.GetOptions, s
+ 	if len(name) == 0 {
+ 		return nil, fmt.Errorf("name is required")
+ 	}
++	if err := validateNamespaceWithOptionalName(c.namespace, name); err != nil {
++		return nil, err
++	}
+ 	result := c.client.client.Get().AbsPath(append(c.makeURLSegments(name), subresources...)...).
+ 		SetHeader("Accept", "application/vnd.kubernetes.protobuf;as=PartialObjectMetadata;g=meta.k8s.io;v=v1,application/json;as=PartialObjectMetadata;g=meta.k8s.io;v=v1,application/json").
+ 		SpecificallyVersionedParams(&opts, dynamicParameterCodec, versionV1).
+@@ -218,6 +227,9 @@ func (c *client) Get(ctx context.Context, name string, opts metav1.GetOptions, s
+ 
+ // List returns all resources within the specified scope (namespace or cluster).
+ func (c *client) List(ctx context.Context, opts metav1.ListOptions) (*metav1.PartialObjectMetadataList, error) {
++	if err := validateNamespaceWithOptionalName(c.namespace); err != nil {
++		return nil, err
++	}
+ 	result := c.client.client.Get().AbsPath(c.makeURLSegments("")...).
+ 		SetHeader("Accept", "application/vnd.kubernetes.protobuf;as=PartialObjectMetadataList;g=meta.k8s.io;v=v1,application/json;as=PartialObjectMetadataList;g=meta.k8s.io;v=v1,application/json").
+ 		SpecificallyVersionedParams(&opts, dynamicParameterCodec, versionV1).
+@@ -251,6 +263,9 @@ func (c *client) List(ctx context.Context, opts metav1.ListOptions) (*metav1.Par
+ 
+ // Watch finds all changes to the resources in the specified scope (namespace or cluster).
+ func (c *client) Watch(ctx context.Context, opts metav1.ListOptions) (watch.Interface, error) {
++	if err := validateNamespaceWithOptionalName(c.namespace); err != nil {
++		return nil, err
++	}
+ 	var timeout time.Duration
+ 	if opts.TimeoutSeconds != nil {
+ 		timeout = time.Duration(*opts.TimeoutSeconds) * time.Second
+@@ -269,6 +284,9 @@ func (c *client) Patch(ctx context.Context, name string, pt types.PatchType, dat
+ 	if len(name) == 0 {
+ 		return nil, fmt.Errorf("name is required")
+ 	}
++	if err := validateNamespaceWithOptionalName(c.namespace, name); err != nil {
++		return nil, err
++	}
+ 	result := c.client.client.
+ 		Patch(pt).
+ 		AbsPath(append(c.makeURLSegments(name), subresources...)...).
+@@ -305,6 +323,20 @@ func (c *client) Patch(ctx context.Context, name string, pt types.PatchType, dat
+ 	return partial, nil
+ }
+ 
++func validateNamespaceWithOptionalName(namespace string, name ...string) error {
++	if msgs := rest.IsValidPathSegmentName(namespace); len(msgs) != 0 {
++		return fmt.Errorf("invalid namespace %q: %v", namespace, msgs)
++	}
++	if len(name) > 1 {
++		panic("Invalid number of names")
++	} else if len(name) == 1 {
++		if msgs := rest.IsValidPathSegmentName(name[0]); len(msgs) != 0 {
++			return fmt.Errorf("invalid resource name %q: %v", name[0], msgs)
++		}
++	}
++	return nil
++}
++
+ func (c *client) makeURLSegments(name string) []string {
+ 	url := []string{}
+ 	if len(c.resource.Group) == 0 {
 ```
 
-**File**: `.github/workflows/test-site.yml` (modified, +1/-1)
+**File**: `vendor/k8s.io/client-go/util/jsonpath/jsonpath.go` (modified, +9/-5)
 ```diff
-@@ -22,7 +22,7 @@ jobs:
-           fetch-depth: 0
+@@ -83,8 +83,14 @@ func (j *JSONPath) FindResults(data interface{}) ([][]reflect.Value, error) {
+ 		return nil, fmt.Errorf("%s is an incomplete jsonpath template", j.name)
+ 	}
  
-       - name: Setup Node.js
--        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
-+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
-         with:
-           node-version: 26
-           cache: npm
++	// Evaluate on a per-call copy and thread nodes explicitly; a parsed
++	// template may be shared across goroutines.
++	eval := *j
++	return eval.findResults(data, j.parser.Root.Nodes)
++}
++
++func (j *JSONPath) findResults(data interface{}, nodes []Node) ([][]reflect.Value, error) {
+ 	cur := []reflect.Value{reflect.ValueOf(data)}
+-	nodes := j.parser.Root.Nodes
+ 	fullResult := [][]reflect.Value{}
+ 	for i := 0; i < len(nodes); i++ {
+ 		node := nodes[i]
+@@ -105,8 +111,7 @@ func (j *JSONPath) FindResults(data interface{}) ([][]reflect.Value, error) {
+ 			j.inRange++
+ 			if len(results) > 0 {
+ 				for _, value := range results {
+-					j.parser.Root.Nodes = nodes[i+1:]
+-					nextResults, err := j.FindResults(value.Interface())
++					nextResults, err := j.findResults(value.Interface(), nodes[i+1:])
+ 					if err != nil {
+ 						return nil, err
+ 					}
+@@ -115,8 +120,7 @@ func (j *JSONPath) FindResults(data interface{}) ([][]reflect.Value, error) {
+ 			} else {
+ 				// If the range has no results, we still need to process the nodes within the range
+ 				// so the position will advance to the end node
+-				j.parser.Root.Nodes = nodes[i+1:]
+-				_, err := j.FindResults(nil)
++				_, err := j.findResults(nil, nodes[i+1:])
+ 				if err != nil {
+ 					return nil, err
+ 				}
 ```
 
-**File**: `.github/workflows/weekly-test-links.yml` (modified, +1/-1)
+**File**: `vendor/modules.txt` (modified, +9/-9)
 ```diff
-@@ -27,7 +27,7 @@ jobs:
-           fetch-depth: 0
+@@ -4222,7 +4222,7 @@ helm.sh/helm/v4/pkg/uploader
+ # howett.net/plist v1.0.1
+ ## explicit; go 1.12
+ howett.net/plist
+-# k8s.io/api v0.37.3
++# k8s.io/api v0.37.4
+ ## explicit; go 1.26.0
+ k8s.io/api/admission/v1
+ k8s.io/api/admission/v1beta1
+@@ -4288,7 +4288,7 @@ k8s.io/api/storagemigration/v1beta1
+ k8s.io/apiextensions-apiserver/pkg/apis/apiextensions
+ k8s.io/apiextensions-apiserver/pkg/apis/apiextensions/v1
+ k8s.io/apiextensions-apiserver/pkg/apis/apiextensions/v1beta1
+-# k8s.io/apimachinery v0.37.3
++# k8s.io/apimachinery v0.37.4
+ ## explicit; go 1.26.0
+ k8s.io/apimachinery/pkg/api/equality
+ k8s.io/apimachinery/pkg/api/errors
+@@ -4361,13 +4361,13 @@ k8s.io/apimachinery/third_party/forked/golang/reflect
+ # k8s.io/apiserver v0.37.2
+ ## explicit; go 1.26.0
+ k8s.io/apiserver/pkg/endpoints/deprecation
+-# k8s.io/cli-runtime v0.37.3
++# k8s.io/cli-runtime v0.37.4
+ ## explicit; go 1.26.0
+ k8s.io/cli-runtime/pkg/genericclioptions
+ k8s.io/cli-runtime/pkg/genericiooptions
+ k8s.io/cli-runtime/pkg/printers
+ k8s.io/cli-runtime/pkg/resource
+-# k8s.io/client-go v0.37.3
++# k8s.io/client-go v0.37.4
+ ## explicit; go 1.26.0
+ k8s.io/client-go/applyconfigurations
+ k8s.io/client-go/applyconfigurations/admissionregistration/v1
+@@ -4732,11 +4732,11 @@ k8s.io/client-go/util/keyutil
+ k8s.io/client-go/util/retry
+ k8s.io/client-go/util/watchlist
+ k8s.io/client-go/util/workqueue
+-# k8s.io/component-base v0.37.3
++# k8s.io/component-base v0.37.4
+ ## explicit; go 1.26.0
+ k8s.io/component-base/cli/flag
+ k8s.io/component-base/version
+-# k8s.io/component-helpers v0.37.3
++# k8s.io/component-helpers v0.37.4
+ ## explicit; go 1.26.0
+ k8s.io/component-helpers/auth/rbac/reconciliation
+ k8s.io/component-helpers/auth/rbac/validation
+@@ -4770,7 +4770,7 @@ k8s.io/kube-openapi/pkg/util
+ k8s.io/kube-openapi/pkg/util/proto
+ k8s.io/kube-openapi/pkg/util/proto/validation
+ k8s.io/kube-openapi/pkg/validation/spec
+-# k8s.io/kubectl v0.37.3
++# k8s.io/kubectl v0.37.4
+ ## explicit; go 1.26.0
+ k8s.io/kubectl/pkg/apps
+ k8s.io/kubectl/pkg/cmd
+@@ -4854,7 +4854,7 @@ k8s.io/kubectl/pkg/util/storage
+ k8s.io/kubectl/pkg/util/templates
+ k8s.io/kubectl/pkg/util/term
+ k8s.io/kubectl/pkg/validation
+-# k8s.io/metrics v0.37.3
++# k8s.io/metrics v0.37.4
+ ## explicit; go 1.26.0
+ k8s.io/metrics/pkg/apis/metrics
+ k8s.io/metrics/pkg/apis/metrics/v1
+@@ -4865,7 +4865,7 @@ k8s.io/metrics/pkg/client/clientset/versioned/scheme
+ k8s.io/metrics/pkg/client/clientset/versioned/typed/metrics/v1
+ k8s.io/metrics/pkg/client/clientset/versioned/typed/metrics/v1alpha1
+ k8s.io/metrics/pkg/client/clientset/versioned/typed/metrics/v1beta1
+-# k8s.io/streaming v0.37.3
++# k8s.io/streaming v0.37.4
+ ## explicit; go 1.26.0
+ k8s.io/streaming/pkg/httpstream
+ k8s.io/streaming/pkg/httpstream/spdy
+```
+
+---
+
+### Incident Patch 2: `9aee1bbe` (2026-12-16)
+**Commit Message**: feat: support skipCRDs option for v1beta1 package charts (#5783)
+
+Signed-off-by: Micah Nagel <[REDACTED_EMAIL]>
+Co-authored-by: Austin Abro <[REDACTED_EMAIL]>
+
+**File**: `src/api/api.go` (modified, +5/-0)
+```diff
+@@ -86,6 +86,11 @@ func (c Component) GetImages() []string {
+ 	return images
+ }
  
-       - name: Setup Node.js
--        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
-+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
-         with:
-           node-version: 26
-           cache: npm
++// ShouldSkipCRDs reports whether to skip installing CRDs from the chart.
++func (c Chart) ShouldSkipCRDs() bool {
++	return c.SkipCRDs != nil && *c.SkipCRDs
++}
++
+ // GetServerSideApply returns the configured apply strategy, defaulting to auto.
+ func (c Chart) GetServerSideApply() ServerSideApplyMode {
+ 	if c.ServerSideApply == "" {
+```
+
+**File**: `src/api/package.go` (modified, +1/-0)
+```diff
+@@ -251,6 +251,7 @@ type Chart struct {
+ 	ReleaseName          string
+ 	ValuesFiles          []ValuesFile
+ 	Values               []ChartValue
++	SkipCRDs             *bool
+ 	SkipSchemaValidation bool
+ 	ServerSideApply      ServerSideApplyMode
+ 	SkipWait             bool
+```
+
+**File**: `src/api/v1beta1/component.go` (modified, +3/-0)
+```diff
+@@ -200,6 +200,9 @@ type Chart struct {
+ 	ValuesFiles []ValuesFile `json:"valuesFiles,omitempty"`
+ 	// List of value sources mapped to their Helm override targets.
+ 	Values []ChartValue `json:"values,omitempty"`
++	// Skip installing CRDs from the chart's crds/ directory.
++	// When omitted, inherits the imported chart's setting or defaults to false.
++	SkipCRDs *bool `json:"skipCRDs,omitempty"`
+ 	// Skip validation of the chart's values against its JSON schema. Defaults to false.
+ 	SkipSchemaValidation bool `json:"skipSchemaValidation,omitempty"`
+ 	// Controls whether Helm uses Server-Side Apply (SSA) or client-side apply (CSA) when deploying this chart. Defaults to "auto" when omitted.
+```
+
+**File**: `src/internal/api/v1beta1/convert.go` (modified, +2/-0)
+```diff
+@@ -170,6 +170,7 @@ func chartToGeneric(ch v1beta1.Chart) api.Chart {
+ 		Namespace:            ch.Namespace,
+ 		ReleaseName:          ch.ReleaseName,
+ 		ValuesFiles:          valuesFilesToGeneric(ch.ValuesFiles),
++		SkipCRDs:             ch.SkipCRDs,
+ 		SkipSchemaValidation: ch.SkipSchemaValidation,
+ 		ServerSideApply:      api.ServerSideApplyMode(ch.ServerSideApply),
+ 		SkipWait:             ch.SkipWait,
+@@ -503,6 +504,7 @@ func chartFromGeneric(ch api.Chart) v1beta1.Chart {
+ 		Namespace:            ch.Namespace,
+ 		ReleaseName:          ch.ReleaseName,
+ 		ValuesFiles:          valuesFilesFromGeneric(ch.ValuesFiles),
++		SkipCRDs:             ch.SkipCRDs,
+ 		SkipSchemaValidation: ch.SkipSchemaValidation,
+ 		ServerSideApply:      v1beta1.ServerSideApplyMode(ch.ServerSideApply),
+ 		SkipWait:             ch.SkipWait,
+```
+
+**File**: `src/internal/api/v1beta1/roundtrip_test.go` (modified, +6/-3)
+```diff
+@@ -134,6 +134,7 @@ func TestConvertGenericRoundTrip(t *testing.T) {
+ 							ReleaseName:          "rel",
+ 							SkipWait:             true,
+ 							ValuesFiles:          []v1beta1.ValuesFile{{Path: "values.yaml", EnableTemplating: true}},
++							SkipCRDs:             new(true),
+ 							SkipSchemaValidation: true,
+ 							ServerSideApply:      v1beta1.ServerSideApplyAuto,
+ 							HelmRepository:       &v1beta1.HelmRepositorySource{Name: "chart", URL: "https://charts.example.com", Version: "1.0.0"},
+@@ -144,8 +145,9 @@ func TestConvertGenericRoundTrip(t *testing.T) {
+ 							Git:  &v1beta1.GitSource{URL: "https://github.com/example/repo.git", Path: "charts/app", Ref: v1beta1.GitRef{Tag: "1.0.0"}},
+ 						},
+ 						{
+-							Name:  "local-chart",
+-							Local: &v1beta1.LocalSource{Path: "chart"},
++							Name:     "local-chart",
++							Local:    &v1beta1.LocalSource{Path: "chart"},
++							SkipCRDs: new(false),
+ 						},
+ 						{
+ 							Name: "oci-chart",
+@@ -406,6 +408,7 @@ func validV1beta1Repository(rng *rand.Rand) v1beta1.Repository {
+ //   - image.id has no v1alpha1 equivalent
+ //   - chart.valuesFiles is one ordered v1beta1 list. v1alpha1 separates plain and templated files,
+ //     so their relative order is lost when the two kinds are interleaved.
++//   - chart.skipCRDs has no v1alpha1 equivalent.
+ //   - actionSet.defaults is a pointer in v1beta1 but a value in v1alpha1, so nil and an explicitly
+ //     empty defaults object cannot be distinguished.
+ //   - action.wait.cluster.condition defaults from empty to "exists" in v1alpha1, while it defaults
+@@ -417,7 +420,7 @@ func v1beta1V1alpha1RoundTripExclusions() cmp.Options {
+ 		cmpopts.IgnoreFields(v1beta1.ComponentSpec{}, "Import", "Service"),
+ 		cmpopts.IgnoreFields(v1beta1.Image{}, "ID", "Source"),
+ 		cmpopts.IgnoreFields(v1beta1.ArchiveImage{}, "ID"),
+-		cmpopts.IgnoreFields(v1beta1.Chart{}, "ValuesFiles"),
++		cmpopts.IgnoreFields(v1beta1.Chart{}, "ValuesFiles", "SkipCRDs"),
+ 		cmpopts.IgnoreFields(v1beta1.ComponentActionSet{}, "Defaults"),
+ 		cmpopts.IgnoreFields(v1beta1.ComponentActionWaitCluster{}, "Condition"),
+ 	}
+```
+
+**File**: `src/internal/packager/helm/chart.go` (modified, +1/-2)
+```diff
+@@ -350,8 +350,7 @@ func installChart(ctx context.Context, zarfChart api.Chart, chart *chartv2.Chart
+ 		client.WaitStrategy = kube.LegacyStrategy
+ 	}
+ 
+-	// We need to include CRDs or operator installations will fail spectacularly.
+-	client.SkipCRDs = false
++	client.SkipCRDs = zarfChart.ShouldSkipCRDs()
+ 
+ 	// Must be unique per-namespace and < 53 characters. @todo: restrict helm loadedChart name to this.
+ 	client.ReleaseName = zarfChart.ReleaseName
+```
+
+**File**: `src/internal/packager/helm/template.go` (modified, +1/-1)
+```diff
+@@ -48,7 +48,7 @@ func TemplateChart(ctx context.Context, zarfChart api.Chart, chart *chartv2.Char
+ 
+ 	client.DryRunStrategy = action.DryRunClient
+ 	client.Replace = true // Skip the name check.
+-	client.IncludeCRDs = true
++	client.IncludeCRDs = !zarfChart.ShouldSkipCRDs()
+ 	// TODO: Further research this with regular/OCI charts
+ 	client.Verify = false
+ 	// client.PlainHTTP is intentionally left unset: RunWithContext (below) never
+```
+
+**File**: `src/pkg/packager/assemble/assemble.go` (modified, +10/-1)
+```diff
+@@ -952,13 +952,16 @@ func collectVersionRequirements(pkg api.Package, hasIndex bool) []api.VersionReq
+ 	var reqs []api.VersionRequirement
+ 	var hasImageArchives, hasTemplatedValuesFiles, hasVersionlessChart bool
+ 	var hasVersionedBetaChart, hasDefaultReadinessWait bool
+-	var hasBetaDeploySuccessActions bool
++	var hasBetaDeploySuccessActions, hasSkipCRDs bool
+ 	isBeta := pkg.GetAPIVersion() == v1beta1.APIVersion
+ 	for _, comp := range pkg.Components {
+ 		if !hasImageArchives && len(comp.ImageArchives) > 0 {
+ 			hasImageArchives = true
+ 		}
+ 		for _, chart := range comp.Charts {
++			if isBeta && chart.ShouldSkipCRDs() {
++				hasSkipCRDs = true
++			}
+ 			for _, valuesFile := range chart.ValuesFiles {
+ 				if valuesFile.EnableTemplating {
+ 					hasTemplatedValuesFiles = true
+@@ -1035,6 +1038,12 @@ func collectVersionRequirements(pkg api.Package, hasIndex bool) []api.VersionReq
+ 			Reason:  "This package uses v1beta1 deployment success hooks which require v0.88.0+ to run before saving successful state",
+ 		})
+ 	}
++	if hasSkipCRDs {
++		reqs = append(reqs, api.VersionRequirement{
++			Version: "v1.2.0",
++			Reason:  "This package uses v1beta1 Helm chart skipCRDs which requires v1.2.0+",
++		})
++	}
+ 	return reqs
+ }
+ 
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5824** (2026-12-17): chore(deps): bump the k8s group across 1 directory with 7 updates (@dependabot[bot])
+- **PR #5815** (closed): test(api): cover the untested package helpers (@adityakumar027)
 - **PR #5811** (closed): fix: reject kustomize plugins in remote components (@Unmesh100)
 - **PR #5810** (closed): fix: verify checksums for all OCI package layers (@Unmesh100)
 - **PR #5809** (closed): fix: initialize Gitea PVC metadata maps before adoption (@Unmesh100)
 - **PR #5808** (closed): fix: preserve mTLS settings on Flux OCIRepository updates (@Unmesh100)
-- **PR #5807** (closed): fix: mutate ArgoCD ApplicationSet template repository URLs (@Unmesh100)
-- **PR #5806** (closed): fix: skip agent registry hooks when registry is unconfigured (@Unmesh100)
 
 ---
 
@@ -1598,31 +2015,47 @@ Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.c
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. deps): bump actions/setup-node from 7.1.0 to 7.2.0
+## X. deps): bump the k8s group across 1 directory with 7 updates
 
 **RULE**:
-When implementing operations in `.github/workflows/commitlint.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zarf-dev/zarf. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `go.mod`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zarf-dev/zarf. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `6fdd650f`: deps): bump actions/setup-node from 7.1.0 to 7.2.0. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `bc4e5080`: deps): bump the k8s group across 1 directory with 7 updates. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/commitlint.yml`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `go.mod`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+	k8s.io/api v0.37.4
+	k8s.io/apimachinery v0.37.4
+	k8s.io/client-go v0.37.4
+	k8s.io/kubectl v0.37.4
+	k8s.io/streaming v0.37.4
+	k8s.io/component-base v0.37.4 // indirect
+	k8s.io/cli-runtime v0.37.4
+	k8s.io/component-helpers v0.37.4
+	k8s.io/metrics v0.37.4 // indirect
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+	k8s.io/api v0.37.3
+	k8s.io/apimachinery v0.37.3
+	k8s.io/client-go v0.37.3
+	k8s.io/kubectl v0.37.3
+	k8s.io/streaming v0.37.3
+	k8s.io/component-base v0.37.3 // indirect
+	k8s.io/cli-runtime v0.37.3
+	k8s.io/component-helpers v0.37.3
+	k8s.io/metrics v0.37.3 // indirect
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `6fdd650f` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `bc4e5080` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

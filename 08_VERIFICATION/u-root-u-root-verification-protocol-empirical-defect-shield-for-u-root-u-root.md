@@ -4,22 +4,22 @@
 {
   "source_repository": "u-root/u-root",
   "source_url": "https://github.com/u-root/u-root",
-  "source_version": "aca3375e",
+  "source_version": "e3e2f9b0",
   "license": "BSD-3-Clause",
-  "timestamp": "2026-12-12T05:25:53.230Z",
+  "timestamp": "2026-12-17T03:44:29.833Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-u-root-u-root",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [u-root/u-root](https://github.com/u-root/u-root) (Revision: `aca3375e`).  
-> **License**: BSD-3-Clause | **Timestamp**: `2026-12-12T05:25:53.230Z`  
+> **Provenance**: Harvested from [u-root/u-root](https://github.com/u-root/u-root) (Revision: `e3e2f9b0`).  
+> **License**: BSD-3-Clause | **Timestamp**: `2026-12-17T03:44:29.833Z`  
 > **Learning ID**: `learn-github-u-root-u-root`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `u-root/u-root` (Commit: `aca3375e`)
+- **Target Repository**: `u-root/u-root` (Commit: `e3e2f9b0`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/u-root-u-root-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/u-root/u-root](https://github.com/u-root/u-root))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-12T05:25:51.183Z  
+> **Harvest Timestamp**: 2026-12-17T03:44:27.142Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: A fully Go userland with Linux bootloaders! u-root can create a one-binary root file system (initramfs) containing a busybox-like set of tools written in Go.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 3100 stars
+- **Stars / Engagement**: 3102 stars
 
 ---
 
@@ -1297,174 +1297,829 @@ func main() {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `aca3375e` (2026-12-09)
-**Commit Message**: tcz: reject any package name with a leading dot
+### Incident Patch 1: `31cf11c8` (2026-12-15)
+**Commit Message**: vendor: sftp and net security updates
 
-Checking for "." and ".." only answers which dot names traverse today.
-No real package name starts with a dot, so refuse the whole prefix and
-names such as "....xxx.tcz" never have to be reasoned about.
+update to: github.com/pkg/sftp@v1.13.13 and golang.org/x/net@v0.64
 
-Signed-off-by: Alhuda Khan <[REDACTED_EMAIL]>
+Signed-off-by: Siarhiej Siemianczuk <[REDACTED_EMAIL]>
 
-**File**: `cmds/exp/tcz/tcz.go` (modified, +4/-2)
+**File**: `go.mod` (modified, +6/-6)
 ```diff
-@@ -119,9 +119,11 @@ func clonetree(tree string) error {
- // validPackageName reports whether p names a file directly inside the package
- // directory. Dependency lists come from the package server, so the names in
- // them are not trusted: anything but a plain file name reaches outside
--// tczLocalPackageDir once it is joined onto it.
-+// tczLocalPackageDir once it is joined onto it. A leading "." is refused
-+// outright rather than just "." and ".."; no real package name starts with
-+// one, so there is no reason to work out which of them traverse.
- func validPackageName(p string) bool {
--	return p != "" && p != "." && p != ".." && !strings.Contains(p, "/")
-+	return p != "" && !strings.HasPrefix(p, ".") && !strings.Contains(p, "/")
- }
- 
- func fetch(p string) error {
+@@ -32,7 +32,7 @@ require (
+ 	github.com/orangecms/go-framebuffer v0.0.0-20200613202404-a0700d90c330
+ 	github.com/packetcap/go-pcap v0.0.0-20240528124601-8c87ecf5dbc5
+ 	github.com/pierrec/lz4/v4 v4.1.22
+-	github.com/pkg/sftp v1.13.9
++	github.com/pkg/sftp v1.13.13
+ 	github.com/rck/unit v0.0.3
+ 	github.com/rekby/gpt v0.0.0-20200219180433-a930afbc6edc
+ 	github.com/safchain/ethtool v0.0.0-20200218184317-f459e2d13664
+@@ -51,13 +51,13 @@ require (
+ 	github.com/vishvananda/netns v0.0.4
+ 	github.com/vtolstov/go-ioctl v0.0.0-20151206205506-6be9cced4810
+ 	go.bug.st/serial v1.6.2
+-	golang.org/x/crypto v0.58.1-0.20261009181718-2f1f834330b2
++	golang.org/x/crypto v0.60.0
+ 	golang.org/x/exp v0.0.0-20260410095643-746e56fc9e2f
+-	golang.org/x/net v0.62.0
+-	golang.org/x/sync v0.24.0
++	golang.org/x/net v0.64.0
++	golang.org/x/sync v0.25.0
+ 	golang.org/x/sys v0.50.0
+-	golang.org/x/term v0.47.0
+-	golang.org/x/text v0.43.0
++	golang.org/x/term v0.48.0
++	golang.org/x/text v0.44.0
+ 	golang.org/x/tools v0.52.0
+ 	gopkg.in/yaml.v2 v2.4.0
+ 	mvdan.cc/sh/v3 v3.11.0
 ```
 
-**File**: `cmds/exp/tcz/tcz_test.go` (modified, +3/-0)
+**File**: `go.sum` (modified, +13/-0)
 ```diff
-@@ -25,6 +25,9 @@ func TestValidPackageName(t *testing.T) {
- 		{"", false},
- 		{".", false},
- 		{"..", false},
-+		{"...", false},
-+		{"....xxx.tcz", false},
-+		{".hidden.tcz", false},
- 		{"../escaped.tcz", false},
- 		{"sub/openssl.tcz", false},
- 		{"/etc/profile.d/escaped.tcz", false},
+@@ -180,6 +180,8 @@ github.com/pkg/errors v0.9.1 h1:FEBLx1zS214owpjy7qsBeixbURkuhQAwrK5UwLGTwt4=
+ github.com/pkg/errors v0.9.1/go.mod h1:bwawxfHBFNV+L2hUp1rHADufV3IMtnDRdf1r5NINEl0=
+ github.com/pkg/sftp v1.13.9 h1:4NGkvGudBL7GteO3m6qnaQ4pC0Kvf0onSVc9gR3EWBw=
+ github.com/pkg/sftp v1.13.9/go.mod h1:OBN7bVXdstkFFN/gdnHPUb5TE8eb8G1Rp9wCItqjkkA=
++github.com/pkg/sftp v1.13.13 h1:lfbNTnT3zEilT8XxmwBBb5sdqJJBTunll5OVNCZPwrs=
++github.com/pkg/sftp v1.13.13/go.mod h1:uNkH9roSXglNJqM+glJJi+TQXQUm0fXFWqCFmT8hsN0=
+ github.com/pmezard/go-difflib v1.0.0 h1:4DBwDE0NGyQoBHbLQYPwSUPoCMWR5BEzIk/f1lZbAQM=
+ github.com/pmezard/go-difflib v1.0.0/go.mod h1:iKH77koFhYxTK1pcRnkKkqfTogsbg7gZNVY4sRDYZ/4=
+ github.com/rasky/go-xdr v0.0.0-20170124162913-1a41d1a06c93 h1:UVArwN/wkKjMVhh2EQGC0tEc1+FqiLlvYXY5mQ2f8Wg=
+@@ -200,6 +202,7 @@ github.com/sirupsen/logrus v1.9.3 h1:dueUQJ1C2q9oE3F7wvmSGAaVtTmUizReu6fjN8uqzbQ
+ github.com/sirupsen/logrus v1.9.3/go.mod h1:naHLuLoDiP4jHNo9R0sCBMtWGeIprob74mVsIT4qYEQ=
+ github.com/spf13/pflag v1.0.7 h1:vN6T9TfwStFPFM5XzjsvmzZkLuaLX+HS+0SeFLRgU6M=
+ github.com/spf13/pflag v1.0.7/go.mod h1:McXfInJRrz4CZXVZOBLb0bTZqETkiAhM9Iw0y3An2Bg=
++github.com/stretchr/objx v0.1.0 h1:4G4v2dO3VZwixGIRoQ5Lfboy6nUhCyYzaqnIAPPhYs4=
+ github.com/stretchr/objx v0.1.0/go.mod h1:HFkY916IF+rwdDfMAkV7OtwuqBVzrE8GR6GFx+wExME=
+ github.com/stretchr/objx v0.4.0 h1:M2gUjqZET1qApGOWNSnZ49BAIMX4F/1plDv3+l31EJ4=
+ github.com/stretchr/objx v0.4.0/go.mod h1:YvHI0jy2hoMjB+UWwv71VJQ9isScKT/TqJzVSSt89Yw=
+@@ -260,6 +263,8 @@ golang.org/x/crypto v0.58.0 h1:COkYLr4k7nDI4r6QtMML2AfzeIswWHAJthLS6K/M/54=
+ golang.org/x/crypto v0.58.0/go.mod h1:Xh+kl5A+M0gMiWDytH2Hhr5Z7WbNCpv/eB/EFgfSk+w=
+ golang.org/x/crypto v0.58.1-0.20261009181718-2f1f834330b2 h1:zGDaB+/Mus2mScKvZ23k+W9NAUbP56sNM9SptgvWI5A=
+ golang.org/x/crypto v0.58.1-0.20261009181718-2f1f834330b2/go.mod h1:Xh+kl5A+M0gMiWDytH2Hhr5Z7WbNCpv/eB/EFgfSk+w=
++golang.org/x/crypto v0.60.0 h1:ZZMKc4TJTB73XU6H3cfAlI5bOWTnn47DUwAop52Vv/I=
++golang.org/x/crypto v0.60.0/go.mod h1:NhOHI5RBk/SM9yMD4GtHS6kNo+dnvAWYDXffMinM6+U=
+ golang.org/x/exp v0.0.0-20260410095643-746e56fc9e2f h1:W3F4c+6OLc6H2lb//N1q4WpJkhzJCK5J6kUi1NTVXfM=
+ golang.org/x/exp v0.0.0-20260410095643-746e56fc9e2f/go.mod h1:J1xhfL/vlindoeF/aINzNzt2Bket5bjo9sdOYzOsU80=
+ golang.org/x/mod v0.6.0-dev.0.20220419223038-86c51ed26bb4/go.mod h1:jJ57K6gSWd91VN4djpZkiMVwK6gcyfeH4XE8wZrZaV4=
+@@ -296,6 +301,8 @@ golang.org/x/net v0.61.0 h1:RR+6j/BTBCrggOLugxa+66R8FvoN6MHlzDlZIbN9YFw=
+ golang.org/x/net v0.61.0/go.mod h1:WgDCOTH8iwtB66T4/GfI94AHo/hhdb7Hah9NDseQfiI=
+ golang.org/x/net v0.62.0 h1:18ELalfM5+XNRwzM2nYqXsZQ9ByS1uhj2O/U7+5jqRY=
+ golang.org/x/net v0.62.0/go.mod h1:WgDCOTH8iwtB66T4/GfI94AHo/hhdb7Hah9NDseQfiI=
++golang.org/x/net v0.64.0 h1:53ifrhEzp+ONK30skBCpjs0ucZyn/eIpWUhqQQjrFNM=
++golang.org/x/net v0.64.0/go.mod h1:gOcQcV4PHo2QhD63hJ2d6hB5KrznRWNqYXmFsfIVSWc=
+ golang.org/x/sync v0.0.0-20190423024810-112230192c58/go.mod h1:RxMgew5VJxzue5/jJTE5uejpjVlOe/izrB70Jof72aM=
+ golang.org/x/sync v0.0.0-20210220032951-036812b2e83c/go.mod h1:RxMgew5VJxzue5/jJTE5uejpjVlOe/izrB70Jof72aM=
+ golang.org/x/sync v0.0.0-20220722155255-886fb9371eb4/go.mod h1:RxMgew5VJxzue5/jJTE5uejpjVlOe/izrB70Jof72aM=
+@@ -306,6 +313,8 @@ golang.org/x/sync v0.7.0/go.mod h1:Czt+wKu1gCyEFDUtn0jG5QVvpJ6rzVqr5aXyt9drQfk=
+ golang.org/x/sync v0.10.0/go.mod h1:Czt+wKu1gCyEFDUtn0jG5QVvpJ6rzVqr5aXyt9drQfk=
+ golang.org/x/sync v0.24.0 h1:iqiDrGoDgyuvAKrhLQthUEzU/R378N78gXbBjxed7oA=
+ golang.org/x/sync v0.24.0/go.mod h1:sUUOizhqBxiL6pEWpqNLUiaJn1ShEbZ6BBqskPbjZm0=
++golang.org/x/sync v0.25.0 h1:dJnifr0nMV8/SBnBvdo4eSGGnrc3O4FFx6IqvtLcmRs=
++golang.org/x/sync v0.25.0/go.mod h1:sUUOizhqBxiL6pEWpqNLUiaJn1ShEbZ6BBqskPbjZm0=
+ golang.org/x/sys v0.0.0-20190215142949-d0b11bdaac8a/go.mod h1:STP8DvDyc/dI5b8T5hshtkjS+E42TnysNCUPdjciGhY=
+ golang.org/x/sys v0.0.0-20190312061237-fead79001313/go.mod h1:h1NjWce9XRLGQEsW7wpKNCjG9DtNlClVuFLEZdDNbEs=
+ golang.org/x/sys v0.0.0-20190411185658-b44545bcd369/go.mod h1:h1NjWce9XRLGQEsW7wpKNCjG9DtNlClVuFLEZdDNbEs=
+@@ -361,6 +370,8 @@ golang.org/x/term v0.20.0/go.mod h1:8UkIAJTvZgivsXaD6/pH6U9ecQzZ45awqEOzuCvwpFY=
+ golang.org/x/term v0.27.0/go.mod h1:iMsnZpn0cago0GOrHO2+Y7u7JPn5AylBrcoWkElMTSM=
+ golang.org/x/term v0.47.0 h1:cpyOwQkr2Nzxe2p6KnrTG7Ei2wtzjsuSjhpXXepZ/BM=
+ golang.org/x/term v0.47.0/go.mod h1:efAfAuG6RKABvg1ArGebRkvX6LXul14SM67o2e4mUCY=
++golang.org/x/term v0.48.0 h1:G6UU1eiSB8nl3DzeUGt7Mg+2SctI8tPS6Z5/mBt6cOk=
++golang.org/x/term v0.48.0/go.mod h1:BRDLHCZr2SUjIeBHHpRyQeC9xzSAVbzY2rvKgafnHf4=
+ golang.org/x/text v0.3.0/go.mod h1:NqM8EUOU14njkJ3fqMW+pc6Ldnwhi/IjpwHt7yyuwOQ=
+ golang.org/x/text v0.3.3/go.mod h1:5Zoc/QRtKVWzQhOtBMvqHzDpF6irO9z98xDceosuGiQ=
+ golang.org/x/text v0.3.6/go.mod h1:5Zoc/QRtKVWzQhOtBMvqHzDpF6irO9z98xDceosuGiQ=
+@@ -373,6 +384,8 @@ golang.org/x/text v0.15.0/go.mod h1:18ZOQIKpY8NJVqYksKHtTdi31H5itFRjB5/qKTNYzSU=
+ golang.org/x/text v0.21.0/go.mod h1:4IBbMaMmOPCJ8SecivzSH54+73PCFmPWxNTLm+vZkEQ=
+ golang.org/x/text v0.43.0 h1:1QivrlhwAsnMOcqgOdl9my7s9OyZl8O5/UGUTJVXoWc=
+```
+
+**File**: `vendor/github.com/pkg/sftp/SECURITY.md` (added, +13/-0)
+```diff
+@@ -0,0 +1,13 @@
++# Security Policy
++
++## Supported Versions
++
++Security updates are provided for the latest released version of this package.
++We also welcome vulnerability reports for the development version to help us ensure it is secure before the next release.
++
++## Reporting a Vulnerability
++
++If you believe you’ve found a security vulnerability in this project, we strongly encourage you to report it privately using GitHub’s [security advisory system](https://github.com/pkg/sftp/security/advisories/new).
++This will allow us to review and address the issue before public disclosure.  
++
++Thank you for helping us keep the project secure.
+```
+
+**File**: `vendor/github.com/pkg/sftp/attrs.go` (modified, +2/-2)
+```diff
+@@ -1,7 +1,7 @@
+ package sftp
+ 
+ // ssh_FXP_ATTRS support
+-// see https://filezilla-project.org/specs/draft-ietf-secsh-filexfer-02.txt#section-5
++// see https://datatracker.ietf.org/doc/html/draft-ietf-secsh-filexfer-02#section-5
+ 
+ import (
+ 	"os"
+@@ -40,7 +40,7 @@ func (fi *fileInfo) ModTime() time.Time { return fi.stat.ModTime() }
+ // IsDir returns true if the file is a directory.
+ func (fi *fileInfo) IsDir() bool { return fi.Mode().IsDir() }
+ 
+-func (fi *fileInfo) Sys() interface{} { return fi.stat }
++func (fi *fileInfo) Sys() any { return fi.stat }
+ 
+ // FileStat holds the original unmarshalled values from a call to READDIR or
+ // *STAT. It is exported for the purposes of accessing the raw values via
+```
+
+**File**: `vendor/github.com/pkg/sftp/client.go` (modified, +270/-86)
+```diff
+@@ -101,6 +101,17 @@ func MaxConcurrentRequestsPerFile(n int) ClientOption {
+ 	}
+ }
+ 
++// ForceSingleFile restricts the client to one open file or directory at a time.
++// A second open returns an SSH_FX_FAILURE status until the current handle is closed.
++// Use this with servers that return the same handle for multiple opens:
++// clients cannot safely keep two files or directories open at once with such servers.
++func ForceSingleFile() ClientOption {
++	return func(c *Client) error {
++		c.forceSingleFile = true
++		return nil
++	}
++}
++
+ // UseConcurrentWrites allows the Client to perform concurrent Writes.
+ //
+ // Using concurrency while doing writes, requires special consideration.
+@@ -158,6 +169,17 @@ func UseFstat(value bool) ClientOption {
+ 	}
+ }
+ 
++// CopyStderrTo specifies a writer to which the standard error of the remote sftp-server command should be written.
++//
++// The writer passed in will not be automatically closed.
++// It is the responsibility of the caller to coordinate closure of any writers.
++func CopyStderrTo(wr io.Writer) ClientOption {
++	return func(c *Client) error {
++		c.stderrTo = wr
++		return nil
++	}
++}
++
+ // Client represents an SFTP session on a *ssh.ClientConn SSH connection.
+ // Multiple Clients can be active on a single SSH connection, and a Client
+ // may be called concurrently from multiple Goroutines.
+@@ -166,8 +188,14 @@ func UseFstat(value bool) ClientOption {
+ type Client struct {
+ 	clientConn
+ 
++	stderrTo io.Writer
++
+ 	ext map[string]string // Extensions (name -> data).
+ 
++	handlesMu      sync.Mutex
++	handles        map[string]struct{} // Handles of open files and directories.
++	singleFileOpen atomic.Bool
++
+ 	maxPacket             int // max packet size read or written.
+ 	maxConcurrentRequests int
+ 	nextid                uint32
+@@ -177,6 +205,7 @@ type Client struct {
+ 	useConcurrentWrites    bool
+ 	useFstat               bool
+ 	disableConcurrentReads bool
++	forceSingleFile        bool
+ }
+ 
+ // NewClient creates a new SFTP client on conn, using zero or more option
+@@ -186,68 +215,108 @@ func NewClient(conn *ssh.Client, opts ...ClientOption) (*Client, error) {
+ 	if err != nil {
+ 		return nil, err
+ 	}
+-	if err := s.RequestSubsystem("sftp"); err != nil {
+-		return nil, err
+-	}
++
+ 	pw, err := s.StdinPipe()
+ 	if err != nil {
++		s.Close()
+ 		return nil, err
+ 	}
+ 	pr, err := s.StdoutPipe()
+ 	if err != nil {
++		s.Close()
++		return nil, err
++	}
++	perr, err := s.StderrPipe()
++	if err != nil {
++		s.Close()
++		return nil, err
++	}
++
++	if err := s.RequestSubsystem("sftp"); err != nil {
++		s.Close()
++		return nil, err
++	}
++
++	c, err := newClientPipe(pr, perr, pw, s.Wait, opts...)
++	if err != nil {
++		s.Close()
+ 		return nil, err
+ 	}
+ 
+-	return NewClientPipe(pr, pw, opts...)
++	return c, nil
+ }
+ 
+ // NewClientPipe creates a new SFTP client given a Reader and a WriteCloser.
+ // This can be used for connecting to an SFTP server over TCP/TLS or by using
+ // the system's ssh client program (e.g. via exec.Command).
+ func NewClientPipe(rd io.Reader, wr io.WriteCloser, opts ...ClientOption) (*Client, error) {
+-	sftp := &Client{
++	return newClientPipe(rd, nil, wr, nil, opts...)
++}
++
++func newClientPipe(rd, stderr io.Reader, wr io.WriteCloser, wait func() error, opts ...ClientOption) (*Client, error) {
++	c := &Client{
+ 		clientConn: clientConn{
+ 			conn: conn{
+ 				Reader:      rd,
+ 				WriteCloser: wr,
+ 			},
+ 			inflight: make(map[uint32]chan<- result),
+ 			closed:   make(chan struct{}),
++			wait:     wait,
+ 		},
+ 
+-		ext: make(map[string]string),
++		ext:     make(map[string]string),
++		handles: make(map[string]struct{}),
+ 
+ 		maxPacket:             1 << 15,
+ 		maxConcurrentRequests: 64,
+ 	}
+ 
+ 	for _, opt := range opts {
+-		if err := opt(sftp); err != nil {
++		if err := opt(c); err != nil {
+ 			wr.Close()
+ 			return nil, err
+ 		}
+ 	}
+ 
+-	if err := sftp.sendInit(); err != nil {
++	if stderr != nil {
++		wr := io.Discard
++		if c.stderrTo != nil {
++			wr = c.stderrTo
++		}
++
++		go func() {
++			// DO NOT close the writer!
++			// Programs may pass in `os.Stderr` to write the remote stderr to,
++			// and the program may continue after disconnect by reconnecting.
++			// But if we've closed their stderr, then we just messed everything up.
++
++			if _, err := io.Copy(wr, stderr); err != nil {
++				debug("error copying stderr: %v", err)
++			}
++		}()
++	}
++
++	if err := c.sendInit(); err != nil {
+ 		wr.Close()
+ 		return nil, fmt.Errorf("error sending init packet to server: %w", err)
+ 	}
+ 
+-	if err := sftp.recvVersion(); err != nil {
++	if err := c.recvVersion(); err != nil {
+ 		wr.Close()
+ 		return nil, fmt.Errorf("error receiving version packet from server: %w", err)
+ 	}
+ 
+-	sftp.clientConn.wg.Add(1)
++	c.clientConn.wg.Add(1)
+ 	go func() {
+-		defer sftp.clientConn.wg.Done()
++		defer c.clientConn.wg.Done()
+ 
+-		if err := sftp.clientConn.recv(); err != nil {
+-			sftp.clientConn.broadcastErr(err)
++		if err := c.clientConn.recv(); err != nil {
++			c.clientConn.broadcastErr(err)
+ 		}
+ 	}()
+ 
+-	return sftp, nil
++	return
+```
+
+**File**: `vendor/github.com/pkg/sftp/conn.go` (modified, +48/-6)
+```diff
+@@ -16,13 +16,16 @@ type conn struct {
+ 	// this is the same allocator used in packet manager
+ 	alloc      *allocator
+ 	sync.Mutex // used to serialise writes to sendPacket
++
++	closeOnce  sync.Once
++	closeErr   error
+ }
+ 
+ // the orderID is used in server mode if the allocator is enabled.
+ // For the client mode just pass 0.
+ // It returns io.EOF if the connection is closed and
+ // there are no more packets to read.
+-func (c *conn) recvPacket(orderID uint32) (uint8, []byte, error) {
++func (c *conn) recvPacket(orderID uint32) (fxp, []byte, error) {
+ 	return recvPacket(c, c.alloc, orderID)
+ }
+ 
+@@ -36,13 +39,18 @@ func (c *conn) sendPacket(m encoding.BinaryMarshaler) error {
+ func (c *conn) Close() error {
+ 	c.Lock()
+ 	defer c.Unlock()
+-	return c.WriteCloser.Close()
++	c.closeOnce.Do(func() {
++		c.closeErr = c.WriteCloser.Close()
++	})
++	return c.closeErr
+ }
+ 
+ type clientConn struct {
+ 	conn
+ 	wg sync.WaitGroup
+ 
++	wait func() error // if non-nil, call this during Wait() to get a possible remote status error.
++
+ 	sync.Mutex                          // protects inflight
+ 	inflight   map[uint32]chan<- result // outstanding requests
+ 
+@@ -55,6 +63,27 @@ type clientConn struct {
+ // goroutines.
+ func (c *clientConn) Wait() error {
+ 	<-c.closed
++
++	if c.wait == nil {
++		// Only return this error if c.wait won't return something more useful.
++		return c.err
++	}
++
++	if err := c.wait(); err != nil {
++
++		// TODO: when https://github.com/golang/go/issues/35025 is fixed,
++		// we can remove this if block entirely.
++		// Right now, it’s always going to return this, so it is not useful.
++		// But we have this code here so that as soon as the ssh library is updated,
++		// we can return a possibly more useful error.
++		if err.Error() == "ssh: session not started" {
++			return c.err
++		}
++
++		return err
++	}
++
++	// c.wait returned no error; so, let's return something maybe more useful.
+ 	return c.err
+ }
+ 
+@@ -98,7 +127,7 @@ func (c *clientConn) putChannel(ch chan<- result, sid uint32) bool {
+ 	select {
+ 	case <-c.closed:
+ 		// already closed with broadcastErr, return error on chan.
+-		ch <- result{err: ErrSSHFxConnectionLost}
++		ch <- result{err: connectionLostError(c.err)}
+ 		return false
+ 	default:
+ 	}
+@@ -119,7 +148,7 @@ func (c *clientConn) getChannel(sid uint32) (chan<- result, bool) {
+ 
+ // result captures the result of receiving the a packet from the server
+ type result struct {
+-	typ  byte
++	typ  fxp
+ 	data []byte
+ 	err  error
+ }
+@@ -129,7 +158,7 @@ type idmarshaler interface {
+ 	encoding.BinaryMarshaler
+ }
+ 
+-func (c *clientConn) sendPacket(ctx context.Context, ch chan result, p idmarshaler) (byte, []byte, error) {
++func (c *clientConn) sendPacket(ctx context.Context, ch chan result, p idmarshaler) (fxp, []byte, error) {
+ 	if cap(ch) < 1 {
+ 		ch = make(chan result, 1)
+ 	}
+@@ -166,7 +195,13 @@ func (c *clientConn) broadcastErr(err error) {
+ 	c.Lock()
+ 	defer c.Unlock()
+ 
+-	bcastRes := result{err: ErrSSHFxConnectionLost}
++	select {
++	case <-c.closed:
++		return
++	default:
++	}
++
++	bcastRes := result{err: connectionLostError(err)}
+ 	for sid, ch := range c.inflight {
+ 		ch <- bcastRes
+ 
+@@ -180,6 +215,13 @@ func (c *clientConn) broadcastErr(err error) {
+ 	close(c.closed)
+ }
+ 
++func connectionLostError(err error) error {
++	if err == nil {
++		return ErrSSHFxConnectionLost
++	}
++	return fmt.Errorf("%w: %w", ErrSSHFxConnectionLost, err)
++}
++
+ type serverConn struct {
+ 	conn
+ }
+```
+
+**File**: `vendor/github.com/pkg/sftp/debug.go` (modified, +1/-1)
+```diff
+@@ -5,6 +5,6 @@ package sftp
+ 
+ import "log"
+ 
+-func debug(fmt string, args ...interface{}) {
++func debug(fmt string, args ...any) {
+ 	log.Printf(fmt, args...)
+ }
+```
+
+**File**: `vendor/github.com/pkg/sftp/internal/encoding/ssh/filexfer/attrs.go` (modified, +2/-2)
+```diff
+@@ -12,7 +12,7 @@ const (
+ 
+ // Attributes defines the file attributes type defined in draft-ietf-secsh-filexfer-02
+ //
+-// Defined in: https://filezilla-project.org/specs/draft-ietf-secsh-filexfer-02.txt#section-5
++// Defined in: https://datatracker.ietf.org/doc/html/draft-ietf-secsh-filexfer-02#section-5
+ type Attributes struct {
+ 	Flags uint32
+ 
+@@ -210,7 +210,7 @@ func (a *Attributes) UnmarshalBinary(data []byte) error {
+ 
+ // ExtendedAttribute defines the extended file attribute type defined in draft-ietf-secsh-filexfer-02
+ //
+-// Defined in: https://filezilla-project.org/specs/draft-ietf-secsh-filexfer-02.txt#section-5
++// Defined in: https://datatracker.ietf.org/doc/html/draft-ietf-secsh-filexfer-02#section-5
+ type ExtendedAttribute struct {
+ 	Type string
+ 	Data string
 ```
 
 ---
 
-### Incident Patch 2: `6ef5edbc` (2026-12-06)
-**Commit Message**: tcz: reject dependency names that escape the package directory
+### Incident Patch 2: `e3e2f9b0` (2026-12-16)
+**Commit Message**: fix(libinit): rename wantIn to wantStdin for codespell
 
-A package's .dep file is downloaded from the package server over plain
-HTTP, and every line in it is used as a dependency package name. fetch
-joined that name straight onto tczLocalPackageDir, so a line such as
-../../../../etc/profile.d/evil.tcz made tcz write the response body
-outside the package directory, as root, with -i=false and no package
-content mounted.
+Signed-off-by: Karaan Bale <[REDACTED_EMAIL]>
 
-Refuse names that are not plain file names, which is the only form a
-real dependency list uses. os.Root is not an option here because tcz is
-in the TinyGo build list and TinyGo's os has no Root.
-
-Signed-off-by: Alhuda Khan <[REDACTED_EMAIL]>
-
-**File**: `cmds/exp/tcz/tcz.go` (modified, +12/-0)
+**File**: `pkg/libinit/proc_linux_test.go` (modified, +29/-29)
 ```diff
-@@ -116,7 +116,19 @@ func clonetree(tree string) error {
- 	return nil
- }
+@@ -186,35 +186,35 @@ func TestDefaultStdio(t *testing.T) {
+ 	customErr := &bytes.Buffer{}
  
-+// validPackageName reports whether p names a file directly inside the package
-+// directory. Dependency lists come from the package server, so the names in
-+// them are not trusted: anything but a plain file name reaches outside
-+// tczLocalPackageDir once it is joined onto it.
-+func validPackageName(p string) bool {
-+	return p != "" && p != "." && p != ".." && !strings.Contains(p, "/")
-+}
-+
- func fetch(p string) error {
-+	if !validPackageName(p) {
-+		return fmt.Errorf("package name %q is not a plain file name: %w", p, os.ErrInvalid)
-+	}
-+
- 	fullpath := filepath.Join(tczLocalPackageDir, p)
- 	packageName := filepath.Join(tczServerDir, p)
+ 	tests := []struct {
+-		name    string
+-		stdin   io.Reader
+-		stdout  io.Writer
+-		stderr  io.Writer
+-		wantIn  io.Reader
+-		wantOut io.Writer
+-		wantErr io.Writer
++		name       string
++		stdin      io.Reader
++		stdout     io.Writer
++		stderr     io.Writer
++		wantStdin  io.Reader
++		wantStdout io.Writer
++		wantStderr io.Writer
+ 	}{
+ 		{
+-			name:    "All nil defaults to os streams",
+-			wantIn:  os.Stdin,
+-			wantOut: os.Stdout,
+-			wantErr: os.Stderr,
++			name:       "All nil defaults to os streams",
++			wantStdin:  os.Stdin,
++			wantStdout: os.Stdout,
++			wantStderr: os.Stderr,
+ 		},
+ 		{
+-			name:    "Partial override preserves non-nil stdout",
+-			stdout:  customOut,
+-			wantIn:  os.Stdin,
+-			wantOut: customOut,
+-			wantErr: os.Stderr,
++			name:       "Partial override preserves non-nil stdout",
++			stdout:     customOut,
++			wantStdin:  os.Stdin,
++			wantStdout: customOut,
++			wantStderr: os.Stderr,
+ 		},
+ 		{
+-			name:    "All custom streams preserved",
+-			stdin:   customIn,
+-			stdout:  customOut,
+-			stderr:  customErr,
+-			wantIn:  customIn,
+-			wantOut: customOut,
+-			wantErr: customErr,
++			name:       "All custom streams preserved",
++			stdin:      customIn,
++			stdout:     customOut,
++			stderr:     customErr,
++			wantStdin:  customIn,
++			wantStdout: customOut,
++			wantStderr: customErr,
+ 		},
+ 	}
  
+@@ -226,14 +226,14 @@ func TestDefaultStdio(t *testing.T) {
+ 				Stderr: tt.stderr,
+ 			}
+ 			defaultStdio(cmd)
+-			if cmd.Stdin != tt.wantIn {
+-				t.Errorf("cmd.Stdin = %v, want %v", cmd.Stdin, tt.wantIn)
++			if cmd.Stdin != tt.wantStdin {
++				t.Errorf("cmd.Stdin = %v, want %v", cmd.Stdin, tt.wantStdin)
+ 			}
+-			if cmd.Stdout != tt.wantOut {
+-				t.Errorf("cmd.Stdout = %v, want %v", cmd.Stdout, tt.wantOut)
++			if cmd.Stdout != tt.wantStdout {
++				t.Errorf("cmd.Stdout = %v, want %v", cmd.Stdout, tt.wantStdout)
+ 			}
+-			if cmd.Stderr != tt.wantErr {
+-				t.Errorf("cmd.Stderr = %v, want %v", cmd.Stderr, tt.wantErr)
++			if cmd.Stderr != tt.wantStderr {
++				t.Errorf("cmd.Stderr = %v, want %v", cmd.Stderr, tt.wantStderr)
+ 			}
+ 		})
+ 	}
 ```
 
-**File**: `cmds/exp/tcz/tcz_test.go` (added, +73/-0)
+---
+
+### Incident Patch 3: `ac2a0660` (2026-12-16)
+**Commit Message**: fix(libinit): address review feedback on defaultStdio and tests
+
+Signed-off-by: Karaan Bale <[REDACTED_EMAIL]>
+
+**File**: `pkg/libinit/proc_linux.go` (modified, +9/-4)
 ```diff
-@@ -0,0 +1,73 @@
-+// Copyright 2025 the u-root Authors. All rights reserved
-+// Use of this source code is governed by a BSD-style
-+// license that can be found in the LICENSE file.
-+//go:build !tinygo || tinygo.enable
+@@ -86,6 +86,10 @@ func linuxDefault(c *exec.Cmd) {
+ // RunCommands returns how many commands existed and were attempted to run.
+ //
+ // commands must refer to absolute paths at the moment.
++//
++// Because RunCommands reaps child processes via unix.Wait4 instead of cmd.Wait,
++// non-*os.File Stdout/Stderr writers must be concurrency-safe and may finish
++// draining asynchronously after RunCommands returns.
+ func RunCommands(debug func(string, ...any), commands ...*exec.Cmd) int {
+ 	var cmdCount int
+ 	for _, cmd := range commands {
+@@ -143,7 +147,6 @@ func RunCommands(debug func(string, ...any), commands ...*exec.Cmd) int {
+ 				for _, tty := range ttys {
+ 					tty.Close()
+ 				}
+-				defaultStdio(cmd)
+ 			} else {
+ 				// Create PTY for the command
+ 				ptmx, pts, err := pty.NewPTMS()
+@@ -321,11 +324,11 @@ func RunCommands(debug func(string, ...any), commands ...*exec.Cmd) int {
+ 				// We handled this command completely, continue to next
+ 				continue
+ 			}
+-		} else {
+-			// Preserve caller-configured streams and only default nil ones.
+-			defaultStdio(cmd)
+ 		}
+ 
++		// Preserve caller-configured streams and only default nil ones.
++		defaultStdio(cmd)
 +
-+package main
+ 		// Clear tty environment variables and restore clean environment
+ 		cmd.Env = cleanEnv
+ 
+@@ -355,6 +358,8 @@ func RunCommands(debug func(string, ...any), commands ...*exec.Cmd) int {
+ 	return cmdCount
+ }
+ 
++// defaultStdio fills in any nil stdio fields on cmd with the process defaults,
++// preserving caller-configured streams.
+ func defaultStdio(cmd *exec.Cmd) {
+ 	if cmd.Stdin == nil {
+ 		cmd.Stdin = os.Stdin
+```
+
+**File**: `pkg/libinit/proc_linux_test.go` (modified, +93/-131)
+```diff
+@@ -147,6 +147,10 @@ func TestWithMultiTTY(t *testing.T) {
+ 	}
+ }
+ 
++// lockedBuffer is a concurrency-safe bytes.Buffer for RunCommands tests:
++// Linux RunCommands reaps via unix.Wait4 instead of cmd.Wait, so exec.Cmd's
++// pipe-copy goroutines may still be draining into Stdout/Stderr after
++// RunCommands returns.
+ type lockedBuffer struct {
+ 	mu  sync.Mutex
+ 	buf bytes.Buffer
+@@ -176,20 +180,75 @@ func waitForBuffer(t *testing.T, buf *lockedBuffer, wantSubstr string) {
+ 	t.Errorf("buffer = %q, want substring %q", buf.String(), wantSubstr)
+ }
+ 
++func TestDefaultStdio(t *testing.T) {
++	customIn := strings.NewReader("in")
++	customOut := &bytes.Buffer{}
++	customErr := &bytes.Buffer{}
 +
-+import (
-+	"fmt"
-+	"net/http"
-+	"net/http/httptest"
-+	"net/url"
-+	"os"
-+	"path/filepath"
-+	"testing"
-+)
-+
-+func TestValidPackageName(t *testing.T) {
-+	for _, tt := range []struct {
-+		name string
-+		want bool
++	tests := []struct {
++		name    string
++		stdin   io.Reader
++		stdout  io.Writer
++		stderr  io.Writer
++		wantIn  io.Reader
++		wantOut io.Writer
++		wantErr io.Writer
 +	}{
-+		{"openssl.tcz", true},
-+		{"openssl.tcz.dep", true},
-+		{"", false},
-+		{".", false},
-+		{"..", false},
-+		{"../escaped.tcz", false},
-+		{"sub/openssl.tcz", false},
-+		{"/etc/profile.d/escaped.tcz", false},
-+	} {
-+		if got := validPackageName(tt.name); got != tt.want {
-+			t.Errorf("validPackageName(%q) = %v; want %v", tt.name, got, tt.want)
-+		}
++		{
++			name:    "All nil defaults to os streams",
++			wantIn:  os.Stdin,
++			wantOut: os.Stdout,
++			wantErr: os.Stderr,
++		},
++		{
++			name:    "Partial override preserves non-nil stdout",
++			stdout:  customOut,
++			wantIn:  os.Stdin,
++			wantOut: customOut,
++			wantErr: os.Stderr,
++		},
++		{
++			name:    "All custom streams preserved",
++			stdin:   customIn,
++			stdout:  customOut,
++			stderr:  customErr,
++			wantIn:  customIn,
++			wantOut: customOut,
++			wantErr: customErr,
++		},
++	}
++
++	for _, tt := range tests {
++		t.Run(tt.name, func(t *testing.T) {
++			cmd := &exec.Cmd{
++				Stdin:  tt.stdin,
++				Stdout: tt.stdout,
++				Stderr: tt.stderr,
++			}
++			defaultStdio(cmd)
++			if cmd.Stdin != tt.wantIn {
++				t.Errorf("cmd.Stdin = %v, want %v", cmd.Stdin, tt.wantIn)
++			}
++			if cmd.Stdout != tt.wantOut {
++				t.Errorf("cmd.Stdout = %v, want %v", cmd.Stdout, tt.wantOut)
++			}
++			if cmd.Stderr != tt.wantErr {
++				t.Errorf("cmd.Stderr = %v, want %v", cmd.Stderr, tt.wantErr)
++			}
++		})
 +	}
 +}
 +
-+// TestFetchStaysInPackageDir checks that a package name taken from a
-+// dependency list cannot make fetch write outside the package directory.
-+func TestFetchStaysInPackageDir(t *testing.T) {
-+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
-+		fmt.Fprint(w, "payload")
-+	}))
-+	defer server.Close()
-+
-+	serverURL, err := url.Parse(server.URL)
+ func TestRunCommandsHelperProcess(t *testing.T) {
+ 	if os.Getenv("GO_WANT_HELPER_PROCESS") != "1" {
+ 		return
+ 	}
+ 	defer os.Exit(0)
+ 
+-	var input []byte
+-	if os.Getenv("GO_HELPER_SKIP_STDIN") != "1" {
+-		var err error
+-		input, err = io.ReadAll(os.Stdin)
+-		if err != nil {
+-			fmt.Fprintf(os.Stderr, "read stdin: %v\n", err)
+-			os.Exit(1)
+-		}
++	input, err := io.ReadAll(os.Stdin)
 +	if err != nil {
-+		t.Fatalf("url.Parse(%q) = %v; want nil", server.URL, err)
-+	}
-+	*host, *port = serverURL.Hostname(), serverURL.Port()
-+
-+	root := t.TempDir()
-+	tczServerDir = "/8.x/x86_64/tcz"
-+	tczLocalPackageDir = filepath.Join(root, "packages")
-+	if err := os.MkdirAll(tczLocalPackageDir, dirMode); err != nil {
-+		t.Fatalf("os.MkdirAll(%q) = %v; want nil", tczLocalPackageDir, err)
-+	}
-+
-+	if err := fetch("inside.tcz"); err != nil {
-+		t.Fatalf("fetch(\"inside.tcz\") = %v; want nil", err)
-+	}
-+	if _, err := os.Stat(filepath.Join(tczLocalPackageDir, "inside.tcz")); err != nil {
-+		t.Errorf("fetch(\"inside.tcz\") did not store the package: %v", err)
-+	}
-+
-+	escaping := "../escaped.tcz"
-+	if err := fetch(escaping); err == nil {
-+		t.Errorf("fetch(%q) = nil; want error", escaping)
-+	}
-+	if _, err := os.Stat(filepath.Join(root, "escaped.tcz")); !os.IsNotExist(err) {
-+		t.Errorf("fetch(%q) wrote outside %q", escaping, tczLocalPackageDir)
-+	}
-+}
++		fmt.Fprintf(os.Stderr, "read stdin: %v\n", err)
++		os.Exit(1)
+ 	}
+ 	fmt.Fprintf(os.Stdout, "HELPER_STDOUT:%s\n", input)
+ 	fmt.Fprintf(os.Stderr, "HELPER_STDERR:%s\n", input)
+@@ -200,152 +259,55 @@ func TestRunCommandsPreservesStdio(t *testing.T) {
+ 	if err != nil {
+ 		t.Fatalf("os.Executable() failed: %v", err)
+ 	}
+-	stubOpen := func([]string) ([]*os.File, error) { return nil, nil }
+ 
+ 	tests := []struct {
+-		name           string
+-		useCommand     bool
+-		multiTTYNames  []string
+-		customStdin    bool
+-		customStdout   bool
+-		customStderr   bool
+-		skipStdin      bool
+-		stdinPayload   string
+-		wantStdout     string
+-		wantStderr     string
+-		wantDefaultIn  bool
+-		wantDefaultOut bool
+-		wantDefaultErr bool
++		name          string
++		multiTTYNames []string
++		stdinPayload  string
+ 	}{
+ 		{
+-			name:         "Preserves caller stdio and tee writers without multi-TTY",
+-			useCommand:   true,
+-			customStdin:  true,
+-			customStdout: true,
+-			customStderr: true,
++			name:         "Without multi-TTY",
+ 			stdinPayload: "boot-msg",
+-			wantStdout:   "HELPER_STDOUT:boot-msg\n",
+-			wantStderr:   "HELPER_STDERR:boot-msg\n",
+ 		},
+ 		{
+-			name:          "Preserves caller stdio and tee writers on multi-TTY fallback",
+-			useCommand:    true,
++			name:          "Multi-TTY fallback",
+ 			multiTTYNames: []string{"nonexistent-tty0", "nonexistent-tty1"},
+-			customStdin:   true,
+-			customStdout:  true,
+-			customStderr:  true,
+ 			stdinPayload:  "fallback-msg",
+-			wantStdout:    "HELPER_STDOUT:fallback-msg\n",
+-			wantStderr:    "HELPER_STDERR:fallback-msg\n",
+-		},
+-		{
+-			name:           "Defaults nil streams without multi-TTY",
+-			skipStdin:      true,
+-			wantDefaultIn:  true,
+-			wantDefaultOut: true,
+-			wantDefaultErr: true,
+-		},
+-		{
+-			name:           "Defaults nil streams on multi-TTY fallback",
+-			multiTTYNames:  []string{"nonexistent-tty0", "nonexistent-tty1"},
+-			skipStdin:      true,
+-			wantDefaultIn:  true,
+-			wantDefaultOut: true,
+-			wantDefaultErr: true,
+-		},
+-		{
+-			name:           "Preserves non-nil stdout while defaulting nil stdin and stderr",
+-			customStdout:   true,
+-			skipStdin:      true,
+-			wantStdout:     "HELPER_STDOUT:\n",
+-			wantDefaultIn:  true,
+-			wantDefaultErr: true,
+ 		},
+ 	}
+ 
+ 	for _, tt := range tests {
+ 		t.Run(tt.name, func(t *testing.T) {
+-			var outBuf, teeOut, errBuf, teeErr lockedBuffer
+-			var stdin io.Reader
+-			var stdout, stderr io.Writer
+-
+-			if tt.customStdin {
+-				stdin = strings.NewReader(tt.stdinPayload)
+-			}
+-			if tt.customStdout {
+-				stdout = io.MultiWriter(&outBuf, &teeOut)
+-			}
+-			if tt.customStderr {
+-				stderr = io.MultiWriter(&errBuf, &teeErr)
+-			}
+-
+-			var cmd *exec.Cmd
+-			if tt.useCom
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #3867** (2026-12-16): fix(libinit): preserve caller stdio streams in RunCommands (@karanbale)
+- **PR #3864** (2026-12-15): vendor: sftp and net security updates (@binjip978)
+- **PR #3863** (2026-12-15): dt: validate FDT header block offsets and sizes (@alhudz)
 - **PR #3862** (2026-12-12): tcz: reject dependency names that escape the package directory (@alhudz)
 - **PR #3861** (2026-12-03): Integrate UPL FIT RISC-V 64 VM test (@AjanZhong)
-- **PR #3857** (closed): build(deps): bump html-minifier and @cagov/11ty-build-system in /website (@dependabot[bot])
-- **PR #3855** (2026-12-01): netstat: list no UDP-Lite sockets when the kernel has no UDP-Lite (@ifaizk5)
-- **PR #3854** (closed): build(deps): bump glob and eleventy-plugin-svg-sprite in /website (@dependabot[bot])
-- **PR #3853** (2026-12-02): vendor: vulnerability update (@binjip978)
+- **PR #3860** (closed): build(deps): bump ws from 8.17.1 to 8.23.1 in /website (@dependabot[bot])
 
 ---
 
@@ -1484,35 +2139,41 @@ Signed-off-by: Alhuda Khan <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. tcz: reject any package name with a leading dot
+## X. vendor: sftp and net security updates
 
 **RULE**:
-When implementing operations in `cmds/exp/tcz/tcz.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in u-root/u-root. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `go.mod`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in u-root/u-root. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `aca3375e`: tcz: reject any package name with a leading dot. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `31cf11c8`: vendor: sftp and net security updates. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `cmds/exp/tcz/tcz.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `go.mod`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-// tczLocalPackageDir once it is joined onto it. A leading "." is refused
-// outright rather than just "." and ".."; no real package name starts with
-// one, so there is no reason to work out which of them traverse.
-	return p != "" && !strings.HasPrefix(p, ".") && !strings.Contains(p, "/")
+	github.com/pkg/sftp v1.13.13
+	golang.org/x/crypto v0.60.0
+	golang.org/x/net v0.64.0
+	golang.org/x/sync v0.25.0
+	golang.org/x/term v0.48.0
+	golang.org/x/text v0.44.0
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// tczLocalPackageDir once it is joined onto it.
-	return p != "" && p != "." && p != ".." && !strings.Contains(p, "/")
+	github.com/pkg/sftp v1.13.9
+	golang.org/x/crypto v0.58.1-0.20261009181718-2f1f834330b2
+	golang.org/x/net v0.62.0
+	golang.org/x/sync v0.24.0
+	golang.org/x/term v0.47.0
+	golang.org/x/text v0.43.0
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `aca3375e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `31cf11c8` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

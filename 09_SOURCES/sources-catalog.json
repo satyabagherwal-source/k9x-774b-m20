@@ -2923,10 +2923,10 @@
     "repository": "aleo-labs-protocol/snarkOS",
     "platform": "github",
     "sourceUrl": "https://github.com/ProvableHQ/snarkOS",
-    "sourceVersion": "a19c324f",
+    "sourceVersion": "d85ca18d",
     "license": "Apache-2.0",
-    "contentHash": "8dbf7a9179cf9b4228159e588d7b18f3b223c660f9c3789e2a6910e6513cc4ca",
-    "lastHarvestedAt": "2026-12-15T16:36:14.267Z",
+    "contentHash": "84535be9aa97ccaf4ac3b78cd38af6834a596be57249f176d63a716cd2d4c3ae",
+    "lastHarvestedAt": "2026-12-17T03:44:40.885Z",
     "learningId": "learn-github-aleo-labs-protocol-snarkos"
   },
   "vasu-devs-justhireme": {
@@ -4463,10 +4463,10 @@
     "repository": "zarf-dev/zarf",
     "platform": "github",
     "sourceUrl": "https://github.com/zarf-dev/zarf",
-    "sourceVersion": "6fdd650f",
+    "sourceVersion": "bc4e5080",
     "license": "Apache-2.0",
-    "contentHash": "6f69978b06ee19b0119e174cde9285fd2f2cada9b4ad901ad8f7d30dc24438f2",
-    "lastHarvestedAt": "2026-12-16T00:50:42.708Z",
+    "contentHash": "30fa29ccc1d2fb9f52f95be95812be94c2c8e9747b8ced69faadbfd1ae13da10",
+    "lastHarvestedAt": "2026-12-17T03:44:38.380Z",
     "learningId": "learn-github-zarf-dev-zarf"
   },
   "vlcn-io-cr-sqlite": {
@@ -5303,10 +5303,10 @@
     "repository": "czy0729/Bangumi",
     "platform": "github",
     "sourceUrl": "https://github.com/czy0729/Bangumi",
-    "sourceVersion": "79f03783",
+    "sourceVersion": "b1a575ad",
     "license": "MIT",
-    "contentHash": "cebd32d2374844a3900490dacdf9d0d0b76e8d3e0892064651919f2421c9def3",
-    "lastHarvestedAt": "2026-12-13T22:03:16.170Z",
+    "contentHash": "953e7cbc7f8a33bcd4a8b4cce264d31ee6196e78b125456b71823b517d5beb6c",
+    "lastHarvestedAt": "2026-12-17T03:44:34.845Z",
     "learningId": "learn-github-czy0729-bangumi"
   },
   "aquasecurity-tfsec": {
@@ -6043,10 +6043,10 @@
     "repository": "u-root/u-root",
     "platform": "github",
     "sourceUrl": "https://github.com/u-root/u-root",
-    "sourceVersion": "aca3375e",
+    "sourceVersion": "e3e2f9b0",
     "license": "BSD-3-Clause",
-    "contentHash": "aceb0924af4369b2441d546aca7b8c46ee7eababab43ff5623221ea340363d9e",
-    "lastHarvestedAt": "2026-12-12T05:25:52.900Z",
+    "contentHash": "bff6047f2ee1f7158d2491b5dce922310fbbfae336faf333172f9503fb87c45c",
+    "lastHarvestedAt": "2026-12-17T03:44:29.346Z",
     "learningId": "learn-github-u-root-u-root"
   },
   "shoutem-ui": {
@@ -7543,10 +7543,10 @@
     "repository": "paradedb/paradedb",
     "platform": "github",
     "sourceUrl": "https://github.com/paradedb/paradedb",
-    "sourceVersion": "46900454",
+    "sourceVersion": "91f732a5",
     "license": "AGPL-3.0",
-    "contentHash": "54d03b58391326c6d7dea1fd6101f395f7681454531a36fc7164117be2f31c68",
-    "lastHarvestedAt": "2026-12-15T22:29:15.071Z",
+    "contentHash": "a19774965b52df9205afaf60ee01bf8ce6a15bd049bf047a02c79a7821d60a49",
+    "lastHarvestedAt": "2026-12-17T03:44:41.995Z",
     "learningId": "learn-github-paradedb-paradedb"
   },
   "imsnif-diskonaut": {
@@ -12265,8 +12265,8 @@
     "sourceUrl": "https://huggingface.co/tencent/Qwen3.8-27B-DSpine-b16",
     "sourceVersion": "hf-tencent-qwen3.8-27b-dspine-b16",
     "license": "Open-Source",
-    "contentHash": "768c0e9971d823310055f8b27dec1be43c1e86e8d4bb0797bf9879c8aa3ffd06",
-    "lastHarvestedAt": "2026-12-08T23:42:46.883Z",
+    "contentHash": "8b0d561a969c1b866655b5004906244269ed2a438278d5507194c5ec2f30e38c",
+    "lastHarvestedAt": "2026-12-17T03:44:25.472Z",
     "learningId": "learn-huggingface-tencent-qwen3-8-27b-dspine-b16"
   },
   "hf-videorebirthai-hyperflow-h3-flash": {

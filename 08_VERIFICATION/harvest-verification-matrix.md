@@ -19617,3 +19617,9 @@
 | `CYCLE-20261217-2I5B` | `2026-12-17T03:28:50.783Z` | `nezhahq/nezha` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14523` | Yes (`08541cfa...`) |
 | `CYCLE-20261217-2MNE` | `2026-12-17T03:28:56.618Z` | `ZSeven-W/openpencil` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14524` | Yes (`097245f3...`) |
 | `CYCLE-20261217-2SCN` | `2026-12-17T03:29:04.007Z` | `databendlabs/databend` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14525` | Yes (`b3e47cde...`) |
+| `CYCLE-20261217-MJCP` | `2026-12-17T03:44:25.465Z` | `tencent/Qwen3.8-27B-DSpine-b16` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-tencent-qwen3.8-27b-dspine-b16-learnings.md` | Yes (`8b0d561a...`) |
+| `CYCLE-20261217-MMCB` | `2026-12-17T03:44:29.339Z` | `u-root/u-root` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14526` | Yes (`bff6047f...`) |
+| `CYCLE-20261217-MQL2` | `2026-12-17T03:44:34.838Z` | `czy0729/Bangumi` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14527` | Yes (`953e7cbc...`) |
+| `CYCLE-20261217-MTB9` | `2026-12-17T03:44:38.373Z` | `zarf-dev/zarf` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14528` | Yes (`30fa29cc...`) |
+| `CYCLE-20261217-MV8S` | `2026-12-17T03:44:40.876Z` | `aleo-labs-protocol/snarkOS` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14529` | Yes (`84535be9...`) |
+| `CYCLE-20261217-MW3N` | `2026-12-17T03:44:41.987Z` | `paradedb/paradedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14530` | Yes (`a1977496...`) |

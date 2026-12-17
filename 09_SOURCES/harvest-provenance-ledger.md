@@ -19650,3 +19650,9 @@ Every entry in this ledger must capture:
 | `learn-github-nezhahq-nezha` | `https://github.com/nezhahq/nezha` | `b3334daa` | Multi-dimensional audit evidence | 2026-12-17T03:28:50.790Z |
 | `learn-github-zseven-w-openpencil` | `https://github.com/ZSeven-W/openpencil` | `1c2fdf00` | Multi-dimensional audit evidence | 2026-12-17T03:28:56.624Z |
 | `learn-github-databendlabs-databend` | `https://github.com/databendlabs/databend` | `b6035f0e` | Multi-dimensional audit evidence | 2026-12-17T03:29:04.014Z |
+| `learn-huggingface-tencent-qwen3-8-27b-dspine-b16` | `https://huggingface.co/tencent/Qwen3.8-27B-DSpine-b16` | `hf-tencent` | Multi-dimensional audit evidence | 2026-12-17T03:44:25.472Z |
+| `learn-github-u-root-u-root` | `https://github.com/u-root/u-root` | `e3e2f9b0` | Multi-dimensional audit evidence | 2026-12-17T03:44:29.346Z |
+| `learn-github-czy0729-bangumi` | `https://github.com/czy0729/Bangumi` | `b1a575ad` | Multi-dimensional audit evidence | 2026-12-17T03:44:34.845Z |
+| `learn-github-zarf-dev-zarf` | `https://github.com/zarf-dev/zarf` | `bc4e5080` | Multi-dimensional audit evidence | 2026-12-17T03:44:38.380Z |
+| `learn-github-aleo-labs-protocol-snarkos` | `https://github.com/ProvableHQ/snarkOS` | `d85ca18d` | Multi-dimensional audit evidence | 2026-12-17T03:44:40.885Z |
+| `learn-github-paradedb-paradedb` | `https://github.com/paradedb/paradedb` | `91f732a5` | Multi-dimensional audit evidence | 2026-12-17T03:44:41.995Z |

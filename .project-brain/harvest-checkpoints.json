@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-17T03:29:04.024Z",
+  "last_updated": "2026-12-17T03:44:42.010Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -2526,14 +2526,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-aleo-labs-protocol-snarkos",
-      "content_hash": "c9234d60bd75f8b8baa72c1eaf2333e069019618fd9a085c4184d724aa92d12f",
-      "verified_at": "2026-12-15T20:24:36.719Z",
+      "content_hash": "84535be9aa97ccaf4ac3b78cd38af6834a596be57249f176d63a716cd2d4c3ae",
+      "verified_at": "2026-12-17T03:44:40.902Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-15T20:24:36.719Z"
+      "last_updated": "2026-12-17T03:44:40.902Z"
     },
     "volcengine/OpenViking": {
       "repository": "volcengine/OpenViking",
@@ -6816,14 +6816,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-zarf-dev-zarf",
-      "content_hash": "6f69978b06ee19b0119e174cde9285fd2f2cada9b4ad901ad8f7d30dc24438f2",
-      "verified_at": "2026-12-16T00:50:42.717Z",
+      "content_hash": "30fa29ccc1d2fb9f52f95be95812be94c2c8e9747b8ced69faadbfd1ae13da10",
+      "verified_at": "2026-12-17T03:44:38.391Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T00:50:42.717Z"
+      "last_updated": "2026-12-17T03:44:38.391Z"
     },
     "vlcn-io/cr-sqlite": {
       "repository": "vlcn-io/cr-sqlite",
@@ -8076,14 +8076,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-czy0729-bangumi",
-      "content_hash": "cebd32d2374844a3900490dacdf9d0d0b76e8d3e0892064651919f2421c9def3",
-      "verified_at": "2026-12-13T22:03:16.181Z",
+      "content_hash": "953e7cbc7f8a33bcd4a8b4cce264d31ee6196e78b125456b71823b517d5beb6c",
+      "verified_at": "2026-12-17T03:44:34.857Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-13T22:03:16.181Z"
+      "last_updated": "2026-12-17T03:44:34.857Z"
     },
     "aquasecurity/tfsec": {
       "repository": "aquasecurity/tfsec",
@@ -9186,14 +9186,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-u-root-u-root",
-      "content_hash": "aceb0924af4369b2441d546aca7b8c46ee7eababab43ff5623221ea340363d9e",
-      "verified_at": "2026-12-12T05:25:52.910Z",
+      "content_hash": "bff6047f2ee1f7158d2491b5dce922310fbbfae336faf333172f9503fb87c45c",
+      "verified_at": "2026-12-17T03:44:29.357Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-12T05:25:52.910Z"
+      "last_updated": "2026-12-17T03:44:29.357Z"
     },
     "shoutem/ui": {
       "repository": "shoutem/ui",
@@ -11361,14 +11361,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-paradedb-paradedb",
-      "content_hash": "54d03b58391326c6d7dea1fd6101f395f7681454531a36fc7164117be2f31c68",
-      "verified_at": "2026-12-15T22:29:15.083Z",
+      "content_hash": "a19774965b52df9205afaf60ee01bf8ce6a15bd049bf047a02c79a7821d60a49",
+      "verified_at": "2026-12-17T03:44:42.009Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-15T22:29:15.083Z"
+      "last_updated": "2026-12-17T03:44:42.009Z"
     },
     "imsnif/diskonaut": {
       "repository": "imsnif/diskonaut",
@@ -18456,14 +18456,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-tencent-qwen3-8-27b-dspine-b16",
-      "content_hash": "768c0e9971d823310055f8b27dec1be43c1e86e8d4bb0797bf9879c8aa3ffd06",
-      "verified_at": "2026-12-08T23:42:46.894Z",
+      "content_hash": "8b0d561a969c1b866655b5004906244269ed2a438278d5507194c5ec2f30e38c",
+      "verified_at": "2026-12-17T03:44:25.492Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T23:42:46.894Z"
+      "last_updated": "2026-12-17T03:44:25.492Z"
     },
     "VideoRebirthAI/hyperflow-h3-flash": {
       "repository": "VideoRebirthAI/hyperflow-h3-flash",

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-13T22:03:24.597Z",
+  "timestamp": "2026-12-17T03:44:51.217Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-czy0729-bangumi-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [czy0729-bangumi-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-13T22:03:24.597Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-17T03:44:51.217Z`  
 > **Learning ID**: `LEARN-EVO-czy0729-bangumi-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), F (Design Intelligence), I (Content & Information Intelligence), B (Product Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 58%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence), B (Product Intelligence), F (Design Intelligence), I (Content & Information Intelligence)
+- **Confidence Rating**: 61%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from czy0729-bangumi-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/czy0729-bangumi-learnings.md`  
 > **Source**: github ([https://github.com/czy0729/Bangumi](https://github.com/czy0729/Bangumi))  
-> **Source Version**: `79f03783`  
+> **Source Version**: `b1a575ad`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-13T22:03:14.103Z  
+> **Timestamp**: 2026-12-17T03:44:32.614Z  
 > **Learning ID**: `learn-github-czy0729-bangumi`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/czy0729-bangumi-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/czy0729/Bangumi](https://github.com/czy0729/Bangumi))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-13T22:03:14.096Z  
+> **Harvest Timestamp**: 2026-12-17T03:44:32.608Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: :electron: An unofficial https://bgm.tv ui first app client for Android and iOS, built with React Native. 一个无广告、以爱好为驱动、不以盈利为目的、专门做 ACG 的类似豆瓣的追番记录，bgm.tv 第三方客户端。为移动端重新设计，内置大量加强的网页端难以实现的功能，且提供了相当的自定义选项。 目前已适配 iOS / Android。
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json
-- **Stars / Engagement**: 6341 stars
+- **Stars / Engagement**: 6344 stars
 
 ---
 
@@ -1421,485 +1421,222 @@ export async function head(url: string) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `79f03783` (2026-12-13)
-**Commit Message**: - [组件] 片假名测量缓存行坐标并在匹配回填后复用，TextLayoutLine 改由事件类型推导，收藏管理抽出标签子组件与稳定回调减少无效重渲染
-
-**File**: `.claude/docs/component.md` (modified, +1/-1)
-```diff
-@@ -139,7 +139,7 @@ hold-menu/
- - 逻辑优先抽到 `hooks.ts` 自定义 hooks，组件体只做「hook 返回值组合 + 渲染」
- - 含 JSX 的 hook 文件用 `.tsx` 扩展名（如 `tabs-v2/hooks.tsx` 的 `useRenderTabBar`），纯逻辑 hooks 用 `.ts`
- - 一类状态机 / 一组回调封装一个 hook（如 `useScrollLock`），参数与返回值类型放 `./types.ts`（`useXxxOptions`）
--- 对外暴露的回调一律 `useCallback` 稳定引用，按真实依赖声明 deps
-+- 对外暴露的回调一律 `useCallback` 稳定引用，按真实依赖声明 deps；仅作为事件回调传下去（依赖值可能被上层频繁重建）时，改用 `useStableFn`（`@utils/hooks`）——它调用时读最新实现，引用永久稳定。注意它覆盖不到延迟调用，`setTimeout` / 异步后再回调的函数需在触发时再取最新值
- - **渲染期不直读 `ref.current`**：ref 在渲染后才赋值，渲染期直读会得到 `null`。需要传给下层组件使用的值应暴露成「调用时懒读取 ref」的稳定函数（如 `useScrollViewRef` 返回 `scrollTo` 而非裸 ref）
- 
- ## 样式规范
-```
-
-**File**: `src/components/header-v2/header-mode/index.tsx` (modified, +6/-6)
-```diff
-@@ -4,6 +4,7 @@
-  * @Last Modified by: czy0729
-  * @Last Modified time: 2026-09-09 01:30:00
-  */
-+import { useMemo } from 'react'
- import { observer } from 'mobx-react'
- import { stl } from '@utils'
- import { useInsets } from '@utils/hooks'
-@@ -29,14 +30,13 @@ function HeaderMode({
-   const { headerHeight, statusBarHeight } = useInsets()
- 
-   const backColor = color || colors[statusBarEventsType]?.(fixed)
-+  const headerStyle = useMemo(
-+    () => stl(styles.header, { height: headerHeight, paddingTop: statusBarHeight }),
-+    [headerHeight, statusBarHeight]
-+  )
- 
-   return (
--    <Flex
--      style={stl(styles.header, {
--        height: headerHeight,
--        paddingTop: statusBarHeight
--      })}
--    >
-+    <Flex style={headerStyle}>
-       <Transition fixed={fixed} title={title} headerTitle={headerTitle} />
-       <Back style={styles.back} color={backColor} onPress={onBackPress} />
-       {headerLeft}
-```
-
-**File**: `src/components/katakana/provider/__tests__/anchor.android.test.ts` (modified, +3/-3)
-```diff
-@@ -2,11 +2,11 @@
-  * @Author: czy0729
-  * @Date: 2026-08-17 10:00:00
-  * @Last Modified by: czy0729
-- * @Last Modified time: 2026-08-17 10:00:00
-+ * @Last Modified time: 2026-12-13 05:29:53
-  */
- import { computeRomajiTop } from '../anchor.android'
- 
--import type { TextLayoutLine } from 'react-native'
-+import type { TextLayoutLine } from '../types'
- 
- const makeLine = (over: Partial<TextLayoutLine>): TextLayoutLine => ({
-   x: 10,
-@@ -48,4 +48,4 @@ describe('computeRomajiTop (Android)', () => {
-     const b = computeRomajiTop(makeLine({ ascender: 17 }), 8, 14, 0)
-     expect(a).toBeCloseTo(b, 5)
-   })
--})
-\ No newline at end of file
-+})
-```
-
-**File**: `src/components/katakana/provider/__tests__/utils.test.ts` (modified, +1/-1)
-```diff
-@@ -7,7 +7,7 @@
- import { ROMAJI_WIDTH_RATIO } from '../../ds'
- import { getMeasuredMatches, shouldIncreaseLineHeight, shouldRenderKatakana } from '../utils'
- 
--import type { TextLayoutLine } from 'react-native'
-+import type { TextLayoutLine } from '../types'
- 
- /** 估算罗马音宽度 */
- const rw = (en: string, size: number) => en.length * size * ROMAJI_WIDTH_RATIO
-```
-
-**File**: `src/components/katakana/provider/anchor.android.ts` (modified, +4/-6)
-```diff
-@@ -2,12 +2,12 @@
-  * @Author: czy0729
-  * @Date: 2026-08-17 10:00:00
-  * @Last Modified by: czy0729
-- * @Last Modified time: 2026-08-17 10:00:00
-+ * @Last Modified time: 2026-12-13 05:26:54
-  */
- import { ROMAJI_OVERLAP } from '../ds'
- import { getLineHeightCompensation } from './layout'
- 
--import type { TextLayoutLine } from 'react-native'
-+import type { TextLayoutLine } from './types'
- 
- /**
-  * 计算罗马音垂直位置 (Android)
-@@ -21,7 +21,5 @@ export function computeRomajiTop(
-   _baseSize: number,
-   fullLineHeight: number
- ): number {
--  return (
--    line.y + ROMAJI_OVERLAP - size - getLineHeightCompensation(line, fullLineHeight)
--  )
--}
-\ No newline at end of file
-+  return line.y + ROMAJI_OVERLAP - size - getLineHeightCompensation(line, fullLineHeight)
-+}
-```
-
-**File**: `src/components/katakana/provider/anchor.ts` (modified, +3/-3)
-```diff
-@@ -2,11 +2,11 @@
-  * @Author: czy0729
-  * @Date: 2026-08-17 10:00:00
-  * @Last Modified by: czy0729
-- * @Last Modified time: 2026-08-17 10:00:00
-+ * @Last Modified time: 2026-12-13 05:27:00
-  */
- import { getLineHeightCompensation } from './layout'
- 
--import type { TextLayoutLine } from 'react-native'
-+import type { TextLayoutLine } from './types'
- 
- /**
-  * 计算罗马音垂直位置 (iOS/默认)
-@@ -26,4 +26,4 @@ export function computeRomajiTop(
-     ((2 * line.ascender - line.descender - line.capHeight) * size) / baseSize -
-     getLineHeightCompensation(line, fullLineHeight)
-   )
--}
-\ No newline at end of file
-+}
-```
-
-**File**: `src/components/katakana/provider/hooks.ts` (modified, +28/-12)
-```diff
-@@ -8,14 +8,19 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
- import { LINE_HEIGHT_INCREASE } from '../ds'
- import { getMeasuredMatches, shouldIncreaseLineHeight } from './utils'
- 
--import type { TextLayoutEvent, TextLayoutLine } from 'react-native'
--import type { Matches } from './types'
-+import type { TextLayoutEvent } from 'react-native'
-+import type { Matches, TextLayoutLine } from './types'
-+
-+/** 行坐标指纹, 用于判定布局是否真的变化 */
-+function signatureOf(lines: TextLayoutLine[]) {
-+  return lines
-+    .map(line => `${line.x},${line.y},${line.width},${line.height},${line.text}`)
-+    .join('|')
-+}
- 
- /**
-- * 片假名测量控制器, 由 Provider 消费
-- *  - 收集匹配到的片假名, 并通过真实渲染 Text 的 onTextLayout 测量每行坐标
-- *  - 按行内比例推算每个片假名出现的位置
-- *  - 仅首行有罗马音时无需撑高整段文字 (lineHeightIncrease 收敛为 0)
-+ * 片假名测量控制器
-+ *
-  * @param fullLineHeight 满行高态 (带 LINE_HEIGHT_INCREASE) 的行高, 用于行高收敛后的上移补偿
-  */
- export function useKatakanaController(
-@@ -27,28 +32,39 @@ export function useKatakanaController(
-   const [matches, setMatches] = useState<Matches[]>([])
-   const [lines, setLines] = useState<TextLayoutLine[]>([])
-   const linesRef = useRef('')
-+  const linesCacheRef = useRef<TextLayoutLine[]>([])
-+  const matchesRef = useRef<Matches[]>([])
-+  matchesRef.current = matches
-   const [lineHeightIncrease, setLineHeightIncrease] = useState(0)
- 
--  /** 收到匹配信号后, 记录片假名, 相同的只记录首个 */
-   const onKatakana = useCallback(({ jp, en }: { jp: string; en: string }) => {
-     setMatches(prev => {
-       if (prev.findIndex(item => item.jp === jp) !== -1) return prev
-       return [...prev, { jp, en }]
-     })
-   }, [])
- 
--  /** 行布局有实际变化才更新, 避免循环 setState */
-   const onTextLayout = useCallback(({ nativeEvent }: TextLayoutEvent) => {
--    const signature = nativeEvent.lines
--      .map(line => `${line.x},${line.y},${line.width},${line.height},${line.text}`)
--      .join('|')
-+    linesCacheRef.current = nativeEvent.lines
-+
-+    if (!matchesRef.current.length) return
-+
-+    const signature = signatureOf(nativeEvent.lines)
-     if (signature === linesRef.current) return
- 
-     linesRef.current = signature
-     setLines(nativeEvent.lines)
-   }, [])
- 
--  /** 根据行坐标推算每个片假名出现的位置 */
-+  // 匹配回填后直接用缓存的行坐标, 不能指望原生再发一次 onTextLayout
-+  useEffect(() => {
-+    if (!matches.length || lines.length) return
-+    if (!linesCacheRef.current.length) return
-+
-+    linesRef.current = signatureOf(linesCacheRef.current)
-+    setLines(linesCacheRef.current)
-+  }, [matches.length, lines.length])
-+
-   const measured = useMemo(
-     () => getMeasuredMatches(matches, lines, size, baseSize, fullLineHeight, numberOfLines),
-     [matches, lines, size, baseSize, fullLineHeight, numberOfLines]
-```
-
-**File**: `src/components/katakana/provider/index.tsx` (modified, +12/-4)
-```diff
-@@ -2,14 +2,14 @@
-  * @Author: czy0729
-  * @Date: 2022-05-06 21:11:22
-  * @Last Modified by: czy0729
-- * @Last Modified time: 2026-08-15 08:00:04
-+ * @Last Modified time: 2026-12-13 05:29:22
-  */
- import { useMemo } from 'react'
- import { View } from 'react-native'
- import { observer } from 'mobx-react'
- import { systemStore } from '@stores'
--import { IOS } from '@constants'
- import { stl } from '@utils'
-+import { IOS } from '@constants'
- import { LINE_HEIGHT_INCREASE, SIZE_DEFAULT, SIZE_MIN, SIZE_SUBTRACT } from '../ds'
- import { LineHeightIncreaseContext, Text } from '../../text'
- import { computedLineHeight } from '../../text/utils'
-@@ -27,7 +27,14 @@ export type { KatakanaProviderProps }
-  *  - 无需额外逐字符测量层
-  */
- export const KatakanaProvider = observer(
--  ({ active = false, children, firstLineStyle, itemStyle, itemSecondStyle, ...other }: KatakanaProviderProps) => {
-+  ({
-+    active = false,
-+    children,
-+    firstLineStyle,
-+    itemStyle,
-+    itemSecondStyle,
-+    ...other
-+  }: KatakanaProviderProps) => {
-     const enabled = active || systemStore.setting.katakana
-     const numberOfLines = other.numberOfLines
-     const baseSize = other.size || SIZE_DEFAULT
-@@ -40,7 +47,8 @@ export const KatakanaProvider = observer(
-       numberOfLines
-     )
-     const increase = enabled ? lineHeightIncrease : 0
--    const hasOnlyFirstLineRomaji = measured.length > 0 && measured.every(item => (item.lineIndex || 0) === 0)
-+    const hasOnlyFirstLineRomaji =
-+      measured.length > 0 && measured.every(item => (item.lineIndex || 0) === 0)
- 
-     const contextValue = useMemo(() => ({ enabled, onKatakana }), [enabled, onKatakana])
- 
-```
-
----
-
-### Incident Patch 2: `a6be6862` (2026-12-12)
-**Commit Message**: - [开发] 新增依赖槽位与页面索引校验脚本并接入 docs:screens / lint:deps，ESLint 禁止直引解析引擎与 worklets，Babel 按平台注入 reanimated 插件并纳入缓存 key，Jest 补齐 @utils 替身实现
-
-**File**: `.claude/docs/api.md` (modified, +2/-2)
-```diff
-@@ -7,10 +7,10 @@
- 
- ## HTML 解析引擎
- 
--- 生产代码一律经 `src/utils/thirdParty/html`（`cheerio` / `cParse` / `cFind` / `cMap` / `cText` 等）使用，禁止直接 import 引擎包
-+- 生产代码经 `src/utils/thirdParty/html` 的 `cParse` / `cFind` / `cMap` / `cText` 使用（直引引擎包由 `no-restricted-imports` 拦截）
- - 底层引擎固定为 `cheerio/slim`（1.0，纯 htmlparser2），`engines/slim.ts` 构造单例适配层，由 `resolveEngine()` 懒加载
- - 旧引擎 legacy（cheerio-without-node-native 0.20）仅测试对照用，生产代码不引用（不进 bundle）；双引擎基线稳定后删除
--- 根 package.json dependencies 里的 `htmlparser2@^3.9.0` 是给 legacy 引擎占提升位的：占住根 node_modules 的 htmlparser2 槽位（3.x），cheerio 1.x 需要的 htmlparser2 v9 会被嵌套安装到自身目录下，两引擎互不干扰；不要"清理"掉它，也不要恢复顶层 resolutions 的 htmlparser2（会降级 cheerio 1.x 的依赖导致解析失败）
-+- 根 `devDependencies` 的 `htmlparser2@^3.9.0` 供 legacy 引擎占住 3.x 槽位，cheerio 1.x 所需 v9 嵌套在自身目录下；`npm run lint:deps` 校验该槽位（缺失、版本偏离或 `resolutions` 固定 htmlparser2 即失败）
- - formhash 提取统一用 `getFormhash(html)`（正则实现，引擎无关），不要再写 cheerio 选择器
- 
- ## API 常量位置
-```
+### Incident Patch 1: `87368e90` (2026-12-14)
+**Commit Message**: - [开发] 新增 Render Trace 诊断文档并补充分组依赖就近规范，搜索页右上角菜单拆出独立订阅组件，TouchScroll 与横向列表改用显式样式键和 useMemo 稳定引用，条目回调改用 useStableFn，输入法收起组件插入 host View 规避 accessibilityState 新引用
 
 **File**: `.claude/docs/code-style.md` (modified, +1/-0)
 ```diff
-@@ -153,3 +153,4 @@
- - 同理避免 `.splice()`、`.push()`、`.pop()` 等原地修改 observable 数组的操作
- - 如果 `.filter()` / `.map()` 的源是 observable 数组，其返回值已经是新数组，可安全使用 `.sort()`；但如果源是其他 computed 返回值，需先 `.slice()`
- - **`computedFn` 统一从 `@utils/computed-fn` 导入**，禁止直接从 `mobx-utils` 导入。项目自定义的 `computedFn` 内部通过 Proxy 自动补齐可选参数，避免原版 DeepMap 因 `arguments.length` 不一致而崩溃（`DeepMap should be used with functions with a consistent length`）
-+- **跨层传递 computed 结果时不要传数组 / 对象**：computed 内部读数组派生原始值（`some` / `length`）是正常的；把数组 / 对象原样传给下游 computed / 函数或作为 props 传出，上游引用重建会逐层穿透导致整链重算。先派生为 `boolean` / `string` 等原始值再传，集合类用 `join(',')` 输出。反例与自研 mobx 的缓存语义见 [store.md](./store.md)「computed 依赖与引用稳定」
+@@ -59,6 +59,7 @@
+ - 性能优化推荐依赖 MobX observer() 自动追踪，默认不手写 React.memo / useMemo
+   - store 派生数据每次渲染直接计算即可，useMemo 缓存 store 派生值可能滞留旧数据（原因见 component.md「observer 组件内不要用 useMemo 缓存 store 派生数据」）
+   - **例外**：滚动密集页面的区块内容组件（见 screen.md「页面区块双组件模式」）使用项目封装的 `memo(props, DEFAULT_PROPS, COMPONENT_MAIN)` + props 驱动；此类组件内部的 useMemo 若服务于稳定引用可保留
++  - **例外**：为传给 memo 组件而稳定组件内派生对象/样式引用时，用 `useMemo`（deps 写齐实际依赖项，不限原始值，引用稳定的样式对象亦可；不要为同样效果改用 `useStableValue`）
+ - useCallback 用于稳定引用
+ - **`use*` 函数禁止在条件提前返回之后调用**：`if (...) return null` 之后不要再调用任何 `use*` 函数（含纯函数），避免日后函数内引入真实 hook 时触发 Rules of Hooks 崩溃。提前返回应放在所有 `use*` 调用之后
+ - **`memoStyles()` 不是 `use*`，不受上一条约束**：`_.memoStyles()` 返回的是普通函数，调用它只是取一份 `StyleSheet`；组件内有提前返回时应放在提前返回之后，避免无渲染的分支也生成样式（见 [component.md](./component.md)「样式规范」）。不要为了「与 `use*` 对齐」把它提到提前返回之前，审查时也不要按 `use*` 报此问题
 ```
 
-**File**: `.claude/docs/compatibility.md` (modified, +1/-1)
+**File**: `.claude/docs/component.md` (modified, +2/-0)
 ```diff
-@@ -11,7 +11,7 @@
- ## 兼容红线
+@@ -108,6 +108,8 @@ hold-menu/
+ - **模块级常量放该文件夹的 `ds.ts`**：非调试用途的常量（如 `GRADIENT_DIRECTION`）也放 `ds.ts`，避免散落在组件体内每次渲染新建对象
+ - 跨组件引用优先 `@components/*` 别名，避免深层相对路径（`../../../`）
+ - 共享常量/类型/工具仍放组件根目录（`ds.ts`/`types.ts`/`utils.ts`）
++- **引入就近**：拆分出的子组件，其专属依赖（私有子组件、`ds.ts` 常量、`styles.ts`）要一起迁到与子组件同层或子组件目录内，不能留在上层再用 `../` 反向引入；依赖的层级只按复用范围定——只被单个子组件使用的放该子组件目录内，被同层多个子组件复用的放共同父层（与子组件同级）。读 store 的独立功能组件不属于某个子组件的私有依赖，按其功能归属放共同父层
++  - 例：`header/right` 拆出后，其专属 `DATA` 从 `header/ds.ts` 迁到 `right/ds.ts`；`T2S` 作为读 store 的独立功能组件放 `header/t2s/`，由 `right` 用 `../t2s` 引入
  
- 1. **React 19「ref 作为普通 prop 传递」在 React 18（Android）不成立**：依赖 cloneElement / 函数组件透传 ref 的写法在 Android 会丢 ref（`Function components cannot be given refs`），React 18 需要 `forwardRef`
--2. **不要直接用 react-native-worklets 的 `scheduleOnRN` / `scheduleOnUI`**，必须走 `@utils` 的 worklets 封装（内部按 IOS_IPA 降级到 reanimated 的 `runOnJS` / `runOnUI`），reanimated 3.6 没有这些新 API
-+2. **跨线程调度走 `@utils/worklets`**（内部按 `IOS_IPA` 降级到 reanimated 的 `runOnJS` / `runOnUI`，3.6 无 `scheduleOnRN`）；直引 `react-native-worklets` 由 `no-restricted-imports` 拦截
- 3. **只用两边都有的 reanimated 能力**（`useSharedValue` / `useAnimatedStyle` / `withTiming` / `withSpring` / `interpolate` / `runOnJS` 等），避免 reanimated 4 独有 API 与新架构专属特性
- 4. **RN 0.72 与 0.88 差异**：新架构专属 prop 与较新的 RN API 要确认 0.72 是否支持（如 style 里的 `pointerEvents` 需 0.71+，可用）
- 5. React 18/19 共有的 hooks 语法可放心使用；不要依赖 React 19 的 cleanup 语义差异
+ ## 类型定义规范
+ 
 ```
 
-**File**: `.claude/docs/screens.md` (modified, +4/-4)
+**File**: `.claude/docs/render-trace.md` (added, +39/-0)
 ```diff
-@@ -1,10 +1,10 @@
- # 页面索引
- 
--> 新增或修改页面时，同步更新此文件。
-+> 各分组页面列表由 `npm run docs:screens` 从 `src/screens` 生成，`npm run docs:screens -- --check` 校验。
- 
- ## Discovery
- 
--adv, anime, anitama, award, bi-weekly, blog, browser, calendar, catalog, catalog-detail, channel, character, dollars, game, hentai, like, manga, music, nsfw, pic, rank, recommend, search, series, staff, tags, users, vib, wenku, wiki, word-cloud, yearbook
-+adv, album, anime, anitama, award, bi-weekly, blog, browser, calendar, catalog, catalog-detail, channel, character, dollars, game, hentai, like, manga, music, nsfw, pic, rank, real, recommend, search, series, staff, tags, users, vib, wenku, wiki, word-cloud, yearbook
- 
- ## Home
- 
-@@ -52,7 +52,7 @@ assist, token, v2
- 
- ## Rakuen
- 
--blog, board, group, history, mine, notify, reviews, search, setting, topic, ugc-agree, v2
-+blog, board, group, history, mine, notify, reviews, search, setting, topic, v2
- 
- ## Timeline
- 
-@@ -68,4 +68,4 @@ actions, backup, blogs, catalogs, dev, friends, milestone, origin-setting, pm, q
- 
- ## WebView
- 
--bilibili-sync, douban-sync, information, log, playground, share, tips, versions, web-browser, webhook
-+bilibili-sync, douban-sync, information, log, playground, proxy-help, share, tips, versions, web-browser, webhook
+@@ -0,0 +1,39 @@
++# Render Trace 可避免更新处理
++
++## 采集口径
++
++- 面板「可避免」= `hasAvoidableProps`：存在同值 props 渲染，或最后一条 props 变化的 `changes` 全部命中 `函数重建|内联函数|值相同`
++- 原始数据在 umami `GET /api/trace/history` 的 `records[]`，按 `key` 聚合；`changes` 里的 `×N` 是全局累计次数，不是单次渲染的重叠数
++- 先看命中组件数与来源字段，判定是否伴随真实数据变化；热/warn 里的挂载与父级带动不算可避免
++
++## accessibilityState 新引用
++
++- 来源是 RN `TouchableWithoutFeedback`：每次渲染 `cloneElement` 直接子节点，注入新建的 `accessibilityState: {}`、responder handlers、`accessible`/`focusable`
++- 给子节点传稳定 `accessibilityState` 无效，会被 `cloneElement` 覆盖
++- 修复：TWF 与自定义（`observer`/`memo`）子节点之间插一层 host `View`/`Animated.View`，让注入落在 host 上；TWF 直接包 host View 的情况不用改
++- 仓库内所有直接用 RN TWF 的地方按此检查
++
++## 函数 / 匿名函数重建
++
++- `useCallback(() => ..., deps)` 的匿名箭头被记为「匿名函数重建」，deps 变化就算一次。**不要改成具名函数骗过判定**，匿名写法保留
++- 真正稳定引用的做法：
++  - 回调读取会变的 getter（如 `$.url`）时，在回调体内实时读 `$.url`，deps 只留稳定的 `$`，不要闭包捕获 getter 值
++  - 传给下层的渲染函数（如 `headerRight`）：内容拆成独立 `observer` 子组件，父级 `useCallback(() => <Child />, [])`，子组件自己读 store 响应变化
++- 伴随真实变化的重建是误报（布局切换的 `isList`、搜索词变化导致 URL 真的变了），不要改业务代码
++
++## 数据引用抖动
++
++- 优先在 mobx 层收窄 computed 依赖到原始值（见 [store.md](./store.md)）；依赖原始值的 computed 已按依赖缓存，引用稳定
++- 组件内派生对象/样式需要稳定引用时，deps 能用原始值枚举（如 `[borderRadius]`）就用 `useMemo`，不用更复杂的 `useStableValue`
++- `useStableValue` 仅用于 deps 不便枚举的场景（如多组 `stl(...)` 合并）；不能用来掩盖 computed 的引用抖动
++
++## 样式键 lint
++
++- `bangumi/no-unused-style-key` 只静态识别 `styles.key`；动态 `styles[\`container${...}\`]` 配合 `as keyof typeof styles` 会漏检，改成显式 `styles.containerXxx` 引用
++- IDE 诊断可能是过期的；用 `npx eslint <file>` 直接验证
++
++## 其他
++
++- 不要为消除警告删除样式：定位样式被误删时先确认用途，恢复而不是删除（历史移除可能是回归）
++- 抽公共表达式为局部变量（如重复的 `stl(...)`），不要在多处重写
++- 内层 `Flex` 只用于套一层布局时去掉，用 `flexStyle()` / `flexStyle({ justify: 'center' })` 合并到外层 `View` 的 style
 ```
 
-**File**: `.claude/docs/store.md` (modified, +26/-0)
+**File**: `AGENTS.md` (modified, +2/-0)
 ```diff
-@@ -62,3 +62,29 @@ store/
- | `usersStore` | 其他用户信息 |
+@@ -61,6 +61,7 @@ bgm.tv (Bangumi) 第三方客户端，React Native (Expo SDK 58) 项目。作者
+ | 新建/修改 MobX Store；computed 依赖收窄、引用稳定与无关重渲染                       | [.claude/docs/store.md](.claude/docs/store.md)               |
+ | API 请求相关                               | [.claude/docs/api.md](.claude/docs/api.md)                   |
+ | 测试规范                                   | [.claude/docs/testing.md](.claude/docs/testing.md)           |
++| Render Trace 可避免更新诊断与处理          | [.claude/docs/render-trace.md](.claude/docs/render-trace.md) |
+ | Token 预算规则                             | [.claude/docs/token-budget.md](.claude/docs/token-budget.md) |
+ | 代码规范与风格                             | [.claude/docs/code-style.md](.claude/docs/code-style.md)     |
  
- 全局初始化：`src/stores/global.ts` → `GlobalStores.init()`
-+
-+## computed 依赖与引用稳定
-+
-+computed 的缓存条件是「依赖未变」，不是「输出值相同」：依赖一变就重算，重算出的新数组/对象与旧值引用不同，下游 props 会被判定为变化。项目自研 mobx（`src/utils/thirdParty/mobx`，生产构建恒用）与官方 v6.12.3 语义一致：
-+
-+- 依赖未变 → 返回同一引用；依赖变了 → 一定产生新引用，即使内容完全相同
-+- 默认 `equals` 是 `Object.is`，对数组 / 对象必然判定不等
-+- 无观察者时（`inBatch === 0 && observers_.size === 0`）不缓存，每次读取都重算
-+
-+因此：
-+
-+- **跨层传递时不要把数组 / 对象当作依赖**：computed 内部对数组做 `some` / `filter` / `length` 读取是正常的，只要自身产出原始值；问题出在把它**原样传给下游 computed / 函数，或作为 props 传出** —— 上游数组内容没变但引用重建（`state` 浅响应重新赋值、上游 `filter` / `map` 重建）就会逐层穿透，下游跟着重算。先在上游派生为原始值（`boolean` / `string` / `number`）再传：
-+
-+  ```typescript
-+  // 反例: 内部只用 tags 判断里番、用 sites 过滤站点, 传数组导致引用变化就重算
-+  getOnlineOrigins({ type, nsfw, tags: this.tags, sites: this.state.bangumiInfo.sites })
-+
-+  // 正例: 依赖收窄为原始值, 内容不变则值不变, computed 不会向外传播变化
-+  getOnlineOrigins({ type, isHanime: this.isHanime, legalSites: this.legalSites })
-+  ```
-+
-+- 判断标准：**返回值要作为 props 传给组件的 computed，它依赖链上的入参不应是数组 / 对象 / 元素**（自己内部读数组派生原始值不受此限）
-+- 集合类数据用 `join(',')` 这类字符串化输出，比数组引用比较可靠
-+- **不要为了「值相同复用引用」在 getter 里另加内容指纹缓存**（手写 `stable()` 之类），应把依赖收窄到原始值解决根因
-+
-+
+@@ -78,5 +79,6 @@ bgm.tv (Bangumi) 第三方客户端，React Native (Expo SDK 58) 项目。作者
+ - 新增路径别名、导航结构变化、技术栈升级 → 更新 `architecture.md`
+ - 发现代码风格约定与文档不符 → 更新 `code-style.md`
+ - 测试规范变化 → 更新 `testing.md`
++- Render Trace 诊断或可避免更新处理方式变化 → 更新 `render-trace.md`
+ 
+ 原则：改了什么就更新什么，不要等用户提醒。
 ```
 
-**File**: `.claude/docs/testing.md` (modified, +1/-1)
-```diff
-@@ -89,7 +89,7 @@ describe('函数名', () => {                    // 具体的值验证
- 5. **内容含中文用 `toContain`**：`cHtml` 返回 HTML 实体编码后的字符串，精确匹配可考虑使用 `toContain` 配合部分内容
- 6. **每类边缘场景一个 it**：Re: 前缀拆分、`/` 分隔符、`icon.jpg` 默认头像、`&amp;` HTML 实体等各自独立成 it
- 7. **`[类型定义问题]` 标注类型与实际不符**：如果函数运行时返回值结构与 TS 类型定义不一致（如 label 项缺少 `name`/`avatar`/`userId` 但类型标记为 required），可在注释中用 `[类型定义问题]` 标注
--8. **`@utils` 在 jest 中被 jest.setup.js 虚拟 mock**：mock 只覆盖部分导出，若解析函数用到 `@utils` 中 mock 未提供的工具，需先在 jest.setup.js 补充对应实现（与真实实现保持一致），否则运行时会是 undefined
-+8. **`@utils` 在 jest 中是虚拟 mock（`jest/setup.js`）**：生产代码新增用到而替身未提供的成员，由 `src/utils/__tests__/barrel-import-parity.test.ts` 的快照基线报出，补齐实现后 `-u` 更新
- 9. **`cText` / `cEach` / `cPagination` 等解析工具直接复用真实实现**：为避免 mock 与生产代码分叉，jest.setup.js 的 `@utils` mock 通过 `require(__dirname + '/src/utils/thirdParty/html/parse')` 直接复用 `parse.ts` 中抽离的解析函数，不要重复实现
- 
- # src/styles 测试规范
-```
-
-**File**: `.eslintrc.js` (modified, +33/-2)
+**File**: `src/components/horizontal-list/index.tsx` (modified, +9/-5)
 ```diff
 @@ -2,7 +2,7 @@
   * @Author: czy0729
-  * @Date: 2019-03-13 05:15:36
+  * @Date: 2021-01-24 19:41:10
   * @Last Modified by: czy0729
-- * @Last Modified time: 2026-12-08 21:00:00
-+ * @Last Modified time: 2026-12-12 21:24:19
+- * @Last Modified time: 2026-09-10 12:00:00
++ * @Last Modified time: 2026-12-14 21:23:06
   */
- module.exports = {
-   root: true,
-@@ -64,6 +64,12 @@ module.exports = {
-         '@typescript-eslint/no-unsafe-member-access': 0,
-         '@typescript-eslint/no-unsafe-return': 0
-       }
-+    },
-+    {
-+      files: ['src/utils/thirdParty/**', 'src/types/third-party/**', 'src/utils/worklets/**'],
-+      rules: {
-+        'no-restricted-imports': 0
-+      }
-     }
-   ],
-   rules: {
-@@ -163,6 +169,31 @@ module.exports = {
-     'bangumi/no-unused-style-key': 'warn',
+ import { Fragment, useCallback, useMemo, useRef } from 'react'
+ import { FlatList } from 'react-native'
+@@ -11,7 +11,7 @@ import { FROZEN_FN, FROZEN_OBJECT } from '@constants'
+ import { Component } from '../component'
+ import { useHorizontalList } from './hooks'
+ import Item from './item'
+-import ScrollViewHorizontal from './scroll-view-horizontal'
++import ScrollViewHorizontal, { EMPTY_STICKY_HEADER_INDICES } from './scroll-view-horizontal'
  
-     /** 样式值小数应取整 */
--    'bangumi/floor-decimal-in-styles': 'warn'
-+    'bangumi/floor-decimal-in-styles': 'warn',
-+
-+    /** 禁止绕过封装直接引用 HTML 解析引擎 / worklets */
-+    'no-restricted-imports': [
-+      'error',
-+      {
-+        paths: [
-+          {
-+            name: 'cheerio',
-+            message: 'HTML 解析统一走 @utils/thirdParty/html 的 cParse / cFind / cMap / cText'
-+          },
-+          {
-+            name: 'cheerio/slim',
-+            message: 'HTML 解析统一走 @utils/thirdParty/html 的 cParse / cFind / cMap / cText'
-+          },
-+          {
-+            name: 'cheerio-without-node-native',
-+            message: 'legacy 引擎仅测试对照用, 生产代码不引用'
-+          },
-+          {
-+            name: 'react-native-worklets',
-+            message: '跨线程调度统一走 @utils/worklets (Android reanimated 3.6 无此 API)'
+ export { ScrollViewHorizontal }
+ 
+@@ -91,15 +91,19 @@ export const HorizontalList = observer(
+ 
+     /** 滚动容器: 复用项目的横向 ScrollView, 保留左右渐隐遮罩 */
+     const renderScrollComponent = useCallback(
+-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+-      (props: any) => (
++      (props: ScrollViewHorizontalProps) => (
+         <ScrollViewHorizontal
+-          {...(props as ScrollViewHorizontalProps)}
++          {...props}
+           animated
+           // 固定节流, 与虚拟化组件要求的滚动回调频率一致 (原 ScrollViewHorizontal 的取值)
+           scrollEventThrottle={16}
+           showMask={showMask}
+           maskWidth={maskWidth}
++          stickyHeaderIndices={
++            props.stickyHeaderIndices?.length
++              ? props.stickyHeaderIndices
++              : EMPTY_STICKY_HEADER_INDICES
 +          }
-+        ]
-+      }
-+    ]
-   }
- }
+         />
+       ),
+       [maskWidth, showMask]
 ```
 
-**File**: `babel.config.js` (modified, +5/-4)
+**File**: `src/components/horizontal-list/scroll-view-horizontal/index.tsx` (modified, +2/-2)
 ```diff
-@@ -8,16 +8,17 @@ module.exports = function (api) {
-   // Metro 0.76 的 transformer 不传 caller.isDev, 退回 NODE_ENV 会被 expo start --no-dev 误判;
-   // 无 caller.isDev 时只认 RT_TRACE=1, 避免 release 打包被注入
-   const callerIsDev = api.caller(caller => (caller ? caller.isDev : undefined))
-+  const callerPlatform = api.caller(caller => (caller ? caller.platform : undefined))
-   const tracingEnabled =
-     typeof callerIsDev === 'boolean' ? callerIsDev : process.env.RT_TRACE === '1'
-   const storybook = !!process.env.STORYBOOK
+@@ -2,7 +2,7 @@
+  * @Author: czy0729
+  * @Date: 2023-11-08 00:47:23
+  * @Last Modified by: czy0729
+- * @Last Modified time: 2026-09-10 12:00:00
++ * @Last Modified time: 2026-12-14 21:23:07
+  */
+ import React, { forwardRef, memo, useCallback } from 'react'
+ import { ScrollView } from '../../scroll-view'
+@@ -12,7 +12,7 @@ import type { ScrollTo } from '../../scroll-view'
+ import type { Props } from './types'
  
--  // 配置随注入开关 / storybook 变化, 必须进缓存 key, 否则会命中另一种模式产出的 transform
-+  // 配置随注入开关 / storybook / 平台变化, 必须进缓存 key, 否则会命中另一种模式产出的 transform
-   api.cache.using(
-     () =>
-       `${process.env.BABEL_ENV || ''}|${process.env.NODE_ENV || ''}|${
-         tracingEnabled ? 'trace' : 'no-trace'
--      }|${storybook ? 'storybook' : ''}`
-+      }|${storybook ? 'storybook' : ''}|${callerPlatform || ''}`
-   )
+ /** FlatList 每次渲染会新建一个空 stickyHeaderIndices, 复用它避免下层 observer 误重渲染 */
+-const EMPTY_STICKY_HEADER_INDICES: number[] = []
++export const EMPTY_STICKY_HEADER_INDICES: number[] = []
  
-   const config = {
-@@ -36,8 +37,8 @@ module.exports = function (api) {
-     )
-   }
+ /**
+  * 横向滚动容器
+```
+
+**File**: `src/components/scroll-view/index.tsx` (modified, +10/-6)
+```diff
+@@ -2,9 +2,9 @@
+  * @Author: czy0729
+  * @Date: 2020-12-10 20:03:24
+  * @Last Modified by: czy0729
+- * @Last Modified time: 2026-08-27 20:39:17
++ * @Last Modified time: 2026-12-14 21:23:07
+  */
+-import { useCallback } from 'react'
++import { useCallback, useMemo } from 'react'
+ import { Animated, ScrollView as RNScrollView } from 'react-native'
+ import { observer } from 'mobx-react'
+ import { SCROLL_VIEW_RESET_PROPS } from '@constants'
+@@ -52,10 +52,14 @@ export const ScrollView = observer(
+     } = useHorizontalMask({ horizontal, showMask, maskColors, onContentSizeChange })
  
--  // reanimated 插件必须最后
--  config.plugins.push('react-native-reanimated/plugin')
-+  // Android 走 reanimated 3.6, 插件必须显式注册且放最后; iOS 走 reanimated 4, 由 babel-preset-expo 注入 worklets 插件
-+  if (callerPlatform !== 'ios') config.plugins.push('react-native-reanimated/plugin')
+     /** 外部附加样式与内部 opacity 动画样式合并 (动画始终生效) */
+-    const leftMaskStyles = userLeftMaskStyle ? [leftMaskStyle, userLeftMaskStyle] : leftMaskStyle
+-    const rightMaskStyles = userRightMaskStyle
+-      ? [rightMaskStyle, userRightMaskStyle]
+-      : rightMaskStyle
++    const leftMaskStyles = useMemo(
++      () => (userLeftMaskStyle ? [leftMaskStyle, userLeftMaskStyle] : leftMaskStyle),
++      [leftMaskStyle, userLeftMaskStyle]
++    )
++    const rightMaskStyles = useMemo(
++      () => (userRightMaskStyle ? [rightMaskStyle, userRightMaskStyle] : rightMaskStyle),
++      [rightMaskStyle, userRightMaskStyle]
++    )
  
-   return config
- }
+     const { ref, scrollTo } = useScrollViewRef({ scrollToTop, forwardRef, connectRef })
+ 
+```
+
+**File**: `src/components/scroll-view/mask/types.ts` (modified, +5/-2)
+```diff
+@@ -2,7 +2,7 @@
+  * @Author: czy0729
+  * @Date: 2026-06-06 16:46:33
+  * @Last Modified by: czy0729
+- * @Last Modified time: 2026-08-27 20:47:49
++ * @Last Modified time: 2026-12-14 20:53:55
+  */
+ import type { PropsWithChildren } from 'react'
+ import type { LayoutChangeEvent, ViewStyle as RNViewStyle } from 'react-native'
+@@ -12,7 +12,10 @@ import type { MaskColors, Props as ScrollViewProps } from '../types'
+ import type { ViewStyle } from '@types'
+ 
+ /** 遮罩动画样式: 内部 opacity 动画样式, 或与外部附加样式的数组合并 */
+-export type MaskStyle = AnimatedStyle<RNViewStyle> | ViewStyle
++export type MaskStyle =
++  | AnimatedStyle<RNViewStyle>
++  | ViewStyle
++  | (AnimatedStyle<RNViewStyle> | ViewStyle)[]
+ 
+ export type Props = PropsWithChildren<
+   Pick<ScrollViewProps, 'showMask' | 'maskWidth'> & {
 ```
 
 #### Recent Merged Pull Requests:
@@ -1928,31 +1665,31 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. - [组件] 片假名测量缓存行坐标并在匹配回填后复用，TextLayoutLine 改由事件类型推导，收藏管理抽出标签子组件与稳定回调减少无效重渲染
+## X. - [开发] 新增 Render Trace 诊断文档并补充分组依赖就近规范，搜索页右上角菜单拆出独立订阅组件，TouchScroll 与横向列表改用显式样式键
 
 **RULE**:
-When implementing operations in `.claude/docs/component.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in czy0729/Bangumi. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.claude/docs/code-style.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in czy0729/Bangumi. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `79f03783`: - [组件] 片假名测量缓存行坐标并在匹配回填后复用，TextLayoutLine 改由事件类型推导，收藏管理抽出标签子组件与稳定回调减少无效重渲染. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `87368e90`: - [开发] 新增 Render Trace 诊断文档并补充分组依赖就近规范，搜索页右上角菜单拆出独立订阅组件，TouchScroll 与横向列表改用显式样式键和 useMemo 稳定引用，条目回调改用 useStableFn，输入法收起组件插入 host View 规避 accessibilityState 新引用. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/docs/component.md`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/docs/code-style.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-- 对外暴露的回调一律 `useCallback` 稳定引用，按真实依赖声明 deps；仅作为事件回调传下去（依赖值可能被上层频繁重建）时，改用 `useStableFn`（`@utils/hooks`）——它调用时读最新实现，引用永久稳定。注意它覆盖不到延迟调用，`setTimeout` / 异步后再回调的函数需在触发时再取最新值
+  - **例外**：为传给 memo 组件而稳定组件内派生对象/样式引用时，用 `useMemo`（deps 写齐实际依赖项，不限原始值，引用稳定的样式对象亦可；不要为同样效果改用 `useStableValue`）
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-- 对外暴露的回调一律 `useCallback` 稳定引用，按真实依赖声明 deps
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `79f03783` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `87368e90` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
