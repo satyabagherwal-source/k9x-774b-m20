@@ -1,65 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261215-G258",
-    "timestamp": "2026-12-15T11:59:55.868Z",
-    "repository": "Kong/kubernetes-ingress-controller",
-    "learningId": "learn-github-kong-kubernetes-ingress-controller",
-    "contentHash": "35da631a166448d08bd5a5d2b152eecb714e0e3f22679dbdca1ca7f816523bcd",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261215-G674",
-    "timestamp": "2026-12-15T12:00:01.120Z",
-    "repository": "tickernelz/opencode-mem",
-    "learningId": "learn-github-tickernelz-opencode-mem",
-    "contentHash": "c139a2d1135e3aee93b596c71fa01c6175d62c308e0a5d0e9be09b62a78eb20a",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261215-BQEN",
-    "timestamp": "2026-12-15T12:24:33.647Z",
-    "repository": "Xudong-Huang/may",
-    "learningId": "learn-github-xudong-huang-may",
-    "contentHash": "3c75c2f3c7154d1414cfbb146ed63a30ca2221ae960cc823ed57b655443fe839",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261215-BR1T",
-    "timestamp": "2026-12-15T12:24:34.481Z",
-    "repository": "fb55/htmlparser2",
-    "learningId": "learn-github-fb55-htmlparser2",
-    "contentHash": "586ca1e9277705febf886d71364b2b79950f21765c8472e6817cddd3fac1cc57",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261215-YA6W",
     "timestamp": "2026-12-15T12:42:05.720Z",
     "repository": "inikulin/parse5",
@@ -7490,6 +7430,66 @@
     "repository": "lioensky/VCPToolBox",
     "learningId": "learn-github-lioensky-vcptoolbox",
     "contentHash": "3e6c19a1f79c4ccef81aa4b66e99de7b8b34fbc26fe4121111e4fc126f99ce95",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261217-0XWO",
+    "timestamp": "2026-12-17T06:43:35.208Z",
+    "repository": "ukisai/Swift-Qwen4-35B-A3B-GSQ-RCO-GGUF",
+    "learningId": "learn-huggingface-ukisai-swift-qwen4-35b-a3b-gsq-rco-gguf",
+    "contentHash": "8b12a204092f78a063d92cfe9eb8381e641cd5d5102ae77d908fa056b5cb40c4",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261217-102H",
+    "timestamp": "2026-12-17T06:43:38.009Z",
+    "repository": "chatrlabs/Qwen-Image-2.1-Uncensored-Omni-Quantized",
+    "learningId": "learn-huggingface-chatrlabs-qwen-image-2-1-uncensored-omni-quantized",
+    "contentHash": "dce924eb2b1e5f93a2cee3b6a4126ee2f33894fd9fe06f121d92ed0bd8e3f100",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261217-17U2",
+    "timestamp": "2026-12-17T06:43:48.074Z",
+    "repository": "meshery/meshery",
+    "learningId": "learn-github-meshery-meshery",
+    "contentHash": "ede5cafa0cf7debc496b70f2d804b426ccf446a1e4d3a942c5978c3afdcf751c",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261217-19GJ",
+    "timestamp": "2026-12-17T06:43:50.179Z",
+    "repository": "aleo-labs-protocol/snarkOS",
+    "learningId": "learn-github-aleo-labs-protocol-snarkos",
+    "contentHash": "f5911c4f4701436b93d4a7680c2c211cf35f2f9575ec96de2390e5f607df31bb",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

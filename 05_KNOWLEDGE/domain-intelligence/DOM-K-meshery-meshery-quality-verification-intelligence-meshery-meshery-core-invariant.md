@@ -4,24 +4,24 @@
 {
   "source_repository": "meshery/meshery",
   "source_url": "https://github.com/meshery/meshery",
-  "source_version": "96d16bfb",
+  "source_version": "4b4ad12e",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-03T13:48:12.032Z",
+  "timestamp": "2026-12-17T06:43:48.507Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-meshery-meshery",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [meshery/meshery](https://github.com/meshery/meshery) (Revision: `96d16bfb`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-03T13:48:12.032Z`  
+> **Provenance**: Harvested from [meshery/meshery](https://github.com/meshery/meshery) (Revision: `4b4ad12e`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-17T06:43:48.507Z`  
 > **Learning ID**: `learn-github-meshery-meshery`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain K (Quality & Verification Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), L (Deployment & Operations Intelligence), G (Architecture Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 67%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), M (Feedback & Evolution Intelligence), H (Technical Construction Intelligence), J (Search & Distribution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 54%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from meshery/meshery:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/meshery-meshery-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/meshery/meshery](https://github.com/meshery/meshery))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T13:48:10.481Z  
+> **Harvest Timestamp**: 2026-12-17T06:43:46.788Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Meshery, the cloud native manager
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 12407 stars
+- **Stars / Engagement**: 12524 stars
 
 ---
 
@@ -818,11 +818,11 @@ if __name__ == "__main__":
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #24900** (2026-12-03): **[UI] Migrate Playwright E2E suite, page objects, and config to TypeScript**
-  *Symptoms*: **Notes for Reviewers**  This PR completes **Phase D** of #17019 for the Playwright E2E suite by migrating all 19 remaining JavaScript files in `ui/tests/e2e/` along with `ui/playwright.config.js` to TypeScript (`.ts`), leaving zero `.js` files in `ui/tests/e2e/`.  ### Changes - **Playwright Configuration & Worker Allocation Test:**   - Migrated `ui/playwright.config.js` → `ui/playwright.config.ts` using `defineConfig<ProjectFixtures>` for type-safe custom `provider` options, and updated `reporter` (`./tests/e2e/custom-playwright-reporter.ts`) and setup `testMatch` (`local.setup.ts`, `remote.setup.ts`) entries.   - Updated `ui/tests/playwrightWorkers.test.ts` to import `../playwright.config` so Vitest resolves the TypeScript config without `MODULE_NOT_FOUND` on CommonJS `require('./tests/e2e/delays')`. - **E2E Helpers, Custom Reporter, Fixtures & Mocks:**   - `ui/tests/e2e/delays.ts` & `ui/tests/e2e/env.ts`: Typed dynamic timeout helpers and environment configuration (preserving `__dirname` CommonJS compatibility).   - `ui/tests/e2e/custom-playwright-reporter.ts`: Implemented Playwright's `Reporter` interface with typed `TestTableRow`, `FailedTestDetail`, `RelationshipTestData`, `FullConfig`, `Suite`, `TestCase`, `TestResult`, and `FullResult`.   - `ui/tests/e2e/fixtures/project.ts`, `pages.ts`, `relationships/index.ts`: Exported typed `ProjectFixtures` (`provider`, `clusterMetaData`), typed `KubeConfig`, `DesignsPage`, and `ConnectionsPage`.   - `ui/tests/e2e/moc
+- **Issue #25822** (2026-12-17): **[Docs] Fix broken #meshsync-deployment-mode anchor links in connection guides**
+  *Symptoms*: ## Summary  Fixes the broken `#meshsync-deployment-mode` anchor links in the Kubernetes connection guides:  - Updated `docs/content/en/guides/infrastructure-management/registering-a-connection.md` to link `[MeshSync deployment mode]` to `guides/infrastructure-management/configuring-operator-meshsync-broker.md#choosing-a-deployment-mode`. - Updated `docs/content/en/guides/infrastructure-management/configuring-operator-meshsync-broker.md` to link to `registering-a-connection.md#importing-a-kubernetes-cluster`.  Fixes #22874   <!-- This is an auto-generated comment: release notes by coderabbit.ai -->  <!-- coderabbit-ai-generated:v1 -->  ## Summary by CodeRabbit  - **Documentation**   - Updated links between Kubernetes connection setup guides to direct readers to the relevant import and MeshSync deployment-mode sections.  <!-- end of auto-generated comment: release notes by coderabbit.ai -->
 
-- **Issue #24899** (2026-12-03): **[UI] Migrate Playwright E2E page objects, helpers, fixtures, setups, and config to TypeScript**
-  *Symptoms*: ### Current Behavior While Meshery UI's core application code (`components/`, `pages/`, `rtk-query/`, `store/`, `utils/`) and most Playwright specs have been migrated to TypeScript under #17019, the Playwright E2E infrastructure under `ui/tests/e2e/` and `ui/playwright.config.js` still contain 20 JavaScript files:  - **Config:** `ui/playwright.config.js` - **Helpers, Reporter, Setups & Spec:**   - `ui/tests/e2e/delays.js`   - `ui/tests/e2e/env.js`   - `ui/tests/e2e/custom-playwright-reporter.js`   - `ui/tests/e2e/local.setup.js`   - `ui/tests/e2e/remote.setup.js`   - `ui/tests/e2e/relationship_evaluation_properties.spec.js` - **Fixtures & Mocks:**   - `ui/tests/e2e/fixtures/pages.js`   - `ui/tests/e2e/fixtures/project.js`   - `ui/tests/e2e/fixtures/relationships/index.js`   - `ui/tests/e2e/mocks/mockPerfApi.js` - **Page Objects:**   - `ui/tests/e2e/pages/DashboardPage.js`   - `ui/tests/e2e/pages/DesignConfiguratorPage.js`   - `ui/tests/e2e/pages/ExtensionsPage.js`   - `ui/tests/e2e/pages/LoginPage.js`   - `ui/tests/e2e/pages/ProviderSelectionPage.js`   - `ui/tests/e2e/pages/DesignPage/DesignPage.js`   - `ui/tests/e2e/pages/DesignPage/components/DeployModal.js`   - `ui/tests/e2e/pages/DesignPage/components/ImportModal.js`   - `ui/tests/e2e/pages/DesignPage/utils/mockApiRoutes.js`  Because these files are untyped JavaScript, refactoring selectors, fixture options (`provider`, `clusterMetaData`), or API mock payloads lacks compile-time verification. Additionally, converting `del
+- **Issue #25817** (2026-12-17): **fix(ui): fix MesheryProgressBar snackbar lifecycle**
+  *Symptoms*: ## Intent  Sync approved PR #25817 with latest master via no-mistakes while keeping changes strictly scoped to ui/components/general/MesheryProgressBar.tsx and ui/components/general/MesheryProgressBar.test.tsx and preserving DCO sign-offs.  ## What Changed - Guard `enqueueSnackbar` in `MesheryProgressBar` with `snackbarKey.current === null` to prevent duplicate snackbars when `showProgress` stays `true` across callback updates. - Check `snackbarKey.current !== null` when closing the snackbar so falsy numeric keys (such as `0`) are properly closed, and close any active snackbar on unmount. - Add unit tests in `MesheryProgressBar.test.tsx` for falsy numeric keys, callback updates while `showProgress` remains `true`, and unmount cleanup.  ## Risk Assessment  ✅ Low: The change is strictly scoped to MesheryProgressBar.tsx and its unit test file, cleanly fixing falsy snackbar key handling, duplicate enqueuing on callback identity changes, and unmount cleanup without introducing regressions.  ## Testing  Installed UI dependencies and ran the MesheryProgressBar Vitest unit suite (8/8 passed); the 3 snackbar lifecycle edge-case scenarios remain untested live against the running product because they are internal React hook/callback/key edge cases not directly triggerable from the root _app.tsx UI.  - Live validation: ⚠️ inconclusive - 0 of 3 scenarios driven live against the product  | Scenario | Result | Live | Evidence | | --- | --- | --- | --- | | Persistent snackbar closes on compo
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -839,145 +839,827 @@ if __name__ == "__main__":
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f4c0d739` (2026-12-03)
-**Commit Message**: fix(mesheryctl): revert unrelated meshery.yaml fixture change
+### Incident Patch 1: `4b4ad12e` (2026-12-17)
+**Commit Message**: Merge pull request #25812 from Nixantsingh943/fix/provider-host-collision-registration
 
-Signed-off-by: Sachin Chandra Yadav <[REDACTED_EMAIL]>
+fix(server): preserve colliding same-host remote providers and normalize URLs
 
-**File**: `mesheryctl/internal/cli/root/system/fixtures/.meshery/meshery.yaml` (modified, +10/-13)
+**File**: `Makefile` (modified, +12/-12)
 ```diff
-@@ -1,33 +1,30 @@
- services:
-     meshery:
--        image: meshery/meshery:stable-latest
--        labels:
--            - com.centurylinklabs.watchtower.enable=true
-         environment:
--            - PROVIDER_BASE_URLS=https://cloud.meshery.io,https://perf.smp-spec.io,https://cloud.layer5.io,https://platform.tata-consulting.co.uk,https://collab.eti.cisco.com,https://kickstart.metabit.com,https://provider.od10.in
--            - ADAPTER_URLS=meshery-istio:10000 meshery-linkerd:10001 meshery-consul:10002 meshery-nsm:10004 meshery-kuma:10007 meshery-traefik-mesh:10006 meshery-cilium:10012
-+            - PROVIDER_BASE_URLS=https://cloud.meshery.io,https://cloud.acme.io
-             - EVENT=mesheryLocal
-+            - KUBECONFIG_FOLDER=/home/appuser/.kube
-             - PORT=9081
--            - MESHERY_SERVER_CALLBACK_URL=
--            - PROVIDER=
--            - MESHERY_SERVER_CALLBACK_URL=
--            - PROVIDER=
-+        image: meshery/meshery:stable-latest
-+        labels:
-+            - com.centurylinklabs.watchtower.enable=true
-+        ports:
-+            - 9081:9081
-         volumes:
-             - $HOME/.kube:/home/appuser/.kube:ro
-             - $HOME/.minikube:$HOME/.minikube:ro
--        ports:
--            - 9081:9081
-+            - /var/run/docker.sock:/var/run/docker.sock
-     meshery-istio:
-         image: meshery/meshery-istio:stable-latest
-         labels:
-             - com.centurylinklabs.watchtower.enable=true
-         ports:
-             - 10000:10000
-     watchtower:
-+        command: --label-enable
-         image: containrrr/watchtower
-         labels:
-             - com.centurylinklabs.watchtower.enable=true
-         volumes:
-             - /var/run/docker.sock:/var/run/docker.sock
--        command:
--            - --label-enable
-+version: "3"
+@@ -111,7 +111,7 @@ server-local: dep-check
+ 	APP_PATH=$(APPLICATIONCONFIGPATH) \
+ 	OTEL_CONFIG=$(OTEL_CONFIG) \
+ 	KEYS_PATH=$(KEYS_PATH) \
+-	go run main.go error.go instance_id.go
++	go run main.go error.go instance_id.go provider_registration.go
+ 
+ ## Build Meshery Server on your local machine.
+ build-server: dep-check
+@@ -123,7 +123,7 @@ build-server: dep-check
+ 	ADAPTER_URLS=$(ADAPTER_URLS) \
+ 	APP_PATH=$(APPLICATIONCONFIGPATH) \
+ 	KEYS_PATH=$(KEYS_PATH) \
+-	GOPROXY=https://proxy.golang.org,direct GO111MODULE=on go build ./server/cmd/main.go ./server/cmd/error.go ./server/cmd/instance_id.go
++	GOPROXY=https://proxy.golang.org,direct GO111MODULE=on go build ./server/cmd/main.go ./server/cmd/error.go ./server/cmd/instance_id.go ./server/cmd/provider_registration.go
+ 	chmod +x ./main
+ 
+ ## Running the meshery server using binary.
+@@ -161,7 +161,7 @@ server-stg: dep-check
+ 	ADAPTER_URLS=$(ADAPTER_URLS) \
+ 	APP_PATH=$(APPLICATIONCONFIGPATH) \
+ 	KEYS_PATH=$(KEYS_PATH) \
+-	go run main.go error.go instance_id.go;
++	go run main.go error.go instance_id.go provider_registration.go;
+ 
+ ## Build and run Meshery Server on your local machine.
+ server: dep-check
+@@ -176,7 +176,7 @@ server: dep-check
+ 	APP_PATH=$(APPLICATIONCONFIGPATH) \
+ 	KEYS_PATH=$(KEYS_PATH) \
+ 	MESHSYNC_DEFAULT_DEPLOYMENT_MODE=$${MESHSYNC_DEFAULT_DEPLOYMENT_MODE:-operator} \
+-	go run main.go error.go instance_id.go;
++	go run main.go error.go instance_id.go provider_registration.go;
+ 
+ ## Build and run Meshery Server with some Meshery Adapters on your local machine.
+ server-with-adapters: dep-check
+@@ -188,7 +188,7 @@ server-with-adapters: dep-check
+ 	ADAPTER_URLS=$(ADAPTER_URLS) \
+ 	APP_PATH=$(APPLICATIONCONFIGPATH) \
+ 	KEYS_PATH=$(KEYS_PATH) \
+-	go run main.go error.go instance_id.go;
++	go run main.go error.go instance_id.go provider_registration.go;
+ 
+ ## Build and run Meshery Server on your local machine.
+ ## Disable deployment of the Meshery Operator to your Kubernetes cluster(s).
+@@ -202,7 +202,7 @@ server-without-operator: dep-check
+ 	ADAPTER_URLS=$(ADAPTER_URLS) \
+ 	APP_PATH=$(APPLICATIONCONFIGPATH) \
+ 	KEYS_PATH=$(KEYS_PATH) \
+-	go run main.go error.go instance_id.go;
++	go run main.go error.go instance_id.go provider_registration.go;
+ 
+ ## Build and run Meshery Server with no Kubernetes components on your local machine.
+ server-skip-compgen:
+@@ -215,7 +215,7 @@ server-skip-compgen:
+ 	APP_PATH=$(APPLICATIONCONFIGPATH) \
+  	SKIP_COMP_GEN=true \
+ 	KEYS_PATH=$(KEYS_PATH) \
+-	go run main.go error.go instance_id.go;
++	go run main.go error.go instance_id.go provider_registration.go;
+ 
+ ## Build and run Meshery Server on your local machine.
+ ## Do not generate and register Kubernetes models.
+@@ -229,7 +229,7 @@ server-without-k8s: dep-check
+ 	ADAPTER_URLS=$(ADAPTER_URLS) \
+ 	APP_PATH=$(APPLICATIONCONFIGPATH) \
+ 	KEYS_PATH=$(KEYS_PATH) \
+-	go run main.go error.go instance_id.go;
++	go run main.go error.go instance_id.go provider_registration.go;
+ 
+ server-remote-provider: dep-check
+ 	cd server; cd cmd; go mod tidy; \
+@@ -241,7 +241,7 @@ server-remote-provider: dep-check
+ 	ADAPTER_URLS=$(ADAPTER_URLS) \
+ 	APP_PATH=$(APPLICATIONCONFIGPATH) \
+ 	KEYS_PATH=$(KEYS_PATH) \
+-	go run main.go error.go instance_id.go;
++	go run main.go error.go instance_id.go provider_registration.go;
+ 
+ server-local-provider: dep-check
+ 	cd server; cd cmd; go mod tidy; \
+@@ -253,7 +253,7 @@ server-local-provider: dep-check
+ 	ADAPTER_URLS=$(ADAPTER_URLS) \
+ 	APP_PATH=$(APPLICATIONCONFIGPATH) \
+ 	KEYS_PATH=$(KEYS_PATH) \
+-	go run main.go error.go instance_id.go;
++	go run main.go error.go instance_id.go provider_registration.go;
+ 
+ ## Build and run Meshery Server with no seed content.
+ server-no-content:
+@@ -266,7 +266,7 @@ server-no-content:
+ 	APP_PATH=$(APPLICATIONCONFIGPATH) \
+ 	SKIP_DOWNLOAD_CONTENT=true \
+ 	KEYS_PATH=$(KEYS_PATH) \
+-	go run main.go error.go instance_id.go;
++	go run main.go error.go instance_id.go provider_registration.go;
+ 
+ server-playground: dep-check
+ 	cd server; cd cmd; go mod tidy; \
+@@ -279,7 +279,7 @@ server-playground: dep-check
+ 	APP_PATH=$(APPLICATIONCONFIGPATH) \
+ 	PLAYGROUND=true \
+ 	KEYS_PATH=$(KEYS_PATH) \
+-	go run main.go error.go instance_id.go;
++	go run main.go error.go instance_id.go provider_registration.go;
+ 
+ ## Lint check Meshery Server.
+ golangci: error dep-check
+```
+
+**File**: `docs/content/en/reference/extensibility/providers/index.md` (modified, +1/-1)
+```diff
+@@ -283,7 +283,7 @@ Accepted values:
+ - Any other registered remote provider name
+ - A remote provider's base URL as listed in `PROVIDER_BASE_URLS`
+ 
+-A URL resolves without contacting the provider. A name the provider publishes, such as `Meshery`, resolves only if its capabilities load at startup, from the provider or from [`PROVIDER_CAPABILITIES_FILEPATH`](#provider_capabilities_filepath) when that is set, and the server refuses to start otherwise. Remote providers are registered by host, so when two listed base URLs share a host, only the later one is registered.
++A URL resolves without contacting the provider. A name the provider publishes, such as `Meshery`, resolves only if its capabilities load at startup, from the provider or from [`PROVIDER_CAPABILITIES_FILEPATH`](#provider_capabilities_filepath) when that is set, and the server refuses to start otherwise. Remote providers register by host by default (skipping entries without a scheme or host and normalizing default ports, query strings, fragments, and trailing slashes); when distinct listed base URLs share a host, earlier entries are re-keyed to their normalized URLs so every distinct remote remains registered (while duplicate normalized URLs are skipped), and the host key resolves to the latest distinct entry. Same-hostname remote providers use URL-scoped session and redirect cookies so their logins do not overwrite each other.
+ 
+ A name must identify one remote, and it is matched only among the remotes whose capabilities load when the server starts. When more than one of them publishes the name set in `PROVIDER`, the server refuses to start rather than pin one of them, and its error lists each of their base URLs. This is the case whenever [`PROVIDER_CAPABILITIES_FILEPATH`](#provider_capabilities_filepath) is set and more than one remote is registered from `PROVIDER_BASE_URLS`, because every registered remote then publishes the file's `providerName`. A listed remote that does not answer at startup, with no capabilities file set, is left out of the match: it does not stop the server, and if another listed remote publishes the name, that remote is pinned. A `PROVIDER` that is also `Local`, a listed base URL or a registered host names that one registration instead, because those take precedence over a published name.
+ 
+```
+
+**File**: `provider-ui/components/Provider.js` (modified, +1/-1)
+```diff
+@@ -678,7 +678,7 @@ export default function Provider() {
+     setIsLoading(true);
+     const existingQueryString = window.location.search;
+     const existingQueryParams = new URLSearchParams(existingQueryString);
+-    existingQueryParams.append("provider", encodeURIComponent(provider));
++    existingQueryParams.set("provider", provider);
+     window.location.href = `/api/provider?${existingQueryParams.toString()}`;
+   };
+ 
+```
+
+**File**: `server/cmd/main.go` (modified, +1/-68)
+```diff
+@@ -5,7 +5,6 @@ import (
+ 	"errors"
+ 	"fmt"
+ 	"net/http"
+-	"net/url"
+ 	"os"
+ 	"os/signal"
+ 	"path"
+@@ -364,73 +363,7 @@ func main() {
+ 	// loop rather than failing closed.
+ 	providerEnvVar := strings.TrimSpace(viper.GetString(constants.ProviderENV))
+ 	RemoteProviderURLs := utils.SplitAndTrim(viper.GetString(constants.ProviderURLsENV), ", \t\n\r")
+-	for _, providerurl := range RemoteProviderURLs {
+-		parsedURL, err := url.Parse(providerurl)
+-		if err != nil {
+-			log.Error(ErrInvalidURLSkippingProvider(providerurl))
+-			continue
+-		}
+-		cp := &models.RemoteProvider{
+-			RemoteProviderURL:             parsedURL.String(),
+-			RefCookieName:                 parsedURL.Host + "_ref",
+-			SessionName:                   parsedURL.Host,
+-			TokenStore:                    make(map[string]string),
+-			LoginCookieDuration:           1 * time.Hour,
+-			SessionPreferencePersister:    &models.SessionPreferencePersister{DB: dbHandler},
+-			UserCapabilitiesPersister:     &models.UserCapabilitiesPersister{DB: dbHandler},
+-			ProviderVersion:               version,
+-			SmiResultPersister:            &models.SMIResultsPersister{DB: dbHandler},
+-			GenericPersister:              dbHandler,
+-			EventsPersister:               &models.EventsPersister{DB: dbHandler, Log: log},
+-			Log:                           log,
+-			CookieDuration:                24 * time.Hour,
+-			MeshsyncDefaultDeploymentMode: meshsyncDefaultDeploymentMode,
+-		}
+-
+-		// Initialize stamps the minimum addressable metadata
+-		// (ProviderType, ProviderURL, fallback ProviderName=host) so the
+-		// provider is renderable in /api/providers immediately. The
+-		// capabilities HTTP probe runs later, concurrently, via
+-		// ProviderTracker.VerifyAll - a single unreachable remote can no
+-		// longer block server startup or the provider chooser.
+-		cp.Initialize()
+-
+-		// Pick a registration key that survives two failure modes:
+-		//   1. /capabilities has not been probed yet (or will fail at
+-		//      probe time), so cp.Name() is the URL host fallback that
+-		//      Initialize stamps. Two remotes sharing the same host
+-		//      would collide - the parsed URL keeps each addressable.
+-		//   2. Two configured URLs report the SAME canonical name from
+-		//      /capabilities once the probe lands (for example, both
+-		//      cloud.meshery.io and cloud.acme.io currently return
+-		//      "Meshery"). Since we now key by the host-fallback name
+-		//      before the probe, the name collision shows up later, in
+-		//      VerifyAll; but at registration time we already disambiguate
+-		//      by URL host so both entries reach the tracker.
+-		// On collision (same host or same fallback name) we re-key the
+-		// earlier entry by its URL host and let the new entry claim the
+-		// canonical name. This preserves the historical "last URL wins
+-		// the canonical name" routing that integrations rely on (e.g.
+-		// tokens minted against cloud.acme.io expect the cookie value
+-		// "Meshery" to resolve to cloud.acme.io regardless of the
+-		// iteration order of PROVIDER_BASE_URLS), while still giving the
+-		// re-keyed provider an addressable home in /api/providers.
+-		key := cp.Name()
+-		if key == "" {
+-			key = parsedURL.Host
+-			log.Warnf("remote provider at %q produced an empty Name() after Initialize; registering it under host %q so it remains addressable.", providerurl, key)
+-		}
+-		if existing, ok := provs[key]; ok {
+-			existingHost := existing.GetProviderURL()
+-			if u, err := url.Parse(existingHost); err == nil && u.Host != "" {
+-				existingHost = u.Host
+-			}
+-			log.Warnf("provider name collision: %q is already registered for %q; re-keying the earlier entry as %q so both remain addressable, and giving the canonical name %q to %q. Ensure each remote provider's /capabilities returns a unique providerName.", key, existing.GetProviderURL(), existingHost, key, providerurl)
+-			provs[existingHost] = existing
+-			delete(provs, key)
+-		}
+-		provs[key] = cp
+-	}
++	registerRemoteProviders(provs, RemoteProviderURLs, dbHandler, log, version, meshsyncDefaultDeploymentMode)
+ 
+ 	// Resolve PROVIDER before the tracker is built so an enforced remote
+ 	// can drop Local (and any other remotes) from the registration map.
+```
+
+**File**: `server/cmd/provider_registration.go` (added, +150/-0)
+```diff
+@@ -0,0 +1,150 @@
++package main
++
++import (
++	"net/url"
++	"strings"
++	"time"
++
++	"github.com/meshery/meshery/server/models"
++	"github.com/meshery/meshery/server/models/connections"
++	"github.com/meshery/meshkit/database"
++	"github.com/meshery/meshkit/logger"
++)
++
++func normalizeRemoteProviderURL(raw string) string {
++	return models.NormalizeRemoteProviderURL(raw)
++}
++
++func isolatedCookieBase(normalizedURL string) string {
++	return url.QueryEscape(normalizedURL)
++}
++
++func findRegisteredRemoteByURL(provs map[string]models.Provider, targetURL string) (string, bool) {
++	normalizedTarget := normalizeRemoteProviderURL(targetURL)
++	for key, p := range provs {
++		rp, ok := p.(*models.RemoteProvider)
++		if !ok || rp == nil {
++			continue
++		}
++		configuredURL := rp.RemoteProviderURL
++		if configuredURL == "" {
++			configuredURL = rp.GetProviderURL()
++		}
++		if normalizeRemoteProviderURL(configuredURL) == normalizedTarget {
++			return key, true
++		}
++	}
++	return "", false
++}
++
++// registerRemoteProviders initializes and registers every valid remote
++// provider URL in remoteProviderURLs into provs. Entries without a scheme and
++// host (such as relative URLs) are logged and skipped; valid URLs are
++// normalized via normalizeRemoteProviderURL, and duplicate normalized URLs are
++// skipped.
++//
++// When two distinct configured URLs produce the same registration key (either
++// because both share the same host fallback from Initialize, or because both
++// advertise the same canonical providerName), the earlier entry is re-keyed to
++// an unused fallback key (its URL host when distinct and untaken, otherwise
++// its normalized URL) before the new entry claims key. That preserves "last URL
++// wins the canonical key" routing without deleting or overwriting earlier
++// entries when the host key is already taken. Registered remotes that share a
++// normalized hostname also receive isolated SessionName and RefCookieName
++// values derived from their normalized URLs.
++func registerRemoteProviders(
++	provs map[string]models.Provider,
++	remoteProviderURLs []string,
++	dbHandler *database.Handler,
++	log logger.Handler,
++	providerVersion string,
++	meshsyncDefaultDeploymentMode connections.MeshsyncDeploymentMode,
++) {
++	for _, providerurl := range remoteProviderURLs {
++		parsedURL, err := url.Parse(providerurl)
++		if err != nil || parsedURL.Scheme == "" || parsedURL.Host == "" {
++			log.Error(ErrInvalidURLSkippingProvider(providerurl))
++			continue
++		}
++		normalizedURL := normalizeRemoteProviderURL(parsedURL.String())
++		if normParsed, normErr := url.Parse(normalizedURL); normErr == nil && normParsed.Scheme != "" && normParsed.Host != "" {
++			parsedURL = normParsed
++		}
++		if _, exists := findRegisteredRemoteByURL(provs, parsedURL.String()); exists {
++			continue
++		}
++		cp := &models.RemoteProvider{
++			RemoteProviderURL:             parsedURL.String(),
++			RefCookieName:                 parsedURL.Host + "_ref",
++			SessionName:                   parsedURL.Host,
++			TokenStore:                    make(map[string]string),
++			LoginCookieDuration:           1 * time.Hour,
++			SessionPreferencePersister:    &models.SessionPreferencePersister{DB: dbHandler},
++			UserCapabilitiesPersister:     &models.UserCapabilitiesPersister{DB: dbHandler},
++			ProviderVersion:               providerVersion,
++			SmiResultPersister:            &models.SMIResultsPersister{DB: dbHandler},
++			GenericPersister:              dbHandler,
++			EventsPersister:               &models.EventsPersister{DB: dbHandler, Log: log},
++			Log:                           log,
++			CookieDuration:                24 * time.Hour,
++			MeshsyncDefaultDeploymentMode: meshsyncDefaultDeploymentMode,
++		}
++
++		// Initialize stamps the minimum addressable metadata
++		// (ProviderType, ProviderURL, fallback ProviderName=host) so the
++		// provider is renderable in /api/providers immediately. The
++		// capabilities HTTP probe runs later, concurrently, via
++		// ProviderTracker.VerifyAll - a single unreachable remote can no
++		// longer block server startup or the provider chooser.
++		cp.Initialize()
++
++		key := cp.Name()
++		if key == "" {
++			key = parsedURL.Host
++			log.Warnf("remote provider at %q produced an empty Name() after Initialize; registering it under host %q so it remains addressable.", providerurl, key)
++		}
++		if existing, ok := provs[key]; ok && existing.GetProviderURL() != parsedURL.String() {
++			rekey := existing.GetProviderURL()
++			if u, err := url.Parse(rekey); err == nil && u.Host != "" && u.Host != key {
++				if _, taken := provs[u.Host]; !taken {
++					rekey = u.Host
++				}
++			}
++			log.Warnf("provider name collision: %q is already registered for %q; re-keying the earlier entry as %q so both remain addressable, and giving the canonical name %q to %q. Ensure each remote provider's /capabilities returns a unique providerName.", key, existing.GetProviderURL(), rekey, key, providerurl)
++			delete(provs, key)
++			if rekey != key {
++				provs[rekey] = existing
++
+```
+
+**File**: `server/cmd/provider_registration_review_test.go` (added, +153/-0)
+```diff
+@@ -0,0 +1,153 @@
++package main
++
++import (
++	"context"
++	"net/http"
++	"net/http/httptest"
++	"testing"
++
++	"github.com/meshery/meshery/server/models"
++	"github.com/meshery/meshkit/logger"
++)
++
++func TestNormalizeRemoteProviderURL_DefaultsAndStripping(t *testing.T) {
++	cases := []struct {
++		name string
++		in   string
++		want string
++	}{
++		{name: "https default port", in: "https://Cloud.Example.COM:443/team-a/", want: "https://cloud.example.com/team-a"},
++		{name: "http default port", in: "http://Cloud.Example.COM:80/team-a/", want: "http://cloud.example.com/team-a"},
++		{name: "query stripped", in: "https://cloud.example.com/team-a?foo=bar", want: "https://cloud.example.com/team-a"},
++		{name: "bare trailing query", in: "https://cloud.example.com/team-a?", want: "https://cloud.example.com/team-a"},
++		{name: "escaped trailing slash preserved", in: "https://cloud.example.com/team%2Fa%2F", want: "https://cloud.example.com/team%2Fa%2F"},
++		{name: "literal trailing slash trimmed with escaped slash", in: "https://cloud.example.com/team%2Fa/", want: "https://cloud.example.com/team%2Fa"},
++		{name: "fragment stripped", in: "https://cloud.example.com/team-a#section", want: "https://cloud.example.com/team-a"},
++		{name: "non-default port kept", in: "https://cloud.example.com:8443/team-a/", want: "https://cloud.example.com:8443/team-a"},
++	}
++	for _, tc := range cases {
++		t.Run(tc.name, func(t *testing.T) {
++			if got := normalizeRemoteProviderURL(tc.in); got != tc.want {
++				t.Fatalf("normalizeRemoteProviderURL(%q) = %q, want %q", tc.in, got, tc.want)
++			}
++		})
++	}
++}
++
++func TestRegisterRemoteProviders_SkipsRelativeURLs(t *testing.T) {
++	log, err := logger.New("test", logger.Options{Format: logger.SyslogLogFormat})
++	if err != nil {
++		t.Fatalf("logger.New: %v", err)
++	}
++	provs := map[string]models.Provider{}
++	registerRemoteProviders(provs, []string{"cloud.example.com/team-a", "/relative/only"}, nil, log, "v1.0.0", "")
++	if len(provs) != 0 {
++		t.Fatalf("expected 0 providers registered for relative URLs, got %d: %v", len(provs), provs)
++	}
++}
++
++func TestRegisterRemoteProviders_SameHostSessionIsolation(t *testing.T) {
++	log, err := logger.New("test", logger.Options{Format: logger.SyslogLogFormat})
++	if err != nil {
++		t.Fatalf("logger.New: %v", err)
++	}
++	cases := []struct {
++		name string
++		urls []string
++	}{
++		{
++			name: "same host different paths",
++			urls: []string{
++				"https://cloud.example.com/team-a",
++				"https://cloud.example.com/team-b",
++			},
++		},
++		{
++			name: "explicit default https port and implicit port",
++			urls: []string{
++				"https://cloud.example.com:443/team-a",
++				"https://cloud.example.com/team-b",
++			},
++		},
++		{
++			name: "non-default port and default port on same hostname",
++			urls: []string{
++				"https://cloud.example.com:8443/team-a",
++				"https://cloud.example.com/team-b",
++			},
++		},
++		{
++			name: "explicit default http port and case-differing host",
++			urls: []string{
++				"http://Cloud.Example.COM:80/team-a",
++				"http://cloud.example.com/team-b",
++			},
++		},
++	}
++	for _, tc := range cases {
++		t.Run(tc.name, func(t *testing.T) {
++			provs := map[string]models.Provider{}
++			registerRemoteProviders(provs, tc.urls, nil, log, "v1.0.0", "")
++			if len(provs) != len(tc.urls) {
++				t.Fatalf("expected %d providers, got %d", len(tc.urls), len(provs))
++			}
++			sessions := map[string]bool{}
++			refs := map[string]bool{}
++			for _, p := range provs {
++				rp := p.(*models.RemoteProvider)
++				if sessions[rp.SessionName] {
++					t.Fatalf("duplicate SessionName %q", rp.SessionName)
++				}
++				if refs[rp.RefCookieName] {
++					t.Fatalf("duplicate RefCookieName %q", rp.RefCookieName)
++				}
++				sessions[rp.SessionName] = true
++				refs[rp.RefCookieName] = true
++
++				rec := httptest.NewRecorder()
++				http.SetCookie(rec, &http.Cookie{
++					Name:  rp.RefCookieName,
++					Value: "refval",
++					Path:  "/",
++				})
++				resp := rec.Result()
++				_ = resp.Body.Close()
++				if len(resp.Cookies()) != 1 || resp.Cookies()[0].Name != rp.RefCookieName {
++					t.Fatalf("net/http.SetCookie rejected RefCookieName %q: got cookies %v", rp.RefCookieName, resp.Cookies())
++				}
++			}
++		})
++	}
++}
++
++func TestRegisterRemoteProviders_NormalizesStoredURLAndEnforcedResolution(t *testing.T) {
++	log, err := logger.New("test", logger.Options{Format: logger.SyslogLogFormat})
++	if err != nil {
++		t.Fatalf("logger.New: %v", err)
++	}
++	provs := map[string]models.Provider{}
++	registerRemoteProviders(provs, []string{
++		"https://Cloud.Example.COM:443/team-a?foo=bar#frag",
++		"https://cloud.example.com/team-b",
++		"https://cloud.example.com/team-a/",
++	}, nil, log, "v1.0.0", "")
++
++	if len(provs) != 2 {
++		t.Fatalf("expected 2 deduplicated providers, got %d: %v", len(provs), provs)
++	}
++	rekeyed, ok := provs["https://cloud.example.com/team-a"].(*models.RemoteProvider)
++	if !ok {
++		t.Fatalf("expected normalized re-keyed provider at https://cloud.example.com/team-a, got %v", provs)
++	}
++	if re
+```
+
+**File**: `server/cmd/provider_registration_test.go` (added, +241/-0)
+```diff
+@@ -0,0 +1,241 @@
++package main
++
++import (
++	"context"
++	"testing"
++
++	"github.com/meshery/meshery/server/models"
++	"github.com/meshery/meshery/server/models/connections"
++	"github.com/meshery/meshkit/logger"
++)
++
++func TestRegisterRemoteProviders(t *testing.T) {
++	log, err := logger.New("test", logger.Options{})
++	if err != nil {
++		t.Fatalf("failed to create test logger: %v", err)
++	}
++
++	tests := []struct {
++		name         string
++		urls         []string
++		wantKeysURLs map[string]string
++	}{
++		{
++			name: "distinct hosts register under their respective host keys",
++			urls: []string{
++				"https://cloud.meshery.io",
++				"https://cloud.layer5.io",
++			},
++			wantKeysURLs: map[string]string{
++				"cloud.meshery.io": "https://cloud.meshery.io",
++				"cloud.layer5.io":  "https://cloud.layer5.io",
++			},
++		},
++		{
++			name: "same host with distinct paths preserves both providers without deleting earlier entry",
++			urls: []string{
++				"https://cloud.example.com/team-a",
++				"https://cloud.example.com/team-b",
++			},
++			wantKeysURLs: map[string]string{
++				"https://cloud.example.com/team-a": "https://cloud.example.com/team-a",
++				"cloud.example.com":                "https://cloud.example.com/team-b",
++			},
++		},
++		{
++			name: "three URLs on same host preserve all three entries",
++			urls: []string{
++				"https://cloud.example.com/team-a",
++				"https://cloud.example.com/team-b",
++				"https://cloud.example.com/team-c",
++			},
++			wantKeysURLs: map[string]string{
++				"https://cloud.example.com/team-a": "https://cloud.example.com/team-a",
++				"https://cloud.example.com/team-b": "https://cloud.example.com/team-b",
++				"cloud.example.com":                "https://cloud.example.com/team-c",
++			},
++		},
++		{
++			name: "duplicate identical URL deduplicates cleanly without self-deletion",
++			urls: []string{
++				"https://cloud.example.com/team-a",
++				"https://cloud.example.com/team-a",
++			},
++			wantKeysURLs: map[string]string{
++				"cloud.example.com": "https://cloud.example.com/team-a",
++			},
++		},
++		{
++			name: "non-consecutive duplicate URL after same-host collision is deduplicated",
++			urls: []string{
++				"https://cloud.example.com/team-a",
++				"https://cloud.example.com/team-b",
++				"https://cloud.example.com/team-a",
++			},
++			wantKeysURLs: map[string]string{
++				"https://cloud.example.com/team-a": "https://cloud.example.com/team-a",
++				"cloud.example.com":                "https://cloud.example.com/team-b",
++			},
++		},
++		{
++			name: "non-consecutive duplicate URL with trailing slash is deduplicated",
++			urls: []string{
++				"https://cloud.example.com/team-a",
++				"https://cloud.example.com/team-b",
++				"https://cloud.example.com/team-a/",
++			},
++			wantKeysURLs: map[string]string{
++				"https://cloud.example.com/team-a": "https://cloud.example.com/team-a",
++				"cloud.example.com":                "https://cloud.example.com/team-b",
++			},
++		},
++		{
++			name: "invalid URL is skipped while valid neighbors still register",
++			urls: []string{
++				"http://[::1]:namedport",
++				"https://cloud.example.com/valid",
++			},
++			wantKeysURLs: map[string]string{
++				"cloud.example.com": "https://cloud.example.com/valid",
++			},
++		},
++	}
++
++	for _, tc := range tests {
++		t.Run(tc.name, func(t *testing.T) {
++			provs := map[string]models.Provider{}
++			registerRemoteProviders(
++				provs,
++				tc.urls,
++				nil,
++				log,
++				"test-version",
++				connections.MeshsyncDeploymentModeDefault,
++			)
++
++			if len(provs) != len(tc.wantKeysURLs) {
++				t.Fatalf("registered provider count = %d, want %d (provs=%v)", len(provs), len(tc.wantKeysURLs), provs)
++			}
++
++			for wantKey, wantURL := range tc.wantKeysURLs {
++				got, ok := provs[wantKey]
++				if !ok {
++					t.Errorf("missing expected provider key %q in provs=%v", wantKey, provs)
++					continue
++				}
++				if got.GetProviderURL() != wantURL {
++					t.Errorf("provs[%q].GetProviderURL() = %q, want %q", wantKey, got.GetProviderURL(), wantURL)
++				}
++			}
++
++			tracker := models.NewProviderTracker(provs, log)
++			snap := tracker.Snapshot()
++			if len(snap) != len(tc.wantKeysURLs) {
++				t.Fatalf("ProviderTracker snapshot size = %d, want %d", len(snap), len(tc.wantKeysURLs))
++			}
++		})
++	}
++}
++
++func TestRegisterRemoteProviders_EnforcedProviderResolution(t *testing.T) {
++	log, err := logger.New("test", logger.Options{})
++	if err != nil {
++		t.Fatalf("failed to create test logger: %v", err)
++	}
++
++	provs := map[string]models.Provider{}
++	registerRemoteProviders(
++		provs,
++		[]string{
++			"https://cloud.example.com/team-a",
++			"https://cloud.example.com/team-b",
++		},
++		nil,
++		log,
++		"test-version",
++		connections.MeshsyncDeploymentModeDefault,
++	)
++
++	resolvedKey, err := models.ResolveProviderKeyWithProbe(context.Background(), "https://cloud.example.com/team-a", provs)
++	if err != nil {
++		t.Fatalf("ResolveProviderKeyWithProbe failed for re-keyed provider URL: %v", err)
++	}
++	if resolvedKey != "https://cloud.example.com/team-a" {
++		t
+```
+
+**File**: `server/handlers/middlewares.go` (modified, +1/-1)
+```diff
+@@ -213,7 +213,7 @@ func resolveProviderName(req *http.Request, cookieName, enforcedProvider string)
+ 	}
+ 	var name string
+ 	if ck, err := req.Cookie(cookieName); err == nil && ck.Value != "" {
+-		name = ck.Value
++		name = models.DecodeProviderCookieValue(ck.Value)
+ 	} else if hdr := req.Header.Get(cookieName); hdr != "" {
+ 		name = hdr
+ 	} else if q := req.URL.Query().Get(providerQParamName); q != "" {
 ```
 
 ---
 
-### Incident Patch 2: `2d31e682` (2026-12-03)
-**Commit Message**: Merge pull request #24775 from purnimaraj864-star/fix/docs-build-and-release-bugs
+### Incident Patch 2: `0497ff08` (2026-12-17)
+**Commit Message**: fix(server): preserve escaped path separators and normalize default ports in exact provider matching
 
-[Docs] Fix broken links, typos, and phrasing in build-and-release guide
+Signed-off-by: Nishant Singh <[REDACTED_EMAIL]>
 
-**File**: `docs/content/en/project/contributing/build-and-release.md` (modified, +7/-7)
+**File**: `server/cmd/provider_registration_review_test.go` (modified, +2/-0)
 ```diff
-@@ -25,9 +25,9 @@ Artifacts produced in the build processes are published and persisted in differe
- | ---------- | ----------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
- | Docker Hub | Meshery                                         | [https://hub.docker.com/r/meshery/meshery](https://hub.docker.com/r/meshery/meshery)                                   |
- | GitHub     | mesheryctl                                      | [https://github.com/meshery/meshery/releases](https://github.com/meshery/meshery/releases)                         |
--| Docker Hub | Meshery Adapter for \<adapter-name\>            | https://hub.docker.com/r/meshery/meshery-\<adapter-name>\>                                                             |
-+| Docker Hub | Meshery Adapter for \<adapter-name\>            | https://hub.docker.com/r/meshery/meshery-\<adapter-name\>                                                             |
- | Docs       | Meshery Documentation                           | [https://docs.meshery.io](https://docs.meshery.io)                                                                   |
--| GitHub     | [Cloud Native Performance](https://smp-spec.io) | [https://github.com/service-mesh-performance](https://github.com/service-mesh-performance/service-mesh-performance)         |
-+| GitHub     | [Cloud Native Performance](https://smp-spec.io) | [https://github.com/service-mesh-performance/service-mesh-performance](https://github.com/service-mesh-performance/service-mesh-performance)         |
- | Github     | Helm charts                                     | [https://github.com/meshery/meshery.io/tree/master/charts](https://github.com/meshery/meshery.io/tree/master/charts) |
+@@ -20,6 +20,8 @@ func TestNormalizeRemoteProviderURL_DefaultsAndStripping(t *testing.T) {
+ 		{name: "http default port", in: "http://Cloud.Example.COM:80/team-a/", want: "http://cloud.example.com/team-a"},
+ 		{name: "query stripped", in: "https://cloud.example.com/team-a?foo=bar", want: "https://cloud.example.com/team-a"},
+ 		{name: "bare trailing query", in: "https://cloud.example.com/team-a?", want: "https://cloud.example.com/team-a"},
++		{name: "escaped trailing slash preserved", in: "https://cloud.example.com/team%2Fa%2F", want: "https://cloud.example.com/team%2Fa%2F"},
++		{name: "literal trailing slash trimmed with escaped slash", in: "https://cloud.example.com/team%2Fa/", want: "https://cloud.example.com/team%2Fa"},
+ 		{name: "fragment stripped", in: "https://cloud.example.com/team-a#section", want: "https://cloud.example.com/team-a"},
+ 		{name: "non-default port kept", in: "https://cloud.example.com:8443/team-a/", want: "https://cloud.example.com:8443/team-a"},
+ 	}
+```
+
+**File**: `server/models/provider_review_fixes_test.go` (modified, +4/-0)
+```diff
+@@ -95,6 +95,10 @@ func TestMatchProviderKeys_ExactConfiguredURLPrecedence(t *testing.T) {
+ 	if len(keys) != 1 || keys[0] != "cloud.example.com" {
+ 		t.Fatalf("matchProviderKeys returned %v, want [cloud.example.com]", keys)
+ 	}
++	keys = matchProviderKeys("https://cloud.example.com:443/team-a", provs)
++	if len(keys) != 1 || keys[0] != "cloud.example.com" {
++		t.Fatalf("matchProviderKeys with default port returned %v, want [cloud.example.com]", keys)
++	}
+ }
  
- ## Secrets
-@@ -146,7 +146,7 @@ tests in adapters are end-to-end tests and use patternfile. The reusable workflo
- ### Pre-requisite for referencing this workflow
- 
- 1. Using actions/upload-artifact@v2 a patternfile has to be uploaded as an artifact with the name as "patternfile".
--2. The name of the uploaded patterfile should be passed in
-+2. The name of the uploaded patternfile should be passed in
- 
- ---
- 
-@@ -300,7 +300,7 @@ The same job additionally runs `install/scripts/check-operator-chart-appversions
- 
- ### Release Helm Charts to Github and Artifact Hub
- 
--New Meshery Helm charts are published upon trigger of a release event in the `meshery/meshery` repo. New versions of Meshery's Helm charts are published to [Meshery's Helm charts release page](https://github.com/meshery/meshery.io/tree/master/charts). [Artifact Hub] (https://artifacthub.io/packages/helm/meshery/meshery) syncs with these updated Meshery Helm charts.
-+New Meshery Helm charts are published upon trigger of a release event in the `meshery/meshery` repo. New versions of Meshery's Helm charts are published to [Meshery's Helm charts release page](https://github.com/meshery/meshery.io/tree/master/charts). [Artifact Hub](https://artifacthub.io/packages/helm/meshery/meshery) syncs with these updated Meshery Helm charts.
- 
- ## Release Versioning
- 
-@@ -498,11 +498,11 @@ Users can use mesheryctl to switch between release channels, e.g. `mesheryctl sy
- 
- #### Viewing Release Channel and Version Information in Meshery UI
- 
--Users are shown their Meshery deployment’s release channel subscription enient new setting in the Preferences area of the Meshery UI, so that people can alternatively use the UI to switch between channels if they like. Version numbers for Meshery adapters are also shown in the UI.
-+Users are shown their Meshery deployment’s release channel subscription setting in the Preferences area of the Meshery UI, so that people can alternatively use the UI to switch between channels if they like. Version numbers for Meshery adapters are also shown in the UI.
- 
- ## Release Cadence
- 
--Minor releases of the Meshery project are release frequently (on a monthly basis on average) with patch releases made on-demand in-between those times. The project does not have long term releases that are sustained with bug fixes, yet. Bug fixes and patches will be released as needed on the latest release version.
-+Minor releases of the Meshery project are released frequently (on a monthly basis on average) with patch releases made on demand in between those times. The project does not have long-term releases that are sustained with bug fixes, yet. Bug fixes and patches will be released as needed on the latest release version.
- 
- ### Release Support
- 
-@@ -514,7 +514,7 @@ Project focuses on functionality, quality and adoption, while retaining the flex
- 
- #### Post v1.0
- 
--Once a 1.0 release has been made, Around once a month or so, the project maintainers will take one of these daily builds and run it through a number of additional qualification tests and tag the build as a Stable release. Around once a quarter or so, the project maintainers take one of these Stable releases, run through 
+ func TestMatchProviderKeys_DefaultPortAndQueryNormalization(t *testing.T) {
+```
+
+**File**: `server/models/providers.go` (modified, +13/-3)
+```diff
+@@ -424,7 +424,17 @@ func NormalizeRemoteProviderURL(raw string) string {
+ 		u.RawQuery = ""
+ 		u.ForceQuery = false
+ 		u.Fragment = ""
+-		u.Path = strings.TrimRight(u.Path, "/")
++		escapedPath := strings.TrimRight(u.EscapedPath(), "/")
++		if unescaped, err := url.PathUnescape(escapedPath); err == nil {
++			u.Path = unescaped
++			if escapedPath == unescaped {
++				u.RawPath = ""
++			} else {
++				u.RawPath = escapedPath
++			}
++		} else {
++			u.Path = strings.TrimRight(u.Path, "/")
++		}
+ 		return u.String()
+ 	}
+ 	return trimmed
+@@ -523,12 +533,12 @@ func matchProviderKeys(provider string, supportedProviders map[string]Provider)
+ 	if _, ok := supportedProviders[provider]; ok {
+ 		return []string{provider}
+ 	}
+-	trimmedCandidate := strings.TrimRight(strings.TrimSpace(provider), "/")
++	trimmedCandidate := NormalizeRemoteProviderURL(provider)
+ 	var configuredExact, configured, advertised, named []string
+ 	for key, p := range supportedProviders {
+ 		props := p.GetProviderProperties()
+ 		configuredURL, advertisedURL := remoteAddresses(p)
+-		trimmedConfigured := strings.TrimRight(strings.TrimSpace(configuredURL), "/")
++		trimmedConfigured := NormalizeRemoteProviderURL(configuredURL)
+ 		switch {
+ 		case trimmedCandidate != "" && trimmedConfigured == trimmedCandidate:
+ 			configuredExact = append(configuredExact, key)
 ```
 
 ---
 
-### Incident Patch 3: `96d16bfb` (2026-12-03)
-**Commit Message**: Merge pull request #21665 from Salmaan-M/fix/perf-config-mesh-schema
+### Incident Patch 3: `398c9a3c` (2026-12-17)
+**Commit Message**: fix(server): clear ForceQuery on URL normalization and encode percent signs in provider cookies
 
-**File**: `.github/integration-test-config.yaml` (modified, +2/-4)
+Signed-off-by: Nishant Singh <[REDACTED_EMAIL]>
+
+**File**: `server/cmd/provider_registration_review_test.go` (modified, +1/-0)
 ```diff
-@@ -22,7 +22,5 @@ test:
-         - 'https://meshery.io'
-   duration: 2s
+@@ -19,6 +19,7 @@ func TestNormalizeRemoteProviderURL_DefaultsAndStripping(t *testing.T) {
+ 		{name: "https default port", in: "https://Cloud.Example.COM:443/team-a/", want: "https://cloud.example.com/team-a"},
+ 		{name: "http default port", in: "http://Cloud.Example.COM:80/team-a/", want: "http://cloud.example.com/team-a"},
+ 		{name: "query stripped", in: "https://cloud.example.com/team-a?foo=bar", want: "https://cloud.example.com/team-a"},
++		{name: "bare trailing query", in: "https://cloud.example.com/team-a?", want: "https://cloud.example.com/team-a"},
+ 		{name: "fragment stripped", in: "https://cloud.example.com/team-a#section", want: "https://cloud.example.com/team-a"},
+ 		{name: "non-default port kept", in: "https://cloud.example.com:8443/team-a/", want: "https://cloud.example.com:8443/team-a"},
+ 	}
+```
+
+**File**: `server/models/provider_review_fixes_test.go` (modified, +5/-0)
+```diff
+@@ -28,6 +28,11 @@ func TestEncodeDecodeProviderCookieValue(t *testing.T) {
+ 			in:          "cloud.example.com",
+ 			wantEncoded: "cloud.example.com",
+ 		},
++		{
++			name:        "plain key with percent escape",
++			in:          "Foo%20Bar",
++			wantEncoded: "Foo%2520Bar",
++		},
+ 	}
  
--# Service mesh under test in Service Mesh Performance Spec format
--# See: https://github.com/service-mesh-performance/service-mesh-performance/blob/master/protos/service_mesh.proto
--mesh:
--  type: 3
-+# Meshery Registry model name under test
-+mesh: istio
+ 	for _, tc := range cases {
+```
+
+**File**: `server/models/providers.go` (modified, +1/-0)
+```diff
+@@ -422,6 +422,7 @@ func NormalizeRemoteProviderURL(raw string) string {
+ 			u.Host = host
+ 		}
+ 		u.RawQuery = ""
++		u.ForceQuery = false
+ 		u.Fragment = ""
+ 		u.Path = strings.TrimRight(u.Path, "/")
+ 		return u.String()
+```
+
+**File**: `server/models/remote_auth.go` (modified, +1/-1)
+```diff
+@@ -816,7 +816,7 @@ func unsetCookie(w http.ResponseWriter, name string) {
+ // ';' are not dropped by net/http when writing the meshery-provider cookie.
+ // Plain host-only keys are left untouched for backwards compatibility.
+ func EncodeProviderCookieValue(provider string) string {
+-	if strings.Contains(provider, "://") || strings.Contains(provider, ";") {
++	if strings.Contains(provider, "://") || strings.Contains(provider, ";") || strings.Contains(provider, "%") {
+ 		return url.QueryEscape(provider)
+ 	}
+ 	return provider
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #24900** (2026-12-03): [UI] Migrate Playwright E2E suite, page objects, and config to TypeScript (@Amansingh0807)
-- **PR #24896** (2026-12-03): fix(mesheryctl): respect --all=false in context view (@SachinyadavAug20)
-- **PR #24890** (2026-12-03): [Server] Handle missing metadata, empty cluster IDs, and nil DB in SelectivelyFetchNamespaces (@patelshivani2283-lab)
-- **PR #24881** (2026-12-02): [Docs] Add troubleshooting guidance for no-mistakes quality gate pitfalls (@AliRana30)
-- **PR #24876** (2026-12-02): [CI] Refresh archived meeting minutes after Discourse edits (@aakanshajagga14)
-- **PR #24872** (2026-12-02): [Docs] Fix the Network Policy Playground link in the relationships shortcode (@vamshi10296)
+- **PR #25822** (closed): [Docs] Fix broken #meshsync-deployment-mode anchor links in connection guides (@muskan-creates352)
+- **PR #25817** (2026-12-17): fix(ui): fix MesheryProgressBar snackbar lifecycle (@the-prince-oss)
+- **PR #25812** (2026-12-17): fix(server): preserve colliding same-host remote providers and normalize URLs (@Nixantsingh943)
+- **PR #25800** (2026-12-16): [Server] Dry run existing resources as an update (@Medhansh-741)
+- **PR #25796** (closed): fix(models): exclude soft-deleted environments in ConnectionPersister.GetConnections (@The-AnkitPatel)
+- **PR #25778** (2026-12-16): [Server] Fix SanitizeFileName slice-bounds panics and remove split allocations (@mystic-fae)
 
 ---
 
@@ -997,52 +1679,53 @@ Signed-off-by: Sachin Chandra Yadav <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. mesheryctl): revert unrelated meshery.yaml fixture change
+## X. Empirical Invariant Guard in Makefile
 
 **RULE**:
-When implementing operations in `mesheryctl/internal/cli/root/system/fixtures/.meshery/meshery.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in meshery/meshery. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Makefile`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in meshery/meshery. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `f4c0d739`: mesheryctl): revert unrelated meshery.yaml fixture change. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `4b4ad12e`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `mesheryctl/internal/cli/root/system/fixtures/.meshery/meshery.yaml`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `Makefile`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-            - PROVIDER_BASE_URLS=https://cloud.meshery.io,https://cloud.acme.io
-            - KUBECONFIG_FOLDER=/home/appuser/.kube
-        image: meshery/meshery:stable-latest
-        labels:
-            - com.centurylinklabs.watchtower.enable=true
-        ports:
-            - 9081:9081
-            - /var/run/docker.sock:/var/run/docker.sock
-        command: --label-enable
-version: "3"
+	go run main.go error.go instance_id.go provider_registration.go
+	GOPROXY=https://proxy.golang.org,direct GO111MODULE=on go build ./server/cmd/main.go ./server/cmd/error.go ./server/cmd/instance_id.go ./server/cmd/provider_registration.go
+	go run main.go error.go instance_id.go provider_registration.go;
+	go run main.go error.go instance_id.go provider_registration.go;
+	go run main.go error.go instance_id.go provider_registration.go;
+	go run main.go error.go instance_id.go provider_registration.go;
+	go run main.go error.go instance_id.go provider_registration.go;
+	go run main.go error.go instance_id.go provider_registration.go;
+	go run main.go error.go instance_id.go provider_registration.go;
+	go run main.go error.go instance_id.go provider_registration.go;
+	go run main.go error.go instance_id.go provider_registration.go;
+	go run main.go error.go instance_id.go provider_registration.go;
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-        image: meshery/meshery:stable-latest
-        labels:
-            - com.centurylinklabs.watchtower.enable=true
-            - PROVIDER_BASE_URLS=https://cloud.meshery.io,https://perf.smp-spec.io,https://cloud.layer5.io,https://platform.tata-consulting.co.uk,https://collab.eti.cisco.com,https://kickstart.metabit.com,https://provider.od10.in
-            - ADAPTER_URLS=meshery-istio:10000 meshery-linkerd:10001 meshery-consul:10002 meshery-nsm:10004 meshery-kuma:10007 meshery-traefik-mesh:10006 meshery-cilium:10012
-            - MESHERY_SERVER_CALLBACK_URL=
-            - PROVIDER=
-            - MESHERY_SERVER_CALLBACK_URL=
-            - PROVIDER=
-        ports:
-            - 9081:9081
-        command:
-            - --label-enable
+	go run main.go error.go instance_id.go
+	GOPROXY=https://proxy.golang.org,direct GO111MODULE=on go build ./server/cmd/main.go ./server/cmd/error.go ./server/cmd/instance_id.go
+	go run main.go error.go instance_id.go;
+	go run main.go error.go instance_id.go;
+	go run main.go error.go instance_id.go;
+	go run main.go error.go instance_id.go;
+	go run main.go error.go instance_id.go;
+	go run main.go error.go instance_id.go;
+	go run main.go error.go instance_id.go;
+	go run main.go error.go instance_id.go;
+	go run main.go error.go instance_id.go;
+	go run main.go error.go instance_id.go;
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f4c0d739` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `4b4ad12e` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

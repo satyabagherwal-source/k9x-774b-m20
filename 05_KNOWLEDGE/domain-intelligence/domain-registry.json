@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-17T06:31:42.097Z",
-  "total_records": 4259,
+  "last_updated": "2026-12-17T06:44:34.318Z",
+  "total_records": 4262,
   "domains": {
     "A": {
       "total": 46,
@@ -120,7 +120,7 @@
       ]
     },
     "D": {
-      "total": 1398,
+      "total": 1401,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1519,7 +1519,10 @@
         "DOM-D-8961C30A",
         "domain_intelligence-research-knowledge-intelligence-yvgude-lean-ctx-core-invariants",
         "domain_intelligence-research-knowledge-intelligence-yvgude-lean-ctx-learnings-core-invariants",
-        "DOM-D-D2BCC192"
+        "DOM-D-D2BCC192",
+        "domain_intelligence-research-knowledge-intelligence-ukisai-swift-qwen4-35b-a3b-gsq-rco-gguf-core-inv",
+        "DOM-D-FAF29C6C",
+        "domain_intelligence-research-knowledge-intelligence-hf-ukisai-swift-qwen4-35b-a3b-gsq-rco-gguf-learn"
       ]
     },
     "E": {
@@ -10363,10 +10366,10 @@
       "record_id": "domain_intelligence-architecture-intelligence-aleo-labs-protocol-snarkos-core-invariants",
       "domain_letter": "G",
       "title": "Architecture Intelligence: aleo-labs-protocol/snarkOS Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-provablehq-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-core-inv.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-aleo-labs-protocol-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-.md",
       "repository": "aleo-labs-protocol/snarkOS",
-      "content_hash": "55168ec1cd59fe389ab3c17ac481526493c7f86265d0e0a7275dfcd90c924297",
-      "created_at": "2026-12-17T03:44:41.844Z"
+      "content_hash": "6064d0679dee356114fb7e70882a5e8c6e3325f927fd080ebbe247c0bc29c1e4",
+      "created_at": "2026-12-17T06:43:50.947Z"
     },
     "DOM-D-7123D3B0": {
       "record_id": "DOM-D-7123D3B0",
@@ -15287,8 +15290,8 @@
       "title": "Research & Knowledge Intelligence: chatrlabs/Qwen-Image-2.1-Uncensored-Omni-Quantized Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-chatrlabs-qwen-image-2-1-uncensored-omni-quantized-research-knowledge-intelli.md",
       "repository": "chatrlabs/Qwen-Image-2.1-Uncensored-Omni-Quantized",
-      "content_hash": "2af90df56792afe612c70811f461507b419cee3be98049d4ef33802961c9c425",
-      "created_at": "2026-12-09T02:22:38.126Z"
+      "content_hash": "7a6374841c1fa7b1740622f57fd510d0c3b6804bd6e8cbdec8eb92141cb51e22",
+      "created_at": "2026-12-17T06:43:38.442Z"
     },
     "domain_intelligence-research-knowledge-intelligence-meta-llama-llama-2-7b-chat-hf-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-meta-llama-llama-2-7b-chat-hf-core-invariants",
@@ -15305,8 +15308,8 @@
       "title": "Research & Knowledge Intelligence: hf-chatrlabs-qwen-image-2.1-uncensored-omni-quantized-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-chatrlabs-qwen-image-2-1-uncensored-omni-quantized-learnings-research-knowled.md",
       "repository": "hf-chatrlabs-qwen-image-2.1-uncensored-omni-quantized-learnings",
-      "content_hash": "e55c5d6b219df4c38d91db95567f7b22d6ea84dfd1c3996ac76b8b6570052134",
-      "created_at": "2026-12-09T02:22:58.491Z"
+      "content_hash": "0c6d0f7eb7c060591d3a13345931c10f72fce571cc2187990a255e7ef7eaec90",
+      "created_at": "2026-12-17T06:44:30.314Z"
     },
     "DOM-J-2672FCA2": {
       "record_id": "DOM-J-2672FCA2",
@@ -49296,8 +49299,8 @@
       "title": "Quality & Verification Intelligence: meshery/meshery Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-meshery-meshery-quality-verification-intelligence-meshery-meshery-core-invariant.md",
       "repository": "meshery/meshery",
-      "content_hash": "1e0c7948ff3eb7b78034a3b4da40421f26e504284653db2748e4e8fca2056628",
-      "created_at": "2026-12-03T13:48:12.252Z"
+      "content_hash": "6776ebd4167080941016e8ede02b5f7fa00c7815b5b7f719fac2f2355f7fcfa9",
+      "created_at": "2026-12-17T06:43:49.029Z"
     },
     "domain_intelligence-quality-verification-intelligence-meshery-meshery-learnings-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-meshery-meshery-learnings-core-invariants",
@@ -49305,8 +49308,8 @@
       "title": "Quality & Verification Intelligence: meshery-meshery-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-meshery-meshery-learnings-quality-verification-intelligence-meshery-meshery-lear.md",
       "repository": "meshery-meshery-learnings",
-      "content_hash": "30cb7938ec9dcafaa25b1167e1694a039f8e57cf6e0e3990d603ed71a757e1dc",
-      "created_at": "2026-12-03T13:48:25.370Z"
+      "content_hash": "29eb955a29702787f997d0c7af166a09e5af9ec773c4c81c997eb9dab29ed488",
+      "created_at": "2026-12-17T06:44:34.318Z"
     },
     "DOM-D-ACBB63D0": {
       "record_id": "DOM-D-ACBB63D0",
@@ -76171,6 +76174,66 @@
       "confidence": 0.71,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-17T05:12:35.288Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-ukisai-swift-qwen4-35b-a3b-gsq-rco-gguf-core-inv": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-ukisai-swift-qwen4-35b-a3b-gsq-rco-gguf-core-inv",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: ukisai/Swift-Qwen4-35B-A3B-GSQ-RCO-GGUF Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ukisai-swift-qwen4-35b-a3b-gsq-rco-gguf-research-knowledge-intelligence-ukisa.md",
+      "repository": "ukisai/Swift-Qwen4-35B-A3B-GSQ-RCO-GGUF",
+      "content_hash": "0fbd196f7621fe1fe06a5fcd61465b3d90454a177db65d5715f6c86af0ad4029",
+      "created_at": "2026-12-17T06:43:35.649Z"
+    },
+    "DOM-D-FAF29C6C": {
+      "record_id": "DOM-D-FAF29C6C",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "D",
+          "id": "research_knowledge",
+          "name": "Research & Knowledge Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): ukisai/Swift-Qwen4-35B-A3B-GSQ-RCO-GGUF",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-ukisai-swift-qwen4-35b-a3b-gsq-rco-gguf-learnings.md`  \n> **Source**: huggingface ([https://huggingface.co/ukisai/Swift-Qwen4-35B-A3B-GSQ-RCO-GGUF](https://huggingface.co/ukisai/Swift-Qwen4-35B-A3B-GSQ-RCO-GGUF))  \n> **Source Version**: `hf-",
+      "content_hash": "51f8a3c4e99abc313f66c636114b843291e07fdffead0aac9c793ab5b0dfcf24",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-ukisai-swift-qwen4-35b-a3b-gsq-rco-gguf-learnings.md`  \n> **Source**: huggingface -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-ukisai-swift-qwen4-35b-a3b-gsq-rco-gguf-learnings.md`  \n> **Source**: huggingface",
+      "provenance": {
+        "source_uri": "project://hf-ukisai-swift-qwen4-35b-a3b-gsq-rco-gguf/hf-ukisai-swift-qwen4-35b-a3b-gsq-rco-gguf-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-17T06:43:54.587Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-ukisai-swift-qwen4-35b-a3b-gsq-rco-gguf)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of hf-ukisai-swift-qwen4-35b-a3b-gsq-rco-gguf"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "D"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.6,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-17T06:44:27.126Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-hf-ukisai-swift-qwen4-35b-a3b-gsq-rco-gguf-learn": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-hf-ukisai-swift-qwen4-35b-a3b-gsq-rco-gguf-learn",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: hf-ukisai-swift-qwen4-35b-a3b-gsq-rco-gguf-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ukisai-swift-qwen4-35b-a3b-gsq-rco-gguf-learnings-research-knowledge-intellig.md",
+      "repository": "hf-ukisai-swift-qwen4-35b-a3b-gsq-rco-gguf-learnings",
+      "content_hash": "914abf1bd087f3310b7119ff35a82e34275ff256ed1d29ce72cb785cb2c8b2dd",
+      "created_at": "2026-12-17T06:44:27.936Z"
     }
   }
 }

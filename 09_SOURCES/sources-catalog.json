@@ -1593,10 +1593,10 @@
     "repository": "aleo-labs-protocol/snarkOS",
     "platform": "github",
     "sourceUrl": "https://github.com/aleo-labs-protocol/snarkOS",
-    "sourceVersion": "a19c324f",
+    "sourceVersion": "d85ca18d",
     "license": "Apache-2.0",
-    "contentHash": "c9234d60bd75f8b8baa72c1eaf2333e069019618fd9a085c4184d724aa92d12f",
-    "lastHarvestedAt": "2026-12-15T20:24:36.708Z",
+    "contentHash": "f5911c4f4701436b93d4a7680c2c211cf35f2f9575ec96de2390e5f607df31bb",
+    "lastHarvestedAt": "2026-12-17T06:43:50.184Z",
     "learningId": "learn-github-aleo-labs-protocol-snarkos"
   },
   "volcengine-openviking": {
@@ -5003,10 +5003,10 @@
     "repository": "meshery/meshery",
     "platform": "github",
     "sourceUrl": "https://github.com/meshery/meshery",
-    "sourceVersion": "aff990f1",
+    "sourceVersion": "4b4ad12e",
     "license": "Apache-2.0",
-    "contentHash": "e7e513f584b2dd64f777cc06f40bf836009e2e71925dd7920fb079e81b6edb26",
-    "lastHarvestedAt": "2026-12-16T03:52:37.524Z",
+    "contentHash": "ede5cafa0cf7debc496b70f2d804b426ccf446a1e4d3a942c5978c3afdcf751c",
+    "lastHarvestedAt": "2026-12-17T06:43:48.079Z",
     "learningId": "learn-github-meshery-meshery"
   },
   "arangodb-arangodb": {
@@ -12495,8 +12495,8 @@
     "sourceUrl": "https://huggingface.co/chatrlabs/Qwen-Image-2.1-Uncensored-Omni-Quantized",
     "sourceVersion": "hf-chatrlabs-qwen-image-2.1-uncensored-omni-quantized",
     "license": "Open-Source",
-    "contentHash": "e7f0f8c769ebb0b0e4e3d4a59f15c9bc80afc18cfd70bf3d322ba8eea501a6d9",
-    "lastHarvestedAt": "2026-12-09T02:22:37.772Z",
+    "contentHash": "dce924eb2b1e5f93a2cee3b6a4126ee2f33894fd9fe06f121d92ed0bd8e3f100",
+    "lastHarvestedAt": "2026-12-17T06:43:38.014Z",
     "learningId": "learn-huggingface-chatrlabs-qwen-image-2-1-uncensored-omni-quantized"
   },
   "hf-edge0-edge0-145b-nvfp4": {
@@ -14978,5 +14978,15 @@
     "contentHash": "dfec0c0af4808c1641145c6671d245266fe7f7d546aa0ca7b29e1fdfd43dc4b4",
     "lastHarvestedAt": "2026-12-16T19:59:26.919Z",
     "learningId": "learn-huggingface-loyalai-loyal-6gb"
+  },
+  "hf-ukisai-swift-qwen4-35b-a3b-gsq-rco-gguf": {
+    "repository": "ukisai/Swift-Qwen4-35B-A3B-GSQ-RCO-GGUF",
+    "platform": "huggingface",
+    "sourceUrl": "https://huggingface.co/ukisai/Swift-Qwen4-35B-A3B-GSQ-RCO-GGUF",
+    "sourceVersion": "hf-ukisai-swift-qwen4-35b-a3b-gsq-rco-gguf",
+    "license": "Open-Source",
+    "contentHash": "8b12a204092f78a063d92cfe9eb8381e641cd5d5102ae77d908fa056b5cb40c4",
+    "lastHarvestedAt": "2026-12-17T06:43:35.213Z",
+    "learningId": "learn-huggingface-ukisai-swift-qwen4-35b-a3b-gsq-rco-gguf"
   }
 }

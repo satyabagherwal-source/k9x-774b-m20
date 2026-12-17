@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-17T06:31:41.771Z",
+  "last_updated": "2026-12-17T06:44:33.930Z",
   "directives": [
     {
       "id": "CD-001",
@@ -31205,14 +31205,14 @@
       "staged_date": "2026-11-18"
     },
     {
-      "id": "CD-QQE0",
+      "id": "CD-277U",
       "directive_title": "Empirical Invariant Guard in Makefile",
-      "source_repo": "krakend-krakend-ce-learnings",
+      "source_repo": "meshery-meshery-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-QQE0-empirical-invariant-guard-in-makefile.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-277U-empirical-invariant-guard-in-makefile.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
-      "date_staged": "2026-12-10",
+      "date_staged": "2026-12-17",
       "domain_letter": "D"
     },
     {
@@ -158874,11 +158874,11 @@
       "domain_letter": "G"
     },
     {
-      "id": "CD-MVLN",
+      "id": "CD-19S8",
       "directive_title": "allow manual debug devnets and check every validator log for panics",
       "source_repo": "aleo-labs-protocol/snarkOS",
       "source_commit": "d85ca18d",
-      "staged_file": "11_INBOX/candidate-directives/CD-MVLN-allow-manual-debug-devnets-and-check-every-validator-log-for-panics.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-19S8-allow-manual-debug-devnets-and-check-every-validator-log-for-panics.md",
       "status": "STAGED_FOR_REVIEW",
       "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
       "date_staged": "2026-12-17",
@@ -159369,6 +159369,24 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-17",
       "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-ABE01E",
+      "directive_title": "Forensic Learning Record (Deep Inspection): chatrlabs/Qwen-Image-2.1-Uncensored-Omni-Quantized",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "hf-chatrlabs-qwen-image-2.1-uncensored-omni-quantized",
+      "domain_letter": "M",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-ABE01E-forensic-learning-record-deep-inspection.md",
+      "staged_date": "2026-12-17"
+    },
+    {
+      "id": "CD-REV-C67456",
+      "directive_title": "Empirical Invariant Guard in Makefile",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "meshery-meshery",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-C67456-empirical-invariant-guard-in-makefile.md",
+      "staged_date": "2026-12-17"
     }
   ]
 }

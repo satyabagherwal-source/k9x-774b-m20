@@ -19660,3 +19660,8 @@
 | `CYCLE-20261217-L5NS` | `2026-12-17T06:31:18.760Z` | `meituan-longcat/LongCat-2.5` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-meituan-longcat-longcat-2.5-learnings.md` | Yes (`07361ac4...`) |
 | `CYCLE-20261217-LCWL` | `2026-12-17T06:31:28.149Z` | `crossplane/crossplane` | Commit diff / Patch analysis | `VERIFIED` | `Rule 8826` | Yes (`156e4d38...`) |
 | `CYCLE-20261217-LI4X` | `2026-12-17T06:31:34.929Z` | `lioensky/VCPToolBox` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14549` | Yes (`3e6c19a1...`) |
+| `CYCLE-20261217-0XWO` | `2026-12-17T06:43:35.208Z` | `ukisai/Swift-Qwen4-35B-A3B-GSQ-RCO-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-ukisai-swift-qwen4-35b-a3b-gsq-rco-gguf-learnings.md` | Yes (`8b12a204...`) |
+| `CYCLE-20261217-102H` | `2026-12-17T06:43:38.009Z` | `chatrlabs/Qwen-Image-2.1-Uncensored-Omni-Quantized` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-chatrlabs-qwen-image-2.1-uncensored-omni-quantized-learnings.md` | Yes (`dce924eb...`) |
+| `CYCLE-20261217-17U2` | `2026-12-17T06:43:48.074Z` | `meshery/meshery` | Commit diff / Patch analysis | `VERIFIED` | `Rule 9295` | Yes (`ede5cafa...`) |
+| `CYCLE-20261217-19GJ` | `2026-12-17T06:43:50.179Z` | `aleo-labs-protocol/snarkOS` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14529` | Yes (`f5911c4f...`) |
+| `CYCLE-2026-12-17-PROJ-EVOLVE` | `2026-12-17T06:44:27.216Z` | `hf-ukisai-swift-qwen4-35b-a3b-gsq-rco-gguf` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-FAF29C6C` [Domain D] | Yes (`51f8a3c4...`) |

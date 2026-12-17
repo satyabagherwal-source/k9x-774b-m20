@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-17T06:31:34.946Z",
+  "last_updated": "2026-12-17T06:43:50.194Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -2526,14 +2526,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-aleo-labs-protocol-snarkos",
-      "content_hash": "84535be9aa97ccaf4ac3b78cd38af6834a596be57249f176d63a716cd2d4c3ae",
-      "verified_at": "2026-12-17T03:44:40.902Z",
+      "content_hash": "f5911c4f4701436b93d4a7680c2c211cf35f2f9575ec96de2390e5f607df31bb",
+      "verified_at": "2026-12-17T06:43:50.194Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T03:44:40.902Z"
+      "last_updated": "2026-12-17T06:43:50.194Z"
     },
     "volcengine/OpenViking": {
       "repository": "volcengine/OpenViking",
@@ -7626,14 +7626,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-meshery-meshery",
-      "content_hash": "e7e513f584b2dd64f777cc06f40bf836009e2e71925dd7920fb079e81b6edb26",
-      "verified_at": "2026-12-16T03:52:37.535Z",
+      "content_hash": "ede5cafa0cf7debc496b70f2d804b426ccf446a1e4d3a942c5978c3afdcf751c",
+      "verified_at": "2026-12-17T06:43:48.089Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T03:52:37.535Z"
+      "last_updated": "2026-12-17T06:43:48.089Z"
     },
     "arangodb/arangodb": {
       "repository": "arangodb/arangodb",
@@ -18801,14 +18801,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-chatrlabs-qwen-image-2-1-uncensored-omni-quantized",
-      "content_hash": "e7f0f8c769ebb0b0e4e3d4a59f15c9bc80afc18cfd70bf3d322ba8eea501a6d9",
-      "verified_at": "2026-12-09T02:22:37.783Z",
+      "content_hash": "dce924eb2b1e5f93a2cee3b6a4126ee2f33894fd9fe06f121d92ed0bd8e3f100",
+      "verified_at": "2026-12-17T06:43:38.032Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T02:22:37.783Z"
+      "last_updated": "2026-12-17T06:43:38.032Z"
     },
     "Edge0/Edge0-145B-NVFP4": {
       "repository": "Edge0/Edge0-145B-NVFP4",
@@ -22679,6 +22679,21 @@
       "brain_readback": true,
       "knowledge_index_updated": true,
       "last_updated": "2026-12-16T19:59:26.940Z"
+    },
+    "ukisai/Swift-Qwen4-35B-A3B-GSQ-RCO-GGUF": {
+      "repository": "ukisai/Swift-Qwen4-35B-A3B-GSQ-RCO-GGUF",
+      "pipeline_mode": "CLOUD_HARVEST",
+      "stage": "VERIFIED",
+      "status": "VERIFIED_LEARNING",
+      "learning_id": "learn-huggingface-ukisai-swift-qwen4-35b-a3b-gsq-rco-gguf",
+      "content_hash": "8b12a204092f78a063d92cfe9eb8381e641cd5d5102ae77d908fa056b5cb40c4",
+      "verified_at": "2026-12-17T06:43:35.233Z",
+      "extracted": true,
+      "validated": true,
+      "brain_write": true,
+      "brain_readback": true,
+      "knowledge_index_updated": true,
+      "last_updated": "2026-12-17T06:43:35.233Z"
     }
   },
   "repos": {

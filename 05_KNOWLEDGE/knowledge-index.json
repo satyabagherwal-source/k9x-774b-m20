@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-17T06:31:42.379Z",
-  "total_verified_learnings": 9337,
+  "last_updated": "2026-12-17T06:44:34.752Z",
+  "total_verified_learnings": 9338,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 37077,
+  "total_items": 37081,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112823,13 +112823,13 @@
       "item_id": "domain_intelligence-architecture-intelligence-aleo-labs-protocol-snarkos-core-invariants",
       "artifact_type": "domain_intelligence",
       "target_folder": "05_KNOWLEDGE",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-provablehq-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-core-inv.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-aleo-labs-protocol-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-.md",
       "title": "Architecture Intelligence: aleo-labs-protocol/snarkOS Core Invariants",
       "repository": "aleo-labs-protocol/snarkOS",
       "source_version": "d85ca18d",
-      "content_hash": "55168ec1cd59fe389ab3c17ac481526493c7f86265d0e0a7275dfcd90c924297",
+      "content_hash": "6064d0679dee356114fb7e70882a5e8c6e3325f927fd080ebbe247c0bc29c1e4",
       "domain_letter": "G",
-      "persisted_at": "2026-12-17T03:44:41.844Z"
+      "persisted_at": "2026-12-17T06:43:50.947Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-aleo-labs-protocol-snarkos": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-aleo-labs-protocol-snarkos",
@@ -112838,10 +112838,10 @@
       "relative_path": "08_VERIFICATION/aleo-labs-protocol-snarkos-verification-protocol-empirical-defect-shield-for-ale.md",
       "title": "Verification Protocol: Empirical Defect Shield for aleo-labs-protocol/snarkOS",
       "repository": "aleo-labs-protocol/snarkOS",
-      "source_version": "a19c324f",
-      "content_hash": "9d17570ea230f5026e6e04ef3b6416a59ded9949bdc9b0bef68ea97646dae763",
+      "source_version": "d85ca18d",
+      "content_hash": "86e58e68a516b62cfb9b152fc5e3ba0f31fc92bc45a2a917998759b96cb4251f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T20:24:37.843Z"
+      "persisted_at": "2026-12-17T06:43:51.537Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-fastino-gliner2-5-decide-learnings-core-invar": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-fastino-gliner2-5-decide-learnings-core-invar",
@@ -112899,9 +112899,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for meshery-meshery-learnings",
       "repository": "meshery-meshery-learnings",
       "source_version": "HEAD",
-      "content_hash": "438b95acef8983a724951d8065f0431f8c4826914c57155cfb7f834cc1c59082",
+      "content_hash": "306475e969fcd05ccc96faa5437394d23d20717430736ff5f95f4ee12545331f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T03:52:43.047Z"
+      "persisted_at": "2026-12-17T06:44:34.752Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hemmingwayai-hemmingway-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hemmingwayai-hemmingway-1-core-invariants",
@@ -218010,13 +218010,13 @@
       "category": "HARVESTED_INTELLIGENCE_DOSSIER",
       "source": "aleo-labs-protocol/snarkOS",
       "repository": "aleo-labs-protocol/snarkOS",
-      "slug": "provablehq-snarkos",
+      "slug": "aleo-labs-protocol-snarkos",
       "platform": "github",
-      "source_url": "https://github.com/ProvableHQ/snarkOS",
+      "source_url": "https://github.com/aleo-labs-protocol/snarkOS",
       "source_version": "d85ca18d",
-      "content_hash": "84535be9aa97ccaf4ac3b78cd38af6834a596be57249f176d63a716cd2d4c3ae",
-      "dossier_path": "07_PROJECT_LEARNING/provablehq-snarkos-learnings.md",
-      "dossier_file": "07_PROJECT_LEARNING/provablehq-snarkos-learnings.md",
+      "content_hash": "f5911c4f4701436b93d4a7680c2c211cf35f2f9575ec96de2390e5f607df31bb",
+      "dossier_path": "07_PROJECT_LEARNING/aleo-labs-protocol-snarkos-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/aleo-labs-protocol-snarkos-learnings.md",
       "promoted_rules": [
         {
           "number": 3992,
@@ -218241,7 +218241,7 @@
         {
           "number": 14529,
           "title": "allow manual debug devnets and check every validator log for panics",
-          "status": "PROMOTED_AND_VERIFIED"
+          "status": "ALREADY_PRESENT_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -218249,7 +218249,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-17T03:44:40.337Z",
+      "verified_at": "2026-12-17T06:43:49.800Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -230368,7 +230368,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/chatrlabs/Qwen-Image-2.1-Uncensored-Omni-Quantized",
       "source_version": "hf-chatrlabs-qwen-image-2.1-uncensored-omni-quantized",
-      "content_hash": "e7f0f8c769ebb0b0e4e3d4a59f15c9bc80afc18cfd70bf3d322ba8eea501a6d9",
+      "content_hash": "dce924eb2b1e5f93a2cee3b6a4126ee2f33894fd9fe06f121d92ed0bd8e3f100",
       "dossier_path": "07_PROJECT_LEARNING/hf-chatrlabs-qwen-image-2.1-uncensored-omni-quantized-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-chatrlabs-qwen-image-2.1-uncensored-omni-quantized-learnings.md",
       "promoted_rules": [],
@@ -230377,7 +230377,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T02:22:37.308Z",
+      "verified_at": "2026-12-17T06:43:37.527Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -230394,9 +230394,9 @@
       "title": "Research & Knowledge Intelligence: chatrlabs/Qwen-Image-2.1-Uncensored-Omni-Quantized Core Invariants",
       "repository": "chatrlabs/Qwen-Image-2.1-Uncensored-Omni-Quantized",
       "source_version": "hf-chatrlabs-qwen-image-2.1-uncensored-omni-quantized",
-      "content_hash": "2af90df56792afe612c70811f461507b419cee3be98049d4ef33802961c9c425",
+      "content_hash": "7a6374841c1fa7b1740622f57fd510d0c3b6804bd6e8cbdec8eb92141cb51e22",
       "domain_letter": "D",
-      "persisted_at": "2026-12-09T02:22:38.126Z"
+      "persisted_at": "2026-12-17T06:43:38.442Z"
     },
     "learn-huggingface-meta-llama-llama-2-7b-chat-hf": {
       "learning_id": "learn-huggingface-meta-llama-llama-2-7b-chat-hf",
@@ -230445,9 +230445,9 @@
       "title": "Research & Knowledge Intelligence: hf-chatrlabs-qwen-image-2.1-uncensored-omni-quantized-learnings Core Invariants",
       "repository": "hf-chatrlabs-qwen-image-2.1-uncensored-omni-quantized-learnings",
       "source_version": "HEAD",
-      "content_hash": "e55c5d6b219df4c38d91db95567f7b22d6ea84dfd1c3996ac76b8b6570052134",
+      "content_hash": "0c6d0f7eb7c060591d3a13345931c10f72fce571cc2187990a255e7ef7eaec90",
       "domain_letter": "D",
-      "persisted_at": "2026-12-09T02:22:58.491Z"
+      "persisted_at": "2026-12-17T06:44:30.314Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-meta-llama-llama-2-7b-chat-hf-learnings-core-": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-meta-llama-llama-2-7b-chat-hf-learnings-core-",
@@ -249524,8 +249524,8 @@
       "slug": "meshery-meshery",
       "platform": "github",
       "source_url": "https://github.com/meshery/meshery",
-      "source_version": "aff990f1",
-      "content_hash": "e7e513f584b2dd64f777cc06f40bf836009e2e71925dd7920fb079e81b6edb26",
+      "source_version": "4b4ad12e",
+      "content_hash": "ede5cafa0cf7debc496b70f2d804b426ccf446a1e4d3a942c5978c3afdcf751c",
       "dossier_path": "07_PROJECT_LEARNING/meshery-meshery-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/meshery-meshery-learnings.md",
       "promoted_rules": [
@@ -249562,7 +249562,7 @@
         {
           "number": 9295,
           "title": "Empirical Invariant Guard in Makefile",
-          "status": "PROMOTED_AND_VERIFIED"
+          "status": "ALREADY_PRESENT_VERIFIED"
         },
         {
           "number": 9507,
@@ -249700,7 +249700,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-16T03:52:37.036Z",
+      "verified_at": "2026-12-17T06:43:47.647Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -282670,13 +282670,13 @@
       "item_id": "agent_contract-agent-contract-aleo-labs-protocol-snarkos-autonomous-specialist-persona",
       "artifact_type": "agent_contract",
       "target_folder": "02_AGENT_INTELLIGENCE",
-      "relative_path": "02_AGENT_INTELLIGENCE/provablehq-snarkos-agent-contract-aleo-labs-protocol-snarkos-autonomous-speciali.md",
+      "relative_path": "02_AGENT_INTELLIGENCE/aleo-labs-protocol-snarkos-agent-contract-aleo-labs-protocol-snarkos-autonomous-.md",
       "title": "Agent Contract: aleo-labs-protocol/snarkOS Autonomous Specialist Persona",
       "repository": "aleo-labs-protocol/snarkOS",
-      "source_version": "c1bba2cd",
-      "content_hash": "a8c368476f3f28219616340ac81169a1521904a52bcee6c5d132e43e2ce20e4c",
+      "source_version": "d85ca18d",
+      "content_hash": "81b7f42cc4b1eeb985bf4ee97d67e246703358e18d5cdce6e651dc088415121a",
       "domain_letter": "G",
-      "persisted_at": "2026-12-03T18:14:19.475Z"
+      "persisted_at": "2026-12-17T06:43:51.257Z"
     },
     "domain_intelligence-architecture-intelligence-ratatui-ratatui-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-ratatui-ratatui-learnings-core-invariants",
@@ -313629,26 +313629,26 @@
       "category": "ENGINEERING_PATTERN",
       "rule_number": 9295,
       "title": "Empirical Invariant Guard in Makefile",
-      "source_url": "https://github.com/krakend/krakend-ce",
-      "source_version": "d70c763f",
+      "source_url": "https://github.com/meshery/meshery",
+      "source_version": "4b4ad12e",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-12-10T04:17:50.798Z"
+      "verified_at": "2026-12-17T06:43:47.647Z"
     },
     "candidate_directive-empirical-invariant-guard-in-makefile": {
       "item_id": "candidate_directive-empirical-invariant-guard-in-makefile",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-QQE0-empirical-invariant-guard-in-makefile.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-277U-empirical-invariant-guard-in-makefile.md",
       "title": "Empirical Invariant Guard in Makefile",
-      "repository": "krakend-krakend-ce-learnings",
+      "repository": "meshery-meshery-learnings",
       "source_version": "HEAD",
-      "content_hash": "cee87484fc8ceccdaf9c6366b2c1dc4f283d1a133aa557417ae8e864e4226683",
+      "content_hash": "eac566e1bdacd112ddebe33e4a4a0a4c61f521257a1c7fcbd3bf819c3b3c39ba",
       "domain_letter": "D",
-      "persisted_at": "2026-12-10T04:17:59.064Z"
+      "persisted_at": "2026-12-17T06:44:33.930Z"
     },
     "rule-9296": {
       "learning_id": "rule-9296",
@@ -382302,10 +382302,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-meshery-meshery-quality-verification-intelligence-meshery-meshery-core-invariant.md",
       "title": "Quality & Verification Intelligence: meshery/meshery Core Invariants",
       "repository": "meshery/meshery",
-      "source_version": "96d16bfb",
-      "content_hash": "1e0c7948ff3eb7b78034a3b4da40421f26e504284653db2748e4e8fca2056628",
+      "source_version": "4b4ad12e",
+      "content_hash": "6776ebd4167080941016e8ede02b5f7fa00c7815b5b7f719fac2f2355f7fcfa9",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T13:48:12.252Z"
+      "persisted_at": "2026-12-17T06:43:49.029Z"
     },
     "domain_intelligence-quality-verification-intelligence-meshery-meshery-learnings-core-invariants": {
       "item_id": "domain_intelligence-quality-verification-intelligence-meshery-meshery-learnings-core-invariants",
@@ -382315,9 +382315,9 @@
       "title": "Quality & Verification Intelligence: meshery-meshery-learnings Core Invariants",
       "repository": "meshery-meshery-learnings",
       "source_version": "HEAD",
-      "content_hash": "30cb7938ec9dcafaa25b1167e1694a039f8e57cf6e0e3990d603ed71a757e1dc",
+      "content_hash": "29eb955a29702787f997d0c7af166a09e5af9ec773c4c81c997eb9dab29ed488",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T13:48:25.370Z"
+      "persisted_at": "2026-12-17T06:44:34.318Z"
     },
     "rule-10908": {
       "learning_id": "rule-10908",
@@ -518832,14 +518832,14 @@
       "category": "ENGINEERING_PATTERN",
       "rule_number": 14529,
       "title": "allow manual debug devnets and check every validator log for panics",
-      "source_url": "https://github.com/ProvableHQ/snarkOS",
+      "source_url": "https://github.com/aleo-labs-protocol/snarkOS",
       "source_version": "d85ca18d",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-12-17T03:44:40.337Z"
+      "verified_at": "2026-12-17T06:43:49.800Z"
     },
     "rule-14530": {
       "learning_id": "rule-14530",
@@ -519466,6 +519466,69 @@
       "verified": true,
       "brain_readback": true,
       "verified_at": "2026-12-17T06:31:34.566Z"
+    },
+    "learn-huggingface-ukisai-swift-qwen4-35b-a3b-gsq-rco-gguf": {
+      "learning_id": "learn-huggingface-ukisai-swift-qwen4-35b-a3b-gsq-rco-gguf",
+      "category": "HARVESTED_INTELLIGENCE_DOSSIER",
+      "source": "ukisai/Swift-Qwen4-35B-A3B-GSQ-RCO-GGUF",
+      "repository": "ukisai/Swift-Qwen4-35B-A3B-GSQ-RCO-GGUF",
+      "slug": "hf-ukisai-swift-qwen4-35b-a3b-gsq-rco-gguf",
+      "platform": "huggingface",
+      "source_url": "https://huggingface.co/ukisai/Swift-Qwen4-35B-A3B-GSQ-RCO-GGUF",
+      "source_version": "hf-ukisai-swift-qwen4-35b-a3b-gsq-rco-gguf",
+      "content_hash": "8b12a204092f78a063d92cfe9eb8381e641cd5d5102ae77d908fa056b5cb40c4",
+      "dossier_path": "07_PROJECT_LEARNING/hf-ukisai-swift-qwen4-35b-a3b-gsq-rco-gguf-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/hf-ukisai-swift-qwen4-35b-a3b-gsq-rco-gguf-learnings.md",
+      "promoted_rules": [],
+      "status": "VERIFIED_LEARNING",
+      "verification_status": "VERIFIED_LEARNING",
+      "brain_readback": true,
+      "historical_duplicate_count": 1,
+      "historical_learning_ids": [],
+      "verified_at": "2026-12-17T06:43:34.808Z",
+      "verification_barriers": {
+        "storage_written": true,
+        "read_back_verified": true,
+        "content_hash_verified": true,
+        "rules_verified": true,
+        "index_read_back_verified": true
+      }
+    },
+    "domain_intelligence-research-knowledge-intelligence-ukisai-swift-qwen4-35b-a3b-gsq-rco-gguf-core-inv": {
+      "item_id": "domain_intelligence-research-knowledge-intelligence-ukisai-swift-qwen4-35b-a3b-gsq-rco-gguf-core-inv",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ukisai-swift-qwen4-35b-a3b-gsq-rco-gguf-research-knowledge-intelligence-ukisa.md",
+      "title": "Research & Knowledge Intelligence: ukisai/Swift-Qwen4-35B-A3B-GSQ-RCO-GGUF Core Invariants",
+      "repository": "ukisai/Swift-Qwen4-35B-A3B-GSQ-RCO-GGUF",
+      "source_version": "hf-ukisai-swift-qwen4-35b-a3b-gsq-rco-gguf",
+      "content_hash": "0fbd196f7621fe1fe06a5fcd61465b3d90454a177db65d5715f6c86af0ad4029",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-17T06:43:35.649Z"
+    },
+    "candidate_directive-allow-manual-debug-devnets-and-check-every-validator-log-for-panics": {
+      "item_id": "candidate_directive-allow-manual-debug-devnets-and-check-every-validator-log-for-panics",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-19S8-allow-manual-debug-devnets-and-check-every-validator-log-for-panics.md",
+      "title": "allow manual debug devnets and check every validator log for panics",
+      "repository": "aleo-labs-protocol/snarkOS",
+      "source_version": "d85ca18d",
+      "content_hash": "fd849c421ea6729f9387bc625517e9435d4fda60e4515ee80e825f5c35db766a",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-17T06:43:50.601Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-hf-ukisai-swift-qwen4-35b-a3b-gsq-rco-gguf-learn": {
+      "item_id": "domain_intelligence-research-knowledge-intelligence-hf-ukisai-swift-qwen4-35b-a3b-gsq-rco-gguf-learn",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ukisai-swift-qwen4-35b-a3b-gsq-rco-gguf-learnings-research-knowledge-intellig.md",
+      "title": "Research & Knowledge Intelligence: hf-ukisai-swift-qwen4-35b-a3b-gsq-rco-gguf-learnings Core Invariants",
+      "repository": "hf-ukisai-swift-qwen4-35b-a3b-gsq-rco-gguf-learnings",
+      "source_version": "HEAD",
+      "content_hash": "914abf1bd087f3310b7119ff35a82e34275ff256ed1d29ce72cb785cb2c8b2dd",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-17T06:44:27.936Z"
     }
   },
   "ai-builder-brain": {

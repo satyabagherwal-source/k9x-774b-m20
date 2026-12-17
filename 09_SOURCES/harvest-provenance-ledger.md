@@ -19693,3 +19693,8 @@ Every entry in this ledger must capture:
 | `learn-huggingface-meituan-longcat-longcat-2-5` | `https://huggingface.co/meituan-longcat/LongCat-2.5` | `hf-meituan` | Multi-dimensional audit evidence | 2026-12-17T06:31:18.767Z |
 | `learn-github-crossplane-crossplane` | `https://github.com/crossplane/crossplane` | `62562ed7` | Multi-dimensional audit evidence | 2026-12-17T06:31:28.154Z |
 | `learn-github-lioensky-vcptoolbox` | `https://github.com/lioensky/VCPToolBox` | `e933a45f` | Multi-dimensional audit evidence | 2026-12-17T06:31:34.936Z |
+| `learn-huggingface-ukisai-swift-qwen4-35b-a3b-gsq-rco-gguf` | `https://huggingface.co/ukisai/Swift-Qwen4-35B-A3B-GSQ-RCO-GGUF` | `hf-ukisai-` | Multi-dimensional audit evidence | 2026-12-17T06:43:35.213Z |
+| `learn-huggingface-chatrlabs-qwen-image-2-1-uncensored-omni-quantized` | `https://huggingface.co/chatrlabs/Qwen-Image-2.1-Uncensored-Omni-Quantized` | `hf-chatrla` | Multi-dimensional audit evidence | 2026-12-17T06:43:38.014Z |
+| `learn-github-meshery-meshery` | `https://github.com/meshery/meshery` | `4b4ad12e` | Multi-dimensional audit evidence | 2026-12-17T06:43:48.079Z |
+| `learn-github-aleo-labs-protocol-snarkos` | `https://github.com/aleo-labs-protocol/snarkOS` | `d85ca18d` | Multi-dimensional audit evidence | 2026-12-17T06:43:50.184Z |
+| `learn-dom-d-faf29c6c` | `project://hf-ukisai-swift-qwen4-35b-a3b-gsq-rco-gguf` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-ukisai-swift-qwen4-35b-a3b-gsq-rco-gguf-learnings.md` | 2026-12-17T06:44:27.216Z |

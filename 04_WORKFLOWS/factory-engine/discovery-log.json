@@ -24322,5 +24322,17 @@
     "downloads": 1856,
     "qualityScore": 3886,
     "discoveredAt": "2026-12-16T19:57:11.539Z"
+  },
+  {
+    "name": "ukisai/Swift-Qwen4-35B-A3B-GSQ-RCO-GGUF",
+    "fullName": "ukisai/Swift-Qwen4-35B-A3B-GSQ-RCO-GGUF",
+    "url": "https://huggingface.co/ukisai/Swift-Qwen4-35B-A3B-GSQ-RCO-GGUF",
+    "type": "huggingface",
+    "domain": "huggingface-ai-models",
+    "description": "Verified Hugging Face Model: ukisai/Swift-Qwen4-35B-A3B-GSQ-RCO-GGUF (312 likes, 314257 downloads)",
+    "likes": 312,
+    "downloads": 314257,
+    "qualityScore": 5120,
+    "discoveredAt": "2026-12-17T06:41:20.243Z"
   }
 ]
