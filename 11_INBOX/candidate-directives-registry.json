@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-17T15:58:42.112Z",
+  "last_updated": "2026-12-17T16:16:38.890Z",
   "directives": [
     {
       "id": "CD-001",
@@ -159825,15 +159825,15 @@
       "staged_date": "2026-12-17"
     },
     {
-      "id": "CD-6XU7",
-      "directive_title": "Strict Type-Safe Boolean-to-Integer Coercion Rejection in LLM Output Parsers",
+      "id": "CD-HVVU",
+      "directive_title": "Asynchronous Task Pool Active Cancellation on Barrier Abort",
       "source_repo": "zvec-ai-zvec-grep-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-6XU7-strict-type-safe-boolean-to-integer-coercion-rejection-in-llm-output-parsers.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-HVVU-asynchronous-task-pool-active-cancellation-on-barrier-abort.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-17",
-      "domain_letter": "G"
+      "domain_letter": "K"
     },
     {
       "id": "CD-6XU8",
@@ -160637,15 +160637,15 @@
       "domain_letter": "G"
     },
     {
-      "id": "CD-QOS5",
+      "id": "CD-HTRT",
       "directive_title": "unresolved deltas in PR security review checkouts",
-      "source_repo": "astral-sh-ruff-learnings",
+      "source_repo": "astral-sh-uv-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-QOS5-unresolved-deltas-in-pr-security-review-checkouts.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-HTRT-unresolved-deltas-in-pr-security-review-checkouts.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-17",
-      "domain_letter": "H"
+      "domain_letter": "G"
     },
     {
       "id": "CD-QSFD",
@@ -160724,6 +160724,26 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-94A153-variables-keep-overflowing-variant-colum.md",
       "staged_date": "2026-12-17"
+    },
+    {
+      "id": "CD-REV-42E47E",
+      "directive_title": "unresolved deltas in PR security review checkouts",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "astral-sh-uv",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-42E47E-unresolved-deltas-in-pr-security-review-.md",
+      "staged_date": "2026-12-17"
+    },
+    {
+      "id": "CD-HVVT",
+      "directive_title": "Invariant Preservation of Non-Unicode File Paths Across Network/IPC Boundaries",
+      "source_repo": "zvec-ai-zvec-grep-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-HVVT-invariant-preservation-of-non-unicode-file-paths-across-network-ipc-boundaries.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-17",
+      "domain_letter": "G"
     }
   ]
 }

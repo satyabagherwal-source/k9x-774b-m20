@@ -7823,10 +7823,10 @@
     "repository": "astral-sh/uv",
     "platform": "github",
     "sourceUrl": "https://github.com/astral-sh/uv",
-    "sourceVersion": "c9e586f8",
+    "sourceVersion": "c5a1cc3a",
     "license": "Apache-2.0",
-    "contentHash": "991208a9d1cd9c76ee7dc3d7548e36996ede66e196c93d5ec28f099b2b555a56",
-    "lastHarvestedAt": "2026-12-16T01:14:32.764Z",
+    "contentHash": "e0290ee9b650c9abe4f7f8c5ee44be4a0d4476855cc4eb7684be18773a1cf8bf",
+    "lastHarvestedAt": "2026-12-17T16:16:25.899Z",
     "learningId": "learn-github-astral-sh-uv"
   },
   "thaw-app-thaw": {
@@ -12985,8 +12985,8 @@
     "sourceUrl": "https://huggingface.co/thejagstudio/tessera-small",
     "sourceVersion": "hf-thejagstudio-tessera-small",
     "license": "Open-Source",
-    "contentHash": "b96a31e4a4fb5fffde0ccbf82f624f1b054f3aec7a998222507ee17584bb0a6d",
-    "lastHarvestedAt": "2026-12-09T08:35:55.163Z",
+    "contentHash": "da51f5ee14129e3e00bc651781f78b347c9c2bc4c3e5dc126c58841670b3afaa",
+    "lastHarvestedAt": "2026-12-17T16:16:22.848Z",
     "learningId": "learn-huggingface-thejagstudio-tessera-small"
   },
   "rocketride-org-rocketride-server": {

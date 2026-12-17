@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-17T15:58:38.297Z",
+  "updated_at": "2026-12-17T16:16:34.693Z",
   "stats": {
-    "total_discovered": 19748,
+    "total_discovered": 19749,
     "approved_pending_harvest": 18790,
     "harvested_count": 0,
-    "rejected_count": 958,
+    "rejected_count": 959,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 18743,
+      "COMMUNITY_AND_EXPERT": 18744,
       "OFFICIAL_DOCUMENTATION": 581,
       "STANDARDS_AND_SPECIFICATIONS": 239,
       "ENGINEERING_BLOGS": 11,
@@ -427780,6 +427780,21 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/oven-sh-bun-learnings.md",
         "fileName": "oven-sh-bun-learnings.md"
+      }
+    },
+    "SRC-1094DEEAB090": {
+      "id": "SRC-1094DEEAB090",
+      "url": "http://[LOCALHOST",
+      "title": "http://[LOCALHOST",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-17T16:16:34.693Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/astral-sh-uv-learnings.md",
+        "fileName": "astral-sh-uv-learnings.md"
       }
     }
   }

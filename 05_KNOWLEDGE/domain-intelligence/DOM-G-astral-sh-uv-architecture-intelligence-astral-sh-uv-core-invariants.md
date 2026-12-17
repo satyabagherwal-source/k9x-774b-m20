@@ -4,24 +4,24 @@
 {
   "source_repository": "astral-sh/uv",
   "source_url": "https://github.com/astral-sh/uv",
-  "source_version": "c9e586f8",
+  "source_version": "c5a1cc3a",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-16T01:14:33.125Z",
+  "timestamp": "2026-12-17T16:16:26.445Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-astral-sh-uv",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [astral-sh/uv](https://github.com/astral-sh/uv) (Revision: `c9e586f8`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-16T01:14:33.125Z`  
+> **Provenance**: Harvested from [astral-sh/uv](https://github.com/astral-sh/uv) (Revision: `c5a1cc3a`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-17T16:16:26.445Z`  
 > **Learning ID**: `learn-github-astral-sh-uv`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence), B (Product Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 73%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), F (Design Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 66%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from astral-sh/uv:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/astral-sh-uv-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/astral-sh/uv](https://github.com/astral-sh/uv))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-16T01:14:31.367Z  
+> **Harvest Timestamp**: 2026-12-17T16:16:24.357Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: An extremely fast Python package and project manager, written in Rust.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: pyproject.toml, Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 93279 stars
+- **Stars / Engagement**: 93370 stars
 
 ---
 
@@ -1509,13 +1509,13 @@ mod types;
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #23776** (2026-12-15): **uv mishandles invalid requirement with two `@` tokens, produces confusing "Distribution not found" instead of parsing error**
-  *Symptoms*: ### Summary  ### Summary When parsing an invalid PEP 508 requirement containing two `@` symbols like:  ``` demo-pkg[full] @ file:///tmp/pkg @ invalid ```  - `pip` correctly reports it as an **invalid requirement parse error**: `Expected end or semicolon (after URL and whitespace)` - `uv` instead treats the trailing `@ invalid` as part of the file URL path, URL-encodes the space and `@`, then fails with `Distribution not found at: file:///.../tmp/pkg%20@%20invalid`.  This is inconsistent behavior: the requirement is syntactically invalid, so uv should emit a parsing error similar to pip rather than trying to resolve a malformed file URL.  ### Reproduction Command:  ```bash uv pip install --dry-run "demo-pkg[full] @ file:///tmp/pkg @ invalid" ```  uv output:  ``` Using Python 3.13.9 environment error: Distribution not found at: file:///W:/projects/research/working/PackDiff/poetrytest/tmp/pkg%20@%20invalid ```  pip reference output:  ``` ERROR: Invalid requirement: 'demo-pkg[full] @ file:///tmp/pkg @ invalid': Expected end or semicolon (after URL and whitespace)     demo-pkg[full] @ file:///tmp/pkg @ invalid                      ~~~~~~~~~~~~~~~~^ ```  ### Expected behavior uv should detect that the requirement string has invalid syntax after the direct URL and raise an invalid-requirement parse error, matching pip’s diagnostic direction, rather than percent-encoding the extra `@ invalid` into the URL and looking for a non-existent distribution.   ### Environment - OS: Windows - 
-  **Post-Mortem & Fix Analysis**:
-  > The difference here is in how uv handles the whitespace, not the second `@`. As you mention, uv treats `file:///tmp/pkg @ invalid` as the path of a package. As far as I can tell this is more permissive than PEP 508, but I don't think we should match pip behavior here. Consider that pip allows: - `file:///tmp/pkg @ invalid` - `./pkg @ invalid` - `demo-pkg @ file:///tmp/pkg%20@%20invalid`  as requirements. It only rejects the spaces in the `demo-pkg @ file:///tmp/pkg @ invalid` case.  I think uv's behavior is intentional, and better here.
+- **Issue #23992** (2026-12-17): **Retry timeouts when streaming wheel metadata**
+  *Symptoms*: When streaming a wheel to read metadata, if we get a timeout while reading the entry itself, we immediately fail without retrying regardless of the retry policy.  This is in contrast to a timeout when reading an entry header which are retried correctly.  This is because we put the error in the `Io` variant which is `#[error(transparent)]`. This delegates `Error::source()` to the underlying `io::Error`, and therefore we can't see it when traversing the error chain. The retry logic relies on this to determine if we can retry.  This PR introduces a dedicated error variant which preserves the underlying `io::Error` as its source.  The error messaging gets a bit worse, but I tried a few options to clean it up and they all seemed more complex than it was worth. 
 
-- **Issue #23775** (2026-12-14): **Accept a trailing comma in `uv-pep440` version specifiers**
-  *Symptoms*: `uv-pep508` accepts `numpy>=1.19,<2.0,`, as the [dependency specifier grammar](https://packaging.python.org/en/latest/specifications/dependency-specifiers/#grammar) [now allows a trailing comma](https://github.com/python/packaging.python.org/pull/1550).  Allow a single trailing comma in `VersionSpecifiers`, including when followed by whitespace. This lets us parse `Requires-Python: >=3.8,` directly.  #417 added a fixup for trailing commas in inputs like `>=3.8,` and `pyzmq (>=3.6,)`. Keeping the fixup would let `Requires-Python: >=3.8,,` through because the fixup strips one comma and `VersionSpecifiers` accepts the other.  Drop this fixup here. Since it applied to the entire requirement, uv now also rejects a trailing comma after a bare package name (`pyzmq,`) or an environment marker (`pyzmq>=3.6; sys_platform == 'linux',`). #23678 removes the remaining fixups.
+- **Issue #23975** (2026-12-17): **Fall back to GitHub when a CPython download fails mid-stream**
+  *Symptoms*: If `releases.astral.sh` returns a 404 for a CPython build, `uv python install` falls back to GitHub. If the connection drops halfway through the download, we can retry the same mirror until we run out of retries without ever trying GitHub. We extract the archive as we download it, so the network error can show up as an extraction error.   This PR makes uv check for a transport error before deciding whether to fall back.  ## Test plan  I had codex test this with a local proxy that cut off the CPython 3.15.3 download from `releases.astral.sh` at 21.47 MiB. With `UV_HTTP_RETRIES=0`, uv used to fail with `Invalid tar file`. It now downloads the archive from GitHub and installs Python.  Related to #23919. 
+  **Post-Mortem & Fix Analysis**:
+  > <!-- codex-pull-request-review-summary --> <!-- codex-review-state:v1 {"code_review":{"commit_sha":"2d099b540d9c47cd35cba8887c70f79c19ed165c","has_any_findings":false,"has_unresolved_findings":false,"status":"completed"},"security_review":{"commit_sha":"2d099b540d9c47cd35cba8887c70f79c19ed165c","has_any_findings":null,"has_unresolved_findings":null,"status":"completed"}} --> <!-- codex-security-review:v1 {"blockingSeverityThreshold":"P0","headSha":"2d099b540d9c47cd35cba8887c70f79c19ed165c","mergeGateEnabled":false,"pullRequestNumber":23975,"repository":"astral-sh/uv","status":"completed"} --> <details> <summary><strong>Codex Review Summary</strong>: ✅ Completed</summary>  This comment shows the latest Codex review activity on this pull request.  | Review | Status | Commit | Review trigger | | --- | --- | --- | --- | | 📝 **Code Review** | ✅ **Completed** <relative-time datetime="2026-12-17T12:14:00.765783Z">2026-12-17T12:14:00.765783Z</relative-time> | `2d099b5` | Draft marked ready | 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1532,413 +1532,241 @@ mod types;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `94b789e0` (2026-12-15)
-**Commit Message**: Use GitHub OIDC for PR security reviews (#23874)
+### Incident Patch 1: `1c695eb6` (2026-12-17)
+**Commit Message**: Fix unresolved deltas in PR security review checkouts (#23981)
 
-Switch PR security reviews to [github-actions
-2026.12.15.2](https://github.com/astral-sh/github-actions/releases/tag/2026.12.15.2).
-The reviewer authenticates to OpenAI with GitHub OIDC in
-`security-automations`, removing its dependency on `OPENAI_API_KEY`.
+## Summary
 
-CI now passes three named secrets. The shared workflow forwards only the
-two OpenAI IDs to the nested reviewer. The separate publisher uses
-`STS_API_URL` in `automations` to request permission to post findings,
-as authorized in #23873.
-
-The reviewer still runs on Depot for same-repository PRs. The
-`uv-sync-dev` setup installs locked development tools from the default
-branch before checking out the PR head. It uses uv’s managed Python
-download metadata and keeps the tools outside the checkout.
-
-**File**: `.github/workflows/ci.yml` (modified, +7/-11)
-```diff
-@@ -46,18 +46,14 @@ jobs:
-     if: ${{ github.event_name == 'pull_request' && github.repository == 'astral-sh/uv' && github.event.pull_request.head.repo.full_name == github.repository && needs.plan.outputs.review-security == 'true' }}
-     # N.B. despite setting this, Depot jobs allow cache writes directly through the API
-     cache-mode: read
--    uses: astral-sh/github-actions/.github/workflows/pull-request-security-review.yml@114670ce49a10b432d3fc6282dd9fcc5cfec6643 # 2026.12.14.0
-+    uses: astral-sh/github-actions/.github/workflows/pull-request-security-review.yml@d99aa1437edabb387bac29fdcafc20f53f97d9c4 # 2026.12.15.2
-+    secrets:
-+      OPENAI_IDENTITY_PROVIDER_ID: ${{ secrets.OPENAI_IDENTITY_PROVIDER_ID }}
-+      OPENAI_SERVICE_ACCOUNT_ID: ${{ secrets.OPENAI_SERVICE_ACCOUNT_ID }}
-+      STS_API_URL: ${{ secrets.STS_API_URL }}
-     with:
--      runner: depot-ubuntu-24.04
--      helper-runner: github-ubuntu-24.04-x86_64-4
--      # Install Rust tools such as cargo-nextest so the reviewer can test PR code.
--      # Keep the environment outside the checkout when switching to the PR head.
--      setup-command: |
--        export UV_PROJECT_ENVIRONMENT="$RUNNER_TEMP/pull-request-review-tools"
--        export UV_PYTHON_DOWNLOADS_JSON_URL="$GITHUB_WORKSPACE/crates/uv-python-managed/download-metadata.json"
--        uv sync --locked --only-dev
--        echo "$UV_PROJECT_ENVIRONMENT/bin" >> "$GITHUB_PATH"
--    secrets: inherit
-+      setup: uv-sync-dev
-+      use-depot: true
-     permissions:
-       contents: read
-       id-token: write
-```
-
----
-
-### Incident Patch 2: `ab0d3d14` (2026-12-15)
-**Commit Message**: Update the STS pin for the security review publisher to 2026.12.15.1 (#23872)
+The PR security review can fail with `unresolved deltas` before the
+reviewer starts. After fetching filtered history, Git can negotiate a
+snapshot fetch against objects missing from the runner.
 
 [github-actions
-2026.12.15.1](https://github.com/astral-sh/github-actions/releases/tag/2026.12.15.1)
-fixes the [checkout
-failure](https://github.com/astral-sh/github-actions/pull/90) that
-prevented the OIDC security reviewer from starting. Replace the
-`2026.12.15.0` publisher SHA authorized in #23870 before switching CI to
-the new reviewer.
+2026.12.16.0](https://github.com/astral-sh/github-actions/releases/tag/2026.12.16.0)
+includes [the checkout
+fix](https://github.com/astral-sh/github-actions/pull/97). It keeps the
+history fetch filtered and uses `--refetch` for the base, head, and
+merge-base trees.
 
-The current `2026.12.14.0` publisher stays authorized. The caller, PR
-merge ref, environment and `pull_requests: write` scope are unchanged.
+Pin CI and the STS rule for publishing review comments to the same
+release commit. The review triggers and token permissions stay
+unchanged.
 
-Verified with signed STS fixtures that the current and replacement
-publishers are authorized, while the superseded SHA and nested Codex
-workflow are denied.
+## Test Plan
+
+Verified that the tagged checkout action matches the upstream fix and
+that the workflow and STS policy reference the same SHA. Validated the
+workflow schema and ran `zizmor` offline.
 
 **File**: `.github/secure-token-service.json` (modified, +1/-1)
 ```diff
-@@ -167,7 +167,7 @@
+@@ -157,7 +157,7 @@
        "environment": "automations",
        "caller_ref": "refs/pull/*/merge",
        "caller_workflow": "ci.yml",
--      "reusable_workflow": "astral-sh/github-actions/.github/workflows/pull-request-security-review.yml@7ebf27fe92753f468bde4f8631d1f79e69b3f8fc",
-+      "reusable_workflow": "astral-sh/github-actions/.github/workflows/pull-request-security-review.yml@b04dd644a85613e279989db1082e00860ec2598c",
+-      "reusable_workflow": "astral-sh/github-actions/.github/workflows/pull-request-security-review.yml@e3d054a0792b4a99979f920913d9647c1cd5cd09",
++      "reusable_workflow": "astral-sh/github-actions/.github/workflows/pull-request-security-review.yml@ff43423cbbeb19ef26cde92fe1636bcf871232cc",
        "on": ["pull_request"],
        "permissions": { "pull_requests": "write" },
        "target": "uv"
 ```
 
+**File**: `.github/workflows/ci.yml` (modified, +1/-1)
+```diff
+@@ -46,7 +46,7 @@ jobs:
+     if: ${{ github.event_name == 'pull_request' && github.repository == 'astral-sh/uv' && github.event.pull_request.head.repo.full_name == github.repository && needs.plan.outputs.review-security == 'true' }}
+     # N.B. despite setting this, Depot jobs allow cache writes directly through the API
+     cache-mode: read
+-    uses: astral-sh/github-actions/.github/workflows/pull-request-security-review.yml@e3d054a0792b4a99979f920913d9647c1cd5cd09 # 2026.12.15.3
++    uses: astral-sh/github-actions/.github/workflows/pull-request-security-review.yml@ff43423cbbeb19ef26cde92fe1636bcf871232cc # 2026.12.16.0
+     secrets:
+       OPENAI_IDENTITY_PROVIDER_ID: ${{ secrets.OPENAI_IDENTITY_PROVIDER_ID }}
+       OPENAI_SERVICE_ACCOUNT_ID: ${{ secrets.OPENAI_SERVICE_ACCOUNT_ID }}
+```
+
 ---
 
-### Incident Patch 3: `3f1a6f1f` (2026-12-15)
-**Commit Message**: Authenticate the bug-fix job with OpenAI OIDC (#23857)
+### Incident Patch 2: `bd7d9e23` (2026-12-16)
+**Commit Message**: Don't panic when using `--all-extras` with scrolls (#23952)
 
-## Summary
+We panic because we assume that there's a list of extras we can use for
+the error, but `--all-extras` exists... This fixes the panic for `uv
+export --script` and `uv run` (when there's a lockfile).
 
-Migrate the Codex job in `fix-bug.yml` to OpenAI OIDC, following #23851.
-
-Codex needs `id-token: write` to authenticate to OpenAI. Granting it
-inline would let the job request the [STS permissions used to publish
-stacked fixes and update issue context in
-uv-dev](https://github.com/astral-sh/uv/blob/65961fac5eda273b5e1bebf2ab1c6b74c5334e7c/.github/secure-token-service.json#L114-L122).
-STS checks both the caller and the workflow defining the job. Keeping
-`publish` and `context` in `fix-bug.yml` preserves their grants while
-giving Codex a separate workflow identity.
-
-1. Extract `fix` into `codex-fix-bug.yml` with API key authentication
-intact. Pass the required secrets explicitly through both calls.
-2. Enable OIDC for the extracted job. Clear runner credentials before
-processing changes, reject embedded repositories in a fresh Git index as
-in #23856, and check the README outside the writable directory before
-upload.
-
-The STS policy, publishing jobs, session resume arguments, model, effort
-and permission profile are unchanged.
-
-## Test Plan
-
-- Checked both commits against the original workflow, including all
-eight inpu
-
-**File**: `.github/workflows/codex-fix-bug.yml` (added, +482/-0)
+**File**: `crates/uv-environment-operations/src/error.rs` (modified, +7/-0)
 ```diff
-@@ -0,0 +1,482 @@
-+# Keep Codex in a separate workflow so it cannot get write access to uv-dev through STS.
-+on:
-+  workflow_call:
-+    secrets:
-+      OPENAI_IDENTITY_PROVIDER_ID:
-+        required: true
-+      OPENAI_SERVICE_ACCOUNT_ID:
-+        required: true
-+    inputs:
-+      issue:
-+        type: string
-+        required: true
-+      issue-number:
-+        type: string
-+        required: true
-+      reproduction-result:
-+        type: string
-+        required: true
-+      reproduction-thread-artifact-id:
-+        type: string
-+        required: true
-+      parent-pull-request:
-+        type: string
-+        required: true
-+      parent-head-ref:
-+        type: string
-+        required: true
-+      parent-head-sha:
-+        type: string
-+        required: true
-+      runner:
-+        type: string
-+        required: true
-+    outputs:
-+      bundle-artifact-id:
-+        value: ${{ jobs.fix.outputs.bundle-artifact-id }}
-+      context-artifact-id:
-+        value: ${{ jobs.fix.outputs.context-artifact-id }}
-+      context-sha:
-+        value: ${{ jobs.fix.outputs.context-sha }}
-+      created:
-+        value: ${{ jobs.fix.outputs.created }}
-+      existing-head:
-+        value: ${{ jobs.fix.outputs.existing-head }}
-+      parent-head-sha:
-+        value: ${{ jobs.fix.outputs.parent-head-sha }}
-+      publish:
-+        value: ${{ jobs.fix.outputs.publish }}
-+      pull-request-title:
-+        value: ${{ jobs.fix.outputs.pull-request-title }}
-+      result:
-+        value: ${{ jobs.fix.outputs.result }}
-+
-+permissions: {}
-+
-+env:
-+  UV_LOCKED: 1
-+
-+jobs:
-+  fix:
-+    runs-on: ${{ inputs.runner }}
-+    environment:
-+      name: automations
-+      deployment: false
-+    timeout-minutes: 60
-+    permissions:
-+      actions: read
-+      contents: read
-+      id-token: write # Authenticate Codex to OpenAI via OIDC.
-+      issues: read
-+    outputs:
-+      bundle-artifact-id: ${{ steps.upload-fix.outputs.artifact-id }}
-+      context-artifact-id: ${{ steps.upload-context.outputs.artifact-id }}
-+      context-sha: ${{ steps.issue-context.outputs.head-sha }}
-+      created: ${{ steps.commit-fix.outputs.created }}
-+      existing-head: ${{ steps.prepare.outputs.existing-head }}
-+      parent-head-sha: ${{ steps.prepare.outputs.parent-head-sha }}
-+      publish: ${{ steps.commit-fix.outputs.publish }}
-+      pull-request-title: ${{ steps.commit-fix.outputs.pull-request-title }}
-+      result: ${{ steps.commit-fix.outputs.result }}
-+    steps:
-+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-+        with:
-+          fetch-depth: 0
-+          persist-credentials: false
-+
-+      - uses: $/.github/actions/setup-uv-toolchain
-+        with:
-+          group: jaq
-+
-+      - name: "Load issue context"
-+        id: issue-context
-+        uses: $/.github/actions/load-issue-context
-+        with:
-+          issue-number: ${{ inputs.issue-number }}
-+          path: ${{ runner.temp }}/fix-bug/issue-context
-+
-+      - name: "Load reproduction Codex thread"
-+        id: reproduction-thread
-+        uses: $/.github/actions/load-codex-thread
-+        with:
-+          repository: ${{ github.repository }}
-+          run-id: ${{ github.run_id }}
-+          artifact-id: ${{ inputs.reproduction-thread-artifact-id }}
-+          github-token: ${{ github.token }}
-+          path: ${{ runner.temp }}/codex-home/sessions
-+
-+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
-+        with:
-+          save-if: false
-+
-+      - name: "Install required Python versions"
-+        env:
-+          UV_PYTHON_DOWNLOADS_JSON_URL: crates/uv-python-managed/download-metadata.json
-+        run: uv python install
-+
-+      - name: "Prepare trusted bug-fix context"
-+        id: prepare
-+        env:
-+          GH_TOKEN: ${{ github.token }}
-+          ISSUE: ${{ inputs.issue }}
-+          ISSUE_NUMBER: ${{ inputs.issue-number }}
-+          PARENT_HEAD_REF: ${{ inputs.parent-head-ref }}
-+          PARENT_HEAD_SHA: ${{ inputs.parent-head-sha }}
-+          PARENT_PULL_REQUEST: ${{ inputs.parent-pull-request }}
-+          REPRODUCTION_RESULT: ${{ inputs.reproduction-result }}
-+        run: |
-+          mkdir -p "$RUNNER_TEMP/codex-home"
-+          cp agents/codex/config.toml "$RUNNER_TEMP/codex-home/config.toml"
-+          cp agents/prompts/fix-reproduced-bug.md "$RUNNER_TEMP/fix-reproduced-bug.md"
-+          cp agents/schemas/fix-reproduced-bug.json "$RUNNER_TEMP/fix-reproduced-bug.json"
-+
-+          gh issue view "$ISSUE" \
-+            --repo "$GITHUB_REPOSITORY" \
-+            --json number,title,body,author \
-+            > "$RUNNER_TEMP/issue-triage-event.json"
-+          printf '%s\n' "$REPRODUCTION_RESULT" > "$RUNNER_TEMP/bug-reproduction-result.json"
-+
-+          issue_number="$(jaq --raw-output '.number' "$RUNNER_TEMP/issue-triage-event.json")"
-+          if ! [[ "$ISSUE_NUMBER" =~ ^[1-9][0-9]*$ ]] ||
-+            [ "$issue_number" != "$ISSUE_NUMBER" ] ||
-+            [ "$PARENT_HEAD_REF" !
-```
-
-**File**: `.github/workflows/fix-bug.yml` (modified, +21/-394)
-```diff
-@@ -3,6 +3,13 @@ name: "fix-bug"
+@@ -38,6 +38,11 @@ pub enum EnvironmentError {
+     #[error("PEP 723 scripts do not support optional dependencies, but extra `{0}` was specified")]
+     MissingExtraScript(ExtraName),
  
- on:
-   workflow_call:
-+    secrets:
-+      OPENAI_IDENTITY_PROVIDER_ID:
-+        required: true
-+      OPENAI_SERVICE_ACCOUNT_ID:
-+        required: true
-+      STS_API_URL:
-+        required: true
-     inputs:
-       issue:
-         description: "An issue URL or number"
-@@ -53,404 +60,24 @@ env:
- jobs:
-   fix:
-     if: github.repository == 'astral-sh/uv'
--    runs-on: ${{ inputs.runner }}
--    environment:
--      name: automations
--      deployment: false
--    timeout-minutes: 60
-     permissions:
-       actions: read
-       contents: read
-+      id-token: write # Authenticate Codex to OpenAI via OIDC.
-       issues: read
--    outputs:
--      bundle-artifact-id: ${{ steps.upload-fix.outputs.artifact-id }}
--      context-artifact-id: ${{ steps.upload-context.outputs.artifact-id }}
--      context-sha: ${{ steps.issue-context.outputs.head-sha }}
--      created: ${{ steps.commit-fix.outputs.created }}
--      existing-head: ${{ steps.prepare.outputs.existing-head }}
--      parent-head-sha: ${{ steps.prepare.outputs.parent-head-sha }}
--      publish: ${{ steps.commit-fix.outputs.publish }}
--      pull-request-title: ${{ steps.commit-fix.outputs.pull-request-title }}
--      result: ${{ steps.commit-fix.outputs.result }}
--    steps:
--      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
--        with:
--          fetch-depth: 0
--          persist-credentials: false
--
--      - uses: $/.github/actions/setup-uv-toolchain
--        with:
--          group: jaq
--
--      - name: "Load issue context"
--        id: issue-context
--        uses: $/.github/actions/load-issue-context
--        with:
--          issue-number: ${{ inputs.issue-number }}
--          path: ${{ runner.temp }}/fix-bug/issue-context
--
--      - name: "Load reproduction Codex thread"
--        id: reproduction-thread
--        uses: $/.github/actions/load-codex-thread
--        with:
--          repository: ${{ github.repository }}
--          run-id: ${{ github.run_id }}
--          artifact-id: ${{ inputs.reproduction-thread-artifact-id }}
--          github-token: ${{ github.token }}
--          path: ${{ runner.temp }}/codex-home/sessions
--
--      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
--        with:
--          save-if: false
--
--      - name: "Install required Python versions"
--        env:
--          UV_PYTHON_DOWNLOADS_JSON_URL: crates/uv-python-managed/download-metadata.json
--        run: uv python install
--
--      - name: "Prepare trusted bug-fix context"
--        id: prepare
--        env:
--          GH_TOKEN: ${{ github.token }}
--          ISSUE: ${{ inputs.issue }}
--          ISSUE_NUMBER: ${{ inputs.issue-number }}
--          PARENT_HEAD_REF: ${{ inputs.parent-head-ref }}
--          PARENT_HEAD_SHA: ${{ inputs.parent-head-sha }}
--          PARENT_PULL_REQUEST: ${{ inputs.parent-pull-request }}
--          REPRODUCTION_RESULT: ${{ inputs.reproduction-result }}
--        run: |
--          mkdir -p "$RUNNER_TEMP/codex-home"
--          cp agents/codex/config.toml "$RUNNER_TEMP/codex-home/config.toml"
--          cp agents/prompts/fix-reproduced-bug.md "$RUNNER_TEMP/fix-reproduced-bug.md"
--          cp agents/schemas/fix-reproduced-bug.json "$RUNNER_TEMP/fix-reproduced-bug.json"
--
--          gh issue view "$ISSUE" \
--            --repo "$GITHUB_REPOSITORY" \
--            --json number,title,body,author \
--            > "$RUNNER_TEMP/issue-triage-event.json"
--          printf '%s\n' "$REPRODUCTION_RESULT" > "$RUNNER_TEMP/bug-reproduction-result.json"
--
--          issue_number="$(jaq --raw-output '.number' "$RUNNER_TEMP/issue-triage-event.json")"
--          if ! [[ "$ISSUE_NUMBER" =~ ^[1-9][0-9]*$ ]] ||
--            [ "$issue_number" != "$ISSUE_NUMBER" ] ||
--            [ "$PARENT_HEAD_REF" != "automations/reproduce-bug/$issue_number" ] ||
--            ! [[ "$PARENT_HEAD_SHA" =~ ^[0-9a-f]{40}$ ]] ||
--            ! [[ "$PARENT_PULL_REQUEST" =~ ^https://github\.com/astral-sh/uv-dev/pull/[1-9][0-9]*$ ]]; then
--            echo "The regression-test pull request context is invalid." >&2
--            exit 1
--          fi
--
--          pull_request_number="${PARENT_PULL_REQUEST##*/}"
--          gh api "repos/astral-sh/uv-dev/pulls/$pull_request_number" \
--            > "$RUNNER_TEMP/bug-regression-pull-request.json"
--          if ! jaq --exit-status \
--            --arg head_ref "$PARENT_HEAD_REF" '
--              (.state == "open" or .state == "closed")
--              and .base.ref == "main"
--              and .base.repo.full_name == "astral-sh/uv-dev"
--              and .head.repo.full_name == "astral-sh/uv-dev"
--              and .head.ref == $head_ref
--              and (.head.sha | test("^[0-9a-f]{40}$"))
--            ' "$RUNNER_TEMP/bug-regression-pull-request.json" > /dev/null; then
--            echo "The regression-test pull request no longer matches its verified branch." >&2
--            exit 1
--          fi
--          expected_parent_head_sha="$PARENT_HEAD_SHA"
--
++    #[error(
++        "PEP 723 scripts do not support optional dependencies, but `--all-extras` was specified"
++    )]
++    AllExtrasScript,
++
+     #[error(
+         "Found conflicting Python requirements:\n- lockfile: {locked}\n{groups}",
+         groups = format_requires_python_sources(.groups)
+@@ -224,6 +229,7 @@ impl From<EnvironmentError> for UvError {
+             | EnvironmentError::MissingExtraProject(..)
+             | EnvironmentError::MissingExtraProjects(..)
+             | EnvironmentError::MissingExtraScript(..)
++            | EnvironmentError::AllExtrasScript
+             | EnvironmentError::DisjointLockedRequiresPython { .. }
+             | EnvironmentError::LockedPythonIncompatibility(..)
+             | EnvironmentError::LockedPlatformIncompatibility(..)
+@@ -281,6 +287,7 @@ impl uv_errors::Hinted for EnvironmentError {
+             | Self::MissingExtraProject(..)
+             | Self::MissingExtraProjects(..)
+             | Self::MissingExtraScript(..)
++            | Self::AllExtrasScript
+             | Self::DisjointLockedRequiresPython { .. }
+             | Self::LockedPythonIncompatibility(..)
+             | Self::LockedPlatformIncompatibility(..)
 ```
 
-**File**: `.github/workflows/issue-triage.yml` (modified, +4/-1)
+**File**: `crates/uv-environment-operations/src/install_target.rs` (modified, +4/-7)
 ```diff
-@@ -240,4 +240,7 @@ jobs:
-       parent-head-ref: ${{ needs.reproduce-bug.outputs.head-ref }}
-       parent-head-sha: ${{ needs.reproduce-bug.outputs.head-sha }}
-       runner: ${{ github.repository_owner == 'astral-sh' && 'github-ubuntu-24.04-x86_64-4' || 'ubuntu-latest' }}
--    secrets: inherit
-+    secrets:
-+      OPENAI_IDENTITY_PROVIDER_ID: ${{ secrets.OPENAI_IDENTITY_PROVIDER_ID }}
-+      OPENAI_SERVICE_ACCOUNT_ID: ${{ secrets.OPENAI_SERVICE_ACCOUNT_ID }}
-+      STS_API_URL: ${{ secrets.STS_API_URL }}
+@@ -657,13 +657,10 @@ impl<'lock> InstallTarget<'lock> {
+                 }
+             }
+             Self::Script { .. } => {
+-                // We shouldn't get here if the list is empty so we can assume it isn't
+-                let extra = extras
+-                    .explicit_names()
+-                    .next()
+-                    .expect("non-empty extras")
+-                    .clone();
+-                return Err(EnvironmentError::MissingExtraScript(extra));
++                return match extras.explicit_names().next() {
++                    Some(extra) => Err(EnvironmentError::MissingExtraScript(extra.clone())),
++                    None => Err(EnvironmentError::AllExtrasScript),
++                };
+             }
+         }
+ 
+```
+
+**File**: `crates/uv/tests/project/export.rs` (modified, +24/-0)
+```diff
+@@ -4576,6 +4576,30 @@ fn requirements_txt_script_no_config() -> Result<()> {
+     Ok(())
+ }
+ 
++/// With `--all-extras`, there is no explicit extra name to report in the script error.
++#[cfg(feature = "test-universal")]
++#[test]
++fn requirements_txt_script_all_extras() -> Result<()> {
++    let context = uv_test::test_context!("3.12");
++
++    let script = context.temp_dir.child("script.py");
++    script.write_str(indoc! {r#"
++        # /// script
++        # requires-python = ">=3.11"
++        # dependencies = []
++        # ///
++    "#})?;
++
++    uv_snapshot!(context.filters(), context.export().arg("--script").arg(script.path()).arg("--all-extras"), @"
++    exit_code: 2 (failure)
++    ----- stderr -----
++    Resolved in [TIME]
++    error: PEP 723 scripts do not support optional dependencies, but `--all-extras` was specified
++    ");
++
++    Ok(())
++}
++
+ #[cfg(feature = "test-universal")]
+ #[test]
+ fn requirements_txt_script() -> Result<()> {
+```
+
+---
+
+### Incident Patch 3: `d1f6dc30` (2026-12-17)
+**Commit Message**: Retry timeouts when streaming wheel metadata (#23992)
+
+When streaming a wheel to read metadata, if we get a timeout while
+reading the entry itself, we immediately fail without retrying
+regardless of the retry policy.
+
+This is in contrast to a timeout when reading an entry header which are
+retried correctly.
+
+This is because we put the error in the `Io` variant which is
+`#[error(transparent)]`. This delegates `Error::source()` to the
+underlying `io::Error`, and therefore we can't see it when traversing
+the error chain. The retry logic relies on this to determine if we can
+retry.
+
+This PR introduces a dedicated error variant which preserves the
+underlying `io::Error` as its source.
+
+The error messaging gets a bit worse, but I tried a few options to clean
+it up and they all seemed more complex than it was worth.
+
+**File**: `crates/uv-metadata/src/lib.rs` (modified, +5/-1)
+```diff
+@@ -59,6 +59,8 @@ pub enum Error {
+     },
+     #[error("Failed to read from zip file")]
+     AsyncZip(#[source] async_zip::error::ZipError),
++    #[error("Failed to read `{0}` from wheel")]
++    ReadEntry(String, #[source] io::Error),
+     #[error(
+         "Archive contains a file with an unsupported compression method; files must be compressed with 'stored', 'DEFLATE', or 'zstd'"
+     )]
+@@ -288,7 +290,9 @@ pub async fn read_metadata_async_stream<R: futures::AsyncRead + Unpin>(
+ 
+             let mut reader = entry.reader_mut().compat();
+             let mut contents = Vec::new();
+-            reader.read_to_end(&mut contents).await.map_err(Error::Io)?;
++            if let Err(err) = reader.read_to_end(&mut contents).await {
++                return Err(Error::ReadEntry(path, err));
++            }
+ 
+             // Validate the CRC of any file we unpack
+             // (It would be nice if async_zip made it harder to Not do this...)
+```
+
+**File**: `crates/uv/tests/it/network.rs` (modified, +6/-4)
+```diff
+@@ -1305,7 +1305,8 @@ async fn wheel_metadata_range_not_found() {
+     ");
+ }
+ 
+-/// A failed metadata read must abort resolution even if uv could skip the index candidate.
++/// A timeout while reading the metadata entry should trigger a retry and abort
++/// resolution if it persists, even if uv could skip the index candidate.
+ #[cfg(feature = "test-python")]
+ #[tokio::test]
+ async fn index_wheel_metadata_read_timeout() {
+@@ -1335,11 +1336,12 @@ async fn index_wheel_metadata_read_timeout() {
+         .env_remove(EnvVars::UV_EXCLUDE_NEWER)
+         .arg("build-tag==1.0.0")
+         .arg("--index-url")
+-        .arg(server)
+-        .env(EnvVars::UV_HTTP_RETRIES, "0"), @"
++        .arg(server), @"
+     exit_code: 2 (failure)
+     ----- stderr -----
+-    error: Failed to read metadata: http://[LOCALHOST]/build_tag-1.0.0-1-py2.py3-none-any.whl
++    error: Request failed after 1 retry in [TIME]
++      cause: Failed to read metadata: http://[LOCALHOST]/build_tag-1.0.0-1-py2.py3-none-any.whl
++      cause: Failed to read `build_tag-1.0.0.dist-info/METADATA` from wheel
+       cause: Failed to download distribution due to network timeout. Try increasing UV_HTTP_TIMEOUT (current value: [TIME]).
+     ");
+ }
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #23891** (2026-12-16): Clarify when `uv add` and `uv remove` reparse edited metadata (@astral-automations-bot[bot])
-- **PR #23890** (2026-12-16): Correct the references to post-releases in `parse_dev` (@astral-automations-bot[bot])
-- **PR #23889** (2026-12-16): Explain why Windows discovery defers patch matching (@astral-automations-bot[bot])
-- **PR #23887** (2026-12-16): Normalize Windows timestamps in settings snapshots (@astral-automations-bot[bot])
-- **PR #23883** (2026-12-15): Sync latest Python releases, CPython 3.16.0a3 (@astral-automations-bot[bot])
-- **PR #23882** (2026-12-15): Use Daybreak Blue for PR security reviews (@ewdurbin)
+- **PR #23993** (2026-12-17): Share the `pyproject.toml` parser across path types (@konsti-openai)
+- **PR #23992** (2026-12-17): Retry timeouts when streaming wheel metadata (@EliteTK)
+- **PR #23989** (closed): Always write source distributions with `tar-codec` (@konsti-openai)
+- **PR #23981** (2026-12-17): Fix unresolved deltas in PR security review checkouts (@ewdurbin)
+- **PR #23977** (2026-12-17): Reduce duplicate code generation for `uv publish` (@konsti-openai)
+- **PR #23976** (2026-12-17): Use `BuildContext` in `uv-install-operations` (@konsti-openai)
 
 ---
 
@@ -1958,47 +1786,31 @@ eight inpu
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Use GitHub OIDC for PR security reviews
+## X. unresolved deltas in PR security review checkouts
 
 **RULE**:
-When implementing operations in `.github/workflows/ci.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in astral-sh/uv. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/secure-token-service.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in astral-sh/uv. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `94b789e0`: Use GitHub OIDC for PR security reviews. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `1c695eb6`: unresolved deltas in PR security review checkouts. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/ci.yml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/secure-token-service.json`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    uses: astral-sh/github-actions/.github/workflows/pull-request-security-review.yml@d99aa1437edabb387bac29fdcafc20f53f97d9c4 # 2026.12.15.2
-    secrets:
-      OPENAI_IDENTITY_PROVIDER_ID: ${{ secrets.OPENAI_IDENTITY_PROVIDER_ID }}
-      OPENAI_SERVICE_ACCOUNT_ID: ${{ secrets.OPENAI_SERVICE_ACCOUNT_ID }}
-      STS_API_URL: ${{ secrets.STS_API_URL }}
-      setup: uv-sync-dev
-      use-depot: true
+      "reusable_workflow": "astral-sh/github-actions/.github/workflows/pull-request-security-review.yml@ff43423cbbeb19ef26cde92fe1636bcf871232cc",
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-    uses: astral-sh/github-actions/.github/workflows/pull-request-security-review.yml@114670ce49a10b432d3fc6282dd9fcc5cfec6643 # 2026.12.14.0
-      runner: depot-ubuntu-24.04
-      helper-runner: github-ubuntu-24.04-x86_64-4
-      # Install Rust tools such as cargo-nextest so the reviewer can test PR code.
-      # Keep the environment outside the checkout when switching to the PR head.
-      setup-command: |
-        export UV_PROJECT_ENVIRONMENT="$RUNNER_TEMP/pull-request-review-tools"
-        export UV_PYTHON_DOWNLOADS_JSON_URL="$GITHUB_WORKSPACE/crates/uv-python-managed/download-metadata.json"
-        uv sync --locked --only-dev
-        echo "$UV_PROJECT_ENVIRONMENT/bin" >> "$GITHUB_PATH"
-    secrets: inherit
+      "reusable_workflow": "astral-sh/github-actions/.github/workflows/pull-request-security-review.yml@e3d054a0792b4a99979f920913d9647c1cd5cd09",
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `94b789e0` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `1c695eb6` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

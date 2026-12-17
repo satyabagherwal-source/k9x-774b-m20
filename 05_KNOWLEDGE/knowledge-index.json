@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-17T15:58:42.908Z",
+  "last_updated": "2026-12-17T16:16:40.097Z",
   "total_verified_learnings": 9342,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
@@ -112083,9 +112083,9 @@
       "title": "Agent Contract: zvec-ai-zvec-grep-learnings Autonomous Specialist Persona",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "a27e40754e9b12b9301551fb1005d780bb50c3d5390c3dfb9cce6c6a0d6a2fcc",
+      "content_hash": "b18a9f865eaf8b0f4f9f5f62f4262513c8fbb966d40df8d5ed9b42d3c29034a2",
       "domain_letter": "G",
-      "persisted_at": "2026-12-17T11:28:12.830Z"
+      "persisted_at": "2026-12-17T16:16:39.695Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings",
@@ -112095,9 +112095,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zvec-ai-zvec-grep-learnings",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "160c9d54c8f360ac2c9779e84feb26c185f0a566253d54fa81d80d38de1cb739",
+      "content_hash": "9c117341ce7417d2c5b83a97f25c96e10400d579f8c532257700acbe6fb8234d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T11:28:13.184Z"
+      "persisted_at": "2026-12-17T16:16:40.097Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -244506,8 +244506,8 @@
       "slug": "astral-sh-uv",
       "platform": "github",
       "source_url": "https://github.com/astral-sh/uv",
-      "source_version": "c9e586f8",
-      "content_hash": "991208a9d1cd9c76ee7dc3d7548e36996ede66e196c93d5ec28f099b2b555a56",
+      "source_version": "c5a1cc3a",
+      "content_hash": "e0290ee9b650c9abe4f7f8c5ee44be4a0d4476855cc4eb7684be18773a1cf8bf",
       "dossier_path": "07_PROJECT_LEARNING/astral-sh-uv-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/astral-sh-uv-learnings.md",
       "promoted_rules": [
@@ -244600,6 +244600,11 @@
           "number": 14262,
           "title": "Use GitHub OIDC for PR security reviews",
           "status": "ALREADY_PRESENT_VERIFIED"
+        },
+        {
+          "number": 14618,
+          "title": "unresolved deltas in PR security review checkouts",
+          "status": "ALREADY_PRESENT_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -244607,7 +244612,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-16T01:14:32.370Z",
+      "verified_at": "2026-12-17T16:16:25.405Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -244649,10 +244654,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-astral-sh-uv-architecture-intelligence-astral-sh-uv-core-invariants.md",
       "title": "Architecture Intelligence: astral-sh/uv Core Invariants",
       "repository": "astral-sh/uv",
-      "source_version": "c9e586f8",
-      "content_hash": "6d54a25be10da6670a04b861da9986eae05c752f2698332ed9092c639b4ad753",
+      "source_version": "c5a1cc3a",
+      "content_hash": "6bd7aa4451c618d097254de19126f79f4ff51224185e1c813f6b570e39a5315d",
       "domain_letter": "G",
-      "persisted_at": "2026-12-16T01:14:33.433Z"
+      "persisted_at": "2026-12-17T16:16:26.883Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-astral-sh-uv": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-astral-sh-uv",
@@ -244661,10 +244666,10 @@
       "relative_path": "08_VERIFICATION/astral-sh-uv-verification-protocol-empirical-defect-shield-for-astral-sh-uv.md",
       "title": "Verification Protocol: Empirical Defect Shield for astral-sh/uv",
       "repository": "astral-sh/uv",
-      "source_version": "c9e586f8",
-      "content_hash": "f80303d7d6ab8ad01a17b10519d4aa0de6f60564d8a6e1a9ab993c2502cba7b7",
+      "source_version": "c5a1cc3a",
+      "content_hash": "4594c42c182123386017bb330ea8004e88fff7f6aa2a77661670d673671816d6",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T01:14:33.732Z"
+      "persisted_at": "2026-12-17T16:16:27.273Z"
     },
     "learn-github-callstack-agent-device": {
       "learning_id": "learn-github-callstack-agent-device",
@@ -245037,9 +245042,9 @@
       "title": "Architecture Intelligence: astral-sh-uv-learnings Core Invariants",
       "repository": "astral-sh-uv-learnings",
       "source_version": "HEAD",
-      "content_hash": "dd301743dccaecba15975b66c3f248b5a1b98ac3ffd5eef4fa1637a941bef174",
+      "content_hash": "b6d709275f7bfa0ce7ca274164771fa5e4c1f5687829121779b05a40e0baf7cf",
       "domain_letter": "G",
-      "persisted_at": "2026-12-16T01:14:51.661Z"
+      "persisted_at": "2026-12-17T16:16:35.745Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-astral-sh-uv-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-astral-sh-uv-learnings",
@@ -245049,9 +245054,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for astral-sh-uv-learnings",
       "repository": "astral-sh-uv-learnings",
       "source_version": "HEAD",
-      "content_hash": "0b715eb9a868dd8f6de99a1cfd84dff2eb942a735838a56a4df2521edcfbe83d",
+      "content_hash": "aa36986f8b132270d4fde010f5c5a85a86c9a50a7270eba03312b188f89438ae",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T01:14:51.942Z"
+      "persisted_at": "2026-12-17T16:16:36.130Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-google-embeddinggemma-2-learnings-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-google-embeddinggemma-2-learnings-core-invari",
@@ -317281,9 +317286,9 @@
       "title": "Architecture Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "b2a613e3b35a835a826458b1a4245374831a0b95cb1907cc101677919b5e5b5c",
+      "content_hash": "c6102ea381c24a7d6f7340108dc3d5c449b54a021ea5d18dae7c2ee99c0f4663",
       "domain_letter": "G",
-      "persisted_at": "2026-12-17T11:28:12.415Z"
+      "persisted_at": "2026-12-17T16:16:39.303Z"
     },
     "candidate_directive-platform-enforce-signed-policy-at-session-startup": {
       "item_id": "candidate_directive-platform-enforce-signed-policy-at-session-startup",
@@ -324300,7 +324305,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/thejagstudio/tessera-small",
       "source_version": "hf-thejagstudio-tessera-small",
-      "content_hash": "b96a31e4a4fb5fffde0ccbf82f624f1b054f3aec7a998222507ee17584bb0a6d",
+      "content_hash": "da51f5ee14129e3e00bc651781f78b347c9c2bc4c3e5dc126c58841670b3afaa",
       "dossier_path": "07_PROJECT_LEARNING/hf-thejagstudio-tessera-small-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-thejagstudio-tessera-small-learnings.md",
       "promoted_rules": [
@@ -324325,7 +324330,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T08:35:54.770Z",
+      "verified_at": "2026-12-17T16:16:22.385Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -324342,9 +324347,9 @@
       "title": "Research & Knowledge Intelligence: thejagstudio/tessera-small Core Invariants",
       "repository": "thejagstudio/tessera-small",
       "source_version": "hf-thejagstudio-tessera-small",
-      "content_hash": "5af02665a4b8a32e45975a82f9fd9003f2ef2de8f08d8d9d06a1f29bc62d4db3",
+      "content_hash": "2dd3eb2221f05f68555a6b214ae12bd88719599d70b91f4b45a6c4b18b598f33",
       "domain_letter": "D",
-      "persisted_at": "2026-12-04T19:31:05.150Z"
+      "persisted_at": "2026-12-17T16:16:23.346Z"
     },
     "candidate_directive-sign-local-android-release-builds-with-secrets-from-1password": {
       "item_id": "candidate_directive-sign-local-android-release-builds-with-secrets-from-1password",
@@ -324430,9 +324435,9 @@
       "title": "Research & Knowledge Intelligence: hf-thejagstudio-tessera-small-learnings Core Invariants",
       "repository": "hf-thejagstudio-tessera-small-learnings",
       "source_version": "HEAD",
-      "content_hash": "ffafcd8e39f4d27fd24267e08db7d85cc899cf4c54c46111d07d5d6e45c9267b",
+      "content_hash": "6ff6210a9ebd69ee8462681989244586fba21d9116a29067060e261e0bda1ae8",
       "domain_letter": "D",
-      "persisted_at": "2026-12-04T19:31:20.414Z"
+      "persisted_at": "2026-12-17T16:16:37.049Z"
     },
     "candidate_directive-controller-do-not-change-the-workflow-defaults-in-mergeto-fixes-17384": {
       "item_id": "candidate_directive-controller-do-not-change-the-workflow-defaults-in-mergeto-fixes-17384",
@@ -521135,37 +521140,37 @@
       "item_id": "candidate_directive-invariant-preservation-of-non-unicode-file-paths-across-network-ipc-boundaries",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-6XU7-invariant-preservation-of-non-unicode-file-paths-across-network-ipc-boundaries.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-HVVT-invariant-preservation-of-non-unicode-file-paths-across-network-ipc-boundaries.md",
       "title": "Invariant Preservation of Non-Unicode File Paths Across Network/IPC Boundaries",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "4e11ea3fdc8437bb08b60f8f6e0ed942c155e635d0cf687903b22593fe81f9b6",
+      "content_hash": "62c3bc489e8cf7df220e8c67fbf6efd2cb0609d62ef775837d99c6702872ad97",
       "domain_letter": "G",
-      "persisted_at": "2026-12-17T11:28:11.216Z"
+      "persisted_at": "2026-12-17T16:16:38.059Z"
     },
     "candidate_directive-strict-type-safe-boolean-to-integer-coercion-rejection-in-llm-output-parsers": {
       "item_id": "candidate_directive-strict-type-safe-boolean-to-integer-coercion-rejection-in-llm-output-parsers",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-6XU7-strict-type-safe-boolean-to-integer-coercion-rejection-in-llm-output-parsers.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-HVVU-strict-type-safe-boolean-to-integer-coercion-rejection-in-llm-output-parsers.md",
       "title": "Strict Type-Safe Boolean-to-Integer Coercion Rejection in LLM Output Parsers",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "5b4259acc3d67845a7a1d85b357c29fbb10c9b7f73bb06890729e5dd027268d2",
+      "content_hash": "fcf2a4446d46c4dfa7439ae0052188cb0be1d72130cc4d7fbf76589b62ac1a4f",
       "domain_letter": "G",
-      "persisted_at": "2026-12-17T11:28:11.652Z"
+      "persisted_at": "2026-12-17T16:16:38.481Z"
     },
     "candidate_directive-asynchronous-task-pool-active-cancellation-on-barrier-abort": {
       "item_id": "candidate_directive-asynchronous-task-pool-active-cancellation-on-barrier-abort",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-6XU8-asynchronous-task-pool-active-cancellation-on-barrier-abort.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-HVVU-asynchronous-task-pool-active-cancellation-on-barrier-abort.md",
       "title": "Asynchronous Task Pool Active Cancellation on Barrier Abort",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "d738ac9d401a10b73a3986707b033890b0cb6a5bfb8b75c918e80dcfdd52eb6a",
+      "content_hash": "c4f5fcb3b3e65e3d105d7d2ab782aa2cd87d3f077faa394ed64e73da001a0548",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T11:28:12.032Z"
+      "persisted_at": "2026-12-17T16:16:38.890Z"
     },
     "rule-14583": {
       "learning_id": "rule-14583",
@@ -522745,26 +522750,26 @@
       "category": "ENGINEERING_PATTERN",
       "rule_number": 14618,
       "title": "unresolved deltas in PR security review checkouts",
-      "source_url": "https://github.com/astral-sh/ruff",
-      "source_version": "63e79f09",
+      "source_url": "https://github.com/astral-sh/uv",
+      "source_version": "c5a1cc3a",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-12-17T15:27:14.231Z"
+      "verified_at": "2026-12-17T16:16:25.405Z"
     },
     "candidate_directive-unresolved-deltas-in-pr-security-review-checkouts": {
       "item_id": "candidate_directive-unresolved-deltas-in-pr-security-review-checkouts",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-QOS5-unresolved-deltas-in-pr-security-review-checkouts.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-HTRT-unresolved-deltas-in-pr-security-review-checkouts.md",
       "title": "unresolved deltas in PR security review checkouts",
-      "repository": "astral-sh-ruff-learnings",
+      "repository": "astral-sh-uv-learnings",
       "source_version": "HEAD",
-      "content_hash": "783ac191134bd5b85fcd36c5663dd71f48ee84c8294eb26ddb3ee3b6384d3624",
-      "domain_letter": "H",
-      "persisted_at": "2026-12-17T15:27:29.527Z"
+      "content_hash": "908f8c9381d696c44e38d4f735b65659efb18038e36b62eb3187cfc4388d74c2",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-17T16:16:35.322Z"
     },
     "rule-14619": {
       "learning_id": "rule-14619",

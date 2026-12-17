@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-17T15:58:37.173Z",
-    "lastVerified": "2026-12-17T15:58:37.173Z",
+    "lastChecked": "2026-12-17T16:16:33.820Z",
+    "lastVerified": "2026-12-17T16:16:33.820Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -231,9 +231,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-17T15:07:56.726Z",
+    "lastChecked": "2026-12-17T16:16:33.807Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-17T15:07:56.726Z"
+    "lastVerified": "2026-12-17T16:16:33.807Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -298,8 +298,8 @@
     "officialUrl": "https://github.com/microsoft/agent-governance-toolkit",
     "sourceType": "github",
     "technology": "Python",
-    "lastChecked": "2026-12-17T07:20:38.024Z",
-    "lastVerified": "2026-12-17T07:20:38.024Z",
+    "lastChecked": "2026-12-17T16:16:29.066Z",
+    "lastVerified": "2026-12-17T16:16:29.066Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-microsoft-agent-governance-toolkit",
@@ -5098,9 +5098,9 @@
   "skytable-skytable": {
     "name": "skytable",
     "officialUrl": "https://github.com/skytable/skytable",
-    "lastChecked": "2026-12-16T08:15:11.519Z",
+    "lastChecked": "2026-12-17T16:16:31.372Z",
     "revisionIdentifier": "b5e93bbc",
-    "lastVerified": "2026-12-16T08:15:11.519Z"
+    "lastVerified": "2026-12-17T16:16:31.372Z"
   },
   "nvidia-cuda-rust": {
     "name": "cuda-rust",
@@ -7278,9 +7278,9 @@
   "aquasecurity-trivy-operator": {
     "name": "trivy-operator",
     "officialUrl": "https://github.com/aquasecurity/trivy-operator",
-    "lastChecked": "2026-12-16T12:03:21.691Z",
+    "lastChecked": "2026-12-17T16:16:26.723Z",
     "revisionIdentifier": "afd392c9",
-    "lastVerified": "2026-12-16T12:03:21.691Z"
+    "lastVerified": "2026-12-17T16:16:26.723Z"
   },
   "open-source-legal-opencontracts": {
     "name": "OpenContracts",
@@ -7584,9 +7584,9 @@
   "arkivanov-decompose": {
     "name": "Decompose",
     "officialUrl": "https://github.com/arkivanov/Decompose",
-    "lastChecked": "2026-12-14T07:09:21.123Z",
+    "lastChecked": "2026-12-17T16:16:24.083Z",
     "revisionIdentifier": "db3606bb",
-    "lastVerified": "2026-12-14T07:09:21.123Z"
+    "lastVerified": "2026-12-17T16:16:24.083Z"
   },
   "kividbio-kividb": {
     "name": "kividbio/kividb",
@@ -8223,14 +8223,14 @@
     "officialUrl": "https://github.com/astral-sh/uv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-16T01:14:31.367Z",
-    "lastVerified": "2026-12-16T01:14:31.367Z",
+    "lastChecked": "2026-12-17T16:16:24.357Z",
+    "lastVerified": "2026-12-17T16:16:24.357Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-astral-sh-uv",
-    "contentHash": "991208a9d1cd9c76ee7dc3d7548e36996ede66e196c93d5ec28f099b2b555a56",
+    "contentHash": "e0290ee9b650c9abe4f7f8c5ee44be4a0d4476855cc4eb7684be18773a1cf8bf",
     "promotedRulesCount": 1,
-    "recentFixesCount": 9,
+    "recentFixesCount": 8,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -14712,6 +14712,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-radixark-daisyrose-27b",
     "contentHash": "3ab7a5121723f83508e99d82842df714c373ba55921d37947f990bdc10e73f00",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-thejagstudio-tessera-small": {
+    "name": "thejagstudio/tessera-small",
+    "officialUrl": "https://huggingface.co/thejagstudio/tessera-small",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-17T16:16:21.626Z",
+    "lastVerified": "2026-12-17T16:16:21.626Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-thejagstudio-tessera-small",
+    "contentHash": "da51f5ee14129e3e00bc651781f78b347c9c2bc4c3e5dc126c58841670b3afaa",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

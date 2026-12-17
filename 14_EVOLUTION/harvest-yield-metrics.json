@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-17T15:58:29.686Z",
-  "total_cycles_completed": 18584,
-  "total_learnings_persisted": 18584,
-  "total_rules_promoted": 15821,
+  "last_updated": "2026-12-17T16:16:25.907Z",
+  "total_cycles_completed": 18586,
+  "total_learnings_persisted": 18586,
+  "total_rules_promoted": 15822,
   "history": [
-    {
-      "timestamp": "2026-12-16T21:22:28.412Z",
-      "repository": "StarRocks/starrocks",
-      "learningId": "learn-github-starrocks-starrocks",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-16T21:34:31.423Z",
-      "repository": "sensenova/SenseNova-Loop-9B-Preview",
-      "learningId": "learn-huggingface-sensenova-sensenova-loop-9b-preview",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-16T21:34:46.225Z",
       "repository": "Mintplex-Labs/anything-llm",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-17T15:58:29.686Z",
       "repository": "oven-sh/bun",
       "learningId": "learn-github-oven-sh-bun",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-17T16:16:22.857Z",
+      "repository": "thejagstudio/tessera-small",
+      "learningId": "learn-huggingface-thejagstudio-tessera-small",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-17T16:16:25.907Z",
+      "repository": "astral-sh/uv",
+      "learningId": "learn-github-astral-sh-uv",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

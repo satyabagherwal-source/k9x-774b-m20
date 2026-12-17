@@ -19793,3 +19793,5 @@ Every entry in this ledger must capture:
 | `learn-github-prometheus-prometheus` | `https://github.com/prometheus/prometheus` | `978434c6` | Multi-dimensional audit evidence | 2026-12-17T15:42:17.631Z |
 | `learn-huggingface-radixark-daisyrose-27b` | `https://huggingface.co/RadixArk/DaisyRose-27B` | `hf-radixar` | Multi-dimensional audit evidence | 2026-12-17T15:58:26.040Z |
 | `learn-github-oven-sh-bun` | `https://github.com/oven-sh/bun` | `53a60af6` | Multi-dimensional audit evidence | 2026-12-17T15:58:29.679Z |
+| `learn-huggingface-thejagstudio-tessera-small` | `https://huggingface.co/thejagstudio/tessera-small` | `hf-thejags` | Multi-dimensional audit evidence | 2026-12-17T16:16:22.848Z |
+| `learn-github-astral-sh-uv` | `https://github.com/astral-sh/uv` | `c5a1cc3a` | Multi-dimensional audit evidence | 2026-12-17T16:16:25.899Z |

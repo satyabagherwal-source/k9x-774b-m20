@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261215-2JLG",
-    "timestamp": "2026-12-15T21:09:17.620Z",
-    "repository": "langchain4j/langchain4j",
-    "learningId": "learn-github-langchain4j-langchain4j",
-    "contentHash": "e0c4b8ae55037bd7eda2601317fd17513d75d973b857e94f9e72962bd929e074",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261215-ITPR",
-    "timestamp": "2026-12-15T21:21:57.231Z",
-    "repository": "vitejs/vite",
-    "learningId": "learn-github-vitejs-vite",
-    "contentHash": "4c9f7ff003d7b39766cd5bf9ae6f5987ce90f5e92d0e927f1a015c8db24f71c0",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261215-IXZ8",
     "timestamp": "2026-12-15T21:22:02.756Z",
     "repository": "okteto/okteto",
@@ -7490,6 +7460,36 @@
     "repository": "oven-sh/bun",
     "learningId": "learn-github-oven-sh-bun",
     "contentHash": "58c88026eab17f5e51f65990cb1a1c47aa89d7e1e2600c867446e211793a40e9",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261217-HK56",
+    "timestamp": "2026-12-17T16:16:22.842Z",
+    "repository": "thejagstudio/tessera-small",
+    "learningId": "learn-huggingface-thejagstudio-tessera-small",
+    "contentHash": "da51f5ee14129e3e00bc651781f78b347c9c2bc4c3e5dc126c58841670b3afaa",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261217-HMHW",
+    "timestamp": "2026-12-17T16:16:25.892Z",
+    "repository": "astral-sh/uv",
+    "learningId": "learn-github-astral-sh-uv",
+    "contentHash": "e0290ee9b650c9abe4f7f8c5ee44be4a0d4476855cc4eb7684be18773a1cf8bf",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

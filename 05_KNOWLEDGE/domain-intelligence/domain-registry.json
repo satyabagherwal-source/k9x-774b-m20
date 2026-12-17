@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-17T15:58:42.590Z",
+  "last_updated": "2026-12-17T16:16:39.303Z",
   "total_records": 4305,
   "domains": {
     "A": {
@@ -19082,8 +19082,8 @@
       "title": "Architecture Intelligence: astral-sh/uv Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-astral-sh-uv-architecture-intelligence-astral-sh-uv-core-invariants.md",
       "repository": "astral-sh/uv",
-      "content_hash": "6d54a25be10da6670a04b861da9986eae05c752f2698332ed9092c639b4ad753",
-      "created_at": "2026-12-16T01:14:33.433Z"
+      "content_hash": "6bd7aa4451c618d097254de19126f79f4ff51224185e1c813f6b570e39a5315d",
+      "created_at": "2026-12-17T16:16:26.883Z"
     },
     "domain_intelligence-technical-construction-intelligence-callstack-agent-device-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-callstack-agent-device-core-invariants",
@@ -19109,8 +19109,8 @@
       "title": "Architecture Intelligence: astral-sh-uv-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-astral-sh-uv-learnings-architecture-intelligence-astral-sh-uv-learnings-core-inv.md",
       "repository": "astral-sh-uv-learnings",
-      "content_hash": "dd301743dccaecba15975b66c3f248b5a1b98ac3ffd5eef4fa1637a941bef174",
-      "created_at": "2026-12-16T01:14:51.661Z"
+      "content_hash": "b6d709275f7bfa0ce7ca274164771fa5e4c1f5687829121779b05a40e0baf7cf",
+      "created_at": "2026-12-17T16:16:35.745Z"
     },
     "DOM-D-CCF89F8A": {
       "record_id": "DOM-D-CCF89F8A",
@@ -35435,8 +35435,8 @@
       "title": "Architecture Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zvec-ai-zvec-grep-learnings-architecture-intelligence-zvec-ai-zvec-grep-learning.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "b2a613e3b35a835a826458b1a4245374831a0b95cb1907cc101677919b5e5b5c",
-      "created_at": "2026-12-17T11:28:12.415Z"
+      "content_hash": "c6102ea381c24a7d6f7340108dc3d5c449b54a021ea5d18dae7c2ee99c0f4663",
+      "created_at": "2026-12-17T16:16:39.303Z"
     },
     "domain_intelligence-architecture-intelligence-milvus-io-milvus-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-milvus-io-milvus-core-invariants",
@@ -37435,8 +37435,8 @@
       "title": "Research & Knowledge Intelligence: thejagstudio/tessera-small Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-thejagstudio-tessera-small-research-knowledge-intelligence-thejagstudio-tesse.md",
       "repository": "thejagstudio/tessera-small",
-      "content_hash": "5af02665a4b8a32e45975a82f9fd9003f2ef2de8f08d8d9d06a1f29bc62d4db3",
-      "created_at": "2026-12-04T19:31:05.150Z"
+      "content_hash": "2dd3eb2221f05f68555a6b214ae12bd88719599d70b91f4b45a6c4b18b598f33",
+      "created_at": "2026-12-17T16:16:23.346Z"
     },
     "domain_intelligence-deployment-operations-intelligence-yugabyte-yugabyte-db-core-invariants": {
       "record_id": "domain_intelligence-deployment-operations-intelligence-yugabyte-yugabyte-db-core-invariants",
@@ -37495,8 +37495,8 @@
       "title": "Research & Knowledge Intelligence: hf-thejagstudio-tessera-small-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-thejagstudio-tessera-small-learnings-research-knowledge-intelligence-hf-theja.md",
       "repository": "hf-thejagstudio-tessera-small-learnings",
-      "content_hash": "ffafcd8e39f4d27fd24267e08db7d85cc899cf4c54c46111d07d5d6e45c9267b",
-      "created_at": "2026-12-04T19:31:20.414Z"
+      "content_hash": "6ff6210a9ebd69ee8462681989244586fba21d9116a29067060e261e0bda1ae8",
+      "created_at": "2026-12-17T16:16:37.049Z"
     },
     "domain_intelligence-research-knowledge-intelligence-yshrsmz-buildkonfig-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-yshrsmz-buildkonfig-core-invariants",

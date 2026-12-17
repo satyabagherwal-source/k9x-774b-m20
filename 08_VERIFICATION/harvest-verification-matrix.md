@@ -19760,3 +19760,5 @@
 | `CYCLE-20261217-9Q1L` | `2026-12-17T15:42:17.625Z` | `prometheus/prometheus` | Commit diff / Patch analysis | `VERIFIED` | `Rule 10154` | Yes (`ef6f1f26...`) |
 | `CYCLE-20261217-UH9U` | `2026-12-17T15:58:26.034Z` | `RadixArk/DaisyRose-27B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-radixark-daisyrose-27b-learnings.md` | Yes (`3ab7a512...`) |
 | `CYCLE-20261217-UK2Y` | `2026-12-17T15:58:29.674Z` | `oven-sh/bun` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14620` | Yes (`58c88026...`) |
+| `CYCLE-20261217-HK56` | `2026-12-17T16:16:22.842Z` | `thejagstudio/tessera-small` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-thejagstudio-tessera-small-learnings.md` | Yes (`da51f5ee...`) |
+| `CYCLE-20261217-HMHW` | `2026-12-17T16:16:25.892Z` | `astral-sh/uv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14618` | Yes (`e0290ee9...`) |
