@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-17T01:49:13.102Z",
+  "last_updated": "2026-12-17T02:05:00.843Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -6066,14 +6066,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-argoproj-argo-events",
-      "content_hash": "86c649ea4a97749b16e783819456afecec6e65fe971dcba0338c5eab1b0831da",
-      "verified_at": "2026-12-15T23:23:56.436Z",
+      "content_hash": "33dd2aee6914c07f9ccad74900503977c535bdfddef2cc802fe39aa2f2f6cdaa",
+      "verified_at": "2026-12-17T02:04:56.150Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-15T23:23:56.436Z"
+      "last_updated": "2026-12-17T02:04:56.150Z"
     },
     "HelixDB/helix-db": {
       "repository": "HelixDB/helix-db",
@@ -10986,14 +10986,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-alibaba-zvec",
-      "content_hash": "85948e28cfbe0911016951d48df51d2a74a9c4421df05f44c7ee35e3dd282b5f",
-      "verified_at": "2026-12-15T20:51:49.575Z",
+      "content_hash": "8a40ac189f272c8bf4539fc9f08497125c41ea18df434f2a4f4fb7c4cc98e6f1",
+      "verified_at": "2026-12-17T02:05:00.843Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-15T20:51:49.575Z"
+      "last_updated": "2026-12-17T02:05:00.843Z"
     },
     "zenbu-labs/terminal-browser": {
       "repository": "zenbu-labs/terminal-browser",
@@ -18261,14 +18261,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-nousresearch-arete-27b",
-      "content_hash": "4b17d7c0b709c8767927fe46e58fe01d39f6eea9df503b907667c4e1e32deac2",
-      "verified_at": "2026-12-08T22:10:34.956Z",
+      "content_hash": "e882a8500fa39640e7809eae9ab067658032ed758d331aca6bd290bf5c75f9fa",
+      "verified_at": "2026-12-17T02:04:46.481Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T22:10:34.956Z"
+      "last_updated": "2026-12-17T02:04:46.481Z"
     },
     "Viggle/Viggle-Remake": {
       "repository": "Viggle/Viggle-Remake",

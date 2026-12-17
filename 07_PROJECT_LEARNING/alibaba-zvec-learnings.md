@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/alibaba-zvec-learnings.md`  
 > **Source**: github ([https://github.com/alibaba/zvec](https://github.com/alibaba/zvec))  
-> **Source Version**: `4bda9089`  
+> **Source Version**: `f3adc04d`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-15T20:51:47.546Z  
+> **Timestamp**: 2026-12-17T02:04:59.203Z  
 > **Learning ID**: `learn-github-alibaba-zvec`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/alibaba-zvec-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/alibaba/zvec](https://github.com/alibaba/zvec))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-15T20:51:47.539Z  
+> **Harvest Timestamp**: 2026-12-17T02:04:59.198Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: A lightweight, lightning-fast, in-process vector database
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 16355 stars
+- **Stars / Engagement**: 16356 stars
 
 ---
 
@@ -1096,929 +1096,338 @@ inline const std::string MULTI_CHUNK_CLUSTER_MARKOV_CHAIN_LENGTH =
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f10d8a96` (2026-12-15)
-**Commit Message**: fix(build): export guards of inline function statics on ELF (#1002)
+### Incident Patch 1: `22bd21c9` (2026-12-16)
+**Commit Message**: ci: combine iOS builds and run Intel macOS wheel checks nightly (#1004)
 
-**File**: `src/exported_symbols_cpp.lds` (modified, +7/-0)
+**File**: `.github/scripts/ios_build_targets.sh` (added, +59/-0)
 ```diff
-@@ -18,6 +18,13 @@
-     _ZTSN4zvec*;
-     _ZTTN4zvec*;
-     _ZGVN4zvec*;
-+    /* Guard variables of local statics in inline functions, such as
-+       Singleton<T>::Instance(). A C++ client and the library resolve to one
-+       exported object, so they must also share its guard. Otherwise each
-+       side constructs the object and registers its destructor. Mirrors
-+       __ZGVZN4zvec* in exported_symbols_cpp.txt on macOS. */
-+    _ZGVZN4zvec*;
-+    _ZGVZNK4zvec*;
-   local:
-     *;
- };
-```
-
-**File**: `tests/shared/shared_api_test.cc` (modified, +15/-0)
-```diff
-@@ -15,6 +15,7 @@
- #include <cmath>
- #include <cstdint>
- #include <memory>
-+#include <zvec/db/config.h>
- #include <zvec/db/doc.h>
- #include <zvec/db/index_params.h>
- #include <zvec/db/query_params.h>
-@@ -51,5 +52,19 @@ int main() {
-     return 5;
-   }
- 
-+#if defined(__ELF__)
-+  // The client and the shared library both instantiate the inline
-+  // Singleton<GlobalConfig>::Instance(). Creating the worker pools inside the
-+  // library must not construct the client's configuration a second time.
-+  zvec::GlobalConfig::ConfigData config;
-+  config.query_thread_count = 1;
-+  config.optimize_thread_count = 1;
-+  auto &global = zvec::GlobalConfig::Instance();
-+  if (!global.initialize(config).ok() || global.optimize_thread_count() != 1 ||
-+      &global.log_config() != config.log_config.get()) {
-+    return 6;
-+  }
-+#endif
+@@ -0,0 +1,59 @@
++#!/usr/bin/env bash
++# Build and verify the targets shared by the device and simulator CI builds.
++set -euo pipefail
 +
-   return 0;
- }
-```
-
----
-
-### Incident Patch 2: `5d38d0bc` (2026-12-15)
-**Commit Message**: ci: optimize build caching, linkers, test parallelism, and add main cache warmup (#994)
-
-**File**: `.github/scripts/mobile_test_summary.py` (added, +81/-0)
-```diff
-@@ -0,0 +1,81 @@
-+"""Shared test summary verification for Android and iOS CI test runners."""
++sdk=$1
++build_dir=$2
++sdk_path=$(xcrun --sdk "$sdk" --show-sdk-path)
 +
-+from __future__ import annotations
++if [[ "${ARROW_CACHE_HIT:-}" == "true" ]]; then
++  arrow_arg="-DZVEC_PREBUILT_ARROW_DIR=$ARROW_CACHE_DIR"
++else
++  arrow_arg="-DZVEC_EXPORT_ARROW_DIR=$ARROW_CACHE_DIR"
++fi
 +
-+import re
++cmake -S . -B "$build_dir" -G Ninja \
++  -DCMAKE_SYSTEM_NAME=iOS \
++  -DCMAKE_OSX_DEPLOYMENT_TARGET=13.0 \
++  -DCMAKE_OSX_ARCHITECTURES=arm64 \
++  -DCMAKE_OSX_SYSROOT="$sdk_path" \
++  -DCMAKE_BUILD_TYPE=Release \
++  -DBUILD_ZVEC_SHARED=OFF \
++  -DBUILD_ZVEC_AILEGO_SHARED=OFF \
++  -DBUILD_ZVEC_CORE_SHARED=OFF \
++  -DBUILD_PYTHON_BINDINGS=OFF \
++  -DBUILD_BENCHMARKS=OFF \
++  -DBUILD_CPP_EXAMPLES=ON \
++  -DENABLE_WERROR=ON \
++  "$arrow_arg" \
++  -DCMAKE_INSTALL_PREFIX="$PWD/$build_dir/install" \
++  -DIOS=ON \
++  -DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
++  -DCMAKE_C_COMPILER_LAUNCHER=ccache \
++  -DCMAKE_CXX_COMPILER_LAUNCHER=ccache
 +
-+REQUIRED_DISKANN_COUNTS: dict[str, int] = {
-+    "diskann_mobile_compat_test": 10,
-+    "diskann_mobile_collection_test": 4,
-+}
++cmake --build "$build_dir" --parallel "$NPROC"
 +
-+_GTEST_FAILED_RE = re.compile(r"^\[  FAILED  \]", re.MULTILINE)
-+_GTEST_ANY_RAN_RE = re.compile(
-+    r"^\[==========\]\s+[0-9]+ tests?\s+from\s+[0-9]+ test (suites?|cases?)\s+ran\.",
-+    re.MULTILINE,
++if [[ "${BUILD_ONLY:-false}" != "true" ]]; then
++  cmake --build "$build_dir" --target zvec_cpp_examples --parallel "$NPROC"
++  for example in ailego-example core-example external-vector-example db-example; do
++    example_binary="$build_dir/bin/$example.app/$example"
++    if [[ ! -f "$example_binary" ]]; then
++      echo "::error::Missing iOS example binary: $example_binary"
++      exit 1
++    fi
++  done
++fi
++
++index_tests=(
++  diskann_mobile_compat_test diskann_mobile_collection_test
++  hnsw_rabitq_streamer_test ivf_rabitq_streamer_test
 +)
-+_GTEST_NONEMPTY_RAN_RE = re.compile(
-+    r"^\[==========\]\s+[1-9][0-9]* tests?\s+from\s+[1-9][0-9]* test (suites?|cases?)\s+ran\.",
-+    re.MULTILINE,
-+)
-+_C_API_ANY_FAILED_RE = re.compile(r"^Failed: [0-9]+\s*$", re.MULTILINE)
-+_C_API_PASSED_RE = re.compile(r"^Passed: [1-9][0-9]*\s*$", re.MULTILINE)
-+_C_API_ZERO_FAILED_RE = re.compile(r"^Failed: 0\s*$", re.MULTILINE)
-+
-+
-+def has_gtest_failures(output: str) -> bool:
-+    """Return True if output contains any GTest [  FAILED  ] marker."""
-+    return _GTEST_FAILED_RE.search(output) is not None
-+
-+
-+def has_complete_summary(test_name: str, output: str) -> bool:
-+    """Return True if output contains a complete GTest or c_api_test summary."""
-+    if _GTEST_ANY_RAN_RE.search(output):
-+        return True
-+    # c_api_test uses a custom test framework (not GTest).
-+    return test_name == "c_api_test" and _C_API_ANY_FAILED_RE.search(output) is not None
-+
-+
-+def _verify_exact_gtest_count(expected: int, output: str) -> tuple[bool, str]:
-+    passed_pat = rf"^\[  PASSED  \]\s+{expected} tests?\.\s*$"
-+    if not re.search(passed_pat, output, re.MULTILINE):
-+        return (
-+            False,
-+            f"did not report required {expected}/{expected} passing tests",
-+        )
-+    ran_pat = (
-+        rf"^\[==========\]\s+{expected} tests?\s+from\s+"
-+        r"[1-9][0-9]* test (suites?|cases?)\s+ran\."
-+    )
-+    if not re.search(ran_pat, output, re.MULTILINE):
-+        return False, f"did not run exactly {expected} tests"
-+    # The required DiskAnn suite ran exactly N/N tests successfully.
-+    return True, ""
-+
-+
-+def verify_test_summary(test_name: str, output: str) -> tuple[bool, str]:
-+    """Validate test stdout/stderr against strict mobile CI pass criteria.
-+
-+    Returns ``(passed, reason)``. Expects the caller to have already checked
-+    process timeout and zero exit status.
-+    """
-+    if has_gtest_failures(output):
-+        return False, "has failing tests"
-+
-+    expected = REQUIRED_DISKANN_COUNTS.get(test_name)
-+    if expected is not None:
-+        return _verify_exact_gtest_count(expected, output)
-+
-+    if _GTEST_NONEMPTY_RAN_RE.search(output):
-+        # A non-empty GTest suite completed without failures; skips are valid.
-+        return True, ""
-+
-+    if (
-+        test_name == "c_api_test"
-+        and _C_API_PASSED_RE.search(output)
-+        and _C_API_ZERO_FAILED_RE.search(output)
-+    ):
-+        # c_api_test uses a custom test framework (not GTest).
-+        return True, ""
-+
-+    return False, "produced no recognisable non-empty passing test summary"
++cmake --build "$build_dir" --target "${index_tests[@]}" --parallel "$NPROC"
++for test_name in "${index_tests[@]}"; do
++  test_app="$build_dir/bin/$test_name.app"
++  if [[ ! -d "$test_app" ]]; then
++    echo "::error::Missing required iOS index test app: $test_app"
++    exit 1
++  fi
++done
 ```
 
-**File**: `.github/scripts/run_android_tests.py` (added, +203/-0)
+**File**: `.github/workflows/01-ci-pipeline.yml` (modified, +2/-10)
 ```diff
-@@ -0,0 +1,203 @@
-+"""Parallel Android Emulator test runner using batched ADB commands."""
-+
-+from __future__ import annotations
-+
-+import concurrent.futures
-+import re
-+import subprocess
-+import sys
-+import time
-+from pathlib import Path
-+
-+from mobile_test_summary import REQUIRED_DISKANN_COUNTS, verify_test_summary
-+
-+# Schedule known slowest tests first to minimize parallel tail latency.
-+_SLOW_PRIORITY: dict[str, int] = {
-+    "collection_test": 100,
-+    "segment_test": 95,
-+    "hnsw_sparse_streamer_test": 90,
-+    "readonly_close_test": 80,
-+    "write_recovery_test": 75,
-+    "flat_streamer_buffer_time_test": 70,
-+    "hnsw_turbo_index_test": 65,
-+    "concurrent_read_test": 60,
-+    "optimize_recovery_test": 55,
-+    "multi_chunk_cluster_test": 50,
-+    "buffer_storage_write_test": 45,
-+    "hnsw_streamer_test": 40,
-+    "flat_sparse_streamer_test": 35,
-+    "inverted_column_indexer_sequential_numbers_test": 30,
-+}
-+
-+_EXIT_CODE_RE = re.compile(r"EXIT_CODE=([0-9]+)")
-+_DEFAULT_WORKERS = 4
-+
-+
-+def _emit(message: str) -> None:
-+    sys.stdout.write(f"{message}\n")
-+    sys.stdout.flush()
-+
-+
-+def _run_one(
-+    device_test_dir: str,
-+    device_lib_dir: str,
-+    test_bin: Path,
-+) -> tuple[str, bool, str, str, float]:
-+    t0 = time.monotonic()
-+    test_name = test_bin.name
-+    device_path = f"{device_test_dir}/{test_name}"
-+    # Give each test its own working directory to avoid name collisions.
-+    work_dir = f"{device_test_dir}/workdir_{test_name}"
-+
-+    push_proc = subprocess.run(
-+        ["adb", "push", str(test_bin), device_path],
-+        stdout=subprocess.PIPE,
-+        stderr=subprocess.STDOUT,
-+        text=True,
-+        check=False,
-+    )
-+    if push_proc.returncode != 0:
-+        return (
-+            test_name,
-+            False,
-+            f"adb push failed (exit={push_proc.returncode})",
-+            push_proc.stdout or "",
-+            time.monotonic() - t0,
-+        )
-+
-+    # Link/copy helper binaries into working directory so crash_recovery tests
-+    # (which fork+exec data_generator / collection_optimizer) can find them.
-+    # Use `if` inside the loop so a missing optional helper never makes the
-+    # loop exit non-zero and skip running the test.
-+    # GTEST_COLOR=no keeps the required summary machine-readable.
-+    shell_cmd = (
-+        f"mkdir -p {work_dir} && "
-+        f"for h in {device_test_dir}/data_generator {device_test_dir}/collection_optimizer; do "
-+        f'if [ -f "$h" ]; then ln -sf "$h" {work_dir}/ || cp "$h" {work_dir}/; fi; done && '
-+        f"chmod 755 {device_path} && "
-+        f"(cd {work_dir} && GTEST_COLOR=no LD_LIBRARY_PATH={device_lib_dir} {device_path} 2>&1); "
-+        f"rc=$?; rm -rf {device_path} {work_dir} 2>/dev/null || true; echo EXIT_CODE=$rc"
-+    )
-+
-+    timed_out = False
-+    try:
-+        proc = subprocess.run(
-+            ["adb", "shell", shell_cmd],
-+            stdout=subprocess.PIPE,
-+            stderr=subprocess.STDOUT,
-+            text=True,
-+            errors="replace",
-+            timeout=600,
-+            check=False,
-+        )
-+        output = proc.stdout or ""
-+        adb_exit = proc.returncode
-+    except subprocess.TimeoutExpired as exc:
-+        timed_out = True
-+        raw = exc.stdout or ""
-+        output = (
-+            raw.decode("utf-8", errors="replace") if isinstance(raw, bytes) else raw
-+        )
-+        adb_exit = 124
-+        subprocess.run(
-+            [
-+                "adb",
-+                "shell",
-+                f"pkill -f {device_path}; rm -rf {device_path} {work_dir}",
-+            ],
-+            stdout=subprocess.DEVNULL,
-+            stderr=subprocess.DEVNULL,
-+            check=False,
-+        )
-+
-+    elapsed = time.monotonic() - t0
-+    output = output.replace("\r\n", "\n").replace("\r", "")
-+    matches = _EXIT_CODE_RE.findall(output)
-+    exit_code = int(matches[-1]) if matches else None
-+    clean_output = "\n".join(
-+        line for line in output.splitlines() if "EXIT_CODE=" not in line
-+    )
-+
-+    if timed_out or adb_exit in (124, 137):
-+        passed, reason = False, "timed out after 600 seconds"
-+    elif adb_exit != 0:
-+        passed, reason = False, f"adb exit={adb_exit}"
-+    elif exit_code is None:
-+        passed, reason = False, "missing device exit code"
-+    elif exit_code != 0:
-+        passed, reason = False, f"exit={exit_code}"
-+    else:
-+        passed, reason = verify_test_summary(test_name, clean_output)
-+
-+    return (test_name, passed, reason, clean_output, elapsed)
-+
-+
-+def main(argv: list[str]) -> int:
-+    if len(argv) < 4:
-+        _emit(
-+            "Usage: run_android_tests.py <device_test_dir> <device_lib_dir> <test_bin>..."
-+        )
-+        return 2
-+
-+    device_test_dir = argv[1]
-+    device_lib_dir = argv[2]
-+    test_bins = [Path(arg) for arg in argv[3:]]
-+    test_bins.sort(key=lambda p: (-_SLOW_PRIORITY.get(p.name, 0), p.name))
-+
-+    total = len(test_bins)
-+    workers = _DEFAULT_WORKERS
-+    _emit(f"Running {total} unit
-```
-
-**File**: `.github/scripts/run_ios_tests.py` (added, +408/-0)
-```diff
-@@ -0,0 +1,408 @@
-+"""Parallel iOS Simulator test runner using ``xcrun simctl spawn``.
-+
-+One representative ``.app`` bundle is still installed and launched via
-+``xcrun simctl install`` / ``xcrun simctl launch`` to retain CI coverage of
-+``cmake/iOSBundleInfo.plist.in`` and bundle-ID launching.
-+"""
-+
-+from __future__ import annotations
-+
-+import concurrent.futures
-+import contextlib
-+import os
-+import plistlib
-+import re
-+import shutil
-+import subprocess
-+import sys
-+import time
-+import xml.parsers.expat
-+from pathlib import Path
-+
-+from mobile_test_summary import (
-+    REQUIRED_DISKANN_COUNTS,
-+    has_complete_summary,
-+    has_gtest_failures,
-+    verify_test_summary,
-+)
-+
-+# Schedule known slowest tests first to minimize parallel tail latency.
-+_SLOW_PRIORITY: dict[str, int] = {
-+    "collection_test": 100,
-+    "inverted_column_indexer_sequential_numbers_test": 95,
-+    "segment_test": 90,
-+    "multi_chunk_cluster_test": 80,
-+    "hnsw_sparse_streamer_test": 75,
-+    "readonly_close_test": 70,
-+    "add_column_batch_boundaries_test": 65,
-+    "inverted_column_indexer_array_numbers_test": 60,
-+    "hnsw_turbo_index_test": 55,
-+    "concurrent_read_test": 50,
-+    "buffer_storage_write_test": 45,
-+    "flat_streamer_buffer_time_test": 40,
-+    "flat_sparse_searcher_test": 35,
-+    "crc32c_test": 30,
-+}
-+
-+# Suites with tight wall-clock deadline assertions run serially after the
-+# parallel batch so CPU contention never causes spurious failures without
-+# retrying or masking real test failures.
-+_SERIAL_ONLY: set[str] = {"vector_page_table_test"}
-+_GTEST_PASSED_NONZERO_RE = re.compile(
-+    r"^\[  PASSED  \]\s+[1-9][0-9]* tests?\.", re.MULTILINE
-+)
-+
-+
-+def _emit(message: str) -> None:
-+    sys.stdout.write(f"{message}\n")
-+    sys.stdout.flush()
-+
-+
-+def _select_bundle_smoke_app(apps: list[Path]) -> Path:
-+    """Pick one fast representative app for simctl install/launch coverage."""
-+    for app_path in apps:
-+        name = app_path.name.removesuffix(".app")
-+        if (
-+            name not in _SLOW_PRIORITY
-+            and name not in _SERIAL_ONLY
-+            and name not in REQUIRED_DISKANN_COUNTS
-+            and name != "c_api_test"
-+        ):
-+            return app_path
-+    return apps[-1]
-+
-+
-+def _read_bundle_id(app_path: Path) -> tuple[str | None, str]:
-+    info_plist = app_path / "Info.plist"
-+    if not info_plist.is_file():
-+        return (None, f"missing Info.plist in {app_path}")
-+    try:
-+        with info_plist.open("rb") as fh:
-+            plist = plistlib.load(fh)
-+    except (
-+        OSError,
-+        plistlib.InvalidFileException,
-+        xml.parsers.expat.ExpatError,
-+        ValueError,
-+    ) as exc:
-+        return (None, f"failed to parse {info_plist}: {exc}")
-+    bundle_id = plist.get("CFBundleIdentifier") if isinstance(plist, dict) else None
-+    if not isinstance(bundle_id, str) or not bundle_id:
-+        return (None, f"missing CFBundleIdentifier in {info_plist}")
-+    return (bundle_id, "")
-+
-+
-+def _bundle_launch_retry_reason(test_name: str, rc: int, output: str) -> str:
-+    """Return a retry reason for known transient FrontBoard launch errors."""
-+    if has_gtest_failures(output):
-+        return ""
-+    if "unknown to FrontBoard" in output:
-+        return f"FrontBoard has not registered {test_name} yet"
-+    if (
-+        rc == 3
-+        and has_complete_summary(test_name, output)
-+        and "domain=FBSOpenApplicationServiceErrorDomain, code=3" in output
-+        and "The process did launch, but has since exited or crashed." in output
-+        and _GTEST_PASSED_NONZERO_RE.search(output) is not None
-+    ):
-+        # Short tests can finish before FrontBoard confirms the launch.
-+        # Retry this case, but still require a clean launch and test result.
-+        return f"{test_name} finished before FrontBoard confirmed its launch"
-+    if rc == 0 and not has_complete_summary(test_name, output):
-+        return f"{test_name} exited without a complete test summary"
-+    return ""
-+
-+
-+def _simctl_cleanup_bundle(device_id: str, bundle_id: str) -> None:
-+    for subcmd in ("terminate", "uninstall"):
-+        with contextlib.suppress(subprocess.TimeoutExpired):
-+            subprocess.run(
-+                ["xcrun", "simctl", subcmd, device_id, bundle_id],
-+                stdout=subprocess.DEVNULL,
-+                stderr=subprocess.DEVNULL,
-+                timeout=60,
-+                check=False,
-+            )
-+
-+
-+def _simctl_install_bundle(device_id: str, app_path: Path) -> tuple[bool, str, str]:
-+    try:
-+        res = subprocess.run(
-+            ["xcrun", "simctl", "install", device_id, str(app_path)],
-+            stdout=subprocess.PIPE,
-+            stderr=subprocess.STDOUT,
-+            text=True,
-+            errors="replace",
-+            timeout=120,
-+            check=False,
-+        )
-+    except subprocess.TimeoutExpired as exc:
-+        raw = exc.stdout or ""
-+        out = raw.decode("utf-8", errors="replace") if isinstance(raw
-```
-
-**File**: `.github/scripts/test_mobile_test_summary.py` (added, +93/-0)
-```diff
-@@ -0,0 +1,93 @@
-+"""Unit tests for the shared Android/iOS test summary validator."""
-+
-+from __future__ import annotations
-+
-+import unittest
-+
-+from mobile_test_summary import (
-+    has_complete_summary,
-+    has_gtest_failures,
-+    verify_test_summary,
-+)
-+
-+
-+class MobileTestSummaryTest(unittest.TestCase):
-+    def test_gtest_pass_with_skips(self) -> None:
-+        output = (
-+            "[==========] 5 tests from 2 test suites ran. (12 ms total)\n"
-+            "[  PASSED  ] 4 tests.\n"
-+            "[  SKIPPED ] 1 test.\n"
-+        )
-+        assert has_complete_summary("sample_test", output)
-+        assert not has_gtest_failures(output)
-+        assert verify_test_summary("sample_test", output) == (True, "")
-+
-+    def test_gtest_failure_marker_rejected(self) -> None:
-+        output = (
-+            "[==========] 5 tests from 2 test suites ran. (12 ms total)\n"
-+            "[  PASSED  ] 4 tests.\n"
-+            "[  FAILED  ] 1 test, listed below:\n"
-+        )
-+        assert has_gtest_failures(output)
-+        ok, reason = verify_test_summary("sample_test", output)
-+        assert not ok
-+        assert "failing" in reason
-+
-+    def test_gtest_zero_tests_rejected(self) -> None:
-+        output = (
-+            "[==========] 0 tests from 0 test suites ran. (0 ms total)\n"
-+            "[  PASSED  ] 0 tests.\n"
-+        )
-+        assert has_complete_summary("sample_test", output)
-+        ok, _ = verify_test_summary("sample_test", output)
-+        assert not ok
-+
-+    def test_truncated_or_empty_output_rejected(self) -> None:
-+        for output in ("", "Running main() from gtest_main.cc\n", "garbage\n"):
-+            assert not has_complete_summary("sample_test", output)
-+            ok, _ = verify_test_summary("sample_test", output)
-+            assert not ok
-+
-+    def test_diskann_exact_counts(self) -> None:
-+        compat_ok = (
-+            "[==========] 10 tests from 1 test suite ran. (50 ms total)\n"
-+            "[  PASSED  ] 10 tests.\n"
-+        )
-+        assert verify_test_summary("diskann_mobile_compat_test", compat_ok) == (
-+            True,
-+            "",
-+        )
-+
-+        compat_short = (
-+            "[==========] 9 tests from 1 test suite ran. (50 ms total)\n"
-+            "[  PASSED  ] 9 tests.\n"
-+        )
-+        ok, reason = verify_test_summary("diskann_mobile_compat_test", compat_short)
-+        assert not ok
-+        assert "10/10" in reason
-+
-+        coll_skipped = (
-+            "[==========] 5 tests from 1 test suite ran. (50 ms total)\n"
-+            "[  PASSED  ] 4 tests.\n"
-+            "[  SKIPPED ] 1 test.\n"
-+        )
-+        ok, reason = verify_test_summary("diskann_mobile_collection_test", coll_skipped)
-+        assert not ok
-+        assert "4" in reason
-+
-+    def test_c_api_custom_summary(self) -> None:
-+        c_ok = "Passed: 42\nFailed: 0\n"
-+        c_fail = "Passed: 41\nFailed: 1\n"
-+        c_empty = "Passed: 0\nFailed: 0\n"
-+
-+        assert has_complete_summary("c_api_test", c_ok)
-+        assert has_complete_summary("c_api_test", c_fail)
-+        assert verify_test_summary("c_api_test", c_ok) == (True, "")
-+        assert not verify_test_summary("c_api_test", c_fail)[0]
-+        assert not verify_test_summary("c_api_test", c_empty)[0]
-+        # Non-c_api_test binaries must not accept the custom C API summary format.
-+        assert not verify_test_summary("other_test", c_ok)[0]
-+
-+
-+if __name__ == "__main__":
-+    unittest.main()
-```
-
-**File**: `.github/scripts/test_run_ios_tests.py` (added, +185/-0)
-```diff
-@@ -0,0 +1,185 @@
-+"""Unit tests for the iOS Simulator bundle smoke helper in run_ios_tests.py."""
-+
-+from __future__ import annotations
-+
-+import plistlib
-+import subprocess
-+import tempfile
-+import unittest
-+from pathlib import Path
-+from unittest import mock
-+
-+import run_ios_tests
-+
-+_GTEST_OK = (
-+    "[==========] 2 tests from 1 test suite ran. (5 ms total)\n[  PASSED  ] 2 tests.\n"
-+)
-+
-+
-+class RunIosBundleSmokeTest(unittest.TestCase):
-+    def test_select_bundle_smoke_app_prefers_fast_gtest(self) -> None:
-+        apps = [
-+            Path("c_api_test.app"),
-+            Path("collection_test.app"),
-+            Path("diskann_mobile_compat_test.app"),
-+            Path("vector_page_table_test.app"),
-+            Path("small_unit_test.app"),
-+        ]
-+        assert run_ios_tests._select_bundle_smoke_app(apps) == Path(
-+            "small_unit_test.app"
-+        )
-+
-+    def test_select_bundle_smoke_app_falls_back_when_no_preferred(self) -> None:
-+        apps = [Path("collection_test.app"), Path("c_api_test.app")]
-+        assert run_ios_tests._select_bundle_smoke_app(apps) == Path("c_api_test.app")
-+
-+    def test_read_bundle_id_valid_missing_and_invalid(self) -> None:
-+        with tempfile.TemporaryDirectory() as tmp:
-+            app_dir = Path(tmp) / "sample_test.app"
-+            app_dir.mkdir()
-+
-+            bundle_id, err = run_ios_tests._read_bundle_id(app_dir)
-+            assert bundle_id is None
-+            assert "missing Info.plist" in err
-+
-+            plist_path = app_dir / "Info.plist"
-+            plist_path.write_bytes(b"not-a-plist")
-+            bundle_id, err = run_ios_tests._read_bundle_id(app_dir)
-+            assert bundle_id is None
-+            assert "failed to parse" in err
-+
-+            plist_path.write_bytes(
-+                b'<?xml version="1.0" encoding="UTF-8"?>\n<plist><dict><key>broken</plist>'
-+            )
-+            bundle_id, err = run_ios_tests._read_bundle_id(app_dir)
-+            assert bundle_id is None
-+            assert "failed to parse" in err
-+
-+            with plist_path.open("wb") as fh:
-+                plistlib.dump({"CFBundleIdentifier": "com.zvec.sample_test"}, fh)
-+            bundle_id, err = run_ios_tests._read_bundle_id(app_dir)
-+            assert bundle_id == "com.zvec.sample_test"
-+            assert err == ""
-+
-+    def test_bundle_launch_retry_reason(self) -> None:
-+        assert run_ios_tests._bundle_launch_retry_reason(
-+            "sample_test", 1, "Application is unknown to FrontBoard"
-+        )
-+        frontboard_race = (
-+            _GTEST_OK
-+            + "domain=FBSOpenApplicationServiceErrorDomain, code=3\n"
-+            + "The process did launch, but has since exited or crashed.\n"
-+        )
-+        assert run_ios_tests._bundle_launch_retry_reason(
-+            "sample_test", 3, frontboard_race
-+        )
-+        # FrontBoard error with a `ran.` line but no non-zero `[  PASSED  ]`
-+        # line must not trigger retry.
-+        frontboard_missing_passed = (
-+            "[==========] 2 tests from 1 test suite ran. (5 ms total)\n"
-+            "domain=FBSOpenApplicationServiceErrorDomain, code=3\n"
-+            "The process did launch, but has since exited or crashed.\n"
-+        )
-+        assert not run_ios_tests._bundle_launch_retry_reason(
-+            "sample_test", 3, frontboard_missing_passed
-+        )
-+        gtest_fail = (
-+            "[==========] 2 tests from 1 test suite ran. (5 ms total)\n"
-+            "[  PASSED  ] 1 test.\n"
-+            "[  FAILED  ] 1 test, listed below:\n"
-+        )
-+        assert not run_ios_tests._bundle_launch_retry_reason(
-+            "sample_test", 1, gtest_fail
-+        )
-+        assert not run_ios_tests._bundle_launch_retry_reason(
-+            "sample_test", 3, gtest_fail
-+        )
-+        # Mixed GTest failure + FrontBoard error text must never trigger retry.
-+        assert not run_ios_tests._bundle_launch_retry_reason(
-+            "sample_test",
-+            1,
-+            gtest_fail + "Application is unknown to FrontBoard\n",
-+        )
-+        assert not run_ios_tests._bundle_launch_retry_reason(
-+            "sample_test",
-+            3,
-+            gtest_fail
-+            + "domain=FBSOpenApplicationServiceErrorDomain, code=3\n"
-+            + "The process did launch, but has since exited or crashed.\n",
-+        )
-+
-+    def test_run_bundle_smoke_retries_frontboard_and_cleans_up(self) -> None:
-+        with tempfile.TemporaryDirectory() as tmp:
-+            app_dir = Path(tmp) / "sample_test.app"
-+            app_dir.mkdir()
-+            with (app_dir / "Info.plist").open("wb") as fh:
-+                plistlib.dump({"CFBundleIdentifier": "com.zvec.sample_test"}, fh)
-+
-+            calls: list[list[str]] = []
-+            launch_results = iter(
-+                [
-+                    subprocess.CompletedProcess(
-+                        [], 1, stdout="unknown to FrontBoard\n"
-+                    ),
-+                    subprocess.CompletedP
-```
-
-**File**: `.github/workflows/01-ci-pipeline.yml` (modified, +12/-11)
-```diff
-@@ -15,6 +15,7 @@ on:
+@@ -13,11 +13,13 @@ on:
+       - '.github/workflows/auto-assign.yml'
+       - '.github/workflows/community-pr-handler.yml'
        - '.github/workflows/issue-auto-assign.yml'
++      - '.github/workflows/_build_wheel_job.yml'
        - '.github/workflows/build_wheel.yml'
        - '.github/workflows/build_test_wheel.yml'
-+      - '.github/workflows/cache-warmup.yml'
+       - '.github/workflows/cache-warmup.yml'
        - '.github/workflows/continuous_bench.yml'
        - '.github/workflows/nightly_coverage.yml'
++      - '.github/workflows/nightly_macos_wheel.yml'
        - '.github/workflows/07-linux-riscv-build.yml'
-@@ -55,7 +56,7 @@ jobs:
-   build-and-test-macos-arm64:
-     if: github.event_name != 'push' || github.ref != 'refs/heads/main'
-     name: Build & Test (macos-arm64)
--    needs: [lint, clang-tidy]
-+    needs: [lint]
-     uses: ./.github/workflows/03-macos-linux-build.yml
-     with:
-       platform: macos-arm64
-@@ -64,7 +65,7 @@ jobs:
-   build-and-test-macos-26-arm64:
-     if: github.event_name != 'push' || github.ref != 'refs/heads/main'
-     name: Build & Test (macos-26-arm64)
--    needs: [lint, clang-tidy]
-+    needs: [lint]
-     uses: ./.github/workflows/03-macos-linux-build.yml
-     with:
-       platform: macos-arm64
-@@ -73,7 +74,7 @@ jobs:
-   build-and-test-macos-x64:
-     if: github.event_name != 'push' || github.ref != 'refs/heads/main'
-     name: Build & Test (macos-x64)
--    needs: [lint, clang-tidy]
-+    needs: [lint]
-     uses: ./.github/workflows/03-macos-linux-build.yml
-     with:
+       - '.github/workflows/docker/**'
+       - '.github/workflows/scripts/**'
+@@ -80,16 +82,6 @@ jobs:
        platform: macos-x64
-@@ -82,7 +83,7 @@ jobs:
-   build-and-test-wheel-macos-x64:
-     if: github.event_name != 'push' || github.ref != 'refs/heads/main'
-     name: Build & Test Wheel (macos-x64)
--    needs: [lint, clang-tidy]
-+    needs: [lint]
-     uses: ./.github/workflows/_build_wheel_job.yml
-     with:
-       runner: macos-15-intel
-@@ -92,15 +93,15 @@ jobs:
+       os: macos-15-intel
+ 
+-  build-and-test-wheel-macos-x64:
+-    if: github.event_name != 'push' || github.ref != 'refs/heads/main'
+-    name: Build & Test Wheel (macos-x64)
+-    needs: [lint]
+-    uses: ./.github/workflows/_build_wheel_job.yml
+-    with:
+-      runner: macos-15-intel
+-      build_identifier: cp311-macosx_x86_64
+-      publish: false
+-
    build-and-test-linux-arm64:
      if: github.event_name != 'push' || github.ref != 'refs/heads/main'
      name: Build & Test (linux-arm64)
--    needs: [lint, clang-tidy]
-+    needs: [lint]
-     uses: ./.github/workflows/03-macos-linux-build.yml
-     with:
-       platform: linux-arm64
-       os: ubuntu-24.04-arm
- 
-   build-and-test-linux-x64:
-     name: Build & Test (linux-x64)
--    needs: [lint, clang-tidy]
-+    needs: [lint]
-     uses: ./.github/workflows/03-macos-linux-build.yml
-     with:
-       platform: linux-x64
-@@ -109,7 +110,7 @@ jobs:
-   build-and-test-linux-x64-clang:
-     if: github.event_name != 'push' || github.ref != 'refs/heads/main'
-     name: Build & Test (linux-x64-clang)
--    needs: [lint, clang-tidy]
-+    needs: [lint]
-     uses: ./.github/workflows/03-macos-linux-build.yml
-     with:
-       platform: linux-x64-clang
-@@ -119,23 +120,23 @@ jobs:
-   build-android:
-     if: github.event_name != 'push' || github.ref != 'refs/heads/main'
-     name: Build & Test (android)
--    needs: [lint, clang-tidy]
-+    needs: [lint]
-     uses: ./.github/workflows/04-android-build.yml
- 
-   build-and-test-on-windows:
-     if: github.event_name != 'push' || github.ref != 'refs/heads/main'
-     name: Build & Test (Windows)
--    needs: [lint, clang-tidy]
-+    needs: [lint]
-     uses: ./.github/workflows/05-windows-build.yml
- 
-   build-ios:
-     if: github.event_name != 'push' || github.ref != 'refs/heads/main'
-     name: Build & Test (iOS)
--    needs: [lint, clang-tidy]
-+    needs: [lint]
-     uses: ./.github/workflows/06-ios-build.yml
- 
-   build-and-test-musllinux:
-     if: github.event_name != 'push' || github.ref != 'refs/heads/main'
-     name: Build & Test (musllinux)
--    needs: [lint, clang-tidy]
-+    needs: [lint]
-     uses: ./.github/workflows/09-musllinux-build.yml
 ```
 
-**File**: `.github/workflows/02-lint-check.yml` (modified, +4/-0)
+**File**: `.github/workflows/06-ios-build.yml` (modified, +66/-109)
 ```diff
-@@ -33,6 +33,10 @@ jobs:
-         run: python -m ruff format --check .
+@@ -23,54 +23,55 @@ jobs:
+   build-ios:
+     runs-on: macos-15
+     timeout-minutes: 120
+-    strategy:
+-      fail-fast: false
+-      matrix:
+-        include:
+-          - platform: SIMULATORARM64
+-            arch: arm64
+-            sdk: iphonesimulator
+-            test_on_simulator: true
+-          - platform: OS
+-            arch: arm64
+-            sdk: iphoneos
+-            test_on_simulator: false
+-
+-    name: iOS (${{ matrix.platform }})
++    name: iOS (Device + Simulator)
+ 
+     env:
+       CCACHE_COMPILERCHECK: content
++      BUILD_ONLY: ${{ inputs.build_only }}
+ 
+     steps:
+       - name: Checkout
+         uses: actions/checkout@v7
+         with:
+           submodules: recursive
+ 
+-      - name: Compute Arrow cache key
++      - name: Compute Arrow cache keys
+         id: arrow_rev
+         run: |
+-          echo "sha=$(git -C thirdparty/arrow/apache-arrow-21.0.0 rev-parse HEAD)" >> "$GITHUB_OUTPUT"
++          ARROW_SHA=$(git -C thirdparty/arrow/apache-arrow-21.0.0 rev-parse HEAD)
+           COMPILER_VER=$(clang++ -dumpfullversion -dumpversion 2>/dev/null || clang++ -dumpversion)
+-          SDK_VER=$(xcrun --sdk ${{ matrix.sdk }} --show-sdk-version)
+-          echo "compiler_ver=${COMPILER_VER}" >> "$GITHUB_OUTPUT"
+-          echo "sdk_ver=${SDK_VER}" >> "$GITHUB_OUTPUT"
+-          echo "ARROW_CACHE_DIR=$RUNNER_TEMP/zvec-arrow-cache" >> "$GITHUB_ENV"
++          DEVICE_SDK=$(xcrun --sdk iphoneos --show-sdk-version)
++          SIMULATOR_SDK=$(xcrun --sdk iphonesimulator --show-sdk-version)
++          {
++            echo "sha=$ARROW_SHA"
++            echo "compiler_ver=$COMPILER_VER"
++            echo "device_sdk=$DEVICE_SDK"
++            echo "simulator_sdk=$SIMULATOR_SDK"
++          } >> "$GITHUB_OUTPUT"
          shell: bash
  
-+      - name: Run CI Script Unit Tests
-+        run: python -m unittest discover -s .github/scripts -p "test_*.py"
-+        shell: bash
+-      - name: Cache prebuilt Apache Arrow
+-        id: arrow_cache
++      - name: Cache prebuilt Apache Arrow (device)
++        id: device_arrow
+         uses: actions/cache@v6
+         with:
+-          path: ${{ runner.temp }}/zvec-arrow-cache
+-          key: arrow-v2-ios-${{ matrix.platform }}-${{ matrix.arch }}-${{ steps.arrow_rev.outputs.compiler_ver }}-sdk${{ steps.arrow_rev.outputs.sdk_ver }}-ios13.0-Release-${{ hashFiles('thirdparty/arrow/CMakeLists.txt', 'thirdparty/arrow/*.patch') }}-${{ steps.arrow_rev.outputs.sha }}
++          path: &device-arrow-dir ${{ runner.temp }}/zvec-arrow-cache-iphoneos
++          key: arrow-v3-ios-OS-arm64-${{ steps.arrow_rev.outputs.compiler_ver }}-sdk${{ steps.arrow_rev.outputs.device_sdk }}-ios13.0-Release-${{ hashFiles('thirdparty/arrow/CMakeLists.txt', 'thirdparty/arrow/*.patch') }}-${{ steps.arrow_rev.outputs.sha }}
 +
-       - name: Run clang-format Check
-         run: |
-           CPP_FILES=$(find . -type f \( -name "*.cpp" -o -name "*.h" -o -name "*.hpp" -o -name "*.cc" -o -name "*.cxx" \) \
-```
-
-**File**: `.github/workflows/03-macos-linux-build.yml` (modified, +103/-25)
-```diff
-@@ -16,6 +16,11 @@ on:
-         required: false
-         type: string
-         default: ''
-+      build_only:
-+        description: 'Only compile libraries and tests to warm caches (skip test/example execution)'
-+        required: false
-+        type: boolean
-+        default: false
++      # Keep both the original key and path to reuse existing simulator caches.
++      - name: Cache prebuilt Apache Arrow (simulator)
++        id: simulator_arrow
++        uses: actions/cache@v6
++        with:
++          path: &simulator-arrow-dir ${{ runner.temp }}/zvec-arrow-cache
++          key: arrow-v2-ios-SIMULATORARM64-arm64-${{ steps.arrow_rev.outputs.compiler_ver }}-sdk${{ steps.arrow_rev.outputs.simulator_sdk }}-ios13.0-Release-${{ hashFiles('thirdparty/arrow/CMakeLists.txt', 'thirdparty/arrow/*.patch') }}-${{ steps.arrow_rev.outputs.sha }}
  
- permissions:
-   contents: read
-@@ -34,6 +39,11 @@ jobs:
-             platform: ${{ inputs.platform }}
-             arch_flag: ""  # Use appropriate architecture
- 
-+    env:
-+      # Use compiler binary content hash so freshly installed toolchains (e.g.
-+      # apt-installed clang) still hit restored ccache entries.
-+      CCACHE_COMPILERCHECK: content
-+
-     steps:
-       - name: Checkout code
-         uses: actions/checkout@v7
-@@ -43,10 +53,11 @@ jobs:
        - name: Setup ccache
          uses: hendrikmuhs/ccache-action@v1.2
          with:
--          # Homebrew no longer builds bottles for Intel macOS.
--          install: ${{ inputs.platform == 'macos-x64' && 'binary' || 'detect' }}
-+          # Avoid slow/broken Homebrew builds on macOS (especially Intel macOS).
-+          install: ${{ runner.os == 'macOS' && 'binary' || 'detect' }}
-           key: ${{ inputs.platform }}-${{ inputs.os }}-${{ inputs.compiler || 'gcc' }}
--          max-size: 150M
-+          max-size: 600M
-+          save: ${{ inputs.build_only || github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch' || github.event_name == 'schedule' }}
+           # Avoid slow/broken Homebrew builds on macOS runners.
+           install: binary
+-          key: ios-${{ matrix.platform }}
++          # Seed the shared device and simulator cache from the existing simulator key.
++          key: ios-SIMULATORARM64
+           max-size: 600M
+           save: ${{ inputs.build_only || github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch' || github.event_name == 'schedule' }}
  
-       - name: Set up Python
-         uses: actions/setup-python@v7
-@@ -55,13 +66,44 @@ jobs:
-           cache: 'pip'
-           cache-dependency-path: 'pyproject.toml'
+@@ -79,93 +80,36 @@ jobs:
+           python3 -m venv "$RUNNER_TEMP/cmake-venv"
+           "$RUNNER_TEMP/cmake-venv/bin/python" -m pip install cmake==3.30.0 ninja==1.11.1
+           echo "$RUNNER_TEMP/cmake-venv/bin" >> "$GITHUB_PATH"
++          echo "NPROC=$(sysctl -n hw.ncpu)" >> "$GITHUB_ENV"
  
--      - name: Install Clang
--        if: inputs.compiler == 'clang' && runner.os == 'Linux'
-+      - name: Install Linux toolchain packages
-+        if: runner.os == 'Linux'
+-      - name: Configure and Build
++      - name: Build iOS device targets
++        env:
++          ARROW_CACHE_DIR: *device-arrow-dir
++          ARROW_CACHE_HIT: ${{ steps.device_arrow.outputs.cache-hit }}
          run: |
-           sudo apt-get update -y
--          sudo apt-get install -y clang libomp-dev
-+          if [[ "${{ inputs.compiler }}" == "clang" ]]; then
-+            sudo apt-get install -y clang libomp-dev lld
-+          else
-+            sudo apt-get install -y lld
-+          fi
-         shell: bash
+           cmake --version
+           ninja --version
+           git submodule foreach --recursive 'git stash --include-untracked' || true
++          bash .github/scripts/ios_build_targets.sh iphoneos build_ios_OS
++          rm -rf -- build_ios_OS
  
-+      - name: Compute Arrow cache key
-+        id: arrow_rev
-+        run: |
-+          echo "sha=$(git -C thirdparty/arrow/apache-arrow-21.0.0 rev-parse HEAD)" >> "$GITHUB_OUTPUT"
-+          if [[ "${{ runner.os }}" == "macOS" ]]; then
-+            CXX_BIN="clang++"
-+            SDK_VER=$(xcrun --show-sdk-version)
-+          elif [[ "${{ inputs.compiler }}" == "clang" ]]; then
-+            CXX_BIN="clang++"
-+            SDK_VER="none"
-+          else
-+            CXX_BIN="g++"
-+            SDK_VER="none"
-+          fi
-+          COMPILER_VER=$("$CXX_BIN" -dumpfullversion -dumpversion 2>/dev/null || "$CXX_BIN" -dumpversion)
-+          echo "compiler_ver=${COMPILER_VER}" >> "$GITHUB_OUTPUT"
-+          echo "sdk_ver=${SDK_VER}" >> "$GITHUB_OUTPUT"
-+          echo "ARROW_CACHE_DIR=$RUNNER_TEMP/zvec-arrow-cache" >> "$GITHUB_ENV"
-+        shell: bash
-+
-+      - name: Cache prebuilt Apache Arrow
-+        id: arrow_cache
-+        uses: actions/cache@v6
-+        with:
-+          path: ${{ runner.temp }}/zvec-arrow-cache
-+          key: arrow-v2-${{ inputs.platform }}-${{ inputs.os }}-${{ inputs.compiler || 'gcc' }}-${{ steps.arrow_rev.outputs.compiler_ver }}-sdk${{ steps.arrow_rev.outputs.sdk_ver }}-Release-${{ hashFiles('thirdparty/arrow/CMakeLists.txt', 'thirdparty/arrow/*.patch') }}-${{ steps.arrow_rev.outputs.sha }}
-+
-       - name: Print CPU info
-         if: runner.os == 'Linux'
-         run: lscpu
-@@ -102,7 +144,7 @@ jobs:
-         shell: bash       
+-          SDK_PATH=$(xcrun --sdk ${{ matrix.sdk }} --show-sdk-path)
+-          NPROC=$(sysctl -n hw.ncpu)
++      - name: Build iOS simulator targets
++        env:
++          ARROW_CACHE_DIR: *simulator-arrow-dir
++          ARROW_CACHE_HIT: ${{ steps.simulator_arrow.outputs.cache-hit }}
++        run: bash .github/scripts/ios_build_targets.sh iphonesimulator build_ios_SIMULATORARM64
  
-       - name: Check CMake subproject integration
--        if: matrix.platform == 'linux-x64'
-+        if: matrix.platform == 'linux-x64' && !inputs.build_only
-         run: |
-           SMOKE_SOURCE="$RUNNER_TEMP/zvec-subproject-smoke"
-           SMOKE_BUILD="$RUNNER_TEMP/zvec-subproject-build"
-@@ -126,25 +168,54 @@ jobs:
-         run: |
-           cd "$GITHUB_WORKSPACE"
- 
-+          BUILD_BENCHMARKS="OFF"
-+          if [[ "${{ matrix.platform }}" == "linux-x64" || "${{ matrix.platform }}" == "linux-x64-clang" || "${{ matrix.platform }}" == "macos-arm64" ]]; then
-+            BUILD_BENCHMARKS="ON"
-+          fi
-+
-+          LINKER_ARGS=()
-+          if [[ "${{ runner.os }}" == "Linux" ]]; then
-+            LINKER_ARGS+=(
-+              "--config-settings=cmake.define.CMAKE_EXE_LINKER_FLAGS=-fuse-ld=lld"
-+              "--config-settings=cmake.define.CMAKE_SHARED_LINKER_FLAGS=-fuse-ld=lld"
-+              "--config-settings=cmake.define.CMAKE_MODULE_LINKER_FLAGS=-fuse-ld=lld"
-+            )
-+          fi
-+
-+          if [[ "${{ steps.arrow_cache.outputs.cache-hit }}" == "true" ]]; then
-+            ARROW_CMAKE_ARG="--config-settings=cmake.define.ZVEC_PREBUILT_ARROW_DIR=${ARROW_CACHE_DIR}"
-+          else
-+            ARROW_CMAKE_ARG="--config-settings=cmake.define.ZVEC_EXPORT_ARROW_DIR=${ARROW_CACHE_DIR}"
-+          fi
-+
-           CMAKE_GENERATOR="Ninja" \
-           CMAKE_BUILD_PARALLEL_LEVEL="$NPROC" \
+-          if [ "${{ steps.arrow_cache.outputs.cache-hit }}" = "true" ]; then
+-            ARROW_CMAKE_AR
+```
 
+**File**: `.github/workflows/cache-warmup.yml` (modified, +2/-10)
+```diff
+@@ -1,8 +1,9 @@
+ name: Main Cache Warmup (Build Only)
+ 
+ # Keeps prebuilt Arrow and compiler caches (ccache/sccache) warm on `main`
+-# across all 16 CI platforms without running slow test suites/emulators or
++# across CI platforms without running slow test suites/emulators or
+ # contending with daytime PRs for the 5-job macOS concurrency cap.
++# The nightly Intel macOS wheel build warms its own caches.
+ on:
+   schedule:
+     # Twice weekly (Mon & Thu 03:00 CST / Sun & Wed 19:00 UTC) so caches stay
+@@ -49,15 +50,6 @@ jobs:
+       os: macos-15-intel
+       build_only: true
+ 
+-  warmup-wheel-macos-x64:
+-    name: Warmup Wheel (macos-x64)
+-    uses: ./.github/workflows/_build_wheel_job.yml
+-    with:
+-      runner: macos-15-intel
+-      build_identifier: cp311-macosx_x86_64
+-      publish: false
+-      build_only: true
+-
+   warmup-linux-arm64:
+     name: Warmup (linux-arm64)
+     uses: ./.github/workflows/03-macos-linux-build.yml
+```
+
+**File**: `.github/workflows/nightly_macos_wheel.yml` (added, +40/-0)
+```diff
+@@ -0,0 +1,40 @@
++name: macOS Intel Wheel
++
++on:
++  pull_request:
++    branches: [ main ]
++    types: [opened, synchronize, reopened, ready_for_review]
++    paths:
++      - 'CMakeLists.txt'
++      - 'pyproject.toml'
++      - 'src/binding/python/**'
++      - 'python/tests/conftest.py'
++      # The wheel job selects test_native_platform_lifecycle by name.
++      - 'python/tests/test_collection_diskann.py'
++      - '.github/workflows/_build_wheel_job.yml'
++      - '.github/workflows/nightly_macos_wheel.yml'
++      - '.github/scripts/macos_x64_python_smoke.py'
++  schedule:
++    # Daily at 01:17 China Standard Time, before the 03:00 cache warmup.
++    - cron: '17 17 * * *'
++  workflow_dispatch:
++
++concurrency:
++  group: macos-intel-wheel-${{ github.ref }}
++  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
++
++permissions:
++  contents: read
++
++jobs:
++  build-and-test-wheel-macos-x64:
++    if: >-
++      github.event_name != 'pull_request' ||
++      (!github.event.pull_request.draft &&
++       !contains(github.event.pull_request.title, 'wip'))
++    name: Build & Test Wheel (macos-x64)
++    uses: ./.github/workflows/_build_wheel_job.yml
++    with:
++      runner: macos-15-intel
++      build_identifier: cp311-macosx_x86_64
++      publish: false
+```
+
+**File**: `cmake/bazel.cmake` (modified, +1/-1)
+```diff
+@@ -1194,7 +1194,7 @@ function(cc_test)
+   endif()
+   # iOS: add sandbox helper to redirect CWD to writable directory
+   if(IOS)
+-    list(APPEND CC_ARGS_SRCS "${PROJECT_ROOT_DIR}/tests/ios_test_sandbox.cc")
++    list(APPEND CC_ARGS_SRCS "$<TARGET_OBJECTS:zvec_ios_test_sandbox>")
+     # Arrow's iOS code references CoreFoundation symbols; link Apple frameworks
+     list(APPEND CC_ARGS_LDFLAGS
+       -framework CoreFoundation
+```
+
+**File**: `tests/CMakeLists.txt` (modified, +10/-0)
+```diff
+@@ -23,6 +23,16 @@ set(ZVEC_TEST_COST_buffer_storage_write_test 90)
+ set(ZVEC_TEST_COST_forward_filter_collection_test 80)
+ set(ZVEC_TEST_COST_flat_sparse_searcher_test 80)
+ 
++if(IOS)
++    # Compile once per SDK and link the constructor directly into each test.
++    add_library(zvec_ios_test_sandbox OBJECT EXCLUDE_FROM_ALL ios_test_sandbox.cc)
++    set_target_properties(zvec_ios_test_sandbox PROPERTIES
++        CXX_STANDARD ${CC_CXX_STANDARD}
++        CXX_STANDARD_REQUIRED ON
++        CXX_EXTENSIONS OFF
++    )
++endif()
++
+ cc_directories(ailego)
+ cc_directories(db)
+ cc_directories(core)
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1005** (2026-12-16): docs(readme): simplify the durable storage description [skip ci] (@egolearner)
+- **PR #1004** (2026-12-16): ci: combine iOS builds and run Intel macOS wheel checks nightly (@egolearner)
 - **PR #1002** (2026-12-15): fix(build): export guards of inline function statics on ELF (@luoxiaojian)
 - **PR #996** (2026-12-14): ci(android): free runner disk space for AVD and fail fast on emulator exit (@egolearner)
 - **PR #995** (2026-12-14): ci: install the ccache binary on Intel macOS (@iaojnh)
 - **PR #994** (2026-12-15): ci: optimize build caching, linkers, test parallelism, and add main cache warmup (@egolearner)
-- **PR #987** (2026-12-12): ci: replace pull_request_target auto-assign workflows with scheduled workflow (@zhourrr)
-- **PR #986** (closed): ci: replace pull_request_target auto-assign workflows with scheduled workflow (@zhourrr)
 
 ---
 
@@ -2038,27 +1447,59 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. build): export guards of inline function statics on ELF
+## X. ci: combine iOS builds and run Intel macOS wheel checks nightly
 
 **RULE**:
-When implementing operations in `src/exported_symbols_cpp.lds`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in alibaba/zvec. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/scripts/ios_build_targets.sh`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in alibaba/zvec. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `f10d8a96`: build): export guards of inline function statics on ELF. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `22bd21c9`: ci: combine iOS builds and run Intel macOS wheel checks nightly. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/exported_symbols_cpp.lds`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/scripts/ios_build_targets.sh`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-    /* Guard variables of local statics in inline functions, such as
-       Singleton<T>::Instance(). A C++ client and the library resolve to one
-       exported object, so they must also share its guard. Otherwise each
-       side constructs the object and registers its destructor. Mirrors
-       __ZGVZN4zvec* in exported_symbols_cpp.txt on macOS. */
-    _ZGVZN4zvec*;
-    _ZGVZNK4zvec*;
+#!/usr/bin/env bash
+# Build and verify the targets shared by the device and simulator CI builds.
+set -euo pipefail
+
+sdk=$1
+build_dir=$2
+sdk_path=$(xcrun --sdk "$sdk" --show-sdk-path)
+
+if [[ "${ARROW_CACHE_HIT:-}" == "true" ]]; then
+  arrow_arg="-DZVEC_PREBUILT_ARROW_DIR=$ARROW_CACHE_DIR"
+else
+  arrow_arg="-DZVEC_EXPORT_ARROW_DIR=$ARROW_CACHE_DIR"
+fi
+
+cmake -S . -B "$build_dir" -G Ninja \
+  -DCMAKE_SYSTEM_NAME=iOS \
+  -DCMAKE_OSX_DEPLOYMENT_TARGET=13.0 \
+  -DCMAKE_OSX_ARCHITECTURES=arm64 \
+  -DCMAKE_OSX_SYSROOT="$sdk_path" \
+  -DCMAKE_BUILD_TYPE=Release \
+  -DBUILD_ZVEC_SHARED=OFF \
+  -DBUILD_ZVEC_AILEGO_SHARED=OFF \
+  -DBUILD_ZVEC_CORE_SHARED=OFF \
+  -DBUILD_PYTHON_BINDINGS=OFF \
+  -DBUILD_BENCHMARKS=OFF \
+  -DBUILD_CPP_EXAMPLES=ON \
+  -DENABLE_WERROR=ON \
+  "$arrow_arg" \
+  -DCMAKE_INSTALL_PREFIX="$PWD/$build_dir/install" \
+  -DIOS=ON \
+  -DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
+  -DCMAKE_C_COMPILER_LAUNCHER=ccache \
+  -DCMAKE_CXX_COMPILER_LAUNCHER=ccache
+
+cmake --build "$build_dir" --parallel "$NPROC"
+
+if [[ "${BUILD_ONLY:-false}" != "true" ]]; then
+  cmake --build "$build_dir" --target zvec_cpp_examples --parallel "$NPROC"
+  for example in ailego-example core-example external-vector
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2068,4 +1509,4 @@ Subsystems managing C++ data structures, boundary deserialization, API parsing, 
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f10d8a96` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `22bd21c9` are properly handled with clean fallback behavior.

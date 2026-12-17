@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-17T01:49:28.213Z",
+  "last_updated": "2026-12-17T02:05:08.366Z",
   "total_verified_learnings": 9337,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 36993,
+  "total_items": 36999,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -217373,8 +217373,8 @@
       "slug": "alibaba-zvec",
       "platform": "github",
       "source_url": "https://github.com/alibaba/zvec",
-      "source_version": "4bda9089",
-      "content_hash": "85948e28cfbe0911016951d48df51d2a74a9c4421df05f44c7ee35e3dd282b5f",
+      "source_version": "f3adc04d",
+      "content_hash": "8a40ac189f272c8bf4539fc9f08497125c41ea18df434f2a4f4fb7c4cc98e6f1",
       "dossier_path": "07_PROJECT_LEARNING/alibaba-zvec-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/alibaba-zvec-learnings.md",
       "promoted_rules": [
@@ -217472,6 +217472,11 @@
           "number": 14223,
           "title": "export guards of inline function statics on ELF",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14516,
+          "title": "combine iOS builds and run Intel macOS wheel checks nightly",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -217479,7 +217484,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-15T20:51:49.122Z",
+      "verified_at": "2026-12-17T02:05:00.367Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -217533,10 +217538,10 @@
       "relative_path": "08_VERIFICATION/alibaba-zvec-verification-protocol-empirical-defect-shield-for-alibaba-zvec.md",
       "title": "Verification Protocol: Empirical Defect Shield for alibaba/zvec",
       "repository": "alibaba/zvec",
-      "source_version": "4bda9089",
-      "content_hash": "948f4421708d0e3264ee8844cfa79a2632287e70405baa8f09b89416662c51df",
+      "source_version": "f3adc04d",
+      "content_hash": "eddb928b1d0aa26cd22edfcb1a3d9e9aa6bbd63c1d5cd047b5255a9eb7f15bdb",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T20:51:50.904Z"
+      "persisted_at": "2026-12-17T02:05:01.798Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-sentence-transformers-paraphrase-multilingual": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-sentence-transformers-paraphrase-multilingual",
@@ -217606,9 +217611,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for alibaba-zvec-learnings",
       "repository": "alibaba-zvec-learnings",
       "source_version": "HEAD",
-      "content_hash": "c5772f4a5e30fbcabb6d844e5d885aa77eb73b899c3d13fc6aefb0da1d92f036",
+      "content_hash": "a14d600a0459a87a2e9faa6f0435ab7cb39203fedee63955e7ccf04b6ab09121",
       "domain_letter": "K",
-      "persisted_at": "2026-12-14T15:04:18.353Z"
+      "persisted_at": "2026-12-17T02:05:08.366Z"
     },
     "learn-huggingface-google-electra-base-discriminator": {
       "learning_id": "learn-huggingface-google-electra-base-discriminator",
@@ -240621,8 +240626,8 @@
       "slug": "argoproj-argo-events",
       "platform": "github",
       "source_url": "https://github.com/argoproj/argo-events",
-      "source_version": "741df255",
-      "content_hash": "86c649ea4a97749b16e783819456afecec6e65fe971dcba0338c5eab1b0831da",
+      "source_version": "e860af89",
+      "content_hash": "33dd2aee6914c07f9ccad74900503977c535bdfddef2cc802fe39aa2f2f6cdaa",
       "dossier_path": "07_PROJECT_LEARNING/argoproj-argo-events-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/argoproj-argo-events-learnings.md",
       "promoted_rules": [
@@ -240670,6 +240675,11 @@
           "number": 14250,
           "title": "update module github.com/itchyny/gojq to v0.12.21",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14515,
+          "title": "update module gitlab.com/gitlab-org/api/client-go/v3 to v3.68.0 (master)",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -240677,7 +240687,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-15T23:23:55.981Z",
+      "verified_at": "2026-12-17T02:04:55.819Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -240719,10 +240729,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-argoproj-argo-events-architecture-intelligence-argoproj-argo-events-core-invaria.md",
       "title": "Architecture Intelligence: argoproj/argo-events Core Invariants",
       "repository": "argoproj/argo-events",
-      "source_version": "741df255",
-      "content_hash": "f43c68a5c14def0ff7a732709654968ef734655dbc39802e65eab141b790b986",
+      "source_version": "e860af89",
+      "content_hash": "078caded8e0a7de872af30a09bae7a18abc4c191328b72855619b50aec338c78",
       "domain_letter": "G",
-      "persisted_at": "2026-12-15T23:23:57.317Z"
+      "persisted_at": "2026-12-17T02:04:56.835Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-argoproj-argo-events": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-argoproj-argo-events",
@@ -240731,10 +240741,10 @@
       "relative_path": "08_VERIFICATION/argoproj-argo-events-verification-protocol-empirical-defect-shield-for-argoproj-.md",
       "title": "Verification Protocol: Empirical Defect Shield for argoproj/argo-events",
       "repository": "argoproj/argo-events",
-      "source_version": "741df255",
-      "content_hash": "c3c0b8765e1976efcf7dbd00d7e051bbd63cff9ba5cd8d95abbab99747807206",
+      "source_version": "e860af89",
+      "content_hash": "6b84e2336a3a42cd219340a1806cf940a6f1f70c300742698ee5a94386459110",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T23:23:57.791Z"
+      "persisted_at": "2026-12-17T02:04:57.181Z"
     },
     "learn-github-rqlite-rqlite": {
       "learning_id": "learn-github-rqlite-rqlite",
@@ -241008,9 +241018,9 @@
       "title": "Architecture Intelligence: argoproj-argo-events-learnings Core Invariants",
       "repository": "argoproj-argo-events-learnings",
       "source_version": "HEAD",
-      "content_hash": "05768997f8d51463c3d7f74ad7fd15a555ee040bb87411e3a2c0ab8ba9f928e9",
+      "content_hash": "20e8889345b99751a88dea042cde25e8b88121a43af96bd5c074e95f18d7ca01",
       "domain_letter": "G",
-      "persisted_at": "2026-12-15T23:24:07.293Z"
+      "persisted_at": "2026-12-17T02:05:06.626Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-argoproj-argo-events-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-argoproj-argo-events-learnings",
@@ -241020,9 +241030,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for argoproj-argo-events-learnings",
       "repository": "argoproj-argo-events-learnings",
       "source_version": "HEAD",
-      "content_hash": "a729891246c0f8da008a5c4bae81100e921312d26ea73408b5403acf60fccea7",
+      "content_hash": "3b8835bf2bddbe732f989aad3be01047d227d9bdab765b872ac243c22125e3e3",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T23:24:07.659Z"
+      "persisted_at": "2026-12-17T02:05:06.918Z"
     },
     "learn-huggingface-lilylilith-qi_2-1_anyangle": {
       "learning_id": "learn-huggingface-lilylilith-qi_2-1_anyangle",
@@ -278247,10 +278257,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-alibaba-zvec-technical-construction-intelligence-alibaba-zvec-core-invariants.md",
       "title": "Technical Construction Intelligence: alibaba/zvec Core Invariants",
       "repository": "alibaba/zvec",
-      "source_version": "8507d62e",
-      "content_hash": "8fbe6bfec548080963ca1cd58472499262c2087726a7faac527b242591ab53b5",
+      "source_version": "f3adc04d",
+      "content_hash": "4620ff4efd83848d5ba3c85fd5b211cf1b75779e06dd8db8ecd4aaf5aefbb573",
       "domain_letter": "H",
-      "persisted_at": "2026-12-14T15:04:11.457Z"
+      "persisted_at": "2026-12-17T02:05:01.482Z"
     },
     "domain_intelligence-technical-construction-intelligence-fb55-htmlparser2-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-fb55-htmlparser2-learnings-core-invariants",
@@ -282240,7 +282250,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/NousResearch/Arete-27B",
       "source_version": "hf-nousresearch-arete-27b",
-      "content_hash": "4b17d7c0b709c8767927fe46e58fe01d39f6eea9df503b907667c4e1e32deac2",
+      "content_hash": "e882a8500fa39640e7809eae9ab067658032ed758d331aca6bd290bf5c75f9fa",
       "dossier_path": "07_PROJECT_LEARNING/hf-nousresearch-arete-27b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-nousresearch-arete-27b-learnings.md",
       "promoted_rules": [],
@@ -282249,7 +282259,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-08T22:10:34.493Z",
+      "verified_at": "2026-12-17T02:04:46.039Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -282266,9 +282276,9 @@
       "title": "Research & Knowledge Intelligence: NousResearch/Arete-27B Core Invariants",
       "repository": "NousResearch/Arete-27B",
       "source_version": "hf-nousresearch-arete-27b",
-      "content_hash": "0c741c5fabaaed250c94b7e171eda99a53455dea43af389a605b7fb945f8e895",
+      "content_hash": "5a811e481d4a30de1331f9148bb23d0577cd83a492ed80e5e1d541ff440b9a35",
       "domain_letter": "D",
-      "persisted_at": "2026-12-08T22:10:35.392Z"
+      "persisted_at": "2026-12-17T02:04:46.820Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-nousresearch-arete-27b-learnings-core-invaria": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-nousresearch-arete-27b-learnings-core-invaria",
@@ -282278,9 +282288,9 @@
       "title": "Research & Knowledge Intelligence: hf-nousresearch-arete-27b-learnings Core Invariants",
       "repository": "hf-nousresearch-arete-27b-learnings",
       "source_version": "HEAD",
-      "content_hash": "c264b6d7a0854234de3c2632fa072df0c680b02528c3b9135f8bdbf861a45109",
+      "content_hash": "d497074a91e6ffc898a8aefcbee776e9982d37e92712ee5abe2065a4e7b3a697",
       "domain_letter": "D",
-      "persisted_at": "2026-12-08T22:10:49.838Z"
+      "persisted_at": "2026-12-17T02:05:05.180Z"
     },
     "learn-huggingface-prunaai-p-h3-image": {
       "learning_id": "learn-huggingface-prunaai-p-h3-image",
@@ -329124,9 +329134,9 @@
       "title": "Technical Construction Intelligence: alibaba-zvec-learnings Core Invariants",
       "repository": "alibaba-zvec-learnings",
       "source_version": "HEAD",
-      "content_hash": "b326f1ecceb8acac8cda56252068a507ec25c51510934001c0697b1d7fe1321f",
+      "content_hash": "62b912277a9e79c98cf8c587701c4da5ec6fd9dfcf347cac52cfdec18fa68bf2",
       "domain_letter": "H",
-      "persisted_at": "2026-12-14T15:04:18.086Z"
+      "persisted_at": "2026-12-17T02:05:08.065Z"
     },
     "rule-9637": {
       "learning_id": "rule-9637",
@@ -518220,6 +518230,82 @@
       "content_hash": "5fbb45101a57c980ea36ac9feb7add898a00a9ad559edfcf653f04dff6916dcc",
       "domain_letter": "F",
       "persisted_at": "2026-12-17T01:37:28.688Z"
+    },
+    "rule-14515": {
+      "learning_id": "rule-14515",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14515,
+      "title": "update module gitlab.com/gitlab-org/api/client-go/v3 to v3.68.0 (master)",
+      "source_url": "https://github.com/argoproj/argo-events",
+      "source_version": "e860af89",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-17T02:04:55.819Z"
+    },
+    "candidate_directive-update-module-gitlab-com-gitlab-org-api-client-go-v3-to-v3-68-0-master": {
+      "item_id": "candidate_directive-update-module-gitlab-com-gitlab-org-api-client-go-v3-to-v3-68-0-master",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-2LNV-update-module-gitlab-com-gitlab-org-api-client-go-v3-to-v3-68-0-master.md",
+      "title": "update module gitlab.com/gitlab-org/api/client-go/v3 to v3.68.0 (master)",
+      "repository": "argoproj/argo-events",
+      "source_version": "e860af89",
+      "content_hash": "f5494e0ac32294ad79cfb84d6aaa53771f9939bb8a22f40ee4d4a0cb4701e95f",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-17T02:04:56.492Z"
+    },
+    "rule-14516": {
+      "learning_id": "rule-14516",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14516,
+      "title": "combine iOS builds and run Intel macOS wheel checks nightly",
+      "source_url": "https://github.com/alibaba/zvec",
+      "source_version": "f3adc04d",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-17T02:05:00.367Z"
+    },
+    "candidate_directive-combine-ios-builds-and-run-intel-macos-wheel-checks-nightly": {
+      "item_id": "candidate_directive-combine-ios-builds-and-run-intel-macos-wheel-checks-nightly",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-2PA8-combine-ios-builds-and-run-intel-macos-wheel-checks-nightly.md",
+      "title": "combine iOS builds and run Intel macOS wheel checks nightly",
+      "repository": "alibaba/zvec",
+      "source_version": "f3adc04d",
+      "content_hash": "e146576d07d0e2b71ed4a128ca56b672702f866f8e24b71e0bc175ecd8a5f51d",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-17T02:05:01.185Z"
+    },
+    "candidate_directive-deps-update-module-gitlab-com-gitlab-org-api-client-go-v3-to-v3-68-0-master": {
+      "item_id": "candidate_directive-deps-update-module-gitlab-com-gitlab-org-api-client-go-v3-to-v3-68-0-master",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-2T8G-deps-update-module-gitlab-com-gitlab-org-api-client-go-v3-to-v3-68-0-master.md",
+      "title": "deps): update module gitlab.com/gitlab-org/api/client-go/v3 to v3.68.0 (master)",
+      "repository": "argoproj-argo-events-learnings",
+      "source_version": "HEAD",
+      "content_hash": "a68a8edfe5fc6e87949ba4e0a96edce86fab3452b22b638cefafe2325dcffcb8",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-17T02:05:06.304Z"
+    },
+    "candidate_directive-ci-combine-ios-builds-and-run-intel-macos-wheel-checks-nightly": {
+      "item_id": "candidate_directive-ci-combine-ios-builds-and-run-intel-macos-wheel-checks-nightly",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-2UCP-ci-combine-ios-builds-and-run-intel-macos-wheel-checks-nightly.md",
+      "title": "ci: combine iOS builds and run Intel macOS wheel checks nightly",
+      "repository": "alibaba-zvec-learnings",
+      "source_version": "HEAD",
+      "content_hash": "51932b7b32276d040d5a40afa8a4bac905a3e1655b984135fa09d066532b8bc9",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-17T02:05:07.753Z"
     }
   },
   "ai-builder-brain": {

@@ -19596,3 +19596,6 @@
 | `CYCLE-20261217-2M70` | `2026-12-17T01:36:57.564Z` | `Bitterbot-AI/bitterbot-desktop` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14514` | Yes (`443b1640...`) |
 | `CYCLE-2026-12-17-PROJ-EVOLVE` | `2026-12-17T01:37:27.988Z` | `bitterbot-ai-bitterbot-desktop` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-F-F0BE80AF` [Domain F] | Yes (`ccc37a9a...`) |
 | `CYCLE-20261217-IDPX` | `2026-12-17T01:49:13.077Z` | `xtools-at/DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-xtools-at-deepseek-v4-pro-qwen3.5-9b-uncensored-heretic-learnings.md` | Yes (`66ff6c3b...`) |
+| `CYCLE-20261217-2DX8` | `2026-12-17T02:04:46.460Z` | `NousResearch/Arete-27B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-nousresearch-arete-27b-learnings.md` | Yes (`e882a850...`) |
+| `CYCLE-20261217-2LE2` | `2026-12-17T02:04:56.138Z` | `argoproj/argo-events` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14515` | Yes (`33dd2aee...`) |
+| `CYCLE-20261217-2P0B` | `2026-12-17T02:05:00.827Z` | `alibaba/zvec` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14516` | Yes (`8a40ac18...`) |

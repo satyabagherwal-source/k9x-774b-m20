@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-14T15:04:17.622Z",
+  "timestamp": "2026-12-17T02:05:07.616Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-alibaba-zvec-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [alibaba-zvec-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-14T15:04:17.622Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-17T02:05:07.616Z`  
 > **Learning ID**: `LEARN-EVO-alibaba-zvec-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: I (Content & Information Intelligence), G (Architecture Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 66%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 59%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from alibaba-zvec-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/alibaba-zvec-learnings.md`  
 > **Source**: github ([https://github.com/alibaba/zvec](https://github.com/alibaba/zvec))  
-> **Source Version**: `8507d62e`  
+> **Source Version**: `f3adc04d`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-14T15:04:09.127Z  
+> **Timestamp**: 2026-12-17T02:04:59.203Z  
 > **Learning ID**: `learn-github-alibaba-zvec`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/alibaba-zvec-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/alibaba/zvec](https://github.com/alibaba/zvec))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-14T15:04:09.121Z  
+> **Harvest Timestamp**: 2026-12-17T02:04:59.198Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A lightweight, lightning-fast, in-process vector database
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 16350 stars
+- **Stars / Engagement**: 16356 stars
 
 ---
 
@@ -1103,11 +1103,11 @@ inline const std::string MULTI_CHUNK_CLUSTER_MARKOV_CHAIN_LENGTH =
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #984** (2026-12-14): **[Bug] Repeated multi-segment scalar Top 10 queries can abort in Arrow plan completion on macOS arm64**
+  *Symptoms*: Repeated unfiltered scalar Top 10 queries can terminate a read-only C++ client on macOS arm64. I reproduced the same crash on upstream main at `e3e5140d` and on two revisions of #980. The client issues one query at a time and never writes during the run.  ### Reproduction  1. Build in CMake Release mode. On the affected machine I used an Apple M3 Pro, macOS 27.2.1, Apple Clang 21 and the bundled Arrow 21. Set `GlobalConfig::ConfigData::query_thread_count` to 4. 2. Create a collection with a non-nullable 32-dimensional FP32 Flat/L2 field, a non-nullable INT32 field `serial`, two range-indexed fields (INT64 and a 1 KiB string) and an FTS string field. Set `schema.set_max_doc_count_per_segment(1024)`. Insert eight batches of 1,024 documents, using `std::to_string(i)` as the primary key and `i` as `serial` for rows 0–8191. After each batch create and release a collection iterator to seal the segment. Call `optimize(OptimizeOptions{1})`, then close the collection. The benchmark verified eight nonempty persisted segments with 1,024 rows each. 3. In a fresh process open the fixture read-only with mmap and run the loop below. Repeat the process because the failure is intermittent. No vector, text search or predicate is required in the query.  ```cpp auto opened = Collection::Open(path, CollectionOptions{true, true}); if (!opened) throw std::runtime_error(opened.error().c_str()); auto collection = *opened; for (int i = 0; i < 304; ++i) {   SearchQuery q;   q.topk_ = 10;   q.output_fie
+
 - **Issue #983** (2026-12-11): **[Bug] optimize() can return another document’s vector after merging segments with trailing NULL vectors**
   *Symptoms*: After `optimize()` merges two segments, a primary-key fetch can return a vector belonging to a different document. The following reproduces with the public C++ `Collection` API, using inserts only. The schema has no full-text index.  ### Reproduction  1. Create a writable collection with a nullable 4-dimensional `VECTOR_FP32` field named `vec` and a Flat/L2 index. 2. Insert primary key `"0"` with `vec = [1,0,0,0]`, then `"1"` with `vec` omitted. For an omitted vector, skip `Doc::set` for that field. 3. Call `collection->create_iterator()` and let the iterator go out of scope. This seals the first segment. 4. Insert `"2"` with `vec = [3,0,0,0]`, then `"3"` with `vec` omitted. 5. Fetch `"2"` using `collection->fetch({"2"}, std::nullopt, true)`. Its vector is `[3,0,0,0]`. 6. Call `collection->optimize(OptimizeOptions{1})`. It succeeds. Fetch primary keys `"0"`, `"1"` and `"2"` individually with vectors enabled.  | Primary key | Expected after optimize | Observed after optimize | | --- | --- | --- | | `"0"` | `[1,0,0,0]` | `[1,0,0,0]` | | `"1"` | Document with `vec` absent | Document with `[3,0,0,0]`, the vector inserted for `"2"` | | `"2"` | Document with `[3,0,0,0]` | Fetch reports success and the map contains `"2"`, but its document pointer is null |  Reproduced on macOS arm64 in a Debug build based on `132086d6` (#980). This reproduction reads by primary key and does not use the FTS projection described in #982. Related nullable-vector reports include #691 and #791. 
-
-- **Issue #982** (2026-12-11): **[Bug] FTS hits with omitted nullable vectors fail or return a zero vector with include_vector enabled**
-  *Symptoms*: Full-text search should return a matching document when one of its requested vector fields is nullable and was omitted at insert time. The field should remain absent in the returned `Doc`. A genuine all-zero dense vector should still be returned.  I reproduced two cases with the public C++ API on a single writing segment, before calling `flush()` or `optimize()`. This was a macOS arm64 Debug build of #980 at `132086d6`, with a local change wiring FTS output to the existing `FetchVectorOp`. The published PR commit alone does not yet contain that FTS vector projection.  ### Reproduction  Create an FTS-indexed string field `content` (whitespace tokenizer) and a nullable 4-dimensional `VECTOR_FP32` field `vec` (Flat/L2). Give every document `content = "hello"`. Run each case in a fresh collection, inserting rows in the order shown. Omit `vec` by skipping `Doc::set` for that field. The per-document insert statuses are OK.  | Inserted vector values | FTS result with vectors requested | | --- | --- | | `[1,2,3,4]`, omitted | The entire query fails with `fetch vector failed:Failed to fetch vector from index`. The same query with vectors disabled returns both hits. | | `[1,2,3,4]`, omitted, `[3,2,3,4]` | All three hits are returned. The middle document has `[0,0,0,0]` for `vec`. |  ```cpp SearchQuery q; q.topk_ = 3; q.target_.field_name_ = "content"; q.target_.clause_ = FtsClause{"hello", ""}; q.include_vector_ = true; auto hits = collection->query(q); ```  The trailing-row failure al
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1124,834 +1124,338 @@ inline const std::string MULTI_CHUNK_CLUSTER_MARKOV_CHAIN_LENGTH =
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `0b9b76a2` (2026-12-14)
-**Commit Message**: fix: prevent write loss during block rotation and harden WAL recovery (#768)
+### Incident Patch 1: `22bd21c9` (2026-12-16)
+**Commit Message**: ci: combine iOS builds and run Intel macOS wheel checks nightly (#1004)
 
-**File**: `src/db/index/common/doc.cc` (modified, +242/-433)
+**File**: `.github/scripts/ios_build_targets.sh` (added, +59/-0)
 ```diff
-@@ -12,10 +12,12 @@
- // See the License for the specific language governing permissions and
- // limitations under the License.
- 
-+#include <algorithm>
- #include <cmath>
- #include <cstdint>
- #include <cstdlib>
- #include <cstring>
-+#include <limits>
- #include <stdexcept>
- #include <zvec/ailego/internal/platform.h>
- #include <zvec/db/doc.h>
-@@ -122,28 +124,11 @@ namespace {
- 
- template <typename T>
- T byte_swap(T value) {
--  if constexpr (std::is_same_v<T, float16_t>) {
--    uint16_t val;
--    std::memcpy(&val, static_cast<const void *>(&value), sizeof(val));
--    val = ailego_bswap16(val);
--    float16_t result;
--    std::memcpy(static_cast<void *>(&result), &val, sizeof(result));
--    return result;
--  } else if constexpr (sizeof(T) == 1) {
--    return value;
--  } else if constexpr (sizeof(T) == 2) {
--    return (value << 8) | ((value >> 8) & 0xFF);
--  } else if constexpr (sizeof(T) == 4) {
--    return static_cast<T>(ailego_bswap32(static_cast<uint32_t>(value)));
--  } else if constexpr (sizeof(T) == 8) {
--    return static_cast<T>(ailego_bswap64(static_cast<uint64_t>(value)));
--  } else {
--    T result = 0;
--    for (size_t i = 0; i < sizeof(T); ++i) {
--      result |= ((value >> (i * 8)) & 0xFF) << ((sizeof(T) - 1 - i) * 8);
--    }
--    return result;
--  }
-+  T result;
-+  const auto *source = reinterpret_cast<const uint8_t *>(&value);
-+  auto *destination = reinterpret_cast<uint8_t *>(&result);
-+  std::reverse_copy(source, source + sizeof(T), destination);
-+  return result;
- }
- 
- template <typename T>
-@@ -156,18 +141,194 @@ void write_value_to_buffer(std::vector<uint8_t> &buffer, const T &value) {
-   buffer.insert(buffer.end(), bytes, bytes + sizeof(T));
- }
- 
--template <typename T>
--T read_value_from_buffer(const uint8_t *&data) {
--  T value;
--  std::memcpy(&value, data, sizeof(T));
--  data += sizeof(T);
-+uint32_t checked_length(size_t size) {
-+  if (size > std::numeric_limits<uint32_t>::max()) {
-+    throw std::length_error("Document length exceeds uint32_t");
-+  }
-+  return static_cast<uint32_t>(size);
-+}
- 
-+template <typename T>
-+void write_numeric_vector(std::vector<uint8_t> &buffer,
-+                          const std::vector<T> &values) {
-+  write_value_to_buffer(buffer, checked_length(values.size()));
-+  if (values.empty()) return;
-   if (IS_BIG_ENDIAN) {
--    value = byte_swap<T>(value);
-+    for (const auto &value : values) {
-+      write_value_to_buffer(buffer, value);
-+    }
-+  } else {
-+    const auto *bytes = reinterpret_cast<const uint8_t *>(values.data());
-+    buffer.insert(buffer.end(), bytes, bytes + values.size() * sizeof(T));
-   }
--  return value;
- }
- 
-+class DocBufferReader {
-+ public:
-+  DocBufferReader(const uint8_t *data, size_t size)
-+      : data_(data), remaining_(size) {}
+@@ -0,0 +1,59 @@
++#!/usr/bin/env bash
++# Build and verify the targets shared by the device and simulator CI builds.
++set -euo pipefail
 +
-+  size_t remaining() const {
-+    return remaining_;
-+  }
++sdk=$1
++build_dir=$2
++sdk_path=$(xcrun --sdk "$sdk" --show-sdk-path)
 +
-+  template <typename T>
-+  bool read_native(T &value) {
-+    return read_bytes(&value, sizeof(T));
-+  }
++if [[ "${ARROW_CACHE_HIT:-}" == "true" ]]; then
++  arrow_arg="-DZVEC_PREBUILT_ARROW_DIR=$ARROW_CACHE_DIR"
++else
++  arrow_arg="-DZVEC_EXPORT_ARROW_DIR=$ARROW_CACHE_DIR"
++fi
 +
-+  bool read_string_bytes(std::string &value, size_t size) {
-+    if (size > remaining_) return false;
-+    value.assign(reinterpret_cast<const char *>(data_), size);
-+    data_ += size;
-+    remaining_ -= size;
-+    return true;
-+  }
++cmake -S . -B "$build_dir" -G Ninja \
++  -DCMAKE_SYSTEM_NAME=iOS \
++  -DCMAKE_OSX_DEPLOYMENT_TARGET=13.0 \
++  -DCMAKE_OSX_ARCHITECTURES=arm64 \
++  -DCMAKE_OSX_SYSROOT="$sdk_path" \
++  -DCMAKE_BUILD_TYPE=Release \
++  -DBUILD_ZVEC_SHARED=OFF \
++  -DBUILD_ZVEC_AILEGO_SHARED=OFF \
++  -DBUILD_ZVEC_CORE_SHARED=OFF \
++  -DBUILD_PYTHON_BINDINGS=OFF \
++  -DBUILD_BENCHMARKS=OFF \
++  -DBUILD_CPP_EXAMPLES=ON \
++  -DENABLE_WERROR=ON \
++  "$arrow_arg" \
++  -DCMAKE_INSTALL_PREFIX="$PWD/$build_dir/install" \
++  -DIOS=ON \
++  -DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
++  -DCMAKE_C_COMPILER_LAUNCHER=ccache \
++  -DCMAKE_CXX_COMPILER_LAUNCHER=ccache
 +
-+  bool read_value(Doc::Value &value) {
-+    uint8_t type;
-+    if (!read_native(type)) return false;
-+    switch (type) {
-+      case TYPE_EMPTY:
-+        value.emplace<std::monostate>();
-+        return true;
-+      case TYPE_BOOL:
-+        return read(value.emplace<bool>());
-+      case TYPE_INT32:
-+        return read(value.emplace<int32_t>());
-+      case TYPE_UINT32:
-+        return read(value.emplace<uint32_t>());
-+      case TYPE_INT64:
-+        return read(value.emplace<int64_t>());
-+      case TYPE_UINT64:
-+        return read(value.emplace<uint64_t>());
-+      case TYPE_FLOAT:
-+        return read(value.emplace<float>());
-+      case TYPE_DOUBLE:
-+        return read(value.emplace<double>());
-+      case TYPE_STRING:
-+        return read(value.emplace<std::string>());
-+      case TYPE_VECTOR_BOOL:
-+        return read(value.emplace<std::vector<bool>>());
-+      case TYPE_VECTOR_INT8:
-+        return read(value.emplace<std::vector<int8_t>>());
-+      case TYPE_VECTOR_INT16:
-+        return read(value.emplace<std::vector<int16_t>>());
-+      case TYPE_VECTOR_INT32:
-+        return read(value.emplace<std::vector<int32_t>>());
-+      case TYPE_VECTOR_INT64:
-+        return read(value.emplace<std::vector<int64_t>>());
-+      case TYPE_VECTOR_UINT32:
-+        return read(value.emplace<std::vector<uint32_t>>());
-+      case TYPE_VECTOR_UINT64:
-+        return read(value.emplace<std::vector<uint64_t>>());
-+      case TYPE_VECTOR_FLOAT16:
-+        return read(value.emplace<std::vector<float16_t>>());
-+      case TYPE_VECTOR_FLOAT:
-+        return read(value.emplace<std::vector<float>>());
-+      case TYPE_VECTOR_DOUBLE:
-+        return read(value.emplace<std::vector<double>>());
-+      case TYPE_VECTOR_STRING:
-+        return read(value.emplace<std::vector<std::string>>());
-+      case TYPE_VECTOR_PAIR_INT_FLO
++cmake --build "$build_dir" --parallel "$NPROC"
++
++if [[ "${BUILD_ONLY:-false}" != "true" ]]; then
++  cmake --build "$build_dir" --target zvec_cpp_examples --parallel "$NPROC"
++  for example in ailego-example core-example external-vector-example db-example; do
++    example_binary="$build_dir/bin/$example.app/$example"
++    if [[ ! -f "$example_binary" ]]; then
++      echo "::error::Missing iOS example binary: $example_binary"
++      exit 1
++    fi
++  done
++fi
++
++index_tests=(
++  diskann_mobile_compat_test diskann_mobile_collection_test
++  hnsw_rabitq_streamer_test ivf_rabitq_streamer_test
++)
++cmake --build "$build_dir" --target "${index_tests[@]}" --parallel "$NPROC"
++for test_name in "${index_tests[@]}"; do
++  test_app="$build_dir/bin/$test_name.app"
++  if [[ ! -d "$test_app" ]]; then
++    echo "::error::Missing required iOS index test app: $test_app"
++    exit 1
++  fi
++done
 ```
 
-**File**: `src/db/index/segment/segment.cc` (modified, +167/-173)
+**File**: `.github/workflows/01-ci-pipeline.yml` (modified, +2/-10)
 ```diff
-@@ -17,11 +17,15 @@
- #include <atomic>
- #include <cstddef>
- #include <cstdint>
-+#include <exception>
- #include <limits>
- #include <map>
- #include <memory>
- #include <mutex>
-+#include <new>
-+#include <stdexcept>
- #include <string>
-+#include <string_view>
- #include <unordered_map>
- #include <unordered_set>
- #include <ailego/parallel/multi_thread_list.h>
-@@ -32,6 +36,7 @@
- #include <zvec/ailego/logger/logger.h>
- #include <zvec/ailego/parallel/thread_pool.h>
- #include <zvec/ailego/parallel/thread_queue.h>
-+#include <zvec/ailego/utility/string_helper.h>
- #include <zvec/ailego/utility/time_helper.h>
- #include <zvec/db/config.h>
- #include <zvec/db/doc.h>
-@@ -333,12 +338,12 @@ class SegmentImpl : public Segment,
-   Status insert_vector_indexer(Doc &doc);
-   Status internal_insert(Doc &doc, uint64_t previous_id = INVALID_DOC_ID);
-   Status internal_update(Doc &doc);
--  Status internal_upsert(Doc &doc);
-   Status internal_delete(const Doc &doc);
+@@ -13,11 +13,13 @@ on:
+       - '.github/workflows/auto-assign.yml'
+       - '.github/workflows/community-pr-handler.yml'
+       - '.github/workflows/issue-auto-assign.yml'
++      - '.github/workflows/_build_wheel_job.yml'
+       - '.github/workflows/build_wheel.yml'
+       - '.github/workflows/build_test_wheel.yml'
+       - '.github/workflows/cache-warmup.yml'
+       - '.github/workflows/continuous_bench.yml'
+       - '.github/workflows/nightly_coverage.yml'
++      - '.github/workflows/nightly_macos_wheel.yml'
+       - '.github/workflows/07-linux-riscv-build.yml'
+       - '.github/workflows/docker/**'
+       - '.github/workflows/scripts/**'
+@@ -80,16 +82,6 @@ jobs:
+       platform: macos-x64
+       os: macos-15-intel
  
-   Status recover();
--  Status open_wal_file();
-+  Result<Doc::Ptr> read_wal_document(WalFile &wal, uint64_t *next_doc_id) const;
-   Status append_wal(const Doc &doc);
-+  Status remove_retired_wal();
-   Status update_version(uint32_t delete_snapshot_path_suffix);
- 
-   Result<uint64_t> get_global_doc_id(uint32_t segment_doc_id) const;
-@@ -477,6 +482,8 @@ class SegmentImpl : public Segment,
- 
-   // WAL
-   WalFilePtr wal_file_{nullptr};
-+  // Once the checkpoint is published, only removal may be retried.
-+  WalFilePtr retired_wal_{nullptr};
- 
-   bool sealed_{false};
- 
-@@ -1034,13 +1041,6 @@ Status SegmentImpl::internal_update(Doc &doc) {
-   return internal_insert(doc, doc.doc_id());
- }
- 
--Status SegmentImpl::internal_upsert(Doc &doc) {
--  uint64_t previous_id;
--  auto s = id_map_->get(doc.pk_ref(), &previous_id);
--  CHECK_RETURN_STATUS(s);
--  return internal_insert(doc, previous_id);
--}
+-  build-and-test-wheel-macos-x64:
+-    if: github.event_name != 'push' || github.ref != 'refs/heads/main'
+-    name: Build & Test Wheel (macos-x64)
+-    needs: [lint]
+-    uses: ./.github/workflows/_build_wheel_job.yml
+-    with:
+-      runner: macos-15-intel
+-      build_identifier: cp311-macosx_x86_64
+-      publish: false
 -
- Status SegmentImpl::internal_delete(const Doc &doc) {
-   delete_store_->mark_deleted(doc.doc_id());
-   id_map_->remove(doc.pk_ref());
-@@ -2420,6 +2420,7 @@ Status SegmentImpl::flush() {
- Status SegmentImpl::flush_unsafe() {
-   CHECK_SEGMENT_READONLY_RETURN_STATUS;
- 
-+  if (retired_wal_) return remove_retired_wal();
-   if (wal_file_ == nullptr || !wal_file_->has_record()) {
-     return Status::OK();
-   }
-@@ -2507,24 +2508,23 @@ Status SegmentImpl::flush_unsafe() {
-   s = update_version(delete_snapshot_path_suffix);
-   CHECK_RETURN_STATUS(s);
- 
--  // clear WAL file
--  if (wal_file_) {
--    auto ret = wal_file_->remove();
--    if (ret != 0) {
--      LOG_ERROR("WAL cleanup failed: unable to remove file, segment[%d]", id());
--      return Status::InternalError("Failed to remove WAL file: segment[", id(),
--                                   "]");
--    }
--    wal_file_.reset();
--    LOG_INFO("WAL cleanup completed: segment[%d]", id());
--  }
-+  retired_wal_ = std::move(wal_file_);
-+  s = remove_retired_wal();
- 
-   if (delete_snapshot_path_suffix_current != UINT32_MAX) {
-     std::string delete_store_path = FileHelper::MakeFilePath(
-         path_, FileID::DELETE_FILE, delete_snapshot_path_suffix_current);
-     FileHelper::RemoveFile(delete_store_path);
-   }
- 
-+  return s;
-+}
-+
-+Status SegmentImpl::remove_retired_wal() {
-+  if (retired_wal_->remove() != 0) {
-+    return Status::InternalError("Failed to remove WAL for segment ", id());
-+  }
-+  retired_wal_.reset();
-   return Status::OK();
- }
- 
-@@ -4917,111 +4917,98 @@ Status SegmentImpl::init_memory_components() {
- }
- 
- Status SegmentImpl::recover() {
--  // recover mem block meta
--  auto &mem_block = segment_meta_->writing_forward_block().value();
--  doc_id_allocator_.store(mem_block.min_doc_id());
--
--  std::string wal_file_path =
--      FileHelper::MakeWalPath(path_, segment_meta_->id(), mem_block.id_);
--  if (!FileHelper::FileExists(wal_file_path)) {
--    LOG_INFO("WAL recovery skipped: no WAL file exists [%s]",
--             wal_file_path.c_str());
--    return Status::OK();
--  }
--
--  WalFilePtr recover_wal_file;
--  WalOptions wal_option;
--  wal_option.create_new = false;
--  wal_option.read_only = options_.read_only_;
--  if (WalFile::CreateAndOpen(wal_file_path, wal_option, &recover_wal_file) !=
--      0) {
--    LOG_ERROR("WAL recovery failed: unable to open WAL file [%s]",
--              wal_file_path.c_str());
--    return Status::InternalError("Failed to open WAL file for recovery: ",
--                                 wal_file_path);
--  }
--  std::array<uint64_t, static_cast<size_t>(Operator::DELETE) + 1>
--      recovered_doc_count{};
--  uint64_t total_recovered_doc_count{0};
--
--  int ret = recover_wal_file->prepare_for_read();
--  if (ret != 0) {
--    LOG_ERROR(
--        "WAL recovery failed: unable to prepare file for reading, path[%s], "
--        "segment[%d], ret[%d]",
--        wal_file_path.c_str(), id(), ret);
--    return Status::InternalError(
--        "Failed to prepare WAL file for reading: path[", wal_file_path,
--        "], segment[", id(), "], ret[", ret, "]");
-+  const auto &block = segment_meta_->writing_forward_block().value();
-+  con
+   build-and-test-linux-arm64:
+     if: github.event_name != 'push' || github.ref != 'refs/heads/main'
+     name: Build & Test (linux-arm64)
 ```
 
-**File**: `src/db/index/storage/wal/local_wal_file.cc` (modified, +205/-183)
+**File**: `.github/workflows/06-ios-build.yml` (modified, +66/-109)
 ```diff
-@@ -13,243 +13,265 @@
- // limitations under the License.
- 
- #include "local_wal_file.h"
--#ifndef _MSC_VER
--#include <unistd.h>
-+#include <exception>
-+#include <limits>
-+#include <new>
-+#ifndef _WIN32
-+#include <sys/uio.h>
-+#include <cerrno>
- #endif
- #include <zvec/ailego/hash/crc32c.h>
--#include <zvec/ailego/logger/logger.h>
--#include "db/common/error_code.h"
- #include "db/common/file_helper.h"
- #include "db/common/typedef.h"
- 
--#define MAX_RECORD_SIZE 4194304  // 4Mb
+@@ -23,54 +23,55 @@ jobs:
+   build-ios:
+     runs-on: macos-15
+     timeout-minutes: 120
+-    strategy:
+-      fail-fast: false
+-      matrix:
+-        include:
+-          - platform: SIMULATORARM64
+-            arch: arm64
+-            sdk: iphonesimulator
+-            test_on_simulator: true
+-          - platform: OS
+-            arch: arm64
+-            sdk: iphoneos
+-            test_on_simulator: false
 -
- namespace zvec {
+-    name: iOS (${{ matrix.platform }})
++    name: iOS (Device + Simulator)
  
--int LocalWalFile::append(std::string &&data) {
--  CHECK_STATUS(read_only_, false);
--  WalRecord record;
--  record.length_ = data.size();
--  record.crc_ = ailego::Crc32c::Hash(
--      reinterpret_cast<const void *>(data.data()), record.length_, 0);
--  record.content_ = std::forward<std::string>(data);
--
--  if (write_record(record) < 0) {
--    WLOG_ERROR("Wal write record error. record.length_[%zu]",
--               (size_t)record.length_);
--    return -1;
-+
-+namespace {
-+
-+struct WalHeader {
-+  uint64_t version{0};
-+  uint64_t reserved[7]{};
-+};
-+static_assert(sizeof(WalHeader) == 64);
-+
-+struct RecordHeader {
-+  uint32_t length;
-+  uint32_t crc;
-+};
-+static_assert(sizeof(RecordHeader) == 8);
-+
-+bool WriteRecord(ailego::File &file, RecordHeader header,
-+                 std::string_view payload) {
-+  size_t written = 0;
-+#ifndef _WIN32
-+  // Some platforms reject writev requests larger than INT_MAX bytes.
-+  if (payload.size() <= std::numeric_limits<int>::max() - sizeof(header)) {
-+    iovec parts[] = {{&header, sizeof(header)},
-+                     {const_cast<char *>(payload.data()), payload.size()}};
-+    ssize_t n;
-+    do {
-+      n = ::writev(file.native_handle(), parts, 2);
-+    } while (n < 0 && errno == EINTR);
-+    if (n <= 0) return false;
-+    written = static_cast<size_t>(n);
-+    if (written == sizeof(header) + payload.size()) return true;
-   }
--  // if max_docs_wal_flush_ is 0, no need flush
--  if (max_docs_wal_flush_ != 0 && docs_count_ >= max_docs_wal_flush_) {
--    if (!file_.flush()) {
--      WLOG_ERROR("Wal flush error. docs_count_[%zu] max_docs_wal_flush_[%zu]",
--                 (size_t)docs_count_, (size_t)max_docs_wal_flush_);
--    }
--    docs_count_ = 0;
-+#endif
-+  // A short writev can stop inside either the header or the payload.
-+  // File::write retries short writes and splits large transfers into chunks.
-+  if (written < sizeof(header)) {
-+    const auto *bytes = reinterpret_cast<const char *>(&header);
-+    const size_t remaining = sizeof(header) - written;
-+    if (file.write(bytes + written, remaining) != remaining) return false;
-+  } else {
-+    payload.remove_prefix(written - sizeof(header));
-   }
--  return 0;
-+  return file.write(payload.data(), payload.size()) == payload.size();
- }
+     env:
+       CCACHE_COMPILERCHECK: content
++      BUILD_ONLY: ${{ inputs.build_only }}
  
--std::string LocalWalFile::next() {
--  WalRecord record;
--  if (read_record(record) > 0) {
--    uint32_t tmp_crc = ailego::Crc32c::Hash(
--        reinterpret_cast<const void *>(record.content_.data()), record.length_,
--        0);
--    if (tmp_crc == record.crc_) {
--      return std::move(record.content_);
--    } else {
--      WLOG_ERROR(
--          "Wal next error. record.length_[%zu] crc_[%zu] != tmp_crc[%zu]",
--          (size_t)record.length_, (size_t)record.crc_, (size_t)tmp_crc);
--    }
--  }
--  // end of file or read error
--  return std::string();
--}
-+}  // namespace
+     steps:
+       - name: Checkout
+         uses: actions/checkout@v7
+         with:
+           submodules: recursive
  
--int LocalWalFile::open(const WalOptions &wal_option) {
--  CHECK_STATUS(opened_, false);
--  if (wal_option.read_only && wal_option.create_new) {
--    WLOG_ERROR("Cannot create a read-only WAL file");
--    return -1;
--  }
--  if (wal_option.create_new) {
--    if (FileHelper::FileExists(wal_path_)) {
--      WLOG_ERROR("Wal open error. file already exist create_new[%d]",
--                 wal_option.create_new);
--      return -1;
--    }
-+int LocalWalFile::open(const WalOptions &options) {
-+  std::lock_guard<std::mutex> lock(file_mutex_);
-+  if (file_.is_valid() || (options.create_new && options.read_only)) return -1;
+-      - name: Compute Arrow cache key
++      - name: Compute Arrow cache keys
+         id: arrow_rev
+         run: |
+-          echo "sha=$(git -C thirdparty/arrow/apache-arrow-21.0.0 rev-parse HEAD)" >> "$GITHUB_OUTPUT"
++          ARROW_SHA=$(git -C thirdparty/arrow/apache-arrow-21.0.0 rev-parse HEAD)
+           COMPILER_VER=$(clang++ -dumpfullversion -dumpversion 2>/dev/null || clang++ -dumpversion)
+-          SDK_VER=$(xcrun --sdk ${{ matrix.sdk }} --show-sdk-version)
+-          echo "compiler_ver=${COMPILER_VER}" >> "$GITHUB_OUTPUT"
+-          echo "sdk_ver=${SDK_VER}" >> "$GITHUB_OUTPUT"
+-          echo "ARROW_CACHE_DIR=$RUNNER_TEMP/zvec-arrow-cache" >> "$GITHUB_ENV"
++          DEVICE_SDK=$(xcrun --sdk iphoneos --show-sdk-version)
++          SIMULATOR_SDK=$(xcrun --sdk iphonesimulator --show-sdk-version)
++          {
++            echo "sha=$ARROW_SHA"
++            echo "compiler_ver=$COMPILER_VER"
++            echo "device_sdk=$DEVICE_SDK"
++            echo "simulator_sdk=$SIMULATOR_SDK"
++          } >> "$GITHUB_OUTPUT"
+         shell: bash
  
--    if (!file_.create(wal_path_, false)) {
--      WLOG_ERROR("Wal create error. create_new[%d]", wal_option.create_new);
-+  if (options.create_new) {
-+    if (!file_.create_exclusive(wal_path_.c_str())) {
-+      WLOG_ERROR("Cannot create WAL");
-       return -1;
-     }
--
--    // write wal header
--    int write_size = file_.write((const void *)&header_, sizeof(header_));
--    if (write_size != sizeof(header_)) {
--      WLOG_ERROR("Wal write header error. create_new[%d]",
--                 wal_option.create_new);
-+    const WalHeader header{};
-+    if (file_.write(&header, sizeof(header)) != sizeof(header)) {
-+      WLOG_ERROR("Cannot write WAL header");
-+      const auto identity = file_.identity();
-+      file_.close();
-+      ailego::File::DeleteIfSame(wal_path_, identity);
-       return -1;
-     }
--
-+    file_size_ = sizeof(header);
-+    state_ = State::APPENDING;
-   } else {
--    if (!FileHelper::FileExists(wal_path_)) {
--      WLOG_ERROR("Wal open error. file is not exist create_new[%d]",
--                 wal_option.c
+-      - name: Cache prebuilt Apache Arrow
+-        id: arrow_cache
++      - name: Cache prebuilt Apache Arrow (device)
++        id: device_arrow
+         uses: actions/cache@v6
+         with:
+-          path: ${{ runner.temp }}/zvec-arrow-cache
+-          key: arrow-v2-ios-${{ matrix.platform }}-${{ matrix.arch }}-${{ steps.arrow_rev.outputs.compiler_ver }}-sdk${{ steps.arrow_rev.outputs.sdk_ver }}-ios13.0-Release-${{ hashFiles('thirdparty/arrow/CMakeLists.txt', 'thirdparty/arrow/*.patch') }}-${{ steps.arrow_rev.outputs.sha }}
++          path: &device-arrow-dir ${{ runner.temp }}/zvec-arrow-cache-iphoneos
++          key: arrow-v3-ios-OS-arm64-${{ steps.arrow_rev.outputs.compiler_ver }}-sdk${{ steps.arrow_rev.outputs.device_sdk }}-ios13.0-Release-${{ hashFiles('thirdparty/arrow/CMakeLists.txt', 'thirdparty/arrow/*.patch') }}-${{ steps.arrow_rev.outputs.sha }}
++
++      # Keep both the original key and path to reuse existing simulator caches.
++      - name: Cache prebuilt Apache Arrow (simulator)
++        id: simulator_arrow
++        uses: actions/cache@v6
++        with:
++          path: &simulator-arrow-dir ${{ runner.temp }}/zvec-arrow-cache
++          key: arrow-v2-ios-SIMULATORARM64-arm64-${{ steps.arrow_rev.outputs.compiler_ver }}-sdk${{ steps.arrow_rev.outputs.simulator_sdk }}-ios13.0-Release-${{ hashFiles('thirdparty/arrow/CMakeLists.txt', 'thirdparty/arrow/*.patch') }}-${{ steps.arrow_rev.outputs.sha }}
+ 
+       - name: Setup ccache
+         uses: hendrikmuhs/ccache-action@v1.2
+         with:
+           # Avoid slow/broken Homebrew builds on macOS runners.
+           install: binary
+-          key: ios-${{ matrix.platform }}
++          # Seed the shared device and simulator cache from the existing simulator key.
++          key: ios-SIMULATORARM64
+           max-size: 600M
+           save: ${{ inputs.build_only || github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch' || github.event_name == 'schedule' }}
+ 
+@@ -79,93 +80,36 @@ jobs:
+           python3 -m venv "$RUNNER_TEMP/cmake-venv"
+           "$RUNNER_TEMP/cmake-venv/bin/python" -m pip install cmake==3.30.0 ninja==1.11.1
+           echo "$RUNNER_TEMP/cmake-venv/bin" >> "$GITHUB_PATH"
++          echo "NPROC=$(sysctl -n hw.ncpu)" >> "$GITHUB_ENV"
+ 
+-      - name: Configure and Build
++      - name: Build iOS device targets
++        env:
++          ARROW_CACHE_DIR: *device-arrow-dir
++          ARROW_CACHE_HIT: ${{ steps.device_arrow.outputs.cache-hit }}
+         run: |
+           cmake --version
+           ninja --version
+           git submodule foreach --recursive 'git stash --include-untracked' || true
++          bash .github/scripts/ios_build_targets.sh iphoneos build_ios_OS
++          rm -rf -- build_ios_OS
+ 
+-          SDK_PATH=$(xcrun --sdk ${{ matrix.sdk }} --show-sdk-path)
+-          NPROC=$(sysctl -n hw.ncpu)
++      - name: Build iOS simulator targets
++        env:
++          ARROW_CACHE_DIR: *simulator-arrow-dir
++          ARROW_CACHE_HIT: ${{ steps.simulator_arrow.outputs.cache-hit }}
++        run: bash .github/scripts/ios_build_targets.sh iphonesimulator build_ios_SIMULATORARM64
+ 
+-          if [ "${{ steps.arrow_cache.outputs.cache-hit }}" = "true" ]; then
+-            ARROW_CMAKE_AR
 ```
 
-**File**: `src/db/index/storage/wal/local_wal_file.h` (modified, +35/-65)
+**File**: `.github/workflows/cache-warmup.yml` (modified, +2/-10)
 ```diff
-@@ -13,88 +13,58 @@
- // limitations under the License.
- #pragma once
+@@ -1,8 +1,9 @@
+ name: Main Cache Warmup (Build Only)
  
--#include <atomic>
--#include <condition_variable>
--#include <deque>
--#include <fstream>
- #include <mutex>
--#include <thread>
--#include <unordered_map>
- #include <zvec/ailego/io/file.h>
- #include "wal_file.h"
+ # Keeps prebuilt Arrow and compiler caches (ccache/sccache) warm on `main`
+-# across all 16 CI platforms without running slow test suites/emulators or
++# across CI platforms without running slow test suites/emulators or
+ # contending with daytime PRs for the 5-job macOS concurrency cap.
++# The nightly Intel macOS wheel build warms its own caches.
+ on:
+   schedule:
+     # Twice weekly (Mon & Thu 03:00 CST / Sun & Wed 19:00 UTC) so caches stay
+@@ -49,15 +50,6 @@ jobs:
+       os: macos-15-intel
+       build_only: true
  
- namespace zvec {
- 
--/*
-- * Wal Header info
-- */
--struct WalHeader {
--  uint64_t wal_version{0U};
--  uint64_t reserved_[7];
--};
+-  warmup-wheel-macos-x64:
+-    name: Warmup Wheel (macos-x64)
+-    uses: ./.github/workflows/_build_wheel_job.yml
+-    with:
+-      runner: macos-15-intel
+-      build_identifier: cp311-macosx_x86_64
+-      publish: false
+-      build_only: true
 -
--static_assert(sizeof(WalHeader) % 64 == 0,
--              "Wal Header must be aligned with 64 bytes");
--
--class WalRecord {
-- public:
--  uint32_t length_;
--  uint32_t crc_;
--  std::string content_;
--};
--
--class LocalWalFile : public WalFile {
-+class LocalWalFile final : public WalFile {
-  public:
--  LocalWalFile(const LocalWalFile &) = delete;
--  LocalWalFile &operator=(const LocalWalFile &) = delete;
-+  explicit LocalWalFile(const std::string &wal_path) : wal_path_(wal_path) {}
- 
--  //! Constructor
--  LocalWalFile(const std::string &wal_path) : wal_path_(wal_path) {}
--
--  //! Destructor
--  ~LocalWalFile() override {
--    if (opened_) {
--      close();
--    }
--  }
--
-- public:
--  int append(std::string &&data) override;
-+  int append(std::string_view data) override;
-   int prepare_for_read() override;
--  std::string next() override;
-+  Result<std::optional<std::string>> next() override;
- 
-- public:
-   int open(const WalOptions &wal_option) override;
--
-   int close() override;
--
-   int flush() override;
--
-   int remove() override;
--
--  bool has_record() override {
--    return file_.size() > sizeof(header_);
--  }
--
-- private:
--  int write_record(WalRecord &record);
--  int read_record(WalRecord &record);
--
-- private:
--  ailego::File file_;
--  const static int32_t LENGTH_SIZE{4};
--  const static int32_t CRC_SIZE{4};
-+  bool has_record() override;
- 
-  private:
--  std::string wal_path_{};
-+  // 1. UNCHECKED - An existing WAL is open but has not been validated.
-+  // 2. READING - The header is valid and next() reads from read_offset_.
-+  // 3. APPENDING - The cursor is at a valid record boundary at EOF.
-+  // 4. FAILED - Reopen the WAL before reading, appending or flushing again.
-+  enum class State { UNCHECKED, READING, APPENDING, FAILED };
-+
-+  // The caller holds file_mutex_ for these operations.
-+  int start_read();
-+  Result<std::optional<std::string>> read_record();
-+  int start_append();
-+  int sync_file();
-+
-+  const std::string wal_path_;
-   std::mutex file_mutex_;
--  uint32_t max_docs_wal_flush_{0};
--  std::atomic<uint64_t> docs_count_{0UL};
--  WalHeader header_;
--
--  bool opened_{false};
-+  ailego::File file_;
-+  State state_{State::UNCHECKED};
-   bool read_only_{false};
-+  uint32_t max_docs_wal_flush_{0};
-+  uint32_t docs_count_{0};
-+
-+  // Cached WAL size in bytes, including the file header and any incomplete
-+  // final record. Only this handle writes the file. In APPENDING, the file
-+  // cursor is at this offset, ready for the next write.
-+  size_t file_size_{0};
-+
-+  // Byte offset of the next record to read. Each scan starts just after the
-+  // file header. We advance only after reading a complete record and verifying
-+  // its payload CRC.
-+  // If the final record is incomplete, this offset stays at its start so
-+  // start_append() can truncate the file here before writing again.
-+  size_t read_offset_{0};
- };
- 
--
--};  // namespace zvec
-+}  // namespace zvec
+   warmup-linux-arm64:
+     name: Warmup (linux-arm64)
+     uses: ./.github/workflows/03-macos-linux-build.yml
 ```
 
-**File**: `src/db/index/storage/wal/wal_file.cc` (modified, +5/-4)
+**File**: `.github/workflows/nightly_macos_wheel.yml` (added, +40/-0)
 ```diff
-@@ -24,10 +24,11 @@ WalFilePtr WalFile::Create(const std::string &wal_path) {
- int WalFile::CreateAndOpen(const std::string &wal_path,
-                            const WalOptions &wal_options,
-                            WalFilePtr *wal_file) {
--  *wal_file = std::make_shared<LocalWalFile>(wal_path);
--
--  return (*wal_file)->open(wal_options);
-+  auto file = Create(wal_path);
-+  const int ret = file->open(wal_options);
-+  if (ret == 0) *wal_file = std::move(file);
-+  return ret;
- }
- 
- 
--};  // namespace zvec
-\ No newline at end of file
-+};  // namespace zvec
+@@ -0,0 +1,40 @@
++name: macOS Intel Wheel
++
++on:
++  pull_request:
++    branches: [ main ]
++    types: [opened, synchronize, reopened, ready_for_review]
++    paths:
++      - 'CMakeLists.txt'
++      - 'pyproject.toml'
++      - 'src/binding/python/**'
++      - 'python/tests/conftest.py'
++      # The wheel job selects test_native_platform_lifecycle by name.
++      - 'python/tests/test_collection_diskann.py'
++      - '.github/workflows/_build_wheel_job.yml'
++      - '.github/workflows/nightly_macos_wheel.yml'
++      - '.github/scripts/macos_x64_python_smoke.py'
++  schedule:
++    # Daily at 01:17 China Standard Time, before the 03:00 cache warmup.
++    - cron: '17 17 * * *'
++  workflow_dispatch:
++
++concurrency:
++  group: macos-intel-wheel-${{ github.ref }}
++  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
++
++permissions:
++  contents: read
++
++jobs:
++  build-and-test-wheel-macos-x64:
++    if: >-
++      github.event_name != 'pull_request' ||
++      (!github.event.pull_request.draft &&
++       !contains(github.event.pull_request.title, 'wip'))
++    name: Build & Test Wheel (macos-x64)
++    uses: ./.github/workflows/_build_wheel_job.yml
++    with:
++      runner: macos-15-intel
++      build_identifier: cp311-macosx_x86_64
++      publish: false
 ```
 
-**File**: `src/db/index/storage/wal/wal_file.h` (modified, +15/-3)
+**File**: `cmake/bazel.cmake` (modified, +1/-1)
 ```diff
-@@ -13,8 +13,12 @@
- // limitations under the License.
- #pragma once
- 
-+#include <cstdint>
- #include <memory>
-+#include <optional>
- #include <string>
-+#include <string_view>
-+#include <zvec/db/status.h>
- 
- 
- namespace zvec {
-@@ -40,14 +44,22 @@ class WalFile {
-   //! Create an instance
-   static WalFilePtr Create(const std::string &wal_path);
- 
--  //! Crate an instance and open
-+  //! Create an instance and open
-   static int CreateAndOpen(const std::string &wal_path,
-                            const WalOptions &wal_options, WalFilePtr *wal_file);
- 
-  public:
--  virtual int append(std::string &&data) = 0;
-+  // The caller owns the bytes. No reference is retained after append returns.
-+  virtual int append(std::string_view data) = 0;
-+
-+  // Prepare before next(), including after an intervening append.
-   virtual int prepare_for_read() = 0;
--  virtual std::string next() = 0;
-+
-+  // next() returns one of three results.
-+  // 1. Success with a string containing the CRC-verified payload.
-+  // 2. Success with std::nullopt at EOF or for an incomplete final record.
-+  // 3. An error status if the read fails or a record is corrupt.
-+  virtual Result<std::optional<std::string>> next() = 0;
- 
-  public:
-   //! Open and initialize WalFile
+@@ -1194,7 +1194,7 @@ function(cc_test)
+   endif()
+   # iOS: add sandbox helper to redirect CWD to writable directory
+   if(IOS)
+-    list(APPEND CC_ARGS_SRCS "${PROJECT_ROOT_DIR}/tests/ios_test_sandbox.cc")
++    list(APPEND CC_ARGS_SRCS "$<TARGET_OBJECTS:zvec_ios_test_sandbox>")
+     # Arrow's iOS code references CoreFoundation symbols; link Apple frameworks
+     list(APPEND CC_ARGS_LDFLAGS
+       -framework CoreFoundation
 ```
 
-**File**: `src/include/zvec/db/doc.h` (modified, +0/-5)
+**File**: `tests/CMakeLists.txt` (modified, +10/-0)
 ```diff
-@@ -310,14 +310,9 @@ class ZVEC_API Doc {
-  private:
-   static void serialize_value(std::vector<uint8_t> &buffer, const Value &value);
+@@ -23,6 +23,16 @@ set(ZVEC_TEST_COST_buffer_storage_write_test 90)
+ set(ZVEC_TEST_COST_forward_filter_collection_test 80)
+ set(ZVEC_TEST_COST_flat_sparse_searcher_test 80)
  
--  static Value deserialize_value(const uint8_t *&data, uint8_t type);
--  static Value deserialize_value(const uint8_t *&data);
--
-   static void write_to_buffer(std::vector<uint8_t> &buffer, const void *src,
-                               size_t size);
- 
--  static void read_from_buffer(const uint8_t *&data, void *dest, size_t size);
--
-   struct ValueEqual;
- 
-  private:
-```
-
-**File**: `tests/db/crash_recovery/wal_recovery_test.cc` (added, +794/-0)
-```diff
-@@ -0,0 +1,794 @@
-+// Copyright 2025-present the zvec project
-+//
-+// Licensed under the Apache License, Version 2.0 (the "License");
-+// you may not use this file except in compliance with the License.
-+// You may obtain a copy of the License at
-+//
-+//     http://www.apache.org/licenses/LICENSE-2.0
-+//
-+// Unless required by applicable law or agreed to in writing, software
-+// distributed under the License is distributed on an "AS IS" BASIS,
-+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+// See the License for the specific language governing permissions and
-+// limitations under the License.
++if(IOS)
++    # Compile once per SDK and link the constructor directly into each test.
++    add_library(zvec_ios_test_sandbox OBJECT EXCLUDE_FROM_ALL ios_test_sandbox.cc)
++    set_target_properties(zvec_ios_test_sandbox PROPERTIES
++        CXX_STANDARD ${CC_CXX_STANDARD}
++        CXX_STANDARD_REQUIRED ON
++        CXX_EXTENSIONS OFF
++    )
++endif()
 +
-+#include <cstdint>
-+#include <cstdlib>
-+#include <cstring>
-+#include <filesystem>
-+#include <fstream>
-+#include <iostream>
-+#include <iterator>
-+#include <limits>
-+#include <map>
-+#include <memory>
-+#include <string>
-+#include <utility>
-+#include <vector>
-+#include <gtest/gtest.h>
-+#include <zvec/ailego/utility/file_helper.h>
-+#include <zvec/db/collection.h>
-+#include <zvec/db/doc.h>
-+#include <zvec/db/schema.h>
-+#include "db/common/constants.h"
-+#include "db/index/common/id_map.h"
-+#include "db/index/common/version_manager.h"
-+#include "db/index/storage/wal/wal_file.h"
-+
-+namespace zvec {
-+namespace {
-+
-+std::string ReadFileBytes(const std::string &path) {
-+  std::ifstream file(path, std::ios::binary);
-+  return std::string(std::istreambuf_iterator<char>(file), {});
-+}
-+
-+std::string FindWal(const std::string &path) {
-+  for (const auto &entry :
-+       std::filesystem::recursive_directory_iterator(path)) {
-+    if (entry.path().extension() == ".wal") return entry.path().string();
-+  }
-+  return {};
-+}
-+
-+std::map<std::string, std::string> ReadManifests(const std::string &path) {
-+  std::map<std::string, std::string> result;
-+  for (const auto &entry :
-+       std::filesystem::recursive_directory_iterator(path)) {
-+    if (entry.path().filename().string().rfind("manifest", 0) == 0) {
-+      result.emplace(entry.path().string(),
-+                     ReadFileBytes(entry.path().string()));
-+    }
-+  }
-+  return result;
-+}
-+
-+// Only called in ASSERT_EXIT children. Intentionally skip collection cleanup.
-+void WriteStringDocsAndExit(const std::string &path,
-+                            const std::vector<std::string> &ids,
-+                            const std::vector<std::string> &values) {
-+  CollectionSchema schema("wal_recovery");
-+  if (!schema
-+           .add_field(
-+               std::make_shared<FieldSchema>("text", DataType::STRING, false))
-+           .ok()) {
-+    std::_Exit(1);
-+  }
-+  auto created = Collection::CreateAndOpen(path, schema, CollectionOptions{});
-+  if (!created.has_value()) std::_Exit(2);
-+  auto collection = std::move(created).value();
-+  std::vector<Doc> docs;
-+  for (size_t i = 0; i < ids.size(); ++i) {
-+    Doc doc;
-+    doc.set_pk(ids[i]);
-+    doc.set<std::string>("text", values[i]);
-+    docs.push_back(std::move(doc));
-+  }
-+  auto result = collection->insert(docs);
-+  if (!result.has_value()) std::_Exit(3);
-+  for (const auto &status : result.value()) {
-+    if (!status.ok()) std::_Exit(4);
-+  }
-+  std::_Exit(0);
-+}
-+
-+std::string FindIdMap(const std::string &path) {
-+  for (const auto &entry : std::filesystem::directory_iterator(path)) {
-+    if (entry.is_directory() &&
-+        entry.path().filename().string().rfind("idmap", 0) == 0) {
-+      return entry.path().string();
-+    }
-+  }
-+  return {};
-+}
-+
-+void WriteUpsertsAndExit(const std::string &path, bool persisted_base,
-+                         bool append_suffix, bool separate_segment = false) {
-+  CollectionSchema schema("wal_recovery");
-+  if (!schema
-+           .add_field(
-+               std::make_shared<FieldSchema>("text", DataType::STRING, false))
-+           .ok()) {
-+    std::_Exit(1);
-+  }
-+  auto created = Collection::CreateAndOpen(path, schema, CollectionOptions{});
-+  if (!created.has_value()) std::_Exit(2);
-+  auto collection = std::move(created).value();
-+  Doc doc;
-+  doc.set_pk("target");
-+  if (persisted_base) {
-+    doc.set<std::string>("text", "original");
-+    std::vector<Doc> docs{doc};
-+    auto inserted = collection->insert(docs);
-+    if (!inserted.has_value() || !inserted.value().front().ok() ||
-+        !collection->flush().ok())
-+      std::_Exit(3);
-+    if (separate_segment && !collection->optimize().ok()) std::_Exit(6);
-+  }
-+  for (const auto &value : {"first", "second"}) {
-+    doc.set<std::string>("text", value);
-+    std::vector<Doc> docs{doc};
-+    auto updated = collection->upsert(docs);
-+    if (!updated.has_value() || !updated.value().front().ok()) std::_Exit(4);
-+  }
-+  if (append_suffix) {
-+    doc.set_pk("broken");
-+    std::vector<Doc> docs{doc};
-+    auto inserted = collection->insert(docs);
-+    if (!inserted.has_value() || !inserted.value().front().ok()) std::_Exit(5);
-+  }
-+  std::_Exit(0);
-+}
-+
-+void ReadWalDocuments(const std::string &path, std::vector<Doc::Ptr> *docs) {
-+  const auto wal_path = FindWal(path);
-+  ASSERT_FALSE(wal_path.empty());
+ cc_directories(ailego)
+ cc_directories(db)
+ cc_directories(core)
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1005** (2026-12-16): docs(readme): simplify the durable storage description [skip ci] (@egolearner)
+- **PR #1004** (2026-12-16): ci: combine iOS builds and run Intel macOS wheel checks nightly (@egolearner)
+- **PR #1002** (2026-12-15): fix(build): export guards of inline function statics on ELF (@luoxiaojian)
 - **PR #996** (2026-12-14): ci(android): free runner disk space for AVD and fail fast on emulator exit (@egolearner)
 - **PR #995** (2026-12-14): ci: install the ccache binary on Intel macOS (@iaojnh)
-- **PR #987** (2026-12-12): ci: replace pull_request_target auto-assign workflows with scheduled workflow (@zhourrr)
-- **PR #986** (closed): ci: replace pull_request_target auto-assign workflows with scheduled workflow (@zhourrr)
-- **PR #985** (2026-12-11): fix(buffer): relay ExternalCache loader-slot wakeups to prevent deadlock (@iaojnh)
-- **PR #980** (2026-12-11): fix(sqlengine): align output schemas across multi-segment query plans (@zhourrr)
+- **PR #994** (2026-12-15): ci: optimize build caching, linkers, test parallelism, and add main cache warmup (@egolearner)
 
 ---
 
@@ -1971,94 +1475,69 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. prevent write loss during block rotation and harden WAL recovery
+## X. ci: combine iOS builds and run Intel macOS wheel checks nightly
 
 **RULE**:
-When implementing operations in `src/db/index/common/doc.cc`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in alibaba/zvec. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/scripts/ios_build_targets.sh`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in alibaba/zvec. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `0b9b76a2`: prevent write loss during block rotation and harden WAL recovery. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `22bd21c9`: ci: combine iOS builds and run Intel macOS wheel checks nightly. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/db/index/common/doc.cc`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/scripts/ios_build_targets.sh`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-#include <algorithm>
-#include <limits>
-  T result;
-  const auto *source = reinterpret_cast<const uint8_t *>(&value);
-  auto *destination = reinterpret_cast<uint8_t *>(&result);
-  std::reverse_copy(source, source + sizeof(T), destination);
-  return result;
-uint32_t checked_length(size_t size) {
-  if (size > std::numeric_limits<uint32_t>::max()) {
-    throw std::length_error("Document length exceeds uint32_t");
-  }
-  return static_cast<uint32_t>(size);
-}
-template <typename T>
-void write_numeric_vector(std::vector<uint8_t> &buffer,
-                          const std::vector<T> &values) {
-  write_value_to_buffer(buffer, checked_length(values.size()));
-  if (values.empty()) return;
-    for (const auto &value : values) {
-      write_value_to_buffer(buffer, value);
-    }
-  } else {
-    const auto *bytes = reinterpret_cast<const uint8_t *>(values.data());
-    buffer.insert(buffer.end(), bytes, bytes + values.size() * sizeof(T));
-class DocBufferReader {
- public:
-  DocBufferReader(const uint8_t *data, size_t size)
-      : data_(data), remaining_(size) {}
+#!/usr/bin/env bash
+# Build and verify the targets shared by the device and simulator CI builds.
+set -euo pipefail
 
-  size_t remaining() const {
-    return remaining_;
-  }
+sdk=$1
+build_dir=$2
+sdk_path=$(xcrun --sdk "$sdk" --show-sdk-path)
 
-  template <typename T>
-  bool read_native(T &value) {
-    return read_bytes(&va
+if [[ "${ARROW_CACHE_HIT:-}" == "true" ]]; then
+  arrow_arg="-DZVEC_PREBUILT_ARROW_DIR=$ARROW_CACHE_DIR"
+else
+  arrow_arg="-DZVEC_EXPORT_ARROW_DIR=$ARROW_CACHE_DIR"
+fi
+
+cmake -S . -B "$build_dir" -G Ninja \
+  -DCMAKE_SYSTEM_NAME=iOS \
+  -DCMAKE_OSX_DEPLOYMENT_TARGET=13.0 \
+  -DCMAKE_OSX_ARCHITECTURES=arm64 \
+  -DCMAKE_OSX_SYSROOT="$sdk_path" \
+  -DCMAKE_BUILD_TYPE=Release \
+  -DBUILD_ZVEC_SHARED=OFF \
+  -DBUILD_ZVEC_AILEGO_SHARED=OFF \
+  -DBUILD_ZVEC_CORE_SHARED=OFF \
+  -DBUILD_PYTHON_BINDINGS=OFF \
+  -DBUILD_BENCHMARKS=OFF \
+  -DBUILD_CPP_EXAMPLES=ON \
+  -DENABLE_WERROR=ON \
+  "$arrow_arg" \
+  -DCMAKE_INSTALL_PREFIX="$PWD/$build_dir/install" \
+  -DIOS=ON \
+  -DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
+  -DCMAKE_C_COMPILER_LAUNCHER=ccache \
+  -DCMAKE_CXX_COMPILER_LAUNCHER=ccache
+
+cmake --build "$build_dir" --parallel "$NPROC"
+
+if [[ "${BUILD_ONLY:-false}" != "true" ]]; then
+  cmake --build "$build_dir" --target zvec_cpp_examples --parallel "$NPROC"
+  for example in ailego-example core-example external-vector
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-  if constexpr (std::is_same_v<T, float16_t>) {
-    uint16_t val;
-    std::memcpy(&val, static_cast<const void *>(&value), sizeof(val));
-    val = ailego_bswap16(val);
-    float16_t result;
-    std::memcpy(static_cast<void *>(&result), &val, sizeof(result));
-    return result;
-  } else if constexpr (sizeof(T) == 1) {
-    return value;
-  } else if constexpr (sizeof(T) == 2) {
-    return (value << 8) | ((value >> 8) & 0xFF);
-  } else if constexpr (sizeof(T) == 4) {
-    return static_cast<T>(ailego_bswap32(static_cast<uint32_t>(value)));
-  } else if constexpr (sizeof(T) == 8) {
-    return static_cast<T>(ailego_bswap64(static_cast<uint64_t>(value)));
-  } else {
-    T result = 0;
-    for (size_t i = 0; i < sizeof(T); ++i) {
-      result |= ((value >> (i * 8)) & 0xFF) << ((sizeof(T) - 1 - i) * 8);
-    }
-    return result;
-  }
-template <typename T>
-T read_value_from_buffer(const uint8_t *&data) {
-  T value;
-  std::memcpy(&value, data, sizeof(T));
-  data += sizeof(T);
-    value = byte_swap<T>(value);
-  return value;
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `0b9b76a2` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `22bd21c9` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

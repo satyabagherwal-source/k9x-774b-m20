@@ -3963,10 +3963,10 @@
     "repository": "argoproj/argo-events",
     "platform": "github",
     "sourceUrl": "https://github.com/argoproj/argo-events",
-    "sourceVersion": "741df255",
+    "sourceVersion": "e860af89",
     "license": "Apache-2.0",
-    "contentHash": "86c649ea4a97749b16e783819456afecec6e65fe971dcba0338c5eab1b0831da",
-    "lastHarvestedAt": "2026-12-15T23:23:56.424Z",
+    "contentHash": "33dd2aee6914c07f9ccad74900503977c535bdfddef2cc802fe39aa2f2f6cdaa",
+    "lastHarvestedAt": "2026-12-17T02:04:56.142Z",
     "learningId": "learn-github-argoproj-argo-events"
   },
   "helixdb-helix-db": {
@@ -7293,10 +7293,10 @@
     "repository": "alibaba/zvec",
     "platform": "github",
     "sourceUrl": "https://github.com/alibaba/zvec",
-    "sourceVersion": "4bda9089",
+    "sourceVersion": "f3adc04d",
     "license": "Apache-2.0",
-    "contentHash": "85948e28cfbe0911016951d48df51d2a74a9c4421df05f44c7ee35e3dd282b5f",
-    "lastHarvestedAt": "2026-12-15T20:51:49.563Z",
+    "contentHash": "8a40ac189f272c8bf4539fc9f08497125c41ea18df434f2a4f4fb7c4cc98e6f1",
+    "lastHarvestedAt": "2026-12-17T02:05:00.832Z",
     "learningId": "learn-github-alibaba-zvec"
   },
   "zenbu-labs-terminal-browser": {
@@ -12135,8 +12135,8 @@
     "sourceUrl": "https://huggingface.co/NousResearch/Arete-27B",
     "sourceVersion": "hf-nousresearch-arete-27b",
     "license": "Open-Source",
-    "contentHash": "4b17d7c0b709c8767927fe46e58fe01d39f6eea9df503b907667c4e1e32deac2",
-    "lastHarvestedAt": "2026-12-08T22:10:34.943Z",
+    "contentHash": "e882a8500fa39640e7809eae9ab067658032ed758d331aca6bd290bf5c75f9fa",
+    "lastHarvestedAt": "2026-12-17T02:04:46.465Z",
     "learningId": "learn-huggingface-nousresearch-arete-27b"
   },
   "hf-viggle-viggle-remake": {
