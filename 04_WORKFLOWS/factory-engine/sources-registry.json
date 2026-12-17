@@ -38,8 +38,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-17T01:37:01.262Z",
-    "lastVerified": "2026-12-17T01:37:01.262Z",
+    "lastChecked": "2026-12-17T01:49:24.237Z",
+    "lastVerified": "2026-12-17T01:49:24.237Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -143,8 +143,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-17T00:53:35.483Z",
-    "lastVerified": "2026-12-17T00:53:35.483Z",
+    "lastChecked": "2026-12-17T01:49:24.228Z",
+    "lastVerified": "2026-12-17T01:49:24.228Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -559,12 +559,12 @@
     "lastVerified": "2026-12-16T14:45:37.101Z"
   },
   "nolabs-ai-nono": {
-    "name": "nolabs-ai/nono",
+    "name": "nono",
     "officialUrl": "https://github.com/nolabs-ai/nono",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-16T19:32:37.972Z",
-    "lastVerified": "2026-12-16T19:32:37.972Z",
+    "lastChecked": "2026-12-17T01:49:19.194Z",
+    "lastVerified": "2026-12-17T01:49:19.194Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nolabs-ai-nono",
@@ -573,7 +573,8 @@
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "2568fb93"
   },
   "vectifyai-pageindex": {
     "name": "PageIndex",
@@ -1662,9 +1663,9 @@
   "memvid-memvid": {
     "name": "memvid",
     "officialUrl": "https://github.com/memvid/memvid",
-    "lastChecked": "2026-12-15T20:36:16.399Z",
+    "lastChecked": "2026-12-17T01:49:21.683Z",
     "revisionIdentifier": "e6bd9f7b",
-    "lastVerified": "2026-12-15T20:36:16.399Z"
+    "lastVerified": "2026-12-17T01:49:21.683Z"
   },
   "michael-a-kuykendall-shimmy": {
     "name": "shimmy",
@@ -3840,9 +3841,9 @@
   "go-chassis-go-chassis": {
     "name": "go-chassis",
     "officialUrl": "https://github.com/go-chassis/go-chassis",
-    "lastChecked": "2026-12-15T23:08:22.026Z",
+    "lastChecked": "2026-12-17T01:49:16.680Z",
     "revisionIdentifier": "6bcf5150",
-    "lastVerified": "2026-12-15T23:08:22.026Z"
+    "lastVerified": "2026-12-17T01:49:16.680Z"
   },
   "dingodb-dingo": {
     "name": "dingo",
@@ -4208,9 +4209,9 @@
   "akveo-kittentricks": {
     "name": "kittenTricks",
     "officialUrl": "https://github.com/akveo/kittenTricks",
-    "lastChecked": "2026-12-13T20:16:41.901Z",
+    "lastChecked": "2026-12-17T01:49:14.360Z",
     "revisionIdentifier": "e9d81da3",
-    "lastVerified": "2026-12-13T20:16:41.901Z"
+    "lastVerified": "2026-12-17T01:49:14.360Z"
   },
   "kubeshop-botkube": {
     "name": "botkube",
@@ -5018,9 +5019,9 @@
   "datadog-glommio": {
     "name": "glommio",
     "officialUrl": "https://github.com/DataDog/glommio",
-    "lastChecked": "2026-12-15T10:35:43.380Z",
+    "lastChecked": "2026-12-17T01:49:09.173Z",
     "revisionIdentifier": "84348159",
-    "lastVerified": "2026-12-15T10:35:43.380Z"
+    "lastVerified": "2026-12-17T01:49:09.173Z"
   },
   "hf-meta-llama-llama-2-7b": {
     "name": "meta-llama/Llama-2-7b",
@@ -13611,6 +13612,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-baidu-ernie-5-5-flash-base",
     "contentHash": "f394d23a73bc56b708205a3c2ff4d1a14e390a4db1c7217acb342fe80e25d9cc",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-xtools-at-deepseek-v4-pro-qwen3.5-9b-uncensored-heretic": {
+    "name": "xtools-at/DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic",
+    "officialUrl": "https://huggingface.co/xtools-at/DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-17T01:49:12.075Z",
+    "lastVerified": "2026-12-17T01:49:12.075Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-xtools-at-deepseek-v4-pro-qwen3-5-9b-uncensored-heretic",
+    "contentHash": "66ff6c3b0fdb054d81080359e01aad7dca9f218d4db07c58b9f1096e8204c7b3",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
