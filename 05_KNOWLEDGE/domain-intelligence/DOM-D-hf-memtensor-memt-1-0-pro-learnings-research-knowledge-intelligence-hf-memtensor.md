@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-09T16:55:30.924Z",
+  "timestamp": "2026-12-17T22:44:53.950Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-hf-memtensor-memt-1.0-pro-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [hf-memtensor-memt-1.0-pro-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-09T16:55:30.924Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-17T22:44:53.950Z`  
 > **Learning ID**: `LEARN-EVO-hf-memtensor-memt-1.0-pro-learnings`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Source Version**: `hf-memtensor`  
 > **License**: Open-Source  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-09T16:55:06.667Z  
+> **Timestamp**: 2026-12-17T22:44:33.321Z  
 > **Learning ID**: `learn-huggingface-memtensor-memt-1-0-pro`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-memtensor-memt-1.0-pro-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/MemTensor/MemT-1.0-Pro](https://huggingface.co/MemTensor/MemT-1.0-Pro))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T16:55:06.507Z  
+> **Harvest Timestamp**: 2026-12-17T22:44:33.173Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: text-generation
 - **Primary Language / Ecosystem**: Custom
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 3757 downloads | 130 likes
+- **Stars / Engagement**: 4283 downloads | 131 likes
 
 ---
 

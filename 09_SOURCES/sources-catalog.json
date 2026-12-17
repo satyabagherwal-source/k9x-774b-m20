@@ -6023,10 +6023,10 @@
     "repository": "RediSearch/RediSearch",
     "platform": "github",
     "sourceUrl": "https://github.com/RediSearch/RediSearch",
-    "sourceVersion": "d381952d",
+    "sourceVersion": "d4caeed0",
     "license": "NOASSERTION",
-    "contentHash": "4a7a793917c0c537f0d62bfcae22a6a1d505504002fa9b2cfc35a9725fc8a04a",
-    "lastHarvestedAt": "2026-12-15T09:32:02.321Z",
+    "contentHash": "1c487b34a1990fdd5007c198651ca0ff8c1016bac1f1553c4cec7ee726afc7de",
+    "lastHarvestedAt": "2026-12-17T22:44:48.991Z",
     "learningId": "learn-github-redisearch-redisearch"
   },
   "taiga-family-taiga-ui": {
@@ -13425,8 +13425,8 @@
     "sourceUrl": "https://huggingface.co/MemTensor/MemT-1.0-Pro",
     "sourceVersion": "hf-memtensor-memt-1.0-pro",
     "license": "Open-Source",
-    "contentHash": "6892ee4aaf9eef6df03849ab7311396b77e68ba136c06d010f67e0121fe42def",
-    "lastHarvestedAt": "2026-12-09T16:55:07.607Z",
+    "contentHash": "9e872f7d4d164e11a4e79989fe5b979c7e9a0b288b5a0cdfb9963b88fe82a1bf",
+    "lastHarvestedAt": "2026-12-17T22:44:34.368Z",
     "learningId": "learn-huggingface-memtensor-memt-1-0-pro"
   },
   "alejandrobujan-tendedero": {

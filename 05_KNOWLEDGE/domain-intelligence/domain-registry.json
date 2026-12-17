@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-17T22:30:50.782Z",
+  "last_updated": "2026-12-17T22:44:57.832Z",
   "total_records": 4334,
   "domains": {
     "A": {
@@ -29885,8 +29885,8 @@
       "title": "Architecture Intelligence: RediSearch/RediSearch Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-redisearch-redisearch-architecture-intelligence-redisearch-redisearch-core-invar.md",
       "repository": "RediSearch/RediSearch",
-      "content_hash": "1da19c20b48b551524788300bddbdfce080acead0b1961ce548cd6f00096a426",
-      "created_at": "2026-12-15T09:32:03.157Z"
+      "content_hash": "cb461bd21150c537956ee34a2ebdf7ff27dfb97c93898af55622eca8a4283623",
+      "created_at": "2026-12-17T22:44:49.913Z"
     },
     "domain_intelligence-research-knowledge-intelligence-autogluon-chronos-2-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-autogluon-chronos-2-core-invariants",
@@ -33430,8 +33430,8 @@
       "title": "Technical Construction Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zulip-zulip-learnings-technical-construction-intelligence-zulip-zulip-learnings-.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "aba15e4c7ca9c556d4a6a843bd3a52b5e7faaebc1cc72afe8aab1a51dd4c330e",
-      "created_at": "2026-12-17T09:43:53.785Z"
+      "content_hash": "73d96675558440bd874bef38da1b5f9beab7e62db1c73eb55652ce48046a56ca",
+      "created_at": "2026-12-17T22:44:57.832Z"
     },
     "domain_intelligence-product-intelligence-software-mansion-argent-core-invariants": {
       "record_id": "domain_intelligence-product-intelligence-software-mansion-argent-core-invariants",
@@ -38010,8 +38010,8 @@
       "title": "Architecture Intelligence: redisearch-redisearch-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-redisearch-redisearch-learnings-architecture-intelligence-redisearch-redisearch-.md",
       "repository": "redisearch-redisearch-learnings",
-      "content_hash": "70426528e20a5d141c64d42a91cdec557e1831daf673614fa586bc15cd876520",
-      "created_at": "2026-12-15T09:32:56.379Z"
+      "content_hash": "2b7365d9b88ff7c8f4689adf19739abccabe22d95ac3df93c475db7f59bbaee9",
+      "created_at": "2026-12-17T22:44:55.773Z"
     },
     "DOM-J-FBEC7580": {
       "record_id": "DOM-J-FBEC7580",
@@ -45680,8 +45680,8 @@
       "title": "Research & Knowledge Intelligence: MemTensor/MemT-1.0-Pro Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-memtensor-memt-1-0-pro-research-knowledge-intelligence-memtensor-memt-1-0-pro.md",
       "repository": "MemTensor/MemT-1.0-Pro",
-      "content_hash": "b189216bce992bca2e7b110403c684f3f50e1b45780fd9bfb7a8ff42cf7b7e47",
-      "created_at": "2026-12-09T16:55:07.991Z"
+      "content_hash": "5dab7e43e4b43123a1dbe3e90ba000cad312ac4ad667d403d9dca8fa87c93595",
+      "created_at": "2026-12-17T22:44:34.890Z"
     },
     "domain_intelligence-search-distribution-intelligence-msasikanth-twine-core-invariants": {
       "record_id": "domain_intelligence-search-distribution-intelligence-msasikanth-twine-core-invariants",
@@ -45740,8 +45740,8 @@
       "title": "Research & Knowledge Intelligence: hf-memtensor-memt-1.0-pro-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-memtensor-memt-1-0-pro-learnings-research-knowledge-intelligence-hf-memtensor.md",
       "repository": "hf-memtensor-memt-1.0-pro-learnings",
-      "content_hash": "61fd066ec31e923ac713377230df8a6b990dc8ef18e30abf358e992898fcdbef",
-      "created_at": "2026-12-09T16:55:31.072Z"
+      "content_hash": "ed7ecf7b6dd69a4b115c95f69ecfe5131dec81fa5aef832d0ba566779760ff5f",
+      "created_at": "2026-12-17T22:44:54.143Z"
     },
     "domain_intelligence-search-distribution-intelligence-msasikanth-twine-learnings-core-invariants": {
       "record_id": "domain_intelligence-search-distribution-intelligence-msasikanth-twine-learnings-core-invariants",

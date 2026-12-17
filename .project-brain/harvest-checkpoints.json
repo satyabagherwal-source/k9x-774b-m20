@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-17T22:30:41.301Z",
+  "last_updated": "2026-12-17T22:44:49.003Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -9156,14 +9156,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-redisearch-redisearch",
-      "content_hash": "4a7a793917c0c537f0d62bfcae22a6a1d505504002fa9b2cfc35a9725fc8a04a",
-      "verified_at": "2026-12-15T09:32:02.332Z",
+      "content_hash": "1c487b34a1990fdd5007c198651ca0ff8c1016bac1f1553c4cec7ee726afc7de",
+      "verified_at": "2026-12-17T22:44:49.003Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-15T09:32:02.332Z"
+      "last_updated": "2026-12-17T22:44:49.003Z"
     },
     "taiga-family/taiga-ui": {
       "repository": "taiga-family/taiga-ui",
@@ -20256,14 +20256,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-memtensor-memt-1-0-pro",
-      "content_hash": "6892ee4aaf9eef6df03849ab7311396b77e68ba136c06d010f67e0121fe42def",
-      "verified_at": "2026-12-09T16:55:07.618Z",
+      "content_hash": "9e872f7d4d164e11a4e79989fe5b979c7e9a0b288b5a0cdfb9963b88fe82a1bf",
+      "verified_at": "2026-12-17T22:44:34.389Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T16:55:07.618Z"
+      "last_updated": "2026-12-17T22:44:34.389Z"
     },
     "alejandrobujan/tendedero": {
       "repository": "alejandrobujan/tendedero",

@@ -4,24 +4,24 @@
 {
   "source_repository": "RediSearch/RediSearch",
   "source_url": "https://github.com/RediSearch/RediSearch",
-  "source_version": "d381952d",
+  "source_version": "d4caeed0",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-15T09:32:02.731Z",
+  "timestamp": "2026-12-17T22:44:49.500Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-redisearch-redisearch",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [RediSearch/RediSearch](https://github.com/RediSearch/RediSearch) (Revision: `d381952d`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-15T09:32:02.731Z`  
+> **Provenance**: Harvested from [RediSearch/RediSearch](https://github.com/RediSearch/RediSearch) (Revision: `d4caeed0`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-17T22:44:49.500Z`  
 > **Learning ID**: `learn-github-redisearch-redisearch`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), H (Technical Construction Intelligence), A (Human & Need Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 68%
+- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), H (Technical Construction Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 70%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from RediSearch/RediSearch:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/redisearch-redisearch-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/RediSearch/RediSearch](https://github.com/RediSearch/RediSearch))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-15T09:32:00.375Z  
+> **Harvest Timestamp**: 2026-12-17T22:44:46.921Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A query and indexing engine for Redis, providing secondary indexing, full-text search, vector similarity search and aggregations.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md, Dockerfile
-- **Stars / Engagement**: 6250 stars
+- **Stars / Engagement**: 6252 stars
 
 ---
 
@@ -1974,405 +1974,331 @@ export interface Profile<X = {}> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `cd4de87e` (2026-12-14)
-**Commit Message**: [CI] Fix GCC builds on Debian 12 after the glibc deb12u15 update (#12970)
+### Incident Patch 1: `d4caeed0` (2026-12-17)
+**Commit Message**: [MOD-20972] Honor hide-user-data-from-log at startup and in vector index logs (#13000)
 
-The gcc:12-bookworm CI job fails to compile C++ that includes <mutex>
-(cannot convert '<brace-enclosed initializer list>' to 'unsigned int').
-The apt install upgrades libc6-dev to 2.36-9+deb12u15, which changes
-PTHREAD_COND_INITIALIZER, but GCC's fixincludes copy of pthread.h keeps the
-old one and shadows the system header. Delete that stale copy after apt.
+* [MOD-20972] Honor hide-user-data-from-log at startup and in VecSim logs
 
-**File**: `.install/debian_gnu_linux_12.sh` (modified, +5/-0)
+- Read hide-user-data-from-log when the module loads. The config change event
+  does not fire for a value set in the config file or on the command line, so
+  the setting was ignored until the next CONFIG SET.
+- Default to hiding user data when the config does not exist, as in Redis
+  Enterprise.
+- Log the field as Field@<index> instead of its name in VecSim log messages
+  when the setting is on. The flag is read atomically because VecSim logs from
+  worker threads.
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+* [MOD-20972] Hide document keys and rule fields in schema rule logs
+
+The LANGUAGE_FIELD and SCORE_FIELD warnings logged the document key and the
+rule's field name even when hide-user-data-from-log is on.
+
+- Add Obfuscate_Key() and log "Key" in place of the key when hiding.
+- Log the option name (LANGUAGE_FIELD / SCORE_FIELD) in place of the rule's
+  field name; rule fields need not be schema fields, so they have no id for
+  Obfuscate_Field().
+- Test each of the five warnings, for hash and JSON documents.
+
+Co
+
+**File**: `src/notifications.c` (modified, +6/-2)
 ```diff
-@@ -6,5 +6,10 @@ MODE=$1 # whether to install using sudo or not
- apt_install git wget build-essential openssl libssl-dev \
-         rsync unzip curl gdb
+@@ -642,11 +642,12 @@ void ShutdownEvent(RedisModuleCtx *ctx, RedisModuleEvent eid, uint64_t subevent,
+ #define REDIS_LOGLEVEL "loglevel"
  
-+# A GCC built from source (as in the gcc:* images) keeps a fixincludes copy of
-+# pthread.h that goes stale when glibc is updated (new PTHREAD_COND_INITIALIZER
-+# layout) and shadows the system header; drop it. Distro GCC has no such copy.
-+_sh "fixed_dir=\"\$(gcc -print-file-name=include-fixed 2>/dev/null || true)\"; if [ \"\${fixed_dir#/}\" != \"\$fixed_dir\" ] && [ -f \"\$fixed_dir/pthread.h\" ]; then echo \"Removing stale fixincludes header \$fixed_dir/pthread.h\"; $MODE rm -f \"\$fixed_dir/pthread.h\"; fi"
-+
- # Need clang for LTO
- source "$(dirname "${BASH_SOURCE[0]}")/install_llvm.sh" $MODE
-```
-
----
-
-### Incident Patch 2: `c88cf7f6` (2026-12-14)
-**Commit Message**: [MOD-21803][MOD-21801] Regression tests for many-field reply rows and many-term tag phrases (#12934)
-
-Regression tests for many-field reply rows and many-term tag phrases
-
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `tests/pytests/test_aggregate.py` (modified, +17/-0)
-```diff
-@@ -1882,6 +1882,23 @@ def testeAggregateBadApplyFunction(env):
-         .contains("Unknown function name 'unexisting_function'")
- 
- 
-+def testAggregateManyReplyFields(env):
-+    """Tests that FT.AGGREGATE replies with every field of a row that has many
-+    APPLY fields, in order."""
-+    n_fields = 200
-+    env.expect('FT.CREATE', 'idx', 'SCHEMA', 't', 'TEXT').ok()
-+    conn = getConnectionByEnv(env)
-+    conn.execute_command('HSET', 'doc:1', 't', 'x')
-+
-+    apply_args = []
-+    expected_row = []
-+    for i in range(n_fields):
-+        apply_args += ['APPLY', str(i), 'AS', f'f{i}']
-+        expected_row += [f'f{i}', str(i)]
-+
-+    res = env.cmd('FT.AGGREGATE', 'idx', '*', *apply_args)
-+    env.assertEqual(res, [1, expected_row])
-+
- def testWithoutCountWithSortBy(env):
-     """Tests that we sort correctly when using WITHOUTCOUNT and SORTBY"""
-     env.cmd('FT.CREATE', 'idx', 'SCHEMA',
-```
-
-**File**: `tests/pytests/test_hybrid_apply_filter.py` (modified, +20/-0)
-```diff
-@@ -151,3 +151,23 @@ def run_matched_terms(*extra_search_args):
-     # Requesting a score must not change the matched_terms() output: the no-score
-     # path now agrees with the path that already preserved the index result.
-     env.assertEqual(run_matched_terms('YIELD_SCORE_AS', 's_score'), terms)
-+
-+def test_hybrid_apply_many_reply_fields():
-+    """Tests that FT.HYBRID replies with every field of rows that have many
-+    APPLY fields."""
-+    env = Env()
-+    setup_basic_index(env)
-+    query_vector = np.array([0, 0]).astype(np.float32).tobytes()
-+    n_fields = 200
-+
-+    apply_args = []
-+    for i in range(n_fields):
-+        apply_args += ['APPLY', str(i), 'AS', f'f{i}']
-+
-+    response = env.cmd('FT.HYBRID', 'idx', 'SEARCH', 'shoes', 'VSIM', '@embedding', '$BLOB',
-+        'LOAD', '1', '@__key', *apply_args, 'PARAMS', '2', 'BLOB', query_vector)
-+    results, count = get_results_from_hybrid_response(response)
-+    env.assertEqual(set(results.keys()), {'doc:1', 'doc:2', 'doc:3', 'doc:4'}, message=response)
-+    for key, row in results.items():
-+        for i in range(n_fields):
-+            env.assertEqual(row.get(f'f{i}'), str(i), message=(key, row))
-```
-
-**File**: `tests/pytests/test_tags.py` (modified, +16/-0)
-```diff
-@@ -1392,3 +1392,19 @@ def testDialect1TagQueryOnANonTagFieldMatchesNothing(env):
-         env.expect('FT.SEARCH', 'idx', f'@{field}:{{red}}', 'DIALECT', 1).equal([0])
-         env.expect('FT.SEARCH', 'idx', f'@{field}:{{red}} @t:{{red}}', 'DIALECT', 1).equal([0])
-     env.expect('FT.SEARCH', 'idx', '@t:{red}', 'NOCONTENT', 'DIALECT', 1).equal([1, 'doc:1'])
-+
-+def testTagPhraseManyTerms(env):
-+    """Tests that a tag phrase with many terms matches the tag value made of
-+    those terms joined by spaces."""
-+    # Keep the joined value under the 4096-byte tag length limit.
-+    n_terms = 800
-+    conn = getConnectionByEnv(env)
-+    env.expect('FT.CREATE', 'idx', 'SCHEMA', 't', 'TAG').ok()
-+
-+    words = [f'w{i}' for i in range(n_terms)]
-+    conn.execute_command('HSET', 'doc1', 't', ' '.join(words))
-+    conn.execute_command('HSET', 'doc2', 't', ' '.join(words[:-1]))
-+
-+    # Upper-case query terms are lower-cased on a non case-sensitive field before joining.
-+    query = '@t:{' + ' '.join(w.upper() for w in words) + '}'
-+    env.expect('FT.SEARCH', 'idx', query, 'NOCONTENT').equal([1, 'doc1'])
-```
-
----
-
-### Incident Patch 3: `c8967713` (2026-12-14)
-**Commit Message**: FT.SPELLCHECK and FT.SUGGET reject terms shorter than MINPREFIX (#12905)
-
-* Reject spellcheck terms and dictionary entries shorter than MINPREFIX
-
-FT.SPELLCHECK returned suggestions for one- and two-character query terms,
-contradicting the documented minimum. It now fails with a clear error when
-any query term is shorter than MINPREFIX, before a reply is started.
-FT.DICTADD applies the same minimum and rejects the whole command, adding
-nothing, when any term is too short.
-
-Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
-
-* Drop the FT.DICTADD minimum and fix the remaining spellcheck test
-
-FT.DICTADD no longer enforces MINPREFIX: the check also rejected internal
-traffic that replays stored dictionaries (slot migration, replication), so
-one short term could fail a whole transfer. Only FT.SPELLCHECK query terms
-are validated now. A surrogate-term test that spellchecked a single
-character is moved to a two-character query.
-
-Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
-
-* Reject FT.SUGGET prefixes shorter than MINPREFIX
-
-FT.SUGGET now fails with a clear error when the prefix is shorter than
-MINPREFIX, with or without FUZZY. The FT.SPELLCHECK error now uses the
-SEARCH_QUERY_
-
-**File**: `src/module.c` (modified, +7/-0)
-```diff
-@@ -411,6 +411,13 @@ int SpellCheckCommand(RedisModuleCtx *ctx, RedisModuleString **argv, int argc) {
-     goto end;
-   }
- 
-+  // Terms shorter than MINPREFIX are rejected up front, before any reply is started.
-+  if (SpellCheck_ValidateTermLengths(&qast, RSGlobalConfig.iteratorsConfigParams.minTermPrefix,
-+                                     &status) != REDISMODULE_OK) {
-+    RedisModule_ReplyWithError(ctx, QueryError_GetUserError(&status));
-+    goto end;
-+  }
-+
-   includeDict = array_new(const char *, DICT_INITIAL_SIZE);
-   excludeDict = array_new(const char *, DICT_INITIAL_SIZE);
- 
-```
-
-**File**: `src/spell_check.c` (modified, +23/-0)
-```diff
-@@ -329,6 +329,29 @@ static bool SpellCheck_CheckTermDictsExistance(SpellCheckCtx *scCtx) {
-   return true;
+ bool getHideUserDataFromLogs() {
+-  return getRedisConfigBool(RSDummyContext, HIDE_USER_DATA_FROM_LOGS, false);
++  return getRedisConfigBool(RSDummyContext, HIDE_USER_DATA_FROM_LOGS, true);
  }
  
-+static int validateTermLenCallback(QueryNode *n, QueryNode *orig, void *arg) {
-+  uint32_t minTermLen = *(uint32_t *)((void **)arg)[0];
-+  QueryError *status = ((void **)arg)[1];
-+  if (n->type == QN_TOKEN && n->tn.len < minTermLen) {
-+    QueryError_SetWithUserDataFmt(status, QUERY_ERROR_CODE_INVAL,
-+                                  "Term is shorter than the minimum length for spell checking "
-+                                  "(MINPREFIX)",
-+                                  ": '%.*s' has fewer than %u characters", (int)n->tn.len,
-+                                  n->tn.str, minTermLen);
-+    return 0;
-+  }
-+  return 1;
-+}
-+
-+int SpellCheck_ValidateTermLengths(QueryAST *q, uint32_t minTermLen, QueryError *status) {
-+  if (!q->root) {
-+    return REDISMODULE_OK;
-+  }
-+  void *args[2] = {&minTermLen, status};
-+  return QueryNode_ForEach(q->root, validateTermLenCallback, args, 1) ? REDISMODULE_OK
-+                                                                      : REDISMODULE_ERR;
-+}
-+
- static int forEachCallback(QueryNode *n, QueryNode *orig, void *arg) {
-   SpellCheckCtx *scCtx = arg;
-   if (n->type == QN_TOKEN &&
+ void onUpdatedHideUserDataFromLogs(RedisModuleCtx *ctx) {
+-  RSGlobalConfig.hideUserDataFromLog = getHideUserDataFromLogs();
++  __atomic_store_n(&RSGlobalConfig.hideUserDataFromLog, getHideUserDataFromLogs(),
++                   __ATOMIC_RELAXED);
+   DiskEvents_OnHideUserDataFromLogsChanged();
+   if (RSGlobalConfig.hideUserDataFromLog) {
+     RedisModule_Log(ctx, "notice", "Hide user data from search logs is now enabled, "
+@@ -791,6 +792,9 @@ void Initialize_ServerEventNotifications(RedisModuleCtx *ctx) {
+ 
+   RedisModule_Log(ctx, "notice", "Subscribe to config changes");
+   RedisModule_SubscribeToServerEvent(ctx, RedisModuleEvent_Config, ConfigChangedCallback);
++  // Config events fire only on CONFIG SET, so read the startup value now.
++  __atomic_store_n(&RSGlobalConfig.hideUserDataFromLog, getHideUserDataFromLogs(),
++                   __ATOMIC_RELAXED);
+ 
+   RedisModule_Log(ctx, "notice", "Subscribe to cluster slot migration events");
+   RedisModule_SubscribeToServerEvent(ctx, RedisModuleEvent_ClusterSlotMigration, ClusterSlotMigrationEvent);
 ```
 
-**File**: `src/spell_check.h` (modified, +7/-0)
+**File**: `src/obfuscation/obfuscation_api.c` (modified, +4/-0)
 ```diff
-@@ -51,4 +51,11 @@ void SpellCheck_SendReplyOnTerm(RedisModule_Reply *reply, char *term, size_t len
-                                 SpellCheckCandidates *s, uint64_t totalDocNumber);
- void SpellCheck_Reply(SpellCheckCtx *ctx, QueryAST *q);
+@@ -44,6 +44,10 @@ const char *Obfuscate_Prefix(const char *prefix) {
+   return "Prefix";
+ }
  
-+/**
-+ * Checks that every term of the parsed query is at least `minTermLen` bytes long, the same
-+ * minimum `MINPREFIX` applies to prefix expansions. On the first shorter term, sets an error
-+ * on `status` and returns REDISMODULE_ERR; otherwise returns REDISMODULE_OK.
-+ */
-+int SpellCheck_ValidateTermLengths(QueryAST *q, uint32_t minTermLen, QueryError *status);
++const char *Obfuscate_Key(const char *key) {
++  return "Key";
++}
 +
- #endif /* SRC_SPELL_CHECK_H_ */
+ const char *Obfuscate_Text(const char* text) {
+   return "Text";
+ }
 ```
 
-**File**: `src/suggest.c` (modified, +10/-0)
+**File**: `src/obfuscation/obfuscation_api.h` (modified, +3/-0)
 ```diff
-@@ -10,6 +10,7 @@
- #include <stddef.h>
- #include <strings.h>
+@@ -43,6 +43,9 @@ void Obfuscate_KeyWithTime(struct timespec spec, char *buffer);
  
-+#include "config.h"
- #include "redisearch.h"
- #include "rmutil/util.h"
- #include "rmutil/args.h"
-@@ -310,6 +311,15 @@ int RSSuggestGetCommand(RedisModuleCtx *ctx, RedisModuleString **argv, int argc)
-   if (len > TRIE_MAX_PREFIX * sizeof(rune)) {
-     return RedisModule_ReplyWithError(ctx, "Invalid query length");
+ const char *Obfuscate_Prefix(const char *prefix);
+ 
++// For a document key whose caller holds no document id to obfuscate with.
++const char *Obfuscate_Key(const char *key);
++
+ // Set of functions to obfuscate types of data we index
+ // Currently done in a very simplified way
+ // the returned pointer needs to be freed using rm_free
+```
+
+**File**: `src/rules.c` (modified, +17/-5)
+```diff
+@@ -30,6 +30,7 @@
+ #include "search_ctx.h"
+ #include "util/dict/dict.h"
+ #include "value_ffi.h"
++#include "obfuscation/obfuscation_api.h"
+ 
+ 
+ TrieMap *SchemaPrefixes_g = NULL;
+@@ -319,7 +320,9 @@ RSLanguage SchemaRule_HashLang(RedisModuleCtx *rctx, const SchemaRule *rule, Red
+   lang_s = RedisModule_StringPtrLen(lang_rms, &len);
+   lang = RSLanguage_Find(lang_s, len);
+   if (lang == RS_LANG_UNSUPPORTED) {
+-    RedisModule_Log(rctx, "warning", "invalid language for key %s", kname);
++    const bool hide = RSGlobalConfig.hideUserDataFromLog;
++    RedisModule_Log(rctx, "warning", "invalid language for key %s",
++                    hide ? Obfuscate_Key(kname) : kname);
+     lang = rule->lang_default;
    }
-+  // A prefix shorter than MINPREFIX would expand over too much of the trie.
-+  uint32_t minPrefix = RSGlobalConfig.iteratorsConfigParams.minTermPrefix;
-+  if (len < minPrefix) {
-+    return RedisModule_ReplyWithErrorFormat(
-+        ctx,
-+        "Prefix is shorter than the minimum length (MINPREFIX): '%.*s' has fewer than %u "
-+        "characters",
-+        (int)len, s, minPrefix);
+ done:
+@@ -354,13 +357,18 @@ RSLanguage SchemaRule_JsonLang(RedisModuleCtx *ctx, const SchemaRule *rule, Redi
+ 
+   langJson = japi->next(jsonIter);
+   if (!langJson || japi->getString(langJson, &langStr, &len) != REDISMODULE_OK) {
+-    RedisModule_Log(ctx, "warning", "invalid field %s for key %s: not a string", rule->lang_field, kname);
++    const bool hide = RSGlobalConfig.hideUserDataFromLog;
++    RedisModule_Log(ctx, "warning", "invalid field %s for key %s: not a string",
++                    hide ? "LANGUAGE_FIELD" : rule->lang_field,
++                    hide ? Obfuscate_Key(kname) : kname);
+     goto done;
+   }
+ 
+   lang = RSLanguage_Find(langStr, len);
+   if (lang == RS_LANG_UNSUPPORTED) {
+-    RedisModule_Log(ctx, "warning", "invalid language for key %s", kname);
++    const bool hide = RSGlobalConfig.hideUserDataFromLog;
++    RedisModule_Log(ctx, "warning", "invalid language for key %s",
++                    hide ? Obfuscate_Key(kname) : kname);
+     lang = rule->lang_default;
+     goto done;
+   }
+@@ -392,7 +400,9 @@ double SchemaRule_HashScore(RedisModuleCtx *rctx, const SchemaRule *rule, RedisM
+ 
+   rv = RedisModule_StringToDouble(score_rms, &score);
+   if (rv != REDISMODULE_OK) {
+-    RedisModule_Log(rctx, "warning", "invalid score for key %s", kname);
++    const bool hide = RSGlobalConfig.hideUserDataFromLog;
++    RedisModule_Log(rctx, "warning", "invalid score for key %s",
++                    hide ? Obfuscate_Key(kname) : kname);
+     score = rule->score_default;
+   }
+ done:
+@@ -424,7 +434,9 @@ double SchemaRule_JsonScore(RedisModuleCtx *ctx, const SchemaRule *rule, RedisJS
+ 
+   scoreJson = japi->next(jsonIter);
+   if (!scoreJson || japi->getDouble(scoreJson, &score) != REDISMODULE_OK) {
+-    RedisModule_Log(ctx, "warning", "invalid field %s for key %s", rule->score_field, kname);
++    const bool hide = RSGlobalConfig.hideUserDataFromLog;
++    RedisModule_Log(ctx, "warning", "invalid field %s for key %s",
++                    hide ? "SCORE_FIELD" : rule->score_field, hide ? Obfuscate_Key(kname) : kname);
+   }
+ 
+ done:
+```
+
+**File**: `src/spec.c` (modified, +10/-3)
+```diff
+@@ -1398,6 +1398,7 @@ static int parseVectorField(IndexSpec *sp, StrongRef sp_ref, FieldSpec *fs, Args
+   }
+   VecSimLogCtx *logCtx = rm_new(VecSimLogCtx);
+   logCtx->index_field_name = HiddenString_GetUnsafe(fs->fieldName, NULL);
++  logCtx->field_index = fs->index;
+   fs->vectorOpts.vecSimParams.logCtx = logCtx;
+ 
+   if (STR_EQCASE(algStr, len, VECSIM_ALGORITHM_BF)) {
+@@ -3124,15 +3125,20 @@ static int FieldSpec_RdbLoad(RedisModuleIO *rdb, FieldSpec *f, StrongRef sp_ref,
+     }
+     if (encver >= INDEX_HNSW_QUANT_VERSION) {
+       if (VecSim_RdbLoad_v5(rdb, &f->vectorOpts.vecSimParams, sp_ref,
+-                            HiddenString_GetUnsafe(f->fieldName, NULL)) != REDISMODULE_OK) {
++                            HiddenString_GetUnsafe(f->fieldName, NULL),
++                            f->index) != REDISMODULE_OK) {
+         goto fail;
+       }
+     } else if (encver >= INDEX_VECSIM_SVS_VAMANA_VERSION) {
+-      if (VecSim_RdbLoad_v4(rdb, &f->vectorOpts.vecSimParams, sp_ref, HiddenString_GetUnsafe(f->fieldName, NULL)) != REDISMODULE_OK) {
++      if (VecSim_RdbLoad_v4(rdb, &f->vectorOpts.vecSimParams, sp_ref,
++                            HiddenString_GetUnsafe(f->fieldName, NULL),
++                            f->index) != REDISMODULE_OK) {
+         goto fail;
+       }
+     } else if (encver >= INDEX_VECSIM_TIERED_VERSION) {
+-      if (VecSim_RdbLoad_v3(rdb, &f->vectorOpts.vecSimParams, sp_ref, HiddenString_GetUnsafe(f->fieldName, NULL)) != REDISMODULE_OK) {
++      if (VecSim_RdbLoad_v3(rdb, &f->vectorOpts.vecSimParams, sp_ref,
++                            HiddenString_GetUnsafe(f->fieldName, NULL),
++                            f->index) != REDISMODULE_OK) {
+         goto fail;
+       }
+     } else {
+@@ -3149,6 +3155,7 @@ static int FieldSpec_RdbLoad(RedisModuleIO *rdb, FieldSpec *f, StrongRef sp_ref,
+       // index to a tiered index.
+       VecSimLogCtx *logCtx = rm_new(VecSimLogCtx);
+       logCtx->index_field_name = HiddenString_GetUnsafe(f->fieldName, NULL);
++      logCtx->field_index = f->index;
+       f->vectorOpts.vecSimParams.logCtx = logCtx;
+       if (f->vectorOpts.vecSimParams.algo == VecSimAlgo_HNSWLIB) {
+         VecSimParams hnswParams = f->vectorOpts.vecSimParams;
+```
+
+**File**: `src/vector_index.c` (modified, +17/-6)
+```diff
+@@ -31,6 +31,7 @@
+ #include "search_disk.h"
+ #include "config.h"
+ #include "field.h"
++#include "obfuscation/obfuscation_api.h"
+ #include "geometry/geometry_types.h"
+ #include "param.h"
+ #include "query.h"
+@@ -559,13 +560,15 @@ static bool isValidSvsQuantBits(uint64_t quantBits) {
+ }
+ 
+ static int VecSim_RdbLoad_v4_v5(RedisModuleIO *rdb, VecSimParams *vecsimParams, StrongRef sp_ref,
+-                                const char *field_name, bool hasHnswQuantParams) {
++                                const char *field_name, t_fieldIndex field_index,
++                                bool hasHnswQuantParams) {
+   VecSimLogCtx *logCtx = NULL;
+   VecSimParams *primaryParams = NULL;
+ 
+   vecsimParams->algo = LoadUnsigned_IOError(rdb, goto fail);
+   logCtx = rm_new(VecSimLogCtx);
+   logCtx->index_field_name = field_name;
++  logCtx->field_index = field_index;
+   vecsimParams->logCtx = logCtx;
+ 
+   switch (vecsimParams->algo) {
+@@ -668,23 +671,24 @@ static int VecSim_RdbLoad_v4_v5(RedisModuleIO *rdb, VecSimParams *vecsimParams,
+ }
+ 
+ int VecSim_RdbLoad_v4(RedisModuleIO *rdb, VecSimParams *vecsimParams, StrongRef sp_ref,
+-                      const char *field_name) {
+-  return VecSim_RdbLoad_v4_v5(rdb, vecsimParams, sp_ref, field_name, false);
++                      const char *field_name, t_fieldIndex field_index) {
++  return VecSim_RdbLoad_v4_v5(rdb, vecsimParams, sp_ref, field_name, field_index, false);
+ }
+ 
+ int VecSim_RdbLoad_v5(RedisModuleIO *rdb, VecSimParams *vecsimParams, StrongRef sp_ref,
+-                      const char *field_name) {
+-  return VecSim_RdbLoad_v4_v5(rdb, vecsimParams, sp_ref, field_name, true);
++                      const char *field_name, t_fieldIndex field_index) {
++  return VecSim_RdbLoad_v4_v5(rdb, vecsimParams, sp_ref, field_name, field_index, true);
+ }
+ 
+ int VecSim_RdbLoad_v3(RedisModuleIO *rdb, VecSimParams *vecsimParams, StrongRef sp_ref,
+-                      const char *field_name) {
++                      const char *field_name, t_fieldIndex field_index) {
+   VecSimLogCtx *logCtx = NULL;
+   VecSimParams *primaryParams = NULL;
+ 
+   vecsimParams->algo = LoadUnsigned_IOError(rdb, goto fail);
+   logCtx = rm_new(VecSimLogCtx);
+   logCtx->index_field_name = field_name;
++  logCtx->field_index = field_index;
+   vecsimParams->logCtx = logCtx;
+ 
+   switch (vecsimParams->algo) {
+@@ -919,6 +923,13 @@ void VecSimLogCallback(void *ctx, const char *level, const char *message) {
+     return;
+   }
+   VecSimLogCtx *log_ctx = (VecSimLogCtx *)ctx;
++  // VecSim may log from worker threads while CONFIG SET updates the flag.
++  if (__atomic_load_n(&RSGlobalConfig.hideUserDataFromLog, __ATOMIC_RELAXED)) {
++    char name[MAX_OBFUSCATED_FIELD_NAME];
++    Obfuscate_Field(log_ctx->field_index, name);
++    RedisModule_Log(RSDummyContext, level, "vector index '%s' - %s", name, message);
++    return;
 +  }
+   RedisModule_Log(RSDummyContext, level, "vector index '%s' - %s", log_ctx->index_field_name, message);
+ }
  
-   SuggestOptions options = {.numResults = 5};
-   QueryError status = QueryError_Default();
 ```
 
-**File**: `tests/pytests/test_dict_trie_encoding.py` (modified, +5/-5)
+**File**: `src/vector_index.h` (modified, +6/-3)
 ```diff
-@@ -277,14 +277,14 @@ def testSpellCheckIncludeSurfacesMangledEntry(env):
-     env.assertEqual(res, [['TERM', 'abc', [['0', '!bc']]]])
+@@ -158,6 +158,7 @@ typedef enum {
+ // Created upon creating a new vecsim index
+ typedef struct VecSimLogCtx {
+     const char *index_field_name;  // should point to the field_spec name string.
++    t_fieldIndex field_index;      // Names the field when user data is hidden from logs.
+ } VecSimLogCtx;
  
- def testSpellCheckIncludeSurrogateMakesReplyInvalidUtf8(env):
--    # A lone-surrogate dictionary entry (rune 0xD800, one edit away from any
--    # single-char query term) is re-encoded verbatim into the FT.SPELLCHECK
-+    # A dictionary entry holding a lone surrogate (rune 0xD800 after 'a', one edit
-+    # away from the query term 'ax') is re-encoded verbatim into the FT.SPELLCHECK
-     # reply: like DICTDUMP, the reply itself becomes invalid UTF-8.
-     env.cmd('ft.create', 'idx', 'ON', 'HASH', 'SCHEMA', 't', 'TEXT')
--    env.cmd('ft.dictadd', 'dict', b'\xed\xa0\x80')
--    res = env.cmd('ft.spellcheck', 'idx', 'x', 'TERMS', 'INCLUDE', 'dict',
-+    env.cmd('ft.dictadd', 'dict', b'a\xed\xa0\x80')
-+    res = env.cmd('ft.spellcheck', 'idx', 'ax', 'TERMS', 'INCLUDE', 'dict',
-                   **{NEVER_DECODE: []})
--    env.assertEqual(res, [[b'TERM', b'x', [[b'0', b'\xed\xa0\x80']]]])
-+    env.assertEqual(res, [[b'TERM', b'ax', [[b'0', b'a\xed\xa0\x80']]]])
+ VecSimIndex *openVectorIndex(RedisModuleCtx *ctx, FieldSpec *fs, bool create_if_missing);
+@@ -219,11 +220,13 @@ void VecSim_RdbSave(RedisModuleIO *rdb, VecSimParams *vecsimParams);
+ int VecSim_RdbLoad(RedisModuleIO *rdb, VecSimParams *vecsimParams);
+ int VecSim_RdbLoad_v2(RedisModuleIO *rdb, VecSimParams *vecsimParams); // includes multi flag
+ int VecSim_RdbLoad_v3(RedisModuleIO *rdb, VecSimParams *vecsimParams, StrongRef spec,
+-                      const char *field_name); // includes tiered index
++                      const char *field_name, t_fieldIndex field_index);  // includes tiered index
+ int VecSim_RdbLoad_v4(RedisModuleIO *rdb, VecSimParams *vecsimParams, StrongRef spec,
+-                      const char *field_name); // includes SVS algorithm support
++                      const char *field_name,
++                      t_fieldIndex field_index);  // includes SVS algorithm support
+ int VecSim_RdbLoad_v5(RedisModuleIO *rdb, VecSimParams *vecsimParams, StrongRef spec,
+-                      const char *field_name);  // includes HNSW quantization parameters
++                      const char *field_name,
++                      t_fieldIndex field_index);  // includes HNSW quantization parameters
  
- def testSpellCheckExcludeMatchesNulTruncatedEntry(env):
-     # DICTADD b'foo\x00bar' stores 'foo'. The EXCLUDE lookup is an exact
+ void VecSim_TieredParams_Init(TieredIndexParams *params, StrongRef sp_ref);
+ void VecSimLogCallback(void *ctx, const char *level, const char *message);
 ```
 
-**File**: `tests/pytests/test_spell_check.py` (modified, +31/-0)
+**File**: `tests/cpptests/test_cpp_json_path_cache_indexing.cpp` (modified, +5/-0)
 ```diff
-@@ -252,3 +252,34 @@ def test_spell_check_with_params(env:Env):
-     res1 = env.cmd('ft.spellcheck', 'idx', '%hell%', 'DIALECT', '2')
-     res2 = env.cmd('ft.spellcheck', 'idx', '%$tok%', 'PARAMS', '2', 'tok', 'hell', 'DIALECT', '2')
-     compare_lists(env, res1, res2)
-+
-+def testSpellCheckRejectsTermShorterThanMinPrefix(env):
-+    """A query term shorter than MINPREFIX fails with a clear error instead of getting suggestions."""
-+    env.expect('FT.CREATE', 'idx', 'ON', 'HASH', 'SCHEMA', 'body', 'TEXT').ok()
-+    env.expect('FT.DICTADD', 'dict', 'y', 'qy', 'qzy').equal(3)
-+    with env.getClusterConnectionIfNeeded() as conn:
-+        conn.execute_command('HSET', '{spellcheck}:1', 'body', 'controlword')
-+    waitForIndex(env, 'idx')
-+
-+    # MINPREFIX defaults to 2: a single character is rejected.
-+    env.expect('FT.SPELLCHECK', 'idx', 'x', 'TERMS', 'INCLUDE', 'dict').error().contains(
-+        'shorter than the minimum length').contains('MINPREFIX')
-+    # One short term fails the whole query, even next to a valid one.
-+    env.expect('FT.SPELLCHECK', 'idx', 'controlwrd x').error().contains('shorter than the minimum length')
-+    # A term of exactly MINPREFIX characters is still spell-checked.
-+    env.expect('FT.SPELLCHECK', 'idx', 'qx', 'TERMS', 'INCLUDE', 'dict').equal(
-+        [['TERM', 'qx', [['0', 'qy']]]])
-+
-+def testSpellCheckMinPrefixIsConfigurable(env):
-+    """The minimum follows MINPREFIX."""
-+    env.expect('FT.CREATE', 'idx', 'ON', 'HASH', 'SCHEMA', 'body', 'TEXT').ok()
-+    with env.getClusterConnectionIfNeeded() as conn:
-+        conn.execute_command('HSET', '{spellcheck}:1', 'body', 'controlword')
-+    waitForIndex(env, 'idx')
-+
-+    run_command_on_all_shards(env, config_cmd(), 'SET', 'MINPREFIX', 4)
-+    try:
-+        env.expect('FT.SPELLCHECK', 'idx', 'qzx').error().contains('shorter than the minimum length')
-+        env.expect('FT.SPELLCHECK', 'idx', 'qzxy').equal([['TERM', 'qzxy', []]])
-+    finally:
-+        run_command_on_all_shards(env, config_cmd(), 'SET', 'MINPREFIX', 2)
-```
-
-**File**: `tests/pytests/test_suggest.py` (modified, +32/-10)
-```diff
-@@ -146,7 +146,7 @@ def testIssue_866(env):
-         env.assertEqual(res, 2)
-         res = conn.execute_command('ft.sugdel', 'sug', 'test')
-         env.assertEqual(res, 0)
--        res = conn.execute_command('ft.sugget', 'sug', '')
-+        res = conn.execute_command('ft.sugget', 'sug', 'te')
-         env.assertEqual(res, ['test123', 'test456'])
+@@ -247,9 +247,14 @@ TEST_F(JSONPathIndexingTest, emptyLanguageFallsBackToDefault) {
+   // An empty value whose pointer is followed by a valid language name: a lookup that reads past
+   // the reported length finds English instead of falling back to the index default.
+   Root doc = {{"$.lang", {0, "english", 0}}};
++  // The mock has no hide-user-data-from-logs config, so logs hide user data by default.
++  // Turn hiding off so the warning names the key.
++  const bool prevHide = RSGlobalConfig.hideUserDataFromLog;
++  RSGlobalConfig.hideUserDataFromLog = false;
+   testing::internal::CaptureStderr();
+   EXPECT_EQ(SchemaRule_JsonLang(ctx, spec->rule, &doc, "doc"), RS_LANG_ITALIAN);
+   std::string log = testing::internal::GetCapturedStderr();
++  RSGlobalConfig.hideUserDataFromLog = prevHide;
+   EXPECT_NE(log.find("invalid language for key doc"), std::string::npos) << log;
+ }
  
- def testSuggestMax(env):
-@@ -240,19 +240,19 @@ def testSuggestTrimDropsTail(env):
-     skipOnCrdtEnv(env)
-     conn = env.getClusterConnectionIfNeeded()
- 
--    env.assertEqual(1, conn.execute_command('FT.SUGADD', 'sug', 'ha', '100'))
--    env.assertEqual(2, conn.execute_command('FT.SUGADD', 'sug', 'hb', '1'))
--    env.assertEqual(3, conn.execute_command('FT.SUGADD', 'sug', 'hc', '1'))
--    env.assertEqual(4, conn.execute_command('FT.SUGADD', 'sug', 'hd', '1'))
--    env.assertEqual(5, conn.execute_command('FT.SUGADD', 'sug', 'he', '1'))
-+    env.assertEqual(1, conn.execute_command('FT.SUGADD', 'sug', 'hxa', '100'))
-+    env.assertEqual(2, conn.execute_command('FT.SUGADD', 'sug', 'hxb', '1'))
-+    env.assertEqual(3, conn.execute_command('FT.SUGADD', 'sug', 'hxc', '1'))
-+    env.assertEqual(4, conn.execute_command('FT.SUGADD', 'sug', 'hxd', '1'))
-+    env.assertEqual(5, conn.execute_command('FT.SUGADD', 'sug', 'hxe', '1'))
- 
--    res = conn.execute_command('FT.SUGGET', 'sug', 'h', 'MAX', '10', 'TRIM')
--    env.assertEqual(res, ['ha'])
-+    res = conn.execute_command('FT.SUGGET', 'sug', 'hx', 'MAX', '10', 'TRIM')
-+    env.assertEqual(res, ['hxa'])
- 
-     # Server must still be alive and the trie intact: a follow-up SUGGET
-     # without TRIM still returns the full set.
--    res = conn.execute_command('FT.SUGGET', 'sug', 'h', 'MAX', '10')
--    env.assertEqual(sorted(res), ['ha', 'hb', 'hc', 'hd', 'he'])
-+    res = conn.execute_command('FT.SUGGET', 'sug', 'hx', 'MAX', '10')
-+    env.assertEqual(sorted(res), ['hxa', 'hxb', 'hxc', 'hxd', 'hxe'])
- 
- def testWrongType(env):
-     skipOnCrdtEnv(env)
-@@ -411,3 +411,25 @@ def testSuggestSplitKeepsHigherScoreFirst(env):
- 
-     res = conn.execute_command('FT.SUGGET', 'sug', 'bc', 'MAX', '1')
-     env.assertEqual(res, ['bczzzzzzzz'])
-+
-+def testSugGetRejectsPrefixShorterThanMinPrefix(env):
-+    """FT.SUGGET fails with a clear error when the prefix is shorter than MINPREFIX."""
-+    skipOnCrdtEnv(env)
-+    conn = env.getClusterConnectionIfNeeded()
-+    env.assertEqual(1, conn.execute_command('FT.SUGADD', 'sug', 'hello', '1'))
-+
-+    # MINPREFIX defaults to 2: an empty or single-character prefix is rejected, with or without FUZZY.
-+    for args in (('h',), ('',), ('h', 'FUZZY')):
-+        with env.assertResponseError(contained='Prefix is shorter than the minimum length (MINPREFIX)'):
-+            conn.execute_command('FT.SUGGET', 'sug', *args)
-+    # A prefix of exactly MINPREFIX characters still returns suggestions.
-+    env.assertEqual(conn.execute_command('FT.SUGGET', 'sug', 'he'), ['hello'])
-+
-+    # The minimum follows MINPREFIX.
-+    run_command_on_all_shards(env, config_cmd(), 'SET', 'MINPREFIX', 4)
-+    try:
-+        with env.assertResponseError(contained='MINPREFIX'):
-+            conn.execute_command('FT.SUGGET', 'sug', 'hel')
-+        env.assertEqual(conn.execute_command('FT.SUGGET', 'sug', 'hell'), ['hello'])
-+    finally:
-+        run_command_on_all_shards(env, config_cmd(), 'SET', 'MINPREFIX', 2)
-```
-
-**File**: `tests/pytests/test_terms_trie_encoding.py` (modified, +4/-4)
-```diff
-@@ -175,12 +175,12 @@ def testSurrogateBytesIndexedVerbatim(env):
- def testSurrogateTermSurfacesInSpellCheckReply(env):
-     create_index(env)
-     # FT.SPELLCHECK suggestions come from spec->terms (no dictionaries
--    # involved): the surrogate term is one edit from 'x', its re-encoded
-+    # involved): the surrogate term is one edit from 'ax', its re-encoded
-     # bytes hit the inverted index (so it gets a real score), and the reply
-     # contains invalid UTF-8.
--    add_doc(env, 'doc1', b'\xed\xa0\x80')
--    res = env.cmd('ft.spellcheck', 'idx', 'x', **{NEVER_DECODE: []})
--    env.assertEqual(res, [[b'TERM', b'x', [[b'1', b'\xed\xa0\x80']]]])
-+    add_doc(env, 'doc1', b'a\xed\xa0\x80')
-+    res = env.cmd('ft.spellcheck', 'idx', 'ax', **{NEVER_DECODE: []})
-+    env.assertEqual(res, [[b'TERM', b'ax', [[b'1', b'a\xed\xa0\x80']]]])
- 
- 
- # ================= INVALID UTF-8 ABOVE THE BMP ======================
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #13004** (closed): [MOD-22130] Separate FT.CREATE argument parsing from index creation (@nonirosenfeldredis)
+- **PR #13000** (2026-12-17): [MOD-20972] Honor hide-user-data-from-log at startup and in vector index logs (@nafraf)
 - **PR #12999** (2026-12-14): [8.2] [CI] Fix GCC builds on Debian 12 after the glibc deb12u15 update (@alexd-redis)
 - **PR #12998** (2026-12-14): [8.4] [CI] Fix GCC builds on Debian 12 after the glibc deb12u15 update (@alexd-redis)
 - **PR #12997** (2026-12-14): [8.6] [CI] Fix GCC builds on Debian 12 after the glibc deb12u15 update (@alexd-redis)
 - **PR #12989** (2026-12-14): [MOD-22140] Pin scoring distance and matched-term order (@gdesmott)
-- **PR #12984** (2026-12-14): [MOD-20504] Speed up wide numeric range queries with a branchless union heap sift-down (@ofiryanai)
-- **PR #12974** (2026-12-14): Pin legacy document table loading before the Rust port (@gdesmott)
 
 ---
 
@@ -2392,35 +2318,37 @@ SEARCH_QUERY_
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. [CI] Fix GCC builds on Debian 12 after the glibc deb12u15 update
+## X. [MOD-20972] Honor hide-user-data-from-log at startup and in vector index logs
 
 **RULE**:
-When implementing operations in `.install/debian_gnu_linux_12.sh`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in RediSearch/RediSearch. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/notifications.c`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in RediSearch/RediSearch. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `cd4de87e`: [CI] Fix GCC builds on Debian 12 after the glibc deb12u15 update. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d4caeed0`: [MOD-20972] Honor hide-user-data-from-log at startup and in vector index logs. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.install/debian_gnu_linux_12.sh`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/notifications.c`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-# A GCC built from source (as in the gcc:* images) keeps a fixincludes copy of
-# pthread.h that goes stale when glibc is updated (new PTHREAD_COND_INITIALIZER
-# layout) and shadows the system header; drop it. Distro GCC has no such copy.
-_sh "fixed_dir=\"\$(gcc -print-file-name=include-fixed 2>/dev/null || true)\"; if [ \"\${fixed_dir#/}\" != \"\$fixed_dir\" ] && [ -f \"\$fixed_dir/pthread.h\" ]; then echo \"Removing stale fixincludes header \$fixed_dir/pthread.h\"; $MODE rm -f \"\$fixed_dir/pthread.h\"; fi"
-
+  return getRedisConfigBool(RSDummyContext, HIDE_USER_DATA_FROM_LOGS, true);
+  __atomic_store_n(&RSGlobalConfig.hideUserDataFromLog, getHideUserDataFromLogs(),
+                   __ATOMIC_RELAXED);
+  // Config events fire only on CONFIG SET, so read the startup value now.
+  __atomic_store_n(&RSGlobalConfig.hideUserDataFromLog, getHideUserDataFromLogs(),
+                   __ATOMIC_RELAXED);
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+  return getRedisConfigBool(RSDummyContext, HIDE_USER_DATA_FROM_LOGS, false);
+  RSGlobalConfig.hideUserDataFromLog = getHideUserDataFromLogs();
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `cd4de87e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d4caeed0` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

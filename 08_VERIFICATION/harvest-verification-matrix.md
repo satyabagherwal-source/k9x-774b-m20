@@ -19866,3 +19866,5 @@
 | `CYCLE-20261217-UN64` | `2026-12-17T22:30:28.300Z` | `sxyazi/yazi` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14681` | Yes (`086ed301...`) |
 | `CYCLE-20261217-UTTV` | `2026-12-17T22:30:36.931Z` | `chaos-mesh/chaos-mesh` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14682` | Yes (`52ad92a1...`) |
 | `CYCLE-20261217-UX6T` | `2026-12-17T22:30:41.285Z` | `genkit-ai/genkit` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14683` | Yes (`3d6c2c60...`) |
+| `CYCLE-20261217-CRZT` | `2026-12-17T22:44:34.361Z` | `MemTensor/MemT-1.0-Pro` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-memtensor-memt-1.0-pro-learnings.md` | Yes (`9e872f7d...`) |
+| `CYCLE-20261217-D3A1` | `2026-12-17T22:44:48.985Z` | `RediSearch/RediSearch` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14684` | Yes (`1c487b34...`) |

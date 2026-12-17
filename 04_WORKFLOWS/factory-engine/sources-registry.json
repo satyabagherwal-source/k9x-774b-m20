@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-17T22:30:45.314Z",
-    "lastVerified": "2026-12-17T22:30:45.314Z",
+    "lastChecked": "2026-12-17T22:44:53.275Z",
+    "lastVerified": "2026-12-17T22:44:53.275Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -143,8 +143,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-17T21:47:09.450Z",
-    "lastVerified": "2026-12-17T21:47:09.450Z",
+    "lastChecked": "2026-12-17T22:44:45.248Z",
+    "lastVerified": "2026-12-17T22:44:45.248Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -207,9 +207,9 @@
   "microsoft-security-101": {
     "name": "Security-101",
     "officialUrl": "https://github.com/microsoft/Security-101",
-    "lastChecked": "2026-12-17T15:58:32.236Z",
+    "lastChecked": "2026-12-17T22:44:40.123Z",
     "revisionIdentifier": "b0a31ff7",
-    "lastVerified": "2026-12-17T15:58:32.236Z"
+    "lastVerified": "2026-12-17T22:44:40.123Z"
   },
   "meilisearch-meilisearch": {
     "name": "meilisearch/meilisearch",
@@ -238,9 +238,9 @@
   "herdrdev-herdr": {
     "name": "herdr",
     "officialUrl": "https://github.com/herdrdev/herdr",
-    "lastChecked": "2026-12-16T06:12:22.921Z",
+    "lastChecked": "2026-12-17T22:44:30.204Z",
     "revisionIdentifier": "fc0f99a5",
-    "lastVerified": "2026-12-16T06:12:22.921Z"
+    "lastVerified": "2026-12-17T22:44:30.204Z"
   },
   "hf-abenzerps-qwen-image-2.1-uncensored-gguf": {
     "name": "abenzerps/Qwen-Image-2.1-Turbo-Quantized",
@@ -2237,9 +2237,9 @@
   "kubeedge-kubeedge": {
     "name": "kubeedge",
     "officialUrl": "https://github.com/kubeedge/kubeedge",
-    "lastChecked": "2026-12-16T19:59:33.463Z",
+    "lastChecked": "2026-12-17T22:44:37.993Z",
     "revisionIdentifier": "116fd32b",
-    "lastVerified": "2026-12-16T19:59:33.463Z"
+    "lastVerified": "2026-12-17T22:44:37.993Z"
   },
   "mitmproxy-mitmproxy": {
     "name": "mitmproxy",
@@ -6859,22 +6859,21 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "redisearch-redisearch": {
-    "name": "RediSearch",
+    "name": "RediSearch/RediSearch",
     "officialUrl": "https://github.com/RediSearch/RediSearch",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-16T17:30:48.931Z",
-    "lastVerified": "2026-12-16T17:30:48.931Z",
+    "lastChecked": "2026-12-17T22:44:46.921Z",
+    "lastVerified": "2026-12-17T22:44:46.921Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-redisearch-redisearch",
-    "contentHash": "4a7a793917c0c537f0d62bfcae22a6a1d505504002fa9b2cfc35a9725fc8a04a",
+    "contentHash": "1c487b34a1990fdd5007c198651ca0ff8c1016bac1f1553c4cec7ee726afc7de",
     "promotedRulesCount": 1,
-    "recentFixesCount": 3,
+    "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "d381952d"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "jhspetersson-fselect": {
     "name": "fselect",
@@ -8868,9 +8867,9 @@
   "swiftkickmobile-swiftmessages": {
     "name": "SwiftMessages",
     "officialUrl": "https://github.com/SwiftKickMobile/SwiftMessages",
-    "lastChecked": "2026-12-14T15:23:39.756Z",
+    "lastChecked": "2026-12-17T22:44:35.379Z",
     "revisionIdentifier": "c0ff6c65",
-    "lastVerified": "2026-12-14T15:23:39.756Z"
+    "lastVerified": "2026-12-17T22:44:35.379Z"
   },
   "erkamyaman-rust-anything": {
     "name": "erkamyaman/rust-anything",
@@ -15328,6 +15327,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-prism-ml-ternary-bonsai-2-5-27b-gguf",
     "contentHash": "11228c9b1548c3bca95150a6ff43bf5f15463fc6fa309f484e4ae406a67d21c5",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-memtensor-memt-1.0-pro": {
+    "name": "MemTensor/MemT-1.0-Pro",
+    "officialUrl": "https://huggingface.co/MemTensor/MemT-1.0-Pro",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-17T22:44:33.173Z",
+    "lastVerified": "2026-12-17T22:44:33.173Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-memtensor-memt-1-0-pro",
+    "contentHash": "9e872f7d4d164e11a4e79989fe5b979c7e9a0b288b5a0cdfb9963b88fe82a1bf",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

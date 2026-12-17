@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-17T22:30:50.421Z",
+  "last_updated": "2026-12-17T22:44:57.405Z",
   "directives": [
     {
       "id": "CD-001",
@@ -156835,11 +156835,11 @@
       "staged_date": "2026-12-16"
     },
     {
-      "id": "CD-GT8V",
+      "id": "CD-D9RW",
       "directive_title": "email_mirror: Fix the text of attached emails being dropped.",
       "source_repo": "zulip-zulip-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-GT8V-email_mirror-fix-the-text-of-attached-emails-being-dropped.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-D9RW-email_mirror-fix-the-text-of-attached-emails-being-dropped.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-17",
@@ -161972,6 +161972,35 @@
       "source_repo": "chaos-mesh-chaos-mesh",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-BDF7C8-handle-controller-shutdown-dashboard-bin.md",
+      "staged_date": "2026-12-17"
+    },
+    {
+      "id": "CD-D87F",
+      "directive_title": "[MOD-20972] Honor hide-user-data-from-log at startup and in vector index logs",
+      "source_repo": "redisearch-redisearch-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-D87F-mod-20972-honor-hide-user-data-from-log-at-startup-and-in-vector-index-logs.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-17",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-CC8675",
+      "directive_title": "[MOD-20972] Honor hide-user-data-from-log at startup and in vector index logs",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "redisearch-redisearch",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-CC8675--mod-20972-honor-hide-user-data-from-log.md",
+      "staged_date": "2026-12-17"
+    },
+    {
+      "id": "CD-REV-2C5AA3",
+      "directive_title": "email_mirror: Fix the text of attached emails being dropped.",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zulip-zulip",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-2C5AA3-email-mirror-fix-the-text-of-attached-em.md",
       "staged_date": "2026-12-17"
     }
   ]

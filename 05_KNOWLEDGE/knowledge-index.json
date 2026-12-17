@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-17T22:30:51.104Z",
+  "last_updated": "2026-12-17T22:44:58.207Z",
   "total_verified_learnings": 9350,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 37495,
+  "total_items": 37497,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112215,9 +112215,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "efa90ee0bd207428547de19b32d5eae498cb2c18ab86f0eebbdb011ca154d8f1",
+      "content_hash": "fd81beb3eae6d9de17885a92ea2c97a06e88bc1ae3ac1f837bd2fe4872381e6c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T09:43:54.083Z"
+      "persisted_at": "2026-12-17T22:44:58.207Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -273460,8 +273460,8 @@
       "slug": "redisearch-redisearch",
       "platform": "github",
       "source_url": "https://github.com/RediSearch/RediSearch",
-      "source_version": "d381952d",
-      "content_hash": "4a7a793917c0c537f0d62bfcae22a6a1d505504002fa9b2cfc35a9725fc8a04a",
+      "source_version": "d4caeed0",
+      "content_hash": "1c487b34a1990fdd5007c198651ca0ff8c1016bac1f1553c4cec7ee726afc7de",
       "dossier_path": "07_PROJECT_LEARNING/redisearch-redisearch-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/redisearch-redisearch-learnings.md",
       "promoted_rules": [
@@ -273569,6 +273569,11 @@
           "number": 14146,
           "title": "[CI] Fix GCC builds on Debian 12 after the glibc deb12u15 update",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14684,
+          "title": "[MOD-20972] Honor hide-user-data-from-log at startup and in vector index logs",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -273576,7 +273581,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-15T09:32:01.756Z",
+      "verified_at": "2026-12-17T22:44:48.532Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -294769,10 +294774,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-redisearch-redisearch-architecture-intelligence-redisearch-redisearch-core-invar.md",
       "title": "Architecture Intelligence: RediSearch/RediSearch Core Invariants",
       "repository": "RediSearch/RediSearch",
-      "source_version": "d381952d",
-      "content_hash": "1da19c20b48b551524788300bddbdfce080acead0b1961ce548cd6f00096a426",
+      "source_version": "d4caeed0",
+      "content_hash": "cb461bd21150c537956ee34a2ebdf7ff27dfb97c93898af55622eca8a4283623",
       "domain_letter": "G",
-      "persisted_at": "2026-12-15T09:32:03.157Z"
+      "persisted_at": "2026-12-17T22:44:49.913Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-redisearch-redisearch": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-redisearch-redisearch",
@@ -294781,10 +294786,10 @@
       "relative_path": "08_VERIFICATION/redisearch-redisearch-verification-protocol-empirical-defect-shield-for-redisear.md",
       "title": "Verification Protocol: Empirical Defect Shield for RediSearch/RediSearch",
       "repository": "RediSearch/RediSearch",
-      "source_version": "d381952d",
-      "content_hash": "c3a9db57ef8c5a9b1381a74e4124b7709872f9ecae97b4d67fd959d09d47032c",
+      "source_version": "d4caeed0",
+      "content_hash": "e6052ecdb20ed6e5fc3639a67a7cf39ee10d08744b4977879a121ece62dd9ad2",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T09:32:03.571Z"
+      "persisted_at": "2026-12-17T22:44:50.390Z"
     },
     "learn-huggingface-autogluon-chronos-2": {
       "learning_id": "learn-huggingface-autogluon-chronos-2",
@@ -310362,9 +310367,9 @@
       "title": "Technical Construction Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "aba15e4c7ca9c556d4a6a843bd3a52b5e7faaebc1cc72afe8aab1a51dd4c330e",
+      "content_hash": "73d96675558440bd874bef38da1b5f9beab7e62db1c73eb55652ce48046a56ca",
       "domain_letter": "H",
-      "persisted_at": "2026-12-17T09:43:53.785Z"
+      "persisted_at": "2026-12-17T22:44:57.832Z"
     },
     "learn-github-software-mansion-argent": {
       "learning_id": "learn-github-software-mansion-argent",
@@ -326460,9 +326465,9 @@
       "title": "Architecture Intelligence: redisearch-redisearch-learnings Core Invariants",
       "repository": "redisearch-redisearch-learnings",
       "source_version": "HEAD",
-      "content_hash": "70426528e20a5d141c64d42a91cdec557e1831daf673614fa586bc15cd876520",
+      "content_hash": "2b7365d9b88ff7c8f4689adf19739abccabe22d95ac3df93c475db7f59bbaee9",
       "domain_letter": "G",
-      "persisted_at": "2026-12-15T09:32:56.379Z"
+      "persisted_at": "2026-12-17T22:44:55.773Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-redisearch-redisearch-learning": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-redisearch-redisearch-learning",
@@ -326472,9 +326477,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for redisearch-redisearch-learnings",
       "repository": "redisearch-redisearch-learnings",
       "source_version": "HEAD",
-      "content_hash": "b437efa12e5ecb6166588d099d5a4f01bc6926db9953e218fc6bb0fb8cb3d1d8",
+      "content_hash": "82de53fe0ee4d9a2aecc6946d75081143f66537ba5ec1f781cd1565f48d304fc",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T09:32:56.740Z"
+      "persisted_at": "2026-12-17T22:44:56.157Z"
     },
     "rule-9566": {
       "learning_id": "rule-9566",
@@ -363853,7 +363858,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/MemTensor/MemT-1.0-Pro",
       "source_version": "hf-memtensor-memt-1.0-pro",
-      "content_hash": "6892ee4aaf9eef6df03849ab7311396b77e68ba136c06d010f67e0121fe42def",
+      "content_hash": "9e872f7d4d164e11a4e79989fe5b979c7e9a0b288b5a0cdfb9963b88fe82a1bf",
       "dossier_path": "07_PROJECT_LEARNING/hf-memtensor-memt-1.0-pro-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-memtensor-memt-1.0-pro-learnings.md",
       "promoted_rules": [],
@@ -363862,7 +363867,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T16:55:07.120Z",
+      "verified_at": "2026-12-17T22:44:33.919Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -363879,9 +363884,9 @@
       "title": "Research & Knowledge Intelligence: MemTensor/MemT-1.0-Pro Core Invariants",
       "repository": "MemTensor/MemT-1.0-Pro",
       "source_version": "hf-memtensor-memt-1.0-pro",
-      "content_hash": "b189216bce992bca2e7b110403c684f3f50e1b45780fd9bfb7a8ff42cf7b7e47",
+      "content_hash": "5dab7e43e4b43123a1dbe3e90ba000cad312ac4ad667d403d9dca8fa87c93595",
       "domain_letter": "D",
-      "persisted_at": "2026-12-09T16:55:07.991Z"
+      "persisted_at": "2026-12-17T22:44:34.890Z"
     },
     "rule-10432": {
       "learning_id": "rule-10432",
@@ -363981,9 +363986,9 @@
       "title": "Research & Knowledge Intelligence: hf-memtensor-memt-1.0-pro-learnings Core Invariants",
       "repository": "hf-memtensor-memt-1.0-pro-learnings",
       "source_version": "HEAD",
-      "content_hash": "61fd066ec31e923ac713377230df8a6b990dc8ef18e30abf358e992898fcdbef",
+      "content_hash": "ed7ecf7b6dd69a4b115c95f69ecfe5131dec81fa5aef832d0ba566779760ff5f",
       "domain_letter": "D",
-      "persisted_at": "2026-12-09T16:55:31.072Z"
+      "persisted_at": "2026-12-17T22:44:54.143Z"
     },
     "domain_intelligence-search-distribution-intelligence-msasikanth-twine-learnings-core-invariants": {
       "item_id": "domain_intelligence-search-distribution-intelligence-msasikanth-twine-learnings-core-invariants",
@@ -516160,13 +516165,13 @@
       "item_id": "candidate_directive-email_mirror-fix-the-text-of-attached-emails-being-dropped",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-GT8V-email_mirror-fix-the-text-of-attached-emails-being-dropped.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-D9RW-email_mirror-fix-the-text-of-attached-emails-being-dropped.md",
       "title": "email_mirror: Fix the text of attached emails being dropped.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "22c5e4e54ab14f83b39e8f627ebb57dc84dbe7301da00fad28e602e92cc2e6aa",
+      "content_hash": "0bda1c626c3f9d94bed4bd09549506efbbf629a690d7efac8b1c11f1aa954107",
       "domain_letter": "H",
-      "persisted_at": "2026-12-17T09:43:53.360Z"
+      "persisted_at": "2026-12-17T22:44:57.405Z"
     },
     "rule-14442": {
       "learning_id": "rule-14442",
@@ -525618,6 +525623,32 @@
       "content_hash": "82f4d497c987dc63a51561602026edfe556e602afd3d41054a109bd6456d98be",
       "domain_letter": "H",
       "persisted_at": "2026-12-17T22:30:46.501Z"
+    },
+    "rule-14684": {
+      "learning_id": "rule-14684",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14684,
+      "title": "[MOD-20972] Honor hide-user-data-from-log at startup and in vector index logs",
+      "source_url": "https://github.com/RediSearch/RediSearch",
+      "source_version": "d4caeed0",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-17T22:44:48.532Z"
+    },
+    "candidate_directive-mod-20972-honor-hide-user-data-from-log-at-startup-and-in-vector-index-logs": {
+      "item_id": "candidate_directive-mod-20972-honor-hide-user-data-from-log-at-startup-and-in-vector-index-logs",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-D87F-mod-20972-honor-hide-user-data-from-log-at-startup-and-in-vector-index-logs.md",
+      "title": "[MOD-20972] Honor hide-user-data-from-log at startup and in vector index logs",
+      "repository": "redisearch-redisearch-learnings",
+      "source_version": "HEAD",
+      "content_hash": "50903bb6d70c03044f3188f16ba5f26ca4cbecdbcbb4b7532f0a44177ea9bb3f",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-17T22:44:55.371Z"
     }
   },
   "ai-builder-brain": {

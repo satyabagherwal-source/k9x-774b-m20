@@ -19899,3 +19899,5 @@ Every entry in this ledger must capture:
 | `learn-github-sxyazi-yazi` | `https://github.com/sxyazi/yazi` | `2e93ed7c` | Multi-dimensional audit evidence | 2026-12-17T22:30:28.307Z |
 | `learn-github-chaos-mesh-chaos-mesh` | `https://github.com/chaos-mesh/chaos-mesh` | `0be3a6bc` | Multi-dimensional audit evidence | 2026-12-17T22:30:36.937Z |
 | `learn-github-genkit-ai-genkit` | `https://github.com/genkit-ai/genkit` | `d0a2883e` | Multi-dimensional audit evidence | 2026-12-17T22:30:41.290Z |
+| `learn-huggingface-memtensor-memt-1-0-pro` | `https://huggingface.co/MemTensor/MemT-1.0-Pro` | `hf-memtens` | Multi-dimensional audit evidence | 2026-12-17T22:44:34.368Z |
+| `learn-github-redisearch-redisearch` | `https://github.com/RediSearch/RediSearch` | `d4caeed0` | Multi-dimensional audit evidence | 2026-12-17T22:44:48.991Z |
