@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-17T17:09:41.914Z",
-  "total_records": 4308,
+  "last_updated": "2026-12-17T17:24:48.438Z",
+  "total_records": 4310,
   "domains": {
     "A": {
       "total": 46,
@@ -1745,7 +1745,7 @@
       ]
     },
     "G": {
-      "total": 661,
+      "total": 663,
       "record_ids": [
         "DOM-G-D1C40B63",
         "domain_intelligence-architecture-intelligence-zulip-zulip-learnings-core-invariants",
@@ -2407,7 +2407,9 @@
         "domain_intelligence-architecture-intelligence-zseven-w-openpencil-core-invariants",
         "domain_intelligence-architecture-intelligence-zseven-w-openpencil-learnings-core-invariants",
         "domain_intelligence-architecture-intelligence-higurashi-ai-haru-4b-core-invariants",
-        "domain_intelligence-architecture-intelligence-hf-higurashi-ai-haru-4b-learnings-core-invariants"
+        "domain_intelligence-architecture-intelligence-hf-higurashi-ai-haru-4b-learnings-core-invariants",
+        "domain_intelligence-architecture-intelligence-oblador-react-native-vector-icons-core-invariants",
+        "domain_intelligence-architecture-intelligence-oblador-react-native-vector-icons-learnings-core-invar"
       ]
     },
     "H": {
@@ -17387,8 +17389,8 @@
       "title": "Architecture Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nucleoidai-nucleoid-architecture-intelligence-nucleoidai-nucleoid-core-invariant.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "c8b78e7c94810ef150858ad7d150c0a3b5d053bbcb1faf5d04df19706fce8e83",
-      "created_at": "2026-12-17T01:22:32.852Z"
+      "content_hash": "639ef3ce8a68a5649f5a2859a69351c372ba90df7094bb86ea287f02ec92a73c",
+      "created_at": "2026-12-17T17:24:38.689Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -19487,8 +19489,8 @@
       "title": "Technical Construction Intelligence: google/tcmalloc Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-google-tcmalloc-technical-construction-intelligence-google-tcmalloc-core-invaria.md",
       "repository": "google/tcmalloc",
-      "content_hash": "884f01ac171e5ae803da71b60f503255d5ec39df9d7d4da9d154bbe792b347ba",
-      "created_at": "2026-12-16T02:05:55.929Z"
+      "content_hash": "c3fe0bd65c38fb8317c861e8177043b782400a8de8eac86f01ceba06c2ee9194",
+      "created_at": "2026-12-17T17:24:23.091Z"
     },
     "domain_intelligence-technical-construction-intelligence-open-ani-animeko-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-open-ani-animeko-core-invariants",
@@ -19505,8 +19507,8 @@
       "title": "Technical Construction Intelligence: google-tcmalloc-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-google-tcmalloc-learnings-technical-construction-intelligence-google-tcmalloc-le.md",
       "repository": "google-tcmalloc-learnings",
-      "content_hash": "23fb776e9de13df011058657aae5718d394199f473dcd8cd3ca14b11282c02aa",
-      "created_at": "2026-12-16T02:06:12.643Z"
+      "content_hash": "3945cb7326a50a541b942238733bd6cc77fd27fc99c3d6a5a3bc9b7f28f0c41d",
+      "created_at": "2026-12-17T17:24:43.599Z"
     },
     "DOM-D-301C83AD": {
       "record_id": "DOM-D-301C83AD",
@@ -26557,8 +26559,8 @@
       "title": "Architecture Intelligence: nginx/kubernetes-ingress Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nginx-kubernetes-ingress-architecture-intelligence-nginx-kubernetes-ingress-core.md",
       "repository": "nginx/kubernetes-ingress",
-      "content_hash": "9a90f2860c15a0c00c70207e59459c9f634971fd5c2755f7c07735abe5b27bba",
-      "created_at": "2026-12-16T14:07:18.054Z"
+      "content_hash": "6ab5dbbad0625e16c06fb1569ed60db0ffba5786fca445faf158c43803dbb13b",
+      "created_at": "2026-12-17T17:24:30.556Z"
     },
     "domain_intelligence-technical-construction-intelligence-rustls-rustls-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-rustls-rustls-core-invariants",
@@ -26851,8 +26853,8 @@
       "title": "Human & Need Intelligence: DefGuard/defguard Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-A-defguard-defguard-human-need-intelligence-defguard-defguard-core-invariants.md",
       "repository": "DefGuard/defguard",
-      "content_hash": "7ef790ec3abcba9e41251d1dbae4571a268512f43453496b91b6de6cfada99de",
-      "created_at": "2026-12-16T19:59:43.312Z"
+      "content_hash": "c97d007a3832ee45c1223340b5aeccbbf28675052c0bfff727c964a9ffa5409f",
+      "created_at": "2026-12-17T17:24:32.332Z"
     },
     "domain_intelligence-design-intelligence-sharkdp-bat-learnings-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-sharkdp-bat-learnings-core-invariants",
@@ -44447,8 +44449,8 @@
       "title": "Research & Knowledge Intelligence: Sentinel7/h3 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-sentinel7-h3-research-knowledge-intelligence-sentinel7-h3-core-invariants.md",
       "repository": "Sentinel7/h3",
-      "content_hash": "88772a9257fb20fb602da9aa88b4a89a6b72cad46ff0b1c5b97f5344310bd8f3",
-      "created_at": "2026-12-09T11:48:27.169Z"
+      "content_hash": "cfe086388837f953acf358b7729e3e17645b09426d2f0c6472225732021d79c3",
+      "created_at": "2026-12-17T17:24:20.215Z"
     },
     "DOM-D-A5C5FED6": {
       "record_id": "DOM-D-A5C5FED6",
@@ -44498,8 +44500,8 @@
       "title": "Research & Knowledge Intelligence: hf-sentinel7-h3-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-sentinel7-h3-learnings-research-knowledge-intelligence-hf-sentinel7-h3-learni.md",
       "repository": "hf-sentinel7-h3-learnings",
-      "content_hash": "2fe1cfa5409317b38faeaf1018c1e7070ddbd6f295370aebdac69a51261f0b94",
-      "created_at": "2026-12-09T11:48:38.679Z"
+      "content_hash": "76016882e8f774a415a5703ab5fb8060af68f8eaf75c83affeb93801b3a34ee0",
+      "created_at": "2026-12-17T17:24:44.997Z"
     },
     "domain_intelligence-technical-construction-intelligence-lxml-lxml-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-lxml-lxml-core-invariants",
@@ -77084,6 +77086,24 @@
       "repository": "hf-ego-ai-gemma-4-31b-persona-voice-gguf-learnings",
       "content_hash": "00cdb6e3331b7f7c4c818f18386f7cc2f61bbedc5002cfae405e5861a97e5d13",
       "created_at": "2026-12-17T16:44:56.301Z"
+    },
+    "domain_intelligence-architecture-intelligence-oblador-react-native-vector-icons-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-oblador-react-native-vector-icons-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: oblador/react-native-vector-icons Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-oblador-react-native-vector-icons-architecture-intelligence-oblador-react-native.md",
+      "repository": "oblador/react-native-vector-icons",
+      "content_hash": "f8b50275fd6d7c7a73b4cab977e0ea77895b9280aa94732de1461328e01a361a",
+      "created_at": "2026-12-17T17:24:28.665Z"
+    },
+    "domain_intelligence-architecture-intelligence-oblador-react-native-vector-icons-learnings-core-invar": {
+      "record_id": "domain_intelligence-architecture-intelligence-oblador-react-native-vector-icons-learnings-core-invar",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: oblador-react-native-vector-icons-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-oblador-react-native-vector-icons-learnings-architecture-intelligence-oblador-re.md",
+      "repository": "oblador-react-native-vector-icons-learnings",
+      "content_hash": "b75c363953a3df724723c46dc6d051d7e5590436cca9bc962dd941985391ad38",
+      "created_at": "2026-12-17T17:24:48.438Z"
     }
   }
 }

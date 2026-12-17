@@ -1,52 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-17T17:09:34.360Z",
-  "total_cycles_completed": 18600,
-  "total_learnings_persisted": 18600,
-  "total_rules_promoted": 15831,
+  "last_updated": "2026-12-17T17:24:37.843Z",
+  "total_cycles_completed": 18606,
+  "total_learnings_persisted": 18606,
+  "total_rules_promoted": 15835,
   "history": [
-    {
-      "timestamp": "2026-12-16T22:54:41.931Z",
-      "repository": "aws-amplify/amplify-js",
-      "learningId": "learn-github-aws-amplify-amplify-js",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-16T23:06:25.353Z",
-      "repository": "Qwen/Qwen3-Embedding-0.6B",
-      "learningId": "learn-huggingface-qwen-qwen3-embedding-0-6b",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-16T23:06:29.401Z",
-      "repository": "actix/actix-web",
-      "learningId": "learn-github-actix-actix-web",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-16T23:06:37.497Z",
-      "repository": "sigstore/cosign",
-      "learningId": "learn-github-sigstore-cosign",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-16T23:18:17.851Z",
-      "repository": "moonshotai/Kimi-K3.1-Pro",
-      "learningId": "learn-huggingface-moonshotai-kimi-k3-1-pro",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-16T23:18:22.461Z",
-      "repository": "keybase/client",
-      "learningId": "learn-github-keybase-client",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-16T23:18:27.186Z",
       "repository": "cilium/cilium",
@@ -1402,6 +1360,48 @@
       "timestamp": "2026-12-17T17:09:34.360Z",
       "repository": "actions/actions-runner-controller",
       "learningId": "learn-github-actions-actions-runner-controller",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-17T17:24:19.720Z",
+      "repository": "Sentinel7/h3",
+      "learningId": "learn-huggingface-sentinel7-h3",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-17T17:24:22.173Z",
+      "repository": "google/tcmalloc",
+      "learningId": "learn-github-google-tcmalloc",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-17T17:24:27.588Z",
+      "repository": "oblador/react-native-vector-icons",
+      "learningId": "learn-github-oblador-react-native-vector-icons",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-17T17:24:29.595Z",
+      "repository": "nginx/kubernetes-ingress",
+      "learningId": "learn-github-nginx-kubernetes-ingress",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-17T17:24:31.259Z",
+      "repository": "DefGuard/defguard",
+      "learningId": "learn-github-defguard-defguard",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-17T17:24:37.843Z",
+      "repository": "NucleoidAI/Nucleoid",
+      "learningId": "learn-github-nucleoidai-nucleoid",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

@@ -4,22 +4,22 @@
 {
   "source_repository": "google/tcmalloc",
   "source_url": "https://github.com/google/tcmalloc",
-  "source_version": "cfe66826",
+  "source_version": "3c1e19ea",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-16T02:05:55.602Z",
+  "timestamp": "2026-12-17T17:24:22.652Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-google-tcmalloc",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [google/tcmalloc](https://github.com/google/tcmalloc) (Revision: `cfe66826`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-16T02:05:55.602Z`  
+> **Provenance**: Harvested from [google/tcmalloc](https://github.com/google/tcmalloc) (Revision: `3c1e19ea`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-17T17:24:22.652Z`  
 > **Learning ID**: `learn-github-google-tcmalloc`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `google/tcmalloc` (Commit: `cfe66826`)
+- **Target Repository**: `google/tcmalloc` (Commit: `3c1e19ea`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/google-tcmalloc-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/google/tcmalloc](https://github.com/google/tcmalloc))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-16T02:05:53.418Z  
+> **Harvest Timestamp**: 2026-12-17T17:24:19.832Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: 
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 5426 stars
+- **Stars / Engagement**: 5429 stars
 
 ---
 
@@ -1259,15 +1259,11 @@ GOOGLE_MALLOC_SECTION_END
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #2022** (2026-12-15): **Clamp low_water_mark_ across lock drop in TryPlunder.**
-  *Symptoms*: Clamp low_water_mark_ across lock drop in TryPlunder.  This prevents TransferCache::TryPlunder from plundering objects that were inserted while lock_ was dropped for freelist().InsertRange.  Co-authored-by: Chris Kennelly <ckennelly@google.com> 
-  **Post-Mortem & Fix Analysis**:
-  > Thanks for your pull request! It looks like this may be your first contribution to a Google open source project. Before we can look at your pull request, you'll need to sign a Contributor License Agreement (CLA).  View this [failed invocation](https://github.com/google/tcmalloc/pull/2022/checks?check_run_id=152946951482) of the CLA check for more information.  For the most up to date status, view the checks section at the bottom of the pull request.
+- **Issue #2031** (2026-12-17): **Enable 1% rollout for `TCMALLOC_SONIC_ENABLE_UNFILTERED_COLLAPSE`.**
+  *Symptoms*: Enable 1% rollout for `TCMALLOC_SONIC_ENABLE_UNFILTERED_COLLAPSE`. 
 
-- **Issue #2021** (2026-12-15): **Clamp negative max total thread cache bytes before unsigned cast.**
-  *Symptoms*: Clamp negative max total thread cache bytes before unsigned cast.  Clamp negative byte limits to zero in `TCMalloc_Internal_SetMaxTotalThreadCacheBytes` before converting the signed 64-bit argument to an unsigned size.  Passing a negative value to `MallocExtension::SetMaxTotalThreadCacheBytes` previously wrapped to a huge unsigned integer before reaching the upper-bound clamp, raising the overall thread-cache budget to its maximum instead of zero.  Co-authored-by: Chris Kennelly <ckennelly@google.com> 
-  **Post-Mortem & Fix Analysis**:
-  > Thanks for your pull request! It looks like this may be your first contribution to a Google open source project. Before we can look at your pull request, you'll need to sign a Contributor License Agreement (CLA).  View this [failed invocation](https://github.com/google/tcmalloc/pull/2021/checks?check_run_id=152689008890) of the CLA check for more information.  For the most up to date status, view the checks section at the bottom of the pull request.
+- **Issue #2030** (2026-12-17): **Enable SONIC experiment for unfiltered hugepage collapse.**
+  *Symptoms*: Enable SONIC experiment for unfiltered hugepage collapse.  Userspace hugepage collapse in `HugePageUnbackedTrackerTreatment` currently skips trackers whose swapped or unbacked native-page counts reach `kMaxSwappedPagesForCollapse` (128) or `kMaxUnbackedPagesForCollapse` (64). Those thresholds restrict the set of trackers eligible for collapse even when restoring 2 MiB hugepages may improve performance. 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1284,116 +1280,140 @@ GOOGLE_MALLOC_SECTION_END
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `cfe66826` (2026-12-15)
-**Commit Message**: Clamp low_water_mark_ across lock drop in TryPlunder.
+### Incident Patch 1: `4e27108e` (2026-12-16)
+**Commit Message**: Skip ShrinkToUsageLimit when memory limits are unchanged.
 
-This prevents TransferCache::TryPlunder from plundering objects that were
-inserted while lock_ was dropped for freelist().InsertRange.
-
+This clamps kSoft against kHard and returns early in
+PageAllocatorImpl::set_limit when the target limit is unchanged, before
+updating limits_ and calling ShrinkToUsageLimit.  It avoids redundant shrink
+attempts and duplicate limit-hit accounting when setting an unchanged kSoft or
+kHard limit or when SetMemoryLimit updates HeapSizeHardLimit.
 Co-authored-by: Chris Kennelly <[REDACTED_EMAIL]>
-PiperOrigin-RevId: 1045447420
+PiperOrigin-RevId: 1045651211
 
-**File**: `tcmalloc/transfer_cache_internals.h` (modified, +2/-1)
+**File**: `tcmalloc/page_allocator.h` (modified, +10/-4)
 ```diff
-@@ -255,7 +255,7 @@ class ABSL_CACHELINE_ALIGNED TransferCache {
-       memcpy(buf, entry, sizeof(void*) * num_to_move);
-       info.used -= num_to_move;
-       to_return -= num_to_move;
--      low_water_mark_ = info.used;
-+      low_water_mark_ = std::min(low_water_mark_, static_cast<int>(info.used));
-       SetSlotInfo(info);
-       lock_.unlock();
+@@ -17,6 +17,7 @@
  
-@@ -264,6 +264,7 @@ class ABSL_CACHELINE_ALIGNED TransferCache {
-       if (to_return == 0) return;
- #endif
-       if (!lock_.try_lock()) return;
-+      to_return = std::min(to_return, low_water_mark_);
-     }
-     lock_.unlock();
+ #include <stddef.h>
+ 
++#include <algorithm>
+ #include <array>
+ #include <cstdint>
+ #include <limits>
+@@ -488,12 +489,17 @@ inline void PageAllocatorImpl<Forwarder>::PrintInPbtxt(
+ template <typename Forwarder>
+ inline void PageAllocatorImpl<Forwarder>::set_limit(size_t limit,
+                                                     LimitKind limit_kind) {
++  TC_ASSERT_LT(limit_kind, kNumLimits);
+   PageHeapSpinLockHolder h;
+-  limits_[limit_kind] = limit;
+-  if (limits_[kHard] < limits_[kSoft]) {
+-    // Soft limit can not be higher than hard limit.
+-    limits_[kSoft] = limits_[kHard];
++  // Soft limit can not be higher than hard limit.
++  if (limit_kind == kSoft) {
++    limit = std::min(limit, limits_[kHard]);
    }
++  if (limits_[limit_kind] == limit) {
++    return;
++  }
++  limits_[limit_kind] = limit;
++  limits_[kSoft] = std::min(limits_[kSoft], limits_[kHard]);
+   // Attempt to shed memory to get below the new limit.
+   ShrinkToUsageLimit(Length(0), /*may_have_grown=*/true);
+ }
 ```
 
-**File**: `tcmalloc/transfer_cache_test.cc` (modified, +33/-1)
+**File**: `tcmalloc/testing/limit_test.cc` (modified, +31/-0)
 ```diff
-@@ -362,6 +362,36 @@ TYPED_TEST_P(TransferCacheTest, Plunder) {
-   EXPECT_EQ(env.transfer_cache().tc_length(), 0);
+@@ -401,5 +401,36 @@ TEST_F(LimitTest, ExceedingSoftLimitDoesntCrashWithHardLimit) {
+               testing::ExitedWithCode(0), "");
  }
  
-+TYPED_TEST_P(TransferCacheTest,
-+             TryPlunderLockDropDoesNotPlunderPostDrainObjects) {
-+  TypeParam env;
-+  const int batch_size = TypeParam::kBatchSize;
++TEST_F(LimitTest, SetHardMemoryLimitDoesNotTripleCountSoftLimitHits) {
++  constexpr size_t kLargeAlloc = 32 << 20;
++  void* ptr = ::operator new(kLargeAlloc);
++  const size_t used = physical_memory_used();
++  ASSERT_GT(used, kLargeAlloc);
 +
-+  env.Insert(2 * batch_size);
-+  ASSERT_EQ(env.transfer_cache().tc_length(), 2 * batch_size);
-+  env.TryPlunder();
-+  ASSERT_EQ(env.transfer_cache().tc_length(), 2 * batch_size);
++  // Set soft limit below current physical usage.
++  MallocExtension::SetMemoryLimit(used / 2, MallocExtension::LimitKind::kSoft);
++  const size_t hits_before =
++      *MallocExtension::GetNumericProperty("tcmalloc.soft_limit_hits");
 +
-+  int freelist_inserts = 0;
-+  ON_CALL(env.central_freelist(), InsertRange)
-+      .WillByDefault([&](absl::Span<void*> batch) {
-+        env.central_freelist().FreeBatch(batch);
-+        ++freelist_inserts;
-+        if (freelist_inserts == 1) {
-+          env.Remove(batch_size);
-+          EXPECT_EQ(env.transfer_cache().tc_length(), 0);
-+          env.Insert(2 * batch_size);
-+          EXPECT_EQ(env.transfer_cache().tc_length(), 2 * batch_size);
-+        }
-+      });
++  // Re-setting the same soft limit is a no-op and does not re-trigger
++  // ShrinkToUsageLimit.
++  MallocExtension::SetMemoryLimit(used / 2, MallocExtension::LimitKind::kSoft);
++  const size_t hits_after_same_soft =
++      *MallocExtension::GetNumericProperty("tcmalloc.soft_limit_hits");
 +
-+  env.TryPlunder();
-+  EXPECT_EQ(env.transfer_cache().tc_length(), 2 * batch_size);
++  // Setting a hard limit above current usage triggers ShrinkToUsageLimit once.
++  MallocExtension::SetMemoryLimit(used + (100 << 20),
++                                  MallocExtension::LimitKind::kHard);
++  const size_t hits_after_hard =
++      *MallocExtension::GetNumericProperty("tcmalloc.soft_limit_hits");
 +
-+  env.TryPlunder();
-+  EXPECT_EQ(env.transfer_cache().tc_length(), 2 * batch_size);
++  MallocExtension::SetMemoryLimit(0, MallocExtension::LimitKind::kSoft);
++  MallocExtension::SetMemoryLimit(0, MallocExtension::LimitKind::kHard);
++  ::operator delete(ptr);
++
++  EXPECT_EQ(hits_after_same_soft - hits_before, 0);
++  EXPECT_EQ(hits_after_hard - hits_after_same_soft, 1);
 +}
 +
- // PickCoprimeBatchSize picks a batch size in [2, max_batch_size) that is
- // coprime with 2^32.  We choose the largest possible batch size within that
- // constraint to minimize the number of iterations of insert/remove required.
-@@ -456,7 +486,9 @@ TYPED_TEST_P(TransferCacheTest, b172283201) {
- REGISTER_TYPED_TEST_SUITE_P(TransferCacheTest, IsolatedSmoke, ReadStats,
-                             FetchesFromFreelist, PartialFetchFromFreelist,
-                             PushesToFreelist, WrappingWorks, SingleItemSmoke,
--                            Plunder, b172283201);
-+                            Plunder,
-+                            TryPlunderLockDropDoesNotPlunderPostDrainObjects,
-+                            b172283201);
- 
- template <typename Env>
- using FuzzTest = ::testing::Test;
+ }  // namespace
+ }  // namespace tcmalloc
 ```
 
 ---
 
-### Incident Patch 2: `497c2bd0` (2026-12-15)
-**Commit Message**: Internal change
+### Incident Patch 2: `70520901` (2026-12-16)
+**Commit Message**: Preserve frame pointers in the generated CMake build (#4)
 
-Co-authored-by: Chris Kennelly <[REDACTED_EMAIL]>
-PiperOrigin-RevId: 1044741927
+absl::GetStackTrace() selects stacktrace_x86-inl.inc on Linux/x86-64 (and the
+analogous aarch64 backend on ARM), both of which walk the frame-pointer chain.
+The unwind begins inside Abseil's own UnwindImpl(), so omitting frame pointers
+anywhere in the process -- including in libabsl_stacktrace.a -- causes every
+unwind to return zero frames.
 
-**File**: `tcmalloc/experiment_config.h` (modified, +1/-1)
+The generated CMake build inherited the compiler default (frame pointers
+omitted at -O1 and above), so TCMalloc recorded empty stacks for every sampled
+allocation. Inside google3 this is masked: -fno-omit-frame-pointer is part of
+the default toolchain copts, so it never appears in copts.bzl and thus never
+reaches the CMake translation.
+
+Emit add_compile_options(-fno-omit-frame-pointer) in the top-level
+CMakeLists.txt ahead of the FetchContent calls so the dependencies pick it up
+as well.
+
+PiperOrigin-RevId: 1046147483
+
+**File**: `CMakeLists.txt` (modified, +7/-0)
 ```diff
-@@ -72,7 +72,7 @@ inline constexpr ExperimentConfig experiments[] = {
-     {Experiment::TCMALLOC_SONIC_PGHO_COLD_HINT_ABLATION, "TCMALLOC_SONIC_PGHO_COLD_HINT_ABLATION", /*brittle=*/false, /*force_disable=*/false, /*rollout_lower_bound=*/0, /*rollout_upper_bound=*/0.02},
-     {Experiment::TCMALLOC_SONIC_PREFER_BACKED_FILLER_PAGES, "TCMALLOC_SONIC_PREFER_BACKED_FILLER_PAGES", /*brittle=*/false, /*force_disable=*/false, /*rollout_lower_bound=*/0, /*rollout_upper_bound=*/0.01},
-     {Experiment::TCMALLOC_SONIC_PRESERVE_DONATED_ON_COLLAPSE, "TCMALLOC_SONIC_PRESERVE_DONATED_ON_COLLAPSE", /*brittle=*/false, /*force_disable=*/false, /*rollout_lower_bound=*/0, /*rollout_upper_bound=*/0.01},
--    {Experiment::TCMALLOC_SONIC_ROUND_ENORMOUS_ALLOCS_TO_HUGEPAGE, "TCMALLOC_SONIC_ROUND_ENORMOUS_ALLOCS_TO_HUGEPAGE"},
-+    {Experiment::TCMALLOC_SONIC_ROUND_ENORMOUS_ALLOCS_TO_HUGEPAGE, "TCMALLOC_SONIC_ROUND_ENORMOUS_ALLOCS_TO_HUGEPAGE", /*brittle=*/false, /*force_disable=*/false, /*rollout_lower_bound=*/0, /*rollout_upper_bound=*/0.01},
-     {Experiment::TCMALLOC_SONIC_SPAN_BITMAP_ABLATION, "TCMALLOC_SONIC_SPAN_BITMAP_ABLATION", /*brittle=*/false, /*force_disable=*/false, /*rollout_lower_bound=*/0, /*rollout_upper_bound=*/0.1},
-     {Experiment::TCMALLOC_SONIC_SUBRELEASE_ORDER_BY_ALLOCATION_TIME, "TCMALLOC_SONIC_SUBRELEASE_ORDER_BY_ALLOCATION_TIME"},
-     {Experiment::TCMALLOC_SONIC_TRACK_BROKEN_HUGEPAGES, "TCMALLOC_SONIC_TRACK_BROKEN_HUGEPAGES", /*brittle=*/false, /*force_disable=*/false, /*rollout_lower_bound=*/0, /*rollout_upper_bound=*/0.01},
+@@ -19,6 +19,13 @@ set(CMAKE_CXX_STANDARD 17)
+ set(CMAKE_CXX_STANDARD_REQUIRED ON)
+ set(CMAKE_POSITION_INDEPENDENT_CODE ON)
+ 
++# TCMalloc captures allocation stack traces with absl::GetStackTrace(), whose
++# x86 and aarch64 implementations walk the frame-pointer chain. Omitting frame
++# pointers anywhere in the process -- including inside Abseil itself, where the
++# unwind starts -- truncates every stack to zero frames. Apply this before the
++# FetchContent calls below so the dependencies inherit it.
++add_compile_options(-fno-omit-frame-pointer)
++
+ set(CMAKE_SKIP_INSTALL_RULES ON)
+ set(ABSL_PROPAGATE_CXX_STD ON)
+ set(protobuf_ABSL_PROVIDER "package" CACHE STRING "" FORCE)
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #2031** (2026-12-17): Enable 1% rollout for `TCMALLOC_SONIC_ENABLE_UNFILTERED_COLLAPSE`. (@copybara-service[bot])
+- **PR #2030** (2026-12-17): Enable SONIC experiment for unfiltered hugepage collapse. (@copybara-service[bot])
+- **PR #2027** (2026-12-16): Delete .github/CODEOWNERS. (@copybara-service[bot])
+- **PR #2026** (2026-12-16): Convert TCMALLOC_SONIC_FILLER_PREFER_RELEASED_OVER_DONATED into a holdback. (@copybara-service[bot])
+- **PR #2023** (2026-12-16): Skip ShrinkToUsageLimit when memory limits are unchanged. (@copybara-service[bot])
 - **PR #2022** (2026-12-15): Clamp low_water_mark_ across lock drop in TryPlunder. (@copybara-service[bot])
-- **PR #2021** (closed): Clamp negative max total thread cache bytes before unsigned cast. (@copybara-service[bot])
-- **PR #2020** (closed): No public description (@copybara-service[bot])
-- **PR #2017** (2026-12-15): Internal change (@copybara-service[bot])
-- **PR #2016** (2026-12-15): Add option to round allocations larger than 1 GiB up to 2 MiB boundaries. (@copybara-service[bot])
-- **PR #2014** (2026-12-15): Plumb the allocated span length from PageAllocator::New and NewAligned to their callers. (@copybara-service[bot])
 
 ---
 
@@ -1413,32 +1433,43 @@ PiperOrigin-RevId: 1044741927
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Clamp low_water_mark_ across lock drop in TryPlunder.
+## X. Skip ShrinkToUsageLimit when memory limits are unchanged.
 
 **RULE**:
-When implementing operations in `tcmalloc/transfer_cache_internals.h`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in google/tcmalloc. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `tcmalloc/page_allocator.h`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in google/tcmalloc. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `cfe66826`: Clamp low_water_mark_ across lock drop in TryPlunder.. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `4e27108e`: Skip ShrinkToUsageLimit when memory limits are unchanged.. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `tcmalloc/transfer_cache_internals.h`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `tcmalloc/page_allocator.h`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-      low_water_mark_ = std::min(low_water_mark_, static_cast<int>(info.used));
-      to_return = std::min(to_return, low_water_mark_);
+#include <algorithm>
+  TC_ASSERT_LT(limit_kind, kNumLimits);
+  // Soft limit can not be higher than hard limit.
+  if (limit_kind == kSoft) {
+    limit = std::min(limit, limits_[kHard]);
+  if (limits_[limit_kind] == limit) {
+    return;
+  }
+  limits_[limit_kind] = limit;
+  limits_[kSoft] = std::min(limits_[kSoft], limits_[kHard]);
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-      low_water_mark_ = info.used;
+  limits_[limit_kind] = limit;
+  if (limits_[kHard] < limits_[kSoft]) {
+    // Soft limit can not be higher than hard limit.
+    limits_[kSoft] = limits_[kHard];
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `cfe66826` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `4e27108e` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

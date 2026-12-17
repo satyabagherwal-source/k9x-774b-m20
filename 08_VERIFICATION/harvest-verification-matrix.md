@@ -19777,3 +19777,9 @@
 | `CYCLE-20261217-DRUC` | `2026-12-17T17:09:25.428Z` | `microsoft/Aion-1.0-Instruct-2.3B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-microsoft-aion-1.0-instruct-2.3b-learnings.md` | Yes (`3549b17b...`) |
 | `CYCLE-20261217-DV46` | `2026-12-17T17:09:29.670Z` | `meta/folly` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14627` | Yes (`98c7e816...`) |
 | `CYCLE-20261217-DYQ7` | `2026-12-17T17:09:34.351Z` | `actions/actions-runner-controller` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14628` | Yes (`90c29d1b...`) |
+| `CYCLE-20261217-WXVD` | `2026-12-17T17:24:19.705Z` | `Sentinel7/h3` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-sentinel7-h3-learnings.md` | Yes (`aaf2fe93...`) |
+| `CYCLE-20261217-WZRI` | `2026-12-17T17:24:22.158Z` | `google/tcmalloc` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14629` | Yes (`0129db15...`) |
+| `CYCLE-20261217-X3XU` | `2026-12-17T17:24:27.570Z` | `oblador/react-native-vector-icons` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14630` | Yes (`80680909...`) |
+| `CYCLE-20261217-X5HO` | `2026-12-17T17:24:29.580Z` | `nginx/kubernetes-ingress` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14631` | Yes (`74e2cee1...`) |
+| `CYCLE-20261217-X6M5` | `2026-12-17T17:24:31.037Z` | `DefGuard/defguard` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/defguard-defguard-learnings.md` | Yes (`cd237ee4...`) |
+| `CYCLE-20261217-XBUT` | `2026-12-17T17:24:37.829Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14632` | Yes (`6531ace6...`) |

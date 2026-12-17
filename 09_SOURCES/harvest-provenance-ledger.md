@@ -19810,3 +19810,9 @@ Every entry in this ledger must capture:
 | `learn-huggingface-microsoft-aion-1-0-instruct-2-3b` | `https://huggingface.co/microsoft/Aion-1.0-Instruct-2.3B` | `hf-microso` | Multi-dimensional audit evidence | 2026-12-17T17:09:25.432Z |
 | `learn-github-meta-folly` | `https://github.com/facebook/folly` | `64accc8f` | Multi-dimensional audit evidence | 2026-12-17T17:09:29.674Z |
 | `learn-github-actions-actions-runner-controller` | `https://github.com/actions/actions-runner-controller` | `13ba955a` | Multi-dimensional audit evidence | 2026-12-17T17:09:34.355Z |
+| `learn-huggingface-sentinel7-h3` | `https://huggingface.co/Sentinel7/h3` | `hf-sentine` | Multi-dimensional audit evidence | 2026-12-17T17:24:19.712Z |
+| `learn-github-google-tcmalloc` | `https://github.com/google/tcmalloc` | `3c1e19ea` | Multi-dimensional audit evidence | 2026-12-17T17:24:22.165Z |
+| `learn-github-oblador-react-native-vector-icons` | `https://github.com/oblador/react-native-vector-icons` | `ef49367c` | Multi-dimensional audit evidence | 2026-12-17T17:24:27.577Z |
+| `learn-github-nginx-kubernetes-ingress` | `https://github.com/nginx/kubernetes-ingress` | `586500ee` | Multi-dimensional audit evidence | 2026-12-17T17:24:29.587Z |
+| `learn-github-defguard-defguard` | `https://github.com/DefGuard/defguard` | `b6322f7e` | Multi-dimensional audit evidence | 2026-12-17T17:24:31.074Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `a57b0337` | Multi-dimensional audit evidence | 2026-12-17T17:24:37.835Z |

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-17T17:09:34.363Z",
+  "last_updated": "2026-12-17T17:24:37.848Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3486,14 +3486,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nucleoidai-nucleoid",
-      "content_hash": "c1d1e7e681334ebfaf003b38e7bd2888ab4f97ecb0b8a3c81c73dc57ed2e8baf",
-      "verified_at": "2026-12-17T11:43:46.005Z",
+      "content_hash": "6531ace617e320725b1b79781f685faa380b8c6192bbc3c92ac5c7307eef9d4f",
+      "verified_at": "2026-12-17T17:24:37.847Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T11:43:46.005Z"
+      "last_updated": "2026-12-17T17:24:37.847Z"
     },
     "tusen-ai/naive-ui": {
       "repository": "tusen-ai/naive-ui",
@@ -3801,14 +3801,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-defguard-defguard",
-      "content_hash": "717f9219c0ed15fd6b8f081993120f417fab1cf7b3315d027d5e6fe684a55290",
-      "verified_at": "2026-12-16T19:59:42.434Z",
+      "content_hash": "cd237ee48403f3da619f4aa2a71bb829107b4527da31fa7c25097cf082849c19",
+      "verified_at": "2026-12-17T17:24:31.265Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T19:59:42.434Z"
+      "last_updated": "2026-12-17T17:24:31.265Z"
     },
     "tamagui/tamagui": {
       "repository": "tamagui/tamagui",
@@ -10056,14 +10056,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nginx-kubernetes-ingress",
-      "content_hash": "672e26e7be50ca22d896f09d0099dde4a12f226bebf064bc4005bc5406e5acdd",
-      "verified_at": "2026-12-16T14:07:17.374Z",
+      "content_hash": "74e2cee170f6d7f1eb187532d3d35aba35145757e9ef245cdcc5e10fe451e7ac",
+      "verified_at": "2026-12-17T17:24:29.599Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T14:07:17.374Z"
+      "last_updated": "2026-12-17T17:24:29.599Z"
     },
     "milvus-io/milvus": {
       "repository": "milvus-io/milvus",
@@ -11316,14 +11316,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-oblador-react-native-vector-icons",
-      "content_hash": "1da9d3bb98695865986fe1d21233ad21d72f26bfeb9a65294f407a47f75a3f8e",
-      "verified_at": "2026-10-19T09:19:07.518Z",
+      "content_hash": "80680909ef40c4135a72847d0284cff6eb292485605da3eab027ed860054634a",
+      "verified_at": "2026-12-17T17:24:27.592Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-10-19T09:19:07.518Z"
+      "last_updated": "2026-12-17T17:24:27.592Z"
     },
     "oceanbase/oceanbase": {
       "repository": "oceanbase/oceanbase",
@@ -11571,14 +11571,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-google-tcmalloc",
-      "content_hash": "4dc460fbcb9fb9e8cfacd15bf7035f115495b3aa17f5f74f35f990a7b3998e59",
-      "verified_at": "2026-12-16T02:05:55.262Z",
+      "content_hash": "0129db153c6874e8f13481af1ed64331d8814d81ecdeee1382060154d5e73733",
+      "verified_at": "2026-12-17T17:24:22.177Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T02:05:55.262Z"
+      "last_updated": "2026-12-17T17:24:22.177Z"
     },
     "russhwolf/multiplatform-settings": {
       "repository": "russhwolf/multiplatform-settings",
@@ -19686,14 +19686,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-sentinel7-h3",
-      "content_hash": "0b697fae846423ff9516de50d36e1d69f04b36262773e5e48b0c917d336887f2",
-      "verified_at": "2026-12-09T11:48:26.749Z",
+      "content_hash": "aaf2fe93cdd6e24900546f74e30fb6aa3f873efcf45f5909e27b1a1381aa974e",
+      "verified_at": "2026-12-17T17:24:19.733Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T11:48:26.749Z"
+      "last_updated": "2026-12-17T17:24:19.733Z"
     },
     "AngelSlim/Hy4-flash-GGUF": {
       "repository": "AngelSlim/Hy4-flash-GGUF",

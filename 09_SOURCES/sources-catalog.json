@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "cf258172",
+    "sourceVersion": "a57b0337",
     "license": "Apache-2.0",
-    "contentHash": "c1d1e7e681334ebfaf003b38e7bd2888ab4f97ecb0b8a3c81c73dc57ed2e8baf",
-    "lastHarvestedAt": "2026-12-17T11:43:45.996Z",
+    "contentHash": "6531ace617e320725b1b79781f685faa380b8c6192bbc3c92ac5c7307eef9d4f",
+    "lastHarvestedAt": "2026-12-17T17:24:37.835Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -2443,10 +2443,10 @@
     "repository": "DefGuard/defguard",
     "platform": "github",
     "sourceUrl": "https://github.com/DefGuard/defguard",
-    "sourceVersion": "f1e8f744",
+    "sourceVersion": "b6322f7e",
     "license": "NOASSERTION",
-    "contentHash": "717f9219c0ed15fd6b8f081993120f417fab1cf7b3315d027d5e6fe684a55290",
-    "lastHarvestedAt": "2026-12-16T19:59:42.422Z",
+    "contentHash": "cd237ee48403f3da619f4aa2a71bb829107b4527da31fa7c25097cf082849c19",
+    "lastHarvestedAt": "2026-12-17T17:24:31.074Z",
     "learningId": "learn-github-defguard-defguard"
   },
   "tamagui-tamagui": {
@@ -6663,10 +6663,10 @@
     "repository": "nginx/kubernetes-ingress",
     "platform": "github",
     "sourceUrl": "https://github.com/nginx/kubernetes-ingress",
-    "sourceVersion": "706c1f31",
+    "sourceVersion": "586500ee",
     "license": "Apache-2.0",
-    "contentHash": "672e26e7be50ca22d896f09d0099dde4a12f226bebf064bc4005bc5406e5acdd",
-    "lastHarvestedAt": "2026-12-16T14:07:17.364Z",
+    "contentHash": "74e2cee170f6d7f1eb187532d3d35aba35145757e9ef245cdcc5e10fe451e7ac",
+    "lastHarvestedAt": "2026-12-17T17:24:29.587Z",
     "learningId": "learn-github-nginx-kubernetes-ingress"
   },
   "milvus-io-milvus": {
@@ -7513,10 +7513,10 @@
     "repository": "oblador/react-native-vector-icons",
     "platform": "github",
     "sourceUrl": "https://github.com/oblador/react-native-vector-icons",
-    "sourceVersion": "666a7437",
+    "sourceVersion": "ef49367c",
     "license": "MIT",
-    "contentHash": "1da9d3bb98695865986fe1d21233ad21d72f26bfeb9a65294f407a47f75a3f8e",
-    "lastHarvestedAt": "2026-10-19T09:19:07.512Z",
+    "contentHash": "80680909ef40c4135a72847d0284cff6eb292485605da3eab027ed860054634a",
+    "lastHarvestedAt": "2026-12-17T17:24:27.577Z",
     "learningId": "learn-github-oblador-react-native-vector-icons"
   },
   "oceanbase-oceanbase": {
@@ -7683,10 +7683,10 @@
     "repository": "google/tcmalloc",
     "platform": "github",
     "sourceUrl": "https://github.com/google/tcmalloc",
-    "sourceVersion": "cfe66826",
+    "sourceVersion": "3c1e19ea",
     "license": "Apache-2.0",
-    "contentHash": "4dc460fbcb9fb9e8cfacd15bf7035f115495b3aa17f5f74f35f990a7b3998e59",
-    "lastHarvestedAt": "2026-12-16T02:05:55.253Z",
+    "contentHash": "0129db153c6874e8f13481af1ed64331d8814d81ecdeee1382060154d5e73733",
+    "lastHarvestedAt": "2026-12-17T17:24:22.165Z",
     "learningId": "learn-github-google-tcmalloc"
   },
   "russhwolf-multiplatform-settings": {
@@ -13065,8 +13065,8 @@
     "sourceUrl": "https://huggingface.co/Sentinel7/h3",
     "sourceVersion": "hf-sentinel7-h3",
     "license": "Open-Source",
-    "contentHash": "0b697fae846423ff9516de50d36e1d69f04b36262773e5e48b0c917d336887f2",
-    "lastHarvestedAt": "2026-12-09T11:48:26.738Z",
+    "contentHash": "aaf2fe93cdd6e24900546f74e30fb6aa3f873efcf45f5909e27b1a1381aa974e",
+    "lastHarvestedAt": "2026-12-17T17:24:19.712Z",
     "learningId": "learn-huggingface-sentinel7-h3"
   },
   "hf-angelslim-hy4-flash-gguf": {

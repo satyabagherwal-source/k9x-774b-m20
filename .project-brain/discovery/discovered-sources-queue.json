@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-17T17:09:38.691Z",
+  "updated_at": "2026-12-17T17:24:47.479Z",
   "stats": {
-    "total_discovered": 19758,
-    "approved_pending_harvest": 18798,
+    "total_discovered": 19768,
+    "approved_pending_harvest": 18807,
     "harvested_count": 0,
-    "rejected_count": 960,
+    "rejected_count": 961,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 18753,
+      "COMMUNITY_AND_EXPERT": 18763,
       "OFFICIAL_DOCUMENTATION": 581,
       "STANDARDS_AND_SPECIFICATIONS": 239,
       "ENGINEERING_BLOGS": 11,
@@ -427986,6 +427986,219 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/facebook-folly-learnings.md",
         "fileName": "facebook-folly-learnings.md"
+      }
+    },
+    "SRC-D7ECCB004FA9": {
+      "id": "SRC-D7ECCB004FA9",
+      "url": "https://github.com/oblador/react-native-vector-icons",
+      "title": "https://github.com/oblador/react-native-vector-icons",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-17T17:24:45.642Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/oblador-react-native-vector-icons-learnings.md",
+        "fileName": "oblador-react-native-vector-icons-learnings.md"
+      }
+    },
+    "SRC-E8DD7CBA17E2": {
+      "id": "SRC-E8DD7CBA17E2",
+      "url": "https://bit.ly/CRA-vitals",
+      "title": "https://bit.ly/CRA-vitals",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-17T17:24:45.847Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/oblador-react-native-vector-icons-learnings.md",
+        "fileName": "oblador-react-native-vector-icons-learnings.md"
+      }
+    },
+    "SRC-CFCD3B1DFD90": {
+      "id": "SRC-CFCD3B1DFD90",
+      "url": "https://github.com/oblador/react-native-vector-icons/blob/bec977593ca46eef85b84b95eca84651de41b616/packages/common/src/dynamicLoading/dynamic-font-loading.ts",
+      "title": "https://github.com/oblador/react-native-vector-icons/blob/bec977593ca46eef85b84b95eca84651de41b616/packages/common/src/dynamicLoading/dynamic-font-loading.ts",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-17T17:24:46.071Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/oblador-react-native-vector-icons-learnings.md",
+        "fileName": "oblador-react-native-vector-icons-learnings.md"
+      }
+    },
+    "SRC-6CEDF83CFAEC": {
+      "id": "SRC-6CEDF83CFAEC",
+      "url": "https://github.com/raffaelgyr/rnvi-firefox-repro",
+      "title": "https://github.com/raffaelgyr/rnvi-firefox-repro",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-17T17:24:46.258Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/oblador-react-native-vector-icons-learnings.md",
+        "fileName": "oblador-react-native-vector-icons-learnings.md"
+      }
+    },
+    "SRC-9F081B224BD0": {
+      "id": "SRC-9F081B224BD0",
+      "url": "https://github.com/oblador/react-native-vector-icons/blob/master/packages/common/src/create-icon-set.tsx",
+      "title": "https://github.com/oblador/react-native-vector-icons/blob/master/packages/common/src/create-icon-set.tsx",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-17T17:24:46.457Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/oblador-react-native-vector-icons-learnings.md",
+        "fileName": "oblador-react-native-vector-icons-learnings.md"
+      }
+    },
+    "SRC-2A12D7D884FF": {
+      "id": "SRC-2A12D7D884FF",
+      "url": "https://fontdrop.info/",
+      "title": "https://fontdrop.info/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-17T17:24:46.667Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/oblador-react-native-vector-icons-learnings.md",
+        "fileName": "oblador-react-native-vector-icons-learnings.md"
+      }
+    },
+    "SRC-1E71C2296FE8": {
+      "id": "SRC-1E71C2296FE8",
+      "url": "https://github.com/oblador/react-na",
+      "title": "https://github.com/oblador/react-na",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-17T17:24:46.869Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/oblador-react-native-vector-icons-learnings.md",
+        "fileName": "oblador-react-native-vector-icons-learnings.md"
+      }
+    },
+    "SRC-D5F6BFAF9816": {
+      "id": "SRC-D5F6BFAF9816",
+      "url": "http://schemas.microsoft.com/appx/manifest/uap/windows10/4",
+      "title": "http://schemas.microsoft.com/appx/manifest/uap/windows10/4",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-17T17:24:47.077Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/oblador-react-native-vector-icons-learnings.md",
+        "fileName": "oblador-react-native-vector-icons-learnings.md"
+      }
+    },
+    "SRC-FBEFD6193471": {
+      "id": "SRC-FBEFD6193471",
+      "url": "https://reactnative.dev/docs/text.html",
+      "title": "https://reactnative.dev/docs/text.html",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-17T17:24:47.285Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/oblador-react-native-vector-icons-learnings.md",
+        "fileName": "oblador-react-native-vector-icons-learnings.md"
+      }
+    },
+    "SRC-66A366941BF4": {
+      "id": "SRC-66A366941BF4",
+      "url": "https://reactnative.dev/docs/style.html",
+      "title": "https://reactnative.dev/docs/style.html",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-17T17:24:47.479Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/oblador-react-native-vector-icons-learnings.md",
+        "fileName": "oblador-react-native-vector-icons-learnings.md"
       }
     }
   }

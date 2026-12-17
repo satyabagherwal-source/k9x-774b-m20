@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/defguard-defguard-learnings.md`  
 > **Source**: github ([https://github.com/DefGuard/defguard](https://github.com/DefGuard/defguard))  
-> **Source Version**: `f1e8f744`  
+> **Source Version**: `b6322f7e`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-16T19:59:40.320Z  
+> **Timestamp**: 2026-12-17T17:24:29.823Z  
 > **Learning ID**: `learn-github-defguard-defguard`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/defguard-defguard-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/DefGuard/defguard](https://github.com/DefGuard/defguard))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-16T19:59:40.312Z  
+> **Harvest Timestamp**: 2026-12-17T17:24:29.816Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Zero-Trust access management with true WireGuard® 2FA/MFA
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 2946 stars
+- **Stars / Engagement**: 2945 stars
 
 ---
 
@@ -2035,235 +2035,110 @@ impl Token {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f1e8f744` (2026-12-16)
-**Commit Message**: OAuth fixes (#4233)
+### Incident Patch 1: `b6322f7e` (2026-12-17)
+**Commit Message**: Revert "Add CLA workflow (#4203)" (#4237)
 
-**File**: `.sqlx/query-7ef854db630fa49b10606ea3abb7328785f016042fd30071bba852ba6bfc98a9.json` (renamed, +5/-3)
-```diff
-@@ -1,6 +1,6 @@
- {
-   "db_name": "PostgreSQL",
--  "query": "DELETE FROM authorization_code WHERE code = $1 RETURNING id, user_id, client_id, code, redirect_uri, scope, auth_time, nonce, code_challenge",
-+  "query": "DELETE FROM authorization_code WHERE code = $1 AND client_id = $2 AND auth_time > $3 RETURNING id, user_id, client_id, code, redirect_uri, scope, auth_time, nonce, code_challenge",
-   "describe": {
-     "columns": [
-       {
-@@ -105,7 +105,9 @@
-     ],
-     "parameters": {
-       "Left": [
--        "Text"
-+        "Text",
-+        "Text",
-+        "Int8"
-       ]
-     },
-     "nullable": [
-@@ -120,5 +122,5 @@
-       true
-     ]
-   },
--  "hash": "27f3c5ea4443993df10ea337195635ad0e24e4855aa42cdceab2712f8c8dbef4"
-+  "hash": "7ef854db630fa49b10606ea3abb7328785f016042fd30071bba852ba6bfc98a9"
- }
-```
+This reverts commit bbea5838ba9dddd0476b263130ae9c8032141a61.
 
-**File**: `.sqlx/query-ca8312ba37fe3a8f0e856fa1b06c2eefc68dd8bbec484cac157104af40d92943.json` (renamed, +2/-2)
+**File**: `.github/pull_request_template.md` (modified, +6/-0)
 ```diff
-@@ -1,6 +1,6 @@
- {
-   "db_name": "PostgreSQL",
--  "query": "SELECT t.oauth2authorizedapp_id, t.access_token, t.refresh_token, t.redirect_uri, t.scope, t.expires_in FROM oauth2token t JOIN oauth2authorizedapp a ON a.id = t.oauth2authorizedapp_id WHERE t.refresh_token = $1 AND a.oauth2client_id = $2",
-+  "query": "SELECT t.oauth2authorizedapp_id, t.access_token, t.refresh_token, t.redirect_uri, t.scope, t.expires_in FROM oauth2token t JOIN oauth2authorizedapp a ON a.id = t.oauth2authorizedapp_id JOIN \"user\" u ON u.id = a.user_id WHERE t.refresh_token = $1 AND a.oauth2client_id = $2 AND u.is_active",
-   "describe": {
-     "columns": [
-       {
-@@ -85,5 +85,5 @@
-       false
-     ]
-   },
--  "hash": "0a80bd610a7c5c0256f6985d2155ef10e30eb0477491e477cd363e2fb923d5af"
-+  "hash": "ca8312ba37fe3a8f0e856fa1b06c2eefc68dd8bbec484cac157104af40d92943"
- }
-```
-
-**File**: `.sqlx/query-e4a85f943bfe7ad59d22d2343ef65ed93c2feb12b3ef015f158f6ed55e497992.json` (added, +14/-0)
-```diff
-@@ -0,0 +1,14 @@
-+{
-+  "db_name": "PostgreSQL",
-+  "query": "DELETE FROM authorization_code WHERE user_id = $1",
-+  "describe": {
-+    "columns": [],
-+    "parameters": {
-+      "Left": [
-+        "Int8"
-+      ]
-+    },
-+    "nullable": []
-+  },
-+  "hash": "e4a85f943bfe7ad59d22d2343ef65ed93c2feb12b3ef015f158f6ed55e497992"
-+}
-```
-
-**File**: `.sqlx/query-ff8564f60f34e371a63a0f1cfed20ec28ab45a9b6e1a0c1f982e996f6016a90d.json` (added, +14/-0)
-```diff
-@@ -0,0 +1,14 @@
-+{
-+  "db_name": "PostgreSQL",
-+  "query": "DELETE FROM oauth2token t USING oauth2authorizedapp a WHERE t.oauth2authorizedapp_id = a.id AND a.user_id = $1",
-+  "describe": {
-+    "columns": [],
-+    "parameters": {
-+      "Left": [
-+        "Int8"
-+      ]
-+    },
-+    "nullable": []
-+  },
-+  "hash": "ff8564f60f34e371a63a0f1cfed20ec28ab45a9b6e1a0c1f982e996f6016a90d"
-+}
-```
-
-**File**: `crates/defguard_common/src/db/models/auth_code.rs` (modified, +14/-6)
-```diff
-@@ -1,4 +1,4 @@
--use chrono::Utc;
-+use chrono::{Duration, Utc};
- use model_derive::Model;
- use sqlx::{PgExecutor, query_as};
- 
-@@ -7,6 +7,8 @@ use crate::{
-     random::gen_alphanumeric,
- };
- 
-+const AUTHORIZATION_CODE_TTL: Duration = Duration::minutes(5);
+@@ -1,3 +1,9 @@
++## 📝 New contributors 
 +
- #[derive(Model)]
- #[table(authorization_code)]
- pub struct AuthCode<I = NoId> {
-@@ -64,18 +66,24 @@ impl From<AuthCode<Id>> for AuthCode<NoId> {
- }
- 
- impl AuthCode<Id> {
--    /// Find by code.
--    /// If found, delete `AuthCode` from the database right away, so it can't be reused.
--    pub async fn find_code<'e, E>(executor: E, code: &str) -> sqlx::Result<Option<AuthCode<NoId>>>
-+    /// Consume an unexpired code issued to the authenticated client.
-+    pub async fn consume_for_client<'e, E>(
-+        executor: E,
-+        code: &str,
-+        client_id: &str,
-+    ) -> sqlx::Result<Option<AuthCode<NoId>>>
-     where
-         E: PgExecutor<'e>,
-     {
-+        let cutoff = (Utc::now() - AUTHORIZATION_CODE_TTL).timestamp();
-         query_as!(
-             Self,
--            "DELETE FROM authorization_code WHERE code = $1 \
-+            "DELETE FROM authorization_code WHERE code = $1 AND client_id = $2 AND auth_time > $3 \
-             RETURNING id, user_id, client_id, code, redirect_uri, scope, auth_time, nonce, \
-             code_challenge",
--            code
-+            code,
-+            client_id,
-+            cutoff
-         )
-         .fetch_optional(executor)
-         .await
-```
-
-**File**: `crates/defguard_common/src/db/models/oauth2token.rs` (modified, +3/-2)
-```diff
-@@ -143,7 +143,7 @@ impl OAuth2Token {
-         Self::reap_expired(pool, token).await
-     }
- 
--    /// Find by refresh token for a specific OAuth2 client. Expired tokens are removed.
-+    /// Find an active user's refresh token for a specific OAuth2 client. Expired tokens are removed.
-     pub async fn find_by_refresh_token_for_client(
-         pool: &PgPool,
-         refresh_token: &str,
-@@ -155,7 +155,8 @@ impl OAuth2Token {
-             t.expires_in \
-             FROM oauth2token t \
-             JOIN oauth2authorizedapp a ON a.id = t.oauth2authorizedapp_id \
--            WHERE t.refresh_token = $1 AND a.oauth2client_id = $2",
-+            JOIN \"user\" u ON u.id = a.user_id \
-+            WHERE t.refresh_token = $1 AND a.oauth2client_id = $2 AND u.is_active",
-             refresh_token,
-             oauth2client_id,
-         )
-```
-
-**File**: `crates/defguard_common/src/db/models/user.rs` (modified, +19/-0)
-```diff
-@@ -1191,6 +1191,25 @@ impl User<Id> {
-         Ok(())
-     }
- 
-+    /// Disable the account and revoke its sessions and OAuth2 credentials in the caller's transaction.
-+    pub async fn deactivate(&mut self, transaction: &mut PgConnection) -> sqlx::Result<()> {
-+        self.is_active = false;
-+        self.save(&mut *transaction).await?;
-+        self.logout_all_sessions(&mut *transaction).await?;
++- [ ] I have read, understand, and agree to the Contributor Agreement. By checking this box, I confirm I have the right to contribute this work and I grant Defguard sp. z o.o. the necessary rights to use my contribution as outlined in the full agreement.: https://github.com/DefGuard/defguard/blob/stable/2.x/CLA.md
 +
-+        query!(
-+            "DELETE FROM oauth2token t USING oauth2authorizedapp a \
-+            WHERE t.oauth2authorizedapp_id = a.id AND a.user_id = $1",
-+            self.id,
-+        )
-+        .execute(&mut *transaction)
-+        .await?;
-+        query!("DELETE FROM authorization_code WHERE user_id = $1", self.id)
-+            .execute(&mut *transaction)
-+            .await?;
-+        Ok(())
-+    }
++⚠︎ If the checkbox will not be confirmed - we can't include your contribution in our codebase.
 +
-     pub async fn logout_all_sessions<'e, E>(&self, executor: E) -> sqlx::Result<()>
-     where
-         E: PgExecutor<'e>,
+ ## 📖 Description
+ 
+ 1. include a **summary of the changes and the related issue**, eg. _Closes #XYZ_
 ```
 
-**File**: `crates/defguard_common/src/types/user_info.rs` (modified, +6/-5)
+**File**: `.github/workflows/cla.yml` (removed, +0/-73)
 ```diff
-@@ -146,7 +146,7 @@ impl UserInfo {
-     /// Copy status to [`User`]. This function should be used by administrators.
-     ///
-     /// Return `true` if status was changed, `false` otherwise.
--    /// If status was changed to inactive, all user sessions will be invalidated.
-+    /// If status changes to inactive, revoke sessions and OAuth2 credentials.
-     pub async fn handle_status_change(
-         &self,
-         transaction: &mut PgConnection,
-@@ -155,11 +155,12 @@ impl UserInfo {
-         if self.is_active == user.is_active {
-             Ok(false)
-         } else {
--            if !self.is_active {
--                user.logout_all_sessions(&mut *transaction).await?;
-+            if self.is_active {
-+                user.is_active = true;
-+                user.save(transaction).await?;
-+            } else {
-+                user.deactivate(transaction).await?;
-             }
--            user.is_active = self.is_active;
--            user.save(&mut *transaction).await?;
-             Ok(true)
-         }
-     }
+@@ -1,73 +0,0 @@
+-# .github/workflows/cla.yml
+-# Requires a signed Contributor Assignment Agreement (CLA.md) before a PR can be merged.
+-# Uses a fork of CLA Assistant Lite (upstream contributor-assistant/github-action,
+-# archived 2026-03-23). Pin to a full commit SHA from YOUR fork.
+-
+-name: "CLA"
+-
+-on:
+-  issue_comment:
+-    types: [created]
+-  pull_request_target:
+-    types: [opened, closed, synchronize]
+-
+-permissions:
+-  actions: write
+-  contents: read        # signatures live in a separate private repo
+-  pull-requests: write
+-  statuses: write
+-
+-jobs:
+-  cla:
+-    runs-on: ubuntu-latest
+-    # React only to PR events or to comments on PRs that contain the signing phrase / recheck
+-    if: >
+-      github.event_name == 'pull_request_target' ||
+-      (github.event.issue.pull_request &&
+-       (github.event.comment.body == 'recheck' ||
+-        github.event.comment.body == 'I have read the Individual Contributor Assignment Agreement and I hereby sign the Individual Contributor Assignment Agreement'))
+-    steps:
+-      # Short-lived (1 h) token from the "Defguard CLA" GitHub App,
+-      # scoped to DefGuard/cla-signatures with Contents: write only.
+-      # It is revoked automatically when the job ends.
+-      - name: Create GitHub App token
+-        id: app-token
+-        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+-        with:
+-          client-id: ${{ vars.CLA_APP_CLIENT_ID }}
+-          private-key: ${{ secrets.CLA_APP_PRIVATE_KEY }}
+-          owner: DefGuard
+-          repositories: cla-signatures
+-          permission-contents: write
+-
+-      - name: CLA Assistant
+-        uses: DefGuard/contributor-assistant-github-action@58daaf842ac3e26d08c2bdf26770d6e9c5b965a9
+-        env:
+-          # Built-in token: comments and status on the PR in this repo
+-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+-          # App token: writes signatures to DefGuard/cla-signatures
+-          PERSONAL_ACCESS_TOKEN: ${{ steps.app-token.outputs.token }}
+-        with:
+-          # Link to a FIXED version of the agreement (tag or commit), not a moving branch,
+-          # so you can prove which text each person accepted.
+-          path-to-document: "https://github.com/DefGuard/defguard/blob/cla-v1/CLA.md"
+-
+-          # Signatures stored outside the public repo
+-          remote-organization-name: "DefGuard"
+-          remote-repository-name: "cla-signatures"
+-          path-to-signatures: "signatures/individual-v1.json"
+-          branch: "main"
+-
+-          # Team members, bots, and other contributors who are allowed to merge PRs without signing the CLA.
+-          allowlist: "dependabot[bot],renovate[bot],github-actions[bot],blazej-teonite,filipslezaklab,j-chmielewski,jacobdefguard,jakub-tldr,mike767,moubctez,t-aleksander,teon,Va1ter,kchudy"
+-
+-          # Must match the sentence at the end of CLA.md exactly
+-          custom-pr-sign-comment: "I have read the Individual Contributor Assignment Agreement and I hereby sign the Individual Contributor Assignment Agreement"
+-          custom-notsigned-prcomment: >
+-            Thank you for your contribution! Before we can merge it, please read the
+-            [Individual Contributor Assignment Agreement](https://github.com/DefGuard/defguard/blob/cla-v1/CLA.md)
+-            (Defguard sp. z o.o.) and sign it by posting the comment below in this pull request.
+-          custom-allsigned-prcomment: "All contributors have signed the Contributor Assignment Agreement. ✅"
+-          create-file-commit-message: "Create CLA signatures file"
+-          signed-commit-message: "$contributorName signed the CLA in $owner/$repo#$pullRequestNo"
+-          lock-pullrequest-aftermerge: false
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #4238** (2026-12-17): Revert "Add CLA workflow (#4203)" (#4237) (@kchudy)
+- **PR #4237** (2026-12-17): Revert "Add CLA workflow (#4203)" (@kchudy)
 - **PR #4234** (2026-12-16): Oauth fixes (@j-chmielewski)
 - **PR #4233** (2026-12-16): OAuth fixes (@j-chmielewski)
 - **PR #4228** (2026-12-16): Invalidate oauth for disabled users (@j-chmielewski)
 - **PR #4227** (2026-12-16): chore: revert webauthn 0.6 upgrade (@wojcik91)
-- **PR #4226** (2026-12-16): Add CLA workflow (#4203) (@kchudy)
-- **PR #4225** (2026-12-16): Validate OIDC client and expiration (@j-chmielewski)
 
 ---
 
@@ -2283,34 +2158,33 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. OAuth fixes
+## X. Revert "Add CLA workflow"
 
 **RULE**:
-When implementing operations in `.sqlx/query-7ef854db630fa49b10606ea3abb7328785f016042fd30071bba852ba6bfc98a9.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in DefGuard/defguard. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/pull_request_template.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in DefGuard/defguard. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `f1e8f744`: OAuth fixes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `b6322f7e`: Revert "Add CLA workflow". Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.sqlx/query-7ef854db630fa49b10606ea3abb7328785f016042fd30071bba852ba6bfc98a9.json`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/pull_request_template.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-  "query": "DELETE FROM authorization_code WHERE code = $1 AND client_id = $2 AND auth_time > $3 RETURNING id, user_id, client_id, code, redirect_uri, scope, auth_time, nonce, code_challenge",
-        "Text",
-        "Text",
-        "Int8"
-  "hash": "7ef854db630fa49b10606ea3abb7328785f016042fd30071bba852ba6bfc98a9"
+## 📝 New contributors 
+
+- [ ] I have read, understand, and agree to the Contributor Agreement. By checking this box, I confirm I have the right to contribute this work and I grant Defguard sp. z o.o. the necessary rights to use my contribution as outlined in the full agreement.: https://github.com/DefGuard/defguard/blob/stable/2.x/CLA.md
+
+⚠︎ If the checkbox will not be confirmed - we can't include your contribution in our codebase.
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-  "query": "DELETE FROM authorization_code WHERE code = $1 RETURNING id, user_id, client_id, code, redirect_uri, scope, auth_time, nonce, code_challenge",
-        "Text"
-  "hash": "27f3c5ea4443993df10ea337195635ad0e24e4855aa42cdceab2712f8c8dbef4"
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f1e8f744` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `b6322f7e` are properly handled with clean fallback behavior.

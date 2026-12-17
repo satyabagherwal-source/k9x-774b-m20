@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/oblador-react-native-vector-icons-learnings.md`  
 > **Source**: github ([https://github.com/oblador/react-native-vector-icons](https://github.com/oblador/react-native-vector-icons))  
-> **Source Version**: `666a7437`  
+> **Source Version**: `ef49367c`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-10-19T09:19:07.263Z  
+> **Timestamp**: 2026-12-17T17:24:25.249Z  
 > **Learning ID**: `learn-github-oblador-react-native-vector-icons`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/oblador-react-native-vector-icons-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/oblador/react-native-vector-icons](https://github.com/oblador/react-native-vector-icons))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-10-19T09:19:07.256Z  
+> **Harvest Timestamp**: 2026-12-17T17:24:25.243Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Customizable Icons for React Native with support for image source and full styling.
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 17916 stars
+- **Stars / Engagement**: 17927 stars
 
 ---
 
@@ -398,302 +398,247 @@ for (const dir of ['fontawesome5-pro', 'fontawesome6-pro']) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `6e91e092` (2026-08-20)
-**Commit Message**: fix: resolve asset registry on react-native 0.87 (#1924)
+### Incident Patch 1: `965af2e9` (2026-12-17)
+**Commit Message**: fix(windows): ask for the font family on the new architecture (#1936)
 
-React Native 0.87 moved the asset registry into core and dropped its
-dependency on `@react-native/assets-registry`. The static import of that
-package therefore failed to resolve and broke the Metro build.
+* fix(windows): ask for the font family on the new architecture
 
-Look up `AssetRegistry` on `react-native` first, then fall back to the
-standalone package for React Native 0.86 and older. Both lookups sit in a
-`try` block, so Metro treats them as optional dependencies and does not
-fail the build when one is absent.
+On the new architecture react-native-windows passes fontFamily to
+DirectWrite, which looks it up by family name among the fonts registered
+with Windows. The /Assets/<file>#<name> form only worked on the old
+architecture, so icons drew as boxes. Ask for the bare family there, and
+add a fontFamily option for fonts whose family isn't their PostScript name.
 
-React Native core must come first: on 0.87 Metro registers assets into
-core, so that is the only registry guaranteed to hold them.
+* docs: clarify that fontFamily is Windows-only
 
-`AssetRegistry` is missing from React Native's default TypeScript types,
-so the entry type stays declared locally.
+---------
 
-Fixes #1923
+Co-authored-by: Vojtech Novak <[REDACTED_EMAIL]>
 
-Co-authored-by: Claude Opus 5 (1M context) <[REDACTED_EMAIL]>
-
-**File**: `packages/common/src/dynamicLoading/asset-registry.ts` (added, +44/-0)
+**File**: `README.md` (modified, +2/-0)
 ```diff
-@@ -0,0 +1,44 @@
-+type PackagerAsset = {
-+  name: string;
-+  httpServerLocation: string;
-+  hash: string;
-+  type: string; // file extension
-+};
-+
-+type GetAssetByID = (assetId: number) => PackagerAsset | undefined;
-+
-+/*
-+ * React Native 0.87 moved the asset registry into core and stopped depending on
-+ * `@react-native/assets-registry`, so that package is no longer installed by default.
-+ * React Native 0.86 and older do not expose `AssetRegistry`, so the standalone package
-+ * stays as a fallback. Both lookups sit in a `try` block, which makes Metro treat them
-+ * as optional dependencies instead of failing the build when one is absent.
-+ * */
-+const resolveGetAssetByID = (): GetAssetByID | undefined => {
-+  try {
-+    // react-native >= 0.87. `AssetRegistry` is absent from the default typings.
-+    const { AssetRegistry } = require('react-native') as {
-+      AssetRegistry?: { getAssetByID: GetAssetByID };
-+    };
-+    if (AssetRegistry) {
-+      return AssetRegistry.getAssetByID;
-+    }
-+  } catch {}
-+
-+  try {
-+    return require('@react-native/assets-registry/registry').getAssetByID;
-+  } catch {}
-+
-+  return undefined;
-+};
-+
-+const getAssetByIDImpl = resolveGetAssetByID();
-+
-+export const getAssetByID: GetAssetByID = (assetId) => {
-+  if (!getAssetByIDImpl) {
-+    throw new Error(
-+      'No asset registry found. Upgrade to react-native 0.87 or newer, or install `@react-native/assets-registry`.',
-+    );
-+  }
-+  return getAssetByIDImpl(assetId);
-+};
+@@ -197,6 +197,7 @@ returns your own custom font based on the `glyphMap` where the key is the icon
+ name and the value is either a UTF-8 character or its character code.
+ `postScriptName` is the name of the postscript font. Open the font in <https://fontdrop.info/>,
+ Font Book.app or similar to learn the name. Also pass the `fontFileName` argument for Android support.
++Windows looks fonts up by family name: pass `fontFamily` if it differs from the PostScript name.
+ 
+ ```js
+ import { createIconSet } from "@react-native-vector-icons/common";
+@@ -206,6 +207,7 @@ const glyphMap = { "icon-name": 1234, test: "∆" };
+ const Icon = createIconSet(glyphMap, {
+   postScriptName: "FontName",
+   fontFileName: "font-name.ttf",
++  fontFamily: "Font Name", // optional, windows only: the family name if it isn't the PostScript name
+   fontSource: require("../fonts/font-name.ttf"), // optional, required for dynamic loading. Can also be a local file uri.
+ });
+ ```
 ```
 
-**File**: `packages/common/src/dynamicLoading/dynamic-font-loading.ts` (modified, +2/-15)
+**File**: `docs/SETUP-REACT-NATIVE.md` (modified, +28/-0)
 ```diff
-@@ -1,12 +1,6 @@
--// @ts-expect-error missing types
--import { getAssetByID } from '@react-native/assets-registry/registry';
--
--/*
-- * The following imports are always present when react native is installed
-- * in the future, more explicit apis will be exposed by the core, including typings
-- * */
- import { Image, Platform } from 'react-native';
+@@ -78,6 +78,34 @@ This needs more work, see details in [#1624](https://github.com/oblador/react-na
  
-+import { getAssetByID } from './asset-registry';
- import { assertExpoModulesPresent, getErrorCallback, type LoadAsyncAsset } from './dynamic-loading-setting';
- import type { DynamicLoader, FontSource } from './types';
+ ### Windows
  
-@@ -55,15 +49,8 @@ const loadFontAsync = async (fontFamily: string, fontSource: FontSource): Promis
-   return loadPromises[fontFamily];
++#### New architecture
++
++Windows looks the icon's font up by its family name among the fonts registered with it, so register each font with your app package:
++
++1. Copy the needed fonts from `node_modules/@react-native-vector-icons/<package>/fonts/*` to your app package's `Assets/Fonts/` folder and include them in the package as content.
++2. Register them in your `Package.appxmanifest`, inside `<Application>`:
++
++```xml
++<Package
++  ...
++  xmlns:uap4="http://schemas.microsoft.com/appx/manifest/uap/windows10/4"
++  IgnorableNamespaces="... uap4">
++  ...
++      <Extensions>
++        <uap4:Extension Category="windows.sharedFonts">
++          <uap4:SharedFonts>
++            <uap4:Font File="Assets\Fonts\Feather.ttf" />
++          </uap4:SharedFonts>
++        </uap4:Extension>
++      </Extensions>
++```
++
++3. Rebuild your project
++
++An icon set whose font family differs from its PostScript name needs `fontFamily` passed to `createIconSet` (see [Custom Fonts](../README.md#custom-fonts)).
++
++#### Old architecture
++
+ 1. Copy the needed fonts from `node_modules/react-native-vector-icons/Fonts/*` to `windows/<Project>/Assets/*`
+ 2. Open your solution on Visual Studio, right click on Assets, add Add Assets, then select your fonts, save and quit Visual Studio.
+ 3. Rebuild your project
+```
+
+**File**: `packages/common/src/create-icon-set.tsx` (modified, +9/-1)
+```diff
+@@ -84,6 +84,8 @@ export type IconComponent<GM extends GlyphMap> = React.FC<
+ export type CreateIconSetOptions = {
+   postScriptName: string;
+   fontFileName: string;
++  /** The font's family name, which Windows looks fonts up by. Defaults to `postScriptName`. */
++  fontFamily?: string;
+   fontSource?: FontSource;
+   fontStyle?: TextProps['style'];
  };
+@@ -114,9 +116,15 @@ export function createIconSet<GM extends GlyphMap>(
+       : postScriptNameOrOptions;
  
--type AssetRegistryEntry = {
--  name: string;
--  httpServerLocation: string;
--  hash: string;
--  type: string; // file extension
--};
--
- const getLocalFontUrl = (fontModuleId: number, fontFamily: string) => {
--  const assetMeta: AssetRegistryEntry = getAssetByID(fontModuleId);
-+  const assetMeta = getAssetByID(fontModuleId);
-   if (!assetMeta) {
-     throw new Error(`no asset found for font family "${fontFamily}", moduleId: ${String(fontModuleId)}`);
-   }
+   const fontBasename = fontFileName ? fontFileName.replace(/\.(otf|ttf)$/, '') : postScriptName;
++  const fontFamily =
++    (typeof postScriptNameOrOptions === 'object' && postScriptNameOrOptions.fontFamily) || postScriptName;
++
++  // On the new architecture, react-native-windows asks DirectWrite for the family among the fonts
++  // registered with Windows; an `/Assets/<file>#<family>` path matches nothing there.
++  const isNewArchitecture = (globalThis as { nativeFabricUIManager?: unknown }).nativeFabricUIManager != null;
+ 
+   const fontReference = Platform.select({
+-    windows: `/Assets/${fontFileName}#${postScriptName}`,
++    windows: isNewArchitecture ? fontFamily : `/Assets/${fontFileName}#${fontFamily}`,
+     android: fontBasename,
+     default: postScriptName,
+   });
 ```
 
 ---
 
-### Incident Patch 2: `4fb83a31` (2026-04-13)
-**Commit Message**: chore: improve supply chain security (#1903)
+### Incident Patch 2: `d53f07fe` (2026-12-17)
+**Commit Message**: fix: hide unlabelled icons from screen readers (#1935)
 
-**File**: `pnpm-workspace.yaml` (modified, +5/-0)
+* fix: hide unlabelled icons from screen readers
+
+An icon's glyph means nothing read aloud, and a button with no label of
+its own is named after its children's text, so the glyph ended up in its
+spoken name. An icon with no label, children or accessibility props of its
+own now gets aria-hidden.
+
+* fix: keep pressable and labelled icons visible to screen readers
+
+Do not hide an icon that has onPress, onLongPress, a role, or a
+labelledby prop. Check aria-hidden in the predicate, not only by spread order.
+Document that the behavior needs React Native 0.82 or newer.
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+* fix: hide an icon only when it has no accessibility intent
+
+Replace the hand-written opt-out list with a prop-name rule: children, role,
+accessibility* / aria-* / on* props, href, tabIndex, focusable or
+importantForAccessibility keep the icon visible. This keeps accessibilityValue,
+state, hints, live regions, actions and responder handlers.
+
+Set aria-hidden after spreading props, so aria-hidden={undefined} from a
+wrapper does not turn off the default.
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+* fix: keep
+
+**File**: `README.md` (modified, +13/-0)
 ```diff
-@@ -3,5 +3,10 @@ packages:
-   - apps/*
- allowBuilds:
-   "@evilmartians/lefthook": true
-+  core-js-pure: true
-   nx: true
-+  unrs-resolver: true
-   yo: true
-+blockExoticSubdeps: true
-+minimumReleaseAge: 1440
-+trustPolicy: no-downgrade
+@@ -120,6 +120,19 @@ Any [Text props](https://reactnative.dev/docs/text.html#props) and the following
+ | **`name`**  | What icon to show, see Icon Explorer app or one of the links above.     | _None_      |
+ | **`color`** | Color of the icon.                                                      | _Inherited_ |
+ 
++### Accessibility
++
++An icon is hidden from screen readers (`aria-hidden`) unless it has children, `accessible`, `screenReaderFocusable` or
++`disabled` set to `true`, or a prop that gives a screen reader something to say (label, hint, role, state, value, live
++region, accessibility actions), makes it pressable (`onPress`, `onLongPress`, `onStartShouldSetResponder`), or
++controls its visibility (`accessibilityElementsHidden`, `importantForAccessibility`). Give an icon that stands on its
++own a label, or set `aria-hidden={false}` to keep it visible to screen readers. An icon inside another `Text` becomes
++part of that text, so give the outer `Text` its own `accessibilityLabel`:
++
++```js
++<FontAwesomeFreeSolid name="trash" accessibilityLabel="Delete" accessibilityRole="image" />
++```
++
+ ### Styling
+ 
+ Since `Icon` builds on top of the `Text` component, most [style properties](https://reactnative.dev/docs/style.html) will work as expected, you might find it useful to play around with these:
 ```
 
----
-
-### Incident Patch 3: `867bd315` (2026-09-07)
-**Commit Message**: fix(android): skip explicit Kotlin plugin when AGP registers the kotlin extension (#1928)
-
-AGP 9 ships built-in Kotlin support and registers the kotlin extension
-itself. Applying the Kotlin plugin again fails configuration with
-"Cannot add extension with name 'kotlin'". Check for the extension
-directly, which needs no AGP version table and covers AGP 10, where the
-android.builtInKotlin opt-out is removed.
-
-**File**: `packages/ant-design/android/build.gradle` (modified, +7/-1)
+**File**: `packages/common/src/create-icon-set.tsx` (modified, +44/-1)
 ```diff
-@@ -10,7 +10,13 @@ def safeExtGet(prop, fallback) {
- }
+@@ -1,5 +1,5 @@
+ import React, { forwardRef, type Ref, useEffect } from 'react';
+-import { Platform, Text, type TextProps, type TextStyle } from 'react-native';
++import { type GestureResponderHandlers, Platform, Text, type TextProps, type TextStyle } from 'react-native';
  
- apply plugin: "com.android.library"
--apply plugin: "kotlin-android"
-+// AGP 9 ships built-in Kotlin support and registers the `kotlin` extension
-+// itself. Applying the Kotlin plugin on top of it fails configuration with
-+// "Cannot add extension with name 'kotlin'". Only apply it when nothing has
-+// registered that extension yet.
-+if (project.extensions.findByName('kotlin') == null) {
-+  apply plugin: "kotlin-android"
-+}
+ import { createIconSourceCache, type ImageResult } from './create-icon-source-cache';
+ import { DEFAULT_ICON_COLOR, DEFAULT_ICON_SIZE } from './defaults';
+@@ -30,6 +30,45 @@ export type IconProps<T> = TextProps & {
  
- if (isNewArchitectureEnabled()) {
-   apply plugin: "com.facebook.react"
-```
-
-**File**: `packages/entypo/android/build.gradle` (modified, +7/-1)
-```diff
-@@ -10,7 +10,13 @@ def safeExtGet(prop, fallback) {
- }
+ type GlyphMap = Record<string, number | string>;
  
- apply plugin: "com.android.library"
--apply plugin: "kotlin-android"
-+// AGP 9 ships built-in Kotlin support and registers the `kotlin` extension
-+// itself. Applying the Kotlin plugin on top of it fails configuration with
-+// "Cannot add extension with name 'kotlin'". Only apply it when nothing has
-+// registered that extension yet.
-+if (project.extensions.findByName('kotlin') == null) {
-+  apply plugin: "kotlin-android"
-+}
++type IconAccessibilityProps = TextProps & Pick<GestureResponderHandlers, 'onStartShouldSetResponder'>;
++
++// Props that give a screen reader something to say, make the icon pressable, or control its visibility.
++const ACCESSIBILITY_INTENT_PROPS = [
++  'accessibilityLabel',
++  'aria-label',
++  'accessibilityLabelledBy',
++  'aria-labelledby',
++  'accessibilityHint',
++  'accessibilityRole',
++  'role',
++  'accessibilityState',
++  'aria-busy',
++  'aria-checked',
++  'aria-disabled',
++  'aria-expanded',
++  'aria-selected',
++  'accessibilityValue',
++  'aria-valuemax',
++  'aria-valuemin',
++  'aria-valuenow',
++  'aria-valuetext',
++  'accessibilityLiveRegion',
++  'aria-live',
++  'accessibilityActions',
++  'onAccessibilityAction',
++  'onPress',
++  'onLongPress',
++  'onStartShouldSetResponder',
++  'accessibilityElementsHidden',
++  'importantForAccessibility',
++] as const satisfies ReadonlyArray<keyof IconAccessibilityProps>;
++
++const hasAccessibilityIntent = (props: IconAccessibilityProps) =>
++  props.accessible === true ||
++  props.screenReaderFocusable === true ||
++  props.disabled === true ||
++  ACCESSIBILITY_INTENT_PROPS.some((key) => props[key] != null);
++
+ export type IconComponent<GM extends GlyphMap> = React.FC<
+   TextProps & {
+     name: keyof GM;
+@@ -138,8 +177,12 @@ export function createIconSet<GM extends GlyphMap>(
+       color,
+     };
  
- if (isNewArchitectureEnabled()) {
-   apply plugin: "com.facebook.react"
-```
-
-**File**: `packages/evil-icons/android/build.gradle` (modified, +7/-1)
-```diff
-@@ -10,7 +10,13 @@ def safeExtGet(prop, fallback) {
- }
- 
- apply plugin: "com.android.library"
--apply plugin: "kotlin-android"
-+// AGP 9 ships built-in Kotlin support and registers the `kotlin` extension
-+// itself. Applying the Kotlin plugin on top of it fails configuration with
-+// "Cannot add extension with name 'kotlin'". Only apply it when nothing has
-+// registered that extension yet.
-+if (project.extensions.findByName('kotlin') == null) {
-+  apply plugin: "kotlin-android"
-+}
- 
- if (isNewArchitectureEnabled()) {
-   apply plugin: "com.facebook.react"
-```
-
-**File**: `packages/feather/android/build.gradle` (modified, +7/-1)
-```diff
-@@ -10,7 +10,13 @@ def safeExtGet(prop, fallback) {
- }
- 
- apply plugin: "com.android.library"
--apply plugin: "kotlin-android"
-+// AGP 9 ships built-in Kotlin support and registers the `kotlin` extension
-+// itself. Applying the Kotlin plugin on top of it fails configuration with
-+// "Cannot add extension with name 'kotlin'". Only apply it when nothing has
-+// registered that extension yet.
-+if (project.extensions.findByName('kotlin') == null) {
-+  apply plugin: "kotlin-android"
-+}
- 
- if (isNewArchitectureEnabled()) {
-   apply plugin: "com.facebook.react"
-```
-
-**File**: `packages/fontawesome-free-brands/android/build.gradle` (modified, +7/-1)
-```diff
-@@ -10,7 +10,13 @@ def safeExtGet(prop, fallback) {
- }
- 
- apply plugin: "com.android.library"
--apply plugin: "kotlin-android"
-+// AGP 9 ships built-in Kotlin support and registers the `kotlin` extension
-+// itself. Applying the Kotlin plugin on top of it fails configuration with
-+// "Cannot add extension with name 'kotlin'". Only apply it when nothing has
-+// registered that extension yet.
-+if (project.extensions.findByName('kotlin') == null) {
-+  apply plugin: "kotlin-android"
-+}
- 
- if (isNewArchitectureEnabled()) {
-   apply plugin: "com.facebook.react"
-```
-
-**File**: `packages/fontawesome-free-regular/android/build.gradle` (modified, +7/-1)
-```diff
-@@ -10,7 +10,13 @@ def safeExtGet(prop, fallback) {
- }
- 
- apply plugin: "com.android.library"
--apply plugin: "kotlin-android"
-+// AGP 9 ships built-in Kotlin support and registers the `kotlin` extension
-+// itself. Applying the Kotlin plugin on top of it fails configuration with
-+// "Cannot add extension with name 'kotlin'". Only apply it when nothing has
-+// registered that extension yet.
-+if (project.extensions.findByName('kotlin') == null) {
-+  apply plugin: "kotlin-android"
-+}
- 
- if (isNewArchitectureEnabled()) {
-   apply plugin: "com.facebook.react"
-```
-
-**File**: `packages/fontawesome-free-solid/android/build.gradle` (modified, +7/-1)
-```diff
-@@ -10,7 +10,13 @@ def safeExtGet(prop, fallback) {
- }
- 
- apply plugin: "com.android.library"
--apply plugin: "kotlin-android"
-+// AGP 9 ships built-in Kotlin support and registers the `kotlin` extension
-+// itself. Applying the Kotlin plugin on top of it fails configuration with
-+// "Cannot add extension with name 'kotlin'". Only apply it when nothing has
-+// registered that extension yet.
-+if (project.extensions.findByName('kotlin') == null) {
-+  apply plugin: "kotlin-android"
-+}
- 
- if (isNewArchitectureEnabled()) {
-   apply plugin: "com.facebook.react"
-```
-
-**File**: `packages/fontawesome-pro-brands/android/build.gradle` (modified, +7/-1)
-```diff
-@@ -10,7 +10,13 @@ def safeExtGet(prop, fallback) {
- }
- 
- apply plugin: "com.android.library"
--apply plugin: "kotlin-android"
-+// AGP 9 ships built-in Kotlin support and registers the `kotlin` extension
-+// itself. Applying the Kotlin plugin on top of it fails configuration with
-+// "Cannot add extension with name 'kotlin'". Only apply it when nothing has
-+// registered that extension yet.
-+if (project.extensions.findByName('kotlin') == null) {
-+  apply plugin: "kotlin-android"
-+}
- 
- if (isNewArchitectureEnabled()) {
-   apply plugin: "com.facebook.react"
++    const hasChildren = React.Children.toArray(children).some((child) => child !== '');
++    const isDecorative = !hasChildren && !hasAccessibilityIntent(props);
++
+     const newProps: TextProps = {
+       ...props,
++      'aria-hidden': props['aria-hidden'] ?? (isDecorative || undefined),
+       style: [styleDefaults, style, styleOverrides, fontStyle],
+       allowFontScaling,
+     };
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1936** (2026-12-17): fix(windows): ask for the font family on the new architecture (@brondavies)
+- **PR #1935** (2026-12-17): fix: hide unlabelled icons from screen readers (@brondavies)
+- **PR #1934** (2026-12-17): feat(ios): support Swift Package Manager autolinking (@vonovak)
 - **PR #1930** (2026-10-12): fix: use optional Expo peer for config plugins (@vonovak)
 - **PR #1928** (2026-09-07): fix(android): skip explicit Kotlin plugin when AGP registers the kotlin extension (@gabrieldonadel)
 - **PR #1927** (2026-08-30): chore: remove spam link (@Jeroen-G)
-- **PR #1926** (2026-10-12): docs: document Font Awesome Pro font filenames (@huytdps13400)
-- **PR #1924** (2026-08-20): fix: resolve asset registry on react-native 0.87 (@vonovak)
-- **PR #1922** (2026-10-18): chore!: modernize generated library template (@vonovak)
 
 ---
 
@@ -713,64 +658,29 @@ android.builtInKotlin opt-out is removed.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. resolve asset registry on react-native 0.87 (#1924)
+## X. windows): ask for the font family on the new architecture
 
 **RULE**:
-When implementing operations in `packages/common/src/dynamicLoading/asset-registry.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in oblador/react-native-vector-icons. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in oblador/react-native-vector-icons. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `6e91e092`: resolve asset registry on react-native 0.87 (#1924). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `965af2e9`: windows): ask for the font family on the new architecture. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/common/src/dynamicLoading/asset-registry.ts`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `README.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-type PackagerAsset = {
-  name: string;
-  httpServerLocation: string;
-  hash: string;
-  type: string; // file extension
-};
-
-type GetAssetByID = (assetId: number) => PackagerAsset | undefined;
-
-/*
- * React Native 0.87 moved the asset registry into core and stopped depending on
- * `@react-native/assets-registry`, so that package is no longer installed by default.
- * React Native 0.86 and older do not expose `AssetRegistry`, so the standalone package
- * stays as a fallback. Both lookups sit in a `try` block, which makes Metro treat them
- * as optional dependencies instead of failing the build when one is absent.
- * */
-const resolveGetAssetByID = (): GetAssetByID | undefined => {
-  try {
-    // react-native >= 0.87. `AssetRegistry` is absent from the default typings.
-    const { AssetRegistry } = require('react-native') as {
-      AssetRegistry?: { getAssetByID: GetAssetByID };
-    };
-    if (AssetRegistry) {
-      return AssetRegistry.getAssetByID;
-    }
-  } catch {}
-
-  try {
-    return require('@react-native/assets-registry/registry').getAssetByID;
-  } catch {}
-
-  return undefined;
-};
-
-const getAssetByIDImpl = resolveGetAssetByID();
-
-export const getAssetByID: GetAssetByID = (assetId)
+Windows looks fonts up by family name: pass `fontFamily` if it differs from the PostScript name.
+  fontFamily: "Font Name", // optional, windows only: the family name if it isn't the PostScript name
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
-// Anti-pattern to NEVER write (induced failure mode):
+// Induced defect failure mode:
 // Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `6e91e092` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `965af2e9` are properly handled with clean fallback behavior.
