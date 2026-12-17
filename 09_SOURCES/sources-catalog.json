@@ -2303,10 +2303,10 @@
     "repository": "Bitterbot-AI/bitterbot-desktop",
     "platform": "github",
     "sourceUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "sourceVersion": "64d766c8",
+    "sourceVersion": "257f20c8",
     "license": "MIT",
-    "contentHash": "7aceb33049ee24de17953b33f3f97f1140afd911119decaf1878d319a4a63395",
-    "lastHarvestedAt": "2026-12-17T04:18:59.219Z",
+    "contentHash": "d453d1c40b6c3f98b28b8a3cd280f624b5743039582dd9fac0b055e74948274f",
+    "lastHarvestedAt": "2026-12-17T18:42:53.080Z",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop"
   },
   "adobe-react-spectrum": {
@@ -5123,10 +5123,10 @@
     "repository": "apache/zookeeper",
     "platform": "github",
     "sourceUrl": "https://github.com/apache/zookeeper",
-    "sourceVersion": "bec86297",
+    "sourceVersion": "5fcecd59",
     "license": "Apache-2.0",
-    "contentHash": "b9fe6612dc074c1e97fe71dcdffad193abd8a1736c48a3ab12477097fc6faa61",
-    "lastHarvestedAt": "2026-12-16T11:36:48.173Z",
+    "contentHash": "7a11e3b803a5a6bcf071f3b9e8304183184d8666a0315b071ef3d63c1b921cb9",
+    "lastHarvestedAt": "2026-12-17T18:42:52.044Z",
     "learningId": "learn-github-apache-zookeeper"
   },
   "primer-react": {
@@ -6893,10 +6893,10 @@
     "repository": "gardener/gardener",
     "platform": "github",
     "sourceUrl": "https://github.com/gardener/gardener",
-    "sourceVersion": "4379f559",
+    "sourceVersion": "81e8b5a7",
     "license": "Apache-2.0",
-    "contentHash": "4b865e8ebf6bcc258c8c87285d433d17e4797bf5c3555a095381edbbe55c2f70",
-    "lastHarvestedAt": "2026-12-16T15:52:33.841Z",
+    "contentHash": "643e37facb3126f4a7c8295547062855b975d587ce438e066187fa2f56c2d674",
+    "lastHarvestedAt": "2026-12-17T18:42:44.075Z",
     "learningId": "learn-github-gardener-gardener"
   },
   "nirdiamant-rag_techniques": {
@@ -7653,10 +7653,10 @@
     "repository": "msasikanth/twine",
     "platform": "github",
     "sourceUrl": "https://github.com/msasikanth/twine",
-    "sourceVersion": "7e3b37a4",
+    "sourceVersion": "f2fa49ca",
     "license": "GPL-3.0",
-    "contentHash": "3ccfed2dcef9216ab503e4e77f3fd681590033239ad5a52fed9ec859a5ca13e7",
-    "lastHarvestedAt": "2026-12-14T10:04:36.041Z",
+    "contentHash": "cd5e0bf33a0d43e5f0508d05c2979a3b40e9bafadd5e11ee538d8c3f3ce0de67",
+    "lastHarvestedAt": "2026-12-17T18:42:41.188Z",
     "learningId": "learn-github-msasikanth-twine"
   },
   "facebook-folly": {
@@ -11633,10 +11633,10 @@
     "repository": "vercel-labs/agent-desktop",
     "platform": "github",
     "sourceUrl": "https://github.com/vercel-labs/agent-desktop",
-    "sourceVersion": "6c6c965c",
+    "sourceVersion": "5cea3a7d",
     "license": "Apache-2.0",
-    "contentHash": "70d86e6e461591c935603dc636bb94f4d2e7e81d3eea6ad81e68b0ec1312947d",
-    "lastHarvestedAt": "2026-12-16T02:54:23.781Z",
+    "contentHash": "b2713da22ca6b031c7254d8b2689e4b052ee9bcf5871440cfb78b702f3ee37cb",
+    "lastHarvestedAt": "2026-12-17T18:42:36.011Z",
     "learningId": "learn-github-vercel-labs-agent-desktop"
   },
   "hf-efficient-large-model-open-h3-regenerate-2k": {
@@ -13115,8 +13115,8 @@
     "sourceUrl": "https://huggingface.co/unsloth/Inkling-2-Mini-GGUF",
     "sourceVersion": "hf-unsloth-inkling-2-mini-gguf",
     "license": "Open-Source",
-    "contentHash": "a0c86a20aee255a9623bf5d28afb8d3ee83878ddfcd143e92820b79c8e4b2f5b",
-    "lastHarvestedAt": "2026-12-09T12:49:23.539Z",
+    "contentHash": "969814e337da5cb84673e5cc77acb0e706cd9667613f236a0bf6ad42e0e1af64",
+    "lastHarvestedAt": "2026-12-17T18:42:33.361Z",
     "learningId": "learn-huggingface-unsloth-inkling-2-mini-gguf"
   },
   "dosco-deeporg": {

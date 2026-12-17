@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-17T18:30:25.726Z",
+  "last_updated": "2026-12-17T18:43:00.970Z",
   "total_records": 4316,
   "domains": {
     "A": {
@@ -13611,8 +13611,8 @@
       "title": "Technical Construction Intelligence: Bitterbot-AI/bitterbot-desktop Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-bitterbot-ai-bitterbot-desktop-technical-construction-intelligence-bitterbot-ai-.md",
       "repository": "Bitterbot-AI/bitterbot-desktop",
-      "content_hash": "f0900f18ecd12162465fde73efb89dcdf81e69ac269b9ac6c2e97ab3eeb2f9c8",
-      "created_at": "2026-12-17T00:39:15.693Z"
+      "content_hash": "f3d7bc17a0d4b2fe73561293ba0e81683a3fc78a4ab33f75ec95067f57ed41b4",
+      "created_at": "2026-12-17T18:42:53.878Z"
     },
     "domain_intelligence-architecture-intelligence-infiniflow-infinity-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-infiniflow-infinity-learnings-core-invariants",
@@ -13905,8 +13905,8 @@
       "title": "Deployment & Operations Intelligence: gardener/gardener Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-gardener-gardener-deployment-operations-intelligence-gardener-gardener-core-inva.md",
       "repository": "gardener/gardener",
-      "content_hash": "08cf3e7dbb60d8d10ab2731ef34f8bf59f5bf6ef0a985e8ccbc866f17121601a",
-      "created_at": "2026-12-16T15:52:34.509Z"
+      "content_hash": "aeef10b4beed0549f11bfdaf151ddab816e8d8670bad10587f3a24a74371cc19",
+      "created_at": "2026-12-17T18:42:44.869Z"
     },
     "domain_intelligence-design-intelligence-openai-whisper-large-v3-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-openai-whisper-large-v3-core-invariants",
@@ -29128,8 +29128,8 @@
       "title": "Technical Construction Intelligence: apache/zookeeper Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-apache-zookeeper-technical-construction-intelligence-apache-zookeeper-core-invar.md",
       "repository": "apache/zookeeper",
-      "content_hash": "8579d0bb3a536a2423cd202cc660410f5b81ae08cfd1e3b88e8f2bde0d9c0974",
-      "created_at": "2026-12-16T11:36:48.849Z"
+      "content_hash": "0faad377989425d6db922f243cd5af7a643d9b75e166ab8034937ca3d718f4d2",
+      "created_at": "2026-12-17T18:42:52.918Z"
     },
     "DOM-D-C917D98C": {
       "record_id": "DOM-D-C917D98C",
@@ -38811,8 +38811,8 @@
       "title": "Research & Knowledge Intelligence: unsloth/Inkling-2-Mini-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-unsloth-inkling-2-mini-gguf-research-knowledge-intelligence-unsloth-inkling-2.md",
       "repository": "unsloth/Inkling-2-Mini-GGUF",
-      "content_hash": "b8b65cd6fae31a2651a64168fc966b2ae48547aa7affd38a96b25660c4ae1bd6",
-      "created_at": "2026-12-09T12:49:23.899Z"
+      "content_hash": "3a418eb430131702da4b0018d48a17bee354216dc10bf1e7efbf098eed0f5c72",
+      "created_at": "2026-12-17T18:42:33.799Z"
     },
     "DOM-D-0EAB1E60": {
       "record_id": "DOM-D-0EAB1E60",
@@ -38862,8 +38862,8 @@
       "title": "Research & Knowledge Intelligence: hf-unsloth-inkling-2-mini-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-unsloth-inkling-2-mini-gguf-learnings-research-knowledge-intelligence-hf-unsl.md",
       "repository": "hf-unsloth-inkling-2-mini-gguf-learnings",
-      "content_hash": "3afb8b1010f408618f0bf0cd56012b93879555d2160378820c282cac56d38a44",
-      "created_at": "2026-12-09T12:49:45.331Z"
+      "content_hash": "b575a6f62976c8c099a8c9350610cedb782472e0ae1f975bc88a42342771a406",
+      "created_at": "2026-12-17T18:42:59.462Z"
     },
     "domain_intelligence-research-knowledge-intelligence-skyhook-io-radar-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-skyhook-io-radar-core-invariants",
@@ -45671,8 +45671,8 @@
       "title": "Search & Distribution Intelligence: msasikanth/twine Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-J-msasikanth-twine-search-distribution-intelligence-msasikanth-twine-core-invarian.md",
       "repository": "msasikanth/twine",
-      "content_hash": "d44cf5ab4dbb37fcd2f8520c89325fcfc3b20d9c11c2597e718321c9990089f3",
-      "created_at": "2026-12-14T10:04:36.623Z"
+      "content_hash": "8a563176b47f940982bb4407dbf7c9dbcb5c480a18597fa1617b99ab67e9932e",
+      "created_at": "2026-12-17T18:42:41.983Z"
     },
     "DOM-D-95A94518": {
       "record_id": "DOM-D-95A94518",
@@ -45731,8 +45731,8 @@
       "title": "Search & Distribution Intelligence: msasikanth-twine-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-J-msasikanth-twine-learnings-search-distribution-intelligence-msasikanth-twine-lea.md",
       "repository": "msasikanth-twine-learnings",
-      "content_hash": "cd8ed8496434a8ac43cecb59cbe80732f8ab779b3ac946f5f3178adbfc568c4c",
-      "created_at": "2026-12-14T10:04:50.988Z"
+      "content_hash": "85021358edc864a22eef37b7fd6843289f7cdfd6324e2dd95fd6d07949b05cc2",
+      "created_at": "2026-12-17T18:43:00.970Z"
     },
     "DOM-D-615F4579": {
       "record_id": "DOM-D-615F4579",
@@ -64517,8 +64517,8 @@
       "title": "Quality & Verification Intelligence: vercel-labs/agent-desktop Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-vercel-labs-agent-desktop-quality-verification-intelligence-vercel-labs-agent-de.md",
       "repository": "vercel-labs/agent-desktop",
-      "content_hash": "9a354ab02d0411b0d454d9f97bbf1831c0ed34a58c0c8728125ad0f7a43699cd",
-      "created_at": "2026-12-16T02:54:24.139Z"
+      "content_hash": "2999f9a751e4300fc9b7ac13fe65e863d71cdc81ff30a37959d9378c16ad27e5",
+      "created_at": "2026-12-17T18:42:36.924Z"
     },
     "domain_intelligence-quality-verification-intelligence-vercel-labs-agent-desktop-learnings-core-invar": {
       "record_id": "domain_intelligence-quality-verification-intelligence-vercel-labs-agent-desktop-learnings-core-invar",
@@ -64526,8 +64526,8 @@
       "title": "Quality & Verification Intelligence: vercel-labs-agent-desktop-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-vercel-labs-agent-desktop-learnings-quality-verification-intelligence-vercel-lab.md",
       "repository": "vercel-labs-agent-desktop-learnings",
-      "content_hash": "4116c862521064192b78c09a716404078e68e022df80e01447889f98a714ce74",
-      "created_at": "2026-12-16T02:55:11.304Z"
+      "content_hash": "0de14e39925544c7777605ae53c4889a7d423810e47800d7ea712392c76f0247",
+      "created_at": "2026-12-17T18:42:58.287Z"
     },
     "domain_intelligence-human-need-intelligence-tuist-tuist-core-invariants": {
       "record_id": "domain_intelligence-human-need-intelligence-tuist-tuist-core-invariants",

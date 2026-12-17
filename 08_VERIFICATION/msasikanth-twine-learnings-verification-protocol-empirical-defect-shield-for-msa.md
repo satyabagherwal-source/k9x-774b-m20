@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-14T10:04:50.625Z",
+  "timestamp": "2026-12-17T18:43:00.464Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-msasikanth-twine-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [msasikanth-twine-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-14T10:04:50.625Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-17T18:43:00.464Z`  
 > **Learning ID**: `LEARN-EVO-msasikanth-twine-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/msasikanth-twine-learnings.md`  
 > **Source**: github ([https://github.com/msasikanth/twine](https://github.com/msasikanth/twine))  
-> **Source Version**: `7e3b37a4`  
+> **Source Version**: `f2fa49ca`  
 > **License**: GPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-14T10:04:34.704Z  
+> **Timestamp**: 2026-12-17T18:42:39.295Z  
 > **Learning ID**: `learn-github-msasikanth-twine`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/msasikanth-twine-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/msasikanth/twine](https://github.com/msasikanth/twine))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-14T10:04:34.700Z  
+> **Harvest Timestamp**: 2026-12-17T18:42:39.290Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -679,15 +679,13 @@ object PermissionRequestBridge {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #2058** (2026-12-16): **Expanded layout not working as expected on iPad**
+  *Symptoms*: **Describe the bug** On iPad, When a thumbnail for the feed item is available, title and description overlap it instead of showing below it  **To Reproduce** Steps to reproduce the behavior: 1. Menu -> Settings -> Appearence & Layout -> Layout 2. Click on 'Expanded' 3. Open a feed with items with a thumbnail  **Screenshots** ![image](https://github.com/user-attachments/assets/debd235d-e2b5-437e-92c5-e7e8e0e4abc8)  **Device Information**  - Device: IPad Air 11  - OS: iPadOS 27.2.1  - App Version: 3.14.0
+
 - **Issue #2042** (2026-12-12): **Mark read on scroll causes jumpy UI**
   *Symptoms*: Enabling the option to mark as read causes the feed list to jump as the reas items are removed.  **To Reproduce** Steps to reproduce the behavior: 1. Enable mark as read on scroll  2. Switch to the unread view on home 3. Scroll down through articles 4. Watch the list jump as you scroll past read articles.   **Device Information**  - OS: Android 17  - App Version 3.13.0-FOSS
   **Post-Mortem & Fix Analysis**:
   > Can you share a screen recording of the issue, please
-
-- **Issue #2021** (2026-12-08): **Share Button in Android not working**
-  *Symptoms*: Hi, Great work with nice UI but Share Button in Android not working for me. Not showing anything!  - Version 3.12.0-FOSS - Nothing OS Android 17
-  **Post-Mortem & Fix Analysis**:
-  > Also 'Open Website' isn't working Thank you. Greetings, ifrit
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -704,299 +702,122 @@ object PermissionRequestBridge {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `7e3b37a4` (2026-12-14)
-**Commit Message**: Drive reader page edge fade color and top scrim cutout from backdrop visibility
+### Incident Patch 1: `a461a94d` (2026-12-17)
+**Commit Message**: Backfill articles for newly added feeds in FreshRSS and Miniflux sync
 
-Resolve the reader fade color provider for floating panes and pass backdropVisibilityProvider into readerContentWidthAndScrims across article, podcast, and video reader pages so top alpha cutout tracks actual backdrop visibility.
+Return newly added remote stream and feed IDs from syncSubscriptions and run per-feed article syncs during incremental refreshes so new subscriptions are not limited to the 24-hour window.
 
-**File**: `shared/src/commonMain/kotlin/dev/sasikanth/rss/reader/reader/page/ui/ArticleReaderPage.kt` (modified, +1/-0)
+**File**: `core/data/src/commonMain/kotlin/dev/sasikanth/rss/reader/data/sync/freshrss/FreshRSSSyncCoordinator.kt` (modified, +8/-5)
 ```diff
-@@ -116,6 +116,7 @@ internal fun ArticleReaderPage(
-           listState = listState,
-           topPadding = topPadding,
-           onContentWidthChanged = onContentWidthChanged,
-+          backdropVisibilityProvider = backdropVisibilityProvider,
-         ),
-     state = listState,
-     overscrollEffect = null,
-```
-
-**File**: `shared/src/commonMain/kotlin/dev/sasikanth/rss/reader/reader/page/ui/PodcastReaderPage.kt` (modified, +2/-0)
-```diff
-@@ -318,6 +318,7 @@ internal fun PodcastReaderPage(
-               listState = notesListState,
-               topPadding = topPadding,
-               onContentWidthChanged = onContentWidthChanged,
-+              backdropVisibilityProvider = backdropVisibilityProvider,
-             ),
-         state = notesListState,
-         overscrollEffect = null,
-@@ -384,6 +385,7 @@ internal fun PodcastReaderPage(
-             listState = listState,
-             topPadding = topPadding,
-             onContentWidthChanged = onContentWidthChanged,
-+            backdropVisibilityProvider = backdropVisibilityProvider,
-           ),
-       state = listState,
-       overscrollEffect = null,
-```
-
-**File**: `shared/src/commonMain/kotlin/dev/sasikanth/rss/reader/reader/page/ui/ReaderPage.kt` (modified, +30/-4)
-```diff
-@@ -43,6 +43,7 @@ import androidx.compose.runtime.rememberCoroutineScope
- import androidx.compose.ui.Alignment
- import androidx.compose.ui.Modifier
- import androidx.compose.ui.draw.clipToBounds
-+import androidx.compose.ui.graphics.Color
- import androidx.compose.ui.graphics.ColorProducer
- import androidx.compose.ui.layout.onSizeChanged
- import androidx.compose.ui.platform.LocalDensity
-@@ -75,6 +76,7 @@ import com.mikepenz.markdown.model.markdownAnnotator
- import com.mikepenz.markdown.model.markdownDimens
- import com.mikepenz.markdown.model.markdownPadding
- import dev.sasikanth.rss.reader.app.LocalIsFloatingPane
-+import dev.sasikanth.rss.reader.app.foldablePaneSurfaceColor
- import dev.sasikanth.rss.reader.core.model.local.ResolvedPost
- import dev.sasikanth.rss.reader.core.model.local.ThemeVariant
- import dev.sasikanth.rss.reader.home.ui.PostMetadataConfig
-@@ -98,6 +100,7 @@ import dev.sasikanth.rss.reader.ui.AppTheme
- import dev.sasikanth.rss.reader.ui.LocalImageSharedElementScopeKey
- import dev.sasikanth.rss.reader.ui.PostSharedElementScope
- import dev.sasikanth.rss.reader.ui.verticalAlphaEdgeFade
-+import dev.sasikanth.rss.reader.utils.LocalAmoledSetting
- import dev.sasikanth.rss.reader.utils.LocalBlockImage
- import kotlin.time.Instant
- import kotlinx.coroutines.flow.StateFlow
-@@ -392,6 +395,7 @@ internal fun Modifier.readerContentWidthAndScrims(
-   topPadding: Dp,
-   onContentWidthChanged: (Dp) -> Unit,
-   horizontalPadding: Dp = ReaderHorizontalPadding,
-+  backdropVisibilityProvider: (() -> Float)? = null,
- ): Modifier {
-   val density = LocalDensity.current
-   val topScrimSolidPx = with(density) { topPadding.toPx() }
-@@ -409,13 +413,33 @@ internal fun Modifier.readerContentWidthAndScrims(
-     }
+@@ -122,10 +122,13 @@ class FreshRSSSyncCoordinator(
+       pushChanges(syncStartTime)
  
-   val isFloatingPane = LocalIsFloatingPane.current
-+  val isDarkTheme = AppTheme.isDark
-+  val useAmoled = LocalAmoledSetting.current
-+  val colorScheme = AppTheme.colorScheme
-+  val fadeColorProvider =
-+    remember(isFloatingPane, colorScheme, isDarkTheme, useAmoled) {
-+      {
-+        if (isFloatingPane) {
-+          foldablePaneSurfaceColor(
-+            colorScheme = colorScheme,
-+            isDarkTheme = isDarkTheme,
-+            useAmoled = useAmoled,
-+          )
-+        } else {
-+          colorScheme.backdrop
-+        }
+       // 2. Sync Subscriptions
+-      syncSubscriptions(syncStartTime)
++      val newRemoteStreamIds = syncSubscriptions(syncStartTime)
+       updateSyncState(SyncState.InProgress(0.3f))
+ 
+       // 3. Sync Articles
++      if (!isInitialSync) {
++        newRemoteStreamIds.forEach { streamId -> syncArticles(streamId = streamId) }
 +      }
-+    }
-   val backdropFadeDistancePx = with(density) { READER_BACKDROP_SCROLL_FADE_DISTANCE.toPx() }
-   val useAlphaCutoutTopProvider =
--    remember(isFloatingPane, listState, backdropFadeDistancePx) {
--      {
--        !isFloatingPane &&
-+    remember(backdropVisibilityProvider, listState, backdropFadeDistancePx) {
-+      if (backdropVisibilityProvider != null) {
-+        { backdropVisibilityProvider() > 0.001f }
-+      } else {
-+        {
-           listState.firstVisibleItemIndex == 0 &&
--          listState.firstVisibleItemScrollOffset < backdropFadeDistancePx
-+            listState.firstVisibleItemScrollOffset < backdropFadeDistancePx
-+        }
+       val lastSyncedAt =
+         refreshPolicy.fetchLastSyncedAt()?.minus(24.hours) ?: syncStartTime.minus(14.days)
+       val newerThan = lastSyncedAt.epochSeconds
+@@ -345,11 +348,11 @@ class FreshRSSSyncCoordinator(
        }
-     }
+   }
  
-@@ -429,6 +453,8 @@ internal fun Modifier.readerContentWidthAndScrims(
-       topAlphaProvider = topScrimAlphaProvider,
-       bottomFadeHeightPx = bottomScrimHeightPx,
-       bottomAlphaProvider = { 1f },
-+      fadeColor = Color.Unspecified,
-+      fadeColorProvider = fadeColorProvider,
-       useAlphaCutoutTopProvider = useAlphaCutoutTopProvider,
-     )
- }
-```
-
-**File**: `shared/src/commonMain/kotlin/dev/sasikanth/rss/reader/reader/page/ui/VideoReaderPage.kt` (modified, +1/-0)
-```diff
-@@ -171,6 +171,7 @@ internal fun VideoReaderPage(
-           topPadding = topPadding,
-           onContentWidthChanged = onContentWidthChanged,
-           horizontalPadding = 64.dp,
-+          backdropVisibilityProvider = backdropVisibilityProvider,
-         ),
-     state = listState,
-     overscrollEffect = null,
-```
-
----
-
-### Incident Patch 2: `bfb51d80` (2026-12-14)
-**Commit Message**: Provide reader edge fade surface color in floating pane
-
-Switch LocalEdgeFadeSurfaceColor to compositionLocalOf so providing the dynamic reader container color in ReaderScreen when displayed in a floating pane avoids full subtree recomposition.
-
-**File**: `shared/src/commonMain/kotlin/dev/sasikanth/rss/reader/reader/ui/ReaderScreen.kt` (modified, +351/-319)
-```diff
-@@ -159,6 +159,7 @@ import dev.sasikanth.rss.reader.ui.LocalAppAmbientBackdropController
- import dev.sasikanth.rss.reader.ui.LocalAppColorScheme
- import dev.sasikanth.rss.reader.ui.LocalAppFont
- import dev.sasikanth.rss.reader.ui.LocalDynamicColorState
-+import dev.sasikanth.rss.reader.ui.LocalEdgeFadeSurfaceColor
- import dev.sasikanth.rss.reader.ui.LocalIsDarkTheme
- import dev.sasikanth.rss.reader.ui.LocalNavAnimatedContentScopeOrNull
- import dev.sasikanth.rss.reader.ui.LocalSeedColorExtractor
-@@ -880,350 +881,381 @@ internal fun ReaderScreen(
-           Modifier
+-  private suspend fun syncSubscriptions(syncStartTime: Instant): Boolean {
++  private suspend fun syncSubscriptions(syncStartTime: Instant): List<String> {
+     val subscriptions = freshRssSource.subscriptions().subscriptions
+     val localFeeds = rssRepository.allFeedsBlocking()
+     val localGroups = rssRepository.allFeedGroupsBlocking()
+-    var hasNewSubscriptions = false
++    val newRemoteStreamIds = mutableListOf<String>()
+ 
+     // 1. Handle remote deletions
+     val remoteIds = subscriptions.map { it.id }.toSet()
+@@ -433,7 +436,7 @@ class FreshRSSSyncCoordinator(
+               fetchedAt = null,
+             )
+             .also {
+-              hasNewSubscriptions = true
++              newRemoteStreamIds.add(subscription.id)
+               rssRepository.updateFeedRemoteId(subscription.id, it, syncStartTime)
+             }
          }
+@@ -491,7 +494,7 @@ class FreshRSSSyncCoordinator(
  
--      Scaffold(
--        modifier = modifier.fillMaxSize().then(interactionModifier),
--        topBar = {
--          CenterAlignedTopAppBar(
--            modifier = rememberReaderTopBarOverlayModifier(enabled = isReaderSharedChromeEnabled),
--            expandedHeight = 72.dp,
--            colors =
--              TopAppBarDefaults.topAppBarColors(
--                containerColor = Color.Transparent,
--                scrolledContainerColor = Color.Transparent,
--              ),
--            navigationIcon = {
--              when (navIcon) {
--                ReaderNavIcon.None -> Unit
--                ReaderNavIcon.Back -> {
--                  CircularIconButton(
--                    modifier = Modifier.padding(start = 12.dp),
--                    icon = TwineIcons.ArrowBack,
--                    label = stringResource(Res.string.buttonGoBack),
--                    onClick = onBack,
--                  )
-+      val edgeFadeSurfaceColor = if (isFloatingPane) readerContainerColor else Color.Unspecified
-+
-+      CompositionLocalProvider(LocalEdgeFadeSurfaceColor provides edgeFadeSurfaceColor) {
-+        Scaffold(
-+          modifier = modifier.fillMaxSize().then(interactionModifier),
-+          topBar = {
-+            CenterAlignedTopAppBar(
-+              modifier = rememberReaderTopBarOverlayModifier(enabled = isReaderSharedChromeEnabled),
-+              expandedHeight = 72.dp,
-+              colors =
-+                TopAppBarDefaults.topAppBarColors(
-+                  containerColor = Color.Transparent,
-+                  scrolledContainerColor = Color.Transparent,
-+                ),
-+              navigationIcon = {
-+                when (navIcon) {
-+                  ReaderNavIcon.None -> Unit
-+                  ReaderNavIcon.Back -> {
-+                    CircularIconButton(
-+                      modifier = Modifier.padding(start = 12.dp),
-+                      icon = TwineIcons.ArrowBack,
-+                      label = stringResource(Res.string.buttonGoBack),
-+                      onClick = onBack,
-+                    )
-+                  }
-+                  ReaderNavIcon.Close -> {
-+                    CircularIconButton(
-+                      modifier = Modifier.padding(start = 12.dp),
-+                      icon = TwineIcons.Close,
-+                      label = stringResource(Res.string.buttonClose),
-+                      onClick = onClose,
-+                    )
-+                  }
-                 }
--                ReaderNavIcon.Close -> {
-+              },
-+              title = {
-+                ReaderTopBarTitle(pagerState = pagerState, totalPageCount = posts.itemCount)
-+              },
-+              actions = {
-+                if (toggleReaderPaneExpanded != null) {
-                   CircularIconButton(
--                    modifier = Modifier.padding(start = 12.dp),
--                    icon = TwineIcons.Close,
--                    label = stringResource(Res.string.buttonClose),
--                    onClick = onClose,
-+                    modifier = Modifier.padding(end = 12.dp),
-+                    icon =
-+                      if (isReaderPaneExpanded) {
-+                        TwineIcons.CollapseContent
-+                      } else {
-+                        TwineIcons.ExpandContent
-+                      },
-+                    label =
-+                      stringResource(
-+                        if (isReaderPaneExpanded) {
-+                          Res.string.readerCollapseScreen
-+                        } else {
-+                          Res.string.readerExpandScreen
-+                        }
-+                      ),
-+                    onClick = toggleReaderPaneExpanded,
-                   )
-                 }
-+              },
-+            )
-+          },
-+          snackbarHost = { SnackbarHost(hostState = snackbarHostState) },
-+          containerColor = readerContainerColor,
-+          contentColor = Color.Unspecified,
-+        ) { paddingValues ->
-+          Box(modifier = Modifier.fillMaxSize()) {
-+            val layoutDirection = LocalLayoutDirection.current
-+            val sizeClass = LocalWindowSizeClass.current
-+            val readerContentMaxWidth =
-+              if (
-+                sizeClass.isWidthAtLeastBreakpoint(WindowSizeClass.WIDTH_DP_EXPANDED_LOWER_BOUND)
-+              ) {
-+                960.dp
-+              } else {
-+                700.dp
-               }
--  
+     purgeDeletedSources()
+ 
+-    return hasNewSubscriptions
++    return newRemoteStreamIds
+   }
+ 
+   private suspend fun syncArticles(
 ```
 
-**File**: `shared/src/commonMain/kotlin/dev/sasikanth/rss/reader/ui/TwineMotion.kt` (modified, +2/-2)
+**File**: `core/data/src/commonMain/kotlin/dev/sasikanth/rss/reader/data/sync/miniflux/MinifluxSyncCoordinator.kt` (modified, +6/-5)
 ```diff
-@@ -50,12 +50,12 @@ import androidx.compose.runtime.Composable
- import androidx.compose.runtime.Immutable
- import androidx.compose.runtime.LaunchedEffect
- import androidx.compose.runtime.Stable
-+import androidx.compose.runtime.compositionLocalOf
- import androidx.compose.runtime.getValue
- import androidx.compose.runtime.mutableIntStateOf
- import androidx.compose.runtime.mutableStateOf
- import androidx.compose.runtime.remember
- import androidx.compose.runtime.setValue
--import androidx.compose.runtime.staticCompositionLocalOf
- import androidx.compose.runtime.withFrameNanos
- import androidx.compose.ui.Modifier
- import androidx.compose.ui.draw.drawBehind
-@@ -669,7 +669,7 @@ private val DEFAULT_BOTTOM_EDGE_FADE_EXTRA = 32.dp
- private val DEFAULT_TOP_EDGE_FADE_DISTANCE = 36.dp
- private const val TOP_EDGE_FADE_SCROLL_THRESHOLD_PX = 200f
+@@ -129,7 +129,7 @@ class MinifluxSyncCoordinator(
+       pushChanges(syncStartTime)
  
--internal val LocalEdgeFadeSurfaceColor = staticCompositionLocalOf { Color.Unspecified }
-+internal val LocalEdgeFadeSurfaceColor = compositionLocalOf { Color.Unspecified }
+       // 2. Sync Subscriptions
+-      syncSubscriptions(syncStartTime)
++      val newRemoteFeedIds = syncSubscriptions(syncStartTime)
+       updateSyncState(SyncState.InProgress(0.3f))
  
- @Composable
- internal fun Modifier.verticalAlphaEdgeFade(
+       // 3. Sync Articles
+@@ -142,6 +142,7 @@ class MinifluxSyncCoordinator(
+           updateSyncState(SyncState.InProgress(0.3f + (0.4f * (index + 1) / allFeeds.size)))
+         }
+       } else {
++        newRemoteFeedIds.forEach { remoteFeedId -> syncArticles(feedId = remoteFeedId) }
+         val after = lastSyncedAt.minus(24.hours).epochSeconds
+         syncArticles(after = after)
+       }
+@@ -385,11 +386,11 @@ class MinifluxSyncCoordinator(
+       }
+   }
+ 
+-  private suspend fun syncSubscriptions(syncStartTime: Instant): Boolean {
++  private suspend fun syncSubscriptions(syncStartTime: Instant): List<Long> {
+     val remoteFeeds = minifluxSource.feeds()
+     val localFeeds = rssRepository.allFeedsBlocking()
+     val localGroups = rssRepository.allFeedGroupsBlocking()
+-    var hasNewSubscriptions = false
++    val newRemoteFeedIds = mutableListOf<Long>()
+ 
+     // 1. Handle remote deletions
+     val remoteIds = remoteFeeds.map { it.id.toString() }.toSet()
+@@ -499,7 +500,7 @@ class MinifluxSyncCoordinator(
+               fetchedAt = null,
+             )
+             .also {
+-              hasNewSubscriptions = true
++              newRemoteFeedIds.add(remoteFeed.id)
+               rssRepository.updateFeedRemoteId(remoteFeed.id.toString(), it, syncStartTime)
+             }
+         }
+@@ -561,7 +562,7 @@ class MinifluxSyncCoordinator(
+     rssRepository.applyRemoteFeedsHealth(remoteHealthUpdates)
+     purgeDeletedSources()
+ 
+-    return hasNewSubscriptions
++    return newRemoteFeedIds
+   }
+ 
+   private suspend fun syncArticles(
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #2049** (2026-12-13): [300.155.*] Pre-release merge (@tramline-github[bot])
-- **PR #2046** (2026-12-12): [300.154.*] Pre-release merge (@tramline-github[bot])
-- **PR #2045** (2026-12-12): [300.153.*] Pre-release merge (@tramline-github[bot])
-- **PR #2044** (2026-12-10): [300.152.*] Pre-release merge (@tramline-github[bot])
-- **PR #2043** (2026-12-09): [300.151.*] Pre-release merge (@tramline-github[bot])
-- **PR #2041** (2026-12-09): [300.150.*] Pre-release merge (@tramline-github[bot])
+- **PR #2067** (2026-12-17): [300.161.*] Pre-release merge (@tramline-github[bot])
+- **PR #2064** (2026-12-17): [300.160.*] Pre-release merge (@tramline-github[bot])
+- **PR #2063** (2026-12-17): [300.159.*] Pre-release merge (@tramline-github[bot])
+- **PR #2062** (2026-12-17): [300.158.*] Pre-release merge (@tramline-github[bot])
+- **PR #2061** (2026-12-16): [300.157.*] Pre-release merge (@tramline-github[bot])
+- **PR #2060** (2026-12-16): Skip HTML extraction and postContent upserts for unchanged posts (@EliBlauBalto)
 
 ---
 
@@ -1016,31 +837,42 @@ Switch LocalEdgeFadeSurfaceColor to compositionLocalOf so providing the dynamic 
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Drive reader page edge fade color and top scrim cutout from backdrop visibility
+## X. Backfill articles for newly added feeds in FreshRSS and Miniflux sync
 
 **RULE**:
-When implementing operations in `shared/src/commonMain/kotlin/dev/sasikanth/rss/reader/reader/page/ui/ArticleReaderPage.kt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in msasikanth/twine. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `core/data/src/commonMain/kotlin/dev/sasikanth/rss/reader/data/sync/freshrss/FreshRSSSyncCoordinator.kt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in msasikanth/twine. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `7e3b37a4`: Drive reader page edge fade color and top scrim cutout from backdrop visibility. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `a461a94d`: Backfill articles for newly added feeds in FreshRSS and Miniflux sync. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `shared/src/commonMain/kotlin/dev/sasikanth/rss/reader/reader/page/ui/ArticleReaderPage.kt`.
+Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `core/data/src/commonMain/kotlin/dev/sasikanth/rss/reader/data/sync/freshrss/FreshRSSSyncCoordinator.kt`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```kotlin
 // Verified production-grade fix pattern:
-          backdropVisibilityProvider = backdropVisibilityProvider,
+      val newRemoteStreamIds = syncSubscriptions(syncStartTime)
+      if (!isInitialSync) {
+        newRemoteStreamIds.forEach { streamId -> syncArticles(streamId = streamId) }
+      }
+  private suspend fun syncSubscriptions(syncStartTime: Instant): List<String> {
+    val newRemoteStreamIds = mutableListOf<String>()
+              newRemoteStreamIds.add(subscription.id)
+    return newRemoteStreamIds
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```kotlin
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+      syncSubscriptions(syncStartTime)
+  private suspend fun syncSubscriptions(syncStartTime: Instant): Boolean {
+    var hasNewSubscriptions = false
+              hasNewSubscriptions = true
+    return hasNewSubscriptions
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `7e3b37a4` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `a461a94d` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

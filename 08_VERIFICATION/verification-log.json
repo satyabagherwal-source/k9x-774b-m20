@@ -1,95 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261216-TXVA",
-    "timestamp": "2026-12-16T01:14:32.758Z",
-    "repository": "astral-sh/uv",
-    "learningId": "learn-github-astral-sh-uv",
-    "contentHash": "991208a9d1cd9c76ee7dc3d7548e36996ede66e196c93d5ec28f099b2b555a56",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261216-TZTR",
-    "timestamp": "2026-12-16T01:14:35.295Z",
-    "repository": "mochajs/mocha",
-    "learningId": "learn-github-mochajs-mocha",
-    "contentHash": "20d5ef39716d012a0dccf3f61a06aa710da4aa296050c15396dab950a92b4c79",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261216-U376",
-    "timestamp": "2026-12-16T01:14:39.666Z",
-    "repository": "software-mansion/react-native-screens",
-    "learningId": "learn-github-software-mansion-react-native-screens",
-    "contentHash": "0fc6cf65de3f5aa5088e25553ba842e1a5078d8c7da367c84a19cacd86d07252",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261216-U422",
-    "timestamp": "2026-12-16T01:14:40.778Z",
-    "repository": "clastix/kamaji",
-    "learningId": "learn-github-clastix-kamaji",
-    "contentHash": "210d17e3000fdd843a73cb019e67ae69b7df3e4fa3c5f920209766727b5d2bf8",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261216-U5A2",
-    "timestamp": "2026-12-16T01:14:42.362Z",
-    "repository": "sigstore/cosign",
-    "learningId": "learn-github-sigstore-cosign",
-    "contentHash": "811b41c18d072eee045e9a6024fb456d86b29d2531166a9a4be46939ea1c1a12",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261216-U82X",
-    "timestamp": "2026-12-16T01:14:45.993Z",
-    "repository": "lioensky/VCPToolBox",
-    "learningId": "learn-github-lioensky-vcptoolbox",
-    "contentHash": "7be84b7fc1c1669fac977f44c699b5db699b2246bcf1e45ad36a7fb6453dcd82",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261216-9EK7",
     "timestamp": "2026-12-16T01:26:34.231Z",
     "repository": "pola-rs/polars",
@@ -7490,6 +7400,96 @@
     "repository": "trinodb/trino",
     "learningId": "learn-github-trinodb-trino",
     "contentHash": "b7d691a14441fe854f4c95150b268872767c093ad6bd6dbdc6adfe8efd0d5278",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261217-PJIK",
+    "timestamp": "2026-12-17T18:42:33.356Z",
+    "repository": "unsloth/Inkling-2-Mini-GGUF",
+    "learningId": "learn-huggingface-unsloth-inkling-2-mini-gguf",
+    "contentHash": "969814e337da5cb84673e5cc77acb0e706cd9667613f236a0bf6ad42e0e1af64",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261217-PLK5",
+    "timestamp": "2026-12-17T18:42:36.005Z",
+    "repository": "vercel-labs/agent-desktop",
+    "learningId": "learn-github-vercel-labs-agent-desktop",
+    "contentHash": "b2713da22ca6b031c7254d8b2689e4b052ee9bcf5871440cfb78b702f3ee37cb",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261217-PPJZ",
+    "timestamp": "2026-12-17T18:42:41.183Z",
+    "repository": "msasikanth/twine",
+    "learningId": "learn-github-msasikanth-twine",
+    "contentHash": "cd5e0bf33a0d43e5f0508d05c2979a3b40e9bafadd5e11ee538d8c3f3ce0de67",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261217-PRS6",
+    "timestamp": "2026-12-17T18:42:44.070Z",
+    "repository": "gardener/gardener",
+    "learningId": "learn-github-gardener-gardener",
+    "contentHash": "643e37facb3126f4a7c8295547062855b975d587ce438e066187fa2f56c2d674",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261217-PXXH",
+    "timestamp": "2026-12-17T18:42:52.037Z",
+    "repository": "apache/zookeeper",
+    "learningId": "learn-github-apache-zookeeper",
+    "contentHash": "7a11e3b803a5a6bcf071f3b9e8304183184d8666a0315b071ef3d63c1b921cb9",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261217-PYQA",
+    "timestamp": "2026-12-17T18:42:53.074Z",
+    "repository": "Bitterbot-AI/bitterbot-desktop",
+    "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
+    "contentHash": "d453d1c40b6c3f98b28b8a3cd280f624b5743039582dd9fac0b055e74948274f",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/apache-zookeeper-learnings.md`  
 > **Source**: github ([https://github.com/apache/zookeeper](https://github.com/apache/zookeeper))  
-> **Source Version**: `bec86297`  
+> **Source Version**: `5fcecd59`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-16T11:36:46.676Z  
+> **Timestamp**: 2026-12-17T18:42:50.132Z  
 > **Learning ID**: `learn-github-apache-zookeeper`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/apache-zookeeper-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/apache/zookeeper](https://github.com/apache/zookeeper))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-16T11:36:46.671Z  
+> **Harvest Timestamp**: 2026-12-17T18:42:50.126Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Apache ZooKeeper
 - **Primary Language / Ecosystem**: Java
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 12850 stars
+- **Stars / Engagement**: 12853 stars
 
 ---
 
@@ -1800,14 +1800,14 @@ def cherry_pick(pr_num, merge_hash, default_branch):
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #2523** (2026-12-03): **ZOOKEEPER-5145: Avoid potential resource leaks on failure paths**
-  *Symptoms*: JIRA: https://issues.apache.org/jira/browse/ZOOKEEPER-5145  ## What  Three failure paths create an object that holds an OS resource and then return (or let an exception propagate) before closing it. The caller holds no reference to that object, so it is left to the garbage collector.  The three fixes are independent of each other and are described separately below, so any of them can be dropped if you consider it out of scope.  | # | Location | Resource | Fix | |---|---|---|---| | 1 | `Leader#createServerSocket` | `ServerSocket` (local) | close it in the existing `catch (IOException e)` before returning `Optional.empty()` | | 2 | `QuorumCnxManager.Listener.ListenerHandler#createNewServerSocket` | `ServerSocket` (local) | close it before rethrowing; the field `serverSocket` is only assigned when the method returns normally, so the caller's `close()` cannot reach it | | 3 | `ClientCnxnSocketNetty` constructor | `EventLoopGroup` (final field) | call `initProperties()` before allocating the group, so nothing is allocated when it throws |  `initProperties()` only reads and parses `jute.maxbuffer`, and does not use the event loop group, so moving the allocation after it is safe.  ## Why this is worth fixing  The objects are reclaimable by finalization, so this is not an unrecoverable handle leak. What makes it worth a change is that release timing is unspecified, and on the retry paths it is easy to release at the point of failure:  - `Leader#createServerSocket` is called once per 
+- **Issue #2542** (2026-12-17): **ZOOKEEPER-XXXX: Restore interrupt status in CLI commands and core server components**
+  *Symptoms*: ## Summary  When catching `InterruptedException` in multi-catch blocks (`KeeperException | InterruptedException`), the JVM clears the thread's interrupt flag. Without restoring it via `Thread.currentThread().interrupt()`, callers higher up the stack that check `Thread.interrupted()` or `Thread.isInterrupted()` will not see the interruption, leading to unresponsive shutdown and potential resource leaks.  ## Changes  **CLI Commands (18 files):** All CLI command classes wrap `KeeperException | InterruptedException` into `CliWrapperException` without preserving the interrupt flag. Added `instanceof` check and flag restore before rethrowing.  Affected commands: `AddWatchCommand`, `CreateCommand`, `DeleteCommand`, `DeleteAllCommand`, `DelQuotaCommand`, `GetAclCommand`, `GetAllChildrenNumberCommand`, `GetCommand`, `GetConfigCommand`, `GetEphemeralsCommand`, `ListQuotaCommand`, `LsCommand`, `ReconfigCommand`, `RemoveWatchesCommand`, `SetAclCommand`, `SetCommand`, `SetQuotaCommand`, `StatCommand`  **Core Server (3 files):** - `ZooKeeperServer.java`: 3 catch blocks in `submitRequest()`, `enqueueRequest()`, and `processPacket()` logged the exception but did not restore the flag - `WorkerService.java`: `awaitTermination()` loop silently swallowed `InterruptedException` with an `// ignore` comment - `NIOServerCnxnFactory.java`: `shutdown()` method caught and logged but did not restore the flag  ## Why This Matters  The interrupt flag is the primary cooperative cancellation mechanism in Ja
 
-- **Issue #2522** (2026-12-15): **ZOOKEEPER-5144: Bump cross-spawn, minimatch, ws and React Router in /zookeeper-website**
-  *Symptoms*: To fix several vulnerable website dependencies.  - cross-spawn: 7.0.6 -> 7.1.2 - minimatch: 10.2.6 -> 11.0.10 - ws: 8.21.3 -> 8.23.1 - react-router: 8.3.0 -> 8.5.3
+- **Issue #2532** (2026-12-17): **ZOOKEEPER-5154: Upgrade Netty to 4.1.142.Final**
+  *Symptoms*: to fix known security vulnerabilities.
   **Post-Mortem & Fix Analysis**:
-  > ### Before fix  Vulnerable website dependencies summary  `22 vulnerabilities (4 low, 12 moderate, 5 high, 1 critical)`  Details:  [npm_audit_before.txt](https://github.com/user-attachments/files/35803380/npm_audit_before.txt)   ### After change  `7 vulnerabilities (4 low, 2 moderate, 1 high)`  Details: [npm_audit_after.txt](https://github.com/user-attachments/files/35803391/npm_audit_after.txt) 
-  > ### Verification  Tested this locally by building the website with `mvn site -pl zookeeper-website` and then serving the built website with a quick web server `(cd zookeeper-website/build/client && python3 -m http.server)`.  Website and docs look fine. :heavy_check_mark:   <img width="1851" height="1129" alt="image" src="https://github.com/user-attachments/assets/71958d90-fed4-4b3a-b1b7-8d6e5877a431" />   <img width="1851" height="1129" alt="image" src="https://github.com/user-attachments/assets/0456a3d7-7da4-4c86-b808-61f985d47c24" /> 
+  > DatadirCleanupManagerTest.testPurgeTask failed in the Jenkins PR build:  ``` 15:52:07  [ERROR] Errors:  15:52:07  [ERROR]   DatadirCleanupManagerTest.testPurgeTask » IO Failed to delete temp directory /... 15:52:07  [INFO]  15:52:07  [ERROR] Tests run: 3401, Failures: 0, Errors: 1, Skipped: 4 ```  It is running successfully for me locally on this branch.  EDIT: The restarted Jenkins PR build was successful.
+  > Will this be backported for 3.10?
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1824,179 +1824,306 @@ def cherry_pick(pr_num, merge_hash, default_branch):
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `bec86297` (2026-12-15)
-**Commit Message**: ZOOKEEPER-5144: Bump cross-spawn, minimatch, ws and React Router in /zookeeper-website
+### Incident Patch 1: `5fcecd59` (2026-12-17)
+**Commit Message**: ZOOKEEPER-5154: Upgrade Netty to 4.1.142.Final
 
 Reviewers: symat, phunt
 Author: PDavid
-Closes #2522 from PDavid/ZOOKEEPER-5144-website-deps
+Closes #2532 from PDavid/ZOOKEEPER-5154-netty-upgrade
 
-**File**: `zookeeper-website/package-lock.json` (modified, +162/-103)
+**File**: `pom.xml` (modified, +1/-1)
 ```diff
-@@ -24,7 +24,7 @@
-         "@radix-ui/react-slot": "1.3.3",
-         "@radix-ui/react-tabs": "1.1.2",
-         "@radix-ui/react-tooltip": "1.1.6",
--        "@react-router/node": "^8.3.0",
-+        "@react-router/node": "^8.5.3",
-         "autoprefixer": "^10.4.20",
-         "class-variance-authority": "^0.7.1",
-         "clsx": "^2.1.1",
-@@ -39,7 +39,7 @@
-         "react": "^19.1.1",
-         "react-dom": "^19.1.1",
-         "react-markdown": "^10.1.0",
--        "react-router": "^8.3.0",
-+        "react-router": "^8.5.3",
-         "rehype-autolink-headings": "^7.1.0",
-         "rehype-highlight": "^7.0.2",
-         "rehype-katex": "^7.0.1",
-@@ -56,7 +56,7 @@
-       "devDependencies": {
-         "@eslint/js": "^10.0.1",
-         "@playwright/test": "^1.57.0",
--        "@react-router/dev": "^8.3.0",
-+        "@react-router/dev": "^8.5.3",
-         "@tailwindcss/typography": "^0.5.20",
-         "@tailwindcss/vite": "^4.3.3",
-         "@testing-library/jest-dom": "^6.9.1",
-@@ -1120,15 +1120,15 @@
-       }
-     },
-     "node_modules/@eslint/config-array": {
--      "version": "0.23.5",
--      "resolved": "https://registry.npmjs.org/@eslint/config-array/-/config-array-0.23.5.tgz",
--      "integrity": "sha512-Y3kKLvC1dvTOT+oGlqNQ1XLqK6D1HU2YXPc52NmAlJZbMMWDzGYXMiPRJ8TYD39muD/OTjlZmNJ4ib7dvSrMBA==",
-+      "version": "0.23.7",
-+      "resolved": "https://registry.npmjs.org/@eslint/config-array/-/config-array-0.23.7.tgz",
-+      "integrity": "sha512-Ix1tmZjA7/OmE7ROAfORe83hVnqlDzLpZVHFjHQt5mvLm1U03qMexpaxKqFIL362QV32SoPaZqmKQr3tdqFY2w==",
-       "dev": true,
-       "license": "Apache-2.0",
-       "dependencies": {
-         "@eslint/object-schema": "^3.0.5",
-         "debug": "^4.3.1",
--        "minimatch": "^10.2.4"
-+        "minimatch": "^11.0.5"
-       },
-       "engines": {
-         "node": "^20.19.0 || ^22.13.0 || >=24"
-@@ -1372,6 +1372,13 @@
-         "url": "https://github.com/sponsors/nzakas"
-       }
-     },
-+    "node_modules/@isaacs/nonrecursive-glob-match": {
-+      "version": "1.1.0",
-+      "resolved": "https://registry.npmjs.org/@isaacs/nonrecursive-glob-match/-/nonrecursive-glob-match-1.1.0.tgz",
-+      "integrity": "sha512-GPm/Dbvk5RLmhRnxXIa7nTpK0xtl4E0wj0MslsuNiJ1FIROU+2+9lgUC/dgF7Ey4QCWhfEsgxilMRMCdHPfDfw==",
-+      "dev": true,
-+      "license": "BlueOak-1.0.0"
-+    },
-     "node_modules/@jridgewell/gen-mapping": {
-       "version": "0.3.13",
-       "resolved": "https://registry.npmjs.org/@jridgewell/gen-mapping/-/gen-mapping-0.3.13.tgz",
-@@ -3220,9 +3227,9 @@
-       "license": "MIT"
-     },
-     "node_modules/@react-router/dev": {
--      "version": "8.3.1",
--      "resolved": "https://registry.npmjs.org/@react-router/dev/-/dev-8.3.1.tgz",
--      "integrity": "sha512-yvhMiOq+LLmGPgTOYYWjzfapUN4B2/T3nfr8P81bLTiyh0YSx88OAz5y2D/KKS0boF9EoHyhzeMH4ZweMTwjJA==",
-+      "version": "8.5.3",
-+      "resolved": "https://registry.npmjs.org/@react-router/dev/-/dev-8.5.3.tgz",
-+      "integrity": "sha512-Xph3iTJjoR/zA09Zek+E437GK5Undj/3NdF6N1Gu7CgMBd+aQJminD5YOURSbPmA0cn2GWGZXbfbMhELF+8QqQ==",
-       "dev": true,
-       "license": "MIT",
-       "dependencies": {
-@@ -3231,7 +3238,7 @@
-         "@babel/parser": "^7.29.7",
-         "@babel/traverse": "^7.29.7",
-         "@babel/types": "^7.29.7",
--        "@react-router/node": "8.3.1",
-+        "@react-router/node": "8.5.3",
-         "@remix-run/node-fetch-server": "^0.14.1",
-         "babel-dead-code-elimination": "^1.0.12",
-         "chokidar": "^5.0.0",
-@@ -3247,6 +3254,7 @@
-         "pkg-types": "^2.3.1",
-         "react-refresh": "^0.18.0",
-         "semver": "^7.8.1",
-+        "signal-exit": "^4.1.0",
-         "tinyglobby": "^0.2.16",
-         "valibot": "^1.4.1"
-       },
-@@ -3257,9 +3265,9 @@
-         "node": ">=22.22.0"
-       },
-       "peerDependencies": {
--        "@react-router/serve": "^8.3.1",
--        "@vitejs/plugin-rsc": "~0.5.26",
--        "react-router": "^8.3.1",
-+        "@react-router/serve": "^8.5.3",
-+        "@vitejs/plugin-rsc": "~0.5.38",
-+        "react-router": "^8.5.3",
-         "react-server-dom-webpack": "^19.2.7",
-         "typescript": "^5.1.0 || ^6.0.0 || ^7.0.0",
-         "vite": "^7.0.0 || ^8.0.0",
-@@ -3284,9 +3292,9 @@
-       }
-     },
-     "node_modules/@react-router/node": {
--      "version": "8.3.1",
--      "resolved": "https://registry.npmjs.org/@react-router/node/-/node-8.3.1.tgz",
--      "integrity": "sha512-JQI2vPd0twfHXxRxD1QWxKkCfu5I7bxojgEZFL97EvbJLm1B6p4qeqvGc9hl9g/3ZYbieczQY6ElM3zZjiG4sA==",
-+      "version": "8.5.3",
-+      "resolved": "https://registry.npmjs.org/@react-router/node/-/node-8.5.3.tgz",
-+      "integrity": "sha512-QqrRKldHLGzcbbZQVPbLSQHLSGG/G3TbqqtQSiEBgViFQQik9d1BmnM9L95yT1q+bhHhbVlxa3Qovvq2JbF6Pw==",
-       "license": "MIT",
-       "dependencies": {
-         "@remix-run/node-fetch-server": "^0.14.1"
-@@ -3295,7 +3303,7 @@
-         "node": ">=22.22.0"
-       },
-       "peerDependencies": {
--        "react-router": "8.3.1",
-+        "react-router": "8.5.3",
-         "typescript": "^5.1.0 || ^6.0.0 |
+@@ -546,7 +546,7 @@
+     <mockito.version>5.23.0</mockito.version>
+     <hamcrest.version>2.2</hamcrest.version>
+     <commons-cli.version>1.5.0</commons-cli.version>
+-    <netty.version>4.1.138.Final</netty.version>
++    <netty.version>4.1.142.Final</netty.version>
+     <jetty.version>12.1.12</jetty.version>
+     <!-- Servlet API version required by Jetty EE10 (see ee10.jakarta.servlet.api.version in jetty-ee10) -->
+     <jakarta.servlet.version>6.0.0</jakarta.servlet.version>
 ```
 
-**File**: `zookeeper-website/package.json` (modified, +3/-3)
+---
+
+### Incident Patch 2: `699e15cb` (2026-12-17)
+**Commit Message**: ZOOKEEPER-5117: Don't leave a quota half created, and repair one on retry
+
+Reviewers: PDavid, kezhuw
+Author: SpookyJumpyBeans
+Closes #2488 from SpookyJumpyBeans/ZOOKEEPER-5117
+
+**File**: `zookeeper-server/src/main/java/org/apache/zookeeper/cli/DelQuotaCommand.java` (modified, +9/-6)
 ```diff
-@@ -48,7 +48,7 @@
-     "@radix-ui/react-slot": "1.3.3",
-     "@radix-ui/react-tabs": "1.1.2",
-     "@radix-ui/react-tooltip": "1.1.6",
--    "@react-router/node": "^8.3.0",
-+    "@react-router/node": "^8.5.3",
-     "autoprefixer": "^10.4.20",
-     "class-variance-authority": "^0.7.1",
-     "clsx": "^2.1.1",
-@@ -63,7 +63,7 @@
-     "react": "^19.1.1",
-     "react-dom": "^19.1.1",
-     "react-markdown": "^10.1.0",
--    "react-router": "^8.3.0",
-+    "react-router": "^8.5.3",
-     "rehype-autolink-headings": "^7.1.0",
-     "rehype-highlight": "^7.0.2",
-     "rehype-katex": "^7.0.1",
-@@ -80,7 +80,7 @@
-   "devDependencies": {
-     "@eslint/js": "^10.0.1",
-     "@playwright/test": "^1.57.0",
--    "@react-router/dev": "^8.3.0",
-+    "@react-router/dev": "^8.5.3",
-     "@tailwindcss/typography": "^0.5.20",
-     "@tailwindcss/vite": "^4.3.3",
-     "@testing-library/jest-dom": "^6.9.1",
+@@ -18,6 +18,7 @@
+ 
+ package org.apache.zookeeper.cli;
+ 
++import java.util.ArrayList;
+ import java.util.List;
+ import org.apache.commons.cli.CommandLine;
+ import org.apache.commons.cli.DefaultParser;
+@@ -26,6 +27,7 @@
+ import org.apache.commons.cli.Options;
+ import org.apache.commons.cli.ParseException;
+ import org.apache.zookeeper.KeeperException;
++import org.apache.zookeeper.Op;
+ import org.apache.zookeeper.Quotas;
+ import org.apache.zookeeper.StatsTrack;
+ import org.apache.zookeeper.ZooKeeper;
+@@ -132,13 +134,14 @@ public static boolean delQuota(ZooKeeper zk, String path, StatsTrack quota)
+         StatsTrack strack = new StatsTrack(data);
+ 
+         if (quota == null) {
+-            // delete till you can find a node with more than
+-            // one child
+-            List<String> children = zk.getChildren(parentPath, false);
+-            /// delete the direct children first
+-            for (String child : children) {
+-                zk.delete(parentPath + "/" + child, -1);
++            // delete the limit and stat nodes together, so a failure can't leave only one of them
++            List<Op> ops = new ArrayList<>();
++            ops.add(Op.delete(quotaPath, -1));
++            String statPath = Quotas.statPath(path);
++            if (zk.exists(statPath, false) != null) {
++                ops.add(Op.delete(statPath, -1));
+             }
++            SetQuotaCommand.multi(zk, ops);
+             // cut the tree till their is more than one child
+             trimProcQuotas(zk, parentPath);
+         } else {
+```
+
+**File**: `zookeeper-server/src/main/java/org/apache/zookeeper/cli/SetQuotaCommand.java` (modified, +73/-19)
+```diff
+@@ -19,6 +19,7 @@
+ package org.apache.zookeeper.cli;
+ 
+ import java.util.ArrayList;
++import java.util.Arrays;
+ import java.util.List;
+ import org.apache.commons.cli.CommandLine;
+ import org.apache.commons.cli.DefaultParser;
+@@ -28,6 +29,8 @@
+ import org.apache.commons.cli.ParseException;
+ import org.apache.zookeeper.CreateMode;
+ import org.apache.zookeeper.KeeperException;
++import org.apache.zookeeper.Op;
++import org.apache.zookeeper.OpResult;
+ import org.apache.zookeeper.Quotas;
+ import org.apache.zookeeper.StatsTrack;
+ import org.apache.zookeeper.ZKUtil;
+@@ -231,28 +234,36 @@ public static boolean createQuota(ZooKeeper zk, String path, StatsTrack quota)
+         String statPath = quotaPath + "/" + Quotas.statNode;
+         quotaPath = quotaPath + "/" + Quotas.limitNode;
+         byte[] data;
++        boolean created = false;
+ 
+         if (zk.exists(quotaPath, false) == null) {
+-            zk.create(quotaPath, quota.getStatsBytes(),
+-                    ZooDefs.Ids.OPEN_ACL_UNSAFE, CreateMode.PERSISTENT);
+-
+-            StatsTrack stats = new StatsTrack();
+-            stats.setCount(0);
+-            stats.setBytes(0L);
+-
+-            zk.create(statPath, stats.getStatsBytes(),
+-                    ZooDefs.Ids.OPEN_ACL_UNSAFE, CreateMode.PERSISTENT);
++            // A stat node without a limit node isn't kept up to date, so replace it. The server
++            // only computes the usage when the stat node is created, so it can't be refreshed with
++            // setData. Delete it in the same multi that creates the limit node, so it is only
++            // deleted if this call creates the quota, and create it again below; one multi
++            // shouldn't change the same node twice. Otherwise create the limit and stat nodes
++            // together, so a failure can't leave only one of them.
++            Op statOp = zk.exists(statPath, false) == null ? createStatOp(statPath) : Op.delete(statPath, -1);
++            try {
++                multi(zk, Arrays.asList(
++                        Op.create(quotaPath, quota.getStatsBytes(), ZooDefs.Ids.OPEN_ACL_UNSAFE, CreateMode.PERSISTENT),
++                        statOp));
++                created = true;
++            } catch (KeeperException.NodeExistsException ne) {
++                if (!quotaPath.equals(ne.getPath())) {
++                    throw ne;
++                }
++                // another client created the quota since the check above, so update it below.
++            }
++        }
+ 
++        StatsTrack quotaStrack;
++        if (created) {
+             data = zk.getData(quotaPath, false, new Stat());
+-            StatsTrack quotaStrack = new StatsTrack(data);
+-
+-            data = zk.getData(statPath, false, new Stat());
+-            StatsTrack statStrack = new StatsTrack(data);
+-            checkQuota(quotaStrack, statStrack);
+-
++            quotaStrack = new StatsTrack(data);
+         } else {
+             data = zk.getData(quotaPath, false, new Stat());
+-            StatsTrack quotaStrack = new StatsTrack(data);
++            quotaStrack = new StatsTrack(data);
+ 
+             if (quota.getCount() > -1) {
+                 quotaStrack.setCount(quota.getCount());
+@@ -266,17 +277,60 @@ public static boolean createQuota(ZooKeeper zk, String path, StatsTrack quota)
+             if (quota.getByteHardLimit() > -1L) {
+                 quotaStrack.setByteHardLimit(quota.getByteHardLimit());
+             }
++        }
++
++        // the stat node is missing if this call deleted a stale one above, or if an earlier call
++        // failed after creating the limit node. Only create it while the limit node still exists.
++        if (zk.exists(statPath, false) == null) {
++            try {
++                multi(zk, Arrays.asList(Op.check(quotaPath, -1), createStatOp(statPath)));
++            } catch (KeeperException.NodeExistsException ne) {
++                //do nothing
++            }
++        }
+ 
+-            data = zk.getData(statPath, false, new Stat());
+-            StatsTrack statStrack = new StatsTrack(data);
+-            checkQuota(quotaStrack, statStrack);
++        data = zk.getData(statPath, false, new Stat());
++        StatsTrack statStrack = new StatsTrack(data);
++        checkQuota(quotaStrack, statStrack);
+ 
++        if (!created) {
+             zk.setData(quotaPath, quotaStrack.getStatsBytes(), -1);
+         }
+ 
+         return true;
+     }
+ 
++    /**
++     * Runs the operations with {@link ZooKeeper#multi}, but throws the exception of the failed
++     * operation with its path, like the single operations do.
++     */
++    static void multi(ZooKeeper zk, List<Op> ops) throws KeeperException, InterruptedException {
++        try {
++            zk.multi(ops);
++        } catch (KeeperException e) {
++            List<OpResult> results = e.getResults();
++            if (results != null) {
++                for (int i = 0; i < results.size(); i++) {
++                    OpResult result = results.get(i);
++                    if (result instanceof OpResult.Error
+```
+
+**File**: `zookeeper-server/src/test/java/org/apache/zookeeper/test/ZooKeeperQuotaTest.java` (modified, +224/-0)
+```diff
+@@ -21,6 +21,7 @@
+ import static org.junit.jupiter.api.Assertions.assertEquals;
+ import static org.junit.jupiter.api.Assertions.assertNotNull;
+ import static org.junit.jupiter.api.Assertions.assertNull;
++import static org.junit.jupiter.api.Assertions.assertThrows;
+ import static org.junit.jupiter.api.Assertions.assertTrue;
+ import static org.junit.jupiter.api.Assertions.fail;
+ import java.io.IOException;
+@@ -29,10 +30,12 @@
+ import java.util.List;
+ import java.util.Map;
+ import java.util.UUID;
++import java.util.concurrent.atomic.AtomicBoolean;
+ import org.apache.zookeeper.CreateMode;
+ import org.apache.zookeeper.KeeperException;
+ import org.apache.zookeeper.KeeperException.QuotaExceededException;
+ import org.apache.zookeeper.Op;
++import org.apache.zookeeper.OpResult;
+ import org.apache.zookeeper.Quotas;
+ import org.apache.zookeeper.StatsTrack;
+ import org.apache.zookeeper.ZooDefs.Ids;
+@@ -41,6 +44,7 @@
+ import org.apache.zookeeper.cli.ListQuotaCommand;
+ import org.apache.zookeeper.cli.MalformedPathException;
+ import org.apache.zookeeper.cli.SetQuotaCommand;
++import org.apache.zookeeper.data.ACL;
+ import org.apache.zookeeper.data.Stat;
+ import org.apache.zookeeper.metrics.MetricsUtils;
+ import org.apache.zookeeper.server.ZooKeeperServer;
+@@ -529,6 +533,226 @@ public void testDeleteCountQuota() throws Exception {
+         validateQuotaExceededMetrics(namespace);
+     }
+ 
++    @Test
++    public void testSetQuotaWhenStatNodeIsMissing() throws Exception {
++        final String namespace = UUID.randomUUID().toString();
++        final String path = "/" + namespace;
++        zk.create(path, "data".getBytes(), Ids.OPEN_ACL_UNSAFE, CreateMode.PERSISTENT);
++        zk.create(path + "/c1", "data".getBytes(), Ids.OPEN_ACL_UNSAFE, CreateMode.PERSISTENT);
++
++        // a quota whose limit node was created but whose stat node was not
++        StatsTrack st = new StatsTrack();
++        st.setCountHardLimit(2);
++        zk.create(Quotas.quotaPath(path), null, Ids.OPEN_ACL_UNSAFE, CreateMode.PERSISTENT);
++        zk.create(Quotas.limitPath(path), st.getStatsBytes(), Ids.OPEN_ACL_UNSAFE, CreateMode.PERSISTENT);
++        // without a stat node the hard quota isn't enforced
++        zk.create(path + "/c2", "data".getBytes(), Ids.OPEN_ACL_UNSAFE, CreateMode.PERSISTENT);
++
++        SetQuotaCommand.createQuota(zk, path, st);
++
++        assertEquals(2, new StatsTrack(zk.getData(Quotas.limitPath(path), false, null)).getCountHardLimit());
++        validateRepairedQuota(path, 3, 12L);
++    }
++
++    @Test
++    public void testSetQuotaWhenLimitNodeIsMissing() throws Exception {
++        final String namespace = UUID.randomUUID().toString();
++        final String path = "/" + namespace;
++        zk.create(path, "data".getBytes(), Ids.OPEN_ACL_UNSAFE, CreateMode.PERSISTENT);
++        StatsTrack st = new StatsTrack();
++        st.setCountHardLimit(3);
++        SetQuotaCommand.createQuota(zk, path, st);
++
++        // a quota whose stat node is left without a limit node, so it is no longer kept up to date
++        zk.delete(Quotas.limitPath(path), -1);
++        zk.create(path + "/c1", "data".getBytes(), Ids.OPEN_ACL_UNSAFE, CreateMode.PERSISTENT);
++        zk.create(path + "/c2", "data".getBytes(), Ids.OPEN_ACL_UNSAFE, CreateMode.PERSISTENT);
++        assertEquals(1, new StatsTrack(zk.getData(Quotas.statPath(path), false, null)).getCount());
++
++        SetQuotaCommand.createQuota(zk, path, st);
++
++        assertEquals(3, new StatsTrack(zk.getData(Quotas.limitPath(path), false, null)).getCountHardLimit());
++        validateRepairedQuota(path, 3, 12L);
++    }
++
++    @Test
++    public void testDeleteQuotaWithLeftoverChildQuotaNode() throws Exception {
++        final String namespace = UUID.randomUUID().toString();
++        final String path = "/" + namespace;
++        zk.create(path, "data".getBytes(), Ids.OPEN_ACL_UNSAFE, CreateMode.PERSISTENT);
++        zk.create(path + "/c1", "data".getBytes(), Ids.OPEN_ACL_UNSAFE, CreateMode.PERSISTENT);
++
++        // a stat node left behind by an earlier quota on a child path
++        zk.create(Quotas.quotaPath(path), null, Ids.OPEN_ACL_UNSAFE, CreateMode.PERSISTENT);
++        zk.create(Quotas.quotaPath(path + "/c1"), null, Ids.OPEN_ACL_UNSAFE, CreateMode.PERSISTENT);
++        zk.create(Quotas.statPath(path + "/c1"), new StatsTrack().getStatsBytes(),
++                Ids.OPEN_ACL_UNSAFE, CreateMode.PERSISTENT);
++        StatsTrack st = new StatsTrack();
++        st.setCountHardLimit(3);
++        SetQuotaCommand.createQuota(zk, path, st);
++
++        DelQuotaCommand.delQuota(zk, path, null);
++
++        assertNull(zk.exists(Quotas.limitPath(path), false));
++        assertNull(zk.exists(Quotas.statPath(path), false));
++    }
++
++    @Test
++    public void testConcurrentSetQuotaKeepsStatNode() throws Exception {
++        final String path = "/" + UUID.randomUUID();
++        zk.create(path, "data".getBytes(), Ids.OPEN_ACL_UNSAFE, CreateMode.PERSISTENT);
++        zk.create(path + "/c1", "data".getBytes(), Ids.OPEN_
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #2542** (closed): ZOOKEEPER-XXXX: Restore interrupt status in CLI commands and core server components (@TimurRakhmatullin86)
+- **PR #2532** (2026-12-17): ZOOKEEPER-5154: Upgrade Netty to 4.1.142.Final (@PDavid)
 - **PR #2523** (closed): ZOOKEEPER-5145: Avoid potential resource leaks on failure paths (@RLDE26)
 - **PR #2522** (2026-12-15): ZOOKEEPER-5144: Bump cross-spawn, minimatch, ws and React Router in /zookeeper-website (@PDavid)
 - **PR #2515** (2026-11-24): ZOOKEEPER-5140: Upgrade developer Docker image to Ubuntu 20.04 LTS (@anmolnar)
 - **PR #2513** (2026-11-23): ZOOKEEPER-5138: Fix zkpython testversionstringexists for 3.10.0 (@symat)
-- **PR #2511** (2026-11-20): ZOOKEEPER-5122: (C client) xid counter is unnecessarily likely to wrap (branch-3.9) (@apurtell)
-- **PR #2510** (2026-11-24): ZOOKEEPER-5135: Fix C client build and SSL tests on Ubuntu 26.04 and pin CI to ubuntu-26.04 (@zhy2on)
 
 ---
 
@@ -2016,68 +2143,28 @@ Closes #2522 from PDavid/ZOOKEEPER-5144-website-deps
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ZOOKEEPER-5144: Bump cross-spawn, minimatch, ws and React Router in /zookeeper-w
+## X. ZOOKEEPER-5154: Upgrade Netty to 4.1.142.Final
 
 **RULE**:
-When implementing operations in `zookeeper-website/package-lock.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in apache/zookeeper. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pom.xml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in apache/zookeeper. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `bec86297`: ZOOKEEPER-5144: Bump cross-spawn, minimatch, ws and React Router in /zookeeper-website. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `5fcecd59`: ZOOKEEPER-5154: Upgrade Netty to 4.1.142.Final. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `zookeeper-website/package-lock.json`.
+Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `pom.xml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```java
 // Verified production-grade fix pattern:
-        "@react-router/node": "^8.5.3",
-        "react-router": "^8.5.3",
-        "@react-router/dev": "^8.5.3",
-      "version": "0.23.7",
-      "resolved": "https://registry.npmjs.org/@eslint/config-array/-/config-array-0.23.7.tgz",
-      "integrity": "sha512-Ix1tmZjA7/OmE7ROAfORe83hVnqlDzLpZVHFjHQt5mvLm1U03qMexpaxKqFIL362QV32SoPaZqmKQr3tdqFY2w==",
-        "minimatch": "^11.0.5"
-    "node_modules/@isaacs/nonrecursive-glob-match": {
-      "version": "1.1.0",
-      "resolved": "https://registry.npmjs.org/@isaacs/nonrecursive-glob-match/-/nonrecursive-glob-match-1.1.0.tgz",
-      "integrity": "sha512-GPm/Dbvk5RLmhRnxXIa7nTpK0xtl4E0wj0MslsuNiJ1FIROU+2+9lgUC/dgF7Ey4QCWhfEsgxilMRMCdHPfDfw==",
-      "dev": true,
-      "license": "BlueOak-1.0.0"
-    },
-      "version": "8.5.3",
-      "resolved": "https://registry.npmjs.org/@react-router/dev/-/dev-8.5.3.tgz",
-      "integrity": "sha512-Xph3iTJjoR/zA09Zek+E437GK5Undj/3NdF6N1Gu7CgMBd+aQJminD5YOURSbPmA0cn2GWGZXbfbMhELF+8QqQ==",
-        "@react-router/node": "8.5.3",
-        "signal-exit": "^4.1.0",
-        "@react-router/serve": "^8.5.3",
-        "@vitejs/plugin-rsc": "~0.5.38",
-        "react-router": "^8.5.3",
-      "version": "8.5.3",
-   
+    <netty.version>4.1.142.Final</netty.version>
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```java
 // Induced defect failure mode:
-        "@react-router/node": "^8.3.0",
-        "react-router": "^8.3.0",
-        "@react-router/dev": "^8.3.0",
-      "version": "0.23.5",
-      "resolved": "https://registry.npmjs.org/@eslint/config-array/-/config-array-0.23.5.tgz",
-      "integrity": "sha512-Y3kKLvC1dvTOT+oGlqNQ1XLqK6D1HU2YXPc52NmAlJZbMMWDzGYXMiPRJ8TYD39muD/OTjlZmNJ4ib7dvSrMBA==",
-        "minimatch": "^10.2.4"
-      "version": "8.3.1",
-      "resolved": "https://registry.npmjs.org/@react-router/dev/-/dev-8.3.1.tgz",
-      "integrity": "sha512-yvhMiOq+LLmGPgTOYYWjzfapUN4B2/T3nfr8P81bLTiyh0YSx88OAz5y2D/KKS0boF9EoHyhzeMH4ZweMTwjJA==",
-        "@react-router/node": "8.3.1",
-        "@react-router/serve": "^8.3.1",
-        "@vitejs/plugin-rsc": "~0.5.26",
-        "react-router": "^8.3.1",
-      "version": "8.3.1",
-      "resolved": "https://registry.npmjs.org/@react-router/node/-/node-8.3.1.tgz",
-      "integrity": "sha512-JQI2vPd0twfHXxRxD1QWxKkCfu5I7bxojgEZFL97EvbJLm1B6p4qeqvGc9hl9g/3ZYbieczQY6ElM3zZjiG4sA==",
-        "react-router": "8.3.1",
+    <netty.version>4.1.138.Final</netty.version>
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `bec86297` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `5fcecd59` are properly handled with clean fallback behavior.

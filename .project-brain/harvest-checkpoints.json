@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-17T18:30:18.200Z",
+  "last_updated": "2026-12-17T18:42:53.090Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3591,14 +3591,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-bitterbot-ai-bitterbot-desktop",
-      "content_hash": "7aceb33049ee24de17953b33f3f97f1140afd911119decaf1878d319a4a63395",
-      "verified_at": "2026-12-17T04:18:59.227Z",
+      "content_hash": "d453d1c40b6c3f98b28b8a3cd280f624b5743039582dd9fac0b055e74948274f",
+      "verified_at": "2026-12-17T18:42:53.090Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T04:18:59.227Z"
+      "last_updated": "2026-12-17T18:42:53.090Z"
     },
     "adobe/react-spectrum": {
       "repository": "adobe/react-spectrum",
@@ -7806,14 +7806,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-apache-zookeeper",
-      "content_hash": "b9fe6612dc074c1e97fe71dcdffad193abd8a1736c48a3ab12477097fc6faa61",
-      "verified_at": "2026-12-16T11:36:48.182Z",
+      "content_hash": "7a11e3b803a5a6bcf071f3b9e8304183184d8666a0315b071ef3d63c1b921cb9",
+      "verified_at": "2026-12-17T18:42:52.057Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T11:36:48.182Z"
+      "last_updated": "2026-12-17T18:42:52.058Z"
     },
     "primer/react": {
       "repository": "primer/react",
@@ -10401,14 +10401,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-gardener-gardener",
-      "content_hash": "4b865e8ebf6bcc258c8c87285d433d17e4797bf5c3555a095381edbbe55c2f70",
-      "verified_at": "2026-12-16T15:52:33.850Z",
+      "content_hash": "643e37facb3126f4a7c8295547062855b975d587ce438e066187fa2f56c2d674",
+      "verified_at": "2026-12-17T18:42:44.088Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T15:52:33.850Z"
+      "last_updated": "2026-12-17T18:42:44.088Z"
     },
     "NirDiamant/RAG_Techniques": {
       "repository": "NirDiamant/RAG_Techniques",
@@ -11526,14 +11526,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-msasikanth-twine",
-      "content_hash": "3ccfed2dcef9216ab503e4e77f3fd681590033239ad5a52fed9ec859a5ca13e7",
-      "verified_at": "2026-12-14T10:04:36.048Z",
+      "content_hash": "cd5e0bf33a0d43e5f0508d05c2979a3b40e9bafadd5e11ee538d8c3f3ce0de67",
+      "verified_at": "2026-12-17T18:42:41.199Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-14T10:04:36.048Z"
+      "last_updated": "2026-12-17T18:42:41.199Z"
     },
     "facebook/folly": {
       "repository": "facebook/folly",
@@ -17511,14 +17511,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-vercel-labs-agent-desktop",
-      "content_hash": "70d86e6e461591c935603dc636bb94f4d2e7e81d3eea6ad81e68b0ec1312947d",
-      "verified_at": "2026-12-16T02:54:23.790Z",
+      "content_hash": "b2713da22ca6b031c7254d8b2689e4b052ee9bcf5871440cfb78b702f3ee37cb",
+      "verified_at": "2026-12-17T18:42:36.022Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T02:54:23.790Z"
+      "last_updated": "2026-12-17T18:42:36.022Z"
     },
     "Efficient-Large-Model/Open-H3-Regenerate-2K": {
       "repository": "Efficient-Large-Model/Open-H3-Regenerate-2K",
@@ -19761,14 +19761,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-unsloth-inkling-2-mini-gguf",
-      "content_hash": "a0c86a20aee255a9623bf5d28afb8d3ee83878ddfcd143e92820b79c8e4b2f5b",
-      "verified_at": "2026-12-09T12:49:23.549Z",
+      "content_hash": "969814e337da5cb84673e5cc77acb0e706cd9667613f236a0bf6ad42e0e1af64",
+      "verified_at": "2026-12-17T18:42:33.380Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T12:49:23.549Z"
+      "last_updated": "2026-12-17T18:42:33.380Z"
     },
     "dosco/deeporg": {
       "repository": "dosco/deeporg",

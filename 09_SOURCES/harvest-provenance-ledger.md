@@ -19833,3 +19833,9 @@ Every entry in this ledger must capture:
 | `learn-github-touchlab-kampkit` | `https://github.com/touchlab/KaMPKit` | `168982d9` | Multi-dimensional audit evidence | 2026-12-17T18:30:11.493Z |
 | `learn-github-kube-rs-kube` | `https://github.com/kube-rs/kube` | `5bb9cab3` | Multi-dimensional audit evidence | 2026-12-17T18:30:12.048Z |
 | `learn-github-trinodb-trino` | `https://github.com/trinodb/trino` | `997d6bfc` | Multi-dimensional audit evidence | 2026-12-17T18:30:18.192Z |
+| `learn-huggingface-unsloth-inkling-2-mini-gguf` | `https://huggingface.co/unsloth/Inkling-2-Mini-GGUF` | `hf-unsloth` | Multi-dimensional audit evidence | 2026-12-17T18:42:33.361Z |
+| `learn-github-vercel-labs-agent-desktop` | `https://github.com/vercel-labs/agent-desktop` | `5cea3a7d` | Multi-dimensional audit evidence | 2026-12-17T18:42:36.011Z |
+| `learn-github-msasikanth-twine` | `https://github.com/msasikanth/twine` | `f2fa49ca` | Multi-dimensional audit evidence | 2026-12-17T18:42:41.188Z |
+| `learn-github-gardener-gardener` | `https://github.com/gardener/gardener` | `81e8b5a7` | Multi-dimensional audit evidence | 2026-12-17T18:42:44.075Z |
+| `learn-github-apache-zookeeper` | `https://github.com/apache/zookeeper` | `5fcecd59` | Multi-dimensional audit evidence | 2026-12-17T18:42:52.044Z |
+| `learn-github-bitterbot-ai-bitterbot-desktop` | `https://github.com/Bitterbot-AI/bitterbot-desktop` | `257f20c8` | Multi-dimensional audit evidence | 2026-12-17T18:42:53.080Z |

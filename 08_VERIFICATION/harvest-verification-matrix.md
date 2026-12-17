@@ -19800,3 +19800,9 @@
 | `CYCLE-20261217-9N35` | `2026-12-17T18:30:11.489Z` | `touchlab/KaMPKit` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14641` | Yes (`9b443dea...`) |
 | `CYCLE-20261217-9NII` | `2026-12-17T18:30:12.042Z` | `kube-rs/kube` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14642` | Yes (`9cde709f...`) |
 | `CYCLE-20261217-9S98` | `2026-12-17T18:30:18.188Z` | `trinodb/trino` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14643` | Yes (`b7d691a1...`) |
+| `CYCLE-20261217-PJIK` | `2026-12-17T18:42:33.356Z` | `unsloth/Inkling-2-Mini-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-unsloth-inkling-2-mini-gguf-learnings.md` | Yes (`969814e3...`) |
+| `CYCLE-20261217-PLK5` | `2026-12-17T18:42:36.005Z` | `vercel-labs/agent-desktop` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14644` | Yes (`b2713da2...`) |
+| `CYCLE-20261217-PPJZ` | `2026-12-17T18:42:41.183Z` | `msasikanth/twine` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14645` | Yes (`cd5e0bf3...`) |
+| `CYCLE-20261217-PRS6` | `2026-12-17T18:42:44.070Z` | `gardener/gardener` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14646` | Yes (`643e37fa...`) |
+| `CYCLE-20261217-PXXH` | `2026-12-17T18:42:52.037Z` | `apache/zookeeper` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14647` | Yes (`7a11e3b8...`) |
+| `CYCLE-20261217-PYQA` | `2026-12-17T18:42:53.074Z` | `Bitterbot-AI/bitterbot-desktop` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14648` | Yes (`d453d1c4...`) |

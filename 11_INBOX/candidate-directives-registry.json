@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-17T18:30:25.395Z",
+  "last_updated": "2026-12-17T18:43:00.638Z",
   "directives": [
     {
       "id": "CD-001",
@@ -161186,6 +161186,81 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-17",
       "domain_letter": "H"
+    },
+    {
+      "id": "CD-PLWL",
+      "directive_title": "install private file checks before the cursor overlay child",
+      "source_repo": "vercel-labs/agent-desktop",
+      "source_commit": "5cea3a7d",
+      "staged_file": "11_INBOX/candidate-directives/CD-PLWL-install-private-file-checks-before-the-cursor-overlay-child.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-17",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-Q4KD",
+      "directive_title": "Backfill articles for newly added feeds in FreshRSS and Miniflux sync",
+      "source_repo": "msasikanth-twine-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-Q4KD-backfill-articles-for-newly-added-feeds-in-freshrss-and-miniflux-sync.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-17",
+      "domain_letter": "J"
+    },
+    {
+      "id": "CD-PS4M",
+      "directive_title": "nil pointer in CheckPodCIDRsInNodes for single-stack shoots",
+      "source_repo": "gardener/gardener",
+      "source_commit": "81e8b5a7",
+      "staged_file": "11_INBOX/candidate-directives/CD-PS4M-nil-pointer-in-checkpodcidrsinnodes-for-single-stack-shoots.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-17",
+      "domain_letter": "L"
+    },
+    {
+      "id": "CD-PY9O",
+      "directive_title": "Upgrade Netty to 4.1.142.Final",
+      "source_repo": "apache/zookeeper",
+      "source_commit": "5fcecd59",
+      "staged_file": "11_INBOX/candidate-directives/CD-PY9O-upgrade-netty-to-4-1-142-final.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-17",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-PZ2Y",
+      "directive_title": "Make gateway setup cleanup and tarball fixtures portable on Windows",
+      "source_repo": "Bitterbot-AI/bitterbot-desktop",
+      "source_commit": "257f20c8",
+      "staged_file": "11_INBOX/candidate-directives/CD-PZ2Y-make-gateway-setup-cleanup-and-tarball-fixtures-portable-on-windows.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-17",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-Q2FV",
+      "directive_title": "windows): install private file checks before the cursor overlay child",
+      "source_repo": "vercel-labs-agent-desktop-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-Q2FV-windows-install-private-file-checks-before-the-cursor-overlay-child.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-17",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-REV-624F08",
+      "directive_title": "Backfill articles for newly added feeds in FreshRSS and Miniflux sync",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "msasikanth-twine",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-624F08-backfill-articles-for-newly-added-feeds-.md",
+      "staged_date": "2026-12-17"
     }
   ]
 }

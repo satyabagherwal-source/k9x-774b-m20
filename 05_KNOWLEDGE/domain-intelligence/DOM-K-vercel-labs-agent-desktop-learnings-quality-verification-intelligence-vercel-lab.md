@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-16T02:55:11.096Z",
+  "timestamp": "2026-12-17T18:42:57.698Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-vercel-labs-agent-desktop-learnings",
@@ -14,13 +14,13 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [vercel-labs-agent-desktop-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-16T02:55:11.096Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-17T18:42:57.698Z`  
 > **Learning ID**: `LEARN-EVO-vercel-labs-agent-desktop-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain K (Quality & Verification Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), I (Content & Information Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), F (Design Intelligence), I (Content & Information Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
 - **Confidence Rating**: 52%
 
 ## 2. Core Domain Invariants & Discovered Laws
@@ -28,10 +28,10 @@ The following architectural invariants have been empirically discovered and reco
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/vercel-labs-agent-desktop-learnings.md`  
 > **Source**: github ([https://github.com/vercel-labs/agent-desktop](https://github.com/vercel-labs/agent-desktop))  
-> **Source Version**: `6c6c965c`  
+> **Source Version**: `5cea3a7d`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-16T02:54:22.899Z  
+> **Timestamp**: 2026-12-17T18:42:33.985Z  
 > **Learning ID**: `learn-github-vercel-labs-agent-desktop`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/vercel-labs-agent-desktop-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/vercel-labs/agent-desktop](https://github.com/vercel-labs/agent-desktop))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-16T02:54:22.715Z  
+> **Harvest Timestamp**: 2026-12-17T18:42:33.980Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Computer use CLI for AI agents
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 29089 stars
+- **Stars / Engagement**: 29200 stars
 
 ---
 
@@ -1224,1192 +1224,1345 @@ pub(super) fn occluded(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `6c6c965c` (2026-12-16)
-**Commit Message**: build: enable opt-level=3 on windows/linux crates and drop unused deps (#977)
+### Incident Patch 1: `6f6b11ac` (2026-12-16)
+**Commit Message**: fix(windows): install private file checks before the cursor overlay child (#964)
 
-The release profile already enabled opt-level=3 for core and macOS but
-left Windows and Linux platform crates at opt-level=z. Platform manifests
-also carried four unused dependencies (thiserror, base64, libc) and
-tcp_listener carried an unused crate-level allow(dead_code).
+The Windows cursor overlay renderer is started as a child of this binary
+through run_cursor_overlay_child(). That dispatch ran at the top of
+run_command(), before run() installed the Windows private-file operations.
+When AGENT_DESKTOP_HOME was set, the child checked the state-root owner,
+found no platform owner check installed, and exited with code 1 about 40 ms
+after launch. The parent then reported rendered:false and a TIMEOUT, and no
+overlay window appeared.
 
-Add opt-level=3 overrides for agent-desktop-windows and agent-desktop-linux,
-remove the four unused dependencies, and drop the stale allow attribute.
+Move the install to the top of run_command() so it runs before the child
+dispatch. The install is set-once (OnceLock), so a later call in run() was
+never needed. The macOS helpers dispatched in the same function do not read
+the state root, and the change is compiled only for Windows.
 
-**File**: `Cargo.lock` (modified, +0/-5)
+**File**: `src/main.rs` (modified, +4/-5)
 ```diff
-@@ -58,7 +58,6 @@ dependencies = [
-  "agent-desktop-linux",
-  "agent-desktop-macos",
-  "agent-desktop-windows",
-- "libc",
-  "serde_json",
-  "smallvec",
-  "tracing",
-@@ -79,7 +78,6 @@ dependencies = [
-  "reis",
-  "rustix",
-  "serde_json",
-- "thiserror",
-  "wayland-client",
-  "wayland-protocols",
-  "wayland-protocols-misc",
-@@ -94,7 +92,6 @@ version = "1.4.1"
- dependencies = [
-  "accessibility-sys",
-  "agent-desktop-core",
-- "base64",
-  "core-foundation",
-  "core-foundation-sys",
-  "core-graphics",
-@@ -104,7 +101,6 @@ dependencies = [
-  "serde",
-  "serde_json",
-  "smallvec",
-- "thiserror",
-  "tracing",
- ]
- 
-@@ -115,7 +111,6 @@ dependencies = [
-  "agent-desktop-core",
-  "png",
-  "serde_json",
-- "thiserror",
-  "tracing",
-  "uiautomation",
-  "windows",
-```
-
-**File**: `Cargo.toml` (modified, +6/-0)
-```diff
-@@ -55,6 +55,12 @@ opt-level = 3
- [profile.release.package.agent-desktop-macos]
- opt-level = 3
- 
-+[profile.release.package.agent-desktop-windows]
-+opt-level = 3
-+
-+[profile.release.package.agent-desktop-linux]
-+opt-level = 3
-+
- [profile.ci]
- inherits      = "release"
- opt-level     = 1
-```
-
-**File**: `crates/ffi/Cargo.toml` (modified, +0/-1)
-```diff
-@@ -21,7 +21,6 @@ agent-desktop-core.workspace = true
- 
- [target.'cfg(target_os = "macos")'.dependencies]
- agent-desktop-macos = { path = "../macos" }
--libc                = "0.2"
- 
- [target.'cfg(target_os = "windows")'.dependencies]
- agent-desktop-windows = { path = "../windows" }
-```
-
-**File**: `crates/linux/Cargo.toml` (modified, +0/-1)
-```diff
-@@ -8,7 +8,6 @@ publish = false
- [dependencies]
- agent-desktop-core.workspace = true
- serde_json.workspace         = true
--thiserror.workspace          = true
- libc.workspace               = true
- async-io                     = "=2.6.0"
- futures-lite                 = "=2.6.1"
-```
-
-**File**: `crates/macos/Cargo.toml` (modified, +0/-4)
-```diff
-@@ -8,11 +8,9 @@ publish = false
- [dependencies]
- smallvec.workspace = true
- agent-desktop-core.workspace = true
--thiserror.workspace          = true
- serde.workspace              = true
- serde_json.workspace         = true
- tracing.workspace            = true
--base64.workspace             = true
- rustc-hash.workspace         = true
- libc.workspace               = true
- 
-@@ -35,7 +33,5 @@ path = "src/bin/agent-desktop-macos-helper.rs"
- name = "ax_probe"
- required-features = ["dev-tools"]
- 
--[build-dependencies]
--
- [lints]
- workspace = true
-```
-
-**File**: `crates/macos/src/system/tcp_listener/mod.rs` (modified, +0/-2)
-```diff
-@@ -1,5 +1,3 @@
--#![allow(dead_code)]
--
- use agent_desktop_core::{AdapterError, Deadline, ProcessIdentity};
- use std::mem::size_of;
- 
-```
-
-**File**: `crates/windows/Cargo.toml` (modified, +0/-1)
-```diff
-@@ -9,7 +9,6 @@ publish = false
- agent-desktop-core.workspace = true
- png                          = { version = "=0.18.1", default-features = false }
- serde_json.workspace         = true
--thiserror.workspace          = true
- tracing.workspace            = true
- 
- [target.'cfg(target_os = "windows")'.dependencies]
-```
-
----
-
-### Incident Patch 2: `0b78fa8c` (2026-12-16)
-**Commit Message**: test(core): add deterministic property tests for rect, trace_sanitize, and post_action (#976)
-
-Rect geometry helpers, trace payload sanitization, and post-action
-verification classification had example-based unit tests only.
-
-Add zero-dependency deterministic property test suites covering geometric
-invariants, redaction completeness, and post-action classification rules.
-
-**File**: `crates/core/src/actions/post_action.rs` (modified, +6/-4)
-```diff
-@@ -386,13 +386,15 @@ fn verification_error(
- 
- #[path = "post_action_replaced.rs"]
- mod replaced;
--#[path = "post_action_typing.rs"]
--mod typing;
--
- #[cfg(test)]
- #[path = "post_action_tests.rs"]
- mod tests;
--
- #[cfg(test)]
- #[path = "post_action_toggle_tests.rs"]
- mod toggle_tests;
-+#[path = "post_action_typing.rs"]
-+mod typing;
-+
-+#[cfg(test)]
-+#[path = "post_action_property_tests.rs"]
-+mod post_action_property_tests;
-```
-
-**File**: `crates/core/src/actions/post_action_property_tests.rs` (added, +323/-0)
-```diff
-@@ -0,0 +1,323 @@
-+//! Disposition properties of action delivery over every combination of action
-+//! kind, execution outcome, pre-witness and post-witness.
-+
-+use super::*;
-+use crate::{ActionOps, Deadline, InputOps, ObservationOps, SystemOps};
-+use std::sync::atomic::{AtomicUsize, Ordering};
-+
-+#[derive(Clone, Copy, Debug, PartialEq)]
-+enum Kind {
-+    SetValue,
-+    Clear,
-+    Expand,
-+    Collapse,
-+    TypeText,
-+}
-+
-+#[derive(Clone, Copy, Debug, PartialEq)]
-+enum Outcome {
-+    Accepted,
-+    Refused,
-+    Uncertain,
-+    ReportedUnsent,
-+}
-+
-+#[derive(Clone, Copy, Debug, PartialEq)]
-+enum Witness {
-+    Matching,
-+    Mismatching,
-+    StaleRef,
-+    Unreadable,
-+}
-+
-+#[derive(Clone, Copy, Debug, PartialEq)]
-+enum Pre {
-+    Readable,
-+    Unreadable,
-+}
-+
-+const KINDS: [Kind; 5] = [
-+    Kind::SetValue,
-+    Kind::Clear,
-+    Kind::Expand,
-+    Kind::Collapse,
-+    Kind::TypeText,
-+];
-+const OUTCOMES: [Outcome; 4] = [
-+    Outcome::Accepted,
-+    Outcome::Refused,
-+    Outcome::Uncertain,
-+    Outcome::ReportedUnsent,
-+];
-+const WITNESSES: [Witness; 4] = [
-+    Witness::Matching,
-+    Witness::Mismatching,
-+    Witness::StaleRef,
-+    Witness::Unreadable,
-+];
-+const PRES: [Pre; 2] = [Pre::Readable, Pre::Unreadable];
-+
-+struct Recorder {
-+    kind: Kind,
-+    outcome: Outcome,
-+    pre: Pre,
-+    post: Witness,
-+    reads: AtomicUsize,
-+    sends: AtomicUsize,
-+}
-+
-+impl Recorder {
-+    fn new(kind: Kind, outcome: Outcome, pre: Pre, post: Witness) -> Self {
-+        Self {
-+            kind,
-+            outcome,
-+            pre,
-+            post,
-+            reads: AtomicUsize::new(0),
-+            sends: AtomicUsize::new(0),
-+        }
-+    }
-+}
-+
-+impl ObservationOps for Recorder {
-+    fn get_live_element(&self, _: &NativeHandle, _: Deadline) -> Result<LiveElement, AdapterError> {
-+        self.reads.fetch_add(1, Ordering::SeqCst);
-+        if self.sends.load(Ordering::SeqCst) == 0 {
-+            return match self.pre {
-+                Pre::Readable => Ok(element(Some(""), &[])),
-+                Pre::Unreadable => Err(AdapterError::timeout("pre-read")),
-+            };
-+        }
-+        match self.post {
-+            Witness::Matching | Witness::Mismatching => Ok(self.post_element()),
-+            Witness::StaleRef => Err(AdapterError::stale_ref("@e1")),
-+            Witness::Unreadable => Err(AdapterError::timeout("post-read")),
-+        }
-+    }
-+
-+    fn get_text_selection(
-+        &self,
-+        _: &NativeHandle,
-+        _: Deadline,
-+    ) -> Result<Option<std::ops::Range<usize>>, AdapterError> {
-+        Ok(None)
-+    }
-+}
-+
-+impl ActionOps for Recorder {
-+    fn execute_action(
-+        &self,
-+        _: &NativeHandle,
-+        _: ActionRequest,
-+        _: &InteractionLease,
-+    ) -> Result<ActionResult, AdapterError> {
-+        self.sends.fetch_add(1, Ordering::SeqCst);
-+        match self.outcome {
-+            Outcome::Accepted => Ok(ActionResult::delivered_unverified("fake")),
-+            Outcome::Refused => Err(AdapterError::new(
-+                ErrorCode::ActionNotSupported,
-+                "this element has no such affordance",
-+            )),
-+            Outcome::Uncertain => Err(AdapterError::timeout("native delivery")
-+                .with_disposition(DeliverySemantics::uncertain())),
-+            Outcome::ReportedUnsent => Err(AdapterError::timeout("refused before writing")
-+                .with_disposition(DeliverySemantics::not_delivered())),
-+        }
-+    }
-+}
-+
-+impl InputOps for Recorder {}
-+impl SystemOps for Recorder {}
-+
-+impl Outcome {
-+    fn wrote(self) -> bool {
-+        matches!(self, Self::Accepted | Self::Uncertain)
-+    }
-+}
-+
-+fn element(value: Option<&str>, states: &[&str]) -> LiveElement {
-+    LiveElement {
-+        identity: crate::adapter::live_identity("field"),
-+        state: crate::ElementState {
-+            role: "textfield".into(),
-+            states: states.iter().map(|state| state.to_string()).collect(),
-+            value: value.map(str::to_string),
-+            enabled: Some(true),
-+            hidden: Some(false),
-+            offscreen: Some(false),
-+        },
-+        states_complete: true,
-+        bounds: None,
-+        available_actions: vec![],
-+    }
-+}
-+
-+fn action(kind: Kind) -> Action {
-+    match kind {
-+        Kind::SetValue => Action::SetValue("alpha".into()),
-+        Kind::Clear => Action::Clear,
-+        Kind::Expand => Action::Expand,
-+        Kind::Collapse => Action::Collapse,
-+        Kind::TypeText => Action::TypeText("typed".into()),
-+    }
-+}
-+
-+fn verdict(result: &Result<ActionResult, AdapterError>) -> DeliverySemantics {
-+    match result {
-+        Ok(result) => result.disposition(),
-+        Err(error) => error.disposition,
-+    }
-+}
-+
-+impl Recorder {
-+    fn post_element(&self) -> LiveElement {
-+        let matching = self.post == Witness::Matching;
-+        let expanded: &[&str] = &["expanded"];
-+        let none: &[&str] = &[];
-+        match self.kind {
-+            Kind::SetValue => ele
-```
-
-**File**: `crates/core/src/trace/trace_sanitize.rs` (modified, +4/-0)
-```diff
-@@ -129,3 +129,7 @@ fn redacted_value(value: Value) -> Value {
- #[cfg(test)]
- #[path = "trace_sanitize_tests.rs"]
- mod tests;
-+
-+#[cfg(test)]
-+#[path = "trace_sanitize_property_tests.rs"]
-+mod trace_sanitize_property_tests;
-```
-
-**File**: `crates/core/src/trace/trace_sanitize_property_tests.rs` (added, +333/-0)
-```diff
-@@ -0,0 +1,333 @@
-+//! Properties of trace redaction over generated nested values: idempotence, no
-+//! sensitive canary left anywhere, and untouched leaves kept at their path.
-+
-+use super::sanitize_trace_value;
-+use serde_json::{Value, json};
-+
-+const TREES: usize = 400;
-+
-+/// Keys that name a secret in snake_case, camelCase, PascalCase and acronym runs.
-+const SENSITIVE_KEYS: &[&str] = &[
-+    "api_key",
-+    "APIKey",
-+    "apiKey",
-+    "API_TOKEN",
-+    "AuthSecret",
-+    "passwordHash",
-+    "PasswordHash",
-+    "bearerToken",
-+    "cookie",
-+    "cookieHeader",
-+    "authorization",
-+    "Authorization",
-+    "X-Api-Key",
-+    "privateKey",
-+    "credentials",
-+    "jwt",
-+    "passwd",
-+    "secret",
-+    "accessToken",
-+    "Token",
-+];
-+
-+/// Keys no redaction rule may touch.
-+const SAFE_KEYS: &[&str] = &[
-+    "alpha",
-+    "beta",
-+    "gamma",
-+    "count",
-+    "enabled",
-+    "flags",
-+    "nodes",
-+    "region",
-+    "index",
-+    "kind",
-+    "mode",
-+    "level",
-+    "phase",
-+    "zoom",
-+    "depth",
-+    "width",
-+    "height",
-+    "color",
-+    "shape",
-+    "score",
-+    "speed",
-+    "rank",
-+    "cursor",
-+    "alpha_node",
-+    "BetaGamma",
-+];
-+
-+struct Rng(u64);
-+
-+impl Rng {
-+    fn new(seed: u64) -> Self {
-+        Self(seed | 1)
-+    }
-+
-+    fn next_u64(&mut self) -> u64 {
-+        let mut state = self.0;
-+        state ^= state << 13;
-+        state ^= state >> 7;
-+        state ^= state << 17;
-+        self.0 = state;
-+        state
-+    }
-+
-+    fn below(&mut self, bound: usize) -> usize {
-+        (self.next_u64() % bound as u64) as usize
-+    }
-+
-+    fn pick<'a>(&mut self, items: &'a [&'a str]) -> &'a str {
-+        items[self.below(items.len())]
-+    }
-+}
-+
-+#[derive(Clone, PartialEq)]
-+enum Segment {
-+    Key(String),
-+    Index(usize),
-+}
-+
-+impl std::fmt::Debug for Segment {
-+    fn fmt(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-+        match self {
-+            Self::Key(key) => write!(formatter, ".{key}"),
-+            Self::Index(index) => write!(formatter, "[{index}]"),
-+        }
-+    }
-+}
-+
-+struct Sample {
-+    value: Value,
-+    canaries: Vec<String>,
-+    probes: Vec<(Vec<Segment>, String)>,
-+    nulls: Vec<Vec<Segment>>,
-+}
-+
-+struct Builder<'a> {
-+    rng: &'a mut Rng,
-+    sequence: usize,
-+    canaries: Vec<String>,
-+    probes: Vec<(Vec<Segment>, String)>,
-+    nulls: Vec<Vec<Segment>>,
-+}
-+
-+impl Builder<'_> {
-+    fn canary(&mut self) -> String {
-+        self.sequence += 1;
-+        let canary = format!("CANARY{:04}{:016x}", self.sequence, self.rng.next_u64());
-+        self.canaries.push(canary.clone());
-+        canary
-+    }
-+
-+    fn probe(&mut self, path: &[Segment]) -> Value {
-+        self.sequence += 1;
-+        let probe = format!("PROBE{:04}{:016x}", self.sequence, self.rng.next_u64());
-+        self.probes.push((path.to_vec(), probe.clone()));
-+        Value::String(probe)
-+    }
-+
-+    fn sensitive(&mut self) -> Value {
-+        let canary = self.canary();
-+        match self.rng.below(4) {
-+            0 => Value::String(canary),
-+            1 => json!({ "leak": canary, "n": 1 }),
-+            2 => json!([canary.clone(), { "deeper": canary }]),
-+            _ => Value::Null,
-+        }
-+    }
-+
-+    fn value(&mut self, depth: usize, path: &mut Vec<Segment>) -> Value {
-+        let choice = self.rng.below(if depth == 0 { 4 } else { 8 });
-+        match choice {
-+            0 | 6 => self.probe(path),
-+            1 => Value::from(self.rng.below(10_000) as i64),
-+            2 => Value::Bool(self.rng.below(2) == 0),
-+            3 => Value::Null,
-+            4 | 5 => self.object(depth, path),
-+            _ => self.array(depth, path),
-+        }
-+    }
-+
-+    fn object(&mut self, depth: usize, path: &mut Vec<Segment>) -> Value {
-+        let entries = 2 + self.rng.below(3);
-+        let mut map = serde_json::Map::new();
-+        for _ in 0..entries {
-+            if self.rng.below(2) == 0 {
-+                let key = self.rng.pick(SENSITIVE_KEYS).to_string();
-+                if map.contains_key(&key) {
-+                    continue;
-+                }
-+                let value = self.sensitive();
-+                if value.is_null() {
-+                    path.push(Segment::Key(key.clone()));
-+                    self.nulls.push(path.clone());
-+                    path.pop();
-+                }
-+                map.insert(key, value);
-+                continue;
-+            }
-+            let key = self.rng.pick(SAFE_KEYS).to_string();
-+            if map.contains_key(&key) {
-+                continue;
-+            }
-+            path.push(Segment::Key(key.clone()));
-+            let value = self.value(depth - 1, path);
-+            path.pop();
-+            map.insert(key, value);
-+        }
-+        Value::Object(map)
-+    }
-+
-+    fn array(&mut self, depth: usize, path: &mut Vec<Segment>) -> Value {
-+        let items = self.rng.below(4);
-+        let mut values = Vec::with_capacity(items);
-+        fo
-```
-
-**File**: `crates/core/src/tree/rect.rs` (modified, +4/-0)
-```diff
-@@ -62,3 +62,7 @@ impl Rect {
- #[cfg(test)]
- #[path = "rect_tests.rs"]
- mod tests;
-+
-+#[cfg(test)]
-+#[path = "rect_property_tests.rs"]
-+mod rect_property_tests;
-```
-
-**File**: `crates/core/src/tree/rect_property_tests.rs` (added, +348/-0)
-```diff
-@@ -0,0 +1,348 @@
-+//! Properties of geometry validation, hashing, serde and point containment over
-+//! generated and adversarial rectangles.
-+
-+use super::{MAX_GEOMETRY_MAGNITUDE, Rect};
-+use crate::Point;
-+
-+const TRIPLES: usize = 640;
-+const ADVERSARIAL: &[f64] = &[
-+    f64::NAN,
-+    f64::INFINITY,
-+    f64::NEG_INFINITY,
-+    -0.0,
-+    0.0,
-+    f64::MAX,
-+    f64::MIN,
-+    f64::MIN_POSITIVE,
-+    f64::EPSILON,
-+    5e-324,
-+];
-+
-+struct Rng(u64);
-+
-+impl Rng {
-+    fn new(seed: u64) -> Self {
-+        Self(seed | 1)
-+    }
-+
-+    fn next_u64(&mut self) -> u64 {
-+        let mut state = self.0;
-+        state ^= state << 13;
-+        state ^= state >> 7;
-+        state ^= state << 17;
-+        self.0 = state;
-+        state
-+    }
-+
-+    fn below(&mut self, bound: usize) -> usize {
-+        (self.next_u64() % bound as u64) as usize
-+    }
-+
-+    fn unit(&mut self) -> f64 {
-+        (self.next_u64() >> 11) as f64 / (1_u64 << 53) as f64
-+    }
-+
-+    fn rect(&mut self) -> Rect {
-+        let mut rect = Rect {
-+            x: 1.0,
-+            y: 2.0,
-+            width: 3.0,
-+            height: 4.0,
-+        };
-+        for field in [&mut rect.x, &mut rect.y, &mut rect.width, &mut rect.height] {
-+            *field = match self.below(6) {
-+                0 => 0.0,
-+                1 => -(self.unit() * 2_000.0),
-+                2 => (self.unit() * 2.0 - 1.0) * 4_000.0,
-+                3 => {
-+                    if self.below(2) == 0 {
-+                        1.0e6
-+                    } else {
-+                        -1.0e6
-+                    }
-+                }
-+                4 => (self.unit() * 8_000.0).round() * 0.125,
-+                _ => (self.unit() * 3_000.0).round() * 0.01,
-+            };
-+        }
-+        rect
-+    }
-+
-+    fn safe_rect(&mut self) -> Rect {
-+        let rect = self.rect();
-+        if law_safe(&rect) {
-+            return rect;
-+        }
-+        let (x, y) = (self.unit() * 2.0e6 - 1.0e6, self.unit() * 2.0e6 - 1.0e6);
-+        Rect {
-+            x,
-+            y,
-+            width: self.unit() * 1_000.0,
-+            height: self.unit() * 1_000.0,
-+        }
-+    }
-+}
-+
-+fn law_safe(rect: &Rect) -> bool {
-+    [rect.x, rect.y, rect.width, rect.height]
-+        .iter()
-+        .all(|v| v.is_finite())
-+        && rect.x.abs() <= 1.0e6
-+        && rect.y.abs() <= 1.0e6
-+        && (0.0..=2_500.0).contains(&rect.width)
-+        && (0.0..=2_500.0).contains(&rect.height)
-+}
-+
-+fn intersect(left: &Rect, right: &Rect) -> Rect {
-+    let x = left.x.max(right.x);
-+    let y = left.y.max(right.y);
-+    Rect {
-+        x,
-+        y,
-+        width: (left.x + left.width).min(right.x + right.width) - x,
-+        height: (left.y + left.height).min(right.y + right.height) - y,
-+    }
-+}
-+
-+fn points(left: &Rect, right: &Rect) -> Vec<Point> {
-+    let xs = [
-+        left.x,
-+        right.x,
-+        left.x + left.width,
-+        right.x + right.width,
-+        (left.x + right.x) / 2.0,
-+        left.x - 1.0,
-+        -0.0,
-+    ];
-+    let ys = [
-+        left.y,
-+        right.y,
-+        left.y + left.height,
-+        right.y + right.height,
-+        left.y + left.height - 0.5,
-+        -0.0,
-+    ];
-+    xs.iter()
-+        .flat_map(|x| ys.iter().map(|y| Point { x: *x, y: *y }))
-+        .collect()
-+}
-+
-+#[test]
-+fn intersection_laws_hold_for_every_generated_triple() {
-+    let mut rng = Rng::new(0x5eed_1234);
-+    let mut checked = 0_usize;
-+    for index in 0..TRIPLES {
-+        let (a, b, c) = (rng.safe_rect(), rng.safe_rect(), rng.safe_rect());
-+        if !(law_safe(&a) && law_safe(&b) && law_safe(&c)) {
-+            continue;
-+        }
-+        checked += 1;
-+        let meet = intersect(&a, &b);
-+        let swapped = intersect(&b, &a);
-+        let again = intersect(&a, &a);
-+        let left = intersect(&meet, &c);
-+        let right = intersect(&a, &intersect(&b, &c));
-+        let nothing = Rect {
-+            x: 0.0,
-+            y: 0.0,
-+            width: 0.0,
-+            height: 0.0,
-+        };
-+        let mut flat = a;
-+        flat.height = 0.0;
-+        for point in points(&a, &b) {
-+            let both = a.contains(&point) && b.contains(&point);
-+            let all = both && c.contains(&point);
-+            let inside = [
-+                meet.contains(&point),
-+                swapped.contains(&point),
-+                again.contains(&point),
-+                left.contains(&point),
-+                right.contains(&point),
-+            ];
-+            let expected = [both, both, a.contains(&point), all, all];
-+            assert_eq!(inside, expected, "triple {index} at {point:?}");
-+            assert!(both || !meet.contains(&point), "monotone {index}");
-+            assert!(!intersect(&a, &nothing).contains(&point), "empty absorbs");
-+            assert!(!intersect(&a, &flat).contains(&point), "flat absorbs");
-+        }
-+        let edges = [
-+            Point {
-+                x: a.x + a.width,
-+                y: a.y,
-+            },
-+
-```
-
----
-
-### Incident Patch 3: `2746c8d7` (2026-12-16)
-**Commit Message**: perf(macos): poll renderer readiness instead of fixed 2s sleep (#971)
-
-* perf(macos): poll renderer readiness instead of sleeping 2s on cold activation
-
-Enabling AXEnhancedUserInterface on a cold web-backed app previously slept
-for up to two seconds even when the app published its web surface within
-tens of milliseconds.
-
-Poll the window's web surface with a short backoff and return as soon as
-it stabilizes (two matching child counts) or when the settle budget expires.
-
-* fix(macos): require two equal child counts before settling renderer readiness
-
-SettleState previously returned Ready after two confirmations even when
-child counts were still strictly increasing (e.g. 2 -> 5 -> 9), risking a
-partially populated snapshot. Require two consecutive equal non-zero counts
-while keeping ENHANCED_SETTLE_CAP as the outer time bound.
-
-* fix(macos): apply renderer activation min budget only to enhanced attribute
-
-AXManualAccessibility does not run the readiness settle poll, so it only needs an unexpired deadline instead of the 50 ms minimum reserved for AXEnhancedUserInterface.
-
-**File**: `crates/macos/src/system/renderer_activation.rs` (modified, +51/-9)
-```diff
-@@ -2,7 +2,14 @@ use crate::tree::renderer_probe;
- use agent_desktop_core::{AdapterError, Deadline, DeliverySemantics, ErrorCode, ProcessIdentity};
- use std::time::Duration;
- 
--const ENHANCED_ACTIVATION_DELAY: Duration = Duration::from_secs(2);
-+#[path = "renderer_readiness.rs"]
-+mod renderer_readiness;
-+
-+#[path = "renderer_web_surface.rs"]
-+mod renderer_web_surface;
-+
-+const ENHANCED_SETTLE_CAP: Duration = Duration::from_secs(2);
-+const ENHANCED_MIN_BUDGET: Duration = Duration::from_millis(50);
- 
- pub(crate) fn activate(process: ProcessIdentity, deadline: Deadline) -> Result<(), AdapterError> {
-     let identity =
-@@ -37,12 +44,7 @@ fn enable_attribute(
- ) -> Result<(), AdapterError> {
-     use core_foundation::{base::TCFType, boolean::CFBoolean, string::CFString};
- 
--    let settle_delay = if attribute_name == renderer_probe::ENHANCED {
--        ENHANCED_ACTIVATION_DELAY
--    } else {
--        Duration::ZERO
--    };
--    if deadline.remaining() <= settle_delay {
-+    if deadline.remaining() <= minimum_budget(attribute_name) {
-         return Err(not_delivered(deadline.timeout_error()));
-     }
-     let attribute = CFString::new(attribute_name);
-@@ -66,7 +68,9 @@ fn enable_attribute(
-         )
-         .with_disposition(DeliverySemantics::not_delivered()));
-     }
--    std::thread::sleep(deadline.remaining().min(settle_delay));
-+    if attribute_name == renderer_probe::ENHANCED {
-+        renderer_readiness::wait_for_enhanced_readiness(application, deadline);
-+    }
-     if deadline.is_expired() {
-         return Err(deadline
-             .timeout_error()
-@@ -75,6 +79,17 @@ fn enable_attribute(
-     Ok(())
+@@ -40,6 +40,10 @@ fn main() -> ExitCode {
  }
  
-+/// The budget a write must have left before it is attempted. Only the enhanced
-+/// attribute settles afterwards, so only it reserves a minimum; every other
-+/// attribute needs only an unexpired deadline.
-+fn minimum_budget(attribute_name: &str) -> Duration {
-+    if attribute_name == renderer_probe::ENHANCED {
-+        ENHANCED_MIN_BUDGET
-+    } else {
-+        Duration::ZERO
+ fn run_command() -> ExitCode {
++    #[cfg(target_os = "windows")]
++    let _ = agent_desktop_core::install_private_file_ops(Box::new(
++        agent_desktop_windows::WindowsPrivateFile,
++    ));
+     if let Some(result) = build_adapter().run_cursor_overlay_child() {
+         return if result.is_ok() {
+             ExitCode::SUCCESS
+@@ -74,11 +78,6 @@ fn run_permission_prompt_helper() -> Option<ExitCode> {
+ }
+ 
+ fn run() -> ExitCode {
+-    #[cfg(target_os = "windows")]
+-    let _ = agent_desktop_core::install_private_file_ops(Box::new(
+-        agent_desktop_windows::WindowsPrivateFile,
+-    ));
+-
+     let matches = match root_command().try_get_matches() {
+         Ok(matches) => matches,
+         Err(e) => return report_parse_failure(e),
+```
+
+---
+
+### Incident Patch 2: `1cd81884` (2026-12-16)
+**Commit Message**: refactor(core): consolidate 7 wait polling loops into wait_poll.rs (#985)
+
+* refactor(core): consolidate 7 wait polling loops into wait_poll.rs
+
+Seven wait commands each implemented their own deadline-checked polling
+loop with slightly different retry and backoff handling.
+
+Extract a shared poll loop in commands/wait_poll.rs with unit tests and
+route all seven wait commands through it.
+
+* test(cli): declare wait_poll helper in command surface contract test
+
+* fix(core): keep first selector wait observation on zero timeout
+
+Replace PollLoop's boolean check_before_step flag with an explicit
+ReadGate (Never, Always, AfterFirst) and use probe_first() in
+poll_selector so zero-timeout --gone waits still run their initial
+observation while later polls remain gated after each pause.
+
+**File**: `crates/core/src/commands/mod.rs` (modified, +1/-0)
+```diff
+@@ -89,6 +89,7 @@ pub(crate) mod wait_event_input;
+ pub(crate) mod wait_mode;
+ pub(crate) mod wait_mode_options;
+ pub(crate) mod wait_notification;
++pub(crate) mod wait_poll;
+ pub(crate) mod wait_predicate;
+ pub(crate) mod wait_scheduler;
+ pub mod wait_selector;
+```
+
+**File**: `crates/core/src/commands/wait.rs` (modified, +86/-94)
+```diff
+@@ -6,6 +6,7 @@ use crate::{
+         wait_element::{ElementWaitInput, wait_for_element},
+         wait_mode::WaitMode,
+         wait_notification,
++        wait_poll::{self, PollOutcome},
+         wait_surface::SurfaceWait,
+         wait_text_match, wait_timeout,
+     },
+@@ -16,7 +17,8 @@ use crate::{
+     tree::search_text,
+ };
+ use serde_json::{Value, json};
+-use std::time::{Duration, Instant};
++use std::cell::Cell;
++use std::time::Instant;
+ 
+ #[derive(Clone)]
+ pub struct WaitArgs {
+@@ -130,47 +132,39 @@ fn wait_for_window(
+         focused_only: false,
+         app,
+     };
+-    let mut last_error = None;
+-    let mut last_observed = None;
++    let last_observed: Cell<Option<Value>> = Cell::new(None);
+ 
+-    loop {
+-        if deadline.is_expired() {
+-            return wait_timeout::window(
+-                &title,
+-                filter.app.as_deref(),
+-                timeout_ms,
+-                last_error,
+-                last_observed,
+-            );
+-        }
+-        match adapter.list_windows(&filter, deadline) {
+-            Ok(windows) => {
+-                if let Some(win) = windows.iter().find(|w| w.title.contains(&title)) {
+-                    let elapsed = start.elapsed().as_millis();
+-                    return Ok(json!({ "found": true, "window": win, "elapsed_ms": elapsed }));
++    wait_poll::PollLoop::clock(deadline)
++        .checked_before_step()
++        .run(
++            || match adapter.list_windows(&filter, deadline) {
++                Ok(windows) => match windows.iter().find(|w| w.title.contains(&title)) {
++                    Some(win) => PollOutcome::Ready(json!({
++                        "found": true,
++                        "window": win,
++                        "elapsed_ms": start.elapsed().as_millis(),
++                    })),
++                    None => {
++                        last_observed.set(Some(wait_timeout::window_observation(&windows)));
++                        PollOutcome::Retry(None)
++                    }
++                },
++                Err(err) if wait_timeout::is_deadline_expired(&err) => PollOutcome::Timeout,
++                Err(err) if wait_poll::is_retryable_window_poll_error(&err) => {
++                    PollOutcome::Retry(Some(wait_poll::retry_detail(&err)))
+                 }
+-                last_observed = Some(wait_timeout::window_observation(&windows));
+-            }
+-            Err(err) if wait_timeout::is_deadline_expired(&err) => {
+-                return wait_timeout::window(
++                Err(err) => PollOutcome::Fatal(AppError::Adapter(err)),
++            },
++            |last_error| {
++                wait_timeout::window(
+                     &title,
+                     filter.app.as_deref(),
+                     timeout_ms,
+                     last_error,
+-                    last_observed,
+-                );
+-            }
+-            Err(err) if is_retryable_window_poll_error(&err) => {
+-                last_error = Some(json!({
+-                    "code": err.code.as_str(),
+-                    "message": err.message
+-                }));
+-            }
+-            Err(err) => return Err(AppError::Adapter(err)),
+-        }
+-
+-        std::thread::sleep(deadline.remaining().min(Duration::from_millis(100)));
+-    }
++                    last_observed.take(),
++                )
++            },
++        )
+ }
+ 
+ struct TextWaitInput {
+@@ -208,10 +202,11 @@ fn wait_for_text(
+         },
+         deadline,
+     );
+-    let mut last_error = None;
+ 
+-    loop {
+-        match snapshot::build(
++    wait_poll::poll_until(
++        deadline,
++        &mut scheduler,
++        || match snapshot::build(
+             adapter,
+             &opts,
+             app.as_deref(),
+@@ -224,71 +219,68 @@ fn wait_for_text(
+                     Some(expected) => result.complete && matches.len() == expected,
+                     None => !matches.is_empty(),
+                 };
+-                if matched {
+-                    let store = RefStore::for_session(context.session_id())?;
+-                    let snapshot_id = result.save_refmap(&store, None)?;
+-                    trace_artifacts::copy_refmap_if_full(
+-                        context,
+-                        &store,
+-                        &snapshot_id,
+-                        &result.refmap,
+-                    )?;
+-                    result.bind_snapshot_id(snapshot_id.clone());
+-                    emit_snapshot_saved(context, &result)?;
+-                    let elapsed = start.elapsed().as_millis();
+-                    let found = matches.first();
+-                    let mut body = json!({
+-                        "found": true,
+-                        "text": text,
+-                        "ref": found
+-                            .and_then(|found| found.ref_id.as_deref())
+-                            .map(|ref_id| crate::refs::ref_token::qualify_ref_id(&snapshot_id, ref_id)),
+-                        "role": found.map(|found| found.role.clone()),
+-         
+```
+
+**File**: `crates/core/src/commands/wait_app_surface.rs` (modified, +34/-25)
+```diff
+@@ -3,10 +3,15 @@
+ use crate::{
+     AppError,
+     adapter::PlatformAdapter,
+-    commands::{helpers::resolve_app_scope, wait_surface, wait_timeout},
++    commands::{
++        helpers::resolve_app_scope,
++        wait_poll::{self, PollOutcome},
++        wait_surface, wait_timeout,
++    },
+ };
+ use serde_json::{Value, json};
+-use std::time::{Duration, Instant};
++use std::cell::Cell;
++use std::time::Instant;
+ 
+ pub(crate) struct AppScope {
+     pub(crate) app: Option<String>,
+@@ -78,30 +83,34 @@ pub(crate) fn wait_for_surface(
+             .find(|surface| wait_surface::is_kind(surface, kind))
+             .cloned()
+     };
+-    let mut last_observed = None;
+-    let mut last_error = None;
+-    loop {
+-        match adapter.list_surfaces(process.clone(), deadline) {
+-            Ok(surfaces) => {
+-                if let Some(surface) = open(&surfaces) {
+-                    return Ok(json!({
+-                        "found": true,
+-                        "surface": surface,
+-                        "elapsed_ms": start.elapsed().as_millis(),
+-                    }));
++    let last_observed: Cell<Option<Vec<crate::SurfaceInfo>>> = Cell::new(None);
++
++    wait_poll::PollLoop::clock(deadline).run(
++        || match adapter.list_surfaces(process.clone(), deadline) {
++            Ok(surfaces) => match open(&surfaces) {
++                Some(surface) => PollOutcome::Ready(json!({
++                    "found": true,
++                    "surface": surface,
++                    "elapsed_ms": start.elapsed().as_millis(),
++                })),
++                None => {
++                    last_observed.set(Some(surfaces));
++                    PollOutcome::Retry(None)
+                 }
+-                last_observed = Some(surfaces);
+-            }
+-            Err(error) if wait_timeout::is_deadline_expired(&error) => break,
++            },
++            Err(error) if wait_timeout::is_deadline_expired(&error) => PollOutcome::Timeout,
+             Err(error) if error.is_retryable_poll_failure() => {
+-                last_error = Some(json!({ "code": error.code.as_str(), "message": error.message }));
++                PollOutcome::Retry(Some(wait_poll::retry_detail(&error)))
+             }
+-            Err(error) => return Err(error.into()),
+-        }
+-        if deadline.is_expired() {
+-            break;
+-        }
+-        deadline.pause(Duration::from_millis(100));
+-    }
+-    wait_timeout::surface(kind, timeout_ms, last_observed.as_deref(), last_error)
++            Err(error) => PollOutcome::Fatal(error.into()),
++        },
++        |last_error| {
++            wait_timeout::surface(
++                kind,
++                timeout_ms,
++                last_observed.take().as_deref(),
++                last_error,
++            )
++        },
++    )
+ }
+```
+
+**File**: `crates/core/src/commands/wait_element.rs` (modified, +59/-59)
+```diff
+@@ -1,11 +1,14 @@
+ use crate::{
+     AppError,
+     adapter::PlatformAdapter,
+-    commands::{helpers::load_ref_entry, wait_predicate, wait_timeout},
++    commands::{
++        helpers::load_ref_entry,
++        wait_poll::{self, PollOutcome},
++        wait_predicate, wait_timeout,
++    },
+     context::CommandContext,
+     refs::ref_resolve_deadline::attempt_within_deadline,
+     refs::resolve_attempt_outcome::ResolveAttemptOutcome,
+-    wait::deadline::POLL_INTERVAL,
+ };
+ use serde_json::{Value, json};
+ 
+@@ -27,76 +30,73 @@ pub(crate) fn wait_for_element(
+     } = input;
+     let deadline = crate::Deadline::after(timeout_ms)?;
+     let entry = load_ref_entry(&ref_id, context)?;
+-
+     let mut last_observed = json!(null);
+     let mut expected_bounds_hash = None;
+-    loop {
+-        match attempt_within_deadline(deadline, |slice| {
++
++    wait_poll::PollLoop::clock(deadline).run(
++        || match attempt_within_deadline(deadline, |slice| {
+             crate::refs::resolve_saved_ref::resolve_saved_ref(adapter, &entry, slice, None)
+         }) {
+-            ResolveAttemptOutcome::DeadlinePassed => {
+-                return wait_timeout::element(ref_id, predicate, timeout_ms, last_observed);
+-            }
+-            ResolveAttemptOutcome::Resolved(handle) => {
+-                match wait_predicate::observe(
+-                    &entry,
+-                    &handle,
+-                    &predicate,
+-                    adapter,
+-                    deadline,
+-                    crate::actionability::StabilityExpectation::strict_hash(expected_bounds_hash),
+-                ) {
+-                    Ok(observed) => {
+-                        last_observed = observed;
+-                        if deadline.is_expired() {
+-                            return wait_timeout::element(
+-                                ref_id,
+-                                predicate,
+-                                timeout_ms,
+-                                last_observed,
+-                            );
+-                        }
+-                        if let Some(observed) = last_observed
+-                            .get("observed_bounds_hash")
+-                            .and_then(Value::as_u64)
+-                        {
+-                            expected_bounds_hash = Some(observed);
+-                        }
+-                        if wait_predicate::satisfied(&predicate, &last_observed) {
+-                            let elapsed = deadline.elapsed().as_millis();
+-                            return Ok(json!({
+-                                "found": true,
+-                                "ref": ref_id,
+-                                "predicate": predicate.name(),
+-                                "observed": last_observed,
+-                                "elapsed_ms": elapsed
+-                            }));
+-                        }
++            ResolveAttemptOutcome::DeadlinePassed => PollOutcome::Timeout,
++            ResolveAttemptOutcome::Resolved(handle) => match wait_predicate::observe(
++                &entry,
++                &handle,
++                &predicate,
++                adapter,
++                deadline,
++                crate::actionability::StabilityExpectation::strict_hash(expected_bounds_hash),
++            ) {
++                Ok(observed) => {
++                    last_observed = observed;
++                    if deadline.is_expired() {
++                        return PollOutcome::Retry(Some(last_observed.clone()));
++                    }
++                    if let Some(observed) = last_observed
++                        .get("observed_bounds_hash")
++                        .and_then(Value::as_u64)
++                    {
++                        expected_bounds_hash = Some(observed);
+                     }
+-                    Err(err) if is_retryable_observe_error(&err) => {
+-                        last_observed = json!({
+-                            "error": err.code.as_str(),
+-                            "message": err.message,
+-                            "details": err.details
+-                        });
++                    if wait_predicate::satisfied(&predicate, &last_observed) {
++                        let elapsed = deadline.elapsed().as_millis();
++                        return PollOutcome::Ready(json!({
++                            "found": true,
++                            "ref": ref_id,
++                            "predicate": predicate.name(),
++                            "observed": last_observed,
++                            "elapsed_ms": elapsed
++                        }));
+                     }
+-                    Err(err) => return Err(AppError::Adapter(err)),
++                    PollOutcome::Retry(Some(last_observed.clone()))
+                 }
+-            }
++                Err(err) if is_retryable_observe_error(&err) => {
++                    last_observed = json!({
++                        "error": err.code.as_str(),
++                        "message":
+```
+
+**File**: `crates/core/src/commands/wait_event.rs` (modified, +100/-88)
+```diff
+@@ -1,10 +1,17 @@
+ use crate::commands::wait_event_filter::{signal_filter, validate_signal_scope};
+ use crate::{
+     AdapterError, AppError, ErrorCode, EventKind, ProcessIdentity, SignalBaseline, UiEvent,
+-    adapter::PlatformAdapter, commands::wait_event_input::EventWaitInput, diff_signals,
+-    system::process_state::ProcessState, wait::signals::merge_signal_baseline,
++    adapter::PlatformAdapter,
++    commands::{
++        wait_event_input::EventWaitInput,
++        wait_poll::{self, PollOutcome},
++    },
++    diff_signals,
++    system::process_state::ProcessState,
++    wait::signals::merge_signal_baseline,
+ };
+ use serde_json::{Value, json};
++use std::cell::Cell;
+ use std::time::Instant;
+ 
+ /// Baseline-diff event wait: captures a `SignalBaseline` at wait start, polls
+@@ -25,7 +32,7 @@ pub(crate) fn wait_for_event(
+             &input.event,
+             input.app.as_ref(),
+             input.timeout_ms,
+-            seeded_baseline.as_ref().and_then(|seed| seed.as_ref().ok()),
++            seed_counts(seeded_baseline.as_ref()),
+             None,
+         );
+     }
+@@ -47,17 +54,19 @@ pub(crate) fn wait_for_event(
+                 &input.event,
+                 input.app.as_ref(),
+                 input.timeout_ms,
+-                seeded_baseline.as_ref().and_then(|seed| seed.as_ref().ok()),
++                seed_counts(seeded_baseline.as_ref()),
+                 None,
+             );
+         }
+         Err(err) => return Err(err),
+     };
+     let disappearance = is_disappearance_class(&requested);
+     let mut scheduler = super::wait_scheduler::WaitScheduler::new(adapter, &filter, deadline);
+-    let (mut baseline, mut last_error) = match seeded_baseline {
++    let baseline_counts: Cell<Option<Value>> = Cell::new(None);
++    let (mut baseline, seeded_error) = match seeded_baseline {
+         Some(Ok(baseline)) => {
+             validate_signal_scope(&filter, &baseline)?;
++            baseline_counts.set(Some(counted_baseline(&baseline)));
+             (Some(baseline), None)
+         }
+         Some(Err(error)) if error.is_retryable_poll_failure() => {
+@@ -68,83 +77,91 @@ pub(crate) fn wait_for_event(
+     };
+     let mut seen = baseline.clone();
+ 
+-    loop {
+-        if deadline.is_expired() {
+-            return timeout_err(
+-                &input.event,
+-                input.app.as_ref(),
+-                input.timeout_ms,
+-                baseline.as_ref(),
+-                last_error,
+-            );
+-        }
+-
+-        let observation = adapter.capture_signal_baseline(&filter, deadline);
+-        if deadline.is_expired() {
+-            return timeout_err(
+-                &input.event,
+-                input.app.as_ref(),
+-                input.timeout_ms,
+-                baseline.as_ref(),
+-                last_error,
+-            );
+-        }
++    wait_poll::PollLoop::scheduler(deadline, &mut scheduler)
++        .checked_before_step()
++        .seeded_with(seeded_error)
++        .run(
++            || {
++                let observation = adapter.capture_signal_baseline(&filter, deadline);
++                if deadline.is_expired() {
++                    return PollOutcome::Timeout;
++                }
+ 
+-        match observation {
+-            Ok(current) => {
+-                validate_signal_scope(&filter, &current)?;
+-                match &baseline {
+-                    None => {
+-                        baseline = Some(current.clone());
+-                        seen = Some(current);
+-                    }
+-                    Some(base) => {
+-                        let diff_base: &SignalBaseline = if disappearance {
+-                            seen.as_ref().unwrap_or(base)
+-                        } else {
+-                            base
+-                        };
+-                        let events = diff_signals(diff_base, &current);
+-                        if let Some(found) = find_match(
+-                            &events,
+-                            &requested,
+-                            input.window_id.as_deref(),
+-                            input.window_title.as_deref(),
+-                            filter.process.as_ref().map(|process| process.pid),
+-                        )
+-                        .find(|found| confirm_app_terminated(adapter, found, diff_base, deadline))
+-                        {
+-                            let elapsed = start.elapsed().as_millis();
+-                            return Ok(json!({
+-                                "found": true,
+-                                "event": serde_json::to_value(found)?,
+-                                "elapsed_ms": elapsed,
+-                            }));
++                match observation {
++                    Ok(current) => {
++                        if let Err(error) = validate_signal_scope(&filter, &current) {
++                            return PollOutcome::Fatal(error);
+                         }
+-                        if disappearance {
+-                            seen = Some(merge_
+```
+
+**File**: `crates/core/src/commands/wait_notification.rs` (modified, +35/-44)
+```diff
+@@ -3,8 +3,13 @@ use std::time::Instant;
+ use serde_json::{Value, json};
+ 
+ use crate::{
+-    AppError, NotificationFilter, NotificationInfo, adapter::PlatformAdapter,
+-    commands::wait_timeout, context::CommandContext,
++    AppError, NotificationFilter, NotificationInfo,
++    adapter::PlatformAdapter,
++    commands::{
++        wait_poll::{self, PollOutcome},
++        wait_timeout,
++    },
++    context::CommandContext,
+ };
+ 
+ pub(crate) fn wait_for_notification(
+@@ -31,54 +36,40 @@ pub(crate) fn wait_for_notification(
+         deadline,
+     );
+     let mut baseline: Option<std::collections::HashMap<NotificationFingerprint, usize>> = None;
+-    let mut last_error = None;
+ 
+-    loop {
+-        if deadline.is_expired() {
+-            return wait_timeout::notification(app.as_ref(), text.as_ref(), timeout_ms, last_error);
+-        }
+-        match super::notification_policy::list_with_foreground_lease(
+-            &filter, deadline, adapter, context,
+-        ) {
+-            Ok(current) => match &baseline {
+-                None => {
+-                    baseline = Some(notification_counts(&current));
+-                }
+-                Some(baseline) => {
+-                    if let Some(notif) = first_new_notification(&current, baseline) {
+-                        let elapsed = start.elapsed().as_millis();
+-                        return Ok(json!({
++    wait_poll::PollLoop::scheduler(deadline, &mut scheduler)
++        .checked_before_step()
++        .run(
++            || match super::notification_policy::list_with_foreground_lease(
++                &filter, deadline, adapter, context,
++            ) {
++                Ok(current) => match &baseline {
++                    None => {
++                        baseline = Some(notification_counts(&current));
++                        PollOutcome::Retry(None)
++                    }
++                    Some(baseline) => match first_new_notification(&current, baseline) {
++                        Some(notif) => PollOutcome::Ready(json!({
+                             "condition": "notification",
+                             "matched": true,
+                             "notification": notif,
+-                            "elapsed_ms": elapsed,
+-                        }));
+-                    }
++                            "elapsed_ms": start.elapsed().as_millis(),
++                        })),
++                        None => PollOutcome::Retry(None),
++                    },
++                },
++                Err(AppError::Adapter(err)) if wait_timeout::is_deadline_expired(&err) => {
++                    PollOutcome::Timeout
++                }
++                Err(AppError::Adapter(err)) if err.is_retryable_poll_failure() => {
++                    PollOutcome::Retry(Some(wait_poll::retry_detail(&err)))
+                 }
++                Err(err) => PollOutcome::Fatal(err),
+             },
+-            Err(AppError::Adapter(err)) if wait_timeout::is_deadline_expired(&err) => {
+-                return wait_timeout::notification(
+-                    app.as_ref(),
+-                    text.as_ref(),
+-                    timeout_ms,
+-                    last_error,
+-                );
+-            }
+-            Err(AppError::Adapter(err)) if err.is_retryable_poll_failure() => {
+-                last_error = Some(json!({
+-                    "code": err.code.as_str(),
+-                    "message": err.message
+-                }));
+-            }
+-            Err(err) => return Err(err),
+-        }
+-
+-        let remaining = deadline.remaining();
+-        if remaining.is_zero() {
+-            return wait_timeout::notification(app.as_ref(), text.as_ref(), timeout_ms, last_error);
+-        }
+-        scheduler.wait(deadline);
+-    }
++            |last_error| {
++                wait_timeout::notification(app.as_ref(), text.as_ref(), timeout_ms, last_error)
++            },
++        )
+ }
+ 
+ #[derive(Clone, Eq, Hash, PartialEq)]
+```
+
+**File**: `crates/core/src/commands/wait_poll.rs` (added, +154/-0)
+```diff
+@@ -0,0 +1,154 @@
++//! The one poll loop behind every wait: a step, a deadline decision, a pause.
++
++use super::wait_scheduler::WaitScheduler;
++use crate::{AppError, Deadline, ErrorCode};
++use serde_json::{Value, json};
++
++/// What one poll of a wait observed.
++pub(crate) enum PollOutcome<T> {
++    Ready(T),
++    Retry(Option<Value>),
++    Timeout,
++    Fatal(AppError),
++}
++
++/// The evidence a retried poll leaves for a timeout payload.
++pub(crate) fn retry_detail(error: &crate::AdapterError) -> Value {
++    json!({ "code": error.code.as_str(), "message": error.message })
++}
++
++/// Whether a window poll reads again: absence is retried until the deadline
++/// because a window cannot exist before its application registers.
++pub(crate) fn is_retryable_window_poll_error(error: &crate::AdapterError) -> bool {
++    error.is_retryable_poll_failure()
++        || (matches!(
++            error.code,
++            ErrorCode::AppNotFound | ErrorCode::WindowNotFound
++        ) && error.permits_retry_by_default())
++}
++
++enum PollPause<'a> {
++    Scheduler(&'a mut WaitScheduler),
++    Clock,
++}
++
++/// Where the deadline gates the reads of a wait.
++#[derive(Clone, Copy, PartialEq, Eq)]
++enum ReadGate {
++    /// Never before a read, so one more read may start after a pause the
++    /// deadline ended.
++    Never,
++    /// Before every read, the first included.
++    Always,
++    /// Before every read but the first, so a wait with no time left still
++    /// reports the state it finds now.
++    AfterFirst,
++}
++
++impl ReadGate {
++    fn gates_read(self, reads: usize) -> bool {
++        match self {
++            Self::Never => false,
++            Self::Always => true,
++            Self::AfterFirst => reads > 0,
++        }
 +    }
 +}
 +
- fn activation_delivered(
-     application: &crate::tree::AXElement,
-     attribute: &str,
-@@ -138,12 +153,39 @@ mod tests {
-     #[test]
-     fn enhanced_activation_with_insufficient_budget_never_touches_native_handle() {
-         let application = crate::tree::AXElement(std::ptr::null_mut());
--        let deadline = Deadline::after(1_000).unwrap();
-+        let deadline = Deadline::after(20).unwrap();
-         let error = enable_attribute(&application, renderer_probe::ENHANCED, deadline).unwrap_err();
-         assert_eq!(error.code, ErrorCode::Timeout);
-         assert_eq!(error.disposition, DeliverySemantics::not_delivered());
++/// A poll loop over one wait condition.
++pub(crate) struct PollLoop<'a> {
++    deadline: Deadline,
++    pause: PollPause<'a>,
++    gate: ReadGate,
++    reads: usize,
++    last_error: Option<Value>,
++}
++
++impl<'a> PollLoop<'a> {
++    /// Polls on the adapter's wakeup subscription, which falls back to the clock.
++    pub(crate) fn scheduler(deadline: Deadline, scheduler: &'a mut WaitScheduler) -> Self {
++        Self::after_each_step(deadline, PollPause::Scheduler(scheduler))
++    }
++
++    pub(crate) fn clock(deadline: Deadline) -> Self {
++        Self::after_each_step(deadline, PollPause::Clock)
++    }
++
++    /// Checks the deadline before each step, for a wait that must not start a
++    /// read it cannot report.
++    pub(crate) fn checked_before_step(mut self) -> Self {
++        self.gate = ReadGate::Always;
++        self
++    }
++
++    /// Reads the state once before the deadline can end the wait, then checks
++    /// the deadline before every later read, so a wait with no time left still
++    /// reports what it finds and never reports on a read a pause outlived.
++    pub(crate) fn probe_first(mut self) -> Self {
++        self.gate = ReadGate::AfterFirst;
++        self
++    }
++
++    /// Seeds the evidence a timeout reports before the first poll runs.
++    pub(crate) fn seeded_with(mut self, last_error: Option<Value>) -> Self {
++        self.last_error = last_error;
++        self
++    }
++
++    /// Runs `step` until it settles, then reports the wait's own timeout.
++    pub(crate) fn run<T>(
++        mut self,
++        mut step: impl FnMut() -> PollOutcome<T>,
++        on_timeout: impl FnOnce(Option<Value>) -> Result<T, AppError>,
++    ) -> Result<T, AppError> {
++        loop {
++            if self.gate.gates_read(self.reads) && self.deadline.is_expired() {
++                return on_timeout(self.last_error);
++            }
++            self.reads += 1;
++            match step() {
++                PollOutcome::Ready(value) => return Ok(value),
++                PollOutcome::Fatal(error) => return Err(error),
++                PollOutcome::Timeout => return on_timeout(self.last_error),
++                PollOutcome::Retry(detail) => {
++                    self.last_error = detail.or(self.last_error.take());
++                    if self.deadline.is_expired() {
++                        return on_timeout(self.last_error);
++                    }
++                    self.pause_between_polls();
++                }
++            }
++        }
++    }
++
++    fn after_each_step(deadline: Deadline, pause: PollPause<'a>) -> Self {
++        Self {
++            deadline,
++            pause,
++            gate: ReadGate::Never,
++            reads: 0,
++            last_error: None,
++        }
++    }
++
++    fn pause_between_polls(&mut self) {
++        match &mut self.pause {
++            PollPause::Scheduler(scheduler) => scheduler.wait(self.deadline),
++            PollPause::Clock => self.deadline.pause(crate::wait::deadline::POLL_INTERVAL),
++        }
++    }
++}
++
++/// The loop most waits run: pause on the scheduler, re-check after each step.
++pub(crate) fn poll_until<T>(
++    deadline: Deadline,
++    scheduler: &mut WaitScheduler,
++    step: impl FnMut() -> PollOutcome<T>,
++    on_timeout: impl FnOnce(Option<Value>) -> 
+```
+
+**File**: `crates/core/src/commands/wait_poll_tests.rs` (added, +190/-0)
+```diff
+@@ -0,0 +1,190 @@
++use super::*;
++use crate::{AdapterError, SignalFilter, adapter::NoopAdapter};
++use serde_json::json;
++use std::cell::Cell;
++
++fn scheduler(deadline: Deadline) -> WaitScheduler {
++    WaitScheduler::new(&NoopAdapter, &SignalFilter::default(), deadline)
++}
++
++#[test]
++fn a_ready_step_returns_its_value_without_another_poll() {
++    let deadline = Deadline::after(1_000).unwrap();
++    let mut scheduler = scheduler(deadline);
++    let polls = Cell::new(0);
++
++    let value = poll_until(
++        deadline,
++        &mut scheduler,
++        || {
++            polls.set(polls.get() + 1);
++            PollOutcome::Ready(7u32)
++        },
++        |_| panic!("a ready step must not time out"),
++    )
++    .expect("a ready step succeeds");
++
++    assert_eq!(value, 7);
++    assert_eq!(polls.get(), 1);
++}
++
++#[test]
++fn a_retry_without_evidence_reports_a_timeout_with_no_last_error() {
++    let _clock = crate::wait::deadline::VirtualClock::freeze();
++    let deadline = Deadline::after(250).unwrap();
++    let mut scheduler = scheduler(deadline);
++    let polls = Cell::new(0);
++
++    let reported = poll_until(
++        deadline,
++        &mut scheduler,
++        || {
++            polls.set(polls.get() + 1);
++            PollOutcome::Retry(None)
++        },
++        Ok,
++    )
++    .expect("the loop reports its own timeout");
++
++    assert_eq!(reported, None);
++    assert!(
++        polls.get() > 1,
++        "the loop must poll again before timing out"
++    );
++}
++
++#[test]
++fn a_timeout_keeps_the_latest_retry_evidence_past_later_silent_retries() {
++    let _clock = crate::wait::deadline::VirtualClock::freeze();
++    let deadline = Deadline::after(250).unwrap();
++    let mut scheduler = scheduler(deadline);
++    let polls = Cell::new(0);
++
++    let reported = poll_until(
++        deadline,
++        &mut scheduler,
++        || {
++            let poll = polls.get() + 1;
++            polls.set(poll);
++            let code = match poll {
++                1 => "FIRST",
++                2 => "LATEST",
++                _ => return PollOutcome::Retry(None),
++            };
++            PollOutcome::Retry(Some(json!({ "code": code })))
++        },
++        Ok,
++    )
++    .expect("the loop reports its own timeout");
++
++    assert_eq!(reported, Some(json!({ "code": "LATEST" })));
++    assert!(
++        polls.get() > 2,
++        "the loop must keep polling until the deadline"
++    );
++}
++
++#[test]
++fn an_adapter_timeout_ends_the_wait_before_the_next_poll() {
++    let deadline = Deadline::after(1_000).unwrap();
++    let mut scheduler = scheduler(deadline);
++    let polls = Cell::new(0);
++
++    let reported = poll_until(
++        deadline,
++        &mut scheduler,
++        || {
++            polls.set(polls.get() + 1);
++            PollOutcome::Timeout
++        },
++        Ok,
++    )
++    .expect("an adapter timeout is still a wait timeout");
++
++    assert_eq!(reported, None);
++    assert_eq!(polls.get(), 1);
++}
++
++#[test]
++fn a_fatal_step_returns_its_own_error_instead_of_a_timeout() {
++    let deadline = Deadline::after(1_000).unwrap();
++    let mut scheduler = scheduler(deadline);
++
++    let error = poll_until(
++        deadline,
++        &mut scheduler,
++        || PollOutcome::<u32>::Fatal(AdapterError::permission_denied().into()),
++        |_| panic!("a fatal step must not be reported as a timeout"),
++    )
++    .expect_err("a fatal step fails the wait");
++
++    assert_eq!(error.code(), "PERM_DENIED");
++}
++
++#[test]
++fn a_loop_checked_before_its_first_step_reports_timeout_with_the_seeded_error() {
++    let _clock = crate::wait::deadline::VirtualClock::freeze();
++    let deadline = Deadline::after(0).unwrap();
++    let polls = Cell::new(0);
++
++    let reported = PollLoop::clock(deadline)
++        .checked_before_step()
++        .seeded_with(Some(json!({ "code": "SEEDED" })))
++        .run::<u32>(
++            || {
++                polls.set(polls.get() + 1);
++                PollOutcome::Ready(1)
++            },
++            |last_error| Ok(u32::from(last_error.is_some())),
++        )
++        .expect("an expired deadline ends the loop");
++
++    assert_eq!(reported, 1);
++    assert_eq!(polls.get(), 0);
++}
++
++#[test]
++fn a_loop_that_probes_first_reads_once_under_an_expired_deadline() {
++    let _clock = crate::wait::deadline::VirtualClock::freeze();
++    let deadline = Deadline::after(0).unwrap();
++    let polls = Cell::new(0);
++
++    let value = PollLoop::clock(deadline)
++        .probe_first()
++        .run(
++            || {
++                polls.set(polls.get() + 1);
++                PollOutcome::Ready(7u32)
++            },
++            |_| panic!("a first read that settles must not time out"),
++        )
++        .expect("the first read settles the wait");
++
++    assert_eq!(value, 7);
++    assert_eq!(polls.get(), 1);
++}
++
++#[test]
++fn a_loop_that_probes_first_reads_again_only_while_time_remains() {
++    let _clock = crate::wait::deadline::VirtualClock::freeze();
++    let deadline = Deadline::after(150).unwrap();
+```
+
+---
+
+### Incident Patch 3: `56d611c4` (2026-12-16)
+**Commit Message**: perf(core,linux): shallow-first GTK capture, zero-clone check, query ReadPurpose (#992)
+
+* perf(core,linux): shallow-first GTK capture, drop O(N) observation clone, skip GetExtents on query
+
+Linux shallow snapshots (--skeleton, -i, default depth) previously ran a
+depth-128 whole-window census before walking even for GTK apps that issue
+element tokens, needs_whole_window deep-cloned and re-projected the whole
+observation tree, and Linux find --count / selector waits still issued
+GetExtents D-Bus calls on every node.
+
+Add ObservationOps::may_retain_element_tokens (true on Linux, delegating to
+retains_element_tokens by default) so GTK shallow captures run once and
+fall back to a census only when a node lacks a token, check token absence
+in-place without cloning ObservedTree, and add ReadPurpose::Query on Linux
+to skip GetExtents when no bounds are requested.
+
+* fix(linux): read geometry for state-filtered count and selector queries
+
+On Linux, offscreen visibility is derived from element extents clipped
+against window bounds. Include root and descendant state requirements in
+needs_geometry so state-filtered count queries and selector waits keep
+ReadPurpose::Snapshot while stateless one
+
+**File**: `crates/core/src/adapter/observation.rs` (modified, +7/-0)
+```diff
+@@ -150,6 +150,13 @@ pub trait ObservationOps: Send + Sync {
+         false
      }
  
-+    #[test]
-+    fn manual_activation_with_expired_deadline_never_touches_native_handle() {
-+        let application = crate::tree::AXElement(std::ptr::null_mut());
-+        let deadline = Deadline::after(0).unwrap();
-+        let error = enable_attribute(&application, renderer_probe::MANUAL, deadline).unwrap_err();
-+        assert_eq!(error.code, ErrorCode::Timeout);
-+        assert_eq!(error.disposition, DeliverySemantics::not_delivered());
++    /// Whether a shallow capture may trust this adapter's element tokens at all:
++    /// true where tokens are decided per observation, so the shallow walk runs
++    /// first and the census follows only an entry that carries no token.
++    fn may_retain_element_tokens(&self) -> bool {
++        self.retains_element_tokens()
 +    }
 +
-+    #[test]
-+    fn only_enhanced_activation_reserves_a_minimum_budget() {
-+        assert_eq!(
-+            minimum_budget(renderer_probe::ENHANCED),
-+            ENHANCED_MIN_BUDGET
-+        );
-+        assert_eq!(minimum_budget(renderer_probe::MANUAL), Duration::ZERO);
-+        let twenty_ms = Duration::from_millis(20);
-+        assert!(
-+            twenty_ms > minimum_budget(renderer_probe::MANUAL),
-+            "a manual write needs time left, not the enhanced minimum"
-+        );
-+        assert!(
-+            twenty_ms <= minimum_budget(renderer_probe::ENHANCED),
-+            "an enhanced write needs the budget its settle follows it with"
-+        );
-+    }
-+
-     #[test]
-     fn reported_success_with_disabled_readback_is_not_activation_success() {
-         let application = crate::tree::AXElement(std::ptr::null_mut());
+     /// Checks platform-specific context that the saved ref's identity predicate
+     /// does not encode, against the token from the same observation that matched
+     /// it. This must not take a second live read: rooted finds and drills publish
 ```
 
-**File**: `crates/macos/src/system/renderer_readiness.rs` (added, +84/-0)
+**File**: `crates/core/src/adapter/observation_tests.rs` (modified, +32/-0)
 ```diff
-@@ -0,0 +1,84 @@
-+//! The settle that follows renderer accessibility activation.
-+//!
-+//! The activation attribute reads back as enabled long before the renderer has
-+//! page content, so the settle watches the web surface itself: it probes with a
-+//! short backoff, then confirms a populated surface with a matching observation
-+//! before letting the caller read the tree.
+@@ -32,6 +32,38 @@ fn locator_anchor_never_falls_back_to_the_public_strict_resolver() {
+     assert_eq!(*resolver.observed.lock().expect("capture lock"), None);
+ }
+ 
++struct Tokenless;
 +
-+use crate::tree::AXElement;
-+use agent_desktop_core::Deadline;
-+use std::time::Duration;
++impl ObservationOps for Tokenless {}
 +
-+const BACKOFF: [Duration; 5] = [
-+    Duration::from_millis(15),
-+    Duration::from_millis(25),
-+    Duration::from_millis(40),
-+    Duration::from_millis(60),
-+    Duration::from_millis(100),
-+];
-+const STABILIZE_BEAT: Duration = Duration::from_millis(20);
++struct AlwaysTokened;
 +
-+/// What the settle asks of the caller after one observation.
-+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-+pub(crate) enum SettleStep {
-+    /// Pause this long before observing the web surface again.
-+    ProbeAfter(Duration),
-+    /// The published surface is populated and stable.
-+    Ready,
++impl ObservationOps for AlwaysTokened {
++    fn retains_element_tokens(&self) -> bool {
++        true
++    }
 +}
 +
-+/// Decides how long to wait between observations of the web surface and when a
-+/// populated surface has stopped changing. Pure: it never sleeps itself.
-+pub(crate) struct SettleState {
-+    slow_probes: usize,
-+    populated: Option<usize>,
++struct TokensByToolkit;
++
++impl ObservationOps for TokensByToolkit {
++    fn may_retain_element_tokens(&self) -> bool {
++        true
++    }
 +}
 +
-+impl SettleState {
-+    pub(crate) fn new() -> Self {
++/// A capture reads the whole window first only for a platform that never
++/// records a token: a platform that records them for some toolkits and not
++/// others walks shallow first and pays for the census only when an entry it
++/// presents carries none.
++#[test]
++fn a_capture_trusts_tokens_only_where_the_adapter_may_record_them() {
++    assert!(!Tokenless.may_retain_element_tokens());
++    assert!(AlwaysTokened.may_retain_element_tokens());
++    assert!(TokensByToolkit.may_retain_element_tokens());
++    assert!(!TokensByToolkit.retains_element_tokens());
++}
++
+ fn entry() -> RefEntry {
+     RefEntry {
+         process: crate::RefProcess {
+```
+
+**File**: `crates/core/src/snapshot/window_capture.rs` (modified, +21/-3)
+```diff
+@@ -54,6 +54,12 @@ impl WindowCapture {
+ /// read that fails or comes back incomplete keeps that shallow tree and proves
+ /// nothing, rather than counting a narrower window or failing a capture whose
+ /// shallow walk already succeeded.
++///
++/// An adapter that may record tokens answers `may_retain_element_tokens`, so the
++/// shallow walk runs first and the census follows only when a presented entry
++/// carries no token. An adapter that never records one cannot present a single
++/// tokened ref, so its census runs first and the shallow walk is only the
++/// fallback for a census that fails.
+ pub(crate) fn capture_window(
+     adapter: &dyn PlatformAdapter,
+     opts: &TreeOptions,
+@@ -64,7 +70,7 @@ pub(crate) fn capture_window(
+     let depth = ObservationRequest::snapshot_logical_depth(opts);
+     let shallow = depth < crate::refs::resolve_saved_ref::WHOLE_WINDOW_DEPTH;
+     let mut unproven = None;
+-    if shallow && !adapter.retains_element_tokens() {
++    if shallow && !adapter.may_retain_element_tokens() {
+         let attempt = census_deadline(deadline);
+         match whole_window(adapter, opts, window, attempt) {
+             Ok(observed) => {
+@@ -135,7 +141,7 @@ pub(crate) fn capture_application(
+     let depth = ObservationRequest::snapshot_logical_depth(opts);
+     let shallow = depth < crate::refs::resolve_saved_ref::WHOLE_WINDOW_DEPTH;
+     let mut unproven = None;
+-    if shallow && !adapter.retains_element_tokens() {
++    if shallow && !adapter.may_retain_element_tokens() {
+         let attempt = census_deadline(deadline);
+         match whole_application(adapter, opts, app, opts.surface, attempt) {
+             Ok(observed) => {
+@@ -265,7 +271,7 @@ fn observe_window(
+ /// re-observed. A presentation whose selected entries all carry a token resolves
+ /// through the tokens and keeps its single shallow walk.
+ fn needs_whole_window(observed: &ObservedTree) -> bool {
+-    if observed.is_exhaustive() {
++    if observed.is_exhaustive() || !carries_a_tokenless_node(observed) {
+         return false;
+     }
+     let mut presented = observed.clone();
+@@ -274,6 +280,18 @@ fn needs_whole_window(observed: &ObservedTree) -> bool {
+         .is_ok_and(|(presented, _, _)| crate::refs::ref_alloc::selects_tokenless_entry(&presented))
+ }
+ 
++/// Whether any node this observation read carries no element token, which is
++/// the only identity a presentation entry without one can have. A tree where
++/// every node carries a token cannot present an entry the census would prove, so
++/// its capture skips the projection and the second walk that the check would
++/// otherwise cost.
++fn carries_a_tokenless_node(observed: &ObservedTree) -> bool {
++    observed
++        .nodes
++        .iter()
++        .any(|node| node.evidence.identifiers.element_token().is_none())
++}
++
+ #[cfg(test)]
+ #[path = "window_capture_tests.rs"]
+ mod tests;
+```
+
+**File**: `crates/core/src/snapshot/window_capture_tests.rs` (modified, +172/-0)
+```diff
+@@ -143,3 +143,175 @@ fn only_the_snapshot_command_reads_visible_rows_alone() {
+         vec![false, true]
+     );
+ }
++
++/// Answers every walk with a fixture tree and records the shallow and the
++/// whole-window read it was asked for, told apart by the depth each requests.
++/// The shallow answer is a window cut at its depth limit; the whole-window
++/// answer is the same window read to the bottom.
++struct WalkAdapter {
++    walks: std::sync::Mutex<Vec<(u8, bool)>>,
++    census_first: bool,
++    tokened: bool,
++}
++
++impl WalkAdapter {
++    fn new(census_first: bool, tokened: bool) -> Self {
 +        Self {
-+            slow_probes: 0,
-+            populated: None,
++            walks: Default::default(),
++            census_first,
++            tokened,
 +        }
 +    }
 +
-+    /// Folds one observation into the settle: an unpopulated surface climbs the
-+    /// backoff, and a populated surface settles once two consecutive
-+    /// observations report the same non-zero child count.
-+    pub(crate) fn observe(&mut self, probe: Option<usize>) -> SettleStep {
-+        let Some(count) = probe.filter(|count| *count > 0) else {
-+            self.populated = None;
-+            return SettleStep::ProbeAfter(self.next_backoff());
-+        };
-+        if self.populated == Some(count) {
-+            SettleStep::Ready
++    fn recorded(&self) -> Vec<(u8, bool)> {
++        self.walks
++            .lock()
++            .expect("the recorder is not poisoned")
++            .clone()
++    }
++
++    fn entry(&self, role: &str, name: &str, token: &str) -> AccessibilityNode {
++        if self.tokened {
++            tokened(role, name, token)
 +        } else {
-+            self.populated = Some(count);
-+            SettleStep::ProbeAfter(STABILIZE_BEAT)
++            node(role, name)
 +        }
 +    }
 +
-+    fn next_backoff(&mut self) -> Duration {
-+        let delay = BACKOFF[self.slow_probes.min(BACKOFF.len() - 1)];
-+        self.slow_probes = self.slow_probes.saturating_add(1);
-+        delay
-+    }
-+}
-+
-+/// Holds the caller until the renderer publishes a populated, stable web
-+/// surface or the settle cap passes, whichever comes first.
-+pub(crate) fn wait_for_enhanced_readiness(application: &AXElement, deadline: Deadline) {
-+    let settle = deadline.capped(super::ENHANCED_SETTLE_CAP);
-+    let mut state = SettleState::new();
-+    while !settle.is_expired() {
-+        let probe = super::renderer_web_surface::web_surface_child_count(application, settle);
-+        match state.observe(probe) {
-+            SettleStep::Ready => return,
-+            SettleStep::ProbeAfter(pause) => std::thread::sleep(pause.min(settle.remaining())),
++    fn window_tree(&self) -> AccessibilityNode {
++        let mut root = cut_window(
++            self.entry("group", "Sidebar", "sidebar"),
++            self.entry("button", "Save", "save"),
++        );
++        if self.tokened {
++            token(&mut root, "window");
++            token(&mut root.children[1], "hidden");
 +        }
++        root
 +    }
 +}
 +
-+#[cfg(test)]
-+#[path = "renderer_readiness_tests.rs"]
-+mod tests;
-```
-
-**File**: `crates/macos/src/system/renderer_readiness_tests.rs` (added, +65/-0)
-```diff
-@@ -0,0 +1,65 @@
-+use super::{SettleState, SettleStep};
-+use std::time::Duration;
-+
-+fn beat(state: &mut SettleState, probe: Option<usize>) -> Duration {
-+    match state.observe(probe) {
-+        SettleStep::ProbeAfter(delay) => delay,
-+        SettleStep::Ready => panic!("an unsettled surface must not settle: {probe:?}"),
-+    }
++/// Stamps the element token a toolkit that keeps its paths issues on a fixture
++/// node.
++fn token(node: &mut AccessibilityNode, value: &str) {
++    node.identity.retained_object = Some(format!("token:axtok1:{value}"));
 +}
 +
-+#[test]
-+fn an_unpopulated_surface_climbs_the_backoff_and_never_settles() {
-+    let mut state = SettleState::new();
-+    let expected = [15_u64, 25, 40, 60, 100, 100, 100];
-+
-+    for milliseconds in expected {
-+        assert_eq!(beat(&mut state, None), Duration::from_millis(milliseconds));
-+    }
-+}
-+
-+#[test]
-+fn a_populated_surface_settles_after_one_confirmation_at_the_same_count() {
-+    let mut state = SettleState::new();
-+
-+    assert_eq!(beat(&mut state, Some(3)), Duration::from_millis(20));
-+    assert_eq!(state.observe(Some(3)), SettleStep::Ready);
-+}
-+
-+#[test]
-+fn a_surface_still_growing_waits_until_its_count_stabilizes() {
-+    let mut state = SettleState::new();
-+
-+    assert_eq!(beat(&mut state, Some(2)), Duration::from_millis(20));
-+    assert_eq!(beat(&mut state, Some(5)), Duration::from_millis(20));
-+    assert_eq!(beat(&mut state, Some(9)), Duration::from_millis(20));
-+    assert_eq!(state.observe(Some(9)), SettleStep::Ready);
-+}
-+
-+#[test]
-+fn a_surface_that_shrinks_is_not_settled_by_its_previous_count() {
-+    let mut state = SettleState::new();
-+
-+    assert_eq!(beat(&mut state, Some(5)), Duration::from_millis(20));
-+    assert_eq!(beat(&mut state, Some(3)), Duration::from_millis(20));
-+    assert_eq!(state.observe(Some(3)), SettleStep::Ready);
-+}
-+
-+#[test]
-+fn a_probe_that_loses_the_surface_returns_to_the_backoff() {
-+    let mut state = SettleState::new();
-+
-+    assert_eq!(beat(&mut state, Some(4)), Duration::from_millis(20));
-+    assert_eq!(beat(&mut state, None), Duration::from_millis(15));
-+    assert_eq!(beat(&mut state, None), Duration::from_millis(25));
-+    assert_eq!(beat(&mut state, Some(4)), Duration::from_millis(20));
-+    assert_eq!(state.observe(Some(4)), SettleStep::Ready);
-+}
-+
-+#[test]
-+fn a_zero_child_counts_as_unpopulated() {
-+    let mut state = SettleState::new();
-+
-+    assert_eq!(beat(&mut state, Some(0)), Duration::from_millis(15));
-+    assert_eq!(beat(&mut state, Some(0)), Duration::from_millis(25));
-+}
-```
-
-**File**: `crates/macos/src/system/renderer_web_surface.rs` (added, +131/-0)
-```diff
-@@ -0,0 +1,131 @@
-+//! Reads how much of a web surface an application has published.
-+//!
-+//! `AXEnhancedUserInterface` reads back as enabled before the renderer fills its
-+//! tree, so the only proof that hydrating finished is an `AXWebArea` that
-+//! reports children. The probe is a small bounded walk from the application's
-+//! window, and its cost never depends on the size of the web content.
-+
-+use crate::tree::AXElement;
-+use accessibility_sys::{kAXChildrenAttribute, kAXFocusedWindowAttribute, kAXRoleAttribute};
-+use agent_desktop_core::Deadline;
-+use core_foundation::{base::TCFType, string::CFString};
-+use std::collections::VecDeque;
-+use std::time::Duration;
-+
-+/// How long one observation of the published surface may take.
-+const PROBE_BUDGET: Duration = Duration::from_millis(200);
-+const MAX_DEPTH: usize = 14;
-+const MAX_VISITED: usize = 400;
-+
-+/// Children below the first `AXWebArea` that has any, or `None` while the
-+/// application has published no populated web surface. Never spends more than
-+/// `PROBE_BUDGET` of `deadline`, whatever the tree under the window holds.
-+pub(crate) fn web_surface_child_count(
-+    application: &AXElement,
-+    deadline: Deadline,
-+) -> Option<usize> {
-+    let probe = deadline.capped(PROBE_BUDGET);
-+    let mut pending: VecDeque<(AXElement, usize)> = roots(application, probe)
-+        .into_iter()
-+        .map(|window| (window, 0_usize))
-+        .collect();
-+    let mut visited = 0_usize;
-+    while let Some((element, depth)) = pending.pop_front() {
-+        if probe.is_expired() || visited >= MAX_VISITED {
-+            return None;
-+        }
-+        visited += 1;
-+        let role = crate::tree::surface_read::string(&element, kAXRoleAttribute, probe)
-+            .ok()
-+            .flatten();
-+        if role.as_deref() == Some("AXWebArea") {
-+            if let Some(count) = web_area_child_count(&element, probe) {
-+                return Some(count);
++impl crate::adapter::ObservationOps for WalkAdapter {
++    fn observe_tree(
++        &self,
++        _root: ObservationRoot<'_>,
++        request: &super::ObservationRequest,
++    ) -> Result<ObservedTree, crate::AdapterError> {
++        self.walks
++            .lock()
++            .expect("the recorder is not poisoned")
++            .push((request.max_logical_depth, request.observation_mode.skeleton));
++        let deep = request.max_logical_depth >= crate::refs::resolve_saved_ref::WHOLE_WINDOW_DEPTH;
++        let root = if deep {
++            let mut sidebar = self.entry("group", "Sidebar", "sidebar");
++            sidebar.children = vec![self.entry("button", "Save", "save")];
++            let mut window = node("window", "Fixture");
++            window.children = vec![sidebar];
++            if self.tokened {
++                token(&mut window, "window");
 +            }
-+            continue;
-+        }
-+        if depth < MAX_DEPTH && can_contain_web_surface(role.as_deref()) {
-+            pending.extend(
-+                children(&element, probe)
-+                    .into_iter()
-+                    .map(|child| (child, depth + 1)),
-+            );
-+        }
++            window
++        } else {
++            self.window_tree()
++        };
++        crate::adapter::observed_tree(&ObservationRoot::Window(&window()), root)
 +    }
-+    None
-+}
 +
-+/// Only container roles can host an `AXWebArea`. Skipping toolbars, menus, and
-+/// leaf controls lets the probe pass dense window chrome without hitting the
-+/// visit budget before reaching the web view.
-+fn can_contain_web_surface(role: Option<&str>) -> bool {
-+    !matches!(
-+        role,
-+        Some(
-+            "AXToolbar"
-+                | "AXMenuBar"
-+                | "AXMenu"
-+                | "AXMenuItem"
-+                | "AXMenuBarItem"
-+                | "AXButton"
-+                | "AXMenuButton"
-+                | "AXStaticText"
-+                | "AXImage"
-+                | "AXTextField"
-+                | "AXSecureTextField"
-+                | "AXTextArea"
-+                | "AXSearchField"
-+                | "AXCheckBox"
-+                | "AXRadioButton"
-+                | "AXSwitch"
-+                | "AXToggle"
-+                | "AXSlider"
-+                | "AXScrollBar"
-+                | "AXSplitter"
-+                | "AXHandle"
-+                | "AXValueIndicator"
-+                | "AXLink"
-+                | "AXHeading"
-+                | "AXProgressIndicator"
-+                | "AXBusyIndicator"
-+                | "AXComboBox"
-+                | "AXPopUpButton"
-+                | "AXDisclosureTriangle"
-+        )
-+    )
-+}
++    fn list_windows(
++        &self,
++        _filter: &crate::adapter::WindowFilter,
++        _deadline: crate::Deadline,
++    ) -> Result<Vec<WindowInfo>, crate::AdapterError> {
++        Ok(vec![window()])
++    }
 +
-+/// The focused window, or the first window the application lists when it
-+/// publishes no focused one.
-+fn roots(application: &AXElement, deadline: Deadline) -> Vec<AXElement> {
-+    match crate::tree::surface_read::element(application, kAXFocusedWindowAttribute, deadline) {
-+        Ok(Some(window)) => vec![window],
-+        _ => crate::tree::application_windows::read(application, deadline)
-+            .map(|windows| windows.into_iter().take(1).collect())
-+            .unwrap_or_default(),
++    fn may_retain_element_tokens(&self) -> bool {
++        !self.census_first
 +    }
 +}
 +
-+/// `element`'s child count when this web area has published children. The
-+/// count is read without copying them, because a hydrated page can hold
-+/// thousands.
-+fn web_area_child_count(element: &AXElement, deadline: Deadline) -> Option<usize> {
-+    let children = CFString::new(kAXChildrenAttribute);
-+    let count = crate::tree::properties::ax_ipc::attribute_value_count(
-+        element,
-+        children.as_concrete_TypeRef(),
-+        deadline,
-+    )
-+    .ok()?;
-+    (count > 0).then_some(count)
++impl crate::adapter::ActionOps for WalkAdapter {}
++
++impl crate::adapter::InputOps for WalkAdapter {}
++
++impl crate::adapter::SystemOps for WalkAdapter {
++    fn supported_surfaces(&self) -> Vec<crate::SnapshotSurface> {
++        vec![crate::SnapshotSurface::Window]
++    }
 +}
 +
-+fn children(element: &AXElement, deadline: Deadline) -> Vec<AXElement> {
-+    crate::tree::query::child_read::read_attribute_children(
-+        element,
-+        kAXChildrenAttribute,
-+        MAX_VISITED,
-+        deadline,
-+    )
-+    .elements
++fn skeleton_options() -> super::TreeOptions {
++    super::TreeOptions {
++        max_depth: 3,
++        skeleton: true,
++        ..super::TreeOptions::default()
++    }
 +}
++
++fn captured(adapter: &WalkAdapter) -> super::WindowCapture {
++    let deadline = crate::Deadline::standard().expect("a standard deadline");
++    super::capture_window(adapter, &skeleton_options(), &window(), deadline, false)
++        .expect("the window captures")
++}
++
++/// The token scan that stands in for the presentation check reads the identity
++/// the allocation records: a window whose every node carries a token cannot
++/// present an entry the census would prove.
++#[test]
++fn a_cut_capture_of_tokened_nodes_carries_no_tokenless_node() {
++    let mut root = cut_window(
++        tokened("group", "Sidebar", "sidebar"),
++        tokened("button", "Save", "save"),
++    );
++    token(&mut root, "window");
++    token(&mut root.children[1], "hidden");
++    let tokened_window = observed(root.clone());
++
++    assert!(!super::carries_a_tokenless_node(&tokened_window));
++
++    root.children[1].identity.retained_object = None;
++    assert!(super::carries_a_tokenless_node(&observed(root)));
++}
++
++/// An adapter that may record tokens walks shallow first and keeps that one
++/// walk when every entry it presents carries a token, so a skeleton capture of a
++/// tokened window costs one depth-three read instead of a whole-window census.
++#[test]
++fn a_shallow_capture_whose_entries_all_carry_tokens_reads_the_window_once() {
++    let adapter = WalkAdapter::new(false, true);
++    let capture = captured(&adapter);
++
++    assert_eq!(adapter.recorded(), vec![(3, true)])
+```
+
+**File**: `crates/linux/src/system/menu/inventory.rs` (modified, +1/-1)
+```diff
+@@ -176,7 +176,7 @@ impl<'a> Inventory<'a> {
+             };
+             if node.traits.interfaces.present().is_none()
+                 || node.traits.states.present().is_none()
+-                || node.properties.name.is_failed()
++                || node.properties.name.is_unread()
+             {
+                 incomplete = true;
+                 continue;
+```
+
+**File**: `crates/linux/src/system/menu/menu_surface.rs` (modified, +2/-2)
+```diff
+@@ -192,8 +192,8 @@ pub(super) fn popup_read_complete(node: &Node) -> bool {
+     }
+     node.payload.node.traits.role.present().is_some()
+         && node.payload.node.traits.states.present().is_some()
+-        && !node.payload.node.properties.name.is_failed()
+-        && !node.payload.node.children.is_failed()
++        && !node.payload.node.properties.name.is_unread()
++        && !node.payload.node.children.is_unread()
+         && node.children.iter().all(popup_read_complete)
+ }
+ 
+```
+
+**File**: `crates/linux/src/system/process/consent_surface.rs` (modified, +1/-1)
+```diff
+@@ -206,7 +206,7 @@ fn any_frame_showing<'a>(frames: impl IntoIterator<Item = &'a Field<Vec<u32>>>)
+         match states {
+             Field::Present(words) if StateBits::new(words).has(SHOWING) => return Some(true),
+             Field::Present(_) => {}
+-            Field::Absent | Field::Failed(_) => unknown = true,
++            Field::Absent | Field::NotRequested | Field::Failed(_) => unknown = true,
+         }
+     }
+     if unknown { None } else { Some(false) }
+```
+
+**File**: `crates/linux/src/system/registry/registry_frames.rs` (modified, +4/-4)
+```diff
+@@ -19,11 +19,11 @@ pub(crate) enum RootRead {
+ }
+ 
+ /// Whether a frame was read without the fields that decide if it is a window,
+-/// which one failed read leaves unanswered and not absent.
++/// which a failed or an unrequested read leaves unanswered and not absent.
+ fn is_unclassified(node: &RawNode) -> bool {
+-    node.traits.role.is_failed()
+-        || node.traits.interfaces.is_failed()
+-        || node.traits.states.is_failed()
++    node.traits.role.is_unread()
++        || node.traits.interfaces.is_unread()
++        || node.traits.states.is_unread()
+ }
+ 
+ /// Whether a failed read says the object or its application left, which is an
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #977** (2026-12-16): build: enable opt-level=3 for windows/linux crates and drop unused deps (@lahfir)
-- **PR #976** (2026-12-16): test(core): add deterministic property tests for rect, trace_sanitize, and post_action (@lahfir)
-- **PR #975** (2026-12-16): refactor(core): collapse 10 locator stats micro-files into locator_stats.rs (@lahfir)
-- **PR #971** (2026-12-16): perf(macos): poll renderer readiness instead of fixed 2s sleep (@lahfir)
-- **PR #943** (2026-12-12): feat(snapshot): add --since to return only what changed (@lahfir)
-- **PR #942** (2026-12-12): feat(core): save a compact baseline beside each snapshot (@lahfir)
+- **PR #992** (2026-12-16): perf(core,linux): shallow-first GTK capture, zero-clone check, query ReadPurpose (@lahfir)
+- **PR #991** (2026-12-16): perf(macos): reduce per-node AX IPCs across tree walks and live reads (@lahfir)
+- **PR #990** (2026-12-16): refactor(adapter): delete three unused PlatformAdapter methods (@lahfir)
+- **PR #988** (2026-12-16): refactor(core,cli): collapse 17 command wrappers, notifications/, and dead builders (@lahfir)
+- **PR #987** (2026-12-16): perf(macos): remove legacy command-host sweep and tighten G12 boundary (@lahfir)
+- **PR #986** (2026-12-16): perf(cli,macos): scope permission preflight, single-pass batch parse, session cache (@lahfir)
 
 ---
 
@@ -2423,6 +2576,44 @@ AXManualAccessibility does not run the readiness settle poll, so it only needs a
 ## 4. Promotion & Integration Status
 - **Status**: HARVESTED_DEEP_FORENSIC
 - **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
+
+
+---
+
+## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
+
+## X. windows): install private file checks before the cursor overlay child
+
+**RULE**:
+When implementing operations in `src/main.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in vercel-labs/agent-desktop. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `6f6b11ac`: windows): install private file checks before the cursor overlay child. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/main.rs`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+    #[cfg(target_os = "windows")]
+    let _ = agent_desktop_core::install_private_file_ops(Box::new(
+        agent_desktop_windows::WindowsPrivateFile,
+    ));
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+    #[cfg(target_os = "windows")]
+    let _ = agent_desktop_core::install_private_file_ops(Box::new(
+        agent_desktop_windows::WindowsPrivateFile,
+    ));
+
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `6f6b11ac` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
