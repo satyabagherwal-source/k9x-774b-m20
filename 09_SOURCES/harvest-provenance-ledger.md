@@ -19616,3 +19616,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-ccore-qwen3-5-4b-glb-3d-coder` | `https://huggingface.co/ccore/Qwen3.5-4B-GLB-3D-Coder` | `hf-ccore-q` | Multi-dimensional audit evidence | 2026-12-17T00:38:57.342Z |
 | `learn-github-tursodatabase-turso` | `https://github.com/tursodatabase/turso` | `f8aee608` | Multi-dimensional audit evidence | 2026-12-17T00:39:12.670Z |
 | `learn-github-bitterbot-ai-bitterbot-desktop` | `https://github.com/Bitterbot-AI/bitterbot-desktop` | `8bf06509` | Multi-dimensional audit evidence | 2026-12-17T00:39:15.062Z |
+| `learn-huggingface-microsoft-florence-2-base` | `https://huggingface.co/microsoft/Florence-2-base` | `hf-microso` | Multi-dimensional audit evidence | 2026-12-17T00:53:24.000Z |
+| `learn-github-dosco-deeporg` | `https://github.com/dosco/graphjin` | `11d46ecc` | Multi-dimensional audit evidence | 2026-12-17T00:53:34.623Z |

@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261215-ZGCU",
-    "timestamp": "2026-12-15T01:59:09.198Z",
-    "repository": "gocd/gocd",
-    "learningId": "learn-github-gocd-gocd",
-    "contentHash": "72a9619932af58ce1154255a93b288486c85845325940602d073a503bc55a077",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261215-B9TT",
-    "timestamp": "2026-12-15T02:08:20.609Z",
-    "repository": "o2sh/onefetch",
-    "learningId": "learn-github-o2sh-onefetch",
-    "contentHash": "ce4d3ac63abcd3b22188a6a807102376e52f36cad594fa322a73ff532d169468",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261215-S9R0",
     "timestamp": "2026-12-15T02:21:33.660Z",
     "repository": "GitoxideLabs/gitoxide",
@@ -7492,6 +7462,36 @@
     "contentHash": "e48a6672c40b5bee930eb97ceee383261feaa3154c31610007c80bca009e39e4",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261217-ILJT",
+    "timestamp": "2026-12-17T00:53:23.993Z",
+    "repository": "microsoft/Florence-2-base",
+    "learningId": "learn-huggingface-microsoft-florence-2-base",
+    "contentHash": "92e0ec31bf1d3b97be3cf28742b3b667de2bcf7e1a7754aa7550733cd8b5b386",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261217-ITQW",
+    "timestamp": "2026-12-17T00:53:34.616Z",
+    "repository": "dosco/deeporg",
+    "learningId": "learn-github-dosco-deeporg",
+    "contentHash": "248453f89ba9d8054c234e05e22f7a491a84e2f11e34129e2ebfcc0a60b4f76e",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

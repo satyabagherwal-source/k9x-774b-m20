@@ -19583,3 +19583,5 @@
 | `CYCLE-20261217-00U1` | `2026-12-17T00:38:57.337Z` | `ccore/Qwen3.5-4B-GLB-3D-Coder` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-ccore-qwen3.5-4b-glb-3d-coder-learnings.md` | Yes (`58b540f7...`) |
 | `CYCLE-20261217-0CNT` | `2026-12-17T00:39:12.665Z` | `tursodatabase/turso` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14509` | Yes (`35c07b36...`) |
 | `CYCLE-20261217-0EIA` | `2026-12-17T00:39:15.058Z` | `Bitterbot-AI/bitterbot-desktop` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14510` | Yes (`e48a6672...`) |
+| `CYCLE-20261217-ILJT` | `2026-12-17T00:53:23.993Z` | `microsoft/Florence-2-base` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-microsoft-florence-2-base-learnings.md` | Yes (`92e0ec31...`) |
+| `CYCLE-20261217-ITQW` | `2026-12-17T00:53:34.616Z` | `dosco/deeporg` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/dosco-graphjin-learnings.md` | Yes (`248453f8...`) |

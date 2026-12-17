@@ -38,8 +38,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-17T00:39:18.983Z",
-    "lastVerified": "2026-12-17T00:39:18.983Z",
+    "lastChecked": "2026-12-17T00:53:39.220Z",
+    "lastVerified": "2026-12-17T00:53:39.220Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -143,8 +143,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-16T23:57:29.812Z",
-    "lastVerified": "2026-12-16T23:57:29.812Z",
+    "lastChecked": "2026-12-17T00:53:35.483Z",
+    "lastVerified": "2026-12-17T00:53:35.483Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -207,9 +207,9 @@
   "microsoft-security-101": {
     "name": "Security-101",
     "officialUrl": "https://github.com/microsoft/Security-101",
-    "lastChecked": "2026-12-16T18:41:44.879Z",
+    "lastChecked": "2026-12-17T00:53:30.122Z",
     "revisionIdentifier": "b0a31ff7",
-    "lastVerified": "2026-12-16T18:41:44.879Z"
+    "lastVerified": "2026-12-17T00:53:30.122Z"
   },
   "meilisearch-meilisearch": {
     "name": "meilisearch/meilisearch",
@@ -1333,9 +1333,9 @@
   "neondatabase-neon": {
     "name": "neon",
     "officialUrl": "https://github.com/neondatabase/neon",
-    "lastChecked": "2026-12-15T19:43:13.387Z",
+    "lastChecked": "2026-12-17T00:53:32.700Z",
     "revisionIdentifier": "fa504217",
-    "lastVerified": "2026-12-15T19:43:13.387Z"
+    "lastVerified": "2026-12-17T00:53:32.700Z"
   },
   "googleworkspace-cli": {
     "name": "googleworkspace/cli",
@@ -3626,22 +3626,21 @@
     "lastVerified": "2026-12-16T23:29:17.702Z"
   },
   "dosco-graphjin": {
-    "name": "graphjin",
+    "name": "dosco/deeporg",
     "officialUrl": "https://github.com/dosco/graphjin",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-15T22:15:16.035Z",
-    "lastVerified": "2026-12-15T22:15:16.035Z",
+    "lastChecked": "2026-12-17T00:53:33.470Z",
+    "lastVerified": "2026-12-17T00:53:33.470Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dosco-deeporg",
-    "contentHash": "c5db4b3d3cd8899073c625692728f8b9d172486fc31a2eeacb4d14f33e62d2ad",
-    "promotedRulesCount": 1,
-    "recentFixesCount": 0,
+    "contentHash": "248453f89ba9d8054c234e05e22f7a491a84e2f11e34129e2ebfcc0a60b4f76e",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 3,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "1684e70d"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "seekstorm-seekstorm": {
     "name": "SeekStorm",
@@ -3955,9 +3954,9 @@
   "margelo-react-native-mmkv": {
     "name": "react-native-mmkv",
     "officialUrl": "https://github.com/margelo/react-native-mmkv",
-    "lastChecked": "2026-12-13T19:30:35.435Z",
+    "lastChecked": "2026-12-17T00:53:25.610Z",
     "revisionIdentifier": "da64d5ae",
-    "lastVerified": "2026-12-13T19:30:35.435Z"
+    "lastVerified": "2026-12-17T00:53:25.610Z"
   },
   "krakend-krakend-ce": {
     "name": "krakend-ce",
@@ -4767,9 +4766,9 @@
   "tokio-rs-console": {
     "name": "console",
     "officialUrl": "https://github.com/tokio-rs/console",
-    "lastChecked": "2026-12-15T09:10:55.259Z",
+    "lastChecked": "2026-12-17T00:53:20.179Z",
     "revisionIdentifier": "b59758e5",
-    "lastVerified": "2026-12-15T09:10:55.259Z"
+    "lastVerified": "2026-12-17T00:53:20.179Z"
   },
   "hf-bigscience-bloom": {
     "name": "bigscience/bloom",
@@ -13532,6 +13531,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-ccore-qwen3-5-4b-glb-3d-coder",
     "contentHash": "58b540f719a4dfd56438dfd65829db9115c7dd3e2129372a3f5eaea26ff82b19",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-microsoft-florence-2-base": {
+    "name": "microsoft/Florence-2-base",
+    "officialUrl": "https://huggingface.co/microsoft/Florence-2-base",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-17T00:53:22.756Z",
+    "lastVerified": "2026-12-17T00:53:22.756Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-microsoft-florence-2-base",
+    "contentHash": "92e0ec31bf1d3b97be3cf28742b3b667de2bcf7e1a7754aa7550733cd8b5b386",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-17T00:39:15.069Z",
-  "total_cycles_completed": 18426,
-  "total_learnings_persisted": 18426,
+  "last_updated": "2026-12-17T00:53:34.755Z",
+  "total_cycles_completed": 18428,
+  "total_learnings_persisted": 18428,
   "total_rules_promoted": 15702,
   "history": [
-    {
-      "timestamp": "2026-12-16T08:34:15.045Z",
-      "repository": "anymorph-ai/morph-code",
-      "learningId": "learn-github-anymorph-ai-morph-code",
-      "promotedRulesCount": 3,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-16T08:34:17.416Z",
-      "repository": "sfu-db/connector-x",
-      "learningId": "learn-github-sfu-db-connector-x",
-      "promotedRulesCount": 3,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-16T08:35:06.203Z",
       "repository": "Qwen/Qwen3-14B",
@@ -1403,6 +1389,20 @@
       "repository": "Bitterbot-AI/bitterbot-desktop",
       "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-17T00:53:24.008Z",
+      "repository": "microsoft/Florence-2-base",
+      "learningId": "learn-huggingface-microsoft-florence-2-base",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-17T00:53:34.755Z",
+      "repository": "dosco/deeporg",
+      "learningId": "learn-github-dosco-deeporg",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]

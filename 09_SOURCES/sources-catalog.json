@@ -3693,10 +3693,10 @@
     "repository": "dosco/deeporg",
     "platform": "github",
     "sourceUrl": "https://github.com/dosco/graphjin",
-    "sourceVersion": "1684e70d",
+    "sourceVersion": "11d46ecc",
     "license": "Apache-2.0",
-    "contentHash": "c5db4b3d3cd8899073c625692728f8b9d172486fc31a2eeacb4d14f33e62d2ad",
-    "lastHarvestedAt": "2026-12-14T19:39:10.784Z",
+    "contentHash": "248453f89ba9d8054c234e05e22f7a491a84e2f11e34129e2ebfcc0a60b4f76e",
+    "lastHarvestedAt": "2026-12-17T00:53:34.623Z",
     "learningId": "learn-github-dosco-deeporg"
   },
   "gravitl-netmaker": {
@@ -12055,8 +12055,8 @@
     "sourceUrl": "https://huggingface.co/microsoft/Florence-2-base",
     "sourceVersion": "hf-microsoft-florence-2-base",
     "license": "Open-Source",
-    "contentHash": "a18e747d3b5cf1d23767690dc8e84f46b944bc73845b314f50a8de78ff38fdc6",
-    "lastHarvestedAt": "2026-12-08T21:14:04.350Z",
+    "contentHash": "92e0ec31bf1d3b97be3cf28742b3b667de2bcf7e1a7754aa7550733cd8b5b386",
+    "lastHarvestedAt": "2026-12-17T00:53:24.000Z",
     "learningId": "learn-huggingface-microsoft-florence-2-base"
   },
   "hf-webai-official-twil-8b": {

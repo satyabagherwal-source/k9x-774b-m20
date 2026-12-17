@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-14T19:39:22.137Z",
+  "timestamp": "2026-12-17T00:53:42.318Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-dosco-graphjin-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [dosco-graphjin-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-14T19:39:22.137Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-17T00:53:42.318Z`  
 > **Learning ID**: `LEARN-EVO-dosco-graphjin-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain D (Research & Knowledge Intelligence)
-- **Secondary Corroborating Domains**: I (Content & Information Intelligence), H (Technical Construction Intelligence), G (Architecture Intelligence), B (Product Intelligence), F (Design Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 68%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), G (Architecture Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 60%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from dosco-graphjin-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/dosco-graphjin-learnings.md`  
 > **Source**: github ([https://github.com/dosco/graphjin](https://github.com/dosco/graphjin))  
-> **Source Version**: `1684e70d`  
+> **Source Version**: `11d46ecc`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-14T19:39:09.022Z  
+> **Timestamp**: 2026-12-17T00:53:33.478Z  
 > **Learning ID**: `learn-github-dosco-deeporg`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dosco-graphjin-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/dosco/graphjin](https://github.com/dosco/graphjin))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-14T19:39:09.016Z  
+> **Harvest Timestamp**: 2026-12-17T00:53:33.470Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -2581,189 +2581,995 @@ func ShouldCacheQuery(opName, apqKey string) bool {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `1684e70d` (2026-12-13)
-**Commit Message**: docs(site): show warehouse and SaaS source logos (#704)
+### Incident Patch 1: `c8c80c49` (2026-12-16)
+**Commit Message**: Fix transaction boundaries, mutation validation, JWT setup and large catalog startup (#706)
 
-**File**: `website/content/configure/database.md` (modified, +2/-2)
-```diff
-@@ -52,7 +52,7 @@ sources:
- 
- ## Amazon Redshift
- 
--Use the hostname of your Redshift cluster or workgroup and the name of the database you want to read.
-+Redshift is an experimental, read-only source. Use the hostname of your Redshift cluster or workgroup and the name of the database you want to read.
- 
- ```yaml
- sources:
-@@ -69,7 +69,7 @@ The connection defaults to port `5439` and verifies the server's TLS certificate
- 
- ## Databricks SQL
- 
--Use your workspace hostname, SQL warehouse ID, and Unity Catalog catalog and schema.
-+Databricks SQL is an experimental, read-only source. Use your workspace hostname, SQL warehouse ID, and the catalog and schema in Unity Catalog.
- 
- ```yaml
- sources:
-```
+Keep role lookups in the caller’s transaction and refuse cross-database writes. Validate submitted mutation rows before execution, honor auth_fail_block, document JWT configuration and reduce repeated work during catalog startup.
 
-**File**: `website/content/reference/database-support.md` (modified, +3/-1)
-```diff
-@@ -25,7 +25,9 @@ Each linked name opens a setup guide for that database: connection config, addin
- | ClickHouse | Configured source | Use with feature-specific validation |
- | [Cassandra / Amazon Keyspaces](/guides/cassandra-ai-agent/) | Supported | CQL dialect; Keyspaces connects through the same driver |
- | Filesystems | Supported | Local/S3/GCS virtual tables |
--| OpenAPI | Supported for selected GETs | Remote fields and joins |
-+| [OpenAPI](/integrations/openapi/) | Supported for selected GETs | Remote fields and joins |
-+| [Salesforce](/configure/openapi-config/#salesforce-and-zendesk) | Read-only OpenAPI example | Account joins and opportunity lookups |
-+| [Zendesk](/configure/openapi-config/#salesforce-and-zendesk) | Read-only OpenAPI example | Organization tickets, including upstream pagination |
- | CodeSQL | Supported | Source-code index tables |
- 
- BigQuery has no writes, subscriptions or transactions, so a write preview fails on a BigQuery source instead of running. The [demos](/start/demos/) use a local BigQuery simulator, not a BigQuery project.
-```
+Closes #397, closes #411, closes #525, closes #641.
 
-**File**: `website/content/why/every-system.md` (modified, +3/-1)
+**File**: `CONFIG.md` (modified, +99/-5)
 ```diff
-@@ -25,7 +25,7 @@ Who is at renewal risk is partly in the accounts table, partly in product usage
+@@ -224,14 +224,14 @@ claude mcp add --transport http graphjin https://graphjin.example.com/api/v1/mcp
+ auth:
+   type: jwt
+   jwt:
+-    secret: ${GRAPHJIN_JWT_SECRET}
++    secret: "" # Set GJ_AUTH_JWT_SECRET
  
- {{< band id="databases" label="Databases and warehouses" title="Add a database to the config and the agent can use it." >}}
+ auth_login:
+   enabled: true
+   oidc:
+     issuer_url: https://accounts.google.com
+-    client_id: ${GRAPHJIN_OIDC_CLIENT_ID}
+-    client_secret: ${GRAPHJIN_OIDC_CLIENT_SECRET}
++    client_id: "" # Set GJ_AUTH_LOGIN_OIDC_CLIENT_ID
++    client_secret: "" # Set GJ_AUTH_LOGIN_OIDC_CLIENT_SECRET
  
--DeepORG works with PostgreSQL, MySQL, SQLite, MongoDB, Oracle, SQL Server, Snowflake and Cassandra, and reads from BigQuery as an experimental source. The [support matrix](/reference/database-support/) says how far each one goes.
-+DeepORG works with PostgreSQL, MySQL, SQLite, MongoDB, Oracle, SQL Server, Snowflake and Cassandra. BigQuery, Amazon Redshift and Databricks SQL are experimental, read-only sources. See the [support matrix](/reference/database-support/) for what each source supports.
+ mcp:
+   oauth:
+@@ -945,6 +945,49 @@ query {
+ | `auth.jwt.jwks_refresh` | integer | - | JWKS refresh interval in minutes |
+ | `auth.jwt.jwks_min_refresh` | integer | `60` | JWKS minimum refresh interval in minutes |
  
- {{< database-logos >}}
- 
-@@ -77,6 +77,8 @@ sources:
- 
- Now `customers` has `invoices`, and they come from Stripe. Supported GET operations become joins, single records or lists that sit beside database fields in the same query. Operations that change something are skipped unless you expose them, and then they wait for a person's approval.
- 
-+The [Salesforce and Zendesk example](/configure/openapi-config/#salesforce-and-zendesk) shows how to connect account records and support tickets to your account table.
++#### Test a JWT from your application
 +
- {{< endband >}}
++If your application issues HS256 tokens, give the server the same signing
++secret through the `GJ_AUTH_JWT_SECRET` environment variable. Keep the
++empty `secret` key in your configuration file so the file loader can match
++the variable to it. If your identity provider publishes public keys,
++use [JWKS](#jwt-with-jwks) instead.
++
++```yaml
++auth_fail_block: true
++auth:
++  type: jwt
++  jwt:
++    secret: ""
++    issuer: https://login.example.com
++    audience: orders-api
++```
++
++1. Add the settings above to `dev.yml` with a readable `users` table.
++   Replace the issuer and audience with the token's `iss` and `aud`. Set
++   `GJ_AUTH_JWT_SECRET` in the server's environment before starting it.
++   If you embed the service with `serv.NewConfig`, assign the secret to
++   `cfg.Auth.JWT.Secret` in Go before creating the service.
++2. Sign in through your application and put its short-lived access token in
++   `ACCESS_TOKEN`. The generic provider takes the user ID from a string
++   `sub` claim. With `"sub": "42"`, the query below looks up user 42.
++3. Send the token from the client. The server supplies `$user_id` from the
++   verified identity.
++
++```sh
++curl -i http://localhost:8080/api/v1/graphql \
++  -H "Authorization: Bearer $ACCESS_TOKEN" \
++  -H 'Content-Type: application/json' \
++  --data '{"query":"query Me { users(id: $user_id) { id } }"}'
++```
++
++Repeat without the Authorization header. With `auth_fail_block: true` the
++request should return HTTP 401. If both requests fail, check the expiry,
++issuer, audience and signing key. If you also configure `auth.cookie`, a
++nonempty cookie of that name takes precedence over the header and should
++contain the raw token. See [multiple roles](#callers-with-several-roles) for
++tokens that carry more than one role. In production, save the query first.
++
+ ### Header Authentication
  
- {{< band label="Files" title="A bucket is a table." >}}
+ | Option | Type | Default | Description |
+@@ -971,7 +1014,7 @@ auth:
+ 
+   jwt:
+     provider: auth0
+-    secret: your-secret-key-here
++    secret: "" # Set GJ_AUTH_JWT_SECRET
+     audience: https://api.myapp.com
+     issuer: https://myapp.auth0.com/
+ ```
+@@ -1984,6 +2027,28 @@ variables:
+   admin_id: "sql:select id from users where admin = true limit 1"
+ ```
+ 
++#### Supply rows to a mutation
++
++Pass the fields of the row directly as the value of the mutation variable.
++For `products(id: 1, update: $data)`, use `{"data":{"name":"Tea"}}`.
++An extra `products` object around the fields leaves the update with no
++columns to change. A list of rows must contain at least one object. For
++SQL inserts supplied as a list variable, the first row determines which
++fields the database reads. For bulk updates, every row must have the
++same fields, including the primary key. An SQL insert or upsert needs
++columns from the row, presets or relationships. MySQL and MariaDB also
++accept an inline `insert: {}` to use database defaults.
++
++For a saved mutation, the engine checks every row against the saved example
++before it writes. If you add a field, save the mutation again with that
++field in the example. Inserts can omit optional columns. Updates and
++upserts must include every field in the example. Send an explicit `null`
++to clear a nullable column. For a list that compiles to separate writes,
++such as a MongoDB batch insert, match the example's row count and the
++fields at each position. A single SQL insert can take any nonempty number
++of rows with the saved fields. If a saved mutation has no example file,
++the engine compiles the saved query against each request's input.
++
+ ### Header Variables
+ 
+ Map HTTP headers to variables.
+@@ -2613,6 +2678,35 @@ paths, string/number/boolean/null literals, `=`, `!=`, `<>`, `<`, `<=`, `>`,
+ `>=`, `and`, `or`, `not`, parentheses, `is null`, and `is not null`. SQL
+ functions and casts are available only with SQL `roles_query`.
+ 
++#### Use the same transaction for several GraphQL operations
++
++In a Go application, start a transaction on the database used by the engine.
++Pass it to each call, check the result, and commit once. For example, this
++function runs two operations together. A failure rolls back the first one.
++
++```go
++func runPair(ctx context.Context, db *sql.DB, gj *core.GraphJin, first, second string) error {
++
 ```
 
-**File**: `website/data/databases.yaml` (modified, +20/-2)
+**File**: `core/core.go` (modified, +6/-5)
 ```diff
-@@ -5,8 +5,8 @@
- # entry that is not a database names its `source` kind instead. Add a database
- # here only once `deeporg serve` can connect to it.
- #
--# `guide:` links the logo to its page under /guides/; `npm run check` fails
--# if that page was not built.
-+# `guide:` links the logo to its setup instructions. The site check verifies
-+# the link on both pages that render the logo grid.
- #
- # `on_dark: lighten` marks a logo drawn in a dark colour, which would vanish on
- # the dark theme; the stylesheet flips its lightness there.
-@@ -56,6 +56,14 @@
-   label: BQ
-   type: bigquery
-   guide: /guides/bigquery-ai-agent/
-+- name: Amazon Redshift
-+  logo: redshift.svg
-+  type: redshift
-+  guide: /configure/database/#amazon-redshift
-+- name: Databricks SQL
-+  logo: databricks.svg
-+  type: databricks
-+  guide: /configure/database/#databricks-sql
- - name: Cassandra / Keyspaces
-   label: C*
-   type: cassandra
-@@ -68,9 +76,19 @@
-   logo: google-cloud-sql.svg
-   type: postgres
-   guide: /guides/postgres-mcp-server/
-+- name: Salesforce
-+  logo: salesforce.svg
-+  source: openapi
-+  guide: /configure/openapi-config/#salesforce-and-zendesk
-+- name: Zendesk
-+  logo: zendesk.svg
-+  on_dark: lighten
-+  source: openapi
-+  guide: /configure/openapi-config/#salesforce-and-zendesk
- - name: HTTP APIs
-   label: API
-   source: openapi
-+  guide: /integrations/openapi/
- - name: S3 / GCS / Files
-   label: OBJ
-   source: filesystem
+@@ -292,14 +292,15 @@ func (gj *graphjinEngine) saveToAllowList(ctx context.Context, qc *qcode.QCode,
+ 		Fragments: make([]allow.Fragment, len(qc.Fragments)),
+ 	}
+ 
+-	if len(qc.ActionVal) != 0 {
++	if len(qc.Actions) != 0 {
++		item.ActionJSON = make(map[string]json.RawMessage, len(qc.Actions))
++	}
++	for name, value := range qc.Actions {
+ 		var buf bytes.Buffer
+-		if err = jsn.Clear(&buf, qc.ActionVal); err != nil {
++		if err = jsn.Clear(&buf, value); err != nil {
+ 			return
+ 		}
+-		item.ActionJSON = map[string]json.RawMessage{
+-			qc.ActionVar: json.RawMessage(buf.Bytes()),
+-		}
++		item.ActionJSON[name] = json.RawMessage(buf.Bytes())
+ 	}
+ 
+ 	for i, f := range qc.Fragments {
 ```
 
-**File**: `website/layouts/partials/database-strip.html` (modified, +1/-1)
+**File**: `core/cross_database_mutation_test.go` (modified, +41/-0)
 ```diff
-@@ -1,6 +1,6 @@
- {{- /* The grid of logos for every system in data/databases.yaml. The homepage
-        section and the deeper pages size it with their own CSS. An entry with a
--       `guide` links to its page under /guides/. */ -}}
-+       `guide` links to its setup instructions. */ -}}
- <div class="database-strip" aria-label="Supported databases and sources">
-   {{ range index hugo.Data "databases" }}
-     {{ $inner := partial "database-strip-item.html" . }}
+@@ -80,6 +80,47 @@ const crossDatabaseWrite = `mutation {
+ 	tickets(where: { id: { eq: 1 } }, update: { status: "resolved" }) { id status }
+ }`
+ 
++func TestCrossDatabaseTransaction(t *testing.T) {
++	e := newCrossDatabaseEngine(t, func(c *Config) {
++		c.Tables = []Table{{Name: "tickets", Database: "app",
++			Columns: []Column{{Name: "id", ForeignKey: "ledger:notes.id"}}}}
++	})
++	ctx := t.Context()
++	tx, err := e.app.BeginTx(ctx, nil)
++	if err != nil {
++		t.Fatal(err)
++	}
++	defer tx.Rollback()
++	for _, query := range []string{
++		crossDatabaseWrite,
++		`query { tickets { id } notes { id } }`,
++		`query { tickets(id: 1) { id notes { body } } }`,
++		`mutation { tickets(id: 1, update: {status: "changed"}) { id notes { body } } }`,
++	} {
++		if _, err := e.gj.GraphQLTx(ctx, tx, query, nil, nil); err == nil || !strings.Contains(err.Error(), "transaction") {
++			t.Errorf("expected a transaction error for %s, got %v", query, err)
++		}
++	}
++	// Refusal leaves the transaction open and untouched. A request that
++	// only uses its database can still write and roll back normally.
++	var status string
++	if err := tx.QueryRow("SELECT status FROM tickets WHERE id=1").Scan(&status); err != nil || status != "open" {
++		t.Fatalf("refused request changed the transaction: status=%q err=%v", status, err)
++	}
++	if _, err := e.gj.GraphQLTx(ctx, tx, `mutation { tickets(id: 1, update: {status: "changed"}) { id } }`, nil, nil); err != nil {
++		t.Fatal(err)
++	}
++	if err := tx.QueryRow("SELECT status FROM tickets WHERE id=1").Scan(&status); err != nil || status != "changed" {
++		t.Fatalf("single-database mutation: status=%q err=%v", status, err)
++	}
++	if err := tx.Rollback(); err != nil {
++		t.Fatal(err)
++	}
++	if e.ticketStatus(t, 1) != "open" || e.noteCount(t) != 1 {
++		t.Fatal("a write escaped the transaction")
++	}
++}
++
+ // Both halves run, each as its database's own script, and the answer carries
+ // both roots.
+ func TestCrossDatabaseMutationWritesBothDatabases(t *testing.T) {
 ```
 
-**File**: `website/scripts/check-site.mjs` (modified, +7/-1)
+**File**: `core/database_join.go` (modified, +17/-1)
 ```diff
-@@ -830,6 +830,10 @@ if (await exists(path.join(publicRoot, 'index.html'))) {
-     const name = entry.match(/^name:\s*(.+)$/m)?.[1]?.trim() ?? '(unnamed)';
-     const type = entry.match(/^\s+type:\s*(\S+)\s*$/m)?.[1];
-     const source = entry.match(/^\s+source:\s*(\S+)\s*$/m)?.[1];
-+    const logo = entry.match(/^\s+logo:\s*(\S+)\s*$/m)?.[1];
-+    if (logo && !(await exists(path.join(publicRoot, 'logos', logo)))) {
-+      failures.push(`data/databases.yaml: ${name} points to missing logo ${logo}`);
-+    }
-     if (!type && !source) {
-       failures.push(`data/databases.yaml: ${name} names neither a server database type nor a source kind`);
-     } else if (type && !driverTypes.has(type)) {
-@@ -953,7 +957,9 @@ if (await exists(path.join(publicRoot, 'index.html'))) {
-   const homeHTML = await read('index.html');
-   const everySystem = await read('why', 'every-system', 'index.html');
-   for (const href of guideLinks) {
--    if (!pages.includes(href)) failures.push(`data/databases.yaml links ${href}, which is not a guide page`);
-+    if (href.startsWith('/guides/') && !pages.includes(href)) {
-+      failures.push(`data/databases.yaml links ${href}, which is not a guide page`);
-+    }
-     if (homeHTML && !linksTo(homeHTML, href)) failures.push(`Homepage database logos do not link ${href}`);
-     if (everySystem && !linksTo(everySystem, href)) failures.push(`/why/every-system/ database logos do not link ${href}`);
-   }
+@@ -726,6 +726,11 @@ type databaseRoots struct {
+ // and merges the results. This is called when a single GraphQL query references
+ // tables from multiple databases.
+ func (s *gstate) executeParallelRoots(c context.Context) error {
++	// Each root gets a different connection. None can participate in the
++	// caller's transaction, so reject the whole request before dispatch.
++	if s.tx() != nil {
++		return errCrossDatabaseTx
++	}
+ 	if !s.multiDB || len(s.dbGroups) == 0 {
+ 		return fmt.Errorf("executeParallelRoots called without multi-DB configuration")
+ 	}
+@@ -881,7 +886,18 @@ func (s *gstate) planDatabaseRoots(dbName string, rootFields []string) (*databas
+ 		}
+ 	}
+ 
+-	plan := &databaseRoots{dbName: dbName, dbCtx: dbCtx, qc: qc, vars: vars}
++	// Validate every database's rows during preflight. The saved example
++	// determines the SQL shape, but only the request supplies values.
++	if err := s.validateSavedMutation(qc); err != nil {
++		return nil, err
++	}
++	if qc.InlineMutationVariables && len(s.r.aschema) != 0 {
++		qc, err = dbCtx.qcodeCompiler.Compile(subQuery, s.vmap, s.role, s.r.namespace)
++		if err != nil {
++			return nil, fmt.Errorf("qcode compile failed for %s: %w", dbName, err)
++		}
++	}
++	plan := &databaseRoots{dbName: dbName, dbCtx: dbCtx, qc: qc, vars: s.vmap}
+ 	if dbCtx.nano != nil {
+ 		return plan, nil
+ 	}
 ```
 
-**File**: `website/static/logos/databricks.svg` (added, +2/-0)
+**File**: `core/gstate.go` (modified, +47/-28)
 ```diff
-@@ -0,0 +1,2 @@
-+<!-- https://github.com/simple-icons/simple-icons/blob/develop/icons/databricks.svg -->
-+<svg role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title>Databricks</title><path fill="#FF3621" d="M.95 14.184L12 20.403l9.919-5.55v2.21L12 22.662l-10.484-5.96-.565.308v.77L12 24l11.05-6.218v-4.317l-.515-.309L12 19.118l-9.867-5.653v-2.21L12 16.805l11.05-6.218V6.32l-.515-.308L12 11.974 2.647 6.681 12 1.388l7.76 4.368.668-.411v-.566L12 0 .95 6.27v.72L12 13.207l9.919-5.55v2.26L12 15.52 1.516 9.56l-.565.308Z"/></svg>
+@@ -277,15 +277,39 @@ func cloneBytes(in []byte) []byte {
+ }
+ 
+ func (s *gstate) compile() (err error) {
+-	if !s.gj.prodSec {
++	// Without a saved input shape, compilation depends on this request's
++	// rows. Caching it would also cache a malformed first request's error.
++	if s.r.operation == qcode.QTMutation && len(s.r.aschema) == 0 {
++		return s.compileQueryForRole()
++	}
++	if s.gj.prodSec {
++		err = s.compileQueryForRoleOnce()
++	} else {
+ 		err = s.compileQueryForRole()
+-		return
+ 	}
++	if err != nil {
++		return err
++	}
++	qc := s.qcode()
++	if err := s.validateSavedMutation(qc); err != nil {
++		return err
++	}
++	if qc != nil && qc.InlineMutationVariables {
++		// Keep the cached template immutable. Only statements that embed
++		// variable values need a request-local copy.
++		db := s.getTargetDBCtx()
++		st := stmt{role: s.role, roc: s.cs.st.roc}
++		s.cs = nil
++		return s.compileWithCompilers(st, s.vmap, db.qcodeCompiler, db.psqlCompiler, s.database)
++	}
++	return nil
++}
+ 
+-	// In production mode and compile and cache the result
+-	// In production mode the query is derived from the allow list
+-	err = s.compileQueryForRoleOnce()
+-	return
++func (s *gstate) validateSavedMutation(qc *qcode.QCode) error {
++	if qc != nil && qc.Type == qcode.QTMutation && len(s.r.aschema) != 0 {
++		return qc.ValidateMutationInput(s.vmap)
++	}
++	return nil
+ }
+ 
+ func (s *gstate) compileQueryForRoleOnce() (err error) {
+@@ -492,10 +516,12 @@ func (s *gstate) compileAndExecuteWrapper(c context.Context) (err error) {
+ 				// Multi-database parallel execution path
+ 				s.multiDB = true
+ 				s.dbGroups = byDB
+-				if err = s.executeParallelRoots(c); err != nil {
+-					return
+-				}
+-				return
++				return s.executeParallelRoots(c)
++			}
++			// Cached statements skip compileForDatabase. Keep the route on
++			// each request, including a retry after invalid mutation input.
++			for name := range byDB {
++				s.database = name
+ 			}
+ 		}
+ 	}
+@@ -579,6 +605,8 @@ func (s *gstate) readOnlyDatabaseMutationError(routed bool) error {
+ 	return nil
+ }
+ 
++var errCrossDatabaseTx = errors.New("a SQL transaction can only cover one database: split the cross-database request")
++
+ func (s *gstate) compileAndExecute(c context.Context) (err error) {
+ 	if s.gj.conf.MockDB {
+ 		// compile query for the role
+@@ -594,24 +622,10 @@ func (s *gstate) compileAndExecute(c context.Context) (err error) {
+ 		return
+ 	}
+ 
+-	var defaultConn *sql.Conn
+-
+-	// For ABAC, we need to execute role query first using default database
+-	if s.role == "user" && s.gj.abacEnabled && s.tx() == nil {
+-		c1, span1 := s.gj.spanStart(c, "Get Default Connection for ABAC")
+-		defer span1.End()
+-
+-		err = retryOperation(c1, func() (err1 error) {
+-			defaultConn, err1 = s.gj.primaryDB().db.Conn(c1)
+-			return
+-		})
+-		if err != nil {
+-			span1.Error(err)
+-			return
+-		}
+-		defer defaultConn.Close() //nolint:errcheck
+-
+-		if err = s.executeRoleQuery(c, defaultConn); err != nil {
++	// Resolve permissions before compiling. The role query uses the caller's
++	// transaction when present, otherwise it borrows its own connection.
++	if s.role == "user" && s.gj.abacEnabled {
++		if err = s.executeRoleQuery(c, nil); err != nil {
+ 			return
+ 		}
+ 	}
+@@ -635,6 +649,11 @@ func (s *gstate) compileAndExecute(c context.Context) (err error) {
+ 	if err = s.sourceModeBlockedRootError(); err != nil {
+ 		return
+ 	}
++	// A nested cross-database join also needs another connection. Check the
++	// compiled selection before executing even the parent mutation.
++	if qc := s.qcode(); s.tx() != nil && qc != nil && countDatabaseJoins(qc) != 0 {
++		return errCrossDatabaseTx
++	}
+ 
+ 	// All-remote shortcut: skip SQL when every root is a remote select.
+ 	// qc.Remotes counts every remote in the tree (incl. row-join children),
 ```
 
-**File**: `website/static/logos/salesforce.svg` (added, +14/-0)
+**File**: `core/init_multidb.go` (modified, +25/-11)
 ```diff
-@@ -0,0 +1,14 @@
-+<?xml version="1.0" encoding="UTF-8"?>
-+<svg id="Primary" xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="0 0 205.73 144">
-+  <!-- Generator: Adobe Illustrator 30.2.1, SVG Export Plug-In . SVG Version: 2.1.1 Build 1)  -->
-+  <defs>
-+    <style>
-+      .st0 {
-+        fill: #00b3ff;
-+      }
-+    </style>
-+  </defs>
-+  <g id="_Group_">
-+    <path class="st0" d="M85.62,15.71c6.64-6.91,15.87-11.2,26.09-11.2,13.58,0,25.43,7.57,31.74,18.81,5.49-2.45,11.56-3.82,17.94-3.82,24.49,0,44.35,20.03,44.35,44.74s-19.86,44.74-44.35,44.74c-2.99,0-5.91-.3-8.74-.87-5.56,9.91-16.15,16.61-28.3,16.61-5.09,0-9.9-1.17-14.18-3.27-5.63,13.25-18.75,22.54-34.05,22.54s-29.5-10.08-34.71-24.21c-2.28.48-4.64.73-7.06.73-18.97,0-34.35-15.52-34.35-34.68,0-12.84,6.91-24.05,17.17-30.05-2.12-4.87-3.29-10.23-3.29-15.87C13.89,17.87,31.78,0,53.85,0c12.96,0,24.47,6.16,31.77,15.71Z"/>
-+  </g>
-+</svg>
+@@ -9,6 +9,7 @@ import (
+ 	"sort"
+ 	"strings"
+ 	"time"
++	"unicode"
+ 
+ 	"github.com/dosco/graphjin/core/v3/internal/introspection"
+ 	"github.com/dosco/graphjin/core/v3/internal/psql"
+@@ -556,27 +557,28 @@ func (gj *graphjinEngine) sortedDatabaseNames() []string {
+ // This ensures groupRootsByDatabase can route queries/mutations to the correct
+ // database even when the user hasn't explicitly configured every table.
+ func (gj *graphjinEngine) ensureDiscoveredTablesInConfig(ctx *dbContext) {
+-	if ctx.dbinfo == nil {
++	if ctx.dbinfo == nil || len(ctx.dbinfo.Tables) == 0 {
+ 		return
+ 	}
+ 
+-	for _, dt := range ctx.dbinfo.Tables {
++	// Explicit routes and earlier sources win. Index new names as we go so
++	// discovery doesn't rescan a growing configuration for every table.
++	seen := make(map[string]struct{}, len(gj.conf.Tables))
++	for i := range gj.conf.Tables {
++		seen[strings.Map(foldTableRune, gj.conf.Tables[i].Name)] = struct{}{}
++	}
++	for i := range ctx.dbinfo.Tables {
++		dt := &ctx.dbinfo.Tables[i]
+ 		// Skip internal/virtual tables
+ 		if dt.Name == "" {
+ 			continue
+ 		}
+ 
+-		// Check if a config entry already exists for this table name
+-		found := false
+-		for _, t := range gj.conf.Tables {
+-			if strings.EqualFold(t.Name, dt.Name) {
+-				found = true
+-				break
+-			}
+-		}
+-		if found {
++		key := strings.Map(foldTableRune, dt.Name)
++		if _, found := seen[key]; found {
+ 			continue
+ 		}
++		seen[key] = struct{}{}
+ 
+ 		// Add a minimal config entry so groupRootsByDatabase can find it
+ 		gj.conf.Tables = append(gj.conf.Tables, Table{
+@@ -588,6 +590,18 @@ func (gj *graphjinEngine) ensureDiscoveredTablesInConfig(ctx *dbContext) {
+ 	}
+ }
+ 
++// Use the smallest rune in each simple-fold cycle to match strings.EqualFold
++// even for identifiers with more than two equivalent spellings.
++func foldTableRune(r rune) rune {
++	for {
++		next := unicode.SimpleFold(r)
++		if next <= r {
++			return next
++		}
++		r = next
++	}
++}
++
+ // collectDBInfos returns a map of database name -> DBInfo for all initialized databases.
+ // Used to resolve cross-database foreign key references during config processing.
+ func (gj *graphjinEngine) collectDBInfos() map[string]*sdata.DBInfo {
+```
+
+**File**: `core/internal/dialect/dialect.go` (modified, +7/-1)
+```diff
+@@ -1,8 +1,9 @@
+ package dialect
+ 
+ import (
+-	"strings"
+ 	"fmt"
++	"strings"
++
+ 	"github.com/dosco/graphjin/core/v3/internal/qcode"
+ 	"github.com/dosco/graphjin/core/v3/internal/sdata"
+ )
+@@ -260,6 +261,11 @@ type FullMutationCompiler interface {
+ 	CompileFullMutation(ctx Context, qc *qcode.QCode) bool
+ }
+ 
++// EmptyInsertDialect can render an insert with no supplied columns.
++type EmptyInsertDialect interface {
++	SupportsEmptyInsert(m *qcode.Mutate) bool
++}
++
+ // InsertConflictGetMode describes how an optional dialect implementation
+ // returns the row selected by an insert(..., on_conflict: get) operation.
+ type InsertConflictGetMode uint8
+```
+
+**File**: `core/internal/dialect/mysql.go` (modified, +6/-0)
+```diff
+@@ -782,6 +782,12 @@ func (d *MySQLDialect) RenderMutationCTE(ctx Context, m *qcode.Mutate, renderBod
+ 	ctx.WriteString(`)`)
+ }
+ 
++// MySQL and MariaDB support INSERT INTO t () VALUES (). A variable
++// uses INSERT ... SELECT instead and must have a nonempty projection.
++func (d *MySQLDialect) SupportsEmptyInsert(m *qcode.Mutate) bool {
++	return !m.IsJSON
++}
++
+ func (d *MySQLDialect) RenderInsert(ctx Context, m *qcode.Mutate, values func()) {
+ 	ctx.WriteString(`INSERT INTO `)
+ 	ctx.ColWithTable(m.Ti.Schema, m.Ti.Name)
+```
+
+---
+
+### Incident Patch 2: `cb51ebc0` (2026-12-16)
+**Commit Message**: Keep first-admin setup reachable when JWT authentication is required (#708)
+
+Resolve optional identity on the console bootstrap endpoint so sign-in and setup can start. Verify anonymous requests for catalog, orders and configuration return HTTP 401 with no data.
+
+**File**: `cmd/agentic_first_boot_test.go` (modified, +19/-12)
+```diff
+@@ -60,13 +60,23 @@ func TestGeneratedAgenticConfigWorksOnFirstBoot(t *testing.T) {
+ 			if res.StatusCode != http.StatusUnauthorized || !strings.Contains(res.Header.Get("WWW-Authenticate"), "resource_metadata=") {
+ 				t.Fatalf("an MCP client with no token got %d and the challenge %q", res.StatusCode, res.Header.Get("WWW-Authenticate"))
+ 			}
+-			anonGraph := firstBootGraphQL(t, base, "", `query { gj_catalog(limit: 1) { id } }`)
+-			if !strings.Contains(anonGraph, "errors") {
+-				t.Fatalf("the catalog was readable over GraphQL without signing in: %s", clip(anonGraph))
+-			}
+-			anonData := firstBootGraphQL(t, base, "", `query { orders { id total } }`)
+-			if !strings.Contains(anonData, "errors") {
+-				t.Fatalf("a table was readable without signing in: %s", clip(anonData))
++			// The generated config sets auth_fail_block, so the middleware
++			// must reject anonymous requests before GraphQL runs.
++			const readConfig = `query { gj_config(id: "current") { id sources } }`
++			for _, query := range []string{
++				`query { gj_catalog(limit: 1) { id } }`,
++				`query { orders { id total } }`,
++				readConfig,
++			} {
++				anon := firstBootRequest(t, base+"/api/v1/graphql", "", "", map[string]any{"query": query})
++				body, err := io.ReadAll(anon.Body)
++				anon.Body.Close() //nolint:errcheck
++				if err != nil {
++					t.Fatal(err)
++				}
++				if anon.StatusCode != http.StatusUnauthorized || bytes.Contains(body, []byte(`"data"`)) || bytes.Contains(body, []byte(`"sources"`)) {
++					t.Fatalf("anonymous %s got HTTP %d: %s", query, anon.StatusCode, clip(string(body)))
++				}
+ 			}
+ 			// The console still has to learn how to sign in before anyone has.
+ 			if page := firstBootGet(t, base+"/api/v1/console/bootstrap"); !strings.HasPrefix(page, "200 ") || !strings.Contains(page, `"sign_in"`) {
+@@ -91,7 +101,6 @@ func TestGeneratedAgenticConfigWorksOnFirstBoot(t *testing.T) {
+ 
+ 			// Configuration is the admin's. It names the databases, the roles
+ 			// and the access rules, so nobody else reads it.
+-			const readConfig = `query { gj_config(id: "current") { id sources } }`
+ 			adminBody := firstBootGraphQL(t, base, admin, readConfig)
+ 			adminRead := strings.Contains(adminBody, `"sources"`) && !strings.Contains(adminBody, "errors")
+ 			if tc.configReadsOff && adminRead {
+@@ -100,10 +109,8 @@ func TestGeneratedAgenticConfigWorksOnFirstBoot(t *testing.T) {
+ 			if !tc.configReadsOff && !adminRead {
+ 				t.Fatalf("the admin could not read the configuration: %s", clip(adminBody))
+ 			}
+-			for who, token := range map[string]string{"a signed-in user who is not an admin": member, "an anonymous caller": ""} {
+-				if body := firstBootGraphQL(t, base, token, readConfig); !strings.Contains(body, "errors") || strings.Contains(body, `"sources"`) {
+-					t.Fatalf("%s could read the configuration: %s", who, clip(body))
+-				}
++			if body := firstBootGraphQL(t, base, member, readConfig); !strings.Contains(body, "errors") || strings.Contains(body, `"sources"`) {
++				t.Fatalf("a non-admin could read the configuration: %s", clip(body))
+ 			}
+ 
+ 			// Writes stay off until the admin turns them on.
+```
+
+**File**: `serv/console_http.go` (modified, +8/-4)
+```diff
+@@ -97,14 +97,18 @@ type consoleBootstrapSetup struct {
+ // the console workspace and navigation. It is advisory UI metadata; GraphJin's
+ // normal root and action authorization remains authoritative for every request.
+ func (s *HttpService) ConsoleBootstrap(ah auth.HandlerFunc) http.Handler {
+-	h := s.apiV1ConsoleBootstrap(nil)
+-	return apiV1Handler(s, nil, h, ah)
++	return s.consoleBootstrapHandler(nil, ah)
+ }
+ 
+ // ConsoleBootstrapWithNS is the namespaced console bootstrap endpoint.
+ func (s *HttpService) ConsoleBootstrapWithNS(ah auth.HandlerFunc, ns string) http.Handler {
+-	h := s.apiV1ConsoleBootstrap(&ns)
+-	return apiV1Handler(s, &ns, h, ah)
++	return s.consoleBootstrapHandler(&ns, ah)
++}
++
++func (s *HttpService) consoleBootstrapHandler(ns *string, ah auth.HandlerFunc) http.Handler {
++	// Before sign-in the console needs the setup state and available login
++	// methods. Still resolve any supplied identity to scope the response.
++	return apiV1HandlerWithAuthOptions(s, s.apiV1ConsoleBootstrap(ns), ah, auth.Options{})
+ }
+ 
+ func (s1 *HttpService) apiV1ConsoleBootstrap(ns *string) http.Handler {
+```
+
+**File**: `serv/http.go` (modified, +5/-1)
+```diff
+@@ -58,6 +58,11 @@ type errorResp struct {
+ 
+ // apiV1Handler is the main handler for all API requests
+ func apiV1Handler(s1 *HttpService, ns *string, h http.Handler, ah auth.HandlerFunc) http.Handler {
++	s := s1.Load().(*graphjinService)
++	return apiV1HandlerWithAuthOptions(s1, h, ah, auth.Options{AuthFailBlock: s.conf().AuthFailBlock})
++}
++
++func apiV1HandlerWithAuthOptions(s1 *HttpService, h http.Handler, ah auth.HandlerFunc, authOpt auth.Options) http.Handler {
+ 	var zlog *zap.Logger
+ 	s := s1.Load().(*graphjinService)
+ 
+@@ -74,7 +79,6 @@ func apiV1Handler(s1 *HttpService, ns *string, h http.Handler, ah auth.HandlerFu
+ 
+ 	if ah != nil {
+ 		ah = s.observeAuthHandler(ah)
+-		authOpt := auth.Options{AuthFailBlock: s.conf().AuthFailBlock}
+ 		useAuth, err := auth.NewAuth(s.conf().Auth, zlog, authOpt, ah)
+ 		if err != nil {
+ 			s.log.Fatalf("api: error with auth: %s", err)
+```
+
+---
+
+### Incident Patch 3: `ad967af7` (2026-12-16)
+**Commit Message**: Restore revision signals and stored credentials, fix report limits and address outstanding queries (#707)
+
+Support schema-scoped joins, reusable table rules, typed PostgreSQL filters and configured JavaScript resolvers. Cover learned queries and aggregate ordering, and document role and query patterns.
+
+Closes #705
+Closes #703
+Closes #518
+Closes #490
+Closes #456
+Closes #280
+Closes #422
+Closes #428
+Closes #498
+Closes #156
+Closes #595
+Closes #522
+Closes #607
+
+**File**: `CONFIG.md` (modified, +233/-54)
+```diff
+@@ -623,7 +623,7 @@ tables:
+     read_only: true
+ ```
+ 
+-At runtime GraphJin treats CodeSQL as `sqlite` with `read_only: true` and `analytics_mode: true`. The public graph exposes one root, `gj_code`, where `kind` selects files, symbols, references, imports, edges, database references, injections, docs, text chunks, parse errors, AST nodes, captures, index status, change sets, and locks. Raw CodeSQL storage tables stay internal by default.
++At runtime GraphJin treats CodeSQL as `sqlite` with `read_only: true`. The public graph exposes one root, `gj_code`, where `kind` selects files, symbols, references, imports, edges, database references, injections, docs, text chunks, parse errors, AST nodes, captures, index status, change sets, and locks. Raw CodeSQL storage tables stay internal by default.
+ 
+ `infer_db_refs` is CodeSQL-only and defaults to `true`. It records best-effort references from SQL files and strings, GraphQL files and strings, GraphJin config/allowlist files, migration references, and common struct/model tags.
+ 
+@@ -1101,8 +1101,7 @@ When `development: true`, you can set user context via headers:
+ | `enable_introspection` | boolean | `false` | Generate introspection JSON file |
+ | `set_user_id` | boolean | `false` | Set database session variable `user.id` |
+ | `default_block` | boolean | `true` | Block all tables for anonymous users |
+-| `default_limit` | integer | `20` | Default row limit for queries |
+-| `analytics_mode` | boolean | `false` | OLAP mode: skip implicit row limits and require partition filters on partitioned tables |
++| `default_limit` | integer | `20` | Default page size for row listings. [Reports](#row-limits-and-reports) have no default page size. |
+ | `mode` | string | derived from `production` | Deployment mode: `dev`, `prod`, or `agentic` |
+ | `subs_poll_duration` | duration | `5s` | Subscription polling interval |
+ | `db_schema_poll_duration` | duration | `10s` | Schema change detection interval |
+@@ -1123,7 +1122,6 @@ enable_introspection: true
+ set_user_id: true
+ default_block: true
+ default_limit: 50
+-analytics_mode: false
+ subs_poll_duration: 2s
+ db_schema_poll_duration: 20s
+ disable_agg_functions: false
+@@ -1137,30 +1135,43 @@ The generated `intro.json` has no caller identity, so it omits role-scoped
+ OpenAPI mutation roots. Live GraphQL introspection evaluates the caller's source
+ capability, access mode, source read-only policy, and operation role allowlist.
+ 
+-### Analytics Mode
++### Row limits and reports
+ 
+-When `analytics_mode: true`, GraphJin compiles queries for OLAP / data-warehouse
+-workloads:
++DeepORG decides how to apply `default_limit` separately for each selection in
++a query or subscription. For example, this query returns the first page of
++orders and the total for every customer with an order.
+ 
+-- **No implicit row limit.** `default_limit` is ignored — queries return all
+-  matching rows unless `limit` is set on the query or in the role's table
+-  config. Use this for analytics dashboards over Snowflake, BigQuery-style
+-  workloads, or any aggregate query where capping rows would corrupt results.
+-- **Partition filters required.** On tables that declare a partition key,
+-  queries must filter on that key. Unfiltered scans are rejected at compile
+-  time to prevent unbounded warehouse scans.
++```graphql
++{
++  page: orders(order_by: {id: asc}) { id }
++  totals: orders(order_by: {customer_id: asc}) { customer_id sum_total }
++}
++```
+ 
+-In multi-database deployments you can set `analytics_mode` globally and override
+-it per database — typically `true` for an analytics warehouse and `false` for an
+-OLTP application database. See [Multi-Database Configuration](#multi-database-configuration).
++- Row listings use `default_limit` (20 by default). This includes lists of
++  distinct values. A nested report leaves the parent list's page size intact.
++- Aggregates, grouped results and window functions such as `@running`,
++  `@moving`, `@previous` and `@rank` have no default page size. A dashboard
++  or agent can ask the database for all groups in a single query.
++- Use `limit`, `first` or `last` to request a smaller result, such as the top
++  ten customers. A report's variable limit can exceed `default_limit`.
++  Role limits still apply to both listings and reports.
+ 
+-Analytics directives such as `@running`, `@moving`, `@previous`, and `@rank`
+-are query syntax, not a separate config flag. They work well with analytics
+-mode for business-reporting queries such as running totals, moving averages,
+-row ranking, previous-period values, and first/last values in an ordered group.
+-GraphJin validates support from the selected dialect and detected database
+-version: MongoDB and known-old MySQL/MariaDB/SQLite/MSSQL versions fail at
+-compile time with clear errors.
++For tables with a configured `partition.column` or a temporal clustering key
++detected on Snowflake, filter reports on the partition column or explicitly
++request all partitions with `unrestricted: true`. Only
+```
+
+**File**: `clickhousedriver/query.go` (modified, +20/-7)
+```diff
+@@ -4,6 +4,7 @@ import (
+ 	"encoding/json"
+ 	"fmt"
+ 	"sort"
++	"strconv"
+ 	"strings"
+ )
+ 
+@@ -62,6 +63,7 @@ type Node struct {
+ 	Limit   int       `json:"limit,omitempty"`
+ 	Offset  int       `json:"offset,omitempty"`
+ 
++	LimitParam  string      `json:"limit_param,omitempty"`
+ 	OffsetParam string      `json:"offset_param,omitempty"`
+ 	GroupBy     []string    `json:"group_by,omitempty"`
+ 	Aggregates  []Aggregate `json:"aggregates,omitempty"`
+@@ -221,25 +223,32 @@ func stripLeadingComment(s string) string {
+ }
+ 
+ // SubstituteParams resolves $N placeholders against positional args, inlining the
+-// values into filter / assignment / offset / cursor fields.
++// values into filter / assignment / paging / cursor fields.
+ func (q *QueryDSL) SubstituteParams(args []any) error {
+ 	pm := make(map[string]any, len(args))
+ 	for i, a := range args {
+ 		pm[fmt.Sprintf("$%d", i+1)] = a
+ 	}
+ 	if q.Root != nil {
+-		q.Root.substitute(pm)
++		return q.Root.substitute(pm)
+ 	}
+ 	if q.Mutation != nil {
+-		q.Mutation.substitute(pm)
++		return q.Mutation.substitute(pm)
+ 	}
+ 	return nil
+ }
+ 
+-func (n *Node) substitute(pm map[string]any) {
++func (n *Node) substitute(pm map[string]any) error {
+ 	for i := range n.Filters {
+ 		n.Filters[i].substitute(pm)
+ 	}
++	if n.LimitParam != "" {
++		limit, err := strconv.Atoi(fmt.Sprint(pm[n.LimitParam]))
++		if err != nil || limit < 0 {
++			return fmt.Errorf("clickhousedriver: expected non-negative integer for limit %s", n.LimitParam)
++		}
++		n.Limit = limit
++	}
+ 	if n.OffsetParam != "" {
+ 		if v, ok := pm[n.OffsetParam]; ok {
+ 			n.resolvedOffset = toInt(v)
+@@ -253,8 +262,11 @@ func (n *Node) substitute(pm map[string]any) {
+ 		}
+ 	}
+ 	for _, c := range n.Children {
+-		c.substitute(pm)
++		if err := c.substitute(pm); err != nil {
++			return err
++		}
+ 	}
++	return nil
+ }
+ 
+ func (f *Filter) substitute(pm map[string]any) {
+@@ -277,7 +289,7 @@ func (f *Filter) substitute(pm map[string]any) {
+ 	}
+ }
+ 
+-func (m *Mutation) substitute(pm map[string]any) {
++func (m *Mutation) substitute(pm map[string]any) error {
+ 	for i := range m.Set {
+ 		if m.Set[i].Param != "" {
+ 			if v, ok := pm[m.Set[i].Param]; ok {
+@@ -294,6 +306,7 @@ func (m *Mutation) substitute(pm map[string]any) {
+ 		}
+ 	}
+ 	if m.Returning != nil {
+-		m.Returning.substitute(pm)
++		return m.Returning.substitute(pm)
+ 	}
++	return nil
+ }
+```
+
+**File**: `clickhousedriver/resolve.go` (modified, +1/-1)
+```diff
+@@ -145,7 +145,7 @@ func (r *Resolver) fetchNode(ctx context.Context, node *Node, extra []Filter) ([
+ 	var err error
+ 	// A limited one-to-many child needs a per-parent limit (window), not a plain
+ 	// LIMIT that would cap the whole IN-chunk.
+-	if node.Rel != nil && node.Rel.Kind == RelOneToMany && node.Limit > 0 && len(extra) > 0 && len(node.Aggregates) == 0 {
++	if node.Rel != nil && node.Rel.Kind == RelOneToMany && node.Limit > 0 && len(extra) > 0 && len(node.Aggregates) == 0 && len(node.Windows) == 0 {
+ 		sqlStr, args, err = BuildWindowedChildSelect(node, db, extra)
+ 	} else {
+ 		sqlStr, args, err = BuildSelect(node, db, extra)
+```
+
+**File**: `clickhousedriver/sql.go` (modified, +24/-7)
+```diff
+@@ -173,15 +173,32 @@ func BuildSelect(n *Node, database string, extra []Filter) (string, []any, error
+ 		b.WriteString(ob)
+ 	}
+ 
+-	if n.Limit > 0 {
+-		fmt.Fprintf(&b, " LIMIT %d", n.Limit)
+-		off := n.Offset
+-		if n.resolvedOffset > 0 {
+-			off = n.resolvedOffset
+-		}
++	off := n.Offset
++	if n.resolvedOffset > 0 {
++		off = n.resolvedOffset
++	}
++	limited := n.Limit > 0 || n.LimitParam != ""
++	// A child report can have many groups per parent. Apply its page to
++	// each join key after aggregation, even when fetching parents in bulk.
++	if n.Rel != nil && len(extra) > 0 && (len(n.Aggregates) > 0 || len(n.Windows) > 0) && (limited || off > 0) {
++		b.WriteString(" LIMIT ")
+ 		if off > 0 {
+-			fmt.Fprintf(&b, " OFFSET %d", off)
++			fmt.Fprintf(&b, "%d, ", off)
++		}
++		if limited {
++			fmt.Fprintf(&b, "%d", n.Limit)
++		} else {
++			b.WriteString("9223372036854775807") // LIMIT BY requires a count for offset-only pages.
+ 		}
++		b.WriteString(" BY ")
++		b.WriteString(quoteIdent(n.Rel.ChildCol))
++		return b.String(), args, nil
++	}
++	if limited {
++		fmt.Fprintf(&b, " LIMIT %d", n.Limit)
++	}
++	if off > 0 {
++		fmt.Fprintf(&b, " OFFSET %d", off)
+ 	}
+ 
+ 	return b.String(), args, nil
+```
+
+**File**: `clickhousedriver/sql_test.go` (modified, +16/-0)
+```diff
+@@ -42,6 +42,22 @@ func TestBuildSelectFiltersAndOrder(t *testing.T) {
+ 	}
+ }
+ 
++func TestLimitParameter(t *testing.T) {
++	q := QueryDSL{Root: &Node{Table: "products", Columns: []string{"id"}, LimitParam: "$1", Offset: 2}}
++	for _, args := range [][]any{nil, {-1}, {"invalid"}, {1.5}} {
++		if err := q.SubstituteParams(args); err == nil {
++			t.Errorf("accepted limit %v", args)
++		}
++	}
++	if err := q.SubstituteParams([]any{int64(0)}); err != nil {
++		t.Fatal(err)
++	}
++	got, _, err := BuildSelect(q.Root, "", nil)
++	if err != nil || got != "SELECT `id` FROM `products` LIMIT 0 OFFSET 2" {
++		t.Fatalf("sql = %q, err = %v", got, err)
++	}
++}
++
+ func TestBuildSelectOrNotLikeIsNull(t *testing.T) {
+ 	n := &Node{
+ 		Table:   "t",
+```
+
+**File**: `core/api.go` (modified, +8/-5)
+```diff
+@@ -1084,7 +1084,7 @@ func (gj *graphjinEngine) query(c context.Context, r GraphqlReq) (
+ 	err = s.compileAndExecuteWrapper(c)
+ 
+ 	resp.qc = s.qcode()
+-	resp.res.rootLimits = rootLimitInfoFromQCode(resp.qc)
++	resp.res.rootLimits = rootLimitInfoFromQCode(resp.qc, s.vmap)
+ 	resp.res.namingGaps = namingGapsFromQCode(resp.qc, gj.namingLookup)
+ 	resp.res.qc = resp.qc
+ 	resp.res.sql = s.sql()
+@@ -1397,9 +1397,12 @@ func (g *GraphJin) newGraphJinReloadingConfigDatabases(base *graphjinEngine, nex
+ 		gj.fsBackends = base.fsBackends
+ 	}
+ 
+-	for _, name := range reloadNames {
++	// The new config only contains declared tables. Restore routes for
++	// reused schemas too, in the same order as a full initialization.
++	for _, name := range gj.sortedDatabaseNames() {
+ 		target := gj.databases[name]
+-		if target == nil {
++		if _, reload := reloadSet[name]; !reload {
++			gj.ensureDiscoveredTablesInConfig(target)
+ 			continue
+ 		}
+ 		if handler := gj.managedQueryHandlers[name]; handler != nil {
+@@ -1745,7 +1748,7 @@ type TableSchema struct {
+ 	PrimaryKeys          []string     `json:"primary_keys,omitempty"`
+ 	FullTextColumns      []string     `json:"full_text_columns,omitempty"`
+ 	PartitionKey         string       `json:"partition_key,omitempty"`
+-	ImplicitPartitionKey string       `json:"implicit_partition_key,omitempty"`
++	ImplicitPartitionKey string       `json:"implicit_partition_key,omitempty"` // Deprecated: timestamp names no longer imply partition keys.
+ 	Columns              []ColumnInfo `json:"columns"`
+ 	Relationships        struct {
+ 		Outgoing []RelationInfo `json:"outgoing"` // Tables this table references
+@@ -1947,6 +1950,7 @@ func (g *GraphJin) GetTablesForDatabase(database string) []TableInfo {
+ 	return gj.getTables(database)
+ }
+ 
++// Deprecated: reports are recognized per selection. This only reads the legacy setting.
+ func (g *GraphJin) EffectiveAnalyticsMode(database string) bool {
+ 	gj, err := g.getEngine()
+ 	if err != nil {
+@@ -2262,7 +2266,6 @@ func (gj *graphjinEngine) buildTableSchemaWithSchema(dbSchema *sdata.DBSchema, d
+ 	}
+ 
+ 	schema.PartitionKey = t.PartitionKey
+-	schema.ImplicitPartitionKey = t.ImplicitPartitionKey
+ 
+ 	// FullText columns
+ 	for _, ft := range t.FullText {
+```
+
+**File**: `core/config.go` (modified, +14/-12)
+```diff
+@@ -1661,11 +1661,12 @@ type Config struct {
+ 	// When zero it is auto-derived as one quarter of subs_poll_duration.
+ 	SubsTargetQueryLatency time.Duration `mapstructure:"subs_target_query_latency" json:"subs_target_query_latency" yaml:"subs_target_query_latency" jsonschema:"title=Subscription Target Query Latency,description=When zero this is auto-derived as 25% of subs_poll_duration"`
+ 
+-	// The default max limit (number of rows) when a limit is not defined in
+-	// the query or the table role config.
++	// Page size for row listings without an explicit or role limit.
++	// Aggregate and window selections do not inherit this page size.
+ 	DefaultLimit int `mapstructure:"default_limit" json:"default_limit" yaml:"default_limit" jsonschema:"title=Default Row Limit,default=20"`
+ 
+-	AnalyticsMode bool `mapstructure:"analytics_mode" json:"analytics_mode" yaml:"analytics_mode" jsonschema:"title=Analytics Mode,default=false,description=Disable implicit row-limit defaults for OLAP deployments"`
++	// Deprecated: accepted for existing configurations and ignored by the compiler.
++	AnalyticsMode bool `mapstructure:"analytics_mode" json:"analytics_mode,omitempty" yaml:"analytics_mode,omitempty" jsonschema:"title=Analytics Mode (deprecated),description=Ignored. The compiler recognizes aggregate and window selections automatically." jsonschema_extras:"deprecated=true"`
+ 
+ 	// Disable all aggregation functions like count, sum, etc
+ 	DisableAgg bool `mapstructure:"disable_agg_functions" json:"disable_agg_functions" yaml:"disable_agg_functions" jsonschema:"title=Disable Aggregations,default=false"`
+@@ -1915,7 +1916,7 @@ type SourceConfig struct {
+ 	PrivateKeyPEM          string                        `mapstructure:"private_key_pem" json:"private_key_pem" yaml:"private_key_pem" jsonschema:"title=Private Key PEM (Snowflake)" jsonschema_extras:"x-graphjin-sensitive=key_material"`
+ 	KeyPassphrase          string                        `mapstructure:"key_passphrase" json:"key_passphrase" yaml:"key_passphrase" jsonschema:"title=Key Passphrase (Snowflake)" jsonschema_extras:"x-graphjin-sensitive=secret"`
+ 	ReadOnly               bool                          `mapstructure:"read_only" json:"read_only" yaml:"read_only" jsonschema:"title=Read Only"`
+-	AnalyticsMode          *bool                         `mapstructure:"analytics_mode" json:"analytics_mode,omitempty" yaml:"analytics_mode,omitempty" jsonschema:"title=Analytics Mode"`
++	AnalyticsMode          *bool                         `mapstructure:"analytics_mode" json:"analytics_mode,omitempty" yaml:"analytics_mode,omitempty" jsonschema:"title=Analytics Mode (deprecated),description=Ignored. The compiler recognizes aggregate and window selections automatically." jsonschema_extras:"deprecated=true"`
+ 	InferDBRefs            *bool                         `mapstructure:"infer_db_refs" json:"infer_db_refs,omitempty" yaml:"infer_db_refs,omitempty" jsonschema:"title=Infer Database References"`
+ 	Backend                string                        `mapstructure:"backend" json:"backend" yaml:"backend" jsonschema:"title=Filesystem Backend"`
+ 	Bucket                 string                        `mapstructure:"bucket" json:"bucket" yaml:"bucket" jsonschema:"title=Bucket"`
+@@ -2163,13 +2164,15 @@ type DatabaseConfig struct {
+ 	// Once set in config, cannot be changed at runtime via MCP tools.
+ 	ReadOnly bool `mapstructure:"read_only" json:"read_only" yaml:"read_only" jsonschema:"title=Read Only"`
+ 
+-	AnalyticsMode *bool `mapstructure:"analytics_mode" json:"analytics_mode,omitempty" yaml:"analytics_mode,omitempty" jsonschema:"title=Analytics Mode (per-DB override)"`
++	AnalyticsMode *bool `mapstructure:"analytics_mode" json:"analytics_mode,omitempty" yaml:"analytics_mode,omitempty" jsonschema:"title=Analytics Mode (deprecated),description=Ignored. The compiler recognizes aggregate and window selections automatically." jsonschema_extras:"deprecated=true"`
+ 
+ 	// InferDBRefs controls CodeSQL's best-effort code-to-database reference
+ 	// inference. It is only used for databases with type: codesql.
+ 	InferDBRefs *bool `mapstructure:"infer_db_refs" json:"infer_db_refs,omitempty" yaml:"infer_db_refs,omitempty" jsonschema:"title=Infer Database References"`
+ }
+ 
++// Deprecated: this returns the legacy configuration value for compatibility.
++// It no longer controls query compilation.
+ func (c *Config) EffectiveAnalyticsMode(database string) bool {
+ 	if c == nil {
+ 		return false
+@@ -2212,8 +2215,8 @@ type Table struct {
+ 	// Permitted order by options
+ 	OrderBy map[string][]string `mapstructure:"order_by" json:"order_by" yaml:"order_by" jsonschema:"title=Order By Options,example=created_at desc"`
+ 	// Partition configuration for warehouse-optimized queries (Snowflake, BigQuery).
+-	// When set, queries without a filter on the partition column will either get a
+-	// default time-range filter injected or produce a warning.
++	// Reports must specify their range or request all partitions. Row listings
++	// kee
+```
+
+**File**: `core/error_repair.go` (modified, +1/-1)
+```diff
+@@ -167,7 +167,7 @@ func fillRepairPartitionFilter(res *ErrorRepair, errorMsg string) {
+ 	res.Next = []string{"query_catalog", "validate_where_clause"}
+ 	m := repairPartitionReq.FindStringSubmatch(errorMsg)
+ 	if m == nil {
+-		res.Diagnosis = "This table requires a filter on its partition or temporal column; add a where clause or pass unrestricted: true."
++		res.Diagnosis = "This report needs a filter on the partition column. Use unrestricted: true only to include all partitions."
+ 		return
+ 	}
+ 	res.Diagnosis = fmt.Sprintf("Table %q requires a filter on column %q. Add a where clause or pass unrestricted: true only when a full scan is intended.", m[1], m[2])
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #708** (2026-12-16): Keep first-admin setup reachable when JWT authentication is required (@dosco)
+- **PR #707** (2026-12-16): Restore revision signals and stored credentials, fix report limits, and complete the remaining issue fixes (@dosco)
+- **PR #706** (2026-12-16): Fix transaction boundaries, mutation validation, JWT setup and large catalog startup (@dosco)
 - **PR #704** (2026-12-13): Show Redshift, Databricks, Salesforce, and Zendesk on the website (@dosco)
 - **PR #702** (2026-12-08): serv: add version-checked writes for stored configuration (@imadeddinedz)
 - **PR #701** (2026-12-08): fix(serv): persist gj_config apply to store and respect managed artifact store (@imadeddinedz)
-- **PR #700** (2026-12-08): fix: avoid CREATE SCHEMA when the store schema already exists (@NginxL)
-- **PR #696** (2026-11-28): Add Redshift, Databricks SQL, and OpenAPI SaaS sources (@dosco)
-- **PR #695** (closed): Update the homepage testimonial to use DeepORG (@dosco)
 
 ---
 
@@ -2783,33 +3589,62 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. docs(site): show warehouse and SaaS source logos
+## X. transaction boundaries, mutation validation, JWT setup and large catalog startup
 
 **RULE**:
-When implementing operations in `website/content/configure/database.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dosco/deeporg. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `CONFIG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dosco/deeporg. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `1684e70d`: docs(site): show warehouse and SaaS source logos. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `c8c80c49`: transaction boundaries, mutation validation, JWT setup and large catalog startup. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `website/content/configure/database.md`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `CONFIG.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-Redshift is an experimental, read-only source. Use the hostname of your Redshift cluster or workgroup and the name of the database you want to read.
-Databricks SQL is an experimental, read-only source. Use your workspace hostname, SQL warehouse ID, and the catalog and schema in Unity Catalog.
+    secret: "" # Set GJ_AUTH_JWT_SECRET
+    client_id: "" # Set GJ_AUTH_LOGIN_OIDC_CLIENT_ID
+    client_secret: "" # Set GJ_AUTH_LOGIN_OIDC_CLIENT_SECRET
+#### Test a JWT from your application
+
+If your application issues HS256 tokens, give the server the same signing
+secret through the `GJ_AUTH_JWT_SECRET` environment variable. Keep the
+empty `secret` key in your configuration file so the file loader can match
+the variable to it. If your identity provider publishes public keys,
+use [JWKS](#jwt-with-jwks) instead.
+
+```yaml
+auth_fail_block: true
+auth:
+  type: jwt
+  jwt:
+    secret: ""
+    issuer: https://login.example.com
+    audience: orders-api
+```
+
+1. Add the settings above to `dev.yml` with a readable `users` table.
+   Replace the issuer and audience with the token's `iss` and `aud`. Set
+   `GJ_AUTH_JWT_SECRET` in the server's environment before starting it.
+   If you embed the service with `serv.NewConfig`, assign the secret to
+   `cfg.Auth.JWT.Secret` in Go before creating the service.
+2. Sign in through your application and put its short-lived access token in
+   `ACCESS_TOKEN`. The generic provider takes the user ID from a string
+   `sub` claim. With `"sub": "42"`, the query be
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-Use the hostname of your Redshift cluster or workgroup and the name of the database you want to read.
-Use your workspace hostname, SQL warehouse ID, and Unity Catalog catalog and schema.
+    secret: ${GRAPHJIN_JWT_SECRET}
+    client_id: ${GRAPHJIN_OIDC_CLIENT_ID}
+    client_secret: ${GRAPHJIN_OIDC_CLIENT_SECRET}
+    secret: your-secret-key-here
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `1684e70d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `c8c80c49` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
