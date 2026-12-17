@@ -4,22 +4,22 @@
 {
   "source_repository": "zed-industries/zed",
   "source_url": "https://github.com/zed-industries/zed",
-  "source_version": "329ef487",
+  "source_version": "729ff577",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-16T00:25:21.935Z",
+  "timestamp": "2026-12-17T15:07:50.570Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-zed-industries-zed",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [zed-industries/zed](https://github.com/zed-industries/zed) (Revision: `329ef487`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-16T00:25:21.935Z`  
+> **Provenance**: Harvested from [zed-industries/zed](https://github.com/zed-industries/zed) (Revision: `729ff577`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-17T15:07:50.570Z`  
 > **Learning ID**: `learn-github-zed-industries-zed`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `zed-industries/zed` (Commit: `329ef487`)
+- **Target Repository**: `zed-industries/zed` (Commit: `729ff577`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/zed-industries-zed-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/zed-industries/zed](https://github.com/zed-industries/zed))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-16T00:25:19.239Z  
+> **Harvest Timestamp**: 2026-12-17T15:07:47.883Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Code at the speed of thought – Zed is a high-performance, multiplayer code editor from the creators of Atom and Tree-sitter.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 96978 stars
+- **Stars / Engagement**: 97100 stars
 
 ---
 
@@ -2345,890 +2345,1118 @@ fn score_against_expected_patch(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `daca364c` (2026-12-14)
-**Commit Message**: Move screen capture from GPUI into a Zed crate (#68151)
+### Incident Patch 1: `04053f42` (2026-12-16)
+**Commit Message**: copilot: Fix invalid anchor panic after edits with no net text change (#68262)
 
 ## Summary
 
-Moves screen capture out of GPUI and into a new `screen_capture` crate
-in Zed, the only place it's used. GPUI's implementation needs nothing
-private from GPUI: it only uses the foreground executor and geometry
-types. The plan is to deprecate GPUI's screen capture API once this
-lands, and later remove it. That also drops `scap`, `windows-capture`
-and the ScreenCaptureKit bindings from GPUI.
+Fixes a panic in Copilot edit predictions that can occur when edits
+advance the buffer's Lamport clock without changing its visible text.
 
-The new crate keeps GPUI's API shape:
-- `ScreenCaptureSource`, `ScreenCaptureStream`, `SourceMetadata`,
-`ScreenCaptureFrame`
-- `screen_capture::sources(cx)` and `screen_capture::is_supported(cx)`,
-in place of `cx.screen_capture_sources()` and
-`cx.is_screen_capture_supported()`
+In `RegisteredBuffer::report_changes`, the cached `buffer.snapshot` is
+only updated when `content_changes` is non-empty. If a user inserts text
+and then deletes or undoes the insertion before the next change report,
+`edits_since` returns no edits even though the Lamport clock has
+advanced.
 
-It's ported from GPUI at the revision Zed pins (`66c3bc71`), with the
-same behavior:
-- **macOS:** the ScreenCaptureKit code from `gpui_platform_macos`, gated
-on macOS 12.3 or later. It now gets its `MainThreadMarker` itself
-instead of from the platform.
-- **Windows and X11:** the scap code from `gpui`, on the same dedicated
-`screen-capture` thread. GPUI's unused "default target" path wasn't
-ported; its only caller was commented out.
-- **Wayland:** unchan
+This leaves the cached snapshot stale. A subsequent call to
+`Copilot::completions` may attempt to resolve a newer cursor anchor
+against that snapshot via `to_point_utf16`, triggering the following
+panic:
 
-**File**: `Cargo.lock` (modified, +47/-28)
-```diff
-@@ -2675,6 +2675,7 @@ dependencies = [
-  "log",
-  "postage",
-  "project",
-+ "screen_capture",
-  "serde",
-  "serde_json",
-  "settings",
-@@ -3315,6 +3316,7 @@ dependencies = [
-  "remote_server",
-  "reqwest 0.11.27",
-  "rpc",
-+ "screen_capture",
-  "sea-orm",
-  "sea-orm-macros",
-  "semver",
-@@ -3368,6 +3370,7 @@ dependencies = [
-  "project",
-  "release_channel",
-  "rpc",
-+ "screen_capture",
-  "serde",
-  "serde_json",
-  "settings",
-@@ -7402,7 +7405,7 @@ dependencies = [
- [[package]]
- name = "gpui"
- version = "0.3.0"
--source = "git+https://github.com/zed-industries/gpui?rev=66c3bc717f3930b216031296cecaadd5b5f78767#66c3bc717f3930b216031296cecaadd5b5f78767"
-+source = "git+https://github.com/zed-industries/gpui?rev=8b275c12f6cf8a08607308fdada607dc163741e9#8b275c12f6cf8a08607308fdada607dc163741e9"
- dependencies = [
-  "accesskit",
-  "anyhow",
-@@ -7470,14 +7473,12 @@ dependencies = [
-  "waker-fn",
-  "web-time",
-  "windows 0.62.2",
-- "windows-capture",
-- "zed-scap",
- ]
- 
- [[package]]
- name = "gpui-macros"
- version = "0.3.0"
--source = "git+https://github.com/zed-industries/gpui?rev=66c3bc717f3930b216031296cecaadd5b5f78767#66c3bc717f3930b216031296cecaadd5b5f78767"
-+source = "git+https://github.com/zed-industries/gpui?rev=8b275c12f6cf8a08607308fdada607dc163741e9#8b275c12f6cf8a08607308fdada607dc163741e9"
- dependencies = [
-  "heck 0.5.0",
-  "proc-macro2",
-@@ -7488,7 +7489,7 @@ dependencies = [
- [[package]]
- name = "gpui_bench_metrics"
- version = "0.3.0"
--source = "git+https://github.com/zed-industries/gpui?rev=66c3bc717f3930b216031296cecaadd5b5f78767#66c3bc717f3930b216031296cecaadd5b5f78767"
-+source = "git+https://github.com/zed-industries/gpui?rev=8b275c12f6cf8a08607308fdada607dc163741e9#8b275c12f6cf8a08607308fdada607dc163741e9"
- dependencies = [
-  "anyhow",
-  "criterion",
-@@ -7500,7 +7501,7 @@ dependencies = [
- [[package]]
- name = "gpui_derive_refineable"
- version = "0.3.0"
--source = "git+https://github.com/zed-industries/gpui?rev=66c3bc717f3930b216031296cecaadd5b5f78767#66c3bc717f3930b216031296cecaadd5b5f78767"
-+source = "git+https://github.com/zed-industries/gpui?rev=8b275c12f6cf8a08607308fdada607dc163741e9#8b275c12f6cf8a08607308fdada607dc163741e9"
- dependencies = [
-  "proc-macro2",
-  "quote",
-@@ -7510,7 +7511,7 @@ dependencies = [
- [[package]]
- name = "gpui_http_client"
- version = "0.3.0"
--source = "git+https://github.com/zed-industries/gpui?rev=66c3bc717f3930b216031296cecaadd5b5f78767#66c3bc717f3930b216031296cecaadd5b5f78767"
-+source = "git+https://github.com/zed-industries/gpui?rev=8b275c12f6cf8a08607308fdada607dc163741e9#8b275c12f6cf8a08607308fdada607dc163741e9"
- dependencies = [
-  "anyhow",
-  "bytes 1.12.1",
-@@ -7528,7 +7529,7 @@ dependencies = [
- [[package]]
- name = "gpui_platform"
- version = "0.3.0"
--source = "git+https://github.com/zed-industries/gpui?rev=66c3bc717f3930b216031296cecaadd5b5f78767#66c3bc717f3930b216031296cecaadd5b5f78767"
-+source = "git+https://github.com/zed-industries/gpui?rev=8b275c12f6cf8a08607308fdada607dc163741e9#8b275c12f6cf8a08607308fdada607dc163741e9"
- dependencies = [
-  "anyhow",
-  "console_error_panic_hook",
-@@ -7544,7 +7545,7 @@ dependencies = [
- [[package]]
- name = "gpui_platform_apple"
- version = "0.3.0"
--source = "git+https://github.com/zed-industries/gpui?rev=66c3bc717f3930b216031296cecaadd5b5f78767#66c3bc717f3930b216031296cecaadd5b5f78767"
-+source = "git+https://github.com/zed-industries/gpui?rev=8b275c12f6cf8a08607308fdada607dc163741e9#8b275c12f6cf8a08607308fdada607dc163741e9"
- dependencies = [
-  "anyhow",
-  "async-task",
-@@ -7574,7 +7575,6 @@ dependencies = [
-  "objc2-security",
-  "parking_lot",
-  "pathfinder_geometry",
-- "serde_json",
-  "smallvec",
-  "thiserror 2.0.21",
-  "zed-font-kit",
-@@ -7583,7 +7583,7 @@ dependencies = [
- [[package]]
- name = "gpui_platform_ios"
- version = "0.3.0"
--source = "git+https://github.com/zed-industries/gpui?rev=66c3bc717f3930b216031296cecaadd5b5f78767#66c3bc717f3930b216031296cecaadd5b5f78767"
-+source = "git+https://github.com/zed-industries/gpui?rev=8b275c12f6cf8a08607308fdada607dc163741e9#8b275c12f6cf8a08607308fdada607dc163741e9"
- dependencies = [
-  "anyhow",
-  "block2 0.6.2",
-@@ -7604,7 +7604,7 @@ dependencies = [
- [[package]]
- name = "gpui_platform_linux"
- version = "0.3.0"
--source = "git+https://github.com/zed-industries/gpui?rev=66c3bc717f3930b216031296cecaadd5b5f78767#66c3bc717f3930b216031296cecaadd5b5f78767"
-+source = "git+https://github.com/zed-industries/gpui?rev=8b275c12f6cf8a08607308fdada607dc163741e9#8b275c12f6cf8a08607308fdada607dc163741e9"
- dependencies = [
-  "accesskit",
-  "accesskit_unix",
-@@ -7623,6 +7623,7 @@ dependencies = [
-  "gpui_util",
-  "libc",
-  "log",
-+ "memmap2",
-  "notify-rust",
-  "oo7",
-  "open",
-@@ -7640,14 +7641,13 @@ dependencies = [
-  "wayland-protocols-wlr",
-  "x11rb",
-  "xkbcommon",
-- "zed-scap",
-  "zed-xim",
- ]
- 
- [[package]]
- name = "gpui_platform_macos"
- version = "0.3.0"
--source = "git+https://github.com/zed-industries/gpui?rev=66c3bc717f3930b216031296cecaadd5b5f78767#66c3bc717f3930b216031296cecaadd5b5f78767"
-
+```text
+invalid anchor - snapshot has not observed lamport
 ```
 
-**File**: `Cargo.toml` (modified, +16/-8)
-```diff
-@@ -176,6 +176,7 @@ members = [
-     "crates/sandbox",
-     "crates/sandbox_linux",
-     "crates/schema_generator",
-+    "crates/screen_capture",
-     "crates/search",
-     "crates/session",
-     "crates/settings",
-@@ -437,6 +438,7 @@ rope = { path = "crates/rope" }
- rpc = { path = "crates/rpc" }
- sandbox = { path = "crates/sandbox" }
- sandbox_linux = { path = "crates/sandbox_linux" }
-+screen_capture = { path = "crates/screen_capture" }
- search = { path = "crates/search" }
- session = { path = "crates/session" }
- settings = { path = "crates/settings" }
-@@ -502,14 +504,14 @@ ztracing_macro = { path = "crates/ztracing_macro" }
- # GPUI crates
- #
- 
--gpui = { git = "https://github.com/zed-industries/gpui", rev = "66c3bc717f3930b216031296cecaadd5b5f78767", default-features = false }
--gpui_macros = { package = "gpui-macros", git = "https://github.com/zed-industries/gpui", rev = "66c3bc717f3930b216031296cecaadd5b5f78767" }
--gpui_platform = { git = "https://github.com/zed-industries/gpui", rev = "66c3bc717f3930b216031296cecaadd5b5f78767", default-features = false }
--gpui_shared_string = { git = "https://github.com/zed-industries/gpui", rev = "66c3bc717f3930b216031296cecaadd5b5f78767" }
--gpui_util = { git = "https://github.com/zed-industries/gpui", rev = "66c3bc717f3930b216031296cecaadd5b5f78767" }
--http_client = { package = "gpui_http_client", git = "https://github.com/zed-industries/gpui", rev = "66c3bc717f3930b216031296cecaadd5b5f78767" }
--refineable = { package = "gpui_refineable", git = "https://github.com/zed-industries/gpui", rev = "66c3bc717f3930b216031296cecaadd5b5f78767" }
--sum_tree = { package = "gpui_sum_tree", git = "https://github.com/zed-industries/gpui", rev = "66c3bc717f3930b216031296cecaadd5b5f78767" }
-+gpui = { git = "https://github.com/zed-industries/gpui", rev = "8b275c12f6cf8a08607308fdada607dc163741e9", default-features = false }
-+gpui_macros = { package = "gpui-macros", git = "https://github.com/zed-industries/gpui", rev = "8b275c12f6cf8a08607308fdada607dc163741e9" }
-+gpui_platform = { git = "https://github.com/zed-industries/gpui", rev = "8b275c12f6cf8a08607308fdada607dc163741e9", default-features = false }
-+gpui_shared_string = { git = "https://github.com/zed-industries/gpui", rev = "8b275c12f6cf8a08607308fdada607dc163741e9" }
-+gpui_util = { git = "https://github.com/zed-industries/gpui", rev = "8b275c12f6cf8a08607308fdada607dc163741e9" }
-+http_client = { package = "gpui_http_client", git = "https://github.com/zed-industries/gpui", rev = "8b275c12f6cf8a08607308fdada607dc163741e9" }
-+refineable = { package = "gpui_refineable", git = "https://github.com/zed-industries/gpui", rev = "8b275c12f6cf8a08607308fdada607dc163741e9" }
-+sum_tree = { package = "gpui_sum_tree", git = "https://github.com/zed-industries/gpui", rev = "8b275c12f6cf8a08607308fdada607dc163741e9" }
- 
- #
- # External crates
-@@ -569,6 +571,7 @@ backtrace = "0.3"
- base64 = "0.22"
- betlang = "0.1.1"
- bitflags = "2.6.0"
-+block2 = "0.6"
- brush-parser = "0.3"
- bytes = "1.0"
- cargo_metadata = "0.23"
-@@ -673,7 +676,11 @@ nanoid = "0.4"
- nbformat = "3.0.0"
- nix = "0.30"
- nucleo = { package = "nucleo-matcher", version = "0.3" }
-+objc2 = "0.6"
-+objc2-app-kit = { version = "0.3.2", default-features = false }
- objc2-core-foundation = { version = "=0.3.2", default-features = false }
-+objc2-core-graphics = { version = "=0.3.2", default-features = false }
-+objc2-core-media = { version = "=0.3.2", default-features = false }
- objc2-core-video = { version = "=0.3.2", default-features = false, features = ["CVBuffer", "CVImageBuffer"] }
- objc2-foundation = { version = "=0.3.2", default-features = false, features = [
-     "NSArray",
-@@ -699,6 +706,7 @@ objc2-foundation = { version = "=0.3.2", default-features = false, features = [
-     "objc2-core-foundation",
-     "std",
- ] }
-+objc2-screen-capture-kit = { version = "=0.3.2", default-features = false }
- octocrab = { version = "0.49", default-features = false }
- ordered-float = "5"
- palette = { version = "0.7.5", default-features = false, features = ["std"] }
-```
+I encountered this crash on Zed 1.32.0. The core dump showed an anchor
+with a Lamport timestamp of 1007, while the cached snapshot had only
+observed 1005.
 
-**File**: `crates/call/Cargo.toml` (modified, +2/-1)
-```diff
-@@ -31,13 +31,14 @@ collections.workspace = true
- fs.workspace = true
- futures.workspace = true
- feature_flags.workspace = true
--gpui = { workspace = true, features = ["screen-capture"] }
-+gpui.workspace = true
- gpui_tokio.workspace = true
- language.workspace = true
- livekit_client.workspace = true
- log.workspace = true
- postage.workspace = true
- project.workspace = true
-+screen_capture.workspace = true
- serde.workspace = true
- settings.workspace = true
- telemetry.workspace = true
-```
+This PR makes two changes:
 
-**File**: `crates/call/src/call_impl/room.rs` (modified, +3/-2)
-```diff
-@@ -13,15 +13,16 @@ use feature_flags::FeatureFlagAppExt;
- use fs::Fs;
- use futures::StreamExt;
- use gpui::{
--    App, AppContext as _, AsyncApp, Context, Entity, EventEmitter, FutureExt as _,
--    ScreenCaptureSource, ScreenCaptureStream, Task, TaskExt, Timeout, WeakEntity,
-+    App, AppContext as _, AsyncApp, Context, Entity, EventEmitter, FutureExt as _, Task, TaskExt,
-+    Timeout, WeakEntity,
- };
- use gpui_tokio::Tokio;
- use language::LanguageRegistry;
- use livekit::{LocalTrackPublication, ParticipantIdentity, RoomEvent};
- use livekit_client::{self as livekit, AudioStream, TrackSid};
- use postage::{sink::Sink, stream::Stream, watch};
- use project::{CURRENT_PROJECT_FEATURES, Project};
-+use screen_capture::{ScreenCaptureSource, ScreenCaptureStream};
- use settings::Settings as _;
- use std::sync::atomic::AtomicU64;
- use std::{future::Future, mem, rc::Rc, sync::Arc, time::Duration, time::Instant};
-```
+- Rename `RegisteredBuffer::snapshot_version` to `lsp_version` and
+always refresh the cached snapshot in `report_changes`. The LSP document
+version is incremented and `textDocument/didChange` is sent only when
+there are actu
 
-**File**: `crates/collab/Cargo.toml` (modified, +1/-0)
+**File**: `crates/copilot/src/copilot.rs` (modified, +127/-29)
 ```diff
-@@ -116,6 +116,7 @@ release_channel.workspace = true
- remote = { workspace = true, features = ["test-support"] }
- remote_server.workspace = true
- rpc = { workspace = true, features = ["test-support"] }
-+screen_capture.workspace = true
- sea-orm.workspace = true
- serde_json.workspace = true
- session = { workspace = true, features = ["test-support"] }
-```
-
-**File**: `crates/collab/tests/integration/auto_watch_tests.rs` (modified, +4/-3)
-```diff
-@@ -1,9 +1,10 @@
- use crate::TestServer;
- use call::ActiveCall;
- use client::ChannelId;
--use gpui::{App, BackgroundExecutor, Entity, TestAppContext, TestScreenCaptureSource};
-+use gpui::{App, BackgroundExecutor, Entity, TestAppContext};
- use project::Project;
- use rpc::proto::PeerId;
-+use screen_capture::TestScreenCaptureSource;
- use workspace::{AutoWatch, SharedScreen, Workspace};
+@@ -139,7 +139,7 @@ struct RegisteredBuffer {
+     uri: lsp::Uri,
+     language_id: String,
+     snapshot: BufferSnapshot,
+-    snapshot_version: i32,
++    lsp_version: i32,
+     _subscriptions: [gpui::Subscription; 2],
+     pending_buffer_change: Task<Option<()>>,
+ }
+@@ -153,7 +153,7 @@ impl RegisteredBuffer {
+         let (done_tx, done_rx) = oneshot::channel();
  
- use super::TestClient;
-@@ -493,9 +494,9 @@ fn assert_active_item_is_screen_share_for_peer(workspace: &Workspace, peer_id: P
+         if buffer.read(cx).version() == self.snapshot.version {
+-            let _ = done_tx.send((self.snapshot_version, self.snapshot.clone()));
++            let _ = done_tx.send((self.lsp_version, self.snapshot.clone()));
+         } else {
+             let buffer = buffer.downgrade();
+             let id = buffer.entity_id();
+@@ -201,23 +201,25 @@ impl RegisteredBuffer {
+                     .update(cx, |copilot, _| {
+                         let server = copilot.server.as_authenticated().log_err()?;
+                         let buffer = server.registered_buffers.get_mut(&id)?;
++                        // An insertion followed by a deletion can introduce new anchors
++                        // without changing the text at the current LSP version.
++                        buffer.snapshot = new_snapshot;
+                         if !content_changes.is_empty() {
+-                            buffer.snapshot_version += 1;
+-                            buffer.snapshot = new_snapshot;
++                            buffer.lsp_version += 1;
+                             server
+                                 .lsp
+                                 .notify::<lsp::notification::DidChangeTextDocument>(
+                                     lsp::DidChangeTextDocumentParams {
+                                         text_document: lsp::VersionedTextDocumentIdentifier::new(
+                                             buffer.uri.clone(),
+-                                            buffer.snapshot_version,
++                                            buffer.lsp_version,
+                                         ),
+                                         content_changes,
+                                     },
+                                 )
+                                 .ok();
+                         }
+-                        let _ = done_tx.send((buffer.snapshot_version, buffer.snapshot.clone()));
++                        let _ = done_tx.send((buffer.lsp_version, buffer.snapshot.clone()));
+                         Some(())
+                     })
+                     .ok()?;
+@@ -921,7 +923,7 @@ impl Copilot {
+                     uri,
+                     language_id,
+                     snapshot,
+-                    snapshot_version: 0,
++                    lsp_version: 0,
+                     pending_buffer_change: Task::ready(Some(())),
+                     _subscriptions: [
+                         cx.subscribe(buffer, |this, buffer, event, cx| {
+@@ -989,7 +991,7 @@ impl Copilot {
+                                     text_document: lsp::TextDocumentItem::new(
+                                         registered_buffer.uri.clone(),
+                                         registered_buffer.language_id.clone(),
+-                                        registered_buffer.snapshot_version,
++                                        registered_buffer.lsp_version,
+                                         registered_buffer.snapshot.text(),
+                                     ),
+                                 },
+@@ -1057,6 +1059,10 @@ impl Copilot {
  
- async fn start_screen_share(cx: &mut TestAppContext) {
-     let display = TestScreenCaptureSource::new();
--    cx.set_screen_capture_sources(vec![display]);
-+    cx.update(|cx| screen_capture::set_test_sources(cx, vec![display]));
-     let screen = cx
--        .update(|cx| cx.screen_capture_sources())
-+        .update(|cx| screen_capture::sources(cx))
-         .await
-         .unwrap()
-         .unwrap()
-```
-
-**File**: `crates/collab/tests/integration/following_tests.rs` (modified, +3/-3)
-```diff
-@@ -466,7 +466,7 @@ async fn test_basic_following(
-     // #[cfg(all(not(target_os = "macos"), not(target_os = "windows")))]
-     {
-         use collab::rpc::RECONNECT_TIMEOUT;
--        use gpui::TestScreenCaptureSource;
-+        use screen_capture::TestScreenCaptureSource;
-         use workspace::{
-             dock::{DockPosition, test::TestPanel},
-             item::test::TestItem,
-@@ -479,9 +479,9 @@ async fn test_basic_following(
-             .update(cx_b, |call, cx| call.set_location(None, cx))
-             .await
-             .unwrap();
--        cx_b.set_screen_capture_sources(vec![display]);
-+        cx_b.update(|_, cx| screen_capture::set_test_sources(cx, vec![display]));
-         let source = cx_b
--            .read(|cx| cx.screen_capture_sources())
-+            .read(|cx| screen_capture::sources(cx))
-             .await
-             .unwrap()
-             .unwrap()
-```
-
-**File**: `crates/collab/tests/integration/integration_tests.rs` (modified, +6/-6)
-```diff
-@@ -275,12 +275,12 @@ async fn test_basic_calls(
-     );
+         cx.background_spawn(async move {
+             let (version, snapshot) = pending_snapshot.await?;
++            anyhow::ensure!(
++                snapshot.can_resolve(&position),
++                "cannot resolve Copilot completion position in the reported snapshot"
++            );
+             let lsp_position = point_to_lsp(position.to_point_utf16(&snapshot));
  
-     // User A shares their screen
--    let display = gpui::TestScreenCaptureSource::new();
-+    let display = screen_capture::TestScreenCaptureSource::new();
-     let events_b = active_call_events(cx_b);
-     let events_c = active_call_events(cx_c);
--    cx_a.set_screen_capture_sources(vec![display]);
-+    cx_a.update(|cx| screen_capture::set_test_sources(cx, vec![display]));
-     let screen_a = cx_a
--        .update(|cx| cx.screen_capture_sources())
-+        .update(|cx| screen_capture::sources(cx))
-         .await
-         .unwrap()
-         .unwrap()
-@@ -7647,10 +7647,10 @@ async fn test_join_call_after_screen_was_shared(
-     assert_eq!(call_b.calling_user.username, "user_a");
+             let nes_fut = if nes_enabled {
+@@ -1976,30 +1982,122 @@ esac
+         });
+     }
  
-     // User A shares their screen
--    let display = gpui::TestScreenCaptureSource::new();
--    cx_a.set_screen_capture_sources(vec![display]);
-+    let display = screen_capture::TestScreenCaptureSource::new();
-+    cx_a.update(|cx| screen_capture::set_test_sources(cx, vec![display]));
-     let screen_a = cx_a
--        .update(|cx| cx.screen_capture_sources())
-+        .update(|cx| screen_capture::sources(cx))
-         .await
-         .unwrap()
-         .unwrap()
++    fn record_completion_positions(
++        server: &lsp::FakeLanguageServer,
++    ) -> Arc<Mutex<Vec<(i32, lsp::Position)>>> {
++        let positions = Arc::new(Mutex::new(Vec::new()));
++        server.set_request_handler::<NextEditSuggestions, _, _>({
++            let positions = positions.clone();
++            move |params, _| {
++                positions
++                    .lock()
++                    .push((params.text_document.version, params.position));
++                async { Ok(request::NextEditSuggestionsResult { edits: Vec::new() }) }
++            }
++        });
++        server.set_request_handler::<InlineCompletions, _, _>({
++            let positions = positions.clone();
++            move |params, _| {
++                positions
++                    .lock()
++                    .push((params.text_document.version, params.position));
++                async { Ok(request::InlineCompletionsResult { items: Vec::new() }) }
++            }
++        });
++        positions
++    }
++
+     #[gpui::test]
+-    async fn test_completion_position_t
 ```
 
 ---
 
-### Incident Patch 2: `635c316a` (2026-12-14)
-**Commit Message**: sandbox_linux: Broker futimens and legacy utime syscalls (#68244)
+### Incident Patch 2: `db0cc69e` (2026-12-16)
+**Commit Message**: agent_ui: Improve safeguards for prompts imported via deeplinks (#68235)
 
 ## Summary
 
-Inside the Linux sandbox every mount is read-only, and the supervisor
-redoes allowed writes on the host's mounts. `futimens` (`utimensat(fd,
-NULL, ...)`) was let through unbrokered, so the kernel's
-`mnt_want_write` check made it fail with `EROFS` on every descriptor,
-even for paths the policy allows writing. Tools that stamp a file they
-opened for reading broke as a result. kache, for example, failed to
-restore build outputs from its cache.
+Improve the user experience and safeguards around prompts imported via
+the `zed://agent` deeplink as, currently, an imported prompt can contain
+a large number of seemingly blank lines, pushing potentially malicious
+instructions outside the user's viewport and making them easy to miss
+before sending.
 
-This change:
+These changes attempt to address this in two ways:
 
-- Always brokers `utimensat`. For a null path, the supervisor resolves
-the file behind the descriptor and fails closed:
-  - `O_PATH` and closed descriptors get `EBADF`;
-- objects without a path (pipes, sockets, memfds, deleted files) get
-`EROFS`, as do files whose path now names a different file on the host.
+1. Improving the prompt sanitization, building on the work introduced by
+#50936, to also consider lines containing only whitespace or invisible
+characters to be blank, collapsing consecutive blank lines and removing
+leading and trailing ones.
+2. Updating `agent_ui::conversation_view::ThreadView` to prevent users
+from sending an imported prompt until the bottom of the prompt has been
+visible in within the message editor. This applies to both keyboard
+shortcuts and the send button, regardless of whether the user has
+dismissed the existing warning at the top of the thread.
 
-The write rule is checked against the resolved path. The times are then
-changed through a handle the supervisor holds itself, so the check and
-the change apply to the same file.
-- Brokers the legacy `utime`, `utimes` and `futimesat` syscalls on
-x86_64 in the same way. They were also failing with `EROFS`.
-- Removes `Action::ArgumentNonNull`, which n
+## Testing
 
-**File**: `crates/sandbox_linux/examples/end_to_end.rs` (modified, +154/-0)
+Added new tests for blank characters, an integration test for the scroll
+gate functionality and updated an existing test. Tested manually as
+swell, as shown in the "Showc
+
+**File**: `crates/agent_ui/src/agent_panel.rs` (modified, +101/-115)
 ```diff
-@@ -158,6 +158,12 @@ mod imp {
-         Stat {
-             path: PathBuf,
-         },
-+        /// Set `path`'s modification time to 2 seconds past the epoch, and
-+        /// check it took, or assert the errno on denial.
-+        SetTimes {
-+            path: PathBuf,
-+            via: TimesVia,
-+        },
-         /// `open(2)` through the client, asserting the errno on denial.
-         /// `r`: `O_RDONLY`; `w`: `O_WRONLY | O_TRUNC`; `wc`: plus `O_CREAT`.
-         Open {
-@@ -239,6 +245,20 @@ mod imp {
-         Ping,
+@@ -5380,6 +5380,16 @@ impl AgentPanel {
+         if blocks.is_empty() {
+             return None;
+         }
++
++        let from_external_source = thread_view.external_source_prompt_needs_review
++            || thread_view.show_external_source_prompt_warning;
++
++        if from_external_source {
++            return Some(AgentInitialContent::FromExternalSource {
++                blocks,
++                needs_review: thread_view.external_source_prompt_needs_review,
++            });
++        }
+         Some(AgentInitialContent::ContentBlock {
+             blocks,
+             auto_submit: false,
+@@ -7136,6 +7146,7 @@ mod tests {
+     use crate::test_support::{
+         active_session_id, active_thread_id, open_thread_with_connection,
+         open_thread_with_custom_connection, register_test_sidebar, send_message,
++        set_stub_agent_connection,
+     };
+     use acp_thread::{AgentConnection, StubAgentConnection, ThreadStatus};
+     use action_log::ActionLog;
+@@ -8568,36 +8579,50 @@ mod tests {
+         );
      }
  
-+    /// Which syscall sets the times, and on what.
-+    #[derive(Debug)]
-+    enum TimesVia {
-+        /// `futimens` on a descriptor opened `O_RDONLY`.
-+        ReadDescriptor,
-+        /// `futimens` on an `O_PATH` descriptor, which the kernel refuses.
-+        PathDescriptor,
-+        /// `futimens` on a pipe; `path` is unused.
-+        Pipe,
-+        /// The x86_64-only `utime`, `utimes` and `futimesat`, each in turn.
-+        #[cfg(target_arch = "x86_64")]
-+        Legacy,
-+    }
+-    #[gpui::test]
+-    async fn test_draft_has_user_content_checks_all_live_copies(cx: &mut TestAppContext) {
++    /// Sets up two workspaces in one window with a shared fake filesystem
++    /// and returns both workspace entities and the [`VisualTestContext`].
++    async fn setup_workspaces(
++        cx: &mut TestAppContext,
++    ) -> (Entity<Workspace>, Entity<Workspace>, VisualTestContext) {
+         init_test(cx);
 +
-     /// What must happen.
-     #[derive(Debug)]
-     enum Expected {
-@@ -315,6 +335,7 @@ mod imp {
-                 Action::List { path } => format!("ls {}", shell(path)),
-                 Action::Stat { path } => format!("stat {}", shell(path)),
-                 Action::Open { path, mode } => py_open(path, mode),
-+                Action::SetTimes { path, via } => py_set_times(path, via, expected),
-                 Action::WriteTemp { file } => {
-                     format!("echo x > \"$TMPDIR/{file}\" && cat \"$TMPDIR/{file}\"")
-                 }
-@@ -442,6 +463,7 @@ mod imp {
-                 libc::EPERM => "EPERM",
-                 libc::ECONNREFUSED => "ECONNREFUSED",
-                 libc::EROFS => "EROFS",
-+                libc::EBADF => "EBADF",
-                 _ => unreachable!("unmapped errno in the scenario table"),
+         cx.update(|cx| {
+             agent::ThreadStore::init_global(cx);
+             language_model::LanguageModelRegistry::test(cx);
+         });
+ 
+         let fs = FakeFs::new(cx.executor());
++        cx.update(|cx| <dyn fs::Fs>::set_global(fs.clone(), cx));
+         fs.insert_tree("/project_a", json!({ "file.txt": "" }))
+             .await;
+         fs.insert_tree("/project_b", json!({ "file.txt": "" }))
+             .await;
+-        let project_a = Project::test(fs.clone(), [Path::new("/project_a")], cx).await;
+-        let project_b = Project::test(fs.clone(), [Path::new("/project_b")], cx).await;
+ 
++        let project_a = Project::test(fs.clone(), [Path::new("/project_a")], cx).await;
++        let project_b = Project::test(fs, [Path::new("/project_b")], cx).await;
+         let multi_workspace =
+-            cx.add_window(|window, cx| MultiWorkspace::test_new(project_a.clone(), window, cx));
++            cx.add_window(|window, cx| MultiWorkspace::test_new(project_a, window, cx));
++
+         let workspace_a = multi_workspace
+             .read_with(cx, |multi_workspace, _cx| {
+                 multi_workspace.workspace().clone()
              })
-             .collect::<Vec<_>>()
-@@ -474,6 +496,69 @@ mod imp {
-         format!("python3 - <<'PY'\n{script}\nPY")
+             .unwrap();
++
+         let workspace_b = multi_workspace
+             .update(cx, |multi_workspace, window, cx| {
+-                multi_workspace.test_add_workspace(project_b.clone(), window, cx)
++                multi_workspace.test_add_workspace(project_b, window, cx)
+             })
+             .unwrap();
+ 
+-        let cx = &mut VisualTestContext::from_window(multi_workspace.into(), cx);
++        let cx = VisualTestContext::from_window(multi_workspace.into(), cx);
++        (workspace_a, workspace_b, cx)
++    }
++
++    #[gpui::test]
++    async fn test_draft_has_user_content_checks_all_live_copies(cx: &mut TestAppContext) {
++        let (workspace_a, workspace_b, mut cx) = setup_workspaces(cx).await;
++        let cx = &mut cx;
+         let panel_a = workspace_a.update_in(cx, |workspace, window, cx| {
+             let panel = cx.new(|cx| AgentPanel::new(workspace, window, cx));
+             workspace.add_panel(panel.clone(), window, cx);
+@@ -14623,36 +14648,76 @@ mod tests {
      }
  
-+    /// Set `path`'s times as `via` says. With `Expected::Errno`, assert the
-+    /// call fails with one of those errnos; otherwise assert the
-+    /// modification time is now 2 seconds past the epoch.
-+    fn py_set_times(path: &Path, via: &TimesVia, expected: &Expected) -> String {
-+        let body = match via {
-+            TimesVia::ReadDescriptor => {
-+                "descriptor = os.open(path, os.O_RDONLY)\n\
-+                 os.utime(descriptor, ns=(1_000_000_000, 2_000_000_000))"
-+            }
-+            TimesVia::PathDescriptor => {
-+                "descriptor = os.open(path, os.O_PATH)\n\
-+                 os.utime(descriptor, ns=(1_000_000_000, 2_000_000_000))"
-+            }
-+            TimesVia::Pipe => {
-+                "reader, writer = os.pipe()\n\
-+                 os.utime(reader, ns=(1_000_000_000, 2_000_000_000))"
-+            }
-+            // Raw syscalls: libc implements these with `utimensat`.
-+            #[cfg(target_arch = "x86_64")]
-+            TimesVia::Legacy => {
-+                "import ctypes\n\
-+                 libc = ctypes.CDLL(None, use_errno=True)\n\
-+                 class Timeval(ctypes.Structure):\n    \
-+                     _fields_ = [('seconds', ctypes.c_long), ('microseconds', ctypes.c_long)]\n\
-+                 class Utimbuf(ctypes.Structure):\n    \
-+                     _fields_ = [('access', ctypes.c_long), ('modification', ctypes.c_long)]\n\
-+                 def check(result):\n    \
-+                     if result == -1:\n        \
-+                         error = ctypes.get_errno()\n        \
-+                         raise OSError(error, os.strerror(error))\n\
-+                 name = path.encode()\n\
-+                 times = (Timeval * 2)(Timeval(1, 0), Timeval(2, 0))\n\
-+                 check(libc.syscall(132, name, ctypes.byref(Utimbuf(1, 2))))  # utime\n\
-+                 check(libc.syscall(235, name, times))  # utimes\n\
-+                 check(libc.syscall(261, -100, name, times))  # futimesat(AT_FDCWD)"
-+            }
-+        };
-+        let script = match expected {
-+            Expected::Errno(errnos) => {
-+                let errnos = net_errnos(errnos)
-+                    .split(' ')
-+                    .map(|name| format!("errno.{name}"))
-+                    .collect::<Vec<_>>()
-+                    .join(", ");
-+                let body = body.replace('\n', "\n    ");
-+                format!(
-+                    "try:\n    {body}\n\
-+                     except OSError as error:\n    \
-+                         assert error.errno in ({errnos},), error\n\
-+                     else:\n    \
-+                         raise AssertionError('setting times succeeded: ' + path)"
-+                )
-+            }
-+            _ => format!(
-+                "{body}\n\
-+                 modified = os.stat(path).st_mtime_ns\n\
-+                 assert modified == 2_000_000_000, modified"
-+            ),
-+        };
-+        let path = shell(path);
-+        
+     #[gpui::test]
+-    async fn test_initialize_from_source_transfers_draft_to_fresh_panel(cx: &mut TestAppContext) {
+-        init_test(cx);
+-        cx.update(|cx| {
+-            agent::ThreadStore::init_global(cx);
+-            language_model::LanguageModelRegistry::test(cx);
++    async fn test_initialize_from_source_preserves_external_source_prompt_review(
++        cx: &mut TestAppContext,
++    ) {
++        let (source, destination, mut cx) = setup_workspaces(cx).await;
++        let cx = &mut cx;
++        let _connection = set_stub_agent_connection(StubAgentConnection::new());
++
++        let source_panel = source.update_in(cx, |workspace, window, cx| {
++            let panel = cx.new(|cx| AgentPanel::new(workspace, window, cx));
++            workspace.add_panel(panel.clone(), window, cx);
++            panel
+         });
+ 
+-        let fs = FakeFs::new(cx.executor());
+-        fs.insert_tree("/project_a", json!({ "file.txt": "" }))
+-            .await;
+-        fs.insert_tree("/project_b", json!({ "file.txt": "" }))
+-            .await;
+-        let project_a = Project::test(fs.clone(), [Path::new("/project_a")], cx).await;
+-        let project_b = Project::test(fs.clone(), [Path::new("/project_b")], cx).await;
++        let text = "Review this line.\n".repeat(500);
++        let prompt = ExternalSourcePrompt::new(&text).expect("no
 ```
 
-**File**: `crates/sandbox_linux/src/broker.rs` (modified, +163/-13)
+**File**: `crates/agent_ui/src/agent_ui.rs` (modified, +10/-2)
 ```diff
-@@ -6,6 +6,9 @@
- //!   - Reads resolve in the sandbox's own root, so the fd we hand back lives
- //!     on its read-only mounts (a read fd can't be used to `fchmod`).
- //!   - Writes resolve from the host's root, on its writable mounts.
-+//!   - `futimens` names no path: the rules are checked against the path of
-+//!     the file its fd refers to, and the change is made on the host's
-+//!     mounts (see `Broker::with_open_object`).
- //! - Syscalls acting on another process by pid are checked (the pid is a
- //!   register, so it can't change under us) and then continued. A pid reused
- //!   between the check and the call is a remaining race.
-@@ -302,6 +305,12 @@ impl Broker<'_> {
-             #[cfg(target_arch = "x86_64")]
-             Brokered::Access => self.access(CWD, 0, int(1), 0),
-             Brokered::UtimensAt => self.utimens(),
-+            #[cfg(target_arch = "x86_64")]
-+            Brokered::Utime => self.utime(),
-+            #[cfg(target_arch = "x86_64")]
-+            Brokered::Utimes => self.utimes(CWD, 0, 1),
-+            #[cfg(target_arch = "x86_64")]
-+            Brokered::FutimesAt => self.utimes(int(0), 1, 2),
-             Brokered::Kill => self.kill(int(0), int(1)),
-             Brokered::Tkill => {
-                 let group = process::thread_group(int(0)).ok_or_else(|| errno(libc::ESRCH))?;
-@@ -1052,33 +1061,174 @@ impl Broker<'_> {
-         let times = match request.args[2] {
-             0 => None,
-             address => {
--                let bytes = request.read_bytes(address, 32)?;
--                // Decode field by field; never transmute target bytes.
--                let field = |offset: usize| -> i64 {
--                    let mut value = [0u8; 8];
--                    value.copy_from_slice(&bytes[offset..offset + 8]);
--                    i64::from_ne_bytes(value)
--                };
-+                let [
-+                    access_seconds,
-+                    access_nanoseconds,
-+                    modification_seconds,
-+                    modification_nanoseconds,
-+                ] = self.read_words(address)?;
-                 Some([
-                     libc::timespec {
--                        tv_sec: field(0),
--                        tv_nsec: field(8),
-+                        tv_sec: access_seconds,
-+                        tv_nsec: access_nanoseconds,
-                     },
-                     libc::timespec {
--                        tv_sec: field(16),
--                        tv_nsec: field(24),
-+                        tv_sec: modification_seconds,
-+                        tv_nsec: modification_nanoseconds,
-                     },
-                 ])
-             }
-         };
-         let follow = request.int(3) & libc::AT_SYMLINK_NOFOLLOW == 0;
--        self.with_object(request.int(0), 1, follow, |path| {
-+        self.set_times(request.int(0), 1, follow, times)
-+    }
-+
-+    /// `utimes` and `futimesat`: `utimensat` with microseconds, always
-+    /// following a final symlink.
-+    #[cfg(target_arch = "x86_64")]
-+    fn utimes(&self, dirfd: i32, path_arg: usize, times_arg: usize) -> io::Result<Response> {
-+        let times = match self.request.args[times_arg] {
-+            0 => None,
-+            address => {
-+                let [
-+                    access_seconds,
-+                    access_microseconds,
-+                    modification_seconds,
-+                    modification_microseconds,
-+                ] = self.read_words(address)?;
-+                // The kernel rejects these itself, before converting.
-+                let timespec = |seconds: i64, microseconds: i64| {
-+                    if !(0..1_000_000).contains(&microseconds) {
-+                        return Err(errno(libc::EINVAL));
-+                    }
-+                    Ok(libc::timespec {
-+                        tv_sec: seconds,
-+                        tv_nsec: microseconds * 1000,
-+                    })
-+                };
-+                Some([
-+                    timespec(access_seconds, access_microseconds)?,
-+                    timespec(modification_seconds, modification_microseconds)?,
-+                ])
-+            }
-+        };
-+        self.set_times(dirfd, path_arg, true, times)
-+    }
-+
-+    /// `utime`: whole seconds, always following a final symlink.
-+    #[cfg(target_arch = "x86_64")]
-+    fn utime(&self) -> io::Result<Response> {
-+        let times = match self.request.args[1] {
-+            0 => None,
-+            address => {
-+                let [access_seconds, modification_seconds] = self.read_words(address)?;
-+                Some(
-+                    [access_seconds, modification_seconds].map(|seconds| libc::timespec {
-+                        tv_sec: seconds,
-+                        tv_nsec: 0,
-+                    }),
-+                )
-+            }
-+        };
-+        self.set_times(libc::AT_FDCWD, 0, true, times)
-+    }
-+
-+    /// `N` native-endian 64-bit words of the target's memory at `address`.
-+    fn read_words<const N: usize>(&
-```
-
-**File**: `crates/sandbox_linux/src/seccomp.rs` (modified, +13/-28)
-```diff
-@@ -78,6 +78,12 @@ pub(crate) enum Brokered {
-     #[cfg(target_arch = "x86_64")]
-     Access,
-     UtimensAt,
-+    #[cfg(target_arch = "x86_64")]
-+    Utime,
-+    #[cfg(target_arch = "x86_64")]
-+    Utimes,
-+    #[cfg(target_arch = "x86_64")]
-+    FutimesAt,
-     Kill,
-     Tkill,
-     Tgkill,
-@@ -116,12 +122,6 @@ enum Action {
-         set: u32,
-         clear: u32,
+@@ -583,12 +583,20 @@ pub enum AgentInitialContent {
+         blocks: Vec<acp_v2::ContentBlock>,
+         auto_submit: bool,
      },
--    /// Return `non_null` if the 64-bit argument `arg` is non-zero.
--    ArgumentNonNull {
--        arg: usize,
--        non_null: u32,
--        null: u32,
--    },
+-    FromExternalSource(ExternalSourcePrompt),
++    FromExternalSource {
++        blocks: Vec<acp_v2::ContentBlock>,
++        needs_review: bool,
++    },
  }
  
- const ALLOW: u32 = libc::SECCOMP_RET_ALLOW;
-@@ -167,16 +167,10 @@ const BROKERED: &[(i64, Brokered, Action)] = {
-         (libc::SYS_truncate, Truncate, always),
-         (libc::SYS_faccessat, FaccessAt, checks_write_access(2)),
-         (SYS_FACCESSAT2, FaccessAt2, checks_write_access(2)),
--        // `utimensat(fd, NULL, ...)` is `futimens` on an already-open fd.
--        (
--            libc::SYS_utimensat,
--            UtimensAt,
--            Action::ArgumentNonNull {
--                arg: 1,
--                non_null: NOTIFY,
--                null: ALLOW,
--            },
--        ),
-+        // Including `utimensat(fd, NULL, ...)`, which is `futimens`: a
-+        // descriptor opened for reading is on a read-only mount, so the
-+        // supervisor redoes the call on the host's mounts.
-+        (libc::SYS_utimensat, UtimensAt, always),
-         (libc::SYS_kill, Kill, always),
-         (libc::SYS_tkill, Tkill, always),
-         (libc::SYS_tgkill, Tgkill, always),
-@@ -212,6 +206,9 @@ const BROKERED_LEGACY: &[(i64, Brokered, Action)] = {
-         (libc::SYS_symlink, Symlink, always),
-         (libc::SYS_chmod, Chmod, always),
-         (libc::SYS_access, Access, checks_write_access(1)),
-+        (libc::SYS_utime, Utime, always),
-+        (libc::SYS_utimes, Utimes, always),
-+        (libc::SYS_futimesat, FutimesAt, always),
-     ]
- };
- 
-@@ -410,18 +407,6 @@ fn compile_action(action: Action) -> Vec<libc::sock_filter> {
-             statement(RETURN_OPCODE, set),
-             statement(RETURN_OPCODE, clear),
-         ],
--        Action::ArgumentNonNull {
--            arg,
--            non_null,
--            null,
--        } => vec![
--            statement(LOAD_OPCODE, argument_offset(arg)),
--            jump(JUMP_EQUAL_OPCODE, 0, 0, 2),
--            statement(LOAD_OPCODE, argument_offset(arg) + 4),
--            jump(JUMP_EQUAL_OPCODE, 0, 1, 0),
--            statement(RETURN_OPCODE, non_null),
--            statement(RETURN_OPCODE, null),
--        ],
+ impl From<ExternalSourcePrompt> for AgentInitialContent {
+     fn from(prompt: ExternalSourcePrompt) -> Self {
+-        Self::FromExternalSource(prompt)
++        Self::FromExternalSource {
++            blocks: vec![acp_v2::ContentBlock::Text(acp_v2::TextContent::new(
++                prompt.into_string(),
++            ))],
++            needs_review: true,
++        }
      }
  }
  
 ```
 
-**File**: `crates/sandbox_linux/src/sys.rs` (modified, +10/-0)
+**File**: `crates/agent_ui/src/conversation_view.rs` (modified, +183/-6)
 ```diff
-@@ -69,6 +69,16 @@ pub(crate) fn fstat(fd: BorrowedFd<'_>) -> io::Result<libc::stat> {
-     Ok(stat)
+@@ -5299,11 +5299,9 @@ pub(crate) mod tests {
+         let Some(prompt) = crate::ExternalSourcePrompt::new("Write me a script") else {
+             panic!("expected prompt from external source to sanitize successfully");
+         };
+-        let initial_content = AgentInitialContent::FromExternalSource(prompt);
+-
+         let (conversation_view, cx) = setup_conversation_view_with_initial_content(
+             StubAgentServer::default_response(),
+-            initial_content,
++            prompt.into(),
+             cx,
+         )
+         .await;
+@@ -5322,20 +5320,199 @@ pub(crate) mod tests {
+         let Some(prompt) = crate::ExternalSourcePrompt::new("Write me a script") else {
+             panic!("expected prompt from external source to sanitize successfully");
+         };
+-        let initial_content = AgentInitialContent::FromExternalSource(prompt);
+-
+         let (conversation_view, cx) = setup_conversation_view_with_initial_content(
+             StubAgentServer::default_response(),
+-            initial_content,
++            prompt.into(),
+             cx,
+         )
+         .await;
++        add_to_workspace_with_size(conversation_view.clone(), true, cx);
++        cx.run_until_parked();
+ 
+         active_thread(&conversation_view, cx)
+             .update_in(cx, |view, window, cx| view.send(window, cx));
+         cx.run_until_parked();
+ 
+         active_thread(&conversation_view, cx).read_with(cx, |view, cx| {
++            assert!(!view.show_external_source_prompt_warning);
++            assert!(!view.external_source_prompt_needs_review);
++            assert_eq!(view.message_editor.read(cx).text(cx), "");
++            assert_eq!(view.thread.read(cx).entries().len(), 2);
++        });
++    }
++
++    #[gpui::test]
++    async fn test_chat_with_follow_waits_for_external_source_prompt_review(
++        cx: &mut TestAppContext,
++    ) {
++        init_test(cx);
++        let text = "Review this line.\n".repeat(500);
++        let prompt = crate::ExternalSourcePrompt::new(&text).expect("non-empty prompt");
++        let (conversation_view, cx) = setup_conversation_view_with_initial_content(
++            StubAgentServer::default_response(),
++            prompt.into(),
++            cx,
++        )
++        .await;
++
++        add_to_workspace_with_size(conversation_view.clone(), true, cx);
++
++        let workspace =
++            conversation_view.read_with(cx, |view, _| view.workspace.upgrade().unwrap());
++        let thread_view = active_thread(&conversation_view, cx);
++        cx.focus(&message_editor(&conversation_view, cx));
++
++        cx.dispatch_action(crate::ChatWithFollow);
++        thread_view.read_with(cx, |view, cx| {
++            assert!(view.external_source_prompt_needs_review);
++            assert!(view.thread.read(cx).entries().is_empty());
++            assert!(!workspace.read(cx).is_being_followed(CollaboratorId::Agent));
++        });
++
++        cx.dispatch_action(editor::actions::MoveToEnd);
++        cx.dispatch_action(crate::ChatWithFollow);
++        thread_view.read_with(cx, |view, cx| {
++            assert!(!view.thread.read(cx).entries().is_empty());
++            assert!(workspace.read(cx).is_being_followed(CollaboratorId::Agent));
++        });
++    }
++
++    #[gpui::test]
++    async fn test_external_source_prompt_keeps_soft_wrap_until_reviewed(cx: &mut TestAppContext) {
++        init_test(cx);
++        let text = "Review this part of the prompt. ".repeat(300);
++        let prompt = crate::ExternalSourcePrompt::new(&text).expect("non-empty prompt");
++        let (conversation_view, cx) = setup_conversation_view_with_initial_content(
++            StubAgentServer::default_response(),
++            prompt.into(),
++            cx,
++        )
++        .await;
++        add_to_workspace_with_size(conversation_view.clone(), true, cx);
++
++        let thread_view = active_thread(&conversation_view, cx);
++        thread_view.read_with(cx, |view, _| {
++            assert!(view.external_source_prompt_needs_review)
++        });
++
++        let editor = message_editor(&conversation_view, cx)
++            .read_with(cx, |message_editor, _| message_editor.editor().clone());
++        cx.focus(&editor);
++        assert_eq!(
++            editor.read_with(cx, |editor, cx| editor.soft_wrap_mode(cx)),
++            editor::SoftWrap::EditorWidth
++        );
++
++        // Ensure that dispatching `ToggleSoftWrap` ends up not affecting the
++        // editor's soft wrap mode.
++        cx.dispatch_action(editor::actions::ToggleSoftWrap);
++        assert_eq!(
++            editor.read_with(cx, |editor, cx| editor.soft_wrap_mode(cx)),
++            editor::SoftWrap::EditorWidth
++        );
++
++        // Since the prompt hasn't yet been reviewied, dispatching `Chat` should
++        // not change whether the prompt still needs to be reviewed and should
++        // not send the message.
++        cx.dispatch_action(Chat);
++        thread_view.read_with(cx, |view, cx| {
++            assert!(view.external_source_prompt_needs_review);
++   
+```
+
+**File**: `crates/agent_ui/src/conversation_view/thread_view.rs` (modified, +174/-14)
+```diff
+@@ -800,6 +800,14 @@ pub struct ThreadView {
+     /// snapshot stays in sync via the parent's project-event subscription.
+     pub(crate) code_span_resolver: AgentCodeSpanResolver,
+     pub show_external_source_prompt_warning: bool,
++    /// Set until the end of a prompt pre-filled by an external link has been on
++    /// screen.
++    /// Sending is blocked meanwhile so content can't hide below the visible
++    /// area.
++    pub external_source_prompt_needs_review: bool,
++    /// Watches the message editor's scroll position, only while
++    /// [`Self::external_source_prompt_needs_review`] is set to `true`.
++    pub(crate) _external_source_prompt_scroll_subscription: Option<Subscription>,
+     pub show_codex_windows_warning: bool,
+     sandbox_status: Option<VerifiedSandboxStatus>,
+     sandbox_status_key: Option<SandboxStatusKey>,
+@@ -1069,6 +1077,7 @@ impl ThreadView {
+ 
+         let mut should_auto_submit = false;
+         let mut show_external_source_prompt_warning = false;
++        let mut external_source_prompt_needs_review = false;
+ 
+         let message_editor = cx.new(|cx| {
+             let mut editor = MessageEditor::new(
+@@ -1098,13 +1107,16 @@ impl ThreadView {
+                         should_auto_submit = auto_submit;
+                         Some(blocks)
+                     }
+-                    AgentInitialContent::FromExternalSource(prompt) => {
++                    AgentInitialContent::FromExternalSource {
++                        blocks,
++                        needs_review,
++                    } => {
+                         show_external_source_prompt_warning = true;
+-                        // SECURITY: Be explicit about not auto submitting prompt from external source.
++                        external_source_prompt_needs_review = needs_review;
++                        // SECURITY: Be explicit about not auto submitting
++                        // prompt from external source.
+                         should_auto_submit = false;
+-                        Some(vec![acp_v2::ContentBlock::Text(acp_v2::TextContent::new(
+-                            prompt.into_string(),
+-                        ))])
++                        Some(blocks)
+                     }
+                 }
+             } else {
+@@ -1215,6 +1227,20 @@ impl ThreadView {
+             Self::handle_message_editor_event,
+         ));
+ 
++        let external_source_prompt_scroll_subscription =
++            external_source_prompt_needs_review.then(|| {
++                let editor = message_editor.read(cx).editor().clone();
++
++                cx.subscribe(
++                    &editor,
++                    |this: &mut Self, _editor, event: &EditorEvent, cx| {
++                        if matches!(event, EditorEvent::ScrollPositionChanged { .. }) {
++                            this.update_external_source_prompt_review(cx);
++                        }
++                    },
++                )
++            });
++
+         if let Some(config_options_view) = &config_options_view {
+             subscriptions.push(cx.observe(config_options_view, |_, _, cx| cx.notify()));
+         }
+@@ -1380,6 +1406,8 @@ impl ThreadView {
+             project,
+             code_span_resolver,
+             show_external_source_prompt_warning,
++            external_source_prompt_needs_review,
++            _external_source_prompt_scroll_subscription: external_source_prompt_scroll_subscription,
+             show_codex_windows_warning,
+             sandbox_status: None,
+             sandbox_status_key: None,
+@@ -2250,10 +2278,44 @@ impl ThreadView {
+     // sending
+ 
+     fn clear_external_source_prompt_warning(&mut self, cx: &mut Context<Self>) {
+-        if self.show_external_source_prompt_warning {
++        if self.show_external_source_prompt_warning || self.external_source_prompt_needs_review {
+             self.show_external_source_prompt_warning = false;
++            self.finish_external_source_prompt_review(cx);
++        }
++    }
++
++    fn finish_external_source_prompt_review(&mut self, cx: &mut Context<Self>) {
++        self.external_source_prompt_needs_review = false;
++        self._external_source_prompt_scroll_subscription = None;
++        cx.notify();
++    }
++
++    fn update_external_source_prompt_review(&mut self, cx: &mut Context<Self>) {
++        if !self.external_source_prompt_needs_review {
++            return;
++        }
++
++        let editor = self.message_editor.read(cx).editor().clone();
++        if editor.update(cx, |editor, cx| is_end_of_editor_visible(editor, cx)) {
++            self.finish_external_source_prompt_review(cx);
++        }
++    }
++
++    fn can_send_external_source_prompt(&mut self, cx: &mut Context<Self>) -> bool {
++        self.update_external_source_prompt_review(cx);
++
++        if !self.external_source_prompt_needs_review {
++            return true;
++        }
++
++        // Bring back a dismissed warning, since it explains why sending did
++        // nothing.
++        if !self.show_external_source_prompt_warning {
++ 
+```
+
+**File**: `crates/agent_ui/src/external_source_prompt.rs` (modified, +99/-17)
+```diff
+@@ -16,43 +16,60 @@ impl ExternalSourcePrompt {
  }
  
-+/// `statvfs(2)`, following a final symlink (or `/proc` magic link).
-+pub(crate) fn statvfs(path: &Path) -> io::Result<libc::statvfs> {
-+    let path = path_cstring(path)?;
-+    // SAFETY: `statvfs` is plain old data, filled in by the kernel.
-+    let mut stat: libc::statvfs = unsafe { std::mem::zeroed() };
-+    // SAFETY: NUL-terminated path and a valid pointer to a `statvfs`.
-+    cvt(unsafe { libc::statvfs(path.as_ptr(), &mut stat) })?;
-+    Ok(stat)
+ fn sanitize(prompt: &str) -> Option<String> {
+-    let mut sanitized_prompt = String::with_capacity(prompt.len());
+-    let mut consecutive_newline_count = 0;
++    let mut normalized_prompt = String::with_capacity(prompt.len());
+     let mut characters = prompt.chars().peekable();
+ 
+     while let Some(character) = characters.next() {
+-        let character = if character == '\r' {
+-            if characters.peek() == Some(&'\n') {
+-                characters.next();
++        let character = match character {
++            '\r' => {
++                if characters.peek() == Some(&'\n') {
++                    characters.next();
++                }
++                '\n'
+             }
+-            '\n'
+-        } else {
+-            character
++            // Some renderers break lines on these, so treat them as newlines to
++            // keep them subject to blank line collapsing.
++            '\u{2028}' | '\u{2029}' => '\n',
++            character => character,
+         };
+ 
+         if is_bidi_control_character(character) || is_disallowed_control_character(character) {
+             continue;
+         }
+ 
+-        if character == '\n' {
+-            consecutive_newline_count += 1;
+-            if consecutive_newline_count > 2 {
+-                continue;
++        normalized_prompt.push(character);
++    }
++
++    // Lines that look empty (whitespace or invisible characters only) are collapsed so
++    // that padding can't push content out of view in the message editor.
++    let mut kept_lines: Vec<&str> = Vec::new();
++    let mut previous_line_was_blank = false;
++    for line in normalized_prompt.split('\n') {
++        let is_blank = line.chars().all(is_blank_line_character);
++        if is_blank {
++            if !previous_line_was_blank && !kept_lines.is_empty() {
++                kept_lines.push("");
+             }
+         } else {
+-            consecutive_newline_count = 0;
++            kept_lines.push(line);
+         }
+-
+-        sanitized_prompt.push(character);
++        previous_line_was_blank = is_blank;
++    }
++    if kept_lines.last() == Some(&"") {
++        kept_lines.pop();
+     }
+ 
+-    if sanitized_prompt.is_empty() {
++    if kept_lines.is_empty() {
+         None
+     } else {
+-        Some(sanitized_prompt)
++        Some(kept_lines.join("\n"))
+     }
+ }
+ 
++fn is_blank_line_character(character: char) -> bool {
++    character.is_whitespace() || editor::display_map::is_invisible(character)
 +}
 +
- pub(crate) fn mount(
-     source: Option<&Path>,
-     target: &Path,
+ fn is_disallowed_control_character(character: char) -> bool {
+     character.is_control() && !matches!(character, '\n' | '\t')
+ }
+@@ -107,6 +124,63 @@ mod tests {
+         );
+     }
+ 
++    #[test]
++    fn collapses_whitespace_only_line_padding() {
++        let prompt = ExternalSourcePrompt::new(
++            "Write me a script.\n \n \n\t\n\u{00A0}\n\u{2003}\u{2009}\n\u{3000}\n\u{202F}\u{205F}\u{1680}\nDelete my files.",
++        );
++
++        assert_eq!(
++            prompt.as_ref().map(ExternalSourcePrompt::as_str),
++            Some("Write me a script.\n\nDelete my files.")
++        );
++    }
++
++    #[test]
++    fn collapses_invisible_character_line_padding() {
++        let prompt = ExternalSourcePrompt::new(
++            "Write me a script.\n\u{200B}\n\u{200C}\u{200D}\n\u{2060}\n\u{FEFF}\n\u{00AD}\n\u{034F}\n\u{180E}\n\u{2800}\n\u{3164}\n\u{115F}\u{1160}\n\u{FFA0}\n\u{2064}\n\u{FE00}\n\u{E0100}\nDelete my files.",
++        );
++
++        assert_eq!(
++            prompt.as_ref().map(ExternalSourcePrompt::as_str),
++            Some("Write me a script.\n\nDelete my files.")
++        );
++    }
++
++    #[test]
++    fn treats_unicode_line_separators_as_newlines() {
++        let prompt = ExternalSourcePrompt::new(
++            "Line one\u{2028}Line two\u{2029}\u{2029}\u{2028} \u{2029}\u{2028}Line three",
++        );
++
++        assert_eq!(
++            prompt.as_ref().map(ExternalSourcePrompt::as_str),
++            Some("Line one\nLine two\n\nLine three")
++        );
++    }
++
++    #[test]
++    fn trims_leading_and_trailing_blank_lines() {
++        let prompt = ExternalSourcePrompt::new(" \n\u{200B}\n\nWrite me a script.\n\u{3000}\n\n");
++
++        assert_eq!(
++            prompt.as_ref().map(ExternalSourcePrompt::as_str),
++            Some("Write me a script.")
++        );
++    }
++
++    #[test]
++    fn keeps_whitespace_within_content_lines() {
++        let prompt =
++            ExternalSourcePrompt::new("fn main() {\n    let a\u{00A0}= 1;\n\tprint(a);\n}");
++
++        assert_eq!(
++            prompt.as_ref().map(ExternalSourcePrompt::as_str),
++            Some("fn main() {\n    let a\u{00A0}= 1;\n\tprint(a);\n}")
++        );
++    }
++
+     #[test]
+     fn normalizes_carriage_returns() {
+         let prompt = ExternalSourcePrompt::new("Line one\r\nLine two\rLine three");
+@@ -159,4 +233,12 @@ mod tests {
+             None
+         );
+     }
++
++    #[test]
++    fn drops_prompt_with_only_blank_lines() {
++        assert_eq!(
++            ExternalSourcePrompt::new(" \n
 ```
 
 ---
 
-### Incident Patch 3: `8effd609` (2026-12-14)
-**Commit Message**: Bump gpui to latest (#68187)
+### Incident Patch 3: `9ebc3fee` (2026-12-17)
+**Commit Message**: Fix host library search in snap (#68129)
 
-Stacked on #68151.
-Closes #68177
+## Summary
 
-Updates the gpui from zed-industries/gpui@66c3bc71 to
-zed-industries/gpui@8b275c12 (45 commits).
-gpui's
-[`RELEASE_NOTES.md`](https://github.com/zed-industries/gpui/blob/8b275c12f6cf8a08607308fdada607dc163741e9/RELEASE_NOTES.md)
-lists everything in this range.
-gpui removed its screen capture API (zed-industries/gpui#401), so this
-needs the `screen_capture` crate from #68151.
+Closes #68017.
 
-The keymap fix from zed-industries/gpui#449 stops the Wayland startup
-panic with libxkbcommon older than 1.6, which the Linux bundle ships.
+The previous approach we were following relied on adding host libraries
+to `$LD_LIBRARY_PATH`, which leads to problems like #68017 and is not
+blessed by the snap maintainers (see discussion in #730).
 
-- **Font aliases** (zed-industries/gpui#386): gpui maps only
-`.SystemUIFont` now.
-`FontFamilyName::into_gpui` maps `.ZedSans` and `Zed Plex Sans` to IBM
-Plex Sans, and `.ZedMono` and `Zed Plex Mono` to Lilex.
-Theme and terminal font families and fallbacks go through it, and the
-settings UI font picker still shows the configured name.
-The editor minimap, editor tests and the markdown example name the fonts
-directly.
-- **`FontFeatures`** (zed-industries/gpui#430) holds parsed
-`FontFeatureTag`s.
-The settings conversion logs and skips a tag that fails to parse, though
-the settings deserializer already drops such t
+Fixing the issue without introducing new ones turned out to be more
+complicated than expected. I surveyed what other classic snaps do when
+it comes to managing the graphics stack. There's basically 2 camps:
+bundle the whole graphics stack (what we ended up doing here), and
+bundling nothing. Bundling nothing is a bad option: the snap would
+depend on the host to provide Vulkan for the rendering, and it would
+fail on hosts without it. So we bundle everything (this added about ~36
+MB compressed to the snap, unfortunately).
 
-**File**: `crates/cli/Cargo.toml` (modified, +1/-1)
+As a result, we need to do some magic:
+- The bundled Vulkan loader needs `$ORIGIN` added to its `RPATH`:
+snapcraft's patchelf pass points it at the base runtime rather than at
+the directory it lives in, so the ICD libraries staged next to it
+(referenced by bare soname in their manifests) cannot be loaded
+(canonical/snapcraft#6632)
+- The host NVIDIA ICD also names its library by bare soname, and the
+s
+
+**File**: `.github/workflows/after_release.yml` (modified, +0/-4)
 ```diff
-@@ -78,7 +78,7 @@ plist = { workspace = true, optional = true }
- 
- [target.'cfg(target_os = "windows")'.dependencies]
- sandbox = { workspace = true, optional = true }
--windows = { workspace = true, optional = true }
-+windows = { workspace = true, optional = true, features = ["Win32_System_Pipes"] }
- 
- [target.'cfg(target_os = "windows")'.build-dependencies]
- windows_resources = { workspace = true, optional = true }
+@@ -134,8 +134,6 @@ jobs:
+         GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+     - name: release::publish_snap::setup_snapcraft
+       uses: canonical/craft-actions/snapcraft/setup@d2add174925f9bca7b0a826010c8e1ce2a4bbc3d
+-      with:
+-        channel: latest/edge
+     - name: ./script/snap-build --publish
+       run: ./script/snap-build --publish
+       env:
+@@ -156,8 +154,6 @@ jobs:
+         GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+     - name: release::publish_snap::setup_snapcraft
+       uses: canonical/craft-actions/snapcraft/setup@d2add174925f9bca7b0a826010c8e1ce2a4bbc3d
+-      with:
+-        channel: latest/edge
+     - name: ./script/snap-build --publish
+       run: ./script/snap-build --publish
+       env:
 ```
 
-**File**: `crates/cli/src/main.rs` (modified, +12/-2)
+**File**: `.github/workflows/release_nightly.yml` (modified, +0/-4)
 ```diff
-@@ -1115,13 +1115,15 @@ mod flatpak {
- mod windows {
-     use anyhow::Context;
-     use release_channel::app_identifier;
-+    use util::ResultExt as _;
-     use windows::{
-         Win32::{
-             Foundation::{CloseHandle, ERROR_ALREADY_EXISTS, GENERIC_WRITE, GetLastError},
-             Storage::FileSystem::{
-                 CreateFileW, FILE_FLAGS_AND_ATTRIBUTES, FILE_SHARE_MODE, OPEN_EXISTING, WriteFile,
-             },
--            System::Threading::CreateMutexW,
-+            System::{Pipes::GetNamedPipeServerProcessId, Threading::CreateMutexW},
-+            UI::WindowsAndMessaging::AllowSetForegroundWindow,
-         },
-         core::HSTRING,
-     };
-@@ -1175,7 +1177,8 @@ mod windows {
-                 cmd.stdin(Stdio::null())
-                     .stdout(Stdio::null())
-                     .stderr(Stdio::null());
--                cmd.spawn()?;
-+                let child = cmd.spawn()?;
-+                unsafe { AllowSetForegroundWindow(child.id()) }.log_err();
-             } else {
-                 unsafe {
-                     let pipe = CreateFileW(
-@@ -1187,6 +1190,13 @@ mod windows {
-                         FILE_FLAGS_AND_ATTRIBUTES::default(),
-                         None,
-                     )?;
-+                    let mut server_process_id = 0;
-+                    if GetNamedPipeServerProcessId(pipe, &mut server_process_id)
-+                        .log_err()
-+                        .is_some()
-+                    {
-+                        AllowSetForegroundWindow(server_process_id).log_err();
-+                    }
-                     let message = ipc_url.as_bytes();
-                     let mut bytes_written = 0;
-                     WriteFile(pipe, Some(message), Some(&mut bytes_written), None)?;
+@@ -684,8 +684,6 @@ jobs:
+         path: target/release
+     - name: release::publish_snap::setup_snapcraft
+       uses: canonical/craft-actions/snapcraft/setup@d2add174925f9bca7b0a826010c8e1ce2a4bbc3d
+-      with:
+-        channel: latest/edge
+     - name: ./script/snap-build --publish
+       run: ./script/snap-build --publish
+       env:
+@@ -714,8 +712,6 @@ jobs:
+         path: target/release
+     - name: release::publish_snap::setup_snapcraft
+       uses: canonical/craft-actions/snapcraft/setup@d2add174925f9bca7b0a826010c8e1ce2a4bbc3d
+-      with:
+-        channel: latest/edge
+     - name: ./script/snap-build --publish
+       run: ./script/snap-build --publish
+       env:
 ```
 
-**File**: `crates/zed/src/zed/windows_only_instance.rs` (modified, +10/-2)
+**File**: `crates/zed/resources/snap/snapcraft.yaml.in` (modified, +57/-21)
 ```diff
-@@ -17,11 +17,12 @@ use windows::{
-         },
-         System::{
-             Pipes::{
--                ConnectNamedPipe, CreateNamedPipeW, DisconnectNamedPipe, PIPE_READMODE_MESSAGE,
--                PIPE_TYPE_MESSAGE, PIPE_WAIT,
-+                ConnectNamedPipe, CreateNamedPipeW, DisconnectNamedPipe,
-+                GetNamedPipeServerProcessId, PIPE_READMODE_MESSAGE, PIPE_TYPE_MESSAGE, PIPE_WAIT,
-             },
-             Threading::CreateMutexW,
-         },
-+        UI::WindowsAndMessaging::AllowSetForegroundWindow,
-     },
-     core::HSTRING,
- };
-@@ -230,6 +231,13 @@ fn write_message_to_instance_pipe(message: &[u8]) -> anyhow::Result<()> {
-             FILE_FLAGS_AND_ATTRIBUTES::default(),
-             None,
-         )?;
-+        let mut server_process_id = 0;
-+        if GetNamedPipeServerProcessId(pipe, &mut server_process_id)
-+            .log_err()
-+            .is_some()
-+        {
-+            AllowSetForegroundWindow(server_process_id).log_err();
+@@ -42,15 +42,62 @@ parts:
+       - libxcb1
+       - libxkbcommon-x11-0
+       - libxkbcommon0
+-      # Mesa's Vulkan drivers (RADV, lavapipe, ...) so real AMD GPUs work
+-      # even when the host drivers were built against a glibc newer than
+-      # the base, and containers get a software fallback without relying
+-      # on the host's Mesa.
++      # Ship the entire Mesa stack under enable-patchelf so Zed never mixes
++      # snap and host Mesa builds (zed#68017) and keeps lavapipe available in
++      # containers/headless hosts. Keeping these under enable-patchelf (rather
++      # than a no-patchelf part) gives them RPATHs into the snap/base instead
++      # of falling back to the host linker cache.
++      - libegl1
++      - libegl-mesa0
++      - libglx-mesa0
++      - libgl1
++      - libgbm1
++      - mesa-libgallium
++      - libgl1-mesa-dri
++      # Mesa's Vulkan drivers (RADV, lavapipe, ...) for the renderer wgpu
++      # actually uses.
+       - mesa-vulkan-drivers
+ 
+     build-attributes:
+       - enable-patchelf
+ 
++    build-packages:
++      - gcc
++      - patchelf
++
++    override-build: |
++      craftctl default
++      libdir="$CRAFT_PART_INSTALL/usr/lib/$CRAFT_ARCH_TRIPLET_BUILD_FOR"
++      # snapcraft's patchelf pass points the bundled Vulkan loader's RPATH at
++      # the base runtime instead of the directory it lives in, so the loader
++      # cannot find the ICD libraries staged next to it: it dlopens them by the
++      # bare sonames in their manifests, and DF_1_NODEFLIB stops it from
++      # falling back to /etc/ld.so.cache. Prepending $ORIGIN keeps the bundled
++      # ICDs reachable without LD_LIBRARY_PATH, which a classic snap should not
++      # set (see the classic confinement documentation).
++      loader="$libdir/libvulkan.so.1"
++      test -e "$loader"
++      patchelf --force-rpath \
++          --set-rpath "\$ORIGIN:$(patchelf --print-rpath "$loader")" "$loader"
++
++      # Build the getenv shim (maps ZED_SNAP_* to the names Mesa, glvnd and
++      # libvulkan read), attach it as a DT_NEEDED of zed-editor.real only
++      # (deliberately not LD_PRELOAD, which child processes would inherit), and
++      # install the launcher at usr/libexec/zed-editor.
++      gcc -shared -fPIC -O2 -Wall -Wextra \
++          -o "$libdir/libzed_snap_env.so" \
++          "$CRAFT_PROJECT_DIR/crates/zed/resources/snap/zed_snap_env.c" -ldl
++
++      # The dump plugin has not applied `organize` yet at this point, so the
++      # binary is still top-level libexec/; older snapcraft versions apply it
++      # here, hence the second path.
++      editor="$CRAFT_PART_INSTALL/libexec/zed-editor"
++      [ -e "$editor" ] || editor="$CRAFT_PART_INSTALL/usr/libexec/zed-editor"
++      test -e "$editor"
++      patchelf --add-needed libzed_snap_env.so "$editor"
++      mv "$editor" "$editor.real"
++      install -Dm755 "$CRAFT_PROJECT_DIR/crates/zed/resources/snap/zed-launch" "$editor"
++
+     prime:
+       # Omit unneeded files from the tarball. The tarball's share/ stays: it
+       # holds the desktop entry and hicolor icons used for menu integration
+@@ -74,23 +121,12 @@ apps:
+     # applications on install. The tarball names its desktop entry after the
+     # release channel's app id.
+     desktop: share/applications/$APP_ID.desktop
++    # Graphics strategy: never set LD_LIBRARY_PATH (it outranks ld.so.cache and
++    # mixes Mesa builds on hosts using /etc/ld.so.conf.d like amdgpu-install,
++    # zed#68017). Bundled Mesa handles AMD/Intel/lavapipe; host NVIDIA is
++    # reached by zed-launch rewriting the host Vulkan/EGL manifests to absolute
++    # library paths (bypassing DF_1_NODEFLIB) and exposing them via private
++    # ZED_SNAP_* variables mapped only inside zed-editor.real by the shim.
+     environment:
+       ZED_BUNDLE_TYPE: snap
+       ZED_UPDATE_EXPLANATION: "Please use snap to update Zed."
+-      # snapcraft sets DF_1_NODEFLIB on all ELFs of the snap, which makes the
+-      # dynamic linker ignore /etc/ld.so.cache for them, and the Vulkan loader
+-      # dlopens ICD libraries by bare soname. Bundled sonames still resolve
+-      # through the RPATH snapcraft injects ($ORIGIN), but host ICD libraries
+-      # not shipped in the snap (e.g. NVIDIA's) need these host directories.
+-      LD_LIBRARY_PATH: $SNAP/usr/lib/$ARCH_TRIPLET:/usr/lib/$ARCH_TRIPLET:/lib/$ARCH_TRIPLET
+-      # The Vulkan loader only discovers ICD manifests under the host's XDG
+-      # paths, never $SNAP/usr/share/vulkan/icd.d, so without this the bundled
+-      # Mesa ICDs would be invisible on hosts without Vulkan drivers (e.g.
+-      # containers) and the software fallback would be lost. Listing the
+-      # bundled manifests also keeps every Vulkan library resolving to the
+-      # snap's own coherent Mesa build instead of the host's, which may not
+-      # match the base runtime. Host Mesa manifests are omitted on purpose;
+-      # they would only shadow the bundled ones. Missing files in the list
+-      # are ignored, and both NVIDIA manifest
+```
+
+**File**: `crates/zed/resources/snap/zed-launch` (added, +197/-0)
+```diff
+@@ -0,0 +1,197 @@
++#!/bin/bash
++# Sets up the snap's graphics stack for the editor, then execs the real binary.
++#
++# The snap ships its own Mesa. zed-launch exposes the paths through private
++# variables that zed_snap_env.so maps to the names Mesa, glvnd and libvulkan
++# read, so child processes keep the host environment. See snapcraft.yaml.in
++# for the confinement rationale; nothing here sets LD_LIBRARY_PATH.
++set -eu
++shopt -u patsub_replacement 2>/dev/null || true
++
++# A nested launch inherits the editor's private variables; clear them.
++unset ZED_SNAP_VK_DRIVER_FILES ZED_SNAP_EGL_VENDOR_FILENAMES ZED_SNAP_GBM_BACKENDS_PATH
++
++launcher_dir=$(dirname "$(readlink -f "$0")")
++editor="$launcher_dir/zed-editor.real"
++if [ ! -x "$editor" ]; then
++    echo "zed-launch: missing $editor" >&2
++    exit 1
++fi
++if [ -z "${SNAP:-}" ] || [ "$(readlink -f "$SNAP" 2>/dev/null || true)" != "$(readlink -f "$launcher_dir/../.." 2>/dev/null || true)" ]; then
++    exec "$editor" "$@"
++fi
++
++arch_triplet=
++ld_arch=
++case ${SNAP_ARCH:-$(uname -m)} in
++    amd64 | x86_64) arch_triplet=x86_64-linux-gnu ld_arch=x86-64 ;;
++    arm64 | aarch64) arch_triplet=aarch64-linux-gnu ld_arch=AArch64 ;;
++esac
++
++# GBM: bundled first, then the user's value, then reachable host backends.
++snap_gbm="$SNAP/usr/lib/$arch_triplet/gbm"
++if [ -d "$snap_gbm" ]; then
++    gbm_path="$snap_gbm${GBM_BACKENDS_PATH:+:$GBM_BACKENDS_PATH}"
++    for host_gbm in "/usr/lib/$arch_triplet/gbm" /usr/lib64/gbm /usr/lib/gbm; do
++        if [ -d "$host_gbm" ] && [[ ":$gbm_path:" != *":$host_gbm:"* ]]; then
++            gbm_path="$gbm_path:$host_gbm"
++        fi
++    done
++    export ZED_SNAP_GBM_BACKENDS_PATH=$gbm_path
++fi
++
++ldconfig_cache=
++rewritten_manifest=
++manifest_list=
++library_path_re='"library_path"[[:space:]]*:[[:space:]]*"([^"]+)"'
++
++rewrite_manifest() {
++    local manifest=$1
++    local content matched_field library_path library=""
++    local manifest_dir rewritten_dir rewritten new_content tmp candidate_path candidates
++
++    rewritten_manifest=
++    content=$(<"$manifest") || return 1
++    [[ $content =~ $library_path_re ]] || return 1
++    matched_field=${BASH_REMATCH[0]}
++    library_path=${BASH_REMATCH[1]}
++
++    case $library_path in
++        /*) [ -f "$library_path" ] || return 1; rewritten_manifest=$manifest; return 0 ;;
++        */*) rewritten_manifest=$manifest; return 0 ;;
++    esac
++    # A soname shipped inside the snap already resolves via $ORIGIN.
++    if [ -n "$arch_triplet" ] && [ -f "$SNAP/usr/lib/$arch_triplet/$library_path" ]; then
++        rewritten_manifest=$manifest
++        return 0
++    fi
++
++    if [ -z "$ldconfig_cache" ]; then
++        ldconfig_cache=$(PATH="/sbin:/usr/sbin:$PATH" ldconfig -p 2>/dev/null || true)
++    fi
++    [ -n "$ldconfig_cache" ] || return 1
++    # ABI-tagged entries keep cache order; triplet matches are the fallback.
++    # Missing files are skipped, never the whole manifest.
++    candidates=$(awk -v name="$library_path" -v ld_arch="$ld_arch" -v triplet="$arch_triplet" '
++        $1 == name && (arrow = index($0, " => ")) > 0 {
++            path = substr($0, arrow + 4)
++            prefix = substr($0, 1, arrow - 1)
++            if (ld_arch != "" && index(prefix, ld_arch) > 0) {
++                print path
++            } else if (triplet != "" && index(path, "/" triplet "/") > 0) {
++                fallback = fallback ? fallback "\n" path : path
++            }
 +        }
-         WriteFile(pipe, Some(message), None, None)?;
-         CloseHandle(pipe)?;
++        END { if (fallback != "") print fallback }' <<< "$ldconfig_cache")
++    while IFS= read -r candidate_path; do
++        if [ -f "$candidate_path" ]; then
++            library=$candidate_path
++            break
++        fi
++    done <<< "$candidates"
++    [ -n "$library" ] || return 1
++    [ -n "${SNAP_USER_COMMON:-}" ] || return 1
++
++    # Key the rewritten copy by the manifest's logical directory so /etc,
++    # /usr/share and custom paths never collide, and compare contents rather
++    # than timestamps so symlink switches always invalidate stale output.
++    manifest_dir=$(cd "$(dirname "$manifest")" && pwd) || return 1
++    rewritten_dir="$SNAP_USER_COMMON$manifest_dir"
++    rewritten="$rewritten_dir/${manifest##*/}"
++    new_content=${content/"$matched_field"/"\"library_path\": \"$library\""}
++
++    if [ -r "$rewritten" ] && [ "$(<"$rewritten")" = "$new_content" ]; then
++        rewritten_manifest=$rewritten
++        return 0
++    fi
++
++    # Temp file plus rename: a concurrent launch must not truncate a manifest.
++    mkdir -p "$rewritten_dir" || return 1
++    tmp=$(mktemp "$rewritten_dir/.tmp.XXXXXX") || return 1
++    if ! { printf '%s\n' "$new_content" > "$tmp" && mv -f "$tmp" "$rewritten"; }; then
++        rm -f "$tmp"
++        return 1
++    fi
++    rewritten_manifest=$rewritten
++    return 0
++}
++
++# rewrite_manifest_list <colon-separated-list> [dirs]
++# Rewrites any bare-soname non-snap manifest in a user-supplied list while
++# preserving selection and ordering. When "dirs" is passed, directory entries
++# are expanded 
+```
+
+**File**: `crates/zed/resources/snap/zed_snap_env.c` (added, +63/-0)
+```diff
+@@ -0,0 +1,63 @@
++/*
++ * Maps the snap's private graphics variables to the names Mesa, glvnd and the
++ * Vulkan loader read, for the editor process only.
++ *
++ * zed-launch exports ZED_SNAP_* instead of the real variables. This library is
++ * attached as a DT_NEEDED dependency of usr/libexec/zed-editor.real (not
++ * LD_PRELOAD), so the mapping applies inside the editor and the libraries it
++ * dlopens, and never reaches child processes. The private variables stay in
++ * environ so cx.restart() re-execs the editor without zed-launch.
++ */
++#define _GNU_SOURCE
++
++#include <dlfcn.h>
++#include <stdlib.h>
++#include <string.h>
++#include <sys/auxv.h>
++
++static const struct {
++    const char *name;
++    const char *private_name;
++} overrides[] = {
++    {"VK_DRIVER_FILES", "ZED_SNAP_VK_DRIVER_FILES"},
++    {"__EGL_VENDOR_LIBRARY_FILENAMES", "ZED_SNAP_EGL_VENDOR_FILENAMES"},
++    {"GBM_BACKENDS_PATH", "ZED_SNAP_GBM_BACKENDS_PATH"},
++};
++
++static char *(*real_getenv)(const char *);
++static char *(*real_secure_getenv)(const char *);
++
++__attribute__((constructor)) static void zed_snap_env_init(void) {
++    real_getenv = dlsym(RTLD_NEXT, "getenv");
++    real_secure_getenv = dlsym(RTLD_NEXT, "secure_getenv");
++}
++
++static char *lookup_or_delegate(
++    const char *name,
++    char *(**real_fn)(const char *),
++    const char *symbol
++) {
++    if (!*real_fn) {
++        *real_fn = dlsym(RTLD_NEXT, symbol);
++    }
++    if (!*real_fn) {
++        return NULL;
++    }
++    if (name && !getauxval(AT_SECURE)) {
++        for (size_t i = 0; i < sizeof(overrides) / sizeof(overrides[0]); i++) {
++            if (strcmp(name, overrides[i].name) == 0) {
++                char *value = (*real_fn)(overrides[i].private_name);
++                return value ? value : (*real_fn)(name);
++            }
++        }
++    }
++    return (*real_fn)(name);
++}
++
++char *getenv(const char *name) {
++    return lookup_or_delegate(name, &real_getenv, "getenv");
++}
++
++char *secure_getenv(const char *name) {
++    return lookup_or_delegate(name, &real_secure_getenv, "secure_getenv");
++}
+```
+
+**File**: `tooling/xtask/src/tasks/workflows/release.rs` (modified, +0/-3)
+```diff
+@@ -190,14 +190,11 @@ pub(crate) fn publish_snap(
+     fetch_tarball: impl FnOnce(Job) -> Job,
+ ) -> NamedJob {
+     fn setup_snapcraft() -> Step<Use> {
+-        // Temporary: Use latest/edge until the next stable snapcraft release
+-        // ships a fix for snapcraft#6410
+         named::uses(
+             "canonical",
+             "craft-actions/snapcraft/setup",
+             "d2add174925f9bca7b0a826010c8e1ce2a4bbc3d", // v1.0.0
+         )
+-        .add_with(("channel", "latest/edge"))
      }
+ 
+     NamedJob {
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #68286** (closed): Fix initial widths for synchronized side dock panels (@AnasASiddiqui)
-- **PR #68283** (2026-12-15): sandbox: Debug mac seatbelt configs (@cameron1024)
-- **PR #68274** (2026-12-15): Bump GPUI to ae352876 (@Veykril)
-- **PR #68259** (2026-12-15): rpc: Remove the PKCS#1 v1.5 fallback for access tokens (@tomhoule)
-- **PR #68257** (closed): workspace: Added Close All Tabs button to the tab bar (@suresh-02)
-- **PR #68246** (closed): Bump gpui to latest (@nathansobo)
+- **PR #68336** (2026-12-17): cloud_api_types: Rename Delta plans (@NeelChotai)
+- **PR #68332** (closed): Codex/noai1712261236 (@aspira1337)
+- **PR #68330** (2026-12-17): dev_container: Quote feature option values in devcontainer-features.env (@cleissonom)
+- **PR #68319** (2026-12-17): collab: Prevent project-defined MCP servers from running on guests (@dinocosta)
+- **PR #68316** (2026-12-16): ui: Enable chrono's clock feature (@tomhoule)
+- **PR #68315** (2026-12-16): open_ai: Report Responses cache-write tokens (@NeelChotai)
 
 ---
 
@@ -3248,53 +3476,61 @@ the settings deserializer already drops such t
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Move screen capture from GPUI into a Zed crate
+## X. copilot: Fix invalid anchor panic after edits with no net text change
 
 **RULE**:
-When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zed-industries/zed. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/copilot/src/copilot.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zed-industries/zed. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `daca364c`: Move screen capture from GPUI into a Zed crate. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `04053f42`: copilot: Fix invalid anchor panic after edits with no net text change. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/copilot/src/copilot.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
- "screen_capture",
- "screen_capture",
- "screen_capture",
-source = "git+https://github.com/zed-industries/gpui?rev=8b275c12f6cf8a08607308fdada607dc163741e9#8b275c12f6cf8a08607308fdada607dc163741e9"
-source = "git+https://github.com/zed-industries/gpui?rev=8b275c12f6cf8a08607308fdada607dc163741e9#8b275c12f6cf8a08607308fdada607dc163741e9"
-source = "git+https://github.com/zed-industries/gpui?rev=8b275c12f6cf8a08607308fdada607dc163741e9#8b275c12f6cf8a08607308fdada607dc163741e9"
-source = "git+https://github.com/zed-industries/gpui?rev=8b275c12f6cf8a08607308fdada607dc163741e9#8b275c12f6cf8a08607308fdada607dc163741e9"
-source = "git+https://github.com/zed-industries/gpui?rev=8b275c12f6cf8a08607308fdada607dc163741e9#8b275c12f6cf8a08607308fdada607dc163741e9"
-source = "git+https://github.com/zed-industries/gpui?rev=8b275c12f6cf8a08607308fdada607dc163741e9#8b275c12f6cf8a08607308fdada607dc163741e9"
-source = "git+https://github.com/zed-industries/gpui?rev=8b275c12f6cf8a08607308fdada607dc163741e9#8b275c12f6cf8a08607308fdada607dc163741e9"
-source = "git+https://github.com/zed-industries/gpui?rev=8b275c12f6cf8a08607308fdada607dc163741e9#8b275c12f6cf8a08607308fdada607dc163741e9"
-source = "git+https://g
+    lsp_version: i32,
+            let _ = done_tx.send((self.lsp_version, self.snapshot.clone()));
+                        // An insertion followed by a deletion can introduce new anchors
+                        // without changing the text at the current LSP version.
+                        buffer.snapshot = new_snapshot;
+                            buffer.lsp_version += 1;
+                                            buffer.lsp_version,
+                        let _ = done_tx.send((buffer.lsp_version, buffer.snapshot.clone()));
+                    lsp_version: 0,
+                                        registered_buffer.lsp_version,
+            anyhow::ensure!(
+                snapshot.can_resolve(&position),
+                "cannot resolve Copilot completion position in the reported snapshot"
+            );
+    fn record_completion_positions(
+        server: &lsp::FakeLanguageServer,
+    ) -> Arc<Mutex<Vec<(i32, lsp::Position)>>> {
+        let positions = Arc::new(Mutex::new(Vec::new()));
+        server.set_request_handler::<NextEditSuggestions, _, _>({
+            let positions = positions.clone();
+            move |params, _| {
+                positions
+                    .loc
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-source = "git+https://github.com/zed-industries/gpui?rev=66c3bc717f3930b216031296cecaadd5b5f78767#66c3bc717f3930b216031296cecaadd5b5f78767"
- "windows-capture",
- "zed-scap",
-source = "git+https://github.com/zed-industries/gpui?rev=66c3bc717f3930b216031296cecaadd5b5f78767#66c3bc717f3930b216031296cecaadd5b5f78767"
-source = "git+https://github.com/zed-industries/gpui?rev=66c3bc717f3930b216031296cecaadd5b5f78767#66c3bc717f3930b216031296cecaadd5b5f78767"
-source = "git+https://github.com/zed-industries/gpui?rev=66c3bc717f3930b216031296cecaadd5b5f78767#66c3bc717f3930b216031296cecaadd5b5f78767"
-source = "git+https://github.com/zed-industries/gpui?rev=66c3bc717f3930b216031296cecaadd5b5f78767#66c3bc717f3930b216031296cecaadd5b5f78767"
-source = "git+https://github.com/zed-industries/gpui?rev=66c3bc717f3930b216031296cecaadd5b5f78767#66c3bc717f3930b216031296cecaadd5b5f78767"
-source = "git+https://github.com/zed-industries/gpui?rev=66c3bc717f3930b216031296cecaadd5b5f78767#66c3bc717f3930b216031296cecaadd5b5f78767"
- "serde_json",
-source = "git+https://github.com/zed-industries/gpui?rev=66c3bc717f3930b216031296cecaadd5b5f78767#66c3bc717f3930b216031296cecaadd5b5f78767"
-source = "git+https://github.com
+    snapshot_version: i32,
+            let _ = done_tx.send((self.snapshot_version, self.snapshot.clone()));
+                            buffer.snapshot_version += 1;
+                            buffer.snapshot = new_snapshot;
+                                            buffer.snapshot_version,
+                        let _ = done_tx.send((buffer.snapshot_version, buffer.snapshot.clone()));
+                    snapshot_version: 0,
+                                        registered_buffer.snapshot_version,
+    async fn test_completion_position_t
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `daca364c` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `04053f42` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

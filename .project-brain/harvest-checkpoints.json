@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-17T14:47:18.199Z",
+  "last_updated": "2026-12-17T15:10:08.780Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -6981,14 +6981,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-slatedb-slatedb",
-      "content_hash": "5eb8584bb75aaa9b3fa9e868fb9bcb1b1172722860cb0d4ea49c8c8e3b0b49f6",
-      "verified_at": "2026-12-16T07:13:58.353Z",
+      "content_hash": "4de4c58696b51259ffd1a31edffa3363064d5a43062125452905ee1660e1d250",
+      "verified_at": "2026-12-17T15:08:00.759Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T07:13:58.353Z"
+      "last_updated": "2026-12-17T15:08:00.759Z"
     },
     "react-component/slider": {
       "repository": "react-component/slider",
@@ -9501,14 +9501,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-envoyproxy-envoy",
-      "content_hash": "6bd342b4632463497c5a54c9babd1ea6bbc6858b79dae55efd97f09ee7080401",
-      "verified_at": "2026-12-16T10:43:26.111Z",
+      "content_hash": "8be9a65e9cdc2288e8d38a65fe848136fb38730ef51c293f073fda430ffb943f",
+      "verified_at": "2026-12-17T15:07:58.011Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T10:43:26.111Z"
+      "last_updated": "2026-12-17T15:07:58.011Z"
     },
     "tursodatabase/turso": {
       "repository": "tursodatabase/turso",
@@ -10896,14 +10896,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-tencent-tds-kuiklyui",
-      "content_hash": "1abadd8562b352acf51d7b6041acbcdb425d975a788ffcca661f3a47e37ddd66",
-      "verified_at": "2026-12-12T10:45:14.666Z",
+      "content_hash": "0f2b14f3f2e474ad67e8b8477e42f20bdc124617f0d7c0393d1db1747a0c0d56",
+      "verified_at": "2026-12-17T15:07:55.953Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-12T10:45:14.666Z"
+      "last_updated": "2026-12-17T15:07:55.953Z"
     },
     "SeaQL/sea-orm": {
       "repository": "SeaQL/sea-orm",
@@ -11721,14 +11721,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-zed-industries-zed",
-      "content_hash": "50c9cde67c08cf98eec983e871bf385d0abaeb500570e8092540605693ba7806",
-      "verified_at": "2026-12-16T00:25:21.459Z",
+      "content_hash": "20852a6deebba2e25d14117890868ddac2cb8d1ad045a2a75eff8c568ffe3e20",
+      "verified_at": "2026-12-17T15:07:50.123Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T00:25:21.459Z"
+      "last_updated": "2026-12-17T15:07:50.123Z"
     },
     "MohamedRejeb/compose-rich-editor": {
       "repository": "MohamedRejeb/compose-rich-editor",
@@ -19476,14 +19476,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-akhaliq-minimax-h3-image-character-swap",
-      "content_hash": "92dfd80660609ee4a89afc60a33d084da243e501ea142745627b6e92da69ad87",
-      "verified_at": "2026-12-09T07:35:06.484Z",
+      "content_hash": "173f7215d1efc124d505e4b71f77e2f9990c4672ae4c8cfdb2b2db8b941cbfcb",
+      "verified_at": "2026-12-17T15:10:08.779Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T07:35:06.484Z"
+      "last_updated": "2026-12-17T15:10:08.779Z"
     },
     "inworld/voice-isolator": {
       "repository": "inworld/voice-isolator",

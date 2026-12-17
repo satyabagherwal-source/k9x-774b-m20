@@ -1,80 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261215-H2ZH",
-    "timestamp": "2026-12-15T20:24:36.701Z",
-    "repository": "aleo-labs-protocol/snarkOS",
-    "learningId": "learn-github-aleo-labs-protocol-snarkos",
-    "contentHash": "c9234d60bd75f8b8baa72c1eaf2333e069019618fd9a085c4184d724aa92d12f",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261215-H60Z",
-    "timestamp": "2026-12-15T20:24:40.643Z",
-    "repository": "SeaQL/sea-orm",
-    "learningId": "learn-github-seaql-sea-orm",
-    "contentHash": "f78eba0c36c7d56417902b9d389729358c129ce17a2d20e850b987239fd6fe7e",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261215-VZNZ",
-    "timestamp": "2026-12-15T20:36:12.239Z",
-    "repository": "google/closure-compiler",
-    "learningId": "learn-github-google-closure-compiler",
-    "contentHash": "86c8f08217c17f6de3bef415f1c3f99e30f66b1dcb3ad2f29e0cd3f361efd8e1",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261215-W1G7",
-    "timestamp": "2026-12-15T20:36:14.551Z",
-    "repository": "wzh4869/AppPorts",
-    "learningId": "learn-github-wzh4869-appports",
-    "contentHash": "eac300523768b86b80e9d91f72be1aa194ad4ceedcbc40803cbb457efe34f66c",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261215-FX85",
-    "timestamp": "2026-12-15T20:51:42.197Z",
-    "repository": "sveltejs/svelte",
-    "learningId": "learn-github-sveltejs-svelte",
-    "contentHash": "b2811d155ceb0f81c72fc9b47b7cab0318720509f07fbe88933566ce8b3f6a65",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261215-FXKI",
     "timestamp": "2026-12-15T20:51:42.642Z",
     "repository": "mikelikesdesign/SwiftUI-experiments",
@@ -7492,6 +7417,81 @@
     "contentHash": "6f1bfb00a74cb228ae1c8f2f256dcb230cd618a627d98eeb546ef1e111ddbed3",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261217-1EQI",
+    "timestamp": "2026-12-17T15:07:50.106Z",
+    "repository": "zed-industries/zed",
+    "learningId": "learn-github-zed-industries-zed",
+    "contentHash": "20852a6deebba2e25d14117890868ddac2cb8d1ad045a2a75eff8c568ffe3e20",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261217-1J8A",
+    "timestamp": "2026-12-17T15:07:55.930Z",
+    "repository": "Tencent-TDS/KuiklyUI",
+    "learningId": "learn-github-tencent-tds-kuiklyui",
+    "contentHash": "0f2b14f3f2e474ad67e8b8477e42f20bdc124617f0d7c0393d1db1747a0c0d56",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261217-1KTL",
+    "timestamp": "2026-12-17T15:07:57.993Z",
+    "repository": "envoyproxy/envoy",
+    "learningId": "learn-github-envoyproxy-envoy",
+    "contentHash": "8be9a65e9cdc2288e8d38a65fe848136fb38730ef51c293f073fda430ffb943f",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261217-1MXZ",
+    "timestamp": "2026-12-17T15:08:00.743Z",
+    "repository": "slatedb/slatedb",
+    "learningId": "learn-github-slatedb-slatedb",
+    "contentHash": "4de4c58696b51259ffd1a31edffa3363064d5a43062125452905ee1660e1d250",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261217-4DQ3",
+    "timestamp": "2026-12-17T15:10:08.763Z",
+    "repository": "akhaliq/MiniMax-H3-Image-Character-Swap",
+    "learningId": "learn-huggingface-akhaliq-minimax-h3-image-character-swap",
+    "contentHash": "173f7215d1efc124d505e4b71f77e2f9990c4672ae4c8cfdb2b2db8b941cbfcb",
+    "status": "VERIFIED",
+    "promotedRulesCount": 2,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

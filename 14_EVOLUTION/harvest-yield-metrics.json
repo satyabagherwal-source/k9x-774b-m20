@@ -1,45 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-17T14:47:18.195Z",
-  "total_cycles_completed": 18572,
-  "total_learnings_persisted": 18572,
-  "total_rules_promoted": 15811,
+  "last_updated": "2026-12-17T15:10:08.775Z",
+  "total_cycles_completed": 18577,
+  "total_learnings_persisted": 18577,
+  "total_rules_promoted": 15817,
   "history": [
-    {
-      "timestamp": "2026-12-16T20:31:48.280Z",
-      "repository": "authzed/spicedb",
-      "learningId": "learn-github-authzed-spicedb",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-16T20:48:30.511Z",
-      "repository": "OBLITERATUS/DeepSeek-V4.1-Flash-1017-obliterated",
-      "learningId": "learn-huggingface-obliteratus-deepseek-v4-1-flash-1017-obliterated",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-16T20:48:33.229Z",
-      "repository": "fujiapple852/trippy",
-      "learningId": "learn-github-fujiapple852-trippy",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-16T20:48:40.520Z",
-      "repository": "nats-io/nats.go",
-      "learningId": "learn-github-nats-io-nats-go",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-16T20:48:46.181Z",
-      "repository": "datalevin/datalevin",
-      "learningId": "learn-github-datalevin-datalevin",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-16T21:00:58.323Z",
       "repository": "LiquidAI/d1-2B",
@@ -1403,6 +1368,41 @@
       "repository": "temporalio/temporal",
       "learningId": "learn-github-temporalio-temporal",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-17T15:07:50.120Z",
+      "repository": "zed-industries/zed",
+      "learningId": "learn-github-zed-industries-zed",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-17T15:07:55.947Z",
+      "repository": "Tencent-TDS/KuiklyUI",
+      "learningId": "learn-github-tencent-tds-kuiklyui",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-17T15:07:58.007Z",
+      "repository": "envoyproxy/envoy",
+      "learningId": "learn-github-envoyproxy-envoy",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-17T15:08:00.756Z",
+      "repository": "slatedb/slatedb",
+      "learningId": "learn-github-slatedb-slatedb",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-17T15:10:08.775Z",
+      "repository": "akhaliq/MiniMax-H3-Image-Character-Swap",
+      "learningId": "learn-huggingface-akhaliq-minimax-h3-image-character-swap",
+      "promotedRulesCount": 2,
       "status": "PROMOTED"
     }
   ]

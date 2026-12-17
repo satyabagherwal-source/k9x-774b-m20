@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-17T14:47:26.596Z",
+  "last_updated": "2026-12-17T15:10:58.468Z",
   "total_verified_learnings": 9342,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 37283,
+  "total_items": 37301,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -218023,10 +218023,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-envoyproxy-envoy-technical-construction-intelligence-envoyproxy-envoy-core-invar.md",
       "title": "Technical Construction Intelligence: envoyproxy/envoy Core Invariants",
       "repository": "envoyproxy/envoy",
-      "source_version": "f647fd79",
-      "content_hash": "e2cbc682414deb5e57fc01c93cb8d9fd9355897b72cedd465254f7f2cd08ac70",
+      "source_version": "2f4c7493",
+      "content_hash": "77789dff36fca63d0cf492bdd079a37cd2273fc589dcd57944817598a726f7ef",
       "domain_letter": "H",
-      "persisted_at": "2026-12-16T10:43:26.717Z"
+      "persisted_at": "2026-12-17T15:07:58.862Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-envoyproxy-envoy": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-envoyproxy-envoy",
@@ -218035,10 +218035,10 @@
       "relative_path": "08_VERIFICATION/envoyproxy-envoy-verification-protocol-empirical-defect-shield-for-envoyproxy-en.md",
       "title": "Verification Protocol: Empirical Defect Shield for envoyproxy/envoy",
       "repository": "envoyproxy/envoy",
-      "source_version": "f647fd79",
-      "content_hash": "4ffd25b7992b5e8211e696fc0445ca30b8c18a0b644850e07f35bd9ad837c002",
+      "source_version": "2f4c7493",
+      "content_hash": "996f2bb598aaf82d4d733066be5af599843fbc5974a6c221c0757542d11e15df",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T10:43:26.979Z"
+      "persisted_at": "2026-12-17T15:07:59.200Z"
     },
     "learn-github-aleo-labs-protocol-snarkos": {
       "learning_id": "learn-github-aleo-labs-protocol-snarkos",
@@ -237344,8 +237344,8 @@
       "slug": "slatedb-slatedb",
       "platform": "github",
       "source_url": "https://github.com/slatedb/slatedb",
-      "source_version": "b9c64652",
-      "content_hash": "5eb8584bb75aaa9b3fa9e868fb9bcb1b1172722860cb0d4ea49c8c8e3b0b49f6",
+      "source_version": "3320937d",
+      "content_hash": "4de4c58696b51259ffd1a31edffa3363064d5a43062125452905ee1660e1d250",
       "dossier_path": "07_PROJECT_LEARNING/slatedb-slatedb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/slatedb-slatedb-learnings.md",
       "promoted_rules": [
@@ -237438,6 +237438,11 @@
           "number": 14334,
           "title": "keep read ahead entry on seek to a key at or before it",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": "EXISTING",
+          "title": "Faster SST index search",
+          "status": "ALREADY_PRESENT_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -237445,7 +237450,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-16T07:13:57.949Z",
+      "verified_at": "2026-12-17T15:08:00.298Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -237487,10 +237492,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-slatedb-slatedb-architecture-intelligence-slatedb-slatedb-core-invariants.md",
       "title": "Architecture Intelligence: slatedb/slatedb Core Invariants",
       "repository": "slatedb/slatedb",
-      "source_version": "b9c64652",
-      "content_hash": "aa322184dc802e37301c059e99d43124851de13db695bf781e3dfada6e31609d",
+      "source_version": "3320937d",
+      "content_hash": "983f7b997fc5abb995f50b5330ebd6ffcb49f737309083c1240eee939d37da06",
       "domain_letter": "G",
-      "persisted_at": "2026-12-16T07:13:59.007Z"
+      "persisted_at": "2026-12-17T15:08:01.609Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-slatedb-slatedb": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-slatedb-slatedb",
@@ -237499,10 +237504,10 @@
       "relative_path": "08_VERIFICATION/slatedb-slatedb-verification-protocol-empirical-defect-shield-for-slatedb-slated.md",
       "title": "Verification Protocol: Empirical Defect Shield for slatedb/slatedb",
       "repository": "slatedb/slatedb",
-      "source_version": "b9c64652",
-      "content_hash": "a368b68d8178fa869cc908f61476c1b33da34c4e5db6b4688190f3d897781929",
+      "source_version": "3320937d",
+      "content_hash": "71bfc825c2baff33f392be19fd0b738b6150a0298b0739de4b5b3ccf2d4ef1a5",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T07:13:59.288Z"
+      "persisted_at": "2026-12-17T15:08:01.954Z"
     },
     "learn-github-nucleoidai-nucleoid": {
       "learning_id": "learn-github-nucleoidai-nucleoid",
@@ -243004,8 +243009,8 @@
       "slug": "zed-industries-zed",
       "platform": "github",
       "source_url": "https://github.com/zed-industries/zed",
-      "source_version": "329ef487",
-      "content_hash": "50c9cde67c08cf98eec983e871bf385d0abaeb500570e8092540605693ba7806",
+      "source_version": "729ff577",
+      "content_hash": "20852a6deebba2e25d14117890868ddac2cb8d1ad045a2a75eff8c568ffe3e20",
       "dossier_path": "07_PROJECT_LEARNING/zed-industries-zed-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/zed-industries-zed-learnings.md",
       "promoted_rules": [
@@ -243128,6 +243133,11 @@
           "number": 14261,
           "title": "Move screen capture from GPUI into a Zed crate",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14613,
+          "title": "Fix invalid anchor panic after edits with no net text change",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -243135,7 +243145,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-16T00:25:20.983Z",
+      "verified_at": "2026-12-17T15:07:49.578Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -243177,10 +243187,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-zed-industries-zed-content-information-intelligence-zed-industries-zed-core-inva.md",
       "title": "Content & Information Intelligence: zed-industries/zed Core Invariants",
       "repository": "zed-industries/zed",
-      "source_version": "329ef487",
-      "content_hash": "de0751b67b342a1f28599e194787ca9174b6d193e0cf284eaad8b5c59ba5e4bb",
+      "source_version": "729ff577",
+      "content_hash": "94a01145aa6c8579ca005d139101463e6e9a3bebe84dabfaa523ce42ab5bda71",
       "domain_letter": "I",
-      "persisted_at": "2026-12-16T00:25:22.349Z"
+      "persisted_at": "2026-12-17T15:07:51.005Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zed-industries-zed": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zed-industries-zed",
@@ -243189,10 +243199,10 @@
       "relative_path": "08_VERIFICATION/zed-industries-zed-verification-protocol-empirical-defect-shield-for-zed-industr.md",
       "title": "Verification Protocol: Empirical Defect Shield for zed-industries/zed",
       "repository": "zed-industries/zed",
-      "source_version": "329ef487",
-      "content_hash": "6a02fd3061c88c470c8bf3d1a7b9f3222e9fc5f9b10df32872211e11d982e4c2",
+      "source_version": "729ff577",
+      "content_hash": "74dd3dd21d8208fd57cab1a69da323d6d24d78e83d860f14958a291e473eac80",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T00:25:22.824Z"
+      "persisted_at": "2026-12-17T15:07:51.587Z"
     },
     "candidate_directive-gpui_web-fix-safe-area-insets-under-a-strict-style-csp": {
       "item_id": "candidate_directive-gpui_web-fix-safe-area-insets-under-a-strict-style-csp",
@@ -243214,9 +243224,9 @@
       "title": "Content & Information Intelligence: zed-industries-zed-learnings Core Invariants",
       "repository": "zed-industries-zed-learnings",
       "source_version": "HEAD",
-      "content_hash": "53fce4849d4c765e88837c34acece1ea36097695ed7e64a61af9587068b92113",
+      "content_hash": "ad730771e7c3827daf9eef67e29ea1e0c9e149df509d243463a94c99085f35d3",
       "domain_letter": "I",
-      "persisted_at": "2026-12-16T00:25:31.139Z"
+      "persisted_at": "2026-12-17T15:10:15.023Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zed-industries-zed-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zed-industries-zed-learnings",
@@ -243226,9 +243236,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zed-industries-zed-learnings",
       "repository": "zed-industries-zed-learnings",
       "source_version": "HEAD",
-      "content_hash": "04d652889786388d3186c8998e0092203d1ded9665a68bdffc221ca2d8c56aed",
+      "content_hash": "3560aabd4369649c49bb3560b15dcbdf3adbeff01f97fc0d2fa6c222eee1f99b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T00:25:31.513Z"
+      "persisted_at": "2026-12-17T15:10:15.355Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-mudler-locate-anything-cpp-gguf-learnings-cor": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-mudler-locate-anything-cpp-gguf-learnings-cor",
@@ -254740,8 +254750,8 @@
       "slug": "tencent-tds-kuiklyui",
       "platform": "github",
       "source_url": "https://github.com/Tencent-TDS/KuiklyUI",
-      "source_version": "96724449",
-      "content_hash": "1abadd8562b352acf51d7b6041acbcdb425d975a788ffcca661f3a47e37ddd66",
+      "source_version": "db1479e5",
+      "content_hash": "0f2b14f3f2e474ad67e8b8477e42f20bdc124617f0d7c0393d1db1747a0c0d56",
       "dossier_path": "07_PROJECT_LEARNING/tencent-tds-kuiklyui-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/tencent-tds-kuiklyui-learnings.md",
       "promoted_rules": [
@@ -254794,6 +254804,11 @@
           "number": 13670,
           "title": "avoid redundant TypographyLayout re-layout crash on OHOS 6.0",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14614,
+          "title": "stop applySoftWrap from overwriting text overflow mode",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -254801,7 +254816,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-12T10:45:14.233Z",
+      "verified_at": "2026-12-17T15:07:55.510Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -254841,10 +254856,10 @@
       "relative_path": "08_VERIFICATION/tencent-tds-kuiklyui-verification-protocol-empirical-defect-shield-for-tencent-t.md",
       "title": "Verification Protocol: Empirical Defect Shield for Tencent-TDS/KuiklyUI",
       "repository": "Tencent-TDS/KuiklyUI",
-      "source_version": "96724449",
-      "content_hash": "18cc8664c4683502890788e201f2eae62f37bef0a1f4921b74a1209866a28e45",
+      "source_version": "db1479e5",
+      "content_hash": "e8c9f0453307e6074db9fa290e3c4a759432b1d83ad6fb48de379d1dabc6adfc",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T10:45:15.823Z"
+      "persisted_at": "2026-12-17T15:07:57.531Z"
     },
     "candidate_directive-docker-build-the-valkey-images-on-ubuntu-26-04-lts": {
       "item_id": "candidate_directive-docker-build-the-valkey-images-on-ubuntu-26-04-lts",
@@ -254926,9 +254941,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for tencent-tds-kuiklyui-learnings",
       "repository": "tencent-tds-kuiklyui-learnings",
       "source_version": "HEAD",
-      "content_hash": "56937b4c4c7e2c0d5bcb21f13ff626ae74500cb2061399c4c45655d5a33648d4",
+      "content_hash": "63a246559a6b49ba2698e3db21238ac2d1149c3a7e80d18e3353ed1ad7f704b1",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T10:45:28.621Z"
+      "persisted_at": "2026-12-17T15:10:58.468Z"
     },
     "learn-huggingface-fishaudio-drama-3": {
       "learning_id": "learn-huggingface-fishaudio-drama-3",
@@ -306106,10 +306121,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-tencent-tds-kuiklyui-architecture-intelligence-tencent-tds-kuiklyui-core-invaria.md",
       "title": "Architecture Intelligence: Tencent-TDS/KuiklyUI Core Invariants",
       "repository": "Tencent-TDS/KuiklyUI",
-      "source_version": "96724449",
-      "content_hash": "74cb44a1cab3ea1e52fc7c4a04b0b72ee8581ac4afe7bd2a21f157c77c6e7b3b",
+      "source_version": "db1479e5",
+      "content_hash": "fe34387245d3469f50e7f5e88973f35a2abe86ece9dc2ca3bb8b39ad48c196f0",
       "domain_letter": "G",
-      "persisted_at": "2026-12-12T10:45:15.454Z"
+      "persisted_at": "2026-12-17T15:07:57.039Z"
     },
     "rule-9140": {
       "learning_id": "rule-9140",
@@ -306169,9 +306184,9 @@
       "title": "Architecture Intelligence: tencent-tds-kuiklyui-learnings Core Invariants",
       "repository": "tencent-tds-kuiklyui-learnings",
       "source_version": "HEAD",
-      "content_hash": "c0fc80bec040e4aaa8bbcaa76aa45c939d4a561961882c7288ef69235a1fa3d2",
+      "content_hash": "cabc40a47214aa48215214f02634a339c140f14bc5001adc4d46e511b9e6f76d",
       "domain_letter": "G",
-      "persisted_at": "2026-12-12T10:45:28.280Z"
+      "persisted_at": "2026-12-17T15:10:58.114Z"
     },
     "rule-9141": {
       "learning_id": "rule-9141",
@@ -315228,16 +315243,27 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/akhaliq/MiniMax-H3-Image-Character-Swap",
       "source_version": "hf-akhaliq-minimax-h3-image-character-swap",
-      "content_hash": "92dfd80660609ee4a89afc60a33d084da243e501ea142745627b6e92da69ad87",
+      "content_hash": "173f7215d1efc124d505e4b71f77e2f9990c4672ae4c8cfdb2b2db8b941cbfcb",
       "dossier_path": "07_PROJECT_LEARNING/hf-akhaliq-minimax-h3-image-character-swap-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-akhaliq-minimax-h3-image-character-swap-learnings.md",
-      "promoted_rules": [],
+      "promoted_rules": [
+        {
+          "number": 14616,
+          "title": "Static LoRA Weight Fusion Invariant with High-Precision Accumulation",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14617,
+          "title": "Multi-Reference Spatial Token-Index Binding Invariant",
+          "status": "PROMOTED_AND_VERIFIED"
+        }
+      ],
       "status": "VERIFIED_LEARNING",
       "verification_status": "VERIFIED_LEARNING",
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T07:35:06.132Z",
+      "verified_at": "2026-12-17T15:10:08.294Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -522469,6 +522495,230 @@
       "content_hash": "4d44093dddb67617295a8d05f1341e2d65b33c89a5b7021441ab2d010d27d23c",
       "domain_letter": "H",
       "persisted_at": "2026-12-17T14:47:23.773Z"
+    },
+    "rule-14613": {
+      "learning_id": "rule-14613",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14613,
+      "title": "Fix invalid anchor panic after edits with no net text change",
+      "source_url": "https://github.com/zed-industries/zed",
+      "source_version": "729ff577",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-17T15:07:49.578Z"
+    },
+    "candidate_directive-fix-invalid-anchor-panic-after-edits-with-no-net-text-change": {
+      "item_id": "candidate_directive-fix-invalid-anchor-panic-after-edits-with-no-net-text-change",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-1F3D-fix-invalid-anchor-panic-after-edits-with-no-net-text-change.md",
+      "title": "Fix invalid anchor panic after edits with no net text change",
+      "repository": "zed-industries/zed",
+      "source_version": "729ff577",
+      "content_hash": "1b5e275d5c0e72bef1f977d39dfa25f279a1931b9eceabd1f25e62c1ad18ff6c",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-17T15:07:50.571Z"
+    },
+    "rule-14614": {
+      "learning_id": "rule-14614",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14614,
+      "title": "stop applySoftWrap from overwriting text overflow mode",
+      "source_url": "https://github.com/Tencent-TDS/KuiklyUI",
+      "source_version": "db1479e5",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-17T15:07:55.510Z"
+    },
+    "candidate_directive-stop-applysoftwrap-from-overwriting-text-overflow-mode": {
+      "item_id": "candidate_directive-stop-applysoftwrap-from-overwriting-text-overflow-mode",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-1JP5-stop-applysoftwrap-from-overwriting-text-overflow-mode.md",
+      "title": "stop applySoftWrap from overwriting text overflow mode",
+      "repository": "Tencent-TDS/KuiklyUI",
+      "source_version": "db1479e5",
+      "content_hash": "36878a5eaf6eab2c82a8ee1afcda6dad270620ff4783e0c74037be63a43be362",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-17T15:07:56.538Z"
+    },
+    "candidate_directive-update-quiche-to-0702d55": {
+      "item_id": "candidate_directive-update-quiche-to-0702d55",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-1L5W-update-quiche-to-0702d55.md",
+      "title": "Update QUICHE to 0702d55",
+      "repository": "envoyproxy/envoy",
+      "source_version": "2f4c7493",
+      "content_hash": "f77efdc53ecb411d781b9ac8dffafa69d1f009f996b3dde49661e40b86f02403",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-17T15:07:58.438Z"
+    },
+    "candidate_directive-faster-sst-index-search": {
+      "item_id": "candidate_directive-faster-sst-index-search",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-1NAQ-faster-sst-index-search.md",
+      "title": "Faster SST index search",
+      "repository": "slatedb/slatedb",
+      "source_version": "3320937d",
+      "content_hash": "8b594972d43b9a800466ff0226a0244b609d6c88e1eb50d0acac698c8c22a1d3",
+      "domain_letter": "J",
+      "persisted_at": "2026-12-17T15:08:01.203Z"
+    },
+    "rule-14616": {
+      "learning_id": "rule-14616",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14616,
+      "title": "Static LoRA Weight Fusion Invariant with High-Precision Accumulation",
+      "source_url": "https://huggingface.co/akhaliq/MiniMax-H3-Image-Character-Swap",
+      "source_version": "hf-akhaliq-minimax-h3-image-character-swap",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-17T15:10:08.294Z"
+    },
+    "rule-14617": {
+      "learning_id": "rule-14617",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14617,
+      "title": "Multi-Reference Spatial Token-Index Binding Invariant",
+      "source_url": "https://huggingface.co/akhaliq/MiniMax-H3-Image-Character-Swap",
+      "source_version": "hf-akhaliq-minimax-h3-image-character-swap",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-17T15:10:08.294Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-akhaliq-minimax-h3-image-character-swap-core": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-akhaliq-minimax-h3-image-character-swap-core",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-akhaliq-minimax-h3-image-character-swap-technical-construction-intelligence-a.md",
+      "title": "Technical Construction Intelligence: akhaliq/MiniMax-H3-Image-Character-Swap Core Invariants",
+      "repository": "akhaliq/MiniMax-H3-Image-Character-Swap",
+      "source_version": "hf-akhaliq-minimax-h3-image-character-swap",
+      "content_hash": "a04e8ce6c941234df4aec62585fc323ee1a33560801d8cc020a7b1c9a14756ae",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-17T15:10:09.488Z"
+    },
+    "agent_contract-agent-contract-akhaliq-minimax-h3-image-character-swap-autonomous-specialist-per": {
+      "item_id": "agent_contract-agent-contract-akhaliq-minimax-h3-image-character-swap-autonomous-specialist-per",
+      "artifact_type": "agent_contract",
+      "target_folder": "02_AGENT_INTELLIGENCE",
+      "relative_path": "02_AGENT_INTELLIGENCE/hf-akhaliq-minimax-h3-image-character-swap-agent-contract-akhaliq-minimax-h3-ima.md",
+      "title": "Agent Contract: akhaliq/MiniMax-H3-Image-Character-Swap Autonomous Specialist Persona",
+      "repository": "akhaliq/MiniMax-H3-Image-Character-Swap",
+      "source_version": "hf-akhaliq-minimax-h3-image-character-swap",
+      "content_hash": "a5b3eafd3c8fd366178b946970686a4cdf30e169009cd6b315032dee5cd8b72b",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-17T15:10:09.923Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-akhaliq-minimax-h3-image-chara": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-akhaliq-minimax-h3-image-chara",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/hf-akhaliq-minimax-h3-image-character-swap-verification-protocol-empirical-defec.md",
+      "title": "Verification Protocol: Empirical Defect Shield for akhaliq/MiniMax-H3-Image-Character-Swap",
+      "repository": "akhaliq/MiniMax-H3-Image-Character-Swap",
+      "source_version": "hf-akhaliq-minimax-h3-image-character-swap",
+      "content_hash": "c9f01a15a925592c021778e332829764287a9b7840c03e9945f72f843480e6ec",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-17T15:10:10.210Z"
+    },
+    "candidate_directive-copilot-fix-invalid-anchor-panic-after-edits-with-no-net-text-change": {
+      "item_id": "candidate_directive-copilot-fix-invalid-anchor-panic-after-edits-with-no-net-text-change",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-4I7P-copilot-fix-invalid-anchor-panic-after-edits-with-no-net-text-change.md",
+      "title": "copilot: Fix invalid anchor panic after edits with no net text change",
+      "repository": "zed-industries-zed-learnings",
+      "source_version": "HEAD",
+      "content_hash": "329ef044e3a6ae4e2fae9f0733acc41326ca1f51d41c800bc9eb0ce13fe5f246",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-17T15:10:14.582Z"
+    },
+    "candidate_directive-static-lora-weight-fusion-invariant-with-high-precision-accumulation": {
+      "item_id": "candidate_directive-static-lora-weight-fusion-invariant-with-high-precision-accumulation",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-5C0A-static-lora-weight-fusion-invariant-with-high-precision-accumulation.md",
+      "title": "Static LoRA Weight Fusion Invariant with High-Precision Accumulation",
+      "repository": "hf-akhaliq-minimax-h3-image-character-swap-learnings",
+      "source_version": "HEAD",
+      "content_hash": "694faa393bad63876dc95b81237f3cd2bbaab95f2b0f6a9ff47246d51ad0b39f",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-17T15:10:53.196Z"
+    },
+    "candidate_directive-multi-reference-spatial-token-index-binding-invariant": {
+      "item_id": "candidate_directive-multi-reference-spatial-token-index-binding-invariant",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-5C0B-multi-reference-spatial-token-index-binding-invariant.md",
+      "title": "Multi-Reference Spatial Token-Index Binding Invariant",
+      "repository": "hf-akhaliq-minimax-h3-image-character-swap-learnings",
+      "source_version": "HEAD",
+      "content_hash": "18d9c35f54edb485b57452341e3757ccac6d5b8a50852478889f0c2c68d745c2",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-17T15:10:53.702Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-hf-akhaliq-minimax-h3-image-character-swap-l": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-hf-akhaliq-minimax-h3-image-character-swap-l",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-akhaliq-minimax-h3-image-character-swap-learnings-technical-construction-inte.md",
+      "title": "Technical Construction Intelligence: hf-akhaliq-minimax-h3-image-character-swap-learnings Core Invariants",
+      "repository": "hf-akhaliq-minimax-h3-image-character-swap-learnings",
+      "source_version": "HEAD",
+      "content_hash": "46d4c7bd5bee3ac072e4c1db70dd0a7fa05d994633bb0e5f05a06904ee39d151",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-17T15:10:54.095Z"
+    },
+    "agent_contract-agent-contract-hf-akhaliq-minimax-h3-image-character-swap-learnings-autonomous-s": {
+      "item_id": "agent_contract-agent-contract-hf-akhaliq-minimax-h3-image-character-swap-learnings-autonomous-s",
+      "artifact_type": "agent_contract",
+      "target_folder": "02_AGENT_INTELLIGENCE",
+      "relative_path": "02_AGENT_INTELLIGENCE/hf-akhaliq-minimax-h3-image-character-swap-learnings-agent-contract-hf-akhaliq-m.md",
+      "title": "Agent Contract: hf-akhaliq-minimax-h3-image-character-swap-learnings Autonomous Specialist Persona",
+      "repository": "hf-akhaliq-minimax-h3-image-character-swap-learnings",
+      "source_version": "HEAD",
+      "content_hash": "edeae5b811abf6ffa97f2dc6e7393e9df5c8c9e5878c2524f95454ac6164a166",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-17T15:10:55.666Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-hf-akhaliq-minimax-h3-image-ch": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-hf-akhaliq-minimax-h3-image-ch",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/hf-akhaliq-minimax-h3-image-character-swap-learnings-verification-protocol-empir.md",
+      "title": "Verification Protocol: Empirical Defect Shield for hf-akhaliq-minimax-h3-image-character-swap-learnings",
+      "repository": "hf-akhaliq-minimax-h3-image-character-swap-learnings",
+      "source_version": "HEAD",
+      "content_hash": "e643e022814035283d7684b07c0911a6bcf9db58ffdbc296b8d7e489dcdc649b",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-17T15:10:56.360Z"
+    },
+    "candidate_directive-compose-stop-applysoftwrap-from-overwriting-text-overflow-mode": {
+      "item_id": "candidate_directive-compose-stop-applysoftwrap-from-overwriting-text-overflow-mode",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-5FG6-compose-stop-applysoftwrap-from-overwriting-text-overflow-mode.md",
+      "title": "compose): stop applySoftWrap from overwriting text overflow mode",
+      "repository": "tencent-tds-kuiklyui-learnings",
+      "source_version": "HEAD",
+      "content_hash": "e8b172b7abc69bb736b2e400a2faf5cfa197c0053c783ff0621b8d6045d6b761",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-17T15:10:57.654Z"
     }
   },
   "ai-builder-brain": {

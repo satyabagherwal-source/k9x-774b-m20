@@ -2,9 +2,9 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-17T12:30:23.316Z",
+  "updated_at": "2026-12-17T15:10:52.526Z",
   "statistics": {
-    "total_nodes": 1055,
+    "total_nodes": 1056,
     "total_edges": 378,
     "domain_distribution": {
       "D": 517,
@@ -15,7 +15,7 @@
       "L": 28,
       "G": 1,
       "F": 66,
-      "B": 11,
+      "B": 12,
       "E": 3,
       "I": 22,
       "C": 1,
@@ -23516,6 +23516,28 @@
       ],
       "created_at": "2026-12-17T12:30:23.316Z",
       "updated_at": "2026-12-17T12:30:23.316Z"
+    },
+    "DOM-B-485E4449": {
+      "id": "DOM-B-485E4449",
+      "domain": "B",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Cross-Style Non-Frontal Identity Retention Failure",
+      "summary": "The cross-attention layers of the native image model over-indexed on spatial surface normals extracted from the base scene image when face k -> High-variance conditioning tasks (cross-style profile swaps) fail under dynamic soft-prompting or dynamic adapter hooks when cross-attention",
+      "confidence": 0.75,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://hf-akhaliq-minimax-h3-image-character-swap/hf-akhaliq-minimax-h3-image-character-swap-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-17T15:10:15.645Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-akhaliq-minimax-h3-image-character-swap)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "B",
+        "Product Intelligence"
+      ],
+      "created_at": "2026-12-17T15:10:52.526Z",
+      "updated_at": "2026-12-17T15:10:52.526Z"
     }
   },
   "edges": [

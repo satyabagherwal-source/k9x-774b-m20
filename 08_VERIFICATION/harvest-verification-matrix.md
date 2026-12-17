@@ -19747,3 +19747,9 @@
 | `CYCLE-20261217-ARFD` | `2026-12-17T14:47:06.841Z` | `HuggingFaceTB/SmolVLM2-256M-Video-Instruct` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-huggingfacetb-smolvlm2-256m-video-instruct-learnings.md` | Yes (`814e642b...`) |
 | `CYCLE-20261217-AUUH` | `2026-12-17T14:47:11.273Z` | `oxc-project/oxc` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14611` | Yes (`fa7b06c9...`) |
 | `CYCLE-20261217-B06F` | `2026-12-17T14:47:18.183Z` | `temporalio/temporal` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14612` | Yes (`6f1bfb00...`) |
+| `CYCLE-20261217-1EQI` | `2026-12-17T15:07:50.106Z` | `zed-industries/zed` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14613` | Yes (`20852a6d...`) |
+| `CYCLE-20261217-1J8A` | `2026-12-17T15:07:55.930Z` | `Tencent-TDS/KuiklyUI` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14614` | Yes (`0f2b14f3...`) |
+| `CYCLE-20261217-1KTL` | `2026-12-17T15:07:57.993Z` | `envoyproxy/envoy` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14615` | Yes (`8be9a65e...`) |
+| `CYCLE-20261217-1MXZ` | `2026-12-17T15:08:00.743Z` | `slatedb/slatedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule EXISTING` | Yes (`4de4c586...`) |
+| `CYCLE-20261217-4DQ3` | `2026-12-17T15:10:08.763Z` | `akhaliq/MiniMax-H3-Image-Character-Swap` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14616, Rule 14617` | Yes (`173f7215...`) |
+| `CYCLE-2026-12-17-PROJ-EVOLVE` | `2026-12-17T15:10:52.531Z` | `hf-akhaliq-minimax-h3-image-character-swap` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-B-485E4449` [Domain B] | Yes (`b0a8c114...`) |

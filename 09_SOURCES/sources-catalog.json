@@ -4573,10 +4573,10 @@
     "repository": "slatedb/slatedb",
     "platform": "github",
     "sourceUrl": "https://github.com/slatedb/slatedb",
-    "sourceVersion": "b9c64652",
+    "sourceVersion": "3320937d",
     "license": "Apache-2.0",
-    "contentHash": "5eb8584bb75aaa9b3fa9e868fb9bcb1b1172722860cb0d4ea49c8c8e3b0b49f6",
-    "lastHarvestedAt": "2026-12-16T07:13:58.344Z",
+    "contentHash": "4de4c58696b51259ffd1a31edffa3363064d5a43062125452905ee1660e1d250",
+    "lastHarvestedAt": "2026-12-17T15:08:00.748Z",
     "learningId": "learn-github-slatedb-slatedb"
   },
   "react-component-slider": {
@@ -6253,10 +6253,10 @@
     "repository": "envoyproxy/envoy",
     "platform": "github",
     "sourceUrl": "https://github.com/envoyproxy/envoy",
-    "sourceVersion": "f647fd79",
+    "sourceVersion": "2f4c7493",
     "license": "Apache-2.0",
-    "contentHash": "6bd342b4632463497c5a54c9babd1ea6bbc6858b79dae55efd97f09ee7080401",
-    "lastHarvestedAt": "2026-12-16T10:43:26.102Z",
+    "contentHash": "8be9a65e9cdc2288e8d38a65fe848136fb38730ef51c293f073fda430ffb943f",
+    "lastHarvestedAt": "2026-12-17T15:07:57.999Z",
     "learningId": "learn-github-envoyproxy-envoy"
   },
   "tursodatabase-limbo": {
@@ -7233,10 +7233,10 @@
     "repository": "Tencent-TDS/KuiklyUI",
     "platform": "github",
     "sourceUrl": "https://github.com/Tencent-TDS/KuiklyUI",
-    "sourceVersion": "96724449",
+    "sourceVersion": "db1479e5",
     "license": "NOASSERTION",
-    "contentHash": "1abadd8562b352acf51d7b6041acbcdb425d975a788ffcca661f3a47e37ddd66",
-    "lastHarvestedAt": "2026-12-12T10:45:14.654Z",
+    "contentHash": "0f2b14f3f2e474ad67e8b8477e42f20bdc124617f0d7c0393d1db1747a0c0d56",
+    "lastHarvestedAt": "2026-12-17T15:07:55.937Z",
     "learningId": "learn-github-tencent-tds-kuiklyui"
   },
   "seaql-sea-orm": {
@@ -7783,10 +7783,10 @@
     "repository": "zed-industries/zed",
     "platform": "github",
     "sourceUrl": "https://github.com/zed-industries/zed",
-    "sourceVersion": "329ef487",
+    "sourceVersion": "729ff577",
     "license": "NOASSERTION",
-    "contentHash": "50c9cde67c08cf98eec983e871bf385d0abaeb500570e8092540605693ba7806",
-    "lastHarvestedAt": "2026-12-16T00:25:21.446Z",
+    "contentHash": "20852a6deebba2e25d14117890868ddac2cb8d1ad045a2a75eff8c568ffe3e20",
+    "lastHarvestedAt": "2026-12-17T15:07:50.112Z",
     "learningId": "learn-github-zed-industries-zed"
   },
   "mohamedrejeb-compose-rich-editor": {
@@ -12925,8 +12925,8 @@
     "sourceUrl": "https://huggingface.co/akhaliq/MiniMax-H3-Image-Character-Swap",
     "sourceVersion": "hf-akhaliq-minimax-h3-image-character-swap",
     "license": "Open-Source",
-    "contentHash": "92dfd80660609ee4a89afc60a33d084da243e501ea142745627b6e92da69ad87",
-    "lastHarvestedAt": "2026-12-09T07:35:06.474Z",
+    "contentHash": "173f7215d1efc124d505e4b71f77e2f9990c4672ae4c8cfdb2b2db8b941cbfcb",
+    "lastHarvestedAt": "2026-12-17T15:10:08.768Z",
     "learningId": "learn-huggingface-akhaliq-minimax-h3-image-character-swap"
   },
   "hf-inworld-voice-isolator": {

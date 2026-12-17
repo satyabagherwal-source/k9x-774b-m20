@@ -19780,3 +19780,9 @@ Every entry in this ledger must capture:
 | `learn-huggingface-huggingfacetb-smolvlm2-256m-video-instruct` | `https://huggingface.co/HuggingFaceTB/SmolVLM2-256M-Video-Instruct` | `hf-hugging` | Multi-dimensional audit evidence | 2026-12-17T14:47:06.847Z |
 | `learn-github-oxc-project-oxc` | `https://github.com/oxc-project/oxc` | `fdb3a8b2` | Multi-dimensional audit evidence | 2026-12-17T14:47:11.279Z |
 | `learn-github-temporalio-temporal` | `https://github.com/temporalio/temporal` | `721a37b4` | Multi-dimensional audit evidence | 2026-12-17T14:47:18.189Z |
+| `learn-github-zed-industries-zed` | `https://github.com/zed-industries/zed` | `729ff577` | Multi-dimensional audit evidence | 2026-12-17T15:07:50.112Z |
+| `learn-github-tencent-tds-kuiklyui` | `https://github.com/Tencent-TDS/KuiklyUI` | `db1479e5` | Multi-dimensional audit evidence | 2026-12-17T15:07:55.937Z |
+| `learn-github-envoyproxy-envoy` | `https://github.com/envoyproxy/envoy` | `2f4c7493` | Multi-dimensional audit evidence | 2026-12-17T15:07:57.999Z |
+| `learn-github-slatedb-slatedb` | `https://github.com/slatedb/slatedb` | `3320937d` | Multi-dimensional audit evidence | 2026-12-17T15:08:00.748Z |
+| `learn-huggingface-akhaliq-minimax-h3-image-character-swap` | `https://huggingface.co/akhaliq/MiniMax-H3-Image-Character-Swap` | `hf-akhaliq` | Multi-dimensional audit evidence | 2026-12-17T15:10:08.768Z |
+| `learn-dom-b-485e4449` | `project://hf-akhaliq-minimax-h3-image-character-swap` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-akhaliq-minimax-h3-image-character-swap-learnings.md` | 2026-12-17T15:10:52.531Z |

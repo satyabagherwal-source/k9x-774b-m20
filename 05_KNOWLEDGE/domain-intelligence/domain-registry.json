@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-17T14:47:26.319Z",
-  "total_records": 4300,
+  "last_updated": "2026-12-17T15:10:58.114Z",
+  "total_records": 4303,
   "domains": {
     "A": {
       "total": 46,
@@ -56,7 +56,7 @@
       ]
     },
     "B": {
-      "total": 50,
+      "total": 51,
       "record_ids": [
         "DOM-B-44DC921B",
         "DOM-B-1CC83E41",
@@ -107,7 +107,8 @@
         "domain_intelligence-product-intelligence-seaql-sea-orm-core-invariants",
         "domain_intelligence-product-intelligence-timvisee-ffsend-core-invariants",
         "domain_intelligence-product-intelligence-timvisee-ffsend-learnings-core-invariants",
-        "DOM-B-39C1E639"
+        "DOM-B-39C1E639",
+        "DOM-B-485E4449"
       ]
     },
     "C": {
@@ -2408,7 +2409,7 @@
       ]
     },
     "H": {
-      "total": 1164,
+      "total": 1166,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -3573,7 +3574,9 @@
         "domain_intelligence-technical-construction-intelligence-hf-ifm-pan2-learnings-core-invariants",
         "DOM-H-21AA9CC9",
         "domain_intelligence-technical-construction-intelligence-zenbu-labs-terminal-browser-core-invariants",
-        "domain_intelligence-technical-construction-intelligence-zenbu-labs-terminal-browser-learnings-core-i"
+        "domain_intelligence-technical-construction-intelligence-zenbu-labs-terminal-browser-learnings-core-i",
+        "domain_intelligence-technical-construction-intelligence-akhaliq-minimax-h3-image-character-swap-core",
+        "domain_intelligence-technical-construction-intelligence-hf-akhaliq-minimax-h3-image-character-swap-l"
       ]
     },
     "I": {
@@ -12752,8 +12755,8 @@
       "title": "Technical Construction Intelligence: envoyproxy/envoy Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-envoyproxy-envoy-technical-construction-intelligence-envoyproxy-envoy-core-invar.md",
       "repository": "envoyproxy/envoy",
-      "content_hash": "e2cbc682414deb5e57fc01c93cb8d9fd9355897b72cedd465254f7f2cd08ac70",
-      "created_at": "2026-12-16T10:43:26.717Z"
+      "content_hash": "77789dff36fca63d0cf492bdd079a37cd2273fc589dcd57944817598a726f7ef",
+      "created_at": "2026-12-17T15:07:58.862Z"
     },
     "domain_intelligence-technical-construction-intelligence-langchain4j-langchain4j-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-langchain4j-langchain4j-core-invariants",
@@ -17370,8 +17373,8 @@
       "title": "Architecture Intelligence: slatedb/slatedb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-slatedb-slatedb-architecture-intelligence-slatedb-slatedb-core-invariants.md",
       "repository": "slatedb/slatedb",
-      "content_hash": "aa322184dc802e37301c059e99d43124851de13db695bf781e3dfada6e31609d",
-      "created_at": "2026-12-16T07:13:59.007Z"
+      "content_hash": "983f7b997fc5abb995f50b5330ebd6ffcb49f737309083c1240eee939d37da06",
+      "created_at": "2026-12-17T15:08:01.609Z"
     },
     "domain_intelligence-architecture-intelligence-nucleoidai-nucleoid-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-nucleoidai-nucleoid-core-invariants",
@@ -18645,8 +18648,8 @@
       "title": "Content & Information Intelligence: zed-industries/zed Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-zed-industries-zed-content-information-intelligence-zed-industries-zed-core-inva.md",
       "repository": "zed-industries/zed",
-      "content_hash": "de0751b67b342a1f28599e194787ca9174b6d193e0cf284eaad8b5c59ba5e4bb",
-      "created_at": "2026-12-16T00:25:22.349Z"
+      "content_hash": "94a01145aa6c8579ca005d139101463e6e9a3bebe84dabfaa523ce42ab5bda71",
+      "created_at": "2026-12-17T15:07:51.005Z"
     },
     "domain_intelligence-content-information-intelligence-zed-industries-zed-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-zed-industries-zed-learnings-core-invariants",
@@ -18654,8 +18657,8 @@
       "title": "Content & Information Intelligence: zed-industries-zed-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-zed-industries-zed-learnings-content-information-intelligence-zed-industries-zed.md",
       "repository": "zed-industries-zed-learnings",
-      "content_hash": "53fce4849d4c765e88837c34acece1ea36097695ed7e64a61af9587068b92113",
-      "created_at": "2026-12-16T00:25:31.139Z"
+      "content_hash": "ad730771e7c3827daf9eef67e29ea1e0c9e149df509d243463a94c99085f35d3",
+      "created_at": "2026-12-17T15:10:15.023Z"
     },
     "DOM-D-C9202D2F": {
       "record_id": "DOM-D-C9202D2F",
@@ -32187,8 +32190,8 @@
       "title": "Architecture Intelligence: Tencent-TDS/KuiklyUI Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-tencent-tds-kuiklyui-architecture-intelligence-tencent-tds-kuiklyui-core-invaria.md",
       "repository": "Tencent-TDS/KuiklyUI",
-      "content_hash": "74cb44a1cab3ea1e52fc7c4a04b0b72ee8581ac4afe7bd2a21f157c77c6e7b3b",
-      "created_at": "2026-12-12T10:45:15.454Z"
+      "content_hash": "fe34387245d3469f50e7f5e88973f35a2abe86ece9dc2ca3bb8b39ad48c196f0",
+      "created_at": "2026-12-17T15:07:57.039Z"
     },
     "domain_intelligence-architecture-intelligence-tencent-tds-kuiklyui-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-tencent-tds-kuiklyui-learnings-core-invariants",
@@ -32196,8 +32199,8 @@
       "title": "Architecture Intelligence: tencent-tds-kuiklyui-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-tencent-tds-kuiklyui-learnings-architecture-intelligence-tencent-tds-kuiklyui-le.md",
       "repository": "tencent-tds-kuiklyui-learnings",
-      "content_hash": "c0fc80bec040e4aaa8bbcaa76aa45c939d4a561961882c7288ef69235a1fa3d2",
-      "created_at": "2026-12-12T10:45:28.280Z"
+      "content_hash": "cabc40a47214aa48215214f02634a339c140f14bc5001adc4d46e511b9e6f76d",
+      "created_at": "2026-12-17T15:10:58.114Z"
     },
     "domain_intelligence-architecture-intelligence-1jehuang-jcode-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-1jehuang-jcode-core-invariants",
@@ -76946,6 +76949,58 @@
       "repository": "atanunq-viu-learnings",
       "content_hash": "558d4535f21327a947467acc36d94a12d1a39ffe7012a5e160a1adec2e5711f1",
       "created_at": "2026-12-17T13:13:44.167Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-akhaliq-minimax-h3-image-character-swap-core": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-akhaliq-minimax-h3-image-character-swap-core",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: akhaliq/MiniMax-H3-Image-Character-Swap Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-akhaliq-minimax-h3-image-character-swap-technical-construction-intelligence-a.md",
+      "repository": "akhaliq/MiniMax-H3-Image-Character-Swap",
+      "content_hash": "a04e8ce6c941234df4aec62585fc323ee1a33560801d8cc020a7b1c9a14756ae",
+      "created_at": "2026-12-17T15:10:09.488Z"
+    },
+    "DOM-B-485E4449": {
+      "record_id": "DOM-B-485E4449",
+      "domain_letter": "B",
+      "domain_id": "product",
+      "domain_name": "Product Intelligence",
+      "secondary_domains": [],
+      "title": "Cross-Style Non-Frontal Identity Retention Failure",
+      "content": "High-variance conditioning tasks (cross-style profile swaps) fail under dynamic soft-prompting or dynamic adapter hooks when cross-attention balance shifts; fusing adapter matrices directly into linear projection weights locks the model into an invariant parameter basin that enforces feature injection regardless of geometric discrepancy.",
+      "content_hash": "b0a8c114dc661f8dbcbb0c4a94ae19b76ae3dcc7f0d57f18d4b6b1558e0d72f3",
+      "summary": "The cross-attention layers of the native image model over-indexed on spatial surface normals extracted from the base scene image when face k -> High-variance conditioning tasks (cross-style profile swaps) fail under dynamic soft-prompting or dynamic adapter hooks when cross-attention",
+      "provenance": {
+        "source_uri": "project://hf-akhaliq-minimax-h3-image-character-swap/hf-akhaliq-minimax-h3-image-character-swap-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-17T15:10:15.645Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-akhaliq-minimax-h3-image-character-swap)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "`README.md` explicitly states:"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.75,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-17T15:10:52.450Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-hf-akhaliq-minimax-h3-image-character-swap-l": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-hf-akhaliq-minimax-h3-image-character-swap-l",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: hf-akhaliq-minimax-h3-image-character-swap-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-akhaliq-minimax-h3-image-character-swap-learnings-technical-construction-inte.md",
+      "repository": "hf-akhaliq-minimax-h3-image-character-swap-learnings",
+      "content_hash": "46d4c7bd5bee3ac072e4c1db70dd0a7fa05d994633bb0e5f05a06904ee39d151",
+      "created_at": "2026-12-17T15:10:54.095Z"
     }
   }
 }

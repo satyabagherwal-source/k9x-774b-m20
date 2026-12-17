@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-17T14:47:26.001Z",
+  "last_updated": "2026-12-17T15:10:57.654Z",
   "directives": [
     {
       "id": "CD-001",
@@ -160538,6 +160538,103 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-CBE72A-add-recurrence-filters-a-panic-action-an.md",
       "staged_date": "2026-12-17"
+    },
+    {
+      "id": "CD-1F3D",
+      "directive_title": "Fix invalid anchor panic after edits with no net text change",
+      "source_repo": "zed-industries/zed",
+      "source_commit": "729ff577",
+      "staged_file": "11_INBOX/candidate-directives/CD-1F3D-fix-invalid-anchor-panic-after-edits-with-no-net-text-change.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-17",
+      "domain_letter": "I"
+    },
+    {
+      "id": "CD-1JP5",
+      "directive_title": "stop applySoftWrap from overwriting text overflow mode",
+      "source_repo": "Tencent-TDS/KuiklyUI",
+      "source_commit": "db1479e5",
+      "staged_file": "11_INBOX/candidate-directives/CD-1JP5-stop-applysoftwrap-from-overwriting-text-overflow-mode.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-17",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-1L5W",
+      "directive_title": "Update QUICHE to 0702d55",
+      "source_repo": "envoyproxy/envoy",
+      "source_commit": "2f4c7493",
+      "staged_file": "11_INBOX/candidate-directives/CD-1L5W-update-quiche-to-0702d55.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-17",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-1NAQ",
+      "directive_title": "Faster SST index search",
+      "source_repo": "slatedb/slatedb",
+      "source_commit": "3320937d",
+      "staged_file": "11_INBOX/candidate-directives/CD-1NAQ-faster-sst-index-search.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-17",
+      "domain_letter": "J"
+    },
+    {
+      "id": "CD-4I7P",
+      "directive_title": "copilot: Fix invalid anchor panic after edits with no net text change",
+      "source_repo": "zed-industries-zed-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-4I7P-copilot-fix-invalid-anchor-panic-after-edits-with-no-net-text-change.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-17",
+      "domain_letter": "I"
+    },
+    {
+      "id": "CD-REV-20B08A",
+      "directive_title": "Cross-Architecture Dimension Mismatch on Video-to-Image Adapter Porting",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "hf-akhaliq-minimax-h3-image-character-swap",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-20B08A-cross-architecture-dimension-mismatch-on.md",
+      "staged_date": "2026-12-17"
+    },
+    {
+      "id": "CD-5C0A",
+      "directive_title": "Static LoRA Weight Fusion Invariant with High-Precision Accumulation",
+      "source_repo": "hf-akhaliq-minimax-h3-image-character-swap-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-5C0A-static-lora-weight-fusion-invariant-with-high-precision-accumulation.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-17",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-5C0B",
+      "directive_title": "Multi-Reference Spatial Token-Index Binding Invariant",
+      "source_repo": "hf-akhaliq-minimax-h3-image-character-swap-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-5C0B-multi-reference-spatial-token-index-binding-invariant.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-17",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-5FG6",
+      "directive_title": "compose): stop applySoftWrap from overwriting text overflow mode",
+      "source_repo": "tencent-tds-kuiklyui-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-5FG6-compose-stop-applysoftwrap-from-overwriting-text-overflow-mode.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-17",
+      "domain_letter": "G"
     }
   ]
 }

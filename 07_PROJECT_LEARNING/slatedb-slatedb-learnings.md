@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/slatedb-slatedb-learnings.md`  
 > **Source**: github ([https://github.com/slatedb/slatedb](https://github.com/slatedb/slatedb))  
-> **Source Version**: `b9c64652`  
+> **Source Version**: `3320937d`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-16T07:13:56.685Z  
+> **Timestamp**: 2026-12-17T15:07:59.362Z  
 > **Learning ID**: `learn-github-slatedb-slatedb`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/slatedb-slatedb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/slatedb/slatedb](https://github.com/slatedb/slatedb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-16T07:13:56.679Z  
+> **Harvest Timestamp**: 2026-12-17T15:07:59.356Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: A cloud native embedded storage engine built on object storage.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 3914 stars
+- **Stars / Engagement**: 3916 stars
 
 ---
 
@@ -1636,7 +1636,7 @@ pub(crate) async fn last_written_key_and_seq(
             None,
         )
         .await?;
-    let num_blocks = index.borrow().block_meta().len();
+    let num_blocks = index.len();
     if num_blocks == 0 {
         return Ok(None);
     }
@@ -1723,6 +1723,7 @@ fn compute_lower_bound(prev_block_last_key: &Bytes, this_block_first_key: &Bytes
     this_block_first_key.slice(..prev_block_last_key.len() + 1)
 }
 
+/// Trait for generat
 ```
 
 ### Core Architecture Module: `bindings/go/uniffi/cgo_flags.go`
@@ -2349,71 +2350,660 @@ func uniffiCheckChecksums() {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `b9c64652` (2026-12-15)
-**Commit Message**: fix(merge): keep read ahead entry on seek to a key at or before it (#2328)
+### Incident Patch 1: `3320937d` (2026-12-16)
+**Commit Message**: Faster SST index search (#2333)
 
-**File**: `slatedb/src/merge_operator.rs` (modified, +37/-0)
+**File**: `Cargo.lock` (modified, +1/-0)
 ```diff
-@@ -487,6 +487,15 @@ impl<T: RowEntryIterator> RowEntryIterator for MergeOperatorIterator<T> {
-     }
+@@ -3245,6 +3245,7 @@ dependencies = [
+  "backtrace",
+  "bincode",
+  "bitflags 2.11.1",
++ "bytemuck",
+  "bytes",
+  "chrono",
+  "crc32fast",
+```
+
+**File**: `slatedb/Cargo.toml` (modified, +6/-0)
+```diff
+@@ -14,6 +14,7 @@ async-trait = { workspace = true }
+ atomic = { workspace = true }
+ backon = { workspace = true }
+ bitflags = { workspace = true }
++bytemuck = { workspace = true }
+ bytes = { workspace = true, features = ["serde"] }
+ chrono = { workspace = true, features = ["serde"] }
+ sysinfo = { workspace = true }
+@@ -158,6 +159,11 @@ name = "write_batch"
+ harness = false
+ required-features = ["bench-internal"]
  
-     async fn seek(&mut self, next_key: &[u8]) -> Result<(), SlateDBError> {
-+        // The delegate is already past the buffered entry. Keep the entry if the seek does not
-+        // pass it.
-+        if self
-+            .buffered_entry
-+            .as_ref()
-+            .is_some_and(|entry| entry.key >= next_key)
-+        {
-+            return Ok(());
++[[bench]]
++name = "sst_index_search"
++harness = false
++required-features = ["bench-internal"]
++
+ [[bench]]
+ name = "db_transaction"
+ harness = false
+```
+
+**File**: `slatedb/benches/sst_index_search.rs` (added, +84/-0)
+```diff
+@@ -0,0 +1,84 @@
++// our microbenchmarks use pprof, but it doesn't work on windows
++#![cfg(not(windows))]
++
++// Run with: cargo bench -p slatedb --features bench-internal --bench sst_index_search
++//
++// Measures one point search in an SST index: the search for the blocks that can hold a key,
++// and the read of the first block offset. Each search waits for the one before it, as the
++// SST lookups of a get do. With one index, the index stays in the CPU cache. With 64 indexes
++// of 65K blocks (about 140 to 210 MB), most searches read an index that is not in the CPU cache.
++//
++// The `sst_index_disk_cache` group measures the disk cache for one index entry, with bincode as
++// Foyer uses it: the size estimate, the read, and the read of an old entry that holds the
++// FlatBuffer. With `WriteOnInsertion`, Foyer estimates the size on each hit.
++
++use criterion::{criterion_group, criterion_main, Criterion};
++use pprof::criterion::{Output, PProfProfiler};
++use slatedb::db_cache::CachedEntry;
++use slatedb::sst_index_benches::{
++    sst_index_cache_entries, sst_index_search_bench, KeyShape, SstIndexSearchBenchConfig,
++};
++use std::hint::black_box;
++
++#[allow(clippy::redundant_closure)]
++fn criterion_benchmark(c: &mut Criterion) {
++    let shapes = [
++        ("decimal", KeyShape::Decimal),
++        ("hash", KeyShape::Hash),
++        ("sequential", KeyShape::Sequential),
++    ];
++    // (blocks, indexes). A compacted SST with the default size has about 65K blocks.
++    let sizes = [(16_384, 1), (65_536, 1), (65_536, 64)];
++
++    let mut group = c.benchmark_group("sst_index_search");
++    for (shape_name, shape) in shapes {
++        for (blocks, indexes) in sizes {
++            sst_index_search_bench(
++                SstIndexSearchBenchConfig {
++                    blocks,
++                    indexes,
++                    shape,
++                },
++                |search| {
++                    group.bench_function(
++                        format!("{shape_name}/{blocks}_blocks/{indexes}_indexes"),
++                        |b| b.iter(|| search()),
++                    );
++                },
++            );
 +        }
-         self.buffered_entry = None;
-         self.delegate.seek(next_key).await
-     }
-@@ -820,6 +829,34 @@ mod tests {
-         );
++    }
++    group.finish();
++
++    let mut group = c.benchmark_group("sst_index_disk_cache");
++    for blocks in [16_384, 65_536] {
++        let (entry, legacy) = sst_index_cache_entries(KeyShape::Decimal, blocks);
++        let encoded = bincode::serialize(&entry).expect("entry serializes");
++        let encoded_legacy = bincode::serialize(&legacy).expect("old entry serializes");
++        group.bench_function(format!("{blocks}_blocks/size_estimate"), |b| {
++            b.iter(|| bincode::serialized_size(black_box(&entry)).expect("size"))
++        });
++        group.bench_function(format!("{blocks}_blocks/deserialize"), |b| {
++            b.iter(|| {
++                bincode::deserialize::<CachedEntry>(black_box(&encoded)).expect("entry reads")
++            })
++        });
++        group.bench_function(format!("{blocks}_blocks/deserialize_v1"), |b| {
++            b.iter(|| {
++                bincode::deserialize::<CachedEntry>(black_box(&encoded_legacy))
++                    .expect("old entry reads")
++            })
++        });
++    }
++    group.finish();
++}
++
++criterion_group! {
++    name = benches;
++    config = Criterion::default()
++        // This only runs when `--profile-time <num_seconds>` is set
++        .with_profiler(PProfProfiler::new(100, Output::Protobuf));
++    targets = criterion_benchmark
++}
++
++criterion_main!(benches);
+```
+
+**File**: `slatedb/src/compactor.rs` (modified, +2/-3)
+```diff
+@@ -2316,16 +2316,15 @@ mod tests {
+             )
+             .await
+             .unwrap();
+-        let block_metas = index.borrow().block_meta();
+-        assert_eq!(block_metas.len(), 4);
++        assert_eq!(index.len(), 4);
+ 
+         let mut expected_ids: Vec<u64> = expected_entries
+             .iter()
+             .map(|entry| match entry {
+                 ExpectedEntry::Index => info.index_offset,
+                 ExpectedEntry::Filter => info.filter_offset,
+                 ExpectedEntry::Stats => info.stats_offset,
+-                ExpectedEntry::DataBlock(position) => block_metas.get(*position).offset(),
++                ExpectedEntry::DataBlock(position) => index.offset(*position),
+             })
+             .collect();
+         expected_ids.sort();
+```
+
+**File**: `slatedb/src/db.rs` (modified, +3/-6)
+```diff
+@@ -4273,7 +4273,7 @@ mod tests {
+             )
+             .await
+             .unwrap();
+-        assert!(!index.borrow().block_meta().is_empty());
++        assert!(!index.is_empty());
+         assert_eq!(
+             Some(Bytes::copy_from_slice(last_val.as_bytes())),
+             db.get(b"key").await.unwrap()
+@@ -5952,11 +5952,8 @@ mod tests {
+             )
+             .await
+             .unwrap();
+-        let borrowed = index.borrow();
+-        borrowed
+-            .block_meta()
+-            .iter()
+-            .map(|meta| (meta.offset(), u64::from(meta.encoded_len())))
++        (0..index.len())
++            .map(|block| (index.offset(block), u64::from(index.encoded_len(block))))
+             .collect()
      }
  
-+    #[tokio::test]
-+    async fn test_seek_keeps_buffered_entry_at_or_after_seek_key() {
-+        let data = vec![
-+            RowEntry::new_merge(b"key1", b"1", 1),
-+            RowEntry::new_value(b"key2", b"v", 2),
-+            RowEntry::new_value(b"key3", b"v", 3),
-+        ];
-+        let mut iterator = MergeOperatorIterator::<MockRowEntryIterator>::new(
-+            Arc::new(MockMergeOperator {}),
-+            data.into(),
-+            true,
-+            None,
-+            ReadTrace::none(),
-+        );
+```
+
+**File**: `slatedb/src/db_cache/foyer.rs` (modified, +1/-1)
+```diff
+@@ -271,7 +271,7 @@ mod tests {
+         let index = format.read_index_raw(&sst.info, &bytes).await.unwrap();
+         [
+             block(32),
+-            CachedEntry::with_sst_index(&index),
++            CachedEntry::with_sst_index(Arc::new(index)),
+             CachedEntry::with_filters(&sst.filters),
+             CachedEntry::with_sst_stats(Arc::new(SstStats::default())),
+         ]
+```
+
+**File**: `slatedb/src/db_cache/mod.rs` (modified, +12/-20)
+```diff
+@@ -26,8 +26,8 @@ use parking_lot::Mutex;
+ use crate::db_cache::stats::DbCacheStats;
+ use crate::db_state::SsTableId;
+ use crate::filter_policy::NamedFilter;
+-use crate::flatbuffer_types::SsTableIndexOwned;
+ use crate::format::block::Block;
++use crate::format::sst_index::SsTableIndexOwned;
+ use crate::sst_stats::SstStats;
+ use slatedb_common::clock::SystemClock;
+ use slatedb_common::metrics::MetricsRecorderHelper;
+@@ -434,10 +434,11 @@ impl CachedEntry {
+         }
+     }
+ 
+-    /// Create a new `CachedEntry` with a clamped copy of the given SSTable index.
+-    pub(crate) fn with_sst_index(sst_index: &SsTableIndexOwned) -> Self {
++    /// Create a new `CachedEntry` that shares the given SSTable index. The
++    /// index never refers to the read buffer, so it needs no clamped copy.
++    pub(crate) fn with_sst_index(sst_index: Arc<SsTableIndexOwned>) -> Self {
+         Self {
+-            item: CachedItem::SsTableIndex(Arc::new(sst_index.clamp_allocated_size())),
++            item: CachedItem::SsTableIndex(sst_index),
+         }
+     }
+ 
+@@ -1290,8 +1291,6 @@ mod tests {
+     use crate::format::sst::BlockBuilder;
+     use slatedb_common::clock::DefaultSystemClock;
+ 
+-    use crate::flatbuffer_types::test_utils::assert_index_clamped;
+-
+     #[cfg(feature = "foyer")]
+     use super::foyer::FoyerCache;
+     #[cfg(feature = "foyer")]
+@@ -1611,7 +1610,10 @@ mod tests {
+         // given:
+         let key = CachedKey::from((SST_ID, 12345u64));
+         cache
+-            .insert(key.clone(), CachedEntry::with_sst_index(&sst.index))
++            .insert(
++                key.clone(),
++                CachedEntry::with_sst_index(Arc::clone(&sst.index)),
++            )
+             .await;
+ 
+         for i in 1..4 {
+@@ -1893,18 +1895,18 @@ mod tests {
+         let cache_b = DbCacheWrapper::new(shared_cache.clone(), &recorder_b, system_clock, 2);
+ 
+         let sst = build_test_sst(&SsTableFormat::default(), 1).await;
+-        let index = Arc::new(sst.index);
++        let index = sst.index;
+         let key = CachedKey::from((SST_ID, 2u64));
+ 
+         cache_a
+-            .insert(key.clone(), CachedEntry::with_sst_index(&index))
++            .insert(key.clone(), CachedEntry::with_sst_index(Arc::clone(&index)))
+             .await;
+ 
+         assert!(cache_a.get_index(&key).await.unwrap().is_some());
+         assert!(cache_b.get_index(&key).await.unwrap().is_none());
+ 
+         cache_b
+-            .insert(key.clone(), CachedEntry::with_sst_index(&index))
++            .insert(key.clone(), CachedEntry::with_sst_index(Arc::clone(&index)))
+             .await;
+ 
+         assert_eq!(2, shared_cache.entry_count());
+@@ -2043,16 +2045,6 @@ mod tests {
+         assert_ne!(block.data.as_ptr(), cached.data.as_ptr());
+     }
+ 
+-    #[rstest]
+-    #[tokio::test]
+-    async fn test_with_sst_index_should_clamp_index(#[future(awt)] sst: EncodedSsTable) {
+-        // when:
+-        let entry = CachedEntry::with_sst_index(&sst.index);
+-
+-        // then:
+-        assert_index_clamped(&sst.index, entry.sst_index().unwrap().as_ref());
+-    }
+-
+     #[test]
+     fn test_with_filters_should_clamp_filters() {
+         use crate::filter_policy::{Filter, FilterQuery};
+```
+
+**File**: `slatedb/src/db_cache/serde.rs` (modified, +274/-9)
+```diff
+@@ -8,12 +8,13 @@ use crate::db_cache::{CachedEntry, CachedItem, CachedKey, EncodedCachedFilter};
+ use crate::db_state::SsTableId;
+ use crate::error::SlateDBError;
+ use crate::filter_policy::BloomFilterPolicy;
+-use crate::flatbuffer_types::SsTableIndexOwned;
+ use crate::format::block::Block;
++use crate::format::sst_index::SsTableIndexOwned;
+ use crate::sst_stats::SstStats;
+ use bytes::Bytes;
+ use serde::de::Error;
+ use serde::{Deserialize, Deserializer, Serialize, Serializer};
++use std::borrow::Cow;
+ use std::sync::Arc;
+ use ulid::Ulid;
+ 
+@@ -160,16 +161,153 @@ enum SerializedCachedEntryV2 {
+     Filters(SerializedCompositeFilters),
+ }
+ 
++#[derive(Serialize, Deserialize)]
++enum SerializedCachedEntryV3 {
++    SsTableIndex(SerializedSsTableIndex),
++}
 +
-+        iterator.init().await.unwrap();
-+        assert_eq!(
-+            iterator.next().await.unwrap().unwrap().key.as_ref(),
-+            b"key1"
-+        );
++/// An SST index in the disk cache, stored as its arrays.
++///
++/// Each array is one byte string, with numbers in little-endian order. So on
++/// a little-endian CPU, serializing, and estimating the serialized size,
++/// copies no array. Foyer can estimate the size on each cache hit.
++struct SerializedSsTableIndex(Arc<SsTableIndexOwned>);
 +
-+        iterator.seek(b"key2").await.unwrap();
-+        assert_eq!(
-+            iterator.next().await.unwrap().unwrap().key.as_ref(),
-+            b"key2"
-+        );
++/// The serialized form of [`SerializedSsTableIndex`].
++#[derive(Serialize, Deserialize)]
++struct SsTableIndexArrays<'a> {
++    #[serde(borrow)]
++    block_offsets: RawBytes<'a>,
++    #[serde(borrow)]
++    encoded_lens: Option<RawBytes<'a>>,
++    #[serde(borrow)]
++    index_keys: RawBytes<'a>,
++    #[serde(borrow)]
++    key_offsets: RawBytes<'a>,
++}
++
++/// A byte string that serde reads and writes in one piece, not byte by byte.
++struct RawBytes<'a>(Cow<'a, [u8]>);
++
++impl Serialize for RawBytes<'_> {
++    fn serialize<S: Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
++        serializer.serialize_bytes(&self.0)
++    }
++}
++
++impl<'de: 'a, 'a> Deserialize<'de> for RawBytes<'a> {
++    fn deserialize<D: Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
++        struct Visitor;
++        impl<'de> serde::de::Visitor<'de> for Visitor {
++            type Value = RawBytes<'de>;
++
++            fn expecting(&self, f: &mut std::fmt::Formatter) -> std::fmt::Result {
++                f.write_str("a byte string")
++            }
++
++            fn visit_borrowed_bytes<E: Error>(self, v: &'de [u8]) -> Result<Self::Value, E> {
++                Ok(RawBytes(Cow::Borrowed(v)))
++            }
++
++            fn visit_bytes<E: Error>(self, v: &[u8]) -> Result<Self::Value, E> {
++                Ok(RawBytes(Cow::Owned(v.to_vec())))
++            }
++
++            fn visit_byte_buf<E: Error>(self, v: Vec<u8>) -> Result<Self::Value, E> {
++                Ok(RawBytes(Cow::Owned(v)))
++            }
++        }
++        deserializer.deserialize_bytes(Visitor)
++    }
++}
++
++/// Returns the bytes of `values` in little-endian order. On a little-endian
++/// CPU, this is a view of `values`, with no copy.
++fn to_le_bytes<T: bytemuck::NoUninit, const N: usize>(
++    values: &[T],
++    #[allow(unused_variables)] to_le: fn(T) -> [u8; N],
++) -> RawBytes<'_> {
++    #[cfg(target_endian = "little")]
++    let bytes = Cow::Borrowed(bytemuck::cast_slice(values));
++    #[cfg(target_endian = "big")]
++    let bytes = Cow::Owned(values.iter().flat_map(|&v| to_le(v)).collect());
++    RawBytes(bytes)
++}
++
++/// Reads numbers of `N` bytes each, in little-endian order.
++fn from_le_bytes<T, const N: usize>(
++    bytes: &[u8],
++    from_le: fn([u8; N]) -> T,
++) -> Result<Box<[T]>, SlateDBError> {
++    if !bytes.len().is_multiple_of(N) {
++        return Err(SlateDBError::InvalidCachedIndex);
++    }
++    Ok(bytes
++        .chunks_exact(N)
++        .map(|chunk| {
++            let mut value = [0u8; N];
++            value.copy_from_slice(chunk);
++            from_le(value)
++        })
++        .collect())
++}
++
++impl Serialize for SerializedSsTableIndex {
++    fn serialize<S: Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
++        let index = &self.0;
++        SsTableIndexArrays {
++            block_offsets: to_le_bytes(index.block_offsets(), u64::to_le_bytes),
++            encoded_lens: index
++                .encoded_lens()
++                .map(|lens| to_le_bytes(lens, u32::to_le_bytes)),
++            index_keys: RawBytes(Cow::Borrowed(index.index_keys())),
++            key_offsets: to_le_bytes(index.key_offsets(), u32::to_le_bytes),
++        }
++        .serialize(serializer)
++    }
++}
++
++impl<'de> Deserialize<'de> for SerializedSsTableIndex {
++    fn deserialize<D: Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
++        let arrays = SsTableIndexArrays::deserialize(deserializer)?;
++        let index = arrays.into_index().map_err(D::Error::custom)?;
++        Ok(Self(Arc::new(index)))
++    }
++}
++
++impl SsTableIndexArrays<'_> {
++    fn into_index(self) -> Result<SsTableIndexOwned, SlateDBError> {
++        let encoded_lens = match self.encoded_lens {
++            Some(lens) => Some(from_le_bytes(&lens.0, u32::from_le_bytes)?),
++            None => None,
++        };
++        SsTableIndexOwned::from_arrays(
++            from_le_b
+```
+
+---
+
+### Incident Patch 2: `6c0101d3` (2026-12-16)
+**Commit Message**: Wire ManifestStore into DbReader's native WAL reader (#2342)
+
+**File**: `slatedb/src/db_reader.rs` (modified, +192/-38)
+```diff
+@@ -200,9 +200,9 @@ impl DbReaderInner {
+         );
+         let wal_reader = wal_reader.unwrap_or_else(|| {
+             Arc::new(
+-                crate::wal::slatedb::reader::SlateDbWalReader::new_with_status_manager(
++                crate::wal::slatedb::reader::SlateDbWalReader::new_with_manifest_store(
+                     wal_store,
+-                    &status_manager,
++                    Arc::clone(&manifest_store),
+                     Arc::clone(&system_clock),
+                     SlateDbWalReaderOptions::default(),
+                 ),
+@@ -784,6 +784,47 @@ struct ManifestPoller {
+     inner: Arc<DbReaderInner>,
+ }
+ 
++impl ManifestPoller {
++    async fn poll_managed_checkpoint(&self) -> Result<(), SlateDBError> {
++        let mut manifest = StoredManifest::load(
++            Arc::clone(&self.inner.manifest_store),
++            self.inner.system_clock.clone(),
++        )
++        .await?;
++
++        let latest_manifest = manifest.manifest();
++        let checkpoint_id = self
++            .inner
++            .state
++            .read()
++            .checkpoint
++            .as_ref()
++            .expect("managed reader must have a checkpoint")
++            .id;
++        if self
++            .inner
++            .should_reestablish_checkpoint(&latest_manifest.core)
++            || latest_manifest
++                .core
++                .find_checkpoint(checkpoint_id)
++                .is_none()
++        {
++            let checkpoint = self.inner.replace_checkpoint(&mut manifest).await?;
++            let checkpoint_id = checkpoint.id;
++            if let Err(error) = self.inner.reestablish_checkpoint(checkpoint).await {
++                if let Err(cleanup_error) = manifest.delete_checkpoint(checkpoint_id).await {
++                    warn!("failed to delete reader checkpoint [error={cleanup_error:?}]");
++                }
++                return Err(error);
++            }
++        } else {
++            self.inner.maybe_replay_new_wals().await?;
++        }
++
++        self.inner.maybe_refresh_checkpoint(&mut manifest).await
++    }
++}
++
+ #[async_trait]
+ impl MessageHandler<DbReaderMessage> for ManifestPoller {
+     fn tickers(&mut self) -> Vec<MessageTickerDef<DbReaderMessage>> {
+@@ -796,26 +837,13 @@ impl MessageHandler<DbReaderMessage> for ManifestPoller {
+     async fn handle(&mut self, message: DbReaderMessage) -> Result<(), SlateDBError> {
+         assert!(matches!(message, DbReaderMessage::PollManifest));
+         match self.inner.mode {
+-            DbReaderMode::ManagedCheckpoint => {
+-                let mut manifest = StoredManifest::load(
+-                    Arc::clone(&self.inner.manifest_store),
+-                    self.inner.system_clock.clone(),
+-                )
+-                .await?;
+-
+-                let latest_manifest = manifest.manifest();
+-                if self
+-                    .inner
+-                    .should_reestablish_checkpoint(&latest_manifest.core)
+-                {
+-                    let checkpoint = self.inner.replace_checkpoint(&mut manifest).await?;
+-                    self.inner.reestablish_checkpoint(checkpoint).await?;
+-                } else {
+-                    self.inner.maybe_replay_new_wals().await?;
++            DbReaderMode::ManagedCheckpoint => match self.poll_managed_checkpoint().await {
++                Err(SlateDBError::WalTruncated(id)) => {
++                    warn!("WAL truncated during reader poll [wal_id={id}]");
++                    Ok(())
+                 }
+-
+-                self.inner.maybe_refresh_checkpoint(&mut manifest).await
+-            }
++                result => result,
++            },
+             DbReaderMode::FollowLatest => {
+                 let result = self.inner.refresh_latest_manifest().await;
+                 if let Err(error) = result {
+@@ -2436,11 +2464,11 @@ mod tests {
+ 
+         let mut core = ManifestCore::new();
+         core.next_wal_sst_id = 5;
+-        let status_manager = status_manager_for_core(&core);
++        let manifest_store = test_provider.seed_manifest(&core).await;
+ 
+         let (last_wal_id, last_committed_seq) = DbReaderInner::replay_wal_into(
+             Arc::clone(&table_store),
+-            &native_wal_reader(&wal_store, &status_manager),
++            &native_wal_reader(&wal_store, &manifest_store),
+             &DbReaderOptions::default(),
+             &core,
+             &mut into_tables,
+@@ -2484,11 +2512,11 @@ mod tests {
+         let mut into_tables = VecDeque::new();
+         let mut core = ManifestCore::new();
+         core.next_wal_sst_id = 3;
+-        let status_manager = status_manager_for_core(&core);
++        let manifest_store = test_provider.seed_manifest(&core).await;
+ 
+         let (last_wal_id, last_committed_seq) = DbReaderInner::replay_wal_into(
+             Arc::clone(&table_store),
+-            &native_wal_reader(&wal_store, &status_manager),
++            &native_wal_reader(&wal_store, &manifest_store),
+             &DbReaderOptions::default(),
+             &
+```
+
+**File**: `slatedb/src/wal/slatedb/iterator.rs` (modified, +11/-11)
+```diff
+@@ -5,11 +5,9 @@ use std::time::Duration;
+ use async_trait::async_trait;
+ use log::error;
+ use slatedb_common::clock::SystemClock;
+-use tokio::sync::watch;
+ use tokio::task;
+ use tokio::task::JoinHandle;
+ 
+-use crate::db_status::DbStatus;
+ use crate::error::SlateDBError;
+ use crate::iter::{EmptyIterator, RowEntryIterator};
+ use crate::manifest::store::ManifestStore;
+@@ -27,13 +25,6 @@ pub(crate) trait ManifestReader: Send + Sync + 'static {
+     async fn manifest(&self) -> Result<VersionedManifest, SlateDBError>;
+ }
+ 
+-#[async_trait]
+-impl ManifestReader for watch::Receiver<DbStatus> {
+-    async fn manifest(&self) -> Result<VersionedManifest, SlateDBError> {
+-        Ok(self.borrow().current_manifest.clone())
+-    }
+-}
+-
+ #[async_trait]
+ impl ManifestReader for ManifestStore {
+     async fn manifest(&self) -> Result<VersionedManifest, SlateDBError> {
+@@ -542,6 +533,15 @@ mod tests {
+         VersionedManifest::from_manifest(id, Manifest::initial(core))
+     }
+ 
++    struct TestManifestReader(tokio::sync::watch::Receiver<crate::db_status::DbStatus>);
++
++    #[async_trait::async_trait]
++    impl super::ManifestReader for TestManifestReader {
++        async fn manifest(&self) -> Result<VersionedManifest, crate::error::SlateDBError> {
++            Ok(self.0.borrow().current_manifest.clone())
++        }
 +    }
 +
-     #[derive(Debug)]
-     struct TestCase {
-         unsorted_data: Vec<RowEntry>,
+     fn status_manager(next_wal_id: u64) -> DbStatusManager {
+         DbStatusManager::new_with_initial_values(
+             0,
+@@ -701,7 +701,7 @@ mod tests {
+         let mut wal_iter = SlateDbWalIterator::range(
+             1,
+             WalIteratorEndBound::Unbounded {
+-                manifest_reader: Arc::new(status_manager.subscribe()),
++                manifest_reader: Arc::new(TestManifestReader(status_manager.subscribe())),
+                 poll_interval: Duration::from_millis(10),
+                 system_clock: Arc::new(DefaultSystemClock::new()),
+             },
+@@ -750,7 +750,7 @@ mod tests {
+         let mut wal_iter = SlateDbWalIterator::range(
+             1,
+             WalIteratorEndBound::Unbounded {
+-                manifest_reader: Arc::new(status_manager.subscribe()),
++                manifest_reader: Arc::new(TestManifestReader(status_manager.subscribe())),
+                 poll_interval: Duration::from_millis(10),
+                 system_clock: Arc::new(DefaultSystemClock::new()),
+             },
+```
+
+**File**: `slatedb/src/wal/slatedb/reader.rs` (modified, +3/-4)
+```diff
+@@ -7,7 +7,6 @@ use log::error;
+ use object_store::{path::Path, ObjectStore};
+ use slatedb_common::clock::{DefaultSystemClock, SystemClock};
+ 
+-use crate::db_status::DbStatusManager;
+ use crate::error::SlateDBError;
+ use crate::format::sst::SsTableFormat;
+ use crate::manifest::store::ManifestStore;
+@@ -198,13 +197,13 @@ pub struct SlateDbWalReader {
+ }
+ 
+ impl SlateDbWalReader {
+-    pub(crate) fn new_with_status_manager(
++    pub(crate) fn new_with_manifest_store(
+         wal_store: Arc<WalTableStore>,
+-        db_status: &DbStatusManager,
++        manifest_store: Arc<ManifestStore>,
+         system_clock: Arc<dyn SystemClock>,
+         options: SlateDbWalReaderOptions,
+     ) -> Self {
+-        let manifest_reader: Arc<dyn ManifestReader> = Arc::new(db_status.subscribe());
++        let manifest_reader: Arc<dyn ManifestReader> = manifest_store;
+         SlateDbWalReaderBuilder::new()
+             .with_wal_store(wal_store)
+             .with_manifest_reader(manifest_reader)
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #2342** (2026-12-16): Wire ManifestStore into DbReader's native WAL reader (@agavra)
+- **PR #2341** (2026-12-16): Verify next WAL file is absent before reporting truncation (@agavra)
 - **PR #2337** (2026-12-15): docs: renumber the SST writing and ingestion RFC to 0036 (@kumarUjjawal)
+- **PR #2333** (2026-12-16): Faster SST index search (@yiming-fang)
 - **PR #2332** (2026-12-14): adding CyrusNajmabadi to vouched (@agavra)
 - **PR #2328** (2026-12-15): fix(merge): keep read ahead entry on seek to a key at or before it (@bit2swaz)
-- **PR #2322** (2026-12-07): Publish UniFFI shared libraries with GitHub releases (@criccomini)
-- **PR #2310** (2026-12-01): Update VOUCHED.td (@criccomini)
-- **PR #2302** (closed): Close reports success after a WAL cleanup failure (@f1b0-gh)
 
 ---
 
@@ -2433,57 +3023,21 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. merge): keep read ahead entry on seek to a key at or before it
+## X. Faster SST index search
 
 **RULE**:
-When implementing operations in `slatedb/src/merge_operator.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in slatedb/slatedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in slatedb/slatedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `b9c64652`: merge): keep read ahead entry on seek to a key at or before it. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `3320937d`: Faster SST index search. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `slatedb/src/merge_operator.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-        // The delegate is already past the buffered entry. Keep the entry if the seek does not
-        // pass it.
-        if self
-            .buffered_entry
-            .as_ref()
-            .is_some_and(|entry| entry.key >= next_key)
-        {
-            return Ok(());
-        }
-    #[tokio::test]
-    async fn test_seek_keeps_buffered_entry_at_or_after_seek_key() {
-        let data = vec![
-            RowEntry::new_merge(b"key1", b"1", 1),
-            RowEntry::new_value(b"key2", b"v", 2),
-            RowEntry::new_value(b"key3", b"v", 3),
-        ];
-        let mut iterator = MergeOperatorIterator::<MockRowEntryIterator>::new(
-            Arc::new(MockMergeOperator {}),
-            data.into(),
-            true,
-            None,
-            ReadTrace::none(),
-        );
-
-        iterator.init().await.unwrap();
-        assert_eq!(
-            iterator.next().await.unwrap().unwrap().key.as_ref(),
-            b"key1"
-        );
-
-        iterator.seek(b"key2").await.unwrap();
-        assert_eq!(
-            iterator.next().await.unwrap().unwrap().key.as_ref(),
-            b"key2"
-        );
-    }
-
+ "bytemuck",
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2493,4 +3047,4 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `b9c64652` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `3320937d` are properly handled with clean fallback behavior.

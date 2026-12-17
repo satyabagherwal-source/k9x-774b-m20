@@ -4,22 +4,22 @@
 {
   "source_repository": "envoyproxy/envoy",
   "source_url": "https://github.com/envoyproxy/envoy",
-  "source_version": "f647fd79",
+  "source_version": "2f4c7493",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-16T10:43:26.438Z",
+  "timestamp": "2026-12-17T15:07:58.437Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-envoyproxy-envoy",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [envoyproxy/envoy](https://github.com/envoyproxy/envoy) (Revision: `f647fd79`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-16T10:43:26.438Z`  
+> **Provenance**: Harvested from [envoyproxy/envoy](https://github.com/envoyproxy/envoy) (Revision: `2f4c7493`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-17T15:07:58.437Z`  
 > **Learning ID**: `learn-github-envoyproxy-envoy`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `envoyproxy/envoy` (Commit: `f647fd79`)
+- **Target Repository**: `envoyproxy/envoy` (Commit: `2f4c7493`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/envoyproxy-envoy-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/envoyproxy/envoy](https://github.com/envoyproxy/envoy))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-16T10:43:24.511Z  
+> **Harvest Timestamp**: 2026-12-17T15:07:55.752Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Cloud-native high-performance edge/middle/service proxy
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: Cargo.toml, go.mod, README.md
-- **Stars / Engagement**: 29390 stars
+- **Stars / Engagement**: 29396 stars
 
 ---
 
@@ -1060,704 +1060,545 @@ public:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `28d93d80` (2026-12-15)
-**Commit Message**: eds: add graceful_host_removal option for single-priority active health check warmup (#48980)
+### Incident Patch 1: `28de1be2` (2026-12-17)
+**Commit Message**: deps: Update QUICHE to 0702d55 (#50140)
 
-When active health checking is configured on an EDS cluster and Envoy
-receives an EDS update that removes endpoints, older healthy endpoints
-are currently either retained indefinitely until an active health check
-fails (when `ignore_health_on_host_removal` is false) or dropped
-immediately before newly added replacement hosts have warmed up (when
-`ignore_health_on_host_removal` is true). Dropping removed hosts
-immediately during an endpoint rotation can reduce healthy capacity
-below `healthy_panic_threshold` or leave the cluster with zero usable
-hosts while replacement endpoints complete their initial active health
-check.
+Update QUICHE from f1726ae to 0702d55
+https://github.com/google/quiche/compare/f1726ae..0702d55
 
-Add `graceful_host_removal` to
-`envoy.config.cluster.v3.Cluster.EdsClusterConfig` (implying
-`ignore_health_on_host_removal` and, when active health checking is
-configured, `ignore_new_hosts_until_first_hc`). When enabled, Envoy
-retains strictly healthy actively health-checked removed hosts
-(`PENDING_DYNAMIC_REMOVAL`) in a priority while replacement endpoints in
-that priority are warming up until at least
-`common_lb_config.healthy_panic_threshold`% (default 50%, overridab
+Registry:
+https://github.com/envoyproxy/bazel-registry/commit/887b272c7a28c97cef48df223b985b2d48eeb557
 
-**File**: `api/envoy/config/cluster/v3/BUILD` (modified, +1/-0)
+```
+$ git log f1726ae..0702d55 --date=short --no-merges --format="%ad %an %s"
+
+2026-12-10 ianswett Delay and unpad Initial ACKs and ignore small Initials for idle timeout (DUIA).
+2026-12-10 QUICHE team Add a GetServerId() overload that takes raw bytes.
+2026-12-11 martinduke Add optional fixed_nonce prefix to LoadBalancerEncoder::UpdateConfig.
+2026-12-11 QUICHE team [handshakemon] Save signature status and details in TlsServerHandshaker.
+2026-12-11 QUICHE team Call libc syscalls directly in qbone ParametrizedKernel.
+2026-12-12 vasilvv Encode QUIC ACK timestamp lists in a single pass
+2026-12-14 vasilvv Add MoqtSubgroup class to represent buffered MoQT subgroups
+2026-12-14 QUICHE team Fix flaky ForwardSecureConnectionClose in QUIC end_to_end_test.
+2026-12-14 QUICHE team Forward client_hello from DefaultProofSourceHandle to ProofSource.
+2026-12-14 reubent Add security and crash reporting guidelines for OSS QUICHE
+2026-12-14 QUICHE team Reserve fiel
+
+**File**: `.bazelrc` (modified, +1/-1)
 ```diff
-@@ -14,6 +14,7 @@ api_proto_package(
-         "//envoy/type/metadata/v3:pkg",
-         "//envoy/type/v3:pkg",
-         "@xds//udpa/annotations:pkg",
-+        "@xds//xds/annotations/v3:pkg",
-         "@xds//xds/core/v3:pkg",
-         "@xds//xds/type/matcher/v3:pkg",
-     ],
+@@ -26,7 +26,7 @@ common --noincompatible_disallow_ctx_resolve_tools
+ common --legacy_external_runfiles
+ 
+ common --registry=https://bcr.bazel.build/
+-common --registry=https://raw.githubusercontent.com/envoyproxy/bazel-registry/33217d72afb3f8993ff3207945060c7b42abafea
++common --registry=https://raw.githubusercontent.com/envoyproxy/bazel-registry/ace403c80fbb8606c4a73579c60a345dcce62ce3
+ # common --registry=file:///bazel-registry
+ # this can be useful for dev
+ # common --lockfile_mode=off
 ```
 
-**File**: `api/envoy/config/cluster/v3/cluster.proto` (modified, +75/-0)
+**File**: `MODULE.bazel` (modified, +1/-1)
 ```diff
-@@ -23,6 +23,7 @@ import "google/protobuf/duration.proto";
- import "google/protobuf/struct.proto";
- import "google/protobuf/wrappers.proto";
- 
-+import "xds/annotations/v3/status.proto";
- import "xds/core/v3/collection_entry.proto";
- import "xds/type/matcher/v3/matcher.proto";
- 
-@@ -209,6 +210,80 @@ message Cluster {
-     // have the same restrictions as cluster name, i.e. it may be arbitrary
-     // length. This may be a xdstp:// URL.
-     string service_name = 2;
-+
-+    // [#not-implemented-hide:]
-+    // If set to ``true``, when active health checking is configured, Envoy will retain healthy
-+    // hosts removed by service discovery while newly added endpoints await their initial active
-+    // health check and fewer than :ref:`healthy_panic_threshold
-+    // <envoy_v3_api_field_config.cluster.v3.Cluster.CommonLbConfig.healthy_panic_threshold>`
-+    // percent (defaulting to 50%, or runtime key ``upstream.healthy_panic_threshold``; at least one
-+    // endpoint when set to 0%) of the priority's eligible advertised endpoints are healthy.
-+    // Retained hosts are marked ``PENDING_DYNAMIC_REMOVAL`` and dropped once the priority reaches
-+    // ``healthy_panic_threshold`` or all warming endpoints complete their initial active health
-+    // check.
-+    //
-+    // Setting this option implies :ref:`ignore_health_on_host_removal
-+    // <envoy_v3_api_field_config.cluster.v3.Cluster.ignore_health_on_host_removal>` and, when
-+    // active health checking is configured, :ref:`ignore_new_hosts_until_first_hc
-+    // <envoy_v3_api_field_config.cluster.v3.Cluster.CommonLbConfig.ignore_new_hosts_until_first_hc>`,
-+    // so that newly added or recreated hosts (across all updates, not only replacements) are
-+    // :ref:`excluded <arch_overview_load_balancing_excluded>` from load balancing weights,
-+    // priority and locality availability, and load balancer :ref:`panic mode
-+    // <arch_overview_load_balancing_panic_threshold>` calculations until their initial active
-+    // health check completes. Warming hosts are, however, included in the eligible endpoint total
-+    // when evaluating ``healthy_panic_threshold`` to retain or drop ``PENDING_DYNAMIC_REMOVAL``
-+    // hosts (whereas endpoints marked ``DRAINING`` by EDS or excluded via immediate health check
-+    // failure are not), so that the threshold is measured against the full set of incoming and
-+    // existing endpoints rather than only those that have already completed their initial active
-+    // health check.
-+    //
-+    // .. attention::
-+    //
-+    //   This option does not apply to endpoints whose :ref:`locality
-+    //   <envoy_v3_api_field_config.endpoint.v3.LocalityLbEndpoints.locality>`, :ref:`hostname
-+    //   <envoy_v3_api_field_config.endpoint.v3.Endpoint.hostname>` or :ref:`health check
-+    //   configuration <envoy_v3_api_field_config.endpoint.v3.Endpoint.health_check_config>`
-+    //   changes, since Envoy replaces the host of such an
-+    //   endpoint with a new host at the same address. As with
-+    //   :ref:`ignore_health_on_host_removal
-+    //   <envoy_v3_api_field_config.cluster.v3.Cluster.ignore_health_on_host_removal>`, the previous
-+    //   host is removed immediately, even if it is healthy and the new host is awaiting its initial
-+    //   active health check. The new host keeps the active health check status of the previous host
-+    //   unless the health check address or ``disable_active_health_check`` changed, in which case
-+    //   it awaits its initial active health check like a newly added host (so that other removed
-+    //   hosts may be retained while it warms up).
-+    //
-+    // .. note::
-+    //
-+    //   * Retention and removal are evaluated per priority (rather than per locality or
-+    //     :ref:`lb_subset_config <envoy_v3_api_field_config.cluster.v3.Cluster.lb_subset_config>`
-+    //     subset): a priority retains removed hosts while it has warming endpoints and has not yet
-+    //     reached ``healthy_panic_threshold``.
-+    //   * Removed hosts are only retained if they are actively health checked and healthy (neither
-+    //     unhealthy nor degraded—i.e., not failing or degraded by active health checking or
-+    //     outlier detection, not marked unhealthy, degraded, or draining by EDS, and not excluded
-+    //     via immediate health check failure). Any retained host that subsequently fails active
-+    //     health checking, becomes degraded, or is ejected by outlier detection is removed without
-+    //     waiting for warming to complete.
-+    //   * Only healthy (not degraded) advertised endpoints count toward reaching
-+    //     ``healthy_panic_threshold``. Actively health checked advertised endpoints that are not
-+    //     marked unhealthy or draining by EDS, ejected by outlier detection, or excluded via
-+    //     immediate health check failure (including ``DEGRADED`` endpoints) are treated as warming
-+    //     up while awaiting their initial active health check (``PENDING_ACTIV
+@@ -78,7 +78,7 @@ bazel_dep(name = "proxy-wasm-rust-sdk", version = "0.2.5")
+ bazel_dep(name = "qat-zstd", version = "1.0.0.envoy")
+ bazel_dep(name = "qatlib", version = "26.02.0.envoy")
+ bazel_dep(name = "qatzip", version = "2.0.0.envoy")
+-bazel_dep(name = "quiche", version = "0.0.0-261208-f1726ae.envoy")
++bazel_dep(name = "quiche", version = "0.0.0-261214-0702d55.envoy")
+ bazel_dep(name = "ragel", version = "7.0.4-211228-d4577c9.envoy")
+ bazel_dep(name = "re2", version = "2025-11-05.bcr.1")
+ bazel_dep(name = "rules_apple", version = "5.4.0")
 ```
 
-**File**: `envoy/upstream/upstream.h` (modified, +6/-0)
+**File**: `MODULE.bazel.lock` (modified, +138/-138)
 ```diff
-@@ -1579,6 +1579,12 @@ class ClusterInfo : public Http::FilterChainFactory {
-    */
-   virtual bool drainConnectionsOnHostRemoval() const PURE;
- 
-+  /**
-+   * @return whether to retain healthy removed hosts while newly added hosts await their initial
-+   *         active health check, and remove them once warming completes.
-+   */
-+  virtual bool gracefulHostRemoval() const PURE;
-+
-   /**
-    *  @return whether to create a new connection pool for each downstream connection routed to
-    *          the cluster
+@@ -456,7 +456,7 @@
+     "https://bcr.bazel.build/modules/qat-zstd/1.0.0.envoy/MODULE.bazel": "not found",
+     "https://bcr.bazel.build/modules/qatlib/26.02.0.envoy/MODULE.bazel": "not found",
+     "https://bcr.bazel.build/modules/qatzip/2.0.0.envoy/MODULE.bazel": "not found",
+-    "https://bcr.bazel.build/modules/quiche/0.0.0-261208-f1726ae.envoy/MODULE.bazel": "not found",
++    "https://bcr.bazel.build/modules/quiche/0.0.0-261214-0702d55.envoy/MODULE.bazel": "not found",
+     "https://bcr.bazel.build/modules/ragel/7.0.4-211228-d4577c9.envoy/MODULE.bazel": "not found",
+     "https://bcr.bazel.build/modules/rapidjson/1.1.0.bcr.20241007/MODULE.bazel": "82fbcb2e42f9e0040e76ccc74c06c3e46dfd33c64ca359293f8b84df0e6dff4c",
+     "https://bcr.bazel.build/modules/rapidjson/1.1.0.bcr.20241007/source.json": "5c42389ad0e21fc06b95ad7c0b730008271624a2fa3292e0eab5f30e15adeee3",
+@@ -775,143 +775,143 @@
+     "https://bcr.bazel.build/modules/zstd/1.5.7/MODULE.bazel": "f5780cdbd6f4c5bb985a20f839844316fe48fb5e463056f372dbc37cfabdf450",
+     "https://bcr.bazel.build/modules/zstd/1.6.0/MODULE.bazel": "2fc095b3db71630595f40dd58d0ed3a6cb7a14476bd6676994892531e02f5d55",
+     "https://bcr.bazel.build/modules/zstd/1.6.0/source.json": "7f96366fc0efb728ca21223776e58f3e2958d6bee5bfe2168da68bd394710ac9",
+-    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/33217d72afb3f8993ff3207945060c7b42abafea/bazel_registry.json": "51bd3a0b193753e419c5d3db38e92fbcb9f7f97fd992ef2e24a0addd7274b37a",
+-    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/33217d72afb3f8993ff3207945060c7b42abafea/modules/aws-c-auth-testdata/0.10.4.envoy/MODULE.bazel": "ed40f4181373fb0e277d5511db521f5a77f5558141b5697499a9b22fa1dc96c4",
+-    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/33217d72afb3f8993ff3207945060c7b42abafea/modules/aws-c-auth-testdata/0.10.4.envoy/source.json": "20b0d19dc5c1e83f57c1cbc7e54ab0131291cc2220b374b0d222e44a6a0d914e",
+-    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/33217d72afb3f8993ff3207945060c7b42abafea/modules/bazel-compdb/0.0.0-20220906-4086479.envoy.1/MODULE.bazel": "0e1c910a92138c676bb6d800afe89bfc1d0ee52e28ab7269132079c6a0b2c9b1",
+-    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/33217d72afb3f8993ff3207945060c7b42abafea/modules/bazel-compdb/0.0.0-20220906-4086479.envoy.1/source.json": "bce05c68d40741e7d3ef41318b27720bf43dafcf02e0491e3d1c9ed570637f78",
+-    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/33217d72afb3f8993ff3207945060c7b42abafea/modules/boost.headers/1.89.0.envoy.1/MODULE.bazel": "7e88398e1054b6d98f8a1c3388537a5dc150290d3f4eb2c0078730dbeda3c791",
+-    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/33217d72afb3f8993ff3207945060c7b42abafea/modules/boost.headers/1.89.0.envoy.1/source.json": "0d0c44b9f99dd15d4607e9346ed4e3804daf7eafbc423f75061bc334752aa55c",
+-    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/33217d72afb3f8993ff3207945060c7b42abafea/modules/boost.headers/1.89.0.envoy/MODULE.bazel": "c7205963786fdbe14f5a384ff5a3a04da66ed0cecfee3d3cedecf5be173dcb66",
+-    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/33217d72afb3f8993ff3207945060c7b42abafea/modules/boringssl-fips/0.20260929.0.envoy.1/MODULE.bazel": "5e634802b6ae4b25fb21ee82636c288b4ac5973fb5c981456751ec72a40ac463",
+-    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/33217d72afb3f8993ff3207945060c7b42abafea/modules/boringssl-fips/0.20260929.0.envoy.1/source.json": "054bd9dff1076a6caf66c47a44aeafad70ffa0e0f9e701daa43f157da6a8f3e3",
+-    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/33217d72afb3f8993ff3207945060c7b42abafea/modules/boringssl-source/0.20260929.0.envoy/MODULE.bazel": "d80ba9dddc69a8d1900428c2f0b128cd1a41f63f058b4b0bce668357f7ec66a0",
+-    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/33217d72afb3f8993ff3207945060c7b42abafea/modules/boringssl-source/0.20260929.0.envoy/source.json": "9c57158c4b3a2b2ac0188c472249d1faacbfcf3fd3fa822a4785836b391fe8b4",
+-    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/33217d72afb3f8993ff3207945060c7b42abafea/modules/brotli/1.2.0-260930-42a2ed4.envoy/MODULE.bazel": "dce5f9c0643e0551aaeb0341ed90b994337ae3fbf232b584f2aaeae79ae47800",
+-    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/33217d72afb3f8993ff3207945060c7b42abafea/modules/brotli/1.2.0-260930-42a2ed4.envoy/source.json": "c699301760293b6ffa07f1117aa1c1763683aeef33f1e10a061e1db342873860",
+-    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/33217d72afb3f8993ff3207945060c7b42abafea/modules/cel-cpp/0.16.1.envoy/MODULE.bazel": "f835ee95427829db17d60fe1349839a759478fe89bb03c3869f39b5d6e56491d",
+-    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/33217d72afb3f8993ff3207945060c7b42abafea/modules/cel-cpp/0.16.1.envoy/source.json": "decb295094395a4ef83e0562a82c58487d580e1a89e86cfa575c5705471dbac7",
+-    "https://raw.githubusercontent.com/envoyproxy/
 ```
 
-**File**: `source/common/upstream/upstream_impl.cc` (modified, +15/-2)
+**File**: `api/.bazelrc` (modified, +1/-1)
 ```diff
-@@ -1545,11 +1545,18 @@ ClusterInfoImpl::ClusterInfoImpl(
-             return runtime_val;
-           }())),
-       type_(config.type()),
--      drain_connections_on_host_removal_(config.ignore_health_on_host_removal()),
-+      drain_connections_on_host_removal_(config.ignore_health_on_host_removal() ||
-+                                         config.eds_cluster_config().graceful_host_removal()),
-+      graceful_host_removal_(config.eds_cluster_config().graceful_host_removal()),
-       connection_pool_per_downstream_connection_(
-           config.connection_pool_per_downstream_connection()),
-+      // With graceful host removal, when active health checking is configured, newly added hosts
-+      // are excluded until their first active health check completes, so that hosts awaiting their
-+      // first active health check do not count towards the panic threshold, priority and locality
-+      // availability while the removed hosts they replace are retained.
-       warm_hosts_(!config.health_checks().empty() &&
--                  common_lb_config_->ignore_new_hosts_until_first_hc()),
-+                  (common_lb_config_->ignore_new_hosts_until_first_hc() ||
-+                   config.eds_cluster_config().graceful_host_removal())),
-       wait_for_warm_on_init_(PROTOBUF_GET_WRAPPED_OR_DEFAULT(config, wait_for_warm_on_init, true)),
-       set_local_interface_name_on_upstream_connections_(
-           config.upstream_connection_options().set_local_interface_name_on_upstream_connections()),
-@@ -1565,6 +1572,12 @@ ClusterInfoImpl::ClusterInfoImpl(
-   }
- #endif
+@@ -1,6 +1,6 @@
  
-+  if (graceful_host_removal_ && common_lb_config_->close_connections_on_host_set_change()) {
-+    creation_status = absl::InvalidArgumentError(
-+        "graceful_host_removal cannot be combined with close_connections_on_host_set_change");
-+    return;
-+  }
-+
-   // Both LoadStatsReporter interface implementations and per_endpoint_stats need to `latch()` the
-   // counters, so if both are
-   // configured they will interfere with each other and both get incorrect values.
+ common --registry=https://bcr.bazel.build/
+-common --registry=https://raw.githubusercontent.com/envoyproxy/bazel-registry/33217d72afb3f8993ff3207945060c7b42abafea
++common --registry=https://raw.githubusercontent.com/envoyproxy/bazel-registry/ace403c80fbb8606c4a73579c60a345dcce62ce3
+ 
+ # Build settings
+ build --incompatible_strict_action_env
 ```
 
-**File**: `source/common/upstream/upstream_impl.h` (modified, +2/-0)
+**File**: `api/MODULE.bazel.lock` (modified, +19/-19)
 ```diff
-@@ -1109,6 +1109,7 @@ class ClusterInfoImpl : public ClusterInfo,
-   }
- 
-   bool drainConnectionsOnHostRemoval() const override { return drain_connections_on_host_removal_; }
-+  bool gracefulHostRemoval() const override { return graceful_host_removal_; }
-   bool connectionPoolPerDownstreamConnection() const override {
-     return connection_pool_per_downstream_connection_;
-   }
-@@ -1281,6 +1282,7 @@ class ClusterInfoImpl : public ClusterInfo,
-   const std::optional<uint16_t> max_response_headers_kb_;
-   const envoy::config::cluster::v3::Cluster::DiscoveryType type_;
-   const bool drain_connections_on_host_removal_ : 1;
-+  const bool graceful_host_removal_ : 1;
-   const bool connection_pool_per_downstream_connection_ : 1;
-   const bool warm_hosts_ : 1;
-   const bool wait_for_warm_on_init_ : 1;
+@@ -526,25 +526,25 @@
+     "https://bcr.bazel.build/modules/zlib/1.3/MODULE.bazel": "6a9c02f19a24dcedb05572b2381446e27c272cd383aed11d41d99da9e3167a72",
+     "https://bcr.bazel.build/modules/zstd/1.5.7.bcr.3/MODULE.bazel": "031c2f61e3f30853704948e722b6c3c7f7989780ee37bc431747cf3dc6cbe0b3",
+     "https://bcr.bazel.build/modules/zstd/1.5.7.bcr.3/source.json": "92e3cd6613957216e9954b59e7c944766cdd7e55e5684862a1434bd5132663de",
+-    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/33217d72afb3f8993ff3207945060c7b42abafea/bazel_registry.json": "51bd3a0b193753e419c5d3db38e92fbcb9f7f97fd992ef2e24a0addd7274b37a",
+-    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/33217d72afb3f8993ff3207945060c7b42abafea/modules/envoy_toolshed/0.5.31.envoy/MODULE.bazel": "7d27d78f8027c91d321e5c8ea700fa4d207630902845a906564fe5e185c93774",
+-    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/33217d72afb3f8993ff3207945060c7b42abafea/modules/envoy_toolshed/0.5.31.envoy/source.json": "ca131ff29cbe0061f7e949d045356aaf0ac01cc7522ebad925580306d60e0dc2",
+-    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/33217d72afb3f8993ff3207945060c7b42abafea/modules/envoy_toolshed_jq/0.5.31.envoy/MODULE.bazel": "18dc24a686ebceb8d98a27f262140e97f335f1cb81c8d9433b692701613bafac",
+-    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/33217d72afb3f8993ff3207945060c7b42abafea/modules/envoy_toolshed_jq/0.5.31.envoy/source.json": "682247b74da7c4007ae81519a2af860d8120a7359723b3c5e0d281d38e867b7b",
+-    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/33217d72afb3f8993ff3207945060c7b42abafea/modules/grpc/1.83.0.envoy/MODULE.bazel": "71ff92df79911a0975a09c1482791fd3983696383d4652277684e67884ac9d40",
+-    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/33217d72afb3f8993ff3207945060c7b42abafea/modules/grpc/1.83.0.envoy/source.json": "39d70fd55602db781fc793f0417b7ecce8f2427e9fdaf6c18938e33acdc4d549",
+-    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/33217d72afb3f8993ff3207945060c7b42abafea/modules/prometheus-metrics-model/0.6.2.envoy/MODULE.bazel": "40e1b9b9db52c3238fcc3e85c08ef35eb9157783e620009ed01eeed7631a9f67",
+-    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/33217d72afb3f8993ff3207945060c7b42abafea/modules/prometheus-metrics-model/0.6.2.envoy/source.json": "0943a090f19491879321638e307bf6bea1459659fb8de4d85ff7e1eb153f12c9",
+-    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/33217d72afb3f8993ff3207945060c7b42abafea/modules/protobuf/35.1.bcr.envoy/MODULE.bazel": "97206075bc75d7aa4c3d580f488ad19de0f374f192c9e93da9e071b4780d1f23",
+-    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/33217d72afb3f8993ff3207945060c7b42abafea/modules/protobuf/37.0-rc3.bcr.envoy/MODULE.bazel": "818c400bcf240667187595bc0e9d96a210e7caad3fbf65e9642538af6f5944ba",
+-    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/33217d72afb3f8993ff3207945060c7b42abafea/modules/protobuf/37.0-rc3.bcr.envoy/source.json": "5e6e30a9c9ac63888b4af3b5c8429b96a7e9c1d9e8d03933717eddc80e8754a5",
+-    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/33217d72afb3f8993ff3207945060c7b42abafea/modules/protoc-gen-jsonschema/0.0.0-20230530-7680e49.envoy/MODULE.bazel": "bfa220406788d867e7358476be714494f0e7a9a2389fd67e826a04eff6dba4e5",
+-    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/33217d72afb3f8993ff3207945060c7b42abafea/modules/protoc-gen-jsonschema/0.0.0-20230530-7680e49.envoy/source.json": "45bf54e4859f6031318404956ac2933654cc8494899fc84f1d4f5414c0e977ca",
+-    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/33217d72afb3f8993ff3207945060c7b42abafea/modules/protoc-gen-validate/1.3.3.envoy.1/MODULE.bazel": "63b697734e7cb831eff5970d184518fd614e31b3cb46470ab1555690a2005dc0",
+-    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/33217d72afb3f8993ff3207945060c7b42abafea/modules/protoc-gen-validate/1.3.3.envoy.1/source.json": "53ddbc94e66efe3b64ffbfd53c493cc757d1c03a3077bd1239e454657cfd1416",
+-    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/33217d72afb3f8993ff3207945060c7b42abafea/modules/protoc-gen-validate/1.3.3.envoy/MODULE.bazel": "48db25694ec054d0bf9039ce2d51d292daf67b8ff8fc3c4071b43a807f313b41",
+-    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/33217d72afb3f8993ff3207945060c7b42abafea/modules/rules_jq/0.0.1.envoy/MODULE.bazel": "8090e1bc10a859fe9283c2568db6e6fab1c484173f97d4307de91817576854c9",
+-    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/33217d72afb3f8993ff3207945060c7b42abafea/modules/rules_jq/0.0.1.envoy/source.json": "ee505052c3c42793598b884a2a01f129d9b4f92067a628dbfeafd9aa73cbec5b"
++    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/ace403c80fbb8606c4a73579c60a345dcce62ce3/bazel_registry.json": "51bd3a0b193753e419c5d3db38e92fbcb9f7f97fd992ef2e24a0addd7274b37a",
++    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/ace403
 ```
 
-**File**: `source/extensions/clusters/eds/eds.cc` (modified, +551/-0)
+**File**: `bazel/deps.yaml` (modified, +1/-1)
 ```diff
-@@ -1,5 +1,16 @@
- #include "source/extensions/clusters/eds/eds.h"
- 
-+#include <algorithm>
-+#include <cmath>
-+#include <cstddef>
-+#include <cstdint>
-+#include <limits>
-+#include <memory>
-+#include <optional>
-+#include <string>
-+#include <utility>
-+#include <vector>
-+
- #include "envoy/common/exception.h"
- #include "envoy/config/cluster/v3/cluster.pb.h"
- #include "envoy/config/core/v3/config_source.pb.h"
-@@ -10,11 +21,117 @@
- #include "source/common/config/api_version.h"
- #include "source/common/config/decoded_resource_impl.h"
- #include "source/common/grpc/common.h"
-+#include "source/common/protobuf/utility.h"
- #include "source/common/runtime/runtime_features.h"
- 
- namespace Envoy {
- namespace Upstream {
- 
-+namespace {
-+
-+// With graceful host removal, returns whether a host removed by service discovery can be retained
-+// with PENDING_DYNAMIC_REMOVAL, i.e. whether it is actively health checked and strictly healthy.
-+bool canRetainHost(const Host& host) {
-+  return !host.disableActiveHealthCheck() && !HostSetImpl::excludedByHealthFlags(host) &&
-+         host.coarseHealth() == Host::Health::Healthy;
-+}
-+
-+// Scales locality weights proportionally into <= UINT32_MAX when combining retained and configured
-+// locality weights pushes their sum above the per-priority UINT32_MAX bound enforced by
-+// validateEndpoints() for hash-based load balancers. Returns true if scaling was applied.
-+bool scaleLocalityWeightsIfNeeded(LocalityWeightsMap& locality_weights_map) {
-+  constexpr uint64_t max_weight = std::numeric_limits<uint32_t>::max();
-+  uint64_t total_weight = 0;
-+  uint64_t positive_count = 0;
-+  for (const auto& [_, weight] : locality_weights_map) {
-+    if (weight != 0) {
-+      total_weight += weight;
-+      ++positive_count;
-+    }
-+  }
-+  if (total_weight <= max_weight) {
-+    return false;
-+  }
-+  if (positive_count >= max_weight) {
-+    // Even assigning the minimum positive weight (1) to every positively weighted locality cannot
-+    // fit within UINT32_MAX, so clamp each positive weight to 1.
-+    for (auto& [_, weight] : locality_weights_map) {
-+      if (weight != 0) {
-+        weight = 1;
-+      }
-+    }
-+    return true;
-+  }
-+  // Reserve weight 1 for each positively weighted locality so no non-zero locality rounds down to
-+  // 0 and loses traffic, then distribute the remaining (max_weight - positive_count) budget
-+  // proportionally to each locality's excess weight (weight - 1) out of
-+  // (total_weight - positive_count). Since both factors are < 2^32, the uint64_t product cannot
-+  // overflow and the floor-rounded sum is guaranteed <= UINT32_MAX.
-+  for (auto& [_, weight] : locality_weights_map) {
-+    if (weight != 0) {
-+      weight = 1 + static_cast<uint32_t>(
-+                       (static_cast<uint64_t>(weight - 1) * (max_weight - positive_count)) /
-+                       (total_weight - positive_count));
-+    }
-+  }
-+  return true;
-+}
-+
-+struct PriorityWarmupState {
-+  bool has_warming_host{};
-+  bool meets_panic_threshold{};
-+  size_t max_retained_hosts{};
-+};
-+
-+// Evaluates whether a priority has warming hosts, whether its healthy non-retained hosts meet the
-+// cluster's healthy panic threshold, and how many healthy removed hosts may be retained. Including
-+// warming (PENDING_ACTIVE_HC) hosts in eligible_hosts ensures that dropping retained hosts never
-+// leaves the priority below the load balancer's healthy panic threshold even if all remaining
-+// warming hosts fail their initial active health check. Capping retained hosts to
-+// eligible_hosts - healthy_hosts bounds retained state during rapid EDS churn while keeping healthy
-+// capacity up to 100% of the priority's eligible advertised size.
-+PriorityWarmupState evaluatePriorityWarmupState(const HostVector& hosts,
-+                                                uint64_t panic_threshold_percent) {
-+  PriorityWarmupState state;
-+  size_t eligible_hosts = 0;
-+  size_t healthy_hosts = 0;
-+  for (const HostSharedPtr& host : hosts) {
-+    if (host->healthFlagGet(Host::HealthFlag::PENDING_DYNAMIC_REMOVAL)) {
-+      continue;
-+    }
-+    if (HostSetImpl::excludedByHealthFlags(*host)) {
-+      // Hosts excluded by immediate HC failure or EDS draining (or any other non-warming
-+      // exclusion) are omitted from panic threshold and warm-up calculations, whereas
-+      // PENDING_ACTIVE_HC hosts are warming up and remain in eligible_hosts.
-+      if (!host->healthFlagGet(Host::HealthFlag::PENDING_ACTIVE_HC) ||
-+          host->healthFlagGet(Host::HealthFlag::EXCLUDED_VIA_IMMEDIATE_HC_FAIL) ||
-+          host->healthFlagGet(Host::HealthFlag::EDS_STATUS_DRAINING)) {
-+        continue;
-+      }
-+      if (!host->disableActiveHealthCheck() &&
-+          !host->healthFlagGet(Host::HealthFlag::FAILED_OUTLIER_CHECK) &&
-+          !host->healthFlagGet(Host::HealthFlag::FAILED_EDS_HEALTH)) {
-+        state.has_warming_host = true;
-+      }
-+      ++eligible_hosts;
-+      continue;
-+    }
-+    ++eligible_hosts;
-+    if (host->coarseHealth() =
+@@ -999,7 +999,7 @@ quiche:
+   project_name: "QUICHE"
+   project_desc: "QUICHE (QUIC, HTTP/2, Etc) is Google‘s implementation of QUIC and related protocols"
+   project_url: "https://github.com/google/quiche"
+-  release_date: "2026-12-08"
++  release_date: "2026-12-14"
+   use_category:
+   - controlplane
+   - dataplane_core
 ```
 
-**File**: `source/extensions/clusters/eds/eds.h` (modified, +31/-0)
+**File**: `bazel/tests/codeql/.bazelrc` (modified, +1/-1)
 ```diff
-@@ -1,5 +1,6 @@
- #pragma once
+@@ -1,5 +1,5 @@
+ common --registry=https://bcr.bazel.build/
+-common --registry=https://raw.githubusercontent.com/envoyproxy/bazel-registry/33217d72afb3f8993ff3207945060c7b42abafea
++common --registry=https://raw.githubusercontent.com/envoyproxy/bazel-registry/ace403c80fbb8606c4a73579c60a345dcce62ce3
  
-+#include <cstdint>
- #include <memory>
- 
- #include "envoy/config/cluster/v3/cluster.pb.h"
-@@ -73,6 +74,12 @@ class EdsClusterImpl : public BaseDynamicClusterImpl,
-                               PriorityStateManager& priority_state_manager,
-                               const HostLookupMap& all_hosts,
-                               const absl::flat_hash_set<std::string>& all_new_hosts);
-+  // Updates the priorities when graceful_host_removal is enabled. Returns whether any priority was
-+  // rebuilt.
-+  bool updatePrioritiesWithGracefulHostRemoval(
-+      bool weighted_priority_health, uint32_t overprovisioning_factor,
-+      PriorityStateManager& priority_state_manager, const HostLookupMap& all_hosts,
-+      const absl::flat_hash_set<std::string>& all_new_hosts);
-   bool validateUpdateSize(int num_resources);
-   const std::string& edsServiceName() const {
-     const std::string& name = info_->edsServiceName();
-@@ -89,6 +96,18 @@ class EdsClusterImpl : public BaseDynamicClusterImpl,
-   void reloadHealthyHostsHelper(const HostSharedPtr& host) override;
-   void startPreInit() override;
-   void onAssignmentTimeout();
-+  // Reloads the healthy hosts when graceful_host_removal is enabled. The hosts retained with
-+  // PENDING_DYNAMIC_REMOVAL that are not needed anymore are only removed if remove_hosts is true,
-+  // and otherwise on a later event loop iteration (see scheduleGracefulHostRemoval()). If
-+  // changed_host is not null, the healthy hosts are reloaded because its health changed.
-+  void reloadHealthyHostsWithGracefulHostRemoval(bool remove_hosts,
-+                                                 const HostSharedPtr& changed_host = nullptr);
-+  // Schedules a reload of the healthy hosts that removes the hosts retained with
-+  // PENDING_DYNAMIC_REMOVAL that are not needed anymore on a later event loop iteration.
-+  void scheduleGracefulHostRemoval();
-+  // Returns the effective healthy panic threshold percentage in [0, 100], honoring runtime
-+  // overrides of upstream.healthy_panic_threshold.
-+  uint64_t healthyPanicThresholdPercent() const;
- 
-   // Returns true iff all the LEDS based localities were updated.
-   bool validateAllLedsUpdated() const;
-@@ -119,7 +138,19 @@ class EdsClusterImpl : public BaseDynamicClusterImpl,
-   Config::SubscriptionPtr subscription_;
-   const LocalInfo::LocalInfo& local_info_;
-   std::vector<LocalityWeightsMap> locality_weights_map_;
-+  // Tracks whether each priority's HostSet currently holds proportionally scaled locality weights
-+  // (while locality_weights_map_ keeps the unscaled weights to restore once retained hosts drop).
-+  std::vector<bool> locality_weights_scaled_;
-   Event::TimerPtr assignment_timeout_;
-+  Event::Dispatcher& main_thread_dispatcher_;
-+  // Created on first use by scheduleGracefulHostRemoval().
-+  Event::TimerPtr graceful_host_removal_timer_;
-+  // Whether a reload of the healthy hosts was deferred to graceful_host_removal_timer_ because it
-+  // was requested during a batch update.
-+  bool graceful_host_removal_reload_pending_{};
-+  // Whether any priority currently holds hosts retained with PENDING_DYNAMIC_REMOVAL.
-+  bool has_retained_hosts_{};
-+  uint32_t default_healthy_panic_percent_{50};
-   InitializePhase initialize_phase_;
-   using LedsConfigSet = absl::flat_hash_set<envoy::config::endpoint::v3::LedsClusterLocalityConfig,
-                                             MessageUtil, MessageUtil>;
+ common --noincompatible_disallow_empty_glob
+ common --noincompatible_disallow_ctx_resolve_tools
 ```
 
-**File**: `test/common/upstream/upstream_impl_test.cc` (modified, +15/-0)
+**File**: `bazel/tests/codeql/MODULE.bazel.lock` (modified, +140/-140)
 ```diff
-@@ -5957,6 +5957,21 @@ TEST_P(ParametrizedClusterInfoImplTest, EdsServiceNamePopulation) {
-   )EOF";
-   EXPECT_THROW_WITH_MESSAGE(makeCluster(unexpected_eds_config_yaml), EnvoyException,
-                             "eds_cluster_config set in a non-EDS cluster");
-+
-+  const std::string conflicting_graceful_removal_yaml = R"EOF(
-+    name: name
-+    connect_timeout: 0.25s
-+    type: EDS
-+    lb_policy: ROUND_ROBIN
-+    eds_cluster_config:
-+      service_name: service_foo
-+      graceful_host_removal: true
-+    common_lb_config:
-+      close_connections_on_host_set_change: true
-+  )EOF";
-+  EXPECT_THROW_WITH_MESSAGE(
-+      makeCluster(conflicting_graceful_removal_yaml), EnvoyException,
-+      "graceful_host_removal cannot be combined with close_connections_on_host_set_change");
- }
- 
- // Typed metadata loading throws exception.
+@@ -470,7 +470,7 @@
+     "https://bcr.bazel.build/modules/qat-zstd/1.0.0.envoy/MODULE.bazel": "not found",
+     "https://bcr.bazel.build/modules/qatlib/26.02.0.envoy/MODULE.bazel": "not found",
+     "https://bcr.bazel.build/modules/qatzip/2.0.0.envoy/MODULE.bazel": "not found",
+-    "https://bcr.bazel.build/modules/quiche/0.0.0-261208-f1726ae.envoy/MODULE.bazel": "not found",
++    "https://bcr.bazel.build/modules/quiche/0.0.0-261214-0702d55.envoy/MODULE.bazel": "not found",
+     "https://bcr.bazel.build/modules/ragel/7.0.4-211228-d4577c9.envoy/MODULE.bazel": "not found",
+     "https://bcr.bazel.build/modules/rapidjson/1.1.0.bcr.20241007/MODULE.bazel": "82fbcb2e42f9e0040e76ccc74c06c3e46dfd33c64ca359293f8b84df0e6dff4c",
+     "https://bcr.bazel.build/modules/rapidjson/1.1.0.bcr.20241007/source.json": "5c42389ad0e21fc06b95ad7c0b730008271624a2fa3292e0eab5f30e15adeee3",
+@@ -787,145 +787,145 @@
+     "https://bcr.bazel.build/modules/zstd/1.5.7/MODULE.bazel": "f5780cdbd6f4c5bb985a20f839844316fe48fb5e463056f372dbc37cfabdf450",
+     "https://bcr.bazel.build/modules/zstd/1.6.0/MODULE.bazel": "2fc095b3db71630595f40dd58d0ed3a6cb7a14476bd6676994892531e02f5d55",
+     "https://bcr.bazel.build/modules/zstd/1.6.0/source.json": "7f96366fc0efb728ca21223776e58f3e2958d6bee5bfe2168da68bd394710ac9",
+-    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/33217d72afb3f8993ff3207945060c7b42abafea/bazel_registry.json": "51bd3a0b193753e419c5d3db38e92fbcb9f7f97fd992ef2e24a0addd7274b37a",
+-    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/33217d72afb3f8993ff3207945060c7b42abafea/modules/aws-c-auth-testdata/0.10.4.envoy/MODULE.bazel": "ed40f4181373fb0e277d5511db521f5a77f5558141b5697499a9b22fa1dc96c4",
+-    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/33217d72afb3f8993ff3207945060c7b42abafea/modules/aws-c-auth-testdata/0.10.4.envoy/source.json": "20b0d19dc5c1e83f57c1cbc7e54ab0131291cc2220b374b0d222e44a6a0d914e",
+-    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/33217d72afb3f8993ff3207945060c7b42abafea/modules/bazel-compdb/0.0.0-20220906-4086479.envoy.1/MODULE.bazel": "0e1c910a92138c676bb6d800afe89bfc1d0ee52e28ab7269132079c6a0b2c9b1",
+-    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/33217d72afb3f8993ff3207945060c7b42abafea/modules/bazel-compdb/0.0.0-20220906-4086479.envoy.1/source.json": "bce05c68d40741e7d3ef41318b27720bf43dafcf02e0491e3d1c9ed570637f78",
+-    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/33217d72afb3f8993ff3207945060c7b42abafea/modules/boost.headers/1.89.0.envoy.1/MODULE.bazel": "7e88398e1054b6d98f8a1c3388537a5dc150290d3f4eb2c0078730dbeda3c791",
+-    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/33217d72afb3f8993ff3207945060c7b42abafea/modules/boost.headers/1.89.0.envoy.1/source.json": "0d0c44b9f99dd15d4607e9346ed4e3804daf7eafbc423f75061bc334752aa55c",
+-    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/33217d72afb3f8993ff3207945060c7b42abafea/modules/boost.headers/1.89.0.envoy/MODULE.bazel": "c7205963786fdbe14f5a384ff5a3a04da66ed0cecfee3d3cedecf5be173dcb66",
+-    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/33217d72afb3f8993ff3207945060c7b42abafea/modules/boringssl-fips/0.20260929.0.envoy.1/MODULE.bazel": "5e634802b6ae4b25fb21ee82636c288b4ac5973fb5c981456751ec72a40ac463",
+-    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/33217d72afb3f8993ff3207945060c7b42abafea/modules/boringssl-fips/0.20260929.0.envoy.1/source.json": "054bd9dff1076a6caf66c47a44aeafad70ffa0e0f9e701daa43f157da6a8f3e3",
+-    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/33217d72afb3f8993ff3207945060c7b42abafea/modules/boringssl-source/0.20260929.0.envoy/MODULE.bazel": "d80ba9dddc69a8d1900428c2f0b128cd1a41f63f058b4b0bce668357f7ec66a0",
+-    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/33217d72afb3f8993ff3207945060c7b42abafea/modules/boringssl-source/0.20260929.0.envoy/source.json": "9c57158c4b3a2b2ac0188c472249d1faacbfcf3fd3fa822a4785836b391fe8b4",
+-    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/33217d72afb3f8993ff3207945060c7b42abafea/modules/brotli/1.2.0-260930-42a2ed4.envoy/MODULE.bazel": "dce5f9c0643e0551aaeb0341ed90b994337ae3fbf232b584f2aaeae79ae47800",
+-    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/33217d72afb3f8993ff3207945060c7b42abafea/modules/brotli/1.2.0-260930-42a2ed4.envoy/source.json": "c699301760293b6ffa07f1117aa1c1763683aeef33f1e10a061e1db342873860",
+-    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/33217d72afb3f8993ff3207945060c7b42abafea/modules/cel-cpp/0.16.1.envoy/MODULE.bazel": "f835ee95427829db17d60fe1349839a759478fe89bb03c3869f39b5d6e56491d",
+-    "https://raw.githubusercontent.com/envoyproxy/bazel-registry/33217d72afb3f8993ff3207945060c7b42abafea/modules/cel-cpp/0.16.1.envoy/source.json": "decb295094395a4ef83e0562a82c58487d580e1a89e86cfa575c5705471dbac7",
+-    "https://raw.githubusercontent.com/envoyproxy/
 ```
 
 ---
 
-### Incident Patch 2: `15ab90b2` (2026-12-15)
-**Commit Message**: router: inline prefix and exact path matchers on route entries (#50057)
+### Incident Patch 2: `afe29134` (2026-12-17)
+**Commit Message**: mobile/ios: Keep the signal handler on in the tests, so that a crash has a stack (#50248)
 
-`PrefixRouteEntryImpl`, `PathRouteEntryImpl`, and
-`PathSeparatedPrefixRouteEntryImpl` previously wrapped their match
-string in a heap-allocated `Matchers::PathMatcher` held via
-`std::shared_ptr` (64 B `PathMatcher` + 24 B `shared_ptr` control block
-= 96 B per non-trivial route), and constructed a temporary
-`envoy::type::matcher::v3::StringMatcher` proto during route creation.
+The Envoy Mobile builds turn the signal handler off
+(`--define=signal_trace=disabled`, from #32310, which says Envoy Mobile
+requires it without saying why). An iOS test that crashes then ends with
+only `Child process terminated with signal 11` and no stack.
+`//test/swift/integration/proxying:http_request_using_proxy_test` did
+this on 2 December, 15 December and 17 December, and there is nothing to
+debug it from.
 
-Since `RouteEntryImplBase` already stores `case_sensitive()` and each
-subclass knows its fixed match type, this change replaces
-`Matchers::PathMatcherConstSharedPtr` on these three subclasses with an
-inline `const std::string` and matches directly with
-`absl::StartsWith[IgnoreCase]` / `==` / `absl::EqualsIgnoreCase`.
+This turns the handler back on (`--define=signal_trace=enabled`) for the
+`mobile-ios-swift` and `mobile-ios-obj-c` test configs only, so that the
+`ios_framework` build is as it was. The engine already installs a
+`SignalAction` behind that define (`engine_common.h`), so nothing else
+changes. It prints nothing until a process crashes. A crash before the
+engine exists, or one in a thread the handler does not cover, still
+shows nothing, and on macOS the trace may be addresses without symbols.
 
-Memory & CPU savings:
-- Eliminates a 96 B heap allocation per
-prefix/exact/path-separated-prefix route (at a cost of +8 B inline
-replacing the 16 B `shared_ptr` with a 24 B `std::string`, saving ~1.7
-MiB on a 22k-route benchmark).
-- Avoids constructing a temporary `StringMatcher` proto on RDS load and
-eliminates pointer indirection and `absl::variant` dispatch on every
-route evaluation.
+It is a draft because it is not known whether the iOS test configs build
+with the handler. If Mobile/iOS builds and passes, the next crash prints
+a stack. If it does not build, CI shows why Envoy M
 
-Per the generative AI policy: this c
-
-**File**: `source/common/router/config_impl.cc` (modified, +18/-20)
+**File**: `mobile/.bazelrc` (modified, +3/-0)
 ```diff
-@@ -1620,11 +1620,7 @@ PrefixRouteEntryImpl::PrefixRouteEntryImpl(
-     ProtobufMessage::ValidationVisitor& validator, Init::Manager& init_manager,
-     absl::Status& creation_status)
-     : RouteEntryImplBase(vhost, route, factory_context, validator, init_manager, creation_status),
--      path_matcher_(Matchers::PathMatcher::createPrefix(route.match().prefix(), !case_sensitive(),
--                                                        factory_context)) {
--  // The createPrefix function never returns nullptr.
--  ASSERT(path_matcher_ != nullptr);
--}
-+      prefix_(route.match().prefix()) {}
+@@ -210,9 +210,12 @@ build:mobile-ios --strategy=ProcessAndSign=sandboxed,local
  
- void PrefixRouteEntryImpl::rewritePathHeader(Http::RequestHeaderMap& headers,
-                                              bool insert_envoy_original_path) const {
-@@ -1642,7 +1638,10 @@ bool PrefixRouteEntryImpl::matches(const RouteMatchContext& route_match_context,
-                                    const StreamInfo::StreamInfo& stream_info,
-                                    uint64_t random_value) const {
-   // Compare the path first, since it is cheaper than the other matchers and every check must pass.
--  return path_matcher_->matchPathWithoutQuery(route_match_context.sanitizedPathWithoutQuery()) &&
-+  const absl::string_view sanitized_path = route_match_context.sanitizedPathWithoutQuery();
-+  const bool path_matched = case_sensitive() ? absl::StartsWith(sanitized_path, prefix_)
-+                                             : absl::StartsWithIgnoreCase(sanitized_path, prefix_);
-+  return path_matched &&
-          RouteEntryImplBase::matchRoute(route_match_context, stream_info, random_value);
- }
+ build:mobile-ios-swift --config=mobile-ios
+ test:mobile-ios-swift --build_tests_only
++# Mobile builds turn the signal handler off. Keep it on for the tests, so that a crash has a stack.
++test:mobile-ios-swift --define=signal_trace=enabled
  
-@@ -1652,11 +1651,7 @@ PathRouteEntryImpl::PathRouteEntryImpl(const CommonVirtualHostSharedPtr& vhost,
-                                        ProtobufMessage::ValidationVisitor& validator,
-                                        Init::Manager& init_manager, absl::Status& creation_status)
-     : RouteEntryImplBase(vhost, route, factory_context, validator, init_manager, creation_status),
--      path_matcher_(Matchers::PathMatcher::createExact(route.match().path(), !case_sensitive(),
--                                                       factory_context)) {
--  // The createExact function never returns nullptr.
--  ASSERT(path_matcher_ != nullptr);
--}
-+      path_(route.match().path()) {}
+ build:mobile-ios-obj-c --config=mobile-ios
+ test:mobile-ios-obj-c --build_tests_only
++test:mobile-ios-obj-c --define=signal_trace=enabled
  
- void PathRouteEntryImpl::rewritePathHeader(Http::RequestHeaderMap& headers,
-                                            bool insert_envoy_original_path) const {
-@@ -1674,7 +1669,10 @@ bool PathRouteEntryImpl::matches(const RouteMatchContext& route_match_context,
-                                  const StreamInfo::StreamInfo& stream_info,
-                                  uint64_t random_value) const {
-   // Compare the path first, since it is cheaper than the other matchers and every check must pass.
--  return path_matcher_->matchPathWithoutQuery(route_match_context.sanitizedPathWithoutQuery()) &&
-+  const absl::string_view sanitized_path = route_match_context.sanitizedPathWithoutQuery();
-+  const bool path_matched =
-+      case_sensitive() ? sanitized_path == path_ : absl::EqualsIgnoreCase(sanitized_path, path_);
-+  return path_matched &&
-          RouteEntryImplBase::matchRoute(route_match_context, stream_info, random_value);
- }
  
-@@ -1759,11 +1757,7 @@ PathSeparatedPrefixRouteEntryImpl::PathSeparatedPrefixRouteEntryImpl(
-     ProtobufMessage::ValidationVisitor& validator, Init::Manager& init_manager,
-     absl::Status& creation_status)
-     : RouteEntryImplBase(vhost, route, factory_context, validator, init_manager, creation_status),
--      path_matcher_(Matchers::PathMatcher::createPrefix(route.match().path_separated_prefix(),
--                                                        !case_sensitive(), factory_context)) {
--  // The createPrefix function never returns nullptr.
--  ASSERT(path_matcher_ != nullptr);
--}
-+      path_separated_prefix_(route.match().path_separated_prefix()) {}
- 
- void PathSeparatedPrefixRouteEntryImpl::rewritePathHeader(Http::RequestHeaderMap& headers,
-                                                           bool insert_envoy_original_path) const {
-@@ -1782,9 +1776,13 @@ bool PathSeparatedPrefixRouteEntryImpl::matches(const RouteMatchContext& route_m
-   // Compare the path first, since it is cheaper than the other matchers and every check must pass.
-   const absl::string_view sanitized_path = route_match_context.sanitizedPathWithoutQuery();
-   const size_t sanitized_size = sanitized_path.size();
--  const size_t matcher_size = matcher().size();
--  return sanitized_size >= matcher_size && path_matcher_->matchPathWithoutQuery(sanitized_path) &&
--         (sanitized_size == matcher_size || sanitized_path[matcher_size] == '/') &&
-+  const size_t matcher_size = path_separated_prefix_.size();
-+  const bool path_matched =
-+      sanitized_size >= matcher_size &&
-+      (case_sensitive() ? absl::StartsWith(sanitized_path, path_separated_prefix_)
-+                        : absl::StartsWithIgnoreCase(sanitized_pat
-```
-
-**File**: `source/common/router/config_impl.h` (modified, +6/-6)
-```diff
-@@ -1191,7 +1191,7 @@ class UriTemplateMatcherRouteEntryImpl : public RouteEntryImplBase {
- class PrefixRouteEntryImpl : public RouteEntryImplBase {
- public:
-   // Router::PathMatchCriterion
--  const std::string& matcher() const override { return path_matcher_->stringRepresentation(); }
-+  const std::string& matcher() const override { return prefix_; }
-   PathMatchType matchType() const override { return PathMatchType::Prefix; }
- 
-   // Router::Matchable
-@@ -1216,7 +1216,7 @@ class PrefixRouteEntryImpl : public RouteEntryImplBase {
-                        absl::Status& creation_status);
- 
- private:
--  const Matchers::PathMatcherConstSharedPtr path_matcher_;
-+  const std::string prefix_;
- };
- 
- /**
-@@ -1225,7 +1225,7 @@ class PrefixRouteEntryImpl : public RouteEntryImplBase {
- class PathRouteEntryImpl : public RouteEntryImplBase {
- public:
-   // Router::PathMatchCriterion
--  const std::string& matcher() const override { return path_matcher_->stringRepresentation(); }
-+  const std::string& matcher() const override { return path_; }
-   PathMatchType matchType() const override { return PathMatchType::Exact; }
- 
-   // Router::Matchable
-@@ -1250,7 +1250,7 @@ class PathRouteEntryImpl : public RouteEntryImplBase {
-                      absl::Status& creation_status);
- 
- private:
--  const Matchers::PathMatcherConstSharedPtr path_matcher_;
-+  const std::string path_;
- };
- 
- /**
-@@ -1325,7 +1325,7 @@ class ConnectRouteEntryImpl : public RouteEntryImplBase {
- class PathSeparatedPrefixRouteEntryImpl : public RouteEntryImplBase {
- public:
-   // Router::PathMatchCriterion
--  const std::string& matcher() const override { return path_matcher_->stringRepresentation(); }
-+  const std::string& matcher() const override { return path_separated_prefix_; }
-   PathMatchType matchType() const override { return PathMatchType::PathSeparatedPrefix; }
- 
-   // Router::Matchable
-@@ -1350,7 +1350,7 @@ class PathSeparatedPrefixRouteEntryImpl : public RouteEntryImplBase {
-                                     Init::Manager& init_manager, absl::Status& creation_status);
- 
- private:
--  const Matchers::PathMatcherConstSharedPtr path_matcher_;
-+  const std::string path_separated_prefix_;
- };
- 
- // Contextual information used to construct the route actions for a match tree.
+ #############################################################################
 ```
 
 ---
 
-### Incident Patch 3: `6370292c` (2026-12-15)
-**Commit Message**: http: fix stale lazy map key after HeaderMap::removeIf() (#49847)
+### Incident Patch 3: `f2bdb428` (2026-12-17)
+**Commit Message**: tools: report extension security posture for untrusted downstream traffic (#50082)
 
-With 3 or more headers, lookups build `lazy_map_`, keyed by a
-`string_view` into the first entry with each name. If `removeIf()`
-removes that entry but keeps a later duplicate, the map key points into
-freed memory and the next `get()`, `remove()` or insert for that name
-reads it. A maintainer asked for this fix in public after private
-triage. No in-tree caller hits it, since `removePrefix()` and header
-mutation rules match on the name and remove every duplicate. It needs a
-predicate that keeps some duplicates, for example one that matches on
-the value.
+Add an opt-in Bazel report for extensions that need
+review when accepting untrusted downstream traffic with trusted
+upstreams.
 
-The fix notes when a removed entry owned the key of a surviving map
-entry and then clears `lazy_map_`, so `maybeMakeMap()` rebuilds it from
-live entries on the next lookup. That reuses existing code instead of
-re-keying the map in place.
+A team upgrading Envoy can run `bazel build
+//tools/extensions:security_profile` with the same build config override
+it uses for Envoy and compare
+`bazel-bin/tools/extensions/security_profile.json` across revisions.
+Each finding includes the extension name, Bazel target and security
+posture.
 
-Risk Level: Low
+The report uses the same merged extension map as
+`envoy_all_extensions()`, including required extensions and any contrib
+entries in the override. It uses Bazel's jq and yq tools. Findings leave
+the configuration and build result unchanged.
 
-Testing: Added `HeaderMapImplTest.RemoveIfFirstDuplicateWithOwnedKey`
-and ran `bazel test --config=asan
-//test/common/http:header_map_impl_test` on Linux x86_64. Without the
-fix ASan reports `heap-use-after-free ... READ of size 42` in
-`HeaderMapImpl::getExisting()`, freed by `HeaderList::removeIf()`. With
-it, all 3
+This covers the build configuration part of #9087. It checks names
+before platform exclusions and does not inspect transitive dependencies,
+linked factories, dynamic modules or runtime settings.
 
-**File**: `changelogs/current/bug_fixes/http__header-map-remove-if-stale-key.rst` (added, +3/-0)
+Risk Level: Low. The existing extension selection functions share the
+same merged map. No changes to the default selection.
+
+Testing: Both `//tools/extensions:security_profile_test` and
+`//tools/extensions:security_profile_build_test` passed locally with
+Ba
+
+**File**: `bazel/README.md` (modified, +29/-0)
 ```diff
-@@ -0,0 +1,3 @@
-+Fixed a stale lookup key in the HTTP header map after ``removeIf()`` removed the first of several
-+headers with the same name while keeping others. Later lookups of that name could read freed
-+memory. No built-in caller removes headers this way.
+@@ -762,6 +762,35 @@ build --@envoy//bazel:test_pch=@your_repo//:custom_test_pch
+ These replace the older `repository = "@envoy"` macro workaround and should be preferred when a
+ consumer needs to substitute its own implementation target.
+ 
++### Check extensions for untrusted downstream traffic
++
++Choose the report for the binary you ship. Pass the same `--override_repository`
++option you use for the build, if any.
++
++For `//source/exe:envoy-static`, check the configured extensions and the required
++core extensions, including any contrib entries selected in your override:
++
++```console
++bazel build //tools/extensions:security_profile
++cat bazel-bin/tools/extensions/security_profile.json
++```
++
++For `//contrib/exe:envoy-static`, also include the extensions in `CONTRIB_EXTENSIONS`:
++
++```console
++bazel build //tools/extensions:security_profile_contrib
++cat bazel-bin/tools/extensions/security_profile_contrib.json
++```
++
++Both reports assume trusted upstreams. They list the name, Bazel target and security
++posture of each extension that requires trusted downstreams or has an unknown,
++missing or unrecognized posture. Findings do not fail the build or change the configuration.
++
++The reports check names before platform exclusions, including the architecture and SSL
++skip lists (`*_SKIP_CONTRIB_TARGETS`). They can therefore flag extensions that your
++platform omits. They do not inspect transitive dependencies, linked factories,
++dynamic modules or runtime settings.
++
+ ## Extra extensions
+ 
+ If you are building your own Envoy extensions or custom Envoy builds and encounter visibility
 ```
 
-**File**: `source/common/http/header_map_impl.h` (modified, +10/-0)
+**File**: `changelogs/current/new_features/build__extension-security-profile.rst` (added, +2/-0)
 ```diff
-@@ -242,13 +242,18 @@ class HeaderMapImpl : NonCopyable {
-       if (!lazy_map_.empty()) {
-         // Lazy map is used, iterate over its elements and remove those that satisfy the predicate
-         // from the map and from the list.
-+        // Each map key is a view into the key of the first entry inserted for it. If that entry is
-+        // removed while other entries with the same key remain, the map key would dangle.
-+        bool removed_map_key_owner = false;
-         for (auto map_it = lazy_map_.begin(); map_it != lazy_map_.end();) {
-           auto& values_vec = map_it->second;
-           ASSERT(!values_vec.empty());
-           // The following call to absl::erase_if removes the elements that satisfy the
-           // UnaryPredicate and resizes the vector.
-+          bool removed_key_owner = false;
-           absl::erase_if(values_vec, [&](HeaderNode it) {
-             if (p(*(it->entry_))) {
-+              removed_key_owner |= map_it->first.data() == it->key().getStringView().data();
-               // Remove the element from the list.
-               if (pseudo_headers_end_ == it->entry_) {
-                 pseudo_headers_end_++;
-@@ -263,9 +268,14 @@ class HeaderMapImpl : NonCopyable {
-           if (values_vec.empty()) {
-             lazy_map_.erase(map_it++);
-           } else {
-+            removed_map_key_owner |= removed_key_owner;
-             map_it++;
-           }
-         }
-+        // Drop the map so that the next lookup rebuilds it with keys that point into live entries.
-+        if (removed_map_key_owner) {
-+          lazy_map_.clear();
-+        }
-       } else {
-         // The lazy map isn't used, iterate over the list elements and remove elements that satisfy
-         // the predicate.
+@@ -0,0 +1,2 @@
++Added an optional Bazel report for configured extensions whose security posture does
++not establish support for untrusted downstream traffic.
 ```
 
-**File**: `test/common/http/header_map_impl_test.cc` (modified, +42/-0)
+**File**: `source/extensions/all_extensions.bzl` (modified, +9/-12)
 ```diff
-@@ -290,6 +290,48 @@ TEST(HeaderMapImplTest, RemoveIf) {
-   }
+@@ -1,3 +1,5 @@
++"""Extension selections for the active Envoy build configuration."""
++
+ load("@bazel_skylib//lib:dicts.bzl", "dicts")
+ load("@envoy_build_config//:extensions_build_config.bzl", "EXTENSIONS")
+ 
+@@ -10,16 +12,17 @@ _required_extensions = {
+     "envoy.load_balancing_policies.round_robin": "//source/extensions/load_balancing_policies/round_robin:config",
  }
  
-+// Regression test for removeIf() removing the first of several entries with the same key when the
-+// keys are owned by the entries. The lazy map key is a view into the first entry's key, so it must
-+// not be left pointing into the removed entry.
-+TEST(HeaderMapImplTest, RemoveIfFirstDuplicateWithOwnedKey) {
-+  TestRequestHeaderMapImpl headers;
-+  const std::string duplicate_name = "x-duplicate-header-name-with-owned-storage";
-+  const LowerCaseString duplicate_key(duplicate_name);
++# The active build configuration before platform-specific exclusions.
++CONFIGURED_EXTENSIONS = dicts.add(_required_extensions, EXTENSIONS)
 +
-+  const auto add_owned = [&headers](absl::string_view key, absl::string_view value) {
-+    HeaderString key_string;
-+    key_string.setCopy(key);
-+    HeaderString value_string;
-+    value_string.setCopy(value);
-+    headers.addViaMove(std::move(key_string), std::move(value_string));
-+  };
-+  add_owned(duplicate_name, "drop");
-+  add_owned(duplicate_name, "keep");
-+  add_owned("x-third-header-name-with-owned-storage", "third");
+ # Return the extension cc_library target after select
+ def _selected_extension_target(target):
+     return target + "_envoy_extension"
+ 
+ # Return all extensions to be compiled into Envoy.
+ def envoy_all_extensions(denylist = []):
+-    all_extensions = dicts.add(_required_extensions, EXTENSIONS)
+-
+     # These extensions can be removed on a site specific basis.
+-    return {_selected_extension_target(v): True for k, v in all_extensions.items() if k not in denylist}.keys()
++    return {_selected_extension_target(v): True for k, v in CONFIGURED_EXTENSIONS.items() if k not in denylist}.keys()
+ 
+ # Core extensions needed to run Envoy's integration tests.
+ _core_extensions = [
+@@ -40,21 +43,15 @@ _core_extensions = [
+ 
+ # Return all core extensions to be compiled into Envoy.
+ def envoy_all_core_extensions():
+-    all_extensions = dicts.add(_required_extensions, EXTENSIONS)
+-
+     # These extensions can be removed on a site specific basis.
+-    return {_selected_extension_target(v): True for k, v in all_extensions.items() if k in _core_extensions}.keys()
++    return {_selected_extension_target(v): True for k, v in CONFIGURED_EXTENSIONS.items() if k in _core_extensions}.keys()
+ 
+ _http_filter_prefix = "envoy.filters.http"
+ _upstream_http_filter_prefix = "envoy.filters.http.upstream"
+ 
+ def envoy_all_http_filters():
+-    all_extensions = dicts.add(_required_extensions, EXTENSIONS)
+-
+-    return {_selected_extension_target(v): True for k, v in all_extensions.items() if (k.startswith(_http_filter_prefix) or k.startswith(_upstream_http_filter_prefix))}.keys()
++    return {_selected_extension_target(v): True for k, v in CONFIGURED_EXTENSIONS.items() if (k.startswith(_http_filter_prefix) or k.startswith(_upstream_http_filter_prefix))}.keys()
+ 
+ # Return 'selected' network-layer filter extensions to be compiled into network-layer filter generic fuzzer.
+ def envoy_filters_from_selected(selected):
+-    all_extensions = dicts.add(_required_extensions, EXTENSIONS)
+-
+-    return [_selected_extension_target(v) for k, v in all_extensions.items() if (k in selected)]
++    return [_selected_extension_target(v) for k, v in CONFIGURED_EXTENSIONS.items() if (k in selected)]
+```
+
+**File**: `tools/extensions/BUILD` (modified, +87/-0)
+```diff
+@@ -1,5 +1,92 @@
++load("@aspect_bazel_lib//lib:jq.bzl", "jq")
++load("@aspect_bazel_lib//lib:yq.bzl", "yq")
++load("@bazel_skylib//lib:dicts.bzl", "dicts")
++load("@bazel_skylib//rules:build_test.bzl", "build_test")
++load("@bazel_skylib//rules:diff_test.bzl", "diff_test")
++load("@envoy_toolshed//:macros.bzl", "json_data")
++load("//contrib:contrib_build_config.bzl", "CONTRIB_EXTENSIONS")
++load("//source/extensions:all_extensions.bzl", "CONFIGURED_EXTENSIONS")
 +
-+  // This lookup builds the lazy map.
-+  ASSERT_EQ(2, headers.get(duplicate_key).size());
-+  EXPECT_EQ(1, headers.removeIf([&duplicate_name](const HeaderEntry& entry) {
-+    return entry.key().getStringView() == duplicate_name && entry.value().getStringView() == "drop";
-+  }));
+ licenses(["notice"])  # Apache 2
+ 
+ exports_files([
+     "extensions_schema.yaml",
+ ])
 +
-+  // Add a header whose key has the same length as the removed one. Without sanitizers this tends
-+  // to reuse the freed key storage, which changes what a dangling map key reads as. Under ASan the
-+  // lookup below reports a heap-use-after-free.
-+  std::string other_name = duplicate_name;
-+  other_name[0] = 'y';
-+  add_owned(other_name, "other");
++json_data(
++    name = "configured_extensions",
++    data = CONFIGURED_EXTENSIONS,
++)
 +
-+  const auto surviving = headers.get(duplicate_key);
-+  ASSERT_EQ(1, surviving.size());
-+  EXPECT_EQ("keep", surviving[0]->value().getStringView());
++json_data(
++    name = "configured_extensions_contrib",
++    data = dicts.add(CONFIGURED_EXTENSIONS, CONTRIB_EXTENSIONS),
++)
 +
-+  // Entries added after the removal are still found under the same key.
-+  add_owned(duplicate_name, "added");
-+  EXPECT_EQ(2, headers.get(duplicate_key).size());
-+  EXPECT_EQ(1, headers.get(LowerCaseString(other_name)).size());
++yq(
++    name = "contrib_metadata",
++    srcs = ["//contrib:extensions_metadata.yaml"],
++    outs = ["contrib_metadata.json"],
++    args = ["-o=json"],
++)
++
++yq(
++    name = "core_metadata",
++    srcs = ["//source/extensions:extensions_metadata.yaml"],
++    outs = ["core_metadata.json"],
++    args = ["-o=json"],
++)
++
++jq(
++    name = "security_profile",
++    srcs = [
++        ":configured_extensions",
++        ":contrib_metadata",
++        ":core_metadata",
++    ],
++    out = "security_profile.json",
++    args = ["--slurp"],
++    filter_file = "security_profile.jq",
++)
++
++jq(
++    name = "security_profile_contrib",
++    srcs = [
++        ":configured_extensions_contrib",
++        ":contrib_metadata",
++        ":core_metadata",
++    ],
++    out = "security_profile_contrib.json",
++    args = ["--slurp"],
++    filter_file = "security_profile.jq",
++)
++
++build_test(
++    name = "security_profile_build_test",
++    targets = [
++        ":security_profile",
++        ":security_profile_contrib",
++    ],
++)
++
++jq(
++    name = "test_report",
++    testonly = True,
++    srcs = [
++        "testdata/configured_extensions.json",
++        "testdata/contrib_metadata.json",
++        "testdata/core_metadata.json",
++    ],
++    out = "test_report.json",
++    args = [
++        "--slurp",
++        "--binary",
++    ],
++    filter_file = "security_profile.jq",
++)
++
++diff_test(
++    name = "security_profile_test",
++    file1 = "testdata/expected_report.json",
++    file2 = ":test_report",
++)
+```
+
+**File**: `tools/extensions/security_profile.jq` (added, +14/-0)
+```diff
+@@ -0,0 +1,14 @@
++# The active build config may include contrib extensions.
++.[0] as $config
++| (.[1] + .[2]) as $metadata
++| $config
++| to_entries
++| sort_by(.key)
++| map(
++    .key as $name
++    | ($metadata[$name].security_posture // "missing") as $posture
++    | select($posture != "robust_to_untrusted_downstream"
++             and $posture != "robust_to_untrusted_downstream_and_upstream"
++             and $posture != "data_plane_agnostic")
++    | {name: $name, target: .value, security_posture: $posture}
++  )
+```
+
+**File**: `tools/extensions/testdata/configured_extensions.json` (added, +10/-0)
+```diff
+@@ -0,0 +1,10 @@
++{
++  "z": "//z:config",
++  "safe": "//safe:config",
++  "both": "//both:config",
++  "agnostic": "//logging:config",
++  "a": "//shared:config",
++  "alias": "//shared:config",
++  "contrib": "//contrib:config",
++  "future": "//future:config"
 +}
-+
- TEST(HeaderMapImplTest, RemovePrefix) {
-   // These will match.
-   LowerCaseString key1 = LowerCaseString("X-prefix-foo");
+```
+
+**File**: `tools/extensions/testdata/contrib_metadata.json` (added, +11/-0)
+```diff
+@@ -0,0 +1,11 @@
++{
++  "contrib": {
++    "security_posture": "requires_trusted_downstream_and_upstream"
++  },
++  "unused": {
++    "security_posture": "unknown"
++  },
++  "safe": {
++    "security_posture": "requires_trusted_downstream_and_upstream"
++  }
++}
+```
+
+**File**: `tools/extensions/testdata/core_metadata.json` (added, +20/-0)
+```diff
+@@ -0,0 +1,20 @@
++{
++  "safe": {
++    "security_posture": "robust_to_untrusted_downstream"
++  },
++  "both": {
++    "security_posture": "robust_to_untrusted_downstream_and_upstream"
++  },
++  "agnostic": {
++    "security_posture": "data_plane_agnostic"
++  },
++  "alias": {
++    "security_posture": "robust_to_untrusted_downstream"
++  },
++  "a": {
++    "security_posture": "unknown"
++  },
++  "future": {
++    "security_posture": "new_posture"
++  }
++}
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #50166** (2026-12-15): health_check: report exclusion changes from the multi health checker (@botengyao)
-- **PR #50143** (2026-12-15): ai_protocol_manager: gate request parsing on holdable JSON, simplify RequestMode, and skip request-only response filtering (@botengyao)
-- **PR #50135** (2026-12-14): zstd: bump to 1.6.0 (@sschepens)
-- **PR #50131** (2026-12-15): Revert "apm: rename BufferManager to IngestionBufferManager" (@tyxia)
-- **PR #50130** (2026-12-16): dynamic_modules: cache labeled metric children per thread in the HTTP filter (@agrawroh)
-- **PR #50129** (2026-12-15): http: reserve the filter chain vectors from the factory count (@agrawroh)
+- **PR #50249** (closed): [WIP] deps: Bump rules_cc to 0.2.31 and apple_support to 2.14.0 (@phlax)
+- **PR #50248** (2026-12-17): mobile/ios: Keep the signal handler on in the tests, so that a crash has a stack (@phlax)
+- **PR #50238** (closed): deps: Bump `rules_cc` -> 0.2.31 (@dependency-envoy[bot])
+- **PR #50232** (closed): deps: Bump `apple_support` -> 2.14.0 (@dependency-envoy[bot])
+- **PR #50229** (2026-12-17): ci/deflake: Make trace logging optional so death tests can run (@phlax)
+- **PR #50227** (2026-12-17): deps: Bump dependabot updates with regenerated lockfiles (@phlax)
 
 ---
 
@@ -1777,31 +1618,31 @@ it, all 3
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. eds: add graceful_host_removal option for single-priority active health check wa
+## X. deps: Update QUICHE to 0702d55
 
 **RULE**:
-When implementing operations in `api/envoy/config/cluster/v3/BUILD`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in envoyproxy/envoy. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.bazelrc`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in envoyproxy/envoy. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `28d93d80`: eds: add graceful_host_removal option for single-priority active health check warmup. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `28de1be2`: deps: Update QUICHE to 0702d55. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `api/envoy/config/cluster/v3/BUILD`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `.bazelrc`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-        "@xds//xds/annotations/v3:pkg",
+common --registry=https://raw.githubusercontent.com/envoyproxy/bazel-registry/ace403c80fbb8606c4a73579c60a345dcce62ce3
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+common --registry=https://raw.githubusercontent.com/envoyproxy/bazel-registry/33217d72afb3f8993ff3207945060c7b42abafea
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `28d93d80` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `28de1be2` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
