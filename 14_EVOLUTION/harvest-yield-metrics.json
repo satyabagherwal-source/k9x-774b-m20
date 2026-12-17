@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-17T08:34:02.857Z",
-  "total_cycles_completed": 18518,
-  "total_learnings_persisted": 18518,
-  "total_rules_promoted": 15766,
+  "last_updated": "2026-12-17T08:51:22.357Z",
+  "total_cycles_completed": 18521,
+  "total_learnings_persisted": 18521,
+  "total_rules_promoted": 15769,
   "history": [
-    {
-      "timestamp": "2026-12-16T16:53:52.673Z",
-      "repository": "LiquidAI/LFM3-VL-2B",
-      "learningId": "learn-huggingface-liquidai-lfm3-vl-2b",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-16T16:54:00.561Z",
-      "repository": "pubkey/rxdb",
-      "learningId": "learn-github-pubkey-rxdb",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-16T16:54:07.512Z",
-      "repository": "cilium/cilium",
-      "learningId": "learn-github-cilium-cilium",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-16T17:10:08.074Z",
       "repository": "unsloth/NVIDIA-Nemotron-3.5-Bolt-E4B-GGUF",
@@ -1403,6 +1382,27 @@
       "repository": "komi-store/komi-store",
       "learningId": "learn-github-komi-store-komi-store",
       "promotedRulesCount": 3,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-17T08:46:47.038Z",
+      "repository": "Abiray/MiniMax-H3-Image-GGUF",
+      "learningId": "learn-huggingface-abiray-minimax-h3-image-gguf",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-17T08:47:03.489Z",
+      "repository": "DNSControl/dnscontrol",
+      "learningId": "learn-github-dnscontrol-dnscontrol",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-17T08:51:22.357Z",
+      "repository": "crate-ci/typos",
+      "learningId": "learn-github-crate-ci-typos",
+      "promotedRulesCount": 2,
       "status": "PROMOTED"
     }
   ]

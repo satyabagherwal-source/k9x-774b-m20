@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-17T08:35:21.485Z",
+  "updated_at": "2026-12-17T08:52:38.382Z",
   "statistics": {
-    "total_nodes": 1049,
+    "total_nodes": 1051,
     "total_edges": 377,
     "domain_distribution": {
       "D": 515,
       "M": 1,
-      "H": 277,
+      "H": 279,
       "J": 33,
       "K": 91,
       "L": 28,
@@ -23383,6 +23383,50 @@
       ],
       "created_at": "2026-12-17T08:35:21.485Z",
       "updated_at": "2026-12-17T08:35:21.485Z"
+    },
+    "DOM-H-7B0AA086": {
+      "id": "DOM-H-7B0AA086",
+      "domain": "H",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Memory Blowup from Leaf-Directory Memoization (BUG-TYPOS-01)",
+      "summary": "`ConfigEngine::init_dir` keyed its cache by the exact parent directory of each file. For each directory, it built an entire `DirConfig`: com -> Configuration structures that require heavy compilation (like regex/glob matching tables) must never be keyed to variable leaf nodes; they m",
+      "confidence": 1,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://crate-ci-typos/crate-ci-typos-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-17T08:51:26.836Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (crate-ci-typos)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "H",
+        "Technical Construction Intelligence"
+      ],
+      "created_at": "2026-12-17T08:51:58.815Z",
+      "updated_at": "2026-12-17T08:51:58.815Z"
+    },
+    "DOM-H-0FEBD41D": {
+      "id": "DOM-H-0FEBD41D",
+      "domain": "H",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Infinite Parser Loop in Cluster Stream Parsing (BUG-TYPOS-02)",
+      "summary": "The streaming iterator called the winnow parser directly on `&mut self.input`. When parser combinators fail to consume leading whitespace be -> Stream parsers wrapping combinator logic must explicitly advance past inter-token delimiters (e.g. `trim_start()`) at the iterator boundary ",
+      "confidence": 1,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://crate-ci-typos/crate-ci-typos-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-17T08:51:26.837Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (crate-ci-typos)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "H",
+        "Technical Construction Intelligence"
+      ],
+      "created_at": "2026-12-17T08:52:38.382Z",
+      "updated_at": "2026-12-17T08:52:38.382Z"
     }
   },
   "edges": [

@@ -4,22 +4,22 @@
 {
   "source_repository": "DNSControl/dnscontrol",
   "source_url": "https://github.com/DNSControl/dnscontrol",
-  "source_version": "45083798",
+  "source_version": "24205847",
   "license": "MIT",
-  "timestamp": "2026-12-16T05:31:36.745Z",
+  "timestamp": "2026-12-17T08:47:03.814Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-dnscontrol-dnscontrol",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [DNSControl/dnscontrol](https://github.com/DNSControl/dnscontrol) (Revision: `45083798`).  
-> **License**: MIT | **Timestamp**: `2026-12-16T05:31:36.745Z`  
+> **Provenance**: Harvested from [DNSControl/dnscontrol](https://github.com/DNSControl/dnscontrol) (Revision: `24205847`).  
+> **License**: MIT | **Timestamp**: `2026-12-17T08:47:03.814Z`  
 > **Learning ID**: `learn-github-dnscontrol-dnscontrol`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `DNSControl/dnscontrol` (Commit: `45083798`)
+- **Target Repository**: `DNSControl/dnscontrol` (Commit: `24205847`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dnscontrol-dnscontrol-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/DNSControl/dnscontrol](https://github.com/DNSControl/dnscontrol))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-16T05:31:34.207Z  
+> **Harvest Timestamp**: 2026-12-17T08:46:54.166Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Infrastructure as code for DNS!
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: package.json, go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 4034 stars
+- **Stars / Engagement**: 4035 stars
 
 ---
 
@@ -668,14 +668,11 @@ func (*gcoreProvider) AuditRecords(records models.Records) []error {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #5226** (2026-12-15): **feat: make CredFields the SOT for creds parameters and generate GHA/testing files**
-  *Symptoms*: ## Summary  - Make `CredFields` the inventory of integration profile credential keys. `HideFromInit` keeps real parameters out of the interactive wizard, while `Internal` remains for wizard-only selectors. - Add a generator that creates a new profile from registered fields, validates existing profiles, and generates the workflow's domain and credential environment lists. Existing profile variable names and literal values are retained. - Remove the obsolete `CLOUDFLAREAPI_OLD` profile and `knownFailures` entries; update provider and release documentation.  ## Verification  - `go test ./...` - `go run ./build/integrationprofiles -check` - `actionlint .github/workflows/pr_integration_tests.yml` - `git diff --check` 
-  **Post-Mortem & Fix Analysis**:
-  > Oh, you beat me to it, I shouldn't have procrastinated :sob:   Anyway, thanks for fixing it!    Should I close the PR for the PowerDNS?
-  > Oh, and out of curiosity, I have noticed a lot of them don't have `Required: true`, even when it is required, like PowerDNS's url and key. I may be missing some changes to how the code works, tho.  
+- **Issue #5232** (2026-12-16): **empty**
+  *Symptoms*: <!-- ## Before submiting a pull request  Please make sure you've run the following commands from the root directory.      bin/generate-all.sh  (this runs commands like "go generate", fixes formatting, and so on)  ## Pull request title  The pull request title becomes the commit message on main and must follow Conventional Commits (the "PR: Commitlint" check enforces this). Provider-specific changes use the scope "p/PROVIDERNAME". The subject starts with a lowercase letter.  Some examples: * ci: add required GHA permissions for goreleaser * docs: fix providers with "contributor support" table * feat(p/ROUTE53): allow R53_ALIAS records to enable target health evaluation  More details can be found in CONTRIBUTING.md under "Pull request titles". !--> 
 
-- **Issue #5225** (2026-12-13): **docs: all new providers must have golden files**
-  *Symptoms*: # Issue  Golden files are no longer optional.  # Resolution  - Add a section requiring golden files - Add a section asking ppl to email Faisal and me - Other small cleanups 
+- **Issue #5231** (2026-12-16): **build(deps): bump step-security/harden-runner from 2.23.0 to 2.24.0**
+  *Symptoms*: Bumps [step-security/harden-runner](https://github.com/step-security/harden-runner) from 2.23.0 to 2.24.0. <details> <summary>Release notes</summary> <p><em>Sourced from <a href="https://github.com/step-security/harden-runner/releases">step-security/harden-runner's releases</a>.</em></p> <blockquote> <h2>v2.24.0</h2> <h2>What's Changed</h2> <ul> <li>Added Secure Registry support for the enterprise tier. Enable it through a Harden-Runner policy using <code>use-policy-store: true</code> with <code>api-key</code>, or <code>policy</code>, without adding <code>secure-registry: true</code> to the workflow. Package downloads use your organization’s Secure Registry settings.</li> <li>Improved network attribution - network activity from shell subshells is now associated with the workflow even when the intermediate shell does not execute a new binary, addressing cases where blocked connections could be misclassified as infrastructure traffic.</li> <li>Improved enterprise-tier detection reliability. Harden-Runner now defaults to the enterprise tier when the tier check is throttled or fails with a server error, preserving enterprise functionality during temporary API failures.</li> <li>Added support for job-level cache-mode restrictions. Harden-Runner skips cache operations disallowed by none or read, avoiding “cache write denied” warnings.</li> <li>Improved Linux block mode for the community tier, including support for AWS-hosted GitHub runners. Firewall rules now use the default-route 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -692,248 +689,329 @@ func (*gcoreProvider) AuditRecords(records models.Records) []error {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `2babfcec` (2026-12-15)
-**Commit Message**: fix(p/POWERDNS): fix broken PowerDNS setup in init command (#5216)
+### Incident Patch 1: `263a044c` (2026-12-16)
+**Commit Message**: build(deps): bump github/codeql-action/upload-sarif from 4.39.5 to 4.39.6 (#5230)
 
-Currently, `dnscontroll init` for PowerDNS always get stuck and crash
-with
-```
-Credential verification failed:
+Bumps
+[github/codeql-action/upload-sarif](https://github.com/github/codeql-action)
+from 4.39.5 to 4.39.6.
+<details>
+<summary>Release notes</summary>
+<p><em>Sourced from <a
+href="https://github.com/github/codeql-action/releases">github/codeql-action/upload-sarif's
+releases</a>.</em></p>
+<blockquote>
+<h2>v4.39.6</h2>
+<p>No user facing changes.</p>
+</blockquote>
+</details>
+<details>
+<summary>Changelog</summary>
+<p><em>Sourced from <a
+href="https://github.com/github/codeql-action/blob/main/CHANGELOG.md">github/codeql-action/upload-sarif's
+changelog</a>.</em></p>
+<blockquote>
+<h1>CodeQL Action Changelog</h1>
+<p>See the <a
+href="https://github.com/github/codeql-action/releases">releases
+page</a> for the relevant changes to the CodeQL CLI and language
+packs.</p>
+<h2>[UNRELEASED]</h2>
+<p>No user facing changes.</p>
+<h2>4.39.7 - 14 Dec 2026</h2>
+<ul>
+<li>This release of the CodeQL Action addresses the <a
+href="https://github.com/github/codeql-action/security/advisories/GHSA-r4rr-x8p7-qv2x">GHSA-r4rr-x8p7-qv2x</a>
+security vulnerability, which allowed registry and external repository
+tokens provided to the <co
 
-  failed verifyDNSProviderCredsReal(powerdns_primary): PowerDNS API Key is required
- ```
-As it never asks for credentials and skips to verification.
-
-(p.s. I have noticed that there are a few others providers that is also missing the field, is it intentional? Perhaps the command should tell the user `dnscontroll init` is not supported by the provider, if `CredFields` is empty, instead of silently skipping)
- 
-Anyway, thanks a lot for maintaining this project!
-
-Co-authored-by: Tom Limoncelli <[REDACTED_EMAIL]>
-
-**File**: `providers/powerdns/powerdnsProvider.go` (modified, +22/-0)
+**File**: `.github/workflows/scorecard.yml` (modified, +1/-1)
 ```diff
-@@ -33,6 +33,28 @@ func init() {
- 			"LOC:Unimplemented:Normalization within the PowerDNS API seems to be buggy, so disabled: https://github.com/PowerDNS/pdns/issues/10558",
- 		},
- 		CanAutoDNSSEC: providers.Can(),
-+		CredFields: []providers.CredsField{
-+			{
-+				Key:      "apiKey",
-+				Label:    "API Key",
-+				Help:     "PowerDNS API Key",
-+				Secret:   true,
-+				Required: true,
-+			},
-+			{
-+				Key:      "apiUrl",
-+				Label:    "API URL",
-+				Help:     "PowerDNS API URL",
-+				Required: true,
-+			},
-+			{
-+				Key:      "serverName",
-+				Label:    "Server Name",
-+				Help:     "PowerDNS Server ID, usually localhost",
-+				Default:  "localhost",
-+				Required: true,
-+			},
-+		},
- 	})
- }
+@@ -76,6 +76,6 @@ jobs:
+ 
+       # Upload the results to GitHub's code scanning dashboard.
+       - name: "Upload to code-scanning"
+-        uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
++        uses: github/codeql-action/upload-sarif@819595899d1cfe1cc8699600736abce75d59edb3 # v4.39.6
+         with:
+           sarif_file: results.sarif
+\ No newline at end of file
+```
+
+---
+
+### Incident Patch 2: `24205847` (2026-12-16)
+**Commit Message**: build(deps): bump step-security/harden-runner from 2.23.0 to 2.24.0 (#5231)
+
+Bumps
+[step-security/harden-runner](https://github.com/step-security/harden-runner)
+from 2.23.0 to 2.24.0.
+<details>
+<summary>Release notes</summary>
+<p><em>Sourced from <a
+href="https://github.com/step-security/harden-runner/releases">step-security/harden-runner's
+releases</a>.</em></p>
+<blockquote>
+<h2>v2.24.0</h2>
+<h2>What's Changed</h2>
+<ul>
+<li>Added Secure Registry support for the enterprise tier. Enable it
+through a Harden-Runner policy using <code>use-policy-store: true</code>
+with <code>api-key</code>, or <code>policy</code>, without adding
+<code>secure-registry: true</code> to the workflow. Package downloads
+use your organization’s Secure Registry settings.</li>
+<li>Improved network attribution - network activity from shell subshells
+is now associated with the workflow even when the intermediate shell
+does not execute a new binary, addressing cases where blocked
+connections could be misclassified as infrastructure traffic.</li>
+<li>Improved enterprise-tier detection reliability. Harden-Runner now
+defaults to the enterprise tier when the tier check is throttled or
+fails with a server error, preser
+
+**File**: `.github/workflows/fuzzing.yml` (modified, +1/-1)
+```diff
+@@ -27,7 +27,7 @@ jobs:
+         target: [FuzzConfigJSON, FuzzTXTQuoted]
+     steps:
+       - name: Harden the runner (Audit all outbound calls)
+-        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
++        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+         with:
+           egress-policy: audit
+ 
+```
+
+**File**: `.github/workflows/scorecard.yml` (modified, +1/-1)
+```diff
+@@ -36,7 +36,7 @@ jobs:
+ 
+     steps:
+       - name: Harden the runner (Audit all outbound calls)
+-        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
++        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+         with:
+           egress-policy: audit
  
 ```
 
 ---
 
-### Incident Patch 2: `75caee26` (2026-12-15)
-**Commit Message**: fix(CAA_BUILDER): reject an issue string other than none (#5219)
+### Incident Patch 3: `40f53245` (2026-12-16)
+**Commit Message**: fix(p/EASYNAME): support accounts with more than 50 domains (#5229)
 
-<!--
-## Before submiting a pull request
+## Bugs
 
-Please make sure you've run the following commands from the root
-directory.
+On an account with 318 managed domains, `dnscontrol preview` failed for
+most domains using the EASYNAME registrar with:
 
-    bin/generate-all.sh
+    the domain X was not found in the easyname account
 
-(this runs commands like "go generate", fixes formatting, and so on)
+There were two causes in `providers/easyname/api.go`:
 
-## Pull request title
+1. **No pagination.** `fetchDomainList` called `GET
+https://api.easyname.com/domain` once. The API returns at most 50
+domains per request, so only the first
+page was ever loaded (303 of 318 domains failed).
+2. **Partial list visible to concurrent lookups.** Zones are checked
+concurrently. `fetchDomainList` assigned `c.domains` *before* filling
+it, and
+`getDomain` had no locking, so lookups that ran while the list was being
+fetched saw a partial or empty map and failed. With pagination alone,
+223 of 318
+domains still failed.
 
-The pull request title becomes the commit message on main and must
-follow Conventional Commits (the "PR: Commitlint" check enforces this).
-Provider-specific changes use the scope "p/PROVIDERNAME". The subject
-starts with a lowercase letter.
+## Fix
 
-Some examples:
-* ci: add required GHA permissions for goreleaser
-* docs: fix providers with "contributor support" table
-* feat(p/ROUTE53): allow R53_ALIAS records to enable target health
-evaluation
+- Page through the list with `offset`/`limit` (as easyname's PHP SDK
+does, `listDomain` in `src/Easyname/RestApi/Client.php`), 50 per
+request. Stop on an
+empty page, or when the first ID of a page repeats (in case the server
+ignores `offset`), with a hard cap on the offset as a safety net.
+- Build the complete list first and only then assign `c.doma
 
-More details can be found in CONTRIBUTING.md under "Pull request
-titles".
-!-->
-
-`CAA_BUILDER`'s `issue`, `issuewild`, `issuevmc` and `issuemail` take a
-list of strings or the string `"none"` (the docs and the types, as #4339
-set them). Any other string is accepted by the builder and walked as if
-it were a list, one character at a time, so
-
-```javascript
-CAA_BUILDER({ issue: "letsencrypt.org" })
-```
-
-builds, reading the `for` loop over `value.issue`, one
-
-**File**: `pkg/js/helpers.js` (modified, +11/-0)
+**File**: `providers/easyname/api.go` (modified, +32/-9)
 ```diff
-@@ -1605,6 +1605,17 @@ function CAA_BUILDER(value) {
-     if (value.issuevmc && value.issuevmc == "none") value.issuevmc = [";"];
-     if (value.issuemail && value.issuemail == "none") value.issuemail = [";"];
- 
-+    var caaListTags = ["issue", "issuewild", "issuevmc", "issuemail"];
-+    for (var i = 0; i < caaListTags.length; i++) {
-+        if (typeof value[caaListTags[i]] === "string") {
-+            throw (
-+                "CAA_BUILDER " +
-+                caaListTags[i] +
-+                " must be a list of strings or 'none'"
-+            );
-+        }
-+    }
-+
-     if (
-         (!value.issue &&
-             !value.issuewild &&
-```
-
-**File**: `pkg/js/js_test.go` (modified, +25/-0)
-```diff
-@@ -343,3 +343,28 @@ func TestDKIMBuilderNote(t *testing.T) {
- 		})
- 	}
+@@ -116,6 +116,8 @@ func (c *easynameProvider) updateNameservers(nss []string, domain int) error {
  }
+ 
+ func (c *easynameProvider) getDomain(domain string) (easynameDomain, error) {
++	c.mu.Lock()
++	defer c.mu.Unlock()
+ 	if c.domains == nil {
+ 		if err := c.fetchDomainList(); err != nil {
+ 			return easynameDomain{}, err
+@@ -129,16 +131,37 @@ func (c *easynameProvider) getDomain(domain string) (easynameDomain, error) {
+ 	return d, nil
+ }
+ 
+-func (c *easynameProvider) fetchDomainList() error {
+-	c.domains = map[string]easynameDomain{}
+-	domains := easynameDomainList{}
+-	if err := c.request("GET", "https://api.easyname.com/domain", &bytes.Buffer{}, &domains); err != nil {
+-		return err
+-	}
++const (
++	// domainListPageSize is the maximum number of domains the easyname API
++	// returns per request.
++	domainListPageSize = 50
++	// domainListMaxOffset is a safety cap so a misbehaving API cannot make
++	// fetchDomainList loop forever.
++	domainListMaxOffset = 100000
++)
+ 
+-	for _, domain := range domains.Domains {
+-		c.domains[domain.Domain] = domain
++// fetchDomainList loads all domains of the account. It builds the complete
++// list before assigning c.domains, so callers never see a partial list.
++// Callers must hold c.mu.
++func (c *easynameProvider) fetchDomainList() error {
++	all := map[string]easynameDomain{}
++	prevFirst := -1
++	for offset := 0; offset < domainListMaxOffset; offset += domainListPageSize {
++		domains := easynameDomainList{}
++		uri := fmt.Sprintf("https://api.easyname.com/domain?offset=%d&limit=%d", offset, domainListPageSize)
++		if err := c.request("GET", uri, &bytes.Buffer{}, &domains); err != nil {
++			return err
++		}
++		// Stop at the end of the list, or if the server ignores offset and
++		// returns the same page again.
++		if len(domains.Domains) == 0 || domains.Domains[0].ID == prevFirst {
++			break
++		}
++		prevFirst = domains.Domains[0].ID
++		for _, domain := range domains.Domains {
++			all[domain.Domain] = domain
++		}
+ 	}
+-
++	c.domains = all
+ 	return nil
+ }
+```
+
+**File**: `providers/easyname/api_paging_test.go` (added, +91/-0)
+```diff
+@@ -0,0 +1,91 @@
++package easyname
 +
-+// TestCAABuilderValues checks that an issue* option given as a string other
-+// than "none" is rejected instead of being split into one record per character.
-+func TestCAABuilderValues(t *testing.T) {
-+	tests := []struct{ desc, opts, wantErr string }{
-+		{"issue list", `{issue:["letsencrypt.org"]}`, ""},
-+		{"issue none", `{issue:"none"}`, ""},
-+		{"issue string", `{issue:"letsencrypt.org"}`, "CAA_BUILDER issue must be a list of strings or 'none'"},
-+		{"issuewild string", `{issue:["letsencrypt.org"],issuewild:"letsencrypt.org"}`, "CAA_BUILDER issuewild must be a list of strings or 'none'"},
-+		{"issuevmc string", `{issuevmc:"digicert.com"}`, "CAA_BUILDER issuevmc must be a list of strings or 'none'"},
-+		{"issuemail string", `{issuemail:"letsencrypt.org"}`, "CAA_BUILDER issuemail must be a list of strings or 'none'"},
-+	}
-+	for _, tst := range tests {
-+		t.Run(tst.desc, func(t *testing.T) {
-+			script := `D("foo.com","none",CAA_BUILDER(` + tst.opts + `))`
-+			_, err := ExecuteJavascriptString([]byte(script), true, nil)
-+			switch {
-+			case tst.wantErr == "" && err != nil:
-+				t.Fatalf("Expected no error but found: %v", err)
-+			case tst.wantErr != "" && (err == nil || !strings.Contains(err.Error(), tst.wantErr)):
-+				t.Fatalf("Expected error %q but found: %v", tst.wantErr, err)
-+			}
-+		})
-+	}
++import (
++	"fmt"
++	"io"
++	"net/http"
++	"strconv"
++	"strings"
++	"sync"
++	"testing"
++)
++
++// fakeDomainAPI serves the easyname domain list endpoint from memory.
++type fakeDomainAPI struct {
++	total        int  // number of domains in the account
++	pageCap      int  // maximum page size the server will return
++	ignoreParams bool // ignore offset/limit and always return the first page
 +}
-```
-
----
-
-### Incident Patch 3: `4d11dca4` (2026-12-15)
-**Commit Message**: fix(DMARC_BUILDER): write pct=0 instead of dropping it (#5218)
-
-<!--
-## Before submiting a pull request
-
-Please make sure you've run the following commands from the root
-directory.
-
-    bin/generate-all.sh
-
-(this runs commands like "go generate", fixes formatting, and so on)
-
-## Pull request title
-
-The pull request title becomes the commit message on main and must
-follow Conventional Commits (the "PR: Commitlint" check enforces this).
-Provider-specific changes use the scope "p/PROVIDERNAME". The subject
-starts with a lowercase letter.
-
-Some examples:
-* ci: add required GHA permissions for goreleaser
-* docs: fix providers with "contributor support" table
-* feat(p/ROUTE53): allow R53_ALIAS records to enable target health
-evaluation
-
-More details can be found in CONTRIBUTING.md under "Pull request
-titles".
-!-->
-
-`DMARC_BUILDER({policy: "reject", percent: 0})` builds `v=DMARC1;
-p=reject`. The builder tests `if (value.percent)`, so `0` is taken as
-unset and the `pct=` tag is left out, although the docs describe
-`percent` as an integer from 0 to 100.
-
-The two records mean different things to a receiver that follows RFC
-7489. Section 6.3 defines `pct` as a "plain-text integer between 0 an
-
-**File**: `pkg/js/helpers.js` (modified, +1/-1)
-```diff
-@@ -2014,7 +2014,7 @@ function DMARC_BUILDER(value) {
-     }
- 
-     // Percentage
--    if (value.percent) {
-+    if (value.percent !== undefined && value.percent !== null) {
-         record.push("pct=" + value.percent);
-         console.log("WARNING: DMARC pct tag depracated.");
-     }
-```
-
-**File**: `pkg/js/js_test.go` (modified, +22/-0)
-```diff
-@@ -246,6 +246,28 @@ func TestDMARCBuilderValues(t *testing.T) {
- 	}
- }
- 
-+// TestDMARCBuilderPercent checks that percent: 0 is written as pct=0, as the
-+// docs allow (0-100), instead of being dropped.
-+func TestDMARCBuilderPercent(t *testing.T) {
-+	tests := []struct{ desc, opts, want string }{
-+		{"no percent", `{policy:"reject"}`, "v=DMARC1; p=reject"},
-+		{"percent 0", `{policy:"reject",percent:0}`, "v=DMARC1; p=reject; pct=0"},
-+		{"percent 50", `{policy:"reject",percent:50}`, "v=DMARC1; p=reject; pct=50"},
++
++func (f *fakeDomainAPI) RoundTrip(r *http.Request) (*http.Response, error) {
++	off, _ := strconv.Atoi(r.URL.Query().Get("offset"))
++	lim, _ := strconv.Atoi(r.URL.Query().Get("limit"))
++	if f.ignoreParams {
++		off, lim = 0, f.pageCap
 +	}
-+	for _, tst := range tests {
-+		t.Run(tst.desc, func(t *testing.T) {
-+			script := `D("foo.com","none",DMARC_BUILDER(` + tst.opts + `))`
-+			conf, err := ExecuteJavascriptString([]byte(script), true, nil)
-+			if err != nil {
-+				t.Fatal(err)
++	if lim > f.pageCap {
++		lim = f.pageCap
++	}
++	var items []string
++	for i := off; i < off+lim && i < f.total; i++ {
++		items = append(items, fmt.Sprintf(`{"id":%d,"domain":"d%d.com"}`, i, i))
++	}
++	body := `{"status":{"type":"success"},"data":[` + strings.Join(items, ",") + `]}`
++	return &http.Response{StatusCode: http.StatusOK, Body: io.NopCloser(strings.NewReader(body)), Header: http.Header{}}, nil
++}
++
++// useFakeDomainAPI routes the provider's HTTP requests to api for the rest of the test.
++func useFakeDomainAPI(t *testing.T, api *fakeDomainAPI) {
++	t.Helper()
++	old := http.DefaultTransport
++	http.DefaultTransport = api
++	t.Cleanup(func() { http.DefaultTransport = old })
++}
++
++func TestFetchDomainListPaging(t *testing.T) {
++	tests := []struct {
++		name string
++		api  fakeDomainAPI
++		want int
++	}{
++		{"many pages, last page partial", fakeDomainAPI{total: 583, pageCap: 50}, 583},
++		{"exact multiple of page size", fakeDomainAPI{total: 100, pageCap: 50}, 100},
++		{"empty account", fakeDomainAPI{total: 0, pageCap: 50}, 0},
++		{"server ignores offset/limit", fakeDomainAPI{total: 583, pageCap: 50, ignoreParams: true}, 50},
++	}
++	for _, tt := range tests {
++		t.Run(tt.name, func(t *testing.T) {
++			useFakeDomainAPI(t, &tt.api)
++			c := &easynameProvider{}
++			if err := c.fetchDomainList(); err != nil {
++				t.Fatalf("fetchDomainList() error: %v", err)
 +			}
-+			if got := conf.Domains[0].Records[0].GetTargetTXTJoined(); got != tst.want {
-+				t.Fatalf("Expected %q but found %q", tst.want, got)
++			if got := len(c.domains); got != tt.want {
++				t.Errorf("got %d domains, want %d", got, tt.want)
 +			}
 +		})
 +	}
 +}
 +
- func TestLOCBuilderDDCoordinates(t *testing.T) {
- 	tests := []struct{ desc, opts, want, wantErr string }{
- 		{"zero coordinates", `{label:"origin",x:0,y:0,alt:0}`, "00 00 0.000 S 00 00 0.000 W 0m 0.00m 0.00m 0.00m", ""},
++// TestGetDomainConcurrent checks that lookups running while the domain list
++// is being fetched wait for the complete list instead of failing.
++func TestGetDomainConcurrent(t *testing.T) {
++	const total = 583
++	useFakeDomainAPI(t, &fakeDomainAPI{total: total, pageCap: 50})
++	c := &easynameProvider{}
++
++	var wg sync.WaitGroup
++	errs := make(chan error, total)
++	for i := range total {
++		wg.Go(func() {
++			if _, err := c.getDomain(fmt.Sprintf("d%d.com", i)); err != nil {
++				errs <- err
++			}
++		})
++	}
++	wg.Wait()
++	close(errs)
++	for err := range errs {
++		t.Error(err)
++	}
++}
+```
+
+**File**: `providers/easyname/easynameProvider.go` (modified, +2/-0)
+```diff
+@@ -6,6 +6,7 @@ import (
+ 	"fmt"
+ 	"sort"
+ 	"strings"
++	"sync"
+ 
+ 	"github.com/DNSControl/dnscontrol/v5/models"
+ 	"github.com/DNSControl/dnscontrol/v5/pkg/providers"
+@@ -16,6 +17,7 @@ type easynameProvider struct {
+ 	apiauth  string
+ 	signSalt string
+ 	domains  map[string]easynameDomain
++	mu       sync.Mutex // guards domains; zones are checked concurrently
+ }
+ 
+ func init() {
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5232** (closed): empty (@TomOnTime)
+- **PR #5231** (2026-12-16): build(deps): bump step-security/harden-runner from 2.23.0 to 2.24.0 (@dependabot[bot])
+- **PR #5230** (2026-12-16): build(deps): bump github/codeql-action/upload-sarif from 4.39.5 to 4.39.6 (@dependabot[bot])
+- **PR #5229** (2026-12-16): fix(p/EASYNAME): support accounts with more than 50 domains (@deadRabbit92)
 - **PR #5226** (2026-12-15): feat: make CredFields the SOT for creds parameters and generate GHA/testing files (@TomOnTime)
 - **PR #5225** (2026-12-13): docs: all new providers must have golden files (@TomOnTime)
-- **PR #5223** (2026-12-13): fix(p/BIND): stop masking --bindserial to 16 bits (@pacocartones)
-- **PR #5222** (2026-12-13): fix(mustbe): return the value when Uint16 is given a non-negative int16 (@chicks-net)
-- **PR #5221** (2026-12-15): test: add unit tests for pkg/mustbe and pkg/credsfile (@chicks-net)
-- **PR #5220** (2026-12-15): perf(p/QUESTELDOMAINS): read open jobs and change requests with the record sets (@andreassollnet)
 
 ---
 
@@ -953,52 +1031,31 @@ The two records mean different things to a receiver that follows RFC
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. p/POWERDNS): fix broken PowerDNS setup in init command
+## X. build(deps): bump github/codeql-action/upload-sarif from 4.39.5 to 4.39.6
 
 **RULE**:
-When implementing operations in `providers/powerdns/powerdnsProvider.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in DNSControl/dnscontrol. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/scorecard.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in DNSControl/dnscontrol. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `2babfcec`: p/POWERDNS): fix broken PowerDNS setup in init command. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `263a044c`: build(deps): bump github/codeql-action/upload-sarif from 4.39.5 to 4.39.6. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `providers/powerdns/powerdnsProvider.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/scorecard.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-		CredFields: []providers.CredsField{
-			{
-				Key:      "apiKey",
-				Label:    "API Key",
-				Help:     "PowerDNS API Key",
-				Secret:   true,
-				Required: true,
-			},
-			{
-				Key:      "apiUrl",
-				Label:    "API URL",
-				Help:     "PowerDNS API URL",
-				Required: true,
-			},
-			{
-				Key:      "serverName",
-				Label:    "Server Name",
-				Help:     "PowerDNS Server ID, usually localhost",
-				Default:  "localhost",
-				Required: true,
-			},
-		},
+        uses: github/codeql-action/upload-sarif@819595899d1cfe1cc8699600736abce75d59edb3 # v4.39.6
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+        uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `2babfcec` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `263a044c` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

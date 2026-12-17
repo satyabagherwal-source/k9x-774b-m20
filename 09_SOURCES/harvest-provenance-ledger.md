@@ -19720,3 +19720,8 @@ Every entry in this ledger must capture:
 | `learn-github-komi-store-komi-store` | `https://github.com/komi-store/komi-store` | `efda5302` | Multi-dimensional audit evidence | 2026-12-17T08:34:02.851Z |
 | `learn-dom-j-e6d96751` | `project://hf-conceptcountry-qwen-concept-27b` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-conceptcountry-qwen-concept-27b-learnings.md` | 2026-12-17T08:34:39.052Z |
 | `learn-dom-j-9e511092` | `project://komi-store-komi-store` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/komi-store-komi-store-learnings.md` | 2026-12-17T08:35:21.491Z |
+| `learn-huggingface-abiray-minimax-h3-image-gguf` | `https://huggingface.co/Abiray/MiniMax-H3-Image-GGUF` | `hf-abiray-` | Multi-dimensional audit evidence | 2026-12-17T08:46:47.032Z |
+| `learn-github-dnscontrol-dnscontrol` | `https://github.com/DNSControl/dnscontrol` | `24205847` | Multi-dimensional audit evidence | 2026-12-17T08:47:03.484Z |
+| `learn-github-crate-ci-typos` | `https://github.com/crate-ci/typos` | `72fe4e96` | Multi-dimensional audit evidence | 2026-12-17T08:51:22.352Z |
+| `learn-dom-h-7b0aa086` | `project://crate-ci-typos` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/crate-ci-typos-learnings.md` | 2026-12-17T08:51:58.819Z |
+| `learn-dom-h-0febd41d` | `project://crate-ci-typos` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/crate-ci-typos-learnings.md` | 2026-12-17T08:52:38.385Z |

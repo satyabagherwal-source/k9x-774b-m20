@@ -5413,10 +5413,10 @@
     "repository": "DNSControl/dnscontrol",
     "platform": "github",
     "sourceUrl": "https://github.com/DNSControl/dnscontrol",
-    "sourceVersion": "45083798",
+    "sourceVersion": "24205847",
     "license": "MIT",
-    "contentHash": "bf9975b57b7a721f177e2ef6c8ff0edbe6f0a0a58e64131fe08265cd4bef034d",
-    "lastHarvestedAt": "2026-12-16T05:31:36.280Z",
+    "contentHash": "de922d73e74e658fa05970f0284ca0de5485a78d5925d86d67cd462504bcab09",
+    "lastHarvestedAt": "2026-12-17T08:47:03.484Z",
     "learningId": "learn-github-dnscontrol-dnscontrol"
   },
   "ydb-platform-ydb": {
@@ -7073,10 +7073,10 @@
     "repository": "crate-ci/typos",
     "platform": "github",
     "sourceUrl": "https://github.com/crate-ci/typos",
-    "sourceVersion": "60a2afea",
+    "sourceVersion": "72fe4e96",
     "license": "Apache-2.0",
-    "contentHash": "45607530316a00815c77987e9fd6a554fc24ce7cb135a9941c12539d5c9e09b6",
-    "lastHarvestedAt": "2026-12-03T07:36:38.308Z",
+    "contentHash": "b28edab7c5e09366dfcf36a1b6fdf33b348771d6e417c1f40c0233f626f00e8b",
+    "lastHarvestedAt": "2026-12-17T08:51:22.352Z",
     "learningId": "learn-github-crate-ci-typos"
   },
   "emberstack-kubernetes-reflector": {
@@ -12605,8 +12605,8 @@
     "sourceUrl": "https://huggingface.co/Abiray/MiniMax-H3-Image-GGUF",
     "sourceVersion": "hf-abiray-minimax-h3-image-gguf",
     "license": "Open-Source",
-    "contentHash": "d2e929b282dc0486a6eef2da7f1bb01dd76d52206c550b0fd6da4985699fafac",
-    "lastHarvestedAt": "2026-12-09T03:58:28.126Z",
+    "contentHash": "8bfa32eb68d39a3e9cead216b1161a8fda10836671cdd3d26561d01745820671",
+    "lastHarvestedAt": "2026-12-17T08:46:47.032Z",
     "learningId": "learn-huggingface-abiray-minimax-h3-image-gguf"
   },
   "tencent-loopforge": {

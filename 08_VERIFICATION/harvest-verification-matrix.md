@@ -19687,3 +19687,8 @@
 | `CYCLE-20261217-YZTO` | `2026-12-17T08:34:02.844Z` | `komi-store/komi-store` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14567, Rule 14568, Rule 14569` | Yes (`2991e004...`) |
 | `CYCLE-2026-12-17-PROJ-EVOLVE` | `2026-12-17T08:34:39.052Z` | `hf-conceptcountry-qwen-concept-27b` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-J-E6D96751` [Domain J] | Yes (`13975cbf...`) |
 | `CYCLE-2026-12-17-PROJ-EVOLVE` | `2026-12-17T08:35:21.491Z` | `komi-store-komi-store` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-J-9E511092` [Domain J] | Yes (`9f76faa2...`) |
+| `CYCLE-20261217-FDH0` | `2026-12-17T08:46:47.028Z` | `Abiray/MiniMax-H3-Image-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-abiray-minimax-h3-image-gguf-learnings.md` | Yes (`8bfa32eb...`) |
+| `CYCLE-20261217-FQ60` | `2026-12-17T08:47:03.480Z` | `DNSControl/dnscontrol` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14570` | Yes (`de922d73...`) |
+| `CYCLE-20261217-L9WR` | `2026-12-17T08:51:22.347Z` | `crate-ci/typos` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14571, Rule 14572` | Yes (`b28edab7...`) |
+| `CYCLE-2026-12-17-PROJ-EVOLVE` | `2026-12-17T08:51:58.819Z` | `crate-ci-typos` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-7B0AA086` [Domain H] | Yes (`65ba5abd...`) |
+| `CYCLE-2026-12-17-PROJ-EVOLVE` | `2026-12-17T08:52:38.385Z` | `crate-ci-typos` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-0FEBD41D` [Domain H] | Yes (`503b76ec...`) |

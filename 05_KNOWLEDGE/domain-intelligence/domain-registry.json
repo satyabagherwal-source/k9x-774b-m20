@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-17T08:35:25.500Z",
-  "total_records": 4276,
+  "last_updated": "2026-12-17T08:52:45.917Z",
+  "total_records": 4280,
   "domains": {
     "A": {
       "total": 46,
@@ -2402,7 +2402,7 @@
       ]
     },
     "H": {
-      "total": 1155,
+      "total": 1159,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -3558,7 +3558,11 @@
         "domain_intelligence-technical-construction-intelligence-conceptcountry-qwen-concept-27b-core-invaria",
         "domain_intelligence-technical-construction-intelligence-komi-store-komi-store-core-invariants",
         "domain_intelligence-technical-construction-intelligence-hf-conceptcountry-qwen-concept-27b-learnings",
-        "domain_intelligence-technical-construction-intelligence-komi-store-komi-store-learnings-core-invaria"
+        "domain_intelligence-technical-construction-intelligence-komi-store-komi-store-learnings-core-invaria",
+        "domain_intelligence-technical-construction-intelligence-crate-ci-typos-core-invariants",
+        "DOM-H-7B0AA086",
+        "DOM-H-0FEBD41D",
+        "domain_intelligence-technical-construction-intelligence-crate-ci-typos-learnings-core-invariants"
       ]
     },
     "I": {
@@ -23065,8 +23069,8 @@
       "title": "Research & Knowledge Intelligence: Abiray/MiniMax-H3-Image-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-abiray-minimax-h3-image-gguf-research-knowledge-intelligence-abiray-minimax-h.md",
       "repository": "Abiray/MiniMax-H3-Image-GGUF",
-      "content_hash": "3c08ebc4ee7db9eae8504dc32968cfb7d7c4bad51f7fb7d70e49dfd622f6bdc8",
-      "created_at": "2026-12-09T03:58:28.488Z"
+      "content_hash": "7a4d35ae6c6733307d6cff1997922fc8964d3d21b8a470587877d4f07f7de4d9",
+      "created_at": "2026-12-17T08:46:47.371Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomi-research-xiaomi-ocr-0-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomi-research-xiaomi-ocr-0-core-invariants",
@@ -23143,8 +23147,8 @@
       "title": "Research & Knowledge Intelligence: hf-abiray-minimax-h3-image-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-abiray-minimax-h3-image-gguf-learnings-research-knowledge-intelligence-hf-abi.md",
       "repository": "hf-abiray-minimax-h3-image-gguf-learnings",
-      "content_hash": "48c3ccd90d32b842eadf4eb96a4acf1a47111d3511960d3d6f03e0a34399952a",
-      "created_at": "2026-12-09T03:58:53.706Z"
+      "content_hash": "6a7e904aa4b90e28b93a39cfa4146ad5260c366ee29728efd0e6a9885ba378db",
+      "created_at": "2026-12-17T08:52:43.540Z"
     },
     "DOM-D-29746EF6": {
       "record_id": "DOM-D-29746EF6",
@@ -32941,8 +32945,8 @@
       "title": "Technical Construction Intelligence: DNSControl/dnscontrol Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-dnscontrol-dnscontrol-technical-construction-intelligence-dnscontrol-dnscontrol-.md",
       "repository": "DNSControl/dnscontrol",
-      "content_hash": "fa807baf9c7432dfa3751c973e05edda021db4174ab54f22b748a2b680a553c5",
-      "created_at": "2026-12-09T12:38:31.417Z"
+      "content_hash": "36a82dada2a7c8b01f494073e5580d04d5409aa5a3342e9012abc353f6febf74",
+      "created_at": "2026-12-17T08:47:04.083Z"
     },
     "domain_intelligence-technical-construction-intelligence-dnscontrol-dnscontrol-learnings-core-invaria": {
       "record_id": "domain_intelligence-technical-construction-intelligence-dnscontrol-dnscontrol-learnings-core-invaria",
@@ -32950,8 +32954,8 @@
       "title": "Technical Construction Intelligence: dnscontrol-dnscontrol-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-dnscontrol-dnscontrol-learnings-technical-construction-intelligence-dnscontrol-d.md",
       "repository": "dnscontrol-dnscontrol-learnings",
-      "content_hash": "df9ce353ffb1b8cda28e9074e8dd6a7ec7c41aac05ee4513daf6b5ba16e4348f",
-      "created_at": "2026-12-07T09:51:10.903Z"
+      "content_hash": "245c4c7c0c2eb64e8f3fa6b56aa4e289b97dda417ae0066afafe8c49e70d6c96",
+      "created_at": "2026-12-17T08:52:45.917Z"
     },
     "DOM-H-CC987E5F": {
       "record_id": "DOM-H-CC987E5F",
@@ -76540,6 +76544,92 @@
       "repository": "komi-store-komi-store-learnings",
       "content_hash": "1ec701486d7579ed68caa532f4b0bb9dc74afe6f6417c824f270e92ae6bd07d1",
       "created_at": "2026-12-17T08:35:23.462Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-crate-ci-typos-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-crate-ci-typos-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: crate-ci/typos Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-crate-ci-typos-technical-construction-intelligence-crate-ci-typos-core-invariant.md",
+      "repository": "crate-ci/typos",
+      "content_hash": "72f1bb668089b2de8e624efeacb52b0b3ee2e8a0c1859c2b0b171fd459bc3ce3",
+      "created_at": "2026-12-17T08:51:23.210Z"
+    },
+    "DOM-H-7B0AA086": {
+      "record_id": "DOM-H-7B0AA086",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [],
+      "title": "Memory Blowup from Leaf-Directory Memoization (BUG-TYPOS-01)",
+      "content": "Configuration structures that require heavy compilation (like regex/glob matching tables) must never be keyed to variable leaf nodes; they must be keyed to the discrete configuration source root.",
+      "content_hash": "65ba5abddd4aa5cd3aa3f55f5060f797ba1f5255b9e0e0c99139be929f3f2641",
+      "summary": "`ConfigEngine::init_dir` keyed its cache by the exact parent directory of each file. For each directory, it built an entire `DirConfig`: com -> Configuration structures that require heavy compilation (like regex/glob matching tables) must never be keyed to variable leaf nodes; they m",
+      "provenance": {
+        "source_uri": "project://crate-ci-typos/crate-ci-typos-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-17T08:51:26.836Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (crate-ci-typos)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Issue #926, PR #1663."
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-17T08:51:58.759Z"
+    },
+    "DOM-H-0FEBD41D": {
+      "record_id": "DOM-H-0FEBD41D",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [],
+      "title": "Infinite Parser Loop in Cluster Stream Parsing (BUG-TYPOS-02)",
+      "content": "Stream parsers wrapping combinator logic must explicitly advance past inter-token delimiters (e.g. `trim_start()`) at the iterator boundary to prevent zero-consumption spin loops.",
+      "content_hash": "503b76eca3598aeaeaef5a189b645dec345fcc2406f204cef1b824f1f7d3ba83",
+      "summary": "The streaming iterator called the winnow parser directly on `&mut self.input`. When parser combinators fail to consume leading whitespace be -> Stream parsers wrapping combinator logic must explicitly advance past inter-token delimiters (e.g. `trim_start()`) at the iterator boundary ",
+      "provenance": {
+        "source_uri": "project://crate-ci-typos/crate-ci-typos-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-17T08:51:26.837Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (crate-ci-typos)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "`crates/varcon-core/src/parser.rs`, commits around `winnow` migration."
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-17T08:52:38.327Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-crate-ci-typos-learnings-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-crate-ci-typos-learnings-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: crate-ci-typos-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-crate-ci-typos-learnings-technical-construction-intelligence-crate-ci-typos-lear.md",
+      "repository": "crate-ci-typos-learnings",
+      "content_hash": "9f4d0e62c72cd2eed205ec77f9ee01b4f3ad45d0e88f06fa5428255854d16ef4",
+      "created_at": "2026-12-17T08:52:42.149Z"
     }
   }
 }

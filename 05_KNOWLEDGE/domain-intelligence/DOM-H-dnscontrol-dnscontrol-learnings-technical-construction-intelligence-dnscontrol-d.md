@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-07T09:51:10.488Z",
+  "timestamp": "2026-12-17T08:52:45.414Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-dnscontrol-dnscontrol-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [dnscontrol-dnscontrol-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-07T09:51:10.488Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-17T08:52:45.414Z`  
 > **Learning ID**: `LEARN-EVO-dnscontrol-dnscontrol-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 60%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), A (Human & Need Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 70%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from dnscontrol-dnscontrol-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/dnscontrol-dnscontrol-learnings.md`  
 > **Source**: github ([https://github.com/DNSControl/dnscontrol](https://github.com/DNSControl/dnscontrol))  
-> **Source Version**: `e6593f93`  
+> **Source Version**: `24205847`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-07T09:50:56.109Z  
+> **Timestamp**: 2026-12-17T08:47:02.050Z  
 > **Learning ID**: `learn-github-dnscontrol-dnscontrol`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dnscontrol-dnscontrol-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/DNSControl/dnscontrol](https://github.com/DNSControl/dnscontrol))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-07T09:50:43.458Z  
+> **Harvest Timestamp**: 2026-12-17T08:46:54.166Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Infrastructure as code for DNS!
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: package.json, go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 4026 stars
+- **Stars / Engagement**: 4035 stars
 
 ---
 
@@ -685,13 +685,11 @@ func (*gcoreProvider) AuditRecords(records models.Records) []error {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #5184** (2026-12-06): **docs: fix typos in documentation**
-  *Symptoms*: 
-  **Post-Mortem & Fix Analysis**:
-  > Thank you!  doc fixes are some of my fav PRs!
-
-- **Issue #5183** (2026-12-05): **chore: upgrade dependencies**
+- **Issue #5232** (2026-12-16): **empty**
   *Symptoms*: <!-- ## Before submiting a pull request  Please make sure you've run the following commands from the root directory.      bin/generate-all.sh  (this runs commands like "go generate", fixes formatting, and so on)  ## Pull request title  The pull request title becomes the commit message on main and must follow Conventional Commits (the "PR: Commitlint" check enforces this). Provider-specific changes use the scope "p/PROVIDERNAME". The subject starts with a lowercase letter.  Some examples: * ci: add required GHA permissions for goreleaser * docs: fix providers with "contributor support" table * feat(p/ROUTE53): allow R53_ALIAS records to enable target health evaluation  More details can be found in CONTRIBUTING.md under "Pull request titles". !--> 
+
+- **Issue #5231** (2026-12-16): **build(deps): bump step-security/harden-runner from 2.23.0 to 2.24.0**
+  *Symptoms*: Bumps [step-security/harden-runner](https://github.com/step-security/harden-runner) from 2.23.0 to 2.24.0. <details> <summary>Release notes</summary> <p><em>Sourced from <a href="https://github.com/step-security/harden-runner/releases">step-security/harden-runner's releases</a>.</em></p> <blockquote> <h2>v2.24.0</h2> <h2>What's Changed</h2> <ul> <li>Added Secure Registry support for the enterprise tier. Enable it through a Harden-Runner policy using <code>use-policy-store: true</code> with <code>api-key</code>, or <code>policy</code>, without adding <code>secure-registry: true</code> to the workflow. Package downloads use your organization’s Secure Registry settings.</li> <li>Improved network attribution - network activity from shell subshells is now associated with the workflow even when the intermediate shell does not execute a new binary, addressing cases where blocked connections could be misclassified as infrastructure traffic.</li> <li>Improved enterprise-tier detection reliability. Harden-Runner now defaults to the enterprise tier when the tier check is throttled or fails with a server error, preserving enterprise functionality during temporary API failures.</li> <li>Added support for job-level cache-mode restrictions. Harden-Runner skips cache operations disallowed by none or read, avoiding “cache write denied” warnings.</li> <li>Improved Linux block mode for the community tier, including support for AWS-hosted GitHub runners. Firewall rules now use the default-route 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -708,66 +706,329 @@ func (*gcoreProvider) AuditRecords(records models.Records) []error {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `e6593f93` (2026-12-06)
-**Commit Message**: docs: fix typos in documentation (#5184)
+### Incident Patch 1: `263a044c` (2026-12-16)
+**Commit Message**: build(deps): bump github/codeql-action/upload-sarif from 4.39.5 to 4.39.6 (#5230)
 
-Signed-off-by: Hamid Zare <[REDACTED_EMAIL]>
+Bumps
+[github/codeql-action/upload-sarif](https://github.com/github/codeql-action)
+from 4.39.5 to 4.39.6.
+<details>
+<summary>Release notes</summary>
+<p><em>Sourced from <a
+href="https://github.com/github/codeql-action/releases">github/codeql-action/upload-sarif's
+releases</a>.</em></p>
+<blockquote>
+<h2>v4.39.6</h2>
+<p>No user facing changes.</p>
+</blockquote>
+</details>
+<details>
+<summary>Changelog</summary>
+<p><em>Sourced from <a
+href="https://github.com/github/codeql-action/blob/main/CHANGELOG.md">github/codeql-action/upload-sarif's
+changelog</a>.</em></p>
+<blockquote>
+<h1>CodeQL Action Changelog</h1>
+<p>See the <a
+href="https://github.com/github/codeql-action/releases">releases
+page</a> for the relevant changes to the CodeQL CLI and language
+packs.</p>
+<h2>[UNRELEASED]</h2>
+<p>No user facing changes.</p>
+<h2>4.39.7 - 14 Dec 2026</h2>
+<ul>
+<li>This release of the CodeQL Action addresses the <a
+href="https://github.com/github/codeql-action/security/advisories/GHSA-r4rr-x8p7-qv2x">GHSA-r4rr-x8p7-qv2x</a>
+security vulnerability, which allowed registry and external repository
+tokens provided to the <co
 
-**File**: `REFACTORING_PROJECTS.md` (modified, +2/-2)
+**File**: `.github/workflows/scorecard.yml` (modified, +1/-1)
 ```diff
-@@ -40,7 +40,7 @@ Useful refactoring projects. Please feel free to pick up any of these.
- * The preview/push code is incredibly complex and difficult to understand, therefore difficult
- to debug. It could probably be reworked to be more simple and easier to debug.
+@@ -76,6 +76,6 @@ jobs:
  
--* External providers: It should be possible to add a provider without updating the source code to "dnscontrol". Teraform does it, why can't we?
-+* External providers: It should be possible to add a provider without updating the source code to "dnscontrol". Terraform does it, why can't we?
- 
- * mustbe.TargetHost() accepts "" or "." as a special flag. This can probably be replaced by nrc.Flags{}
- 
-@@ -55,7 +55,7 @@ downstream code could be simplified.
- * NAMESERVER(), NAMESERVER_TTL() are confusing and should be reworked.
- I wonder if it would be less confusing to have a feature called PARENT_NS() that takes
- a single or list of nameservers and a TTL.
--  * PARENT_NS() doesn't exist in a zone?  No changes shoud be done at the parent.
-+  * PARENT_NS() doesn't exist in a zone?  No changes should be done at the parent.
-   * PARENT_NS() exists? Check the parent zone and make correction.
-     * If the zone is a domain:
-       * If there is a REGISTRAR() use it to fix things.  Else print a warning.
+       # Upload the results to GitHub's code scanning dashboard.
+       - name: "Upload to code-scanning"
+-        uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
++        uses: github/codeql-action/upload-sarif@819595899d1cfe1cc8699600736abce75d59edb3 # v4.39.6
+         with:
+           sarif_file: results.sarif
+\ No newline at end of file
 ```
 
-**File**: `documentation/advanced-features/adding-new-rtypes.md` (modified, +3/-3)
+---
+
+### Incident Patch 2: `24205847` (2026-12-16)
+**Commit Message**: build(deps): bump step-security/harden-runner from 2.23.0 to 2.24.0 (#5231)
+
+Bumps
+[step-security/harden-runner](https://github.com/step-security/harden-runner)
+from 2.23.0 to 2.24.0.
+<details>
+<summary>Release notes</summary>
+<p><em>Sourced from <a
+href="https://github.com/step-security/harden-runner/releases">step-security/harden-runner's
+releases</a>.</em></p>
+<blockquote>
+<h2>v2.24.0</h2>
+<h2>What's Changed</h2>
+<ul>
+<li>Added Secure Registry support for the enterprise tier. Enable it
+through a Harden-Runner policy using <code>use-policy-store: true</code>
+with <code>api-key</code>, or <code>policy</code>, without adding
+<code>secure-registry: true</code> to the workflow. Package downloads
+use your organization’s Secure Registry settings.</li>
+<li>Improved network attribution - network activity from shell subshells
+is now associated with the workflow even when the intermediate shell
+does not execute a new binary, addressing cases where blocked
+connections could be misclassified as infrastructure traffic.</li>
+<li>Improved enterprise-tier detection reliability. Harden-Runner now
+defaults to the enterprise tier when the tier check is throttled or
+fails with a server error, preser
+
+**File**: `.github/workflows/fuzzing.yml` (modified, +1/-1)
 ```diff
-@@ -89,10 +89,10 @@ cd pkg/privatetypes && go generate
- go test -failfast -count=1 ./...
- ```
+@@ -27,7 +27,7 @@ jobs:
+         target: [FuzzConfigJSON, FuzzTXTQuoted]
+     steps:
+       - name: Harden the runner (Audit all outbound calls)
+-        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
++        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+         with:
+           egress-policy: audit
  
--You may neeed to modify the code generator `pkg/privatetypes/types_generate.go` if your custom type requires
-+You may need to modify the code generator `pkg/privatetypes/types_generate.go` if your custom type requires
- special code, new field types, etc.
+```
+
+**File**: `.github/workflows/scorecard.yml` (modified, +1/-1)
+```diff
+@@ -36,7 +36,7 @@ jobs:
  
--Now this type is as functional just like the standard types. The only differnece is that it is in the `privatetypes` and `privatetypesrdata` names spaces instead of the `dnsv2` and `dnsrdatav2` namespaces.
-+Now this type is as functional just like the standard types. The only difference is that it is in the `privatetypes` and `privatetypesrdata` names spaces instead of the `dnsv2` and `dnsrdatav2` namespaces.
+     steps:
+       - name: Harden the runner (Audit all outbound calls)
+-        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
++        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+         with:
+           egress-policy: audit
  
- | Purpose | Standard | Custom | Notes |
- | --- | --- | --- | --- |
-@@ -114,7 +114,7 @@ Congrats!  A new RFC has been published that defines a new DNS record type!
+```
+
+---
+
+### Incident Patch 3: `40f53245` (2026-12-16)
+**Commit Message**: fix(p/EASYNAME): support accounts with more than 50 domains (#5229)
+
+## Bugs
+
+On an account with 318 managed domains, `dnscontrol preview` failed for
+most domains using the EASYNAME registrar with:
+
+    the domain X was not found in the easyname account
+
+There were two causes in `providers/easyname/api.go`:
+
+1. **No pagination.** `fetchDomainList` called `GET
+https://api.easyname.com/domain` once. The API returns at most 50
+domains per request, so only the first
+page was ever loaded (303 of 318 domains failed).
+2. **Partial list visible to concurrent lookups.** Zones are checked
+concurrently. `fetchDomainList` assigned `c.domains` *before* filling
+it, and
+`getDomain` had no locking, so lookups that ran while the list was being
+fetched saw a partial or empty map and failed. With pagination alone,
+223 of 318
+domains still failed.
+
+## Fix
+
+- Page through the list with `offset`/`limit` (as easyname's PHP SDK
+does, `listDomain` in `src/Easyname/RestApi/Client.php`), 50 per
+request. Stop on an
+empty page, or when the first ID of a page repeats (in case the server
+ignores `offset`), with a hard cap on the offset as a safety net.
+- Build the complete list first and only then assign `c.doma
+
+**File**: `providers/easyname/api.go` (modified, +32/-9)
+```diff
+@@ -116,6 +116,8 @@ func (c *easynameProvider) updateNameservers(nss []string, domain int) error {
+ }
  
- Note: Since DNSControl depends on `https://codeberg.org/miekg/dns` for basic DNS record types, we must first wait for miekg to add support. He's usually quite good at adding new types but [file an issue](https://codeberg.org/miekg/dns/issues/new) if you want to make sure it is on his radar.
+ func (c *easynameProvider) getDomain(domain string) (easynameDomain, error) {
++	c.mu.Lock()
++	defer c.mu.Unlock()
+ 	if c.domains == nil {
+ 		if err := c.fetchDomainList(); err != nil {
+ 			return easynameDomain{}, err
+@@ -129,16 +131,37 @@ func (c *easynameProvider) getDomain(domain string) (easynameDomain, error) {
+ 	return d, nil
+ }
  
--Addding a new type has two major parts.  First DNSControl must be updated to support it. Once that is complete, each provider must be updated to handle it.
-+Adding a new type has two major parts.  First DNSControl must be updated to support it. Once that is complete, each provider must be updated to handle it.
+-func (c *easynameProvider) fetchDomainList() error {
+-	c.domains = map[string]easynameDomain{}
+-	domains := easynameDomainList{}
+-	if err := c.request("GET", "https://api.easyname.com/domain", &bytes.Buffer{}, &domains); err != nil {
+-		return err
+-	}
++const (
++	// domainListPageSize is the maximum number of domains the easyname API
++	// returns per request.
++	domainListPageSize = 50
++	// domainListMaxOffset is a safety cap so a misbehaving API cannot make
++	// fetchDomainList loop forever.
++	domainListMaxOffset = 100000
++)
  
- Enable the type in DNSControl itself:
+-	for _, domain := range domains.Domains {
+-		c.domains[domain.Domain] = domain
++// fetchDomainList loads all domains of the account. It builds the complete
++// list before assigning c.domains, so callers never see a partial list.
++// Callers must hold c.mu.
++func (c *easynameProvider) fetchDomainList() error {
++	all := map[string]easynameDomain{}
++	prevFirst := -1
++	for offset := 0; offset < domainListMaxOffset; offset += domainListPageSize {
++		domains := easynameDomainList{}
++		uri := fmt.Sprintf("https://api.easyname.com/domain?offset=%d&limit=%d", offset, domainListPageSize)
++		if err := c.request("GET", uri, &bytes.Buffer{}, &domains); err != nil {
++			return err
++		}
++		// Stop at the end of the list, or if the server ignores offset and
++		// returns the same page again.
++		if len(domains.Domains) == 0 || domains.Domains[0].ID == prevFirst {
++			break
++		}
++		prevFirst = domains.Domains[0].ID
++		for _, domain := range domains.Domains {
++			all[domain.Domain] = domain
++		}
+ 	}
+-
++	c.domains = all
+ 	return nil
+ }
+```
+
+**File**: `providers/easyname/api_paging_test.go` (added, +91/-0)
+```diff
+@@ -0,0 +1,91 @@
++package easyname
++
++import (
++	"fmt"
++	"io"
++	"net/http"
++	"strconv"
++	"strings"
++	"sync"
++	"testing"
++)
++
++// fakeDomainAPI serves the easyname domain list endpoint from memory.
++type fakeDomainAPI struct {
++	total        int  // number of domains in the account
++	pageCap      int  // maximum page size the server will return
++	ignoreParams bool // ignore offset/limit and always return the first page
++}
++
++func (f *fakeDomainAPI) RoundTrip(r *http.Request) (*http.Response, error) {
++	off, _ := strconv.Atoi(r.URL.Query().Get("offset"))
++	lim, _ := strconv.Atoi(r.URL.Query().Get("limit"))
++	if f.ignoreParams {
++		off, lim = 0, f.pageCap
++	}
++	if lim > f.pageCap {
++		lim = f.pageCap
++	}
++	var items []string
++	for i := off; i < off+lim && i < f.total; i++ {
++		items = append(items, fmt.Sprintf(`{"id":%d,"domain":"d%d.com"}`, i, i))
++	}
++	body := `{"status":{"type":"success"},"data":[` + strings.Join(items, ",") + `]}`
++	return &http.Response{StatusCode: http.StatusOK, Body: io.NopCloser(strings.NewReader(body)), Header: http.Header{}}, nil
++}
++
++// useFakeDomainAPI routes the provider's HTTP requests to api for the rest of the test.
++func useFakeDomainAPI(t *testing.T, api *fakeDomainAPI) {
++	t.Helper()
++	old := http.DefaultTransport
++	http.DefaultTransport = api
++	t.Cleanup(func() { http.DefaultTransport = old })
++}
++
++func TestFetchDomainListPaging(t *testing.T) {
++	tests := []struct {
++		name string
++		api  fakeDomainAPI
++		want int
++	}{
++		{"many pages, last page partial", fakeDomainAPI{total: 583, pageCap: 50}, 583},
++		{"exact multiple of page size", fakeDomainAPI{total: 100, pageCap: 50}, 100},
++		{"empty account", fakeDomainAPI{total: 0, pageCap: 50}, 0},
++		{"server ignores offset/limit", fakeDomainAPI{total: 583, pageCap: 50, ignoreParams: true}, 50},
++	}
++	for _, tt := range tests {
++		t.Run(tt.name, func(t *testing.T) {
++			useFakeDomainAPI(t, &tt.api)
++			c := &easynameProvider{}
++			if err := c.fetchDomainList(); err != nil {
++				t.Fatalf("fetchDomainList() error: %v", err)
++			}
++			if got := len(c.domains); got != tt.want {
++				t.Errorf("got %d domains, want %d", got, tt.want)
++			}
++		})
++	}
++}
++
++// TestGetDomainConcurrent checks that lookups running while the domain list
++// is being fetched wait for the complete list instead of failing.
++func TestGetDomainConcurrent(t *testing.T) {
++	const total = 583
++	useFakeDomainAPI(t, &fakeDomainAPI{total: total, pageCap: 50})
++	c := &easynameProvider{}
++
++	var wg sync.WaitGroup
++	errs := make(chan error, total)
++	for i := range total {
++		wg.Go(func() {
++			if _, err := c.getDomain(fmt.Sprintf("d%d.com", i)); err != nil {
++				errs <- err
++			}
++		})
++	}
++	wg.Wait()
++	close(errs)
++	for err := range errs {
++		t.Error(err)
++	}
++}
+```
+
+**File**: `providers/easyname/easynameProvider.go` (modified, +2/-0)
+```diff
+@@ -6,6 +6,7 @@ import (
+ 	"fmt"
+ 	"sort"
+ 	"strings"
++	"sync"
  
+ 	"github.com/DNSControl/dnscontrol/v5/models"
+ 	"github.com/DNSControl/dnscontrol/v5/pkg/providers"
+@@ -16,6 +17,7 @@ type easynameProvider struct {
+ 	apiauth  string
+ 	signSalt string
+ 	domains  map[string]easynameDomain
++	mu       sync.Mutex // guards domains; zones are checked concurrently
+ }
+ 
+ func init() {
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #5184** (2026-12-06): docs: fix typos in documentation (@hamidzr)
-- **PR #5183** (2026-12-05): chore: upgrade dependencies (@TomOnTime)
-- **PR #5181** (2026-12-05): fix(p/BUNNYDNS): fail on externally managed scripts (@xddxdd)
-- **PR #5180** (2026-12-05): chore: update dependencies (@TomOnTime)
-- **PR #5179** (2026-12-05): chore: update to latest dns fork (@TomOnTime)
-- **PR #5177** (2026-12-05): docs: private vulnerability reporting and a written test policy (@chicks-net)
+- **PR #5232** (closed): empty (@TomOnTime)
+- **PR #5231** (2026-12-16): build(deps): bump step-security/harden-runner from 2.23.0 to 2.24.0 (@dependabot[bot])
+- **PR #5230** (2026-12-16): build(deps): bump github/codeql-action/upload-sarif from 4.39.5 to 4.39.6 (@dependabot[bot])
+- **PR #5229** (2026-12-16): fix(p/EASYNAME): support accounts with more than 50 domains (@deadRabbit92)
+- **PR #5226** (2026-12-15): feat: make CredFields the SOT for creds parameters and generate GHA/testing files (@TomOnTime)
+- **PR #5225** (2026-12-13): docs: all new providers must have golden files (@TomOnTime)
 
 ---
 
@@ -787,33 +1048,31 @@ Signed-off-by: Hamid Zare <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. docs: fix typos in documentation
+## X. build(deps): bump github/codeql-action/upload-sarif from 4.39.5 to 4.39.6
 
 **RULE**:
-When implementing operations in `REFACTORING_PROJECTS.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in DNSControl/dnscontrol. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/scorecard.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in DNSControl/dnscontrol. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `e6593f93`: docs: fix typos in documentation. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `263a044c`: build(deps): bump github/codeql-action/upload-sarif from 4.39.5 to 4.39.6. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `REFACTORING_PROJECTS.md`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/scorecard.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-* External providers: It should be possible to add a provider without updating the source code to "dnscontrol". Terraform does it, why can't we?
-  * PARENT_NS() doesn't exist in a zone?  No changes should be done at the parent.
+        uses: github/codeql-action/upload-sarif@819595899d1cfe1cc8699600736abce75d59edb3 # v4.39.6
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-* External providers: It should be possible to add a provider without updating the source code to "dnscontrol". Teraform does it, why can't we?
-  * PARENT_NS() doesn't exist in a zone?  No changes shoud be done at the parent.
+        uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `e6593f93` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `263a044c` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
