@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-17T06:44:34.318Z",
+  "last_updated": "2026-12-17T06:57:04.279Z",
   "total_records": 4262,
   "domains": {
     "A": {
@@ -10032,8 +10032,8 @@
       "title": "Technical Construction Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zvec-ai-zvec-grep-learnings-technical-construction-intelligence-zvec-ai-zvec-gre.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "de4ff8b841e1ddb35d4217cabec0e1d7dc477525b72117f56cf123ff378ae486",
-      "created_at": "2026-12-17T04:59:32.525Z"
+      "content_hash": "9b2ad12a1759dc65723766896d2403e199898509960914c4bb4d5f25109a8734",
+      "created_at": "2026-12-17T06:57:00.972Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -16171,8 +16171,8 @@
       "title": "Research & Knowledge Intelligence: Edge0/Edge0-145B-NVFP4 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-edge0-edge0-145b-nvfp4-research-knowledge-intelligence-edge0-edge0-145b-nvfp4.md",
       "repository": "Edge0/Edge0-145B-NVFP4",
-      "content_hash": "dda64de6876cf1a320944d53fedbf519a79cfe5b6e3e0b1c0836e9c574dddfb3",
-      "created_at": "2026-12-09T02:33:42.395Z"
+      "content_hash": "bd16ec338c800232fbc73c031ac982e49c91d3cfe0221074c24bdde1eb2a8b32",
+      "created_at": "2026-12-17T06:56:47.573Z"
     },
     "domain_intelligence-technical-construction-intelligence-wcandillon-react-native-skia-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-wcandillon-react-native-skia-core-invariants",
@@ -16231,8 +16231,8 @@
       "title": "Research & Knowledge Intelligence: hf-edge0-edge0-145b-nvfp4-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-edge0-edge0-145b-nvfp4-learnings-research-knowledge-intelligence-hf-edge0-edg.md",
       "repository": "hf-edge0-edge0-145b-nvfp4-learnings",
-      "content_hash": "092277f57930a794998abfbd21161a4060438b972824efdadbe8bc741289c881",
-      "created_at": "2026-12-09T02:33:55.839Z"
+      "content_hash": "a9fa610463f477407acea81cb3357cc7c8f75577fca5e798cde65df564544de5",
+      "created_at": "2026-12-17T06:56:58.882Z"
     },
     "DOM-D-302F93C6": {
       "record_id": "DOM-D-302F93C6",
@@ -19912,8 +19912,8 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zleap-ai-sag-learnings-technical-construction-intelligence-zleap-ai-sag-learning.md",
       "repository": "zleap-ai-sag-learnings",
-      "content_hash": "9ff5244501423c0493ce3f52194ebf3bcb62c845dd8a39e29777c0ff9da71a1b",
-      "created_at": "2026-12-16T06:12:45.317Z"
+      "content_hash": "9a0c2b68facbbe01e3909dfcd6df691e19cdf1ab9884e830236844312bd680f3",
+      "created_at": "2026-12-17T06:57:04.279Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co",

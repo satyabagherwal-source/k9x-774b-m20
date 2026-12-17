@@ -12505,8 +12505,8 @@
     "sourceUrl": "https://huggingface.co/Edge0/Edge0-145B-NVFP4",
     "sourceVersion": "hf-edge0-edge0-145b-nvfp4",
     "license": "Open-Source",
-    "contentHash": "af2fb41c21961064e52f994b86e975a6921970378f81f2c6d60a9bb2201cfcb1",
-    "lastHarvestedAt": "2026-12-09T02:33:42.102Z",
+    "contentHash": "d6e8dfe2a6e0c45740379c394edeeb439fac14b904e20c798c5b7b66a001aa81",
+    "lastHarvestedAt": "2026-12-17T06:56:47.156Z",
     "learningId": "learn-huggingface-edge0-edge0-145b-nvfp4"
   },
   "lingyired-status-trio": {
