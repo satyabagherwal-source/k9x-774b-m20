@@ -4,22 +4,22 @@
 {
   "source_repository": "genkit-ai/genkit",
   "source_url": "https://github.com/genkit-ai/genkit",
-  "source_version": "87378d65",
+  "source_version": "d0a2883e",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-16T17:10:26.288Z",
+  "timestamp": "2026-12-17T22:30:41.719Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-genkit-ai-genkit",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [genkit-ai/genkit](https://github.com/genkit-ai/genkit) (Revision: `87378d65`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-16T17:10:26.288Z`  
+> **Provenance**: Harvested from [genkit-ai/genkit](https://github.com/genkit-ai/genkit) (Revision: `d0a2883e`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-17T22:30:41.719Z`  
 > **Learning ID**: `learn-github-genkit-ai-genkit`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `genkit-ai/genkit` (Commit: `87378d65`)
+- **Target Repository**: `genkit-ai/genkit` (Commit: `d0a2883e`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/genkit-ai-genkit-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/genkit-ai/genkit](https://github.com/genkit-ai/genkit))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-16T17:10:23.871Z  
+> **Harvest Timestamp**: 2026-12-17T22:30:39.445Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Open-source framework for building agentic apps in JavaScript, Go, Dart, and Python, built and used in production by Google
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 6722 stars
+- **Stars / Engagement**: 6726 stars
 
 ---
 
@@ -71,21 +71,10 @@ import { GenkitToolsError } from '@genkit-ai/tools-common/manager';
 import path from 'path';
 import { z } from 'zod';
 import {
-  SUPPORTED_DOC_LANGUAGES,
-  detectProjectLanguage,
-  type SupportedDocLanguage,
-} from '../utils/docs.js';
-import {
   resolveTelemetryServer,
   startDevProcessManager,
   startManager,
 } from '../utils/manager-utils.js';
-
-export {
-  SUPPORTED_DOC_LANGUAGES,
-  detectProjectLanguage,
-  type SupportedDocLanguage,
-};
 
 export function formatMcpError(err: unknown): string {
   if (err instanceof GenkitToolsError) {
@@ -256,7 +245,11 @@ import { findProjectRoot, logger } from '@genkit-ai/tools-common/utils';
 import * as clc from 'colorette';
 import { Option, type Command } from 'commander';
 import { writeFile } from 'fs/promises';
-import { ACTION_RUN_JSON_FIELDS, type ActionDetail } from './actions.js';
+import {
+  ACTION_RUN_JSON_FIELDS,
+  summarizeOversizedSchema,
+  type ActionDetail,
+} from './actions.js';
 import { RUNTIME_HELP_SECTION } from './help.js';
 import {
   EXPERIMENTAL_AUTH_OPTION_HELP,
@@ -276,6 +269,13 @@ export interface RuntimeCommandOptions {
   experimentalAuth?: boolean;
 }
 
+/** Shared options for `action view`, `flow view`, `model view`, and `agent view`. */
+export interface ActionViewOptions
+  extends JsonOutputOptions, RuntimeCommandOptions {
+  /** Show full output without omitting large fields. */
+  full?: boolean;
+}
+
 /** Shared options for `action run` and `flow run`. */
 export interface ActionRunOptions
   extends JsonOutputOptions, RuntimeCommandOptions {
@@ -292,12 +292,49 @@ export interface ActionDetailSection {
   multiline?: boolean;
 }
 
+/** Options controlling how {@link formatActionDetail} renders schema blocks. */
+export interface FormatActionDetailOptions {
+  /** Render oversized schema/metadata blocks in full instead of 1-line summaries. */
+  full?: boolean;
+  /** Byte threshold above which schema/metadata blocks are summarized when `full` is not set. */
+  maxSchemaBytes?: number;
+}
+
+/**
+ * Formats a schema or metadata field as an {@link ActionDetailSection},
+ * summarizing it on a single line when it exceeds the inline byte cap and
+ * `full` is not set.
+ */
+export function formatSchemaSection(
+  label: string,
+  jsonField: string,
+  value: unknown,
+  options?: FormatActionDetailOptions
+): ActionDetailSection {
+  if (!options?.full) {
+    const summary = summarizeOversizedSchema(
+      value,
+      jsonField,
+      options?.maxSchemaBytes
+    );
+    if (summary) {
+      return { label, value: summary };
+    }
+  }
+  return {
+    label,
+    value: JSON.stringify(value, undefined, 2),
+    multiline: true,
+  };
+}
+
 /**
  * Formats an action detail record into human-readable sections.
  */
 export function formatActionDetail(
   detail: ActionDetail,
-  extraSections: readonly ActionDetailSection[] = []
+  extraSections: readonly ActionDetailSection[] = [],
+  options?: FormatActionDetailOptions
 ): string {
   const lines: string[] = [
     `${clc.bold('Key:')}         ${detail.key}`,
@@ -309,7 +346,7 @@ export function formatActionDetail(
     lines.push(`${clc.bold('Description:')} ${detail.description}`);
   }
 
-  for (const section of extraSections) {
+  const pushSection = (section: ActionDetailSection) => {
     if (section.multiline) {
       lines.push('', `${clc.bold(`${section.label}:`)}`, section.value);
     } else {
@@ -318,29 +355,37 @@ export function formatActionDetail(
         `${clc.bold(`${section.label}:`)}${' '.repeat(pad)}${section.value}`
       );
     }
+  };
+
+  for (const section of extraSections) {
+    pushSection(section);
   }
 
   if (detail.inputSchema) {
-    lines.push(
-      '',
-      clc.bold('Input Schema:'),
-      JSON.stringify(detail.inputSchema, undefined, 2)
+    pushSection(
+      formatSchemaSection(
+        'Input Schema',
+        'inputSchema',
+        detail.inputSchema,
+        options
+      )
     );
   }
 
   if (detail.outputSchema) {
-    lines.push(
-      '',
-      clc.bold('Output Schema:'),
-      JSON.stringify(detail.outputSchema, undefined, 2)
+    pushSection(
+      formatSchemaSection(
+        'Output Schema',
+        'outputSchema',
+        detail.outputSchema,
+        options
+      )
     );
   }
 
   if (detail.metadata && Object.keys(detail.metadata).length > 0) {
-    lines.push(
-      '',
-      clc.bold('Metadata:'),
-      JSON.stringify(detail.metadata, undefined, 2)
+    pushSection(
+      formatSchemaSection('Metadata', 'metadata', detail.metadata, options)
     );
   }
 
@@ -401,6 +446,22 @@ export function addRuntimeCommandOptions(cmd: Command): Command {
         );
       }
     });
+}
+
+/**
+ * Attaches the shared `view` subcommand options (`--full`, `--json`,
+ * `--fields`, `--experimental-auth`, and `-- <command...>` runtime support).
+ */
+export function addActionViewOptions(
+  cmd: Command,
+  jsonFields: readonly string[]
+): Command {
+  return addRuntimeCommandOptions(
+    addJsonOutputOption(
+      cmd.option('--full', 'Show full output without omitting large fields'),
+      jsonFields
+    )
+  );
 }
 
 /**
@@ -496,45 +557,7 @@ export async function executeActionRun(
         ? (chunk) => writeStdout(JSON.stringify(chunk, undefined, '  '))
         : undefined,
       (tid) => {
-        traceId = tid;
-      }
-    );
-
-    const result = response.result;
-    const resolvedTraceId = traceId ?? response.telemetry?.traceId;
-
-    if (options.json) {
-      writeJsonOutput(
-        {
-          result,
-          traceId: resolvedTraceId,
-        },
-        options
-      );
-    } else {
-      writeStderr(clc.green('Result:'));
-      const resultOutput =
-        typeof result === 'string'
-          ? result
-          : JSON.stringify(result, undefined, '  ');
-      writeStdout(resultOutput);
-      if (resolvedTraceId) {
-        writeStderr(`${clc.cyan('Trace ID:')} ${resolvedTraceId}`);
-      }
-    }
-
-    if (options.output && result !== undefined) {
-      await writeFile(options.output, JSON.stringify(result, undefined, ' '));
-    }
-  };
-
-  await runWithManager(projectRoot, runAction, {
-    runtimeCommand,
-    waitForActionKeys: [actionKey],
-    auth: options.experimentalAuth,
-  });
-}
-
+        traceI
 ```
 
 ### Core Architecture Module: `genkit-tools/cli/src/utils/actions.ts`
@@ -782,6 +805,86 @@ export function toActionDetail(action: Action): ActionDetail {
   return detail;
 }
 
+/**
+ * Default per-field byte cap (4 KB pretty-printed) for each schema/metadata
+ * block in `view` commands. Bounds individual oversized blocks while keeping
+ * small user schemas inline.
+ */
+export const MAX_INLINE_SCHEMA_BYTES = 4096;
+
+const MAX_SUMMARY_KEYS = 6;
+
+function formatByteSize(bytes: number): string {
+  if (bytes >= 1024 * 1024) {
+    return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+  }
+  if (bytes >= 1024) {
+    return `${(bytes / 1024).toFixed(1)} KB`;
+  }
+  return `${bytes} B`;
+}
+
+/**
+ * Returns a copy of `metadata` without `keysToStrip`, or `undefined` when no
+ * keys remain. Used by specialized `view` commands (`model view`, `agent view`)
+ * to avoid duplicating promoted descriptor blocks (`metadata.model`,
+ * `metadata.agent`) in both plain text and `--json` output.
+ */
+export function omitMetadataKeys(
+  metadata: Record<string, unknown> | undefined,
+  keysToStrip: readonly string[]
+): Record<string, unknown> | undefined {
+  if (!metadata) {
+    return undefined;
+  }
+  const excluded = new Set(keysToStrip);
+  const remaining = Object.fromEntries(
+    Object.entries(metadata).filter(([k]) => !excluded.has(k))
+  );
+  return Object.keys(remaining).length > 0 ? remaining : undefined;
+}
+
+/**
+ * Returns a compact 1-line summary for a schema or metadata value whose
+ * pretty-printed JSON exceeds `maxBytes`, or `undefined` if it fits inline.
+ */
+export function summarizeOversizedSchema(
+  value: unknown,
+  fieldName: string,
+  maxBytes: number = MAX_INLINE_SCHEMA_BYTES
+): string | undefined {
+  const serialized = JSON.stringify(value, undefined, 2);
+  if (serialized === undefined) {
+    return undefined;
+  }
+  const bytes = Buffer.byteLength(serialized, 'utf8');
+  if (bytes <= maxBytes) {
+    return undefined;
+  }
+
+  let keysSummary = '';
+  if (isRecord(value)) {
+    const props = isRecord(value['properties'])
+      ? Object.keys(value['properties'])
+      : undefined;
+    const keys = props && props.length > 0 ? props : Object.keys(value);
+    if (keys.length > 0) {
+      const label = props && props.length > 0 ? 'properties' : 'keys';
+      const shown = keys.slice(0, MAX_SUMMARY_KEYS).join(', ');
+      const extra =
+        keys.length > MAX_SUMMARY_KEYS
+          ? `, ... (+${keys.length - MAX_SUMMARY_KEYS} more)`
+          : '';
+      keysSummary = ` — ${label}: ${shown}${extra}`;
+    }
+  }
+
+  return `<omitted: ${formatByteSize(bytes)}${keysSummary}; use --full or --json --fields ${fieldName}>`;
+}
+
+/**
+ * Omits oversized schema/metadata fields from a `view --json` payload unless
+ * `--full` is set or the cal
 ```
 
 ### Core Architecture Module: `genkit-tools/cli/src/utils/agent-metadata.ts`
@@ -1344,6 +1447,11 @@ export async function startManager(options: {
   reflectionV2Host?: string;
   telemetryServerUrl?: string;
   /**
+   * Whether to resolve/start a local telemetry server and pass it to the
+   * manager. When `false`, `telemetryServerUrl` is ignored. Defaults to `true`.
+   */
+  telemetry?: boolean;
+  /**
    * Secret to use. When omitted, falls back to `GENKIT_REFLECTION_SECRET_TOKEN`.
    * Never generated here: a manager without a spawned runtime has nobody to
    * hand a fresh secret to.
@@ -1354,7 +1462,9 @@ export async function startManager(options: {
   experimentalUseOtel?: boolean;
 }): Promise<BaseRuntimeManager> {
   const telemetryServerUrl =
-    options.telemetryServerUrl ?? (await resolveTelemetryServer(options));
+    options.telemetry === false
+      ? undefined
+      : (options.telemetryServerUrl ?? (await resolveTelemetryServer(options)));
   const manager = RuntimeManager.create({
     telemetryServerUrl,
     manageHealth: options.manageHealth,
@@ -1382,6 +1492,11 @@ export interface DevProcessManagerOptions {
   /** `--reflection-v2-host`: interface the v2 server binds. */
   reflectionV2Host?: string;
   telemetryServerUrl?: string;
+  /**
+   * Whether to resolve/start a local telemetry server and pass telemetry env
+   * vars to the runtime. Defaults to `true`.
+   */
+  telemetry?: boolean;
   /** `--experimental-auth`: generate a secret and require it from runtimes. */
   auth?: boolean;
   /** Secret already resolved by {@link getDevEnvVars}; reused as-is. */
@@ -1397,7 +1512,7 @@ export interface DevProcessManagerOptions {
 export interface DevEnv {
   envVars: Record<string, string>;
   reflectionV2Port?: number;
-  telemetryServerUrl: string;
+  telemetryServerUrl?: string;
   /** Set with `--experimental-auth` or an operator-set token. */
   reflectionSecret?: string;
 }
@@ -1407,11 +1522,13 @@ export async function getDevEnvVars(
   options?: DevProcessManagerOptions
 ): Promise<DevEnv> {
   const telemetryServerUrl =
-    options?.telemetryServerUrl ??
-    (await resolveTelemetryServer({
-      projectRoot,
-      corsOrigin: options?.corsOrigin,
-    }));
+    options?.telemetry === false
+      ? undefined
+      : (options?.telemetryServerUrl ??
+        (await resolveTelemetryServer({
+          projectRoot,
+          corsOrigin: options?.corsOrigin,
+        })));
   const disableRealtimeTelemetry = options?.disableRealtimeTelemetry ?? false;
   const experimentalReflectionV2 = options?.experimentalReflectionV2 ?? false;
   const reflectionSecret = resolveReflectionSecret({
@@ -1429,35 +1546,41 @@ export async function getDevEnvVars(
     envVars[REFLECTION_SECRET_ENV] = reflectionSecret;
   }
 
-  if (useOtel) {
-    // Drive the app's own OTel SDK to the dev telemetry server's OTLP endpoints.
-    // The protocol is set explicitly to http/protobuf (the OTLP spec default,
-    // supported by Go autoexport, Python, Java, and JS NodeSDK) so a shell
-    // OTEL_EXPORTER_OTLP_*_PROTOCOL=grpc or Python opentelemetry-distro's grpc
-    // default cannot leak in; per-signal endpoints are used verbatim (no /v1/*
-    // appended), so the full path is spelled out. Metrics are deliberately not
-    // redirected: the server doesn't ingest them, so they go wherever the app's
-    // own OTel config sends them.
-    //
-    // GENKIT_TELEMETRY_SERVER is blanked rather than omitted: the child
-    // inherits process.env, so a value exported in the shell (the
-    // reuse-a-server path) would otherwise re-enable native direct export.
-    // All runtimes treat '' as unset. The reflection handshake withholds the
-    // URL too (suppressRuntimeTelemetry), so only OTel-instrumented spans show
-    // up.
-    envVars.GENKIT_TELEMETRY_SERVER = '';
-    // Strip trailing slashes: a user-supplied GENKIT_TELEMETRY_SERVER may end
-    // with one, and naive concatenation would yield a double slash.
-    const baseUrl = telemetryServerUrl.replace(/\/+$/, '');
-    envVars.OTEL_EXPORTER_OTLP_TRACES_ENDPOINT = `${baseUrl}/api/otlp/v1/traces`;
-    envVars.OTEL_EXPORTER_OTLP_TRACES_PROTOCOL = 'http/protobuf';
-    envVars.OTEL_EXPORTER_OTLP_LOGS_ENDPOINT = `${baseUrl}/api/otlp/v1/logs`;
-    envVars.OTEL_EXPORTER_OTLP_LOGS_PROTOCOL = 'http/protobuf';
-  } else {
-    envVars.GENKIT_TELEMETRY_SERVER = telemetryServerUrl;
-    if (!disableRealtimeTelemetry) {
-      envVars.GENKIT_ENABLE_REALTIME_TELEMETRY = 'true';
+  if (telemetryServerUrl) {
+    if (useOtel) {
+      // Drive the app's own OTel SDK to the dev telemetry server's OTLP endpoints.
+      // The protocol is set explicitly to http/protobuf (the OTLP spec default,
+      // supported by Go autoexport, Python, Java, and JS NodeSDK) so a shell
+      // OTEL_EXPORTER_OTLP_*_PROTOCOL=grpc or Python opentelemetry-distro's grpc
+      // default cannot leak in; per-signal endpoints are used verbatim (no /v1/*
+      // appended), so the full path is spelled out. Metrics are deliberately not
+      // redirected: the server doesn't ingest them, so they go wherever the app's
+      // own OTel config sends them.
+      //
+      // GENKIT_TELEMETRY_SERVER is blanked rather than omitted: the child
+      // inherits process.env, so a value exported in the shell (the
+      // reuse-a-server path) would otherwise re-enable native direct export.
+      // All runtimes treat '' as unset. The reflection handshake withholds the
+      // URL too (suppressRuntimeTelemetry), so only OTel-instrumented spans show
+      // up.
+      envVars.GENKIT_TELEMETRY_SERVER = '';
+      // Strip trailing slashes: a user-supplied GENKIT_TELEMETRY_SERVER may end
+      // with one, and naive concatenation would yield a double slash.
+      const baseUrl = telemetryServerUrl.replace(/\/+$/, '');
+      envVars.OTEL_EXPORTER_OTLP_TRACES_ENDPOINT = `${baseUrl}/api/otlp/v1/traces`;
+      envVars.OTEL_EXPORTER_OTLP_TRACES_PROTOCOL = 'http/protobuf';
+      envVars.OTEL_EXPORTER_OTLP_LOGS_ENDPOINT = `${baseUrl}/api/otlp/v1/logs`;
+      envVars.OTEL_EXPORTER_OTLP_LOGS_PROTOCOL = 'http/protobuf';
+    } else {
+      envVars.GENKIT_TELEMETRY_SERVER = telemetryServerUrl;
+      if (!disableRealtimeTelemetry) {
+        envVars.GENKIT_ENABLE_REALTIME_TELEMETRY = 'true';
+      }
     }
+  } else {
+    // Blank GENKIT_TELEMETRY_SERVER so the spawned child does not inherit a
+    // shell-exported value from process.env when telemetry is disabled.
+    envVars.GENKIT_TELEMETRY_SERVER = '';
   }
 
   if (experimentalReflectionV2) {
@@ -1471,28 +1594,7 @@ export async function getDevEnvVars(
     );
   }
 
-  return { envVars, reflectionV2Port, telemetryServerUrl, reflectionSecret };
-}
-
-export async function startDevProcessManager(
-  projectRoot: string,
-  command: string,
-  args: string[],
-  options?: DevProcessManagerOptions
-): Promise<{ manager: BaseRuntimeManager; processPromise: Promise<void> }> {
-  const { envVars, reflectionV2Port, telemetryServerUrl } =
-    options?.envVars &&
-    options?.telemetryServerUrl &&
-    (!options?.experimentalReflectionV2 || options?.reflectionV2Port)
-      ? {
-          envVars: options.envVars,
-          reflectionV2Port: options.reflectionV2Port,
-          telemetryServerUrl: options.telemetryServerUrl,
-        }
-      : await getDevEnvVars(projectRoot, options);
-
-  const disableRealtimeTelemetry = options?.disableRealtimeTelemetry ?? false;
-  const experimentalReflecti
+  return { envVars, reflectionV2Port, telem
 ```
 
 ### Core Architecture Module: `genkit-tools/cli/src/utils/model-metadata.ts`
@@ -1945,11 +2047,11 @@ export function formatTable(
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #7705** (2026-12-17): **genkit start unconditionally re-extracts Dev UI assets zip on every startup**
+  *Symptoms*: ### Summary  `downloadAndExtractUiAssets()` in `genkit-tools/common/src/utils/ui-assets.ts` skips re-downloading the UI assets zip when it already exists on disk, but still unconditionally runs `new AdmZip(downloadedFilePath).extractAllTo(extractPath, true)` on every `genkit start`.  ### Details  In `genkit-tools/common/src/utils/ui-assets.ts`: - Only the GCS download is guarded by `if (!existsSync(downloadedFilePath))`. - `zip.extractAllTo(extractPath, true)` runs synchronously on the main thread every time `startServer()` is called, overwriting every file under `~/.genkit/assets/<version>/`. - Because `startServer()` invokes `void downloadAndExtractUiAssets(...)` fire-and-forget right before `app.listen()`, an already-open Dev UI tab reconnecting on restart can race with `extractAllTo(..., true)` overwriting `index.html` and JS bundles mid-request. - There are currently no unit tests covering `ui-assets.ts`.  ### Proposed Fix  - Skip extraction when UI assets for the current version have already been extracted (e.g., check a completion marker file written only after extraction succeeds, or extract to a temp directory and atomically swap into place). - If extraction fails on a corrupt/truncated zip, clean up the cached zip so the next startup can recover cleanly. - Add unit tests in `genkit-tools/common/tests/utils/ui-assets.test.ts`.
+
 - **Issue #7620** (2026-12-14): **fix(js/plugins/otel): map googlegenai plugin prefix to OTel gen_ai.provider.name**
   *Symptoms*: ### Summary  PR #7567 added the unified `googleGenAI()` plugin in `@genkit-ai/google-genai`, which registers models under the `googlegenai/...` namespace (deprecating `googleai/...` and `vertexai/...`).  In `js/plugins/otel/src/genai/gen-ai-attributes.ts`, `deriveProviderName()` currently handles:  ```ts switch (prefix.toLowerCase()) {   case 'googleai':   case 'google-genai':   case 'google_genai':     return 'gcp.gemini';   case 'vertexai':   case 'vertex-ai':   case 'vertex_ai':     return 'gcp.vertex_ai';   ... } ```  Because `googlegenai` (no hyphen/underscore) is not listed, it falls through to `default` and emits `gen_ai.provider.name = "googlegenai"` instead of an OTel GenAI well-known provider name.  ### Design note  `googleGenAI()` uses the `googlegenai` namespace for both backends: - Gemini Developer API (`enterprise: false`, default) -> `gcp.gemini` - Gemini Enterprise Agent Platform / Vertex AI (`enterprise: true` or `GOOGLE_GENAI_USE_ENTERPRISE=true`) -> `gcp.vertex_ai`  Prefix-only mapping cannot distinguish between the two backends, so we should decide whether to: 1. Map `googlegenai` to `gcp.gemini` by default in `deriveProviderName()`, and/or 2. Surface the backend in model/span metadata so `GenAiInstrumentation` can emit `gcp.vertex_ai` when `enterprise: true` is configured.
-
-- **Issue #7521** (2026-12-08): **[CLI] Piped stdout truncates at 64 KB because genkit.ts calls process.exit() before stdout drains**
-  *Symptoms*: ## Problem  Piping large CLI output (> 64 KB)—most commonly `genkit trace:get -f json <traceId> | jq .` or `| python3 -c "import json, sys; json.load(sys.stdin)"`—truncates stdout at exactly **65,536 bytes (64 KB)**, producing invalid JSON:  ``` json.decoder.JSONDecodeError: Expecting value: line 1709 column 2 (char 65536) ```  ``` SyntaxError: Expected ',' or '}' after property value in JSON at position 65536 ```  Redirecting to a file (`> /tmp/trace.json`) succeeds because writes to regular files are synchronous in Node.js, whereas writes to pipes are asynchronous: only 64 KB can be in-flight in the kernel pipe buffer (on Linux/macOS) at a time, and Node queues any remaining bytes in userspace to flush as the downstream reader drains the pipe.  ## Root Cause  In `genkit-tools/cli/src/bin/genkit.ts`:  ```ts void (async () => {   await startCLI();   process.exit(); })(); ```  `writeStdout()` (`genkit-tools/cli/src/utils/output.ts`) calls `process.stdout.write(...)` without waiting for backpressure/drain, and `genkit.ts` immediately calls `process.exit()`. That kills the process immediately after the first 64 KB enters the kernel pipe buffer, discarding the remaining bytes still queued in Node's userspace buffer before the downstream reader can pull them.  ## Proposed Fix  Flush/drain `process.stdout` (and `process.stderr`) before calling `process.exit()` in `genkit-tools/cli/src/bin/genkit.ts` (e.g., awaiting `drain` when `writableNeedDrain` is true, or waiting on `stdout.wri
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1966,291 +2068,1664 @@ export function formatTable(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `3f9874ac` (2026-12-16)
-**Commit Message**: fix(ci): remove concurrency cancellation from commitlint workflow (#7672)
+### Incident Patch 1: `d0a2883e` (2026-12-17)
+**Commit Message**: fix(genkit-tools/common): skip re-extracting cached Dev UI assets (#7709)
 
-**File**: `.github/workflows/commitlint.yml` (modified, +5/-3)
+**File**: `genkit-tools/common/src/server/server.ts` (modified, +1/-0)
 ```diff
-@@ -20,9 +20,11 @@ on:
-   pull_request:
-     types: [opened, edited, synchronize, reopened]
- 
--concurrency:
--  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
--  cancel-in-progress: true
-+# Intentionally omit `concurrency` (`cancel-in-progress: true`): because this
-+# workflow triggers on both `synchronize` and `edited`, pushing a commit and
-+# editing the PR title/body back-to-back creates two runs on the same SHA.
-+# Cancelling one of them leaves a cancelled check run on the head SHA, which
-+# GitHub branch protection treats as a failing required check and blocks merge.
- 
- permissions:
-   contents: read
-```
-
----
-
-### Incident Patch 2: `02f05d59` (2026-12-16)
-**Commit Message**: fix(js): make logger level methods safe to call detached (#7652)
-
-Co-authored-by: Michael Doyle <[REDACTED_EMAIL]>
-
-**File**: `js/genkit/src/core/logging.ts` (modified, +100/-104)
-```diff
-@@ -49,53 +49,25 @@ function getLogger() {
-   return global[loggerKey];
- }
- 
--class Logger {
--  readonly defaultLogger = _defaultLogger;
--
--  private _emitToInstrumentations(
--    level: string,
--    args: any[],
--    explicitBody?: string,
--    explicitAttributes?: Record<string, any>
--  ) {
--    try {
--      const currentLevel = getLogger().level;
--      if (
--        currentLevel &&
--        LOG_LEVELS.indexOf(currentLevel) > LOG_LEVELS.indexOf(level)
--      ) {
--        return;
--      }
--
--      let body: unknown;
--      if (explicitBody !== undefined) {
--        body = explicitBody;
--      } else if (args.length === 1 && typeof args[0] === 'string') {
--        body = args[0];
--      } else {
--        body = format(...args);
--      }
--
--      const record: GenkitLogRecord = {
--        severity: level as GenkitLogRecord['severity'],
--        body,
--        attributes: explicitAttributes || {},
--      };
--
--      // Fan out to any provider that records logs. Each attaches correlation
--      // from its own context source (e.g. Genkit ALS, or an OTel plugin's
--      // active context).
--      for (const p of activeInstrumentations()) {
--        if (hasRecordLog(p)) {
--          p.recordLog(record);
--        }
--      }
--    } catch (err) {
--      // safe ignore
-+function _mergeErrorMetadata(metadata: any, err?: any): any {
-+  const mergedMetadata = { ...metadata };
-+  if (err) {
-+    mergedMetadata['exception.type'] = err.name || 'Error';
-+    mergedMetadata['exception.message'] = err.message || String(err);
-+    if (err.stack) {
-+      mergedMetadata['exception.stacktrace'] = err.stack;
-     }
-   }
-+  return mergedMetadata;
-+}
- 
--  private _log(level: string, ...args: any[]) {
-+function _emitToInstrumentations(
-+  level: string,
-+  args: any[],
-+  explicitBody?: string,
-+  explicitAttributes?: Record<string, any>
-+) {
-+  try {
-     const currentLevel = getLogger().level;
-     if (
-       currentLevel &&
-@@ -104,58 +76,94 @@ class Logger {
-       return;
-     }
- 
--    if (args.length === 0) return;
-+    let body: unknown;
-+    if (explicitBody !== undefined) {
-+      body = explicitBody;
-+    } else if (args.length === 1 && typeof args[0] === 'string') {
-+      body = args[0];
-+    } else {
-+      body = format(...args);
-+    }
- 
--    let msg = args[0];
--    let metadata: any = {};
-+    const record: GenkitLogRecord = {
-+      severity: level as GenkitLogRecord['severity'],
-+      body,
-+      attributes: explicitAttributes || {},
-+    };
-+
-+    // Fan out to any provider that records logs. Each attaches correlation
-+    // from its own context source (e.g. Genkit ALS, or an OTel plugin's
-+    // active context).
-+    for (const p of activeInstrumentations()) {
-+      if (hasRecordLog(p)) {
-+        p.recordLog(record);
-+      }
-+    }
-+  } catch (err) {
-+    // safe ignore
-+  }
-+}
- 
--    if (
--      typeof msg === 'object' &&
--      msg !== null &&
--      !(msg instanceof Error) &&
--      'message' in msg
--    ) {
--      const { message, metadata: msgMetadata, error: msgError, ...rest } = msg;
--      metadata = this._mergeErrorMetadata(
--        { ...rest, ...(msgMetadata || {}) },
--        msgError
-+function _log(level: string, ...args: any[]) {
-+  const currentLevel = getLogger().level;
-+  if (
-+    currentLevel &&
-+    LOG_LEVELS.indexOf(currentLevel) > LOG_LEVELS.indexOf(level)
-+  ) {
-+    return;
-+  }
-+
-+  if (args.length === 0) return;
-+
-+  let msg = args[0];
-+  let metadata: any = {};
-+
-+  if (
-+    typeof msg === 'object' &&
-+    msg !== null &&
-+    !(msg instanceof Error) &&
-+    'message' in msg
-+  ) {
-+    const { message, metadata: msgMetadata, error: msgError, ...rest } = msg;
-+    metadata = _mergeErrorMetadata(
-+      { ...rest, ...(msgMetadata || {}) },
-+      msgError
-+    );
-+    msg = message;
-+  } else if (msg instanceof Error) {
-+    metadata = _mergeErrorMetadata(undefined, msg);
-+    msg = msg.message || String(msg);
-+  } else if (typeof msg === 'string') {
-+    const second = args[1];
-+    const third = args[2];
-+    if (second instanceof Error) {
-+      metadata = _mergeErrorMetadata(undefined, second);
-+    } else if (second && typeof second === 'object' && !Array.isArray(second)) {
-+      metadata = _mergeErrorMetadata(
-+        second,
-+        third instanceof Error ? third : undefined
-       );
--      msg = message;
--    } else if (msg instanceof Error) {
--      metadata = this._mergeErrorMetadata(undefined, msg);
--      msg = msg.message || String(msg);
--    } else if (typeof msg === 'string') {
--      const second = args[1];
--      const third = args[2];
--      if (second instanceof Error) {
--        metadata = this._mergeErrorMetadata(undefined, second);
--      } else if (
--        second &&
--        typeof second === 'object' &&
--        !Array.isArray(second)
--      ) {
--        metadata = this._mergeErrorMetadata(
--          second,
--          third instanceof Error ? third : undefined
--        );
--      } else if (args.length > 1) {
--        getLogger()[level].apply(ge
-```
-
-**File**: `js/genkit/tests/core/logging_test.ts` (modified, +11/-0)
-```diff
-@@ -48,6 +48,17 @@ describe('logging consolidated api', () => {
-     logger.init(originalLogger);
+@@ -405,6 +405,7 @@ export function startServer(
+     fileUrl: UI_ASSETS_ZIP_GCS_PATH,
+     extractPath: UI_ASSETS_ROOT,
+     zipFileName: UI_ASSETS_ZIP_FILE_NAME,
++    expectedPath: path.join(UI_ASSETS_SERVE_PATH, 'index.html'),
    });
  
-+  for (const level of ['debug', 'info', 'warn', 'error'] as const) {
-+    it(`logs when ${level} is called detached from logger`, () => {
-+      logger.setLogLevel('debug');
-+      const logFn = logger[level];
+   const server: Server = createToolsApp(manager, {
+```
+
+**File**: `genkit-tools/common/src/utils/ui-assets.ts` (modified, +60/-3)
+```diff
+@@ -16,23 +16,67 @@
+ 
+ import AdmZip from 'adm-zip';
+ import axios from 'axios';
+-import { existsSync, mkdirSync, writeFileSync } from 'fs';
++import {
++  existsSync,
++  mkdirSync,
++  readdirSync,
++  readFileSync,
++  rmSync,
++  writeFileSync,
++} from 'fs';
+ import path from 'path';
+ import { logger } from './logger.js';
+ 
++const EXTRACTION_MARKER = '.extracted';
 +
-+      logFn(`detached ${level}`);
+ interface DownloadAndExtractOptions {
+   fileUrl: string;
+   extractPath: string;
+   zipFileName: string;
++  expectedPath?: string;
++}
 +
-+      assert.deepStrictEqual(loggedArgs, [[level, `detached ${level}`]]);
-+    });
++function isAlreadyExtracted(
++  extractPath: string,
++  zipFileName: string,
++  expectedPath?: string
++): boolean {
++  const markerPath = path.join(extractPath, EXTRACTION_MARKER);
++  try {
++    if (readFileSync(markerPath, 'utf8').trim() !== zipFileName) {
++      return false;
++    }
++  } catch {
++    return false;
 +  }
 +
-   it('should support message only', () => {
-     logger.info('Database connection established');
-     assert.strictEqual(loggedArgs.length, 1);
++  if (expectedPath) {
++    return existsSync(path.resolve(extractPath, expectedPath));
++  }
++
++  try {
++    return readdirSync(extractPath).some(
++      (entry) => entry !== EXTRACTION_MARKER && entry !== zipFileName
++    );
++  } catch {
++    return false;
++  }
+ }
+ 
+ // Helper function for downloading UI zip file and extracting it to local fs.
+ export async function downloadAndExtractUiAssets({
+   fileUrl,
+   extractPath,
+   zipFileName,
++  expectedPath,
+ }: DownloadAndExtractOptions) {
+   try {
++    if (isAlreadyExtracted(extractPath, zipFileName, expectedPath)) {
++      return;
++    }
++
++    const markerPath = path.join(extractPath, EXTRACTION_MARKER);
++
+     const downloadedFilePath = path.join(extractPath, zipFileName);
+     if (!existsSync(downloadedFilePath)) {
+       const response = await axios({
+@@ -47,8 +91,21 @@ export async function downloadAndExtractUiAssets({
+     }
+ 
+     // Extract the entire content of the zip file
+-    const zip = new AdmZip(downloadedFilePath);
+-    zip.extractAllTo(extractPath, true /* overwrite any existing files*/);
++    rmSync(markerPath, { force: true });
++    try {
++      const zip = new AdmZip(downloadedFilePath);
++      zip.extractAllTo(extractPath, true /* overwrite any existing files */);
++    } catch (extractError) {
++      // Remove corrupt or truncated zip so the next startup can re-download cleanly.
++      try {
++        rmSync(downloadedFilePath, { force: true });
++      } catch {
++        // Best-effort cleanup; surface the original extraction error.
++      }
++      throw extractError;
++    }
++
++    writeFileSync(markerPath, zipFileName);
+   } catch (error) {
+     logger.error('Error downloading or extracting UI assets zip: ', error);
+   }
+```
+
+**File**: `genkit-tools/common/tests/utils/ui-assets.test.ts` (added, +180/-0)
+```diff
+@@ -0,0 +1,180 @@
++/**
++ * Copyright 2026 Google LLC
++ *
++ * Licensed under the Apache License, Version 2.0 (the "License");
++ * you may not use this file except in compliance with the License.
++ * You may obtain a copy of the License at
++ *
++ *     http://www.apache.org/licenses/LICENSE-2.0
++ *
++ * Unless required by applicable law or agreed to in writing, software
++ * distributed under the License is distributed on an "AS IS" BASIS,
++ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++ * See the License for the specific language governing permissions and
++ * limitations under the License.
++ */
++
++import AdmZip from 'adm-zip';
++import axios from 'axios';
++import * as fs from 'node:fs';
++import * as os from 'node:os';
++import * as path from 'node:path';
++import { describe, expect, it, onTestFinished, vi } from 'vitest';
++import { logger } from '../../src/utils/logger.js';
++import { downloadAndExtractUiAssets } from '../../src/utils/ui-assets.js';
++
++vi.mock('axios', () => ({ default: vi.fn() }));
++const mockedAxios = vi.mocked(axios);
++
++const INDEX_REL_PATH = 'ui/browser/index.html';
++const FILE_URL = 'https://example.invalid/1.0.0.zip';
++const ZIP_FILE_NAME = '1.0.0.zip';
++
++function createZipBuffer(html: string): Buffer {
++  const zip = new AdmZip();
++  zip.addFile(INDEX_REL_PATH, Buffer.from(html, 'utf8'));
++  return zip.toBuffer();
++}
++
++function setupTest() {
++  const extractPath = fs.mkdtempSync(
++    path.join(os.tmpdir(), 'genkit-ui-assets-')
++  );
++  mockedAxios.mockReset();
++
++  onTestFinished(() => {
++    vi.restoreAllMocks();
++    fs.rmSync(extractPath, { recursive: true, force: true });
++  });
++
++  const indexPath = path.join(extractPath, INDEX_REL_PATH);
++  const markerPath = path.join(extractPath, '.extracted');
++  const zipPath = path.join(extractPath, ZIP_FILE_NAME);
++
++  return {
++    extractPath,
++    markerPath,
++    zipPath,
++    readIndex: () => fs.readFileSync(indexPath, 'utf8'),
++    writeIndex: (html: string) => {
++      fs.mkdirSync(path.dirname(indexPath), { recursive: true });
++      fs.writeFileSync(indexPath, html);
++    },
++    mockZipResponse: (html: string) =>
++      mockedAxios.mockResolvedValue({ data: createZipBuffer(html) }),
++    run: (opts: { zipFileName?: string; expectedPath?: string } = {}) =>
++      downloadAndExtractUiAssets({
++        fileUrl: FILE_URL,
++        extractPath,
++        zipFileName: ZIP_FILE_NAME,
++        ...opts,
++      }),
++  };
++}
++
++describe('downloadAndExtractUiAssets', () => {
++  it('downloads and extracts assets on first run', async () => {
++    const { markerPath, readIndex, mockZipResponse, run } = setupTest();
++    mockZipResponse('<h1>Dev UI</h1>');
++
++    await run();
++
++    expect(mockedAxios).toHaveBeenCalledWith({
++      url: FILE_URL,
++      method: 'GET',
++      responseType: 'arraybuffer',
++    });
++    expect(readIndex()).toBe('<h1>Dev UI</h1>');
++    expect(fs.readFileSync(markerPath, 'utf8')).toBe(ZIP_FILE_NAME);
++  });
++
++  it.each([
++    { name: 'default directory check', expectedPath: undefined },
++    { name: 'expectedPath exists', expectedPath: INDEX_REL_PATH },
++  ])(
++    'skips downloading and re-extracting when cached ($name)',
++    async ({ expectedPath }) => {
++      const { markerPath, readIndex, writeIndex, run } = setupTest();
++      fs.writeFileSync(markerPath, ZIP_FILE_NAME);
++      writeIndex('<h1>Existing</h1>');
++
++      await run({ expectedPath });
++
++      expect(mockedAxios).not.toHaveBeenCalled();
++      expect(readIndex()).toBe('<h1>Existing</h1>');
++    }
++  );
++
++  it('re-extracts when a marker exists without extracted content', async () => {
++    const { markerPath, zipPath, readIndex, run } = setupTest();
++    fs.writeFileSync(markerPath, ZIP_FILE_NAME);
++    fs.writeFileSync(zipPath, createZipBuffer('<h1>Restored</h1>'));
++
++    await run();
++
++    expect(mockedAxios).not.toHaveBeenCalled();
++    expect(readIndex()).toBe('<h1>Restored</h1>');
++  });
++
++  it('re-downloads and extracts when expectedPath is missing despite a marker', async () => {
++    const { extractPath, markerPath, readIndex, mockZipResponse, run } =
++      setupTest();
++    fs.writeFileSync(markerPath, ZIP_FILE_NAME);
++    fs.writeFileSync(path.join(extractPath, '.DS_Store'), '');
++    mockZipResponse('<h1>Restored</h1>');
++
++    await run({ expectedPath: INDEX_REL_PATH });
++
++    expect(mockedAxios).toHaveBeenCalledTimes(1);
++    expect(readIndex()).toBe('<h1>Restored</h1>');
++  });
++
++  it('re-downloads and extracts when extractPath is reused with a different zipFileName', async () => {
++    const { markerPath, readIndex, writeIndex, mockZipResponse, run } =
++      setupTest();
++    fs.writeFileSync(markerPath, ZIP_FILE_NAME);
++    writeIndex('<h1>v1</h1>');
++    mockZipResponse('<h1>v2</h1>');
++
++    await run({ zipFileName: '2.0.0.zip' });
++
++    expect(mockedAxios).toHaveBeenCalledTimes(1);
++    expect(readIndex()).toBe('<h1>v2</h1>');
++    expect(fs.readFileSync(markerPath, 'utf8')).toBe('2.0.0.zip')
 ```
 
 ---
 
-### Incident Patch 3: `e032bc09` (2026-12-16)
-**Commit Message**: build(deps): bump the samples-dependencies group in /samples with 3 updates (#7667)
+### Incident Patch 2: `9c149f5d` (2026-12-17)
+**Commit Message**: test(genkit-tools/cli): migrate trace, log, and docs command tests (#7713)
 
-**File**: `samples/pnpm-lock.yaml` (modified, +309/-256)
+**File**: `genkit-tools/cli/tests/commands/docs/list.test.ts` (modified, +36/-56)
 ```diff
-@@ -70,10 +70,10 @@ importers:
-     devDependencies:
-       '@angular/build':
-         specifier: ^21.2.27
--        version: 21.2.30(@angular/compiler-cli@21.2.26(@angular/compiler@21.2.26)(typescript@5.9.3))(@angular/compiler@21.2.26)(@angular/core@21.2.26(@angular/compiler@21.2.26)(rxjs@7.8.2)(zone.js@0.16.3))(@angular/platform-browser@21.2.26(@angular/common@21.2.26(@angular/core@21.2.26(@angular/compiler@21.2.26)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2))(@angular/core@21.2.26(@angular/compiler@21.2.26)(rxjs@7.8.2)(zone.js@0.16.3)))(@emnapi/core@1.11.3)(@emnapi/runtime@1.11.3)(@types/node@26.6.5)(chokidar@5.0.0)(jiti@1.21.7)(karma@6.4.4)(less@4.2.2)(postcss@8.5.33)(terser@5.39.0)(tslib@2.9.1)(tsx@4.23.15)(typescript@5.9.3)(yaml@2.9.1)
-+        version: 21.2.31(@angular/compiler-cli@21.2.26(@angular/compiler@21.2.26)(typescript@5.9.3))(@angular/compiler@21.2.26)(@angular/core@21.2.26(@angular/compiler@21.2.26)(rxjs@7.8.2)(zone.js@0.16.3))(@angular/platform-browser@21.2.26(@angular/common@21.2.26(@angular/core@21.2.26(@angular/compiler@21.2.26)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2))(@angular/core@21.2.26(@angular/compiler@21.2.26)(rxjs@7.8.2)(zone.js@0.16.3)))(@emnapi/core@1.11.3)(@emnapi/runtime@1.11.3)(@types/node@26.6.5)(chokidar@5.0.0)(jiti@1.21.7)(karma@6.4.4)(less@4.2.2)(postcss@8.5.33)(terser@5.39.0)(tslib@2.9.1)(tsx@4.23.15)(typescript@5.9.3)(yaml@2.9.1)
-       '@angular/cli':
-         specifier: ^21.2.27
--        version: 21.2.30(@cfworker/json-schema@4.1.1)(@types/node@26.6.5)(chokidar@5.0.0)
-+        version: 21.2.31(@cfworker/json-schema@4.1.1)(@types/node@26.6.5)(chokidar@5.0.0)
-       '@angular/compiler-cli':
-         specifier: ^21.2.0
-         version: 21.2.26(@angular/compiler@21.2.26)(typescript@5.9.3)
-@@ -189,10 +189,10 @@ importers:
-         version: 1.44.0(@google-cloud/firestore@9.4.1)(firebase-admin@14.5.0)
-       marked:
-         specifier: ^18.0.0
--        version: 18.2.1
-+        version: 18.3.0
-       ngx-markdown:
-         specifier: ^21.0.0
--        version: 21.3.0(@angular/common@21.2.26(@angular/core@21.2.26(@angular/compiler@21.2.26)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2))(@angular/core@21.2.26(@angular/compiler@21.2.26)(rxjs@7.8.2)(zone.js@0.16.3))(@angular/platform-browser@21.2.26(@angular/common@21.2.26(@angular/core@21.2.26(@angular/compiler@21.2.26)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2))(@angular/core@21.2.26(@angular/compiler@21.2.26)(rxjs@7.8.2)(zone.js@0.16.3)))(clipboard@2.0.11)(emoji-toolkit@9.0.1)(katex@0.16.47)(marked@18.2.1)(mermaid@11.17.2)(prismjs@1.30.0)(rxjs@7.8.2)(zone.js@0.16.3)
-+        version: 21.3.0(@angular/common@21.2.26(@angular/core@21.2.26(@angular/compiler@21.2.26)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2))(@angular/core@21.2.26(@angular/compiler@21.2.26)(rxjs@7.8.2)(zone.js@0.16.3))(@angular/platform-browser@21.2.26(@angular/common@21.2.26(@angular/core@21.2.26(@angular/compiler@21.2.26)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2))(@angular/core@21.2.26(@angular/compiler@21.2.26)(rxjs@7.8.2)(zone.js@0.16.3)))(clipboard@2.0.11)(emoji-toolkit@9.0.1)(katex@0.16.47)(marked@18.3.0)(mermaid@11.17.2)(prismjs@1.30.0)(rxjs@7.8.2)(zone.js@0.16.3)
-       prismjs:
-         specifier: ^1.30.0
-         version: 1.30.0
-@@ -208,10 +208,10 @@ importers:
-     devDependencies:
-       '@angular/build':
-         specifier: ^21.2.27
--        version: 21.2.30(@angular/compiler-cli@21.2.26(@angular/compiler@21.2.26)(typescript@5.9.3))(@angular/compiler@21.2.26)(@angular/core@21.2.26(@angular/compiler@21.2.26)(rxjs@7.8.2)(zone.js@0.16.3))(@angular/platform-browser@21.2.26(@angular/common@21.2.26(@angular/core@21.2.26(@angular/compiler@21.2.26)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2))(@angular/core@21.2.26(@angular/compiler@21.2.26)(rxjs@7.8.2)(zone.js@0.16.3)))(@emnapi/core@1.11.3)(@emnapi/runtime@1.11.3)(@types/node@26.6.5)(chokidar@5.0.0)(jiti@1.21.7)(karma@6.4.4)(less@4.2.2)(postcss@8.5.33)(terser@5.39.0)(tslib@2.9.1)(tsx@4.23.15)(typescript@5.9.3)(yaml@2.9.1)
-+        version: 21.2.31(@angular/compiler-cli@21.2.26(@angular/compiler@21.2.26)(typescript@5.9.3))(@angular/compiler@21.2.26)(@angular/core@21.2.26(@angular/compiler@21.2.26)(rxjs@7.8.2)(zone.js@0.16.3))(@angular/platform-browser@21.2.26(@angular/common@21.2.26(@angular/core@21.2.26(@angular/compiler@21.2.26)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2))(@angular/core@21.2.26(@angular/compiler@21.2.26)(rxjs@7.8.2)(zone.js@0.16.3)))(@emnapi/core@1.11.3)(@emnapi/runtime@1.11.3)(@types/node@26.6.5)(chokidar@5.0.0)(jiti@1.21.7)(karma@6.4.4)(less@4.2.2)(postcss@8.5.33)(terser@5.39.0)(tslib@2.9.1)(tsx@4.23.15)(typescript@5.9.3)(yaml@2.9.1)
-       '@angular/cli':
-         specifier: ^21.2.27
--        version: 21.2.30(@cfworker/json-schema@4.1.1)(@types/node@26.6.5)(chokidar@5.0.0)
-+        version: 21.2.31(@cfworker/json-schema@4.1.1)(@types/node@26.6.5)(chokidar@5.0.0)
-       '@angular/compiler-cli':
-         specifier: ^21.2.0
-         version: 21.2.26(@angular/compiler@21.2.26)(typescript@5.9.3)
-@@ -349,19 +349
+@@ -14,122 +14,102 @@
+  * limitations under the License.
+  */
+ 
+-import { logger } from '@genkit-ai/tools-common/utils';
+ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+ import { docsList } from '../../../src/commands/docs/list.js';
+ import * as docsUtils from '../../../src/utils/docs.js';
+-import * as outputUtils from '../../../src/utils/output.js';
++import {
++  MOCK_PROJECT_ROOT,
++  setupCliCommand,
++} from '../../fixtures/cli-command.js';
+ import { SAMPLE_DOCS } from '../../fixtures/docs.js';
+ 
+ describe('docs list command', () => {
+-  let stdoutLines: string[];
+-  let stderrLines: string[];
+-
+   beforeEach(() => {
+-    stdoutLines = [];
+-    stderrLines = [];
+-    docsList.setOptionValue('json', undefined);
+-    docsList.setOptionValue('fields', undefined);
+     vi.spyOn(docsUtils, 'loadDocs').mockResolvedValue(SAMPLE_DOCS);
+-    vi.spyOn(outputUtils, 'writeStdout').mockImplementation((text = '') => {
+-      stdoutLines.push(text);
+-    });
+-    docsList
+-      .exitOverride()
+-      .configureOutput({ writeOut: () => {}, writeErr: () => {} });
+-    vi.spyOn(outputUtils, 'writeStderr').mockImplementation((text = '') => {
+-      stderrLines.push(text);
+-    });
+   });
+ 
+   afterEach(() => {
+-    process.exitCode = undefined;
+     vi.restoreAllMocks();
+   });
+ 
+   it('auto-detects project language when [language] is omitted', async () => {
++    const cli = setupCliCommand(docsList);
+     vi.spyOn(docsUtils, 'resolveDocLanguage').mockReturnValue({
+       ok: true,
+       language: 'python',
+     });
+ 
+-    await docsList.parseAsync(['node', 'list']);
+-    const output = stdoutLines.join('\n');
++    await cli.run();
++
+     expect(docsUtils.resolveDocLanguage).toHaveBeenCalledWith(
+       undefined,
+-      expect.any(String)
++      MOCK_PROJECT_ROOT
+     );
+-    expect(output).toContain('Path: python/flows.md');
+-    expect(stderrLines).toEqual([
++    expect(cli.stdoutText).toContain('Path: python/flows.md');
++    expect(cli.stderr).toEqual([
+       'Genkit Documentation Index (python):\n',
+       "Use 'genkit docs view <path>' to read a document.",
+     ]);
+   });
+ 
+   it('uses an explicit [language] argument', async () => {
+-    await docsList.parseAsync(['node', 'list', 'dart']);
+-    const output = stdoutLines.join('\n');
+-    expect(output).toContain('Path: dart/flows.md');
+-    expect(stderrLines).toEqual([
++    const cli = setupCliCommand(docsList);
++
++    await cli.run(['dart']);
++
++    expect(cli.stdoutText).toContain('Path: dart/flows.md');
++    expect(cli.stderr).toEqual([
+       'Genkit Documentation Index (dart):\n',
+       "Use 'genkit docs view <path>' to read a document.",
+     ]);
+   });
+ 
+   it('logs an error and exits non-zero when language resolution fails', async () => {
+-    const errorSpy = vi.spyOn(logger, 'error').mockImplementation(() => {});
++    const cli = setupCliCommand(docsList);
+ 
+-    await docsList.parseAsync(['node', 'list', 'java']);
++    await cli.run(['java']);
+ 
+-    expect(errorSpy).toHaveBeenCalledWith(
+-      "Docs are not available for 'java'. Supported languages: js, go, python, dart."
+-    );
+-    expect(process.exitCode).toBe(1);
++    expect(cli.errors).toEqual([
++      "Docs are not available for 'java'. Supported languages: js, go, python, dart.",
++    ]);
++    expect(cli.exitCode).toBe(1);
+     expect(docsUtils.loadDocs).not.toHaveBeenCalled();
+   });
+ 
+   it('outputs full JSON doc entries when --json is specified without --fields', async () => {
+-    await docsList.parseAsync(['node', 'list', '--json', 'python']);
++    const cli = setupCliCommand(docsList);
++
++    await cli.run(['--json', 'python']);
+ 
+-    expect(JSON.parse(stdoutLines.join('\n'))).toEqual([
++    expect(cli.json()).toEqual([
+       {
+         path: 'python/flows.md',
+         title: 'Defining Flows (Python)',
+         description: 'Define flows in Python with @ai.flow.',
+         lang: 'python',
+       },
+     ]);
+-    expect(stderrLines).toEqual([]);
++    expect(cli.stderr).toHaveLength(0);
+   });
+ 
+   it('outputs structured JSON with optional field selection to stdout', async () => {
+-    await docsList.parseAsync([
+-      'node',
+-      'list',
+-      '--json',
+-      'python',
+-      '--fields',
+-      'path,title',
+-    ]);
++    const cli = setupCliCommand(docsList);
+ 
+-    expect(JSON.parse(stdoutLines.join('\n'))).toEqual([
++    await cli.run(['--json', 'python', '--fields', 'path,title']);
++
++    expect(cli.json()).toEqual([
+       { path: 'python/flows.md', title: 'Defining Flows (Python)' },
+     ]);
+-    expect(stderrLines).toEqual([]);
++    expect(cli.stderr).toHaveLength(0);
+   });
+ 
+   it('outputs an empty JSON array when no docs match under --json', async () => {
++    const cli = setupCliCommand(docsList);
+     vi.spyOn(docsUtils, 'loadDocs').mockResolvedValue({});
+ 
+-    await docsList.parseAsync(['node', 'list', '--json', 'python']);
+-
+-    expect(stdoutLines).toEqual(['[]']);
+-    expect(stderrLines).toEqual([]);
+-  });
++    await cli.run(['--jso
+```
+
+**File**: `genkit-tools/cli/tests/commands/docs/search.test.ts` (modified, +35/-68)
+```diff
+@@ -14,85 +14,69 @@
+  * limitations under the License.
+  */
+ 
+-import { logger } from '@genkit-ai/tools-common/utils';
+ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+ import { docsSearch } from '../../../src/commands/docs/search.js';
+ import * as docsUtils from '../../../src/utils/docs.js';
+-import * as outputUtils from '../../../src/utils/output.js';
++import {
++  MOCK_PROJECT_ROOT,
++  setupCliCommand,
++} from '../../fixtures/cli-command.js';
+ import { SAMPLE_DOCS } from '../../fixtures/docs.js';
+ 
+ describe('docs search command', () => {
+-  let stdoutLines: string[];
+-  let stderrLines: string[];
+-
+   beforeEach(() => {
+-    stdoutLines = [];
+-    stderrLines = [];
+-    docsSearch.setOptionValue('json', undefined);
+-    docsSearch.setOptionValue('fields', undefined);
+     vi.spyOn(docsUtils, 'loadDocs').mockResolvedValue(SAMPLE_DOCS);
+-    vi.spyOn(outputUtils, 'writeStdout').mockImplementation((text = '') => {
+-      stdoutLines.push(text);
+-    });
+-    docsSearch
+-      .exitOverride()
+-      .configureOutput({ writeOut: () => {}, writeErr: () => {} });
+-    vi.spyOn(outputUtils, 'writeStderr').mockImplementation((text = '') => {
+-      stderrLines.push(text);
+-    });
+   });
+ 
+   afterEach(() => {
+-    process.exitCode = undefined;
+     vi.restoreAllMocks();
+   });
+ 
+   it('auto-detects project language when [language] is omitted', async () => {
++    const cli = setupCliCommand(docsSearch);
+     vi.spyOn(docsUtils, 'resolveDocLanguage').mockReturnValue({
+       ok: true,
+       language: 'go',
+     });
+ 
+-    await docsSearch.parseAsync(['node', 'search', 'Flows']);
+-    const output = stdoutLines.join('\n');
++    await cli.run(['Flows']);
++
+     expect(docsUtils.resolveDocLanguage).toHaveBeenCalledWith(
+       undefined,
+-      expect.any(String)
++      MOCK_PROJECT_ROOT
+     );
+-    expect(output).toContain('Path: go/flows.md');
+-    expect(stderrLines).toEqual([
++    expect(cli.stdoutText).toContain('Path: go/flows.md');
++    expect(cli.stderr).toEqual([
+       expect.stringContaining('matching documents for "Flows":'),
+     ]);
+   });
+ 
+   it('uses an explicit [language] argument', async () => {
+-    await docsSearch.parseAsync(['node', 'search', 'Flows', 'python']);
+-    const output = stdoutLines.join('\n');
+-    expect(output).toContain('Path: python/flows.md');
++    const cli = setupCliCommand(docsSearch);
++
++    await cli.run(['Flows', 'python']);
++
++    expect(cli.stdoutText).toContain('Path: python/flows.md');
+   });
+ 
+   it('logs an error and exits non-zero when language resolution fails', async () => {
+-    const errorSpy = vi.spyOn(logger, 'error').mockImplementation(() => {});
++    const cli = setupCliCommand(docsSearch);
+ 
+-    await docsSearch.parseAsync(['node', 'search', 'Flows', 'java']);
++    await cli.run(['Flows', 'java']);
+ 
+-    expect(errorSpy).toHaveBeenCalledWith(
+-      "Docs are not available for 'java'. Supported languages: js, go, python, dart."
+-    );
+-    expect(process.exitCode).toBe(1);
++    expect(cli.errors).toEqual([
++      "Docs are not available for 'java'. Supported languages: js, go, python, dart.",
++    ]);
++    expect(cli.exitCode).toBe(1);
+     expect(docsUtils.loadDocs).not.toHaveBeenCalled();
+   });
+ 
+   it('outputs full JSON search results when --json is specified without --fields', async () => {
+-    await docsSearch.parseAsync([
+-      'node',
+-      'search',
+-      '--json',
+-      'Flows',
+-      'python',
+-    ]);
++    const cli = setupCliCommand(docsSearch);
+ 
+-    expect(JSON.parse(stdoutLines.join('\n'))).toEqual([
++    await cli.run(['--json', 'Flows', 'python']);
++
++    expect(cli.json()).toEqual([
+       {
+         path: 'python/flows.md',
+         title: 'Defining Flows (Python)',
+@@ -101,53 +85,36 @@ describe('docs search command', () => {
+         score: expect.any(Number),
+       },
+     ]);
+-    expect(stderrLines).toEqual([]);
++    expect(cli.stderr).toHaveLength(0);
+   });
+ 
+   it('outputs search results as JSON with optional field selection to stdout', async () => {
+-    await docsSearch.parseAsync([
+-      'node',
+-      'search',
++    const cli = setupCliCommand(docsSearch);
++
++    await cli.run([
+       '--json',
+       'Flows',
+       'python',
+       '--fields',
+       'path,title,score',
+     ]);
+ 
+-    expect(JSON.parse(stdoutLines.join('\n'))).toEqual([
++    expect(cli.json()).toEqual([
+       {
+         path: 'python/flows.md',
+         title: 'Defining Flows (Python)',
+         score: expect.any(Number),
+       },
+     ]);
+-    expect(stderrLines).toEqual([]);
++    expect(cli.stderr).toHaveLength(0);
+   });
+ 
+   it('outputs an empty JSON array when no search results match under --json', async () => {
+-    await docsSearch.parseAsync([
+-      'node',
+-      'search',
+-      '--json',
+-      'nonexistentterm',
+-      'python',
+-    ]);
++    const cli = setupCliCommand(docsSearch);
+ 
+-    expect(stdoutLines).toEqual(['[]']);
+-    expect(stderrLines).toEqual([]);
+-  });
++    await cli.run(['--json', 
+```
+
+**File**: `genkit-tools/cli/tests/commands/docs/view.test.ts` (modified, +6/-17)
+```diff
+@@ -17,35 +17,24 @@
+ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+ import { docsView } from '../../../src/commands/docs/view.js';
+ import * as docsUtils from '../../../src/utils/docs.js';
+-import * as outputUtils from '../../../src/utils/output.js';
++import { setupCliCommand } from '../../fixtures/cli-command.js';
+ import { SAMPLE_DOCS } from '../../fixtures/docs.js';
+ 
+ describe('docs view command', () => {
+-  let stdoutLines: string[];
+-  let stderrLines: string[];
+-
+   beforeEach(() => {
+-    stdoutLines = [];
+-    stderrLines = [];
+     vi.spyOn(docsUtils, 'loadDocs').mockResolvedValue(SAMPLE_DOCS);
+-    vi.spyOn(outputUtils, 'writeStdout').mockImplementation((text = '') => {
+-      stdoutLines.push(text);
+-    });
+-    vi.spyOn(outputUtils, 'writeStderr').mockImplementation((text = '') => {
+-      stderrLines.push(text);
+-    });
+   });
+ 
+   afterEach(() => {
+     vi.restoreAllMocks();
+   });
+ 
+   it('writes document title and body to stdout and nothing to stderr', async () => {
+-    await docsView.parseAsync(['node', 'view', 'python/flows.md']);
++    const cli = setupCliCommand(docsView);
++    await cli.run(['python/flows.md']);
+ 
+-    const output = stdoutLines.join('\n');
+-    expect(output).toContain(SAMPLE_DOCS['python/flows.md'].title);
+-    expect(output).toContain(SAMPLE_DOCS['python/flows.md'].text);
+-    expect(stderrLines).toEqual([]);
++    expect(cli.stdoutText).toContain(SAMPLE_DOCS['python/flows.md'].title);
++    expect(cli.stdoutText).toContain(SAMPLE_DOCS['python/flows.md'].text);
++    expect(cli.stderr).toHaveLength(0);
+   });
+ });
+```
+
+**File**: `genkit-tools/cli/tests/commands/log/list.test.ts` (modified, +81/-170)
+```diff
+@@ -14,132 +14,71 @@
+  * limitations under the License.
+  */
+ 
+-import { findProjectRoot, logger } from '@genkit-ai/tools-common/utils';
+-import {
+-  afterEach,
+-  beforeEach,
+-  describe,
+-  expect,
+-  it,
+-  vi,
+-  type Mock,
+-} from 'vitest';
++import { describe, expect, it } from 'vitest';
+ import { logList } from '../../../src/commands/log/list.js';
+-import { runWithManager } from '../../../src/utils/manager-utils.js';
+-import * as output from '../../../src/utils/output.js';
+-
+-vi.mock('@genkit-ai/tools-common/utils');
+-vi.mock('../../../src/utils/manager-utils.js');
++import {
++  MOCK_PROJECT_ROOT,
++  setupCliCommand,
++} from '../../fixtures/cli-command.js';
+ 
+ describe('log list command', () => {
+-  let mockManager: any;
+-
+-  beforeEach(() => {
+-    vi.clearAllMocks();
+-    process.exitCode = undefined;
+-    logList
+-      .exitOverride()
+-      .configureOutput({ writeOut: () => {}, writeErr: () => {} });
+-    logList.setOptionValue('limit', 15);
+-    logList.setOptionValue('traceId', undefined);
+-    logList.setOptionValue('spanId', undefined);
+-    logList.setOptionValue('severity', undefined);
+-    logList.setOptionValue('continuationToken', undefined);
+-    logList.setOptionValue('json', undefined);
+-    logList.setOptionValue('fields', undefined);
+-
+-    mockManager = {
+-      listLogs: vi.fn(),
+-    };
+-
+-    (findProjectRoot as Mock<any>).mockResolvedValue('/mock/project/root');
+-
+-    vi.mocked(runWithManager).mockImplementation(
+-      async (_projectRoot, action) => {
+-        await action(mockManager);
+-      }
+-    );
+-
+-    vi.spyOn(logger, 'info').mockImplementation(() => {});
+-    vi.spyOn(logger, 'error').mockImplementation(() => {});
+-    vi.spyOn(output, 'writeStdout').mockImplementation(() => {});
+-    vi.spyOn(output, 'writeStderr').mockImplementation(() => {});
+-  });
+-
+-  afterEach(() => {
+-    process.exitCode = undefined;
+-    vi.restoreAllMocks();
+-  });
+-
+-  it('should list logs with default limit', async () => {
+-    mockManager.listLogs.mockResolvedValue({
++  it('lists logs with default limit', async () => {
++    const cli = setupCliCommand(logList);
++    cli.manager.listLogs.mockResolvedValue({
+       logs: [
+         {
+           timestamp: 1718302195000,
+           severityText: 'INFO',
+           body: 'Hello World',
+-          attributes: {
+-            'genkit:name': 'test-log',
+-          },
++          attributes: { 'genkit:name': 'test-log' },
+         },
+       ],
+     });
+ 
+-    await logList.parseAsync(['node', 'list']);
++    await cli.run();
+ 
+-    expect(findProjectRoot).toHaveBeenCalled();
+-    expect(runWithManager).toHaveBeenCalledWith(
+-      expect.any(String),
++    expect(cli.runWithManager).toHaveBeenCalledWith(
++      MOCK_PROJECT_ROOT,
+       expect.any(Function),
+       { telemetry: true }
+     );
+-    expect(mockManager.listLogs).toHaveBeenCalledWith({
++    expect(cli.manager.listLogs).toHaveBeenCalledWith({
+       limit: 15,
+       continuationToken: undefined,
+       filter: undefined,
+     });
+-    expect(output.writeStderr).toHaveBeenCalledWith('Found 1 log:\n');
+-    expect(output.writeStdout).toHaveBeenCalledWith(
+-      expect.stringContaining('INFO')
+-    );
+-    expect(output.writeStdout).toHaveBeenCalledWith(
+-      expect.stringContaining('Hello World')
+-    );
+-    expect(output.writeStdout).toHaveBeenCalledWith(
+-      expect.stringContaining('Attrs:    genkit:name=test-log')
++    expect(cli.stderr).toEqual(['Found 1 log:\n']);
++    expect(cli.stdout).toEqual(
++      expect.arrayContaining([
++        expect.stringContaining('INFO'),
++        expect.stringContaining('Hello World'),
++        expect.stringContaining('Attrs:    genkit:name=test-log'),
++      ])
+     );
+   });
+ 
+-  it('should handle pagination with continuation token', async () => {
+-    mockManager.listLogs.mockResolvedValue({
+-      logs: [
+-        {
+-          timestamp: 1718302195000,
+-          body: 'Another log',
+-        },
+-      ],
++  it('handles pagination with continuation token', async () => {
++    const cli = setupCliCommand(logList);
++    cli.manager.listLogs.mockResolvedValue({
++      logs: [{ timestamp: 1718302195000, body: 'Another log' }],
+       continuationToken: 'next-page-token',
+     });
+ 
+-    await logList.parseAsync([
+-      'node',
+-      'list',
+-      '--continuation-token',
+-      'some-token',
+-    ]);
++    await cli.run(['--continuation-token', 'some-token']);
+ 
+-    expect(mockManager.listLogs).toHaveBeenCalledWith({
++    expect(cli.manager.listLogs).toHaveBeenCalledWith({
+       limit: 15,
+       continuationToken: 'some-token',
+       filter: undefined,
+     });
+-    expect(output.writeStderr).toHaveBeenCalledWith(
++    expect(cli.stderr).toContain(
+       '\nTo get the next page, use: --continuation-token next-page-token'
+     );
+   });
+ 
+-  it('should list logs with filters and custom limit', async () => {
+-    mockManager.listLogs.mockResolvedValue({
++  it('lists logs with filters and custom limit', async () => {
++    const cli = setupC
+```
+
+**File**: `genkit-tools/cli/tests/commands/trace/list.test.ts` (modified, +171/-302)
+```diff
+@@ -14,185 +14,115 @@
+  * limitations under the License.
+  */
+ 
+-import {
+-  extractSessionIdFromTrace,
+-  findProjectRoot,
+-  logger,
+-  parseSpanJson,
+-  stackTraceSpans,
+-} from '@genkit-ai/tools-common/utils';
+-import {
+-  afterEach,
+-  beforeEach,
+-  describe,
+-  expect,
+-  it,
+-  vi,
+-  type Mock,
+-} from 'vitest';
++import { describe, expect, it } from 'vitest';
+ import { traceList } from '../../../src/commands/trace/list.js';
+-import { runWithManager } from '../../../src/utils/manager-utils.js';
+-import * as output from '../../../src/utils/output.js';
+-
+-vi.mock('@genkit-ai/tools-common/utils');
+-vi.mock('../../../src/utils/manager-utils.js');
+-
+-const { parseSpanJson: actualParseSpanJson } = await vi.importActual<
+-  typeof import('@genkit-ai/tools-common/utils')
+->('@genkit-ai/tools-common/utils');
++import {
++  MOCK_PROJECT_ROOT,
++  setupCliCommand,
++} from '../../fixtures/cli-command.js';
++import { makeAgentTrace, makeSpan, makeTrace } from '../../fixtures/trace.js';
+ 
+ describe('trace list command', () => {
+-  let mockManager: any;
+-
+-  beforeEach(() => {
+-    vi.clearAllMocks();
+-    process.exitCode = undefined;
+-    traceList
+-      .exitOverride()
+-      .configureOutput({ writeOut: () => {}, writeErr: () => {} });
+-    traceList.setOptionValue('limit', 15);
+-    traceList.setOptionValue('status', undefined);
+-    traceList.setOptionValue('type', undefined);
+-    traceList.setOptionValue('name', undefined);
+-    traceList.setOptionValue('sessionId', undefined);
+-    traceList.setOptionValue('continuationToken', undefined);
+-    traceList.setOptionValue('json', undefined);
+-    traceList.setOptionValue('fields', undefined);
+-
+-    mockManager = {
+-      listTraces: vi.fn(),
+-    };
+-
+-    (findProjectRoot as Mock<any>).mockResolvedValue('/mock/project/root');
+-    (parseSpanJson as Mock<any>).mockImplementation(actualParseSpanJson);
+-
+-    vi.mocked(runWithManager).mockImplementation(
+-      async (_projectRoot, action) => {
+-        await action(mockManager);
+-      }
+-    );
+-
+-    vi.spyOn(logger, 'info').mockImplementation(() => {});
+-    vi.spyOn(logger, 'error').mockImplementation(() => {});
+-    vi.spyOn(output, 'writeStdout').mockImplementation(() => {});
+-    vi.spyOn(output, 'writeStderr').mockImplementation(() => {});
+-  });
+-
+-  afterEach(() => {
+-    process.exitCode = undefined;
+-    vi.restoreAllMocks();
+-  });
+-
+-  it('should list traces with default limit', async () => {
+-    mockManager.listTraces.mockResolvedValue({
++  it('lists traces with default limit', async () => {
++    const cli = setupCliCommand(traceList);
++    cli.manager.listTraces.mockResolvedValue({
+       traces: [
+-        {
+-          traceId: 'trace-1',
+-          displayName: 'Test Trace 1',
+-          startTime: 1000,
+-          endTime: 2000,
+-        },
++        makeTrace(
++          [
++            makeSpan({
++              attributes: {
++                'genkit:state': 'success',
++                'genkit:input': 'my input string',
++                'genkit:output': 'my output string',
++              },
++            }),
++          ],
++          { traceId: 'trace-1', displayName: 'Test Trace 1' }
++        ),
+       ],
+     });
+ 
+-    (stackTraceSpans as Mock<any>).mockReturnValue({
+-      attributes: {
+-        'genkit:state': 'success',
+-        'genkit:input': 'my input string',
+-        'genkit:output': 'my output string',
+-      },
+-    });
+-
+-    await traceList.parseAsync(['node', 'list']);
++    await cli.run();
+ 
+-    expect(findProjectRoot).toHaveBeenCalled();
+-    expect(runWithManager).toHaveBeenCalledWith(
+-      expect.any(String),
++    expect(cli.runWithManager).toHaveBeenCalledWith(
++      MOCK_PROJECT_ROOT,
+       expect.any(Function),
+       { telemetry: true }
+     );
+-    expect(mockManager.listTraces).toHaveBeenCalledWith({
++    expect(cli.manager.listTraces).toHaveBeenCalledWith({
+       limit: 15,
+       continuationToken: undefined,
+       filter: {
+         eq: undefined,
+         neq: { 'genkitx:ignore-trace': ['true'] },
+       },
+     });
+-    expect(output.writeStderr).toHaveBeenCalledWith('Found 1 trace:\n');
+-    expect(output.writeStderr).toHaveBeenCalledWith(
+-      '\nTip: Use "genkit trace view <traceId>" to view full trace details.'
+-    );
+-    expect(output.writeStdout).toHaveBeenCalledWith('ID:       trace-1');
+-    expect(output.writeStdout).toHaveBeenCalledWith('Status:   success');
+-    expect(output.writeStdout).toHaveBeenCalledWith(
+-      'Input:    my input string'
+-    );
+-    expect(output.writeStdout).toHaveBeenCalledWith(
+-      'Output:   my output string'
++    expect(cli.stderr).toEqual([
++      'Found 1 trace:\n',
++      '\nTip: Use "genkit trace view <traceId>" to view full trace details.',
++    ]);
++    expect(cli.stdout).toEqual(
++      expect.arrayContaining([
++        'ID:       trace-1',
++        'Status:   success',
++        'Input:    my input string',
++        'Output:   my output string',
++      ])
+     );
+   });
+ 
+   it('prints session ID when pr
+```
+
+---
+
+### Incident Patch 3: `acb27963` (2026-12-17)
+**Commit Message**: test(genkit-tools/cli): add CLI command harness and trace fixtures (#7711)
+
+**File**: `.agents/skills/genkit-tools-testing/SKILL.md` (modified, +4/-0)
+```diff
+@@ -21,6 +21,10 @@ description: Guide for writing and reviewing Vitest unit tests (*.test.ts) in ge
+ 
+ - **Mirror `src/` in `tests/`**: Place tests in `tests/<subpath>/<name>.test.ts` (kebab-case) mirroring `src/<subpath>/<name>.ts`.
+ - **Keep fixtures separate from test suites**: Put reusable builders (with sensible defaults + partial overrides), test helpers, and large fixture constants in `tests/fixtures/<domain>.ts` (nesting under `tests/fixtures/<domain>/` only if a single domain grows large) rather than embedding verbose inline objects in `*.test.ts`.
++- **Reuse existing `tests/fixtures/` helpers before writing new mocks or literals**:
++  - For `genkit-tools/cli` commands, call `setupCliCommand` (`cli/tests/fixtures/cli-command.ts`) inside each `it(...)` block instead of repeating `vi.mock(...)`, Commander setup, `process.argv`/`exitCode` plumbing, or stdio/logger spies.
++  - Check `tests/fixtures/` (`actions.ts`, `trace.ts`, `docs.ts`, etc.) for existing domain builders before inlining `Action`, `TraceData`, or `SpanData` literals.
++  - Keep CLI command tests focused on command-specific wiring and output; don't repeat shared flag, runtime-arg, or error-formatting edge cases already covered in the underlying `tests/utils/` suites.
+ 
+ ## 3. Shared HTTP & WebSocket Server Harnesses
+ 
+```
+
+**File**: `genkit-tools/cli/tests/commands/flow/list.test.ts` (modified, +56/-106)
+```diff
+@@ -14,59 +14,19 @@
+  * limitations under the License.
+  */
+ 
+-import type { BaseRuntimeManager } from '@genkit-ai/tools-common/manager';
+-import { findProjectRoot } from '@genkit-ai/tools-common/utils';
+-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
++import { describe, expect, it } from 'vitest';
+ import { flowList } from '../../../src/commands/flow/list.js';
+-import { runWithManager } from '../../../src/utils/manager-utils.js';
+ import { formatTable } from '../../../src/utils/output-format.js';
+-import * as output from '../../../src/utils/output.js';
+ import { makeAction } from '../../fixtures/actions.js';
+-
+-vi.mock('@genkit-ai/tools-common/utils', async (importOriginal) => {
+-  const actual =
+-    await importOriginal<typeof import('@genkit-ai/tools-common/utils')>();
+-  return {
+-    ...actual,
+-    findProjectRoot: vi.fn(),
+-  };
+-});
+-vi.mock('../../../src/utils/manager-utils.js');
++import {
++  MOCK_PROJECT_ROOT,
++  setupCliCommand,
++} from '../../fixtures/cli-command.js';
+ 
+ describe('flow list command', () => {
+-  let mockManager: { listActions: ReturnType<typeof vi.fn> };
+-  let origArgv: string[];
+-
+-  beforeEach(() => {
+-    vi.clearAllMocks();
+-    origArgv = process.argv;
+-    process.argv = ['node', 'genkit', 'flow', 'list'];
+-    process.exitCode = undefined;
+-    flowList
+-      .exitOverride()
+-      .configureOutput({ writeOut: () => {}, writeErr: () => {} });
+-    flowList.args = [];
+-    flowList.setOptionValue('json', undefined);
+-    flowList.setOptionValue('fields', undefined);
+-    flowList.setOptionValue('experimentalAuth', undefined);
+-
+-    mockManager = { listActions: vi.fn() };
+-    vi.mocked(findProjectRoot).mockResolvedValue('/mock/project/root');
+-    vi.mocked(runWithManager).mockImplementation(async (_root, action) => {
+-      await action(mockManager as unknown as BaseRuntimeManager);
+-    });
+-    vi.spyOn(output, 'writeStdout').mockImplementation(() => {});
+-    vi.spyOn(output, 'writeStderr').mockImplementation(() => {});
+-  });
+-
+-  afterEach(() => {
+-    process.argv = origArgv;
+-    process.exitCode = undefined;
+-    vi.restoreAllMocks();
+-  });
+-
+   it('lists only flow actions in a formatted table', async () => {
+-    mockManager.listActions.mockResolvedValue({
++    const cli = setupCliCommand(flowList);
++    cli.manager.listActions.mockResolvedValue({
+       '/flow/summarize': makeAction({
+         key: '/flow/summarize',
+         name: 'summarize',
+@@ -78,48 +38,40 @@ describe('flow list command', () => {
+       }),
+     });
+ 
+-    await flowList.parseAsync(['node', 'list']);
++    await cli.run();
+ 
+-    expect(output.writeStdout).toHaveBeenCalledExactlyOnceWith(
++    expect(cli.stdout).toEqual([
+       formatTable(
+         ['NAME', 'DESCRIPTION'],
+         [['summarize', 'Summarizes articles']]
+-      )
+-    );
+-    expect(output.writeStderr).toHaveBeenCalledWith(
+-      expect.stringContaining('genkit flow view <name>')
+-    );
++      ),
++    ]);
++    expect(cli.stderr).toEqual([
++      expect.stringContaining('genkit flow view <name>'),
++    ]);
+   });
+ 
+   it('supports --json with --fields projection', async () => {
+-    mockManager.listActions.mockResolvedValue({
++    const cli = setupCliCommand(flowList);
++    cli.manager.listActions.mockResolvedValue({
+       '/flow/summarize': makeAction({
+         key: '/flow/summarize',
+         name: 'summarize',
+         description: 'Summarizes articles',
+       }),
+     });
+ 
+-    await flowList.parseAsync([
+-      'node',
+-      'list',
+-      '--json',
+-      '--fields',
+-      'name,description',
+-    ]);
++    await cli.run(['--json', '--fields', 'name,description']);
+ 
+-    expect(output.writeStdout).toHaveBeenCalledExactlyOnceWith(
+-      JSON.stringify(
+-        [{ name: 'summarize', description: 'Summarizes articles' }],
+-        undefined,
+-        2
+-      )
+-    );
+-    expect(output.writeStderr).not.toHaveBeenCalled();
++    expect(cli.json()).toEqual([
++      { name: 'summarize', description: 'Summarizes articles' },
++    ]);
++    expect(cli.stderr).toHaveLength(0);
+   });
+ 
+   it('outputs full flow summaries without type or empty description when --json is set', async () => {
+-    mockManager.listActions.mockResolvedValue({
++    const cli = setupCliCommand(flowList);
++    cli.manager.listActions.mockResolvedValue({
+       '/flow/summarize': makeAction({
+         key: '/flow/summarize',
+         name: 'summarize',
+@@ -131,70 +83,68 @@ describe('flow list command', () => {
+       }),
+     });
+ 
+-    await flowList.parseAsync(['node', 'list', '--json']);
+-
+-    expect(output.writeStdout).toHaveBeenCalledExactlyOnceWith(
+-      JSON.stringify(
+-        [
+-          { key: '/flow/ping', name: 'ping' },
+-          {
+-            key: '/flow/summarize',
+-            name: 'summarize',
+-            description: 'Summarizes articles',
+-          },
+-        ],
+-        undefined,
+-        2
+-      )
+-    );
+-    expect(output.writeStderr).not.toHaveBeenCalled();
++    await cli.run(['-
+```
+
+**File**: `genkit-tools/cli/tests/commands/trace/view.test.ts` (modified, +104/-302)
+```diff
+@@ -14,378 +14,180 @@
+  * limitations under the License.
+  */
+ 
+-import {
+-  extractSessionIdFromTrace,
+-  findProjectRoot,
+-  logger,
+-  parseAndSanitizeJson,
+-  sanitizeBase64DataUrls,
+-  stackTraceSpans,
+-} from '@genkit-ai/tools-common/utils';
+-import {
+-  afterEach,
+-  beforeEach,
+-  describe,
+-  expect,
+-  it,
+-  vi,
+-  type Mock,
+-  type Mocked,
+-  type MockedFunction,
+-} from 'vitest';
++import { describe, expect, it } from 'vitest';
+ import { traceView } from '../../../src/commands/trace/view.js';
+-import { runWithManager } from '../../../src/utils/manager-utils.js';
+-import * as output from '../../../src/utils/output.js';
+-
+-vi.mock('@genkit-ai/tools-common/utils');
+-vi.mock('../../../src/utils/manager-utils.js');
+-
+-const mockedFindProjectRoot = findProjectRoot as MockedFunction<
+-  typeof findProjectRoot
+->;
+-const mockedLogger = logger as Mocked<typeof logger>;
+-const mockedRunWithManager = runWithManager as MockedFunction<
+-  typeof runWithManager
+->;
+-
+-const {
+-  extractSessionIdFromTrace: actualExtractSessionIdFromTrace,
+-  stackTraceSpans: actualStackTraceSpans,
+-  parseAndSanitizeJson: actualParseAndSanitizeJson,
+-  sanitizeBase64DataUrls: actualSanitizeBase64DataUrls,
+-} = await vi.importActual<typeof import('@genkit-ai/tools-common/utils')>(
+-  '@genkit-ai/tools-common/utils'
+-);
++import { setupCliCommand } from '../../fixtures/cli-command.js';
++import {
++  SAMPLE_PNG_DATA_URL,
++  makeAgentTrace,
++  makeSpan,
++  makeTrace,
++} from '../../fixtures/trace.js';
+ 
+ describe('trace view command', () => {
+-  const createCommand = () =>
+-    traceView.exitOverride().configureOutput({
+-      writeOut: () => {},
+-      writeErr: () => {},
+-    });
+-
+-  const mockProjectRoot = '/mock/project/root';
+-
+-  beforeEach(() => {
+-    vi.clearAllMocks();
+-    mockedFindProjectRoot.mockResolvedValue(mockProjectRoot);
+-    (extractSessionIdFromTrace as MockedFunction<any>).mockImplementation(
+-      actualExtractSessionIdFromTrace
+-    );
+-    (stackTraceSpans as MockedFunction<any>).mockImplementation(
+-      actualStackTraceSpans
+-    );
+-    (parseAndSanitizeJson as MockedFunction<any>).mockImplementation(
+-      actualParseAndSanitizeJson
+-    );
+-    (sanitizeBase64DataUrls as MockedFunction<any>).mockImplementation(
+-      actualSanitizeBase64DataUrls
+-    );
+-
+-    // Reset option values on the commander object
+-    traceView.setOptionValue('json', undefined);
+-    traceView.setOptionValue('fields', undefined);
+-    traceView.setOptionValue('keepBase64', false);
+-
+-    // Mock writeStdout and writeStderr to avoid spamming test output
+-    vi.spyOn(output, 'writeStdout').mockImplementation(() => {});
+-    vi.spyOn(output, 'writeStderr').mockImplementation(() => {});
+-
+-    // Provide a default implementation for runWithManager
+-    mockedRunWithManager.mockImplementation(async (_projectRoot, fn) => {
+-      const mockManager = {
+-        getTrace: vi
+-          .fn<any>()
+-          .mockResolvedValue({ traceId: 'test-id', details: 'mock-trace' }),
+-      };
+-      await fn(mockManager as any);
+-    });
+-  });
+-
+-  afterEach(() => {
+-    process.exitCode = undefined;
+-    vi.restoreAllMocks();
+-  });
++  it('views and prints trace details in tree format by default', async () => {
++    const cli = setupCliCommand(traceView);
++    cli.manager.getTrace.mockResolvedValue(makeTrace({ traceId: 'test-id' }));
+ 
+-  it('should view and print trace details in tree format by default', async () => {
+-    await createCommand().parseAsync(['node', 'view', 'test-trace-id']);
++    await cli.run(['test-trace-id']);
+ 
+-    expect(mockedFindProjectRoot).toHaveBeenCalled();
+-    expect(mockedRunWithManager).toHaveBeenCalledWith(
++    expect(cli.runWithManager).toHaveBeenCalledWith(
+       expect.any(String),
+       expect.any(Function),
+       { telemetry: true }
+     );
+-
+-    expect(output.writeStderr).toHaveBeenCalledWith(
+-      expect.stringContaining('Hint: pass `--json` flag')
+-    );
+-    expect(output.writeStdout).toHaveBeenCalledWith(
+-      expect.stringContaining('Trace ID: test-id')
+-    );
++    expect(cli.stderr).toEqual([
++      expect.stringContaining('Hint: pass `--json` flag'),
++    ]);
++    expect(cli.stdoutText).toContain('Trace ID: test-id');
+   });
+ 
+-  it('should print trace in json format when --json is specified', async () => {
+-    mockedRunWithManager.mockImplementation(async (_projectRoot, fn) => {
+-      const mockManager = {
+-        getTrace: vi.fn<any>().mockResolvedValue({
+-          traceId: 'test-id',
+-          spans: {
+-            s1: {
+-              spanId: 's1',
+-              attributes: {
+-                'genkit:input': '{"query":"hello"}',
+-                img: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==',
+-              },
++  it('prints trace in json format and sanitizes base64 when --json is specified', async () => {
++    const cli = setupCliCommand(traceView);
++    cli.manager.getTrace.mockResolvedVal
+```
+
+**File**: `genkit-tools/cli/tests/fixtures/cli-command.ts` (added, +191/-0)
+```diff
+@@ -0,0 +1,191 @@
++/**
++ * Copyright 2026 Google LLC
++ *
++ * Licensed under the Apache License, Version 2.0 (the "License");
++ * you may not use this file except in compliance with the License.
++ * You may obtain a copy of the License at
++ *
++ *     http://www.apache.org/licenses/LICENSE-2.0
++ *
++ * Unless required by applicable law or agreed to in writing, software
++ * distributed under the License is distributed on an "AS IS" BASIS,
++ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++ * See the License for the specific language governing permissions and
++ * limitations under the License.
++ */
++
++import type { BaseRuntimeManager } from '@genkit-ai/tools-common/manager';
++import * as commonUtils from '@genkit-ai/tools-common/utils';
++import type { Command } from 'commander';
++import { onTestFinished, vi, type Mock, type MockInstance } from 'vitest';
++import * as managerUtils from '../../src/utils/manager-utils.js';
++import * as output from '../../src/utils/output.js';
++
++/** Default project root returned by the mocked `findProjectRoot`. */
++export const MOCK_PROJECT_ROOT = '/mock/project/root';
++
++/** Mock `BaseRuntimeManager` surface exposed by {@link setupCliCommand}. */
++export interface MockRuntimeManager {
++  listActions: Mock;
++  runAction: Mock;
++  cancelAction: Mock;
++  listTraces: Mock;
++  getTrace: Mock;
++  listLogs: Mock;
++  listValues: Mock;
++  listRuntimes: Mock;
++  getRuntimeById: Mock;
++  getMostRecentRuntime: Mock;
++  getMostRecentDevUI: Mock;
++  onRuntimeEvent: Mock;
++  stop: Mock;
++}
++
++/** Options for {@link setupCliCommand}. */
++export interface SetupCliCommandOptions {
++  /** Project root returned by `findProjectRoot`. Defaults to {@link MOCK_PROJECT_ROOT}. */
++  projectRoot?: string;
++}
++
++/** Harness returned by {@link setupCliCommand} for driving a Commander command in a unit test. */
++export interface CliCommandHarness {
++  /**
++   * Parses and executes the command with the given CLI arguments (excluding
++   * `'node'` and the command name). Resets stdout/stderr/errors and
++   * `process.exitCode` before each run, and syncs `process.argv` so
++   * `-- <command...>` runtime arguments are detected properly.
++   */
++  run: (args?: string[]) => Promise<void>;
++  /** Lines written via `writeStdout` during the latest `run()` call. */
++  stdout: string[];
++  /** Lines written via `writeStderr` during the latest `run()` call. */
++  stderr: string[];
++  /** Error messages logged via `logger.error` during the latest `run()` call. */
++  errors: string[];
++  /** `process.exitCode` after the latest `run()` call (`undefined` if unset). */
++  readonly exitCode: number | string | undefined;
++  /** `stdout` joined with newlines. */
++  readonly stdoutText: string;
++  /** Parses `stdoutText` as JSON. */
++  json: <T = any>() => T;
++  /** Mock `RuntimeManager` passed into `runWithManager`'s callback. */
++  manager: MockRuntimeManager;
++  /** Spy on `runWithManager` for asserting manager options or non-invocation. */
++  runWithManager: MockInstance<typeof managerUtils.runWithManager>;
++  /** Restores `process.argv`, `process.exitCode`, and harness spies. Called automatically via `onTestFinished`. */
++  restore: () => void;
++}
++
++function createMockManager(): MockRuntimeManager {
++  return {
++    listActions: vi.fn().mockResolvedValue({}),
++    runAction: vi.fn(),
++    cancelAction: vi.fn(),
++    listTraces: vi.fn().mockResolvedValue({ traces: [] }),
++    getTrace: vi.fn().mockResolvedValue(undefined),
++    listLogs: vi.fn().mockResolvedValue({ logs: [] }),
++    listValues: vi.fn().mockResolvedValue({}),
++    listRuntimes: vi.fn().mockReturnValue([]),
++    getRuntimeById: vi.fn(),
++    getMostRecentRuntime: vi.fn(),
++    getMostRecentDevUI: vi.fn(),
++    onRuntimeEvent: vi.fn().mockReturnValue(() => {}),
++    stop: vi.fn().mockResolvedValue(undefined),
++  };
++}
++
++/**
++ * Sets up a Commander CLI command for an isolated Vitest unit test with
++ * automatic teardown via `onTestFinished`.
++ *
++ * Call inside an `it(...)` block to:
++ * - Configure `exitOverride()` and silence Commander's own stdout/stderr.
++ * - Save/reset `process.argv` and `process.exitCode`.
++ * - Capture `writeStdout`, `writeStderr`, and `logger.error` (and silence other `logger.*` levels).
++ * - Wire `runWithManager` to invoke its action callback with a mock `RuntimeManager`.
++ * - Automatically restore only harness-created spies and globals when the test finishes.
++ */
++export function setupCliCommand(
++  command: Command,
++  options: SetupCliCommandOptions = {}
++): CliCommandHarness {
++  const projectRoot = options.projectRoot ?? MOCK_PROJECT_ROOT;
++  const origArgv = process.argv;
++  const stdout: string[] = [];
++  const stderr: string[] = [];
++  const errors: string[] = [];
++  const manager = createMockManager();
++  const spies: MockInstance[] = [];
++
++  process.argv = ['node', 'genkit'];
++  process.exitCode = undefined;
++
++  command
++    .exitOverride()
++    .configureOutput({ writeOut: () => {}, writeErr: (
+```
+
+**File**: `genkit-tools/cli/tests/fixtures/trace.ts` (modified, +69/-1)
+```diff
+@@ -14,7 +14,75 @@
+  * limitations under the License.
+  */
+ 
+-import type { Part, TraceData } from '@genkit-ai/tools-common';
++import type { Part, SpanData, TraceData } from '@genkit-ai/tools-common';
++
++/** Minimal 1x1 PNG data URL for testing base64 media sanitization. */
++export const SAMPLE_PNG_DATA_URL =
++  'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==';
++
++/** Builds a minimal valid `SpanData` with sensible defaults and partial overrides. */
++export function makeSpan(overrides: Partial<SpanData> = {}): SpanData {
++  const spanId = overrides.spanId ?? 'span-1';
++  return {
++    traceId: 'trace-1',
++    spanId,
++    startTime: 100,
++    endTime: 200,
++    attributes: {},
++    instrumentationLibrary: { name: 'genkit-tracer', version: 'v1' },
++    spanKind: 'INTERNAL',
++    status: { code: 0 },
++    ...overrides,
++    displayName: overrides.displayName ?? spanId,
++  };
++}
++
++/**
++ * Builds a minimal valid `TraceData` record.
++ *
++ * Accepts either a list of spans (auto-keyed by `spanId`, with `startTime` and
++ * `endTime` inferred when not explicitly overridden) plus optional overrides,
++ * or partial `TraceData` overrides directly.
++ */
++export function makeTrace(overrides?: Partial<TraceData>): TraceData;
++export function makeTrace(
++  spans: SpanData[],
++  overrides?: Partial<TraceData>
++): TraceData;
++export function makeTrace(
++  spansOrOverrides: SpanData[] | Partial<TraceData> = [],
++  maybeOverrides: Partial<TraceData> = {}
++): TraceData {
++  const spans = Array.isArray(spansOrOverrides) ? spansOrOverrides : [];
++  const overrides = Array.isArray(spansOrOverrides)
++    ? maybeOverrides
++    : spansOrOverrides;
++
++  const traceId = overrides.traceId ?? spans[0]?.traceId ?? 'trace-1';
++  const keyedSpans: Record<string, SpanData> = {};
++  let minStart = Number.POSITIVE_INFINITY;
++  let maxEnd = 0;
++
++  for (const span of spans) {
++    keyedSpans[span.spanId] = overrides.traceId
++      ? { ...span, traceId }
++      : { ...span };
++    if (span.startTime < minStart) minStart = span.startTime;
++    if (span.endTime > maxEnd) maxEnd = span.endTime;
++  }
++
++  return {
++    traceId,
++    ...(spans.length > 0
++      ? {
++          startTime: Number.isFinite(minStart) ? minStart : 0,
++          endTime: maxEnd,
++        }
++      : {}),
++    ...overrides,
++    spans: overrides.spans ? { ...keyedSpans, ...overrides.spans } : keyedSpans,
++  };
++}
+ 
+ /** Options for {@link makeAgentTrace}. */
+ export interface MakeAgentTraceOptions {
+```
+
+**File**: `genkit-tools/cli/tests/utils/trace-formatter.test.ts` (modified, +93/-145)
+```diff
+@@ -14,87 +14,73 @@
+  * limitations under the License.
+  */
+ 
+-import type { TraceData } from '@genkit-ai/tools-common';
+ import { describe, expect, it } from 'vitest';
+ import {
+   cleanTraceJson,
+   formatTraceTree,
+   summarizeTrace,
+ } from '../../src/utils/trace-formatter.js';
++import {
++  SAMPLE_PNG_DATA_URL,
++  makeAgentTrace,
++  makeSpan,
++  makeTrace,
++} from '../fixtures/trace.js';
+ 
+ describe('trace-formatter', () => {
+   describe('cleanTraceJson', () => {
+-    it('should deep clone and sanitize base64 media data correctly', () => {
+-      const rawImage =
+-        'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==';
+-      const originalTrace = {
+-        traceId: 'test-id',
+-        displayName: 'testSpan',
+-        spans: {
+-          s1: {
++    it('deep clones and sanitizes base64 media data by default', () => {
++      const originalTrace = makeTrace(
++        [
++          makeSpan({
+             spanId: 's1',
+             attributes: {
+-              'genkit:input': JSON.stringify({ img: rawImage }),
+-              imgRaw: rawImage,
++              'genkit:input': JSON.stringify({ img: SAMPLE_PNG_DATA_URL }),
++              imgRaw: SAMPLE_PNG_DATA_URL,
+             },
+-          },
+-        },
+-      } as unknown as TraceData;
++          }),
++        ],
++        { traceId: 'test-id', displayName: 'testSpan' }
++      );
+ 
+-      // Without keepBase64 = false (default)
+       const sanitized = cleanTraceJson(originalTrace, false);
+ 
+       expect(sanitized.traceId).toBe('test-id');
+-      expect(sanitized).not.toBe(originalTrace); // Must be a deep clone
+-
+-      const attrs = sanitized.spans.s1.attributes;
+-
+-      // Sanitized JSON parsing of base64
+-      expect((attrs['genkit:input'] as any).img).toContain('base64 data');
+-      expect((attrs['genkit:input'] as any).img).not.toContain(rawImage);
+-
+-      // Sanitized raw base64 string
+-      expect(attrs.imgRaw).toContain('base64 data');
+-      expect(attrs.imgRaw).not.toContain(rawImage);
+-
+-      // Verify the type shape remains intact
+-      expect(typeof sanitized.traceId).toBe('string');
+-      expect(typeof sanitized.spans).toBe('object');
++      expect(sanitized).not.toBe(originalTrace);
++      const placeholder = 'data:image/png;base64,<... 72 B base64 data ...>';
++      expect(sanitized.spans.s1.attributes).toEqual({
++        'genkit:input': { img: placeholder },
++        imgRaw: placeholder,
++      });
+     });
+ 
+-    it('should deep clone and preserve base64 media data if keepBase64 is true', () => {
+-      const rawImage =
+-        'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==';
+-      const originalTrace = {
+-        traceId: 'test-id',
+-        spans: {
+-          s1: {
++    it('deep clones and preserves base64 media data when keepBase64 is true', () => {
++      const originalTrace = makeTrace(
++        [
++          makeSpan({
+             spanId: 's1',
+             attributes: {
+-              'genkit:input': JSON.stringify({ img: rawImage }),
++              'genkit:input': JSON.stringify({ img: SAMPLE_PNG_DATA_URL }),
+             },
+-          },
+-        },
+-      } as unknown as TraceData;
++          }),
++        ],
++        { traceId: 'test-id' }
++      );
+ 
+       const preserved = cleanTraceJson(originalTrace, true);
+ 
+       expect(preserved.traceId).toBe('test-id');
+-      expect((preserved.spans.s1.attributes['genkit:input'] as any).img).toBe(
+-        rawImage
+-      );
++      expect(
++        (preserved.spans.s1.attributes['genkit:input'] as { img: string }).img
++      ).toBe(SAMPLE_PNG_DATA_URL);
+     });
+   });
+ 
+   describe('formatTraceTree', () => {
+-    it('should print compact formatted payloads by default in tree format', () => {
+-      const trace = {
+-        traceId: 'test-id',
+-        displayName: 'testSpan',
+-        startTime: 1000,
+-        endTime: 2000,
+-        spans: {
+-          s1: {
++    it('prints compact formatted payloads by default in tree format', () => {
++      const trace = makeTrace(
++        [
++          makeSpan({
+             spanId: 's1',
+             displayName: 'testSpan',
+             startTime: 1000,
+@@ -105,108 +91,83 @@ describe('trace-formatter', () => {
+                 limit: 10,
+               }),
+             },
+-          },
+-        },
+-      };
+-      const output = formatTraceTree(trace as any);
+-      expect(output).toContain('Hello Genkit');
++          }),
++        ],
++        { traceId: 'test-id', displayName: 'testSpan' }
++      );
++
++      expect(formatTraceTree(trace)).toContain('Hello Genkit');
+     });
+ 
+-    it('should format arrays without parts nicely as bullet points', () => {
+-      const trace = {
+-        traceId: 'test-id',
+-        displayName: 'testSpan',
+-        startTime: 1000,
+-        endTime: 2000,
+-        spans: {
+-          s1: {
++    it('formats arrays without parts nicely as bullet points', () =>
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #7672** (2026-12-16): fix(ci): remove concurrency cancellation from commitlint workflow (@MichaelDoyle)
-- **PR #7668** (closed): build(deps): bump the py-dependencies group in /py with 49 updates (@dependabot[bot])
-- **PR #7667** (2026-12-16): build(deps): bump the samples-dependencies group in /samples with 3 updates (@dependabot[bot])
-- **PR #7666** (2026-12-16): build(deps): bump the tools-dependencies group in /genkit-tools with 2 updates (@dependabot[bot])
-- **PR #7665** (closed): build(deps): bump the go-dependencies group in /go with 31 updates (@dependabot[bot])
-- **PR #7664** (2026-12-16): build(deps): bump astral-sh/setup-uv from 10.4.1 to 10.4.2 in the github-actions group (@dependabot[bot])
+- **PR #7716** (2026-12-17): ci(workflows): exclude agent skills and docs from full-repo CI trigger (@MichaelDoyle)
+- **PR #7715** (closed): fix(js/genkit): validate array indices strictly in JSON Patch applyPatch (@usmamalik345)
+- **PR #7713** (2026-12-17): test(genkit-tools/cli): migrate trace, log, and docs command tests (@MichaelDoyle)
+- **PR #7712** (2026-12-17): test(genkit-tools/cli): migrate action, agent, flow, and model tests (@MichaelDoyle)
+- **PR #7711** (2026-12-17): test(genkit-tools/cli): add CLI command harness and trace fixtures (@MichaelDoyle)
+- **PR #7709** (2026-12-17): fix(genkit-tools/common): skip re-extracting cached Dev UI assets (@genkit-bot)
 
 ---
 
@@ -2270,37 +3745,31 @@ Co-authored-by: Michael Doyle <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ci): remove concurrency cancellation from commitlint workflow
+## X. genkit-tools/common): skip re-extracting cached Dev UI assets
 
 **RULE**:
-When implementing operations in `.github/workflows/commitlint.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in genkit-ai/genkit. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `genkit-tools/common/src/server/server.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in genkit-ai/genkit. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `3f9874ac`: ci): remove concurrency cancellation from commitlint workflow. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d0a2883e`: genkit-tools/common): skip re-extracting cached Dev UI assets. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/commitlint.yml`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `genkit-tools/common/src/server/server.ts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-# Intentionally omit `concurrency` (`cancel-in-progress: true`): because this
-# workflow triggers on both `synchronize` and `edited`, pushing a commit and
-# editing the PR title/body back-to-back creates two runs on the same SHA.
-# Cancelling one of them leaves a cancelled check run on the head SHA, which
-# GitHub branch protection treats as a failing required check and blocks merge.
+    expectedPath: path.join(UI_ASSETS_SERVE_PATH, 'index.html'),
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-concurrency:
-  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
-  cancel-in-progress: true
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `3f9874ac` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d0a2883e` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

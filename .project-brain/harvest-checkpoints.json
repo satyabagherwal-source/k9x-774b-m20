@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-17T22:18:13.606Z",
+  "last_updated": "2026-12-17T22:30:41.301Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3651,14 +3651,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-chaos-mesh-chaos-mesh",
-      "content_hash": "cc194faadce743a19bae710a588ec9520c15b6ea51b75710830221624d00d55f",
-      "verified_at": "2026-12-16T19:45:50.046Z",
+      "content_hash": "52ad92a16eaba3f044149d95a8efcbb6da2f8effa2521a55f509df98aebbf268",
+      "verified_at": "2026-12-17T22:30:36.948Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T19:45:50.046Z"
+      "last_updated": "2026-12-17T22:30:36.948Z"
     },
     "nolabs-ai/nono": {
       "repository": "nolabs-ai/nono",
@@ -9081,14 +9081,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-genkit-ai-genkit",
-      "content_hash": "483ee9f2b3f09cf2c9c386de848ceaa781d7d4ac112bef25588a764132d96a92",
-      "verified_at": "2026-12-16T17:10:25.842Z",
+      "content_hash": "3d6c2c607ba0a4aeba377d34e83bd35a617d5143a3469113da507cc89b14fbb6",
+      "verified_at": "2026-12-17T22:30:41.300Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T17:10:25.842Z"
+      "last_updated": "2026-12-17T22:30:41.300Z"
     },
     "guokaigdg/animal-island-ui": {
       "repository": "guokaigdg/animal-island-ui",
@@ -11826,14 +11826,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-sxyazi-yazi",
-      "content_hash": "e72a0d4e5a79138187e3ea211b6ebd9e484800f741de8264939754dca906c751",
-      "verified_at": "2026-12-16T05:56:44.362Z",
+      "content_hash": "086ed301b9c7bdbb0a8123b7cf1971e923757cc25b15b12fc0193828afaf722e",
+      "verified_at": "2026-12-17T22:30:28.323Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T05:56:44.362Z"
+      "last_updated": "2026-12-17T22:30:28.323Z"
     },
     "ronitsingh10/FineTune": {
       "repository": "ronitsingh10/FineTune",
@@ -20241,14 +20241,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-prism-ml-ternary-bonsai-2-5-27b-gguf",
-      "content_hash": "ded28b944e50e53123240312be64b0f756fc9c5cfb3de8db2904796a4d453869",
-      "verified_at": "2026-12-09T16:43:59.637Z",
+      "content_hash": "11228c9b1548c3bca95150a6ff43bf5f15463fc6fa309f484e4ae406a67d21c5",
+      "verified_at": "2026-12-17T22:30:26.882Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T16:43:59.637Z"
+      "last_updated": "2026-12-17T22:30:26.882Z"
     },
     "MemTensor/MemT-1.0-Pro": {
       "repository": "MemTensor/MemT-1.0-Pro",

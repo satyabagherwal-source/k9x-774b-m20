@@ -4,22 +4,22 @@
 {
   "source_repository": "chaos-mesh/chaos-mesh",
   "source_url": "https://github.com/chaos-mesh/chaos-mesh",
-  "source_version": "bc0ff105",
+  "source_version": "0be3a6bc",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-16T19:45:50.404Z",
+  "timestamp": "2026-12-17T22:30:37.353Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-chaos-mesh-chaos-mesh",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [chaos-mesh/chaos-mesh](https://github.com/chaos-mesh/chaos-mesh) (Revision: `bc0ff105`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-16T19:45:50.404Z`  
+> **Provenance**: Harvested from [chaos-mesh/chaos-mesh](https://github.com/chaos-mesh/chaos-mesh) (Revision: `0be3a6bc`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-17T22:30:37.353Z`  
 > **Learning ID**: `learn-github-chaos-mesh-chaos-mesh`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `chaos-mesh/chaos-mesh` (Commit: `bc0ff105`)
+- **Target Repository**: `chaos-mesh/chaos-mesh` (Commit: `0be3a6bc`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/chaos-mesh-chaos-mesh-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/chaos-mesh/chaos-mesh](https://github.com/chaos-mesh/chaos-mesh))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-16T19:45:48.389Z  
+> **Harvest Timestamp**: 2026-12-17T22:30:34.986Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -928,13 +928,11 @@ func init() {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #5339** (2026-12-16): **fix(api): validate PhysicalMachineChaos CPU load and correct field descriptions**
-  *Symptoms*: ## What problem does this PR solve?  PhysicalMachineChaos rejects a CPU load of zero but lets negative values and values above 100 reach chaosd. Some field descriptions also recommend unsupported memory sizes, give the wrong default source for disk reads, or describe packet filtering for an action that ignores TCP flags.  ## What's changed and how does it work?  - Require `stress-cpu.load` to be between 1 and 100 inclusive in both the CRD and the admission webhook. The same CRD rule applies to embedded PhysicalMachineChaos specifications. - Explain that a negative worker count starts one worker per online CPU. Zero remains invalid. - Document absolute memory sizes and memStress options. - Clarify the shared size field for disk reads, writes, and fills. Distinguish the default read device from temporary files and document the process count range. - Explain how TCP flags apply to network delay and partition actions.  Regenerate the CRDs, Helm manifests, Swagger documentation, and Dashboard form descriptions.  ## Related changes  - [ ] This change also requires further updates to the [website](https://github.com/chaos-mesh/website) (e.g. docs) - [ ] This change also requires further updates to the `UI interface`  ## Cherry-pick to release branches (optional)  - [x] release-2.8 - [ ] release-2.7  ## Checklist  ### CHANGELOG  - [x] I have updated the `CHANGELOG.md` - [ ] I have labeled this PR with "no-need-update-changelog"  ### Tests  - [x] Unit test - [ ] E2E test - [x] Manual 
+- **Issue #5346** (2026-12-17): **ci: remove the Markdown link check**
+  *Symptoms*: ## What problem does this PR solve?  The Markdown link check scans every link in each modified file. When a PR updates both the changelog and another Markdown file, GitHub rate limits can fail the check on an unrelated link. [One recent run](https://github.com/chaos-mesh/chaos-mesh/actions/runs/50084243641) checked 469 changelog links and failed on a single HTTP 429 response.  ## What's changed and how does it work?  Remove the Markdown link check workflow, its configuration, and the README comments that excluded badges from the check. The separate check for changelog updates stays in place.  ## Related changes  - [ ] This change also requires further updates to the [website](https://github.com/chaos-mesh/website) (e.g. docs) - [ ] This change also requires further updates to the `UI interface`  ## Cherry-pick to release branches (optional)  - [ ] release-2.8 - [ ] release-2.7  ## Checklist  ### CHANGELOG  - [ ] I have updated the `CHANGELOG.md` - [x] I have labeled this PR with "no-need-update-changelog"  ### Tests  - [ ] Unit test - [ ] E2E test - [x] Manual test  Verified that the remaining workflows are unchanged and the README retains all badges and links.  ### Side effects  - [ ] **Breaking backward compatibility**  ## DCO  The commit is signed off.
 
-- **Issue #5335** (2026-12-15): **chore(release): prepare v2.8.10**
-  *Symptoms*: ## Why  Prepare Chaos Mesh v2.8.10 for release.  ## What changed  - Finalize the v2.8.10 changelog and reset the Unreleased section. - Clarify the CRD and component upgrade order and retain the physical machine RBAC guidance. - Set the Helm chart's default image tag to `v2.8.10`.
-  **Post-Mortem & Fix Analysis**:
-  > ## [Codecov](https://app.codecov.io/gh/chaos-mesh/chaos-mesh/pull/5335?dropdown=coverage&src=pr&el=h1&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=chaos-mesh) Report :white_check_mark: All modified and coverable lines are covered by tests. :white_check_mark: Project coverage is 46.92%. Comparing base ([`326962d`](https://app.codecov.io/gh/chaos-mesh/chaos-mesh/commit/326962db505afd217b69e8539e926cb66d99df0d?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=chaos-mesh)) to head ([`df4b1e4`](https://app.codecov.io/gh/chaos-mesh/chaos-mesh/commit/df4b1e4a9aaf2eb8e0f850a7422552e0830d19c2?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=chaos-mesh)). :warning: Report is 1 commits behind head on release-2.8.  <details><summary>Additional details and impacted files</summary>    ```diff @@               Coverage 
+- **Issue #5345** (2026-12-17): **fix(dashboard): list experiments with permissions for only some kinds**
+  *Symptoms*: ## What problem does this PR solve?  A user who can list PodChaos in a namespace can request that kind directly, but the Dashboard requests all experiment kinds together. A permission denial for any other kind caused the entire list to fail and hid the experiments the user could see.  ## What's changed and how does it work?  When `GET /experiments` omits `kind`, the Dashboard returns results from the kinds Kubernetes allows the user to list. An authorized query with no matches returns an empty list.  The API still reports a permission error when the requested kind is forbidden or every kind is denied. Other Kubernetes errors still fail the request. Namespace and name filters and result ordering are unchanged.  Verified with Dashboard API regression tests and a browser session using Kubernetes RBAC restricted to PodChaos in one namespace.  ## Related changes  - [ ] This change also requires further updates to the [website](https://github.com/chaos-mesh/website) (e.g. docs) - [ ] This change also requires further updates to the `UI interface`  ## Cherry-pick to release branches (optional)  - [ ] release-2.8 - [ ] release-2.7  ## Checklist  ### CHANGELOG  - [x] I have updated the `CHANGELOG.md` - [ ] I have labeled this PR with "no-need-update-changelog"  ### Tests  - [x] Unit test - [ ] E2E test - [x] Manual test  ### Side effects  - [ ] **Breaking backward compatibility**  ## DCO  All commits are signed off.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -951,20 +949,427 @@ func init() {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `bc0ff105` (2026-12-16)
-**Commit Message**: fix(api): validate PhysicalMachineChaos CPU load and correct field descriptions (#5339)
+### Incident Patch 1: `e33bda33` (2026-12-17)
+**Commit Message**: fix: handle controller shutdown, dashboard bind errors and API request metrics (#5340)
 
-* docs(api): correct PhysicalMachineChaos field descriptions
-
-Signed-off-by: Yue Yang <[REDACTED_EMAIL]>
-
-* docs(changelog): link PhysicalMachineChaos corrections to #5339
+* fix: handle controller shutdown, dashboard bind errors and API request metrics
 
 Signed-off-by: Yue Yang <[REDACTED_EMAIL]>
 
-* fix(api): restrict PhysicalMachineChaos CPU load to 1–100
+* docs: link changelog entries to #5340
 
-Enforce the same load range in the CRD and webhook. Cover both bounds and retain support for negative worker counts. Clarify the worker count and shared disk size descriptions.
+Signed-off-by: Yue Yang <[REDACTED_EMAIL]>
+
+* fix: stop the control plane cache and drain dashboard requests and workers on shutdown
+
+Signed-off-by: Yue Yang <[REDACTED_EMAIL]>
+
+---------
+
+Signed-off-by: Yue Yang <[REDACTED_EMAIL]>
+
+**File**: `CHANGELOG.md` (modified, +3/-0)
+```diff
+@@ -91,6 +91,9 @@ For more information and how-to, see [RFC: Keep A Changelog](https://github.com/
+ 
+ ### Fixed
+ 
++- Stop the Controller Manager and its control plane cache on a single termination signal [#5340](https://github.com/chaos-mesh/chaos-mesh/pull/5340)
++- Wait for Dashboard HTTP requests and background workers to finish before closing the database on shutdown [#5340](https://github.com/chaos-mesh/chaos-mesh/pull/5340)
++- Report Dashboard HTTP listener failures at startup and record request durations for Dashboard API routes [#5340](https://github.com/chaos-mesh/chaos-mesh/pull/5340)
+ - Require `stress-cpu.load` to be between 1 and 100 in PhysicalMachineChaos and correct the field descriptions for stress, disk I/O, and network faults [#5339](https://github.com/chaos-mesh/chaos-mesh/pull/5339)
+ - Fix controller manager startup with `clusterScoped=false` and support RemoteCluster kubeconfig Secrets in either the installation or target namespace [#5333](https://github.com/chaos-mesh/chaos-mesh/pull/5333)
+ - Allow Dashboard users with namespace-scoped permissions to view and delete archived experiments in their namespace. Archive deletion now preserves unarchived experiments and their events. [#5338](https://github.com/chaos-mesh/chaos-mesh/pull/5338)
+```
+
+**File**: `cmd/chaos-controller-manager/main.go` (modified, +16/-16)
+```diff
+@@ -75,6 +75,7 @@ func main() {
+ 
+ 	// set RPCTimeout config
+ 	grpcUtils.RPCTimeout = ccfg.ControllerCfg.RPCTimeout
++	var mgr ctrl.Manager
+ 	app := fx.New(
+ 		fx.WithLogger(fxlogr.WithLogr(&fxLogger)),
+ 		fx.Supply(controllermetrics.Registry),
+@@ -87,13 +88,24 @@ func main() {
+ 			types.ChaosObjects,
+ 			types.WebhookObjects,
+ 		),
+-		fx.Invoke(Run),
++		fx.Invoke(registerWebhooks),
++		fx.Populate(&mgr),
+ 	)
+ 
+-	app.Run()
++	// Fx assembles the dependencies. The manager owns signal handling and shutdown.
++	if err := app.Err(); err != nil {
++		setupLog.Error(err, "unable to initialize controller manager")
++		os.Exit(1)
++	}
++
++	setupLog.Info("Starting manager")
++	if err := mgr.Start(ctrl.SetupSignalHandler()); err != nil {
++		setupLog.Error(err, "unable to start manager")
++		os.Exit(1)
++	}
+ }
+ 
+-// RunParams contains all the parameters needed to run the chaos-controller-manager
++// RunParams supplies the manager and its webhook dependencies.
+ type RunParams struct {
+ 	fx.In
+ 	// Mgr is the controller-runtime Manager to register controllers and webhooks to.
+@@ -113,10 +125,7 @@ type RunParams struct {
+ 	WebhookObjs []types.WebhookObject `group:"webhookObjs"`
+ }
+ 
+-// Run is the one of the entrypoints for fx application of chaos-controller-manager. It would bootstrap the
+-// controller-runtime manager and register all the controllers and webhooks.
+-// Please notice that Run is NOT the only one entrypoint, every other functions called by fx.Invoke are also entrypoint.
+-func Run(params RunParams) error {
++func registerWebhooks(params RunParams) error {
+ 	mgr := params.Mgr
+ 	authCli := params.AuthCli
+ 
+@@ -161,8 +170,6 @@ func Run(params RunParams) error {
+ 	setupLog.Info("Setting up webhook server")
+ 	hookServer := mgr.GetWebhookServer()
+ 
+-	controllerRuntimeSignalHandler := ctrl.SetupSignalHandler()
+-
+ 	if ccfg.ControllerCfg.PprofAddr != "0" {
+ 		go func() {
+ 			if err := http.ListenAndServe(ccfg.ControllerCfg.PprofAddr, nil); err != nil {
+@@ -180,13 +187,6 @@ func Run(params RunParams) error {
+ 	},
+ 	)
+ 
+-	setupLog.Info("Starting manager")
+-	if err := mgr.Start(controllerRuntimeSignalHandler); err != nil {
+-		setupLog.Error(err, "unable to start manager")
+-		// TODO: return the error instead of exit
+-		os.Exit(1)
+-	}
+-
+ 	return nil
+ }
+ 
+```
+
+**File**: `cmd/chaos-controller-manager/provider/controller.go` (modified, +11/-12)
+```diff
+@@ -16,7 +16,6 @@
+ package provider
+ 
+ import (
+-	"context"
+ 	"math"
+ 	"net"
+ 	"strconv"
+@@ -174,8 +173,13 @@ type ControlPlaneCacheReader struct {
+ 	Cache         cache.Cache `name:"control-plane-cache"`
+ }
+ 
+-// NewControlPlaneCacheReader builds a client.Reader with cache for certain usage for control plane
+-func NewControlPlaneCacheReader(logger logr.Logger, cfg *rest.Config) (ControlPlaneCacheReader, error) {
++type controlPlaneCache struct{ cache.Cache }
++
++// GetCache lets the manager start and sync this cache before leader election.
++func (c controlPlaneCache) GetCache() cache.Cache { return c.Cache }
++
++// NewControlPlaneCacheReader builds a cached reader for the control plane namespace.
++func NewControlPlaneCacheReader(mgr ctrl.Manager, cfg *rest.Config) (ControlPlaneCacheReader, error) {
+ 	httpClient, err := rest.HTTPClientFor(cfg)
+ 	if err != nil {
+ 		return ControlPlaneCacheReader{}, err
+@@ -199,15 +203,6 @@ func NewControlPlaneCacheReader(logger logr.Logger, cfg *rest.Config) (ControlPl
+ 	if err != nil {
+ 		return ControlPlaneCacheReader{}, err
+ 	}
+-	// TODO: store the channel and use it to stop
+-	// FIXME: goroutine leaks
+-	go func() {
+-		// FIXME: get context from parameter
+-		err := cacheReader.Start(context.TODO())
+-		if err != nil {
+-			logger.Error(err, "fail to start cached client")
+-		}
+-	}()
+ 
+ 	c, err := client.New(cfg, client.Options{Scheme: scheme, Mapper: mapper, Cache: &client.CacheOptions{
+ 		Reader:       cacheReader,
+@@ -218,6 +213,10 @@ func NewControlPlaneCacheReader(logger logr.Logger, cfg *rest.Config) (ControlPl
+ 		return ControlPlaneCacheReader{}, err
+ 	}
+ 
++	if err := mgr.Add(controlPlaneCache{cacheReader}); err != nil {
++		return ControlPlaneCacheReader{}, err
++	}
++
+ 	return ControlPlaneCacheReader{
+ 		Reader: c,
+ 		Cache:  cacheReader,
+```
+
+**File**: `cmd/chaos-dashboard/main.go` (modified, +28/-7)
+```diff
+@@ -79,23 +79,44 @@ func main() {
+ 		os.Exit(1)
+ 	}
+ 
+-	controllerRuntimeSignalHandlerContext := ctrl.SetupSignalHandler()
+ 	app := fx.New(
+ 		fx.WithLogger(fxlogr.WithLogr(&fxLogger)),
+-		fx.Supply(rootLogger),
++		fx.Supply(rootLogger, dashboardConfig, persistTTLConfigParsed),
+ 		fx.Provide(
+-			func() (context.Context, *config.ChaosDashboardConfig, *config.TTLConfig) {
+-				return controllerRuntimeSignalHandlerContext, dashboardConfig, persistTTLConfigParsed
+-			},
+ 			store.Bootstrap,
+ 			collector.Bootstrap,
+ 			ttlcontroller.Bootstrap,
+ 		),
++		// Fx stops hooks in reverse order. Drain HTTP, stop workers, then close the database.
+ 		store.Module,
++		fx.Invoke(registerWorkers),
+ 		apiserver.Module,
+-		fx.Invoke(collector.Register),
+-		fx.Invoke(ttlcontroller.Register),
+ 	)
+ 
+ 	app.Run()
+ }
++
++func registerWorkers(lc fx.Lifecycle, s *collector.Server, ttl *ttlcontroller.Controller) {
++	var cancel context.CancelFunc
++	var collectorDone, ttlDone <-chan struct{}
++	lc.Append(fx.Hook{
++		OnStart: func(context.Context) error {
++			ctx, stop := context.WithCancel(context.Background())
++			cancel = stop
++			collectorDone = collector.Register(ctx, s)
++			ttlDone = ttlcontroller.Register(ctx, ttl)
++			return nil
++		},
++		OnStop: func(ctx context.Context) error {
++			cancel()
++			for _, done := range []<-chan struct{}{collectorDone, ttlDone} {
++				select {
++				case <-done:
++				case <-ctx.Done():
++					return ctx.Err()
++				}
++			}
++			return nil
++		},
++	})
++}
+```
+
+**File**: `pkg/dashboard/apiserver/resource_test.go` (modified, +38/-0)
+```diff
+@@ -19,6 +19,7 @@ import (
+ 	"encoding/json"
+ 	"errors"
+ 	"io"
++	"net"
+ 	"net/http"
+ 	"net/http/httptest"
+ 	"strings"
+@@ -27,7 +28,10 @@ import (
+ 
+ 	"github.com/gin-gonic/gin"
+ 	"github.com/go-logr/logr"
++	"github.com/prometheus/client_golang/prometheus"
+ 	"github.com/stretchr/testify/require"
++	"go.uber.org/fx"
++	"go.uber.org/fx/fxtest"
+ 	"gorm.io/gorm"
+ 	corev1 "k8s.io/api/core/v1"
+ 	apierrors "k8s.io/apimachinery/pkg/api/errors"
+@@ -461,6 +465,40 @@ func TestWorkflowHTTPTaskRoundTrip(t *testing.T) {
+ 	}
+ }
+ 
++func TestServerReportsOccupiedPort(t *testing.T) {
++	listener, err := net.Listen("tcp", "127.0.0.1:0")
++	require.NoError(t, err)
++	defer listener.Close()
++
++	conf := &config.ChaosDashboardConfig{ListenHost: "127.0.0.1", ListenPort: listener.Addr().(*net.TCPAddr).Port}
++	err = register(fxtest.NewLifecycle(t), gin.New(), conf, logr.Discard())
++	require.ErrorContains(t, err, listener.Addr().String())
++}
++
++func TestServerRouteMetrics(t *testing.T) {
++	registry := prometheus.NewRegistry()
++	var router *gin.Engine
++	app := fx.New(
++		fx.NopLogger,
++		fx.Supply(registry, logr.Discard(), &config.ChaosDashboardConfig{}, runtime.NewScheme()),
++		fx.Provide(func() (client.Client, core.ExperimentStore, core.ScheduleStore, core.WorkflowStore, core.EventStore) {
++			// The kinds endpoint does not access Kubernetes or storage.
++			return nil, nil, nil, nil, nil
++		}),
++		routerModule,
++		fx.Populate(&router),
++	)
++	require.NoError(t, app.Err())
++
++	apiRequest(t, router, http.MethodGet, "/common/kinds", "", http.StatusOK)
++	families, err := registry.Gather()
++	require.NoError(t, err)
++	require.Len(t, families, 1)
++	require.Equal(t, "chaos_dashboard_http_request_duration_seconds", families[0].GetName())
++	require.Len(t, families[0].Metric, 1)
++	require.Equal(t, uint64(1), families[0].Metric[0].GetHistogram().GetSampleCount())
++}
++
+ func TestServerRoutes(t *testing.T) {
+ 	router := newEngine(&config.ChaosDashboardConfig{})
+ 	newAPIRouter(router)
+```
+
+**File**: `pkg/dashboard/apiserver/server.go` (modified, +26/-5)
+```diff
+@@ -16,13 +16,16 @@
+ package apiserver
+ 
+ import (
++	"context"
++	"errors"
+ 	"fmt"
+ 	"net"
+ 	"net/http"
+ 
+ 	"github.com/gin-contrib/pprof"
+ 	"github.com/gin-gonic/gin"
+ 	"github.com/gin-gonic/gin/binding"
++	"github.com/go-logr/logr"
+ 	"github.com/go-playground/validator/v10"
+ 	"github.com/prometheus/client_golang/prometheus"
+ 	"go.uber.org/fx"
+@@ -37,24 +40,42 @@ import (
+ 
+ var (
+ 	// Module includes the providers (gin engine and api router) and the registers.
+-	Module = fx.Options(
++	Module = fx.Options(routerModule, fx.Invoke(register))
++
++	routerModule = fx.Options(
+ 		fx.Provide(
+ 			newEngine,
+ 			newAPIRouter,
+ 		),
+-		handlerModule,
+ 		fx.Provide(func() prometheus.Registerer {
+ 			return controllermetrics.Registry
+ 		}),
++		// Gin copies middleware when it creates a route group.
+ 		fx.Invoke(metrics.NewChaosDashboardMetricsCollector),
+-		fx.Invoke(register),
++		handlerModule,
+ 	)
+ )
+ 
+-func register(r *gin.Engine, conf *config.ChaosDashboardConfig) {
++func register(lc fx.Lifecycle, r *gin.Engine, conf *config.ChaosDashboardConfig, logger logr.Logger) error {
+ 	listenAddr := net.JoinHostPort(conf.ListenHost, fmt.Sprintf("%d", conf.ListenPort))
++	listener, err := net.Listen("tcp", listenAddr)
++	if err != nil {
++		return fmt.Errorf("listen on %s: %w", listenAddr, err)
++	}
+ 
+-	go r.Run(listenAddr)
++	server := &http.Server{Handler: r.Handler()}
++	lc.Append(fx.Hook{
++		OnStart: func(context.Context) error {
++			go func() {
++				if err := server.Serve(listener); err != nil && !errors.Is(err, http.ErrServerClosed) {
++					logger.Error(err, "dashboard HTTP server stopped")
++				}
++			}()
++			return nil
++		},
++		OnStop: server.Shutdown,
++	})
++	return nil
+ }
+ 
+ func newEngine(config *config.ChaosDashboardConfig) *gin.Engine {
+```
+
+**File**: `pkg/dashboard/collector/server.go` (modified, +5/-2)
+```diff
+@@ -160,13 +160,16 @@ func NewServer(
+ 	return s, s.Manager.GetClient(), s.Manager.GetAPIReader(), s.Manager.GetScheme()
+ }
+ 
+-// Register starts collectors manager.
+-func Register(ctx context.Context, s *Server) {
++// Register starts the collector and closes the returned channel when it stops.
++func Register(ctx context.Context, s *Server) <-chan struct{} {
++	done := make(chan struct{})
+ 	go func() {
++		defer close(done)
+ 		s.logger.Info("Starting collector")
+ 		if err := s.Manager.Start(ctx); err != nil {
+ 			s.logger.Error(err, "could not start collector")
+ 			os.Exit(1)
+ 		}
+ 	}()
++	return done
+ }
+```
+
+**File**: `pkg/dashboard/ttlcontroller/recovery_test.go` (modified, +7/-2)
+```diff
+@@ -85,14 +85,19 @@ func TestRegisterPropagatesCancellationAndStops(t *testing.T) {
+ 			<-release
+ 			return ctx.Err()
+ 		}}, experimentCleanup{cleanup: cleanup}, scheduleCleanup{cleanup: cleanup}, workflowCleanup{cleanup: cleanup}, &config.TTLConfig{ResyncPeriod: time.Nanosecond}, logr.Discard())
+-		Register(ctx, c)
++		done := Register(ctx, c)
+ 		received := <-entered
+ 		cancel()
+ 		if !errors.Is(received.Err(), context.Canceled) {
+ 			t.Errorf("running cleanup context error = %v, want cancellation", received.Err())
+ 		}
++		select {
++		case <-done:
++			t.Fatal("controller stopped before cleanup finished")
++		default:
++		}
+ 		close(release)
+-		synctest.Wait()
++		<-done
+ 		if calls != 1 {
+ 			t.Fatalf("cleanup ran %d times after cancellation", calls)
+ 		}
+```
+
+---
+
+### Incident Patch 2: `bfe7e47b` (2026-12-17)
+**Commit Message**: fix: avoid unnecessary chaos-daemon restarts on certificate changes (#5336)
+
+* fix: avoid unnecessary chaos-daemon restarts on certificate changes
+
+Reuse chart-issued mTLS credentials across Helm upgrades and allow externally managed Secret pairs for offline rendering. Reload and verify the server configuration on new handshakes so same-CA renewals can take effect without replacing daemon Pods.
+
+Signed-off-by: Yue Yang <[REDACTED_EMAIL]>
+
+* docs: link the daemon certificate changelog entry to #5336
+
+Signed-off-by: Yue Yang <[REDACTED_EMAIL]>
+
+* fix: quote daemon TLS Secret names and warn on reload failures
+
+Signed-off-by: Yue Yang <[REDACTED_EMAIL]>
+
+* fix(chaosdaemon): log TLS reload failures and rejected handshakes through the daemon logger
 
 Signed-off-by: Yue Yang <[REDACTED_EMAIL]>
 
@@ -974,505 +1379,442 @@ Signed-off-by: Yue Yang <[REDACTED_EMAIL]>
 
 **File**: `CHANGELOG.md` (modified, +1/-0)
 ```diff
-@@ -91,6 +91,7 @@ For more information and how-to, see [RFC: Keep A Changelog](https://github.com/
+@@ -10,6 +10,7 @@ For more information and how-to, see [RFC: Keep A Changelog](https://github.com/
  
- ### Fixed
+ ### Added
  
-+- Require `stress-cpu.load` to be between 1 and 100 in PhysicalMachineChaos and correct the field descriptions for stress, disk I/O, and network faults [#5339](https://github.com/chaos-mesh/chaos-mesh/pull/5339)
- - Fix controller manager startup with `clusterScoped=false` and support RemoteCluster kubeconfig Secrets in either the installation or target namespace [#5333](https://github.com/chaos-mesh/chaos-mesh/pull/5333)
- - Require `spec` in the HTTPChaos, IOChaos, and JVMChaos CRDs [#5331](https://github.com/chaos-mesh/chaos-mesh/pull/5331)
- - Fix DNSChaos injection failure on minimal/distroless containers by manipulating `resolv.conf` through `/proc/<pid>/root` instead of shell commands inside the target mount namespace [#4986](https://github.com/chaos-mesh/chaos-mesh/pull/4986)
++- Reuse daemon mTLS Secrets on Helm upgrades, support externally managed Secrets and reload renewed certificates without restarting chaos-daemon. The daemon warns when a reload fails and it keeps using the previous certificate. The first upgrade from an older chart can still roll the daemon. [#5336](https://github.com/chaos-mesh/chaos-mesh/pull/5336)
+ - Block Helm upgrades while experiments or workflows are active, recovery is pending, or schedules are enabled. Allow an emergency override for a specific release revision. [#5334](https://github.com/chaos-mesh/chaos-mesh/pull/5334)
+ - Make the IOChaos startup timeout configurable with `chaosDaemon.todaStartupTimeout` and increase the default from 2s to 10s [#5327](https://github.com/chaos-mesh/chaos-mesh/pull/5327)
+ - Add the `pkg/chaosdaemon/containerfs` package backed by `os.Root` to provide symlink-contained filesystem access to target containers via `/proc/<pid>/root` [#5322](https://github.com/chaos-mesh/chaos-mesh/pull/5322)
 ```
 
-**File**: `api/v1alpha1/crd_validation_test.go` (modified, +11/-5)
+**File**: `helm/chaos-mesh/README.md` (modified, +32/-3)
 ```diff
-@@ -544,12 +544,16 @@ var _ = Describe("CRD validation rules", func() {
- 			expectAccepted(pm("cel-pm-other-config", PMStressMemAction, ExpInfo{StressMemory: &StressMemorySpec{Size: "1GB"}, StressCPU: &StressCPUSpec{}}))
- 		})
+@@ -146,6 +146,8 @@ Key component settings:
+ | `chaosDaemon.socketPath` | `/var/run/docker.sock` | Host container runtime socket |
+ | `chaosDaemon.privileged` | `true` | Runs the daemon as a privileged container |
+ | `chaosDaemon.mtls.enabled` | `true` | Enables mTLS between the controller manager and daemon |
++| `chaosDaemon.mtls.existingServerSecret` | `""` | Existing daemon server Secret, set together with the client Secret |
++| `chaosDaemon.mtls.existingClientSecret` | `""` | Existing controller client Secret |
+ | `chaosDaemon.resourceProfile` | `light` | Resource baseline: `light`, `standard`, or `intensive` |
+ | `dashboard.create` | `true` | Installs the dashboard |
+ | `dashboard.securityMode` | `true` | Requires dashboard credentials |
+@@ -160,7 +162,7 @@ Key component settings:
+ | `serviceMonitor.enabled` | `false` | Creates Prometheus Operator ServiceMonitors |
+ | `serviceMonitor.additionalLabels` | `{}` | Extra ServiceMonitor labels, e.g. the one Prometheus selects on |
+ | `serviceMonitor.interval` | `""` | Scrape interval; empty uses the operator default |
+-| `webhook.certManager.enabled` | `false` | Uses cert-manager for webhook and daemon certificates |
++| `webhook.certManager.enabled` | `false` | Uses cert-manager for the webhook and, unless external Secrets are specified, daemon certificates |
+ | `bpfki.create` | `false` | Enables the `chaos-kernel` helper |
+ | `chaosDlv.enable` | `false` | Adds the Delve debugging sidecar |
  
--		DescribeTable("rejects actions missing required fields",
-+		DescribeTable("rejects invalid action settings",
- 			func(name string, action PhysicalMachineChaosAction, info ExpInfo, message string) {
- 				expectRejected(pm(name, action, info), message)
- 			},
--			Entry("stress-cpu load", "cel-pm-cpu-load", PMStressCPUAction,
--				ExpInfo{StressCPU: &StressCPUSpec{Workers: 1}}, "load can't be 0"),
-+			Entry("missing stress-cpu load", "cel-pm-cpu-load", PMStressCPUAction,
-+				ExpInfo{StressCPU: &StressCPUSpec{Workers: 1}}, "load must be between 1 and 100"),
-+			Entry("negative stress-cpu load", "cel-pm-cpu-negative", PMStressCPUAction,
-+				ExpInfo{StressCPU: &StressCPUSpec{Load: -1, Workers: 1}}, "load must be between 1 and 100"),
-+			Entry("stress-cpu load above 100", "cel-pm-cpu-high", PMStressCPUAction,
-+				ExpInfo{StressCPU: &StressCPUSpec{Load: 101, Workers: 1}}, "load must be between 1 and 100"),
- 			Entry("stress-cpu workers", "cel-pm-cpu-workers", PMStressCPUAction,
- 				ExpInfo{StressCPU: &StressCPUSpec{Load: 10}}, "workers can't be 0"),
- 			Entry("stress-mem size", "cel-pm-mem-size", PMStressMemAction,
-@@ -578,8 +582,10 @@ var _ = Describe("CRD validation rules", func() {
- 			func(name string, action PhysicalMachineChaosAction, info ExpInfo) {
- 				expectAccepted(pm(name, action, info))
- 			},
--			Entry("stress-cpu", "cel-pm-cpu-ok", PMStressCPUAction,
--				ExpInfo{StressCPU: &StressCPUSpec{Load: 10, Workers: 1}}),
-+			Entry("minimum stress-cpu load", "cel-pm-cpu-min", PMStressCPUAction,
-+				ExpInfo{StressCPU: &StressCPUSpec{Load: 1, Workers: 1}}),
-+			Entry("maximum stress-cpu load with automatic worker count", "cel-pm-cpu-max", PMStressCPUAction,
-+				ExpInfo{StressCPU: &StressCPUSpec{Load: 100, Workers: -1}}),
- 			Entry("stress-mem", "cel-pm-mem-ok", PMStressMemAction,
- 				ExpInfo{StressMemory: &StressMemorySpec{Size: "1GB"}}),
- 			Entry("disk-read-payload", "cel-pm-read-ok", PMDiskReadPayloadAction,
+@@ -290,7 +292,34 @@ For an OIDC provider that uses a private CA, set `dashboard.oidcSecurityMode.caB
+ 
+ ### Certificate management
+ 
+-By default, Helm generates self-signed certificates and stores them in Secrets. You can instead supply `webhook.caBundlePEM`, `webhook.crtPEM`, and `webhook.keyPEM` together.
++#### Default Helm installs
++
++Helm issues the daemon server and controller client certificates together. The initial self-signed CA also signs the default webhook certificate. You can supply `webhook.caBundlePEM`, `webhook.crtPEM`, and `webhook.keyPEM` together for the webhook. Subsequent webhook issuance is independent of the daemon pair. The controller and the separate Chaosd client may still change on upgrade.
++
++Live Helm upgrades need permission to get both daemon Secrets. Helm reuses the pair if the checksum of both Secrets' data and the five-year expiry recorded on the server Secret still match and the expiry has not passed. This detects changes to chart-issued credentials. Helm cannot validate arbitrary X.509 chains. Protect write access to the Secrets and annotations. Missing, modified, expired or legacy pairs without this metadata are reissued together under a new CA. Lookup errors fail the upgrade. Helm does not schedule renewals.
++
++**Plan a maintenance window for the first upgrade.** Removing the old random Pod annotation can roll the daemon once. Use a daemon image with certificate reload support before relying on in-place updates. Changing the image, arguments or mounted Secret names still changes the Pod template. Follow the [upgrade safety check](#upgrade-safety-check) even for configuration-only upgrades.
++
++#### External Secrets and offline rendering
++
++`helm template` and Argo CD cannot read live Secrets. Default offline renders still generate new credentials. For stable daemon credentials, use cert-manager or pre-create two Secrets in the release namespace and set both names:
++
++```yaml
++chaosDaemon:
++  mtls:
++    existingServerSecret: mesh-daemon-server
++    existingClientSecret: mesh-controller-client
++```
++
++Each Secret must contain PEM files named `ca.crt`, `tls.crt` (leaf first, then intermediates) and `tls.key`. Use a dedicated shared CA bundle, a server certificate valid for `chaos-daemon.chaos-mesh.org` and a client certificate valid for client authentication. Keep CA private keys outside these Secrets. To migrate, provision the pair under new names before upgrading. Helm can remove old chart-owned Secrets. The chart neither creates nor rotates the external pair. These settings do not stabilize unrelated webhook or Chaosd credentials.
++
++#### Renewal
++
++Update each Secret in place. Once Kubernetes projects the files, new daemon handshakes load the server key pair and verify its chain and DNS name against the mounted CA bundle. Invalid updates leave the previous configuration active only while its chain remains valid. Startup requires valid files. New controller clients read their mounted files. Existing connections are not renegotiated.
++
++With the same CA, renew either leaf first. For a root change, distribute a bundle containing both roots to both sides, wait for projection, replace both leaves, then remove the old root after both sides have switched. A direct CA replacement, including Helm reissuance, can interrupt new connections while the Secrets propagate. The chart does not coordinate root rotation.
++
++#### cert-manager
+ 
+ To delegate certificate creation to cert-manager, install cert-manager and its CRDs first, following the [ce
 ```
 
-**File**: `api/v1alpha1/physical_machine_chaos_types.go` (modified, +14/-16)
+**File**: `helm/chaos-mesh/templates/_certs.tpl` (modified, +6/-74)
 ```diff
-@@ -88,7 +88,7 @@ type PhysicalMachineChaos struct {
- }
+@@ -34,26 +34,18 @@ chaosmesh.selfSignedCABundleCertPEM is the self-signed CA to:
+ - sign the certification keyparing used by webhook server (if the user does not provide one)
+ */}}
+ {{- define "chaosmesh.selfSignedCABundleCertPEM" -}}
+-  {{- $caKeypair := .selfSignedCAKeypair | default (genCA "chaos-mesh-ca" 1825) -}}
+-  {{- $_ := set . "selfSignedCAKeypair" $caKeypair -}}
+-  {{- $caKeypair.Cert -}}
++  {{- if not .selfSignedCAKeypair -}}
++    {{- $_ := set . "caExpiresAt" (now | dateModify "43800h" | unixEpoch) -}}
++    {{- $_ := set . "selfSignedCAKeypair" (genCA "chaos-mesh-ca" 1825) -}}
++  {{- end -}}
++  {{- .selfSignedCAKeypair.Cert -}}
+ {{- end -}}
  
- // PhysicalMachineChaosSpec defines the desired state of PhysicalMachineChaos
--// +kubebuilder:validation:XValidation:rule="self.action != 'stress-cpu' || !has(self.stress__dash__cpu) || (has(self.stress__dash__cpu.load) && self.stress__dash__cpu.load != 0)",message="load can't be 0"
-+// +kubebuilder:validation:XValidation:rule="self.action != 'stress-cpu' || !has(self.stress__dash__cpu) || (has(self.stress__dash__cpu.load) && self.stress__dash__cpu.load >= 1 && self.stress__dash__cpu.load <= 100)",message="load must be between 1 and 100"
- // +kubebuilder:validation:XValidation:rule="self.action != 'stress-cpu' || !has(self.stress__dash__cpu) || (has(self.stress__dash__cpu.workers) && self.stress__dash__cpu.workers != 0)",message="workers can't be 0"
- // +kubebuilder:validation:XValidation:rule="self.action != 'stress-mem' || !has(self.stress__dash__mem) || (has(self.stress__dash__mem.size) && size(self.stress__dash__mem.size) > 0)",message="size is required"
- // +kubebuilder:validation:XValidation:rule="self.action != 'disk-read-payload' || !has(self.disk__dash__read__dash__payload) || (has(self.disk__dash__read__dash__payload.payload__dash__process__dash__num) && self.disk__dash__read__dash__payload.payload__dash__process__dash__num != 0)",message="payload-process-num can't be 0"
-@@ -365,35 +365,34 @@ type ExpInfo struct {
- }
+-{{/*
+-Get the caBundle for clients of the webhooks.
+-It would use .selfSignedCAKeypair as the place to store the generated CA keypair, it is actually kind of dirty work to prevent generating keypair with multiple times.
+-
+-When using this template, it requires the top-level scope.
+-
+-*/}}
+ {{- define "webhook.caBundleCertPEM" -}}
+   {{- if .Values.webhook.caBundlePEM -}}
+     {{- trim .Values.webhook.caBundlePEM -}}
+   {{- else -}}
+-    {{- /* Generate ca with CN "chaos-mesh-ca" and 5 years validity duration if not exists in the current scope.*/ -}}
+-    {{- $caKeypair := .selfSignedCAKeypair | default (genCA "chaos-mesh-ca" 1825) -}}
+-    {{- $_ := set . "selfSignedCAKeypair" $caKeypair -}}
+-    {{- $caKeypair.Cert -}}
++    {{- include "chaosmesh.selfSignedCABundleCertPEM" . -}}
+   {{- end -}}
+ {{- end -}}
  
- type StressCPUSpec struct {
--	// specifies P percent loading per CPU worker. 0 is effectively a sleep (no load) and 100 is full loading.
-+	// Target CPU load per worker, expressed as a percentage from 1 to 100.
- 	Load int `json:"load,omitempty"`
--	// specifies N workers to apply the stressor.
-+	// Number of CPU workers to run. A negative value starts one worker per online CPU. Zero is invalid.
- 	Workers int `json:"workers,omitempty"`
- 	// extend stress-ng options
- 	Options []string `json:"options,omitempty"`
- }
- 
- type StressMemorySpec struct {
--	// specifies N bytes consumed per vm worker, default is the total available memory.
--	// One can specify the size as % of total available memory or in units of B, KB/KiB, MB/MiB, GB/GiB, TB/TiB..
-+	// Total memory to allocate across all workers. Use an absolute size such as 100MiB.
-+	// Percentages are not supported.
- 	Size string `json:"size,omitempty"`
--	// extend stress-ng options
-+	// Additional arguments for memStress.
- 	Options []string `json:"options,omitempty"`
- }
- 
- type DiskFileSpec struct {
--	// specifies how many units of data will write into the file path. support unit: c=1, w=2, b=512, kB=1000,
--	// K=1024, MB=1000*1000, M=1024*1024, GB=1000*1000*1000, G=1024*1024*1024 BYTES. example : 1M | 512kB
-+	// Amount of data to read, write, or allocate, for example 1MiB or 512kB.
- 	Size string `json:"size,omitempty"`
--	// specifies the location to fill data in. if path not provided,
--	// payload will read/write from/into a temp file, temp file will be deleted after writing
-+	// By default, disk-read-payload reads from the root filesystem device.
-+	// The disk-write-payload and disk-fill actions default to a temporary file in the chaosd working directory.
- 	Path string `json:"path,omitempty"`
- }
- 
- type DiskPayloadSpec struct {
- 	DiskFileSpec `json:",inline"`
- 
--	// specifies the number of process work on writing, default 1, only 1-255 is valid value
-+	// Number of concurrent read or write processes. Specify a value from 1 to 255.
- 	PayloadProcessNum uint8 `json:"payload-process-num,omitempty"`
- }
- 
-@@ -451,8 +450,7 @@ type NetworkDelaySpec struct {
- 	Jitter string `json:"jitter,omitempty"`
- 	// delay egress time, time units: ns, us (or µs), ms, s, m, h.
- 	Latency string `json:"latency,omitempty"`
--	// only the packet which match the tcp flag can be accepted, others will be dropped.
--	// only set when the IPProtocol is tcp, used for partition.
-+	// The network-delay action ignores TCP flags. If you set this field, set ip-protocol to tcp.
- 	AcceptTCPFlags string `json:"accept-tcp-flags,omitempty"`
- }
- 
-@@ -467,10 +465,10 @@ type NetworkPartitionSpec struct {
- 	// 'from' means packets coming from the 'IPAddress' or 'Hostname' and going to your server,
- 	// 'to' means packets originating from your server and going to the 'IPAddress' or 'Hostname'.
- 	Direction string `json:"direction,omitempty"`
--	// only impact egress traffic to these IP addresses
-+	// Protocol affected by the partition. Supported values are tcp, udp, icmp, and all.
- 	IPProtocol string `json:"ip-protocol,omitempty"`
--	// only the packet which match the tcp flag can be accepted, others will be dropped.
--	// only set when the IPProtocol is tcp, used for partition.
-+	// Allow TCP packets with matching flags through the partition.
-+	// If you set this field, set ip-protocol to tcp.
- 	AcceptTCPFlags string `json:"accept-tcp-flags,omitempty"`
- }
- 
+@@ -98,63 +90,3 @@ When using this template, it requires the top-level scope
+     {{- $webhookServerTLSKeypair.Key -}}
+   {{- end -}}
+ {{- end -}}
+-
+-{{/*
+-chaosDaemon.server.certPEM is the certification used by chaos daemon server for mTLS.
+-Like generating CA, it would use .chaosDaemonServerTLSKeypair as the place to store the generated keypair,
+-it is actually kind of dirty work to prevent generating keypair with multiple times.
+-
+-When using this template, it requires the top-level scope.
+-*/}}
+-{{- define "chaosDaemon.server.certPEM" -}}
+-    {{- $ca := required "self-signed CA keypair is requried" .selfSignedCAKeypair -}}
+-    {{- /* Generate cert keypair with CN "chaos-daemon.chaos-mesh.org" and 5 years validity duration if not exists in the current scope.*/ -}}
+-    {{- $chaosDaemonServerTLSKeypair := .chaosDaemonServerTLSKeypair | default (genSignedCert "chaos-daemon.chaos-mesh.org" nil (list "localhost" "chaos-daemon.chaos-mesh.org") 1825 $ca) -}}
+-    {{- $_ := set . "chaosDaemonServerTLSKeypair" $chaosDaemonServerTLSKeypair -}}
+-    {{- $chaosDaemonServerTLSKeypair.Cert -}}
+-{{- end -}}
+-
+-{{/*
+-chaosDaemon.server.keyPEM is the key used by chaos daemon server for mTLS.
+-Like generating CA, it would use .chaosDaemonServerTLSKeypair as the place to store the generated keypair,
+-it is actually kind of dirty work to prevent generating keypair with multiple times.
+-
+-When using this template, it requires the top-level scope.
+-*/}}
+-{{- define "chaosDaemon.server.keyPEM" -}}
+-    {{- $ca := required "self-signed CA keypair is requried" .selfSignedCAKeypair -}}
+-    {{- /* Generate cert keypair with CN "chaos-daemon.chaos-mesh.org" and 5 years validity duration if not exists in the current scope.*/ -}}
+-    {{- $chaosDaemonServerTLSKeypair := .chaosDaemonServerTLSKeypair | default (genSignedCert "chaos-daemon.chaos-mesh.org" nil (list "localhost" "chaos-daemon.chaos-mesh.org") 1825 $ca) -}}
+-    {{- $_ := set . "chaosDaemonServerTLSKeypair" $chaosDaemonServerTLSKeypair -}}
+-    {{- $chaosDaemonServerTLSKeypair.Key -}}
+-{{- end -}}
+-
+-{{/*
+-chaosDaemon.client.certPEM is the certification used by controller-manager (as the client of chaos-daemon server) for mTLS.
+-Like generating CA, it would use .chaosDaemonClientTLSKeypair as the place to store the generated keypair,
+-it is actually kind of dirty work to prevent generating keypair with multiple times.
+-
+-When using this template, it requires the top-level scope.
+-*/}}
+-{{- define "chaosDaemon.client.certPEM" -}}
+-    {{- $ca := required "self-signed CA keypair is requried" .selfSignedCAKeypair -}}
+-    {{- /* Generate cert keypair with CN "controller-manager.chaos-mesh.org" and 5 years validity duration if not exists in the current scope.*/ -}}
+-    {{- $chaosDaemonClientTLSKeypair := .chaosDaemonClientTLSKeypair | default (genSignedCert "controller-manager.chaos-mesh.org" nil (list "localhost" "controller-manager.chaos-mesh.org") 1825 $ca) -}}
+-    {{- $_ := set . "chaosDaemonClientTLSKeypair" $chaosDaemonClientTLSKeypair -}}
+-    {{- $chaosDaemonClientTLSKeypair.Cert -}}
+-{{- end -}}
+-
+-{{/*
+-chaosDaemon.client.keyPEM is the key used by controller-manager (as the client of chaos-daemon server) for mTLS.
+-Like generating CA, it would use .chaosDaemonClientTLSKeypair as the place to store the generated keypair,
+-it is actually kind of dirty work to prevent generating keypair with multiple times.
+-
+-When using this template, it requires the top-level scope.
+-*/}}
+-{{- define "chaosDaemon.client.
 ```
 
-**File**: `api/v1alpha1/physical_machine_chaos_webhook.go` (modified, +2/-2)
+**File**: `helm/chaos-mesh/templates/_helpers.tpl` (modified, +2/-2)
 ```diff
-@@ -181,8 +181,8 @@ func (in *PhysicalMachineChaosSpec) Validate(_ any, path *field.Path) field.Erro
- }
+@@ -114,11 +114,11 @@ Define the secret's name of certs
+ {{- end -}}
  
- func validateStressCPUAction(spec *StressCPUSpec) error {
--	if spec.Load == 0 {
--		return errors.New("load can't be 0")
-+	if spec.Load < 1 || spec.Load > 100 {
-+		return errors.New("load must be between 1 and 100")
- 	}
+ {{- define "chaos-mesh.daemon.certs" -}}
+-{{- printf "chaos-mesh-daemon-certs" -}}
++{{- .Values.chaosDaemon.mtls.existingServerSecret | default "chaos-mesh-daemon-certs" -}}
+ {{- end -}}
  
- 	if spec.Workers == 0 {
+ {{- define "chaos-mesh.daemon-client.certs" -}}
+-{{- printf "chaos-mesh-daemon-client-certs" -}}
++{{- .Values.chaosDaemon.mtls.existingClientSecret | default "chaos-mesh-daemon-client-certs" -}}
+ {{- end -}}
+ 
+ {{- define "chaos-mesh.chaosd-client.certs" -}}
 ```
 
-**File**: `api/v1alpha1/physical_machine_chaos_webhook_test.go` (modified, +7/-1)
+**File**: `helm/chaos-mesh/templates/cert-manager-certs.yaml` (modified, +2/-0)
 ```diff
-@@ -41,6 +41,12 @@ var _ = Describe("PhysicalMachineChaos action admission", func() {
- 			}
- 			Expect(err).To(MatchError(ContainSubstring(message)))
- 		},
-+		Entry("stress-cpu rejects negative load", PMStressCPUAction,
-+			ExpInfo{StressCPU: &StressCPUSpec{Load: -1, Workers: 1}}, "load must be between 1 and 100"),
-+		Entry("stress-cpu rejects load above 100", PMStressCPUAction,
-+			ExpInfo{StressCPU: &StressCPUSpec{Load: 101, Workers: 1}}, "load must be between 1 and 100"),
-+		Entry("stress-cpu accepts full load with automatic worker count", PMStressCPUAction,
-+			ExpInfo{StressCPU: &StressCPUSpec{Load: 100, Workers: -1}}, ""),
- 		Entry("bandwidth requires a device", PMNetworkBandwidthAction,
- 			ExpInfo{NetworkBandwidth: &NetworkBandwidthSpec{}}, "device is required"),
- 		Entry("bandwidth requires all limits", PMNetworkBandwidthAction,
-@@ -270,7 +276,7 @@ var _ = Describe("physicalmachinechaos_webhook", func() {
- 							Load: 0,
- 						},
- 					},
--					"load can't be 0",
-+					"load must be between 1 and 100",
- 				},
- 				{
- 					PMStressCPUAction,
+@@ -108,6 +108,7 @@ spec:
+     name: chaos-mesh-ca
+   privateKey:
+     rotationPolicy: Never
++{{- if not .Values.chaosDaemon.mtls.existingServerSecret }}
+ ---
+ {{- if .Capabilities.APIVersions.Has "cert-manager.io/v1" }}
+ apiVersion: cert-manager.io/v1
+@@ -161,3 +162,4 @@ spec:
+   privateKey:
+     rotationPolicy: Never
+ {{- end }}
++{{- end }}
 ```
 
-**File**: `config/crd/bases/chaos-mesh.org_physicalmachinechaos.yaml` (modified, +32/-34)
+**File**: `helm/chaos-mesh/templates/chaos-daemon-daemonset.yaml` (modified, +2/-6)
 ```diff
-@@ -123,47 +123,44 @@ spec:
-                     type: boolean
-                   path:
-                     description: |-
--                      specifies the location to fill data in. if path not provided,
--                      payload will read/write from/into a temp file, temp file will be deleted after writing
-+                      By default, disk-read-payload reads from the root filesystem device.
-+                      The disk-write-payload and disk-fill actions default to a temporary file in the chaosd working directory.
-                     type: string
-                   size:
--                    description: |-
--                      specifies how many units of data will write into the file path. support unit: c=1, w=2, b=512, kB=1000,
--                      K=1024, MB=1000*1000, M=1024*1024, GB=1000*1000*1000, G=1024*1024*1024 BYTES. example : 1M | 512kB
-+                    description: Amount of data to read, write, or allocate, for example
-+                      1MiB or 512kB.
-                     type: string
-                 type: object
-               disk-read-payload:
-                 properties:
-                   path:
-                     description: |-
--                      specifies the location to fill data in. if path not provided,
--                      payload will read/write from/into a temp file, temp file will be deleted after writing
-+                      By default, disk-read-payload reads from the root filesystem device.
-+                      The disk-write-payload and disk-fill actions default to a temporary file in the chaosd working directory.
-                     type: string
-                   payload-process-num:
--                    description: specifies the number of process work on writing,
--                      default 1, only 1-255 is valid value
-+                    description: Number of concurrent read or write processes. Specify
-+                      a value from 1 to 255.
-                     type: integer
-                   size:
--                    description: |-
--                      specifies how many units of data will write into the file path. support unit: c=1, w=2, b=512, kB=1000,
--                      K=1024, MB=1000*1000, M=1024*1024, GB=1000*1000*1000, G=1024*1024*1024 BYTES. example : 1M | 512kB
-+                    description: Amount of data to read, write, or allocate, for example
-+                      1MiB or 512kB.
-                     type: string
-                 type: object
-               disk-write-payload:
-                 properties:
-                   path:
-                     description: |-
--                      specifies the location to fill data in. if path not provided,
--                      payload will read/write from/into a temp file, temp file will be deleted after writing
-+                      By default, disk-read-payload reads from the root filesystem device.
-+                      The disk-write-payload and disk-fill actions default to a temporary file in the chaosd working directory.
-                     type: string
-                   payload-process-num:
--                    description: specifies the number of process work on writing,
--                      default 1, only 1-255 is valid value
-+                    description: Number of concurrent read or write processes. Specify
-+                      a value from 1 to 255.
-                     type: integer
-                   size:
--                    description: |-
--                      specifies how many units of data will write into the file path. support unit: c=1, w=2, b=512, kB=1000,
--                      K=1024, MB=1000*1000, M=1024*1024, GB=1000*1000*1000, G=1024*1024*1024 BYTES. example : 1M | 512kB
-+                    description: Amount of data to read, write, or allocate, for example
-+                      1MiB or 512kB.
-                     type: string
-                 type: object
-               duration:
-@@ -625,9 +622,8 @@ spec:
-               network-delay:
-                 properties:
-                   accept-tcp-flags:
--                    description: |-
--                      only the packet which match the tcp flag can be accepted, others will be dropped.
--                      only set when the IPProtocol is tcp, used for partition.
-+                    description: The network-delay action ignores TCP flags. If you
-+                      set this field, set ip-protocol to tcp.
-                     type: string
-                   correlation:
-                     description: correlation is percentage (10 is 10%)
-@@ -778,8 +774,8 @@ spec:
-                 properties:
-                   accept-tcp-flags:
-                     description: |-
--                      only the packet which match the tcp flag can be accepted, others will be dropped.
--                      only set when the IPProtocol is tcp, used for partition.
-+                      Allow TCP packets with matching flags through the partition.
-+       
+@@ -35,12 +35,8 @@ spec:
+       labels:
+         {{- include "chaos-mesh.labels" . | nindent 8 }}
+         app.kubernetes.io/component: chaos-daemon
+-      annotations:
+-        {{- /* it requires to reload the latest re-generated certs for mtls after helm upgrade; certs issued by cert-manager are not re-generated by helm */}}
+-        {{- if and .Values.chaosDaemon.mtls.enabled (not .Values.webhook.certManager.enabled) }}
+-        rollme: {{ randAlphaNum 5 | quote }}
+-        {{- end }}
+     {{- with .Values.chaosDaemon.podAnnotations }}
++      annotations:
+ {{ toYaml . | indent 8 }}
+     {{- end }}
+     spec:
+@@ -195,7 +191,7 @@ spec:
+         {{- if .Values.chaosDaemon.mtls.enabled}}
+         - name: chaos-daemon-cert
+           secret:
+-            secretName:  {{ template "chaos-mesh.daemon.certs" . }}
++            secretName: {{ include "chaos-mesh.daemon.certs" . | quote }}
+         {{- end }}
+ {{- if .Values.bpfki.create }}
+         - name: localtime-path
 ```
 
-**File**: `config/crd/bases/chaos-mesh.org_schedules.yaml` (modified, +97/-106)
+**File**: `helm/chaos-mesh/templates/controller-manager-deployment.yaml` (modified, +1/-1)
 ```diff
-@@ -2073,47 +2073,44 @@ spec:
-                         type: boolean
-                       path:
-                         description: |-
--                          specifies the location to fill data in. if path not provided,
--                          payload will read/write from/into a temp file, temp file will be deleted after writing
-+                          By default, disk-read-payload reads from the root filesystem device.
-+                          The disk-write-payload and disk-fill actions default to a temporary file in the chaosd working directory.
-                         type: string
-                       size:
--                        description: |-
--                          specifies how many units of data will write into the file path. support unit: c=1, w=2, b=512, kB=1000,
--                          K=1024, MB=1000*1000, M=1024*1024, GB=1000*1000*1000, G=1024*1024*1024 BYTES. example : 1M | 512kB
-+                        description: Amount of data to read, write, or allocate, for
-+                          example 1MiB or 512kB.
-                         type: string
-                     type: object
-                   disk-read-payload:
-                     properties:
-                       path:
-                         description: |-
--                          specifies the location to fill data in. if path not provided,
--                          payload will read/write from/into a temp file, temp file will be deleted after writing
-+                          By default, disk-read-payload reads from the root filesystem device.
-+                          The disk-write-payload and disk-fill actions default to a temporary file in the chaosd working directory.
-                         type: string
-                       payload-process-num:
--                        description: specifies the number of process work on writing,
--                          default 1, only 1-255 is valid value
-+                        description: Number of concurrent read or write processes.
-+                          Specify a value from 1 to 255.
-                         type: integer
-                       size:
--                        description: |-
--                          specifies how many units of data will write into the file path. support unit: c=1, w=2, b=512, kB=1000,
--                          K=1024, MB=1000*1000, M=1024*1024, GB=1000*1000*1000, G=1024*1024*1024 BYTES. example : 1M | 512kB
-+                        description: Amount of data to read, write, or allocate, for
-+                          example 1MiB or 512kB.
-                         type: string
-                     type: object
-                   disk-write-payload:
-                     properties:
-                       path:
-                         description: |-
--                          specifies the location to fill data in. if path not provided,
--                          payload will read/write from/into a temp file, temp file will be deleted after writing
-+                          By default, disk-read-payload reads from the root filesystem device.
-+                          The disk-write-payload and disk-fill actions default to a temporary file in the chaosd working directory.
-                         type: string
-                       payload-process-num:
--                        description: specifies the number of process work on writing,
--                          default 1, only 1-255 is valid value
-+                        description: Number of concurrent read or write processes.
-+                          Specify a value from 1 to 255.
-                         type: integer
-                       size:
--                        description: |-
--                          specifies how many units of data will write into the file path. support unit: c=1, w=2, b=512, kB=1000,
--                          K=1024, MB=1000*1000, M=1024*1024, GB=1000*1000*1000, G=1024*1024*1024 BYTES. example : 1M | 512kB
-+                        description: Amount of data to read, write, or allocate, for
-+                          example 1MiB or 512kB.
-                         type: string
-                     type: object
-                   duration:
-@@ -2579,9 +2576,8 @@ spec:
-                   network-delay:
-                     properties:
-                       accept-tcp-flags:
--                        description: |-
--                          only the packet which match the tcp flag can be accepted, others will be dropped.
--                          only set when the IPProtocol is tcp, used for partition.
-+                        description: The network-delay action ignores TCP flags. If
-+                          you set this field, set ip-protocol to tcp.
-                         type: string
-                       correlation:
-                         description: correlation is percentage (10 is 10%)
-@@ -2733,8 +2729,8 @@ spec:
-                     properties:
-                       accept-tcp-flags:
-    
+@@ -202,7 +202,7 @@ spec:
+         {{- if .Values.chaosDaemon.mtls.enabled }}
+         - name: chaos-daemon-client-cert
+           secret:
+-            secretName: {{ template "chaos-mesh.daemon-client.certs" . }}
++            secretName: {{ include "chaos-mesh.daemon-client.certs" . | quote }}
+         {{- end }}
+         {{- if .Values.controllerManager.chaosdSecurityMode }}
+         - name: chaosd-client-cert
 ```
 
-**File**: `config/crd/bases/chaos-mesh.org_workflownodes.yaml` (modified, +131/-142)
+**File**: `helm/chaos-mesh/templates/secrets-configuration.yaml` (modified, +35/-7)
 ```diff
-@@ -2095,47 +2095,44 @@ spec:
-                         type: boolean
-                       path:
-                         description: |-
--                          specifies the location to fill data in. if path not provided,
--                          payload will read/write from/into a temp file, temp file will be deleted after writing
-+                          By default, disk-read-payload reads from the root filesystem device.
-+                          The disk-write-payload and disk-fill actions default to a temporary file in the chaosd working directory.
-                         type: string
-                       size:
--                        description: |-
--                          specifies how many units of data will write into the file path. support unit: c=1, w=2, b=512, kB=1000,
--                          K=1024, MB=1000*1000, M=1024*1024, GB=1000*1000*1000, G=1024*1024*1024 BYTES. example : 1M | 512kB
-+                        description: Amount of data to read, write, or allocate, for
-+                          example 1MiB or 512kB.
-                         type: string
-                     type: object
-                   disk-read-payload:
-                     properties:
-                       path:
-                         description: |-
--                          specifies the location to fill data in. if path not provided,
--                          payload will read/write from/into a temp file, temp file will be deleted after writing
-+                          By default, disk-read-payload reads from the root filesystem device.
-+                          The disk-write-payload and disk-fill actions default to a temporary file in the chaosd working directory.
-                         type: string
-                       payload-process-num:
--                        description: specifies the number of process work on writing,
--                          default 1, only 1-255 is valid value
-+                        description: Number of concurrent read or write processes.
-+                          Specify a value from 1 to 255.
-                         type: integer
-                       size:
--                        description: |-
--                          specifies how many units of data will write into the file path. support unit: c=1, w=2, b=512, kB=1000,
--                          K=1024, MB=1000*1000, M=1024*1024, GB=1000*1000*1000, G=1024*1024*1024 BYTES. example : 1M | 512kB
-+                        description: Amount of data to read, write, or allocate, for
-+                          example 1MiB or 512kB.
-                         type: string
-                     type: object
-                   disk-write-payload:
-                     properties:
-                       path:
-                         description: |-
--                          specifies the location to fill data in. if path not provided,
--                          payload will read/write from/into a temp file, temp file will be deleted after writing
-+                          By default, disk-read-payload reads from the root filesystem device.
-+                          The disk-write-payload and disk-fill actions default to a temporary file in the chaosd working directory.
-                         type: string
-                       payload-process-num:
--                        description: specifies the number of process work on writing,
--                          default 1, only 1-255 is valid value
-+                        description: Number of concurrent read or write processes.
-+                          Specify a value from 1 to 255.
-                         type: integer
-                       size:
--                        description: |-
--                          specifies how many units of data will write into the file path. support unit: c=1, w=2, b=512, kB=1000,
--                          K=1024, MB=1000*1000, M=1024*1024, GB=1000*1000*1000, G=1024*1024*1024 BYTES. example : 1M | 512kB
-+                        description: Amount of data to read, write, or allocate, for
-+                          example 1MiB or 512kB.
-                         type: string
-                     type: object
-                   duration:
-@@ -2601,9 +2598,8 @@ spec:
-                   network-delay:
-                     properties:
-                       accept-tcp-flags:
--                        description: |-
--                          only the packet which match the tcp flag can be accepted, others will be dropped.
--                          only set when the IPProtocol is tcp, used for partition.
-+                        description: The network-delay action ignores TCP flags. If
-+                          you set this field, set ip-protocol to tcp.
-                         type: string
-                       correlation:
-                         description: correlation is percentage (10 is 10%)
-@@ -2755,8 +2751,8 @@ spec:
-                     properties:
-                       accept-tcp-flags:
-    
+@@ -14,6 +14,10 @@
+ #
+ {{- $certManagerEnabled := .Values.webhook.certManager.enabled }}
+ 
++{{- $mtls := .Values.chaosDaemon.mtls }}
++{{- if ne (empty $mtls.existingServerSecret) (empty $mtls.existingClientSecret) }}
++  {{- fail "Set both chaosDaemon.mtls.existingServerSecret and chaosDaemon.mtls.existingClientSecret" }}
++{{- end }}
+ {{- if not $certManagerEnabled }}
+ kind: Secret
+ apiVersion: v1
+@@ -29,7 +33,32 @@ data:
+   tls.crt: {{ b64enc (include "webhook.certPEM" .) }}
+   tls.key: {{ b64enc (include "webhook.keyPEM" .) }}
+ 
+-{{- if .Values.chaosDaemon.mtls.enabled }}
++{{- if and $mtls.enabled (not $mtls.existingServerSecret) }}
++{{- $server := dict }}
++{{- $client := dict }}
++{{- $expires := "" }}
++{{- $checksum := "" }}
++{{- if and .Release.IsUpgrade (gt (int .Release.Revision) 1) }}
++  {{- $secret := lookup "v1" "Secret" .Release.Namespace (include "chaos-mesh.daemon.certs" .) }}
++  {{- $peer := lookup "v1" "Secret" .Release.Namespace (include "chaos-mesh.daemon-client.certs" .) }}
++  {{- $annotations := ($secret.metadata).annotations | default dict }}
++  {{- $expires = get $annotations "chaos-mesh.org/mtls-expires-at" }}
++  {{- $checksum = get $annotations "chaos-mesh.org/mtls-checksum" }}
++  {{- $server = $secret.data | default dict }}
++  {{- $client = $peer.data | default dict }}
++{{- end }}
++{{- /* Helm cannot verify X.509 chains. Only reuse the unmodified pair issued together by this chart. */}}
++{{- if or (le (int64 $expires) now.Unix) (ne $checksum (sha256sum (toJson (list $expires $server $client)))) }}
++  {{- $ca := include "chaosmesh.selfSignedCABundleCertPEM" . | b64enc }}
++  {{- $expires = .caExpiresAt }}
++  {{- $serverName := "chaos-daemon.chaos-mesh.org" }}
++  {{- $clientName := "controller-manager.chaos-mesh.org" }}
++  {{- $serverPair := genSignedCert $serverName nil (list "localhost" $serverName) 1825 .selfSignedCAKeypair }}
++  {{- $clientPair := genSignedCert $clientName nil (list "localhost" $clientName) 1825 .selfSignedCAKeypair }}
++  {{- $server = dict "ca.crt" $ca "tls.crt" (b64enc $serverPair.Cert) "tls.key" (b64enc $serverPair.Key) }}
++  {{- $client = dict "ca.crt" $ca "tls.crt" (b64enc $clientPair.Cert) "tls.key" (b64enc $clientPair.Key) }}
++  {{- $checksum = sha256sum (toJson (list $expires $server $client)) }}
++{{- end }}
+ ---
+ kind: Secret
+ apiVersion: v1
+@@ -39,11 +68,12 @@ metadata:
+   labels:
+     {{- include "chaos-mesh.labels" . | nindent 4 }}
+     app.kubernetes.io/component: chaos-daemon-cert
++  annotations:
++    chaos-mesh.org/mtls-expires-at: {{ $expires | quote }}
++    chaos-mesh.org/mtls-checksum: {{ $checksum | quote }}
+ type: Opaque
+ data:
+-  ca.crt: {{ b64enc (include "chaosmesh.selfSignedCABundleCertPEM" .) }}
+-  tls.crt: {{ b64enc (include "chaosDaemon.server.certPEM" .) }}
+-  tls.key: {{ b64enc (include "chaosDaemon.server.keyPEM" .) }}
++  {{- $server | toYaml | nindent 2 }}
+ ---
+ kind: Secret
+ apiVersion: v1
+@@ -55,9 +85,7 @@ metadata:
+     app.kubernetes.io/component: chaos-daemon-client-cert
+ type: Opaque
+ data:
+-  ca.crt: {{ b64enc (include "chaosmesh.selfSignedCABundleCertPEM" .) }}
+-  tls.crt: {{ b64enc (include "chaosDaemon.client.certPEM" .) }}
+-  tls.key: {{ b64enc (include "chaosDaemon.client.keyPEM" .) }}
++  {{- $client | toYaml | nindent 2 }}
+ {{- end }}
+ 
+ {{- end }}
 ```
 
 ---
 
-### Incident Patch 2: `20e2553e` (2026-12-16)
-**Commit Message**: fix(schedule): requeue a forbidden schedule for its next run (#5295)
+### Incident Patch 3: `7d4c328e` (2026-12-17)
+**Commit Message**: fix(dashboard): list experiments with permissions for only some kinds (#5345)
 
-When a tick was skipped because the previous run was still active, the
-reconciler returned without RequeueAfter, and nothing on the Schedule
-changes when that run finishes, so the schedule stalled until the next
-resync. Requeue for the next schedule time.
+* fix(dashboard): list experiments allowed by resource-specific permissions
 
-Fixes #5294
+Skip forbidden kinds when listing experiments across kinds. Return the original error for a denied explicit kind, for users denied every kind, and for failures unrelated to permissions.
 
-Signed-off-by: Srinivas Chippagiri <[REDACTED_EMAIL]>
+Signed-off-by: Yue Yang <[REDACTED_EMAIL]>
+
+* docs(changelog): note the Dashboard experiment list fix
+
+Signed-off-by: Yue Yang <[REDACTED_EMAIL]>
+
+---------
+
+Signed-off-by: Yue Yang <[REDACTED_EMAIL]>
 
 **File**: `CHANGELOG.md` (modified, +1/-0)
 ```diff
-@@ -100,6 +100,7 @@ For more information and how-to, see [RFC: Keep A Changelog](https://github.com/
- - Preserve explicit `percent: 0` and reject empty `volumePath` in IOChaos. Go clients use `*int` for `IOChaosSpec.Percent`, with `new(0)` for an explicit zero and `nil` for the default [#5302](https://github.com/chaos-mesh/chaos-mesh/pull/5302)
- - Apply IOChaos `attrOverride` rules that set file access, modification, or status change times. [#5299](https://github.com/chaos-mesh/chaos-mesh/pull/5299)
- - Fix IOChaos experiments overwriting each other's rules across containers and volume mounts in one pod. Update the CRDs and chaos-daemon before upgrading chaos-controller-manager. Pause and resume existing experiments if a previous release reported injection on a target where the fault was missing. [#5303](https://github.com/chaos-mesh/chaos-mesh/pull/5303)
-+- Requeue a Schedule with `concurrencyPolicy: Forbid` for its next run when a tick is skipped, so it doesn't stall until the next resync. [#5295](https://github.com/chaos-mesh/chaos-mesh/pull/5295)
- - Keep the Copy button clear of long commands and move Close to the header in the Dashboard token generator. [#5279](https://github.com/chaos-mesh/chaos-mesh/pull/5279)
- - Fix intermittent Dashboard errors when pausing or resuming experiments and schedules during concurrent Kubernetes updates. [#5272](https://github.com/chaos-mesh/chaos-mesh/pull/5272)
- - Report target ID encoding errors before creating records for AWSChaos, AzureChaos, and GCPChaos. Go callers that used `Id()` on a cloud selector now call it on the target returned by `Select()`. [#4964](https://github.com/chaos-mesh/chaos-mesh/pull/4964)
+@@ -97,6 +97,7 @@ For more information and how-to, see [RFC: Keep A Changelog](https://github.com/
+ - Require `stress-cpu.load` to be between 1 and 100 in PhysicalMachineChaos and correct the field descriptions for stress, disk I/O, and network faults [#5339](https://github.com/chaos-mesh/chaos-mesh/pull/5339)
+ - Fix controller manager startup with `clusterScoped=false` and support RemoteCluster kubeconfig Secrets in either the installation or target namespace [#5333](https://github.com/chaos-mesh/chaos-mesh/pull/5333)
+ - Allow Dashboard users with namespace-scoped permissions to view and delete archived experiments in their namespace. Archive deletion now preserves unarchived experiments and their events. [#5338](https://github.com/chaos-mesh/chaos-mesh/pull/5338)
++- Show experiments in the Dashboard when a user can list only some experiment kinds. [#5345](https://github.com/chaos-mesh/chaos-mesh/pull/5345)
+ - Require `spec` in the HTTPChaos, IOChaos, and JVMChaos CRDs [#5331](https://github.com/chaos-mesh/chaos-mesh/pull/5331)
+ - Fix DNSChaos injection failure on minimal/distroless containers by manipulating `resolv.conf` through `/proc/<pid>/root` instead of shell commands inside the target mount namespace [#4986](https://github.com/chaos-mesh/chaos-mesh/pull/4986)
+ - Fix JVMChaos injection into distroless target containers by copying Byteman files through `containerfs` instead of shell commands inside the target mount namespace [#5330](https://github.com/chaos-mesh/chaos-mesh/pull/5330)
 ```
 
-**File**: `controllers/schedule/cron/controller.go` (modified, +3/-1)
+**File**: `pkg/dashboard/apiserver/experiment/experiment.go` (modified, +13/-1)
 ```diff
-@@ -104,7 +104,9 @@ func (r *Reconciler) reconcile(ctx context.Context, req ctrl.Request, now time.T
- 			}
- 			if !finished {
- 				r.Recorder.Event(schedule, recorder.ScheduleForbid{RunningName: item.GetName()})
--				return ctrl.Result{}, nil
-+				// Nothing on the Schedule changes when the running item finishes, so come back at the
-+				// next tick instead of waiting for the next resync.
-+				return ctrl.Result{RequeueAfter: nextRun.Sub(now)}, nil
- 			}
+@@ -115,6 +115,8 @@ func (s *Service) list(c *gin.Context) {
+ 		s.log.V(1).Info("Replace query namespace", "ns", ns)
+ 	}
+ 
++	var forbidden error
++	listed := false
+ 	exps := make([]*apiservertypes.Experiment, 0)
+ 	for k, chaosKind := range v1alpha1.AllKinds() {
+ 		if kind != "" && k != kind {
+@@ -123,10 +125,14 @@ func (s *Service) list(c *gin.Context) {
+ 
+ 		list := chaosKind.SpawnList()
+ 		if err := kubeCli.List(c.Request.Context(), list, &client.ListOptions{Namespace: ns}); err != nil {
++			if kind == "" && apierrors.IsForbidden(err) {
++				forbidden = err
++				continue
++			}
+ 			u.SetAPImachineryError(c, err)
+-
+ 			return
+ 		}
++		listed = true
+ 
+ 		for _, item := range list.GetItems() {
+ 			chaosName := item.GetName()
+@@ -146,6 +152,12 @@ func (s *Service) list(c *gin.Context) {
  		}
  	}
+ 
++	// An authorized list can be empty. Preserve the error when every kind was denied.
++	if !listed && forbidden != nil {
++		u.SetAPImachineryError(c, forbidden)
++		return
++	}
++
+ 	sort.Slice(exps, func(i, j int) bool {
+ 		return exps[i].Created > exps[j].Created
+ 	})
 ```
 
-**File**: `controllers/schedule/cron/controller_test.go` (modified, +6/-2)
+**File**: `pkg/dashboard/apiserver/resource_test.go` (modified, +32/-0)
 ```diff
-@@ -274,14 +274,18 @@ var _ = Describe("Scheduling workflows with Forbid concurrency", func() {
- 		events := recorder.NewDebugRecorder()
- 		r := &Reconciler{Client: kube, Log: logr.Discard(), ActiveLister: utils.NewActiveLister(kube, logr.Discard()), Recorder: events}
- 		req := ctrl.Request{NamespacedName: client.ObjectKeyFromObject(schedule)}
--		Expect(r.Reconcile(ctx, req)).To(Equal(ctrl.Result{}))
-+		forbidden, err := r.Reconcile(ctx, req)
-+		Expect(err).NotTo(HaveOccurred())
-+		// The schedule has to come back by itself once the active run finishes.
-+		Expect(forbidden.RequeueAfter).To(BeNumerically(">", 0))
-+		Expect(forbidden.RequeueAfter).To(BeNumerically("<=", 10*time.Minute))
- 		Expect(events.Events[req.NamespacedName]).To(ConsistOf(recorder.ScheduleForbid{RunningName: active.Name}))
- 		Expect(updates).To(BeZero())
+@@ -359,6 +359,38 @@ func TestStatusCheckTemplateErrors(t *testing.T) {
+ 	require.Empty(t, cms.Items)
+ }
  
- 		active.Status.Conditions = []v1alpha1.WorkflowCondition{{Type: v1alpha1.WorkflowConditionAccomplished, Status: corev1.ConditionTrue}}
- 		Expect(kube.Status().Update(ctx, active)).To(Succeed())
- 		failCreate = true
--		_, err := r.Reconcile(ctx, req)
-+		_, err = r.Reconcile(ctx, req)
- 		Expect(err).To(MatchError("workflow creation failed"))
- 		Expect(events.Events[req.NamespacedName]).To(ContainElement(recorder.Failed{Activity: "create new object", Err: "workflow creation failed"}))
- 		Expect(kube.Get(ctx, req.NamespacedName, schedule)).To(Succeed())
++func TestExperimentListWithPartialPermissions(t *testing.T) {
++	pod := apiResources()[0]
++	require.NoError(t, json.Unmarshal([]byte(pod.body), pod.object))
++	forbidden := apierrors.NewForbidden(v1alpha1.SchemeGroupVersion.WithResource("networkchaos").GroupResource(), "", errors.New("denied in the namespace target"))
++	var podErr error
++	router, _ := apiRouter(t, []client.Object{pod.object}, interceptor.Funcs{
++		List: func(ctx context.Context, kube client.WithWatch, list client.ObjectList, opts ...client.ListOption) error {
++			if _, ok := list.(*v1alpha1.PodChaosList); !ok {
++				return forbidden
++			}
++			if podErr != nil {
++				return podErr
++			}
++			return kube.List(ctx, list, opts...)
++		},
++	}, nil)
++
++	response := apiRequest(t, router, http.MethodGet, "/experiments?namespace=target", "", http.StatusOK)
++	var items []struct{ Name, Namespace string }
++	require.NoError(t, json.Unmarshal(response.Body.Bytes(), &items))
++	require.Equal(t, []struct{ Name, Namespace string }{{"example", "target"}}, items)
++
++	response = apiRequest(t, router, http.MethodGet, "/experiments?name=absent", "", http.StatusOK)
++	require.JSONEq(t, "[]", response.Body.String())
++	apiRequest(t, router, http.MethodGet, "/experiments?kind=NetworkChaos", "", http.StatusUnauthorized)
++
++	podErr = forbidden
++	apiRequest(t, router, http.MethodGet, "/experiments", "", http.StatusUnauthorized)
++	podErr = errors.New("list unavailable")
++	apiRequest(t, router, http.MethodGet, "/experiments", "", http.StatusInternalServerError)
++}
++
+ func TestListRespectsNamespaceAndName(t *testing.T) {
+ 	for _, resource := range apiResources()[:2] {
+ 		t.Run(resource.endpoint, func(t *testing.T) {
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5346** (2026-12-17): ci: remove the Markdown link check (@g1eny0ung)
+- **PR #5345** (2026-12-17): fix(dashboard): list experiments with permissions for only some kinds (@g1eny0ung)
+- **PR #5344** (2026-12-17): fix(dashboard): limit namespace choices to authorized queries (@g1eny0ung)
+- **PR #5340** (2026-12-17): fix: handle controller shutdown, dashboard bind errors and API request metrics (@g1eny0ung)
 - **PR #5339** (2026-12-16): fix(api): validate PhysicalMachineChaos CPU load and correct field descriptions (@g1eny0ung)
-- **PR #5335** (2026-12-15): chore(release): prepare v2.8.10 (@g1eny0ung)
-- **PR #5334** (2026-12-15): feat(helm): block upgrades that could interrupt active experiments (@g1eny0ung)
-- **PR #5333** (2026-12-15): fix(controller): support RemoteCluster in namespace-scoped installations (@g1eny0ung)
-- **PR #5331** (2026-12-14): fix(api): require spec for HTTPChaos, IOChaos, and JVMChaos (@g1eny0ung)
-- **PR #5330** (2026-12-14): fix(chaosdaemon): make JVMChaos work on distroless containers (@g1eny0ung)
+- **PR #5338** (2026-12-17): fix(dashboard): authorize archived experiments in their own namespace (@g1eny0ung)
 
 ---
 
@@ -1492,13 +1834,13 @@ Signed-off-by: Srinivas Chippagiri <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. api): validate PhysicalMachineChaos CPU load and correct field descriptions
+## X. handle controller shutdown, dashboard bind errors and API request metrics
 
 **RULE**:
 When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in chaos-mesh/chaos-mesh. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `bc0ff105`: api): validate PhysicalMachineChaos CPU load and correct field descriptions. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e33bda33`: handle controller shutdown, dashboard bind errors and API request metrics. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
@@ -1506,7 +1848,9 @@ Subsystems managing Go data structures, boundary deserialization, API parsing, o
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-- Require `stress-cpu.load` to be between 1 and 100 in PhysicalMachineChaos and correct the field descriptions for stress, disk I/O, and network faults [#5339](https://github.com/chaos-mesh/chaos-mesh/pull/5339)
+- Stop the Controller Manager and its control plane cache on a single termination signal [#5340](https://github.com/chaos-mesh/chaos-mesh/pull/5340)
+- Wait for Dashboard HTTP requests and background workers to finish before closing the database on shutdown [#5340](https://github.com/chaos-mesh/chaos-mesh/pull/5340)
+- Report Dashboard HTTP listener failures at startup and record request durations for Dashboard API routes [#5340](https://github.com/chaos-mesh/chaos-mesh/pull/5340)
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1516,7 +1860,7 @@ Subsystems managing Go data structures, boundary deserialization, API parsing, o
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `bc0ff105` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e33bda33` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

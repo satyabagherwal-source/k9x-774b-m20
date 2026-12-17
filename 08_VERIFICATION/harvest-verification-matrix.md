@@ -19862,3 +19862,7 @@
 | `CYCLE-20261217-EOF2` | `2026-12-17T22:18:03.422Z` | `rtk-ai/rtk` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14679` | Yes (`3b7ccf88...`) |
 | `CYCLE-20261217-EUYM` | `2026-12-17T22:18:11.902Z` | `fission/fission` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14680` | Yes (`63f552a5...`) |
 | `CYCLE-20261217-EW9C` | `2026-12-17T22:18:13.584Z` | `aleo-labs-protocol/snarkOS` | Commit diff / Patch analysis | `VERIFIED` | `Rule 8012` | Yes (`60b845eb...`) |
+| `CYCLE-20261217-UM20` | `2026-12-17T22:30:26.856Z` | `prism-ml/Ternary-Bonsai-2.5-27B-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-prism-ml-ternary-bonsai-2.5-27b-gguf-learnings.md` | Yes (`11228c9b...`) |
+| `CYCLE-20261217-UN64` | `2026-12-17T22:30:28.300Z` | `sxyazi/yazi` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14681` | Yes (`086ed301...`) |
+| `CYCLE-20261217-UTTV` | `2026-12-17T22:30:36.931Z` | `chaos-mesh/chaos-mesh` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14682` | Yes (`52ad92a1...`) |
+| `CYCLE-20261217-UX6T` | `2026-12-17T22:30:41.285Z` | `genkit-ai/genkit` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14683` | Yes (`3d6c2c60...`) |

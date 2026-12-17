@@ -1,65 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261216-IC6B",
-    "timestamp": "2026-12-16T05:17:27.971Z",
-    "repository": "jithin-sabu/purge-app",
-    "learningId": "learn-github-jithin-sabu-purge-app",
-    "contentHash": "c9d5b3c7b2041c8b1565cf36c338fa81acd25e37a340f9ea991d4cd39ac48eb9",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261216-09HW",
-    "timestamp": "2026-12-16T05:31:24.308Z",
-    "repository": "Comfy-Org/Z-Image-Turbo",
-    "learningId": "learn-huggingface-comfy-org-z_image_turbo",
-    "contentHash": "e74695e3071b1dd29c34985274f5cb2e701790c08ae2889552a3f95acf944ab8",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261216-0G37",
-    "timestamp": "2026-12-16T05:31:32.851Z",
-    "repository": "chocoford/ExcalidrawZ",
-    "learningId": "learn-github-chocoford-excalidrawz",
-    "contentHash": "564af25aa84bed85a91cfdd5c435c575aac49842359a506a2cdc92fc0f791e9c",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261216-0IQB",
-    "timestamp": "2026-12-16T05:31:36.275Z",
-    "repository": "DNSControl/dnscontrol",
-    "learningId": "learn-github-dnscontrol-dnscontrol",
-    "contentHash": "bf9975b57b7a721f177e2ef6c8ff0edbe6f0a0a58e64131fe08265cd4bef034d",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261216-H5TD",
     "timestamp": "2026-12-16T05:44:32.689Z",
     "repository": "nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-NVFP4",
@@ -7490,6 +7430,66 @@
     "repository": "aleo-labs-protocol/snarkOS",
     "learningId": "learn-github-aleo-labs-protocol-snarkos",
     "contentHash": "60b845eb294eac47b16d5bf6fc7f77c8e9e8d37253d027cfac27975f51724f33",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261217-UM20",
+    "timestamp": "2026-12-17T22:30:26.856Z",
+    "repository": "prism-ml/Ternary-Bonsai-2.5-27B-GGUF",
+    "learningId": "learn-huggingface-prism-ml-ternary-bonsai-2-5-27b-gguf",
+    "contentHash": "11228c9b1548c3bca95150a6ff43bf5f15463fc6fa309f484e4ae406a67d21c5",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261217-UN64",
+    "timestamp": "2026-12-17T22:30:28.300Z",
+    "repository": "sxyazi/yazi",
+    "learningId": "learn-github-sxyazi-yazi",
+    "contentHash": "086ed301b9c7bdbb0a8123b7cf1971e923757cc25b15b12fc0193828afaf722e",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261217-UTTV",
+    "timestamp": "2026-12-17T22:30:36.931Z",
+    "repository": "chaos-mesh/chaos-mesh",
+    "learningId": "learn-github-chaos-mesh-chaos-mesh",
+    "contentHash": "52ad92a16eaba3f044149d95a8efcbb6da2f8effa2521a55f509df98aebbf268",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261217-UX6T",
+    "timestamp": "2026-12-17T22:30:41.285Z",
+    "repository": "genkit-ai/genkit",
+    "learningId": "learn-github-genkit-ai-genkit",
+    "contentHash": "3d6c2c607ba0a4aeba377d34e83bd35a617d5143a3469113da507cc89b14fbb6",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

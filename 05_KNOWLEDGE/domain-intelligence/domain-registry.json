@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-17T22:18:22.678Z",
-  "total_records": 4332,
+  "last_updated": "2026-12-17T22:30:50.782Z",
+  "total_records": 4334,
   "domains": {
     "A": {
       "total": 47,
@@ -2426,7 +2426,7 @@
       ]
     },
     "H": {
-      "total": 1169,
+      "total": 1171,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -3596,7 +3596,9 @@
         "domain_intelligence-technical-construction-intelligence-hf-akhaliq-minimax-h3-image-character-swap-l",
         "domain_intelligence-technical-construction-intelligence-kubai087-kubai-icons-core-invariants",
         "domain_intelligence-technical-construction-intelligence-kubai087-kubai-icons-learnings-core-invarian",
-        "DOM-H-ACCBD432"
+        "DOM-H-ACCBD432",
+        "domain_intelligence-technical-construction-intelligence-sxyazi-yazi-core-invariants",
+        "domain_intelligence-technical-construction-intelligence-sxyazi-yazi-learnings-core-invariants"
       ]
     },
     "I": {
@@ -20202,8 +20204,8 @@
       "title": "Technical Construction Intelligence: genkit-ai/genkit Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-genkit-ai-genkit-technical-construction-intelligence-genkit-ai-genkit-core-invar.md",
       "repository": "genkit-ai/genkit",
-      "content_hash": "58b220948e0cb74080ac226c6e23edd934160abcda5a2100664d8e9891362964",
-      "created_at": "2026-12-16T17:10:26.724Z"
+      "content_hash": "8ffaed2988f2db16b63d3d8782d396a278b08d6016ab5840cb231f7607195c19",
+      "created_at": "2026-12-17T22:30:42.095Z"
     },
     "domain_intelligence-quality-verification-intelligence-automattic-harper-learnings-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-automattic-harper-learnings-core-invariants",
@@ -27154,8 +27156,8 @@
       "title": "Content & Information Intelligence: chaos-mesh/chaos-mesh Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-chaos-mesh-chaos-mesh-content-information-intelligence-chaos-mesh-chaos-mesh-cor.md",
       "repository": "chaos-mesh/chaos-mesh",
-      "content_hash": "095568c33e584c7acaff0032dba063377882bc1013dc5b76f62ca37921da12dc",
-      "created_at": "2026-12-16T19:45:50.684Z"
+      "content_hash": "5acf3a15484abdf418801a47f3bbc9b223dbf9ab3cfc209e669f1b591b726b21",
+      "created_at": "2026-12-17T22:30:37.800Z"
     },
     "domain_intelligence-content-information-intelligence-encode-httpx-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-encode-httpx-learnings-core-invariants",
@@ -27172,8 +27174,8 @@
       "title": "Content & Information Intelligence: chaos-mesh-chaos-mesh-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-chaos-mesh-chaos-mesh-learnings-content-information-intelligence-chaos-mesh-chao.md",
       "repository": "chaos-mesh-chaos-mesh-learnings",
-      "content_hash": "17693f3326ef8fc12465916f6c37ae34766f4e05cfa929b2e2c70b9b67fb4b13",
-      "created_at": "2026-12-16T19:46:01.656Z"
+      "content_hash": "28d99877c21f268ff13ff54c3bd1f0b87f71d70c1633325e68b25b7257c02218",
+      "created_at": "2026-12-17T22:30:50.782Z"
     },
     "domain_intelligence-technical-construction-intelligence-aio-libs-aiohttp-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-aio-libs-aiohttp-core-invariants",
@@ -45228,8 +45230,8 @@
       "title": "Research & Knowledge Intelligence: prism-ml/Ternary-Bonsai-2.5-27B-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-prism-ml-ternary-bonsai-2-5-27b-gguf-research-knowledge-intelligence-prism-ml.md",
       "repository": "prism-ml/Ternary-Bonsai-2.5-27B-GGUF",
-      "content_hash": "c970daaac5cca04884e882f875bca9ee2f2ebb77f0f02307912ca56272aa2a66",
-      "created_at": "2026-12-09T16:44:00.060Z"
+      "content_hash": "40be8e1850c0e519e0a0d43780bd10d291e18124cfd66aabbdfabdf038f219f2",
+      "created_at": "2026-12-17T22:30:27.367Z"
     },
     "DOM-D-C22BA2DB": {
       "record_id": "DOM-D-C22BA2DB",
@@ -45279,8 +45281,8 @@
       "title": "Research & Knowledge Intelligence: hf-prism-ml-ternary-bonsai-2.5-27b-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-prism-ml-ternary-bonsai-2-5-27b-gguf-learnings-research-knowledge-intelligenc.md",
       "repository": "hf-prism-ml-ternary-bonsai-2.5-27b-gguf-learnings",
-      "content_hash": "ec140aa7ed6aef12465cb93e2b09cf5f12cbd38955091dbf25f6c836515f9c81",
-      "created_at": "2026-12-09T16:44:18.867Z"
+      "content_hash": "4f7c47e1c492730a0d3be4c17c153aaba9663a5674c479325a9fcd19509f681c",
+      "created_at": "2026-12-17T22:30:47.599Z"
     },
     "domain_intelligence-content-information-intelligence-rollup-rollup-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-rollup-rollup-core-invariants",
@@ -77423,6 +77425,24 @@
       "repository": "fission-fission-learnings",
       "content_hash": "07e5b84d65713c9f76c2ae55bb11ab3d13fb76a3ecf055593cf76a6266452b42",
       "created_at": "2026-12-17T22:18:22.678Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-sxyazi-yazi-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-sxyazi-yazi-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: sxyazi/yazi Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-sxyazi-yazi-technical-construction-intelligence-sxyazi-yazi-core-invariants.md",
+      "repository": "sxyazi/yazi",
+      "content_hash": "5c177a66a0a00651aa9bfe97387e372c02493240355494a63b952f2fc134b034",
+      "created_at": "2026-12-17T22:30:29.335Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-sxyazi-yazi-learnings-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-sxyazi-yazi-learnings-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: sxyazi-yazi-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-sxyazi-yazi-learnings-technical-construction-intelligence-sxyazi-yazi-learnings-.md",
+      "repository": "sxyazi-yazi-learnings",
+      "content_hash": "82f4d497c987dc63a51561602026edfe556e602afd3d41054a109bd6456d98be",
+      "created_at": "2026-12-17T22:30:46.501Z"
     }
   }
 }

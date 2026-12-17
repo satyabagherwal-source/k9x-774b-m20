@@ -19895,3 +19895,7 @@ Every entry in this ledger must capture:
 | `learn-github-rtk-ai-rtk` | `https://github.com/rtk-ai/rtk` | `a73d9bb7` | Multi-dimensional audit evidence | 2026-12-17T22:18:03.428Z |
 | `learn-github-fission-fission` | `https://github.com/fission/fission` | `7d7ce340` | Multi-dimensional audit evidence | 2026-12-17T22:18:11.909Z |
 | `learn-github-aleo-labs-protocol-snarkos` | `https://github.com/aleo-labs-protocol/snarkOS` | `25b224ee` | Multi-dimensional audit evidence | 2026-12-17T22:18:13.591Z |
+| `learn-huggingface-prism-ml-ternary-bonsai-2-5-27b-gguf` | `https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF` | `hf-prism-m` | Multi-dimensional audit evidence | 2026-12-17T22:30:26.861Z |
+| `learn-github-sxyazi-yazi` | `https://github.com/sxyazi/yazi` | `2e93ed7c` | Multi-dimensional audit evidence | 2026-12-17T22:30:28.307Z |
+| `learn-github-chaos-mesh-chaos-mesh` | `https://github.com/chaos-mesh/chaos-mesh` | `0be3a6bc` | Multi-dimensional audit evidence | 2026-12-17T22:30:36.937Z |
+| `learn-github-genkit-ai-genkit` | `https://github.com/genkit-ai/genkit` | `d0a2883e` | Multi-dimensional audit evidence | 2026-12-17T22:30:41.290Z |

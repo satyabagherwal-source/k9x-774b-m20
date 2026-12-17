@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-17T22:18:23.061Z",
+  "last_updated": "2026-12-17T22:30:51.104Z",
   "total_verified_learnings": 9350,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 37487,
+  "total_items": 37495,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -250582,8 +250582,8 @@
       "slug": "genkit-ai-genkit",
       "platform": "github",
       "source_url": "https://github.com/genkit-ai/genkit",
-      "source_version": "87378d65",
-      "content_hash": "483ee9f2b3f09cf2c9c386de848ceaa781d7d4ac112bef25588a764132d96a92",
+      "source_version": "d0a2883e",
+      "content_hash": "3d6c2c607ba0a4aeba377d34e83bd35a617d5143a3469113da507cc89b14fbb6",
       "dossier_path": "07_PROJECT_LEARNING/genkit-ai-genkit-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/genkit-ai-genkit-learnings.md",
       "promoted_rules": [
@@ -250701,6 +250701,11 @@
           "number": 14449,
           "title": "remove concurrency cancellation from commitlint workflow",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14683,
+          "title": "genkit-tools/common): skip re-extracting cached Dev UI assets",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -250708,7 +250713,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-16T17:10:25.288Z",
+      "verified_at": "2026-12-17T22:30:40.821Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -250750,10 +250755,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-genkit-ai-genkit-technical-construction-intelligence-genkit-ai-genkit-core-invar.md",
       "title": "Technical Construction Intelligence: genkit-ai/genkit Core Invariants",
       "repository": "genkit-ai/genkit",
-      "source_version": "75630998",
-      "content_hash": "3872e32b1d16154f5bd095a9ba188c9e5ec0e4dfa6e6b09e15581dd0ba389fec",
+      "source_version": "d0a2883e",
+      "content_hash": "8ffaed2988f2db16b63d3d8782d396a278b08d6016ab5840cb231f7607195c19",
       "domain_letter": "H",
-      "persisted_at": "2026-12-15T09:11:22.118Z"
+      "persisted_at": "2026-12-17T22:30:42.095Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-genkit-ai-genkit": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-genkit-ai-genkit",
@@ -250762,10 +250767,10 @@
       "relative_path": "08_VERIFICATION/genkit-ai-genkit-verification-protocol-empirical-defect-shield-for-genkit-ai-gen.md",
       "title": "Verification Protocol: Empirical Defect Shield for genkit-ai/genkit",
       "repository": "genkit-ai/genkit",
-      "source_version": "75630998",
-      "content_hash": "d7425d85a1500c05729027bd8050accb9aa706642448ac88bec22ee6c5b20a3e",
+      "source_version": "d0a2883e",
+      "content_hash": "9e2835ca160030bf92beb86ab76a0bdbf4cafa6ee6fd54a49d829b2c67a7230a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T09:11:22.428Z"
+      "persisted_at": "2026-12-17T22:30:42.493Z"
     },
     "candidate_directive-theytothem-avoid-flagging-coordinating-conjunction-for-they": {
       "item_id": "candidate_directive-theytothem-avoid-flagging-coordinating-conjunction-for-they",
@@ -281830,8 +281835,8 @@
       "slug": "chaos-mesh-chaos-mesh",
       "platform": "github",
       "source_url": "https://github.com/chaos-mesh/chaos-mesh",
-      "source_version": "bc0ff105",
-      "content_hash": "cc194faadce743a19bae710a588ec9520c15b6ea51b75710830221624d00d55f",
+      "source_version": "0be3a6bc",
+      "content_hash": "52ad92a16eaba3f044149d95a8efcbb6da2f8effa2521a55f509df98aebbf268",
       "dossier_path": "07_PROJECT_LEARNING/chaos-mesh-chaos-mesh-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/chaos-mesh-chaos-mesh-learnings.md",
       "promoted_rules": [
@@ -281934,6 +281939,11 @@
           "number": 14473,
           "title": "validate PhysicalMachineChaos CPU load and correct field descriptions",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14682,
+          "title": "handle controller shutdown, dashboard bind errors and API request metrics",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -281941,7 +281951,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-16T19:45:49.677Z",
+      "verified_at": "2026-12-17T22:30:36.529Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -281983,10 +281993,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-chaos-mesh-chaos-mesh-content-information-intelligence-chaos-mesh-chaos-mesh-cor.md",
       "title": "Content & Information Intelligence: chaos-mesh/chaos-mesh Core Invariants",
       "repository": "chaos-mesh/chaos-mesh",
-      "source_version": "bc0ff105",
-      "content_hash": "095568c33e584c7acaff0032dba063377882bc1013dc5b76f62ca37921da12dc",
+      "source_version": "0be3a6bc",
+      "content_hash": "5acf3a15484abdf418801a47f3bbc9b223dbf9ab3cfc209e669f1b591b726b21",
       "domain_letter": "I",
-      "persisted_at": "2026-12-16T19:45:50.684Z"
+      "persisted_at": "2026-12-17T22:30:37.800Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-chaos-mesh-chaos-mesh": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-chaos-mesh-chaos-mesh",
@@ -281995,10 +282005,10 @@
       "relative_path": "08_VERIFICATION/chaos-mesh-chaos-mesh-verification-protocol-empirical-defect-shield-for-chaos-me.md",
       "title": "Verification Protocol: Empirical Defect Shield for chaos-mesh/chaos-mesh",
       "repository": "chaos-mesh/chaos-mesh",
-      "source_version": "bc0ff105",
-      "content_hash": "8c053b938be1044c2334a554659be1b80d7c4a67ea97e57dae17f90b4ee0967e",
+      "source_version": "0be3a6bc",
+      "content_hash": "c59ec611ec9ad6fff9ff14e030a7e75892dc73354ca5cd6bdc81c931f8d9aae4",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T19:45:51.008Z"
+      "persisted_at": "2026-12-17T22:30:38.257Z"
     },
     "rule-8813": {
       "learning_id": "rule-8813",
@@ -282082,9 +282092,9 @@
       "title": "Content & Information Intelligence: chaos-mesh-chaos-mesh-learnings Core Invariants",
       "repository": "chaos-mesh-chaos-mesh-learnings",
       "source_version": "HEAD",
-      "content_hash": "17693f3326ef8fc12465916f6c37ae34766f4e05cfa929b2e2c70b9b67fb4b13",
+      "content_hash": "28d99877c21f268ff13ff54c3bd1f0b87f71d70c1633325e68b25b7257c02218",
       "domain_letter": "I",
-      "persisted_at": "2026-12-16T19:46:01.656Z"
+      "persisted_at": "2026-12-17T22:30:50.782Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-chaos-mesh-chaos-mesh-learning": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-chaos-mesh-chaos-mesh-learning",
@@ -282094,9 +282104,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for chaos-mesh-chaos-mesh-learnings",
       "repository": "chaos-mesh-chaos-mesh-learnings",
       "source_version": "HEAD",
-      "content_hash": "b06d0544482a5388c78f9a98aa3f3cd0791cfda8ed565ee5d8296d589a57526b",
+      "content_hash": "9133b6c173500e39053c7bc89c2aaae2b26c55b55c7018421eb257eb63a9c14a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T19:46:01.924Z"
+      "persisted_at": "2026-12-17T22:30:51.104Z"
     },
     "learn-github-aio-libs-aiohttp": {
       "learning_id": "learn-github-aio-libs-aiohttp",
@@ -344546,8 +344556,8 @@
       "slug": "sxyazi-yazi",
       "platform": "github",
       "source_url": "https://github.com/sxyazi/yazi",
-      "source_version": "763b8a75",
-      "content_hash": "e72a0d4e5a79138187e3ea211b6ebd9e484800f741de8264939754dca906c751",
+      "source_version": "2e93ed7c",
+      "content_hash": "086ed301b9c7bdbb0a8123b7cf1971e923757cc25b15b12fc0193828afaf722e",
       "dossier_path": "07_PROJECT_LEARNING/sxyazi-yazi-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/sxyazi-yazi-learnings.md",
       "promoted_rules": [
@@ -344600,6 +344610,11 @@
           "number": 14025,
           "title": "per-directory sorting",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14681,
+          "title": "preserve Shift when normalizing indistinguishable keys",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -344607,7 +344622,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-16T05:56:43.985Z",
+      "verified_at": "2026-12-17T22:30:27.733Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -344661,10 +344676,10 @@
       "relative_path": "08_VERIFICATION/sxyazi-yazi-verification-protocol-empirical-defect-shield-for-sxyazi-yazi.md",
       "title": "Verification Protocol: Empirical Defect Shield for sxyazi/yazi",
       "repository": "sxyazi/yazi",
-      "source_version": "763b8a75",
-      "content_hash": "5f5c29bd0fbfb89146504c57b10392322ac5542d51ad710f447a8d1a88160d3f",
+      "source_version": "2e93ed7c",
+      "content_hash": "f2f7ab6bc79365545a196d13874b3af438ed669c9460ad04c785d858bf1e278a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T05:56:45.309Z"
+      "persisted_at": "2026-12-17T22:30:29.742Z"
     },
     "candidate_directive-add-issue-discovery-source-section-to-bug-report-template": {
       "item_id": "candidate_directive-add-issue-discovery-source-section-to-bug-report-template",
@@ -344724,9 +344739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for sxyazi-yazi-learnings",
       "repository": "sxyazi-yazi-learnings",
       "source_version": "HEAD",
-      "content_hash": "c4c9657ef2ca3b1cfd44f1ec2b6679de732fb889096872553468fd003dc0b01e",
+      "content_hash": "f52a1ee0327c711230fd895cad59e0d5ddd8b95dc98c1144dd8490e6bf2a651e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T05:56:59.813Z"
+      "persisted_at": "2026-12-17T22:30:46.817Z"
     },
     "rule-9979": {
       "learning_id": "rule-9979",
@@ -361636,7 +361651,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF",
       "source_version": "hf-prism-ml-ternary-bonsai-2.5-27b-gguf",
-      "content_hash": "ded28b944e50e53123240312be64b0f756fc9c5cfb3de8db2904796a4d453869",
+      "content_hash": "11228c9b1548c3bca95150a6ff43bf5f15463fc6fa309f484e4ae406a67d21c5",
       "dossier_path": "07_PROJECT_LEARNING/hf-prism-ml-ternary-bonsai-2.5-27b-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-prism-ml-ternary-bonsai-2.5-27b-gguf-learnings.md",
       "promoted_rules": [],
@@ -361645,7 +361660,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T16:43:59.185Z",
+      "verified_at": "2026-12-17T22:30:26.399Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -361738,9 +361753,9 @@
       "title": "Research & Knowledge Intelligence: hf-prism-ml-ternary-bonsai-2.5-27b-gguf-learnings Core Invariants",
       "repository": "hf-prism-ml-ternary-bonsai-2.5-27b-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "ec140aa7ed6aef12465cb93e2b09cf5f12cbd38955091dbf25f6c836515f9c81",
+      "content_hash": "4f7c47e1c492730a0d3be4c17c153aaba9663a5674c479325a9fcd19509f681c",
       "domain_letter": "D",
-      "persisted_at": "2026-12-09T16:44:18.867Z"
+      "persisted_at": "2026-12-17T22:30:47.599Z"
     },
     "candidate_directive-minify-close-more-one-pass-minifier-gaps-to-terser-and-fix-wrong-output": {
       "item_id": "candidate_directive-minify-close-more-one-pass-minifier-gaps-to-terser-and-fix-wrong-output",
@@ -525501,6 +525516,108 @@
       "content_hash": "956398f30d7eb966fadcc65463e48276947f5517d3d37cc56abcf42873d6f409",
       "domain_letter": "K",
       "persisted_at": "2026-12-17T22:18:23.061Z"
+    },
+    "rule-14681": {
+      "learning_id": "rule-14681",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14681,
+      "title": "preserve Shift when normalizing indistinguishable keys",
+      "source_url": "https://github.com/sxyazi/yazi",
+      "source_version": "2e93ed7c",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-17T22:30:27.733Z"
+    },
+    "candidate_directive-preserve-shift-when-normalizing-indistinguishable-keys": {
+      "item_id": "candidate_directive-preserve-shift-when-normalizing-indistinguishable-keys",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-V0W0-preserve-shift-when-normalizing-indistinguishable-keys.md",
+      "title": "preserve Shift when normalizing indistinguishable keys",
+      "repository": "sxyazi-yazi-learnings",
+      "source_version": "HEAD",
+      "content_hash": "a297be55435e37d4c7fbcc54862e15b2460ab124435f7af71ccf6b97c0a741b3",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-17T22:30:46.081Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-sxyazi-yazi-core-invariants": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-sxyazi-yazi-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-sxyazi-yazi-technical-construction-intelligence-sxyazi-yazi-core-invariants.md",
+      "title": "Technical Construction Intelligence: sxyazi/yazi Core Invariants",
+      "repository": "sxyazi/yazi",
+      "source_version": "2e93ed7c",
+      "content_hash": "5c177a66a0a00651aa9bfe97387e372c02493240355494a63b952f2fc134b034",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-17T22:30:29.335Z"
+    },
+    "rule-14682": {
+      "learning_id": "rule-14682",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14682,
+      "title": "handle controller shutdown, dashboard bind errors and API request metrics",
+      "source_url": "https://github.com/chaos-mesh/chaos-mesh",
+      "source_version": "0be3a6bc",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-17T22:30:36.529Z"
+    },
+    "candidate_directive-handle-controller-shutdown-dashboard-bind-errors-and-api-request-metrics": {
+      "item_id": "candidate_directive-handle-controller-shutdown-dashboard-bind-errors-and-api-request-metrics",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-V48K-handle-controller-shutdown-dashboard-bind-errors-and-api-request-metrics.md",
+      "title": "handle controller shutdown, dashboard bind errors and API request metrics",
+      "repository": "chaos-mesh-chaos-mesh-learnings",
+      "source_version": "HEAD",
+      "content_hash": "168b805d7b2db7a0d7a420c28925f0c6d7803f3ad02dd7b189145b41f39e2717",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-17T22:30:50.421Z"
+    },
+    "rule-14683": {
+      "learning_id": "rule-14683",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14683,
+      "title": "genkit-tools/common): skip re-extracting cached Dev UI assets",
+      "source_url": "https://github.com/genkit-ai/genkit",
+      "source_version": "d0a2883e",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-17T22:30:40.821Z"
+    },
+    "candidate_directive-genkit-tools-common-skip-re-extracting-cached-dev-ui-assets": {
+      "item_id": "candidate_directive-genkit-tools-common-skip-re-extracting-cached-dev-ui-assets",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-UXIU-genkit-tools-common-skip-re-extracting-cached-dev-ui-assets.md",
+      "title": "genkit-tools/common): skip re-extracting cached Dev UI assets",
+      "repository": "genkit-ai/genkit",
+      "source_version": "d0a2883e",
+      "content_hash": "7fb189112b2d56ef9d64db207a8de22012184e792362ef4294c5c042c0da9e2f",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-17T22:30:41.719Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-sxyazi-yazi-learnings-core-invariants": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-sxyazi-yazi-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-sxyazi-yazi-learnings-technical-construction-intelligence-sxyazi-yazi-learnings-.md",
+      "title": "Technical Construction Intelligence: sxyazi-yazi-learnings Core Invariants",
+      "repository": "sxyazi-yazi-learnings",
+      "source_version": "HEAD",
+      "content_hash": "82f4d497c987dc63a51561602026edfe556e602afd3d41054a109bd6456d98be",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-17T22:30:46.501Z"
     }
   },
   "ai-builder-brain": {

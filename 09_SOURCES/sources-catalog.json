@@ -2343,10 +2343,10 @@
     "repository": "chaos-mesh/chaos-mesh",
     "platform": "github",
     "sourceUrl": "https://github.com/chaos-mesh/chaos-mesh",
-    "sourceVersion": "bc0ff105",
+    "sourceVersion": "0be3a6bc",
     "license": "Apache-2.0",
-    "contentHash": "cc194faadce743a19bae710a588ec9520c15b6ea51b75710830221624d00d55f",
-    "lastHarvestedAt": "2026-12-16T19:45:50.037Z",
+    "contentHash": "52ad92a16eaba3f044149d95a8efcbb6da2f8effa2521a55f509df98aebbf268",
+    "lastHarvestedAt": "2026-12-17T22:30:36.937Z",
     "learningId": "learn-github-chaos-mesh-chaos-mesh"
   },
   "nolabs-ai-nono": {
@@ -5973,10 +5973,10 @@
     "repository": "genkit-ai/genkit",
     "platform": "github",
     "sourceUrl": "https://github.com/genkit-ai/genkit",
-    "sourceVersion": "87378d65",
+    "sourceVersion": "d0a2883e",
     "license": "Apache-2.0",
-    "contentHash": "483ee9f2b3f09cf2c9c386de848ceaa781d7d4ac112bef25588a764132d96a92",
-    "lastHarvestedAt": "2026-12-16T17:10:25.830Z",
+    "contentHash": "3d6c2c607ba0a4aeba377d34e83bd35a617d5143a3469113da507cc89b14fbb6",
+    "lastHarvestedAt": "2026-12-17T22:30:41.290Z",
     "learningId": "learn-github-genkit-ai-genkit"
   },
   "guokaigdg-animal-island-ui": {
@@ -7863,10 +7863,10 @@
     "repository": "sxyazi/yazi",
     "platform": "github",
     "sourceUrl": "https://github.com/sxyazi/yazi",
-    "sourceVersion": "763b8a75",
+    "sourceVersion": "2e93ed7c",
     "license": "MIT",
-    "contentHash": "e72a0d4e5a79138187e3ea211b6ebd9e484800f741de8264939754dca906c751",
-    "lastHarvestedAt": "2026-12-16T05:56:44.354Z",
+    "contentHash": "086ed301b9c7bdbb0a8123b7cf1971e923757cc25b15b12fc0193828afaf722e",
+    "lastHarvestedAt": "2026-12-17T22:30:28.307Z",
     "learningId": "learn-github-sxyazi-yazi"
   },
   "ronitsingh10-finetune": {
@@ -13415,8 +13415,8 @@
     "sourceUrl": "https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF",
     "sourceVersion": "hf-prism-ml-ternary-bonsai-2.5-27b-gguf",
     "license": "Open-Source",
-    "contentHash": "ded28b944e50e53123240312be64b0f756fc9c5cfb3de8db2904796a4d453869",
-    "lastHarvestedAt": "2026-12-09T16:43:59.625Z",
+    "contentHash": "11228c9b1548c3bca95150a6ff43bf5f15463fc6fa309f484e4ae406a67d21c5",
+    "lastHarvestedAt": "2026-12-17T22:30:26.861Z",
     "learningId": "learn-huggingface-prism-ml-ternary-bonsai-2-5-27b-gguf"
   },
   "hf-memtensor-memt-1.0-pro": {
