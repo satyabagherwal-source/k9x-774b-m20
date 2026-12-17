@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-17T15:42:17.641Z",
+  "last_updated": "2026-12-17T15:58:29.691Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -11601,14 +11601,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-oven-sh-bun",
-      "content_hash": "61a9fb5b47c7754afb0624374c4a3acc52a28304ba9de84f4d1e6a9c046a5881",
-      "verified_at": "2026-12-16T01:02:57.958Z",
+      "content_hash": "58c88026eab17f5e51f65990cb1a1c47aa89d7e1e2600c867446e211793a40e9",
+      "verified_at": "2026-12-17T15:58:29.690Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T01:02:57.958Z"
+      "last_updated": "2026-12-17T15:58:29.690Z"
     },
     "CodeEditApp/CodeEdit": {
       "repository": "CodeEditApp/CodeEdit",
@@ -19536,14 +19536,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-radixark-daisyrose-27b",
-      "content_hash": "31ddf002778d5c8409a95ea31327052064a9cba09ae50cff2c2f51b490f73d63",
-      "verified_at": "2026-12-09T08:15:11.336Z",
+      "content_hash": "3ab7a5121723f83508e99d82842df714c373ba55921d37947f990bdc10e73f00",
+      "verified_at": "2026-12-17T15:58:26.060Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T08:15:11.336Z"
+      "last_updated": "2026-12-17T15:58:26.060Z"
     },
     "xevrion/hatchzip": {
       "repository": "xevrion/hatchzip",

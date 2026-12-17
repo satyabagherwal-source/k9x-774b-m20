@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-17T15:42:27.039Z",
+  "last_updated": "2026-12-17T15:58:42.908Z",
   "total_verified_learnings": 9342,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 37307,
+  "total_items": 37310,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "625bdc41611804dd3a62fda56218eea8cbf19a0081d4086b28a27098ace72cf6",
+      "content_hash": "d6ac9ebaa2f14844080e75db572ae684b7ae87bf10868edc453398042a14d361",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T15:42:27.039Z"
+      "persisted_at": "2026-12-17T15:58:42.908Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -244193,8 +244193,8 @@
       "slug": "oven-sh-bun",
       "platform": "github",
       "source_url": "https://github.com/oven-sh/bun",
-      "source_version": "07641907",
-      "content_hash": "61a9fb5b47c7754afb0624374c4a3acc52a28304ba9de84f4d1e6a9c046a5881",
+      "source_version": "53a60af6",
+      "content_hash": "58c88026eab17f5e51f65990cb1a1c47aa89d7e1e2600c867446e211793a40e9",
       "dossier_path": "07_PROJECT_LEARNING/oven-sh-bun-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/oven-sh-bun-learnings.md",
       "promoted_rules": [
@@ -244307,6 +244307,11 @@
           "number": 14265,
           "title": "fix crashes under PRoot (Termux), remove rustix",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14620,
+          "title": "fix regressions from #50396",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -244314,7 +244319,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-16T01:02:57.597Z",
+      "verified_at": "2026-12-17T15:58:29.280Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -244330,10 +244335,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-oven-sh-bun-technical-construction-intelligence-oven-sh-bun-core-invariants.md",
       "title": "Technical Construction Intelligence: oven-sh/bun Core Invariants",
       "repository": "oven-sh/bun",
-      "source_version": "07641907",
-      "content_hash": "005350331c7e9d22dd97ab15f4aa83b26afdc8f263b7b4c07ea6edc23e1e8c58",
+      "source_version": "53a60af6",
+      "content_hash": "d40fa80159573430732975e4581e721ea4d7bb478a80d3d858573f6fb5309787",
       "domain_letter": "H",
-      "persisted_at": "2026-12-16T01:02:58.596Z"
+      "persisted_at": "2026-12-17T15:58:30.495Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-oven-sh-bun": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-oven-sh-bun",
@@ -244342,10 +244347,10 @@
       "relative_path": "12_DECISIONS/ADR-oven-sh-bun-adr-subsystem-boundary-modular-decoupling-in-oven-sh-bun.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in oven-sh/bun",
       "repository": "oven-sh/bun",
-      "source_version": "07641907",
-      "content_hash": "a3b329a4e1cc14fecd62f3e9e9e90cb7b479264580261285ec289dfe57456d98",
+      "source_version": "53a60af6",
+      "content_hash": "079ac82af173c74840e450d1deca08fec021d9edea2bb8eab1c96177309c30c7",
       "domain_letter": "H",
-      "persisted_at": "2026-12-16T01:02:58.926Z"
+      "persisted_at": "2026-12-17T15:58:30.817Z"
     },
     "learn-huggingface-autotrust-gev-26b-decide": {
       "learning_id": "learn-huggingface-autotrust-gev-26b-decide",
@@ -244410,9 +244415,9 @@
       "title": "Technical Construction Intelligence: oven-sh-bun-learnings Core Invariants",
       "repository": "oven-sh-bun-learnings",
       "source_version": "HEAD",
-      "content_hash": "9cce2862f7ceb4d2f0639c521626a66b6bfae0adf74b26a8b6cad6ba317f3057",
+      "content_hash": "4b4ec76b5993911bbfb83a5095498e847b9a360505d887c3326bebc124a2977c",
       "domain_letter": "H",
-      "persisted_at": "2026-12-16T01:03:07.202Z"
+      "persisted_at": "2026-12-17T15:58:39.217Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-oven-sh-bun-learnings": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-oven-sh-bun-learnings",
@@ -244422,9 +244427,9 @@
       "title": "ADR: Subsystem Boundary & Modular Decoupling in oven-sh-bun-learnings",
       "repository": "oven-sh-bun-learnings",
       "source_version": "HEAD",
-      "content_hash": "390d633a4ad9fb18c4129f64d71d6108bd714325e5a9fae1482884a58ce884fc",
+      "content_hash": "ef3ca126cbc0fff71e12eb4bba726be8919088c5e47434956612cb4474f39bde",
       "domain_letter": "H",
-      "persisted_at": "2026-12-16T01:03:07.476Z"
+      "persisted_at": "2026-12-17T15:58:39.541Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-autotrust-gev-26b-decide-learnings-core-invar": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-autotrust-gev-26b-decide-learnings-core-invar",
@@ -274508,10 +274513,10 @@
       "relative_path": "08_VERIFICATION/oven-sh-bun-verification-protocol-empirical-defect-shield-for-oven-sh-bun.md",
       "title": "Verification Protocol: Empirical Defect Shield for oven-sh/bun",
       "repository": "oven-sh/bun",
-      "source_version": "07641907",
-      "content_hash": "ac080225f995b2a8be3850ea3565310779fb1b106ac5c6dfe43c2eeb9a422d46",
+      "source_version": "53a60af6",
+      "content_hash": "573ec1f3d062225abb2a6c22b3fe3f9ec0e02ba5652ad95c2159bf9319739e63",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T01:02:59.170Z"
+      "persisted_at": "2026-12-17T15:58:31.102Z"
     },
     "candidate_directive-jsc-event-loop-keep-alives-and-vm-handle-references-have-owners": {
       "item_id": "candidate_directive-jsc-event-loop-keep-alives-and-vm-handle-references-have-owners",
@@ -274533,9 +274538,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for oven-sh-bun-learnings",
       "repository": "oven-sh-bun-learnings",
       "source_version": "HEAD",
-      "content_hash": "b2154894ab82b3ad09537e1f919e2d8a3d20e47b68f640ec30ded6092306162f",
+      "content_hash": "f1ed4700b54f5884f47538e2b929c3b8b6507d0e1d950feb9dbfdc9f0fd90e4f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T01:03:07.720Z"
+      "persisted_at": "2026-12-17T15:58:39.826Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-pika-labs-pika-h3-flex-learnings-core-invaria": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-pika-labs-pika-h3-flex-learnings-core-invaria",
@@ -317134,7 +317139,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/RadixArk/DaisyRose-27B",
       "source_version": "hf-radixark-daisyrose-27b",
-      "content_hash": "31ddf002778d5c8409a95ea31327052064a9cba09ae50cff2c2f51b490f73d63",
+      "content_hash": "3ab7a5121723f83508e99d82842df714c373ba55921d37947f990bdc10e73f00",
       "dossier_path": "07_PROJECT_LEARNING/hf-radixark-daisyrose-27b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-radixark-daisyrose-27b-learnings.md",
       "promoted_rules": [
@@ -317159,7 +317164,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T08:15:10.998Z",
+      "verified_at": "2026-12-17T15:58:25.507Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -317176,9 +317181,9 @@
       "title": "Research & Knowledge Intelligence: RadixArk/DaisyRose-27B Core Invariants",
       "repository": "RadixArk/DaisyRose-27B",
       "source_version": "hf-radixark-daisyrose-27b",
-      "content_hash": "a43e169681f55868a41bb811624bc62344c5a54d71e25a80cf9de65438e91be4",
+      "content_hash": "db24f48e06a9baa8ba33ab64182e4178a7be9dcf76502162fded4ba7ead9bf66",
       "domain_letter": "D",
-      "persisted_at": "2026-12-04T19:08:15.576Z"
+      "persisted_at": "2026-12-17T15:58:26.483Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-radixark-daisyrose-27b-learnings-core-invaria": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-radixark-daisyrose-27b-learnings-core-invaria",
@@ -317188,9 +317193,9 @@
       "title": "Research & Knowledge Intelligence: hf-radixark-daisyrose-27b-learnings Core Invariants",
       "repository": "hf-radixark-daisyrose-27b-learnings",
       "source_version": "HEAD",
-      "content_hash": "a909aea4e31bd6c75b8b0c2531e5f9cf5a55cc599115e009ac8e6b43062582d9",
+      "content_hash": "85412389ab61cee0aca76f8983bfdebffb2899598d6fa71837444a96641fa6f6",
       "domain_letter": "D",
-      "persisted_at": "2026-12-04T19:08:37.394Z"
+      "persisted_at": "2026-12-17T15:58:40.719Z"
     },
     "rule-9369": {
       "learning_id": "rule-9369",
@@ -519064,13 +519069,13 @@
       "item_id": "candidate_directive-variables-keep-overflowing-variant-columns-reachable-in-the-variables-panel",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-9WQ7-variables-keep-overflowing-variant-columns-reachable-in-the-variables-panel.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-UTOG-variables-keep-overflowing-variant-columns-reachable-in-the-variables-panel.md",
       "title": "variables): keep overflowing variant columns reachable in the variables panel",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "c7450eb20aa96dc7fe5505f93cab151f2bb428325ff2728b7d80e73fe88ecd79",
+      "content_hash": "cb19aa4a2b83f88d8cb90ec7ce7a8839e54789364d66ae34422b6bcd843d3693",
       "domain_letter": "G",
-      "persisted_at": "2026-12-17T15:42:26.288Z"
+      "persisted_at": "2026-12-17T15:58:42.112Z"
     },
     "domain_intelligence-architecture-intelligence-zseven-w-openpencil-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zseven-w-openpencil-learnings-core-invariants",
@@ -519080,9 +519085,9 @@
       "title": "Architecture Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "0be50fdb5a3d01ee0298a430486256bde33782ba6fabe7642d86b0eac887b3b4",
+      "content_hash": "4c3a7897e704ff05e53454ce542f181ec4ea5efd995eb02b02fdaa502bf71f89",
       "domain_letter": "G",
-      "persisted_at": "2026-12-17T15:42:26.729Z"
+      "persisted_at": "2026-12-17T15:58:42.590Z"
     },
     "rule-14526": {
       "learning_id": "rule-14526",
@@ -522810,6 +522815,44 @@
       "content_hash": "2ae7d73985d46fe1276852128f7d9a5a0e9d5a8a565d4d82edc09fad6431962a",
       "domain_letter": "L",
       "persisted_at": "2026-12-17T15:27:34.672Z"
+    },
+    "rule-14620": {
+      "learning_id": "rule-14620",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14620,
+      "title": "fix regressions from #50396",
+      "source_url": "https://github.com/oven-sh/bun",
+      "source_version": "53a60af6",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-17T15:58:29.280Z"
+    },
+    "candidate_directive-fix-regressions-from-50396": {
+      "item_id": "candidate_directive-fix-regressions-from-50396",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-UKER-fix-regressions-from-50396.md",
+      "title": "fix regressions from #50396",
+      "repository": "oven-sh/bun",
+      "source_version": "53a60af6",
+      "content_hash": "07c82f770fd70e4552edf40ae688cc2b854b649e8f60a87830796105ad995d76",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-17T15:58:30.101Z"
+    },
+    "candidate_directive-css-fix-regressions-from-50396": {
+      "item_id": "candidate_directive-css-fix-regressions-from-50396",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-UR53-css-fix-regressions-from-50396.md",
+      "title": "css: fix regressions from #50396",
+      "repository": "oven-sh-bun-learnings",
+      "source_version": "HEAD",
+      "content_hash": "f81a54493140e82dc61fc43af3025d6147caff390124d05b733e721f6ceb843e",
+      "domain_letter": "F",
+      "persisted_at": "2026-12-17T15:58:38.828Z"
     }
   },
   "ai-builder-brain": {

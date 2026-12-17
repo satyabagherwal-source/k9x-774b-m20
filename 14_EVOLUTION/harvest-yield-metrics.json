@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-17T15:42:17.637Z",
-  "total_cycles_completed": 18582,
-  "total_learnings_persisted": 18582,
-  "total_rules_promoted": 15820,
+  "last_updated": "2026-12-17T15:58:29.686Z",
+  "total_cycles_completed": 18584,
+  "total_learnings_persisted": 18584,
+  "total_rules_promoted": 15821,
   "history": [
-    {
-      "timestamp": "2026-12-16T21:12:01.965Z",
-      "repository": "ShayanAbbas1/dbdelve",
-      "learningId": "learn-github-shayanabbas1-dbdelve",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-16T21:22:04.170Z",
-      "repository": "xiaomi-research/Xiaomi-OCR-0",
-      "learningId": "learn-huggingface-xiaomi-research-xiaomi-ocr-0",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-16T21:22:28.412Z",
       "repository": "StarRocks/starrocks",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-17T15:42:17.637Z",
       "repository": "prometheus/prometheus",
       "learningId": "learn-github-prometheus-prometheus",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-17T15:58:26.047Z",
+      "repository": "RadixArk/DaisyRose-27B",
+      "learningId": "learn-huggingface-radixark-daisyrose-27b",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-17T15:58:29.686Z",
+      "repository": "oven-sh/bun",
+      "learningId": "learn-github-oven-sh-bun",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

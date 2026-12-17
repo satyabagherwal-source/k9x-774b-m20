@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-17T15:42:21.597Z",
-    "lastVerified": "2026-12-17T15:42:21.597Z",
+    "lastChecked": "2026-12-17T15:58:37.173Z",
+    "lastVerified": "2026-12-17T15:58:37.173Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -143,8 +143,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-17T14:47:18.051Z",
-    "lastVerified": "2026-12-17T14:47:18.051Z",
+    "lastChecked": "2026-12-17T15:58:37.162Z",
+    "lastVerified": "2026-12-17T15:58:37.162Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -207,9 +207,9 @@
   "microsoft-security-101": {
     "name": "Security-101",
     "officialUrl": "https://github.com/microsoft/Security-101",
-    "lastChecked": "2026-12-17T07:08:36.219Z",
+    "lastChecked": "2026-12-17T15:58:32.236Z",
     "revisionIdentifier": "b0a31ff7",
-    "lastVerified": "2026-12-17T07:08:36.219Z"
+    "lastVerified": "2026-12-17T15:58:32.236Z"
   },
   "meilisearch-meilisearch": {
     "name": "meilisearch/meilisearch",
@@ -5043,9 +5043,9 @@
   "orbitinghail-sqlsync": {
     "name": "sqlsync",
     "officialUrl": "https://github.com/orbitinghail/sqlsync",
-    "lastChecked": "2026-12-16T07:58:26.237Z",
+    "lastChecked": "2026-12-17T15:58:34.557Z",
     "revisionIdentifier": "7dc1af6b",
-    "lastVerified": "2026-12-16T07:58:26.237Z"
+    "lastVerified": "2026-12-17T15:58:34.557Z"
   },
   "datadog-glommio": {
     "name": "glommio",
@@ -7194,8 +7194,8 @@
     "officialUrl": "https://github.com/fabio-rovai/open-ontologies",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-16T11:36:36.452Z",
-    "lastVerified": "2026-12-16T11:36:36.452Z",
+    "lastChecked": "2026-12-17T15:58:29.688Z",
+    "lastVerified": "2026-12-17T15:58:29.688Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-fabio-rovai-open-ontologies",
@@ -7546,9 +7546,9 @@
   "kosi-libs-kodein": {
     "name": "Kodein",
     "officialUrl": "https://github.com/kosi-libs/Kodein",
-    "lastChecked": "2026-12-14T06:58:32.142Z",
+    "lastChecked": "2026-12-17T15:58:27.446Z",
     "revisionIdentifier": "8ef0da27",
-    "lastVerified": "2026-12-14T06:58:32.142Z"
+    "lastVerified": "2026-12-17T15:58:27.446Z"
   },
   "vcaesar-riot": {
     "name": "riot",
@@ -8182,14 +8182,14 @@
     "officialUrl": "https://github.com/oven-sh/bun",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-16T01:02:56.189Z",
-    "lastVerified": "2026-12-16T01:02:56.189Z",
+    "lastChecked": "2026-12-17T15:58:27.898Z",
+    "lastVerified": "2026-12-17T15:58:27.898Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-oven-sh-bun",
-    "contentHash": "61a9fb5b47c7754afb0624374c4a3acc52a28304ba9de84f4d1e6a9c046a5881",
+    "contentHash": "58c88026eab17f5e51f65990cb1a1c47aa89d7e1e2600c867446e211793a40e9",
     "promotedRulesCount": 1,
-    "recentFixesCount": 9,
+    "recentFixesCount": 18,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -14695,6 +14695,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-reson8-rumble-2-flash",
     "contentHash": "c2106ff5c6f42b36c65e22bcc0ae017766588526298b8e05bce6cde1abb5b20e",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-radixark-daisyrose-27b": {
+    "name": "RadixArk/DaisyRose-27B",
+    "officialUrl": "https://huggingface.co/RadixArk/DaisyRose-27B",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-17T15:58:24.842Z",
+    "lastVerified": "2026-12-17T15:58:24.842Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-radixark-daisyrose-27b",
+    "contentHash": "3ab7a5121723f83508e99d82842df714c373ba55921d37947f990bdc10e73f00",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

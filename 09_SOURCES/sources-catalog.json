@@ -7703,10 +7703,10 @@
     "repository": "oven-sh/bun",
     "platform": "github",
     "sourceUrl": "https://github.com/oven-sh/bun",
-    "sourceVersion": "07641907",
+    "sourceVersion": "53a60af6",
     "license": "NOASSERTION",
-    "contentHash": "61a9fb5b47c7754afb0624374c4a3acc52a28304ba9de84f4d1e6a9c046a5881",
-    "lastHarvestedAt": "2026-12-16T01:02:57.950Z",
+    "contentHash": "58c88026eab17f5e51f65990cb1a1c47aa89d7e1e2600c867446e211793a40e9",
+    "lastHarvestedAt": "2026-12-17T15:58:29.679Z",
     "learningId": "learn-github-oven-sh-bun"
   },
   "codeeditapp-codeedit": {
@@ -12965,8 +12965,8 @@
     "sourceUrl": "https://huggingface.co/RadixArk/DaisyRose-27B",
     "sourceVersion": "hf-radixark-daisyrose-27b",
     "license": "Open-Source",
-    "contentHash": "31ddf002778d5c8409a95ea31327052064a9cba09ae50cff2c2f51b490f73d63",
-    "lastHarvestedAt": "2026-12-09T08:15:11.327Z",
+    "contentHash": "3ab7a5121723f83508e99d82842df714c373ba55921d37947f990bdc10e73f00",
+    "lastHarvestedAt": "2026-12-17T15:58:26.040Z",
     "learningId": "learn-huggingface-radixark-daisyrose-27b"
   },
   "xevrion-hatchzip": {

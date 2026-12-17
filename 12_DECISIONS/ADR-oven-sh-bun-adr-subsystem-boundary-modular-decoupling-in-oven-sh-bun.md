@@ -4,17 +4,17 @@
 {
   "source_repository": "oven-sh/bun",
   "source_url": "https://github.com/oven-sh/bun",
-  "source_version": "07641907",
+  "source_version": "53a60af6",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-16T01:02:58.295Z",
+  "timestamp": "2026-12-17T15:58:30.100Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-oven-sh-bun",
   "canonical_classification": "architecture_decision"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [oven-sh/bun](https://github.com/oven-sh/bun) (Revision: `07641907`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-16T01:02:58.295Z`  
+> **Provenance**: Harvested from [oven-sh/bun](https://github.com/oven-sh/bun) (Revision: `53a60af6`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-17T15:58:30.100Z`  
 > **Learning ID**: `learn-github-oven-sh-bun`
 
 
@@ -30,7 +30,7 @@ During deep inspection of oven-sh/bun, modular boundaries, performance character
 > **Canonical Artifact**: `07_PROJECT_LEARNING/oven-sh-bun-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/oven-sh/bun](https://github.com/oven-sh/bun))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-16T01:02:56.189Z  
+> **Harvest Timestamp**: 2026-12-17T15:58:27.898Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -40,7 +40,7 @@ During deep inspection of oven-sh/bun, modular boundaries, performance character
 - **Description**: Incredibly fast JavaScript runtime, bundler, test runner, and package manager – all in one
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md
-- **Stars / Engagement**: 97312 stars
+- **Stars / Engagement**: 97336 stars
 
 ---
 
@@ -986,11 +986,11 @@ struct us_poll_t {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #50836** (2026-12-16): **bun-types: `SyncSubprocess.exitCode` is declared `number`, but `Bun.spawnSync` returns `null` for a child its `timeout` killed**
+  *Symptoms*: ### What version of Bun is running?  1.5.0-canary.1+c5362f7e8 (also 1.4.5+a7733435c)  ### What platform is your computer?  Microsoft Windows NT 10.0.26300.0 x64  ### What steps can reproduce the bug?  One of my tests runs a shell script through `Bun.spawnSync` and expects its `exitCode` to be 0. `bun test --timeout 60000` killed the script, and the assertion failed with `Received: null`, on a property typed `number`.  Reproducer: https://gist.github.com/YevheniiKotyrlo/d0c399c3c0f3413bebcab9268debd6ae  ```sh git clone https://gist.github.com/d0c399c3c0f3413bebcab9268debd6ae.git spawnsync-exit-code cd spawnsync-exit-code bun repro.ts ```  It installs `bun-types@canary`, runs a child that outlives its `timeout`, and runs `bun check` on itself. It exits 1 while the type checker takes the returned `null` for a number. The same in three lines:  ```ts const killed = Bun.spawnSync([process.execPath, "-e", "await Bun.sleep(30_000)"], { timeout: 500 }); const exitCode: number = killed.exitCode; // no type error console.log(exitCode, killed.signalCode); // null SIGTERM ```  ### What is the expected behavior?  `SyncSubprocess.exitCode` is declared `number | null`, as `Subprocess.exitCode` is, so the assignment above is a type error. The value `Bun.spawnSync` returns stays as it is.  ### What do you see instead?  ``` bun 1.5.0 (c5362f7e84a001401b7ea9a993a094796add624b) win32 x64 bun-types 1.5.0-canary.20261215T141349 spawnSync with a timeout: {"exitCode":null,"signalCode":"SIGTERM","exit
+
 - **Issue #50804** (2026-12-15): **new Error().stack is missing under concurrent Vitest, and prepareStackTrace is not called**
   *Symptoms*: ### What version of Bun is running?  1.4.2  ### What platform is your computer?  Linux 7.0.0-48-generic x86_64  ### What steps can reproduce the bug?  This does not reproduce in a single-process loop. It shows up when several Vitest 4.1.2 processes run at once under `bun --bun`, and each process installs a custom `Error.prepareStackTrace` then reads `new Error().stack` from a `setTimeout` wrapper.  On Bun 1.4.2, six concurrent processes, each running these four gas-tank unit files, produced the signature below on the first round (two of the six processes):  ```sh bun --bun vitest run --project unit \   test/unit/invites.test.ts \   test/unit/rpc-urls.test.ts \   test/unit/activation.test.ts \   test/unit/ledger.test.ts ```  The read that failed is:  ```js const previous = Error.prepareStackTrace let called = false Error.prepareStackTrace = (error, sites) => {   called = true   return format(sites) } const error = new Error() const stack = error.stack const calledOnRead = called const holder = {} Error.captureStackTrace(holder) ```  What did not reproduce it: a tight `new Error()` loop in six Bun 1.4.2 processes; the deferred-read / GC repro from #50358 on 1.4.2 (80,000 errors, 0 missing properties, 0 skipped formatters); one of the four files above, six processes, three rounds; a synthetic four-file Vitest project that only advanced fake timers.  ### What is the expected behavior?  `new Error().stack` is a string, and reading it calls `Error.prepareStackTrace` when that funct
-
-- **Issue #50801** (2026-12-15): **Bun.serve/Response: cannot omit Content-Length for HEAD response with unknown body length (Bun forces Content-Length: 0)**
-  *Symptoms*: ### What version of Bun is running?  1.4.5  ### What platform is your computer?  Microsoft Windows NT 10.0.26200.0 x64  ### What steps can reproduce the bug?  code ``` const server = Bun.serve({     port: 0,     fetch() {         return new Response(new ReadableStream({ start(c) { c.close(); } }));     }, });  const res = await fetch(`http://localhost:${server.port}/`, { method: "HEAD" }); console.log(res.status); for (const [k, v] of res.headers.entries()) console.log(`${k}: ${v}`); server.stop(true); ```  <img width="2884" height="1082" alt="cd99bd12ac8bbe16f723f7c7e5c6fb4b" src="https://github.com/user-attachments/assets/7bed2258-47d7-4af5-8587-788fb0b2bbda" />  ### What is the expected behavior?  No content-length header when the body length is unknown (or at least allow deleting/omitting it). For example, a chunked/unknown-length response header shape: 200 content-type: text/plain transfer-encoding: chunked (or simply omit content-length)  ### What do you see instead?  _No response_  ### Additional information  _No response_
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1007,1077 +1007,854 @@ struct us_poll_t {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `07641907` (2026-12-16)
-**Commit Message**: sys: fix crashes under PRoot (Termux), remove rustix (#50809)
+### Incident Patch 1: `a673d6a0` (2026-12-17)
+**Commit Message**: css: fix regressions from #50396 (#50855)
 
 ### What does this PR do?
 
-Fixes `bun install` and `Bun.Archive.extract()` crashing under PRoot on
-Linux x64 and arm64 with "pointer is not the start of an allocated
-block".
+Fixes CSS regressions from #50396. The `place-self`, `env()` and
+`calc()` changes also fix cases that were wrong before it.
 
-PRoot points a syscall's path register at its own copy of the path and
-never restores it. rustix's inlined asm says that register survives, as
-the kernel ABI promises, so `is_android_kernel` freed PRoot's pointer
-and other sites retried with it.
+**Wrong output or a failed build**
+- A rule without effect does not stop a dependency scan (`bun add
+--analyze`), which writes no CSS. In a build it stays an error on
+purpose, also when a plugin supplied the CSS.
+- CSS modules: a bare `:global` leaves a view transition's name scoped
+(as before #50396, except for `root`), and the name in `env()` is not
+scoped.
+- `place-self` keeps `auto` as its second value.
+- A `url()` in the parameters of `@function`, `@mixin` and `@apply` is
+bundled.
+- A `calc()` that could overflow an `f32` stays as written.
 
-**The fix is `syscall_at`** in `linux_syscall.rs`: `openat`, `openat2`,
-`newfstatat` and `faccessat` declare the number and argument registers
-clobbered. The allocator's `openat` does too, preventively. Syscalls
-without a path keep their registers.
+**Speed and memory**
+- Printing a URL or a string skips the bytes that need no escape.
+- Only a selector with a bare `:global` or `:local` is scanned twice.
 
-rustix and 12 crates under it are removed. Android and Miri still call
-libc. Differences:
+Comments say where and why this differs from esbuild. Read the `calc()`
+change most closely. Four earlier commits (two on chunks, duplicate
+rules, `global-css`) were taken out after review.
 
-- `O_LARGEFILE` is not passed: 64-bit kernels force it.
-- fd `-1` is `EBADF` in release builds instead of an abort.
-- Android imports `openat`, `fstat`, `fstatat`, `pread`, `pwrite`
-instead of the `*64` names.
-- Deleted: `Fd::as_borrowed_fd`, the `stat` copy for other
-architectures, two `PERF:` notes about rustix.
+### How did you verify your code works?
 
-Instructions against main: open +0, `readFileSync` +2, st
+On a Linux x64 debug build that also had other fixes, `css.test
 
-**File**: `Cargo.lock` (modified, +2/-105)
+**File**: `docs/bundler/css.mdx` (modified, +8/-0)
 ```diff
-@@ -2111,7 +2111,6 @@ dependencies = [
-  "bun_wyhash",
-  "enum-map",
-  "libc",
-- "rustix",
-  "strum",
-  "thiserror",
- ]
-@@ -2740,16 +2739,6 @@ version = "1.0.2"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "877a4ace8713b0bcf2a4e7eec82529c029f1d0619886d18145fea96c3ffe5c0f"
- 
--[[package]]
--name = "errno"
--version = "0.3.14"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "39cab71617ae0d63f51a36d69f866391735b51691dbda63cf6f96d042b63efeb"
--dependencies = [
-- "libc",
-- "windows-sys 0.61.2",
--]
--
- [[package]]
- name = "fastrand"
- version = "2.4.1"
-@@ -2912,7 +2901,7 @@ checksum = "3640c1c38b8e4e43584d8df18be5fc6b0aa314ce6ebf51b53313d4306cca8e46"
- dependencies = [
-  "hermit-abi",
-  "libc",
-- "windows-sys 0.61.2",
-+ "windows-sys",
- ]
- 
- [[package]]
-@@ -2978,12 +2967,6 @@ version = "0.2.186"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "68ab91017fe16c622486840e4c83c9a37afeff978bd239b5293d61ece587de66"
- 
--[[package]]
--name = "linux-raw-sys"
--version = "0.4.15"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "d26c52dbd32dccf2d10cac7725f8eae5296885fb5703b261f7d0a0739ec807ab"
--
- [[package]]
- name = "log"
- version = "0.4.29"
-@@ -3268,19 +3251,6 @@ dependencies = [
-  "semver",
- ]
- 
--[[package]]
--name = "rustix"
--version = "0.38.44"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "fdb5bc1ae2baa591800df16c9ca78619bf65c0488b41b96ccec5d11220d8c154"
--dependencies = [
-- "bitflags",
-- "errno",
-- "libc",
-- "linux-raw-sys",
-- "windows-sys 0.59.0",
--]
--
- [[package]]
- name = "rustversion"
- version = "1.0.22"
-@@ -3629,7 +3599,7 @@ version = "0.1.11"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "c2a7b1c03c876122aa43f3020e6c3c3ee5c05081c9a00739faf7503aeba10d22"
- dependencies = [
-- "windows-sys 0.61.2",
-+ "windows-sys",
- ]
- 
- [[package]]
-@@ -3638,15 +3608,6 @@ version = "0.2.1"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "f0805222e57f7521d6a62e36fa9163bc891acd422f971defe97d64e70d0a4fe5"
- 
--[[package]]
--name = "windows-sys"
--version = "0.59.0"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "1e38bc4d79ed67fd075bcc251a1c39b32a1776bbe92e5bef1f0bf1f8c531853b"
--dependencies = [
-- "windows-targets",
--]
--
- [[package]]
- name = "windows-sys"
- version = "0.61.2"
-@@ -3656,70 +3617,6 @@ dependencies = [
-  "windows-link",
- ]
- 
--[[package]]
--name = "windows-targets"
--version = "0.52.6"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "9b724f72796e036ab90c1021d4780d4d3d648aca59e491e6b98e725b84e99973"
--dependencies = [
-- "windows_aarch64_gnullvm",
-- "windows_aarch64_msvc",
-- "windows_i686_gnu",
-- "windows_i686_gnullvm",
-- "windows_i686_msvc",
-- "windows_x86_64_gnu",
-- "windows_x86_64_gnullvm",
-- "windows_x86_64_msvc",
--]
--
--[[package]]
--name = "windows_aarch64_gnullvm"
--version = "0.52.6"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "32a4622180e7a0ec044bb555404c800bc9fd9ec262ec147edd5989ccd0c02cd3"
--
--[[package]]
--name = "windows_aarch64_msvc"
--version = "0.52.6"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "09ec2a7bb152e2252b53fa7803150007879548bc709c039df7627cabbd05d469"
--
--[[package]]
--name = "windows_i686_gnu"
--version = "0.52.6"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "8e9b5ad5ab802e97eb8e295ac6720e509ee4c243f69d781394014ebfe8bbfa0b"
--
--[[package]]
--name = "windows_i686_gnullvm"
--version = "0.52.6"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "0eee52d38c090b3caa76c563b86c3a4bd71ef1a819287c19d586d7334ae8ed66"
--
--[[package]]
--name = "windows_i686_msvc"
--version = "0.52.6"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "240948bc05c5e7c6dabba28bf89d89ffce3e303022809e73deaefe4f6ec56c66"
--
--[[package]]
--name = "windows_x86_64_gnu"
--version = "0.52.6"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "147a5c80aabfbf0c7d901cb5895d1de30ef2907eb21fbbab29ca94c5b08b1a78"
--
--[[package]]
--name = "windows_x86_64_gnullvm"
--version = "0.52.6"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "24d5b23dc417412679681396f2b49f3de8c1473deb516bd34410872eff51ed0d"
--
--[[package]]
--name = "windows_x86_64_msvc"
--version = "0.52.6"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "589f6da84c646204747d1270a2a5661ea66ed1cced2631d546fdfb155959f9ec"
--
- [[package]]
- name = "wit-bindgen"
- version = "0.51.0"
-```
-
-**File**: `Cargo.toml` (modified, +0/-1)
-```diff
-@@ -384,7 +384,6 @@ const_format = "0.2"
- enum-map = "2"
- enumset = "1"
- libc = "0.2"
--rustix = { version = "0.38", default-features = false, features = ["std", "fs", "event", "process", "net"] }
- bitflags = "2"
- thiserror = "2"
- # `rustc-hash`, except that hashing bytes is a call.
-```
-
-**File**: `src/bun_core/util.rs` (modified, +0/-25)
-```diff
-@@ -703,31 +703,6 @@ impl Fd {
-             DecodeWindows::Crt(file_number) => fd::_get_osfhandle(file_number),
-         }
-     }
--    /// Borrow this `Fd` as a [`std::os::fd::BorrowedFd`] for handing to APIs
--    /// (e.g. `rustix`) that speak the std I/O-safety types.
--    ///
--    /// The returned borrow is tied to `&self`'s lifetime. `Fd` is a plain
--    /// `Copy` integer wrapper, so this does *not* by itself prevent the
--    /// underlying descriptor from being closed elsewhere — it encodes the
--    /// same "caller keeps the fd open for the duration of the call" contract
--    /// every `bun_sys` syscall wrapper already relies on when accepting `Fd`
--    /// by value.
--    #[cfg(unix)]
--    #[inline]
--    pub fn as_borrowed_fd(&self) -> std::os::fd::BorrowedFd<'_> {
--        let raw = self.native();
--        // `BorrowedFd`'s niche is `-1`; constructing one with that value is
--        // immediate UB regardless of later use. `Fd::INVALID` (i32::MIN) and
--        // `Fd::cwd()` (AT_FDCWD, -100) are both ≠ -1, so the only way to hit
--        // this is a caller explicitly wrapping a raw `-1`.
--        assert!(raw != -1, "Fd::as_borrowed_fd on raw fd -1");
--        // SAFETY: `raw != -1` (asserted above, satisfying `BorrowedFd`'s
--        // niche). The "remains open for the borrow's lifetime" invariant is
--        // the `Fd` type's contract — every API taking `Fd` requires the
--        // caller to keep the descriptor open for the call, and the returned
--        // borrow cannot outlive `&self`.
--        unsafe { std::os::fd::BorrowedFd::borrow_raw(raw) }
--    }
-     /// The inverse of `from_crt`. Panics on a Windows `HANDLE`; convert it with `make_crt_owned()` first.
-     #[cfg(not(windows))]
-     #[inline]
-```
-
-**File**: `src/malloc/os/unix.rs` (modified, +23/-9)
-```diff
-@@ -66,6 +66,28 @@ unsafe fn system_call(number: libc::c_long, [a, b, c, d]: [usize; 4]) -> isize {
-     result
+@@ -882,6 +882,14 @@ Use `:global` to keep a name as written, and `:local` to switch back:
  }
+ ```
  
-+/// Not a [`system_call`]: PRoot (Termux) leaves the number and the arguments of one with a path changed.
-+#[cfg(all(target_os = "linux", not(miri)))]
-+unsafe fn open_directly(path: *const c_char, flags: c_int, mode: usize) -> c_int {
-+    let result: isize;
-+    let (dir, flags) = (libc::AT_FDCWD as isize, flags as usize);
-+    // SAFETY: the caller's path is a C string.
-+    unsafe {
-+        #[cfg(target_arch = "x86_64")]
-+        core::arch::asm!(
-+            "syscall", inlateout("rax") libc::SYS_openat as isize => result, inlateout("rdi") dir => _,
-+            inlateout("rsi") path => _, inlateout("rdx") flags => _, inlateout("r10") mode => _, lateout("r8") _,
-+            lateout("r9") _, lateout("rcx") _, lateout("r11") _, options(nostack),
-+        );
-+        #[cfg(target_arch = "aarch64")]
-+        core::arch::asm!(
-+            "svc 0", inlateout("x8") libc::SYS_openat => _, inlateout("x0") dir => result, inlateout("x1") path => _,
-+            inlateout("x2") flags => _, inlateout("x3") mode => _, lateout("x4") _, lateout("x5") _, options(nostack),
-+        );
-+    }
-+    result as c_int
-+}
++View transition names are an exception. A bare `:global` in a selector leaves them scoped, except for `root`, so that they still match `view-transition-name`. To keep one as written, use `:global(...)`:
 +
- #[cfg(target_env = "gnu")]
- unsafe extern "C" {
-     pub(crate) safe fn _IO_list_lock();
-@@ -825,15 +847,7 @@ impl File {
-         // SAFETY: the path is a C string.
-         let fd = unsafe {
-             cfg_select! {
--                all(target_os = "linux", not(miri)) => system_call(
--                    libc::SYS_openat,
--                    [
--                        libc::AT_FDCWD as usize,
--                        path.expose_provenance(),
--                        flags as usize,
--                        0o600,
--                    ],
--                ) as c_int,
-+                all(target_os = "linux", not(miri)) => open_directly(path, flags, 0o600),
-                 _ => libc::open(path, flags, 0o600),
++```css title="styles.module.css" icon="file-code"
++:global(::view-transition-old(hero)) {
++  opacity: 0;
++}
++```
++
+ Importing a CSS module at runtime (`bun run`, `bun test`) gives you the same object. Server-rendered markup and component tests see the same class names the bundler emits, as long as both run from the same working directory.
+ 
+ ### Composition
+```
+
+**File**: `src/bundler/ParseTask.rs` (modified, +5/-0)
+```diff
+@@ -1174,6 +1174,11 @@ pub mod parse_worker {
+                     parseropts.source =
+                         bun_css::css_parser::WarningSource::new(source.path.text, source_code);
+                     parseropts.filename = source.path.pretty;
++                    // A scan for imports writes no CSS.
++                    if topts.ignore_module_resolution_errors {
++                        parseropts.error_recovery =
++                            bun_css::css_parser::ErrorRecovery::IneffectiveRules;
++                    }
+                     parseropts.css_modules =
+                         bun_css::CssModuleConfig::for_file(loader, source.path.text);
+                     parseropts.keep_comments_for(topts.legal_comments());
+```
+
+**File**: `src/bundler/css_module_graph.rs` (modified, +3/-2)
+```diff
+@@ -8,6 +8,7 @@ use bun_core::strings::BOM;
+ use crate::bun_css::css_modules::{
+     ComposesGraph, ComposesVisitor, Config, ExportedName, scoped_name,
+ };
++use crate::bun_css::css_parser::ErrorRecovery;
+ use crate::bun_css::{BundlerStyleSheet, ParserOptions};
+ use crate::bun_fs::{FileSystem, Path, PathResolverExt as _, as_interned_path};
+ use crate::{Transpiler, generic_path_with_pretty_initialized};
+@@ -112,7 +113,7 @@ impl<'a> CssModuleFile<'a> {
+         file.source.contents = Cow::Borrowed(contents);
+ 
+         let mut options = ParserOptions::default(Some(log));
+-        options.error_recovery = true;
++        options.error_recovery = ErrorRecovery::All;
+         options.filename = path.pretty;
+         options.css_modules = Config::for_file(loader, path.pretty);
+         match BundlerStyleSheet::parse_bundler(
+@@ -127,7 +128,7 @@ impl<'a> CssModuleFile<'a> {
+                 file.symbols = extra.symbols;
+                 Ok(file)
              }
-         };
-```
-
-**File**: `src/runtime/webcore/Blob.rs` (modified, +1/-2)
-```diff
-@@ -2637,8 +2637,7 @@ pub(crate) fn on_structured_clone_deserialize(
-                 PathOrFileDescriptorSerializeTag::Fd => {
-                     let fd = Fd(read_number(reader)?);
-                     // Wire bytes are untrusted: enforce the same range as `FdJsc::from_js_validated`
--                    // so a crafted record cannot materialize an fd no JS could construct (fd == -1
--                    // hits `Fd::as_borrowed_fd`'s `raw != -1` assert on posix and aborts).
-+                    // so a crafted record cannot materialize an fd no JS could construct.
-                     #[cfg(not(windows))]
-                     if fd.0 < 0 {
-                         return Err(crate::Error::InvalidValue);
-```
-
-**File**: `src/sys/Cargo.toml` (modified, +0/-7)
-```diff
-@@ -24,12 +24,5 @@ bun_paths.workspace = true
- bun_wyhash.workspace = true
- thiserror.workspace = true
- 
--[target.'cfg(any(target_os = "linux", target_os = "android"))'.dependencies]
--# Raw Linux syscalls (linux_raw backend — no libc trampoline). Mirrors Zig's
--# `std.os.linux`: hot-path open/read/write/close/fstat/etc go straight to the
--# kernel via inline asm, skipping glibc's PLT + errno-TLS + cancellation check.
--# Android: same kernel ABI; rustix's linux_raw backend supports it directly.
--rustix = { workspace = true }
--
- [target.'cfg(windows)'.dependencies]
- bun_windows_sys.workspace = true
-```
-
-**File**: `src/sys/fd.rs` (modified, +1/-1)
-```diff
-@@ -84,7 +84,7 @@ impl FdExt for Fd {
-             #[cfg(any(target_os = "linux", target_os = "android"))]
-             {
-                 debug_assert!(self.native() >= 0);
--                // Raw `SYS_close` via rustix — no glibc wrapper (which is a
-+                // Raw `SYS_close` — no glibc wrapper (which is a
-                 // pthread cancellation point). Never retry on EINTR.
-                 match sys::linux_syscall::close(self.native()) {
-                     Err(e) if e == libc::EBADF => Some(sys::Error {
-```
-
-**File**: `src/sys/lib.rs` (modified, +3/-3)
-```diff
-@@ -849,7 +849,7 @@ impl AsFd for &Dir {
-     }
- }
- 
--// Raw Linux syscalls via rustix (linux_raw backend). Hot-path I/O on Linux
-+// Raw Linux syscalls. Hot-path I/O on Linux
- // routes through here instead of glibc — see module doc. Android: same kernel,
- // same syscall ABI; `linux_syscall.rs` carries its own
- // `#![cfg(any(linux, android))]` so the gates stay in lockstep.
-@@ -1640,11 +1640,11 @@ mod nocancel {
- mod posix_impl {
-     use super::*;
-     // Per-platform raw syscall dispatch — macOS uses `$NOCANCEL`; Linux goes
--    // through rustix's linux_raw backend (no libc trampoline);
-+    // through `linux_syscall` (no libc trampoline);
-     // other POSIX falls back to libc. The Linux hot paths
-     // (open/openat/read/write/close/pread/pwrite/fstat) bypass these `sys_*`
-     // dispatchers entirely — see the `#[cfg(target_os = "linux")]` arms on
--    // each public fn below — because rustix returns the errno in-band and we
-+    // each public fn below — because the kernel returns the errno in-band and we
-     // don't want to round-trip through thread-local `errno`.
-     #[cfg(not(any(target_os = "linux", target_os = "android")))]
-     #[inline]
-```
-
----
-
-### Incident Patch 2: `0def06ac` (2026-12-15)
-**Commit Message**: node:quic: own the memory that is shared with JavaScript (#50762)
-
-### What does this PR do?
-
-The `node:quic` endpoint, session and stream each stored raw pointers
-into two `ArrayBuffer`s that they did not own. They now own that memory.
-Net `unsafe` count: −15, about 90 fewer lines.
-
-- New: `StateAndStatsBuffer`, like Node's `AliasedStruct`. It holds a
-reference to one `JSC::ArrayBuffer` that cannot be detached, with the
-state and the stats at different offsets, and dereferences to `Cell`s of
-plain data. It uses the new `JSCArrayBuffer::create_undetachable` and
-`to_js` (two C++ functions).
-- The three state structs have explicit padding, so `impl_pod!` proves
-that they have no uninitialized bytes. Their offsets and sizes are the
-same.
-- Stats are indexed with constants, so an index that is out of range
-does not compile.
-- `QuicSession::create` and `QuicStream::create` return a `WrapperGuard`
-instead of a reference and a separate `JSValue`. Five of the removals
-only call an existing accessor: `payload_guard` (three) and `with_state`
-(two).
-- `QuicEndpointStats` takes a `byteOffset`, like the session and stream
-stats.
-- `QuicEndpoint::vtable_ptr` is a `Cell`, because it is null until
-
-**File**: `src/js/internal/quic/quic.ts` (modified, +1/-1)
-```diff
-@@ -4589,7 +4589,7 @@ class QuicEndpoint {
-     this.#handle = new Endpoint_(options);
-     this.#handle![kOwner] = this;
-     const inner = this.#inner;
--    inner.stats = new QuicEndpointStats(kPrivateConstructor, this.#handle!.stats);
-+    inner.stats = new QuicEndpointStats(kPrivateConstructor, this.#handle!.stats, this.#handle!.statsByteOffset);
-     inner.state = new QuicEndpointState(kPrivateConstructor, this.#handle!.state);
- 
-     const { maxConnectionsPerHost, maxConnectionsTotal } = options;
-```
-
-**File**: `src/js/internal/quic/stats.ts` (modified, +3/-2)
-```diff
-@@ -118,13 +118,14 @@ class QuicEndpointStats {
-   /**
-    * @param {symbol} privateSymbol
-    * @param {ArrayBuffer} buffer
-+   * @param {number} [byteOffset]
-    */
--  constructor(privateSymbol, buffer) {
-+  constructor(privateSymbol, buffer, byteOffset = 0) {
-     assertIsPrivateConstructor(privateSymbol);
-     if (!isArrayBuffer(buffer)) {
-       throw $ERR_INVALID_ARG_TYPE("buffer", ["ArrayBuffer"], buffer);
-     }
--    this.#handle = new BigUint64Array(buffer);
-+    this.#handle = new BigUint64Array(buffer, byteOffset);
-   }
- 
-   /** @type {bigint} */
-```
-
-**File**: `src/js/private.d.ts` (modified, +1/-0)
-```diff
-@@ -2745,6 +2745,7 @@ declare namespace $Bindgen {
-   interface QuicEndpoint {
-     /** With `state`: memory that the native side writes. */
-     readonly stats: ArrayBuffer;
-+    readonly statsByteOffset: number;
-     readonly state: ArrayBuffer;
-     listen(options: object): void;
-     /** `undefined`: the endpoint is closed. */
-```
-
-**File**: `src/jsc/array_buffer.rs` (modified, +19/-0)
-```diff
-@@ -1,6 +1,8 @@
- use core::ffi::c_void;
- use core::ptr;
- 
-+use bun_core::ExternalShared;
-+
- use crate::{
-     ComptimeStringMapExt as _, JSGlobalObject, JSType, JSValue, JsResult, ProtectedJSValue,
- };
-@@ -107,6 +109,11 @@ unsafe extern "C" {
-         ptr: *const c_void,
-         len: usize,
-     ) -> JSValue;
-+    safe fn JSC__ArrayBuffer__createUndetachable(
-+        global: &JSGlobalObject,
-+        len: usize,
-+    ) -> Option<ExternalShared<JSCArrayBuffer>>;
-+    safe fn JSC__ArrayBuffer__toJS(self_: &JSCArrayBuffer, global: &JSGlobalObject) -> JSValue;
-     fn JSC__ArrayBuffer__asBunArrayBuffer(self_: &JSCArrayBuffer, out: *mut ArrayBuffer);
-     // safe: `JSCArrayBuffer` is an `opaque_handle!` ZST handle (`!Freeze` via
-     // `UnsafeCell`); `&` is ABI-identical to a non-null `*mut` and the C++
-@@ -890,6 +897,18 @@ unsafe impl bun_ptr::ExternalSharedDescriptor for JSCArrayBuffer {
- }
- 
- impl JSCArrayBuffer {
-+    /// Creates a zeroed buffer that cannot be detached, resized or shared: its bytes are valid while a ref exists.
-+    pub fn create_undetachable(
-+        global: &JSGlobalObject,
-+        len: usize,
-+    ) -> JsResult<ExternalShared<Self>> {
-+        crate::call_null_is_throw(global, || JSC__ArrayBuffer__createUndetachable(global, len))
-+    }
-+
-+    pub fn to_js(&self, global: &JSGlobalObject) -> JSValue {
-+        JSC__ArrayBuffer__toJS(self, global)
-+    }
-+
-     pub fn as_array_buffer(&self) -> ArrayBuffer {
-         let mut out = core::mem::MaybeUninit::<ArrayBuffer>::uninit();
-         // SAFETY: C++ fully initializes `out`.
-```
-
-**File**: `src/jsc/bindings/JSArrayBufferBinding.cpp` (modified, +17/-0)
-```diff
-@@ -198,4 +198,21 @@ extern "C" EncodedJSValue JSC__JSTypedArray__copy(JSArrayBufferView* source, JSG
-     return createTypedArray(globalObject, source->type(), [&] { return std::as_const(*source).span(); });
- }
- 
-+extern "C" ArrayBuffer* JSC__ArrayBuffer__createUndetachable(JSGlobalObject* globalObject, size_t length)
-+{
-+    auto scope = DECLARE_THROW_SCOPE(globalObject->vm());
-+    auto buffer = ArrayBuffer::tryCreate(length, 1);
-+    if (!buffer) [[unlikely]] {
-+        throwOutOfMemoryError(globalObject, scope);
-+        return nullptr;
-+    }
-+    buffer->pinAndLock();
-+    return buffer.leakRef();
-+}
-+
-+extern "C" EncodedJSValue JSC__ArrayBuffer__toJS(ArrayBuffer* buffer, JSGlobalObject* globalObject)
-+{
-+    return JSValue::encode(WebCore::toJS(globalObject, globalObject, *buffer));
-+}
-+
- }
-```
-
-**File**: `src/runtime/node/quic/endpoint.rs` (modified, +55/-122)
-```diff
-@@ -9,9 +9,7 @@ use std::rc::Rc;
- use bun_collections::smallvec::SmallVec;
- use bun_io::KeepAlive;
- use bun_jsc::bindgen::{JsLocal, JsScope, JsStructure, JsWrapper};
--use bun_jsc::{
--    self as jsc, ArrayBuffer, JSGlobalObject, JSType, JSValue, JsCell, JsRef, JsResult, StringJsc,
--};
-+use bun_jsc::{self as jsc, JSGlobalObject, JSValue, JsCell, JsRef, JsResult, StringJsc};
- use bun_lsquic_sys::{self as lsquic, ErrorKind, PathAddr};
- use bun_ptr::{CellExt as _, OptionCellExt as _, RefPtr};
- use bun_uws as uws;
-@@ -25,23 +23,28 @@ use crate::socket::udp_socket::get_us_error;
- use super::callbacks;
- use super::now_ns;
- use super::session::{self, QuicSession};
-+use super::state_and_stats::StateAndStatsBuffer;
- use super::stream::{self, QuicStream};
- use super::tls::{SessionTicket, TlsConfig, TlsContext};
- 
- bun_core::declare_scope!(quic, hidden);
- 
- /// Mirrors Node's `Endpoint::State`.
- #[repr(C)]
-+#[derive(Clone, Copy)]
- pub(crate) struct EndpointState {
-     pub bound: u8,
-     pub(crate) receiving: u8,
-     pub(crate) listening: u8,
-     pub(crate) closing: u8,
-     pub(crate) busy: u8,
-+    _padding_after_busy: u8,
-     pub(crate) max_connections_per_host: u16,
-     pub(crate) max_connections_total: u16,
-+    _padding_after_max_connections_total: [u8; 6],
-     pub(crate) pending_callbacks: u64,
- }
-+bun_core::impl_pod!(EndpointState);
- 
- pub(crate) const ENDPOINT_STATS_FIELDS: &[&str] = &[
-     "CREATED_AT",
-@@ -163,14 +166,11 @@ impl BindConfig {
- }
- 
- pub(crate) struct QuicEndpoint {
--    vtable_ptr: *const lsquic::NqVtable,
-+    vtable_ptr: Cell<*const lsquic::NqVtable>,
-     /// The vtable storage itself; `vtable_ptr` and `ea_stream_if_ctx` point
-     /// into this box, so it must outlive both engines.
-     vtable: Cell<Option<Box<lsquic::NqVtable<QuicEndpoint, QuicSession, QuicStream>>>>,
--    /// Borrowed views into JSC-owned ArrayBuffers (the wrapper owns both the
--    /// ArrayBuffer and this struct, so the pointers are valid for our life).
--    state: *mut EndpointState,
--    stats: *mut u64,
-+    state_and_stats: StateAndStatsBuffer<EndpointState, { ENDPOINT_STATS_FIELDS.len() }>,
-     closing: Cell<bool>,
-     closed: Cell<bool>,
- 
-@@ -410,8 +410,8 @@ fn on_data(socket: &uws::udp::WithUser<uws::quic::Udp>, packets: uws::udp::Packe
-         if payload.is_empty() {
-             continue;
+-            // With `error_recovery` on, the parser only fails when it runs out of stack.
++            // With `ErrorRecovery::All`, the parser only fails when it runs out of stack.
+             Err(_) => Err(Failure::StackOverflow),
          }
--        this.add_stat(IDX_STATS_PACKETS_RECEIVED, 1);
--        this.add_stat(IDX_STATS_BYTES_RECEIVED, payload.len() as u64);
-+        this.state_and_stats.stats[IDX_STATS_PACKETS_RECEIVED].add(1);
-+        this.state_and_stats.stats[IDX_STATS_BYTES_RECEIVED].add(payload.len() as u64);
-         let peer_sa = sockaddr_of(peer);
-         if this.peer_blocked(peer_sa) {
-             continue;
-@@ -701,21 +701,6 @@ fn apply_transport_params(
-     Ok(())
+     }
+```
+
+**File**: `src/css/css_parser.rs` (modified, +91/-39)
+```diff
+@@ -342,7 +342,16 @@ fn parse_custom_at_rule_prelude<'bump, T: CustomAtRuleParser<'bump>>(
+     }
+ 
+     input.skip_whitespace();
+-    let tokens = input.parse_with_raw_url_tokens(|i| TokenListFns::parse(i, options, 0))?;
++    let start = input.state();
++    // esbuild bundles no `url()` in a prelude, but in `@function --f(--a: url(a.png))` it is a value that gets loaded.
++    let has_values = input
++        .expect_function()
++        .is_ok_and(|it| it.starts_with(b"--"));
++    input.reset(&start);
++    let tokens = match has_values {
++        true => TokenListFns::parse(input, options, 0)?,
++        false => input.parse_with_raw_url_tokens(|i| TokenListFns::parse(i, options, 0))?,
++    };
+     Ok(AtRulePrelude::Unknown { name, tokens })
  }
  
--pub(super) fn alloc_exposed_array_buffer(
--    global: &JSGlobalObject,
--    holder: JSValue,
--    name: &[u8],
--    size: usize,
--) -> JsResult<*mut u8> {
--    let zeroes = vec![0u8; size];
--    let buf = ArrayBuffer::create::<{ JSType::ArrayBuffer }>(global, &zeroes)?;
--    let Some(view) = buf.as_array_buffer(global) else {
--        return Err(global.throw(format_args!("Failed to allocate QUIC state buffer")));
--    };
--    holder.put(global, name, buf);
--    Ok(view.ptr)
--}
--
- impl QuicEndpoint {
-     pub(crate) fn constructor<'a>(
-         cx: &mut JsScope<'a>,
-@@ -797,10 +782,9 @@ impl QuicEndpoint {
+@@ -1448,7 +1457,7 @@ mod rule_parsers {
+             let mut iter = RuleBodyParser::new(input, self);
+             while let Some(result) = iter.next() {
+                 if let Err(e) = result {
+-                    if !iter.parser.options.error_recovery {
++                    if iter.parser.options.error_recovery != ErrorRecovery::All {
+                         return Err(e);
+                     }
+                     iter.parser.options.warn(&e);
+@@ -1951,9 +1960,34 @@ mod rule_parsers {
+             this: &mut Self,
+             input: &mut Parser<'_, 'bump>,
+         ) -> CssResult<'bump, Self::Prelude> {
++            let start = input.state();
++            input.input.has_scope_switch = false;
++            let mut selector_parser = selector_parser::SelectorParser {
++                is_nesting_allowed: true,
++                options: this.options,
++            };
++            let selectors = if this.is_in_style_rule || this.is_in_scope_rule {
++                SelectorList::parse_relative(
++                    &mut selector_parser,
++                    input,
++                    selector_parser::ParseErrorRecovery::DiscardList,
++                    this.nesting_requirement(),
++                )
++            } else {
++                SelectorList::parse(
++                    &mut selector_parser,
++                    input,
++                    selector_parser::ParseErrorRecovery::DiscardList,
++                    selector_parser::NestingRequirement::None,
++                )
++            };
++
+             let mut is_block_global = input.flags.contains(ParserOpts::GLOBAL_SCOPE);
+-            if input.flags.css_modules() {
+-                let (start, flags) = (input.state(), input.flags);
++            // In esbuild any bare `:global` lasts into the block, so one pass is enough. Here only one that
++            // ends the prelude does: `:global .a { animation: b }` refers to the local `b`.
++            if input.input.has_scope_switch {
++                let (end, flags) = (input.state(), input.flags);
++                input.reset(&start);
+                 let (mut has_switch, mut has_selector) = (false, false);
+                 loop {
+                     input.skip_whitespace();
+@@ -1973,30 +2007,11 @@ mod rule_parsers {
+                         is_block_global,
+                     });
+                 }
+-                input.reset(&start);
++                input.reset(&end);
+             }
+ 
+-            let mut selector_parser = selector_parser::SelectorParser {
+-                is_nesting_allowed: true,
+-                options: this.options,
+-            };
+-            let selectors = if this.is_in_style_rule || this.is_in_scope_rule {
+-                SelectorList::parse_relative(
+-                    &mut selector_parser,
+-                    input,
+-                    selector_parser::ParseErrorRecovery::DiscardList,
+-                    this.nesting_requirement(),
+-                )
+-            } else {
+-                SelectorList::parse(
+-                    &mut selector_parser,
+-                    input,
+-                    selector_parser::ParseErrorRecovery::DiscardList,
+-                    selector_parser::NestingRequirement::None,
+-                )
+-            }?;
+             Ok(StyleRulePrelude {
+-                selectors: Some(selectors),
++                selectors: Some(selectors?),
+                 is_block_global,
+             })
          }
+@@ -2601,14 +2616,16 @@ mod stylesheet_impl {
+                 &mut local_properties,
+             );
+             if (options.css_modules.as_ref()).is_some_and(|config| config.is_global_by_default) {
+-                parser.flags.insert(ParserOpts::GLOBAL_SCOPE);
++                parser
++                    .flags
++                    .insert(ParserOpts::GLOBAL_SCOPE | ParserOpts::GLOBAL_BLOCK);
+             }
+             let mut rule_list_parser = StyleSheetParser::new(&mut parser, &mut rule_parser);
  
-         let this = QuicEndpoint {
--            vtable_ptr: null(),
-+            vtable_ptr: Cell::new(null()),
-             vtable: Cell::new(None),
--            state: null_mut(),
--            stats: null_mut(),
-+            state_and_stats: StateAndStatsBuffer::new(cx.global())?,
-             closing: Cell::new(false),
-             closed: Cell::new(false),
-             driver: Cell::new(None),
-@@ -832,12 +816,10 @@ impl QuicEndpoint {
-             global: Cell::new(core::ptr::from_ref(cx.global())),
-         };
-         let this_value = structure.create(&cx.heap, this);
--        let js_value = this_value.to_js();
--        let raw: *mut Self = this_value.payload_ptr().as_ptr();
--        let global = cx.global();
-+        let this = this_value.payload_guard();
+             while let Some(result) = rule_list_parser.next() {
+                 if let Err(e) = result {
+                     let result_options = rule_list_parser.parser.options;
+-                    if result_options.error_recovery {
++                    if result_options.error_recovery ==
+```
+
+**File**: `src/css/declaration.rs` (modified, +1/-1)
+```diff
+@@ -175,7 +175,7 @@ impl<'bump> DeclarationBlock<'bump> {
  
-         let vt = Box::new(lsquic::NqVtable {
--            owner: raw,
-+            owner: this.as_ptr(),
-             on_new_conn: Self::on_new_conn,
-             on_hsk_done: QuicSession::on_hsk_done,
-             on_hsk_confirmed: QuicSession::on_hsk_confirmed,
-@@ -861,48 +843,14 @@ impl QuicEndpoint {
-             on_new_mini_conn: Self::on_new_mini_conn,
-             on_mini_conn_failed: QuicSession::on_mini_conn_failed,
-         });
--        // SAFETY: `raw` was just created and nothing else has the wrapper.
--        unsafe {
--            (*raw).vtable_ptr = (&raw const *vt).cast();
--            (*raw).vtable.set(Some(vt));
--        }
+         while let Some(res) = parser.next() {
+             if let Err(e) = res {
+-                if options.error_recovery {
++                if options.error_recovery == css::ErrorRecovery::All {
+                     options.warn(&e);
+                     continue;
+                 }
+```
+
+**File**: `src/css/properties/align.rs` (modified, +1/-1)
+```diff
+@@ -730,7 +730,7 @@ impl PlaceSelf {
+     pub(crate) fn to_css(&self, dest: &mut Printer) -> Result<(), PrintErr> {
+         self.align.to_css(dest)?;
+         let is_equal = match &self.justify {
+-            JustifySelf::Auto => true,
++            JustifySelf::Auto => matches!(self.align, AlignSelf::Auto),
+             JustifySelf::Normal => matches!(self.align, AlignSelf::Normal),
+             JustifySelf::Stretch => matches!(self.align, AlignSelf::Stretch),
+             JustifySelf::BaselinePosition(p) => match &self.align {
+```
+
+**File**: `src/css/properties/custom.rs` (modified, +1/-10)
+```diff
+@@ -60,15 +60,6 @@ mod ext {
+     ) -> PrintResult<()> {
+         this.to_css(dest)
+     }
 -
--        let state_ptr = alloc_exposed_array_buffer(
--            global,
--            js_value,
--            b"state",
--            core:
-```
-
-**File**: `src/runtime/node/quic/mod.rs` (modified, +1/-0)
-```diff
-@@ -2,6 +2,7 @@
- 
- pub(crate) mod endpoint;
- pub(crate) mod session;
-+mod state_and_stats;
- pub(crate) mod stream;
- pub(crate) mod tls;
- 
-```
-
-**File**: `src/runtime/node/quic/session.rs` (modified, +85/-153)
-```diff
-@@ -11,16 +11,17 @@ use bun_jsc::bindgen::{JsLocal, JsPayload as _, JsScope, JsWrapper};
- use bun_jsc::bun_string_jsc;
- use bun_jsc::{
-     ArrayBuffer, JSGlobalObject, JSValue, JsCell, JsClass as _, JsRef, JsResult, StringJsc, Strong,
--    StrongOptional,
-+    StrongOptional, WrapperGuard,
- };
- 
- use bun_lsquic_sys::{self as lsquic, ErrorKind, PathAddr, StreamKind};
- use bun_ptr::{OptionCellExt as _, VecCellExt as _};
- use bun_uws::TlsRole;
- 
- use super::callbacks;
--use super::endpoint::{Engine, MS_PER_SEC, QuicEndpoint, alloc_exposed_array_buffer};
-+use super::endpoint::{Engine, MS_PER_SEC, QuicEndpoint};
- use super::now_ns;
-+use super::state_and_stats::StateAndStatsBuffer;
- use super::tls;
- 
- bun_core::declare_scope!(quic_session, hidden);
-@@ -72,7 +73,7 @@ const DEFAULT_MAX_HEADER_LENGTH: u64 = 16384;
- 
- const TICKET_DELIVERY_DELAY_NS: u64 = 500_000_000;
- 
--/// Indices into the session stats buffer — must match
-+/// Indices into the session's `stats` array — must match
- /// [`SESSION_STATS_FIELDS`] positions exactly (the JS layer reads the
- /// buffer through the same table).
- const IDX_STATS_SESSION_CREATED_AT: usize = 0;
-@@ -132,6 +133,7 @@ pub(super) fn to_js_socket_address(addr: &PathAddr, global: &JSGlobalObject) ->
- /// into this struct, so the layout must stay in sync with what the JS layer
- /// reads (`src/js/internal/quic/state.ts`).
- #[repr(C)]
-+#[derive(Clone, Copy)]
- pub(crate) struct SessionState {
-     pub(crate) listener_flags: u32,
-     pub(crate) closing: u8,
-@@ -145,12 +147,16 @@ pub(crate) struct SessionState {
-     pub(crate) headers_supported: u8,
-     pub(crate) wrapped: u8,
-     pub(crate) application_type: u8,
-+    _padding_after_application_type: u8,
-     pub(crate) no_error_code: u64,
-     pub(crate) internal_error_code: u64,
-     pub(crate) max_datagram_size: u16,
-+    _padding_after_max_datagram_size: [u8; 6],
-     pub(crate) last_datagram_id: u64,
-     pub(crate) max_pending_datagrams: u16,
-+    _padding_tail: [u8; 6],
- }
-+bun_core::impl_pod!(SessionState);
- 
- /// Node's `SESSION_STATS` field names, in declaration order.
- pub(crate) const SESSION_STATS_FIELDS: &[&str] = &[
-@@ -320,9 +326,7 @@ pub(crate) struct QuicSession {
-     engine: Option<Rc<Engine>>,
-     local_addr: Cell<PathAddr>,
-     pub(super) remote_addr: Cell<PathAddr>,
--    /// Borrowed views into JSC-owned ArrayBuffers (see endpoint.rs `state`).
--    state: Cell<*mut SessionState>,
--    stats: Cell<*mut u64>,
-+    state_and_stats: StateAndStatsBuffer<SessionState, { SESSION_STATS_FIELDS.len() }>,
-     events: JsCell<Vec<SessionEvent>>,
-     origin_buf: Cell<Vec<u8>>,
-     deferred_aborts: JsCell<Vec<DeferredAbort>>,
-@@ -367,12 +371,14 @@ pub(crate) struct QuicSession {
- }
- 
- impl QuicSession {
--    fn new(
--        global: &JSGlobalObject,
-+    pub(super) fn create<'a>(
-+        global: &'a JSGlobalObject,
-         vtable: *const lsquic::NqVtable,
-+        endpoint: &QuicEndpoint,
-+        endpoint_handle: JSValue,
-         engine: Option<Rc<Engine>>,
--    ) -> Self {
--        Self {
-+    ) -> JsResult<WrapperGuard<'a, QuicSession>> {
-+        let session = QuicSession {
-             vtable,
-             conn: lsquic::HandleCell::empty(),
-             mini_conn: lsquic::HandleCell::empty(),
-@@ -381,8 +387,7 @@ impl QuicSession {
-             engine,
-             local_addr: Cell::new(PathAddr::default()),
-             remote_addr: Cell::new(PathAddr::default()),
--            state: Cell::new(null_mut()),
--            stats: Cell::new(null_mut()),
-+            state_and_stats: StateAndStatsBuffer::new(global)?,
-             events: JsCell::new(Vec::new()),
-             origin_buf: Cell::new(Vec::new()),
-             deferred_aborts: JsCell::new(Vec::new()),
-@@ -418,46 +423,11 @@ impl QuicSession {
-             application_options_js: StrongOptional::empty(),
-             this_value: JsRef::empty(),
-             global: Cell::new(core::ptr::from_ref(global)),
--        }
+-    /// Inline of `CustomIdent::to_css`.
+-    pub(super) fn custom_ident_to_css(this: &CustomIdent, dest: &mut Printer) -> PrintResult<()> {
+-        let css_module_custom_idents_enabled = match &dest.css_module {
+-            Some(m) => m.config.custom_idents,
+-            None => false,
+-        };
+-        dest.write_ident(this.v, css_module_custom_idents_enabled)
 -    }
--
--    pub(super) fn create<'a>(
--        global: &JSGlobalObject,
--        vtable: *const lsquic::NqVtable,
--        endpoint: &'a QuicEndpoint,
--        endpoint_handle: JSValue,
--        engine: Option<Rc<Engine>>,
--    ) -> JsResult<(&'a QuicSession, JSValue)> {
--        let this_value = Self::new(global, vtable, engine).into_js_wrapper(global);
--        let handle = this_value.to_js();
--        let raw = this_value.payload_ptr().as_ptr();
--
--        let state_ptr = alloc_exposed_array_buffer(
--            global,
--            handle,
--            b"state",
--            core::mem::size_of::<SessionState>(),
--        )?;
--        let stats_ptr = alloc_exposed_array_buffer(
--            global,
--            handle,
--            b"stats",
--            SESSION_STATS_FIELDS.len() * core::mem::size_of::<u64>(),
--        )?;
--        handle.put(global, b"stateByteOffset", JSValue::js_number(0.0));
--        handle.put(global, b"statsByteOffset", JSValue::js_number(0.0));
--
--        // SAFETY: the payload of `handle`, which this frame holds. Th
+ }
+ 
+ // ─── Token protocol impls ──────────────────────────────────────────────────
+@@ -1070,7 +1061,7 @@ impl<'bump> EnvironmentVariableName<'bump> {
+         match self {
+             EnvironmentVariableName::Ua(ua) => ua.to_css(dest),
+             EnvironmentVariableName::Custom(custom) => ext::dashed_ident_ref_to_css(custom, dest),
+-            EnvironmentVariableName::Unknown(unknown) => ext::custom_ident_to_css(unknown, dest),
++            EnvironmentVariableName::Unknown(unknown) => unknown.to_css_with_options(dest, false),
+         }
+     }
+ }
+```
+
+**File**: `src/css/rules/keyframes.rs` (modified, +1/-1)
+```diff
+@@ -352,7 +352,7 @@ const _: () = {
+         ) -> Result<'bump, Self::QualifiedRule> {
+             let mut options = ParserOptions::default(None);
+             // Unlike lightningcss: a browser drops an invalid item and keeps the keyframe.
+-            options.error_recovery = true;
++            options.error_recovery = css::css_parser::ErrorRecovery::All;
+             let declarations = DeclarationBlock::parse(input, &options)?;
+             Ok(Keyframe {
+                 selectors: prelude,
 ```
 
 ---
 
-### Incident Patch 3: `5569bb0c` (2026-12-15)
-**Commit Message**: quic: update session ticket handling and add five lsquic patches (#50807)
+### Incident Patch 2: `4cec3631` (2026-12-17)
+**Commit Message**: js_parser: fix `this` of functions imported from a file with "var module" (#50924)
+
+<!-- claude-projects-attribution: {"github_login":"sosukesuzuki"} -->
 
 ### What does this PR do?
 
-Updates session ticket handling in the `node:quic` client and adds five
-small lsquic patches. The lsquic pin stays at 4.11.2.
+Fixes a regression from #50396: a CommonJS file with a top-level `var
+module` was no longer converted to an ES module, so a function imported
+from it was called with the module as `this`.
 
-**`node:quic` client**
+```js
+// entry.js
+import { A as f } from "./b.js";
+f();
 
-- `iquic_new_session_cb` re-arms `AL_SESS_TICKET` only when it is
-already set, so only `maybe_drop_SSL` starts it.
-- `QuicEndpoint::connect` copies the ticket, then parses the copy with
-the new `SessionTicket`. An HTTP/3 session uses it only if its stored
-transport parameters have `initial_max_streams_uni` exactly once and at
-least 3. Otherwise it does a full handshake.
-- The header checks (QUIC v1 or v2, format version 1, exact lengths)
-apply to every ALPN, because `can_resume` now takes the parsed ticket.
-
-**lsquic patches**
-
-- `client-not-tickable-until-created`: a client connection is
-`LSCONN_NEVER_TICKABLE` while it is being created.
-- `handshake-done-ignores-initial-packets`:
-`process_handshake_done_frame` calls `ignore_init` before
-`handshake_confirmed`, as `process_ack` does.
-- `advisory-tick-queue-never-tickable` (from 4.12.1):
-`lsquic_engine_add_conn_to_attq` honors `LSCONN_NEVER_TICKABLE`.
-- `read-stops-on-filter-error` (f
-
-**File**: `patches/lsquic/advisory-tick-queue-never-tickable.patch` (added, +11/-0)
-```diff
-@@ -0,0 +1,11 @@
-+--- a/src/liblsquic/lsquic_engine.c
-++++ b/src/liblsquic/lsquic_engine.c
-+@@ -1740,6 +1740,8 @@ lsquic_engine_add_conn_to_attq (struct lsquic_engine_public *enpub,
-+                     lsquic_conn_t *conn, lsquic_time_t tick_time, unsigned why)
-+ {
-+     lsquic_engine_t *const engine = (lsquic_engine_t *) enpub;
-++    if (conn->cn_flags & LSCONN_NEVER_TICKABLE)
-++        return;
-+     if (conn->cn_flags & LSCONN_TICKABLE)
-+     {
-+         /* Optimization: no need to add the connection to the Advisory Tick
+// b.js
+var module;
+exports.A = function () { "use strict"; console.log(this); };
 ```
 
-**File**: `patches/lsquic/client-not-tickable-until-created.patch` (added, +19/-0)
-```diff
-@@ -0,0 +1,19 @@
-+--- a/src/liblsquic/lsquic_full_conn_ietf.c
-++++ b/src/liblsquic/lsquic_full_conn_ietf.c
-+@@ -1351,6 +1351,8 @@ lsquic_ietf_full_conn_client_new (struct lsquic_engine_public *enpub,
-+     conn->ifc_last_tick = now;
-+     /* Set the flags early so that correct CID is used for logging */
-+     conn->ifc_conn.cn_flags |= LSCONN_IETF;
-++    /* bun: cleared once created; lsquic_engine_connect() then queues it */
-++    conn->ifc_conn.cn_flags |= LSCONN_NEVER_TICKABLE;
-+     conn->ifc_conn.cn_cces = conn->ifc_cces;
-+     conn->ifc_conn.cn_n_cces = sizeof(conn->ifc_cces)
-+                                                 / sizeof(conn->ifc_cces[0]);
-+@@ -1463,6 +1465,7 @@ lsquic_ietf_full_conn_client_new (struct lsquic_engine_public *enpub,
-+             goto full_err;
-+         conn->ifc_mflags |= MF_DOING_0RTT;
-+     }
-++    conn->ifc_conn.cn_flags &= ~LSCONN_NEVER_TICKABLE;  /* bun */
-+     conn->ifc_flags |= IFC_CREATED_OK;
-+     return &conn->ifc_conn;
-+ 
-```
+| `bun build entry.js` | The call in the bundle | Prints |
+|---|---|---|
+| main | `import_b.A()` | the module |
+| This PR, and main before #50396 | `$A()` | `undefined`, as in Node.js
+|
 
-**File**: `patches/lsquic/handshake-done-ignores-initial-packets.patch` (added, +12/-0)
-```diff
-@@ -0,0 +1,12 @@
-+--- a/src/liblsquic/lsquic_full_conn_ietf.c
-++++ b/src/liblsquic/lsquic_full_conn_ietf.c
-+@@ -6830,6 +6830,9 @@ process_handshake_done_frame (struct ietf_full_conn *conn,
-+         return 0;
-+     }
-+ 
-++    /* bun: same order as in process_ack() */
-++    if (!(conn->ifc_flags & IFC_IGNORE_INIT))
-++        ignore_init(conn);
-+     handshake_confirmed(conn);
-+ 
-+     return parsed_len;
-```
+#50396 stopped converting every file that declares `module` again,
+because after `var module = { exports: {} }` its `module.exports` is
+another object than `exports`. But `var module;` without a value is
+still the parameter of the CommonJS wrapper, and a `module` that has a
+value does not matter if the file never uses it.
 
-**File**: `patches/lsquic/node-quic-accessors.patch` (modified, +10/-9)
-```diff
-@@ -407,7 +407,7 @@
-          else
-              goto create_new_ssl_ctx;
-      }
--@@ -1588,8 +1607,14 @@ iquic_new_session_cb (SSL *ssl, SSL_SESSION *session)
-+@@ -1588,8 +1607,15 @@ iquic_new_session_cb (SSL *ssl, SSL_SESSION *session)
-          enc_sess->esi_enpub->enp_stream_if->on_sess_resume_info(
-                                              enc_sess->esi_conn, buf, buf_sz);
-      free(buf);
-@@ -417,14 +417,15 @@
- +     * default).  Instead of dropping the SSL object after the first one,
- +     * keep ESI_WANT_TICKET set and re-arm the alarm so tickets arriving
- +     * in subsequent packets are still delivered; the alarm drops the SSL
--+     * once no more tickets show up.
-++     * once no more tickets show up.  Only maybe_drop_SSL() starts it.
- +     */
--+    lsquic_alarmset_set(enc_sess->esi_alset, AL_SESS_TICKET,
-++    if (lsquic_alarmset_is_set(enc_sess->esi_alset, AL_SESS_TICKET))
-++        lsquic_alarmset_set(enc_sess->esi_alset, AL_SESS_TICKET,
- +                            lsquic_time_now() + SESS_TICKET_LINGER_USEC);
-      return 0;
-  }
-  
--@@ -1968,6 +1993,13 @@ iquic_esfi_handshake (struct enc_sess_iquic *enc_sess)
-+@@ -1968,6 +1994,13 @@ iquic_esfi_handshake (struct enc_sess_iquic *enc_sess)
-          case SSL_ERROR_EARLY_DATA_REJECTED:
-              LSQ_DEBUG("early data rejected: reset");
-              SSL_reset_early_data_reject(enc_sess->esi_ssl);
-@@ -438,7 +439,7 @@
-              if (enc_sess->esi_conn->cn_if->ci_early_data_failed)
-                  enc_sess->esi_conn->cn_if->ci_early_data_failed(
-                                                          enc_sess->esi_conn);
--@@ -2562,6 +2594,9 @@ iquic_esf_get_sni (enc_session_t *enc_session_p)
-+@@ -2562,6 +2595,9 @@ iquic_esf_get_sni (enc_session_t *enc_session_p)
-      struct enc_sess_iquic *const enc_sess = enc_session_p;
-      const char *server_name;
-  
-@@ -448,7 +449,7 @@
-      server_name = SSL_get_servername(enc_sess->esi_ssl, TLSEXT_NAMETYPE_host_name);
-  #ifndef NDEBUG
-      if (!server_name)
--@@ -2594,6 +2629,17 @@ iquic_esf_global_cleanup (void)
-+@@ -2594,6 +2630,17 @@ iquic_esf_global_cleanup (void)
-  }
-  
-  
-@@ -466,7 +467,7 @@
-  static struct stack_st_X509 *
-  iquic_esf_get_server_cert_chain (enc_session_t *enc_session_p)
-  {
--@@ -3527,7 +3573,9 @@ lsquic_enc_sess_ietf_gen_quic_ctx (
-+@@ -3527,7 +3574,9 @@ lsquic_enc_sess_ietf_gen_quic_ctx (
-                              = settings->es_init_max_streams_bidi;
-      params.tp_ack_delay_exponent
-                              = TP_DEF_ACK_DELAY_EXP;
-@@ -477,7 +478,7 @@
-      params.tp_max_ack_delay = TP_DEF_MAX_ACK_DELAY;
-      params.tp_active_connection_id_limit = MAX_IETF_CONN_DCIDS;
-      params.tp_set |= (1 << TPI_INIT_MAX_DATA)
--@@ -3567,7 +3615,11 @@ lsquic_enc_sess_ietf_gen_quic_ctx (
-+@@ -3567,7 +3616,11 @@ lsquic_enc_sess_ietf_gen_quic_ctx (
-      }
-      if (settings->es_datagrams)
-      {
-@@ -490,7 +491,7 @@
-              params.tp_numerics[TPI_MAX_DATAGRAM_FRAME_SIZE]
-                                              = params.tp_max_udp_payload_size;
-          else
--@@ -3580,6 +3632,15 @@ lsquic_enc_sess_ietf_gen_quic_ctx (
-+@@ -3580,6 +3633,15 @@ lsquic_enc_sess_ietf_gen_quic_ctx (
-  
-      len = (version == LSQVER_ID27 ? lsquic_tp_encode_27 : lsquic_tp_encode)(
-                          &params, 1, buf, bufsz);
-```
+Now a file with `var module` keeps its wrapper only if it reads or
+writes `module.exports` and the `var` has a value, or is in a nested
+block, or is a pattern that binds `mo
 
-**File**: `patches/lsquic/read-stops-on-filter-error.patch` (added, +12/-0)
+**File**: `src/js_parser/commonjs_variables.rs` (modified, +33/-6)
 ```diff
-@@ -0,0 +1,12 @@
-+--- a/src/liblsquic/lsquic_stream.c
-++++ b/src/liblsquic/lsquic_stream.c
-+@@ -1627,7 +1627,8 @@ read_data_frames (struct lsquic_stream *stream, int do_filtering,
-+             else
-+             {
-+                 short_read = 0;
-+-                hqfi_error = 0;
-++                hqfi_error = stream->sm_sfi
-++                    && (stream->sm_hq_filter.hqfi_flags & HQFI_FLAG_ERROR);
-+             }
-+ 
-+             if (data_frame->df_read_off == data_frame->df_size)
-```
-
-**File**: `patches/lsquic/streams-done-before-destroy.patch` (added, +17/-0)
-```diff
-@@ -0,0 +1,17 @@
-+--- a/src/liblsquic/lsquic_full_conn_ietf.c
-++++ b/src/liblsquic/lsquic_full_conn_ietf.c
-+@@ -3240,6 +3240,14 @@ ietf_full_conn_ci_destroy (struct lsquic_conn *lconn)
-+             if (*streamp)
-+                 lsquic_stream_destroy(*streamp);
-+     }
-++    /* bun: non-critical streams are done before any of them is destroyed */
-++    for (el = lsquic_hash_first(conn->ifc_pub.all_streams); el;
-++                             el = lsquic_hash_next(conn->ifc_pub.all_streams))
-++    {
-++        stream = lsquic_hashelem_getdata(el);
-++        if (!lsquic_stream_is_critical(stream))
-++            stream->stream_flags |= STREAM_U_WRITE_DONE|STREAM_U_READ_DONE;
-++    }
-+     while ((el = lsquic_hash_first(conn->ifc_pub.all_streams)))
-+     {
-+         stream = lsquic_hashelem_getdata(el);
-```
-
-**File**: `scripts/build/deps/lsquic.ts` (modified, +10/-0)
-```diff
-@@ -241,9 +241,19 @@ export const lsquic: Dependency = {
-     // learned the final size, so it kept the stream and its MAX_STREAMS credit
-     // until the connection ended. Applies on top of node-quic-accessors.
-     "patches/lsquic/stop-sending-after-fin.patch",
-+    // A client connection is LSCONN_NEVER_TICKABLE while it is being created.
-+    "patches/lsquic/client-not-tickable-until-created.patch",
-+    // HANDSHAKE_DONE calls ignore_init() first, as process_ack() does.
-+    "patches/lsquic/handshake-done-ignores-initial-packets.patch",
-     // lsquic_http1x_if.c includes the header of ls-hpack, a submodule for gQUIC,
-     // only for the lsxpack_header.h behind it.
-     "patches/lsquic/http1x-lsxpack-include.patch",
-+    // From 4.12.1: the Advisory Tick Time Queue honors LSCONN_NEVER_TICKABLE.
-+    "patches/lsquic/advisory-tick-queue-never-tickable.patch",
-+    // From 4.13.0: read_data_frames() checks HQFI_FLAG_ERROR in both branches.
-+    "patches/lsquic/read-stops-on-filter-error.patch",
-+    // ci_destroy() marks the non-critical streams done before it destroys any.
-+    "patches/lsquic/streams-done-before-destroy.patch",
-   ],
+@@ -1,7 +1,9 @@
+ //! What `exports` and `module` refer to in a file.
  
-   fetchDeps: ["lsqpack", "boringssl"],
+-use bun_ast::symbol::Kind;
+-use bun_ast::{Expr, ExprData, OpCode, Range, Ref};
++use bun_ast::G::Decl;
++use bun_ast::b::B as BData;
++use bun_ast::symbol::{Kind, follow_symbols};
++use bun_ast::{Expr, ExprData, OpCode, Range, Ref, Stmt, StmtData};
+ use bun_core::strings;
+ 
+ use crate::p::P;
+@@ -22,10 +24,8 @@ impl<'a, const TYPESCRIPT: bool> P<'a, '_, TYPESCRIPT> {
+             && (strings::contains(self.source.contents(), b"exports")
+                 || strings::contains(self.source.contents(), b"module"));
+ 
+-        // After "var exports = {}" or "var module = {}", "exports" is not "module.exports"
+-        if self.is_redeclared(b"exports", self.exports_ref)
+-            || self.is_redeclared(b"module", self.module_ref)
+-        {
++        // After "var exports = {}", "exports" is not "module.exports". See `is_module_hidden` for "module".
++        if self.is_redeclared(b"exports", self.exports_ref) {
+             self.deoptimize_common_js_named_exports();
+         }
+     }
+@@ -36,6 +36,33 @@ impl<'a, const TYPESCRIPT: bool> P<'a, '_, TYPESCRIPT> {
+         member.is_some_and(|member| member.ref_.eql(ref_) && !member.loc.is_empty())
+     }
+ 
++    /// "var module" keeps the value of the CommonJS wrapper's parameter, and "var module = {}" hides it.
++    /// `stmts` are those of the file, before the visit pass.
++    pub(crate) fn scan_for_hidden_module(&mut self, stmts: &[Stmt]) {
++        if !self.is_redeclared(b"module", self.module_ref) {
++            return;
++        }
++        let is_module = |ref_| follow_symbols(&self.symbols, ref_).eql(self.module_ref);
++        // Each declaration has its own symbol, linked to that of the last one.
++        let linked = (self.symbols.iter())
++            .filter(|symbol| symbol.has_link() && is_module(symbol.link.get()))
++            .count();
++        let without_value = (stmts.iter())
++            .filter_map(|stmt| match stmt.data {
++                StmtData::SLocal(local) => Some(local),
++                _ => None,
++            })
++            .map(|local| {
++                let is_bare = |decl: &&Decl| {
++                    decl.value.is_none()
++                        && matches!(decl.binding.data, BData::BIdentifier(id) if is_module(id.r#ref))
++                };
++                local.decls.iter().filter(is_bare).count()
++            })
++            .sum::<usize>();
++        self.is_module_hidden = without_value < linked + 1;
++    }
++
+     /// Removing a dead clause must not turn a CommonJS file into an ES module.
+     #[cold]
+     pub(crate) fn count_commonjs_use_in_dead_clause(&mut self, ref_: Ref, change: i32) {
 ```
 
-**File**: `src/runtime/node/quic/endpoint.rs` (modified, +11/-5)
+**File**: `src/js_parser/fold.rs` (modified, +9/-1)
 ```diff
-@@ -26,7 +26,7 @@ use super::callbacks;
- use super::now_ns;
- use super::session::{self, QuicSession};
- use super::stream::{self, QuicStream};
--use super::tls::{TlsConfig, TlsContext};
-+use super::tls::{SessionTicket, TlsConfig, TlsContext};
+@@ -421,7 +421,10 @@ impl<'a, const TYPESCRIPT: bool> P<'a, '_, TYPESCRIPT> {
+                         // Rewrite "module.require()" to "require()" for Webpack compatibility.
+                         // See https://github.com/webpack/webpack/pull/7750 for more info.
+                         // This also makes correctness a little easier.
+-                        if used_as == UsedAs::CallTarget && name == b"require" {
++                        if used_as == UsedAs::CallTarget
++                            && name == b"require"
++                            && !p.is_module_hidden
++                        {
+                             // Only a bundle renames a local "require" that would shadow this one
+                             if !p.options.bundle {
+                                 let found =
+@@ -435,6 +438,11 @@ impl<'a, const TYPESCRIPT: bool> P<'a, '_, TYPESCRIPT> {
+                             p.ignore_usage(p.module_ref);
+                             return Some(p.value_for_require(name_loc));
+                         } else if !p.commonjs_named_exports_deoptimized && name == b"exports" {
++                            if p.is_module_hidden {
++                                p.deoptimize_common_js_named_exports();
++                                return None;
++                            }
++
+                             if used_as.is_assigned() {
+                                 p.commonjs_module_exports_assigned_deoptimized = true;
+                             }
+```
+
+**File**: `src/js_parser/p.rs` (modified, +3/-0)
+```diff
+@@ -322,6 +322,8 @@ pub struct P<'a, 'log, const TYPESCRIPT: bool> {
+     pub(crate) commonjs_module_exports_assigned_deoptimized: bool,
+     /// Uses of `module` that became `module.exports` and stay in its use count.
+     pub(crate) module_exports_rewrite_count: u32,
++    /// A declaration such as "var module = {}" replaces the `module` of the CommonJS wrapper.
++    pub(crate) is_module_hidden: bool,
+     pub(crate) commonjs_named_exports_needs_conversion: u32,
+     pub(crate) had_commonjs_named_exports_this_visit: bool,
+     pub(crate) commonjs_replacement_stmts: StmtNodeList,
+@@ -8636,6 +8638,7 @@ impl<'a, 'log, const TYPESCRIPT: bool> P<'a, 'log, TYPESCRIPT> {
+             commonjs_named_exports: Default::default(),
+             commonjs_module_exports_assigned_deoptimized: false,
+             module_exports_rewrite_count: 0,
++            is_module_hidden: false,
+             commonjs_named_exports_needs_conversion: u32::MAX,
+             had_commonjs_named_exports_this_visit: false,
+             commonjs_replacement_stmts: js_ast::StmtNodeList::EMPTY,
+```
+
+**File**: `src/js_parser/parse/parse_entry.rs` (modified, +2/-0)
+```diff
+@@ -1108,6 +1108,7 @@ impl<'a, 'log> Parser<'a, 'log> {
  
- bun_core::declare_scope!(quic, hidden);
+         let mut visit_tracer = bun_core::perf::trace("JSParser::visit");
+         p.prepare_for_visit_pass();
++        p.scan_for_hidden_module(stmts);
+         for directive in directives {
+             p.check_for_legacy_octal_escape(directive.loc);
+         }
+@@ -1896,6 +1897,7 @@ impl<'a, 'log> Parser<'a, 'log> {
+         // the assignment and the file needs no wrapper (`convert_stmts_for_chunk` undoes it).
+         if p.options.features.unwrap_commonjs_to_esm
+             && p.unwrap_all_requires
++            && !p.is_module_hidden
+             && !p.options.is_entry_point
+             && !p.has_es_module_syntax
+             && p.commonjs_named_exports.count() == 0
+```
+
+**File**: `test/bundler/bundler_cjs2esm.test.ts` (modified, +43/-0)
+```diff
+@@ -1681,6 +1681,14 @@ describe("bundler", () => {
+       varExports: `module.exports.a = 1; var exports = {}; exports.a = 2`,
+       nestedVarExports: `module.exports.a = 1; { var exports = {} } exports.a = 2`,
+       varModule: `var module = { id: 1, exports: {} }; exports.a = module.id; module.exports.a = 2`,
++      varModuleAfterUse: `exports.a = 1; function f() { module.exports.a = 2 } var module = { exports: {} }; f()`,
++      varModuleTwice: `var module; exports.a = 1; var module = { exports: {} }; module.exports.a = 2`,
++      varModuleTwiceReversed: `var module = { exports: {} }; exports.a = 1; var module; module.exports.a = 2`,
++      varModuleRequire: `var module = { require: () => 1 }; exports.a = module.require("./missing")`,
++      assignedModuleId: `var module; module = { id: 1 }; exports.a = module.id`,
++      nestedVarModule: `var module; exports.a = 1; { var module = { exports: {} } } module.exports.a = 2`,
++      loopVarModule: `var module; exports.a = 1; for (var module of [{ exports: {} }]) module.exports.a = 2`,
++      patternVarModule: `var module; exports.a = 1; var { module } = { module: { exports: {} } }; module.exports.a = 2`,
+       assignedModule: `exports.a = 1; module = { exports: {} }; module.exports.a = 2`,
+       passedModule: `(m => { m.exports = {} })(module); module.exports.a = 1`,
+       evalModule: `eval("module.exports = {}"); module.exports.a = 1`,
+@@ -1706,6 +1714,41 @@ describe("bundler", () => {
+       run: { stdout: cases.map(([name]) => `${name} 1`).join("\n") },
+     });
+   }
++  itBundled("cjs2esm/HiddenModuleInUnwrappedPackage", {
++    files: {
++      "/entry.js": `import * as ns from "react"; console.log(ns.a)`,
++      "/node_modules/react/package.json": `{ "name": "react", "version": "19.0.0", "main": "index.js" }`,
++      "/node_modules/react/index.js": `var module = { exports: {} }; module.exports = require("./lib.js")`,
++      "/node_modules/react/lib.js": `exports.a = 1`,
++    },
++    run: { stdout: "undefined" },
++  });
++  // "var module" is the parameter of the CommonJS wrapper again, so these files need no wrapper either.
++  for (const minifySyntax of [false, true]) {
++    const files = {
++      unused: `var module; exports.f = function () { "use strict"; return this }`,
++      value: `var module = {}; exports.f = function () { "use strict"; return this }`,
++      moduleExports: `var module; module.exports.f = function () { "use strict"; return this }`,
++      both: `exports.g = 1; var module; module.exports.f = function () { "use strict"; return module.exports.g === 1 ? this : 0 }`,
++      twice: `var module; var module; module.exports.f = function () { "use strict"; return this }`,
++      pattern: `var module; var { g } = { g: 1 }; module.exports.f = function () { "use strict"; return this }`,
++    };
++    itBundled(`cjs2esm/RedeclaredModule${minifySyntax ? "Minify" : ""}`, {
++      files: {
++        "/entry.js": Object.keys(files)
++          .map(name => `import { f as ${name} } from "./${name}.js"; console.log("${name}", ${name}())`)
++          .join("\n"),
++        ...Object.fromEntries(Object.entries(files).map(([name, code]) => [`/${name}.js`, code])),
++      },
++      cjs2esm: true,
++      minifySyntax,
++      run: {
++        stdout: Object.keys(files)
++          .map(name => `${name} undefined`)
++          .join("\n"),
++      },
++    });
++  }
+   // `require()` of a lifted file keeps it in a `__commonJS` wrapper. A call of its own
+   // export must not bring an export table for the lifted bindings into the wrapper.
+   itBundled("cjs2esm/SelfMethodCallInRequiredFileKeepsExports", {
+```
+
+**File**: `test/bundler/transpiler/language.test.ts` (modified, +4/-0)
+```diff
+@@ -77,6 +77,10 @@ const programs: Record<string, { code: string; output: string; file?: string; ru
+     output: "/",
+     runs: ["run"],
+   },
++  "module.require of the file's own module": {
++    code: `var module = { require: it => "own " + it }; console.log(module.require("node:path"));`,
++    output: "own node:path",
++  },
+   "module.require as the only sign of CommonJS": {
+     file: "entry.js",
+     code: `function f() { return module.require("node:path"); } console.log(f().posix.sep);`,
+```
+
+---
+
+### Incident Patch 3: `afed6305` (2026-12-17)
+**Commit Message**: js_parser: fix block function, JSX and --changed regressions (#50874)
+
+### What does this PR do?
+
+Fixes regressions from #50396, and one older bug next to them, in
+block-level functions, decorators, JSX and `bun test --changed`.
+
+| Input | main | This PR | Agrees |
+|---|---|---|---|
+| `class User {}`, with `function User() {}` in another file's top-level
+`case`, bundled | named `User2` | named `User` | Node, esbuild, old Bun
+|
+| `switch (1) { case 1: function f() {} eval("") } f = 5`, minified
+`replMode` | `f` is not set | `f` is `5` | none (older bug) |
+| `function t(f) { { function f() {} log(String(f)) } }`, `bun run` |
+`function() {}` | `function f() {}` | Node, old Bun |
+| `try { function f() {} } catch {} f()`, `--no-bundle --tree-shaking` |
+ReferenceError | runs | Node, esbuild, old Bun |
+| `class A { @d [(() => n)()] = 1; constructor(n) {} }`, bundled | key
+reads the parameter | reads the outer `n` | esbuild, old Bun |
+| `@d class A { static f() { return class A {} } }`, bundled | inner
+class is named `A2` | named `A` | esbuild, old Bun |
+| `@d export default class A {}`, `exports.eliminate` | leaves
+`import"bun:wrap"` | leaves nothing | old Bun |
+| `import.meta.hot = 1`, `
+
+**File**: `src/ast/lib.rs` (modified, +14/-7)
+```diff
+@@ -540,6 +540,10 @@ impl Loc {
+ // Location
+ // ───────────────────────────────────────────────────────────────────────────
  
-@@ -70,9 +70,9 @@ const IDX_STATS_STATELESS_RESET_RATE_LIMITED: usize = 14;
- /// QUIC transport error code for CONNECTION_REFUSED (RFC 9000 §20.1).
- const QUIC_TRANSPORT_CONNECTION_REFUSED: core::ffi::c_uint = 0x2;
- /// QUIC v1 wire version (RFC 9000).
--const QUIC_VERSION_1: u32 = 0x0000_0001;
-+pub(super) const QUIC_VERSION_1: u32 = 0x0000_0001;
- /// QUIC v2 wire version (RFC 9369 §3).
--const QUIC_VERSION_2: u32 = 0x6b33_43cf;
-+pub(super) const QUIC_VERSION_2: u32 = 0x6b33_43cf;
- /// Longest connection ID QUIC v1/v2 allow (RFC 9000 §17.2).
- const MAX_CID_LEN: usize = 20;
- /// Byte offset of the DCID length in a long-header packet: form/type byte +
-@@ -1674,8 +1674,14 @@ impl QuicEndpoint {
-         let resume_blob: Vec<u8> = if config.enable_early_data {
-             session_ticket
-                 .as_array_buffer(global)
--                .filter(|buf| tls.can_resume(buf.byte_slice()))
--                .map_or(Vec::new(), |buf| buf.byte_slice().to_vec())
-+                .map(|buf| buf.byte_slice().to_vec())
-+                .filter(|blob| {
-+                    SessionTicket::parse(blob).is_some_and(|ticket| {
-+                        tls.can_resume(&ticket)
-+                            && (!engine.is_http || ticket.has_enough_streams_for_http3())
-+                    })
-+                })
-+                .unwrap_or_default()
++/// How many bytes of a long line are shown on each side of a location.
++const EXCERPT_BEFORE: usize = 40;
++const EXCERPT_AFTER: usize = 80;
++
+ /// Owns its bytes: a diagnostic outlives the [`Source`] it describes.
+ #[derive(Clone)]
+ pub struct Location {
+@@ -665,9 +669,9 @@ impl Location {
+             let offset_in_line = clamp_error_offset(&source.contents, r.loc)
+                 .saturating_sub(data.line_start)
+                 .min(full_line.len());
+-            if full_line.len() > 80 + offset_in_line {
+-                let mut lo = offset_in_line.saturating_sub(40);
+-                let mut hi = (offset_in_line + 80).min(full_line.len());
++            if full_line.len() > EXCERPT_AFTER + offset_in_line {
++                let mut lo = offset_in_line.saturating_sub(EXCERPT_BEFORE);
++                let mut hi = (offset_in_line + EXCERPT_AFTER).min(full_line.len());
+                 while lo > 0 && !bun_core::strings::is_utf8_char_boundary(full_line[lo]) {
+                     lo -= 1;
+                 }
+@@ -784,10 +788,13 @@ impl Data {
+                     bun_core::strings::split(line_text, b"\n").collect();
+                 let line_text = lines_before.pop().unwrap_or_default();
+                 if location.column > 0 && !line_text.is_empty() {
+-                    let mut line_offset_for_second_line: usize = width_before(
+-                        line_text,
+-                        usize::try_from(location.column - 1).expect("int cast"),
+-                    );
++                    let mut column = usize::try_from(location.column - 1).expect("int cast");
++                    // The column is that of the whole line, which can be megabytes long
++                    if (EXCERPT_BEFORE + EXCERPT_AFTER..column).contains(&line_text_.len()) {
++                        column = bun_core::strings::wtf8_len_utf16(&line_text_[..EXCERPT_BEFORE])
++                            as usize;
++                    }
++                    let mut line_offset_for_second_line = width_before(line_text, column);
+                     let gutter = bun_core::fmt::digit_count(location.line);
+                     for (line, text) in
+                         (location.line - lines_before.len() as i32..).zip(lines_before)
+```
+
+**File**: `src/js_parser/fold.rs` (modified, +17/-11)
+```diff
+@@ -255,6 +255,16 @@ impl<'a, const TYPESCRIPT: bool> P<'a, '_, TYPESCRIPT> {
+         let p = self;
+         let name_static = E::Str::new(name);
+ 
++        let property_of_empty_object = || {
++            let dot = E::Dot {
++                target: Expr::init(E::Object::default(), target.loc),
++                name: name_static,
++                name_loc,
++                ..Default::default()
++            };
++            Expr::init(dot, loc)
++        };
++
+         let can_track_dynamic_import_member = !used_as.is_assigned_or_deleted();
+ 
+         // Loop + match with mutable scrutinee (a restartable switch).
+@@ -661,7 +671,12 @@ impl<'a, const TYPESCRIPT: bool> P<'a, '_, TYPESCRIPT> {
+                     }
+ 
+                     if is_assigned {
+-                        return None;
++                        // "import.meta" does not parse in CommonJS. A library replaces all of it, with a warning.
++                        let is_replaced = name == b"hot"
++                            && p.options.bundle
++                            && p.options.output_format == js_parser::options::Format::Cjs
++                            && !p.options.features.is_library;
++                        return is_replaced.then(property_of_empty_object);
+                     }
+ 
+                     // Inline import.meta properties for Bake
+@@ -799,16 +814,7 @@ impl<'a, const TYPESCRIPT: bool> P<'a, '_, TYPESCRIPT> {
+                         }
+                     }
+                     E::Special::HotDisabled if used_as.is_assigned() => {
+-                        let target = Expr::init(E::Object::default(), target.loc);
+-                        return Some(Expr::init(
+-                            E::Dot {
+-                                target,
+-                                name: name_static,
+-                                name_loc,
+-                                ..Default::default()
+-                            },
+-                            loc,
+-                        ));
++                        return Some(property_of_empty_object());
+                     }
+                     E::Special::HotEnabled | E::Special::HotDisabled => {
+                         let enabled = p.options.features.hot_module_reloading;
+```
+
+**File**: `src/js_parser/lower/lower_class.rs` (modified, +1/-2)
+```diff
+@@ -518,8 +518,7 @@ impl<'a, const TYPESCRIPT: bool> LowerClassContext<'a, TYPESCRIPT> {
+             .collect()
+     }
+ 
+-    /// Rewrites the visited `class` in place. Its body must be the current scope, which tells
+-    /// the renamer that what is generated here can be printed anywhere in it.
++    /// Rewrites the visited `class` in place. Its body must be the current scope.
+     #[inline(never)]
+     #[optimize(size)]
+     pub(crate) fn lower_class(&mut self, p: &mut P<'a, '_, TYPESCRIPT>, class: &mut G::Class) {
+```
+
+**File**: `src/js_parser/p.rs` (modified, +4/-7)
+```diff
+@@ -511,6 +511,9 @@ pub struct P<'a, 'log, const TYPESCRIPT: bool> {
+     pub(crate) is_control_flow_dead: bool,
+     /// In a "case" or "catch" that never runs, of a statement that does.
+     pub(crate) is_in_dead_clause: bool,
++
++    /// The labels around the statement being visited, those of outer functions included.
++    pub(crate) open_labels: HashMap<&'a [u8], ()>,
+     /// Uses of `module` are overcounted in a dead clause, and a file that is wrongly taken
+     /// for CommonJS cannot import one with top-level `await`. So this one has no dead clauses.
+     pub(crate) may_be_commonjs_with_imports: bool,
+@@ -1979,13 +1982,6 @@ impl<'a, const TYPESCRIPT: bool> P<'a, '_, TYPESCRIPT> {
+             // The parse pass (TypeScript decorator metadata resolves type
+             // names then): no scope numbering yet.
+             self.span_uses.push(ScopeUseSpan::whole_file(symbol));
+-        } else if scope.kind == js_ast::scope::Kind::ClassBody {
+-            // A field initializer is visited in the class body scope but may
+-            // be printed inside the constructor.
+-            let span = class_body(scope.visit_span[0]);
+-            if self.span_uses.last() != Some(&span) {
+-                self.span_uses.push(span);
+-            }
          } else {
-             Vec::new()
+             let point = js_ast::ast_result::ScopeUse {
+                 scope: scope.visit_span[0],
+@@ -8690,6 +8686,7 @@ impl<'a, 'log, const TYPESCRIPT: bool> P<'a, 'log, TYPESCRIPT> {
+             classes_may_throw: false,
+             is_control_flow_dead: false,
+             is_in_dead_clause: false,
++            open_labels: Default::default(),
+             may_be_commonjs_with_imports: false,
+             in_deleted_export: false,
+             used_by_deleted_exports: Default::default(),
+```
+
+**File**: `src/js_parser/react_compiler_host.rs` (modified, +4/-0)
+```diff
+@@ -215,6 +215,10 @@ impl<'a, const TS: bool> P<'a, '_, TS> {
+         debug_assert!(body.kind == js_ast::scope::Kind::FunctionBody);
+         body.members = js_ast::scope::Members::Empty;
+         body.children.clear();
++        // See `guard_against_hoisting`
++        body.generated.retain(|it| {
++            self.symbols[it.inner_index() as usize].kind != js_ast::symbol::Kind::HoistedFunction
++        });
+         if let Some(args) = self.outer_scopes.last_mut() {
+             debug_assert!(args.kind == js_ast::scope::Kind::FunctionArgs);
+             // Still printed: `arguments`, and `name` when a function expression declares it here.
+```
+
+**File**: `src/js_parser/repl_transforms.rs` (modified, +2/-3)
+```diff
+@@ -121,11 +121,10 @@ impl<'a, const TS: bool> P<'a, '_, TS> {
+             p.s(block, loc)
          };
+         let mut inner = BumpVec::with_capacity_in(functions.len() + stmts.len(), arena);
+-        let mut declared: Vec<&[u8]> = Vec::new();
++        let mut declared = bun_collections::HashMap::<&[u8], ()>::default();
+         for function in functions {
+             let name = self.load_name_from_ref(function.ref_);
+-            if !declared.contains(&name) {
+-                declared.push(name);
++            if declared.insert(name, ()).is_none() {
+                 inner.push(declare(self, S::Kind::KLet, function.ref_, None));
+             }
+         }
+```
+
+**File**: `src/js_parser/scan/scan_imports.rs` (modified, +2/-0)
+```diff
+@@ -154,6 +154,8 @@ impl<'a> ImportScanner<'a> {
+                     let minifies_names = !is_typescript_enabled
+                         && p.options.bundle
+                         && p.should_mangle()
++                        // The uses of "$RefreshReg$" and "$RefreshSig$" are not counted
++                        && !p.options.features.react_fast_refresh
+                         && !p.module_scope().contains_direct_eval;
+ 
+                     let import_record_index = st.import_record_index;
+```
+
+**File**: `src/js_parser/visit/mod.rs` (modified, +40/-3)
+```diff
+@@ -1000,8 +1000,11 @@ impl<'a, const TYPESCRIPT: bool> P<'a, '_, TYPESCRIPT> {
+                 if let StmtData::SFunction(function) = stmt.data
+                     && let Some(name) = function.func.name
+                 {
+-                    // It needs a name that is free in the whole function, in case the output is sloppy
+-                    self.declare_temp_var(name.ref_);
++                    if self.is_in_block_of_repl() && self.current_scope.contains_direct_eval {
++                        self.functions_kept_in_switch.push(name);
++                        body.extend(self.store_block_function_of_repl(name));
++                    }
++                    self.guard_against_hoisting(name);
+                     let decl = self.hoisted_decl_for_block_level_fn(name);
+                     body.extend(self.hoisted_decls_to_stmt(decl.as_slice()));
+                 }
+@@ -1010,6 +1013,23 @@ impl<'a, const TYPESCRIPT: bool> P<'a, '_, TYPESCRIPT> {
+         }
+     }
+ 
++    /// Sloppy output also makes a function in a `switch` a variable of the function around it.
++    /// That includes "esm" output without imports or exports, which Node.js runs as CommonJS.
++    fn guard_against_hoisting(&mut self, name: js_ast::LocRef) {
++        if self.symbols[name.ref_.inner_index() as usize].kind != SymbolKind::HoistedFunction {
++            return;
++        }
++        // A top-level name that is free would be taken from another file
++        if !self.options.features.minify_identifiers
++            && self.fn_or_arrow_data_visit.is_outside_fn_or_arrow
++            && self.is_strict_mode()
++        {
++            self.functions_kept_in_switch.push(name);
++        } else {
++            self.declare_temp_var(name.ref_);
++        }
++    }
++
+     pub(crate) fn visit_single_stmt(&mut self, stmt: Stmt, kind: StmtsKind) -> Stmt {
+         if matches!(stmt.data, StmtData::SBlock(_)) {
+             return self.visit_single_stmt_block(stmt, kind);
+@@ -1158,7 +1178,14 @@ impl<'a, const TYPESCRIPT: bool> P<'a, '_, TYPESCRIPT> {
+                 {
+                     self.record_declared_symbol(pi.ref_);
+                 } else if let Some(key) = property.key.as_mut() {
++                    // The key of a field can move into the constructor with it
++                    let depth = self.field_init_class_bodies.len();
++                    if !property.flags.contains(flags::Property::IsMethod) {
++                        self.field_init_class_bodies
++                            .push(self.current_scope.visit_span[0]);
++                    }
+                     self.visit_expr(key);
++                    self.field_init_class_bodies.truncate(depth);
+                     if property.flags.contains(flags::Property::IsComputed)
+                         && let Some(name) = class.class_name
+                         && !is_key_behind_class
+@@ -1219,6 +1246,10 @@ impl<'a, const TYPESCRIPT: bool> P<'a, '_, TYPESCRIPT> {
+                 self.mangle_class(class);
+             }
+ 
++            // It would import helpers that nothing calls
++            if self.in_deleted_export {
++                lowering = None;
++            }
+             if let Some(lowering) = &mut lowering {
+                 lowering.lower_class(self, class);
+             }
+@@ -1382,12 +1413,18 @@ impl<'a, const TYPESCRIPT: bool> P<'a, '_, TYPESCRIPT> {
+                                     .copied();
+                                 if let Some(hoisted_ref) = hoisted_ref {
+                                     Self::record_assignment(&mut p.symbols, hoisted_ref);
++                                    if !p.will_use_renamer() {
++                                        p.record_declared_symbol(hoisted_ref);
++                                    }
+                                 }
+ 
+                                 // Only a renamer can give the "let" and the "var" different names.
+                                 // Without one the function stays as it is, and the engine hoists it.
+                                 if p.will_use_renamer()
+-                                    || hoisted_ref.is_none()
++                                    || p.is_strict_mode()
++                                    || p.has_typescript_commonjs_syntax
++                                    // The "let" that keeps it from being hoisted is removed
++                                    || (hoisted_ref.is_none() && p.is_control_flow_dead)
+                                     || p.is_in_block_of_repl()
+                                 {
+                                     if kind == StmtsKind::SwitchStmt && !p.is_control_flow_dead {
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #50814** (closed): node:quic: refer to endpoints, sessions and streams through typed GC roots (@dylan-conway)
-- **PR #50809** (2026-12-16): sys: fix crashes under PRoot (Termux), remove rustix (@dylan-conway)
-- **PR #50807** (2026-12-15): quic: update session ticket handling and add five lsquic patches (@dylan-conway)
-- **PR #50792** (2026-12-15): resolver: store the package id of a package.json in four bytes again (@alii)
-- **PR #50780** (2026-12-15): install: remove the ids that mean "none" from trees and the isolated store (@alii)
-- **PR #50778** (2026-12-15): install: replace invalid_package_id with options (@alii)
+- **PR #51023** (closed): css: keep min-width queries and fallbacks when no target is set (@sosukesuzuki)
+- **PR #50974** (closed): docs(check): note canary-only flags and incremental cache (@bw496915-cmyk)
+- **PR #50973** (2026-12-17): Fix `delete` of a variable in a bundle that starts with "use strict" (@sosukesuzuki)
+- **PR #50972** (2026-12-17): malloc: use about 1 MiB less per process with hardened malloc (@sosukesuzuki)
+- **PR #50969** (2026-12-17): js_parser: fix a SyntaxError from require() in dead code (@sosukesuzuki)
+- **PR #50968** (2026-12-17): bun test: fix --isolate sometimes keeping a finished file in memory (@sosukesuzuki)
 
 ---
 
@@ -2097,77 +1874,38 @@ apply to every ALPN, because `can_resume` now takes the parsed ticket.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. sys: fix crashes under PRoot (Termux), remove rustix
+## X. css: fix regressions from #50396
 
 **RULE**:
-When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in oven-sh/bun. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/bundler/css.mdx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in oven-sh/bun. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `07641907`: sys: fix crashes under PRoot (Termux), remove rustix. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `a673d6a0`: css: fix regressions from #50396. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/bundler/css.mdx`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
- "windows-sys",
- "windows-sys",
+View transition names are an exception. A bare `:global` in a selector leaves them scoped, except for `root`, so that they still match `view-transition-name`. To keep one as written, use `:global(...)`:
+
+```css title="styles.module.css" icon="file-code"
+:global(::view-transition-old(hero)) {
+  opacity: 0;
+}
+```
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
- "rustix",
-[[package]]
-name = "errno"
-version = "0.3.14"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "39cab71617ae0d63f51a36d69f866391735b51691dbda63cf6f96d042b63efeb"
-dependencies = [
- "libc",
- "windows-sys 0.61.2",
-]
-
- "windows-sys 0.61.2",
-[[package]]
-name = "linux-raw-sys"
-version = "0.4.15"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "d26c52dbd32dccf2d10cac7725f8eae5296885fb5703b261f7d0a0739ec807ab"
-
-[[package]]
-name = "rustix"
-version = "0.38.44"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "fdb5bc1ae2baa591800df16c9ca78619bf65c0488b41b96ccec5d11220d8c154"
-dependencies = [
- "bitflags",
- "errno",
- "libc",
- "linux-raw-sys",
- "windows-sys 0.59.0",
-]
-
- "windows-sys 0.61.2",
-[[package]]
-name = "windows-sys"
-version = "0.59.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "1e38bc4d79ed67fd075bcc251a1c39b32a1776bbe92e5bef1f0bf1f8c531853b"
-dependencies = [
- "windows-targets",
-]
-
-[[package]]
-name = "windows-targets"
-version = "0.52.6"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "9b724f72796e036ab90c1021d4780d4d3d648aca59e491e6b98e
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `07641907` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `a673d6a0` are properly handled with clean fallback behavior.
 
 
 ## Consequences

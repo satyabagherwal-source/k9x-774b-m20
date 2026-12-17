@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261215-2FCT",
-    "timestamp": "2026-12-15T21:09:12.125Z",
-    "repository": "skyhook-io/radar",
-    "learningId": "learn-github-skyhook-io-radar",
-    "contentHash": "9d69757154c40d28bb34f27c7b208b0d5b022f82041b639ffaeac6395de3e402",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261215-2HKD",
-    "timestamp": "2026-12-15T21:09:14.989Z",
-    "repository": "microsoft/agent-governance-toolkit",
-    "learningId": "learn-github-microsoft-agent-governance-toolkit",
-    "contentHash": "f37f3ca48392a14bf22eb9ceb12a435641f175333265bd76d33377c184a6508f",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261215-2JLG",
     "timestamp": "2026-12-15T21:09:17.620Z",
     "repository": "langchain4j/langchain4j",
@@ -7490,6 +7460,36 @@
     "repository": "prometheus/prometheus",
     "learningId": "learn-github-prometheus-prometheus",
     "contentHash": "ef6f1f260ca6615b2568b3b172d23228730327b8cf1d713bcca17f610cb12085",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261217-UH9U",
+    "timestamp": "2026-12-17T15:58:26.034Z",
+    "repository": "RadixArk/DaisyRose-27B",
+    "learningId": "learn-huggingface-radixark-daisyrose-27b",
+    "contentHash": "3ab7a5121723f83508e99d82842df714c373ba55921d37947f990bdc10e73f00",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261217-UK2Y",
+    "timestamp": "2026-12-17T15:58:29.674Z",
+    "repository": "oven-sh/bun",
+    "learningId": "learn-github-oven-sh-bun",
+    "contentHash": "58c88026eab17f5e51f65990cb1a1c47aa89d7e1e2600c867446e211793a40e9",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

@@ -19791,3 +19791,5 @@ Every entry in this ledger must capture:
 | `learn-github-k3s-io-k3s` | `https://github.com/k3s-io/k3s` | `5ef734f1` | Multi-dimensional audit evidence | 2026-12-17T15:27:22.197Z |
 | `learn-huggingface-reson8-rumble-2-flash` | `https://huggingface.co/Reson8/Rumble-2-Flash` | `hf-reson8-` | Multi-dimensional audit evidence | 2026-12-17T15:42:03.708Z |
 | `learn-github-prometheus-prometheus` | `https://github.com/prometheus/prometheus` | `978434c6` | Multi-dimensional audit evidence | 2026-12-17T15:42:17.631Z |
+| `learn-huggingface-radixark-daisyrose-27b` | `https://huggingface.co/RadixArk/DaisyRose-27B` | `hf-radixar` | Multi-dimensional audit evidence | 2026-12-17T15:58:26.040Z |
+| `learn-github-oven-sh-bun` | `https://github.com/oven-sh/bun` | `53a60af6` | Multi-dimensional audit evidence | 2026-12-17T15:58:29.679Z |
