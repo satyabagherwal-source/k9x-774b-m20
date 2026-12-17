@@ -19701,3 +19701,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-edge0-edge0-145b-nvfp4` | `https://huggingface.co/Edge0/Edge0-145B-NVFP4` | `hf-edge0-e` | Multi-dimensional audit evidence | 2026-12-17T06:56:47.156Z |
 | `learn-huggingface-davidau-qwen3-5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp-gguf` | `https://huggingface.co/DavidAU/Qwen3.5-9B-The-Defiant-Fable-Uncensored-Heretic-NEO-IMATRIX-MAX-MTP-GGUF` | `hf-davidau` | Multi-dimensional audit evidence | 2026-12-17T07:08:30.052Z |
 | `learn-github-callstack-agent-device` | `https://github.com/callstack/agent-device` | `ca2c57c3` | Multi-dimensional audit evidence | 2026-12-17T07:08:38.275Z |
+| `learn-huggingface-laion-clap-htsat-fused` | `https://huggingface.co/laion/clap-htsat-fused` | `hf-laion-c` | Multi-dimensional audit evidence | 2026-12-17T07:20:32.821Z |
+| `learn-github-gocd-gocd` | `https://github.com/gocd/gocd` | `64e634bc` | Multi-dimensional audit evidence | 2026-12-17T07:20:43.014Z |
+| `learn-github-neuron-core-neuron-ai` | `https://github.com/neuron-core/neuron-ai` | `8047e758` | Multi-dimensional audit evidence | 2026-12-17T07:20:47.042Z |

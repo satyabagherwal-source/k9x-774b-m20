@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-17T07:08:46.150Z",
+  "last_updated": "2026-12-17T07:20:55.801Z",
   "total_verified_learnings": 9338,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 37084,
+  "total_items": 37092,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113294,10 +113294,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-gocd-gocd-technical-construction-intelligence-gocd-gocd-core-invariants.md",
       "title": "Technical Construction Intelligence: gocd/gocd Core Invariants",
       "repository": "gocd/gocd",
-      "source_version": "635f7a86",
-      "content_hash": "404b3b63d87fef7dd42389e5434f4aaf59a1b1c0b93a8c0d589706515cefcc23",
+      "source_version": "64e634bc",
+      "content_hash": "674c63a2af1fddae47eb3ade4860f8d21e82a9f4fc0cb1e0378eed97154bed15",
       "domain_letter": "H",
-      "persisted_at": "2026-12-16T04:28:35.071Z"
+      "persisted_at": "2026-12-17T07:20:43.669Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-gocd-gocd": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-gocd-gocd",
@@ -113306,10 +113306,10 @@
       "relative_path": "08_VERIFICATION/gocd-gocd-verification-protocol-empirical-defect-shield-for-gocd-gocd.md",
       "title": "Verification Protocol: Empirical Defect Shield for gocd/gocd",
       "repository": "gocd/gocd",
-      "source_version": "635f7a86",
-      "content_hash": "2f102bc4022b7f0590f898dbc0981acacf0ad723e60346e5c6702538e3874e2e",
+      "source_version": "64e634bc",
+      "content_hash": "0311f21959bc7c6829cb8d2e6e7808426383c78a0be9e3a5c1a29c00fb4e540f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T04:28:35.462Z"
+      "persisted_at": "2026-12-17T07:20:43.957Z"
     },
     "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-27b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-27b-core-invariants",
@@ -113367,9 +113367,9 @@
       "title": "Technical Construction Intelligence: gocd-gocd-learnings Core Invariants",
       "repository": "gocd-gocd-learnings",
       "source_version": "HEAD",
-      "content_hash": "32c370f84532498b4e477262dc87382c7b4f2a609ef7936bdc9b01adbb73a82b",
+      "content_hash": "9ea85b7f1dc1bb889de54e7e4f72f80dee0e9a77c4992bfd245236c4db401772",
       "domain_letter": "H",
-      "persisted_at": "2026-12-16T04:28:47.602Z"
+      "persisted_at": "2026-12-17T07:20:53.916Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-gocd-gocd-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-gocd-gocd-learnings",
@@ -113379,9 +113379,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for gocd-gocd-learnings",
       "repository": "gocd-gocd-learnings",
       "source_version": "HEAD",
-      "content_hash": "9ffc16e4dbb488c8e355acb5d2df8ac0a42df85a12b70e49b87fb372847a985b",
+      "content_hash": "27e4c2c0cfccf0aecd0be16a6021404de70178dfbb6c8486a5a2728ed7574847",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T04:28:48.142Z"
+      "persisted_at": "2026-12-17T07:20:54.201Z"
     },
     "domain_intelligence-research-knowledge-intelligence-taichuai-zdtaichu5-0-9b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-taichuai-zdtaichu5-0-9b-core-invariants",
@@ -227603,8 +227603,8 @@
       "slug": "neuron-core-neuron-ai",
       "platform": "github",
       "source_url": "https://github.com/neuron-core/neuron-ai",
-      "source_version": "3aa96632",
-      "content_hash": "406733a8545d4f74c22ce856d728a09200ff96932143f53a7c1460750d63bafa",
+      "source_version": "8047e758",
+      "content_hash": "e6418374c5ed944a8ed22510b700ac803435f2419ef5b67904d10dce93e10859",
       "dossier_path": "07_PROJECT_LEARNING/neuron-core-neuron-ai-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/neuron-core-neuron-ai-learnings.md",
       "promoted_rules": [
@@ -227667,6 +227667,11 @@
           "number": 14283,
           "title": "sql toolkits write protection",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14552,
+          "title": "reorder DashScope reasoning/content streaming to ZAI pattern",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -227674,7 +227679,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-16T02:06:06.832Z",
+      "verified_at": "2026-12-17T07:20:46.678Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -227728,10 +227733,10 @@
       "relative_path": "08_VERIFICATION/neuron-core-neuron-ai-verification-protocol-empirical-defect-shield-for-neuron-c.md",
       "title": "Verification Protocol: Empirical Defect Shield for neuron-core/neuron-ai",
       "repository": "neuron-core/neuron-ai",
-      "source_version": "3aa96632",
-      "content_hash": "c3988ea704a663fcb553593b0b873f2a40a9f5e2ff6c29b9485fff304431afb2",
+      "source_version": "8047e758",
+      "content_hash": "c65a8eb141efaed6ffeff050094e6d0e402932d75aa250a6dbfaa8257aeab2a0",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T02:06:08.474Z"
+      "persisted_at": "2026-12-17T07:20:48.040Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-zai-org-glm-5-2-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-zai-org-glm-5-2-learnings-core-invariants",
@@ -227801,9 +227806,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for neuron-core-neuron-ai-learnings",
       "repository": "neuron-core-neuron-ai-learnings",
       "source_version": "HEAD",
-      "content_hash": "80e2dff5b938760043b4f0f78df5dff870d5f3689342923291d89cac2e0f2c92",
+      "content_hash": "d076ec15eb73f409875c6e80eb16fdcb6e5031d291a5041ca15cff6378775c90",
       "domain_letter": "K",
-      "persisted_at": "2026-12-14T21:25:56.643Z"
+      "persisted_at": "2026-12-17T07:20:55.801Z"
     },
     "learn-github-i18next-react-i18next": {
       "learning_id": "learn-github-i18next-react-i18next",
@@ -235956,7 +235961,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/laion/clap-htsat-fused",
       "source_version": "hf-laion-clap-htsat-fused",
-      "content_hash": "402f07f98e53292039c6435db6ebf03286d58b73704cf302966c102f80358933",
+      "content_hash": "ab9e91cc535e5765f11cbff9da9cdee8f3c1cbb473e2cd100880561079898a9d",
       "dossier_path": "07_PROJECT_LEARNING/hf-laion-clap-htsat-fused-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-laion-clap-htsat-fused-learnings.md",
       "promoted_rules": [],
@@ -235965,7 +235970,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T02:55:38.856Z",
+      "verified_at": "2026-12-17T07:20:32.369Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -235982,9 +235987,9 @@
       "title": "Research & Knowledge Intelligence: laion/clap-htsat-fused Core Invariants",
       "repository": "laion/clap-htsat-fused",
       "source_version": "hf-laion-clap-htsat-fused",
-      "content_hash": "cd36c088dcd8691e09c611c38941207de9dbe0aab1e3bbe2714a09e683b04861",
+      "content_hash": "2365e0f13d8915cb552e44ad7be02065e99acf6f45d979984da1a9bdabac9305",
       "domain_letter": "D",
-      "persisted_at": "2026-12-09T02:55:39.670Z"
+      "persisted_at": "2026-12-17T07:20:33.167Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-laion-clap-htsat-fused-learnings-core-invaria": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-laion-clap-htsat-fused-learnings-core-invaria",
@@ -235994,9 +235999,9 @@
       "title": "Research & Knowledge Intelligence: hf-laion-clap-htsat-fused-learnings Core Invariants",
       "repository": "hf-laion-clap-htsat-fused-learnings",
       "source_version": "HEAD",
-      "content_hash": "e873d00b5c2f3a340ee44b263786ad34a942364fdcf7eab2962d614ade58c850",
+      "content_hash": "41c38294477d0e15cd0f9fbcef99213bdb826dac6cc09aadb5ff1438cba35b44",
       "domain_letter": "D",
-      "persisted_at": "2026-12-09T02:55:59.733Z"
+      "persisted_at": "2026-12-17T07:20:51.429Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-jonatasgrosman-wav2vec2-large-xlsr-53-japanes": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-jonatasgrosman-wav2vec2-large-xlsr-53-japanes",
@@ -250892,8 +250897,8 @@
       "slug": "gocd-gocd",
       "platform": "github",
       "source_url": "https://github.com/gocd/gocd",
-      "source_version": "635f7a86",
-      "content_hash": "72e3e191af417c3bcd875e5f78b066e4c020d5d17531ca2d5e6d1debdb5cd53a",
+      "source_version": "64e634bc",
+      "content_hash": "becb8b5bb39807e25c66a74b72621fc7eb9fe3bcec1692def16b58f5c8a9f472",
       "dossier_path": "07_PROJECT_LEARNING/gocd-gocd-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/gocd-gocd-learnings.md",
       "promoted_rules": [
@@ -251046,6 +251051,11 @@
           "number": 14310,
           "title": "keep a job in place, and show why, when deleting it fails",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14551,
+          "title": "don't break the pipeline config page after saving a renamed stage or job",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -251053,7 +251063,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-16T04:28:33.570Z",
+      "verified_at": "2026-12-17T07:20:42.570Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -519572,6 +519582,106 @@
       "content_hash": "4adb3c8ce64d1c6b536b1d15cec3577fa7704b3a3038ce38bce099b833ef4176",
       "domain_letter": "K",
       "persisted_at": "2026-12-17T07:08:43.737Z"
+    },
+    "rule-14551": {
+      "learning_id": "rule-14551",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14551,
+      "title": "don't break the pipeline config page after saving a renamed stage or job",
+      "source_url": "https://github.com/gocd/gocd",
+      "source_version": "64e634bc",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-17T07:20:42.570Z"
+    },
+    "candidate_directive-don-t-break-the-pipeline-config-page-after-saving-a-renamed-stage-or-job": {
+      "item_id": "candidate_directive-don-t-break-the-pipeline-config-page-after-saving-a-renamed-stage-or-job",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-CP5N-don-t-break-the-pipeline-config-page-after-saving-a-renamed-stage-or-job.md",
+      "title": "don't break the pipeline config page after saving a renamed stage or job",
+      "repository": "gocd/gocd",
+      "source_version": "64e634bc",
+      "content_hash": "0fcb6cab5e7a2f36c8a0b4b2210c768a47937aafdc9a164af0412cd0d552d7ba",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-17T07:20:43.356Z"
+    },
+    "rule-14552": {
+      "learning_id": "rule-14552",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14552,
+      "title": "reorder DashScope reasoning/content streaming to ZAI pattern",
+      "source_url": "https://github.com/neuron-core/neuron-ai",
+      "source_version": "8047e758",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-17T07:20:46.678Z"
+    },
+    "candidate_directive-reorder-dashscope-reasoning-content-streaming-to-zai-pattern": {
+      "item_id": "candidate_directive-reorder-dashscope-reasoning-content-streaming-to-zai-pattern",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-CS9Q-reorder-dashscope-reasoning-content-streaming-to-zai-pattern.md",
+      "title": "reorder DashScope reasoning/content streaming to ZAI pattern",
+      "repository": "neuron-core/neuron-ai",
+      "source_version": "8047e758",
+      "content_hash": "a910ce93f53f74dc256b2842e723198dded452ae7df0468cbafd0c8dc1644ff3",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-17T07:20:47.391Z"
+    },
+    "domain_intelligence-content-information-intelligence-neuron-core-neuron-ai-core-invariants": {
+      "item_id": "domain_intelligence-content-information-intelligence-neuron-core-neuron-ai-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-neuron-core-neuron-ai-content-information-intelligence-neuron-core-neuron-ai-cor.md",
+      "title": "Content & Information Intelligence: neuron-core/neuron-ai Core Invariants",
+      "repository": "neuron-core/neuron-ai",
+      "source_version": "8047e758",
+      "content_hash": "f7ab3b52f2e92b3d4224970d7d4c8fd006f3149e52a3f0e0f4d5a9ad77c97a64",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-17T07:20:47.693Z"
+    },
+    "candidate_directive-ui-don-t-break-the-pipeline-config-page-after-saving-a-renamed-stage-or-job": {
+      "item_id": "candidate_directive-ui-don-t-break-the-pipeline-config-page-after-saving-a-renamed-stage-or-job",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-CX2K-ui-don-t-break-the-pipeline-config-page-after-saving-a-renamed-stage-or-job.md",
+      "title": "ui): don't break the pipeline config page after saving a renamed stage or job",
+      "repository": "gocd-gocd-learnings",
+      "source_version": "HEAD",
+      "content_hash": "21cb4162a37936a33da3598469bc62817e63676fcef8de045c0002a256687484",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-17T07:20:53.612Z"
+    },
+    "candidate_directive-alibaba-reorder-dashscope-reasoning-content-streaming-to-zai-pattern": {
+      "item_id": "candidate_directive-alibaba-reorder-dashscope-reasoning-content-streaming-to-zai-pattern",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-CYA4-alibaba-reorder-dashscope-reasoning-content-streaming-to-zai-pattern.md",
+      "title": "Alibaba): reorder DashScope reasoning/content streaming to ZAI pattern",
+      "repository": "neuron-core-neuron-ai-learnings",
+      "source_version": "HEAD",
+      "content_hash": "943312688b68f99e3bda70b60bc49a9f09270af4f984a26dc0f1bf3e4472e270",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-17T07:20:55.181Z"
+    },
+    "domain_intelligence-content-information-intelligence-neuron-core-neuron-ai-learnings-core-invariants": {
+      "item_id": "domain_intelligence-content-information-intelligence-neuron-core-neuron-ai-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-neuron-core-neuron-ai-learnings-content-information-intelligence-neuron-core-neu.md",
+      "title": "Content & Information Intelligence: neuron-core-neuron-ai-learnings Core Invariants",
+      "repository": "neuron-core-neuron-ai-learnings",
+      "source_version": "HEAD",
+      "content_hash": "a67dcae96b7f9d87d2bd323d239cddf354e5f8e01eb8040e616f71e2b860e18b",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-17T07:20:55.510Z"
     }
   },
   "ai-builder-brain": {

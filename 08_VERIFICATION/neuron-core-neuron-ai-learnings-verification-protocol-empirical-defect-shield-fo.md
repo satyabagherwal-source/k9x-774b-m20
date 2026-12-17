@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-14T21:25:55.666Z",
+  "timestamp": "2026-12-17T07:20:55.007Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-neuron-core-neuron-ai-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [neuron-core-neuron-ai-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-14T21:25:55.666Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-17T07:20:55.007Z`  
 > **Learning ID**: `LEARN-EVO-neuron-core-neuron-ai-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/neuron-core-neuron-ai-learnings.md`  
 > **Source**: github ([https://github.com/neuron-core/neuron-ai](https://github.com/neuron-core/neuron-ai))  
-> **Source Version**: `a9fcf596`  
+> **Source Version**: `8047e758`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-14T21:25:42.587Z  
+> **Timestamp**: 2026-12-17T07:20:45.356Z  
 > **Learning ID**: `learn-github-neuron-core-neuron-ai`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/neuron-core-neuron-ai-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/neuron-core/neuron-ai](https://github.com/neuron-core/neuron-ai))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-14T21:25:42.581Z  
+> **Harvest Timestamp**: 2026-12-17T07:20:45.351Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: The Agentic Framework of the PHP ecosystem to build production-ready AI driven applications. Connect components (LLMs, Tools, vector DBs, memory) to agents that interact with your data and UI.
 - **Primary Language / Ecosystem**: PHP
 - **Discovered Manifests / Configurations**: package.json, README.md, Dockerfile
-- **Stars / Engagement**: 2204 stars
+- **Stars / Engagement**: 2207 stars
 
 ---
 
@@ -628,281 +628,375 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `a9fcf596` (2026-12-13)
-**Commit Message**: support canceling tool in pending approval
+### Incident Patch 1: `19fcb244` (2026-12-16)
+**Commit Message**: fix(Alibaba): reorder DashScope reasoning/content streaming to ZAI pattern
 
-**File**: `tests/Evaluation/Conversation/ConversationTest.php` (modified, +1/-1)
+DashScope thinking models send both reasoning_content and content in every
+SSE delta, with the inactive field as an empty string. The previous fix
+delegated content to parent first, which placed the text block ahead of the
+reasoning block in the final message and still let empty content strings
+through as TextChunks.
+
+Rework processContentDelta to follow the ZAI provider pattern:
+  1. Handle reasoning_content first, only when non-empty, with index -1 so
+     the reasoning block stays ahead of the text block.
+  2. Process content directly (not via parent) and skip empty strings —
+     otherwise every reasoning token yields an empty TextChunk, and tool-call
+     turns accumulate an empty text block that DashScope echoes back on the
+     next request as {"type":"text","text":""}.
+  3. Drop the reasoning_content metadata accumulation (DashScope uses the
+     OpenAI mapper which does not round-trip it; Deepseek keeps it for that
+     reason but DashScope does not need it).
+  4. Remove the processToolCallDelta override entirely — reasoning arrives
+     in its own deltas before tool-call deltas, and adding the ove
+
+**File**: `src/Providers/Alibaba/DashScopeOpenAI.php` (modified, +19/-44)
 ```diff
-@@ -697,7 +697,7 @@ public function test_an_invalid_decision_fails_instead_of_re_suspending_forever(
-             $this->fail('An invalid decision must not resume the agent');
-         } catch (EvaluationException $exception) {
-             $this->assertSame(
--                "The approval policy returned an invalid resume payload: A decision must be 'approve', 'reject', or ['reject', reason].",
-+                "The approval policy returned an invalid resume payload: A decision must be 'approve', 'reject', ['reject', reason] or 'cancel'.",
-                 $exception->getMessage()
-             );
+@@ -7,7 +7,9 @@
+ use Generator;
+ use NeuronAI\Chat\Messages\AssistantMessage;
+ use NeuronAI\Chat\Messages\ContentBlocks\ReasoningContent;
++use NeuronAI\Chat\Messages\ContentBlocks\TextContent;
+ use NeuronAI\Chat\Messages\Stream\Chunks\ReasoningChunk;
++use NeuronAI\Chat\Messages\Stream\Chunks\TextChunk;
+ use NeuronAI\HttpClient\HttpClientInterface;
+ use NeuronAI\Providers\OpenAI\OpenAI;
+ 
+@@ -39,56 +41,29 @@ protected function enrichMessage(AssistantMessage $message, ?array $response = n
+     }
+ 
+     /**
+-     * Process DashScope-specific delta content for tool calls (reasoning_content).
+-     * Accumulates metadata and yields ReasoningChunk for real-time streaming.
++     * DashScope thinking models stream reasoning and answer side by side in every delta,
++     * with the inactive field carried as an empty string. Reasoning goes first so that
++     * the reasoning block stays ahead of the answer's text block in the final message.
++     * Content deltas with an empty string are skipped — they otherwise yield empty
++     * TextChunks and accumulate empty text blocks that DashScope would echo back on
++     * the next request as {"type":"text","text":""}.
+      *
+-     * @return Generator
+-     */
+-    protected function processToolCallDelta(array $choice): Generator
+-    {
+-        yield from parent::processToolCallDelta($choice);
+-
+-        if (isset($choice['delta']['reasoning_content'])) {
+-            $reasoningContent = $choice['delta']['reasoning_content'];
+-
+-            $this->streamState->accumulateMetadata('reasoning_content', $reasoningContent);
+-            $this->streamState->updateContentBlock(
+-                -1,
+-                new ReasoningContent($reasoningContent)
+-            );
+-
+-            if ($reasoningContent !== '') {
+-                yield new ReasoningChunk($this->streamState->messageId(), $reasoningContent);
+-            }
+-        }
+-    }
+-
+-    /**
+-     * Process DashScope-specific delta content for assistant messages (reasoning_content).
+-     * Accumulates metadata and yields ReasoningChunk for real-time streaming.
+-     *
+-     * @return Generator
++     * @return Generator<\NeuronAI\Chat\Messages\Stream\Chunks\StreamChunk>
+      */
+     protected function processContentDelta(array $choice): Generator
+     {
+-        // Process the formal answer (content) first — this is the parent behaviour.
+-        // DashScope always sends both content and reasoning_content in every delta,
+-        // with one of them being an empty string. We must let the parent run
+-        // regardless of reasoning_content presence so that TextChunk is yielded.
+-        yield from parent::processContentDelta($choice);
+-
+-        if (isset($choice['delta']['reasoning_content'])) {
+-            $reasoningContent = $choice['delta']['reasoning_content'];
++        $reasoning = $choice['delta']['reasoning_content'] ?? '';
+ 
+-            $this->streamState->accumulateMetadata('reasoning_content', $reasoningContent);
+-            $this->streamState->updateContentBlock(
+-                -1,
+-                new ReasoningContent($reasoningContent)
+-            );
++        if ($reasoning !== '') {
++            // Index -1 keeps reasoning ahead of the answer's text block
++            $this->streamState->updateContentBlock(-1, new ReasoningContent($reasoning));
++            yield new ReasoningChunk($this->streamState->messageId(), $reasoning);
++        }
+ 
+-            if ($reasoningContent !== '') {
+-                yield new ReasoningChunk($this->streamState->messageId(), $reasoningContent);
+-            }
++        $content = $choice['delta']['content'] ?? null;
++        if ($content !== null && $content !== '') {
++            $this->streamState->updateContentBlock($choice['index'] ?? 0, new TextContent($content));
++            yield new TextChunk($this->streamState->messageId(), $content);
          }
+     }
+ }
+```
+
+**File**: `tests/Providers/Alibaba/AlibabaReasoningStreamTest.php` (modified, +106/-11)
+```diff
+@@ -4,11 +4,17 @@
+ 
+ namespace NeuronAI\Tests\Providers\Alibaba;
+ 
++use NeuronAI\Chat\Messages\ContentBlocks\ReasoningContent;
++use NeuronAI\Chat\Messages\ContentBlocks\TextContent;
++use NeuronAI\Chat\Messages\Stream\Chunks\ReasoningChunk;
+ use NeuronAI\Chat\Messages\Stream\Chunks\StreamChunk;
+ use NeuronAI\Chat\Messages\Stream\Chunks\TextChunk;
++use NeuronAI\Chat\Messages\Stream\Chunks\ToolArgumentChunk;
++use NeuronAI\Chat\Messages\ToolCallMessage;
+ use NeuronAI\Chat\Messages\UserMessage;
+ use NeuronAI\Providers\Alibaba\DashScopeOpenAI;
+ use NeuronAI\Tests\Support\ReasoningStreamAssertions;
++use NeuronAI\Tests\Tools\Stub\ToolStub;
+ use PHPUnit\Framework\Attributes\DataProvider;
+ use PHPUnit\Framework\TestCase;
+ 
+@@ -22,10 +28,9 @@ class AlibabaReasoningStreamTest extends TestCase
+     use ReasoningStreamAssertions;
+ 
+     /**
+-     * DashScope sends both reasoning_content and content in every delta: the
+-     * empty one carries an empty string. Both must be streamed — reasoning as
+-     * ReasoningChunk, the formal answer as TextChunk — and accumulated into
+-     * the final message without one shadowing the other.
++     * DashScope sends both reasoning_content and content in every delta, with the
++     * inactive field as an empty string. Both channels must be streamed correctly
++     * and accumulate into the final message without shadowing one another.
+      *
+      * @param string[] $fragments
+      * @param string[] $expected
+@@ -41,27 +46,117 @@ public function test_reasoning_and_content_are_both_streamed(array $fragments, a
+         $provider = new DashScopeOpenAI('test', 'model', httpClient: $this->streamClient($this->sse($events)));
+         [$chunks, $message] = $this->consumeReasoningStream($provider->stream(new UserMessage('Question')), $expected);
+ 
+-        $text = array_values(array_filter($chunks, fn (StreamChunk $chunk): bool => $chunk instanceof TextChunk && $chunk->content !== ''));
+-        $this->assertSame(['Answer'], array_map(fn (TextChunk $chunk): string => $chunk->content, $text));
++        // No empty TextChunks anywhere — reasoning deltas carry content: "" which we skip
++        $emptyText = array_values(array_filter($chunks, fn (StreamChunk $chunk): bool => $chunk instanceof TextChunk && $chunk->content === ''));
++        $this->assertSame([], $emptyText);
++
++        // Exactly one non-empty TextChunk for the final answer
++        $textChunks = array_values(array_filter($chunks, fn (StreamChunk $chunk): bool => $chunk instanceof TextChunk));
++        $this->assertSame(['Answer'], array_map(fn (TextChunk $chunk): string => $chunk->content, $textChunks));
+ 
+         $this->assertSame('Answer', $message->getContent());
+-        $this->assertSame(implode('', $fragments), $message->getReasoning()?->content);
+-        $this->assertCount(2, $message->getContentBlocks());
++
++        // Empty reasoning fragments are skipped; a fully-empty sequence leaves
++        // no reasoning block on the final message. `?:` would treat '0' as empty,
++        // so we compare against '' explicitly.
++        $nonEmptyReasoning = implode('', array_filter($fragments, fn (string $f): bool => $f !== ''));
++        $expectedReasoning = $nonEmptyReasoning !== '' ? $nonEmptyReasoning : null;
++        $this->assertSame($expectedReasoning, $message->getReasoning()?->content);
++
++        // When there is reasoning, we also have the text block — otherwise just text.
++        $this->assertCount($expectedReasoning !== null ? 2 : 1, $message->getContentBlocks());
++
+         foreach ($chunks as $chunk) {
+             $this->assertSame($message->getId(), $chunk->messageId);
+         }
+     }
+ 
+-    public function test_absent_reasoning_delegates_to_parent_text(): void
++    /**
++     * The reasoning block (index -1) must come before the text block (index 0)
++     * in the accumulated blocks array so the final AssistantMessage renders
++     * thinking ahead of the answer.
++     */
++    public function test_reasoning_block_precedes_text_block(): void
++    {
++        $events = [
++            ['id' => 'msg-test', 'choices' => [['index' => 0, 'delta' => ['reasoning_content' => 'think', 'content' => '']]]],
++            ['id' => 'msg-test', 'choices' => [['index' => 0, 'delta' => ['reasoning_content' => '', 'content' => 'Answer'], 'finish_reason' => 'stop']], 'usage' => ['prompt_tokens' => 3, 'completion_tokens' => 4]],
++        ];
++        $provider = new DashScopeOpenAI('test', 'model', httpClient: $this->streamClient($this->sse($events)));
++        [, $message] = $this->consumeReasoningStream($provider->stream(new UserMessage('Question')), ['think']);
++
++        $blocks = $message->getContentBlocks();
++        $this->assertInstanceOf(ReasoningContent::class, $blocks[0]);
++        $this->assertInstanceOf(TextContent::class, $blocks[1]);
++    }
++
++    /**
++     * A tool-call turn never has a reasoning block attached, even when the
++     * deltas carry reasoning_content: "" alongside the tool_calls array.
++     * Tool-call
 ```
 
 ---
 
-### Incident Patch 2: `9cd363c9` (2026-12-13)
-**Commit Message**: support canceling tool in pending approval
+### Incident Patch 2: `72f6a142` (2026-12-16)
+**Commit Message**: Merge pull request #719 from jszsl001/4.x(fix)
 
-**File**: `skills/neuron-agent/SKILL.md` (modified, +4/-3)
-```diff
-@@ -668,13 +668,14 @@ expired, which a plain `run()` would supersede instead.
- A **pending approval** does lock the thread: a `chat()` while the run is
- suspended throws `RunInFlightException`, whose `interrupt` property carries the
- pending `ApprovalRequest`. Catch it
--to re-render the pending decision, and settle it with `submitApprovalDecisions($decisions)`
--(decline decisions are the cancel path).
-+to re-render the pending decision, and settle it with `submitApprovalDecisions($decisions)`,
-+or end the turn without another model call with `cancelToolCalls()->run()`, for a
-+Cancel button or a client that drops the task (see **neuron-tool-approval**).
- 
- `abandon()` discards an eligible paused, failed, or dead run without starting
- another and returns `false` when none exists. Agent refuses abandonment while
- the run waits for a tool call's approval or deferred result. Settle that call
--first, or use `resetConversation()` to abandon the run and clear chat history.
-+first, end the turn with `cancelToolCalls()`, or use `resetConversation()` to abandon the run and clear chat history.
- Reset bypasses that check,
- but still respects live execution leases and retained-completion guards.
- 
-```
+fix(Alibaba): stream TextChunk alongside ReasoningChunk in DashScopeO…
 
-**File**: `skills/neuron-frontend-integration/SKILL.md` (modified, +2/-0)
+**File**: `src/Providers/Alibaba/DashScopeOpenAI.php` (modified, +24/-11)
 ```diff
-@@ -208,6 +208,8 @@ Map the eager failures to statuses the client can act on:
- | AG-UI `resume[]` resolved with a result map, for the reloaded frontend wait | `AGUIInputTranslator` | The results of the pending calls |
- | AG-UI `resume[]` cancelled, for the reloaded frontend wait | `AGUIInputTranslator` | An error result for every pending call |
+@@ -7,7 +7,9 @@
+ use Generator;
+ use NeuronAI\Chat\Messages\AssistantMessage;
+ use NeuronAI\Chat\Messages\ContentBlocks\ReasoningContent;
++use NeuronAI\Chat\Messages\ContentBlocks\TextContent;
+ use NeuronAI\Chat\Messages\Stream\Chunks\ReasoningChunk;
++use NeuronAI\Chat\Messages\Stream\Chunks\TextChunk;
+ use NeuronAI\HttpClient\HttpClientInterface;
+ use NeuronAI\Providers\OpenAI\OpenAI;
  
-+An AG-UI `cancelled` resume is a decline: the run goes on and the model answers. A Cancel button that ends the turn without another model call posts to an endpoint that calls `cancelToolCalls()->run()` (see **neuron-tool-approval**).
-+
- ### Reloading an AG-UI conversation
- 
- A reloaded page rebuilds its client from storage. `AGUIAdapter::hydrate()` returns what the client held when the live stream ended: `messages` for `initialMessages`, `interrupts` for `pendingInterrupts`.
-```
-
-**File**: `skills/neuron-tool-approval/SKILL.md` (modified, +44/-9)
-```diff
-@@ -1,13 +1,13 @@
- ---
- name: neuron-tool-approval
--description: Implement human-in-the-loop tool approval flows with Neuron AI agents — gating risky tools behind approve/deny decisions, rendering approval UIs from chat history, submitting decisions, and building a single endpoint that handles both conversation turns and approval continuations. Use this skill whenever the user mentions tool approval, human in the loop (HITL), approve/deny actions, pending approvals, confirming dangerous tool calls, resuming a suspended agent, or building the UI side of an approval workflow.
-+description: Implement human-in-the-loop tool approval flows with Neuron AI agents — gating risky tools behind approve/deny decisions, rendering approval UIs from chat history, submitting decisions, canceling a turn that waits for them, and building a single endpoint that handles both conversation turns and approval continuations. Use this skill whenever the user mentions tool approval, human in the loop (HITL), approve/deny actions, pending approvals, confirming dangerous tool calls, resuming a suspended agent, a Cancel button on a pending approval, canceling a task that waits for input (A2A CancelTask), cancelToolCalls(), or building the UI side of an approval workflow.
- ---
- 
- # Neuron AI Tool Approval
- 
- This skill helps you gate agent tool execution behind human approval and build the application around it: the server endpoint, the UI, and the decision round trip.
- 
--Use `Agent::submitApprovalDecisions($decisions)` for tool approval and `Agent::submitToolResults($results)` for deferred tool results. Both accept maps keyed by tool call ID and stage a continuation; finish with `run()` for an `AgentState` or `events()` for a stream.
-+Use `Agent::submitApprovalDecisions($decisions)` for tool approval and `Agent::submitToolResults($results)` for deferred tool results. Both accept maps keyed by tool call ID and stage a continuation; finish with `run()` for an `AgentState` or `events()` for a stream. `Agent::cancelToolCalls()` stages the end of a turn waiting on either, without another model call.
- 
- ## The Mental Model
- 
-@@ -176,13 +176,14 @@ A client that renders from the message list (the JSON above, or Vercel `approval
- 
- ## Submitting Decisions
- 
--Decisions travel as a plain map keyed by `callId`. Three value forms are accepted; `submitApprovalDecisions()` rejects other values before execution:
-+Decisions travel as a plain map keyed by `callId`. Four value forms are accepted; `submitApprovalDecisions()` rejects other values before execution:
- 
- | You send | Meaning | What the model eventually sees |
- |---|---|---|
- | `"approve"` | Run the tool | The tool's real output. Approvals are bare — no comment channel. |
- | `"reject"` | Skip the tool | The rejection template with "No specific instruction provided." |
- | `["reject", "your reason"]` | Skip, with feedback | The rejection template with your reason verbatim. |
-+| `"cancel"` | End the turn: no tool of the batch runs, the model is not called | On the next turn, "The call was canceled before it ran." for every call of the batch. See [Canceling a Turn](#canceling-a-turn). |
- 
- The rejection template delivered as the tool result:
- 
-@@ -263,16 +264,50 @@ Treat `message` and `decisions` as mutually exclusive in the request body (400 i
- 
- A pending decision has no clock of its own: a suspended run holds no lease, so
- the approval can arrive minutes or days later unless the request carries an
--`expiresAt`. Cancelling is a decline: deliver `reject` decisions and the model
--gets the rejection template as the tool result. `abandon()` refuses while an
--approval is pending, because the next turn would answer the pre-suspend tool call
--with an interruption error instead of the user's decision; `resetConversation()`
--wipes the history and frees the thread instead.
-+`expiresAt`. To end the turn instead of deciding, see [Canceling a Turn](#canceling-a-turn).
-+`abandon()` refuses while an approval is pending, because the next turn would
-+answer the pre-suspend tool call with an interruption error instead of the user's
-+decision; `resetConversation()` wipes the history and frees the thread instead.
- 
--Approving a deferred tool authorizes its execution; it does not provide its result. When the frontend has executed the approved calls, send their outcomes with `submitToolResults(['call_123' => ['result' => $value]])->run()` (or `events()`). Each result entry contains exactly one `result` value or `error` string, and partial results are retained.
-+Approving a deferred tool authorizes its execution; it does not provide its result. When the frontend has executed the approved calls, send their outcomes with `submitToolResults(['call_123' => ['result' => $value]])->run()` (or `events()`). Each result entry contains exactly one `result` value or `error` string, and partial results are retained. `cancelToolCalls()` ends that wait too.
- 
- For streaming, a new message uses `stream($message)`; an approval continu
-```
-
-**File**: `src/Agent/AGENTS.md` (modified, +5/-3)
-```diff
-@@ -199,6 +199,8 @@ The persisted interruption is authoritative for the current UI request. The pre-
- 
- `submitApprovalDecisions()` and `submitToolResults()` validate against the current persisted request and return a `PendingExecution` holding the bound Agent and run/attempt fences. Chain `->run()` or `->events()` to consume the response. Each submission owns its immutable request; creating another submission cannot overwrite it. They require neither an event name nor an interruption ID. Missing runs, unmatched call IDs and invalid payloads fail before execution. A concurrent continuation invalidates that snapshot. For raw AG-UI, Vercel or custom transport payloads, use inherited `submitInputs($payload, $translator)`; see `Frontend/README.md`.
- 
-+`cancelToolCalls()` ends a turn that waits for approvals or external results without calling the model again, for a chat UI's Cancel button or an agent-to-agent cancel (A2A `CancelTask`); a decline (`reject`, or error results) is the path where the model answers. It answers every call of the pending request with `'cancel'`, a value both native vocabularies accept, and a `'cancel'` wins over the other approval decisions of its delivery. `ToolNode` gives every call of the batch its `canceledResult()`: none has run, since the gate holds them all until every decision is in. `AwaitToolResultsNode` gives it to the calls still waiting and keeps the results already delivered, those sent with the cancel included. Both write the batch's result message and return `StopEvent`, so output nodes do not run, the run completes and the thread is free; the next turn finds the batch answered and only closes it with `interruptedAnswer()`. The returned `PendingExecution` is fenced like a submission: when decisions and a cancel race, the first to run wins, and a run already executing refuses the cancel.
-+
- ## Tool run limits
- 
- `toolMaxRuns()` bounds logical tool calls across one complete agent run, including approval pauses and external execution waits. A tool's `getMaxRuns()` overrides the agent limit, and `getRunKey()` selects which counter it consumes. Rejected approvals consume no slot; a call settled during recovery remains the same logical call.
-@@ -237,7 +239,7 @@ Each entry has exactly one `result` (a JSON-compatible value) or `error` (a stri
- 
- The dispatched batch remains valid even if its definitions are absent from the resumed agent. Re-supply dynamically offered tools only when they should remain available for **future** model calls. Client schemas and results are untrusted inputs to the model context; applications must authorize the thread and the capabilities they expose.
- 
--The default wait has no deadline. A customized `AwaitToolResultsNode::buildRequest()` can supply a `ToolResultsRequest` deadline (memoize its initial value so partial resumes do not extend it). Workflow's normal expiry continuation settles only the outstanding calls as error results; scheduling that continuation remains the application's responsibility. `abandon()` refuses while the run waits for these results; submit error outcomes or explicitly reset the conversation.
-+The default wait has no deadline. A customized `AwaitToolResultsNode::buildRequest()` can supply a `ToolResultsRequest` deadline (memoize its initial value so partial resumes do not extend it). Workflow's normal expiry continuation settles only the outstanding calls as error results; scheduling that continuation remains the application's responsibility. `abandon()` refuses while the run waits for these results; submit error outcomes so the model answers, end the turn with `cancelToolCalls()`, or explicitly reset the conversation.
- 
- Use `submitToolResults($results)` for native result maps, including results sent by a custom frontend. Raw AG-UI and Vercel envelopes use their protocol translators through `submitInputs()`; do not pass a messages/parts envelope to the native methods. Use the durable suspension request as the dispatch boundary; a live stream chunk alone does not prove suspension has committed.
- 
-@@ -278,10 +280,10 @@ Agent is unbound, so bind before graph export too.
- 
- One live run per thread has these consequences:
- 
--- A new `chat()` while a run is suspended on the thread is refused with `RunInFlightException`, carrying the pending `ApprovalRequest`; settle it first. The thread stays locked until the full decision set is delivered.
-+- A new `chat()` while a run is suspended on the thread is refused with `RunInFlightException`, carrying the pending `ApprovalRequest`; settle it first. The thread stays locked until the full decision set is delivered or `cancelToolCalls()` ends the turn.
- - A *failed* turn does not lock the thread: the next `chat()` supersedes the dead generation, while plain `run()` or `events()` recovers it reusing every memoized step (a long tool loop is not re-billed). A turn that failed partway left its question, a tool call without a result, or tool results without an answer at the history tail; the 
-```
-
-**File**: `src/Agent/Agent.php` (modified, +32/-4)
-```diff
-@@ -9,6 +9,7 @@
- use NeuronAI\Agent\Events\AgentStartEvent;
- use NeuronAI\Agent\Interrupt\ApprovalRequest;
- use NeuronAI\Agent\Interrupt\ApprovalTranslator;
-+use NeuronAI\Agent\Interrupt\ToolResultsRequest;
- use NeuronAI\Agent\Interrupt\ToolResultsTranslator;
- use NeuronAI\Agent\Nodes\AwaitToolResultsNode;
- use NeuronAI\Agent\Nodes\ChatNode;
-@@ -31,6 +32,7 @@
- use NeuronAI\Exceptions\WorkflowException;
- use NeuronAI\Agent\Interrupt\Action;
- use NeuronAI\Tools\ProviderToolInterface;
-+use NeuronAI\Tools\ToolCall;
- use NeuronAI\Tools\ToolInterface;
- use NeuronAI\Tools\ToolRegistry;
- use NeuronAI\Tools\Toolkits\ToolkitInterface;
-@@ -43,6 +45,7 @@
- use NeuronAI\Workflow\WorkflowStatus;
- use Throwable;
- 
-+use function array_fill_keys;
- use function array_filter;
- use function array_map;
- use function array_merge;
-@@ -297,9 +300,9 @@ public function resetConversation(): static
- 
-     /**
-      * A run suspended on a tool call's approval or result already has the call in
--     * history. It must be settled before abandonment: the next run would otherwise
--     * answer the call with an interruption error instead of the decision or
--     * result the user is waiting to give.
-+     * history. It must be settled, or canceled with cancelToolCalls(), before
-+     * abandonment: the next run would otherwise answer the call with an
-+     * interruption error instead of the decision or result the user is waiting to give.
-      *
-      * @throws AgentException
-      * @throws ChatHistoryException
-@@ -312,7 +315,7 @@ public function abandon(?string $expectedRunId = null, ?int $expectedExecutionAt
-         if ($run?->status === WorkflowStatus::Suspended && end($messages) instanceof ToolCallMessage) {
-             throw new AgentException(
-                 'The run waits for a tool call to be approved or answered: settle it '
--                . 'with submitInputs() before abandoning the run.'
-+                . 'with submitInputs() before abandoning the run, or end the turn with cancelToolCalls().'
-             );
-         }
- 
-@@ -505,4 +508,29 @@ public function submitToolResults(array $results): PendingExecution
-     {
-         return $this->submitInputs($results, new ToolResultsTranslator());
+@@ -38,19 +40,30 @@ protected function enrichMessage(AssistantMessage $message, ?array $response = n
+         return $message;
      }
-+
+ 
 +    /**
-+     * End a turn that waits for a tool call's approval or external result, without
-+     * calling the model again: no call of the batch runs any more, the history
-+     * records each unsettled call as canceled, and the thread is free once the
-+     * returned execution has run.
++     * DashScope thinking models stream reasoning and answer side by side in every delta,
++     * with the inactive field carried as an empty string. Reasoning goes first so that
++     * the reasoning block stays ahead of the answer's text block in the final message.
++     * Content deltas with an empty string are skipped — they otherwise yield empty
++     * TextChunks and accumulate empty text blocks that DashScope would echo back on
++     * the next request as {"type":"text","text":""}.
 +     *
-+     * @return PendingExecution<AgentState>
-+     * @throws InputTranslationException
-+     * @throws WorkflowException
++     * @return Generator<\NeuronAI\Chat\Messages\Stream\Chunks\StreamChunk>
 +     */
-+    public function cancelToolCalls(): PendingExecution
-+    {
-+        $run = $this->inspect();
-+        $request = $run?->interrupt;
+     protected function processContentDelta(array $choice): Generator
+     {
+-        $reasoningContent = $choice['delta']['reasoning_content'] ?? null;
+-        if ($reasoningContent !== null) {
+-            $this->streamState->updateContentBlock(
+-                -1,
+-                new ReasoningContent($reasoningContent)
+-            );
+-            if ($reasoningContent !== '') {
+-                yield new ReasoningChunk($this->streamState->messageId(), $reasoningContent);
+-            }
+-        } else {
+-            yield from parent::processContentDelta($choice);
++        $reasoning = $choice['delta']['reasoning_content'] ?? '';
 +
-+        $callIds = match (true) {
-+            $request instanceof ApprovalRequest => array_map(static fn (Action $action): string => $action->id, $request->getActions()),
-+            $request instanceof ToolResultsRequest => array_map(static fn (ToolCall $call): string => (string) $call->getCallId(), $request->getToolCalls()),
-+            default => throw new InputTranslationException('The run does not wait for a tool call to be approved or answered: there is nothing to cancel.'),
-+        };
++        if ($reasoning !== '') {
++            // Index -1 keeps reasoning ahead of the answer's text block
++            $this->streamState->updateContentBlock(-1, new ReasoningContent($reasoning));
++            yield new ReasoningChunk($this->streamState->messageId(), $reasoning);
++        }
 +
-+        // Fenced on the run just read, like submitInputs(): a run that moved on refuses it.
-+        return new PendingExecution($this, ExecutionRequest::resume(array_fill_keys($callIds, 'cancel'), $run->runId, $run->executionAttempt));
-+    }
++        $content = $choice['delta']['content'] ?? null;
++        if ($content !== null && $content !== '') {
++            $this->streamState->updateContentBlock($choice['index'] ?? 0, new TextContent($content));
++            yield new TextChunk($this->streamState->messageId(), $content);
+         }
+     }
  }
 ```
 
-**File**: `src/Agent/Frontend/README.md` (modified, +4/-0)
+**File**: `tests/Providers/Alibaba/AlibabaReasoningStreamTest.php` (modified, +122/-11)
 ```diff
-@@ -118,6 +118,10 @@ requests, and takes precedence over mirrored message history. Cancellation omits
- the payload. Arbitrary wait cancellation and approval with edited arguments are
- unsupported; extend the translator to define those application-specific meanings.
+@@ -4,48 +4,159 @@
  
-+An AG-UI cancellation is a decline: the run goes on and the model answers. To end
-+the turn without another model call, the application calls `Agent::cancelToolCalls()`
-+from its own endpoint.
-+
- Full histories may include earlier tool cycles; only IDs belonging to the active
- requests or their accepted results are considered. Conflicting duplicate answers
- and changed accepted results fail. Partial tool results use the existing engine
-```
-
-**File**: `src/Agent/Interrupt/ApprovalRequest.php` (modified, +3/-1)
-```diff
-@@ -18,7 +18,9 @@
-  * to render and use its ID to address a resume payload; decisions travel
-  * inbound as a payload keyed by action id:
-  *
-- *   ['<callId>' => 'approve' | 'reject' | ['reject', $reason]]
-+ *   ['<callId>' => 'approve' | 'reject' | ['reject', $reason] | 'cancel']
-+ *
-+ * A 'cancel' ends the turn: no call of the batch runs and the model is not called again.
-  *
-  * The request is persisted while active. Its actions and all custom metadata
-  * must therefore remain portable values; live services and other runtime
-```
-
-**File**: `src/Agent/Interrupt/ApprovalTranslator.php` (modified, +2/-2)
-```diff
-@@ -23,12 +23,12 @@ class ApprovalTranslator extends ToolInputTranslator
-     public function translate(array $payload, InterruptRequest $request): array
+ namespace NeuronAI\Tests\Providers\Alibaba;
+ 
++use NeuronAI\Chat\Messages\ContentBlocks\ReasoningContent;
++use NeuronAI\Chat\Messages\ContentBlocks\TextContent;
++use NeuronAI\Chat\Messages\Stream\Chunks\ReasoningChunk;
++use NeuronAI\Chat\Messages\Stream\Chunks\StreamChunk;
++use NeuronAI\Chat\Messages\Stream\Chunks\TextChunk;
++use NeuronAI\Chat\Messages\Stream\Chunks\ToolArgumentChunk;
++use NeuronAI\Chat\Messages\ToolCallMessage;
+ use NeuronAI\Chat\Messages\UserMessage;
+ use NeuronAI\Providers\Alibaba\DashScopeOpenAI;
+ use NeuronAI\Tests\Support\ReasoningStreamAssertions;
++use NeuronAI\Tests\Tools\Stub\ToolStub;
+ use PHPUnit\Framework\Attributes\DataProvider;
+ use PHPUnit\Framework\TestCase;
+ 
+-use function count;
++use function array_filter;
++use function array_map;
++use function array_values;
+ use function implode;
+ 
+ class AlibabaReasoningStreamTest extends TestCase
+ {
+     use ReasoningStreamAssertions;
+ 
++    /**
++     * DashScope sends both reasoning_content and content in every delta, with the
++     * inactive field as an empty string. Both channels must be streamed correctly
++     * and accumulate into the final message without shadowing one another.
++     *
++     * @param string[] $fragments
++     * @param string[] $expected
++     */
+     #[DataProvider('reasoning_sequences')]
+-    public function test_reasoning_preserves_blocks_and_branch_precedence(array $fragments, array $expected): void
++    public function test_reasoning_and_content_are_both_streamed(array $fragments, array $expected): void
      {
-         foreach ($payload as $decision) {
--            if ($decision === 'approve' || $decision === 'reject') {
-+            if ($decision === 'approve' || $decision === 'reject' || $decision === 'cancel') {
-                 continue;
-             }
-             if (!is_array($decision) || !array_is_list($decision) || count($decision) !== 2
-                 || $decision[0] !== 'reject' || !is_string($decision[1])) {
--                throw new InputTranslationException("A decision must be 'approve', 'reject', or ['reject', reason].");
-+                throw new InputTranslationException("A decision must be 'approve', 'reject', ['reject', reason] or 'cancel'.");
-             }
+         $events = [];
+         foreach ($fragments as $fragment) {
+-            $events[] = ['id' => 'msg-test', 'choices' => [['index' => 0, 'delta' => ['reasoning_content' => $fragment, 'content' => 'Ignored']]]];
++            $events[] = ['id' => 'msg-test', 'choices' => [['index' => 0, 'delta' => ['reasoning_content' => $fragment, 'content' => '']]]];
          }
-         return $this->translateCalls($payload, $request, ApprovalRequest::class);
+-        $events[] = ['id' => 'msg-test', 'choices' => [['index' => 0, 'delta' => [], 'finish_reason' => 'stop']]];
++        $events[] = ['id' => 'msg-test', 'choices' => [['index' => 0, 'delta' => ['reasoning_content' => '', 'content' => 'Answer'], 'finish_reason' => 'stop']], 'usage' => ['prompt_tokens' => 3, 'completion_tokens' => 4]];
+         $provider = new DashScopeOpenAI('test', 'model', httpClient: $this->streamClient($this->sse($events)));
+         [$chunks, $message] = $this->consumeReasoningStream($provider->stream(new UserMessage('Question')), $expected);
+-        $this->assertCount(count($expected), $chunks);
+-        $this->assertCount(1, $message->getContentBlocks());
+-        $this->assertSame(implode('', $fragments), $message->getReasoning()?->content);
+-        $this->assertNull($message->getContent());
++
++        // No empty TextChunks anywhere — reasoning deltas carry content: "" which we skip
++        $emptyText = array_values(array_filter($chunks, fn (StreamChunk $chunk): bool => $chunk instanceof TextChunk && $chunk->content === ''));
++        $this->assertSame([], $emptyText);
++
++        // Exactly one non-empty TextChunk for the final answer
++        $textChunks = array_values(array_filter($chunks, fn (StreamChunk $chunk): bool => $chunk instanceof TextChunk));
++        $this->assertSame(['Answer'], array_map(fn (TextChunk $chunk): string => $chunk->content, $textChunks));
++
++        $this->assertSame('Answer', $message->getContent());
++
++        // Empty reasoning fragments are skipped; a fully-empty sequence leaves
++        // no reasoning block on the final message. `?:` would treat '0' as empty,
++        // so we compare against '' explicitly.
++        $nonEmptyReasoning = implode('', array_filter($fragments, fn (string $f): bool => $f !== ''));
++        $expectedReasoning = $nonEmptyReasoning !== '' ? $nonEmptyReasoning : null;
++        $this->assertSame($expectedReasoning, $message->getReasoning()?->content);
++
++        // When there is reasoning, we also have the text block — otherwise just text.
++        $this->assertCount($expectedReasoning !== null ? 2 : 1, $message->getContentBlocks());
++
+         foreach ($chunks as $chunk) {
+             $this->assertSame($message->getId(), $chunk->messageId);
+         }
+     }
+ 
+-    public function test_absent_reasoning_delegates_to_parent_text(): void
++    /**
++     * The reasoning block (index -1) must come before the text block (index 0)
++     * in the accumulated blocks array so the final AssistantMessage renders
++     * thinking ahead of the answer.
++     */
++    public function test_reasoning_block_precedes_text_block(): void
++    {
++        $events = [
++            ['id' => 'msg-test', 'choices' => [['index' => 0, 'delta' => ['reasoning_content' => 'think', 'content' => '']]]],
++            ['id' => 'msg-test', 'choices' => [['index' => 0, 'delta' => ['reasoning_content' => '', 'content' => 'Answer'], 'finish_reason' => 'stop']], 'usage' => ['prompt_tokens' => 3, 'completion_tokens' => 4]],
++        ];
++        $provider = new DashScopeO
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #722** (2026-12-15): Avoid copying remaining words when splitting long sentences (@evgeniyprosvirynGit)
+- **PR #721** (2026-12-15): Match class name (@Denitz)
+- **PR #720** (2026-12-15): Unused import (@Denitz)
+- **PR #719** (2026-12-16): fix(Alibaba): stream TextChunk alongside ReasoningChunk in DashScopeO… (@jszsl001)
+- **PR #718** (closed): docs: add Floo as a remote MCP server example (@pdonohoe02)
 - **PR #716** (2026-12-01): Bump the npm group with 10 updates (@dependabot[bot])
-- **PR #712** (2026-11-23): Send the Vertex OAuth token request through the provider's HTTP client (@aln-1)
-- **PR #710** (2026-11-17): End Streamable HTTP MCP sessions with DELETE on disconnect (@aln-1)
-- **PR #709** (2026-11-11): Bump the npm group with 9 updates (@dependabot[bot])
-- **PR #708** (2026-11-11): Bump docker/login-action from 4.7.0 to 4.8.0 in the github-actions group (@dependabot[bot])
-- **PR #707** (2026-11-05): Let installed packages add commands to the neuron CLI (@ilvalerione)
 
 ---
 
@@ -922,31 +1016,77 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. support canceling tool in pending approval
+## X. Alibaba): reorder DashScope reasoning/content streaming to ZAI pattern
 
 **RULE**:
-When implementing operations in `tests/Evaluation/Conversation/ConversationTest.php`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in neuron-core/neuron-ai. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/Providers/Alibaba/DashScopeOpenAI.php`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in neuron-core/neuron-ai. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `a9fcf596`: support canceling tool in pending approval. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `19fcb244`: Alibaba): reorder DashScope reasoning/content streaming to ZAI pattern. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing PHP data structures, boundary deserialization, API parsing, or resource lifecycles matching `tests/Evaluation/Conversation/ConversationTest.php`.
+Subsystems managing PHP data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/Providers/Alibaba/DashScopeOpenAI.php`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```php
 // Verified production-grade fix pattern:
-                "The approval policy returned an invalid resume payload: A decision must be 'approve', 'reject', ['reject', reason] or 'cancel'.",
+use NeuronAI\Chat\Messages\ContentBlocks\TextContent;
+use NeuronAI\Chat\Messages\Stream\Chunks\TextChunk;
+     * DashScope thinking models stream reasoning and answer side by side in every delta,
+     * with the inactive field carried as an empty string. Reasoning goes first so that
+     * the reasoning block stays ahead of the answer's text block in the final message.
+     * Content deltas with an empty string are skipped — they otherwise yield empty
+     * TextChunks and accumulate empty text blocks that DashScope would echo back on
+     * the next request as {"type":"text","text":""}.
+     * @return Generator<\NeuronAI\Chat\Messages\Stream\Chunks\StreamChunk>
+        $reasoning = $choice['delta']['reasoning_content'] ?? '';
+        if ($reasoning !== '') {
+            // Index -1 keeps reasoning ahead of the answer's text block
+            $this->streamState->updateContentBlock(-1, new ReasoningContent($reasoning));
+            yield new ReasoningChunk($this->streamState->messageId(), $reasoning);
+        }
+        $content = $choice['delta']['content'] ?? null;
+        if ($content !== null && $content !== '') {
+            $this->streamState->updateContentBlock($choice['index'
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```php
 // Induced defect failure mode:
-                "The approval policy returned an invalid resume payload: A decision must be 'approve', 'reject', or ['reject', reason].",
+     * Process DashScope-specific delta content for tool calls (reasoning_content).
+     * Accumulates metadata and yields ReasoningChunk for real-time streaming.
+     * @return Generator
+     */
+    protected function processToolCallDelta(array $choice): Generator
+    {
+        yield from parent::processToolCallDelta($choice);
+
+        if (isset($choice['delta']['reasoning_content'])) {
+            $reasoningContent = $choice['delta']['reasoning_content'];
+
+            $this->streamState->accumulateMetadata('reasoning_content', $reasoningContent);
+            $this->streamState->updateContentBlock(
+                -1,
+                new ReasoningContent($reasoningContent)
+            );
+
+            if ($reasoningContent !== '') {
+                yield new ReasoningChunk($this->streamState->messageId(), $reasoningContent);
+            }
+        }
+    }
+
+    /**
+     * Process DashScope-specific delta content for assistant messages (reasoning_content).
+     * Accumulates metadata and yields ReasoningChunk for real-time streaming.
+     *
+     * @return Generator
+        // Process the formal answer (content) first — this is the parent behaviour.
+        // DashScope always sends bo
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `a9fcf596` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `19fcb244` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

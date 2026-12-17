@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-17T07:08:38.281Z",
-  "total_cycles_completed": 18505,
-  "total_learnings_persisted": 18505,
-  "total_rules_promoted": 15747,
+  "last_updated": "2026-12-17T07:20:47.049Z",
+  "total_cycles_completed": 18508,
+  "total_learnings_persisted": 18508,
+  "total_rules_promoted": 15749,
   "history": [
-    {
-      "timestamp": "2026-12-16T15:52:23.754Z",
-      "repository": "prithivMLmods/Gender-Classifier-Mini",
-      "learningId": "learn-huggingface-prithivmlmods-gender-classifier-mini",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-16T15:52:30.484Z",
-      "repository": "maotoumao/MusicFree",
-      "learningId": "learn-github-maotoumao-musicfree",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-16T15:52:33.848Z",
-      "repository": "gardener/gardener",
-      "learningId": "learn-github-gardener-gardener",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-16T16:08:31.955Z",
       "repository": "openbmb/MiniCPM-OCR-1.0",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-17T07:08:38.281Z",
       "repository": "callstack/agent-device",
       "learningId": "learn-github-callstack-agent-device",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-17T07:20:32.828Z",
+      "repository": "laion/clap-htsat-fused",
+      "learningId": "learn-huggingface-laion-clap-htsat-fused",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-17T07:20:43.020Z",
+      "repository": "gocd/gocd",
+      "learningId": "learn-github-gocd-gocd",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-17T07:20:47.049Z",
+      "repository": "neuron-core/neuron-ai",
+      "learningId": "learn-github-neuron-core-neuron-ai",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

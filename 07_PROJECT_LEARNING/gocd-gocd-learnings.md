@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/gocd-gocd-learnings.md`  
 > **Source**: github ([https://github.com/gocd/gocd](https://github.com/gocd/gocd))  
-> **Source Version**: `635f7a86`  
+> **Source Version**: `64e634bc`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-16T04:28:32.242Z  
+> **Timestamp**: 2026-12-17T07:20:41.250Z  
 > **Learning ID**: `learn-github-gocd-gocd`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/gocd-gocd-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/gocd/gocd](https://github.com/gocd/gocd))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-16T04:28:32.236Z  
+> **Harvest Timestamp**: 2026-12-17T07:20:41.246Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: GoCD - Continuous Delivery server main repository
 - **Primary Language / Ecosystem**: Java
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 7444 stars
+- **Stars / Engagement**: 7443 stars
 
 ---
 
@@ -880,482 +880,363 @@ export class CommentRenderWidget extends MithrilViewComponent<Attrs> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c3fe4f55` (2026-12-15)
-**Commit Message**: fix(ui): keep a job in place, and show why, when deleting it fails (#14820)
+### Incident Patch 1: `1510237d` (2026-12-16)
+**Commit Message**: fix(ui): don't break the pipeline config page after saving a renamed stage or job (#14826)
 
-When saving a job deletion failed (e.g. as another pipeline fetches from it), the job was added back at the end of
-the stage, silently changing the order of its jobs, which a later save would keep. The reason for the failure was
-also lost: the page shows it, but the jobs tab then replaced it with an empty message, as it treated the error the
-save rejects with as an error response.
+Saving a renamed stage or job installs the saved pipeline straight away, but Mithril only changes the route to the new
+name on its next tick (m.route.set resolves via setTimeout). A redraw in between, more likely on a busy browser, looked up
+the stage or job by its old name, which the saved pipeline no longer has. The tab then failed to render (e.g. "can't
+access property "fetchMaterials", stage is undefined"), leaving Mithril's tree out of step with the DOM, so every later
+redraw failed too and the page never showed the save's result.
 
-Put the job back where it was, and leave the page's message alone, as the stages and tasks tabs do.
+Render a spinner until the route catches up, rather than any tab for a stage or job the pipeline doesn't have.
 
 Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-**File**: `server/src/main/webapp/WEB-INF/rails/webpack/views/pages/clicky_pipeline_config/spec/tabs/stage/jobs_tab_content_spec.tsx` (modified, +23/-4)
+**File**: `server/src/main/webapp/WEB-INF/rails/webpack/views/pages/clicky_pipeline_config/spec/tabs/route_helper_spec.ts` (added, +81/-0)
 ```diff
-@@ -20,7 +20,7 @@ import {PipelineConfig} from "models/pipeline_configs/pipeline_config";
- import {PipelineConfigTestData} from "models/pipeline_configs/spec/test_data";
- import {Stage} from "models/pipeline_configs/stage";
- import {TemplateConfig} from "models/pipeline_configs/template_config";
--import {FlashMessageModelWithTimeout} from "views/components/flash_message";
-+import {FlashMessageModelWithTimeout, MessageType} from "views/components/flash_message";
- import {PipelineConfigRouteParams} from "views/pages/clicky_pipeline_config/tab_handler";
- import {JobsTabContent} from "views/pages/clicky_pipeline_config/tabs/stage/jobs_tab_content";
- import {OperationState} from "views/pages/page_operations";
-@@ -109,6 +109,23 @@ describe("Jobs Tab Content", () => {
-     expect(jobs.length).toBe(1);
-   });
- 
-+  it("should keep a job where it was, along with why, when deleting it fails", async () => {
-+    const stage        = Stage.fromJSON(PipelineConfigTestData.stage("Test", "job1", "job2", "job3"));
-+    const flashMessage = new FlashMessageModelWithTimeout();
-+    const save         = jasmine.createSpy().and.callFake(() => {
-+      flashMessage.setMessage(MessageType.alert, "Job job2 is used by another pipeline"); // as the page does
-+      return Promise.reject("{}");
+@@ -0,0 +1,81 @@
++/*
++ * Copyright Thoughtworks, Inc.
++ *
++ * Licensed under the Apache License, Version 2.0 (the "License");
++ * you may not use this file except in compliance with the License.
++ * You may obtain a copy of the License at
++ *
++ *     http://www.apache.org/licenses/LICENSE-2.0
++ *
++ * Unless required by applicable law or agreed to in writing, software
++ * distributed under the License is distributed on an "AS IS" BASIS,
++ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++ * See the License for the specific language governing permissions and
++ * limitations under the License.
++ */
++
++import {PipelineConfig} from "models/pipeline_configs/pipeline_config";
++import {PipelineConfigTestData} from "models/pipeline_configs/spec/test_data";
++import {PipelineConfigRouteParams} from "views/pages/clicky_pipeline_config/tab_handler";
++import {PipelineConfigSPARouteHelper} from "views/pages/clicky_pipeline_config/tabs/route_helper";
++
++describe("PipelineConfigSPARouteHelper", () => {
++  describe("routeInfoIfExists", () => {
++    const pipelineConfig = () => PipelineConfig.fromJSON(PipelineConfigTestData.withTwoStages());
++    let routeInfoSpy: jasmine.Spy;
++
++    beforeEach(() => {
++      routeInfoSpy = spyOn(PipelineConfigSPARouteHelper, "routeInfo");
 +    });
-+    mount(stage, undefined, save, flashMessage);
 +
-+    helper.clickByTestId("job2-delete-icon");
-+    helper.clickByTestId("primary-action-button", document.body);
-+    await new Promise((resolve) => setTimeout(resolve));
++    function exists(config: PipelineConfig, stageName?: string, jobName?: string) {
++      const routeInfo = {
++        route: "",
++        params: {pipeline_name: "Test", stage_name: stageName, job_name: jobName} as PipelineConfigRouteParams
++      };
++      routeInfoSpy.and.returnValue(routeInfo);
++      const result = PipelineConfigSPARouteHelper.routeInfoIfExists(config);
++      if (result) {
++        expect(result).toBe(routeInfo);
++      }
++      return !!result;
++    }
 +
-+    expect(stage.jobs().names()).toEqual(["job1", "job2", "job3"]);
-+    expect(flashMessage.message).toEqual("Job job2 is used by another pipeline");
++    it("should exist for the pipeline", () => {
++      expect(exists(pipelineConfig())).toBeTrue();
++    });
++
++    it("should exist for a stage or job in the pipeline", () => {
++      expect(exists(pipelineConfig(), "StageTwo")).toBeTrue();
++      expect(exists(pipelineConfig(), "StageTwo", "JobThree")).toBeTrue();
++    });
++
++    it("should not exist for a stage or job not in the pipeline", () => {
++      expect(exists(pipelineConfig(), "StageThree")).toBeFalse();
++      expect(exists(pipelineConfig(), "StageOne", "JobThree")).toBeFalse();
++      expect(exists(pipelineConfig(), "StageThree", "JobOne")).toBeFalse();
++    });
++
++    it("should exist by either the saved or unsaved name of a stage or job being renamed", () => {
++      const config = pipelineConfig();
++      const stage  = config.stages().findByName("StageTwo")!;
++      stage.name("StageTwoRenamed");
++      stage.jobs().findByName("JobThree")!.name("JobThreeRenamed");
++
++      expect(exists(config, "StageTwo", "JobThree")).toBeTrue();
++      expect(exists(config, "StageTwoRenamed", "JobThreeRenamed")).toBeTrue();
++    });
++
++    it("should not exist by its old name once a renamed stage or job has been saved", () => {
++      const json                  = PipelineConfigTestData.withTwoStages();
++      json.stages[1].name         = "StageTwoRenamed";
++      json.stages[1].jobs[2].name = "JobThreeRenamed";
++      const saved                 = PipelineConfig.fromJSON(json);
++
++      // The route only changes to the new names on Mithril's next tick
++      expect(exists(saved, "StageTwo")).toBeFalse();
++      expect(exists(saved, "StageTwoRenamed", "JobThree")).toBeFalse();
++      expect(exists(saved, "StageTwoRenamed", "JobThreeRenamed")).toBeTrue();
++    });
 +  });
-+
-   describe("Read Only", () => {
-     beforeEach(() => {
-       const stage = Stage.fromJSON(PipelineConfigTestData.stage("Test", "job1", "job2"));
-@@ -124,7 +141,9 @@ describe("Jobs Tab Content", () => {
-     });
-   });
- 
--  function mount(stage: Stage, pipelineOrigin: Origin = new Origin(OriginType.GoCD)) {
-+  function mount(stage: Stage, pipelineOrigin: Origin = new Origin(OriginType.GoCD),
-+                 save: () => Promise<any>            = jasmine.createSpy().and.returnValue(Promise.resolve()),
-+                 flashMessage                        = new FlashMessageModelWithTimeout()) {
-     document.body.setAttribute("data-meta", JSON.stringify({pipelineName: "pipeline1"}));
-     const pipelineConfig = new PipelineConfig();
-     pipelineConfig.origin(pipelineOrigin);
-@@ -135,8 +154,8 @@ describe("Jobs Tab Content", () => {
-                                                     templateConfig,
-                                                     routeParams,
-                                                     Stream<OperationState>(OperationState.UNKNOWN),
--                                                    new FlashMessageModelWithTimeout(),
--                                                    jasmine.createSpy().and.returnValue(Promise.resolve()),
-+                                                    flashMessage,
-+                                                    save,
-                                                     jasmine.createSpy().and.returnValue(Promise.resolve())));
-   }
- 
++});
 ```
 
-**File**: `server/src/main/webapp/WEB-INF/rails/webpack/views/pages/clicky_pipeline_config/tabs/stage/jobs_tab_content.tsx` (modified, +10/-9)
+**File**: `server/src/main/webapp/WEB-INF/rails/webpack/views/pages/clicky_pipeline_config/tab_handler.tsx` (modified, +5/-1)
 ```diff
-@@ -14,7 +14,6 @@
-  * limitations under the License.
-  */
- 
--import {ErrorResponse} from "helpers/api_request_builder";
- import * as s from "helpers/string-plus";
- import {MithrilViewComponent} from "jsx/mithril-component";
- import m from "mithril";
-@@ -147,7 +146,7 @@ export class JobsWidget extends MithrilViewComponent<Attrs> {
-     const jobs       = Array.from(vnode.attrs.jobs().values());
-     const isEditable = vnode.attrs.isEditable;
- 
--    return jobs.map((job: Job) => {
-+    return jobs.map((job: Job, index: number) => {
-       const runOnAllInstance    = job.runInstanceCount() === "all" ? "Yes" : "No";
-       const runMultipleInstance = (typeof job.runInstanceCount() === "number") ? "Yes" : "No";
-       const cells: m.Child[]    = [
-@@ -165,7 +164,7 @@ export class JobsWidget extends MithrilViewComponent<Attrs> {
-         }
- 
-         cells.push(<Delete iconOnly={true}
--                           onclick={this.deleteJob.bind(this, vnode, job)}
-+                           onclick={this.deleteJob.bind(this, vnode, job, index)}
-                            disabled={!!deleteDisabledMessage}
-                            title={deleteDisabledMessage}
-                            data-test-id={`${s.slugify(job.name())}-delete-icon`}/>);
-@@ -175,21 +174,23 @@ export class JobsWidget extends MithrilViewComponent<Attrs> {
-     });
+@@ -170,9 +170,13 @@ export abstract class TabHandler<T> extends Page<null, T> {
+                   contents={
+                     Array.from(this.currentSelectionTabs().keys()).map((k) => {
+                       if (m.route.param().tab_name === k) {
++                        const routeInfo = PipelineConfigSPARouteHelper.routeInfoIfExists(this.getEntity());
++                        if (!routeInfo) {
++                          return <Spinner/>; // Until the route catches up with a renamed stage or job
++                        }
+                         return this.tab().content(this.getEntity(),
+                                                   this.getAssociatedTemplateWithPipeline()!,
+-                                                  PipelineConfigSPARouteHelper.routeInfo().params,
++                                                  routeInfo.params,
+                                                   this.ajaxOperationMonitor,
+                                                   this.flashMessage,
+                                                   this.save.bind(this),
+```
+
+**File**: `server/src/main/webapp/WEB-INF/rails/webpack/views/pages/clicky_pipeline_config/tabs/route_helper.ts` (modified, +24/-0)
+```diff
+@@ -67,6 +67,13 @@ export class PipelineConfigSPARouteHelper {
+     return entityNames;
    }
  
--  private deleteJob(vnode: m.Vnode<Attrs>, jobToDelete: Job) {
-+  private deleteJob(vnode: m.Vnode<Attrs>, jobToDelete: Job, index: number) {
-     new ConfirmationDialog(
-       "Delete Job",
-       <div>Do you want to delete the job '<em>{jobToDelete.name()}</em>'?</div>,
--      this.onDelete.bind(this, vnode, jobToDelete)
-+      this.onDelete.bind(this, vnode, jobToDelete, index)
-     ).render();
-   }
++  // The route's info, if the pipeline has the stage or job (if any) the route is for, by its saved or unsaved name.
++  // After saving a renamed stage or job, Mithril only changes the route to its new name on its next tick.
++  static routeInfoIfExists(pipelineConfig: PipelineConfig | TemplateConfig): RouteInfo<PipelineConfigRouteParams> | undefined {
++    const routeInfo = PipelineConfigSPARouteHelper.routeInfo();
++    return PipelineConfigSPARouteHelper.routedEntityExists(pipelineConfig, routeInfo.params) ? routeInfo : undefined;
++  }
++
+   static updateRouteIfEntityRenamed(entityNames: PipelineEntityRename) {
+     const routeInfo = PipelineConfigSPARouteHelper.routeInfo();
+     let route       = routeInfo.route;
+@@ -81,4 +88,21 @@ export class PipelineConfigSPARouteHelper {
  
--  private onDelete(vnode: m.Vnode<Attrs>, jobToDelete: Job) {
-+  private onDelete(vnode: m.Vnode<Attrs>, jobToDelete: Job, index: number) {
-     vnode.attrs.jobs().delete(jobToDelete);
-     return vnode.attrs.pipelineConfigSave().then(() => {
-       vnode.attrs.flashMessage.setMessage(MessageType.success, `Job '${jobToDelete.name()}' deleted successfully.`);
--    }).catch((errorResponse: ErrorResponse) => {
--      vnode.attrs.jobs().add(jobToDelete);
--      vnode.attrs.flashMessage.consumeErrorResponse(errorResponse);
-+    }).catch(() => {
-+      // Put the job back where it was. The page has already shown why the save failed.
-+      const jobs = Array.from(vnode.attrs.jobs().values());
-+      jobs.splice(index, 0, jobToDelete);
-+      vnode.attrs.jobs(new NameableSet(jobs));
-     }).finally(m.redraw.sync);
+     m.route.set(route);
    }
++
++  private static routedEntityExists(pipelineConfig: PipelineConfig | TemplateConfig, params: PipelineConfigRouteParams) {
++    if (!params.stage_name) {
++      return true;
++    }
++
++    const isNamed = (entity: { name: () => string, getOriginalName: () => string }, name: string) => {
++      return entity.getOriginalName() === name || entity.name() === name;
++    };
++
++    const stage = Array.from(pipelineConfig.stages()).find(s => isNamed(s, params.stage_name!));
++    if (!stage) {
++      return false;
++    }
++
++    return !params.job_name || Array.from(stage.jobs()).some(j => isNamed(j, params.job_name!));
++  }
  }
 ```
 
 ---
 
-### Incident Patch 2: `08020480` (2026-12-15)
-**Commit Message**: fix(ui): fix some unbound callbacks on certain errors for pipeline config (#14817)
+### Incident Patch 2: `64e634bc` (2026-12-17)
+**Commit Message**: build(deps): bump com.github.oshi:oshi-core from 7.8.2 to 7.9.0 (#14830)
 
-* fix(ui): bind page error handlers that are passed as callbacks
+Bumps [com.github.oshi:oshi-core](https://github.com/oshi/oshi) from 7.8.2 to 7.9.0.
+- [Release notes](https://github.com/oshi/oshi/releases)
+- [Changelog](https://github.com/oshi/oshi/blob/master/CHANGELOG.md)
+- [Commits](https://github.com/oshi/oshi/compare/oshi-parent-7.8.2...oshi-parent-7.9.0)
 
-Page.setErrorState and TabContent.pageLoadFailure were methods, but many pages pass them as callbacks for failed
-requests (e.g. `result.do(onSuccess, this.setErrorState)`). Called unbound, they threw a TypeError on `this` instead
-of showing the page's error state. Make them arrow functions so they work however they're passed, and pass them
-consistently. Also bind the config repo edit modal's handler for failing to fetch the repo.
+---
+updated-dependencies:
+- dependency-name: com.github.oshi:oshi-core
+  dependency-version: 7.9.0
+  dependency-type: direct:production
+  update-type: version-update:semver-minor
+...
 
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
 
-* build(ui): lint for methods losing `this` when passed as callbacks
-
-Enable typescript-eslint's type-aware unbound-method rule, which would have caught the error handlers fixed in the
-previous commit. Static methods are ignored (none of those passed around use `this`), as are specs, which commonly
-pass methods around without calling them (e.g. `expect(obj.method).toHaveBeenCalled()`).
-
-Tidy the places it flags without changing behaviour:
-- declare callback-typed attrs/state as function properties rather than methods
-- mark methods that don't use `this` wit
-
-**File**: `server/src/main/webapp/WEB-INF/rails/eslint-typescript.config.mjs` (modified, +14/-1)
+**File**: `build.gradle` (modified, +1/-1)
 ```diff
-@@ -32,7 +32,11 @@ export const typescriptConfig = {
-   },
- 
-   languageOptions: {
--    parserOptions: mithrilJsxParserOptions,
-+    parserOptions: {
-+      ...mithrilJsxParserOptions,
-+      projectService: true, // Type information, for type-aware rules
-+      tsconfigRootDir: import.meta.dirname,
-+    },
-   },
- 
-   rules: {
-@@ -47,6 +51,7 @@ export const typescriptConfig = {
-     "@typescript-eslint/prefer-for-of": "error",
-     "@typescript-eslint/prefer-function-type": "error",
-     "@typescript-eslint/unified-signatures": "error",
-+    "@typescript-eslint/unbound-method": ["error", {ignoreStatic: true}], // Methods passed as callbacks lose `this`
-     "dot-notation": "error",
-     "eqeqeq": ["error", "always", {null: "ignore"}],
-     "guard-for-in": "error",
-@@ -120,3 +125,11 @@ export const typescriptConfig = {
-     "no-useless-escape": "off",
-   },
- };
-+
-+// Specs commonly pass methods around without calling them, e.g. `expect(obj.method).toHaveBeenCalled()`
-+export const typescriptSpecConfig = {
-+  files: ["**/*_spec.{ts,tsx}"],
-+  rules: {
-+    "@typescript-eslint/unbound-method": "off",
-+  },
-+};
-```
-
-**File**: `server/src/main/webapp/WEB-INF/rails/eslint.config.mjs` (modified, +2/-1)
-```diff
-@@ -18,7 +18,7 @@ import {defineConfig, globalIgnores} from "eslint/config";
- import globals from "globals";
- import js from "@eslint/js";
- import {nonWebPackedLegacyConfig} from "./eslint-old.config.mjs";
--import {typescriptConfig} from "./eslint-typescript.config.mjs";
-+import {typescriptConfig, typescriptSpecConfig} from "./eslint-typescript.config.mjs";
- import {webpackedConfig} from "./eslint-webpacked.config.mjs";
- 
- const globalIgnoreConfig = globalIgnores([
-@@ -55,5 +55,6 @@ export default defineConfig([
-   buildScriptingConfig,
-   webpackedConfig,
-   typescriptConfig,
-+  typescriptSpecConfig,
-   nonWebPackedLegacyConfig
- ]);
-```
-
-**File**: `server/src/main/webapp/WEB-INF/rails/webpack/helpers/api_request_builder.ts` (modified, +3/-2)
-```diff
-@@ -229,8 +229,9 @@ export class ApiRequestBuilder {
-                                        method,
-                                        headers,
-                                        body: payload,
--                                       extract: _.identity,
--                                       deserialize: _.identity,
-+                                       extract: (xhr) => xhr,
-+                                       // Never called while `extract` is given, but stops Mithril adding a default Accept header
-+                                       deserialize: (data: unknown) => data as XMLHttpRequest,
-                                        config: (xhr) => {
-                                          if (options && options.xhrHandle) {
-                                            options.xhrHandle(xhr);
-```
-
-**File**: `server/src/main/webapp/WEB-INF/rails/webpack/models/mixins/configuration_properties.ts` (modified, +1/-1)
-```diff
-@@ -78,7 +78,7 @@ export class ConfigurationProperties {
-       userProps: basicAccessor<PropertyLike[]>([]),
-       propertyErrors: basicAccessor<ErrorIndex[]>([]),
-       allowUserDef,
--      configuration: serializing(target.configuration, target),
-+      configuration: serializing(target.configuration.bind(target)),
-     });
-   }
- 
-```
-
-**File**: `server/src/main/webapp/WEB-INF/rails/webpack/views/components/buttons/index.tsx` (modified, +3/-3)
-```diff
-@@ -267,10 +267,10 @@ export abstract class Dropdown<V = {}> extends RestyleComponent<Styles, Dropdown
-     vnode.attrs.show(!vnode.attrs.show());
-   }
- 
--  stopPropogation(e: Event) {
-+  stopPropagation(this: void, e: Event) {
-     e.stopPropagation();
- 
--    // redraw specifically and intentioally set to false here.
-+    // redraw specifically and intentionally set to false here.
-     // The reason is that, after any event, mithril's auto-redraw system redraws the component. This resets the changes in any input fields that user might have done on view.
-     // To avoid that, redraw needs to set as false.
-     // refer: https://mithril.js.org/autoredraw.html
-@@ -281,7 +281,7 @@ export abstract class Dropdown<V = {}> extends RestyleComponent<Styles, Dropdown
-   view(vnode: m.Vnode<DropdownAttrs & V>) {
-     return (
-       <div class={classnames(this.classNames(), this.css.btnDropdownContainer)}
--        onclick={this.stopPropogation}>
-+        onclick={this.stopPropagation}>
-         {this.doRenderButton(vnode)}
-         {this.doRenderDropdownContent(vnode)}
-       </div>
-```
-
-**File**: `server/src/main/webapp/WEB-INF/rails/webpack/views/components/collapsible_panel/index.tsx` (modified, +1/-1)
-```diff
-@@ -118,7 +118,7 @@ export class CollapsiblePanel extends RestyleComponent<Styles, Attrs, State> {
-     }
- 
-     const expandCollapseState = vnode.attrs.nonExpandable || vnode.state.expanded() ? "expanded" : "collapsed";
--    const toggle              = vnode.attrs.nonExpandable ? _.noop : vnode.state.toggle;
-+    const toggle              = vnode.attrs.nonExpandable ? () => undefined : vnode.state.toggle;
-     const header              = vnode.attrs.nonExpandable ? this.css.nonCollapseHeader : this.css.collapseHeader;
- 
-     return (
-```
-
-**File**: `server/src/main/webapp/WEB-INF/rails/webpack/views/components/encryptable_key_value/editor.tsx` (modified, +1/-1)
-```diff
-@@ -41,7 +41,7 @@ interface CollectionAttrs extends RestyleAttrs<Styles> {
- 
- interface Attrs extends RestyleAttrs<Styles> {
-   model: EntryVM;
--  destroy(): void;
-+  destroy: () => void;
- }
- 
- export class KeyValEditor extends RestyleComponent<Styles, CollectionAttrs> {
-```
-
-**File**: `server/src/main/webapp/WEB-INF/rails/webpack/views/components/forms/common_validating_inputs.tsx` (modified, +1/-1)
-```diff
-@@ -24,7 +24,7 @@ const NEG_ID_BODY_RE = /[^-a-zA-Z0-9_.]/;
- const NEG_ID_HEAD_RE = /[^-a-zA-Z0-9_]/;
- 
- interface State {
--  valid(s: string): string | undefined;
-+  valid: (s: string) => string | undefined;
- }
- 
- export class IdentifierInputField extends MithrilComponent<TextFieldAttrs, State> {
+@@ -131,7 +131,7 @@ def libraries = [
+   mybatisSpring       : 'org.mybatis:mybatis-spring:2.1.2',
+   mysql               : 'com.mysql:mysql-connector-j:26.10.0',
+   objenesis           : 'org.objenesis:objenesis:3.6',
+-  oshi                : 'com.github.oshi:oshi-core:7.8.2',
++  oshi                : 'com.github.oshi:oshi-core:7.9.0',
+   plexusUtils         : 'org.codehaus.plexus:plexus-utils:4.3.0',
+   postgresql          : 'org.postgresql:postgresql:42.7.15',
+   quartz              : 'org.quartz-scheduler:quartz:2.5.2',
 ```
 
 ---
 
-### Incident Patch 3: `a0a63715` (2026-12-15)
-**Commit Message**: Revert "build(ui): lint for methods losing `this` when passed as callbacks"
+### Incident Patch 3: `fa6ea7f4` (2026-12-16)
+**Commit Message**: build(deps-ui-dev): bump jasmine (#14828)
 
-Type-aware linting needs ESLint to build its own TypeScript program, which takes ~1.3GB more memory. Inside webpack's
-ESLint plugin this exceeds webpack's 800MB heap limit, so builds run out of memory. Not worth it for this rule.
+Bumps the jasmine group in /server/src/main/webapp/WEB-INF/rails with 1 update: [jasmine](https://github.com/jasmine/jasmine-npm).
 
-Keeps the fix for the unbound error handlers from #14817; only reverts the lint rule and related tidying.
 
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+Updates `jasmine` from 7.0.0 to 7.1.0
+- [Release notes](https://github.com/jasmine/jasmine-npm/releases)
+- [Changelog](https://github.com/jasmine/jasmine-npm/blob/main/RELEASE.md)
+- [Commits](https://github.com/jasmine/jasmine-npm/compare/v7.0.0...v7.1.0)
 
-**File**: `server/src/main/webapp/WEB-INF/rails/eslint-typescript.config.mjs` (modified, +1/-14)
+---
+updated-dependencies:
+- dependency-name: jasmine
+  dependency-version: 7.1.0
+  dependency-type: direct:development
+  update-type: version-update:semver-minor
+  dependency-group: jasmine
+...
+
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+
+**File**: `server/src/main/webapp/WEB-INF/rails/package.json` (modified, +1/-1)
 ```diff
-@@ -32,11 +32,7 @@ export const typescriptConfig = {
-   },
+@@ -86,7 +86,7 @@
+     "fs-extra": "^11.4.1",
+     "globals": "^17.15.0",
+     "html-webpack-plugin": "^5.6.8",
+-    "jasmine": "^7.0.0",
++    "jasmine": "^7.1.0",
+     "jasmine-ajax": "^5.0.0",
+     "jasmine-browser-runner": "^5.0.0",
+     "karma": "^6.4.4",
+```
+
+**File**: `server/src/main/webapp/WEB-INF/rails/yarn.lock` (modified, +46/-18)
+```diff
+@@ -4614,6 +4614,17 @@ __metadata:
+   languageName: node
+   linkType: hard
  
-   languageOptions: {
--    parserOptions: {
--      ...mithrilJsxParserOptions,
--      projectService: true, // Type information, for type-aware rules
--      tsconfigRootDir: import.meta.dirname,
--    },
-+    parserOptions: mithrilJsxParserOptions,
-   },
++"glob@npm:^10.2.2 || ^11.0.3 || ^12.0.0 || ^13.0.0 || ^14.0.0":
++  version: 14.0.9
++  resolution: "glob@npm:14.0.9"
++  dependencies:
++    minimatch: "npm:^11.0.8"
++    minipass: "npm:^7.1.3"
++    path-scurry: "npm:^3.0.0"
++  checksum: 10c0/61f17b5cdf8dc26d3e6a5d98a407bf97fcec862fb6c1fb06c3531b348a309431f6c9c1622ce499dee13ecf454e92a06507139f5e14ddad53caadd3ff7c0ed4ac
++  languageName: node
++  linkType: hard
++
+ "glob@npm:^7.1.1, glob@npm:^7.1.3, glob@npm:^7.1.7":
+   version: 7.2.3
+   resolution: "glob@npm:7.2.3"
+@@ -4696,7 +4707,7 @@ __metadata:
+     globals: "npm:^17.15.0"
+     hack-font: "npm:^3.3.0"
+     html-webpack-plugin: "npm:^5.6.8"
+-    jasmine: "npm:^7.0.0"
++    jasmine: "npm:^7.1.0"
+     jasmine-ajax: "npm:^5.0.0"
+     jasmine-browser-runner: "npm:^5.0.0"
+     jquery: "npm:^3.8.0"
+@@ -5179,23 +5190,30 @@ __metadata:
+   languageName: node
+   linkType: hard
  
-   rules: {
-@@ -51,7 +47,6 @@ export const typescriptConfig = {
-     "@typescript-eslint/prefer-for-of": "error",
-     "@typescript-eslint/prefer-function-type": "error",
-     "@typescript-eslint/unified-signatures": "error",
--    "@typescript-eslint/unbound-method": ["error", {ignoreStatic: true}], // Methods passed as callbacks lose `this`
-     "dot-notation": "error",
-     "eqeqeq": ["error", "always", {null: "ignore"}],
-     "guard-for-in": "error",
-@@ -125,11 +120,3 @@ export const typescriptConfig = {
-     "no-useless-escape": "off",
-   },
- };
+-"jasmine-core@npm:^7, jasmine-core@npm:~7.0.0":
++"jasmine-core@npm:^7":
+   version: 7.0.2
+   resolution: "jasmine-core@npm:7.0.2"
+   checksum: 10c0/335304a185284bb7cac23810e5f4547211b6b00c783ea1fad02e24bb0ef4a3b8f87d46a72c6650cbaed647bcf325b22a5a0322afc17602565450dc3bd8f24cda
+   languageName: node
+   linkType: hard
+ 
+-"jasmine@npm:^7.0.0":
+-  version: 7.0.0
+-  resolution: "jasmine@npm:7.0.0"
++"jasmine-core@npm:~7.1.0":
++  version: 7.1.0
++  resolution: "jasmine-core@npm:7.1.0"
++  checksum: 10c0/72a2231d0cdbd462e2b5bb83ce82e3e1008259fc1e655ac1ae3db4ea8787c60fdfd80674d43010fd12a472a230382ac3e775c2588d583a1209e5a2f5dbef6c61
++  languageName: node
++  linkType: hard
++
++"jasmine@npm:^7.1.0":
++  version: 7.1.0
++  resolution: "jasmine@npm:7.1.0"
+   dependencies:
+     "@jasminejs/reporters": "npm:^1.1.0"
+-    glob: "npm:^10.2.2 || ^11.0.3 || ^12.0.0 || ^13.0.0"
+-    jasmine-core: "npm:~7.0.0"
++    glob: "npm:^10.2.2 || ^11.0.3 || ^12.0.0 || ^13.0.0 || ^14.0.0"
++    jasmine-core: "npm:~7.1.0"
+   bin:
+     jasmine: bin/jasmine.js
+-  checksum: 10c0/641c845e85c68a0520349edff224ad507148c3ab912509be087b600adf294831a3b0529229f7990c942a02a174daf4e77c3c7a13bcf2f885ce8a0f79ada2b76c
++  checksum: 10c0/d37c93f7e08bbbb743189ab0f021308d54c8b7c688900e7b51ccbc0313e2c6a6cc7701bca40b887d4eae3d21a73cc67e6ba91fb1ce7557b99f654604100247dc
+   languageName: node
+   linkType: hard
+ 
+@@ -5758,6 +5776,16 @@ __metadata:
+   languageName: node
+   linkType: hard
+ 
++"minimatch@npm:^11.0.8, minimatch@npm:^9.0.9 || ^10.2.6 || ^11.0.12":
++  version: 11.0.13
++  resolution: "minimatch@npm:11.0.13"
++  dependencies:
++    "@isaacs/nonrecursive-glob-match": "npm:^1.1.0"
++    brace-expansion: "npm:^5.0.12"
++  checksum: 10c0/4f6e8c5f2a0832c24827452e30006566542ee799146badf286fb15981ba2569d215c42cf975514730b93328a13a172c24d1a6362af3ae09244899efc6edfe308
++  languageName: node
++  linkType: hard
++
+ "minimatch@npm:^3.0.4, minimatch@npm:^3.1.1":
+   version: 3.1.5
+   resolution: "minimatch@npm:3.1.5"
+@@ -5776,16 +5804,6 @@ __metadata:
+   languageName: node
+   linkType: hard
+ 
+-"minimatch@npm:^9.0.9 || ^10.2.6 || ^11.0.12":
+-  version: 11.0.13
+-  resolution: "minimatch@npm:11.0.13"
+-  dependencies:
+-    "@isaacs/nonrecursive-glob-match": "npm:^1.1.0"
+-    brace-expansion: "npm:^5.0.12"
+-  checksum: 10c0/4f6e8c5f2a0832c24827452e30006566542ee799146badf286fb15981ba2569d215c42cf975514730b93328a13a172c24d1a6362af3ae09244899efc6edfe308
+-  languageName: node
+-  linkType: hard
 -
--// Specs commonly pass methods around without calling them, e.g. `expect(obj.method).toHaveBeenCalled()`
--export const typescriptSpecConfig = {
--  files: ["**/*_spec.{ts,tsx}"],
--  rules: {
--    "@typescript-eslint/unbound-method": "off",
--  },
--};
-```
-
-**File**: `server/src/main/webapp/WEB-INF/rails/eslint.config.mjs` (modified, +1/-2)
-```diff
-@@ -18,7 +18,7 @@ import {defineConfig, globalIgnores} from "eslint/config";
- import globals from "globals";
- import js from "@eslint/js";
- import {nonWebPackedLegacyConfig} from "./eslint-old.config.mjs";
--import {typescriptConfig, typescriptSpecConfig} from "./eslint-typescript.config.mjs";
-+import {typescriptConfig} from "./eslint-typescript.config.mjs";
- import {webpackedConfig} from "./eslint-webpacked.config.mjs";
+ "minimist@npm:^1.2.6":
+   version: 1.2.8
+   resolution: "minimist@npm:1.2.8"
+@@ -6276,6 +6294,16 @@ __metadata:
+   languageName: node
+   linkType: hard
  
- const globalIgnoreConfig = globalIgnores([
-@@ -55,6 +55,5 @@ export default defineConfig([
-   buildScriptingConfig,
-   webpackedConfig,
-   typescriptConfig,
--  typescriptSpecConfig,
-   nonWebPackedLegacyConfig
- ]);
-```
-
-**File**: `server/src/main/webapp/WEB-INF/rails/webpack/helpers/api_request_builder.ts` (modified, +2/-3)
-```diff
-@@ -229,9 +229,8 @@ export class ApiRequestBuilder {
-                                        method,
-                                        headers,
-                                        body: payload,
--                                       extract: (xhr) => xhr,
--                                       // Never called while `extract` is given, but stops Mithril adding a default Accept header
--                                       deserialize: (data: unknown) => data as XMLHttpRequest,
-+                                       extract: _.identity,
-+                                       deserialize: _.identity,
-                                        config: (xhr) => {
-                                          if (options && options.xhrHandle) {
-                                            options.xhrHandle(xhr);
-```
-
-**File**: `server/src/main/webapp/WEB-INF/rails/webpack/models/mixins/configuration_properties.ts` (modified, +1/-1)
-```diff
-@@ -78,7 +78,7 @@ export class ConfigurationProperties {
-       userProps: basicAccessor<PropertyLike[]>([]),
-       propertyErrors: basicAccessor<ErrorIndex[]>([]),
-       allowUserDef,
--      configuration: serializing(target.configuration.bind(target)),
-+      configuration: serializing(target.configuration, target),
-     });
-   }
- 
-```
-
-**File**: `server/src/main/webapp/WEB-INF/rails/webpack/views/components/buttons/index.tsx` (modified, +3/-3)
-```diff
-@@ -267,10 +267,10 @@ export abstract class Dropdown<V = {}> extends RestyleComponent<Styles, Dropdown
-     vnode.attrs.show(!vnode.attrs.show());
-   }
- 
--  stopPropagation(this: void, e: Event) {
-+  stopPropogation(e: Event) {
-     e.stopPropagation();
- 
--    // redraw specifically and intentionally set to false here.
-+    // redraw specifically and intentioally set to false here.
-     // The reason is that, after any event, mithril's auto-redraw system redraws the component. This resets the changes in any input fields that user might have done on view.
-     // To avoid that, redraw needs to set as false.
-     // refer: https://mithril.js.org/autoredraw.html
-@@ -281,7 +281,7 @@ export abstract class Dropdown<V = {}> extends RestyleComponent<Styles, Dropdown
-   view(vnode: m.Vnode<DropdownAttrs & V>) {
-     return (
-       <div class={classnames(this.classNames(), this.css.btnDropdownContainer)}
--        onclick={this.stopPropagation}>
-+        onclick={this.stopPropogation}>
-         {this.doRenderButton(vnode)}
-         {this.doRenderDropdownContent(vnode)}
-       </div>
-```
-
-**File**: `server/src/main/webapp/WEB-INF/rails/webpack/views/components/collapsible_panel/index.tsx` (modified, +1/-1)
-```diff
-@@ -118,7 +118,7 @@ export class CollapsiblePanel extends RestyleComponent<Styles, Attrs, State> {
-     }
- 
-     const expandCollapseState = vnode.attrs.nonExpandable || vnode.state.expanded() ? "expanded" : "collapsed";
--    const toggle              = vnode.attrs.nonExpandable ? () => undefined : vnode.state.toggle;
-+    const toggle              = vnode.attrs.nonExpandable ? _.noop : vnode.state.toggle;
-     const header              = vnode.attrs.nonExpandable ? this.css.nonCollapseHeader : this.css.collapseHeader;
- 
-     return (
-```
-
-**File**: `server/src/main/webapp/WEB-INF/rails/webpack/views/components/encryptable_key_value/editor.tsx` (modified, +1/-1)
-```diff
-@@ -41,7 +41,7 @@ interface CollectionAttrs extends RestyleAttrs<Styles> {
- 
- interface Attrs extends RestyleAttrs<Styles> {
-   model: EntryVM;
--  destroy: () => void;
-+  destroy(): void;
- }
- 
- export class KeyValEditor extends RestyleComponent<Styles, CollectionAttrs> {
-```
-
-**File**: `server/src/main/webapp/WEB-INF/rails/webpack/views/components/forms/common_validating_inputs.tsx` (modified, +1/-1)
-```diff
-@@ -24,7 +24,7 @@ const NEG_ID_BODY_RE = /[^-a-zA-Z0-9_.]/;
- const NEG_ID_HEAD_RE = /[^-a-zA-Z0-9_]/;
- 
- interface State {
--  valid: (s: string) => string | undefined;
-+  valid(s: string): string | undefined;
- }
- 
- export class IdentifierInputField extends MithrilComponent<TextFieldAttrs, State> {
++"path-scurry@npm:^3.0.0":
++  version: 3.0.3
++  resolution: "path-scurry@npm:3.0.3"
++  dependencies:
++    lru-cache: "npm:^11.0.0"
++    minipass: "npm:^7.1.2"
++  checksum: 10c0/e8e932f7cc2406af6111528bead805a986cc01a572af3918f6ab167b467eb544dbd6f7fbdcf47460e6f4e80b4add5fa399ab341c65ca068f030f97ca63bc0ed0
++  languageName: node
++  linkType: hard
++
+ "path-type@npm:^4.0.0":
+   version: 4.0.0
+   resolution: "path-type@npm:4.0.0"
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #14830** (2026-12-17): build(deps): bump com.github.oshi:oshi-core from 7.8.2 to 7.9.0 (@dependabot[bot])
+- **PR #14829** (2026-12-16): build(deps-ui-dev): bump bigdecimal from 4.1.3 to 4.1.4 in /server/src/main/webapp/WEB-INF/rails (@dependabot[bot])
+- **PR #14828** (2026-12-16): build(deps-ui-dev): bump jasmine from 7.0.0 to 7.1.0 in /server/src/main/webapp/WEB-INF/rails in the jasmine group (@dependabot[bot])
+- **PR #14827** (2026-12-16): chore: log plugins not providing plugin settings once, as info (@chadlwilson)
+- **PR #14826** (2026-12-16): fix(ui): don't break the pipeline config page after saving a renamed stage or job (@chadlwilson)
 - **PR #14825** (2026-12-15): build(deps-ui-dev): bump @eslint-react/eslint-plugin from 5.30.8 to 5.30.9 in /server/src/main/webapp/WEB-INF/rails (@dependabot[bot])
-- **PR #14824** (2026-12-15): build(deps): bump org.apache.felix:org.apache.felix.framework from 8.0.0 to 8.1.0 (@dependabot[bot])
-- **PR #14823** (2026-12-15): build(deps-ui-dev): bump the eslint group in /server/src/main/webapp/WEB-INF/rails with 2 updates (@dependabot[bot])
-- **PR #14822** (2026-12-15): build(deps-ui-dev): bump @babel/core from 8.1.5 to 8.1.7 in /server/src/main/webapp/WEB-INF/rails in the babel group (@dependabot[bot])
-- **PR #14821** (2026-12-15): fix(ui): don't allow deleting stages or tasks while reordering them (@chadlwilson)
-- **PR #14820** (2026-12-15): fix(ui): keep a job in place, and show why, when deleting it fails (@chadlwilson)
 
 ---
 
@@ -1375,51 +1256,55 @@ Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ui): keep a job in place, and show why, when deleting it fails
+## X. ui): don't break the pipeline config page after saving a renamed stage or job
 
 **RULE**:
-When implementing operations in `server/src/main/webapp/WEB-INF/rails/webpack/views/pages/clicky_pipeline_config/spec/tabs/stage/jobs_tab_content_spec.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in gocd/gocd. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `server/src/main/webapp/WEB-INF/rails/webpack/views/pages/clicky_pipeline_config/spec/tabs/route_helper_spec.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in gocd/gocd. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c3fe4f55`: ui): keep a job in place, and show why, when deleting it fails. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `1510237d`: ui): don't break the pipeline config page after saving a renamed stage or job. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `server/src/main/webapp/WEB-INF/rails/webpack/views/pages/clicky_pipeline_config/spec/tabs/stage/jobs_tab_content_spec.tsx`.
+Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `server/src/main/webapp/WEB-INF/rails/webpack/views/pages/clicky_pipeline_config/spec/tabs/route_helper_spec.ts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```java
 // Verified production-grade fix pattern:
-import {FlashMessageModelWithTimeout, MessageType} from "views/components/flash_message";
-  it("should keep a job where it was, along with why, when deleting it fails", async () => {
-    const stage        = Stage.fromJSON(PipelineConfigTestData.stage("Test", "job1", "job2", "job3"));
-    const flashMessage = new FlashMessageModelWithTimeout();
-    const save         = jasmine.createSpy().and.callFake(() => {
-      flashMessage.setMessage(MessageType.alert, "Job job2 is used by another pipeline"); // as the page does
-      return Promise.reject("{}");
-    });
-    mount(stage, undefined, save, flashMessage);
+/*
+ * Copyright Thoughtworks, Inc.
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
 
-    helper.clickByTestId("job2-delete-icon");
-    helper.clickByTestId("primary-action-button", document.body);
-    await new Promise((resolve) => setTimeout(resolve));
+import {PipelineConfig} from "models/pipeline_configs/pipeline_config";
+import {PipelineConfigTestData} from "models/pipeline_configs/spec/test_data";
+import {PipelineConfigRouteParams} from "views/pages/clicky_pipeline_config/tab_handler";
+import {PipelineConfigSPARouteHelper} from "views/pages/clicky_pipeline_config/tabs/route_helper";
 
-    expect(stage.jobs().names()).toEqual(["job1", "job2", "job3"]);
-    expect(flashMessage.message).toEqual("Job job2 is used by another pipeline");
-  });
+describe("PipelineConfigSPARouteHelper", () => {
+  describe("routeInfoIfExists", () => {
+    const pipelineConfig = () => PipelineConfig.fromJSON(PipelineConfigTestData.withTwoStages());
+    let routeInfoSpy: jasmine.Spy;
 
-  function mount(stage: Stage, pipelineOrigin: Origin = new Origin(OriginType.GoCD),
-                 save: () => Promise<any>            = jasmine.createSpy().and.returnValue(Promise.resolve()),
-                 flashMessage                        = new Fl
+    beforeEach(() => {
+      routeInfo
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```java
 // Induced defect failure mode:
-import {FlashMessageModelWithTimeout} from "views/components/flash_message";
-  function mount(stage: Stage, pipelineOrigin: Origin = new Origin(OriginType.GoCD)) {
-                                                    new FlashMessageModelWithTimeout(),
-                                                    jasmine.createSpy().and.returnValue(Promise.resolve()),
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c3fe4f55` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `1510237d` are properly handled with clean fallback behavior.

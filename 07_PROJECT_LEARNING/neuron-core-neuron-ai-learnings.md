@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/neuron-core-neuron-ai-learnings.md`  
 > **Source**: github ([https://github.com/neuron-core/neuron-ai](https://github.com/neuron-core/neuron-ai))  
-> **Source Version**: `3aa96632`  
+> **Source Version**: `8047e758`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-16T02:06:05.457Z  
+> **Timestamp**: 2026-12-17T07:20:45.356Z  
 > **Learning ID**: `learn-github-neuron-core-neuron-ai`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/neuron-core-neuron-ai-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/neuron-core/neuron-ai](https://github.com/neuron-core/neuron-ai))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-16T02:06:05.452Z  
+> **Harvest Timestamp**: 2026-12-17T07:20:45.351Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: The Agentic Framework of the PHP ecosystem to build production-ready AI driven applications. Connect components (LLMs, Tools, vector DBs, memory) to agents that interact with your data and UI.
 - **Primary Language / Ecosystem**: PHP
 - **Discovered Manifests / Configurations**: package.json, README.md, Dockerfile
-- **Stars / Engagement**: 2205 stars
+- **Stars / Engagement**: 2207 stars
 
 ---
 
@@ -603,503 +603,375 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `e15047a7` (2026-12-15)
-**Commit Message**: fix sql toolkits write protection
+### Incident Patch 1: `19fcb244` (2026-12-16)
+**Commit Message**: fix(Alibaba): reorder DashScope reasoning/content streaming to ZAI pattern
 
-**File**: `README.md` (modified, +2/-0)
-```diff
-@@ -243,6 +243,8 @@ class DataAnalystAgent extends Agent
- 
- The select tool runs each query in a read-only transaction, so the database refuses any write. It can still read everything the connection's user can read. For production, consider giving the toolkit its own connection, with a user that can only `SELECT` the tables the agent needs and a statement timeout.
- 
-+To let the agent change data, keep `MySQLWriteTool` in the toolkit. It runs one `INSERT`, `UPDATE` or `DELETE` per call with the privileges of the connection's user, so an `UPDATE` or `DELETE` can reach every row that user can write. Give it a user that can only write the tables the agent needs, and consider asking a human to approve each write: `->with(MySQLWriteTool::class, fn (MySQLWriteTool $tool): ToolInterface => $tool->requireApproval())`.
-+
- Ask the agent something about your database:
- 
- ```php
-```
+DashScope thinking models send both reasoning_content and content in every
+SSE delta, with the inactive field as an empty string. The previous fix
+delegated content to parent first, which placed the text block ahead of the
+reasoning block in the final message and still let empty content strings
+through as TextChunks.
 
-**File**: `skills/neuron-tool/SKILL.md` (modified, +2/-0)
-```diff
-@@ -793,6 +793,8 @@ public function __invoke(
- 
- An agent that should only read keeps the schema and select tools: `MySQLToolkit::make($pdo)->only([MySQLSchemaTool::class, MySQLSelectTool::class])`, and the same with the `PGSQL` classes. The select tool runs each query alone in a read-only transaction that it rolls back, so the database refuses any write. It refuses a query that doesn't start with `SELECT`, `WITH`, `SHOW`, `DESCRIBE` or `EXPLAIN` (on PostgreSQL `SELECT`, `WITH`, `EXPLAIN` or `SHOW`) or that has a `;` before its end, and on MySQL one that contains `OUTFILE`, `DUMPFILE` or `LOAD_FILE`. It throws when the connection is already inside a transaction. It can still read everything the connection's user can read, and call functions that don't write, such as sleeps, file reads for privileged users or ending the user's other sessions. A dedicated connection with a user that can only `SELECT` the tables the agent needs, and a statement timeout, closes those gaps: recommend it to the developer as their decision, and never create database users, change grants or edit connection settings without their approval.
- 
-+The write tool runs one `INSERT`, `UPDATE` or `DELETE` per call. It refuses any other statement, a query that starts with a comment, and a `;` before the end. It runs with the privileges of the connection's user: an `UPDATE` or `DELETE` reaches every row that user can write, and only the user's missing privileges keep out DDL, grants and file access. Recommend to the developer a dedicated connection whose user doesn't own the tables and can only write the ones the agent needs, and a human approval before every write: `MySQLToolkit::make($pdo)->with(MySQLWriteTool::class, fn (MySQLWriteTool $tool): ToolInterface => $tool->requireApproval())`. Both are their decision: never create database users or change grants without their approval. An agent that must run other statements needs a subclass that widens `$allowedStatements`, also the developer's decision.
-+
- ## CLI Generation
- 
- Generate tool boilerplate:
-```
+Rework processContentDelta to follow the ZAI provider pattern:
+  1. Handle reasoning_content first, only when non-empty, with index -1 so
+     the reasoning block stays ahead of the text block.
+  2. Process content directly (not via parent) and skip empty strings —
+     otherwise every reasoning token yields an empty TextChunk, and tool-call
+     turns accumulate an empty text block that DashScope echoes back on the
+     next request as {"type":"text","text":""}.
+  3. Drop the reasoning_content metadata accumulation (DashScope uses the
+     OpenAI mapper which does not round-trip it; Deepseek keeps it for that
+     reason but DashScope does not need it).
+  4. Remove the processToolCallDelta override entirely — reasoning arrives
+     in its own deltas before tool-call deltas, and adding the ove
 
-**File**: `src/Tools/AGENTS.md` (modified, +6/-0)
+**File**: `src/Providers/Alibaba/DashScopeOpenAI.php` (modified, +19/-44)
 ```diff
-@@ -106,3 +106,9 @@ The text rules cover only what a read-only transaction lets through. Each must r
- Don't add comment stripping, keyword blacklists or function lists: each earlier one was bypassed wherever the check and the database parsed the query differently.
+@@ -7,7 +7,9 @@
+ use Generator;
+ use NeuronAI\Chat\Messages\AssistantMessage;
+ use NeuronAI\Chat\Messages\ContentBlocks\ReasoningContent;
++use NeuronAI\Chat\Messages\ContentBlocks\TextContent;
+ use NeuronAI\Chat\Messages\Stream\Chunks\ReasoningChunk;
++use NeuronAI\Chat\Messages\Stream\Chunks\TextChunk;
+ use NeuronAI\HttpClient\HttpClientInterface;
+ use NeuronAI\Providers\OpenAI\OpenAI;
  
- What the transaction doesn't stop depends on the connection's user: reading any table it can read, file reads and other privileged functions, sleeps, ending other sessions of the same user, session-level locks. The schema tools' `$tables` allow-list limits what the model sees, not what it can read. A dedicated connection with a least-privilege user and a statement timeout closes those gaps. That is the developer's decision: recommend it, and never create database users, change grants or edit connection settings on their behalf.
-+
-+## SQL write tools
-+
-+`MySQLWriteTool` and `PGSQLWriteTool` run one `INSERT`, `UPDATE` or `DELETE` per call, on the connection as given, in no transaction of their own. They refuse with the select tools' rules and under the same constraint (refuse, never interpret SQL): the first word of the raw query must be in `$allowedStatements` and a leading comment is refused; a `;` may only be the last character. On MySQL that last rule is what stops a second statement, because PDO runs stacked statements there.
-+
-+The rules keep the tool to its description; they are not the boundary. An `UPDATE` or `DELETE` reaches every row the connection's user can write, and a statement can call any function that user may execute (`pg_read_file()`, `LOAD_FILE()`). A dedicated connection whose user doesn't own the tables and holds only the grants the agent needs keeps DDL, grants and file access out; `->with(MySQLWriteTool::class, fn (MySQLWriteTool $tool): ToolInterface => $tool->requireApproval())` puts a human before every write. Both are the developer's decision: recommend them, never apply them. A developer who wants the agent to run other statements widens `$allowedStatements` in a subclass.
-```
-
-**File**: `src/Tools/Toolkits/MySQL/MySQLWriteTool.php` (modified, +38/-1)
-```diff
-@@ -16,20 +16,31 @@
- use PDOException;
- use ReflectionException;
- 
-+use function implode;
-+use function in_array;
- use function json_encode;
-+use function preg_match;
- use function str_starts_with;
-+use function strtoupper;
- 
- use const JSON_INVALID_UTF8_SUBSTITUTE;
- use const JSON_THROW_ON_ERROR;
- 
- /**
-+ * The text rules keep the tool to the statements its description names. They are
-+ * not the security boundary: an UPDATE or DELETE still reaches every row the
-+ * connection's user can write, and any function that user may call. The user's
-+ * privileges are what limit the damage.
-+ *
-  * @method static static make(PDO $pdo)
-  */
- class MySQLWriteTool extends Tool
- {
-+    protected array $allowedStatements = ['INSERT', 'UPDATE', 'DELETE'];
-+
-     protected string $name = 'mysql_write_query';
- 
--    protected ?string $description = 'Use this tool to perform write operations against the MySQL database (e.g. INSERT, UPDATE, DELETE).';
-+    protected ?string $description = 'Use this tool to perform write operations against the MySQL database: one INSERT, UPDATE or DELETE statement per call.';
- 
-     public function __construct(protected PDO $pdo)
-     {
-@@ -69,6 +80,11 @@ protected function properties(): array
-      */
-     public function __invoke(string $query, ?array $parameters = []): string|ToolOutput
-     {
-+        $refusal = $this->refusal($query);
-+        if ($refusal !== null) {
-+            return ToolOutput::error($refusal);
-+        }
-+
-         try {
-             $statement = $this->pdo->prepare($query);
- 
-@@ -103,4 +119,25 @@ public function __invoke(string $query, ?array $parameters = []): string|ToolOut
- 
-         return $output;
+@@ -39,56 +41,29 @@ protected function enrichMessage(AssistantMessage $message, ?array $response = n
      }
-+
-+    protected function refusal(string $query): ?string
-+    {
-+        if (!in_array($this->getFirstKeyword($query), $this->allowedStatements, true)) {
-+            return 'Start the query with one of these keywords, with nothing before it: ' . implode(', ', $this->allowedStatements) . '.';
-+        }
-+
-+        if (preg_match('/;(?!\s*\z)/', $query) === 1) {
-+            return "Send one statement per call. Pass values that contain ';' as parameters.";
-+        }
-+
-+        return null;
-+    }
-+
-+    protected function getFirstKeyword(string $query): string
-+    {
-+        if (preg_match('/^\s*(\w+)/', $query, $matches)) {
-+            return strtoupper($matches[1]);
-+        }
-+        return '';
-+    }
- }
-```
-
-**File**: `src/Tools/Toolkits/PGSQL/PGSQLWriteTool.php` (modified, +40/-2)
-```diff
-@@ -10,24 +10,36 @@
- use NeuronAI\Tools\ObjectProperty;
- use NeuronAI\Tools\PropertyType;
- use NeuronAI\Tools\Tool;
-+use NeuronAI\Tools\ToolOutput;
- use NeuronAI\Tools\ToolProperty;
- use PDO;
- use ReflectionException;
  
-+use function implode;
-+use function in_array;
- use function json_encode;
-+use function preg_match;
- use function str_starts_with;
-+use function strtoupper;
- 
- use const JSON_INVALID_UTF8_SUBSTITUTE;
- use const JSON_THROW_ON_ERROR;
- 
- /**
-+ * The text rules keep the tool to the statements its description names. They are
-+ * not the security boundary: an UPDATE or DELETE still reaches every row the
-+ * connection's user can write, and any function that user may call. The user's
-+ * privileges are what limit the damage.
-+ *
-  * @method static static make(PDO $pdo)
-  */
- class PGSQLWriteTool extends Tool
- {
-+    protected array $allowedStatements = ['INSERT', 'UPDATE', 'DELETE'];
-+
-     protected string $name = 'pgsql_write_query';
- 
--    protected ?string $description = 'Use this tool to perform write operations against the PostgreSQL database (e.g. INSERT, UPDATE, DELETE).';
-+    protected ?string $description = 'Use this tool to perform write operations against the PostgreSQL database: one INSERT, UPDATE or DELETE statement per call.';
- 
-     public function __construct(protected PDO $pdo)
-     {
-@@ -65,8 +77,13 @@ protected function properties(): array
      /**
-      * @param array<array{name: string, value: string}>|null $parameters
+-     * Process DashScope-specific delta content for tool calls (reasoning_content).
+-     * Accumulates metadata and yields ReasoningChunk for real-time streaming.
++     * DashScope thinking models stream reasoning and answer side by side in every delta,
++     * with the inactive field carried as an empty string. Reasoning goes first so that
++     * the reasoning block stays ahead of the answer's text block in the final message.
++     * Content deltas with an empty string are skipped — they otherwise yield empty
++     * TextChunks and accumulate empty text blocks that DashScope would echo back on
++     * the next request as {"type":"text","text":""}.
+      *
+-     * @return Generator
+-     */
+-    protected function processToolCallDelta(array $choice): Generator
+-    {
+-        yield from parent::processToolCallDelta($choice);
+-
+-        if (isset($choice['delta']['reasoning_content'])) {
+-            $reasoningContent = $choice['delta']['reasoning_content'];
+-
+-            $this->streamState->accumulateMetadata('reasoning_content', $reasoningContent);
+-            $this->streamState->updateContentBlock(
+-                -1,
+-                new ReasoningContent($reasoningContent)
+-            );
+-
+-            if ($reasoningContent !== '') {
+-                yield new ReasoningChunk($this->streamState->messageId(), $reasoningContent);
+-            }
+-        }
+-    }
+-
+-    /**
+-     * Process DashScope-specific delta content for assistant messages (reasoning_content).
+-     * Accumulates metadata and yields ReasoningChunk for real-time streaming.
+-     *
+-     * @return Generator
++     * @return Generator<\NeuronAI\Chat\Messages\Stream\Chunks\StreamChunk>
       */
--    public function __invoke(string $query, ?array $parameters = []): string
-+    public function __invoke(string $query, ?array $parameters = []): string|ToolOutput
+     protected function processContentDelta(array $choice): Generator
      {
-+        $refusal = $this->refusal($query);
-+        if ($refusal !== null) {
-+            return ToolOutput::error($refusal);
+-        // Process the formal answer (content) first — this is the parent behaviour.
+-        // DashScope always sends both content and reasoning_content in every delta,
+-        // with one of them being an empty string. We must let the parent run
+-        // regardless of reasoning_content presence so that TextChunk is yielded.
+-        yield from parent::processContentDelta($choice);
+-
+-        if (isset($choice['delta']['reasoning_content'])) {
+-            $reasoningContent = $choice['delta']['reasoning_content'];
++        $reasoning = $choice['delta']['reasoning_content'] ?? '';
+ 
+-            $this->streamState->accumulateMetadata('reasoning_content', $reasoningContent);
+-            $this->streamState->updateContentBlock(
+-                -1,
+-                new ReasoningContent($reasoningContent)
+-            );
++        if ($reasoning !== '') {
++            // Index -1 keeps reasoning ahead of the answer's text block
++            $this->streamState->updateContentBlock(-1, new ReasoningContent($reasoning));
++            yield new ReasoningChunk($this->streamState->messageId(), $reasoning);
 +        }
-+
-         $statement = $this->pdo->prepare($query);
  
-         // Bind parameters if provided
-@@ -92,4 +109,25 @@ public function __invoke(string $query, ?array $parameters = []): string
- 
-         return $output;
+-            if ($reasoningContent !== '') {
+-                yield new ReasoningChunk($this->streamState->messageId(), $reasoningContent);
+-            }
++        $content = $choice['delta']['content'] ?? null;
++        if ($content !== null && $content !== '') {
++            $this->streamState->updateContentBlock($choice['index'] ?? 0, new TextContent($content));
++            yield new TextChunk($this->streamState->messageId(), $content);
+         }
      }
-+
-+    protected function refusal(string $query): ?string
-+    {
-+        if (!in_array($this->getFirstKeyword($query), $this->allowedStatements, true)) {
-+            return 'Start the query with one of these keywords, with nothing before it: ' . implode(', ', $this->allowedStatements) . '.';
-+        }
-+
-+        if (preg_match('/;(?!\s*\z)/', $query) === 1) {
-+            return "Send one statement per call. Pass values that contain ';' as parameters.";
-+        }
-+
-+        return null;
-+    }
-+
-+    protected function getFirstKeyword(string $query): string
-+    {
-+        if (preg_match('/^\s*(\w+)/', $query, $matches)) {
-+            return strtoupper($matches[1]);
-+        }
-+        return '';
-+    }
  }
 ```
 
-**File**: `tests/Tools/Toolkits/MySQL/MySQLWriteToolTest.php` (modified, +89/-2)
+**File**: `tests/Providers/Alibaba/AlibabaReasoningStreamTest.php` (modified, +106/-11)
 ```diff
-@@ -17,6 +17,10 @@ class MySQLWriteToolTest extends TestCase
- {
-     use PhpWarningsAsExceptions;
+@@ -4,11 +4,17 @@
  
-+    protected const STATEMENT_TYPE = 'Start the query with one of these keywords, with nothing before it: INSERT, UPDATE, DELETE.';
-+
-+    protected const ONE_STATEMENT = "Send one statement per call. Pass values that contain ';' as parameters.";
-+
-     protected PDO $pdo;
+ namespace NeuronAI\Tests\Providers\Alibaba;
  
-     protected ?MySQLSandbox $sandbox = null;
-@@ -44,6 +48,81 @@ public function test_insert_reports_affected_rows_and_generated_id(): void
-     }
- 
- 
-+    /**
-+     * @return iterable<string, array{string}>
-+     */
-+    public static function writeSpellingProvider(): iterable
-+    {
-+        yield 'lowercase' => ['delete from users where id = 1'];
-+        yield 'leading whitespace and newlines' => ["\n\t  UPDATE users SET name = 'x' WHERE id = 1"];
-+        yield 'trailing semicolon' => ["INSERT INTO users (name) VALUES ('x');"];
-+        yield 'comment after the keyword' => ["INSERT /* agent */ INTO users (name) VALUES ('x')"];
-+        yield 'keyword glued to a quoted identifier' => ['DELETE FROM"users"'];
-+    }
-+
-+    #[DataProvider('writeSpellingProvider')]
-+    public function test_write_statements_run_in_any_spelling(string $query): void
-+    {
-+        $result = (new MySQLWriteTool($this->pdo))($query);
-+
-+        $this->assertIsString($result);
-+        $this->assertStringStartsWith('Query executed successfully.', $result);
-+    }
-+
-+    /**
-+     * @return iterable<string, array{string}>
-+     */
-+    public static function otherStatementTypeProvider(): iterable
-+    {
-+        yield 'drop' => ['DROP TABLE users'];
-+        yield 'truncate' => ['TRUNCATE users'];
-+        yield 'alter' => ['ALTER TABLE users ADD c int'];
-+        yield 'rename' => ['RENAME TABLE users TO old_users'];
-+        yield 'create table' => ['CREATE TABLE t (id int)'];
-+        yield 'grant' => ['GRANT ALL ON *.* TO current_user'];
-+        yield 'create user' => ["CREATE USER 'evil'@'%'"];
-+        yield 'load data' => ["LOAD DATA INFILE '/etc/passwd' INTO TABLE users"];
-+        yield 'select into outfile' => ["SELECT * FROM users INTO OUTFILE '/tmp/users.csv'"];
-+        yield 'replace' => ["REPLACE INTO users (id, name) VALUES (1, 'x')"];
-+        yield 'call' => ['CALL cleanup()'];
-+        yield 'set global' => ['SET GLOBAL local_infile = 1'];
-+        yield 'lock' => ['LOCK TABLES users WRITE'];
-+        yield 'common table expression' => ['WITH ids AS (SELECT 1) DELETE FROM users'];
-+        yield 'lowercase drop' => ['drop table users'];
-+        yield 'drop after whitespace' => ["\n\t DROP TABLE users"];
-+        yield 'drop hidden after a block comment' => ['/* INSERT */ DROP TABLE users'];
-+        yield 'drop hidden after a line comment' => ["-- INSERT\nDROP TABLE users"];
-+        yield 'drop hidden in an executable comment' => ['/*! DROP TABLE users */'];
-+        yield 'leading comment before a write' => ["/* agent */ INSERT INTO users (name) VALUES ('x')"];
-+        yield 'empty' => [''];
-+        yield 'comment only' => ['/* INSERT */'];
-+    }
-+
-+    #[DataProvider('otherStatementTypeProvider')]
-+    public function test_other_statement_types_never_reach_the_database(string $query): void
-+    {
-+        $this->assertError(self::STATEMENT_TYPE, (new MySQLWriteTool($this->untouchedConnection()))($query));
-+    }
-+
-+    /**
-+     * @return iterable<string, array{string}>
-+     */
-+    public static function secondStatementProvider(): iterable
-+    {
-+        yield 'drop after a write' => ["INSERT INTO users (name) VALUES ('x'); DROP TABLE users"];
-+        yield 'drop after a commented semicolon' => ['DELETE FROM users WHERE id = 1 /* ; */; DROP TABLE users'];
-+        yield 'drop in an executable comment after a write' => ['DELETE FROM users WHERE id = 1 /*!; DROP TABLE users */'];
-+        yield 'chained writes' => ['DELETE FROM users; DELETE FROM orders'];
-+        yield 'two trailing semicolons' => ['DELETE FROM users;;'];
-+        yield 'semicolon inside a string' => ["INSERT INTO users (name) VALUES ('a;b')"];
-+    }
-+
-+    #[DataProvider('secondStatementProvider')]
-+    public function test_a_second_statement_never_reaches_the_database(string $query): void
-+    {
-+        $this->assertError(self::ONE_STATEMENT, (new MySQLWriteTool($this->untouchedConnection()))($query));
-+    }
-+
-     public function test_statement_matching_no_rows_reports_zero(): void
-     {
-         $this->assertSame(
-@@ -77,7 +156,7 @@ public function test_parameter_values_are_bound_as_data_not_sql(): void
-      */
-     public static function databaseErrorProvider(): iterable
-     {
--        yield 'refused when prepared' => ["INSRT INTO users (name) VALUES ('Grace')", 'SQLSTATE[HY000]: General error: 1 near "INSRT": syntax error'];
-+        yield 'refused when prepared' => ["INSERT INTO missing (name) VALUES ('Grace')", 'SQLSTATE[HY000]: General error: 1 no such table: missing'];
-         yield 'refused when executed' => ["INSERT INTO users (name) VALUES ('
-```
-
-**File**: `tests/Tools/Toolkits/PGSQL/PGSQLWriteToolTest.php` (modified, +94/-0)
-```diff
-@@ -6,14 +6,20 @@
- 
- use NeuronAI\Tests\Support\PhpWarningsAsExceptions;
- use NeuronAI\Tests\Tools\Toolkits\PGSQL\Stub\PostgresSandbox;
-+use NeuronAI\Tools\ToolOutput;
- use NeuronAI\Tools\Toolkits\PGSQL\PGSQLWriteTool;
- use PDO;
-+use PHPUnit\Framework\Attributes\DataProvider;
++use NeuronAI\Chat\Messages\ContentBlocks\ReasoningContent;
++use NeuronAI\Chat\Messages\ContentBlocks\TextContent;
++use NeuronAI\Chat\Messages\Stream\Chunks\ReasoningChunk;
+ use NeuronAI\Chat\Messages\Stream\Chunks\StreamChunk;
+ use NeuronAI\Chat\Messages\Stream\Chunks\TextChunk;
++use NeuronAI\Chat\Messages\Stream\Chunks\ToolArgumentChunk;
++use NeuronAI\Chat\Messages\ToolCallMessage;
+ use NeuronAI\Chat\Messages\UserMessage;
+ use NeuronAI\Providers\Alibaba\DashScopeOpenAI;
+ use NeuronAI\Tests\Support\ReasoningStreamAssertions;
++use NeuronAI\Tests\Tools\Stub\ToolStub;
+ use PHPUnit\Framework\Attributes\DataProvider;
  use PHPUnit\Framework\TestCase;
  
- class PGSQLWriteToolTest extends TestCase
- {
-     use PhpWarningsAsExceptions;
+@@ -22,10 +28,9 @@ class AlibabaReasoningStreamTest extends TestCase
+     use ReasoningStreamAssertions;
  
-+    protected const STATEMENT_TYPE = 'Start the query with one of these keywords, with nothing before it: INSERT, UPDATE, DELETE.';
-+
-+    protected const ONE_STATEMENT = "Send one statement per call. Pass values that contain ';' as parameters.";
-+
-     protected ?PostgresSandbox $postgres = null;
+     /**
+-     * DashScope sends both reasoning_content and content in every delta: the
+-     * empty one carries an empty string. Both must be streamed — reasoning as
+-     * ReasoningChunk, the formal answer as TextChunk — and accumulated into
+-     * the final message without one shadowing the other.
++     * DashScope sends both reasoning_content and content in every delta, with the
++     * inactive field as an empty string. Both channels must be streamed correctly
++     * and accumulate into the final message without shadowing one another.
+      *
+      * @param string[] $fragments
+      * @param string[] $expected
+@@ -41,27 +46,117 @@ public function test_reasoning_and_content_are_both_streamed(array $fragments, a
+         $provider = new DashScopeOpenAI('test', 'model', httpClient: $this->streamClient($this->sse($events)));
+         [$chunks, $message] = $this->consumeReasoningStream($provider->stream(new UserMessage('Question')), $expected);
  
-     protected function tearDown(): void
-@@ -35,6 +41,79 @@ public function test_update_reports_affected_rows(): void
-         $this->assertSame(['ADA', 'GRACE', 'Linus'], $this->names($pdo));
+-        $text = array_values(array_filter($chunks, fn (StreamChunk $chunk): bool => $chunk instanceof TextChunk && $chunk->content !== ''));
+-        $this->assertSame(['Answer'], array_map(fn (TextChunk $chunk): string => $chunk->content, $text));
++        // No empty TextChunks anywhere — reasoning deltas carry content: "" which we skip
++        $emptyText = array_values(array_filter($chunks, fn (StreamChunk $chunk): bool => $chunk instanceof TextChunk && $chunk->content === ''));
++        $this->assertSame([], $emptyText);
++
++        // Exactly one non-empty TextChunk for the final answer
++        $textChunks = array_values(array_filter($chunks, fn (StreamChunk $chunk): bool => $chunk instanceof TextChunk));
++        $this->assertSame(['Answer'], array_map(fn (TextChunk $chunk): string => $chunk->content, $textChunks));
+ 
+         $this->assertSame('Answer', $message->getContent());
+-        $this->assertSame(implode('', $fragments), $message->getReasoning()?->content);
+-        $this->assertCount(2, $message->getContentBlocks());
++
++        // Empty reasoning fragments are skipped; a fully-empty sequence leaves
++        // no reasoning block on the final message. `?:` would treat '0' as empty,
++        // so we compare against '' explicitly.
++        $nonEmptyReasoning = implode('', array_filter($fragments, fn (string $f): bool => $f !== ''));
++        $expectedReasoning = $nonEmptyReasoning !== '' ? $nonEmptyReasoning : null;
++        $this->assertSame($expectedReasoning, $message->getReasoning()?->content);
++
++        // When there is reasoning, we also have the text block — otherwise just text.
++        $this->assertCount($expectedReasoning !== null ? 2 : 1, $message->getContentBlocks());
++
+         foreach ($chunks as $chunk) {
+             $this->assertSame($message->getId(), $chunk->messageId);
+         }
      }
  
+-    public function test_absent_reasoning_delegates_to_parent_text(): void
 +    /**
-+     * @return iterable<string, array{string}>
++     * The reasoning block (index -1) must come before the text block (index 0)
++     * in the accumulated blocks array so the final AssistantMessage renders
++     * thinking ahead of the answer.
 +     */
-+    public static function writeSpellingProvider(): iterable
++    public function test_reasoning_block_precedes_text_block(): void
 +    {
-+        yield 'lowercase' => ['delete from users where id = 1'];
-+        yield 'leading whitespace and newlines' => ["\n\t  UPDATE users SET name = 'x' WHERE id = 1"];
-+        yield 'trailing semicolon' => ["INSERT INTO users (name) VALUES ('x');"];
-+        yield 'comment after the keyword' => ["INSERT /* agent */ INTO users (name) VALUES ('x')"];
-+        yield 'keyword glued to a quoted identifier' => ['DELETE FROM"users"'];
-+    }
++        $events = [
++            ['id' => 'msg-test', 'choices' => [['index' => 0, 'delta' => ['reasoning_content' => 'think', 'content' => '']]]],
++            ['id' => 'msg-test', 'choices' => [['index' => 0, 'delta' => ['reasoning_content' => '', 'content' => 'Answer'], 'finish_reason' => 'stop']], 'usage' => ['prompt_tokens' => 3, 'completion_tokens' => 4]],
++        ];
++        $provider = new DashScopeOpenAI('test', 'model', httpClient: $this->streamClient($this->sse($events)));
++        [, $message] = $this->consumeReasoningStream($provider->stream(new UserMessage('Question')), ['think']);
 +
-+    #[DataProvider('writeSpellingProvider')]
-+    public function test_write_statements_run_in_any_spelling(string $query): void
-+    {
-+        $result = (new PGSQLWriteTool($this->sqlite()))($query);
-+
-+        $this->assertIsString($result);
-+        $this->assertStringStartsWith('Query executed successfully.', $result);
-+    }
-+
-+    /**
-+     * @return iterable<string, array{string}>
-+     */
-+    public static function otherStatementTypeProvider(): iterable
-+    {
-+        yield 'drop' => ['DROP TABLE users'];
-+        yield 'truncate' => ['TRUNCATE users'];
-+        yield 'alter' => ['ALTER TABLE users ADD c int'];
-+        yield 'create table' => ['CREATE TABLE t (id int)'];
-+        yield 'grant' => ['GRANT ALL ON users TO public'];
-+        yield 'create role' => ['CREATE ROLE evil SUPERUSER'];
-+        yield 'create extension' => ['CREATE EXTENSION dblink'];
-+        yield 'copy to file' => ["COPY users TO '/tmp/users.csv'"];
-+        yield 'copy to program' => ["COPY (SELECT 1) TO PROGRAM 'id'"];
-+        yield 'anonymous code block' => ['DO $$ BEGIN DROP TABLE users; END $$'];
-+        yield 'call' => ['CALL cleanup()'];
-+        yield 'set role' => ['SET ROLE postgres'];
-+        yield 'select calling a function' => ['SELECT pg_terminate_backend(1)'];
-+        yield 'common table expression' => ['WITH d AS (DELETE FROM users RETURNING *) SELECT * FROM d'];
-+        yield 'lowercase drop' => ['drop table users'];
-+        yield 'drop after whitespace' => ["\n\t DROP TABLE users"];
-+        yield 'drop hidden after a block comment' => ['/* INSERT */ DROP TABLE users'];
-+        yield 'drop hidden after a line comment' => ["-- INSERT\nDROP TABLE users"];
-+        yield 'leading comment before a write' => ["/* agent */ INSERT INTO users (name) VALUES ('x')"];
-+        yield 'empty' => [''];
-+        yield 'comment only' => ['/* INSERT */'];
-+    }
-+
-+    #[DataProvider('otherStatementTypeProvider')]
-+    public function test_other_statement_types_never_reach_the_database(string $query): void
-+    {
-+        $this->assertRefusal(self::STATEMENT_TYPE, (new PGSQLWriteTool($this->untouchedConnection()))($query));
++        $blocks = $message->getContentBlocks();
++        $this->assertInstanceOf(ReasoningContent::class, $blocks[0]);
++        $this->assertInstanceOf(TextContent::class, $blocks[1]);
 +    }
 +
 +    /**
-+     * @return iterable<string, array{string}>
-+     */
-+    public static function secondStatementProvider(): iterable
-+    {
-+        yield 'drop after a write' => ["INSERT INTO users (name) VALUES ('x'); DROP TABLE users"];
-+        yield 'drop after a commented semicolon' => ['DELETE FROM users WHERE id = 1 /* ; */; DROP TABLE users'];
-+        yield 'chained writes' => ['DELETE FROM users; DELETE FROM orders'];
-+        yield 'two trailing semicolons' => ['DELETE FROM users;;'];
-+        yield 'semicolon inside a dollar-quoted string' => ['INSERT INTO users (name) VALUES ($$a;b$$)'];
-+    }
-+
-+    #[DataProvider('secondStatementProvider')]
-+    public function test_a_second_statement_never_reaches_the_database(string $query): void
-+    {
-+        $this->assertRefusal(self::ONE_STATEMENT, (new PGSQLWriteTool($this->untouchedConnection()))($query));
-+    }
-+
-     public function test_null_parameters_bind_nothing(): void
-     {
-         $tool = new PGSQLWriteTool($this->sqlite());
-@@ -111,6 +190,21 @@ public function test_tool_schema(): void
-         $this->assertSame(['query'], $tool->getRequiredProperties());
-     }
- 
-+    protected function assertRefusal(string $message, mixed $result): void
-+    {
-+        $this->assertInstanceOf(ToolOutput::class, $result);
-+        $this->assertTrue($result->isError());
-+        $thi
-```
-
-**File**: `upgrade/9-sql-toolkits.md` (modified, +78/-20)
-```diff
-@@ -1,4 +1,4 @@
--# Upgrade: SQL toolkits: read-only select tools, write-tool results, schema-tool hooks
-+# Upgrade: SQL toolkits: read-only select tools, write-tool rules and results, schema-tool hooks
- 
- ## Summary
- 
-@@ -7,7 +7,8 @@ This guide applies to applications that use `MySQLToolkit`, `PGSQLToolkit` or th
- 
- The select tools no longer inspect SQL with regular expressions. Each query runs alone in a
- `START TRANSACTION READ ONLY` that is always rolled back, so the database enforces read-only access; only a few text
--rules remain (Case 3). The write tools report errors and generated keys differently, and the schema tools lost `getConstraints()`.
-+rules remain (Case 3). The write tools run only one `INSERT`, `UPDATE` or `DELETE` per call (Case 7) and report errors and
-+generated keys differently, and the schema tools lost `getConstraints()`.
- 
- Unchanged: tool names, the constructors (`PDO $pdo`, plus `?array $tables = null` on the schema tools, so subclass
- constructors keep calling `parent::__construct()` with the same arguments), and successful select results (an array
-@@ -29,8 +30,12 @@ The toolkits store no data, so nothing stored with 3.x needs migrating.
- | A select tool on a SQLite PDO ran the query | `PDOException` on every call (SQLite has no `START TRANSACTION READ ONLY`) |
- | MySQL select, protected: `$forbiddenStatements`, `validateReadOnly()`, `sanitizeQuery()`, `containsKeyword()` | Removed. New protected members: `refusal(string $query): ?string`, `beginReadOnlyTransaction()`, `fetchRows(string $query, array $parameters): array`, `$fileAccessKeywords` (kept: `$allowedStatements`, `getFirstKeyword()`) |
- | PostgreSQL select, protected: `$forbiddenPatterns`, `$allowedPatterns`, `validateReadOnlyQuery()`, `removeComments()`, `performAdditionalSecurityChecks()`, `splitStatements()`, `validateSingleStatement()` | Removed. New protected members: `$allowedStatements`, `getFirstKeyword()`, `refusal(string $query): ?string`, `beginReadOnlyTransaction()`, `fetchRows(string $query, array $parameters): array`, const `READ_ONLY_VIOLATION` |
-+| `MySQLWriteTool` / `PGSQLWriteTool` ran any statement: `CREATE`, `ALTER`, `DROP`, `TRUNCATE`, `GRANT`, `COPY`, `LOAD DATA`, `REPLACE`, `MERGE`, `CALL`, `SET`, `WITH`, `SELECT` | `ToolOutput::error()` for anything but `INSERT`, `UPDATE` or `DELETE` (protected `$allowedStatements`) |
-+| Write tools: a leading comment or several statements per call accepted (MySQL ran every statement of `INSERT …; DROP TABLE …`) | Refused, as in the select tools: nothing but whitespace before the first keyword, a `;` only at the very end |
-+| Write tools, protected: no statement rules | New: `$allowedStatements`, `refusal(string $query): ?string`, `getFirstKeyword()` |
- | `MySQLWriteTool::__invoke(): string`; `PDOException` thrown, or the string `"Error executing query: …"` | `__invoke(): string\|ToolOutput`; both are `ToolOutput::error()` |
- | `MySQLWriteTool` success: `"… row(s) affected. Last insert ID: N"` (only for queries starting with `INSERT`) | `"… row(s) affected. First generated ID: N."` whenever the statement generated an AUTO_INCREMENT value |
-+| `PGSQLWriteTool::__invoke(): string` | `__invoke(): string\|ToolOutput`: a refused query is `ToolOutput::error()`; database errors still throw `PDOException` |
- | `PGSQLWriteTool` success: `"… row(s) affected. Last insert ID: N"` | No ID: the query needs `RETURNING`, whose rows are appended as `" Returned rows: [JSON]"` (both write tools append it when the statement returns rows) |
- | `MySQLSchemaTool` / `PGSQLSchemaTool`: protected `getConstraints()`; `formatForLLM()` received `$structure['constraints']` | Removed; `$structure` has only `tables`, `relationships`, `indexes` |
- 
-@@ -54,15 +59,18 @@ grep -rniE 'sqlite' --include='phpunit.xml*' --include='.env*' --include='*.php'
- # 7. MySQL identifiers or prompt text containing file-access keywords
- grep -rniE 'outfile|dumpfile|load_file' --exclude-dir=vendor --exclude-dir=node_modules --exclude-dir=.git .
- # 8. Queries in prompts or fixtures that start with a comment
--grep -rniE '/\*.*\*/ *(select|with|show|explain|describe)\b' --exclude-dir=vendor --exclude-dir=node_modules --exclude-dir=.git .
-+grep -rniE '/\*.*\*/ *(select|with|show|explain|describe|insert|update|delete)\b' --exclude-dir=vendor --exclude-dir=node_modules --exclude-dir=.git .
-+# 9. Statements other than INSERT, UPDATE or DELETE that an agent may send to a write tool
-+grep -rniE '\b(create|alter|drop|truncate|rename)\s+(table|index|view|schema)\b|\bgrant\s|\breplace\s+into\b|\bmerge\s+into\b|\bload\s+data\b|\bcall\s+\w+\(' --exclude-dir=vendor --exclude-dir=node_modules --exclude-dir=.git .
- ```
- 
- Follow the hits:
- 
- - Search 1: open every `extends` of a select, write or schema tool (Cases 2, 5 and 6), every call site that invokes a
-   tool or reads its result (Cases 1 and 5), and every place a toolkit is built: note which PDO it receives
-   (`DB::connection()->getPdo()`, a container service) for Case 4.
---
++     * A tool-call turn never has a reasoning block attached, even when the
++     * deltas carry reasoning_content: "" alongside the tool_calls array.
++     * Tool-call
 ```
 
 ---
 
-### Incident Patch 2: `8d9e4c47` (2026-12-15)
-**Commit Message**: fix comments
+### Incident Patch 2: `72f6a142` (2026-12-16)
+**Commit Message**: Merge pull request #719 from jszsl001/4.x(fix)
 
-**File**: `src/Providers/Anthropic/HandleChat.php` (modified, +0/-6)
+fix(Alibaba): stream TextChunk alongside ReasoningChunk in DashScopeO…
+
+**File**: `src/Providers/Alibaba/DashScopeOpenAI.php` (modified, +24/-11)
 ```diff
-@@ -26,12 +26,6 @@ public function chat(Message ...$messages): ProviderResponse
-     {
-         $json = $this->requestBody($messages);
+@@ -7,7 +7,9 @@
+ use Generator;
+ use NeuronAI\Chat\Messages\AssistantMessage;
+ use NeuronAI\Chat\Messages\ContentBlocks\ReasoningContent;
++use NeuronAI\Chat\Messages\ContentBlocks\TextContent;
+ use NeuronAI\Chat\Messages\Stream\Chunks\ReasoningChunk;
++use NeuronAI\Chat\Messages\Stream\Chunks\TextChunk;
+ use NeuronAI\HttpClient\HttpClientInterface;
+ use NeuronAI\Providers\OpenAI\OpenAI;
  
--        // Add cache_control to last tool
--        /*if (!empty($this->tools)) {
--            $last = count($json['tools']) - 1;
--            $json['tools'][$last]['cache_control'] = ['type' => 'ephemeral'];
--        }*/
--
-         $response = $this->httpClient->request(
-             HttpRequest::post(
-                 uri: $this->requestUri(false),
+@@ -38,19 +40,30 @@ protected function enrichMessage(AssistantMessage $message, ?array $response = n
+         return $message;
+     }
+ 
++    /**
++     * DashScope thinking models stream reasoning and answer side by side in every delta,
++     * with the inactive field carried as an empty string. Reasoning goes first so that
++     * the reasoning block stays ahead of the answer's text block in the final message.
++     * Content deltas with an empty string are skipped — they otherwise yield empty
++     * TextChunks and accumulate empty text blocks that DashScope would echo back on
++     * the next request as {"type":"text","text":""}.
++     *
++     * @return Generator<\NeuronAI\Chat\Messages\Stream\Chunks\StreamChunk>
++     */
+     protected function processContentDelta(array $choice): Generator
+     {
+-        $reasoningContent = $choice['delta']['reasoning_content'] ?? null;
+-        if ($reasoningContent !== null) {
+-            $this->streamState->updateContentBlock(
+-                -1,
+-                new ReasoningContent($reasoningContent)
+-            );
+-            if ($reasoningContent !== '') {
+-                yield new ReasoningChunk($this->streamState->messageId(), $reasoningContent);
+-            }
+-        } else {
+-            yield from parent::processContentDelta($choice);
++        $reasoning = $choice['delta']['reasoning_content'] ?? '';
++
++        if ($reasoning !== '') {
++            // Index -1 keeps reasoning ahead of the answer's text block
++            $this->streamState->updateContentBlock(-1, new ReasoningContent($reasoning));
++            yield new ReasoningChunk($this->streamState->messageId(), $reasoning);
++        }
++
++        $content = $choice['delta']['content'] ?? null;
++        if ($content !== null && $content !== '') {
++            $this->streamState->updateContentBlock($choice['index'] ?? 0, new TextContent($content));
++            yield new TextChunk($this->streamState->messageId(), $content);
+         }
+     }
+ }
+```
+
+**File**: `tests/Providers/Alibaba/AlibabaReasoningStreamTest.php` (modified, +122/-11)
+```diff
+@@ -4,48 +4,159 @@
+ 
+ namespace NeuronAI\Tests\Providers\Alibaba;
+ 
++use NeuronAI\Chat\Messages\ContentBlocks\ReasoningContent;
++use NeuronAI\Chat\Messages\ContentBlocks\TextContent;
++use NeuronAI\Chat\Messages\Stream\Chunks\ReasoningChunk;
++use NeuronAI\Chat\Messages\Stream\Chunks\StreamChunk;
++use NeuronAI\Chat\Messages\Stream\Chunks\TextChunk;
++use NeuronAI\Chat\Messages\Stream\Chunks\ToolArgumentChunk;
++use NeuronAI\Chat\Messages\ToolCallMessage;
+ use NeuronAI\Chat\Messages\UserMessage;
+ use NeuronAI\Providers\Alibaba\DashScopeOpenAI;
+ use NeuronAI\Tests\Support\ReasoningStreamAssertions;
++use NeuronAI\Tests\Tools\Stub\ToolStub;
+ use PHPUnit\Framework\Attributes\DataProvider;
+ use PHPUnit\Framework\TestCase;
+ 
+-use function count;
++use function array_filter;
++use function array_map;
++use function array_values;
+ use function implode;
+ 
+ class AlibabaReasoningStreamTest extends TestCase
+ {
+     use ReasoningStreamAssertions;
+ 
++    /**
++     * DashScope sends both reasoning_content and content in every delta, with the
++     * inactive field as an empty string. Both channels must be streamed correctly
++     * and accumulate into the final message without shadowing one another.
++     *
++     * @param string[] $fragments
++     * @param string[] $expected
++     */
+     #[DataProvider('reasoning_sequences')]
+-    public function test_reasoning_preserves_blocks_and_branch_precedence(array $fragments, array $expected): void
++    public function test_reasoning_and_content_are_both_streamed(array $fragments, array $expected): void
+     {
+         $events = [];
+         foreach ($fragments as $fragment) {
+-            $events[] = ['id' => 'msg-test', 'choices' => [['index' => 0, 'delta' => ['reasoning_content' => $fragment, 'content' => 'Ignored']]]];
++            $events[] = ['id' => 'msg-test', 'choices' => [['index' => 0, 'delta' => ['reasoning_content' => $fragment, 'content' => '']]]];
+         }
+-        $events[] = ['id' => 'msg-test', 'choices' => [['index' => 0, 'delta' => [], 'finish_reason' => 'stop']]];
++        $events[] = ['id' => 'msg-test', 'choices' => [['index' => 0, 'delta' => ['reasoning_content' => '', 'content' => 'Answer'], 'finish_reason' => 'stop']], 'usage' => ['prompt_tokens' => 3, 'completion_tokens' => 4]];
+         $provider = new DashScopeOpenAI('test', 'model', httpClient: $this->streamClient($this->sse($events)));
+         [$chunks, $message] = $this->consumeReasoningStream($provider->stream(new UserMessage('Question')), $expected);
+-        $this->assertCount(count($expected), $chunks);
+-        $this->assertCount(1, $message->getContentBlocks());
+-        $this->assertSame(implode('', $fragments), $message->getReasoning()?->content);
+-        $this->assertNull($message->getContent());
++
++        // No empty TextChunks anywhere — reasoning deltas carry content: "" which we skip
++        $emptyText = array_values(array_filter($chunks, fn (StreamChunk $chunk): bool => $chunk instanceof TextChunk && $chunk->content === ''));
++        $this->assertSame([], $emptyText);
++
++        // Exactly one non-empty TextChunk for the final answer
++        $textChunks = array_values(array_filter($chunks, fn (StreamChunk $chunk): bool => $chunk instanceof TextChunk));
++        $this->assertSame(['Answer'], array_map(fn (TextChunk $chunk): string => $chunk->content, $textChunks));
++
++        $this->assertSame('Answer', $message->getContent());
++
++        // Empty reasoning fragments are skipped; a fully-empty sequence leaves
++        // no reasoning block on the final message. `?:` would treat '0' as empty,
++        // so we compare against '' explicitly.
++        $nonEmptyReasoning = implode('', array_filter($fragments, fn (string $f): bool => $f !== ''));
++        $expectedReasoning = $nonEmptyReasoning !== '' ? $nonEmptyReasoning : null;
++        $this->assertSame($expectedReasoning, $message->getReasoning()?->content);
++
++        // When there is reasoning, we also have the text block — otherwise just text.
++        $this->assertCount($expectedReasoning !== null ? 2 : 1, $message->getContentBlocks());
++
+         foreach ($chunks as $chunk) {
+             $this->assertSame($message->getId(), $chunk->messageId);
+         }
+     }
+ 
+-    public function test_absent_reasoning_delegates_to_parent_text(): void
++    /**
++     * The reasoning block (index -1) must come before the text block (index 0)
++     * in the accumulated blocks array so the final AssistantMessage renders
++     * thinking ahead of the answer.
++     */
++    public function test_reasoning_block_precedes_text_block(): void
++    {
++        $events = [
++            ['id' => 'msg-test', 'choices' => [['index' => 0, 'delta' => ['reasoning_content' => 'think', 'content' => '']]]],
++            ['id' => 'msg-test', 'choices' => [['index' => 0, 'delta' => ['reasoning_content' => '', 'content' => 'Answer'], 'finish_reason' => 'stop']], 'usage' => ['prompt_tokens' => 3, 'completion_tokens' => 4]],
++        ];
++        $provider = new DashScopeO
 ```
 
 #### Recent Merged Pull Requests:
 - **PR #722** (2026-12-15): Avoid copying remaining words when splitting long sentences (@evgeniyprosvirynGit)
 - **PR #721** (2026-12-15): Match class name (@Denitz)
 - **PR #720** (2026-12-15): Unused import (@Denitz)
+- **PR #719** (2026-12-16): fix(Alibaba): stream TextChunk alongside ReasoningChunk in DashScopeO… (@jszsl001)
 - **PR #718** (closed): docs: add Floo as a remote MCP server example (@pdonohoe02)
 - **PR #716** (2026-12-01): Bump the npm group with 10 updates (@dependabot[bot])
-- **PR #712** (2026-11-23): Send the Vertex OAuth token request through the provider's HTTP client (@aln-1)
 
 ---
 
@@ -1119,29 +991,74 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. sql toolkits write protection
+## X. Alibaba): reorder DashScope reasoning/content streaming to ZAI pattern
 
 **RULE**:
-When implementing operations in `README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in neuron-core/neuron-ai. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/Providers/Alibaba/DashScopeOpenAI.php`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in neuron-core/neuron-ai. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `e15047a7`: sql toolkits write protection. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `19fcb244`: Alibaba): reorder DashScope reasoning/content streaming to ZAI pattern. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing PHP data structures, boundary deserialization, API parsing, or resource lifecycles matching `README.md`.
+Subsystems managing PHP data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/Providers/Alibaba/DashScopeOpenAI.php`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```php
 // Verified production-grade fix pattern:
-To let the agent change data, keep `MySQLWriteTool` in the toolkit. It runs one `INSERT`, `UPDATE` or `DELETE` per call with the privileges of the connection's user, so an `UPDATE` or `DELETE` can reach every row that user can write. Give it a user that can only write the tables the agent needs, and consider asking a human to approve each write: `->with(MySQLWriteTool::class, fn (MySQLWriteTool $tool): ToolInterface => $tool->requireApproval())`.
-
+use NeuronAI\Chat\Messages\ContentBlocks\TextContent;
+use NeuronAI\Chat\Messages\Stream\Chunks\TextChunk;
+     * DashScope thinking models stream reasoning and answer side by side in every delta,
+     * with the inactive field carried as an empty string. Reasoning goes first so that
+     * the reasoning block stays ahead of the answer's text block in the final message.
+     * Content deltas with an empty string are skipped — they otherwise yield empty
+     * TextChunks and accumulate empty text blocks that DashScope would echo back on
+     * the next request as {"type":"text","text":""}.
+     * @return Generator<\NeuronAI\Chat\Messages\Stream\Chunks\StreamChunk>
+        $reasoning = $choice['delta']['reasoning_content'] ?? '';
+        if ($reasoning !== '') {
+            // Index -1 keeps reasoning ahead of the answer's text block
+            $this->streamState->updateContentBlock(-1, new ReasoningContent($reasoning));
+            yield new ReasoningChunk($this->streamState->messageId(), $reasoning);
+        }
+        $content = $choice['delta']['content'] ?? null;
+        if ($content !== null && $content !== '') {
+            $this->streamState->updateContentBlock($choice['index'
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```php
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+     * Process DashScope-specific delta content for tool calls (reasoning_content).
+     * Accumulates metadata and yields ReasoningChunk for real-time streaming.
+     * @return Generator
+     */
+    protected function processToolCallDelta(array $choice): Generator
+    {
+        yield from parent::processToolCallDelta($choice);
+
+        if (isset($choice['delta']['reasoning_content'])) {
+            $reasoningContent = $choice['delta']['reasoning_content'];
+
+            $this->streamState->accumulateMetadata('reasoning_content', $reasoningContent);
+            $this->streamState->updateContentBlock(
+                -1,
+                new ReasoningContent($reasoningContent)
+            );
+
+            if ($reasoningContent !== '') {
+                yield new ReasoningChunk($this->streamState->messageId(), $reasoningContent);
+            }
+        }
+    }
+
+    /**
+     * Process DashScope-specific delta content for assistant messages (reasoning_content).
+     * Accumulates metadata and yields ReasoningChunk for real-time streaming.
+     *
+     * @return Generator
+        // Process the formal answer (content) first — this is the parent behaviour.
+        // DashScope always sends bo
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `e15047a7` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `19fcb244` are properly handled with clean fallback behavior.

@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-17T07:08:45.886Z",
-  "total_records": 4262,
+  "last_updated": "2026-12-17T07:20:55.510Z",
+  "total_records": 4264,
   "domains": {
     "A": {
       "total": 46,
@@ -3553,7 +3553,7 @@
       ]
     },
     "I": {
-      "total": 246,
+      "total": 248,
       "record_ids": [
         "DOM-I-16F011E5",
         "DOM-I-BF0A22A6",
@@ -3800,7 +3800,9 @@
         "domain_intelligence-content-information-intelligence-shayanabbas1-dbdelve-learnings-core-invariants",
         "DOM-I-9B1322C6",
         "domain_intelligence-content-information-intelligence-appwrite-appwrite-core-invariants",
-        "domain_intelligence-content-information-intelligence-appwrite-appwrite-learnings-core-invariants"
+        "domain_intelligence-content-information-intelligence-appwrite-appwrite-learnings-core-invariants",
+        "domain_intelligence-content-information-intelligence-neuron-core-neuron-ai-core-invariants",
+        "domain_intelligence-content-information-intelligence-neuron-core-neuron-ai-learnings-core-invariants"
       ]
     },
     "J": {
@@ -10656,8 +10658,8 @@
       "title": "Technical Construction Intelligence: gocd/gocd Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-gocd-gocd-technical-construction-intelligence-gocd-gocd-core-invariants.md",
       "repository": "gocd/gocd",
-      "content_hash": "404b3b63d87fef7dd42389e5434f4aaf59a1b1c0b93a8c0d589706515cefcc23",
-      "created_at": "2026-12-16T04:28:35.071Z"
+      "content_hash": "674c63a2af1fddae47eb3ade4860f8d21e82a9f4fc0cb1e0378eed97154bed15",
+      "created_at": "2026-12-17T07:20:43.669Z"
     },
     "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-27b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-27b-core-invariants",
@@ -10734,8 +10736,8 @@
       "title": "Technical Construction Intelligence: gocd-gocd-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-gocd-gocd-learnings-technical-construction-intelligence-gocd-gocd-learnings-core.md",
       "repository": "gocd-gocd-learnings",
-      "content_hash": "32c370f84532498b4e477262dc87382c7b4f2a609ef7936bdc9b01adbb73a82b",
-      "created_at": "2026-12-16T04:28:47.602Z"
+      "content_hash": "9ea85b7f1dc1bb889de54e7e4f72f80dee0e9a77c4992bfd245236c4db401772",
+      "created_at": "2026-12-17T07:20:53.916Z"
     },
     "domain_intelligence-research-knowledge-intelligence-taichuai-zdtaichu5-0-9b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-taichuai-zdtaichu5-0-9b-core-invariants",
@@ -16924,8 +16926,8 @@
       "title": "Research & Knowledge Intelligence: laion/clap-htsat-fused Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-laion-clap-htsat-fused-research-knowledge-intelligence-laion-clap-htsat-fused.md",
       "repository": "laion/clap-htsat-fused",
-      "content_hash": "cd36c088dcd8691e09c611c38941207de9dbe0aab1e3bbe2714a09e683b04861",
-      "created_at": "2026-12-09T02:55:39.670Z"
+      "content_hash": "2365e0f13d8915cb552e44ad7be02065e99acf6f45d979984da1a9bdabac9305",
+      "created_at": "2026-12-17T07:20:33.167Z"
     },
     "DOM-D-7AAC58BB": {
       "record_id": "DOM-D-7AAC58BB",
@@ -16975,8 +16977,8 @@
       "title": "Research & Knowledge Intelligence: hf-laion-clap-htsat-fused-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-laion-clap-htsat-fused-learnings-research-knowledge-intelligence-hf-laion-cla.md",
       "repository": "hf-laion-clap-htsat-fused-learnings",
-      "content_hash": "e873d00b5c2f3a340ee44b263786ad34a942364fdcf7eab2962d614ade58c850",
-      "created_at": "2026-12-09T02:55:59.733Z"
+      "content_hash": "41c38294477d0e15cd0f9fbcef99213bdb826dac6cc09aadb5ff1438cba35b44",
+      "created_at": "2026-12-17T07:20:51.429Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-jonatasgrosman-wav2vec2-large-xlsr-53-japanes": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-jonatasgrosman-wav2vec2-large-xlsr-53-japanes",
@@ -76234,6 +76236,24 @@
       "repository": "hf-ukisai-swift-qwen4-35b-a3b-gsq-rco-gguf-learnings",
       "content_hash": "914abf1bd087f3310b7119ff35a82e34275ff256ed1d29ce72cb785cb2c8b2dd",
       "created_at": "2026-12-17T06:44:27.936Z"
+    },
+    "domain_intelligence-content-information-intelligence-neuron-core-neuron-ai-core-invariants": {
+      "record_id": "domain_intelligence-content-information-intelligence-neuron-core-neuron-ai-core-invariants",
+      "domain_letter": "I",
+      "title": "Content & Information Intelligence: neuron-core/neuron-ai Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-neuron-core-neuron-ai-content-information-intelligence-neuron-core-neuron-ai-cor.md",
+      "repository": "neuron-core/neuron-ai",
+      "content_hash": "f7ab3b52f2e92b3d4224970d7d4c8fd006f3149e52a3f0e0f4d5a9ad77c97a64",
+      "created_at": "2026-12-17T07:20:47.693Z"
+    },
+    "domain_intelligence-content-information-intelligence-neuron-core-neuron-ai-learnings-core-invariants": {
+      "record_id": "domain_intelligence-content-information-intelligence-neuron-core-neuron-ai-learnings-core-invariants",
+      "domain_letter": "I",
+      "title": "Content & Information Intelligence: neuron-core-neuron-ai-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-neuron-core-neuron-ai-learnings-content-information-intelligence-neuron-core-neu.md",
+      "repository": "neuron-core-neuron-ai-learnings",
+      "content_hash": "a67dcae96b7f9d87d2bd323d239cddf354e5f8e01eb8040e616f71e2b860e18b",
+      "created_at": "2026-12-17T07:20:55.510Z"
     }
   }
 }

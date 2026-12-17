@@ -19668,3 +19668,6 @@
 | `CYCLE-20261217-HWZ3` | `2026-12-17T06:56:47.151Z` | `Edge0/Edge0-145B-NVFP4` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-edge0-edge0-145b-nvfp4-learnings.md` | Yes (`d6e8dfe2...`) |
 | `CYCLE-20261217-WZBY` | `2026-12-17T07:08:30.046Z` | `DavidAU/Qwen3.5-9B-The-Defiant-Fable-Uncensored-Heretic-NEO-IMATRIX-MAX-MTP-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-davidau-qwen3.5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp-gguf-learnings.md` | Yes (`79a2f89a...`) |
 | `CYCLE-20261217-X5OE` | `2026-12-17T07:08:38.270Z` | `callstack/agent-device` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14550` | Yes (`987dc00f...`) |
+| `CYCLE-20261217-CH0V` | `2026-12-17T07:20:32.815Z` | `laion/clap-htsat-fused` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-laion-clap-htsat-fused-learnings.md` | Yes (`ab9e91cc...`) |
+| `CYCLE-20261217-COW0` | `2026-12-17T07:20:43.008Z` | `gocd/gocd` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14551` | Yes (`becb8b5b...`) |
+| `CYCLE-20261217-CRZX` | `2026-12-17T07:20:47.037Z` | `neuron-core/neuron-ai` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14552` | Yes (`e6418374...`) |

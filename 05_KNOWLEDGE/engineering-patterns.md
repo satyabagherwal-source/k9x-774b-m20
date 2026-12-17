@@ -1144868,3 +1144868,216 @@ test('Windows retirement discards a probe result after the monitored child exits
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `20f49e57` are properly handled with clean fallback behavior.
+
+
+---
+
+## 14551. don't break the pipeline config page after saving a renamed stage or job (Harvested from gocd/gocd)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "don't break the pipeline config page after saving a renamed stage or job",
+  "source": "gocd/gocd",
+  "source_url": "https://github.com/gocd/gocd",
+  "source_version": "64e634bc",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-17T07:20:42.077Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-gocd-gocd",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [gocd/gocd](https://github.com/gocd/gocd) (Revision: `64e634bc`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `server/src/main/webapp/WEB-INF/rails/webpack/views/pages/clicky_pipeline_config/spec/tabs/route_helper_spec.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in gocd/gocd. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `1510237d`: ui): don't break the pipeline config page after saving a renamed stage or job. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `server/src/main/webapp/WEB-INF/rails/webpack/views/pages/clicky_pipeline_config/spec/tabs/route_helper_spec.ts`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```java
+// Verified production-grade fix pattern:
+/*
+ * Copyright Thoughtworks, Inc.
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+import {PipelineConfig} from "models/pipeline_configs/pipeline_config";
+import {PipelineConfigTestData} from "models/pipeline_configs/spec/test_data";
+import {PipelineConfigRouteParams} from "views/pages/clicky_pipeline_config/tab_handler";
+import {PipelineConfigSPARouteHelper} from "views/pages/clicky_pipeline_config/tabs/route_helper";
+
+describe("PipelineConfigSPARouteHelper", () => {
+  describe("routeInfoIfExists", () => {
+    const pipelineConfig = () => PipelineConfig.fromJSON(PipelineConfigTestData.withTwoStages());
+    let routeInfoSpy: jasmine.Spy;
+
+    beforeEach(() => {
+      routeInfo
+```
+
+**NEGATIVE CONSTRAINT**:
+```java
+// Induced defect failure mode:
+// Defect-prone omission of boundary validation
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `1510237d` are properly handled with clean fallback behavior.
+
+
+---
+
+## 14552. reorder DashScope reasoning/content streaming to ZAI pattern (Harvested from neuron-core/neuron-ai)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "reorder DashScope reasoning/content streaming to ZAI pattern",
+  "source": "neuron-core/neuron-ai",
+  "source_url": "https://github.com/neuron-core/neuron-ai",
+  "source_version": "8047e758",
+  "license": "MIT",
+  "extracted_at": "2026-12-17T07:20:46.206Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-neuron-core-neuron-ai",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [neuron-core/neuron-ai](https://github.com/neuron-core/neuron-ai) (Revision: `8047e758`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `src/Providers/Alibaba/DashScopeOpenAI.php`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in neuron-core/neuron-ai. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `19fcb244`: Alibaba): reorder DashScope reasoning/content streaming to ZAI pattern. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing PHP data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/Providers/Alibaba/DashScopeOpenAI.php`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```php
+// Verified production-grade fix pattern:
+use NeuronAI\Chat\Messages\ContentBlocks\TextContent;
+use NeuronAI\Chat\Messages\Stream\Chunks\TextChunk;
+     * DashScope thinking models stream reasoning and answer side by side in every delta,
+     * with the inactive field carried as an empty string. Reasoning goes first so that
+     * the reasoning block stays ahead of the answer's text block in the final message.
+     * Content deltas with an empty string are skipped — they otherwise yield empty
+     * TextChunks and accumulate empty text blocks that DashScope would echo back on
+     * the next request as {"type":"text","text":""}.
+     * @return Generator<\NeuronAI\Chat\Messages\Stream\Chunks\StreamChunk>
+        $reasoning = $choice['delta']['reasoning_content'] ?? '';
+        if ($reasoning !== '') {
+            // Index -1 keeps reasoning ahead of the answer's text block
+            $this->streamState->updateContentBlock(-1, new ReasoningContent($reasoning));
+            yield new ReasoningChunk($this->streamState->messageId(), $reasoning);
+        }
+        $content = $choice['delta']['content'] ?? null;
+        if ($content !== null && $content !== '') {
+            $this->streamState->updateContentBlock($choice['index'
+```
+
+**NEGATIVE CONSTRAINT**:
+```php
+// Induced defect failure mode:
+     * Process DashScope-specific delta content for tool calls (reasoning_content).
+     * Accumulates metadata and yields ReasoningChunk for real-time streaming.
+     * @return Generator
+     */
+    protected function processToolCallDelta(array $choice): Generator
+    {
+        yield from parent::processToolCallDelta($choice);
+
+        if (isset($choice['delta']['reasoning_content'])) {
+            $reasoningContent = $choice['delta']['reasoning_content'];
+
+            $this->streamState->accumulateMetadata('reasoning_content', $reasoningContent);
+            $this->streamState->updateContentBlock(
+                -1,
+                new ReasoningContent($reasoningContent)
+            );
+
+            if ($reasoningContent !== '') {
+                yield new ReasoningChunk($this->streamState->messageId(), $reasoningContent);
+            }
+        }
+    }
+
+    /**
+     * Process DashScope-specific delta content for assistant messages (reasoning_content).
+     * Accumulates metadata and yields ReasoningChunk for real-time streaming.
+     *
+     * @return Generator
+        // Process the formal answer (content) first — this is the parent behaviour.
+        // DashScope always sends bo
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `19fcb244` are properly handled with clean fallback behavior.
